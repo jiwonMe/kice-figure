@@ -1,0 +1,151 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 552, "height": 261},
+  "description": "2025학년도 6월 지구과학Ⅱ 9번 (세 번째 도판). 0~16분의 온도를 A와 B의 채운 원·빈 원으로 구분한다. 온도는 인쇄된 점의 중심을 세로축에서 읽은 근삿값이다.",
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "plot": {"left": 108.1, "right": 458.05, "top": 23.15, "bottom": 189.65},
+  "data": [
+    {
+      "name": "readings",
+      "values": [
+        {"minute": 0, "A": 18, "B": 18},
+        {"minute": 2, "A": 19, "B": 18},
+        {"minute": 4, "A": 21, "B": 19},
+        {"minute": 6, "A": 23, "B": 19.4},
+        {"minute": 8, "A": 24.4, "B": 20},
+        {"minute": 10, "A": 25.9, "B": 20.5},
+        {"minute": 12, "A": 26.9, "B": 21},
+        {"minute": 14, "A": 29, "B": 21.9},
+        {"minute": 16, "A": 30, "B": 22.5}
+      ]
+    },
+    {
+      "name": "samples",
+      "source": "readings",
+      "transform": [{"type": "fold", "fields": ["B", "A"], "as": ["series", "temperature"]}]
+    }
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": [0, 16], "range": "plotX"},
+    {"name": "temp", "type": "linear", "domain": [10, 35], "range": "plotY", "zero": false},
+    {"name": "tone", "type": "ordinal", "domain": ["A", "B"], "range": ["black", "#fefefe"]},
+    {"name": "size", "type": "ordinal", "domain": ["A", "B"], "range": [82, 170]}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "name": "tempGrid",
+      "part": "grid",
+      "orient": "left",
+      "scale": "temp",
+      "step": 5,
+      "interior": true,
+      "encode": {
+        "update": {
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.62},
+          "strokeDash": {"value": [5.0, 2.5]},
+          "strokeDashOffset": {"value": -2.35}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "timeGrid",
+      "part": "grid",
+      "orient": "top",
+      "scale": "time",
+      "step": 2,
+      "interior": true,
+      "encode": {
+        "update": {
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.62},
+          "strokeDash": {"value": [5.0, 2.5]},
+          "strokeDashOffset": {"value": -2.35}
+        }
+      }
+    },
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "symbol",
+      "name": "measurements",
+      "from": {"data": "samples"},
+      "encode": {
+        "update": {
+          "x": {"scale": "time", "field": "minute"},
+          "y": {"scale": "temp", "field": "temperature"},
+          "fill": {"scale": "tone", "field": "series"},
+          "size": {"scale": "size", "field": "series"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "timeLabels",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "time",
+      "step": 2,
+      "gap": 0,
+      "encode": {"update": {"fontSize": {"value": 25.7}, "baseline": {"value": "alphabetic"}, "dy": {"value": 23.7}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "tempLabels",
+      "part": "labels",
+      "orient": "left",
+      "scale": "temp",
+      "step": 5,
+      "gap": 9.15,
+      "encode": {"update": {"fontSize": {"value": 25.5}, "baseline": {"value": "alphabetic"}, "dy": {"value": 7.85}}}
+    },
+    {
+      "type": "verticalText",
+      "name": "temperatureTitle",
+      "text": "온도",
+      "font": "AppleGothic, Noto Sans KR, sans-serif",
+      "x": 38.45,
+      "y": 88.15,
+      "fontSize": 23.5,
+      "lineHeight": 23.1,
+      "suffix": {"text": "( ℃ )", "fontSize": 24, "gap": 27.9}
+    },
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "시간(분)"},
+          "x": {"value": 282.35},
+          "y": {"value": 244.7},
+          "fontSize": {"value": 25.0},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "legends": [
+    {
+      "fill": "tone",
+      "size": "size",
+      "orient": "none",
+      "legendX": 483,
+      "legendY": 22.85,
+      "direction": "vertical",
+      "strokeColor": "black",
+      "padding": 7,
+      "rowPadding": 3,
+      "symbolOffset": -1.5,
+      "labelOffset": 0,
+      "symbolStrokeColor": "black",
+      "symbolStrokeWidth": 1,
+      "labelFontSize": 27.5,
+      "labelBaseline": "middle",
+      "encode": {"labels": {"update": {"dy": {"value": 1}}}}
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 306, "height": 279},
+  "description": "2025학년도 수능 화학Ⅰ 5번. 시각 t에서 A, B의 증발 또는 응축 속도. B를 1로 놓고 원본 막대에서 비율을 읽었다.",
+  "plot": {"left": 112.65, "right": 230.65, "top": 11.5, "bottom": 206.6},
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"category": "A", "relative": 0.358, "shade": "white"},
+        {"category": "B", "relative": 1, "shade": "#b1b1b1"}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": [133.25, 210.5],
+      "paddingInner": 0.20766
+    },
+    {"name": "relative", "type": "linear", "domain": [0, 1], "range": [206.6, 39.85]},
+    {
+      "name": "shade",
+      "type": "ordinal",
+      "domain": {"data": "observations", "field": "category"},
+      "range": {"data": "observations", "field": "shade"}
+    }
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "relative", "to": {"field": "relative"}},
+      "encode": {
+        "update": {
+          "fill": {"scale": "shade", "field": "category"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {"type": "plotAxis", "name": "baseline", "orient": "bottom", "strokeWidth": 1.05},
+    {"type": "plotAxis", "name": "axis", "orient": "left", "strokeWidth": 1.05, "arrow": true},
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -7.3},
+          "y": {"plot": "bottom", "offset": 10.1},
+          "fontSize": {"value": 29.9},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": ["증발 속도", "또는", "응축 속도"]},
+          "x": {"value": 58.15},
+          "y": {"value": 30.95},
+          "fontSize": {"value": 24},
+          "align": {"value": "center"},
+          "lineHeight": {"value": 28.775}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "observationTime",
+      "encode": {
+        "update": {
+          "text": {"value": "*t*"},
+          "x": {"value": 171.55},
+          "y": {"value": 230.8},
+          "fontSize": {"value": 27.45},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeAxis",
+      "encode": {
+        "update": {
+          "text": {"value": "시간"},
+          "x": {"value": 172.45},
+          "y": {"value": 262.6},
+          "fontSize": {"value": 23.55},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "keyFrame",
+      "encode": {
+        "update": {
+          "x": {"value": 231.3},
+          "x2": {"value": 295.1},
+          "y": {"value": 76.35},
+          "y2": {"value": 140.15},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "swatchLegend",
+      "name": "keys",
+      "fillScale": "shade",
+      "x": 240.2,
+      "y": 94.25,
+      "step": 28.95,
+      "symbol": {"width": 19.4, "height": 19.4, "stroke": "black", "strokeWidth": 1},
+      "label": {"gap": 9.1, "fontSize": 27.5, "dy": 9.1}
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 363, "height": 216},
+  "description": "2024학년도 수능 생명과학Ⅰ 9번. ⓐ의 변화량과 갈증 정도. 직선의 끝과 p₁의 위치는 그림의 눈금에서 읽은 근삿값이다.",
+  "plot": {"left": 95.88, "right": 255.11, "top": 23.9, "bottom": 139.77},
+  "data": [
+    {"name": "response", "values": [{"change": -2.65, "thirst": 0}, {"change": 8.36, "thirst": 9.7}]},
+    {"name": "marked", "values": [{"change": 7.26}]},
+    {
+      "name": "intersection",
+      "source": "marked",
+      "transform": [
+        {
+          "type": "formula",
+          "expr": "(datum.change-data('response')[0].change)*data('response')[1].thirst/(data('response')[1].change-data('response')[0].change)",
+          "as": "thirst"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "percent", "type": "linear", "domain": [-4.2, 10], "range": "plotX"},
+    {"name": "thirst", "type": "linear", "domain": [0, 10], "range": "plotY"}
+  ],
+  "marks": [
+    {"type": "plotAxis", "name": "baseline", "orient": "bottom", "strokeWidth": 1},
+    {"type": "plotAxis", "name": "vertical", "orient": "left", "strokeWidth": 1},
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "thirst",
+      "parts": {
+        "ticks": {"size": 7.1, "encode": {"strokeWidth": {"value": 0.81}}},
+        "labels": {
+          "gap": 4.3,
+          "encode": {"fontSize": {"value": 27.3}, "baseline": {"value": "alphabetic"}, "dy": {"value": 7.5}}
+        }
+      },
+      "step": 5
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "percent",
+      "parts": {
+        "ticks": {"size": 7, "encode": {"strokeWidth": {"value": 0.81}}},
+        "labels": {
+          "gap": 19.8,
+          "encode": {
+            "fontSize": {"value": 26},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "datum.value>0 ? '+'+datum.value : replace(toString(datum.value),'-','−')"}
+          }
+        }
+      },
+      "values": [-3, 0, 5, 10]
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "response"},
+      "x": {"scale": "percent", "field": "change"},
+      "y": {"scale": "thirst", "field": "thirst"},
+      "line": {"name": "thirstLine", "encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 2.45}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "intersection"},
+      "x": {"scale": "percent", "field": "change"},
+      "y": {"scale": "thirst", "field": "thirst"},
+      "projections": {
+        "bottom": {
+          "encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 0.73}, "strokeDash": {"value": [4.8, 2.6]}}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "verticalTitle",
+      "text": "갈증 정도",
+      "x": 22.8,
+      "y": 35.2,
+      "fontSize": 24.6,
+      "lineHeight": 24,
+      "wordGap": 9
+    },
+    {
+      "type": "verticalText",
+      "name": "relative",
+      "text": "상댓값",
+      "x": 49.6,
+      "y": 38.5,
+      "fontSize": 22.3,
+      "lineHeight": 23.5,
+      "parentheses": true
+    },
+    {
+      "type": "text",
+      "name": "percentTitle",
+      "encode": {
+        "update": {
+          "text": {"value": ["ⓐ의", "변화량", "(%)"]},
+          "x": {"value": 319.7},
+          "y": {"value": 134.2},
+          "fontSize": {"value": 24.6},
+          "align": {"value": "center"},
+          "lineHeight": {"value": 24.7}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "restLabel",
+      "encode": {
+        "update": {
+          "text": {"value": "안정 상태"},
+          "x": {"scale": "percent", "value": 0},
+          "y": {"value": 201.3},
+          "fontSize": {"value": 22.6},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "sampleLabel",
+      "from": {"data": "marked"},
+      "encode": {
+        "update": {
+          "text": {"value": "*p*_1"},
+          "x": {"scale": "percent", "field": "change", "offset": 1.33},
+          "y": {"value": 196},
+          "fontSize": {"value": 29.25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "restPointer",
+      "encode": {
+        "update": {
+          "x": {"scale": "percent", "value": 0},
+          "y": {"value": 176.9},
+          "y2": {"value": 164},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "name": "restArrow",
+      "x": {"scale": "percent", "value": 0},
+      "y": 163.5,
+      "direction": "up",
+      "width": 6.3,
+      "length": 10.5,
+      "shape": "curved"
+    },
+    {
+      "type": "rule",
+      "name": "samplePointer",
+      "from": {"data": "marked"},
+      "encode": {
+        "update": {
+          "x": {"scale": "percent", "field": "change"},
+          "y": {"value": 181.5},
+          "y2": {"plot": "bottom", "offset": 2},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "name": "sampleArrow",
+      "from": {"data": "marked"},
+      "x": {"scale": "percent", "field": "change"},
+      "y": {"plot": "bottom", "offset": 2},
+      "direction": "up",
+      "width": 6.5,
+      "length": 10.5,
+      "shape": "curved"
+    }
+  ]
+}

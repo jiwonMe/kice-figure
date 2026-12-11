@@ -1,0 +1,230 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "page": {"width": 654, "height": 258},
+  "description": "2023학년도 6월 모의평가 지구과학Ⅰ 3번. 인위적 요인과 자연적 요인의 기온 변화를 나타낸다. 구간 수치는 원본 축에서 읽은 근삿값이다.",
+  "plot": {"left": 257.5, "right": 640.95, "top": 10.1, "bottom": 183.05},
+  "data": [
+    {
+      "name": "contributions",
+      "values": [
+        {"factor": "온실 기체", "component": "㉠", "change": 0.9},
+        {"factor": "온실 기체", "component": "메테인", "change": 0.238},
+        {"factor": "온실 기체", "component": "기타", "change": 0.262},
+        {"factor": "㉡", "change": -0.267},
+        {"factor": "자연적 요인", "change": 0.0225}
+      ]
+    },
+    {
+      "name": "segments",
+      "source": "contributions",
+      "transform": [{"type": "stack", "groupby": ["factor"], "field": "change", "as": ["start", "end"]}]
+    },
+    {
+      "name": "gases",
+      "source": "segments",
+      "transform": [{"type": "filter", "expr": "isValid(datum.component)"}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "row",
+      "type": "band",
+      "domain": {"data": "contributions", "field": "factor"},
+      "range": [61.35, 165.9],
+      "paddingInner": 0.202
+    },
+    {
+      "name": "temperature",
+      "type": "linear",
+      "domain": [-0.74, 1.75],
+      "range": "plotX",
+      "nice": false,
+      "zero": false
+    }
+  ],
+  "marks": [
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.12}}}},
+    {
+      "type": "plotGuide",
+      "scale": "temperature",
+      "orient": "bottom",
+      "step": 0.5,
+      "parts": {
+        "ticks": {"name": "ticks", "size": 8.8, "encode": {"strokeWidth": {"value": 0.8}}},
+        "labels": {
+          "name": "tickLabels",
+          "gap": 0,
+          "encode": {
+            "text": {"signal": "datum.value === 0 ? '0' : format(datum.value, '.1f')"},
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 27.3},
+            "dx": {"signal": "datum.value < 0 ? -11 : 0.25"}
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "zeroAxis",
+      "encode": {
+        "update": {
+          "x": {"scale": "temperature", "value": 0},
+          "y": {"plot": "top"},
+          "y2": {"plot": "bottom"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "rowTicks",
+      "part": "ticks",
+      "orient": "left",
+      "scale": "row",
+      "values": "domain",
+      "size": 10.5,
+      "encode": {"update": {"strokeWidth": {"value": 0.8}}}
+    },
+    {
+      "type": "interval",
+      "name": "effects",
+      "from": {"data": "segments"},
+      "orient": "horizontal",
+      "band": [{"scale": "row", "field": "factor"}],
+      "extent": {"scale": "temperature", "from": {"field": "start"}, "to": {"field": "end"}},
+      "encode": {
+        "update": {
+          "fill": {"signal": "isValid(datum.component) ? '#fefefe' : '#cacaca'"},
+          "stroke": {"value": "#252525"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "hatch",
+      "name": "gasHatch",
+      "targets": ["effects"],
+      "where": {"field": "component", "equal": "㉠"},
+      "spacing": 8.45,
+      "phase": 0.806,
+      "strokeWidth": 1.52,
+      "angle": 40.8
+    },
+    {
+      "type": "stipple",
+      "name": "methaneDots",
+      "targets": ["effects"],
+      "where": {"field": "component", "equal": "메테인"},
+      "spacing": {"x": 8.3, "y": 7},
+      "phase": {"x": 5.6, "y": 4.6},
+      "radius": 1.337
+    },
+    {
+      "type": "rule",
+      "name": "componentLeaders",
+      "from": {"data": "gases"},
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('temperature', (datum.start+datum.end)/2)"},
+          "x2": {"signal": "scale('temperature',(datum.start+datum.end)/2)+(datum.component === '기타' ? 16 : 0)"},
+          "y": {"scale": "row", "field": "factor"},
+          "y2": {"scale": "row", "field": "factor", "offset": -11.6},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "componentLabels",
+      "from": {"data": "gases"},
+      "encode": {
+        "update": {
+          "text": {"field": "component"},
+          "x": {"signal": "scale('temperature',(datum.start+datum.end)/2)+(datum.component === '기타' ? 22 : 0)"},
+          "y": {
+            "scale": "row",
+            "field": "factor",
+            "band": 0,
+            "offset": {"signal": "datum.component === '㉠' ? -20.05 : -18.05"}
+          },
+          "fontSize": {"signal": "datum.component === '㉠' ? 30.3 : 20.5"},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "factorLabels",
+      "part": "labels",
+      "orient": "left",
+      "scale": "row",
+      "values": "domain",
+      "gap": 7.25,
+      "encode": {
+        "update": {
+          "baseline": {"value": "alphabetic"},
+          "font": {"signal": "datum.value === '㉡' ? 'SM JMyungJo Std' : 'AppleGothic'"},
+          "fontSize": {"signal": "datum.value === '㉡' ? 30.3 : 23.2"},
+          "dy": {"signal": "datum.value === '㉡' ? 7.2 : 8.45"}
+        }
+      }
+    },
+    {
+      "type": "path",
+      "name": "anthropogenicBrace",
+      "encode": {
+        "update": {
+          "path": {"value": "M0,0 Q-5,1 -5,5 L-5,24 Q-5,28 -9,29 Q-5,30 -5,34 L-5,53 Q-5,56 0,58"},
+          "x": {"value": 144.3},
+          "y": {"value": 67},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.6},
+          "fill": {"value": "transparent"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "anthropogenicTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "인위적 요인"},
+          "x": {"value": 131.4},
+          "y": {"value": 105},
+          "fontSize": {"value": 25.2},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "temperatureTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "기온 변화"},
+          "x": {"value": 474.95},
+          "y": {"value": 243.1},
+          "fontSize": {"value": 23.5},
+          "align": {"value": "right"},
+          "font": {"value": "AppleGothic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "temperatureUnit",
+      "anchor": {"mark": "temperatureTitle", "at": "end", "dx": -0.85, "dy": -2.2},
+      "encode": {
+        "update": {
+          "text": {"value": "(℃)"},
+          "fontSize": {"value": 25.2},
+          "align": {"value": "left"},
+          "font": {"value": "SM JMyungJo Std, SM중명조 Std, serif"}
+        }
+      }
+    }
+  ]
+}

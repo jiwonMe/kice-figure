@@ -1,0 +1,90 @@
+import {spawnSync} from "node:child_process";
+import {mkdir, readFile, writeFile} from "node:fs/promises";
+import {basename, join} from "node:path";
+import {fileURLToPath} from "node:url";
+import {parseArgs} from "node:util";
+import {compileFigureInput} from "../src/compile.js";
+import {renderSVG} from "../src/index.js";
+import type {ComparisonMetrics} from "./compare-reference.js";
+import {writeReferenceGallery, type GalleryCase} from "./reference-gallery.js";
+
+interface ReferenceCase {
+  id: string;
+  reference: string;
+  regions: Record<string, [number, number, number, number]>;
+  minimumInkIoU?: Record<string, number>;
+}
+
+const root = fileURLToPath(new URL("../", import.meta.resolve("kice-figure/schema/figure-v1.schema.json")));
+const fixtures = join(root, "examples", "reference");
+const compare = fileURLToPath(new URL("./compare-reference.js", import.meta.url));
+async function readJSON<T = unknown>(file: string): Promise<T> {
+  return JSON.parse(await readFile(file, "utf8"));
+}
+const usage = "Usage: node dist/scripts/check-references.js [--only <case-id>] [--fonts <directory-or-file> ...] [--regression]";
+
+function scores(region: ComparisonMetrics["global"]) {
+  const iou = region.inkIoU === null ? "n/a" : region.inkIoU.toFixed(3);
+  return `ink IoU ${iou}  gray MAE ${region.meanAbsoluteGrayError.toFixed(2)}`;
+}
+
+async function checkCase({id, reference, regions, minimumInkIoU}: ReferenceCase, fonts: string[], regression = false): Promise<GalleryCase> {
+  if (!id || id === "." || id === ".." || basename(id) !== id) throw new Error("Invalid case id");
+  const spec = compileFigureInput(await readJSON(join(fixtures, id + ".figure.json")));
+  const svg = await renderSVG(spec);
+  const directory = join(root, "test-results", "reference", id);
+  await mkdir(directory, {recursive: true});
+  const figurePath = join(directory, "figure.svg");
+  const regionPath = join(directory, "regions.json");
+  await writeFile(figurePath, svg + "\n");
+  await writeFile(regionPath, JSON.stringify(regions, null, 2) + "\n");
+  const result = spawnSync(process.execPath, [
+    compare, join(root, reference), figurePath, directory, ...fonts, "--regions", regionPath
+  ], {stdio: "inherit"});
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error("Comparison failed");
+  const {global, regions: regionScores, referenceDimensions} = await readJSON<ComparisonMetrics>(join(directory, "metrics.json"));
+  console.log(`${id}  ${scores(global)}`);
+  for (const [name, region] of Object.entries(regionScores)) console.log(`  ${name}  ${scores(region)}`);
+  if (regression) {
+    if (!minimumInkIoU) throw new Error("No regression baseline for this case");
+    const measured: Record<string, ComparisonMetrics["global"]> = {global, ...regionScores};
+    for (const [name, minimum] of Object.entries(minimumInkIoU)) {
+      const actual = measured[name]?.inkIoU;
+      if (typeof actual !== "number" || !Number.isFinite(actual) || actual < minimum) {
+        throw new Error(name + " ink IoU " + actual + " is below the recorded floor " + minimum);
+      }
+    }
+  }
+  return {id, reference, description: spec.description, ...referenceDimensions, global};
+}
+
+async function main() {
+  const {values} = parseArgs({options: {
+    only: {type: "string"}, fonts: {type: "string", multiple: true, default: []},
+    regression: {type: "boolean"},
+    help: {type: "boolean", short: "h"}
+  }});
+  if (values.help) return console.log(usage);
+  const manifest = await readJSON<ReferenceCase[]>(join(fixtures, "cases.json"));
+  const cases = values.only === undefined ? manifest : manifest.filter(item => item.id === values.only);
+  if (!cases.length) throw new Error(values.only ? `Unknown reference case "${values.only}"` : "Empty reference manifest");
+  const results: GalleryCase[] = [];
+  for (const entry of cases) {
+    try {
+      results.push(await checkCase(entry, values.fonts, values.regression));
+    } catch (error) {
+      console.error(`${entry.id}: ${error instanceof Error ? error.message : String(error)}`);
+      process.exitCode = 1;
+    }
+  }
+  if (values.only === undefined && results.length === cases.length) {
+    const gallery = await writeReferenceGallery(root, results);
+    console.log(`비교 갤러리  ${gallery}`);
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+});

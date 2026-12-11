@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 9월 경제 9번. 가격과 수량의 축에서 직선 수요·공급 곡선을 비교한다. 선분은 도판에 표시된 절편을 잇는다.",
+  "page": {"width": 392, "height": 320},
+  "plot": {"left": 67.43, "right": 262.86, "top": 86.64, "bottom": 282.11},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "data": [
+    {
+      "name": "market",
+      "values": [{"quantity": 0, "supply": 0, "demand": 12}, {"quantity": 12, "supply": 12, "demand": 0}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "quantity",
+      "type": "linear",
+      "domain": {"data": "market", "field": "quantity"},
+      "range": "plotX"
+    },
+    {
+      "name": "price",
+      "type": "linear",
+      "domain": {"data": "market", "fields": ["supply", "demand"]},
+      "range": "plotY"
+    }
+  ],
+  "config": {
+    "style": {
+      "marketLine": {"stroke": "black", "strokeWidth": 2.17},
+      "priceGrid": {"stroke": "#333", "strokeWidth": 0.85, "strokeDash": [4.04, 2.25], "strokeDashOffset": 4.22},
+      "quantityGrid": {"stroke": "#333", "strokeWidth": 0.99, "strokeDash": [3.82, 2.48], "strokeDashOffset": 4.41}
+    },
+    "text": {"fontSize": 21},
+    "axis": {"domainWidth": 1.03}
+  },
+  "marks": [
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "price",
+      "step": 2,
+      "excludeEndpoint": "min",
+      "parts": {
+        "labels": {
+          "gap": 5.1,
+          "name": "priceTicks",
+          "encode": {"fontSize": {"value": 23}, "baseline": {"value": "alphabetic"}, "dy": {"value": 6}}
+        },
+        "grid": {"style": "priceGrid"}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "quantity",
+      "step": 2,
+      "excludeEndpoint": "min",
+      "parts": {
+        "labels": {
+          "gap": 0,
+          "name": "quantityTicks",
+          "encode": {"fontSize": {"value": 22}, "baseline": {"value": "alphabetic"}, "dy": {"value": 22.5}}
+        },
+        "grid": {"style": "quantityGrid"}
+      }
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "extend": {"end": 120.25},
+      "arrow": {"length": 12.5, "width": 8.2}
+    },
+    {"type": "plotAxis", "orient": "left", "extend": {"end": 76.6}, "arrow": {"length": 12.5, "width": 8.2}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "market"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "supply"},
+      "line": {"name": "supplyLine", "style": "marketLine"},
+      "labels": {
+        "at": "last",
+        "text": {"value": "공급"},
+        "name": "supplyLabel",
+        "encode": {"dx": {"value": 4.8}, "dy": {"value": -1.9}, "align": {"value": "left"}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "market"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "demand"},
+      "line": {"name": "demandLine", "style": "marketLine"},
+      "labels": {
+        "at": "last",
+        "text": {"value": "수요"},
+        "name": "demandLabel",
+        "encode": {"dx": {"value": 4.8}, "dy": {"value": -7.4}, "align": {"value": "left"}}
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -5.4},
+          "y": {"plot": "bottom", "offset": 22.5},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantityTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "수량(백 개)"},
+          "x": {"plot": "right", "offset": 121.75},
+          "y": {"plot": "bottom", "offset": 22.5},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "priceTitle",
+      "encode": {
+        "update": {
+          "text": {"value": ["가격", "(달러)"]},
+          "x": {"plot": "left", "offset": -31},
+          "y": {"value": 26.55},
+          "align": {"value": "center"},
+          "lineHeight": {"value": 22}
+        }
+      }
+    }
+  ]
+}

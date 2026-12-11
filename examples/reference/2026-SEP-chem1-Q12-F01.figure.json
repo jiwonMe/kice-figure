@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 558, "height": 204},
+  "description": "2026학년도 9월 화학Ⅰ 12번. X, Y, Z에서 방위 양자수 l이 0 또는 1인 전자 구성비.",
+  "signals": [{"name": "pieY", "value": 84.3}, {"name": "pieRadius", "value": 72.55}],
+  "data": [
+    {
+      "name": "composition",
+      "values": [
+        {"panel": "X", "amount": 1, "quantumNumber": 1},
+        {"panel": "X", "amount": 1, "quantumNumber": 0},
+        {"panel": "Y", "amount": 1, "quantumNumber": 1},
+        {"panel": "Y", "amount": 1, "quantumNumber": 0},
+        {"panel": "Z", "amount": 1, "quantumNumber": 1},
+        {"panel": "Z", "amount": 2, "quantumNumber": 0}
+      ]
+    },
+    {
+      "name": "panels",
+      "source": "composition",
+      "transform": [{"type": "aggregate", "groupby": ["panel"], "fields": ["amount"], "ops": ["sum"], "as": ["total"]}]
+    },
+    {
+      "name": "rimDivisions",
+      "source": "panels",
+      "transform": [
+        {"type": "formula", "expr": "sequence(0,datum.total)", "as": "steps"},
+        {"type": "flatten", "fields": ["steps"], "as": ["step"]},
+        {"type": "formula", "expr": "2*PI*datum.step/datum.total", "as": "angle"}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "panel",
+      "type": "point",
+      "domain": {"data": "panels", "field": "panel"},
+      "range": [84.72, 475.71]
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "name": "pies",
+      "from": {"facet": {"name": "members", "data": "composition", "groupby": "panel"}},
+      "encode": {"update": {"x": {"scale": "panel", "field": "panel"}}},
+      "data": [
+        {
+          "name": "slices",
+          "source": "members",
+          "transform": [
+            {
+              "type": "pie",
+              "field": "amount",
+              "polar": {
+                "x": 0,
+                "y": {"signal": "pieY"},
+                "radius": {"signal": "pieRadius"},
+                "anchors": [{"as": ["labelX", "labelY"], "at": 0.48}]
+              }
+            }
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "type": "arc",
+          "name": "sectors",
+          "from": {"data": "slices"},
+          "encode": {
+            "update": {
+              "y": {"signal": "pieY"},
+              "startAngle": {"field": "startAngle"},
+              "endAngle": {"field": "endAngle"},
+              "outerRadius": {"signal": "pieRadius"},
+              "fill": {"value": "white"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 0.67}
+            }
+          }
+        },
+        {
+          "type": "arc",
+          "name": "rim",
+          "encode": {
+            "update": {
+              "y": {"signal": "pieY"},
+              "startAngle": {"value": 0},
+              "endAngle": {"signal": "2 * PI"},
+              "outerRadius": {"signal": "pieRadius"},
+              "fill": {"value": null},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 2.12}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "parts",
+          "from": {"data": "slices"},
+          "encode": {
+            "update": {
+              "text": {"signal": "'𝑙＝' + datum.quantumNumber"},
+              "x": {"field": "labelX"},
+              "y": {"field": "labelY", "offset": 8.8},
+              "fontSize": {"value": 27},
+              "align": {"value": "center"},
+              "font": {"value": "Latin Modern Math, SM JMyungJo Std"},
+              "dx": {"signal": "0.38 + abs(datum.labelY - pieY) * 0.26"},
+              "dy": {"signal": "-abs(datum.labelY - pieY) * 0.14"}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "rule",
+      "name": "rimTicks",
+      "from": {"data": "rimDivisions"},
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('panel', datum.panel) + pieRadius * sin(datum.angle)"},
+          "x2": {"signal": "scale('panel', datum.panel) + (pieRadius - 9.85) * sin(datum.angle)"},
+          "y": {"signal": "pieY - pieRadius * cos(datum.angle)"},
+          "y2": {"signal": "pieY - (pieRadius - 9.85) * cos(datum.angle)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.05}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panelNames",
+      "from": {"data": "panels"},
+      "encode": {
+        "update": {
+          "text": {"field": "panel"},
+          "x": {"scale": "panel", "field": "panel"},
+          "y": {"value": 187.8},
+          "fontSize": {"value": 28.7},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

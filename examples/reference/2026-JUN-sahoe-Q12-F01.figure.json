@@ -1,0 +1,263 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math, serif"},
+  "page": {"width": 405, "height": 187},
+  "description": "2026학년도 6월 사회·문화 12번. A·B·C의 비율을 두 시점에서 각각 왼쪽과 오른쪽으로 펼친다.",
+  "data": [
+    {
+      "name": "classes",
+      "values": [
+        {
+          "group": "A",
+          "before": 30,
+          "after": 20,
+          "labelSize": 24.95,
+          "labelDx": -0.2,
+          "labelDy": 7.2,
+          "rightGap": 6.2
+        },
+        {
+          "group": "B",
+          "before": 50,
+          "after": 30,
+          "labelSize": 23.45,
+          "labelDx": 0,
+          "labelDy": 6.94,
+          "rightGap": 4.3
+        },
+        {
+          "group": "C",
+          "before": 20,
+          "after": 50,
+          "labelSize": 21.95,
+          "labelDx": -0.75,
+          "labelDy": 7.95,
+          "rightGap": 5.2
+        }
+      ]
+    },
+    {"name": "periods", "values": [{"years": 50, "suffixX": 113.25}, {"years": 100, "suffixX": 326.25}]}
+  ],
+  "scales": [
+    {
+      "name": "rows",
+      "type": "band",
+      "domain": {"data": "classes", "field": "group"},
+      "range": [32.0, 130.12],
+      "paddingInner": 0.5
+    },
+    {"name": "before", "type": "linear", "domain": [0, 50], "range": [184.05, 68.5], "zero": false},
+    {"name": "after", "type": "linear", "domain": [0, 50], "range": [223.58, 339.48], "zero": false},
+    {
+      "name": "shade",
+      "type": "ordinal",
+      "domain": ["A", "B", "C"],
+      "range": ["#b1b1b1", "#fefefe", "#fefefe"]
+    }
+  ],
+  "marks": [
+    {
+      "name": "beforeBars",
+      "type": "interval",
+      "orient": "horizontal",
+      "from": {"data": "classes"},
+      "band": [{"scale": "rows", "field": "group"}],
+      "extent": {"scale": "before", "to": {"field": "before"}},
+      "encode": {
+        "update": {
+          "fill": {"scale": "shade", "field": "group"},
+          "stroke": {"value": "#111111"},
+          "strokeWidth": {"value": 0.9}
+        }
+      }
+    },
+    {
+      "name": "afterBars",
+      "type": "interval",
+      "orient": "horizontal",
+      "from": {"data": "classes"},
+      "band": [{"scale": "rows", "field": "group"}],
+      "extent": {"scale": "after", "to": {"field": "after"}},
+      "encode": {
+        "update": {
+          "fill": {"scale": "shade", "field": "group"},
+          "stroke": {"value": "#111111"},
+          "strokeWidth": {"value": 0.9}
+        }
+      }
+    },
+    {
+      "type": "hatch",
+      "name": "hatching",
+      "targets": [
+        "beforeBars",
+        "afterBars"
+      ],
+      "where": {
+        "field": "group",
+        "equal": "B"
+      },
+      "spacing": 7.665,
+      "phase": 1.3,
+      "stroke": "#080808",
+      "strokeWidth": 1.08
+    },
+    {
+      "name": "beforeSpine",
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "before", "value": 0},
+          "y": {"value": 7.7},
+          "y2": {"value": 152.35},
+          "stroke": {"value": "#222222"},
+          "strokeWidth": {"value": 1.15}
+        }
+      }
+    },
+    {
+      "name": "beforeFoot",
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "before", "value": 0},
+          "x2": {"value": 10.6},
+          "y": {"value": 152.26},
+          "stroke": {"value": "#333333"},
+          "strokeWidth": {"value": 0.94}
+        }
+      }
+    },
+    {
+      "name": "beforeUnit",
+      "type": "text",
+      "anchor": {"mark": "beforeBars", "gap": 6},
+      "encode": {
+        "update": {
+          "font": {"value": "Georgia, serif"},
+          "fill": {"value": "#080808"},
+          "align": {"value": "right"},
+          "text": {"value": "%"},
+          "baseline": {"value": "middle"},
+          "dy": {"value": 1.2},
+          "fontSize": {"value": 20.05}
+        }
+      }
+    },
+    {
+      "name": "beforeShares",
+      "type": "text",
+      "anchor": {"mark": "beforeUnit", "at": "start", "gap": 1.16},
+      "encode": {
+        "update": {
+          "fill": {"value": "#080808"},
+          "align": {"value": "right"},
+          "text": {"field": "datum.before"},
+          "fontSize": {"value": 20.75}
+        }
+      }
+    },
+    {
+      "name": "afterSpine",
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "after", "value": 0},
+          "y": {"value": 7.7},
+          "y2": {"value": 152.35},
+          "stroke": {"value": "#222222"},
+          "strokeWidth": {"value": 1.15}
+        }
+      }
+    },
+    {
+      "name": "afterFoot",
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "after", "value": 0},
+          "x2": {"value": 395.6},
+          "y": {"value": 152.26},
+          "stroke": {"value": "#333333"},
+          "strokeWidth": {"value": 0.94}
+        }
+      }
+    },
+    {
+      "name": "afterShares",
+      "type": "text",
+      "anchor": {"mark": "afterBars", "dx": {"signal": "datum.rightGap + 0.8"}},
+      "encode": {
+        "update": {
+          "fill": {"value": "#080808"},
+          "align": {"value": "left"},
+          "text": {"field": "after"},
+          "baseline": {"value": "middle"},
+          "dy": {"value": 1.2},
+          "fontSize": {"value": 20}
+        }
+      }
+    },
+    {
+      "name": "afterUnit",
+      "type": "text",
+      "anchor": {"mark": "afterShares", "at": "end", "gap": 1.61},
+      "encode": {
+        "update": {
+          "font": {"value": "Georgia, serif"},
+          "fill": {"value": "#080808"},
+          "align": {"value": "left"},
+          "text": {"value": "%"},
+          "fontSize": {"value": 20.05}
+        }
+      }
+    },
+    {
+      "name": "classLabels",
+      "type": "text",
+      "anchor": {"mark": "beforeBars"},
+      "encode": {
+        "update": {
+          "font": {"value": "kice:math"},
+          "fill": {"value": "#080808"},
+          "align": {"value": "center"},
+          "text": {"field": "group"},
+          "x": {"value": 203.25},
+          "dx": {"field": "labelDx"},
+          "dy": {"field": "labelDy"},
+          "fontSize": {"field": "labelSize"}
+        }
+      }
+    },
+    {
+      "name": "periodLabels",
+      "type": "text",
+      "from": {"data": "periods"},
+      "encode": {
+        "update": {
+          "font": {"value": "kice:math"},
+          "fill": {"value": "#080808"},
+          "align": {"value": "right"},
+          "text": {"signal": "'t+' + datum.years"},
+          "x": {"field": "suffixX"},
+          "y": {"value": 172.65},
+          "fontSize": {"value": 22}
+        }
+      }
+    },
+    {
+      "name": "yearUnit",
+      "type": "text",
+      "anchor": {"mark": "periodLabels", "dy": 0.1},
+      "encode": {
+        "update": {
+          "fill": {"value": "#080808"},
+          "align": {"value": "left"},
+          "text": {"value": "년"},
+          "fontSize": {"value": 20.65}
+        }
+      }
+    }
+  ]
+}

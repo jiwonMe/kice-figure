@@ -1,0 +1,52 @@
+{
+  "name": "kice-figure",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./schema/figure-v1.schema.json": "./schema/figure-v1.schema.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build",
+    "precompile": "npm run --silent build",
+    "compile": "node dist/cli/figure.js compile",
+    "prerender": "npm run --silent build",
+    "render": "node dist/cli/figure.js render",
+    "prevalidate": "npm run --silent build",
+    "validate": "node dist/cli/figure.js validate",
+    "preschema:build": "npm run --silent build",
+    "schema:build": "node dist/scripts/build-schema.js",
+    "precheck:references": "npm run --silent build",
+    "check:references": "node dist/scripts/check-references.js",
+    "pretest": "npm run --silent build",
+    "test": "node --test \"dist/test/*.test.js\""
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "ajv": "8.20.0",
+    "vega": "6.4.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "24.19.5",
+    "@types/pngjs": "6.0.5",
+    "pngjs": "7.0.0",
+    "typescript": "5.9.3"
+  },
+  "optionalDependencies": {
+    "canvas": "3.2.5"
+  },
+  "types": "./dist/src/index.d.ts",
+  "files": [
+    "dist/src",
+    "dist/cli",
+    "schema",
+    "examples",
+    "THIRD_PARTY_NOTICES.md"
+  ]
+}

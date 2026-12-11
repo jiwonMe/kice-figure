@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 225, "height": 177},
+  "description": "2024-CSAT-physics2-Q05-F05 · 시간에 따른 힘의 크기. 세로축은 인쇄된 눈금값이 없어 처음 힘의 크기를 1로 두었다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 34.5, "right": 176, "top": 49.05, "bottom": 136.17},
+  "config": {
+    "axis": {"domainWidth": 1},
+    "style": {
+      "number": {"fontSize": 27},
+      "math": {"font": "kice:math", "fontSize": 29.5},
+      "variable": {"font": "Latin Modern Math", "fontSize": 28},
+      "projection": {"stroke": "black", "strokeWidth": 0.75, "strokeDash": [4.7, 2.8]},
+      "curve": {"stroke": "black", "strokeWidth": 2.65}
+    }
+  },
+  "data": [
+    {
+      "name": "forceHistory",
+      "values": [{"time": 0, "force": 1}, {"time": 1, "force": 0}, {"time": 3, "force": 1}]
+    },
+    {
+      "name": "lastReading",
+      "source": "forceHistory",
+      "transform": [{"type": "filter", "expr": "datum.time === 3"}]
+    },
+    {"name": "times", "source": "forceHistory", "transform": [{"type": "filter", "expr": "datum.time > 0"}]}
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": [0, 3], "range": "plotX", "zero": false},
+    {"name": "force", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "name": "timeAxis", "orient": "bottom", "arrow": true, "extend": {"end": 38}},
+    {"type": "plotAxis", "name": "verticalAxis", "orient": "left", "arrow": true, "extend": {"end": 39.05}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "lastReading"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "force", "field": "force"},
+      "projections": {
+        "bottom": {"name": "finalTime", "style": "projection", "encode": {"strokeDashOffset": {"value": 0.5}}},
+        "left": {"name": "initialLevel", "style": "projection", "encode": {"strokeDashOffset": {"value": 1.5}}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "forceHistory"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "force", "field": "force"},
+      "line": {"name": "forceCurve", "style": "curve"}
+    },
+    {
+      "type": "text",
+      "name": "timeLabels",
+      "from": {"data": "times"},
+      "style": "math",
+      "encode": {
+        "update": {
+          "text": {"signal": "(datum.time === 1 ? '' : datum.time) + '*t*_0'"},
+          "x": {"scale": "time", "field": "time", "offset": -0.5},
+          "y": {"plot": "bottom", "offset": 25.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "forceTitle",
+      "style": "variable",
+      "encode": {
+        "update": {
+          "text": {"value": "𝐹"},
+          "x": {"plot": "left", "offset": -8.25},
+          "y": {"plot": "bottom", "offset": -105.92},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "style": "variable",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡"},
+          "x": {"plot": "left", "offset": 170.75},
+          "y": {"plot": "bottom", "offset": 24.33},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "style": "number",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -5.5},
+          "y": {"plot": "bottom", "offset": 20.8},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

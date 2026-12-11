@@ -1,0 +1,220 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 6월 경제 16번. 가격과 수량의 축에서 직선 수요·공급 곡선을 비교한다. 선분은 도판에 표시된 절편을 잇는다.",
+  "page": {"width": 407, "height": 305},
+  "plot": {"left": 64.44, "right": 255.96, "top": 76.89, "bottom": 268.65},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "market",
+      "values": [{"quantity": 0, "supply": 0, "demand": 100}, {"quantity": 100, "supply": 100, "demand": 0}]
+    },
+    {"name": "levels", "values": [{"price": 20, "caption": "국제 가격"}]},
+    {
+      "name": "crossings",
+      "values": [
+        {"curve": "supply", "price": 50},
+        {"curve": "supply", "price": 40},
+        {"curve": "demand", "price": 40},
+        {"curve": "supply", "price": 30},
+        {"curve": "demand", "price": 30},
+        {"curve": "supply", "price": 20},
+        {"curve": "demand", "price": 20}
+      ]
+    },
+    {
+      "name": "positions",
+      "source": "crossings",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "marketStart && marketEnd && marketStart[datum.curve] !== marketEnd[datum.curve] && inrange(datum.price, extent([marketStart[datum.curve], marketEnd[datum.curve]]))"
+        },
+        {
+          "type": "formula",
+          "expr": "marketStart.quantity + (datum.price - marketStart[datum.curve]) * (marketEnd.quantity - marketStart.quantity) / (marketEnd[datum.curve] - marketStart[datum.curve])",
+          "as": "quantity"
+        }
+      ]
+    },
+    {
+      "name": "priceGuides",
+      "source": "positions",
+      "transform": [
+        {"type": "filter", "expr": "!indata('levels', 'price', datum.price)"},
+        {
+          "type": "aggregate",
+          "groupby": ["price"],
+          "fields": ["quantity"],
+          "ops": ["max"],
+          "as": ["quantity"]
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "quantity",
+      "type": "linear",
+      "domain": {"data": "market", "field": "quantity"},
+      "range": "plotX"
+    },
+    {
+      "name": "price",
+      "type": "linear",
+      "domain": {"data": "market", "fields": ["supply", "demand"]},
+      "range": "plotY"
+    }
+  ],
+  "config": {
+    "style": {
+      "marketLine": {"stroke": "black", "strokeWidth": 1.93},
+      "priceGrid": {"stroke": "#333", "strokeWidth": 1.17, "strokeDash": [4.96, 2.55], "strokeDashOffset": 7.37},
+      "quantityGrid": {"stroke": "#333", "strokeWidth": 1.28, "strokeDash": [4.88, 2.7], "strokeDashOffset": 0.33}
+    },
+    "text": {"fontSize": 20},
+    "axis": {"domainWidth": 1.03}
+  },
+  "marks": [
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "price",
+      "values": [20, 30, 40, 50, 100],
+      "parts": {
+        "labels": {
+          "gap": 5.7,
+          "name": "priceTicks",
+          "encode": {"baseline": {"value": "alphabetic"}, "dy": {"value": 6}}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "quantity",
+      "step": 20,
+      "excludeEndpoint": "min",
+      "parts": {
+        "labels": {
+          "gap": 0,
+          "name": "quantityTicks",
+          "encode": {"baseline": {"value": "alphabetic"}, "dy": {"value": 22}}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "priceLines",
+      "from": {"data": "levels"},
+      "encode": {
+        "update": {
+          "x": {"plot": "left"},
+          "x2": {"plot": "right", "offset": 24},
+          "y": {"scale": "price", "field": "price"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "priceLineLabels",
+      "from": {"data": "levels"},
+      "encode": {
+        "update": {
+          "text": {"field": "caption"},
+          "x": {"plot": "right", "offset": 29.5},
+          "y": {"scale": "price", "field": "price"},
+          "align": {"value": "left"},
+          "dy": {"value": 5.0}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "positions"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "price"},
+      "projections": {"bottom": {"style": "quantityGrid"}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "priceGuides"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "price"},
+      "projections": {"left": {"style": "priceGrid"}}
+    },
+    {"type": "plotAxis", "orient": "bottom", "extend": {"end": 141}, "arrow": {"length": 12.5, "width": 8.2}},
+    {"type": "plotAxis", "orient": "left", "extend": {"end": 68.05}, "arrow": {"length": 12.5, "width": 8.2}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "market"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "supply"},
+      "line": {"name": "supplyLine", "style": "marketLine"},
+      "labels": {
+        "at": "last",
+        "text": {"value": "국내 공급"},
+        "name": "supplyLabel",
+        "encode": {"dx": {"value": 4.8}, "dy": {"value": -2}, "align": {"value": "left"}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "market"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "demand"},
+      "line": {"name": "demandLine", "style": "marketLine"},
+      "labels": {
+        "at": "first",
+        "text": {"value": "국내 수요"},
+        "name": "demandLabel",
+        "encode": {"dx": {"value": 7.0}, "dy": {"value": -2}, "align": {"value": "left"}}
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -5.4},
+          "y": {"plot": "bottom", "offset": 22.5},
+          "align": {"value": "right"},
+          "fontSize": {"value": 21}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantityTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "수량(만 개)"},
+          "x": {"plot": "right", "offset": 144},
+          "y": {"plot": "bottom", "offset": 21.5},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "priceTitle",
+      "encode": {
+        "update": {
+          "text": {"value": ["가격", "(달러)"]},
+          "x": {"plot": "left", "offset": -30.5},
+          "y": {"value": 25.15},
+          "align": {"value": "center"},
+          "lineHeight": {"value": 22}
+        }
+      }
+    }
+  ],
+  "signals": [
+    {"name": "marketStart", "update": "merge({}, data('market')[0])"},
+    {"name": "marketEnd", "update": "merge({}, peek(data('market')))"}
+  ]
+}

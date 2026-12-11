@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 715, "height": 218},
+  "description": "2027학년도 6월 정치와 법 5번. 두 조사에서 1지역 희망, 2지역 희망, 무응답의 비율을 비교한다.",
+  "plot": {"left": 142.65, "top": 10.4, "right": 705.3, "bottom": 162.6},
+  "data": [
+    {
+      "name": "surveys",
+      "values": [
+        {
+          "survey": "A의 조사 결과",
+          "1지역 희망": 71,
+          "2지역 희망": 18,
+          "무응답": 11
+        },
+        {
+          "survey": "B의 조사 결과",
+          "1지역 희망": 14,
+          "2지역 희망": 73,
+          "무응답": 13
+        }
+      ]
+    },
+    {
+      "name": "shares",
+      "source": "surveys",
+      "transform": [{"type": "fold", "fields": ["1지역 희망", "2지역 희망", "무응답"], "as": ["response", "rate"]}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "survey",
+      "type": "band",
+      "domain": {"data": "surveys", "field": "survey"},
+      "range": [17.55, 155.55],
+      "paddingInner": 0.295
+    },
+    {
+      "name": "response",
+      "type": "band",
+      "domain": {"data": "shares", "field": "response"},
+      "range": {"band": "survey"}
+    },
+    {"name": "rate", "type": "linear", "domain": [0, 80], "range": "plotX"},
+    {
+      "name": "ink",
+      "type": "ordinal",
+      "domain": {"data": "shares", "field": "response"},
+      "range": ["#fefefe", "#b1b1b1", "#656565"]
+    }
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "name": "grid",
+      "part": "grid",
+      "scale": "rate",
+      "orient": "top",
+      "step": 10,
+      "interior": true,
+      "encode": {
+        "update": {
+          "stroke": {"value": "#444444"},
+          "strokeWidth": {"value": 0.9},
+          "strokeDash": {"value": [3.8, 2.55]},
+          "strokeDashOffset": {"value": 2.0}
+        }
+      }
+    },
+    {
+      "type": "plotFrame",
+      "name": "plotBorder",
+      "encode": {"update": {"stroke": {"value": "#333333"}, "strokeWidth": {"value": 0.9}}}
+    },
+    {
+      "type": "interval",
+      "name": "bars",
+      "orient": "horizontal",
+      "from": {"data": "shares"},
+      "band": [{"scale": "survey", "field": "survey"}, {"scale": "response", "field": "response"}],
+      "extent": {"scale": "rate", "to": {"field": "rate"}},
+      "encode": {
+        "update": {
+          "stroke": {"value": "#222222"},
+          "strokeWidth": {"value": 0.9},
+          "fill": {"scale": "ink", "field": "response"}
+        }
+      }
+    },
+    {
+      "name": "barLabels",
+      "type": "text",
+      "anchor": {"mark": "bars", "gap": 4.7},
+      "encode": {
+        "update": {
+          "text": {"field": "rate"},
+          "fontSize": {"value": 20.225},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "dy": {"signal": "datum.response === '1지역 희망' ? -0.3 : 2"}
+        }
+      }
+    },
+    {
+      "name": "labelPaper",
+      "type": "rect",
+      "anchor": {"mark": "barLabels", "at": "bounds", "padding": {"left": 3.7, "right": 18}}
+    },
+    {
+      "name": "percentSigns",
+      "type": "text",
+      "anchor": {"mark": "barLabels", "at": "end", "dx": 0.3, "dy": -0.5},
+      "encode": {
+        "update": {
+          "text": {"value": "%"},
+          "font": {"value": "SM JMyungJo Std, SM중명조 Std, serif"},
+          "fontSize": {"value": 17.25},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "name": "surveyLabels",
+      "type": "text",
+      "from": {"data": "surveys"},
+      "anchor": {"mark": "bars", "at": "start", "bandLevel": 0, "dx": -6.65, "dy": 6.9},
+      "encode": {"update": {"text": {"field": "survey"}, "fontSize": {"value": 21.25}, "align": {"value": "right"}}}
+    },
+    {
+      "name": "zero",
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -0.65},
+          "y": {"value": 184.5},
+          "fontSize": {"value": 20.925},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "swatchLegend",
+      "name": "legendSwatches",
+      "fillScale": "ink",
+      "x": 288.3,
+      "y": {"plot": "bottom", "offset": 35.0},
+      "direction": "horizontal",
+      "step": 159.85,
+      "symbol": {"width": 20.2, "height": 20.1, "stroke": "#333333", "strokeWidth": 0.85},
+      "label": {"name": "legendLabels", "font": "kice:gothic", "fontSize": 21, "gap": 3.9, "dy": 5.9}
+    }
+  ]
+}

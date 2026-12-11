@@ -1,0 +1,165 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "config": {"axis": {"domainWidth": 1.15}},
+  "page": {"width": 444, "height": 195},
+  "description": "2024학년도 수능 생명과학Ⅰ 15번. 세포 ㉠·㉡·㉢에서 ⓐ~ⓓ의 세포 1개당 DNA 상대량을 비교한다. 각 세포의 네 자리를 묶음선으로 표시하며 ⓑ는 사선 무늬이다.",
+  "data": [
+    {
+      "name": "cells",
+      "values": [
+        {"cell": "㉠", "ⓐ": 1, "ⓑ": 0, "ⓒ": 2, "ⓓ": 1},
+        {"cell": "㉡", "ⓐ": 0, "ⓑ": 0, "ⓒ": 1, "ⓓ": 1},
+        {"cell": "㉢", "ⓐ": 2, "ⓑ": 0, "ⓒ": 2, "ⓓ": 0}
+      ]
+    },
+    {
+      "name": "alleles",
+      "values": [
+        {"allele": "ⓐ", "fill": "#4b4b4b"},
+        {"allele": "ⓑ", "fill": "#fefefe"},
+        {"allele": "ⓒ", "fill": "#cacaca"},
+        {"allele": "ⓓ", "fill": "#fefefe"}
+      ]
+    },
+    {
+      "name": "readings",
+      "source": "cells",
+      "transform": [{"type": "fold", "fields": ["ⓐ", "ⓑ", "ⓒ", "ⓓ"], "as": ["allele", "amount"]}]
+    }
+  ],
+  "plot": {"left": 86.48, "right": 372.6, "top": 41.55, "bottom": 142.55},
+  "scales": [
+    {
+      "name": "cell",
+      "type": "band",
+      "domain": {"data": "cells", "field": "cell"},
+      "range": [116.36, 359.52],
+      "paddingInner": 0.3375
+    },
+    {"name": "slot", "type": "band", "domain": {"data": "alleles", "field": "allele"}, "range": {"band": "cell"}},
+    {"name": "amount", "type": "linear", "domain": [0, 2], "range": "plotY"},
+    {
+      "name": "ink",
+      "type": "ordinal",
+      "domain": {"data": "alleles", "field": "allele"},
+      "range": {"signal": "pluck(data('alleles'), 'fill')"}
+    }
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "bars",
+      "from": {"data": "readings"},
+      "band": [{"scale": "cell", "field": "cell"}, {"scale": "slot", "field": "allele"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {
+        "update": {
+          "fill": {"scale": "ink", "field": "allele"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.05}
+        }
+      }
+    },
+    {"type": "plotAxis", "name": "baseline", "orient": "bottom", "extend": {"start": 0.5}},
+    {"type": "plotAxis", "name": "spine", "orient": "left", "extend": {"end": 29.55}, "arrow": {"name": "arrow"}},
+    {
+      "type": "plotGuide",
+      "name": "ticks",
+      "orient": "left",
+      "part": "ticks",
+      "scale": "amount",
+      "values": [1, 2],
+      "size": 7.9
+    },
+    {
+      "type": "plotGuide",
+      "name": "numberLabels",
+      "orient": "left",
+      "part": "labels",
+      "scale": "amount",
+      "step": 1,
+      "gap": 6.5,
+      "encode": {
+        "update": {
+          "fontSize": {"value": 27.5},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": 6.6}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "perCell",
+      "text": "세포 1개당",
+      "x": 22.175,
+      "y": 29.55,
+      "fontSize": 23.25,
+      "lineHeight": 21.3,
+      "wordGap": 13.8,
+      "font": "kice:gothic"
+    },
+    {
+      "type": "verticalText",
+      "name": "dnaAmount",
+      "text": "DNA 상대량",
+      "x": 47.725,
+      "y": 28.4,
+      "fontSize": 23.25,
+      "lineHeight": 21,
+      "wordGap": 8.125,
+      "font": "kice:gothic"
+    },
+    {
+      "type": "path",
+      "name": "categoryBrackets",
+      "from": {"data": "cells"},
+      "encode": {
+        "update": {
+          "x": {"scale": "cell", "field": "cell"},
+          "y": {"plot": "bottom", "offset": 3.55},
+          "path": {"signal": "\"M0,0v4.35h\"+bandwidth(\"cell\")+\"v-4.35\""},
+          "stroke": {"value": "#262626"},
+          "strokeWidth": {"value": 0.75}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "categories",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "cell",
+      "values": "domain",
+      "gap": 33.9,
+      "encode": {
+        "update": {
+          "baseline": {"value": "alphabetic"},
+          "font": {"value": "kice:serif"},
+          "fontSize": {"value": 30.25},
+          "dx": {"value": -0.25}
+        }
+      }
+    },
+    {
+      "type": "swatchLegend",
+      "name": "legendKeys",
+      "field": "allele",
+      "fillScale": "ink",
+      "x": 384.72,
+      "y": 32.37,
+      "step": 32.15,
+      "symbol": {"width": 15.45, "height": 15.85, "strokeWidth": 1.15},
+      "label": {"name": "legendText", "font": "kice:serif", "fontSize": 30, "gap": 5.35, "dy": 8.5}
+    },
+    {
+      "type": "hatch",
+      "name": "stripedSeries",
+      "targets": ["bars", "legendKeys"],
+      "where": {"field": "allele", "equal": "ⓑ"},
+      "spacing": 8.5,
+      "phase": 1,
+      "strokeWidth": 1.75
+    }
+  ]
+}

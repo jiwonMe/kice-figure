@@ -1,0 +1,188 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 457, "height": 315},
+  "description": "2026학년도 6월 세계지리 18번. 두 시기의 (가)·(나)·(다) 연평균 도시 인구 증가율(%). 원본에 개별 수치가 없어 막대 끝을 축에 투영해 근삿값을 읽었다.",
+  "plot": {"left": 50.75, "top": 39.45, "right": 448.8, "bottom": 279.95},
+  "data": [
+    {
+      "name": "periods",
+      "values": [
+        {"(가)": 6.32, "(나)": 4.62, "(다)": 0.45, "fromYear": 1955, "toYear": 1960},
+        {"(가)": 5.22, "(나)": 1.74, "(다)": 0.9, "fromYear": 2015, "toYear": 2020}
+      ],
+      "transform": [{"type": "formula", "expr": "datum.fromYear + '~' + datum.toYear + '년'", "as": "period"}]
+    },
+    {
+      "name": "rates",
+      "source": "periods",
+      "transform": [{"type": "fold", "fields": ["(가)", "(나)", "(다)"], "as": ["country", "rate"]}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "period",
+      "type": "band",
+      "domain": {"data": "periods", "field": "period"},
+      "range": "plotX",
+      "paddingInner": 0.284,
+      "paddingOuter": 0.142
+    },
+    {
+      "name": "country",
+      "type": "band",
+      "domain": {"data": "rates", "field": "country"},
+      "range": {"band": "period"},
+      "paddingInner": 0.14
+    },
+    {"name": "rate", "type": "linear", "domain": [0, 7], "range": "plotY"},
+    {
+      "name": "ink",
+      "type": "ordinal",
+      "domain": {"data": "rates", "field": "country"},
+      "range": ["#999999", "#4b4b4b", "#ffffff"]
+    }
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "name": "grid",
+      "part": "grid",
+      "scale": "rate",
+      "orient": "left",
+      "step": 1,
+      "interior": true,
+      "encode": {
+        "update": {
+          "stroke": {"value": "#252525"},
+          "strokeWidth": {"value": 0.85},
+          "strokeDash": {"value": [3.9, 2.37]},
+          "strokeDashOffset": {"value": 1.85},
+          "y": {"scale": "rate", "field": "value", "offset": -0.65}
+        }
+      }
+    },
+    {
+      "type": "plotFrame",
+      "name": "plotBorder",
+      "encode": {"update": {"stroke": {"value": "#333333"}, "strokeWidth": {"value": 0.9}}}
+    },
+    {
+      "type": "interval",
+      "name": "bars",
+      "from": {"data": "rates"},
+      "band": [{"scale": "period", "field": "period"}, {"scale": "country", "field": "country"}],
+      "extent": {"scale": "rate", "to": {"field": "rate"}},
+      "encode": {
+        "update": {
+          "stroke": {"value": "#222222"},
+          "strokeWidth": {"value": 0.9},
+          "fill": {"scale": "ink", "field": "country"}
+        }
+      }
+    },
+    {
+      "name": "countryLabels",
+      "type": "text",
+      "anchor": {"mark": "bars", "gap": 11, "dx": 0.5},
+      "encode": {
+        "update": {
+          "text": {"field": "country"},
+          "font": {"value": "kice:serif"},
+          "fontSize": {"value": 25.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "name": "labelPaper",
+      "type": "rect",
+      "anchor": {
+        "mark": "countryLabels",
+        "at": "bounds",
+        "padding": {"left": -0.46, "right": -1.46, "bottom": 4.6}
+      },
+      "encode": {"update": {"fill": {"value": "white"}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "rateLabels",
+      "part": "labels",
+      "scale": "rate",
+      "orient": "left",
+      "step": 1,
+      "gap": 5.05,
+      "encode": {
+        "update": {
+          "fontSize": {"value": 22.675},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": 5.2}
+        }
+      }
+    },
+    {
+      "name": "startYears",
+      "type": "text",
+      "from": {"data": "periods"},
+      "anchor": {"mark": "bars", "at": "start", "bandLevel": 0, "dx": -35, "dy": 20.65},
+      "encode": {
+        "update": {
+          "text": {"field": "fromYear"},
+          "fontSize": {"value": 22.75},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "name": "rangeSigns",
+      "type": "text",
+      "anchor": {"mark": "startYears", "gap": 2.55, "dy": -2.1},
+      "encode": {
+        "update": {"text": {"value": "~"}, "font": {"value": "kice:math"}, "fontSize": {"value": 18.5}}
+      }
+    },
+    {
+      "name": "endYears",
+      "type": "text",
+      "from": {"data": "periods"},
+      "anchor": {"mark": "bars", "at": "start", "bandLevel": 0, "dx": 16.5, "dy": 20.65},
+      "encode": {
+        "update": {
+          "text": {"field": "toYear"},
+          "fontSize": {"value": 22.75},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "name": "yearUnit",
+      "type": "text",
+      "anchor": {"mark": "endYears", "gap": 1.27, "dy": -0.1},
+      "encode": {"update": {"text": {"value": "년"}, "fontSize": {"value": 20.125}}}
+    },
+    {
+      "type": "verticalText",
+      "name": "title",
+      "text": "연평균 도시 인구 증가율",
+      "x": {"plot": "left", "offset": -34.25},
+      "y": {"plot": "top", "offset": 25.05},
+      "fontSize": 20.1,
+      "lineHeight": 20,
+      "wordGap": 7.66666667
+    },
+    {
+      "name": "unit",
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 40.5},
+          "y": {"value": 23},
+          "font": {"value": "SM JMyungJo Std, SM중명조 Std, serif"},
+          "fontSize": {"value": 16.625},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

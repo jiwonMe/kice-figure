@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 186, "height": 180},
+  "description": "2026학년도 6월 생명과학Ⅰ 9번. Ⅰ~Ⅲ의 뼈 생장. 눈금이 생략되어 Ⅲ을 1로 놓고 상대 높이를 추정했다.",
+  "plot": {"left": 60.75, "right": 174.2, "top": 11.88, "bottom": 134.8},
+  "data": [
+    {
+      "name": "observations",
+      "values": [{"category": "Ⅰ", "relative": 0.9}, {"category": "Ⅱ", "relative": 0.452}, {"category": "Ⅲ", "relative": 1}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.392,
+      "paddingOuter": 0.388
+    },
+    {"name": "relative", "type": "linear", "domain": [0, 1.305], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "relative", "to": {"field": "relative"}},
+      "encode": {"update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotAxis", "name": "baseline", "orient": "bottom", "strokeWidth": 1.05},
+    {"type": "plotAxis", "name": "axis", "orient": "left", "strokeWidth": 1.33, "arrow": true},
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -4.7},
+          "y": {"plot": "bottom", "offset": 7.1},
+          "fontSize": {"value": 25},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "categories",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "category",
+      "values": "domain",
+      "gap": 28.5,
+      "encode": {
+        "update": {"fontSize": {"value": 26}, "baseline": {"value": "alphabetic"}, "font": {"value": "KoPubWorldBatang"}}
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "variable",
+      "text": "뼈 생장",
+      "x": 19.9,
+      "y": 33,
+      "fontSize": 24.5,
+      "lineHeight": 23.9,
+      "wordGap": 8.6
+    },
+    {
+      "type": "verticalText",
+      "name": "relative",
+      "text": "상댓값",
+      "x": 42.9,
+      "y": 37.15,
+      "fontSize": 23.7,
+      "lineHeight": 23.95,
+      "parentheses": true
+    }
+  ]
+}

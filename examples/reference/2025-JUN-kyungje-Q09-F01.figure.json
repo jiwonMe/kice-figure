@@ -1,0 +1,194 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 570, "height": 408},
+  "description": "2025학년도 6월 경제 9번. 금융 상품 A와 B의 안전성·유동성·수익성을 세 축에서 비교한다. 수치 눈금이 없어 원점에서 화살촉까지를 1로 둔 상대 거리로 옮겼다.",
+  "signals": [
+    {"name": "originX", "value": 226.43},
+    {"name": "originY", "value": 240.14},
+    {"name": "axisRadius", "value": 208.1}
+  ],
+  "data": [
+    {
+      "name": "traits",
+      "values": [
+        {"trait": "안전성", "A": 0.75, "B": 0.25},
+        {"trait": "유동성", "A": 0.75, "B": 0.25},
+        {"trait": "수익성", "A": 0.25, "B": 0.75}
+      ]
+    },
+    {
+      "name": "axes",
+      "source": "traits",
+      "transform": [
+        {"type": "formula", "expr": "scale('angle',datum.trait)", "as": "radians"},
+        {"type": "formula", "expr": "sin(datum.radians)", "as": "ux"},
+        {"type": "formula", "expr": "-cos(datum.radians)", "as": "uy"},
+        {"type": "formula", "expr": "originX + axisRadius * datum.ux", "as": "tipX"},
+        {"type": "formula", "expr": "originY + axisRadius * datum.uy", "as": "tipY"}
+      ]
+    },
+    {
+      "name": "ratings",
+      "source": "axes",
+      "transform": [{"type": "fold", "fields": ["A", "B"], "as": ["series", "relativeLevel"]}]
+    },
+    {"name": "series", "source": "ratings", "transform": [{"type": "aggregate", "groupby": ["series"]}]}
+  ],
+  "scales": [
+    {
+      "name": "angle",
+      "type": "band",
+      "domain": {"data": "traits", "field": "trait"},
+      "range": [0, {"signal": "2*PI"}]
+    },
+    {
+      "name": "dash",
+      "type": "ordinal",
+      "domain": {"data": "series", "field": "series"},
+      "range": [[], [5.4, 2.2]]
+    },
+    {
+      "name": "keyRow",
+      "type": "point",
+      "domain": {"data": "series", "field": "series"},
+      "range": [324.85, 348.5]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "name": "radialAxes",
+      "from": {"data": "axes"},
+      "encode": {
+        "update": {
+          "x": {"signal": "originX"},
+          "y": {"signal": "originY"},
+          "x2": {"field": "tipX"},
+          "y2": {"field": "tipY"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "name": "axisTips",
+      "from": {"data": "axes"},
+      "x": {"field": "tipX"},
+      "y": {"field": "tipY"},
+      "direction": {"signal": "datum.radians * 180 / PI"},
+      "shape": "curved",
+      "width": 8.5,
+      "length": 13.2
+    },
+    {
+      "type": "group",
+      "name": "profiles",
+      "from": {"facet": {"name": "vertices", "data": "ratings", "groupby": "series"}},
+      "marks": [
+        {
+          "type": "line",
+          "name": "profile",
+          "from": {"data": "vertices"},
+          "encode": {
+            "update": {
+              "x": {"signal": "originX + datum.relativeLevel * axisRadius * datum.ux"},
+              "y": {"signal": "originY + datum.relativeLevel * axisRadius * datum.uy"},
+              "interpolate": {"value": "linear-closed"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 2.25},
+              "strokeDash": {"scale": "dash", "field": "series"}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "traitNames",
+      "from": {"data": "axes"},
+      "encode": {
+        "update": {
+          "text": {"field": "trait"},
+          "x": {"signal": "datum.tipX + min(0, 3*datum.ux)"},
+          "y": {"signal": "datum.uy < 0 ? datum.tipY - 6.25 : datum.tipY + 19.3"},
+          "fontSize": {"value": 20.9},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "O"},
+          "x": {"signal": "originX"},
+          "y": {"signal": "originY+19.7"},
+          "fontSize": {"value": 21.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "legendBox",
+      "encode": {
+        "update": {
+          "x": {"value": 464.4},
+          "x2": {"value": 559.6},
+          "y": {"value": 307.5},
+          "y2": {"value": 365.8},
+          "fill": {"value": "transparent"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.82}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "lineKeys",
+      "from": {"data": "series"},
+      "encode": {
+        "update": {
+          "x": {"value": 475.3},
+          "x2": {"value": 527.4},
+          "y": {"scale": "keyRow", "field": "series"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.25},
+          "strokeDash": {"scale": "dash", "field": "series"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "seriesNames",
+      "from": {"data": "series"},
+      "encode": {
+        "update": {
+          "text": {"field": "series"},
+          "x": {"value": 540.65},
+          "y": {"scale": "keyRow", "field": "series", "offset": 6.35},
+          "fontSize": {"value": 22.0},
+          "align": {"value": "center"},
+          "font": {"value": "Latin Modern Math"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "note",
+      "encode": {
+        "update": {
+          "text": {"value": "* O에서 멀어질수록 정도가 큼."},
+          "x": {"value": 12.1},
+          "y": {"value": 394.65},
+          "fontSize": {"value": 17.0},
+          "align": {"value": "left"},
+          "font": {"value": "AppleGothic, Noto Sans KR, sans-serif"}
+        }
+      }
+    }
+  ]
+}

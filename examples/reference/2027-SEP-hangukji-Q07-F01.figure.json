@@ -1,0 +1,292 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 737, "height": 323},
+  "description": "2027학년도 9월 한국지리 7번. 권역을 같은 크기의 직사각형으로 두고 도시별 인구 비율을 면적으로 나타냈다. 상위 세 도시의 비율로 분할선을 계산하고 기타의 몫은 100에서 차감한다.",
+  "signals": [{"name": "panelWidth", "value": 227.2}, {"name": "panelHeight", "value": 142.9}],
+  "data": [
+    {
+      "name": "regions",
+      "values": [
+        {"region": "(가)", "first": 24, "second": 19.2, "third": 13.9, "hatchPhase": 8.12},
+        {"region": "(나)", "first": 29, "second": 13, "third": 5.5, "hatchPhase": 1.6},
+        {"region": "(다)", "first": 35.5, "second": 11.6, "third": 4.7, "hatchPhase": 7.72}
+      ]
+    },
+    {
+      "name": "ranks",
+      "values": [
+        {"rank": "first",  "section": "상위 세 도시", "row": "1위",     "label": "1위",  "fill": "#d8d8d8"},
+        {"rank": "second", "section": "상위 세 도시", "row": "2·3위",   "label": "2위",  "fill": "#7e7e7e"},
+        {"rank": "third",  "section": "상위 세 도시", "row": "2·3위",   "label": "3위",  "fill": "#fefefe"},
+        {"rank": "rest",   "section": "기타",         "row": "기타",    "label": "기타", "fill": "#fefefe"}
+      ]
+    },
+    {
+      "name": "shares",
+      "source": "regions",
+      "transform": [
+        {"type": "formula", "expr": "100 - datum.first - datum.second - datum.third", "as": "rest"},
+        {"type": "fold", "fields": ["first", "second", "rest", "third"], "as": ["rank", "percent"]},
+        {"type": "lookup", "from": "ranks", "key": "rank", "fields": ["rank"], "as": ["category"]}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "panels", "type": "point", "domain": {"data": "regions", "field": "region"}, "range": [9.3, 501.85]}
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "name": "panelsByRegion",
+      "from": {"facet": {"name": "cells", "data": "shares", "groupby": "region"}},
+      "encode": {"update": {"x": {"scale": "panels", "field": "region"}, "y": {"value": 43.5}}},
+      "data": [
+        {
+          "name": "areas",
+          "source": "cells",
+          "transform": [
+            {"type": "nest", "keys": ["category.section", "category.row"]},
+            {"type": "treemap", "method": "slicedice", "field": "percent",
+             "size": [{"signal": "panelWidth"}, {"signal": "panelHeight"}]}
+          ]
+        },
+        {
+          "name": "internal",
+          "source": "areas",
+          "transform": [{"type": "filter", "expr": "datum.rank !== 'third'"}]
+        },
+        {
+          "name": "external",
+          "source": "areas",
+          "transform": [{"type": "filter", "expr": "datum.rank === 'third'"}]
+        },
+        {
+          "name": "outlined",
+          "source": "areas",
+          "transform": [{"type": "filter", "expr": "datum.rank === 'second'"}]
+        },
+        {
+          "name": "firstRank",
+          "source": "areas",
+          "transform": [{"type": "filter", "expr": "datum.rank === 'first'"}]
+        },
+        {
+          "name": "otherInternal",
+          "source": "internal",
+          "transform": [{"type": "filter", "expr": "datum.rank !== 'first'"}]
+        }
+      ],
+      "marks": [
+        {
+          "type": "rect",
+          "name": "tiles",
+          "from": {"data": "areas"},
+          "encode": {
+            "update": {
+              "x": {"field": "x0"},
+              "x2": {"field": "x1"},
+              "y": {"field": "y0"},
+              "y2": {"field": "y1"},
+              "fill": {"field": "category.fill"},
+              "stroke": {"value": "#171717"},
+              "strokeWidth": {"value": 1}
+            }
+          }
+        },
+        {
+          "type": "hatch", "name": "thirdHatch", "targets": ["tiles"],
+          "where": {"field": "rank", "equal": "third"},
+          "angle": 47.82, "spacing": 9.33, "strokeWidth": 1.15, "phase": {"field": "hatchPhase"}
+        },
+        {
+          "type": "text",
+          "name": "halotitle",
+          "from": {"data": "outlined"},
+          "anchor": {"mark": "tiles", "at": "center", "dx": -0.5, "dy": -5.5},
+          "encode": {
+            "update": {
+              "text": {"field": "category.label"},
+              "fontSize": {"value": 20.3},
+              "align": {"value": "center"},
+              "stroke": {"value": "white"},
+              "strokeWidth": {"value": 3.9},
+              "strokeJoin": {"value": "round"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "halovalue",
+          "from": {"data": "outlined"},
+          "anchor": {"mark": "tiles", "at": "center", "dy": 19},
+          "encode": {
+            "update": {
+              "text": {"signal": "format(datum.percent,'.1f')"},
+              "fontSize": {"value": 22.5},
+              "align": {"value": "center"},
+              "stroke": {"value": "white"},
+              "strokeWidth": {"value": 3.9},
+              "strokeJoin": {"value": "round"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "labelstitle",
+          "from": {"data": "internal"},
+          "anchor": {"mark": "tiles", "at": "center", "dx": {"signal": "datum.rank === 'rest' ? 1 : -0.5"}, "dy": -5.5},
+          "encode": {
+            "update": {
+              "text": {"field": "category.label"},
+              "fontSize": {"value": 20.3},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "labelsvalue",
+          "from": {"data": "otherInternal"},
+          "anchor": {"mark": "tiles", "at": "center", "dx": {"signal": "datum.rank === 'rest' ? 1 : 0"}, "dy": 19},
+          "encode": {
+            "update": {
+              "text": {"signal": "format(datum.percent,'.1f')"},
+              "fontSize": {"value": 22.5},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "name": "leaderStem",
+          "from": {"data": "external"},
+          "encode": {
+            "update": {
+              "x": {"signal": "(datum.x0+datum.x1)/2 + 2.7"},
+              "y": {"signal": "panelHeight-6"},
+              "y2": {"signal": "panelHeight+15.5"},
+              "stroke": {"value": "#191919"},
+              "strokeWidth": {"value": 0.78}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "name": "leaderEnd",
+          "from": {"data": "external"},
+          "encode": {
+            "update": {
+              "x": {"signal": "(datum.x0+datum.x1)/2 + 2.7"},
+              "y": {"signal": "panelHeight+15.5"},
+              "x2": {"signal": "(datum.x0+datum.x1)/2 + 9.7"},
+              "stroke": {"value": "#191919"},
+              "strokeWidth": {"value": 0.78}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "thirdRank",
+          "from": {"data": "external"},
+          "anchor": {"mark": "tiles", "at": "center", "dx": 25},
+          "encode": {
+            "update": {
+              "y": {"signal": "panelHeight+23"},
+              "text": {"field": "category.label"},
+              "fontSize": {"value": 20.3},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "thirdShare",
+          "from": {"data": "external"},
+          "anchor": {"mark": "tiles", "at": "center", "dx": 25.8},
+          "encode": {
+            "update": {
+              "y": {"signal": "panelHeight+46.5"},
+              "text": {"signal": "format(datum.percent,'.1f')"},
+              "fontSize": {"value": 22.2},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "regionTitle",
+          "encode": {
+            "update": {
+              "x": {"signal": "panelWidth/2"},
+              "y": {"value": -14.5},
+              "text": {"signal": "parent.region"},
+              "fontSize": {"value": 25.75},
+              "align": {"value": "center"},
+              "font": {"value": "kice:serif"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "firstPercentage",
+          "from": {"data": "firstRank"},
+          "anchor": {"mark": "tiles", "at": "center", "dx": -16.5, "dy": 19.8},
+          "encode": {
+            "update": {
+              "text": {"signal": "format(datum.percent,'.1f')"},
+              "fontSize": {"value": 22.6},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "name": "percentUnit",
+          "type": "text",
+          "anchor": {"mark": "firstPercentage", "at": "end", "gap": 0.5},
+          "encode": {"update": {"text": {"value": "(%)"}, "font": {"value": "Times New Roman"}, "fontSize": {"value": 20.8}}}
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "year",
+      "encode": {
+        "update": {
+          "x": {"value": 6.5},
+          "y": {"value": 309.5},
+          "text": {"value": "(2024)"},
+          "fontSize": {"value": 20.5},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "source",
+      "encode": {
+        "update": {
+          "x": {"value": 730.3},
+          "y": {"value": 309.5},
+          "text": {"value": "(국가데이터처)"},
+          "fontSize": {"value": 18},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "footnotes",
+      "name": "notes",
+      "x": 40,
+      "y": 264.4,
+      "fontSize": 17.8,
+      "lineHeight": 22.6,
+      "marker": {"gap": 8.5},
+      "wordGap": 6.5,
+      "entries": [
+        "인구 비율은 권역별 총인구에 대한 각 도시의 인구가 차지하는 비율임.",
+        {"text": "인구 상위 3개 도시를 제외한 권역 내 나머지 지역은 기타로 처리함.", "indent": 1, "fontSize": 17.6, "wordGap": 7}
+      ]
+    }
+  ]
+}

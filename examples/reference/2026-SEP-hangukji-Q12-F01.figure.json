@@ -1,0 +1,320 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 733, "height": 388},
+  "description": "2026학년도 9월 한국지리 12번. 두 지역의 월별 기온 차이는 사각 표식이 있는 선, 강수량 차이는 0을 기준으로 한 막대로 나타낸다. 월별 차이는 원본 눈금에서 읽은 근삿값이다.",
+  "plot": {"left": 69.25, "right": 645.65, "top": 39.23, "bottom": 294.4},
+  "data": [
+    {
+      "name": "monthly",
+      "values": [
+        {"month": 1, "rainfall": 102, "temperature": 6.5},
+        {"month": 2, "rainfall": 66, "temperature": 4.19},
+        {"month": 3, "rainfall": 40, "temperature": 1.39},
+        {"month": 4, "rainfall": 23, "temperature": -0.09},
+        {"month": 5, "rainfall": 7, "temperature": -1.08},
+        {"month": 6, "rainfall": -8, "temperature": -2.49},
+        {"month": 7, "rainfall": -220, "temperature": -1.77},
+        {"month": 8, "rainfall": -135, "temperature": -0.88},
+        {"month": 9, "rainfall": 32, "temperature": 0.82},
+        {"month": 10, "rainfall": 52, "temperature": 3.43},
+        {"month": 11, "rainfall": 77, "temperature": 5.31},
+        {"month": 12, "rainfall": 110, "temperature": 6.91}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "month",
+      "type": "band",
+      "domain": {"data": "monthly", "field": "month"},
+      "range": [83.8, 631.22],
+      "paddingInner": 0.4
+    },
+    {"name": "temp", "type": "linear", "domain": [-10, 8], "range": "plotY"},
+    {"name": "rain", "type": "linear", "domain": [-250, 200], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "rainfallBars",
+      "from": {"data": "monthly"},
+      "band": [{"scale": "month", "field": "month"}],
+      "extent": {"scale": "rain", "to": {"field": "rainfall"}},
+      "encode": {"update": {"fill": {"value": "#e4e4e4"}, "stroke": {"value": "#303030"}, "strokeWidth": {"value": 0.86}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "zeroLine",
+      "part": "grid",
+      "scale": "temp",
+      "orient": "left",
+      "values": [0],
+      "encode": {"update": {"stroke": {"value": "#282828"}, "strokeWidth": {"value": 0.85}}}
+    },
+    {
+      "type": "plotFrame",
+      "name": "frame",
+      "encode": {"update": {"stroke": {"value": "black"}, "strokeWidth": {"value": 1.25}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "month",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {
+        "ticks": {"name": "monthTicks", "size": 3.8, "encode": {"strokeWidth": {"value": 0.8}}},
+        "labels": {
+          "name": "monthLabels",
+          "gap": 23.6,
+          "encode": {"fontSize": {"value": 22.5}, "baseline": {"value": "alphabetic"}}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "temp",
+      "orient": "left",
+      "step": 2,
+      "parts": {
+        "ticks": {"name": "tempTicks", "size": 3.7, "encode": {"strokeWidth": {"value": 0.77}}},
+        "labels": {
+          "name": "tempLabels",
+          "gap": 7.1,
+          "encode": {
+            "fontSize": {"value": 21.75},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 6.6},
+            "text": {"signal": "replace(format(datum.value,'d'),'-','−')"},
+            "font": {"value": "Times New Roman"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "rain",
+      "orient": "right",
+      "step": 50,
+      "parts": {
+        "ticks": {"name": "rainTicks", "size": 3.7, "encode": {"strokeWidth": {"value": 0.77}}},
+        "labels": {
+          "name": "rainLabels",
+          "gap": 7.6,
+          "encode": {
+            "fontSize": {"value": 22.5},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 5.6},
+            "text": {"signal": "replace(format(datum.value,'d'),'-','−')"},
+            "dx": {"signal": "datum.value === 0 ? 2 : datum.value < 0 ? -0.5 : 0"}
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "name": "tempSeries",
+      "from": {"data": "monthly"},
+      "encode": {
+        "update": {
+          "x": {"scale": "month", "field": "month", "band": 0.5},
+          "y": {"scale": "temp", "field": "temperature"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "name": "tempSquares",
+      "from": {"data": "monthly"},
+      "encode": {
+        "update": {
+          "x": {"scale": "month", "field": "month", "band": 0.5},
+          "y": {"scale": "temp", "field": "temperature"},
+          "shape": {"value": "square"},
+          "size": {"value": 66},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "celsius",
+      "encode": {
+        "update": {
+          "text": {"value": "(°C)"},
+          "x": {"value": 43.5},
+          "y": {"value": 23.9},
+          "fontSize": {"value": 21},
+          "align": {"value": "center"},
+          "font": {"value": "KoPubWorldBatang"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "millimetres",
+      "encode": {
+        "update": {
+          "text": {"value": "(mm)"},
+          "x": {"value": 676.4},
+          "y": {"value": 23.9},
+          "fontSize": {"value": 20.75},
+          "align": {"value": "center"},
+          "font": {"value": "KoPubWorldBatang"}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "temperatureTitle",
+      "x": 18.3,
+      "y": 139.95,
+      "text": "기온 차이",
+      "fontSize": 20.5,
+      "lineHeight": 19.7,
+      "wordGap": 7.5
+    },
+    {
+      "type": "verticalText",
+      "name": "precipitationTitle",
+      "x": 714.2,
+      "y": 130,
+      "text": "강수량 차이",
+      "fontSize": 19,
+      "lineHeight": 19.7,
+      "wordGap": 7.5,
+      "font": "AppleGothic"
+    },
+    {
+      "type": "text",
+      "name": "monthUnit",
+      "encode": {
+        "update": {
+          "text": {"value": "(월)"},
+          "x": {"plot": "right", "offset": 0.6},
+          "y": {"plot": "bottom", "offset": 23.3},
+          "fontSize": {"value": 20.25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "group",
+      "name": "legend",
+      "encode": {"update": {"x": {"plot": "right", "offset": -113.1}, "y": {"plot": "bottom", "offset": -59.3}}},
+      "marks": [
+        {
+          "type": "rect",
+          "name": "legendBox",
+          "encode": {
+            "update": {
+              "x": {"value": 0},
+              "y": {"value": 0},
+              "width": {"value": 106},
+              "height": {"value": 51.2},
+              "fill": {"value": "#fefefe"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 0.8}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "name": "sampleLine",
+          "encode": {
+            "update": {
+              "x": {"value": 9},
+              "x2": {"value": 37.2},
+              "y": {"value": 14.5},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 2}
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "name": "samplePoint",
+          "encode": {
+            "update": {
+              "x": {"value": 23.1},
+              "y": {"value": 14.5},
+              "shape": {"value": "square"},
+              "size": {"value": 65},
+              "fill": {"value": "black"}
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "name": "sampleBar",
+          "encode": {
+            "update": {
+              "x": {"value": 9},
+              "y": {"value": 29.5},
+              "width": {"value": 28.1},
+              "height": {"value": 13.1},
+              "fill": {"value": "#e4e4e4"},
+              "stroke": {"value": "#282828"},
+              "strokeWidth": {"value": 0.9}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "lineKey",
+          "encode": {
+            "update": {
+              "text": {"value": "기온"},
+              "x": {"value": 46.5},
+              "y": {"value": 20.8},
+              "fontSize": {"value": 19},
+              "align": {"value": "left"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "barKey",
+          "encode": {
+            "update": {
+              "text": {"value": "강수량"},
+              "x": {"value": 47.5},
+              "y": {"value": 42.6},
+              "fontSize": {"value": 19.25},
+              "align": {"value": "left"},
+              "font": {"value": "KoPubWorldDotum"}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "footnotes",
+      "name": "definitions",
+      "x": 41,
+      "y": 352,
+      "fontSize": 18.5,
+      "lineHeight": 23,
+      "marker": {"fontSize": 26.5, "gap": 7.1999999999999975, "step": 15, "font": "Times New Roman", "dy": 8.000000000000023},
+      "entries": [
+        {"text": "기후 값 차이 = A 지역의 기후 값 − B 지역의 기후 값", "fontSize": 17.5, "wordGap": 6},
+        {"text": "1991∼2020년의 평년값임.", "fontSize": 17, "indent": 0, "wordGap": 13.5}
+      ]
+    },
+    {
+      "type": "text",
+      "name": "source",
+      "encode": {
+        "update": {
+          "text": {"value": "(기상청)"},
+          "x": {"value": 725.7},
+          "y": {"value": 374.7},
+          "fontSize": {"value": 17.25},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

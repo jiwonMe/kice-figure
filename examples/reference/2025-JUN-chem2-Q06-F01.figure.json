@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 402, "height": 318},
+  "description": "2025학년도 6월 화학Ⅱ 6번. 세 혼합물의 [B], [C] 몰 농도. 0.1 M 간격의 격자에서 읽은 값을 사용했다.",
+  "plot": {"left": 105.87, "right": 369.79, "top": 27.84, "bottom": 246.34},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"bMolarity": 0.1, "cMolarity": 0.1, "name": "(가)"},
+        {"bMolarity": 0.3, "cMolarity": 0.3, "name": "(나)"},
+        {"bMolarity": 0.5, "cMolarity": 0.5, "name": "(다)"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "horizontal", "type": "linear", "domain": [0, 0.565], "range": "plotX"},
+    {"name": "vertical", "type": "linear", "domain": [0, 0.554], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "name": "horizontalGrid",
+      "part": "grid",
+      "orient": "left",
+      "scale": "vertical",
+      "step": 0.1,
+      "interior": true
+    },
+    {
+      "type": "plotGuide",
+      "name": "verticalGrid",
+      "part": "grid",
+      "orient": "bottom",
+      "scale": "horizontal",
+      "step": 0.1,
+      "interior": true,
+      "style": "verticalDashes"
+    },
+    {
+      "type": "plotAxis",
+      "name": "horizontalAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.14,
+      "arrow": true,
+      "extend": {"end": 16}
+    },
+    {
+      "type": "plotAxis",
+      "name": "verticalAxis",
+      "orient": "left",
+      "strokeWidth": 1.12,
+      "arrow": true,
+      "extend": {"end": 17}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "horizontal", "field": "bMolarity"},
+      "y": {"scale": "vertical", "field": "cMolarity"},
+      "points": {"name": "locations", "encode": {"size": {"value": 88}}},
+      "labels": {
+        "name": "sampleLabels",
+        "text": {"field": "name"},
+        "encode": {"align": {"value": "right"}, "dx": {"value": 2.06}, "dy": {"value": -8.4}, "fontSize": {"value": 27.51}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "halfMolarX",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "horizontal",
+      "values": [0.5],
+      "gap": 23.8,
+      "encode": {
+        "update": {
+          "baseline": {"value": "alphabetic"},
+          "fontSize": {"value": 28.68},
+          "dx": {"value": 0.16},
+          "font": {"value": "Times New Roman"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "halfMolarY",
+      "part": "labels",
+      "orient": "left",
+      "scale": "vertical",
+      "values": [0.5],
+      "gap": 3.84,
+      "encode": {
+        "update": {
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": 8.16},
+          "fontSize": {"value": 29},
+          "font": {"value": "Times New Roman"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "cUnit",
+      "encode": {
+        "update": {
+          "text": {"value": "[C](M)"},
+          "x": {"value": 91.6},
+          "y": {"value": 34},
+          "fontSize": {"value": 32.16},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "bUnit",
+      "encode": {
+        "update": {
+          "text": {"value": "[B] (M)"},
+          "x": {"value": 385.45},
+          "y": {"value": 301.09},
+          "fontSize": {"value": 27},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -4.7},
+          "y": {"plot": "bottom", "offset": 23.23},
+          "fontSize": {"value": 27.46},
+          "align": {"value": "right"},
+          "font": {"value": "Latin Modern Math"}
+        }
+      }
+    }
+  ],
+  "config": {
+    "style": {
+      "kice:grid": {"stroke": "black", "strokeWidth": 0.855, "strokeDash": [4.66, 2.86], "strokeDashOffset": 4.34},
+      "verticalDashes": {"strokeDashOffset": 4.12}
+    }
+  }
+}

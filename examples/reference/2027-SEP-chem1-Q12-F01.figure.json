@@ -1,0 +1,144 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 435, "height": 333},
+  "description": "2027학년도 9월 화학Ⅰ 12번. NaOH 수용액 부피에 따른 세 용액의 몰 농도. V는 원본의 미지수이며 그 값과 V+100의 인쇄 위치를 사용했다.",
+  "plot": {"left": 144.6, "right": 409.47, "top": 26, "bottom": 260.03},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"volume": "V", "molarity": 1, "name": "(가)"},
+        {"volume": "V", "molarity": 2, "name": "(나)"},
+        {"volume": "V+100", "molarity": 1.5, "name": "(다)"}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "horizontal",
+      "type": "ordinal",
+      "domain": {"data": "points", "field": "volume"},
+      "range": [213, 351.5]
+    },
+    {"name": "vertical", "type": "linear", "domain": [0, 2.669], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "name": "horizontalAxis",
+      "orient": "bottom",
+      "strokeWidth": 0.9,
+      "arrow": true,
+      "extend": {"end": 13.5}
+    },
+    {
+      "type": "plotAxis",
+      "name": "verticalAxis",
+      "orient": "left",
+      "strokeWidth": 1.12,
+      "arrow": true,
+      "extend": {"end": 13}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "horizontal", "field": "volume"},
+      "y": {"scale": "vertical", "field": "molarity"},
+      "projections": {"left": {"style": "horizontalDashes"}, "bottom": {"style": "verticalDashes"}},
+      "points": {"name": "locations", "encode": {"size": {"value": 79}}},
+      "labels": {
+        "name": "sampleLabels",
+        "text": {"field": "name"},
+        "encode": {
+          "align": {"value": "left"},
+          "dx": {"value": 5.96},
+          "dy": {"value": 7.56},
+          "fontSize": {"value": 29},
+          "font": {"value": "SM JMyungJo Std, SM중명조 Std, KoPubWorldBatang, Batang, serif"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "volumeLabels",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "horizontal",
+      "values": "domain",
+      "gap": 25.24,
+      "encode": {
+        "update": {
+          "text": {"signal": "replace(datum.value,'V','*V*')"},
+          "baseline": {"value": "alphabetic"},
+          "fontSize": {"value": 31.71},
+          "dx": {"value": -0.32}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "molarityLabels",
+      "part": "labels",
+      "orient": "left",
+      "scale": "vertical",
+      "values": {"data": "points", "field": "molarity"},
+      "gap": 5.98,
+      "encode": {
+        "update": {
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": 9.25},
+          "fontSize": {"value": 27.58},
+          "font": {"value": "Latin Modern Math"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "concentrationTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "몰 농도(M)"},
+          "x": {"value": 135.7},
+          "y": {"value": 32.8},
+          "fontSize": {"value": 25},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "volumeTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "NaOH(*aq*)의 부피(mL)"},
+          "x": {"value": 425.93},
+          "y": {"value": 315.41},
+          "fontSize": {"value": 25.75},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -7.19},
+          "y": {"plot": "bottom", "offset": 8.86},
+          "fontSize": {"value": 25.94},
+          "align": {"value": "right"},
+          "font": {"value": "Latin Modern Math"}
+        }
+      }
+    }
+  ],
+  "config": {
+    "style": {
+      "kice:projection": {"stroke": "black", "strokeWidth": 0.83},
+      "horizontalDashes": {"strokeDash": [5.23, 2.24], "strokeDashOffset": 2.23},
+      "verticalDashes": {"strokeDash": [4.92, 2.05], "strokeDashOffset": 2.49}
+    }
+  }
+}

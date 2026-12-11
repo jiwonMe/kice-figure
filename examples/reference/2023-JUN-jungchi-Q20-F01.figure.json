@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "page": {"width": 607, "height": 320},
+  "description": "2023학년도 6월 정치와 법 20번 도판. 선호도 점수별 회원 수.",
+  "data": [
+    {
+      "name": "scores",
+      "values": [
+        {"score": 1, "count": 6}, {"score": 2, "count": 8},
+        {"score": 3, "count": 10}, {"score": 4, "count": 12},
+        {"score": 5, "count": 10}, {"score": 6, "count": 16},
+        {"score": 7, "count": 12}, {"score": 8, "count": 10},
+        {"score": 9, "count": 8}, {"score": 10, "count": 6},
+        {"score": 11, "count": 3}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "score", "type": "band", "domain": {"data": "scores", "field": "score"},
+     "range": [99.98, 570.75], "paddingInner": 0.4285, "paddingOuter": 0.21425},
+    {"name": "count", "type": "linear", "domain": [0, 16], "range": [253.56, 38.77]}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "members",
+      "from": {"data": "scores"},
+      "band": [{"scale": "score", "field": "score"}],
+      "extent": {"scale": "count", "to": {"field": "count"}},
+      "encode": {"update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 0.89}}}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "left"},
+          "x2": {"plot": "right"},
+          "y": {"scale": "count", "value": 0},
+          "stroke": {"value": "#111"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "left"},
+          "y": {"plot": "top"},
+          "y2": {"scale": "count", "value": 0},
+          "stroke": {"value": "#111"},
+          "strokeWidth": {"value": 0.95}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "part": "ticks",
+      "scale": "count",
+      "orient": "left",
+      "step": 5,
+      "size": 7,
+      "encode": {"update": {"stroke": {"value": "#333"}, "strokeWidth": {"value": 0.65}}}
+    },
+    {
+      "type": "text",
+      "name": "counts",
+      "anchor": {"mark": "members", "gap": 7.9},
+      "encode": {"update": {"text": {"field": "count"}}},
+      "style": "countNumber"
+    },
+    {
+      "type": "text",
+      "name": "scoreLabels",
+      "anchor": {"mark": "members", "at": "start", "dy": 19.43},
+      "encode": {"update": {"text": {"field": "score"}}},
+      "style": "countNumber"
+    },
+    {
+      "type": "plotGuide",
+      "part": "labels",
+      "name": "countTicks",
+      "scale": "count",
+      "orient": "left",
+      "step": 5,
+      "gap": 5.57,
+      "encode": {
+        "update": {
+          "fontSize": {"value": 19.5},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": 4.98}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "countTitle",
+      "text": "회원 수",
+      "x": {"plot": "left", "offset": -47.77},
+      "y": {"plot": "top", "offset": 17.83},
+      "fontSize": 20.25,
+      "lineHeight": 20,
+      "wordGap": 7.67,
+      "suffix": {"text": "(명)", "fontSize": 21.75, "gap": 24.17}
+    },
+    {
+      "type": "text",
+      "name": "scoreTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "선호도 점수"},
+          "x": {"plot": "right", "offset": 0.43},
+          "y": {"value": 304},
+          "fontSize": {"value": 21},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 78.5, "right": 599.5, "bottom": 253.56, "top": 8.5},
+  "config": {"style": {"countNumber": {"fontSize": 19.25, "align": "center"}}}
+}

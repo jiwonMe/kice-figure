@@ -1,0 +1,178 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "page": {"width": 710, "height": 170},
+  "description": "2026학년도 수능 정치와 법 15번. 정당별 지역구 의석률과 정당 득표율을 나란히 비교한다.",
+  "plot": {"left": 32.8, "top": 9.0, "right": 525.6, "bottom": 133.85},
+  "data": [
+    {
+      "name": "parties",
+      "values": [
+        {"party": "A당", "지역구 의석률(%)": 19, "정당 득표율(%)": 15},
+        {"party": "B당", "지역구 의석률(%)": 45, "정당 득표율(%)": 55},
+        {"party": "C당", "지역구 의석률(%)": 26, "정당 득표율(%)": 20},
+        {"party": "D당", "지역구 의석률(%)": 10, "정당 득표율(%)": 10}
+      ]
+    },
+    {
+      "name": "shares",
+      "source": "parties",
+      "transform": [{"type": "fold", "fields": ["지역구 의석률(%)", "정당 득표율(%)"], "as": ["measure", "rate"]}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "party",
+      "type": "band",
+      "domain": {"data": "parties", "field": "party"},
+      "range": [70.6, 484.8],
+      "paddingInner": 0.43
+    },
+    {
+      "name": "measure",
+      "type": "band",
+      "domain": {"data": "shares", "field": "measure"},
+      "range": {"band": "party"}
+    },
+    {"name": "rate", "type": "linear", "domain": [0, 70], "range": "plotY"},
+    {
+      "name": "ink",
+      "type": "ordinal",
+      "domain": {"data": "shares", "field": "measure"},
+      "range": ["#fefefe", "#b1b1b1"]
+    }
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "name": "grid",
+      "part": "grid",
+      "scale": "rate",
+      "orient": "left",
+      "step": 10,
+      "interior": true,
+      "encode": {
+        "update": {
+          "stroke": {"value": "#222222"},
+          "strokeWidth": {"value": 0.95},
+          "strokeDash": {"value": [3.83, 2.405]},
+          "strokeDashOffset": {"value": 1.75}
+        }
+      }
+    },
+    {
+      "type": "plotFrame",
+      "name": "plotBorder",
+      "encode": {"update": {"stroke": {"value": "#333333"}, "strokeWidth": {"value": 0.9}}}
+    },
+    {
+      "type": "interval",
+      "name": "bars",
+      "from": {"data": "shares"},
+      "band": [{"scale": "party", "field": "party"}, {"scale": "measure", "field": "measure"}],
+      "extent": {"scale": "rate", "to": {"field": "rate"}},
+      "encode": {
+        "update": {
+          "stroke": {"value": "#222222"},
+          "strokeWidth": {"value": 0.9},
+          "fill": {"scale": "ink", "field": "measure"}
+        }
+      }
+    },
+    {
+      "name": "barLabels",
+      "type": "text",
+      "anchor": {"mark": "bars", "gap": 4.15},
+      "encode": {
+        "update": {
+          "text": {"field": "rate"},
+          "fontSize": {"value": 17.125},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "name": "labelPaper",
+      "type": "rect",
+      "anchor": {
+        "mark": "barLabels",
+        "at": "bounds",
+        "padding": {"left": 2.4, "right": 2.4, "top": -2.4, "bottom": -1.224}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "rateLabels",
+      "part": "labels",
+      "scale": "rate",
+      "orient": "left",
+      "step": 20,
+      "gap": 3.55,
+      "encode": {
+        "update": {
+          "fontSize": {"value": 19.125},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": 4.75}
+        }
+      }
+    },
+    {
+      "name": "partyLetters",
+      "type": "text",
+      "from": {"data": "parties"},
+      "anchor": {"mark": "bars", "at": "start", "bandLevel": 0, "dx": -10.5, "dy": 22.75},
+      "encode": {
+        "update": {
+          "text": {"signal": "slice(datum.party, 0, -1)"},
+          "font": {"value": "Times New Roman, Liberation Serif, serif"},
+          "fontSize": {"value": 23.25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "name": "partySuffix",
+      "type": "text",
+      "from": {"data": "parties"},
+      "anchor": {"mark": "bars", "at": "start", "bandLevel": 0, "dx": 9.25, "dy": 21.45},
+      "encode": {
+        "update": {
+          "text": {"signal": "slice(datum.party, -1)"},
+          "fontSize": {"value": 20.125},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "swatchLegend",
+      "name": "legendSwatches",
+      "fillScale": "ink",
+      "x": {"plot": "right", "offset": 12.5},
+      "y": 56.65,
+      "step": 29.85,
+      "symbol": {"width": 20.4, "height": 20.5, "stroke": "#333333", "strokeWidth": 0.9},
+      "label": {
+        "name": "legendLabels",
+        "font": "kice:gothic",
+        "fontSize": 18.375,
+        "gap": 7,
+        "dy": 6,
+        "text": {"signal": "replace(datum.value, '(%)', '')"}
+      }
+    },
+    {
+      "name": "legendUnits",
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "font": {"value": "SM JMyungJo Std, SM중명조 Std, serif"},
+          "fontSize": {"value": 16.375},
+          "align": {"value": "left"}
+        }
+      },
+      "anchor": {"mark": "legendLabels", "at": "end", "dy": -1, "dx": -1.64}
+    }
+  ]
+}

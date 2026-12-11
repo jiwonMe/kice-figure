@@ -1,0 +1,202 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 456, "height": 354},
+  "description": "2025학년도 6월 물리학Ⅱ 9번 (나). 힘 F는 위치 x가 0~2 m인 구간에서 300 N, 2~4 m인 구간에서 100 N이다. 수직 점선이 두 구간의 끝을 표시한다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 93.5, "right": 353.5, "top": 87.4, "bottom": 258.25},
+  "config": {
+    "axis": {"domainWidth": 1.3},
+    "style": {
+      "numbers": {"fontSize": 27},
+      "unit": {"font": "SM JMyungJo Std", "fontSize": 24.5},
+      "guides": {"stroke": "black", "strokeWidth": 0.85, "strokeDash": [3.45, 2.55]},
+      "symbol": {"font": "Latin Modern Math", "fontSize": 27.5}
+    }
+  },
+  "scales": [
+    {"name": "position", "type": "linear", "domain": [0, 4], "range": "plotX", "zero": false},
+    {"name": "force", "type": "linear", "domain": [0, 300], "range": "plotY", "zero": false}
+  ],
+  "data": [
+    {
+      "name": "forceIntervals",
+      "values": [{"start": 0, "end": 2, "force": 300}, {"start": 2, "end": 4, "force": 100}]
+    },
+    {
+      "name": "innerLevel",
+      "source": "forceIntervals",
+      "transform": [{"type": "filter", "expr": "datum.start > 0"}]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "name": "endGuides",
+      "from": {"data": "forceIntervals"},
+      "style": "guides",
+      "encode": {
+        "update": {
+          "x": {"scale": "position", "field": "end"},
+          "y": {"scale": "force", "field": "force"},
+          "y2": {"plot": "bottom"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "levelGuide",
+      "from": {"data": "innerLevel"},
+      "style": "guides",
+      "encode": {
+        "update": {
+          "x": {"plot": "left"},
+          "x2": {"scale": "position", "field": "start"},
+          "y": {"scale": "force", "field": "force"}
+        }
+      }
+    },
+    {"type": "plotAxis", "name": "horizontalAxis", "orient": "bottom", "arrow": true, "extend": {"end": 87}},
+    {
+      "type": "plotAxis",
+      "name": "verticalAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 59.5},
+      "strokeWidth": 1
+    },
+    {
+      "type": "rule",
+      "name": "forceTicks",
+      "from": {"data": "forceIntervals"},
+      "encode": {
+        "update": {
+          "x": {"plot": "left"},
+          "x2": {"plot": "left", "offset": 9},
+          "y": {"scale": "force", "field": "force"},
+          "strokeWidth": {"value": 0.85},
+          "stroke": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "positionTicks",
+      "scale": "position",
+      "part": "ticks",
+      "orient": "bottom",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "size": 9,
+      "encode": {"update": {"strokeWidth": {"value": 0.85}}}
+    },
+    {
+      "type": "rule",
+      "name": "forceLevels",
+      "from": {"data": "forceIntervals"},
+      "encode": {
+        "update": {
+          "x": {"scale": "position", "field": "start"},
+          "x2": {"scale": "position", "field": "end"},
+          "y": {"scale": "force", "field": "force"},
+          "strokeWidth": {"value": 2.6},
+          "stroke": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "positionNumbers",
+      "scale": "position",
+      "part": "labels",
+      "orient": "bottom",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "gap": 29.1,
+      "style": "numbers",
+      "encode": {"update": {"baseline": {"value": "alphabetic"}, "dx": {"value": -0.25}}}
+    },
+    {
+      "type": "text",
+      "name": "forceNumbers",
+      "from": {"data": "forceIntervals"},
+      "style": "numbers",
+      "encode": {
+        "update": {
+          "x": {"plot": "left", "offset": -7.4},
+          "y": {"scale": "force", "field": "force"},
+          "dy": {"value": 9.5},
+          "align": {"value": "right"},
+          "text": {"field": "force"},
+          "dx": {"value": -0.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "style": "numbers",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -7.65},
+          "y": {"plot": "bottom", "offset": 29.05},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panelLabel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 267},
+          "y": {"value": 338},
+          "align": {"value": "center"},
+          "fontSize": {"value": 30.5},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "forceTitle",
+      "style": "symbol",
+      "encode": {
+        "update": {
+          "text": {"value": "𝐹"},
+          "x": {"plot": "left", "offset": -72.25},
+          "y": {"plot": "top", "offset": -36.4},
+          "fontSize": {"value": 28}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "forceTitleUnit",
+      "style": "unit",
+      "anchor": {"mark": "forceTitle", "gap": 3.6, "dy": -0.75},
+      "encode": {"update": {"text": {"value": "(N)"}, "fontSize": {"value": 23}}}
+    },
+    {
+      "type": "text",
+      "name": "positionTitle",
+      "style": "symbol",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑥"},
+          "x": {"plot": "right", "offset": 25.75},
+          "y": {"plot": "bottom", "offset": 29.25}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "positionTitleUnit",
+      "style": "unit",
+      "anchor": {"mark": "positionTitle", "gap": 0.5, "dy": -0.75},
+      "encode": {"update": {"text": {"value": "(m)"}}}
+    }
+  ]
+}

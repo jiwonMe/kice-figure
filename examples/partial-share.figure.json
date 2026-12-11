@@ -1,0 +1,109 @@
+{
+  "$schema": "../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "typography": "kice-print",
+  "description": "세 나라의 광물 생산량을 광물별 세계 생산량으로 나누어 구한 비율. 생산량은 모두 같은 단위로 작성한 가상 자료이다.",
+  "width": 360,
+  "height": 106,
+  "padding": 10,
+  "background": "white",
+  "title": {
+    "text": "광물별 세계 생산량에서 세 나라가 차지하는 비중",
+    "subtitle": "가상 자료",
+    "anchor": "start",
+    "fontSize": 15,
+    "subtitleFontSize": 11,
+    "offset": 10
+  },
+  "data": [
+    {
+      "name": "production",
+      "values": [
+        {"resource": "철광석", "worldTotal": 2000, "A국": 400, "B국": 260, "C국": 180},
+        {"resource": "구리", "worldTotal": 500, "A국": 40, "B국": 85, "C국": 55},
+        {"resource": "니켈", "worldTotal": 100, "A국": 6, "B국": 10, "C국": 13}
+      ]
+    },
+    {
+      "name": "shares",
+      "source": "production",
+      "transform": [
+        {"type": "fold", "fields": ["A국", "B국", "C국"], "as": ["country", "quantity"]},
+        {"type": "formula", "expr": "100 * datum.quantity / datum.worldTotal", "as": "share"},
+        {
+          "type": "stack",
+          "groupby": ["resource"],
+          "field": "share",
+          "sort": {"field": "country", "order": "ascending"},
+          "offset": "zero",
+          "as": ["lo", "hi"]
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "percent", "type": "linear", "domain": [0, 50], "range": "width"},
+    {
+      "name": "rows",
+      "type": "band",
+      "domain": {"data": "production", "field": "resource"},
+      "range": [0, {"signal": "height"}],
+      "paddingInner": 0.4,
+      "paddingOuter": 0.25
+    },
+    {
+      "name": "countryFill",
+      "type": "ordinal",
+      "domain": {"data": "shares", "field": "country"},
+      "range": ["#ffffff", "#aaaaaa", "#333333"]
+    }
+  ],
+  "axes": [
+    {
+      "scale": "percent",
+      "orient": "bottom",
+      "tickCount": 5,
+      "title": "세계 생산량 대비 비중(%)",
+      "tickSize": 4,
+      "labelPadding": 4,
+      "titlePadding": 7,
+      "grid": true,
+      "gridColor": "#cccccc",
+      "gridDash": [2, 3]
+    },
+    {"scale": "rows", "orient": "left", "ticks": false, "domain": false, "labelPadding": 8}
+  ],
+  "legends": [
+    {
+      "fill": "countryFill",
+      "orient": "bottom",
+      "direction": "horizontal",
+      "columns": 3,
+      "columnPadding": 16,
+      "offset": 10,
+      "symbolType": "square",
+      "symbolStrokeColor": "#222222"
+    }
+  ],
+  "config": {
+    "axis": {"labelFontSize": 12, "titleFontSize": 12, "titleFontWeight": "normal"},
+    "legend": {"labelFontSize": 12, "symbolSize": 90}
+  },
+  "marks": [
+    {
+      "name": "shareBars",
+      "type": "interval",
+      "from": {"data": "shares"},
+      "orient": "horizontal",
+      "band": [{"scale": "rows", "field": "resource"}],
+      "extent": {"scale": "percent", "from": {"field": "lo"}, "to": {"field": "hi"}},
+      "encode": {
+        "update": {
+          "fill": {"scale": "countryFill", "field": "country"},
+          "stroke": {"value": "#222222"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    }
+  ]
+}

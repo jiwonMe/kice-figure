@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "config": {"axis": {"domainWidth": 1.3}},
+  "page": {"width": 414, "height": 297},
+  "typography": {"preset": "kice-print", "subscript": {"size": 0.64, "dropEm": 0.20}},
+  "description": "2027학년도 6월 모의평가 화학Ⅰ 7번. 세 물질을 구성하는 원소의 전기 음성도 차를 비교한다. relativeHeight는 원본에 표시된 막대 높이의 비율이다.",
+  "background": "white",
+  "data": [
+    {
+      "name": "substances",
+      "values": [
+        {"formula": "X_{a}Y", "level": "*m*", "relativeHeight": 2, "labelOffset": 0.25},
+        {"formula": "YZ_{b}", "level": "*n*", "relativeHeight": 5, "labelOffset": -0.75},
+        {"formula": "X_{b}Z", "level": "㉠", "relativeHeight": 7, "labelOffset": -0.75}
+      ]
+    },
+    {
+      "name": "titleLines",
+      "values": [
+        {"label": "구성 원소의", "baseline": 30},
+        {"label": "전기 음성도 차", "baseline": 60}
+      ]
+    }
+  ],
+  "plot": {"left": 172, "right": 402.8, "top": 97.6, "bottom": 248.9},
+  "scales": [
+    {
+      "name": "substance",
+      "type": "band",
+      "domain": {"data": "substances", "field": "formula"},
+      "range": [205.07, 378],
+      "paddingInner": 0.5936
+    },
+    {
+      "name": "height",
+      "type": "linear",
+      "domain": [0, 7],
+      "range": "plotY",
+      "nice": false
+    }
+  ],
+  "marks": [
+    {
+      "type": "intervalGuide",
+      "name": "heightGuides",
+      "target": "bars",
+      "gap": 4,
+      "strokeDash": [4.8, 2.5],
+      "tick": {"size": 8.8}
+    },
+    {
+      "name": "bars",
+      "type": "interval",
+      "from": {"data": "substances"},
+      "band": [{"scale": "substance", "field": "formula"}],
+      "extent": {"scale": "height", "to": {"field": "relativeHeight"}},
+      "encode": {"update": {
+        "fill": {"value": "#e4e4e4"},
+        "stroke": {"value": "black"},
+        "strokeWidth": {"value": 1.05}
+      }}
+    },
+    {"type": "plotAxis", "name": "baseline", "orient": "bottom", "extend": {"start": 0.6}},
+    {"type": "plotAxis", "name": "verticalAxis", "orient": "left", "extend": {"end": 87.6}, "arrow": {"name": "arrowhead", "width": 10}},
+    {
+      "name": "axisTitle",
+      "type": "text",
+      "from": {"data": "titleLines"},
+      "encode": {
+        "update": {
+          "text": {"field": "label"},
+          "x": {"value": 86.25},
+          "y": {"field": "baseline"},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "fontSize": {"value": 25.5}
+        }
+      }
+    },
+    {
+      "name": "heightLabels",
+      "type": "text",
+      "anchor": {"mark": "bars"},
+      "encode": {
+        "update": {
+          "text": {"field": "level"},
+          "x": {"value": 165.5},
+          "dy": {"signal": "datum.level === '㉠' ? 8 : 4"},
+          "align": {"value": "right"},
+          "baseline": {"value": "alphabetic"},
+          "font": {"value": "kice:serif"},
+          "fontSize": {"signal": "datum.level === '㉠' ? 30.25 : 29"}
+        }
+      }
+    },
+    {
+      "name": "originLabel",
+      "type": "text",
+      "encode": {"update": {
+        "text": {"value": "0"}, "x": {"value": 165}, "y": {"value": 256.5},
+        "align": {"value": "right"}, "baseline": {"value": "alphabetic"},
+        "fontSize": {"value": 28.25}
+      }}
+    },
+    {
+      "name": "formulas",
+      "type": "text",
+      "anchor": {"mark": "bars", "at": "start", "dy": 26.8},
+      "encode": {
+        "update": {
+          "text": {"field": "formula"},
+          "dx": {"field": "labelOffset"},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "font": {"value": "kice:serif"},
+          "fontSize": {"value": 29},
+          "fill": {"value": "#181818"}
+        }
+      }
+    }
+  ]
+}

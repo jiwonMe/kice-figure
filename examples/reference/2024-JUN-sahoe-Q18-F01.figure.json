@@ -1,0 +1,162 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 623, "height": 240},
+  "description": "2024학년도 6월 사회·문화 18번. 두 사회의 변화 속도와 (가)를 각각 비교한다. level은 원본에 그려진 낮음·높음의 순서를 배치하는 값이다. 원본 축에는 수치가 없다.",
+  "data": [
+    {
+      "name": "panels",
+      "values": [
+        {"topic": "사회 변동의 속도", "higher": "빠름", "lower": "느림", "A": 1, "B": 2},
+        {"topic": "(가)", "higher": "높음", "lower": "낮음", "A": 2, "B": 1}
+      ]
+    },
+    {
+      "name": "scores",
+      "source": "panels",
+      "transform": [{"type": "fold", "fields": ["A", "B"], "as": ["society", "level"]}]
+    },
+    {"name": "blank", "source": "panels", "transform": [{"type": "filter", "expr": "datum.topic === '(가)'"}]}
+  ],
+  "scales": [
+    {
+      "name": "panel",
+      "type": "band",
+      "domain": {"data": "panels", "field": "topic"},
+      "range": [{"signal": "leftMargin"}, {"signal": "leftMargin + 374.95 * length(data('panels'))"}]
+    },
+    {
+      "name": "society",
+      "type": "band",
+      "domain": {"data": "scores", "field": "society"},
+      "range": [27.35, 135.3],
+      "paddingInner": 0.5
+    },
+    {"name": "level", "type": "linear", "domain": [0, 2], "range": [202.48, 87.76]},
+    {
+      "name": "fill",
+      "type": "ordinal",
+      "domain": {"data": "scores", "field": "society"},
+      "range": ["#fefefe", "#b1b1b1"]
+    }
+  ],
+  "signals": [{"name": "leftMargin", "value": 58.45}, {"name": "axisLength", "value": 171.05}],
+  "marks": [
+    {
+      "type": "rule",
+      "name": "horizontalAxes",
+      "from": {"data": "panels"},
+      "encode": {
+        "update": {
+          "x": {"scale": "panel", "field": "topic"},
+          "x2": {"scale": "panel", "field": "topic", "offset": {"signal": "axisLength"}},
+          "y": {"scale": "level", "value": 0},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "verticalAxes",
+      "from": {"data": "panels"},
+      "encode": {
+        "update": {
+          "x": {"scale": "panel", "field": "topic"},
+          "y": {"value": 63.1},
+          "y2": {"scale": "level", "value": 0},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9}
+        }
+      }
+    },
+    {
+      "type": "interval",
+      "name": "bars",
+      "from": {"data": "scores"},
+      "band": [{"scale": "panel", "field": "topic"}, {"scale": "society", "field": "society"}],
+      "extent": {"scale": "level", "to": {"field": "level"}},
+      "encode": {
+        "update": {"fill": {"scale": "fill", "field": "society"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}
+      }
+    },
+    {
+      "type": "text",
+      "name": "societyNames",
+      "encode": {
+        "update": {
+          "fontSize": {"value": 23},
+          "align": {"value": "center"},
+          "text": {"field": "society"},
+          "font": {"value": "kice:math"}
+        }
+      },
+      "anchor": {"mark": "bars", "at": "start", "dy": 22.6}
+    },
+    {
+      "type": "rect",
+      "name": "blankTitleBox",
+      "from": {"data": "blank"},
+      "encode": {
+        "update": {
+          "x": {"scale": "panel", "field": "topic"},
+          "x2": {"scale": "panel", "field": "topic", "offset": {"signal": "axisLength"}},
+          "y": {"value": 10.1},
+          "y2": {"value": 46.16},
+          "fill": {"value": "transparent"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "topicLabels",
+      "from": {"data": "panels"},
+      "encode": {
+        "update": {
+          "fontSize": {"signal": "datum.topic === '(가)' ? 25.5 : 23.5"},
+          "align": {"value": "center"},
+          "text": {"field": "topic"},
+          "x": {
+            "scale": "panel",
+            "field": "topic",
+            "offset": {"signal": "axisLength / 2 - (datum.topic === '(가)' ? 0 : 12.3)"}
+          },
+          "y": {"value": 35.2},
+          "dy": {"signal": "datum.topic === '(가)' ? 0 : -1.5"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "upperQualifiers",
+      "from": {"data": "panels"},
+      "encode": {
+        "update": {
+          "fontSize": {"value": 20.35},
+          "align": {"value": "center"},
+          "text": {"field": "higher"},
+          "x": {"scale": "panel", "field": "topic", "offset": -25.3},
+          "y": {"value": 78.3},
+          "dx": {"value": 0.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "lowerQualifiers",
+      "from": {"data": "panels"},
+      "encode": {
+        "update": {
+          "fontSize": {"value": 19.85},
+          "align": {"value": "center"},
+          "text": {"field": "lower"},
+          "x": {"scale": "panel", "field": "topic", "offset": -25.3},
+          "y": {"value": 199.1},
+          "dx": {"value": 1}
+        }
+      }
+    }
+  ]
+}

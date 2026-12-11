@@ -1,0 +1,172 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 160},
+  "description": "2025학년도 수능 사회·문화 10번. 1970년, 2000년, 2024년의 A·B·C 구성비와 각 구간의 수치.",
+  "data": [
+    {
+      "name": "years",
+      "values": [
+        {"year": 1970, "A": 30, "B": 10, "C": 60},
+        {"year": 2000, "A": 55, "B": 20, "C": 25},
+        {"year": 2024, "A": 50, "B": 20, "C": 30}
+      ]
+    },
+    {
+      "name": "categories",
+      "values": [
+        {"category": "A", "fill": "#fefefe", "labelOffset": 1.1},
+        {"category": "B", "fill": "#dfdfdf", "labelOffset": -0.65},
+        {"category": "C", "fill": "#7e7e7e", "labelOffset": -1.8}
+      ]
+    },
+    {
+      "name": "segments",
+      "source": "years",
+      "transform": [
+        {"type": "fold", "fields": ["A", "B", "C"], "as": ["category", "share"]},
+        {
+          "type": "stack",
+          "groupby": ["year"],
+          "sort": {"field": "category"},
+          "field": "share",
+          "as": ["start", "end"]
+        },
+        {
+          "type": "lookup",
+          "from": "categories",
+          "key": "category",
+          "fields": ["category"],
+          "values": ["labelOffset"]
+        }
+      ]
+    },
+    {
+      "name": "darkSegments",
+      "source": "segments",
+      "transform": [{"type": "filter", "expr": "datum.category === 'C'"}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "year",
+      "type": "band",
+      "domain": {"data": "years", "field": "year"},
+      "range": [9.25, 725],
+      "paddingInner": 0.098
+    },
+    {
+      "name": "percent",
+      "type": "linear",
+      "domain": [0, 100],
+      "range": {"band": "year"},
+      "nice": false,
+      "zero": false
+    },
+    {
+      "name": "ink",
+      "type": "ordinal",
+      "domain": {"data": "categories", "field": "category"},
+      "range": {"data": "categories", "field": "fill"}
+    }
+  ],
+  "marks": [
+    {
+      "name": "shares",
+      "type": "rect",
+      "from": {"data": "segments"},
+      "encode": {
+        "update": {
+          "fill": {"scale": "ink", "field": "category"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.2},
+          "x": {"signal": "scale('year', datum.year) + scale('percent', datum.start)"},
+          "x2": {"signal": "scale('year', datum.year) + scale('percent', datum.end)"},
+          "y": {"value": 40.45},
+          "y2": {"value": 95.6}
+        }
+      }
+    },
+    {
+      "name": "yearTitles",
+      "type": "text",
+      "from": {"data": "years"},
+      "encode": {
+        "update": {
+          "align": {"value": "center"},
+          "fontSize": {"value": 22.2},
+          "text": {"field": "year"},
+          "x": {"scale": "year", "field": "year", "band": 0.5, "offset": -8.65},
+          "y": {"value": 26.1}
+        }
+      }
+    },
+    {
+      "name": "yearUnits",
+      "type": "text",
+      "anchor": {"mark": "yearTitles", "gap": 1.15, "dy": -0.2},
+      "encode": {"update": {"fontSize": {"value": 18.6}, "text": {"value": "년"}}}
+    },
+    {
+      "name": "whiteHalos",
+      "type": "text",
+      "from": {"data": "darkSegments"},
+      "anchor": {"mark": "shares", "at": "center", "dx": {"field": "labelOffset"}, "dy": 6.125},
+      "encode": {
+        "update": {
+          "align": {"value": "center"},
+          "fontSize": {"value": 22.15},
+          "text": {"field": "share"},
+          "stroke": {"value": "white"},
+          "strokeWidth": {"value": 4.3},
+          "strokeJoin": {"value": "round"}
+        }
+      }
+    },
+    {
+      "name": "shareLabels",
+      "type": "text",
+      "anchor": {"mark": "shares", "at": "center", "dx": {"field": "labelOffset"}, "dy": 6.125},
+      "encode": {
+        "update": {
+          "align": {"value": "center"},
+          "fontSize": {"value": 22.15},
+          "text": {"field": "share"}
+        }
+      }
+    },
+    {
+      "name": "legendBox",
+      "type": "rect",
+      "encode": {
+        "update": {
+          "fill": {"value": "transparent"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1},
+          "x": {"value": 259.7},
+          "x2": {"value": 474.3},
+          "y": {"value": 114.8},
+          "y2": {"value": 150.0}
+        }
+      }
+    },
+    {
+      "type": "swatchLegend",
+      "name": "swatches",
+      "fillScale": "ink",
+      "x": 274.45,
+      "y": 132.825,
+      "direction": "horizontal",
+      "step": 74.15,
+      "symbol": {"width": 19.25, "height": 19.35, "strokeWidth": 1.25},
+      "label": {
+        "name": "legendLabels",
+        "font": "kice:math",
+        "fontSize": 24.25,
+        "gap": 13.85,
+        "dy": 6.275,
+        "align": "center"
+      }
+    }
+  ]
+}

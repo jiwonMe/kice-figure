@@ -1,0 +1,178 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 321, "height": 291},
+  "description": "2026학년도 수능 화학Ⅱ 16번. A의 질량 a, 2a, 3a에 따라 각 수용액의 퍼센트 농도를 x, 2x, 3x로 표시한다.",
+  "plot": {"left": 140.33, "top": 12.0, "right": 310.3, "bottom": 222.75},
+  "data": [
+    {
+      "name": "solutions",
+      "values": [
+        {"solution": "(가)", "factor": 1},
+        {"solution": "(나)", "factor": 2},
+        {"solution": "(다)", "factor": 3}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "solution",
+      "type": "band",
+      "domain": {"data": "solutions", "field": "solution"},
+      "range": [168.13, 282.68],
+      "paddingInner": 0.644179350061703
+    },
+    {
+      "name": "concentration",
+      "type": "linear",
+      "domain": [0, 3],
+      "range": [222.9, 63.08],
+      "nice": false,
+      "zero": false
+    }
+  ],
+  "marks": [
+    {"name": "frame", "type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.42}}}},
+    {
+      "type": "intervalGuide",
+      "name": "guides",
+      "target": "concentrations",
+      "gap": 12.5,
+      "strokeWidth": 0.87,
+      "strokeDash": [4.5, 3],
+      "tick": {"size": 8.4, "strokeWidth": 0.85}
+    },
+    {
+      "type": "interval",
+      "name": "concentrations",
+      "from": {"data": "solutions"},
+      "band": [{"scale": "solution", "field": "solution"}],
+      "extent": {"scale": "concentration", "to": {"field": "factor"}},
+      "encode": {
+        "update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 0.87}}
+      }
+    },
+    {
+      "type": "text",
+      "name": "solutionNames",
+      "anchor": {"mark": "concentrations", "at": "end", "dy": -12.75, "dx": -0.15},
+      "encode": {
+        "update": {
+          "text": {"field": "solution"},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "massValues",
+      "anchor": {"mark": "concentrations", "at": "start", "dy": 26.55},
+      "encode": {
+        "update": {
+          "text": {"signal": "(datum.factor === 1 ? '' : datum.factor) + '𝑎'"},
+          "fontSize": {"value": 26.8},
+          "align": {"value": "center"},
+          "font": {"value": "Latin Modern Math"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "concentrationValues",
+      "anchor": {"mark": "concentrations", "at": "end", "dy": 8.5},
+      "encode": {
+        "update": {
+          "text": {"signal": "(datum.factor === 1 ? '' : datum.factor) + '𝑥'"},
+          "x": {"plot": "left", "offset": -4.01},
+          "fontSize": {"value": 27.3},
+          "align": {"value": "right"},
+          "font": {"value": "Latin Modern Math"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "massTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "A의 질량"},
+          "x": {"value": 257.25},
+          "y": {"value": 277.2},
+          "fontSize": {"value": 24.1},
+          "align": {"value": "right"},
+          "font": {"value": "AppleGothic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "concentrationTitle",
+      "encode": {
+        "update": {
+          "text": {"value": ["퍼센트", "농도"]},
+          "x": {"value": 55.05},
+          "y": {"value": 109.25},
+          "fontSize": {"value": 24.8},
+          "align": {"value": "center"},
+          "lineHeight": {"value": 30}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "massUnit",
+      "anchor": {"mark": "massTitle", "at": "end", "dx": -1.85, "dy": -1.75},
+      "encode": {
+        "update": {
+          "text": {"value": "(g)"},
+          "fontSize": {"value": 23.2},
+          "align": {"value": "left"},
+          "font": {"value": "SM JMyungJo Std, SM중명조 Std, serif"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "aqueousFormula",
+      "encode": {
+        "update": {
+          "text": {"value": "A(𝑎𝑞)"},
+          "x": {"value": 77.65},
+          "y": {"value": 80.35},
+          "fontSize": {"value": 27.2},
+          "align": {"value": "right"},
+          "font": {"value": "Latin Modern Math"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "particle",
+      "anchor": {"mark": "aqueousFormula", "at": "end", "dx": -0.85, "dy": -0.5},
+      "encode": {
+        "update": {
+          "text": {"value": "의"},
+          "fontSize": {"value": 23.9},
+          "align": {"value": "left"},
+          "font": {"value": "AppleGothic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "concentrationUnit",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 54.85},
+          "y": {"value": 168.6},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"},
+          "font": {"value": "SM JMyungJo Std, SM중명조 Std, serif"}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 378, "height": 369},
+  "description": "2023학년도 6월 지구과학Ⅱ 9번. 1월부터 12월까지의 평균 안개 발생 일수. days는 원본의 막대 끝을 0~6일 눈금에 대어 읽은 근삿값이다.",
+  "plot": {"left": 83.5, "top": 24.5, "right": 367.99, "bottom": 298.5},
+  "data": [
+    {
+      "name": "months",
+      "values": [
+        {"month": 1, "days": 0.47},
+        {"month": 2, "days": 0.63},
+        {"month": 3, "days": 1.56},
+        {"month": 4, "days": 2.08},
+        {"month": 5, "days": 3.17},
+        {"month": 6, "days": 4.13},
+        {"month": 7, "days": 5.37},
+        {"month": 8, "days": 1.97},
+        {"month": 9, "days": 0.85},
+        {"month": 10, "days": 1.12},
+        {"month": 11, "days": 1.12},
+        {"month": 12, "days": 0.62}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "month",
+      "type": "band",
+      "domain": {"data": "months", "field": "month"},
+      "range": [90.82, 360.94],
+      "paddingInner": 0.5924831081081081
+    },
+    {"name": "days", "type": "linear", "domain": [0, 6], "range": "plotY", "zero": false, "nice": false}
+  ],
+  "marks": [
+    {
+      "name": "fogDays",
+      "type": "interval",
+      "from": {"data": "months"},
+      "band": [{"scale": "month", "field": "month"}],
+      "extent": {"scale": "days", "to": {"field": "days"}},
+      "encode": {"update": {"fill": {"value": "black"}}}
+    },
+    {"type": "plotFrame", "name": "frame"},
+    {
+      "type": "plotGuide",
+      "name": "dayTicks",
+      "part": "ticks",
+      "scale": "days",
+      "orient": "left",
+      "step": 1,
+      "size": 8.5,
+      "interior": true,
+      "encode": {"update": {"stroke": {"value": "#555"}, "strokeWidth": {"value": 0.9}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "tickLabels",
+      "part": "labels",
+      "scale": "days",
+      "orient": "left",
+      "step": 1,
+      "gap": 6.7,
+      "encode": {
+        "update": {
+          "fontSize": {"value": 28.5},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": 9.1}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "monthLabels",
+      "anchor": {"mark": "fogDays", "at": "start", "dx": -0.5, "dy": 23.4},
+      "encode": {
+        "update": {
+          "text": {"field": "month"},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "dayTitle",
+      "text": "평균 안개 발생 일수",
+      "x": {"plot": "left", "offset": -50.7},
+      "y": {"plot": "top", "offset": 33.33},
+      "fontSize": 24.9,
+      "lineHeight": 24.1,
+      "wordGap": 9.1,
+      "suffix": {"text": "(일)", "gap": 26.5}
+    },
+    {
+      "type": "text",
+      "name": "monthTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "시간(월)"},
+          "x": {"value": 215},
+          "y": {"value": 356},
+          "fontSize": {"value": 24.8},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

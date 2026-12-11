@@ -1,0 +1,248 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 657, "height": 373},
+  "description": "2026학년도 6월 세계지리 16번. (가)~(다)의 2021년 품목별 구성비. 수치가 인쇄되지 않은 구간은 원본의 경계 높이에서 읽은 근사 비율이다.",
+  "plot": {"left": 46.35, "top": 40.8, "right": 648.25, "bottom": 302.25},
+  "data": [
+    {
+      "name": "mix",
+      "values": [
+        {"group": "(가)", "category": "fuel", "share": 62.85, "showLabel": true},
+        {"group": "(가)", "category": "farm", "share": 25.25},
+        {"group": "(가)", "category": "goods", "share": 10.95},
+        {"group": "(가)", "category": "other", "share": 0.95},
+        {"group": "(나)", "category": "fuel", "share": 2.7},
+        {"group": "(나)", "category": "farm", "share": 54.6, "showLabel": true},
+        {"group": "(나)", "category": "goods", "share": 13.4},
+        {"group": "(나)", "category": "other", "share": 29.3, "showLabel": true},
+        {"group": "(다)", "category": "fuel", "share": 7.95},
+        {"group": "(다)", "category": "farm", "share": 9.3},
+        {"group": "(다)", "category": "goods", "share": 76.55, "showLabel": true},
+        {"group": "(다)", "category": "other", "share": 6.2}
+      ]
+    },
+    {
+      "name": "goods",
+      "values": [
+        {"category": "fuel", "label": "연료 및 광물", "fill": "#e5e5e5"},
+        {"category": "farm", "label": "농축산물", "fill": "#bfbfbf"},
+        {"category": "goods", "label": "공산품", "fill": "#fefefe"},
+        {"category": "other", "label": "기타", "fill": "#4c4c4c"}
+      ]
+    },
+    {
+      "name": "shares",
+      "source": "mix",
+      "transform": [
+        {"type": "formula", "expr": "indexof(domain('ink'), datum.category)", "as": "order"},
+        {
+          "type": "stack",
+          "groupby": ["group"],
+          "sort": {"field": "order"},
+          "field": "share",
+          "as": ["low", "high"]
+        }
+      ]
+    },
+    {
+      "name": "links",
+      "source": "shares",
+      "transform": [
+        {"type": "filter", "expr": "datum.category !== 'other'"},
+        {"type": "formula", "expr": "scale('group', datum.group)", "as": "groupX"},
+        {
+          "type": "window",
+          "groupby": ["category"],
+          "sort": {"field": "groupX"},
+          "ops": ["lead", "lead"],
+          "fields": ["group", "high"],
+          "as": ["nextGroup", "nextHigh"]
+        },
+        {"type": "filter", "expr": "isValid(datum.nextGroup)"}
+      ]
+    },
+    {
+      "name": "namedSegments",
+      "source": "shares",
+      "transform": [
+        {"type": "filter", "expr": "datum.showLabel"},
+        {"type": "lookup", "from": "goods", "key": "category", "fields": ["category"], "values": ["label"]},
+        {
+          "type": "formula",
+          "expr": "datum.category === 'fuel' ? ['연료', '및', '광물'] : [datum.label]",
+          "as": "lines"
+        },
+        {"type": "flatten", "fields": ["lines"], "as": ["line"], "index": "lineIndex"}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "group",
+      "type": "band",
+      "domain": {"data": "mix", "field": "group"},
+      "range": "plotX",
+      "paddingInner": 0.6,
+      "paddingOuter": 0.3
+    },
+    {"name": "share", "type": "linear", "domain": [0, 100], "range": "plotY", "nice": false, "zero": false},
+    {
+      "name": "ink",
+      "type": "ordinal",
+      "domain": {"data": "goods", "field": "category"},
+      "range": {"data": "goods", "field": "fill"}
+    }
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "name": "grid",
+      "part": "grid",
+      "scale": "share",
+      "orient": "left",
+      "step": 20,
+      "interior": true,
+      "encode": {
+        "update": {
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.8},
+          "strokeDash": {"value": [6.7, 3.56]},
+          "y": {"scale": "share", "field": "value", "offset": 0.65}
+        }
+      }
+    },
+    {
+      "name": "boundaryLinks",
+      "type": "rule",
+      "from": {"data": "links"},
+      "encode": {
+        "update": {
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85},
+          "x": {"scale": "group", "field": "group", "band": 1},
+          "x2": {"scale": "group", "field": "nextGroup", "band": 0},
+          "y": {"scale": "share", "field": "high"},
+          "y2": {"scale": "share", "field": "nextHigh"},
+          "strokeDash": {"value": [3.7, 2.15]}
+        }
+      }
+    },
+    {
+      "name": "composition",
+      "type": "interval",
+      "from": {"data": "shares"},
+      "band": [{"scale": "group", "field": "group"}],
+      "extent": {"scale": "share", "from": {"field": "low"}, "to": {"field": "high"}},
+      "encode": {
+        "update": {
+          "fill": {"scale": "ink", "field": "category"},
+          "stroke": {"value": "#222222"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {"type": "plotFrame", "name": "frame"},
+    {
+      "type": "plotGuide",
+      "name": "ticks",
+      "part": "ticks",
+      "scale": "share",
+      "orient": "left",
+      "step": 10,
+      "size": 7.2,
+      "interior": true,
+      "encode": {"update": {"stroke": {"value": "black"}, "strokeWidth": {"value": 0.95}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "percentTicks",
+      "part": "labels",
+      "scale": "share",
+      "orient": "left",
+      "step": 20,
+      "gap": 8.45,
+      "encode": {
+        "update": {
+          "fontSize": {"value": 22.25},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": 6.5}
+        }
+      }
+    },
+    {
+      "name": "unit",
+      "type": "text",
+      "encode": {
+        "update": {
+          "align": {"value": "center"},
+          "font": {"value": "kice:math"},
+          "fontSize": {"value": 22.25},
+          "text": {"value": "(%)"},
+          "x": {"value": 22.9},
+          "y": {"value": 26.2}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "groupLabels",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "group",
+      "values": "domain",
+      "gap": 28.55,
+      "encode": {
+        "update": {"baseline": {"value": "alphabetic"}, "font": {"value": "kice:serif"}, "fontSize": {"value": 25.5}}
+      }
+    },
+    {
+      "name": "segmentLabels",
+      "type": "text",
+      "from": {"data": "namedSegments"},
+      "anchor": {
+        "mark": "composition",
+        "at": "center",
+        "dx": {"signal": "datum.line === '및' ? -2.8 : 0"},
+        "dy": {"signal": "datum.category === 'fuel' ? -16.5 + datum.lineIndex*22.4 : 5.8"}
+      },
+      "encode": {
+        "update": {
+          "align": {"value": "center"},
+          "fontSize": {"value": 18.1},
+          "text": {"field": "line"},
+          "lineHeight": {"value": 22},
+          "fill": {"signal": "datum.category === 'other' ? 'white' : 'black'"}
+        }
+      }
+    },
+    {
+      "name": "sourceYear",
+      "type": "text",
+      "encode": {
+        "update": {
+          "align": {"value": "right"},
+          "font": {"value": "kice:math"},
+          "fontSize": {"value": 18.6},
+          "text": {"value": "(2021"},
+          "x": {"value": 622.3},
+          "y": {"value": 359}
+        }
+      }
+    },
+    {
+      "name": "yearUnit",
+      "type": "text",
+      "anchor": {"mark": "sourceYear", "gap": 1.76},
+      "encode": {"update": {"fontSize": {"value": 16.6}, "text": {"value": "년"}}}
+    },
+    {
+      "name": "yearParenthesis",
+      "type": "text",
+      "anchor": {"mark": "yearUnit", "gap": 3.19},
+      "encode": {
+        "update": {"font": {"value": "kice:math"}, "fontSize": {"value": 18.6}, "text": {"value": ")"}}
+      }
+    }
+  ]
+}

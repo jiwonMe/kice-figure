@@ -1,0 +1,143 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 600, "height": 360},
+  "description": "2025학년도 6월 사회·문화 10번. A·B·C 각각에 갑국·을국·병국의 비율을 나란히 놓는다. 막대 끝을 10% 간격의 눈금에 맞춰 읽었다. 병국은 점무늬로 표시한다.",
+  "plot": {"left": 40.48, "right": 489.98, "top": 13.25, "bottom": 321.83},
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"group": "A", "갑국": 10, "을국": 20, "병국": 10},
+        {"group": "B", "갑국": 60, "을국": 70, "병국": 30},
+        {"group": "C", "갑국": 30, "을국": 10, "병국": 60}
+      ]
+    },
+    {
+      "name": "scores",
+      "source": "observations",
+      "transform": [{"type": "fold", "fields": ["갑국", "을국", "병국"], "as": ["country", "percent"]}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "observations", "field": "group"},
+      "range": [29.5, 305.04],
+      "paddingInner": 0.3456
+    },
+    {
+      "name": "countries",
+      "type": "band",
+      "domain": {"data": "scores", "field": "country"},
+      "range": {"band": "categories"}
+    },
+    {
+      "name": "color",
+      "type": "ordinal",
+      "domain": {"data": "scores", "field": "country"},
+      "range": ["#8b8b8b", "#e4e4e4", "#fefefe"]
+    },
+    {"name": "percent", "type": "linear", "domain": [0, 70], "range": "plotX"}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "name": "grid",
+      "part": "grid",
+      "scale": "percent",
+      "orient": "top",
+      "step": 10,
+      "encode": {
+        "update": {"stroke": {"value": "#555555"}, "strokeWidth": {"value": 0.8}, "strokeDash": {"value": [5.2, 8.58]}}
+      }
+    },
+    {
+      "type": "interval",
+      "name": "bars",
+      "from": {"data": "scores"},
+      "band": [{"scale": "categories", "field": "group"}, {"scale": "countries", "field": "country"}],
+      "extent": {"scale": "percent", "to": {"field": "percent"}},
+      "orient": "horizontal",
+      "encode": {
+        "update": {
+          "fill": {"scale": "color", "field": "country"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.93}
+        }
+      }
+    },
+    {"type": "plotAxis", "name": "verticalAxis", "orient": "left"},
+    {"type": "plotAxis", "name": "horizontalAxis", "orient": "bottom", "strokeWidth": 1.04},
+    {
+      "type": "text",
+      "name": "categoryLabels",
+      "from": {"data": "observations"},
+      "encode": {
+        "update": {
+          "fontSize": {"value": 34},
+          "align": {"value": "center"},
+          "text": {"field": "group"},
+          "x": {"value": 20.65},
+          "font": {"value": "kice:math"}
+        }
+      },
+      "anchor": {"mark": "bars", "at": "start", "bandLevel": 0, "dy": 9.3}
+    },
+    {
+      "type": "plotGuide",
+      "name": "percentTicks",
+      "part": "labels",
+      "scale": "percent",
+      "orient": "bottom",
+      "step": 10,
+      "gap": 21.65,
+      "encode": {
+        "update": {"fontSize": {"value": 22.9}, "baseline": {"value": "alphabetic"}}
+      }
+    },
+    {
+      "type": "text",
+      "name": "unit",
+      "encode": {
+        "update": {
+          "fontSize": {"value": 22.9},
+          "align": {"value": "center"},
+          "text": {"value": "(%)"},
+          "x": {"plot": "right", "offset": 27.25},
+          "y": {"plot": "bottom", "offset": 22.65},
+          "font": {"value": "kice:math"}
+        }
+      }
+    },
+    {
+      "type": "swatchLegend",
+      "name": "swatches",
+      "fillScale": "color",
+      "x": 507.85,
+      "y": 38.52,
+      "step": 33.35,
+      "symbol": {"width": 28.92, "height": 22.75, "strokeWidth": 0.96},
+      "label": {"name": "legendNames", "fontSize": 22.3, "gap": 11.7, "dy": 6.7},
+      "field": "country"
+    },
+    {
+      "type": "stipple",
+      "name": "stipple",
+      "targets": ["bars", "swatches"],
+      "where": {"field": "country", "equal": "병국"},
+      "spacing": {"x": 12.55, "y": 6.275},
+      "phase": {
+        "x": {"signal": "(floor((datum.y - topRow + 0.5) / (pitch / 2)) % 2 ? 5.7 : -0.45)"},
+        "y": {"signal": "(datum.height - pitch) / 2"}
+      },
+      "radius": 1.52,
+      "stagger": true
+    }
+  ],
+  "signals": [
+    {"name": "pitch", "value": 12.55},
+    {"name": "topRow", "update": "scale('categories',domain('categories')[0]) + scale('countries','병국')"}
+  ]
+}

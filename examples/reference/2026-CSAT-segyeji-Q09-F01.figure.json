@@ -1,0 +1,215 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "page": {"width": 665, "height": 328},
+  "description": "2026학년도 수능 세계지리 9번. 중·남부 아메리카와 아프리카에서 광물별 생산량 상위 세 국가가 세계 생산량에서 차지하는 비율. 인쇄되지 않은 비율은 5% 눈금과 구간 경계에서 읽은 근삿값이다.",
+  "plot": {"left": 112.48, "right": 603.9, "bottom": 219.85, "top": 36.5},
+  "data": [
+    {
+      "name": "production",
+      "values": [
+        {"mineral": "철광석", "country": "(가)", "rank": 1, "share": 16.21},
+        {"mineral": "철광석", "country": "(나)", "rank": 2, "share": 2.67, "leader": "left"},
+        {"mineral": "철광석", "country": "페루", "rank": 3, "share": 0.84, "leader": "right"},
+        {"mineral": "다이아몬드", "country": "보츠와나", "rank": 1, "share": 21.57},
+        {"mineral": "다이아몬드", "country": "앙골라", "rank": 2, "share": 9.59},
+        {"mineral": "다이아몬드", "country": "(나)", "rank": 3, "share": 5.31},
+        {"mineral": "구리", "country": "(다)", "rank": 1, "share": 23.97},
+        {"mineral": "구리", "country": "콩고 민주 공화국", "rank": 2, "share": 11.34, "leader": "right"},
+        {"mineral": "구리", "country": "페루", "rank": 3, "share": 10.99}
+      ]
+    },
+    {
+      "name": "segments",
+      "source": "production",
+      "transform": [
+        {
+          "type": "stack",
+          "field": "share",
+          "groupby": ["mineral"],
+          "sort": {"field": "rank"},
+          "as": ["start", "end"]
+        }
+      ]
+    },
+    {"name": "inside", "source": "segments", "transform": [{"type": "filter", "expr": "!datum.leader"}]},
+    {
+      "name": "leaders",
+      "source": "segments",
+      "transform": [
+        {"type": "filter", "expr": "datum.leader"},
+        {"type": "formula", "expr": "(datum.start + datum.end)/2", "as": "middle"},
+        {"type": "formula", "expr": "datum.leader === 'left' ? -1 : 1", "as": "direction"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "percent", "type": "linear", "domain": [0, 50], "range": "plotX"},
+    {
+      "name": "row",
+      "type": "band",
+      "domain": {"data": "production", "field": "mineral"},
+      "range": [36.5, 198.55],
+      "paddingInner": 0.468
+    }
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "shares",
+      "orient": "horizontal",
+      "from": {"data": "segments"},
+      "band": [{"scale": "row", "field": "mineral"}],
+      "extent": {"scale": "percent", "from": {"field": "start"}, "to": {"field": "end"}},
+      "encode": {"update": {"fill": {"value": "#fefefe"}, "stroke": {"value": "#111"}, "strokeWidth": {"value": 0.85}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "mineralLabels",
+      "part": "labels",
+      "orient": "left",
+      "scale": "row",
+      "values": "domain",
+      "gap": 9,
+      "encode": {"update": {"baseline": {"value": "alphabetic"}, "fontSize": {"value": 20.1}, "dy": {"value": 6}}}
+    },
+    {
+      "type": "text",
+      "name": "insideLabels",
+      "from": {"data": "inside"},
+      "anchor": {
+        "mark": "shares",
+        "at": "center",
+        "dx": {"signal": "datum.country[0] === '(' ? .5 : 0"},
+        "dy": {"signal": "datum.country[0] === '(' ? 7.2 : 5.7"}
+      },
+      "encode": {
+        "update": {
+          "text": {"field": "country"},
+          "align": {"value": "center"},
+          "fontSize": {"signal": "datum.country[0] === '(' ? 25 : 20.4"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "leaderRisers",
+      "from": {"data": "leaders"},
+      "encode": {
+        "update": {
+          "x": {"scale": "percent", "field": "middle"},
+          "y": {"scale": "row", "field": "mineral", "band": 0.5},
+          "x2": {"scale": "percent", "field": "middle"},
+          "y2": {"scale": "row", "field": "mineral", "offset": -16.1},
+          "stroke": {"value": "#191919"},
+          "strokeWidth": {"value": 0.7}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "leaderTips",
+      "from": {"data": "leaders"},
+      "encode": {
+        "update": {
+          "x": {"scale": "percent", "field": "middle"},
+          "y": {"scale": "row", "field": "mineral", "offset": -16.1},
+          "x2": {"scale": "percent", "field": "middle", "offset": {"signal": "17 * datum.direction"}},
+          "y2": {"scale": "row", "field": "mineral", "offset": -16.1},
+          "stroke": {"value": "#191919"},
+          "strokeWidth": {"value": 0.7}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "outsideLabels",
+      "from": {"data": "leaders"},
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "percent",
+            "field": "middle",
+            "offset": {"signal": "datum.leader === 'left' ? -17.1 : datum.mineral === '철광석' ? 19.2 : 21"}
+          },
+          "y": {"scale": "row", "field": "mineral", "offset": {"signal": "datum.leader === 'left' ? -8.8 : -7.8"}},
+          "text": {"field": "country"},
+          "fontSize": {"signal": "datum.leader === 'left' ? 23.5 : 19.5"},
+          "align": {"signal": "datum.direction === 1 ? 'left' : 'right'"},
+          "font": {"signal": "datum.leader === 'left' ? 'SM JMyungJo Std, SM중명조 Std, serif' : 'AppleGothic'"}
+        }
+      }
+    },
+    {"type": "plotAxis", "name": "axis", "orient": "bottom", "stroke": "#191919", "strokeWidth": 0.9},
+    {
+      "type": "plotGuide",
+      "part": "ticks",
+      "orient": "bottom",
+      "scale": "percent",
+      "step": 5,
+      "size": 6,
+      "encode": {"update": {"strokeWidth": {"value": 0.8}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "ticks",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "percent",
+      "step": 10,
+      "gap": 0,
+      "encode": {
+        "update": {
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": 20.8},
+          "fontSize": {"value": 20.6}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "unit",
+      "encode": {
+        "update": {
+          "x": {"plot": "right", "offset": 13},
+          "y": {"value": 238.8},
+          "text": {"value": "(%)"},
+          "fontSize": {"value": 22.85},
+          "align": {"value": "left"},
+          "font": {"value": "Times New Roman"}
+        }
+      }
+    },
+    {
+      "type": "footnotes",
+      "name": "notes",
+      "x": 42,
+      "y": 267.14,
+      "font": "AppleGothic",
+      "fontSize": 16.9,
+      "lineHeight": 24.13,
+      "marker": {"gap": 10, "fontSize": 27.5, "dy": 7.65},
+      "entries": [
+        [
+          {"text": "중·남부 아메리카와 아프리카 전체 국가 중 해당 광물의 생산량 상위 3개국이", "indent": 4.5, "fontSize": 17},
+          {"text": "전 세계 생산량에서 차지하는 비율을 나타냄.", "indent": 1.5}
+        ],
+        "다이아몬드는 보석용 다이아몬드 생산량을 기준으로 함."
+      ]
+    },
+    {
+      "type": "text",
+      "name": "year",
+      "encode": {
+        "update": {
+          "x": {"value": 657.5},
+          "y": {"value": 314.7},
+          "text": {"value": "(2022)"},
+          "fontSize": {"value": 20.25},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

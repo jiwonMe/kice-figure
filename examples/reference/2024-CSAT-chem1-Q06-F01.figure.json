@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 543, "height": 180},
+  "description": "2024학년도 수능 화학Ⅰ 6번. 세 물질의 H, X, Y 구성비. 구획과 둘레 눈금은 각 성분의 개수에서 계산한다.",
+  "signals": [{"name": "pieY", "value": 70.5}, {"name": "pieRadius", "value": 58.28}],
+  "data": [
+    {
+      "name": "composition",
+      "values": [
+        {"panel": "(가)", "amount": 1, "label": "X"},
+        {"panel": "(가)", "amount": 1, "label": "H"},
+        {"panel": "(나)", "amount": 1, "label": "Y"},
+        {"panel": "(나)", "amount": 2, "label": "H"},
+        {"panel": "(다)", "amount": 1, "label": "X"},
+        {"panel": "(다)", "amount": 1, "label": "Y"},
+        {"panel": "(다)", "amount": 1, "label": "H"}
+      ]
+    },
+    {
+      "name": "panels",
+      "source": "composition",
+      "transform": [{"type": "aggregate", "groupby": ["panel"], "fields": ["amount"], "ops": ["sum"], "as": ["total"]}]
+    },
+    {
+      "name": "rimDivisions",
+      "source": "panels",
+      "transform": [
+        {"type": "formula", "expr": "sequence(0,datum.total)", "as": "steps"},
+        {"type": "flatten", "fields": ["steps"], "as": ["step"]},
+        {"type": "formula", "expr": "2*PI*datum.step/datum.total", "as": "angle"}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "panel",
+      "type": "point",
+      "domain": {"data": "panels", "field": "panel"},
+      "range": [69.75, 472.22]
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "name": "pies",
+      "from": {"facet": {"name": "members", "data": "composition", "groupby": "panel"}},
+      "encode": {"update": {"x": {"scale": "panel", "field": "panel"}}},
+      "data": [
+        {
+          "name": "slices",
+          "source": "members",
+          "transform": [
+            {
+              "type": "pie",
+              "field": "amount",
+              "polar": {
+                "x": 0,
+                "y": {"signal": "pieY"},
+                "radius": {"signal": "pieRadius"},
+                "anchors": [
+                  {
+                    "at": {"signal": "clamp(0.47 + (PI - (datum.endAngle - datum.startAngle)) * 0.075, 0.42, 0.55)"},
+                    "as": ["labelX", "labelY"]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "type": "arc",
+          "name": "sectors",
+          "from": {"data": "slices"},
+          "encode": {
+            "update": {
+              "y": {"signal": "pieY"},
+              "startAngle": {"field": "startAngle"},
+              "endAngle": {"field": "endAngle"},
+              "outerRadius": {"signal": "pieRadius"},
+              "fill": {"value": "white"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 1.05}
+            }
+          }
+        },
+        {
+          "type": "arc",
+          "name": "rim",
+          "encode": {
+            "update": {
+              "y": {"signal": "pieY"},
+              "startAngle": {"value": 0},
+              "endAngle": {"signal": "2 * PI"},
+              "outerRadius": {"signal": "pieRadius"},
+              "fill": {"value": null},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 1.53}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "parts",
+          "from": {"data": "slices"},
+          "encode": {
+            "update": {
+              "text": {"field": "label"},
+              "x": {"field": "labelX"},
+              "y": {"field": "labelY", "offset": 9.35},
+              "fontSize": {"value": 29.4},
+              "align": {"value": "center"}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "rule",
+      "name": "rimTicks",
+      "from": {"data": "rimDivisions"},
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('panel', datum.panel) + pieRadius * sin(datum.angle)"},
+          "x2": {"signal": "scale('panel', datum.panel) + (pieRadius - 7.2) * sin(datum.angle)"},
+          "y": {"signal": "pieY - pieRadius * cos(datum.angle)"},
+          "y2": {"signal": "pieY - (pieRadius - 7.2) * cos(datum.angle)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.65}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panelNames",
+      "from": {"data": "panels"},
+      "encode": {
+        "update": {
+          "text": {"field": "panel"},
+          "x": {"scale": "panel", "field": "panel"},
+          "y": {"value": 164.05},
+          "fontSize": {"value": 30.4},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

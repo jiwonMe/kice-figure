@@ -1,0 +1,176 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 396, "height": 294},
+  "description": "2026-CSAT-physics1-Q16-F01 · 상태 A→B→C→D→A의 순환. 원본 축에 수치가 없어 두 절대 온도와 두 부피는 도판 내 상대 좌표로 나타냈다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 62.08, "right": 287.02, "top": 81.64, "bottom": 249.75},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "style": {
+      "number": {"fontSize": 27},
+      "variable": {"font": "Latin Modern Math", "fontSize": 27.5},
+      "quantity": {"font": "AppleGothic", "fontSize": 22},
+      "projection": {"stroke": "black", "strokeWidth": 0.77, "strokeDash": [4.7, 2.8]},
+      "curve": {"stroke": "black", "strokeWidth": 2.15}
+    }
+  },
+  "data": [
+    {
+      "name": "states",
+      "values": [
+        {"temperature": 1, "volume": 0.224, "state": "A", "labelX": -14, "labelY": 25},
+        {"temperature": 3, "volume": 0.224, "state": "B", "labelX": 15, "labelY": 25},
+        {"temperature": 3, "volume": 1, "state": "C", "labelX": 10, "labelY": -7},
+        {"temperature": 1, "volume": 1, "state": "D", "labelX": -10, "labelY": -7}
+      ]
+    },
+    {
+      "name": "leftStates",
+      "source": "states",
+      "transform": [{"type": "filter", "expr": "datum.state === \"A\" || datum.state === \"D\""}]
+    },
+    {
+      "name": "lowerStates",
+      "source": "states",
+      "transform": [{"type": "filter", "expr": "datum.state === \"A\" || datum.state === \"B\""}]
+    },
+    {
+      "name": "transitions",
+      "source": "states",
+      "transform": [
+        {"type": "window", "ops": ["lead", "lead"], "fields": ["temperature", "volume"], "as": ["nextT", "nextV"]},
+        {
+          "type": "formula",
+          "expr": "isValid(datum.nextT) ? datum.nextT : data('states')[0].temperature",
+          "as": "endT"
+        },
+        {"type": "formula", "expr": "isValid(datum.nextV) ? datum.nextV : data('states')[0].volume", "as": "endV"},
+        {"type": "formula", "expr": "(datum.temperature + datum.endT) / 2", "as": "midT"},
+        {"type": "formula", "expr": "(datum.volume + datum.endV) / 2", "as": "midV"},
+        {
+          "type": "formula",
+          "expr": "datum.endT > datum.temperature ? 90 : datum.endT < datum.temperature ? 270 : datum.endV < datum.volume ? 180 : 0",
+          "as": "direction"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "temperature", "type": "linear", "domain": [0, 3], "range": "plotX", "zero": false},
+    {"name": "volume", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "name": "horizontalAxis", "orient": "bottom", "arrow": true, "extend": {"end": 100.98}},
+    {
+      "type": "plotAxis",
+      "name": "verticalAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 71.64},
+      "strokeWidth": 0.98
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "leftStates"},
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "volume", "field": "volume"},
+      "projections": {"left": {"name": "volumeReadings", "style": "projection", "encode": {"strokeDashOffset": {"value": -3.5}}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "lowerStates"},
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "volume", "field": "volume"},
+      "projections": {
+        "bottom": {"name": "temperatureReadings", "style": "projection", "encode": {"strokeDashOffset": {"value": -4.0}}}
+      }
+    },
+    {
+      "type": "rule",
+      "name": "processes",
+      "from": {"data": "transitions"},
+      "style": "curve",
+      "encode": {
+        "update": {
+          "x": {"scale": "temperature", "field": "temperature"},
+          "y": {"scale": "volume", "field": "volume"},
+          "x2": {"scale": "temperature", "field": "endT"},
+          "y2": {"scale": "volume", "field": "endV"}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "name": "processDirections",
+      "from": {"data": "transitions"},
+      "x": {
+        "scale": "temperature",
+        "field": "midT",
+        "offset": {"signal": "datum.direction === 90 ? 9 : datum.direction === 270 ? -9 : 0"}
+      },
+      "y": {
+        "scale": "volume",
+        "field": "midV",
+        "offset": {"signal": "datum.direction === 180 ? 8 : datum.direction === 0 ? -8 : 0"}
+      },
+      "direction": {"field": "direction"},
+      "shape": "curved",
+      "length": 13,
+      "width": 10
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "states"},
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "volume", "field": "volume"},
+      "points": {"name": "statePoints", "encode": {"size": {"value": 68}, "fill": {"value": "black"}}},
+      "labels": {
+        "name": "stateLabels",
+        "style": "variable",
+        "text": {"field": "state"},
+        "encode": {"align": {"value": "center"}, "dx": {"field": "labelX"}, "dy": {"field": "labelY"}}
+      }
+    },
+    {
+      "type": "text",
+      "name": "volumeTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "부피"},
+          "x": {"plot": "left", "offset": -7.33},
+          "y": {"plot": "bottom", "offset": -220.75},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "temperatureTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "절대 온도"},
+          "x": {"plot": "left", "offset": 326.42},
+          "y": {"plot": "bottom", "offset": 27.0},
+          "align": {"value": "right"},
+          "fontSize": {"value": 22.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "style": "number",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -3.5},
+          "y": {"plot": "bottom", "offset": 24},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

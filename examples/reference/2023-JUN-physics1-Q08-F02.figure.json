@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 384, "height": 276},
+  "description": "2023-JUN-physics1-Q08-F02 · 속력 v₀에서 출발한 A·B·C가 각각 t₀, 2t₀, 3t₀에 정지한다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 128.75, "right": 295.08, "top": 57.1, "bottom": 180.75},
+  "config": {
+    "axis": {"domainWidth": 1.27},
+    "style": {
+      "number": {"fontSize": 27},
+      "math": {"font": "kice:math", "fontSize": 28.5},
+      "variable": {"font": "Latin Modern Math", "fontSize": 27},
+      "quantity": {"font": "AppleGothic", "fontSize": 24},
+      "panel": {"font": "kice:serif", "fontSize": 30.5},
+      "curve": {"stroke": "black", "strokeWidth": 2.6}
+    }
+  },
+  "data": [
+    {
+      "name": "objects",
+      "values": [{"object": "A", "stopTime": 1}, {"object": "B", "stopTime": 2}, {"object": "C", "stopTime": 3}]
+    }
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": [0, 3], "range": "plotX", "zero": false},
+    {"name": "speed", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "name": "timeAxis", "orient": "bottom", "arrow": true, "extend": {"end": 78.92}},
+    {"type": "plotAxis", "name": "verticalAxis", "orient": "left", "arrow": true, "extend": {"end": 45.1}},
+    {
+      "type": "rule",
+      "name": "deceleration",
+      "from": {"data": "objects"},
+      "style": "curve",
+      "encode": {
+        "update": {
+          "x": {"plot": "left"},
+          "y": {"plot": "top"},
+          "x2": {"scale": "time", "field": "stopTime"},
+          "y2": {"plot": "bottom"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "objectLabels",
+      "from": {"data": "objects"},
+      "style": "variable",
+      "encode": {
+        "update": {
+          "text": {"field": "object"},
+          "x": {"scale": "time", "field": "stopTime", "offset": -0.25},
+          "y": {"plot": "bottom", "offset": -13},
+          "align": {"value": "center"},
+          "dx": {"signal": "datum.stopTime === 1 ? -24 : datum.stopTime === 2 ? -37 : -7"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "time",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "ticks": {"name": "timeTicks", "size": 7.5, "encode": {"strokeWidth": {"value": 0.85}}},
+        "labels": {
+          "name": "timeLabels",
+          "gap": 27.0,
+          "style": "math",
+          "encode": {
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "(datum.value === 1 ? '' : datum.value) + '*t*_0'"},
+            "dx": {"value": 1.5}
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "initialSpeed",
+      "style": "math",
+      "encode": {
+        "update": {
+          "text": {"value": "*v*_0"},
+          "x": {"plot": "left", "offset": -5.0},
+          "y": {"plot": "bottom", "offset": -120.0},
+          "align": {"value": "right"},
+          "fontSize": {"value": 30}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "speedTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "속력"},
+          "x": {"plot": "left", "offset": -6.5},
+          "y": {"plot": "bottom", "offset": -148.5},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "시간"},
+          "x": {"plot": "left", "offset": 244.5},
+          "y": {"plot": "bottom", "offset": 28.0},
+          "align": {"value": "right"},
+          "fontSize": {"value": 23}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "style": "number",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -6.25},
+          "y": {"plot": "bottom", "offset": 27.75},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panelLabel",
+      "style": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"signal": "width / 2 + 32.0"},
+          "y": {"plot": "bottom", "offset": 77.25},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

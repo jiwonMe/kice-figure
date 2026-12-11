@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 222, "height": 186},
+  "description": "2025-CSAT-physics2-Q07-F05 · 속도가 세 구간에서 선형으로 변한다. 시간은 같은 간격으로 정렬했고, 눈금에 없는 속도는 마지막 속도의 비율로 읽었다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 26.81, "right": 174.3, "top": 47.58, "bottom": 141.86},
+  "config": {
+    "axis": {"domainWidth": 1.15},
+    "style": {
+      "number": {"fontSize": 27},
+      "math": {"font": "kice:math", "fontSize": 29.5},
+      "variable": {"font": "Latin Modern Math", "fontSize": 27},
+      "projection": {"stroke": "black", "strokeWidth": 0.84, "strokeDash": [4.7, 2.8]},
+      "curve": {"stroke": "black", "strokeWidth": 2.6}
+    }
+  },
+  "data": [
+    {
+      "name": "velocityHistory",
+      "values": [
+        {"time": 0, "velocity": 0.12},
+        {"time": 1, "velocity": 0.38},
+        {"time": 2, "velocity": 1},
+        {"time": 3, "velocity": 1}
+      ]
+    },
+    {"name": "times", "source": "velocityHistory", "transform": [{"type": "filter", "expr": "datum.time > 0"}]}
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": [0, 3], "range": "plotX", "zero": false},
+    {"name": "velocity", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "name": "timeAxis", "orient": "bottom", "arrow": true, "extend": {"end": 36.7}},
+    {"type": "plotAxis", "name": "verticalAxis", "orient": "left", "arrow": true, "extend": {"end": 28.58}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "times"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "velocity", "field": "velocity"},
+      "projections": {"bottom": {"name": "timeReadings", "style": "projection", "encode": {"strokeDashOffset": {"value": -2.0}}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "velocityHistory"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "velocity", "field": "velocity"},
+      "line": {"name": "velocityCurve", "style": "curve"}
+    },
+    {
+      "type": "plotGuide",
+      "name": "timeLabels",
+      "orient": "bottom",
+      "scale": "time",
+      "part": "labels",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "gap": 20.1,
+      "style": "math",
+      "encode": {"update": {"baseline": {"value": "alphabetic"}, "text": {"signal": "'*t*_' + datum.value"}}}
+    },
+    {
+      "type": "text",
+      "name": "velocityTitle",
+      "style": "variable",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑣"},
+          "x": {"plot": "left", "offset": -11.76},
+          "y": {"plot": "bottom", "offset": -109.61},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "style": "variable",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡"},
+          "x": {"plot": "left", "offset": 176.94},
+          "y": {"plot": "bottom", "offset": 22.39},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "style": "number",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -3.25},
+          "y": {"plot": "bottom", "offset": 22.4},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

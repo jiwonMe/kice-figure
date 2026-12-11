@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 295},
+  "description": "2027학년도 수능 경제 10번. 네 소비자의 최대 지불 용의 금액과 네 생산자의 최소 요구 금액을 원 단위로 비교한다. 소비자 막대의 미세한 점무늬는 점의 평균 밀도를 기준으로 재현했다.",
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "data": [
+    {
+      "name": "quotes",
+      "values": [
+        {"panel": "최대 지불 용의 금액", "participant": "갑", "amount": 700},
+        {"panel": "최대 지불 용의 금액", "participant": "을", "amount": 500},
+        {"panel": "최대 지불 용의 금액", "participant": "병", "amount": 300},
+        {"panel": "최대 지불 용의 금액", "participant": "정", "amount": 200},
+        {"panel": "최소 요구 금액", "participant": "A", "amount": 100},
+        {"panel": "최소 요구 금액", "participant": "B", "amount": 300},
+        {"panel": "최소 요구 금액", "participant": "C", "amount": 500},
+        {"panel": "최소 요구 금액", "participant": "D", "amount": 700}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "panels", "type": "point", "domain": {"data": "quotes", "field": "panel"}, "range": [83.55, 459.55]},
+    {
+      "name": "titleCenters",
+      "type": "point",
+      "domain": {"data": "quotes", "field": "panel"},
+      "range": [133.2, 118.2]
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "name": "markets",
+      "from": {"facet": {"name": "offers", "data": "quotes", "groupby": "panel"}},
+      "encode": {"update": {"x": {"scale": "panels", "field": "panel"}}},
+      "plot": {"left": 0, "right": 266.2, "top": 84.63, "bottom": 257.75},
+      "scales": [
+        {
+          "name": "person",
+          "type": "band",
+          "domain": {"data": "offers", "field": "participant"},
+          "range": [27.49, 238.37],
+          "paddingInner": 0.632
+        },
+        {"name": "price", "type": "linear", "domain": [0, 700], "range": "plotY"}
+      ],
+      "marks": [
+        {
+          "type": "intervalGuide",
+          "name": "priceGuides",
+          "target": "bids",
+          "stroke": "#555",
+          "strokeWidth": 0.93,
+          "strokeDash": [3.85, 2.3],
+          "strokeDashOffset": -3.1
+        },
+        {
+          "type": "interval",
+          "name": "bids",
+          "from": {"data": "offers"},
+          "band": [{"scale": "person", "field": "participant"}],
+          "extent": {"scale": "price", "to": {"field": "amount"}},
+          "encode": {"update": {"fill": {"value": "#fefefe"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1.1}}}
+        },
+        {
+          "type": "stipple",
+          "name": "buyerTone",
+          "targets": ["bids"],
+          "where": {"field": "panel", "equal": "최대 지불 용의 금액"},
+          "spacing": {"x": 3.8, "y": 3.65},
+          "stagger": true,
+          "radius": 0.72,
+          "fill": "#686868"
+        },
+        {
+          "type": "hatch",
+          "name": "sellerTone",
+          "targets": ["bids"],
+          "where": {"field": "panel", "equal": "최소 요구 금액"},
+          "angle": 44.48,
+          "spacing": 7.6,
+          "phase": 4.82,
+          "strokeWidth": 1.38
+        },
+        {
+          "type": "plotAxis",
+          "name": "priceAxis",
+          "orient": "left",
+          "extend": {"end": 37.1},
+          "arrow": {"width": 7.8, "length": 12},
+          "strokeWidth": 0.98
+        },
+        {"type": "plotAxis", "name": "base", "orient": "bottom", "offset": -0.39, "strokeWidth": 1.08},
+        {
+          "type": "text",
+          "name": "priceLabels",
+          "from": {"data": "offers"},
+          "encode": {
+            "update": {
+              "x": {"plot": "left", "offset": -4.6},
+              "text": {"field": "amount"},
+              "fontSize": {"value": 19},
+              "align": {"value": "right"},
+              "dy": {"value": 5.2}
+            }
+          },
+          "anchor": {"mark": "bids"}
+        },
+        {
+          "type": "text",
+          "name": "zero",
+          "encode": {
+            "update": {
+              "text": {"value": "0"},
+              "x": {"plot": "left", "offset": -4.6},
+              "y": {"plot": "bottom", "offset": 5.2},
+              "fontSize": {"value": 19},
+              "align": {"value": "right"}
+            }
+          }
+        },
+        {
+          "type": "plotGuide",
+          "name": "people",
+          "part": "labels",
+          "scale": "person",
+          "orient": "bottom",
+          "values": "domain",
+          "gap": 22.08,
+          "encode": {
+            "update": {
+              "fontSize": {"signal": "test(/[A-Z]/,datum.value) ? 22.5 : 19.5"},
+              "baseline": {"value": "alphabetic"},
+              "dx": {"value": 0.5}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "amountTitle",
+          "encode": {
+            "update": {
+              "text": {"signal": "'< '+parent.panel+' >'"},
+              "x": {"signal": "scale('titleCenters', parent.panel)"},
+              "y": {"value": 29.5},
+              "fontSize": {"value": 21.5},
+              "align": {"value": "center"},
+              "font": {"value": "AppleGothic, Noto Sans KR, sans-serif"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "priceUnit",
+          "encode": {
+            "update": {
+              "text": {"value": "가격(원)"},
+              "x": {"plot": "left", "offset": -2.9},
+              "y": {"value": 63.5},
+              "fontSize": {"value": 19.3},
+              "align": {"value": "right"}
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

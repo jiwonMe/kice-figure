@@ -1,0 +1,182 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 562, "height": 238},
+  "description": "2027학년도 6월 정치와 법 14번. A·B·C당의 지역구 의석률과 정당 투표 득표율. 점에서 두 축으로 점선을 연결한다.",
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "plot": {"left": 196.45, "right": 550.41, "top": 10.39, "bottom": 201.63},
+  "data": [
+    {
+      "name": "parties",
+      "values": [
+        {"party": "A", "seats": 60, "votes": 50},
+        {"party": "B", "seats": 10, "votes": 30},
+        {"party": "C", "seats": 30, "votes": 20}
+      ]
+    },
+    {
+      "name": "axisTitles",
+      "values": [{"axis": "vote", "caption": "정당 투표 득표율"}, {"axis": "seat", "caption": "지역구 의석률"}],
+      "transform": [
+        {
+          "type": "formula",
+          "as": "endX",
+          "expr": "datum.axis === 'vote' ? range('seatShare')[0] - 3.5 : peek(range('seatShare')) + 4"
+        },
+        {
+          "type": "formula",
+          "as": "baseline",
+          "expr": "datum.axis === 'vote' ? peek(range('voteShare')) + 17 : range('voteShare')[0] + 21"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "seatShare", "type": "linear", "domain": [0, 128], "range": "plotX", "zero": false, "nice": false},
+    {"name": "voteShare", "type": "linear", "domain": [0, 69], "range": "plotY", "zero": false, "nice": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "name": "seatsAxis", "orient": "bottom", "arrow": {"length": 12.5, "width": 7.6}},
+    {"type": "plotAxis", "name": "votesAxis", "orient": "left", "arrow": {"length": 12.5, "width": 7.6}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "parties"},
+      "x": {"scale": "seatShare", "field": "seats"},
+      "y": {"scale": "voteShare", "field": "votes"},
+      "projections": {
+        "left": {
+          "name": "leftProjection",
+          "encode": {
+            "strokeWidth": {"value": 0.96},
+            "strokeDash": {"value": [4.05, 2.245]},
+            "strokeDashOffset": {"value": 3.55}
+          }
+        },
+        "bottom": {
+          "name": "bottomProjection",
+          "encode": {
+            "strokeWidth": {"value": 0.81},
+            "strokeDash": {"value": [4.1, 2.185]},
+            "strokeDashOffset": {"value": 3.15}
+          }
+        }
+      },
+      "points": {"name": "partiesPrinted", "encode": {"size": {"value": 52}}}
+    },
+    {
+      "type": "group",
+      "name": "partyLabels",
+      "from": {"facet": {"name": "oneParty", "data": "parties", "groupby": ["party", "seats", "votes"]}},
+      "encode": {
+        "update": {
+          "x": {"scale": "seatShare", "field": "seats", "offset": 6.5},
+          "y": {"scale": "voteShare", "field": "votes", "offset": 6}
+        }
+      },
+      "layout": {"align": "none", "bounds": "full", "padding": {"column": 0}, "columns": 2},
+      "marks": [
+        {
+          "type": "group",
+          "marks": [
+            {
+              "type": "text",
+              "name": "partyLetter",
+              "from": {"data": "oneParty"},
+              "encode": {
+                "update": {
+                  "text": {"field": "party"},
+                  "font": {"value": "Times New Roman, serif"},
+                  "fontSize": {"value": 23.5}
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "marks": [
+            {
+              "type": "text",
+              "name": "partySuffix",
+              "encode": {"update": {"text": {"value": "당"}, "fontSize": {"value": 19.5}}}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "seatShare",
+      "values": {"data": "parties", "field": "seats"},
+      "parts": {
+        "labels": {
+          "name": "seatPercentages",
+          "style": "partyTicks",
+          "gap": 19.6,
+          "encode": {"baseline": {"value": "alphabetic"}}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "voteShare",
+      "values": {"data": "parties", "field": "votes"},
+      "parts": {
+        "labels": {
+          "name": "votePercentages",
+          "style": "partyTicks",
+          "gap": 5.7,
+          "encode": {"baseline": {"value": "alphabetic"}, "dy": {"value": 5.8}}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "zero",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -5.5},
+          "y": {"plot": "bottom", "offset": 17.9},
+          "fontSize": {"value": 19},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "axisCaptions",
+      "from": {"data": "axisTitles"},
+      "encode": {
+        "update": {
+          "y": {"field": "baseline"},
+          "align": {"value": "right"},
+          "text": {"field": "caption"},
+          "x": {"field": "endX", "offset": -37},
+          "fontSize": {"value": 21}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "axisUnits",
+      "from": {"data": "axisTitles"},
+      "encode": {
+        "update": {
+          "y": {"field": "baseline", "offset": -1},
+          "align": {"value": "right"},
+          "text": {"value": "(%)"},
+          "x": {"field": "endX"},
+          "font": {"value": "SM JMyungJo Std, serif"},
+          "fontSize": {"value": 19.5}
+        }
+      }
+    }
+  ],
+  "config": {
+    "style": {"kice:projection": {"stroke": "#333"}, "partyTicks": {"fontSize": 19}},
+    "axis": {"domainWidth": 0.985}
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 317},
+  "description": "2027학년도 수능 사회·문화 10번. 왼쪽은 갑국·을국의 상층·중층·하층 비율이고, 오른쪽은 이동 유형별로 인쇄된 계층 비율이다. 막대의 합은 국가별로 100%이다.",
+  "data": [
+    {
+      "name": "classes",
+      "values": [
+        {"class": "상층", "갑국": 20, "을국": 20, "fill": "#b4b4b4"},
+        {"class": "중층", "갑국": 30, "을국": 50, "fill": "#fefefe"},
+        {"class": "하층", "갑국": 50, "을국": 30, "fill": "#fefefe"}
+      ]
+    },
+    {
+      "name": "moves",
+      "values": [
+        {"country": "갑국", "move": "상승 이동", "하층": 0, "중층": 5, "상층": 20},
+        {"country": "갑국", "move": "계층 대물림", "하층": 30, "중층": 10, "상층": 10},
+        {"country": "갑국", "move": "하강 이동", "하층": 20, "중층": 5, "상층": 0},
+        {"country": "을국", "move": "상승 이동", "하층": 0, "중층": 10, "상층": 10},
+        {"country": "을국", "move": "계층 대물림", "하층": 10, "중층": 30, "상층": 10},
+        {"country": "을국", "move": "하강 이동", "하층": 25, "중층": 5, "상층": 0}
+      ]
+    },
+    {
+      "name": "shares",
+      "source": "moves",
+      "transform": [
+        {"type": "fold", "fields": ["하층", "중층", "상층"], "as": ["class", "percent"]},
+        {"type": "filter", "expr": "datum.percent > 0"},
+        {"type": "formula", "as": "order", "expr": "indexof(domain('shade'), datum.class)"},
+        {
+          "type": "stack",
+          "field": "percent",
+          "groupby": ["country", "move"],
+          "sort": {"field": "order", "order": "descending"},
+          "as": ["lo", "hi"]
+        }
+      ]
+    },
+    {"name": "countries", "source": "moves", "transform": [{"type": "aggregate", "groupby": ["country"]}]},
+    {
+      "name": "cells",
+      "source": "classes",
+      "transform": [{"type": "fold", "fields": ["갑국", "을국"], "as": ["column", "share"]}]
+    },
+    {"name": "headings", "values": [{"column": "구분"}, {"column": "갑국"}, {"column": "을국"}]}
+  ],
+  "scales": [
+    {
+      "name": "panel",
+      "type": "band",
+      "domain": {"data": "countries", "field": "country"},
+      "range": {"step": 209.65}
+    },
+    {
+      "name": "movement",
+      "type": "band",
+      "domain": {"data": "moves", "field": "move"},
+      "range": [268.7, 421.93],
+      "paddingInner": 0.343
+    },
+    {"name": "share", "type": "linear", "domain": [0, 50], "range": [258.08, 45.48]},
+    {
+      "name": "shade",
+      "type": "ordinal",
+      "domain": {"data": "classes", "field": "class"},
+      "range": {"signal": "pluck(data('classes'), 'fill')"}
+    },
+    {"name": "tableColumns", "type": "band", "domain": {"data": "headings", "field": "column"}, "range": "plotX"},
+    {
+      "name": "tableRows",
+      "type": "band",
+      "domain": {"fields": [["구분"], {"data": "classes", "field": "class"}]},
+      "range": "plotY",
+      "reverse": true
+    }
+  ],
+  "marks": [
+    {"type": "plotFrame", "name": "tableBorder", "encode": {"update": {"strokeWidth": {"value": 1.08}}}},
+    {
+      "type": "rule",
+      "name": "columnRules",
+      "from": {"data": "countries"},
+      "encode": {
+        "update": {
+          "x": {"scale": "tableColumns", "field": "country"},
+          "y": {"plot": "top"},
+          "y2": {"plot": "bottom"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.05}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "rowRules",
+      "from": {"data": "classes"},
+      "encode": {
+        "update": {
+          "x": {"plot": "left"},
+          "x2": {"plot": "right"},
+          "y": {"scale": "tableRows", "field": "class"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.05}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "tableHeadings",
+      "from": {"data": "headings"},
+      "encode": {
+        "update": {
+          "fontSize": {"value": 20.25},
+          "align": {"value": "center"},
+          "x": {"scale": "tableColumns", "field": "column", "band": 0.5},
+          "y": {"scale": "tableRows", "value": "구분", "band": 0.5, "offset": 6.75},
+          "text": {"field": "column"},
+          "dx": {"value": 0.5},
+          "dy": {"value": -1}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "tableClasses",
+      "from": {"data": "classes"},
+      "encode": {
+        "update": {
+          "fontSize": {"value": 20.25},
+          "align": {"value": "center"},
+          "x": {"scale": "tableColumns", "value": "구분", "band": 0.5},
+          "y": {"scale": "tableRows", "field": "class", "band": 0.5, "offset": 6.5},
+          "text": {"field": "class"},
+          "dy": {"value": -0.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "tableValues",
+      "from": {"data": "cells"},
+      "encode": {
+        "update": {
+          "fontSize": {"value": 22.6},
+          "align": {"value": "center"},
+          "x": {"scale": "tableColumns", "field": "column", "band": 0.5},
+          "y": {"scale": "tableRows", "field": "class", "band": 0.5, "offset": 6.5},
+          "text": {"field": "share"},
+          "dy": {"value": -0.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "tableUnit",
+      "encode": {
+        "update": {
+          "fontSize": {"value": 16.4},
+          "align": {"value": "center"},
+          "x": {"value": 156},
+          "y": {"value": 61.75},
+          "text": {"value": "(단위 : %)"},
+          "dy": {"value": -1.5}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "baselines",
+      "from": {"data": "countries"},
+      "encode": {
+        "update": {
+          "x": {"scale": "panel", "field": "country", "offset": 258.3},
+          "x2": {"scale": "panel", "field": "country", "offset": 432.54},
+          "y": {"scale": "share", "value": 0},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.1}
+        }
+      }
+    },
+    {
+      "type": "interval",
+      "name": "segments",
+      "from": {"data": "shares"},
+      "band": [{"scale": "panel", "field": "country"}, {"scale": "movement", "field": "move"}],
+      "extent": {"scale": "share", "from": {"field": "lo"}, "to": {"field": "hi"}},
+      "encode": {
+        "update": {
+          "fill": {"scale": "shade", "field": "class"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.03}
+        }
+      }
+    },
+    {
+      "type": "hatch",
+      "name": "segmentHatch",
+      "targets": ["segments"],
+      "where": {"field": "class", "equal": "중층"},
+      "spacing": 9.2,
+      "strokeWidth": 1.02,
+      "phase": 8.85
+    },
+    {
+      "type": "text",
+      "name": "shareNumbers",
+      "encode": {
+        "update": {
+          "fontSize": {"value": 22.45},
+          "align": {"value": "center"},
+          "text": {"field": "percent"}
+        }
+      },
+      "anchor": {"mark": "segments", "at": "center", "dy": 6.4}
+    },
+    {
+      "type": "rect",
+      "name": "labelBackground",
+      "encode": {"update": {"fill": {"signal": "datum.datum.class === '중층' ? '#fefefe' : 'transparent'"}}},
+      "anchor": {"mark": "shareNumbers", "at": "bounds", "padding": {"left": 0.1, "right": 0.1, "top": -1.6, "bottom": -1}}
+    },
+    {
+      "type": "text",
+      "name": "movementLabels",
+      "from": {"data": "moves"},
+      "encode": {
+        "update": {
+          "fontSize": {"value": 20.5},
+          "align": {"value": "center"},
+          "text": {"signal": "split(datum.move, ' ')"},
+          "lineHeight": {"value": 24.75},
+          "y": {"scale": "share", "value": 0, "offset": 20.25},
+          "dx": {"value": 0.3}
+        }
+      },
+      "anchor": {"mark": "segments", "at": "start"}
+    },
+    {
+      "type": "text",
+      "name": "countryNames",
+      "from": {"data": "countries"},
+      "encode": {
+        "update": {
+          "fontSize": {"value": 23.5},
+          "align": {"value": "center"},
+          "x": {"scale": "panel", "field": "country", "offset": 345.5},
+          "y": {"value": 29},
+          "text": {"field": "country"},
+          "dy": {"value": -1.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "chartUnit",
+      "encode": {
+        "update": {
+          "fontSize": {"value": 16.4},
+          "align": {"value": "center"},
+          "x": {"value": 631.8},
+          "y": {"value": 61.75},
+          "text": {"value": "(단위 : %)"},
+          "dy": {"value": -1.5}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "legendFrame",
+      "encode": {
+        "update": {
+          "x": {"value": 656.1},
+          "x2": {"value": 724.95},
+          "y": {"value": 176.19},
+          "y2": {"value": 258.08},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.1},
+          "fill": {"value": "transparent"}
+        }
+      }
+    },
+    {
+      "type": "swatchLegend",
+      "name": "legendKeys",
+      "fillScale": "shade",
+      "x": 664.53,
+      "y": 192.18,
+      "step": 25.2,
+      "symbol": {"width": 18.43, "height": 18.68, "strokeWidth": 1.05},
+      "label": {"name": "legendNames", "gap": 5.25, "dy": 5.25, "fontSize": 17.3}
+    },
+    {
+      "type": "hatch",
+      "name": "legendHatch",
+      "targets": ["legendKeys"],
+      "where": {"field": "value", "equal": "중층"},
+      "spacing": 9.2,
+      "strokeWidth": 1.02,
+      "phase": 3.5
+    }
+  ],
+  "plot": {"left": 9.46, "top": 72.14, "right": 192.9, "bottom": 258.08}
+}

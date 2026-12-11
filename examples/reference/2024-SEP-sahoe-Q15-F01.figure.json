@@ -1,0 +1,176 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 555, "height": 263},
+  "description": "2024학년도 9월 사회·문화 15번. 남성과 여성에서 (가)·(나)의 인원을 t년과 t+30년으로 비교한다.",
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"panel": "〈남성〉", "group": "(가)", "year": "t년", "amount": 15},
+        {"panel": "〈남성〉", "group": "(가)", "year": "t+30년", "amount": 30},
+        {"panel": "〈남성〉", "group": "(나)", "year": "t년", "amount": 60},
+        {"panel": "〈남성〉", "group": "(나)", "year": "t+30년", "amount": 80},
+        {"panel": "〈여성〉", "group": "(가)", "year": "t년", "amount": 45},
+        {"panel": "〈여성〉", "group": "(가)", "year": "t+30년", "amount": 60},
+        {"panel": "〈여성〉", "group": "(나)", "year": "t년", "amount": 40},
+        {"panel": "〈여성〉", "group": "(나)", "year": "t+30년", "amount": 80}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "panels",
+      "type": "point",
+      "domain": {"data": "observations", "field": "panel"},
+      "range": [9.63, 295.43]
+    },
+    {
+      "name": "ink",
+      "type": "ordinal",
+      "domain": {"data": "observations", "field": "year"},
+      "range": ["#e4e4e4", "#fefefe"]
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "name": "panels",
+      "from": {"facet": {"name": "part", "data": "observations", "groupby": "panel"}},
+      "encode": {"update": {"x": {"scale": "panels", "field": "panel"}}},
+      "scales": [
+        {
+          "name": "classes",
+          "type": "band",
+          "domain": {"data": "part", "field": "group"},
+          "range": [36.45, 213.4],
+          "paddingInner": 0.425
+        },
+        {
+          "name": "years",
+          "type": "band",
+          "domain": {"data": "part", "field": "year"},
+          "range": {"band": "classes"},
+          "paddingInner": 0.213
+        },
+        {"name": "value", "type": "linear", "domain": [0, 80], "range": "plotY", "zero": false, "nice": false}
+      ],
+      "plot": {"left": 0, "right": 250.05, "top": 76.43, "bottom": 188.5},
+      "marks": [
+        {
+          "type": "interval",
+          "name": "amounts",
+          "from": {"data": "part"},
+          "band": [{"scale": "classes", "field": "group"}, {"scale": "years", "field": "year"}],
+          "extent": {"scale": "value", "to": {"field": "amount"}},
+          "encode": {
+            "update": {
+              "fill": {"scale": "ink", "field": "year"},
+              "stroke": {"value": "#202020"},
+              "strokeWidth": {"value": 0.93}
+            }
+          }
+        },
+        {
+          "name": "futureDots",
+          "targets": ["amounts"],
+          "type": "stipple",
+          "where": {"field": "year", "equal": "t+30년"},
+          "spacing": {"x": 11.25, "y": 5.65},
+          "radius": 1.4,
+          "stagger": true,
+          "phase": {"x": 8.5, "y": {"signal": "datum.height - 5"}}
+        },
+        {"type": "plotAxis", "name": "horizontalAxis", "orient": "bottom", "strokeWidth": 0.87},
+        {
+          "type": "text",
+          "name": "numbers",
+          "anchor": {"mark": "amounts", "gap": 4.4, "dy": -2},
+          "encode": {"update": {"text": {"field": "amount"}, "fontSize": {"value": 19.6}, "align": {"value": "center"}}}
+        },
+        {
+          "type": "plotGuide",
+          "name": "groupLabels",
+          "part": "labels",
+          "scale": "classes",
+          "orient": "bottom",
+          "values": "domain",
+          "gap": 23.4,
+          "encode": {
+            "update": {
+              "fontSize": {"value": 22.8},
+              "baseline": {"value": "alphabetic"},
+              "dx": {"value": 0.5},
+              "dy": {"value": -0.5}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "caption",
+          "encode": {
+            "update": {
+              "text": {"signal": "parent.panel"},
+              "x": {"value": 125},
+              "y": {"value": 51.2},
+              "fontSize": {"value": 21},
+              "align": {"value": "center"},
+              "dy": {"value": -0.5}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "unit",
+      "encode": {
+        "update": {
+          "text": {"value": "(단위: 만 명)"},
+          "x": {"value": 546.5},
+          "y": {"value": 25},
+          "fontSize": {"value": 18.9},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "legendBorder",
+      "encode": {
+        "update": {
+          "x": {"value": 376.5},
+          "y": {"value": 222.5},
+          "width": {"value": 168.4},
+          "height": {"value": 29.0},
+          "fill": {"value": "#fefefe"},
+          "stroke": {"value": "#222"},
+          "strokeWidth": {"value": 0.9}
+        }
+      }
+    },
+    {
+      "type": "swatchLegend",
+      "name": "legendSwatches",
+      "fillScale": "ink",
+      "x": 387.4,
+      "y": 237.2,
+      "step": 64.9,
+      "field": "year",
+      "symbol": {"width": 18.3, "height": 18.3, "strokeWidth": 0.9},
+      "label": {"name": "legendLabels", "fontSize": 19, "gap": 5.8, "dy": 6.1},
+      "direction": "horizontal"
+    },
+    {
+      "name": "keyDots",
+      "targets": ["legendSwatches"],
+      "type": "stipple",
+      "where": {"field": "year", "equal": "t+30년"},
+      "spacing": {"x": 11.15, "y": 4.45},
+      "radius": 1.1,
+      "stagger": true,
+      "phase": {"x": 3.5, "y": 2.8}
+    }
+  ]
+}

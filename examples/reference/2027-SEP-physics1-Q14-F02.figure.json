@@ -1,0 +1,176 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 453, "height": 327},
+  "description": "2027-SEP-physics1-Q14-F02 · A와 C 사이의 거리는 4d에서 2d까지 감소하고 일정하게 유지된 뒤 7t₀에서 3d가 된다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 153.04, "right": 383.1, "top": 97.5, "bottom": 232.04},
+  "config": {
+    "axis": {"domainWidth": 1.1},
+    "style": {
+      "number": {"fontSize": 27},
+      "math": {"font": "kice:math", "fontSize": 30.5},
+      "variable": {"font": "Latin Modern Math", "fontSize": 28},
+      "quantity": {"font": "AppleGothic", "fontSize": 25},
+      "panel": {"font": "kice:serif", "fontSize": 31},
+      "projection": {"stroke": "black", "strokeWidth": 0.94, "strokeDash": [4.7, 2.8]},
+      "curve": {"stroke": "black", "strokeWidth": 2.5}
+    }
+  },
+  "data": [
+    {
+      "name": "separation",
+      "values": [
+        {"time": 0, "distance": 4},
+        {"time": 2, "distance": 2},
+        {"time": 5, "distance": 2},
+        {"time": 7, "distance": 3},
+        {"time": 7.42, "distance": 3.21}
+      ]
+    },
+    {
+      "name": "readings",
+      "source": "separation",
+      "transform": [{"type": "filter", "expr": "datum.time > 0 && datum.time <= 7"}]
+    },
+    {"name": "levels", "source": "readings", "transform": [{"type": "filter", "expr": "datum.time !== 5"}]},
+    {
+      "name": "markedDistances",
+      "source": "separation",
+      "transform": [{"type": "filter", "expr": "datum.time === 0 || datum.time === 2 || datum.time === 7"}]
+    }
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": [0, 7], "range": "plotX", "zero": false},
+    {
+      "name": "distance",
+      "type": "linear",
+      "domain": [0, 2, 3, 4],
+      "range": [232.04, 165.85, 131.45, 97.5],
+      "zero": false
+    }
+  ],
+  "marks": [
+    {"type": "plotAxis", "name": "timeAxis", "orient": "bottom", "arrow": true, "extend": {"end": 56.9}},
+    {"type": "plotAxis", "name": "verticalAxis", "orient": "left", "arrow": true, "extend": {"end": 84.5}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "readings"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "distance", "field": "distance"},
+      "projections": {"bottom": {"name": "timeReadings", "style": "projection", "encode": {"strokeDashOffset": {"value": -3.0}}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "levels"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "distance", "field": "distance"},
+      "projections": {
+        "left": {"name": "distanceReadings", "style": "projection", "encode": {"strokeDashOffset": {"value": -3.0}}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "separation"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "distance", "field": "distance"},
+      "line": {"name": "distanceCurve", "style": "curve", "encode": {"strokeWidth": {"value": 2.52}}}
+    },
+    {
+      "type": "text",
+      "name": "timeLabels",
+      "from": {"data": "readings"},
+      "style": "math",
+      "encode": {
+        "update": {
+          "text": {"signal": "datum.time + '*t*_0'"},
+          "x": {"scale": "time", "field": "time", "offset": 3.5},
+          "y": {"plot": "bottom", "offset": 24.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "distanceLabels",
+      "from": {"data": "markedDistances"},
+      "style": "math",
+      "encode": {
+        "update": {
+          "text": {"signal": "datum.distance + '*d*'"},
+          "x": {"plot": "left", "offset": -7.25},
+          "y": {"scale": "distance", "field": "distance", "offset": 0.5},
+          "align": {"value": "right"},
+          "dy": {"value": 8},
+          "fontSize": {"value": 30}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantityTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "A와 C"},
+          "x": {"plot": "left", "offset": -65.29},
+          "y": {"plot": "bottom", "offset": -197.79},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantityTitleSecond",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "사이의 거리"},
+          "x": {"plot": "left", "offset": -65.29},
+          "y": {"plot": "bottom", "offset": -168.29},
+          "align": {"value": "center"},
+          "fontSize": {"value": 23.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "style": "variable",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡"},
+          "x": {"plot": "left", "offset": 277.46},
+          "y": {"plot": "bottom", "offset": 24.96},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "style": "number",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -6.0},
+          "y": {"plot": "bottom", "offset": 25},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panelLabel",
+      "style": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"signal": "width / 2 + 36.5"},
+          "y": {"plot": "bottom", "offset": 76.71},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

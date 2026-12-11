@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 399, "height": 132},
+  "description": "2024학년도 6월 화학Ⅰ 18번. 두 원 안의 성분 비율을 각각 2/5와 3/5, 4/11과 7/11로 표시한다.",
+  "signals": [{"name": "pieY", "value": 65.69}],
+  "data": [
+    {
+      "name": "composition",
+      "values": [
+        {"panel": "left", "amount": 2},
+        {"panel": "left", "amount": 3},
+        {"panel": "right", "amount": 4},
+        {"panel": "right", "amount": 7}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "panel",
+      "type": "point",
+      "domain": {"data": "composition", "field": "panel"},
+      "range": [64.67, 332.12]
+    },
+    {
+      "name": "radius",
+      "type": "ordinal",
+      "domain": {"data": "composition", "field": "panel"},
+      "range": [54.48, 55.7]
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "name": "pies",
+      "from": {"facet": {"name": "members", "data": "composition", "groupby": "panel"}},
+      "encode": {"update": {"x": {"scale": "panel", "field": "panel"}}},
+      "data": [
+        {
+          "name": "slices",
+          "source": "members",
+          "transform": [
+            {"type": "joinaggregate", "fields": ["amount"], "ops": ["sum"], "as": ["total"]},
+            {
+              "type": "pie",
+              "field": "amount",
+              "polar": {
+                "x": 0,
+                "y": {"signal": "pieY"},
+                "radius": {"signal": "pieRadius"},
+                "anchors": [{"at": {"signal": "datum.total < 10 ? 0.495 : 0.52"}, "as": ["labelX", "labelY"]}]
+              }
+            }
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "type": "arc",
+          "name": "sectors",
+          "from": {"data": "slices"},
+          "encode": {
+            "update": {
+              "y": {"signal": "pieY"},
+              "startAngle": {"field": "startAngle"},
+              "endAngle": {"field": "endAngle"},
+              "outerRadius": {"signal": "pieRadius"},
+              "fill": {"value": "white"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 1.72}
+            }
+          }
+        },
+        {
+          "type": "fraction",
+          "name": "shares",
+          "from": {"data": "slices"},
+          "x": {"field": "labelX", "offset": 0.8},
+          "y": {"signal": "pieY + (datum.labelY - pieY) * 0.93 - (datum.total < 10 ? 1.8 : 5.1)"},
+          "numerator": {"field": "amount"},
+          "denominator": {"field": "total"},
+          "fontSize": 27.5,
+          "gap": 0.15,
+          "denominatorGap": 1.55,
+          "padding": 3.9,
+          "strokeWidth": 1.08,
+          "align": "center"
+        }
+      ],
+      "signals": [{"name": "pieRadius", "update": "scale('radius', parent.panel)"}]
+    },
+    {
+      "type": "rule",
+      "name": "divider",
+      "encode": {
+        "update": {
+          "x": {"value": 198.55},
+          "y": {"value": 0},
+          "y2": {"value": 132},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.98}
+        }
+      }
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"}
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "typography": "kice-print",
+  "description": "가상 자료로 그린 연도별 경지 면적과 농가 수. 연도마다 경지 면적 막대 오른쪽에 전업·겸업 농가 수를 쌓아 표시한다.",
+  "width": 400,
+  "height": 180,
+  "padding": 12,
+  "background": "white",
+  "title": {
+    "text": "연도별 경지 면적과 농가 수",
+    "subtitle": "예시 자료 · 경지 면적(십만 ha), 농가 수(십만 가구)",
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#333333",
+    "offset": 12
+  },
+  "data": [
+    {
+      "name": "farmData",
+      "values": [
+        {"year": "1990", "metric": "경지 면적", "component": "경지 면적", "order": 0, "amount": 21, "unit": "십만 ha"},
+        {"year": "1990", "metric": "농가 수", "component": "전업 농가", "order": 0, "amount": 11, "unit": "십만 가구"},
+        {"year": "1990", "metric": "농가 수", "component": "겸업 농가", "order": 1, "amount": 6, "unit": "십만 가구"},
+        {"year": "2000", "metric": "경지 면적", "component": "경지 면적", "order": 0, "amount": 19, "unit": "십만 ha"},
+        {"year": "2000", "metric": "농가 수", "component": "전업 농가", "order": 0, "amount": 9, "unit": "십만 가구"},
+        {"year": "2000", "metric": "농가 수", "component": "겸업 농가", "order": 1, "amount": 5, "unit": "십만 가구"},
+        {"year": "2010", "metric": "경지 면적", "component": "경지 면적", "order": 0, "amount": 17, "unit": "십만 ha"},
+        {"year": "2010", "metric": "농가 수", "component": "전업 농가", "order": 0, "amount": 7, "unit": "십만 가구"},
+        {"year": "2010", "metric": "농가 수", "component": "겸업 농가", "order": 1, "amount": 5, "unit": "십만 가구"},
+        {"year": "2020", "metric": "경지 면적", "component": "경지 면적", "order": 0, "amount": 15, "unit": "십만 ha"},
+        {"year": "2020", "metric": "농가 수", "component": "전업 농가", "order": 0, "amount": 6, "unit": "십만 가구"},
+        {"year": "2020", "metric": "농가 수", "component": "겸업 농가", "order": 1, "amount": 4, "unit": "십만 가구"}
+      ]
+    },
+    {
+      "name": "farmIntervals",
+      "source": "farmData",
+      "transform": [
+        {
+          "type": "stack",
+          "field": "amount",
+          "groupby": ["year", "metric"],
+          "sort": {"field": "order", "order": "ascending"},
+          "offset": "zero",
+          "as": ["lo", "hi"]
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "years",
+      "type": "band",
+      "domain": {"data": "farmData", "field": "year", "sort": true},
+      "range": "width",
+      "paddingInner": 0.34,
+      "paddingOuter": 0.2
+    },
+    {
+      "name": "slots",
+      "type": "band",
+      "domain": {"data": "farmData", "field": "metric"},
+      "range": {"band": "years"},
+      "paddingInner": 0.09
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 25], "range": "height"},
+    {
+      "name": "ink",
+      "type": "ordinal",
+      "domain": {"data": "farmData", "field": "component"},
+      "range": ["#aaaaaa", "#3b3b3b", "#ffffff"]
+    }
+  ],
+  "axes": [
+    {"orient": "bottom", "scale": "years", "title": "연도", "ticks": false, "labelPadding": 5},
+    {"orient": "left", "scale": "amount", "tickCount": 5, "grid": true, "gridColor": "#bbbbbb", "gridDash": [3, 3], "tickSize": 3}
+  ],
+  "legends": [
+    {"fill": "ink", "orient": "bottom", "direction": "horizontal", "symbolType": "square", "symbolStrokeColor": "#262626", "symbolStrokeWidth": 1, "columnPadding": 16}
+  ],
+  "marks": [
+    {
+      "name": "farmBars",
+      "type": "interval",
+      "from": {"data": "farmIntervals"},
+      "band": [{"scale": "years", "field": "year"}, {"scale": "slots", "field": "metric"}],
+      "extent": {"scale": "amount", "from": {"field": "lo"}, "to": {"field": "hi"}},
+      "encode": {
+        "update": {
+          "fill": {"scale": "ink", "field": "component"},
+          "stroke": {"value": "#262626"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    }
+  ]
+}

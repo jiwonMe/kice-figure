@@ -1,0 +1,188 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 540, "height": 330},
+  "description": "2024학년도 수능 한국지리 10번. 1980~2020년 네 계열의 중량(kg) 변화. 각 수치는 인쇄된 표식의 위치에서 읽은 근삿값이다.",
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "plot": {"left": 46.22, "right": 478.98, "top": 40.11, "bottom": 276.6},
+  "data": [
+    {
+      "name": "historical",
+      "values": [
+        {"year": 1980, "(가)": 121.1, "(나)": 132.6, "(다)": 22.1, "(라)": 14.8},
+        {"year": 1990, "(가)": 133.3, "(나)": 119.6, "(다)": 42.6, "(라)": 3.6},
+        {"year": 2000, "(가)": 165.2, "(나)": 93.9, "(다)": 58.2, "(라)": 3.1},
+        {"year": 2010, "(가)": 147.4, "(나)": 73, "(다)": 58.1, "(라)": 2.7},
+        {"year": 2020, "(가)": 149.3, "(나)": 57.7, "(다)": 52.7, "(라)": 2.9}
+      ]
+    },
+    {
+      "name": "seriesKeys",
+      "values": [
+        {"series": "(가)", "marker": "circle", "fill": "#000", "symbolArea": 77, "endDy": 5},
+        {"series": "(나)", "marker": "square", "fill": "#fefefe", "symbolArea": 88, "endDy": -7},
+        {"series": "(다)", "marker": "triangle-up", "fill": "#000", "symbolArea": 104, "endDy": 18},
+        {"series": "(라)", "marker": "circle", "fill": "#fefefe", "symbolArea": 77, "endDy": 0}
+      ]
+    },
+    {
+      "name": "records",
+      "source": "historical",
+      "transform": [
+        {"type": "fold", "fields": ["(가)", "(나)", "(다)", "(라)"], "as": ["series", "value"]},
+        {
+          "type": "lookup",
+          "from": "seriesKeys",
+          "key": "series",
+          "fields": ["series"],
+          "values": ["marker", "fill", "symbolArea", "endDy"]
+        }
+      ]
+    },
+    {
+      "name": "endpoints",
+      "source": "records",
+      "transform": [{"type": "aggregate", "groupby": ["series"], "ops": ["argmax"], "fields": ["year"], "as": ["last"]}]
+    }
+  ],
+  "scales": [
+    {"name": "year", "type": "linear", "domain": [1980, 2020], "range": "plotX", "zero": false, "nice": false},
+    {"name": "value", "type": "linear", "domain": [0, 180], "range": "plotY", "zero": false, "nice": false}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "name": "valueGrid",
+      "part": "grid",
+      "scale": "value",
+      "orient": "left",
+      "step": 30,
+      "interior": true,
+      "encode": {
+        "update": {
+          "stroke": {"value": "#242424"},
+          "strokeWidth": {"value": 0.85},
+          "strokeDash": {"value": [4, 2.01]},
+          "strokeDashOffset": {"value": 3.84}
+        }
+      }
+    },
+    {
+      "type": "plotFrame",
+      "name": "frame",
+      "encode": {"update": {"stroke": {"value": "#222"}, "strokeWidth": {"value": 1.05}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "values",
+      "part": "labels",
+      "scale": "value",
+      "orient": "left",
+      "step": 30,
+      "gap": 9.7,
+      "encode": {
+        "update": {
+          "fontSize": {"value": 19},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"signal": "(datum.value === 0 ? 2 : 6.5) - 3.5"},
+          "dx": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "year",
+      "values": [1980, 1990, 2000, 2010, 2020],
+      "parts": {
+        "ticks": {"name": "yearTicks", "size": 7.4, "encode": {"strokeWidth": {"value": 0.8}}},
+        "labels": {
+          "name": "years",
+          "gap": 21.2,
+          "encode": {"baseline": {"value": "alphabetic"}, "fontSize": {"value": 18.6}, "dy": {"value": -2}}
+        }
+      }
+    },
+    {
+      "type": "group",
+      "name": "trajectories",
+      "from": {"facet": {"name": "observed", "data": "records", "groupby": "series"}},
+      "marks": [
+        {
+          "type": "plotSeries",
+          "from": {"data": "observed"},
+          "x": {"scale": "year", "field": "year"},
+          "y": {"scale": "value", "field": "value"},
+          "line": {"name": "trajectory", "encode": {"strokeWidth": {"value": 1.75}}},
+          "points": {
+            "name": "observedSymbols",
+            "encode": {
+              "size": {"field": "symbolArea"},
+              "shape": {"field": "marker"},
+              "fill": {"field": "fill"},
+              "stroke": {"value": "#111"},
+              "strokeWidth": {"value": 0.9}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "endLabels",
+      "from": {"data": "endpoints"},
+      "encode": {
+        "update": {
+          "x": {"scale": "year", "field": "last.year"},
+          "y": {"scale": "value", "field": "last.value"},
+          "dx": {"value": 9.3},
+          "dy": {"signal": "datum.last.endDy + 1"},
+          "align": {"value": "left"},
+          "text": {"field": "series"},
+          "fontSize": {"value": 25.3}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "yearUnit",
+      "encode": {
+        "update": {
+          "text": {"value": "(년)"},
+          "x": {"value": 532.6},
+          "y": {"value": 297.6},
+          "fontSize": {"value": 19.9},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "valueUnit",
+      "encode": {
+        "update": {
+          "text": {"value": "(kg)"},
+          "x": {"value": 21.7},
+          "y": {"value": 23.4},
+          "fontSize": {"value": 21.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "source",
+      "encode": {
+        "update": {
+          "text": {"value": "(농림축산식품부)"},
+          "x": {"value": 531.5},
+          "y": {"value": 319.3},
+          "fontSize": {"value": 14.9},
+          "align": {"value": "right"},
+          "dx": {"value": 1},
+          "dy": {"value": -1.5}
+        }
+      }
+    }
+  ]
+}

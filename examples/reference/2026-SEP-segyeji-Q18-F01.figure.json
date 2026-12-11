@@ -1,0 +1,175 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 637, "height": 365},
+  "description": "2026학년도 9월 세계지리 18번. 1960~2023년 네 계열의 비율 변화. 각 수치는 인쇄된 표식의 위치에서 읽은 근삿값이다.",
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "plot": {"left": 49.81, "right": 558.33, "top": 42.88, "bottom": 330.55},
+  "data": [
+    {
+      "name": "historical",
+      "values": [
+        {"year": 1960, "(가)": 46.1, "(나)": 61.6, "(다)": 14.8, "(라)": 37.7},
+        {"year": 1970, "(가)": 55.9, "(나)": 70.8, "(다)": 17.3, "(라)": 41.3},
+        {"year": 1980, "(가)": 65.4, "(나)": 73.1, "(다)": 22.4, "(라)": 43.7},
+        {"year": 1990, "(가)": 74, "(나)": 74, "(다)": 30.7, "(라)": 43.6},
+        {"year": 2000, "(가)": 81.1, "(나)": 75.7, "(다)": 41.8, "(라)": 42.8},
+        {"year": 2010, "(가)": 84.3, "(나)": 78.3, "(다)": 49.9, "(라)": 42.8},
+        {"year": 2020, "(가)": 87.1, "(나)": 81.2, "(다)": 56.6, "(라)": 42.7},
+        {"year": 2023, "(가)": 87.7, "(나)": 81.6, "(다)": 58.4, "(라)": 43.1}
+      ]
+    },
+    {
+      "name": "seriesKeys",
+      "values": [
+        {"series": "(가)", "marker": "circle", "fill": "#000", "symbolArea": 75, "endDy": 2},
+        {"series": "(나)", "marker": "triangle-up", "fill": "#fefefe", "symbolArea": 145, "endDy": 11},
+        {"series": "(다)", "marker": "circle", "fill": "#fefefe", "symbolArea": 76, "endDy": 4.5},
+        {"series": "(라)", "marker": "square", "fill": "#b1b1b1", "symbolArea": 88, "endDy": 8}
+      ]
+    },
+    {
+      "name": "records",
+      "source": "historical",
+      "transform": [
+        {"type": "fold", "fields": ["(가)", "(나)", "(다)", "(라)"], "as": ["series", "value"]},
+        {
+          "type": "lookup",
+          "from": "seriesKeys",
+          "key": "series",
+          "fields": ["series"],
+          "values": ["marker", "fill", "symbolArea", "endDy"]
+        },
+        {"type": "collect", "sort": {"field": "year", "order": "ascending"}}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "year",
+      "type": "linear",
+      "domain": {"data": "historical", "field": "year"},
+      "range": "plotX",
+      "zero": false,
+      "nice": false
+    },
+    {"name": "value", "type": "linear", "domain": [0, 100], "range": "plotY", "zero": false, "nice": false}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "name": "valueGrid",
+      "part": "grid",
+      "scale": "value",
+      "orient": "left",
+      "step": 20,
+      "interior": true,
+      "encode": {
+        "update": {
+          "stroke": {"value": "#242424"},
+          "strokeWidth": {"value": 1.02},
+          "strokeDash": {"value": [3.75, 2.515]},
+          "strokeDashOffset": {"value": 2.21}
+        }
+      }
+    },
+    {"type": "plotAxis", "name": "xAxis", "orient": "bottom"},
+    {"type": "plotAxis", "name": "yAxis", "orient": "left"},
+    {
+      "type": "plotGuide",
+      "scale": "value",
+      "orient": "left",
+      "step": 20,
+      "parts": {
+        "ticks": {"name": "valueTicks", "size": 7.2, "encode": {"strokeWidth": {"value": 0.83}}},
+        "labels": {
+          "name": "values",
+          "gap": 8,
+          "encode": {
+            "fontSize": {"value": 22},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"signal": "((datum.value === 0 ? 2 : 6.6) - 1.5) + 0.5"},
+            "dx": {"value": -1}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "year",
+      "values": {"data": "historical", "field": "year"},
+      "parts": {
+        "ticks": {"name": "yearTicks", "size": 7.4, "encode": {"strokeWidth": {"value": 0.8}}},
+        "labels": {
+          "name": "years",
+          "gap": 21.2,
+          "encode": {
+            "baseline": {"value": "alphabetic"},
+            "fontSize": {"value": 23},
+            "dx": {"signal": "(datum.value === 2020 ? -14 : datum.value === 2023 ? 15 : 0) - 0.5"},
+            "dy": {"value": -1.0}
+          }
+        }
+      }
+    },
+    {
+      "type": "group",
+      "name": "trajectories",
+      "from": {"facet": {"name": "observed", "data": "records", "groupby": "series"}},
+      "marks": [
+        {
+          "type": "plotSeries",
+          "from": {"data": "observed"},
+          "x": {"scale": "year", "field": "year"},
+          "y": {"scale": "value", "field": "value"},
+          "line": {"name": "trajectory", "encode": {"strokeWidth": {"value": 2.14}}},
+          "points": {
+            "name": "observedSymbols",
+            "encode": {
+              "size": {"field": "symbolArea"},
+              "shape": {"field": "marker"},
+              "fill": {"field": "fill"},
+              "stroke": {"value": "#111"},
+              "strokeWidth": {"value": 0.9}
+            }
+          },
+          "labels": {
+            "at": "last",
+            "name": "endLabels",
+            "text": {"field": "series"},
+            "encode": {"dx": {"value": 9.8}, "dy": {"field": "endDy"}, "align": {"value": "left"}, "fontSize": {"value": 26}}
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "yearUnit",
+      "encode": {
+        "update": {
+          "text": {"value": "(년)"},
+          "x": {"value": 629.7},
+          "y": {"value": 350.6},
+          "fontSize": {"value": 20},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "valueUnit",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"plot": "left", "offset": -23.81},
+          "y": {"plot": "top", "offset": -18.18},
+          "fontSize": {"value": 19},
+          "align": {"value": "center"},
+          "font": {"value": "SM JMyungJo Std, serif"}
+        }
+      }
+    }
+  ],
+  "config": {"axis": {"domainWidth": 0.83}}
+}

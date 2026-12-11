@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 393, "height": 264},
+  "description": "2025학년도 9월 화학Ⅰ 16번. 몰 농도와 용매⋅용질의 양 비. 가로 값은 a, 세로 값은 k의 배수로 적었다.",
+  "plot": {"left": 176.28, "right": 367.45, "top": 27.4, "bottom": 197.7},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"concentrationInA": 3, "ratioInK": 2, "name": "(가)"},
+        {"concentrationInA": 5, "ratioInK": 1, "name": "(나)"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "horizontal", "type": "linear", "domain": [0, 6.96], "range": "plotX"},
+    {"name": "vertical", "type": "linear", "domain": [0, 3.375], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "name": "horizontalAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.14,
+      "arrow": true,
+      "extend": {"end": 14}
+    },
+    {
+      "type": "plotAxis",
+      "name": "verticalAxis",
+      "orient": "left",
+      "strokeWidth": 0.95,
+      "arrow": true,
+      "extend": {"end": 12}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "horizontal", "field": "concentrationInA"},
+      "y": {"scale": "vertical", "field": "ratioInK"},
+      "projections": {"left": {"style": "horizontalDashes"}, "bottom": {"style": "verticalDashes"}},
+      "points": {"name": "locations", "encode": {"size": {"value": 80}}},
+      "labels": {
+        "name": "sampleLabels",
+        "text": {"field": "name"},
+        "encode": {
+          "align": {"value": "left"},
+          "dx": {"value": 0.66},
+          "dy": {"value": -8.65},
+          "fontSize": {"value": 28.84},
+          "font": {"value": "SM JMyungJo Std, SM중명조 Std, KoPubWorldBatang, Batang, serif"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "horizontalLevels",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "horizontal",
+      "values": {"data": "points", "field": "concentrationInA"},
+      "gap": 22.82,
+      "encode": {
+        "update": {
+          "text": {"signal": "datum.value + '*a*'"},
+          "baseline": {"value": "alphabetic"},
+          "fontSize": {"value": 29.36},
+          "dx": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "verticalLevels",
+      "part": "labels",
+      "orient": "left",
+      "scale": "vertical",
+      "values": {"data": "points", "field": "ratioInK"},
+      "gap": 5.5,
+      "encode": {
+        "update": {
+          "text": {"signal": "(datum.value===1?'':datum.value)+'*k*'"},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": 7.16},
+          "fontSize": {"value": 28.55}
+        }
+      }
+    },
+    {
+      "type": "fraction",
+      "name": "amountRatio",
+      "numerator": "용매의 양(mol)",
+      "denominator": "용질의 양(mol)",
+      "x": 10.335,
+      "y": 41.875,
+      "fontSize": 23.5,
+      "gap": 5.06,
+      "denominatorGap": 7.335,
+      "padding": 2.67,
+      "strokeWidth": 0.95
+    },
+    {
+      "type": "text",
+      "name": "concentrationTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "몰 농도(M)"},
+          "x": {"value": 384.49},
+          "y": {"value": 246.85},
+          "fontSize": {"value": 23.65},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -4.7},
+          "y": {"plot": "bottom", "offset": 22.1},
+          "fontSize": {"value": 28.4},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "config": {
+    "style": {
+      "kice:projection": {"stroke": "black", "strokeWidth": 0.895},
+      "horizontalDashes": {"strokeDash": [5.23, 2.72], "strokeDashOffset": 4.29},
+      "verticalDashes": {"strokeDash": [4.05, 3.45], "strokeDashOffset": 3.99}
+    }
+  }
+}

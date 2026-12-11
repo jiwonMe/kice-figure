@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "config": {"axis": {"domainWidth": 1.15}},
+  "page": {"width": 417, "height": 252},
+  "description": "2023학년도 6월 생명과학Ⅰ 15번. Ⅰ, Ⅱ, Ⅲ에서 A＋B＋D는 각각 1, 3, 2이다. 각 막대의 윗변까지 점선으로 해당 눈금을 잇는다.",
+  "data": [
+    {
+      "name": "observations",
+      "values": [{"case": "Ⅰ", "sum": 1}, {"case": "Ⅱ", "sum": 3}, {"case": "Ⅲ", "sum": 2}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "case",
+      "type": "band",
+      "domain": {"data": "observations", "field": "case"},
+      "range": [149.5, 382.5],
+      "paddingInner": 0.5265
+    },
+    {"name": "total", "type": "linear", "domain": [0, 3], "range": "plotY"}
+  ],
+  "plot": {"left": 122.5, "right": 406.9, "top": 52.18, "bottom": 206.15},
+  "marks": [
+    {
+      "type": "intervalGuide",
+      "name": "levelGuides",
+      "target": "totals",
+      "strokeWidth": 1.15,
+      "strokeDash": [5.955, 2.385],
+      "strokeDashOffset": -2,
+      "tick": {"size": 8.68}
+    },
+    {
+      "type": "interval",
+      "name": "totals",
+      "from": {"data": "observations"},
+      "band": [{"scale": "case", "field": "case"}],
+      "extent": {"scale": "total", "to": {"field": "sum"}},
+      "encode": {"update": {"fill": {"value": "#b1b1b1"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotAxis", "name": "baseline", "orient": "bottom", "extend": {"start": 0.5}},
+    {"type": "plotAxis", "name": "spine", "orient": "left", "extend": {"end": 37.88}, "arrow": {"name": "arrow"}},
+    {
+      "type": "plotGuide",
+      "name": "valueLabels",
+      "orient": "left",
+      "part": "labels",
+      "scale": "total",
+      "step": 1,
+      "gap": 6.7,
+      "encode": {
+        "update": {
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": 7.699999999999999},
+          "fontSize": {"value": 27.25}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "A+B+D"},
+          "x": {"value": 63.1},
+          "y": {"value": 33.3},
+          "fontSize": {"value": 28.25},
+          "font": {"value": "Latin Modern Math"},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "caseLabels",
+      "anchor": {"mark": "totals", "at": "start", "dy": 28.2, "dx": 0.25},
+      "encode": {
+        "update": {
+          "align": {"value": "center"},
+          "font": {"value": "KoPubWorldBatang"},
+          "fontSize": {"value": 26.75},
+          "text": {"field": "case"}
+        }
+      }
+    }
+  ]
+}

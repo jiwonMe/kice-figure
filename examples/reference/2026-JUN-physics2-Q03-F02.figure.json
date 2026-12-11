@@ -1,0 +1,156 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 429, "height": 336},
+  "description": "2026-JUN-physics2-Q03-F02 · y 방향 속도 성분은 원점에서 선형 증가하며 2초에 v₀에 도달한다. 선의 오른쪽 끝은 원본에서 측정했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 132.65, "right": 314.3, "top": 100.1, "bottom": 241.12},
+  "config": {
+    "axis": {"domainWidth": 1.12},
+    "style": {
+      "number": {"fontSize": 27.5},
+      "math": {"font": "kice:math", "fontSize": 29.5},
+      "quantity": {"font": "AppleGothic", "fontSize": 23},
+      "unit": {"font": "SM JMyungJo Std", "fontSize": 24},
+      "panel": {"font": "kice:serif", "fontSize": 31},
+      "projection": {"stroke": "black", "strokeWidth": 0.92, "strokeDash": [4.7, 2.8]},
+      "curve": {"stroke": "black", "strokeWidth": 2.6}
+    }
+  },
+  "data": [
+    {
+      "name": "motion",
+      "values": [{"time": 0, "verticalSpeed": 0}, {"time": 2, "verticalSpeed": 1}, {"time": 2.16, "verticalSpeed": 1.08}]
+    },
+    {"name": "knownValue", "source": "motion", "transform": [{"type": "filter", "expr": "datum.time === 2"}]}
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": [0, 2], "range": "plotX", "zero": false},
+    {"name": "verticalSpeed", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "name": "timeAxis", "orient": "bottom", "arrow": true, "extend": {"end": 104.7}},
+    {
+      "type": "plotAxis",
+      "name": "verticalAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 82.1},
+      "strokeWidth": 1
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "knownValue"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "verticalSpeed", "field": "verticalSpeed"},
+      "projections": {
+        "bottom": {"name": "timeReading", "style": "projection", "encode": {"strokeDashOffset": {"value": 3.0}}},
+        "left": {"name": "speedReading", "style": "projection", "encode": {"strokeDashOffset": {"value": 2.0}}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "motion"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "verticalSpeed", "field": "verticalSpeed"},
+      "line": {"name": "speedCurve", "style": "curve"}
+    },
+    {
+      "type": "plotGuide",
+      "name": "timeLabel",
+      "orient": "bottom",
+      "scale": "time",
+      "part": "labels",
+      "step": 2,
+      "excludeEndpoint": "min",
+      "gap": 26.5,
+      "style": "number",
+      "encode": {"update": {"baseline": {"value": "alphabetic"}, "dx": {"value": -0.25}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "speedLabel",
+      "orient": "left",
+      "scale": "verticalSpeed",
+      "part": "labels",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "gap": 4,
+      "style": "math",
+      "encode": {"update": {"baseline": {"value": "alphabetic"}, "text": {"signal": "'*v*_0'"}, "dy": {"value": 3.75}}}
+    },
+    {
+      "type": "text",
+      "name": "speedTitle",
+      "style": "math",
+      "encode": {
+        "update": {
+          "text": {"value": "*v*_y"},
+          "x": {"plot": "left", "offset": -45.15},
+          "y": {"plot": "bottom", "offset": -211.12},
+          "align": {"value": "center"},
+          "fontSize": {"value": 29}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "speedUnit",
+      "style": "unit",
+      "encode": {
+        "update": {
+          "text": {"value": "(m/s)"},
+          "x": {"plot": "left", "offset": -45.4},
+          "y": {"plot": "bottom", "offset": -176.37},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "시간"},
+          "x": {"plot": "left", "offset": 207.85},
+          "y": {"plot": "bottom", "offset": 28.13}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeTitleUnit",
+      "style": "unit",
+      "anchor": {"mark": "timeTitle", "dx": -0.25, "dy": -1.75},
+      "encode": {"update": {"text": {"value": "(s)"}, "fontSize": {"value": 23.5}}}
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "style": "number",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -6.0},
+          "y": {"plot": "bottom", "offset": 24},
+          "align": {"value": "right"},
+          "fontSize": {"value": 27}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panelLabel",
+      "style": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"signal": "width / 2 + 61.5"},
+          "y": {"plot": "bottom", "offset": 79.63},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

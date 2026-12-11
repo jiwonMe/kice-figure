@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 249, "height": 189},
+  "description": "2026학년도 수능 생명과학Ⅰ 3번. Ⅰ~Ⅳ의 심장 박동 수. 눈금이 생략되어 Ⅲ을 1로 놓고 상대 높이를 추정했다.",
+  "plot": {"left": 67.97, "right": 236.95, "top": 12.08, "bottom": 149.33},
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"category": "Ⅰ", "relative": 0.89},
+        {"category": "Ⅱ", "relative": 0.777},
+        {"category": "Ⅲ", "relative": 1},
+        {"category": "Ⅳ", "relative": 0.722}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.463,
+      "paddingOuter": 0.445
+    },
+    {"name": "relative", "type": "linear", "domain": [0, 1.211], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "relative", "to": {"field": "relative"}},
+      "encode": {"update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotAxis", "name": "baseline", "orient": "bottom", "strokeWidth": 1.05},
+    {"type": "plotAxis", "name": "axis", "orient": "left", "strokeWidth": 1.05, "arrow": true},
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -4.7},
+          "y": {"plot": "bottom", "offset": 7.1},
+          "fontSize": {"value": 25},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "categories",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "category",
+      "values": "domain",
+      "gap": 27.67,
+      "encode": {
+        "update": {
+          "fontSize": {"value": 30.25},
+          "baseline": {"value": "alphabetic"},
+          "font": {"value": "KoPubWorldBatang"},
+          "dx": {"value": 0.66}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "variable",
+      "text": "심장 박동 수",
+      "x": 19.9,
+      "y": 31,
+      "fontSize": 24.1,
+      "lineHeight": 23.5,
+      "wordGap": 10
+    },
+    {
+      "type": "verticalText",
+      "name": "relative",
+      "text": "상댓값",
+      "x": 48,
+      "y": 36.95,
+      "fontSize": 24.7,
+      "lineHeight": 23.15,
+      "parentheses": true
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 453, "height": 393},
+  "description": "2027학년도 6월 지구과학Ⅱ 5번 (두 번째 도판). 광물별 매장량 비율과 총매장량. 막대 숫자는 인쇄값이며 20%와 80% 사이 생략선의 높이는 원본 눈금 간격에서 읽었다.",
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "plot": {"left": 93.2, "right": 440.95, "top": 22.77, "bottom": 312.12},
+  "signals": [{"name": "omitted", "value": 50}, {"name": "breakAt", "value": 22.4}],
+  "data": [
+    {
+      "name": "minerals",
+      "values": [
+        {"mineral": "㉠", "share": 79.8, "fill": "#4b4b4b"},
+        {"mineral": "규석", "share": 16.9, "fill": "#7e7e7e"},
+        {"mineral": "장석", "share": 1.4, "fill": "#b3b3b3"},
+        {"mineral": "기타", "share": 1.9, "fill": "#e5e5e5"}
+      ]
+    },
+    {
+      "name": "bars",
+      "source": "minerals",
+      "transform": [
+        {
+          "type": "formula",
+          "expr": "datum.share - clamp(datum.share - breakAt, 0, omitted)",
+          "as": "visibleShare"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "mineral",
+      "type": "band",
+      "domain": {"data": "minerals", "field": "mineral"},
+      "range": [121.7, 412.5],
+      "paddingInner": 0.366
+    },
+    {
+      "name": "visible",
+      "type": "linear",
+      "domain": [0, {"signal": "90-omitted"}],
+      "range": "plotY",
+      "zero": false
+    }
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "reserves",
+      "from": {"data": "bars"},
+      "band": [{"scale": "mineral", "field": "mineral"}],
+      "extent": {"scale": "visible", "to": {"field": "visibleShare"}},
+      "encode": {"update": {"fill": {"field": "fill"}, "stroke": {"value": "#181818"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "plotGuide",
+      "name": "tickStubs",
+      "part": "ticks",
+      "orient": "left",
+      "scale": "visible",
+      "step": 10,
+      "interior": true,
+      "size": 9.1,
+      "encode": {"update": {"stroke": {"value": "#333"}, "strokeWidth": {"value": 0.8}}}
+    },
+    {
+      "type": "axisBreak",
+      "name": "omission",
+      "start": {"plot": "left", "offset": -0.5},
+      "end": {"plot": "right", "offset": 0.5},
+      "at": {"signal": "scale('visible',breakAt)"},
+      "cycles": 7,
+      "phase": 0,
+      "amplitude": 3.15,
+      "gap": 3.25,
+      "strokeWidth": 1.02
+    },
+    {
+      "type": "plotGuide",
+      "name": "tickLabels",
+      "part": "labels",
+      "orient": "left",
+      "scale": "visible",
+      "step": 10,
+      "gap": 6.3,
+      "encode": {
+        "update": {
+          "text": {"signal": "datum.value > breakAt ? datum.value+omitted : datum.value"},
+          "fontSize": {"value": 27},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": 8.65}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "mineralLabels",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "mineral",
+      "values": "domain",
+      "gap": 0,
+      "encode": {
+        "update": {
+          "fontSize": {"signal": "test(/[㉠-㉻]/, datum.value) ? 30 : 24.5"},
+          "dy": {"value": 28.0},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "shareLabels",
+      "anchor": {"mark": "reserves", "at": "end", "gap": 6.95},
+      "encode": {"update": {"text": {"field": "share"}, "align": {"value": "center"}, "fontSize": {"value": 26.5}}}
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "매장량 비율",
+      "x": 32.85,
+      "y": 107.1,
+      "fontSize": 24.5,
+      "lineHeight": 23.9,
+      "wordGap": 11,
+      "suffix": {"text": "(％)", "fontSize": 26.5, "gap": 25.25}
+    },
+    {
+      "type": "text",
+      "name": "total",
+      "encode": {
+        "update": {
+          "text": {"value": "(총매장량 : 173억 5백만 톤)"},
+          "x": {"value": 265.9},
+          "y": {"value": 374.7},
+          "fontSize": {"value": 24.5},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

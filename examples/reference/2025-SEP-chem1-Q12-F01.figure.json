@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 612, "height": 153},
+  "description": "2025학년도 9월 모의평가 화학Ⅰ 12번 도판. X, Y, Z 각각에서 (가), (나)의 비율을 가로 누적 막대로 나타낸다.",
+  "data": [
+    {"name": "samples", "values": [
+      {"sample": "X", "(가)": 50, "(나)": 50},
+      {"sample": "Y", "(가)": 60, "(나)": 40},
+      {"sample": "Z", "(가)": 60, "(나)": 40}
+    ]},
+    {"name": "components", "values": [
+      {"label": "(가)", "fill": "#e4e4e4"},
+      {"label": "(나)", "fill": "#fefefe"}
+    ]},
+    {"name": "shares", "source": "samples", "transform": [
+      {"type": "fold", "fields": ["(가)", "(나)"], "as": ["component", "percent"]},
+      {"type": "stack", "field": "percent", "groupby": ["sample"],
+       "sort": {"field": "component", "order": "ascending"}, "as": ["start", "end"]}
+    ]}
+  ],
+  "scales": [
+    {"name": "row", "type": "band", "domain": {"data": "samples", "field": "sample"},
+     "range": [11.2, 144.375], "paddingInner": 0.339},
+    {"name": "percent", "type": "linear", "domain": [0, 100], "range": [43.625, 464.95]},
+    {"name": "ink", "type": "ordinal", "domain": {"data": "components", "field": "label"},
+     "range": {"data": "components", "field": "fill"}}
+  ],
+  "marks": [
+    {"name": "segments", "type": "interval", "orient": "horizontal", "from": {"data": "shares"},
+     "band": [{"scale": "row", "field": "sample"}],
+     "extent": {"scale": "percent", "from": {"field": "start"}, "to": {"field": "end"}},
+     "encode": {"update": {
+       "fill": {"scale": "ink", "field": "component"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1.5}
+     }}},
+    {
+      "name": "sampleLabels",
+      "type": "text",
+      "from": {"data": "samples"},
+      "anchor": {"mark": "segments", "dy": 8.2},
+      "encode": {
+        "update": {
+          "text": {"field": "sample"},
+          "x": {"value": 19.3},
+          "align": {"value": "center"},
+          "font": {"value": "kice:math"},
+          "fontSize": {"value": 29}
+        }
+      }
+    },
+    {
+      "name": "percentLabels",
+      "type": "text",
+      "anchor": {"mark": "segments", "at": "center", "dx": 0.25, "dy": 8.8},
+      "encode": {
+        "update": {
+          "text": {"field": "percent"},
+          "align": {"value": "center"},
+          "fontSize": {"value": 29.375}
+        }
+      }
+    },
+    {
+      "type": "swatchLegend",
+      "name": "legendSwatches",
+      "fillScale": "ink",
+      "x": 512.5,
+      "y": 60,
+      "step": 36.7,
+      "symbol": {"width": 25.5, "height": 17},
+      "label": {"name": "legendLabels", "font": "kice:serif", "fontSize": 30.85, "gap": 7.5, "dy": 8.5}
+    }
+  ]
+}

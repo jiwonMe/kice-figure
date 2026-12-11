@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 332, "height": 230},
+  "description": "2023학년도 수능 사회·문화 12번. A·B·C의 비율. B의 막대에는 점무늬를 사용한다.",
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "plot": {"left": 70.35, "right": 276.86, "top": 50.65, "bottom": 220.6},
+  "data": [
+    {
+      "name": "survey",
+      "values": [{"category": "A", "amount": 10}, {"category": "B", "amount": 40}, {"category": "C", "amount": 50}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "survey", "field": "category"},
+      "range": [63.25, 208.25],
+      "paddingInner": 0.359
+    },
+    {"name": "share", "type": "linear", "domain": [0, 50], "range": "plotX", "zero": false, "nice": false},
+    {
+      "name": "tone",
+      "type": "ordinal",
+      "domain": {"data": "survey", "field": "category"},
+      "range": ["#a5a5a5", "#fefefe", "#e4e4e4"]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "name": "headerTop",
+      "encode": {
+        "update": {
+          "x": {"value": 6.5},
+          "y": {"value": 37.5},
+          "x2": {"value": 332},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "headerSide",
+      "encode": {
+        "update": {
+          "x": {"value": 6.5},
+          "y": {"value": 37.5},
+          "y2": {"value": 230},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "heading",
+      "encode": {
+        "update": {
+          "text": {"value": "〈자료 1〉"},
+          "x": {"value": 6.7},
+          "y": {"value": 22.3},
+          "fontSize": {"value": 24.5},
+          "align": {"value": "left"},
+          "dx": {"value": -4},
+          "dy": {"value": -0.5}
+        }
+      }
+    },
+    {
+      "type": "interval",
+      "name": "shares",
+      "from": {"data": "survey"},
+      "band": [{"scale": "categories", "field": "category"}],
+      "extent": {"scale": "share", "to": {"field": "amount"}},
+      "orient": "horizontal",
+      "encode": {
+        "update": {
+          "fill": {"scale": "tone", "field": "category"},
+          "stroke": {"value": "#202020"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "stipple",
+      "name": "dotFill",
+      "targets": ["shares"],
+      "where": {"field": "category", "equal": "B"},
+      "spacing": {"x": 12.25, "y": 6.15},
+      "radius": 0.98,
+      "stagger": true,
+      "phase": {"x": 9.15, "y": 4.2}
+    },
+    {"type": "plotAxis", "name": "origin", "orient": "left", "strokeWidth": 0.9},
+    {
+      "type": "plotGuide",
+      "name": "letters",
+      "part": "labels",
+      "scale": "categories",
+      "orient": "left",
+      "values": "domain",
+      "gap": 7.8,
+      "encode": {
+        "update": {
+          "fontSize": {"value": 24.5},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": 6.5},
+          "dx": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "sharesPrinted",
+      "anchor": {"mark": "shares", "gap": 6, "dx": -2, "dy": -0.5},
+      "encode": {
+        "update": {"text": {"signal": "datum.amount+'%'"}, "fontSize": {"value": 20.5}, "baseline": {"value": "middle"}}
+      }
+    }
+  ]
+}

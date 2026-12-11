@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 405, "height": 360},
+  "description": "2023학년도 수능 화학Ⅰ 12번. 눈금이 생략된 원자 반지름. X를 1로 놓고 막대 높이에서 상대값을 추정했다.",
+  "plot": {"left": 142.55, "right": 395.8, "top": 10.4, "bottom": 268.95},
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"category": "X", "relative": 1},
+        {"category": "Y", "relative": 0.929},
+        {"category": "Z", "relative": 0.619}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": [180.7, 355.65],
+      "paddingInner": 0.56167
+    },
+    {"name": "relative", "type": "linear", "domain": [0, 1], "range": [268.95, 59.8]}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "relative", "to": {"field": "relative"}},
+      "encode": {"update": {"fill": {"value": "#7f7f7f"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotAxis", "name": "baseline", "orient": "bottom", "strokeWidth": 1.05},
+    {"type": "plotAxis", "name": "axis", "orient": "left", "strokeWidth": 1.05, "arrow": true},
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -7.3},
+          "y": {"plot": "bottom", "offset": 10.1},
+          "fontSize": {"value": 31.45},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "categories",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "category",
+      "values": "domain",
+      "gap": 29,
+      "encode": {"update": {"fontSize": {"value": 29}, "baseline": {"value": "alphabetic"}}}
+    },
+    {
+      "type": "text",
+      "name": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "원자 반지름"},
+          "x": {"value": 131.05},
+          "y": {"value": 29.1},
+          "fontSize": {"value": 24.9},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 269.5},
+          "y": {"value": 343.8},
+          "fontSize": {"value": 30.55},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

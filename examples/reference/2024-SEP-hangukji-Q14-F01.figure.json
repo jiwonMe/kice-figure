@@ -1,0 +1,214 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 380, "height": 330},
+  "description": "2024학년도 9월 한국지리 14번. 네 지역의 2차·1차 산업 비율. 좌표는 원본 눈금에서 읽은 근삿값이다.",
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "plot": {"left": 61.9, "right": 325.2, "top": 35.8, "bottom": 246.54},
+  "data": [
+    {
+      "name": "regions",
+      "values": [
+        {"region": "(가)", "x": 3.8, "y": 17.46, "placement": "lower-left"},
+        {"region": "(나)", "x": 21.52, "y": 14.8, "placement": "lower-right"},
+        {"region": "(다)", "x": 18.78, "y": 1.5, "placement": "above"},
+        {"region": "(라)", "x": 8.75, "y": 0.08, "placement": "above"}
+      ],
+      "transform": [
+        {
+          "type": "formula",
+          "as": "labelDx",
+          "expr": "datum.placement === 'lower-right' ? 9.5 : datum.placement === 'lower-left' ? -12.5 : -11"
+        },
+        {"type": "formula", "as": "labelDy", "expr": "datum.placement === 'above' ? -10 : 26"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "horizontal", "type": "linear", "domain": [0, 25], "range": "plotX", "zero": false, "nice": false},
+    {"name": "vertical", "type": "linear", "domain": [0, 20], "range": "plotY", "zero": false, "nice": false}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "vertical",
+      "orient": "left",
+      "step": 5,
+      "interior": true,
+      "parts": {
+        "grid": {
+          "name": "horizontalGrid",
+          "encode": {
+            "strokeWidth": {"value": 0.81},
+            "strokeDash": {"value": [3.95, 2.245]},
+            "strokeDashOffset": {"value": 1.1},
+            "y": {"scale": "vertical", "field": "value", "offset": 0.15}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "horizontal",
+      "orient": "bottom",
+      "step": 5,
+      "interior": true,
+      "parts": {
+        "grid": {
+          "name": "verticalGrid",
+          "encode": {
+            "strokeWidth": {"value": 0.735},
+            "strokeDash": {"value": [4, 2.17]},
+            "strokeDashOffset": {"value": 3.15},
+            "x": {"scale": "horizontal", "field": "value", "offset": 0.1}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotFrame",
+      "name": "printFrame",
+      "encode": {"update": {"stroke": {"value": "#2a2a2a"}, "strokeWidth": {"value": 1.16}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "horizontal",
+      "orient": "bottom",
+      "step": 5,
+      "parts": {
+        "labels": {
+          "name": "xLabels",
+          "gap": 17.5,
+          "encode": {
+            "fontSize": {"value": 20},
+            "baseline": {"value": "alphabetic"},
+            "dx": {"signal": "(datum.value === 0 ? -9 : 0) + 1"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "vertical",
+      "orient": "left",
+      "step": 5,
+      "excludeEndpoint": "min",
+      "parts": {
+        "labels": {
+          "name": "yLabels",
+          "gap": 3.5,
+          "encode": {"fontSize": {"value": 19}, "baseline": {"value": "alphabetic"}, "dy": {"value": 5.7}}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "labelPaper",
+      "from": {"data": "regions"},
+      "encode": {
+        "update": {
+          "xc": {"scale": "horizontal", "field": "x", "offset": {"field": "labelDx"}},
+          "y2": {"scale": "vertical", "field": "y", "offset": {"field": "labelDy"}},
+          "width": {"value": 44},
+          "height": {"value": 21},
+          "fill": {"value": "#fefefe"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "regions"},
+      "x": {"scale": "horizontal", "field": "x"},
+      "y": {"scale": "vertical", "field": "y"},
+      "points": {"name": "dots", "encode": {"size": {"value": 59}}},
+      "labels": {
+        "name": "regionsPrinted",
+        "encode": {
+          "fontSize": {"value": 26},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"field": "labelDx"},
+          "dy": {"field": "labelDy"}
+        },
+        "text": {"field": "region"}
+      }
+    },
+    {
+      "type": "text",
+      "name": "xTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "2차 산업"},
+          "x": {"signal": "(range('horizontal')[0] + peek(range('horizontal'))) / 2", "offset": -1.55},
+          "y": {"plot": "bottom", "offset": 47.46},
+          "fontSize": {"value": 21},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "yTitle",
+      "text": "1차 산업",
+      "x": 23.7,
+      "y": 120.6,
+      "fontSize": 20,
+      "lineHeight": 19.7
+    },
+    {
+      "type": "text",
+      "name": "percentY",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"plot": "left", "offset": -13.5},
+          "y": {"plot": "top", "offset": -13.6},
+          "align": {"value": "center"}
+        }
+      },
+      "style": "percentUnit"
+    },
+    {
+      "type": "text",
+      "name": "percentX",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"plot": "right", "offset": 27.6},
+          "y": {"plot": "bottom", "offset": 18.86},
+          "align": {"value": "center"}
+        }
+      },
+      "style": "percentUnit"
+    },
+    {
+      "type": "text",
+      "name": "year",
+      "encode": {
+        "update": {
+          "text": {"value": "(2021)"},
+          "x": {"value": 10.6},
+          "y": {"value": 317.7},
+          "fontSize": {"value": 20},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "credit",
+      "encode": {
+        "update": {
+          "text": {"value": "(통계청)"},
+          "x": {"value": 366.3},
+          "y": {"value": 317.2},
+          "fontSize": {"value": 18},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "config": {
+    "style": {"kice:grid": {"stroke": "#242424"}, "percentUnit": {"font": "SM JMyungJo Std, serif", "fontSize": 16}}
+  }
+}

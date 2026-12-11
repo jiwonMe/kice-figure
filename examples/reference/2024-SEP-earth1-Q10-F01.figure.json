@@ -1,0 +1,163 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 9월 지구과학Ⅰ 10번. 인쇄된 성분별 비율을 원의 조각으로 나타낸다. 작은 조각의 라벨은 지시선을 따라 원 밖에 배치한다.",
+  "page": {"width": 324, "height": 333},
+  "signals": [{"name": "cx", "value": 177.9}, {"name": "cy", "value": 170.35}, {"name": "radius", "value": 129.95}],
+  "data": [
+    {
+      "name": "composition",
+      "values": [
+        {"component": "A", "amount": 49.0, "tone": "#7e7e7e"},
+        {"component": "B", "amount": 37.5, "tone": "#e4e4e4"},
+        {
+          "component": "C",
+          "amount": 7.2,
+          "tone": "#fefefe",
+          "flatLeader": true,
+          "bendX": 10.0,
+          "bendY": 6.2,
+          "run": -79.1,
+          "labelGap": 11.2
+        },
+        {"component": "D", "amount": 4.7, "tone": "#fefefe", "bendX": -6.3, "bendY": -30.5, "run": -62.2},
+        {"component": "E", "amount": 1.6, "tone": "#fefefe", "bendX": -1.2, "bendY": -27.0, "run": 95.0}
+      ]
+    },
+    {
+      "name": "slices",
+      "source": "composition",
+      "transform": [
+        {
+          "type": "pie",
+          "field": "amount",
+          "polar": {
+            "x": {"signal": "cx"},
+            "y": {"signal": "cy"},
+            "radius": {"signal": "radius"},
+            "anchors": [{"at": 0.52, "as": ["insideX", "insideY"]}, {"at": 0.9, "as": ["leaderX", "leaderY"]}]
+          }
+        },
+        {"type": "formula", "expr": "datum.leaderX + datum.bendX", "as": "elbowX"},
+        {"type": "formula", "expr": "datum.leaderY + datum.bendY", "as": "elbowY"},
+        {"type": "formula", "expr": "datum.elbowX + datum.run", "as": "tipX"},
+        {
+          "type": "formula",
+          "expr": "isValid(datum.run) ? datum.tipX + (datum.run < 0 ? -1 : 1) * (datum.labelGap || 16.5) : datum.insideX",
+          "as": "tx"
+        },
+        {"type": "formula", "expr": "isValid(datum.run) ? datum.elbowY + 8.4 : datum.insideY - 7", "as": "ty"}
+      ]
+    },
+    {"name": "outside", "source": "slices", "transform": [{"type": "filter", "expr": "isValid(datum.run)"}]},
+    {"name": "inside", "source": "slices", "transform": [{"type": "filter", "expr": "!isValid(datum.run)"}]}
+  ],
+  "marks": [
+    {
+      "type": "arc",
+      "name": "sectors",
+      "from": {"data": "slices"},
+      "encode": {
+        "update": {
+          "x": {"signal": "cx"},
+          "y": {"signal": "cy"},
+          "outerRadius": {"signal": "radius"},
+          "startAngle": {"field": "startAngle"},
+          "endAngle": {"field": "endAngle"},
+          "fill": {"field": "tone"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.4}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "elbows",
+      "from": {"data": "outside"},
+      "encode": {
+        "update": {
+          "x": {"field": "leaderX"},
+          "y": {"field": "leaderY"},
+          "x2": {"field": "elbowX"},
+          "y2": {"field": "elbowY"},
+          "strokeOpacity": {"signal": "datum.flatLeader ? 0 : 1"}
+        }
+      },
+      "style": "leader"
+    },
+    {
+      "type": "rule",
+      "name": "leaders",
+      "from": {"data": "outside"},
+      "encode": {"update": {"x": {"field": "elbowX"}, "x2": {"field": "tipX"}, "y": {"field": "elbowY"}}},
+      "style": "leader"
+    },
+    {
+      "type": "text",
+      "from": {"data": "inside"},
+      "encode": {
+        "update": {"text": {"field": "component"}, "x": {"field": "tx"}, "y": {"field": "ty"}, "fontSize": {"value": 28}}
+      },
+      "style": ["pieLabel", "halo"]
+    },
+    {
+      "type": "text",
+      "from": {"data": "inside"},
+      "encode": {
+        "update": {
+          "text": {"signal": "format(datum.amount,'.1f')"},
+          "x": {"field": "tx"},
+          "y": {"field": "ty", "offset": 28.5},
+          "fontSize": {"value": 26.7}
+        }
+      },
+      "style": ["pieLabel", "halo"]
+    },
+    {
+      "type": "text",
+      "name": "nameLabels",
+      "from": {"data": "slices"},
+      "encode": {
+        "update": {"text": {"field": "component"}, "x": {"field": "tx"}, "y": {"field": "ty"}, "fontSize": {"value": 28}}
+      },
+      "style": "pieLabel"
+    },
+    {
+      "type": "text",
+      "name": "shareLabels",
+      "from": {"data": "slices"},
+      "encode": {
+        "update": {
+          "text": {"signal": "format(datum.amount,'.1f')"},
+          "x": {"field": "tx"},
+          "y": {"field": "ty", "offset": 28.5},
+          "fontSize": {"value": 26.7}
+        }
+      },
+      "style": "pieLabel"
+    },
+    {
+      "type": "text",
+      "name": "unit",
+      "encode": {
+        "update": {
+          "text": {"value": "(단위: %)"},
+          "x": {"value": 313},
+          "y": {"value": 323.7},
+          "align": {"value": "right"},
+          "fontSize": {"value": 23},
+          "font": {"value": "SM JMyungJo Std, serif"},
+          "dx": {"value": 3},
+          "dy": {"value": -2}
+        }
+      }
+    }
+  ],
+  "config": {
+    "style": {
+      "leader": {"stroke": "black", "strokeWidth": 0.78},
+      "pieLabel": {"align": "center", "font": "Latin Modern Math, serif"},
+      "halo": {"stroke": "white", "strokeWidth": 3.7, "strokeJoin": "round"}
+    }
+  }
+}

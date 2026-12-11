@@ -1,0 +1,180 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 440, "height": 378},
+  "description": "2023학년도 9월 한국지리 15번. 1910년대와 2000년대 세 지역 해안선의 굴곡도. 수치는 원본 눈금에서 읽은 근삿값이다.",
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "plot": {"left": 60.58, "right": 427.48, "top": 20.87, "bottom": 279.45},
+  "data": [
+    {
+      "name": "measurements",
+      "values": [
+        {"site": "(가)", "period": "1910년대", "amount": 8.55},
+        {"site": "(가)", "period": "2000년대", "amount": 7.89},
+        {"site": "(나)", "period": "1910년대", "amount": 9.7},
+        {"site": "(나)", "period": "2000년대", "amount": 5.22},
+        {"site": "(다)", "period": "1910년대", "amount": 0.89},
+        {"site": "(다)", "period": "2000년대", "amount": 0.86}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "sites",
+      "type": "band",
+      "domain": {"data": "measurements", "field": "site"},
+      "range": [89.15, 398.5],
+      "paddingInner": 0.474
+    },
+    {
+      "name": "periods",
+      "type": "band",
+      "domain": {"data": "measurements", "field": "period"},
+      "range": {"band": "sites"},
+      "paddingInner": 0.218
+    },
+    {
+      "name": "ink",
+      "type": "ordinal",
+      "domain": {"data": "measurements", "field": "period"},
+      "range": ["#737373", "#e4e4e4"]
+    },
+    {"name": "sinuosity", "type": "linear", "domain": [0, 10], "range": "plotY", "zero": false, "nice": false},
+    {"name": "boundaries", "type": "linear", "domain": [0, 3], "range": "plotX", "zero": false, "nice": false}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "name": "grid",
+      "part": "grid",
+      "scale": "sinuosity",
+      "orient": "left",
+      "step": 2,
+      "interior": true,
+      "encode": {
+        "update": {
+          "stroke": {"value": "#242424"},
+          "strokeWidth": {"value": 0.85},
+          "strokeDash": {"value": [4, 2.22]},
+          "strokeDashOffset": {"value": 3.62}
+        }
+      }
+    },
+    {
+      "type": "interval",
+      "name": "coasts",
+      "from": {"data": "measurements"},
+      "band": [{"scale": "sites", "field": "site"}, {"scale": "periods", "field": "period"}],
+      "extent": {"scale": "sinuosity", "to": {"field": "amount"}},
+      "encode": {
+        "update": {
+          "fill": {"scale": "ink", "field": "period"},
+          "stroke": {"value": "#202020"},
+          "strokeWidth": {"value": 0.93}
+        }
+      }
+    },
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 0.95}}}},
+    {
+      "type": "plotGuide",
+      "name": "values",
+      "part": "labels",
+      "scale": "sinuosity",
+      "orient": "left",
+      "step": 2,
+      "gap": 6.7,
+      "encode": {"update": {"fontSize": {"value": 20}, "baseline": {"value": "alphabetic"}, "dy": {"value": 6.4}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "names",
+      "part": "labels",
+      "scale": "sites",
+      "orient": "bottom",
+      "values": "domain",
+      "gap": 25.6,
+      "encode": {"update": {"fontSize": {"value": 27.1}, "baseline": {"value": "alphabetic"}, "dy": {"value": 1}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "regionDividers",
+      "part": "ticks",
+      "scale": "boundaries",
+      "orient": "bottom",
+      "values": [1, 2],
+      "size": 7.4,
+      "encode": {"update": {"strokeWidth": {"value": 0.95}}}
+    },
+    {
+      "type": "verticalText",
+      "name": "measureTitle",
+      "text": "굴곡도",
+      "x": 23.5,
+      "y": 132.8,
+      "fontSize": 21,
+      "lineHeight": 24.2
+    },
+    {
+      "type": "rect",
+      "name": "legendBorder",
+      "encode": {
+        "update": {
+          "x": {"value": 294.94},
+          "y": {"value": 29.32},
+          "width": {"value": 123.9},
+          "height": {"value": 72.3},
+          "fill": {"value": "#fefefe"},
+          "stroke": {"value": "#222"},
+          "strokeWidth": {"value": 0.9}
+        }
+      }
+    },
+    {
+      "type": "swatchLegend",
+      "name": "legendSwatches",
+      "fillScale": "ink",
+      "x": 306.9,
+      "y": 49.9,
+      "step": 31.7,
+      "field": "value",
+      "symbol": {"width": 18.6, "height": 18.9, "strokeWidth": 0.9},
+      "label": {"name": "legendLabels", "fontSize": 19.5, "gap": 3.9, "dy": 6.1}
+    },
+    {
+      "type": "footnotes",
+      "name": "definition",
+      "x": 27.8,
+      "y": 336.0,
+      "fontSize": 18.5,
+      "marker": {"fontSize": 22, "gap": 8.3},
+      "entries": ["굴곡도가 클수록 해안선의 굴곡이 심함."],
+      "wordGap": 4
+    },
+    {
+      "type": "text",
+      "name": "year",
+      "encode": {
+        "update": {
+          "text": {"value": "(2009)"},
+          "x": {"value": 13.5},
+          "y": {"value": 362.1},
+          "fontSize": {"value": 18},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "agency",
+      "encode": {
+        "update": {
+          "text": {"value": "(국립환경과학원)"},
+          "x": {"value": 428.3},
+          "y": {"value": 362.3},
+          "fontSize": {"value": 18},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

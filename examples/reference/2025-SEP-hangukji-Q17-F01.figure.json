@@ -1,0 +1,162 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 767, "height": 397},
+  "description": "2025학년도 9월 한국지리 17번. 권역별 1위 도시의 인구를 100으로 잡은 공통 척도로 2~4위 도시를 비교한다. 인쇄되지 않은 지수는 각 막대 높이에서 읽은 근사값이다.",
+  "data": [
+    {
+      "name": "populations",
+      "values": [
+        {"region": "(가)", "rank": 1, "relative": 100},
+        {"region": "(가)", "rank": 2, "relative": 79},
+        {"region": "(가)", "rank": 3, "relative": 57.7},
+        {"region": "(가)", "rank": 4, "relative": 24.7},
+        {"region": "(나)", "rank": 1, "relative": 100},
+        {"region": "(나)", "rank": 2, "relative": 72},
+        {"region": "(나)", "rank": 3, "relative": 33.7},
+        {"region": "(나)", "rank": 4, "relative": 30.4},
+        {"region": "(다)", "rank": 1, "relative": 100},
+        {"region": "(다)", "rank": 2, "relative": 31.6},
+        {"region": "(다)", "rank": 3, "relative": 12.6},
+        {"region": "(다)", "rank": 4, "relative": 10.7}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "panels",
+      "type": "point",
+      "domain": {"data": "populations", "field": "region"},
+      "range": [43.5, 569.35]
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "name": "panelsByRegion",
+      "from": {"facet": {"name": "cities", "data": "populations", "groupby": "region"}},
+      "encode": {"update": {"x": {"scale": "panels", "field": "region"}}},
+      "plot": {"left": 0, "top": 53, "right": 189.8, "bottom": 298},
+      "scales": [
+        {"name": "relativePopulation", "type": "linear", "domain": [0, 100], "range": "plotY"},
+        {
+          "name": "rank",
+          "type": "band",
+          "domain": {"data": "cities", "field": "rank"},
+          "range": [21.1, 169.1],
+          "paddingInner": 0.395
+        }
+      ],
+      "marks": [
+        {
+          "type": "plotGuide",
+          "name": "grid",
+          "part": "grid",
+          "orient": "left",
+          "scale": "relativePopulation",
+          "step": 20,
+          "interior": true,
+          "encode": {
+            "update": {"stroke": {"value": "#444"}, "strokeWidth": {"value": 0.9}, "strokeDash": {"value": [3.7, 2.7]}}
+          }
+        },
+        {
+          "type": "interval",
+          "name": "cityBars",
+          "from": {"data": "cities"},
+          "band": [{"scale": "rank", "field": "rank"}],
+          "extent": {"scale": "relativePopulation", "to": {"field": "relative"}},
+          "encode": {
+            "update": {"fill": {"value": "#b1b1b1"}, "stroke": {"value": "#343434"}, "strokeWidth": {"value": 0.85}}
+          }
+        },
+        {
+          "type": "plotFrame",
+          "name": "frame",
+          "encode": {"update": {"stroke": {"value": "#222"}, "strokeWidth": {"value": 1}}}
+        },
+        {
+          "type": "plotGuide",
+          "name": "scaleLabels",
+          "part": "labels",
+          "orient": "left",
+          "scale": "relativePopulation",
+          "step": 20,
+          "gap": 7.3,
+          "encode": {
+            "update": {
+              "fontSize": {"value": 21.85},
+              "baseline": {"value": "alphabetic"},
+              "dy": {"value": 6.5}
+            }
+          }
+        },
+        {
+          "type": "plotGuide",
+          "name": "ranks",
+          "part": "labels",
+          "orient": "bottom",
+          "scale": "rank",
+          "values": "domain",
+          "gap": 22.5,
+          "encode": {
+            "update": {
+              "baseline": {"value": "alphabetic"},
+              "fontSize": {"value": 19.5},
+              "dx": {"value": -1.3},
+              "text": {"signal": "datum.value+'위'"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "regionTitle",
+          "encode": {
+            "update": {
+              "x": {"value": 94.9},
+              "y": {"value": 26.5},
+              "text": {"signal": "parent.region"},
+              "fontSize": {"value": 25.5},
+              "align": {"value": "center"},
+              "font": {"value": "kice:serif"}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "footnotes",
+      "name": "notes",
+      "x": 25.5,
+      "y": 360,
+      "fontSize": 18.15,
+      "entries": ["권역별 2~4위 도시의 인구는 해당 권역 1위 도시의 인구를 100으로 했을 때의 상대값임."]
+    },
+    {
+      "type": "text",
+      "name": "year",
+      "encode": {
+        "update": {
+          "x": {"value": 6.6},
+          "y": {"value": 384.5},
+          "text": {"value": "(2023)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "source",
+      "encode": {
+        "update": {
+          "x": {"value": 760},
+          "y": {"value": 384.5},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.45},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

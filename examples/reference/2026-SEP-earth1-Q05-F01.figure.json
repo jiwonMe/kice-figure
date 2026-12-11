@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 9월 지구과학Ⅰ 5번. 점 A와 B의 나이와 P를 비교한다. 두 축 모두 숫자 눈금이 없어 점 위치를 축 길이에 대한 비율로 읽었다.",
+  "page": {"width": 225, "height": 228},
+  "plot": {"left": 36.65, "right": 214.45, "top": 10.94, "bottom": 185.48},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "objects",
+      "values": [{"body": "A", "age": 0.282, "pressure": 0.7}, {"body": "B", "age": 0.775, "pressure": 0.273}]
+    }
+  ],
+  "scales": [
+    {"name": "age", "type": "linear", "domain": [0, 1], "range": "plotX"},
+    {"name": "pressure", "type": "linear", "domain": [0, 1], "range": "plotY"}
+  ],
+  "marks": [
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.22}}}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "objects"},
+      "x": {"scale": "age", "field": "age"},
+      "y": {"scale": "pressure", "field": "pressure"},
+      "points": {"name": "observations", "encode": {"size": {"value": 69}}},
+      "labels": {
+        "text": {"field": "body"},
+        "name": "names",
+        "encode": {
+          "dx": {"value": 1.45},
+          "dy": {"value": -6.9},
+          "fontSize": {"value": 29.5},
+          "font": {"value": "Latin Modern Math, serif"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "pressureTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "*P*"},
+          "x": {"value": 20.8},
+          "y": {"value": 76.5},
+          "align": {"value": "center"},
+          "fontSize": {"value": 26.5},
+          "dx": {"value": -2},
+          "dy": {"value": -1}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 19.7},
+          "y": {"value": 50.2},
+          "x2": {"value": 19.7},
+          "y2": {"value": 12.1},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95}
+        }
+      }
+    },
+    {"type": "arrowhead", "direction": "up", "x": 19.7, "y": 12.1, "width": 9, "length": 14, "shape": "curved"},
+    {
+      "type": "text",
+      "name": "ageTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "나이"},
+          "x": {"value": 170.8},
+          "y": {"value": 212.4},
+          "align": {"value": "right"},
+          "fontSize": {"value": 24.5},
+          "dx": {"value": 1.25},
+          "dy": {"value": 0.25}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 175.6},
+          "y": {"value": 204.7},
+          "x2": {"value": 214.3},
+          "y2": {"value": 204.7},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "direction": "right",
+      "x": 214.3,
+      "y": 204.7,
+      "width": 9,
+      "length": 14,
+      "shape": "curved"
+    }
+  ],
+  "config": {}
+}

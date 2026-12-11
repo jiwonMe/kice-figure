@@ -1,0 +1,233 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 305},
+  "description": "2026학년도 9월 세계지리 10번. 세 인구 피라미드의 5세 단위 남녀별 인구 비율을 나타낸다. 85세 이상은 마지막 구간에 표시한다. 성별 비율은 인쇄된 폭을 백분율 축에서 읽은 근삿값이다.",
+  "data": [
+    {
+      "name": "distribution",
+      "values": [
+        {"profile": "왼쪽", "age": 0, "남": 2.75, "여": 2.63},
+        {"profile": "왼쪽", "age": 5, "남": 2.88, "여": 2.82},
+        {"profile": "왼쪽", "age": 10, "남": 2.64, "여": 2.56},
+        {"profile": "왼쪽", "age": 15, "남": 2.52, "여": 2.21},
+        {"profile": "왼쪽", "age": 20, "남": 5.28, "여": 3.45},
+        {"profile": "왼쪽", "age": 25, "남": 9.38, "여": 4.07},
+        {"profile": "왼쪽", "age": 30, "남": 10.62, "여": 4.45},
+        {"profile": "왼쪽", "age": 35, "남": 9.0, "여": 4.31},
+        {"profile": "왼쪽", "age": 40, "남": 6.65, "여": 3.12},
+        {"profile": "왼쪽", "age": 45, "남": 4.72, "여": 1.99},
+        {"profile": "왼쪽", "age": 50, "남": 3.25, "여": 1.5},
+        {"profile": "왼쪽", "age": 55, "남": 2.19, "여": 1.28},
+        {"profile": "왼쪽", "age": 60, "남": 1.13, "여": 0.64},
+        {"profile": "왼쪽", "age": 65, "남": 0.44, "여": 0.31},
+        {"profile": "왼쪽", "age": 70, "남": 0.26, "여": 0.24},
+        {"profile": "왼쪽", "age": 75, "남": 0.0, "여": 0.07},
+        {"profile": "왼쪽", "age": 80, "남": 0.02, "여": 0.0},
+        {"profile": "왼쪽", "age": 85, "남": 0.0, "여": 0.0},
+        {"profile": "가운데", "age": 0, "남": 5.23, "여": 5.02},
+        {"profile": "가운데", "age": 5, "남": 5.92, "여": 5.65},
+        {"profile": "가운데", "age": 10, "남": 5.39, "여": 5.16},
+        {"profile": "가운데", "age": 15, "남": 4.65, "여": 4.5},
+        {"profile": "가운데", "age": 20, "남": 4.25, "여": 4.09},
+        {"profile": "가운데", "age": 25, "남": 3.89, "여": 3.75},
+        {"profile": "가운데", "age": 30, "남": 3.84, "여": 3.7},
+        {"profile": "가운데", "age": 35, "남": 3.61, "여": 3.55},
+        {"profile": "가운데", "age": 40, "남": 3.14, "여": 3.07},
+        {"profile": "가운데", "age": 45, "남": 2.67, "여": 2.58},
+        {"profile": "가운데", "age": 50, "남": 2.22, "여": 2.18},
+        {"profile": "가운데", "age": 55, "남": 1.87, "여": 1.88},
+        {"profile": "가운데", "age": 60, "남": 1.42, "여": 1.59},
+        {"profile": "가운데", "age": 65, "남": 1.06, "여": 1.24},
+        {"profile": "가운데", "age": 70, "남": 0.6, "여": 0.83},
+        {"profile": "가운데", "age": 75, "남": 0.31, "여": 0.48},
+        {"profile": "가운데", "age": 80, "남": 0.06, "여": 0.21},
+        {"profile": "가운데", "age": 85, "남": 0.0, "여": 0.04},
+        {"profile": "오른쪽", "age": 0, "남": 3.33, "여": 3.24},
+        {"profile": "오른쪽", "age": 5, "남": 3.86, "여": 3.74},
+        {"profile": "오른쪽", "age": 10, "남": 3.87, "여": 3.74},
+        {"profile": "오른쪽", "age": 15, "남": 3.66, "여": 3.53},
+        {"profile": "오른쪽", "age": 20, "남": 3.99, "여": 3.83},
+        {"profile": "오른쪽", "age": 25, "남": 4.01, "여": 3.85},
+        {"profile": "오른쪽", "age": 30, "남": 3.78, "여": 3.69},
+        {"profile": "오른쪽", "age": 35, "남": 3.78, "여": 3.66},
+        {"profile": "오른쪽", "age": 40, "남": 3.81, "여": 3.82},
+        {"profile": "오른쪽", "age": 45, "남": 3.43, "여": 3.51},
+        {"profile": "오른쪽", "age": 50, "남": 2.85, "여": 2.84},
+        {"profile": "오른쪽", "age": 55, "남": 2.74, "여": 2.78},
+        {"profile": "오른쪽", "age": 60, "남": 2.16, "여": 2.29},
+        {"profile": "오른쪽", "age": 65, "남": 1.75, "여": 1.93},
+        {"profile": "오른쪽", "age": 70, "남": 1.23, "여": 1.55},
+        {"profile": "오른쪽", "age": 75, "남": 0.72, "여": 0.98},
+        {"profile": "오른쪽", "age": 80, "남": 0.39, "여": 0.62},
+        {"profile": "오른쪽", "age": 85, "남": 0.23, "여": 0.5}
+      ]
+    },
+    {
+      "name": "people",
+      "source": "distribution",
+      "transform": [
+        {"type": "fold", "fields": ["남", "여"], "as": ["sex", "share"]},
+        {"type": "formula", "expr": "datum.sex === '남' ? -datum.share : datum.share", "as": "signedShare"}
+      ]
+    },
+    {"name": "sexes", "values": [{"sex": "남", "at": -6}, {"sex": "여", "at": 6}]}
+  ],
+  "scales": [
+    {
+      "name": "profiles",
+      "type": "point",
+      "domain": {"data": "distribution", "field": "profile"},
+      "range": [39.68, 546.57]
+    },
+    {
+      "name": "sexInk",
+      "type": "ordinal",
+      "domain": {"data": "sexes", "field": "sex"},
+      "range": ["#cacaca", "#fefefe"]
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "name": "pyramids",
+      "from": {"facet": {"name": "cohorts", "data": "people", "groupby": "profile"}},
+      "encode": {"update": {"x": {"scale": "profiles", "field": "profile"}}},
+      "plot": {"left": 0, "right": 207.08, "top": 29.66, "bottom": 224.48},
+      "scales": [
+        {"name": "ages", "type": "linear", "domain": [0, 90], "range": "plotY"},
+        {
+          "name": "bands",
+          "type": "band",
+          "domain": {"data": "cohorts", "field": "age"},
+          "range": "plotY",
+          "padding": 0
+        },
+        {"name": "share", "type": "linear", "domain": [-12, 12], "range": "plotX"}
+      ],
+      "marks": [
+        {
+          "type": "interval",
+          "name": "ageBars",
+          "orient": "horizontal",
+          "from": {"data": "cohorts"},
+          "band": [{"scale": "bands", "field": "age"}],
+          "extent": {"scale": "share", "to": {"field": "signedShare"}},
+          "encode": {
+            "update": {
+              "fill": {"scale": "sexInk", "field": "sex"},
+              "stroke": {"value": "#222"},
+              "strokeWidth": {"value": 0.74}
+            }
+          }
+        },
+        {"type": "plotAxis", "name": "ageAxis", "orient": "left", "strokeWidth": 0.92},
+        {"type": "plotAxis", "name": "shareAxis", "orient": "bottom", "strokeWidth": 0.92},
+        {
+          "type": "plotGuide",
+          "name": "ageTicks",
+          "part": "ticks",
+          "scale": "ages",
+          "orient": "left",
+          "step": 5,
+          "size": 6.6,
+          "encode": {"update": {"strokeWidth": {"value": 0.87}}}
+        },
+        {
+          "type": "plotGuide",
+          "name": "ageLabels",
+          "part": "labels",
+          "scale": "ages",
+          "orient": "left",
+          "step": 20,
+          "gap": 3.7,
+          "encode": {
+            "update": {
+              "fontSize": {"value": 22},
+              "baseline": {"value": "alphabetic"},
+              "dy": {"signal": "datum.value === 0 ? 0.9 : 6.1"}
+            }
+          }
+        },
+        {
+          "type": "plotGuide",
+          "name": "shareTicks",
+          "part": "ticks",
+          "scale": "share",
+          "orient": "bottom",
+          "step": 2,
+          "size": 6.6,
+          "encode": {"update": {"strokeWidth": {"value": 0.92}}}
+        },
+        {
+          "type": "plotGuide",
+          "name": "shareLabels",
+          "part": "labels",
+          "scale": "share",
+          "orient": "bottom",
+          "step": 4,
+          "gap": 19.37,
+          "encode": {
+            "update": {
+              "fontSize": {"value": 22.5},
+              "baseline": {"value": "alphabetic"},
+              "text": {"signal": "abs(datum.value)"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "ageUnit",
+          "encode": {
+            "update": {
+              "text": {"value": "(세)"},
+              "x": {"plot": "left", "offset": -12.5},
+              "y": {"value": 23.5},
+              "fontSize": {"value": 20.2},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "xUnit",
+          "encode": {
+            "update": {
+              "text": {"value": "(%)"},
+              "x": {"plot": "right", "offset": 1},
+              "y": {"value": 264.4},
+              "fontSize": {"value": 18.4},
+              "align": {"value": "center"},
+              "font": {"value": "Latin Modern Math"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "sexLabels",
+          "from": {"data": "sexes"},
+          "encode": {
+            "update": {
+              "x": {"scale": "share", "field": "at"},
+              "y": {"value": 263.6},
+              "text": {"field": "sex"},
+              "align": {"value": "center"},
+              "fontSize": {"value": 20.3}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "footnotes",
+      "name": "ageNote",
+      "x": 28.6,
+      "y": 290.1,
+      "font": "AppleGothic, Noto Sans KR, sans-serif",
+      "fontSize": 16,
+      "wordGap": 4,
+      "marker": {"fontSize": 18, "gap": 8},
+      "entries": ["85세 이상은 85∼90세로 처리함."]
+    }
+  ]
+}

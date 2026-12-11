@@ -1,0 +1,184 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 297, "height": 270},
+  "description": "2025학년도 9월 물리학Ⅰ 2번. 속도가 0초의 8 m/s에서 4초의 0 m/s까지 일정하게 줄고, 점선이 2초의 4 m/s를 가리킨다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 83.86, "right": 178.02, "top": 86.24, "bottom": 227.79},
+  "config": {
+    "axis": {"domainWidth": 1.3},
+    "style": {
+      "numbers": {"fontSize": 27},
+      "quantity": {"fontSize": 23, "font": "AppleGothic"},
+      "unit": {"font": "SM JMyungJo Std", "fontSize": 24},
+      "guides": {"stroke": "black", "strokeWidth": 1.05, "strokeDash": [4.5, 3]}
+    }
+  },
+  "data": [
+    {
+      "name": "motion",
+      "values": [{"time": 0, "velocity": 8}, {"time": 2, "velocity": 4}, {"time": 4, "velocity": 0}]
+    },
+    {"name": "reading", "source": "motion", "transform": [{"type": "filter", "expr": "datum.time === 2"}]}
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": [0, 4], "range": "plotX", "zero": false},
+    {"name": "velocity", "type": "linear", "domain": [0, 8], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "name": "timeGuide",
+      "from": {"data": "reading"},
+      "style": "guides",
+      "encode": {
+        "update": {
+          "x": {"scale": "time", "field": "time"},
+          "y": {"scale": "velocity", "field": "velocity"},
+          "y2": {"plot": "bottom"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "velocityGuide",
+      "from": {"data": "reading"},
+      "style": "guides",
+      "encode": {
+        "update": {
+          "x": {"plot": "left"},
+          "x2": {"scale": "time", "field": "time"},
+          "y": {"scale": "velocity", "field": "velocity"},
+          "strokeDashOffset": {"value": 2}
+        }
+      }
+    },
+    {
+      "type": "plotAxis",
+      "name": "horizontalAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 108, "start": -0.35}
+    },
+    {"type": "plotAxis", "name": "verticalAxis", "orient": "left", "arrow": true, "extend": {"end": 78}},
+    {
+      "type": "plotGuide",
+      "name": "timeTicks",
+      "scale": "time",
+      "part": "ticks",
+      "orient": "bottom",
+      "step": 2,
+      "excludeEndpoint": "min",
+      "size": 8.7,
+      "encode": {"update": {"strokeWidth": {"value": 0.85}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "velocityTicks",
+      "scale": "velocity",
+      "part": "ticks",
+      "orient": "left",
+      "step": 4,
+      "excludeEndpoint": "min",
+      "size": 8.6,
+      "encode": {"update": {"strokeWidth": {"value": 0.85}}}
+    },
+    {
+      "type": "line",
+      "name": "motionLine",
+      "from": {"data": "motion"},
+      "encode": {
+        "update": {
+          "x": {"scale": "time", "field": "time"},
+          "y": {"scale": "velocity", "field": "velocity"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.5}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "timeNumbers",
+      "scale": "time",
+      "part": "labels",
+      "orient": "bottom",
+      "step": 2,
+      "excludeEndpoint": "min",
+      "gap": 22.3,
+      "style": "numbers",
+      "encode": {"update": {"baseline": {"value": "alphabetic"}, "dx": {"value": -0.55}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "velocityNumbers",
+      "scale": "velocity",
+      "part": "labels",
+      "orient": "left",
+      "step": 4,
+      "excludeEndpoint": "min",
+      "gap": 3.5,
+      "style": "numbers",
+      "encode": {"update": {"baseline": {"value": "alphabetic"}, "dy": {"value": 8.7}}}
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "style": "numbers",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -3.5},
+          "y": {"plot": "bottom", "offset": 22},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "velocityTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "속도"},
+          "x": {"plot": "left", "offset": -38.36},
+          "y": {"plot": "top", "offset": -57},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "velocityUnit",
+      "style": "unit",
+      "encode": {
+        "update": {
+          "text": {"value": "(m/s)"},
+          "x": {"plot": "left", "offset": -38.36},
+          "y": {"plot": "top", "offset": -30.25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "시간"},
+          "x": {"plot": "right", "offset": 31},
+          "y": {"plot": "bottom", "offset": 25},
+          "align": {"value": "left"},
+          "fontSize": {"value": 22}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeUnit",
+      "style": "unit",
+      "anchor": {"mark": "timeTitle", "gap": 0, "dy": -1},
+      "encode": {"update": {"text": {"value": "(s)"}}}
+    }
+  ]
+}

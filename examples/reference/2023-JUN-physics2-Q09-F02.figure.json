@@ -1,0 +1,158 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 408, "height": 324},
+  "description": "2023-JUN-physics2-Q09-F02 · 속도–시간 그래프. 3~5초에는 3 m/s가 유지된다. 마지막 시각과 속도는 인쇄 그림에서 읽은 근사값이다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 110.17, "right": 292, "top": 89.22, "bottom": 227.83},
+  "config": {
+    "axis": {"domainWidth": 1.02},
+    "style": {
+      "number": {"fontSize": 27.5},
+      "quantity": {"font": "AppleGothic", "fontSize": 23},
+      "unit": {"font": "SM JMyungJo Std", "fontSize": 24.5},
+      "panel": {"font": "kice:serif", "fontSize": 30.5},
+      "projection": {"stroke": "black", "strokeWidth": 0.67, "strokeDash": [4.7, 2.8]},
+      "curve": {"stroke": "black", "strokeWidth": 2.65}
+    }
+  },
+  "data": [
+    {
+      "name": "motion",
+      "values": [{"time": 0}, {"time": 2}, {"time": 3}, {"time": 4}, {"time": 5}, {"time": 6}, {"time": 7.22}],
+      "transform": [{"type": "formula", "expr": "min(datum.time,3) - max(0,datum.time-5) * deceleration", "as": "speed"}]
+    },
+    {
+      "name": "readings",
+      "source": "motion",
+      "transform": [{"type": "filter", "expr": "datum.time > 0 && datum.time % 2 === 0"}]
+    },
+    {"name": "plateauStart", "source": "motion", "transform": [{"type": "filter", "expr": "datum.time === 3"}]}
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": [0, 6], "range": "plotX", "zero": false},
+    {"name": "speed", "type": "linear", "domain": [0, 3], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "name": "timeAxis", "orient": "bottom", "arrow": true, "extend": {"end": 108}},
+    {"type": "plotAxis", "name": "verticalAxis", "orient": "left", "arrow": true, "extend": {"end": 71.22}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "readings"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "speed", "field": "speed"},
+      "projections": {"bottom": {"name": "timeReadings", "style": "projection", "encode": {"strokeDashOffset": {"value": -2.0}}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "plateauStart"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "speed", "field": "speed"},
+      "projections": {"left": {"name": "plateauHeight", "style": "projection", "encode": {"strokeDashOffset": {"value": -2.5}}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "motion"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "speed", "field": "speed"},
+      "line": {"name": "speedCurve", "style": "curve"}
+    },
+    {
+      "type": "plotGuide",
+      "name": "timeLabels",
+      "orient": "bottom",
+      "scale": "time",
+      "part": "labels",
+      "step": 2,
+      "excludeEndpoint": "min",
+      "gap": 26.75,
+      "style": "number",
+      "encode": {"update": {"baseline": {"value": "alphabetic"}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "speedLabel",
+      "orient": "left",
+      "scale": "speed",
+      "part": "labels",
+      "step": 3,
+      "excludeEndpoint": "min",
+      "gap": 7,
+      "style": "number",
+      "encode": {"update": {"baseline": {"value": "alphabetic"}, "dy": {"value": 9.5}, "fontSize": {"value": 27}}}
+    },
+    {
+      "type": "text",
+      "name": "speedTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "속도"},
+          "x": {"plot": "left", "offset": -40.67},
+          "y": {"plot": "bottom", "offset": -191.33},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "speedUnit",
+      "style": "unit",
+      "encode": {
+        "update": {
+          "text": {"value": "(m/s)"},
+          "x": {"plot": "left", "offset": -41.17},
+          "y": {"plot": "bottom", "offset": -162.83},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "시간"},
+          "x": {"plot": "left", "offset": 208.33},
+          "y": {"plot": "bottom", "offset": 28.92},
+          "fontSize": {"value": 22.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeTitleUnit",
+      "style": "unit",
+      "anchor": {"mark": "timeTitle", "dx": 0.5, "dy": -1.5},
+      "encode": {"update": {"text": {"value": "(s)"}, "fontSize": {"value": 25.5}}}
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "style": "number",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -5.75},
+          "y": {"plot": "bottom", "offset": 26.55},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panelLabel",
+      "style": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"signal": "width / 2 + 16.0"},
+          "y": {"plot": "bottom", "offset": 77.17},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "signals": [{"name": "deceleration", "value": 0.635}]
+}

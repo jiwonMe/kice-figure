@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025학년도 9월 지구과학Ⅰ 9번. A~D의 광도 L과 S를 인쇄된 두 눈금에서 비교한다. 각 축의 두 눈금은 같은 간격으로 표시된다.",
+  "page": {"width": 405, "height": 330},
+  "plot": {"left": 145.55, "right": 394.04, "top": 10.94, "bottom": 260.1},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "stars",
+      "values": [
+        {"star": "A", "light": 1, "flux": 4},
+        {"star": "B", "light": 4, "flux": 4},
+        {"star": "C", "light": 1, "flux": 1},
+        {"star": "D", "light": 4, "flux": 1}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "light",
+      "type": "point",
+      "domain": {"data": "stars", "field": "light", "sort": true},
+      "range": "plotX",
+      "padding": 1
+    },
+    {
+      "name": "flux",
+      "type": "point",
+      "domain": {"data": "stars", "field": "flux", "sort": true},
+      "range": "plotY",
+      "padding": 1
+    }
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "light",
+      "values": "domain",
+      "parts": {
+        "grid": {"style": "grid"},
+        "labels": {
+          "gap": 0,
+          "name": "lightTicks",
+          "encode": {
+            "fontSize": {"value": 27.5},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 23},
+            "dx": {"value": 0.5}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "flux",
+      "values": "domain",
+      "parts": {
+        "grid": {"style": "grid"},
+        "labels": {
+          "gap": 4.85,
+          "name": "fluxTicks",
+          "encode": {"fontSize": {"value": 27.5}, "baseline": {"value": "alphabetic"}, "dy": {"value": 7.8}}
+        }
+      }
+    },
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.22}}}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "stars"},
+      "x": {"scale": "light", "field": "light"},
+      "y": {"scale": "flux", "field": "flux"},
+      "points": {"name": "observations", "encode": {"size": {"value": 54}}},
+      "labels": {
+        "text": {"field": "star"},
+        "name": "starNames",
+        "encode": {"dx": {"value": 5}, "dy": {"value": -8.2}, "fontSize": {"value": 29.5}}
+      }
+    },
+    {
+      "type": "text",
+      "name": "lightTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "L(태양 = 1)"},
+          "x": {"value": 270},
+          "y": {"value": 314.6},
+          "align": {"value": "center"},
+          "fontSize": {"value": 25.2}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "fluxTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "S"},
+          "x": {"value": 67.5},
+          "y": {"value": 129.1},
+          "align": {"value": "center"},
+          "fontSize": {"value": 28.5},
+          "font": {"value": "Latin Modern Math, serif"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "fluxUnit",
+      "encode": {
+        "update": {
+          "text": {"value": "(지구 = 1)"},
+          "x": {"value": 67},
+          "y": {"value": 161},
+          "align": {"value": "center"},
+          "fontSize": {"value": 25.2}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"grid": {"stroke": "#333", "strokeDash": [5, 3], "strokeWidth": 1.05}}}
+}

@@ -1,0 +1,164 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "page": {"width": 726, "height": 306},
+  "description": "2026학년도 9월 모의평가 화학Ⅰ 18번 (가)·(나). X, Y, Z의 질량을 비교한다. 높이는 제시된 도판에서 읽은 상대 좌표로, 미지 질량 w₁과 w₂는 기호로 유지했다.",
+  "data": [
+    {
+      "name": "levels",
+      "values": [
+        {"level": "*w*_{1}", "height": 0.122},
+        {"level": "55", "height": 0.199},
+        {"level": "80", "height": 0.327},
+        {"level": "150", "height": 0.691},
+        {"level": "*w*_{2}", "height": 1}
+      ]
+    },
+    {
+      "name": "samples",
+      "values": [
+        {"panel": "(가)", "element": "X", "level": "*w*_{1}"},
+        {"panel": "(가)", "element": "Y", "level": "80"},
+        {"panel": "(가)", "element": "Z", "level": "150"},
+        {"panel": "(나)", "element": "X", "level": "55"},
+        {"panel": "(나)", "element": "Y", "level": "80"},
+        {"panel": "(나)", "element": "Z", "level": "*w*_{2}"}
+      ]
+    },
+    {
+      "name": "masses",
+      "source": "samples",
+      "transform": [{"type": "lookup", "from": "levels", "key": "level", "fields": ["level"], "values": ["height"]}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "panels",
+      "type": "point",
+      "domain": {"data": "samples", "field": "panel"},
+      "range": [0, 398.6]
+    },
+    {
+      "name": "element",
+      "type": "band",
+      "domain": {"data": "samples", "field": "element"},
+      "range": [121.28, 282.15],
+      "paddingInner": 0.5311540822590546
+    },
+    {
+      "name": "mass",
+      "type": "linear",
+      "domain": [0, 1],
+      "range": [218.45, 53.55],
+      "nice": false,
+      "zero": false
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "name": "panel",
+      "from": {"facet": {"name": "panelRows", "data": "masses", "groupby": "panel"}},
+      "encode": {"update": {"x": {"scale": "panels", "field": "panel"}}},
+      "plot": {"left": 99.05, "top": 14.15, "right": 304.4, "bottom": 218.45},
+      "marks": [
+        {
+          "type": "intervalGuide",
+          "name": "guides",
+          "target": "bars",
+          "gap": 11.8,
+          "strokeWidth": 0.94,
+          "strokeDash": [4.65, 2.86],
+          "tick": {"size": 8.6, "strokeWidth": 0.85}
+        },
+        {
+          "type": "interval",
+          "name": "bars",
+          "from": {"data": "panelRows"},
+          "band": [{"scale": "element", "field": "element"}],
+          "extent": {"scale": "mass", "to": {"field": "height"}},
+          "encode": {
+            "update": {
+              "fill": {"signal": "datum.panel === '(가)' ? '#e4e4e4' : '#7e7e7e'"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 0.92}
+            }
+          }
+        },
+        {"type": "plotAxis", "name": "base", "orient": "bottom", "strokeWidth": 1.2},
+        {"type": "plotAxis", "name": "spine", "orient": "left", "arrow": {"name": "tip", "length": 14, "width": 9.3}, "strokeWidth": 1.1},
+        {
+          "type": "text",
+          "name": "elementLabels",
+          "anchor": {"mark": "bars", "at": "start", "dy": 26.45},
+          "encode": {
+            "update": {
+              "text": {"field": "element"},
+              "fontSize": {"value": 28},
+              "align": {"value": "center"},
+              "font": {"value": "kice:math"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "massLabels",
+          "anchor": {
+            "mark": "bars",
+            "at": "end",
+            "dy": {"signal": "indexof(datum.level,'w') >= 0 ? 5.5 : datum.level === '80' ? 7.75 : 10"}
+          },
+          "encode": {
+            "update": {
+              "text": {"field": "level"},
+              "x": {"plot": "left", "offset": -6.7},
+              "fontSize": {"signal": "indexof(datum.level,'w') >= 0 ? 29.7 : datum.level === '80' ? 26.7 : 27.2"},
+              "align": {"value": "right"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "massTitle",
+          "encode": {
+            "update": {
+              "text": {"value": "질량"},
+              "x": {"plot": "left", "offset": -41.25},
+              "y": {"value": 31.65},
+              "fontSize": {"value": 24.5},
+              "align": {"value": "right"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "panelName",
+          "encode": {
+            "update": {
+              "text": {"signal": "parent.panel"},
+              "x": {"value": 201.8},
+              "y": {"value": 290.7},
+              "fontSize": {"value": 31},
+              "align": {"value": "center"},
+              "font": {"value": "kice:serif"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "massUnit",
+          "anchor": {"mark": "massTitle", "at": "end", "dx": -1.15, "dy": -0.35},
+          "encode": {
+            "update": {
+              "text": {"value": "(g)"},
+              "fontSize": {"value": 23.2},
+              "align": {"value": "left"},
+              "font": {"value": "SM JMyungJo Std, SM중명조 Std, serif"}
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

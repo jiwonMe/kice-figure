@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 264, "height": 165},
+  "description": "2025학년도 9월 생명과학Ⅰ 5번. 두 패널에 ㉠과 ㉡의 개체 수를 비교해 표시한다. 눈금값이 없어 가장 높은 막대를 1로 놓고 인쇄 길이로 상대 높이를 읽었다. 오른쪽 ㉡에는 막대가 표시되지 않는다.",
+  "data": [
+    {
+      "name": "populations",
+      "values": [{"panel": "왼쪽", "㉠": 0.69, "㉡": 0.75}, {"panel": "오른쪽", "㉠": 1, "㉡": null}]
+    },
+    {
+      "name": "counts",
+      "source": "populations",
+      "transform": [{"type": "fold", "fields": ["㉠", "㉡"], "as": ["kind", "height"]}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "panels",
+      "type": "band",
+      "domain": {"data": "populations", "field": "panel"},
+      "range": {"step": 128.15}
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "name": "panelsView",
+      "from": {"facet": {"name": "panelRows", "data": "counts", "groupby": "panel"}},
+      "encode": {"update": {"x": {"scale": "panels", "field": "panel"}}},
+      "data": [
+        {
+          "name": "visible",
+          "source": "panelRows",
+          "transform": [{"type": "filter", "expr": "isValid(datum.height)"}]
+        }
+      ],
+      "marks": [
+        {
+          "type": "interval",
+          "name": "bars",
+          "from": {"data": "visible"},
+          "band": [{"scale": "kind", "field": "kind"}],
+          "extent": {"scale": "count", "to": {"field": "height"}},
+          "encode": {"update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 0.94}}}
+        },
+        {"type": "plotAxis", "name": "baseline", "orient": "bottom", "extend": {"start": 0.5}, "strokeWidth": 1.15},
+        {"type": "plotAxis", "name": "spine", "orient": "left", "extend": {"end": 21.63}, "arrow": {"name": "arrow"}, "strokeWidth": 1.34},
+        {
+          "type": "verticalText",
+          "name": "axisTitle",
+          "text": "개체 수",
+          "x": 22.3,
+          "y": 30.825,
+          "fontSize": 24.0,
+          "lineHeight": 23.55,
+          "wordGap": 10.15,
+          "font": "kice:gothic"
+        },
+        {
+          "type": "text",
+          "name": "zero",
+          "encode": {
+            "update": {
+              "text": {"value": "0"},
+              "x": {"plot": "left", "offset": -13.05},
+              "y": {"plot": "bottom", "offset": 6.63},
+              "fontSize": {"value": 25.25},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "plotGuide",
+          "name": "kindLabels",
+          "part": "labels",
+          "orient": "bottom",
+          "scale": "kind",
+          "values": "domain",
+          "gap": 26.78,
+          "encode": {
+            "update": {
+              "baseline": {"value": "alphabetic"},
+              "font": {"value": "kice:serif"},
+              "fontSize": {"value": 29.75},
+              "dx": {"value": 0.25}
+            }
+          }
+        }
+      ],
+      "scales": [
+        {
+          "name": "kind",
+          "type": "band",
+          "domain": {"data": "counts", "field": "kind"},
+          "range": [58.03, 109.77],
+          "paddingInner": 0.3653
+        },
+        {"name": "count", "type": "linear", "domain": [0, 1], "range": "plotY"}
+      ],
+      "plot": {"left": 41.3, "right": 126.8, "top": 32.03, "bottom": 120.62}
+    }
+  ]
+}

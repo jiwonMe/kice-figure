@@ -1,0 +1,218 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 378, "height": 369},
+  "description": "2024-SEP-physics2-Q18-F02 · 전류는 T/4까지 3I₀, T/2까지 −I₀이며 이어서 0이 된다. 축의 시간을 주기 T의 비율로 표시했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 154.83, "right": 306.5, "top": 77.5, "bottom": 228.5},
+  "config": {
+    "axis": {"domainWidth": 1.04},
+    "style": {
+      "number": {"fontSize": 27},
+      "math": {"font": "kice:math", "fontSize": 30.5},
+      "variable": {"font": "Latin Modern Math", "fontSize": 27.5},
+      "quantity": {"font": "AppleGothic", "fontSize": 23},
+      "panel": {"font": "kice:serif", "fontSize": 30.5},
+      "projection": {"stroke": "black", "strokeWidth": 0.67, "strokeDash": [4.7, 2.8]},
+      "curve": {"stroke": "black", "strokeWidth": 3.65}
+    }
+  },
+  "data": [
+    {
+      "name": "currentIntervals",
+      "values": [
+        {"start": 0, "end": 0.25, "current": 3},
+        {"start": 0.25, "end": 0.5, "current": -1},
+        {"start": 0.5, "end": 0.605, "current": 0}
+      ]
+    },
+    {
+      "name": "negativePulse",
+      "source": "currentIntervals",
+      "transform": [{"type": "filter", "expr": "datum.current < 0"}]
+    },
+    {
+      "name": "nonzero",
+      "source": "currentIntervals",
+      "transform": [{"type": "filter", "expr": "datum.current !== 0"}]
+    },
+    {
+      "name": "periodMarks",
+      "values": [{"denominator": 4}, {"denominator": 2}],
+      "transform": [{"type": "formula", "expr": "1/datum.denominator", "as": "cycleFraction"}]
+    }
+  ],
+  "scales": [
+    {"name": "cycleFraction", "type": "linear", "domain": [0, 0.5], "range": "plotX", "zero": false},
+    {"name": "current", "type": "linear", "domain": [-1, 0, 3], "range": [278.5, 228.5, 77.5], "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "name": "horizontalAxis", "orient": "bottom", "arrow": true, "extend": {"end": 61.5}},
+    {
+      "type": "plotAxis",
+      "name": "verticalAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 56.5, "start": 81.5}
+    },
+    {
+      "type": "rule",
+      "name": "negativeLevel",
+      "from": {"data": "negativePulse"},
+      "style": "projection",
+      "encode": {
+        "update": {
+          "x": {"plot": "left"},
+          "x2": {"scale": "cycleFraction", "field": "start"},
+          "y": {"scale": "current", "field": "current"},
+          "strokeDashOffset": {"value": 3.5}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "pulseEdges",
+      "from": {"data": "nonzero"},
+      "style": "projection",
+      "encode": {
+        "update": {
+          "x": {"scale": "cycleFraction", "field": "end"},
+          "y": {"scale": "current", "field": "current"},
+          "y2": {"scale": "current", "value": 0, "offset": {"signal": "datum.current > 0 ? -65 : 0"}},
+          "strokeDashOffset": {"value": 2.5}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "transitionBelowAxis",
+      "from": {"data": "negativePulse"},
+      "style": "projection",
+      "encode": {
+        "update": {
+          "x": {"scale": "cycleFraction", "field": "start"},
+          "y": {"scale": "current", "field": "current"},
+          "y2": {"plot": "bottom"},
+          "strokeDashOffset": {"value": 3.0}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "constantIntervals",
+      "from": {"data": "currentIntervals"},
+      "style": "curve",
+      "encode": {
+        "update": {
+          "x": {"scale": "cycleFraction", "field": "start"},
+          "x2": {"scale": "cycleFraction", "field": "end"},
+          "y": {"scale": "current", "field": "current"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "timeTicks",
+      "orient": "bottom",
+      "scale": "cycleFraction",
+      "part": "ticks",
+      "step": 0.25,
+      "excludeEndpoint": "min",
+      "size": 8,
+      "encode": {"update": {"y": {"plot": "bottom", "offset": 7.5}, "strokeWidth": {"value": 0.9}}}
+    },
+    {
+      "type": "fraction",
+      "name": "periodFractions",
+      "x": {"scale": "cycleFraction", "field": "cycleFraction", "offset": -12.5},
+      "y": {"plot": "bottom", "offset": -36.85},
+      "numerator": "𝑇",
+      "denominator": {"field": "denominator"},
+      "fontSize": 26.5,
+      "font": "Latin Modern Math",
+      "gap": 0,
+      "denominatorGap": 1.2,
+      "padding": 4.3,
+      "from": {"data": "periodMarks"}
+    },
+    {
+      "type": "text",
+      "name": "positiveCurrent",
+      "style": "math",
+      "encode": {
+        "update": {
+          "text": {"value": "3*I*_0"},
+          "x": {"plot": "left", "offset": -11.58},
+          "y": {"plot": "bottom", "offset": -142.5},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "negativeCurrent",
+      "style": "math",
+      "encode": {
+        "update": {
+          "text": {"value": "−*I*_0"},
+          "x": {"plot": "left", "offset": -11.83},
+          "y": {"plot": "bottom", "offset": 55.25},
+          "align": {"value": "right"},
+          "fontSize": {"value": 26}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantityTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "전류"},
+          "x": {"plot": "left", "offset": -7.58},
+          "y": {"plot": "bottom", "offset": -187.75},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "style": "variable",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡"},
+          "x": {"plot": "left", "offset": 205.42},
+          "y": {"plot": "bottom", "offset": 24.75},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "style": "number",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -5.25},
+          "y": {"plot": "bottom", "offset": 8.75},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panelLabel",
+      "style": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"signal": "(width / 2 + 45.0) + 0.5"},
+          "y": {"plot": "bottom", "offset": 124.0},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

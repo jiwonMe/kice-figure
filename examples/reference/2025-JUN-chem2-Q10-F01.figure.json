@@ -1,0 +1,202 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 420, "height": 381},
+  "description": "2025학년도 6월 화학Ⅱ 10번. 네 결합의 결합 에너지를 비교한다. 343, 351은 인쇄값(kJ/mol)이고 b와 a는 원본 기호다. 생략선이 있는 값축의 위치는 원본에서 측정했다.",
+  "plot": {"left": 139.23, "right": 409.75, "top": 12.43, "bottom": 312.91},
+  "data": [
+    {
+      "name": "levels",
+      "values": [
+        {"energy": 0, "baseline": 312.91},
+        {"bond": "C−C", "energy": 343, "baseline": 271.6},
+        {"bond": "C−O", "energy": 351, "baseline": 258.55},
+        {"bond": "C−H", "energy": "b", "baseline": 156.55},
+        {"bond": "O−H", "energy": "a", "baseline": 79.4}
+      ]
+    },
+    {"name": "bonds", "source": "levels", "transform": [{"type": "filter", "expr": "isValid(datum.bond)"}]},
+    {"name": "symbols", "source": "bonds", "transform": [{"type": "filter", "expr": "!isNumber(datum.energy)"}]},
+    {
+      "name": "numbers",
+      "source": "bonds",
+      "transform": [
+        {"type": "filter", "expr": "isNumber(datum.energy)"},
+        {"type": "window", "ops": ["row_number"], "as": ["rank"], "sort": {"field": "energy", "order": "ascending"}}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "bond",
+      "type": "band",
+      "domain": {"data": "bonds", "field": "bond"},
+      "range": [159.8, 381.1],
+      "paddingInner": 0.573
+    },
+    {
+      "name": "energy",
+      "type": "ordinal",
+      "domain": {"data": "levels", "field": "energy"},
+      "range": {"data": "levels", "field": "baseline"}
+    }
+  ],
+  "marks": [
+    {
+      "type": "intervalGuide",
+      "name": "energyGuides",
+      "target": "bars",
+      "strokeWidth": 0.8,
+      "strokeDash": [4.85, 2.65],
+      "tick": {"size": 8.8}
+    },
+    {
+      "type": "interval",
+      "name": "bars",
+      "from": {"data": "bonds"},
+      "band": [{"scale": "bond", "field": "bond"}],
+      "extent": {"scale": "energy", "to": {"field": "energy"}},
+      "encode": {"update": {"fill": {"value": "#b1b1b1"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1.05}}}
+    },
+    {"type": "plotAxis", "name": "baseline", "orient": "bottom", "strokeWidth": 1.05},
+    {"type": "plotAxis", "name": "spine", "orient": "left", "strokeWidth": 1, "arrow": true},
+    {
+      "type": "axisBreak",
+      "name": "energyBreak",
+      "start": {"plot": "left", "offset": -0.5},
+      "end": {"plot": "right"},
+      "at": 291.45,
+      "cycles": 5,
+      "amplitude": 3.87,
+      "gap": 4.7,
+      "strokeWidth": 0.82
+    },
+    {
+      "type": "plotGuide",
+      "name": "bondNames",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "bond",
+      "values": "domain",
+      "gap": 26,
+      "encode": {
+        "update": {
+          "fontSize": {"value": 28},
+          "baseline": {"value": "alphabetic"},
+          "font": {"value": "Times New Roman"},
+          "dy": {"value": -1}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "bondTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "결합"},
+          "x": {"value": 274.8},
+          "y": {"value": 367.5},
+          "fontSize": {"value": 24.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "energyTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "결합 에너지"},
+          "x": {"value": 131.9},
+          "y": {"value": 30.9},
+          "fontSize": {"value": 25},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "energyUnit",
+      "encode": {
+        "update": {
+          "text": {"value": "(kJ/mol)"},
+          "x": {"value": 123.7},
+          "y": {"value": 61.6},
+          "fontSize": {"value": 31.5},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"value": 134.4},
+          "y": {"value": 320.6},
+          "fontSize": {"value": 25},
+          "align": {"value": "right"},
+          "font": {"value": "SM JMyungJo Std"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "symbolicValues",
+      "from": {"data": "symbols"},
+      "encode": {
+        "update": {
+          "text": {"signal": "'*'+datum.energy+'*'"},
+          "x": {"plot": "left", "offset": -5.2},
+          "y": {"scale": "energy", "field": "energy", "offset": 7.5},
+          "fontSize": {"value": 29.0},
+          "align": {"value": "right"},
+          "dx": {"value": -1.5},
+          "dy": {"value": -1.75}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "knownValues",
+      "from": {"data": "numbers"},
+      "encode": {
+        "update": {
+          "text": {"field": "energy"},
+          "x": {"plot": "left", "offset": -16.8},
+          "y": {"scale": "energy", "field": "energy", "offset": {"signal": "datum.rank === 1 ? 19.3 : -2.3"}},
+          "fontSize": {"value": 27},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "valuePointers",
+      "from": {"data": "numbers"},
+      "encode": {
+        "update": {
+          "x": {"plot": "left", "offset": -16},
+          "x2": {"plot": "left"},
+          "y": {"scale": "energy", "field": "energy", "offset": {"signal": "datum.rank === 1 ? 8.6 : -8.6"}},
+          "y2": {"scale": "energy", "field": "energy"},
+          "strokeWidth": {"value": 0.85},
+          "stroke": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "name": "pointerTips",
+      "from": {"data": "numbers"},
+      "x": {"plot": "left"},
+      "y": {"scale": "energy", "field": "energy"},
+      "direction": {"signal": "datum.rank === 1 ? 62 : 118"},
+      "length": 8.4,
+      "width": 5.2,
+      "shape": "curved"
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"}
+}

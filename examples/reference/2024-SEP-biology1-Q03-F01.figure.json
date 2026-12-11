@@ -1,0 +1,212 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 339, "height": 267},
+  "description": "2024학년도 9월 생명과학Ⅰ 3번. DNA 상대량은 2에서 4로 증가하고 다시 2로 떨어진다. Ⅰ·Ⅱ는 원본에 표시된 두 기간이다. 가로축은 단위가 없어 각 경계의 도판상 위치를 0~1로 정규화했다.",
+  "plot": {"left": 60.95, "right": 316, "top": 60.92, "bottom": 223.8},
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"t": 0, "dna": 2},
+        {"t": 0.0943, "dna": 2, "period": "Ⅰ"},
+        {"t": 0.2374, "dna": 2, "period": "Ⅰ"},
+        {"t": 0.279, "dna": 2},
+        {"t": 0.5296, "dna": 4, "period": "Ⅱ"},
+        {"t": 0.7942, "dna": 4, "period": "Ⅱ"},
+        {"t": 0.7942, "dna": 2},
+        {"t": 1, "dna": 2}
+      ]
+    },
+    {
+      "name": "periodEnds",
+      "source": "observations",
+      "transform": [{"type": "filter", "expr": "isValid(datum.period)"}]
+    },
+    {
+      "name": "periods",
+      "source": "periodEnds",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": ["period"],
+          "fields": ["t", "t"],
+          "ops": ["min", "max"],
+          "as": ["start", "end"]
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "progress", "type": "linear", "domain": [0, 1], "range": "plotX"},
+    {"name": "amount", "type": "linear", "domain": [0, 4], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "name": "horizontalAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.22,
+      "extend": {"end": 14},
+      "arrow": true
+    },
+    {
+      "type": "plotAxis",
+      "name": "verticalAxis",
+      "orient": "left",
+      "strokeWidth": 1.1,
+      "extend": {"end": 50},
+      "arrow": true
+    },
+    {
+      "type": "plotGuide",
+      "name": "quantityTicks",
+      "part": "ticks",
+      "orient": "left",
+      "scale": "amount",
+      "values": [2, 4],
+      "size": 8.8,
+      "encode": {"update": {"strokeWidth": {"value": 0.78}}}
+    },
+    {
+      "type": "plotGuide",
+      "name": "quantityLabels",
+      "part": "labels",
+      "orient": "left",
+      "scale": "amount",
+      "step": 2,
+      "gap": 5.5,
+      "encode": {
+        "update": {"fontSize": {"value": 26.5}, "baseline": {"value": "alphabetic"}, "dy": {"value": 7.9}, "dx": {"value": 0.5}}
+      }
+    },
+    {
+      "type": "rule",
+      "name": "periodGuides",
+      "from": {"data": "periodEnds"},
+      "encode": {
+        "update": {
+          "x": {"scale": "progress", "field": "t"},
+          "y": {"value": 38.2},
+          "y2": {"plot": "bottom"},
+          "strokeWidth": {"value": 0.68},
+          "strokeDash": {"value": [4.85, 2.72]},
+          "stroke": {"value": "black"},
+          "strokeDashOffset": {"value": 0.96}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "periodCaps",
+      "from": {"data": "periodEnds"},
+      "encode": {
+        "update": {
+          "x": {"scale": "progress", "field": "t"},
+          "y": {"value": 28.1},
+          "y2": {"value": 48.6},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.68}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "durationLines",
+      "from": {"data": "periods"},
+      "encode": {
+        "update": {
+          "x": {"scale": "progress", "field": "start"},
+          "x2": {"scale": "progress", "field": "end"},
+          "y": {"value": 38.2},
+          "strokeWidth": {"value": 0.78},
+          "stroke": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "name": "startArrows",
+      "direction": "left",
+      "shape": "curved",
+      "width": 5.3,
+      "length": 8.9,
+      "x": {"scale": "progress", "field": "start"},
+      "y": 38.2,
+      "from": {"data": "periods"}
+    },
+    {
+      "type": "arrowhead",
+      "name": "endArrows",
+      "direction": "right",
+      "shape": "curved",
+      "width": 5.3,
+      "length": 8.9,
+      "x": {"scale": "progress", "field": "end"},
+      "y": 38.2,
+      "from": {"data": "periods"}
+    },
+    {
+      "type": "line",
+      "name": "dnaTrace",
+      "from": {"data": "observations"},
+      "encode": {
+        "update": {
+          "x": {"scale": "progress", "field": "t"},
+          "y": {"scale": "amount", "field": "dna"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.65},
+          "strokeJoin": {"value": "miter"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "periodNames",
+      "from": {"data": "periods"},
+      "encode": {
+        "update": {
+          "text": {"field": "period"},
+          "x": {"signal": "(scale('progress',datum.start)+scale('progress',datum.end))/2"},
+          "y": {"value": 31.2},
+          "fontSize": {"value": 26},
+          "align": {"value": "center"},
+          "font": {"value": "KoPubWorldBatang"},
+          "dx": {"value": 0.5}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "dnaTitle",
+      "text": "DNA",
+      "x": 24.0,
+      "y": 28.8,
+      "lineHeight": 24.1,
+      "fontSize": 27,
+      "font": "Times New Roman"
+    },
+    {
+      "type": "verticalText",
+      "name": "amountTitle",
+      "text": "상대량",
+      "x": 24.0,
+      "y": 107.7,
+      "lineHeight": 24.1,
+      "fontSize": 24.5
+    },
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "시기"},
+          "x": {"value": 331.6},
+          "y": {"value": 250.2},
+          "fontSize": {"value": 25},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

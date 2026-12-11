@@ -1,0 +1,158 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 445, "height": 323},
+  "description": "2026학년도 6월 세계지리 14번. 노년 부양비와 총부양비의 관계. 좌표는 원본 눈금에서 읽은 근삿값이다.",
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "plot": {"left": 68.96, "right": 425.11, "top": 18.07, "bottom": 246.08},
+  "data": [
+    {
+      "name": "regions",
+      "values": [
+        {"region": "(가)", "x": 5.25, "y": 90.32},
+        {"region": "(나)", "x": 15.25, "y": 43.9},
+        {"region": "(다)", "x": 35.9, "y": 58.02}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "horizontal", "type": "linear", "domain": [0, 40], "range": "plotX", "zero": false, "nice": false},
+    {"name": "vertical", "type": "linear", "domain": [40, 100], "range": "plotY", "zero": false, "nice": false}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "vertical",
+      "orient": "left",
+      "step": 10,
+      "interior": true,
+      "parts": {
+        "grid": {
+          "name": "horizontalGrid",
+          "encode": {
+            "strokeWidth": {"value": 0.785},
+            "strokeDash": {"value": [3.82, 2.435]},
+            "strokeDashOffset": {"value": 2.98},
+            "y": {"scale": "vertical", "field": "value", "offset": 0.68}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "horizontal",
+      "orient": "bottom",
+      "step": 10,
+      "interior": true,
+      "parts": {
+        "grid": {
+          "name": "verticalGrid",
+          "encode": {
+            "strokeWidth": {"value": 0.46},
+            "strokeDash": {"value": [4.52, 1.715]},
+            "strokeDashOffset": {"value": 1.26},
+            "x": {"scale": "horizontal", "field": "value", "offset": -0.2}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotFrame",
+      "name": "printFrame",
+      "encode": {"update": {"stroke": {"value": "#2a2a2a"}, "strokeWidth": {"value": 1.23}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "horizontal",
+      "orient": "bottom",
+      "step": 10,
+      "parts": {
+        "labels": {
+          "name": "xLabels",
+          "gap": 21.5,
+          "encode": {"fontSize": {"value": 19}, "baseline": {"value": "alphabetic"}, "dx": {"value": 0.5}}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "vertical",
+      "orient": "left",
+      "step": 10,
+      "parts": {
+        "labels": {
+          "name": "yLabels",
+          "gap": 6.0,
+          "encode": {"fontSize": {"value": 19}, "baseline": {"value": "alphabetic"}, "dy": {"value": 5.7}}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "labelPaper",
+      "from": {"data": "regions"},
+      "encode": {
+        "update": {
+          "xc": {"scale": "horizontal", "field": "x", "offset": {"value": 0}},
+          "y2": {"scale": "vertical", "field": "y", "offset": {"value": -13.8}},
+          "width": {"value": 44},
+          "height": {"value": 21},
+          "fill": {"value": "#fefefe"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "regions"},
+      "x": {"scale": "horizontal", "field": "x"},
+      "y": {"scale": "vertical", "field": "y"},
+      "points": {"name": "dots", "encode": {"size": {"value": 51}}},
+      "labels": {
+        "name": "regionsPrinted",
+        "encode": {
+          "fontSize": {"value": 25},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": -13.8}
+        },
+        "text": {"field": "region"}
+      }
+    },
+    {
+      "type": "text",
+      "name": "xTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "노년 부양비"},
+          "x": {"signal": "(range('horizontal')[0] + peek(range('horizontal'))) / 2", "offset": 0.365},
+          "y": {"plot": "bottom", "offset": 46.12},
+          "fontSize": {"value": 21},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "yTitle",
+      "text": "총부양비",
+      "x": 18.4,
+      "y": 108.9,
+      "fontSize": 20,
+      "lineHeight": 20.3
+    },
+    {
+      "type": "text",
+      "name": "year",
+      "encode": {
+        "update": {
+          "text": {"value": "(2023년)"},
+          "x": {"value": 436.8},
+          "y": {"value": 308.3},
+          "fontSize": {"value": 17},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:grid": {"stroke": "#242424"}}}
+}

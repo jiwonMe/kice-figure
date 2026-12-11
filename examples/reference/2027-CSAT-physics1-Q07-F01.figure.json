@@ -1,0 +1,163 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 357, "height": 267},
+  "description": "2027-CSAT-physics1-Q07-F01 · 입자 A·B·C의 물질파 파장과 운동 에너지. 축은 λ₀와 E₀의 배수로 정규화했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 86.81, "right": 243.4, "top": 80, "bottom": 205.81},
+  "config": {
+    "axis": {"domainWidth": 1.15},
+    "style": {
+      "number": {"fontSize": 27},
+      "math": {"font": "kice:math", "fontSize": 29.5},
+      "variable": {"font": "Latin Modern Math", "fontSize": 28},
+      "quantity": {"font": "AppleGothic", "fontSize": 23},
+      "projection": {"stroke": "black", "strokeWidth": 1.0, "strokeDash": [4.7, 2.8]}
+    }
+  },
+  "data": [
+    {
+      "name": "particles",
+      "values": [
+        {"wavelength": 1, "kineticEnergy": 3, "particle": "A"},
+        {"wavelength": 1, "kineticEnergy": 1, "particle": "B"},
+        {"wavelength": 2, "kineticEnergy": 1, "particle": "C"}
+      ]
+    },
+    {
+      "name": "upperOrRight",
+      "source": "particles",
+      "transform": [{"type": "filter", "expr": "datum.particle !== \"B\""}]
+    }
+  ],
+  "scales": [
+    {"name": "wavelength", "type": "linear", "domain": [0, 2], "range": "plotX", "zero": false},
+    {"name": "kineticEnergy", "type": "linear", "domain": [0, 3], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "name": "horizontalAxis", "orient": "bottom", "arrow": true, "extend": {"end": 101.6}},
+    {"type": "plotAxis", "name": "verticalAxis", "orient": "left", "arrow": true, "extend": {"end": 67}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "upperOrRight"},
+      "x": {"scale": "wavelength", "field": "wavelength"},
+      "y": {"scale": "kineticEnergy", "field": "kineticEnergy"},
+      "projections": {
+        "bottom": {"name": "wavelengthGuides", "style": "projection", "encode": {"strokeDashOffset": {"value": -2.0}}},
+        "left": {"name": "energyGuides", "style": "projection", "encode": {"strokeDashOffset": {"value": -3.5}}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "particles"},
+      "x": {"scale": "wavelength", "field": "wavelength"},
+      "y": {"scale": "kineticEnergy", "field": "kineticEnergy"},
+      "points": {"name": "particlePoints", "encode": {"size": {"value": 76}, "fill": {"value": "black"}}},
+      "labels": {
+        "name": "particleLabels",
+        "style": "variable",
+        "text": {"field": "particle"},
+        "encode": {"dx": {"signal": "datum.particle === 'C' ? 1 : 5"}, "dy": {"value": -7}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "name": "wavelengthLabels",
+      "orient": "bottom",
+      "scale": "wavelength",
+      "part": "labels",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "gap": 26.4,
+      "style": "math",
+      "encode": {
+        "update": {
+          "baseline": {"value": "alphabetic"},
+          "text": {"signal": "(datum.value === 1 ? '' : datum.value) + '*λ*_0'"},
+          "dx": {"value": 0.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "energyLabels",
+      "from": {"data": "upperOrRight"},
+      "style": "math",
+      "encode": {
+        "update": {
+          "text": {"signal": "(datum.kineticEnergy === 1 ? '' : datum.kineticEnergy) + '*E*_0'"},
+          "x": {"plot": "left", "offset": -7.5},
+          "y": {"scale": "kineticEnergy", "field": "kineticEnergy", "offset": -0.75},
+          "align": {"value": "right"},
+          "dy": {"value": 10},
+          "fontSize": {"value": 28.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "energyTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "운동"},
+          "x": {"plot": "left", "offset": -41.56},
+          "y": {"plot": "bottom", "offset": -172.06},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "energyTitleSecond",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "에너지"},
+          "x": {"plot": "left", "offset": -41.81},
+          "y": {"plot": "bottom", "offset": -146.31},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "wavelengthTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "물질파"},
+          "x": {"plot": "left", "offset": 223.69},
+          "y": {"plot": "bottom", "offset": 26.19},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "wavelengthTitleSecond",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "파장"},
+          "x": {"plot": "left", "offset": 223.69},
+          "y": {"plot": "bottom", "offset": 51.19},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "style": "number",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -7.4},
+          "y": {"plot": "bottom", "offset": 25},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

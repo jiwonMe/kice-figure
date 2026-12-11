@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 수능 지구과학Ⅰ 10번. A와 B의 평균 나이와 평균 광도를 비교한다. 나이는 50·100 눈금에서 읽은 근삿값이고, 눈금이 없는 광도는 상대 위치다.",
+  "page": {"width": 363, "height": 279},
+  "plot": {"left": 125.85, "right": 352.55, "top": 9.07, "bottom": 236.77},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "samples",
+      "values": [
+        {"population": "A", "luminosity": 0.224, "age": 115.8},
+        {"population": "B", "luminosity": 0.761, "age": 66.3}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "luminosity", "type": "linear", "domain": [0, 1], "range": "plotX"},
+    {"name": "age", "type": "linear", "domain": [50, 135], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "age",
+      "values": [50, 100],
+      "parts": {
+        "ticks": {"size": 7.1},
+        "labels": {
+          "gap": 4.25,
+          "name": "ageTicks",
+          "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9.9}}
+        }
+      }
+    },
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.22}}}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "samples"},
+      "x": {"scale": "luminosity", "field": "luminosity"},
+      "y": {"scale": "age", "field": "age"},
+      "points": {"name": "observations", "encode": {"size": {"value": 67}}},
+      "labels": {
+        "text": {"field": "population"},
+        "name": "names",
+        "encode": {
+          "align": {"value": "center"},
+          "dy": {"value": -10.75},
+          "fontSize": {"value": 29.5},
+          "dx": {"value": 0.25}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "ageTitle",
+      "text": "평균 나이",
+      "x": 48.05,
+      "y": 76.45,
+      "lineHeight": 24.5,
+      "wordGap": 4.5,
+      "fontSize": 24.5,
+      "suffix": {"text": "(억 년)", "gap": 29.5, "fontSize": 24.5}
+    },
+    {
+      "type": "text",
+      "name": "luminosityTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "평균 광도"},
+          "x": {"value": 319},
+          "y": {"value": 261.8},
+          "align": {"value": "right"},
+          "fontSize": {"value": 24.5},
+          "dx": {"value": -0.25},
+          "dy": {"value": -1}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 321.8},
+          "y": {"value": 251.35},
+          "x2": {"value": 352.1},
+          "y2": {"value": 251.35},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "direction": "right",
+      "x": 352.1,
+      "y": 251.35,
+      "width": 9,
+      "length": 14,
+      "shape": "curved"
+    }
+  ],
+  "config": {}
+}

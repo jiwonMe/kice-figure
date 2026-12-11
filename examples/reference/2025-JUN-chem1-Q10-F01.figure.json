@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 582, "height": 288},
+  "description": "2025학년도 6월 화학Ⅰ 10번. X, Y, Z별로 (가)와 (나)의 반지름을 나란히 표시한다. 눈금값이 생략된 원본을 따라 displayHeight는 도판에서 측정한 높이를 나타내며 반지름의 물리적 비율은 아니다.",
+  "data": [
+    {
+      "name": "samples",
+      "values": [
+        {"element": "X", "species": "(가)", "displayHeight": 53},
+        {"element": "X", "species": "(나)", "displayHeight": 199},
+        {"element": "Y", "species": "(가)", "displayHeight": 176},
+        {"element": "Y", "species": "(나)", "displayHeight": 60},
+        {"element": "Z", "species": "(가)", "displayHeight": 166},
+        {"element": "Z", "species": "(나)", "displayHeight": 55.5}
+      ]
+    },
+    {"name": "elements", "values": [{"element": "X"}, {"element": "Y"}, {"element": "Z"}]}
+  ],
+  "plot": {"left": 91.5, "right": 456.1, "top": 46.15, "bottom": 246.15},
+  "scales": [
+    {
+      "name": "element",
+      "type": "band",
+      "domain": {"data": "elements", "field": "element"},
+      "range": [120.95, 425.95],
+      "paddingInner": 0.48765432098765427
+    },
+    {
+      "name": "species",
+      "type": "band",
+      "domain": {"data": "samples", "field": "species"},
+      "range": [0, 62.25],
+      "paddingInner": 0.2086330935251799
+    },
+    {
+      "name": "height",
+      "type": "linear",
+      "domain": [0, 200],
+      "range": "plotY",
+      "zero": false,
+      "nice": false
+    },
+    {
+      "name": "tone",
+      "type": "ordinal",
+      "domain": {"data": "samples", "field": "species"},
+      "range": ["#7e7e7e", "#fefefe"]
+    }
+  ],
+  "marks": [
+    {"type": "plotGuide", "name": "guideLines", "part": "grid", "orient": "left", "scale": "height", "values": [55.32, 115.65, 175.65], "encode": {"update": {"stroke": {"value": "#303030"}, "strokeWidth": {"value": 0.82}, "strokeDash": {"value": [4.9, 2.6]}}}},
+    {
+      "name": "radius",
+      "type": "interval",
+      "from": {"data": "samples"},
+      "band": [{"scale": "element", "field": "element"}, {"scale": "species", "field": "species"}],
+      "extent": {"scale": "height", "to": {"field": "displayHeight"}},
+      "encode": {
+        "update": {
+          "fill": {"scale": "tone", "field": "species"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.35}
+        }
+      }
+    },
+    {"type": "plotAxis", "name": "axis", "orient": "left", "extend": {"end": 38.15}, "arrow": {"name": "arrow", "width": 9.8, "length": 15.5}},
+    {"type": "plotAxis", "name": "baseline", "orient": "bottom", "offset": 0.05, "extend": {"start": 0.5}, "strokeWidth": 1.15},
+    {
+      "type": "axisBreak",
+      "name": "axisBreak",
+      "start": {"plot": "left", "offset": -0.85},
+      "end": {"plot": "right", "offset": -1.05},
+      "at": {
+        "scale": "height",
+        "value": 25.03
+      },
+      "cycles": 6,
+      "amplitude": 4.33,
+      "gap": 5.1,
+      "strokeWidth": 0.77
+    },
+    {
+      "type": "text",
+      "name": "axisTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "반지름"},
+          "x": {"value": 78.93},
+          "y": {"value": 27.7},
+          "fontSize": {"value": 24.5},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"value": 84.4},
+          "y": {"value": 255.07},
+          "fontSize": {"value": 28},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "elementNames",
+      "from": {"data": "elements"},
+      "anchor": {"mark": "radius", "at": "start", "bandLevel": 0, "dy": 26.22},
+      "encode": {
+        "update": {
+          "text": {"field": "element"},
+          "fontSize": {"value": 28},
+          "font": {"value": "kice:math"},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "swatchLegend",
+      "name": "legendSwatches",
+      "fillScale": "tone",
+      "x": 486.2,
+      "y": 110.25,
+      "step": 34.25,
+      "symbol": {"width": 24, "height": 17.1, "strokeWidth": 1.5},
+      "label": {
+        "name": "legendLabels",
+        "font": "kice:serif",
+        "fontSize": 29,
+        "gap": 34.6,
+        "dy": 8.13,
+        "align": "center"
+      }
+    }
+  ]
+}

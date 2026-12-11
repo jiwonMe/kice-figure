@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 306, "height": 234},
+  "description": "2023학년도 수능 지구과학Ⅰ 10번. A·B·C의 비율과 조각별 라벨을 표시한다. 각도와 바깥쪽 지시선의 시작점은 인쇄된 백분율에서 계산한다.",
+  "signals": [{"name": "cx", "value": 116.05}, {"name": "cy", "value": 117.35}, {"name": "radius", "value": 106.95}],
+  "data": [
+    {
+      "name": "composition",
+      "values": [
+        {"part": "B", "share": 37.5, "fill": "#fefefe"},
+        {"part": "C", "share": 13.5, "fill": "#7e7e7e", "external": true},
+        {"part": "A", "share": 49, "fill": "#cacaca"}
+      ]
+    },
+    {
+      "name": "slices",
+      "source": "composition",
+      "transform": [
+        {
+          "type": "pie",
+          "field": "share",
+          "polar": {
+            "x": {"signal": "cx"},
+            "y": {"signal": "cy"},
+            "radius": {"signal": "radius"},
+            "angleAs": "mid",
+            "anchors": [{"at": 0.65, "as": ["leaderX", "leaderY"]}]
+          }
+        },
+        {"type": "formula", "expr": "datum.leaderX >= cx ? 1 : -1", "as": "side"},
+        {"type": "formula", "expr": "datum.leaderX + 43 * datum.side", "as": "elbowX"},
+        {"type": "formula", "expr": "datum.leaderY + (datum.leaderY >= cy ? 28 : -28)", "as": "elbowY"},
+        {
+          "type": "formula",
+          "expr": "datum.external ? datum.leaderX + 108.5 * datum.side : cx + sin(datum.mid) * radius * 0.515 + 1.8",
+          "as": "labelX"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.external ? datum.elbowY-23.5 : cy - cos(datum.mid)*radius*0.57 - 12.7",
+          "as": "labelY"
+        }
+      ]
+    },
+    {"name": "outside", "source": "slices", "transform": [{"type": "filter", "expr": "datum.external"}]}
+  ],
+  "marks": [
+    {
+      "type": "arc",
+      "name": "sectors",
+      "from": {"data": "slices"},
+      "encode": {
+        "update": {
+          "x": {"signal": "cx"},
+          "y": {"signal": "cy"},
+          "outerRadius": {"signal": "radius"},
+          "startAngle": {"field": "startAngle"},
+          "endAngle": {"field": "endAngle"},
+          "fill": {"field": "fill"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.75}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "leader",
+      "from": {"data": "outside"},
+      "encode": {
+        "update": {
+          "x": {"field": "leaderX"},
+          "y": {"field": "leaderY"},
+          "x2": {"field": "elbowX"},
+          "y2": {"field": "elbowY"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.68}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "leaderTip",
+      "from": {"data": "outside"},
+      "encode": {
+        "update": {
+          "x": {"field": "elbowX"},
+          "x2": {"signal": "datum.elbowX + 18 * datum.side"},
+          "y": {"field": "elbowY"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.68}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "partNames",
+      "from": {"data": "slices"},
+      "encode": {
+        "update": {
+          "text": {"field": "part"},
+          "x": {"field": "labelX"},
+          "y": {"field": "labelY"},
+          "fontSize": {"value": 28.0},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "shares",
+      "from": {"data": "slices"},
+      "encode": {
+        "update": {
+          "text": {"signal": "'('+format(100 * (datum.endAngle-datum.startAngle) / (2*PI),'.1f')+'% )'"},
+          "x": {"field": "labelX"},
+          "y": {"field": "labelY", "offset": 32.0},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"},
+          "font": {"value": "Latin Modern Math"}
+        }
+      }
+    }
+  ]
+}

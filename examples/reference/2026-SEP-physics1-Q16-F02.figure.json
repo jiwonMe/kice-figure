@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 414, "height": 294},
+  "description": "2026-SEP-physics1-Q16-F02 · 변위는 0초부터 감소해 2초마다 반복된다. 세로축 값이 없어 진폭을 1로 두었고 마지막 시각은 그림에서 읽었다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 80.65, "right": 332.8, "top": 48.95, "bottom": 105.98},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "style": {
+      "number": {"fontSize": 28},
+      "variable": {"font": "Latin Modern Math", "fontSize": 27},
+      "quantity": {"font": "AppleGothic", "fontSize": 22.5},
+      "unit": {"font": "SM JMyungJo Std", "fontSize": 23.5},
+      "panel": {"font": "kice:serif", "fontSize": 31},
+      "curve": {"stroke": "black", "strokeWidth": 2.9}
+    }
+  },
+  "data": [
+    {
+      "name": "wave",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": {"signal": "lastTime + 1/64"}, "step": 0.015625, "as": "sample"},
+        {"type": "formula", "expr": "min(datum.sample, lastTime)", "as": "time"},
+        {"type": "formula", "expr": "-sin(2 * PI * datum.time / period)", "as": "displacement"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": [0, 3], "range": "plotX", "zero": false},
+    {"name": "displacement", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "name": "timeAxis", "orient": "bottom", "arrow": true, "extend": {"end": 68.2}},
+    {
+      "type": "plotAxis",
+      "name": "verticalAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 38.95, "start": 81},
+      "strokeWidth": 1
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "time",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "ticks": {
+          "name": "timeTicks",
+          "size": 7.2,
+          "encode": {"y": {"plot": "bottom", "offset": 7.2}, "strokeWidth": {"value": 0.85}}
+        },
+        "labels": {
+          "name": "timeLabels",
+          "gap": 32,
+          "style": "number",
+          "encode": {"baseline": {"value": "alphabetic"}, "dx": {"value": 4}}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "wave"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "displacement", "field": "displacement"},
+      "line": {"name": "waveform", "style": "curve"}
+    },
+    {
+      "type": "text",
+      "name": "verticalTitle",
+      "style": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "변위"},
+          "x": {"plot": "left", "offset": -9.4},
+          "y": {"plot": "bottom", "offset": -76.23},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "style": "variable",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡"},
+          "x": {"plot": "left", "offset": 283.35},
+          "y": {"plot": "bottom", "offset": 28.77},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "timeUnit",
+      "style": "unit",
+      "encode": {
+        "update": {
+          "text": {"value": "(s)"},
+          "x": {"plot": "left", "offset": 306.35},
+          "y": {"plot": "bottom", "offset": 26.52},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "style": "number",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -5.5},
+          "y": {"plot": "bottom", "offset": 8},
+          "align": {"value": "right"},
+          "fontSize": {"value": 27}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panelLabel",
+      "style": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"signal": "(width / 2 + 8.0) + 0.5"},
+          "y": {"plot": "bottom", "offset": 169.77},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "signals": [{"name": "period", "value": 2}, {"name": "lastTime", "value": 3.135}]
+}

@@ -1,0 +1,257 @@
+# kice-figure
+
+수능 탐구 도판을 JSON으로 기술하고 SVG로 출력하는 TypeScript 라이브러리다. 명세에 원자료, 계산 방법, 척도, 축, 범례, 표식을 기록한다. 컴파일러가 표준 Vega 6 JSON을 만들고 Vega가 좌표 계산과 렌더링을 맡는다.
+
+## 실행
+
+```sh
+npm ci
+npm run typecheck
+npm run build
+npm run validate -- examples/*.figure.json examples/reference/*.figure.json
+npm run render -- examples/mixed-farms.figure.json examples/mixed-farms.svg
+npm run compile -- examples/mixed-farms.figure.json /tmp/mixed-farms.vg.json
+npm test
+```
+
+빌드는 ESM JavaScript와 타입 선언 파일을 `dist/`에 생성한다. 저장소의 CLI 명령과 테스트는 실행 전에 소스를 빌드한다.
+
+출력 경로를 생략하고 `npm run --silent render -- <입력 파일>`을 실행하면 SVG가 표준 출력으로 나온다. 컴파일한 JSON은 Vega 6를 지원하는 도구에서 열 수 있다.
+
+## 작성용 JSON 스키마
+
+저장소의 [Figure v1 JSON Schema](schema/figure-v1.schema.json)는 Vega 6 문법과 이 라이브러리의 확장을 함께 담는다. 기출 예제처럼 JSON 첫 줄에 `"$schema": "../../schema/figure-v1.schema.json"`를 지정하면 편집기에서 속성 설명과 자동 완성을 사용할 수 있다. 상대 경로는 작성 파일의 위치를 기준으로 한다. 패키지에서는 `kice-figure/schema/figure-v1.schema.json`으로 제공한다.
+
+`validate`는 작성용 스키마를 검사한 뒤 척도·표식 참조를 해석하고 현재 Vega 런타임에서 결과를 파싱한다. `compile`과 `render`도 같은 작성용 스키마로 입력을 확인한다. 스키마 정의를 고친 뒤 `npm run schema:build`를 실행하면 설치된 Vega 스키마를 포함한 오프라인 검증 파일이 갱신된다.
+
+## 문법
+
+`figureVersion: 1`이 붙은 문서는 Vega 6의 `data`, `signals`, `scales`, `axes`, `legends`, `marks`를 사용한다. 추가 표식 `interval`은 한 범주 안에서 두 값 사이에 놓이는 막대를 기술한다. 데이터 변환이나 레이아웃을 바꾸어 같은 표식을 다른 형태로 쓸 수 있다. [Vega 명세](https://vega.github.io/vega/docs/specification/) · [Vega 누적 변환](https://vega.github.io/vega/docs/transforms/stack/)
+
+```json
+{
+  "type": "interval",
+  "from": {"data": "farmIntervals"},
+  "orient": "vertical",
+  "band": [
+    {"scale": "years", "field": "year"},
+    {"scale": "slots", "field": "metric"}
+  ],
+  "extent": {"scale": "amount", "from": {"field": "lo"}, "to": {"field": "hi"}},
+  "encode": {"update": {"fill": {"scale": "ink", "field": "component"}}}
+}
+```
+
+| 항목 | 의미 |
+|---|---|
+| `orient` | 기본값은 세로 막대인 `vertical`이다. 가로 막대는 `horizontal`을 사용한다. |
+| `band` | 바깥 범주부터 안쪽 범주 순서로 band 척도와 데이터 필드를 지정한다. 각 안쪽 척도의 범위는 상위 band의 폭 안에서 정의한다. 마지막 band의 폭이 막대 두께다. |
+| `extent` | 값 척도와 구간의 양 끝을 지정한다. 각 끝에 `{"field":"lo"}` 같은 필드 또는 `{"value":0}` 같은 수치를 쓴다. `from`을 생략하면 0에서 시작한다. 로그 척도에는 시작값을 지정한다. |
+| `encode` | Vega의 채움, 테두리, 불투명도 등을 사용한다. 위치와 크기는 `band`와 `extent`가 결정한다. |
+
+누적은 `data[].transform`에서 시작값과 끝값을 만드는 연산이다. 나란한 위치는 `band`가 결정한다. 이 두 결정을 조합하면 한 연도 안에 단독 막대와 누적 막대를 함께 놓을 수 있다. 표준 Vega의 `line`, `symbol`, `rule`, `text`, `group` 등도 같은 문서에 넣을 수 있다. 중첩 그룹 안의 `interval`은 해당 그룹과 상위 그룹의 척도를 참조한다.
+
+### 배치를 공유하는 법
+
+아래 명세에서 막대, 격자, 수치 라벨은 같은 척도를 사용한다. 원자료의 `점수`를 바꾸면 막대 끝과 라벨이 함께 움직인다.
+
+```json
+{
+  "figureVersion": 1,
+  "page": {"width": 240, "height": 160},
+  "plot": {"left": 36, "right": 220, "top": 20, "bottom": 132},
+  "data": [{"name": "반별점수", "values": [{"반": "갑", "점수": 40}, {"반": "을", "점수": 75}]}],
+  "scales": [
+    {"name": "학급", "type": "band", "domain": {"data": "반별점수", "field": "반"}, "range": "plotX", "padding": 0.3},
+    {"name": "점수", "type": "linear", "domain": [0, 100], "range": "plotY"}
+  ],
+  "marks": [
+    {"type": "plotGuide", "part": "grid", "orient": "left", "scale": "점수", "step": 25, "interior": true},
+    {"type": "interval", "name": "막대", "from": {"data": "반별점수"},
+     "band": [{"scale": "학급", "field": "반"}], "extent": {"scale": "점수", "to": {"field": "점수"}}},
+    {"type": "text", "anchor": {"mark": "막대", "at": "end", "gap": 4},
+     "encode": {"update": {"text": {"field": "점수"}, "align": {"value": "center"}}}}
+  ]
+}
+```
+
+| 작성할 내용 | 컴파일러와 렌더러가 결정하는 내용 |
+|---|---|
+| `plot`과 척도 범위 `"plotX"`·`"plotY"` | 그룹 안에서 영역을 공유한다. `plotFrame`은 그 테두리를 그리고 `{"plot":"right","offset":8}`은 오른쪽 경계 바깥 8px을 가리킨다. 안쪽 band 척도에 `"range":{"band":"학급"}`을 쓰면 상위 범주의 폭을 따른다. |
+| `plotAxis`의 변과 화살촉 | `{"type":"plotAxis","orient":"left","arrow":true}`면 왼쪽 축과 위쪽 화살촉을 한 번에 그린다. `extend`로 축을 눈금 범위 바깥까지 연장하면 화살촉도 함께 이동한다. [생명과학Ⅰ 두 패널](examples/reference/2025-SEP-biology1-Q05-F01.figure.json) |
+| `intervalGuide`의 대상 막대와 눈금 | `{"type":"intervalGuide","target":"bars","strokeDash":[4.8,2.5],"tick":{"size":8}}`은 각 막대 끝에서 축까지 점선을 긋고 같은 높이에 실선 눈금을 붙인다. 가로 막대와 중첩 막대에도 적용한다. [화학Ⅰ 질량 비교](examples/reference/2026-SEP-chem1-Q18-F02.figure.json) |
+| `plotGuide`의 `part`, `scale`, `step` 또는 `values` | 수치 간격은 `step`, 범주 전체는 `"values":"domain"`, 일부 눈금은 `values` 배열로 지정한다. 도메인을 사용하면 데이터의 추가·삭제·정렬을 따라간다. 간격을 지정한 눈금은 `excludeEndpoint`에 `min` 또는 `max`를 주어 한쪽 끝을, `interior: true`로 양쪽 끝을 생략한다. [세계지리 광물별 라벨](examples/reference/2026-CSAT-segyeji-Q09-F01.figure.json) |
+| 텍스트·사각형의 `anchor` | 막대의 시작·중앙·끝과 범주 중심을 구한다. 먼저 그린 텍스트를 참조하면 실제 조판 경계에 단위·접두사를 붙이거나, `at:"bounds"`와 `padding`으로 라벨 배경을 맞춘다. [가로 막대와 % 단위](examples/reference/2027-JUN-jungchi-Q05-F01.figure.json) |
+| `swatchLegend`의 `fillScale`과 범례 위치 | 색 척도에서 항목과 순서를 얻는다. `field`에 막대와 같은 필드명을 주면 하나의 무늬 조건을 막대와 범례 견본에 함께 쓸 수 있다. 별도 범례 자료가 있으면 `from`과 `field`로 연결한다. [사회·문화 점무늬 범례](examples/reference/2025-JUN-sahoe-Q10-F01.figure.json) |
+| `footnotes`의 문장과 첫 기준선 | 각주 순서에서 별표 수를, 줄 수와 `lineHeight`에서 다음 기준선을 구한다. 여러 줄인 각주는 `entries`의 한 항목에 줄 배열로 적는다. `wordGap`을 지정하면 글꼴에서 측정한 어절 폭에 간격을 더한다. [한국지리 각주 두 개](examples/reference/2027-SEP-hangukji-Q07-F01.figure.json) |
+| `verticalText`의 제목·단위, `fraction`의 분자·분모 | 제목은 한글 글자와 띄어쓰기에 맞춰 세로로 배치한다. 분수는 두 문자열 중 넓은 쪽을 기준으로 가로선 길이와 양쪽 중심을 정한다. [세로 제목](examples/reference/2023-JUN-earth2-Q09-F01.figure.json) · [분수](examples/reference/2025-SEP-earth1-Q16-F01.figure.json) |
+| `hatch`·`stipple`의 대상 표식과 무늬 간격 | 사선과 점을 막대·범례 견본의 경계에서 자른다. `hatch.phase`는 상수나 대상의 데이터 필드를 받아 사선의 시작 위치를 맞춘다. 한국지리 면적도에서는 Vega의 `nest`와 `treemap`이 인구 비율로 타일 경계를 계산하고 순위 조건 하나가 사선 대상을 선택한다. [사선 면적도](examples/reference/2027-SEP-hangukji-Q07-F01.figure.json) · [점무늬 묶음 막대](examples/reference/2025-JUN-sahoe-Q10-F01.figure.json) |
+| `axisBreak`의 구간, `arrowhead`의 끝점·방향 | 생략선의 파형과 화살촉의 경로를 생성한다. 방사축의 화살촉은 위쪽을 0°로 한 시계 방향 각도를 숫자·필드·신호로 받는다. [경제 방사축](examples/reference/2025-JUN-kyungje-Q09-F01.figure.json) · [화학Ⅰ 생략선](examples/reference/2025-JUN-chem1-Q10-F01.figure.json) |
+
+축선은 Vega의 `config.axis.domainWidth`와 `domainColor`를 공유한다. 가로·세로 축이나 특정 변만 바꾸려면 `axisX`·`axisY` 또는 `axisLeft` 같은 변별 설정을 쓴다. 격자의 공통 굵기는 `"config":{"style":{"kice:grid":{"strokeWidth":0.8}}}`으로 정한다. `kice:frame`, `kice:ticks`, `kice:swatch`, `kice:legend-label`도 같은 방식으로 바꿀 수 있다. 여러 표식에서 함께 쓸 라벨 글꼴·크기는 Vega의 `config.style`에 이름을 붙이고 각 표식의 `style`에서 참조한다.
+
+### 한 관측값에서 점, 안내선, 라벨 그리기
+
+화학 산점도에서 용액 한 개의 농도를 수정하면 그 점에서 양쪽 축으로 내린 점선과 용액 이름도 함께 움직여야 한다. `plotSeries`에 자료와 두 좌표를 한 번 지정하고 필요한 요소를 고른다. [화학Ⅰ 몰 농도 산점도](examples/reference/2025-SEP-chem1-Q16-F01.figure.json)
+
+```json
+{
+  "type": "plotSeries",
+  "from": {"data": "points"},
+  "x": {"scale": "horizontal", "field": "concentrationInA"},
+  "y": {"scale": "vertical", "field": "ratioInK"},
+  "projections": {"left": true, "bottom": true},
+  "points": true,
+  "labels": {"text": {"field": "name"}, "encode": {"dx": {"value": 6}}}
+}
+```
+
+| 문법 | 데이터나 레이아웃을 바꾸면 |
+|---|---|
+| `plotSeries.line`, `points`, `labels`, `projections` | 같은 자료 행의 좌표가 연결선, 점, 라벨, 축까지의 투영선에 적용된다. `labels.at`에 `"first"` 또는 `"last"`를 주면 자료 순서의 첫 행 또는 마지막 행에만 이름을 붙인다. [수요선·공급선 끝 라벨](examples/reference/2024-JUN-kyungje-Q16-F01.figure.json) |
+| `plotGuide.parts` | `"parts": {"grid": true, "ticks": {"size": 4}, "labels": {"gap": 6}}`처럼 한 축의 세 요소를 같은 눈금 목록에서 그린다. `"values": {"data": "points", "field": "molarity"}`는 중복·결측을 제외한 실측값을 사용한다. 일정 간격에는 `step`을 쓴다. [생명과학Ⅰ 축 눈금](examples/reference/2024-CSAT-biology1-Q09-F01.figure.json) · [화학Ⅰ 실측값 눈금](examples/reference/2027-SEP-chem1-Q12-F01.figure.json) |
+| `pie.polar.anchors` | Vega `pie` 변환에 원의 중심과 반지름을 지정하면 조각 이등분선 위의 좌표가 생긴다. 예를 들어 `{"at": 0.5, "as": ["labelX", "labelY"]}`는 반지름의 절반 지점이다. 원의 크기나 비율이 바뀌어도 라벨과 지시선의 시작점이 조각을 따른다. [세대별 원그래프](examples/reference/2024-JUN-sahoe-Q11-F01.figure.json) |
+| `fraction.align` | `"align": "center"`이면 측정한 분수 가로선의 중심을 지정 좌표에 맞춘다. 분모가 5에서 11로 바뀌어도 원 조각 안에서 중심을 유지한다. [구성비를 분수로 쓴 화학Ⅰ 원그래프](examples/reference/2024-JUN-chem1-Q18-F01.figure.json) |
+| `verticalText.parentheses` | `"text": "상댓값", "parentheses": true`로 쓰면 글자 수와 줄 간격에 따라 세로 괄호가 열리고 닫힌다. [심장 박동 수 막대](examples/reference/2026-CSAT-biology1-Q03-F01.figure.json) |
+
+시리즈와 복합 눈금 내부의 `encode`에는 `"strokeWidth": {"value": 1}`처럼 Vega 채널을 직접 쓴다. 여러 도형의 선을 한꺼번에 바꿀 때는 `config.style`에서 `kice:projection`, `kice:line`, `kice:point`, `kice:point-label` 등을 설정한다.
+
+## 예제
+
+| 명세 | 데이터에서 정하는 관계 | 출력 |
+|---|---|---|
+| [연도별 경지 면적과 농가 수](examples/mixed-farms.figure.json) | 연도별로 두 자리를 확보하고, 연도와 지표가 같은 값끼리 쌓는다. 두 지표의 단위는 각각 십만 ha와 십만 가구다. | [SVG](examples/mixed-farms.svg) |
+| [광물별 세 나라의 생산 비중](examples/partial-share.figure.json) | 각 나라의 생산량을 해당 광물의 세계 생산량으로 나누어 쌓는다. 표시한 나라의 합계인 42%, 36%, 29%에서 막대가 끝난다. | [SVG](examples/partial-share.svg) |
+
+두 예제는 가상 자료를 사용한다. 기출 원본의 형태와 편집 조건은 [도판 분석](analysis/막대그래프-도판-분석.html)에 정리했다.
+
+## 기출 글꼴과 원본 크기 재현
+
+인쇄용 프리셋 `kice-print`는 `kice-chart`와 같이 기본 숫자·라틴 문자·수식에 Latin Modern Math 계열을 사용한다. 숫자 자간은 −0.03em, 장평은 92%다. 일반 한글은 고딕, `(가)`·`㉠`·`Ⅰ` 같은 문항 기호는 명조로 조판한다. 개별 표식은 `kice:gothic`, `kice:serif`, `kice:math` 역할 또는 설치된 글꼴을 지정할 수 있다. SVG의 글자는 편집 가능한 텍스트로 유지된다. [글꼴 구현](src/typography.ts) · [원 코드 표시](THIRD_PARTY_NOTICES.md)
+
+원본 숫자의 획이나 자폭이 기본값과 다르면 도판 전체에 `typography.numberFont`를 한 번 지정한다. 문자열은 해당 글꼴의 원래 자폭을 사용한다. 다음 예시는 명조 숫자에 인쇄 장평과 자간을 적용한다.
+
+```json
+{"typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}}
+```
+
+이 설정은 `renderSVG`와 CLI `render`에서 완성된 라벨을 기준으로 적용한다. `−0.5`, `1,000`, `70%`는 숫자 라벨이고 `2x`, `3위`, `Ⅰ`는 각각 수식·혼합 문자열·문항 기호의 규칙을 따른다. 표식이나 스타일에 지정한 글꼴이 우선한다. 라벨 폭과 그 뒤에 붙는 단위의 위치도 선택된 숫자 글꼴로 계산한다.
+
+정치와 법 도판 두 건은 원본 PNG의 숫자 영역과 렌더링을 대조해 SM중명조 인쇄 조판을 선택했다. 2023학년도 6월 20번의 세로축 수치 눈금은 잉크 IoU가 0.683에서 0.842로, 2026학년도 수능 15번의 막대 라벨 `55`는 0.779에서 0.867로 올랐다. 이 값은 글꼴과 배치를 함께 적용한 결과이며 두 영역은 회귀 검사에 포함된다. [2023학년도 눈금](examples/reference/2023-JUN-jungchi-Q20-F01.figure.json) · [2026학년도 막대 라벨](examples/reference/2026-CSAT-jungchi-Q15-F01.figure.json)
+
+2027학년도 6월 지구과학Ⅱ 5번의 매장량 라벨에는 `"numberFont": "kice:math"`를 사용했다. 검수 환경에서 Latin Modern Math의 기본 자폭으로 조판한 `79.8` 영역의 잉크 IoU는 0.872다. [매장량 막대 명세](examples/reference/2027-JUN-earth2-Q05-F02.figure.json)
+
+컴파일한 Vega JSON에는 글꼴 후보 목록이 들어간다. 최종 조판은 `render`를 사용한다. 예를 들어 `X_{a}Y`는 X와 Y를 원래 기준선에 두고 작은 이탤릭 a만 내리며, `*m*`은 수식 이탤릭으로 표시한다. 아래첨자의 기본 크기는 본문 글자 크기의 72%, 내림량은 0.24em이다. 다음과 같이 도판별로 바꿀 수 있다.
+
+```json
+{"typography": {"preset": "kice-print", "subscript": {"size": 0.64, "dropEm": 0.20}}}
+```
+
+Node에서 선택 의존성 `canvas`가 설치되면 각 글꼴·글자 크기로 폭을 재고, 자간과 가로 장평을 반영해 Vega가 축과 범례를 배치한다. Canvas를 쓸 수 없는 환경에서는 글자 폭을 근사한다. 폭 제한(`limit`)으로 줄임표가 붙는 라벨은 Vega의 레이아웃에서 원래 문자열 폭만큼 공간을 차지할 수 있다. 글꼴 파일은 호스트에서 읽는다. 검수 환경에서 기본 프리셋은 일반 한글에 AppleGothic, 문항 기호에 SM JMyungJo Std, 숫자와 수식에 Latin Modern Math를 사용했다. 원본과 획 모양이 다른 라벨에는 해당 표식의 글꼴을 별도로 지정했다.
+
+기출 89건의 원본 대조용 명세는 [examples/reference](examples/reference/)에 있다. `page`에 원본 PNG의 가로·세로를 적으면 컴파일러가 인쇄용 글꼴과 용지색을 적용하고 기본 여백을 0으로 맞춰 출력 크기를 고정한다. Vega의 기존 `width`·`height` 문법도 지원한다. 막대는 데이터와 척도로, 수식·라벨은 글자로, 축·안내선은 벡터로 그린다. [사례 목록](examples/reference/cases.json)에 원본 경로와 글자·그래픽의 비교 영역을 기록한다.
+
+| 기출 | 대조할 부분 | 명세 · 출력 |
+|---|---|---|
+| 2023학년도 6월 정치와 법 20번 | 점수별 회원 수 막대 11개, 한글 세로 제목과 수치 눈금 | [JSON](examples/reference/2023-JUN-jungchi-Q20-F01.figure.json) · [SVG](examples/reference/2023-JUN-jungchi-Q20-F01.svg) |
+| 2026학년도 수능 정치와 법 15번 | 정당별로 맞붙은 두 막대, 막대 끝의 수치, 점선 격자 | [JSON](examples/reference/2026-CSAT-jungchi-Q15-F01.figure.json) · [SVG](examples/reference/2026-CSAT-jungchi-Q15-F01.svg) |
+| 2027학년도 6월 정치와 법 5번 | 두 조사별 가로 막대 세 개, 막대 오른쪽의 퍼센트 | [JSON](examples/reference/2027-JUN-jungchi-Q05-F01.figure.json) · [SVG](examples/reference/2027-JUN-jungchi-Q05-F01.svg) |
+| 2026학년도 6월 세계지리 18번 | 두 시기의 세 국가, 세로쓰기 축 제목과 기간 표기 | [JSON](examples/reference/2026-JUN-segyeji-Q18-F01.figure.json) · [SVG](examples/reference/2026-JUN-segyeji-Q18-F01.svg) |
+| 2025학년도 9월 화학Ⅰ 12번 | 가로 누적 막대, 구간 중앙 숫자와 (가)·(나) 범례 | [JSON](examples/reference/2025-SEP-chem1-Q12-F01.figure.json) · [SVG](examples/reference/2025-SEP-chem1-Q12-F01.svg) |
+| 2025학년도 수능 사회·문화 10번 | 연도별 가로 구성비 띠, 구간 안의 수치 | [JSON](examples/reference/2025-CSAT-sahoe-Q10-F01.figure.json) · [SVG](examples/reference/2025-CSAT-sahoe-Q10-F01.svg) |
+| 2026학년도 6월 세계지리 16번 | 세로 누적 막대, 이웃 막대의 구성비 경계를 잇는 점선 | [JSON](examples/reference/2026-JUN-segyeji-Q16-F01.figure.json) · [SVG](examples/reference/2026-JUN-segyeji-Q16-F01.svg) |
+| 2025학년도 9월 지구과학Ⅰ 16번 | 별 내부 경계의 반지름·질량 눈금, 생략 표지와 분수 | [JSON](examples/reference/2025-SEP-earth1-Q16-F01.figure.json) · [SVG](examples/reference/2025-SEP-earth1-Q16-F01.svg) |
+| 2023학년도 6월 지구과학Ⅱ 9번 | 월별 안개 발생 일수, 월 눈금 12개와 세로쓰기 제목 | [JSON](examples/reference/2023-JUN-earth2-Q09-F01.figure.json) · [SVG](examples/reference/2023-JUN-earth2-Q09-F01.svg) |
+| 2025학년도 6월 화학Ⅰ 10번 | 원소별 쌍막대를 가로지르는 물결 생략선 | [JSON](examples/reference/2025-JUN-chem1-Q10-F01.figure.json) · [SVG](examples/reference/2025-JUN-chem1-Q10-F01.svg) |
+| 2026학년도 9월 화학Ⅰ 9번 | 영점 위·아래로 뻗는 막대, 부호가 있는 눈금과 단위 | [JSON](examples/reference/2026-SEP-chem1-Q09-F01.figure.json) · [SVG](examples/reference/2026-SEP-chem1-Q09-F01.svg) |
+| 2027학년도 6월 화학Ⅰ 7번 | 기호 눈금, 높이 안내선과 화학식 아래첨자 | [JSON](examples/reference/2027-JUN-chem1-Q07-F01.figure.json) · [SVG](examples/reference/2027-JUN-chem1-Q07-F01.svg) |
+| 2023학년도 수능 경제 19번 | 거래량 막대와 환율 점선, 두 세로축과 기간 표시 | [JSON](examples/reference/2023-CSAT-kyungje-Q19-F01.figure.json) · [SVG](examples/reference/2023-CSAT-kyungje-Q19-F01.svg) |
+| 2026학년도 6월 사회·문화 12번 | 좌우로 펼친 계층별 막대, 가운데 행의 사선 무늬 | [JSON](examples/reference/2026-JUN-sahoe-Q12-F01.figure.json) · [SVG](examples/reference/2026-JUN-sahoe-Q12-F01.svg) |
+| 2025학년도 9월 한국지리 17번 | 권역별 1위 인구를 100으로 놓은 세 패널의 순위 막대 | [JSON](examples/reference/2025-SEP-hangukji-Q17-F01.figure.json) · [SVG](examples/reference/2025-SEP-hangukji-Q17-F01.svg) |
+| 2026학년도 수능 세계지리 9번 | 세계 생산량 중 세 나라의 몫만 누적한 띠와 좁은 구간의 바깥 라벨 | [JSON](examples/reference/2026-CSAT-segyeji-Q09-F01.figure.json) · [SVG](examples/reference/2026-CSAT-segyeji-Q09-F01.svg) |
+| 2027학년도 9월 한국지리 7번 | 도시별 인구 비율로 가로·세로 경계를 계산한 면적 분할과 빗금 | [JSON](examples/reference/2027-SEP-hangukji-Q07-F01.figure.json) · [SVG](examples/reference/2027-SEP-hangukji-Q07-F01.svg) |
+| 2024학년도 6월 사회·문화 18번 | 빠름·느림과 높음·낮음을 비교하는 정성 척도 두 개, (가) 제목 상자 | [JSON](examples/reference/2024-JUN-sahoe-Q18-F01.figure.json) · [SVG](examples/reference/2024-JUN-sahoe-Q18-F01.svg) |
+| 2025학년도 6월 사회·문화 10번 | 세 나라의 가로 묶음 막대와 점무늬 범례 | [JSON](examples/reference/2025-JUN-sahoe-Q10-F01.figure.json) · [SVG](examples/reference/2025-JUN-sahoe-Q10-F01.svg) |
+| 2027학년도 수능 사회·문화 10번 | 국가별 계층 구성비 표와 이동 유형별 누적 막대 두 묶음 | [JSON](examples/reference/2027-CSAT-sahoe-Q10-F01.figure.json) · [SVG](examples/reference/2027-CSAT-sahoe-Q10-F01.svg) |
+| 2023학년도 6월 지구과학Ⅰ 3번 | 영점 양쪽의 기온 변화와 온실 기체별 기여 구간의 사선·점무늬 | [JSON](examples/reference/2023-JUN-earth1-Q03-F01.figure.json) · [SVG](examples/reference/2023-JUN-earth1-Q03-F01.svg) |
+| 2026학년도 수능 화학Ⅱ 16번 | 질량과 농도를 기호 눈금으로 표시한 막대와 수용액 이름 | [JSON](examples/reference/2026-CSAT-chem2-Q16-F01.figure.json) · [SVG](examples/reference/2026-CSAT-chem2-Q16-F01.svg) |
+| 2026학년도 9월 화학Ⅰ 18번 | 공통 원소 세 개를 비교하는 두 패널과 미지 질량 눈금 | [JSON](examples/reference/2026-SEP-chem1-Q18-F02.figure.json) · [SVG](examples/reference/2026-SEP-chem1-Q18-F02.svg) |
+| 2023학년도 6월 생명과학Ⅰ 15번 | Ⅰ·Ⅱ·Ⅲ의 막대 높이에서 해당 눈금까지 이어지는 점선 | [JSON](examples/reference/2023-JUN-biology1-Q15-F01.figure.json) · [SVG](examples/reference/2023-JUN-biology1-Q15-F01.svg) |
+| 2024학년도 수능 생명과학Ⅰ 15번 | 세포마다 네 자리를 확보한 묶음 막대, 아래 묶음선과 사선 범례 | [JSON](examples/reference/2024-CSAT-biology1-Q15-F01.figure.json) · [SVG](examples/reference/2024-CSAT-biology1-Q15-F01.svg) |
+| 2025학년도 9월 생명과학Ⅰ 5번 | 두 패널이 개체 범주를 공유하며 오른쪽 ㉡은 라벨만 표시 | [JSON](examples/reference/2025-SEP-biology1-Q05-F01.figure.json) · [SVG](examples/reference/2025-SEP-biology1-Q05-F01.svg) |
+| 2027학년도 수능 경제 10번 | 소비자와 생산자의 가격 막대 두 패널, 점무늬와 빗금 | [JSON](examples/reference/2027-CSAT-kyungje-Q10-F01.figure.json) · [SVG](examples/reference/2027-CSAT-kyungje-Q10-F01.svg) |
+| 2026학년도 9월 한국지리 12번 | 양·음의 월별 강수량 차이와 기온 차이를 비교하는 이중축 막대·선 | [JSON](examples/reference/2026-SEP-hangukji-Q12-F01.figure.json) · [SVG](examples/reference/2026-SEP-hangukji-Q12-F01.svg) |
+| 2026학년도 9월 세계지리 10번 | 5세 단위 남녀 비율을 좌우로 그린 인구 피라미드 세 개 | [JSON](examples/reference/2026-SEP-segyeji-Q10-F01.figure.json) · [SVG](examples/reference/2026-SEP-segyeji-Q10-F01.svg) |
+| 2025학년도 6월 경제 9번 | 안전성·유동성·수익성 세 축에서 두 금융 상품을 비교하는 방사형 도표 | [JSON](examples/reference/2025-JUN-kyungje-Q09-F01.figure.json) · [SVG](examples/reference/2025-JUN-kyungje-Q09-F01.svg) |
+| 2027학년도 6월 지구과학Ⅱ 5번 | 광물별 매장량 비율, 20%와 80% 눈금 사이의 물결 생략선 | [JSON](examples/reference/2027-JUN-earth2-Q05-F02.figure.json) · [SVG](examples/reference/2027-JUN-earth2-Q05-F02.svg) |
+| 2023학년도 수능 지구과학Ⅰ 10번 | 구성비 원그래프, 백분율과 작은 조각의 바깥 지시선 | [JSON](examples/reference/2023-CSAT-earth1-Q10-F01.figure.json) · [SVG](examples/reference/2023-CSAT-earth1-Q10-F01.svg) |
+| 2025학년도 6월 지구과학Ⅱ 9번 | 시간별 온도를 나타내는 채운 원과 빈 원, 격자와 범례 | [JSON](examples/reference/2025-JUN-earth2-Q09-F03.figure.json) · [SVG](examples/reference/2025-JUN-earth2-Q09-F03.svg) |
+| 2025학년도 9월 물리학Ⅰ 2번 | 속도–시간 꺾은선과 구간 끝의 눈금 안내선 | [JSON](examples/reference/2025-SEP-physics1-Q02-F01.figure.json) · [SVG](examples/reference/2025-SEP-physics1-Q02-F01.svg) |
+| 2025학년도 6월 물리학Ⅱ 9번 | 위치 구간에 따른 힘의 변화와 계단형 경계 | [JSON](examples/reference/2025-JUN-physics2-Q09-F02.figure.json) · [SVG](examples/reference/2025-JUN-physics2-Q09-F02.svg) |
+| 2025학년도 수능 물리학Ⅰ 11번 | 시간축 위·아래를 지나는 변위의 주기 곡선 | [JSON](examples/reference/2025-CSAT-physics1-Q11-F02.figure.json) · [SVG](examples/reference/2025-CSAT-physics1-Q11-F02.svg) |
+| 2024학년도 9월 생명과학Ⅰ 3번 | DNA 상대량 변화와 두 기간의 양방향 화살표 | [JSON](examples/reference/2024-SEP-biology1-Q03-F01.figure.json) · [SVG](examples/reference/2024-SEP-biology1-Q03-F01.svg) |
+| 2025학년도 6월 화학Ⅱ 10번 | 생략선 위에서 결합 에너지를 비교하는 막대와 미지수 눈금 | [JSON](examples/reference/2025-JUN-chem2-Q10-F01.figure.json) · [SVG](examples/reference/2025-JUN-chem2-Q10-F01.svg) |
+| 2025학년도 수능 화학Ⅰ 8번 | 네 분자의 공유 전자쌍 수와 전기 음성도 차이를 나타낸 산점도 | [JSON](examples/reference/2025-CSAT-chem1-Q08-F01.figure.json) · [SVG](examples/reference/2025-CSAT-chem1-Q08-F01.svg) |
+
+### 추가 기출 50건
+
+아래 문항을 열면 편집 가능한 JSON을 볼 수 있다. 각 명세와 같은 이름의 SVG를 같은 폴더에 두었다.
+
+| 과목 | 기출 문항 |
+|---|---|
+| 물리학Ⅰ (7건) | [2023 6월 8번](examples/reference/2023-JUN-physics1-Q08-F02.figure.json), [2023 6월 10번](examples/reference/2023-JUN-physics1-Q10-F06.figure.json), [2026 수능 16번](examples/reference/2026-CSAT-physics1-Q16-F01.figure.json), [2026 9월 16번](examples/reference/2026-SEP-physics1-Q16-F02.figure.json), [2027 수능 7번](examples/reference/2027-CSAT-physics1-Q07-F01.figure.json), [2027 6월 14번](examples/reference/2027-JUN-physics1-Q14-F02.figure.json), [2027 9월 14번](examples/reference/2027-SEP-physics1-Q14-F02.figure.json) |
+| 물리학Ⅱ (5건) | [2023 6월 9번](examples/reference/2023-JUN-physics2-Q09-F02.figure.json), [2024 수능 5번](examples/reference/2024-CSAT-physics2-Q05-F05.figure.json), [2024 9월 18번](examples/reference/2024-SEP-physics2-Q18-F02.figure.json), [2025 수능 7번](examples/reference/2025-CSAT-physics2-Q07-F05.figure.json), [2026 6월 3번](examples/reference/2026-JUN-physics2-Q03-F02.figure.json) |
+| 화학Ⅰ (7건) | [2023 수능 12번](examples/reference/2023-CSAT-chem1-Q12-F02.figure.json), [2024 수능 6번](examples/reference/2024-CSAT-chem1-Q06-F01.figure.json), [2024 6월 18번](examples/reference/2024-JUN-chem1-Q18-F01.figure.json), [2025 수능 5번](examples/reference/2025-CSAT-chem1-Q05-F01.figure.json), [2025 9월 16번](examples/reference/2025-SEP-chem1-Q16-F01.figure.json), [2026 9월 12번](examples/reference/2026-SEP-chem1-Q12-F01.figure.json), [2027 9월 12번](examples/reference/2027-SEP-chem1-Q12-F01.figure.json) |
+| 화학Ⅱ (1건) | [2025 6월 6번](examples/reference/2025-JUN-chem2-Q06-F01.figure.json) |
+| 지구과학Ⅰ (5건) | [2023 9월 10번](examples/reference/2023-SEP-earth1-Q10-F01.figure.json), [2024 9월 10번](examples/reference/2024-SEP-earth1-Q10-F01.figure.json), [2025 9월 9번](examples/reference/2025-SEP-earth1-Q09-F01.figure.json), [2026 수능 10번](examples/reference/2026-CSAT-earth1-Q10-F01.figure.json), [2026 9월 5번](examples/reference/2026-SEP-earth1-Q05-F01.figure.json) |
+| 지구과학Ⅱ (1건) | [2024 6월 9번](examples/reference/2024-JUN-earth2-Q09-F01.figure.json) |
+| 생명과학Ⅰ (4건) | [2023 9월 19번](examples/reference/2023-SEP-biology1-Q19-F02.figure.json), [2024 수능 9번](examples/reference/2024-CSAT-biology1-Q09-F01.figure.json), [2026 수능 3번](examples/reference/2026-CSAT-biology1-Q03-F01.figure.json), [2026 6월 9번](examples/reference/2026-JUN-biology1-Q09-F01.figure.json) |
+| 생명과학Ⅱ (1건) | [2023 6월 8번](examples/reference/2023-JUN-biology2-Q08-F01.figure.json) |
+| 경제 (6건) | [2023 수능 15번](examples/reference/2023-CSAT-kyungje-Q15-F01.figure.json), [2023 6월 17번](examples/reference/2023-JUN-kyungje-Q17-F01.figure.json), [2024 수능 14번](examples/reference/2024-CSAT-kyungje-Q14-F01.figure.json), [2024 6월 16번](examples/reference/2024-JUN-kyungje-Q16-F01.figure.json), [2024 9월 9번](examples/reference/2024-SEP-kyungje-Q09-F01.figure.json), [2026 6월 10번](examples/reference/2026-JUN-kyungje-Q10-F01.figure.json) |
+| 세계지리 (3건) | [2023 9월 16번](examples/reference/2023-SEP-segyeji-Q16-F01.figure.json), [2026 6월 14번](examples/reference/2026-JUN-segyeji-Q14-F01.figure.json), [2026 9월 18번](examples/reference/2026-SEP-segyeji-Q18-F01.figure.json) |
+| 한국지리 (3건) | [2023 9월 15번](examples/reference/2023-SEP-hangukji-Q15-F01.figure.json), [2024 수능 10번](examples/reference/2024-CSAT-hangukji-Q10-F01.figure.json), [2024 9월 14번](examples/reference/2024-SEP-hangukji-Q14-F01.figure.json) |
+| 사회·문화 (6건) | [2023 수능 12번](examples/reference/2023-CSAT-sahoe-Q12-F01.figure.json), [2023 6월 12번](examples/reference/2023-JUN-sahoe-Q12-F01.figure.json), [2023 9월 18번](examples/reference/2023-SEP-sahoe-Q18-F01.figure.json), [2024 6월 11번](examples/reference/2024-JUN-sahoe-Q11-F01.figure.json), [2024 9월 15번](examples/reference/2024-SEP-sahoe-Q15-F01.figure.json), [2027 6월 10번](examples/reference/2027-JUN-sahoe-Q10-F01.figure.json) |
+| 정치와 법 (1건) | [2027 6월 14번](examples/reference/2027-JUN-jungchi-Q14-F01.figure.json) |
+
+인쇄된 수치는 그대로 옮겼다. 수치가 생략된 막대·점·곡선은 눈금에서 읽은 근삿값을 썼고, 눈금이 없는 방사축과 파형은 상대 거리나 진폭을 기준으로 삼았다. 해당 명세의 `description`에서 판독 기준을 확인할 수 있다.
+
+```sh
+npm run check:references
+npm run check:references -- --only 2027-JUN-chem1-Q07-F01
+npm run check:references -- --regression
+```
+
+원본 대조에는 개발 의존성과 Fontconfig가 필요하다. `--fonts /path/to/fonts`로 대조용 PNG를 그릴 때 사용할 글꼴 파일이나 디렉터리를 지정할 수 있다. 자동 배치되는 축·범례의 폭까지 같은 조건으로 재려면 해당 글꼴을 명세가 렌더링되는 호스트에도 설치한다. 별도 지정이 없으면 설치된 글꼴 중 각 문자에 필요한 글리프가 있는 후보를 찾아 실제 파일·해시를 기록한다. 일반 SVG는 뷰어에 설치된 글꼴에 따라 외형이 달라질 수 있다.
+
+전체 검사를 통과하면 [원본 비교 갤러리](test-results/reference/index.html)가 생성된다. 도판을 고른 뒤 원본·재현·겹쳐 보기를 전환하고 해당 명세와 측정값을 열 수 있다.
+
+각 사례의 `test-results/reference/<ID>/`에는 새로 렌더링한 SVG·PNG, 원본 쪽이 더 짙은 곳을 빨강으로, 재현본 쪽이 더 짙은 곳을 청록으로 나타낸 오버레이, 영역별 `metrics.json`이 생성된다. 두 영상의 밝기가 같으면 회색조로 보인다. 보고서에는 원본 PNG·출력 SVG·PNG와 사용한 글꼴 파일의 SHA-256도 남는다. 원본과 출력 크기가 다르면 비교를 중단한다.
+
+| 지표 | 판독 방법 |
+|---|---|
+| 잉크 IoU | 회색값 192 미만인 두 잉크 마스크의 교집합을 합집합으로 나눈다. 두 마스크가 정확히 일치하면 1이다. |
+| 회색조 평균 절대 오차 | 원본과 출력의 같은 위치에서 밝기 차이를 구한다. 범위는 0~255이고 작을수록 가깝다. |
+| 1px 허용 경계 정밀도·재현율 | 서로의 경계가 3×3 이웃 안에 있는지 양방향으로 계산한다. 선이 한 픽셀 밀린 경우도 일치할 수 있으므로 IoU와 함께 읽는다. |
+
+`--regression`은 각 사례에 기록한 IoU 하한으로 변화를 검사한다. 이 하한은 해당 사례와 글꼴 환경에서 교정한 회귀 기준이다. 새 도판은 원본 위치와 관심 영역을 목록에 추가한 뒤 같은 방식으로 검사할 수 있다.
+
+## 라이브러리 API
+
+TypeScript에서 직접 명세를 작성할 때는 `satisfies FigureSpec`으로 표식 종류와 속성을 검사할 수 있다.
+
+```ts
+import {compileFigure, renderSVG, type FigureSpec} from "kice-figure";
+
+const figure = {
+  figureVersion: 1,
+  page: {width: 100, height: 60},
+  marks: [{type: "fraction", x: 12, y: 30, numerator: "거리", denominator: "시간"}]
+} satisfies FigureSpec;
+
+const vegaSpec = compileFigure(figure);
+const svg = await renderSVG(vegaSpec);
+```
+
+파일이나 API에서 읽은 JSON은 `assertFigureSchema(input)`에 넘기면 검증된 `FigureSpec`을 돌려받는다. `compileFigure`는 표준 Vega `Spec`을 반환하며, 패키지는 같은 타입을 `VegaSpec`으로도 제공한다.
+
+편집기는 원본 `figure`를 저장한다. 컴파일 결과는 표준 Vega 도구와 교환하고, SVG는 조판에 사용한다.
