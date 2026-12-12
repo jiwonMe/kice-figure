@@ -10593,15 +10593,30 @@
                                                                       "if": {
                                                                         "properties": {
                                                                           "type": {
-                                                                            "const": "group"
+                                                                            "const": "koreaMap"
                                                                           }
-                                                                        }
+                                                                        },
+                                                                        "required": [
+                                                                          "type"
+                                                                        ]
                                                                       },
                                                                       "then": {
-                                                                        "$ref": "#/definitions/markGroup"
+                                                                        "$ref": "#/definitions/koreaMap"
                                                                       },
                                                                       "else": {
-                                                                        "$ref": "#/definitions/markVisual"
+                                                                        "if": {
+                                                                          "properties": {
+                                                                            "type": {
+                                                                              "const": "group"
+                                                                            }
+                                                                          }
+                                                                        },
+                                                                        "then": {
+                                                                          "$ref": "#/definitions/markGroup"
+                                                                        },
+                                                                        "else": {
+                                                                          "$ref": "#/definitions/markVisual"
+                                                                        }
                                                                       }
                                                                     }
                                                                   }
@@ -18594,6 +18609,155 @@
         }
       }
     },
+    "mapClasses": {
+      "type": "object",
+      "properties": {
+        "breaks": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 2
+        },
+        "legend": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "labels": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "breaks",
+        "colors"
+      ],
+      "additionalProperties": false
+    },
+    "koreaMap": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "koreaMap"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "level": {
+          "enum": [
+            "province",
+            "district"
+          ]
+        },
+        "province": {
+          "type": "string",
+          "pattern": "^[0-9]{2}$"
+        },
+        "landFill": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "stroke": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "strokeWidth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fontSize": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[0-9]{2}([0-9]{3})?$"
+              },
+              "fill": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "value": {
+                "type": "number"
+              },
+              "label": {
+                "type": "string"
+              },
+              "dx": {
+                "type": "number"
+              },
+              "dy": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "classes": {
+          "$ref": "#/definitions/mapClasses"
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "width",
+        "height",
+        "level"
+      ],
+      "additionalProperties": false,
+      "description": "대한민국 행정구역(2025-01-01). 시도 2자리, 시군구 5자리 코드로 표시한다."
+    },
     "worldMap": {
       "type": "object",
       "properties": {
@@ -18747,14 +18911,28 @@
               "fill": {
                 "type": "string",
                 "pattern": "\\S"
+              },
+              "value": {
+                "type": "number"
+              },
+              "label": {
+                "type": "string"
+              },
+              "dx": {
+                "type": "number"
+              },
+              "dy": {
+                "type": "number"
               }
             },
             "required": [
-              "id",
-              "fill"
+              "id"
             ],
             "additionalProperties": false
           }
+        },
+        "classes": {
+          "$ref": "#/definitions/mapClasses"
         }
       },
       "required": [
@@ -24273,15 +24451,30 @@
                                                                   "if": {
                                                                     "properties": {
                                                                       "type": {
-                                                                        "const": "group"
+                                                                        "const": "koreaMap"
                                                                       }
-                                                                    }
+                                                                    },
+                                                                    "required": [
+                                                                      "type"
+                                                                    ]
                                                                   },
                                                                   "then": {
-                                                                    "$ref": "#/definitions/markGroup"
+                                                                    "$ref": "#/definitions/koreaMap"
                                                                   },
                                                                   "else": {
-                                                                    "$ref": "#/definitions/markVisual"
+                                                                    "if": {
+                                                                      "properties": {
+                                                                        "type": {
+                                                                          "const": "group"
+                                                                        }
+                                                                      }
+                                                                    },
+                                                                    "then": {
+                                                                      "$ref": "#/definitions/markGroup"
+                                                                    },
+                                                                    "else": {
+                                                                      "$ref": "#/definitions/markVisual"
+                                                                    }
                                                                   }
                                                                 }
                                                               }

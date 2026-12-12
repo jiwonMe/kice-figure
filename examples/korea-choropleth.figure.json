@@ -1,0 +1,132 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 600,
+    "height": 490
+  },
+  "description": "시도별 단계구분도 예시. 구간 동작 확인용 가상 자료이며 통계가 아니다.",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "level": "province",
+      "x": 0,
+      "y": 12,
+      "width": 490,
+      "height": 452,
+      "strokeWidth": 0.7,
+      "regions": [
+        {
+          "id": "11",
+          "value": 82
+        },
+        {
+          "id": "26",
+          "value": 62
+        },
+        {
+          "id": "27",
+          "value": 58
+        },
+        {
+          "id": "28",
+          "value": 31
+        },
+        {
+          "id": "29",
+          "value": 54
+        },
+        {
+          "id": "30",
+          "value": 71
+        },
+        {
+          "id": "31",
+          "value": 45
+        },
+        {
+          "id": "36",
+          "value": 9
+        },
+        {
+          "id": "41",
+          "value": 28
+        },
+        {
+          "id": "43",
+          "value": 25
+        },
+        {
+          "id": "44",
+          "value": 61
+        },
+        {
+          "id": "46",
+          "value": 56
+        },
+        {
+          "id": "47",
+          "value": 72
+        },
+        {
+          "id": "48",
+          "value": 34
+        },
+        {
+          "id": "50",
+          "value": 50
+        },
+        {
+          "id": "51",
+          "value": 19
+        },
+        {
+          "id": "52",
+          "value": 47
+        }
+      ],
+      "classes": {
+        "breaks": [
+          25,
+          50,
+          75
+        ],
+        "colors": [
+          "#f4f4f4",
+          "#cccccc",
+          "#999999",
+          "#595959"
+        ],
+        "legend": {
+          "x": 435,
+          "y": 330,
+          "fontSize": 14
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "예시 자료"
+          },
+          "x": {
+            "value": 435
+          },
+          "y": {
+            "value": 322
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    }
+  ]
+}

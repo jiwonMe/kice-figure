@@ -65,11 +65,20 @@ export function buildFigureSchema() {
   const pin = object({lon:longitude, lat:{type:"number", minimum:-90, maximum:90}, label:{type:"string"},
     dx:number, dy:number, leader:{type:"boolean"}, radius:positive, fill:nonempty, strokeWidth:nonnegative,
     area:object({rx:positive, ry:positive, angle:number}, ["rx","ry"])}, ["lon","lat","label"]);
+  defs.mapClasses = object({breaks:{type:"array", items:number, minItems:1}, colors:{type:"array", items:nonempty, minItems:2},
+    legend:object({x:number,y:number,fontSize:positive,labels:{type:"array",items:nonempty}},["x","y"])},["breaks","colors"]);
+  const regions = (pattern:string)=>({type:"array",items:object({id:{type:"string",pattern},fill:nonempty,value:number,
+    label:{type:"string"},dx:number,dy:number},["id"])});
+  defs.koreaMap = object({type:{const:"koreaMap"},name:nonempty,x:number,y:number,width:positive,height:positive,
+    level:{enum:["province","district"]},province:{type:"string",pattern:"^[0-9]{2}$"},
+    landFill:nonempty,stroke:nonempty,strokeWidth:nonnegative,fontSize:positive,
+    regions:regions("^[0-9]{2}([0-9]{3})?$"),classes:ref("mapClasses")},["type","x","y","width","height","level"]);
+  defs.koreaMap.description="대한민국 행정구역(2025-01-01). 시도 2자리, 시군구 5자리 코드로 표시한다.";
   defs.worldMap = object({type:{const:"worldMap"}, name:nonempty, x:number, y:number, width:positive, height:positive,
     projection:{enum:["miller","equirectangular"]}, centralMeridian:longitude, equator:number, scale:positive, stretchY:positive,
     waterFill:nonempty, landFill:nonempty, stroke:nonempty, strokeWidth:nonnegative, borders:{type:"boolean"},
     equatorLabel:{type:"boolean"}, fontSize:positive, pins:{type:"array",items:pin},
-    countries:{type:"array",items:object({id:{type:"string",pattern:"^[0-9]{3}$"},fill:nonempty},["id","fill"]) }},
+    countries:regions("^[0-9]{3}$"),classes:ref("mapClasses")},
     ["type","x","y","width","height","centralMeridian","equator","scale"]);
   defs.worldMap.description = "세계지도. scale은 경도 1도당 px, equator는 도곽 위에서 적도까지의 px. 지점은 경위도, 라벨은 지점 기준 px.";
   const plotBound = {oneOf: [number, object({signal: nonempty}, ["signal"])]};
@@ -406,7 +415,7 @@ export function buildFigureSchema() {
   // Vega accepts custom native mark types. Dispatch dialect types before the
   // Vega fallback so a malformed extension cannot validate as a native mark.
   let items: SchemaNode = {if: {properties: {type: {const: "group"}}}, then: ref("markGroup"), else: ref("markVisual")};
-  for (const type of ["worldMap", "barSeries", "sectorPattern", "sarcomere", "locusTrack", "cladogram", "plateauSeries", "molecule", "electronShell", "table", "nodeLink", "pointLinks", "ordinalCube", "setDiagram", "timeline", "arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
+  for (const type of ["koreaMap", "worldMap", "barSeries", "sectorPattern", "sarcomere", "locusTrack", "cladogram", "plateauSeries", "molecule", "electronShell", "table", "nodeLink", "pointLinks", "ordinalCube", "setDiagram", "timeline", "arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
     items = {if: {properties: {type: {const: type}}, required: ["type"]}, then: ref(type), else: items};
   }
   // The root and group scopes point to this same mark array.

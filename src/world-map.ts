@@ -1,4 +1,12 @@
 import { geoPath, geoProjection, type GeoRawProjection } from "d3-geo";
+import {
+  mapLegend,
+  regionFill,
+  regionLabel,
+  validateRegions,
+  type MapClasses,
+  type MapRegion,
+} from "./map-regions.js";
 import { feature, mesh } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import atlas from "world-atlas/countries-50m.json" with { type: "json" };
@@ -37,7 +45,8 @@ export interface WorldMapMark {
   borders?: boolean;
   equatorLabel?: boolean;
   fontSize?: number;
-  countries?: { id: string; fill: string }[];
+  countries?: MapRegion[];
+  classes?: MapClasses;
   pins?: MapPin[];
 }
 
@@ -107,12 +116,19 @@ export function worldMap(m: WorldMapMark): GroupMark {
     });
   }
   outline(cached.land, m.landFill ?? "#ffffff");
-  for (const { id, fill } of m.countries ?? []) {
+  const labels: Mark[] = [];
+  for (const [id, row] of validateRegions(m.countries ?? [], countryIds, m.classes)) {
     const matches = geo.countries.filter((f) => f.id === id);
-    if (!matches.length) throw new TypeError(`Unknown worldMap country ID: ${id}`);
-    for (const shape of matches) outline(path(shape) ?? "", fill);
+    const fill = regionFill(row, m.classes);
+    if (fill) for (const shape of matches) outline(path(shape) ?? "", fill);
+    if (row.label) {
+      const largest = matches.sort((a, b) => path.area(b) - path.area(a))[0];
+      const [x, y] = path.centroid(largest);
+      labels.push(...regionLabel(row, x, y, size));
+    }
   }
   outline(cached.borders, "transparent", true);
+  marks.push(...labels);
   function line(x: number, y: number, x2: number, y2: number) {
     marks.push({
       type: "rule",
@@ -196,6 +212,7 @@ export function worldMap(m: WorldMapMark): GroupMark {
     }
     label(x + dx, y + dy, pin.label, size);
   }
+  marks.push(...mapLegend(m.classes));
   marks.push({
     type: "rect",
     encode: {

@@ -13,6 +13,7 @@ import {
   Image,
   Layers3,
   Globe2,
+  MapPinned,
   LayoutGrid,
   Minus,
   Network,
@@ -36,6 +37,7 @@ import { Input } from './components/ui/input'
 const icons: Record<string, LucideIcon> = {
   group: Group,
   worldMap: Globe2,
+  koreaMap: MapPinned,
   rect: Square,
   plotFrame: Square,
   plotSeries: ChartSpline,

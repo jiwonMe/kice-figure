@@ -14,6 +14,7 @@ import {
   Upload,
   FolderOpen,
   Globe2,
+  MapPinned,
 } from 'lucide-react'
 import { Button } from './components/ui/button'
 import {
@@ -71,7 +72,12 @@ function App() {
       merge.current.key = ''
       session.current++
       name(file)
-      set({ doc, drawing, id: doc.marks?.[0]?.type === 'worldMap' ? '0' : id, hidden: new Set() })
+      set({
+        doc,
+        drawing,
+        id: ['worldMap', 'koreaMap'].includes(doc.marks?.[0]?.type ?? '') ? '0' : id,
+        hidden: new Set(),
+      })
       edit(undefined)
       browse(false)
       warn('')
@@ -297,6 +303,30 @@ function App() {
               }
             >
               <Globe2 /> 새 세계지도
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onSelect={() =>
+                open(
+                  '새 한국지도',
+                  Promise.resolve({
+                    figureVersion: 1,
+                    page: { width: 560, height: 520 },
+                    marks: [
+                      {
+                        type: 'koreaMap',
+                        level: 'province',
+                        x: 20,
+                        y: 20,
+                        width: 510,
+                        height: 480,
+                        regions: [],
+                      },
+                    ],
+                  }),
+                )
+              }
+            >
+              <MapPinned /> 새 한국지도
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

@@ -80,6 +80,7 @@ export const names: Record<string, string> = {
   plotFrame: '그래프 테두리',
   plotSeries: '그래프 계열',
   worldMap: '세계지도',
+  koreaMap: '한국 행정구역',
   barSeries: '막대 계열',
   interval: '구간 막대',
   intervalGuide: '구간 안내선',

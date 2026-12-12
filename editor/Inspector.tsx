@@ -31,14 +31,11 @@ import {
   type Update,
 } from './model'
 import { Button } from './components/ui/button'
-import { countryIds, mapProjection, type WorldMapMark } from '../src/world-map'
+import { MapRegions } from './MapRegions'
+import type { KoreaMapMark } from '../src/korea-map'
+import { mapProjection, type WorldMapMark } from '../src/world-map'
 import { LayerIcon } from './Layers'
 
-const countryNames = new Intl.DisplayNames(['ko'], { type: 'region' })
-const countryLabel = (id: string) => countryNames.of(new Intl.Locale('und-' + id).region ?? id) ?? id
-const countries = countryIds
-  .map((id) => ({ id, label: countryLabel(id) }))
-  .sort((a, b) => a.label.localeCompare(b.label, 'ko'))
 const ko: Record<string, string> = {
   centralMeridian: '중심 경도',
   equator: '적도 Y',
@@ -375,10 +372,30 @@ function Controls({
     Object.keys(o)
       .filter((k) => !exclude.includes(k))
       .map((k) => field([...prefix, k]))
+  if (m.type === 'koreaMap')
+    return (
+      <>
+        <Section name="행정구역과 음영">
+          <MapRegions map={m as KoreaMapMark} base={base} update={update} />
+        </Section>
+        {!dataTab && (
+          <>
+            <Section name="지도 스타일">
+              {field(['landFill'], '#ffffff')}
+              {field(['stroke'], '#222222')}
+              {field(['strokeWidth'], 0.7)}
+              {field(['fontSize'], 18)}
+            </Section>
+            <Section name="도곽" open={false}>
+              {['x', 'y', 'width', 'height'].map((k) => field([k]))}
+            </Section>
+          </>
+        )}
+      </>
+    )
   if (m.type === 'worldMap') {
     const map = m as WorldMapMark
     const pins = map.pins ?? []
-    const fills = map.countries ?? []
     const slider = (path: Path, label: string, bounds: [number, number, number], fallback?: number) => (
       <Field
         key={path.join('/')}
@@ -436,47 +453,11 @@ function Controls({
               {field(['equatorLabel'], false)}
               {field(['fontSize'], 24)}
             </Section>
-            <Section name="국가별 색상" open={fills.length > 0}>
-              <select
-                className="h-8 rounded bg-secondary px-2"
-                value=""
-                aria-label="국가 추가"
-                onChange={(e) =>
-                  update([
-                    [
-                      [...base, 'countries'],
-                      [...fills, { id: e.target.value, fill: '#a8a8a8' }],
-                    ],
-                  ])
-                }
-              >
-                <option value="" disabled>
-                  국가 추가
-                </option>
-                {countries
-                  .filter((c) => !fills.some((f) => f.id === c.id))
-                  .map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.label} ({c.id})
-                    </option>
-                  ))}
-              </select>
-              {fills.map((f, i) => (
-                <div key={f.id} className="flex items-center gap-2">
-                  <div className="min-w-0 flex-1">
-                    {field(['countries', i, 'fill'], undefined, countryLabel(f.id))}
-                  </div>
-                  <button
-                    title="색상 제거"
-                    onClick={() => update([[[...base, 'countries'], fills.filter((_, j) => i !== j)]])}
-                  >
-                    <Trash2 />
-                  </button>
-                </div>
-              ))}
-            </Section>
           </>
         )}
+        <Section name="국가별 색상" open={dataTab || !!map.countries?.length}>
+          <MapRegions map={map} base={base} update={update} />
+        </Section>
         <Section name="지점과 영역">
           <div className="flex gap-2">
             <Button size="xs" variant="secondary" onClick={() => add(false)}>

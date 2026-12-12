@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 337,
+    "height": 375
+  },
+  "description": "2024-CSAT-segyeji-Q16-F01 · 아프리카 국가 식별도. Natural Earth의 국경과 근사 투영을 사용했다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 7,
+      "y": 9,
+      "width": 321,
+      "height": 358,
+      "scale": 4.6,
+      "centralMeridian": 17.5,
+      "equator": 181,
+      "projection": "miller",
+      "borders": true,
+      "equatorLabel": true,
+      "strokeWidth": 0.6,
+      "fontSize": 22,
+      "countries": [
+        {
+          "id": "566",
+          "label": "A",
+          "fill": "#b4b4b4"
+        },
+        {
+          "id": "120",
+          "label": "B",
+          "fill": "#b4b4b4"
+        },
+        {
+          "id": "894",
+          "label": "C",
+          "fill": "#b4b4b4"
+        },
+        {
+          "id": "072",
+          "label": "D",
+          "fill": "#b4b4b4"
+        },
+        {
+          "id": "516",
+          "label": "E",
+          "fill": "#b4b4b4"
+        }
+      ]
+    }
+  ]
+}

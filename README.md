@@ -15,9 +15,17 @@
 
 **Figure Studio → 새 세계지도** 또는 **기출 라이브러리 → 지도·공간 분포와 장 → 위치점도 → JSON**에서 시작한다. [점선 영역과 지시선](examples/reference/2023-JUN-segyeji-Q15-F01.figure.json), [원 기호](examples/reference/2026-CSAT-segyeji-Q11-F01.figure.json), [저위도 확대](examples/reference/2026-SEP-segyeji-Q14-F01.figure.json), [세계 전도](examples/reference/2027-JUN-segyeji-Q09-F01.figure.json)의 경위도는 원본에서 추정한 값이다.
 
-- `worldMap`은 Natural Earth 1:50m 경계(world-atlas 2.0.2)를 D3로 투영한 뒤 일반 Vega 경로와 텍스트로 컴파일한다. 원격 지도 타일은 필요 없다. 현대 국가 경계의 개략도이므로 역사 영토나 국내 행정구역 지도에는 별도 경계 데이터가 필요하다.
+- `worldMap`은 Natural Earth 1:50m 경계(world-atlas 2.0.2)를 D3로 투영한 뒤 일반 Vega 경로와 텍스트로 컴파일한다. 원격 지도 타일은 필요 없다. 현대 국가 경계의 개략도이므로 역사 영토에는 별도 경계 데이터가 필요하다.
 - 도곽은 `x, y, width, height`로 정한다. `projection`은 밀러 원통(miller, 기본) 또는 정거 원통(equirectangular), `centralMeridian`은 가운데 경도, `scale`은 경도 1도당 px, `equator`는 도곽 위에서 적도까지의 px, `stretchY`는 세로 배율이다.
 - `pins`의 중심 핸들은 경위도(lon, lat), 라벨 핸들은 인쇄 좌표 오프셋(dx, dy)을 바꾼다. 지시선(leader), 점선 타원(area: rx, ry, angle), 국가별 음영(countries: ISO 3166-1 숫자 3자리 id와 fill)을 설정할 수 있다.
+
+### 한국 행정구역과 단계구분도
+
+**Figure Studio → 새 한국지도**에서 시도(17개) 또는 시군구(252개, 일반구 포함)를 고른다. 시도 범위를 지정하면 해당 지역만 확대한다. 단위 변경은 지역 값을 초기화하며 실행 취소가 가능하다. [강원 시군 비교](examples/reference/2023-SEP-hangukji-Q20-F01.figure.json)와 [아프리카 국가 식별](examples/reference/2024-CSAT-segyeji-Q16-F01.figure.json)은 기출 라이브러리에서, [시도별 단계구분도](examples/korea-choropleth.figure.json)는 JSON 열기에서 확인할 수 있다. 마지막 예시의 값은 가상 자료다.
+
+- 한국은 `koreaMap.regions`의 2자리 시도 또는 5자리 시군구 코드, 세계는 `worldMap.countries`의 3자리 국가 코드로 지정한다. `label`은 임의의 식별 문자, `dx`·`dy`는 라벨 위치 보정(px)이다.
+- **단계구분도 설정** 후 지역별 자료 값과 구간 경계를 입력한다. `classes.breaks`가 [10,20]이면 `classes.colors`는 10 미만, 10 이상 20 미만, 20 이상 순이다. 미지정 지역은 육지색, 명시한 `fill`은 수치보다 우선한다. `classes.legend`의 x, y는 지도 왼쪽 위 기준이며 범례 핸들로 움직인다.
+- 2025-01-01 기준 통계청 SGIS / [admdongkor](https://github.com/vuski/admdongkor) 경계를 단순화했다. 기출 시점과 경계·명칭이 다를 수 있고 작은 섬은 생략될 수 있다. 재배포 시 [출처 표기](THIRD_PARTY_NOTICES.md)를 유지한다.
 
 ## 실행
 

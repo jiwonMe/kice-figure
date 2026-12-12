@@ -1,0 +1,632 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 770,
+    "height": 332
+  },
+  "description": "2023-SEP-hangukji-Q20-F01 · 강원 시군별 음영을 원본에서 판독. 2025년 1월 1일 경계로 다시 그린 개략도.",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "x": 15,
+      "y": 48,
+      "width": 240,
+      "height": 212,
+      "level": "district",
+      "province": "51",
+      "regions": [
+        {
+          "id": "51110",
+          "fill": "#b5b5b5"
+        },
+        {
+          "id": "51130",
+          "fill": "#b5b5b5"
+        },
+        {
+          "id": "51150",
+          "fill": "#b5b5b5"
+        },
+        {
+          "id": "51170",
+          "fill": "#b5b5b5"
+        },
+        {
+          "id": "51210",
+          "fill": "#b5b5b5"
+        }
+      ],
+      "strokeWidth": 0.55
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(가)"
+          },
+          "x": {
+            "value": 135
+          },
+          "y": {
+            "value": 23
+          },
+          "fontSize": {
+            "value": 24
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "0"
+          },
+          "x": {
+            "value": 20
+          },
+          "y": {
+            "value": 61
+          },
+          "fontSize": {
+            "value": 17
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "25 km"
+          },
+          "x": {
+            "value": 69
+          },
+          "y": {
+            "value": 61
+          },
+          "fontSize": {
+            "value": 17
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 20
+          },
+          "y": {
+            "value": 77
+          },
+          "x2": {
+            "value": 55
+          },
+          "y2": {
+            "value": 77
+          },
+          "strokeWidth": {
+            "value": 2
+          },
+          "stroke": {
+            "value": "#111111"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 20
+          },
+          "y": {
+            "value": 72
+          },
+          "x2": {
+            "value": 20
+          },
+          "y2": {
+            "value": 78
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "stroke": {
+            "value": "#111111"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 55
+          },
+          "y": {
+            "value": 72
+          },
+          "x2": {
+            "value": 55
+          },
+          "y2": {
+            "value": 78
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "stroke": {
+            "value": "#111111"
+          }
+        }
+      }
+    },
+    {
+      "type": "koreaMap",
+      "x": 265,
+      "y": 48,
+      "width": 240,
+      "height": 212,
+      "level": "district",
+      "province": "51",
+      "regions": [
+        {
+          "id": "51820",
+          "fill": "#b5b5b5"
+        },
+        {
+          "id": "51830",
+          "fill": "#b5b5b5"
+        },
+        {
+          "id": "51760",
+          "fill": "#b5b5b5"
+        },
+        {
+          "id": "51730",
+          "fill": "#b5b5b5"
+        },
+        {
+          "id": "51750",
+          "fill": "#b5b5b5"
+        }
+      ],
+      "strokeWidth": 0.55
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(나)"
+          },
+          "x": {
+            "value": 385
+          },
+          "y": {
+            "value": 23
+          },
+          "fontSize": {
+            "value": 24
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "0"
+          },
+          "x": {
+            "value": 270
+          },
+          "y": {
+            "value": 61
+          },
+          "fontSize": {
+            "value": 17
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "25 km"
+          },
+          "x": {
+            "value": 319
+          },
+          "y": {
+            "value": 61
+          },
+          "fontSize": {
+            "value": 17
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 270
+          },
+          "y": {
+            "value": 77
+          },
+          "x2": {
+            "value": 305
+          },
+          "y2": {
+            "value": 77
+          },
+          "strokeWidth": {
+            "value": 2
+          },
+          "stroke": {
+            "value": "#111111"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 270
+          },
+          "y": {
+            "value": 72
+          },
+          "x2": {
+            "value": 270
+          },
+          "y2": {
+            "value": 78
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "stroke": {
+            "value": "#111111"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 305
+          },
+          "y": {
+            "value": 72
+          },
+          "x2": {
+            "value": 305
+          },
+          "y2": {
+            "value": 78
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "stroke": {
+            "value": "#111111"
+          }
+        }
+      }
+    },
+    {
+      "type": "koreaMap",
+      "x": 515,
+      "y": 48,
+      "width": 240,
+      "height": 212,
+      "level": "district",
+      "province": "51",
+      "regions": [
+        {
+          "id": "51820",
+          "fill": "#b5b5b5"
+        },
+        {
+          "id": "51210",
+          "fill": "#b5b5b5"
+        },
+        {
+          "id": "51830",
+          "fill": "#b5b5b5"
+        },
+        {
+          "id": "51150",
+          "fill": "#b5b5b5"
+        },
+        {
+          "id": "51760",
+          "fill": "#b5b5b5"
+        }
+      ],
+      "strokeWidth": 0.55
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(다)"
+          },
+          "x": {
+            "value": 635
+          },
+          "y": {
+            "value": 23
+          },
+          "fontSize": {
+            "value": 24
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "0"
+          },
+          "x": {
+            "value": 520
+          },
+          "y": {
+            "value": 61
+          },
+          "fontSize": {
+            "value": 17
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "25 km"
+          },
+          "x": {
+            "value": 569
+          },
+          "y": {
+            "value": 61
+          },
+          "fontSize": {
+            "value": 17
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 520
+          },
+          "y": {
+            "value": 77
+          },
+          "x2": {
+            "value": 555
+          },
+          "y2": {
+            "value": 77
+          },
+          "strokeWidth": {
+            "value": 2
+          },
+          "stroke": {
+            "value": "#111111"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 520
+          },
+          "y": {
+            "value": 72
+          },
+          "x2": {
+            "value": 520
+          },
+          "y2": {
+            "value": 78
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "stroke": {
+            "value": "#111111"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 555
+          },
+          "y": {
+            "value": 72
+          },
+          "x2": {
+            "value": 555
+          },
+          "y2": {
+            "value": 78
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "stroke": {
+            "value": "#111111"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "* 노년층 인구 비율, 숙박 및 음식점업 취업자 비율은 각 시·군 내에서 차지하는 값임."
+          },
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 284
+          },
+          "fontSize": {
+            "value": 17
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(2020)"
+          },
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 308
+          },
+          "fontSize": {
+            "value": 17
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(통계청)"
+          },
+          "x": {
+            "value": 757
+          },
+          "y": {
+            "value": 308
+          },
+          "fontSize": {
+            "value": 17
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    }
+  ]
+}

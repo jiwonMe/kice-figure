@@ -11,6 +11,7 @@ import {
   type RecordNode,
 } from './model'
 import { mapProjection, type WorldMapMark } from '../src/world-map'
+import { koreaPaths, type KoreaMapMark } from '../src/korea-map'
 import { layoutColumns } from '../src/table'
 import type { TableMark } from '../src/table-types'
 import type { Drawing, Scale } from './render'
@@ -126,6 +127,41 @@ export function gizmo(doc: Document, id: string, drawing: Drawing, svg: SVGSVGEl
     })
     if (m.legend && num(m.legend.x) && num(m.legend.y))
       direct(m.legend.x, m.legend.y, [...p, 'legend', 'x'], [...p, 'legend', 'y'])
+  }
+  if (m.type === 'koreaMap' || m.type === 'worldMap') {
+    const legend = m.classes?.legend
+    if (legend)
+      direct(
+        m.x + legend.x,
+        m.y + legend.y,
+        [...p, 'classes', 'legend', 'x'],
+        [...p, 'classes', 'legend', 'y'],
+        legend.x,
+        legend.y,
+      )
+  }
+  if (m.type === 'koreaMap') {
+    const map = m as KoreaMapMark
+    const paths = koreaPaths(map)
+    map.regions?.forEach((row, i) => {
+      const position = paths.find((r) => r.id === row.id)
+      if (!position || !row.label) return
+      const { dx = 0, dy = 0 } = row
+      direct(
+        map.x + position.x + dx,
+        map.y + position.y + dy,
+        [...p, 'regions', i, 'dx'],
+        [...p, 'regions', i, 'dy'],
+        dx,
+        dy,
+      )
+    })
+    boxes.push({ x: ox + map.x, y: oy + map.y, w: map.width, h: map.height })
+    handle(ox + map.x + map.width, oy + map.y + map.height, '크기', 'nwse-resize', (dx, dy) => [
+      [[...p, 'width'], Math.max(1, round(map.width + dx))],
+      [[...p, 'height'], Math.max(1, round(map.height + dy))],
+    ])
+    return { boxes, handles }
   }
   if (m.type === 'worldMap') {
     const map = m as WorldMapMark

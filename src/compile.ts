@@ -1,4 +1,5 @@
 import {plateauSeries} from "./plateau-series.js";
+import {koreaMap} from "./korea-map.js";
 import {worldMap} from "./world-map.js";
 import {barSeries} from "./bar-series.js";
 import {cladogram} from "./cladogram.js";
@@ -207,6 +208,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(compileFootnotes(mark, allocate, plot));
     } else if (mark.type === "fraction") {
       emit(compileFraction(mark, allocate, plot));
+    } else if (mark.type === "koreaMap") {
+      emit(koreaMap(mark), mark);
     } else if (mark.type === "worldMap") {
       emit(worldMap(mark), mark);
     } else if (mark.type === "nodeLink") {
