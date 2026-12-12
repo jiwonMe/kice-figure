@@ -26,6 +26,7 @@ import { Dialog, DialogTitle, DialogDescription, DialogContent } from './compone
 import { apply, child, download, node, parent, type Document, type Tool, type Update } from './model'
 import { draw, exportSVG, imageMark, type Drawing } from './render'
 import { movement } from './gizmo'
+import { useMapEdit } from './useMapEdit'
 import { createObject, type Insert } from './objects'
 import { InsertDialog } from './Insert'
 import type { FigureMark } from '../src/types'
@@ -138,9 +139,10 @@ function App() {
       if (token === version.current) warn(String(e))
     }
   }
-  const update: Update = (changes, key) => {
+  const commit: Update = (changes, key) => {
     if (state && changes.length) void change(apply(state.doc, changes), state.id, key)
   }
+  const { update, draft } = useMapEdit(state?.doc, state?.id ?? '', commit)
   function add(mark: FigureMark) {
     if (!state) return
     const marks = [...(state.doc.marks ?? []), mark]
@@ -440,11 +442,14 @@ function App() {
             <Stage
               {...state}
               {...{ select, update, tool, setTool, preview }}
+              mapDraft={draft}
               add={add}
               insert={insert}
               more={() => showInsert(true)}
             />
-            {!preview && right && <Inspector {...state} action={action} update={update} />}
+            {!preview && right && (
+              <Inspector {...state} doc={draft?.doc ?? state.doc} action={action} update={update} />
+            )}
           </>
         )}
       </main>

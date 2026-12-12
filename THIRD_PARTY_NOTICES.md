@@ -9,7 +9,7 @@
 
 ## World map
 
-Map geometry: [Natural Earth](https://www.naturalearthdata.com/) (public domain), distributed as [world-atlas](https://github.com/topojson/world-atlas) 2.0.2, countries-50m.json.
+Map geometry: [Natural Earth](https://www.naturalearthdata.com/) (public domain), distributed as [world-atlas](https://github.com/topojson/world-atlas) 2.0.2, countries-50m.json and countries-110m.json (interactive preview).
 
 Copyright 2013-2019 Michael Bostock
 

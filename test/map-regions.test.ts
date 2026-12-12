@@ -26,6 +26,14 @@ test("Korean maps fit all 17 provinces and 252 districts, including single-provi
   assert.equal(koreaPaths(korea).length, 17);
   assert.equal(koreaPaths({ ...korea, level: "district", province: "51" }).length, 18);
 });
+test("Korean view cache survives alternating maps and ignores styling and placement", () => {
+  const nationwide = koreaPaths(korea);
+  const district = koreaPaths({ ...korea, level: "district" });
+  assert.notEqual(district, nationwide);
+  assert.equal(koreaPaths({ ...korea, x: 10, strokeWidth: 2 }), nationwide);
+  assert.notEqual(koreaPaths({ ...korea, width: 150 }), nationwide);
+});
+
 test("missing observations, zero, boundaries, and explicit overrides are distinct", () => {
   assert.equal(regionFill({ id: "11" }, classes), undefined);
   assert.deepEqual(

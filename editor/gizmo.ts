@@ -62,7 +62,14 @@ export function movement(doc: Document, id: string): Drag | undefined {
   }
   if (coords.length) return (dx, dy) => coords.map((c) => [c.path, round(c.v + (c.horizontal ? dx : dy))])
 }
-export function gizmo(doc: Document, id: string, drawing: Drawing, svg: SVGSVGElement, z: number) {
+export function gizmo(
+  doc: Document,
+  id: string,
+  drawing: Drawing,
+  svg: SVGSVGElement,
+  z: number,
+  previewSource?: Document,
+) {
   const base = svg.getBoundingClientRect(),
     p = markPath(id),
     m = node(doc, id),
@@ -73,10 +80,15 @@ export function gizmo(doc: Document, id: string, drawing: Drawing, svg: SVGSVGEl
   const handles: Handle[] = []
   const boxes: Box[] = []
   if (!m || (id && !elements.length)) return { handles, boxes }
-  const box = id
-    ? union(elements.map((el) => measure(el, base, z)))
-    : { x: 0, y: 0, w: drawing.width, h: drawing.height }
-  const matrix = elements[0]?.getScreenCTM()
+  // Map boxes use authored coordinates. Do not measure hundreds of paths or
+  // include the temporary motion transform a second time in the gizmo.
+  const mapLayer = m.type === 'worldMap' || m.type === 'koreaMap'
+  const box =
+    id && !mapLayer
+      ? union(elements.map((el) => measure(el, base, z)))
+      : { x: 0, y: 0, w: drawing.width, h: drawing.height }
+  const origin = mapLayer ? elements[0]?.parentNode : elements[0]
+  const matrix = origin instanceof SVGGraphicsElement ? origin.getScreenCTM() : null
   const ox = matrix ? (matrix.e - base.left) / z : 0,
     oy = matrix ? (matrix.f - base.top) / z : 0
   const handle = (x: number, y: number, label: string, cursor: string, drag: Drag) => {
@@ -150,14 +162,16 @@ export function gizmo(doc: Document, id: string, drawing: Drawing, svg: SVGSVGEl
   }
   if (m.type === 'koreaMap') {
     const map = m as KoreaMapMark
-    const paths = koreaPaths(map)
+    const original = previewSource ? (node(previewSource, id) as KoreaMapMark) : map
+    const paths = new Map(map.regions?.length ? koreaPaths(original).map((r) => [r.id, r]) : [])
+    const scale = Math.min(map.width / original.width, map.height / original.height)
     map.regions?.forEach((row, i) => {
-      const position = paths.find((r) => r.id === row.id)
+      const position = paths.get(row.id)
       if (!position || !row.label) return
       const { dx = 0, dy = 0 } = row
       direct(
-        map.x + position.x + dx,
-        map.y + position.y + dy,
+        map.x + (map.width - original.width * scale) / 2 + (position.x + dx) * scale,
+        map.y + (map.height - original.height * scale) / 2 + (position.y + dy) * scale,
         [...p, 'regions', i, 'dx'],
         [...p, 'regions', i, 'dy'],
         dx,

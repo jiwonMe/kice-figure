@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { compileFigure, renderSVG, type FigureSpec, type WorldMapMark } from "../src/index.js";
-import { mapProjection } from "../src/world-map.js";
+import { mapProjection, worldMap } from "../src/world-map.js";
+import coarse from "world-atlas/countries-110m.json" with { type: "json" };
 
 const map: WorldMapMark = {
   type: "worldMap",
@@ -50,6 +51,15 @@ test("worldMap lowers to offline clipped paths, country fills, pins and labels",
   assert.match(svg, />A</);
   assert.match(svg, />B</);
   assert.doesNotMatch(svg, /outside|<image|NaN|Infinity/);
+});
+
+test("preview projection never changes full-detail output, including small countries", () => {
+  const mark = { ...map, countries: [{ id: "702", fill: "#aaaaaa" }] };
+  const full = worldMap(mark);
+  const preview = worldMap(mark, coarse as unknown as Parameters<typeof worldMap>[1]);
+  assert.ok(JSON.stringify(preview).length < JSON.stringify(full).length / 2);
+  assert.match(JSON.stringify(preview), /#aaaaaa/);
+  assert.deepEqual(worldMap(mark), full);
 });
 
 test("worldMap rejects invalid coordinates and unknown country codes", () => {

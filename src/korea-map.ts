@@ -67,11 +67,16 @@ function project(m: KoreaMapMark) {
     return { id: r.id, name: r.name, x, y, d: path(r.geometry)! };
   });
 }
-let last: { key: string; paths: ReturnType<typeof project> } | undefined;
+const views = new Map<string, ReturnType<typeof project>>();
 export function koreaPaths(m: KoreaMapMark) {
   const key = [m.level, m.province, m.width, m.height].join(":");
-  if (last?.key !== key) last = { key, paths: project(m) };
-  return last.paths;
+  let paths = views.get(key);
+  if (!paths) {
+    paths = project(m);
+    if (views.size >= 8) views.delete(views.keys().next().value!);
+    views.set(key, paths);
+  }
+  return paths;
 }
 const val = <const T>(value: T) => ({ value });
 export function koreaMap(m: KoreaMapMark): GroupMark {

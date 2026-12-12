@@ -24,7 +24,9 @@ import { QuickInsert } from './Insert'
 import type { Insert } from './objects'
 import { gizmo, movement, type Drag } from './gizmo'
 import { drawingElement, type Drawing } from './render'
-import { round, primitive, type Document, type Tool, type Update } from './model'
+import { mapPreview, type MapMark } from './map-preview'
+import type { MapDraft } from './useMapEdit'
+import { node, round, primitive, type Document, type Tool, type Update } from './model'
 
 const tools = [
   ['select', MousePointer2, '선택 (V)'],
@@ -41,6 +43,7 @@ interface StageProps {
   select: (id: string) => void
   hidden: Set<string>
   update: Update
+  mapDraft?: MapDraft
   tool: Tool
   setTool: (t: Tool) => void
   preview: boolean
@@ -61,6 +64,7 @@ export function Stage({
   select,
   hidden,
   update,
+  mapDraft,
   tool,
   setTool,
   preview,
@@ -103,12 +107,19 @@ export function Stage({
   useLayoutEffect(() => {
     layer.current!.replaceChildren(svg)
   }, [svg])
+  const liveMap = useMemo(() => {
+    const m = node(doc, id)
+    if (m?.type === 'worldMap' || m?.type === 'koreaMap') return mapPreview(svg, id, m as MapMark)
+  }, [svg, doc, id])
+  useLayoutEffect(() => () => liveMap?.clear(), [liveMap])
   useLayoutEffect(() => {
-    const measure = () => show(gizmo(doc, id, drawing, svg, z))
+    if (mapDraft) liveMap?.show(node(mapDraft.doc, id) as MapMark, mapDraft.moveOnly)
+    else liveMap?.clear()
+    const measure = () => show(gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z, mapDraft?.source))
     measure()
     document.fonts.addEventListener('loadingdone', measure)
     return () => document.fonts.removeEventListener('loadingdone', measure)
-  }, [doc, id, drawing, svg, z])
+  }, [doc, id, drawing, svg, z, liveMap, mapDraft])
   useEffect(() => {
     const wheel = (e: WheelEvent) => {
       e.preventDefault()
@@ -143,7 +154,7 @@ export function Stage({
     commit.current = update
   }, [update])
   function start(e: PointerEvent<HTMLDivElement>) {
-    if (e.button === 2 || (e.target as Element).closest('button,[data-slot]')) return
+    if (!e.isPrimary || e.button === 2 || (e.target as Element).closest('button,[data-slot]')) return
     e.preventDefault()
     ;(document.activeElement as HTMLElement)?.blur()
     const el = e.target as Element,
@@ -172,15 +183,32 @@ export function Stage({
     }
     const index = el.getAttribute('data-handle')
     let drag: Drag | undefined
+    let key = id
     if (index !== null) drag = selection.handles[+index]?.drag
     else {
       const picked = el.closest('[data-layer]')?.getAttribute('data-layer') ?? ''
-      const key = id && picked.startsWith(id + '.') && e.shiftKey ? id : picked
+      key = id && picked.startsWith(id + '.') && e.shiftKey ? id : picked
       select(key)
       drag = movement(doc, key)
     }
     const token = 'drag' + e.timeStamp
-    if (drag) gesture.current = { x, y, move: (dx, dy) => commit.current(drag(dx, dy), token) }
+    if (drag) {
+      const move = (dx: number, dy: number) => commit.current(drag(dx, dy), token)
+      const target = node(doc, key)
+      const map = target?.type === 'worldMap' || target?.type === 'koreaMap'
+      let moved = false
+      gesture.current = {
+        x,
+        y,
+        move: (dx, dy) => {
+          moved = true
+          move(dx, dy)
+        },
+        finish: (dx, dy) => {
+          if (map && (moved || Math.hypot(dx, dy) * z > 1)) move(dx, dy)
+        },
+      }
+    }
   }
   function track(e: PointerEvent<HTMLDivElement>, end = false) {
     const g = gesture.current

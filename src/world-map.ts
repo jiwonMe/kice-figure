@@ -66,30 +66,46 @@ export function mapProjection(m: WorldMapMark) {
     ]);
 }
 
-const topology = atlas as unknown as Topology<{ countries: GeometryCollection; land: GeometryCollection }>;
-const { countries, land } = topology.objects;
+type WorldTopology = Topology<{ countries: GeometryCollection; land: GeometryCollection }>;
+const topology = atlas as unknown as WorldTopology;
+const { countries } = topology.objects;
 export const countryIds = [
   ...new Set(countries.geometries.flatMap((g) => (typeof g.id === "string" ? [g.id] : []))),
 ];
-function shapes() {
+function shapes(source: WorldTopology) {
+  const { countries, land } = source.objects;
   return {
-    land: feature(topology, land),
-    borders: mesh(topology, countries, (a, b) => a !== b),
-    countries: feature(topology, countries).features,
+    land: feature(source, land),
+    borders: mesh(source, countries, (a, b) => a !== b),
+    countries: feature(source, countries).features,
   };
 }
-let geography: ReturnType<typeof shapes> | undefined;
-// Reuse the last coastline while moving points, changing inks or editing labels.
-let cached: { key: string; land: string; borders: string } | undefined;
+// Keep the interactive atlas separate so previews never evict or replace print data.
+const atlases = new WeakMap<WorldTopology, ReturnType<typeof shapes>>();
+function geography(source: WorldTopology) {
+  let geo = atlases.get(source);
+  if (!geo) {
+    geo = shapes(source);
+    atlases.set(source, geo);
+  }
+  return geo;
+}
+const paths = new Map<string, { land: string; borders: string }>();
 const val = <const T>(value: T) => ({ value });
-export function worldMap(m: WorldMapMark): GroupMark {
+export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMark {
   const projection = mapProjection(m);
   const path = geoPath(projection).digits(2);
-  const geo = (geography ??= shapes());
+  const geo = geography(previewAtlas ?? topology);
   const { width, height, scale, centralMeridian, equator, stretchY } = m;
   const key = JSON.stringify([width, height, scale, centralMeridian, equator, stretchY, m.projection, m.borders]);
-  if (cached?.key !== key)
-    cached = { key, land: path(geo.land) ?? "", borders: m.borders ? (path(geo.borders) ?? "") : "" };
+  let cached = previewAtlas ? undefined : paths.get(key);
+  if (!cached) {
+    cached = { land: path(geo.land) ?? "", borders: m.borders ? (path(geo.borders) ?? "") : "" };
+    if (!previewAtlas) {
+      if (paths.size >= 6) paths.delete(paths.keys().next().value!);
+      paths.set(key, cached);
+    }
+  }
   const ink = m.stroke ?? "#111111",
     weight = m.strokeWidth ?? 0.65,
     size = m.fontSize ?? 24;
@@ -118,7 +134,8 @@ export function worldMap(m: WorldMapMark): GroupMark {
   outline(cached.land, m.landFill ?? "#ffffff");
   const labels: Mark[] = [];
   for (const [id, row] of validateRegions(m.countries ?? [], countryIds, m.classes)) {
-    const matches = geo.countries.filter((f) => f.id === id);
+    let matches = geo.countries.filter((f) => f.id === id);
+    if (!matches.length && previewAtlas) matches = geography(topology).countries.filter((f) => f.id === id);
     const fill = regionFill(row, m.classes);
     if (fill) for (const shape of matches) outline(path(shape) ?? "", fill);
     if (row.label) {
