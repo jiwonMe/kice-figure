@@ -20,6 +20,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from './components/ui/dropdown-menu'
+import { QuickInsert } from './Insert'
+import type { Insert } from './objects'
 import { gizmo, movement, type Drag } from './gizmo'
 import { drawingElement, type Drawing } from './render'
 import { round, primitive, type Document, type Tool, type Update } from './model'
@@ -43,6 +45,8 @@ interface StageProps {
   setTool: (t: Tool) => void
   preview: boolean
   add: (mark: ReturnType<typeof primitive>) => void
+  more: () => void
+  insert: Insert
 }
 type Gesture = {
   x: number
@@ -50,7 +54,20 @@ type Gesture = {
   move?: (dx: number, dy: number) => void
   finish?: (dx: number, dy: number) => void
 }
-export function Stage({ doc, drawing, id, select, hidden, update, tool, setTool, preview, add }: StageProps) {
+export function Stage({
+  doc,
+  drawing,
+  id,
+  select,
+  hidden,
+  update,
+  tool,
+  setTool,
+  preview,
+  add,
+  insert,
+  more,
+}: StageProps) {
   const host = useRef<HTMLDivElement>(null),
     layer = useRef<HTMLDivElement>(null),
     gesture = useRef<Gesture | null>(null)
@@ -200,6 +217,9 @@ export function Stage({ doc, drawing, id, select, hidden, update, tool, setTool,
           </button>
         )}
         <div className="drawing" ref={layer} />
+        {!preview && tool === 'select' && !space && !doc.marks?.length && w >= 240 && h >= 128 && (
+          <QuickInsert insert={insert} more={more} />
+        )}
         {!preview && (
           <svg className="gizmo" width={w} height={h}>
             {tool === 'select' &&
@@ -294,6 +314,15 @@ export function Stage({ doc, drawing, id, select, hidden, update, tool, setTool,
             </button>
           ))}
           <i />
+          <button
+            className="insert-trigger"
+            title="오브젝트 추가 (I)"
+            aria-label="오브젝트 추가"
+            onClick={more}
+          >
+            <Plus />
+            <span>추가</span>
+          </button>
           <button title="격자 표시 전환" onClick={() => toggle(!grid)}>
             <Grid2X2 />
           </button>

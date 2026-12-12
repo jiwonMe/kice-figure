@@ -19,8 +19,7 @@ export type Entry = {
 }
 export const exams: Record<string, string> = { CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가' }
 export const caption = (e: Entry) => `${e.year} ${exams[e.exam]} · ${e.subject} ${e.number}번`
-export const initial = '2023-JUN-segyeji-Q10-F01'
-export async function readFigure(id: string) {
+async function readFigure(id: string) {
   const res = await fetch('/library/' + id + '.json')
   if (!res.ok) throw Error('도판을 찾을 수 없습니다.')
   return res.json()

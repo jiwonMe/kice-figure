@@ -496,6 +496,7 @@ aside {
   background-size: 20px 20px;
 }
 .board {
+  container-type: size;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -613,6 +614,203 @@ aside {
 }
 .tools i {
   margin: 0 5px;
+}
+.tools .insert-trigger {
+  width: auto;
+  padding: 0 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  gap: 5px;
+  background: #414146;
+  font-weight: 600;
+}
+.tools .insert-trigger:hover {
+  background: #525257;
+}
+.tools .insert-trigger svg {
+  width: 16px;
+  height: 16px;
+}
+.stage {
+  container-type: inline-size;
+}
+@container (width < 410px) {
+  .tools .insert-trigger span {
+    display: none;
+  }
+  .tools .insert-trigger {
+    padding: 0 6px;
+  }
+  .tools button {
+    width: 28px;
+  }
+  .tools button:nth-child(2)::after {
+    display: none;
+  }
+  .tools button:nth-child(3) {
+    margin-left: 0;
+  }
+  .tools {
+    gap: 2px;
+  }
+}
+.quick-insert {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #353940;
+  text-align: center;
+  white-space: nowrap;
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px 18px;
+  box-shadow:
+    0 0 0 1px #0000000c,
+    0 4px 20px #1f34500b;
+}
+.quick-insert strong {
+  display: block;
+  margin-bottom: 13px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.quick-insert > div {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+}
+.quick-insert button {
+  flex-direction: column;
+  background: #f5f7f9;
+  width: 72px;
+  height: 70px;
+  border: 1px solid #edf0f3;
+  border-radius: 9px;
+  color: #454952;
+  font-weight: 550;
+  font-size: 12px;
+  gap: 6px;
+}
+.quick-insert button svg {
+  color: #434f61;
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.6;
+}
+.quick-insert button:hover,
+.quick-insert button:focus-visible {
+  background: #ecf5ff;
+  border-color: #bddbff;
+  color: #1268c7;
+}
+.quick-insert button:hover svg {
+  color: inherit;
+}
+@container (width < 540px) {
+  .quick-insert {
+    padding: 8px;
+    box-shadow: none;
+    background: transparent;
+  }
+  .quick-insert strong {
+    margin-bottom: 7px;
+    font-size: 12px;
+  }
+  .quick-insert > div {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .quick-insert button {
+    width: clamp(72px, 23cqw, 92px);
+    height: clamp(42px, 25cqh, 62px);
+    font-size: 11px;
+    gap: 2px;
+  }
+  .quick-insert button svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+.insert-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: min(510px, 94vw);
+  max-height: 85dvh;
+  padding: 20px;
+  border-color: #46464a;
+  border-radius: 14px;
+}
+.insert-dialog h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+.insert-dialog h2 svg {
+  width: 19px;
+  color: var(--blue);
+}
+.insert-dialog .search {
+  position: relative;
+}
+.insert-dialog .search svg {
+  position: absolute;
+  top: 10px;
+  left: 11px;
+  color: var(--sub);
+}
+.insert-dialog input {
+  padding-left: 34px;
+  font-size: 13px;
+}
+.insert-list section + section {
+  margin-top: 16px;
+}
+.insert-list h3,
+.insert-list p {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--sub);
+  margin: 0 0 7px;
+}
+.insert-list section > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.insert-list section:first-child > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.insert-list section:nth-child(3) > div {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.insert-list button {
+  font-size: 12px;
+  background: #323235;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 62px;
+  padding: 6px 3px;
+  word-break: keep-all;
+}
+.insert-list button svg {
+  width: 20px;
+  height: 20px;
+  color: #cccdd4;
+}
+.insert-list button:is(:hover, :focus-visible) {
+  background: #254260;
+}
+.insert-list button:is(:hover, :focus-visible) svg {
+  color: #89c5ff;
+}
+@media (max-width: 520px) {
+  .insert-list section:nth-child(3) > div,
+  .insert-list section > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .alert {
   display: flex;

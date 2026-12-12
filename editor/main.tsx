@@ -13,8 +13,7 @@ import {
   PanelRight,
   Upload,
   FolderOpen,
-  Globe2,
-  MapPinned,
+  Frame as FrameIcon,
 } from 'lucide-react'
 import { Button } from './components/ui/button'
 import {
@@ -25,9 +24,12 @@ import {
 } from './components/ui/dropdown-menu'
 import { Dialog, DialogTitle, DialogDescription, DialogContent } from './components/ui/dialog'
 import { apply, child, download, node, parent, type Document, type Tool, type Update } from './model'
-import { draw, exportSVG, type Drawing } from './render'
+import { draw, exportSVG, imageMark, type Drawing } from './render'
 import { movement } from './gizmo'
-import { caption, initial, Library, readFigure, type Entry } from './Library'
+import { createObject, type Insert } from './objects'
+import { InsertDialog } from './Insert'
+import type { FigureMark } from '../src/types'
+import { caption, Library, type Entry } from './Library'
 import { Stage } from './Stage'
 import { Inspector } from './Inspector'
 import { Layers } from './Layers'
@@ -38,10 +40,12 @@ type Frame = { doc: Document; drawing: Drawing; id: string; hidden: Set<string> 
 const blank: Document = { figureVersion: 1, page: { width: 660, height: 353 }, marks: [] }
 function App() {
   const [rows, catalog] = useState<Entry[]>([]),
-    [file, name] = useState(initial),
+    [file, name] = useState('새 아트보드'),
     [state, set] = useState<Frame>()
   const [tool, setTool] = useState<Tool>('select'),
     [preview, view] = useState(false)
+  const [inserting, showInsert] = useState(false)
+  const imageInput = useRef<HTMLInputElement>(null)
   const [library, browse] = useState(false),
     [code, edit] = useState<string>(),
     [error, warn] = useState('')
@@ -55,13 +59,27 @@ function App() {
     merge = useRef({ key: '', time: 0 })
   const entry = rows.find((r) => r.id === file)
   useEffect(() => {
+    const mobile = matchMedia('(max-width: 759px)')
+    const wide = matchMedia('(min-width: 950px)')
+    const layout = () => {
+      toggleLeft(!mobile.matches)
+      toggleRight(wide.matches)
+    }
+    mobile.addEventListener('change', layout)
+    wide.addEventListener('change', layout)
+    return () => {
+      mobile.removeEventListener('change', layout)
+      wide.removeEventListener('change', layout)
+    }
+  }, [])
+  useEffect(() => {
     fetch('/library/index.json')
       .then((r) => r.json())
       .then(catalog)
       .catch(() => warn('기출 목록을 불러올 수 없습니다.'))
-    void open(initial, readFigure(initial), '0.3')
+    void open('새 아트보드', Promise.resolve(blank))
   }, [])
-  async function open(file: string, content: Promise<unknown>, id = '') {
+  async function open(file: string, content: Promise<unknown>) {
     const token = ++version.current
     try {
       const doc = assertFigureSchema(await content),
@@ -75,7 +93,7 @@ function App() {
       set({
         doc,
         drawing,
-        id: ['worldMap', 'koreaMap'].includes(doc.marks?.[0]?.type ?? '') ? '0' : id,
+        id: ['worldMap', 'koreaMap'].includes(doc.marks?.[0]?.type ?? '') ? '0' : '',
         hidden: new Set(),
       })
       edit(undefined)
@@ -122,6 +140,22 @@ function App() {
   }
   const update: Update = (changes, key) => {
     if (state && changes.length) void change(apply(state.doc, changes), state.id, key)
+  }
+  function add(mark: FigureMark) {
+    if (!state) return
+    const marks = [...(state.doc.marks ?? []), mark]
+    void change({ ...state.doc, marks }, String(marks.length - 1))
+    setTool('select')
+    if (innerWidth < 760) {
+      toggleLeft(false)
+      toggleRight(false)
+    }
+  }
+  const insert: Insert = (kind) => {
+    if (!state) return
+    showInsert(false)
+    if (kind === 'image') imageInput.current?.click()
+    else add(createObject(kind, state.drawing, state.doc.marks?.length ?? 0))
   }
   function select(id: string) {
     if (state) {
@@ -175,8 +209,17 @@ function App() {
   }
   useEffect(() => {
     function keyboard(e: KeyboardEvent) {
+      const target = e.target as Element
+      if (target.closest('.sheet,.sheet-dialog')) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !e.defaultPrevented) {
+          e.preventDefault()
+          step(!e.shiftKey)
+        }
+        return
+      }
       if (
         !state ||
+        inserting ||
         library ||
         code !== undefined ||
         document.querySelector('[role=menu]') ||
@@ -202,6 +245,11 @@ function App() {
         return
       }
       if (mod || e.altKey) return
+      if (k === 'i' || e.code === 'KeyI') {
+        e.preventDefault()
+        showInsert(true)
+        return
+      }
       if (k === 'delete' || k === 'backspace') {
         e.preventDefault()
         action('delete')
@@ -256,6 +304,24 @@ function App() {
           e.target.value = ''
         }}
       />
+      <input
+        hidden
+        ref={imageInput}
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        onChange={async (e) => {
+          const f = e.target.files?.[0]
+          e.target.value = ''
+          if (!f || !state) return
+          const token = version.current
+          try {
+            const mark = await imageMark(f, state.drawing)
+            if (token === version.current) add(mark)
+          } catch {
+            warn('PNG, JPEG 또는 WebP 이미지를 열 수 없습니다.')
+          }
+        }}
+      />
       <header className="top">
         <DropdownMenu>
           <DropdownMenuTrigger className="brand">
@@ -266,67 +332,14 @@ function App() {
             <ChevronDown />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start">
+            <DropdownMenuItem onSelect={() => open('새 아트보드', Promise.resolve(blank))}>
+              <FrameIcon /> 새 아트보드
+            </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => browse(true)}>
-              <FolderOpen />
-              기출 라이브러리
+              <FolderOpen /> 기출 라이브러리
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={upload}>
-              <Upload />
-              JSON 열기
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => open('새 도판', Promise.resolve(blank))}>
-              새 아트보드
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onSelect={() =>
-                open(
-                  '새 세계지도',
-                  Promise.resolve({
-                    figureVersion: 1,
-                    page: { width: 760, height: 400 },
-                    marks: [
-                      {
-                        type: 'worldMap',
-                        x: 10,
-                        y: 10,
-                        width: 740,
-                        height: 380,
-                        scale: 2.06,
-                        equator: 238,
-                        centralMeridian: 150,
-                        equatorLabel: true,
-                        pins: [],
-                      },
-                    ],
-                  }),
-                )
-              }
-            >
-              <Globe2 /> 새 세계지도
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onSelect={() =>
-                open(
-                  '새 한국지도',
-                  Promise.resolve({
-                    figureVersion: 1,
-                    page: { width: 560, height: 520 },
-                    marks: [
-                      {
-                        type: 'koreaMap',
-                        level: 'province',
-                        x: 20,
-                        y: 20,
-                        width: 510,
-                        height: 480,
-                        regions: [],
-                      },
-                    ],
-                  }),
-                )
-              }
-            >
-              <MapPinned /> 새 한국지도
+              <Upload /> JSON 열기
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -415,6 +428,7 @@ function App() {
                 {...state}
                 select={select}
                 library={() => browse(true)}
+                more={() => showInsert(true)}
                 toggle={(id) => {
                   const s = new Set(state.hidden)
                   if (s.has(id)) s.delete(id)
@@ -426,16 +440,15 @@ function App() {
             <Stage
               {...state}
               {...{ select, update, tool, setTool, preview }}
-              add={(mark) => {
-                const marks = [...(state.doc.marks ?? []), mark]
-                void change(apply(state.doc, [[['marks'], marks]]), String(marks.length - 1))
-                setTool('select')
-              }}
+              add={add}
+              insert={insert}
+              more={() => showInsert(true)}
             />
             {!preview && right && <Inspector {...state} action={action} update={update} />}
           </>
         )}
       </main>
+      {inserting && <InsertDialog insert={insert} close={() => showInsert(false)} />}
       {library && <Library {...{ rows, open, upload }} close={() => browse(false)} />}
       {code !== undefined && (
         <Dialog

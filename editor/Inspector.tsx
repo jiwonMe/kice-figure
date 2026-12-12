@@ -20,6 +20,7 @@ import {
 import {
   at,
   lookup,
+  label,
   markPath,
   names,
   node,
@@ -34,6 +35,8 @@ import { Button } from './components/ui/button'
 import { MapRegions } from './MapRegions'
 import type { KoreaMapMark } from '../src/korea-map'
 import { mapProjection, type WorldMapMark } from '../src/world-map'
+import { Spreadsheet } from './Spreadsheet'
+import { recordSheet, tableSheet } from '../src/sheet'
 import { LayerIcon } from './Layers'
 
 const ko: Record<string, string> = {
@@ -120,6 +123,8 @@ const ko: Record<string, string> = {
   domain: '정의역',
   range: '범위',
   category: '범주',
+  amount: '값',
+  scales: '척도',
   spacing: '간격',
   chain: '원자 배열',
   shells: '전자 껍질',
@@ -299,47 +304,21 @@ function Field({
     </Section>
   )
 }
-function DataFields({
-  doc,
-  path,
-  update,
-  fields,
-}: {
-  doc: Document
-  path: Path
-  update: Update
-  fields?: string[]
-}) {
+function DataFields({ doc, path, update }: { doc: Document; path: Path; update: Update }) {
   const data = at(doc, path)
-  const rows = data.values
-  if (!Array.isArray(rows) || !rows.every((v) => v && typeof v === 'object' && !Array.isArray(v)))
-    return <Field {...{ doc, path, update }} name={data.name} />
-  const keys = fields ?? Array.from(new Set(rows.flatMap((r) => Object.keys(r))))
+  const sheet = recordSheet(doc, [...path, 'values'])
+  if (!sheet)
+    return (
+      <Section name={data.name + ' · 변환 설정'} open={false}>
+        <Field {...{ doc, path, update }} name="세부 설정" />
+      </Section>
+    )
   return (
-    <>
-      {keys.map((key) => {
-        const column = rows.map((r) => r[key])
-        const numeric = column.every((v) => typeof v === 'number')
-        const bounds: [number, number, number] | undefined = numeric
-          ? [Math.min(0, ...column), Math.max(1, Math.ceil(Math.max(...column) * 1.25)), 0.01]
-          : undefined
-        return (
-          <Section key={key} name={title(key)} open={keys.length < 6}>
-            {rows.map((row, i) => {
-              const label = Object.keys(row).find((k) => k !== key && typeof row[k] === 'string')
-              return (
-                <Field
-                  key={i}
-                  {...{ doc, update, bounds }}
-                  path={[...path, 'values', i, key]}
-                  name={label ? row[label] : `${i + 1}행`}
-                />
-              )
-            })}
-          </Section>
-        )
-      })}
-    </>
+    <Spreadsheet
+      sheet={sheet}
+      update={update}
+      title={data.name === 'observations' ? '그래프 데이터' : data.name}
+    />
   )
 }
 function Controls({
@@ -372,25 +351,59 @@ function Controls({
     Object.keys(o)
       .filter((k) => !exclude.includes(k))
       .map((k) => field([...prefix, k]))
+  const table = m.type === 'table' ? tableSheet(doc, base) : undefined
+  if (dataTab) {
+    const paths: Path[] = []
+    for (let s = id; ; s = parent(s)) {
+      node(doc, s).data?.forEach((_: unknown, i: number) => paths.push([...markPath(s), 'data', i]))
+      if (!s) break
+    }
+    if (source)
+      paths.sort((a, b) => Number(String(b) === String(source)) - Number(String(a) === String(source)))
+    const world = m.type === 'worldMap'
+    const pins = world ? recordSheet(doc, [...base, 'pins'], 'pins') : undefined
+    const regions =
+      world || m.type === 'koreaMap'
+        ? recordSheet(doc, [...base, world ? 'countries' : 'regions'], 'regions')
+        : undefined
+    return (
+      <>
+        {table && <Spreadsheet sheet={table} update={update} title="표 내용" />}
+        {pins && <Spreadsheet sheet={pins} update={update} title="지점과 영역" />}
+        {regions && (
+          <>
+            <Spreadsheet sheet={regions} update={update} title={world ? '국가별 데이터' : '지역별 데이터'} />
+            <Section name="지역 추가 및 범례" open={!regions.rows.length && !pins?.rows.length}>
+              <MapRegions map={m as KoreaMapMark | WorldMapMark} base={base} update={update} />
+            </Section>
+          </>
+        )}
+        {paths.map((p) => (
+          <DataFields key={String(p)} doc={doc} path={p} update={update} />
+        ))}
+        {!table && !regions && !paths.length && (
+          <p className="empty">데이터가 있는 그래프, 표 또는 지도를 선택하세요.</p>
+        )}
+      </>
+    )
+  }
   if (m.type === 'koreaMap')
     return (
       <>
         <Section name="행정구역과 음영">
           <MapRegions map={m as KoreaMapMark} base={base} update={update} />
         </Section>
-        {!dataTab && (
-          <>
-            <Section name="지도 스타일">
-              {field(['landFill'], '#ffffff')}
-              {field(['stroke'], '#222222')}
-              {field(['strokeWidth'], 0.7)}
-              {field(['fontSize'], 18)}
-            </Section>
-            <Section name="도곽" open={false}>
-              {['x', 'y', 'width', 'height'].map((k) => field([k]))}
-            </Section>
-          </>
-        )}
+        <>
+          <Section name="지도 스타일">
+            {field(['landFill'], '#ffffff')}
+            {field(['stroke'], '#222222')}
+            {field(['strokeWidth'], 0.7)}
+            {field(['fontSize'], 18)}
+          </Section>
+          <Section name="도곽" open={false}>
+            {['x', 'y', 'width', 'height'].map((k) => field([k]))}
+          </Section>
+        </>
       </>
     )
   if (m.type === 'worldMap') {
@@ -427,35 +440,33 @@ function Controls({
     }
     return (
       <>
-        {!dataTab && (
-          <>
-            <Section name="지도 투영">
-              <SelectControl
-                label="도법"
-                value={map.projection ?? 'miller'}
-                options={[
-                  { value: 'miller', label: '밀러 원통' },
-                  { value: 'equirectangular', label: '정거 원통' },
-                ]}
-                onChange={(v) => update([[[...base, 'projection'], v]])}
-              />
-              {slider(['centralMeridian'], '중심 경도', [-180, 180, 0.01])}
-              {slider(['scale'], '배율 (px/°)', [0.1, Math.max(6, map.scale * 2), 0.001])}
-              {slider(['equator'], '적도 Y', [-map.height, map.height * 2, 0.1])}
-              {slider(['stretchY'], '세로 배율', [0.5, 2, 0.001], 1)}
-            </Section>
-            <Section name="바탕 지도">
-              {field(['waterFill'], '#e6e6e6')}
-              {field(['landFill'], '#ffffff')}
-              {field(['stroke'], '#111111')}
-              {field(['strokeWidth'], 0.65)}
-              {field(['borders'], false)}
-              {field(['equatorLabel'], false)}
-              {field(['fontSize'], 24)}
-            </Section>
-          </>
-        )}
-        <Section name="국가별 색상" open={dataTab || !!map.countries?.length}>
+        <>
+          <Section name="지도 투영">
+            <SelectControl
+              label="도법"
+              value={map.projection ?? 'miller'}
+              options={[
+                { value: 'miller', label: '밀러 원통' },
+                { value: 'equirectangular', label: '정거 원통' },
+              ]}
+              onChange={(v) => update([[[...base, 'projection'], v]])}
+            />
+            {slider(['centralMeridian'], '중심 경도', [-180, 180, 0.01])}
+            {slider(['scale'], '배율 (px/°)', [0.1, Math.max(6, map.scale * 2), 0.001])}
+            {slider(['equator'], '적도 Y', [-map.height, map.height * 2, 0.1])}
+            {slider(['stretchY'], '세로 배율', [0.5, 2, 0.001], 1)}
+          </Section>
+          <Section name="바탕 지도">
+            {field(['waterFill'], '#e6e6e6')}
+            {field(['landFill'], '#ffffff')}
+            {field(['stroke'], '#111111')}
+            {field(['strokeWidth'], 0.65)}
+            {field(['borders'], false)}
+            {field(['equatorLabel'], false)}
+            {field(['fontSize'], 24)}
+          </Section>
+        </>
+        <Section name="국가별 색상" open={!!map.countries?.length}>
           <MapRegions map={map} base={base} update={update} />
         </Section>
         <Section name="지점과 영역">
@@ -470,7 +481,7 @@ function Controls({
           {pins.map((pin, i) => {
             const loc = ['pins', i]
             return (
-              <Section key={i} name={pin.label || '지점 ' + (i + 1)} open={i === 0 || dataTab}>
+              <Section key={i} name={pin.label || '지점 ' + (i + 1)} open={i === 0}>
                 {field([...loc, 'label'])}
                 {slider([...loc, 'lon'], '경도', [-180, 180, 0.001])}
                 {slider([...loc, 'lat'], '위도', [-90, 90, 0.001])}
@@ -501,29 +512,9 @@ function Controls({
             )
           })}
         </Section>
-        {!dataTab && (
-          <Section name="도곽" open={false}>
-            {['x', 'y', 'width', 'height'].map((k) => field([k]))}
-          </Section>
-        )}
-      </>
-    )
-  }
-  if (dataTab) {
-    const paths: Path[] = []
-    for (let s = id; ; s = parent(s)) {
-      node(doc, s).data?.forEach((_: unknown, i: number) => paths.push([...markPath(s), 'data', i]))
-      if (!s) break
-    }
-    if (source) paths.sort((a) => (String(a) === String(source) ? -1 : 0))
-    return (
-      <>
-        {paths.length === 0 && <p className="empty">연결된 데이터가 없습니다.</p>}
-        {paths.map((p) => (
-          <Section name={at(doc, p).name} key={String(p)}>
-            <DataFields doc={doc} path={p} update={update} />
-          </Section>
-        ))}
+        <Section name="도곽" open={false}>
+          {['x', 'y', 'width', 'height'].map((k) => field([k]))}
+        </Section>
       </>
     )
   }
@@ -532,7 +523,8 @@ function Controls({
       <>
         <Section name="표 설정">{fields(m, ['type', 'rows', 'columns', 'name'])}</Section>
         {m.columns && field(['columns'])}
-        <Section name="셀 내용">
+        {table && <Spreadsheet sheet={table} update={update} title="표 내용" />}
+        <Section name="셀 세부 설정" open={false}>
           {m.rows.map((r: RecordNode, i: number) => (
             <Section key={i} name={`${i + 1}행`} open={i === 0}>
               {r.cells.map((_: unknown, j: number) =>
@@ -578,16 +570,7 @@ function Controls({
           {field(['stroke'], '#000000')}
           {field(['strokeWidth'], 1)}
         </Section>
-        {source && (
-          <Section name="데이터">
-            <DataFields
-              doc={doc}
-              path={source}
-              update={update}
-              fields={m.series.map((s: RecordNode) => s.field)}
-            />
-          </Section>
-        )}
+        {source && <DataFields doc={doc} path={source} update={update} />}
         {m.legend && field(['legend'])}
         {m.labels && field(['labels'])}
         <Section name="계열 설정" open={false}>
@@ -622,6 +605,13 @@ function Controls({
     : undefined
   return (
     <>
+      {source && <DataFields doc={doc} path={source} update={update} />}
+      {m.type === 'group' &&
+        m.data?.map((d: RecordNode, i: number) =>
+          Array.isArray(d.values) ? (
+            <DataFields key={i} doc={doc} path={[...base, 'data', i]} update={update} />
+          ) : null,
+        )}
       {enc && (
         <Section name="표현">
           {Object.keys({ ...enc, ...defaults }).map((k) =>
@@ -644,11 +634,6 @@ function Controls({
           {Object.keys(shared).map((k) => (
             <Field key={k} doc={doc} path={[...markPath(scope), 'plot', k]} update={update} />
           ))}
-        </Section>
-      )}
-      {source && (
-        <Section name="데이터" open={false}>
-          <DataFields doc={doc} path={source} update={update} />
         </Section>
       )}
     </>
@@ -687,7 +672,11 @@ export function Inspector({
           <span>
             <LayerIcon m={m} />
           </span>
-          <b>{names[m.type] ?? m.type ?? '아트보드'}</b>
+          <b>
+            {m.type === 'group' && !m.name
+              ? label(m, Number(id.split('.').at(-1)))
+              : (names[m.type] ?? m.type ?? '아트보드')}
+          </b>
           <small>{m.type ?? 'page'}</small>
           {id && (
             <DropdownMenu>

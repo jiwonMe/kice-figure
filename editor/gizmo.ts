@@ -52,6 +52,14 @@ export function movement(doc: Document, id: string): Drag | undefined {
     else if (m.type === 'group' && !ref && (key === 'x' || key === 'y'))
       coords.push({ path: [...p, 'encode', 'update', key, 'value'], v: 0, horizontal })
   }
+  if (m.type === 'setDiagram') {
+    m.sets.forEach((s: RecordNode, i: number) => {
+      for (const k of ['x', 'y']) coords.push({ path: [...p, 'sets', i, k], v: s[k], horizontal: k === 'x' })
+    })
+    if (m.legend)
+      for (const k of ['x', 'y'])
+        coords.push({ path: [...p, 'legend', k], v: m.legend[k], horizontal: k === 'x' })
+  }
   if (coords.length) return (dx, dy) => coords.map((c) => [c.path, round(c.v + (c.horizontal ? dx : dy))])
 }
 export function gizmo(doc: Document, id: string, drawing: Drawing, svg: SVGSVGElement, z: number) {

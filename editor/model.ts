@@ -1,14 +1,11 @@
-import type { FigureSpec } from '../src/types'
+import type { FigureSpec, FigureMark } from '../src/types.js'
 
 // Only validated documents enter the editor. The recursive inspector traverses
 // arbitrary Vega encodings and user-defined data fields, not only known marks.
 export type Document = FigureSpec
-export type RecordNode = Record<string, any>
-export type Path = (string | number)[]
-export type Change = [Path, unknown]
+import { at, type Change, type Path, type RecordNode } from '../src/figure-path.js'
+export { at, type Change, type Path, type RecordNode }
 export type Update = (changes: Change[], mergeKey?: string) => void
-export const at = (root: unknown, path: Path): RecordNode =>
-  path.reduce<any>((value, key) => value?.[key], root)
 export const markPath = (id: string): Path => (id ? id.split('.').flatMap((n) => ['marks', Number(n)]) : [])
 export const parent = (id: string) => id.split('.').slice(0, -1).join('.')
 export const child = (id: string, i: number) => (id ? `${id}.${i}` : String(i))
@@ -22,6 +19,31 @@ export function apply(doc: Document, changes: Change[]): Document {
       if (!Object.hasOwn(obj, key))
         Object.defineProperty(obj, key, { value: {}, writable: true, configurable: true, enumerable: true })
       obj = obj[key]
+    }
+    const field = path.at(-2)
+    // A chart's width/height controls its plot as well as its transparent hit area.
+    // Preserve its right/bottom inset when resizing via either the inspector or the handle.
+    if (
+      (field === 'width' || field === 'height') &&
+      path.at(-1) === 'value' &&
+      path.at(-4) === 'encode' &&
+      typeof value === 'number'
+    ) {
+      const group = at(next, path.slice(0, -4))
+      const edge = field === 'width' ? 'right' : 'bottom'
+      const start = field === 'width' ? 'left' : 'top'
+      if (
+        group.type === 'group' &&
+        typeof group.plot?.[edge] === 'number' &&
+        typeof group.plot[start] === 'number' &&
+        typeof obj.value === 'number'
+      ) {
+        const inset = obj.value - group.plot[edge]
+        const end = Math.max(group.plot[start] + 1, value - inset)
+        group.plot[edge] = round(end)
+        obj.value = round(end + inset)
+        continue
+      }
     }
     obj[path.at(-1)!] = value
   }
@@ -111,8 +133,10 @@ export function label(m: RecordNode, i: number): string {
   if (m.type === 'text' && typeof value === 'string') return value
   if (m.name) return m.name
   if (m.type === 'group') {
+    const series = m.marks?.find((m: RecordNode) => m.type === 'plotSeries')
+    if (series) return series.line ? '꺾은선그래프' : '산점도'
     const bars = m.marks?.find((m: RecordNode) => m.type === 'barSeries')?.series
-    if (bars?.length === 1) return bars[0].field
+    if (bars?.length === 1) return bars[0].field === 'amount' ? '막대그래프' : bars[0].field
     if (bars?.length === 2) return bars.map((s: RecordNode) => s.label ?? s.field).join(' · ')
     return `그룹 ${i + 1}`
   }
@@ -127,7 +151,13 @@ export function label(m: RecordNode, i: number): string {
   return names[m.type] ?? m.type
 }
 export type Tool = 'select' | 'pan' | 'text' | 'rect' | 'rule' | 'circle'
-export function primitive(tool: Tool, x: number, y: number, dx: number, dy: number) {
+export function primitive(
+  tool: Exclude<Tool, 'pan' | 'select'>,
+  x: number,
+  y: number,
+  dx: number,
+  dy: number,
+): FigureMark {
   const click = Math.hypot(dx, dy) < 3
   const type = tool === 'circle' ? 'symbol' : tool
   const size = click ? 36 : Math.max(2, Math.hypot(dx, dy) * 2)

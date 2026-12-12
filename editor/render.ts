@@ -1,8 +1,9 @@
+import type { FigureMark } from '../src/types'
 import { loader, parse, View } from 'vega'
 import DOMPurify from 'dompurify'
 import { compileFigureInput, type MarkSources } from '../src/compile'
 import { renderPrintView, applyTypography } from '../src/typography'
-import { child, node, type Document, type RecordNode } from './model'
+import { child, node, type Document } from './model'
 
 type Scene = { name?: string; items: GroupItem[] }
 type GroupItem = { items: Scene[]; context?: { scales: Record<string, { value: Scale }> } }
@@ -101,7 +102,13 @@ export function exportSVG(drawing: Drawing, hidden: Set<string>) {
 export async function imageDocument(id: string): Promise<Document> {
   const response = await fetch(`/library/${id}.png`)
   if (!response.ok) throw Error('이미지를 불러오지 못했습니다.')
-  const blob = await response.blob()
+  const mark = await imageMark(await response.blob())
+  const { width, height } = mark.encode.update
+  return { figureVersion: 1, page: { width: width.value, height: height.value }, marks: [mark] }
+}
+export async function imageMark(blob: Blob, page?: Pick<Drawing, 'width' | 'height'>) {
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(blob.type))
+    throw Error('지원하지 않는 이미지 형식입니다.')
   const url = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader()
     reader.onload = () => resolve(String(reader.result))
@@ -111,15 +118,16 @@ export async function imageDocument(id: string): Promise<Document> {
   const img = new Image()
   img.src = url
   await img.decode()
-  const width = img.width,
-    height = img.height
-  const update: RecordNode = {
+  const scale = page ? Math.min(1, (page.width * 0.7) / img.width, (page.height * 0.7) / img.height) : 1
+  const width = img.width * scale,
+    height = img.height * scale
+  const update = {
     url: { value: url },
-    x: { value: 0 },
-    y: { value: 0 },
+    x: { value: page ? (page.width - width) / 2 : 0 },
+    y: { value: page ? (page.height - height) / 2 : 0 },
     width: { value: width },
     height: { value: height },
     opacity: { value: 1 },
   }
-  return { figureVersion: 1, page: { width, height }, marks: [{ type: 'image', encode: { update } }] }
+  return { type: 'image', encode: { update } } satisfies FigureMark
 }

@@ -18,6 +18,7 @@ import {
   Minus,
   Network,
   PanelTop,
+  Plus,
   Search,
   Shapes,
   Square,
@@ -73,6 +74,7 @@ export function Layers({
   hidden,
   toggle,
   library,
+  more,
 }: {
   doc: Document
   id: string
@@ -80,6 +82,7 @@ export function Layers({
   hidden: Set<string>
   toggle: (id: string) => void
   library: () => void
+  more: () => void
 }) {
   const [closed, set] = useState(new Set<string>()),
     [search, find] = useState<string | null>(null)
@@ -160,6 +163,9 @@ export function Layers({
           onClick={() => set(closed.size ? new Set() : new Set(['', parent(id)]))}
         >
           {closed.size ? <ChevronsUpDown /> : <ChevronsDownUp />}
+        </button>
+        <button title="오브젝트 추가 (I)" aria-label="오브젝트 추가" onClick={more}>
+          <Plus />
         </button>
       </div>
       {search !== null && (
