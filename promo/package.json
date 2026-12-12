@@ -1,0 +1,12 @@
+{
+  "name": "figure-studio-film",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "playwright": "1.62.1"
+  },
+  "scripts": {
+    "capture": "node graph.mjs && node circuit.mjs && node map.mjs"
+  }
+}
