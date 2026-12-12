@@ -163,7 +163,7 @@ export function useWireTool({
   function slide(mark: CircuitMark, key: string, range: WireRange, line: boolean) {
     return (dx: number, dy: number): Change[] => {
       try {
-        const next = slideWireSegment(mark, range, dx, dy, {line})
+        const next = slideWireSegment(mark, range, dx, dy, {line, snap: 5 / z})
         return next === mark ? [] : [[markPath(key), next]]
       } catch {
         return []

@@ -320,3 +320,94 @@ test("a vertical leg slides horizontally and only its own line follows", () => {
   assert.deepEqual(xy(moved, moved.wires![1]), [point(-14, 0), point(120, 0)]);
   assert.doesNotThrow(() => circuit(moved));
 });
+
+test("a line dropped on another line snaps to it and becomes one wire", () => {
+  const m: CircuitMark = {
+    ...blank(),
+    nodes: [
+      {id: "a", ...point(0, 0)},
+      {id: "b", ...point(100, 0)},
+      {id: "c", ...point(0, 40)},
+      {id: "d", ...point(100, 40)},
+      {id: "e", ...point(100, 90)}
+    ],
+    wires: [
+      {id: "top", from: "a", to: "b"},
+      {id: "bottom", from: "c", to: "d"},
+      {id: "leg", from: "d", to: "e"}
+    ]
+  };
+  const range = wireRange(m, hit(m, point(50)))!;
+  // 38.4 is inside the 2px snap distance of y=40.
+  const merged = slideWireSegment(m, range, 0, 38.4, {line: true, snap: 2});
+  assert.deepEqual(
+    merged.nodes.map((n) => [n.id, n.x, n.y]),
+    [
+      ["c", 0, 40],
+      ["d", 100, 40],
+      ["e", 100, 90]
+    ]
+  );
+  assert.equal(merged.wires!.length, 2);
+  assert.deepEqual(xy(merged, merged.wires![0]), [point(0, 40), point(100, 40)]);
+  // The branch that hung from the merged node is still attached.
+  assert.equal(merged.wires![1].from, "d");
+  assert.deepEqual(m.wires!.length, 3, "the source figure is untouched");
+  assert.doesNotThrow(() => circuit(merged));
+});
+
+test("a line resting on a crossing wire taps it instead of crossing loose", () => {
+  const m: CircuitMark = {
+    ...blank(),
+    nodes: [
+      {id: "a", ...point(20, 20)},
+      {id: "b", ...point(60, 20)},
+      {id: "c", ...point(0, 60)},
+      {id: "d", ...point(200, 60)}
+    ],
+    wires: [
+      {id: "short", from: "a", to: "b"},
+      {id: "long", from: "c", to: "d"}
+    ]
+  };
+  const moved = slideWireSegment(m, wireRange(m, hit(m, point(40, 20)))!, 0, 40, {line: true, snap: 2});
+  assert.deepEqual(
+    moved.wires!.map((w) => [w.from, w.to]),
+    [
+      ["a", "b"],
+      ["c", "a"],
+      ["b", "d"]
+    ]
+  );
+  assert.doesNotThrow(() => circuit(moved));
+});
+
+test("merging keeps one copy of a repeated device but never loses a different one", () => {
+  const rails = (second: CircuitInline): CircuitMark => ({
+    ...blank(),
+    nodes: [
+      {id: "a", ...point(0, 0)},
+      {id: "b", ...point(200, 0)},
+      {id: "c", ...point(0, 40)},
+      {id: "d", ...point(200, 40)}
+    ],
+    wires: [
+      {id: "top", from: "a", to: "b"},
+      {id: "bottom", from: "c", to: "d"}
+    ],
+    components: [
+      {id: "R1", kind: "resistor", wire: "top", length: 40, placement: {segment: 0, at: 0.5}},
+      {...second, id: "R2", wire: "bottom", placement: {segment: 0, at: 0.5}}
+    ]
+  });
+  const same = rails({id: "R2", kind: "resistor", wire: "", length: 40});
+  const repeated = slideWireSegment(same, wireRange(same, hit(same, point(20)))!, 0, 40, {line: true, snap: 2});
+  assert.equal(repeated.wires!.length, 1);
+  assert.deepEqual(repeated.components.map((c) => c.id), ["R1"]);
+  // Overlapping symbols cannot share one wire, so both lines stay.
+  const distinct = rails({id: "R2", kind: "capacitor", wire: "", gap: 12});
+  const kept = slideWireSegment(distinct, wireRange(distinct, hit(distinct, point(20)))!, 0, 40, {line: true, snap: 2});
+  assert.equal(kept.wires!.length, 2);
+  assert.deepEqual(kept.components.map((c) => c.id), ["R1", "R2"]);
+  assert.doesNotThrow(() => circuit(kept));
+});

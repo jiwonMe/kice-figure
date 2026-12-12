@@ -1,4 +1,11 @@
-import {componentSpan, distance, isTwoTerminal, placementSegment, wirePoints} from "./circuit-geometry.js";
+import {
+  componentSpan,
+  distance,
+  inlinePlacements,
+  isTwoTerminal,
+  placementSegment,
+  wirePoints
+} from "./circuit-geometry.js";
 import type {
   CircuitInline,
   CircuitMark,
@@ -502,6 +509,7 @@ const conductorOf = (mark: CircuitMark, id: string) =>
 function slideLeg(mark: CircuitMark, c: Conductor, segment: number, ox: number, oy: number) {
   const draft = copy(mark);
   const count = c.points.length;
+  const moved = new Set<string>();
   const seeds = [vertexNode(c.edge, count, segment), vertexNode(c.edge, count, segment + 1)].filter(
     (id): id is string => !!id
   );
@@ -512,8 +520,9 @@ function slideLeg(mark: CircuitMark, c: Conductor, segment: number, ox: number, 
       if (i === undefined) continue;
       const n = draft.nodes[i];
       draft.nodes[i] = {...n, x: tidy(n.x + ox), y: tidy(n.y + oy)};
+      moved.add(id);
     }
-    return draft;
+    return {mark: draft, moved};
   }
   // A detour leg between two bends is stored as a route parameter.
   const route = c.edge.route;
@@ -521,7 +530,184 @@ function slideLeg(mark: CircuitMark, c: Conductor, segment: number, ox: number, 
   const value = key && routeValue(mark, c.edge.id, key);
   if (!key || value === undefined) throw Error("이 도선 구간은 수직으로 이동할 수 없습니다.");
   setRoute(draft, c.edge.id, key, tidy(value + (key === "viaX" ? ox : oy)));
+  return {mark: draft, moved};
+}
+
+const pairKey = (a: string, b: string) => (a < b ? a + "|" + b : b + "|" + a);
+
+function samePoints(a: CircuitPoint[], b: CircuitPoint[]) {
+  return (
+    a.length === b.length &&
+    a.every((p, i) => Math.abs(p.x - b[i].x) <= 1e-6 && Math.abs(p.y - b[i].y) <= 1e-6)
+  );
+}
+
+/** Every reference to a merged node now points at the node that stays. */
+function remapIds(mark: CircuitMark & {wires: CircuitWire[]}, rename: Map<string, string>) {
+  const fix = (id: string) => rename.get(id) ?? id;
+  mark.wires = mark.wires.map((w) => ({
+    ...w,
+    from: fix(w.from),
+    to: fix(w.to),
+    ...(w.route && "via" in w.route && {route: {via: w.route.via.map(fix)}})
+  }));
+  mark.components = mark.components.map((part) => {
+    const next = {...part} as Record<string, unknown> & typeof part;
+    if ("from" in next) {
+      next.from = fix(next.from as string);
+      next.to = fix(next.to as string);
+    }
+    const route = next.route as CircuitRoute | undefined;
+    if (route && "via" in route) next.route = {via: route.via.map(fix)};
+    const ports = next.ports as Record<string, string> | undefined;
+    if (ports) next.ports = Object.fromEntries(Object.entries(ports).map(([key, id]) => [key, fix(id)]));
+    if (typeof next.tap === "string") next.tap = fix(next.tap);
+    if (typeof next.terminal === "string") next.terminal = fix(next.terminal);
+    return next;
+  });
+  mark.nodes = mark.nodes.filter((n) => !rename.has(n.id));
+}
+
+/** Does this conductor pass through the point without already owning the node? */
+function through(edge: Conductor, point: CircuitPoint, node: string, tolerance: number) {
+  const {from, to, route} = edge.edge as CircuitWire;
+  if (from === node || to === node) return false;
+  if (route && "via" in route && route.via.includes(node)) return false;
+  return !!nearest([edge], point, tolerance);
+}
+
+/**
+ * A line dropped onto another line becomes the same line: coincident nodes are
+ * unified, contacts split the wire below, and the repeated span is dropped.
+ */
+function mergeMoved(mark: CircuitMark, moved: Set<string>, tolerance: number): CircuitMark {
+  if (!moved.size || !(tolerance > 0)) return mark;
+  const draft = copy(mark) as CircuitMark & {wires: CircuitWire[]};
+  const pinned = new Set<string>();
+  for (const part of draft.components)
+    if ("from" in part && part.from !== part.to) pinned.add(pairKey(part.from, part.to));
+  const rename = new Map<string, string>();
+  for (const n of draft.nodes) {
+    if (!moved.has(n.id)) continue;
+    // Never fold two terminals of the same device into one node.
+    const target = draft.nodes.find(
+      (o) => !moved.has(o.id) && !rename.has(o.id) && distance(o, n) <= tolerance
+    );
+    if (target && !pinned.has(pairKey(n.id, target.id))) rename.set(n.id, target.id);
+  }
+  if (rename.size) remapIds(draft, rename);
+  // A moved node that lands on another wire taps it, like the wire tool does.
+  const used = ids(draft);
+  for (const id of moved) {
+    const at = draft.nodes.find((n) => n.id === id);
+    if (!at) continue;
+    for (let guard = 0; guard < 8; guard++) {
+      const edge = conductors(draft).find((c) => through(c, at, id, tolerance));
+      const hit = edge && nearest([edge], at, tolerance);
+      if (!edge || !hit) break;
+      split(draft, used, edge, {wire: edge.edge.id, segment: hit.segment, start: hit.at, end: hit.at}, id);
+    }
+  }
+  // Two wires that now run along the same nodes are one wire.
+  const parts = new Map<string, CircuitInline[]>();
+  for (const part of draft.components)
+    if ("wire" in part) parts.set(part.wire, [...(parts.get(part.wire) ?? []), part]);
+  const kept: CircuitWire[] = [];
+  const bodies = new Map<string, CircuitInline[]>();
+  const replace = new Map<string, string>();
+  const dropped = new Set<string>();
+  for (const wire of draft.wires) {
+    if (wire.from === wire.to) continue;
+    const own = parts.get(wire.id) ?? [];
+    const points = wirePoints(draft, wire);
+    const same = kept.find(
+      (k) => k.from === wire.from && k.to === wire.to && samePoints(wirePoints(draft, k), points)
+    );
+    const host = same && bodies.get(same.id)!;
+    // The same symbol at the same spot is one symbol; a different one is kept.
+    const extra = host ? own.filter((p) => !host.some((q) => samePlace(draft, same, q, p))) : own;
+    if (host && fits(draft, same, [...host, ...extra])) {
+      for (const p of own) if (!extra.includes(p)) dropped.add(p.id);
+      host.push(...extra);
+      replace.set(wire.id, same.id);
+      continue;
+    }
+    kept.push(wire);
+    bodies.set(wire.id, own);
+  }
+  draft.wires = kept;
+  if (replace.size || dropped.size)
+    draft.components = draft.components
+      .filter((part) => !dropped.has(part.id))
+      .map((part) => {
+        const host = "wire" in part ? replace.get(part.wire) : undefined;
+        return host ? {...part, wire: host} : part;
+      });
+  const refs = referencedNodes(draft, true);
+  draft.nodes = draft.nodes.filter((n) => !moved.has(n.id) || refs.has(n.id));
   return draft;
+}
+
+function placeOf(mark: CircuitMark, wire: CircuitWire, part: CircuitInline | CircuitTwoTerminal) {
+  const points = wirePoints(mark, wire);
+  return {segment: placementSegment(points, wire, part.placement), at: part.placement?.at ?? 0.5};
+}
+
+function samePlace(
+  mark: CircuitMark,
+  wire: CircuitWire,
+  a: CircuitInline | CircuitTwoTerminal,
+  b: CircuitInline | CircuitTwoTerminal
+) {
+  if (a.kind !== b.kind) return false;
+  const p = placeOf(mark, wire, a),
+    q = placeOf(mark, wire, b);
+  return p.segment === q.segment && Math.abs(p.at - q.at) <= 1e-6;
+}
+
+/** Keep a merged wire only while its devices still fit without overlapping. */
+function fits(mark: CircuitMark, wire: CircuitWire, parts: CircuitInline[]) {
+  try {
+    inlinePlacements(wirePoints(mark, wire), wire, parts);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Nearest parallel line or node the sliding line can settle on. */
+function snapShift(mark: CircuitMark, c: Conductor, segment: number, shift: number, tolerance: number) {
+  if (!(tolerance > 0)) return shift;
+  const a = c.points[segment],
+    b = c.points[segment + 1],
+    length = distance(a, b);
+  const nx = -(b.y - a.y) / length,
+    ny = (b.x - a.x) / length;
+  const base = a.x * nx + a.y * ny,
+    target = base + shift;
+  const candidates: number[] = [];
+  for (const edge of conductors(mark))
+    for (let i = 0; i + 1 < edge.points.length; i++) {
+      const p = edge.points[i],
+        q = edge.points[i + 1],
+        size = distance(p, q);
+      if (size <= epsilon) continue;
+      // Only a line running the same way can be settled on.
+      if (Math.abs(Math.abs(((q.x - p.x) * (b.x - a.x) + (q.y - p.y) * (b.y - a.y)) / (size * length)) - 1) > 1e-6)
+        continue;
+      candidates.push(p.x * nx + p.y * ny);
+    }
+  for (const n of mark.nodes) candidates.push(n.x * nx + n.y * ny);
+  let best = tolerance,
+    result = shift;
+  for (const v of candidates) {
+    const delta = Math.abs(v - target);
+    if (delta < best) {
+      best = delta;
+      result = v - base;
+    }
+  }
+  return result;
 }
 
 // Part of one leg slides on its own. Both ends stay on the original line and
@@ -571,7 +757,7 @@ export function slideWireSegment(
   range: WireRange,
   dx: number,
   dy: number,
-  {line = false}: {line?: boolean} = {}
+  {line = false, snap = 0}: {line?: boolean; snap?: number} = {}
 ): CircuitMark {
   const c = conductorOf(mark, range.wire);
   const length = c && legLength(c, range.segment);
@@ -580,13 +766,16 @@ export function slideWireSegment(
     b = c.points[range.segment + 1];
   const ux = (b.x - a.x) / length,
     uy = (b.y - a.y) / length;
-  const shift = dx * -uy + dy * ux;
-  if (!Number.isFinite(shift) || Math.abs(shift) < 1e-4) return mark;
+  const raw = dx * -uy + dy * ux;
+  if (!Number.isFinite(raw)) return mark;
+  const shift = snapShift(mark, c, range.segment, raw, snap);
+  if (Math.abs(shift) < 1e-4) return mark;
   const ox = -uy * shift,
     oy = ux * shift;
   // A device owns its whole lead route, so the visible part beside it slides
   // with the line instead of being cut into a jog.
   const whole = line || (range.start * length <= epsilon && (1 - range.end) * length <= epsilon);
-  if (whole || "kind" in c.edge) return slideLeg(mark, c, range.segment, ox, oy);
-  return jogLeg(mark, c, range, ox, oy);
+  if (!whole && !("kind" in c.edge)) return jogLeg(mark, c, range, ox, oy);
+  const slid = slideLeg(mark, c, range.segment, ox, oy);
+  return mergeMoved(slid.mark, slid.moved, Math.max(0.02, snap * 0.25));
 }
