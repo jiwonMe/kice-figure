@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 360, "height": 195},
+  "description": "2025학년도 수능 생명과학Ⅰ 13번. 두 Z선 사이의 가는 필라멘트와 굵은 필라멘트의 상대 길이로 겹침 구간과 측정 눈금을 그렸다.",
+  "marks": [
+    {
+      "type": "sarcomere",
+      "x": 49.5,
+      "y": 54.05,
+      "width": 265,
+      "height": 85.94,
+      "thin": 0.41642,
+      "thick": 0.5166,
+      "fontSize": 27.18,
+      "dimensionGap": 12.73
+    }
+  ]
+}

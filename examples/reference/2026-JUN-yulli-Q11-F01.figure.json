@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 6월 윤리와 사상 11번. 사상가별 입장 집합에서 각 문자에 해당하는 영역과 뜻을 표시한다.",
+  "page": {"width": 587, "height": 170},
+  "marks": [
+    {
+      "type": "setDiagram",
+      "sets": [
+        {
+          "name": "갑",
+          "x": 101.82,
+          "y": 89.5,
+          "rx": 94.41,
+          "ry": 71.43,
+          "angle": 45.16,
+          "step": 5.435,
+          "phase": 4.581
+        },
+        {
+          "name": "을",
+          "x": 233.61,
+          "y": 89.5,
+          "rx": 94.41,
+          "ry": 71.39,
+          "angle": 134.812,
+          "step": 5.435,
+          "phase": 3.295
+        }
+      ],
+      "regions": [
+        {"members": ["갑"], "label": "A", "dx": 15.6},
+        {"members": ["갑", "을"], "label": "B"},
+        {"members": ["을"], "label": "C", "dx": -15.08}
+      ],
+      "titles": {"fontSize": 21.5, "padding": 1.8},
+      "legend": {
+        "x": 366.04,
+        "y": 37.84,
+        "width": 212.93,
+        "inset": 13,
+        "columns": {"separator": 19.55, "description": 34},
+        "firstBaseline": 32.5,
+        "rowHeight": 28.7,
+        "bottomPadding": 13.76,
+        "fontSize": 18.55,
+        "titleSize": 21.25,
+        "membershipLabels": true
+      },
+      "fontSize": 23,
+      "hatchWidth": 1.09,
+      "strokeWidth": 1.25,
+      "labelPadding": 1.9
+    }
+  ]
+}

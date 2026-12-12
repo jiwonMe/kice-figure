@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 429, "height": 342},
+  "description": "2027-JUN-physics1-Q18-F02. 물리학Ⅰ (나). B의 속력 변화. 그림의 v₀와 8v₀를 기준으로 삼고 마지막 구간은 원도의 기울기에서 근사했다. 시간 단위는 t₀이다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 134.4, "right": 368.4, "top": 82.2, "bottom": 248.4},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"strokeDash": [5, 3], "strokeWidth": 1, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {"name": "guides", "values": [{"timeInT0": 1, "speedInV0": 1}, {"timeInT0": 2, "speedInV0": 8}]},
+    {
+      "name": "speedB",
+      "values": [
+        {"timeInT0": 0, "speedInV0": 0},
+        {"timeInT0": 1, "speedInV0": 1},
+        {"timeInT0": 2, "speedInV0": 8},
+        {"timeInT0": 3, "speedInV0": 10.33}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeInT0", "type": "linear", "domain": [0, 3], "range": "plotX", "zero": false},
+    {"name": "speedInV0", "type": "linear", "domain": [0, 8], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "timeInT0",
+      "y": "speedInV0",
+      "projections": {"bottom": true, "left": true}
+    },
+    {"type": "plotSeries", "from": {"data": "speedB"}, "x": "timeInT0", "y": "speedInV0", "line": true},
+    {
+      "type": "plotAxis",
+      "extend": {"end": 68.2},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "B의 속력", "dx": -8, "dy": 22, "fontSize": 24}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 51.6},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -5, "dy": 21},
+      "title": {"text": "𝑡", "dx": -3, "dy": 27}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "timeInT0",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝑡_0'"}, "baseline": {"value": "alphabetic"}},
+          "gap": 27
+        }
+      },
+      "values": [1, 2, 3]
+    },
+    {"type": "plotGuide", "scale": "timeInT0", "orient": "bottom", "parts": {"ticks": {"size": 8}}, "values": [3]},
+    {
+      "type": "plotGuide",
+      "scale": "speedInV0",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝑣_0'"}, "dy": {"value": -3}},
+          "gap": 5
+        }
+      },
+      "values": [1, 8]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 257},
+          "y": {"value": 326},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

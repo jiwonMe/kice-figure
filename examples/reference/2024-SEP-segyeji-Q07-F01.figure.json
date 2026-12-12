@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 705, "height": 300},
+  "description": "2024-SEP-segyeji-Q07-F01 · 범주별 구성 항목을 누적 막대로 비교한다. 인쇄된 수치가 없는 값은 원본 눈금에서 판독한 근삿값이다.",
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"category": "(가)", "농림축수산물": 44.4, "광물 및 에너지 자원": 27.9, "공산품": 24.9, "기타": 2.8},
+        {"category": "(나)", "농림축수산물": 65.7, "광물 및 에너지 자원": 3.1, "공산품": 14.3, "기타": 16.9},
+        {"category": "(다)", "농림축수산물": 9.4, "광물 및 에너지 자원": 6.8, "공산품": 79.1, "기타": 4.7},
+        {"category": "(라)", "농림축수산물": 29.4, "광물 및 에너지 자원": 57.7, "공산품": 11.8, "기타": 1.1}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotY",
+      "paddingInner": 0.37388,
+      "paddingOuter": 0.400448,
+      "reverse": true,
+      "align": 0.52038
+    },
+    {"name": "quantity", "type": "linear", "domain": [0, 100], "range": "plotX", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+    {
+      "type": "barSeries",
+      "from": {"data": "observations"},
+      "orient": "horizontal",
+      "category": {"scale": "categories", "field": "category"},
+      "valueScale": "quantity",
+      "series": [
+        {"field": "농림축수산물", "fill": "#8b8b8b"},
+        {
+          "field": "광물 및 에너지 자원",
+          "pattern": {"type": "hatch", "spacing": 7.693, "angle": 43.58, "strokeWidth": 1.29, "phase": 4.407, "origin": "group"}
+        },
+        {"field": "공산품", "fill": "#e4e4e4"},
+        {
+          "field": "기타",
+          "pattern": {"type": "hatch", "spacing": 5.217, "angle": 0, "strokeWidth": 1.14, "phase": 4.278}
+        }
+      ],
+      "strokeWidth": 0.9,
+      "stroke": "#333",
+      "legend": {
+        "x": 81.25,
+        "y": 267,
+        "fontSize": 21,
+        "symbolWidth": 15.75,
+        "symbolHeight": 15,
+        "rowHeight": 25.5,
+        "padding": 0,
+        "gap": 6.75,
+        "columnGap": 21.25
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "parts": {"labels": {"gap": 2.5, "encode": {"fontSize": {"value": 22.5}, "dx": {"value": 0.5}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "categories",
+      "orient": "left",
+      "values": "domain",
+      "parts": {
+        "labels": {"gap": 4, "encode": {"fontSize": {"value": 25.5}}},
+        "dividers": {"size": 7, "encode": {"strokeWidth": {"value": 0.75}}}
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 670.5},
+          "y": {"value": 255.5},
+          "fontSize": {"value": 18.75},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2020)"},
+          "x": {"value": 694},
+          "y": {"value": 287},
+          "fontSize": {"value": 19},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "interior": true,
+      "part": "ticks",
+      "size": 6,
+      "encode": {"update": {"strokeWidth": {"value": 0.8}}}
+    }
+  ],
+  "plot": {"left": 59, "right": 646.5, "top": 8, "bottom": 238.5}
+}

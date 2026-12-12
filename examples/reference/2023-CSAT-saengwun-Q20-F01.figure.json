@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 수능 생활과 윤리 20번. 세 기준의 낮음·높음을 조합한 입장 후보를 표시한다.",
+  "page": {"width": 663, "height": 252},
+  "data": [
+    {
+      "name": "candidates",
+      "values": [
+        {"xScore": 0, "yScore": 1, "zScore": 1, "candidate": "㉠"},
+        {"xScore": 1, "yScore": 1, "zScore": 1, "candidate": "㉡"},
+        {"xScore": 1, "yScore": 0, "zScore": 1, "candidate": "㉢", "dy": -8},
+        {"xScore": 0, "yScore": 1, "zScore": 0, "candidate": "㉣"},
+        {"xScore": 1, "yScore": 0, "zScore": 0, "candidate": "㉤"}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "ordinalCube",
+      "x": 118,
+      "y": 216.75,
+      "size": 96.1,
+      "depthX": 48.2,
+      "depthY": 36.9,
+      "from": {"data": "candidates"},
+      "xField": "xScore",
+      "yField": "yScore",
+      "zField": "zScore",
+      "labelField": "candidate",
+      "dyField": "dy",
+      "fontSize": 20.6,
+      "legend": {
+        "x": 328.5,
+        "y": 43.5,
+        "width": 326,
+        "height": 172,
+        "criteria": {
+          "x": "통일을 통한 경제 성장의 중요성을\n강조하는 정도",
+          "y": "통일을 통한 한반도 평화 실현의\n중요성을 강조하는 정도",
+          "z": "통일을 통한 사회 안전망 확대의\n중요성을 강조하는 정도"
+        },
+        "fontSize": 20,
+        "lineHeight": 25,
+        "indent": 50.6,
+        "padding": 8.36,
+        "paddingY": 8.4,
+        "justify": true
+      }
+    }
+  ]
+}

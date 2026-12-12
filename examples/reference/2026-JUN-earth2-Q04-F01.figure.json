@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 6월 지구과학Ⅱ 4번. 단위 질량당 방출 열량 비교. 세로축의 눈금에서 값을 읽었다.",
+  "page": {"width": 420, "height": 363},
+  "plot": {"left": 207, "right": 411.5, "top": 25, "bottom": 320},
+  "data": [{"name": "observations", "values": [{"category": "화강암", "amount": 101.1}, {"category": "현무암", "amount": 18.1}]}],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.573,
+      "paddingOuter": 0.491,
+      "align": 0.503
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 120], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#e4e4e4"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "plotGuide",
+      "scale": "amount",
+      "orient": "left",
+      "step": 20,
+      "parts": {
+        "ticks": {"size": 8},
+        "labels": {
+          "gap": 4.65,
+          "encode": {"fontSize": {"value": 28.7}, "baseline": {"value": "alphabetic"}, "dy": {"value": 7.7}}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {"labels": {"gap": 26.35, "encode": {"fontSize": {"value": 24.65}, "baseline": {"value": "alphabetic"}}}}
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "단위 질량당 방출 열량",
+      "x": 88.175,
+      "y": 54.175,
+      "fontSize": 24.175,
+      "lineHeight": 24,
+      "wordGap": 9.175,
+      "suffix": {"text": "(10^{-11}W/kg)", "fontSize": 18.3, "gap": 29.3}
+    }
+  ]
+}

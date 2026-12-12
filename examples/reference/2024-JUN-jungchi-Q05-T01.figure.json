@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 147},
+  "description": "2024-JUN-jungchi-Q05-T01 · 갑국 A당과 을국 B당의 의석수",
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 34.5,
+      "width": 723,
+      "snap": true,
+      "rowHeight": 35.667,
+      "fontSize": 24,
+      "columns": [{"width": 237}],
+      "caption": {"text": "(단위 : 석)", "align": "right", "fontSize": 22, "gap": 8.2},
+      "rows": [
+        {"cells": ["구분", "t대", "t+1대"]},
+        {"cells": ["갑국 A당", 100, 130]},
+        {"cells": ["을국 B당", 90, 130]}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

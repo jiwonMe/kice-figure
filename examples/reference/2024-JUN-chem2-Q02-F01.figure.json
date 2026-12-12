@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 387, "height": 294},
+  "description": "2024-JUN-chem2-Q02-F01. 기준 끓는점과 화학식량. 눈금이 없어 축 길이에 대한 비율로 네 점을 근사했다.",
+  "plot": {"left": 109.4, "top": 26.5, "right": 362, "bottom": 245.5},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"boilingFraction": 0.142, "formulaMassFraction": 0.348, "label": "W", "dx": 19, "dy": 15},
+        {"boilingFraction": 0.292, "formulaMassFraction": 0.697, "label": "X", "dx": 13, "dy": -6},
+        {"boilingFraction": 0.832, "formulaMassFraction": 0.697, "label": "Y", "dx": 13, "dy": -6},
+        {"boilingFraction": 0.938, "formulaMassFraction": 0.393, "label": "Z", "dx": 17, "dy": -3}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.45,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "기준 끓는점(K)", "dx": -1, "dy": 31, "fontSize": 25.7}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.45,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "화학식량", "dx": -8, "dy": 20, "fontSize": 23}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "boilingFraction"},
+      "y": {"scale": "y", "field": "formulaMassFraction"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 74}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"field": "dx"},
+          "dy": {"field": "dy"}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 0.94, "strokeDash": [4.6, 3]}}}
+}

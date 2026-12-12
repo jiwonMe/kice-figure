@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-JUN-kyungje-Q18-T01. 갑국, 을국, 병국의 경상 수지 네 항목에 대한 지급액. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 235},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 36.5,
+      "fontSize": 25,
+      "columns": [{"width": 234}],
+      "rows": [
+        {"cells": [{"text": "구분", "rowSpan": 2}, {"text": "지급액", "colSpan": 3}]},
+        {"cells": ["갑국", "을국", "병국"]},
+        {
+          "cells": [
+            "상품 수지",
+            {"text": 90, "fontSize": 24, "dy": -1},
+            {"text": 50, "fontSize": 24, "dy": -1},
+            {"text": 30, "fontSize": 24, "dy": -1}
+          ]
+        },
+        {
+          "cells": [
+            "서비스 수지",
+            {"text": 30, "fontSize": 24, "dy": -1},
+            {"text": 25, "fontSize": 24, "dy": -1},
+            {"text": 40, "fontSize": 24, "dy": -1}
+          ]
+        },
+        {
+          "cells": [
+            "본원 소득 수지",
+            {"text": 20, "fontSize": 24, "dy": -1},
+            {"text": 20, "fontSize": 24, "dy": -1},
+            {"text": 0, "fontSize": 24, "dy": -1}
+          ]
+        },
+        {
+          "cells": [
+            "이전 소득 수지",
+            {"text": 10, "fontSize": 24, "dy": -1},
+            {"text": 0, "fontSize": 24, "dy": -1},
+            {"text": 20, "fontSize": 24, "dy": -1}
+          ]
+        }
+      ],
+      "caption": {"text": "(단위 : 억 달러)", "fontSize": 21.8, "align": "right", "gap": 11.34},
+      "dy": -0.7,
+      "rowHeight": 32,
+      "width": 723,
+      "snap": true
+    }
+  ]
+}

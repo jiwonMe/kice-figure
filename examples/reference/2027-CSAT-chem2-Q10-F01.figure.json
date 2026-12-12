@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027-CSAT-chem2-Q10-F01. 상평형도. 삼중점의 압력(0.006 atm)과 10 atm 눈금 사이의 간격을 기준으로 작도했다. 온도와 압력은 도식상의 상대 좌표이며 곡선은 근사했다.",
+  "page": {"width": 357, "height": 246},
+  "plot": {"left": 124.9, "right": 315.5, "top": 23.8, "bottom": 203.65},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {"name": "삼중점", "values": [{"relativeTemperature": 0.47, "relativePressure": 0.287}]},
+    {
+      "name": "승화",
+      "values": [
+        {"relativeTemperature": 0, "relativePressure": 0},
+        {"relativeTemperature": 0.15, "relativePressure": 0.056},
+        {"relativeTemperature": 0.31, "relativePressure": 0.149},
+        {"relativeTemperature": 0.47, "relativePressure": 0.287}
+      ]
+    },
+    {
+      "name": "융해",
+      "values": [
+        {"relativeTemperature": 0.47, "relativePressure": 0.287},
+        {"relativeTemperature": 0.268, "relativePressure": 1}
+      ]
+    },
+    {
+      "name": "증발",
+      "values": [
+        {"relativeTemperature": 0.47, "relativePressure": 0.287},
+        {"relativeTemperature": 0.64, "relativePressure": 0.414},
+        {"relativeTemperature": 0.795, "relativePressure": 0.592},
+        {"relativeTemperature": 0.91, "relativePressure": 0.792},
+        {"relativeTemperature": 1, "relativePressure": 1}
+      ]
+    },
+    {
+      "name": "영역",
+      "values": [
+        {"relativeTemperature": 0.155, "relativePressure": 0.5, "phase": "고체"},
+        {"relativeTemperature": 0.592, "relativePressure": 0.663, "phase": "액체"},
+        {"relativeTemperature": 0.804, "relativePressure": 0.237, "phase": "기체"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "relativeTemperature", "type": "linear", "domain": [0, 1], "range": "plotX"},
+    {"name": "relativePressure", "type": "linear", "domain": [0, 1], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.2},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]}
+    }
+  },
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 27.5},
+      "title": {"text": "온도(℃)", "dx": -1, "dy": 29, "fontSize": 25}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 10.3},
+      "title": {"text": "압력(atm)", "dx": -6, "dy": 19, "fontSize": 24.5}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "relativePressure",
+      "orient": "left",
+      "values": [0.838],
+      "parts": {
+        "ticks": {"size": 7},
+        "labels": {
+          "gap": 4,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 8},
+            "text": {"value": "10"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "삼중점"},
+      "x": "relativeTemperature",
+      "y": "relativePressure",
+      "projections": {"left": true}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "relativePressure",
+      "orient": "left",
+      "values": {"data": "삼중점", "field": "relativePressure"},
+      "parts": {
+        "ticks": {"size": 7},
+        "labels": {
+          "gap": 4,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 10},
+            "text": {"value": "0.006"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "승화"},
+      "x": "relativeTemperature",
+      "y": "relativePressure",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}}
+    },
+    {"type": "plotSeries", "from": {"data": "융해"}, "x": "relativeTemperature", "y": "relativePressure", "line": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "증발"},
+      "x": "relativeTemperature",
+      "y": "relativePressure",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "영역"},
+      "x": "relativeTemperature",
+      "y": "relativePressure",
+      "labels": {
+        "text": {"field": "phase"},
+        "encode": {
+          "align": {"value": "center"},
+          "dx": {"value": 0},
+          "dy": {"value": 9},
+          "fontSize": {"value": 24},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    }
+  ]
+}

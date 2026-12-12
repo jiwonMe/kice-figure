@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 수능 생명과학Ⅰ 5번. 혈중 지질 농도 비교. 세로축에 숫자 눈금이 없어 가장 높은 막대를 1로 두고 원본의 높이 비율을 읽었다.",
+  "page": {"width": 225, "height": 225},
+  "plot": {"left": 71, "right": 214.5, "top": 19.5, "bottom": 176},
+  "data": [
+    {
+      "name": "observations",
+      "values": [{"category": "A", "amount": 1}, {"category": "B", "amount": 0.437}, {"category": "C", "amount": 0.209}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.484,
+      "paddingOuter": 0.562,
+      "align": 0.501
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.193], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotAxis", "orient": "bottom", "origin": {"name": "origin", "dx": -4.35, "dy": 6.35, "fontSize": 26.65}},
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {"labels": {"gap": 25.825, "encode": {"fontSize": {"value": 26.825}, "baseline": {"value": "alphabetic"}}}}
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "혈중 지질 농도",
+      "x": 21.825,
+      "y": 40.7,
+      "fontSize": 24.175,
+      "lineHeight": 22.5,
+      "wordGap": 12
+    },
+    {
+      "type": "verticalText",
+      "name": "qualifier",
+      "text": "상댓값",
+      "x": 49.65,
+      "y": 43.35,
+      "fontSize": 23.675,
+      "lineHeight": 24.175,
+      "parentheses": true
+    }
+  ]
+}

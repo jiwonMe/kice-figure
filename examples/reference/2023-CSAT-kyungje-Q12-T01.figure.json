@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023-CSAT-kyungje-Q12-T01. 갑국과 을국의 X재 및 Y재 소비량. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 732, "height": 137},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 5.5,
+      "fontSize": 25,
+      "columns": [{"width": 195, "dy": -0.7}, {"dy": -1, "fontSize": 24}, {"dy": -1, "fontSize": 24}],
+      "rows": [
+        {
+          "cells": ["구분", {"text": "X재 소비량(개)", "dy": -0.7, "fontSize": 25}, {"text": "Y재 소비량(개)", "dy": -0.7, "fontSize": 25}]
+        },
+        {"height": 43, "cells": ["갑국", 5, 20]},
+        {"cells": ["을국", 15, 10]}
+      ],
+      "rowHeight": 42,
+      "width": 718,
+      "snap": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 수능 생활과 윤리 7번. 사상가 사이의 비판 방향과 각 비판의 문자를 짝지어 표시한다.",
+  "page": {"width": 637, "height": 215},
+  "data": [
+    {"name": "thinkers", "values": [{"id": "갑", "x": 71.11, "y": 107.39}, {"id": "을", "x": 315.18, "y": 107.39}]},
+    {
+      "name": "criticisms",
+      "values": [{"source": "갑", "target": "을", "label": "A"}, {"source": "을", "target": "갑", "label": "B", "lane": 14.1}]
+    }
+  ],
+  "marks": [
+    {
+      "type": "nodeLink",
+      "nodes": {"data": "thinkers"},
+      "edges": {"data": "criticisms", "lane": "lane"},
+      "radius": 62.938,
+      "gap": 23,
+      "laneOffset": 5.9,
+      "fontSize": 27.4,
+      "nodeFontSize": 23.45,
+      "strokeWidth": 1.35,
+      "nodeStrokeWidth": 1.51,
+      "head": {"length": 10, "width": 8},
+      "criticismKey": {
+        "x": 431.5,
+        "y": 17.5,
+        "width": 196.47,
+        "height": 63,
+        "exampleY": 100.84,
+        "exampleHeight": 105.66,
+        "fontSize": 18.2,
+        "exampleFontSize": 19.3,
+        "sampleSpan": 116.5,
+        "captionInset": 3.75,
+        "separator": 72.55,
+        "captionDy": 0.5,
+        "sampleDy": -0.75,
+        "captionLineHeight": 20.535
+      }
+    }
+  ]
+}

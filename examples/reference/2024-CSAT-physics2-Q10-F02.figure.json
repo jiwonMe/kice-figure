@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 366, "height": 348},
+  "description": "2024-CSAT-physics2-Q10-F02. 물리학Ⅱ (나). A와 B의 시간별 거리 비교. 시간 단위 t₀, 거리 단위 s₀. 마지막 눈금 뒤의 종점은 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 94.3, "right": 305.5, "top": 41.2, "bottom": 251.8},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {"kice:line": {"strokeWidth": 2}, "kice:grid": {"strokeDash": [2, 4], "strokeWidth": 0.85, "stroke": "#333"}}
+  },
+  "data": [
+    {"name": "distanceA", "values": [{"timeInT0": 0, "distanceInS0": 4}, {"timeInT0": 4.5, "distanceInS0": 0.625}]},
+    {
+      "name": "distanceB",
+      "values": [
+        {"timeInT0": 0, "distanceInS0": 1},
+        {"timeInT0": 2, "distanceInS0": 3},
+        {"timeInT0": 4.5, "distanceInS0": 1.75}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeInT0", "type": "linear", "domain": [0, 4.5], "range": "plotX", "zero": false},
+    {"name": "distanceInS0", "type": "linear", "domain": [0, 4.45], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "timeInT0",
+      "orient": "bottom",
+      "parts": {"grid": true, "ticks": {"size": 8}},
+      "values": [1, 2, 3, 4]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "distanceInS0",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝑠_0'"}, "dy": {"value": 1}},
+          "gap": 5
+        },
+        "grid": true
+      },
+      "values": [1, 2, 3, 4]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "distanceInS0",
+      "orient": "left",
+      "parts": {"ticks": {"size": 8}},
+      "values": [1, 2, 3, 4]
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 32.2},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "거리", "dx": -8, "dy": 20, "fontSize": 23}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 50.5},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -6, "dy": 21},
+      "title": {"text": "𝑡", "dx": -1, "dy": 26}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "timeInT0",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝑡_0'"}, "baseline": {"value": "alphabetic"}},
+          "gap": 26
+        }
+      },
+      "values": [1, 2, 3, 4]
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "distanceA"},
+      "x": "timeInT0",
+      "y": "distanceInS0",
+      "line": true,
+      "labels": {
+        "text": {"value": "𝑠"},
+        "at": "last",
+        "encode": {"dx": {"value": 6}, "dy": {"value": 0}, "align": {"value": "left"}},
+        "name": "labelA"
+      }
+    },
+    {
+      "type": "text",
+      "anchor": {"mark": "labelA", "dy": 7},
+      "encode": {"update": {"text": {"value": "A"}, "fontSize": {"value": 18}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "distanceB"},
+      "x": "timeInT0",
+      "y": "distanceInS0",
+      "line": {"encode": {"strokeDash": {"value": [12, 3]}}},
+      "labels": {
+        "text": {"value": "𝑠"},
+        "at": "last",
+        "encode": {"dx": {"value": 6}, "dy": {"value": 0}, "align": {"value": "left"}},
+        "name": "labelB"
+      }
+    },
+    {
+      "type": "text",
+      "anchor": {"mark": "labelB", "dy": 7},
+      "encode": {"update": {"text": {"value": "B"}, "fontSize": {"value": 18}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 225},
+          "y": {"value": 331},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

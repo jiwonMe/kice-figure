@@ -1,0 +1,205 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 750, "height": 450},
+  "description": "2024-CSAT-segyeji-Q14-F01 · 지역별 세 시점의 합계 출산율과 순 이주를 비교한다. 출산율은 눈금에서 읽었고 이주자 수는 표에 인쇄된 값이다.",
+  "marks": [
+    {
+      "type": "group",
+      "plot": {"left": 37.1, "top": 65.6, "right": 487.6, "bottom": 322.2},
+      "scales": [
+        {
+          "name": "categories",
+          "type": "band",
+          "domain": {"data": "cases", "field": "category"},
+          "range": "plotX",
+          "paddingInner": 0.329,
+          "paddingOuter": 0.19
+        },
+        {"name": "amount", "type": "linear", "domain": [0, 7.4], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotAxis", "orient": "bottom", "strokeWidth": 0.85},
+        {"type": "plotAxis", "orient": "left", "strokeWidth": 0.85},
+        {
+          "type": "plotGuide",
+          "scale": "amount",
+          "orient": "left",
+          "step": 1,
+          "parts": {
+            "grid": {"encode": {"stroke": {"value": "#555"}, "strokeWidth": {"value": 0.85}, "strokeDash": {"value": [4, 3]}}}
+          },
+          "interior": true
+        },
+        {
+          "type": "plotGuide",
+          "scale": "amount",
+          "orient": "left",
+          "step": 1,
+          "parts": {"labels": {"gap": 9.1, "encode": {"fontSize": {"value": 21.45}}}}
+        },
+        {
+          "type": "barSeries",
+          "from": {"data": "cases"},
+          "layout": "group",
+          "category": {"scale": "categories", "field": "category"},
+          "valueScale": "amount",
+          "series": [
+            {"field": "1960년", "fill": "#d7d7d7"},
+            {"field": "1990년", "fill": "white"},
+            {"field": "2020년", "pattern": {"type": "hatch", "spacing": 8.2, "angle": -39, "strokeWidth": 2}}
+          ],
+          "stroke": "black",
+          "strokeWidth": 1.25,
+          "legend": {
+            "x": 51.7,
+            "y": 44,
+            "fontSize": 14.7,
+            "symbolWidth": 17.7,
+            "symbolHeight": 18,
+            "columns": 3,
+            "rowHeight": 23,
+            "padding": 8,
+            "gap": 4.3,
+            "columnGap": 10,
+            "frame": true,
+            "paddingY": 2,
+            "columnWidths": [87, 87, 80]
+          }
+        },
+        {
+          "type": "plotGuide",
+          "scale": "categories",
+          "orient": "bottom",
+          "values": "domain",
+          "parts": {
+            "labels": {
+              "gap": 6.9,
+              "encode": {"fontSize": {"value": 21.45}, "lineBreak": {"value": "\n"}, "lineHeight": {"value": 24.3}}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "x": 504.15,
+      "y": 42.5,
+      "columns": [
+        {"width": 160, "field": "region", "fontSize": 21.45},
+        {"width": 77, "field": "printedMigration", "align": "right", "padding": 5.5, "fontSize": 21.45}
+      ],
+      "rows": [
+        {
+          "cells": [{"text": "지역(대륙)", "fill": "#e6e6e6"}, {"text": "순 이주\n(천 명)", "fill": "#e6e6e6", "align": "center"}],
+          "height": 48
+        }
+      ],
+      "fontSize": 19.45,
+      "strokeWidth": 0.9,
+      "from": {"data": "cases"},
+      "rowHeight": 42
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈지역(대륙)별 합계 출산율 변화〉"},
+          "x": {"value": 247.45},
+          "y": {"value": 22.45},
+          "fontSize": {"value": 19.9},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈인구의 순 이주〉"},
+          "x": {"value": 621.9},
+          "y": {"value": 22.45},
+          "fontSize": {"value": 19.9},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(명)"},
+          "x": {"value": 7},
+          "y": {"value": 58},
+          "fontSize": {"value": 19},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2020)"},
+          "x": {"value": 738.55},
+          "y": {"value": 364},
+          "fontSize": {"value": 22},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "＊러시아는 유럽에 포함됨."},
+          "x": {"value": 43.9},
+          "y": {"value": 396.45},
+          "fontSize": {"value": 18.1},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "＊＊인구의 순 이주 = 유입 인구 - 유출 인구"},
+          "x": {"value": 27.45},
+          "y": {"value": 418},
+          "fontSize": {"value": 18.1},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "＊＊＊순 이주는 해당 대륙에 속한 모든 국가의 순 이주를 합산한 값임."},
+          "x": {"value": 9.1},
+          "y": {"value": 438.9},
+          "fontSize": {"value": 18.1},
+          "align": {"value": "left"}
+        }
+      }
+    }
+  ],
+  "data": [
+    {
+      "name": "cases",
+      "values": [
+        {"category": "(가)", "1960년": 2.58, "1990년": 1.72, "2020년": 1.45, "순 이주": 1436},
+        {"category": "앵글로\n아메리카", "1960년": 3.55, "1990년": 2.03, "2020년": 1.63, "순 이주": 871},
+        {"category": "오세\n아니아", "1960년": 4.1, "1990년": 2.54, "2020년": 2.14, "순 이주": 151},
+        {"category": "(나)", "1960년": 5.85, "1990년": 3.23, "2020년": 1.9, "순 이주": -164},
+        {"category": "(다)", "1960년": 6.66, "1990년": 5.88, "2020년": 4.33, "순 이주": -202},
+        {"category": "(라)", "1960년": 5.2, "1990년": 3.32, "2020년": 1.98, "순 이주": -2092}
+      ],
+      "transform": [
+        {"type": "formula", "as": "region", "expr": "replace(datum.category, '\\n', '')"},
+        {"type": "formula", "as": "printedMigration", "expr": "replace(format(datum['순 이주'], ',d'), '-', '−')"}
+      ]
+    }
+  ]
+}

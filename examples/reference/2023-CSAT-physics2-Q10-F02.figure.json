@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 366, "height": 294},
+  "description": "2023-CSAT-physics2-Q10-F02. 물리학Ⅱ (나). 시간에 따른 위치 x. 가로 단위는 t₀, 세로 단위는 d이며 하강 구간의 끝은 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 105.1, "right": 308.6, "top": 55.4, "bottom": 201.6},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 1.55},
+      "kice:projection": {"strokeDash": [5, 3], "strokeWidth": 0.9, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {"name": "guides", "values": [{"timeInT0": 6, "positionInD": 4}, {"timeInT0": 8, "positionInD": 1}]},
+    {
+      "name": "motion",
+      "values": [
+        {"timeInT0": 0, "positionInD": 1},
+        {"timeInT0": 6, "positionInD": 4},
+        {"timeInT0": 8, "positionInD": 1},
+        {"timeInT0": 8.45, "positionInD": 0.325}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeInT0", "type": "linear", "domain": [0, 8], "range": "plotX", "zero": false},
+    {"name": "positionInD", "type": "linear", "domain": [0, 4], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "timeInT0",
+      "y": "positionInD",
+      "projections": {"bottom": true, "left": true}
+    },
+    {"type": "plotSeries", "from": {"data": "motion"}, "x": "timeInT0", "y": "positionInD", "line": true},
+    {
+      "type": "plotAxis",
+      "extend": {"end": 43.4},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "𝑥", "dx": -6, "dy": 13}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 49.4},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -5, "dy": 24.84, "fontSize": 27},
+      "title": {"text": "𝑡", "dx": -2, "dy": 25}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "timeInT0",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝑡_0'"}, "baseline": {"value": "alphabetic"}},
+          "gap": 25
+        }
+      },
+      "values": [2, 4, 6, 8]
+    },
+    {"type": "plotGuide", "scale": "timeInT0", "orient": "bottom", "parts": {"ticks": {"size": 7}}, "values": [2, 4]},
+    {
+      "type": "plotGuide",
+      "scale": "positionInD",
+      "orient": "left",
+      "parts": {
+        "labels": {"encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝑑'"}, "dy": {"value": 1}}, "gap": 5}
+      },
+      "values": [1, 2, 3, 4]
+    },
+    {"type": "plotGuide", "scale": "positionInD", "orient": "left", "parts": {"ticks": {"size": 9}}, "values": [2, 3]},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 232},
+          "y": {"value": 277},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

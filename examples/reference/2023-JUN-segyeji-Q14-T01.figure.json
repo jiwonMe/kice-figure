@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 198},
+  "description": "2023-JUN-segyeji-Q14-T01 · 네 나라 수도의 위도와 경도",
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 36.5,
+      "width": 765,
+      "snap": true,
+      "rowHeight": 56.5,
+      "fontSize": 24,
+      "columns": [{"width": 131}],
+      "caption": {"text": "<4개국 수도의 수리적 위치>", "align": "center", "fontSize": 24, "gap": 8.2},
+      "rows": [
+        {"cells": ["구분", "(가)", "(나)", "(다)", "(라)"], "height": 43, "fill": "#e5e5e5"},
+        {"cells": ["위도", "4° 34′ N", "9° 05′ N", "15° 41′ S", "25° 44′ S"]},
+        {"cells": ["경도", "74° 00′ W", "7° 32′ E", "48° 08′ W", "28° 12′ E"]}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

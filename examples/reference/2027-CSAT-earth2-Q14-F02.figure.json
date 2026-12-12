@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027-CSAT-earth2-Q14-F02. 거리와 공전 주기의 관계. 2 kpc까지 0.5억 년, 4 kpc에서 1억 년이다. 테두리까지의 범위는 근사했다.",
+  "page": {"width": 486, "height": 363},
+  "plot": {"left": 126, "right": 476.1, "top": 16.5, "bottom": 248.4},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "공전",
+      "values": [
+        {"radiusKpc": 0.465, "period100Myr": 0.5},
+        {"radiusKpc": 2, "period100Myr": 0.5},
+        {"radiusKpc": 4, "period100Myr": 1},
+        {"radiusKpc": 4.53, "period100Myr": 1.1325}
+      ]
+    },
+    {
+      "name": "눈금위의점",
+      "source": "공전",
+      "transform": [{"type": "filter", "expr": "datum.radiusKpc === 2 || datum.radiusKpc === 4"}]
+    }
+  ],
+  "scales": [
+    {"name": "radiusKpc", "type": "linear", "domain": [0.465, 4.53], "zero": false, "range": "plotX"},
+    {"name": "period100Myr", "type": "linear", "domain": [0, 1.335], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.23},
+    "style": {
+      "kice:line": {"strokeWidth": 2.35},
+      "kice:projection": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]},
+      "kice:frame": {"strokeWidth": 1.25}
+    }
+  },
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "눈금위의점"},
+      "x": "radiusKpc",
+      "y": "period100Myr",
+      "projections": {"bottom": true, "left": true}
+    },
+    {"type": "plotFrame"},
+    {
+      "type": "plotGuide",
+      "scale": "radiusKpc",
+      "orient": "bottom",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "ticks": {"size": 8.5},
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 26.5}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "period100Myr",
+      "orient": "left",
+      "values": [0, 0.5, 1],
+      "parts": {
+        "labels": {"gap": 5, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9}}}
+      }
+    },
+    {
+      "type": "verticalText",
+      "text": "공전 주기",
+      "x": 47,
+      "y": 85,
+      "fontSize": 24,
+      "lineHeight": 24,
+      "suffix": {"text": "(억 년)", "gap": 30, "fontSize": 25}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 301},
+          "y": {"value": 306},
+          "text": {"value": "*r*(kpc)"},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 302},
+          "y": {"value": 350},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 29},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {"type": "plotSeries", "from": {"data": "공전"}, "x": "radiusKpc", "y": "period100Myr", "line": true}
+  ]
+}

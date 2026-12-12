@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 255},
+  "description": "2024-SEP-kyungje-Q13-T01 · 지출 항목의 전년 대비 변화",
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 35.5,
+      "width": 723,
+      "snap": true,
+      "rowHeight": 42.6,
+      "fontSize": 24,
+      "caption": {"text": "(단위 : 억 달러)", "align": "right", "fontSize": 22, "gap": 8.8},
+      "rows": [
+        {"cells": ["구분", "t년", "t+1년"], "dy": -1.5},
+        {"cells": ["(가)", 50, 50]},
+        {"cells": ["투자 지출", 20, 24]},
+        {"cells": ["정부 지출", 20, "㉠"]},
+        {"cells": ["순수출", 10, 11]}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

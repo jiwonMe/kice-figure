@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 414, "height": 276},
+  "description": "2026-SEP-physics1-Q13-F01. 질량과 물질파 파장의 역수. 각 좌표는 m₀, y₀의 배수이다.",
+  "plot": {"left": 139.58, "top": 31.7, "right": 386.58, "bottom": 228.35},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"massInM0": 1, "reciprocalInY0": 2, "label": "A"},
+        {"massInM0": 4, "reciprocalInY0": 2, "label": "B"},
+        {"massInM0": 2, "reciprocalInY0": 1, "label": "C"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 5.21], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 2.817], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.15,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "origin": {"dx": -6, "dy": 23, "fontSize": 27.5},
+      "title": {"text": "질량", "dx": 0, "dy": 28, "fontSize": 24}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.15,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "gap": 25,
+          "encode": {
+            "fontSize": {"value": 27.5},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "(datum.value===1?'':datum.value)+'*m*_0'"}
+          }
+        }
+      },
+      "values": {"data": "points", "field": "massInM0"}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 4.8,
+          "encode": {
+            "fontSize": {"value": 27.5},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 9},
+            "text": {"signal": "(datum.value===1?'':datum.value)+'*y*_0'"}
+          }
+        }
+      },
+      "values": {"data": "points", "field": "reciprocalInY0"}
+    },
+    {
+      "type": "fraction",
+      "align": "center",
+      "x": 70.2,
+      "y": 42.6,
+      "numerator": "1",
+      "denominator": "물질파 파장",
+      "fontSize": 27.3,
+      "gap": 2,
+      "denominatorGap": 6.8,
+      "padding": 3,
+      "denominatorSize": 25.5
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "massInM0"},
+      "y": {"scale": "y", "field": "reciprocalInY0"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 76}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": -9}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 0.94, "strokeDash": [4.65, 3]}}}
+}

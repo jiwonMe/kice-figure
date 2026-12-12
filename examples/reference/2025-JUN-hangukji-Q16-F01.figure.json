@@ -1,0 +1,236 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 425},
+  "description": "2025-JUN-hangukji-Q16-F01. 제조업 출하액 상위 4개 지역 및 기타 지역. 출하액(조 원)은 50조 원 눈금에서 판독한 근삿값이다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 147.2, "right": 741.5, "top": 8.5, "bottom": 305.5},
+  "data": [
+    {
+      "name": "breakdown",
+      "values": [
+        {"row": "(가)", "country": "A", "trillionWon": 188, "size": 24},
+        {"row": "(가)", "country": "C", "trillionWon": 47.5, "size": 24},
+        {"row": "(가)", "country": "경북", "trillionWon": 34.8},
+        {"row": "(가)", "country": "충북", "trillionWon": 18.2, "dy": 34.4, "dx": -6},
+        {"row": "(가)", "country": "기타", "trillionWon": 31.7},
+        {"row": "(나)", "country": "B", "trillionWon": 61, "size": 24},
+        {"row": "(나)", "country": "A", "trillionWon": 58, "size": 24},
+        {"row": "(나)", "country": "C", "trillionWon": 29, "size": 24},
+        {"row": "(나)", "country": "경남", "trillionWon": 19, "dy": 34, "dx": -6},
+        {"row": "(나)", "country": "기타", "trillionWon": 81.3},
+        {"row": "화학 물질 및\n화학 제품 제조업\n(의약품 제외)", "country": "B", "trillionWon": 51, "size": 24},
+        {"row": "화학 물질 및\n화학 제품 제조업\n(의약품 제외)", "country": "D", "trillionWon": 50, "size": 24},
+        {"row": "화학 물질 및\n화학 제품 제조업\n(의약품 제외)", "country": "C", "trillionWon": 47.5, "size": 24},
+        {"row": "화학 물질 및\n화학 제품 제조업\n(의약품 제외)", "country": "A", "trillionWon": 24.5, "size": 24},
+        {"row": "화학 물질 및\n화학 제품 제조업\n(의약품 제외)", "country": "기타", "trillionWon": 44.8},
+        {"row": "1차 금속 제조업", "country": "경북", "trillionWon": 45},
+        {"row": "1차 금속 제조업", "country": "C", "trillionWon": 30, "size": 24},
+        {"row": "1차 금속 제조업", "country": "D", "trillionWon": 30, "size": 24},
+        {"row": "1차 금속 제조업", "country": "B", "trillionWon": 24.4, "size": 24},
+        {"row": "1차 금속 제조업", "country": "기타", "trillionWon": 72.6}
+      ],
+      "transform": [
+        {"type": "stack", "field": "trillionWon", "groupby": ["row"], "as": ["start", "end"]},
+        {"type": "formula", "expr": "(datum.start+datum.end)/2", "as": "middle"}
+      ]
+    },
+    {"name": "inner", "source": "breakdown", "transform": [{"type": "filter", "expr": "!datum.dy"}]},
+    {"name": "outer", "source": "breakdown", "transform": [{"type": "filter", "expr": "datum.dy"}]}
+  ],
+  "scales": [
+    {
+      "name": "row",
+      "type": "band",
+      "domain": {"data": "breakdown", "field": "row"},
+      "range": [27.1, 286.5],
+      "paddingInner": 0.413
+    },
+    {"name": "trillionWon", "type": "linear", "domain": [0, 350], "range": "plotX"},
+    {
+      "name": "tone",
+      "type": "ordinal",
+      "domain": ["B", "D", "A", "C", "경북", "충북", "기타", "경남"],
+      "range": ["#b1b1b1", "#494949", "white", "white", "white", "white", "white", "white"]
+    }
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.8}}}},
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "trillionWon",
+      "parts": {
+        "labels": {"gap": 3, "encode": {"fontSize": {"value": 21}}},
+        "grid": {"encode": {"strokeDash": {"value": [4, 2]}, "stroke": {"value": "#444"}, "strokeWidth": {"value": 0.7}}}
+      },
+      "step": 50
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "row",
+      "parts": {
+        "labels": {
+          "gap": 7,
+          "encode": {
+            "fontSize": {"value": 19.5},
+            "lineBreak": {"value": "\n"},
+            "lineHeight": {"value": 23},
+            "dy": {"signal": "length(datum.value)>12 ? -23 : 0"}
+          }
+        }
+      },
+      "values": "domain"
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 744},
+          "y": {"value": 338},
+          "text": {"value": "(조 원)"},
+          "fontSize": {"value": 17.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "interval",
+      "name": "segments",
+      "from": {"data": "breakdown"},
+      "encode": {
+        "update": {"fill": {"scale": "tone", "field": "country"}, "stroke": {"value": "#161616"}, "strokeWidth": {"value": 0.9}}
+      },
+      "band": [{"scale": "row", "field": "row"}],
+      "extent": {"scale": "trillionWon", "to": {"field": "end"}, "from": {"field": "start"}},
+      "orient": "horizontal"
+    },
+    {
+      "type": "stipple",
+      "spacing": {"x": 10, "y": 5},
+      "radius": 0.8,
+      "stagger": true,
+      "targets": ["segments"],
+      "where": {"field": "country", "equal": "A"}
+    },
+    {
+      "type": "hatch",
+      "spacing": 8.3,
+      "angle": -45,
+      "strokeWidth": 1.25,
+      "targets": ["segments"],
+      "where": {"field": "country", "equal": "C"}
+    },
+    {
+      "type": "text",
+      "from": {"data": "inner"},
+      "encode": {
+        "update": {
+          "x": {"scale": "trillionWon", "field": "middle"},
+          "y": {"scale": "row", "field": "row", "band": 0.5},
+          "text": {"field": "country"},
+          "fontSize": {"signal": "datum.size || 19.3"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "stroke": {"value": "white"},
+          "strokeWidth": {"value": 3},
+          "strokeJoin": {"value": "round"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {"data": "inner"},
+      "encode": {
+        "update": {
+          "x": {"scale": "trillionWon", "field": "middle"},
+          "y": {"scale": "row", "field": "row", "band": 0.5},
+          "text": {"field": "country"},
+          "fontSize": {"signal": "datum.size || 19.3"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {"data": "outer"},
+      "encode": {
+        "update": {
+          "x": {"scale": "trillionWon", "field": "middle"},
+          "y": {"scale": "row", "field": "row", "band": 0.5, "offset": {"signal": "datum.dy > 0 ? 11 : -11"}},
+          "x2": {"scale": "trillionWon", "field": "middle"},
+          "y2": {"scale": "row", "field": "row", "band": 0.5, "offset": {"field": "dy"}},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {"data": "outer"},
+      "encode": {
+        "update": {
+          "x": {"scale": "trillionWon", "field": "middle"},
+          "y": {"scale": "row", "field": "row", "band": 0.5, "offset": {"field": "dy"}},
+          "x2": {"scale": "trillionWon", "field": "middle", "offset": {"field": "dx"}},
+          "y2": {"scale": "row", "field": "row", "band": 0.5, "offset": {"field": "dy"}},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {"data": "outer"},
+      "encode": {
+        "update": {
+          "x": {"scale": "trillionWon", "field": "middle", "offset": {"field": "dx"}},
+          "y": {"scale": "row", "field": "row", "band": 0.5, "offset": {"field": "dy"}},
+          "text": {"field": "country"},
+          "fontSize": {"signal": "datum.size || 19.3"},
+          "align": {"signal": "datum.dx > 0 ? 'left':'right'"},
+          "dx": {"signal": "datum.dx > 0 ? 3:-3"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "footnotes",
+      "x": 41,
+      "y": 358,
+      "entries": ["종사자 수 10인 이상 사업체를 대상으로 함.", "제조업 출하액 기준 상위 4개 지역만 표현하며, 나머지 지역은 기타로 함."],
+      "fontSize": 17,
+      "lineHeight": 26
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 8},
+          "y": {"value": 405},
+          "text": {"value": "(2022)"},
+          "fontSize": {"value": 17},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 768},
+          "y": {"value": 405},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    }
+  ]
+}

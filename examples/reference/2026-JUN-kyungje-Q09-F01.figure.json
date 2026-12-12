@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 6월 경제 9번. 가격과 수량에 따른 시장 상태와 두 축으로 내린 안내선을 표시한다. 화살표는 변화 순서를 나타낸다.",
+  "page": {"width": 480, "height": 325},
+  "plot": {"left": 107, "right": 352.21, "top": 89.55, "bottom": 285.4},
+  "config": {
+    "style": {
+      "quantityGrid": {"strokeWidth": 0.79, "strokeDash": [3.861, 2.405], "strokeDashOffset": 1.874},
+      "priceGrid": {"strokeWidth": 0.63, "strokeDash": [3.818, 2.456], "strokeDashOffset": 2.959},
+      "kice:projection": {"stroke": "#222"}
+    },
+    "axis": {"domainWidth": 1.02}
+  },
+  "data": [
+    {
+      "name": "states",
+      "values": [
+        {"state": "A", "quantity": 6, "price": 6, "dx": -12, "dy": 18.5},
+        {"state": "B", "quantity": 8, "price": 8, "dx": 0, "dy": -9.5},
+        {"state": "C", "quantity": 10, "price": 6, "dx": 12, "dy": 18.5}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "quantity", "type": "linear", "domain": {"data": "states", "field": "quantity"}, "range": "plotX"},
+    {"name": "price", "type": "linear", "domain": {"data": "states", "field": "price"}, "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "extend": {"end": 117.9},
+      "arrow": {"length": 13, "width": 8},
+      "origin": {"dx": -8, "dy": 23, "fontSize": 21},
+      "title": {"text": "수량(개)", "dx": 1.5, "dy": 23, "fontSize": 20}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "extend": {"end": 79.3},
+      "arrow": {"length": 13, "width": 8},
+      "title": {"text": "가격(달러)", "dx": -5.5, "dy": 15.25, "fontSize": 20}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "values": {"data": "states", "field": "quantity"},
+      "part": "labels",
+      "gap": 0,
+      "encode": {"update": {"fontSize": {"value": 22}, "baseline": {"value": "alphabetic"}, "dy": {"value": 23.25}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "price",
+      "orient": "left",
+      "values": {"data": "states", "field": "price"},
+      "part": "labels",
+      "gap": 7.75,
+      "encode": {"update": {"fontSize": {"value": 22}, "baseline": {"value": "alphabetic"}, "dy": {"value": 6.75}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "states"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "price"},
+      "projections": {"bottom": {"style": "quantityGrid"}, "left": {"style": "priceGrid"}},
+      "points": {"encode": {"size": {"value": 93}}, "name": "marketStates"},
+      "labels": {
+        "text": {"field": "state"},
+        "encode": {"align": {"value": "center"}, "dx": {"field": "dx"}, "dy": {"field": "dy"}, "fontSize": {"value": 22.4}}
+      }
+    },
+    {
+      "type": "pointLinks",
+      "target": "marketStates",
+      "startGap": 7,
+      "endGap": 6,
+      "strokeWidth": 2.2,
+      "head": {"width": 10, "length": 13, "shape": "curved"}
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}}
+}

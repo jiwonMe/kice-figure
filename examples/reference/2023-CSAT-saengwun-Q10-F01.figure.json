@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 수능 생활과 윤리 10번. 사상가별 입장 집합에서 문항이 지정한 고유·공통 영역을 각 방향의 빗금으로 표시한다.",
+  "page": {"width": 548, "height": 255},
+  "marks": [
+    {
+      "type": "setDiagram",
+      "sets": [
+        {"name": "갑", "x": 127.2, "y": 93.5, "rx": 74.3, "ry": 74.4, "angle": 89.972, "step": 6.351, "phase": 2.537},
+        {
+          "name": "을",
+          "x": 82.8,
+          "y": 171.5,
+          "rx": 74.5,
+          "ry": 74.6,
+          "angle": 45,
+          "step": 5.432,
+          "phase": 2.401,
+          "titleAngle": -133.6
+        },
+        {
+          "name": "병",
+          "x": 172.1,
+          "y": 171.5,
+          "rx": 74.3,
+          "ry": 74.6,
+          "angle": 134.304,
+          "step": 5.561,
+          "phase": 0.348,
+          "titleAngle": 134.2
+        }
+      ],
+      "regions": [
+        {"members": ["갑"], "label": "A", "dx": -0.15, "dy": 0.62},
+        {"members": ["을"], "label": "B", "dx": 1.36, "dy": -1.95},
+        {"members": ["갑", "병"], "label": "C", "dx": -0.16, "dy": 1.2},
+        {"members": ["을", "병"], "label": "D", "dx": -0.56, "dy": 3.64}
+      ],
+      "hatchWidth": 1.22,
+      "strokeWidth": 1.25,
+      "fontSize": 20.82,
+      "labelPadding": 1.1,
+      "titles": {"fontSize": 20.82, "padding": 1.8},
+      "legend": {
+        "x": 326,
+        "y": 70,
+        "width": 214,
+        "fontSize": 18.5,
+        "rowHeight": 25.0333,
+        "firstBaseline": 33.82,
+        "inset": 8.52,
+        "bottomPadding": 12.08,
+        "titleSize": 19.82,
+        "columns": {"separator": 17, "description": 26.18},
+        "membershipLabels": true
+      }
+    }
+  ]
+}

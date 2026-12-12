@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 9월 지구과학Ⅰ 19번. 은하 A를 기준으로 한 거리와 후퇴 속도. A와 B의 좌표는 각 축에서 각각 1과 3이다.",
+  "page": {"width": 405, "height": 357},
+  "plot": {"left": 112, "right": 393, "top": 10, "bottom": 286.25},
+  "data": [
+    {
+      "name": "galaxies",
+      "values": [{"name": "A", "distance": 1, "speed": 1}, {"name": "B", "distance": 3, "speed": 3}]
+    }
+  ],
+  "scales": [
+    {"name": "distance", "type": "linear", "domain": [0, 4.07], "range": "plotX", "zero": false},
+    {"name": "speed", "type": "linear", "domain": [0, 4], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "origin": {"name": "origin", "dx": -5.475, "dy": 28.175, "fontSize": 28.35}
+    },
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "scale": "distance",
+      "orient": "bottom",
+      "values": [1, 2, 3],
+      "parts": {
+        "labels": {"gap": 27.65, "encode": {"fontSize": {"value": 27.3}, "baseline": {"value": "alphabetic"}}},
+        "ticks": {"size": 7}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "speed",
+      "orient": "left",
+      "parts": {
+        "labels": {"gap": 5, "encode": {"fontSize": {"value": 29}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9.175}}},
+        "ticks": {"size": 7}
+      },
+      "step": 1,
+      "interior": true
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "galaxies"},
+      "x": {"scale": "distance", "field": "distance"},
+      "y": {"scale": "speed", "field": "speed"},
+      "points": {"name": "observations", "encode": {"size": {"value": 81.1}}},
+      "labels": {
+        "text": {"field": "name"},
+        "name": "galaxyLabels",
+        "encode": {"dx": {"value": 17.175}, "dy": {"value": 8.175}, "fontSize": {"value": 28.35}, "align": {"value": "center"}}
+      },
+      "projections": {"left": true, "bottom": true}
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "후퇴 속도",
+      "x": 46.825,
+      "y": 32.825,
+      "fontSize": 25,
+      "lineHeight": 24,
+      "wordGap": 7,
+      "suffix": {"text": "(A=1)", "gap": 27, "fontSize": 25}
+    },
+    {
+      "type": "text",
+      "name": "distanceTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "거리(A=1)"},
+          "x": {"value": 393},
+          "y": {"value": 341.825},
+          "fontSize": {"value": 27},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "config": {
+    "style": {
+      "kice:projection": {"stroke": "#242424", "strokeWidth": 0.94, "strokeDash": [4.64, 2.96], "strokeDashOffset": 2.45}
+    }
+  }
+}

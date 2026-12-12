@@ -1,0 +1,253 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 315},
+  "description": "2023-SEP-sahoe-Q10-F01 · 남성과 여성의 2010년·2020년 값을 세 지표별로 비교한다. 숫자와 단위는 원문 표기다.",
+  "marks": [
+    {
+      "type": "group",
+      "plot": {"left": 44.9, "top": 89.9, "right": 215.35, "bottom": 239.05},
+      "data": [
+        {
+          "name": "cases",
+          "values": [{"category": "2010년", "남성": 60, "여성": 180}, {"category": "2020년", "남성": 80, "여성": 160}]
+        }
+      ],
+      "scales": [
+        {
+          "name": "categories",
+          "type": "band",
+          "domain": {"data": "cases", "field": "category"},
+          "range": "plotX",
+          "paddingInner": 0.236092,
+          "paddingOuter": 0.274423,
+          "align": 0.587145
+        },
+        {"name": "amount", "type": "linear", "domain": [0, 250], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotAxis", "orient": "bottom", "strokeWidth": 0.85},
+        {"type": "plotAxis", "orient": "left", "strokeWidth": 0.85},
+        {
+          "type": "plotGuide",
+          "scale": "amount",
+          "orient": "left",
+          "step": 50,
+          "parts": {"labels": {"gap": 5.8, "encode": {"fontSize": {"value": 19.4}}}}
+        },
+        {"type": "plotGuide", "scale": "amount", "orient": "left", "step": 50, "part": "ticks", "size": 6.5},
+        {
+          "type": "barSeries",
+          "from": {"data": "cases"},
+          "layout": "group",
+          "category": {"scale": "categories", "field": "category"},
+          "valueScale": "amount",
+          "series": [{"field": "남성", "fill": "white"}, {"field": "여성", "fill": "#b3b3b3"}],
+          "stroke": "#333",
+          "strokeWidth": 1.1,
+          "labels": {"at": "end", "fontSize": 21.5, "dy": -12.2, "format": ",d"}
+        },
+        {
+          "type": "plotGuide",
+          "scale": "categories",
+          "orient": "bottom",
+          "values": "domain",
+          "parts": {"labels": {"gap": 6.4, "encode": {"fontSize": {"value": 18.6}}}}
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(가)"},
+          "x": {"value": 114.5},
+          "y": {"value": 33},
+          "fontSize": {"value": 25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(단위: 분)"},
+          "x": {"value": 13.5},
+          "y": {"value": 71},
+          "fontSize": {"value": 19},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "group",
+      "plot": {"left": 299, "top": 89.8, "right": 483.6, "bottom": 239.05},
+      "data": [
+        {
+          "name": "cases",
+          "values": [{"category": "2010년", "남성": 3000, "여성": 2500}, {"category": "2020년", "남성": 3500, "여성": 3000}]
+        }
+      ],
+      "scales": [
+        {
+          "name": "categories",
+          "type": "band",
+          "domain": {"data": "cases", "field": "category"},
+          "range": "plotX",
+          "paddingInner": 0.32736,
+          "paddingOuter": 0.266428,
+          "align": 0.581839
+        },
+        {"name": "amount", "type": "linear", "domain": [0, 5000], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotAxis", "orient": "bottom", "strokeWidth": 0.85},
+        {"type": "plotAxis", "orient": "left", "strokeWidth": 0.85},
+        {
+          "type": "plotGuide",
+          "scale": "amount",
+          "orient": "left",
+          "step": 1000,
+          "parts": {
+            "labels": {"gap": 5.8, "encode": {"fontSize": {"value": 20.2}, "text": {"signal": "format(datum.value, ',d')"}}}
+          }
+        },
+        {"type": "plotGuide", "scale": "amount", "orient": "left", "step": 1000, "part": "ticks", "size": 6.5},
+        {
+          "type": "barSeries",
+          "from": {"data": "cases"},
+          "layout": "group",
+          "category": {"scale": "categories", "field": "category"},
+          "valueScale": "amount",
+          "series": [{"field": "남성", "fill": "white"}, {"field": "여성", "fill": "#b3b3b3"}],
+          "stroke": "#333",
+          "strokeWidth": 1.1,
+          "legend": {
+            "x": 298.1,
+            "y": 276.2,
+            "fontSize": 16.9,
+            "symbolWidth": 19,
+            "symbolHeight": 13,
+            "columns": 2,
+            "rowHeight": 22.85,
+            "padding": 6.9,
+            "gap": 6.2,
+            "columnGap": 8,
+            "frame": true,
+            "paddingY": 1.9,
+            "columnWidths": [74, 59]
+          },
+          "labels": {"at": "end", "fontSize": 21, "dy": -11.7, "format": ",d"}
+        },
+        {
+          "type": "plotGuide",
+          "scale": "categories",
+          "orient": "bottom",
+          "values": "domain",
+          "parts": {"labels": {"gap": 6.5, "encode": {"fontSize": {"value": 18.6}}}}
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 368.5},
+          "y": {"value": 33},
+          "fontSize": {"value": 25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(단위: 달러)"},
+          "x": {"value": 252},
+          "y": {"value": 71},
+          "fontSize": {"value": 19},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "group",
+      "plot": {"left": 553.4, "top": 90.35, "right": 721.4, "bottom": 238.8},
+      "data": [
+        {
+          "name": "cases",
+          "values": [{"category": "2010년", "남성": 400, "여성": 100}, {"category": "2020년", "남성": 500, "여성": 250}]
+        }
+      ],
+      "scales": [
+        {
+          "name": "categories",
+          "type": "band",
+          "domain": {"data": "cases", "field": "category"},
+          "range": "plotX",
+          "paddingInner": 0.223448,
+          "paddingOuter": 0.270345,
+          "align": 0.608418
+        },
+        {"name": "amount", "type": "linear", "domain": [0, 600], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotAxis", "orient": "bottom", "strokeWidth": 0.85},
+        {"type": "plotAxis", "orient": "left", "strokeWidth": 0.85},
+        {
+          "type": "plotGuide",
+          "scale": "amount",
+          "orient": "left",
+          "step": 100,
+          "parts": {"labels": {"gap": 7, "encode": {"fontSize": {"value": 18}}}}
+        },
+        {"type": "plotGuide", "scale": "amount", "orient": "left", "step": 100, "part": "ticks", "size": 6.5},
+        {
+          "type": "barSeries",
+          "from": {"data": "cases"},
+          "layout": "group",
+          "category": {"scale": "categories", "field": "category"},
+          "valueScale": "amount",
+          "series": [{"field": "남성", "fill": "white"}, {"field": "여성", "fill": "#b3b3b3"}],
+          "stroke": "#333",
+          "strokeWidth": 1.1,
+          "labels": {"at": "end", "fontSize": 20.5, "dy": -11.2, "format": ",d"}
+        },
+        {
+          "type": "plotGuide",
+          "scale": "categories",
+          "orient": "bottom",
+          "values": "domain",
+          "parts": {"labels": {"gap": 7, "encode": {"fontSize": {"value": 18.6}}}}
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(다)"},
+          "x": {"value": 621.5},
+          "y": {"value": 33},
+          "fontSize": {"value": 25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(단위: 명)"},
+          "x": {"value": 522},
+          "y": {"value": 71},
+          "fontSize": {"value": 19},
+          "align": {"value": "left"}
+        }
+      }
+    }
+  ]
+}

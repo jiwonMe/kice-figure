@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 695, "height": 332},
+  "description": "2023-JUN-hangukji-Q13-F01 · 범주별 구성 항목을 누적 막대로 비교한다. 인쇄된 수치가 없는 값은 원본 눈금에서 판독한 근삿값이다.",
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"category": "경북", "벼": 97, "A": 1.8, "B": 54.2, "C": 38.1},
+        {"category": "전남", "벼": 156.1, "A": 18, "B": 17, "C": 44.8},
+        {"category": "경기", "벼": 75.5, "A": 0, "B": 7.6, "C": 25.1}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotY",
+      "paddingInner": 0.497758,
+      "paddingOuter": 0.511211,
+      "reverse": true,
+      "align": 0.50877
+    },
+    {"name": "quantity", "type": "linear", "domain": [0, 250], "range": "plotX", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 50,
+      "parts": {
+        "grid": {"encode": {"stroke": {"value": "#555"}, "strokeWidth": {"value": 0.8}, "strokeDash": {"value": [4, 3]}}}
+      },
+      "interior": true
+    },
+    {
+      "type": "barSeries",
+      "from": {"data": "observations"},
+      "orient": "horizontal",
+      "category": {"scale": "categories", "field": "category"},
+      "valueScale": "quantity",
+      "series": [
+        {"field": "벼", "fill": "#b1b1b1"},
+        {"field": "A", "fill": "#4b4b4b"},
+        {
+          "field": "B",
+          "pattern": {"type": "hatch", "spacing": 9.453, "angle": 44.42, "strokeWidth": 1.52, "phase": 8.528, "origin": "group"}
+        },
+        {"field": "C", "fill": "white"}
+      ],
+      "strokeWidth": 0.9,
+      "stroke": "#333",
+      "legend": {
+        "x": 199.25,
+        "y": 267,
+        "fontSize": 23.5,
+        "symbolWidth": 19,
+        "symbolHeight": 20.75,
+        "rowHeight": 28,
+        "padding": 11,
+        "gap": 6,
+        "columnGap": 27.75,
+        "frame": true,
+        "paddingY": 6
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 50,
+      "parts": {"labels": {"gap": 3.5, "encode": {"fontSize": {"value": 22.5}, "dx": {"value": 0.5}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "categories",
+      "orient": "left",
+      "values": "domain",
+      "parts": {
+        "labels": {"gap": 5.5, "encode": {"fontSize": {"value": 23.25}, "dy": {"value": 0.5}}},
+        "dividers": {"size": 7, "encode": {"strokeWidth": {"value": 0.75}}}
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(천 ha)"},
+          "x": {"value": 630},
+          "y": {"value": 258.5},
+          "fontSize": {"value": 17.5},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈작물별 재배 면적〉"},
+          "x": {"value": 335.5},
+          "y": {"value": 27.5},
+          "fontSize": {"value": 23.25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2020)"},
+          "x": {"value": 8.5},
+          "y": {"value": 318.5},
+          "fontSize": {"value": 19},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(통계청)"},
+          "x": {"value": 689},
+          "y": {"value": 318},
+          "fontSize": {"value": 17},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 56.5, "right": 614.5, "top": 42.5, "bottom": 239}
+}

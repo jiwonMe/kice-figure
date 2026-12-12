@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 648, "height": 156},
+  "description": "2024-CSAT-chem1-Q07-F01 · 결합 차수와 곁가지로 구조식을 배치한다.",
+  "marks": [
+    {
+      "type": "molecule",
+      "x": 325.75,
+      "y": 84.55,
+      "spacing": 50,
+      "fontSize": 36.25,
+      "bondGap": 3.05,
+      "strokeWidth": 1.55,
+      "rowSpacing": 57.75,
+      "structures": [
+        {"chain": ["X", "C", "X"]},
+        {"chain": ["Y", {"symbol": "C", "above": "X"}, "Y"]},
+        {"chain": ["Y", "X", "X", "Y"]}
+      ],
+      "panelGap": 128,
+      "captions": {"gap": 14.92, "fontSize": 30.4}
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 438, "height": 57},
+  "description": "2024학년도 9월 생명과학Ⅱ 14번. 전사 조절 부위가 있는 위치와 각 행의 유전자 표기를 원본 순서로 나타냈다.",
+  "marks": [
+    {
+      "type": "locusTrack",
+      "x": 12.75,
+      "y": 10,
+      "width": 415.5,
+      "rowHeight": 34.59,
+      "sites": ["A", "B", "C", "D"],
+      "siteLayout": {"start": 0.036101, "pitch": 0.099077, "width": 0.073406},
+      "promoter": {"start": 0.441637, "end": 0.696751},
+      "rows": [{"sites": ["A", "B", "C", "D"], "gene": "x"}],
+      "fontSize": 26.85
+    }
+  ]
+}

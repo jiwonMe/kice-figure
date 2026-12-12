@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 675, "height": 337},
+  "description": "2027-JUN-segyeji-Q05-F01 · 범주별 구성 항목을 누적 막대로 비교한다. 인쇄된 수치가 없는 값은 원본 눈금에서 판독한 근삿값이다.",
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {
+          "category": "(가)",
+          "컴퓨터 및 전자 제품": 33.7,
+          "화학 제품": 19.1,
+          "기타 운송 장비": 6.5,
+          "석유 및 석탄 제품": 5.1,
+          "자동차 및 부품": 3,
+          "기타": 32.6
+        },
+        {
+          "category": "(나)",
+          "컴퓨터 및 전자 제품": 9.3,
+          "화학 제품": 25.2,
+          "기타 운송 장비": 5,
+          "석유 및 석탄 제품": 22,
+          "자동차 및 부품": 5.8,
+          "기타": 32.7
+        },
+        {
+          "category": "(다)",
+          "컴퓨터 및 전자 제품": 8.4,
+          "화학 제품": 4.5,
+          "기타 운송 장비": 38.9,
+          "석유 및 석탄 제품": 10.8,
+          "자동차 및 부품": 1.4,
+          "기타": 36
+        },
+        {
+          "category": "(라)",
+          "컴퓨터 및 전자 제품": 2.3,
+          "화학 제품": 10,
+          "기타 운송 장비": 2.1,
+          "석유 및 석탄 제품": 2.2,
+          "자동차 및 부품": 38.5,
+          "기타": 44.9
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotY",
+      "paddingInner": 0.374233,
+      "paddingOuter": 0.271472,
+      "reverse": true,
+      "align": 0.50847
+    },
+    {"name": "quantity", "type": "linear", "domain": [0, 100], "range": "plotX", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+    {
+      "type": "barSeries",
+      "from": {"data": "observations"},
+      "orient": "horizontal",
+      "category": {"scale": "categories", "field": "category"},
+      "valueScale": "quantity",
+      "series": [
+        {"field": "컴퓨터 및 전자 제품", "fill": "#a6a6a6"},
+        {
+          "field": "화학 제품",
+          "pattern": {"type": "hatch", "spacing": 7.611, "angle": 47.27, "strokeWidth": 1.03, "phase": 1.607, "origin": "group"}
+        },
+        {"field": "기타 운송 장비", "fill": "#e3e3e3"},
+        {
+          "field": "석유 및 석탄 제품",
+          "pattern": {"type": "stipple", "spacing": {"x": 8.5, "y": 4.68}, "radius": 1, "stagger": true, "origin": "group"}
+        },
+        {"field": "자동차 및 부품", "fill": "#4d4d4d"},
+        {"field": "기타", "fill": "white"}
+      ],
+      "strokeWidth": 0.9,
+      "stroke": "#333",
+      "legend": {
+        "x": 62.25,
+        "y": 269.5,
+        "fontSize": 20.6,
+        "symbolWidth": 17,
+        "symbolHeight": 17,
+        "columns": 3,
+        "rowHeight": 29,
+        "padding": 0,
+        "gap": 6.5,
+        "columnGap": 29.25
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "parts": {"labels": {"gap": 6, "encode": {"fontSize": {"value": 22.5}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "categories",
+      "orient": "left",
+      "values": "domain",
+      "parts": {"labels": {"gap": 4.5, "encode": {"fontSize": {"value": 25.75}, "dy": {"value": 0.5}}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(％)"},
+          "x": {"value": 630},
+          "y": {"value": 257.5},
+          "font": {"value": "kice:serif"},
+          "fontSize": {"value": 20.5},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2024)"},
+          "x": {"value": 667},
+          "y": {"value": 321.5},
+          "fontSize": {"value": 23.25},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 10,
+      "interior": true,
+      "part": "ticks",
+      "size": 6,
+      "encode": {"update": {"strokeWidth": {"value": 0.8}}}
+    }
+  ],
+  "plot": {"left": 61.5, "right": 616.3, "top": 9.5, "bottom": 236}
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 780, "height": 255},
+  "description": "2023-CSAT-kyungje-Q03-T01 · 2020년과 2021년의 경상 수지 항목별 비교",
+  "marks": [
+    {
+      "type": "table",
+      "x": 7.5,
+      "y": 36.5,
+      "width": 765,
+      "snap": true,
+      "rowHeight": 42,
+      "fontSize": 24,
+      "columns": [{"width": 288}],
+      "caption": {"text": "(단위 : 억 달러)", "align": "right", "fontSize": 22, "gap": 9.2},
+      "rows": [
+        {"cells": ["구분", "2020년", "2021년"]},
+        {"cells": ["상품 수지", 40, -30], "height": 43},
+        {"cells": ["서비스 수지", -5, 10]},
+        {"cells": ["(가)", 20, 10], "height": 43},
+        {"cells": ["이전 소득 수지", 10, -5]}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

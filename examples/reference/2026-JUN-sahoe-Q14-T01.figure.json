@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-JUN-sahoe-Q14-T01. 온라인 공간의 일탈 행동 원인에 관한 세 가지 설명. 머리글은 SM중고딕10 Std, 본문은 나눔손글씨 꽃내음으로 조판한다.",
+  "page": {
+    "width": 685,
+    "height": 385
+  },
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 6.5,
+      "fontSize": 25.2,
+      "lineHeight": 32,
+      "columns": [
+        {
+          "width": 72
+        },
+        {
+          "width": 601,
+          "align": "left",
+          "padding": 7,
+          "font": "Nanum GgocNaeEum",
+          "fontSize": 29.3
+        }
+      ],
+      "rowHeight": 111,
+      "rows": [
+        {
+          "height": 39,
+          "align": "center",
+          "font": "kice:gothic",
+          "dy": -1,
+          "cells": ["구분", "일탈 행동의 원인"]
+        },
+        {
+          "cells": [
+            "A",
+            {
+              "text": "새로운 기술의 등장으로 사회 변화가 매우 빠르게 진행되어,\n온라인 공간에서의 활동에 대한 규범이 미처 정립되지\n않았기 때문이다.",
+              "justify": true,
+              "dy": -1.5
+            }
+          ]
+        },
+        {
+          "cells": [
+            "B",
+            {
+              "text": "온라인 공간에서는 경미한 일탈조차 수많은 사람들의\n비난의 대상이 되고, 이러한 부정적 평가를 내면화하였기\n때문이다.",
+              "justify": true,
+              "dy": -1.5
+            }
+          ]
+        },
+        {
+          "height": 112,
+          "cells": [
+            "C",
+            {
+              "text": "온라인 범죄를 반복적으로 저지르고 있는 친구들과 자주\n어울리면서 온라인 공간에서의 일탈을 정당화하는 태도를\n학습하였기 때문이다.",
+              "justify": true,
+              "dy": -1.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

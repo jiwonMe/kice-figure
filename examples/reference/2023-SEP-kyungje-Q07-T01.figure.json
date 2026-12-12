@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023-SEP-kyungje-Q07-T01. A와 B의 가격과 갑, 을이 얻는 편익. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 182},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 35.5,
+      "fontSize": 25,
+      "columns": [{"width": 128}],
+      "rows": [
+        {"cells": [{"text": "구분", "rowSpan": 2}, {"text": "가격", "rowSpan": 2}, {"text": "편익", "colSpan": 2}]},
+        {"height": 36, "cells": ["갑", "을"]},
+        {
+          "cells": [
+            {"text": "A", "font": "SM JMyungJo Std, Batang, serif"},
+            {"text": 100, "fontSize": 24, "dy": -1},
+            {"text": 150, "fontSize": 24, "dy": -1},
+            "㉠"
+          ]
+        },
+        {
+          "height": 36,
+          "cells": [
+            {"text": "B", "font": "SM JMyungJo Std, Batang, serif"},
+            {"text": 80, "fontSize": 24, "dy": -1},
+            {"text": 100, "fontSize": 24, "dy": -1},
+            {"text": 120, "fontSize": 24, "dy": -1}
+          ]
+        }
+      ],
+      "caption": {"text": "(단위 : 만 원)", "fontSize": 21.8, "align": "right", "gap": 10.34},
+      "dy": -0.7,
+      "rowHeight": 35,
+      "width": 717,
+      "snap": true
+    }
+  ]
+}

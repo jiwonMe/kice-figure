@@ -1,0 +1,179 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 417},
+  "description": "2023-JUN-hangukji-Q20-F01. 외국인 주민 수·성비와 유형별 구성. 표는 인쇄값이며 비율은 60~100% 사이를 축약한 세로축에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 391.7, "right": 765.5, "top": 62.5, "bottom": 300},
+  "data": [
+    {
+      "name": "foreign",
+      "values": [
+        {"region": "(가)", "A": 25.2, "B": 15.7, "C": 12.1, "기타": 47},
+        {"region": "(나)", "A": 1.7, "B": 6.4, "C": 26.9, "기타": 65},
+        {"region": "(다)", "A": 0, "B": 25, "C": 25.6, "기타": 49.4}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "region",
+      "type": "band",
+      "domain": {"data": "foreign", "field": "region"},
+      "range": [425.5, 728.5],
+      "paddingInner": 0.597
+    },
+    {"name": "share", "type": "linear", "domain": [0, 60, 100], "range": [300, 82.6, 62.5]}
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 174},
+          "y": {"value": 19},
+          "text": {"value": "〈외국인 주민 수 및 성비〉"},
+          "fontSize": {"value": 19.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 559},
+          "y": {"value": 19},
+          "text": {"value": "〈유형별 외국인 주민 구성〉"},
+          "fontSize": {"value": 19.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "table",
+      "x": 33.8,
+      "y": 62.5,
+      "columns": [{"width": 69}, {"width": 144}, {"width": 67}],
+      "rows": [
+        {"height": 37.5, "cells": [{"text": "지역", "rowSpan": 2}, {"text": "외국인", "colSpan": 2}]},
+        {"height": 37.2, "cells": ["주민 수(명)", "성비"]},
+        {"height": 37, "cells": ["(가)", "22,928", "84"]},
+        {"height": 37, "cells": ["(나)", "79,498", "129"]},
+        {"height": 37.5, "cells": ["(다)", "779", "67"]}
+      ],
+      "fontSize": 20
+    },
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.85}}}},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 372},
+          "y": {"value": 44},
+          "text": {"value": "(%)"},
+          "fontSize": {"value": 17},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "region",
+      "parts": {
+        "labels": {"gap": 5, "encode": {"fontSize": {"value": 22}}},
+        "dividers": {"size": 9.2, "encode": {"stroke": {"value": "#333"}, "strokeWidth": {"value": 0.8}}}
+      },
+      "values": "domain"
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "share",
+      "parts": {
+        "labels": {"gap": 4, "encode": {"fontSize": {"value": 21}}},
+        "ticks": {"size": 9, "encode": {"strokeWidth": {"value": 0.8}, "stroke": {"value": "#444"}}},
+        "grid": {"encode": {"strokeDash": {"value": [2, 2]}, "stroke": {"value": "#444"}, "strokeWidth": {"value": 0.7}}}
+      },
+      "values": [0, 10, 20, 30, 40, 50, 60, 100]
+    },
+    {
+      "type": "barSeries",
+      "from": {"data": "foreign"},
+      "category": {"scale": "region", "field": "region"},
+      "valueScale": "share",
+      "series": [
+        {"field": "A", "fill": "#7d7d7d"},
+        {"field": "B", "fill": "white", "pattern": {"type": "hatch", "spacing": 9.8, "angle": 45, "strokeWidth": 1.4}},
+        {"field": "C", "fill": "#d7d7d7"},
+        {"field": "기타", "fill": "white"}
+      ],
+      "stroke": "#161616",
+      "legend": {
+        "x": 447.5,
+        "y": 338,
+        "columns": 4,
+        "columnWidths": [59.8, 59.8, 59.8, 60],
+        "columnGap": 0,
+        "rowHeight": 28,
+        "fontSize": 21,
+        "padding": 12,
+        "paddingY": 0,
+        "symbolWidth": 17,
+        "symbolHeight": 17,
+        "frame": true,
+        "gap": 6
+      }
+    },
+    {
+      "type": "axisBreak",
+      "orient": "horizontal",
+      "start": {"plot": "left"},
+      "end": {"plot": "right"},
+      "at": 72.3,
+      "cycles": 9,
+      "amplitude": 1.7,
+      "gap": 3.7,
+      "strokeWidth": 0.76
+    },
+    {
+      "type": "footnotes",
+      "x": 42,
+      "y": 355,
+      "entries": ["외국인 주민은 한국 국적을 가지지 않은 사람만 해당함.", "유형별 외국인 주민 수가 5명 미만인 경우는 제외함."],
+      "fontSize": 16.8,
+      "lineHeight": 21
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 8},
+          "y": {"value": 396},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 764},
+          "y": {"value": 396},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    }
+  ]
+}

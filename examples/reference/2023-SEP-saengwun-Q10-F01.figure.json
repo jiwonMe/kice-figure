@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 9월 생활과 윤리 10번. 사상가별 입장 집합에서 각 문자에 해당하는 영역과 뜻을 표시한다.",
+  "page": {"width": 572, "height": 263},
+  "marks": [
+    {
+      "type": "setDiagram",
+      "sets": [
+        {
+          "name": "갑",
+          "x": 140.5,
+          "y": 99.25,
+          "rx": 74.14,
+          "ry": 74.32,
+          "angle": 89.972,
+          "step": 6.343,
+          "phase": 3.522
+        },
+        {
+          "name": "을",
+          "x": 96.07,
+          "y": 176.89,
+          "rx": 74.25,
+          "ry": 74.39,
+          "angle": 44.972,
+          "step": 6.32,
+          "phase": 5.685,
+          "titleAngle": -134
+        },
+        {
+          "name": "병",
+          "x": 185,
+          "y": 176.89,
+          "rx": 74.25,
+          "ry": 74.43,
+          "angle": 133.708,
+          "step": 6.496,
+          "phase": 3.694,
+          "titleAngle": 134
+        }
+      ],
+      "regions": [
+        {"members": ["갑"], "label": "A", "dy": -3.5},
+        {"members": ["갑", "을"], "label": "B", "dx": -1.75},
+        {"members": ["을", "병"], "label": "C"},
+        {"members": ["갑", "을", "병"], "label": "D", "description": "갑, 을, 병의 공통 입장"}
+      ],
+      "titles": {"fontSize": 20.5, "padding": 1.8},
+      "legend": {
+        "x": 332.5,
+        "y": 75.5,
+        "width": 227,
+        "inset": 9.75,
+        "columns": {"separator": 16, "description": 26.5},
+        "firstBaseline": 36.45,
+        "rowHeight": 25.1,
+        "bottomPadding": 12.25,
+        "fontSize": 19.387,
+        "titleSize": 20.25,
+        "membershipLabels": true
+      },
+      "fontSize": 21,
+      "hatchWidth": 0.82,
+      "strokeWidth": 1.25,
+      "labelPadding": 0.1
+    }
+  ]
+}

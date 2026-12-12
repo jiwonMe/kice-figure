@@ -1,0 +1,250 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 765, "height": 815},
+  "description": "2027-JUN-sahoe-Q20-F01. 갑국의 부양 인구 및 총부양비 증가율과 산출식. 인쇄된 수치를 사용하고 모서리의 종이 말림은 단순한 테두리와 그림자로 처리했다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 302.6, "right": 603.9, "top": 161, "bottom": 381.5},
+  "data": [
+    {
+      "name": "changes",
+      "values": [{"indicator": "t년 대비 t+50년의\n부양 인구 증가율", "percent": 20}, {"indicator": "t년 대비 t+50년의\n총부양비 증가율", "percent": 50}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "indicator",
+      "type": "band",
+      "domain": {"data": "changes", "field": "indicator"},
+      "range": [206.7, 335.3],
+      "paddingInner": 0.445
+    },
+    {"name": "growth", "type": "linear", "domain": [0, 50], "range": "plotX"}
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 14},
+          "y": {"value": 11},
+          "width": {"value": 741},
+          "height": {"value": 793},
+          "fill": {"value": "#b1b1b1"},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 0}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 10.4},
+          "y": {"value": 6.8},
+          "width": {"value": 742},
+          "height": {"value": 794},
+          "fill": {"value": "white"},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 1.2}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 35},
+          "y": {"value": 42},
+          "text": {"value": "○ 갑국의 총부양비는 t년에 100이고, 노령화 지수는 t+50년에 50으로\n    t년의 2배인 것으로 나타남."},
+          "fontSize": {"value": 23.5},
+          "align": {"value": "left"},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 32},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 35},
+          "y": {"value": 122},
+          "text": {"value": "○ 그림은 갑국의 부양 인구와 총부양비의 변화를 나타낸 것임."},
+          "fontSize": {"value": 23.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {"type": "plotAxis", "orient": "left"},
+    {
+      "type": "interval",
+      "name": "increase",
+      "from": {"data": "changes"},
+      "encode": {"update": {"fill": {"value": "#b1b1b1"}, "stroke": {"value": "#161616"}, "strokeWidth": {"value": 1}}},
+      "band": [{"scale": "indicator", "field": "indicator"}],
+      "extent": {"scale": "growth", "to": {"field": "percent"}},
+      "orient": "horizontal"
+    },
+    {
+      "type": "text",
+      "from": {"data": "changes"},
+      "encode": {
+        "update": {
+          "x": {"value": 213},
+          "y": {"scale": "indicator", "field": "indicator", "band": 0.5},
+          "text": {"field": "indicator"},
+          "fontSize": {"value": 19.5},
+          "align": {"value": "center"},
+          "dy": {"value": -12},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 24},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {"data": "changes"},
+      "encode": {
+        "update": {
+          "x": {"scale": "growth", "field": "percent", "offset": 7},
+          "y": {"scale": "indicator", "field": "indicator", "band": 0.5},
+          "text": {"signal": "datum.percent + '%'"},
+          "fontSize": {"value": 21},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 35},
+          "y": {"value": 415},
+          "text": {"value": "○ 노령화 지수, 유소년(노년) 부양비, 총부양비의 산출식은 다음과\n    같음."},
+          "fontSize": {"value": 23},
+          "align": {"value": "left"},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 32},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 63},
+          "y": {"value": 497},
+          "text": {"value": "· 노령화 지수 ="},
+          "fontSize": {"value": 23},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "fraction",
+      "x": 373,
+      "y": 498.5,
+      "numerator": "노년 인구(65세 이상 인구)",
+      "denominator": "유소년 인구(0~14세 인구)",
+      "fontSize": 23.5,
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 522},
+          "y": {"value": 498},
+          "text": {"value": "× 100"},
+          "fontSize": {"value": 23},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 63},
+          "y": {"value": 569},
+          "text": {"value": "· 유소년(노년) 부양비 ="},
+          "fontSize": {"value": 23},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "fraction",
+      "x": 453,
+      "y": 570.5,
+      "numerator": "유소년(노년) 인구",
+      "denominator": "부양 인구(15~64세 인구)",
+      "fontSize": 23.5,
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 597},
+          "y": {"value": 569},
+          "text": {"value": "× 100"},
+          "fontSize": {"value": 23},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 63},
+          "y": {"value": 624},
+          "text": {"value": "· 총부양비 = 유소년 부양비 + 노년 부양비"},
+          "fontSize": {"value": 23},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 35},
+          "y": {"value": 671},
+          "text": {"value": "○ 다음 조건을 기준으로 사회적 요구를 판단함."},
+          "fontSize": {"value": 23},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 63},
+          "y": {"value": 704},
+          "text": {"value": "· 노인 일자리 창출의 필요성 정도는 노년 부양비와 정(+)의 관계임.\n· 정부의 양육 지원 강화의 필요성 정도는 유소년 부양비와 정(+)의\n  관계임."},
+          "fontSize": {"value": 22.6},
+          "align": {"value": "left"},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 32},
+          "baseline": {"value": "middle"}
+        }
+      }
+    }
+  ]
+}

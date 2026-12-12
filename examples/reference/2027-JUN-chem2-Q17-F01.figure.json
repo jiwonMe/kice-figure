@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 372, "height": 312},
+  "description": "2027-JUN-chem2-Q17-F01. 퍼센트 농도에 따른 ΔP. x는 미지수이므로 세로축에 두 눈금의 인쇄 위치를 지정했다.",
+  "plot": {"left": 105.2, "top": 28.2, "right": 347, "bottom": 233.7},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"percent": 4, "deltaP": "4", "label": "(가)"},
+        {"percent": 5, "deltaP": "*x*", "label": "(나)"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [3, 5.5], "range": "plotX", "zero": false},
+    {"name": "y", "type": "ordinal", "domain": {"data": "points", "field": "deltaP"}, "range": [193.2, 85.5]}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.2,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "퍼센트 농도(%)", "dx": 0, "dy": 62, "fontSize": 25.9}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.2,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "Δ*P*\n(상댓값)", "dx": -52, "dy": 19, "fontSize": 25, "align": "center", "lineHeight": 30}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "percent"},
+      "y": {"scale": "y", "field": "deltaP"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 85}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 25},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": -16}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 25, "encode": {"fontSize": {"value": 27.4}, "baseline": {"value": "alphabetic"}}}},
+      "values": {"data": "points", "field": "percent"}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 4,
+          "encode": {"fontSize": {"value": 27.4}, "baseline": {"value": "alphabetic"}, "dy": {"value": 8.49}}
+        }
+      },
+      "values": "domain"
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 0.96, "strokeDash": [4.65, 3]}}}
+}

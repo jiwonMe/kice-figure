@@ -1,0 +1,121 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 수능 경제 7번. 가격과 수량의 관계를 표시한다. 수요·공급선은 인쇄된 양 끝의 값을 연결한다.",
+  "page": {"width": 357, "height": 318},
+  "plot": {"left": 74.95, "right": 283.63, "top": 71.35, "bottom": 279.2},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "market",
+      "values": [{"quantity": 0, "demand": 6, "supply": 0}, {"quantity": 600, "demand": 0, "supply": 6}]
+    },
+    {
+      "name": "guidePrices",
+      "values": [{"quantity": 100}, {"quantity": 200}, {"quantity": 300}],
+      "transform": [
+        {
+          "type": "formula",
+          "expr": "data('market')[0].demand + datum.quantity/data('market')[1].quantity * (data('market')[1].demand-data('market')[0].demand)",
+          "as": "high"
+        },
+        {
+          "type": "formula",
+          "expr": "data('market')[0].supply + datum.quantity/data('market')[1].quantity * (data('market')[1].supply-data('market')[0].supply)",
+          "as": "low"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "quantity", "type": "linear", "domain": {"data": "market", "field": "quantity"}, "range": "plotX"},
+    {"name": "price", "type": "linear", "domain": {"data": "market", "fields": ["demand", "supply"]}, "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 20},
+    "axis": {"domainWidth": 1.02},
+    "style": {
+      "kice:line": {"strokeWidth": 2.25},
+      "priceGrid": {"strokeWidth": 0.57, "strokeDash": [4.316, 1.92], "strokeDashOffset": 5.741},
+      "quantityGrid": {"strokeWidth": 1.31, "strokeDash": [5.943, 1.502], "strokeDashOffset": 1.34},
+      "kice:projection": {"stroke": "#222"}
+    }
+  },
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "values": {"data": "guidePrices", "field": "quantity"},
+      "parts": {
+        "labels": {
+          "gap": 0.5,
+          "encode": {"fontSize": {"value": 20}, "baseline": {"value": "alphabetic"}, "dy": {"value": 21.8}, "dx": {"value": 0.25}}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "price",
+      "orient": "left",
+      "parts": {
+        "labels": {"gap": 6, "encode": {"fontSize": {"value": 22}, "baseline": {"value": "alphabetic"}, "dy": {"value": 5.9}}}
+      },
+      "step": 1,
+      "excludeEndpoint": "min"
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "guidePrices"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "high"},
+      "projections": {"left": {"style": "priceGrid"}, "bottom": {"style": "quantityGrid"}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "guidePrices"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "low"},
+      "projections": {"left": {"style": "priceGrid"}}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "extend": {"end": 63.8},
+      "arrow": {"width": 8, "length": 13.5},
+      "origin": {"dx": -6.5, "dy": 21.25, "fontSize": 20.5},
+      "title": {"text": "수량(개)", "dx": 1.25, "dy": 22.25}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "extend": {"end": 62.2},
+      "arrow": {"width": 8, "length": 13.5},
+      "title": {"text": "가격\n(만 원)", "dx": -34.45, "dy": 18.5, "align": "center", "lineHeight": 24}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "market"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "supply"},
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "공급"},
+        "encode": {"align": {"value": "left"}, "dx": {"value": 4.5}, "dy": {"value": 3.75}, "fontSize": {"value": 20.6}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "market"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "demand"},
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "수요"},
+        "encode": {"align": {"value": "left"}, "dx": {"value": 4.5}, "dy": {"value": -6.25}, "fontSize": {"value": 20.6}}
+      }
+    }
+  ]
+}

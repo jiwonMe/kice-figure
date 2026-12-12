@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027-JUN-physics2-Q14-F02. 전압에 따른 전하량. 전압 2V₀에서 A와 B의 전하량은 각각 Q₀와 3Q₀이다. 직선 끝은 근삿값이다.",
+  "page": {"width": 321, "height": 342},
+  "plot": {"left": 109.85, "right": 235.8, "top": 61, "bottom": 250.2},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {"name": "A", "values": [{"voltageRatio": 0, "chargeRatio": 0}, {"voltageRatio": 2.375, "chargeRatio": 1.1875}]},
+    {"name": "B", "values": [{"voltageRatio": 0, "chargeRatio": 0}, {"voltageRatio": 2.375, "chargeRatio": 3.5625}]}
+  ],
+  "scales": [
+    {"name": "voltageRatio", "type": "linear", "domain": [0, 2], "range": "plotX"},
+    {"name": "chargeRatio", "type": "linear", "domain": [0, 3], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.22},
+    "style": {"kice:line": {"strokeWidth": 2.45}, "kice:grid": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]}}
+  },
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "voltageRatio",
+      "orient": "bottom",
+      "values": [2],
+      "parts": {
+        "grid": true,
+        "ticks": {"size": 8},
+        "labels": {
+          "gap": 0,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 28},
+            "text": {"value": "2*V*_0"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "chargeRatio",
+      "orient": "left",
+      "values": [1, 3],
+      "parts": {
+        "grid": true,
+        "ticks": {"size": 8},
+        "labels": {
+          "gap": 5,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 5},
+            "text": {"signal": "(datum.value == 1 ? '' : datum.value) + '*Q*_0'"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 75.7},
+      "origin": {"dx": -5, "dy": 27, "fontSize": 27},
+      "title": {"text": "전압", "dx": 4, "dy": 29, "fontSize": 24}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 52.5},
+      "title": {"text": "전하량", "dx": -7, "dy": 21, "fontSize": 24}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "A"},
+      "x": "voltageRatio",
+      "y": "chargeRatio",
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "A"},
+        "encode": {
+          "align": {"value": "left"},
+          "dx": {"value": 3},
+          "dy": {"value": 5},
+          "fontSize": {"value": 27},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "B"},
+      "x": "voltageRatio",
+      "y": "chargeRatio",
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "B"},
+        "encode": {
+          "align": {"value": "left"},
+          "dx": {"value": 4},
+          "dy": {"value": 6},
+          "fontSize": {"value": 27},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 211},
+          "y": {"value": 328},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 29},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

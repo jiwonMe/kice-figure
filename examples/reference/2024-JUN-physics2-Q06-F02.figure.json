@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-JUN-physics2-Q06-F02. 전압과 전류의 관계. Y는 12 V에서 2 A인 직선이며 오른쪽 끝은 근삿값이다.",
+  "page": {"width": 396, "height": 294},
+  "plot": {"left": 131.9, "right": 365.4, "top": 44.4, "bottom": 186.3},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [{"name": "Y", "values": [{"voltageV": 0, "currentA": 0}, {"voltageV": 13.15, "currentA": 2.191666666666667}]}],
+  "scales": [
+    {"name": "voltageV", "type": "linear", "domain": [0, 13.05], "range": "plotX"},
+    {"name": "currentA", "type": "linear", "domain": [0, 2.5], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.27},
+    "style": {"kice:line": {"strokeWidth": 2.45}, "kice:grid": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]}}
+  },
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "voltageV",
+      "orient": "bottom",
+      "step": 3,
+      "excludeEndpoint": "min",
+      "parts": {
+        "grid": true,
+        "ticks": {"size": 7},
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 24.5}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "currentA",
+      "orient": "left",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "grid": true,
+        "ticks": {"size": 7},
+        "labels": {"gap": 4, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 8}}}
+      }
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 12.6},
+      "origin": {"dx": -4, "dy": 24.5, "fontSize": 27},
+      "title": {"text": "전압(V)", "dx": 3, "dy": 55, "fontSize": 24}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 15.4},
+      "title": {"text": "전류\n(A)", "dx": -44, "dy": 20, "fontSize": 24, "align": "center", "lineHeight": 30}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "Y"},
+      "x": "voltageV",
+      "y": "currentA",
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "Y"},
+        "encode": {
+          "align": {"value": "left"},
+          "dx": {"value": 0},
+          "dy": {"value": 6},
+          "fontSize": {"value": 27},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 255},
+          "y": {"value": 278},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 29},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

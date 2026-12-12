@@ -10,7 +10,7 @@
     "style": {
       "number": {"fontSize": 27.5},
       "variable": {"font": "Latin Modern Math", "fontSize": 27},
-      "quantity": {"font": "AppleGothic", "fontSize": 23},
+      "quantity": {"font": "kice:gothic", "fontSize": 23},
       "unit": {"font": "SM JMyungJo Std", "fontSize": 26},
       "curve": {"stroke": "black", "strokeWidth": 2.7}
     }
@@ -19,9 +19,14 @@
     {
       "name": "wave",
       "transform": [
-        {"type": "sequence", "start": 0, "stop": {"signal": "lastTime + 1/64"}, "step": 0.015625, "as": "sample"},
-        {"type": "formula", "expr": "min(datum.sample, lastTime)", "as": "time"},
-        {"type": "formula", "expr": "sin(2 * PI * datum.time / period)", "as": "displacement"}
+        {
+          "type": "wave",
+          "start": 0,
+          "end": {"signal": "lastTime"},
+          "period": {"signal": "period"},
+          "phase": -0.25,
+          "as": ["time", "displacement"]
+        }
       ]
     }
   ],
@@ -30,7 +35,14 @@
     {"name": "displacement", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
   ],
   "marks": [
-    {"type": "plotAxis", "name": "timeAxis", "orient": "bottom", "arrow": true, "extend": {"end": 84.2}},
+    {
+      "type": "plotAxis",
+      "name": "timeAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 84.2},
+      "origin": {"name": "origin", "style": "number", "dx": -4.5, "fontSize": 26.5}
+    },
     {
       "type": "plotAxis",
       "name": "verticalAxis",
@@ -104,20 +116,6 @@
           "x": {"plot": "left", "offset": 261.5},
           "y": {"plot": "bottom", "offset": 28.83},
           "align": {"value": "center"}
-        }
-      }
-    },
-    {
-      "type": "text",
-      "name": "origin",
-      "style": "number",
-      "encode": {
-        "update": {
-          "text": {"value": "0"},
-          "x": {"plot": "left", "offset": -4.5},
-          "y": {"plot": "bottom", "offset": 8},
-          "align": {"value": "right"},
-          "fontSize": {"value": 26.5}
         }
       }
     }

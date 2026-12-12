@@ -1,0 +1,226 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 780, "height": 413},
+  "description": "2023-CSAT-hangukji-Q18-F01. 시기와 지역별 발생 일수. 막대 높이는 20일 눈금에서 판독한 근삿값이며 두 도표의 계열별 합은 반올림 차이가 있다.",
+  "typography": "kice-print",
+  "background": "white",
+  "marks": [
+    {
+      "type": "group",
+      "name": "periods",
+      "encode": {"update": {"x": {"value": 0}, "y": {"value": 0}}},
+      "data": [
+        {
+          "name": "days",
+          "values": [
+            {"category": "3~5월", "(다)": 16, "(나)": 0, "(가)": 19.4},
+            {"category": "6~8월", "(다)": 0, "(나)": 34, "(가)": 0},
+            {"category": "9~11월", "(다)": 1, "(나)": 1, "(가)": 27},
+            {"category": "12~2월", "(다)": 3, "(나)": 0, "(가)": 98}
+          ]
+        }
+      ],
+      "scales": [
+        {
+          "name": "category",
+          "type": "band",
+          "domain": {"data": "days", "field": "category"},
+          "range": "plotX",
+          "paddingInner": 0.55,
+          "paddingOuter": 0.275
+        },
+        {"name": "dayCount", "type": "linear", "domain": [0, 120], "range": "plotY"}
+      ],
+      "plot": {"left": 47.5, "right": 331.8, "top": 57.8, "bottom": 326.5},
+      "marks": [
+        {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.85}}}},
+        {
+          "type": "plotGuide",
+          "orient": "left",
+          "scale": "dayCount",
+          "parts": {
+            "labels": {"gap": 7, "encode": {"fontSize": {"value": 21}}},
+            "grid": {"encode": {"strokeDash": {"value": [4, 2]}, "stroke": {"value": "#444"}, "strokeWidth": {"value": 0.7}}}
+          },
+          "step": 20
+        },
+        {
+          "type": "plotGuide",
+          "orient": "bottom",
+          "scale": "category",
+          "parts": {
+            "labels": {"gap": 5, "encode": {"fontSize": {"value": 21}}},
+            "dividers": {"size": 5.6, "encode": {"stroke": {"value": "#333"}, "strokeWidth": {"value": 0.8}}}
+          },
+          "values": "domain"
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": 27},
+              "y": {"value": 38},
+              "text": {"value": "(일)"},
+              "fontSize": {"value": 19},
+              "align": {"value": "center"},
+              "baseline": {"value": "middle"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": 190},
+              "y": {"value": 20},
+              "text": {"value": "〈시기별 발생 일수〉"},
+              "fontSize": {"value": 19},
+              "align": {"value": "center"},
+              "baseline": {"value": "middle"}
+            }
+          }
+        },
+        {
+          "type": "barSeries",
+          "from": {"data": "days"},
+          "category": {"scale": "category", "field": "category"},
+          "valueScale": "dayCount",
+          "series": [
+            {"field": "(다)", "fill": "white"},
+            {"field": "(나)", "fill": "#7d7d7d"},
+            {"field": "(가)", "fill": "white", "pattern": {"type": "hatch", "spacing": 7.8, "angle": 45, "strokeWidth": 1.1}}
+          ],
+          "stroke": "#161616",
+          "strokeWidth": 0.85,
+          "legend": {
+            "x": 360.5,
+            "y": 135,
+            "columns": 1,
+            "columnWidths": [65],
+            "columnGap": 0,
+            "rowHeight": 39.2,
+            "fontSize": 24,
+            "padding": 9.5,
+            "paddingY": 0,
+            "symbolWidth": 20.5,
+            "symbolHeight": 17.4,
+            "frame": true,
+            "gap": 6,
+            "reverse": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "areas",
+      "encode": {"update": {"x": {"value": 439}, "y": {"value": 0}}},
+      "data": [
+        {
+          "name": "days",
+          "values": [
+            {"category": "A", "(다)": 9, "(나)": 12.3, "(가)": 54.3},
+            {"category": "B", "(다)": 6.6, "(나)": 2.8, "(가)": 83.5},
+            {"category": "C", "(다)": 5.4, "(나)": 19, "(가)": 7.1}
+          ]
+        }
+      ],
+      "scales": [
+        {
+          "name": "category",
+          "type": "band",
+          "domain": {"data": "days", "field": "category"},
+          "range": "plotX",
+          "paddingInner": 0.67,
+          "paddingOuter": 0.335
+        },
+        {"name": "dayCount", "type": "linear", "domain": [0, 120], "range": "plotY"}
+      ],
+      "plot": {"left": 47.5, "right": 331.8, "top": 57.8, "bottom": 326.5},
+      "marks": [
+        {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.85}}}},
+        {
+          "type": "plotGuide",
+          "orient": "left",
+          "scale": "dayCount",
+          "parts": {
+            "labels": {"gap": 7, "encode": {"fontSize": {"value": 21}}},
+            "grid": {"encode": {"strokeDash": {"value": [4, 2]}, "stroke": {"value": "#444"}, "strokeWidth": {"value": 0.7}}}
+          },
+          "step": 20
+        },
+        {
+          "type": "plotGuide",
+          "orient": "bottom",
+          "scale": "category",
+          "parts": {
+            "labels": {"gap": 5, "encode": {"fontSize": {"value": 21}}},
+            "dividers": {"size": 5.6, "encode": {"stroke": {"value": "#333"}, "strokeWidth": {"value": 0.8}}}
+          },
+          "values": "domain"
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": 27},
+              "y": {"value": 38},
+              "text": {"value": "(일)"},
+              "fontSize": {"value": 19},
+              "align": {"value": "center"},
+              "baseline": {"value": "middle"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": 190},
+              "y": {"value": 20},
+              "text": {"value": "〈지역별 발생 일수〉"},
+              "fontSize": {"value": 19},
+              "align": {"value": "center"},
+              "baseline": {"value": "middle"}
+            }
+          }
+        },
+        {
+          "type": "barSeries",
+          "from": {"data": "days"},
+          "category": {"scale": "category", "field": "category"},
+          "valueScale": "dayCount",
+          "series": [
+            {"field": "(다)", "fill": "white"},
+            {"field": "(나)", "fill": "#7d7d7d"},
+            {"field": "(가)", "fill": "white", "pattern": {"type": "hatch", "spacing": 7.8, "angle": 45, "strokeWidth": 1.1}}
+          ],
+          "stroke": "#161616",
+          "strokeWidth": 0.85
+        }
+      ]
+    },
+    {
+      "type": "footnotes",
+      "x": 49,
+      "y": 377,
+      "entries": ["시기별 발생 일수는 A~C의 시기별 발생 일수를 각각 합산한 것임.", "1991~2020년의 평년값임."],
+      "fontSize": 17.5,
+      "lineHeight": 21.8
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 773},
+          "y": {"value": 392},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 17},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    }
+  ]
+}

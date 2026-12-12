@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 651, "height": 258},
+  "description": "2024-CSAT-chem1-Q05-F01 · 전자 껍질의 점유 수와 이온의 전하로 전자 배치 모형을 그린다.",
+  "marks": [
+    {
+      "type": "electronShell",
+      "x": 327.2,
+      "y": 108.7,
+      "radius": 30.85,
+      "pitch": 30.8,
+      "electronRadius": 5.1,
+      "nucleusRadius": 11,
+      "strokeWidth": 1.2,
+      "brackets": false,
+      "fontSize": 25,
+      "labelSize": 28.7,
+      "labelGap": 20.95,
+      "shells": [2, 8],
+      "atoms": [
+        {"label": {"text": "X"}, "charge": 1},
+        {"label": {"text": "Y"}, "charge": -2, "gapBefore": 90.8},
+        {"shells": [2, 8, 8], "label": {"text": "Z"}, "charge": -2, "gapBefore": 99.4}
+      ],
+      "atomGap": 95.1
+    }
+  ]
+}

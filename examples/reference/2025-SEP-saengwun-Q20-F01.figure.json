@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025학년도 9월 생활과 윤리 20번. 세 기준의 낮음·높음 조합에 대한 입장 후보점을 표시한다.",
+  "page": {"width": 735, "height": 263},
+  "data": [
+    {
+      "name": "positions",
+      "values": [
+        {"x": 0, "y": 1, "z": 1, "name": "㉠"},
+        {"x": 0, "y": 0, "z": 1, "name": "㉡", "dx": 17, "dy": 16},
+        {"x": 1, "y": 0, "z": 1, "name": "㉢"},
+        {"x": 1, "y": 0, "z": 0, "name": "㉣", "dx": 18, "dy": -16},
+        {"x": 0, "y": 1, "z": 0, "name": "㉤"}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "ordinalCube",
+      "x": 122.906,
+      "y": 222.557,
+      "size": 96.985,
+      "depthX": 48.969,
+      "depthY": 37.354,
+      "from": {"data": "positions"},
+      "xField": "x",
+      "yField": "y",
+      "zField": "z",
+      "labelField": "name",
+      "fontSize": 20.33,
+      "legend": {
+        "x": 311.5,
+        "y": 54.5,
+        "width": 412,
+        "height": 168,
+        "criteria": {
+          "x": "대북 지원이 한 민족으로서의 당위임을 강조\n하는 정도",
+          "y": "대북 지원을 통한 분단 비용 절감 효과를 강조\n하는 정도",
+          "z": "대북 지원이 인도주의적 동기에서 비롯되어야\n함을 강조하는 정도"
+        },
+        "fontSize": 19.275,
+        "padding": 10,
+        "paddingY": 11.62,
+        "indent": 62.5,
+        "lineHeight": 25.7,
+        "justify": true
+      },
+      "dxField": "dx",
+      "dyField": "dy"
+    }
+  ]
+}

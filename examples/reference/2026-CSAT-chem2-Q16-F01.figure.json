@@ -102,7 +102,7 @@
           "y": {"value": 277.2},
           "fontSize": {"value": 24.1},
           "align": {"value": "right"},
-          "font": {"value": "AppleGothic"}
+          "font": {"value": "kice:gothic"}
         }
       }
     },
@@ -156,7 +156,7 @@
           "text": {"value": "의"},
           "fontSize": {"value": 23.9},
           "align": {"value": "left"},
-          "font": {"value": "AppleGothic"}
+          "font": {"value": "kice:gothic"}
         }
       }
     },

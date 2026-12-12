@@ -111,33 +111,26 @@
       "font": "kice:gothic"
     },
     {
-      "type": "path",
-      "name": "categoryBrackets",
-      "from": {"data": "cells"},
-      "encode": {
-        "update": {
-          "x": {"scale": "cell", "field": "cell"},
-          "y": {"plot": "bottom", "offset": 3.55},
-          "path": {"signal": "\"M0,0v4.35h\"+bandwidth(\"cell\")+\"v-4.35\""},
-          "stroke": {"value": "#262626"},
-          "strokeWidth": {"value": 0.75}
-        }
-      }
-    },
-    {
       "type": "plotGuide",
-      "name": "categories",
-      "part": "labels",
       "orient": "bottom",
       "scale": "cell",
       "values": "domain",
-      "gap": 33.9,
-      "encode": {
-        "update": {
-          "baseline": {"value": "alphabetic"},
-          "font": {"value": "kice:serif"},
-          "fontSize": {"value": 30.25},
-          "dx": {"value": -0.25}
+      "parts": {
+        "brackets": {
+          "name": "categoryBrackets",
+          "gap": 3.55,
+          "size": 4.35,
+          "encode": {"stroke": {"value": "#262626"}, "strokeWidth": {"value": 0.75}}
+        },
+        "labels": {
+          "name": "categories",
+          "gap": 33.9,
+          "encode": {
+            "baseline": {"value": "alphabetic"},
+            "font": {"value": "kice:serif"},
+            "fontSize": {"value": 30.25},
+            "dx": {"value": -0.25}
+          }
         }
       }
     },

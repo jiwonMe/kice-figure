@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 170},
+  "description": "2024-CSAT-kyungje-Q05-T01 · 가격별 시장 공급량과 사회적 편익을 반영한 수요량",
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 5.5,
+      "width": 723,
+      "snap": true,
+      "rowHeight": 42,
+      "fontSize": 24,
+      "columns": [{"width": 234}],
+      "lineHeight": 31.92,
+      "rows": [
+        {"cells": ["가격(만 원)", 5, 6, 7, 8, 9, 10], "dy": -1.5},
+        {"cells": ["시장 공급량(개)", 40, 50, 60, 70, 80, 90]},
+        {"cells": ["사회적 편익이\n반영된 수요량(개)", 90, 80, 70, 60, 50, 40], "height": 74}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

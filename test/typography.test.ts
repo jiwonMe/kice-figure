@@ -36,6 +36,38 @@ async function render(spec: Spec): Promise<string> {
   }
 }
 
+test("static SVG retains Vega's laid-out labels and author-hidden text without duplicate measuring layers", async () => {
+  const figure: FigureSpec = {
+    figureVersion: 1, width: 320, height: 200,
+    data: [{name: "rows", values: [{id: "A", n: 2, m: 3}]}],
+    scales: [{name: "slot", type: "band", domain: ["A"], range: [0, 100]},
+      {name: "value", type: "linear", domain: [0, 5], range: [0, 80]}],
+    marks: [
+      {type: "sarcomere", x: 15, y: 20, width: 100, height: 40, thin: .4, thick: .6, endLabels: ["왼끝", "오른끝"]},
+      {type: "group", marks: [
+        {type: "barSeries", from: {data: "rows"}, category: {scale: "slot", field: "id"}, valueScale: "value",
+          series: [{field: "n", label: "화학 제품"}, {field: "m", label: "기타"}], legend: {x: 10, y: 80}},
+        {type: "table", x: 10, y: 20, columns: [{width: 24}],
+          rows: [{cells: [{text: "긴 문자열", fit: true}]}, {cells: [{text: "가", font: "serif", fit: true}]}]},
+        {type: "ordinalCube", x: 60, y: 80, size: 30, from: {data: "rows"},
+          xField: "n", yField: "n", zField: "m", labelField: "id",
+          legend: {x: 150, y: 10, width: 130, criteria: {x: "높은 값", y: "기준", z: "값의 차이"}}}
+      ]},
+      {...textMark("저자 메모", {opacity: {value: 0}}), name: "__kice_endText_0", aria: false, interactive: false}
+    ]
+  };
+  const spec = compileFigure(figure);
+  const live = elements(documentOf(await render(spec)), "text");
+  const saved = elements(documentOf(await renderSVG(JSON.parse(JSON.stringify(spec)))), "text");
+  assert.ok(live.length > saved.length);
+  assert.deepEqual(saved.map(label => label.toString()), live
+    .filter(label => label.getAttribute("opacity") !== "0" || label.textContent === "저자 메모")
+    .map(label => label.toString()));
+  for (const label of ["왼끝", "오른끝", "화학 제품", "기타", "긴 문자열", "가", "저자 메모"]) {
+    assert.equal(saved.filter(node => node.textContent === label).length, 1, label);
+  }
+});
+
 test("print typography compiles to standard Vega families and preserves author overrides", async () => {
   const original: Spec = {
     width: 140, height: 40, usermeta: {edition: 5},
@@ -52,8 +84,8 @@ test("print typography compiles to standard Vega families and preserves author o
   assert.ok(style && spec.config?.text);
   assert.equal(style["guide-title"].font, "Georgia");
   assert.equal(spec.config.text.fill, "navy");
-  assert.match(printFont(spec), /^SM JGothic Std,/);
-  assert.match(String(style["guide-label"].font), /^SM JGothic Std,/);
+  assert.match(printFont(spec), /^SM JGothic10 Std, AppleGothic, Pretendard,/);
+  assert.match(String(style["guide-label"].font), /^SM JGothic10 Std, AppleGothic, Pretendard,/);
   const group = spec.marks?.[0];
   assert.ok(group?.type === "group" && group.marks);
   const [serif, math] = group.marks;
@@ -72,6 +104,23 @@ test("print typography compiles to standard Vega families and preserves author o
   assert.match(await render(spec), /font-family="SM JMyungJo Std,/);
 });
 
+test("gothicFont selects the document's Hangul face without changing math, numbers or handwriting", async () => {
+  await Promise.all(["Toss Product Sans", "Pretendard"].map(async gothicFont => {
+    const spec = compileFigure({figureVersion: 1, page: {width: 400, height: 100},
+      typography: {preset: "kice-print", gothicFont, numberFont: "Georgia"},
+      marks: [textMark("농도 2"), textMark("제목", {font: {value: "kice:gothic"}}),
+        textMark("42"), textMark("손글씨", {font: {value: "Nanum GgocNaeEum"}})]});
+    const [mixed, title, digits, handwriting] = elements(documentOf(await renderSVG(JSON.parse(JSON.stringify(spec)))), "text");
+    const [hangul, math] = elements(mixed, "tspan");
+    assert.equal(attribute(hangul, "font-family").split(",")[0], gothicFont);
+    assert.match(attribute(math, "font-family"), /^Latin Modern Math,/);
+    assert.equal(attribute(title, "font-family").split(",")[0], gothicFont);
+    assert.equal(attribute(digits, "font-family"), "Georgia");
+    assert.equal(attribute(handwriting, "font-family"), "Nanum GgocNaeEum");
+  }));
+  assert.throws(() => compileFigure({figureVersion: 1, typography: {preset: "kice-print", gothicFont: " "}}), TypeError);
+});
+
 test("Gothic Hangul, serif identifiers and math numerals use their own runs in SVG", async () => {
   const spec = configureTypography({width: 140, height: 50,
     marks: [textMark("(가) 농도 34.8% ㉠Ⅰ"), textMark("㉠"),
@@ -88,13 +137,14 @@ test("Gothic Hangul, serif identifiers and math numerals use their own runs in S
   assert.match(attribute(runFor("(가)"), "font-family"), /^SM JMyungJo Std,/);
   assert.match(attribute(runFor("㉠"), "font-family"), /^SM JMyungJo Std,/);
   assert.match(attribute(runFor("Ⅰ"), "font-family"), /^SM JMyungJo Std,/);
-  assert.match(attribute(runFor("농도"), "font-family"), /^SM JGothic Std,/);
-  assert.equal(runFor("농도").getAttribute("baseline-shift"), "-0.05em");
+  assert.match(attribute(runFor("농도"), "font-family"), /^SM JGothic10 Std, AppleGothic, Pretendard,/);
+  assert.equal(runFor("농도").hasAttribute("baseline-shift"), false);
   assert.match(attribute(runFor("34.8%"), "font-family"), /^Latin Modern Math,/);
-  assert.match(attribute(elements(unit, "tspan")[0], "font-family"), /^SM JGothic Std,/);
+  assert.match(attribute(elements(unit, "tspan")[0], "font-family"), /^SM JGothic10 Std,/);
   assert.equal(runFor("34.8%").getAttribute("letter-spacing"), "-0.03em");
   assert.match(attribute(mixed, "transform"), /scale\(0.92,1\)$/);
   assert.doesNotMatch(attribute(circled, "transform"), /scale/);
+  assert.match(attribute(circled, "font-family"), /^SM JMyungJo/);
   assert.equal(mixed.textContent, "(가) 농도 34.8% ㉠Ⅰ");
   assert.equal(explicit.toString(), elements(documentOf(originalSvg), "text")[2].toString());
 });
@@ -108,27 +158,47 @@ test("rotated multiline text retains its anchor and line positions while setting
   ]}, "kice-print");
   const raw = await render(spec);
   const [before] = elements(documentOf(raw), "text");
-  const [after] = elements(documentOf(applyTypography(raw, spec)), "text");
-  assert.equal(after.getAttribute("transform"), before.getAttribute("transform") + " scale(0.92,1)");
-  assert.equal(after.getAttribute("text-anchor"), "middle");
-  const lines = Array.from(after.children);
-  assert.equal(lines.length, after.childNodes.length);
+  const output = documentOf(applyTypography(raw, spec));
+  const transform = attribute(before, "transform") + " scale(0.92,1)";
+  const block = elements(output, "g").find(group => group.getAttribute("transform") === transform)!;
+  const lines = Array.from(block.children);
   assert.deepEqual(lines.map(line => line.textContent), ["X𝑎Y", "YZ𝑏", "X𝑏Z", "𝑎2", "질량 m"]);
-  assert.deepEqual(lines.map(line => line.getAttribute("dy")), [null, "13", "13", "13", "13"]);
-  assert.deepEqual(lines.map(line => line.getAttribute("x")), [null, "0", "0", "0", "0"]);
-  for (const line of lines.slice(0, 3)) {
-    const sub = elements(line, "tspan").find(span => span.getAttribute("font-size") === "72%");
-    assert.ok(sub);
-    assert.match(attribute(sub, "font-family"), /^Latin Modern Math,/);
-    assert.match(attribute(sub, "baseline-shift"), /^-/);
+  assert.equal(attribute(lines[4], "text-anchor"), "middle");
+  assert.equal(attribute(lines[4], "y"), "52");
+  for (const [index, line] of lines.slice(0, 4).entries()) {
+    const runs = elements(line, "text");
+    const script = runs[1];
+    assert.match(attribute(script, "font-family"), /^Latin Modern Math/);
+    assert.ok(parseFloat(attribute(script, "font-size")) < parseFloat(attribute(runs[0], "font-size")));
+    assert.ok(index === 3 ? Number(attribute(script, "y")) < Number(attribute(runs[0], "y"))
+      : Number(attribute(script, "y")) > Number(attribute(runs[0], "y")));
   }
-  const super2 = elements(lines[3], "tspan").find(span => span.textContent === "2");
-  assert.ok(super2);
-  assert.ok(parseFloat(attribute(super2, "baseline-shift")) > 0);
   const mixedItalic = elements(lines[4], "tspan").find(span => span.textContent === "m");
   assert.ok(mixedItalic);
   assert.equal(mixedItalic.getAttribute("font-style"), "italic");
   assert.match(attribute(mixedItalic, "font-family"), /^STIX Two Text,/);
+});
+
+test("each line retains its editable text, right anchor and spacing through an empty line", async () => {
+  const native: Spec = {marks: [textMark(["하나", "", "셋"], {font: {value: "Georgia"},
+    x: {value: 90}, y: {value: 17}, align: {value: "right"}, lineHeight: {value: 18.5},
+    description: {value: "세 줄"}}), textMark("기존 글꼴", {font: {value: "Georgia"}})]};
+  for (const spec of [native, configureTypography(native, "kice-print")]) {
+    const raw = documentOf(await render(spec));
+    const output = documentOf(await renderSVG(spec));
+    const [first, empty, last, single] = elements(output, "text");
+    assert.deepEqual([first, empty, last].map(line => [line.textContent, line.getAttribute("x"), line.getAttribute("y")]),
+      [["하나", "0", "0"], ["", "0", "18.5"], ["셋", "0", "37"]]);
+    const block = first.parentNode as Element;
+    assert.equal(attribute(block, "transform"), attribute(elements(raw, "text")[0], "transform"));
+    assert.equal(attribute(block, "aria-label"), "세 줄");
+    for (const line of [first, empty, last]) {
+      assert.equal(attribute(line, "text-anchor"), "end");
+      assert.equal(attribute(line, "font-family"), "Georgia");
+      assert.equal(line.getAttribute("aria-label"), null);
+    }
+    assert.equal(single.toString(), elements(raw, "text")[1].toString());
+  }
 });
 
 test("native Vega bypasses typography and unsupported presets report an error", async () => {
@@ -154,7 +224,7 @@ test("a print view uses the same glyph runs for SVG and measured advance", async
     await withTypographyMeasurement(spec, async () => {
       const value = textMetrics.width(item, "농도 X_{a}");
       assert.deepEqual(calls, [
-        ["SM JGothic Std", "농도 ", 20], ["Latin Modern Math", "X", 20],
+        ["SM JGothic10 Std", "농도 ", 20], ["Latin Modern Math", "X", 20],
         ["STIX Two Text", "a", 20 * 0.72]
       ]);
       assert.ok(Math.abs(value - (60 + 20 * 0.97 + 14.4 * 0.97) * 0.92) < 1e-8);
@@ -166,6 +236,21 @@ test("a print view uses the same glyph runs for SVG and measured advance", async
     assert.equal(textMetrics.width, hook);
   } finally {
     textMetrics.width = original;
+  }
+});
+
+test("canvas measures a family containing a number independently of the preceding font", async t => {
+  if (textMetrics.width !== textMetrics.measureWidth) return t.skip("Canvas measurement is unavailable");
+  const font = '"Uninstalled Font, 2", Bodoni 72, serif';
+  const quoted = '"Uninstalled Font, 2", "Bodoni 72", serif';
+  for (const [index, size] of [37.125, 42.125].entries()) {
+    const settings = configureTypography({marks: [textMark("XYZ", {font: {value: font}})]}, "kice-print");
+    const item = {font, fontSize: size};
+    const expected = textMetrics.measureWidth({...item, font: quoted}, "XYZ");
+    textMetrics.measureWidth({font: "monospace", fontSize: 6 + index}, "warm canvas " + index);
+    const actual = await withTypographyMeasurement(settings, () => textMetrics.width(item, "XYZ"));
+    assert.equal(actual, expected);
+    assert.equal(attribute(elements(documentOf(await renderSVG(settings)), "text")[0], "font-family"), font);
   }
 });
 
@@ -181,19 +266,24 @@ test("numberFont applies to complete numeric labels after data encodings and fon
       textMark("12345", {limit: {value: 8}}), textMark("12345개", {limit: {value: 8}})
     ]}]
   }, {preset: "kice-print", numberFont: font});
-  const nodes = elements(documentOf(await renderSVG(spec)), "text");
-  for (const index of [0, 1, 2, 3, 9]) {
-    assert.equal(attribute(nodes[index], "font-family"), font);
-    assert.doesNotMatch(attribute(nodes[index], "transform"), /scale/);
+  const doc = documentOf(await renderSVG(spec));
+  const marks = elements(doc, "g").filter(mark => mark.getAttribute("class")?.includes("mark-text"));
+  const [data, number, twoLines, mixed, formula, circled, mathMark, override, shortNumber, shortUnit] = marks;
+  for (const group of [data, number, twoLines, shortNumber]) {
+    for (const node of elements(group, "text")) {
+      assert.equal(attribute(node, "font-family"), font);
+      assert.doesNotMatch(node.getAttribute("transform") ?? "", /scale/);
+    }
   }
-  assert.match(nodes[9].textContent!, /…/);
-  assert.match(attribute(elements(nodes[4], "tspan")[0], "font-family"), /^SM JGothic/);
-  assert.match(attribute(elements(nodes[5], "tspan")[1], "font-family"), /^Latin Modern Math/);
-  assert.match(attribute(elements(nodes[6], "tspan")[0], "font-family"), /^SM JMyungJo/);
-  assert.match(attribute(nodes[7], "font-family"), /^Latin Modern Math/);
-  assert.match(attribute(nodes[7], "transform"), /scale/);
-  assert.equal(attribute(nodes[8], "font-family"), "Georgia");
-  assert.notEqual(attribute(nodes[10], "font-family"), font);
+  assert.deepEqual(elements(twoLines, "text").map(line => line.textContent), ["+2", ".5"]);
+  assert.match(shortNumber.textContent!, /…/);
+  assert.match(attribute(elements(mixed, "tspan")[0], "font-family"), /^SM JGothic10 Std,/);
+  assert.match(attribute(elements(formula, "text")[1], "font-family"), /^Latin Modern Math/);
+  assert.match(attribute(elements(circled, "text")[0], "font-family"), /^SM JMyungJo/);
+  assert.match(attribute(elements(mathMark, "text")[0], "font-family"), /^Latin Modern Math/);
+  assert.match(attribute(elements(mathMark, "text")[0], "transform"), /scale/);
+  assert.equal(attribute(elements(override, "text")[0], "font-family"), "Georgia");
+  assert.notEqual(attribute(elements(shortUnit, "text")[0], "font-family"), font);
   const alias = configureTypography({marks: [textMark("24")]}, {preset: "kice-print", numberFont: "kice:serif"});
   const [aliased] = elements(documentOf(await renderSVG(alias)), "text");
   assert.match(attribute(aliased, "font-family"), /^SM JMyungJo Std,/);
@@ -280,14 +370,14 @@ test("concurrent documents keep their own subscript size and vertical offset", a
       const width = textMetrics.width(item, "X_{a}Y");
       assert.equal(width, textMetrics.width(item, "X_aY"));
       const svg = applyTypography(await render(spec), spec);
-      const sub = elements(documentOf(svg), "tspan").find(el => el.textContent === "𝑎");
+      const sub = elements(documentOf(svg), "text").find(el => el.textContent === "𝑎");
       assert.ok(sub);
-      return [width, attribute(sub, "font-size"), parseFloat(attribute(sub, "baseline-shift"))] as const;
+      return [width, parseFloat(attribute(sub, "font-size")), Number(attribute(sub, "y"))] as const;
     })));
     assert.ok(outputs[0][0] > outputs[1][0]);
-    assert.equal(outputs[0][1], "72%");
-    assert.equal(outputs[1][1], "55%");
-    assert.ok(outputs[0][2] < outputs[1][2]);
+    assert.ok(Math.abs(outputs[0][1] - 11 * .72) < .001);
+    assert.ok(Math.abs(outputs[1][1] - 11 * .55) < .001);
+    assert.ok(outputs[0][2] > outputs[1][2]);
     assert.equal(textMetrics.width, textMetrics.estimateWidth);
   } finally {
     textMetrics.width = original;

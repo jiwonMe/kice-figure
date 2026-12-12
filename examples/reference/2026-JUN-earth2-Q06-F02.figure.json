@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 792, "height": 288},
+  "description": "2026-JUN-earth2-Q06-F02. 온도계 높이별 초기와 3분 후 온도. 가로축 눈금에서 0.1℃ 단위로 근사했으며 미지의 표시는 비워 두었다.",
+  "plot": {"left": 91, "top": 11.95, "right": 537.45, "bottom": 214.72},
+  "data": [
+    {
+      "name": "legendItems",
+      "values": [
+        {"category": "초기  Ⅰ, Ⅱ 온도", "x": 574, "y": 70.4},
+        {"category": "3분 후 (㉡) 온도", "x": 574, "y": 114.2},
+        {"category": "3분 후 (　 ) 온도", "x": 574, "y": 157.9}
+      ]
+    },
+    {
+      "name": "points",
+      "values": [
+        {"temperature": 25.2, "heightCm": 15, "category": "초기  Ⅰ, Ⅱ 온도"},
+        {"temperature": 25.2, "heightCm": 9, "category": "초기  Ⅰ, Ⅱ 온도"},
+        {"temperature": 25.2, "heightCm": 3, "category": "초기  Ⅰ, Ⅱ 온도"},
+        {"temperature": 27.8, "heightCm": 15, "category": "3분 후 (㉡) 온도"},
+        {"temperature": 28.1, "heightCm": 9, "category": "3분 후 (㉡) 온도"},
+        {"temperature": 28.7, "heightCm": 3, "category": "3분 후 (㉡) 온도"},
+        {"temperature": 25, "heightCm": 15, "category": "3분 후 (　 ) 온도"},
+        {"temperature": 24.7, "heightCm": 9, "category": "3분 후 (　 ) 온도"},
+        {"temperature": 23.1, "heightCm": 3, "category": "3분 후 (　 ) 온도"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [23, 29], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 17.72], "range": "plotY", "zero": false},
+    {
+      "name": "pointGlyph",
+      "type": "ordinal",
+      "domain": {"data": "legendItems", "field": "category"},
+      "range": ["circle", "square", "triangle-up"]
+    },
+    {
+      "name": "pointTone",
+      "type": "ordinal",
+      "domain": {"data": "legendItems", "field": "category"},
+      "range": ["black", "#999", "white"]
+    },
+    {
+      "name": "pointSize",
+      "type": "ordinal",
+      "domain": {"data": "legendItems", "field": "category"},
+      "range": [106, 132, 196]
+    }
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.17}}}},
+    {"type": "plotGuide", "scale": "x", "orient": "bottom", "parts": {"grid": true}, "step": 1, "interior": true},
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 27.2, "encode": {"fontSize": {"value": 27.5}, "baseline": {"value": "alphabetic"}}}},
+      "values": [23, 24, 25, 26, 27, 28, 29]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "grid": true,
+        "labels": {
+          "gap": 6,
+          "encode": {"fontSize": {"value": 27.5}, "baseline": {"value": "alphabetic"}, "dy": {"value": 10.5}}
+        }
+      },
+      "values": [3, 9, 15]
+    },
+    {
+      "type": "verticalText",
+      "text": "온도계 높이",
+      "x": 37.4,
+      "y": 55,
+      "fontSize": 24,
+      "lineHeight": 23,
+      "wordGap": 12,
+      "suffix": {"text": "(cm)", "fontSize": 26, "gap": 23.5}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 314},
+          "y": {"value": 273},
+          "text": {"value": "온도(℃)"},
+          "fontSize": {"value": 24.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 554.7},
+          "y": {"value": 45.4},
+          "x2": {"value": 783.4},
+          "y2": {"value": 181.4},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.16},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {"field": "x"},
+          "y": {"field": "y"},
+          "shape": {"scale": "pointGlyph", "field": "category"},
+          "fill": {"scale": "pointTone", "field": "category"},
+          "size": {"scale": "pointSize", "field": "category"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.16}
+        }
+      },
+      "from": {"data": "legendItems"}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"field": "x"},
+          "y": {"field": "y"},
+          "text": {"field": "category"},
+          "fontSize": {"value": 24.2},
+          "align": {"value": "left"},
+          "dx": {"value": 16.3},
+          "dy": {"value": 8.6}
+        }
+      },
+      "from": {"data": "legendItems"}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "temperature"},
+      "y": {"scale": "y", "field": "heightCm"},
+      "points": {
+        "encode": {
+          "size": {"scale": "pointSize", "field": "category"},
+          "shape": {"scale": "pointGlyph", "field": "category"},
+          "fill": {"scale": "pointTone", "field": "category"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.16}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:grid": {"stroke": "black", "strokeWidth": 1.01, "strokeDash": [4.8, 2.85]}}}
+}

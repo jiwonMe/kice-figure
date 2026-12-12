@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-JUN-biology1-Q07-F01. 혈중 티록신 농도에 따른 물질대사량. 눈금 없는 두 축의 곡선 범위를 상대 단위로 나타내고 대표값 사이를 보간했다.",
+  "page": {"width": 294, "height": 246},
+  "plot": {"left": 67.7, "right": 270.5, "top": 34.5, "bottom": 180},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "대사량",
+      "values": [
+        {"relativeConcentration": 0.006, "relativeMetabolism": 0.12},
+        {"relativeConcentration": 0.05, "relativeMetabolism": 0.305},
+        {"relativeConcentration": 0.12, "relativeMetabolism": 0.472},
+        {"relativeConcentration": 0.22, "relativeMetabolism": 0.61},
+        {"relativeConcentration": 0.4, "relativeMetabolism": 0.731},
+        {"relativeConcentration": 0.7, "relativeMetabolism": 0.883},
+        {"relativeConcentration": 1, "relativeMetabolism": 1}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "relativeConcentration", "type": "linear", "domain": [0, 1], "range": "plotX"},
+    {"name": "relativeMetabolism", "type": "linear", "domain": [0, 1], "range": "plotY"}
+  ],
+  "config": {"text": {"fontSize": 27}, "axis": {"domainWidth": 1.35}, "style": {"kice:line": {"strokeWidth": 2.38}}},
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 11.9},
+      "origin": {"dx": -6, "dy": 21, "fontSize": 27},
+      "title": {"text": "혈중 티록신 농도\n(상댓값)", "dx": 1, "dy": 27, "fontSize": 24.8, "lineHeight": 27}
+    },
+    {"type": "plotAxis", "orient": "left", "arrow": true, "extend": {"end": 18.5}},
+    {"type": "verticalText", "text": "물질대사량", "x": 22, "y": 35, "fontSize": 24, "lineHeight": 24},
+    {"type": "verticalText", "text": "상댓값", "x": 47, "y": 43, "fontSize": 24, "lineHeight": 24, "parentheses": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "대사량"},
+      "x": "relativeConcentration",
+      "y": "relativeMetabolism",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}}
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-SEP-sahoe-Q15-T01. A, B, C 수혜자와 3중 수혜자 및 비수혜자의 비율. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 135},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 36.5,
+      "fontSize": 25,
+      "columns": [{"width": 142}, {"width": 142}, {"width": 142}, {"width": 141}, {"width": 156}],
+      "rows": [
+        {"cells": ["A 수혜자", "B 수혜자", "C 수혜자", "3중 수혜자", {"text": "비(非)수혜자", "fit": true}]},
+        {"height": 46, "cells": [70, 19, 12, 2, 8], "dy": -1, "fontSize": 24}
+      ],
+      "caption": {"text": "(단위 : %)", "fontSize": 21.8, "align": "right", "gap": 9.34},
+      "dy": -0.7,
+      "rowHeight": 47
+    }
+  ]
+}

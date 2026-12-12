@@ -1,0 +1,206 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 692, "height": 437},
+  "description": "2026-SEP-segyeji-Q11-F01. 오스트레일리아의 전체 수출액 및 수입액 중 국가별 비율. 값은 10% 눈금으로 추정했다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 136.9, "right": 629.1, "top": 8.2, "bottom": 333.3},
+  "data": [
+    {
+      "name": "breakdown",
+      "values": [
+        {"country": "영국", "share": 38.8, "year": "1950년", "flow": "수출"},
+        {"country": "A", "share": 9.1, "year": "1950년", "flow": "수출"},
+        {"country": "프랑스", "share": 8.7, "dy": 35.5, "dx": 10, "year": "1950년", "flow": "수출"},
+        {"country": "기타", "share": 43.4, "year": "1950년", "flow": "수출"},
+        {"country": "영국", "share": 55.5, "year": "1950년", "flow": "수입"},
+        {"country": "A", "share": 9.1, "year": "1950년", "flow": "수입"},
+        {"country": "인도", "share": 5, "dy": 36, "dx": 10, "year": "1950년", "flow": "수입"},
+        {"country": "기타", "share": 30.4, "year": "1950년", "flow": "수입"},
+        {"country": "B", "share": 40.8, "year": "2020년", "flow": "수출"},
+        {"country": "C", "share": 12.6, "year": "2020년", "flow": "수출"},
+        {"country": "대한민국", "share": 6.5, "dy": 36, "dx": 9, "year": "2020년", "flow": "수출"},
+        {"country": "기타", "share": 40.1, "year": "2020년", "flow": "수출"},
+        {"country": "B", "share": 29.2, "year": "2020년", "flow": "수입"},
+        {"country": "A", "share": 11.9, "year": "2020년", "flow": "수입"},
+        {"country": "C", "share": 6.1, "year": "2020년", "flow": "수입"},
+        {"country": "기타", "share": 52.8, "year": "2020년", "flow": "수입"}
+      ],
+      "transform": [
+        {"type": "stack", "field": "share", "groupby": ["year", "flow"], "as": ["start", "end"]},
+        {"type": "formula", "expr": "(datum.start+datum.end)/2", "as": "middle"}
+      ]
+    },
+    {"name": "inner", "source": "breakdown", "transform": [{"type": "filter", "expr": "!datum.dy"}]},
+    {"name": "outer", "source": "breakdown", "transform": [{"type": "filter", "expr": "datum.dy"}]},
+    {"name": "rows", "source": "breakdown", "transform": [{"type": "aggregate", "groupby": ["year", "flow"]}]}
+  ],
+  "scales": [
+    {
+      "name": "year",
+      "type": "band",
+      "domain": {"data": "breakdown", "field": "year"},
+      "range": [8.2, 288.9],
+      "paddingInner": 0.29
+    },
+    {
+      "name": "flow",
+      "type": "band",
+      "domain": {"data": "breakdown", "field": "flow"},
+      "range": {"band": "year"},
+      "paddingInner": 0.444
+    },
+    {"name": "share", "type": "linear", "domain": [0, 100], "range": "plotX"}
+  ],
+  "marks": [
+    {"type": "plotAxis", "orient": "bottom"},
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "share",
+      "parts": {"labels": {"gap": 4, "encode": {"fontSize": {"value": 21}}}},
+      "step": 20
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "share",
+      "parts": {"ticks": {"size": 7, "encode": {"strokeWidth": {"value": 0.8}, "stroke": {"value": "#444"}}}},
+      "step": 10
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 664},
+          "y": {"value": 347},
+          "text": {"value": "(%)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "year",
+      "values": "domain",
+      "parts": {"labels": {"gap": 70, "encode": {"fontSize": {"value": 20}}}, "brackets": {"size": 14.5, "gap": 50, "inset": 20.8}}
+    },
+    {
+      "type": "text",
+      "from": {"data": "rows"},
+      "encode": {
+        "update": {
+          "x": {"value": 131},
+          "y": {"scale": "year", "field": "year", "offset": {"scale": "flow", "field": "flow", "band": 0.5}},
+          "text": {"field": "flow"},
+          "fontSize": {"value": 19.5},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "interval",
+      "name": "segments",
+      "from": {"data": "breakdown"},
+      "encode": {"update": {"fill": {"value": "white"}, "stroke": {"value": "#161616"}, "strokeWidth": {"value": 0.85}}},
+      "band": [{"scale": "year", "field": "year"}, {"scale": "flow", "field": "flow"}],
+      "extent": {"scale": "share", "to": {"field": "end"}, "from": {"field": "start"}},
+      "orient": "horizontal"
+    },
+    {
+      "type": "text",
+      "from": {"data": "inner"},
+      "encode": {
+        "update": {
+          "x": {"scale": "share", "field": "middle"},
+          "y": {"scale": "flow", "field": "flow", "band": 0.5, "offset": {"scale": "year", "field": "year"}},
+          "text": {"field": "country"},
+          "fontSize": {"signal": "datum.size || 19.5"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {"data": "outer"},
+      "encode": {
+        "update": {
+          "x": {"scale": "share", "field": "middle"},
+          "y": {
+            "scale": "flow",
+            "field": "flow",
+            "band": 0.5,
+            "offset": {"scale": "year", "field": "year", "offset": {"signal": "datum.dy > 0 ? 11 : -11"}}
+          },
+          "x2": {"scale": "share", "field": "middle"},
+          "y2": {
+            "scale": "flow",
+            "field": "flow",
+            "band": 0.5,
+            "offset": {"scale": "year", "field": "year", "offset": {"field": "dy"}}
+          },
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {"data": "outer"},
+      "encode": {
+        "update": {
+          "x": {"scale": "share", "field": "middle"},
+          "y": {
+            "scale": "flow",
+            "field": "flow",
+            "band": 0.5,
+            "offset": {"scale": "year", "field": "year", "offset": {"field": "dy"}}
+          },
+          "x2": {"scale": "share", "field": "middle", "offset": {"field": "dx"}},
+          "y2": {
+            "scale": "flow",
+            "field": "flow",
+            "band": 0.5,
+            "offset": {"scale": "year", "field": "year", "offset": {"field": "dy"}}
+          },
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {"data": "outer"},
+      "encode": {
+        "update": {
+          "x": {"scale": "share", "field": "middle", "offset": {"field": "dx"}},
+          "y": {
+            "scale": "flow",
+            "field": "flow",
+            "band": 0.5,
+            "offset": {"scale": "year", "field": "year", "offset": {"field": "dy"}}
+          },
+          "text": {"field": "country"},
+          "fontSize": {"signal": "datum.size || 19.5"},
+          "align": {"signal": "datum.dx > 0 ? 'left':'right'"},
+          "dx": {"signal": "datum.dx > 0 ? 3:-3"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "footnotes",
+      "x": 38,
+      "y": 400,
+      "entries": [["오스트레일리아의 전체 무역액에서 각 국가가 차지하는 비율을 나타낸 것이고,", "상위 3개국 이외는 기타로 처리함."]],
+      "fontSize": 17.6,
+      "lineHeight": 24
+    }
+  ]
+}

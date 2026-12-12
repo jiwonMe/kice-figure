@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027학년도 수능 지구과학Ⅰ 9번. 연령에 따른 자기 극성의 흑백 구간. 0~7백만 년 눈금에서 흑백 경계의 연령을 읽었다.",
+  "page": {"width": 402, "height": 267},
+  "plot": {"left": 19.5, "right": 385, "top": 15.7, "bottom": 86},
+  "data": [
+    {
+      "name": "chron",
+      "values": [
+        {"start": 0, "end": 0.776},
+        {"start": 0.852, "end": 0.986},
+        {"start": 1.657, "end": 1.906},
+        {"start": 2.001, "end": 2.078},
+        {"start": 2.097, "end": 2.174},
+        {"start": 2.461, "end": 2.94},
+        {"start": 2.997, "end": 3.093},
+        {"start": 3.131, "end": 3.457},
+        {"start": 3.782, "end": 3.936},
+        {"start": 4.031, "end": 4.242},
+        {"start": 4.3, "end": 4.51},
+        {"start": 4.683, "end": 5.315},
+        {"start": 5.87, "end": 6.789},
+        {"start": 6.904, "end": 7}
+      ]
+    }
+  ],
+  "scales": [{"name": "age", "type": "linear", "domain": [0, 7], "range": "plotX"}],
+  "marks": [
+    {
+      "type": "rect",
+      "name": "polarity",
+      "from": {"data": "chron"},
+      "encode": {
+        "update": {
+          "x": {"scale": "age", "field": "start"},
+          "x2": {"scale": "age", "field": "end"},
+          "y": {"plot": "top"},
+          "y2": {"plot": "bottom"},
+          "fill": {"value": "black"}
+        }
+      }
+    },
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "plotGuide",
+      "scale": "age",
+      "orient": "bottom",
+      "step": 1,
+      "parts": {
+        "ticks": {"size": -8},
+        "labels": {"gap": 29.7, "encode": {"fontSize": {"value": 26.7}, "baseline": {"value": "alphabetic"}}}
+      }
+    },
+    {
+      "type": "text",
+      "name": "ageTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "연령(백만 년)"},
+          "x": {"value": 201.175},
+          "y": {"value": 145},
+          "fontSize": {"value": 25.65},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 201.65},
+          "y": {"value": 252.175},
+          "fontSize": {"value": 28},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

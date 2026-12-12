@@ -1,0 +1,418 @@
+import { useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import {
+  ChevronDown,
+  Undo2,
+  Redo2,
+  Download,
+  FileJson,
+  FileImage,
+  Eye,
+  X,
+  PanelLeft,
+  PanelRight,
+  Upload,
+  FolderOpen,
+} from 'lucide-react'
+import { Button } from './components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from './components/ui/dropdown-menu'
+import { Dialog, DialogTitle, DialogDescription, DialogContent } from './components/ui/dialog'
+import { apply, child, download, node, parent, type Document, type Tool, type Update } from './model'
+import { draw, exportSVG, type Drawing } from './render'
+import { movement } from './gizmo'
+import { caption, initial, Library, readFigure, type Entry } from './Library'
+import { Stage } from './Stage'
+import { Inspector } from './Inspector'
+import { Layers } from './Layers'
+import { assertFigureSchema } from '../src/validate'
+import './style.css'
+
+type Frame = { doc: Document; drawing: Drawing; id: string; hidden: Set<string> }
+const blank: Document = { figureVersion: 1, page: { width: 660, height: 353 }, marks: [] }
+function App() {
+  const [rows, catalog] = useState<Entry[]>([]),
+    [file, name] = useState(initial),
+    [state, set] = useState<Frame>()
+  const [tool, setTool] = useState<Tool>('select'),
+    [preview, view] = useState(false)
+  const [library, browse] = useState(false),
+    [code, edit] = useState<string>(),
+    [error, warn] = useState('')
+  const [left, toggleLeft] = useState(innerWidth >= 760),
+    [right, toggleRight] = useState(innerWidth >= 950)
+  const input = useRef<HTMLInputElement>(null),
+    version = useRef(0),
+    session = useRef(0)
+  const undo = useRef<Frame[]>([]),
+    redo = useRef<Frame[]>([]),
+    merge = useRef({ key: '', time: 0 })
+  const entry = rows.find((r) => r.id === file)
+  useEffect(() => {
+    fetch('/library/index.json')
+      .then((r) => r.json())
+      .then(catalog)
+      .catch(() => warn('기출 목록을 불러올 수 없습니다.'))
+    void open(initial, readFigure(initial), '0.3')
+  }, [])
+  async function open(file: string, content: Promise<unknown>, id = '') {
+    const token = ++version.current
+    try {
+      const doc = assertFigureSchema(await content),
+        drawing = await draw(doc)
+      if (token !== version.current) return
+      undo.current = []
+      redo.current = []
+      merge.current.key = ''
+      session.current++
+      name(file)
+      set({ doc, drawing, id, hidden: new Set() })
+      edit(undefined)
+      browse(false)
+      warn('')
+      setTool('select')
+      view(false)
+    } catch (e) {
+      if (token === version.current) warn(String(e))
+    }
+  }
+  function step(back: boolean) {
+    const src = back ? undo : redo,
+      dst = back ? redo : undo
+    if (!state || !src.current.length) return
+    version.current++
+    merge.current.key = ''
+    dst.current.push(state)
+    set(src.current.pop())
+    warn('')
+  }
+  async function change(doc: Document, id = state!.id, key = '', hidden = state!.hidden) {
+    if (!state) return
+    const token = ++version.current
+    try {
+      const drawing = doc === state.doc ? state.drawing : await draw(doc)
+      if (token !== version.current) return
+      if (
+        !key ||
+        key !== merge.current.key ||
+        (!key.startsWith('drag') && Date.now() - merge.current.time > 650)
+      ) {
+        undo.current.push(state)
+        if (undo.current.length > 60) undo.current.shift()
+      }
+      merge.current = { key, time: Date.now() }
+      redo.current = []
+      set({ doc, drawing, id, hidden })
+      warn('')
+      edit(undefined)
+    } catch (e) {
+      if (token === version.current) warn(String(e))
+    }
+  }
+  const update: Update = (changes, key) => {
+    if (state && changes.length) void change(apply(state.doc, changes), state.id, key)
+  }
+  function select(id: string) {
+    if (state) {
+      set({ ...state, id })
+      setTool('select')
+      warn('')
+    }
+  }
+  function action(cmd: string) {
+    if (!state) return
+    if (cmd === 'json') {
+      edit(JSON.stringify(state.doc, null, 2))
+      return
+    }
+    const { id } = state
+    if (!id) return
+    const doc = structuredClone(state.doc),
+      path = parent(id),
+      list = node(doc, path).marks as Record<string, unknown>[]
+    const i = Number(id.split('.').at(-1)),
+      order = list.map((_, j) => j)
+    let next = path
+    if (cmd === 'delete') {
+      list.splice(i, 1)
+      order.splice(i, 1)
+    } else if (cmd === 'copy') {
+      const copy = structuredClone(list[i])
+      delete copy.name
+      list.splice(i + 1, 0, copy)
+      order.splice(i + 1, 0, -1)
+      next = child(path, i + 1)
+    } else {
+      const j = i + (cmd === 'up' ? 1 : -1)
+      if (!list[j]) return
+      ;[list[i], list[j]] = [list[j], list[i]]
+      ;[order[i], order[j]] = [order[j], order[i]]
+      next = child(path, j)
+    }
+    const hidden = new Set<string>(),
+      prefix = path ? path + '.' : ''
+    for (const key of state.hidden) {
+      if (!key.startsWith(prefix)) {
+        hidden.add(key)
+        continue
+      }
+      const [k, ...rest] = key.slice(prefix.length).split('.'),
+        j = order.indexOf(+k)
+      if (j >= 0) hidden.add(prefix + [j, ...rest].join('.'))
+    }
+    void change(doc, next, '', hidden)
+  }
+  useEffect(() => {
+    function keyboard(e: KeyboardEvent) {
+      if (
+        !state ||
+        library ||
+        code !== undefined ||
+        document.querySelector('[role=menu]') ||
+        (e.target as Element).closest('input,textarea,select,[contenteditable=true],[role=slider]')
+      )
+        return
+      const k = e.key.toLowerCase(),
+        mod = e.metaKey || e.ctrlKey
+      if (k === 'escape') {
+        select('')
+        view(false)
+        return
+      }
+      if (preview) return
+      if (mod && k === 'z') {
+        e.preventDefault()
+        step(!e.shiftKey)
+        return
+      }
+      if (mod && k === 'd') {
+        e.preventDefault()
+        action('copy')
+        return
+      }
+      if (mod || e.altKey) return
+      if (k === 'delete' || k === 'backspace') {
+        e.preventDefault()
+        action('delete')
+        return
+      }
+      const keys: Record<string, Tool> = {
+        v: 'select',
+        h: 'pan',
+        r: 'rect',
+        o: 'circle',
+        t: 'text',
+        l: 'rule',
+      }
+      if (keys[k]) setTool(keys[k])
+      if (k.startsWith('arrow')) {
+        const n = e.shiftKey ? 10 : 1,
+          drag = movement(state.doc, state.id)
+        if (drag) {
+          e.preventDefault()
+          update(
+            drag(
+              k === 'arrowleft' ? -n : k === 'arrowright' ? n : 0,
+              k === 'arrowup' ? -n : k === 'arrowdown' ? n : 0,
+            ),
+            'key' + state.id,
+          )
+        }
+      }
+    }
+    window.addEventListener('keydown', keyboard)
+    return () => window.removeEventListener('keydown', keyboard)
+  })
+  const upload = () => input.current?.click()
+  const message = error && (
+    <div className="alert" role="alert">
+      {error}
+      <button onClick={() => warn('')}>
+        <X />
+      </button>
+    </div>
+  )
+  return (
+    <>
+      <input
+        hidden
+        ref={input}
+        type="file"
+        accept=".json"
+        onChange={(e) => {
+          const f = e.target.files?.[0]
+          if (f) void open(f.name.replace(/(\.figure)?\.json$/, ''), f.text().then(JSON.parse))
+          e.target.value = ''
+        }}
+      />
+      <header className="top">
+        <DropdownMenu>
+          <DropdownMenuTrigger className="brand">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path fill="currentColor" d="M3 6a3 3 0 0 1 3-3h19l-4.2 6H9v12l-6 5zM11 11h9l-4 6h-5z" />
+            </svg>
+            <b>Figure Studio</b>
+            <ChevronDown />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start">
+            <DropdownMenuItem onSelect={() => browse(true)}>
+              <FolderOpen />
+              기출 라이브러리
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={upload}>
+              <Upload />
+              JSON 열기
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => open('새 도판', Promise.resolve(blank))}>
+              새 아트보드
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <i />
+        <button title="실행 취소" disabled={!undo.current.length} onClick={() => step(true)}>
+          <Undo2 />
+        </button>
+        <button title="다시 실행" disabled={!redo.current.length} onClick={() => step(false)}>
+          <Redo2 />
+        </button>
+        <button className="filename" title={file} onClick={() => browse(true)}>
+          {entry ? caption(entry) : file}
+          <ChevronDown />
+        </button>
+        <div className="spacer" />
+        {!preview && (
+          <>
+            <button
+              className="compact"
+              title="레이어 패널"
+              onClick={() => {
+                toggleLeft(!left)
+                if (innerWidth < 760) toggleRight(false)
+              }}
+            >
+              <PanelLeft />
+            </button>
+            <button
+              className="compact"
+              title="속성 패널"
+              onClick={() => {
+                toggleRight(!right)
+                if (innerWidth < 760) toggleLeft(false)
+              }}
+            >
+              <PanelRight />
+            </button>
+          </>
+        )}
+        <button className="preview" onClick={() => view(!preview)} title="미리보기">
+          {preview ? (
+            <>
+              <X />
+              닫기
+            </>
+          ) : (
+            <>
+              <Eye />
+              <span>미리보기</span>
+            </>
+          )}
+        </button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button className="export" disabled={!state} size="sm">
+              <Download />
+              <span>내보내기</span>
+              <ChevronDown />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem
+              onSelect={() =>
+                download(file + '.figure.json', JSON.stringify(state!.doc, null, 2), 'application/json')
+              }
+            >
+              <FileJson />
+              Figure JSON · 전체 레이어
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onSelect={() =>
+                download(file + '.svg', exportSVG(state!.drawing, state!.hidden), 'image/svg+xml')
+              }
+            >
+              <FileImage />
+              SVG · 보이는 레이어
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </header>
+      <main key={session.current}>
+        {state && (
+          <>
+            {!preview && left && (
+              <Layers
+                {...state}
+                select={select}
+                library={() => browse(true)}
+                toggle={(id) => {
+                  const s = new Set(state.hidden)
+                  if (s.has(id)) s.delete(id)
+                  else s.add(id)
+                  void change(state.doc, state.id, '', s)
+                }}
+              />
+            )}
+            <Stage
+              {...state}
+              {...{ select, update, tool, setTool, preview }}
+              add={(mark) => {
+                const marks = [...(state.doc.marks ?? []), mark]
+                void change(apply(state.doc, [[['marks'], marks]]), String(marks.length - 1))
+                setTool('select')
+              }}
+            />
+            {!preview && right && <Inspector {...state} action={action} update={update} />}
+          </>
+        )}
+      </main>
+      {library && <Library {...{ rows, open, upload }} close={() => browse(false)} />}
+      {code !== undefined && (
+        <Dialog
+          open
+          onOpenChange={() => {
+            edit(undefined)
+            warn('')
+          }}
+        >
+          <DialogContent className="sm:max-w-3xl">
+            <DialogTitle>Figure JSON 편집</DialogTitle>
+            <DialogDescription>전체 도판 · {file}</DialogDescription>
+            <textarea
+              className="code"
+              spellCheck={false}
+              value={code}
+              onChange={(e) => edit(e.target.value)}
+            />
+            <Button
+              onClick={() => {
+                try {
+                  void change(assertFigureSchema(JSON.parse(code)), '', '', new Set())
+                } catch (e) {
+                  warn(String(e))
+                }
+              }}
+            >
+              적용
+            </Button>
+            {message}
+          </DialogContent>
+        </Dialog>
+      )}
+      {code === undefined && message}
+    </>
+  )
+}
+createRoot(document.getElementById('root')!).render(<App />)

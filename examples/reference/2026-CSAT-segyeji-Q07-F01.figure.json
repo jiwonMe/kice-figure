@@ -1,0 +1,199 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 363},
+  "description": "2026-CSAT-segyeji-Q07-F01. 오스트레일리아의 무역 상대국 순위표와 세 국가의 산업 현황. 국내 총생산과 제조업 비율은 인쇄된 눈금에서 근사했다.",
+  "plot": {"left": 468.5, "top": 71.2, "right": 723.6, "bottom": 279.7},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"manufacturingShare": 8.1, "gdpInHundredBillion": 31.4, "label": "A", "dx": -12.5, "dy": 11},
+        {"manufacturingShare": 19.8, "gdpInHundredBillion": 41.7, "label": "B", "dx": -12, "dy": -3},
+        {"manufacturingShare": 26.4, "gdpInHundredBillion": 183, "label": "C", "dx": 13, "dy": 7}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 30], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 200], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "table",
+      "x": 12,
+      "y": 71.3,
+      "rowHeight": 46.5,
+      "fontSize": 19.5,
+      "lineHeight": 20,
+      "columns": [
+        {"width": 38.4},
+        {"width": 77.8},
+        {"width": 77.65},
+        {"width": 77.7},
+        {"width": 77.9}
+      ],
+      "rows": [
+        {
+          "cells": [
+            {"text": "순\n위", "fill": "#e5e5e5", "rowSpan": 2},
+            {"text": "1950년", "fill": "#e5e5e5", "colSpan": 2},
+            {"text": "2020년", "fill": "#e5e5e5", "colSpan": 2}
+          ]
+        },
+        {
+          "cells": [
+            {"text": "수출액", "fill": "#e5e5e5"},
+            {"text": "수입액", "fill": "#e5e5e5"},
+            {"text": "수출액", "fill": "#e5e5e5"},
+            {"text": "수입액", "fill": "#e5e5e5"}
+          ]
+        },
+        {
+          "cells": [
+            1,
+            {"text": "(가)", "fontSize": 24},
+            {"text": "(가)", "fontSize": 24},
+            {"text": "(나)", "fontSize": 24},
+            {"text": "(나)", "fontSize": 24}
+          ]
+        },
+        {"cells": [2, "미국", "미국", {"text": "(다)", "fontSize": 24}, "미국"]},
+        {"cells": [3, "프랑스", "인도", "대한민국", {"text": "(다)", "fontSize": 24}]}
+      ],
+      "strokeWidth": 1,
+      "padding": 1
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 186},
+          "y": {"value": 28},
+          "text": {"value": "<오스트레일리아의 무역 상대국>"},
+          "fontSize": {"value": 22.3},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 596},
+          "y": {"value": 28},
+          "text": {"value": "<A~C 국가의 산업 현황>"},
+          "fontSize": {"value": 22.3},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "footnotes",
+      "x": 27.5,
+      "y": 326.7,
+      "entries": [["오스트레일리아의 수출액과 수입액 상위", "3개국만을 나타냄."]],
+      "fontSize": 17.9,
+      "lineHeight": 23.4,
+      "marker": {"gap": 11, "step": 13}
+    },
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.94}}}},
+    {"type": "plotGuide", "scale": "x", "orient": "bottom", "parts": {"grid": true}, "step": 5, "interior": true},
+    {"type": "plotGuide", "scale": "y", "orient": "left", "parts": {"grid": true}, "step": 40, "interior": true},
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 24, "encode": {"fontSize": {"value": 21.4}, "baseline": {"value": "alphabetic"}}}},
+      "values": [5, 10, 15, 20, 25, 30]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {"gap": 6, "encode": {"fontSize": {"value": 21.4}, "baseline": {"value": "alphabetic"}, "dy": {"value": 7.9}}}
+      },
+      "values": [40, 80, 120, 160, 200]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 460},
+          "y": {"value": 293},
+          "text": {"value": "0"},
+          "fontSize": {"value": 21.4},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 470},
+          "y": {"value": 56.8},
+          "text": {"value": "(천억 달러)"},
+          "fontSize": {"value": 19.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {"type": "verticalText", "text": "국내 총생산", "x": 418, "y": 139, "fontSize": 19, "lineHeight": 20, "wordGap": 10},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 751},
+          "y": {"value": 303},
+          "text": {"value": "(%)"},
+          "fontSize": {"value": 19.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 596},
+          "y": {"value": 330},
+          "text": {"value": "국내 총생산 중 제조업 생산액 비율"},
+          "fontSize": {"value": 19.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 743},
+          "y": {"value": 350},
+          "text": {"value": "(2022)"},
+          "fontSize": {"value": 19},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "manufacturingShare"},
+      "y": {"scale": "y", "field": "gdpInHundredBillion"},
+      "points": {"encode": {"size": {"value": 50}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 25},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"field": "dx"},
+          "dy": {"field": "dy"}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:grid": {"stroke": "black", "strokeWidth": 0.82, "strokeDash": [3.8, 2.5]}}}
+}

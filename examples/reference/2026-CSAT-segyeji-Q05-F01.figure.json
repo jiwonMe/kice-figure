@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 705, "height": 285},
+  "description": "2026-CSAT-segyeji-Q05-F01 · 범주별 구성 항목을 누적 막대로 비교한다. 인쇄된 수치가 없는 값은 원본 눈금에서 판독한 근삿값이다.",
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"category": "세계", "A": 51.4, "B": 27.8, "태양광·태양열": 19.6, "C": 1.2},
+        {"category": "(가)", "A": 34, "B": 26.6, "태양광·태양열": 33, "C": 6.4},
+        {"category": "(나)", "A": 46.6, "B": 35.5, "태양광·태양열": 17.2, "C": 0.7}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotY",
+      "paddingInner": 0.43,
+      "paddingOuter": 0.435,
+      "reverse": true,
+      "align": 0.37931
+    },
+    {"name": "quantity", "type": "linear", "domain": [0, 100], "range": "plotX", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 10,
+      "parts": {
+        "grid": {"encode": {"stroke": {"value": "#555"}, "strokeWidth": {"value": 0.8}, "strokeDash": {"value": [4, 3]}}}
+      },
+      "interior": true
+    },
+    {
+      "type": "barSeries",
+      "from": {"data": "observations"},
+      "orient": "horizontal",
+      "category": {"scale": "categories", "field": "category"},
+      "valueScale": "quantity",
+      "series": [
+        {"field": "A", "fill": "#cacaca"},
+        {
+          "field": "B",
+          "pattern": {"type": "hatch", "spacing": 7.667, "angle": 45.08, "strokeWidth": 1, "phase": 2.667, "origin": "group"}
+        },
+        {"field": "태양광·태양열", "fill": "white"},
+        {"field": "C", "fill": "#3e3e3e"}
+      ],
+      "strokeWidth": 0.9,
+      "stroke": "#333",
+      "legend": {
+        "x": 176.5,
+        "y": 207.75,
+        "fontSize": 21,
+        "symbolWidth": 28,
+        "symbolHeight": 28.25,
+        "rowHeight": 31,
+        "gap": 5.5,
+        "columnGap": 15,
+        "frame": true,
+        "paddingY": 3
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 10,
+      "parts": {"labels": {"gap": 3.5, "encode": {"fontSize": {"value": 21.25}, "dx": {"value": 0.5}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "categories",
+      "orient": "left",
+      "values": "domain",
+      "parts": {"labels": {"gap": 4.5, "encode": {"fontSize": {"value": 24.75}, "dy": {"value": 0.5}}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 663.8},
+          "y": {"value": 196},
+          "fontSize": {"value": 17.5},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "＊ 수력, 지열, 태양광·태양열, 풍력의 발전량 합을 100%로 하여 나타냄."},
+          "x": {"value": 15.5},
+          "y": {"value": 270.5},
+          "fontSize": {"value": 18},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2023)"},
+          "x": {"value": 696},
+          "y": {"value": 271},
+          "fontSize": {"value": 19},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 59.5, "right": 647.8, "top": 7, "bottom": 179}
+}

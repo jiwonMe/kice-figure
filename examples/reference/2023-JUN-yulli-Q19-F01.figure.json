@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 6월 윤리와 사상 19번. 사상가별 입장 집합에서 문항이 지정한 고유·공통 영역을 각 방향의 빗금으로 표시한다.",
+  "page": {"width": 530, "height": 160},
+  "marks": [
+    {
+      "type": "setDiagram",
+      "sets": [
+        {"name": "갑", "x": 87.3, "y": 87.3, "rx": 74.5, "ry": 61.2, "angle": 64.292, "step": 8.641, "phase": 1.038},
+        {
+          "name": "을",
+          "x": 193.3,
+          "y": 87.3,
+          "rx": 74.4,
+          "ry": 61.2,
+          "angle": 115.736,
+          "step": 8.645,
+          "phase": 0.908
+        }
+      ],
+      "regions": [
+        {"members": ["갑"], "label": "A", "dx": 11.13, "dy": 0.22},
+        {"members": ["갑", "을"], "label": "B", "dx": -0.36, "dy": 0.22, "description": "갑, 을의 공통 입장"},
+        {"members": ["을"], "label": "C", "dx": -11.76, "dy": 0.24}
+      ],
+      "hatchWidth": 1.13,
+      "strokeWidth": 1.25,
+      "fontSize": 24.55,
+      "labelPadding": 2.1,
+      "titles": {"fontSize": 23.6, "padding": 1.8, "dy": -2},
+      "legend": {
+        "x": 312,
+        "y": 35.7,
+        "width": 205.6,
+        "fontSize": 18.5,
+        "rowHeight": 25,
+        "firstBaseline": 34.3,
+        "inset": 12.88,
+        "bottomPadding": 16,
+        "titleSize": 17.65,
+        "columns": {"separator": 19.5, "description": 32},
+        "membershipLabels": true
+      }
+    }
+  ]
+}

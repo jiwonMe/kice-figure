@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 309, "height": 252},
+  "description": "2025-CSAT-biology1-Q12-F02. 생명과학Ⅰ. 자극 이후 시간(ms)에 따른 막전위(mV). 원도의 눈금과 점선 교차값을 기준으로 읽은 근삿값을 단조 보간했다. 세로축의 표시되지 않은 하한은 인쇄 눈금 간격에서 추정했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 128.1, "right": 271.4, "top": 37, "bottom": 173},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"strokeDash": [4.6, 3.1], "strokeWidth": 0.95, "stroke": "#222"}
+    }
+  },
+  "data": [
+    {
+      "name": "response",
+      "values": [
+        {"timeMs": 0, "voltageMv": -70},
+        {"timeMs": 0.55, "voltageMv": -69},
+        {"timeMs": 1, "voltageMv": -60},
+        {"timeMs": 1.25, "voltageMv": -39},
+        {"timeMs": 1.72, "voltageMv": 20},
+        {"timeMs": 2, "voltageMv": 30},
+        {"timeMs": 2.28, "voltageMv": 20},
+        {"timeMs": 2.42, "voltageMv": 1},
+        {"timeMs": 2.72, "voltageMv": -65},
+        {"timeMs": 3, "voltageMv": -80},
+        {"timeMs": 4, "voltageMv": -70},
+        {"timeMs": 4.37, "voltageMv": -70}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeMs", "type": "linear", "domain": [0, 4], "range": "plotX", "zero": false},
+    {"name": "voltageMv", "type": "linear", "domain": [-98, 30], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "response"},
+      "x": "timeMs",
+      "y": "voltageMv",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}},
+      "projections": {"bottom": {"values": [1, 2, 3, 4]}, "left": {"values": [-60, -70, -80, 30], "reduce": "max"}}
+    },
+    {"type": "plotAxis", "extend": {"end": 26}, "arrow": true, "orient": "left"},
+    {
+      "type": "plotAxis",
+      "extend": {"end": 26.6},
+      "arrow": true,
+      "orient": "bottom",
+      "title": {"text": "시간(ms)", "dx": 0, "dy": 47, "fontSize": 24}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "timeMs",
+      "orient": "bottom",
+      "parts": {"labels": {"encode": {"baseline": {"value": "alphabetic"}}, "gap": 25}},
+      "values": [0, 1, 2, 3, 4]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "voltageMv",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "encode": {
+            "text": {"signal": "datum.value > 0 ? '+' + datum.value : format(datum.value, 'd')"},
+            "dy": {"signal": "datum.value == -80 ? 12 : datum.value == -70 ? 0 : 0"}
+          },
+          "gap": 5
+        }
+      },
+      "values": [-80, -70, 30, 0]
+    },
+    {"type": "plotGuide", "scale": "voltageMv", "orient": "left", "parts": {"ticks": {"size": 8}}, "values": [0]},
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "timeMs", "value": 0},
+          "y": {"scale": "voltageMv", "value": -60},
+          "x2": {"scale": "timeMs", "value": 0, "offset": -22},
+          "y2": {"scale": "voltageMv", "value": -60, "offset": -10},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "−60"},
+          "x": {"scale": "timeMs", "value": 0, "offset": -25},
+          "y": {"scale": "voltageMv", "value": -60, "offset": -1},
+          "fontSize": {"value": 26},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "text": "막전위",
+      "x": 40,
+      "y": 29,
+      "fontSize": 23,
+      "lineHeight": 24,
+      "suffix": {"text": "(mV)", "fontSize": 26, "font": "kice:serif", "gap": 26}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "자극"},
+          "x": {"plot": "left", "offset": 0},
+          "y": {"plot": "bottom", "offset": 67},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "left", "offset": 0},
+          "y": {"plot": "bottom", "offset": 44},
+          "y2": {"plot": "bottom", "offset": 35},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"plot": "left", "offset": 0},
+      "y": {"plot": "bottom", "offset": 27},
+      "direction": "up",
+      "length": 11,
+      "width": 7,
+      "shape": "curved"
+    }
+  ]
+}

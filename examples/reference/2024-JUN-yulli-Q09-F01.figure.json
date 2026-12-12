@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 6월 윤리와 사상 9번. 사상가 사이의 비판 방향과 각 비판의 문자를 짝지어 표시한다.",
+  "page": {"width": 630, "height": 225},
+  "data": [
+    {"name": "thinkers", "values": [{"id": "갑", "x": 79.25, "y": 112.32}, {"id": "을", "x": 311.57, "y": 112.32}]},
+    {
+      "name": "criticisms",
+      "values": [{"source": "갑", "target": "을", "label": "A"}, {"source": "을", "target": "갑", "label": "B", "lane": 11.2}]
+    }
+  ],
+  "marks": [
+    {
+      "type": "nodeLink",
+      "nodes": {"data": "thinkers"},
+      "edges": {"data": "criticisms", "lane": "lane"},
+      "radius": 70.933,
+      "gap": 13.5,
+      "laneOffset": 4.8,
+      "fontSize": 25.1,
+      "nodeFontSize": 23.6,
+      "strokeWidth": 1.35,
+      "nodeStrokeWidth": 1.03,
+      "head": {"length": 10, "width": 8},
+      "criticismKey": {
+        "x": 418.93,
+        "y": 17.5,
+        "width": 202.57,
+        "height": 70,
+        "exampleY": 105.94,
+        "exampleHeight": 110.56,
+        "fontSize": 18.1,
+        "exampleFontSize": 14.675,
+        "separator": 77.05,
+        "captionInset": 17.75,
+        "captionDy": -3,
+        "sampleDy": -2,
+        "captionLineHeight": 24.527
+      }
+    }
+  ]
+}

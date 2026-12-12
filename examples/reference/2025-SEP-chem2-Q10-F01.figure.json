@@ -1,0 +1,112 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025-SEP-chem2-Q10-F01. 온도에 따른 두 물질의 증기 압력. 60 ℃와 100, 760 mmHg 눈금을 기준으로 곡선을 근사했다.",
+  "page": {"width": 354, "height": 261},
+  "plot": {"left": 116.5, "right": 215.9, "top": 80.25, "bottom": 217.9},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "물질㉠",
+      "values": [
+        {"temperatureC": 0, "vaporPressureMmHg": 49},
+        {"temperatureC": 20, "vaporPressureMmHg": 99},
+        {"temperatureC": 40, "vaporPressureMmHg": 185},
+        {"temperatureC": 60, "vaporPressureMmHg": 326},
+        {"temperatureC": 75, "vaporPressureMmHg": 518},
+        {"temperatureC": 88, "vaporPressureMmHg": 754},
+        {"temperatureC": 94, "vaporPressureMmHg": 930}
+      ]
+    },
+    {
+      "name": "물질㉡",
+      "values": [
+        {"temperatureC": 0, "vaporPressureMmHg": 14},
+        {"temperatureC": 20, "vaporPressureMmHg": 35},
+        {"temperatureC": 40, "vaporPressureMmHg": 64},
+        {"temperatureC": 60, "vaporPressureMmHg": 128},
+        {"temperatureC": 80, "vaporPressureMmHg": 238},
+        {"temperatureC": 100, "vaporPressureMmHg": 412},
+        {"temperatureC": 116, "vaporPressureMmHg": 654},
+        {"temperatureC": 129.5, "vaporPressureMmHg": 930}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "temperatureC", "type": "linear", "domain": [0, 60], "range": "plotX"},
+    {"name": "vaporPressureMmHg", "type": "linear", "domain": [0, 760], "range": "plotY"}
+  ],
+  "config": {"text": {"fontSize": 27}, "axis": {"domainWidth": 1.17}, "style": {"kice:line": {"strokeWidth": 2.37}}},
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 123.5},
+      "title": {"text": "온도(℃)", "dx": 1, "dy": 29, "fontSize": 25}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 69.75},
+      "title": {"text": "증기 압력\n(mmHg)", "dx": -5, "dy": 20, "fontSize": 24, "lineHeight": 27}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "temperatureC",
+      "orient": "bottom",
+      "values": [60],
+      "parts": {
+        "ticks": {"size": 9},
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 28}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "vaporPressureMmHg",
+      "orient": "left",
+      "values": [100, 760],
+      "parts": {
+        "ticks": {"size": 9},
+        "labels": {"gap": 3, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 7}}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "물질㉠"},
+      "x": "temperatureC",
+      "y": "vaporPressureMmHg",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}},
+      "labels": {
+        "at": "last",
+        "text": {"value": "㉠"},
+        "encode": {
+          "align": {"value": "center"},
+          "dx": {"value": 0},
+          "dy": {"value": -6},
+          "fontSize": {"value": 30},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "물질㉡"},
+      "x": "temperatureC",
+      "y": "vaporPressureMmHg",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}},
+      "labels": {
+        "at": "last",
+        "text": {"value": "㉡"},
+        "encode": {
+          "align": {"value": "center"},
+          "dx": {"value": 0},
+          "dy": {"value": -6},
+          "fontSize": {"value": 30},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023-JUN-kyungje-Q12-T01. 갑국, 을국, 병국의 경상 수지 네 항목. 미지의 수치는 ㉠부터 ㉣까지로 나타낸다. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 780, "height": 255},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 7.5,
+      "y": 35.5,
+      "fontSize": 25,
+      "columns": [
+        {"width": 249},
+        {"width": 172, "dx": 9},
+        {"width": 172, "dx": 8},
+        {"width": 173, "dx": 1}
+      ],
+      "rows": [
+        {"cells": ["구분", {"text": "갑국", "dx": 0}, {"text": "을국", "dx": 0}, {"text": "병국", "dx": 0}]},
+        {
+          "height": 42,
+          "cells": ["상품 수지", {"text": 40, "fontSize": 24, "dy": -1}, {"text": "−20", "fontSize": 24, "dy": -1}, "㉢"]
+        },
+        {"cells": ["서비스 수지", {"text": "−35", "fontSize": 24, "dy": -1}, "㉡", {"text": 20, "fontSize": 24, "dy": -1}]},
+        {
+          "height": 42,
+          "cells": ["본원 소득 수지", "㉠", {"text": 10, "fontSize": 24, "dy": -1}, {"text": "−5", "fontSize": 24, "dy": -1}]
+        },
+        {"cells": ["이전 소득 수지", {"text": 5, "fontSize": 24, "dy": -1}, {"text": "−2", "fontSize": 24, "dy": -1}, "㉣"]}
+      ],
+      "caption": {"text": "(단위 : 억 달러)", "fontSize": 21.8, "align": "right", "gap": 10.34},
+      "dy": -0.7,
+      "rowHeight": 43
+    }
+  ]
+}

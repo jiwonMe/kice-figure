@@ -1,0 +1,330 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 297},
+  "description": "2026-JUN-segyeji-Q15-F01. 미국·독일·인도의 2023년 에너지 구성비. 수치가 없는 부채꼴은 중심각으로 근사했으며 작게 인쇄된 원자력·수력 구간에 오차가 있을 수 있다.",
+  "typography": "kice-print",
+  "background": "white",
+  "data": [
+    {
+      "name": "energy",
+      "values": [
+        {
+          "panel": "미국",
+          "category": "석유",
+          "share": 38.3,
+          "shade": "#e6e6e6",
+          "depth": 0.68,
+          "pattern": "",
+          "dx": 0,
+          "dy": 3
+        },
+        {"panel": "미국", "category": "(가)", "share": 33.6, "shade": "white", "depth": 0.68, "pattern": "dots"},
+        {"panel": "미국", "category": "(나)", "share": 9.5, "shade": "#8b8b8b", "depth": 0.68, "pattern": ""},
+        {"panel": "미국", "category": "(다)", "share": 8.6, "shade": "white", "depth": 0.68, "pattern": "hatch"},
+        {
+          "panel": "미국",
+          "category": "원자력",
+          "share": 7.6,
+          "shade": "white",
+          "depth": 0.92,
+          "pattern": "",
+          "leaderX": -44,
+          "leaderY": -107,
+          "tailX": -74,
+          "textX": -107,
+          "textY": -107
+        },
+        {
+          "panel": "미국",
+          "category": "수력",
+          "share": 2.4,
+          "shade": "#484848",
+          "depth": 0.93,
+          "pattern": "",
+          "leaderX": -10,
+          "leaderY": -136.5,
+          "tailX": -74,
+          "textX": -98,
+          "textY": -136.5
+        },
+        {
+          "panel": "독일",
+          "category": "석유",
+          "share": 35.1,
+          "shade": "#e6e6e6",
+          "depth": 0.68,
+          "pattern": "",
+          "dx": 0,
+          "dy": 3
+        },
+        {"panel": "독일", "category": "(가)", "share": 24, "shade": "white", "depth": 0.68, "pattern": "dots"},
+        {"panel": "독일", "category": "(나)", "share": 22.6, "shade": "#8b8b8b", "depth": 0.68, "pattern": ""},
+        {"panel": "독일", "category": "(다)", "share": 16.1, "shade": "white", "depth": 0.68, "pattern": "hatch"},
+        {
+          "panel": "독일",
+          "category": "원자력",
+          "share": 0.7,
+          "shade": "white",
+          "depth": 0.92,
+          "pattern": "",
+          "leaderX": -29,
+          "leaderY": -107,
+          "tailX": -74,
+          "textX": -107,
+          "textY": -107
+        },
+        {
+          "panel": "독일",
+          "category": "수력",
+          "share": 1.5,
+          "shade": "#484848",
+          "depth": 0.93,
+          "pattern": "",
+          "leaderX": -7,
+          "leaderY": -136.5,
+          "tailX": -74,
+          "textX": -98,
+          "textY": -136.5
+        },
+        {
+          "panel": "인도",
+          "category": "석유",
+          "share": 27.1,
+          "shade": "#e6e6e6",
+          "depth": 0.68,
+          "pattern": "",
+          "dx": 0,
+          "dy": 3
+        },
+        {
+          "panel": "인도",
+          "category": "(가)",
+          "share": 5.7,
+          "shade": "white",
+          "depth": 0.92,
+          "pattern": "dots",
+          "leaderX": 112,
+          "leaderY": 37,
+          "tailX": 120,
+          "textX": 145,
+          "textY": 37
+        },
+        {
+          "panel": "인도",
+          "category": "(나)",
+          "share": 6,
+          "shade": "#8b8b8b",
+          "depth": 0.92,
+          "pattern": "",
+          "leaderX": 93,
+          "leaderY": 76,
+          "tailX": 120,
+          "textX": 145,
+          "textY": 76
+        },
+        {"panel": "인도", "category": "(다)", "share": 56.6, "shade": "white", "depth": 0.68, "pattern": "hatch"},
+        {
+          "panel": "인도",
+          "category": "원자력",
+          "share": 1,
+          "shade": "white",
+          "depth": 0.92,
+          "pattern": "",
+          "leaderX": -14,
+          "leaderY": -107,
+          "tailX": -74,
+          "textX": -107,
+          "textY": -107
+        },
+        {
+          "panel": "인도",
+          "category": "수력",
+          "share": 3.6,
+          "shade": "#484848",
+          "depth": 0.93,
+          "pattern": "",
+          "leaderX": -10,
+          "leaderY": -136.5,
+          "tailX": -74,
+          "textX": -98,
+          "textY": -136.5
+        }
+      ]
+    }
+  ],
+  "scales": [{"name": "center", "type": "point", "domain": {"data": "energy", "field": "panel"}, "range": [146.7, 596]}],
+  "marks": [
+    {
+      "type": "group",
+      "name": "countries",
+      "from": {"facet": {"name": "wedges", "data": "energy", "groupby": "panel"}},
+      "encode": {"update": {"x": {"scale": "center", "field": "panel"}, "y": {"value": 159.3}}},
+      "data": [
+        {
+          "name": "sectors",
+          "source": "wedges",
+          "transform": [
+            {
+              "type": "pie",
+              "field": "share",
+              "polar": {
+                "x": 0,
+                "y": 0,
+                "radius": {"signal": "radius"},
+                "anchors": [{"at": {"field": "depth"}, "as": ["labelX", "labelY"]}]
+              }
+            }
+          ]
+        },
+        {"name": "outside", "source": "sectors", "transform": [{"type": "filter", "expr": "isValid(datum.leaderX)"}]}
+      ],
+      "signals": [{"name": "radius", "value": 98.6}, {"name": "hole", "value": 41.9}],
+      "marks": [
+        {
+          "type": "arc",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "outerRadius": {"signal": "radius"},
+              "innerRadius": {"signal": "hole"},
+              "startAngle": {"field": "startAngle"},
+              "endAngle": {"field": "endAngle"},
+              "fill": {"field": "shade"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 0.69}
+            }
+          }
+        },
+        {
+          "type": "sectorPattern",
+          "from": {"data": "sectors"},
+          "radius": {"signal": "radius"},
+          "where": {"field": "pattern", "equal": "dots"},
+          "pattern": {"type": "stipple", "spacing": {"x": 13.5, "y": 6.75}, "radius": 0.92, "stagger": true}
+        },
+        {
+          "type": "sectorPattern",
+          "from": {"data": "sectors"},
+          "radius": {"signal": "radius"},
+          "where": {"field": "pattern", "equal": "hatch"},
+          "pattern": {"type": "hatch", "spacing": 13.5, "angle": 22, "strokeWidth": 0.84}
+        },
+        {
+          "type": "arc",
+          "encode": {
+            "update": {
+              "startAngle": {"value": 0},
+              "endAngle": {"signal": "2*PI"},
+              "outerRadius": {"signal": "hole"},
+              "fill": {"value": "white"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 0.69}
+            }
+          }
+        },
+        {
+          "type": "arc",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "outerRadius": {"signal": "radius"},
+              "innerRadius": {"signal": "hole"},
+              "startAngle": {"field": "startAngle"},
+              "endAngle": {"field": "endAngle"},
+              "fill": {"value": "transparent"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 0.69}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "from": {"data": "outside"},
+          "encode": {
+            "update": {
+              "x": {"field": "labelX"},
+              "y": {"field": "labelY"},
+              "x2": {"field": "leaderX"},
+              "y2": {"field": "leaderY"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 0.83}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "from": {"data": "outside"},
+          "encode": {
+            "update": {
+              "x": {"field": "leaderX"},
+              "y": {"field": "leaderY"},
+              "x2": {"field": "tailX"},
+              "y2": {"field": "leaderY"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 0.83}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "x": {"signal": "isValid(datum.textX) ? datum.textX : datum.labelX + (datum.dx || 0)"},
+              "y": {"signal": "isValid(datum.textY) ? datum.textY : datum.labelY + (datum.dy || 0)"},
+              "text": {"signal": "datum.category"},
+              "fontSize": {"signal": "indexof(['(가)','(나)','(다)'],datum.category)<0? 19.5:24"},
+              "align": {"value": "center"},
+              "baseline": {"value": "middle"},
+              "stroke": {"value": "white"},
+              "strokeWidth": {"value": 5.2},
+              "strokeJoin": {"value": "round"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "x": {"signal": "isValid(datum.textX) ? datum.textX : datum.labelX + (datum.dx || 0)"},
+              "y": {"signal": "isValid(datum.textY) ? datum.textY : datum.labelY + (datum.dy || 0)"},
+              "text": {"signal": "datum.category"},
+              "fontSize": {"signal": "indexof(['(가)','(나)','(다)'],datum.category)<0? 19.5:24"},
+              "align": {"value": "center"},
+              "baseline": {"value": "middle"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": 0},
+              "y": {"value": 0},
+              "text": {"signal": "parent.panel"},
+              "fontSize": {"value": 19.5},
+              "align": {"value": "center"},
+              "fontWeight": {"value": "bold"},
+              "baseline": {"value": "middle"}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 762},
+          "y": {"value": 279},
+          "text": {"value": "(2023년)"},
+          "fontSize": {"value": 18},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    }
+  ]
+}

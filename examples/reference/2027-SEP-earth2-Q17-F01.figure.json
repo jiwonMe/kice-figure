@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 402, "height": 336},
+  "description": "2027학년도 9월 지구과학Ⅱ 17번. 높이 h₁과 h₂를 상대좌표 1과 2로 놓고, 온도 차 4 ℃에서 꺾이는 선과 보조선을 함께 그렸다.",
+  "plot": {"left": 94.15, "right": 352.75, "top": 61.85, "bottom": 258.45},
+  "data": [
+    {
+      "name": "profile",
+      "values": [
+        {"temperatureDifference": 0, "height": 2},
+        {"temperatureDifference": 4, "height": 1, "project": true},
+        {"temperatureDifference": 4, "height": 0}
+      ]
+    },
+    {"name": "bend", "source": "profile", "transform": [{"type": "filter", "expr": "datum.project"}]}
+  ],
+  "scales": [
+    {"name": "temperatureDifference", "type": "linear", "domain": [0, 10], "range": "plotX", "zero": false},
+    {"name": "height", "type": "linear", "domain": [0, 2], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "extend": {"end": 39},
+      "arrow": {"length": 14, "width": 9},
+      "origin": {"fontSize": 26, "dx": -6, "dy": 24},
+      "strokeWidth": 1.3
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "extend": {"end": 53},
+      "arrow": {"length": 14, "width": 9},
+      "strokeWidth": 1.3
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "temperatureDifference",
+      "parts": {
+        "labels": {"gap": 23.175, "encode": {"fontSize": {"value": 28.7}, "baseline": {"value": "alphabetic"}}},
+        "ticks": {"size": 8, "encode": {"strokeWidth": {"value": 0.85}}}
+      },
+      "step": 2,
+      "excludeEndpoint": "min"
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "height",
+      "parts": {
+        "labels": {
+          "gap": 8.325,
+          "encode": {
+            "fontSize": {"value": 26.35},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "'*h*_{'+datum.value+'}'"},
+            "dy": {"value": 7.825}
+          }
+        },
+        "ticks": {"size": 8, "encode": {"strokeWidth": {"value": 0.85}}}
+      },
+      "values": [1, 2]
+    },
+    {
+      "type": "verticalText",
+      "text": "높이",
+      "x": 36.175,
+      "y": 28,
+      "fontSize": 24.7,
+      "lineHeight": 24.35,
+      "wordGap": 7.5,
+      "suffix": {"text": "(m)", "fontSize": 29.05, "gap": 27}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "A와 B의 온도 차 (℃)"},
+          "x": {"plot": "right", "offset": 34.35},
+          "y": {"plot": "bottom", "offset": 57.675},
+          "fontSize": {"value": 25},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "bend"},
+      "x": {"scale": "temperatureDifference", "field": "temperatureDifference"},
+      "y": {"scale": "height", "field": "height"},
+      "projections": {"left": {"encode": {"stroke": {"value": "#555"}, "strokeDash": {"value": [4.2, 3.2]}}}}
+    },
+    {
+      "type": "plotSeries",
+      "x": {"scale": "temperatureDifference", "field": "temperatureDifference"},
+      "y": {"scale": "height", "field": "height"},
+      "line": {"encode": {"strokeWidth": {"value": 3.875}}},
+      "from": {"data": "profile"}
+    }
+  ]
+}

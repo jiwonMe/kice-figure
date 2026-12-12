@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 414, "height": 243},
+  "description": "2023-CSAT-physics1-Q08-F02 · 변위가 시간에 따라 주기 2초로 진동한다. 세로 눈금이 없어 진폭을 1로 두었다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "signals": [{"name": "period", "value": 2}],
+  "data": [
+    {
+      "name": "trace",
+      "transform": [
+        {
+          "type": "wave",
+          "start": 0,
+          "end": 5.25,
+          "period": {"signal": "period"},
+          "amplitude": 1,
+          "phase": 0.25,
+          "as": ["time", "displacement"]
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": {"data": "trace", "field": "time"}, "range": "plotX", "zero": false},
+    {"name": "ordinate", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "orient": "bottom", "arrow": true, "extend": {"end": 63.1375}},
+    {"type": "plotAxis", "orient": "left", "arrow": true, "extend": {"end": 48.6, "start": 77.9}},
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "time",
+      "parts": {"labels": {"gap": 29, "encode": {
+        "fontSize": {"value": 27.5}, "baseline": {"value": "alphabetic"},
+        "dx": {"signal": "-5 * cos(2 * PI * datum.value / period)"}
+      }}},
+      "step": 1,
+      "excludeEndpoint": "min"
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "trace"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "ordinate", "field": "displacement"},
+      "line": {"name": "traceLine", "encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 2.7}}}
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -11.65},
+          "y": {"plot": "bottom", "offset": 7.9},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "변위"},
+          "x": {"plot": "left", "offset": -29.35},
+          "y": {"plot": "top", "offset": -30.45},
+          "fontSize": {"value": 24.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "horizontalTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "*t* (s)"},
+          "x": {"plot": "right", "offset": 34.1375},
+          "y": {"plot": "bottom", "offset": 29.9},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 223.7},
+          "y": {"value": 224},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 87.95, "right": 336.4625, "bottom": 114.1, "top": 59.45}
+}

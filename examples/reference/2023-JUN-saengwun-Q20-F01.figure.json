@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 6월 생활과 윤리 20번. 세 기준의 낮음·높음을 조합한 입장 후보를 표시한다.",
+  "page": {"width": 723, "height": 240},
+  "data": [
+    {
+      "name": "candidates",
+      "values": [
+        {"xScore": 0, "yScore": 1, "zScore": 1, "candidate": "㉠"},
+        {"xScore": 0, "yScore": 0, "zScore": 1, "candidate": "㉡"},
+        {"xScore": 1, "yScore": 0, "zScore": 1, "candidate": "㉢", "dx": 18},
+        {"xScore": 0, "yScore": 1, "zScore": 0, "candidate": "㉣"},
+        {"xScore": 1, "yScore": 0, "zScore": 0, "candidate": "㉤", "dx": 13}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "ordinalCube",
+      "x": 112.5,
+      "y": 205.2,
+      "size": 91.2,
+      "depthX": 45.95,
+      "depthY": 34.8,
+      "from": {"data": "candidates"},
+      "xField": "xScore",
+      "yField": "yScore",
+      "zField": "zScore",
+      "labelField": "candidate",
+      "dxField": "dx",
+      "fontSize": 19.1,
+      "legend": {
+        "x": 287.5,
+        "y": 87.5,
+        "width": 428,
+        "height": 102,
+        "criteria": {"x": "국제법을 통한 평화 실현에 회의적인 정도", "y": "분쟁의 원인을 상대에 대한 오해에서 찾는 정도", "z": "다른 국가를 잠재적 위협으로 인식하는 정도"},
+        "fontSize": 19,
+        "lineHeight": 25,
+        "indent": 52.4,
+        "padding": 9.74,
+        "paddingY": 10.22
+      }
+    }
+  ]
+}

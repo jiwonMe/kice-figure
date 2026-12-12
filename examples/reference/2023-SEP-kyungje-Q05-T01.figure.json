@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 297},
+  "description": "2023-SEP-kyungje-Q05-T01 · 소비자별 X재 지불 용의 금액",
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 37.5,
+      "width": 719,
+      "snap": true,
+      "rowHeight": 42,
+      "fontSize": 24,
+      "columns": [{"width": 269}],
+      "fit": true,
+      "padding": 3,
+      "caption": {"text": "(단위 : 만 원)", "align": "right", "fontSize": 22, "gap": 9.8},
+      "rows": [
+        {"cells": ["구분", "갑", "을", "병"], "dy": -1.5},
+        {"cells": ["첫 번째 X재", 9, 8, 7], "height": 43},
+        {"cells": ["두 번째 X재", 8, 7, 6]},
+        {"cells": ["세 번째 X재", 7, 6, 5], "height": 43},
+        {"cells": ["네 번째 X재", 6, 5, 4]},
+        {"cells": ["다섯 번째 X재", 5, 4, 3], "height": 43}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

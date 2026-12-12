@@ -1,10 +1,22 @@
+import type {BarSeriesMark} from "./bar-series.js";
+import type {SarcomereMark, LocusTrackMark, CladogramMark} from "./living-types.js";
+import type {MoleculeMark, ElectronShellMark, PlateauSeriesMark} from "./chemistry-types.js";
+import type {TableMark} from "./table-types.js";
+import type {NodeLinkMark} from "./network-types.js";
 import type {
-  Data, PieTransform, Transforms, Axis, AxisOrient, BaseMark, Encode, EncodeEntry, EncodeEntryName, GroupMark, Legend, Mark,
+  Data, Gradient, PieTransform, Transforms, Axis, AxisOrient, BaseMark, Encode, EncodeEntry, EncodeEntryName, GroupMark, Legend, Mark,
   LayoutParams, RectEncodeEntry, RowColumn, Scale, Scope, SignalRef, Spec, TextEncodeEntry, Title
 } from "vega";
 
+export type {BarSeriesMark, BarComponent} from "./bar-series.js";
+export type * from "./living-types.js";
+export type * from "./chemistry-types.js";
+export type * from "./table-types.js";
+export type * from "./network-types.js";
+
 export type TypographyPreset = "kice-print" | {
   preset: "kice-print";
+  gothicFont?: string;
   numberFont?: string | {font: string; metrics: "native" | "print"};
   subscript?: {size?: number; dropEm?: number};
 };
@@ -101,6 +113,11 @@ export interface PlotFrameMark extends StyledMark {type: "plotFrame"}
 export interface PlotAxisMark extends NamedMark {
   type: "plotAxis";
   orient: PlotEdge;
+  /** Label the unextended start of the axis; dx and dy are offsets from that corner. */
+  origin?: boolean | {name?: string; style?: string | string[]; dx?: number; dy?: number; font?: string; fontSize?: number};
+  /** Title anchored to the extended end of the axis, in pixels from its tip. */
+  title?: {text: string; name?: string; style?: string | string[]; dx?: number; dy?: number;
+    font?: string; fontSize?: number; lineHeight?: number; align?: "left" | "center" | "right"};
   /** Positive distances move the complete axis away from the plot. */
   offset?: number;
   /** Signed outward distances in pixels, measured from the plot edges. */
@@ -119,7 +136,8 @@ export type SinglePlotGuide = GuideScale & GuideTicks & StyledMark & {
 interface GuideLayer extends NamedMark {style?: string | string[]; encode?: PlotEntry<EncodeEntry>}
 export type PlotGuideMark = SinglePlotGuide | (GuideScale & GuideTicks & {
   name?: never; part?: never;
-  parts: {grid?: true | GuideLayer; ticks?: true | (GuideLayer & {size?: number}); labels?: true | (GuideLayer & {gap?: number})};
+  parts: {brackets?: true | (GuideLayer & {gap?: number; size?: number; inset?: number});
+    dividers?: true | (GuideLayer & {size?: number}); grid?: true | GuideLayer; ticks?: true | (GuideLayer & {size?: number}); labels?: true | (GuideLayer & {gap?: number})};
 });
 
 /** The coordinates and source of a series are shared by all of its layers. */
@@ -128,14 +146,57 @@ export interface SeriesLayer extends NamedMark {
   encode?: EncodeEntry & Partial<Record<Channel | "width" | "height" | "text", never>>;
 }
 export type SeriesPart = true | SeriesLayer;
+export type ProjectionPart = true | (SeriesLayer & {
+  /** Select axis values and, optionally, just one observation per value. */
+  values?: (string | number)[];
+  reduce?: "min" | "max";
+});
 export interface PlotSeriesMark {
   type: "plotSeries"; name?: never;
   from: {data: string};
-  x: FigureCoordinate; y: FigureCoordinate;
-  projections?: Partial<Record<PlotEdge, SeriesPart>>;
+  /** A string binds the same-named scale and data field. */
+  x: FigureCoordinate | string; y: FigureCoordinate | string;
+  projections?: Partial<Record<PlotEdge, ProjectionPart>>;
   line?: SeriesPart;
   points?: SeriesPart;
   labels?: SeriesLayer & {text: NonNullable<TextEncodeEntry["text"]>; at?: "first" | "last"};
+}
+
+export interface TimelineMark extends NamedMark {
+  type: "timeline"; from: {data: string}; label: {field: string};
+  x?: {scale: string; field: string};
+  inset?: {start: number; end: number};
+  intervals?: boolean | string[];
+  fontSize?: number; intervalFontSize?: number; lineHeight?: number;
+  labelGap?: number; labelDy?: number; intervalDy?: number;
+  fill?: string | Gradient; strokeWidth?: number;
+}
+export interface DiagramSet {
+  name: string; x: number; y: number; rx: number; ry: number; angle?: number; step?: number; phase?: number; titleAngle?: number;
+}
+export interface DiagramRegion {
+  members: string[]; label?: string; description?: string; angles?: number[]; dx?: number; dy?: number;
+}
+export interface SetDiagramMark extends NamedMark {
+  type: "setDiagram"; sets: DiagramSet[]; regions: DiagramRegion[];
+  titles?: {fontSize?: number; padding?: number; dy?: number};
+  legend?: {x: number; y: number; width: number; title?: string; fontSize?: number; titleSize?: number;
+    rowHeight?: number; firstBaseline?: number; inset?: number; bottomPadding?: number;
+    columns?: {separator?: number; description?: number}; membershipLabels?: boolean; titlePadding?: number};
+  hatchStep?: number; hatchWidth?: number; strokeWidth?: number;
+  fontSize?: number; labelPadding?: number;
+}
+type WaveParameter = number | SignalRef;
+export interface PointLinksMark extends NamedMark {
+  type:"pointLinks"; target:string; startGap?:number; endGap?:number; stroke?:string; strokeWidth?:number;
+  head?:Pick<ArrowheadMark,"width"|"length"|"shape">;
+}
+export interface CrossingsTransform {
+  type:"crossings"; x:string; fields:[string,string]; as:[string,string];
+}
+export interface WaveTransform {
+  type: "wave"; start: WaveParameter; end: WaveParameter; period: WaveParameter;
+  amplitude?: WaveParameter; offset?: WaveParameter; phase?: WaveParameter; as: [string, string];
 }
 
 export type SwatchLegendMark = NamedMark & {
@@ -156,9 +217,11 @@ export interface VerticalTextMark extends NamedMark {
   x: PagePosition;
   y: PagePosition;
   font?: string; fontSize?: number; lineHeight?: number; wordGap?: number;
+  /** Keep selected words horizontal within the vertical column. */
+  keepTogether?: string[];
   /** Enclose the vertical column in rotated opening and closing parentheses. */
   parentheses?: boolean;
-  suffix?: {text: string; fontSize?: number; gap?: number};
+  suffix?: {text: string; font?: string; fontSize?: number; gap?: number};
 }
 /** Size the fraction bar from the rendered width of both operands. */
 export interface FractionMark extends SourcedMark {
@@ -175,6 +238,15 @@ export interface FractionMark extends SourcedMark {
 interface PatternMark extends NamedMark {
   targets: string[];
   where?: {field: string; equal: string | number | boolean | null};
+}
+export interface SectorPatternMark extends NamedMark {
+  type: "sectorPattern";
+  from: {data: string};
+  radius: number | SignalRef;
+  startAngle?: string;
+  endAngle?: string;
+  where?: PatternMark["where"];
+  pattern: NonNullable<import("./bar-series.js").BarComponent["pattern"]>;
 }
 export interface StippleMark extends PatternMark {
   type: "stipple";
@@ -193,6 +265,7 @@ export interface HatchMark extends PatternMark {
   spacing?: number;
   /** Horizontal phase in pixels, or a field on the target datum. Missing phases default to zero. */
   phase?: number | {field: string};
+  origin?: "edge" | "group";
   stroke?: string; strokeWidth?: number;
 }
 export interface AxisBreakMark extends SourcedMark {
@@ -213,6 +286,24 @@ export interface ArrowheadMark extends SourcedMark {
   shape?: "straight" | "curved"; width?: number; length?: number; fill?: string;
 }
 
+/** Axonometric projection of three binary or normalized qualitative criteria. */
+export interface OrdinalCubeMark {
+  type: "ordinalCube";
+  name?: string;
+  x: number; y: number; size: number;
+  depthX?: number; depthY?: number; fontSize?: number;
+  originLabel?: "center" | "after";
+  from: {data: string};
+  xField: string; yField: string; zField: string; labelField: string;
+  dxField?: string; dyField?: string;
+  legend?: {
+    x: number; y: number; width: number; height?: number;
+    criteria: {x: string; y: string; z: string};
+    fontSize?: number; lineHeight?: number; indent?: number;
+    padding?: number; paddingY?: number; rowGap?: number; justify?: boolean;
+  };
+}
+
 export interface PolarPie extends PieTransform {
   as?: [string, string];
   polar: {
@@ -222,9 +313,9 @@ export interface PolarPie extends PieTransform {
   };
 }
 type FigureData<D extends Data = Data> = D extends Data
-  ? Omit<D, "transform"> & {transform?: (Transforms | PolarPie)[]} : never;
+  ? Omit<D, "transform"> & {transform?: (Transforms | PolarPie | WaveTransform | CrossingsTransform)[]} : never;
 
-export interface FigureScope extends Omit<Scope, "marks" | "scales" | "axes" | "legends" | "title" | "layout"> {
+export interface FigureScope extends Omit<Scope, "data" | "marks" | "scales" | "axes" | "legends" | "title" | "layout"> {
   layout?: SignalRef | (LayoutParams & {center?: boolean | SignalRef | RowColumn<boolean>});
   data?: FigureData[];
   plot?: PlotBounds;
@@ -242,7 +333,7 @@ export type FigureTextMark = NativeMark<Extract<Mark, {type: "text"}>> & {anchor
 export type FigureMark = NativeMark<Exclude<Mark, {type: "group" | "text" | "rect"}>> |
   FigureGroupMark | FigureTextMark | FigureRectMark | FootnotesMark |
   IntervalMark | IntervalGuideMark | PlotSeriesMark | PlotAxisMark | PlotFrameMark | PlotGuideMark | SwatchLegendMark | VerticalTextMark |
-  FractionMark | HatchMark | StippleMark | AxisBreakMark | ArrowheadMark;
+  BarSeriesMark | SectorPatternMark | NodeLinkMark | TableMark | PlateauSeriesMark | MoleculeMark | ElectronShellMark | SarcomereMark | LocusTrackMark | CladogramMark | PointLinksMark | OrdinalCubeMark | TimelineMark | SetDiagramMark | FractionMark | HatchMark | StippleMark | AxisBreakMark | ArrowheadMark;
 
 /** A v1 authoring document, with shared plot geometry and recursive Vega groups. */
 export type FigureSpec = Omit<Spec, keyof Scope | "encode" | "width" | "height"> & FigureScope & {

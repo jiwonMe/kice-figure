@@ -107,7 +107,7 @@
       "type": "verticalText",
       "name": "temperatureTitle",
       "text": "온도",
-      "font": "AppleGothic, Noto Sans KR, sans-serif",
+      "font": "kice:gothic",
       "x": 38.45,
       "y": 88.15,
       "fontSize": 23.5,

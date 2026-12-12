@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 366, "height": 366},
+  "description": "2023-SEP-physics2-Q16-F02 · 인쇄된 단위와 눈금에 맞춰 구간의 끝과 물리량을 지정한다.",
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "extend": {"end": 31.626},
+      "arrow": {"length": 15, "width": 9},
+      "strokeWidth": 1.25,
+      "origin": {"dx": -6.6, "dy": 8.1, "fontSize": 27.5},
+      "title": {"text": "*θ*(°)", "dx": 1.1, "dy": 25.5, "fontSize": 27.5}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "extend": {"end": 62.55, "start": 111.5},
+      "arrow": {"length": 15, "width": 9},
+      "strokeWidth": 1.25,
+      "title": {"text": "전류", "dx": -5.45, "dy": 19, "fontSize": 25.95}
+    },
+    {
+      "type": "plateauSeries",
+      "from": {"data": "states"},
+      "x": {"scale": "angle", "field": "angle"},
+      "y": {"scale": "current", "field": "current"},
+      "strokeWidth": 2.2,
+      "guides": {"stroke": "#373737", "strokeWidth": 0.85, "strokeDash": [5.1, 3], "last": false, "samples": [3]}
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "angle",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "ticks": {"size": 6, "encode": {"y": {"plot": "bottom", "offset": -6.4}, "y2": {"plot": "bottom", "offset": 0}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "angle",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "labels": {
+          "gap": 27.7,
+          "name": "times",
+          "encode": {"fontSize": {"value": 28.3}, "baseline": {"value": "alphabetic"}, "text": {"signal": "datum.value * 45"}}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "anchor": {"mark": "times", "at": "bounds", "padding": {"left": 0, "right": 0, "top": -2, "bottom": -2}}
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "current",
+      "values": [-3, 1, 3],
+      "parts": {
+        "labels": {
+          "gap": 6.9,
+          "name": "levels",
+          "encode": {
+            "fontSize": {"value": 28.85},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "datum.value < 0 ? '−*I*_1' : datum.value === 1 ? '*I*_0' : '*I*_1'"},
+            "dy": {"value": 6.7}
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 198},
+          "y": {"value": 343.75},
+          "fontSize": {"value": 30.5},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 96, "top": 80.55, "bottom": 172.5, "right": 316.374},
+  "data": [
+    {
+      "name": "states",
+      "values": [{"angle": 1, "current": 1}, {"angle": 2, "current": 3}, {"angle": 3.71, "current": -3}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "angle",
+      "type": "linear",
+      "domain": {"data": "states", "field": "angle"},
+      "domainMin": 0,
+      "range": "plotX"
+    },
+    {
+      "name": "current",
+      "type": "linear",
+      "domain": {"data": "states", "field": "current"},
+      "domainMin": 0,
+      "range": "plotY"
+    }
+  ]
+}

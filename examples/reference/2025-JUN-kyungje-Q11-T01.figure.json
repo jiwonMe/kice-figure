@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 780, "height": 182},
+  "description": "2025-JUN-kyungje-Q11-T01 · 실업률, 취업자 수와 경제 활동 참가율",
+  "marks": [
+    {
+      "type": "table",
+      "x": 7.5,
+      "y": 5.5,
+      "width": 766,
+      "snap": true,
+      "rowHeight": 42,
+      "fontSize": 24,
+      "columns": [{"width": 287}],
+      "rows": [
+        {"cells": ["구분", "t년", "t+1년", "t+2년"], "dy": -1.5},
+        {"cells": ["실업률(%)", 25, "㉡", 10], "height": 43},
+        {"cells": ["취업자 수(명)", 600, 600, "㉢"]},
+        {"cells": ["경제 활동 참가율(%)", "㉠", 75, 80], "height": 43}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

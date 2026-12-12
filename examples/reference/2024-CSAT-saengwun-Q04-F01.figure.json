@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 수능 생활과 윤리 4번. 대전제와 소전제를 결합해 결론을 도출하는 구조다. 빈 소전제를 ㉠으로 표시한다.",
+  "page": {"width": 665, "height": 183},
+  "marks": [
+    {
+      "type": "table",
+      "name": "major",
+      "x": 7.5,
+      "y": 8.5,
+      "columns": [{"width": 63.55, "fill": "#e4e4e4"}, {"width": 243.45}],
+      "rows": [
+        {
+          "height": 64,
+          "cells": [
+            "대전제",
+            {"text": "인간의 생명권을 침해하는\n행위는 허용되어서는 안 된다.", "align": "left", "padding": 13.95, "dy": 0, "fit": true}
+          ]
+        }
+      ],
+      "fontSize": 19.9,
+      "lineHeight": 26.65,
+      "strokeWidth": 1.15
+    },
+    {
+      "type": "table",
+      "name": "minor",
+      "x": 347.85,
+      "y": 8.5,
+      "columns": [{"width": 63.65, "fill": "#e4e4e4"}, {"width": 243.57}],
+      "rows": [
+        {
+          "height": 64,
+          "cells": [
+            "소전제",
+            {
+              "text": "㉠",
+              "align": "center",
+              "padding": 15,
+              "dy": -0.775,
+              "answerLine": {"inset": 15.8, "dy": 15.36, "strokeWidth": 0.75}
+            }
+          ]
+        }
+      ],
+      "fontSize": 19.775,
+      "lineHeight": 26,
+      "strokeWidth": 1.15
+    },
+    {
+      "type": "table",
+      "name": "conclusion",
+      "x": 122.5,
+      "y": 110.07,
+      "columns": [{"width": 63.55, "fill": "#e4e4e4"}, {"width": 354.45}],
+      "rows": [
+        {
+          "height": 64,
+          "cells": [
+            "결론",
+            {"text": "인간 배아를 파괴하는 인간 배아 복제는\n허용되어서는 안 된다.", "align": "left", "padding": 14.03, "dy": 0, "fit": true}
+          ]
+        }
+      ],
+      "fontSize": 20.025,
+      "lineHeight": 23.725,
+      "strokeWidth": 1.15
+    },
+    {
+      "type": "group",
+      "signals": [{"name": "between", "update": "(data('major')[0].bounds.x2+data('minor')[0].bounds.x1)/2"}],
+      "marks": [
+        {
+          "type": "symbol",
+          "encode": {
+            "update": {
+              "x": {"signal": "between"},
+              "y": {"signal": "(data('major')[0].bounds.y1+data('major')[0].bounds.y2)/2"},
+              "shape": {"value": "cross"},
+              "size": {"value": 441},
+              "angle": {"value": 0},
+              "fill": {"value": "black"}
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "encode": {
+            "update": {
+              "x": {"signal": "between"},
+              "y": {"signal": "(data('major')[0].bounds.y2+data('conclusion')[0].bounds.y1)/2"},
+              "shape": {"value": "arrow"},
+              "size": {"value": 625},
+              "angle": {"value": 180},
+              "fill": {"value": "black"}
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

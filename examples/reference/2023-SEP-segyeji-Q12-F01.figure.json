@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 782, "height": 300},
+  "description": "2023-SEP-segyeji-Q12-F01 · 세 상품의 국가별 비율을 비교한다. 수치는 원본 눈금에서 판독했다.",
+  "marks": [
+    {
+      "type": "group",
+      "plot": {"left": 39.45, "top": 54.45, "right": 252.65, "bottom": 228.15},
+      "scales": [
+        {
+          "name": "categories",
+          "type": "band",
+          "domain": {"data": "cases", "field": "category"},
+          "range": "plotX",
+          "paddingInner": 0.62,
+          "paddingOuter": 0.31
+        },
+        {"name": "amount", "type": "linear", "domain": [0, 50], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.85}}}},
+        {
+          "type": "plotGuide",
+          "scale": "amount",
+          "orient": "left",
+          "step": 10,
+          "parts": {
+            "grid": {
+              "encode": {
+                "stroke": {"value": "#555"},
+                "strokeWidth": {"value": 0.925},
+                "strokeDash": {"value": [4.172, 2.086]},
+                "strokeDashOffset": {"value": -2.5}
+              }
+            }
+          },
+          "interior": true
+        },
+        {
+          "type": "plotGuide",
+          "scale": "amount",
+          "orient": "left",
+          "step": 10,
+          "parts": {"labels": {"gap": 4.7, "encode": {"fontSize": {"value": 19}}}}
+        },
+        {
+          "type": "barSeries",
+          "from": {"data": "cases"},
+          "layout": "group",
+          "category": {"scale": "categories", "field": "category"},
+          "valueScale": "amount",
+          "series": [{"field": "비율", "fill": "#666"}],
+          "stroke": "#333",
+          "strokeWidth": 0.85
+        },
+        {
+          "type": "plotGuide",
+          "scale": "categories",
+          "orient": "bottom",
+          "values": "domain",
+          "parts": {
+            "labels": {
+              "gap": 6,
+              "encode": {
+                "fontSize": {"signal": "indexof(datum.value, '\\n') >= 4 ? 13 : 15.2"},
+                "baseline": {"value": "alphabetic"}, "dy": {"value": 12},
+                "lineBreak": {"value": "\n"}, "lineHeight": {"value": 17.642}
+              }
+            },
+            "dividers": {"encode": {"strokeWidth": {"value": 0.9}}, "size": 7.5}
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "text": {"signal": "parent.panel"},
+              "x": {"value": 133},
+              "y": {"value": 28.9},
+              "fontSize": {"value": 25.5},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "text": {"value": "(%)"},
+              "x": {"value": 8.7},
+              "y": {"value": 40},
+              "fontSize": {"value": 18.3},
+              "align": {"value": "left"}
+            }
+          }
+        }
+      ],
+      "from": {"facet": {"name": "cases", "data": "values", "groupby": "panel"}},
+      "encode": {"update": {"x": {"scale": "panels", "field": "panel"}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2020)"},
+          "x": {"value": 772},
+          "y": {"value": 288.2},
+          "fontSize": {"value": 17},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "data": [
+    {
+      "name": "values",
+      "values": [
+        {"panel": "(가)", "category": "중국", "비율": 43.1},
+        {"panel": "(가)", "category": "미국", "비율": 8.3},
+        {"panel": "(가)", "category": "브라질", "비율": 4.6},
+        {"panel": "(가)", "category": "에스\n파냐", "비율": 3.6},
+        {"panel": "(가)", "category": "독일", "비율": 2.7},
+        {"panel": "(나)", "category": "중국", "비율": 13.8},
+        {"panel": "(나)", "category": "인도", "비율": 5.5},
+        {"panel": "(나)", "category": "오스트레\n일리아", "비율": 5.3},
+        {"panel": "(나)", "category": "나이\n지리아", "비율": 4.3},
+        {"panel": "(나)", "category": "이란", "비율": 4.1},
+        {"panel": "(다)", "category": "브라질", "비율": 14.4},
+        {"panel": "(다)", "category": "인도", "비율": 12.8},
+        {"panel": "(다)", "category": "미국", "비율": 6.4},
+        {"panel": "(다)", "category": "에티\n오피아", "비율": 5.1},
+        {"panel": "(다)", "category": "중국", "비율": 4.2}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "panels",
+      "type": "point",
+      "domain": {"data": "values", "field": "panel"},
+      "range": {"step": 260},
+      "padding": 0,
+      "align": 0
+    }
+  ]
+}

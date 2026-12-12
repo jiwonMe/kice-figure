@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-JUN-chem2-Q18-F02. 부분 압력 P_C와 P_A의 관계. P_C의 단위는 ㉡의 값 x이고 P_A는 atm이다. 두 절편은 직선을 연장해 근사했다.",
+  "page": {"width": 360, "height": 300},
+  "plot": {"left": 121.7, "right": 240, "top": 71, "bottom": 208.4},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "부분압력",
+      "values": [
+        {"pressureCOverX": 0, "pressureAAtm": 2, "기호": "㉠"},
+        {"pressureCOverX": 1, "pressureAAtm": 0.6, "기호": "㉡"},
+        {"pressureCOverX": 1.42857, "pressureAAtm": 0, "기호": ""}
+      ]
+    },
+    {"name": "측정값", "source": "부분압력", "transform": [{"type": "filter", "expr": "datum[\"기호\"] !== \"\""}]},
+    {"name": "투영점", "source": "측정값", "transform": [{"type": "filter", "expr": "datum.pressureCOverX > 0"}]}
+  ],
+  "scales": [
+    {"name": "pressureCOverX", "type": "linear", "domain": [0, 1.42857], "range": "plotX"},
+    {"name": "pressureAAtm", "type": "linear", "domain": [0, 2], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.22},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]}
+    }
+  },
+  "marks": [
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 235},
+          "y": {"value": 281},
+          "text": {"value": "(나)"},
+          "align": {"value": "center"},
+          "fontSize": {"value": 29}
+        }
+      }
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 109},
+      "origin": {"dx": -4, "dy": 20, "fontSize": 27},
+      "title": {"text": "*P*_C(atm)", "dx": -1, "dy": 25.5, "fontSize": 26}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 55},
+      "title": {"text": "*P*_A\n(atm)", "dx": -34, "dy": 18.5, "fontSize": 27, "align": "center", "lineHeight": 26}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "pressureCOverX",
+      "orient": "bottom",
+      "values": [1, 1.42857],
+      "parts": {"ticks": {"size": 8}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "pressureCOverX",
+      "orient": "bottom",
+      "values": [1],
+      "parts": {
+        "labels": {
+          "gap": 0,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 20},
+            "text": {"value": "*x*"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "pressureAAtm",
+      "orient": "left",
+      "values": [0.6],
+      "parts": {
+        "labels": {"gap": 3, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 10}}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "투영점"},
+      "x": "pressureCOverX",
+      "y": "pressureAAtm",
+      "projections": {"bottom": true, "left": true}
+    },
+    {"type": "plotSeries", "from": {"data": "부분압력"}, "x": "pressureCOverX", "y": "pressureAAtm", "line": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "측정값"},
+      "x": "pressureCOverX",
+      "y": "pressureAAtm",
+      "points": {"encode": {"size": {"value": 49}}},
+      "labels": {
+        "text": {"field": "기호"},
+        "encode": {
+          "align": {"value": "center"},
+          "dx": {"value": 19},
+          "dy": {"value": 0},
+          "fontSize": {"value": 29},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    }
+  ]
+}

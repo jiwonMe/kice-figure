@@ -1,0 +1,289 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 675},
+  "description": "2027-SEP-segyeji-Q17-F01. 식량 자원의 전 세계 생산량 상위 3개국 비율과 학생 답변표. 막대 구간별 비율은 눈금에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 144.9, "right": 629.2, "top": 139.7, "bottom": 363.5},
+  "data": [
+    {
+      "name": "breakdown",
+      "values": [
+        {"row": "(가)", "country": "미국", "share": 31.5},
+        {"row": "(가)", "country": "A", "share": 23.3},
+        {"row": "(가)", "country": "브라질", "share": 10.7, "dy": -30.5, "dx": 11},
+        {"row": "(가)", "country": "기타", "share": 34.5},
+        {"row": "(나)", "country": "A", "share": 25.9},
+        {"row": "(나)", "country": "B", "share": 25.8},
+        {"row": "(나)", "country": "방글라데시", "share": 7.4, "dy": -30.5, "dx": 11},
+        {"row": "(나)", "country": "기타", "share": 40.9},
+        {"row": "(다)", "country": "A", "share": 17.2},
+        {"row": "(다)", "country": "B", "share": 13.9},
+        {"row": "(다)", "country": "러시아", "share": 11.7, "dy": -31, "dx": 12},
+        {"row": "(다)", "country": "기타", "share": 57.2}
+      ],
+      "transform": [
+        {"type": "stack", "field": "share", "groupby": ["row"], "as": ["start", "end"]},
+        {"type": "formula", "expr": "(datum.start+datum.end)/2", "as": "middle"}
+      ]
+    },
+    {"name": "inner", "source": "breakdown", "transform": [{"type": "filter", "expr": "!datum.dy"}]},
+    {"name": "outer", "source": "breakdown", "transform": [{"type": "filter", "expr": "datum.dy"}]}
+  ],
+  "scales": [
+    {
+      "name": "row",
+      "type": "band",
+      "domain": {"data": "breakdown", "field": "row"},
+      "range": [163.8, 342.5],
+      "paddingInner": 0.42
+    },
+    {"name": "share", "type": "linear", "domain": [0, 100], "range": "plotX"},
+    {
+      "name": "tone",
+      "type": "ordinal",
+      "domain": ["A", "B", "미국", "브라질", "기타", "방글라데시", "러시아"],
+      "range": ["#8e8e8e", "#ccc", "white", "white", "white", "white", "white"]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 4.5},
+          "y": {"value": 5.5},
+          "width": {"value": 766},
+          "height": {"value": 665},
+          "fill": {"value": "transparent"},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 28},
+          "y": {"value": 42},
+          "text": {"value": "※ 그래프는 (가)~(다) 식량 자원의 전 세계 생산량 상위 3개 국가가 차지하는"},
+          "fontSize": {"value": 20.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 51},
+          "y": {"value": 72},
+          "text": {"value": "비율을 나타낸 것이다. 아래 문항에서 옳은 것은 ○, 틀린 것은 ×로 답하시오.\n(단, (가)~(다)는 각각 밀, 쌀, 옥수수 중 하나임.)"},
+          "fontSize": {"value": 20.1},
+          "align": {"value": "left"},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 30},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1}}}},
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "row",
+      "parts": {"labels": {"gap": 7, "encode": {"fontSize": {"value": 24}}}},
+      "values": "domain"
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "share",
+      "parts": {"labels": {"gap": 3, "encode": {"fontSize": {"value": 21}}}},
+      "step": 20
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "share",
+      "parts": {"ticks": {"size": 6.5, "encode": {"strokeWidth": {"value": 0.8}, "stroke": {"value": "#444"}}}},
+      "step": 10
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 661},
+          "y": {"value": 376},
+          "text": {"value": "(%)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 678},
+          "y": {"value": 403},
+          "text": {"value": "(2023)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "interval",
+      "name": "segments",
+      "from": {"data": "breakdown"},
+      "encode": {
+        "update": {"fill": {"scale": "tone", "field": "country"}, "stroke": {"value": "#161616"}, "strokeWidth": {"value": 0.8}}
+      },
+      "band": [{"scale": "row", "field": "row"}],
+      "extent": {"scale": "share", "to": {"field": "end"}, "from": {"field": "start"}},
+      "orient": "horizontal"
+    },
+    {
+      "type": "hatch",
+      "spacing": 4.4,
+      "angle": 0,
+      "strokeWidth": 0.7,
+      "targets": ["segments"],
+      "where": {"field": "country", "equal": "미국"}
+    },
+    {
+      "type": "hatch",
+      "spacing": 6.3,
+      "angle": 45,
+      "strokeWidth": 0.7,
+      "targets": ["segments"],
+      "where": {"field": "country", "equal": "브라질"}
+    },
+    {
+      "type": "stipple",
+      "spacing": {"x": 4, "y": 2},
+      "radius": 0.42,
+      "stagger": true,
+      "targets": ["segments"],
+      "where": {"field": "country", "equal": "방글라데시"}
+    },
+    {
+      "type": "hatch",
+      "spacing": 6.3,
+      "angle": -45,
+      "strokeWidth": 0.7,
+      "targets": ["segments"],
+      "where": {"field": "country", "equal": "러시아"}
+    },
+    {
+      "type": "text",
+      "from": {"data": "inner"},
+      "encode": {
+        "update": {
+          "x": {"scale": "share", "field": "middle"},
+          "y": {"scale": "row", "field": "row", "band": 0.5},
+          "text": {"field": "country"},
+          "fontSize": {"signal": "datum.size || 20"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "stroke": {"value": "white"},
+          "strokeWidth": {"value": 3},
+          "strokeJoin": {"value": "round"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {"data": "inner"},
+      "encode": {
+        "update": {
+          "x": {"scale": "share", "field": "middle"},
+          "y": {"scale": "row", "field": "row", "band": 0.5},
+          "text": {"field": "country"},
+          "fontSize": {"signal": "datum.size || 20"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {"data": "outer"},
+      "encode": {
+        "update": {
+          "x": {"scale": "share", "field": "middle"},
+          "y": {"scale": "row", "field": "row", "band": 0.5, "offset": {"signal": "datum.dy > 0 ? 11 : -11"}},
+          "x2": {"scale": "share", "field": "middle"},
+          "y2": {"scale": "row", "field": "row", "band": 0.5, "offset": {"field": "dy"}},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {"data": "outer"},
+      "encode": {
+        "update": {
+          "x": {"scale": "share", "field": "middle"},
+          "y": {"scale": "row", "field": "row", "band": 0.5, "offset": {"field": "dy"}},
+          "x2": {"scale": "share", "field": "middle", "offset": {"field": "dx"}},
+          "y2": {"scale": "row", "field": "row", "band": 0.5, "offset": {"field": "dy"}},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {"data": "outer"},
+      "encode": {
+        "update": {
+          "x": {"scale": "share", "field": "middle", "offset": {"field": "dx"}},
+          "y": {"scale": "row", "field": "row", "band": 0.5, "offset": {"field": "dy"}},
+          "text": {"field": "country"},
+          "fontSize": {"signal": "datum.size || 20"},
+          "align": {"signal": "datum.dx > 0 ? 'left':'right'"},
+          "dx": {"signal": "datum.dx > 0 ? 3:-3"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "footnotes",
+      "x": 120,
+      "y": 410,
+      "entries": ["상위 3개국 외 국가의 생산량 비율은 기타로 처리함."],
+      "fontSize": 18.5,
+      "lineHeight": 22
+    },
+    {
+      "type": "table",
+      "x": 26.5,
+      "y": 438.5,
+      "columns": [{"width": 578}, {"width": 74}, {"width": 74}],
+      "rows": [
+        {
+          "height": 54,
+          "cells": [
+            {"text": "문항 내용", "fill": "#e4e4e4"},
+            {"text": "문항\n배점", "fill": "#e4e4e4"},
+            {"text": "학생\n답변", "fill": "#e4e4e4"}
+          ]
+        },
+        {"height": 38, "cells": [{"text": "(나)의 수출량은 A가 B보다 많다.", "align": "left", "padding": 7}, 1, "×"]},
+        {"height": 38, "cells": [{"text": "(가)는 (나)보다 국제 이동량이 많다.", "align": "left", "padding": 7}, 1, "○"]},
+        {"height": 41, "cells": [{"text": "(나)는 (다)보다 내한성과 내건성이 우수하다.", "align": "left", "padding": 7}, 1, "×"]},
+        {"height": 40, "cells": [{"text": "(다)는 (가)보다 바이오 에탄올의 원료로 사용되는 비율이 높다.", "align": "left", "padding": 7}, 1, "×"]}
+      ],
+      "fontSize": 21,
+      "lineHeight": 24
+    }
+  ]
+}

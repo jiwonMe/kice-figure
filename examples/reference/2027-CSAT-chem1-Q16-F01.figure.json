@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 498, "height": 228},
+  "description": "2027-CSAT-chem1-Q16-F01 · 세 경우의 |pH−pOH|. 막대 높이는 인쇄 도판의 눈금에서 판독했다. 원본의 보조선은 각 막대의 끝에서 값 축까지 이어진다. 미지수 a는 인쇄된 두 눈금의 차 2와 영점까지의 거리에서 얻은 표시 위치에 놓았다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "measurements",
+      "values": [{"category": "(가)", "amount": 3}, {"category": "(나)", "amount": 5}, {"category": "(다)", "amount": 5}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "substance",
+      "type": "band",
+      "domain": {"data": "measurements", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.6547,
+      "paddingOuter": 0.5685,
+      "align": 0.4973
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 7.4], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "intervalGuide", "target": "columns", "strokeWidth": 0.9, "strokeDash": [4.7, 3], "gap": 0},
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "measurements"},
+      "band": [{"scale": "substance", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#d8d8d8"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1.1}}}
+    },
+    {"type": "plotAxis", "orient": "bottom"},
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "name": "categories",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "substance",
+      "values": "domain",
+      "gap": 31.1,
+      "encode": {"update": {"baseline": {"value": "alphabetic"}, "fontSize": {"value": 31}}}
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "amount",
+      "values": {"data": "measurements", "field": "amount"},
+      "parts": {
+        "labels": {
+          "gap": 10.4,
+          "encode": {
+            "fontSize": {"value": 27},
+            "dy": {"value": 8},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "datum.value === 5 ? '*a*' : '*a*−2'"}
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "|pH−pOH|"},
+          "x": {"plot": "left", "offset": -71.7},
+          "y": {"plot": "top", "offset": 15.1},
+          "fontSize": {"value": 24.5},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 145.4, "right": 489, "bottom": 184.9, "top": 11}
+}

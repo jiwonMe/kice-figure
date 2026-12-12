@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 384, "height": 369},
+  "description": "2024-JUN-chem1-Q13-F01. ㉠에 들어 있는 전자 수와 Z*의 관계. 세로축은 눈금 사이를 근사했다.",
+  "plot": {"left": 72.4, "top": 11, "right": 375.5, "bottom": 292.1},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"electrons": 1, "effectiveCharge": 2.6, "label": "W"},
+        {"electrons": 1, "effectiveCharge": 0.3, "label": "X"},
+        {"electrons": 2, "effectiveCharge": 1.8, "label": "Y"},
+        {"electrons": 3, "effectiveCharge": 3.8, "label": "Z"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 3.9], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 4.74], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.25}}}},
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {
+        "grid": true,
+        "labels": {"gap": 26.9, "encode": {"fontSize": {"value": 27.4}, "baseline": {"value": "alphabetic"}}}
+      },
+      "step": 1,
+      "interior": true
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "grid": true,
+        "labels": {
+          "gap": 6,
+          "encode": {"fontSize": {"value": 27.4}, "baseline": {"value": "alphabetic"}, "dy": {"value": 8.49}}
+        }
+      },
+      "step": 1,
+      "interior": true
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 66.4},
+          "y": {"scale": "y", "value": 0, "offset": 9.5},
+          "text": {"value": "0"},
+          "fontSize": {"value": 27.4},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 24.8},
+          "y": {"value": 166},
+          "text": {"value": "*Z*^{∗}"},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 224},
+          "y": {"value": 350},
+          "text": {"value": "㉠에 들어 있는 전자 수"},
+          "fontSize": {"value": 25.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "electrons"},
+      "y": {"scale": "y", "field": "effectiveCharge"},
+      "points": {"encode": {"size": {"value": 76}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"value": -18},
+          "dy": {"value": 10}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:grid": {"stroke": "black", "strokeWidth": 0.88, "strokeDash": [4.6, 3]}}}
+}

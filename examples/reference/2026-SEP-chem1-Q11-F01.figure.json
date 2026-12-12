@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 543, "height": 213},
+  "description": "2026-SEP-chem1-Q11-F01. 두 원소 X와 Y의 동위 원소 구성비. 각 조각의 인쇄된 질량수 식과 비율을 표시했다.",
+  "typography": "kice-print",
+  "background": "white",
+  "data": [
+    {
+      "name": "abundance",
+      "values": [
+        {"panel": 1, "category": "^{2𝑎}X", "share": 20, "shade": "white"},
+        {"panel": 1, "category": "^{𝑏}X", "share": 80, "shade": "white"},
+        {"panel": 2, "category": "^{12𝑎+𝑏}Y", "share": 40, "shade": "white"},
+        {"panel": 2, "category": "^{16𝑎−𝑏}Y", "share": 60, "shade": "white"}
+      ]
+    }
+  ],
+  "scales": [{"name": "center", "type": "point", "domain": {"data": "abundance", "field": "panel"}, "range": [105.6, 437.7]}],
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 271.5},
+          "y": {"value": 0},
+          "x2": {"value": 271.5},
+          "y2": {"value": 213},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "group",
+      "name": "isotopes",
+      "from": {"facet": {"name": "wedges", "data": "abundance", "groupby": "panel"}},
+      "encode": {"update": {"x": {"scale": "center", "field": "panel"}, "y": {"value": 104.5}}},
+      "data": [
+        {
+          "name": "sectors",
+          "source": "wedges",
+          "transform": [
+            {
+              "type": "pie",
+              "field": "share",
+              "polar": {"x": 0, "y": 0, "radius": {"signal": "radius"}, "anchors": [{"at": 0.54, "as": ["labelX", "labelY"]}]}
+            }
+          ]
+        }
+      ],
+      "signals": [{"name": "radius", "value": 95.3}],
+      "marks": [
+        {
+          "type": "arc",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "outerRadius": {"signal": "radius"},
+              "startAngle": {"field": "startAngle"},
+              "endAngle": {"field": "endAngle"},
+              "fill": {"field": "shade"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1.05}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "x": {"signal": "isValid(datum.textX) ? datum.textX : datum.labelX + (datum.dx || 0)"},
+              "y": {"signal": "isValid(datum.textY) ? datum.textY : datum.labelY + (datum.dy || 0)"},
+              "text": {"signal": "datum.category + '\\n' + datum.share + ' %'"},
+              "fontSize": {"value": 24.3},
+              "align": {"value": "center"},
+              "dy": {"value": -16},
+              "lineBreak": {"value": "\n"},
+              "lineHeight": {"value": 30},
+              "baseline": {"value": "middle"}
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

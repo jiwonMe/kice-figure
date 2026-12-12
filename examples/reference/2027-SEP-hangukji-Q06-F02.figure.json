@@ -1,0 +1,453 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 250},
+  "description": "2027-SEP-hangukji-Q06-F02. 퇴적물과 하천의 특성을 두 지점에서 비교한 네 보기. 세로축은 작거나 낮은 쪽을 0으로 두었다. 원도에서 잘린 보기 제목은 읽을 수 있게 보완했다.",
+  "plot": {"left": 4.5, "top": 4.5, "right": 770.5, "bottom": 245.5},
+  "data": [{"name": "sites", "values": [{"site": "(가)", "level": 0}, {"site": "(나)", "level": 1}]}],
+  "scales": [],
+  "marks": [
+    {"type": "plotFrame"},
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 331},
+          "y": {"value": 2},
+          "x2": {"value": 444},
+          "y2": {"value": 8},
+          "strokeWidth": {"value": 0},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 387},
+          "y": {"value": 16},
+          "text": {"value": "<보 기>"},
+          "fontSize": {"value": 21},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "group",
+      "encode": {"update": {"x": {"value": 51.4}, "y": {"value": 0}}},
+      "plot": {"left": 0, "top": 96.5, "right": 130, "bottom": 191.5},
+      "data": [],
+      "scales": [
+        {
+          "name": "x",
+          "type": "point",
+          "domain": {"data": "sites", "field": "site"},
+          "range": "plotX",
+          "padding": 0.305
+        },
+        {"name": "y", "type": "linear", "domain": [-0.25, 1.25], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotAxis", "orient": "bottom", "strokeWidth": 1},
+        {"type": "plotAxis", "orient": "left", "strokeWidth": 1},
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": -34},
+              "y": {"value": 57},
+              "text": {"value": "ㄱ. 퇴적물의"},
+              "fontSize": {"value": 19.6},
+              "align": {"value": "left"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": 0},
+              "y": {"value": 81},
+              "text": {"value": "평균 입자 크기"},
+              "fontSize": {"value": 19.6},
+              "align": {"value": "left"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": -19},
+              "y": {"value": 119},
+              "text": {"value": "큼"},
+              "fontSize": {"value": 16},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": -19},
+              "y": {"value": 181},
+              "text": {"value": "작음"},
+              "fontSize": {"value": 16},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "plotGuide",
+          "scale": "x",
+          "orient": "bottom",
+          "parts": {"labels": {"gap": 24.4, "encode": {"fontSize": {"value": 21.5}, "baseline": {"value": "alphabetic"}}}},
+          "values": "domain"
+        },
+        {
+          "type": "rule",
+          "encode": {
+            "update": {
+              "x": {"value": -19},
+              "y": {"value": 134},
+              "x2": {"value": -19},
+              "y2": {"value": 154},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 0.9}
+            }
+          }
+        },
+        {"type": "arrowhead", "x": -19, "y": 128, "direction": "up", "length": 9, "width": 5.7, "shape": "curved"},
+        {"type": "arrowhead", "x": -19, "y": 160, "direction": "down", "length": 9, "width": 5.7, "shape": "curved"},
+        {
+          "type": "plotSeries",
+          "from": {"data": "sites"},
+          "x": {"scale": "x", "field": "site"},
+          "y": {"scale": "y", "field": "level"},
+          "points": {
+            "encode": {
+              "size": {"value": 117},
+              "fill": {"value": "white"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 1.18}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "encode": {"update": {"x": {"value": 238.9}, "y": {"value": 0}}},
+      "plot": {"left": 0, "top": 96.5, "right": 130, "bottom": 191.5},
+      "data": [],
+      "scales": [
+        {
+          "name": "x",
+          "type": "point",
+          "domain": {"data": "sites", "field": "site"},
+          "range": "plotX",
+          "padding": 0.305
+        },
+        {"name": "y", "type": "linear", "domain": [-0.25, 1.25], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotAxis", "orient": "bottom", "strokeWidth": 1},
+        {"type": "plotAxis", "orient": "left", "strokeWidth": 1},
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": -34},
+              "y": {"value": 57},
+              "text": {"value": "ㄴ. 퇴적물의"},
+              "fontSize": {"value": 19.6},
+              "align": {"value": "left"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": 0},
+              "y": {"value": 81},
+              "text": {"value": "평균 원마도"},
+              "fontSize": {"value": 19.6},
+              "align": {"value": "left"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": -19},
+              "y": {"value": 119},
+              "text": {"value": "높음"},
+              "fontSize": {"value": 16},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": -19},
+              "y": {"value": 181},
+              "text": {"value": "낮음"},
+              "fontSize": {"value": 16},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "plotGuide",
+          "scale": "x",
+          "orient": "bottom",
+          "parts": {"labels": {"gap": 24.4, "encode": {"fontSize": {"value": 21.5}, "baseline": {"value": "alphabetic"}}}},
+          "values": "domain"
+        },
+        {
+          "type": "rule",
+          "encode": {
+            "update": {
+              "x": {"value": -19},
+              "y": {"value": 134},
+              "x2": {"value": -19},
+              "y2": {"value": 154},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 0.9}
+            }
+          }
+        },
+        {"type": "arrowhead", "x": -19, "y": 128, "direction": "up", "length": 9, "width": 5.7, "shape": "curved"},
+        {"type": "arrowhead", "x": -19, "y": 160, "direction": "down", "length": 9, "width": 5.7, "shape": "curved"},
+        {
+          "type": "plotSeries",
+          "from": {"data": "sites"},
+          "x": {"scale": "x", "field": "site"},
+          "y": {"scale": "y", "field": "level"},
+          "points": {
+            "encode": {
+              "size": {"value": 117},
+              "fill": {"value": "white"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 1.18}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "encode": {"update": {"x": {"value": 427.9}, "y": {"value": 0}}},
+      "plot": {"left": 0, "top": 96.5, "right": 130, "bottom": 191.5},
+      "data": [],
+      "scales": [
+        {
+          "name": "x",
+          "type": "point",
+          "domain": {"data": "sites", "field": "site"},
+          "range": "plotX",
+          "padding": 0.305
+        },
+        {"name": "y", "type": "linear", "domain": [-0.25, 1.25], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotAxis", "orient": "bottom", "strokeWidth": 1},
+        {"type": "plotAxis", "orient": "left", "strokeWidth": 1},
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": -34},
+              "y": {"value": 57},
+              "text": {"value": "ㄷ. 하천의"},
+              "fontSize": {"value": 19.6},
+              "align": {"value": "left"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": 0},
+              "y": {"value": 81},
+              "text": {"value": "평균 폭"},
+              "fontSize": {"value": 19.6},
+              "align": {"value": "left"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": -19},
+              "y": {"value": 119},
+              "text": {"value": "넓음"},
+              "fontSize": {"value": 16},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": -19},
+              "y": {"value": 181},
+              "text": {"value": "좁음"},
+              "fontSize": {"value": 16},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "plotGuide",
+          "scale": "x",
+          "orient": "bottom",
+          "parts": {"labels": {"gap": 24.4, "encode": {"fontSize": {"value": 21.5}, "baseline": {"value": "alphabetic"}}}},
+          "values": "domain"
+        },
+        {
+          "type": "rule",
+          "encode": {
+            "update": {
+              "x": {"value": -19},
+              "y": {"value": 134},
+              "x2": {"value": -19},
+              "y2": {"value": 154},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 0.9}
+            }
+          }
+        },
+        {"type": "arrowhead", "x": -19, "y": 128, "direction": "up", "length": 9, "width": 5.7, "shape": "curved"},
+        {"type": "arrowhead", "x": -19, "y": 160, "direction": "down", "length": 9, "width": 5.7, "shape": "curved"},
+        {
+          "type": "plotSeries",
+          "from": {"data": "sites"},
+          "x": {"scale": "x", "field": "site"},
+          "y": {"scale": "y", "field": "level"},
+          "points": {
+            "encode": {
+              "size": {"value": 117},
+              "fill": {"value": "white"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 1.18}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "encode": {"update": {"x": {"value": 629.5}, "y": {"value": 0}}},
+      "plot": {"left": 0, "top": 96.5, "right": 130, "bottom": 191.5},
+      "data": [],
+      "scales": [
+        {
+          "name": "x",
+          "type": "point",
+          "domain": {"data": "sites", "field": "site"},
+          "range": "plotX",
+          "padding": 0.305
+        },
+        {"name": "y", "type": "linear", "domain": [-0.25, 1.25], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotAxis", "orient": "bottom", "strokeWidth": 1},
+        {"type": "plotAxis", "orient": "left", "strokeWidth": 1},
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": -34},
+              "y": {"value": 57},
+              "text": {"value": "ㄹ. 하천 바닥의"},
+              "fontSize": {"value": 19.6},
+              "align": {"value": "left"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": 0},
+              "y": {"value": 81},
+              "text": {"value": "평균 경사"},
+              "fontSize": {"value": 19.6},
+              "align": {"value": "left"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": -27},
+              "y": {"value": 119},
+              "text": {"value": "급함"},
+              "fontSize": {"value": 16},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": -27},
+              "y": {"value": 181},
+              "text": {"value": "완만함"},
+              "fontSize": {"value": 16},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "plotGuide",
+          "scale": "x",
+          "orient": "bottom",
+          "parts": {"labels": {"gap": 24.4, "encode": {"fontSize": {"value": 21.5}, "baseline": {"value": "alphabetic"}}}},
+          "values": "domain"
+        },
+        {
+          "type": "rule",
+          "encode": {
+            "update": {
+              "x": {"value": -27},
+              "y": {"value": 134},
+              "x2": {"value": -27},
+              "y2": {"value": 154},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 0.9}
+            }
+          }
+        },
+        {"type": "arrowhead", "x": -27, "y": 128, "direction": "up", "length": 9, "width": 5.7, "shape": "curved"},
+        {"type": "arrowhead", "x": -27, "y": 160, "direction": "down", "length": 9, "width": 5.7, "shape": "curved"},
+        {
+          "type": "plotSeries",
+          "from": {"data": "sites"},
+          "x": {"scale": "x", "field": "site"},
+          "y": {"scale": "y", "field": "level"},
+          "points": {
+            "encode": {
+              "size": {"value": 117},
+              "fill": {"value": "white"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 1.18}
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

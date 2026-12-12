@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-JUN-physics2-Q12-F02. 시간에 따라 증가하는 전류 I₁. t₀와 I₀ 단위로 표시하고 오른쪽 끝만 근사했다.",
+  "page": {"width": 327, "height": 294},
+  "plot": {"left": 90, "right": 296, "top": 34.4, "bottom": 198.55},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [{"name": "전류", "values": [{"timeRatio": 0, "currentRatio": 0}, {"timeRatio": 3.47, "currentRatio": 3.47}]}],
+  "scales": [
+    {"name": "timeRatio", "type": "linear", "domain": [0, 3.66], "range": "plotX"},
+    {"name": "currentRatio", "type": "linear", "domain": [0, 3.67], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.15},
+    "style": {"kice:line": {"strokeWidth": 2.15}, "kice:grid": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]}}
+  },
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "timeRatio",
+      "orient": "bottom",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "grid": true,
+        "ticks": {"size": 7},
+        "labels": {
+          "gap": 0,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 24.5},
+            "text": {"signal": "(datum.value == 1 ? '' : datum.value) + '*t*_0'"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "currentRatio",
+      "orient": "left",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "grid": true,
+        "ticks": {"size": 7},
+        "labels": {
+          "gap": 5,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 9},
+            "text": {"signal": "(datum.value == 1 ? '' : datum.value) + '*I*_0'"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 22.3},
+      "origin": {"dx": -4, "dy": 21.5, "fontSize": 27},
+      "title": {"text": "*t*", "dx": -1, "dy": 24.5, "fontSize": 27}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 17.4},
+      "title": {"text": "*I*_1", "dx": -6, "dy": 18, "fontSize": 27}
+    },
+    {"type": "plotSeries", "from": {"data": "전류"}, "x": "timeRatio", "y": "currentRatio", "line": true},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 196},
+          "y": {"value": 274},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 29},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

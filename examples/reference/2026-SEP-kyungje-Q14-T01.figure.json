@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-SEP-kyungje-Q14-T01. 갑부터 무까지 다섯 명이 얻는 편익을 천만 원 단위로 제시한 표. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 90},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 6.5,
+      "fontSize": 25,
+      "columns": [{"width": 280}, {"width": 89}, {"width": 88}, {"width": 89}],
+      "rows": [
+        {"cells": ["구분", "갑", "을", "병", "정", "무"]},
+        {
+          "cells": [
+            "편익(천만 원)",
+            {"text": 8, "fontSize": 24, "dy": -1},
+            {"text": 6, "fontSize": 24, "dy": -1},
+            {"text": 5, "fontSize": 24, "dy": -1},
+            {"text": 4, "fontSize": 24, "dy": -1},
+            {"text": 2, "fontSize": 24, "dy": -1}
+          ]
+        }
+      ],
+      "dy": -0.7,
+      "rowHeight": 39,
+      "width": 723,
+      "snap": true
+    }
+  ]
+}

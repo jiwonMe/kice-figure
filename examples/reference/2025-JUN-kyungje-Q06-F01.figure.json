@@ -1,0 +1,175 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 460, "height": 317},
+  "description": "2025-JUN-kyungje-Q06-F01. 고용률과 물가 상승률. e에서 A, B, C 방향으로의 변화를 나타냈다. 수치 눈금이 없어 좌표는 상대 위치로 근사했다.",
+  "plot": {"left": 75.2, "top": 50, "right": 346.1, "bottom": 207.1},
+  "data": [
+    {
+      "name": "states",
+      "values": [
+        {"employment": 0.523, "inflation": 0.263, "label": "e", "dx": 12, "dy": 14},
+        {"employment": 0.228, "inflation": 0.857, "label": "A", "dx": 29, "dy": 63},
+        {"employment": 0.819, "inflation": 0.857, "label": "B", "dx": -25, "dy": 63},
+        {"employment": 0.228, "inflation": -0.333, "label": "C", "dx": 48, "dy": -25}
+      ]
+    },
+    {
+      "name": "toA",
+      "source": "states",
+      "transform": [{"type": "filter", "expr": "datum.label === 'e' || datum.label === 'A'"}]
+    },
+    {
+      "name": "toB",
+      "source": "states",
+      "transform": [{"type": "filter", "expr": "datum.label === 'e' || datum.label === 'B'"}]
+    },
+    {
+      "name": "toC",
+      "source": "states",
+      "transform": [{"type": "filter", "expr": "datum.label === 'e' || datum.label === 'C'"}]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.1,
+      "arrow": {"width": 8, "length": 13},
+      "extend": {"end": 13},
+      "title": {"text": "고용률(%)", "dx": 2, "dy": 6, "fontSize": 20.5, "align": "left"}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.1,
+      "arrow": {"width": 8, "length": 13},
+      "extend": {"end": 13},
+      "title": {"text": "물가 상승률(%)", "dx": 4, "dy": -10, "fontSize": 19.5, "align": "center"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "value": 0},
+          "y": {"scale": "y", "value": 0},
+          "x2": {"scale": "x", "value": 0},
+          "y2": {"value": 297},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.1}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"scale": "x", "value": 0},
+      "y": 304,
+      "direction": "down",
+      "length": 13,
+      "width": 8,
+      "shape": "curved"
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 54},
+          "y": {"value": 52},
+          "text": {"value": "(+)"},
+          "fontSize": {"value": 21},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 54},
+          "y": {"value": 301},
+          "text": {"value": "(−)"},
+          "fontSize": {"value": 21},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 63},
+          "y": {"value": 214.5},
+          "text": {"value": "O"},
+          "fontSize": {"value": 22.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "toA"},
+      "x": {"scale": "x", "field": "employment"},
+      "y": {"scale": "y", "field": "inflation"},
+      "points": {"encode": {"size": {"value": 57}, "opacity": {"value": 0}}, "name": "toAPair"}
+    },
+    {
+      "type": "pointLinks",
+      "target": "toAPair",
+      "startGap": 11.5,
+      "endGap": 8,
+      "strokeWidth": 2.5,
+      "head": {"width": 15, "length": 21}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "toB"},
+      "x": {"scale": "x", "field": "employment"},
+      "y": {"scale": "y", "field": "inflation"},
+      "points": {"encode": {"size": {"value": 57}, "opacity": {"value": 0}}, "name": "toBPair"}
+    },
+    {
+      "type": "pointLinks",
+      "target": "toBPair",
+      "startGap": 11.5,
+      "endGap": 8,
+      "strokeWidth": 2.5,
+      "head": {"width": 15, "length": 21}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "toC"},
+      "x": {"scale": "x", "field": "employment"},
+      "y": {"scale": "y", "field": "inflation"},
+      "points": {"encode": {"size": {"value": 57}, "opacity": {"value": 0}}, "name": "toCPair"}
+    },
+    {
+      "type": "pointLinks",
+      "target": "toCPair",
+      "startGap": 11.5,
+      "endGap": 8,
+      "strokeWidth": 2.5,
+      "head": {"width": 15, "length": 21}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "states"},
+      "x": {"scale": "x", "field": "employment"},
+      "y": {"scale": "y", "field": "inflation"},
+      "points": {"encode": {"size": {"value": 57}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 24.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"field": "dx"},
+          "dy": {"field": "dy"}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 327, "height": 393},
+  "description": "2025-SEP-hangukji-Q18-F01 · 2022년 산업별 비율에서 네 지역과 전국의 위치를 비교한다. 좌표는 원본 눈금에서 판독했다.",
+  "marks": [
+    {
+      "type": "group",
+      "plot": {"left": 64.5, "top": 39.1, "right": 272.9, "bottom": 316.5},
+      "data": [
+        {
+          "name": "places",
+          "values": [
+            {"x": 1.15, "y": 89, "label": "(가)"},
+            {"x": 8.8, "y": 83.8, "label": "(나)"},
+            {"x": 1.1, "y": 69.3, "label": "(다)"},
+            {"x": 10.9, "y": 67.6, "label": "(라)"},
+            {"x": 5.45, "y": 78.5, "label": "전국"}
+          ]
+        }
+      ],
+      "scales": [
+        {"name": "x", "type": "linear", "domain": [0, 15], "range": "plotX", "zero": false},
+        {"name": "y", "type": "linear", "domain": [60, 100], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+        {
+          "type": "plotGuide",
+          "scale": "x",
+          "orient": "bottom",
+          "step": 5,
+          "parts": {
+            "grid": {
+              "encode": {
+                "stroke": {"value": "#555"},
+                "strokeWidth": {"value": 1.05},
+                "strokeDash": {"value": [4.173, 2.087]},
+                "strokeDashOffset": {"value": -2.25}
+              }
+            }
+          },
+          "interior": true
+        },
+        {
+          "type": "plotGuide",
+          "scale": "x",
+          "orient": "bottom",
+          "step": 5,
+          "parts": {"labels": {"gap": 3, "encode": {"fontSize": {"value": 22}}}}
+        },
+        {
+          "type": "plotGuide",
+          "scale": "y",
+          "orient": "left",
+          "step": 10,
+          "parts": {
+            "grid": {
+              "encode": {
+                "stroke": {"value": "#555"},
+                "strokeWidth": {"value": 1.025},
+                "strokeDash": {"value": [4.173, 2.087]},
+                "strokeDashOffset": {"value": 2.125}
+              }
+            }
+          },
+          "interior": true
+        },
+        {
+          "type": "plotGuide",
+          "scale": "y",
+          "orient": "left",
+          "step": 10,
+          "parts": {"labels": {"gap": 5.2, "encode": {"fontSize": {"value": 21.3}}}}
+        },
+        {
+          "type": "plotSeries",
+          "from": {"data": "places"},
+          "x": {"scale": "x", "field": "x"},
+          "y": {"scale": "y", "field": "y"},
+          "points": {"encode": {"size": {"value": 57.8}}},
+          "labels": {
+            "text": {"field": "label"},
+            "encode": {
+              "dx": {"signal": "datum.label === '전국' ? 0 : 27"},
+              "dy": {"signal": "datum.label === '전국' ? 17 : 0"},
+              "align": {"value": "center"},
+              "baseline": {"value": "middle"},
+              "fontSize": {"value": 25.4}
+            }
+          }
+        }
+      ]
+    },
+    {"type": "verticalText", "x": 16.3, "y": 151.8, "text": "3차 산업", "fontSize": 21, "lineHeight": 20},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 26.5},
+          "y": {"value": 24.3},
+          "fontSize": {"value": 19},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 287},
+          "y": {"value": 336},
+          "fontSize": {"value": 18.8},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "1차 산업"},
+          "x": {"value": 168.1},
+          "y": {"value": 360.8},
+          "fontSize": {"value": 21},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2022)"},
+          "x": {"value": 10.4},
+          "y": {"value": 380.8},
+          "fontSize": {"value": 16.5},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(통계청)"},
+          "x": {"value": 319.8},
+          "y": {"value": 380},
+          "fontSize": {"value": 17.7},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 6월 윤리와 사상 20번. 세 기준의 낮음·높음 조합에 대한 입장 후보점을 표시한다.",
+  "page": {"width": 733, "height": 242},
+  "data": [
+    {
+      "name": "positions",
+      "values": [
+        {"x": 0, "y": 1, "z": 1, "name": "㉠"},
+        {"x": 1, "y": 1, "z": 1, "name": "㉡"},
+        {"x": 1, "y": 1, "z": 0, "name": "㉢"},
+        {"x": 0, "y": 1, "z": 0, "name": "㉣"},
+        {"x": 0, "y": 0, "z": 0, "name": "㉤", "dx": 15, "dy": -15}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "ordinalCube",
+      "x": 114.48,
+      "y": 207.776,
+      "size": 91.992,
+      "depthX": 46.163,
+      "depthY": 35.436,
+      "from": {"data": "positions"},
+      "xField": "x",
+      "yField": "y",
+      "zField": "z",
+      "labelField": "name",
+      "fontSize": 19.01,
+      "legend": {
+        "x": 272.5,
+        "y": 65.5,
+        "width": 453,
+        "height": 107,
+        "criteria": {"x": "사단(四端)의 확충(擴充)을 중시하는 정도", "y": "교육을 통한 본성 변화[化性]를 중시하는 정도", "z": "하늘과 인간의 구분[天人之分]을 중시하는 정도"},
+        "fontSize": 21.088,
+        "padding": 13.75,
+        "paddingY": 12.46,
+        "indent": 64
+      },
+      "dxField": "dx",
+      "dyField": "dy"
+    }
+  ]
+}

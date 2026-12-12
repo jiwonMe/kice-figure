@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 390, "height": 309},
+  "description": "2023-SEP-physics1-Q13-F02. 물리학Ⅰ (나). A, C의 위치를 L 단위로, 시간을 t₀ 단위로 나타냈다. 위치가 바뀌는 각 구간의 양 끝값을 연결했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 82.8, "right": 303, "top": 50.8, "bottom": 217.4},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {"kice:line": {"strokeWidth": 2}, "kice:projection": {"strokeDash": [5, 3], "strokeWidth": 1.1, "stroke": "#333"}}
+  },
+  "data": [
+    {
+      "name": "guides",
+      "values": [
+        {"timeInT0": 1, "positionInL": 8},
+        {"timeInT0": 3, "positionInL": 15},
+        {"timeInT0": 5, "positionInL": 21}
+      ]
+    },
+    {
+      "name": "A",
+      "values": [
+        {"timeInT0": 0, "positionInL": 0},
+        {"timeInT0": 1, "positionInL": 8},
+        {"timeInT0": 5, "positionInL": 0}
+      ]
+    },
+    {
+      "name": "C",
+      "values": [
+        {"timeInT0": 0, "positionInL": 18},
+        {"timeInT0": 3, "positionInL": 15},
+        {"timeInT0": 5, "positionInL": 21}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeInT0", "type": "linear", "domain": [0, 5], "range": "plotX", "zero": false},
+    {"name": "positionInL", "type": "linear", "domain": [0, 21], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "timeInT0",
+      "y": "positionInL",
+      "projections": {"bottom": true, "left": true}
+    },
+    {"type": "plotSeries", "from": {"data": "A"}, "x": "timeInT0", "y": "positionInL", "line": true},
+    {"type": "plotSeries", "from": {"data": "C"}, "x": "timeInT0", "y": "positionInL", "line": true},
+    {
+      "type": "plotAxis",
+      "extend": {"end": 36.8},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "위치", "dx": -8, "dy": 20, "fontSize": 23}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 72},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -5, "dy": 24.84, "fontSize": 27},
+      "title": {"text": "시간", "dx": 1, "dy": 27, "fontSize": 23}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "timeInT0",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝑡_0'"}, "baseline": {"value": "alphabetic"}},
+          "gap": 27
+        }
+      },
+      "values": [1, 2, 3, 4, 5]
+    },
+    {"type": "plotGuide", "scale": "timeInT0", "orient": "bottom", "parts": {"ticks": {"size": 7}}, "values": [2, 4]},
+    {
+      "type": "plotGuide",
+      "scale": "positionInL",
+      "orient": "left",
+      "parts": {
+        "labels": {"encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝐿'"}, "dy": {"value": 1}}, "gap": 5}
+      },
+      "values": [8, 15, 18, 21]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "A"},
+          "x": {"scale": "timeInT0", "value": 4.43},
+          "y": {"scale": "positionInL", "value": 2.55},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "C"},
+          "x": {"scale": "timeInT0", "value": 4.43},
+          "y": {"scale": "positionInL", "value": 15.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 200},
+          "y": {"value": 289},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

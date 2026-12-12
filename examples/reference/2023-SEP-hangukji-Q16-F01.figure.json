@@ -1,0 +1,161 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 510, "height": 407},
+  "description": "2023-SEP-hangukji-Q16-F01 · 네 권역의 자동차·금속·섬유 제조업 출하액을 비교한다. 수치는 눈금에서 판독했다.",
+  "marks": [
+    {
+      "type": "group",
+      "plot": {"left": 72.4, "top": 60.65, "right": 498.6, "bottom": 309},
+      "data": [
+        {
+          "name": "cases",
+          "values": [
+            {"category": "(가)", "자동차 및 트레일러": 87.7, "1차 금속": 71.5, "섬유 제품(의복 제외)": 9.9},
+            {"category": "(나)", "자동차 및 트레일러": 54.7, "1차 금속": 20.6, "섬유 제품(의복 제외)": 6.7},
+            {"category": "충청권", "자동차 및 트레일러": 30.2, "1차 금속": 21.9, "섬유 제품(의복 제외)": 2.2},
+            {"category": "(다)", "자동차 및 트레일러": 21.1, "1차 금속": 26.2, "섬유 제품(의복 제외)": 1.1}
+          ]
+        }
+      ],
+      "scales": [
+        {
+          "name": "categories",
+          "type": "band",
+          "domain": {"data": "cases", "field": "category"},
+          "range": "plotX",
+          "paddingInner": 0.38,
+          "paddingOuter": 0.19
+        },
+        {"name": "amount", "type": "linear", "domain": [0, 100], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.85}}}},
+        {
+          "type": "plotGuide",
+          "scale": "amount",
+          "orient": "left",
+          "step": 10,
+          "parts": {
+            "grid": {
+              "encode": {
+                "stroke": {"value": "#555"},
+                "strokeWidth": {"value": 0.925},
+                "strokeDash": {"value": [4.159, 2.08]},
+                "strokeDashOffset": {"value": 2.125}
+              }
+            }
+          },
+          "interior": true
+        },
+        {
+          "type": "plotGuide",
+          "scale": "amount",
+          "orient": "left",
+          "step": 20,
+          "parts": {"labels": {"gap": 7.2, "encode": {"fontSize": {"value": 22.6}}}}
+        },
+        {
+          "type": "barSeries",
+          "from": {"data": "cases"},
+          "layout": "group",
+          "category": {"scale": "categories", "field": "category"},
+          "valueScale": "amount",
+          "series": [
+            {"field": "자동차 및 트레일러", "fill": "#b3b3b3"},
+            {"field": "1차 금속", "fill": "white"},
+            {"field": "섬유 제품(의복 제외)", "fill": "#4b4b4b"}
+          ],
+          "stroke": "#333",
+          "strokeWidth": 1.2,
+          "groupGap": 5.2,
+          "legend": {
+            "x": 312.4,
+            "y": 60.5,
+            "fontSize": 17.5,
+            "symbolWidth": 17,
+            "symbolHeight": 17,
+            "columns": 1,
+            "rowHeight": 26.1,
+            "padding": 11,
+            "gap": 5,
+            "columnGap": 0,
+            "frame": true,
+            "paddingY": 4.2,
+            "columnWidths": [166]
+          }
+        },
+        {
+          "type": "plotGuide",
+          "scale": "categories",
+          "orient": "bottom",
+          "values": "domain",
+          "parts": {
+            "labels": {"gap": 7.2, "encode": {"fontSize": {"value": 26}}},
+            "dividers": {"encode": {"strokeWidth": {"value": 0.9}}, "size": 7.5}
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈권역별 제조업 출하액〉"},
+          "x": {"value": 285.2},
+          "y": {"value": 29.2},
+          "fontSize": {"value": 23.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(조 원)"},
+          "x": {"value": 11.5},
+          "y": {"value": 45.5},
+          "fontSize": {"value": 18},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "＊종사자 규모 10인 이상 사업체를 대상으로 함."},
+          "x": {"value": 7.2},
+          "y": {"value": 366.2},
+          "fontSize": {"value": 18},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2019)"},
+          "x": {"value": 14.2},
+          "y": {"value": 390},
+          "fontSize": {"value": 18.9},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(통계청)"},
+          "x": {"value": 501.8},
+          "y": {"value": 390},
+          "fontSize": {"value": 18},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

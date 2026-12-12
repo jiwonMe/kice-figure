@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 수능 경제 19번. 가격과 수량의 관계를 표시한다. 수요·공급선은 인쇄된 양 끝의 값을 연결한다.",
+  "page": {"width": 510, "height": 352},
+  "plot": {"left": 106.7, "right": 375.5, "top": 47.55, "bottom": 316.4},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "data": [
+    {
+      "name": "market",
+      "values": [{"quantity": 0, "demand": 20, "supply": 0}, {"quantity": 20, "demand": 0, "supply": 20}]
+    }
+  ],
+  "scales": [
+    {"name": "quantity", "type": "linear", "domain": {"data": "market", "field": "quantity"}, "range": "plotX"},
+    {"name": "price", "type": "linear", "domain": {"data": "market", "fields": ["demand", "supply"]}, "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 20},
+    "axis": {"domainWidth": 1.02},
+    "style": {
+      "kice:line": {"strokeWidth": 1.65},
+      "quantityGrid": {"strokeWidth": 1.04, "strokeDash": [3.978, 2.288], "strokeDashOffset": 0.104},
+      "priceGrid": {"strokeWidth": 0.96, "strokeDash": [3.778, 2.496], "strokeDashOffset": 0.117},
+      "kice:grid": {"stroke": "#222"}
+    }
+  },
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 2,
+      "excludeEndpoint": "min",
+      "parts": {
+        "grid": {"style": "quantityGrid"},
+        "labels": {
+          "gap": 0,
+          "encode": {"fontSize": {"value": 22.65}, "baseline": {"value": "alphabetic"}, "dy": {"value": 21.55}}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "price",
+      "orient": "left",
+      "step": 2,
+      "excludeEndpoint": "min",
+      "parts": {
+        "grid": {"style": "priceGrid"},
+        "labels": {"gap": 6.5, "encode": {"fontSize": {"value": 22}, "baseline": {"value": "alphabetic"}, "dy": {"value": 6.65}}}
+      }
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "extend": {"end": 124.75},
+      "arrow": {"width": 8, "length": 13.5},
+      "origin": {"dx": -6.5, "dy": 21, "fontSize": 21},
+      "title": {"text": "수량(만 개)", "dx": -3.75, "dy": 21, "fontSize": 19}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "extend": {"end": 38.3},
+      "arrow": {"width": 8, "length": 13.5},
+      "title": {"text": "가격(달러)", "dx": -5.25, "dy": 16.5}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "market"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "supply"},
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "국내 공급"},
+        "encode": {"align": {"value": "left"}, "dx": {"value": 5.25}, "dy": {"value": -2.25}, "fontSize": {"value": 21}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "market"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "demand"},
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "국내 수요"},
+        "encode": {"align": {"value": "left"}, "dx": {"value": 5.25}, "dy": {"value": -5.75}, "fontSize": {"value": 21}}
+      }
+    }
+  ]
+}

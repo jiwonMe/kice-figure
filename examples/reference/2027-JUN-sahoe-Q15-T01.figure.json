@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027-JUN-sahoe-Q15-T01. 갑국과 을국의 A 수혜자, B 수혜자, 중복 수혜자 비율. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 222},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 32.5,
+      "fontSize": 25,
+      "rows": [
+        {"cells": ["구분", "갑국", "을국"]},
+        {"cells": ["A 수혜자", "㉠", {"text": 58, "fontSize": 24, "dy": -1}]},
+        {"cells": ["B 수혜자", {"text": 25, "fontSize": 24, "dy": -1}, "㉡"]},
+        {"cells": ["중복 수혜자", {"text": 10, "fontSize": 24, "dy": -1}, {"text": 20, "fontSize": 24, "dy": -1}]}
+      ],
+      "caption": {"text": "(단위 : %)", "fontSize": 21.8, "align": "right", "gap": 7.34},
+      "dy": -0.7,
+      "rowHeight": 46,
+      "width": 723,
+      "snap": true
+    }
+  ]
+}

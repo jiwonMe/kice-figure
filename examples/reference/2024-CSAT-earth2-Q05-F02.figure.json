@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 수능 지구과학Ⅱ 5번. 방출 열량 비교. 세로축의 눈금에서 값을 읽었다.",
+  "page": {"width": 426, "height": 516},
+  "plot": {"left": 194.5, "right": 413.5, "top": 23, "bottom": 463},
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"category": "화강암", "series": "우라늄", "amount": 43.5},
+        {"category": "화강암", "series": "칼륨", "amount": 11.5},
+        {"category": "현무암", "series": "우라늄", "amount": 7},
+        {"category": "현무암", "series": "칼륨", "amount": 4.2}
+      ],
+      "transform": [{"type": "stack", "groupby": ["category"], "field": "amount", "as": ["start", "end"]}]
+    },
+    {"name": "legend", "values": [{"series": "칼륨"}, {"series": "우라늄"}]}
+  ],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.56,
+      "paddingOuter": 0.413,
+      "align": 0.585
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 60], "range": "plotY"},
+    {
+      "name": "tone",
+      "type": "ordinal",
+      "domain": {"data": "observations", "field": "series"},
+      "range": ["#b1b1b1", "white"]
+    }
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "amount", "from": {"field": "start"}, "to": {"field": "end"}},
+      "encode": {
+        "update": {"fill": {"scale": "tone", "field": "series"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}
+      }
+    },
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "plotGuide",
+      "scale": "amount",
+      "orient": "left",
+      "step": 10,
+      "parts": {
+        "ticks": {"size": 8},
+        "labels": {"gap": 5.175, "encode": {"fontSize": {"value": 27.7}, "baseline": {"value": "alphabetic"}, "dy": {"value": 8}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {"labels": {"gap": 35.65, "encode": {"fontSize": {"value": 24.65}, "baseline": {"value": "alphabetic"}}}}
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "방출 열량",
+      "x": 83,
+      "y": 187.825,
+      "fontSize": 16,
+      "lineHeight": 25,
+      "wordGap": 5.65,
+      "suffix": {"text": "(10^{-11}W/kg)", "fontSize": 25, "gap": 33}
+    },
+    {
+      "type": "rect",
+      "name": "legendFrame",
+      "encode": {
+        "update": {
+          "x": {"value": 306},
+          "y": {"value": 26},
+          "width": {"value": 102},
+          "height": {"value": 66},
+          "cornerRadius": {"value": 3},
+          "fill": {"value": "white"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "swatchLegend",
+      "name": "keys",
+      "fillScale": "tone",
+      "field": "series",
+      "from": {"data": "legend"},
+      "x": 313.65,
+      "y": 46.7,
+      "step": 28.3,
+      "symbol": {"width": 19, "height": 19},
+      "label": {"gap": 6.825, "fontSize": 24}
+    }
+  ]
+}

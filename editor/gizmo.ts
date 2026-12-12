@@ -1,0 +1,265 @@
+import {
+  at,
+  lookup,
+  markPath,
+  node,
+  parent,
+  round,
+  type Path,
+  type Change,
+  type Document,
+  type RecordNode,
+} from './model'
+import { layoutColumns } from '../src/table'
+import type { TableMark } from '../src/table-types'
+import type { Drawing, Scale } from './render'
+
+export type Box = { x: number; y: number; w: number; h: number }
+export type Drag = (dx: number, dy: number) => Change[]
+export type Handle = { x: number; y: number; drag: Drag; cursor: string; label: string }
+const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
+
+function measure(el: Element, base: DOMRect, z: number): Box {
+  const b = el.getBoundingClientRect()
+  return { x: (b.left - base.left) / z, y: (b.top - base.top) / z, w: b.width / z, h: b.height / z }
+}
+function union(boxes: Box[]): Box {
+  const x = Math.min(...boxes.map((b) => b.x)),
+    y = Math.min(...boxes.map((b) => b.y))
+  return {
+    x,
+    y,
+    w: Math.max(...boxes.map((b) => b.x + b.w)) - x,
+    h: Math.max(...boxes.map((b) => b.y + b.h)) - y,
+  }
+}
+export function movement(doc: Document, id: string): Drag | undefined {
+  if (!id) return
+  const m = node(doc, id),
+    p = markPath(id)
+  const coords: { path: Path; v: number; horizontal: boolean }[] = []
+  for (const key of ['x', 'y', 'x2', 'y2', 'xc', 'yc']) {
+    const horizontal = key.startsWith('x')
+    const phase = m.encode?.update?.[key] ? 'update' : 'enter'
+    const ref = m.encode?.[phase]?.[key]
+    if (num(m[key])) coords.push({ path: [...p, key], v: m[key], horizontal })
+    else if (num(m[key]?.value) && !m[key].scale)
+      coords.push({ path: [...p, key, 'value'], v: m[key].value, horizontal })
+    else if (num(ref?.value) && !ref.scale)
+      coords.push({ path: [...p, 'encode', phase, key, 'value'], v: ref.value, horizontal })
+    else if (m.type === 'group' && !ref && (key === 'x' || key === 'y'))
+      coords.push({ path: [...p, 'encode', 'update', key, 'value'], v: 0, horizontal })
+  }
+  if (coords.length) return (dx, dy) => coords.map((c) => [c.path, round(c.v + (c.horizontal ? dx : dy))])
+}
+export function gizmo(doc: Document, id: string, drawing: Drawing, svg: SVGSVGElement, z: number) {
+  const base = svg.getBoundingClientRect(),
+    p = markPath(id),
+    m = node(doc, id),
+    scope = parent(id)
+  const elements = Array.from(svg.querySelectorAll<SVGGElement>(`[data-layer="${id}"]`)).filter(
+    (el) => el.getClientRects().length,
+  )
+  const handles: Handle[] = []
+  const boxes: Box[] = []
+  if (!m || (id && !elements.length)) return { handles, boxes }
+  const box = id
+    ? union(elements.map((el) => measure(el, base, z)))
+    : { x: 0, y: 0, w: drawing.width, h: drawing.height }
+  const matrix = elements[0]?.getScreenCTM()
+  const ox = matrix ? (matrix.e - base.left) / z : 0,
+    oy = matrix ? (matrix.f - base.top) / z : 0
+  const handle = (x: number, y: number, label: string, cursor: string, drag: Drag) => {
+    if (num(x) && num(y)) handles.push({ x, y, label, cursor, drag })
+  }
+  const direct = (x: number, y: number, xp: Path, yp: Path, x0 = x, y0 = y) =>
+    handle(ox + x, oy + y, '위치', 'move', (dx, dy) => [
+      [xp, round(x0 + dx)],
+      [yp, round(y0 + dy)],
+    ])
+  const findScale = (name: string): Scale | undefined => {
+    let s = scope
+    for (;;) {
+      const v = drawing.scales.get(s + ':' + name)
+      if (v || !s) return v
+      s = parent(s)
+    }
+  }
+  const src = lookup(doc, id, 'data', m.from?.data ?? m.nodes?.data)
+  const rows = src && at(doc, src).values
+  const data = src && Array.isArray(rows) ? [...src, 'values'] : undefined
+  if (m.type === 'barSeries' || m.type === 'interval') {
+    const series = m.type === 'interval' ? [m.extent?.to] : m.series
+    const scale = findScale(m.valueScale ?? m.extent?.scale)
+    const horiz = m.orient === 'horizontal'
+    const bars =
+      m.type === 'interval'
+        ? elements
+        : elements.flatMap((el) => Array.from(el.querySelectorAll('g.mark-rect[class*="__kice_bars_"]')))
+    bars.forEach((group, j) => {
+      const field = series[j]?.field
+      const indices: number[] = data
+        ? rows
+            .map((_: unknown, i: number) => i)
+            .filter((i: number) => m.type === 'interval' || (num(rows[i][field]) && rows[i][field] !== 0))
+        : []
+      Array.from(group.children).forEach((el, i) => {
+        const b = measure(el, base, z)
+        boxes.push(b)
+        const index = indices[i],
+          v = rows?.[index]?.[field]
+        if (!data || !num(v) || !scale?.invert || elements.length > 1) return
+        const end = horiz ? b.x + (scale(v) > scale(0) ? b.w : 0) : b.y + (scale(v) > scale(0) ? b.h : 0)
+        const drag: Drag = (dx, dy) => [
+          [[...data, index, field], round(scale.invert!(scale(v) + (horiz ? dx : dy)))],
+        ]
+        for (const edge of [0, 1])
+          handle(
+            horiz ? end : b.x + b.w * edge,
+            horiz ? b.y + b.h * edge : end,
+            `${field} · ${v}`,
+            horiz ? 'ew-resize' : 'ns-resize',
+            drag,
+          )
+      })
+    })
+    if (m.legend && num(m.legend.x) && num(m.legend.y))
+      direct(m.legend.x, m.legend.y, [...p, 'legend', 'x'], [...p, 'legend', 'y'])
+  }
+  // Column widths may be implicit. Freeze the resolved pair on either
+  // side of a dragged divider while preserving the total table width.
+  if (m.type === 'table') {
+    const table = m as TableMark,
+      columns = layoutColumns(table)
+    let x = ox + table.x,
+      y = oy + table.y
+    columns.forEach(({ width }, i) => {
+      x += width
+      if (i === columns.length - 1) return
+      const next = columns[i + 1].width
+      handle(x, y, '열 너비', 'ew-resize', (dx) => {
+        const w = Math.min(width + next - 1, Math.max(1, round(width + dx)))
+        const updated = columns.map((c, j) => ({
+          ...c,
+          width: j === i ? w : j === i + 1 ? width + next - w : c.width,
+        }))
+        return [[[...p, 'columns'], updated]]
+      })
+    })
+    table.rows?.forEach((row, i) => {
+      const h = row.height ?? table.rowHeight ?? (table.fontSize ?? 18) * 1.6
+      y += h
+      handle(ox + table.x, y, '행 높이', 'ns-resize', (_, dy) => [
+        [[...p, 'rows', i, 'height'], Math.max(1, round(h + dy))],
+      ])
+    })
+    handle(x, oy + table.y, '표 너비', 'ew-resize', (dx) => {
+      const i = columns.length - 1,
+        w = columns[i].width
+      const delta = Math.max(1 - w, round(dx))
+      const edits: Change[] = [
+        [[...p, 'columns'], columns.map((c, j) => (j === i ? { ...c, width: w + delta } : c))],
+      ]
+      if (table.width !== undefined) edits.push([[...p, 'width'], table.width + delta])
+      return edits
+    })
+  }
+  if (!boxes.length) boxes.push(box)
+  if (data && m.type === 'plotSeries' && rows.length < 200) {
+    const sx = findScale(m.x.scale),
+      sy = findScale(m.y.scale)
+    if (sx?.invert && sy?.invert)
+      rows.forEach((v: RecordNode, i: number) => {
+        if (!num(v[m.x.field]) || !num(v[m.y.field])) return
+        const x = sx(v[m.x.field]),
+          y = sy(v[m.y.field])
+        handle(ox + x, oy + y, '데이터 위치', 'move', (dx, dy) => [
+          [[...data, i, m.x.field], round(sx.invert!(x + dx))],
+          [[...data, i, m.y.field], round(sy.invert!(y + dy))],
+        ])
+      })
+  }
+  if (m.type === 'nodeLink' && data) {
+    const x = m.nodes.x ?? 'x',
+      y = m.nodes.y ?? 'y'
+    rows.forEach((r: RecordNode, i: number) => direct(r[x], r[y], [...data, i, x], [...data, i, y]))
+  }
+  if (m.type === 'setDiagram')
+    m.sets.forEach((v: RecordNode, i: number) => {
+      direct(v.x, v.y, [...p, 'sets', i, 'x'], [...p, 'sets', i, 'y'])
+      handle(ox + v.x + v.rx, oy + v.y, '가로 반경', 'ew-resize', (dx) => [
+        [[...p, 'sets', i, 'rx'], Math.max(1, round(v.rx + dx))],
+      ])
+      handle(ox + v.x, oy + v.y + v.ry, '세로 반경', 'ns-resize', (_, dy) => [
+        [[...p, 'sets', i, 'ry'], Math.max(1, round(v.ry + dy))],
+      ])
+    })
+  const phase = m.encode?.update ? 'update' : 'enter',
+    enc = m.encode?.[phase]
+  const channel = (k: string) => [...p, 'encode', phase, k, 'value']
+  if (m.type === 'rule' && enc)
+    for (const end of ['', '2']) {
+      const x = 'x' + end,
+        y = 'y' + end
+      if (num(enc[x]?.value) && num(enc[y]?.value) && !enc[x].scale && !enc[y].scale)
+        direct(enc[x].value, enc[y].value, channel(x), channel(y))
+    }
+  if (m.type === 'plotFrame' || (m.plot && m.type === 'group') || m.type === 'plotAxis') {
+    const path = [...markPath(m.type === 'group' ? id : scope), 'plot'],
+      plot = at(doc, path)
+    if (plot)
+      for (const x of ['left', 'right'])
+        for (const y of ['top', 'bottom']) {
+          if (num(plot[x]) && num(plot[y]))
+            direct(
+              plot[x] + (m.type === 'group' ? (enc?.x?.value ?? 0) : 0),
+              plot[y] + (m.type === 'group' ? (enc?.y?.value ?? 0) : 0),
+              [...path, x],
+              [...path, y],
+              plot[x],
+              plot[y],
+            )
+        }
+  }
+  const size = m.page ?? m
+  const sz = (k: string) => (num(size[k]) ? [...p, ...(m.page ? ['page'] : []), k] : channel(k))
+  const grow: Drag = (dx, dy) => {
+    const result: Change[] = []
+    for (const [k, delta] of [
+      ['width', dx],
+      ['height', dy],
+    ] as const) {
+      const v = size[k] ?? enc?.[k]?.value
+      if (num(v) && !enc?.[k]?.scale) result.push([sz(k), Math.max(1, round(v + delta))])
+    }
+    return result
+  }
+  if (m.type !== 'table' && grow(0, 0).length)
+    handle(box.x + box.w, box.y + box.h, '크기', 'nwse-resize', grow)
+  if (m.type === 'text' && num(enc?.fontSize?.value))
+    handle(box.x + box.w, box.y + box.h, '글자 크기', 'nwse-resize', (_, dy) => [
+      [channel('fontSize'), Math.max(1, round(enc.fontSize.value + dy))],
+    ])
+  if (m.type === 'symbol' && num(enc?.size?.value) && !enc.size.scale)
+    handle(box.x + box.w, box.y + box.h, '크기', 'nwse-resize', (dx) => [
+      [channel('size'), round(Math.max(1, box.w + 2 * dx) ** 2)],
+    ])
+  for (const key of ['radius', 'spacing', 'rowHeight', 'outerRadius']) {
+    const v = m[key] ?? enc?.[key]?.value
+    if (!num(v) || enc?.[key]?.scale) continue
+    const row = key === 'rowHeight'
+    handle(
+      row ? box.x + box.w / 2 : box.x + box.w,
+      row ? box.y + box.h : box.y + box.h / 2,
+      key,
+      row ? 'ns-resize' : 'ew-resize',
+      (dx, dy) => [
+        [
+          num(m[key]) ? [...p, key] : channel(key),
+          Math.max(0.1, round(v + ((row ? dy : dx) * v) / Math.max(1, row ? box.h : box.w))),
+        ],
+      ],
+    )
+  }
+  return { boxes, handles }
+}

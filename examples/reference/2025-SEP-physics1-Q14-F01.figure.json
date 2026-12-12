@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 402, "height": 267},
+  "description": "2025-SEP-physics1-Q14-F01. 운동 에너지와 운동량. 각 좌표는 E₀, p₀의 배수이다.",
+  "plot": {"left": 89.75, "top": 27.5, "right": 377.3, "bottom": 192.05},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"energyInE0": 1, "momentumInP0": 1, "label": "A"},
+        {"energyInE0": 1, "momentumInP0": 3, "label": "B"},
+        {"energyInE0": 9, "momentumInP0": 3, "label": "C"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 12.87], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 4.815], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.37,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "origin": {"dx": -5, "dy": 26, "fontSize": 27.5},
+      "title": {"text": "운동\n에너지", "dx": -37, "dy": 28, "fontSize": 24.6, "align": "center", "lineHeight": 29}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.37,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "운동량", "dx": -8, "dy": 19.5, "fontSize": 25}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "gap": 25,
+          "encode": {
+            "fontSize": {"value": 27.5},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "(datum.value===1?'':datum.value)+'*E*_0'"}
+          }
+        }
+      },
+      "values": {"data": "points", "field": "energyInE0"}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 4.7,
+          "encode": {
+            "fontSize": {"value": 27.5},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 8.53},
+            "text": {"signal": "(datum.value===1?'':datum.value)+'*p*_0'"}
+          }
+        }
+      },
+      "values": {"data": "points", "field": "momentumInP0"}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "energyInE0"},
+      "y": {"scale": "y", "field": "momentumInP0"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 74}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"value": 13},
+          "dy": {"value": -5.4}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 0.92, "strokeDash": [4.6, 2.2]}}}
+}

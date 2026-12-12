@@ -1,0 +1,125 @@
+import { loader, parse, View } from 'vega'
+import DOMPurify from 'dompurify'
+import { compileFigureInput, type MarkSources } from '../src/compile'
+import { renderPrintView, applyTypography } from '../src/typography'
+import { child, node, type Document, type RecordNode } from './model'
+
+type Scene = { name?: string; items: GroupItem[] }
+type GroupItem = { items: Scene[]; context?: { scales: Record<string, { value: Scale }> } }
+export type Scale = ((n: number) => number) & { invert?: (n: number) => number }
+export type Drawing = { svg: string; width: number; height: number; scales: Map<string, Scale> }
+
+// Annotate the evaluated scene (not the spec): names used by expressions and
+// layout must stay untouched until Vega has resolved all dependencies.
+function annotate(
+  group: GroupItem,
+  doc: Document,
+  sources: MarkSources,
+  scales: Drawing['scales'],
+  id = '',
+  path = 'marks',
+) {
+  const scope = node(doc, id)
+  for (const s of scope.scales ?? []) {
+    const scale = group.context?.scales[s.name]?.value
+    if (scale) scales.set(id + ':' + s.name, scale)
+  }
+  sources.get(path)?.forEach((index, i) => {
+    const scene = group.items[i + (scope.axes?.length ?? 0)]
+    if (!scene) return
+    const key = child(id, index)
+    scene.name = `${scene.name ?? ''} kice-layer-${key}`.trim()
+    if (scope.marks[index].type === 'group') {
+      for (const item of scene.items) annotate(item, doc, sources, scales, key, `${path}[${index}].marks`)
+    }
+  })
+}
+
+export async function draw(doc: Document): Promise<Drawing> {
+  const sources: MarkSources = new Map(),
+    scales: Drawing['scales'] = new Map()
+  const spec = compileFigureInput(doc, sources)
+  const local = loader()
+  local.sanitize = async (uri) => {
+    if (!/^data:image\/(png|jpeg|webp);base64,/i.test(uri)) throw Error('내장 이미지 형식만 지원합니다.')
+    return { href: uri }
+  }
+  const view = new View(parse(spec), { renderer: 'none', loader: local })
+  let failure: unknown
+  Object.assign(view, {
+    error: (error: unknown) => {
+      failure = error
+      return view
+    },
+  })
+  try {
+    await view.runAsync()
+    if (failure) throw failure
+    const root = (view.scenegraph() as unknown as { root: Scene }).root
+    annotate(root.items[0], doc, sources, scales)
+    const output = applyTypography(await renderPrintView(view, spec), spec)
+    if (failure) throw failure
+    const svg = DOMPurify.sanitize(output, {
+      USE_PROFILES: { svg: true, svgFilters: true },
+      FORBID_TAGS: ['style', 'a'],
+      FORBID_ATTR: ['style'],
+      ADD_DATA_URI_TAGS: ['image'],
+    })
+    const size = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)
+    return {
+      svg,
+      width: Number(size?.[1] ?? doc.page?.width),
+      height: Number(size?.[2] ?? doc.page?.height),
+      scales,
+    }
+  } finally {
+    view.finalize()
+  }
+}
+
+export function drawingElement(svg: string, hidden: Set<string>) {
+  const wrapper = document.createElement('div')
+  wrapper.innerHTML = svg
+  for (const el of wrapper.querySelectorAll('g[class*="kice-layer-"]')) {
+    const tag = Array.from(el.classList).find((c) => /^kice-layer-\d+(\.\d+)*$/.test(c))
+    if (!tag) continue
+    const id = tag.slice('kice-layer-'.length)
+    el.setAttribute('data-layer', id)
+    el.classList.remove(tag)
+    if (hidden.has(id)) el.setAttribute('display', 'none')
+  }
+  return wrapper.firstElementChild as SVGSVGElement
+}
+export function exportSVG(drawing: Drawing, hidden: Set<string>) {
+  const el = drawingElement(drawing.svg, hidden)
+  for (const group of el.querySelectorAll('[data-layer]')) {
+    if (group.getAttribute('display') === 'none') group.remove()
+    group.removeAttribute('data-layer')
+  }
+  return new XMLSerializer().serializeToString(el)
+}
+export async function imageDocument(id: string): Promise<Document> {
+  const response = await fetch(`/library/${id}.png`)
+  if (!response.ok) throw Error('이미지를 불러오지 못했습니다.')
+  const blob = await response.blob()
+  const url = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result))
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(blob)
+  })
+  const img = new Image()
+  img.src = url
+  await img.decode()
+  const width = img.width,
+    height = img.height
+  const update: RecordNode = {
+    url: { value: url },
+    x: { value: 0 },
+    y: { value: 0 },
+    width: { value: width },
+    height: { value: height },
+    opacity: { value: 1 },
+  }
+  return { figureVersion: 1, page: { width, height }, marks: [{ type: 'image', encode: { update } }] }
+}

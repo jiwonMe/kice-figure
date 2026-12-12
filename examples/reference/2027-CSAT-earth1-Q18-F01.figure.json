@@ -1,0 +1,163 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 465, "height": 360},
+  "description": "2027-CSAT-earth1-Q18-F01. 지구과학Ⅰ. 시간에 따른 밝기(상댓값). 시간축의 원점은 t₀로, 단위는 T로 두었다. 세로축의 바깥 범위는 원도에서 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 155.4, "right": 452.2, "top": 11.2, "bottom": 247.7},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.5},
+      "kice:projection": {"strokeDash": [5, 3], "strokeWidth": 0.95, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {
+      "name": "relativeBrightness",
+      "values": [
+        {"offsetInT": -0.66667, "brightness": 1},
+        {"offsetInT": 0, "brightness": 1},
+        {"offsetInT": 1, "brightness": 0.99},
+        {"offsetInT": 2.66667, "brightness": 0.99}
+      ]
+    },
+    {
+      "name": "moments",
+      "values": [
+        {"offsetInT": 0, "brightness": 1},
+        {"offsetInT": 1, "brightness": 0.99},
+        {"offsetInT": 2, "brightness": 0.99}
+      ]
+    },
+    {"name": "dimming", "values": [{"offsetInT": 1, "brightness": 0.99}]}
+  ],
+  "scales": [
+    {
+      "name": "offsetInT",
+      "type": "linear",
+      "domain": [-0.6666666666666666, 2.6666666666666665],
+      "range": "plotX",
+      "zero": false
+    },
+    {"name": "brightness", "type": "linear", "domain": [0.98535, 1.00416], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.25}}}},
+    {"type": "plotSeries", "from": {"data": "relativeBrightness"}, "x": "offsetInT", "y": "brightness", "line": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "moments"},
+      "x": "offsetInT",
+      "y": "brightness",
+      "projections": {"bottom": true}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "dimming"},
+      "x": "offsetInT",
+      "y": "brightness",
+      "projections": {"left": true}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "brightness",
+      "orient": "left",
+      "parts": {"labels": {"encode": {"text": {"signal": "format(datum.value, '.2f')"}}, "gap": 7}},
+      "values": [1, 0.99]
+    },
+    {"type": "verticalText", "text": "밝기", "x": 51, "y": 111, "fontSize": 23, "lineHeight": 24},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(상댓값)"},
+          "x": {"value": 51},
+          "y": {"value": 163},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡_0"},
+          "x": {"scale": "offsetInT", "value": 0},
+          "y": {"plot": "bottom", "offset": 26},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡_0+𝑇"},
+          "x": {"scale": "offsetInT", "value": 1},
+          "y": {"plot": "bottom", "offset": 26},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡_0+2𝑇"},
+          "x": {"scale": "offsetInT", "value": 2},
+          "y": {"plot": "bottom", "offset": 26},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(가)"},
+          "x": {"value": 305},
+          "y": {"value": 348},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "시간"},
+          "x": {"plot": "right", "offset": -34},
+          "y": {"plot": "bottom", "offset": 60},
+          "fontSize": {"value": 23},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "right", "offset": -30},
+          "y": {"plot": "bottom", "offset": 50},
+          "x2": {"plot": "right", "offset": -5},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.3}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"plot": "right", "offset": 0},
+      "y": {"plot": "bottom", "offset": 50},
+      "direction": "right",
+      "shape": "curved",
+      "width": 9,
+      "length": 11
+    }
+  ]
+}

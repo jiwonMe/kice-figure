@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 258, "height": 159},
+  "description": "2027-CSAT-chem2-Q14-F01 · 결합 차수와 곁가지로 구조식을 배치한다.",
+  "marks": [
+    {
+      "type": "molecule",
+      "x": 128.75,
+      "y": 85,
+      "spacing": 44,
+      "fontSize": 29.25,
+      "bondGap": 4.85,
+      "strokeWidth": 1.05,
+      "rowSpacing": 43.2,
+      "chain": ["H", {"symbol": "N", "below": "H"}, {"symbol": "N", "below": "H"}, "H"]
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 5.7},
+          "y": {"value": 8},
+          "x2": {"value": 252},
+          "y2": {"value": 150.5},
+          "fill": {"value": null},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.6}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 5.5},
+          "y": {"value": 60.5},
+          "x2": {"value": 252},
+          "y2": {"value": 60.5},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "N_2H_4"},
+          "x": {"value": 31.75},
+          "y": {"value": 40.55},
+          "fontSize": {"value": 30.25},
+          "align": {"value": "left"},
+          "font": {"value": "kice:math"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "의 구조식"},
+          "x": {"value": 108.05},
+          "y": {"value": 41.3},
+          "fontSize": {"value": 28.9},
+          "align": {"value": "left"},
+          "font": {"value": "kice:gothic"}
+        }
+      }
+    }
+  ]
+}

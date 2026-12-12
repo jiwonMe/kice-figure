@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025-JUN-segyeji-Q18-T01. 세 지역의 도시 인구, 도시화율, 연평균 도시 인구 증가율. 머리글과 항목을 회색으로 구분한다. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 777, "height": 175},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 4.5,
+      "y": 4.5,
+      "fontSize": 25.5,
+      "columns": [
+        {"width": 397, "fill": "#e5e5e5"},
+        {"align": "right", "padding": 28},
+        {"align": "right", "padding": 28},
+        {"align": "right", "padding": 28}
+      ],
+      "rows": [
+        {
+          "height": 43,
+          "cells": [
+            "구분",
+            {"text": "(가)", "fill": "#e5e5e5", "align": "center", "padding": 4},
+            {"text": "(나)", "fill": "#e5e5e5", "align": "center", "padding": 4},
+            {"text": "(다)", "fill": "#e5e5e5", "align": "center", "padding": 4}
+          ]
+        },
+        {"cells": ["도시 인구(만 명)", "1,534", "3,569", "5,649"]},
+        {"height": 41, "cells": ["도시화율(%)", 35.3, 51.4, 83.9]},
+        {"cells": ["연평균 도시 인구 증가율(%)", 3.2, 1.7, 0.9]}
+      ],
+      "dy": -0.7,
+      "rowHeight": 40,
+      "width": 766,
+      "snap": true
+    }
+  ]
+}

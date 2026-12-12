@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 557, "height": 318},
+  "description": "2026-SEP-kyungje-Q07-F01. 경제 활동 참가율 및 고용률을 연도 순으로 연결한 그래프. 생략선 위의 눈금 간격을 유지하고 축의 생략 구간은 축약했다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 107.3, "right": 534.3, "top": 24, "bottom": 279.6},
+  "data": [
+    {
+      "name": "years",
+      "values": [
+        {"year": "t년", "participation": 72, "employment": 54, "side": "right", "dx": -6, "dy": 16},
+        {"year": "t+1년", "participation": 72, "employment": 60, "side": "right", "dx": -6, "dy": -14},
+        {"year": "t+2년", "participation": 80, "employment": 64, "side": "left", "dx": 7, "dy": -2},
+        {"year": "t+3년", "participation": 80, "employment": 60, "side": "left", "dx": 7, "dy": -2}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "participation", "type": "linear", "domain": [64, 93.9], "range": "plotX", "zero": false},
+    {"name": "employment", "type": "linear", "domain": [49, 67], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "years"},
+      "x": {"scale": "participation", "field": "participation"},
+      "y": {"scale": "employment", "field": "employment"},
+      "points": {"name": "rates", "encode": {"size": {"value": 50}}},
+      "projections": {
+        "left": {"encode": {"stroke": {"value": "#333"}, "strokeDash": {"value": [4, 2]}, "strokeWidth": {"value": 0.8}}},
+        "bottom": {"encode": {"stroke": {"value": "#333"}, "strokeDash": {"value": [4, 2]}, "strokeWidth": {"value": 0.8}}}
+      },
+      "labels": {
+        "text": {"field": "year"},
+        "encode": {
+          "fontSize": {"value": 19},
+          "dx": {"field": "dx"},
+          "dy": {"field": "dy"},
+          "align": {"field": "side"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "pointLinks",
+      "target": "rates",
+      "startGap": 6,
+      "endGap": 7,
+      "head": {"width": 8.4, "length": 10},
+      "strokeWidth": 1.2
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "origin": {"fontSize": 21, "dy": 21, "dx": -7},
+      "extend": {"end": 11},
+      "arrow": {"length": 13, "width": 8},
+      "title": {"text": "고용률(%)", "dx": -5, "dy": 15, "fontSize": 19}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": {"length": 13, "width": 8},
+      "extend": {"end": 12},
+      "title": {"text": "경제 활동 참가율(%)", "dx": 1, "dy": 22, "fontSize": 20}
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "employment",
+      "parts": {"labels": {"gap": 7, "encode": {"fontSize": {"value": 21}}}},
+      "values": {"data": "years", "field": "employment"}
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "participation",
+      "parts": {"labels": {"gap": 4, "encode": {"fontSize": {"value": 21}}}},
+      "values": {"data": "years", "field": "participation"}
+    },
+    {
+      "type": "axisBreak",
+      "start": 275,
+      "end": 285.5,
+      "at": 165,
+      "phase": 0.25,
+      "orient": "vertical",
+      "amplitude": 1.35,
+      "gap": 3.3
+    },
+    {"type": "axisBreak", "start": 102, "end": 112.8, "at": 249, "phase": 0.25, "amplitude": 1.35, "gap": 3.4}
+  ]
+}

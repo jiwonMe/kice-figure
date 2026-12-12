@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 204, "height": 105},
+  "description": "2026-SEP-chem1-Q02-F01 · 결합 차수와 곁가지로 구조식을 배치한다.",
+  "marks": [
+    {
+      "type": "molecule",
+      "x": 82,
+      "y": 26.45,
+      "spacing": 60,
+      "fontSize": 35.7,
+      "bondGap": 5.85,
+      "strokeWidth": 1.3,
+      "chain": ["H", "O", "H"],
+      "caption": {"text": "(가)", "gap": 17.37, "fontSize": 31.5}
+    }
+  ]
+}

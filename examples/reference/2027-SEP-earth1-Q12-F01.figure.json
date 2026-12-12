@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027학년도 9월 지구과학Ⅰ 12번. 기간 비교. 세로축에 숫자 눈금이 없어 가장 높은 막대를 1로 두고 원본의 높이 비율을 읽었다.",
+  "page": {"width": 378, "height": 213},
+  "plot": {"left": 101, "right": 366.5, "top": 8.5, "bottom": 176},
+  "data": [
+    {
+      "name": "observations",
+      "values": [{"category": "A", "amount": 1}, {"category": "B", "amount": 0.613}, {"category": "C", "amount": 0.472}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.622,
+      "paddingOuter": 0.309,
+      "align": 0.507
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.251], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#b1b1b1"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {"labels": {"gap": 26, "encode": {"fontSize": {"value": 28}, "baseline": {"value": "alphabetic"}}}}
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "기간",
+      "x": 53.65,
+      "y": 64.175,
+      "fontSize": 25,
+      "lineHeight": 24.825,
+      "suffix": {"text": "(상댓값)", "gap": 30.35, "fontSize": 24.825}
+    },
+    {
+      "type": "rule",
+      "name": "direction",
+      "encode": {
+        "update": {
+          "x": {"value": 54},
+          "y": {"value": 37},
+          "x2": {"value": 54},
+          "y2": {"value": 6},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95}
+        }
+      }
+    },
+    {"type": "arrowhead", "direction": "up", "x": 54, "y": 6, "width": 8, "length": 13, "shape": "curved"}
+  ]
+}

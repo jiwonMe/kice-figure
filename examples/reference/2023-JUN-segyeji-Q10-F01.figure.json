@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 660, "height": 353},
+  "description": "2023-JUN-segyeji-Q10-F01 · 네 경제권의 역내 총생산액과 역내·역외 무역액을 비교한다. 막대값은 원본 눈금에서 읽었다.",
+  "marks": [
+    {
+      "type": "group",
+      "plot": {"left": 59.75, "top": 65.4, "right": 304.7, "bottom": 283.6},
+      "data": [
+        {
+          "name": "cases",
+          "values": [
+            {"category": "(가)", "역내 총생산액": 15.2},
+            {"category": "(나)", "역내 총생산액": 23.7},
+            {"category": "(다)", "역내 총생산액": 3},
+            {"category": "(라)", "역내 총생산액": 1.9}
+          ]
+        }
+      ],
+      "scales": [
+        {
+          "name": "categories",
+          "type": "band",
+          "domain": {"data": "cases", "field": "category"},
+          "range": "plotX",
+          "paddingInner": 0.498,
+          "paddingOuter": 0.2586
+        },
+        {"name": "amount", "type": "linear", "domain": [0, 25], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.85}}}},
+        {
+          "type": "plotGuide",
+          "scale": "amount",
+          "orient": "left",
+          "step": 5,
+          "parts": {"labels": {"gap": 5.8, "encode": {"fontSize": {"value": 22.2}}}}
+        },
+        {"type": "plotGuide", "scale": "amount", "orient": "left", "step": 5, "part": "ticks", "size": 6.5},
+        {
+          "type": "barSeries",
+          "from": {"data": "cases"},
+          "layout": "group",
+          "category": {"scale": "categories", "field": "category"},
+          "valueScale": "amount",
+          "series": [{"field": "역내 총생산액", "fill": "#4b4b4b"}],
+          "stroke": "#333",
+          "strokeWidth": 0.85
+        },
+        {
+          "type": "plotGuide",
+          "scale": "categories",
+          "orient": "bottom",
+          "values": "domain",
+          "parts": {"labels": {"gap": 5, "encode": {"fontSize": {"value": 23.4}}}}
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "text": {"value": "(조 달러)"},
+              "x": {"value": 7.4},
+              "y": {"value": 53.5},
+              "fontSize": {"value": 18.5},
+              "align": {"value": "left"}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "plot": {"left": 395.1, "top": 65.35, "right": 652.15, "bottom": 283.4},
+      "data": [
+        {
+          "name": "cases",
+          "values": [
+            {"category": "(가)", "역내 무역액": 6, "역외 무역액": 4.35},
+            {"category": "(나)", "역내 무역액": 2.08, "역외 무역액": 3.38},
+            {"category": "(다)", "역내 무역액": 0.55, "역외 무역액": 2},
+            {"category": "(라)", "역내 무역액": 0.08, "역외 무역액": 0.4}
+          ]
+        }
+      ],
+      "scales": [
+        {
+          "name": "categories",
+          "type": "band",
+          "domain": {"data": "cases", "field": "category"},
+          "range": "plotX",
+          "paddingInner": 0.3544,
+          "paddingOuter": 0.2186
+        },
+        {"name": "amount", "type": "linear", "domain": [0, 8], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.85}}}},
+        {
+          "type": "plotGuide",
+          "scale": "amount",
+          "orient": "left",
+          "step": 2,
+          "parts": {"labels": {"gap": 6, "encode": {"fontSize": {"value": 20.2}}}}
+        },
+        {"type": "plotGuide", "scale": "amount", "orient": "left", "step": 2, "part": "ticks", "size": 6.5},
+        {
+          "type": "barSeries",
+          "from": {"data": "cases"},
+          "layout": "group",
+          "category": {"scale": "categories", "field": "category"},
+          "valueScale": "amount",
+          "series": [{"field": "역내 무역액", "fill": "#818181"}, {"field": "역외 무역액", "fill": "#c9c9c9"}],
+          "stroke": "#333",
+          "strokeWidth": 0.5,
+          "legend": {
+            "x": 527.3,
+            "y": 66.7,
+            "fontSize": 18,
+            "symbolWidth": 20,
+            "symbolHeight": 13,
+            "columns": 1,
+            "rowHeight": 24,
+            "padding": 6.25,
+            "gap": 4.75,
+            "columnGap": 8,
+            "frame": true,
+            "paddingY": 2,
+            "columnWidths": [121]
+          }
+        },
+        {
+          "type": "plotGuide",
+          "scale": "categories",
+          "orient": "bottom",
+          "values": "domain",
+          "parts": {"labels": {"gap": 5, "encode": {"fontSize": {"value": 22.8}}}}
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "text": {"value": "(조 달러)"},
+              "x": {"value": 347},
+              "y": {"value": 53.9},
+              "fontSize": {"value": 18.8},
+              "align": {"value": "left"}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈역내 총생산액〉"},
+          "x": {"value": 179.2},
+          "y": {"value": 26.7},
+          "fontSize": {"value": 23.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈역내·외 무역액〉"},
+          "x": {"value": 527},
+          "y": {"value": 26.6},
+          "fontSize": {"value": 22.8},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2020)"},
+          "x": {"value": 649.7},
+          "y": {"value": 337.8},
+          "fontSize": {"value": 18.9},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

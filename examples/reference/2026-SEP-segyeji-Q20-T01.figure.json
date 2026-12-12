@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-SEP-segyeji-Q20-T01. 도시 (가)~(다)와 습지·대기 오염·온실가스에 관한 국제 환경 협약 및 협정의 주요 내용. 첫 줄 들여쓰기와 어절 간격은 근사했다.",
+  "page": {"width": 777, "height": 383},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 4.5,
+      "fontSize": 25.2,
+      "lineHeight": 32,
+      "columns": [{"width": 74}, {"width": 692}],
+      "rowHeight": 111,
+      "rows": [
+        {"height": 39, "cells": ["도시", "국제 환경 협약/협정의 주요 내용"], "fill": "#e5e5e5"},
+        {
+          "cells": [
+            "(가)",
+            {
+              "text": "1971년 체결된 물새 서식지로서 국제적으로 중요한 습지에 관한\n협약이다. 이 협약은 습지의 보호와 지속 가능한 이용을 목적으로\n하는 국제 협약이다.",
+              "align": "left",
+              "padding": 10,
+              "fit": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            "(나)",
+            {
+              "text": "1979년 체결된 대기 오염 물질의 장거리 이동에 관한 협약이다.\n이 협약은 국경을 넘어 이동하는 대기 오염 물질의 감축 및 통제를\n목표로 한다.",
+              "align": "left",
+              "padding": 10,
+              "fit": true
+            }
+          ]
+        },
+        {
+          "height": 112,
+          "cells": [
+            "(다)",
+            {
+              "text": "온실가스 감축 의무를 부과했던 교토 의정서(1997년)를 대체하는\n협정으로 2015년 채택되었다. 이 협정에서는 모든 당사국이 온실가스\n감축에 동참하도록 하고 있다.",
+              "align": "left",
+              "padding": 10,
+              "fit": true,
+              "fontSize": 23.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

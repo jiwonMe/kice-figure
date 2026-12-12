@@ -1,0 +1,204 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 555, "height": 309},
+  "description": "2026-JUN-chem1-Q09-F01. 화학Ⅰ (가). 액체 물의 양(mol)이 두 단계로 감소한다. 시간 단위는 t₂이고 물질량 a를 1로 놓아 b, c와 중간값을 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 131.4, "right": 434.1, "top": 66, "bottom": 216.6},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"strokeDash": [5, 3], "strokeWidth": 1, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {
+      "name": "guides",
+      "values": [
+        {"timeOverT2": 0.44, "amountOverA": 0.755},
+        {"timeOverT2": 1, "amountOverA": 0.706},
+        {"timeOverT2": 1.8, "amountOverA": 0.706},
+        {"timeOverT2": 3.29, "amountOverA": 0.233},
+        {"timeOverT2": 3.8, "amountOverA": 0.233}
+      ]
+    },
+    {
+      "name": "levels",
+      "values": [{"timeOverT2": 1, "amountOverA": 0.706}, {"timeOverT2": 3.29, "amountOverA": 0.233}]
+    },
+    {
+      "name": "firstDecrease",
+      "values": [
+        {"timeOverT2": 0, "amountOverA": 1},
+        {"timeOverT2": 0.13, "amountOverA": 0.885},
+        {"timeOverT2": 0.29, "amountOverA": 0.803},
+        {"timeOverT2": 0.44, "amountOverA": 0.755},
+        {"timeOverT2": 0.74, "amountOverA": 0.716},
+        {"timeOverT2": 1, "amountOverA": 0.706},
+        {"timeOverT2": 1.8, "amountOverA": 0.706}
+      ]
+    },
+    {
+      "name": "secondDecrease",
+      "values": [
+        {"timeOverT2": 1.8, "amountOverA": 0.706},
+        {"timeOverT2": 1.92, "amountOverA": 0.59},
+        {"timeOverT2": 2.19, "amountOverA": 0.432},
+        {"timeOverT2": 2.5, "amountOverA": 0.329},
+        {"timeOverT2": 2.9, "amountOverA": 0.254},
+        {"timeOverT2": 3.29, "amountOverA": 0.233},
+        {"timeOverT2": 4.39, "amountOverA": 0.233}
+      ]
+    },
+    {
+      "name": "events",
+      "values": [
+        {"timeOverT2": 0.44, "index": 1},
+        {"timeOverT2": 1, "index": 2},
+        {"timeOverT2": 1.8, "index": 3},
+        {"timeOverT2": 3.29, "index": 4},
+        {"timeOverT2": 3.8, "index": 5}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeOverT2", "type": "linear", "domain": [0, 3.8], "range": "plotX", "zero": false},
+    {"name": "amountOverA", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "timeOverT2",
+      "y": "amountOverA",
+      "projections": {"bottom": true}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "levels"},
+      "x": "timeOverT2",
+      "y": "amountOverA",
+      "projections": {"left": true}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "firstDecrease"},
+      "x": "timeOverT2",
+      "y": "amountOverA",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "secondDecrease"},
+      "x": "timeOverT2",
+      "y": "amountOverA",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}}
+    },
+    {"type": "plotAxis", "extend": {"end": 54}, "arrow": true, "orient": "left"},
+    {
+      "type": "plotAxis",
+      "extend": {"end": 64.9},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": 6, "dy": 24},
+      "title": {"text": "시간", "dx": 0, "dy": 28, "fontSize": 23}
+    },
+    {
+      "type": "text",
+      "from": {"data": "events"},
+      "encode": {
+        "update": {
+          "x": {"scale": "timeOverT2", "field": "timeOverT2"},
+          "y": {"plot": "bottom", "offset": 22},
+          "text": {"signal": "'𝑡_' + datum.index"},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑎"},
+          "x": {"plot": "left", "offset": -4},
+          "y": {"scale": "amountOverA", "value": 1, "offset": 5},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑏"},
+          "x": {"plot": "left", "offset": -4},
+          "y": {"scale": "amountOverA", "value": 0.706, "offset": 5},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑐"},
+          "x": {"plot": "left", "offset": -4},
+          "y": {"scale": "amountOverA", "value": 0.233, "offset": 5},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {"type": "plotGuide", "scale": "amountOverA", "orient": "left", "parts": {"ticks": {"size": 8}}, "values": [1]},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "H_2O(𝑙)의"},
+          "x": {"value": 60},
+          "y": {"value": 32},
+          "fontSize": {"value": 26},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "양"},
+          "x": {"value": 26},
+          "y": {"value": 64},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(mol)"},
+          "x": {"value": 73},
+          "y": {"value": 64},
+          "fontSize": {"value": 25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(가)"},
+          "x": {"value": 300},
+          "y": {"value": 291},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027-SEP-sahoe-Q15-T01. 두 지역에서 20년 간격으로 비교한 중복 수혜자와 비수혜자의 비율. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 185},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 33.5,
+      "fontSize": 25,
+      "columns": [{"width": 241}],
+      "rows": [
+        {
+          "cells": [
+            {"text": "구분", "rowSpan": 2},
+            {"text": "(가) 지역", "colSpan": 2, "dx": 12, "dy": -2},
+            {"text": "(나) 지역", "colSpan": 2, "dx": 12, "dy": -2}
+          ]
+        },
+        {"height": 37, "cells": ["t년", "t+20년", "t년", "t+20년"]},
+        {
+          "cells": [
+            "중복 수혜자",
+            {"text": 4, "fontSize": 24, "dy": -1},
+            {"text": 6, "fontSize": 24, "dy": -1},
+            {"text": 4, "fontSize": 24, "dy": -1},
+            {"text": 4, "fontSize": 24, "dy": -1}
+          ]
+        },
+        {
+          "cells": [
+            "비(非)수혜자",
+            {"text": 62, "fontSize": 24, "dy": -1},
+            {"text": 54, "fontSize": 24, "dy": -1},
+            {"text": 68, "fontSize": 24, "dy": -1},
+            {"text": 82, "fontSize": 24, "dy": -1}
+          ]
+        }
+      ],
+      "caption": {"text": "(단위 : %)", "fontSize": 21.8, "align": "right", "gap": 7.34},
+      "dy": -0.7,
+      "rowHeight": 36,
+      "width": 723,
+      "snap": true
+    }
+  ]
+}

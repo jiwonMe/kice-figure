@@ -1,0 +1,148 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 757, "height": 333},
+  "description": "2023-CSAT-hangukji-Q13-F01 · 범주별 구성 항목을 누적 막대로 비교한다. 인쇄된 수치가 없는 값은 원본 눈금에서 판독한 근삿값이다.",
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"category": "(가)", "1위": 29.1, "2위": 13.2, "3위": 5.6, "4위": 5.4, "기타": 46.7},
+        {"category": "(나)", "1위": 26, "2위": 18.7, "3위": 8.8, "4위": 8, "기타": 38.5},
+        {"category": "(다)", "1위": 26.3, "2위": 15.1, "3위": 12.1, "4위": 6.3, "기타": 40.2}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotY",
+      "paddingInner": 0.380282,
+      "paddingOuter": 0.34243,
+      "reverse": true,
+      "align": 0.50386
+    },
+    {"name": "quantity", "type": "linear", "domain": [0, 100], "range": "plotX", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+    {
+      "type": "barSeries",
+      "from": {"data": "observations"},
+      "orient": "horizontal",
+      "category": {"scale": "categories", "field": "category"},
+      "valueScale": "quantity",
+      "series": [
+        {"field": "1위", "fill": "#b1b1b1"},
+        {
+          "field": "2위",
+          "pattern": {"type": "stipple", "spacing": {"x": 6, "y": 3.3}, "radius": 0.8, "stagger": true, "origin": "group"}
+        },
+        {"field": "3위", "fill": "#4b4b4b"},
+        {
+          "field": "4위",
+          "pattern": {"type": "hatch", "spacing": 7.758, "angle": 44.36, "strokeWidth": 1.12, "phase": 2.751, "origin": "group"}
+        },
+        {"field": "기타", "fill": "white"}
+      ],
+      "strokeWidth": 0.9,
+      "stroke": "#333",
+      "legend": {
+        "x": 661.25,
+        "y": 81.5,
+        "fontSize": 18,
+        "symbolWidth": 17.75,
+        "symbolHeight": 17,
+        "columns": 1,
+        "rowHeight": 28,
+        "padding": 14,
+        "gap": 6.25,
+        "frame": true,
+        "paddingY": 4
+      },
+      "labels": {"fontSize": 20, "halo": 1.05, "format": ".1f"}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "categories",
+      "orient": "left",
+      "values": "domain",
+      "parts": {"labels": {"gap": 5.5, "encode": {"fontSize": {"value": 25.75}, "dy": {"value": 1.5}}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈인구 규모에 따른 도시 및 군(郡) 지역의 인구 비율〉"},
+          "x": {"value": 358},
+          "y": {"value": 28},
+          "fontSize": {"value": 24.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(단위: %)"},
+          "x": {"value": 657},
+          "y": {"value": 54},
+          "fontSize": {"value": 18},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "＊ 상위 4개 도시만 표현하고, 나머지 도시 및 군 지역은 기타로 함."},
+          "x": {"value": 23},
+          "y": {"value": 272},
+          "fontSize": {"value": 18},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "＊＊ 광역시에 속한 군 지역의 인구는 광역시 인구에 포함함."},
+          "x": {"value": 11.5},
+          "y": {"value": 294.5},
+          "fontSize": {"value": 18},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2020)"},
+          "x": {"value": 11},
+          "y": {"value": 318},
+          "fontSize": {"value": 19},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(통계청)"},
+          "x": {"value": 749.5},
+          "y": {"value": 318.5},
+          "fontSize": {"value": 18},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 60.8, "right": 654.7, "top": 61, "bottom": 248.7}
+}

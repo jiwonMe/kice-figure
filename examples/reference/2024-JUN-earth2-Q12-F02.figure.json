@@ -1,0 +1,204 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 378, "height": 366},
+  "description": "2024-JUN-earth2-Q12-F02. 지질 시대별 비율. 비율은 인쇄된 백분율이며 가로 투영률과 고리의 입체 두께를 원본에 맞춰 근사했다.",
+  "typography": "kice-print",
+  "background": "white",
+  "marks": [
+    {
+      "type": "group",
+      "name": "time",
+      "encode": {"update": {"x": {"value": 188.6}, "y": {"value": 172.5}}},
+      "data": [
+        {
+          "name": "sectors",
+          "values": [
+            {"category": "선캄브리아\n시대", "share": 43, "shade": "white", "depth": 0.572, "dx": 1, "dy": -35},
+            {"category": "㉡", "share": 11, "shade": "white", "depth": 0.676, "dy": -16},
+            {"category": "중생대", "share": 40, "shade": "white", "depth": 0.68, "dx": -1, "dy": -2},
+            {"category": "㉠", "share": 6, "shade": "white", "depth": 0.75, "dx": 1, "dy": -15}
+          ],
+          "transform": [
+            {
+              "type": "pie",
+              "field": "share",
+              "polar": {
+                "x": 0,
+                "y": 0,
+                "radius": {"signal": "radius"},
+                "anchors": [{"at": {"field": "depth"}, "as": ["labelX", "labelY"]}]
+              }
+            }
+          ]
+        },
+        {
+          "name": "walls",
+          "source": "sectors",
+          "transform": [
+            {"type": "formula", "expr": "cos(datum.startAngle)>0 ? hole : radius", "as": "edge"},
+            {"type": "formula", "expr": "datum.edge*sin(datum.startAngle)", "as": "wallX"},
+            {"type": "formula", "expr": "-datum.edge*cos(datum.startAngle)", "as": "wallY"}
+          ]
+        },
+        {
+          "name": "rims",
+          "transform": [
+            {"type": "sequence", "start": 0, "stop": 181, "as": "degree"},
+            {"type": "formula", "expr": "PI * datum.degree / 180", "as": "angle"}
+          ]
+        },
+        {
+          "name": "visibleInnerWall",
+          "source": "rims",
+          "transform": [{"type": "filter", "expr": "sin(datum.angle) >= 9.35/hole"}]
+        }
+      ],
+      "marks": [
+        {
+          "type": "line",
+          "from": {"data": "rims"},
+          "encode": {
+            "update": {
+              "x": {"signal": "perspective * radius * cos(datum.angle)"},
+              "y": {"signal": "0 + (1 * radius * sin(datum.angle))"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1}
+            }
+          }
+        },
+        {
+          "type": "line",
+          "from": {"data": "rims"},
+          "encode": {
+            "update": {
+              "x": {"signal": "perspective * radius * cos(datum.angle)"},
+              "y": {"signal": "0 + (-1 * radius * sin(datum.angle))"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1}
+            }
+          }
+        },
+        {
+          "type": "line",
+          "from": {"data": "rims"},
+          "encode": {
+            "update": {
+              "x": {"signal": "perspective * radius * cos(datum.angle)"},
+              "y": {"signal": "18.7 + (1 * radius * sin(datum.angle))"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1}
+            }
+          }
+        },
+        {
+          "type": "line",
+          "from": {"data": "rims"},
+          "encode": {
+            "update": {
+              "x": {"signal": "perspective * hole * cos(datum.angle)"},
+              "y": {"signal": "0 + (1 * hole * sin(datum.angle))"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1}
+            }
+          }
+        },
+        {
+          "type": "line",
+          "from": {"data": "rims"},
+          "encode": {
+            "update": {
+              "x": {"signal": "perspective * hole * cos(datum.angle)"},
+              "y": {"signal": "0 + (-1 * hole * sin(datum.angle))"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1}
+            }
+          }
+        },
+        {
+          "type": "line",
+          "from": {"data": "visibleInnerWall"},
+          "encode": {
+            "update": {
+              "x": {"signal": "perspective * hole * cos(datum.angle)"},
+              "y": {"signal": "18.7 + (-1 * hole * sin(datum.angle))"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "encode": {
+            "update": {
+              "x": {"signal": "1 * perspective * radius"},
+              "y": {"value": 0},
+              "x2": {"signal": "1 * perspective * radius"},
+              "y2": {"value": 18.7},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "encode": {
+            "update": {
+              "x": {"signal": "-1 * perspective * radius"},
+              "y": {"value": 0},
+              "x2": {"signal": "-1 * perspective * radius"},
+              "y2": {"value": 18.7},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "x": {"signal": "perspective * hole * sin(datum.startAngle)"},
+              "y": {"signal": "-hole * cos(datum.startAngle)"},
+              "x2": {"signal": "perspective * radius * sin(datum.startAngle)"},
+              "y2": {"signal": "-radius * cos(datum.startAngle)"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "from": {"data": "walls"},
+          "encode": {
+            "update": {
+              "x": {"signal": "perspective * datum.wallX"},
+              "y": {"field": "wallY"},
+              "x2": {"signal": "perspective * datum.wallX"},
+              "y2": {"field": "wallY", "offset": 18.7},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "x": {"signal": "isValid(datum.textX) ? datum.textX : datum.labelX + (datum.dx || 0)"},
+              "y": {"signal": "isValid(datum.textY) ? datum.textY : datum.labelY + (datum.dy || 0)"},
+              "text": {"signal": "datum.category+'\\n'+datum.share+'%'"},
+              "fontSize": {"signal": "datum.share < 20?26:23"},
+              "align": {"value": "center"},
+              "lineBreak": {"value": "\n"},
+              "lineHeight": {"value": 30},
+              "baseline": {"value": "middle"}
+            }
+          }
+        }
+      ],
+      "signals": [{"name": "radius", "value": 157.3}, {"name": "hole", "value": 53.8}, {"name": "perspective", "value": 1.046}]
+    }
+  ]
+}

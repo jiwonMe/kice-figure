@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 546, "height": 336},
+  "description": "2023-SEP-chem1-Q02-F01. 유효 핵전하와 원자 반지름. 눈금이 없어 양 축 길이에 대한 비율로 점 위치를 근사했다.",
+  "plot": {"left": 92, "top": 30.8, "right": 516, "bottom": 286.25},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"effectiveChargeFraction": 0.151, "radiusFraction": 0.766, "label": ""},
+        {"effectiveChargeFraction": 0.332, "radiusFraction": 0.563, "label": "X"},
+        {"effectiveChargeFraction": 0.509, "radiusFraction": 0.474, "label": ""},
+        {"effectiveChargeFraction": 0.666, "radiusFraction": 0.317, "label": ""},
+        {"effectiveChargeFraction": 0.831, "radiusFraction": 0.226, "label": ""}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.18,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "원자가 전자가 느끼는 유효 핵전하(상댓값)", "dx": 2, "dy": 29, "fontSize": 24.5}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.18,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "원자\n반지름\n(pm)", "dx": -44, "dy": 18.5, "fontSize": 24.5, "align": "center", "lineHeight": 29}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "effectiveChargeFraction"},
+      "y": {"scale": "y", "field": "radiusFraction"},
+      "points": {"encode": {"size": {"value": 74}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": -15.5}
+        }
+      }
+    }
+  ]
+}

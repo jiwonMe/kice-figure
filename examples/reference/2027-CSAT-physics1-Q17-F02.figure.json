@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 378, "height": 324},
+  "description": "2027-CSAT-physics1-Q17-F02 · 인쇄된 단위와 눈금에 맞춰 구간의 끝과 물리량을 지정한다.",
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "extend": {"end": 32.088},
+      "arrow": {"length": 15, "width": 9},
+      "strokeWidth": 1.25,
+      "origin": {"dx": -8.05, "dy": 24.55, "fontSize": 28.05},
+      "title": {"text": "*t*", "dx": -2.55, "dy": 23.8, "fontSize": 28.95}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "extend": {"end": 44.6, "start": 0.7},
+      "arrow": {"length": 15, "width": 9},
+      "strokeWidth": 1.25,
+      "title": {"text": "*F*", "dx": -12.6, "dy": 17.45, "fontSize": 26.5}
+    },
+    {
+      "type": "plateauSeries",
+      "from": {"data": "states"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "force", "field": "force"},
+      "strokeWidth": 3.3,
+      "guides": {"stroke": "#373737", "strokeWidth": 1.15, "strokeDash": [5.1, 3], "last": false}
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "time",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "ticks": {"size": 6, "encode": {"y": {"plot": "bottom", "offset": -6.4}, "y2": {"plot": "bottom", "offset": 0}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "time",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "labels": {
+          "gap": 24.3,
+          "name": "times",
+          "encode": {
+            "fontSize": {"value": 28.85},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "(datum.value < 0 ? '−' : '') + (abs(datum.value) === 1 ? '' : abs(datum.value)) + '*t*_0'"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "force",
+      "values": [1],
+      "parts": {
+        "labels": {
+          "gap": 3.8,
+          "name": "levels",
+          "encode": {
+            "fontSize": {"value": 27.75},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "'*mg*'"},
+            "dy": {"value": 9.25}
+          }
+        }
+      }
+    },
+    {
+      "type": "fraction",
+      "x": 18,
+      "y": {"scale": "force", "value": 1.5},
+      "numerator": "3",
+      "denominator": "2",
+      "align": "center",
+      "fontSize": 24
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "*mg*"},
+          "x": {"value": 67.55},
+          "y": {"value": 62.05},
+          "fontSize": {"value": 27.45},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 223},
+          "y": {"value": 306.75},
+          "fontSize": {"value": 30.5},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 77.2, "top": 57.2, "bottom": 227.3, "right": 335.212},
+  "data": [{"name": "states", "values": [{"time": 1, "force": 1.5}, {"time": 2, "force": 1}, {"time": 4.41, "force": 0}]}],
+  "scales": [
+    {
+      "name": "time",
+      "type": "linear",
+      "domain": {"data": "states", "field": "time"},
+      "domainMin": 0,
+      "range": "plotX"
+    },
+    {
+      "name": "force",
+      "type": "linear",
+      "domain": {"data": "states", "field": "force"},
+      "domainMin": 0,
+      "range": "plotY"
+    }
+  ]
+}

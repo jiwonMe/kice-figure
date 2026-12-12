@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 6월 생활과 윤리 10번. 사상가 사이의 비판 방향과 각 비판의 문자를 짝지어 표시한다.",
+  "page": {"width": 602, "height": 287},
+  "data": [
+    {
+      "name": "thinkers",
+      "values": [{"id": "갑", "x": 172.89, "y": 66.39}, {"id": "을", "x": 66.75, "y": 220}, {"id": "병", "x": 279, "y": 220}]
+    },
+    {
+      "name": "criticisms",
+      "values": [
+        {"source": "갑", "target": "을", "label": "A", "lane": -17.6},
+        {"source": "을", "target": "갑", "label": "B", "lane": 0.2},
+        {"source": "병", "target": "을", "label": "C"},
+        {"source": "을", "target": "병", "label": "D", "lane": -12.5},
+        {"source": "병", "target": "갑", "label": "E", "lane": -15.7},
+        {"source": "갑", "target": "병", "label": "F", "lane": -1.8}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "nodeLink",
+      "nodes": {"data": "thinkers"},
+      "edges": {"data": "criticisms", "lane": "lane"},
+      "radius": 54.457,
+      "gap": 13.25,
+      "laneOffset": -5.5,
+      "fontSize": 22.1,
+      "nodeFontSize": 20.1,
+      "strokeWidth": 1.35,
+      "nodeStrokeWidth": 1.42,
+      "head": {"length": 10, "width": 8},
+      "criticismKey": {
+        "x": 378.5,
+        "y": 32.5,
+        "width": 211.67,
+        "height": 77.33,
+        "exampleY": 139.86,
+        "exampleHeight": 120.64,
+        "fontSize": 18.3,
+        "exampleFontSize": 18.287,
+        "separator": 82.05,
+        "captionInset": 20.25,
+        "captionDy": -1.25,
+        "sampleDy": 0.5,
+        "captionLineHeight": 25.277
+      }
+    }
+  ]
+}

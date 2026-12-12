@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-CSAT-kyungje-Q15-T01. 두 상황의 환율, 한국 주식 X와 미국 주식 Y의 가격 변동.",
+  "page": {"width": 735, "height": 138},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 5.5,
+      "fontSize": 25.2,
+      "columns": [{"width": 156}, {"width": 149}, {"fit": true}, {"fit": true}],
+      "rowHeight": 42,
+      "rows": [
+        {"cells": ["구분", "환율", "한국 주식 X 가격", "미국 주식 Y 가격"]},
+        {"cells": ["<상황 1>", "10% 상승", "20% 상승", "30% 상승"]},
+        {"cells": ["<상황 2>", "30% 하락", "불변", "10% 하락"]}
+      ],
+      "width": 723,
+      "snap": true
+    }
+  ]
+}

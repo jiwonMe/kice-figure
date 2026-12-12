@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-CSAT-physics1-Q14-F03. 입사각과 굴절각의 사인값 관계. Ⅰ과 Ⅱ의 기울기는 격자에서 읽은 근삿값이다.",
+  "page": {"width": 327, "height": 273},
+  "plot": {"left": 72.9, "right": 245.5, "top": 57, "bottom": 231.25},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {"name": "매질Ⅰ", "values": [{"sinI": 0, "sinR": 0}, {"sinI": 0.6666666666666666, "sinR": 1}]},
+    {"name": "매질Ⅱ", "values": [{"sinI": 0, "sinR": 0}, {"sinI": 1, "sinR": 0.41}]}
+  ],
+  "scales": [
+    {"name": "sinI", "type": "linear", "domain": [0, 1], "range": "plotX"},
+    {"name": "sinR", "type": "linear", "domain": [0, 1], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.13},
+    "style": {
+      "kice:line": {"strokeWidth": 2.2},
+      "kice:grid": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [3.5, 2.45]}
+    }
+  },
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "sinI",
+      "orient": "bottom",
+      "step": 0.25,
+      "excludeEndpoint": "min",
+      "parts": {"grid": true, "ticks": {"size": 7}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "sinR",
+      "orient": "left",
+      "step": 0.25,
+      "excludeEndpoint": "min",
+      "parts": {"grid": true, "ticks": {"size": 7}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "sinI",
+      "orient": "bottom",
+      "step": 0.5,
+      "excludeEndpoint": "min",
+      "parts": {
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 25}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "sinR",
+      "orient": "left",
+      "step": 0.5,
+      "excludeEndpoint": "min",
+      "parts": {
+        "labels": {"gap": 6, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9}}}
+      }
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 73},
+      "origin": {"dx": -6, "dy": 17, "fontSize": 27},
+      "title": {"text": "sin *i*", "dx": -1, "dy": 25, "fontSize": 27}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 43},
+      "title": {"text": "sin *r*", "dx": -8, "dy": 19, "fontSize": 27}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "매질Ⅰ"},
+      "x": "sinI",
+      "y": "sinR",
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "Ⅰ"},
+        "encode": {
+          "align": {"value": "center"},
+          "dx": {"value": 0},
+          "dy": {"value": -7},
+          "fontSize": {"value": 27},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "매질Ⅱ"},
+      "x": "sinI",
+      "y": "sinR",
+      "line": {"encode": {"strokeDash": {"value": [6.5, 2.65]}}},
+      "labels": {
+        "at": "last",
+        "text": {"value": "Ⅱ"},
+        "encode": {
+          "align": {"value": "left"},
+          "dx": {"value": -1},
+          "dy": {"value": 6},
+          "fontSize": {"value": 27},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    }
+  ]
+}

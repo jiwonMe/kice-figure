@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 625, "height": 263},
+  "description": "2027-SEP-segyeji-Q10-F01 · 범주별 구성 항목을 누적 막대로 비교한다. 인쇄된 수치가 없는 값은 원본 눈금에서 판독한 근삿값이다.",
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"category": "브라질", "A": 46.4, "B": 5.3, "C": 12.8, "D": 10.6, "기타": 24.9},
+        {"category": "미국", "A": 38.9, "B": 9.2, "C": 1, "D": 35, "기타": 15.9},
+        {"category": "중국", "A": 20.9, "B": 56.8, "C": 3.1, "D": 9.8, "기타": 9.4}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotY",
+      "paddingInner": 0.375916,
+      "paddingOuter": 0.290052,
+      "reverse": true,
+      "align": 0.45126
+    },
+    {"name": "quantity", "type": "linear", "domain": [0, 100], "range": "plotX", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+    {
+      "type": "barSeries",
+      "from": {"data": "observations"},
+      "orient": "horizontal",
+      "category": {"scale": "categories", "field": "category"},
+      "valueScale": "quantity",
+      "series": [
+        {"field": "A", "fill": "#cacaca"},
+        {
+          "field": "B",
+          "pattern": {"type": "stipple", "spacing": {"x": 4, "y": 2.2}, "radius": 0.55, "stagger": true, "origin": "group"}
+        },
+        {"field": "C", "fill": "#656565"},
+        {
+          "field": "D",
+          "pattern": {"type": "hatch", "spacing": 6.427, "angle": 44.04, "strokeWidth": 0.84, "phase": 4.921, "origin": "group"}
+        },
+        {"field": "기타", "fill": "white"}
+      ],
+      "strokeWidth": 0.9,
+      "stroke": "#333",
+      "legend": {
+        "x": 143.5,
+        "y": 225.25,
+        "fontSize": 20.75,
+        "symbolWidth": 19,
+        "symbolHeight": 19.25,
+        "rowHeight": 24,
+        "padding": 8.5,
+        "gap": 6,
+        "columnGap": 11,
+        "frame": true,
+        "paddingY": 3,
+        "columnWidths": [72, 72, 69, 62, 62]
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "parts": {"labels": {"gap": 3, "encode": {"fontSize": {"value": 22.5}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "categories",
+      "orient": "left",
+      "values": "domain",
+      "parts": {"labels": {"gap": 6.5, "encode": {"fontSize": {"value": 21.25}, "dy": {"value": -0.5}}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 580.8},
+          "y": {"value": 209.5},
+          "fontSize": {"value": 18.75},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈국가별 1차 에너지 소비 구조〉"},
+          "x": {"value": 310.5},
+          "y": {"value": 23.5},
+          "fontSize": {"value": 23.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2025)"},
+          "x": {"value": 615},
+          "y": {"value": 250},
+          "fontSize": {"value": 19},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 10,
+      "interior": true,
+      "part": "ticks",
+      "size": 6,
+      "encode": {"update": {"strokeWidth": {"value": 0.8}}}
+    }
+  ],
+  "plot": {"left": 74.8, "right": 566.8, "top": 40.5, "bottom": 193.5}
+}

@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 543, "height": 150},
+  "description": "2024-SEP-chem1-Q19-F01 · 각 성분의 인쇄 분수로 부채꼴과 분수 라벨을 배치한다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "composition",
+      "values": [
+        {"panel": "왼쪽", "numerator": 1, "denominator": 3},
+        {"panel": "왼쪽", "numerator": 2, "denominator": 3},
+        {"panel": "가운데", "numerator": 1, "denominator": 6},
+        {"panel": "가운데", "numerator": 1, "denominator": 3},
+        {"panel": "가운데", "numerator": 1, "denominator": 2},
+        {"panel": "오른쪽", "numerator": 1, "denominator": 3},
+        {"panel": "오른쪽", "numerator": 1, "denominator": 3},
+        {"panel": "오른쪽", "numerator": 1, "denominator": 3}
+      ],
+      "transform": [{"type": "formula", "as": "share", "expr": "datum.numerator / datum.denominator"}]
+    }
+  ],
+  "scales": [
+    {"name": "panels", "type": "point", "domain": {"data": "composition", "field": "panel"}, "range": [75.5, 466]},
+    {
+      "name": "labelRadius",
+      "type": "linear",
+      "domain": {"data": "composition", "field": "share"},
+      "range": [0.6, 0.436],
+      "zero": false,
+      "clamp": true
+    }
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "panels",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {"dividers": {"name": "dividersRules", "encode": {"strokeWidth": {"value": 0.9}}}}
+    },
+    {
+      "type": "group",
+      "name": "pies",
+      "from": {"facet": {"name": "members", "data": "composition", "groupby": "panel"}},
+      "encode": {"update": {"x": {"scale": "panels", "field": "panel"}}},
+      "data": [
+        {
+          "name": "slices",
+          "source": "members",
+          "transform": [
+            {
+              "type": "pie",
+              "field": "share",
+              "polar": {
+                "x": 0,
+                "y": {"signal": "centerY"},
+                "radius": {"signal": "radius"},
+                "anchors": [{"at": {"signal": "scale('labelRadius', datum.share)"}, "as": ["labelX", "labelY"]}]
+              }
+            }
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "type": "arc",
+          "name": "sectors",
+          "from": {"data": "slices"},
+          "encode": {
+            "update": {
+              "y": {"signal": "centerY"},
+              "outerRadius": {"signal": "radius"},
+              "startAngle": {"field": "startAngle"},
+              "endAngle": {"field": "endAngle"},
+              "fill": {"value": "white"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 0.8}
+            }
+          }
+        },
+        {
+          "type": "arc",
+          "name": "perimeter",
+          "encode": {
+            "update": {
+              "y": {"signal": "centerY"},
+              "outerRadius": {"signal": "radius"},
+              "startAngle": {"value": 0},
+              "endAngle": {"signal": "2*PI"},
+              "fill": {"value": null},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 1.25}
+            }
+          }
+        },
+        {
+          "type": "fraction",
+          "name": "shares",
+          "from": {"data": "slices"},
+          "x": {"field": "labelX", "offset": -1.74},
+          "y": {"field": "labelY", "offset": -1.74},
+          "align": "center",
+          "numerator": {"field": "numerator"},
+          "denominator": {"field": "denominator"},
+          "fontSize": 21,
+          "gap": 3.5,
+          "denominatorGap": 1.5,
+          "padding": 2.2,
+          "strokeWidth": 0.95
+        }
+      ]
+    }
+  ],
+  "signals": [{"name": "centerY", "value": 76.3}, {"name": "radius", "value": 63.75}]
+}

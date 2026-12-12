@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 138},
+  "description": "2024-SEP-kyungje-Q20-T01 · 가격별 수요량과 초과 수요량",
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 5.5,
+      "width": 723,
+      "snap": true,
+      "rowHeight": 42.333,
+      "fontSize": 24,
+      "rows": [
+        {"cells": ["구분", "수요량", "초과 수요량"]},
+        {"cells": ["20달러", "120개", "100개"]},
+        {"cells": ["50달러", "90개", "40개"]}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

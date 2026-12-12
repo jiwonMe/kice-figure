@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 9월 생활과 윤리 20번. 세 기준의 낮음·높음 조합에 대한 입장 후보점을 표시한다.",
+  "page": {"width": 730, "height": 255},
+  "data": [
+    {
+      "name": "positions",
+      "values": [
+        {"x": 0, "y": 1, "z": 1, "name": "㉠"},
+        {"x": 1, "y": 1, "z": 1, "name": "㉡"},
+        {"x": 0, "y": 0, "z": 1, "name": "㉢"},
+        {"x": 0, "y": 1, "z": 0, "name": "㉣"},
+        {"x": 1, "y": 1, "z": 0, "name": "㉤"}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "ordinalCube",
+      "x": 117.345,
+      "y": 217.537,
+      "size": 96.672,
+      "depthX": 48.477,
+      "depthY": 37.222,
+      "from": {"data": "positions"},
+      "xField": "x",
+      "yField": "y",
+      "zField": "z",
+      "labelField": "name",
+      "fontSize": 21.095,
+      "legend": {
+        "x": 294.5,
+        "y": 99.5,
+        "width": 428,
+        "height": 97,
+        "criteria": {"x": "남북한 관계에서 군사적 힘의 논리를 강조하는 정도", "y": "통일을 통한 적극적 평화의 실현을 강조하는 정도", "z": "남북한 간 신뢰 형성의 중요성을 강조하는 정도"},
+        "fontSize": 19.613,
+        "padding": 6.5,
+        "paddingY": 9.12,
+        "indent": 55.75
+      }
+    }
+  ]
+}

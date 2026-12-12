@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 282, "height": 282},
+  "description": "2025-SEP-biology1-Q10-F02. 생명과학Ⅰ. 자극 이후 시간(ms)에 따른 막전위(mV). 원도의 눈금과 점선 교차값을 기준으로 읽은 근삿값을 단조 보간했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 118.3, "right": 243.5, "top": 39.7, "bottom": 186.5},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"strokeDash": [4.6, 3.1], "strokeWidth": 0.95, "stroke": "#222"}
+    }
+  },
+  "data": [
+    {
+      "name": "response",
+      "values": [
+        {"timeMs": 0, "voltageMv": -70},
+        {"timeMs": 0.65, "voltageMv": -67},
+        {"timeMs": 1, "voltageMv": -60},
+        {"timeMs": 1.23, "voltageMv": -44},
+        {"timeMs": 1.8, "voltageMv": 18},
+        {"timeMs": 2, "voltageMv": 30},
+        {"timeMs": 2.2, "voltageMv": 10},
+        {"timeMs": 2.7, "voltageMv": -60},
+        {"timeMs": 3, "voltageMv": -80},
+        {"timeMs": 3.85, "voltageMv": -70},
+        {"timeMs": 4, "voltageMv": -70},
+        {"timeMs": 4.55, "voltageMv": -70}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeMs", "type": "linear", "domain": [0, 4], "range": "plotX", "zero": false},
+    {"name": "voltageMv", "type": "linear", "domain": [-110, 30], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "response"},
+      "x": "timeMs",
+      "y": "voltageMv",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}},
+      "projections": {"bottom": {"values": [2, 3, 4]}, "left": {"values": [30, -70, -80], "reduce": "max"}}
+    },
+    {"type": "plotAxis", "extend": {"end": 31.7}, "arrow": true, "orient": "left"},
+    {
+      "type": "plotAxis",
+      "extend": {"end": 28.5},
+      "arrow": true,
+      "orient": "bottom",
+      "title": {"text": "시간(ms)", "dx": 0, "dy": 52.5, "fontSize": 24}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "timeMs",
+      "orient": "bottom",
+      "parts": {"labels": {"encode": {"baseline": {"value": "alphabetic"}}, "gap": 25}},
+      "values": [0, 1, 2, 3, 4]
+    },
+    {"type": "plotGuide", "scale": "timeMs", "orient": "bottom", "parts": {"ticks": {"size": 8}}, "values": [1]},
+    {
+      "type": "plotGuide",
+      "scale": "voltageMv",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "encode": {
+            "text": {"signal": "datum.value > 0 ? '+' + datum.value : format(datum.value, 'd')"},
+            "dy": {"signal": "datum.value == -80 ? 5 : datum.value == -70 ? -5 : 0"}
+          },
+          "gap": 5
+        }
+      },
+      "values": [-80, -70, 30, 0]
+    },
+    {"type": "plotGuide", "scale": "voltageMv", "orient": "left", "parts": {"ticks": {"size": 8}}, "values": [0]},
+    {
+      "type": "verticalText",
+      "text": "막전위",
+      "x": 37,
+      "y": 29,
+      "fontSize": 23,
+      "lineHeight": 24,
+      "suffix": {"text": "(mV)", "fontSize": 26, "font": "kice:serif", "gap": 26}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "자극"},
+          "x": {"plot": "left", "offset": 0},
+          "y": {"plot": "bottom", "offset": 79.5},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "left", "offset": 0},
+          "y": {"plot": "bottom", "offset": 56.5},
+          "y2": {"plot": "bottom", "offset": 35},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"plot": "left", "offset": 0},
+      "y": {"plot": "bottom", "offset": 27},
+      "direction": "up",
+      "length": 11,
+      "width": 7,
+      "shape": "curved"
+    }
+  ]
+}

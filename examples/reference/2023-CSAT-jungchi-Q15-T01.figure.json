@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023-CSAT-jungchi-Q15-T01. 친자 관계와 상속에 관한 법적 판단, 답란과 채점 결과. 손글씨는 인쇄체로 근사했다.",
+  "page": {"width": 735, "height": 245},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 5.5,
+      "fontSize": 25.2,
+      "lineHeight": 35,
+      "columns": [{"width": 319}, {"width": 284}, {"width": 120}],
+      "rowHeight": 41,
+      "rows": [
+        {"height": 38, "cells": [{"text": "<사례>에 대한 법적 판단", "colSpan": 2}, "답란"]},
+        {"cells": [{"text": "(가)", "colSpan": 2}, "아니요"]},
+        {
+          "cells": [
+            {"text": "B는 입양으로 인해 정과의 친자 관계가 종료된다.", "colSpan": 2, "align": "left", "padding": 10, "fit": true},
+            "(나)"
+          ]
+        },
+        {
+          "height": 73,
+          "cells": [
+            {
+              "text": "갑과 을이 유언 없이 동시에 사망한다면 A는 갑의 상속인이\n되고 을의 상속인이 되지 않는다.",
+              "colSpan": 2,
+              "align": "left",
+              "padding": 10,
+              "fit": true
+            },
+            "아니요"
+          ]
+        },
+        {"cells": ["채점 결과(점수)", {"text": "(다)", "colSpan": 2}]}
+      ],
+      "doubleRules": [{"afterRow": 1, "offset": 2.0}, {"afterRow": 4, "offset": 2.0}]
+    }
+  ]
+}

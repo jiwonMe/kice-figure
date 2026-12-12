@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025-SEP-sahoe-Q09-T01. 일탈 이론의 차이를 묻는 네 질문과 갑·을·병의 답변. 을의 채점 결과는 ㉠으로 남겼다.",
+  "page": {"width": 780, "height": 460},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 6.5,
+      "fontSize": 25.2,
+      "lineHeight": 32,
+      "columns": [{"width": 496}],
+      "rowHeight": 78,
+      "rows": [
+        {"height": 39, "cells": [{"text": "질문", "rowSpan": 2}, {"text": "답변", "colSpan": 3}]},
+        {"height": 39, "cells": ["갑", "을", "병"]},
+        {
+          "cells": [
+            {"text": "A는 일탈이 주변 사람으로부터 학습되는 과정에\n주목하는가?", "align": "left", "padding": 7, "fit": true},
+            "예",
+            "아니요",
+            "예"
+          ]
+        },
+        {
+          "cells": [
+            {"text": "B와 달리 C는 일탈자가 부정적 자아를 내면화\n하는 과정에 주목하는가?", "align": "left", "padding": 7, "fit": true},
+            "아니요",
+            "아니요",
+            "예"
+          ]
+        },
+        {
+          "cells": [
+            {"text": "B와 달리 D는 문화적 목표와 제도적 수단 간의\n괴리가 일탈의 원인이라고 보는가?", "align": "left", "padding": 7, "fit": true},
+            "아니요",
+            "예",
+            "예"
+          ]
+        },
+        {
+          "cells": [
+            {"text": "B, D와 달리 A, C는 모두 타인과의 상호 작용이\n일탈에 미치는 영향을 강조하는가?", "align": "left", "padding": 7, "fit": true},
+            "아니요",
+            "예",
+            "예"
+          ]
+        },
+        {"height": 57, "cells": ["채점 결과", "2점", "㉠", "3점"]}
+      ],
+      "width": 766,
+      "snap": true
+    }
+  ]
+}

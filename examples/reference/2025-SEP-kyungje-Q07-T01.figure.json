@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025-SEP-kyungje-Q07-T01. 소비자 갑부터 무까지의 최대 지불 용의 금액. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 97},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 6.5,
+      "fontSize": 25,
+      "columns": [{"width": 262}, {"width": 92}, {"width": 92}],
+      "rows": [
+        {"cells": ["소비자", "갑", "을", "병", "정", "무"]},
+        {
+          "height": 43,
+          "cells": [
+            {"text": "최대 지불 용의 금액(원)", "fit": true},
+            {"text": "2,000", "fontSize": 24, "dy": -1},
+            {"text": "1,600", "fontSize": 24, "dy": -1},
+            {"text": "1,200", "fontSize": 24, "dy": -1},
+            {"text": "1,000", "fontSize": 24, "dy": -1},
+            {"text": 800, "fontSize": 24, "dy": -1}
+          ]
+        }
+      ],
+      "dy": -0.7,
+      "rowHeight": 42,
+      "width": 723,
+      "snap": true
+    }
+  ]
+}

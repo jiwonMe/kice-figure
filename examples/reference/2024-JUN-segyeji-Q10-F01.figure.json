@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 665, "height": 355},
+  "description": "2024-JUN-segyeji-Q10-F01 · 범주별 구성 항목을 누적 막대로 비교한다. 인쇄된 수치가 없는 값은 원본 눈금에서 판독한 근삿값이다.",
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"category": "러시아", "A": 54.9, "B": 21.1, "C": 11, "D": 5.7, "기타": 7.3},
+        {"category": "브라질", "A": 12, "B": 34.9, "C": 6.2, "D": 27, "기타": 19.9},
+        {"category": "인도", "A": 6, "B": 27, "C": 56.9, "D": 1.8, "기타": 8.3}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotY",
+      "paddingInner": 0.54359,
+      "paddingOuter": 0.285897,
+      "reverse": true,
+      "align": 0.5426
+    },
+    {"name": "quantity", "type": "linear", "domain": [0, 100], "range": "plotX", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "parts": {
+        "grid": {"encode": {"stroke": {"value": "#555"}, "strokeWidth": {"value": 0.8}, "strokeDash": {"value": [4, 3]}}}
+      },
+      "interior": true
+    },
+    {
+      "type": "barSeries",
+      "from": {"data": "observations"},
+      "orient": "horizontal",
+      "category": {"scale": "categories", "field": "category"},
+      "valueScale": "quantity",
+      "series": [
+        {"field": "A", "fill": "#b2b2b2"},
+        {"field": "B", "fill": "white"},
+        {"field": "C", "fill": "#3f3f3f"},
+        {
+          "field": "D",
+          "pattern": {"type": "stipple", "spacing": {"x": 9, "y": 4.95}, "radius": 1, "stagger": true, "origin": "group"}
+        },
+        {
+          "field": "기타",
+          "pattern": {"type": "hatch", "spacing": 5.525, "angle": 90, "strokeWidth": 0.87, "phase": 4.293}
+        }
+      ],
+      "strokeWidth": 0.9,
+      "stroke": "#333",
+      "legend": {
+        "x": 150,
+        "y": 314,
+        "fontSize": 20,
+        "symbolWidth": 21,
+        "symbolHeight": 16,
+        "rowHeight": 25,
+        "padding": 8.25,
+        "gap": 7.25,
+        "columnGap": 7.25,
+        "frame": true,
+        "paddingY": 4,
+        "columnWidths": [78, 78, 78, 67, 68]
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "parts": {"labels": {"gap": 4, "encode": {"fontSize": {"value": 21.25}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "categories",
+      "orient": "left",
+      "values": "domain",
+      "parts": {"labels": {"gap": 8, "encode": {"fontSize": {"value": 20}, "dy": {"value": -1}}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 622},
+          "y": {"value": 299},
+          "fontSize": {"value": 17.5},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈국가별 1차 에너지 소비 구조〉"},
+          "x": {"value": 332},
+          "y": {"value": 26},
+          "fontSize": {"value": 21},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2021)"},
+          "x": {"value": 655},
+          "y": {"value": 342},
+          "fontSize": {"value": 19},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 72.3, "right": 605, "top": 43.8, "bottom": 280}
+}

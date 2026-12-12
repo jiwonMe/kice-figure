@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-JUN-physics1-Q17-F01. 진동수와 광전자 운동 에너지. f₀ 및 E₀ 단위로 나타낸 P, Q 직선의 끝점은 눈금에 따라 근사했다.",
+  "page": {"width": 324, "height": 249},
+  "plot": {"left": 56.2, "right": 224.5, "top": 60.25, "bottom": 199.8},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "P",
+      "values": [
+        {"frequencyRatio": 0.5, "energyRatio": 0},
+        {"frequencyRatio": 3.18, "energyRatio": 5.36}
+      ]
+    },
+    {
+      "name": "Q",
+      "values": [
+        {"frequencyRatio": 1.5, "energyRatio": 0},
+        {"frequencyRatio": 3.48, "energyRatio": 3.96}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "frequencyRatio", "type": "linear", "domain": [0, 3], "range": "plotX"},
+    {"name": "energyRatio", "type": "linear", "domain": [0, 5], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.1},
+    "style": {"kice:line": {"strokeWidth": 1.85}, "kice:grid": {"stroke": "#222", "strokeWidth": 1.14, "strokeDash": [4.5, 3]}}
+  },
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "frequencyRatio",
+      "orient": "bottom",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "grid": true,
+        "ticks": {"size": 5},
+        "labels": {
+          "gap": 0,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 27},
+            "text": {"signal": "(datum.value == 1 ? '' : datum.value) + '*f*_0'"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "energyRatio",
+      "orient": "left",
+      "values": [1, 3, 5],
+      "parts": {
+        "grid": true,
+        "ticks": {"size": 5},
+        "labels": {
+          "gap": 5,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 9},
+            "text": {"signal": "(datum.value == 1 ? '' : datum.value) + '*E*_0'"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "frequencyRatio",
+      "orient": "bottom",
+      "values": [0.5, 1.5, 2.5],
+      "parts": {"ticks": {"size": 6}}
+    },
+    {"type": "plotGuide", "scale": "energyRatio", "orient": "left", "values": [2, 4], "parts": {"ticks": {"size": 6}}},
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 91},
+      "origin": {"dx": -3, "dy": 23, "fontSize": 27},
+      "title": {"text": "진동수", "dx": 1, "dy": 29, "fontSize": 24}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 43.95},
+      "title": {"text": "*E*_K", "dx": -6, "dy": 18, "fontSize": 27}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "P"},
+      "x": "frequencyRatio",
+      "y": "energyRatio",
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "P"},
+        "encode": {
+          "align": {"value": "left"},
+          "dx": {"value": 4},
+          "dy": {"value": 6},
+          "fontSize": {"value": 27},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "Q"},
+      "x": "frequencyRatio",
+      "y": "energyRatio",
+      "line": {"encode": {"strokeDash": {"value": [9, 4.4]}}},
+      "labels": {
+        "at": "last",
+        "text": {"value": "Q"},
+        "encode": {
+          "align": {"value": "left"},
+          "dx": {"value": 4},
+          "dy": {"value": 6},
+          "fontSize": {"value": 27},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    }
+  ]
+}

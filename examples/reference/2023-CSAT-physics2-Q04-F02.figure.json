@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 417, "height": 276},
+  "description": "2023-CSAT-physics2-Q04-F02. 길이에 따른 주기의 제곱. 다섯 측정점은 직선 위 눈금에서 읽었으며 추세선의 끝과 기울기 주석 위치는 근사했다.",
+  "plot": {"left": 92.9, "top": 57.2, "right": 306.5, "bottom": 235.45},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"lengthCm": 40, "periodSquared": 1.6},
+        {"lengthCm": 50, "periodSquared": 2},
+        {"lengthCm": 60, "periodSquared": 2.4},
+        {"lengthCm": 70, "periodSquared": 2.8},
+        {"lengthCm": 80, "periodSquared": 3.2}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 83.33], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 3.35], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotGuide", "scale": "x", "orient": "bottom", "parts": {"grid": true}, "step": 10, "interior": true},
+    {"type": "plotGuide", "scale": "y", "orient": "left", "parts": {"grid": true}, "step": 0.4, "interior": true},
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.1,
+      "arrow": {"length": 15, "width": 9},
+      "extend": {"end": 95},
+      "origin": {"dx": -7, "dy": 25, "fontSize": 27.5},
+      "title": {"text": "*L*(cm)", "dx": 2, "dy": 29, "fontSize": 28}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.1,
+      "arrow": {"length": 15, "width": 9},
+      "extend": {"end": 45},
+      "title": {"text": "*T*^2(s^2)", "dx": -8, "dy": 25, "fontSize": 27.6}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 25.5, "encode": {"fontSize": {"value": 27.5}, "baseline": {"value": "alphabetic"}}}},
+      "step": 20,
+      "interior": true
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 6.8,
+          "encode": {
+            "fontSize": {"value": 27.5},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 8.53},
+            "text": {"signal": "format(datum.value,'.1f')"}
+          }
+        }
+      },
+      "step": 0.8,
+      "interior": true
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "value": 0},
+          "y": {"scale": "y", "value": 0},
+          "x2": {"scale": "x", "value": 91},
+          "y2": {"scale": "y", "value": 3.64},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.55}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "value": 86.5},
+          "y": {"scale": "y", "value": 3.46},
+          "x2": {"value": 325},
+          "y2": {"value": 96},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 308},
+          "y": {"value": 121},
+          "text": {"value": "직선의\n기울기: *k*"},
+          "fontSize": {"value": 24.7},
+          "align": {"value": "left"},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 29}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "lengthCm"},
+      "y": {"scale": "y", "field": "periodSquared"},
+      "points": {"encode": {"size": {"value": 110}}}
+    }
+  ],
+  "config": {"style": {"kice:grid": {"stroke": "black", "strokeWidth": 0.88, "strokeDash": [4.7, 2.7]}}}
+}

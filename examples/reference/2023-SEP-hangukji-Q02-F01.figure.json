@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 705, "height": 445},
+  "description": "2023-SEP-hangukji-Q02-F01. 한반도의 월별 발생 빈도. 계열별 개수·일수는 0~7 눈금에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 71, "right": 676.7, "top": 44.8, "bottom": 332},
+  "data": [
+    {
+      "name": "monthly",
+      "values": [
+        {"month": 1, "A": 0.25, "B": 0, "C": 0},
+        {"month": 2, "A": 0.22, "B": 0, "C": 0},
+        {"month": 3, "A": 1.77, "B": 0, "C": 0},
+        {"month": 4, "A": 2.19, "B": 0, "C": 0},
+        {"month": 5, "A": 1.09, "B": 0.17, "C": 0},
+        {"month": 6, "A": 0, "B": 0.89, "C": 0.26},
+        {"month": 7, "A": 0, "B": 4.81, "C": 0.98},
+        {"month": 8, "A": 0, "B": 6.44, "C": 1.18},
+        {"month": 9, "A": 0, "B": 0.31, "C": 0.78},
+        {"month": 10, "A": 0, "B": 0.04, "C": 0.08},
+        {"month": 11, "A": 0.4, "B": 0, "C": 0},
+        {"month": 12, "A": 0.31, "B": 0, "C": 0}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "month",
+      "type": "band",
+      "domain": {"data": "monthly", "field": "month"},
+      "range": "plotX",
+      "paddingInner": 0.15,
+      "paddingOuter": 0.075
+    },
+    {"name": "frequency", "type": "linear", "domain": [0, 7], "range": "plotY"}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "frequency",
+      "parts": {
+        "labels": {"gap": 5, "encode": {"fontSize": {"value": 21}}},
+        "ticks": {"size": 7, "encode": {"strokeWidth": {"value": 0.8}, "stroke": {"value": "#444"}}}
+      },
+      "step": 1
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "month",
+      "parts": {
+        "labels": {"gap": 5, "encode": {"fontSize": {"value": 21}}},
+        "dividers": {"size": 5.5, "encode": {"stroke": {"value": "#333"}, "strokeWidth": {"value": 0.8}}}
+      },
+      "values": "domain"
+    },
+    {
+      "type": "barSeries",
+      "from": {"data": "monthly"},
+      "category": {"scale": "month", "field": "month"},
+      "valueScale": "frequency",
+      "series": [{"field": "A", "fill": "white"}, {"field": "B", "fill": "#b1b1b1"}, {"field": "C", "fill": "#494949"}],
+      "stroke": "#161616",
+      "layout": "group",
+      "legend": {
+        "x": 500,
+        "y": 57,
+        "columns": 3,
+        "columnWidths": [58, 58, 35],
+        "columnGap": 0,
+        "rowHeight": 29,
+        "fontSize": 25,
+        "padding": 7,
+        "paddingY": 0,
+        "symbolWidth": 14.4,
+        "symbolHeight": 14.4,
+        "frame": true,
+        "gap": 5
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 42},
+          "y": {"value": 21},
+          "text": {"value": "(개·일)"},
+          "fontSize": {"value": 19},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {"type": "verticalText", "text": "발생 빈도", "x": 29, "y": 161, "fontSize": 19, "lineHeight": 19, "wordGap": 9},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 678},
+          "y": {"value": 347},
+          "text": {"value": "(월)"},
+          "fontSize": {"value": 19},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "footnotes",
+      "x": 50,
+      "y": 379,
+      "entries": [
+        [
+          "태풍의 발생 빈도는 우리나라에 영향을 준 태풍의 개수이고, 폭염(일 최고 기온 33℃ 이상)과",
+          "황사의 발생 빈도는 7개 관측 지점(강릉, 광주, 대구, 대전, 부산, 서울, 제주)의 평균 발생 일수임."
+        ],
+        {"text": "1991~2020년의 평년값임.", "indent": 0}
+      ],
+      "fontSize": 16.1,
+      "lineHeight": 23
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 695},
+          "y": {"value": 422},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 17},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    }
+  ]
+}

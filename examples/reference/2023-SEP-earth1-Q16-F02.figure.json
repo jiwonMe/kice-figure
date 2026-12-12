@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 435, "height": 297},
+  "description": "2023학년도 9월 지구과학Ⅰ 16번. 현재를 기준으로 읽은 지구 자전축 경사각의 변화다. 눈금 사이의 값은 원본 곡선에서 판독한 근삿값이다.",
+  "plot": {"left": 86.1, "right": 422.25, "top": 27.4, "bottom": 248.8},
+  "data": [
+    {
+      "name": "obliquityCurve",
+      "values": [
+        {"elapsedYears": -22100, "obliquity": 22.403},
+        {"elapsedYears": -21049.18, "obliquity": 22.51},
+        {"elapsedYears": -19210.25, "obliquity": 22.8141},
+        {"elapsedYears": -16845.91, "obliquity": 23.3795},
+        {"elapsedYears": -13824.81, "obliquity": 23.9095},
+        {"elapsedYears": -10409.66, "obliquity": 24.1727},
+        {"elapsedYears": -8045.32, "obliquity": 24.2027},
+        {"elapsedYears": -5286.92, "obliquity": 24.0873},
+        {"elapsedYears": -1871.77, "obliquity": 23.7268},
+        {"elapsedYears": 1017.98, "obliquity": 23.2632},
+        {"elapsedYears": 4039.08, "obliquity": 22.8732},
+        {"elapsedYears": 7454.23, "obliquity": 22.6332},
+        {"elapsedYears": 10475.33, "obliquity": 22.5638},
+        {"elapsedYears": 13102.38, "obliquity": 22.637},
+        {"elapsedYears": 16254.83, "obliquity": 22.8268},
+        {"elapsedYears": 19275.93, "obliquity": 23.2668},
+        {"elapsedYears": 22034.32, "obliquity": 23.6941}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "elapsedYears", "type": "linear", "domain": [-22100, 22100], "range": "plotX", "zero": false},
+    {"name": "obliquity", "type": "linear", "domain": [22, 25], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.31}}}},
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "obliquity",
+      "parts": {
+        "labels": {"gap": 8, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 7.95}}},
+        "ticks": {"size": 8, "encode": {"strokeWidth": {"value": 0.85}}}
+      },
+      "step": 1
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "elapsedYears",
+      "parts": {
+        "labels": {
+          "gap": 27.525,
+          "encode": {
+            "fontSize": {"value": 20.85},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "datum.value === 0 ? '현재' : abs(datum.value) + '년 ' + (datum.value < 0 ? '전' : '후')"}
+          }
+        },
+        "grid": true
+      },
+      "values": [-13000, 0, 13000]
+    },
+    {
+      "type": "verticalText",
+      "text": "자전축 경사각",
+      "x": 32.325,
+      "y": 64.475,
+      "fontSize": 24.175,
+      "lineHeight": 24.5,
+      "wordGap": 7.75,
+      "suffix": {"text": "(°)", "fontSize": 22.325, "gap": 23}
+    },
+    {
+      "type": "plotSeries",
+      "x": {"scale": "elapsedYears", "field": "elapsedYears"},
+      "y": {"scale": "obliquity", "field": "obliquity"},
+      "line": {"encode": {"strokeWidth": {"value": 3.35}, "interpolate": {"value": "natural"}}},
+      "from": {"data": "obliquityCurve"}
+    }
+  ],
+  "config": {"style": {"kice:grid": {"stroke": "#444", "strokeDash": [4.2, 3.1], "strokeWidth": 1}}}
+}

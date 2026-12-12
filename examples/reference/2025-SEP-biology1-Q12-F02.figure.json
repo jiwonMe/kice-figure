@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025학년도 9월 생명과학Ⅰ 12번. 체지방량 비교. 세로축에 숫자 눈금이 없어 가장 높은 막대를 1로 두고 원본의 높이 비율을 읽었다.",
+  "page": {"width": 249, "height": 222},
+  "plot": {"left": 71.5, "right": 187.5, "top": 13.5, "bottom": 167},
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"category": "*t*_1", "series": "㉠", "amount": 0.915},
+        {"category": "*t*_1", "series": "㉡", "amount": 0.915},
+        {"category": "*t*_2", "series": "㉠", "amount": 1},
+        {"category": "*t*_2", "series": "㉡", "amount": 0.379}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.48,
+      "paddingOuter": 0.208,
+      "align": 0.577
+    },
+    {
+      "name": "series",
+      "type": "band",
+      "domain": {"data": "observations", "field": "series"},
+      "range": {"band": "category"},
+      "paddingInner": 0
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.308], "range": "plotY"},
+    {
+      "name": "tone",
+      "type": "ordinal",
+      "domain": {"data": "observations", "field": "series"},
+      "range": ["#cacaca", "white"]
+    }
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}, {"scale": "series", "field": "series"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {
+        "update": {"fill": {"scale": "tone", "field": "series"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}
+      }
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "origin": {"name": "origin", "dx": -6.65, "dy": 6.35, "fontSize": 25.825}
+    },
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {
+        "labels": {"gap": 26.175, "encode": {"fontSize": {"value": 25.825}, "baseline": {"value": "alphabetic"}}},
+        "brackets": {"gap": 3, "size": 5}
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "체지방량",
+      "x": 24.175,
+      "y": 34.3,
+      "fontSize": 24.175,
+      "lineHeight": 22.675
+    },
+    {
+      "type": "verticalText",
+      "name": "qualifier",
+      "text": "상댓값",
+      "x": 50.825,
+      "y": 37.35,
+      "fontSize": 23.85,
+      "lineHeight": 24.175,
+      "parentheses": true
+    },
+    {
+      "type": "swatchLegend",
+      "name": "keys",
+      "fillScale": "tone",
+      "x": 189.35,
+      "y": 26.825,
+      "step": 32,
+      "symbol": {"width": 16, "height": 16},
+      "label": {"gap": 6, "fontSize": 25.35}
+    }
+  ]
+}

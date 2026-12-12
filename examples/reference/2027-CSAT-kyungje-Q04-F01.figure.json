@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027학년도 수능 경제 4번. 기호로 표시한 지점의 상대 위치를 옮겼다. 숫자 눈금은 인쇄되어 있지 않다.",
+  "page": {"width": 302, "height": 255},
+  "plot": {"left": 56.34, "right": 281.68, "top": 25.17, "bottom": 217.43},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "config": {
+    "style": {"kice:projection": {"stroke": "#222", "strokeWidth": 0.88, "strokeDash": [3.9, 2.6]}},
+    "axis": {"domainWidth": 1.05}
+  },
+  "data": [
+    {
+      "name": "states",
+      "values": [
+        {"q": 0.5, "p": 0.8445, "label": "A", "dx": 7.25, "dy": 4.5, "align": "left"},
+        {"q": 0.5, "p": 0.5213, "label": "E", "dx": 6.25, "dy": -4.25, "align": "left"},
+        {"q": 0.5, "p": 0.1963, "label": "B", "dx": 7.75, "dy": 5.25, "align": "left"},
+        {"q": 0.223, "p": 0.1963, "label": "C", "dx": 6.75, "dy": 5, "align": "left"}
+      ]
+    },
+    {"name": "equilibrium", "source": "states", "transform": [{"type": "filter", "expr": "datum.label === 'E'"}]}
+  ],
+  "scales": [
+    {"name": "q", "type": "linear", "domain": [0, 1], "range": "plotX"},
+    {"name": "p", "type": "linear", "domain": [0, 1], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": {"width": 7.7, "length": 13.5},
+      "extend": {"end": 11},
+      "origin": {"dx": -6.25, "dy": 21, "fontSize": 21},
+      "title": {"text": "수량", "dx": -2, "dy": 22.55, "fontSize": 18.8, "lineHeight": 22}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": {"width": 7.85, "length": 13.25},
+      "extend": {"end": 14},
+      "title": {"text": "가격", "dx": -6, "dy": 17, "fontSize": 21.47, "lineHeight": 22}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "q",
+      "orient": "bottom",
+      "values": {"data": "equilibrium", "field": "q"},
+      "part": "grid",
+      "encode": {"update": {"stroke": {"value": "#222"}, "strokeWidth": {"value": 0.92}, "strokeDash": {"value": [4, 2.4]}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "p",
+      "orient": "left",
+      "values": {"data": "equilibrium", "field": "p"},
+      "part": "grid",
+      "encode": {"update": {"stroke": {"value": "#222"}, "strokeWidth": {"value": 0.92}, "strokeDash": {"value": [4, 2.4]}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "states"},
+      "x": {"scale": "q", "field": "q"},
+      "y": {"scale": "p", "field": "p"},
+      "points": {"name": "observed", "encode": {"size": {"value": 64.2}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {"dx": {"field": "dx"}, "dy": {"field": "dy"}, "align": {"field": "align"}, "fontSize": {"value": 23.225}}
+      }
+    }
+  ]
+}

@@ -149,9 +149,9 @@
       "encode": {
         "update": {
           "text": {"value": "(년)"},
-          "x": {"value": 532.6},
-          "y": {"value": 297.6},
-          "fontSize": {"value": 19.9},
+          "x": {"value": 533.5},
+          "y": {"value": 296.6},
+          "fontSize": {"value": 16},
           "align": {"value": "right"}
         }
       }

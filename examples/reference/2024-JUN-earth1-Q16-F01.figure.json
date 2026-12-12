@@ -1,0 +1,238 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 666, "height": 519},
+  "description": "2024-JUN-earth1-Q16-F01. 두 별의 표면 온도, 지구로부터의 거리, 절대 등급. 절대 등급은 왼쪽 아래로 기울인 축으로 투영했으며 각 축의 길이 비는 근사했다.",
+  "plot": {"left": 216, "top": 67.8, "right": 504.4, "bottom": 348},
+  "data": [
+    {
+      "name": "stars",
+      "values": [
+        {"temperatureK": 4000, "parsecs": 10, "absoluteMagnitude": 1, "label": "㉠"},
+        {"temperatureK": 20000, "parsecs": 2.5, "absoluteMagnitude": 11, "label": "㉡"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 20000], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 10], "range": "plotY", "zero": false},
+    {"name": "magX", "type": "linear", "domain": [0, 11], "range": [0, -138], "zero": false},
+    {"name": "magY", "type": "linear", "domain": [0, 11], "range": [0, 117.22], "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.18,
+      "arrow": {"length": 13, "width": 8},
+      "extend": {"end": 148},
+      "title": {"text": "표면 온도(K)", "dx": 0, "dy": -8, "fontSize": 25}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.25,
+      "arrow": {"length": 13, "width": 8},
+      "extend": {"end": 24.4},
+      "title": {"text": "지구로부터의 거리(pc)", "dx": 3, "dy": -9, "fontSize": 24.5, "align": "center"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "value": 0},
+          "y": {"scale": "y", "value": 0},
+          "x2": {"value": 46},
+          "y2": {"value": 492.5},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.2}
+        }
+      }
+    },
+    {"type": "arrowhead", "x": 40, "y": 497.7, "direction": 229.6, "length": 13, "width": 8, "shape": "curved"},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 59},
+          "y": {"value": 505},
+          "text": {"value": "절대 등급"},
+          "fontSize": {"value": 24.3},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 221},
+          "y": {"value": 343},
+          "text": {"value": "0"},
+          "fontSize": {"value": 27},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {
+        "ticks": {"size": -17},
+        "labels": {
+          "gap": 41,
+          "encode": {
+            "fontSize": {"value": 27.5},
+            "baseline": {"value": "alphabetic"},
+            "dx": {"signal": "datum.value>4000?13:0"}
+          }
+        }
+      },
+      "values": {"data": "stars", "field": "temperatureK"}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "ticks": {"size": -17},
+        "labels": {"gap": 22, "encode": {"fontSize": {"value": 27.5}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9}}}
+      },
+      "values": {"data": "stars", "field": "parsecs"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('x',0)"},
+          "y": {"signal": "scale('y',datum.parsecs)"},
+          "x2": {"signal": "scale('x',datum.temperatureK)"},
+          "y2": {"signal": "scale('y',datum.parsecs)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95},
+          "strokeDash": {"value": [4.7, 2.85]}
+        }
+      },
+      "from": {"data": "stars"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('x',datum.temperatureK)"},
+          "y": {"signal": "scale('y',0)"},
+          "x2": {"signal": "scale('x',datum.temperatureK)"},
+          "y2": {"signal": "scale('y',datum.parsecs)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95},
+          "strokeDash": {"value": [4.7, 2.85]}
+        }
+      },
+      "from": {"data": "stars"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('x',datum.temperatureK)"},
+          "y": {"signal": "scale('y',datum.parsecs)"},
+          "x2": {"signal": "scale('x',datum.temperatureK)+scale('magX',datum.absoluteMagnitude)"},
+          "y2": {"signal": "scale('y',datum.parsecs)+scale('magY',datum.absoluteMagnitude)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95},
+          "strokeDash": {"value": [4.7, 2.85]}
+        }
+      },
+      "from": {"data": "stars"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('x',datum.temperatureK)"},
+          "y": {"signal": "scale('y',0)"},
+          "x2": {"signal": "scale('x',datum.temperatureK)+scale('magX',datum.absoluteMagnitude)"},
+          "y2": {"signal": "scale('y',0)+scale('magY',datum.absoluteMagnitude)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95},
+          "strokeDash": {"value": [4.7, 2.85]}
+        }
+      },
+      "from": {"data": "stars"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('x',datum.temperatureK)+scale('magX',datum.absoluteMagnitude)"},
+          "y": {"signal": "scale('y',datum.parsecs)+scale('magY',datum.absoluteMagnitude)"},
+          "x2": {"signal": "scale('x',datum.temperatureK)+scale('magX',datum.absoluteMagnitude)"},
+          "y2": {"signal": "scale('y',0)+scale('magY',datum.absoluteMagnitude)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95},
+          "strokeDash": {"value": [4.7, 2.85]}
+        }
+      },
+      "from": {"data": "stars"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('x',0)+scale('magX',datum.absoluteMagnitude)"},
+          "y": {"signal": "scale('y',0)+scale('magY',datum.absoluteMagnitude)"},
+          "x2": {"signal": "scale('x',datum.temperatureK)+scale('magX',datum.absoluteMagnitude)"},
+          "y2": {"signal": "scale('y',0)+scale('magY',datum.absoluteMagnitude)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95},
+          "strokeDash": {"value": [4.7, 2.85]}
+        }
+      },
+      "from": {"data": "stars"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('x',0)+scale('magX',datum.absoluteMagnitude)-17"},
+          "y": {"signal": "scale('y',0)+scale('magY',datum.absoluteMagnitude)"},
+          "x2": {"signal": "scale('x',0)+scale('magX',datum.absoluteMagnitude)"},
+          "y2": {"signal": "scale('y',0)+scale('magY',datum.absoluteMagnitude)"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      },
+      "from": {"data": "stars"}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"signal": "scale('x',0)+scale('magX',datum.absoluteMagnitude)-20"},
+          "y": {"signal": "scale('y',0)+scale('magY',datum.absoluteMagnitude)+8.3"},
+          "text": {"signal": "'+'+datum.absoluteMagnitude"},
+          "fontSize": {"value": 27},
+          "align": {"value": "right"}
+        }
+      },
+      "from": {"data": "stars"}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "stars"},
+      "x": {"signal": "scale('x',datum.temperatureK)+scale('magX',datum.absoluteMagnitude)"},
+      "y": {"signal": "scale('y',datum.parsecs)+scale('magY',datum.absoluteMagnitude)"},
+      "points": {"encode": {"size": {"value": 77}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "dx": {"signal": "datum.absoluteMagnitude===1?-17:-8"},
+          "dy": {"signal": "datum.absoluteMagnitude===1?27:-12"}
+        }
+      }
+    }
+  ]
+}

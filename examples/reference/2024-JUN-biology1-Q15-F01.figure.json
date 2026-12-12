@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 324, "height": 198},
+  "description": "2024학년도 6월 생명과학Ⅰ 15번. 두 Z선 사이의 가는 필라멘트와 굵은 필라멘트의 상대 길이로 겹침 구간과 측정 눈금을 그렸다.",
+  "marks": [
+    {
+      "type": "sarcomere",
+      "x": 57.41,
+      "y": 52.77,
+      "width": 211.68,
+      "height": 85.53,
+      "thin": 0.413,
+      "thick": 0.66619,
+      "endLabels": ["Z선", "Z선"],
+      "fontSize": 29.05,
+      "dimensionGap": 12.86
+    }
+  ]
+}

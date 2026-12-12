@@ -1,0 +1,185 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 6월 지구과학Ⅰ 18번. 시간과 시선 속도의 주기 곡선. 속도 눈금의 절댓값이 생략되어 진폭을 1로 놓았다. t₁~t₅는 1/4주기 간격이다.",
+  "page": {"width": 411, "height": 297},
+  "plot": {"left": 96, "right": 399.5, "top": 9, "bottom": 222},
+  "data": [
+    {
+      "name": "wave",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 1.5078125, "step": 0.0078125, "as": "phase"},
+        {"type": "formula", "expr": "-1 * sin(2 * PI * datum.phase)", "as": "speed"}
+      ]
+    },
+    {
+      "name": "moments",
+      "values": [
+        {"phase": 0.25, "index": 1},
+        {"phase": 0.5, "index": 2},
+        {"phase": 0.75, "index": 3},
+        {"phase": 1, "index": 4},
+        {"phase": 1.25, "index": 5}
+      ],
+      "transform": [{"type": "formula", "expr": "-sin(2 * PI * datum.phase)", "as": "speed"}]
+    }
+  ],
+  "scales": [
+    {"name": "phase", "type": "linear", "domain": [0, 1.5], "range": "plotX", "zero": false},
+    {"name": "speed", "type": "linear", "domain": [-1.675, 1.675], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "plotGuide",
+      "scale": "speed",
+      "orient": "left",
+      "values": [0],
+      "parts": {"grid": {"encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 0.95}, "strokeDash": {"value": []}}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "wave"},
+      "x": {"scale": "phase", "field": "phase"},
+      "y": {"scale": "speed", "field": "speed"},
+      "line": {"name": "radialVelocity", "encode": {"strokeWidth": {"value": 2.3}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "moments"},
+      "x": {"scale": "phase", "field": "phase"},
+      "y": {"scale": "speed", "field": "speed"},
+      "projections": {"bottom": true}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "phase",
+      "orient": "bottom",
+      "values": {"data": "moments", "field": "phase"},
+      "parts": {
+        "labels": {
+          "gap": 26.35,
+          "encode": {
+            "fontSize": {"value": 31},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "\"*t*_\"+round(4*datum.value)"}
+          }
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "시선 속도",
+      "x": 22,
+      "y": 83.825,
+      "fontSize": 25,
+      "lineHeight": 24,
+      "wordGap": 8.175
+    },
+    {
+      "type": "text",
+      "name": "zero",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -4.65},
+          "y": {"scale": "speed", "value": 0},
+          "fontSize": {"value": 27.7},
+          "align": {"value": "right"},
+          "dy": {"value": 9}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "positive",
+      "encode": {
+        "update": {
+          "text": {"value": "(+)"},
+          "x": {"value": 68.65},
+          "y": {"value": 59.7},
+          "fontSize": {"value": 23.65},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "negative",
+      "encode": {
+        "update": {
+          "text": {"value": "(−)"},
+          "x": {"value": 69},
+          "y": {"value": 181},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "higher",
+      "encode": {
+        "update": {
+          "x": {"value": 65},
+          "y": {"value": 40},
+          "x2": {"value": 65},
+          "y2": {"value": 11},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95}
+        }
+      }
+    },
+    {"type": "arrowhead", "direction": "up", "x": 65, "y": 11, "width": 8, "length": 13, "shape": "curved"},
+    {
+      "type": "rule",
+      "name": "lower",
+      "encode": {
+        "update": {
+          "x": {"value": 65},
+          "y": {"value": 191},
+          "x2": {"value": 65},
+          "y2": {"value": 222},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95}
+        }
+      }
+    },
+    {"type": "arrowhead", "direction": "down", "x": 65, "y": 222, "width": 8, "length": 13, "shape": "curved"},
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "시간"},
+          "x": {"value": 364.65},
+          "y": {"value": 279},
+          "fontSize": {"value": 25},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "towardFuture",
+      "encode": {
+        "update": {
+          "x": {"value": 368},
+          "y": {"value": 272},
+          "x2": {"value": 399},
+          "y2": {"value": 272},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95}
+        }
+      }
+    },
+    {"type": "arrowhead", "direction": "right", "x": 399, "y": 272, "width": 8, "length": 13, "shape": "curved"}
+  ],
+  "config": {
+    "style": {
+      "kice:projection": {"stroke": "#242424", "strokeWidth": 0.8, "strokeDash": [4.4, 3.1]},
+      "kice:grid": {"stroke": "#333", "strokeWidth": 0.8, "strokeDash": [4.4, 3.1]}
+    }
+  }
+}

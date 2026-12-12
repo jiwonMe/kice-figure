@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 222, "height": 234},
+  "description": "2027-JUN-physics2-Q11-F03 · 인쇄된 단위와 눈금에 맞춰 구간의 끝과 물리량을 지정한다.",
+  "marks": [
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "current",
+      "values": [-1, -0.5, 0.5, 1],
+      "parts": {
+        "grid": {"encode": {"stroke": {"value": "black"}, "strokeDash": {"value": [5.2, 3]}, "strokeWidth": {"value": 0.85}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "time",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "grid": {
+          "encode": {
+            "stroke": {"value": "#333"},
+            "strokeDash": {"value": [5.2, 3]},
+            "strokeWidth": {"value": 0.85},
+            "y": {"scale": "current", "value": -1},
+            "y2": {"plot": "top"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "extend": {"end": 42.1},
+      "arrow": {"length": 15, "width": 9},
+      "strokeWidth": 1.25,
+      "origin": {"dx": -6.95, "dy": 8.55, "fontSize": 26.95},
+      "title": {"text": "*t*", "dx": -3.55, "dy": 22.3, "fontSize": 27.5}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "extend": {"end": 40.45, "start": 95.3},
+      "arrow": {"length": 15, "width": 9},
+      "strokeWidth": 1.25,
+      "title": {"text": "*I*_2", "dx": -2.7, "dy": 9, "fontSize": 27.6}
+    },
+    {
+      "type": "plateauSeries",
+      "from": {"data": "states"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "current", "field": "current"},
+      "strokeWidth": 3.4
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "time",
+      "values": [2, 4],
+      "parts": {
+        "labels": {
+          "gap": 24.3,
+          "name": "times",
+          "encode": {
+            "fontSize": {"value": 28},
+            "baseline": {"value": "alphabetic"},
+            "text": {
+              "signal": "((datum.value/2) < 0 ? '−' : '') + (abs((datum.value/2)) === 1 ? '' : abs((datum.value/2))) + '*t*_0'"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "anchor": {"mark": "times", "at": "bounds", "padding": {"left": 0, "right": 0, "top": -2, "bottom": -2}}
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "current",
+      "values": [-1, 1],
+      "parts": {
+        "labels": {
+          "gap": 6.35,
+          "name": "levels",
+          "encode": {
+            "fontSize": {"value": 28.6},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "(datum.value < 0 ? '−' : '') + (abs(datum.value) === 1 ? '' : abs(datum.value)) + '*i*_0'"},
+            "dy": {"value": 6.7}
+          }
+        }
+      }
+    }
+  ],
+  "plot": {"left": 43.7, "top": 53.45, "bottom": 132.7, "right": 171.9},
+  "data": [{"name": "states", "values": [{"time": 2, "current": -1}, {"time": 3, "current": 0}, {"time": 4, "current": 0.5}]}],
+  "scales": [
+    {
+      "name": "time",
+      "type": "linear",
+      "domain": {"data": "states", "field": "time"},
+      "domainMin": 0,
+      "range": "plotX"
+    },
+    {
+      "name": "current",
+      "type": "linear",
+      "domain": {"data": "states", "field": "current"},
+      "domainMin": 0,
+      "domainMax": 1,
+      "range": "plotY"
+    }
+  ]
+}

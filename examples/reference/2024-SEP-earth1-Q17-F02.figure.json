@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 9월 지구과학Ⅰ 17번. X~Y 사이의 연령 변화 선택지. 각 구간의 가로 길이와 연령을 눈금 없는 그림에 대한 비율로 나타냈다.",
+  "page": {"width": 285, "height": 273},
+  "plot": {"left": 40.7, "right": 267, "top": 44.8, "bottom": 264},
+  "data": [
+    {
+      "name": "segments",
+      "values": [
+        {"start": 0, "end": 0.202, "a": 0.577, "b": 0.422},
+        {"start": 0.202, "end": 0.291, "a": 0.123, "b": 0.123},
+        {"start": 0.291, "end": 0.514, "a": 0.376, "b": 0.26},
+        {"start": 0.514, "end": 1, "a": 0.579, "b": 0.94}
+      ],
+      "transform": [{"type": "window", "ops": ["lead"], "fields": ["a"], "as": ["next"]}]
+    },
+    {"name": "jumps", "source": "segments", "transform": [{"type": "filter", "expr": "isValid(datum.next)"}]}
+  ],
+  "scales": [
+    {"name": "position", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false},
+    {"name": "age", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "rule",
+      "name": "ages",
+      "from": {"data": "segments"},
+      "encode": {
+        "update": {
+          "x": {"scale": "position", "field": "start"},
+          "y": {"scale": "age", "field": "a"},
+          "x2": {"scale": "position", "field": "end"},
+          "y2": {"scale": "age", "field": "b"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "transitions",
+      "from": {"data": "jumps"},
+      "encode": {
+        "update": {
+          "x": {"scale": "position", "field": "end"},
+          "y": {"scale": "age", "field": "b"},
+          "y2": {"scale": "age", "field": "next"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.8},
+          "strokeDash": {"value": [4, 2.7]}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "start",
+      "encode": {
+        "update": {
+          "text": {"value": "X"},
+          "x": {"plot": "left"},
+          "y": {"plot": "top", "offset": -9.525},
+          "fontSize": {"value": 28},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "end",
+      "encode": {
+        "update": {
+          "text": {"value": "Y"},
+          "x": {"plot": "right"},
+          "y": {"plot": "top", "offset": -10.525},
+          "fontSize": {"value": 26.825},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "연령",
+      "x": 22.175,
+      "y": 63.475,
+      "fontSize": 24.65,
+      "lineHeight": 24.175
+    },
+    {
+      "type": "rule",
+      "name": "direction",
+      "encode": {
+        "update": {
+          "x": {"value": 22},
+          "y": {"value": 103},
+          "x2": {"value": 22},
+          "y2": {"value": 135},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95}
+        }
+      }
+    },
+    {"type": "arrowhead", "direction": "down", "x": 22, "y": 135, "width": 8, "length": 13, "shape": "curved"}
+  ]
+}

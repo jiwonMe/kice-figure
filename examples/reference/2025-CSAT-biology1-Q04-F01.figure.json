@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025학년도 수능 생명과학Ⅰ 4번. 곤충 개체 수 비교. 세로축에 숫자 눈금이 없어 가장 높은 막대를 1로 두고 원본의 높이 비율을 읽었다.",
+  "page": {"width": 162, "height": 195},
+  "plot": {"left": 40, "right": 152.5, "top": 7.5, "bottom": 157},
+  "data": [
+    {
+      "name": "observations",
+      "values": [{"category": "ⓐ", "amount": 0.362}, {"category": "ⓑ", "amount": 0.681}, {"category": "ⓒ", "amount": 1}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.386,
+      "paddingOuter": 0.388,
+      "align": 0.503
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.41], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotAxis", "orient": "bottom", "origin": {"name": "origin", "dx": -5, "dy": 7.65, "fontSize": 25.35}},
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {"labels": {"gap": 26.35, "encode": {"fontSize": {"value": 29.7}, "baseline": {"value": "alphabetic"}}}}
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "곤충 개체 수",
+      "x": 21.175,
+      "y": 24.3,
+      "fontSize": 24.175,
+      "lineHeight": 23.675,
+      "wordGap": 8.35
+    }
+  ]
+}

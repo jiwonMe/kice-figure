@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 667, "height": 305},
+  "description": "2025-SEP-segyeji-Q17-F01 · 범주별 구성 항목을 누적 막대로 비교한다. 인쇄된 수치가 없는 값은 원본 눈금에서 판독한 근삿값이다.",
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {
+          "category": "(가)",
+          "기계·전자·통신·운송 장비": 48.7,
+          "섬유·의류": 11.4,
+          "화학 제품": 6.5,
+          "에너지 및 광물 자원": 2.3,
+          "농림축수산물": 3.1,
+          "기타": 28
+        },
+        {
+          "category": "(나)",
+          "기계·전자·통신·운송 장비": 18.2,
+          "섬유·의류": 10.1,
+          "화학 제품": 19.1,
+          "에너지 및 광물 자원": 14.6,
+          "농림축수산물": 14.3,
+          "기타": 23.7
+        },
+        {
+          "category": "(다)",
+          "기계·전자·통신·운송 장비": 3.9,
+          "섬유·의류": 0.3,
+          "화학 제품": 3.1,
+          "에너지 및 광물 자원": 61.1,
+          "농림축수산물": 13.1,
+          "기타": 18.5
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotY",
+      "paddingInner": 0.410664,
+      "paddingOuter": 0.403181,
+      "reverse": true,
+      "align": 0.49884
+    },
+    {"name": "quantity", "type": "linear", "domain": [0, 100], "range": "plotX", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+    {
+      "type": "barSeries",
+      "from": {"data": "observations"},
+      "orient": "horizontal",
+      "category": {"scale": "categories", "field": "category"},
+      "valueScale": "quantity",
+      "series": [
+        {"field": "기계·전자·통신·운송 장비", "fill": "#989898"},
+        {"field": "섬유·의류", "fill": "#4b4b4b"},
+        {"field": "화학 제품", "fill": "#e5e5e5"},
+        {
+          "field": "에너지 및 광물 자원",
+          "pattern": {"type": "stipple", "spacing": {"x": 9, "y": 4.95}, "radius": 1, "stagger": true, "origin": "group"}
+        },
+        {
+          "field": "농림축수산물",
+          "pattern": {"type": "hatch", "spacing": 5.983, "angle": 52.61, "strokeWidth": 0.89, "phase": 4.647, "origin": "group"}
+        },
+        {"field": "기타", "fill": "white"}
+      ],
+      "strokeWidth": 0.9,
+      "stroke": "#333",
+      "legend": {
+        "x": 58.75,
+        "y": 219.5,
+        "fontSize": 22.5,
+        "symbolWidth": 17,
+        "symbolHeight": 16.75,
+        "columns": 3,
+        "rowHeight": 32,
+        "padding": 0,
+        "gap": 6,
+        "columnGap": 15.75
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "parts": {"labels": {"gap": 2, "encode": {"fontSize": {"value": 20}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "categories",
+      "orient": "left",
+      "values": "domain",
+      "parts": {"labels": {"gap": 5.5, "encode": {"fontSize": {"value": 25.5}, "dy": {"value": 0.5}}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 632.2},
+          "y": {"value": 206.5},
+          "fontSize": {"value": 18.75},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2020)"},
+          "x": {"value": 658},
+          "y": {"value": 290},
+          "fontSize": {"value": 19},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "interior": true,
+      "part": "ticks",
+      "size": 6,
+      "encode": {"update": {"strokeWidth": {"value": 0.8}}}
+    }
+  ],
+  "plot": {"left": 59.5, "right": 613.2, "top": 7, "bottom": 188.5}
+}

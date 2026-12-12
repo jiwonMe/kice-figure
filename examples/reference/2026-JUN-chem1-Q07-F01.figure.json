@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 354, "height": 126},
+  "description": "2026-JUN-chem1-Q07-F01. χ의 상대 크기를 비교하는 두 그림. 수치가 인쇄되지 않은 높이는 공통 비례 단위로 각각 7:8, 5:8로 읽었다.",
+  "typography": "kice-print",
+  "background": "white",
+  "marks": [
+    {
+      "type": "group",
+      "name": "first",
+      "encode": {"update": {"x": {"value": 0}, "y": {"value": 0}}},
+      "data": [{"name": "observations", "values": [{"order": 1, "relativeHeight": 7}, {"order": 2, "relativeHeight": 8}]}],
+      "scales": [
+        {
+          "name": "order",
+          "type": "band",
+          "domain": {"data": "observations", "field": "order"},
+          "range": [55.3, 134.7],
+          "paddingInner": 0.477
+        },
+        {"name": "level", "type": "linear", "domain": [0, 8], "range": "plotY"}
+      ],
+      "plot": {"left": 32, "right": 158, "top": 30.5, "bottom": 102.2},
+      "marks": [
+        {
+          "type": "interval",
+          "name": "measurements",
+          "from": {"data": "observations"},
+          "encode": {"update": {"fill": {"value": "#e4e4e4"}, "stroke": {"value": "#161616"}, "strokeWidth": {"value": 1}}},
+          "band": [{"scale": "order", "field": "order"}],
+          "extent": {"scale": "level", "to": {"field": "relativeHeight"}}
+        },
+        {"type": "plotAxis", "orient": "bottom", "strokeWidth": 1.2},
+        {
+          "type": "plotAxis",
+          "orient": "left",
+          "arrow": {"width": 9.6, "length": 15},
+          "strokeWidth": 1.2,
+          "extend": {"end": 25},
+          "origin": {"fontSize": 27, "dx": -6, "dy": 9},
+          "title": {"text": "χ", "fontSize": 27, "dx": -6, "dy": 15}
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "second",
+      "encode": {"update": {"x": {"value": 187}, "y": {"value": 0}}},
+      "data": [{"name": "observations", "values": [{"order": 1, "relativeHeight": 5}, {"order": 2, "relativeHeight": 8}]}],
+      "scales": [
+        {
+          "name": "order",
+          "type": "band",
+          "domain": {"data": "observations", "field": "order"},
+          "range": [55.3, 134.7],
+          "paddingInner": 0.477
+        },
+        {"name": "level", "type": "linear", "domain": [0, 8], "range": "plotY"}
+      ],
+      "plot": {"left": 32, "right": 158, "top": 30.5, "bottom": 102.2},
+      "marks": [
+        {
+          "type": "interval",
+          "name": "measurements",
+          "from": {"data": "observations"},
+          "encode": {"update": {"fill": {"value": "#e4e4e4"}, "stroke": {"value": "#161616"}, "strokeWidth": {"value": 1}}},
+          "band": [{"scale": "order", "field": "order"}],
+          "extent": {"scale": "level", "to": {"field": "relativeHeight"}}
+        },
+        {"type": "plotAxis", "orient": "bottom", "strokeWidth": 1.2},
+        {
+          "type": "plotAxis",
+          "orient": "left",
+          "arrow": {"width": 9.6, "length": 15},
+          "strokeWidth": 1.2,
+          "extend": {"end": 25},
+          "origin": {"fontSize": 27, "dx": -6, "dy": 9},
+          "title": {"text": "χ", "fontSize": 27, "dx": -6, "dy": 15}
+        }
+      ]
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 0},
+          "y": {"value": 1.5},
+          "x2": {"value": 354},
+          "y2": {"value": 1.5},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 0},
+          "y": {"value": 123.5},
+          "x2": {"value": 354},
+          "y2": {"value": 123.5},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 176.5},
+          "y": {"value": 0},
+          "x2": {"value": 176.5},
+          "y2": {"value": 124},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    }
+  ]
+}

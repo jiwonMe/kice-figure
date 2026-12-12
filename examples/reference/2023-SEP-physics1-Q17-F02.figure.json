@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 345, "height": 156},
+  "description": "2023-SEP-physics1-Q17-F02 · 전압은 시각 0과 t, 2t에서 0이며 t의 앞뒤에서 부호가 바뀐다. 눈금 없는 진폭은 1로 놓았다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "trace",
+      "transform": [{"type": "wave", "start": 0, "end": 2, "period": 2, "amplitude": 1, "phase": -0.25, "as": ["time", "voltage"]}]
+    }
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": {"data": "trace", "field": "time"}, "range": "plotX", "zero": false},
+    {"name": "ordinate", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "orient": "bottom", "arrow": true, "extend": {"end": 68.76}},
+    {"type": "plotAxis", "orient": "left", "arrow": true, "extend": {"end": 19.5, "start": 62.8}},
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "time",
+      "parts": {
+        "ticks": {"size": 8},
+        "labels": {
+          "gap": 31.4,
+          "encode": {
+            "fontSize": {"value": 25},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "(datum.value === 1 ? '' : datum.value) + '*t*'"}
+          }
+        }
+      },
+      "step": 1,
+      "excludeEndpoint": "min"
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "trace"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "ordinate", "field": "voltage"},
+      "line": {"name": "traceLine", "encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 3}}}
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -12.95},
+          "y": {"plot": "bottom", "offset": 10.8},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "전압"},
+          "x": {"plot": "left", "offset": -28.25},
+          "y": {"plot": "top", "offset": -1.5},
+          "fontSize": {"value": 24.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "horizontalTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "시간"},
+          "x": {"plot": "right", "offset": 46.66},
+          "y": {"plot": "bottom", "offset": 25.8},
+          "fontSize": {"value": 24.5},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 65.95, "right": 257.54, "bottom": 80.2, "top": 35.5}
+}

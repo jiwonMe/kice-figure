@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 393, "height": 249},
+  "description": "2026-CSAT-chem2-Q07-F02. 화학Ⅱ (나). 반응 시간에 따른 실린더 속 기체 부피(L). 시간 t를 1로 놓고 눈금과 평탄부 높이를 바탕으로 부피를 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 143.3, "right": 270.9, "top": 104.6, "bottom": 158.8},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"strokeDash": [5, 3], "strokeWidth": 1, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {"name": "guides", "values": [{"timeInT": 1, "liters": 1.625}]},
+    {
+      "name": "volume",
+      "values": [
+        {"timeInT": 0, "liters": 1},
+        {"timeInT": 0.08, "liters": 1.176},
+        {"timeInT": 0.22, "liters": 1.325},
+        {"timeInT": 0.54, "liters": 1.51},
+        {"timeInT": 0.82, "liters": 1.602},
+        {"timeInT": 1, "liters": 1.625},
+        {"timeInT": 1.78, "liters": 1.625}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeInT", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false},
+    {"name": "liters", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "timeInT",
+      "y": "liters",
+      "projections": {"bottom": true, "left": true}
+    },
+    {"type": "plotAxis", "extend": {"end": 95.6}, "arrow": true, "orient": "left"},
+    {
+      "type": "plotAxis",
+      "extend": {"end": 114.1},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": 6, "dy": 26},
+      "title": {"text": "반응 시간", "dx": 0, "dy": 32, "fontSize": 23}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡"},
+          "x": {"scale": "timeInT", "value": 1},
+          "y": {"plot": "bottom", "offset": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "liters",
+      "orient": "left",
+      "parts": {"labels": {"gap": 5}, "ticks": {"size": 8}},
+      "values": [1]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "실린더 속\n기체의\n부피(L)"},
+          "x": {"value": 81},
+          "y": {"value": 29},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 30}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "volume"},
+      "x": "timeInT",
+      "y": "liters",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 265},
+          "y": {"value": 229},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

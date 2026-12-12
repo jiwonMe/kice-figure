@@ -1,0 +1,193 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 343, "height": 383},
+  "description": "2026-SEP-segyeji-Q15-F01 · 네 국가의 1960~1965년과 2015~2020년 자연 증가율을 비교한다. 눈금에서 읽은 두 시점 값을 연결했다.",
+  "data": [
+    {
+      "name": "change",
+      "values": [
+        {"country": "(가)", "early": 33, "late": 11.7},
+        {"country": "(나)", "early": 24.6, "late": 28.8},
+        {"country": "(다)", "early": 20.4, "late": 10.7},
+        {"country": "(라)", "early": 5.8, "late": -1.7}
+      ]
+    },
+    {
+      "name": "periods",
+      "values": [
+        {"label": "1960~1965년", "fill": "white", "period": "early"},
+        {"label": "2015~2020년", "fill": "black", "period": "late"}
+      ]
+    },
+    {
+      "name": "observations",
+      "source": "change",
+      "transform": [{"type": "fold", "fields": ["early", "late"], "as": ["period", "rate"]}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "countries",
+      "type": "band",
+      "domain": {"data": "change", "field": "country"},
+      "range": "plotX",
+      "paddingInner": 0,
+      "paddingOuter": 0.012
+    },
+    {"name": "rate", "type": "linear", "domain": [-10, 40], "range": "plotY", "zero": false},
+    {
+      "name": "periodInk",
+      "type": "ordinal",
+      "domain": {"data": "periods", "field": "period"},
+      "range": {"data": "periods", "field": "fill"}
+    }
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+    {
+      "type": "plotGuide",
+      "scale": "rate",
+      "orient": "left",
+      "step": 10,
+      "parts": {"labels": {"gap": 7.4, "encode": {"fontSize": {"value": 21.2}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "rate",
+      "orient": "left",
+      "values": [10, 20, 30],
+      "parts": {
+        "grid": {
+          "encode": {
+            "stroke": {"value": "#555"},
+            "strokeWidth": {"value": 0.85},
+            "strokeDash": {"value": [4.187, 2.094]},
+            "strokeDashOffset": {"value": 2.25}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "rate",
+      "orient": "left",
+      "values": [0],
+      "part": "grid",
+      "encode": {"update": {"stroke": {"value": "#222"}, "strokeWidth": {"value": 0.8}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "countries",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {
+        "labels": {"gap": 8.8, "encode": {"fontSize": {"value": 26}}},
+        "dividers": {"encode": {"strokeWidth": {"value": 0.9}}, "size": 7.5}
+      }
+    },
+    {
+      "type": "group",
+      "from": {"facet": {"data": "observations", "name": "observedCountry", "groupby": "country"}},
+      "marks": [
+        {
+          "type": "plotSeries",
+          "from": {"data": "observedCountry"},
+          "x": {"scale": "countries", "field": "country", "band": 0.5},
+          "y": {"scale": "rate", "field": "rate"},
+          "line": {"encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 1.65}}},
+          "points": {
+            "encode": {
+              "size": {"value": 49},
+              "fill": {"scale": "periodInk", "field": "period"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 0.9}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "encode": {"update": {"x": {"value": 196.3}, "y": {"value": 78.4}}},
+      "scales": [{"name": "rows", "type": "point", "domain": {"data": "periods", "field": "label"}, "range": [14, 42.3]}],
+      "marks": [
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "width": {"value": 130.6},
+              "height": {"value": 57},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 0.9},
+              "fill": {"value": "white"}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "encode": {
+            "update": {
+              "x": {"value": 13.3},
+              "y": {"signal": "range('rows')[0]"},
+              "y2": {"signal": "peek(range('rows'))"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 1.65}
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "from": {"data": "periods"},
+          "encode": {
+            "update": {
+              "x": {"value": 13.3},
+              "y": {"scale": "rows", "field": "label"},
+              "fill": {"field": "fill"},
+              "size": {"value": 47},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 0.9}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {"data": "periods"},
+          "encode": {
+            "update": {
+              "x": {"value": 20.5},
+              "y": {"scale": "rows", "field": "label", "offset": 4.6},
+              "text": {"field": "label"},
+              "fontSize": {"value": 17}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "<인구의 자연 증가율>"},
+          "x": {"value": 195.8},
+          "y": {"value": 23.2},
+          "fontSize": {"value": 25.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(‰)"},
+          "x": {"value": 18.8},
+          "y": {"value": 57.3},
+          "fontSize": {"value": 19.8},
+          "align": {"value": "left"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 51.05, "right": 334, "top": 70.95, "bottom": 339.2}
+}

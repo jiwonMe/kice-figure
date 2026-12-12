@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-JUN-jungchi-Q20-T01. 자료 1. 갑국의 시기별 지역구 의원 선거 제도. 명조 제목과 고딕 본문의 어절 간격은 근사했다.",
+  "page": {"width": 735, "height": 388},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 48.5,
+      "fontSize": 25.2,
+      "lineHeight": 32,
+      "columns": [{"width": 113}, {"width": 609, "align": "left", "padding": 7, "fit": true}],
+      "rows": [
+        {"cells": ["t대", "소선거구 단순 다수 대표제로 선출함."]},
+        {
+          "height": 144,
+          "cells": [
+            "t+1대",
+            "기존 선거구 수는 유지함. 지역구 의원은 1차 투표에서 과반\n득표자가 나오면 당선인으로 확정하고, 당선인이 나오지\n않으면 상위 2명을 대상으로 결선 투표를 실시하여 최다\n득표자를 당선인으로 결정함."
+          ]
+        },
+        {
+          "height": 143,
+          "cells": [
+            "t+2대",
+            "지역구 의원 선거에서 기존 선거구 수를 1/4로 축소하고,\n선거구별로 선출되는 의원 수는 동일하며, 득표순으로\n당선인을 결정함. 선거구별로 각 정당은 후보자를 2인까지\n공천할 수 있음."
+          ]
+        }
+      ],
+      "caption": {"text": "<자료 1> 갑국의 시기별 지역구 의원 선거 제도", "fontSize": 28, "align": "left", "gap": 17.5, "font": "kice:serif"},
+      "rowHeight": 46
+    }
+  ]
+}

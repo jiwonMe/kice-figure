@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 234, "height": 189},
+  "description": "2027학년도 9월 생명과학Ⅱ 14번. 맨 위 분류군의 순서와 공통 조상별 분기 관계를 나타낸 계통수다.",
+  "marks": [
+    {
+      "type": "cladogram",
+      "x": 31.83,
+      "y": 45,
+      "width": 177.68,
+      "height": 92.5,
+      "stem": 43,
+      "tree": [[["㉠", "B"], "㉡"], "C"],
+      "strokeWidth": 1.3875,
+      "labelGap": 8.18,
+      "fontSize": 30
+    }
+  ]
+}

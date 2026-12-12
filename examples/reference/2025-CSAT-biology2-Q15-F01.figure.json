@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 465, "height": 135},
+  "description": "2025학년도 수능 생명과학Ⅱ 15번. 전사 조절 부위가 있는 위치와 각 행의 유전자 표기를 원본 순서로 나타냈다.",
+  "marks": [
+    {
+      "type": "locusTrack",
+      "x": 11.43,
+      "y": 10.5,
+      "width": 443,
+      "rowHeight": 31.83,
+      "sites": ["A", "B", "C", "D"],
+      "siteLayout": {"start": 0.019187, "pitch": 0.09067, "width": 0.071953},
+      "promoter": {"start": 0.417607, "end": 0.62754},
+      "rows": [
+        {"sites": ["A", "C", "D"], "gene": "(가)"},
+        {"sites": ["A", "B", "D"], "gene": "(나)"},
+        {"sites": ["A", "B"], "gene": "(다)"}
+      ],
+      "rowGap": 8.42,
+      "fontSize": 21.95
+    }
+  ]
+}

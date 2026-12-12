@@ -1,0 +1,263 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 471, "height": 399},
+  "description": "2027-CSAT-earth2-Q10-F02. (나) 지질 시대와 세 항목의 비율(단위 %). 안쪽의 수치는 인쇄값이고 바깥쪽은 세 부문의 경계에 맞춰 각도를 근사했다.",
+  "typography": "kice-print",
+  "background": "white",
+  "marks": [
+    {
+      "type": "group",
+      "name": "ages",
+      "encode": {"update": {"x": {"value": 208.3}, "y": {"value": 180.7}}},
+      "data": [
+        {
+          "name": "sectors",
+          "values": [
+            {
+              "category": "신생대",
+              "share": 1.6,
+              "shade": "white",
+              "depth": 0.955,
+              "leaderX": 15,
+              "leaderY": -155,
+              "tailX": 15,
+              "textX": 53,
+              "textY": -161
+            },
+            {"category": "중생대", "share": 12.6, "shade": "white", "depth": 0.775},
+            {
+              "category": "고생대",
+              "share": 8.4,
+              "shade": "white",
+              "depth": 0.938,
+              "leaderX": 144,
+              "leaderY": -64,
+              "tailX": 144,
+              "textX": 180,
+              "textY": -66
+            },
+            {
+              "category": "원생 누대",
+              "share": 2.2,
+              "shade": "white",
+              "depth": 0.945,
+              "leaderX": 154,
+              "leaderY": -2,
+              "tailX": 154,
+              "textX": 200,
+              "textY": 11
+            },
+            {"category": "시생 누대", "share": 40.4, "shade": "white", "depth": 0.756, "dx": -14, "dy": 3},
+            {
+              "category": "신생대",
+              "share": 4.7,
+              "shade": "white",
+              "depth": 0.961,
+              "leaderX": -141,
+              "leaderY": 76,
+              "tailX": -141,
+              "textX": -162,
+              "textY": 89
+            },
+            {"category": "중생대", "share": 30.1, "shade": "white", "depth": 0.764, "dx": 22, "dy": -24}
+          ],
+          "transform": [
+            {
+              "type": "pie",
+              "field": "share",
+              "polar": {
+                "x": 0,
+                "y": 0,
+                "radius": {"signal": "radius"},
+                "anchors": [{"at": {"field": "depth"}, "as": ["labelX", "labelY"]}]
+              }
+            }
+          ]
+        },
+        {"name": "outside", "source": "sectors", "transform": [{"type": "filter", "expr": "isValid(datum.leaderX)"}]}
+      ],
+      "marks": [
+        {
+          "type": "arc",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "outerRadius": {"signal": "radius"},
+              "innerRadius": {"signal": "hole"},
+              "startAngle": {"field": "startAngle"},
+              "endAngle": {"field": "endAngle"},
+              "fill": {"field": "shade"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1.28}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "from": {"data": "outside"},
+          "encode": {
+            "update": {
+              "x": {"field": "labelX"},
+              "y": {"field": "labelY"},
+              "x2": {"field": "leaderX"},
+              "y2": {"field": "leaderY"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 0.83}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "from": {"data": "outside"},
+          "encode": {
+            "update": {
+              "x": {"field": "leaderX"},
+              "y": {"field": "leaderY"},
+              "x2": {"field": "tailX"},
+              "y2": {"field": "leaderY"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 0.83}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "x": {"signal": "isValid(datum.textX) ? datum.textX : datum.labelX + (datum.dx || 0)"},
+              "y": {"signal": "isValid(datum.textY) ? datum.textY : datum.labelY + (datum.dy || 0)"},
+              "text": {"signal": "datum.category"},
+              "fontSize": {"value": 23},
+              "align": {"value": "center"},
+              "baseline": {"value": "middle"}
+            }
+          }
+        }
+      ],
+      "signals": [{"name": "radius", "value": 142.4}, {"name": "hole", "value": 81.4}]
+    },
+    {
+      "type": "group",
+      "name": "composition",
+      "encode": {"update": {"x": {"value": 208.3}, "y": {"value": 180.7}}},
+      "data": [
+        {
+          "name": "sectors",
+          "values": [
+            {"category": "㉡", "share": 22.6, "shade": "#e4e4e4", "depth": 0.606},
+            {"category": "㉢", "share": 42.6, "shade": "#b1b1b1", "depth": 0.485},
+            {"category": "㉠", "share": 34.8, "shade": "#666", "depth": 0.543}
+          ],
+          "transform": [
+            {
+              "type": "pie",
+              "field": "share",
+              "polar": {
+                "x": 0,
+                "y": 0,
+                "radius": {"signal": "radius"},
+                "anchors": [{"at": {"field": "depth"}, "as": ["labelX", "labelY"]}]
+              }
+            }
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "type": "arc",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "outerRadius": {"signal": "radius"},
+              "startAngle": {"field": "startAngle"},
+              "endAngle": {"field": "endAngle"},
+              "fill": {"field": "shade"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1.42}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "x": {"signal": "isValid(datum.textX) ? datum.textX : datum.labelX + (datum.dx || 0)"},
+              "y": {"signal": "isValid(datum.textY) ? datum.textY : datum.labelY + (datum.dy || 0)"},
+              "text": {"signal": "datum.category + '\\n' + format(datum.share,'.1f')"},
+              "fontSize": {"value": 26.8},
+              "align": {"value": "center"},
+              "dy": {"value": -16.5},
+              "lineBreak": {"value": "\n"},
+              "lineHeight": {"value": 33},
+              "baseline": {"value": "middle"},
+              "stroke": {"value": "white"},
+              "strokeWidth": {"value": 5.6},
+              "strokeJoin": {"value": "round"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "x": {"signal": "isValid(datum.textX) ? datum.textX : datum.labelX + (datum.dx || 0)"},
+              "y": {"signal": "isValid(datum.textY) ? datum.textY : datum.labelY + (datum.dy || 0)"},
+              "text": {"signal": "datum.category + '\\n' + format(datum.share,'.1f')"},
+              "fontSize": {"value": 26.8},
+              "align": {"value": "center"},
+              "dy": {"value": -16.5},
+              "lineBreak": {"value": "\n"},
+              "lineHeight": {"value": 33},
+              "baseline": {"value": "middle"}
+            }
+          }
+        }
+      ],
+      "signals": [{"name": "radius", "value": 81.4}]
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 347.2},
+          "y": {"value": 293.3},
+          "width": {"value": 105.9},
+          "height": {"value": 29.8},
+          "fill": {"value": "transparent"},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 399},
+          "y": {"value": 308},
+          "text": {"value": "단위 :  %"},
+          "fontSize": {"value": 23.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 223},
+          "y": {"value": 366},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 28.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    }
+  ]
+}

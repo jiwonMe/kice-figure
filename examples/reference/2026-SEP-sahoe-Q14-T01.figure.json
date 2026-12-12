@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-SEP-sahoe-Q14-T01. 자료 수집 방법별 응답 분류와 채점 결과. 손글씨는 유사한 서체로 근사했다.",
+  "page": {"width": 735, "height": 440},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 6.5,
+      "fontSize": 25.2,
+      "lineHeight": 32,
+      "columns": [{"width": 390}, {"width": 128}, {"width": 126}, {"width": 79}],
+      "rowHeight": 86,
+      "rows": [
+        {"cells": ["질문", "예", "아니요", "채점\n결과"]},
+        {
+          "cells": [
+            {"text": "현지에서 연구 대상자와 생활하며\n자연스러운 일상을 살펴보는가?", "align": "left", "padding": 11, "fit": true},
+            {"text": "A, C", "font": "Chalkboard SE, Comic Sans MS, sans-serif"},
+            {"text": "B, D", "font": "Chalkboard SE, Comic Sans MS, sans-serif"},
+            "㉠"
+          ]
+        },
+        {
+          "height": 85,
+          "cells": [
+            {"text": "인위적 통제 상황에서 처치로 인한\n변화를 관찰하는가?", "align": "left", "padding": 11, "fit": true},
+            {"text": "A, B, C", "font": "Chalkboard SE, Comic Sans MS, sans-serif"},
+            {"text": "D", "font": "Chalkboard SE, Comic Sans MS, sans-serif"},
+            "2점"
+          ]
+        },
+        {
+          "cells": [
+            {"text": "연구자와 연구 대상자 간의 언어적\n상호 작용이 필수적인가?", "align": "left", "padding": 11, "fit": true},
+            {"text": "A, C, D", "font": "Chalkboard SE, Comic Sans MS, sans-serif"},
+            {"text": "B", "font": "Chalkboard SE, Comic Sans MS, sans-serif"},
+            "3점"
+          ]
+        },
+        {
+          "cells": [
+            {"text": "방법론적 일원론을 기초로 한 연구에서\n주로 활용하는가?", "align": "left", "padding": 11, "fit": true},
+            {"text": "C, D", "font": "Chalkboard SE, Comic Sans MS, sans-serif"},
+            {"text": "A, B", "font": "Chalkboard SE, Comic Sans MS, sans-serif"},
+            "4점"
+          ]
+        }
+      ],
+      "doubleRules": [{"afterColumn": 3, "offset": 3.0}]
+    }
+  ]
+}

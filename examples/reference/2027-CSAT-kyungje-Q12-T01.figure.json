@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027-CSAT-kyungje-Q12-T01. 금융 상품 A·B·C의 특성과 갑·을의 투자 비율.",
+  "page": {"width": 735, "height": 208},
+  "typography": {"preset": "kice-print", "numberFont": "kice:serif"},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 5.5,
+      "fontSize": 25.2,
+      "columns": [{"width": 553}],
+      "rowHeight": 39,
+      "rows": [
+        {"cells": [{"text": "금융 상품", "rowSpan": 2}, {"text": "투자 비율", "colSpan": 2}]},
+        {"cells": ["갑", "을"]},
+        {"cells": [{"text": "예금자 보호 제도의 적용을 받는 A", "align": "left", "padding": 7, "fit": true}, "70%", "20%"]},
+        {
+          "height": 40,
+          "cells": [
+            {"text": "이자 수익과 시세 차익을 모두 기대할 수 있는 B", "align": "left", "padding": 7, "fit": true},
+            "20%",
+            "20%"
+          ]
+        },
+        {"cells": [{"text": "배당 수익을 기대할 수 있는 C", "align": "left", "padding": 7, "fit": true}, "10%", "60%"]}
+      ],
+      "width": 723,
+      "snap": true
+    }
+  ]
+}

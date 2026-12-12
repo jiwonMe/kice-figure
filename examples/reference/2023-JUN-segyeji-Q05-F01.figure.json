@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 755, "height": 325},
+  "description": "2023-JUN-segyeji-Q05-F01 · 범주별 구성 항목을 누적 막대로 비교한다. 인쇄된 수치가 없는 값은 원본 눈금에서 판독한 근삿값이다.",
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {
+          "category": "A",
+          "아시아·태평양": 98.7,
+          "앵글로아메리카": 0.9,
+          "서남아시아·북부 아프리카": 0.2,
+          "사하라 이남 아프리카": 0.1,
+          "유럽": 0,
+          "라틴 아메리카": 0.1
+        },
+        {
+          "category": "B",
+          "아시아·태평양": 61.6,
+          "앵글로아메리카": 0.3,
+          "서남아시아·북부 아프리카": 19.8,
+          "사하라 이남 아프리카": 15.6,
+          "유럽": 2.7,
+          "라틴 아메리카": 0
+        },
+        {
+          "category": "C",
+          "아시아·태평양": 13.3,
+          "앵글로아메리카": 12.3,
+          "서남아시아·북부 아프리카": 0.6,
+          "사하라 이남 아프리카": 23.8,
+          "유럽": 25.6,
+          "라틴 아메리카": 24.4
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": [187, -7],
+      "paddingInner": 0.521236,
+      "paddingOuter": 0.258687,
+      "reverse": true,
+      "align": 0.47761
+    },
+    {"name": "quantity", "type": "linear", "domain": [0, 100], "range": "plotX", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "parts": {
+        "grid": {"encode": {"stroke": {"value": "#555"}, "strokeWidth": {"value": 0.8}, "strokeDash": {"value": [4, 3]}}}
+      },
+      "interior": true
+    },
+    {
+      "type": "barSeries",
+      "from": {"data": "observations"},
+      "orient": "horizontal",
+      "category": {"scale": "categories", "field": "category"},
+      "valueScale": "quantity",
+      "series": [
+        {"field": "아시아·태평양", "fill": "#e4e4e4"},
+        {
+          "field": "앵글로아메리카",
+          "pattern": {"type": "hatch", "spacing": 7.679, "angle": 45.09, "strokeWidth": 1.37, "phase": 2.639, "origin": "group"}
+        },
+        {"field": "서남아시아·북부 아프리카", "fill": "#4b4b4b"},
+        {"field": "사하라 이남 아프리카", "fill": "white"},
+        {
+          "field": "유럽",
+          "pattern": {"type": "hatch", "spacing": 5.26, "angle": 0, "strokeWidth": 0.94, "phase": 1.669}
+        },
+        {
+          "field": "라틴 아메리카",
+          "pattern": {"type": "stipple", "spacing": {"x": 10, "y": 5.5}, "radius": 1, "stagger": true, "origin": "group"}
+        }
+      ],
+      "strokeWidth": 0.9,
+      "stroke": "#333",
+      "legend": {
+        "x": 38.75,
+        "y": 225,
+        "fontSize": 18.5,
+        "symbolWidth": 23.5,
+        "symbolHeight": 17,
+        "columns": 3,
+        "rowHeight": 29.75,
+        "padding": 8.5,
+        "gap": 6,
+        "columnGap": 33.25,
+        "frame": true,
+        "paddingY": 0.5
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "parts": {"labels": {"gap": 3.5, "encode": {"fontSize": {"value": 22.5}, "dx": {"value": 0.5}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "categories",
+      "orient": "left",
+      "values": "domain",
+      "parts": {"labels": {"gap": 7, "encode": {"fontSize": {"value": 23.5}, "dy": {"value": 2}}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 718},
+          "y": {"value": 204.5},
+          "fontSize": {"value": 18.75},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "＊ 해당 종교의 전 세계 신자 수에서 각 지역의 신자 수가 차지하는 비율임."},
+          "x": {"value": 10},
+          "y": {"value": 311},
+          "fontSize": {"value": 19},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 31.5},
+          "y": {"value": 187},
+          "x2": {"value": 694.5},
+          "y2": {"value": 187},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "interior": true,
+      "part": "ticks",
+      "size": 6,
+      "encode": {"update": {"strokeWidth": {"value": 0.8}}}
+    }
+  ],
+  "plot": {"left": 31.5, "right": 694.5, "top": 9, "bottom": 187}
+}

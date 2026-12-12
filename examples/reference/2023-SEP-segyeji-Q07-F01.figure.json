@@ -1,0 +1,184 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 713, "height": 310},
+  "description": "2023-SEP-segyeji-Q07-F01. 2019년 (가)~(다)의 국가별 구성비. 인쇄된 막대를 20% 눈금에 맞추어 판독한 근삿값이다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 62.5, "right": 649.5, "top": 12, "bottom": 242.7},
+  "data": [
+    {
+      "name": "breakdown",
+      "values": [
+        {"row": "(가)", "country": "A", "share": 20},
+        {"row": "(가)", "country": "인도네시아", "share": 15.3},
+        {"row": "(가)", "country": "필리핀", "share": 11.6},
+        {"row": "(가)", "country": "튀르키예(터키)", "share": 9.7, "dy": -33.5, "dx": -20, "size": 15.6},
+        {"row": "(가)", "country": "뉴질랜드", "share": 8.7, "dy": -33.5, "dx": 20},
+        {"row": "(가)", "country": "기타", "share": 34.7},
+        {"row": "(나)", "country": "B", "share": 28.8},
+        {"row": "(나)", "country": "A", "share": 21.1},
+        {"row": "(나)", "country": "독일", "share": 8.9},
+        {"row": "(나)", "country": "영국", "share": 4.6, "dy": -33, "dx": -23},
+        {"row": "(나)", "country": "인도", "share": 4.4, "dy": -33, "dx": 20},
+        {"row": "(나)", "country": "기타", "share": 32.2},
+        {"row": "(다)", "country": "B", "share": 30.2},
+        {"row": "(다)", "country": "C", "share": 9.2},
+        {"row": "(다)", "country": "캐나다", "share": 8.8},
+        {"row": "(다)", "country": "A", "share": 7.2},
+        {"row": "(다)", "country": "러시아", "share": 4.6, "dy": -34, "dx": 17},
+        {"row": "(다)", "country": "기타", "share": 40}
+      ],
+      "transform": [
+        {"type": "stack", "field": "share", "groupby": ["row"], "as": ["start", "end"]},
+        {"type": "formula", "expr": "(datum.start+datum.end)/2", "as": "middle"}
+      ]
+    },
+    {"name": "inner", "source": "breakdown", "transform": [{"type": "filter", "expr": "!datum.dy"}]},
+    {"name": "outer", "source": "breakdown", "transform": [{"type": "filter", "expr": "datum.dy"}]}
+  ],
+  "scales": [
+    {
+      "name": "row",
+      "type": "band",
+      "domain": {"data": "breakdown", "field": "row"},
+      "range": [37.7, 225.3],
+      "paddingInner": 0.388
+    },
+    {"name": "share", "type": "linear", "domain": [0, 100], "range": "plotX"},
+    {
+      "name": "tone",
+      "type": "ordinal",
+      "domain": ["A", "B", "C", "인도네시아", "필리핀", "튀르키예(터키)", "뉴질랜드", "기타", "독일", "영국", "인도", "캐나다", "러시아"],
+      "range": [
+        "#bfbfbf",
+        "#e4e4e4",
+        "#999",
+        "white",
+        "white",
+        "white",
+        "white",
+        "white",
+        "white",
+        "white",
+        "white",
+        "white",
+        "white"
+      ]
+    }
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1}}}},
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "row",
+      "parts": {"labels": {"gap": 6, "encode": {"fontSize": {"value": 23}}}},
+      "values": "domain"
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "share",
+      "parts": {
+        "labels": {"gap": 3, "encode": {"fontSize": {"value": 21}}},
+        "ticks": {"size": 8, "encode": {"strokeWidth": {"value": 0.8}, "stroke": {"value": "#444"}}}
+      },
+      "step": 20
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 681},
+          "y": {"value": 255},
+          "text": {"value": "(%)"},
+          "fontSize": {"value": 19},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 698},
+          "y": {"value": 286},
+          "text": {"value": "(2019)"},
+          "fontSize": {"value": 18},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "interval",
+      "name": "segments",
+      "from": {"data": "breakdown"},
+      "encode": {
+        "update": {"fill": {"scale": "tone", "field": "country"}, "stroke": {"value": "#161616"}, "strokeWidth": {"value": 0.85}}
+      },
+      "band": [{"scale": "row", "field": "row"}],
+      "extent": {"scale": "share", "to": {"field": "end"}, "from": {"field": "start"}},
+      "orient": "horizontal"
+    },
+    {
+      "type": "text",
+      "from": {"data": "inner"},
+      "encode": {
+        "update": {
+          "x": {"scale": "share", "field": "middle"},
+          "y": {"scale": "row", "field": "row", "band": 0.5},
+          "text": {"field": "country"},
+          "fontSize": {"signal": "datum.size || 18"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {"data": "outer"},
+      "encode": {
+        "update": {
+          "x": {"scale": "share", "field": "middle"},
+          "y": {"scale": "row", "field": "row", "band": 0.5, "offset": {"signal": "datum.dy > 0 ? 11 : -11"}},
+          "x2": {"scale": "share", "field": "middle"},
+          "y2": {"scale": "row", "field": "row", "band": 0.5, "offset": {"field": "dy"}},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {"data": "outer"},
+      "encode": {
+        "update": {
+          "x": {"scale": "share", "field": "middle"},
+          "y": {"scale": "row", "field": "row", "band": 0.5, "offset": {"field": "dy"}},
+          "x2": {"scale": "share", "field": "middle", "offset": {"field": "dx"}},
+          "y2": {"scale": "row", "field": "row", "band": 0.5, "offset": {"field": "dy"}},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {"data": "outer"},
+      "encode": {
+        "update": {
+          "x": {"scale": "share", "field": "middle", "offset": {"field": "dx"}},
+          "y": {"scale": "row", "field": "row", "band": 0.5, "offset": {"field": "dy"}},
+          "text": {"field": "country"},
+          "fontSize": {"signal": "datum.size || 18"},
+          "align": {"signal": "datum.dx > 0 ? 'left':'right'"},
+          "dx": {"signal": "datum.dx > 0 ? 3:-3"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    }
+  ]
+}

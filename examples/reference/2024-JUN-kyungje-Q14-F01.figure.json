@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 6월 경제 14번. 기호로 표시한 지점의 상대 위치를 옮겼다. 숫자 눈금은 인쇄되어 있지 않다.",
+  "page": {"width": 330, "height": 280},
+  "plot": {"left": 52, "right": 213.295, "top": 87.93, "bottom": 241.83},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "config": {
+    "style": {"kice:projection": {"stroke": "#222", "strokeWidth": 0.88, "strokeDash": [3.9, 2.6]}},
+    "axis": {"domainWidth": 1.05}
+  },
+  "data": [
+    {
+      "name": "states",
+      "values": [
+        {"q": 1, "p": 1, "label": "시행 전", "dx": 8, "dy": 6.25, "align": "left"},
+        {"q": 0.5597, "p": 0.5367, "label": "시행 후", "dx": -7.5, "dy": 5.25, "align": "right"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "q", "type": "linear", "domain": [0, 1], "range": "plotX"},
+    {"name": "p", "type": "linear", "domain": [0, 1], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": {"width": 7.85, "length": 12.275},
+      "extend": {"end": 107.3},
+      "origin": {"dx": -5.25, "dy": 21.55, "fontSize": 21},
+      "title": {"text": "수량", "dx": 0.05, "dy": 22.55, "fontSize": 19.07, "lineHeight": 22}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": {"width": 8, "length": 13.25},
+      "extend": {"end": 77.1},
+      "title": {"text": "가격", "dx": -5, "dy": 15.45, "fontSize": 20.87, "lineHeight": 22}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "states"},
+      "x": {"scale": "q", "field": "q"},
+      "y": {"scale": "p", "field": "p"},
+      "points": {"name": "observed", "encode": {"size": {"value": 82}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {"dx": {"field": "dx"}, "dy": {"field": "dy"}, "align": {"field": "align"}, "fontSize": {"value": 20.875}}
+      }
+    },
+    {
+      "type": "pointLinks",
+      "target": "observed",
+      "startGap": 9.715,
+      "endGap": 10.715,
+      "strokeWidth": 1.433,
+      "head": {"width": 9, "length": 12, "shape": "curved"}
+    }
+  ]
+}

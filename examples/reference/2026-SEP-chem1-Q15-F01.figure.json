@@ -1,0 +1,183 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 582, "height": 315},
+  "description": "2026-SEP-chem1-Q15-F01 · X·Y·Z의 Eₐ/Eᵦ와 E𝑐/Eᵦ. 막대 높이는 인쇄 도판의 눈금에서 판독했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [],
+  "scales": [],
+  "marks": [
+    {
+      "type": "group",
+      "name": "leftPanel",
+      "marks": [
+        {
+          "type": "interval",
+          "name": "columns",
+          "from": {"data": "measurements"},
+          "band": [{"scale": "substance", "field": "category"}],
+          "extent": {"scale": "amount", "to": {"field": "amount"}},
+          "encode": {"update": {"fill": {"value": "#e4e4e4"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1.1}}}
+        },
+        {"type": "plotAxis", "orient": "bottom", "origin": {"name": "zero", "dx": -6, "dy": 9.5, "fontSize": 27}},
+        {"type": "plotAxis", "orient": "left", "arrow": true},
+        {
+          "type": "plotGuide",
+          "name": "categories",
+          "part": "labels",
+          "orient": "bottom",
+          "scale": "substance",
+          "values": "domain",
+          "gap": 26.4,
+          "encode": {"update": {"baseline": {"value": "alphabetic"}, "fontSize": {"value": 26}}}
+        },
+        {
+          "type": "plotGuide",
+          "orient": "left",
+          "scale": "amount",
+          "values": [1, 2, 3, 4],
+          "parts": {
+            "labels": {
+              "gap": 5.6,
+              "encode": {"fontSize": {"value": 28.5}, "dy": {"value": 9.5}, "baseline": {"value": "alphabetic"}}
+            },
+            "ticks": {"size": 8}
+          }
+        },
+        {
+          "type": "fraction",
+          "name": "quantity",
+          "numerator": "*E*_{a}",
+          "denominator": "*E*_{b}",
+          "align": "center",
+          "x": 40,
+          "y": 47.5,
+          "fontSize": 26.5,
+          "gap": 3.8,
+          "denominatorGap": 2,
+          "padding": 1.5
+        },
+        {
+          "type": "text",
+          "name": "panel",
+          "encode": {
+            "update": {
+              "text": {"value": "(가)"},
+              "x": {"value": 171.6},
+              "y": {"value": 297},
+              "fontSize": {"value": 30},
+              "align": {"value": "center"},
+              "font": {"value": "kice:serif"}
+            }
+          }
+        }
+      ],
+      "encode": {"update": {"x": {"value": 0}}},
+      "plot": {"left": 77.5, "right": 265, "bottom": 225.6, "top": 17},
+      "data": [
+        {
+          "name": "measurements",
+          "values": [{"category": "X", "amount": 2.57}, {"category": "Y", "amount": 2}, {"category": "Z", "amount": 2.02}]
+        }
+      ],
+      "scales": [
+        {
+          "name": "substance",
+          "type": "band",
+          "domain": {"data": "measurements", "field": "category"},
+          "range": "plotX",
+          "paddingInner": 0.4865,
+          "paddingOuter": 0.388,
+          "align": 0.4921
+        },
+        {"name": "amount", "type": "linear", "domain": [0, 4.7626], "range": "plotY", "zero": false}
+      ]
+    },
+    {
+      "type": "group",
+      "name": "rightPanel",
+      "marks": [
+        {
+          "type": "interval",
+          "name": "columns",
+          "from": {"data": "measurements"},
+          "band": [{"scale": "substance", "field": "category"}],
+          "extent": {"scale": "amount", "to": {"field": "amount"}},
+          "encode": {"update": {"fill": {"value": "#7e7e7e"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1.1}}}
+        },
+        {"type": "plotAxis", "orient": "bottom", "origin": {"name": "zero", "dx": -6, "dy": 9.5, "fontSize": 27}},
+        {"type": "plotAxis", "orient": "left", "arrow": true},
+        {
+          "type": "plotGuide",
+          "name": "categories",
+          "part": "labels",
+          "orient": "bottom",
+          "scale": "substance",
+          "values": "domain",
+          "gap": 26.4,
+          "encode": {"update": {"baseline": {"value": "alphabetic"}, "fontSize": {"value": 26}}}
+        },
+        {
+          "type": "plotGuide",
+          "orient": "left",
+          "scale": "amount",
+          "values": [1, 2, 3, 4],
+          "parts": {
+            "labels": {
+              "gap": 5.6,
+              "encode": {"fontSize": {"value": 28.5}, "dy": {"value": 9.5}, "baseline": {"value": "alphabetic"}}
+            },
+            "ticks": {"size": 8}
+          }
+        },
+        {
+          "type": "fraction",
+          "name": "quantity",
+          "numerator": "*E*_{c}",
+          "denominator": "*E*_{b}",
+          "align": "center",
+          "x": 40,
+          "y": 47.5,
+          "fontSize": 26.5,
+          "gap": 3.8,
+          "denominatorGap": 2,
+          "padding": 2.1
+        },
+        {
+          "type": "text",
+          "name": "panel",
+          "encode": {
+            "update": {
+              "text": {"value": "(나)"},
+              "x": {"value": 171.3},
+              "y": {"value": 297},
+              "fontSize": {"value": 31.5},
+              "align": {"value": "center"},
+              "font": {"value": "kice:serif"}
+            }
+          }
+        }
+      ],
+      "encode": {"update": {"x": {"value": 308}}},
+      "plot": {"left": 77.6, "right": 265.6, "bottom": 225.6, "top": 17},
+      "data": [
+        {
+          "name": "measurements",
+          "values": [{"category": "X", "amount": 4.03}, {"category": "Y", "amount": 3.59}, {"category": "Z", "amount": 3.25}]
+        }
+      ],
+      "scales": [
+        {
+          "name": "substance",
+          "type": "band",
+          "domain": {"data": "measurements", "field": "category"},
+          "range": "plotX",
+          "paddingInner": 0.4985,
+          "paddingOuter": 0.3964,
+          "align": 0.4844
+        },
+        {"name": "amount", "type": "linear", "domain": [0, 4.7626], "range": "plotY", "zero": false}
+      ]
+    }
+  ]
+}

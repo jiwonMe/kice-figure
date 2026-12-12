@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 9월 경제 19번. 기호로 표시한 지점의 상대 위치를 옮겼다. 숫자 눈금은 인쇄되어 있지 않다.",
+  "page": {"width": 362, "height": 302},
+  "plot": {"left": 81.935, "right": 247.885, "top": 97.535, "bottom": 240.465},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "config": {
+    "style": {"kice:projection": {"stroke": "#222", "strokeWidth": 0.88, "strokeDash": [3.9, 2.6]}},
+    "axis": {"domainWidth": 1.05}
+  },
+  "data": [
+    {
+      "name": "states",
+      "values": [
+        {"q": 0.4452, "p": 1, "label": "A", "dx": -0.25, "dy": -9.75, "align": "center"},
+        {"q": 1, "p": 0.3524, "label": "B", "dx": 7, "dy": -8.45, "align": "center"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "q", "type": "linear", "domain": [0, 1], "range": "plotX"},
+    {"name": "p", "type": "linear", "domain": [0, 1], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": {"width": 7.7, "length": 13},
+      "extend": {"end": 104.2},
+      "origin": {"dx": -5, "dy": 16.75, "fontSize": 21},
+      "title": {"text": "엔/달러\n환율", "dx": 0.5, "dy": 23.75, "fontSize": 20.15, "lineHeight": 22}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": {"width": 8.15, "length": 11.775},
+      "extend": {"end": 86.45},
+      "title": {"text": "원/달러\n환율", "dx": -5.5, "dy": 15.25, "fontSize": 20.6, "lineHeight": 22}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "states"},
+      "x": {"scale": "q", "field": "q"},
+      "y": {"scale": "p", "field": "p"},
+      "points": {"name": "observed", "encode": {"size": {"value": 82}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {"dx": {"field": "dx"}, "dy": {"field": "dy"}, "align": {"field": "align"}, "fontSize": {"value": 23}}
+      }
+    },
+    {
+      "type": "pointLinks",
+      "target": "observed",
+      "startGap": 9.4,
+      "endGap": 9.175,
+      "strokeWidth": 1.5,
+      "head": {"width": 9, "length": 12, "shape": "curved"}
+    },
+    {
+      "type": "axisBreak",
+      "orient": "horizontal",
+      "start": 106,
+      "end": 115,
+      "at": {"plot": "bottom"},
+      "amplitude": 1.5,
+      "gap": 3.5,
+      "cycles": 1,
+      "strokeWidth": 0.9
+    },
+    {
+      "type": "axisBreak",
+      "orient": "vertical",
+      "start": 207,
+      "end": 216,
+      "at": {"plot": "left"},
+      "amplitude": 1.5,
+      "gap": 3.5,
+      "cycles": 1,
+      "strokeWidth": 0.9
+    }
+  ]
+}

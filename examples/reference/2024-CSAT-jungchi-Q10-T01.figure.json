@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-CSAT-jungchi-Q10-T01. C·D의 계약 기간과 업무 내용은 공통 칸에, 소정 근로 시간·휴게 시간·근무일·주휴일은 개별 칸에 적은 표. 원본의 가는 선은 균일한 굵기로 근사했다.",
+  "page": {"width": 730, "height": 235},
+  "marks": [
+    {
+      "type": "table",
+      "x": 9.5,
+      "y": 8.5,
+      "fontSize": 21.7,
+      "strokeWidth": 0.75,
+      "lineHeight": 25,
+      "columns": [{"width": 196.5}, {"width": 256.5}, {"width": 256}],
+      "rowHeight": 32,
+      "rows": [
+        {"cells": ["구분", "C", "D"]},
+        {"cells": ["계약 기간", {"text": "2023년 1월 2일~2023년 2월 28일", "colSpan": 2}]},
+        {"cells": ["업무의 내용", {"text": "마트 내 물품 판매", "colSpan": 2}]},
+        {"height": 60.5, "cells": ["소정 근로 시간\n(휴게 시간)", "9:00~18:00\n(13:00~14:00)", "9:30~17:00\n(13:00~14:00)"]},
+        {"height": 59.5, "cells": ["근무일\n(주휴일)", "매주 5일(화~토)\n(일요일)", "매주 5일(월~금)\n(일요일)"]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 492, "height": 153},
+  "description": "2026-JUN-chem1-Q06-F01 · 성분 수와 둘레의 등분 눈금으로 각 부채꼴의 크기를 나타낸다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "composition",
+      "values": [
+        {"panel": "(가)", "numerator": 1, "denominator": 2, "species": "X"},
+        {"panel": "(가)", "numerator": 1, "denominator": 2, "species": "H"},
+        {"panel": "(나)", "numerator": 1, "denominator": 2, "species": "Y"},
+        {"panel": "(나)", "numerator": 1, "denominator": 2, "species": "H"},
+        {"panel": "(다)", "numerator": 1, "denominator": 2, "species": "Y"},
+        {"panel": "(다)", "numerator": 1, "denominator": 2, "species": "X"}
+      ],
+      "transform": [{"type": "formula", "as": "share", "expr": "datum.numerator / datum.denominator"}]
+    }
+  ],
+  "scales": [{"name": "panels", "type": "point", "domain": {"data": "composition", "field": "panel"}, "range": [55.5, 436.5]}],
+  "marks": [
+    {
+      "type": "group",
+      "name": "pies",
+      "from": {"facet": {"name": "members", "data": "composition", "groupby": "panel"}},
+      "encode": {"update": {"x": {"scale": "panels", "field": "panel"}}},
+      "data": [
+        {
+          "name": "slices",
+          "source": "members",
+          "transform": [
+            {
+              "type": "pie",
+              "field": "share",
+              "polar": {
+                "x": 0,
+                "y": {"signal": "centerY"},
+                "radius": {"signal": "radius"},
+                "anchors": [{"at": 0.48, "as": ["labelX", "labelY"]}]
+              }
+            }
+          ]
+        },
+        {
+          "name": "divisions",
+          "source": "members",
+          "transform": [
+            {"type": "aggregate", "fields": ["denominator"], "ops": ["max"], "as": ["count"]},
+            {"type": "formula", "as": "division", "expr": "sequence(0,datum.count)"},
+            {"type": "flatten", "fields": ["division"]},
+            {"type": "formula", "as": "angle", "expr": "datum.division * 2 * PI / datum.count"}
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "type": "arc",
+          "name": "sectors",
+          "from": {"data": "slices"},
+          "encode": {
+            "update": {
+              "y": {"signal": "centerY"},
+              "outerRadius": {"signal": "radius"},
+              "startAngle": {"field": "startAngle"},
+              "endAngle": {"field": "endAngle"},
+              "fill": {"value": "white"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 0.75}
+            }
+          }
+        },
+        {
+          "type": "arc",
+          "name": "perimeter",
+          "encode": {
+            "update": {
+              "y": {"signal": "centerY"},
+              "outerRadius": {"signal": "radius"},
+              "startAngle": {"value": 0},
+              "endAngle": {"signal": "2*PI"},
+              "fill": {"value": null},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 2.15}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "name": "rimTicks",
+          "from": {"data": "divisions"},
+          "encode": {
+            "update": {
+              "x": {"signal": "radius * sin(datum.angle)"},
+              "x2": {"signal": "(radius - 7) * sin(datum.angle)"},
+              "y": {"signal": "centerY - radius * cos(datum.angle)"},
+              "y2": {"signal": "centerY - (radius - 7) * cos(datum.angle)"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 3}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "panel",
+          "encode": {
+            "update": {
+              "text": {"signal": "parent.panel"},
+              "x": {"value": 0.6},
+              "y": {"signal": "centerY + radius + 34"},
+              "fontSize": {"value": 30.5},
+              "align": {"value": "center"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "names",
+          "from": {"data": "slices"},
+          "encode": {
+            "update": {
+              "x": {"field": "labelX"},
+              "y": {"field": "labelY"},
+              "dy": {"value": 9},
+              "align": {"value": "center"},
+              "text": {"field": "species"},
+              "font": {"value": "Latin Modern Math, serif"},
+              "fontSize": {"value": 29.5}
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "signals": [{"name": "centerY", "value": 56.8}, {"name": "radius", "value": 44.2833}]
+}

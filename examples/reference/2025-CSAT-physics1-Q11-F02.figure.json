@@ -9,7 +9,7 @@
     "axis": {"domainWidth": 1.3},
     "style": {
       "numbers": {"fontSize": 27},
-      "quantity": {"fontSize": 23, "font": "AppleGothic"},
+      "quantity": {"fontSize": 23, "font": "kice:gothic"},
       "unit": {"font": "SM JMyungJo Std", "fontSize": 24.5},
       "guides": {"stroke": "black", "strokeWidth": 1.1, "strokeDash": [4.5, 3]},
       "symbol": {"font": "Latin Modern Math", "fontSize": 27.5}
@@ -21,14 +21,13 @@
       "name": "wave",
       "transform": [
         {
-          "type": "sequence",
+          "type": "wave",
           "start": 0,
-          "stop": {"signal": "endTime + 1/64"},
-          "step": 0.015625,
-          "as": "sample"
-        },
-        {"type": "formula", "expr": "min(datum.sample, endTime)", "as": "time"},
-        {"type": "formula", "expr": "sin(2 * PI * datum.time/period)", "as": "displacement"}
+          "end": {"signal": "endTime"},
+          "period": {"signal": "period"},
+          "phase": -0.25,
+          "as": ["time", "displacement"]
+        }
       ]
     },
     {
@@ -89,7 +88,14 @@
       "arrow": true,
       "extend": {"end": 67.3, "start": 106.7}
     },
-    {"type": "plotAxis", "name": "horizontalAxis", "orient": "bottom", "arrow": true, "extend": {"end": 74.4}},
+    {
+      "type": "plotAxis",
+      "name": "horizontalAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 74.4},
+      "origin": {"name": "origin", "style": "numbers", "dx": -4.15, "dy": 8.75}
+    },
     {
       "type": "plotGuide",
       "name": "tickLines",
@@ -124,20 +130,10 @@
       "excludeEndpoint": "min",
       "gap": 30.9,
       "style": "numbers",
-      "encode": {"update": {"baseline": {"value": "alphabetic"}}}
-    },
-    {
-      "type": "text",
-      "name": "origin",
-      "style": "numbers",
-      "encode": {
-        "update": {
-          "text": {"value": "0"},
-          "x": {"plot": "left", "offset": -4.15},
-          "y": {"plot": "bottom", "offset": 8.75},
-          "align": {"value": "right"}
-        }
-      }
+      "encode": {"update": {
+        "baseline": {"value": "alphabetic"},
+        "dx": {"signal": "2.5 * min(0, cos(2 * PI * datum.value / period))"}
+      }}
     },
     {
       "type": "text",

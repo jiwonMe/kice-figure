@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-SEP-kyungje-Q17-T01. 갑국과 을국의 경상 수지 항목별 수취액과 지급액. 수치가 없는 칸은 회색으로 표시한다. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 267},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 36.5,
+      "fontSize": 25,
+      "columns": [{"width": 185}, {"width": 134}],
+      "rows": [
+        {"cells": [{"text": "구분", "rowSpan": 2}, {"text": "수취액", "colSpan": 2}, {"text": "지급액", "colSpan": 2}]},
+        {"height": 38, "cells": ["갑국", "을국", "갑국", "을국"]},
+        {
+          "cells": [
+            "상품 수지",
+            {"text": 200, "fontSize": 24, "dy": -1},
+            {"text": "", "fill": "#e5e5e5"},
+            {"text": 180, "fontSize": 24, "dy": -1},
+            {"text": "", "fill": "#e5e5e5"}
+          ]
+        },
+        {
+          "height": 38,
+          "cells": [
+            "서비스 수지",
+            {"text": "", "fill": "#e5e5e5"},
+            {"text": 70, "fontSize": 24, "dy": -1},
+            {"text": "", "fill": "#e5e5e5"},
+            {"text": "", "fill": "#e5e5e5"}
+          ]
+        },
+        {
+          "cells": [
+            "본원 소득 수지",
+            {"text": "", "fill": "#e5e5e5"},
+            {"text": 50, "fontSize": 24, "dy": -1},
+            {"text": "", "fill": "#e5e5e5"},
+            {"text": 40, "fontSize": 24, "dy": -1}
+          ]
+        },
+        {
+          "height": 38,
+          "cells": [
+            "이전 소득 수지",
+            {"text": 10, "fontSize": 24, "dy": -1},
+            {"text": "", "fill": "#e5e5e5"},
+            {"text": 5, "fontSize": 24, "dy": -1},
+            {"text": "", "fill": "#e5e5e5"}
+          ]
+        }
+      ],
+      "caption": {"text": "(단위 : 억 달러)", "fontSize": 21.8, "align": "right", "gap": 11.34},
+      "dy": -0.7,
+      "rowHeight": 37,
+      "width": 723,
+      "snap": true
+    }
+  ]
+}

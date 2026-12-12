@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025학년도 9월 동아시아사 9번. 여섯 사건 사이에 (가)~(마)의 다섯 후보 구간을 둔 연표다. 아래에 걸친 선택지 윗부분은 연표 바깥이다.",
+  "page": {"width": 757, "height": 165},
+  "plot": {"left": 0, "right": 757, "top": 6.5, "bottom": 53.5},
+  "data": [
+    {
+      "name": "events",
+      "values": [
+        {"event": "도요토미\n히데요시\n사망"},
+        {"event": "도쿠가와\n이에야스,\n막부 수립"},
+        {"event": "누르하치,\n후금 건국"},
+        {"event": "인조반정"},
+        {"event": "홍타이지,\n국호 변경"},
+        {"event": "오삼계의\n반란 발발"}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "timeline",
+      "from": {"data": "events"},
+      "inset": {"start": 63.08, "end": 61.81},
+      "label": {"field": "event"},
+      "fontSize": 20.71,
+      "intervalFontSize": 25.55,
+      "lineHeight": 24.3,
+      "labelGap": 8,
+      "strokeWidth": 0.95,
+      "intervalDy": -1.087
+    }
+  ]
+}

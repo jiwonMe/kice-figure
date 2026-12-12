@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025-SEP-kyungje-Q17-T01. 두 해에 걸친 갑국과 을국의 상품 수지 및 서비스 수지 수취액. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 733, "height": 158},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 6.5,
+      "fontSize": 22.8,
+      "columns": [{"width": 301}],
+      "rows": [
+        {"cells": [{"text": "구분", "rowSpan": 2}, {"text": "t년", "colSpan": 2}, {"text": "t+1년", "colSpan": 2}]},
+        {"height": 36, "cells": ["갑국", "을국", "갑국", "을국"]},
+        {"cells": ["상품 수지 수취액(억 달러)", 40, "㉠", 20, 30]},
+        {"cells": ["서비스 수지 수취액(억 달러)", "㉡", 10, 30, 10]}
+      ],
+      "dy": -0.7,
+      "rowHeight": 37,
+      "width": 720,
+      "snap": true
+    }
+  ]
+}

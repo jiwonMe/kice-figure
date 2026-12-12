@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-JUN-physics2-Q09-F02. 거리 d에 따른 ΔT. d₀, T₀를 단위로 한 두 직선의 기울기는 각각 2와 1이며 범위는 근사했다.",
+  "page": {"width": 408, "height": 390},
+  "plot": {"left": 116.6, "right": 325.8, "top": 102.55, "bottom": 299.5},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {"name": "A", "values": [{"distanceRatio": 0, "deltaTRatio": 0}, {"distanceRatio": 1.143, "deltaTRatio": 2.286}]},
+    {"name": "B", "values": [{"distanceRatio": 0, "deltaTRatio": 0}, {"distanceRatio": 1.143, "deltaTRatio": 1.143}]}
+  ],
+  "scales": [
+    {"name": "distanceRatio", "type": "linear", "domain": [0, 1], "range": "plotX"},
+    {"name": "deltaTRatio", "type": "linear", "domain": [0, 2], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.24},
+    "style": {"kice:line": {"strokeWidth": 1.25}, "kice:grid": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]}}
+  },
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "distanceRatio",
+      "orient": "bottom",
+      "values": [0.5],
+      "parts": {"ticks": {"size": 8}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "distanceRatio",
+      "orient": "bottom",
+      "values": [1],
+      "parts": {
+        "grid": true,
+        "ticks": {"size": 8},
+        "labels": {
+          "gap": 0,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 26.5},
+            "text": {"value": "*d*_0"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "deltaTRatio",
+      "orient": "left",
+      "values": [1, 2],
+      "parts": {
+        "grid": true,
+        "ticks": {"size": 7},
+        "labels": {
+          "gap": 8,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 9},
+            "text": {"signal": "(datum.value == 1 ? '' : datum.value) + '*T*_0'"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 73.2},
+      "origin": {"dx": -6, "dy": 24, "fontSize": 27},
+      "title": {"text": "*d*", "dx": 0, "dy": 26.5, "fontSize": 27}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 89.55},
+      "title": {"text": "Δ*T*", "dx": -8, "dy": 20.5, "fontSize": 27}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "A"},
+      "x": "distanceRatio",
+      "y": "deltaTRatio",
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "A"},
+        "encode": {
+          "align": {"value": "left"},
+          "dx": {"value": 3},
+          "dy": {"value": 5},
+          "fontSize": {"value": 27},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "B"},
+      "x": "distanceRatio",
+      "y": "deltaTRatio",
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "B"},
+        "encode": {
+          "align": {"value": "left"},
+          "dx": {"value": 4},
+          "dy": {"value": 7},
+          "fontSize": {"value": 27},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 258},
+          "y": {"value": 372},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 29},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 757, "height": 612},
+  "description": "2025-CSAT-segyeji-Q12-F01 · 지역별 곡물 수출·수입량과 연도별 순 수출·수입 상위 두 국가를 비교한다. 막대 높이는 원본 눈금에서 판독했다.",
+  "marks": [
+    {
+      "type": "group",
+      "plot": {"left": 76.8, "top": 72.4, "right": 373, "bottom": 468},
+      "data": [
+        {
+          "name": "cases",
+          "values": [
+            {"category": "(가)", "수출량": 8, "수입량": 84},
+            {"category": "(나)", "수출량": 40, "수입량": 2},
+            {"category": "(다)", "수출량": 69, "수입량": 232},
+            {"category": "(라)", "수출량": 166, "수입량": 103},
+            {"category": "(마)", "수출량": 223, "수입량": 79}
+          ]
+        }
+      ],
+      "scales": [
+        {
+          "name": "categories",
+          "type": "band",
+          "domain": {"data": "cases", "field": "category"},
+          "range": "plotX",
+          "paddingInner": 0.42,
+          "paddingOuter": 0.267
+        },
+        {"name": "amount", "type": "linear", "domain": [0, 250], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.85}}}},
+        {
+          "type": "plotGuide",
+          "scale": "amount",
+          "orient": "left",
+          "step": 50,
+          "parts": {
+            "grid": {
+              "encode": {"stroke": {"value": "#555"}, "strokeWidth": {"value": 0.85}, "strokeDash": {"value": [4.55, 3.3]}}
+            }
+          },
+          "interior": true
+        },
+        {
+          "type": "plotGuide",
+          "scale": "amount",
+          "orient": "left",
+          "step": 50,
+          "parts": {"labels": {"gap": 4, "encode": {"fontSize": {"value": 21.45}}}}
+        },
+        {
+          "type": "barSeries",
+          "from": {"data": "cases"},
+          "layout": "group",
+          "category": {"scale": "categories", "field": "category"},
+          "valueScale": "amount",
+          "series": [{"field": "수출량", "fill": "white"}, {"field": "수입량", "fill": "#d8d8d8"}],
+          "stroke": "black",
+          "strokeWidth": 1.25,
+          "legend": {
+            "x": 135.2,
+            "y": 508,
+            "fontSize": 21.3,
+            "symbolWidth": 17,
+            "symbolHeight": 23.3,
+            "columns": 2,
+            "rowHeight": 29.3,
+            "padding": 0,
+            "gap": 5.6,
+            "columnGap": 13,
+            "frame": false,
+            "columnWidths": [100, 90]
+          }
+        },
+        {
+          "type": "plotGuide",
+          "scale": "categories",
+          "orient": "bottom",
+          "values": "domain",
+          "parts": {"labels": {"gap": 5.45, "encode": {"fontSize": {"value": 27.1}}}}
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "x": 394.9,
+      "y": 72.7,
+      "columns": [
+        {"width": 45.6, "dy": 0.6, "fontSize": 23.35},
+        {"width": 77.6, "dy": 0.6},
+        {"width": 76.9, "dy": 0.6},
+        {"width": 76.8, "dy": 0.9},
+        {"width": 77.2, "dy": 1.2}
+      ],
+      "rows": [
+        {
+          "cells": [
+            {"text": "연도", "rowSpan": 2, "fill": "#e5e5e5"},
+            {"text": "순 수출량", "colSpan": 2, "fill": "#e5e5e5"},
+            {"text": "순 수입량", "colSpan": 2, "fill": "#e5e5e5"}
+          ]
+        },
+        {
+          "cells": [
+            {"text": "1위", "fill": "#e6e6e6"},
+            {"text": "2위", "fill": "#e6e6e6"},
+            {"text": "1위", "fill": "#e6e6e6"},
+            {"text": "2위", "fill": "#e6e6e6"}
+          ]
+        },
+        {"cells": ["2018", "A", "러시아", "B", "중국"]},
+        {"cells": ["2019", "A", "우크\n라이나", "B", "멕시코"]},
+        {"cells": ["2020", "A", "우크\n라이나", "중국", "B"]},
+        {"cells": ["2021", "A", "아르\n헨티나", "중국", "B"]},
+        {"cells": ["2022", "A", "아르\n헨티나", "중국", "B"]}
+      ],
+      "fontSize": 21.35,
+      "strokeWidth": 0.9,
+      "lineHeight": 24.15,
+      "rowHeight": 56.5
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈지역(대륙)별 곡물 수출·수입량〉"},
+          "x": {"value": 222.55},
+          "y": {"value": 24},
+          "fontSize": {"value": 22},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈곡물의 순 수출·수입량 상위 2개국〉"},
+          "x": {"value": 575.55},
+          "y": {"value": 24},
+          "fontSize": {"value": 22},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(백만 톤)"},
+          "x": {"value": 9.1},
+          "y": {"value": 54},
+          "fontSize": {"value": 18},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2022년)"},
+          "x": {"value": 374.55},
+          "y": {"value": 552.9},
+          "fontSize": {"value": 18},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "＊수출량 및 수입량에는 지역(대륙) 내 국가 간\n   수출량 및 수입량도 포함됨."},
+          "x": {"value": 11},
+          "y": {"value": 577.9},
+          "fontSize": {"value": 18},
+          "align": {"value": "left"},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 21.26}
+        }
+      }
+    }
+  ]
+}

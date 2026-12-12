@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025학년도 6월 윤리와 사상 16번. 세 기준의 낮음·높음을 조합한 입장 후보를 표시한다.",
+  "page": {"width": 733, "height": 260},
+  "data": [
+    {
+      "name": "candidates",
+      "values": [
+        {"xScore": 0, "yScore": 1, "zScore": 1, "candidate": "㉠"},
+        {"xScore": 1, "yScore": 1, "zScore": 1, "candidate": "㉡"},
+        {"xScore": 1, "yScore": 0, "zScore": 1, "candidate": "㉢"},
+        {"xScore": 0, "yScore": 1, "zScore": 0, "candidate": "㉣", "dx": 15, "dy": -16},
+        {"xScore": 1, "yScore": 0, "zScore": 0, "candidate": "㉤"}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "ordinalCube",
+      "x": 120.6,
+      "y": 224,
+      "size": 99.5,
+      "depthX": 49.6,
+      "depthY": 38.25,
+      "from": {"data": "candidates"},
+      "xField": "xScore",
+      "yField": "yScore",
+      "zField": "zScore",
+      "labelField": "candidate",
+      "dxField": "dx",
+      "dyField": "dy",
+      "fontSize": 21,
+      "legend": {
+        "x": 310.5,
+        "y": 105,
+        "width": 414,
+        "height": 115.5,
+        "criteria": {"x": "칠정이 사단을 포함함을 강조하는 정도", "y": "도덕 본성의 능동적 움직임을 강조하는 정도", "z": "수오지심이 기가 발현된 감정임을 강조하는 정도"},
+        "fontSize": 19.478,
+        "lineHeight": 25,
+        "indent": 50.75,
+        "padding": 12.85,
+        "paddingY": 13.26
+      },
+      "originLabel": "after"
+    }
+  ]
+}

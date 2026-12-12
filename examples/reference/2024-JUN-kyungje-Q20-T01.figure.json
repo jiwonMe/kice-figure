@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-JUN-kyungje-Q20-T01. 초과 근로에 대한 동의 인원과 근로 시간의 두 가지 상황. 항목 앞의 작은 원을 글머리 기호로 나타냈다.",
+  "page": {"width": 735, "height": 167},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 4.5,
+      "fontSize": 25.2,
+      "lineHeight": 33,
+      "columns": [{"width": 149}, {"width": 574, "align": "left", "padding": 11, "fit": true}],
+      "rows": [
+        {"cells": ["<상황 1>", "◦ 12명 모두 각각 10시간의 초과 근로에 동의"]},
+        {"height": 111, "cells": ["<상황 2>", "◦ 6명은 각각 10시간의 초과 근로에 동의\n◦ 4명은 각각 5시간의 초과 근로에 동의\n◦ 2명은 초과 근로 의향 없음"]}
+      ],
+      "rowHeight": 46
+    }
+  ]
+}

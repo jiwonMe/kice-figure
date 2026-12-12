@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-CSAT-earth1-Q14-F01. 과거 T 시기와 현재의 A, B 값. 두 시점의 좌표는 원도판의 눈금에 따라 근사했다.",
+  "page": {"width": 348, "height": 294},
+  "plot": {"left": 73.2, "right": 318.2, "top": 21.3, "bottom": 233.8},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "시기",
+      "values": [
+        {"B": 21, "A": 79, "시점": "과거 T 시기", "dx": 19, "dy": -14},
+        {"B": 68, "A": 31.7, "시점": "현재", "dx": 32, "dy": 10}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "B", "type": "linear", "domain": [0, 100], "range": "plotX"},
+    {"name": "A", "type": "linear", "domain": [0, 100], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.23},
+    "style": {"kice:line": {"strokeWidth": 2.15}, "kice:frame": {"strokeWidth": 1.25}}
+  },
+  "marks": [
+    {"type": "plotFrame"},
+    {
+      "type": "plotGuide",
+      "scale": "B",
+      "orient": "bottom",
+      "step": 25,
+      "excludeEndpoint": "min",
+      "parts": {
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 23}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "A",
+      "orient": "left",
+      "step": 25,
+      "excludeEndpoint": "min",
+      "parts": {
+        "labels": {"gap": 3, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 10}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "B",
+      "orient": "bottom",
+      "step": 25,
+      "interior": true,
+      "parts": {"ticks": {"size": 8}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "A",
+      "orient": "left",
+      "step": 25,
+      "interior": true,
+      "parts": {"ticks": {"size": 8}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"plot": "left", "offset": -3},
+          "y": {"plot": "bottom", "offset": 23},
+          "text": {"value": "0"},
+          "fontSize": {"value": 27},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 196},
+          "y": {"value": 284},
+          "text": {"value": "B"},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 20},
+          "y": {"value": 138},
+          "text": {"value": "A"},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "시기"},
+      "x": "B",
+      "y": "A",
+      "line": true,
+      "points": {"encode": {"size": {"value": 81}}},
+      "labels": {
+        "text": {"field": "시점"},
+        "encode": {
+          "align": {"value": "center"},
+          "dx": {"field": "dx"},
+          "dy": {"field": "dy"},
+          "fontSize": {"value": 24},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    }
+  ]
+}

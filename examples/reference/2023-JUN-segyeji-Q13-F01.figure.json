@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 733, "height": 330},
+  "description": "2023-JUN-segyeji-Q13-F01. 1990년·2020년의 A~C별 에너지량(EJ). 각 구간은 20 EJ 간격의 눈금에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 107.4, "right": 675.5, "top": 8.6, "bottom": 292.5},
+  "data": [
+    {
+      "name": "amounts",
+      "values": [
+        {"region": "A", "year": "1990년", "미국": 18.7, "(가)": 0.5, "(나)": 14.7},
+        {"region": "A", "year": "2020년", "미국": 30, "(가)": 11.9, "(나)": 14.8},
+        {"region": "B", "year": "1990년", "미국": 33.5, "(가)": 4.8, "(나)": 10.7},
+        {"region": "B", "year": "2020년", "미국": 32.5, "(가)": 28, "(나)": 6.4},
+        {"region": "C", "year": "1990년", "미국": 19.3, "(가)": 22.1, "(나)": 7.5},
+        {"region": "C", "year": "2020년", "미국": 9.2, "(가)": 82.2, "(나)": 3.2}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "region",
+      "type": "band",
+      "domain": {"data": "amounts", "field": "region"},
+      "range": [24, 276.5],
+      "paddingInner": 0.33
+    },
+    {
+      "name": "year",
+      "type": "band",
+      "domain": {"data": "amounts", "field": "year"},
+      "range": {"band": "region"},
+      "paddingInner": 0.33
+    },
+    {"name": "energy", "type": "linear", "domain": [0, 100], "range": "plotX"}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.15}}}},
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "energy",
+      "parts": {
+        "labels": {"gap": 6, "encode": {"fontSize": {"value": 21}}},
+        "grid": {"encode": {"strokeDash": {"value": [4, 2]}, "stroke": {"value": "#444"}, "strokeWidth": {"value": 0.7}}}
+      },
+      "step": 20
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 708},
+          "y": {"value": 309},
+          "text": {"value": "(EJ)"},
+          "fontSize": {"value": 18},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "region",
+      "parts": {"labels": {"gap": 78, "encode": {"fontSize": {"value": 25}}}},
+      "values": "domain"
+    },
+    {
+      "type": "text",
+      "from": {"data": "amounts"},
+      "encode": {
+        "update": {
+          "x": {"value": 101},
+          "y": {"scale": "region", "field": "region", "offset": {"scale": "year", "field": "year", "band": 0.5}},
+          "text": {"field": "year"},
+          "fontSize": {"value": 21},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "barSeries",
+      "from": {"data": "amounts"},
+      "category": [{"scale": "region", "field": "region"}, {"scale": "year", "field": "year"}],
+      "valueScale": "energy",
+      "series": [{"field": "미국", "fill": "#b1b1b1"}, {"field": "(가)", "fill": "white"}, {"field": "(나)", "fill": "#656565"}],
+      "stroke": "#161616",
+      "orient": "horizontal",
+      "strokeWidth": 0.9,
+      "legend": {
+        "x": 595.5,
+        "y": 8.6,
+        "columns": 1,
+        "columnWidths": [63],
+        "columnGap": 0,
+        "rowHeight": 30.2,
+        "fontSize": 20,
+        "padding": 8.5,
+        "paddingY": 4,
+        "symbolWidth": 17.8,
+        "symbolHeight": 17.8,
+        "frame": true,
+        "gap": 7
+      }
+    }
+  ]
+}

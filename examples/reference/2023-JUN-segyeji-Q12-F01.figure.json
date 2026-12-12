@@ -1,0 +1,201 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 607, "height": 348},
+  "description": "2023-JUN-segyeji-Q12-F01. 시기별 총인구(억 명)와 지역별 인구 비율(%). 두 축의 눈금을 기준으로 비율과 총인구를 근사했다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 60.5, "right": 376.5, "top": 43.5, "bottom": 311.5},
+  "data": [
+    {
+      "name": "world",
+      "values": [
+        {"year": 1965, "population": 33, "(다)": 56.5, "(나)": 19, "(가)": 9.8, "라틴 아메리카": 7.6, "앵글로아메리카": 6.6, "오세아니아": 0.5},
+        {
+          "year": 1990,
+          "population": 53.2,
+          "(다)": 60.4,
+          "(나)": 13.7,
+          "(가)": 11.7,
+          "라틴 아메리카": 8.4,
+          "앵글로아메리카": 5.3,
+          "오세아니아": 0.5
+        },
+        {
+          "year": 2015,
+          "population": 73,
+          "(다)": 59.7,
+          "(나)": 10.2,
+          "(가)": 16.1,
+          "라틴 아메리카": 8.6,
+          "앵글로아메리카": 4.9,
+          "오세아니아": 0.5
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "year",
+      "type": "band",
+      "domain": {"data": "world", "field": "year"},
+      "range": [95, 344],
+      "paddingInner": 0.565
+    },
+    {"name": "share", "type": "linear", "domain": [0, 100], "range": "plotY"},
+    {"name": "population", "type": "linear", "domain": [0, 100], "range": "plotY"}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1}}}},
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "population",
+      "parts": {
+        "labels": {"gap": 6, "encode": {"fontSize": {"value": 21}}},
+        "ticks": {"size": 7, "encode": {"strokeWidth": {"value": 0.8}, "stroke": {"value": "#444"}}}
+      },
+      "step": 20
+    },
+    {
+      "type": "plotGuide",
+      "orient": "right",
+      "scale": "share",
+      "parts": {
+        "labels": {"gap": 7, "encode": {"fontSize": {"value": 21}}},
+        "ticks": {"size": 7, "encode": {"strokeWidth": {"value": 0.8}, "stroke": {"value": "#444"}}}
+      },
+      "step": 20
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "year",
+      "parts": {"labels": {"gap": 5, "encode": {"fontSize": {"value": 21}}}},
+      "values": "domain"
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 35},
+          "y": {"value": 21},
+          "text": {"value": "(억 명)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 398},
+          "y": {"value": 21},
+          "text": {"value": "(%)"},
+          "fontSize": {"value": 21},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 363},
+          "y": {"value": 325},
+          "text": {"value": "(년)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 432},
+          "y": {"value": 43.5},
+          "width": {"value": 166.5},
+          "height": {"value": 209.5},
+          "fill": {"value": "transparent"},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 0.65}
+        }
+      }
+    },
+    {
+      "type": "barSeries",
+      "from": {"data": "world"},
+      "category": {"scale": "year", "field": "year"},
+      "valueScale": "share",
+      "series": [
+        {"field": "(다)", "fill": "#d7d7d7"},
+        {"field": "(나)", "fill": "white", "pattern": {"type": "hatch", "spacing": 10.4, "angle": 45, "strokeWidth": 0.85}},
+        {"field": "(가)", "fill": "#a7a7a7"},
+        {"field": "라틴 아메리카", "fill": "white"},
+        {"field": "앵글로아메리카", "fill": "white", "pattern": {"type": "hatch", "spacing": 5, "angle": 90, "strokeWidth": 0.85}},
+        {"field": "오세아니아", "fill": "#303030"}
+      ],
+      "stroke": "#161616",
+      "legend": {
+        "x": 439.5,
+        "y": 73.4,
+        "columns": 1,
+        "columnWidths": [153],
+        "columnGap": 0,
+        "rowHeight": 29.8,
+        "fontSize": 16.5,
+        "padding": 0,
+        "paddingY": 0,
+        "symbolWidth": 31.6,
+        "symbolHeight": 16,
+        "frame": false,
+        "reverse": true,
+        "gap": 6
+      },
+      "strokeWidth": 0.63
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "world"},
+      "x": {"scale": "year", "field": "year", "band": 0.5},
+      "y": {"scale": "population", "field": "population"},
+      "line": {"encode": {"strokeWidth": {"value": 1.7}}},
+      "points": {"encode": {"size": {"value": 52}}}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 439.5},
+          "y": {"value": 60.5},
+          "x2": {"value": 471},
+          "y2": {"value": 60.5},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 1.7}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {"update": {"x": {"value": 455}, "y": {"value": 60.5}, "size": {"value": 52}, "fill": {"value": "black"}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 477},
+          "y": {"value": 61},
+          "text": {"value": "총인구"},
+          "fontSize": {"value": 16.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    }
+  ]
+}

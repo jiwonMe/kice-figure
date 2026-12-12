@@ -1,0 +1,52 @@
+export interface TableStyle {
+  fit?: boolean;
+  fontSize?: number;
+  font?: string;
+  lineHeight?: number;
+  fill?: string;
+  align?: "left" | "center" | "right";
+  padding?: number;
+  dx?: number;
+  dy?: number;
+}
+
+export type TableCell =
+  | string
+  | number
+  | (TableStyle & {
+      rowSpan?: number;
+      colSpan?: number;
+    } & (
+      | {text: string | number; justify?: boolean; answerLine?: true | {inset?: number; dy?: number; strokeWidth?: number}}
+      | {fraction: [string | number, string | number]}
+    ));
+export type TableRow = TableStyle & {height?: number; cells: TableCell[]};
+type Column = TableStyle & {width: number};
+type TableCaption = {text: string; align?: "left" | "center" | "right"; fontSize?: number; font?: string; gap?: number};
+
+interface TableLayout extends TableStyle {
+  type: "table";
+  name?: string;
+  x: number;
+  y: number;
+  rowHeight?: number;
+  snap?: boolean;
+  stroke?: string;
+  strokeWidth?: number;
+  cornerRadius?: number;
+  caption?: TableCaption;
+  /** Add a companion rule at an internal boundary, indexed by preceding row/column count. */
+  doubleRules?: ({offset?: number} & (
+    | {afterRow: number; afterColumn?: never}
+    | {afterColumn: number; afterRow?: never}
+  ))[];
+}
+
+/** Explicit columns, or a fixed overall width divided among the remaining columns. */
+export type TableMark = TableLayout &
+  (
+    | {rows: TableRow[]; columns: (Column & {field?: string})[]; from?: never; width?: never}
+    | {from: {data: string}; columns: (Column & {field: string})[]; rows?: TableRow[]; width?: never}
+    | {width: number; rows: TableRow[]; columns?: (TableStyle & {width?: number})[]; from?: never}
+    | {width: number; from: {data: string}; columns: (TableStyle & {width?: number; field: string})[]; rows?: TableRow[]}
+  );

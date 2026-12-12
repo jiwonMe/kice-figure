@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025학년도 수능 경제 7번. 실측 눈금과 각 점에서 내린 보조선을 표시한다.",
+  "page": {"width": 593, "height": 218},
+  "plot": {"left": 162, "right": 373.417, "top": 50.5, "bottom": 181},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "config": {
+    "style": {"kice:projection": {"stroke": "#222", "strokeWidth": 0.88, "strokeDash": [3.9, 2.6]}},
+    "axis": {"domainWidth": 1.05}
+  },
+  "data": [
+    {
+      "name": "states",
+      "values": [
+        {"q": 50, "p": 200, "label": "t년", "dx": 7.75, "dy": 6.75, "align": "left"},
+        {"q": 100, "p": 100, "label": "t+1년", "dx": 10.55, "dy": 6.5, "align": "left"},
+        {"q": 150, "p": 50, "label": "t+2년", "dx": 10.25, "dy": 6, "align": "left"},
+        {"q": 300, "p": 150, "label": "t+3년", "dx": 9.5, "dy": 6, "align": "left"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "q", "type": "linear", "domain": [0, 300], "range": "plotX"},
+    {"name": "p", "type": "linear", "domain": [0, 200], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": {"width": 7.4, "length": 14.225},
+      "extend": {"end": 209.6},
+      "origin": {"dx": -5.75, "dy": 21.25, "fontSize": 21},
+      "title": {"text": "명목 GDP(억 달러)", "dx": 0.75, "dy": 22.55, "fontSize": 21.47, "lineHeight": 22}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": {"width": 7.7, "length": 14.225},
+      "extend": {"end": 39.5},
+      "title": {"text": "GDP 디플레이터", "dx": -5.75, "dy": 16, "fontSize": 21.47, "lineHeight": 22}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "states"},
+      "x": {"scale": "q", "field": "q"},
+      "y": {"scale": "p", "field": "p"},
+      "points": {"name": "observed", "encode": {"size": {"value": 83.8}}},
+      "projections": {
+        "left": {
+          "encode": {
+            "strokeDash": {"value": [3.82, 2.5]},
+            "strokeDashOffset": {"value": -0.9},
+            "strokeWidth": {"value": 1.07}
+          }
+        },
+        "bottom": {
+          "encode": {"strokeDash": {"value": [3.94, 2.5]}, "strokeDashOffset": {"value": 0}, "strokeWidth": {"value": 0.85}}
+        }
+      },
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {"dx": {"field": "dx"}, "dy": {"field": "dy"}, "align": {"field": "align"}, "fontSize": {"value": 22.725}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "p",
+      "orient": "left",
+      "step": 50,
+      "excludeEndpoint": "min",
+      "part": "labels",
+      "gap": 5.65,
+      "encode": {"update": {"fontSize": {"value": 22.05}, "dy": {"value": 5.5}, "baseline": {"value": "alphabetic"}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "q",
+      "orient": "bottom",
+      "step": 50,
+      "excludeEndpoint": "min",
+      "parts": {"ticks": {"size": 5}, "labels": {"gap": 3.7, "encode": {"fontSize": {"value": 22.2}}}}
+    }
+  ]
+}

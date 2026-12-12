@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 252, "height": 258},
+  "description": "2025-SEP-chem1-Q10-F02 · X·Y·Z의 E₂/E₁. 원본에 수치가 생략된 높이는 가장 높은 막대를 1로 놓고 상대값으로 판독했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "measurements",
+      "values": [{"category": "X", "amount": 0.3427}, {"category": "Y", "amount": 0.2127}, {"category": "Z", "amount": 1}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "substance",
+      "type": "band",
+      "domain": {"data": "measurements", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.5607,
+      "paddingOuter": 0.4866,
+      "align": 0.5418
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.1455], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "measurements"},
+      "band": [{"scale": "substance", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#e4e4e4"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1.1}}}
+    },
+    {"type": "plotAxis", "orient": "bottom", "origin": {"name": "zero", "dx": -5.4, "fontSize": 27}},
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "name": "categories",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "substance",
+      "values": "domain",
+      "gap": 28.4,
+      "encode": {"update": {"baseline": {"value": "alphabetic"}, "fontSize": {"value": 29}}}
+    },
+    {
+      "type": "fraction",
+      "name": "quantity",
+      "numerator": "*E*_2",
+      "denominator": "*E*_1",
+      "align": "center",
+      "x": 25,
+      "y": 45.5,
+      "fontSize": 28,
+      "gap": 3.8,
+      "denominatorGap": 2,
+      "padding": 1.8
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 145.5},
+          "y": {"value": 238.5},
+          "fontSize": {"value": 31.5},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 49.9, "right": 241, "bottom": 172.6, "top": 14}
+}

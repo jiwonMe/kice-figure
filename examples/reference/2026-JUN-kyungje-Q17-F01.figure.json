@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 6월 경제 17번. 실측 눈금과 각 점에서 내린 보조선을 표시한다.",
+  "page": {"width": 490, "height": 245},
+  "plot": {"left": 54.055, "right": 222.3, "top": 65.245, "bottom": 207.545},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "config": {
+    "style": {"kice:projection": {"stroke": "#222", "strokeWidth": 0.88, "strokeDash": [3.9, 2.6]}},
+    "axis": {"domainWidth": 1.05}
+  },
+  "data": [{"name": "states", "values": [{"q": 0.5, "p": 1}, {"q": 1.5, "p": 2}]}],
+  "scales": [
+    {"name": "q", "type": "linear", "domain": [0, 1.5], "range": "plotX"},
+    {"name": "p", "type": "linear", "domain": [0, 2], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": {"width": 8.15, "length": 13.5},
+      "extend": {"end": 257.7},
+      "origin": {"dx": -6.25, "dy": 21.45, "fontSize": 21},
+      "title": {"text": "수요량에 대한 공급량의 비", "dx": 0.25, "dy": 22.55, "fontSize": 18.8, "lineHeight": 22}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": {"width": 8.6, "length": 11.775},
+      "extend": {"end": 54.5},
+      "title": {"text": "가격", "dx": -6, "dy": 14.5, "fontSize": 20.93, "lineHeight": 22}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "states"},
+      "x": {"scale": "q", "field": "q"},
+      "y": {"scale": "p", "field": "p"},
+      "points": {"name": "observed", "encode": {"size": {"value": 93}}},
+      "projections": {
+        "left": {
+          "encode": {
+            "strokeDash": {"value": [3.82, 2.5]},
+            "strokeDashOffset": {"value": -2.7},
+            "strokeWidth": {"value": 0.905}
+          }
+        },
+        "bottom": {
+          "encode": {
+            "strokeDash": {"value": [3.82, 2.5]},
+            "strokeDashOffset": {"value": -1.8},
+            "strokeWidth": {"value": 0.41}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "q",
+      "orient": "bottom",
+      "values": {"data": "states", "field": "q"},
+      "part": "labels",
+      "gap": 3.715,
+      "encode": {"update": {"fontSize": {"value": 22.27}, "dy": {"value": 1.8}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "p",
+      "orient": "left",
+      "values": {"data": "states", "field": "p"},
+      "part": "labels",
+      "gap": 7.175,
+      "encode": {"update": {"fontSize": {"value": 21.55}, "text": {"signal": "'P_{'+datum.value+'}'"}, "dy": {"value": 0}}}
+    }
+  ]
+}

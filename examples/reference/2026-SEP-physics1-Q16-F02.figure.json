@@ -10,7 +10,7 @@
     "style": {
       "number": {"fontSize": 28},
       "variable": {"font": "Latin Modern Math", "fontSize": 27},
-      "quantity": {"font": "AppleGothic", "fontSize": 22.5},
+      "quantity": {"font": "kice:gothic", "fontSize": 22.5},
       "unit": {"font": "SM JMyungJo Std", "fontSize": 23.5},
       "panel": {"font": "kice:serif", "fontSize": 31},
       "curve": {"stroke": "black", "strokeWidth": 2.9}
@@ -20,9 +20,14 @@
     {
       "name": "wave",
       "transform": [
-        {"type": "sequence", "start": 0, "stop": {"signal": "lastTime + 1/64"}, "step": 0.015625, "as": "sample"},
-        {"type": "formula", "expr": "min(datum.sample, lastTime)", "as": "time"},
-        {"type": "formula", "expr": "-sin(2 * PI * datum.time / period)", "as": "displacement"}
+        {
+          "type": "wave",
+          "start": 0,
+          "end": {"signal": "lastTime"},
+          "period": {"signal": "period"},
+          "phase": 0.25,
+          "as": ["time", "displacement"]
+        }
       ]
     }
   ],
@@ -31,7 +36,14 @@
     {"name": "displacement", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
   ],
   "marks": [
-    {"type": "plotAxis", "name": "timeAxis", "orient": "bottom", "arrow": true, "extend": {"end": 68.2}},
+    {
+      "type": "plotAxis",
+      "name": "timeAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 68.2},
+      "origin": {"name": "origin", "style": "number", "dx": -5.5, "fontSize": 27}
+    },
     {
       "type": "plotAxis",
       "name": "verticalAxis",
@@ -56,7 +68,7 @@
           "name": "timeLabels",
           "gap": 32,
           "style": "number",
-          "encode": {"baseline": {"value": "alphabetic"}, "dx": {"value": 4}}
+          "encode": {"baseline": {"value": "alphabetic"}, "dx": {"signal": "0.5 - 4 * cos(2 * PI * datum.value / period)"}}
         }
       }
     },
@@ -103,20 +115,6 @@
           "x": {"plot": "left", "offset": 306.35},
           "y": {"plot": "bottom", "offset": 26.52},
           "align": {"value": "center"}
-        }
-      }
-    },
-    {
-      "type": "text",
-      "name": "origin",
-      "style": "number",
-      "encode": {
-        "update": {
-          "text": {"value": "0"},
-          "x": {"plot": "left", "offset": -5.5},
-          "y": {"plot": "bottom", "offset": 8},
-          "align": {"value": "right"},
-          "fontSize": {"value": 27}
         }
       }
     },

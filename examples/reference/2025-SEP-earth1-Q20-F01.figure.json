@@ -1,0 +1,158 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 510, "height": 402},
+  "description": "2025학년도 9월 지구과학Ⅰ 20번. 시선 속도의 주기와 진폭을 눈금으로 읽어 파동으로 나타냈다. 시각 표지는 등간격 상대 좌표로 두었다.",
+  "plot": {"left": 139.75, "right": 490.65, "top": 8.9, "bottom": 326.1},
+  "data": [
+    {
+      "name": "velocity",
+      "transform": [
+        {
+          "type": "wave",
+          "start": 1,
+          "end": 5,
+          "period": 3,
+          "amplitude": 34.64,
+          "phase": -0.41667,
+          "as": ["time", "radialVelocity"]
+        }
+      ]
+    },
+    {
+      "name": "A",
+      "transform": [
+        {"type": "formula", "expr": "15", "as": "markedLevel"},
+        {
+          "type": "crossings",
+          "x": "time",
+          "fields": ["radialVelocity", "markedLevel"],
+          "as": ["time", "radialVelocity"]
+        },
+        {"type": "filter", "expr": "datum.time > 2 && datum.time < 3"}
+      ],
+      "source": "velocity"
+    }
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": [1, 5], "range": "plotX", "zero": false},
+    {"name": "radialVelocity", "type": "linear", "domain": [-45, 45], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.05}}}},
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "radialVelocity",
+      "parts": {
+        "labels": {
+          "gap": 4.825,
+          "encode": {
+            "fontSize": {"value": 28.7},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "datum.value > 0 ? '+' + datum.value : (datum.value < 0 ? '−' + abs(datum.value) : '0')"},
+            "dy": {"value": 8.675}
+          }
+        },
+        "grid": true
+      },
+      "values": [-30, -15, 0, 15, 30]
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "time",
+      "parts": {
+        "labels": {
+          "gap": 23.5,
+          "encode": {
+            "fontSize": {"value": 28},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "'*t*_{'+datum.value+'}'"}
+          }
+        },
+        "grid": true
+      },
+      "step": 1
+    },
+    {
+      "type": "verticalText",
+      "text": "시선 속도",
+      "x": 46.325,
+      "y": 120.825,
+      "fontSize": 25,
+      "lineHeight": 24,
+      "wordGap": 7.2,
+      "suffix": {"text": "(m/s)", "fontSize": 21.65, "gap": 26.35}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "left"},
+          "x2": {"plot": "right"},
+          "y": {"scale": "radialVelocity", "value": 0},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.15}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "velocity"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "radialVelocity", "field": "radialVelocity"},
+      "line": {"encode": {"strokeWidth": {"value": 2.525}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "A"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "radialVelocity", "field": "radialVelocity"},
+      "labels": {
+        "text": {"value": "A"},
+        "encode": {
+          "dx": {"value": 14},
+          "dy": {"value": -18},
+          "fontSize": {"value": 25.675},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      },
+      "points": {"encode": {"size": {"value": 64}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "시간"},
+          "x": {"plot": "right", "offset": -30.175},
+          "y": {"plot": "bottom", "offset": 57.675},
+          "fontSize": {"value": 24.175},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "right", "offset": -25},
+          "x2": {"plot": "right", "offset": -5},
+          "y": {"plot": "bottom", "offset": 49},
+          "stroke": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"plot": "right", "offset": 1},
+      "y": {"plot": "bottom", "offset": 49},
+      "direction": "right",
+      "shape": "curved",
+      "length": 10,
+      "width": 7
+    }
+  ],
+  "config": {"style": {"kice:grid": {"stroke": "#444", "strokeDash": [4.2, 3.1], "strokeWidth": 1}}}
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023-JUN-chem1-Q02-F01. 원자 번호에 따른 전기 음성도. 세로축에 단위가 없어 원본의 점 높이를 상대 단위로 근사했다.",
+  "page": {"width": 696, "height": 396},
+  "plot": {"left": 141.2, "right": 687.14, "top": 49, "bottom": 321.95},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "둘째주기",
+      "values": [
+        {"atomicNumber": 3, "relativeElectronegativity": 1},
+        {"atomicNumber": 4, "relativeElectronegativity": 1.5},
+        {"atomicNumber": 5, "relativeElectronegativity": 2},
+        {"atomicNumber": 6, "relativeElectronegativity": 2.5},
+        {"atomicNumber": 7, "relativeElectronegativity": 3},
+        {"atomicNumber": 8, "relativeElectronegativity": 3.5},
+        {"atomicNumber": 9, "relativeElectronegativity": 4}
+      ]
+    },
+    {
+      "name": "셋째주기",
+      "values": [
+        {"atomicNumber": 11, "relativeElectronegativity": 0.89},
+        {"atomicNumber": 12, "relativeElectronegativity": 1.19},
+        {"atomicNumber": 13, "relativeElectronegativity": 1.5},
+        {"atomicNumber": 14, "relativeElectronegativity": 1.78},
+        {"atomicNumber": 15, "relativeElectronegativity": 2.06},
+        {"atomicNumber": 16, "relativeElectronegativity": 2.5},
+        {"atomicNumber": 17, "relativeElectronegativity": 3}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "atomicNumber", "type": "linear", "domain": [2, 18], "zero": false, "range": "plotX"},
+    {"name": "relativeElectronegativity", "type": "linear", "domain": [0, 4], "range": "plotY"}
+  ],
+  "config": {"text": {"fontSize": 27}, "axis": {"domainWidth": 1.35}, "style": {"kice:line": {"strokeWidth": 2.23}}},
+  "marks": [
+    {"type": "plotAxis", "orient": "bottom", "extend": {"end": -1.64}},
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 35},
+      "title": {"text": "전기 음성도", "dx": -9, "dy": 18, "fontSize": 24}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "atomicNumber",
+      "orient": "bottom",
+      "step": 1,
+      "interior": true,
+      "parts": {
+        "ticks": {"size": 8},
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 25}, "baseline": {"value": "alphabetic"}, "dy": {"value": 24}}}
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 414},
+          "y": {"value": 380},
+          "text": {"value": "원자 번호"},
+          "fontSize": {"value": 24},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "둘째주기"},
+      "x": "atomicNumber",
+      "y": "relativeElectronegativity",
+      "line": true,
+      "points": {"encode": {"size": {"value": 81}}},
+      "labels": {
+        "at": "last",
+        "text": {"value": "2주기"},
+        "encode": {
+          "align": {"value": "center"},
+          "dx": {"value": 4},
+          "dy": {"value": -12},
+          "fontSize": {"value": 24},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "셋째주기"},
+      "x": "atomicNumber",
+      "y": "relativeElectronegativity",
+      "line": true,
+      "points": {"encode": {"size": {"value": 81}}},
+      "labels": {
+        "at": "last",
+        "text": {"value": "3주기"},
+        "encode": {
+          "align": {"value": "center"},
+          "dx": {"value": 4},
+          "dy": {"value": -13},
+          "fontSize": {"value": 24},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    }
+  ]
+}

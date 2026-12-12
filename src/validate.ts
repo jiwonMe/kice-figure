@@ -18,7 +18,7 @@ function problem(error: ErrorObject): string {
 
 /** Throws a path-qualified TypeError if the authoring document fails its JSON Schema. */
 export function assertFigureSchema(figure: unknown): FigureSpec {
-  validate ??= new Ajv({inlineRefs: false, ownProperties: true}).compile<FigureSpec>(schema);
+  validate ??= new Ajv({inlineRefs: false, ownProperties: true, strictTuples: false}).compile<FigureSpec>(schema);
   if (!validate(figure)) {
     // Native Vega unions may report several alternatives; the deepest
     // concrete problem points at the offending input inside the array/object.

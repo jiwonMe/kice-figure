@@ -56,6 +56,8 @@ function nativeMark(type: "rect" | "rule" | "text", name: string | undefined, st
 
 const guideStyles: NonNullable<Config["style"]> = {
   "kice:vertical-parenthesis": {font: "Times New Roman, serif"},
+  "kice:brackets": {stroke: "black", fill: null},
+  "kice:dividers": {stroke: "black", strokeWidth: 1},
   "kice:projection": {stroke: "#777", strokeWidth: 1, strokeDash: [4, 3]},
   "kice:line": {stroke: "black", strokeWidth: 1.5},
   "kice:point": {fill: "black", size: 36},
@@ -139,11 +141,32 @@ function guideMark(mark: SinglePlotGuide, plot: Required<PlotBounds>, ticks: str
     roleStyle("kice:" + part, mark.style), {data: ticks}, geometry, mark.encode);
 }
 
-export function plotGuide(mark: PlotGuideMark, plot: Required<PlotBounds>, ticks: string, scaleType: string) {
-  const data = tickData(mark, ticks);
+export function plotGuide(mark: PlotGuideMark, plot: Required<PlotBounds>, ticks: string, scaleType: string,
+  allocate: (purpose: string) => string) {
+  const data = [tickData(mark, ticks)];
   if (!mark.parts) return {data, marks: [guideMark(mark, plot, ticks, scaleType)]};
   const {parts, ...common} = mark;
   const marks: Mark[] = [];
+  if (parts.dividers) {
+    if (scaleType !== "band" && scaleType !== "point") throw new TypeError("plotGuide dividers require a band or point scale");
+    const {name, style, encode, size} = parts.dividers === true ? {} : parts.dividers;
+    const source = allocate("dividers");
+    data.push({name: source, source: ticks, transform: [
+      {type: "window", ops: ["lead"], fields: ["value"], params: [1], as: ["next"]},
+      {type: "filter", expr: "isValid(datum.next)"}
+    ]});
+    const scale = JSON.stringify(mark.scale);
+    const width = scaleType === "band" ? ` + bandwidth(${scale})` : "";
+    const at = {signal: `(scale(${scale}, datum.value) + scale(${scale}, datum.next)${width}) / 2`};
+    const horizontal = mark.orient === "top" || mark.orient === "bottom";
+    const near = position(plot[horizontal ? "top" : "left"]), far = position(plot[horizontal ? "bottom" : "right"]);
+    const edge = plot[mark.orient], inward = mark.orient === "top" || mark.orient === "left" ? 1 : -1;
+    const start = size === undefined ? near : position(edge), end = size === undefined ? far : position(edge, size*inward);
+    const geometry = horizontal ? {x:at,y:start,y2:end} : {y:at,x:start,x2:end};
+    const channels = {update: encode};
+    resolvePlotPositions(channels, plot);
+    marks.push(nativeMark("rule", name, roleStyle("kice:dividers", style), {data: source}, geometry, channels));
+  }
   for (const part of ["grid", "ticks", "labels"] as const) {
     const layer = parts[part];
     if (!layer) continue;
@@ -151,6 +174,21 @@ export function plotGuide(mark: PlotGuideMark, plot: Required<PlotBounds>, ticks
     const style = encode ? {update: encode} : undefined;
     resolvePlotPositions(style, plot);
     marks.push(guideMark({...common, ...settings, part, encode: style}, plot, ticks, scaleType));
+  }
+  if (parts.brackets) {
+    if (scaleType !== "band") throw new TypeError("plotGuide brackets require a band scale");
+    const {gap = 2, size = 5, inset = 0, name, style, encode} = parts.brackets === true ? {} : parts.brackets;
+    const side = mark.orient === "left" || mark.orient === "right";
+    const outward = mark.orient === "bottom" || mark.orient === "right" ? 1 : -1;
+    const scale = JSON.stringify(mark.scale);
+    // The path is local to the outside tip of the bracket; each span follows the live band.
+    const span = `max(0, bandwidth(${scale}) - 2 * (${inset}))`;
+    const rise = outward * size;
+    const path = side ? `'M0,0h${rise}v' + ${span} + 'h${-rise}'` : `'M0,0v${rise}h' + ${span} + 'v${-rise}'`;
+    const at = position(plot[mark.orient], outward*gap);
+    const start = {scale:mark.scale, field:"value", offset:inset};
+    marks.push({type:"path", ...(name && {name}), style:roleStyle("kice:brackets",style), from:{data:ticks},
+      encode:{update:{...encode, x:side ? at : start, y:side ? start : at, path:{signal:path}}}});
   }
   return {data, marks};
 }
@@ -197,22 +235,28 @@ export function verticalText(mark: VerticalTextMark, name: string, plot: Require
   let offset = 0;
   for (const word of mark.text.trim().split(/\s+/u)) {
     if (rows.length) offset += wordGap;
-    for (const {segment} of letters.segment(word)) {
+    const glyphs = mark.keepTogether?.includes(word) ? [{segment:word}] : letters.segment(word);
+    for (const {segment} of glyphs) {
       rows.push({text: segment, offset, size});
       offset += leading;
     }
   }
-  if (mark.suffix) rows.push({
+  const suffix = mark.suffix && {
     text: mark.suffix.text, offset: rows.length ? offset - leading + (mark.suffix.gap ?? leading) : 0,
     size: mark.suffix.fontSize ?? size
-  });
+  };
+  if (suffix && !mark.suffix?.font) rows.push(suffix);
   const x = position(plotCoordinate(mark.x, plot));
   const y = position(plotCoordinate(mark.y, plot));
   const marks = [nativeMark("text", mark.name, null, {data: name}, {
     x, y: positioned(y, {field: "offset"}), text: {field: "text"},
     align: {value: "center"}, fontSize: {field: "size"}, ...(mark.font && {font: {value: mark.font}})
   })];
-  const last = rows.at(-1);
+  if (suffix && mark.suffix?.font) marks.push(nativeMark("text", undefined, null, null, {
+    x, y: positioned(y, suffix.offset), text: {value: suffix.text}, align: {value: "center"},
+    fontSize: {value: suffix.size}, font: {value: mark.suffix.font}
+  }));
+  const last = suffix ?? rows.at(-1);
   if (mark.parentheses && last) {
     for (const [text, displacement] of [["(", -0.78 * size], [")", last.offset + 0.28 * last.size]] as const) {
       marks.push(nativeMark("text", undefined, "kice:vertical-parenthesis", null, {

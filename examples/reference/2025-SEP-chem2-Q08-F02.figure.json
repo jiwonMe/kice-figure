@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 468, "height": 285},
+  "description": "2025-SEP-chem2-Q08-F02. 온도와 부분 압력. 원점이 생략된 도판으로 T와 P의 배수에 맞춰 축 범위를 근사했다.",
+  "plot": {"left": 137.5, "top": 30, "right": 439, "bottom": 194},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"temperatureInT": 2, "pressureInP": 5, "label": "A(*g*)"},
+        {"temperatureInT": 3, "pressureInP": 3, "label": "B(*g*)"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [1, 3.98], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [1.4, 7.05], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.16,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "온도(K)", "dx": 3, "dy": 28, "fontSize": 25.8}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.16,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "부분 압력\n(atm)", "dx": -57, "dy": 19, "fontSize": 23, "align": "center", "lineHeight": 29.4}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "temperatureInT"},
+      "y": {"scale": "y", "field": "pressureInP"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 76}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": -12.5}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "gap": 25,
+          "encode": {"fontSize": {"value": 27.4}, "baseline": {"value": "alphabetic"}, "text": {"signal": "datum.value+'*T*'"}}
+        }
+      },
+      "values": {"data": "points", "field": "temperatureInT"}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 7,
+          "encode": {
+            "fontSize": {"value": 27.4},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 8.49},
+            "text": {"signal": "datum.value+'*P*'"}
+          }
+        }
+      },
+      "values": {"data": "points", "field": "pressureInP"}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 295},
+          "y": {"value": 259},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 28},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 0.88, "strokeDash": [4.8, 3]}}}
+}

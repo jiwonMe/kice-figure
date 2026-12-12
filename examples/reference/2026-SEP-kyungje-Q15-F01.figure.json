@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 352, "height": 355},
+  "description": "2026-SEP-kyungje-Q15-F01. 두 재화의 수량 변화. A→A′와 B→B′의 이동을 수량 축에 맞추어 나타냈다.",
+  "plot": {"left": 85.15, "top": 21.2, "right": 330.2, "bottom": 317.65},
+  "data": [
+    {
+      "name": "bundleA",
+      "values": [
+        {"quantityX": 10, "quantityY": 75, "label": "A", "dy": -6.8},
+        {"quantityX": 20, "quantityY": 60, "label": "A′", "dy": 0.6}
+      ]
+    },
+    {
+      "name": "bundleB",
+      "values": [
+        {"quantityX": 50, "quantityY": 20, "label": "B", "dy": 8},
+        {"quantityX": 50, "quantityY": 40, "label": "B′", "dy": 8}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 79.25], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 95.5], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.17,
+      "arrow": {"width": 7.5, "length": 12.4},
+      "extend": {"end": 12.4},
+      "origin": {"dx": -7, "dy": 22.2, "fontSize": 21.8},
+      "title": {"text": "X재(개)", "dx": 0, "dy": 22.6, "fontSize": 20.3}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.17,
+      "arrow": {"width": 7.5, "length": 12.4},
+      "extend": {"end": 12.4},
+      "title": {"text": "Y재(개)", "dx": -6, "dy": 17.7, "fontSize": 19.7}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "bundleA"},
+      "x": {"scale": "x", "field": "quantityX"},
+      "y": {"scale": "y", "field": "quantityY"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 54}}, "name": "pairA"},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 22.8},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"value": 15},
+          "dy": {"field": "dy"}
+        }
+      }
+    },
+    {
+      "type": "pointLinks",
+      "target": "pairA",
+      "startGap": 7,
+      "endGap": 7,
+      "strokeWidth": 1.32,
+      "head": {"width": 8.5, "length": 11.5}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "bundleB"},
+      "x": {"scale": "x", "field": "quantityX"},
+      "y": {"scale": "y", "field": "quantityY"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 54}}, "name": "pairB"},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 22.8},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"value": 15},
+          "dy": {"field": "dy"}
+        }
+      }
+    },
+    {
+      "type": "pointLinks",
+      "target": "pairB",
+      "startGap": 7,
+      "endGap": 7,
+      "strokeWidth": 1.32,
+      "head": {"width": 8.5, "length": 11.5}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 22.3, "encode": {"fontSize": {"value": 21.7}, "baseline": {"value": "alphabetic"}}}},
+      "values": [10, 20, 50]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 6.7,
+          "encode": {"fontSize": {"value": 21.7}, "baseline": {"value": "alphabetic"}, "dy": {"value": 6.73}}
+        }
+      },
+      "values": [20, 40, 60, 75]
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 0.9, "strokeDash": [3.75, 2.38]}}}
+}

@@ -1,0 +1,183 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 637, "height": 383},
+  "description": "2027-CSAT-segyeji-Q12-F01 · 다섯 국가의 두 시점 촌락 인구 비율과 고령 인구 비율을 비교한다. 산점도 값은 원본 눈금에서 읽었다.",
+  "data": [
+    {
+      "name": "countries",
+      "values": [
+        {"country": "(가)", "x": 26.36, "y": 19.64, "senior": 16.1, "dx": 7, "dy": 20.25},
+        {"country": "(나)", "x": 35.46, "y": 30.14, "senior": 23.4, "dx": 39, "dy": 0},
+        {"country": "(다)", "x": 46.73, "y": 12.76, "senior": 9.6, "dx": 9, "dy": 18},
+        {"country": "(라)", "x": 82.74, "y": 36.09, "senior": 12.6, "dx": 20, "dy": 17},
+        {"country": "(마)", "x": 90.94, "y": 82.92, "senior": 2.5, "dx": 0, "dy": -20}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "plot": {"left": 61.8, "top": 62.7, "right": 319, "bottom": 320.1},
+      "data": [],
+      "scales": [
+        {"name": "x", "type": "linear", "domain": [0, 100], "range": "plotX", "zero": false},
+        {"name": "y", "type": "linear", "domain": [0, 100], "range": "plotY", "zero": false}
+      ],
+      "marks": [
+        {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+        {
+          "type": "plotGuide",
+          "scale": "x",
+          "orient": "bottom",
+          "step": 20,
+          "parts": {
+            "grid": {
+              "encode": {"stroke": {"value": "#555"}, "strokeWidth": {"value": 1.1}, "strokeDash": {"value": [4.55, 3]}}
+            }
+          },
+          "interior": true
+        },
+        {
+          "type": "plotGuide",
+          "scale": "x",
+          "orient": "bottom",
+          "step": 20,
+          "parts": {"labels": {"gap": 4.9, "encode": {"fontSize": {"value": 22}}}}
+        },
+        {
+          "type": "plotGuide",
+          "scale": "y",
+          "orient": "left",
+          "step": 20,
+          "parts": {
+            "grid": {
+              "encode": {"stroke": {"value": "#555"}, "strokeWidth": {"value": 0.85}, "strokeDash": {"value": [4.55, 2.7]}}
+            }
+          },
+          "interior": true
+        },
+        {
+          "type": "plotGuide",
+          "scale": "y",
+          "orient": "left",
+          "step": 20,
+          "parts": {"labels": {"gap": 7.45, "encode": {"fontSize": {"value": 21.1}}}},
+          "excludeEndpoint": "min"
+        },
+        {
+          "type": "plotSeries",
+          "from": {"data": "countries"},
+          "x": {"scale": "x", "field": "x"},
+          "y": {"scale": "y", "field": "y"},
+          "points": {"encode": {"size": {"value": 75}}},
+          "labels": {
+            "text": {"field": "country"},
+            "encode": {
+              "dx": {"field": "dx"},
+              "dy": {"field": "dy"},
+              "align": {"value": "center"},
+              "baseline": {"value": "middle"},
+              "fontSize": {"value": 26}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "x": 401.05,
+      "y": 63.05,
+      "columns": [
+        {"width": 113.7, "field": "country", "dy": -0.6, "fontSize": 23},
+        {"width": 114.3, "field": "senior", "dy": -0.9}
+      ],
+      "rows": [{"cells": [{"text": "국가", "fill": "#e6e6e6"}, {"text": "비율(%)", "fill": "#e6e6e6"}]}],
+      "from": {"data": "countries"},
+      "rowHeight": 42.9,
+      "fontSize": 21,
+      "strokeWidth": 1.75
+    },
+    {
+      "type": "verticalText",
+      "x": 16.45,
+      "y": 158,
+      "text": "2020 년",
+      "fontSize": 20.45,
+      "lineHeight": 18,
+      "wordGap": 8.55
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈촌락 인구 비율〉"},
+          "x": {"value": 190.45},
+          "y": {"value": 26.45},
+          "fontSize": {"value": 21},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈65세 이상 인구 비율〉"},
+          "x": {"value": 514.45},
+          "y": {"value": 26.45},
+          "fontSize": {"value": 21},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 23.1},
+          "y": {"value": 44.45},
+          "fontSize": {"value": 18},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 338},
+          "y": {"value": 342},
+          "fontSize": {"value": 19},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "1970년"},
+          "x": {"value": 188},
+          "y": {"value": 367.45},
+          "fontSize": {"value": 20.45},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2020)"},
+          "x": {"value": 627.55},
+          "y": {"value": 339.55},
+          "fontSize": {"value": 19.55},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

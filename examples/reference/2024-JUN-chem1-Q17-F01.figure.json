@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 444, "height": 291},
+  "description": "2024-JUN-chem1-Q17-F01. 수용액 부피와 OH⁻의 양. 가로축 생략 구간 앞뒤의 부피는 분리한 서열 척도로 나타냈다. 세로축은 a 단위.",
+  "plot": {"left": 148.3, "top": 12, "right": 433.2, "bottom": 222.8},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"volume": 1, "amountInA": 1, "label": "(가)"},
+        {"volume": 100, "amountInA": 1, "label": "(나)"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "ordinal", "domain": {"data": "points", "field": "volume"}, "range": [209.6, 361.1]},
+    {"name": "y", "type": "linear", "domain": [0, 2.15], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.35}}}},
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 27, "encode": {"fontSize": {"value": 27.4}, "baseline": {"value": "alphabetic"}}}},
+      "values": "domain"
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 5,
+          "encode": {
+            "fontSize": {"value": 27.4},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 8.49},
+            "text": {"signal": "'*a*'"}
+          }
+        }
+      },
+      "values": [1]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 137},
+          "y": {"value": 233},
+          "text": {"value": "0"},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 63},
+          "y": {"value": 113},
+          "text": {"value": "OH^{−}의 양\n(mol)"},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 30}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 291},
+          "y": {"value": 276},
+          "text": {"value": "수용액의 부피(상댓값)"},
+          "fontSize": {"value": 24.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "volume"},
+      "y": {"scale": "y", "field": "amountInA"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 78}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": -16}
+        }
+      }
+    },
+    {
+      "type": "axisBreak",
+      "start": {"scale": "y", "value": 1, "offset": -6.6},
+      "end": {"scale": "y", "value": 1, "offset": 6.6},
+      "at": 284,
+      "orient": "vertical",
+      "cycles": 1,
+      "amplitude": 1.25,
+      "gap": 3.6,
+      "phase": 0.25,
+      "strokeWidth": 1.15
+    },
+    {
+      "type": "axisBreak",
+      "start": {"scale": "y", "value": 0, "offset": -6.6},
+      "end": {"scale": "y", "value": 0, "offset": 6.6},
+      "at": 284,
+      "orient": "vertical",
+      "cycles": 1,
+      "amplitude": 1.25,
+      "gap": 3.6,
+      "phase": 0.25,
+      "strokeWidth": 1.15
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 1.1, "strokeDash": [4.6, 2.8]}}}
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-SEP-kyungje-Q06-T01. X재와 Y재의 사회적 최적 거래량과 가격에 대한 두 질문 및 응답.",
+  "page": {"width": 735, "height": 130},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 6.5,
+      "fontSize": 25.2,
+      "columns": [{"width": 567}],
+      "rowHeight": 39,
+      "rows": [
+        {"cells": ["질문", "X재", "Y재"]},
+        {"cells": [{"text": "사회적 최적 거래량이 시장 균형 거래량보다 많은가?", "align": "left", "padding": 6, "fit": true}, "예", "아니요"]},
+        {
+          "cells": [
+            {"text": "사회적 최적 수준에서의 가격이 시장 균형 가격보다 높은가?", "align": "left", "padding": 6, "fit": true},
+            "예",
+            "예"
+          ]
+        }
+      ],
+      "width": 723,
+      "snap": true
+    }
+  ]
+}

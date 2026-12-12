@@ -1,0 +1,178 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 455, "height": 345},
+  "description": "2026-JUN-kyungje-Q15-F01. 원/100엔과 원/달러 환율의 변동. E에서 A, B, C로의 변화를 표시하고 두 축의 생략 구간은 근사했다.",
+  "plot": {"left": 83, "top": 58.25, "right": 328.5, "bottom": 309.55},
+  "data": [
+    {
+      "name": "states",
+      "values": [
+        {"wonPer100Yen": 1000, "wonPerDollar": 1000, "label": "E", "dx": 12, "dy": 20},
+        {"wonPer100Yen": 1000, "wonPerDollar": 1100, "label": "A", "dx": -11, "dy": -6},
+        {"wonPer100Yen": 1100, "wonPerDollar": 1000, "label": "B", "dx": 12, "dy": -5},
+        {"wonPer100Yen": 800, "wonPerDollar": 800, "label": "C", "dx": -10, "dy": -5}
+      ]
+    },
+    {
+      "name": "toA",
+      "source": "states",
+      "transform": [{"type": "filter", "expr": "datum.label === 'E' || datum.label === 'A'"}]
+    },
+    {
+      "name": "toB",
+      "source": "states",
+      "transform": [{"type": "filter", "expr": "datum.label === 'E' || datum.label === 'B'"}]
+    },
+    {
+      "name": "toC",
+      "source": "states",
+      "transform": [{"type": "filter", "expr": "datum.label === 'E' || datum.label === 'C'"}]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [700, 1200], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [700, 1200], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {
+        "grid": true,
+        "labels": {
+          "gap": 22,
+          "encode": {
+            "fontSize": {"value": 21.7},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "format(datum.value,',d')"}
+          }
+        }
+      },
+      "values": [800, 900, 1000, 1100, 1200]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "grid": true,
+        "labels": {
+          "gap": 5.7,
+          "encode": {
+            "fontSize": {"value": 21.7},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 6.73},
+            "text": {"signal": "format(datum.value,',d')"}
+          }
+        }
+      },
+      "values": [800, 900, 1000, 1100, 1200]
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 0.96,
+      "arrow": {"length": 12, "width": 8},
+      "extend": {"end": 116},
+      "origin": {"dx": -5, "dy": 22, "fontSize": 21.7},
+      "title": {"text": "원/100엔", "dx": 0, "dy": 21, "fontSize": 19.5}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 0.96,
+      "arrow": {"length": 12, "width": 8},
+      "extend": {"end": 48.3},
+      "title": {"text": "원/달러", "dx": -7, "dy": 17, "fontSize": 19.5}
+    },
+    {
+      "type": "axisBreak",
+      "start": 77.5,
+      "end": 88.55,
+      "at": 283.5,
+      "orient": "horizontal",
+      "cycles": 1,
+      "amplitude": 1.25,
+      "gap": 3.55,
+      "phase": 0.25,
+      "strokeWidth": 0.89
+    },
+    {
+      "type": "axisBreak",
+      "start": 304.1,
+      "end": 315,
+      "at": 109,
+      "orient": "vertical",
+      "cycles": 1,
+      "amplitude": 1.12,
+      "gap": 3.35,
+      "phase": 0.25,
+      "strokeWidth": 0.87
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "toA"},
+      "x": {"scale": "x", "field": "wonPer100Yen"},
+      "y": {"scale": "y", "field": "wonPerDollar"},
+      "points": {"encode": {"size": {"value": 88}, "opacity": {"value": 0}}, "name": "toAPair"}
+    },
+    {
+      "type": "pointLinks",
+      "target": "toAPair",
+      "startGap": 8.8,
+      "endGap": 6.5,
+      "strokeWidth": 1.9,
+      "head": {"width": 8.6, "length": 11}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "toB"},
+      "x": {"scale": "x", "field": "wonPer100Yen"},
+      "y": {"scale": "y", "field": "wonPerDollar"},
+      "points": {"encode": {"size": {"value": 88}, "opacity": {"value": 0}}, "name": "toBPair"}
+    },
+    {
+      "type": "pointLinks",
+      "target": "toBPair",
+      "startGap": 8.8,
+      "endGap": 6.5,
+      "strokeWidth": 1.9,
+      "head": {"width": 8.6, "length": 11}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "toC"},
+      "x": {"scale": "x", "field": "wonPer100Yen"},
+      "y": {"scale": "y", "field": "wonPerDollar"},
+      "points": {"encode": {"size": {"value": 88}, "opacity": {"value": 0}}, "name": "toCPair"}
+    },
+    {
+      "type": "pointLinks",
+      "target": "toCPair",
+      "startGap": 8.8,
+      "endGap": 6.5,
+      "strokeWidth": 1.9,
+      "head": {"width": 8.6, "length": 11}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "states"},
+      "x": {"scale": "x", "field": "wonPer100Yen"},
+      "y": {"scale": "y", "field": "wonPerDollar"},
+      "points": {"encode": {"size": {"value": 88}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 21.8},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"field": "dx"},
+          "dy": {"field": "dy"}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:grid": {"stroke": "black", "strokeWidth": 0.86, "strokeDash": [3.8, 2.5]}}}
+}

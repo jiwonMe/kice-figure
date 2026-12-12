@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 597, "height": 312},
+  "description": "2027-JUN-chem2-Q03-F01. 분자량과 기준 끓는점. 수치가 제시되지 않아 각 축 길이에 대한 상대 위치를 근사하고 끓는점 생략 구간을 표시했다.",
+  "plot": {"left": 141.25, "top": 25.75, "right": 571, "bottom": 265.1},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"massFraction": 0.295, "boilingFraction": 0.158, "label": "X_2", "dy": 17},
+        {"massFraction": 0.69, "boilingFraction": 0.194, "label": "Y_2", "dy": 8},
+        {"massFraction": 0.69, "boilingFraction": 0.789, "label": "X_2H_4", "dy": 9},
+        {"massFraction": 0.89, "boilingFraction": 0.884, "label": "Y_2H_2", "dy": 9}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.14,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "분자량", "dx": 0, "dy": 30, "fontSize": 23.3}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.14,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "기준 끓는점\n(℃)", "dx": -70.5, "dy": 20, "fontSize": 23, "align": "center", "lineHeight": 31.5}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "massFraction"},
+      "y": {"scale": "y", "field": "boilingFraction"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 76}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 27.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"value": 8},
+          "dy": {"field": "dy"}
+        }
+      }
+    },
+    {
+      "type": "axisBreak",
+      "start": {"plot": "left"},
+      "end": {"plot": "right", "offset": 11},
+      "at": 141.6,
+      "orient": "horizontal",
+      "cycles": 10,
+      "amplitude": 2.53,
+      "gap": 4,
+      "phase": 0.5,
+      "strokeWidth": 1
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 0.95, "strokeDash": [4.6, 3]}}}
+}

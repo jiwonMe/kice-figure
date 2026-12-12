@@ -1,0 +1,225 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 440, "height": 418},
+  "description": "2025-SEP-hangukji-Q20-F01 · 네 지역의 제조업 종사자 수 변화를 비교한다. 선의 꼭짓점은 연도별 눈금에서 읽었다.",
+  "data": [
+    {
+      "name": "regions",
+      "values": [
+        {"연도": 2001, "(가)": 7.9, "(나)": 7.4, "(다)": 0.6, "(라)": 1.8},
+        {"연도": 2006, "(가)": 12.3, "(나)": 9, "(다)": 0.95, "(라)": 1.7},
+        {"연도": 2011, "(가)": 15.9, "(나)": 9.5, "(다)": 1.95, "(라)": 1.8},
+        {"연도": 2016, "(가)": 20.3, "(나)": 9.4, "(다)": 2.9, "(라)": 2},
+        {"연도": 2021, "(가)": 24.7, "(나)": 8.3, "(다)": 3.6, "(라)": 2.4}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "year", "type": "linear", "domain": [2001, 2021], "range": "plotX", "zero": false},
+    {"name": "employees", "type": "linear", "domain": [0, 25], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame"},
+    {
+      "type": "plotGuide",
+      "scale": "employees",
+      "orient": "left",
+      "step": 5,
+      "parts": {"labels": {"gap": 8.6, "encode": {"fontSize": {"value": 21.4}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "employees",
+      "orient": "left",
+      "step": 5,
+      "parts": {
+        "grid": {
+          "encode": {
+            "stroke": {"value": "#555"},
+            "strokeWidth": {"value": 1.125},
+            "strokeDash": {"value": [4.345, 2.173]},
+            "strokeDashOffset": {"value": 3}
+          }
+        }
+      },
+      "interior": true
+    },
+    {
+      "type": "plotGuide",
+      "scale": "year",
+      "orient": "bottom",
+      "values": {"data": "regions", "field": "연도"},
+      "parts": {"labels": {"gap": 5.5, "encode": {"fontSize": {"value": 22}}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "regions"},
+      "x": {"scale": "year", "field": "연도"},
+      "y": {"scale": "employees", "field": "(가)"},
+      "line": {"encode": {"strokeWidth": {"value": 2}, "strokeDash": {"value": [13, 3, 2, 3]}}},
+      "points": {
+        "encode": {
+          "shape": {"value": "triangle-up"},
+          "fill": {"value": "white"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9},
+          "size": {"value": 143.2}
+        }
+      },
+      "labels": {
+        "at": "last",
+        "text": {"value": "(가)"},
+        "encode": {
+          "dx": {"value": 12},
+          "dy": {"value": -0.6},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 23}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "regions"},
+      "x": {"scale": "year", "field": "연도"},
+      "y": {"scale": "employees", "field": "(나)"},
+      "line": {"encode": {"strokeWidth": {"value": 3}, "strokeDash": {"value": [7, 4]}}},
+      "points": {
+        "encode": {
+          "shape": {"value": "diamond"},
+          "fill": {"value": "#777"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9},
+          "size": {"value": 126.8}
+        }
+      },
+      "labels": {
+        "at": "last",
+        "text": {"value": "(나)"},
+        "encode": {
+          "dx": {"value": 12},
+          "dy": {"value": -1},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 23}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "regions"},
+      "x": {"scale": "year", "field": "연도"},
+      "y": {"scale": "employees", "field": "(다)"},
+      "line": {"encode": {"strokeWidth": {"value": 1.8}}},
+      "points": {
+        "encode": {
+          "shape": {"value": "circle"},
+          "fill": {"value": "white"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9},
+          "size": {"value": 83.8}
+        }
+      },
+      "labels": {
+        "at": "last",
+        "text": {"value": "(다)"},
+        "encode": {
+          "dx": {"value": 11.6},
+          "dy": {"value": -12.8},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 23.4}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "regions"},
+      "x": {"scale": "year", "field": "연도"},
+      "y": {"scale": "employees", "field": "(라)"},
+      "line": {"encode": {"strokeWidth": {"value": 2}, "strokeDash": {"value": [8, 4]}}},
+      "points": {
+        "encode": {
+          "shape": {"value": "square"},
+          "fill": {"value": "black"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9},
+          "size": {"value": 53.8}
+        }
+      },
+      "labels": {
+        "at": "last",
+        "text": {"value": "(라)"},
+        "encode": {
+          "dx": {"value": 12},
+          "dy": {"value": 8.4},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fontSize": {"value": 23}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "〈제조업 종사자 수 변화〉"},
+          "x": {"value": 220.3},
+          "y": {"value": 25.4},
+          "fontSize": {"value": 21.2},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(만 명)"},
+          "x": {"value": 6.6},
+          "y": {"value": 61.2},
+          "fontSize": {"value": 20.2},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(년)"},
+          "x": {"value": 395},
+          "y": {"value": 376},
+          "fontSize": {"value": 19.2},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "＊ 전 사업체를 대상으로 함."},
+          "x": {"value": 8.2},
+          "y": {"value": 404.6},
+          "fontSize": {"value": 17},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(통계청)"},
+          "x": {"value": 430.8},
+          "y": {"value": 404.8},
+          "fontSize": {"value": 18},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 65.6, "right": 375.45, "top": 78.85, "bottom": 352.95}
+}

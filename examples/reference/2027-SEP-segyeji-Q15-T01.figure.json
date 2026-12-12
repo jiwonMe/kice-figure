@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027-SEP-segyeji-Q15-T01. 세계 주요 산맥별 최고봉과 위치 및 명칭의 유래. 본문의 장평과 어절 간격은 근사했다.",
+  "page": {"width": 777, "height": 375},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 39.5,
+      "fontSize": 22.8,
+      "lineHeight": 29,
+      "columns": [{"width": 57}, {"width": 135, "fit": true}, {"width": 574}],
+      "rowHeight": 45,
+      "rows": [
+        {"height": 37, "cells": ["산맥", "산 이름", "설명"], "fill": "#e5e5e5"},
+        {
+          "cells": [
+            "(가)",
+            "몽블랑산",
+            {"text": "프랑스와 이탈리아의 국경에 위치한다. 프랑스어로 ‘흰 산’을 뜻한다.", "align": "left", "padding": 10, "fit": true}
+          ]
+        },
+        {
+          "height": 67,
+          "cells": [
+            "(나)",
+            "코지어스코산",
+            {
+              "text": "오스트레일리아 동부에 위치한다. 이 지역을 탐험하던 폴란드\n탐험가가 자국 영웅의 이름으로 명명하였다.",
+              "align": "left",
+              "padding": 10,
+              "fit": true
+            }
+          ]
+        },
+        {
+          "height": 66,
+          "cells": [
+            "(다)",
+            "엘버트산",
+            {
+              "text": "미국 서부에 위치한다. 원주민과의 평화 협정에 기여한 주지사\n엘버트(S. Elbert)의 이름으로 명명하였다.",
+              "align": "left",
+              "padding": 10,
+              "fit": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            "(라)",
+            "나로드나야산",
+            {"text": "러시아 서부에 위치한다. 러시아어로 ‘민중의 산’을 뜻한다.", "align": "left", "padding": 10, "fit": true}
+          ]
+        },
+        {
+          "height": 71,
+          "cells": [
+            "(마)",
+            "에베레스트산",
+            {
+              "text": "네팔과 중국의 국경에 위치한다. 인도 측량 국장으로 활동한 영국\n측지학자의 이름으로 명명하였다.",
+              "align": "left",
+              "padding": 10,
+              "fit": true
+            }
+          ]
+        }
+      ],
+      "caption": {"text": "<세계 주요 산맥의 해발 고도가 가장 높은 산>", "fontSize": 22.8, "align": "center", "gap": 14.1}
+    }
+  ]
+}

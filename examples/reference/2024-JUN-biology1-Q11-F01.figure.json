@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-JUN-biology1-Q11-F01. 혈중 ADH 농도와 ㉠. 직선의 범위와 C₁, C₂의 농도는 인쇄된 상대 눈금에서 근사했다.",
+  "page": {"width": 387, "height": 300},
+  "plot": {"left": 65.65, "right": 301.4, "top": 38, "bottom": 211},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "반응",
+      "values": [
+        {"relativeADH": 1, "relativeResponse": 0.11},
+        {"relativeADH": 1.92, "relativeResponse": 1}
+      ]
+    },
+    {
+      "name": "표시농도",
+      "values": [
+        {"relativeADH": 1.205, "relativeResponse": 0, "label": "*C*_1"},
+        {"relativeADH": 1.8, "relativeResponse": 0, "label": "*C*_2"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "relativeADH", "type": "linear", "domain": [1, 2], "zero": false, "range": "plotX"},
+    {"name": "relativeResponse", "type": "linear", "domain": [0, 1], "range": "plotY"}
+  ],
+  "config": {"text": {"fontSize": 27}, "axis": {"domainWidth": 1.16}, "style": {"kice:line": {"strokeWidth": 2.4}}},
+  "marks": [
+    {"type": "plotAxis", "orient": "bottom", "arrow": true, "extend": {"end": 23.6}},
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "offset": 18,
+      "extend": {"end": 28.5},
+      "origin": {"dx": -4.5, "dy": 9, "fontSize": 25}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "left", "offset": -18},
+          "y": {"plot": "bottom", "offset": 0},
+          "x2": {"plot": "left", "offset": -9},
+          "y2": {"plot": "bottom", "offset": 0},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "relativeADH",
+      "orient": "bottom",
+      "values": [1, 2],
+      "parts": {
+        "ticks": {"size": 8},
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 25}, "baseline": {"value": "alphabetic"}, "dy": {"value": 24.5}}}
+      }
+    },
+    {"type": "verticalText", "text": "㉠", "x": 24.5, "y": 34, "fontSize": 27, "lineHeight": 24},
+    {"type": "verticalText", "text": "상댓값", "x": 23.5, "y": 71, "fontSize": 24, "lineHeight": 24, "parentheses": true},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 325},
+          "y": {"value": 288},
+          "text": {"value": "혈중 ADH 농도(상댓값)"},
+          "fontSize": {"value": 24},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {"type": "plotSeries", "from": {"data": "반응"}, "x": "relativeADH", "y": "relativeResponse", "line": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "표시농도"},
+      "x": "relativeADH",
+      "y": "relativeResponse",
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "align": {"value": "center"},
+          "dx": {"value": 0},
+          "dy": {"value": 46},
+          "fontSize": {"value": 26},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {"data": "표시농도"},
+      "encode": {
+        "update": {
+          "x": {"scale": "relativeADH", "field": "relativeADH"},
+          "y": {"plot": "bottom", "offset": 8},
+          "y2": {"plot": "bottom", "offset": 24},
+          "stroke": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "from": {"data": "표시농도"},
+      "direction": "up",
+      "x": {"scale": "relativeADH", "field": "relativeADH"},
+      "y": {"plot": "bottom", "offset": 0},
+      "width": 8,
+      "length": 14,
+      "shape": "curved"
+    }
+  ]
+}

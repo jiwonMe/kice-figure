@@ -11,7 +11,7 @@
       "number": {"fontSize": 27},
       "math": {"font": "kice:math", "fontSize": 30.5},
       "variable": {"font": "Latin Modern Math", "fontSize": 28},
-      "quantity": {"font": "AppleGothic", "fontSize": 25},
+      "quantity": {"font": "kice:gothic", "fontSize": 25},
       "panel": {"font": "kice:serif", "fontSize": 31},
       "projection": {"stroke": "black", "strokeWidth": 0.94, "strokeDash": [4.7, 2.8]},
       "curve": {"stroke": "black", "strokeWidth": 2.5}

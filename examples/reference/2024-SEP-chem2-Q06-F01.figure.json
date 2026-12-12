@@ -1,0 +1,151 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-SEP-chem2-Q06-F01. 상평형도. 삼중점(−56.6 ℃, 5.1 atm)을 기준으로 상 경계를 근사했다. 다른 온도 및 눈금 없는 압력은 작도용 추정치다.",
+  "page": {"width": 393, "height": 252},
+  "plot": {"left": 130.9, "right": 225.5, "top": 148.5, "bottom": 202.2},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {"name": "삼중점", "values": [{"temperatureC": -56.6, "pressureAtm": 5.1}]},
+    {
+      "name": "승화",
+      "values": [
+        {"temperatureC": -80, "pressureAtm": 2.1},
+        {"temperatureC": -71, "pressureAtm": 2.73},
+        {"temperatureC": -63, "pressureAtm": 3.61},
+        {"temperatureC": -59, "pressureAtm": 4.43},
+        {"temperatureC": -56.6, "pressureAtm": 5.1}
+      ]
+    },
+    {
+      "name": "융해",
+      "values": [
+        {"temperatureC": -56.6, "pressureAtm": 5.1},
+        {"temperatureC": -49.6, "pressureAtm": 12.4}
+      ]
+    },
+    {
+      "name": "증발",
+      "values": [
+        {"temperatureC": -56.6, "pressureAtm": 5.1},
+        {"temperatureC": -51, "pressureAtm": 5.56},
+        {"temperatureC": -44, "pressureAtm": 6.55},
+        {"temperatureC": -36, "pressureAtm": 8.32},
+        {"temperatureC": -30, "pressureAtm": 10.15},
+        {"temperatureC": -23.6, "pressureAtm": 12.4}
+      ]
+    },
+    {
+      "name": "영역",
+      "values": [
+        {"temperatureC": -67, "pressureAtm": 8.56, "phase": "고체"},
+        {"temperatureC": -42.6, "pressureAtm": 9.8, "phase": "액체"},
+        {"temperatureC": -34.8, "pressureAtm": 5.05, "phase": "기체"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "temperatureC", "type": "linear", "domain": [-80, -56.6], "zero": false, "range": "plotX"},
+    {"name": "pressureAtm", "type": "linear", "domain": [2.1, 5.1], "zero": false, "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.6},
+      "kice:projection": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]}
+    }
+  },
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 150.5},
+      "title": {"text": "온도(℃)", "dx": 1, "dy": 30, "fontSize": 25}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 135},
+      "title": {"text": "압력(atm)", "dx": -5, "dy": 19, "fontSize": 24}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "pressureAtm",
+      "orient": "left",
+      "values": [10],
+      "parts": {
+        "ticks": {"size": 9},
+        "labels": {"gap": 6, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9}}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "삼중점"},
+      "x": "temperatureC",
+      "y": "pressureAtm",
+      "projections": {"bottom": true, "left": true}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "temperatureC",
+      "orient": "bottom",
+      "values": {"data": "삼중점", "field": "temperatureC"},
+      "parts": {
+        "ticks": {"size": 8},
+        "labels": {
+          "gap": 0,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 26},
+            "text": {"value": "−56.6"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "pressureAtm",
+      "orient": "left",
+      "values": {"data": "삼중점", "field": "pressureAtm"},
+      "parts": {
+        "ticks": {"size": 7},
+        "labels": {"gap": 4, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9}}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "승화"},
+      "x": "temperatureC",
+      "y": "pressureAtm",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}}
+    },
+    {"type": "plotSeries", "from": {"data": "융해"}, "x": "temperatureC", "y": "pressureAtm", "line": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "증발"},
+      "x": "temperatureC",
+      "y": "pressureAtm",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "영역"},
+      "x": "temperatureC",
+      "y": "pressureAtm",
+      "labels": {
+        "text": {"field": "phase"},
+        "encode": {
+          "align": {"value": "center"},
+          "dx": {"value": 0},
+          "dy": {"value": 9},
+          "fontSize": {"value": 24},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027-JUN-kyungje-Q08-T01. 소비자별 최대 지불 용의 금액. 무의 금액은 ㉠으로 나타낸다. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 90},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 6.5,
+      "fontSize": 25,
+      "columns": [{"width": 316}],
+      "rows": [
+        {"cells": ["소비자", "갑", "을", "병", "정", "무"]},
+        {
+          "cells": [
+            "최대 지불 용의 금액(원)",
+            {"text": 800, "fontSize": 24, "dy": -1},
+            {"text": 900, "fontSize": 24, "dy": -1},
+            {"text": "1,000", "fontSize": 24, "dy": -1},
+            {"text": "1,400", "fontSize": 24, "dy": -1},
+            "㉠"
+          ]
+        }
+      ],
+      "dy": -0.7,
+      "rowHeight": 39,
+      "width": 723,
+      "snap": true
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 408, "height": 330},
+  "description": "2023-JUN-chem2-Q08-F01. 화학Ⅱ. 반응 시간에 따른 A와 B의 농도(M). A가 시간 t마다 절반으로 줄어드는 지수식과 A의 감소량의 2배로 B의 증가를 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 93.5, "right": 373.5, "top": 38, "bottom": 256},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {"kice:line": {"strokeWidth": 2.45}, "kice:grid": {"strokeDash": [5, 3], "strokeWidth": 1, "stroke": "#333"}}
+  },
+  "data": [
+    {
+      "name": "A",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 3.13, "step": 0.025, "as": "timeInT"},
+        {"type": "formula", "expr": "2 * pow(0.5, datum.timeInT)", "as": "molarity"}
+      ]
+    },
+    {
+      "name": "B",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 3.13, "step": 0.025, "as": "timeInT"},
+        {"type": "formula", "expr": "4 * (1 - pow(0.5, datum.timeInT))", "as": "molarity"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeInT", "type": "linear", "domain": [0, 3.12], "range": "plotX", "zero": false},
+    {"name": "molarity", "type": "linear", "domain": [0, 4], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotGuide", "scale": "timeInT", "orient": "bottom", "parts": {"grid": true}, "values": [1, 2, 3]},
+    {
+      "type": "plotGuide",
+      "scale": "timeInT",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝑡'"}, "baseline": {"value": "alphabetic"}},
+          "gap": 26
+        }
+      },
+      "values": [1, 2, 3]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "molarity",
+      "orient": "left",
+      "parts": {"grid": true},
+      "values": [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "molarity",
+      "orient": "left",
+      "parts": {"labels": {"gap": 10}},
+      "values": [1, 2, 3, 4]
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 26},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "농도", "dx": -38, "dy": 20, "fontSize": 23}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 22.5},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -10, "dy": 25},
+      "title": {"text": "반응 시간", "dx": 0, "dy": 57, "fontSize": 23}
+    },
+    {
+      "type": "text",
+      "encode": {"update": {"text": {"value": "(M)"}, "x": {"value": 34}, "y": {"value": 62}, "align": {"value": "center"}}}
+    },
+    {"type": "plotSeries", "from": {"data": "A"}, "x": "timeInT", "y": "molarity", "line": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "B"},
+      "x": "timeInT",
+      "y": "molarity",
+      "line": {"encode": {"strokeDash": {"value": [10, 3.4]}}}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "timeInT", "value": 2.52},
+          "y": {"scale": "molarity", "value": 0.35},
+          "x2": {"scale": "timeInT", "value": 2.52, "offset": 9},
+          "y2": {"scale": "molarity", "value": 0.35, "offset": -12},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "A"},
+          "x": {"scale": "timeInT", "value": 2.52, "offset": 2},
+          "y": {"scale": "molarity", "value": 0.35, "offset": -14},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "timeInT", "value": 2.52},
+          "y": {"scale": "molarity", "value": 3.3},
+          "x2": {"scale": "timeInT", "value": 2.52, "offset": 9},
+          "y2": {"scale": "molarity", "value": 3.3, "offset": -14},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "B"},
+          "x": {"scale": "timeInT", "value": 2.52, "offset": 2},
+          "y": {"scale": "molarity", "value": 3.3, "offset": -16},
+          "align": {"value": "left"}
+        }
+      }
+    }
+  ]
+}

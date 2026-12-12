@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023-JUN-kyungje-Q18-T01. 갑국과 을국에서 X재 한 개를 생산할 때의 기회비용과 교역 후 소비량. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 180},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 5.5,
+      "fontSize": 25,
+      "columns": [{"width": 85}, {"width": 283}, {"width": 177}, {"width": 178}],
+      "rows": [
+        {
+          "cells": [
+            {"text": "구분", "rowSpan": 2},
+            {"text": "X재 1개 생산의\n기회비용", "rowSpan": 2, "lineHeight": 33},
+            {"text": "교역 후 소비량", "colSpan": 2}
+          ],
+          "dy": -2
+        },
+        {"height": 43, "cells": ["X재", "Y재"], "dy": -2},
+        {
+          "cells": [
+            "갑국",
+            {"text": "Y재 1.5개", "font": "kice:serif"},
+            {"text": "6개", "font": "kice:serif"},
+            {"text": "9개", "font": "kice:serif"}
+          ]
+        },
+        {
+          "height": 43,
+          "cells": [
+            "을국",
+            {"text": "Y재 0.5개", "font": "kice:serif"},
+            {"text": "14개", "font": "kice:serif"},
+            {"text": "㉠", "font": "kice:serif"}
+          ]
+        }
+      ],
+      "dy": -0.7,
+      "rowHeight": 42
+    }
+  ]
+}

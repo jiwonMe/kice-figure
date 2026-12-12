@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 128},
+  "description": "2025-CSAT-sahoe-Q20-T01 · 기간별 노령화 지수와 노년 인구 증가율",
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 5.5,
+      "width": 723,
+      "snap": true,
+      "rowHeight": 39,
+      "fontSize": 24,
+      "columns": [{"width": 468}],
+      "rows": [
+        {"cells": ["구분", "A 기간", "B 기간"], "dy": -1.5},
+        {"cells": ["노령화 지수 증가율(%)", 60, 50]},
+        {"cells": ["노년 인구 증가율(%)", 100, 50]}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

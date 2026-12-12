@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 453, "height": 282},
+  "description": "2026-CSAT-chem1-Q05-F01. 화학Ⅰ. 두 조건에서 액체 물의 질량 변화. 시간은 t₂, 질량은 초기 질량을 1로 놓고 원도에서 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 119.4, "right": 280.6, "top": 57.9, "bottom": 233.6},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"strokeDash": [4, 3], "strokeWidth": 1, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {
+      "name": "guides",
+      "values": [
+        {"timeOverT2": 0.458, "massFraction": 0.512},
+        {"timeOverT2": 1, "massFraction": 0.387},
+        {"timeOverT2": 1.333, "massFraction": 0.131}
+      ]
+    },
+    {
+      "name": "levels",
+      "values": [
+        {"timeOverT2": 1, "massFraction": 0.387},
+        {"timeOverT2": 1.333, "massFraction": 0.131}
+      ]
+    },
+    {
+      "name": "sampleGa",
+      "values": [
+        {"timeOverT2": 0, "massFraction": 1},
+        {"timeOverT2": 0.09, "massFraction": 0.833},
+        {"timeOverT2": 0.25, "massFraction": 0.65},
+        {"timeOverT2": 0.458, "massFraction": 0.512},
+        {"timeOverT2": 0.72, "massFraction": 0.422},
+        {"timeOverT2": 1, "massFraction": 0.387},
+        {"timeOverT2": 1.54, "massFraction": 0.387}
+      ]
+    },
+    {
+      "name": "sampleNa",
+      "values": [
+        {"timeOverT2": 0, "massFraction": 1},
+        {"timeOverT2": 0.09, "massFraction": 0.762},
+        {"timeOverT2": 0.25, "massFraction": 0.556},
+        {"timeOverT2": 0.458, "massFraction": 0.387},
+        {"timeOverT2": 0.8, "massFraction": 0.235},
+        {"timeOverT2": 1, "massFraction": 0.176},
+        {"timeOverT2": 1.333, "massFraction": 0.131},
+        {"timeOverT2": 1.54, "massFraction": 0.131}
+      ]
+    },
+    {
+      "name": "events",
+      "values": [
+        {"timeOverT2": 0.458, "index": 1},
+        {"timeOverT2": 1, "index": 2},
+        {"timeOverT2": 1.333, "index": 3}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeOverT2", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false},
+    {"name": "massFraction", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "timeOverT2",
+      "y": "massFraction",
+      "projections": {"bottom": true}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "levels"},
+      "x": "timeOverT2",
+      "y": "massFraction",
+      "projections": {"left": true}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "sampleGa"},
+      "x": "timeOverT2",
+      "y": "massFraction",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}},
+      "labels": {
+        "text": {"value": "(가)"},
+        "at": "last",
+        "encode": {"dx": {"value": 5}, "dy": {"value": 8}, "fontSize": {"value": 30}, "align": {"value": "left"}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "sampleNa"},
+      "x": "timeOverT2",
+      "y": "massFraction",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}},
+      "labels": {
+        "text": {"value": "(나)"},
+        "at": "last",
+        "encode": {"dx": {"value": 5}, "dy": {"value": 8}, "fontSize": {"value": 30}, "align": {"value": "left"}}
+      }
+    },
+    {"type": "plotAxis", "extend": {"end": 42.9}, "arrow": true, "orient": "left"},
+    {
+      "type": "plotAxis",
+      "extend": {"end": 161.4},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": 6, "dy": 24},
+      "title": {"text": "시간", "dx": 0, "dy": 31, "fontSize": 23}
+    },
+    {
+      "type": "text",
+      "from": {"data": "events"},
+      "encode": {
+        "update": {
+          "x": {"scale": "timeOverT2", "field": "timeOverT2"},
+          "y": {"plot": "bottom", "offset": 26},
+          "text": {"signal": "'𝑡_' + datum.index"},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "H_2O(𝑙)의"},
+          "x": {"value": 60},
+          "y": {"value": 34},
+          "fontSize": {"value": 26},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "질량"},
+          "x": {"value": 40},
+          "y": {"value": 66},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(g)"},
+          "x": {"value": 84},
+          "y": {"value": 66},
+          "fontSize": {"value": 25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {"type": "plotGuide", "scale": "massFraction", "orient": "left", "parts": {"ticks": {"size": 8}}, "values": [1]}
+  ]
+}

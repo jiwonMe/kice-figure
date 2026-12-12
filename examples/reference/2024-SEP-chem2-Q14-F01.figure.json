@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 414, "height": 363},
+  "description": "2024-SEP-chem2-Q14-F01. 초기 A의 양과 초기 반응 속도. a의 값은 주어지지 않아 세로축은 각 눈금의 인쇄 위치를 사용했다.",
+  "plot": {"left": 155.5, "top": 28.2, "right": 386.6, "bottom": 283.5},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"moles": 0.2, "rate": "2*a*", "label": "Ⅰ"},
+        {"moles": 0.4, "rate": "*a*", "label": "Ⅱ"},
+        {"moles": 0.6, "rate": "3×10^{−4}", "label": "Ⅲ"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0.06, 0.664], "range": "plotX", "zero": false},
+    {"name": "y", "type": "ordinal", "domain": {"data": "points", "field": "rate"}, "range": [164, 245.5, 106]}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.23,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "초기 A(*g*)의 양(mol)", "dx": 1, "dy": 62, "fontSize": 26.8}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.23,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "초기 반응", "dx": -78, "dy": 20, "fontSize": 23.5, "align": "center"}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 77},
+          "y": {"value": 69},
+          "text": {"value": "속도(M·s^{−1})"},
+          "fontSize": {"value": 26.9},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 29.5, "encode": {"fontSize": {"value": 27.4}, "baseline": {"value": "alphabetic"}}}},
+      "values": {"data": "points", "field": "moles"}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 7,
+          "encode": {"fontSize": {"value": 26.8}, "baseline": {"value": "alphabetic"}, "dy": {"value": 8.31}}
+        }
+      },
+      "values": "domain"
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "moles"},
+      "y": {"scale": "y", "field": "rate"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 76}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"value": 20},
+          "dy": {"value": -6}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 0.92, "strokeDash": [4.6, 3]}}}
+}

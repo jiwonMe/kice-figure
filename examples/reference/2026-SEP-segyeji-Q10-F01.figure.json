@@ -223,7 +223,7 @@
       "name": "ageNote",
       "x": 28.6,
       "y": 290.1,
-      "font": "AppleGothic, Noto Sans KR, sans-serif",
+      "font": "kice:gothic",
       "fontSize": 16,
       "wordGap": 4,
       "marker": {"fontSize": 18, "gap": 8},

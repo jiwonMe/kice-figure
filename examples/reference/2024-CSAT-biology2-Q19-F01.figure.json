@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 357, "height": 96},
+  "description": "2024학년도 수능 생명과학Ⅱ 19번. 전사 조절 부위가 있는 위치와 각 행의 유전자 표기를 원본 순서로 나타냈다.",
+  "marks": [
+    {
+      "type": "locusTrack",
+      "x": 12.5,
+      "y": 11.5,
+      "width": 334,
+      "rowHeight": 32.25,
+      "sites": ["A", "B", "C"],
+      "siteLayout": {"start": 0.025411, "pitch": 0.119581, "width": 0.095665},
+      "promoter": {"start": 0.38565, "end": 0.662182},
+      "rows": [{"sites": ["A", "B"], "gene": "(가)"}, {"sites": ["A", "C"], "gene": "(나)"}],
+      "rowGap": 8.75,
+      "fontSize": 22.65
+    }
+  ]
+}

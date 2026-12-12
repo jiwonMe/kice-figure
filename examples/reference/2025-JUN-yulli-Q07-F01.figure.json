@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025학년도 6월 윤리와 사상 7번. 사상가별 입장 집합에서 각 문자에 해당하는 영역과 뜻을 표시한다.",
+  "page": {"width": 603, "height": 173},
+  "marks": [
+    {
+      "type": "setDiagram",
+      "sets": [
+        {
+          "name": "갑",
+          "x": 94.82,
+          "y": 92.57,
+          "rx": 86.18,
+          "ry": 71.13,
+          "angle": 64.244,
+          "step": 10.023,
+          "phase": 7.841
+        },
+        {
+          "name": "을",
+          "x": 217.32,
+          "y": 92.57,
+          "rx": 86.18,
+          "ry": 71.13,
+          "angle": 115.764,
+          "step": 10.023,
+          "phase": 3.443
+        }
+      ],
+      "regions": [
+        {"members": ["갑"], "label": "A", "dx": 12.94},
+        {"members": ["갑", "을"], "label": "B"},
+        {"members": ["을"], "label": "C", "dx": -13.59}
+      ],
+      "titles": {"fontSize": 20.5, "padding": 1.8, "dy": -1.8},
+      "legend": {
+        "x": 365.17,
+        "y": 33.5,
+        "width": 228.93,
+        "inset": 14,
+        "columns": {"separator": 21, "description": 36},
+        "firstBaseline": 39.25,
+        "rowHeight": 29.1,
+        "bottomPadding": 17.95,
+        "fontSize": 20.8,
+        "titleSize": 21.25,
+        "membershipLabels": true
+      },
+      "fontSize": 23,
+      "hatchWidth": 1.25,
+      "strokeWidth": 1.25,
+      "labelPadding": 2.5
+    }
+  ]
+}

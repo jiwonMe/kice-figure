@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-JUN-physics1-Q17-F02. 전류 I_Y와 자기장 B의 관계. I₀, B₀ 단위로 절편을 기록하고 선분 끝은 근사했다.",
+  "page": {"width": 279, "height": 330},
+  "plot": {"left": 59.5, "right": 158, "top": 99.5, "bottom": 186.5},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "자기장",
+      "values": [
+        {"currentRatio": 0, "fieldRatio": 1},
+        {"currentRatio": 1, "fieldRatio": 0},
+        {"currentRatio": 1.89, "fieldRatio": -0.89}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "currentRatio", "type": "linear", "domain": [0, 1], "range": "plotX"},
+    {"name": "fieldRatio", "type": "linear", "domain": [0, 1], "range": "plotY"}
+  ],
+  "config": {"text": {"fontSize": 27}, "axis": {"domainWidth": 1.19}, "style": {"kice:line": {"strokeWidth": 2.45}}},
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 109},
+      "origin": {"dx": -4, "dy": 10.5, "fontSize": 27},
+      "title": {"text": "*I*_Y", "dx": 0, "dy": 28.5, "fontSize": 27}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"start": 84.5, "end": 82.5},
+      "title": {"text": "*B*", "dx": -10, "dy": 18, "fontSize": 27}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "currentRatio",
+      "orient": "bottom",
+      "values": [1],
+      "parts": {
+        "labels": {
+          "gap": 0,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 28.5},
+            "text": {"value": "*I*_0"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "fieldRatio",
+      "orient": "left",
+      "values": [1],
+      "parts": {
+        "labels": {
+          "gap": 4,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 7},
+            "text": {"value": "*B*_0"}
+          }
+        }
+      }
+    },
+    {"type": "plotSeries", "from": {"data": "자기장"}, "x": "currentRatio", "y": "fieldRatio", "line": true},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 163},
+          "y": {"value": 312},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 29},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

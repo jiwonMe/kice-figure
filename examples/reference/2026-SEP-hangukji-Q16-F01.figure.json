@@ -1,0 +1,229 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 373, "height": 435},
+  "description": "2026-SEP-hangukji-Q16-F01. 에너지별 발전량 비율. 20% 단위 눈금으로 근사했다. 부산의 물결무늬는 삼각파로 재현했다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 43.7, "right": 364.2, "top": 36.5, "bottom": 346},
+  "data": [
+    {
+      "name": "breakdown",
+      "values": [
+        {"row": "(가)", "country": "A", "share": 47.8, "size": 25},
+        {"row": "(가)", "country": "경남", "share": 22.8},
+        {"row": "(가)", "country": "인천", "share": 13.3},
+        {"row": "(가)", "country": "강원", "share": 9.2},
+        {"row": "(가)", "country": "기타", "share": 6.9},
+        {"row": "(나)", "country": "B", "share": 47.2, "size": 25},
+        {"row": "(나)", "country": "전남", "share": 24.3},
+        {"row": "(나)", "country": "부산", "share": 16},
+        {"row": "(나)", "country": "울산", "share": 12.5},
+        {"row": "(다)", "country": "C", "share": 48.8, "size": 25},
+        {"row": "(다)", "country": "인천", "share": 14.8},
+        {"row": "(다)", "country": "A", "share": 7.2, "size": 25},
+        {"row": "(다)", "country": "전남", "share": 7.2},
+        {"row": "(다)", "country": "기타", "share": 22}
+      ],
+      "transform": [
+        {"type": "stack", "field": "share", "groupby": ["row"], "as": ["start", "end"]},
+        {"type": "formula", "expr": "(datum.start+datum.end)/2", "as": "middle"}
+      ]
+    },
+    {
+      "name": "lines",
+      "source": "breakdown",
+      "transform": [
+        {"type": "filter", "expr": "datum.country === '부산'"},
+        {"type": "formula", "expr": "sequence(datum.start+2,datum.end,3.35)", "as": "levels"},
+        {"type": "flatten", "fields": ["levels"], "as": ["level"]}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "row",
+      "type": "band",
+      "domain": {"data": "breakdown", "field": "row"},
+      "range": [79.5, 328.5],
+      "paddingInner": 0.38
+    },
+    {"name": "share", "type": "linear", "domain": [0, 100], "range": "plotY"},
+    {
+      "name": "tone",
+      "type": "ordinal",
+      "domain": ["전남", "인천", "C", "A", "경남", "강원", "기타", "B", "부산", "울산"],
+      "range": ["#494949", "#b1b1b1", "#e4e4e4", "white", "white", "white", "white", "white", "white", "white"]
+    }
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1}}}},
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "share",
+      "parts": {
+        "labels": {"gap": 5, "encode": {"fontSize": {"value": 21}}},
+        "grid": {"encode": {"strokeDash": {"value": [4, 2]}, "stroke": {"value": "#444"}, "strokeWidth": {"value": 0.7}}}
+      },
+      "step": 20
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "row",
+      "parts": {
+        "labels": {"gap": 5, "encode": {"fontSize": {"value": 24}}},
+        "dividers": {"size": 7, "encode": {"stroke": {"value": "#333"}, "strokeWidth": {"value": 0.8}}}
+      },
+      "values": "domain"
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 23},
+          "y": {"value": 17},
+          "text": {"value": "(%)"},
+          "fontSize": {"value": 18.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "interval",
+      "name": "segments",
+      "from": {"data": "breakdown"},
+      "encode": {
+        "update": {"fill": {"scale": "tone", "field": "country"}, "stroke": {"value": "#161616"}, "strokeWidth": {"value": 0.83}}
+      },
+      "band": [{"scale": "row", "field": "row"}],
+      "extent": {"scale": "share", "to": {"field": "end"}, "from": {"field": "start"}}
+    },
+    {
+      "type": "hatch",
+      "spacing": 7.5,
+      "angle": -45,
+      "strokeWidth": 1,
+      "targets": ["segments"],
+      "where": {"field": "country", "equal": "A"}
+    },
+    {
+      "type": "hatch",
+      "spacing": 5.5,
+      "angle": 0,
+      "strokeWidth": 0.84,
+      "targets": ["segments"],
+      "where": {"field": "country", "equal": "경남"}
+    },
+    {
+      "type": "hatch",
+      "spacing": 7.6,
+      "angle": 45,
+      "strokeWidth": 1,
+      "targets": ["segments"],
+      "where": {"field": "country", "equal": "강원"}
+    },
+    {
+      "type": "hatch",
+      "spacing": 5.5,
+      "angle": 90,
+      "strokeWidth": 1,
+      "targets": ["segments"],
+      "where": {"field": "country", "equal": "울산"}
+    },
+    {
+      "type": "stipple",
+      "spacing": {"x": 12, "y": 6},
+      "radius": 0.69,
+      "stagger": true,
+      "targets": ["segments"],
+      "where": {"field": "country", "equal": "B"}
+    },
+    {
+      "type": "group",
+      "name": "waves",
+      "encode": {"update": {"x": {"scale": "row", "value": "(나)"}, "y": {"scale": "share", "field": "level"}}},
+      "data": [
+        {
+          "name": "ridges",
+          "values": [{"i": 0}, {"i": 1}, {"i": 2}, {"i": 3}, {"i": 4}, {"i": 5}, {"i": 6}, {"i": 7}, {"i": 8}, {"i": 9}, {"i": 10}]
+        }
+      ],
+      "marks": [
+        {
+          "type": "line",
+          "from": {"data": "ridges"},
+          "encode": {
+            "update": {
+              "x": {"signal": "datum.i * bandwidth('row') / 10"},
+              "y": {"signal": "datum.i % 2 ? 0 : 3.5"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 0.75}
+            }
+          }
+        }
+      ],
+      "from": {"data": "lines"}
+    },
+    {
+      "type": "text",
+      "from": {"data": "breakdown"},
+      "encode": {
+        "update": {
+          "x": {"scale": "row", "field": "row", "band": 0.5},
+          "y": {"scale": "share", "field": "middle"},
+          "text": {"field": "country"},
+          "fontSize": {"signal": "datum.size || 17"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "stroke": {"value": "white"},
+          "strokeWidth": {"value": 3},
+          "strokeJoin": {"value": "round"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {"data": "breakdown"},
+      "encode": {
+        "update": {
+          "x": {"scale": "row", "field": "row", "band": 0.5},
+          "y": {"scale": "share", "field": "middle"},
+          "text": {"field": "country"},
+          "fontSize": {"signal": "datum.size || 17"},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {"type": "footnotes", "x": 27, "y": 398, "entries": ["각 에너지의 발전량 상위 4개 시·도만 표현함."], "fontSize": 17, "lineHeight": 22},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 9},
+          "y": {"value": 417},
+          "text": {"value": "(2024)"},
+          "fontSize": {"value": 17},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 365},
+          "y": {"value": 417},
+          "text": {"value": "(한국전력공사)"},
+          "fontSize": {"value": 17},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    }
+  ]
+}

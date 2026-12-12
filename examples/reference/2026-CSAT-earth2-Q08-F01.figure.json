@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 387, "height": 312},
+  "description": "2026학년도 수능 지구과학Ⅱ 8번. 고도에 따른 수렴·발산 분포다. 가로축의 양 끝은 상대 범위로 두었다.",
+  "plot": {"left": 106.5, "right": 377.25, "top": 26.15, "bottom": 271.5},
+  "data": [
+    {
+      "name": "profile",
+      "values": [
+        {"horizontalDivergence": -0.2074, "height": 0.01},
+        {"horizontalDivergence": -0.2437, "height": 0.43},
+        {"horizontalDivergence": -0.2415, "height": 0.75},
+        {"horizontalDivergence": -0.1782, "height": 1.23},
+        {"horizontalDivergence": -0.0296, "height": 1.89},
+        {"horizontalDivergence": 0.2641, "height": 2.95},
+        {"horizontalDivergence": 0.5, "height": 3.8},
+        {"horizontalDivergence": 0.6833, "height": 4.75},
+        {"horizontalDivergence": 0.7552, "height": 5.56},
+        {"horizontalDivergence": 0.7563, "height": 6}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "horizontalDivergence", "type": "linear", "domain": [-1, 1], "range": "plotX", "zero": false},
+    {"name": "height", "type": "linear", "domain": [0, 6], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.2}}}},
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "height",
+      "parts": {
+        "labels": {
+          "gap": 7.5,
+          "encode": {
+            "fontSize": {"value": 30.7},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "datum.value === 0 ? '0' : format(datum.value,'.1f')"},
+            "dy": {"value": 8.175}
+          }
+        },
+        "ticks": {"size": 8, "encode": {"strokeWidth": {"value": 0.85}}}
+      },
+      "step": 1.5
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "horizontalDivergence",
+      "parts": {
+        "labels": {"gap": 26, "encode": {"fontSize": {"value": 28}, "baseline": {"value": "alphabetic"}}},
+        "grid": true
+      },
+      "values": [0]
+    },
+    {
+      "type": "verticalText",
+      "text": "높이",
+      "x": 38,
+      "y": 129.65,
+      "fontSize": 23.8,
+      "lineHeight": 24,
+      "wordGap": 7.5,
+      "suffix": {"text": "(km)", "fontSize": 21.95, "gap": 28.7}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "수렴"},
+          "x": {"plot": "left", "offset": 69.325},
+          "y": {"plot": "bottom", "offset": 25.675},
+          "fontSize": {"value": 24.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "left", "offset": 8},
+          "x2": {"plot": "left", "offset": 47},
+          "y": {"plot": "bottom", "offset": 18},
+          "stroke": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"plot": "left", "offset": 1},
+      "y": {"plot": "bottom", "offset": 18},
+      "direction": "left",
+      "shape": "curved",
+      "width": 9,
+      "length": 13
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "발산"},
+          "x": {"plot": "right", "offset": -68.825},
+          "y": {"plot": "bottom", "offset": 25.675},
+          "fontSize": {"value": 24.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "right", "offset": -8},
+          "x2": {"plot": "right", "offset": -47},
+          "y": {"plot": "bottom", "offset": 18},
+          "stroke": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"plot": "right", "offset": -1},
+      "y": {"plot": "bottom", "offset": 18},
+      "direction": "right",
+      "shape": "curved",
+      "width": 9,
+      "length": 13
+    },
+    {
+      "type": "plotSeries",
+      "x": {"scale": "horizontalDivergence", "field": "horizontalDivergence"},
+      "y": {"scale": "height", "field": "height"},
+      "line": {"encode": {"strokeWidth": {"value": 2.8}, "interpolate": {"value": "natural"}}},
+      "from": {"data": "profile"}
+    }
+  ],
+  "config": {"style": {"kice:grid": {"stroke": "#444", "strokeDash": [4.2, 3.1], "strokeWidth": 1}}}
+}

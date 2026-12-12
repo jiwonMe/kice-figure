@@ -1,3 +1,13 @@
+import {plateauSeries} from "./plateau-series.js";
+import {barSeries} from "./bar-series.js";
+import {cladogram} from "./cladogram.js";
+import {locusTrack} from "./locus-track.js";
+import {sarcomere} from "./sarcomere.js";
+import {electronShell} from "./electron-shell.js";
+import {molecule} from "./molecule.js";
+import {table} from "./table.js";
+import {sectorPattern} from "./sector-pattern.js";
+import {nodeLink} from "./node-link.js";
 import type {Config, GroupMark, Mark, RectMark, ScaleType, Spec} from "vega";
 import type {FigureMark, FigureScope, FigureSpec, IntervalEndpoint, IntervalMark} from "./types.js";
 import {configureTypography} from "./typography.js";
@@ -8,6 +18,12 @@ import {bandPosition} from "./positions.js";
 import {intervalGuide} from "./interval-guide.js";
 import {compileFraction} from "./fraction.js";
 import {compileFootnotes} from "./inline-note.js";
+import {ordinalCube} from "./ordinal-cube.js";
+import {timeline} from "./timeline.js";
+import {crossings} from "./crossings.js";
+import {pointLinks} from "./point-links.js";
+import {wave} from "./wave.js";
+import {setDiagram} from "./set-diagram.js";
 import {lowerPolarPie} from "./polar-pie.js";
 import {plotSeries, seriesLayers} from "./plot-series.js";
 import {plotAxis} from "./plot-axis.js";
@@ -85,6 +101,8 @@ function nameAllocator(root: FigureScope) {
         for (const part of seriesLayers(mark)) if (part.name) names.add(part.name);
       }
       if (mark.type === "swatchLegend" && mark.label?.name) names.add(mark.label.name);
+      if (mark.type === "plotAxis" && typeof mark.origin === "object" && mark.origin.name) names.add(mark.origin.name);
+      if (mark.type === "plotAxis" && mark.title?.name) names.add(mark.title.name);
       if (mark.type === "plotAxis" && typeof mark.arrow === "object" && mark.arrow.name) names.add(mark.arrow.name);
     }
   }
@@ -98,8 +116,13 @@ function nameAllocator(root: FigureScope) {
   };
 }
 
+/** For each scope, map lowered Vega mark indices back to authoring indices. */
+export type MarkSources = Map<string, number[]>;
+
 interface CompileContext {
+  sources?: MarkSources;
   allocate: (purpose: string) => string;
+  allocateMeasurement: (purpose: string) => string;
   roles: Set<string>;
   background: Spec["background"];
   config?: Config;
@@ -107,10 +130,18 @@ interface CompileContext {
 
 function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inheritedScales: Map<string, ScaleType>,
   path: string, context: CompileContext) {
-  const {allocate, background, roles} = context;
+  const {allocate, allocateMeasurement, background, roles} = context;
   const plot = plotBounds(scope.plot);
   for (const data of scope.data ?? []) {
-    if (data.transform?.some(transform => "polar" in transform)) data.transform = data.transform.flatMap(lowerPolarPie);
+    if (data.transform?.some(t => t.type === "wave" || t.type === "crossings" || "polar" in t)) {
+      data.transform = data.transform.flatMap((t, i) => {
+        if (t.type === "crossings") return crossings(t,allocate);
+        if (t.type !== "wave") return lowerPolarPie(t);
+        if (i || "source" in data || "url" in data || "values" in data)
+          throw new TypeError("wave must start a generated dataset");
+        return wave(t, allocate("waveIndex"));
+      });
+    }
   }
   delete scope.plot;
   resolvePlotPositions(scope.encode, plot);
@@ -156,6 +187,7 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
     if (mark.name) previous.set(mark.name, source);
     marks.push(mark);
   }
+  const sources: number[] | undefined = context.sources ? [] : undefined;
   for (const [index, mark] of scope.marks.entries()) {
     const where = path + "[" + index + "]";
     if (mark.type === "group") {
@@ -174,6 +206,46 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(compileFootnotes(mark, allocate, plot));
     } else if (mark.type === "fraction") {
       emit(compileFraction(mark, allocate, plot));
+    } else if (mark.type === "nodeLink") {
+      emit(nodeLink(mark, allocate));
+    } else if (mark.type === "barSeries") {
+      if ([mark.category].flat().some(slot => scales.get(slot.scale) !== "band") || !scales.has(mark.valueScale))
+        throw new TypeError(where + " needs a categorical band scale and a value scale");
+      if (scales.get(mark.valueScale) === "log") throw new TypeError(where + ".valueScale must support the zero baseline");
+      const group = barSeries(mark, allocate, allocateMeasurement);
+      compileScope(group, scales, where + ".marks", context);
+      emit(group as GroupMark);
+    } else if (mark.type === "sectorPattern") {
+      const group = sectorPattern(mark, allocate);
+      compileScope(group, scales, where + ".marks", context);
+      emit(group as GroupMark);
+    } else if (mark.type === "table") {
+      emit(table(mark, allocate, allocateMeasurement));
+    } else if (mark.type === "plateauSeries") {
+      if (!scales.has(mark.x.scale) || !scales.has(mark.y.scale)) throw new TypeError(where + " requires x and y scales in scope");
+      emit(plateauSeries(mark, allocate));
+    } else if (mark.type === "molecule") {
+      emit(molecule(mark));
+    } else if (mark.type === "electronShell") {
+      emit(electronShell(mark));
+    } else if (mark.type === "sarcomere") {
+      emit(sarcomere(mark, allocateMeasurement));
+    } else if (mark.type === "locusTrack") {
+      emit(locusTrack(mark));
+    } else if (mark.type === "cladogram") {
+      emit(cladogram(mark));
+    } else if (mark.type === "timeline") {
+      if (mark.x && !scales.has(mark.x.scale)) throw new TypeError(where + ".x.scale must name a scale in scope");
+      const strip = timeline(mark, plot, allocate);
+      (scope.data ??= []).push(...strip.data);
+      emit(strip.mark);
+    } else if (mark.type === "setDiagram") {
+      emit(setDiagram(mark, allocate));
+    } else if (mark.type === "ordinalCube") {
+      for (const layer of ordinalCube(mark, allocateMeasurement)) emit(layer);
+    } else if (mark.type === "pointLinks") {
+      if (previous.get(mark.target)?.type !== "symbol") throw new TypeError(where + ".target must name a preceding symbol mark");
+      emit(pointLinks(mark, allocate("links"), plot));
     } else if (mark.type === "plotSeries") {
       const series = plotSeries(mark, plot, allocate);
       if (series.data.length) (scope.data ??= []).push(...series.data);
@@ -188,8 +260,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       if (mark.step !== undefined && !["linear", "log", "pow", "sqrt", "symlog", "identity"].includes(type)) {
         throw new TypeError(where + ".step requires a numeric scale");
       }
-      const guide = plotGuide(mark, plot, allocate("ticks"), type);
-      (scope.data ??= []).push(guide.data);
+      const guide = plotGuide(mark, plot, allocate("ticks"), type, allocate);
+      (scope.data ??= []).push(...guide.data);
       for (const component of guide.marks) emit(component);
     } else if (mark.type === "verticalText") {
       const title = verticalText(mark, allocate("glyphs"), plot);
@@ -204,7 +276,9 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
     } else {
       emit(mark);
     }
+    if (sources) while (sources.length < marks.length) sources.push(index);
   }
+  if (sources) context.sources?.set(path, sources);
   scope.marks = orderAnnotationBackgrounds(marks, paintBefore, scope, context.config, scales);
   return scope;
 }
@@ -215,7 +289,7 @@ export function compileFigure(figure: FigureSpec): Spec {
 
 // JSON file readers have an unknown input. Share one validation pass with the
 // typed authoring API before either path enters the compiler.
-export function compileFigureInput(input: unknown): Spec {
+export function compileFigureInput(input: unknown, sources?: MarkSources): Spec {
   const figure = assertFigureSchema(input);
   const {figureVersion, typography, page, ...spec} = structuredClone(figure);
   spec.$schema = vegaSchema;
@@ -226,9 +300,17 @@ export function compileFigureInput(input: unknown): Spec {
     spec.autosize ??= "none";
     spec.background ??= "#fefefe";
   }
-  const context = {allocate: nameAllocator(spec), roles: new Set<string>(), config: spec.config, background: spec.background};
+  const allocate = nameAllocator(spec);
+  const measurementMarks: string[] = [];
+  const allocateMeasurement = (purpose: string) => {
+    const name = allocate(purpose);
+    measurementMarks.push(name);
+    return name;
+  };
+  const context = {sources, allocate, allocateMeasurement, roles: new Set<string>(), config: spec.config, background: spec.background};
   compileScope(spec, new Map(), "marks", context);
   installGuideStyles(spec, context.roles);
+  if (measurementMarks.length) spec.usermeta = {...spec.usermeta, kiceFigureMeasurementMarks: measurementMarks};
   // compileScope has resolved all Figure-only geometry in this cloned spec.
   return configureTypography(spec as Spec, typography ?? (page ? "kice-print" : undefined));
 }

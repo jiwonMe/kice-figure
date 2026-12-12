@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 375, "height": 276},
+  "description": "2024-SEP-physics1-Q16-F02. 운동 에너지 E_K와 파장 λ. 가로축은 E₀ 단위, 세로축은 ㉠과 λ₀의 인쇄 위치를 사용했다.",
+  "plot": {"left": 106.86, "top": 26, "right": 347, "bottom": 191.15},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"energyInE0": 1, "wavelength": "㉠", "label": "P"},
+        {"energyInE0": 2, "wavelength": "λ_0", "label": "Q"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 3.25], "range": "plotX", "zero": false},
+    {"name": "y", "type": "ordinal", "domain": {"data": "points", "field": "wavelength"}, "range": [82.5, 154.1]}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.18,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "origin": {"dx": -5, "dy": 20.4, "fontSize": 27.5},
+      "title": {"text": "*E*_K", "dx": 0, "dy": 29, "fontSize": 28}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.18,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "λ", "dx": -8, "dy": 22, "fontSize": 28}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "energyInE0"},
+      "y": {"scale": "y", "field": "wavelength"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 79}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dy": {"value": -10}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "gap": 26,
+          "encode": {
+            "fontSize": {"value": 27.5},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "(datum.value===1?'':datum.value)+'*E*_0'"}
+          }
+        }
+      },
+      "values": {"data": "points", "field": "energyInE0"}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 4.2,
+          "encode": {"fontSize": {"value": 27.6}, "baseline": {"value": "alphabetic"}, "dy": {"value": 8.56}}
+        }
+      },
+      "values": "domain"
+    },
+    {
+      "type": "axisBreak",
+      "start": {"plot": "left", "offset": -6.5},
+      "end": {"plot": "left", "offset": 6.5},
+      "at": 178.6,
+      "orient": "horizontal",
+      "cycles": 1,
+      "amplitude": 1.3,
+      "gap": 3.7,
+      "phase": 0.25,
+      "strokeWidth": 1
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 220},
+          "y": {"value": 259},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 29},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 0.92, "strokeDash": [4.65, 3]}}}
+}

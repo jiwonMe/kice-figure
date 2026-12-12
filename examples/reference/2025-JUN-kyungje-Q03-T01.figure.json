@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 255},
+  "description": "2025-JUN-kyungje-Q03-T01 · 가격별 변동 전후 수요량과 공급량",
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 36.5,
+      "width": 723,
+      "snap": true,
+      "rowHeight": 42.6,
+      "fontSize": 24,
+      "columns": [{"width": 136}, {"width": 136}],
+      "caption": {"text": "(단위 : 달러, 개)", "align": "right", "fontSize": 22, "gap": 9.2},
+      "rows": [
+        {"cells": ["구분", "가격", 3, 4, 5, 6], "dy": -1.5},
+        {"cells": [{"rowSpan": 2, "text": "변동 전"}, "수요량", 30, 25, 20, 15]},
+        {"cells": ["공급량", 10, 15, 20, 25]},
+        {"cells": [{"rowSpan": 2, "text": "변동 후"}, "수요량", 25, 20, 15, 10]},
+        {"cells": ["공급량", 15, 20, 25, 30]}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

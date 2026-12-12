@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 수능 지구과학Ⅰ 5번. 두 지점의 온도와 SiO₂ 함량. 수치 눈금이 없어 두 점의 중심을 틀 너비와 높이에 대한 비율로 나타냈다.",
+  "page": {"width": 315, "height": 357},
+  "plot": {"left": 39.7, "right": 302, "top": 79.5, "bottom": 311.5},
+  "data": [
+    {
+      "name": "samples",
+      "values": [{"name": "A", "silica": 0.198, "temperature": 0.801}, {"name": "B", "silica": 0.802, "temperature": 0.202}]
+    }
+  ],
+  "scales": [
+    {"name": "silica", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false},
+    {"name": "temperature", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "samples"},
+      "x": {"scale": "silica", "field": "silica"},
+      "y": {"scale": "temperature", "field": "temperature"},
+      "points": {
+        "name": "locations",
+        "encode": {
+          "size": {"value": 1810},
+          "fill": {"value": "white"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.1},
+          "strokeDash": {"value": [4.5, 3.3]}
+        }
+      },
+      "labels": {
+        "text": {"field": "name"},
+        "name": "letters",
+        "encode": {"dx": {"value": 0.35}, "dy": {"value": 8.525}, "fontSize": {"value": 28}, "align": {"value": "center"}}
+      }
+    },
+    {"type": "verticalText", "name": "quantity", "text": "온도", "x": 22, "y": 137.65, "fontSize": 25, "lineHeight": 24},
+    {
+      "type": "rule",
+      "name": "higher",
+      "encode": {
+        "update": {
+          "x": {"value": 22},
+          "y": {"value": 111},
+          "x2": {"value": 22},
+          "y2": {"value": 80},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95}
+        }
+      }
+    },
+    {"type": "arrowhead", "direction": "up", "x": 22, "y": 80, "width": 8, "length": 13, "shape": "curved"},
+    {
+      "type": "text",
+      "name": "silicaTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "SiO_2 함량(%)"},
+          "x": {"value": 262},
+          "y": {"value": 339},
+          "fontSize": {"value": 24.5},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "increasing",
+      "encode": {
+        "update": {
+          "x": {"value": 270},
+          "y": {"value": 330},
+          "x2": {"value": 302},
+          "y2": {"value": 330},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95}
+        }
+      }
+    },
+    {"type": "arrowhead", "direction": "right", "x": 302, "y": 330, "width": 8, "length": 13, "shape": "curved"}
+  ]
+}

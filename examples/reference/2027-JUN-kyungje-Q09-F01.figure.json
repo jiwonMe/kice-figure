@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027학년도 6월 경제 9번. 가격과 수량의 관계를 표시한다. 수요·공급선은 인쇄된 양 끝의 값을 연결한다.",
+  "page": {"width": 455, "height": 300},
+  "plot": {"left": 117, "right": 331.8, "top": 46.47, "bottom": 262.5},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "data": [
+    {"name": "market", "values": [{"quantity": 0, "demand": 8, "supply": 0}, {"quantity": 8, "demand": 0, "supply": 8}]},
+    {
+      "name": "intersection",
+      "source": "market",
+      "transform": [{"type": "crossings", "x": "quantity", "fields": ["supply", "demand"], "as": ["quantity", "price"]}]
+    }
+  ],
+  "scales": [
+    {"name": "quantity", "type": "linear", "domain": {"data": "market", "field": "quantity"}, "range": "plotX"},
+    {"name": "price", "type": "linear", "domain": {"data": "market", "fields": ["demand", "supply"]}, "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 20},
+    "axis": {"domainWidth": 1.02},
+    "style": {
+      "kice:line": {"strokeWidth": 2.05},
+      "quantityGrid": {"strokeWidth": 1.11, "strokeDash": [3.841, 2.545], "strokeDashOffset": 2.171},
+      "priceGrid": {"strokeWidth": 0.82, "strokeDash": [3.823, 2.499], "strokeDashOffset": 2.25},
+      "kice:grid": {"stroke": "#222"}
+    }
+  },
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "grid": {"style": "quantityGrid"},
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 22.35}, "baseline": {"value": "alphabetic"}, "dy": {"value": 22.8}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "price",
+      "orient": "left",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "grid": {"style": "priceGrid"},
+        "labels": {"gap": 8, "encode": {"fontSize": {"value": 22.35}, "baseline": {"value": "alphabetic"}, "dy": {"value": 5.9}}}
+      }
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "extend": {"end": 112.85},
+      "arrow": {"width": 8, "length": 13.5},
+      "origin": {"dx": -8, "dy": 22.25, "fontSize": 21},
+      "title": {"text": "수량(kg)", "dx": -1.0, "dy": 22.5, "fontSize": 19.8}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "extend": {"end": 36.9},
+      "arrow": {"width": 8, "length": 13.5},
+      "title": {"text": "가격(천 원)", "dx": -8.5, "dy": 16.5}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "market"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "supply"},
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "공급"},
+        "encode": {"align": {"value": "left"}, "dx": {"value": 2.5}, "dy": {"value": -7.5}, "fontSize": {"value": 21}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "market"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "demand"},
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "수요"},
+        "encode": {"align": {"value": "left"}, "dx": {"value": 3}, "dy": {"value": -9.75}, "fontSize": {"value": 20.4}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "intersection"},
+      "x": {"scale": "quantity", "field": "quantity"},
+      "y": {"scale": "price", "field": "price"},
+      "points": {"encode": {"size": {"value": 78}}},
+      "labels": {
+        "text": {"value": "E"},
+        "encode": {"align": {"value": "center"}, "dy": {"value": -12.5}, "fontSize": {"value": 21.2}, "dx": {"value": -0.25}}
+      }
+    }
+  ]
+}

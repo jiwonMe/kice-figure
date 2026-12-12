@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023-SEP-sahoe-Q20-T01. 유소년·노년 인구의 현재 규모와 100년 후 시나리오 A·B의 변화 예측.",
+  "page": {"width": 735, "height": 250},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 4.5,
+      "fontSize": 22.5,
+      "lineHeight": 29,
+      "columns": [
+        {"width": 189},
+        {"width": 113, "fit": true},
+        {"width": 210},
+        {"width": 211, "fit": true}
+      ],
+      "rowHeight": 78,
+      "rows": [
+        {
+          "height": 42,
+          "cells": [
+            {"text": "구분", "rowSpan": 2},
+            {"text": "현재(t년)", "rowSpan": 2},
+            {"text": "t+100년의 시나리오 예측 결과", "colSpan": 2}
+          ]
+        },
+        {"height": 43, "cells": ["A", "B"]},
+        {"cells": ["유소년 인구\n(0~14세 인구)", "750만 명", "t년 대비 20% 증가", "t년 대비 20% 감소"]},
+        {"cells": ["노년 인구\n(65세 이상 인구)", "250만 명", "t년 대비 20% 증가", "t년 대비 140% 증가"]}
+      ]
+    }
+  ]
+}

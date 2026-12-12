@@ -1,0 +1,153 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 363, "height": 219},
+  "description": "2027-CSAT-physics2-Q06-F02 · 위치가 d까지 증가하고 정지 구간을 거쳐 원점에 돌아온다. t₁, t₂, t₃ 사이의 거리와 선분 끝의 시간은 인쇄 그림의 상대 좌표이다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "trace",
+      "values": [
+        {"time": 0, "position": 0},
+        {"time": 2, "position": 1, "levelLabel": "*d*"},
+        {"time": 4, "position": 1},
+        {"time": 6, "position": 0}
+      ]
+    },
+    {
+      "name": "markedTimes",
+      "values": [{"time": 1, "label": "*t*_1"}, {"time": 3, "label": "*t*_2"}, {"time": 5, "label": "*t*_3"}]
+    },
+    {"name": "markedLevels", "source": "trace", "transform": [{"type": "filter", "expr": "isValid(datum.levelLabel)"}]}
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": {"data": "trace", "field": "time"}, "range": "plotX", "zero": false},
+    {
+      "name": "ordinate",
+      "type": "linear",
+      "domain": {"data": "trace", "field": "position"},
+      "range": "plotY",
+      "zero": false
+    },
+    {
+      "name": "profile",
+      "type": "linear",
+      "domain": {"signal": "pluck(data('trace'), 'time')"},
+      "range": {"signal": "pluck(data('trace'), 'position')"},
+      "zero": false
+    }
+  ],
+  "marks": [
+    {"type": "plotAxis", "orient": "bottom", "arrow": true, "extend": {"end": 43.9}},
+    {"type": "plotAxis", "orient": "left", "arrow": true, "extend": {"end": 43.5, "start": 0}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "markedTimes"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"signal": "scale('ordinate', scale('profile', datum.time))"},
+      "projections": {
+        "bottom": {"encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 0.85}, "strokeDash": {"value": [4.5, 2.7]}}}
+      }
+    },
+    {
+      "type": "text",
+      "name": "times",
+      "from": {"data": "markedTimes"},
+      "encode": {
+        "update": {
+          "x": {"scale": "time", "field": "time"},
+          "y": {"plot": "bottom", "offset": 26.5},
+          "align": {"value": "center"},
+          "text": {"field": "label"},
+          "fontSize": {"value": 26.5}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "markedLevels"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "ordinate", "field": "position"},
+      "projections": {
+        "left": {
+          "name": "plateau",
+          "encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 0.8}, "strokeDash": {"value": [5, 3]}}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "plateauHeight",
+      "encode": {
+        "update": {
+          "text": {"field": "levelLabel"},
+          "x": {"plot": "left", "offset": -7.15},
+          "y": {"scale": "ordinate", "field": "position", "offset": 8.5},
+          "fontSize": {"value": 26.5},
+          "align": {"value": "right"}
+        }
+      },
+      "from": {"data": "markedLevels"}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "trace"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "ordinate", "field": "position"},
+      "line": {"name": "traceLine", "encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 2.4}}}
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -13.45},
+          "y": {"plot": "bottom", "offset": 26.9},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "*x*"},
+          "x": {"plot": "left", "offset": -14.35},
+          "y": {"plot": "top", "offset": -32.0},
+          "fontSize": {"value": 30.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "horizontalTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "*t*"},
+          "x": {"plot": "right", "offset": 38.0},
+          "y": {"plot": "bottom", "offset": 24.9},
+          "fontSize": {"value": 27.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 190},
+          "y": {"value": 204},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 33.15, "right": 301.8, "bottom": 127.1, "top": 58.5}
+}

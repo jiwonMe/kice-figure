@@ -78,7 +78,7 @@ test("hatch lines clip to the target at the specified rising angle", async t => 
     assert.ok(x >= 10 && x2 <= 40 && y2 >= 20 && y <= 30);
     assert.ok(Math.abs((x2 - x) * slope - (y - y2)) < 1e-8);
   }
-  for (const invalid of [0, 90]) {
+  for (const invalid of [-91, 91]) {
     assert.throws(() => compileFigure({figureVersion: 1, marks: [
       {type: "hatch", targets: ["area"], angle: invalid}
     ]}), /\.angle/);
@@ -201,4 +201,35 @@ test("stipple clips a shared staggered lattice to filtered, resizing rectangles"
   assert.equal(pattern.items[0].items.length, 0);
   assert.throws(() => compileFigure({figureVersion: 1, marks: [{type: "stipple", targets: ["unknown"]}]}),
     /targets.*unknown/);
+});
+
+test("horizontal, vertical and descending hatches stay on their group lattice inside live rectangles", async t => {
+  const view = await runFigure(t, {
+    data: [{name: "boxes", values: [{x: 3, y: 5}, {x: 13, y: 11}]}],
+    marks: [
+      {type: "rect", name: "areas", from: {data:"boxes"}, encode: {update: {
+        x:{field:"x"}, y:{field:"y"}, width:{value:16}, height:{value:12}
+      }}},
+      ...([0, 90, -45] as const).map((angle, index) => ({
+        type:"hatch" as const, name:"pattern"+index, targets:["areas"], origin:"group" as const, angle, spacing:5, phase:2
+      }))
+    ]
+  });
+  function check() {
+    for (const [index, angle] of [0,90,-45].entries()) {
+      const group = named<SceneGroup>(sceneRoot(view).items[0],"pattern"+index)[0];
+      const lines = sceneItems<SceneLine>(group.items[0]);
+      assert.ok(lines.length > 2);
+      for (const line of lines) {
+        if (angle === 0) assert.equal(line.x2-line.x,16);
+        if (angle === 90) assert.equal(line.y2-line.y,12);
+        if (angle === -45) assert.ok(Math.abs((line.x2-line.x)-(line.y2-line.y))<1e-8);
+        const lattice = ((angle === 0 ? line.y : angle === 90 ? line.x : line.x-line.y)-2)/5;
+        assert.ok(Math.abs(lattice-Math.round(lattice))<1e-8);
+      }
+    }
+  }
+  check();
+  await view.change("boxes",changeset().modify(view.data("boxes")[0],"y",9)).runAsync();
+  check();
 });

@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 417, "height": 345},
+  "description": "2026-CSAT-physics2-Q15-F02. 물리학Ⅱ (나). 시간에 따른 자기장의 세기. 축은 t₀, B₀ 단위이고 눈금 밖의 선 끝 위치는 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 119.5, "right": 354.8, "top": 72, "bottom": 253.6},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {"kice:line": {"strokeWidth": 2.5}, "kice:grid": {"strokeDash": [5, 3], "strokeWidth": 0.95, "stroke": "#333"}}
+  },
+  "data": [{"name": "field", "values": [{"timeInT0": 0, "fieldInB0": 0}, {"timeInT0": 4.3, "fieldInB0": 2.867}]}],
+  "scales": [
+    {"name": "timeInT0", "type": "linear", "domain": [0, 4.31], "range": "plotX", "zero": false},
+    {"name": "fieldInB0", "type": "linear", "domain": [0, 3.32], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "timeInT0",
+      "orient": "bottom",
+      "parts": {"grid": true},
+      "step": 1,
+      "excludeEndpoint": "min"
+    },
+    {
+      "type": "plotGuide",
+      "scale": "fieldInB0",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝐵_0'"}, "dy": {"value": 1}},
+          "gap": 5
+        },
+        "grid": true
+      },
+      "values": [1, 2, 3]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "timeInT0",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝑡_0'"}, "baseline": {"value": "alphabetic"}},
+          "gap": 25
+        }
+      },
+      "values": [1, 2, 3, 4]
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 61},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "자기장의\n세기", "dx": -8, "dy": 20, "fontSize": 23, "lineHeight": 29}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 54.2},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -5, "dy": 24.84, "fontSize": 27},
+      "title": {"text": "시간", "dx": 0, "dy": 26, "fontSize": 23}
+    },
+    {"type": "plotSeries", "from": {"data": "field"}, "x": "timeInT0", "y": "fieldInB0", "line": true},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 258},
+          "y": {"value": 327},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

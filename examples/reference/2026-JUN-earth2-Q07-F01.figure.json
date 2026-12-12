@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 6월 지구과학Ⅱ 7번. 모스 굳기와 O·Si 원자 수의 비. A와 B는 굳기 구간이며 C는 한 점이다.",
+  "page": {"width": 639, "height": 288},
+  "plot": {"left": 146.8, "right": 616.1, "top": 34.05, "bottom": 221.5},
+  "data": [
+    {
+      "name": "ranges",
+      "values": [{"name": "A", "low": 2.5, "high": 3, "ratio": 2.5}, {"name": "B", "low": 6.5, "high": 7, "ratio": 4}],
+      "transform": [{"type": "formula", "expr": "(datum.low+datum.high)/2", "as": "center"}]
+    },
+    {"name": "single", "values": [{"name": "C", "hardness": 7, "ratio": 2}]}
+  ],
+  "scales": [
+    {"name": "hardness", "type": "linear", "domain": [0, 10], "range": "plotX", "zero": false},
+    {"name": "ratio", "type": "linear", "domain": [0, 4], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "orient": "bottom"},
+    {"type": "plotAxis", "orient": "left"},
+    {
+      "type": "plotGuide",
+      "scale": "hardness",
+      "orient": "bottom",
+      "parts": {
+        "labels": {"gap": 26.35, "encode": {"fontSize": {"value": 28}, "baseline": {"value": "alphabetic"}}},
+        "grid": true
+      },
+      "step": 1,
+      "excludeEndpoint": "min"
+    },
+    {
+      "type": "plotGuide",
+      "scale": "ratio",
+      "orient": "left",
+      "parts": {
+        "labels": {"gap": 5.825, "encode": {"fontSize": {"value": 26.7}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9}}},
+        "grid": {
+          "encode": {"strokeDash": {"value": [4.6, 2.305]}, "strokeDashOffset": {"value": 1.92}, "strokeWidth": {"value": 1.1}}
+        }
+      },
+      "step": 1
+    },
+    {
+      "type": "rule",
+      "name": "rangeSegments",
+      "from": {"data": "ranges"},
+      "encode": {
+        "update": {
+          "x": {"scale": "hardness", "field": "low"},
+          "y": {"scale": "ratio", "field": "ratio"},
+          "x2": {"scale": "hardness", "field": "high"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.8}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "ranges"},
+      "x": {"scale": "hardness", "field": "center"},
+      "y": {"scale": "ratio", "field": "ratio"},
+      "labels": {
+        "text": {"field": "name"},
+        "name": "rangeLabels",
+        "encode": {"dx": {"value": 0}, "dy": {"value": -7.825}, "fontSize": {"value": 29.3}, "align": {"value": "center"}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "single"},
+      "x": {"scale": "hardness", "field": "hardness"},
+      "y": {"scale": "ratio", "field": "ratio"},
+      "points": {"name": "locations", "encode": {"size": {"value": 93}}},
+      "labels": {
+        "text": {"field": "name"},
+        "name": "materialLabel",
+        "encode": {"dx": {"value": -14.65}, "dy": {"value": -7.35}, "fontSize": {"value": 28.175}, "align": {"value": "center"}}
+      }
+    },
+    {
+      "type": "fraction",
+      "name": "quantity",
+      "align": "center",
+      "x": 65.125,
+      "y": 128,
+      "numerator": "O 원자 수",
+      "denominator": "Si 원자 수",
+      "fontSize": 24.85
+    },
+    {
+      "type": "text",
+      "name": "hardnessTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "모스 굳기"},
+          "x": {"value": 382},
+          "y": {"value": 274.35},
+          "fontSize": {"value": 24.825},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "config": {
+    "style": {"kice:grid": {"stroke": "#333", "strokeWidth": 1.25, "strokeDash": [4.55, 1.809], "strokeDashOffset": 0.28}}
+  }
+}

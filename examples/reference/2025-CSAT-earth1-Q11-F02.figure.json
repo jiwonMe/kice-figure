@@ -1,0 +1,161 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025학년도 수능 지구과학Ⅰ 11번. 거리와 연령, 네 지점의 상대 위치. ㉠·㉡의 지시선은 같은 점에서 만난다. 숫자 눈금 사이의 관측값은 근사값이다.",
+  "page": {"width": 402, "height": 252},
+  "plot": {"left": 149.8, "right": 391, "top": 12.5, "bottom": 186.75},
+  "data": [
+    {
+      "name": "samples",
+      "values": [
+        {"labels": "㉢", "distance": 280, "age": 14},
+        {"labels": "㉣", "distance": 134, "age": 6.7},
+        {"labels": "㉠㉡", "distance": 400, "age": 21.1}
+      ]
+    },
+    {
+      "name": "trend",
+      "values": [{"distance": 0}, {"distance": 567}],
+      "transform": [{"type": "formula", "expr": "datum.distance/20", "as": "age"}]
+    },
+    {"name": "singles", "source": "samples", "transform": [{"type": "filter", "expr": "length(datum.labels) === 1"}]},
+    {
+      "name": "pair",
+      "source": "samples",
+      "transform": [
+        {"type": "filter", "expr": "length(datum.labels) > 1"},
+        {"type": "formula", "as": "label", "expr": "split(datum.labels,'')"},
+        {"type": "flatten", "fields": ["label"], "index": "index"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "distance", "type": "linear", "domain": [0, 583], "range": "plotX", "zero": false},
+    {"name": "age", "type": "linear", "domain": [0, 28.35], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "plotGuide",
+      "scale": "distance",
+      "orient": "bottom",
+      "values": [200, 400],
+      "parts": {
+        "labels": {"gap": 21.825, "encode": {"fontSize": {"value": 30.65}, "baseline": {"value": "alphabetic"}}},
+        "grid": true
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "age",
+      "orient": "left",
+      "values": [10, 20],
+      "parts": {
+        "labels": {
+          "gap": 7.175,
+          "encode": {"fontSize": {"value": 28.65}, "baseline": {"value": "alphabetic"}, "dy": {"value": 7.35}}
+        },
+        "grid": true
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "trend"},
+      "x": {"scale": "distance", "field": "distance"},
+      "y": {"scale": "age", "field": "age"},
+      "line": {"name": "trendLine", "encode": {"strokeWidth": {"value": 1}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "samples"},
+      "x": {"scale": "distance", "field": "distance"},
+      "y": {"scale": "age", "field": "age"},
+      "points": {"name": "observations", "encode": {"size": {"value": 93.1}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "singles"},
+      "x": {"scale": "distance", "field": "distance"},
+      "y": {"scale": "age", "field": "age"},
+      "labels": {
+        "text": {"field": "labels"},
+        "name": "landmarks",
+        "encode": {
+          "dx": {"signal": "datum.labels==='㉣'?-24:-13"},
+          "dy": {"signal": "datum.labels==='㉣'?7:-9"},
+          "fontSize": {"value": 30.35},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "leaderPair",
+      "from": {"data": "pair"},
+      "encode": {
+        "update": {
+          "x": {"scale": "distance", "field": "distance"},
+          "y": {"scale": "age", "field": "age"},
+          "x2": {"scale": "distance", "field": "distance", "offset": {"signal": "datum.index === 0 ? -17 : 17"}},
+          "y2": {"scale": "age", "field": "age", "offset": -20},
+          "stroke": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "pair"},
+      "x": {"scale": "distance", "field": "distance"},
+      "y": {"scale": "age", "field": "age"},
+      "labels": {
+        "text": {"field": "label"},
+        "name": "pairedLabels",
+        "encode": {
+          "dx": {"signal": "datum.index === 0 ? -28 : 17"},
+          "dy": {"value": -18},
+          "fontSize": {"value": 30.3},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -7},
+          "y": {"plot": "bottom", "offset": 21.65},
+          "fontSize": {"value": 28.65},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "연령",
+      "x": 58,
+      "y": 79.175,
+      "fontSize": 23.35,
+      "lineHeight": 23,
+      "suffix": {"text": "(백만 년)", "gap": 30.65, "fontSize": 25.35}
+    },
+    {
+      "type": "text",
+      "name": "distanceTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "거리(km)"},
+          "x": {"value": 273.825},
+          "y": {"value": 238.175},
+          "fontSize": {"value": 25},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "config": {
+    "style": {"kice:grid": {"stroke": "#333", "strokeWidth": 1.08, "strokeDash": [4.64, 2.96], "strokeDashOffset": 4.45}}
+  }
+}

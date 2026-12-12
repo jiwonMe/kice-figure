@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027학년도 수능 생명과학Ⅰ 6번. 항체 농도 비교. 세로축에 숫자 눈금이 없어 가장 높은 막대를 1로 두고 원본의 높이 비율을 읽었다.",
+  "page": {"width": 162, "height": 156},
+  "plot": {"left": 63, "right": 154.5, "top": 6.5, "bottom": 111},
+  "data": [{"name": "observations", "values": [{"category": "㉠", "amount": 1}, {"category": "㉡", "amount": 0.492}]}],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.355,
+      "paddingOuter": 0.381,
+      "align": 0.509
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.161], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "origin": {"name": "origin", "dx": -4.35, "dy": 6.825, "fontSize": 25.825}
+    },
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {"labels": {"gap": 27.35, "encode": {"fontSize": {"value": 30.65}, "baseline": {"value": "alphabetic"}}}}
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "항체 농도",
+      "x": 17.35,
+      "y": 27,
+      "fontSize": 24,
+      "lineHeight": 22.5,
+      "wordGap": 8
+    },
+    {
+      "type": "verticalText",
+      "name": "qualifier",
+      "text": "상댓값",
+      "x": 42.825,
+      "y": 35.475,
+      "fontSize": 24.8,
+      "lineHeight": 23.35,
+      "parentheses": true
+    }
+  ]
+}

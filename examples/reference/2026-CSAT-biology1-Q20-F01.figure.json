@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 수능 생명과학Ⅰ 20번. 철분의 양 비교. 세로축에 숫자 눈금이 없어 가장 높은 막대를 1로 두고 원본의 높이 비율을 읽었다.",
+  "page": {"width": 171, "height": 162},
+  "plot": {"left": 70, "right": 160.5, "top": 13.5, "bottom": 121},
+  "data": [{"name": "observations", "values": [{"category": "Ⅰ", "amount": 0.706}, {"category": "Ⅱ", "amount": 1}]}],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.447,
+      "paddingOuter": 0.42,
+      "align": 0.5
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.506], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotAxis", "orient": "bottom", "origin": {"name": "origin", "dx": -5, "dy": 7.7, "fontSize": 25.35}},
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {
+        "labels": {
+          "gap": 28.3,
+          "encode": {"fontSize": {"value": 29.65}, "baseline": {"value": "alphabetic"}, "font": {"value": "KoPubWorldBatang"}}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "철분의 양",
+      "x": 22,
+      "y": 31.35,
+      "fontSize": 24.35,
+      "lineHeight": 24.5,
+      "wordGap": 12
+    },
+    {
+      "type": "verticalText",
+      "name": "qualifier",
+      "text": "상댓값",
+      "x": 49.825,
+      "y": 37.825,
+      "fontSize": 24.5,
+      "lineHeight": 23.35,
+      "parentheses": true
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 396, "height": 321},
+  "description": "2025-JUN-earth1-Q07-F02. 풍향에 따른 기온의 두 사례. 풍향은 서풍에서 시작한 방위각, 기온은 수직 길이의 비로 근사했다.",
+  "plot": {"left": 66, "top": 12.3, "right": 375.8, "bottom": 251},
+  "data": [
+    {
+      "name": "situations",
+      "values": [
+        {"azimuth": 322, "relativeTemperature": 0.244, "label": "㉠", "dx": 36, "dy": -29},
+        {"azimuth": 582, "relativeTemperature": 0.778, "label": "㉡", "dx": -41, "dy": 44}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [270, 630], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.4}}}},
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "gap": 26.3,
+          "encode": {
+            "fontSize": {"value": 28},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "['W','N','E','S','W'][(datum.value-270)/90]"}
+          }
+        }
+      },
+      "values": [270, 360, 450, 540, 630]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"ticks": {"size": 6.5}},
+      "values": [360, 450, 540]
+    },
+    {"type": "verticalText", "text": "높음", "x": 48.3, "y": 32, "fontSize": 24.5, "lineHeight": 23},
+    {"type": "verticalText", "text": "낮음", "x": 48.3, "y": 225, "fontSize": 24.5, "lineHeight": 23},
+    {"type": "verticalText", "text": "기온", "x": 22.5, "y": 129, "fontSize": 24, "lineHeight": 23},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 221},
+          "y": {"value": 304},
+          "text": {"value": "풍향"},
+          "fontSize": {"value": 24.3},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "field": "azimuth"},
+          "y": {"scale": "y", "field": "relativeTemperature"},
+          "x2": {"scale": "x", "field": "azimuth", "offset": {"signal": "datum.dx*.68"}},
+          "y2": {"scale": "y", "field": "relativeTemperature", "offset": {"signal": "(datum.dy-10)*.68"}},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.42}
+        }
+      },
+      "from": {"data": "situations"}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "situations"},
+      "x": {"scale": "x", "field": "azimuth"},
+      "y": {"scale": "y", "field": "relativeTemperature"},
+      "points": {
+        "encode": {
+          "size": {"value": 923},
+          "stroke": {"value": "black"},
+          "fill": {"value": "white"},
+          "strokeDash": {"value": [5, 3]},
+          "strokeWidth": {"value": 1.55}
+        }
+      },
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"field": "dx"},
+          "dy": {"field": "dy"}
+        }
+      }
+    }
+  ]
+}

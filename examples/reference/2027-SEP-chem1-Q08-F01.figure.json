@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 429, "height": 378},
+  "description": "2027-SEP-chem1-Q08-F01. 비공유 전자쌍 수와 공유 전자쌍 수의 비 및 결합각. a와 b의 배수로 인쇄된 위치를 근사했다.",
+  "plot": {"left": 121.83, "top": 28.4, "right": 405.9, "bottom": 288.1},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"pairRatioInA": 0.25, "angleInB": 1, "label": "(가)", "dx": 17, "dy": -15},
+        {"pairRatioInA": 1, "angleInB": 1, "label": "(나)", "dx": 34, "dy": 10},
+        {"pairRatioInA": 1, "angleInB": 0.373, "label": "(다)", "dx": 34, "dy": 22},
+        {"pairRatioInA": 3, "angleInB": 0.414, "label": "(라)", "dx": 15, "dy": -16}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 3.76], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 1.173], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.22,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "origin": {"dx": 6, "dy": 25, "fontSize": 27.4}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.22,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "결합각(°)", "dx": -7, "dy": 24, "fontSize": 23.4}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "gap": 18,
+          "encode": {"fontSize": {"value": 27.4}, "baseline": {"value": "alphabetic"}, "text": {"signal": "'*a*'"}}
+        }
+      },
+      "values": [1]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 5,
+          "encode": {
+            "fontSize": {"value": 27.4},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 8.49},
+            "text": {"signal": "'*b*'"}
+          }
+        }
+      },
+      "values": [1]
+    },
+    {
+      "type": "fraction",
+      "align": "center",
+      "x": 325,
+      "y": 337,
+      "numerator": "비공유 전자쌍 수",
+      "denominator": "공유 전자쌍 수",
+      "fontSize": 25,
+      "gap": 4.8,
+      "denominatorGap": 7,
+      "padding": 6
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "pairRatioInA"},
+      "y": {"scale": "y", "field": "angleInB"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 73}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"field": "dx"},
+          "dy": {"field": "dy"}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 0.9, "strokeDash": [4.55, 2.3]}}}
+}

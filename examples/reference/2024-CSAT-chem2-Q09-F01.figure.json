@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 441, "height": 348},
+  "description": "2024-CSAT-chem2-Q09-F01 · CH₄(g)·H(g)·C(g)의 생성 엔탈피. 원본에 수치가 생략된 높이는 가장 높은 막대를 1로 놓고 상대값으로 판독했다. 원본의 보조선은 각 막대의 끝에서 값 축까지 이어진다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "measurements",
+      "values": [
+        {"category": "CH_4(*g*)", "amount": -0.0989, "level": "*a*"},
+        {"category": "H(*g*)", "amount": 0.3027, "level": "*b*"},
+        {"category": "C(*g*)", "amount": 1, "level": "*c*"}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "substance",
+      "type": "band",
+      "domain": {"data": "measurements", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.6826,
+      "paddingOuter": 0.4433,
+      "align": 0.6701
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.2995], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "intervalGuide", "target": "columns", "strokeWidth": 0.9, "strokeDash": [4.7, 3], "gap": 0},
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "measurements"},
+      "band": [{"scale": "substance", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#b1b1b1"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1.1}}}
+    },
+    {"type": "plotAxis", "orient": "bottom", "origin": {"name": "zero", "dx": -7.2, "fontSize": 25.5}},
+    {"type": "plotAxis", "orient": "left", "arrow": true, "extend": {"start": 41}},
+    {
+      "type": "text",
+      "name": "categories",
+      "from": {"data": "measurements"},
+      "encode": {
+        "update": {
+          "text": {"field": "category"},
+          "x": {"scale": "substance", "field": "category", "band": 0.5},
+          "y": {"plot": "bottom"},
+          "dy": {"signal": "datum.amount < 0 ? -13 : 29"},
+          "align": {"value": "center"},
+          "fontSize": {"value": 31.5}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "levels",
+      "from": {"data": "measurements"},
+      "encode": {
+        "update": {
+          "text": {"field": "level"},
+          "x": {"plot": "left", "offset": -7.8},
+          "y": {"scale": "amount", "field": "amount"},
+          "dy": {"value": 5},
+          "align": {"value": "right"},
+          "fontSize": {"value": 28}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "생성 엔탈피"},
+          "x": {"plot": "left", "offset": -68.85},
+          "y": {"plot": "top", "offset": 17.3},
+          "fontSize": {"value": 24},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "unit",
+      "encode": {
+        "update": {
+          "text": {"value": "(kJ/mol)"},
+          "x": {"plot": "left", "offset": -74.85},
+          "y": {"plot": "top", "offset": 52},
+          "fontSize": {"value": 30},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 142.5, "right": 433, "bottom": 299, "top": 12}
+}

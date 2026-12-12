@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023-CSAT-kyungje-Q13-T01. 요구불 예금·주식·채권·펀드에 관한 질문 네 개와 다섯 학생의 응답. 원과 가위표는 문자 기호로 근사했다.",
+  "page": {"width": 780, "height": 268},
+  "marks": [
+    {
+      "type": "table",
+      "x": 7.5,
+      "y": 5.5,
+      "fontSize": 25.2,
+      "columns": [{"width": 526}],
+      "rowHeight": 43,
+      "rows": [
+        {"cells": [{"text": "질문", "rowSpan": 2}, {"text": "학생의 답변", "colSpan": 5}]},
+        {"cells": ["갑", "을", "병", "정", "무"]},
+        {
+          "height": 42,
+          "cells": [
+            {"text": "요구불 예금은 예금자 보호 제도의 적용을 받는가?", "align": "left", "padding": 13, "fit": true},
+            {"text": "○", "fontSize": 32, "dy": -4},
+            {"text": "×", "fontSize": 34, "dy": -3},
+            {"text": "○", "fontSize": 32, "dy": -4},
+            {"text": "○", "fontSize": 32, "dy": -4},
+            {"text": "×", "fontSize": 34, "dy": -3}
+          ]
+        },
+        {
+          "cells": [
+            {"text": "주식은 이자 소득을 기대할 수 있는가?", "align": "left", "padding": 13, "fit": true},
+            {"text": "×", "fontSize": 34, "dy": -3},
+            {"text": "○", "fontSize": 32, "dy": -4},
+            {"text": "○", "fontSize": 32, "dy": -4},
+            {"text": "×", "fontSize": 34, "dy": -3},
+            {"text": "○", "fontSize": 32, "dy": -4}
+          ]
+        },
+        {
+          "height": 42,
+          "cells": [
+            {"text": "채권은 시세 차익을 기대할 수 있는가?", "align": "left", "padding": 13, "fit": true},
+            {"text": "○", "fontSize": 32, "dy": -4},
+            {"text": "○", "fontSize": 32, "dy": -4},
+            {"text": "×", "fontSize": 34, "dy": -3},
+            {"text": "×", "fontSize": 34, "dy": -3},
+            {"text": "○", "fontSize": 32, "dy": -4}
+          ]
+        },
+        {
+          "height": 42,
+          "cells": [
+            {"text": "펀드는 직접 투자 상품에 해당하는가?", "align": "left", "padding": 13, "fit": true},
+            {"text": "×", "fontSize": 34, "dy": -3},
+            {"text": "×", "fontSize": 34, "dy": -3},
+            {"text": "○", "fontSize": 32, "dy": -4},
+            {"text": "×", "fontSize": 34, "dy": -3},
+            {"text": "○", "fontSize": 32, "dy": -4}
+          ]
+        }
+      ],
+      "width": 766,
+      "snap": true
+    }
+  ]
+}

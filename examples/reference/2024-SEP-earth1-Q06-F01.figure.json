@@ -1,0 +1,237 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 429, "height": 339},
+  "description": "2024학년도 9월 지구과학Ⅰ 6번. 가로축 온도와 세로축 깊이를 기준으로 경계 곡선의 좌표를 읽어 보간했다. 깊이는 아래쪽으로 증가한다.",
+  "plot": {"left": 115.5, "right": 420.25, "top": 69.75, "bottom": 330.1},
+  "data": [
+    {
+      "name": "geotherm",
+      "values": [
+        {"temperature": 4.0, "depth": 0.24},
+        {"temperature": 264.3, "depth": 23.8},
+        {"temperature": 572.1, "depth": 51.68},
+        {"temperature": 695.1, "depth": 62.74, "note": "annotationOne"},
+        {"temperature": 905.0, "depth": 81.97},
+        {"temperature": 1176.8, "depth": 106.49},
+        {"temperature": 1295.2, "depth": 118.03},
+        {"temperature": 1330.1, "depth": 125.24}
+      ]
+    },
+    {
+      "name": "rightBoundary",
+      "values": [
+        {"temperature": 26.9, "depth": 0.24},
+        {"temperature": 470.8, "depth": 1.2},
+        {"temperature": 974.2, "depth": 2.64},
+        {"temperature": 1172.2, "depth": 3.61},
+        {"temperature": 1239.7, "depth": 6.49},
+        {"temperature": 1276.3, "depth": 16.59},
+        {"temperature": 1315.8, "depth": 35.34},
+        {"temperature": 1355.8, "depth": 62.26, "note": "annotationTwo"},
+        {"temperature": 1387.3, "depth": 91.11},
+        {"temperature": 1410.2, "depth": 125.24}
+      ]
+    },
+    {
+      "name": "coolBoundary",
+      "values": [
+        {"temperature": 1116.7, "depth": 0.24},
+        {"temperature": 1042.3, "depth": 10.34},
+        {"temperature": 992.6, "depth": 27.64},
+        {"temperature": 975.4, "depth": 45.91},
+        {"temperature": 989.1, "depth": 70.43},
+        {"temperature": 1032.6, "depth": 94.95},
+        {"temperature": 1104.1, "depth": 125.24}
+      ]
+    },
+    {
+      "name": "warmBoundary",
+      "values": [
+        {"temperature": 1116.1, "depth": 0.24},
+        {"temperature": 1201.4, "depth": 13.7},
+        {"temperature": 1314.6, "depth": 35.34},
+        {"temperature": 1433.1, "depth": 61.78},
+        {"temperature": 1541.8, "depth": 93.03},
+        {"temperature": 1624.7, "depth": 125.24}
+      ]
+    },
+    {
+      "name": "annotationOne",
+      "source": "geotherm",
+      "transform": [{"type": "filter", "expr": "datum.note === 'annotationOne'"}]
+    },
+    {
+      "name": "annotationTwo",
+      "source": "rightBoundary",
+      "transform": [{"type": "filter", "expr": "datum.note === 'annotationTwo'"}]
+    }
+  ],
+  "scales": [
+    {"name": "temperature", "type": "linear", "domain": [0, 1744.851], "range": "plotX", "zero": false},
+    {"name": "depth", "type": "linear", "domain": [125.9632, 0], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.15}}}},
+    {
+      "type": "plotGuide",
+      "orient": "top",
+      "scale": "temperature",
+      "parts": {
+        "labels": {"gap": 4.775, "encode": {"fontSize": {"value": 29.7}, "baseline": {"value": "alphabetic"}}},
+        "ticks": {"size": 7, "encode": {"strokeWidth": {"value": 0.85}}}
+      },
+      "step": 500,
+      "excludeEndpoint": "min"
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "depth",
+      "parts": {
+        "labels": {
+          "gap": 6.15,
+          "encode": {"fontSize": {"value": 28.7}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9.2}}
+        },
+        "ticks": {"size": 7, "encode": {"strokeWidth": {"value": 0.85}}}
+      },
+      "values": [50, 100]
+    },
+    {
+      "type": "verticalText",
+      "text": "깊이",
+      "x": 42.025,
+      "y": 177.75,
+      "fontSize": 24.45,
+      "lineHeight": 26.225,
+      "wordGap": 7.8,
+      "suffix": {"text": "(km)", "fontSize": 21.95, "gap": 29.7}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "온도 (℃)"},
+          "x": {"signal": "(range('temperature')[0] + peek(range('temperature'))) / 2"},
+          "y": {"plot": "top", "offset": -35},
+          "fontSize": {"value": 24.825},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -6},
+          "y": {"plot": "top", "offset": -1.45},
+          "fontSize": {"value": 25.675},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "depth", "field": "depth"},
+      "line": {"encode": {"strokeWidth": {"value": 2.5}, "interpolate": {"value": "natural"}}},
+      "from": {"data": "geotherm"}
+    },
+    {
+      "type": "plotSeries",
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "depth", "field": "depth"},
+      "line": {"encode": {"strokeWidth": {"value": 2.5}, "interpolate": {"value": "natural"}}},
+      "from": {"data": "rightBoundary"}
+    },
+    {
+      "type": "plotSeries",
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "depth", "field": "depth"},
+      "line": {
+        "encode": {
+          "strokeWidth": {"value": 1.85},
+          "strokeDash": {"value": [6.54, 3.56]},
+          "stroke": {"value": "#777"},
+          "interpolate": {"value": "natural"}
+        }
+      },
+      "from": {"data": "coolBoundary"}
+    },
+    {
+      "type": "plotSeries",
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "depth", "field": "depth"},
+      "line": {
+        "encode": {
+          "strokeWidth": {"value": 2.35},
+          "strokeDash": {"value": [11.4, 6]},
+          "stroke": {"value": "#777"},
+          "interpolate": {"value": "natural"}
+        }
+      },
+      "from": {"data": "warmBoundary"}
+    },
+    {
+      "type": "rule",
+      "from": {"data": "annotationOne"},
+      "encode": {
+        "update": {
+          "x": {"scale": "temperature", "field": "temperature"},
+          "y": {"scale": "depth", "field": "depth"},
+          "x2": {"scale": "temperature", "field": "temperature", "offset": -24},
+          "y2": {"scale": "depth", "field": "depth", "offset": 19},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "annotationOne"},
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "depth", "field": "depth"},
+      "labels": {
+        "text": {"value": "㉠"},
+        "encode": {
+          "dx": {"value": -37},
+          "dy": {"value": 28},
+          "fontSize": {"value": 26},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {"data": "annotationTwo"},
+      "encode": {
+        "update": {
+          "x": {"scale": "temperature", "field": "temperature"},
+          "y": {"scale": "depth", "field": "depth"},
+          "x2": {"scale": "temperature", "field": "temperature", "offset": -23},
+          "y2": {"scale": "depth", "field": "depth", "offset": 18},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "annotationTwo"},
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "depth", "field": "depth"},
+      "labels": {
+        "text": {"value": "㉡"},
+        "encode": {
+          "dx": {"value": -38.825},
+          "dy": {"value": 28.825},
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    }
+  ]
+}

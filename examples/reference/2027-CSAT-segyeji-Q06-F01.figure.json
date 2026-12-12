@@ -1,0 +1,182 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 337, "height": 448},
+  "description": "2027-CSAT-segyeji-Q06-F01. 2023년 네 지역의 출생률, 사망률과 순 이동률(‰). 눈금 사이 수치는 인쇄된 점의 중심에서 근사했다.",
+  "plot": {"left": 42.9, "top": 39.6, "right": 328, "bottom": 345.3},
+  "data": [
+    {
+      "name": "legendItems",
+      "values": [
+        {"category": "출생률", "x": 56, "y": 401.9},
+        {"category": "사망률", "x": 146.5, "y": 401.9},
+        {"category": "순 이동률", "x": 235.5, "y": 401.9}
+      ]
+    },
+    {
+      "name": "points",
+      "values": [
+        {"region": "(가)", "ratePerThousand": 8.4, "category": "출생률"},
+        {"region": "(가)", "ratePerThousand": 11.1, "category": "사망률"},
+        {"region": "(가)", "ratePerThousand": 1.9, "category": "순 이동률"},
+        {"region": "(나)", "ratePerThousand": 31.1, "category": "출생률"},
+        {"region": "(나)", "ratePerThousand": 7.6, "category": "사망률"},
+        {"region": "(나)", "ratePerThousand": -0.3, "category": "순 이동률"},
+        {"region": "(다)", "ratePerThousand": 13.7, "category": "출생률"},
+        {"region": "(다)", "ratePerThousand": 7.1, "category": "사망률"},
+        {"region": "(다)", "ratePerThousand": -0.55, "category": "순 이동률"},
+        {"region": "(라)", "ratePerThousand": 10.5, "category": "출생률"},
+        {"region": "(라)", "ratePerThousand": 8.5, "category": "사망률"},
+        {"region": "(라)", "ratePerThousand": 4.5, "category": "순 이동률"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "band", "domain": ["(가)", "(나)", "(다)", "(라)"], "range": "plotX"},
+    {"name": "y", "type": "linear", "domain": [-5, 35], "range": "plotY", "zero": false},
+    {
+      "name": "pointGlyph",
+      "type": "ordinal",
+      "domain": {"data": "legendItems", "field": "category"},
+      "range": ["triangle-up", "triangle-up", "circle"]
+    },
+    {
+      "name": "pointTone",
+      "type": "ordinal",
+      "domain": {"data": "legendItems", "field": "category"},
+      "range": ["black", "white", "#b2b2b2"]
+    },
+    {
+      "name": "pointSize",
+      "type": "ordinal",
+      "domain": {"data": "legendItems", "field": "category"},
+      "range": [183, 164, 111]
+    }
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.28}}}},
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 25.5, "encode": {"fontSize": {"value": 21.8}, "baseline": {"value": "alphabetic"}}}},
+      "values": "domain"
+    },
+    {"type": "plotGuide", "scale": "x", "orient": "bottom", "values": "domain", "parts": {"dividers": true}},
+    {"type": "plotGuide", "scale": "y", "orient": "left", "parts": {"grid": true}, "values": [5, 10, 15, 20, 25, 30]},
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "left"},
+          "y": {"scale": "y", "value": 0},
+          "x2": {"plot": "right"},
+          "y2": {"scale": "y", "value": 0},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.84}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 8,
+          "encode": {
+            "fontSize": {"value": 21.5},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 6.67},
+            "text": {"signal": "datum.value<0?'−5':datum.value"}
+          }
+        }
+      },
+      "values": [-5, 0, 5, 10, 15, 20, 25, 30, 35]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 24},
+          "y": {"value": 25},
+          "text": {"value": "(‰)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 329},
+          "y": {"value": 439},
+          "text": {"value": "(2023)"},
+          "fontSize": {"value": 19.4},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 42.8},
+          "y": {"value": 385.7},
+          "x2": {"value": 328.1},
+          "y2": {"value": 417},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {"field": "x"},
+          "y": {"field": "y"},
+          "shape": {"scale": "pointGlyph", "field": "category"},
+          "fill": {"scale": "pointTone", "field": "category"},
+          "size": {"scale": "pointSize", "field": "category"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9}
+        }
+      },
+      "from": {"data": "legendItems"}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"field": "x"},
+          "y": {"field": "y"},
+          "text": {"field": "category"},
+          "fontSize": {"value": 18},
+          "align": {"value": "left"},
+          "dx": {"value": 16},
+          "dy": {"value": 5.4}
+        }
+      },
+      "from": {"data": "legendItems"}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "region", "band": 0.5},
+      "y": {"scale": "y", "field": "ratePerThousand"},
+      "points": {
+        "encode": {
+          "size": {"scale": "pointSize", "field": "category"},
+          "shape": {"scale": "pointGlyph", "field": "category"},
+          "fill": {"scale": "pointTone", "field": "category"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:grid": {"stroke": "black", "strokeWidth": 0.89, "strokeDash": [3.8, 2.5]}}}
+}

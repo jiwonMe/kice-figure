@@ -1,0 +1,209 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 760, "height": 368},
+  "description": "2027-JUN-hangukji-Q10-F01. 화성암·퇴적암·변성암의 구성과 지질 유산에 관한 설명. 비율은 20% 단위의 눈금에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 47.3, "right": 238.7, "top": 39.7, "bottom": 261.7},
+  "data": [
+    {
+      "name": "ages",
+      "values": [
+        {"rock": "화성암", "A": 15, "B": 85, "C": 0, "고생대": 0},
+        {"rock": "퇴적암", "A": 7, "B": 56, "C": 0, "고생대": 37},
+        {"rock": "변성암", "A": 0, "B": 0, "C": 100, "고생대": 0}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "rock",
+      "type": "band",
+      "domain": {"data": "ages", "field": "rock"},
+      "range": "plotX",
+      "paddingInner": 0.495,
+      "paddingOuter": 0.2475
+    },
+    {"name": "share", "type": "linear", "domain": [0, 100], "range": "plotY"},
+    {"name": "top", "type": "ordinal", "domain": ["A", "B"], "range": ["#3f3f3f", "#999"]},
+    {"name": "lower", "type": "ordinal", "domain": ["C", "고생대"], "range": ["white", "white"]}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.25}}}},
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "share",
+      "parts": {
+        "labels": {"gap": 7, "encode": {"fontSize": {"value": 21}}},
+        "grid": {"encode": {"strokeDash": {"value": [4, 2]}, "stroke": {"value": "#444"}, "strokeWidth": {"value": 0.7}}}
+      },
+      "step": 20
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 25},
+          "y": {"value": 18},
+          "text": {"value": "(%)"},
+          "fontSize": {"value": 19},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "rock",
+      "parts": {"labels": {"gap": 8, "encode": {"fontSize": {"value": 19.5}}}},
+      "values": "domain"
+    },
+    {
+      "type": "barSeries",
+      "from": {"data": "ages"},
+      "category": {"scale": "rock", "field": "rock"},
+      "valueScale": "share",
+      "series": [
+        {"field": "고생대", "fill": "white"},
+        {"field": "B", "fill": "#999"},
+        {"field": "A", "fill": "#3f3f3f"},
+        {"field": "C", "fill": "white", "pattern": {"type": "hatch", "spacing": 7, "angle": 45, "strokeWidth": 0.95}}
+      ],
+      "stroke": "#161616",
+      "strokeWidth": 0.85
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 255.5},
+          "y": {"value": 26.8},
+          "width": {"value": 495.8},
+          "height": {"value": 331.6},
+          "fill": {"value": "transparent"},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 261},
+          "y": {"value": 50},
+          "text": {"value": "○ 고성 덕명리 공룡과 새 발자국 화석 산지는 ㉠ 경상 누층군에서\n   다수의 화석이 발견되는 곳으로 당시의 자연환경 및 공룡의\n   활동상 등에 대한 정보를 간직하고 있다."},
+          "fontSize": {"value": 17.1},
+          "align": {"value": "left"},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 30},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 261},
+          "y": {"value": 163},
+          "text": {
+            "value": "○ 경주 불국사 다보탑은 ㉡ 화강암을 재료로 하여 4각, 8각, 원 등\n   목조 건축의 복잡한 구조를 짜임새 있게 구성한 통일 신라 시대\n   석조 문화유산의 정수를 보여 주고 있다."
+          },
+          "fontSize": {"value": 17.1},
+          "align": {"value": "left"},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 30},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 261},
+          "y": {"value": 277},
+          "text": {"value": "○ 제주 동자복은 지역에서 쉽게 구할 수 있는 ㉢ 현무암으로 조각\n   되었으며 돌모자를 쓰고 자비로운 모습을 한 채 서서 마을을 지키는\n   수호신 역할을 하고 있다."},
+          "fontSize": {"value": 17.1},
+          "align": {"value": "left"},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 30},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 600},
+          "y": {"value": 62},
+          "x2": {"value": 681},
+          "y2": {"value": 62},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 455},
+          "y": {"value": 175},
+          "x2": {"value": 506},
+          "y2": {"value": 175},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 600},
+          "y": {"value": 289},
+          "x2": {"value": 670},
+          "y2": {"value": 289},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "swatchLegend",
+      "fillScale": "top",
+      "name": "topKeys",
+      "x": 66,
+      "y": 317,
+      "direction": "horizontal",
+      "step": 63.5,
+      "symbol": {"width": 27.5, "height": 17.5},
+      "label": {"fontSize": 21, "gap": 6}
+    },
+    {
+      "type": "swatchLegend",
+      "fillScale": "lower",
+      "name": "lowerKeys",
+      "x": 66,
+      "y": 346.5,
+      "direction": "horizontal",
+      "step": 63.5,
+      "symbol": {"width": 27.5, "height": 17.5},
+      "label": {"fontSize": 21, "gap": 6}
+    },
+    {
+      "type": "hatch",
+      "spacing": 7,
+      "angle": 45,
+      "strokeWidth": 0.95,
+      "targets": ["lowerKeys"],
+      "where": {"field": "value", "equal": "C"}
+    }
+  ]
+}

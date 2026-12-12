@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 534, "height": 336},
+  "description": "2024-JUN-physics1-Q03-F02 · 파장의 수치는 눈금과 선 중심에서 판독한 근삿값이다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "lines",
+      "values": [
+        {"wavelength": 441.1},
+        {"wavelength": 491.8},
+        {"wavelength": 662},
+        {"wavelength": 1287.9, "label": "㉠"},
+        {"wavelength": 1876.9},
+        {"wavelength": 4058.2, "label": "㉡"}
+      ]
+    },
+    {"name": "identified", "source": "lines", "transform": [{"type": "filter", "expr": "isValid(datum.label)"}]}
+  ],
+  "scales": [{"name": "wavelength", "type": "linear", "domain": [300, 4500], "range": "plotX", "zero": false}],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"fill": {"value": "black"}, "strokeOpacity": {"value": 0}}}},
+    {
+      "type": "plotGuide",
+      "scale": "wavelength",
+      "orient": "top",
+      "values": {"data": "lines", "field": "wavelength"},
+      "parts": {"grid": {"name": "linesOnBand", "encode": {"stroke": {"value": "white"}, "strokeWidth": {"value": 1.45}}}}
+    },
+    {
+      "type": "text",
+      "name": "identifications",
+      "from": {"data": "identified"},
+      "encode": {
+        "update": {
+          "text": {"field": "label"},
+          "x": {"scale": "wavelength", "field": "wavelength"},
+          "y": {"plot": "bottom", "offset": 29},
+          "align": {"value": "center"},
+          "fontSize": {"value": 30.5}
+        }
+      }
+    },
+    {
+      "type": "group",
+      "plot": {"left": {"signal": "range('wavelength')[0]"}, "right": {"signal": "peek(range('wavelength'))"}, "top": 200.1},
+      "marks": [
+        {"type": "plotAxis", "orient": "top"},
+        {
+          "type": "plotGuide",
+          "orient": "top",
+          "scale": "wavelength",
+          "values": [300, 1000, 2000, 3000, 4000, 4500],
+          "parts": {
+            "ticks": {"size": -8},
+            "labels": {"gap": 16.4, "encode": {"fontSize": {"value": 24.5}, "baseline": {"value": "alphabetic"}}}
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "unit",
+      "encode": {
+        "update": {
+          "text": {"value": "파장(nm)"},
+          "x": {"value": 523.4},
+          "y": {"value": 155},
+          "fontSize": {"value": 23.5},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 275},
+          "y": {"value": 319},
+          "fontSize": {"value": 31.5},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 43.6654, "right": 500, "top": 209, "bottom": 248}
+}

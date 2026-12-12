@@ -1,0 +1,151 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 393, "height": 411},
+  "description": "2027-JUN-physics1-Q15-F02. 물리학Ⅰ (나). 시간 t/t₀에 따른 두 자기장의 값(B₀ 단위). Ⅱ의 음의 값은 시간축 아래에 그렸다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 115, "right": 341, "top": 70.5, "bottom": 260.3},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"strokeDash": [5, 3], "strokeWidth": 1, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {"name": "guides", "values": [{"timeInT0": 2, "fieldInB0": 3}, {"timeInT0": 2, "fieldInB0": -1}]},
+    {
+      "name": "fieldI",
+      "values": [
+        {"timeInT0": 0, "fieldInB0": 3},
+        {"timeInT0": 2, "fieldInB0": 3},
+        {"timeInT0": 4, "fieldInB0": 0}
+      ]
+    },
+    {
+      "name": "fieldII",
+      "values": [
+        {"timeInT0": 0, "fieldInB0": 0},
+        {"timeInT0": 2, "fieldInB0": -1},
+        {"timeInT0": 4, "fieldInB0": 0}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeInT0", "type": "linear", "domain": [0, 4], "range": "plotX", "zero": false},
+    {"name": "fieldInB0", "type": "linear", "domain": [0, 3], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "timeInT0",
+      "y": "fieldInB0",
+      "projections": {"bottom": true, "left": true}
+    },
+    {"type": "plotSeries", "from": {"data": "fieldI"}, "x": "timeInT0", "y": "fieldInB0", "line": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "fieldII"},
+      "x": "timeInT0",
+      "y": "fieldInB0",
+      "line": {"encode": {"strokeDash": {"value": [10, 6]}}}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 50.5, "start": 83},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "자기장", "dx": -12, "dy": 20, "fontSize": 23}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 42},
+      "arrow": true,
+      "orient": "bottom",
+      "title": {"text": "𝑡", "dx": -6, "dy": 28}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "−𝐵_0"},
+          "x": {"plot": "left", "offset": -5},
+          "y": {"scale": "fieldInB0", "value": -1, "offset": 9},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -5},
+          "y": {"scale": "fieldInB0", "value": 0, "offset": 9},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "3𝐵_0"},
+          "x": {"plot": "left", "offset": -5},
+          "y": {"scale": "fieldInB0", "value": 3, "offset": 9},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "timeInT0",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝑡_0'"}, "baseline": {"value": "alphabetic"}},
+          "gap": 28
+        }
+      },
+      "values": [2, 4]
+    },
+    {"type": "plotGuide", "scale": "timeInT0", "orient": "bottom", "parts": {"ticks": {"size": 8}}, "values": [4]},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "Ⅰ"},
+          "x": {"scale": "timeInT0", "value": 3},
+          "y": {"scale": "fieldInB0", "value": 1.8},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "Ⅱ"},
+          "x": {"scale": "timeInT0", "value": 3},
+          "y": {"scale": "fieldInB0", "value": -1},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 225},
+          "y": {"value": 394},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

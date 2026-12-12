@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 9월 생활과 윤리 18번. 세 기준의 낮음·높음을 조합한 입장 후보를 표시한다.",
+  "page": {"width": 723, "height": 273},
+  "data": [
+    {
+      "name": "candidates",
+      "values": [
+        {"xScore": 0, "yScore": 1, "zScore": 1, "candidate": "㉠"},
+        {"xScore": 0, "yScore": 0, "zScore": 1, "candidate": "㉡"},
+        {"xScore": 1, "yScore": 0, "zScore": 1, "candidate": "㉢", "dx": 21},
+        {"xScore": 0, "yScore": 1, "zScore": 0, "candidate": "㉣"},
+        {"xScore": 1, "yScore": 0, "zScore": 0, "candidate": "㉤"}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "ordinalCube",
+      "x": 126.25,
+      "y": 233.75,
+      "size": 100.9,
+      "depthX": 50.5,
+      "depthY": 39.95,
+      "from": {"data": "candidates"},
+      "xField": "xScore",
+      "yField": "yScore",
+      "zField": "zScore",
+      "labelField": "candidate",
+      "dxField": "dx",
+      "fontSize": 20.7,
+      "legend": {
+        "x": 310.5,
+        "y": 110,
+        "width": 401,
+        "height": 101,
+        "criteria": {"x": "통일의 경제적 효과를 강조하는 정도", "y": "통일을 통한 인도적 가치의 실현을 강조하는 정도", "z": "통일이 국제 평화에 기여함을 강조하는 정도"},
+        "fontSize": 20.238,
+        "lineHeight": 25,
+        "indent": 57.2,
+        "padding": 6.2,
+        "paddingY": 9.44
+      }
+    }
+  ]
+}

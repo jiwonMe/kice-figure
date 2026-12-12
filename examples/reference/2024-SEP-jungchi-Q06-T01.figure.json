@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-SEP-jungchi-Q06-T01. 지방 자치 제도 (가)~(다)에 해당하는 사례. 원문의 익명 지역 표시는 도형 문자로, 어절 간격은 인쇄체로 근사했다.",
+  "page": {"width": 780, "height": 332},
+  "marks": [
+    {
+      "type": "table",
+      "x": 7.5,
+      "y": 5.5,
+      "fontSize": 25.2,
+      "lineHeight": 32,
+      "columns": [{"width": 79}, {"width": 687}],
+      "rowHeight": 104,
+      "rows": [
+        {"height": 39, "cells": ["제도", "해당 사례"]},
+        {
+          "cells": [
+            "(가)",
+            {
+              "text": "○○군 하수 처리장에서 발생하는 악취로 주민 생활의 불편이 가중\n되고 있다. ○○군 주민들은 하수 처리장 악취 방지를 위한 조례 제정을\n청구하기 위해 주민들의 서명을 받기 시작했다.",
+              "align": "left",
+              "padding": 7,
+              "fit": true
+            }
+          ]
+        },
+        {
+          "cells": [
+            "(나)",
+            {
+              "text": "△△시장은 쓰레기 소각장 건설이 주민들의 반대에 부딪히자 쓰레기\n소각장 건설 여부를 주민 투표로 결정하기로 했다. 주민 투표에서\n주민들의 과반수가 반대하여 쓰레기 소각장 건설은 무산되었다.",
+              "align": "left",
+              "padding": 7,
+              "fit": true
+            }
+          ]
+        },
+        {
+          "height": 72,
+          "cells": [
+            "(다)",
+            {
+              "text": "□□도 의회 지역구 의원 A는 대규모 산업 단지 유치 과정에서 비리에\n연루되었다는 이유로 주민 투표를 통해 임기 중에 해임되었다.",
+              "align": "left",
+              "padding": 7,
+              "fit": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

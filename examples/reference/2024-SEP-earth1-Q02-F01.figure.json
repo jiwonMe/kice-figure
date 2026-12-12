@@ -1,0 +1,269 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 345, "height": 351},
+  "description": "2024-SEP-earth1-Q02-F01. 분광형과 광도에 따른 네 별 집단의 분포. 띠의 상하 한계는 분광형 간격 및 세로축 높이에 대한 상대값으로 근사했다.",
+  "plot": {"left": 41.8, "top": 11.5, "right": 335.9, "bottom": 275.8},
+  "data": [
+    {
+      "name": "first",
+      "values": [
+        {"spectralIndex": 1.33, "lower": 0.826, "upper": 0.835},
+        {"spectralIndex": 1.45, "lower": 0.798, "upper": 0.842},
+        {"spectralIndex": 2.2, "lower": 0.766, "upper": 0.829},
+        {"spectralIndex": 3.45, "lower": 0.736, "upper": 0.805},
+        {"spectralIndex": 5.35, "lower": 0.72, "upper": 0.795},
+        {"spectralIndex": 6.2, "lower": 0.735, "upper": 0.786},
+        {"spectralIndex": 6.44, "lower": 0.76, "upper": 0.768}
+      ]
+    },
+    {
+      "name": "second",
+      "values": [
+        {"spectralIndex": 4, "lower": 0.512, "upper": 0.518},
+        {"spectralIndex": 4.14, "lower": 0.5, "upper": 0.548},
+        {"spectralIndex": 4.65, "lower": 0.51, "upper": 0.58},
+        {"spectralIndex": 5.65, "lower": 0.553, "upper": 0.621},
+        {"spectralIndex": 6.65, "lower": 0.616, "upper": 0.657},
+        {"spectralIndex": 6.88, "lower": 0.637, "upper": 0.647}
+      ]
+    },
+    {
+      "name": "third",
+      "values": [
+        {"spectralIndex": 0.25, "lower": 0.76, "upper": 0.78},
+        {"spectralIndex": 0.55, "lower": 0.682, "upper": 0.758},
+        {"spectralIndex": 1.2, "lower": 0.56, "upper": 0.66},
+        {"spectralIndex": 2.1, "lower": 0.465, "upper": 0.56},
+        {"spectralIndex": 3.05, "lower": 0.398, "upper": 0.495},
+        {"spectralIndex": 4, "lower": 0.34, "upper": 0.44},
+        {"spectralIndex": 5, "lower": 0.275, "upper": 0.38},
+        {"spectralIndex": 5.65, "lower": 0.207, "upper": 0.32},
+        {"spectralIndex": 6, "lower": 0.136, "upper": 0.263},
+        {"spectralIndex": 6.4, "lower": 0.055, "upper": 0.135},
+        {"spectralIndex": 6.47, "lower": 0.07, "upper": 0.093}
+      ]
+    },
+    {
+      "name": "fourth",
+      "values": [
+        {"spectralIndex": 1.33, "lower": 0.128, "upper": 0.135},
+        {"spectralIndex": 1.6, "lower": 0.098, "upper": 0.15},
+        {"spectralIndex": 2.35, "lower": 0.067, "upper": 0.14},
+        {"spectralIndex": 3.27, "lower": 0.042, "upper": 0.1},
+        {"spectralIndex": 3.58, "lower": 0.044, "upper": 0.079},
+        {"spectralIndex": 3.68, "lower": 0.051, "upper": 0.06}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 7], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"ticks": {"size": 6.4}},
+      "step": 1,
+      "interior": true
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "gap": 28.4,
+          "encode": {
+            "fontSize": {"value": 28.3},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "['O','B','A','F','G','K','M'][floor(datum.value)]"}
+          }
+        }
+      },
+      "values": [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5]
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 23},
+          "y": {"value": 44.6},
+          "x2": {"value": 23},
+          "y2": {"value": 19},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.23}
+        }
+      }
+    },
+    {"type": "arrowhead", "x": 23, "y": 12, "direction": "up", "length": 14, "width": 9, "shape": "curved"},
+    {"type": "verticalText", "text": "광도", "x": 23, "y": 70, "fontSize": 24.1, "lineHeight": 23},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 188},
+          "y": {"value": 336},
+          "text": {"value": "분광형"},
+          "fontSize": {"value": 24.8},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "area",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "field": "spectralIndex"},
+          "y": {"scale": "y", "field": "upper"},
+          "y2": {"scale": "y", "field": "lower"},
+          "fill": {"value": "#b2b2b2"},
+          "interpolate": {"value": "monotone"}
+        }
+      },
+      "from": {"data": "first"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 214},
+          "y": {"value": 48},
+          "x2": {"scale": "x", "value": 3.6},
+          "y2": {"scale": "y", "value": 0.8},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.81}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 241},
+          "y": {"value": 44},
+          "text": {"value": "(가)"},
+          "fontSize": {"value": 29.2},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "area",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "field": "spectralIndex"},
+          "y": {"scale": "y", "field": "upper"},
+          "y2": {"scale": "y", "field": "lower"},
+          "fill": {"value": "#b2b2b2"},
+          "interpolate": {"value": "monotone"}
+        }
+      },
+      "from": {"data": "second"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 233},
+          "y": {"value": 109},
+          "x2": {"scale": "x", "value": 5.1},
+          "y2": {"scale": "y", "value": 0.59},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.81}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 205},
+          "y": {"value": 115},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 29.2},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "area",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "field": "spectralIndex"},
+          "y": {"scale": "y", "field": "upper"},
+          "y2": {"scale": "y", "field": "lower"},
+          "fill": {"value": "#b2b2b2"},
+          "interpolate": {"value": "monotone"}
+        }
+      },
+      "from": {"data": "third"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 148},
+          "y": {"value": 182},
+          "x2": {"scale": "x", "value": 3.05},
+          "y2": {"scale": "y", "value": 0.393},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.81}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 119},
+          "y": {"value": 194},
+          "text": {"value": "(다)"},
+          "fontSize": {"value": 29.2},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "area",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "field": "spectralIndex"},
+          "y": {"scale": "y", "field": "upper"},
+          "y2": {"scale": "y", "field": "lower"},
+          "fill": {"value": "#b2b2b2"},
+          "interpolate": {"value": "monotone"}
+        }
+      },
+      "from": {"data": "fourth"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 180},
+          "y": {"value": 236},
+          "x2": {"scale": "x", "value": 2.84},
+          "y2": {"scale": "y", "value": 0.118},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.81}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 207},
+          "y": {"value": 238},
+          "text": {"value": "(라)"},
+          "fontSize": {"value": 29.2},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 381, "height": 312},
+  "description": "2026-SEP-earth1-Q15-F01. P와 수온 편차의 두 집단. 좌표는 가로축 범위와 수온 편차의 양·음 범위에 대한 상대값으로 근사하고 집단 범위를 타원으로 표시했다.",
+  "plot": {"left": 116.7, "top": 14.3, "right": 372.6, "bottom": 268},
+  "data": [
+    {
+      "name": "clusters",
+      "values": [
+        {"relativeP": 0.716, "temperatureAnomaly": 0.496, "label": "A", "dx": -25, "dy": -22},
+        {"relativeP": 0.262, "temperatureAnomaly": -0.48, "label": "B", "dx": -24, "dy": -23}
+      ]
+    },
+    {
+      "name": "points",
+      "values": [
+        {"relativeP": 0.793, "temperatureAnomaly": 0.74},
+        {"relativeP": 0.813, "temperatureAnomaly": 0.685},
+        {"relativeP": 0.844, "temperatureAnomaly": 0.63},
+        {"relativeP": 0.817, "temperatureAnomaly": 0.51},
+        {"relativeP": 0.77, "temperatureAnomaly": 0.59},
+        {"relativeP": 0.746, "temperatureAnomaly": 0.61},
+        {"relativeP": 0.698, "temperatureAnomaly": 0.62},
+        {"relativeP": 0.685, "temperatureAnomaly": 0.54},
+        {"relativeP": 0.711, "temperatureAnomaly": 0.47},
+        {"relativeP": 0.746, "temperatureAnomaly": 0.39},
+        {"relativeP": 0.77, "temperatureAnomaly": 0.415},
+        {"relativeP": 0.771, "temperatureAnomaly": 0.494},
+        {"relativeP": 0.627, "temperatureAnomaly": 0.49},
+        {"relativeP": 0.662, "temperatureAnomaly": 0.425},
+        {"relativeP": 0.59, "temperatureAnomaly": 0.394},
+        {"relativeP": 0.636, "temperatureAnomaly": 0.36},
+        {"relativeP": 0.599, "temperatureAnomaly": 0.29},
+        {"relativeP": 0.666, "temperatureAnomaly": 0.286},
+        {"relativeP": 0.341, "temperatureAnomaly": -0.24},
+        {"relativeP": 0.393, "temperatureAnomaly": -0.28},
+        {"relativeP": 0.373, "temperatureAnomaly": -0.33},
+        {"relativeP": 0.38, "temperatureAnomaly": -0.397},
+        {"relativeP": 0.359, "temperatureAnomaly": -0.468},
+        {"relativeP": 0.315, "temperatureAnomaly": -0.4},
+        {"relativeP": 0.299, "temperatureAnomaly": -0.512},
+        {"relativeP": 0.314, "temperatureAnomaly": -0.565},
+        {"relativeP": 0.267, "temperatureAnomaly": -0.36},
+        {"relativeP": 0.232, "temperatureAnomaly": -0.48},
+        {"relativeP": 0.205, "temperatureAnomaly": -0.421},
+        {"relativeP": 0.267, "temperatureAnomaly": -0.621},
+        {"relativeP": 0.215, "temperatureAnomaly": -0.69},
+        {"relativeP": 0.203, "temperatureAnomaly": -0.58},
+        {"relativeP": 0.15, "temperatureAnomaly": -0.52},
+        {"relativeP": 0.148, "temperatureAnomaly": -0.615},
+        {"relativeP": 0.148, "temperatureAnomaly": -0.69}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [-1, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.33}}}},
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "left"},
+          "y": {"scale": "y", "value": 0},
+          "x2": {"plot": "right"},
+          "y2": {"scale": "y", "value": 0},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.15},
+          "strokeDash": {"value": [4.65, 2.9]}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 112.5},
+          "y": {"value": 151},
+          "text": {"value": "0"},
+          "fontSize": {"value": 27},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 98},
+          "y": {"value": 28},
+          "text": {"value": "(+)"},
+          "fontSize": {"value": 18.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 98},
+          "y": {"value": 267},
+          "text": {"value": "(−)"},
+          "fontSize": {"value": 18.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {"type": "verticalText", "text": "수온 편차", "x": 57, "y": 93, "fontSize": 24, "lineHeight": 23.6, "wordGap": 10},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 57},
+          "y": {"value": 205},
+          "text": {"value": "(상댓값)"},
+          "fontSize": {"value": 23.3},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 325},
+          "y": {"value": 296},
+          "text": {"value": "*P*"},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 337},
+          "y": {"value": 286.2},
+          "x2": {"value": 364},
+          "y2": {"value": 286.2},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.94}
+        }
+      }
+    },
+    {"type": "arrowhead", "x": 371, "y": 286.2, "direction": "right", "length": 11, "width": 7.6, "shape": "curved"},
+    {
+      "type": "plotSeries",
+      "from": {"data": "clusters"},
+      "x": {"scale": "x", "field": "relativeP"},
+      "y": {"scale": "y", "field": "temperatureAnomaly"},
+      "points": {
+        "encode": {
+          "size": {"value": 9409},
+          "shape": {"value": "M-1,0 A1,0.46 0 1,1 1,0 A1,0.46 0 1,1 -1,0 Z"},
+          "angle": {"value": -39},
+          "fill": {"value": "#cbcbcb"}
+        }
+      },
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"field": "dx"},
+          "dy": {"field": "dy"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "relativeP"},
+      "y": {"scale": "y", "field": "temperatureAnomaly"},
+      "points": {"encode": {"size": {"value": 35}}}
+    }
+  ]
+}

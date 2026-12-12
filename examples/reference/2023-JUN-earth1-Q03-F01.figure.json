@@ -166,7 +166,7 @@
       "encode": {
         "update": {
           "baseline": {"value": "alphabetic"},
-          "font": {"signal": "datum.value === '㉡' ? 'SM JMyungJo Std' : 'AppleGothic'"},
+          "font": [{"test": "datum.value === '㉡'", "value": "SM JMyungJo Std"}, {"value": "kice:gothic"}],
           "fontSize": {"signal": "datum.value === '㉡' ? 30.3 : 23.2"},
           "dy": {"signal": "datum.value === '㉡' ? 7.2 : 8.45"}
         }
@@ -209,7 +209,7 @@
           "y": {"value": 243.1},
           "fontSize": {"value": 23.5},
           "align": {"value": "right"},
-          "font": {"value": "AppleGothic"}
+          "font": {"value": "kice:gothic"}
         }
       }
     },

@@ -1,0 +1,171 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 675, "height": 426},
+  "description": "2027-SEP-earth2-Q08-F01. 하루 동안 매시 풍향과 A 시기(10~14시). 북쪽을 기준으로 시계 방향의 각도를 눈금에서 근사했다.",
+  "plot": {"left": 72.45, "top": 24.45, "right": 651.7, "bottom": 353.7},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"hour": 0, "windDirectionDeg": 334},
+        {"hour": 1, "windDirectionDeg": 339},
+        {"hour": 2, "windDirectionDeg": 340},
+        {"hour": 3, "windDirectionDeg": 351},
+        {"hour": 4, "windDirectionDeg": 331},
+        {"hour": 5, "windDirectionDeg": 360},
+        {"hour": 6, "windDirectionDeg": 339},
+        {"hour": 7, "windDirectionDeg": 23},
+        {"hour": 8, "windDirectionDeg": 113.5},
+        {"hour": 9, "windDirectionDeg": 112},
+        {"hour": 10, "windDirectionDeg": 153},
+        {"hour": 11, "windDirectionDeg": 128},
+        {"hour": 12, "windDirectionDeg": 132},
+        {"hour": 13, "windDirectionDeg": 112.5},
+        {"hour": 14, "windDirectionDeg": 134},
+        {"hour": 15, "windDirectionDeg": 167.5},
+        {"hour": 16, "windDirectionDeg": 254.5},
+        {"hour": 17, "windDirectionDeg": 309.5},
+        {"hour": 18, "windDirectionDeg": 321},
+        {"hour": 19, "windDirectionDeg": 7},
+        {"hour": 20, "windDirectionDeg": 345},
+        {"hour": 21, "windDirectionDeg": 342},
+        {"hour": 22, "windDirectionDeg": 336},
+        {"hour": 23, "windDirectionDeg": 339},
+        {"hour": 24, "windDirectionDeg": 341}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 24], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 360], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "value": 10},
+          "y": {"plot": "top"},
+          "x2": {"scale": "x", "value": 14},
+          "y2": {"plot": "bottom"},
+          "strokeWidth": {"value": 0},
+          "fill": {"value": "#d7d7d7"}
+        }
+      }
+    },
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.15}}}},
+    {"type": "plotGuide", "scale": "x", "orient": "bottom", "parts": {"grid": true}, "step": 3, "interior": true},
+    {"type": "plotGuide", "scale": "y", "orient": "left", "parts": {"grid": true}, "step": 90, "interior": true},
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"ticks": {"size": 7.65}},
+      "step": 1,
+      "interior": true
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 25.3, "encode": {"fontSize": {"value": 27.7}, "baseline": {"value": "alphabetic"}}}},
+      "values": [0, 3, 6, 9, 12, 15, 18, 21, 24]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 6,
+          "encode": {
+            "fontSize": {"value": 24},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 7.6},
+            "text": {"signal": "['북','동','남','서','북'][datum.value/90]"}
+          }
+        }
+      },
+      "values": [0, 90, 180, 270, 360]
+    },
+    {"type": "verticalText", "text": "풍향", "x": 20.2, "y": 186, "fontSize": 23.5, "lineHeight": 23},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 362},
+          "y": {"value": 410.8},
+          "text": {"value": "시간(시)"},
+          "fontSize": {"value": 24.8},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "value": 10, "offset": 7},
+          "y": {"value": 320.3},
+          "x2": {"scale": "x", "value": 14, "offset": -7},
+          "y2": {"value": 320.3},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.18}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"scale": "x", "value": 10},
+      "y": 320.3,
+      "direction": "left",
+      "length": 11.7,
+      "width": 7.2,
+      "shape": "curved"
+    },
+    {
+      "type": "arrowhead",
+      "x": {"scale": "x", "value": 14},
+      "y": 320.3,
+      "direction": "right",
+      "length": 11.7,
+      "width": 7.2,
+      "shape": "curved"
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "value": 12},
+          "y": {"value": 312.5},
+          "text": {"value": "A 시기"},
+          "fontSize": {"value": 24.5},
+          "align": {"value": "center"},
+          "stroke": {"value": "white"},
+          "strokeWidth": {"value": 3}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "value": 12},
+          "y": {"value": 312.5},
+          "text": {"value": "A 시기"},
+          "fontSize": {"value": 24.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "hour"},
+      "y": {"scale": "y", "field": "windDirectionDeg"},
+      "points": {"encode": {"size": {"value": 85}}}
+    }
+  ],
+  "config": {"style": {"kice:grid": {"stroke": "black", "strokeWidth": 0.98, "strokeDash": [4.65, 2.9]}}}
+}

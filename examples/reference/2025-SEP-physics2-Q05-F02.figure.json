@@ -1,0 +1,142 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 519, "height": 303},
+  "description": "2025-SEP-physics2-Q05-F02 · 운동 에너지는 짝수 배의 t₀에서 0, 홀수 배의 t₀에서 E₀가 된다. 오른쪽 끝 시각은 원본에서 읽었다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "trace",
+      "transform": [
+        {
+          "type": "wave",
+          "start": 0,
+          "end": 5.43,
+          "period": 2,
+          "amplitude": -0.5,
+          "offset": 0.5,
+          "as": ["time", "kineticEnergy"]
+        }
+      ]
+    },
+    {"name": "peaks", "values": [{"time": 1}, {"time": 3}, {"time": 5}]}
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": {"data": "trace", "field": "time"}, "range": "plotX", "zero": false},
+    {"name": "ordinate", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "orient": "bottom", "arrow": true, "extend": {"end": 43.0996}},
+    {"type": "plotAxis", "orient": "left", "arrow": true, "extend": {"end": 78.64, "start": 0}},
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "time",
+      "parts": {
+        "ticks": {"size": 8},
+        "labels": {
+          "gap": 23.7,
+          "encode": {
+            "fontSize": {"value": 31},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "(datum.value === 1 ? '' : datum.value) + '*t*_0'"}
+          }
+        }
+      },
+      "step": 1,
+      "excludeEndpoint": "min"
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "ordinate",
+      "values": [1],
+      "parts": {
+        "grid": {"style": "horizontalGrid"},
+        "labels": {
+          "gap": 6,
+          "encode": {
+            "fontSize": {"value": 28},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 5},
+            "text": {"signal": "'*E*_0'"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "peaks"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "ordinate", "value": 1},
+      "projections": {"bottom": {"style": "verticalGrid"}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "trace"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "ordinate", "field": "kineticEnergy"},
+      "line": {"name": "traceLine", "encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 2.7}}}
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -11.3},
+          "y": {"plot": "bottom", "offset": 22.95},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": ["운동", "에너지"]},
+          "x": {"plot": "left", "offset": -39.3},
+          "y": {"plot": "top", "offset": -61.04},
+          "fontSize": {"value": 23.5},
+          "align": {"value": "center"},
+          "lineHeight": {"value": 27}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "horizontalTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "시간"},
+          "x": {"plot": "right", "offset": 19.9996},
+          "y": {"plot": "bottom", "offset": 24.95},
+          "fontSize": {"value": 24.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 288.6},
+          "y": {"value": 287},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 108, "right": 468.5004, "bottom": 216.05, "top": 118.74},
+  "config": {
+    "style": {
+      "horizontalGrid": {"stroke": "black", "strokeWidth": 0.85, "strokeDash": [4.65, 2.85], "strokeDashOffset": 4.44},
+      "verticalGrid": {"stroke": "black", "strokeWidth": 0.85, "strokeDash": [4.66, 2.86], "strokeDashOffset": 2.66}
+    }
+  }
+}

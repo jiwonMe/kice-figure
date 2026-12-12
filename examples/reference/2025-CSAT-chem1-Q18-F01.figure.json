@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 471, "height": 150},
+  "description": "2025-CSAT-chem1-Q18-F01 · 각 성분의 인쇄 분수로 부채꼴과 분수 라벨을 배치한다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "composition",
+      "values": [{"numerator": 1, "denominator": 5}, {"numerator": 1, "denominator": 5}, {"numerator": 3, "denominator": 5}],
+      "transform": [{"type": "formula", "as": "share", "expr": "datum.numerator / datum.denominator"}]
+    },
+    {"name": "edges", "values": [{"position": 1.5}]},
+    {"name": "panels", "values": [{"panel": "왼쪽"}, {"panel": "가운데", "empty": true}, {"panel": "오른쪽"}]},
+    {"name": "filledPanels", "source": "panels", "transform": [{"type": "filter", "expr": "!datum.empty"}]}
+  ],
+  "scales": [
+    {"name": "panels", "type": "point", "domain": {"data": "panels", "field": "panel"}, "range": [74, 397]},
+    {
+      "name": "labelRadius",
+      "type": "linear",
+      "domain": {"data": "composition", "field": "share"},
+      "range": [0.7, 0.355],
+      "zero": false,
+      "clamp": true
+    }
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "panels",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {"dividers": {"name": "dividersRules", "encode": {"strokeWidth": {"value": 0.9}}}}
+    },
+    {
+      "type": "rule",
+      "name": "edgesRules",
+      "from": {"data": "edges"},
+      "encode": {
+        "update": {
+          "y": {"field": "position"},
+          "x": {"value": 0},
+          "x2": {"signal": "width"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9}
+        }
+      }
+    },
+    {
+      "type": "group",
+      "name": "pies",
+      "from": {"data": "filledPanels"},
+      "encode": {"update": {"x": {"scale": "panels", "field": "panel"}}},
+      "data": [
+        {
+          "name": "slices",
+          "source": "composition",
+          "transform": [
+            {
+              "type": "pie",
+              "field": "share",
+              "polar": {
+                "x": 0,
+                "y": {"signal": "centerY"},
+                "radius": {"signal": "radius"},
+                "anchors": [{"at": {"signal": "scale('labelRadius', datum.share)"}, "as": ["labelX", "labelY"]}]
+              }
+            }
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "type": "arc",
+          "name": "sectors",
+          "from": {"data": "slices"},
+          "encode": {
+            "update": {
+              "y": {"signal": "centerY"},
+              "outerRadius": {"signal": "radius"},
+              "startAngle": {"field": "startAngle"},
+              "endAngle": {"field": "endAngle"},
+              "fill": {"value": "white"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 1.3}
+            }
+          }
+        },
+        {
+          "type": "arc",
+          "name": "perimeter",
+          "encode": {
+            "update": {
+              "y": {"signal": "centerY"},
+              "outerRadius": {"signal": "radius"},
+              "startAngle": {"value": 0},
+              "endAngle": {"signal": "2*PI"},
+              "fill": {"value": null},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 1.7}
+            }
+          }
+        },
+        {
+          "type": "fraction",
+          "name": "shares",
+          "from": {"data": "slices"},
+          "x": {"field": "labelX", "offset": -3.05},
+          "y": {"field": "labelY", "offset": 2.14},
+          "align": "center",
+          "numerator": {"field": "numerator"},
+          "denominator": {"field": "denominator"},
+          "fontSize": 21,
+          "gap": 0.5,
+          "denominatorGap": 2.65,
+          "padding": 1.55,
+          "strokeWidth": 0.95
+        }
+      ]
+    }
+  ],
+  "signals": [{"name": "centerY", "value": 76.2}, {"name": "radius", "value": 64.75}]
+}

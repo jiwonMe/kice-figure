@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 185},
+  "description": "2026-JUN-kyungje-Q19-T01 · 갑국의 X재와 Y재 교역 전후 소비량",
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 35.5,
+      "width": 723,
+      "snap": true,
+      "rowHeight": 36.25,
+      "fontSize": 24,
+      "columns": [{"width": 284}],
+      "caption": {"text": "(단위 : 개)", "align": "right", "fontSize": 22, "gap": 8.8},
+      "rows": [
+        {"cells": [{"rowSpan": 2, "text": "구분"}, {"colSpan": 2, "text": "갑국"}], "dy": -1.5},
+        {"cells": ["X재", "Y재"]},
+        {"cells": ["교역 전 소비량", 40, 80]},
+        {"cells": ["교역 후 소비량", 60, 100]}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-CSAT-kyungje-Q08-T01. 두 상황의 연 이자율. 물가 상승률과 연동하는 두 번째 식의 괄호와 부호를 보존했다.",
+  "page": {"width": 735, "height": 130},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 6.5,
+      "fontSize": 25.2,
+      "columns": [{"width": 248}, {"width": 475}],
+      "rowHeight": 39,
+      "rows": [
+        {"cells": ["구분", "연 이자율"]},
+        {"cells": ["<상황 1>", "5%"]},
+        {"cells": ["<상황 2>", "5% + (물가 상승률 − 3%)"]}
+      ]
+    }
+  ]
+}

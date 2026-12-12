@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 438, "height": 294},
+  "description": "2024-JUN-physics1-Q13-F02. 물리학Ⅰ (나). 시간(초)에 따른 B의 변화. B는 B₀에 대한 배수이다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 72.7, "right": 324, "top": 81.5, "bottom": 217.3},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {"kice:line": {"strokeWidth": 2.45}, "kice:grid": {"strokeDash": [4.4, 3], "strokeWidth": 1, "stroke": "black"}}
+  },
+  "data": [
+    {
+      "name": "field",
+      "values": [
+        {"seconds": 0, "ratioB": 0.5},
+        {"seconds": 5, "ratioB": 3},
+        {"seconds": 7, "ratioB": 1}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "seconds", "type": "linear", "domain": [0, 7], "range": "plotX", "zero": false},
+    {"name": "ratioB", "type": "linear", "domain": [0, 3], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "seconds",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 9}, "grid": true},
+      "step": 1,
+      "excludeEndpoint": "min"
+    },
+    {
+      "type": "plotGuide",
+      "scale": "ratioB",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝐵_0'"}, "dy": {"value": 1}},
+          "gap": 5
+        },
+        "grid": true
+      },
+      "values": [1, 2, 3]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "ratioB",
+      "orient": "left",
+      "parts": {"ticks": {"size": 7}},
+      "values": [0.5, 1.5, 2.5]
+    },
+    {"type": "plotSeries", "from": {"data": "field"}, "x": "seconds", "y": "ratioB", "line": true},
+    {
+      "type": "plotAxis",
+      "extend": {"end": 48.5},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "𝐵", "dx": -9, "dy": 20}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 102},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -5, "dy": 24.84, "fontSize": 27},
+      "title": {"text": "시간(초)", "dx": 2, "dy": 26, "fontSize": 23}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 250},
+          "y": {"value": 278},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

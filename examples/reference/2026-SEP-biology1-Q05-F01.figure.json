@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 9월 생명과학Ⅰ 5번. 평균 수면 시간 비교. 세로축에 숫자 눈금이 없어 가장 높은 막대를 1로 두고 원본의 높이 비율을 읽었다.",
+  "page": {"width": 174, "height": 228},
+  "plot": {"left": 72.5, "right": 163.5, "top": 20.5, "bottom": 181},
+  "data": [{"name": "observations", "values": [{"category": "Ⅰ", "amount": 0.195}, {"category": "Ⅱ", "amount": 1}]}],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.396,
+      "paddingOuter": 0.552,
+      "align": 0.503
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.333], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotAxis", "orient": "bottom", "origin": {"name": "origin", "dx": -5, "dy": 9, "fontSize": 26}},
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {
+        "labels": {
+          "gap": 29.65,
+          "encode": {"fontSize": {"value": 30.175}, "baseline": {"value": "alphabetic"}, "font": {"value": "KoPubWorldBatang"}}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "평균 수면 시간",
+      "x": 21,
+      "y": 44.175,
+      "fontSize": 24.35,
+      "lineHeight": 22.5,
+      "wordGap": 8
+    },
+    {
+      "type": "verticalText",
+      "name": "qualifier",
+      "text": "상댓값",
+      "x": 51.175,
+      "y": 47,
+      "fontSize": 22.2,
+      "lineHeight": 23.65,
+      "parentheses": true
+    }
+  ]
+}

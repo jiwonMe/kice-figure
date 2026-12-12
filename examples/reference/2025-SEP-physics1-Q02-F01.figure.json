@@ -9,7 +9,7 @@
     "axis": {"domainWidth": 1.3},
     "style": {
       "numbers": {"fontSize": 27},
-      "quantity": {"fontSize": 23, "font": "AppleGothic"},
+      "quantity": {"fontSize": 23, "font": "kice:gothic"},
       "unit": {"font": "SM JMyungJo Std", "fontSize": 24},
       "guides": {"stroke": "black", "strokeWidth": 1.05, "strokeDash": [4.5, 3]}
     }

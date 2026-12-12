@@ -186,7 +186,7 @@
           "y": {"value": 394.65},
           "fontSize": {"value": 17.0},
           "align": {"value": "left"},
-          "font": {"value": "AppleGothic, Noto Sans KR, sans-serif"}
+          "font": {"value": "kice:gothic"}
         }
       }
     }

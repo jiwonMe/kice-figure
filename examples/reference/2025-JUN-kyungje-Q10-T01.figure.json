@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025-JUN-kyungje-Q10-T01. A 유형과 B 유형의 월 납입액과 할인율. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 137},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 4.5,
+      "fontSize": 25,
+      "columns": [{"width": 293, "dy": -0.7}, {"dy": -1, "fontSize": 24}, {"dy": -1, "fontSize": 24}],
+      "rows": [
+        {"cells": ["구분", {"text": "A 유형", "dy": -0.7, "fontSize": 25}, {"text": "B 유형", "dy": -0.7, "fontSize": 25}]},
+        {"height": 42, "cells": ["월 납입액(원)", "10,000", "25,000"]},
+        {"cells": ["할인율(%)", 20, 30]}
+      ],
+      "rowHeight": 43,
+      "width": 723,
+      "snap": true
+    }
+  ]
+}

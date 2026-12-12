@@ -1,0 +1,304 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import {
+  MousePointer2,
+  Hand,
+  Type,
+  Square,
+  Circle,
+  Minus,
+  Frame,
+  Maximize,
+  Plus,
+  Slash,
+  ChevronDown,
+  Grid2X2,
+  Scan,
+} from 'lucide-react'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from './components/ui/dropdown-menu'
+import { gizmo, movement, type Drag } from './gizmo'
+import { drawingElement, type Drawing } from './render'
+import { round, primitive, type Document, type Tool, type Update } from './model'
+
+const tools = [
+  ['select', MousePointer2, '선택 (V)'],
+  ['pan', Hand, '이동 (H)'],
+  ['rect', Square, '사각형 (R)'],
+  ['circle', Circle, '원 (O)'],
+  ['rule', Slash, '선 (L)'],
+  ['text', Type, '텍스트 (T)'],
+] as const
+interface StageProps {
+  doc: Document
+  drawing: Drawing
+  id: string
+  select: (id: string) => void
+  hidden: Set<string>
+  update: Update
+  tool: Tool
+  setTool: (t: Tool) => void
+  preview: boolean
+  add: (mark: ReturnType<typeof primitive>) => void
+}
+type Gesture = {
+  x: number
+  y: number
+  move?: (dx: number, dy: number) => void
+  finish?: (dx: number, dy: number) => void
+}
+export function Stage({ doc, drawing, id, select, hidden, update, tool, setTool, preview, add }: StageProps) {
+  const host = useRef<HTMLDivElement>(null),
+    layer = useRef<HTMLDivElement>(null),
+    gesture = useRef<Gesture | null>(null)
+  const [space, setSpace] = useState(false),
+    [grid, toggle] = useState(true)
+  const [viewport, resize] = useState({ w: 0, h: 0 }),
+    [zoom, setZoom] = useState<number | null>(null),
+    [pan, move] = useState({ x: 0, y: 0 })
+  const [selection, show] = useState<ReturnType<typeof gizmo>>({ boxes: [], handles: [] })
+  const [draft, sketch] = useState<number[]>()
+  const { width, height } = drawing
+  const fit = Math.min((viewport.w * 0.86) / width, (viewport.h - 175) / height, 2.4)
+  const z = Math.max(0.05, zoom ?? fit)
+  const w = width * z,
+    h = height * z
+  const svg = useMemo(() => drawingElement(drawing.svg, hidden), [drawing, hidden])
+  function reset() {
+    setZoom(null)
+    move({ x: 0, y: 0 })
+  }
+  function magnify(factor: number, x = 0, y = 0) {
+    const next = Math.max(0.05, Math.min(10, z * factor))
+    setZoom(next)
+    move({ x: x + ((pan.x - x) * next) / z, y: y + ((pan.y - y) * next) / z })
+  }
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(([entry]) =>
+      resize({ w: entry.contentRect.width, h: entry.contentRect.height }),
+    )
+    observer.observe(host.current!)
+    return () => observer.disconnect()
+  }, [])
+  useLayoutEffect(() => {
+    layer.current!.replaceChildren(svg)
+  }, [svg])
+  useLayoutEffect(() => {
+    const measure = () => show(gizmo(doc, id, drawing, svg, z))
+    measure()
+    document.fonts.addEventListener('loadingdone', measure)
+    return () => document.fonts.removeEventListener('loadingdone', measure)
+  }, [doc, id, drawing, svg, z])
+  useEffect(() => {
+    const wheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const rect = host.current!.getBoundingClientRect()
+      magnify(
+        Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)),
+        e.clientX - rect.left - rect.width / 2,
+        e.clientY - rect.top - rect.height / 2 + 14,
+      )
+    }
+    const key = (e: KeyboardEvent) => {
+      if (e.code === 'Space' && !(e.target as Element).closest('input,textarea,button,[role=dialog]')) {
+        e.preventDefault()
+        setSpace(e.type === 'keydown')
+      }
+      if (e.type === 'keyup') setSpace(false)
+    }
+    const el = host.current!
+    el.addEventListener('wheel', wheel, { passive: false })
+    window.addEventListener('keydown', key)
+    window.addEventListener('keyup', key)
+    return () => {
+      el.removeEventListener('wheel', wheel)
+      window.removeEventListener('keydown', key)
+      window.removeEventListener('keyup', key)
+    }
+  })
+  // A gesture retains its original coordinates, but edits the latest frame
+  // (selection can change on pointerdown, before the first pointermove).
+  const commit = useRef(update)
+  useLayoutEffect(() => {
+    commit.current = update
+  }, [update])
+  function start(e: PointerEvent<HTMLDivElement>) {
+    if (e.button === 2 || (e.target as Element).closest('button,[data-slot]')) return
+    e.preventDefault()
+    ;(document.activeElement as HTMLElement)?.blur()
+    const el = e.target as Element,
+      x = e.clientX,
+      y = e.clientY
+    e.currentTarget.setPointerCapture(e.pointerId)
+    if (tool === 'pan' || space || preview || e.button === 1) {
+      gesture.current = { x, y, move: (dx, dy) => move({ x: pan.x + dx * z, y: pan.y + dy * z }) }
+      return
+    }
+    const r = svg.getBoundingClientRect()
+    if (tool !== 'select') {
+      if (!svg.contains(el)) return
+      const a = round((x - r.x) / z),
+        b = round((y - r.y) / z)
+      gesture.current = {
+        x,
+        y,
+        move: (dx, dy) => sketch([a, b, dx, dy]),
+        finish: (dx, dy) => {
+          sketch(undefined)
+          add(primitive(tool, a, b, dx, dy))
+        },
+      }
+      return
+    }
+    const index = el.getAttribute('data-handle')
+    let drag: Drag | undefined
+    if (index !== null) drag = selection.handles[+index]?.drag
+    else {
+      const picked = el.closest('[data-layer]')?.getAttribute('data-layer') ?? ''
+      const key = id && picked.startsWith(id + '.') && e.shiftKey ? id : picked
+      select(key)
+      drag = movement(doc, key)
+    }
+    const token = 'drag' + e.timeStamp
+    if (drag) gesture.current = { x, y, move: (dx, dy) => commit.current(drag(dx, dy), token) }
+  }
+  function track(e: PointerEvent<HTMLDivElement>, end = false) {
+    const g = gesture.current
+    if (!g) return
+    const dx = round((e.clientX - g.x) / z),
+      dy = round((e.clientY - g.y) / z)
+    if (end) {
+      gesture.current = null
+      g.finish?.(dx, dy)
+    } else if (Math.hypot(dx, dy) * z > 1) g.move?.(dx, dy)
+  }
+  const cursor = space || preview || tool === 'pan' ? 'grab' : tool === 'select' ? 'default' : 'crosshair'
+  return (
+    <div
+      ref={host}
+      className={'stage ' + (grid && !preview ? 'dots' : '')}
+      onPointerDown={start}
+      onPointerMove={(e) => track(e)}
+      onPointerUp={(e) => track(e, true)}
+      onPointerCancel={() => {
+        gesture.current = null
+        sketch(undefined)
+      }}
+      style={{ cursor }}
+    >
+      <div className="board" style={{ width: w, height: h, marginLeft: pan.x, marginTop: pan.y - 14 }}>
+        {!preview && (
+          <button className="board-label" onClick={() => select('')}>
+            <Frame />
+            아트보드 1
+            <span>
+              {width} × {height}
+            </span>
+          </button>
+        )}
+        <div className="drawing" ref={layer} />
+        {!preview && (
+          <svg className="gizmo" width={w} height={h}>
+            {tool === 'select' &&
+              selection.boxes.map(({ x, y, w, h }, i) => (
+                <rect
+                  key={i}
+                  x={x * z}
+                  y={y * z}
+                  width={w * z}
+                  height={h * z}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.5}
+                />
+              ))}
+            {tool === 'select' &&
+              selection.handles.map(({ x, y, label, cursor }, i) => (
+                <rect
+                  key={i}
+                  data-handle={i}
+                  x={x * z - 3.5}
+                  y={y * z - 3.5}
+                  rx={0.5}
+                  width={7}
+                  height={7}
+                  fill="white"
+                  stroke="currentColor"
+                  strokeWidth={1.5}
+                  style={{ cursor, pointerEvents: 'all' }}
+                >
+                  <title>{label}</title>
+                </rect>
+              ))}
+            {draft && (
+              <g transform={`translate(${draft[0] * z},${draft[1] * z})`} fill="none" stroke="currentColor">
+                {tool === 'rule' ? (
+                  <line x2={draft[2] * z} y2={draft[3] * z} />
+                ) : tool === 'circle' ? (
+                  <circle r={Math.hypot(draft[2], draft[3]) * z} />
+                ) : (
+                  <rect
+                    x={Math.min(0, draft[2] * z)}
+                    y={Math.min(0, draft[3] * z)}
+                    width={Math.abs(draft[2] * z)}
+                    height={Math.abs(draft[3] * z)}
+                  />
+                )}
+              </g>
+            )}
+          </svg>
+        )}
+      </div>
+      <div className="zoom float">
+        <button title="축소" onClick={() => magnify(0.8)}>
+          <Minus />
+        </button>
+        <DropdownMenu>
+          <DropdownMenuTrigger>
+            {Math.round(z * 100)}%<ChevronDown />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            {[0.5, 1, 1.5, 2, 3].map((v) => (
+              <DropdownMenuItem key={v} onSelect={() => magnify(v / z)}>
+                {v * 100}%
+              </DropdownMenuItem>
+            ))}
+            <DropdownMenuItem onSelect={reset}>
+              <Scan />
+              화면에 맞추기
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <button title="확대" onClick={() => magnify(1.25)}>
+          <Plus />
+        </button>
+        <i />
+        <button title="화면에 맞추기" onClick={reset}>
+          <Maximize />
+        </button>
+      </div>
+      {!preview && (
+        <div className="tools float">
+          {tools.map(([key, Icon, name]) => (
+            <button
+              key={key}
+              className={tool === key ? 'active' : ''}
+              title={name}
+              aria-label={name}
+              onClick={() => setTool(key)}
+            >
+              <Icon />
+            </button>
+          ))}
+          <i />
+          <button title="격자 표시 전환" onClick={() => toggle(!grid)}>
+            <Grid2X2 />
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}

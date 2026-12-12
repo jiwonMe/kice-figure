@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027학년도 9월 생명과학Ⅰ 18번. ⓐ 비교. 세로축에 숫자 눈금이 없어 가장 높은 막대를 1로 두고 원본의 높이 비율을 읽었다.",
+  "page": {"width": 150, "height": 159},
+  "plot": {"left": 46.5, "right": 137.5, "top": 9.5, "bottom": 110},
+  "data": [{"name": "observations", "values": [{"category": "㉠", "amount": 0.503}, {"category": "㉡", "amount": 1}]}],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.362,
+      "paddingOuter": 0.377,
+      "align": 0.51
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.139], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotAxis", "orient": "bottom", "origin": {"name": "origin", "dx": -4.825, "dy": 6.825, "fontSize": 25}},
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {"labels": {"gap": 31.65, "encode": {"fontSize": {"value": 30.65}, "baseline": {"value": "alphabetic"}}}}
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "ⓐ",
+      "x": 21.825,
+      "y": 30.35,
+      "fontSize": 28.7,
+      "lineHeight": 22.5
+    }
+  ]
+}

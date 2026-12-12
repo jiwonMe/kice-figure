@@ -1,0 +1,204 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 405, "height": 312},
+  "description": "2025학년도 수능 지구과학Ⅰ 3번. 가로축 온도와 세로축 깊이를 기준으로 경계 곡선의 좌표를 읽어 보간했다. 깊이는 아래쪽으로 증가한다.",
+  "plot": {"left": 115.35, "right": 393.5, "top": 67.85, "bottom": 294.25},
+  "data": [
+    {
+      "name": "geotherm",
+      "values": [
+        {"temperature": 13.7, "depth": 0},
+        {"temperature": 201.6, "depth": 9.82},
+        {"temperature": 391.4, "depth": 21.47, "label": "㉠"},
+        {"temperature": 608.0, "depth": 38.04},
+        {"temperature": 773.0, "depth": 51.53, "note": "geothermLabel"},
+        {"temperature": 887.1, "depth": 63.8, "label": "㉡"},
+        {"temperature": 1083.5, "depth": 85.28},
+        {"temperature": 1234.8, "depth": 104.91, "label": "㉢"},
+        {"temperature": 1349.0, "depth": 123.93},
+        {"temperature": 1395.9, "depth": 138.65}
+      ]
+    },
+    {
+      "name": "geothermLabels",
+      "source": "geotherm",
+      "transform": [{"type": "filter", "expr": "isValid(datum.label)"}]
+    },
+    {
+      "name": "upperBoundary",
+      "values": [
+        {"temperature": 926.9, "depth": 0},
+        {"temperature": 772.3, "depth": 4.91},
+        {"temperature": 680.4, "depth": 13.5},
+        {"temperature": 628.2, "depth": 24.54},
+        {"temperature": 613.8, "depth": 42.94},
+        {"temperature": 611.9, "depth": 68.71}
+      ]
+    },
+    {
+      "name": "lowerBoundary",
+      "values": [
+        {"temperature": 1189.1, "depth": 0},
+        {"temperature": 1053.5, "depth": 30.06},
+        {"temperature": 998.0, "depth": 53.37},
+        {"temperature": 985.0, "depth": 68.71},
+        {"temperature": 1037.2, "depth": 91.41},
+        {"temperature": 1107.6, "depth": 115.34},
+        {"temperature": 1178.1, "depth": 138.65}
+      ]
+    },
+    {"name": "linearProfile", "values": [{"temperature": 1161.1, "depth": 0}, {"temperature": 1621, "depth": 138.65}]},
+    {
+      "name": "geothermLabel",
+      "source": "geotherm",
+      "transform": [{"type": "filter", "expr": "datum.note === 'geothermLabel'"}]
+    }
+  ],
+  "scales": [
+    {"name": "temperature", "type": "linear", "domain": [0, 1813.438], "range": "plotX", "zero": false},
+    {"name": "depth", "type": "linear", "domain": [138.497, 0], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.51}}}},
+    {
+      "type": "plotGuide",
+      "orient": "top",
+      "scale": "temperature",
+      "parts": {
+        "labels": {"gap": 5.775, "encode": {"fontSize": {"value": 29.7}, "baseline": {"value": "alphabetic"}}},
+        "ticks": {"size": 7, "encode": {"strokeWidth": {"value": 0.85}}}
+      },
+      "step": 500,
+      "excludeEndpoint": "min"
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "depth",
+      "parts": {
+        "labels": {
+          "gap": 6,
+          "encode": {"fontSize": {"value": 29.175}, "baseline": {"value": "alphabetic"}, "dy": {"value": 8.85}}
+        },
+        "ticks": {"size": 7, "encode": {"strokeWidth": {"value": 0.85}}}
+      },
+      "values": [50, 100]
+    },
+    {
+      "type": "verticalText",
+      "text": "깊이",
+      "x": 35.675,
+      "y": 160.825,
+      "fontSize": 25.325,
+      "lineHeight": 24.45,
+      "wordGap": 7.8,
+      "suffix": {"text": "(km)", "fontSize": 30.05, "gap": 30.05}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "온도 (℃)"},
+          "x": {"signal": "(range('temperature')[0] + peek(range('temperature'))) / 2"},
+          "y": {"plot": "top", "offset": -29.65},
+          "fontSize": {"value": 25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -6},
+          "y": {"plot": "top", "offset": -6.45},
+          "fontSize": {"value": 27.65},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "depth", "field": "depth"},
+      "line": {"encode": {"strokeWidth": {"value": 2.45}, "interpolate": {"value": "natural"}}},
+      "from": {"data": "geotherm"}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "geothermLabels"},
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "depth", "field": "depth"},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "dx": {"value": -13.7},
+          "dy": {"value": 19},
+          "fontSize": {"value": 25},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      },
+      "points": {"encode": {"size": {"value": 70}}}
+    },
+    {
+      "type": "plotSeries",
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "depth", "field": "depth"},
+      "line": {
+        "encode": {"strokeWidth": {"value": 2.35}, "strokeDash": {"value": [4.26, 3]}, "interpolate": {"value": "natural"}}
+      },
+      "from": {"data": "upperBoundary"}
+    },
+    {
+      "type": "plotSeries",
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "depth", "field": "depth"},
+      "line": {
+        "encode": {"strokeWidth": {"value": 2.1}, "strokeDash": {"value": [4.46, 3]}, "interpolate": {"value": "natural"}}
+      },
+      "from": {"data": "lowerBoundary"}
+    },
+    {
+      "type": "plotSeries",
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "depth", "field": "depth"},
+      "line": {"encode": {"strokeWidth": {"value": 1.175}}},
+      "from": {"data": "linearProfile"}
+    },
+    {
+      "type": "rule",
+      "from": {"data": "geothermLabel"},
+      "encode": {
+        "update": {
+          "x": {"scale": "temperature", "field": "temperature"},
+          "y": {"scale": "depth", "field": "depth"},
+          "x2": {"scale": "temperature", "field": "temperature", "offset": -27},
+          "y2": {"scale": "depth", "field": "depth", "offset": 63},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "geothermLabel"},
+      "x": {"scale": "temperature", "field": "temperature"},
+      "y": {"scale": "depth", "field": "depth"},
+      "labels": {
+        "text": {"value": "지하 온도\n분포"},
+        "encode": {
+          "dx": {"value": -30.15},
+          "dy": {"value": 78.675},
+          "fontSize": {"value": 24.85},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 28.32}
+        }
+      }
+    }
+  ]
+}

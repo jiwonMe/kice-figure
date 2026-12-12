@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027학년도 9월 생명과학Ⅰ 11번. 혈중 ADH 농도 비교. 세로축에 숫자 눈금이 없어 가장 높은 막대를 1로 두고 원본의 높이 비율을 읽었다.",
+  "page": {"width": 225, "height": 216},
+  "plot": {"left": 68, "right": 213.5, "top": 11.5, "bottom": 177.5},
+  "data": [
+    {
+      "name": "observations",
+      "values": [{"category": "Ⅰ", "amount": 0.845}, {"category": "Ⅱ", "amount": 0.181}, {"category": "Ⅲ", "amount": 1}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.447,
+      "paddingOuter": 0.355,
+      "align": 0.516
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.073], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotAxis", "orient": "bottom", "origin": {"name": "origin", "dx": -5.175, "dy": 6.825, "fontSize": 26}},
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {
+        "labels": {
+          "gap": 27.65,
+          "encode": {"fontSize": {"value": 28.3}, "baseline": {"value": "alphabetic"}, "font": {"value": "KoPubWorldBatang"}}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "혈중 ADH 농도",
+      "x": 21,
+      "y": 30.175,
+      "fontSize": 23.825,
+      "lineHeight": 21.5,
+      "wordGap": 7
+    },
+    {
+      "type": "verticalText",
+      "name": "qualifier",
+      "text": "상댓값",
+      "x": 45.525,
+      "y": 35.3,
+      "fontSize": 23.5,
+      "lineHeight": 23.35,
+      "parentheses": true
+    }
+  ]
+}

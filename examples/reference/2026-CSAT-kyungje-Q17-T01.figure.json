@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 160},
+  "description": "2026-CSAT-kyungje-Q17-T01 · A 주식의 달러 가격과 원화 환산 변동률",
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 5.5,
+      "width": 723,
+      "snap": true,
+      "rowHeight": 39,
+      "fontSize": 24,
+      "columns": [{"width": 340}],
+      "lineHeight": 31.92,
+      "rows": [
+        {"cells": ["구분", "t 시점", "t+1 시점", "t+2 시점"], "dy": -1.5},
+        {"cells": ["A 주식의 가격(달러)", 40, 50, 60]},
+        {"cells": ["원화로 환산한 A 주식 가격의\n직전 시점 대비 변동률(%)", -2, 20, 20], "height": 71}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

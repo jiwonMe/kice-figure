@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 324, "height": 354},
+  "description": "2025-CSAT-chem1-Q12-F01. a−b와 질량수의 관계. 세로축은 m과의 차이로 나타냈다.",
+  "plot": {"left": 89.8, "top": 25, "right": 313.6, "bottom": 278.6},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"difference": 0, "massOffset": -4, "label": "A"},
+        {"difference": 2, "massOffset": -2, "label": "B"},
+        {"difference": 6, "massOffset": 2, "label": "C"},
+        {"difference": 8, "massOffset": 4, "label": "D"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [-0.89, 9.02], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [-6, 5.68], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "orient": "bottom", "strokeWidth": 1.16},
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.16,
+      "arrow": {"length": 15, "width": 9},
+      "extend": {"end": 15},
+      "title": {"text": "질량수", "dx": -10, "dy": 19, "fontSize": 25.5}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 24, "encode": {"fontSize": {"value": 27.4}, "baseline": {"value": "alphabetic"}}}},
+      "step": 2,
+      "interior": true
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 9,
+          "encode": {
+            "fontSize": {"value": 26},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 8.06},
+            "text": {"signal": "'*m*'+(datum.value>0?'+':'−')+abs(datum.value)"}
+          }
+        }
+      },
+      "values": {"data": "points", "field": "massOffset"}
+    },
+    {"type": "plotGuide", "scale": "x", "orient": "bottom", "parts": {"ticks": {"size": 9}}, "values": [4]},
+    {"type": "plotGuide", "scale": "y", "orient": "left", "parts": {"ticks": {"size": 9}}, "values": [0]},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 202},
+          "y": {"value": 336},
+          "text": {"value": "*a*−*b*"},
+          "fontSize": {"value": 26},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "difference"},
+      "y": {"scale": "y", "field": "massOffset"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 68}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"value": 12},
+          "dy": {"value": -7}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 0.85, "strokeDash": [4.55, 2.3]}}}
+}

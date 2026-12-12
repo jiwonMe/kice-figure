@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023-SEP-kyungje-Q14-T01. 30세 미만과 30세 이상 연령층의 실업률과 경제 활동 참가율. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 170},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 36.5,
+      "fontSize": 25,
+      "columns": [
+        {"width": 270, "dy": -0.7},
+        {"width": 226, "dy": -1, "fontSize": 24},
+        {"width": 227, "dy": -1, "fontSize": 24}
+      ],
+      "rows": [
+        {
+          "cells": ["구분", {"text": "실업률", "dy": -0.7, "fontSize": 25}, {"text": "경제 활동 참가율", "dy": -0.7, "fontSize": 25}]
+        },
+        {"cells": ["30세 미만 연령층", 10, 50]},
+        {"height": 42, "cells": ["30세 이상 연령층", 5, 60]}
+      ],
+      "caption": {"text": "(단위 : %)", "fontSize": 21.8, "align": "right", "gap": 10.34},
+      "rowHeight": 43
+    }
+  ]
+}

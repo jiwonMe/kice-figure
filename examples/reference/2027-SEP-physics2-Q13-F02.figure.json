@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027-SEP-physics2-Q13-F02. 전류 I_A에 따른 자기장의 세기. I₀와 B₀ 단위로 최솟값과 절편을 읽고 나머지는 보간했다.",
+  "page": {"width": 438, "height": 318},
+  "plot": {"left": 126.4, "right": 390, "top": 87.5, "bottom": 232.4},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "자기장",
+      "values": [
+        {"currentRatio": 0, "fieldRatio": 5},
+        {"currentRatio": 0.4, "fieldRatio": 3.78},
+        {"currentRatio": 0.72, "fieldRatio": 3.18},
+        {"currentRatio": 1, "fieldRatio": 3},
+        {"currentRatio": 1.31, "fieldRatio": 3.18},
+        {"currentRatio": 1.66, "fieldRatio": 3.86},
+        {"currentRatio": 2, "fieldRatio": 4.76},
+        {"currentRatio": 2.27, "fieldRatio": 5.6}
+      ]
+    },
+    {"name": "최솟값", "source": "자기장", "transform": [{"type": "filter", "expr": "datum.currentRatio === 1"}]}
+  ],
+  "scales": [
+    {"name": "currentRatio", "type": "linear", "domain": [0, 2.27], "range": "plotX"},
+    {"name": "fieldRatio", "type": "linear", "domain": [0, 5], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.28},
+    "style": {
+      "kice:line": {"strokeWidth": 2.42},
+      "kice:projection": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]}
+    }
+  },
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "최솟값"},
+      "x": "currentRatio",
+      "y": "fieldRatio",
+      "projections": {"bottom": true, "left": true}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "currentRatio",
+      "orient": "bottom",
+      "values": {"data": "최솟값", "field": "currentRatio"},
+      "parts": {
+        "ticks": {"size": 7},
+        "labels": {
+          "gap": 0,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 29},
+            "text": {"value": "*I*_0"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "fieldRatio",
+      "orient": "left",
+      "values": [3, 5],
+      "parts": {
+        "ticks": {"size": 7},
+        "labels": {
+          "gap": 5,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 10},
+            "text": {"signal": "(datum.value == 1 ? '' : datum.value) + '*B*_0'"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 36},
+      "origin": {"dx": -4, "dy": 27.5, "fontSize": 27},
+      "title": {"text": "*I*_A", "dx": 0, "dy": 29.5, "fontSize": 27}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 75.5},
+      "title": {"text": "자기장의\n세기", "dx": -52, "dy": 20, "fontSize": 23, "align": "center", "lineHeight": 29}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "자기장"},
+      "x": "currentRatio",
+      "y": "fieldRatio",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 243},
+          "y": {"value": 302},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 29},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

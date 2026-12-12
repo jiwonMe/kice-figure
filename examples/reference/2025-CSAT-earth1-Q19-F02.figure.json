@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025-CSAT-earth1-Q19-F02. 복각과 위도. 각 단위는 도이며 원 그래프를 지구 중심 쌍극자의 복각 관계식으로 근사했다.",
+  "page": {"width": 504, "height": 414},
+  "plot": {"left": 95.6, "right": 479.4, "top": 24, "bottom": 335.5},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "쌍극자",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 91, "step": 1, "as": "dipDeg"},
+        {"type": "formula", "expr": "atan(tan(datum.dipDeg * PI / 180) / 2) * 180 / PI", "as": "latitudeDeg"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "dipDeg", "type": "linear", "domain": [0, 90], "range": "plotX"},
+    {"name": "latitudeDeg", "type": "linear", "domain": [0, 90], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.23},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:grid": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]},
+      "kice:frame": {"strokeWidth": 1.25}
+    }
+  },
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "dipDeg",
+      "orient": "bottom",
+      "step": 10,
+      "interior": true,
+      "parts": {"grid": true}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "latitudeDeg",
+      "orient": "left",
+      "step": 10,
+      "interior": true,
+      "parts": {"grid": true}
+    },
+    {"type": "plotFrame"},
+    {
+      "type": "plotGuide",
+      "scale": "dipDeg",
+      "orient": "bottom",
+      "step": 10,
+      "excludeEndpoint": "min",
+      "parts": {
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 29}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "latitudeDeg",
+      "orient": "left",
+      "step": 10,
+      "excludeEndpoint": "min",
+      "parts": {
+        "labels": {"gap": 9, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9}}}
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"plot": "left", "offset": -10},
+          "y": {"plot": "bottom", "offset": 29},
+          "text": {"value": "0"},
+          "fontSize": {"value": 27},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 287.5},
+          "y": {"plot": "bottom", "offset": 60},
+          "text": {"value": "복각(°)"},
+          "fontSize": {"value": 24},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "text": "위도",
+      "x": 26.5,
+      "y": 161,
+      "fontSize": 24,
+      "lineHeight": 24,
+      "suffix": {"text": "(°)", "gap": 28, "fontSize": 26}
+    },
+    {"type": "plotSeries", "from": {"data": "쌍극자"}, "x": "dipDeg", "y": "latitudeDeg", "line": true}
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025학년도 수능 경제 20번. 상황별 예금·주식·채권의 비율을 두 원그래프로 비교한다. 조각과 비율 표지는 동일한 자산별 비율을 사용한다.",
+  "page": {"width": 480, "height": 250},
+  "data": [
+    {
+      "name": "assets",
+      "values": [
+        {"scenario": "상황 1", "asset": "정기 예금", "share": 44},
+        {"scenario": "상황 1", "asset": "주식", "share": 20},
+        {"scenario": "상황 1", "asset": "채권", "share": 36},
+        {"scenario": "상황 2", "asset": "정기 예금", "share": 22},
+        {"scenario": "상황 2", "asset": "주식", "share": 60},
+        {"scenario": "상황 2", "asset": "채권", "share": 18}
+      ]
+    }
+  ],
+  "signals": [{"name": "cy", "value": 141.59}, {"name": "radius", "value": 99.05}],
+  "scales": [
+    {
+      "name": "centers",
+      "type": "point",
+      "domain": {"data": "assets", "field": "scenario"},
+      "range": [108.4, 371.05]
+    },
+    {"name": "tone", "type": "ordinal", "domain": ["정기 예금", "주식", "채권"], "range": ["#e5e5e5", "white", "#c8c8c8"]},
+    {
+      "name": "labelDistance",
+      "type": "linear",
+      "domain": {"data": "assets", "field": "share"},
+      "range": [0.588, 0.44],
+      "zero": false,
+      "clamp": true
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "from": {"facet": {"name": "holdings", "data": "assets", "groupby": "scenario"}},
+      "encode": {"update": {"x": {"scale": "centers", "field": "scenario"}}},
+      "data": [
+        {
+          "name": "sectors",
+          "source": "holdings",
+          "transform": [
+            {
+              "type": "pie",
+              "field": "share",
+              "polar": {
+                "x": 0,
+                "y": {"signal": "cy"},
+                "radius": {"signal": "radius"},
+                "anchors": [{"at": {"signal": "scale('labelDistance',datum.share)"}, "as": ["textX", "textY"]}]
+              }
+            }
+          ]
+        }
+      ],
+      "marks": [
+        {
+          "type": "arc",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "y": {"signal": "cy"},
+              "outerRadius": {"signal": "radius"},
+              "startAngle": {"field": "startAngle"},
+              "endAngle": {"field": "endAngle"},
+              "fill": {"scale": "tone", "field": "asset"},
+              "stroke": {"value": "black"},
+              "strokeWidth": {"value": 1.35}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "text": {"signal": "'〈'+parent.scenario+'〉'"},
+              "x": {"value": 0},
+              "y": {"value": 20.5},
+              "fontSize": {"value": 21.3},
+              "align": {"value": "center"},
+              "baseline": {"value": "middle"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "text": {"signal": "datum.asset+'\\n'+datum.share+'%'"},
+              "x": {"field": "textX"},
+              "y": {"field": "textY", "offset": -10.25},
+              "fontSize": {"value": 18.313},
+              "align": {"value": "center"},
+              "baseline": {"value": "middle"},
+              "lineBreak": {"value": "\n"},
+              "lineHeight": {"value": 23.188}
+            }
+          },
+          "from": {"data": "sectors"}
+        }
+      ]
+    }
+  ]
+}

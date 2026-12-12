@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-SEP-sahoe-Q19-T01. 사회·문화 현상을 보는 관점 A, B, C에 대한 세 학생의 답변과 채점 결과.",
+  "page": {"width": 780, "height": 358},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 6.5,
+      "fontSize": 25.2,
+      "lineHeight": 32,
+      "columns": [{"width": 453}, {"width": 105}],
+      "rowHeight": 39,
+      "rows": [
+        {"cells": [{"text": "질문", "rowSpan": 2}, {"text": "답변", "colSpan": 3}]},
+        {"cells": ["갑", "을", "병"]},
+        {
+          "height": 75,
+          "cells": [
+            {"text": "A는 B와 달리 지배 집단과 피지배 집단 간\n갈등이 사회 발전의 원동력이라고 보는가?", "align": "left", "padding": 12, "fit": true},
+            "아니요",
+            "아니요",
+            "예"
+          ]
+        },
+        {
+          "height": 74,
+          "cells": [
+            {"text": "A, C는 B와 달리 개인의 행위를 강제하는\n사회 구조를 중시하는가?", "align": "left", "padding": 12, "fit": true},
+            "예",
+            "아니요",
+            "예"
+          ]
+        },
+        {"cells": ["(가)", "예", "아니요", "아니요"]},
+        {"cells": ["(나)", "예", "아니요", "예"]},
+        {"cells": ["채점 결과", "3점", "2점", "3점"]}
+      ],
+      "width": 766,
+      "snap": true
+    }
+  ]
+}

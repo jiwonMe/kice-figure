@@ -1,0 +1,279 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 448},
+  "description": "2023-CSAT-segyeji-Q15-F01. 국가별 (가), (나) 화석 에너지 소비량 비율. 점 좌표를 % 눈금에서 근사하고 원도에 국가명이 없는 점은 이름을 비웠다.",
+  "plot": {"left": 84.2, "top": 67.66, "right": 395.1, "bottom": 379},
+  "data": [
+    {
+      "name": "legendItems",
+      "values": [
+        {"category": "브릭스(BRICS)", "x": 252.7, "y": 92.9},
+        {"category": "선진 7개국(G7)", "x": 252.7, "y": 120.7}
+      ]
+    },
+    {
+      "name": "countries",
+      "values": [
+        {"shareB": 3.2, "shareA": 75, "label": "", "dx": 0, "dy": 0, "category": "브릭스(BRICS)"},
+        {"shareB": 7.1, "shareA": 63.4, "label": "", "dx": 0, "dy": 0, "category": "브릭스(BRICS)"},
+        {"shareB": 10.4, "shareA": 66.2, "label": "", "dx": 0, "dy": 0, "category": "브릭스(BRICS)"},
+        {"shareB": 22.2, "shareA": 10.9, "label": "A", "dx": 2, "dy": -8, "category": "브릭스(BRICS)"},
+        {"shareB": 62.9, "shareA": 12.6, "label": "B", "dx": 0, "dy": -9, "category": "브릭스(BRICS)"},
+        {"shareB": 25, "shareA": 31.5, "label": "일본", "dx": 0, "dy": -8, "category": "선진 7개국(G7)"},
+        {"shareB": 34.2, "shareA": 22, "label": "독일", "dx": 1, "dy": -9, "category": "선진 7개국(G7)"},
+        {"shareB": 39.3, "shareA": 13.8, "label": "미국", "dx": -20, "dy": 1, "category": "선진 7개국(G7)"},
+        {"shareB": 33.1, "shareA": 5.2, "label": "프랑스", "dx": -23, "dy": 16, "category": "선진 7개국(G7)"},
+        {"shareB": 48, "shareA": 5.3, "label": "캐나다", "dx": -20, "dy": -8, "category": "선진 7개국(G7)"},
+        {"shareB": 50.5, "shareA": 4.5, "label": "이탈리아", "dx": 32, "dy": -5, "category": "선진 7개국(G7)"},
+        {"shareB": 50.8, "shareA": 3.6, "label": "영국", "dx": 20, "dy": 10, "category": "선진 7개국(G7)"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 80], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 80], "range": "plotY", "zero": false},
+    {
+      "name": "pointGlyph",
+      "type": "ordinal",
+      "domain": {"data": "legendItems", "field": "category"},
+      "range": ["circle", "circle"]
+    },
+    {
+      "name": "pointTone",
+      "type": "ordinal",
+      "domain": {"data": "legendItems", "field": "category"},
+      "range": ["black", "white"]
+    },
+    {
+      "name": "pointSize",
+      "type": "ordinal",
+      "domain": {"data": "legendItems", "field": "category"},
+      "range": [45, 44]
+    }
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.98}}}},
+    {"type": "plotGuide", "scale": "x", "orient": "bottom", "parts": {"grid": true}, "step": 10, "interior": true},
+    {"type": "plotGuide", "scale": "y", "orient": "left", "parts": {"grid": true}, "step": 10, "interior": true},
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 22.5, "encode": {"fontSize": {"value": 21.4}, "baseline": {"value": "alphabetic"}}}},
+      "values": [10, 20, 30, 40, 50, 60, 70, 80]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 4.3,
+          "encode": {"fontSize": {"value": 21.4}, "baseline": {"value": "alphabetic"}, "dy": {"value": 8.4}}
+        }
+      },
+      "values": [10, 20, 30, 40, 50, 60, 70, 80]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 74},
+          "y": {"value": 401.5},
+          "text": {"value": "0"},
+          "fontSize": {"value": 21.4},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 241},
+          "y": {"value": 29},
+          "text": {"value": "<국가별 (가), (나) 화석 에너지 소비량 비율>"},
+          "fontSize": {"value": 22.2},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 70},
+          "y": {"value": 56.5},
+          "text": {"value": "(%)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 31},
+          "y": {"value": 229.2},
+          "text": {"value": "(가)"},
+          "fontSize": {"value": 24},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 239.6},
+          "y": {"value": 431.5},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 24},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 422},
+          "y": {"value": 401.5},
+          "text": {"value": "(%)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 736},
+          "y": {"value": 434},
+          "text": {"value": "(2021)"},
+          "fontSize": {"value": 19.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 239.9},
+          "y": {"value": 76.6},
+          "x2": {"value": 386.5},
+          "y2": {"value": 138.6},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.7},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 409.5},
+          "y": {"value": 252},
+          "x2": {"value": 758.6},
+          "y2": {"value": 379},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.7},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "footnotes",
+      "x": 448,
+      "y": 276,
+      "entries": [
+        ["각 국가별 석유, 석탄, 천연가스의 소비량", "합을 100%로 하여 나타낸 것임."],
+        ["브릭스(BRICS)는 브라질, 러시아, 인도,", "중국, 남아프리카 공화국의 영문 첫 글자", "조합임."]
+      ],
+      "fontSize": 17.8,
+      "lineHeight": 23.2,
+      "marker": {"gap": 12, "step": 13}
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {"field": "x"},
+          "y": {"field": "y"},
+          "shape": {"scale": "pointGlyph", "field": "category"},
+          "fill": {"scale": "pointTone", "field": "category"},
+          "size": {"scale": "pointSize", "field": "category"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.22}
+        }
+      },
+      "from": {"data": "legendItems"}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"field": "x"},
+          "y": {"field": "y"},
+          "text": {"field": "category"},
+          "fontSize": {"value": 17.2},
+          "align": {"value": "left"},
+          "dx": {"value": 10},
+          "dy": {"value": 6}
+        }
+      },
+      "from": {"data": "legendItems"}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "countries"},
+      "x": {"scale": "x", "field": "shareB"},
+      "y": {"scale": "y", "field": "shareA"},
+      "points": {
+        "encode": {
+          "size": {"scale": "pointSize", "field": "category"},
+          "shape": {"scale": "pointGlyph", "field": "category"},
+          "fill": {"scale": "pointTone", "field": "category"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.22}
+        }
+      },
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"signal": "datum.category==='브릭스(BRICS)'?25:16.8"},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"field": "dx"},
+          "dy": {"field": "dy"},
+          "stroke": {"value": "white"},
+          "strokeWidth": {"value": 3},
+          "strokeJoin": {"value": "round"},
+          "strokeForeground": {"value": false}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "x": {"scale": "x", "field": "shareB"},
+      "y": {"scale": "y", "field": "shareA"},
+      "from": {"data": "countries"},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"signal": "datum.category==='브릭스(BRICS)'?25:16.8"},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"field": "dx"},
+          "dy": {"field": "dy"}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:grid": {"stroke": "black", "strokeWidth": 0.77, "strokeDash": [3.8, 2.5]}}}
+}

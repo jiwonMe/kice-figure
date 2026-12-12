@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023-CSAT-sahoe-Q11-T01. 문화를 바라보는 태도 A, B, C에 관한 갑·을의 답변과 점수. 점수 행 위의 이중선을 구분선으로 보완했다.",
+  "page": {"width": 780, "height": 420},
+  "marks": [
+    {
+      "type": "table",
+      "x": 7.5,
+      "y": 6.5,
+      "fontSize": 25.2,
+      "lineHeight": 33,
+      "columns": [{"width": 548}],
+      "rowHeight": 39,
+      "rows": [
+        {"cells": [{"text": "질문", "rowSpan": 2}, {"text": "답변", "colSpan": 2}]},
+        {"cells": ["갑", "을"]},
+        {
+          "height": 72,
+          "cells": [
+            {"text": "A는 B, C와 달리 특정 사회의 문화를 기준으로\n자문화를 낮게 평가하는가?", "align": "left", "padding": 17, "fit": true},
+            "예",
+            "예"
+          ]
+        },
+        {
+          "height": 72,
+          "cells": [
+            {"text": "C는 A, B와 달리 국수주의로 변질될 수 있다는\n비판을 받는가?", "align": "left", "padding": 17, "fit": true},
+            "예",
+            "아니요"
+          ]
+        },
+        {"height": 71, "cells": ["(가)", "㉠", "아니요"]},
+        {"height": 71, "cells": ["(나)", "㉡", "예"]},
+        {"height": 43, "cells": ["점수", "4점", "2점"]}
+      ],
+      "doubleRules": [{"afterRow": 6, "offset": 2.0}],
+      "width": 766,
+      "snap": true
+    }
+  ]
+}

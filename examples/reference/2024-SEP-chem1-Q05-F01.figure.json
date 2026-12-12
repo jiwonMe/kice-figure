@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 510, "height": 300},
+  "description": "2024-SEP-chem1-Q05-F01. 시간에 따른 ㉠의 양. t₁~t₄는 시점 번호이고 수직 위치는 일정해진 양을 1로 두고 근사했다.",
+  "plot": {"left": 168.5, "top": 28, "right": 463, "bottom": 210.1},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"instant": 1, "relativeAmount": 1.39},
+        {"instant": 2, "relativeAmount": 1},
+        {"instant": 3, "relativeAmount": 1},
+        {"instant": 4, "relativeAmount": 1}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0.235, 4.85], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 1.67], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 1.04,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "origin": {"dx": -6.5, "dy": 20, "fontSize": 27.4},
+      "title": {"text": "시간", "dx": 0, "dy": 25, "fontSize": 23.4}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.04,
+      "arrow": {"width": 9, "length": 15},
+      "extend": {"end": 15},
+      "title": {"text": "㉠의 양(mol)", "dx": -8, "dy": 20, "fontSize": 26}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "instant"},
+      "y": {"scale": "y", "field": "relativeAmount"},
+      "projections": {"bottom": true},
+      "points": {"encode": {"size": {"value": 64}}}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "left"},
+          "y": {"scale": "y", "value": 1},
+          "x2": {"scale": "x", "value": 4},
+          "y2": {"scale": "y", "value": 1},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85},
+          "strokeDash": {"value": [4.7, 2.8]}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "gap": 21,
+          "encode": {
+            "fontSize": {"value": 26.7},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "'*t*_' + datum.value"}
+          }
+        }
+      },
+      "values": {"data": "points", "field": "instant"}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 317},
+          "y": {"value": 281},
+          "text": {"value": "(가)"},
+          "fontSize": {"value": 28},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 0.84, "strokeDash": [4.7, 2.8]}}}
+}

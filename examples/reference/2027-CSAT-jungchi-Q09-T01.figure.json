@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027-CSAT-jungchi-Q09-T01. 설문 결과 1. 시설 건립 시 기대 효과별 응답 비율(단위: %).",
+  "page": {"width": 380, "height": 168},
+  "typography": {"preset": "kice-print", "numberFont": "kice:serif"},
+  "marks": [
+    {
+      "type": "table",
+      "x": 4.5,
+      "y": 34.5,
+      "fontSize": 25.2,
+      "columns": [{"width": 269, "fit": true}, {"width": 100}],
+      "rowHeight": 32,
+      "rows": [
+        {"cells": ["시설 건립 시 기대 효과", {"text": "비율(%)", "fontSize": 23.6, "dy": 0}]},
+        {"cells": ["지역 경제 활성화", 73.5]},
+        {"cells": ["주민 건강 증진", 19.2]},
+        {"height": 33, "cells": ["기타", 7.3]}
+      ],
+      "caption": {"text": "<설문 결과 1>", "fontSize": 25, "align": "center", "gap": 7.0}
+    }
+  ]
+}

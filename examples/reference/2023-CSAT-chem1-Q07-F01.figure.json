@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 729, "height": 237},
+  "description": "2023-CSAT-chem1-Q07-F01. 액체 물과 수증기의 양의 비를 시간별로 비교한다. 세로축 수치는 눈금이 없어 (나)의 첫 높이를 1로 환산한 근삿값이다.",
+  "typography": {"preset": "kice-print", "subscript": {"size": 0.64, "dropEm": 0.26}},
+  "background": "white",
+  "plot": {"left": 225.7, "right": 574.5, "top": 35.8, "bottom": 165},
+  "data": [
+    {
+      "name": "ratios",
+      "values": [
+        {"time": "*t*_{1}", "(가)": 0.897, "(나)": 1},
+        {"time": "*t*_{2}", "(가)": 0.574, "(나)": 0.868},
+        {"time": "*t*_{3}", "(가)": 0.574, "(나)": 0.733}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "time",
+      "type": "band",
+      "domain": {"data": "ratios", "field": "time"},
+      "range": [258.5, 543.4],
+      "paddingInner": 0.34
+    },
+    {"name": "relativeRatio", "type": "linear", "domain": [0, 1], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "barSeries",
+      "from": {"data": "ratios"},
+      "category": {"scale": "time", "field": "time"},
+      "valueScale": "relativeRatio",
+      "series": [{"field": "(가)", "fill": "white"}, {"field": "(나)", "fill": "#7d7d7d"}],
+      "stroke": "#161616",
+      "layout": "group",
+      "groupGap": 8,
+      "strokeWidth": 1.1,
+      "legend": {
+        "x": 599.5,
+        "y": 47,
+        "columns": 1,
+        "columnWidths": [88],
+        "columnGap": 0,
+        "rowHeight": 34.8,
+        "fontSize": 27,
+        "padding": 16,
+        "paddingY": 6.1,
+        "symbolWidth": 33,
+        "symbolHeight": 20.5,
+        "frame": true,
+        "gap": 10
+      }
+    },
+    {"type": "plotAxis", "orient": "bottom", "strokeWidth": 1.2},
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": {"width": 9.6, "length": 15},
+      "strokeWidth": 1.2,
+      "extend": {"end": 25},
+      "origin": {"fontSize": 27, "dx": -6, "dy": 9}
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "time",
+      "parts": {"labels": {"gap": 3, "encode": {"fontSize": {"value": 28}}}},
+      "values": "domain"
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 400},
+          "y": {"value": 214},
+          "text": {"value": "시간"},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "fraction",
+      "x": 112,
+      "y": 44.7,
+      "numerator": "H_{2}O(*l*)의 양(mol)",
+      "denominator": "H_{2}O(*g*)의 양(mol)",
+      "fontSize": 27,
+      "align": "center"
+    }
+  ]
+}

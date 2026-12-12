@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 417, "height": 309},
+  "description": "2023-CSAT-chem1-Q11-F01. 양자수 n+l과 (n+l+m_l)/n의 상대값. 표기한 네 관측값에 맞춰 축의 여백을 근사했다.",
+  "plot": {"left": 147.1, "top": 10.9, "right": 406.4, "bottom": 243.5},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"sum": 2, "relative": 6, "label": "(가)"},
+        {"sum": 3, "relative": 12, "label": "(나)"},
+        {"sum": 3, "relative": 9, "label": "(다)"},
+        {"sum": 4, "relative": 8, "label": "(라)"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [1, 5], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [5, 13], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.14}}}},
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 23.5, "encode": {"fontSize": {"value": 27.4}, "baseline": {"value": "alphabetic"}}}},
+      "values": {"data": "points", "field": "sum"}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 6.7,
+          "encode": {"fontSize": {"value": 27.4}, "baseline": {"value": "alphabetic"}, "dy": {"value": 8.49}}
+        }
+      },
+      "values": {"data": "points", "field": "relative"}
+    },
+    {
+      "type": "fraction",
+      "align": "center",
+      "x": 57,
+      "y": 116.6,
+      "numerator": "*n*+*l*+*m*_l",
+      "denominator": "*n*",
+      "fontSize": 28.3,
+      "gap": 5,
+      "denominatorGap": 0,
+      "padding": 2
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 57},
+          "y": {"value": 166},
+          "text": {"value": "(상댓값)"},
+          "fontSize": {"value": 22.4},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 274},
+          "y": {"value": 296.6},
+          "text": {"value": "*n*+*l*"},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "sum"},
+      "y": {"scale": "y", "field": "relative"},
+      "projections": {"left": true, "bottom": true},
+      "points": {"encode": {"size": {"value": 68}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"value": 34},
+          "dy": {"value": 8.7}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:projection": {"stroke": "black", "strokeWidth": 0.86, "strokeDash": [4.7, 2.8]}}}
+}

@@ -1,0 +1,57 @@
+import { defineConfig, type Plugin } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { readFileSync, readdirSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+const root = import.meta.dirname
+const repo = resolve(root, '..')
+
+// The checkout may use NFC or NFD filenames. Keep static URLs independent
+// of local filenames, and only expose files named in the reference index.
+function library(): Plugin {
+  const ref = resolve(repo, 'reference')
+  const examples = resolve(repo, 'examples/reference')
+  const files = new Map<string, string>()
+  const paths = new Map(
+    readdirSync(ref, { recursive: true, encoding: 'utf8' }).map((p) => [p.normalize(), p]),
+  )
+  const index = readFileSync(resolve(ref, paths.get('목록.js')!), 'utf8')
+  const { rows } = JSON.parse(index.replace(/^window\.REFS=/, '').replace(/;\s*$/, ''))
+  const names = new Set(
+    readdirSync(examples)
+      .filter((n) => n.endsWith('.figure.json'))
+      .map((n) => n.split('.')[0]),
+  )
+  const catalog = rows.map(({ id, file, ...row }: { id: string; file: string }) => {
+    files.set(id + '.png', resolve(ref, paths.get(file.normalize())!))
+    if (names.has(id)) files.set(id + '.json', resolve(examples, id + '.figure.json'))
+    return { ...row, id, editable: names.has(id) }
+  })
+  if ([...names].some((id) => !files.has(id + '.json'))) throw Error('Unindexed figure in examples/reference')
+  const manifest = JSON.stringify(catalog)
+  return {
+    name: 'figure-library',
+    configureServer(server) {
+      server.middlewares.use('/library/', (req, res, next) => {
+        const name = req.url!.slice(1).split('?')[0]
+        const path = files.get(name)
+        if (!path && name !== 'index.json') return next()
+        res.setHeader('Content-Type', name.endsWith('.png') ? 'image/png' : 'application/json')
+        res.end(path ? readFileSync(path) : manifest)
+      })
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'library/index.json', source: manifest })
+      for (const [name, path] of files)
+        this.emitFile({ type: 'asset', fileName: 'library/' + name, source: readFileSync(path) })
+    },
+  }
+}
+export default defineConfig({
+  root,
+  plugins: [react(), tailwindcss(), library()],
+  resolve: { alias: { '@': root } },
+  server: { fs: { allow: [repo] } },
+  build: { outDir: resolve(repo, 'dist/editor'), emptyOutDir: true },
+})

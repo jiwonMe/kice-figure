@@ -30,10 +30,37 @@ export function plotAxis(mark: PlotAxisMark, plot: Required<PlotBounds>, config:
       stroke, strokeWidth: typeof width === "number" ? {value: width} : width
     }}
   };
-  if (!mark.arrow) return [rule];
-  return [rule, arrowhead({
+  const marks: Mark[] = [rule];
+  if (mark.arrow) marks.push(arrowhead({
     type: "arrowhead", x: horizontal ? tip : cross, y: horizontal ? cross : tip,
     direction: horizontal ? "right" : "up", shape: "curved", width: 9,
     length, ...arrow
-  }, plot, stroke)];
+  }, plot, stroke));
+  if (mark.origin) {
+    const label = mark.origin === true ? {} : mark.origin;
+    const right = mark.orient === "right", top = mark.orient === "top";
+    const x: PlotPosition = horizontal ? {plot:"left"} : cross;
+    const y: PlotPosition = horizontal ? cross : {plot:"bottom"};
+    marks.push({type:"text", ...(label.name && {name:label.name}), style:["kice:origin", ...[label.style ?? []].flat()],
+      encode:{update:{
+        text:{value:"0"}, x:plotValueRef({...x, offset:(x.offset ?? 0) + (label.dx ?? (right ? 4 : -4))}, plot),
+        y:plotValueRef({...y, offset:(y.offset ?? 0) + (label.dy ?? (top ? -4 : 8))}, plot),
+        align:{value:right ? "left" : "right"}, ...(label.font && {font:{value:label.font}}),
+        ...(label.fontSize && {fontSize:{value:label.fontSize}})
+      }}});
+  }
+  if (mark.title) {
+    const title = mark.title;
+    const x = horizontal ? tip : cross, y = horizontal ? cross : tip;
+    marks.push({type: "text", ...(title.name && {name: title.name}), ...(title.style && {style: title.style}),
+      encode: {update: {
+        x: plotValueRef({...x, offset: (x.offset ?? 0) + (title.dx ?? 0)}, plot),
+        y: plotValueRef({...y, offset: (y.offset ?? 0) + (title.dy ?? 0)}, plot),
+        text: {value: title.text}, align: {value: title.align ?? (mark.orient === "right" ? "left" : "right")},
+        baseline: {value: "alphabetic"}, ...(title.text.includes("\n") && {lineBreak: {value: "\n"}}),
+        ...(title.font && {font: {value: title.font}}), ...(title.fontSize && {fontSize: {value: title.fontSize}}),
+        ...(title.lineHeight && {lineHeight: {value: title.lineHeight}})
+      }}});
+  }
+  return marks;
 }

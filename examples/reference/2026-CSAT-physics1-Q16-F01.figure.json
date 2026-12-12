@@ -10,7 +10,7 @@
     "style": {
       "number": {"fontSize": 27},
       "variable": {"font": "Latin Modern Math", "fontSize": 27.5},
-      "quantity": {"font": "AppleGothic", "fontSize": 22},
+      "quantity": {"font": "kice:gothic", "fontSize": 22},
       "projection": {"stroke": "black", "strokeWidth": 0.77, "strokeDash": [4.7, 2.8]},
       "curve": {"stroke": "black", "strokeWidth": 2.15}
     }

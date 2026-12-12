@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 6월 지구과학Ⅰ 20번. 세 은하의 거리와 후퇴 속도. A의 6500 km/s와 C의 300 Mpc가 인쇄된 눈금이다. 나머지는 두 눈금에 대한 도판상의 위치에서 추정했다.",
+  "page": {"width": 477, "height": 297},
+  "plot": {"left": 98.75, "right": 462.5, "top": 13.6, "bottom": 258.35},
+  "data": [
+    {
+      "name": "galaxies",
+      "values": [
+        {"name": "A", "distance": 93, "speed": 6500},
+        {"name": "B", "distance": 244, "speed": 21000},
+        {"name": "C", "distance": 300, "speed": 21000}
+      ]
+    },
+    {"name": "referenceGalaxy", "source": "galaxies", "transform": [{"type": "filter", "expr": "datum.name === 'C'"}]},
+    {
+      "name": "model",
+      "values": [{"distance": 0}, {"distance": 333}],
+      "transform": [
+        {
+          "type": "formula",
+          "expr": "datum.distance * data('referenceGalaxy')[0].speed / data('referenceGalaxy')[0].distance",
+          "as": "speed"
+        }
+      ]
+    },
+    {
+      "name": "speedLevels",
+      "source": "galaxies",
+      "transform": [{"type": "aggregate", "groupby": ["speed"], "fields": ["distance"], "ops": ["max"], "as": ["distance"]}]
+    }
+  ],
+  "scales": [
+    {"name": "distance", "type": "linear", "domain": [0, 510], "range": "plotX", "zero": false},
+    {"name": "speed", "type": "linear", "domain": [0, 24250], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "strokeWidth": 0.825,
+      "origin": {"name": "origin", "dx": -6, "dy": 23, "fontSize": 27.7}
+    },
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "speedLevels"},
+      "x": {"scale": "distance", "field": "distance"},
+      "y": {"scale": "speed", "field": "speed"},
+      "projections": {"left": true}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "galaxies"},
+      "x": {"scale": "distance", "field": "distance"},
+      "y": {"scale": "speed", "field": "speed"},
+      "points": {"name": "observations", "encode": {"size": {"value": 80.1}}},
+      "labels": {
+        "text": {"field": "name"},
+        "name": "galaxyLabels",
+        "encode": {"dx": {"value": -10.3}, "dy": {"value": -10.65}, "fontSize": {"value": 28.7}, "align": {"value": "center"}}
+      },
+      "projections": {
+        "bottom": {
+          "encode": {"strokeDash": {"value": [5.4, 2.154]}, "strokeDashOffset": {"value": 0.33}, "strokeWidth": {"value": 1.02}}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "model"},
+      "x": {"scale": "distance", "field": "distance"},
+      "y": {"scale": "speed", "field": "speed"},
+      "line": {"name": "relation", "encode": {"strokeWidth": {"value": 2.5}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "speed",
+      "orient": "left",
+      "values": [6500],
+      "parts": {
+        "labels": {
+          "gap": 5,
+          "encode": {"fontSize": {"value": 29.35}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9.825}}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "distance",
+      "orient": "bottom",
+      "values": [300],
+      "parts": {"labels": {"gap": 26.35, "encode": {"fontSize": {"value": 30.3}, "baseline": {"value": "alphabetic"}}}}
+    },
+    {
+      "type": "rule",
+      "name": "leader",
+      "encode": {
+        "update": {
+          "x": {"scale": "distance", "value": 150},
+          "y": {"scale": "speed", "value": 10500},
+          "x2": {"scale": "distance", "value": 184},
+          "y2": {"scale": "speed", "value": 9050},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "lineLabel",
+      "encode": {
+        "update": {
+          "text": {"value": "*l*"},
+          "x": {"scale": "distance", "value": 193.35},
+          "y": {"scale": "speed", "value": 7692.35},
+          "fontSize": {"value": 28.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "후퇴 속도",
+      "x": 51.825,
+      "y": 30.825,
+      "fontSize": 24,
+      "lineHeight": 25,
+      "wordGap": 7,
+      "suffix": {"text": "(km/s)", "gap": 28.2, "fontSize": 32.175}
+    },
+    {
+      "type": "text",
+      "name": "distanceTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "거리(Mpc)"},
+          "x": {"value": 462.175},
+          "y": {"value": 283.175},
+          "fontSize": {"value": 26},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "config": {
+    "style": {
+      "kice:projection": {"stroke": "#242424", "strokeWidth": 1.32, "strokeDash": [4.55, 2.946], "strokeDashOffset": 0.28}
+    }
+  }
+}

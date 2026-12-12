@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 230, "height": 470},
+  "description": "2023-CSAT-segyeji-Q17-F01. 인도의 종교별 신자 수. 단위는 억 명이며 2억 명 간격의 눈금에서 구간별 인원수를 근사했다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 90.2, "right": 192, "top": 86, "bottom": 454.3},
+  "data": [
+    {
+      "name": "religions",
+      "values": [
+        {"country": "인도", "religion": "기타", "people": 0.34, "shade": "white", "dy": -9},
+        {"country": "인도", "religion": "(라)", "people": 10.95, "shade": "#d7d7d7", "dy": 0},
+        {"country": "인도", "religion": "(다)", "people": 0.08, "shade": "#3f3f3f", "dy": 0},
+        {"country": "인도", "religion": "(나)", "people": 2.14, "shade": "white", "dy": 0},
+        {"country": "인도", "religion": "(가)", "people": 0.33, "shade": "#999", "dy": 0}
+      ],
+      "transform": [
+        {"type": "stack", "field": "people", "as": ["low", "high"]},
+        {"type": "formula", "expr": "(datum.low+datum.high)/2", "as": "middle"}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "country",
+      "type": "band",
+      "domain": {"data": "religions", "field": "country"},
+      "range": [104.5, 135.5],
+      "paddingInner": 0
+    },
+    {"name": "population", "type": "linear", "domain": [0, 14], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 115},
+          "y": {"value": 14},
+          "text": {"value": "<인도의 종교별 신자 수>"},
+          "fontSize": {"value": 18.6},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 66},
+          "y": {"value": 64},
+          "text": {"value": "(억 명)"},
+          "fontSize": {"value": 18.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {"type": "plotAxis", "orient": "bottom"},
+    {"type": "plotAxis", "orient": "left"},
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "population",
+      "parts": {
+        "labels": {"gap": 6, "encode": {"fontSize": {"value": 21}}},
+        "ticks": {"size": 7, "encode": {"strokeWidth": {"value": 0.8}, "stroke": {"value": "#444"}}}
+      },
+      "step": 2
+    },
+    {
+      "type": "interval",
+      "name": "believers",
+      "from": {"data": "religions"},
+      "encode": {"update": {"fill": {"field": "shade"}, "stroke": {"value": "#161616"}, "strokeWidth": {"value": 1}}},
+      "band": [{"scale": "country", "field": "country"}],
+      "extent": {"scale": "population", "to": {"field": "high"}, "from": {"field": "low"}}
+    },
+    {
+      "type": "hatch",
+      "spacing": 5.3,
+      "angle": 90,
+      "strokeWidth": 1,
+      "targets": ["believers"],
+      "where": {"field": "religion", "equal": "기타"}
+    },
+    {
+      "type": "rule",
+      "from": {"data": "religions"},
+      "encode": {
+        "update": {
+          "x": {"value": 131},
+          "y": {"scale": "population", "field": "middle"},
+          "x2": {"value": 145},
+          "y2": {"scale": "population", "field": "middle", "offset": {"field": "dy"}},
+          "stroke": {"value": "#161616"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {"data": "religions"},
+      "encode": {
+        "update": {
+          "x": {"value": 147},
+          "y": {"scale": "population", "field": "middle", "offset": {"field": "dy"}},
+          "text": {"field": "religion"},
+          "fontSize": {"signal": "datum.religion === '기타'? 19:22"},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    }
+  ]
+}

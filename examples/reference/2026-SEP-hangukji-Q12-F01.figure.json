@@ -185,7 +185,7 @@
       "fontSize": 19,
       "lineHeight": 19.7,
       "wordGap": 7.5,
-      "font": "AppleGothic"
+      "font": "kice:gothic"
     },
     {
       "type": "text",
@@ -284,7 +284,7 @@
               "y": {"value": 42.6},
               "fontSize": {"value": 19.25},
               "align": {"value": "left"},
-              "font": {"value": "KoPubWorldDotum"}
+              "font": {"value": "kice:gothic"}
             }
           }
         }

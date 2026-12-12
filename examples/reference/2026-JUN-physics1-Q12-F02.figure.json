@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 351, "height": 294},
+  "description": "2026-JUN-physics1-Q12-F02 · x₁과 x₂ 부근 소리 세기의 극솟값과 극댓값. 가로축은 원본의 두 눈금 간격, 세로축은 첫 높이로 정규화한 근삿값이다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "trace",
+      "values": [
+        {"position": 0, "intensity": 1.06},
+        {"position": 0.106, "intensity": 1.033},
+        {"position": 0.212, "intensity": 0.9516},
+        {"position": 0.317, "intensity": 0.8296},
+        {"position": 0.423, "intensity": 0.6849},
+        {"position": 0.529, "intensity": 0.5086},
+        {"position": 0.635, "intensity": 0.3639},
+        {"position": 0.741, "intensity": 0.2328},
+        {"position": 0.846, "intensity": 0.1514},
+        {"position": 0.952, "intensity": 0.0972},
+        {"position": 1.058, "intensity": 0.1062},
+        {"position": 1.164, "intensity": 0.1695},
+        {"position": 1.27, "intensity": 0.2645},
+        {"position": 1.375, "intensity": 0.391},
+        {"position": 1.481, "intensity": 0.4995},
+        {"position": 1.587, "intensity": 0.6623},
+        {"position": 1.693, "intensity": 0.7934},
+        {"position": 1.799, "intensity": 0.9064},
+        {"position": 1.905, "intensity": 0.9788},
+        {"position": 2.01, "intensity": 1.0014},
+        {"position": 2.116, "intensity": 0.9516},
+        {"position": 2.222, "intensity": 0.8793},
+        {"position": 2.328, "intensity": 0.7572},
+        {"position": 2.434, "intensity": 0.6126},
+        {"position": 2.539, "intensity": 0.4589},
+        {"position": 2.645, "intensity": 0.3232},
+        {"position": 2.751, "intensity": 0.2102},
+        {"position": 2.857, "intensity": 0.1288},
+        {"position": 2.963, "intensity": 0.0972},
+        {"position": 3.068, "intensity": 0.1062},
+        {"position": 3.174, "intensity": 0.1695},
+        {"position": 3.28, "intensity": 0.2464}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "position", "type": "linear", "domain": [0, 3.28], "range": "plotX", "zero": false},
+    {"name": "ordinate", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "orient": "bottom", "arrow": true, "extend": {"end": 41.066}},
+    {"type": "plotAxis", "orient": "left", "arrow": true, "extend": {"end": 64.65, "start": 0}},
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "position",
+      "values": [1, 2],
+      "parts": {
+        "ticks": {"size": 6},
+        "labels": {
+          "gap": 24.6,
+          "encode": {"fontSize": {"value": 28}, "baseline": {"value": "alphabetic"}, "text": {"signal": "'*x*_' + datum.value"}}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "secondMaximum",
+      "encode": {
+        "update": {
+          "x": {"scale": "position", "value": 2},
+          "y": {"scale": "ordinate", "value": 0.99},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.96},
+          "y2": {"plot": "bottom"},
+          "strokeDash": {"value": [5, 3]}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "trace"},
+      "x": {"scale": "position", "field": "position"},
+      "y": {"scale": "ordinate", "field": "intensity"},
+      "line": {
+        "name": "traceLine",
+        "encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 2.7}, "interpolate": {"value": "monotone"}}
+      }
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -10.25},
+          "y": {"plot": "bottom", "offset": 25.75},
+          "fontSize": {"value": 25.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": ["소리의", "세기"]},
+          "x": {"plot": "left", "offset": -43.85},
+          "y": {"plot": "top", "offset": -46.85},
+          "fontSize": {"value": 25},
+          "align": {"value": "center"},
+          "lineHeight": {"value": 28}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "horizontalTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "*x*"},
+          "x": {"plot": "right", "offset": 32.116},
+          "y": {"plot": "bottom", "offset": 21.75},
+          "fontSize": {"value": 27.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 227},
+          "y": {"value": 275},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 116.25, "right": 298.684, "bottom": 195.25, "top": 84.35}
+}

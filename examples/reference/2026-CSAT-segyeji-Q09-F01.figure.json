@@ -137,7 +137,7 @@
           "text": {"field": "country"},
           "fontSize": {"signal": "datum.leader === 'left' ? 23.5 : 19.5"},
           "align": {"signal": "datum.direction === 1 ? 'left' : 'right'"},
-          "font": {"signal": "datum.leader === 'left' ? 'SM JMyungJo Std, SM중명조 Std, serif' : 'AppleGothic'"}
+          "font": [{"test": "datum.leader === 'left'", "value": "SM JMyungJo Std, SM중명조 Std, serif"}, {"value": "kice:gothic"}]
         }
       }
     },
@@ -186,7 +186,7 @@
       "name": "notes",
       "x": 42,
       "y": 267.14,
-      "font": "AppleGothic",
+      "font": "kice:gothic",
       "fontSize": 16.9,
       "lineHeight": 24.13,
       "marker": {"gap": 10, "fontSize": 27.5, "dy": 7.65},

@@ -1,3 +1,6 @@
+import {livingDefinitions} from "./living-schema.js";
+import {chemistryDefinitions} from "./chemistry-schema.js";
+import {nodeLinkSchema} from "./network-schema.js";
 import {readFileSync, writeFileSync} from "node:fs";
 import {createRequire} from "node:module";
 import {fileURLToPath, pathToFileURL} from "node:url";
@@ -19,7 +22,7 @@ interface VegaSchema extends SchemaNode {
     mark: {properties: Properties; if?: SchemaNode; then?: SchemaNode};
     encodeEntry: {properties: Properties};
     markGroup: {allOf: SchemaNode[]};
-    data: {oneOf: {properties: {transform: {items: SchemaNode}}}[]};
+    data: {oneOf: {properties: {transform: {items: SchemaNode | SchemaNode[]; additionalItems?: SchemaNode}}}[]};
     pieTransform: {properties: Properties};
     scale: {oneOf: {properties: {range?: {oneOf: SchemaNode[]}}}[]};
   };
@@ -55,6 +58,9 @@ export function buildFigureSchema() {
   schema.title = "KICE Figure v1";
   schema.$comment = "Generated with npm run schema:build from Vega's bundled JSON Schema.\n" + license;
   const defs = schema.definitions;
+  Object.assign(defs, livingDefinitions);
+  Object.assign(defs, chemistryDefinitions());
+  defs.nodeLink = nodeLinkSchema;
   const plotBound = {oneOf: [number, object({signal: nonempty}, ["signal"])]};
   const pagePosition = {oneOf: [...plotBound.oneOf, ref("plotPosition")]};
   defs.figurePlot = object({left: plotBound, top: plotBound, right: plotBound, bottom: plotBound});
@@ -68,6 +74,11 @@ export function buildFigureSchema() {
     if (range) range.oneOf.push({enum: ["plotX", "plotY"]}, object({band: nonempty}, ["band"]));
   }
   const fieldPair = {type: "array", items: nonempty, minItems: 2, maxItems: 2, uniqueItems: true};
+  defs.crossings = object({type:{const:"crossings"}, x:nonempty, fields:fieldPair, as:fieldPair}, ["type","x","fields","as"]);
+  defs.wave = object({type: {const: "wave"}, start: plotBound, end: plotBound,
+    period: {oneOf: [positive, object({signal: nonempty}, ["signal"])]}, amplitude: plotBound, offset: plotBound,
+    phase: plotBound, as: fieldPair}, ["type", "start", "end", "period", "as"]);
+  defs.wave.description = "시작과 끝을 포함해 코사인 파동을 샘플링한다. 위상은 주기 단위다.";
   defs.polarPie = object({
     ...defs.pieTransform.properties, as: fieldPair,
     polar: object({
@@ -76,9 +87,16 @@ export function buildFigureSchema() {
     }, ["x", "y", "radius", "anchors"])
   }, ["type", "polar"]);
   defs.polarPie.description = "원 조각의 이등분 각과 반지름을 이용해 주석 좌표를 계산한다. at은 반지름에 대한 비율이며 기본값은 1이다.";
+  defs.figureInputTransform = {if: {type: "object", required: ["polar"]}, then: ref("polarPie"),
+    else: {if: {type: "object", properties: {type: {const: "crossings"}}, required: ["type"]},
+      then: ref("crossings"), else: ref("transform")}};
+  defs.figureInitialTransform = {if: {type: "object", properties: {type: {const: "wave"}}, required: ["type"]},
+    then: ref("wave"), else: ref("figureInputTransform")};
   for (const variant of defs.data.oneOf) {
-    variant.properties.transform.items = {if: {type: "object", required: ["polar"]},
-      then: ref("polarPie"), else: ref("transform")};
+    const input = variant.properties;
+    const generated = !("source" in input || "values" in input || "url" in input);
+    input.transform.items = generated ? [ref("figureInitialTransform")] : ref("figureInputTransform");
+    if (generated) input.transform.additionalItems = ref("figureInputTransform");
   }
   const root = schema.allOf![1].properties;
   const properties = {
@@ -99,6 +117,7 @@ export function buildFigureSchema() {
     {const: "kice-print"},
     object({
       preset: {const: "kice-print"},
+      gothicFont: {...nonempty, description: "일반 한글과 kice:gothic에 우선 적용할 글꼴. 숫자·수식·문항 기호와 별도로 지정한다."},
       numberFont: {
         description: "숫자 라벨의 글꼴 역할 또는 CSS 글꼴 목록. 문자열은 글꼴의 원래 자폭을 사용한다. metrics가 print이면 인쇄 장평과 자간을 적용한다.",
         oneOf: [nonempty, object({font: nonempty, metrics: {enum: ["native", "print"]}}, ["font", "metrics"])]
@@ -166,9 +185,9 @@ export function buildFigureSchema() {
   }, ["type", "targets"]);
   defs.hatch = object({
     type: {const: "hatch"}, ...pattern,
-    angle: {type: "number", exclusiveMinimum: 0, exclusiveMaximum: 90, default: 45,
+    angle: {type: "number", minimum: -90, maximum: 90, default: 45,
       description: "수평선에서 위쪽으로 잰 각도(도). spacing은 가로 방향 간격이다."},
-    spacing: positive, phase: {oneOf: [number, object({field: nonempty}, ["field"])],
+    spacing: positive, origin:{enum:["edge","group"]}, phase: {oneOf: [number, object({field: nonempty}, ["field"])],
       description: "사선의 수평 위상(px). 대상 데이터의 필드를 참조하면 각 사각형의 값을 사용하며, 유한한 수가 없는 경우 0을 사용한다."},
     stroke: {type: "string"}, strokeWidth: positive
   }, ["type", "targets"]);
@@ -196,18 +215,76 @@ export function buildFigureSchema() {
   };
   defs.seriesLayer = object(layer);
   const seriesPart = {oneOf: [{const: true}, ref("seriesLayer")]};
+  const projection = {oneOf:[{const:true},object({...layer,
+    values:{type:"array",minItems:1,uniqueItems:true,items:{anyOf:[number,{type:"string"}]}},
+    reduce:{enum:["min","max"],description:"같은 축 값에서 반대 좌표의 원자료가 최소·최대인 행 하나만 투영한다."}
+  })]};
   defs.plotSeries = object({
-    type: {const: "plotSeries"}, from: dataSource, x: coordinate, y: coordinate,
-    projections: {...object({left: seriesPart, right: seriesPart, top: seriesPart, bottom: seriesPart}), minProperties: 1},
+    type: {const: "plotSeries"}, from: dataSource, x: {anyOf:[coordinate, nonempty]}, y: {anyOf:[coordinate, nonempty]},
+    projections: {...object({left: projection, right: projection, top: projection, bottom: projection}), minProperties: 1},
     line: seriesPart, points: seriesPart, labels: object({...layer, at: {enum: ["first", "last"]}, text: ref("textValue")}, ["text"])
   }, ["type", "from", "x", "y"]);
   defs.plotSeries.anyOf = ["projections", "line", "points", "labels"].map(key => ({required: [key]}));
-  defs.plotSeries.description = "같은 자료와 x·y 좌표를 투영선, 연결선, 점, 데이터 라벨이 공유한다. 각 층에 이름과 Vega 스타일을 지정할 수 있다.";
+  defs.plotSeries.description = "x·y의 문자열은 이름이 같은 척도와 필드를 참조한다. 같은 자료와 좌표를 투영선, 연결선, 점, 데이터 라벨이 공유한다. 각 층에 이름과 Vega 스타일을 지정할 수 있다.";
+  const cellStyle = {fit:{type:"boolean"},font:nonempty, fontSize:positive, lineHeight:positive, padding:nonnegative, dx:number, dy:number,
+    align:{enum:["left","center","right"]}, fill:nonempty};
+  const cellText = {anyOf:[{type:"string"}, number]}, span = {type:"integer", minimum:1};
+  const cellLayout = {...cellStyle, colSpan:span, rowSpan:span};
+  const tableCell = {oneOf:[cellText, object({...cellLayout, text:cellText, justify:{type:"boolean",description:"마지막 줄을 제외한 문단의 어절 사이 간격을 셀 폭에 맞춘다."},
+    answerLine:{oneOf:[{const:true},object({inset:nonnegative,dy:number,strokeWidth:nonnegative})]}}, ["text"]),
+    object({...cellLayout, fraction:{type:"array",minItems:2,maxItems:2,items:cellText}}, ["fraction"])]};
+  defs.table = object({type:{const:"table"},name:nonempty,x:number,y:number,
+    width:{...positive,description:"고정 열을 제외한 폭을 자동 열에 균등 배분한다. 정적 표는 첫 행의 병합을 포함한 열 수까지 생략된 뒷열을 자동으로 채운다."},
+    snap:{type:"boolean",description:"자동 분할한 열과 고정 행의 누적 경계를 표 원점 기준 정수로 맞춘다."},
+    caption:object({text:nonempty,align:cellStyle.align,fontSize:positive,font:nonempty,gap:nonnegative},["text"]),
+    doubleRules:{type:"array",minItems:1,items:{...object({afterRow:span,afterColumn:span,offset:{type:"number",not:{const:0}}}),
+      oneOf:[{required:["afterRow"]},{required:["afterColumn"]}]}},
+    columns:{type:"array",minItems:1,items:object({...cellStyle,width:positive,field:nonempty})},
+    rows:{type:"array",items:object({...cellStyle,height:positive,cells:{type:"array",items:tableCell}},["cells"])},
+    from:dataSource,rowHeight:positive,...cellStyle,
+    stroke:nonempty,strokeWidth:nonnegative,cornerRadius:nonnegative}, ["type","x","y"]);
+  defs.table.description = "표와 표제를 조판한다. 셀 서식은 표, 열, 행, 셀 순서로 덮어쓴다. from의 행은 고정 행 아래에 이어 붙인다.";
+  defs.table.allOf = [
+    {if:{required:["from"]},then:{required:["columns"],properties:{columns:{type:"array",items:{type:"object",required:["field"]}}}},
+      else:{required:["rows"]}},
+    {if:{required:["width"]},else:{required:["columns"],properties:{columns:{type:"array",items:{type:"object",required:["width"]}}}}},
+    {if:{required:["columns"]},else:{properties:{rows:{type:"array",minItems:1,items:[{type:"object",properties:{cells:{type:"array",minItems:1}}}]}}}}
+  ];
+  defs.pointLinks = object({type:{const:"pointLinks"},target:nonempty,name:nonempty,stroke:nonempty,strokeWidth:nonnegative,
+    startGap:nonnegative,endGap:nonnegative,head:object({width:positive,length:positive,shape:{enum:["curved","straight"]}})},["type","target"]);
+  defs.timeline = object({type: {const: "timeline"}, name: nonempty, from: dataSource,
+    inset: object({start:nonnegative, end:nonnegative}, ["start","end"]),
+    x: object({scale: nonempty, field: nonempty}, ["scale", "field"]), label: object({field:nonempty}, ["field"]),
+    intervals: {oneOf:[{type:"boolean"}, {type:"array", items:{type:"string"}}]}, fontSize: positive, intervalFontSize:positive,
+    lineHeight:positive, labelGap:number, intervalDy:number, labelDy:number, strokeWidth:nonnegative,
+    fill:{oneOf:[{type:"string"},ref("linearGradient"),ref("radialGradient")]}}, ["type","from","label"]);
+  defs.timeline.not = {required:["x","inset"]};
+  defs.ordinalCube = object({type:{const:"ordinalCube"},name:nonempty,x:number,y:number,size:positive,depthX:number,depthY:number,
+    originLabel:{enum:["center","after"]},
+    from:dataSource, xField:nonempty,yField:nonempty,zField:nonempty,labelField:nonempty,dxField:nonempty,dyField:nonempty,fontSize:positive,
+    legend:object({x:number,y:number,width:positive,height:positive,
+      criteria:object({x:nonempty,y:nonempty,z:nonempty},["x","y","z"]),
+      fontSize:positive,lineHeight:positive,indent:nonnegative,padding:nonnegative,paddingY:nonnegative,
+      rowGap:nonnegative,justify:{type:"boolean"}},["x","y","width","criteria"])
+  },["type","x","y","size","from","xField","yField","zField","labelField"]);
+  defs.setDiagram = object({type:{const:"setDiagram"}, name: nonempty,
+    sets:{type:"array",minItems:1,items:object({name:nonempty,x:number,y:number,rx:positive,ry:positive,angle:number,step:positive,phase:number,titleAngle:number}, ["name","x","y","rx","ry"])},
+    regions:{type:"array",items:object({members:{type:"array",minItems:1,uniqueItems:true,items:nonempty}, label:nonempty,description:nonempty,
+      angles:{type:"array",items:number},dx:number,dy:number},["members"])},
+    titles:object({fontSize:positive,padding:nonnegative,dy:number}),
+    legend:object({x:number,y:number,width:positive,title:nonempty,fontSize:positive,titleSize:positive,
+      rowHeight:positive,firstBaseline:number,inset:number,bottomPadding:nonnegative,titlePadding:number,membershipLabels:{type:"boolean"},
+      columns:object({separator:nonnegative,description:nonnegative})},["x","y","width"]),
+    hatchStep:positive,hatchWidth:nonnegative,strokeWidth:nonnegative,fontSize:positive,labelPadding:nonnegative
+  },["type","sets","regions"]);
   defs.plotFrame = object({type: {const: "plotFrame"}, ...styling}, ["type"]);
   defs.plotAxis = object({
     type: {const: "plotAxis"}, name: nonempty, orient: {enum: ["left", "right", "top", "bottom"]},
     offset: {type: "number", description: "축 전체를 해당 변에서 바깥쪽으로 옮기는 거리(px)."},
     extend: object({start: number, end: number}),
+    origin: {oneOf: [{type:"boolean"}, object({name:nonempty, style:ref("style"), dx:number, dy:number, font:nonempty, fontSize:positive})]},
+    title: object({text:nonempty, name:nonempty, style:ref("style"), dx:number, dy:number,
+      font:nonempty, fontSize:positive, lineHeight:positive, align:{enum:["left","center","right"]}}, ["text"]),
     arrow: {oneOf: [{type: "boolean"}, object({
       name: nonempty, shape: {enum: ["curved", "straight"]}, width: positive, length: positive
     })]},
@@ -218,7 +295,7 @@ export function buildFigureSchema() {
   const optionalLayer = (options: Properties) => ({oneOf: [{const: true}, object({...guideLayer, ...options})]});
   defs.plotGuide = object({
     type: {const: "plotGuide"}, ...styling, part: {enum: ["grid", "ticks", "labels"]},
-    parts: {...object({grid: optionalLayer({}), ticks: optionalLayer({size: number}), labels: optionalLayer({gap: number})}), minProperties: 1,
+    parts: {...object({brackets: optionalLayer({gap: number, size: nonnegative, inset: number}), dividers: optionalLayer({size: nonnegative}), grid: optionalLayer({}), ticks: optionalLayer({size: number}), labels: optionalLayer({gap: number})}), minProperties: 1,
       description: "한 눈금 자료를 공유하는 격자선·눈금·라벨. 각 요소에 별도 이름, 스타일, Vega update 채널을 지정할 수 있다."},
     orient: {enum: ["left", "right", "top", "bottom"]}, scale: nonempty,
     values: {oneOf: [{const: "domain", description: "척도 도메인의 각 값을 순서대로 사용한다."},
@@ -237,8 +314,9 @@ export function buildFigureSchema() {
   defs.verticalText = object({
     type: {const: "verticalText"}, name: nonempty, text: nonempty, x: pagePosition, y: pagePosition,
     font: nonempty, fontSize: positive, lineHeight: positive, wordGap: nonnegative,
+    keepTogether: {type:"array",uniqueItems:true,items:{type:"string",pattern:"^\\S+$"}},
     parentheses: {type: "boolean", description: "첫 글자 위와 마지막 글자 아래에 세로쓰기용 괄호를 붙인다."},
-    suffix: object({text: nonempty, fontSize: positive, gap: nonnegative}, ["text"])
+    suffix: object({text: nonempty, font: nonempty, fontSize: positive, gap: nonnegative}, ["text"])
   }, ["type", "text", "x", "y"]);
   const operand = {oneOf: [{type: "string"}, ref("textValue")]};
   const singleLine = {type: "string", pattern: "^[^\\r\\n]*\\S[^\\r\\n]*$"};
@@ -284,7 +362,28 @@ export function buildFigureSchema() {
   Object.assign(figureAnchor.properties.bandLevel, {description: "막대가 중첩 범주를 사용하면 바깥쪽부터 0으로 세어 기준이 될 범주를 고른다."});
   Object.assign(figureAnchor.properties.padding, {description: "bounds 사각형의 여백(px). 음수는 경계 안으로 좁힌다."});
   defs.stipple.description = "점의 간격과 반지름을 지정해 대상 막대를 채운다. stagger는 홀수 행을 가로 간격의 절반만큼 옮긴다. phase는 대상 또는 그룹 원점에서 잰 오프셋(px)이다. phase 신호는 datum.x, y, width, height로 대상 경계를 읽는다.";
-  defs.hatch.description = "대상 막대의 경계 안에 사선을 배치한다. where로 적용할 데이터 행을 고를 수 있다.";
+  defs.hatch.description = "대상 막대 경계 안에 지정한 각도의 평행선을 배치한다. where로 적용할 데이터 행을 고를 수 있다.";
+  const texture = (name: "hatch" | "stipple") => {
+    const properties = {...defs[name].properties as Properties};
+    delete properties.targets; delete properties.where; delete properties.name;
+    return object(properties, ["type"]);
+  };
+  defs.sectorPattern = object({type:{const:"sectorPattern"},name:nonempty,from:dataSource,
+    radius:{oneOf:[positive,object({signal:nonempty},["signal"])]}, startAngle:nonempty,endAngle:nonempty,
+    where:pattern.where,pattern:{oneOf:[texture("hatch"),texture("stipple")]}
+  },["type","from","radius","pattern"]);
+  defs.sectorPattern.description = "그룹 원점을 중심으로 pie의 시작·끝 각도에 맞춰 빗금이나 점무늬를 자른다.";
+  defs.bandSlot = object({scale:nonempty,field:nonempty},["scale","field"]);
+  defs.barSeries = object({type:{const:"barSeries"},name:nonempty,from:dataSource,
+    category:{oneOf:[ref("bandSlot"),{type:"array",minItems:1,items:ref("bandSlot")}]},valueScale:nonempty,
+    orient:{enum:["vertical","horizontal"]},layout:{enum:["stack","group"]},groupGap:nonnegative,stroke:nonempty,strokeWidth:nonnegative,
+    series:{type:"array",minItems:1,items:object({field:nonempty,label:{type:"string"},fill:nonempty,pattern:{oneOf:[texture("hatch"),texture("stipple")]}},["field"])},
+    labels:object({fontSize:positive,format:{type:"string"},halo:nonnegative,dy:number,at:{enum:["center","end"]}}),
+    legend:object({x:number,y:number,columns:{type:"integer",minimum:1},columnWidths:{type:"array",minItems:1,items:positive},
+      rowHeight:positive,gap:nonnegative,columnGap:nonnegative,padding:nonnegative,paddingY:nonnegative,symbolWidth:positive,
+      symbolHeight:positive,fontSize:positive,frame:{type:"boolean"},reverse:{type:"boolean"},breakAfter:{type:"array",items:nonempty,uniqueItems:true}},["x","y"])
+  },["type","from","category","valueScale","series"]);
+  defs.barSeries.description = "계열별 값을 범주 안에 누적하거나 나란히 배치한다. 막대와 범례는 같은 채움과 무늬를 사용한다.";
   defs.axisBreak.description = "두 지점 사이에 물결 모양의 축 생략선을 그린다.";
   defs.arrowhead.description = "지정한 좌표에 끝점을 두고 방향·크기에 맞춰 화살촉을 그린다.";
   defs.plotFrame.description = "plot 경계로 사각 테두리를 그린다.";
@@ -296,7 +395,7 @@ export function buildFigureSchema() {
   // Vega accepts custom native mark types. Dispatch dialect types before the
   // Vega fallback so a malformed extension cannot validate as a native mark.
   let items: SchemaNode = {if: {properties: {type: {const: "group"}}}, then: ref("markGroup"), else: ref("markVisual")};
-  for (const type of ["arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
+  for (const type of ["barSeries", "sectorPattern", "sarcomere", "locusTrack", "cladogram", "plateauSeries", "molecule", "electronShell", "table", "nodeLink", "pointLinks", "ordinalCube", "setDiagram", "timeline", "arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
     items = {if: {properties: {type: {const: type}}, required: ["type"]}, then: ref(type), else: items};
   }
   // The root and group scopes point to this same mark array.

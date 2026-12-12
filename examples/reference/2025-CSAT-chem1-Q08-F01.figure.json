@@ -186,7 +186,7 @@
           "y": {"value": 303.1},
           "fontSize": {"value": 23.5},
           "align": {"value": "center"},
-          "font": {"value": "AppleGothic"}
+          "font": {"value": "kice:gothic"}
         }
       }
     }

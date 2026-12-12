@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 489, "height": 336},
+  "description": "2025-JUN-physics2-Q08-F02 · E가 E₀와 3E₀ 사이를 주기 2t₀로 진동한다. 곡선의 오른쪽 끝은 원본에서 읽었다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "trace",
+      "transform": [{"type": "wave", "start": 0, "end": 4.4, "period": 2, "amplitude": -1, "offset": 2, "as": ["time", "energy"]}]
+    }
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": {"data": "trace", "field": "time"}, "range": "plotX", "zero": false},
+    {"name": "ordinate", "type": "linear", "domain": [0, 3.4753], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "orient": "bottom", "arrow": true, "extend": {"end": 46.576}},
+    {"type": "plotAxis", "orient": "left", "arrow": true, "extend": {"end": 33.5, "start": 0}},
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "time",
+      "parts": {
+        "grid": {"style": "verticalGrid"},
+        "labels": {
+          "gap": 24.6,
+          "encode": {
+            "fontSize": {"value": 28},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "(datum.value === 1 ? '' : datum.value) + '*t*_0'"}
+          }
+        }
+      },
+      "step": 1,
+      "excludeEndpoint": "min"
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "ordinate",
+      "parts": {
+        "grid": {"style": "horizontalGrid"},
+        "labels": {
+          "gap": 6.3,
+          "encode": {
+            "fontSize": {"value": 29.5},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 9.5},
+            "text": {"signal": "(datum.value === 1 ? '' : datum.value) + '*E*_0'"}
+          }
+        }
+      },
+      "step": 1,
+      "excludeEndpoint": "min"
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "trace"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "ordinate", "field": "energy"},
+      "line": {"name": "traceLine", "encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 3}}}
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -13.2},
+          "y": {"plot": "bottom", "offset": 25.85},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "*E*"},
+          "x": {"plot": "left", "offset": -21.6},
+          "y": {"plot": "top", "offset": -16.4},
+          "fontSize": {"value": 29},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "horizontalTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "*t*"},
+          "x": {"plot": "right", "offset": 41.426},
+          "y": {"plot": "bottom", "offset": 24.85},
+          "fontSize": {"value": 27.5},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 284.7},
+          "y": {"value": 318.5},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 90.5, "right": 432.574, "bottom": 247.15, "top": 53.4},
+  "config": {
+    "style": {
+      "verticalGrid": {"stroke": "black", "strokeWidth": 0.85, "strokeDash": [3.71, 2.28], "strokeDashOffset": 1.06},
+      "horizontalGrid": {"stroke": "black", "strokeWidth": 0.85, "strokeDash": [3.73, 2.29], "strokeDashOffset": 4.22}
+    }
+  }
+}

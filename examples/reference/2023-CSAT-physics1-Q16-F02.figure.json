@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 465, "height": 294},
+  "description": "2023-CSAT-physics1-Q16-F02. 물리학Ⅰ (나). 시간(초)에 따른 p와 B 사이의 거리(m). 마지막 수평 구간 끝은 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 132.2, "right": 328.4, "top": 70, "bottom": 210.4},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {"kice:line": {"strokeWidth": 3.7}, "kice:projection": {"strokeDash": [5, 3], "strokeWidth": 1, "stroke": "#333"}}
+  },
+  "data": [
+    {"name": "guides", "values": [{"seconds": 1, "distanceM": 8}, {"seconds": 2, "distanceM": 4}]},
+    {
+      "name": "distance",
+      "values": [
+        {"seconds": 0, "distanceM": 4},
+        {"seconds": 1, "distanceM": 8},
+        {"seconds": 3, "distanceM": 0},
+        {"seconds": 4.78, "distanceM": 0}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "seconds", "type": "linear", "domain": [0, 4], "range": "plotX", "zero": false},
+    {"name": "distanceM", "type": "linear", "domain": [0, 8], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "seconds",
+      "y": "distanceM",
+      "projections": {"bottom": true, "left": true}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "distance"},
+      "x": "seconds",
+      "y": "distanceM",
+      "line": {"encode": {"strokeJoin": {"value": "round"}}}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 55},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "p와 B\n사이의\n거리", "dx": -30, "dy": 20, "fontSize": 24, "lineHeight": 27}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 123.6},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -5, "dy": 24.84, "fontSize": 27},
+      "title": {"text": "시간(s)", "dx": 2, "dy": 28, "fontSize": 24}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(m)"},
+          "x": {"plot": "left", "offset": -30},
+          "y": {"plot": "top", "offset": 48},
+          "fontSize": {"value": 27},
+          "align": {"value": "right"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "seconds",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 7}, "ticks": {"size": 8}},
+      "step": 1,
+      "excludeEndpoint": "min"
+    },
+    {"type": "plotGuide", "scale": "distanceM", "orient": "left", "parts": {"labels": {"gap": 5}}, "values": [4, 8]},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 230},
+          "y": {"value": 278},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

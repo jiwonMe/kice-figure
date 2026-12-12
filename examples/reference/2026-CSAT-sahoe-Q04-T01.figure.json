@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-CSAT-sahoe-Q04-T01. 문화의 속성을 나타내는 기호 쌍과 갑국·을국·병국의 사례. 본문의 어절 간격은 근사했다.",
+  "page": {"width": 780, "height": 387},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 6.5,
+      "fontSize": 25.2,
+      "lineHeight": 32,
+      "columns": [{"width": 163}, {"width": 602}],
+      "rowHeight": 111,
+      "rows": [
+        {"height": 39, "cells": ["문화의 속성", "부각된 사례"]},
+        {
+          "cells": [
+            "A, B",
+            {
+              "text": "갑국에서는 집에서 전통 음식을 만들어 먹는 것이 일상적\n이었다. 최근에는 이러한 모습은 찾아볼 수 없고 식품\n회사가 만든 전통 음식을 사 먹는 것을 당연하게 여긴다.",
+              "align": "left",
+              "padding": 10,
+              "fit": true,
+              "dy": -2
+            }
+          ]
+        },
+        {
+          "height": 112,
+          "cells": [
+            "A, D",
+            {
+              "text": "을국에서는 일반 자동차만 운행되고 있었는데, 몇 년 전\n자율 주행 기능이 장착된 자동차가 등장하였다. 최근에는\n일반 자동차가 자율 주행 자동차로 대체되고 있다.",
+              "align": "left",
+              "padding": 10,
+              "fit": true,
+              "dy": -2
+            }
+          ]
+        },
+        {
+          "cells": [
+            "B, C",
+            {
+              "text": "병국에서는 집에서 목욕을 할 때, 사우나를 즐기는 것이\n보편적이다. 이는 실내 중심의 여가 생활, 개인주의적 성향\n등과 관련이 있다.",
+              "align": "left",
+              "padding": 10,
+              "fit": true,
+              "dy": -2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

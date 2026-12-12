@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 수능 지구과학Ⅰ 17번. 연도별 수증기량 편차. 눈금에서 아홉 관측값을 읽었고 A·B가 표시된 연도를 함께 기록했다.",
+  "page": {"width": 405, "height": 330},
+  "plot": {"left": 158, "right": 395.25, "top": 56.65, "bottom": 255.5},
+  "data": [
+    {
+      "name": "samples",
+      "values": [
+        {"year": 0, "departure": -2},
+        {"year": 1, "departure": 2.65},
+        {"year": 2, "departure": 0.82},
+        {"year": 3, "departure": -7, "event": "A"},
+        {"year": 4, "departure": -0.78},
+        {"year": 5, "departure": 1.6},
+        {"year": 6, "departure": 5.3, "event": "B"},
+        {"year": 7, "departure": -0.5},
+        {"year": 8, "departure": 1.4}
+      ]
+    },
+    {"name": "events", "source": "samples", "transform": [{"type": "filter", "expr": "isValid(datum.event)"}]}
+  ],
+  "scales": [
+    {"name": "year", "type": "linear", "domain": [-0.43, 8.43], "range": "plotX", "zero": false},
+    {"name": "departure", "type": "linear", "domain": [-10, 10], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "plotGuide",
+      "scale": "departure",
+      "orient": "left",
+      "values": [0],
+      "parts": {"grid": {"encode": {"strokeDash": {"value": []}, "stroke": {"value": "#222"}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "departure",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 6.825,
+          "encode": {
+            "fontSize": {"value": 28},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 8.35},
+            "text": {"signal": "replace(toString(datum.value), '-', '−')"}
+          }
+        },
+        "ticks": {"size": 7}
+      },
+      "step": 5
+    },
+    {
+      "type": "plotGuide",
+      "scale": "year",
+      "orient": "bottom",
+      "values": {"data": "samples", "field": "year"},
+      "parts": {"ticks": {"size": 7}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "year",
+      "orient": "bottom",
+      "values": {"data": "events", "field": "year"},
+      "parts": {
+        "labels": {
+          "gap": 23.525,
+          "encode": {"fontSize": {"value": 26.175}, "baseline": {"value": "alphabetic"}, "text": {"signal": "'Y+'+datum.value"}}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "firstYear",
+      "encode": {
+        "update": {
+          "text": {"value": "Y"},
+          "x": {"scale": "year", "value": 0},
+          "y": {"plot": "bottom", "offset": 25.35},
+          "fontSize": {"value": 28.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "year",
+      "orient": "bottom",
+      "values": {"data": "events", "field": "year"},
+      "parts": {"grid": true}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "samples"},
+      "x": {"scale": "year", "field": "year"},
+      "y": {"scale": "departure", "field": "departure"},
+      "points": {"name": "observations", "encode": {"size": {"value": 60.475}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "events"},
+      "x": {"scale": "year", "field": "year"},
+      "y": {"plot": "top"},
+      "labels": {
+        "text": {"field": "event"},
+        "name": "eventsPrinted",
+        "encode": {
+          "dx": {"value": -0.175},
+          "dy": {"value": -26.35},
+          "fontSize": {"value": 28.175},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "pointers",
+      "from": {"data": "events"},
+      "encode": {
+        "update": {
+          "x": {"scale": "year", "field": "year"},
+          "y": {"plot": "top", "offset": -21},
+          "y2": {"plot": "top", "offset": -4},
+          "stroke": {"value": "black"}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "from": {"data": "events"},
+      "x": {"scale": "year", "field": "year"},
+      "y": {"plot": "top"},
+      "direction": "down",
+      "width": 7,
+      "length": 11,
+      "shape": "curved"
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "수증기량 편차",
+      "x": 55.175,
+      "y": 82.35,
+      "fontSize": 23.7,
+      "lineHeight": 24.175,
+      "wordGap": 9,
+      "suffix": {"text": "(kg/m^{2})", "gap": 31.3, "fontSize": 23}
+    },
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "시간(년)"},
+          "x": {"value": 282},
+          "y": {"value": 313},
+          "fontSize": {"value": 26},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "config": {
+    "style": {"kice:grid": {"stroke": "#333", "strokeWidth": 1.08, "strokeDash": [4.64, 2.96], "strokeDashOffset": 6.225}}
+  }
+}

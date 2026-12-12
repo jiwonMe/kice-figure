@@ -1,0 +1,161 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 360, "height": 303},
+  "description": "2026-CSAT-chem2-Q13-F02. 화학Ⅱ (나). 두 물질량(mol)의 변화. 시간 t에서 두 값이 1.5 mol로 만나는 지수 곡선으로 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 147.3, "right": 302.5, "top": 50.6, "bottom": 189.8},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.35},
+      "kice:projection": {"strokeDash": [5, 3], "strokeWidth": 1, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {"name": "guides", "values": [{"timeInT": 1, "moles": 1.5}]},
+    {
+      "name": "quantityI",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 2.205, "step": 0.025, "as": "timeInT"},
+        {"type": "formula", "expr": "5 * pow(.3, datum.timeInT)", "as": "moles"}
+      ]
+    },
+    {
+      "name": "quantityII",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 2.205, "step": 0.025, "as": "timeInT"},
+        {"type": "formula", "expr": "2 - pow(.5, datum.timeInT)", "as": "moles"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeInT", "type": "linear", "domain": [0, 2], "range": "plotX", "zero": false},
+    {"name": "moles", "type": "linear", "domain": [0, 5], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "timeInT",
+      "y": "moles",
+      "projections": {"bottom": true, "left": true}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 40.6},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "물질의 양", "dx": -11, "dy": 20, "fontSize": 23}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 48.5},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -5, "dy": 24.84, "fontSize": 27},
+      "title": {"text": "반응 시간", "dx": 0, "dy": 52, "fontSize": 23}
+    },
+    {
+      "type": "text",
+      "encode": {"update": {"text": {"value": "(mol)"}, "x": {"value": 84}, "y": {"value": 63}, "align": {"value": "center"}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡"},
+          "x": {"scale": "timeInT", "value": 1},
+          "y": {"plot": "bottom", "offset": 26},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "2𝑡"},
+          "x": {"scale": "timeInT", "value": 2},
+          "y": {"plot": "bottom", "offset": 26},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "moles",
+      "orient": "left",
+      "parts": {"labels": {"encode": {"dy": {"signal": "datum.value == 1 ? 4 : datum.value == 1.5 ? -4 : 0"}}, "gap": 5}},
+      "values": [1, 1.5, 5]
+    },
+    {"type": "plotGuide", "scale": "timeInT", "orient": "bottom", "parts": {"ticks": {"size": 8}}, "values": [2]},
+    {"type": "plotGuide", "scale": "moles", "orient": "left", "parts": {"ticks": {"size": 8}}, "values": [1, 1.5, 5]},
+    {"type": "plotSeries", "from": {"data": "quantityI"}, "x": "timeInT", "y": "moles", "line": true},
+    {"type": "plotSeries", "from": {"data": "quantityII"}, "x": "timeInT", "y": "moles", "line": true},
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "timeInT", "value": 0.355},
+          "y": {"scale": "moles", "value": 3.26},
+          "x2": {"scale": "timeInT", "value": 0.355, "offset": 16},
+          "y2": {"scale": "moles", "value": 3.26, "offset": -18},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "Ⅰ"},
+          "x": {"scale": "timeInT", "value": 0.355, "offset": 13},
+          "y": {"scale": "moles", "value": 3.26, "offset": -12},
+          "fontSize": {"value": 29},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "timeInT", "value": 1.9},
+          "y": {"scale": "moles", "value": 1.732},
+          "x2": {"scale": "timeInT", "value": 1.9, "offset": 16},
+          "y2": {"scale": "moles", "value": 1.732, "offset": -17},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "Ⅱ"},
+          "x": {"scale": "timeInT", "value": 1.9, "offset": 13},
+          "y": {"scale": "moles", "value": 1.732, "offset": -12},
+          "fontSize": {"value": 29},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 249},
+          "y": {"value": 285},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

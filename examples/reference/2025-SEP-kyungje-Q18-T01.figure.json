@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025-SEP-kyungje-Q18-T01. 세 재화의 가격과 생산량. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 128},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 4.5,
+      "fontSize": 25,
+      "columns": [
+        {"width": 241, "dy": -0.7},
+        {"width": 158, "dy": -1, "fontSize": 24},
+        {"width": 158, "dy": -1, "fontSize": 24},
+        {"width": 166, "dy": -1, "fontSize": 24}
+      ],
+      "rows": [
+        {
+          "height": 40,
+          "cells": [
+            "구분",
+            {"text": "X재", "dy": -0.7, "fontSize": 25},
+            {"text": "Y재", "dy": -0.7, "fontSize": 25},
+            {"text": "Z재", "dy": -0.7, "fontSize": 25}
+          ]
+        },
+        {"cells": ["가격(달러)", 1, 2, 5]},
+        {"cells": ["생산량(억 개)", 300, 200, 200]}
+      ],
+      "rowHeight": 39
+    }
+  ]
+}

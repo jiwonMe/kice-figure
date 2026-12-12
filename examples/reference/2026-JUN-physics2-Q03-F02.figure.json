@@ -10,7 +10,7 @@
     "style": {
       "number": {"fontSize": 27.5},
       "math": {"font": "kice:math", "fontSize": 29.5},
-      "quantity": {"font": "AppleGothic", "fontSize": 23},
+      "quantity": {"font": "kice:gothic", "fontSize": 23},
       "unit": {"font": "SM JMyungJo Std", "fontSize": 24},
       "panel": {"font": "kice:serif", "fontSize": 31},
       "projection": {"stroke": "black", "strokeWidth": 0.92, "strokeDash": [4.7, 2.8]},

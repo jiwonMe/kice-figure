@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 387, "height": 276},
+  "description": "2026-SEP-chem2-Q11-F01. 화학Ⅱ. A의 농도가 시간 t마다 절반으로 감소하고 B와 C의 농도가 증가하는 그래프. 농도 단위 M. 지수식으로 곡선을 근사했고 아래쪽 이웃 문자의 조각은 제외했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 93, "right": 243.8, "top": 80.4, "bottom": 232},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 1.85},
+      "kice:projection": {"strokeDash": [5, 3], "strokeWidth": 1, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {"name": "guides", "values": [{"timeInT": 1, "molarity": 0.4}, {"timeInT": 3, "molarity": 0.1}]},
+    {
+      "name": "molarityA",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 4.2299999999999995, "step": 0.025, "as": "timeInT"},
+        {"type": "formula", "expr": ".8 * pow(.5, datum.timeInT)", "as": "molarity"}
+      ]
+    },
+    {
+      "name": "molarityB",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 4.2299999999999995, "step": 0.025, "as": "timeInT"},
+        {"type": "formula", "expr": ".8 * (1 - pow(.5, datum.timeInT))", "as": "molarity"}
+      ]
+    },
+    {
+      "name": "molarityC",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 4.2299999999999995, "step": 0.025, "as": "timeInT"},
+        {"type": "formula", "expr": ".4 * (1 - pow(.5, datum.timeInT))", "as": "molarity"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeInT", "type": "linear", "domain": [0, 3], "range": "plotX", "zero": false},
+    {"name": "molarity", "type": "linear", "domain": [0, 0.8], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "timeInT",
+      "y": "molarity",
+      "projections": {"bottom": true, "left": true}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 67.4},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "몰 농도", "dx": -9, "dy": 18, "fontSize": 23}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 131.2},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -6, "dy": 23},
+      "title": {"text": "반응 시간", "dx": 0, "dy": 29, "fontSize": 23}
+    },
+    {
+      "type": "text",
+      "encode": {"update": {"text": {"value": "(M)"}, "x": {"value": 46}, "y": {"value": 62}, "align": {"value": "center"}}}
+    },
+    {"type": "plotGuide", "scale": "molarity", "orient": "left", "parts": {"ticks": {"size": 8}}, "values": [0.8]},
+    {
+      "type": "plotGuide",
+      "scale": "molarity",
+      "orient": "left",
+      "parts": {"labels": {"gap": 6}},
+      "values": [0.1, 0.4, 0.8]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡"},
+          "x": {"scale": "timeInT", "value": 1},
+          "y": {"plot": "bottom", "offset": 25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "3𝑡"},
+          "x": {"scale": "timeInT", "value": 3},
+          "y": {"plot": "bottom", "offset": 25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "molarityA"},
+      "x": "timeInT",
+      "y": "molarity",
+      "line": true,
+      "labels": {
+        "text": {"value": "A"},
+        "at": "last",
+        "encode": {"dx": {"value": 7}, "dy": {"value": 3}, "align": {"value": "left"}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "molarityB"},
+      "x": "timeInT",
+      "y": "molarity",
+      "line": true,
+      "labels": {
+        "text": {"value": "B"},
+        "at": "last",
+        "encode": {"dx": {"value": 7}, "dy": {"value": 9}, "align": {"value": "left"}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "molarityC"},
+      "x": "timeInT",
+      "y": "molarity",
+      "line": true,
+      "labels": {
+        "text": {"value": "C"},
+        "at": "last",
+        "encode": {"dx": {"value": 7}, "dy": {"value": 10}, "align": {"value": "left"}}
+      }
+    }
+  ]
+}

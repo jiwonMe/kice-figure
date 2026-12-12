@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 222},
+  "description": "2026-JUN-kyungje-Q20-T01 · 시점별 자산 구성비",
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 34.5,
+      "width": 723,
+      "snap": true,
+      "rowHeight": 36.4,
+      "fontSize": 24,
+      "caption": {"text": "(단위 : %)", "align": "right", "fontSize": 22, "gap": 8.2},
+      "rows": [
+        {"cells": ["구분", "t시점", "t+1시점"], "dy": -1.5},
+        {"cells": ["A", 40, 45]},
+        {"cells": ["B", 30, 25]},
+        {"cells": ["C", 20, 23]},
+        {"cells": ["D", 10, 7]}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

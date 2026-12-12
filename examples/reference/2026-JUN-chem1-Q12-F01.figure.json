@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 393, "height": 243},
+  "description": "2026-JUN-chem1-Q12-F01 · A·B·C의 원자 반지름과 이온 반지름의 비. 막대 높이는 인쇄 도판의 눈금에서 판독했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "measurements",
+      "values": [{"category": "A", "amount": 2.27}, {"category": "B", "amount": 1.92}, {"category": "C", "amount": 0.45}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "substance",
+      "type": "band",
+      "domain": {"data": "measurements", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.481,
+      "paddingOuter": 0.3826,
+      "align": 0.5
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 2.5395], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "measurements"},
+      "band": [{"scale": "substance", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#e4e4e4"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1.1}}}
+    },
+    {"type": "plotAxis", "orient": "bottom", "origin": {"name": "zero", "dx": -5.7, "dy": 6.5, "fontSize": 28.5}},
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "name": "categories",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "substance",
+      "values": "domain",
+      "gap": 29.6,
+      "encode": {"update": {"baseline": {"value": "alphabetic"}, "fontSize": {"value": 29}}}
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "amount",
+      "values": [1],
+      "parts": {
+        "labels": {"gap": 4.7, "encode": {"fontSize": {"value": 25.5}, "dy": {"value": 8}, "baseline": {"value": "alphabetic"}}},
+        "ticks": {"size": 8}
+      }
+    },
+    {
+      "type": "fraction",
+      "name": "quantity",
+      "numerator": "원자 반지름",
+      "denominator": "이온 반지름",
+      "align": "center",
+      "x": 72,
+      "y": 39,
+      "fontSize": 25,
+      "gap": 3.8,
+      "denominatorGap": 3.5,
+      "padding": 0.9
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(가)"},
+          "x": {"value": 241.3},
+          "y": {"value": 225},
+          "fontSize": {"value": 31.5},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 149.8, "right": 332, "bottom": 156.5, "top": 12}
+}

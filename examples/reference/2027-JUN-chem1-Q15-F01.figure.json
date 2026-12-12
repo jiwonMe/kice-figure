@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027-JUN-chem1-Q15-F01. 수용액 부피에 따른 Na⁺의 몰 농도. 40 mL와 100 mL의 눈금을 이용해 농도의 증가를 유리식으로 근사했다.",
+  "page": {"width": 354, "height": 267},
+  "plot": {"left": 129.45, "right": 292.5, "top": 93.2, "bottom": 161.8},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "나트륨",
+      "transform": [
+        {"type": "sequence", "start": 40, "stop": 101, "step": 1, "as": "volumeMl"},
+        {"type": "formula", "expr": "1 - 40 / datum.volumeMl", "as": "sodiumM"}
+      ]
+    },
+    {"name": "종점", "source": "나트륨", "transform": [{"type": "filter", "expr": "datum.volumeMl === 100"}]}
+  ],
+  "scales": [
+    {"name": "volumeMl", "type": "linear", "domain": [20, 100], "zero": false, "range": "plotX"},
+    {"name": "sodiumM", "type": "linear", "domain": [0, 0.6], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.28},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]}
+    }
+  },
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 50},
+      "origin": {"dx": -6, "dy": 9, "fontSize": 27},
+      "title": {"text": "삼각 플라스크 속\n수용액의 부피(mL)", "dx": -2, "dy": 56, "fontSize": 25, "lineHeight": 32}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 81.7},
+      "title": {"text": "Na^+의\n몰 농도(M)", "dx": -60, "dy": 25, "fontSize": 25, "align": "center", "lineHeight": 32}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "종점"},
+      "x": "volumeMl",
+      "y": "sodiumM",
+      "projections": {"bottom": true, "left": true}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "volumeMl",
+      "orient": "bottom",
+      "values": [40, 100],
+      "parts": {
+        "ticks": {"size": 9},
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 25.5}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "sodiumM",
+      "orient": "left",
+      "values": [0.6],
+      "parts": {
+        "ticks": {"size": 8},
+        "labels": {"gap": 5, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9}}}
+      }
+    },
+    {"type": "plotSeries", "from": {"data": "나트륨"}, "x": "volumeMl", "y": "sodiumM", "line": true}
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 9월 생명과학Ⅰ 20번. 빈도 비교. 세로축에 숫자 눈금이 없어 가장 높은 막대를 1로 두고 원본의 높이 비율을 읽었다.",
+  "page": {"width": 204, "height": 222},
+  "plot": {"left": 44, "right": 189.5, "top": 17.5, "bottom": 174},
+  "data": [{"name": "observations", "values": [{"category": "㉠", "amount": 1}, {"category": "㉡", "amount": 0.044}]}],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.43,
+      "paddingOuter": 0.433,
+      "align": 0.502
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.247], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#e4e4e4"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotAxis", "orient": "bottom", "origin": {"name": "origin", "dx": -6.175, "fontSize": 25.825}},
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {"labels": {"gap": 29.175, "encode": {"fontSize": {"value": 29.7}, "baseline": {"value": "alphabetic"}}}}
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "빈도",
+      "x": 25.825,
+      "y": 34.825,
+      "fontSize": 24.35,
+      "lineHeight": 23.675
+    },
+    {
+      "type": "verticalText",
+      "name": "qualifier",
+      "text": "상댓값",
+      "x": 25.525,
+      "y": 93.175,
+      "fontSize": 23.675,
+      "lineHeight": 23.35,
+      "parentheses": true
+    }
+  ]
+}

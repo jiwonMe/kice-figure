@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 351, "height": 396},
+  "description": "2023-CSAT-physics2-Q17-F02. 물리학Ⅱ (나). 시간에 따른 자기장의 세기. 축은 t₀, B₀ 단위이고 눈금 밖의 선 끝 위치는 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 136.5, "right": 317.5, "top": 72, "bottom": 305.2},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {"kice:line": {"strokeWidth": 2.5}, "kice:grid": {"strokeDash": [5, 3], "strokeWidth": 0.95, "stroke": "#333"}}
+  },
+  "data": [
+    {
+      "name": "fieldI",
+      "values": [
+        {"timeInT0": 0, "fieldInB0": 4},
+        {"timeInT0": 2, "fieldInB0": 4},
+        {"timeInT0": 3.5, "fieldInB0": 1}
+      ]
+    },
+    {"name": "fieldII", "values": [{"timeInT0": 0, "fieldInB0": 1}, {"timeInT0": 3.5, "fieldInB0": 2.167}]}
+  ],
+  "scales": [
+    {"name": "timeInT0", "type": "linear", "domain": [0, 3.55], "range": "plotX", "zero": false},
+    {"name": "fieldInB0", "type": "linear", "domain": [0, 4.58], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "timeInT0",
+      "orient": "bottom",
+      "parts": {"grid": true},
+      "step": 1,
+      "excludeEndpoint": "min"
+    },
+    {
+      "type": "plotGuide",
+      "scale": "fieldInB0",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝐵_0'"}, "dy": {"value": 1}},
+          "gap": 5
+        },
+        "grid": true
+      },
+      "values": [1, 2, 3, 4]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "timeInT0",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝑡_0'"}, "baseline": {"value": "alphabetic"}},
+          "gap": 25
+        }
+      },
+      "values": [1, 2, 3]
+    },
+    {"type": "plotAxis", "extend": {"end": 50}, "arrow": true, "orient": "left"},
+    {
+      "type": "plotAxis",
+      "extend": {"end": 22.5},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -5, "dy": 24.84, "fontSize": 27},
+      "title": {"text": "𝑡", "dx": -3, "dy": 25}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "자기장의"},
+          "x": {"value": 82},
+          "y": {"value": 43},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "세기"},
+          "x": {"value": 82},
+          "y": {"value": 70},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "fieldI"},
+      "x": "timeInT0",
+      "y": "fieldInB0",
+      "line": {"encode": {"strokeDash": {"value": [16, 3]}}}
+    },
+    {"type": "plotSeries", "from": {"data": "fieldII"}, "x": "timeInT0", "y": "fieldInB0", "line": true},
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "timeInT0", "value": 1.24},
+          "y": {"scale": "fieldInB0", "value": 4},
+          "x2": {"scale": "timeInT0", "value": 1.24, "offset": 11},
+          "y2": {"scale": "fieldInB0", "value": 4, "offset": -16},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "Ⅰ"},
+          "x": {"scale": "timeInT0", "value": 1.24, "offset": 5},
+          "y": {"scale": "fieldInB0", "value": 4, "offset": -18},
+          "fontSize": {"value": 27},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "timeInT0", "value": 1.21},
+          "y": {"scale": "fieldInB0", "value": 1.4},
+          "x2": {"scale": "timeInT0", "value": 1.21, "offset": 11},
+          "y2": {"scale": "fieldInB0", "value": 1.4, "offset": 25},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "Ⅱ"},
+          "x": {"scale": "timeInT0", "value": 1.21, "offset": 1},
+          "y": {"scale": "fieldInB0", "value": 1.4, "offset": 49},
+          "fontSize": {"value": 27},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 238},
+          "y": {"value": 380},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 690, "height": 397},
+  "description": "2023-JUN-hangukji-Q07-F01 · 범주별 구성 항목을 누적 막대로 비교한다. 인쇄된 수치가 없는 값은 원본 눈금에서 판독한 근삿값이다.",
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"category": "(가)", "강원": 35.8, "충북": 0.7, "경북": 21.9, "경남": 22.3, "기타": 19.3},
+        {"category": "(나)", "강원": 70.8, "충북": 26.1, "경북": 1.1, "경남": 0, "기타": 2},
+        {"category": "(다)", "강원": 100, "충북": 0, "경북": 0, "경남": 0, "기타": 0}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotY",
+      "paddingInner": 0.647059,
+      "paddingOuter": 0.32493,
+      "reverse": true,
+      "align": 0.5
+    },
+    {"name": "quantity", "type": "linear", "domain": [0, 100], "range": "plotX", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "parts": {
+        "grid": {"encode": {"stroke": {"value": "#555"}, "strokeWidth": {"value": 0.8}, "strokeDash": {"value": [4, 3]}}}
+      },
+      "interior": true
+    },
+    {
+      "type": "barSeries",
+      "from": {"data": "observations"},
+      "orient": "horizontal",
+      "category": {"scale": "categories", "field": "category"},
+      "valueScale": "quantity",
+      "series": [
+        {"field": "강원", "fill": "#b3b3b3"},
+        {"field": "충북", "fill": "#4b4b4b"},
+        {
+          "field": "경북",
+          "pattern": {"type": "hatch", "spacing": 7.666, "angle": 45.07, "strokeWidth": 1.35, "phase": 3.997, "origin": "group"}
+        },
+        {
+          "field": "경남",
+          "pattern": {"type": "stipple", "spacing": {"x": 9, "y": 4.95}, "radius": 0.85, "stagger": true, "origin": "group"}
+        },
+        {"field": "기타", "fill": "white"}
+      ],
+      "strokeWidth": 0.9,
+      "stroke": "#333",
+      "legend": {
+        "x": 102,
+        "y": 320,
+        "fontSize": 20.25,
+        "symbolWidth": 29,
+        "symbolHeight": 18.5,
+        "rowHeight": 29,
+        "padding": 11.25,
+        "gap": 5,
+        "columnGap": 27.75,
+        "frame": true,
+        "paddingY": 4
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "parts": {"labels": {"gap": 8, "encode": {"fontSize": {"value": 22.5}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "categories",
+      "orient": "left",
+      "values": "domain",
+      "parts": {
+        "labels": {"gap": 8, "encode": {"fontSize": {"value": 25.5}, "dy": {"value": 1}}},
+        "dividers": {"size": 7, "encode": {"strokeWidth": {"value": 0.75}}}
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 655},
+          "y": {"value": 297.5},
+          "fontSize": {"value": 18.75},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2019)"},
+          "x": {"value": 10},
+          "y": {"value": 384},
+          "fontSize": {"value": 19},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(통계청)"},
+          "x": {"value": 683},
+          "y": {"value": 383},
+          "fontSize": {"value": 17},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 64, "right": 630.5, "top": 7, "bottom": 275}
+}

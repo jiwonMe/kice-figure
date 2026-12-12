@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 351, "height": 300},
+  "description": "2023-SEP-physics1-Q10-F02 · 변위와 시간의 한 주기를 나타낸다. 숫자 눈금이 없어 진폭과 주기를 각각 1로 정규화했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "trace",
+      "transform": [{"type": "wave", "start": 0, "end": 1, "period": 1, "amplitude": 1, "as": ["time", "displacement"]}]
+    }
+  ],
+  "scales": [
+    {"name": "time", "type": "linear", "domain": {"data": "trace", "field": "time"}, "range": "plotX", "zero": false},
+    {"name": "ordinate", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "orient": "bottom", "arrow": true, "extend": {"end": 31.31}},
+    {"type": "plotAxis", "orient": "left", "arrow": true, "extend": {"end": 53.61, "start": 68.85}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "trace"},
+      "x": {"scale": "time", "field": "time"},
+      "y": {"scale": "ordinate", "field": "displacement"},
+      "line": {"name": "traceLine", "encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 3}}}
+    },
+    {
+      "type": "text",
+      "name": "origin",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -12.65},
+          "y": {"plot": "bottom", "offset": 8.85},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": "변위"},
+          "x": {"plot": "left", "offset": -29.65},
+          "y": {"plot": "top", "offset": -34.96},
+          "fontSize": {"value": 24.7},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "horizontalTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "*t*"},
+          "x": {"plot": "right", "offset": 21.51},
+          "y": {"plot": "bottom", "offset": 23.85},
+          "fontSize": {"value": 26},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 206},
+          "y": {"value": 275.5},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 129.95, "right": 302.99, "bottom": 126.15, "top": 77.46}
+}

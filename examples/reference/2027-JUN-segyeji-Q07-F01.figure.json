@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 670, "height": 280},
+  "description": "2027-JUN-segyeji-Q07-F01 · 범주별 구성 항목을 누적 막대로 비교한다. 인쇄된 수치가 없는 값은 원본 눈금에서 판독한 근삿값이다.",
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {
+          "category": "(가)",
+          "광물 및 에너지 자원": 69.8,
+          "농림축수산물": 13.3,
+          "기계·운송 장비": 3.4,
+          "화학 제품": 2,
+          "철강": 0.2,
+          "섬유·의류": 0.2,
+          "기타": 11.1
+        },
+        {
+          "category": "(나)",
+          "광물 및 에너지 자원": 5.1,
+          "농림축수산물": 1.7,
+          "기계·운송 장비": 55.9,
+          "화학 제품": 10.6,
+          "철강": 4.3,
+          "섬유·의류": 1,
+          "기타": 21.4
+        },
+        {
+          "category": "(다)",
+          "광물 및 에너지 자원": 31.3,
+          "농림축수산물": 23,
+          "기계·운송 장비": 12.6,
+          "화학 제품": 4.8,
+          "철강": 10.5,
+          "섬유·의류": 4.3,
+          "기타": 13.5
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotY",
+      "paddingInner": 0.372477,
+      "paddingOuter": 0.273394,
+      "reverse": true,
+      "align": 0.5
+    },
+    {"name": "quantity", "type": "linear", "domain": [0, 100], "range": "plotX", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+    {
+      "type": "barSeries",
+      "from": {"data": "observations"},
+      "orient": "horizontal",
+      "category": {"scale": "categories", "field": "category"},
+      "valueScale": "quantity",
+      "series": [
+        {"field": "광물 및 에너지 자원", "fill": "#4b4b4b"},
+        {"field": "농림축수산물", "fill": "#a5a5a5"},
+        {
+          "field": "기계·운송 장비",
+          "pattern": {"type": "hatch", "spacing": 7.677, "angle": 40.69, "strokeWidth": 0.94, "phase": 3.566, "origin": "group"}
+        },
+        {"field": "화학 제품", "fill": "#e5e5e5"},
+        {
+          "field": "철강",
+          "pattern": {"type": "stipple", "spacing": {"x": 8, "y": 4.4}, "radius": 1, "stagger": true, "origin": "group"}
+        },
+        {"field": "섬유·의류", "fill": "white"},
+        {
+          "field": "기타",
+          "pattern": {"type": "hatch", "spacing": 5.451, "angle": 0, "strokeWidth": 0.79, "phase": 2.377}
+        }
+      ],
+      "strokeWidth": 0.9,
+      "stroke": "#333",
+      "legend": {
+        "x": 56.75,
+        "y": 215.5,
+        "fontSize": 18.5,
+        "symbolWidth": 19,
+        "symbolHeight": 18.25,
+        "rowHeight": 29,
+        "padding": 0,
+        "gap": 8,
+        "columnGap": 52.5,
+        "breakAfter": ["기계·운송 장비"]
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 20,
+      "parts": {"labels": {"gap": 6, "encode": {"fontSize": {"value": 22.5}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "categories",
+      "orient": "left",
+      "values": "domain",
+      "parts": {"labels": {"gap": 3, "encode": {"fontSize": {"value": 25.75}}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"value": 627},
+          "y": {"value": 201},
+          "fontSize": {"value": 18.75},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2023)"},
+          "x": {"value": 655},
+          "y": {"value": 266},
+          "fontSize": {"value": 17},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "bottom",
+      "step": 10,
+      "interior": true,
+      "part": "ticks",
+      "size": 6,
+      "encode": {"update": {"strokeWidth": {"value": 0.8}}}
+    }
+  ],
+  "plot": {"left": 57.2, "right": 611.5, "top": 8.5, "bottom": 181.5}
+}

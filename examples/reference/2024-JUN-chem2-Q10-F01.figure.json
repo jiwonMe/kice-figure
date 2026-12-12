@@ -1,0 +1,189 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 519, "height": 354},
+  "description": "2024-JUN-chem2-Q10-F01. 화학Ⅱ. 반응 시간과 [A] 또는 [D](M)의 관계. 시간 t에서 0.2 M로 만나는 두 곡선을 지수 함수로 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 160.4, "right": 382.1, "top": 63.6, "bottom": 308.8},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"strokeDash": [6, 3], "strokeWidth": 1, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {"name": "guides", "values": [{"timeInT": 1, "molarity": 0.2}, {"timeInT": 2, "molarity": 0.1}]},
+    {
+      "name": "sampleGa",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 2.455, "step": 0.025, "as": "timeInT"},
+        {"type": "formula", "expr": ".8 * pow(.25, datum.timeInT)", "as": "molarity"}
+      ]
+    },
+    {
+      "name": "sampleNa",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 2.4299999999999997, "step": 0.025, "as": "timeInT"},
+        {"type": "formula", "expr": ".4 * pow(.5, datum.timeInT)", "as": "molarity"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeInT", "type": "linear", "domain": [0, 2], "range": "plotX", "zero": false},
+    {"name": "molarity", "type": "linear", "domain": [0, 0.8], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "timeInT",
+      "y": "molarity",
+      "projections": {"bottom": true, "left": true}
+    },
+    {"type": "plotSeries", "from": {"data": "sampleGa"}, "x": "timeInT", "y": "molarity", "line": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "sampleNa"},
+      "x": "timeInT",
+      "y": "molarity",
+      "line": {"encode": {"strokeDash": {"value": [8, 3]}}}
+    },
+    {"type": "plotAxis", "extend": {"end": 52.6}, "arrow": true, "orient": "left"},
+    {
+      "type": "plotAxis",
+      "extend": {"end": 125.9},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -5, "dy": 24.84, "fontSize": 27},
+      "title": {"text": "반응 시간", "dx": 0, "dy": 28, "fontSize": 23}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "[A]"},
+          "x": {"value": 27},
+          "y": {"value": 34},
+          "fontSize": {"value": 26},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "또는"},
+          "x": {"value": 78},
+          "y": {"value": 34},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "[D]"},
+          "x": {"value": 127},
+          "y": {"value": 34},
+          "fontSize": {"value": 26},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {"update": {"text": {"value": "(M)"}, "x": {"value": 77}, "y": {"value": 64}, "align": {"value": "center"}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "molarity",
+      "orient": "left",
+      "parts": {"labels": {"gap": 7}},
+      "values": [0.2, 0.4, 0.6, 0.8]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "molarity",
+      "orient": "left",
+      "parts": {"ticks": {"size": 8}},
+      "values": [0.4, 0.6, 0.8]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡"},
+          "x": {"scale": "timeInT", "value": 1},
+          "y": {"plot": "bottom", "offset": 24},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "2𝑡"},
+          "x": {"scale": "timeInT", "value": 2},
+          "y": {"plot": "bottom", "offset": 24},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "timeInT", "value": 0.298},
+          "y": {"scale": "molarity", "value": 0.529},
+          "x2": {"scale": "timeInT", "value": 0.298, "offset": 12},
+          "y2": {"scale": "molarity", "value": 0.529, "offset": -11},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(가)"},
+          "x": {"scale": "timeInT", "value": 0.298, "offset": 9},
+          "y": {"scale": "molarity", "value": 0.529, "offset": -10},
+          "fontSize": {"value": 28},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "timeInT", "value": 1.68},
+          "y": {"scale": "molarity", "value": 0.125},
+          "x2": {"scale": "timeInT", "value": 1.68, "offset": 12},
+          "y2": {"scale": "molarity", "value": 0.125, "offset": -16},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"scale": "timeInT", "value": 1.68, "offset": -10},
+          "y": {"scale": "molarity", "value": 0.125, "offset": -22},
+          "fontSize": {"value": 28},
+          "align": {"value": "left"}
+        }
+      }
+    }
+  ]
+}

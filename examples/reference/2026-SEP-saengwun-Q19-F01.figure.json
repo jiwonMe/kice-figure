@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 9월 생활과 윤리 19번. 사상가별 입장 집합에서 각 문자에 해당하는 영역과 뜻을 표시한다.",
+  "page": {"width": 595, "height": 170},
+  "marks": [
+    {
+      "type": "setDiagram",
+      "sets": [
+        {
+          "name": "갑",
+          "x": 102.89,
+          "y": 91,
+          "rx": 94.52,
+          "ry": 70.95,
+          "angle": 44.868,
+          "step": 6.274,
+          "phase": 2.499
+        },
+        {
+          "name": "을",
+          "x": 234.75,
+          "y": 91,
+          "rx": 94.52,
+          "ry": 70.95,
+          "angle": 135.104,
+          "step": 6.274,
+          "phase": 3.678
+        }
+      ],
+      "regions": [
+        {"members": ["갑"], "label": "A", "dx": 15.64},
+        {"members": ["갑", "을"], "label": "B"},
+        {"members": ["을"], "label": "C", "dx": -15.2}
+      ],
+      "titles": {"fontSize": 21.5, "padding": 1.8},
+      "legend": {
+        "x": 373.96,
+        "y": 39.5,
+        "width": 213.17,
+        "inset": 12.5,
+        "columns": {"separator": 19.5, "description": 35},
+        "firstBaseline": 31.75,
+        "rowHeight": 29,
+        "bottomPadding": 13.25,
+        "fontSize": 18.438,
+        "titleSize": 17.25,
+        "membershipLabels": true
+      },
+      "fontSize": 23,
+      "hatchWidth": 1,
+      "strokeWidth": 1.25,
+      "labelPadding": 1.6
+    }
+  ]
+}

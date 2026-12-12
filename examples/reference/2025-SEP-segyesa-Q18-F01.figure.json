@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025학년도 9월 세계사 18번. 여섯 사건 사이에 (가)~(마)의 다섯 후보 구간을 둔 연표다.",
+  "page": {"width": 763, "height": 160},
+  "plot": {"left": 2, "right": 761, "top": 9.5, "bottom": 59.5},
+  "data": [
+    {
+      "name": "events",
+      "values": [
+        {"event": "트루먼\n독트린\n발표"},
+        {"event": "중화 인민\n공화국\n성립"},
+        {"event": "베를린\n장벽\n설치"},
+        {"event": "베트남 전쟁\n종전"},
+        {"event": "베를린\n장벽\n붕괴"},
+        {"event": "소련\n해체"}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "timeline",
+      "from": {"data": "events"},
+      "inset": {"start": 50.8, "end": 51.1},
+      "label": {"field": "event"},
+      "fontSize": 21,
+      "intervalFontSize": 27.163,
+      "lineHeight": 27.663,
+      "labelGap": 5.3,
+      "strokeWidth": 0.95,
+      "labelDy": 0.75,
+      "intervalDy": -0.338
+    }
+  ]
+}

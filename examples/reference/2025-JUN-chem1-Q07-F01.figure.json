@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 699, "height": 162},
+  "description": "2025-JUN-chem1-Q07-F01 · 결합 차수와 곁가지로 구조식을 배치한다.",
+  "marks": [
+    {
+      "type": "molecule",
+      "x": 349,
+      "y": 86.55,
+      "spacing": 50.5,
+      "fontSize": 34.725,
+      "bondGap": 3.05,
+      "strokeWidth": 0.8,
+      "rowSpacing": 56.7,
+      "structures": [
+        {"chain": ["F", "C", "C", "F"]},
+        {"chain": ["F", "O", "O", "F"]},
+        {"chain": ["F", {"symbol": "N", "above": "F"}, {"symbol": "N", "above": "F"}, "F"]}
+      ],
+      "panelGap": 101.45,
+      "captions": {"gap": 15.358, "fontSize": 30.4}
+    }
+  ]
+}

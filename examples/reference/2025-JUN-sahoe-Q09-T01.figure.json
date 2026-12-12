@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025-JUN-sahoe-Q09-T01. 자료 수집 방법 비교 질문에 대한 갑·을·병의 답변과 채점 결과.",
+  "page": {"width": 780, "height": 442},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 7.5,
+      "fontSize": 25.2,
+      "lineHeight": 35,
+      "columns": [{"width": 497}, {"width": 89}],
+      "rowHeight": 46,
+      "rows": [
+        {"cells": [{"text": "질문", "rowSpan": 2}, {"text": "답변", "colSpan": 3}]},
+        {"cells": ["갑", "을", "병"]},
+        {
+          "height": 81,
+          "cells": [
+            {"text": "A는 인위적으로 통제된 상황에서 변수의 효과를\n관찰하는 방법인가?", "align": "left", "padding": 19, "fit": true},
+            "예",
+            "아니요",
+            "아니요"
+          ]
+        },
+        {
+          "height": 82,
+          "cells": [
+            {
+              "text": "A에 비해 B는 자료 수집 과정에서 연구자가\n유연성이나 융통성을 발휘하기 용이한 방법인가?",
+              "align": "left",
+              "padding": 19,
+              "fit": true
+            },
+            "아니요",
+            "아니요",
+            "㉠"
+          ]
+        },
+        {
+          "height": 81,
+          "cells": [
+            {"text": "B에 비해 C는 주로 양적 연구에서 활용하는\n자료 수집 방법인가?", "align": "left", "padding": 19, "fit": true},
+            "예",
+            "아니요",
+            "예"
+          ]
+        },
+        {"cells": ["(가)", "아니요", "아니요", "예"]},
+        {"cells": ["채점 결과", "3점", "1점", "2점"]}
+      ],
+      "width": 766,
+      "snap": true
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 수능 생활과 윤리 19번. 사상가 사이의 비판 방향과 각 비판의 문자를 짝지어 표시한다.",
+  "page": {"width": 602, "height": 288},
+  "data": [
+    {
+      "name": "thinkers",
+      "values": [
+        {"id": "갑", "x": 173.18, "y": 66.93},
+        {"id": "을", "x": 67.32, "y": 221.39},
+        {"id": "병", "x": 279, "y": 221.39}
+      ]
+    },
+    {
+      "name": "criticisms",
+      "values": [
+        {"source": "갑", "target": "을", "label": "A", "lane": -17.6},
+        {"source": "을", "target": "갑", "label": "B", "lane": 0.2},
+        {"source": "병", "target": "을", "label": "C"},
+        {"source": "을", "target": "병", "label": "D", "lane": -12.1},
+        {"source": "병", "target": "갑", "label": "E", "lane": -15.7},
+        {"source": "갑", "target": "병", "label": "F", "lane": -1.7}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "nodeLink",
+      "nodes": {"data": "thinkers"},
+      "edges": {"data": "criticisms", "lane": "lane"},
+      "radius": 54.575,
+      "gap": 12.75,
+      "laneOffset": -5.8,
+      "fontSize": 26,
+      "nodeFontSize": 19.8,
+      "strokeWidth": 1.23,
+      "nodeStrokeWidth": 1.42,
+      "head": {"length": 10, "width": 8},
+      "criticismKey": {
+        "x": 378.17,
+        "y": 32.91,
+        "width": 211.33,
+        "height": 77.59,
+        "exampleY": 140.5,
+        "exampleHeight": 121,
+        "fontSize": 18.255,
+        "exampleFontSize": 18.2,
+        "separator": 82.05,
+        "captionInset": 20,
+        "captionDy": -0.75,
+        "sampleDy": 0.75,
+        "captionLineHeight": 25.107
+      }
+    }
+  ]
+}

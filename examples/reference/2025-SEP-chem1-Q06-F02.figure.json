@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 381, "height": 294},
+  "description": "2025-SEP-chem1-Q06-F02. 화학Ⅰ (나). ㉠ 분자 수 변화. t₁ 및 그때의 분자 수를 각각 1로 놓고 증가 구간을 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 145, "right": 293.3, "top": 74.9, "bottom": 202},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"strokeDash": [6, 3], "strokeWidth": 1, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {"name": "guides", "values": [{"timeOverT1": 1, "relativeMolecules": 1}]},
+    {
+      "name": "molecules",
+      "values": [
+        {"timeOverT1": 0, "relativeMolecules": 0},
+        {"timeOverT1": 0.055, "relativeMolecules": 0.23},
+        {"timeOverT1": 0.16, "relativeMolecules": 0.5},
+        {"timeOverT1": 0.32, "relativeMolecules": 0.73},
+        {"timeOverT1": 0.54, "relativeMolecules": 0.898},
+        {"timeOverT1": 0.75, "relativeMolecules": 0.977},
+        {"timeOverT1": 1, "relativeMolecules": 1},
+        {"timeOverT1": 1.525, "relativeMolecules": 1}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeOverT1", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false},
+    {"name": "relativeMolecules", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "timeOverT1",
+      "y": "relativeMolecules",
+      "projections": {"bottom": true, "left": true}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "molecules"},
+      "x": "timeOverT1",
+      "y": "relativeMolecules",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "timeOverT1",
+      "orient": "bottom",
+      "parts": {
+        "labels": {"encode": {"text": {"signal": "'𝑡' + '_' + datum.value"}, "baseline": {"value": "alphabetic"}}, "gap": 25}
+      },
+      "values": [1]
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 58.9},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "㉠ 분자 수", "dx": -8, "dy": 21, "fontSize": 24}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 77.7},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -5, "dy": 24.84, "fontSize": 27},
+      "title": {"text": "시간", "dx": 0, "dy": 30, "fontSize": 23}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 251},
+          "y": {"value": 277},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

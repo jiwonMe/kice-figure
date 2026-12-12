@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025-SEP-biology1-Q09-F02. ㉡ 농도에 따른 물질대사량. 눈금 없는 두 축의 곡선 범위를 상대 단위로 나타내고 대표값 사이를 보간했다.",
+  "page": {"width": 240, "height": 261},
+  "plot": {"left": 66, "right": 214, "top": 58.5, "bottom": 190.7},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "대사량",
+      "values": [
+        {"relativeConcentration": 0.005, "relativeMetabolism": 0.14},
+        {"relativeConcentration": 0.05, "relativeMetabolism": 0.315},
+        {"relativeConcentration": 0.12, "relativeMetabolism": 0.48},
+        {"relativeConcentration": 0.23, "relativeMetabolism": 0.626},
+        {"relativeConcentration": 0.45, "relativeMetabolism": 0.76},
+        {"relativeConcentration": 0.7, "relativeMetabolism": 0.892},
+        {"relativeConcentration": 1, "relativeMetabolism": 1}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "relativeConcentration", "type": "linear", "domain": [0, 1], "range": "plotX"},
+    {"name": "relativeMetabolism", "type": "linear", "domain": [0, 1], "range": "plotY"}
+  ],
+  "config": {"text": {"fontSize": 27}, "axis": {"domainWidth": 1.35}, "style": {"kice:line": {"strokeWidth": 2.38}}},
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 14.5},
+      "origin": {"dx": -6, "dy": 21, "fontSize": 27},
+      "title": {"text": "㉡ 농도\n(상댓값)", "dx": 1, "dy": 27, "fontSize": 24.8, "lineHeight": 27}
+    },
+    {"type": "plotAxis", "orient": "left", "arrow": true, "extend": {"end": 45}},
+    {"type": "verticalText", "text": "물질대사량", "x": 19.5, "y": 32, "fontSize": 24, "lineHeight": 24},
+    {"type": "verticalText", "text": "상댓값", "x": 44.5, "y": 40, "fontSize": 24, "lineHeight": 24, "parentheses": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "대사량"},
+      "x": "relativeConcentration",
+      "y": "relativeMetabolism",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}}
+    }
+  ]
+}

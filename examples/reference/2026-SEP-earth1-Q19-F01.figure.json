@@ -1,0 +1,185 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 846, "height": 336},
+  "description": "2026-SEP-earth1-Q19-F01. 지구과학Ⅰ. 시간에 따른 밝기(상댓값). 시간축은 등간격으로 표시된 t₁부터 t₅까지의 시점 번호이다. 세로축의 바깥 범위는 원도에서 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 157.9, "right": 827.5, "top": 9, "bottom": 265.7},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.5},
+      "kice:projection": {"strokeDash": [5, 3], "strokeWidth": 0.95, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {
+      "name": "relativeBrightness",
+      "values": [
+        {"timeIndex": 1, "brightness": 1},
+        {"timeIndex": 2, "brightness": 1},
+        {"timeIndex": 3, "brightness": 0.99},
+        {"timeIndex": 5, "brightness": 0.99}
+      ]
+    },
+    {
+      "name": "moments",
+      "values": [
+        {"timeIndex": 2, "brightness": 1},
+        {"timeIndex": 3, "brightness": 0.99},
+        {"timeIndex": 4, "brightness": 0.99}
+      ]
+    },
+    {"name": "dimming", "values": [{"timeIndex": 3, "brightness": 0.99}]}
+  ],
+  "scales": [
+    {"name": "timeIndex", "type": "linear", "domain": [1, 5], "range": "plotX", "zero": false},
+    {"name": "brightness", "type": "linear", "domain": [0.9853, 1.00412], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 1.25}}}},
+    {"type": "plotSeries", "from": {"data": "relativeBrightness"}, "x": "timeIndex", "y": "brightness", "line": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "moments"},
+      "x": "timeIndex",
+      "y": "brightness",
+      "projections": {"bottom": true}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "dimming"},
+      "x": "timeIndex",
+      "y": "brightness",
+      "projections": {"left": true}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "brightness",
+      "orient": "left",
+      "parts": {"labels": {"encode": {"text": {"signal": "format(datum.value, '.3f')"}}, "gap": 7}},
+      "values": [1, 0.99]
+    },
+    {"type": "verticalText", "text": "밝기", "x": 55, "y": 119, "fontSize": 23, "lineHeight": 24},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(상댓값)"},
+          "x": {"value": 55},
+          "y": {"value": 173},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "timeIndex",
+      "orient": "bottom",
+      "parts": {
+        "labels": {"encode": {"text": {"signal": "'𝑡' + '_' + datum.value"}, "baseline": {"value": "alphabetic"}}, "gap": 22}
+      },
+      "values": [1, 2, 3, 4, 5]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝛥𝑡"},
+          "x": {"scale": "timeIndex", "value": 1.5},
+          "y": {"scale": "brightness", "value": 1, "offset": -8},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "timeIndex", "value": 2},
+          "y": {"scale": "brightness", "value": 1, "offset": -28},
+          "y2": {"scale": "brightness", "value": 1, "offset": -3},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "timeIndex", "value": 1.5, "offset": -21},
+          "y": {"scale": "brightness", "value": 1, "offset": -16},
+          "x2": {"scale": "timeIndex", "value": 1, "offset": 7},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"scale": "timeIndex", "value": 1},
+      "y": {"scale": "brightness", "value": 1, "offset": -16},
+      "direction": "left",
+      "shape": "curved",
+      "width": 7,
+      "length": 11
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "timeIndex", "value": 1.5, "offset": 21},
+          "y": {"scale": "brightness", "value": 1, "offset": -16},
+          "x2": {"scale": "timeIndex", "value": 2, "offset": -7},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"scale": "timeIndex", "value": 2},
+      "y": {"scale": "brightness", "value": 1, "offset": -16},
+      "direction": "right",
+      "shape": "curved",
+      "width": 7,
+      "length": 11
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "시간"},
+          "x": {"plot": "right", "offset": -34},
+          "y": {"plot": "bottom", "offset": 56},
+          "fontSize": {"value": 23},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"plot": "right", "offset": -30},
+          "y": {"plot": "bottom", "offset": 46},
+          "x2": {"plot": "right", "offset": -5},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.3}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"plot": "right", "offset": 0},
+      "y": {"plot": "bottom", "offset": 46},
+      "direction": "right",
+      "shape": "curved",
+      "width": 9,
+      "length": 11
+    }
+  ]
+}

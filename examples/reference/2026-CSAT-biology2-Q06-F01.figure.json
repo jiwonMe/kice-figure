@@ -1,0 +1,195 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 291, "height": 249},
+  "description": "2026-CSAT-biology2-Q06-F01. 생명과학Ⅱ. 시간에 따른 대장균 수 비교. 첫 시점을 시간 1로, A의 포화값을 1로 놓고 원도의 상대값을 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 41.7, "right": 216.6, "top": 66.1, "bottom": 190.4},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"strokeDash": [3.5, 3], "strokeWidth": 1, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {
+      "name": "guides",
+      "values": [
+        {"relativeTime": 1, "relativeCount": 0.42},
+        {"relativeTime": 2.16, "relativeCount": 1}
+      ]
+    },
+    {
+      "name": "A",
+      "values": [
+        {"relativeTime": 0, "relativeCount": 0.146},
+        {"relativeTime": 0.34, "relativeCount": 0.146},
+        {"relativeTime": 0.55, "relativeCount": 0.173},
+        {"relativeTime": 0.8, "relativeCount": 0.275},
+        {"relativeTime": 1, "relativeCount": 0.42},
+        {"relativeTime": 1.31, "relativeCount": 0.79},
+        {"relativeTime": 1.65, "relativeCount": 0.95},
+        {"relativeTime": 2.16, "relativeCount": 1},
+        {"relativeTime": 2.8, "relativeCount": 1}
+      ]
+    },
+    {
+      "name": "B",
+      "values": [
+        {"relativeTime": 0, "relativeCount": 0.146},
+        {"relativeTime": 2.8, "relativeCount": 0.146}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "relativeTime", "type": "linear", "domain": [0, 2.16], "range": "plotX", "zero": false},
+    {"name": "relativeCount", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "relativeTime",
+      "y": "relativeCount",
+      "projections": {"bottom": true}
+    },
+    {"type": "plotAxis", "extend": {"end": 54.1}, "arrow": true, "orient": "left"},
+    {
+      "type": "plotAxis",
+      "extend": {"end": 63.4},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -4, "dy": 19},
+      "title": {"text": "시간", "dx": 1, "dy": 28, "fontSize": 23}
+    },
+    {"type": "verticalText", "text": "대장균 수", "x": 21, "y": 31, "fontSize": 23, "lineHeight": 24, "wordGap": 10},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡_1"},
+          "x": {"scale": "relativeTime", "value": 1},
+          "y": {"plot": "bottom", "offset": 43},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡_2"},
+          "x": {"scale": "relativeTime", "value": 2.16},
+          "y": {"plot": "bottom", "offset": 43},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "relativeTime", "value": 1},
+          "y": {"plot": "bottom", "offset": 21},
+          "y2": {"plot": "bottom", "offset": 7},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"scale": "relativeTime", "value": 1},
+      "y": {"plot": "bottom", "offset": 2},
+      "direction": "up",
+      "length": 9,
+      "width": 7,
+      "shape": "curved"
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "relativeTime", "value": 2.16},
+          "y": {"plot": "bottom", "offset": 21},
+          "y2": {"plot": "bottom", "offset": 7},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"scale": "relativeTime", "value": 2.16},
+      "y": {"plot": "bottom", "offset": 2},
+      "direction": "up",
+      "length": 9,
+      "width": 7,
+      "shape": "curved"
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "A"},
+      "x": "relativeTime",
+      "y": "relativeCount",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "B"},
+      "x": "relativeTime",
+      "y": "relativeCount",
+      "line": {"encode": {"strokeDash": {"value": [10, 4]}}}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "relativeTime", "value": 2.41},
+          "y": {"scale": "relativeCount", "value": 1},
+          "x2": {"scale": "relativeTime", "value": 2.41, "offset": 8},
+          "y2": {"scale": "relativeCount", "value": 1, "offset": -14},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "A"},
+          "x": {"scale": "relativeTime", "value": 2.41},
+          "y": {"scale": "relativeCount", "value": 1, "offset": -18},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "relativeTime", "value": 2.41},
+          "y": {"scale": "relativeCount", "value": 0.146},
+          "x2": {"scale": "relativeTime", "value": 2.41, "offset": 8},
+          "y2": {"scale": "relativeCount", "value": 0.146, "offset": -14},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "B"},
+          "x": {"scale": "relativeTime", "value": 2.41},
+          "y": {"scale": "relativeCount", "value": 0.146, "offset": -18},
+          "align": {"value": "left"}
+        }
+      }
+    }
+  ]
+}

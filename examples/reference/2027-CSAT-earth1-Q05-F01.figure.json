@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027학년도 수능 지구과학Ⅰ 5번. 은하 전체 질량에 대한 성간 물질의 질량비와 P. 두 축에 숫자 눈금이 없어 표지의 위치를 정규화했다.",
+  "page": {"width": 351, "height": 279},
+  "plot": {"left": 65, "right": 338, "top": 15.5, "bottom": 243},
+  "data": [
+    {
+      "name": "samples",
+      "values": [{"name": "(가)", "parameter": 0.17, "ratio": 0.2}, {"name": "(나)", "parameter": 0.642, "ratio": 0.817}]
+    }
+  ],
+  "scales": [
+    {"name": "parameter", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false},
+    {"name": "ratio", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {"type": "plotAxis", "orient": "bottom", "arrow": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "samples"},
+      "x": {"scale": "parameter", "field": "parameter"},
+      "y": {"scale": "ratio", "field": "ratio"},
+      "points": {
+        "name": "locations",
+        "encode": {
+          "size": {"value": 671.5},
+          "fill": {"value": "white"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.75},
+          "strokeDash": {"value": [5.3, 3.1]}
+        }
+      },
+      "labels": {
+        "text": {"field": "name"},
+        "name": "names",
+        "encode": {"dx": {"value": 20.35}, "dy": {"value": 7}, "fontSize": {"value": 29}, "align": {"value": "left"}}
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "denominator",
+      "text": "은하 전체 질량에 대한",
+      "x": 17.175,
+      "y": 34.35,
+      "fontSize": 23.825,
+      "lineHeight": 23,
+      "wordGap": 7
+    },
+    {
+      "type": "verticalText",
+      "name": "numerator",
+      "text": "성간 물질의 질량비",
+      "x": 46.175,
+      "y": 35,
+      "fontSize": 24.35,
+      "lineHeight": 22,
+      "wordGap": 9.175
+    },
+    {
+      "type": "text",
+      "name": "parameterTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "P"},
+          "x": {"value": 338.65},
+          "y": {"value": 269.825},
+          "fontSize": {"value": 28.35},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ]
+}

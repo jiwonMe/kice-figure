@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 177},
+  "description": "2024-CSAT-kyungje-Q07-T01 · 정책 시행 전후의 판매 수입과 시장 거래량",
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 3.5,
+      "width": 723,
+      "snap": true,
+      "rowHeight": 42,
+      "fontSize": 24,
+      "columns": [{"width": 269}],
+      "rows": [
+        {"cells": ["구분", "판매 수입(원)", "시장 거래량(개)"], "dy": -1.5},
+        {"cells": ["정책 시행 이전", "4,500", 15]},
+        {"cells": ["(가) 시행 이후", "4,800", 12]},
+        {"cells": ["(나) 시행 이후", "2,000", 10]}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 6월 지구과학Ⅰ 20번. 시간과 시선 속도의 주기 곡선. ±60 m/s 눈금을 진폭으로 사용하고 수치 없는 가로축은 주기로 정규화했다.",
+  "page": {"width": 348, "height": 321},
+  "plot": {"left": 124.9, "right": 336, "top": 10.9, "bottom": 278},
+  "data": [
+    {
+      "name": "wave",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 1.0078125, "step": 0.0078125, "as": "phase"},
+        {"type": "formula", "expr": "-60 * sin(2 * PI * datum.phase)", "as": "speed"}
+      ]
+    },
+    {"name": "peaks", "values": [{"phase": 0.25, "speed": -60}, {"phase": 0.75, "speed": 60}]}
+  ],
+  "scales": [
+    {"name": "phase", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false},
+    {"name": "speed", "type": "linear", "domain": [-86, 86], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {
+      "type": "plotGuide",
+      "scale": "speed",
+      "orient": "left",
+      "values": [0],
+      "parts": {
+        "grid": {"encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 0.95}, "strokeDash": {"value": []}}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "wave"},
+      "x": {"scale": "phase", "field": "phase"},
+      "y": {"scale": "speed", "field": "speed"},
+      "line": {"name": "radialVelocity", "encode": {"strokeWidth": {"value": 2.3}}}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "peaks"},
+      "x": {"scale": "phase", "field": "phase"},
+      "y": {"scale": "speed", "field": "speed"},
+      "projections": {"left": true}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "speed",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 6.65,
+          "encode": {
+            "fontSize": {"value": 28.7},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 8.65},
+            "text": {"signal": "datum.value>0?'+'+datum.value:replace(toString(datum.value),'-','−')"}
+          }
+        }
+      },
+      "step": 60
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "시선 속도",
+      "x": 48.825,
+      "y": 96.825,
+      "fontSize": 24.175,
+      "lineHeight": 24,
+      "wordGap": 7.35,
+      "suffix": {"text": "(m/s)", "gap": 23.7, "fontSize": 22.3}
+    },
+    {
+      "type": "text",
+      "name": "timeTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "시간"},
+          "x": {"value": 287},
+          "y": {"value": 304},
+          "fontSize": {"value": 24.825},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "towardFuture",
+      "encode": {
+        "update": {
+          "x": {"value": 294},
+          "y": {"value": 296},
+          "x2": {"value": 336},
+          "y2": {"value": 296},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.95}
+        }
+      }
+    },
+    {"type": "arrowhead", "direction": "right", "x": 336, "y": 296, "width": 8, "length": 13, "shape": "curved"}
+  ],
+  "config": {
+    "style": {
+      "kice:projection": {"stroke": "#242424", "strokeWidth": 0.8, "strokeDash": [4.4, 3.1]},
+      "kice:grid": {"stroke": "#333", "strokeWidth": 0.8, "strokeDash": [4.4, 3.1]}
+    }
+  }
+}

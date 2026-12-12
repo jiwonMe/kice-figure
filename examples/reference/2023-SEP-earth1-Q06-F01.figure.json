@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 9월 지구과학Ⅰ 6번. 세 별의 표면 온도와 광도. 가로축의 10000·5000·3000 K 사이 인쇄 위치를 등간격으로 정규화했다. 광도는 지수 눈금에서 읽었다.",
+  "page": {"width": 402, "height": 306},
+  "plot": {"left": 159.8, "right": 388, "top": 16.5, "bottom": 223.5},
+  "data": [
+    {
+      "name": "stars",
+      "values": [
+        {"star": "㉠", "tickPosition": -0.2, "logL": 4},
+        {"star": "㉡", "tickPosition": 1.35, "logL": 4},
+        {"star": "㉢", "tickPosition": 1.35, "logL": -1.17}
+      ]
+    },
+    {
+      "name": "temperatures",
+      "values": [
+        {"position": 0, "temperature": 10000},
+        {"position": 1, "temperature": 5000},
+        {"position": 2, "temperature": 3000}
+      ]
+    },
+    {"name": "topRight", "source": "stars", "transform": [{"type": "filter", "expr": "datum.star === '㉡'"}]}
+  ],
+  "scales": [
+    {"name": "temperature", "type": "linear", "domain": [-0.686, 2.33], "range": "plotX", "zero": false},
+    {"name": "logLuminosity", "type": "linear", "domain": [-3.58, 5.96], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+    {
+      "type": "plotGuide",
+      "scale": "temperature",
+      "orient": "bottom",
+      "values": {"data": "temperatures", "field": "position"},
+      "parts": {"ticks": {"size": 7}}
+    },
+    {
+      "type": "text",
+      "name": "temperatureLabels",
+      "from": {"data": "temperatures"},
+      "encode": {
+        "update": {
+          "x": {"scale": "temperature", "field": "position"},
+          "y": {"plot": "bottom", "offset": 26.35},
+          "align": {"value": "center"},
+          "fontSize": {"value": 29},
+          "baseline": {"value": "alphabetic"},
+          "text": {"field": "temperature"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "logLuminosity",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 5.175,
+          "encode": {
+            "fontSize": {"value": 29},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 6.65},
+            "text": {"signal": "datum.value === 0 ? '1' : '10^{'+replace(toString(datum.value),'-','−')+'}'"}
+          }
+        },
+        "ticks": {"size": 7}
+      },
+      "step": 2
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "topRight"},
+      "x": {"scale": "temperature", "field": "tickPosition"},
+      "y": {"scale": "logLuminosity", "field": "logL"},
+      "projections": {"bottom": true, "left": true}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "stars"},
+      "x": {"scale": "temperature", "field": "tickPosition"},
+      "y": {"scale": "logLuminosity", "field": "logL"},
+      "points": {"name": "starsPrinted", "encode": {"size": {"value": 51.95}}},
+      "labels": {
+        "text": {"field": "star"},
+        "name": "starLabels",
+        "encode": {
+          "dx": {"signal": "datum.logL < 0 ? 22 : 0"},
+          "dy": {"signal": "datum.logL < 0 ? 10 : -12"},
+          "fontSize": {"value": 30.175},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "광도",
+      "x": 62.35,
+      "y": 100.65,
+      "fontSize": 26.175,
+      "lineHeight": 24.825,
+      "suffix": {"text": "(태양=1)", "gap": 27.7, "fontSize": 16.65}
+    },
+    {
+      "type": "text",
+      "name": "temperatureTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "표면 온도(K)"},
+          "x": {"value": 277},
+          "y": {"value": 285.825},
+          "fontSize": {"value": 25.65},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "config": {
+    "style": {
+      "kice:projection": {"stroke": "#242424", "strokeWidth": 0.66, "strokeDash": [4.64, 2.96], "strokeDashOffset": 4.9}
+    }
+  }
+}

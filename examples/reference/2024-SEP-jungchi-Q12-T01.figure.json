@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-SEP-jungchi-Q12-T01. 사건 (가)~(마)별 변호인의 주장. 원문의 두 줄 배치와 한 줄 배치를 구분하고 어절 간격은 근사했다.",
+  "page": {"width": 735, "height": 380},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 5.5,
+      "fontSize": 25.2,
+      "lineHeight": 32,
+      "columns": [{"width": 85}, {"width": 638}],
+      "rowHeight": 71,
+      "rows": [
+        {"height": 39, "cells": ["사건", "변호인의 주장"]},
+        {
+          "cells": [
+            "(가)",
+            {"text": "갑의 폭행은 적법한 체포 과정에서 도망가는 현행범을 제압\n하기 위해 이루어진 것임.", "align": "left", "padding": 7, "fit": true}
+          ]
+        },
+        {
+          "height": 72,
+          "cells": [
+            "(나)",
+            {
+              "text": "을의 폭행은 자신의 신체에 대한 현재의 부당한 침해를 방위\n하기 위한 것으로서 상당한 이유가 있는 경우에 해당함.",
+              "align": "left",
+              "padding": 7,
+              "fit": true
+            }
+          ]
+        },
+        {
+          "height": 43,
+          "cells": [
+            "(다)",
+            {
+              "text": "병이 피해자를 폭행할 당시 병의 나이가 13세 11개월에 불과함.",
+              "align": "left",
+              "padding": 7,
+              "fit": true,
+              "fontSize": 23.8
+            }
+          ]
+        },
+        {
+          "height": 72,
+          "cells": [
+            "(라)",
+            {"text": "정의 폭행은 심신 장애로 인하여 사물을 변별할 능력이 없는\n상태에서 이루어진 것임.", "align": "left", "padding": 7, "fit": true}
+          ]
+        },
+        {
+          "cells": [
+            "(마)",
+            {"text": "무는 자신에 대한 저항할 수 없는 폭력에 의하여 강요된 상태\n에서 타인을 폭행한 것임.", "align": "left", "padding": 7, "fit": true}
+          ]
+        }
+      ]
+    }
+  ]
+}

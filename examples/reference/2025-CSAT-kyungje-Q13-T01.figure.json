@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025-CSAT-kyungje-Q13-T01. A 지역과 B 지역의 경제 활동 참가율과 실업률. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 127},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 4.5,
+      "fontSize": 25,
+      "columns": [{"width": 297, "dy": -0.7}, {"dy": -1, "fontSize": 24}, {"dy": -1, "fontSize": 24}],
+      "rows": [
+        {"cells": ["구분", {"text": "A 지역", "dy": -0.7, "fontSize": 25}, {"text": "B 지역", "dy": -0.7, "fontSize": 25}]},
+        {"cells": ["경제 활동 참가율(%)", 80, 50]},
+        {"height": 40, "cells": ["실업률(%)", 10, 8]}
+      ],
+      "rowHeight": 39,
+      "width": 723,
+      "snap": true
+    }
+  ]
+}

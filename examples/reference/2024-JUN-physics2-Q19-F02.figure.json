@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 393, "height": 453},
+  "description": "2024-JUN-physics2-Q19-F02 · 인쇄된 단위와 눈금에 맞춰 구간의 끝과 물리량을 지정한다.",
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "extend": {"end": 13.701},
+      "arrow": {"length": 15, "width": 9},
+      "strokeWidth": 1.25,
+      "origin": {"dx": -6.4, "dy": 7.55, "fontSize": 28.6},
+      "title": {"text": "p의\n위치", "dx": -2, "dy": 31.25, "fontSize": 27.5, "lineHeight": 29}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "extend": {"end": 83.9, "start": 159.8},
+      "arrow": {"length": 15, "width": 9},
+      "strokeWidth": 1.25,
+      "title": {"text": "유도\n기전력", "dx": -2.25, "dy": 20, "fontSize": 26.5, "lineHeight": 27}
+    },
+    {
+      "type": "plateauSeries",
+      "from": {"data": "states"},
+      "x": {"scale": "position", "field": "position"},
+      "y": {"scale": "emf", "field": "emf"},
+      "strokeWidth": 3.2,
+      "guides": {"stroke": "#373737", "strokeWidth": 1.15, "strokeDash": [5.1, 3], "last": false}
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "position",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "ticks": {"size": 6, "encode": {"y": {"plot": "bottom", "offset": -6.4}, "y2": {"plot": "bottom", "offset": 0}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "position",
+      "step": 1,
+      "excludeEndpoint": "min",
+      "parts": {
+        "labels": {
+          "gap": 27.7,
+          "name": "times",
+          "encode": {
+            "fontSize": {"value": 28.55},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "(datum.value < 0 ? '−' : '') + (abs(datum.value) === 1 ? '' : abs(datum.value)) + '*d*'"}
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "anchor": {"mark": "times", "at": "bounds", "padding": {"left": 0, "right": 0, "top": -2, "bottom": -2}}
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "emf",
+      "values": [-3, 1, 3],
+      "parts": {
+        "labels": {
+          "gap": 6.9,
+          "name": "levels",
+          "encode": {
+            "fontSize": {"value": 28.05},
+            "baseline": {"value": "alphabetic"},
+            "text": {"signal": "(datum.value < 0 ? '−' : '') + (abs(datum.value) === 1 ? '' : abs(datum.value)) + '*V*_0'"},
+            "dy": {"value": 7}
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 209.55},
+          "y": {"value": 433.75},
+          "fontSize": {"value": 30.5},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 111.8, "top": 93.9, "bottom": 223.2, "right": 366.599},
+  "data": [
+    {
+      "name": "states",
+      "values": [{"position": 1, "emf": 1}, {"position": 3, "emf": -3}, {"position": 3.79, "emf": 3}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "position",
+      "type": "linear",
+      "domain": {"data": "states", "field": "position"},
+      "domainMin": 0,
+      "range": "plotX"
+    },
+    {"name": "emf", "type": "linear", "domain": {"data": "states", "field": "emf"}, "domainMin": 0, "range": "plotY"}
+  ]
+}

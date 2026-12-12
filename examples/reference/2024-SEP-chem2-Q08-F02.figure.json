@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 396, "height": 303},
+  "description": "2024-SEP-chem2-Q08-F02. 화학Ⅱ (나). 가한 열량과 온도. 원도에 수치가 없는 가로축은 꺾인 지점을 1, 세로축은 t₂를 1로 정규화해 근사했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 108.3, "right": 244.2, "top": 98.6, "bottom": 207.5},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:projection": {"strokeDash": [5, 3], "strokeWidth": 1, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {"name": "guides", "values": [{"heatRatio": 1, "temperatureRatio": 1}]},
+    {
+      "name": "heating",
+      "values": [
+        {"heatRatio": 0, "temperatureRatio": 0.24},
+        {"heatRatio": 1, "temperatureRatio": 1},
+        {"heatRatio": 1.66, "temperatureRatio": 1}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "heatRatio", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false},
+    {"name": "temperatureRatio", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "heatRatio",
+      "y": "temperatureRatio",
+      "projections": {"left": true}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 83.6},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "온도", "dx": -13, "dy": 21, "fontSize": 23}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 136.8},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": 6, "dy": 25},
+      "title": {"text": "가한 열량", "dx": 2, "dy": 31, "fontSize": 24}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(℃)"},
+          "x": {"value": 74},
+          "y": {"value": 66},
+          "fontSize": {"value": 25},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡_2"},
+          "x": {"plot": "left", "offset": -5},
+          "y": {"scale": "temperatureRatio", "value": 1, "offset": 6},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "heating"},
+      "x": "heatRatio",
+      "y": "temperatureRatio",
+      "line": true,
+      "labels": {
+        "text": {"value": "X(𝑙)"},
+        "at": "last",
+        "encode": {"dx": {"value": 4}, "dy": {"value": 10}, "align": {"value": "left"}}
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 244},
+          "y": {"value": 281},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

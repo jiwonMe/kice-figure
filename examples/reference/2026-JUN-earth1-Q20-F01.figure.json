@@ -1,0 +1,96 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-JUN-earth1-Q20-F01. 처음 함량에 대한 X, Y의 자원소 함량 비. (0.5, 0.25)를 지나도록 소멸 관계를 거듭제곱식으로 근사했다.",
+  "page": {"width": 465, "height": 354},
+  "plot": {"left": 196.15, "right": 437.5, "top": 12, "bottom": 252.5},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {"name": "기준비", "values": [{"fractionX": 0.5, "fractionY": 0.25}]},
+    {
+      "name": "함량비",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 0.951, "step": 0.01, "as": "fractionY"},
+        {
+          "type": "formula",
+          "expr": "1 - pow(1 - datum.fractionY, log(1 - data(\"기준비\")[0].fractionX) / log(1 - data(\"기준비\")[0].fractionY))",
+          "as": "fractionX"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "fractionX", "type": "linear", "domain": [0, 1], "range": "plotX"},
+    {"name": "fractionY", "type": "linear", "domain": [0, 1], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.35},
+    "style": {
+      "kice:line": {"strokeWidth": 2.37},
+      "kice:projection": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]}
+    }
+  },
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 15},
+      "origin": {"dx": -6, "dy": 24, "fontSize": 27}
+    },
+    {"type": "plotAxis", "orient": "left", "arrow": true, "extend": {"end": 3.7}},
+    {
+      "type": "plotSeries",
+      "from": {"data": "기준비"},
+      "x": "fractionX",
+      "y": "fractionY",
+      "projections": {"bottom": true, "left": true}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "fractionX",
+      "orient": "bottom",
+      "values": {"data": "기준비", "field": "fractionX"},
+      "parts": {
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 26}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "fractionY",
+      "orient": "left",
+      "values": {"data": "기준비", "field": "fractionY"},
+      "parts": {
+        "labels": {"gap": 4, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9}}}
+      }
+    },
+    {"type": "plotSeries", "from": {"data": "함량비"}, "x": "fractionX", "y": "fractionY", "line": true},
+    {
+      "type": "fraction",
+      "x": 99.5,
+      "y": 36,
+      "align": "center",
+      "numerator": "Y의 자원소 함량",
+      "denominator": "Y의 처음 함량",
+      "fontSize": 25,
+      "padding": 7,
+      "gap": 3,
+      "denominatorGap": 4,
+      "strokeWidth": 1.2
+    },
+    {
+      "type": "fraction",
+      "x": 362,
+      "y": 318.5,
+      "align": "center",
+      "numerator": "X의 자원소 함량",
+      "denominator": "X의 처음 함량",
+      "fontSize": 25,
+      "padding": 7,
+      "gap": 3,
+      "denominatorGap": 4,
+      "strokeWidth": 1.2
+    }
+  ]
+}

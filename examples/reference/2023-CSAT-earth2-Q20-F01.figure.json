@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023-CSAT-earth2-Q20-F01. 색지수 차 E(B−V)와 성간 소광량 A_V. 눈금에 맞춰 (0, 0)에서 (0.9, 3)까지 직선으로 표시했다.",
+  "page": {"width": 390, "height": 381},
+  "plot": {"left": 99.9, "right": 363.5, "top": 25, "bottom": 300.3},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [{"name": "소광량", "values": [{"colorExcess": 0, "extinctionMag": 0}, {"colorExcess": 0.9, "extinctionMag": 3}]}],
+  "scales": [
+    {"name": "colorExcess", "type": "linear", "domain": [0, 0.9], "range": "plotX"},
+    {"name": "extinctionMag", "type": "linear", "domain": [0, 3], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.23},
+    "style": {
+      "kice:line": {"strokeWidth": 2.45},
+      "kice:grid": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]},
+      "kice:ticks": {"strokeWidth": 2.28},
+      "kice:frame": {"strokeWidth": 1.53}
+    }
+  },
+  "marks": [
+    {
+      "type": "plotGuide",
+      "scale": "colorExcess",
+      "orient": "bottom",
+      "step": 0.1,
+      "interior": true,
+      "parts": {"grid": true}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "extinctionMag",
+      "orient": "left",
+      "step": 0.5,
+      "interior": true,
+      "parts": {"grid": true}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "colorExcess",
+      "orient": "bottom",
+      "values": [0.3, 0.6, 0.9],
+      "parts": {
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 28}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "extinctionMag",
+      "orient": "left",
+      "values": [1, 2, 3],
+      "parts": {
+        "labels": {"gap": 6, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 7}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "colorExcess",
+      "orient": "bottom",
+      "values": [0.3, 0.6],
+      "parts": {"ticks": {"size": 8}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "extinctionMag",
+      "orient": "left",
+      "values": [1, 2],
+      "parts": {"ticks": {"size": 8}}
+    },
+    {"type": "plotFrame"},
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"plot": "left", "offset": -6},
+          "y": {"plot": "bottom", "offset": 28},
+          "text": {"value": "0"},
+          "fontSize": {"value": 27},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 47},
+          "y": {"value": 156},
+          "text": {"value": "A_V"},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 47},
+          "y": {"value": 186},
+          "text": {"value": "(등급)"},
+          "fontSize": {"value": 24},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 230},
+          "y": {"value": 363},
+          "text": {"value": "*E*(*B* − *V*)"},
+          "fontSize": {"value": 27},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {"type": "plotSeries", "from": {"data": "소광량"}, "x": "colorExcess", "y": "extinctionMag", "line": true}
+  ]
+}

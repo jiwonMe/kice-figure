@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-SEP-chem1-Q14-F01. 넣어 준 ㉡의 부피와 몰 농도. 0 mL에서 0.16 M인 원도판의 감소 추세를 혼합 부피에 관한 유리식으로 근사했다.",
+  "page": {"width": 447, "height": 240},
+  "plot": {"left": 142.9, "right": 405.3, "top": 70.2, "bottom": 167.3},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "혼합액",
+      "transform": [
+        {"type": "sequence", "start": 0, "stop": 51, "step": 1, "as": "addedMl"},
+        {"type": "formula", "expr": "(0.16 * 90 + 0.1 * datum.addedMl) / (90 + datum.addedMl)", "as": "molarity"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "addedMl", "type": "linear", "domain": [0, 50], "range": "plotX"},
+    {"name": "molarity", "type": "linear", "domain": [0.1125, 0.16], "zero": false, "range": "plotY"}
+  ],
+  "config": {"text": {"fontSize": 27}, "axis": {"domainWidth": 1.38}, "style": {"kice:line": {"strokeWidth": 2.32}}},
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 29.1},
+      "title": {"text": "넣어 준 ㉡의 부피(mL)", "dx": 2, "dy": 55, "fontSize": 25.5}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 55.9},
+      "title": {"text": "몰 농도(M)", "dx": -7, "dy": 20, "fontSize": 24}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "addedMl",
+      "orient": "bottom",
+      "step": 10,
+      "parts": {
+        "ticks": {"size": 7},
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 25}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "molarity",
+      "orient": "left",
+      "values": [0.12, 0.16],
+      "parts": {
+        "ticks": {"size": 7},
+        "labels": {"gap": 6, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9}}}
+      }
+    },
+    {"type": "plotSeries", "from": {"data": "혼합액"}, "x": "addedMl", "y": "molarity", "line": true}
+  ]
+}

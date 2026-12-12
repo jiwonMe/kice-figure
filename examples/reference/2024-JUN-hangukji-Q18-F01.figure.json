@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 533, "height": 320},
+  "description": "2024-JUN-hangukji-Q18-F01 · 범주별 구성 항목을 누적 막대로 비교한다. 인쇄된 수치가 없는 값은 원본 눈금에서 판독한 근삿값이다.",
+  "data": [
+    {
+      "name": "observations",
+      "values": [
+        {"category": "A", "충남": 56.9, "전남": 24.6, "경북": 18.5},
+        {"category": "B", "충남": 5.3, "전남": 9.9, "경북": 84.8},
+        {"category": "C", "충남": 0, "전남": 27.3, "경북": 72.7}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "categories",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.685261,
+      "paddingOuter": 0.484354,
+      "align": 0.50281
+    },
+    {"name": "quantity", "type": "linear", "domain": [0, 100], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"strokeWidth": {"value": 0.9}}}},
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "left",
+      "step": 20,
+      "parts": {
+        "grid": {"encode": {"stroke": {"value": "#555"}, "strokeWidth": {"value": 0.8}, "strokeDash": {"value": [4, 3]}}}
+      },
+      "interior": true
+    },
+    {
+      "type": "barSeries",
+      "from": {"data": "observations"},
+      "orient": "vertical",
+      "category": {"scale": "categories", "field": "category"},
+      "valueScale": "quantity",
+      "series": [{"field": "충남", "fill": "white"}, {"field": "전남", "fill": "#dfdfdf"}, {"field": "경북", "fill": "#999999"}],
+      "strokeWidth": 0.9,
+      "stroke": "#333",
+      "legend": {
+        "x": 435.5,
+        "y": 69,
+        "fontSize": 20,
+        "symbolWidth": 16,
+        "symbolHeight": 15.5,
+        "columns": 1,
+        "rowHeight": 37,
+        "padding": 11,
+        "gap": 10.5,
+        "frame": true,
+        "paddingY": 2,
+        "reverse": true
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "quantity",
+      "orient": "left",
+      "step": 20,
+      "parts": {"labels": {"gap": 5, "encode": {"fontSize": {"value": 21.25}, "dy": {"value": -1}}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "categories",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {
+        "labels": {"gap": 6, "encode": {"fontSize": {"value": 25.5}}},
+        "dividers": {"size": 7, "encode": {"strokeWidth": {"value": 0.75}}}
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(%)"},
+          "x": {"plot": "left", "offset": -1},
+          "y": {"plot": "top", "offset": -16},
+          "fontSize": {"value": 17},
+          "font": {"value": "SM JMyungJo Std, SM중명조 Std, KoPubWorldBatang, Noto Serif KR, serif"},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "＊에너지원별 세 지역 에너지 공급량의 합을 100으로 했을 때의 값임."},
+          "x": {"value": 12},
+          "y": {"value": 272},
+          "fontSize": {"value": 18},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(2020)"},
+          "x": {"value": 11.5},
+          "y": {"value": 303.5},
+          "fontSize": {"value": 19},
+          "align": {"value": "left"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(에너지경제연구원)"},
+          "x": {"value": 522.5},
+          "y": {"value": 304.5},
+          "fontSize": {"value": 18},
+          "align": {"value": "right"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 49, "right": 411, "top": 42, "bottom": 212.5}
+}

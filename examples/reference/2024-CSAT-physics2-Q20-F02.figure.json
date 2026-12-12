@@ -1,0 +1,249 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 507, "height": 348},
+  "description": "2024-CSAT-physics2-Q20-F02. 물리학Ⅱ (나). 시간(t₀ 단위)에 따른 V의 두 성분(v₀ 단위). x 성분은 t₀에서 불연속이다. 왼쪽 가장자리의 이웃 그림 일부는 제외했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 168.8, "right": 437.4, "top": 89, "bottom": 179},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 3.3},
+      "kice:projection": {"strokeDash": [4.5, 3], "strokeWidth": 1, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {"name": "guides", "values": [{"timeInT0": 1, "componentInV0": 1}, {"timeInT0": 3, "componentInV0": -1}]},
+    {"name": "xBefore", "values": [{"timeInT0": 0, "componentInV0": 0}, {"timeInT0": 1, "componentInV0": 1}]},
+    {"name": "xAfter", "values": [{"timeInT0": 1, "componentInV0": 0}, {"timeInT0": 3, "componentInV0": 0}]},
+    {"name": "yComponent", "values": [{"timeInT0": 0, "componentInV0": 1}, {"timeInT0": 3, "componentInV0": -1}]}
+  ],
+  "scales": [
+    {"name": "timeInT0", "type": "linear", "domain": [0, 3], "range": "plotX", "zero": false},
+    {"name": "componentInV0", "type": "linear", "domain": [0, 1], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "timeInT0",
+      "y": "componentInV0",
+      "projections": {"bottom": true, "left": true}
+    },
+    {"type": "plotSeries", "from": {"data": "xBefore"}, "x": "timeInT0", "y": "componentInV0", "line": true},
+    {"type": "plotSeries", "from": {"data": "xAfter"}, "x": "timeInT0", "y": "componentInV0", "line": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "yComponent"},
+      "x": "timeInT0",
+      "y": "componentInV0",
+      "line": {"encode": {"strokeWidth": {"value": 2.6}, "strokeDash": {"value": [9, 4.5]}}}
+    },
+    {"type": "plotAxis", "extend": {"end": 75, "start": 115}, "arrow": true, "orient": "left"},
+    {
+      "type": "plotAxis",
+      "extend": {"end": 61.6},
+      "arrow": true,
+      "orient": "bottom",
+      "title": {"text": "𝑡", "dx": -2, "dy": 26}
+    },
+    {
+      "type": "text",
+      "encode": {"update": {"text": {"value": "𝑉"}, "x": {"value": 106}, "y": {"value": 36}, "align": {"value": "center"}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "의"},
+          "x": {"value": 126},
+          "y": {"value": 36},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑥, 𝑦"},
+          "x": {"value": 94},
+          "y": {"value": 65},
+          "fontSize": {"value": 25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "성분"},
+          "x": {"value": 138},
+          "y": {"value": 65},
+          "fontSize": {"value": 23},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑣_0"},
+          "x": {"plot": "left", "offset": -5},
+          "y": {"scale": "componentInV0", "value": 1, "offset": 5},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "0"},
+          "x": {"plot": "left", "offset": -6},
+          "y": {"scale": "componentInV0", "value": 0, "offset": 10},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "−𝑣_0"},
+          "x": {"plot": "left", "offset": -5},
+          "y": {"scale": "componentInV0", "value": -1, "offset": 6},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "timeInT0",
+      "orient": "bottom",
+      "parts": {"ticks": {"size": 5, "encode": {"y": {"plot": "bottom", "offset": 5}}}},
+      "values": [1, 2, 3]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑡_0"},
+          "x": {"scale": "timeInT0", "value": 1},
+          "y": {"plot": "bottom", "offset": 25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "2𝑡_0"},
+          "x": {"scale": "timeInT0", "value": 2.2},
+          "y": {"plot": "bottom", "offset": 25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "3𝑡_0"},
+          "x": {"scale": "timeInT0", "value": 3.23},
+          "y": {"plot": "bottom", "offset": 25},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑉"},
+          "x": {"plot": "right", "offset": -35},
+          "y": {"value": 61},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑥"},
+          "x": {"plot": "right", "offset": -25},
+          "y": {"value": 67},
+          "fontSize": {"value": 17},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 423},
+          "y": {"value": 52},
+          "x2": {"value": 484},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 3.3}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑉"},
+          "x": {"plot": "right", "offset": -35},
+          "y": {"value": 99.6},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑦"},
+          "x": {"plot": "right", "offset": -25},
+          "y": {"value": 105.6},
+          "fontSize": {"value": 17},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 423},
+          "y": {"value": 90.6},
+          "x2": {"value": 484},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 2.6},
+          "strokeDash": {"value": [9, 4.5]}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 306},
+          "y": {"value": 332},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

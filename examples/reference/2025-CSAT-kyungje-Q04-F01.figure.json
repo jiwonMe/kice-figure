@@ -1,0 +1,148 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 425, "height": 285},
+  "description": "2025-CSAT-kyungje-Q04-F01. 가격 변화율과 거래량 변화율. 부호와 상대 위치만 주어져 교점에서 두 점까지의 가로 거리를 한 단위로 잡았다.",
+  "plot": {"left": 130.8, "top": 46, "right": 239.3, "bottom": 154.5},
+  "data": [
+    {
+      "name": "points",
+      "values": [
+        {"tradeChange": -1, "priceChange": 1, "label": "A"},
+        {"tradeChange": -1, "priceChange": -1, "label": "B"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "linear", "domain": [0, 1.93], "range": "plotX", "zero": false},
+    {"name": "y", "type": "linear", "domain": [0, 1.93], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "strokeWidth": 0.96,
+      "arrow": {"width": 8, "length": 13},
+      "extend": {"end": 13},
+      "origin": {"dx": -5.5, "dy": 21, "fontSize": 22},
+      "title": {"text": "거래량 변화율(%)", "dx": 7, "dy": 6, "fontSize": 19.6, "align": "left"}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "strokeWidth": 1.04,
+      "arrow": {"width": 8, "length": 13},
+      "extend": {"end": 13},
+      "title": {"text": "가격 변화율(%)", "dx": 0, "dy": -7, "fontSize": 20, "align": "center"}
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 18},
+          "y": {"scale": "y", "value": 0},
+          "x2": {"scale": "x", "value": 0},
+          "y2": {"scale": "y", "value": 0},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.96}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": 9.6,
+      "y": {"scale": "y", "value": 0},
+      "direction": "left",
+      "length": 13,
+      "width": 8,
+      "shape": "curved"
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "x", "value": 0},
+          "y": {"scale": "y", "value": 0},
+          "x2": {"scale": "x", "value": 0},
+          "y2": {"value": 268},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.04}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"scale": "x", "value": 0},
+      "y": 275.6,
+      "direction": "down",
+      "length": 13,
+      "width": 8,
+      "shape": "curved"
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 156},
+          "y": {"value": 51},
+          "text": {"value": "(+)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 156},
+          "y": {"value": 270},
+          "text": {"value": "(−)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 236},
+          "y": {"value": 180},
+          "text": {"value": "(+)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 26},
+          "y": {"value": 180},
+          "text": {"value": "(−)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "tradeChange"},
+      "y": {"scale": "y", "field": "priceChange"},
+      "points": {"encode": {"size": {"value": 90}}},
+      "labels": {
+        "text": {"field": "label"},
+        "encode": {
+          "fontSize": {"value": 22.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "alphabetic"},
+          "dx": {"value": -16.7},
+          "dy": {"value": 6}
+        }
+      }
+    }
+  ]
+}

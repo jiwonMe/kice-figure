@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 405, "height": 333},
+  "description": "2025-JUN-physics1-Q03-F02 · 파장 증가 방향의 스펙트럼선. 수치 눈금이 없어 선 위치는 띠 너비에 대한 상대 거리다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "lines",
+      "values": [
+        {"wavelength": 0.2393, "label": "㉠", "labelOffset": -4.5},
+        {"wavelength": 0.3048, "label": "㉡", "labelOffset": 4.5},
+        {"wavelength": 0.4373, "label": "㉢"},
+        {"wavelength": 0.9003, "label": "㉣"}
+      ]
+    }
+  ],
+  "scales": [{"name": "wavelength", "type": "linear", "domain": [0, 1], "range": "plotX", "zero": false}],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"fill": {"value": "black"}, "strokeOpacity": {"value": 0}}}},
+    {
+      "type": "plotGuide",
+      "scale": "wavelength",
+      "orient": "top",
+      "values": {"data": "lines", "field": "wavelength"},
+      "parts": {"grid": {"name": "linesOnBand", "encode": {"stroke": {"value": "white"}, "strokeWidth": {"value": 1.4}}}}
+    },
+    {
+      "type": "text",
+      "name": "identifications",
+      "from": {"data": "lines"},
+      "encode": {
+        "update": {
+          "text": {"field": "label"},
+          "x": {"scale": "wavelength", "field": "wavelength"},
+          "dx": {"signal": "datum.labelOffset || 0"},
+          "y": {"plot": "bottom", "offset": 27},
+          "align": {"value": "center"},
+          "fontSize": {"value": 30.5}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "name": "increase",
+      "encode": {
+        "update": {
+          "x": {"value": 254.6},
+          "y": {"value": 122},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1},
+          "x2": {"plot": "right", "offset": -5}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"plot": "right"},
+      "y": 122,
+      "direction": "right",
+      "length": 15,
+      "width": 9,
+      "shape": "curved"
+    },
+    {
+      "type": "text",
+      "name": "directionTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "파장 증가"},
+          "x": {"value": 321.5},
+          "y": {"value": 109.5},
+          "fontSize": {"value": 24},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 219.8},
+          "y": {"value": 314},
+          "fontSize": {"value": 30},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 44, "right": 395, "top": 137, "bottom": 204}
+}

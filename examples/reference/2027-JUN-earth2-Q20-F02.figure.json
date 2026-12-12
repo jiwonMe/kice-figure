@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027학년도 6월 지구과학Ⅱ 20번. S파 최초 도달 시각과 PS시. 가로축 값은 6시 11분 이후 경과한 초다.",
+  "page": {"width": 375, "height": 381},
+  "plot": {"left": 96.2, "right": 364.25, "top": 25.5, "bottom": 217},
+  "data": [
+    {
+      "name": "events",
+      "values": [{"name": "A", "second": 26, "interval": 2}, {"name": "B", "second": 31, "interval": 4}]
+    }
+  ],
+  "scales": [
+    {"name": "second", "type": "linear", "domain": [25, 32], "range": "plotX", "zero": false},
+    {"name": "interval", "type": "linear", "domain": [1, 6], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {"type": "plotFrame", "name": "frame", "encode": {"update": {"strokeWidth": {"value": 1.1}}}},
+    {"type": "plotGuide", "scale": "second", "orient": "bottom", "parts": {"grid": true}, "step": 1, "interior": true},
+    {
+      "type": "plotGuide",
+      "scale": "interval",
+      "orient": "left",
+      "parts": {
+        "grid": {
+          "encode": {"strokeDash": {"value": [5.4, 2.082]}, "strokeDashOffset": {"value": 5.55}, "strokeWidth": {"value": 1.23}}
+        }
+      },
+      "step": 1,
+      "interior": true
+    },
+    {
+      "type": "plotGuide",
+      "scale": "interval",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 5.825,
+          "encode": {"fontSize": {"value": 28.175}, "baseline": {"value": "alphabetic"}, "dy": {"value": 8}}
+        }
+      },
+      "step": 2
+    },
+    {
+      "type": "plotGuide",
+      "scale": "second",
+      "orient": "bottom",
+      "values": [25, 27, 29, 31],
+      "parts": {
+        "labels": {
+          "gap": 2.755,
+          "encode": {
+            "fontSize": {"value": 30},
+            "baseline": {"value": "alphabetic"},
+            "angle": {"value": -58},
+            "align": {"value": "right"},
+            "text": {"signal": "\"6^{h} 11^{m} \"+datum.value+\"^{s}\""},
+            "dy": {"value": 21.97}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "events"},
+      "x": {"scale": "second", "field": "second"},
+      "y": {"scale": "interval", "field": "interval"},
+      "points": {"name": "observations", "encode": {"size": {"value": 79.475}}},
+      "labels": {
+        "text": {"field": "name"},
+        "name": "eventNames",
+        "encode": {"dx": {"value": -14.175}, "dy": {"value": -6.825}, "fontSize": {"value": 28.35}, "align": {"value": "center"}}
+      }
+    },
+    {
+      "type": "text",
+      "name": "quantity",
+      "encode": {
+        "update": {
+          "text": {"value": ["PS시", "(초)"]},
+          "x": {"value": 40.3},
+          "y": {"value": 114.175},
+          "fontSize": {"value": 27.3},
+          "align": {"value": "center"},
+          "lineHeight": {"value": 31}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "arrivalTitle",
+      "encode": {
+        "update": {
+          "text": {"value": "S파 최초 도달 시각"},
+          "x": {"value": 231.825},
+          "y": {"value": 366.175},
+          "fontSize": {"value": 25.675},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ],
+  "config": {
+    "style": {"kice:grid": {"stroke": "#333", "strokeWidth": 1.08, "strokeDash": [5.4, 1.816], "strokeDashOffset": 7.35}}
+  }
+}

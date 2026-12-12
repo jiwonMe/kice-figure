@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 795, "height": 240},
+  "description": "2023-SEP-chem1-Q03-F01 · 전자 껍질의 점유 수와 이온의 전하로 전자 배치 모형을 그린다.",
+  "marks": [
+    {
+      "type": "electronShell",
+      "x": 399.8,
+      "y": 102,
+      "radius": 34.65,
+      "pitch": 24.5,
+      "electronRadius": 4.6,
+      "nucleusRadius": 11,
+      "strokeWidth": 1.7,
+      "nucleus": "disk",
+      "labelSize": 29,
+      "labelGap": 18.75,
+      "atoms": [
+        {"shells": [2, {"slots": 8, "occupied": [0, 1, 2, 4, 6, 7]}], "label": {"text": "W"}},
+        {"shells": [2, 8, 1], "label": {"text": "X"}, "gapBefore": 47},
+        {"shells": [2, 8, {"slots": 8, "occupied": [0, 4, 6]}], "label": {"text": "Y"}},
+        {"shells": [2, 8, {"slots": 8, "occupied": [0, 1, 2, 4, 5, 6, 7]}], "label": {"text": "Z"}}
+      ],
+      "atomGap": 45.9
+    }
+  ]
+}

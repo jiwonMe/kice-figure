@@ -46,9 +46,24 @@ function patternBounds(mark: HatchMark | StippleMark, targets: Map<string, Figur
 
 function hatch(mark: HatchMark, targets: Map<string, FigureMark>, path: string): GroupMark {
   const {angle = 45, spacing = 6, phase = 0, stroke = "black", strokeWidth = 1} = mark;
-  const slope = angle === 45 ? 1 : Math.tan(angle * Math.PI / 180);
+  const slope = Math.abs(angle) === 45 ? 1 : Math.tan(Math.abs(angle) * Math.PI / 180);
   const strokes = patternBounds(mark, targets, path, "hatchStrokes");
-  const phaseValue = typeof phase === "number" ? phase : "datum.phase";
+  let phaseValue = typeof phase === "number" ? phase : "datum.phase";
+  if (angle === 0 || Math.abs(angle) === 90) {
+    const horizontal = angle === 0;
+    const pos = horizontal ? "datum.y" : "datum.x", extent = horizontal ? "datum.height" : "datum.width";
+    strokes.transform.push({type:"formula",as:"offsets",
+      expr:`sequence(ceil((${pos}-(${phaseValue}))/${spacing})*${spacing}+(${phaseValue}), ${pos}+${extent}, ${spacing})`},
+      {type:"flatten",fields:["offsets"],as:["coordinate"]});
+    const update = horizontal ? {y:{field:"coordinate"},x:{field:"x"},x2:signal("datum.x+datum.width")} :
+      {x:{field:"coordinate"},y:{field:"y"},y2:signal("datum.y+datum.height")};
+    return {type:"group",...(mark.name && {name:mark.name}),interactive:false,data:[strokes],
+      marks:[{type:"rule",from:{data:strokes.name},encode:{update:{...update,stroke:value(stroke),strokeWidth:value(strokeWidth)}}}]};
+  }
+  if (mark.origin === "group") {
+    phaseValue = angle > 0 ? `(${phaseValue}) - (datum.y + datum.height) / ${slope}` :
+      `(${phaseValue}) + datum.y / ${slope}`;
+  }
   strokes.transform.push(
     {type: "formula", as: "right", expr: "datum.x + datum.width"},
     {type: "formula", as: "run", expr: `datum.height / ${slope}`},
@@ -67,6 +82,10 @@ function hatch(mark: HatchMark, targets: Map<string, FigureMark>, path: string):
     y2: signal(`datum.y + max(0, datum.x + datum.offset + datum.run - datum.right) * ${slope}`),
     stroke: value(stroke), strokeWidth: value(strokeWidth)
   };
+  if (angle < 0) {
+    update.y = signal(`datum.y - min(0, datum.offset) * ${slope}`);
+    update.y2 = signal(`datum.y + datum.height - max(0, datum.x + datum.offset + datum.run - datum.right) * ${slope}`);
+  }
   return {
     type: "group", ...(mark.name ? {name: mark.name} : {}), interactive: false,
     data: [strokes],

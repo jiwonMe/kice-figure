@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024학년도 수능 윤리와 사상 20번. 세 기준의 낮음·높음을 조합한 입장 후보를 표시한다.",
+  "page": {"width": 755, "height": 263},
+  "data": [
+    {
+      "name": "candidates",
+      "values": [
+        {"xScore": 0, "yScore": 1, "zScore": 1, "candidate": "㉠"},
+        {"xScore": 1, "yScore": 1, "zScore": 1, "candidate": "㉡"},
+        {"xScore": 1, "yScore": 0, "zScore": 1, "candidate": "㉢"},
+        {"xScore": 0, "yScore": 1, "zScore": 0, "candidate": "㉣", "dy": 11.9},
+        {"xScore": 1, "yScore": 1, "zScore": 0, "candidate": "㉤"}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "ordinalCube",
+      "x": 122.2,
+      "y": 226,
+      "size": 100.2,
+      "depthX": 51,
+      "depthY": 39.55,
+      "from": {"data": "candidates"},
+      "xField": "xScore",
+      "yField": "yScore",
+      "zField": "zScore",
+      "labelField": "candidate",
+      "dyField": "dy",
+      "fontSize": 20.18,
+      "legend": {
+        "x": 330.5,
+        "y": 106,
+        "width": 416,
+        "height": 116.5,
+        "criteria": {"x": "만인이 평등한 존재임을 강조하는 정도", "y": "후천 개벽이 도래할 것임을 강조하는 정도", "z": "성리학적 질서를 지켜야 함을 강조하는 정도"},
+        "fontSize": 20,
+        "lineHeight": 25,
+        "indent": 55.04,
+        "padding": 7.76,
+        "paddingY": 13.6
+      }
+    }
+  ]
+}

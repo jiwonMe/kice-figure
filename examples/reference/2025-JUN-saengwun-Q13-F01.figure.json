@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025학년도 6월 생활과 윤리 13번. 세 기준의 낮음·높음을 조합한 입장 후보를 표시한다.",
+  "page": {"width": 727, "height": 255},
+  "data": [
+    {
+      "name": "candidates",
+      "values": [
+        {"xScore": 0, "yScore": 1, "zScore": 1, "candidate": "㉠"},
+        {"xScore": 1, "yScore": 1, "zScore": 1, "candidate": "㉡", "dx": 16.9, "dy": -11.3},
+        {"xScore": 1, "yScore": 0, "zScore": 1, "candidate": "㉢"},
+        {"xScore": 0, "yScore": 1, "zScore": 0, "candidate": "㉣", "dx": 15, "dy": -18},
+        {"xScore": 1, "yScore": 1, "zScore": 0, "candidate": "㉤"}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "ordinalCube",
+      "x": 118.7,
+      "y": 218.5,
+      "size": 97,
+      "depthX": 48.6,
+      "depthY": 36.75,
+      "from": {"data": "candidates"},
+      "xField": "xScore",
+      "yField": "yScore",
+      "zField": "zScore",
+      "labelField": "candidate",
+      "dxField": "dx",
+      "dyField": "dy",
+      "fontSize": 20.72,
+      "legend": {
+        "x": 306.5,
+        "y": 100,
+        "width": 411.5,
+        "height": 97,
+        "criteria": {"x": "이질적 문화를 관용하는 정도", "y": "다양한 문화의 공존을 추구하는 정도", "z": "여러 문화의 고유한 정체성을 존중하는 정도"},
+        "fontSize": 19.378,
+        "lineHeight": 25,
+        "indent": 54.54,
+        "padding": 8.6,
+        "paddingY": 10.16
+      }
+    }
+  ]
+}

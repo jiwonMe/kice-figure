@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2027-JUN-kyungje-Q15-T01. 재화를 행으로, 국가를 열로 배열하여 X재와 Y재의 수치를 비교한 표. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
+  "page": {"width": 735, "height": 120},
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 6.5,
+      "fontSize": 25,
+      "columns": [{"dy": -0.7}, {"dy": -1, "fontSize": 24}, {"dy": -1, "fontSize": 24}],
+      "rows": [
+        {"cells": ["구분", {"text": "갑국", "dy": -0.7, "fontSize": 25}, {"text": "을국", "dy": -0.7, "fontSize": 25}]},
+        {"cells": ["X재", 0.4, 1.8]},
+        {"height": 37, "cells": ["Y재", 1.2, 0.5]}
+      ],
+      "rowHeight": 36,
+      "width": 723,
+      "snap": true
+    }
+  ]
+}

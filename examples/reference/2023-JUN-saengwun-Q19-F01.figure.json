@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 6월 생활과 윤리 19번. 사상가별 입장 집합에서 각 문자에 해당하는 영역과 뜻을 표시한다.",
+  "page": {"width": 545, "height": 250},
+  "marks": [
+    {
+      "type": "setDiagram",
+      "sets": [
+        {"name": "갑", "x": 124, "y": 91.07, "rx": 72.82, "ry": 73, "angle": 90, "step": 6.221, "phase": 4.808},
+        {
+          "name": "을",
+          "x": 80.43,
+          "y": 166.75,
+          "rx": 72.89,
+          "ry": 73,
+          "angle": 134.944,
+          "step": 5.317,
+          "phase": 2.199,
+          "titleAngle": -134
+        },
+        {
+          "name": "병",
+          "x": 167.57,
+          "y": 166.82,
+          "rx": 72.89,
+          "ry": 72.93,
+          "angle": 45.056,
+          "step": 5.321,
+          "phase": 4.521,
+          "titleAngle": 134
+        }
+      ],
+      "regions": [
+        {"members": ["갑"], "label": "A", "dy": -3.57},
+        {"members": ["을"], "label": "B", "dx": 4.39, "dy": -1.54},
+        {"members": ["병"], "label": "C", "dy": -1.57},
+        {"members": ["갑", "병"], "label": "D", "dx": 3.83}
+      ],
+      "titles": {"fontSize": 20.5, "padding": 1.8},
+      "legend": {
+        "x": 312.1,
+        "y": 67.5,
+        "width": 223.07,
+        "inset": 9,
+        "columns": {"description": 27},
+        "firstBaseline": 36.5,
+        "rowHeight": 24.467,
+        "bottomPadding": 12.1,
+        "fontSize": 19.05,
+        "titleSize": 19.75,
+        "membershipLabels": true
+      },
+      "fontSize": 22,
+      "hatchWidth": 1.36,
+      "strokeWidth": 1.25,
+      "labelPadding": 0.1
+    }
+  ]
+}

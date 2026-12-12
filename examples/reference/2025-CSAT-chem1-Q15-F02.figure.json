@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 456, "height": 402},
+  "description": "2025-CSAT-chem1-Q15-F02 · X·Y·Z의 이온 반지름을 이온 전하의 절댓값으로 나눈 값. 원본에 수치가 생략된 높이는 가장 높은 막대를 1로 놓고 상대값으로 판독했다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "measurements",
+      "values": [{"category": "X", "amount": 1}, {"category": "Y", "amount": 0.5131}, {"category": "Z", "amount": 0.2563}]
+    }
+  ],
+  "scales": [
+    {
+      "name": "substance",
+      "type": "band",
+      "domain": {"data": "measurements", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.5015,
+      "paddingOuter": 0.5644,
+      "align": 0.4987
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.1424], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "measurements"},
+      "band": [{"scale": "substance", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#989898"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1.1}}}
+    },
+    {"type": "plotAxis", "orient": "bottom", "origin": {"name": "zero", "dx": -7.2, "fontSize": 25.5}},
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "name": "categories",
+      "part": "labels",
+      "orient": "bottom",
+      "scale": "substance",
+      "values": "domain",
+      "gap": 30,
+      "encode": {"update": {"baseline": {"value": "alphabetic"}, "fontSize": {"value": 29}}}
+    },
+    {
+      "type": "fraction",
+      "name": "quantity",
+      "numerator": "이온 반지름",
+      "denominator": "|이온의 전하|",
+      "align": "center",
+      "x": 107.5,
+      "y": 42.5,
+      "fontSize": 25,
+      "gap": 2.3,
+      "denominatorGap": 5,
+      "padding": 2.1
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 318.3},
+          "y": {"value": 386},
+          "fontSize": {"value": 31.5},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 190.5, "right": 446, "bottom": 313, "top": 15}
+}

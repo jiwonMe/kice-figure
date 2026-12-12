@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2024-SEP-chem2-Q13-F01. 질량에 따른 기체 X, Y의 압력과 부피의 곱. 질량은 w 단위이며 두 실측점을 지나는 직선의 범위를 근사했다.",
+  "page": {"width": 438, "height": 342},
+  "plot": {"left": 136.25, "right": 306.3, "top": 46.5, "bottom": 245.9},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {"name": "측정값", "values": [{"massOverW": 3, "pvAtmL": 4}, {"massOverW": 4, "pvAtmL": 3}]},
+    {
+      "name": "X",
+      "values": [
+        {"massOverW": 1.63, "pvAtmL": 2.244},
+        {"massOverW": 3, "pvAtmL": 4},
+        {"massOverW": 4.67, "pvAtmL": 6.14}
+      ]
+    },
+    {
+      "name": "Y",
+      "values": [
+        {"massOverW": 1.63, "pvAtmL": 1.25},
+        {"massOverW": 4, "pvAtmL": 3},
+        {"massOverW": 4.64, "pvAtmL": 3.48}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "massOverW", "type": "linear", "domain": [1, 4.67], "zero": false, "range": "plotX"},
+    {"name": "pvAtmL", "type": "linear", "domain": [1, 6.14], "zero": false, "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.24},
+    "style": {
+      "kice:line": {"strokeWidth": 2.35},
+      "kice:projection": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]}
+    }
+  },
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 84.7},
+      "title": {"text": "질량(g)", "dx": 0, "dy": 30, "fontSize": 24}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 31.5},
+      "title": {"text": "압력×부피\n(atm·L)", "dx": -68, "dy": 20, "fontSize": 24, "align": "center", "lineHeight": 27}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "측정값"},
+      "x": "massOverW",
+      "y": "pvAtmL",
+      "projections": {"bottom": true, "left": true},
+      "points": {"encode": {"size": {"value": 73.96}}}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "massOverW",
+      "orient": "bottom",
+      "values": {"data": "측정값", "field": "massOverW"},
+      "parts": {
+        "labels": {
+          "gap": 0,
+          "encode": {
+            "fontSize": {"value": 27},
+            "baseline": {"value": "alphabetic"},
+            "dy": {"value": 27},
+            "text": {"signal": "datum.value + '*w*'"}
+          }
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "pvAtmL",
+      "orient": "left",
+      "values": {"data": "측정값", "field": "pvAtmL"},
+      "parts": {
+        "labels": {"gap": 6, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9}}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "X"},
+      "x": "massOverW",
+      "y": "pvAtmL",
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "X(*g*)"},
+        "encode": {
+          "align": {"value": "left"},
+          "dx": {"value": 9},
+          "dy": {"value": 6},
+          "fontSize": {"value": 27},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "Y"},
+      "x": "massOverW",
+      "y": "pvAtmL",
+      "line": true,
+      "labels": {
+        "at": "last",
+        "text": {"value": "Y(*g*)"},
+        "encode": {
+          "align": {"value": "left"},
+          "dx": {"value": 10},
+          "dy": {"value": 1},
+          "fontSize": {"value": 27},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 263},
+          "y": {"value": 325},
+          "text": {"value": "(가)"},
+          "fontSize": {"value": 29},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

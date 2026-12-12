@@ -1,0 +1,142 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 435, "height": 285},
+  "description": "2023-JUN-physics1-Q07-F02 · 파장의 수치는 눈금과 선 중심에서 판독한 근삿값이다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "data": [
+    {
+      "name": "lines",
+      "values": [
+        {"wavelength": 431, "label": "㉠", "band": "emission"},
+        {"wavelength": 479.5, "band": "both"},
+        {"wavelength": 649, "band": "absorption"}
+      ]
+    },
+    {"name": "identified", "source": "lines", "transform": [{"type": "filter", "expr": "isValid(datum.label)"}]},
+    {"name": "emission", "source": "lines", "transform": [{"type": "filter", "expr": "datum.band !== 'absorption'"}]},
+    {"name": "absorption", "source": "lines", "transform": [{"type": "filter", "expr": "datum.band !== 'emission'"}]},
+    {"name": "shared", "source": "lines", "transform": [{"type": "filter", "expr": "datum.band === 'both'"}]}
+  ],
+  "scales": [{"name": "wavelength", "type": "linear", "domain": [400, 700], "range": "plotX", "zero": false}],
+  "marks": [
+    {"type": "plotFrame", "encode": {"update": {"fill": {"value": "black"}, "strokeOpacity": {"value": 0}}}},
+    {
+      "type": "plotGuide",
+      "scale": "wavelength",
+      "orient": "top",
+      "values": {"data": "emission", "field": "wavelength"},
+      "parts": {"grid": {"name": "linesOnBand", "encode": {"stroke": {"value": "white"}, "strokeWidth": {"value": 2.8}}}}
+    },
+    {
+      "type": "text",
+      "name": "identifications",
+      "from": {"data": "identified"},
+      "encode": {
+        "update": {
+          "text": {"field": "label"},
+          "x": {"scale": "wavelength", "field": "wavelength"},
+          "y": {"plot": "bottom", "offset": 36.5},
+          "align": {"value": "center"},
+          "fontSize": {"value": 29}
+        }
+      }
+    },
+    {
+      "type": "group",
+      "plot": {"left": {"signal": "range('wavelength')[0]"}, "right": {"signal": "peek(range('wavelength'))"}, "top": 85.5},
+      "marks": [
+        {"type": "plotAxis", "orient": "top"},
+        {
+          "type": "plotGuide",
+          "orient": "top",
+          "scale": "wavelength",
+          "parts": {
+            "ticks": {"size": -8},
+            "labels": {"gap": 14.6, "encode": {"fontSize": {"value": 27.5}, "baseline": {"value": "alphabetic"}}}
+          },
+          "step": 100
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "unit",
+      "encode": {
+        "update": {
+          "text": {"value": "파장(nm)"},
+          "x": {"value": 425.6},
+          "y": {"value": 38.5},
+          "fontSize": {"value": 25},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "group",
+      "plot": {
+        "left": {"signal": "range('wavelength')[0]"},
+        "right": {"signal": "peek(range('wavelength'))"},
+        "top": {"signal": "comparisonTop"},
+        "bottom": 223.3
+      },
+      "marks": [
+        {
+          "type": "plotFrame",
+          "name": "comparisonBand",
+          "encode": {"update": {"fill": {"value": "#cacaca"}, "strokeOpacity": {"value": 0}}}
+        },
+        {
+          "type": "plotGuide",
+          "scale": "wavelength",
+          "orient": "top",
+          "values": {"data": "absorption", "field": "wavelength"},
+          "parts": {"grid": {"name": "absorptionLines", "encode": {"stroke": {"value": "black"}, "strokeWidth": {"value": 2.8}}}}
+        }
+      ]
+    },
+    {
+      "type": "rule",
+      "from": {"data": "shared"},
+      "encode": {
+        "update": {
+          "x": {"scale": "wavelength", "field": "wavelength"},
+          "y": {"plot": "bottom"},
+          "y2": {"signal": "comparisonTop+0.3"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.8},
+          "strokeDash": {"value": [6, 3]}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {"data": "identified"},
+      "encode": {
+        "update": {
+          "x": {"scale": "wavelength", "field": "wavelength"},
+          "y": {"plot": "bottom"},
+          "y2": {"plot": "bottom", "offset": 12},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "panel",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 232.6},
+          "y": {"value": 268},
+          "fontSize": {"value": 30},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ],
+  "plot": {"left": 93.6654, "right": 372.3346, "top": 94, "bottom": 132},
+  "signals": [{"name": "comparisonTop", "value": 184.7}]
+}

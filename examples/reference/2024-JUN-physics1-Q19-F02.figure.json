@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 297, "height": 315},
+  "description": "2024-JUN-physics1-Q19-F02. 물리학Ⅰ (나). 두 거리 S_AB, S_BC의 구간별 변화. 시간은 t₀, 거리는 L의 배수이다.",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "plot": {"left": 69.7, "right": 238, "top": 46.3, "bottom": 224.2},
+  "config": {
+    "axis": {"domainWidth": 1.2},
+    "text": {"fontSize": 27},
+    "style": {
+      "kice:line": {"strokeWidth": 1.85},
+      "kice:projection": {"strokeDash": [5, 3], "strokeWidth": 1, "stroke": "#333"}
+    }
+  },
+  "data": [
+    {"name": "guides", "values": [{"timeInT0": 2, "distanceInL": 6}, {"timeInT0": 6, "distanceInL": 12}]},
+    {
+      "name": "AB",
+      "values": [
+        {"timeInT0": 0, "distanceInL": 6},
+        {"timeInT0": 2, "distanceInL": 0},
+        {"timeInT0": 6, "distanceInL": 12}
+      ]
+    },
+    {
+      "name": "BC",
+      "values": [
+        {"timeInT0": 0, "distanceInL": 1},
+        {"timeInT0": 2, "distanceInL": 6},
+        {"timeInT0": 6, "distanceInL": 0}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "timeInT0", "type": "linear", "domain": [0, 6], "range": "plotX", "zero": false},
+    {"name": "distanceInL", "type": "linear", "domain": [0, 12], "range": "plotY", "zero": false}
+  ],
+  "marks": [
+    {
+      "type": "plotSeries",
+      "from": {"data": "guides"},
+      "x": "timeInT0",
+      "y": "distanceInL",
+      "projections": {"bottom": true, "left": true}
+    },
+    {"type": "plotSeries", "from": {"data": "AB"}, "x": "timeInT0", "y": "distanceInL", "line": true},
+    {
+      "type": "plotSeries",
+      "from": {"data": "BC"},
+      "x": "timeInT0",
+      "y": "distanceInL",
+      "line": {"encode": {"strokeDash": {"value": [12, 4.5]}}}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 36.3},
+      "arrow": true,
+      "orient": "left",
+      "title": {"text": "거리", "dx": -7, "dy": 19, "fontSize": 23}
+    },
+    {
+      "type": "plotAxis",
+      "extend": {"end": 47},
+      "arrow": true,
+      "orient": "bottom",
+      "origin": {"dx": -5, "dy": 24.84, "fontSize": 27},
+      "title": {"text": "𝑡", "dx": -3, "dy": 27}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "timeInT0",
+      "orient": "bottom",
+      "parts": {
+        "labels": {
+          "encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝑡_0'"}, "baseline": {"value": "alphabetic"}},
+          "gap": 27
+        }
+      },
+      "values": [2, 4, 6]
+    },
+    {"type": "plotGuide", "scale": "timeInT0", "orient": "bottom", "parts": {"ticks": {"size": 8}}, "values": [4]},
+    {
+      "type": "plotGuide",
+      "scale": "distanceInL",
+      "orient": "left",
+      "parts": {
+        "labels": {"encode": {"text": {"signal": "(datum.value == 1 ? '' : datum.value) + '𝐿'"}, "dy": {"value": 1}}, "gap": 5}
+      },
+      "values": [1, 6, 12]
+    },
+    {"type": "plotGuide", "scale": "distanceInL", "orient": "left", "parts": {"ticks": {"size": 6}}, "values": [1]},
+    {
+      "type": "text",
+      "name": "symbolAB",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑆"},
+          "x": {"scale": "timeInT0", "value": 3.82},
+          "y": {"scale": "distanceInL", "value": 9.4},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "anchor": {"mark": "symbolAB", "dx": -1, "dy": 5},
+      "encode": {"update": {"text": {"value": "AB"}, "fontSize": {"value": 18}}}
+    },
+    {
+      "type": "text",
+      "name": "symbolBC",
+      "encode": {
+        "update": {
+          "text": {"value": "𝑆"},
+          "x": {"scale": "timeInT0", "value": 4.34},
+          "y": {"scale": "distanceInL", "value": 3.2},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "anchor": {"mark": "symbolBC", "dx": -1, "dy": 5},
+      "encode": {"update": {"text": {"value": "BC"}, "fontSize": {"value": 18}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(나)"},
+          "x": {"value": 173},
+          "y": {"value": 299},
+          "fontSize": {"value": 31},
+          "align": {"value": "center"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    }
+  ]
+}

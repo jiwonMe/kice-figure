@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 수능 생명과학Ⅰ 18번. 빈도 비교. 세로축에 숫자 눈금이 없어 가장 높은 막대를 1로 두고 원본의 높이 비율을 읽었다.",
+  "page": {"width": 216, "height": 207},
+  "plot": {"left": 41, "right": 208.5, "top": 11.5, "bottom": 169},
+  "data": [{"name": "observations", "values": [{"category": "A", "amount": 1}, {"category": "B", "amount": 0.169}]}],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.401,
+      "paddingOuter": 0.427,
+      "align": 0.504
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.237], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {"type": "plotAxis", "orient": "bottom", "origin": {"name": "origin", "dx": -5, "dy": 7.3, "fontSize": 25.175}},
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {"labels": {"gap": 26.825, "encode": {"fontSize": {"value": 27.7}, "baseline": {"value": "alphabetic"}}}}
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "빈도",
+      "x": 23.65,
+      "y": 31.175,
+      "fontSize": 24.825,
+      "lineHeight": 22.675
+    }
+  ]
+}

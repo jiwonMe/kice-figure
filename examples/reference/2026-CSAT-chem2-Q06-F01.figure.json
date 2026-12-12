@@ -1,0 +1,200 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026-CSAT-chem2-Q06-F01. 세 물질의 온도와 증기 압력. 25 ℃ 및 760 mmHg를 기준으로 각 끓는점 부근과 곡선의 값을 근사했다.",
+  "page": {"width": 360, "height": 357},
+  "plot": {"left": 119, "right": 309, "top": 89.45, "bottom": 246.7},
+  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "data": [
+    {
+      "name": "물질Ⅰ",
+      "values": [
+        {"temperatureC": 0, "vaporPressureMmHg": 46},
+        {"temperatureC": 15, "vaporPressureMmHg": 86},
+        {"temperatureC": 30, "vaporPressureMmHg": 165},
+        {"temperatureC": 45, "vaporPressureMmHg": 317},
+        {"temperatureC": 55, "vaporPressureMmHg": 495},
+        {"temperatureC": 64, "vaporPressureMmHg": 760},
+        {"temperatureC": 66.5, "vaporPressureMmHg": 850}
+      ]
+    },
+    {
+      "name": "물질Ⅱ",
+      "values": [
+        {"temperatureC": 0, "vaporPressureMmHg": 31},
+        {"temperatureC": 15, "vaporPressureMmHg": 47},
+        {"temperatureC": 30, "vaporPressureMmHg": 92},
+        {"temperatureC": 45, "vaporPressureMmHg": 179},
+        {"temperatureC": 60, "vaporPressureMmHg": 371},
+        {"temperatureC": 69, "vaporPressureMmHg": 521},
+        {"temperatureC": 77, "vaporPressureMmHg": 760},
+        {"temperatureC": 80.2, "vaporPressureMmHg": 850}
+      ]
+    },
+    {
+      "name": "물질Ⅲ",
+      "values": [
+        {"temperatureC": 0, "vaporPressureMmHg": 19},
+        {"temperatureC": 20, "vaporPressureMmHg": 36},
+        {"temperatureC": 40, "vaporPressureMmHg": 69},
+        {"temperatureC": 55, "vaporPressureMmHg": 134},
+        {"temperatureC": 70, "vaporPressureMmHg": 237},
+        {"temperatureC": 83, "vaporPressureMmHg": 420},
+        {"temperatureC": 93, "vaporPressureMmHg": 637},
+        {"temperatureC": 102, "vaporPressureMmHg": 850}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "temperatureC", "type": "linear", "domain": [0, 120], "range": "plotX"},
+    {"name": "vaporPressureMmHg", "type": "linear", "domain": [0, 760], "range": "plotY"}
+  ],
+  "config": {
+    "text": {"fontSize": 27},
+    "axis": {"domainWidth": 1.27},
+    "style": {"kice:line": {"strokeWidth": 2.37}, "kice:grid": {"stroke": "#222", "strokeWidth": 0.95, "strokeDash": [4.5, 3]}}
+  },
+  "marks": [
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "arrow": true,
+      "extend": {"end": 14},
+      "origin": {"dx": -4, "dy": 10, "fontSize": 27},
+      "title": {"text": "온도(℃)", "dx": -1, "dy": 32, "fontSize": 25}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "left",
+      "arrow": true,
+      "extend": {"end": 78.95},
+      "title": {"text": "증기 압력\n(mmHg)", "dx": -7, "dy": 20, "fontSize": 24, "lineHeight": 29}
+    },
+    {
+      "type": "plotGuide",
+      "scale": "temperatureC",
+      "orient": "bottom",
+      "values": [25],
+      "parts": {
+        "ticks": {"size": 8},
+        "labels": {"gap": 0, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 27}}}
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "vaporPressureMmHg",
+      "orient": "left",
+      "values": [760],
+      "parts": {
+        "grid": true,
+        "ticks": {"size": 8},
+        "labels": {"gap": 4, "encode": {"fontSize": {"value": 27}, "baseline": {"value": "alphabetic"}, "dy": {"value": 9}}}
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "물질Ⅰ"},
+      "x": "temperatureC",
+      "y": "vaporPressureMmHg",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}},
+      "labels": {
+        "at": "last",
+        "text": {"value": "Ⅰ"},
+        "encode": {
+          "align": {"value": "center"},
+          "dx": {"value": -17},
+          "dy": {"value": -25},
+          "fontSize": {"value": 29},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "temperatureC", "value": 66.5, "offset": -15},
+          "y": {"scale": "vaporPressureMmHg", "value": 850, "offset": -20},
+          "x2": {"scale": "temperatureC", "value": 66.5, "offset": -3},
+          "y2": {"scale": "vaporPressureMmHg", "value": 850, "offset": 13},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.94}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "물질Ⅱ"},
+      "x": "temperatureC",
+      "y": "vaporPressureMmHg",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}},
+      "labels": {
+        "at": "last",
+        "text": {"value": "Ⅱ"},
+        "encode": {
+          "align": {"value": "center"},
+          "dx": {"value": -7},
+          "dy": {"value": -25},
+          "fontSize": {"value": 29},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "temperatureC", "value": 80.2, "offset": -5},
+          "y": {"scale": "vaporPressureMmHg", "value": 850, "offset": -20},
+          "x2": {"scale": "temperatureC", "value": 80.2, "offset": -3},
+          "y2": {"scale": "vaporPressureMmHg", "value": 850, "offset": 13},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.94}
+        }
+      }
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "물질Ⅲ"},
+      "x": "temperatureC",
+      "y": "vaporPressureMmHg",
+      "line": {"encode": {"interpolate": {"value": "monotone"}}},
+      "labels": {
+        "at": "last",
+        "text": {"value": "Ⅲ"},
+        "encode": {
+          "align": {"value": "center"},
+          "dx": {"value": -7},
+          "dy": {"value": -25},
+          "fontSize": {"value": 29},
+          "baseline": {"value": "alphabetic"}
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"scale": "temperatureC", "value": 102, "offset": -5},
+          "y": {"scale": "vaporPressureMmHg", "value": 850, "offset": -20},
+          "x2": {"scale": "temperatureC", "value": 102, "offset": -3},
+          "y2": {"scale": "vaporPressureMmHg", "value": 850, "offset": 13},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.94}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 221},
+          "y": {"value": 338},
+          "text": {"value": "(가)"},
+          "fontSize": {"value": 29},
+          "align": {"value": "center"}
+        }
+      }
+    }
+  ]
+}

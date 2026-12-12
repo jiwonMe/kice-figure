@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2026학년도 수능 생명과학Ⅰ 7번. 티록신 농도 비교. 세로축에 숫자 눈금이 없어 가장 높은 막대를 1로 두고 원본의 높이 비율을 읽었다.",
+  "page": {"width": 174, "height": 174},
+  "plot": {"left": 73, "right": 164.5, "top": 9.5, "bottom": 128},
+  "data": [{"name": "observations", "values": [{"category": "Ⅰ", "amount": 1}, {"category": "Ⅱ", "amount": 0.211}]}],
+  "scales": [
+    {
+      "name": "category",
+      "type": "band",
+      "domain": {"data": "observations", "field": "category"},
+      "range": "plotX",
+      "paddingInner": 0.397,
+      "paddingOuter": 0.512,
+      "align": 0.51
+    },
+    {"name": "amount", "type": "linear", "domain": [0, 1.36], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "interval",
+      "name": "columns",
+      "from": {"data": "observations"},
+      "band": [{"scale": "category", "field": "category"}],
+      "extent": {"scale": "amount", "to": {"field": "amount"}},
+      "encode": {"update": {"fill": {"value": "#cacaca"}, "stroke": {"value": "black"}, "strokeWidth": {"value": 1}}}
+    },
+    {
+      "type": "plotAxis",
+      "orient": "bottom",
+      "origin": {"name": "origin", "dx": -5.35, "dy": 7.825, "fontSize": 25.825}
+    },
+    {"type": "plotAxis", "orient": "left", "arrow": true},
+    {
+      "type": "plotGuide",
+      "scale": "category",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {
+        "labels": {
+          "gap": 29.3,
+          "encode": {"fontSize": {"value": 29.65}, "baseline": {"value": "alphabetic"}, "font": {"value": "KoPubWorldBatang"}}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "name": "quantity",
+      "text": "티록신 농도",
+      "x": 22.175,
+      "y": 25.175,
+      "fontSize": 24.175,
+      "lineHeight": 22.5,
+      "wordGap": 6.825
+    },
+    {
+      "type": "verticalText",
+      "name": "qualifier",
+      "text": "상댓값",
+      "x": 50.175,
+      "y": 30.7,
+      "fontSize": 23.5,
+      "lineHeight": 22.825,
+      "parentheses": true
+    }
+  ]
+}

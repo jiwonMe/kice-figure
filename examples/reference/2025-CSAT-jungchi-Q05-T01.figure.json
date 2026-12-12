@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 738, "height": 228},
+  "description": "2025-CSAT-jungchi-Q05-T01 · 의회 대수별 세 정당의 의석수",
+  "marks": [
+    {
+      "type": "table",
+      "x": 5.5,
+      "y": 38.5,
+      "width": 726,
+      "snap": true,
+      "rowHeight": 36.6,
+      "fontSize": 22,
+      "columns": [{"width": 154}],
+      "caption": {"text": "<t ~ t+2대 의회의 정당별 의석수>", "align": "center", "fontSize": 22, "gap": 10.2},
+      "rows": [
+        {"cells": [{"rowSpan": 2, "text": "구분"}, {"colSpan": 3, "text": "정당별 의석수(석)"}]},
+        {"cells": ["A당", "B당", "C당"]},
+        {"cells": ["t대", 51, 43, 6]},
+        {"cells": ["t+1대", 44, 51, 5]},
+        {"cells": ["t+2대", 47, 46, 7]}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

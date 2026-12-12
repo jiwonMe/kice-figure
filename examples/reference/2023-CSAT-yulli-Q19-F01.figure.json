@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2023학년도 수능 윤리와 사상 19번. 사상가 사이의 비판 방향과 각 비판의 문자를 짝지어 표시한다.",
+  "page": {"width": 685, "height": 295},
+  "data": [
+    {"name": "thinkers", "values": [{"id": "갑", "x": 76.75, "y": 148}, {"id": "을", "x": 318.11, "y": 148}]},
+    {
+      "name": "criticisms",
+      "values": [{"source": "갑", "target": "을", "label": "A"}, {"source": "을", "target": "갑", "label": "B", "lane": 14.5}]
+    }
+  ],
+  "marks": [
+    {
+      "type": "nodeLink",
+      "nodes": {"data": "thinkers"},
+      "edges": {"data": "criticisms", "lane": "lane"},
+      "radius": 62.11,
+      "gap": 23.25,
+      "laneOffset": 5.5,
+      "fontSize": 26.2,
+      "nodeFontSize": 25.1,
+      "strokeWidth": 1.35,
+      "nodeStrokeWidth": 1.42,
+      "head": {"length": 10, "width": 8},
+      "criticismKey": {
+        "x": 431.1,
+        "y": 28.86,
+        "width": 240.8,
+        "height": 88.64,
+        "exampleY": 144.92,
+        "exampleHeight": 132.58,
+        "fontSize": 20.225,
+        "exampleFontSize": 20.207,
+        "separator": 91.75,
+        "captionInset": 24.5,
+        "captionDy": 1.45,
+        "sampleDy": 2.5,
+        "captionLineHeight": 28.838
+      }
+    }
+  ]
+}

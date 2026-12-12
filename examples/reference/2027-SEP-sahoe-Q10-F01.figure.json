@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 705, "height": 427},
+  "description": "2027-SEP-sahoe-Q10-F01 · 부모 계층별 비율을 갑국과 을국에서 자녀 계층 A·B·C별로 비교한다. 막대 속 수치는 원문에 인쇄된 백분율이다.",
+  "data": [
+    {
+      "name": "levels",
+      "values": [
+        {"country": "갑국", "category": "A", "부모 계층이 C인 경우": 5, "부모 계층이 B인 경우": 5, "부모 계층이 A인 경우": 10},
+        {"country": "갑국", "category": "B", "부모 계층이 C인 경우": 20, "부모 계층이 B인 경우": 10, "부모 계층이 A인 경우": 0},
+        {"country": "갑국", "category": "C", "부모 계층이 C인 경우": 40, "부모 계층이 B인 경우": 5, "부모 계층이 A인 경우": 5},
+        {"country": "을국", "category": "A", "부모 계층이 C인 경우": 15, "부모 계층이 B인 경우": 5, "부모 계층이 A인 경우": 10},
+        {"country": "을국", "category": "B", "부모 계층이 C인 경우": 25, "부모 계층이 B인 경우": 25, "부모 계층이 A인 경우": 10},
+        {"country": "을국", "category": "C", "부모 계층이 C인 경우": 10, "부모 계층이 B인 경우": 0, "부모 계층이 A인 경우": 0}
+      ]
+    },
+    {"name": "countries", "source": "levels", "transform": [{"type": "aggregate", "groupby": ["country"]}]}
+  ],
+  "scales": [
+    {"name": "percentage", "type": "linear", "domain": [0, 60], "range": [355.5, 7.1], "zero": false},
+    {
+      "name": "country",
+      "type": "band",
+      "domain": {"data": "levels", "field": "country"},
+      "range": [8.8, 437.3],
+      "paddingInner": 0.136957,
+      "paddingOuter": 0
+    },
+    {
+      "name": "classes",
+      "type": "band",
+      "domain": {"data": "levels", "field": "category"},
+      "range": {"band": "country"},
+      "paddingInner": 0.367742,
+      "paddingOuter": 0.284677
+    }
+  ],
+  "marks": [
+    {
+      "type": "barSeries",
+      "from": {"data": "levels"},
+      "category": [{"scale": "country", "field": "country"}, {"scale": "classes", "field": "category"}],
+      "valueScale": "percentage",
+      "series": [
+        {"field": "부모 계층이 C인 경우", "fill": "white"},
+        {
+          "field": "부모 계층이 B인 경우",
+          "pattern": {"type": "hatch", "spacing": 9.122, "angle": 45.37, "strokeWidth": 1, "phase": 6.444}
+        },
+        {"field": "부모 계층이 A인 경우", "fill": "#b1b1b1"}
+      ],
+      "labels": {"fontSize": 21, "halo": 1.4},
+      "strokeWidth": 1,
+      "legend": {
+        "x": 456,
+        "y": 251.75,
+        "fontSize": 21,
+        "symbolWidth": 25,
+        "symbolHeight": 24.75,
+        "columns": 1,
+        "rowHeight": 32,
+        "padding": 11,
+        "gap": 5.75,
+        "frame": true,
+        "paddingY": 4,
+        "reverse": true
+      }
+    },
+    {
+      "type": "group",
+      "from": {"data": "countries"},
+      "encode": {"update": {"x": {"scale": "country", "field": "country"}}},
+      "plot": {"left": 0, "right": {"signal": "bandwidth('country')"}, "bottom": 355.5},
+      "marks": [
+        {"type": "plotAxis", "orient": "bottom", "strokeWidth": 0.9},
+        {
+          "type": "plotGuide",
+          "scale": "classes",
+          "orient": "bottom",
+          "values": "domain",
+          "parts": {"labels": {"gap": 6, "encode": {"fontSize": {"value": 22}}}}
+        }
+      ]
+    },
+    {
+      "type": "plotGuide",
+      "scale": "country",
+      "orient": "bottom",
+      "values": "domain",
+      "parts": {"labels": {"gap": 37, "encode": {"fontSize": {"value": 21}}}}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {"value": "(단위: %)"},
+          "x": {"value": 379},
+          "y": {"value": 24},
+          "fontSize": {"value": 20},
+          "align": {"value": "left"}
+        }
+      }
+    }
+  ],
+  "plot": {"bottom": 355.5}
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "description": "2025학년도 수능 윤리와 사상 20번. 세 기준의 낮음·높음 조합에 대한 입장 후보점을 표시한다.",
+  "page": {"width": 728, "height": 265},
+  "data": [
+    {
+      "name": "positions",
+      "values": [
+        {"x": 0, "y": 0, "z": 1, "name": "㉠"},
+        {"x": 1, "y": 1, "z": 1, "name": "㉡"},
+        {"x": 1, "y": 0, "z": 1, "name": "㉢"},
+        {"x": 0, "y": 0, "z": 0, "name": "㉣", "dx": 15, "dy": -14},
+        {"x": 0, "y": 1, "z": 0, "name": "㉤"}
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "ordinalCube",
+      "x": 123.519,
+      "y": 227.18,
+      "size": 101.289,
+      "depthX": 50.606,
+      "depthY": 39.039,
+      "from": {"data": "positions"},
+      "xField": "x",
+      "yField": "y",
+      "zField": "z",
+      "labelField": "name",
+      "fontSize": 21.675,
+      "legend": {
+        "x": 324.13,
+        "y": 84.5,
+        "width": 394.84,
+        "height": 120,
+        "criteria": {"x": "교외별전(敎外別傳)을 중시하는 정도", "y": "돈오돈수(頓悟頓修)를 중시하는 정도", "z": "화쟁을 통한 경전 해석을 중시하는 정도"},
+        "fontSize": 19.838,
+        "padding": 11.5,
+        "paddingY": 15.682,
+        "indent": 58.05
+      },
+      "dxField": "dx",
+      "dyField": "dy",
+      "originLabel": "after"
+    }
+  ]
+}

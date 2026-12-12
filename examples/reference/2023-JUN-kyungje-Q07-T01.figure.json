@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 255},
+  "description": "2023-JUN-kyungje-Q07-T01 · 거래 순서별 최대 지불 용의 금액과 최소 요구 금액",
+  "marks": [
+    {
+      "type": "table",
+      "x": 6.5,
+      "y": 37.5,
+      "width": 723,
+      "snap": true,
+      "rowHeight": 42,
+      "fontSize": 24,
+      "columns": [{"width": 127}, {"width": 50}],
+      "lineHeight": 31.92,
+      "fit": true,
+      "padding": 2,
+      "caption": {"text": "(단위 : 원)", "align": "right", "fontSize": 22, "gap": 9.8},
+      "rows": [
+        {"cells": [{"colSpan": 2, "text": "구분"}, "첫 번째", "두 번째", "세 번째", "네 번째", "다섯 번째"]},
+        {"cells": [{"rowSpan": 2, "text": "최대 지불\n용의 금액"}, "갑", 80, 70, 60, 50, 40], "height": 43},
+        {"cells": ["을", 70, 60, 50, 40, 30]},
+        {"cells": [{"rowSpan": 2, "text": "최소\n요구 금액"}, "병", 50, 60, 70, 80, 90], "height": 43},
+        {"cells": ["정", 40, 50, 60, 70, 80]}
+      ],
+      "dy": -0.75
+    }
+  ],
+  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}}
+}

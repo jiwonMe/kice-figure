@@ -1,0 +1,208 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 770, "height": 315},
+  "description": "2027-JUN-segyeji-Q15-F01. 주요 인구 지표 표와 연령층별 인구 구조. 2023년 자료에 표시된 수치를 사용했다.",
+  "typography": "kice-print",
+  "background": "white",
+  "plot": {"left": 462.3, "right": 758, "top": 61.2, "bottom": 224.5},
+  "data": [
+    {
+      "name": "structure",
+      "values": [
+        {"country": "(가)", "0~14세": 17.6, "15~64세": 65, "65세 이상": 17.4},
+        {"country": "(나)", "0~14세": 41.5, "15~64세": 55.5, "65세 이상": 3},
+        {"country": "(다)", "0~14세": 13.9, "15~64세": 63.3, "65세 이상": 22.8},
+        {"country": "(라)", "0~14세": 15.1, "15~64세": 70.2, "65세 이상": 14.7}
+      ]
+    },
+    {
+      "name": "ratios",
+      "source": "structure",
+      "transform": [
+        {"type": "fold", "fields": ["0~14세", "15~64세", "65세 이상"]},
+        {"type": "stack", "field": "value", "groupby": ["country"], "as": ["low", "high"]},
+        {"type": "formula", "expr": "datum.value < 6 ? datum.high + 5 : (datum.low+datum.high)/2", "as": "labelAt"}
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "country",
+      "type": "band",
+      "domain": {"data": "structure", "field": "country"},
+      "range": [481.6, 742.2],
+      "paddingInner": 0.47
+    },
+    {"name": "share", "type": "linear", "domain": [0, 100], "range": "plotY"}
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 200},
+          "y": {"value": 19},
+          "text": {"value": "〈주요 인구 지표〉"},
+          "fontSize": {"value": 19.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 610},
+          "y": {"value": 19},
+          "text": {"value": "〈연령층별 인구 구조〉"},
+          "fontSize": {"value": 19.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "table",
+      "x": 6.9,
+      "y": 35,
+      "columns": [{"width": 67}, {"width": 106.8}, {"width": 106.7}, {"width": 106.8}],
+      "rows": [
+        {
+          "height": 60,
+          "cells": [
+            {"text": "국가", "fill": "#d7d7d7", "fontSize": 19},
+            {"text": "총인구\n(만 명)", "fill": "#d7d7d7", "fontSize": 19},
+            {"text": "자연 증가율\n(‰)", "fill": "#d7d7d7", "fontSize": 19},
+            {"text": "사망률\n(‰)", "fill": "#d7d7d7", "fontSize": 19}
+          ]
+        },
+        {"height": 45.5, "cells": ["(가)", "34,348", "2.0", "8.7"]},
+        {"height": 45.5, "cells": ["(나)", "22,788", "21.2", "11.7"]},
+        {"height": 45.5, "cells": ["(다)", "8,455", "−3.7", "12.2"]},
+        {"height": 46, "cells": ["(라)", "7,170", "−0.6", "8.9"]}
+      ],
+      "fontSize": 21,
+      "lineHeight": 24,
+      "padding": 1
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 395},
+          "y": {"value": 294},
+          "text": {"value": "(2023)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 758},
+          "y": {"value": 294},
+          "text": {"value": "(2023)"},
+          "fontSize": {"value": 20},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 445},
+          "y": {"value": 43},
+          "text": {"value": "(%)"},
+          "fontSize": {"value": 18},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    },
+    {"type": "plotAxis", "orient": "bottom"},
+    {"type": "plotAxis", "orient": "left"},
+    {
+      "type": "plotGuide",
+      "orient": "bottom",
+      "scale": "country",
+      "parts": {"labels": {"gap": 5, "encode": {"fontSize": {"value": 24}}}},
+      "values": "domain"
+    },
+    {
+      "type": "plotGuide",
+      "orient": "left",
+      "scale": "share",
+      "parts": {
+        "labels": {"gap": 4, "encode": {"fontSize": {"value": 21}}},
+        "ticks": {"size": 6, "encode": {"strokeWidth": {"value": 0.8}, "stroke": {"value": "#444"}}}
+      },
+      "step": 20
+    },
+    {
+      "type": "barSeries",
+      "from": {"data": "structure"},
+      "category": {"scale": "country", "field": "country"},
+      "valueScale": "share",
+      "series": [
+        {"field": "0~14세", "fill": "#bfbfbf"},
+        {"field": "15~64세", "fill": "#e4e4e4"},
+        {"field": "65세 이상", "fill": "#7d7d7d"}
+      ],
+      "stroke": "#161616",
+      "strokeWidth": 0.9,
+      "legend": {
+        "x": 462,
+        "y": 259,
+        "columns": 3,
+        "columnWidths": [95.5, 105, 100],
+        "columnGap": 0,
+        "rowHeight": 25,
+        "fontSize": 17.5,
+        "padding": 0,
+        "paddingY": 0,
+        "symbolWidth": 11.3,
+        "symbolHeight": 11.3,
+        "frame": false,
+        "gap": 6
+      }
+    },
+    {
+      "type": "text",
+      "from": {"data": "ratios"},
+      "encode": {
+        "update": {
+          "x": {"scale": "country", "field": "country", "band": 0.5},
+          "y": {"scale": "share", "field": "labelAt"},
+          "text": {"signal": "format(datum.value,'.1f')"},
+          "fontSize": {"value": 19},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "stroke": {"value": "white"},
+          "strokeWidth": {"value": 3.3},
+          "strokeJoin": {"value": "round"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {"data": "ratios"},
+      "encode": {
+        "update": {
+          "x": {"scale": "country", "field": "country", "band": 0.5},
+          "y": {"scale": "share", "field": "labelAt"},
+          "text": {"signal": "format(datum.value,'.1f')"},
+          "fontSize": {"value": 19},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"}
+        }
+      }
+    }
+  ]
+}

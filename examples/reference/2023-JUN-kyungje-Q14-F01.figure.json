@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 700, "height": 305},
+  "description": "2023-JUN-kyungje-Q14-F01. t 시점과 t+1 시점의 금융 자산 구성비. 예금·채권·주식의 비율과 비중이 작은 예금의 지시선은 조각별 자료에 연결된다.",
+  "typography": "kice-print",
+  "background": "white",
+  "data": [
+    {
+      "name": "assets",
+      "values": [
+        {
+          "panel": "(가) t 시점",
+          "category": "정기 예금",
+          "share": 5,
+          "shade": "#7d7d7d",
+          "depth": 0.875,
+          "leaderX": 19.3,
+          "leaderY": -122.5,
+          "tailX": 58,
+          "textX": 102,
+          "textY": -122
+        },
+        {"panel": "(가) t 시점", "category": "채권", "share": 38, "shade": "white", "depth": 0.59, "dx": -1, "dy": -21},
+        {"panel": "(가) t 시점", "category": "주식", "share": 45, "shade": "#d7d7d7", "depth": 0.53, "dx": 7, "dy": -15},
+        {
+          "panel": "(가) t 시점",
+          "category": "요구불 예금",
+          "share": 12,
+          "shade": "#b1b1b1",
+          "depth": 0.875,
+          "leaderX": -51,
+          "leaderY": -122.5,
+          "tailX": -75,
+          "textX": -129,
+          "textY": -122
+        },
+        {
+          "panel": "(나) t+1 시점",
+          "category": "정기 예금",
+          "share": 5,
+          "shade": "#7d7d7d",
+          "depth": 0.875,
+          "leaderX": 19.3,
+          "leaderY": -122.5,
+          "tailX": 58,
+          "textX": 102,
+          "textY": -122
+        },
+        {"panel": "(나) t+1 시점", "category": "채권", "share": 40, "shade": "white", "depth": 0.59, "dx": -1, "dy": -21},
+        {"panel": "(나) t+1 시점", "category": "주식", "share": 45, "shade": "#d7d7d7", "depth": 0.53, "dx": 7, "dy": -15},
+        {
+          "panel": "(나) t+1 시점",
+          "category": "요구불 예금",
+          "share": 10,
+          "shade": "#b1b1b1",
+          "depth": 0.875,
+          "leaderX": -42,
+          "leaderY": -122.5,
+          "tailX": -75,
+          "textX": -115,
+          "textY": -122
+        }
+      ]
+    }
+  ],
+  "scales": [{"name": "centers", "type": "point", "domain": {"data": "assets", "field": "panel"}, "range": [187.3, 541.6]}],
+  "marks": [
+    {
+      "type": "group",
+      "name": "portfolios",
+      "from": {"facet": {"name": "wedges", "data": "assets", "groupby": "panel"}},
+      "encode": {"update": {"x": {"scale": "centers", "field": "panel"}, "y": {"value": 190.2}}},
+      "data": [
+        {
+          "name": "sectors",
+          "source": "wedges",
+          "transform": [
+            {
+              "type": "pie",
+              "field": "share",
+              "polar": {
+                "x": 0,
+                "y": 0,
+                "radius": {"signal": "radius"},
+                "anchors": [{"at": {"field": "depth"}, "as": ["labelX", "labelY"]}]
+              }
+            }
+          ]
+        },
+        {"name": "outside", "source": "sectors", "transform": [{"type": "filter", "expr": "isValid(datum.leaderX)"}]}
+      ],
+      "signals": [{"name": "radius", "value": 105.6}],
+      "marks": [
+        {
+          "type": "arc",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "outerRadius": {"signal": "radius"},
+              "startAngle": {"field": "startAngle"},
+              "endAngle": {"field": "endAngle"},
+              "fill": {"field": "shade"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 1.2}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "from": {"data": "outside"},
+          "encode": {
+            "update": {
+              "x": {"field": "labelX"},
+              "y": {"field": "labelY"},
+              "x2": {"field": "leaderX"},
+              "y2": {"field": "leaderY"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 0.83}
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "from": {"data": "outside"},
+          "encode": {
+            "update": {
+              "x": {"field": "leaderX"},
+              "y": {"field": "leaderY"},
+              "x2": {"field": "tailX"},
+              "y2": {"field": "leaderY"},
+              "stroke": {"value": "#161616"},
+              "strokeWidth": {"value": 0.83}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {"data": "sectors"},
+          "encode": {
+            "update": {
+              "x": {"signal": "isValid(datum.textX) ? datum.textX : datum.labelX + (datum.dx || 0)"},
+              "y": {"signal": "isValid(datum.textY) ? datum.textY : datum.labelY + (datum.dy || 0)"},
+              "text": {"signal": "datum.category + '\\n' + datum.share + '%'"},
+              "fontSize": {"value": 20.5},
+              "align": {"value": "center"},
+              "lineBreak": {"value": "\n"},
+              "lineHeight": {"value": 25.5},
+              "baseline": {"value": "middle"}
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {"value": 0},
+              "y": {"value": -168},
+              "text": {"signal": "parent.panel"},
+              "fontSize": {"value": 23},
+              "align": {"value": "center"},
+              "baseline": {"value": "middle"}
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

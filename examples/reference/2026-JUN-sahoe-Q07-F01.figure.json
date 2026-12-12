@@ -1,0 +1,406 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 675, "height": 363},
+  "description": "2026-JUN-sahoe-Q07-F01. 직업 A, B 종사자의 연평균 임금과 임금 기준 상·하위 25%의 연평균 임금. 임금 수치는 원도 눈금에서 근사했고 두루마리는 단순화했다.",
+  "plot": {"left": 124.8, "top": 135.75, "right": 401.2, "bottom": 305.56},
+  "data": [
+    {
+      "name": "legendItems",
+      "values": [
+        {"category": "연평균 임금", "x": 427, "y": 191.9},
+        {"category": "하위 25%의 연평균 임금", "x": 427, "y": 216.5},
+        {"category": "상위 25%의 연평균 임금", "x": 427, "y": 240.1}
+      ]
+    },
+    {
+      "name": "points",
+      "values": [
+        {"job": "A", "meanWage": 6.98, "category": "연평균 임금"},
+        {"job": "A", "meanWage": 4.44, "category": "하위 25%의 연평균 임금"},
+        {"job": "A", "meanWage": 9, "category": "상위 25%의 연평균 임금"},
+        {"job": "B", "meanWage": 4.1, "category": "연평균 임금"},
+        {"job": "B", "meanWage": 3.5, "category": "하위 25%의 연평균 임금"},
+        {"job": "B", "meanWage": 4.67, "category": "상위 25%의 연평균 임금"}
+      ]
+    }
+  ],
+  "scales": [
+    {"name": "x", "type": "band", "domain": ["A", "B"], "range": "plotX"},
+    {"name": "y", "type": "linear", "domain": [2, 10], "range": "plotY", "zero": false},
+    {
+      "name": "pointGlyph",
+      "type": "ordinal",
+      "domain": {"data": "legendItems", "field": "category"},
+      "range": ["circle", "square", "triangle-up"]
+    },
+    {
+      "name": "pointTone",
+      "type": "ordinal",
+      "domain": {"data": "legendItems", "field": "category"},
+      "range": ["black", "black", "black"]
+    },
+    {
+      "name": "pointSize",
+      "type": "ordinal",
+      "domain": {"data": "legendItems", "field": "category"},
+      "range": [43, 36, 53]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 28.4},
+          "y": {"value": 18.4},
+          "x2": {"value": 647.3},
+          "y2": {"value": 345.8},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.1},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 10.1},
+          "y": {"value": 14.5},
+          "x2": {"value": 664.3},
+          "y2": {"value": 22.5},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.94},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "x2": 0,
+              "y1": 0,
+              "y2": 1,
+              "stops": [
+                {"offset": 0, "color": "#aaa"},
+                {"offset": 0.45, "color": "#f8f8f8"},
+                {"offset": 1, "color": "#aaa"}
+              ]
+            }
+          },
+          "cornerRadius": {"value": 3}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 18.5},
+          "y": {"value": 9.0},
+          "x2": {"value": 654.9},
+          "y2": {"value": 28.0},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.93},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "x2": 0,
+              "y1": 0,
+              "y2": 1,
+              "stops": [
+                {"offset": 0, "color": "#aaa"},
+                {"offset": 0.45, "color": "#f8f8f8"},
+                {"offset": 1, "color": "#aaa"}
+              ]
+            }
+          },
+          "cornerRadius": {"value": 4.18}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "shape": {"value": "circle"},
+          "x": {"value": 653},
+          "y": {"value": 18.5},
+          "size": {"value": 31},
+          "fill": {"value": "#888"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 652},
+          "y": {"value": 14.5},
+          "x2": {"value": 664.2},
+          "y2": {"value": 22.5},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "x2": 0,
+              "y1": 0,
+              "y2": 1,
+              "stops": [
+                {"offset": 0, "color": "#aaa"},
+                {"offset": 0.45, "color": "#f8f8f8"},
+                {"offset": 1, "color": "#aaa"}
+              ]
+            }
+          },
+          "cornerRadius": {"value": 2}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 10.1},
+          "y": {"value": 341.8},
+          "x2": {"value": 664.3},
+          "y2": {"value": 349.8},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.94},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "x2": 0,
+              "y1": 0,
+              "y2": 1,
+              "stops": [
+                {"offset": 0, "color": "#aaa"},
+                {"offset": 0.45, "color": "#f8f8f8"},
+                {"offset": 1, "color": "#aaa"}
+              ]
+            }
+          },
+          "cornerRadius": {"value": 3}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 18.5},
+          "y": {"value": 339.55},
+          "x2": {"value": 654.9},
+          "y2": {"value": 352.05},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.93},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "x2": 0,
+              "y1": 0,
+              "y2": 1,
+              "stops": [
+                {"offset": 0, "color": "#aaa"},
+                {"offset": 0.45, "color": "#f8f8f8"},
+                {"offset": 1, "color": "#aaa"}
+              ]
+            }
+          },
+          "cornerRadius": {"value": 2.75}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "shape": {"value": "circle"},
+          "x": {"value": 653},
+          "y": {"value": 345.8},
+          "size": {"value": 31},
+          "fill": {"value": "#888"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.8}
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 652},
+          "y": {"value": 341.8},
+          "x2": {"value": 664.2},
+          "y2": {"value": 349.8},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.9},
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "x2": 0,
+              "y1": 0,
+              "y2": 1,
+              "stops": [
+                {"offset": 0, "color": "#aaa"},
+                {"offset": 0.45, "color": "#f8f8f8"},
+                {"offset": 1, "color": "#aaa"}
+              ]
+            }
+          },
+          "cornerRadius": {"value": 2}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 60},
+          "y": {"value": 58},
+          "text": {"value": "○"},
+          "fontSize": {"value": 16},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 70},
+          "y": {"value": 60},
+          "text": {"value": "그림은 직업 A, B 종사자의 연평균 임금, 임금 기준 하위 25%와\n상위 25%의 연평균 임금을 각각 나타낸 것이다."},
+          "fontSize": {"value": 20.9},
+          "align": {"value": "left"},
+          "lineBreak": {"value": "\n"},
+          "lineHeight": {"value": 28.1}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 90},
+          "y": {"value": 121},
+          "text": {"value": "(천만 원)"},
+          "fontSize": {"value": 16.3},
+          "align": {"value": "center"}
+        }
+      }
+    },
+    {"type": "plotFrame"},
+    {"type": "plotGuide", "scale": "y", "orient": "left", "parts": {"grid": true}, "step": 1, "interior": true},
+    {
+      "type": "plotGuide",
+      "scale": "y",
+      "orient": "left",
+      "parts": {
+        "labels": {
+          "gap": 5.5,
+          "encode": {"fontSize": {"value": 21.2}, "baseline": {"value": "alphabetic"}, "dy": {"value": 6.57}}
+        }
+      },
+      "values": [4, 6, 8, 10]
+    },
+    {
+      "type": "axisBreak",
+      "start": 119,
+      "end": 130.2,
+      "at": 294.7,
+      "orient": "horizontal",
+      "cycles": 1,
+      "amplitude": 1.16,
+      "gap": 3.75,
+      "phase": 0.25,
+      "strokeWidth": 0.87
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 119},
+          "y": {"value": 312},
+          "text": {"value": "0"},
+          "fontSize": {"value": 21.2},
+          "align": {"value": "right"}
+        }
+      }
+    },
+    {
+      "type": "plotGuide",
+      "scale": "x",
+      "orient": "bottom",
+      "parts": {"labels": {"gap": 22.2, "encode": {"fontSize": {"value": 22.4}, "baseline": {"value": "alphabetic"}}}},
+      "values": "domain"
+    },
+    {"type": "plotGuide", "scale": "x", "orient": "bottom", "values": "domain", "parts": {"dividers": true}},
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 416.8},
+          "y": {"value": 174.8},
+          "x2": {"value": 628.6},
+          "y2": {"value": 254.4},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.85},
+          "fill": {"value": "white"}
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {"field": "x"},
+          "y": {"field": "y"},
+          "shape": {"scale": "pointGlyph", "field": "category"},
+          "fill": {"scale": "pointTone", "field": "category"},
+          "size": {"scale": "pointSize", "field": "category"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.4}
+        }
+      },
+      "from": {"data": "legendItems"}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"field": "x"},
+          "y": {"field": "y"},
+          "text": {"field": "category"},
+          "fontSize": {"value": 17.4},
+          "align": {"value": "left"},
+          "dx": {"value": 9},
+          "dy": {"value": 5.2}
+        }
+      },
+      "from": {"data": "legendItems"}
+    },
+    {
+      "type": "plotSeries",
+      "from": {"data": "points"},
+      "x": {"scale": "x", "field": "job", "band": 0.5},
+      "y": {"scale": "y", "field": "meanWage"},
+      "points": {
+        "encode": {
+          "size": {"scale": "pointSize", "field": "category", "mult": 1.75},
+          "shape": {"scale": "pointGlyph", "field": "category"},
+          "fill": {"scale": "pointTone", "field": "category"},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 0.4}
+        }
+      }
+    }
+  ],
+  "config": {"style": {"kice:grid": {"stroke": "black", "strokeWidth": 0.86, "strokeDash": [3.8, 2.5]}}}
+}

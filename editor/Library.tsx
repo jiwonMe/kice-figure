@@ -1,0 +1,178 @@
+import { useEffect, useMemo, useState } from 'react'
+import { FolderOpen, LayoutGrid, Search, Upload } from 'lucide-react'
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from './components/ui/dialog'
+import { Input } from './components/ui/input'
+import { Button } from './components/ui/button'
+import { imageDocument } from './render'
+
+export type Entry = {
+  id: string
+  subject: string
+  year: number
+  exam: string
+  number: number
+  mode: string
+  sub: string
+  placement: string
+  editable: boolean
+  evidence: string
+}
+export const exams: Record<string, string> = { CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가' }
+export const caption = (e: Entry) => `${e.year} ${exams[e.exam]} · ${e.subject} ${e.number}번`
+export const initial = '2023-JUN-segyeji-Q10-F01'
+export async function readFigure(id: string) {
+  const res = await fetch('/library/' + id + '.json')
+  if (!res.ok) throw Error('도판을 찾을 수 없습니다.')
+  return res.json()
+}
+const unique = <T,>(items: T[]) => Array.from(new Set(items))
+const norm = (s: string) => s.normalize('NFKC').replace(/\s/g, '').toLowerCase()
+export function Library({
+  rows,
+  close,
+  open,
+  upload,
+}: {
+  rows: Entry[]
+  close: () => void
+  open: (id: string, content: Promise<unknown>) => void
+  upload: () => void
+}) {
+  const [mode, setMode] = useState(''),
+    [sub, setSub] = useState(''),
+    [subject, setSubject] = useState(''),
+    [year, setYear] = useState(''),
+    [exam, setExam] = useState(''),
+    [kind, setKind] = useState(''),
+    [search, setSearch] = useState('')
+  const [limit, setLimit] = useState(36)
+  const modes = unique(rows.map((r) => r.mode))
+  const filtered = useMemo(() => {
+    const seen = new Map<string, Entry>()
+    for (const r of rows) {
+      if (
+        (mode && mode !== r.mode) ||
+        (sub && sub !== r.sub) ||
+        (subject && subject !== r.subject) ||
+        (year && +year !== r.year) ||
+        (exam && exam !== r.exam) ||
+        (kind && r.editable !== (kind === 'JSON'))
+      )
+        continue
+      if (search && !norm([r.id, caption(r), r.mode, r.sub, r.evidence].join(' ')).includes(norm(search)))
+        continue
+      if (!seen.has(r.id) || r.placement !== '부도구') seen.set(r.id, r)
+    }
+    return [...seen.values()].sort(
+      (a, b) => Number(b.editable) - Number(a.editable) || b.year - a.year || a.id.localeCompare(b.id),
+    )
+  }, [rows, mode, sub, subject, year, exam, kind, search])
+  useEffect(() => setLimit(36), [filtered])
+  function filter(title: string, value: string, change: (v: string) => void, opts: string[]) {
+    return (
+      <select aria-label={title} value={value} onChange={(e) => change(e.target.value)}>
+        <option value="">{title}</option>
+        {opts.map((v) => (
+          <option key={v} value={v}>
+            {exams[v] ?? v}
+          </option>
+        ))}
+      </select>
+    )
+  }
+  return (
+    <Dialog open onOpenChange={(v) => !v && close()}>
+      <DialogContent className="library sm:max-w-[1100px]">
+        <header>
+          <FolderOpen />
+          <DialogTitle>기출 라이브러리</DialogTitle>
+          <Button variant="secondary" size="sm" onClick={upload}>
+            <Upload />
+            JSON 열기
+          </Button>
+        </header>
+        <DialogDescription className="sr-only">
+          기출을 선택해 편집을 시작합니다. 이미지는 원본 이미지 레이어로 열립니다.
+        </DialogDescription>
+        <div className="browse">
+          <nav>
+            {['', ...modes].map((v) => (
+              <button
+                key={v}
+                className={v === mode ? 'chosen' : ''}
+                onClick={() => {
+                  setMode(v)
+                  setSub('')
+                }}
+              >
+                {v || (
+                  <>
+                    <LayoutGrid />
+                    전체 기출
+                  </>
+                )}
+              </button>
+            ))}
+          </nav>
+          <section>
+            <div className="filters">
+              <div className="search">
+                <Search />
+                <Input
+                  placeholder="기출, 과목, 도판 유형 검색"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+              {filter(
+                '전체 유형',
+                sub,
+                setSub,
+                unique(rows.filter((r) => !mode || mode === r.mode).map((r) => r.sub)),
+              )}
+              {filter('전체 과목', subject, setSubject, unique(rows.map((r) => r.subject)).sort())}
+              {filter(
+                '전체 연도',
+                year,
+                setYear,
+                unique(rows.map((r) => String(r.year)))
+                  .sort()
+                  .reverse(),
+              )}
+              {filter('전체 시험', exam, setExam, Object.keys(exams))}
+              {filter('전체 형식', kind, setKind, ['JSON', '이미지'])}
+            </div>
+            <div className="summary">
+              <strong>
+                {mode || '전체 기출'} · {filtered.length.toLocaleString()}
+              </strong>
+              <span>JSON은 개별 요소로, 이미지는 단일 레이어로 열립니다.</span>
+            </div>
+            <div className="results" key={[mode, sub, subject, year, exam, kind, search].join('/')}>
+              {filtered.slice(0, limit).map((r) => (
+                <button
+                  key={r.id}
+                  title={r.id + ' · ' + r.evidence}
+                  onClick={() => open(r.id, r.editable ? readFigure(r.id) : imageDocument(r.id))}
+                >
+                  <img loading="lazy" alt={r.id} src={'/library/' + r.id + '.png'} />
+                  <strong>{caption(r)}</strong>
+                  <span>
+                    <em className={r.editable ? 'blue' : ''}>{r.editable ? 'JSON' : '이미지'}</em>
+                    {r.sub} · {r.id.split('-').at(-1)}
+                  </span>
+                </button>
+              ))}
+              {!filtered.length && <p>검색 결과가 없습니다.</p>}
+              {limit < filtered.length && (
+                <Button className="col-span-full" variant="secondary" onClick={() => setLimit(limit + 48)}>
+                  더 보기
+                </Button>
+              )}
+            </div>
+          </section>
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+}
