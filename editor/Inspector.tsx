@@ -30,9 +30,28 @@ import {
   type RecordNode,
   type Update,
 } from './model'
+import { Button } from './components/ui/button'
+import { countryIds, mapProjection, type WorldMapMark } from '../src/world-map'
 import { LayerIcon } from './Layers'
 
+const countryNames = new Intl.DisplayNames(['ko'], { type: 'region' })
+const countryLabel = (id: string) => countryNames.of(new Intl.Locale('und-' + id).region ?? id) ?? id
+const countries = countryIds
+  .map((id) => ({ id, label: countryLabel(id) }))
+  .sort((a, b) => a.label.localeCompare(b.label, 'ko'))
 const ko: Record<string, string> = {
+  centralMeridian: '중심 경도',
+  equator: '적도 Y',
+  stretchY: '세로 배율',
+  waterFill: '바다',
+  landFill: '육지',
+  borders: '국경선',
+  equatorLabel: '적도 표기',
+  lon: '경도',
+  lat: '위도',
+  leader: '지시선',
+  rx: '가로 반경',
+  ry: '세로 반경',
   x: 'X',
   y: 'Y',
   x2: '끝 X',
@@ -356,6 +375,159 @@ function Controls({
     Object.keys(o)
       .filter((k) => !exclude.includes(k))
       .map((k) => field([...prefix, k]))
+  if (m.type === 'worldMap') {
+    const map = m as WorldMapMark
+    const pins = map.pins ?? []
+    const fills = map.countries ?? []
+    const slider = (path: Path, label: string, bounds: [number, number, number], fallback?: number) => (
+      <Field
+        key={path.join('/')}
+        doc={doc}
+        path={[...base, ...path]}
+        update={update}
+        name={label}
+        bounds={bounds}
+        fallback={fallback}
+      />
+    )
+    const add = (area: boolean) => {
+      const pos = mapProjection(map).invert!([map.width / 2, map.height / 2])!
+      const pin = {
+        label: String.fromCharCode(65 + (pins.length % 26)),
+        lon: pos[0],
+        lat: Math.max(-90, Math.min(90, pos[1])),
+        dx: 22,
+        dy: -22,
+        leader: true,
+        ...(area ? { area: { rx: 16, ry: 8, angle: 0 } } : { radius: 5 }),
+      }
+      update([
+        [
+          [...base, 'pins'],
+          [...pins, pin],
+        ],
+      ])
+    }
+    return (
+      <>
+        {!dataTab && (
+          <>
+            <Section name="지도 투영">
+              <SelectControl
+                label="도법"
+                value={map.projection ?? 'miller'}
+                options={[
+                  { value: 'miller', label: '밀러 원통' },
+                  { value: 'equirectangular', label: '정거 원통' },
+                ]}
+                onChange={(v) => update([[[...base, 'projection'], v]])}
+              />
+              {slider(['centralMeridian'], '중심 경도', [-180, 180, 0.01])}
+              {slider(['scale'], '배율 (px/°)', [0.1, Math.max(6, map.scale * 2), 0.001])}
+              {slider(['equator'], '적도 Y', [-map.height, map.height * 2, 0.1])}
+              {slider(['stretchY'], '세로 배율', [0.5, 2, 0.001], 1)}
+            </Section>
+            <Section name="바탕 지도">
+              {field(['waterFill'], '#e6e6e6')}
+              {field(['landFill'], '#ffffff')}
+              {field(['stroke'], '#111111')}
+              {field(['strokeWidth'], 0.65)}
+              {field(['borders'], false)}
+              {field(['equatorLabel'], false)}
+              {field(['fontSize'], 24)}
+            </Section>
+            <Section name="국가별 색상" open={fills.length > 0}>
+              <select
+                className="h-8 rounded bg-secondary px-2"
+                value=""
+                aria-label="국가 추가"
+                onChange={(e) =>
+                  update([
+                    [
+                      [...base, 'countries'],
+                      [...fills, { id: e.target.value, fill: '#a8a8a8' }],
+                    ],
+                  ])
+                }
+              >
+                <option value="" disabled>
+                  국가 추가
+                </option>
+                {countries
+                  .filter((c) => !fills.some((f) => f.id === c.id))
+                  .map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.label} ({c.id})
+                    </option>
+                  ))}
+              </select>
+              {fills.map((f, i) => (
+                <div key={f.id} className="flex items-center gap-2">
+                  <div className="min-w-0 flex-1">
+                    {field(['countries', i, 'fill'], undefined, countryLabel(f.id))}
+                  </div>
+                  <button
+                    title="색상 제거"
+                    onClick={() => update([[[...base, 'countries'], fills.filter((_, j) => i !== j)]])}
+                  >
+                    <Trash2 />
+                  </button>
+                </div>
+              ))}
+            </Section>
+          </>
+        )}
+        <Section name="지점과 영역">
+          <div className="flex gap-2">
+            <Button size="xs" variant="secondary" onClick={() => add(false)}>
+              + 지점
+            </Button>
+            <Button size="xs" variant="secondary" onClick={() => add(true)}>
+              + 영역
+            </Button>
+          </div>
+          {pins.map((pin, i) => {
+            const loc = ['pins', i]
+            return (
+              <Section key={i} name={pin.label || '지점 ' + (i + 1)} open={i === 0 || dataTab}>
+                {field([...loc, 'label'])}
+                {slider([...loc, 'lon'], '경도', [-180, 180, 0.001])}
+                {slider([...loc, 'lat'], '위도', [-90, 90, 0.001])}
+                {slider([...loc, 'dx'], '라벨 X', [-100, 100, 0.1], 0)}
+                {slider([...loc, 'dy'], '라벨 Y', [-100, 100, 0.1], -18)}
+                {field([...loc, 'leader'], false)}
+                {pin.area ? (
+                  <>
+                    {field([...loc, 'area', 'rx'])}
+                    {field([...loc, 'area', 'ry'])}
+                    {field([...loc, 'area', 'angle'], 0)}
+                  </>
+                ) : (
+                  <>
+                    {field([...loc, 'radius'], 5)}
+                    {field([...loc, 'fill'], map.stroke ?? '#111111')}
+                  </>
+                )}
+                {field([...loc, 'strokeWidth'], pin.area ? 1.8 : 0)}
+                <Button
+                  size="xs"
+                  variant="secondary"
+                  onClick={() => update([[[...base, 'pins'], pins.filter((_, j) => i !== j)]])}
+                >
+                  삭제
+                </Button>
+              </Section>
+            )
+          })}
+        </Section>
+        {!dataTab && (
+          <Section name="도곽" open={false}>
+            {['x', 'y', 'width', 'height'].map((k) => field([k]))}
+          </Section>
+        )}
+      </>
+    )
+  }
   if (dataTab) {
     const paths: Path[] = []
     for (let s = id; ; s = parent(s)) {

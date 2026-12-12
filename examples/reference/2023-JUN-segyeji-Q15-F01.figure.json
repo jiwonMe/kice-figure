@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 775,
+    "height": 390
+  },
+  "description": "2023-JUN-segyeji-Q15-F01 · 세계지도에 표시된 A~D. 해안선은 Natural Earth 기반이며 투영과 위치는 기출 도판에서 역산한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8,
+      "y": 8,
+      "width": 760,
+      "height": 374,
+      "projection": "miller",
+      "centralMeridian": 159.6884,
+      "equator": 236.6,
+      "scale": 2.0153,
+      "stretchY": 1.0012,
+      "equatorLabel": true,
+      "borders": false,
+      "fontSize": 25,
+      "strokeWidth": 0.65,
+      "pins": [
+        {
+          "label": "A",
+          "lon": 10.331,
+          "lat": 47.4377,
+          "dx": 56,
+          "dy": -24,
+          "leader": true,
+          "area": {
+            "rx": 10,
+            "ry": 3,
+            "angle": -17
+          }
+        },
+        {
+          "label": "B",
+          "lon": 84.2654,
+          "lat": 29.1894,
+          "dx": 20,
+          "dy": -47,
+          "leader": true,
+          "area": {
+            "rx": 19,
+            "ry": 4.5,
+            "angle": 16
+          }
+        },
+        {
+          "label": "C",
+          "lon": -81.2226,
+          "lat": 37.1637,
+          "dx": -46,
+          "dy": -10,
+          "leader": true,
+          "area": {
+            "rx": 12,
+            "ry": 4,
+            "angle": -32
+          }
+        },
+        {
+          "label": "D",
+          "lon": -68.8175,
+          "lat": -30.9092,
+          "dx": 29,
+          "dy": -30,
+          "leader": true,
+          "area": {
+            "rx": 9,
+            "ry": 4,
+            "angle": -85
+          }
+        }
+      ]
+    }
+  ]
+}

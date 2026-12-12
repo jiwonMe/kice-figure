@@ -11,6 +11,14 @@
 - 선택(V), 이동(H), 사각형(R), 원(O), 선(L), 텍스트(T). 휠로 확대·축소, 방향키로 위치 이동, Ctrl/Cmd+Z로 실행 취소, Shift를 함께 누르면 다시 실행한다.
 - 편집 내용은 브라우저 메모리에만 있다. 다른 도판을 열거나 새로고침하기 전에 **내보내기 → Figure JSON**으로 저장한다. JSON은 숨긴 레이어도 보존하고 SVG는 보이는 드로잉만 포함한다. 선택·조작용 SVG(gizmo)는 별도 레이어이며 내보내지 않는다.
 
+### 세계지도
+
+**Figure Studio → 새 세계지도** 또는 **기출 라이브러리 → 지도·공간 분포와 장 → 위치점도 → JSON**에서 시작한다. [점선 영역과 지시선](examples/reference/2023-JUN-segyeji-Q15-F01.figure.json), [원 기호](examples/reference/2026-CSAT-segyeji-Q11-F01.figure.json), [저위도 확대](examples/reference/2026-SEP-segyeji-Q14-F01.figure.json), [세계 전도](examples/reference/2027-JUN-segyeji-Q09-F01.figure.json)의 경위도는 원본에서 추정한 값이다.
+
+- `worldMap`은 Natural Earth 1:50m 경계(world-atlas 2.0.2)를 D3로 투영한 뒤 일반 Vega 경로와 텍스트로 컴파일한다. 원격 지도 타일은 필요 없다. 현대 국가 경계의 개략도이므로 역사 영토나 국내 행정구역 지도에는 별도 경계 데이터가 필요하다.
+- 도곽은 `x, y, width, height`로 정한다. `projection`은 밀러 원통(miller, 기본) 또는 정거 원통(equirectangular), `centralMeridian`은 가운데 경도, `scale`은 경도 1도당 px, `equator`는 도곽 위에서 적도까지의 px, `stretchY`는 세로 배율이다.
+- `pins`의 중심 핸들은 경위도(lon, lat), 라벨 핸들은 인쇄 좌표 오프셋(dx, dy)을 바꾼다. 지시선(leader), 점선 타원(area: rx, ry, angle), 국가별 음영(countries: ISO 3166-1 숫자 3자리 id와 fill)을 설정할 수 있다.
+
 ## 실행
 
 ```sh

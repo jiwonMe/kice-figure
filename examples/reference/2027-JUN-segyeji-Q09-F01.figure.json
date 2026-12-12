@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 620,
+    "height": 327
+  },
+  "description": "2027-JUN-segyeji-Q09-F01 · 세계지도에 표시된 A~D. 해안선은 Natural Earth 기반이며 투영과 위치는 기출 도판에서 역산한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 7,
+      "y": 9,
+      "width": 605,
+      "height": 309,
+      "projection": "miller",
+      "centralMeridian": 152.9804,
+      "equator": 187.28,
+      "scale": 1.66335,
+      "stretchY": 1.0647,
+      "equatorLabel": true,
+      "borders": false,
+      "fontSize": 25,
+      "strokeWidth": 0.65,
+      "pins": [
+        {
+          "label": "A",
+          "lon": -0.6252,
+          "lat": 6.9231,
+          "dx": 0,
+          "dy": -17,
+          "leader": false,
+          "radius": 4.25
+        },
+        {
+          "label": "B",
+          "lon": 108.7925,
+          "lat": 47.1485,
+          "dx": 0,
+          "dy": -17,
+          "leader": false,
+          "radius": 4.25
+        },
+        {
+          "label": "C",
+          "lon": -152.6113,
+          "lat": 70.618,
+          "dx": 0,
+          "dy": 16,
+          "leader": false,
+          "radius": 4.25
+        },
+        {
+          "label": "D",
+          "lon": -48.6043,
+          "lat": -16.63,
+          "dx": -16,
+          "dy": 0,
+          "leader": false,
+          "radius": 4.25
+        }
+      ]
+    }
+  ]
+}

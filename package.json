@@ -34,10 +34,16 @@
     "@resvg/resvg-js": "2.6.2",
     "@xmldom/xmldom": "0.9.12",
     "ajv": "8.20.0",
-    "vega": "6.4.0"
+    "d3-geo": "3.1.2",
+    "topojson-client": "3.1.0",
+    "vega": "6.4.0",
+    "world-atlas": "2.0.2"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@types/d3-geo": "3.1.1",
+    "@types/topojson-client": "3.1.5",
+    "@types/topojson-specification": "1.0.5",
     "@types/node": "24.19.5",
     "@types/pngjs": "6.0.5",
     "@types/react": "^19.3.3",

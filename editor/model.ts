@@ -79,6 +79,7 @@ export const names: Record<string, string> = {
   plotGuide: '눈금',
   plotFrame: '그래프 테두리',
   plotSeries: '그래프 계열',
+  worldMap: '세계지도',
   barSeries: '막대 계열',
   interval: '구간 막대',
   intervalGuide: '구간 안내선',

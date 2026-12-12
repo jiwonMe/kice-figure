@@ -13,6 +13,7 @@ import {
   PanelRight,
   Upload,
   FolderOpen,
+  Globe2,
 } from 'lucide-react'
 import { Button } from './components/ui/button'
 import {
@@ -70,7 +71,7 @@ function App() {
       merge.current.key = ''
       session.current++
       name(file)
-      set({ doc, drawing, id, hidden: new Set() })
+      set({ doc, drawing, id: doc.marks?.[0]?.type === 'worldMap' ? '0' : id, hidden: new Set() })
       edit(undefined)
       browse(false)
       warn('')
@@ -269,6 +270,33 @@ function App() {
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => open('새 도판', Promise.resolve(blank))}>
               새 아트보드
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onSelect={() =>
+                open(
+                  '새 세계지도',
+                  Promise.resolve({
+                    figureVersion: 1,
+                    page: { width: 760, height: 400 },
+                    marks: [
+                      {
+                        type: 'worldMap',
+                        x: 10,
+                        y: 10,
+                        width: 740,
+                        height: 380,
+                        scale: 2.06,
+                        equator: 238,
+                        centralMeridian: 150,
+                        equatorLabel: true,
+                        pins: [],
+                      },
+                    ],
+                  }),
+                )
+              }
+            >
+              <Globe2 /> 새 세계지도
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

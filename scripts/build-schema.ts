@@ -61,6 +61,17 @@ export function buildFigureSchema() {
   Object.assign(defs, livingDefinitions);
   Object.assign(defs, chemistryDefinitions());
   defs.nodeLink = nodeLinkSchema;
+  const longitude = {type:"number", minimum:-180, maximum:180};
+  const pin = object({lon:longitude, lat:{type:"number", minimum:-90, maximum:90}, label:{type:"string"},
+    dx:number, dy:number, leader:{type:"boolean"}, radius:positive, fill:nonempty, strokeWidth:nonnegative,
+    area:object({rx:positive, ry:positive, angle:number}, ["rx","ry"])}, ["lon","lat","label"]);
+  defs.worldMap = object({type:{const:"worldMap"}, name:nonempty, x:number, y:number, width:positive, height:positive,
+    projection:{enum:["miller","equirectangular"]}, centralMeridian:longitude, equator:number, scale:positive, stretchY:positive,
+    waterFill:nonempty, landFill:nonempty, stroke:nonempty, strokeWidth:nonnegative, borders:{type:"boolean"},
+    equatorLabel:{type:"boolean"}, fontSize:positive, pins:{type:"array",items:pin},
+    countries:{type:"array",items:object({id:{type:"string",pattern:"^[0-9]{3}$"},fill:nonempty},["id","fill"]) }},
+    ["type","x","y","width","height","centralMeridian","equator","scale"]);
+  defs.worldMap.description = "세계지도. scale은 경도 1도당 px, equator는 도곽 위에서 적도까지의 px. 지점은 경위도, 라벨은 지점 기준 px.";
   const plotBound = {oneOf: [number, object({signal: nonempty}, ["signal"])]};
   const pagePosition = {oneOf: [...plotBound.oneOf, ref("plotPosition")]};
   defs.figurePlot = object({left: plotBound, top: plotBound, right: plotBound, bottom: plotBound});
@@ -395,7 +406,7 @@ export function buildFigureSchema() {
   // Vega accepts custom native mark types. Dispatch dialect types before the
   // Vega fallback so a malformed extension cannot validate as a native mark.
   let items: SchemaNode = {if: {properties: {type: {const: "group"}}}, then: ref("markGroup"), else: ref("markVisual")};
-  for (const type of ["barSeries", "sectorPattern", "sarcomere", "locusTrack", "cladogram", "plateauSeries", "molecule", "electronShell", "table", "nodeLink", "pointLinks", "ordinalCube", "setDiagram", "timeline", "arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
+  for (const type of ["worldMap", "barSeries", "sectorPattern", "sarcomere", "locusTrack", "cladogram", "plateauSeries", "molecule", "electronShell", "table", "nodeLink", "pointLinks", "ordinalCube", "setDiagram", "timeline", "arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
     items = {if: {properties: {type: {const: type}}, required: ["type"]}, then: ref(type), else: items};
   }
   // The root and group scopes point to this same mark array.

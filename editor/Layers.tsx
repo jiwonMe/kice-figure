@@ -12,6 +12,7 @@ import {
   Group,
   Image,
   Layers3,
+  Globe2,
   LayoutGrid,
   Minus,
   Network,
@@ -34,6 +35,7 @@ import { Input } from './components/ui/input'
 
 const icons: Record<string, LucideIcon> = {
   group: Group,
+  worldMap: Globe2,
   rect: Square,
   plotFrame: Square,
   plotSeries: ChartSpline,

@@ -10,6 +10,7 @@ import {
   type Document,
   type RecordNode,
 } from './model'
+import { mapProjection, type WorldMapMark } from '../src/world-map'
 import { layoutColumns } from '../src/table'
 import type { TableMark } from '../src/table-types'
 import type { Drawing, Scale } from './render'
@@ -126,8 +127,55 @@ export function gizmo(doc: Document, id: string, drawing: Drawing, svg: SVGSVGEl
     if (m.legend && num(m.legend.x) && num(m.legend.y))
       direct(m.legend.x, m.legend.y, [...p, 'legend', 'x'], [...p, 'legend', 'y'])
   }
-  // Column widths may be implicit. Freeze the resolved pair on either
-  // side of a dragged divider while preserving the total table width.
+  if (m.type === 'worldMap') {
+    const map = m as WorldMapMark
+    const project = mapProjection(map)
+    boxes.push({ x: ox + map.x, y: oy + map.y, w: map.width, h: map.height })
+    map.pins?.forEach((pin, i) => {
+      const [x, y] = project([pin.lon, pin.lat])!
+      if (x < 0 || y < 0 || x > map.width || y > map.height) return
+      const a = ox + map.x + x,
+        b = oy + map.y + y,
+        base = [...p, 'pins', i]
+      handle(a, b, pin.label + ' 위치', 'move', (dx, dy) => {
+        const pos = project.invert!([
+          Math.max(0, Math.min(map.width, x + dx)),
+          Math.max(0, Math.min(map.height, y + dy)),
+        ])
+        if (!pos || Math.abs(pos[1]) > 90) return []
+        return [
+          [[...base, 'lon'], round(pos[0])],
+          [[...base, 'lat'], round(pos[1])],
+        ]
+      })
+      const dx = pin.dx ?? 0,
+        dy = pin.dy ?? -18
+      handle(a + dx, b + dy, pin.label + ' 라벨', 'move', (u, v) => [
+        [[...base, 'dx'], round(dx + u)],
+        [[...base, 'dy'], round(dy + v)],
+      ])
+      if (pin.area) {
+        const angle = ((pin.area.angle ?? 0) * Math.PI) / 180
+        for (const key of ['rx', 'ry'] as const) {
+          const r = pin.area[key],
+            theta = angle + (key === 'ry' ? Math.PI / 2 : 0),
+            c = Math.cos(theta),
+            s = Math.sin(theta)
+          // Keep short-axis handles clear of the centre at every zoom level.
+          const distance = Math.max(r, 12 / z)
+          handle(a + distance * c, b + distance * s, '영역 반경', 'crosshair', (u, v) => [
+            [[...base, 'area', key], Math.max(1, round(r + u * c + v * s))],
+          ])
+        }
+      }
+    })
+    handle(ox + map.x + map.width, oy + map.y + map.height, '도곽 크기', 'nwse-resize', (dx, dy) => [
+      [[...p, 'width'], Math.max(1, round(map.width + dx))],
+      [[...p, 'height'], Math.max(1, round(map.height + dy))],
+    ])
+    return { boxes, handles }
+  }
+  // Freeze the resolved pair on either side of a dragged divider.
   if (m.type === 'table') {
     const table = m as TableMark,
       columns = layoutColumns(table)
