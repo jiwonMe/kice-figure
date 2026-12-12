@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 708, "height": 276},
+  "description": "2026-CSAT-chem2-Q05-F01 · 질산 은 수용액에서 백금 전극과 은 전극의 비교.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 708,
+      "height": 276,
+      "strokeWidth": 0.9,
+      "nodes": [
+        {"id": "electrodeL1", "x": 67.2, "y": 68.63},
+        {"id": "electrodeR1", "x": 224.95, "y": 68.63},
+        {"id": "leftSupply1", "x": 89.99, "y": 35.41},
+        {"id": "rightSupply1", "x": 202.09, "y": 35.41},
+        {"id": "electrodeL2", "x": 483.66, "y": 68.63},
+        {"id": "electrodeR2", "x": 641.41, "y": 68.63},
+        {"id": "leftSupply2", "x": 506.45, "y": 35.41},
+        {"id": "rightSupply2", "x": 618.55, "y": 35.41}
+      ],
+      "wires": [
+        {"id": "wire1", "from": "leftSupply1", "to": "electrodeL1", "route": {"viaY": 44.43}},
+        {"id": "wire2", "from": "rightSupply1", "to": "electrodeR1", "route": {"viaY": 44.43}},
+        {"id": "wire3", "from": "leftSupply2", "to": "electrodeL2", "route": {"viaY": 44.43}},
+        {"id": "wire4", "from": "rightSupply2", "to": "electrodeR2", "route": {"viaY": 44.43}}
+      ],
+      "components": [
+        {"id": "cell1", "kind": "electrochemicalCell", "from": "electrodeL1", "to": "electrodeR1", "electrodeWidth": 40.13, "electrodeLength": 98.58, "electrolyteY": 118.72, "strokeWidth": 0.91, "electrodeFinish": "matte", "vessels": [{"x": 12.45, "y": 68.56, "width": 267, "height": 153.5}], "glass": 4.33},
+        {"id": "source1", "kind": "box", "from": "leftSupply1", "to": "rightSupply1", "length": 112.1, "thickness": 38.1, "lineWidth": 0.9, "sections": 1},
+        {"id": "cell2", "kind": "electrochemicalCell", "from": "electrodeL2", "to": "electrodeR2", "electrodeWidth": 40.13, "electrodeLength": 98.58, "electrolyteY": 118.72, "strokeWidth": 0.91, "electrodeFinish": "matte", "vessels": [{"x": 428.91, "y": 68.56, "width": 267, "height": 153.5}], "glass": 4.33},
+        {"id": "source2", "kind": "box", "from": "leftSupply2", "to": "rightSupply2", "length": 112.1, "thickness": 38.1, "lineWidth": 0.9, "sections": 1}
+      ],
+      "annotations": [
+        {"text": "전원 장치", "x": 146.25, "y": 35.5, "fontSize": 24.75},
+        {"text": "Pt", "x": 67, "y": 89.75, "fontSize": 28.6, "haloWidth": 3.8},
+        {"text": "Pt", "x": 224.75, "y": 89.75, "fontSize": 28.6, "haloWidth": 3.8},
+        {"text": "(−)", "x": 66, "y": 24, "fontSize": 24.65, "font": "kice:serif"},
+        {"text": "(+)", "x": 233.25, "y": 22.75, "fontSize": 22.05, "font": "kice:serif"},
+        {"text": "1 M", "x": 72.25, "y": 190.25, "fontSize": 28.9},
+        {"text": "AgNO_3(*aq*)", "x": 174, "y": 190, "fontSize": 30.35},
+        {"text": "(가)", "x": 146.25, "y": 249.25, "fontSize": 30.65, "font": "kice:serif"},
+        {"text": "전원 장치", "x": 563, "y": 35.5, "fontSize": 24.6},
+        {"text": "Ag", "x": 483.5, "y": 89.75, "fontSize": 31.45, "haloWidth": 3.8},
+        {"text": "Ag", "x": 641.5, "y": 89.75, "fontSize": 31.2, "haloWidth": 3.8},
+        {"text": "(−)", "x": 477, "y": 23, "fontSize": 25, "font": "kice:serif"},
+        {"text": "(+)", "x": 641, "y": 22.75, "fontSize": 22.85, "font": "kice:serif"},
+        {"text": "1 M", "x": 490, "y": 190.75, "fontSize": 26.55},
+        {"text": "AgNO_3(*aq*)", "x": 590, "y": 190, "fontSize": 30.35},
+        {"text": "(나)", "x": 562.75, "y": 249.5, "fontSize": 30.8, "font": "kice:serif"}
+      ]
+    }
+  ]
+}

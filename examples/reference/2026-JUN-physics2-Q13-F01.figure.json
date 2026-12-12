@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 405, "height": 285},
+  "description": "2026-JUN-physics2-Q13-F01 · 저항 R이 있는 가지의 스위치를 여닫을 수 있는 병렬·직렬 혼합 회로.",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 405, "height": 285, "strokeWidth": 1.66,
+    "nodes": [
+      {"id": "topLeft", "x": 83.32, "y": 57.45},
+      {"id": "topRight", "x": 239.74, "y": 57.45},
+      {"id": "left", "x": 83.32, "y": 153.07},
+      {"id": "right", "x": 239.74, "y": 153.07},
+      {"id": "join", "x": 239.74, "y": 105.21},
+      {"id": "series", "x": 396.26, "y": 105.21},
+      {"id": "bottomLeft", "x": 83.32, "y": 228.21},
+      {"id": "bottomRight", "x": 396.26, "y": 228.21}
+    ],
+    "wires": [
+      {"id": "w1", "from": "topRight", "to": "join"},
+      {"id": "w2", "from": "join", "to": "right"},
+      {"id": "w3", "from": "series", "to": "bottomRight"},
+      {"id": "w4", "from": "left", "to": "bottomLeft"}
+    ],
+    "components": [
+      {"id": "R1", "kind": "resistor", "from": "topLeft", "to": "topRight", "length": 49.97, "amplitude": 10.4, "lineWidth": 2.03, "label": {"text": "𝑅", "dx": 0.48, "dy": -30.37, "fontSize": 26}},
+      {"id": "R2", "kind": "resistor", "from": "left", "to": "right", "length": 49.97, "amplitude": 10.4, "lineWidth": 2.03, "label": {"text": "20 Ω", "dx": -0.06, "dy": -29.14, "fontSize": 27.3, "font": "Latin Modern Math"}},
+      {"id": "R3", "kind": "resistor", "from": "join", "to": "series", "length": 49.97, "amplitude": 10.4, "lineWidth": 2.03, "label": {"text": "10 Ω", "dx": -0.08, "dy": -29.33, "fontSize": 27.3, "font": "Latin Modern Math"}},
+      {"id": "S", "kind": "switch", "from": "left", "to": "topLeft", "length": 42.58, "radius": 5.22, "state": "open", "angle": 36.35, "bladeLength": 51.3, "lineWidth": 2, "strokeWidth": 1.48, "placement": {"at": 0.50031}, "label": {"text": "스위치", "dx": -39.28, "dy": 0.78, "fontSize": 24.75}},
+      {"id": "V1", "kind": "battery", "from": "bottomLeft", "to": "bottomRight", "positive": "from", "gap": 9.46, "plateLength": 34.25, "shortLength": 17.17, "longWidth": 2, "lineWidth": 3.55, "label": {"text": "𝑉", "dx": -2.89, "dy": 33.7, "fontSize": 26.3}}
+    ]
+  }]
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 303, "height": 282},
+  "description": "2025-CSAT-physics1-Q12-F01 · 다이오드와 스위치, 검류계의 단자 c, d를 표시한 회로",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 303,
+      "height": 282,
+      "strokeWidth": 1.16,
+      "nodes": [
+        {"id": "t", "x": 151.65, "y": 10.28},
+        {"id": "ul", "x": 47.08, "y": 10.28},
+        {"id": "ur", "x": 256.35, "y": 10.28},
+        {"id": "ml", "x": 47.08, "y": 111.73},
+        {"id": "mr", "x": 256.35, "y": 111.73},
+        {"id": "ll", "x": 47.08, "y": 219.42},
+        {"id": "lr", "x": 256.35, "y": 219.42},
+        {"id": "pl", "x": 108.14, "y": 219.42},
+        {"id": "nl", "x": 195.27, "y": 219.42},
+        {"id": "pos", "x": 108.14, "y": 109.58},
+        {"id": "neg", "x": 195.27, "y": 109.58},
+        {"id": "a", "x": 131.05, "y": 109.58},
+        {"id": "b", "x": 172.25, "y": 109.58},
+        {"id": "common", "x": 151.65, "y": 73.43},
+        {"id": "c", "x": 121.23, "y": 256.75, "dot": 4.17},
+        {"id": "d", "x": 182.1, "y": 256.75, "dot": 4.17},
+        {"id": "outer", "x": 292.56, "y": 256.75}
+      ],
+      "wires": [
+        {"id": "w1", "from": "ul", "to": "t"},
+        {"id": "w2", "from": "t", "to": "ur"},
+        {"id": "w3", "from": "ll", "to": "pl"},
+        {"id": "w4", "from": "pl", "to": "nl"},
+        {"id": "w5", "from": "nl", "to": "lr"},
+        {"id": "w6", "from": "t", "to": "common"},
+        {"id": "w7", "from": "pos", "to": "a"},
+        {"id": "w8", "from": "neg", "to": "b"},
+        {"id": "w9", "from": "mr", "to": "outer", "route": {"mode": "horizontalFirst"}},
+        {"id": "w10", "from": "ml", "to": "c", "route": {"viaX": 12.3}}
+      ],
+      "components": [
+        {"id": "D1", "kind": "pnJunction", "length": 70.9, "thickness": 35.15, "lineWidth": 1.27, "regions": ["X", ""], "fontSize": 28, "from": "ul", "to": "ml", "placement": {"at": 0.540956}},
+        {"id": "D2", "kind": "pnJunction", "length": 70.9, "thickness": 35.15, "lineWidth": 1.27, "regions": ["Y", ""], "fontSize": 28, "from": "ur", "to": "mr", "placement": {"at": 0.540956}},
+        {"id": "D3", "kind": "pnJunction", "length": 70.8, "thickness": 35.15, "lineWidth": 1.27, "from": "ml", "to": "ll", "placement": {"at": 0.431888}},
+        {"id": "D4", "kind": "pnJunction", "length": 70.8, "thickness": 35.15, "lineWidth": 1.27, "from": "mr", "to": "lr", "placement": {"at": 0.431888}},
+        {"id": "V1", "kind": "battery", "plateLength": 35, "shortLength": 17.85, "gap": 9.65, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "pos", "to": "pl", "placement": {"at": 0.596777}},
+        {"id": "V2", "kind": "battery", "plateLength": 35, "shortLength": 17.85, "gap": 9.65, "positive": "to", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "neg", "to": "nl", "placement": {"at": 0.596777}},
+        {"id": "G", "kind": "galvanometer", "radius": 14.4, "fontSize": 28, "from": "c", "to": "d"},
+        {"id": "R", "kind": "resistor", "length": 32.8, "amplitude": 6.95, "lineWidth": 2.27, "from": "d", "to": "outer", "placement": {"at": 0.452109}},
+        {"id": "S", "kind": "selector", "ports": {"common": "common", "a": "a", "b": "b"}, "selected": null, "radius": 4.2, "angle": 90, "bladeLength": 50.55, "lineWidth": 2.6}
+      ],
+      "annotations": [
+        {"text": "a", "x": 131.49, "y": 89.6, "fontSize": 29.55},
+        {"text": "b", "x": 172, "y": 89.1, "fontSize": 28.45},
+        {"text": "스위치", "x": 151.9, "y": 139.77, "fontSize": 24.5},
+        {"text": "c", "x": 121, "y": 237.6, "fontSize": 29.55},
+        {"text": "d", "x": 182.39, "y": 238.55, "fontSize": 27.85}
+      ]
+    }
+  ]
+}

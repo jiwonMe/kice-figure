@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 252, "height": 252},
+  "description": "2023-CSAT-physics2-Q01-F01 · 코일과 평행판 축전기 사이의 전기장과 자기장.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 252,
+      "height": 252,
+      "strokeWidth": 1.44,
+      "nodes": [
+        {"id": "topL", "x": 9.23, "y": 19.31},
+        {"id": "topR", "x": 168.66, "y": 19.31},
+        {"id": "plate1", "x": 168.66, "y": 75.26},
+        {"id": "plate2", "x": 167.72, "y": 164.51},
+        {"id": "bottomL", "x": 9.23, "y": 224.13},
+        {"id": "bottomR", "x": 167.72, "y": 224.13}
+      ],
+      "wires": [
+        {"id": "wire1", "from": "topR", "to": "plate1"},
+        {"id": "wire2", "from": "topL", "to": "bottomL"},
+        {"id": "wire3", "from": "plate2", "to": "bottomR"}
+      ],
+      "components": [
+        {"id": "L", "kind": "inductor", "from": "topL", "to": "topR", "length": 41.65, "amplitude": 8.26, "turns": 3, "lineWidth": 1.53, "placement": {"at": 0.412783}},
+        {"id": "C", "kind": "fieldCapacitor", "from": "plate1", "to": "plate2", "plateWidth": 95.25, "depth": 27.51, "showFields": true},
+        {"id": "source", "kind": "box", "from": "bottomL", "to": "bottomR", "length": 59.13, "thickness": 38.2, "lineWidth": 1.66, "placement": {"at": 0.415231}, "fill": "white"}
+      ],
+      "annotations": [
+        {"text": "코일", "x": 75.75, "y": 40.5, "fontSize": 23.85},
+        {"text": "축전기", "x": 207.5, "y": 44.5, "fontSize": 24.85},
+        {"text": "자기장", "x": 75.75, "y": 106.75, "fontSize": 23.75},
+        {"text": "전기장", "x": 75, "y": 159.5, "fontSize": 24.75},
+        {"text": "전원", "x": 75, "y": 223.75, "fontSize": 24.75},
+        {"kind": "line", "x": 110.87, "y": 107.39, "x2": 132.07, "y2": 115.63, "strokeWidth": 0.77},
+        {"kind": "line", "x": 113.3, "y": 157.54, "x2": 141.47, "y2": 142.19, "strokeWidth": 0.77}
+      ]
+    }
+  ]
+}

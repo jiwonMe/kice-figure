@@ -2,7 +2,7 @@ import type { FigureMark, FigureGroupMark } from '../src/types'
 import { primitive, round, type Tool } from './model'
 
 export type ObjectKind =
-  | Exclude<Tool, 'pan' | 'select'>
+  | Exclude<Tool, 'pan' | 'select' | 'wire'>
   | 'worldMap'
   | 'koreaMap'
   | 'table'
@@ -12,6 +12,7 @@ export type ObjectKind =
   | 'fraction'
   | 'venn'
   | 'molecule'
+  | 'circuit'
   | 'electronShell'
 export type Insert = (kind: ObjectKind | 'image') => void
 
@@ -162,6 +163,8 @@ export function createObject(
         denominator: '분모',
         fontSize: size(18),
       }
+    case 'circuit':
+      return { type: kind, x: 0, y: 0, strokeWidth: 1.5, nodes: [], wires: [], components: [] }
     case 'electronShell':
       return {
         type: kind,

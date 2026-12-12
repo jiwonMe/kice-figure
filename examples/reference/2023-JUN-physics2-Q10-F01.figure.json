@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 285, "height": 207},
+  "description": "2023-JUN-physics2-Q10-F01 · 두 병렬 가지의 중간점을 잇는 스위치 S와 회로 전체의 전류계.",
+  "typography": {"preset": "kice-print", "subscript": {"size": 0.75, "dropEm": 0.27}},
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 285, "height": 207, "strokeWidth": 1.17,
+    "nodes": [
+      {"id": "topLeft", "x": 10.07, "y": 51.07},
+      {"id": "upper", "x": 141.71, "y": 51.07},
+      {"id": "topRight", "x": 273.25, "y": 51.07},
+      {"id": "left", "x": 10.07, "y": 115.5},
+      {"id": "lower", "x": 141.71, "y": 115.5},
+      {"id": "right", "x": 273.25, "y": 115.5},
+      {"id": "bottomLeft", "x": 10.07, "y": 179.83},
+      {"id": "series", "x": 106, "y": 179.83},
+      {"id": "bottomRight", "x": 273.25, "y": 179.83}
+    ],
+    "wires": [
+      {"id": "w1", "from": "topLeft", "to": "left"},
+      {"id": "w2", "from": "left", "to": "bottomLeft"},
+      {"id": "w3", "from": "topRight", "to": "right"},
+      {"id": "w4", "from": "right", "to": "bottomRight"}
+    ],
+    "components": [
+      {"id": "R1", "kind": "resistor", "from": "topLeft", "to": "upper", "length": 41.72, "amplitude": 8.55, "lineWidth": 2.3, "placement": {"at": 0.45222}, "label": {"text": "2𝑅_0", "dx": 1.1, "dy": -28.71, "fontSize": 31.2}},
+      {"id": "R2", "kind": "resistor", "from": "upper", "to": "topRight", "length": 41.72, "amplitude": 8.65, "lineWidth": 2.3, "placement": {"at": 0.54767}, "label": {"text": "2𝑅_0", "dx": -0.05, "dy": -28.72, "fontSize": 31.2}},
+      {"id": "R3", "kind": "resistor", "from": "left", "to": "lower", "length": 41.72, "amplitude": 8.55, "lineWidth": 2.3, "placement": {"at": 0.45222}, "label": {"text": "𝑅_0", "dx": 1.36, "dy": -29.77, "fontSize": 30.2}},
+      {"id": "R4", "kind": "resistor", "from": "lower", "to": "right", "length": 41.72, "amplitude": 8.55, "lineWidth": 2.25, "placement": {"at": 0.54767}, "label": {"text": "𝑅_0", "dx": 1.36, "dy": -28.87, "fontSize": 29.7}},
+      {"id": "S", "kind": "switch", "from": "lower", "to": "upper", "length": 37.48, "radius": 4.35, "state": "open", "angle": 23.35, "bladeLength": 39.8, "lineWidth": 2.55, "strokeWidth": 1.5, "placement": {"at": 0.50178}, "label": {"text": "S", "dx": 27.64, "dy": -1.31, "fontSize": 28.8}},
+      {"id": "A", "kind": "ammeter", "from": "bottomLeft", "to": "series", "radius": 19.32, "fontSize": 26.05, "strokeWidth": 1.26, "mode": "dc", "placement": {"at": 0.62024}},
+      {"id": "V1", "kind": "battery", "from": "series", "to": "bottomRight", "positive": "from", "gap": 9.52, "plateLength": 34.66, "shortLength": 17.33, "longWidth": 2, "lineWidth": 3.67, "placement": {"at": 0.22768}}
+    ]
+  }]
+}

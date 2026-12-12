@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 264, "height": 249},
+  "description": "2025-CSAT-physics2-Q02-F01 · 안테나, 두 코일, 가변 축전기와 스피커를 포함한 수신 회로.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 264,
+      "height": 249,
+      "strokeWidth": 1.54,
+      "nodes": [
+        {"id": "primaryStart", "x": 69.65, "y": 93.63},
+        {"id": "primaryEnd", "x": 69.65, "y": 176.44},
+        {"id": "secondaryStart", "x": 105.47, "y": 93.63},
+        {"id": "secondaryEnd", "x": 105.47, "y": 176.44},
+        {"id": "input", "x": 69.65, "y": 50.61},
+        {"id": "earth", "x": 69.65, "y": 229.42},
+        {"id": "top", "x": 105.47, "y": 64.49},
+        {"id": "bottom", "x": 105.47, "y": 206.2},
+        {"id": "output", "x": 193.64, "y": 64.49},
+        {"id": "audioTop", "x": 202.48, "y": 117.46},
+        {"id": "audioBottom", "x": 202.48, "y": 152.76},
+        {"id": "topBend", "x": 193.64, "y": 124.6},
+        {"id": "lead1", "x": 202.48, "y": 124.6},
+        {"id": "side", "x": 193.64, "y": 206.2},
+        {"id": "lowerBend", "x": 193.64, "y": 145.94},
+        {"id": "lead2", "x": 202.48, "y": 145.94}
+      ],
+      "wires": [
+        {"id": "wire1", "from": "input", "to": "primaryStart"},
+        {"id": "wire2", "from": "primaryEnd", "to": "earth"},
+        {"id": "wire3", "from": "secondaryStart", "to": "top"},
+        {"id": "wire4", "from": "secondaryEnd", "to": "bottom"},
+        {"id": "wire5", "from": "output", "to": "audioTop", "route": {"via": ["topBend", "lead1"]}},
+        {"id": "wire6", "from": "bottom", "to": "audioBottom", "route": {"via": ["side", "lowerBend", "lead2"]}}
+      ],
+      "components": [
+        {"id": "T", "kind": "transformer", "ports": {"primaryStart": "primaryStart", "primaryEnd": "primaryEnd", "secondaryStart": "secondaryStart", "secondaryEnd": "secondaryEnd"}, "core": {"style": "radio", "width": 23.75}, "primaryTurns": 7, "secondaryTurns": 7, "strokeWidth": 1.43},
+        {"id": "antenna", "kind": "antenna", "terminal": "input", "width": 19.4, "strokeWidth": 1.24},
+        {"id": "ground", "kind": "ground", "terminal": "earth", "width": 21.9, "strokeWidth": 1.36},
+        {"id": "C", "kind": "tuningCapacitor", "from": "top", "to": "output", "gap": 12, "plateLength": 28.32},
+        {"id": "horn", "kind": "speaker", "from": "audioTop", "to": "audioBottom", "width": 28.29, "waves": 3}
+      ],
+      "annotations": [
+        {"text": "안테나", "x": 69.75, "y": 22.5, "fontSize": 24.4},
+        {"text": "1차", "x": 33, "y": 123, "fontSize": 25.2},
+        {"text": "코일", "x": 34, "y": 152.5, "fontSize": 24.35},
+        {"text": "2차", "x": 140.75, "y": 123.25, "fontSize": 23.7},
+        {"text": "코일", "x": 141.5, "y": 152.25, "fontSize": 23.85},
+        {"text": "수신 회로", "x": 150, "y": 222.75, "fontSize": 23.9}
+      ]
+    }
+  ]
+}

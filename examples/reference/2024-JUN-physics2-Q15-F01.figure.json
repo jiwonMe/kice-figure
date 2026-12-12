@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 396, "height": 300},
+  "description": "2024-JUN-physics2-Q15-F01 · 스위치와 저항, 트랜지스터의 단자 X, Y 및 전류 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 396,
+      "height": 300,
+      "strokeWidth": 1.49,
+      "nodes": [
+        {"id": "base", "x": 182, "y": 104, "contact": 4.3},
+        {"id": "collector", "x": 239.3, "y": 12.15},
+        {"id": "emitter", "x": 239.3, "y": 151.3, "contact": 4.3},
+        {"id": "lt", "x": 20.65, "y": 104},
+        {"id": "lb", "x": 20.65, "y": 274.97},
+        {"id": "mt", "x": 86.15, "y": 104},
+        {"id": "mb", "x": 86.15, "y": 274.97},
+        {"id": "ms", "x": 86.15, "y": 181.4},
+        {"id": "bottom", "x": 239.3, "y": 274.97},
+        {"id": "rt", "x": 343.64, "y": 12.15},
+        {"id": "p", "x": 343.64, "y": 65.83, "dot": 4.2},
+        {"id": "rv", "x": 343.64, "y": 183.5},
+        {"id": "rb", "x": 343.64, "y": 274.97}
+      ],
+      "wires": [
+        {"id": "w1", "from": "lt", "to": "mt"},
+        {"id": "w2", "from": "mt", "to": "base"},
+        {"id": "w3", "from": "collector", "to": "rt"},
+        {"id": "w4", "from": "rt", "to": "p"},
+        {"id": "w5", "from": "lb", "to": "mb"},
+        {"id": "w6", "from": "emitter", "to": "bottom"},
+        {"id": "w7", "from": "bottom", "to": "rb"}
+      ],
+      "components": [
+        {"id": "R1", "kind": "resistor", "length": 41.3, "amplitude": 8.75, "lineWidth": 2.1, "from": "lt", "to": "lb", "placement": {"at": 0.526116}},
+        {"id": "R1b", "kind": "resistor", "length": 41.3, "amplitude": 8.75, "lineWidth": 2.1, "from": "mt", "to": "ms", "placement": {"at": 0.649871}},
+        {"id": "R2", "kind": "resistor", "length": 41.44, "amplitude": 8.6, "lineWidth": 2.1, "from": "p", "to": "rv", "placement": {"at": 0.657942}},
+        {"id": "V1", "kind": "battery", "plateLength": 34.6, "shortLength": 17.65, "gap": 9.8, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "mb", "to": "bottom", "placement": {"at": 0.579628}},
+        {"id": "V2", "kind": "battery", "plateLength": 34.25, "shortLength": 17.47, "gap": 9.8, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "rv", "to": "rb", "placement": {"at": 0.389199}},
+        {"id": "Q1", "kind": "transistor", "variant": "npn", "ports": {"base": "base", "collector": "collector", "emitter": "emitter"}, "radius": 27.48, "bold": false},
+        {"id": "S", "kind": "switch", "length": 38.7, "radius": 4.25, "angle": 29.3, "bladeLength": 39.4, "lineWidth": 2.45, "state": "open", "from": "mb", "to": "ms", "placement": {"at": 0.534039}}
+      ],
+      "annotations": [
+        {"text": "R_1", "x": 47.7, "y": 193.45, "fontSize": 28},
+        {"text": "R_1", "x": 113.4, "y": 153.65, "fontSize": 28},
+        {"text": "R_2", "x": 373.1, "y": 143.75, "fontSize": 28},
+        {"text": "X", "x": 181.85, "y": 81.45, "fontSize": 28.2},
+        {"text": "Y", "x": 258.4, "y": 149.6, "fontSize": 27.95},
+        {"text": "S", "x": 112.15, "y": 227.2, "fontSize": 28.95},
+        {"text": "p", "x": 356.35, "y": 61.25, "fontSize": 27.8},
+        {"text": "*I*_X", "x": 178.8, "y": 139.85, "fontSize": 28},
+        {"text": "*I*_p", "x": 314, "y": 61.95, "fontSize": 28},
+        {"kind": "arrow", "x": 166.9, "y": 121.9, "x2": 197, "y2": 121.9, "strokeWidth": 1.45, "headLength": 10.7, "headWidth": 8.9},
+        {"kind": "arrow", "x": 328.6, "y": 78.4, "x2": 328.6, "y2": 48.2, "strokeWidth": 1.56, "headLength": 10.6, "headWidth": 8.9}
+      ]
+    }
+  ]
+}

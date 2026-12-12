@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 369, "height": 240},
+  "description": "2027-SEP-physics2-Q11-F01 · 스위치로 두 가지의 중간점을 연결할 수 있는 다섯 저항 회로.",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 369, "height": 240, "strokeWidth": 1.5,
+    "nodes": [
+      {"id": "topLeft", "x": 11.24, "y": 18.79},
+      {"id": "upper", "x": 239.21, "y": 18.79},
+      {"id": "topRight", "x": 359.95, "y": 18.79},
+      {"id": "left", "x": 118.79, "y": 108.45},
+      {"id": "lower", "x": 239.21, "y": 108.45},
+      {"id": "right", "x": 359.95, "y": 108.45},
+      {"id": "bottomLeft", "x": 11.24, "y": 192.95},
+      {"id": "join", "x": 118.79, "y": 192.95},
+      {"id": "bottomRight", "x": 359.95, "y": 192.95}
+    ],
+    "wires": [
+      {"id": "w1", "from": "topLeft", "to": "bottomLeft"},
+      {"id": "w2", "from": "topRight", "to": "right"},
+      {"id": "w3", "from": "right", "to": "bottomRight"},
+      {"id": "w4", "from": "left", "to": "join"}
+    ],
+    "components": [
+      {"id": "R1", "kind": "resistor", "from": "topLeft", "to": "upper", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.08, "label": {"text": "1 Ω", "dx": -1.81, "dy": 26.36, "fontSize": 28.2, "font": "Latin Modern Math"}},
+      {"id": "R2", "kind": "resistor", "from": "upper", "to": "topRight", "length": 40.4, "amplitude": 8.25, "lineWidth": 2.03, "placement": {"at": 0.4981}, "label": {"text": "2 Ω", "dx": -1.57, "dy": 26.56, "fontSize": 28.3, "font": "Latin Modern Math"}},
+      {"id": "R3", "kind": "resistor", "from": "left", "to": "lower", "length": 40.22, "amplitude": 8.45, "lineWidth": 2.08, "label": {"text": "4 Ω", "dx": -1.94, "dy": 25.71, "fontSize": 28.4, "font": "Latin Modern Math"}},
+      {"id": "R4", "kind": "resistor", "from": "lower", "to": "right", "length": 40.4, "amplitude": 8.35, "lineWidth": 2.08, "placement": {"at": 0.4981}, "label": {"text": "2 Ω", "dx": -1.98, "dy": 26.59, "fontSize": 28.2, "font": "Latin Modern Math"}},
+      {"id": "R5", "kind": "resistor", "from": "join", "to": "bottomRight", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.03, "label": {"text": "3 Ω", "dx": -2.1, "dy": 26.41, "fontSize": 28.2, "font": "Latin Modern Math"}},
+      {"id": "S", "kind": "switch", "from": "upper", "to": "lower", "length": 36.07, "radius": 5.25, "state": "open", "angle": -35.6, "bladeLength": 43, "lineWidth": 2.45, "strokeWidth": 1.5, "placement": {"at": 0.50006}, "label": {"text": "스위치", "dx": -43.59, "dy": 2.83, "fontSize": 24.53}},
+      {"id": "V1", "kind": "battery", "from": "bottomLeft", "to": "join", "positive": "from", "gap": 9.28, "plateLength": 31.17, "shortLength": 15.38, "longWidth": 1.89, "lineWidth": 3.54, "placement": {"at": 0.51353}}
+    ]
+  }]
+}

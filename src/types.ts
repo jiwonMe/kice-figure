@@ -1,3 +1,5 @@
+import type {CircuitMark} from "./circuit-types.js";
+export type * from "./circuit-types.js";
 import type {KoreaMapMark} from "./korea-map.js";
 export type {KoreaMapMark} from "./korea-map.js";
 export type {MapRegion, MapClasses} from "./map-regions.js";
@@ -338,7 +340,7 @@ export type FigureTextMark = NativeMark<Extract<Mark, {type: "text"}>> & {anchor
 export type FigureMark = NativeMark<Exclude<Mark, {type: "group" | "text" | "rect"}>> |
   FigureGroupMark | FigureTextMark | FigureRectMark | FootnotesMark |
   IntervalMark | IntervalGuideMark | PlotSeriesMark | PlotAxisMark | PlotFrameMark | PlotGuideMark | SwatchLegendMark | VerticalTextMark |
-  KoreaMapMark | WorldMapMark | BarSeriesMark | SectorPatternMark | NodeLinkMark | TableMark | PlateauSeriesMark | MoleculeMark | ElectronShellMark | SarcomereMark | LocusTrackMark | CladogramMark | PointLinksMark | OrdinalCubeMark | TimelineMark | SetDiagramMark | FractionMark | HatchMark | StippleMark | AxisBreakMark | ArrowheadMark;
+  CircuitMark | KoreaMapMark | WorldMapMark | BarSeriesMark | SectorPatternMark | NodeLinkMark | TableMark | PlateauSeriesMark | MoleculeMark | ElectronShellMark | SarcomereMark | LocusTrackMark | CladogramMark | PointLinksMark | OrdinalCubeMark | TimelineMark | SetDiagramMark | FractionMark | HatchMark | StippleMark | AxisBreakMark | ArrowheadMark;
 
 /** A v1 authoring document, with shared plot geometry and recursive Vega groups. */
 export type FigureSpec = Omit<Spec, keyof Scope | "encode" | "width" | "height"> & FigureScope & {

@@ -5,6 +5,7 @@ import {
   ChartLine,
   ChartScatter,
   Circle,
+  CircuitBoard,
   Divide,
   Globe2,
   ImagePlus,
@@ -40,15 +41,16 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   fraction: ['분수', Divide, '수식 fraction'],
   venn: ['벤 다이어그램', Blend, '집합 setDiagram'],
   molecule: ['분자 구조', Waypoints, '화학 molecule'],
+  circuit: ['회로도', CircuitBoard, '도선 그리기 전기 물리 저항 전지 축전기 다이오드 circuit wire'],
   electronShell: ['전자 껍질', Atom, '원자 화학 electronShell'],
 }
 const sections: [string, Kind[]][] = [
   ['지도', ['worldMap', 'koreaMap']],
   ['그래프와 표', ['bars', 'lineChart', 'scatter', 'table']],
   ['기본 요소', ['text', 'rect', 'circle', 'rule', 'image']],
-  ['수식과 도식', ['fraction', 'venn', 'molecule', 'electronShell']],
+  ['수식과 도식', ['fraction', 'venn', 'circuit', 'molecule', 'electronShell']],
 ]
-const quick: Kind[] = ['worldMap', 'koreaMap', 'bars', 'table', 'text']
+const quick: Kind[] = ['worldMap', 'koreaMap', 'bars', 'table', 'circuit', 'text']
 
 export function QuickInsert({ insert, more }: { insert: Insert; more: () => void }) {
   return (

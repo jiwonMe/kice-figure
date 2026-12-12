@@ -1,5 +1,6 @@
 import {readFile, writeFile} from "node:fs/promises";
 import {resolve} from "node:path";
+import {parseArgs} from "node:util";
 import {Marks, parse, type Spec} from "vega";
 import {compileFigureInput} from "../src/compile.js";
 import {renderSVG} from "../src/index.js";
@@ -37,15 +38,25 @@ async function main([command, ...files]: string[]) {
     }
     return;
   }
-  const [input, output, ...extra] = files;
+  const {positionals, values} = command === "render" ? parseArgs({
+    args: files,
+    allowPositionals: true,
+    options: {
+      portable: {type: "boolean"},
+      fonts: {type: "string", multiple: true}
+    }
+  }) : {positionals: files, values: {}};
+  const [input, output, ...extra] = positionals;
   if (!["compile", "render"].includes(command) || !input || extra.length) {
-    throw new Error("Usage: node dist/cli/figure.js <compile|render> <figure.json> [output]\n       node dist/cli/figure.js validate <figure.json> ...");
+    throw new Error("Usage: node dist/cli/figure.js render [--portable [--fonts path]...] <figure.json> [output.svg]\n       node dist/cli/figure.js compile <figure.json> [output.json]\n       node dist/cli/figure.js validate <figure.json> ...");
   }
+  if (values.fonts && !values.portable) throw new Error("--fonts requires --portable");
   if (output && resolve(input) === resolve(output)) {
     throw new Error("Choose an output path different from the input figure");
   }
   const spec = await compileInput(input);
-  const result = command === "compile" ? JSON.stringify(spec, null, 2) : await renderSVG(spec);
+  const result = command === "compile" ? JSON.stringify(spec, null, 2)
+    : await renderSVG(spec, values.portable ? {portable: true, fonts: values.fonts} : {});
   if (output) await writeFile(output, result + "\n");
   else process.stdout.write(result + "\n");
 }

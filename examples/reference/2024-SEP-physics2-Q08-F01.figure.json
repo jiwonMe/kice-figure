@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 327, "height": 231},
+  "description": "2024-SEP-physics2-Q08-F01 · 이미터, 컬렉터, 베이스를 표시한 트랜지스터 회로",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 327,
+      "height": 231,
+      "strokeWidth": 1.51,
+      "nodes": [
+        {"id": "base", "x": 165, "y": 176.35, "contact": 4.2},
+        {"id": "collector", "x": 209.9, "y": 121, "contact": 4.2},
+        {"id": "emitter", "x": 120.35, "y": 121, "contact": 4.2},
+        {"id": "lt", "x": 12.2, "y": 32},
+        {"id": "rt", "x": 318.12, "y": 32},
+        {"id": "lm", "x": 12.2, "y": 121},
+        {"id": "rm", "x": 318.12, "y": 121},
+        {"id": "lb", "x": 12.2, "y": 210.05},
+        {"id": "rb", "x": 318.12, "y": 210.05},
+        {"id": "mb", "x": 165, "y": 210.05}
+      ],
+      "wires": [
+        {"id": "w1", "from": "lt", "to": "lm"},
+        {"id": "w2", "from": "lm", "to": "lb"},
+        {"id": "w3", "from": "rt", "to": "rm"},
+        {"id": "w4", "from": "rm", "to": "rb"},
+        {"id": "w5", "from": "mb", "to": "base"}
+      ],
+      "components": [
+        {"id": "V", "kind": "battery", "plateLength": 44.4, "shortLength": 22.64, "gap": 11.92, "positive": "to", "cells": 1, "lineWidth": 3.6, "longWidth": 1.85, "from": "lt", "to": "rt", "placement": {"at": 0.493201}},
+        {"id": "R1", "kind": "resistor", "length": 40.3, "amplitude": 8.58, "lineWidth": 2.22, "from": "lm", "to": "emitter", "placement": {"at": 0.438558}},
+        {"id": "R2", "kind": "resistor", "length": 40.3, "amplitude": 8.58, "lineWidth": 2.22, "from": "collector", "to": "rm", "placement": {"at": 0.559046}},
+        {"id": "R3", "kind": "resistor", "length": 40.3, "amplitude": 8.58, "lineWidth": 2.22, "from": "lb", "to": "mb", "placement": {"at": 0.500851}},
+        {"id": "R4", "kind": "resistor", "length": 40.3, "amplitude": 8.58, "lineWidth": 2.22, "from": "mb", "to": "rb", "placement": {"at": 0.498955}},
+        {"id": "Q1", "kind": "transistor", "variant": "npn", "ports": {"base": "base", "collector": "collector", "emitter": "emitter"}, "radius": 27.2, "bold": false}
+      ],
+      "annotations": [
+        {"text": "이미터", "x": 109.25, "y": 94.07, "fontSize": 24.8},
+        {"text": "컬렉터", "x": 220.95, "y": 93.82, "fontSize": 24.45},
+        {"text": "베이스", "x": 209.85, "y": 178.57, "fontSize": 24.65}
+      ]
+    }
+  ]
+}

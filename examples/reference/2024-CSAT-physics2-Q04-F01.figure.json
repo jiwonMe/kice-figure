@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 369, "height": 387},
+  "description": "2024-CSAT-physics2-Q04-F01 · 압전 소자와 알루미늄박, 안테나와 발광 다이오드로 이루어진 실험 장치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 369,
+      "height": 387,
+      "strokeWidth": 1,
+      "nodes": [
+        {"id": "foilA", "x": 137.1, "y": 116.2},
+        {"id": "foilB", "x": 141.35, "y": 116.2},
+        {"id": "antennaA", "x": 208.2, "y": 318.1},
+        {"id": "antennaB", "x": 212.3, "y": 326.4},
+        {"id": "a", "x": 162.45, "y": 317.45},
+        {"id": "b", "x": 189.4, "y": 339.1},
+        {"id": "diodeA", "x": 149.5, "y": 323.9},
+        {"id": "diodeB", "x": 132.5, "y": 329.5},
+        {"id": "cableA", "x": 184.1, "y": 324},
+        {"id": "cableB", "x": 156.2, "y": 325.1}
+      ],
+      "wires": [
+        {"id": "w1", "from": "diodeA", "to": "a", "strokeWidth": 0.78},
+        {"id": "w2", "from": "a", "to": "cableA", "strokeWidth": 0.78},
+        {"id": "w3", "from": "cableA", "to": "antennaA", "strokeWidth": 0.78},
+        {"id": "w4", "from": "diodeB", "to": "cableB", "strokeWidth": 0.78},
+        {"id": "w5", "from": "cableB", "to": "b", "strokeWidth": 0.78},
+        {"id": "w6", "from": "b", "to": "antennaB", "strokeWidth": 0.78}
+      ],
+      "components": [
+        {"id": "spark", "kind": "piezoIgniter", "width": 141.1, "height": 94, "from": "foilA", "to": "foilB"},
+        {"id": "antenna", "kind": "loopAntenna", "width": 89, "height": 122.5, "from": "antennaA", "to": "antennaB"},
+        {"id": "LED", "kind": "indicatorLed", "thickness": 7.8, "from": "diodeA", "to": "diodeB"}
+      ],
+      "annotations": [
+        {"text": "압전 소자", "x": 64.5, "y": 25.57, "fontSize": 24.65},
+        {"text": "알루미늄박", "x": 286.7, "y": 27.07, "fontSize": 24.8},
+        {"text": "구리선", "x": 136.75, "y": 177.27, "fontSize": 24.85},
+        {"text": "안테나", "x": 243.4, "y": 186.92, "fontSize": 24.5},
+        {"text": "발광", "x": 63.4, "y": 301.77, "fontSize": 25},
+        {"text": "다이오드", "x": 63.4, "y": 331.77, "fontSize": 24.95},
+        {"text": "(LED)", "x": 63.5, "y": 360.5, "fontSize": 26.45},
+        {"text": "a", "x": 168.7, "y": 304.4, "fontSize": 29.5},
+        {"text": "b", "x": 172.25, "y": 344.05, "fontSize": 28.45},
+        {"kind": "line", "x": 116, "y": 35, "x2": 133, "y2": 52, "strokeWidth": 0.8},
+        {"kind": "line", "x": 226, "y": 35, "x2": 99, "y2": 106, "strokeWidth": 0.8},
+        {"kind": "line", "x": 226, "y": 35, "x2": 181.5, "y2": 106, "strokeWidth": 0.8},
+        {"kind": "line", "x": 117.4, "y": 159.6, "x2": 94.8, "y2": 118, "strokeWidth": 0.8},
+        {"kind": "line", "x": 158.8, "y": 159.6, "x2": 183.7, "y2": 118, "strokeWidth": 0.8},
+        {"kind": "line", "x": 230.8, "y": 201.8, "x2": 221.5, "y2": 215.4, "strokeWidth": 0.8},
+        {"kind": "line", "x": 111.8, "y": 330.6, "x2": 140, "y2": 327, "strokeWidth": 0.8},
+        {"kind": "line", "x": 25.5, "y": 124.05, "x2": 68.4, "y2": 124.05, "strokeWidth": 1.15},
+        {"kind": "line", "x": 209.5, "y": 124.05, "x2": 260.8, "y2": 124.05, "strokeWidth": 1.15},
+        {"kind": "line", "x": 260.8, "y": 124.05, "x2": 359.8, "y2": 371.22, "strokeWidth": 1.15},
+        {"kind": "line", "x": 359.8, "y": 371.22, "x2": 124.8, "y2": 371.22, "strokeWidth": 1.15},
+        {"kind": "line", "x": 124.8, "y": 371.22, "x2": 113.2, "y2": 342, "strokeWidth": 1.15},
+        {"kind": "line", "x": 103.3, "y": 318.2, "x2": 25.5, "y2": 124.05, "strokeWidth": 1.15}
+      ]
+    }
+  ]
+}

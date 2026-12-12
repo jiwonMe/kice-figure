@@ -1001,5 +1001,4285 @@
       "quantityTitle": [51, 11, 74, 32]
     },
     "minimumInkIoU": {"global": 0.73, "distanceCurve": 0.81, "timeLabels": 0.72, "distanceLabels": 0.62, "quantityTitle": 0.65}
+  },
+  {
+    "id": "2023-CSAT-biology1-Q18-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2023-CSAT-biology1-Q18-F02.png",
+    "regions": {
+      "observations": [40, 10, 170, 161],
+      "verticalTitle": [0, 0, 40, 172],
+      "horizontalLabels": [21, 170, 195, 37]
+    },
+    "minimumInkIoU": {"global": 0.84, "observations": 0.92, "verticalTitle": 0.68, "horizontalLabels": 0.75}
+  },
+  {
+    "id": "2023-CSAT-kyungje-Q07-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/단일 수요선·공급선/대표_경제_2023-CSAT-kyungje-Q07-F01.png",
+    "regions": {
+      "market": [86, 76, 243, 245],
+      "priceScale": [47, 66, 39, 251],
+      "quantityScale": [64, 321, 379, 37],
+      "curveLabels": [87, 50, 336, 40]
+    },
+    "minimumInkIoU": {"global": 0.84, "market": 0.88, "priceScale": 0.69, "quantityScale": 0.71, "curveLabels": 0.87}
+  },
+  {
+    "id": "2023-CSAT-physics1-Q08-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/파형·주기 곡선/대표_물리학Ⅰ_2023-CSAT-physics1-Q08-F02.png",
+    "regions": {
+      "curve": [92, 57, 246, 116],
+      "quantity": [1, 0, 84, 56],
+      "axisLabel": [354, 117, 60, 47],
+      "timeLabels": [126, 121, 215, 24]
+    },
+    "minimumInkIoU": {"global": 0.73, "curve": 0.75, "quantity": 0.74, "axisLabel": 0.13, "timeLabels": 0.8}
+  },
+  {
+    "id": "2023-CSAT-saengwun-Q10-F01",
+    "reference": "reference/19_집합·벤 영역/세 집합 벤 영역/대표_생활과윤리_2023-CSAT-saengwun-Q10-F01.png",
+    "regions": {
+      "diagram": [0, 0, 248, 255],
+      "definitions": [326, 73, 214, 118],
+      "title": [326, 56, 214, 28]
+    },
+    "minimumInkIoU": {"global": 0.72, "diagram": 0.73, "definitions": 0.66, "title": 0.77}
+  },
+  {
+    "id": "2023-CSAT-saengwun-Q20-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_생활과윤리_2023-CSAT-saengwun-Q20-F01.png",
+    "regions": {
+      "cube": [57, 73, 177, 147],
+      "positions": [45, 58, 201, 167],
+      "criteria": [328, 44, 326, 172]
+    },
+    "minimumInkIoU": {"global": 0.53, "cube": 0.67, "positions": 0.61, "criteria": 0.5}
+  },
+  {
+    "id": "2023-CSAT-segyesa-Q13-F01",
+    "reference": "reference/21_사건·시기 연표/사건 사이 후보 구간 연표/대표_세계사_2023-CSAT-segyesa-Q13-F01.png",
+    "regions": {
+      "strip": [8, 8, 760, 52],
+      "events": [0, 60, 775, 67],
+      "intervals": [74, 12, 626, 44]
+    },
+    "minimumInkIoU": {"global": 0.65, "strip": 0.59, "events": 0.69, "intervals": 0.47}
+  },
+  {
+    "id": "2023-CSAT-yulli-Q06-F01",
+    "reference": "reference/19_집합·벤 영역/두 집합 벤 영역/대표_윤리와사상_2023-CSAT-yulli-Q06-F01.png",
+    "regions": {
+      "diagram": [0, 0, 305, 170],
+      "definitions": [364, 36, 229, 112],
+      "title": [364, 18, 229, 28]
+    },
+    "minimumInkIoU": {"global": 0.75, "diagram": 0.8, "definitions": 0.61, "title": 0.69}
+  },
+  {
+    "id": "2023-JUN-earth1-Q20-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/파형·주기 곡선/대표_지구과학Ⅰ_2023-JUN-earth1-Q20-F02.png",
+    "regions": {
+      "observations": [123, 9, 215, 271],
+      "verticalTitle": [0, 0, 123, 281],
+      "horizontalLabels": [104, 279, 244, 42]
+    },
+    "minimumInkIoU": {"global": 0.58, "observations": 0.62, "verticalTitle": 0.44, "horizontalLabels": 0.72}
+  },
+  {
+    "id": "2023-JUN-physics1-Q07-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/스펙트럼선 위치/대표_물리학Ⅰ_2023-JUN-physics1-Q07-F02.png",
+    "regions": {
+      "band": [93, 93, 280, 40],
+      "labels": [94, 133, 278, 44],
+      "panel": [206, 243, 52, 32]
+    },
+    "minimumInkIoU": {"global": 0.85, "band": 0.94, "labels": 0.37, "panel": 0.59}
+  },
+  {
+    "id": "2023-JUN-saengwun-Q20-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_생활과윤리_2023-JUN-saengwun-Q20-F01.png",
+    "regions": {
+      "cube": [54, 68, 170, 140],
+      "positions": [42, 53, 194, 160],
+      "criteria": [288, 88, 428, 102]
+    },
+    "minimumInkIoU": {"global": 0.49, "cube": 0.69, "positions": 0.64, "criteria": 0.39}
+  },
+  {
+    "id": "2023-JUN-yulli-Q19-F01",
+    "reference": "reference/19_집합·벤 영역/두 집합 벤 영역/대표_윤리와사상_2023-JUN-yulli-Q19-F01.png",
+    "regions": {
+      "diagram": [0, 0, 270, 160],
+      "definitions": [312, 39, 206, 97],
+      "title": [312, 22, 206, 28]
+    },
+    "minimumInkIoU": {"global": 0.73, "diagram": 0.8, "definitions": 0.59, "title": 0.46}
+  },
+  {
+    "id": "2023-SEP-biology1-Q20-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2023-SEP-biology1-Q20-F01.png",
+    "regions": {
+      "observations": [43, 16, 148, 160],
+      "verticalTitle": [0, 0, 43, 177],
+      "horizontalLabels": [24, 175, 180, 47]
+    },
+    "minimumInkIoU": {"global": 0.79, "observations": 0.95, "verticalTitle": 0.6, "horizontalLabels": 0.74}
+  },
+  {
+    "id": "2023-SEP-earth1-Q06-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅰ_2023-SEP-earth1-Q06-F01.png",
+    "regions": {
+      "observations": [158, 15, 232, 210],
+      "verticalTitle": [0, 0, 158, 226],
+      "horizontalLabels": [139, 224, 263, 82]
+    },
+    "minimumInkIoU": {"global": 0.6, "observations": 0.71, "verticalTitle": 0.38, "horizontalLabels": 0.69}
+  },
+  {
+    "id": "2023-SEP-kyungje-Q11-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/시장 균형과 사회적 최적점 비교/대표_경제_2023-SEP-kyungje-Q11-F01.png",
+    "regions": {
+      "states": [90, 77, 138, 156],
+      "origin": [34, 263, 27, 28],
+      "axes": [54, 263, 309, 42]
+    },
+    "minimumInkIoU": {"global": 0.8, "states": 0.78, "origin": 0.81, "axes": 0.83}
+  },
+  {
+    "id": "2023-SEP-physics1-Q10-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/파형·주기 곡선/대표_물리학Ⅰ_2023-SEP-physics1-Q10-F02.png",
+    "regions": {
+      "curve": [134, 75, 171, 104],
+      "quantity": [1, 10, 126, 59],
+      "axisLabel": [289, 129, 62, 47]
+    },
+    "minimumInkIoU": {"global": 0.86, "curve": 0.9, "quantity": 0.82, "axisLabel": 0.79}
+  },
+  {
+    "id": "2023-SEP-physics1-Q17-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/파형·주기 곡선/대표_물리학Ⅰ_2023-SEP-physics1-Q17-F02.png",
+    "regions": {
+      "curve": [70, 32, 189, 97],
+      "quantity": [1, 2, 62, 59],
+      "axisLabel": [281, 83, 64, 47]
+    },
+    "minimumInkIoU": {"global": 0.79, "curve": 0.85, "quantity": 0.65, "axisLabel": 0.76}
+  },
+  {
+    "id": "2023-SEP-saengwun-Q18-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_생활과윤리_2023-SEP-saengwun-Q18-F01.png",
+    "regions": {
+      "cube": [63, 82, 185, 154],
+      "positions": [51, 67, 209, 175],
+      "criteria": [310, 110, 402, 101]
+    },
+    "minimumInkIoU": {"global": 0.45, "cube": 0.6, "positions": 0.57, "criteria": 0.36}
+  },
+  {
+    "id": "2024-CSAT-biology1-Q05-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2024-CSAT-biology1-Q05-F02.png",
+    "regions": {
+      "observations": [70, 18, 146, 160],
+      "verticalTitle": [0, 0, 70, 179],
+      "horizontalLabels": [51, 177, 174, 48]
+    },
+    "minimumInkIoU": {"global": 0.65, "observations": 0.77, "verticalTitle": 0.6, "horizontalLabels": 0.51}
+  },
+  {
+    "id": "2024-CSAT-chem1-Q15-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2024-CSAT-chem1-Q15-F02.png",
+    "regions": {
+      "columns": [193, 44, 150, 244],
+      "quantity": [3, 4, 158, 72],
+      "categories": [165, 288, 208, 34]
+    },
+    "minimumInkIoU": {"global": 0.91, "columns": 0.97, "quantity": 0.45, "categories": 0.52}
+  },
+  {
+    "id": "2024-CSAT-chem2-Q09-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅱ_2024-CSAT-chem2-Q09-F01.png",
+    "regions": {
+      "columns": [194, 76, 215, 247],
+      "quantity": [3, 4, 135, 72],
+      "categories": [142, 302, 291, 34]
+    },
+    "minimumInkIoU": {"global": 0.72, "columns": 0.86, "quantity": 0.28, "categories": 0.48}
+  },
+  {
+    "id": "2024-CSAT-earth1-Q17-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅰ_2024-CSAT-earth1-Q17-F01.png",
+    "regions": {
+      "observations": [157, 55, 240, 202],
+      "verticalTitle": [0, 0, 157, 258],
+      "horizontalLabels": [138, 256, 267, 74]
+    },
+    "minimumInkIoU": {"global": 0.64, "observations": 0.92, "verticalTitle": 0.54, "horizontalLabels": 0.3}
+  },
+  {
+    "id": "2024-CSAT-earth2-Q05-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_지구과학Ⅱ_2024-CSAT-earth2-Q05-F02.png",
+    "regions": {
+      "observations": [193, 22, 222, 443],
+      "verticalTitle": [0, 0, 193, 466],
+      "horizontalLabels": [174, 464, 252, 52]
+    },
+    "minimumInkIoU": {"global": 0.82, "observations": 0.89, "verticalTitle": 0.36, "horizontalLabels": 0.74}
+  },
+  {
+    "id": "2024-CSAT-yulli-Q20-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_윤리와사상_2024-CSAT-yulli-Q20-F01.png",
+    "regions": {
+      "cube": [58, 76, 184, 153],
+      "positions": [46, 60, 208, 174],
+      "criteria": [330, 106, 416, 116]
+    },
+    "minimumInkIoU": {"global": 0.57, "cube": 0.64, "positions": 0.58, "criteria": 0.63}
+  },
+  {
+    "id": "2024-JUN-earth1-Q18-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/파형·주기 곡선/대표_지구과학Ⅰ_2024-JUN-earth1-Q18-F02.png",
+    "regions": {
+      "observations": [95, 8, 306, 216],
+      "verticalTitle": [0, 0, 95, 225],
+      "horizontalLabels": [76, 223, 335, 74]
+    },
+    "minimumInkIoU": {"global": 0.77, "observations": 0.88, "verticalTitle": 0.55, "horizontalLabels": 0.57}
+  },
+  {
+    "id": "2024-JUN-earth1-Q20-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅰ_2024-JUN-earth1-Q20-F01.png",
+    "regions": {
+      "observations": [97, 12, 367, 248],
+      "verticalTitle": [0, 0, 97, 261],
+      "horizontalLabels": [78, 259, 399, 38]
+    },
+    "minimumInkIoU": {"global": 0.59, "observations": 0.71, "verticalTitle": 0.51, "horizontalLabels": 0.42}
+  },
+  {
+    "id": "2024-JUN-physics1-Q03-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/스펙트럼선 위치/대표_물리학Ⅰ_2024-JUN-physics1-Q03-F02.png",
+    "regions": {
+      "band": [43, 208, 458, 41],
+      "labels": [44, 249, 456, 38],
+      "panel": [249, 294, 52, 32]
+    },
+    "minimumInkIoU": {"global": 0.89, "band": 0.93, "labels": 0.79, "panel": 0.66}
+  },
+  {
+    "id": "2024-JUN-saengwun-Q15-F01",
+    "reference": "reference/19_집합·벤 영역/세 집합 벤 영역/대표_생활과윤리_2024-JUN-saengwun-Q15-F01.png",
+    "regions": {
+      "diagram": [0, 0, 250, 255],
+      "definitions": [322, 74, 228, 121],
+      "title": [322, 56, 228, 28]
+    },
+    "minimumInkIoU": {"global": 0.68, "diagram": 0.73, "definitions": 0.55, "title": 0.5}
+  },
+  {
+    "id": "2024-JUN-saengwun-Q20-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_생활과윤리_2024-JUN-saengwun-Q20-F01.png",
+    "regions": {
+      "cube": [56, 72, 176, 148],
+      "positions": [44, 58, 200, 166],
+      "criteria": [336, 44, 361, 171]
+    },
+    "minimumInkIoU": {"global": 0.43, "cube": 0.62, "positions": 0.58, "criteria": 0.39}
+  },
+  {
+    "id": "2024-SEP-chem1-Q11-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2024-SEP-chem1-Q11-F01.png",
+    "regions": {
+      "columns": [82, 62, 194, 154],
+      "quantity": [3, 4, 47, 72],
+      "categories": [54, 215, 250, 34]
+    },
+    "minimumInkIoU": {"global": 0.91, "columns": 0.97, "quantity": 0.23, "categories": 0.52}
+  },
+  {
+    "id": "2024-SEP-chem1-Q19-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_화학Ⅰ_2024-SEP-chem1-Q19-F01.png",
+    "regions": {
+      "firstPie": [9, 10, 133, 132],
+      "lastPie": [400, 10, 132, 132],
+      "interior": [424, 29, 84, 94]
+    },
+    "minimumInkIoU": {"global": 0.55, "firstPie": 0.58, "lastPie": 0.57, "interior": 0.4}
+  },
+  {
+    "id": "2024-SEP-chem2-Q12-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅱ_2024-SEP-chem2-Q12-F01.png",
+    "regions": {
+      "columns": [197, 84, 206, 299],
+      "quantity": [3, 4, 135, 72],
+      "categories": [142, 272, 291, 34]
+    },
+    "minimumInkIoU": {"global": 0.78, "columns": 0.86, "quantity": 0.34, "categories": 0.63}
+  },
+  {
+    "id": "2024-SEP-earth1-Q17-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구간별 직선·운동 그래프/대표_지구과학Ⅰ_2024-SEP-earth1-Q17-F02.png",
+    "regions": {
+      "observations": [39, 43, 230, 223],
+      "verticalTitle": [0, 0, 39, 267],
+      "plateLabels": [27, 3, 254, 40]
+    },
+    "minimumInkIoU": {"global": 0.86, "observations": 0.88, "verticalTitle": 0.83, "plateLabels": 0.6}
+  },
+  {
+    "id": "2024-SEP-earth1-Q19-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅰ_2024-SEP-earth1-Q19-F01.png",
+    "regions": {
+      "observations": [111, 9, 283, 279],
+      "verticalTitle": [0, 0, 111, 289],
+      "horizontalLabels": [92, 287, 313, 70]
+    },
+    "minimumInkIoU": {"global": 0.59, "observations": 0.79, "verticalTitle": 0.41, "horizontalLabels": 0.45}
+  },
+  {
+    "id": "2024-SEP-physics1-Q04-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/스펙트럼선 위치/대표_물리학Ⅰ_2024-SEP-physics1-Q04-F02.png",
+    "regions": {
+      "band": [46, 151, 286, 45],
+      "labels": [47, 196, 284, 36],
+      "panel": [163, 279, 52, 33]
+    },
+    "minimumInkIoU": {"global": 0.87, "band": 0.94, "labels": 0.31, "panel": 0.62}
+  },
+  {
+    "id": "2025-CSAT-biology1-Q02-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2025-CSAT-biology1-Q02-F02.png",
+    "regions": {
+      "observations": [69, 20, 120, 156],
+      "verticalTitle": [0, 0, 69, 177],
+      "horizontalLabels": [50, 175, 190, 44]
+    },
+    "minimumInkIoU": {"global": 0.72, "observations": 0.88, "verticalTitle": 0.6, "horizontalLabels": 0.67}
+  },
+  {
+    "id": "2025-CSAT-biology1-Q04-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2025-CSAT-biology1-Q04-F01.png",
+    "regions": {
+      "observations": [39, 6, 115, 153],
+      "verticalTitle": [0, 0, 39, 160],
+      "horizontalLabels": [20, 158, 142, 37]
+    },
+    "minimumInkIoU": {"global": 0.79, "observations": 0.79, "verticalTitle": 0.85, "horizontalLabels": 0.72}
+  },
+  {
+    "id": "2025-CSAT-chem1-Q15-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2025-CSAT-chem1-Q15-F02.png",
+    "regions": {
+      "columns": [228, 50, 181, 267],
+      "quantity": [3, 4, 183, 72],
+      "categories": [190, 316, 256, 34]
+    },
+    "minimumInkIoU": {"global": 0.91, "columns": 0.96, "quantity": 0.6, "categories": 0.67}
+  },
+  {
+    "id": "2025-CSAT-chem1-Q18-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_화학Ⅰ_2025-CSAT-chem1-Q18-F01.png",
+    "regions": {
+      "firstPie": [7, 9, 134, 135],
+      "lastPie": [330, 9, 134, 135],
+      "interior": [355, 29, 84, 95]
+    },
+    "minimumInkIoU": {"global": 0.73, "firstPie": 0.69, "lastPie": 0.69, "interior": 0.52}
+  },
+  {
+    "id": "2025-CSAT-dongasa-Q18-F02",
+    "reference": "reference/21_사건·시기 연표/사건 사이 후보 구간 연표/대표_동아시아사_2025-CSAT-dongasa-Q18-F02.png",
+    "regions": {
+      "strip": [8, 8, 745, 50],
+      "events": [0, 58, 762, 60],
+      "intervals": [73, 10, 615, 44]
+    },
+    "minimumInkIoU": {"global": 0.51, "strip": 0.75, "events": 0.43, "intervals": 0.56}
+  },
+  {
+    "id": "2025-CSAT-earth1-Q11-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅰ_2025-CSAT-earth1-Q11-F02.png",
+    "regions": {
+      "observations": [148, 11, 245, 178],
+      "verticalTitle": [0, 0, 148, 190],
+      "horizontalLabels": [129, 188, 273, 64]
+    },
+    "minimumInkIoU": {"global": 0.64, "observations": 0.75, "verticalTitle": 0.59, "horizontalLabels": 0.45}
+  },
+  {
+    "id": "2025-CSAT-kyungje-Q15-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/수요·공급 교점과 절편/대표_경제_2025-CSAT-kyungje-Q15-F01.png",
+    "regions": {
+      "market": [106, 53, 271, 273],
+      "priceScale": [67, 43, 39, 279],
+      "quantityScale": [84, 326, 426, 34],
+      "curveLabels": [377, 27, 94, 40]
+    },
+    "minimumInkIoU": {"global": 0.86, "market": 0.93, "priceScale": 0.75, "quantityScale": 0.64, "curveLabels": 0.89}
+  },
+  {
+    "id": "2025-CSAT-saengwun-Q09-F01",
+    "reference": "reference/19_집합·벤 영역/세 집합 벤 영역/대표_생활과윤리_2025-CSAT-saengwun-Q09-F01.png",
+    "regions": {
+      "diagram": [0, 0, 247, 255],
+      "definitions": [314, 78, 232, 109],
+      "title": [314, 60, 232, 28]
+    },
+    "minimumInkIoU": {"global": 0.74, "diagram": 0.78, "definitions": 0.62, "title": 0.7}
+  },
+  {
+    "id": "2025-JUN-chem1-Q12-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_화학Ⅰ_2025-JUN-chem1-Q12-F01.png",
+    "regions": {
+      "firstPie": [10, 10, 170, 170],
+      "lastPie": [256, 10, 171, 170],
+      "interior": [287, 34, 109, 122]
+    },
+    "minimumInkIoU": {"global": 0.63, "firstPie": 0.66, "lastPie": 0.56, "interior": 0.3}
+  },
+  {
+    "id": "2025-JUN-dongasa-Q02-F01",
+    "reference": "reference/21_사건·시기 연표/사건 사이 후보 구간 연표/대표_동아시아사_2025-JUN-dongasa-Q02-F01.png",
+    "regions": {
+      "strip": [8, 8, 759, 50],
+      "events": [0, 60, 775, 58],
+      "intervals": [78, 12, 620, 44]
+    },
+    "minimumInkIoU": {"global": 0.6, "strip": 0.71, "events": 0.53, "intervals": 0.46}
+  },
+  {
+    "id": "2025-JUN-physics1-Q03-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/스펙트럼선 위치/대표_물리학Ⅰ_2025-JUN-physics1-Q03-F02.png",
+    "regions": {
+      "band": [43, 136, 353, 69],
+      "labels": [44, 205, 351, 33],
+      "panel": [194, 289, 51, 32]
+    },
+    "minimumInkIoU": {"global": 0.89, "band": 0.94, "labels": 0.34, "panel": 0.6}
+  },
+  {
+    "id": "2025-JUN-physics2-Q08-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/파형·주기 곡선/대표_물리학Ⅱ_2025-JUN-physics2-Q08-F02.png",
+    "regions": {
+      "curve": [94, 50, 340, 200],
+      "quantity": [1, 5, 87, 59],
+      "axisLabel": [434, 250, 55, 47]
+    },
+    "minimumInkIoU": {"global": 0.65, "curve": 0.7, "quantity": 0.66, "axisLabel": 0.85}
+  },
+  {
+    "id": "2025-JUN-saengwun-Q13-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_생활과윤리_2025-JUN-saengwun-Q13-F01.png",
+    "regions": {
+      "cube": [56, 73, 179, 148],
+      "positions": [44, 58, 203, 168],
+      "criteria": [306, 100, 412, 97]
+    },
+    "minimumInkIoU": {"global": 0.65, "cube": 0.68, "positions": 0.63, "criteria": 0.63}
+  },
+  {
+    "id": "2025-JUN-yulli-Q16-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_윤리와사상_2025-JUN-yulli-Q16-F01.png",
+    "regions": {
+      "cube": [58, 76, 182, 150],
+      "positions": [46, 60, 206, 172],
+      "criteria": [310, 105, 414, 115]
+    },
+    "minimumInkIoU": {"global": 0.45, "cube": 0.64, "positions": 0.59, "criteria": 0.41}
+  },
+  {
+    "id": "2025-SEP-biology1-Q04-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2025-SEP-biology1-Q04-F01.png",
+    "regions": {
+      "observations": [42, 10, 111, 148],
+      "verticalTitle": [0, 0, 42, 159],
+      "horizontalLabels": [23, 157, 139, 38]
+    },
+    "minimumInkIoU": {"global": 0.77, "observations": 0.91, "verticalTitle": 0.66, "horizontalLabels": 0.66}
+  },
+  {
+    "id": "2025-SEP-biology1-Q12-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2025-SEP-biology1-Q12-F02.png",
+    "regions": {
+      "observations": [70, 12, 119, 157],
+      "verticalTitle": [0, 0, 70, 170],
+      "horizontalLabels": [51, 168, 198, 54]
+    },
+    "minimumInkIoU": {"global": 0.65, "observations": 0.85, "verticalTitle": 0.58, "horizontalLabels": 0.48}
+  },
+  {
+    "id": "2025-SEP-chem1-Q10-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2025-SEP-chem1-Q10-F02.png",
+    "regions": {
+      "columns": [77, 32, 141, 145],
+      "quantity": [3, 4, 43, 72],
+      "categories": [50, 176, 191, 34]
+    },
+    "minimumInkIoU": {"global": 0.69, "columns": 0.86, "quantity": 0.31, "categories": 0.66}
+  },
+  {
+    "id": "2025-SEP-chem1-Q17-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2025-SEP-chem1-Q17-F01.png",
+    "regions": {
+      "columns": [118, 96, 170, 190],
+      "quantity": [3, 4, 80, 72],
+      "categories": [87, 285, 217, 34]
+    },
+    "minimumInkIoU": {"global": 0.66, "columns": 0.84, "quantity": 0.55, "categories": 0.46}
+  },
+  {
+    "id": "2025-SEP-dongasa-Q09-F01",
+    "reference": "reference/21_사건·시기 연표/사건 사이 후보 구간 연표/대표_동아시아사_2025-SEP-dongasa-Q09-F01.png",
+    "regions": {
+      "strip": [0, 6, 757, 50],
+      "events": [0, 56, 757, 96],
+      "intervals": [66, 8, 626, 44]
+    },
+    "minimumInkIoU": {"global": 0.6, "strip": 0.59, "events": 0.64, "intervals": 0.51}
+  },
+  {
+    "id": "2025-SEP-kyungje-Q08-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/수요·공급 교점과 절편/대표_경제_2025-SEP-kyungje-Q08-F01.png",
+    "regions": {
+      "market": [106, 47, 198, 225],
+      "priceScale": [68, 37, 38, 231],
+      "quantityScale": [84, 272, 354, 35],
+      "curveLabels": [304, 21, 94, 40]
+    },
+    "minimumInkIoU": {"global": 0.82, "market": 0.92, "priceScale": 0.67, "quantityScale": 0.67, "curveLabels": 0.62}
+  },
+  {
+    "id": "2025-SEP-physics2-Q05-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/파형·주기 곡선/대표_물리학Ⅱ_2025-SEP-physics2-Q05-F02.png",
+    "regions": {
+      "curve": [112, 117, 358, 102],
+      "quantity": [1, 27, 104, 59],
+      "axisLabel": [466, 219, 53, 47]
+    },
+    "minimumInkIoU": {"global": 0.67, "curve": 0.75, "quantity": 0.44, "axisLabel": 0.59}
+  },
+  {
+    "id": "2025-SEP-saengwun-Q15-F01",
+    "reference": "reference/19_집합·벤 영역/두 집합 벤 영역/대표_생활과윤리_2025-SEP-saengwun-Q15-F01.png",
+    "regions": {
+      "diagram": [0, 0, 332, 170],
+      "definitions": [374, 41, 213, 101],
+      "title": [374, 24, 213, 28]
+    },
+    "minimumInkIoU": {"global": 0.83, "diagram": 0.86, "definitions": 0.68, "title": 0.77}
+  },
+  {
+    "id": "2025-SEP-segyesa-Q18-F01",
+    "reference": "reference/21_사건·시기 연표/사건 사이 후보 구간 연표/대표_세계사_2025-SEP-segyesa-Q18-F01.png",
+    "regions": {
+      "strip": [2, 8, 759, 54],
+      "events": [0, 62, 763, 96],
+      "intervals": [57, 12, 649, 46]
+    },
+    "minimumInkIoU": {"global": 0.59, "strip": 0.51, "events": 0.65, "intervals": 0.54}
+  },
+  {
+    "id": "2026-CSAT-biology1-Q07-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2026-CSAT-biology1-Q07-F01.png",
+    "regions": {
+      "observations": [72, 8, 94, 122],
+      "verticalTitle": [0, 0, 72, 131],
+      "horizontalLabels": [53, 129, 121, 45]
+    },
+    "minimumInkIoU": {"global": 0.69, "observations": 0.94, "verticalTitle": 0.55, "horizontalLabels": 0.65}
+  },
+  {
+    "id": "2026-CSAT-biology1-Q20-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2026-CSAT-biology1-Q20-F01.png",
+    "regions": {
+      "observations": [69, 12, 93, 111],
+      "verticalTitle": [0, 0, 69, 124],
+      "horizontalLabels": [50, 122, 121, 40]
+    },
+    "minimumInkIoU": {"global": 0.74, "observations": 0.91, "verticalTitle": 0.67, "horizontalLabels": 0.64}
+  },
+  {
+    "id": "2026-CSAT-chem1-Q09-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_화학Ⅰ_2026-CSAT-chem1-Q09-F01.png",
+    "regions": {
+      "firstPie": [8, 9, 133, 133],
+      "lastPie": [396, 9, 134, 133],
+      "interior": [421, 28, 84, 95]
+    },
+    "minimumInkIoU": {"global": 0.81, "firstPie": 0.86, "lastPie": 0.83, "interior": 0.79}
+  },
+  {
+    "id": "2026-CSAT-chem1-Q13-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-CSAT-chem1-Q13-F02.png",
+    "regions": {
+      "columns": [96, 43, 127, 168],
+      "quantity": [3, 4, 63, 72],
+      "categories": [70, 210, 179, 34]
+    },
+    "minimumInkIoU": {"global": 0.87, "columns": 0.96, "quantity": 0.32, "categories": 0.66}
+  },
+  {
+    "id": "2026-CSAT-dongasa-Q07-F01",
+    "reference": "reference/21_사건·시기 연표/사건 사이 후보 구간 연표/대표_동아시아사_2026-CSAT-dongasa-Q07-F01.png",
+    "regions": {
+      "strip": [7, 8, 759, 50],
+      "events": [0, 58, 773, 62],
+      "intervals": [74, 10, 624, 44]
+    },
+    "minimumInkIoU": {"global": 0.67, "strip": 0.84, "events": 0.66, "intervals": 0.7}
+  },
+  {
+    "id": "2026-CSAT-earth1-Q05-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅰ_2026-CSAT-earth1-Q05-F02.png",
+    "regions": {
+      "observations": [38, 78, 266, 235],
+      "verticalTitle": [0, 0, 38, 314],
+      "horizontalLabels": [19, 312, 296, 45]
+    },
+    "minimumInkIoU": {"global": 0.62, "observations": 0.77, "verticalTitle": 0.77, "horizontalLabels": 0.35}
+  },
+  {
+    "id": "2026-CSAT-kyungje-Q07-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/수요·공급 교점과 절편/대표_경제_2026-CSAT-kyungje-Q07-F01.png",
+    "regions": {
+      "market": [74, 70, 211, 211],
+      "priceScale": [35, 60, 39, 217],
+      "quantityScale": [52, 281, 305, 37],
+      "curveLabels": [285, 44, 72, 40]
+    },
+    "minimumInkIoU": {"global": 0.77, "market": 0.87, "priceScale": 0.67, "quantityScale": 0.69, "curveLabels": 0.71}
+  },
+  {
+    "id": "2026-CSAT-kyungje-Q19-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/수요·공급 교점과 절편/대표_경제_2026-CSAT-kyungje-Q19-F01.png",
+    "regions": {
+      "market": [106, 46, 271, 272],
+      "priceScale": [67, 36, 39, 278],
+      "quantityScale": [84, 318, 426, 34],
+      "curveLabels": [377, 20, 94, 40]
+    },
+    "minimumInkIoU": {"global": 0.81, "market": 0.88, "priceScale": 0.75, "quantityScale": 0.64, "curveLabels": 0.72}
+  },
+  {
+    "id": "2026-JUN-chem1-Q06-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_화학Ⅰ_2026-JUN-chem1-Q06-F01.png",
+    "regions": {
+      "firstPie": [9, 10, 93, 93],
+      "lastPie": [390, 10, 93, 93],
+      "interior": [407, 24, 59, 65]
+    },
+    "minimumInkIoU": {"global": 0.68, "firstPie": 0.72, "lastPie": 0.82, "interior": 0.67}
+  },
+  {
+    "id": "2026-JUN-chem1-Q12-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-JUN-chem1-Q12-F01.png",
+    "regions": {
+      "columns": [168, 25, 145, 135],
+      "quantity": [3, 4, 143, 72],
+      "categories": [150, 160, 182, 34]
+    },
+    "minimumInkIoU": {"global": 0.63, "columns": 0.76, "quantity": 0.49, "categories": 0.69}
+  },
+  {
+    "id": "2026-JUN-dongasa-Q20-F02",
+    "reference": "reference/21_사건·시기 연표/사건 사이 후보 구간 연표/대표_동아시아사_2026-JUN-dongasa-Q20-F02.png",
+    "regions": {
+      "strip": [9, 8, 752, 60],
+      "events": [0, 70, 775, 94],
+      "intervals": [70, 12, 630, 54]
+    },
+    "minimumInkIoU": {"global": 0.59, "strip": 0.6, "events": 0.58, "intervals": 0.53}
+  },
+  {
+    "id": "2026-JUN-earth2-Q04-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_지구과학Ⅱ_2026-JUN-earth2-Q04-F01.png",
+    "regions": {
+      "observations": [206, 24, 207, 298],
+      "verticalTitle": [0, 0, 206, 323],
+      "horizontalLabels": [187, 321, 233, 42]
+    },
+    "minimumInkIoU": {"global": 0.68, "observations": 0.85, "verticalTitle": 0.53, "horizontalLabels": 0.78}
+  },
+  {
+    "id": "2026-JUN-earth2-Q07-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅱ_2026-JUN-earth2-Q07-F01.png",
+    "regions": {
+      "observations": [145, 32, 473, 191],
+      "verticalTitle": [0, 0, 145, 224],
+      "horizontalLabels": [126, 222, 513, 66]
+    },
+    "minimumInkIoU": {"global": 0.77, "observations": 0.9, "verticalTitle": 0.51, "horizontalLabels": 0.71}
+  },
+  {
+    "id": "2026-JUN-kyungje-Q09-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/균형점 후보·이동 경로/대표_경제_2026-JUN-kyungje-Q09-F01.png",
+    "regions": {
+      "states": [140, 65, 233, 188],
+      "origin": [84, 283, 27, 28],
+      "axes": [104, 283, 376, 42]
+    },
+    "minimumInkIoU": {"global": 0.81, "states": 0.83, "origin": 0.89, "axes": 0.78}
+  },
+  {
+    "id": "2026-JUN-physics1-Q12-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/파형·주기 곡선/대표_물리학Ⅰ_2026-JUN-physics1-Q12-F02.png",
+    "regions": {
+      "curve": [121, 82, 179, 116],
+      "quantity": [1, 6, 113, 59],
+      "axisLabel": [294, 198, 57, 47]
+    },
+    "minimumInkIoU": {"global": 0.74, "curve": 0.75, "quantity": 0.68, "axisLabel": 0.8}
+  },
+  {
+    "id": "2026-SEP-biology1-Q02-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2026-SEP-biology1-Q02-F01.png",
+    "regions": {
+      "observations": [73, 24, 150, 108],
+      "verticalTitle": [0, 0, 73, 133],
+      "horizontalLabels": [54, 131, 249, 55]
+    },
+    "minimumInkIoU": {"global": 0.65, "observations": 0.87, "verticalTitle": 0.54, "horizontalLabels": 0.41}
+  },
+  {
+    "id": "2026-SEP-biology1-Q05-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2026-SEP-biology1-Q05-F01.png",
+    "regions": {
+      "observations": [71, 19, 94, 164],
+      "verticalTitle": [0, 0, 71, 184],
+      "horizontalLabels": [52, 182, 122, 46]
+    },
+    "minimumInkIoU": {"global": 0.6, "observations": 0.95, "verticalTitle": 0.4, "horizontalLabels": 0.68}
+  },
+  {
+    "id": "2026-SEP-biology1-Q09-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2026-SEP-biology1-Q09-F01.png",
+    "regions": {
+      "observations": [74, 13, 128, 109],
+      "verticalTitle": [0, 0, 74, 123],
+      "horizontalLabels": [55, 121, 155, 44]
+    },
+    "minimumInkIoU": {"global": 0.72, "observations": 0.94, "verticalTitle": 0.57, "horizontalLabels": 0.74}
+  },
+  {
+    "id": "2026-SEP-chem1-Q06-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-SEP-chem1-Q06-F01.png",
+    "regions": {
+      "columns": [98, 40, 210, 183],
+      "quantity": [3, 4, 71, 72],
+      "categories": [78, 222, 250, 34]
+    },
+    "minimumInkIoU": {"global": 0.66, "columns": 0.75, "quantity": 0.14, "categories": 0.66}
+  },
+  {
+    "id": "2026-SEP-chem1-Q15-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-SEP-chem1-Q15-F01.png",
+    "regions": {
+      "columns": [97, 111, 148, 119],
+      "quantity": [3, 4, 71, 72],
+      "categories": [78, 229, 187, 34],
+      "rightColumns": [405, 111, 148, 119]
+    },
+    "minimumInkIoU": {"global": 0.84, "columns": 0.63, "quantity": 0.18, "categories": 0.74, "rightColumns": 0.96}
+  },
+  {
+    "id": "2026-SEP-dongasa-Q06-F02",
+    "reference": "reference/21_사건·시기 연표/사건 사이 후보 구간 연표/대표_동아시아사_2026-SEP-dongasa-Q06-F02.png",
+    "regions": {
+      "strip": [8, 6, 764, 52],
+      "events": [0, 58, 782, 57],
+      "intervals": [78, 10, 624, 44]
+    },
+    "minimumInkIoU": {"global": 0.51, "strip": 0.48, "events": 0.54, "intervals": 0.46}
+  },
+  {
+    "id": "2026-SEP-kyungje-Q10-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/수요·공급 교점과 절편/대표_경제_2026-SEP-kyungje-Q10-F01.png",
+    "regions": {
+      "market": [107, 43, 271, 273],
+      "priceScale": [68, 33, 39, 279],
+      "quantityScale": [85, 316, 395, 34],
+      "curveLabels": [108, 17, 364, 40]
+    },
+    "minimumInkIoU": {"global": 0.82, "market": 0.91, "priceScale": 0.68, "quantityScale": 0.67, "curveLabels": 0.71}
+  },
+  {
+    "id": "2027-CSAT-biology1-Q06-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2027-CSAT-biology1-Q06-F01.png",
+    "regions": {
+      "observations": [62, 5, 94, 108],
+      "verticalTitle": [0, 0, 62, 114],
+      "horizontalLabels": [43, 112, 119, 44]
+    },
+    "minimumInkIoU": {"global": 0.7, "observations": 0.93, "verticalTitle": 0.52, "horizontalLabels": 0.8}
+  },
+  {
+    "id": "2027-CSAT-biology1-Q11-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2027-CSAT-biology1-Q11-F01.png",
+    "regions": {
+      "observations": [68, 7, 153, 131],
+      "verticalTitle": [0, 0, 68, 139],
+      "horizontalLabels": [49, 137, 182, 46]
+    },
+    "minimumInkIoU": {"global": 0.65, "observations": 0.86, "verticalTitle": 0.48, "horizontalLabels": 0.67}
+  },
+  {
+    "id": "2027-CSAT-chem1-Q13-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2027-CSAT-chem1-Q13-F02.png",
+    "regions": {
+      "columns": [82, 151, 204, 66],
+      "quantity": [3, 4, 47, 72],
+      "categories": [54, 216, 265, 34]
+    },
+    "minimumInkIoU": {"global": 0.76, "columns": 0.85, "quantity": 0.51, "categories": 0.61}
+  },
+  {
+    "id": "2027-CSAT-chem1-Q16-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2027-CSAT-chem1-Q16-F01.png",
+    "regions": {
+      "columns": [199, 65, 236, 124],
+      "quantity": [3, 4, 138, 72],
+      "categories": [145, 188, 344, 34]
+    },
+    "minimumInkIoU": {"global": 0.58, "columns": 0.78, "quantity": 0.19, "categories": 0.61}
+  },
+  {
+    "id": "2027-CSAT-earth1-Q05-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅰ_2027-CSAT-earth1-Q05-F01.png",
+    "regions": {
+      "observations": [64, 14, 276, 231],
+      "verticalTitle": [0, 0, 64, 246],
+      "horizontalLabels": [45, 244, 306, 35]
+    },
+    "minimumInkIoU": {"global": 0.71, "observations": 0.67, "verticalTitle": 0.74, "horizontalLabels": 0.74}
+  },
+  {
+    "id": "2027-CSAT-earth1-Q09-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/연령축 줄무늬 구간/대표_지구과학Ⅰ_2027-CSAT-earth1-Q09-F02.png",
+    "regions": {
+      "observations": [18, 14, 369, 74],
+      "horizontalLabels": [0, 87, 402, 180],
+      "ageLabels": [3, 93, 394, 54],
+      "panel": [155, 218, 91, 48]
+    },
+    "minimumInkIoU": {"global": 0.9, "observations": 0.93, "horizontalLabels": 0.67, "ageLabels": 0.66, "panel": 0.65}
+  },
+  {
+    "id": "2027-CSAT-kyungje-Q09-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/수요·공급 교점과 절편/대표_경제_2027-CSAT-kyungje-Q09-F01.png",
+    "regions": {
+      "market": [106, 46, 271, 274],
+      "priceScale": [67, 36, 39, 280],
+      "quantityScale": [84, 320, 426, 35],
+      "curveLabels": [377, 20, 94, 40]
+    },
+    "minimumInkIoU": {"global": 0.85, "market": 0.92, "priceScale": 0.71, "quantityScale": 0.68, "curveLabels": 0.81}
+  },
+  {
+    "id": "2027-CSAT-physics2-Q06-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구간별 직선·운동 그래프/대표_물리학Ⅱ_2027-CSAT-physics2-Q06-F02.png",
+    "regions": {
+      "curve": [37, 56, 267, 74],
+      "quantity": [1, 1, 29, 59],
+      "axisLabel": [301, 130, 62, 47]
+    },
+    "minimumInkIoU": {"global": 0.79, "curve": 0.88, "quantity": 0.58, "axisLabel": 0.79}
+  },
+  {
+    "id": "2027-CSAT-saengwun-Q11-F01",
+    "reference": "reference/19_집합·벤 영역/세 집합 벤 영역/대표_생활과윤리_2027-CSAT-saengwun-Q11-F01.png",
+    "regions": {
+      "diagram": [0, 0, 248, 255],
+      "definitions": [317, 62, 247, 144],
+      "title": [317, 45, 247, 28]
+    },
+    "minimumInkIoU": {"global": 0.72, "diagram": 0.77, "definitions": 0.61, "title": 0.59}
+  },
+  {
+    "id": "2027-JUN-chem1-Q13-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2027-JUN-chem1-Q13-F01.png",
+    "regions": {
+      "columns": [103, 65, 197, 182],
+      "quantity": [3, 4, 73, 72],
+      "categories": [80, 246, 242, 34]
+    },
+    "minimumInkIoU": {"global": 0.71, "columns": 0.86, "quantity": 0.51, "categories": 0.71}
+  },
+  {
+    "id": "2027-JUN-earth2-Q20-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅱ_2027-JUN-earth2-Q20-F02.png",
+    "regions": {
+      "observations": [94, 24, 272, 195],
+      "verticalTitle": [0, 0, 94, 220],
+      "horizontalLabels": [75, 218, 300, 163]
+    },
+    "minimumInkIoU": {"global": 0.61, "observations": 0.73, "verticalTitle": 0.47, "horizontalLabels": 0.52}
+  },
+  {
+    "id": "2027-JUN-kyungje-Q06-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/균형점 후보·이동 경로/대표_경제_2027-JUN-kyungje-Q06-F01.png",
+    "regions": {
+      "states": [140, 26, 175, 178],
+      "origin": [84, 234, 28, 28],
+      "axes": [104, 234, 333, 41]
+    },
+    "minimumInkIoU": {"global": 0.69, "states": 0.65, "origin": 0.86, "axes": 0.69}
+  },
+  {
+    "id": "2027-JUN-kyungje-Q09-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/수요·공급 교점과 절편/대표_경제_2027-JUN-kyungje-Q09-F01.png",
+    "regions": {
+      "market": [116, 44, 218, 220],
+      "priceScale": [77, 34, 39, 226],
+      "quantityScale": [94, 264, 361, 36],
+      "curveLabels": [334, 18, 94, 40]
+    },
+    "minimumInkIoU": {"global": 0.8, "market": 0.92, "priceScale": 0.73, "quantityScale": 0.49, "curveLabels": 0.77}
+  },
+  {
+    "id": "2027-JUN-kyungje-Q12-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/규제·국제 가격 기준선/대표_경제_2027-JUN-kyungje-Q12-F01.png",
+    "regions": {
+      "market": [109, 64, 249, 286],
+      "priceScale": [70, 54, 39, 292],
+      "quantityScale": [87, 350, 423, 38],
+      "curveLabels": [358, 38, 94, 40]
+    },
+    "minimumInkIoU": {"global": 0.83, "market": 0.92, "priceScale": 0.72, "quantityScale": 0.61, "curveLabels": 0.67}
+  },
+  {
+    "id": "2027-JUN-physics2-Q08-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/파형·주기 곡선/대표_물리학Ⅱ_2027-JUN-physics2-Q08-F02.png",
+    "regions": {
+      "curve": [98, 101, 309, 121],
+      "quantity": [1, 46, 90, 59],
+      "axisLabel": [411, 222, 51, 47]
+    },
+    "minimumInkIoU": {"global": 0.82, "curve": 0.91, "quantity": 0.74, "axisLabel": 0.52}
+  },
+  {
+    "id": "2027-SEP-biology1-Q08-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2027-SEP-biology1-Q08-F01.png",
+    "regions": {
+      "observations": [48, 11, 94, 104],
+      "verticalTitle": [0, 0, 48, 116],
+      "horizontalLabels": [29, 114, 121, 36]
+    },
+    "minimumInkIoU": {"global": 0.76, "observations": 0.96, "verticalTitle": 0.42, "horizontalLabels": 0.54}
+  },
+  {
+    "id": "2027-SEP-biology1-Q11-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2027-SEP-biology1-Q11-F01.png",
+    "regions": {
+      "observations": [67, 10, 148, 169],
+      "verticalTitle": [0, 0, 67, 180],
+      "horizontalLabels": [48, 178, 177, 38]
+    },
+    "minimumInkIoU": {"global": 0.68, "observations": 0.91, "verticalTitle": 0.53, "horizontalLabels": 0.55}
+  },
+  {
+    "id": "2027-SEP-biology1-Q18-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_생명과학Ⅰ_2027-SEP-biology1-Q18-F02.png",
+    "regions": {
+      "observations": [45, 8, 94, 104],
+      "verticalTitle": [0, 0, 45, 113],
+      "horizontalLabels": [26, 111, 124, 48]
+    },
+    "minimumInkIoU": {"global": 0.82, "observations": 0.94, "verticalTitle": 0.55, "horizontalLabels": 0.76}
+  },
+  {
+    "id": "2027-SEP-chem1-Q18-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_화학Ⅰ_2027-SEP-chem1-Q18-F01.png",
+    "regions": {
+      "firstPie": [11, 9, 116, 116],
+      "lastPie": [180, 9, 117, 116],
+      "interior": [202, 26, 73, 82]
+    },
+    "minimumInkIoU": {"global": 0.67, "firstPie": 0.58, "lastPie": 0.63, "interior": 0.38}
+  },
+  {
+    "id": "2027-SEP-earth1-Q12-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_지구과학Ⅰ_2027-SEP-earth1-Q12-F01.png",
+    "regions": {
+      "observations": [100, 7, 268, 171],
+      "verticalTitle": [0, 0, 100, 179],
+      "horizontalLabels": [81, 177, 297, 36]
+    },
+    "minimumInkIoU": {"global": 0.94, "observations": 0.96, "verticalTitle": 0.71, "horizontalLabels": 0.72}
+  },
+  {
+    "id": "2027-SEP-physics1-Q05-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/스펙트럼선 위치/대표_물리학Ⅰ_2027-SEP-physics1-Q05-F02.png",
+    "regions": {
+      "band": [69, 211, 244, 37],
+      "labels": [70, 248, 242, 47],
+      "panel": [165, 312, 52, 32]
+    },
+    "minimumInkIoU": {"global": 0.85, "band": 0.94, "labels": 0.48, "panel": 0.58}
+  },
+  {
+    "id": "2023-CSAT-biology1-Q13-F01",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2023-CSAT-biology1-Q13-F01.png",
+    "regions": {
+      "측정 눈금": [0, 119, 333, 55],
+      "근육 원섬유 마디": [44, 49, 252, 71],
+      "Z선과 전체 길이": [0, 0, 333, 49]
+    },
+    "minimumInkIoU": {"global": 0.85, "측정 눈금": 0.68, "근육 원섬유 마디": 0.97, "Z선과 전체 길이": 0.52}
+  },
+  {
+    "id": "2023-CSAT-biology2-Q14-F01",
+    "reference": "reference/17_염색체·유전자 위치/유전자 구간 위치도/대표_생명과학Ⅱ_2023-CSAT-biology2-Q14-F01.png",
+    "regions": {
+      "조절 부위": [0, 0, 179, 135],
+      "프로모터": [179, 0, 109, 135],
+      "유전자": [289, 0, 140, 135]
+    },
+    "minimumInkIoU": {"global": 0.83, "조절 부위": 0.79, "프로모터": 0.97, "유전자": 0.5}
+  },
+  {
+    "id": "2023-CSAT-chem1-Q03-F01",
+    "reference": "reference/22_원자·입자 모형/전자 껍질·원자와 이온/대표_화학Ⅰ_2023-CSAT-chem1-Q03-F01.png",
+    "regions": {
+      "shells": [0, 0, 567, 148],
+      "labels": [0, 148, 567, 65]
+    },
+    "minimumInkIoU": {"global": 0.8, "shells": 0.85, "labels": 0.37}
+  },
+  {
+    "id": "2023-CSAT-chem2-Q13-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅱ_2023-CSAT-chem2-Q13-F01.png",
+    "regions": {
+      "formula": [0, 52, 159, 37],
+      "outerLabels": [2, 1, 155, 139]
+    },
+    "minimumInkIoU": {"global": 0.7, "formula": 0.72, "outerLabels": 0.7}
+  },
+  {
+    "id": "2023-CSAT-hangukji-Q10-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_한국지리_2023-CSAT-hangukji-Q10-F01.png",
+    "regions": {
+      "plot": [46, 39, 422, 237],
+      "categories": [46, 276, 422, 35],
+      "legend": [46, 311, 417, 34]
+    },
+    "minimumInkIoU": {"global": 0.73, "plot": 0.78, "categories": 0.49, "legend": 0.57}
+  },
+  {
+    "id": "2023-CSAT-hangukji-Q13-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_한국지리_2023-CSAT-hangukji-Q13-F01.png",
+    "regions": {
+      "plot": [60, 61, 593, 187],
+      "categories": [0, 61, 60, 187],
+      "legend": [661, 80, 66, 148]
+    },
+    "minimumInkIoU": {"global": 0.63, "plot": 0.74, "categories": 0.67, "legend": 0.59}
+  },
+  {
+    "id": "2023-CSAT-saengwun-Q19-F01",
+    "reference": "reference/05_관계·분기·과정도/사상가 비판 방향망/대표_생활과윤리_2023-CSAT-saengwun-Q19-F01.png",
+    "regions": {
+      "criticismNetwork": [0, 0, 338, 288],
+      "key": [378, 23, 212, 87],
+      "example": [378, 130, 212, 132]
+    },
+    "minimumInkIoU": {"global": 0.6, "criticismNetwork": 0.67, "key": 0.6, "example": 0.49}
+  },
+  {
+    "id": "2023-CSAT-segyeji-Q10-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2023-CSAT-segyeji-Q10-F01.png",
+    "regions": {
+      "plot": [53, 39, 345, 288],
+      "categories": [53, 327, 345, 35],
+      "legend": [416, 218, 51, 110]
+    },
+    "minimumInkIoU": {"global": 0.71, "plot": 0.87, "categories": 0.37, "legend": 0.69}
+  },
+  {
+    "id": "2023-CSAT-yulli-Q19-F01",
+    "reference": "reference/05_관계·분기·과정도/사상가 비판 방향망/대표_윤리와사상_2023-CSAT-yulli-Q19-F01.png",
+    "regions": {
+      "criticismNetwork": [0, 0, 384, 295],
+      "key": [431, 19, 241, 99],
+      "example": [431, 135, 241, 143]
+    },
+    "minimumInkIoU": {"global": 0.6, "criticismNetwork": 0.76, "key": 0.56, "example": 0.5}
+  },
+  {
+    "id": "2023-JUN-biology1-Q10-F01",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2023-JUN-biology1-Q10-F01.png",
+    "regions": {
+      "측정 눈금": [0, 153, 396, 57],
+      "근육 원섬유 마디": [49, 54, 292, 100],
+      "Z선과 전체 길이": [0, 0, 396, 54]
+    },
+    "minimumInkIoU": {"global": 0.74, "측정 눈금": 0.59, "근육 원섬유 마디": 0.9, "Z선과 전체 길이": 0.28}
+  },
+  {
+    "id": "2023-JUN-biology2-Q16-F01",
+    "reference": "reference/17_염색체·유전자 위치/유전자 구간 위치도/대표_생명과학Ⅱ_2023-JUN-biology2-Q16-F01.png",
+    "regions": {
+      "조절 부위": [0, 0, 153, 57],
+      "프로모터": [153, 0, 106, 57],
+      "유전자": [259, 0, 137, 57]
+    },
+    "minimumInkIoU": {"global": 0.87, "조절 부위": 0.77, "프로모터": 0.97, "유전자": 0.69}
+  },
+  {
+    "id": "2023-JUN-chem1-Q03-F02",
+    "reference": "reference/22_원자·입자 모형/전자 껍질·원자와 이온/대표_화학Ⅰ_2023-JUN-chem1-Q03-F02.png",
+    "regions": {
+      "shells": [0, 0, 402, 145],
+      "labels": [0, 145, 402, 65]
+    },
+    "minimumInkIoU": {"global": 0.83, "shells": 0.87, "labels": 0.46}
+  },
+  {
+    "id": "2023-JUN-chem1-Q05-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅰ_2023-JUN-chem1-Q05-F01.png",
+    "regions": {
+      "formula": [0, 66, 663, 40],
+      "outerLabels": [2, 1, 659, 175]
+    },
+    "minimumInkIoU": {"global": 0.52, "formula": 0.49, "outerLabels": 0.52}
+  },
+  {
+    "id": "2023-JUN-chem2-Q09-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅱ_2023-JUN-chem2-Q09-F01.png",
+    "regions": {
+      "formula": [0, 64, 243, 43],
+      "outerLabels": [2, 1, 239, 166]
+    },
+    "minimumInkIoU": {"global": 0.66, "formula": 0.67, "outerLabels": 0.66}
+  },
+  {
+    "id": "2023-JUN-earth1-Q12-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/고도·수심별 연직 분포선/대표_지구과학Ⅰ_2023-JUN-earth1-Q12-F02.png",
+    "regions": {
+      "자료 영역": [85, 21, 317, 221],
+      "세로축": [0, 0, 85, 312],
+      "가로축": [85, 242, 341, 70]
+    },
+    "minimumInkIoU": {"global": 0.67, "자료 영역": 0.66, "세로축": 0.55, "가로축": 0.67}
+  },
+  {
+    "id": "2023-JUN-hangukji-Q07-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_한국지리_2023-JUN-hangukji-Q07-F01.png",
+    "regions": {
+      "plot": [64, 7, 566, 268],
+      "categories": [0, 7, 64, 268],
+      "legend": [101, 319, 484, 36]
+    },
+    "minimumInkIoU": {"global": 0.88, "plot": 0.93, "categories": 0.65, "legend": 0.67}
+  },
+  {
+    "id": "2023-JUN-hangukji-Q13-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_한국지리_2023-JUN-hangukji-Q13-F01.png",
+    "regions": {
+      "plot": [56, 42, 558, 196],
+      "categories": [0, 42, 56, 197],
+      "legend": [199, 266, 271, 41]
+    },
+    "minimumInkIoU": {"global": 0.83, "plot": 0.9, "categories": 0.62, "legend": 0.67}
+  },
+  {
+    "id": "2023-JUN-physics2-Q15-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/계단형 상태 변화/대표_물리학Ⅱ_2023-JUN-physics2-Q15-F02.png",
+    "regions": {
+      "trace": [128, 95, 299, 210],
+      "quantity": [1, 9, 126, 85],
+      "axisLabel": [417, 164, 79, 47]
+    },
+    "minimumInkIoU": {"global": 0.59, "trace": 0.64, "quantity": 0.43, "axisLabel": 0.5}
+  },
+  {
+    "id": "2023-JUN-saengwun-Q10-F01",
+    "reference": "reference/05_관계·분기·과정도/사상가 비판 방향망/대표_생활과윤리_2023-JUN-saengwun-Q10-F01.png",
+    "regions": {
+      "criticismNetwork": [0, 0, 338, 287],
+      "key": [378, 22, 212, 88],
+      "example": [378, 130, 212, 130]
+    },
+    "minimumInkIoU": {"global": 0.57, "criticismNetwork": 0.67, "key": 0.53, "example": 0.45}
+  },
+  {
+    "id": "2023-JUN-saengwun-Q19-F01",
+    "reference": "reference/19_집합·벤 영역/세 집합 벤 영역/대표_생활과윤리_2023-JUN-saengwun-Q19-F01.png",
+    "regions": {
+      "diagram": [0, 0, 242, 250],
+      "definitions": [312, 74, 223, 116],
+      "heading": [312, 54, 223, 26],
+      "legendSeparators": [335, 89, 8, 89]
+    },
+    "minimumInkIoU": {"global": 0.77, "diagram": 0.83, "definitions": 0.56, "heading": 0.72, "legendSeparators": 0.22}
+  },
+  {
+    "id": "2023-JUN-segyeji-Q05-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2023-JUN-segyeji-Q05-F01.png",
+    "regions": {
+      "plot": [31, 0, 663, 194],
+      "categories": [0, 0, 31, 187],
+      "legend": [38, 224, 647, 60]
+    },
+    "minimumInkIoU": {"global": 0.53, "plot": 0.69, "categories": 0.39, "legend": 0.38}
+  },
+  {
+    "id": "2023-JUN-segyeji-Q10-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_세계지리_2023-JUN-segyeji-Q10-F01.png",
+    "regions": {
+      "output": [59, 65, 246, 219],
+      "trade": [394, 65, 259, 219]
+    },
+    "minimumInkIoU": {"global": 0.76, "output": 0.95, "trade": 0.69}
+  },
+  {
+    "id": "2023-SEP-chem1-Q03-F01",
+    "reference": "reference/22_원자·입자 모형/전자 껍질·원자와 이온/대표_화학Ⅰ_2023-SEP-chem1-Q03-F01.png",
+    "regions": {
+      "shells": [0, 0, 795, 193],
+      "labels": [0, 193, 795, 47]
+    },
+    "minimumInkIoU": {"global": 0.69, "shells": 0.7, "labels": 0.64}
+  },
+  {
+    "id": "2023-SEP-chem2-Q11-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅱ_2023-SEP-chem2-Q11-F01.png",
+    "regions": {
+      "formula": [0, 68, 297, 41],
+      "outerLabels": [2, 1, 293, 172]
+    },
+    "minimumInkIoU": {"global": 0.6, "formula": 0.5, "outerLabels": 0.6}
+  },
+  {
+    "id": "2023-SEP-earth1-Q09-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/고도·수심별 연직 분포선/대표_지구과학Ⅰ_2023-SEP-earth1-Q09-F02.png",
+    "regions": {
+      "자료 영역": [115, 68, 217, 191],
+      "세로축": [0, 0, 115, 276],
+      "가로축": [115, 0, 233, 68]
+    },
+    "minimumInkIoU": {"global": 0.64, "자료 영역": 0.8, "세로축": 0.34, "가로축": 0.59}
+  },
+  {
+    "id": "2023-SEP-earth1-Q16-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/파형·주기 곡선/대표_지구과학Ⅰ_2023-SEP-earth1-Q16-F02.png",
+    "regions": {
+      "자료 영역": [86, 26, 336, 222],
+      "세로축": [0, 0, 86, 297],
+      "가로축": [86, 249, 349, 48]
+    },
+    "minimumInkIoU": {"global": 0.58, "자료 영역": 0.75, "세로축": 0.55, "가로축": 0.28}
+  },
+  {
+    "id": "2023-SEP-hangukji-Q06-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/막대·점 복합 그래프/대표_한국지리_2023-SEP-hangukji-Q06-F01.png",
+    "regions": {
+      "population": [70, 64, 281, 229],
+      "coordinates": [371, 150, 214, 143]
+    },
+    "minimumInkIoU": {"global": 0.64, "population": 0.86, "coordinates": 0.43}
+  },
+  {
+    "id": "2023-SEP-hangukji-Q16-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_한국지리_2023-SEP-hangukji-Q16-F01.png",
+    "regions": {
+      "manufacturing": [72, 60, 427, 250],
+      "legend": [312, 60, 187, 88]
+    },
+    "minimumInkIoU": {"global": 0.76, "manufacturing": 0.86, "legend": 0.54}
+  },
+  {
+    "id": "2023-SEP-physics2-Q16-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/계단형 상태 변화/대표_물리학Ⅱ_2023-SEP-physics2-Q16-F02.png",
+    "regions": {
+      "trace": [96, 77, 222, 199],
+      "quantity": [1, 9, 94, 85],
+      "axisLabel": [279, 172, 79, 47]
+    },
+    "minimumInkIoU": {"global": 0.61, "trace": 0.61, "quantity": 0.58, "axisLabel": 0.42}
+  },
+  {
+    "id": "2023-SEP-saengwun-Q10-F01",
+    "reference": "reference/19_집합·벤 영역/세 집합 벤 영역/대표_생활과윤리_2023-SEP-saengwun-Q10-F01.png",
+    "regions": {
+      "diagram": [0, 0, 261, 263],
+      "definitions": [332, 82, 228, 118],
+      "heading": [332, 62, 228, 26]
+    },
+    "minimumInkIoU": {"global": 0.62, "diagram": 0.73, "definitions": 0.45, "heading": 0.68}
+  },
+  {
+    "id": "2023-SEP-sahoe-Q10-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_사회·문화_2023-SEP-sahoe-Q10-F01.png",
+    "regions": {
+      "minutes": [45, 89, 172, 151],
+      "dollars": [298, 89, 187, 151],
+      "people": [553, 89, 170, 151]
+    },
+    "minimumInkIoU": {"global": 0.67, "minutes": 0.89, "dollars": 0.81, "people": 0.8}
+  },
+  {
+    "id": "2023-SEP-segyeji-Q12-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_세계지리_2023-SEP-segyeji-Q12-F01.png",
+    "regions": {
+      "first": [39, 54, 215, 175],
+      "second": [299, 54, 215, 175],
+      "third": [559, 54, 215, 175]
+    },
+    "minimumInkIoU": {"global": 0.82, "first": 0.96, "second": 0.92, "third": 0.93}
+  },
+  {
+    "id": "2023-SEP-yulli-Q05-F01",
+    "reference": "reference/19_집합·벤 영역/두 집합 벤 영역/대표_윤리와사상_2023-SEP-yulli-Q05-F01.png",
+    "regions": {
+      "diagram": [0, 0, 260, 160],
+      "definitions": [300, 44, 194, 89],
+      "heading": [300, 24, 194, 26],
+      "legendSeparators": [325, 56, 8, 62]
+    },
+    "minimumInkIoU": {"global": 0.75, "diagram": 0.83, "definitions": 0.53, "heading": 0.71, "legendSeparators": 0.43}
+  },
+  {
+    "id": "2024-CSAT-biology1-Q12-F01",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2024-CSAT-biology1-Q12-F01.png",
+    "regions": {
+      "측정 눈금": [0, 139, 351, 56],
+      "근육 원섬유 마디": [47, 50, 262, 90],
+      "Z선과 전체 길이": [0, 0, 351, 50]
+    },
+    "minimumInkIoU": {"global": 0.86, "측정 눈금": 0.72, "근육 원섬유 마디": 0.92, "Z선과 전체 길이": 0.61}
+  },
+  {
+    "id": "2024-CSAT-biology2-Q19-F01",
+    "reference": "reference/17_염색체·유전자 위치/유전자 구간 위치도/대표_생명과학Ⅱ_2024-CSAT-biology2-Q19-F01.png",
+    "regions": {
+      "조절 부위": [0, 0, 141, 96],
+      "프로모터": [141, 0, 92, 96],
+      "유전자": [234, 0, 123, 96]
+    },
+    "minimumInkIoU": {"global": 0.83, "조절 부위": 0.79, "프로모터": 0.97, "유전자": 0.53}
+  },
+  {
+    "id": "2024-CSAT-chem1-Q05-F01",
+    "reference": "reference/22_원자·입자 모형/전자 껍질·원자와 이온/대표_화학Ⅰ_2024-CSAT-chem1-Q05-F01.png",
+    "regions": {
+      "shells": [0, 0, 651, 210],
+      "labels": [0, 210, 651, 48]
+    },
+    "minimumInkIoU": {"global": 0.77, "shells": 0.81, "labels": 0.34}
+  },
+  {
+    "id": "2024-CSAT-chem1-Q07-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅰ_2024-CSAT-chem1-Q07-F01.png",
+    "regions": {
+      "formula": [0, 64, 648, 40],
+      "outerLabels": [2, 1, 644, 154]
+    },
+    "minimumInkIoU": {"global": 0.52, "formula": 0.54, "outerLabels": 0.52}
+  },
+  {
+    "id": "2024-CSAT-chem2-Q02-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅱ_2024-CSAT-chem2-Q02-F01.png",
+    "regions": {
+      "formula": [0, 48, 192, 35],
+      "outerLabels": [2, 1, 188, 124]
+    },
+    "minimumInkIoU": {"global": 0.68, "formula": 0.65, "outerLabels": 0.68}
+  },
+  {
+    "id": "2024-CSAT-physics1-Q17-F04",
+    "reference": "reference/01_데이터·함수·통계 그래프/계단형 상태 변화/대표_물리학Ⅰ_2024-CSAT-physics1-Q17-F04.png",
+    "regions": {
+      "trace": [52, 80, 236, 76],
+      "quantity": [1, 5, 109, 85],
+      "axisLabel": [265, 114, 77, 47]
+    },
+    "minimumInkIoU": {"global": 0.66, "trace": 0.76, "quantity": 0.49, "axisLabel": 0.7}
+  },
+  {
+    "id": "2024-CSAT-physics2-Q17-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/계단형 상태 변화/대표_물리학Ⅱ_2024-CSAT-physics2-Q17-F02.png",
+    "regions": {
+      "trace": [84, 114, 182, 196],
+      "quantity": [1, 52, 82, 85],
+      "axisLabel": [251, 268, 79, 47]
+    },
+    "minimumInkIoU": {"global": 0.6, "trace": 0.64, "quantity": 0.22, "axisLabel": 0.63}
+  },
+  {
+    "id": "2024-CSAT-saengwun-Q04-F01",
+    "reference": "reference/05_관계·분기·과정도/전제 결합·결론 도출/대표_생활과윤리_2024-CSAT-saengwun-Q04-F01.png",
+    "regions": {
+      "majorPremise": [8, 8, 306, 64],
+      "minorPremise": [348, 8, 307, 64],
+      "conclusion": [122, 110, 418, 64]
+    },
+    "minimumInkIoU": {"global": 0.56, "majorPremise": 0.59, "minorPremise": 0.54, "conclusion": 0.51}
+  },
+  {
+    "id": "2024-CSAT-saengwun-Q15-F01",
+    "reference": "reference/19_집합·벤 영역/세 집합 벤 영역/대표_생활과윤리_2024-CSAT-saengwun-Q15-F01.png",
+    "regions": {
+      "diagram": [0, 0, 250, 255],
+      "definitions": [322, 76, 226, 118],
+      "heading": [322, 56, 226, 26],
+      "legendSeparators": [345, 92, 8, 91]
+    },
+    "minimumInkIoU": {"global": 0.74, "diagram": 0.82, "definitions": 0.53, "heading": 0.49, "legendSeparators": 0.24}
+  },
+  {
+    "id": "2024-CSAT-segyeji-Q14-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_세계지리_2024-CSAT-segyeji-Q14-F01.png",
+    "regions": {
+      "birthRate": [36, 43, 452, 281],
+      "migration": [503, 42, 239, 302],
+      "notes": [8, 381, 540, 66]
+    },
+    "minimumInkIoU": {"global": 0.43, "birthRate": 0.53, "migration": 0.44, "notes": 0.21}
+  },
+  {
+    "id": "2024-JUN-biology1-Q15-F01",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2024-JUN-biology1-Q15-F01.png",
+    "regions": {
+      "측정 눈금": [0, 139, 324, 59],
+      "근육 원섬유 마디": [54, 50, 218, 90],
+      "Z선과 전체 길이": [0, 0, 324, 50]
+    },
+    "minimumInkIoU": {"global": 0.81, "측정 눈금": 0.64, "근육 원섬유 마디": 0.97, "Z선과 전체 길이": 0.39}
+  },
+  {
+    "id": "2024-JUN-chem1-Q02-F01",
+    "reference": "reference/22_원자·입자 모형/전자 껍질·원자와 이온/대표_화학Ⅰ_2024-JUN-chem1-Q02-F01.png",
+    "regions": {
+      "shells": [0, 0, 690, 123],
+      "labels": [0, 123, 690, 57]
+    },
+    "minimumInkIoU": {"global": 0.81, "shells": 0.85, "labels": 0.57}
+  },
+  {
+    "id": "2024-JUN-chem1-Q11-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅰ_2024-JUN-chem1-Q11-F01.png",
+    "regions": {
+      "formula": [0, 68, 597, 40],
+      "outerLabels": [2, 1, 593, 172]
+    },
+    "minimumInkIoU": {"global": 0.52, "formula": 0.46, "outerLabels": 0.52}
+  },
+  {
+    "id": "2024-JUN-chem2-Q09-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅱ_2024-JUN-chem2-Q09-F01.png",
+    "regions": {
+      "formula": [0, 53, 240, 38],
+      "outerLabels": [2, 1, 236, 139]
+    },
+    "minimumInkIoU": {"global": 0.58, "formula": 0.59, "outerLabels": 0.58}
+  },
+  {
+    "id": "2024-JUN-hangukji-Q18-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/부도구_한국지리_2024-JUN-hangukji-Q18-F01.png",
+    "regions": {
+      "plot": [49, 42, 362, 170],
+      "categories": [49, 212, 362, 35],
+      "legend": [435, 70, 75, 115],
+      "axisUnit": [13, 10, 34, 21]
+    },
+    "minimumInkIoU": {"global": 0.74, "plot": 0.89, "categories": 0.7, "legend": 0.57, "axisUnit": 0.48}
+  },
+  {
+    "id": "2024-JUN-kyungje-Q14-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/균형점 후보·이동 경로/대표_경제_2024-JUN-kyungje-Q14-F01.png",
+    "regions": {
+      "points": [82, 61, 193, 163],
+      "axes": [36, 238, 294, 42],
+      "priceLabel": [0, 2, 58, 44]
+    },
+    "minimumInkIoU": {"global": 0.78, "points": 0.7, "axes": 0.79, "priceLabel": 0.82}
+  },
+  {
+    "id": "2024-JUN-physics2-Q19-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/계단형 상태 변화/대표_물리학Ⅱ_2024-JUN-physics2-Q19-F02.png",
+    "regions": {
+      "trace": [112, 90, 256, 274],
+      "quantity": [1, 1, 110, 85],
+      "axisLabel": [311, 223, 79, 47]
+    },
+    "minimumInkIoU": {"global": 0.58, "trace": 0.63, "quantity": 0.25, "axisLabel": 0.46}
+  },
+  {
+    "id": "2024-JUN-saengwun-Q09-F01",
+    "reference": "reference/05_관계·분기·과정도/사상가 비판 방향망/대표_생활과윤리_2024-JUN-saengwun-Q09-F01.png",
+    "regions": {
+      "criticismNetwork": [0, 0, 333, 280],
+      "key": [374, 20, 211, 87],
+      "example": [374, 128, 211, 130]
+    },
+    "minimumInkIoU": {"global": 0.54, "criticismNetwork": 0.63, "key": 0.4, "example": 0.45}
+  },
+  {
+    "id": "2024-JUN-segyeji-Q10-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2024-JUN-segyeji-Q10-F01.png",
+    "regions": {
+      "plot": [72, 43, 532, 236],
+      "categories": [0, 43, 72, 237],
+      "legend": [149, 314, 369, 33]
+    },
+    "minimumInkIoU": {"global": 0.8, "plot": 0.85, "categories": 0.57, "legend": 0.61}
+  },
+  {
+    "id": "2024-JUN-segyeji-Q11-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수 좌표의 변화 경로/대표_세계지리_2024-JUN-segyeji-Q11-F01.png",
+    "regions": {
+      "scatter": [60, 36, 279, 266],
+      "key": [350, 36, 199, 115]
+    },
+    "minimumInkIoU": {"global": 0.53, "scatter": 0.62, "key": 0.58}
+  },
+  {
+    "id": "2024-JUN-yulli-Q08-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_윤리와사상_2024-JUN-yulli-Q08-F01.png",
+    "regions": {
+      "cube": [45, 62, 211, 173],
+      "criteria": [332, 40, 344, 172],
+      "axisTitles": [0, 0, 305, 258]
+    },
+    "minimumInkIoU": {"global": 0.51, "cube": 0.52, "criteria": 0.48, "axisTitles": 0.51}
+  },
+  {
+    "id": "2024-JUN-yulli-Q09-F01",
+    "reference": "reference/05_관계·분기·과정도/사상가 비판 방향망/대표_윤리와사상_2024-JUN-yulli-Q09-F01.png",
+    "regions": {
+      "criticismNetwork": [0, 0, 387, 225],
+      "key": [419, 8, 203, 80],
+      "example": [419, 96, 203, 102]
+    },
+    "minimumInkIoU": {"global": 0.43, "criticismNetwork": 0.68, "key": 0.38, "example": 0.28}
+  },
+  {
+    "id": "2024-SEP-biology1-Q10-F02",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2024-SEP-biology1-Q10-F02.png",
+    "regions": {
+      "측정 눈금": [0, 139, 351, 56],
+      "근육 원섬유 마디": [46, 50, 262, 90],
+      "Z선과 전체 길이": [0, 0, 351, 50]
+    },
+    "minimumInkIoU": {"global": 0.86, "측정 눈금": 0.72, "근육 원섬유 마디": 0.92, "Z선과 전체 길이": 0.61}
+  },
+  {
+    "id": "2024-SEP-biology2-Q14-F01",
+    "reference": "reference/17_염색체·유전자 위치/유전자 구간 위치도/대표_생명과학Ⅱ_2024-SEP-biology2-Q14-F01.png",
+    "regions": {
+      "조절 부위": [0, 0, 196, 57],
+      "프로모터": [196, 0, 106, 57],
+      "유전자": [302, 0, 136, 57]
+    },
+    "minimumInkIoU": {"global": 0.85, "조절 부위": 0.83, "프로모터": 0.97, "유전자": 0.56}
+  },
+  {
+    "id": "2024-SEP-chem1-Q06-F01",
+    "reference": "reference/22_원자·입자 모형/전자 껍질·원자와 이온/대표_화학Ⅰ_2024-SEP-chem1-Q06-F01.png",
+    "regions": {
+      "shells": [0, 0, 150, 148],
+      "nucleus": [62, 64, 23, 23]
+    },
+    "minimumInkIoU": {"global": 0.81, "shells": 0.81, "nucleus": 0.83}
+  },
+  {
+    "id": "2024-SEP-earth1-Q06-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/고도·수심별 연직 분포선/대표_지구과학Ⅰ_2024-SEP-earth1-Q06-F01.png",
+    "regions": {
+      "자료 영역": [115, 69, 305, 261],
+      "세로축": [0, 0, 115, 339],
+      "가로축": [115, 0, 314, 69]
+    },
+    "minimumInkIoU": {"global": 0.64, "자료 영역": 0.74, "세로축": 0.4, "가로축": 0.46}
+  },
+  {
+    "id": "2024-SEP-kyungje-Q19-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수 좌표의 변화 경로/대표_경제_2024-SEP-kyungje-Q19-F01.png",
+    "regions": {
+      "points": [112, 70, 198, 153],
+      "axes": [66, 237, 296, 65],
+      "priceLabel": [0, 2, 88, 44]
+    },
+    "minimumInkIoU": {"global": 0.57, "points": 0.69, "axes": 0.52, "priceLabel": 0.53}
+  },
+  {
+    "id": "2024-SEP-physics1-Q13-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/계단형 상태 변화/대표_물리학Ⅰ_2024-SEP-physics1-Q13-F02.png",
+    "regions": {
+      "trace": [61, 40, 235, 119],
+      "quantity": [1, 3, 59, 85],
+      "axisLabel": [265, 95, 79, 47]
+    },
+    "minimumInkIoU": {"global": 0.57, "trace": 0.6, "quantity": 0.36, "axisLabel": 0.45}
+  },
+  {
+    "id": "2024-SEP-saengwun-Q05-F01",
+    "reference": "reference/05_관계·분기·과정도/전제 결합·결론 도출/대표_생활과윤리_2024-SEP-saengwun-Q05-F01.png",
+    "regions": {
+      "majorPremise": [10, 10, 316, 66],
+      "minorPremise": [360, 10, 316, 66],
+      "conclusion": [138, 114, 410, 65]
+    },
+    "minimumInkIoU": {"global": 0.49, "majorPremise": 0.56, "minorPremise": 0.44, "conclusion": 0.43}
+  },
+  {
+    "id": "2024-SEP-saengwun-Q10-F01",
+    "reference": "reference/19_집합·벤 영역/세 집합 벤 영역/대표_생활과윤리_2024-SEP-saengwun-Q10-F01.png",
+    "regions": {
+      "diagram": [0, 0, 248, 255],
+      "definitions": [320, 77, 227, 117],
+      "heading": [320, 56, 227, 26],
+      "legendSeparators": [343, 91, 8, 92]
+    },
+    "minimumInkIoU": {"global": 0.74, "diagram": 0.8, "definitions": 0.55, "heading": 0.73, "legendSeparators": 0.39}
+  },
+  {
+    "id": "2024-SEP-saengwun-Q20-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_생활과윤리_2024-SEP-saengwun-Q20-F01.png",
+    "regions": {
+      "cube": [42, 58, 204, 167],
+      "criteria": [294, 100, 428, 96],
+      "axisTitles": [0, 0, 291, 248]
+    },
+    "minimumInkIoU": {"global": 0.44, "cube": 0.69, "criteria": 0.3, "axisTitles": 0.59}
+  },
+  {
+    "id": "2024-SEP-segyeji-Q07-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2024-SEP-segyeji-Q07-F01.png",
+    "regions": {
+      "plot": [59, 8, 587, 230],
+      "categories": [0, 8, 59, 230],
+      "legend": [80, 267, 543, 25]
+    },
+    "minimumInkIoU": {"global": 0.83, "plot": 0.87, "categories": 0.58, "legend": 0.59}
+  },
+  {
+    "id": "2024-SEP-yulli-Q20-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_윤리와사상_2024-SEP-yulli-Q20-F01.png",
+    "regions": {
+      "cube": [46, 61, 211, 172],
+      "criteria": [310, 75, 400, 107],
+      "axisTitles": [0, 0, 306, 256]
+    },
+    "minimumInkIoU": {"global": 0.61, "cube": 0.6, "criteria": 0.66, "axisTitles": 0.53}
+  },
+  {
+    "id": "2025-CSAT-biology1-Q13-F01",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2025-CSAT-biology1-Q13-F01.png",
+    "regions": {
+      "측정 눈금": [0, 140, 360, 55],
+      "근육 원섬유 마디": [46, 52, 271, 90],
+      "Z선과 전체 길이": [0, 0, 360, 52]
+    },
+    "minimumInkIoU": {"global": 0.87, "측정 눈금": 0.77, "근육 원섬유 마디": 0.93, "Z선과 전체 길이": 0.6}
+  },
+  {
+    "id": "2025-CSAT-biology2-Q14-F01",
+    "reference": "reference/05_관계·분기·과정도/분열·계통 분기수/대표_생명과학Ⅱ_2025-CSAT-biology2-Q14-F01.png",
+    "regions": {
+      "분류군": [0, 0, 225, 38],
+      "분기": [0, 38, 225, 145]
+    },
+    "minimumInkIoU": {"global": 0.8, "분류군": 0.67, "분기": 0.88}
+  },
+  {
+    "id": "2025-CSAT-biology2-Q15-F01",
+    "reference": "reference/17_염색체·유전자 위치/유전자 구간 위치도/대표_생명과학Ⅱ_2025-CSAT-biology2-Q15-F01.png",
+    "regions": {
+      "조절 부위": [0, 0, 196, 135],
+      "프로모터": [196, 0, 93, 135],
+      "유전자": [289, 0, 176, 135]
+    },
+    "minimumInkIoU": {"global": 0.82, "조절 부위": 0.72, "프로모터": 0.97, "유전자": 0.6}
+  },
+  {
+    "id": "2025-CSAT-chem1-Q02-F01",
+    "reference": "reference/22_원자·입자 모형/전자 껍질·원자와 이온/대표_화학Ⅰ_2025-CSAT-chem1-Q02-F01.png",
+    "regions": {
+      "shells": [0, 0, 261, 99],
+      "nucleus": [43, 50, 19, 19]
+    },
+    "minimumInkIoU": {"global": 0.76, "shells": 0.77, "nucleus": 0.82}
+  },
+  {
+    "id": "2025-CSAT-chem1-Q06-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅰ_2025-CSAT-chem1-Q06-F01.png",
+    "regions": {
+      "formula": [0, 80, 693, 40],
+      "outerLabels": [2, 1, 689, 166]
+    },
+    "minimumInkIoU": {"global": 0.62, "formula": 0.69, "outerLabels": 0.62}
+  },
+  {
+    "id": "2025-CSAT-earth1-Q03-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/고도·수심별 연직 분포선/대표_지구과학Ⅰ_2025-CSAT-earth1-Q03-F01.png",
+    "regions": {
+      "자료 영역": [115, 68, 278, 225],
+      "세로축": [0, 0, 115, 312],
+      "가로축": [115, 0, 290, 68]
+    },
+    "minimumInkIoU": {"global": 0.62, "자료 영역": 0.65, "세로축": 0.62, "가로축": 0.42}
+  },
+  {
+    "id": "2025-CSAT-kyungje-Q07-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_경제_2025-CSAT-kyungje-Q07-F01.png",
+    "regions": {
+      "observations": [162, 33, 284, 148],
+      "quantity": [158, 177, 244, 41],
+      "price": [106, 28, 58, 157]
+    },
+    "minimumInkIoU": {"global": 0.59, "observations": 0.59, "quantity": 0.75, "price": 0.78}
+  },
+  {
+    "id": "2025-CSAT-kyungje-Q20-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_경제_2025-CSAT-kyungje-Q20-F01.png",
+    "regions": {
+      "scenario1": [8, 42, 200, 202],
+      "scenario2": [271, 42, 200, 202],
+      "headings": [0, 2, 480, 34]
+    },
+    "minimumInkIoU": {"global": 0.47, "scenario1": 0.51, "scenario2": 0.42, "headings": 0.54}
+  },
+  {
+    "id": "2025-CSAT-physics1-Q10-F03",
+    "reference": "reference/01_데이터·함수·통계 그래프/계단형 상태 변화/대표_물리학Ⅰ_2025-CSAT-physics1-Q10-F03.png",
+    "regions": {
+      "trace": [81, 90, 263, 208],
+      "quantity": [1, 4, 79, 85],
+      "axisLabel": [326, 248, 79, 47]
+    },
+    "minimumInkIoU": {"global": 0.69, "trace": 0.72, "quantity": 0.59, "axisLabel": 0.47}
+  },
+  {
+    "id": "2025-CSAT-physics2-Q17-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/계단형 상태 변화/대표_물리학Ⅱ_2025-CSAT-physics2-Q17-F02.png",
+    "regions": {
+      "trace": [148, 70, 251, 188],
+      "quantity": [1, 14, 146, 85],
+      "axisLabel": [387, 178, 78, 47]
+    },
+    "minimumInkIoU": {"global": 0.58, "trace": 0.64, "quantity": 0.41, "axisLabel": 0.49}
+  },
+  {
+    "id": "2025-CSAT-saengwun-Q07-F01",
+    "reference": "reference/05_관계·분기·과정도/전제 결합·결론 도출/대표_생활과윤리_2025-CSAT-saengwun-Q07-F01.png",
+    "regions": {
+      "majorPremise": [8, 8, 309, 72],
+      "minorPremise": [352, 8, 308, 72],
+      "conclusion": [140, 114, 389, 71]
+    },
+    "minimumInkIoU": {"global": 0.45, "majorPremise": 0.5, "minorPremise": 0.44, "conclusion": 0.37}
+  },
+  {
+    "id": "2025-CSAT-segyeji-Q12-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_세계지리_2025-CSAT-segyeji-Q12-F01.png",
+    "regions": {
+      "trade": [77, 72, 297, 397],
+      "rankTable": [394, 72, 355, 397]
+    },
+    "minimumInkIoU": {"global": 0.6, "trade": 0.78, "rankTable": 0.65}
+  },
+  {
+    "id": "2025-CSAT-yulli-Q02-F01",
+    "reference": "reference/05_관계·분기·과정도/사상가 비판 방향망/대표_윤리와사상_2025-CSAT-yulli-Q02-F01.png",
+    "regions": {
+      "criticismNetwork": [0, 0, 383, 277],
+      "key": [410, 5, 242, 101],
+      "example": [410, 123, 242, 145]
+    },
+    "minimumInkIoU": {"global": 0.52, "criticismNetwork": 0.69, "key": 0.54, "example": 0.36}
+  },
+  {
+    "id": "2025-CSAT-yulli-Q06-F01",
+    "reference": "reference/19_집합·벤 영역/세 집합 벤 영역/대표_윤리와사상_2025-CSAT-yulli-Q06-F01.png",
+    "regions": {
+      "diagram": [0, 0, 247, 255],
+      "definitions": [312, 76, 233, 118],
+      "heading": [312, 56, 233, 26],
+      "legendSeparators": [334, 92, 7, 90]
+    },
+    "minimumInkIoU": {"global": 0.69, "diagram": 0.8, "definitions": 0.46, "heading": 0.64, "legendSeparators": 0.22}
+  },
+  {
+    "id": "2025-CSAT-yulli-Q20-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_윤리와사상_2025-CSAT-yulli-Q20-F01.png",
+    "regions": {
+      "cube": [46, 61, 211, 173],
+      "criteria": [324, 84, 395, 120],
+      "axisTitles": [0, 0, 306, 257]
+    },
+    "minimumInkIoU": {"global": 0.43, "cube": 0.57, "criteria": 0.34, "axisTitles": 0.51}
+  },
+  {
+    "id": "2025-JUN-biology1-Q13-F01",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2025-JUN-biology1-Q13-F01.png",
+    "regions": {
+      "측정 눈금": [0, 141, 333, 54],
+      "근육 원섬유 마디": [46, 52, 244, 90],
+      "Z선과 전체 길이": [0, 0, 333, 52]
+    },
+    "minimumInkIoU": {"global": 0.86, "측정 눈금": 0.73, "근육 원섬유 마디": 0.92, "Z선과 전체 길이": 0.61}
+  },
+  {
+    "id": "2025-JUN-chem1-Q07-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅰ_2025-JUN-chem1-Q07-F01.png",
+    "regions": {
+      "formula": [0, 66, 699, 40],
+      "outerLabels": [2, 1, 695, 160]
+    },
+    "minimumInkIoU": {"global": 0.64, "formula": 0.65, "outerLabels": 0.64}
+  },
+  {
+    "id": "2025-JUN-earth1-Q06-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/고도·수심별 연직 분포선/대표_지구과학Ⅰ_2025-JUN-earth1-Q06-F01.png",
+    "regions": {
+      "자료 영역": [105, 68, 321, 248],
+      "세로축": [0, 0, 105, 327],
+      "가로축": [105, 0, 333, 68]
+    },
+    "minimumInkIoU": {"global": 0.67, "자료 영역": 0.7, "세로축": 0.67, "가로축": 0.45}
+  },
+  {
+    "id": "2025-JUN-saengwun-Q02-F01",
+    "reference": "reference/05_관계·분기·과정도/전제 결합·결론 도출/대표_생활과윤리_2025-JUN-saengwun-Q02-F01.png",
+    "regions": {
+      "majorPremise": [10, 10, 308, 66],
+      "minorPremise": [354, 10, 308, 66],
+      "conclusion": [124, 116, 424, 67]
+    },
+    "minimumInkIoU": {"global": 0.47, "majorPremise": 0.2, "minorPremise": 0.38, "conclusion": 0.68}
+  },
+  {
+    "id": "2025-JUN-saengwun-Q09-F01",
+    "reference": "reference/19_집합·벤 영역/세 집합 벤 영역/대표_생활과윤리_2025-JUN-saengwun-Q09-F01.png",
+    "regions": {
+      "diagram": [0, 0, 249, 255],
+      "definitions": [313, 78, 233, 116],
+      "heading": [313, 56, 233, 26],
+      "legendSeparators": [337, 93, 8, 90]
+    },
+    "minimumInkIoU": {"global": 0.76, "diagram": 0.84, "definitions": 0.54, "heading": 0.73, "legendSeparators": 0.38}
+  },
+  {
+    "id": "2025-JUN-yulli-Q07-F01",
+    "reference": "reference/19_집합·벤 영역/두 집합 벤 영역/대표_윤리와사상_2025-JUN-yulli-Q07-F01.png",
+    "regions": {
+      "diagram": [0, 0, 306, 173],
+      "definitions": [365, 40, 229, 109],
+      "heading": [365, 20, 229, 26]
+    },
+    "minimumInkIoU": {"global": 0.78, "diagram": 0.82, "definitions": 0.66, "heading": 0.73}
+  },
+  {
+    "id": "2025-SEP-biology1-Q11-F01",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2025-SEP-biology1-Q11-F01.png",
+    "regions": {
+      "측정 눈금": [0, 107, 315, 46],
+      "근육 원섬유 마디": [49, 43, 224, 66],
+      "Z선과 전체 길이": [0, 0, 315, 43]
+    },
+    "minimumInkIoU": {"global": 0.83, "측정 눈금": 0.63, "근육 원섬유 마디": 0.96, "Z선과 전체 길이": 0.46}
+  },
+  {
+    "id": "2025-SEP-biology2-Q09-F01",
+    "reference": "reference/17_염색체·유전자 위치/유전자 구간 위치도/대표_생명과학Ⅱ_2025-SEP-biology2-Q09-F01.png",
+    "regions": {
+      "조절 부위": [0, 0, 250, 63],
+      "프로모터": [250, 0, 102, 63],
+      "유전자": [352, 0, 119, 63]
+    },
+    "minimumInkIoU": {"global": 0.69, "조절 부위": 0.58, "프로모터": 0.82, "유전자": 0.8}
+  },
+  {
+    "id": "2025-SEP-biology2-Q12-F02",
+    "reference": "reference/05_관계·분기·과정도/분열·계통 분기수/대표_생명과학Ⅱ_2025-SEP-biology2-Q12-F02.png",
+    "regions": {
+      "분류군": [0, 0, 162, 36],
+      "분기": [0, 36, 162, 99]
+    },
+    "minimumInkIoU": {"global": 0.8, "분류군": 0.71, "분기": 0.88}
+  },
+  {
+    "id": "2025-SEP-chem1-Q11-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅰ_2025-SEP-chem1-Q11-F01.png",
+    "regions": {
+      "formula": [0, 64, 672, 36],
+      "outerLabels": [2, 1, 668, 157]
+    },
+    "minimumInkIoU": {"global": 0.63, "formula": 0.63, "outerLabels": 0.63}
+  },
+  {
+    "id": "2025-SEP-chem2-Q05-F01",
+    "reference": "reference/16_분자·화학 결합/구조식 반응 전후 배치/대표_화학Ⅱ_2025-SEP-chem2-Q05-F01.png",
+    "regions": {
+      "reactants": [6, 5, 239, 133],
+      "products": [307, 5, 245, 133]
+    },
+    "minimumInkIoU": {"global": 0.59, "reactants": 0.66, "products": 0.54}
+  },
+  {
+    "id": "2025-SEP-earth1-Q20-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/파형·주기 곡선/대표_지구과학Ⅰ_2025-SEP-earth1-Q20-F01.png",
+    "regions": {
+      "자료 영역": [139, 9, 351, 316],
+      "세로축": [0, 0, 139, 402],
+      "가로축": [139, 325, 371, 77]
+    },
+    "minimumInkIoU": {"global": 0.62, "자료 영역": 0.61, "세로축": 0.43, "가로축": 0.73}
+  },
+  {
+    "id": "2025-SEP-hangukji-Q18-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_한국지리_2025-SEP-hangukji-Q18-F01.png",
+    "regions": {
+      "points": [64, 38, 210, 279],
+      "category": [65, 317, 226, 49]
+    },
+    "minimumInkIoU": {"global": 0.65, "points": 0.75, "category": 0.62}
+  },
+  {
+    "id": "2025-SEP-hangukji-Q20-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_한국지리_2025-SEP-hangukji-Q20-F01.png",
+    "regions": {
+      "series": [64, 78, 312, 276],
+      "endLabels": [375, 68, 57, 282]
+    },
+    "minimumInkIoU": {"global": 0.59, "series": 0.67, "endLabels": 0.49}
+  },
+  {
+    "id": "2025-SEP-physics1-Q18-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/계단형 상태 변화/대표_물리학Ⅰ_2025-SEP-physics1-Q18-F02.png",
+    "regions": {
+      "trace": [66, 74, 187, 122],
+      "quantity": [1, 0, 64, 85],
+      "axisLabel": [273, 114, 79, 47]
+    },
+    "minimumInkIoU": {"global": 0.55, "trace": 0.62, "quantity": 0.39, "axisLabel": 0.3}
+  },
+  {
+    "id": "2025-SEP-saengwun-Q07-F01",
+    "reference": "reference/05_관계·분기·과정도/전제 결합·결론 도출/대표_생활과윤리_2025-SEP-saengwun-Q07-F01.png",
+    "regions": {
+      "majorPremise": [8, 7, 302, 65],
+      "minorPremise": [344, 7, 302, 65],
+      "conclusion": [151, 111, 351, 65]
+    },
+    "minimumInkIoU": {"global": 0.61, "majorPremise": 0.51, "minorPremise": 0.52, "conclusion": 0.62}
+  },
+  {
+    "id": "2025-SEP-saengwun-Q20-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_생활과윤리_2025-SEP-saengwun-Q20-F01.png",
+    "regions": {
+      "cube": [47, 62, 205, 168],
+      "criteria": [312, 54, 412, 168],
+      "axisTitles": [0, 0, 297, 253]
+    },
+    "minimumInkIoU": {"global": 0.38, "cube": 0.57, "criteria": 0.29, "axisTitles": 0.54}
+  },
+  {
+    "id": "2025-SEP-sahoe-Q10-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_사회·문화_2025-SEP-sahoe-Q10-F01.png",
+    "regions": {
+      "classBars": [10, 42, 594, 140],
+      "legend": [655, 97, 51, 85]
+    },
+    "minimumInkIoU": {"global": 0.71, "classBars": 0.82, "legend": 0.75}
+  },
+  {
+    "id": "2025-SEP-segyeji-Q17-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2025-SEP-segyeji-Q17-F01.png",
+    "regions": {
+      "plot": [59, 7, 553, 181],
+      "categories": [0, 7, 59, 181],
+      "legend": [58, 221, 556, 64]
+    },
+    "minimumInkIoU": {"global": 0.72, "plot": 0.84, "categories": 0.66, "legend": 0.34}
+  },
+  {
+    "id": "2025-SEP-yulli-Q20-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_윤리와사상_2025-SEP-yulli-Q20-F01.png",
+    "regions": {
+      "cube": [44, 59, 206, 169],
+      "criteria": [318, 107, 392, 114],
+      "axisTitles": [0, 0, 296, 251]
+    },
+    "minimumInkIoU": {"global": 0.55, "cube": 0.57, "criteria": 0.53, "axisTitles": 0.5}
+  },
+  {
+    "id": "2026-CSAT-biology1-Q15-F01",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2026-CSAT-biology1-Q15-F01.png",
+    "regions": {
+      "측정 눈금": [0, 121, 306, 56],
+      "근육 원섬유 마디": [48, 44, 214, 77],
+      "Z선과 전체 길이": [0, 0, 306, 44]
+    },
+    "minimumInkIoU": {"global": 0.83, "측정 눈금": 0.7, "근육 원섬유 마디": 0.92, "Z선과 전체 길이": 0.55}
+  },
+  {
+    "id": "2026-CSAT-biology2-Q13-F01",
+    "reference": "reference/17_염색체·유전자 위치/유전자 구간 위치도/대표_생명과학Ⅱ_2026-CSAT-biology2-Q13-F01.png",
+    "regions": {
+      "조절 부위": [0, 0, 249, 63],
+      "프로모터": [249, 0, 113, 63],
+      "유전자": [362, 0, 148, 63]
+    },
+    "minimumInkIoU": {"global": 0.73, "조절 부위": 0.81, "프로모터": 0.71, "유전자": 0.63}
+  },
+  {
+    "id": "2026-CSAT-chem1-Q03-F01",
+    "reference": "reference/22_원자·입자 모형/전자 껍질·원자와 이온/대표_화학Ⅰ_2026-CSAT-chem1-Q03-F01.png",
+    "regions": {
+      "shells": [0, 0, 159, 109],
+      "labels": [0, 109, 159, 62]
+    },
+    "minimumInkIoU": {"global": 0.77, "shells": 0.8, "labels": 0.57}
+  },
+  {
+    "id": "2026-CSAT-chem1-Q06-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅰ_2026-CSAT-chem1-Q06-F01.png",
+    "regions": {
+      "formula": [0, 7, 429, 40],
+      "outerLabels": [2, 1, 425, 106]
+    },
+    "minimumInkIoU": {"global": 0.51, "formula": 0.48, "outerLabels": 0.51}
+  },
+  {
+    "id": "2026-CSAT-chem2-Q11-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅱ_2026-CSAT-chem2-Q11-F01.png",
+    "regions": {
+      "formula": [0, 50, 171, 31],
+      "outerLabels": [2, 1, 167, 130]
+    },
+    "minimumInkIoU": {"global": 0.73, "formula": 0.66, "outerLabels": 0.7}
+  },
+  {
+    "id": "2026-CSAT-earth2-Q08-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/고도·수심별 연직 분포선/대표_지구과학Ⅱ_2026-CSAT-earth2-Q08-F01.png",
+    "regions": {
+      "자료 영역": [106, 26, 270, 245],
+      "세로축": [0, 0, 106, 312],
+      "가로축": [106, 271, 281, 41]
+    },
+    "minimumInkIoU": {"global": 0.71, "자료 영역": 0.79, "세로축": 0.45, "가로축": 0.81}
+  },
+  {
+    "id": "2026-CSAT-saengwun-Q07-F01",
+    "reference": "reference/05_관계·분기·과정도/사상가 비판 방향망/대표_생활과윤리_2026-CSAT-saengwun-Q07-F01.png",
+    "regions": {
+      "criticismNetwork": [0, 0, 382, 215],
+      "key": [432, 8, 196, 72],
+      "example": [432, 91, 196, 115]
+    },
+    "minimumInkIoU": {"global": 0.54, "criticismNetwork": 0.75, "key": 0.44, "example": 0.37}
+  },
+  {
+    "id": "2026-CSAT-segyeji-Q05-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2026-CSAT-segyeji-Q05-F01.png",
+    "regions": {
+      "plot": [59, 7, 588, 172],
+      "categories": [0, 7, 59, 172],
+      "legend": [177, 207, 345, 37]
+    },
+    "minimumInkIoU": {"global": 0.64, "plot": 0.76, "categories": 0.41, "legend": 0.57}
+  },
+  {
+    "id": "2026-JUN-biology1-Q15-F01",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2026-JUN-biology1-Q15-F01.png",
+    "regions": {
+      "측정 눈금": [0, 107, 309, 55],
+      "근육 원섬유 마디": [41, 46, 228, 63],
+      "Z선과 전체 길이": [0, 0, 309, 46]
+    },
+    "minimumInkIoU": {"global": 0.8, "측정 눈금": 0.65, "근육 원섬유 마디": 0.93, "Z선과 전체 길이": 0.36}
+  },
+  {
+    "id": "2026-JUN-kyungje-Q17-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_경제_2026-JUN-kyungje-Q17-F01.png",
+    "regions": {
+      "quantities": [50, 202, 186, 39],
+      "prices": [19, 46, 35, 111],
+      "states": [52, 59, 179, 150]
+    },
+    "minimumInkIoU": {"global": 0.48, "quantities": 0.61, "prices": 0.68, "states": 0.77}
+  },
+  {
+    "id": "2026-JUN-physics1-Q18-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/계단형 상태 변화/대표_물리학Ⅰ_2026-JUN-physics1-Q18-F02.png",
+    "regions": {
+      "trace": [57, 62, 298, 180],
+      "quantity": [1, 12, 55, 85],
+      "axisLabel": [334, 200, 79, 47]
+    },
+    "minimumInkIoU": {"global": 0.66, "trace": 0.63, "quantity": 0.69, "axisLabel": 0.69}
+  },
+  {
+    "id": "2026-JUN-saengwun-Q10-F01",
+    "reference": "reference/19_집합·벤 영역/세 집합 벤 영역/대표_생활과윤리_2026-JUN-saengwun-Q10-F01.png",
+    "regions": {
+      "diagram": [0, 0, 248, 253],
+      "definitions": [320, 76, 241, 118],
+      "heading": [320, 55, 241, 26]
+    },
+    "minimumInkIoU": {"global": 0.74, "diagram": 0.78, "definitions": 0.62, "heading": 0.77}
+  },
+  {
+    "id": "2026-JUN-saengwun-Q18-F01",
+    "reference": "reference/05_관계·분기·과정도/전제 결합·결론 도출/대표_생활과윤리_2026-JUN-saengwun-Q18-F01.png",
+    "regions": {
+      "majorPremise": [9, 9, 305, 85],
+      "minorPremise": [348, 9, 305, 85],
+      "conclusion": [42, 123, 579, 66]
+    },
+    "minimumInkIoU": {"global": 0.56, "majorPremise": 0.58, "minorPremise": 0.57, "conclusion": 0.41}
+  },
+  {
+    "id": "2026-JUN-yulli-Q11-F01",
+    "reference": "reference/19_집합·벤 영역/두 집합 벤 영역/대표_윤리와사상_2026-JUN-yulli-Q11-F01.png",
+    "regions": {
+      "diagram": [0, 0, 330, 170],
+      "definitions": [366, 45, 213, 97],
+      "heading": [366, 24, 213, 26]
+    },
+    "minimumInkIoU": {"global": 0.81, "diagram": 0.87, "definitions": 0.61, "heading": 0.53}
+  },
+  {
+    "id": "2026-JUN-yulli-Q20-F01",
+    "reference": "reference/24_정성 비교·입장 축/세 기준 강약과 입장 후보점/대표_윤리와사상_2026-JUN-yulli-Q20-F01.png",
+    "regions": {
+      "cube": [41, 54, 197, 161],
+      "criteria": [272, 66, 454, 106],
+      "axisTitles": [0, 0, 280, 238]
+    },
+    "minimumInkIoU": {"global": 0.39, "cube": 0.61, "criteria": 0.26, "axisTitles": 0.53}
+  },
+  {
+    "id": "2026-SEP-biology1-Q14-F01",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2026-SEP-biology1-Q14-F01.png",
+    "regions": {
+      "측정 눈금": [0, 126, 336, 57],
+      "근육 원섬유 마디": [45, 49, 246, 77],
+      "Z선과 전체 길이": [0, 0, 336, 49]
+    },
+    "minimumInkIoU": {"global": 0.89, "측정 눈금": 0.73, "근육 원섬유 마디": 0.97, "Z선과 전체 길이": 0.68}
+  },
+  {
+    "id": "2026-SEP-biology2-Q12-F01",
+    "reference": "reference/05_관계·분기·과정도/분열·계통 분기수/대표_생명과학Ⅱ_2026-SEP-biology2-Q12-F01.png",
+    "regions": {
+      "분류군": [0, 0, 234, 41],
+      "분기": [0, 41, 234, 148]
+    },
+    "minimumInkIoU": {"global": 0.77, "분류군": 0.56, "분기": 0.9}
+  },
+  {
+    "id": "2026-SEP-biology2-Q15-F01",
+    "reference": "reference/17_염색체·유전자 위치/유전자 구간 위치도/대표_생명과학Ⅱ_2026-SEP-biology2-Q15-F01.png",
+    "regions": {
+      "조절 부위": [0, 0, 149, 141],
+      "프로모터": [149, 0, 98, 141],
+      "유전자": [247, 0, 140, 141]
+    },
+    "minimumInkIoU": {"global": 0.87, "조절 부위": 0.82, "프로모터": 0.96, "유전자": 0.69}
+  },
+  {
+    "id": "2026-SEP-chem1-Q02-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅰ_2026-SEP-chem1-Q02-F01.png",
+    "regions": {
+      "formula": [0, 7, 176, 40],
+      "outerLabels": [2, 1, 200, 103]
+    },
+    "minimumInkIoU": {"global": 0.67, "formula": 0.67, "outerLabels": 0.67}
+  },
+  {
+    "id": "2026-SEP-chem1-Q03-F01",
+    "reference": "reference/22_원자·입자 모형/전자 껍질·원자와 이온/대표_화학Ⅰ_2026-SEP-chem1-Q03-F01.png",
+    "regions": {
+      "shells": [0, 0, 408, 154],
+      "labels": [0, 154, 408, 59]
+    },
+    "minimumInkIoU": {"global": 0.8, "shells": 0.83, "labels": 0.44}
+  },
+  {
+    "id": "2026-SEP-saengwun-Q05-F01",
+    "reference": "reference/05_관계·분기·과정도/사상가 비판 방향망/대표_생활과윤리_2026-SEP-saengwun-Q05-F01.png",
+    "regions": {
+      "criticismNetwork": [0, 0, 382, 215],
+      "key": [432, 8, 196, 72],
+      "example": [432, 91, 196, 115]
+    },
+    "minimumInkIoU": {"global": 0.54, "criticismNetwork": 0.75, "key": 0.44, "example": 0.37}
+  },
+  {
+    "id": "2026-SEP-saengwun-Q14-F01",
+    "reference": "reference/19_집합·벤 영역/세 집합 벤 영역/대표_생활과윤리_2026-SEP-saengwun-Q14-F01.png",
+    "regions": {
+      "diagram": [0, 0, 248, 255],
+      "definitions": [320, 76, 241, 118],
+      "heading": [320, 55, 241, 26]
+    },
+    "minimumInkIoU": {"global": 0.77, "diagram": 0.82, "definitions": 0.61, "heading": 0.78}
+  },
+  {
+    "id": "2026-SEP-saengwun-Q19-F01",
+    "reference": "reference/19_집합·벤 영역/두 집합 벤 영역/대표_생활과윤리_2026-SEP-saengwun-Q19-F01.png",
+    "regions": {
+      "diagram": [0, 0, 331, 170],
+      "definitions": [374, 46, 213, 96],
+      "heading": [374, 26, 213, 26]
+    },
+    "minimumInkIoU": {"global": 0.76, "diagram": 0.82, "definitions": 0.58, "heading": 0.4}
+  },
+  {
+    "id": "2026-SEP-segyeji-Q08-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2026-SEP-segyeji-Q08-F01.png",
+    "regions": {
+      "plot": [133, 8, 584, 225],
+      "categories": [0, 8, 133, 225],
+      "legend": [311, 264, 215, 31]
+    },
+    "minimumInkIoU": {"global": 0.83, "plot": 0.91, "categories": 0.35, "legend": 0.86}
+  },
+  {
+    "id": "2026-SEP-segyeji-Q15-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수 좌표의 변화 경로/대표_세계지리_2026-SEP-segyeji-Q15-F01.png",
+    "regions": {
+      "rates": [50, 71, 285, 269],
+      "key": [196, 78, 131, 58]
+    },
+    "minimumInkIoU": {"global": 0.67, "rates": 0.76, "key": 0.62}
+  },
+  {
+    "id": "2027-CSAT-biology1-Q15-F01",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2027-CSAT-biology1-Q15-F01.png",
+    "regions": {
+      "측정 눈금": [0, 101, 294, 55],
+      "근육 원섬유 마디": [41, 44, 212, 58],
+      "Z선과 전체 길이": [0, 0, 294, 44]
+    },
+    "minimumInkIoU": {"global": 0.77, "측정 눈금": 0.38, "근육 원섬유 마디": 0.93, "Z선과 전체 길이": 0.42}
+  },
+  {
+    "id": "2027-CSAT-biology2-Q17-F01",
+    "reference": "reference/17_염색체·유전자 위치/유전자 구간 위치도/대표_생명과학Ⅱ_2027-CSAT-biology2-Q17-F01.png",
+    "regions": {
+      "조절 부위": [0, 0, 237, 63],
+      "프로모터": [237, 0, 113, 63],
+      "유전자": [350, 0, 151, 63]
+    },
+    "minimumInkIoU": {"global": 0.88, "조절 부위": 0.87, "프로모터": 0.97, "유전자": 0.67}
+  },
+  {
+    "id": "2027-CSAT-chem2-Q14-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅱ_2027-CSAT-chem2-Q14-F01.png",
+    "regions": {
+      "formula": [34, 68, 189, 33],
+      "outerLabels": [2, 1, 254, 157]
+    },
+    "minimumInkIoU": {"global": 0.5, "formula": 0.76, "outerLabels": 0.5}
+  },
+  {
+    "id": "2027-CSAT-earth1-Q06-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/고도·수심별 연직 분포선/대표_지구과학Ⅰ_2027-CSAT-earth1-Q06-F02.png",
+    "regions": {
+      "자료 영역": [118, 62, 257, 176],
+      "세로축": [0, 0, 118, 294],
+      "가로축": [118, 0, 272, 62]
+    },
+    "minimumInkIoU": {"global": 0.6, "자료 영역": 0.67, "세로축": 0.56, "가로축": 0.48}
+  },
+  {
+    "id": "2027-CSAT-kyungje-Q04-F01",
+    "reference": "reference/09_경제 모형·제약 곡선/균형점 후보·이동 경로/대표_경제_2027-CSAT-kyungje-Q04-F01.png",
+    "regions": {
+      "states": [95, 41, 119, 151],
+      "axes": [33, 214, 269, 41],
+      "guides": [54, 25, 228, 194]
+    },
+    "minimumInkIoU": {"global": 0.66, "states": 0.62, "axes": 0.6, "guides": 0.73}
+  },
+  {
+    "id": "2027-CSAT-physics1-Q14-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/계단형 상태 변화/대표_물리학Ⅰ_2027-CSAT-physics1-Q14-F02.png",
+    "regions": {
+      "trace": [134, 72, 233, 152],
+      "quantity": [1, 9, 132, 85],
+      "axisLabel": [326, 182, 79, 47]
+    },
+    "minimumInkIoU": {"global": 0.63, "trace": 0.67, "quantity": 0.45, "axisLabel": 0.6}
+  },
+  {
+    "id": "2027-CSAT-physics1-Q17-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/계단형 상태 변화/대표_물리학Ⅰ_2027-CSAT-physics1-Q17-F02.png",
+    "regions": {
+      "trace": [78, 53, 259, 216],
+      "quantity": [1, 3, 76, 85],
+      "axisLabel": [298, 227, 79, 47]
+    },
+    "minimumInkIoU": {"global": 0.62, "trace": 0.68, "quantity": 0.42, "axisLabel": 0.66}
+  },
+  {
+    "id": "2027-CSAT-segyeji-Q03-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2027-CSAT-segyeji-Q03-F01.png",
+    "regions": {
+      "plot": [57, 8, 493, 152],
+      "categories": [0, 8, 57, 152],
+      "legend": [78, 196, 437, 37]
+    },
+    "minimumInkIoU": {"global": 0.82, "plot": 0.92, "categories": 0.59, "legend": 0.56}
+  },
+  {
+    "id": "2027-CSAT-segyeji-Q12-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_세계지리_2027-CSAT-segyeji-Q12-F01.png",
+    "regions": {
+      "rural": [61, 62, 259, 258],
+      "seniors": [400, 62, 229, 258]
+    },
+    "minimumInkIoU": {"global": 0.57, "rural": 0.59, "seniors": 0.58}
+  },
+  {
+    "id": "2027-JUN-biology1-Q19-F01",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2027-JUN-biology1-Q19-F01.png",
+    "regions": {
+      "측정 눈금": [0, 165, 312, 54],
+      "근육 원섬유 마디": [46, 88, 218, 77],
+      "Z선과 전체 길이": [0, 0, 312, 88]
+    },
+    "minimumInkIoU": {"global": 0.74, "측정 눈금": 0.12, "근육 원섬유 마디": 0.97, "Z선과 전체 길이": 0.42}
+  },
+  {
+    "id": "2027-JUN-biology2-Q15-F01",
+    "reference": "reference/17_염색체·유전자 위치/유전자 구간 위치도/대표_생명과학Ⅱ_2027-JUN-biology2-Q15-F01.png",
+    "regions": {
+      "조절 부위": [0, 0, 196, 135],
+      "프로모터": [196, 0, 105, 135],
+      "유전자": [301, 0, 134, 135]
+    },
+    "minimumInkIoU": {"global": 0.79, "조절 부위": 0.81, "프로모터": 0.81, "유전자": 0.74}
+  },
+  {
+    "id": "2027-JUN-chem1-Q02-F01",
+    "reference": "reference/22_원자·입자 모형/전자 껍질·원자와 이온/대표_화학Ⅰ_2027-JUN-chem1-Q02-F01.png",
+    "regions": {
+      "shells": [0, 0, 261, 125],
+      "labels": [0, 125, 261, 58]
+    },
+    "minimumInkIoU": {"global": 0.78, "shells": 0.81, "labels": 0.63}
+  },
+  {
+    "id": "2027-JUN-chem1-Q06-F01",
+    "reference": "reference/16_분자·화학 결합/구조식·원자 연결/대표_화학Ⅰ_2027-JUN-chem1-Q06-F01.png",
+    "regions": {
+      "formula": [0, 69, 675, 36],
+      "outerLabels": [2, 1, 671, 163]
+    },
+    "minimumInkIoU": {"global": 0.62, "formula": 0.64, "outerLabels": 0.62}
+  },
+  {
+    "id": "2027-JUN-physics2-Q11-F03",
+    "reference": "reference/01_데이터·함수·통계 그래프/계단형 상태 변화/대표_물리학Ⅱ_2027-JUN-physics2-Q11-F03.png",
+    "regions": {
+      "trace": [44, 49, 130, 175],
+      "quantity": [1, 4, 42, 85],
+      "axisLabel": [145, 133, 77, 47]
+    },
+    "minimumInkIoU": {"global": 0.51, "trace": 0.5, "quantity": 0.27, "axisLabel": 0.46}
+  },
+  {
+    "id": "2027-JUN-segyeji-Q05-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2027-JUN-segyeji-Q05-F01.png",
+    "regions": {
+      "plot": [61, 9, 554, 226],
+      "categories": [0, 9, 61, 227],
+      "legend": [61, 270, 566, 58],
+      "percentUnit": [632, 239, 42, 29],
+      "year": [603, 295, 71, 36]
+    },
+    "minimumInkIoU": {"global": 0.75, "plot": 0.82, "categories": 0.42, "legend": 0.54, "percentUnit": 0.70, "year": 0.55}
+  },
+  {
+    "id": "2027-JUN-segyeji-Q07-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2027-JUN-segyeji-Q07-F01.png",
+    "regions": {
+      "plot": [57, 8, 554, 173],
+      "categories": [0, 8, 57, 173],
+      "legend": [56, 215, 553, 58]
+    },
+    "minimumInkIoU": {"global": 0.77, "plot": 0.87, "categories": 0.67, "legend": 0.32}
+  },
+  {
+    "id": "2027-SEP-biology1-Q09-F01",
+    "reference": "reference/15_생물 구조·기관/근육 원섬유 마디/대표_생명과학Ⅰ_2027-SEP-biology1-Q09-F01.png",
+    "regions": {
+      "측정 눈금": [0, 100, 291, 56],
+      "근육 원섬유 마디": [42, 43, 212, 58],
+      "Z선과 전체 길이": [0, 0, 291, 43]
+    },
+    "minimumInkIoU": {"global": 0.76, "측정 눈금": 0.19, "근육 원섬유 마디": 0.94, "Z선과 전체 길이": 0.56}
+  },
+  {
+    "id": "2027-SEP-biology2-Q14-F01",
+    "reference": "reference/05_관계·분기·과정도/분열·계통 분기수/대표_생명과학Ⅱ_2027-SEP-biology2-Q14-F01.png",
+    "regions": {
+      "분류군": [0, 0, 234, 45],
+      "분기": [0, 45, 234, 144]
+    },
+    "minimumInkIoU": {"global": 0.72, "분류군": 0.58, "분기": 0.84}
+  },
+  {
+    "id": "2027-SEP-biology2-Q16-F01",
+    "reference": "reference/17_염색체·유전자 위치/유전자 구간 위치도/대표_생명과학Ⅱ_2027-SEP-biology2-Q16-F01.png",
+    "regions": {
+      "조절 부위": [0, 0, 196, 135],
+      "프로모터": [196, 0, 105, 135],
+      "유전자": [301, 0, 134, 135]
+    },
+    "minimumInkIoU": {"global": 0.79, "조절 부위": 0.79, "프로모터": 0.81, "유전자": 0.76}
+  },
+  {
+    "id": "2027-SEP-earth1-Q18-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/파형·주기 곡선/대표_지구과학Ⅰ_2027-SEP-earth1-Q18-F02.png",
+    "regions": {
+      "자료 영역": [140, 12, 286, 210],
+      "세로축": [0, 0, 140, 294],
+      "가로축": [140, 222, 298, 72]
+    },
+    "minimumInkIoU": {"global": 0.58, "자료 영역": 0.64, "세로축": 0.46, "가로축": 0.66}
+  },
+  {
+    "id": "2027-SEP-earth2-Q17-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/고도·수심별 연직 분포선/대표_지구과학Ⅱ_2027-SEP-earth2-Q17-F01.png",
+    "regions": {
+      "자료 영역": [94, 61, 258, 196],
+      "세로축": [0, 0, 94, 336],
+      "가로축": [94, 258, 308, 78]
+    },
+    "minimumInkIoU": {"global": 0.63, "자료 영역": 0.87, "세로축": 0.61, "가로축": 0.46}
+  },
+  {
+    "id": "2027-SEP-saengwun-Q11-F01",
+    "reference": "reference/19_집합·벤 영역/세 집합 벤 영역/대표_생활과윤리_2027-SEP-saengwun-Q11-F01.png",
+    "regions": {
+      "diagram": [0, 0, 248, 255],
+      "definitions": [316, 66, 248, 140],
+      "heading": [316, 46, 248, 26]
+    },
+    "minimumInkIoU": {"global": 0.71, "diagram": 0.8, "definitions": 0.58, "heading": 0.43}
+  },
+  {
+    "id": "2027-SEP-sahoe-Q10-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_사회·문화_2027-SEP-sahoe-Q10-F01.png",
+    "regions": {
+      "bars": [8, 6, 432, 350],
+      "legend": [456, 252, 240, 104],
+      "categories": [8, 356, 430, 62]
+    },
+    "minimumInkIoU": {"global": 0.67, "bars": 0.75, "legend": 0.61, "categories": 0.42}
+  },
+  {
+    "id": "2027-SEP-segyeji-Q10-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2027-SEP-segyeji-Q10-F01.png",
+    "regions": {
+      "plot": [74, 40, 491, 153],
+      "categories": [0, 40, 74, 153],
+      "legend": [143, 225, 337, 30]
+    },
+    "minimumInkIoU": {"global": 0.59, "plot": 0.62, "categories": 0.59, "legend": 0.69}
+  },
+  {
+    "id": "2027-CSAT-kyungje-Q14-T01",
+    "reference": "reference/03_자료표/수입·지출 및 수취·지급 내역표/대표_경제_2027-CSAT-kyungje-Q14-T01.png",
+    "regions": {"table": [5, 42, 724, 196], "caption": [0, 0, 735, 42]},
+    "minimumInkIoU": {"global": 0.53}
+  },
+  {
+    "id": "2027-JUN-kyungje-Q19-T01",
+    "reference": "reference/03_자료표/수입·지출 및 수취·지급 내역표/대표_경제_2027-JUN-kyungje-Q19-T01.png",
+    "regions": {"table": [5, 36, 724, 353], "caption": [0, 0, 735, 36]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2023-CSAT-kyungje-Q03-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2023-CSAT-kyungje-Q03-T01.png",
+    "regions": {"table": [7, 36, 766, 213], "caption": [0, 0, 780, 36]},
+    "minimumInkIoU": {"global": 0.5}
+  },
+  {
+    "id": "2023-CSAT-kyungje-Q17-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2023-CSAT-kyungje-Q17-T01.png",
+    "regions": {"table": [7, 6, 766, 86]},
+    "minimumInkIoU": {"global": 0.41}
+  },
+  {
+    "id": "2023-JUN-kyungje-Q16-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2023-JUN-kyungje-Q16-T01.png",
+    "regions": {"table": [6, 6, 724, 129]},
+    "minimumInkIoU": {"global": 0.39}
+  },
+  {
+    "id": "2023-SEP-kyungje-Q12-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2023-SEP-kyungje-Q12-T01.png",
+    "regions": {"table": [6, 36, 723, 128], "caption": [0, 0, 735, 36]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2023-SEP-kyungje-Q16-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2023-SEP-kyungje-Q16-T01.png",
+    "regions": {"table": [4, 4, 723, 171]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2023-SEP-kyungje-Q18-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2023-SEP-kyungje-Q18-T01.png",
+    "regions": {"table": [7, 7, 765, 171]},
+    "minimumInkIoU": {"global": 0.44}
+  },
+  {
+    "id": "2024-CSAT-kyungje-Q07-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2024-CSAT-kyungje-Q07-T01.png",
+    "regions": {"table": [6, 3, 724, 169]},
+    "minimumInkIoU": {"global": 0.41}
+  },
+  {
+    "id": "2024-CSAT-kyungje-Q08-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2024-CSAT-kyungje-Q08-T01.png",
+    "regions": {"table": [6, 36, 724, 127], "caption": [0, 0, 735, 36]},
+    "minimumInkIoU": {"global": 0.55}
+  },
+  {
+    "id": "2024-CSAT-kyungje-Q12-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2024-CSAT-kyungje-Q12-T01.png",
+    "regions": {"table": [7, 6, 767, 127]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2024-CSAT-kyungje-Q16-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2024-CSAT-kyungje-Q16-T01.png",
+    "regions": {"table": [7, 5, 767, 127]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2024-SEP-kyungje-Q11-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2024-SEP-kyungje-Q11-T01.png",
+    "regions": {"table": [7, 36, 767, 128], "caption": [0, 0, 780, 36]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2024-SEP-kyungje-Q13-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2024-SEP-kyungje-Q13-T01.png",
+    "regions": {"table": [6, 35, 724, 214], "caption": [0, 0, 735, 35]},
+    "minimumInkIoU": {"global": 0.59}
+  },
+  {
+    "id": "2025-CSAT-kyungje-Q17-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2025-CSAT-kyungje-Q17-T01.png",
+    "regions": {"table": [6, 5, 724, 118]},
+    "minimumInkIoU": {"global": 0.44}
+  },
+  {
+    "id": "2025-CSAT-kyungje-Q18-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2025-CSAT-kyungje-Q18-T01.png",
+    "regions": {"table": [6, 5, 724, 121]},
+    "minimumInkIoU": {"global": 0.39}
+  },
+  {
+    "id": "2025-JUN-kyungje-Q03-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2025-JUN-kyungje-Q03-T01.png",
+    "regions": {"table": [6, 36, 724, 214], "caption": [0, 0, 735, 36]},
+    "minimumInkIoU": {"global": 0.55}
+  },
+  {
+    "id": "2025-JUN-kyungje-Q11-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2025-JUN-kyungje-Q11-T01.png",
+    "regions": {"table": [7, 5, 767, 171]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2025-JUN-kyungje-Q16-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2025-JUN-kyungje-Q16-T01.png",
+    "regions": {"table": [6, 35, 724, 154], "caption": [0, 0, 735, 35]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2025-JUN-kyungje-Q17-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2025-JUN-kyungje-Q17-T01.png",
+    "regions": {"table": [6, 37, 724, 128], "caption": [0, 0, 735, 37]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2025-SEP-kyungje-Q16-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2025-SEP-kyungje-Q16-T01.png",
+    "regions": {"table": [5, 31, 295, 184], "caption": [0, 0, 305, 31]},
+    "minimumInkIoU": {"global": 0.44}
+  },
+  {
+    "id": "2026-CSAT-kyungje-Q11-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2026-CSAT-kyungje-Q11-T01.png",
+    "regions": {"table": [7, 38, 767, 146], "caption": [0, 0, 780, 38]},
+    "minimumInkIoU": {"global": 0.46}
+  },
+  {
+    "id": "2026-CSAT-kyungje-Q14-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2026-CSAT-kyungje-Q14-T01.png",
+    "regions": {"table": [5, 39, 724, 158], "caption": [0, 0, 735, 39]},
+    "minimumInkIoU": {"global": 0.56}
+  },
+  {
+    "id": "2026-CSAT-kyungje-Q17-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2026-CSAT-kyungje-Q17-T01.png",
+    "regions": {"table": [6, 5, 724, 150]},
+    "minimumInkIoU": {"global": 0.39}
+  },
+  {
+    "id": "2026-JUN-kyungje-Q13-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2026-JUN-kyungje-Q13-T01.png",
+    "regions": {"table": [6, 34, 724, 110], "caption": [0, 0, 735, 34]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2026-JUN-kyungje-Q19-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2026-JUN-kyungje-Q19-T01.png",
+    "regions": {"table": [5, 35, 724, 146], "caption": [0, 0, 735, 35]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2026-JUN-kyungje-Q20-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2026-JUN-kyungje-Q20-T01.png",
+    "regions": {"table": [5, 34, 724, 183], "caption": [0, 0, 735, 34]},
+    "minimumInkIoU": {"global": 0.53}
+  },
+  {
+    "id": "2026-SEP-kyungje-Q17-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2026-SEP-kyungje-Q17-T01.png",
+    "regions": {"table": [6, 35, 724, 105], "caption": [0, 0, 735, 35]},
+    "minimumInkIoU": {"global": 0.44}
+  },
+  {
+    "id": "2027-CSAT-kyungje-Q13-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2027-CSAT-kyungje-Q13-T01.png",
+    "regions": {"table": [6, 35, 724, 158], "caption": [0, 0, 735, 35]},
+    "minimumInkIoU": {"global": 0.41}
+  },
+  {
+    "id": "2027-JUN-kyungje-Q14-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2027-JUN-kyungje-Q14-T01.png",
+    "regions": {"table": [5, 5, 724, 174]},
+    "minimumInkIoU": {"global": 0.46}
+  },
+  {
+    "id": "2027-SEP-kyungje-Q10-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2027-SEP-kyungje-Q10-T01.png",
+    "regions": {"table": [5, 4, 724, 151]},
+    "minimumInkIoU": {"global": 0.33}
+  },
+  {
+    "id": "2027-SEP-kyungje-Q19-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_경제_2027-SEP-kyungje-Q19-T01.png",
+    "regions": {"table": [5, 5, 724, 118]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2024-SEP-sahoe-Q20-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_사회·문화_2024-SEP-sahoe-Q20-T01.png",
+    "regions": {"table": [5, 4, 724, 235]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2025-CSAT-sahoe-Q20-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_사회·문화_2025-CSAT-sahoe-Q20-T01.png",
+    "regions": {"table": [5, 5, 724, 118]},
+    "minimumInkIoU": {"global": 0.5}
+  },
+  {
+    "id": "2025-SEP-sahoe-Q15-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_사회·문화_2025-SEP-sahoe-Q15-T01.png",
+    "regions": {"table": [5, 35, 724, 158], "caption": [0, 0, 735, 35]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2025-SEP-sahoe-Q20-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_사회·문화_2025-SEP-sahoe-Q20-T01.png",
+    "regions": {"table": [5, 38, 724, 157], "caption": [0, 0, 735, 38]},
+    "minimumInkIoU": {"global": 0.39}
+  },
+  {
+    "id": "2026-CSAT-sahoe-Q15-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_사회·문화_2026-CSAT-sahoe-Q15-T01.png",
+    "regions": {"table": [5, 39, 724, 118], "caption": [0, 0, 735, 39]},
+    "minimumInkIoU": {"global": 0.54}
+  },
+  {
+    "id": "2027-CSAT-sahoe-Q20-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_사회·문화_2027-CSAT-sahoe-Q20-T01.png",
+    "regions": {"table": [5, 4, 724, 119]},
+    "minimumInkIoU": {"global": 0.39}
+  },
+  {
+    "id": "2027-SEP-jungchi-Q05-T01",
+    "reference": "reference/03_자료표/시점·전후 비교표/대표_정치와법_2027-SEP-jungchi-Q05-T01.png",
+    "regions": {"table": [5, 6, 724, 129]},
+    "minimumInkIoU": {"global": 0.38}
+  },
+  {
+    "id": "2023-JUN-segyeji-Q14-T01",
+    "reference": "reference/03_자료표/위경도·위치 속성표/대표_세계지리_2023-JUN-segyeji-Q14-T01.png",
+    "regions": {"table": [6, 36, 766, 157], "caption": [0, 0, 777, 36]},
+    "minimumInkIoU": {"global": 0.33}
+  },
+  {
+    "id": "2023-CSAT-jungchi-Q10-T01",
+    "reference": "reference/03_자료표/정당별 득표·의석표/대표_정치와법_2023-CSAT-jungchi-Q10-T01.png",
+    "regions": {"table": [5, 5, 724, 157]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2023-JUN-jungchi-Q02-T01",
+    "reference": "reference/03_자료표/정당별 득표·의석표/대표_정치와법_2023-JUN-jungchi-Q02-T01.png",
+    "regions": {"table": [11, 10, 710, 155]},
+    "minimumInkIoU": {"global": 0.35}
+  },
+  {
+    "id": "2024-CSAT-jungchi-Q05-T01",
+    "reference": "reference/03_자료표/정당별 득표·의석표/대표_정치와법_2024-CSAT-jungchi-Q05-T01.png",
+    "regions": {"table": [5, 5, 725, 178]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2024-CSAT-jungchi-Q20-T01",
+    "reference": "reference/03_자료표/정당별 득표·의석표/대표_정치와법_2024-CSAT-jungchi-Q20-T01.png",
+    "regions": {"table": [5, 4, 724, 61]},
+    "minimumInkIoU": {"global": 0.59}
+  },
+  {
+    "id": "2024-JUN-jungchi-Q05-T01",
+    "reference": "reference/03_자료표/정당별 득표·의석표/대표_정치와법_2024-JUN-jungchi-Q05-T01.png",
+    "regions": {"table": [5, 34, 724, 108], "caption": [0, 0, 735, 34]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2025-CSAT-jungchi-Q05-T01",
+    "reference": "reference/03_자료표/정당별 득표·의석표/대표_정치와법_2025-CSAT-jungchi-Q05-T01.png",
+    "regions": {"table": [5, 38, 727, 184], "caption": [0, 0, 738, 38]},
+    "minimumInkIoU": {"global": 0.44}
+  },
+  {
+    "id": "2026-JUN-jungchi-Q05-T01",
+    "reference": "reference/03_자료표/정당별 득표·의석표/대표_정치와법_2026-JUN-jungchi-Q05-T01.png",
+    "regions": {"table": [5, 5, 721, 193]},
+    "minimumInkIoU": {"global": 0.59}
+  },
+  {
+    "id": "2027-CSAT-jungchi-Q06-T01",
+    "reference": "reference/03_자료표/정당별 득표·의석표/대표_정치와법_2027-CSAT-jungchi-Q06-T01.png",
+    "regions": {"table": [5, 35, 335, 97], "caption": [0, 0, 345, 35]},
+    "minimumInkIoU": {"global": 0.36}
+  },
+  {
+    "id": "2027-CSAT-jungchi-Q20-T01",
+    "reference": "reference/03_자료표/정당별 득표·의석표/대표_정치와법_2027-CSAT-jungchi-Q20-T01.png",
+    "regions": {"table": [5, 6, 724, 89]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2027-SEP-jungchi-Q15-T01",
+    "reference": "reference/03_자료표/정당별 득표·의석표/대표_정치와법_2027-SEP-jungchi-Q15-T01.png",
+    "regions": {"table": [5, 5, 724, 194]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2023-CSAT-kyungje-Q10-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2023-CSAT-kyungje-Q10-T01.png",
+    "regions": {"table": [5, 5, 724, 128]},
+    "minimumInkIoU": {"global": 0.39}
+  },
+  {
+    "id": "2023-JUN-kyungje-Q07-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2023-JUN-kyungje-Q07-T01.png",
+    "regions": {"table": [6, 37, 724, 213], "caption": [0, 0, 735, 37]},
+    "minimumInkIoU": {"global": 0.35}
+  },
+  {
+    "id": "2023-JUN-kyungje-Q19-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2023-JUN-kyungje-Q19-T01.png",
+    "regions": {"table": [5, 5, 724, 86]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2023-SEP-kyungje-Q05-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2023-SEP-kyungje-Q05-T01.png",
+    "regions": {"table": [5, 37, 720, 256], "caption": [0, 0, 735, 37]},
+    "minimumInkIoU": {"global": 0.53}
+  },
+  {
+    "id": "2024-CSAT-kyungje-Q05-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2024-CSAT-kyungje-Q05-T01.png",
+    "regions": {"table": [5, 5, 724, 159]},
+    "minimumInkIoU": {"global": 0.53}
+  },
+  {
+    "id": "2024-CSAT-kyungje-Q11-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2024-CSAT-kyungje-Q11-T01.png",
+    "regions": {"table": [6, 4, 724, 127]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2024-JUN-kyungje-Q06-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2024-JUN-kyungje-Q06-T01.png",
+    "regions": {"table": [6, 4, 724, 129]},
+    "minimumInkIoU": {"global": 0.51}
+  },
+  {
+    "id": "2024-SEP-kyungje-Q06-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2024-SEP-kyungje-Q06-T01.png",
+    "regions": {"table": [6, 5, 724, 128]},
+    "minimumInkIoU": {"global": 0.5}
+  },
+  {
+    "id": "2024-SEP-kyungje-Q20-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2024-SEP-kyungje-Q20-T01.png",
+    "regions": {"table": [5, 5, 724, 128]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2025-CSAT-kyungje-Q05-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2025-CSAT-kyungje-Q05-T01.png",
+    "regions": {"table": [5, 5, 724, 79]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2025-JUN-kyungje-Q08-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2025-JUN-kyungje-Q08-T01.png",
+    "regions": {"table": [6, 37, 724, 129], "caption": [0, 0, 735, 37]},
+    "minimumInkIoU": {"global": 0.64}
+  },
+  {
+    "id": "2025-JUN-kyungje-Q14-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2025-JUN-kyungje-Q14-T01.png",
+    "regions": {"table": [5, 37, 724, 171], "caption": [0, 0, 735, 37]},
+    "minimumInkIoU": {"global": 0.52}
+  },
+  {
+    "id": "2025-SEP-kyungje-Q15-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2025-SEP-kyungje-Q15-T01.png",
+    "regions": {"table": [5, 4, 724, 127]},
+    "minimumInkIoU": {"global": 0.54}
+  },
+  {
+    "id": "2026-CSAT-kyungje-Q03-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2026-CSAT-kyungje-Q03-T01.png",
+    "regions": {"table": [6, 4, 724, 123]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2026-CSAT-kyungje-Q04-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2026-CSAT-kyungje-Q04-T01.png",
+    "regions": {"table": [5, 40, 724, 196], "caption": [0, 0, 735, 40]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2026-JUN-kyungje-Q07-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2026-JUN-kyungje-Q07-T01.png",
+    "regions": {"table": [6, 3, 724, 74]},
+    "minimumInkIoU": {"global": 0.57}
+  },
+  {
+    "id": "2026-JUN-kyungje-Q12-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2026-JUN-kyungje-Q12-T01.png",
+    "regions": {"table": [6, 5, 724, 74]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2026-SEP-kyungje-Q03-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2026-SEP-kyungje-Q03-T01.png",
+    "regions": {"table": [6, 6, 724, 118]},
+    "minimumInkIoU": {"global": 0.58}
+  },
+  {
+    "id": "2026-SEP-kyungje-Q12-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2026-SEP-kyungje-Q12-T01.png",
+    "regions": {"table": [6, 5, 724, 105]},
+    "minimumInkIoU": {"global": 0.55}
+  },
+  {
+    "id": "2027-CSAT-kyungje-Q03-T01",
+    "reference": "reference/03_자료표/투입량·가격별 대응 수치표/대표_경제_2027-CSAT-kyungje-Q03-T01.png",
+    "regions": {"table": [6, 6, 724, 157]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2023-JUN-kyungje-Q18-T01",
+    "reference": "reference/03_자료표/다단 머리글 지표표/대표_경제_2023-JUN-kyungje-Q18-T01.png",
+    "regions": {"table": [6, 5, 724, 171]},
+    "minimumInkIoU": {"global": 0.46}
+  },
+  {
+    "id": "2024-CSAT-kyungje-Q20-T01",
+    "reference": "reference/03_자료표/다단 머리글 지표표/대표_경제_2024-CSAT-kyungje-Q20-T01.png",
+    "regions": {"table": [5, 36, 724, 211], "caption": [0, 0, 735, 36]},
+    "minimumInkIoU": {"global": 0.58}
+  },
+  {
+    "id": "2024-SEP-kyungje-Q17-T01",
+    "reference": "reference/03_자료표/다단 머리글 지표표/대표_경제_2024-SEP-kyungje-Q17-T01.png",
+    "regions": {"table": [6, 36, 724, 226], "caption": [0, 0, 735, 36]},
+    "minimumInkIoU": {"global": 0.66}
+  },
+  {
+    "id": "2025-JUN-kyungje-Q15-T01",
+    "reference": "reference/03_자료표/다단 머리글 지표표/대표_경제_2025-JUN-kyungje-Q15-T01.png",
+    "regions": {"table": [5, 37, 724, 171], "caption": [0, 0, 735, 37]},
+    "minimumInkIoU": {"global": 0.59}
+  },
+  {
+    "id": "2025-SEP-kyungje-Q17-T01",
+    "reference": "reference/03_자료표/다단 머리글 지표표/대표_경제_2025-SEP-kyungje-Q17-T01.png",
+    "regions": {"table": [5, 6, 721, 148]},
+    "minimumInkIoU": {"global": 0.54}
+  },
+  {
+    "id": "2026-JUN-kyungje-Q14-T01",
+    "reference": "reference/03_자료표/다단 머리글 지표표/대표_경제_2026-JUN-kyungje-Q14-T01.png",
+    "regions": {"table": [5, 36, 724, 182], "caption": [0, 0, 735, 36]},
+    "minimumInkIoU": {"global": 0.66}
+  },
+  {
+    "id": "2027-SEP-sahoe-Q15-T01",
+    "reference": "reference/03_자료표/다단 머리글 지표표/대표_사회·문화_2027-SEP-sahoe-Q15-T01.png",
+    "regions": {"table": [5, 33, 724, 146], "caption": [0, 0, 735, 33]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2023-CSAT-kyungje-Q08-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2023-CSAT-kyungje-Q08-T01.png",
+    "regions": {"table": [5, 5, 722, 128]},
+    "minimumInkIoU": {"global": 0.54}
+  },
+  {
+    "id": "2023-CSAT-kyungje-Q12-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2023-CSAT-kyungje-Q12-T01.png",
+    "regions": {"table": [6, 5, 719, 128]},
+    "minimumInkIoU": {"global": 0.57}
+  },
+  {
+    "id": "2023-CSAT-kyungje-Q16-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2023-CSAT-kyungje-Q16-T01.png",
+    "regions": {"table": [6, 4, 722, 143]},
+    "minimumInkIoU": {"global": 0.61}
+  },
+  {
+    "id": "2023-JUN-kyungje-Q12-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2023-JUN-kyungje-Q12-T01.png",
+    "regions": {"table": [7, 35, 767, 214], "caption": [0, 0, 780, 35]},
+    "minimumInkIoU": {"global": 0.44}
+  },
+  {
+    "id": "2023-SEP-kyungje-Q07-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2023-SEP-kyungje-Q07-T01.png",
+    "regions": {"table": [6, 35, 718, 143], "caption": [0, 0, 735, 35]},
+    "minimumInkIoU": {"global": 0.66}
+  },
+  {
+    "id": "2023-SEP-kyungje-Q14-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2023-SEP-kyungje-Q14-T01.png",
+    "regions": {"table": [5, 36, 724, 129], "caption": [0, 0, 735, 36]},
+    "minimumInkIoU": {"global": 0.53}
+  },
+  {
+    "id": "2023-SEP-kyungje-Q17-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2023-SEP-kyungje-Q17-T01.png",
+    "regions": {"table": [6, 6, 724, 128]},
+    "minimumInkIoU": {"global": 0.51}
+  },
+  {
+    "id": "2024-CSAT-kyungje-Q10-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2024-CSAT-kyungje-Q10-T01.png",
+    "regions": {"table": [5, 35, 724, 169], "caption": [0, 0, 735, 35]},
+    "minimumInkIoU": {"global": 0.61}
+  },
+  {
+    "id": "2025-CSAT-kyungje-Q09-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2025-CSAT-kyungje-Q09-T01.png",
+    "regions": {"table": [5, 5, 724, 118]},
+    "minimumInkIoU": {"global": 0.6}
+  },
+  {
+    "id": "2025-CSAT-kyungje-Q10-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2025-CSAT-kyungje-Q10-T01.png",
+    "regions": {"table": [5, 3, 724, 161]},
+    "minimumInkIoU": {"global": 0.63}
+  },
+  {
+    "id": "2025-CSAT-kyungje-Q13-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2025-CSAT-kyungje-Q13-T01.png",
+    "regions": {"table": [6, 4, 724, 119]},
+    "minimumInkIoU": {"global": 0.57}
+  },
+  {
+    "id": "2025-JUN-kyungje-Q05-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2025-JUN-kyungje-Q05-T01.png",
+    "regions": {"table": [5, 5, 724, 128]},
+    "minimumInkIoU": {"global": 0.65}
+  },
+  {
+    "id": "2025-JUN-kyungje-Q10-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2025-JUN-kyungje-Q10-T01.png",
+    "regions": {"table": [5, 4, 724, 129]},
+    "minimumInkIoU": {"global": 0.54}
+  },
+  {
+    "id": "2025-JUN-kyungje-Q19-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2025-JUN-kyungje-Q19-T01.png",
+    "regions": {"table": [5, 36, 724, 171], "caption": [0, 0, 735, 36]},
+    "minimumInkIoU": {"global": 0.59}
+  },
+  {
+    "id": "2025-SEP-kyungje-Q05-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2025-SEP-kyungje-Q05-T01.png",
+    "regions": {"table": [5, 5, 724, 128]},
+    "minimumInkIoU": {"global": 0.77}
+  },
+  {
+    "id": "2025-SEP-kyungje-Q07-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2025-SEP-kyungje-Q07-T01.png",
+    "regions": {"table": [6, 6, 724, 86]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2025-SEP-kyungje-Q10-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2025-SEP-kyungje-Q10-T01.png",
+    "regions": {"table": [5, 36, 726, 128], "caption": [0, 0, 738, 36]},
+    "minimumInkIoU": {"global": 0.7}
+  },
+  {
+    "id": "2025-SEP-kyungje-Q12-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2025-SEP-kyungje-Q12-T01.png",
+    "regions": {"table": [6, 5, 726, 127]},
+    "minimumInkIoU": {"global": 0.59}
+  },
+  {
+    "id": "2025-SEP-kyungje-Q18-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2025-SEP-kyungje-Q18-T01.png",
+    "regions": {"table": [6, 4, 724, 119]},
+    "minimumInkIoU": {"global": 0.63}
+  },
+  {
+    "id": "2026-CSAT-kyungje-Q10-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2026-CSAT-kyungje-Q10-T01.png",
+    "regions": {"table": [5, 41, 724, 158], "caption": [0, 0, 735, 41]},
+    "minimumInkIoU": {"global": 0.55}
+  },
+  {
+    "id": "2026-CSAT-kyungje-Q15-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2026-CSAT-kyungje-Q15-T01.png",
+    "regions": {"table": [5, 6, 724, 118]},
+    "minimumInkIoU": {"global": 0.57}
+  },
+  {
+    "id": "2026-JUN-kyungje-Q18-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2026-JUN-kyungje-Q18-T01.png",
+    "regions": {"table": [6, 36, 724, 193], "caption": [0, 0, 735, 36]},
+    "minimumInkIoU": {"global": 0.59}
+  },
+  {
+    "id": "2026-SEP-kyungje-Q14-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2026-SEP-kyungje-Q14-T01.png",
+    "regions": {"table": [5, 6, 724, 79]},
+    "minimumInkIoU": {"global": 0.72}
+  },
+  {
+    "id": "2026-SEP-kyungje-Q18-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2026-SEP-kyungje-Q18-T01.png",
+    "regions": {"table": [6, 5, 723, 79]},
+    "minimumInkIoU": {"global": 0.54}
+  },
+  {
+    "id": "2026-SEP-kyungje-Q19-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2026-SEP-kyungje-Q19-T01.png",
+    "regions": {"table": [5, 4, 724, 195]},
+    "minimumInkIoU": {"global": 0.54}
+  },
+  {
+    "id": "2027-CSAT-kyungje-Q05-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2027-CSAT-kyungje-Q05-T01.png",
+    "regions": {"table": [5, 36, 724, 121], "caption": [0, 0, 735, 36]},
+    "minimumInkIoU": {"global": 0.68}
+  },
+  {
+    "id": "2027-CSAT-kyungje-Q15-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2027-CSAT-kyungje-Q15-T01.png",
+    "regions": {"table": [5, 37, 724, 118], "caption": [0, 0, 735, 37]},
+    "minimumInkIoU": {"global": 0.6}
+  },
+  {
+    "id": "2027-CSAT-kyungje-Q20-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2027-CSAT-kyungje-Q20-T01.png",
+    "regions": {"table": [5, 37, 724, 118], "caption": [0, 0, 735, 37]},
+    "minimumInkIoU": {"global": 0.68}
+  },
+  {
+    "id": "2027-JUN-kyungje-Q03-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2027-JUN-kyungje-Q03-T01.png",
+    "regions": {"table": [6, 3, 724, 80]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2027-JUN-kyungje-Q04-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2027-JUN-kyungje-Q04-T01.png",
+    "regions": {"table": [5, 35, 724, 119], "caption": [0, 0, 735, 35]},
+    "minimumInkIoU": {"global": 0.69}
+  },
+  {
+    "id": "2027-JUN-kyungje-Q08-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2027-JUN-kyungje-Q08-T01.png",
+    "regions": {"table": [5, 6, 724, 79]},
+    "minimumInkIoU": {"global": 0.55}
+  },
+  {
+    "id": "2027-JUN-kyungje-Q11-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2027-JUN-kyungje-Q11-T01.png",
+    "regions": {"table": [6, 5, 724, 118]},
+    "minimumInkIoU": {"global": 0.5}
+  },
+  {
+    "id": "2027-JUN-kyungje-Q15-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2027-JUN-kyungje-Q15-T01.png",
+    "regions": {"table": [5, 6, 724, 110]},
+    "minimumInkIoU": {"global": 0.72}
+  },
+  {
+    "id": "2027-SEP-kyungje-Q18-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2027-SEP-kyungje-Q18-T01.png",
+    "regions": {"table": [6, 4, 724, 79]},
+    "minimumInkIoU": {"global": 0.58}
+  },
+  {
+    "id": "2027-SEP-kyungje-Q20-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_경제_2027-SEP-kyungje-Q20-T01.png",
+    "regions": {"table": [5, 4, 724, 118]},
+    "minimumInkIoU": {"global": 0.66}
+  },
+  {
+    "id": "2023-SEP-sahoe-Q15-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_사회·문화_2023-SEP-sahoe-Q15-T01.png",
+    "regions": {"table": [5, 34, 724, 171], "caption": [0, 0, 735, 34]},
+    "minimumInkIoU": {"global": 0.6}
+  },
+  {
+    "id": "2024-CSAT-sahoe-Q15-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_사회·문화_2024-CSAT-sahoe-Q15-T01.png",
+    "regions": {"table": [5, 36, 724, 85], "caption": [0, 0, 735, 36]},
+    "minimumInkIoU": {"global": 0.45}
+  },
+  {
+    "id": "2024-SEP-sahoe-Q11-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_사회·문화_2024-SEP-sahoe-Q11-T01.png",
+    "regions": {"table": [6, 35, 724, 157], "caption": [0, 0, 735, 35]},
+    "minimumInkIoU": {"global": 0.69}
+  },
+  {
+    "id": "2026-SEP-sahoe-Q10-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_사회·문화_2026-SEP-sahoe-Q10-T01.png",
+    "regions": {"table": [5, 29, 724, 139], "caption": [0, 0, 735, 29]},
+    "minimumInkIoU": {"global": 0.61}
+  },
+  {
+    "id": "2026-SEP-sahoe-Q15-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_사회·문화_2026-SEP-sahoe-Q15-T01.png",
+    "regions": {"table": [5, 36, 724, 94], "caption": [0, 0, 735, 36]},
+    "minimumInkIoU": {"global": 0.55}
+  },
+  {
+    "id": "2026-SEP-sahoe-Q20-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_사회·문화_2026-SEP-sahoe-Q20-T01.png",
+    "regions": {"table": [5, 5, 724, 140]},
+    "minimumInkIoU": {"global": 0.6}
+  },
+  {
+    "id": "2027-JUN-sahoe-Q15-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_사회·문화_2027-JUN-sahoe-Q15-T01.png",
+    "regions": {"table": [5, 32, 724, 185], "caption": [0, 0, 735, 32]},
+    "minimumInkIoU": {"global": 0.71}
+  },
+  {
+    "id": "2025-JUN-segyeji-Q18-T01",
+    "reference": "reference/03_자료표/대상별 항목·지표 비교표/대표_세계지리_2025-JUN-segyeji-Q18-T01.png",
+    "regions": {"table": [4, 4, 767, 165]},
+    "minimumInkIoU": {"global": 0.44}
+  },
+  {
+    "id": "2023-CSAT-kyungje-Q13-T01",
+    "reference": "reference/03_자료표/문항별 응답·채점 격자/대표_경제_2023-CSAT-kyungje-Q13-T01.png",
+    "regions": {"table": [7, 5, 767, 256]},
+    "minimumInkIoU": {"global": 0.45}
+  },
+  {
+    "id": "2026-SEP-kyungje-Q06-T01",
+    "reference": "reference/03_자료표/문항별 응답·채점 격자/대표_경제_2026-SEP-kyungje-Q06-T01.png",
+    "regions": {"table": [6, 6, 724, 118]},
+    "minimumInkIoU": {"global": 0.39}
+  },
+  {
+    "id": "2023-CSAT-sahoe-Q11-T01",
+    "reference": "reference/03_자료표/문항별 응답·채점 격자/대표_사회·문화_2023-CSAT-sahoe-Q11-T01.png",
+    "regions": {"table": [7, 6, 767, 408]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2024-SEP-sahoe-Q05-T01",
+    "reference": "reference/03_자료표/문항별 응답·채점 격자/대표_사회·문화_2024-SEP-sahoe-Q05-T01.png",
+    "regions": {"table": [5, 6, 724, 196]},
+    "minimumInkIoU": {"global": 0.46}
+  },
+  {
+    "id": "2024-SEP-sahoe-Q19-T01",
+    "reference": "reference/03_자료표/문항별 응답·채점 격자/대표_사회·문화_2024-SEP-sahoe-Q19-T01.png",
+    "regions": {"table": [6, 6, 767, 345]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2025-CSAT-sahoe-Q14-T01",
+    "reference": "reference/03_자료표/문항별 응답·채점 격자/대표_사회·문화_2025-CSAT-sahoe-Q14-T01.png",
+    "regions": {"table": [5, 6, 724, 346]},
+    "minimumInkIoU": {"global": 0.51}
+  },
+  {
+    "id": "2025-JUN-sahoe-Q09-T01",
+    "reference": "reference/03_자료표/문항별 응답·채점 격자/대표_사회·문화_2025-JUN-sahoe-Q09-T01.png",
+    "regions": {"table": [6, 7, 767, 429]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2025-SEP-sahoe-Q09-T01",
+    "reference": "reference/03_자료표/문항별 응답·채점 격자/대표_사회·문화_2025-SEP-sahoe-Q09-T01.png",
+    "regions": {"table": [6, 6, 767, 448]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2026-SEP-sahoe-Q09-T01",
+    "reference": "reference/03_자료표/문항별 응답·채점 격자/대표_사회·문화_2026-SEP-sahoe-Q09-T01.png",
+    "regions": {"table": [5, 6, 724, 314]},
+    "minimumInkIoU": {"global": 0.37}
+  },
+  {
+    "id": "2026-SEP-sahoe-Q14-T01",
+    "reference": "reference/03_자료표/문항별 응답·채점 격자/대표_사회·문화_2026-SEP-sahoe-Q14-T01.png",
+    "regions": {"table": [5, 6, 724, 430]},
+    "minimumInkIoU": {"global": 0.41}
+  },
+  {
+    "id": "2026-CSAT-segyeji-Q17-T01",
+    "reference": "reference/03_자료표/문항별 응답·채점 격자/대표_세계지리_2026-CSAT-segyeji-Q17-T01.png",
+    "regions": {"table": [4, 5, 767, 283]},
+    "minimumInkIoU": {"global": 0.53}
+  },
+  {
+    "id": "2023-CSAT-jungchi-Q15-T01",
+    "reference": "reference/03_자료표/문항별 응답·채점 격자/대표_정치와법_2023-CSAT-jungchi-Q15-T01.png",
+    "regions": {"table": [5, 5, 724, 235]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2023-CSAT-kyungje-Q09-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_경제_2023-CSAT-kyungje-Q09-T01.png",
+    "regions": {"table": [5, 5, 721, 170]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2023-JUN-kyungje-Q20-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_경제_2023-JUN-kyungje-Q20-T01.png",
+    "regions": {"table": [6, 6, 767, 434]},
+    "minimumInkIoU": {"global": 0.25}
+  },
+  {
+    "id": "2023-SEP-kyungje-Q20-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_경제_2023-SEP-kyungje-Q20-T01.png",
+    "regions": {"table": [5, 37, 724, 171], "caption": [0, 0, 735, 37]},
+    "minimumInkIoU": {"global": 0.5}
+  },
+  {
+    "id": "2024-CSAT-kyungje-Q15-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_경제_2024-CSAT-kyungje-Q15-T01.png",
+    "regions": {"table": [5, 5, 724, 127]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2024-JUN-kyungje-Q20-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_경제_2024-JUN-kyungje-Q20-T01.png",
+    "regions": {"table": [5, 4, 724, 158]},
+    "minimumInkIoU": {"global": 0.26}
+  },
+  {
+    "id": "2024-SEP-kyungje-Q05-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_경제_2024-SEP-kyungje-Q05-T01.png",
+    "regions": {"table": [5, 5, 724, 168]},
+    "minimumInkIoU": {"global": 0.56}
+  },
+  {
+    "id": "2025-SEP-kyungje-Q20-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_경제_2025-SEP-kyungje-Q20-T01.png",
+    "regions": {"table": [5, 4, 724, 149]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2026-CSAT-kyungje-Q08-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_경제_2026-CSAT-kyungje-Q08-T01.png",
+    "regions": {"table": [6, 6, 724, 118]},
+    "minimumInkIoU": {"global": 0.52}
+  },
+  {
+    "id": "2026-SEP-kyungje-Q20-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_경제_2026-SEP-kyungje-Q20-T01.png",
+    "regions": {"table": [6, 4, 723, 194]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2027-CSAT-kyungje-Q12-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_경제_2027-CSAT-kyungje-Q12-T01.png",
+    "regions": {"table": [6, 5, 724, 197]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2027-CSAT-kyungje-Q18-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_경제_2027-CSAT-kyungje-Q18-T01.png",
+    "regions": {"table": [6, 35, 724, 158], "caption": [0, 0, 735, 35]},
+    "minimumInkIoU": {"global": 0.54}
+  },
+  {
+    "id": "2027-JUN-kyungje-Q20-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_경제_2027-JUN-kyungje-Q20-T01.png",
+    "regions": {"table": [5, 3, 724, 119]},
+    "minimumInkIoU": {"global": 0.51}
+  },
+  {
+    "id": "2027-SEP-kyungje-Q15-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_경제_2027-SEP-kyungje-Q15-T01.png",
+    "regions": {"table": [5, 47, 724, 118], "caption": [0, 0, 735, 47]},
+    "minimumInkIoU": {"global": 0.46}
+  },
+  {
+    "id": "2023-SEP-sahoe-Q20-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_사회·문화_2023-SEP-sahoe-Q20-T01.png",
+    "regions": {"table": [5, 4, 724, 242]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2026-CSAT-sahoe-Q04-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_사회·문화_2026-CSAT-sahoe-Q04-T01.png",
+    "regions": {"table": [6, 6, 766, 374]},
+    "minimumInkIoU": {"global": 0.27}
+  },
+  {
+    "id": "2026-JUN-sahoe-Q14-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_사회·문화_2026-JUN-sahoe-Q14-T01.png",
+    "regions": {"table": [6, 6, 674, 374]},
+    "minimumInkIoU": {"global": 0.23}
+  },
+  {
+    "id": "2027-SEP-sahoe-Q20-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_사회·문화_2027-SEP-sahoe-Q20-T01.png",
+    "regions": {"table": [5, 44, 724, 110], "caption": [0, 0, 735, 44]},
+    "minimumInkIoU": {"global": 0.36}
+  },
+  {
+    "id": "2026-SEP-segyeji-Q20-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_세계지리_2026-SEP-segyeji-Q20-T01.png",
+    "regions": {"table": [6, 4, 767, 374]},
+    "minimumInkIoU": {"global": 0.31}
+  },
+  {
+    "id": "2027-SEP-segyeji-Q15-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_세계지리_2027-SEP-segyeji-Q15-T01.png",
+    "regions": {"table": [6, 39, 767, 332], "caption": [0, 0, 777, 39]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2023-CSAT-jungchi-Q20-T02",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_정치와법_2023-CSAT-jungchi-Q20-T02.png",
+    "regions": {"table": [5, 7, 724, 223]},
+    "minimumInkIoU": {"global": 0.29}
+  },
+  {
+    "id": "2023-SEP-jungchi-Q14-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_정치와법_2023-SEP-jungchi-Q14-T01.png",
+    "regions": {"table": [5, 4, 724, 456]},
+    "minimumInkIoU": {"global": 0.32}
+  },
+  {
+    "id": "2024-CSAT-jungchi-Q10-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_정치와법_2024-CSAT-jungchi-Q10-T01.png",
+    "regions": {"table": [9, 8, 710, 217]},
+    "minimumInkIoU": {"global": 0.36}
+  },
+  {
+    "id": "2024-SEP-jungchi-Q06-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_정치와법_2024-SEP-jungchi-Q06-T01.png",
+    "regions": {"table": [7, 5, 767, 320]},
+    "minimumInkIoU": {"global": 0.29}
+  },
+  {
+    "id": "2024-SEP-jungchi-Q12-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_정치와법_2024-SEP-jungchi-Q12-T01.png",
+    "regions": {"table": [6, 5, 724, 369]},
+    "minimumInkIoU": {"global": 0.32}
+  },
+  {
+    "id": "2026-JUN-jungchi-Q20-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_정치와법_2026-JUN-jungchi-Q20-T01.png",
+    "regions": {"table": [6, 48, 723, 334], "caption": [0, 0, 735, 48]},
+    "minimumInkIoU": {"global": 0.27}
+  },
+  {
+    "id": "2027-CSAT-jungchi-Q09-T01",
+    "reference": "reference/03_자료표/사례·조건·설명 대응표/대표_정치와법_2027-CSAT-jungchi-Q09-T01.png",
+    "regions": {"table": [4, 34, 370, 130], "caption": [0, 0, 380, 34]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2023-CSAT-physics1-Q16-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구간별 직선·운동 그래프/대표_물리학Ⅰ_2023-CSAT-physics1-Q16-F02.png",
+    "regions": {"plot": [132, 70, 197, 141]},
+    "minimumInkIoU": {"global": 0.54}
+  },
+  {
+    "id": "2023-SEP-physics1-Q13-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구간별 직선·운동 그래프/대표_물리학Ⅰ_2023-SEP-physics1-Q13-F02.png",
+    "regions": {"plot": [82, 50, 222, 168]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2024-JUN-physics1-Q13-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구간별 직선·운동 그래프/대표_물리학Ⅰ_2024-JUN-physics1-Q13-F02.png",
+    "regions": {"plot": [72, 81, 253, 137]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2024-JUN-physics1-Q19-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구간별 직선·운동 그래프/대표_물리학Ⅰ_2024-JUN-physics1-Q19-F02.png",
+    "regions": {"plot": [69, 46, 170, 179]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2027-JUN-physics1-Q15-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구간별 직선·운동 그래프/대표_물리학Ⅰ_2027-JUN-physics1-Q15-F02.png",
+    "regions": {"plot": [115, 70, 227, 191]},
+    "minimumInkIoU": {"global": 0.53}
+  },
+  {
+    "id": "2027-JUN-physics1-Q18-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구간별 직선·운동 그래프/대표_물리학Ⅰ_2027-JUN-physics1-Q18-F02.png",
+    "regions": {"plot": [134, 82, 235, 167]},
+    "minimumInkIoU": {"global": 0.39}
+  },
+  {
+    "id": "2023-CSAT-physics2-Q10-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구간별 직선·운동 그래프/대표_물리학Ⅱ_2023-CSAT-physics2-Q10-F02.png",
+    "regions": {"plot": [105, 55, 204, 147]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2024-CSAT-physics2-Q10-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구간별 직선·운동 그래프/대표_물리학Ⅱ_2024-CSAT-physics2-Q10-F02.png",
+    "regions": {"plot": [94, 41, 212, 211]},
+    "minimumInkIoU": {"global": 0.39}
+  },
+  {
+    "id": "2024-CSAT-physics2-Q20-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구간별 직선·운동 그래프/대표_물리학Ⅱ_2024-CSAT-physics2-Q20-F02.png",
+    "regions": {"plot": [168, 89, 270, 91]},
+    "minimumInkIoU": {"global": 0.53}
+  },
+  {
+    "id": "2024-SEP-chem2-Q08-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구간별 직선·운동 그래프/대표_화학Ⅱ_2024-SEP-chem2-Q08-F02.png",
+    "regions": {"plot": [108, 98, 137, 110]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2023-CSAT-physics2-Q17-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_물리학Ⅱ_2023-CSAT-physics2-Q17-F02.png",
+    "regions": {"plot": [136, 72, 182, 234]},
+    "minimumInkIoU": {"global": 0.44}
+  },
+  {
+    "id": "2026-CSAT-physics2-Q15-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_물리학Ⅱ_2026-CSAT-physics2-Q15-F02.png",
+    "regions": {"plot": [119, 72, 236, 182]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2023-CSAT-biology1-Q15-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_생명과학Ⅰ_2023-CSAT-biology1-Q15-F02.png",
+    "regions": {"plot": [109, 35, 131, 131]},
+    "minimumInkIoU": {"global": 0.46}
+  },
+  {
+    "id": "2023-JUN-biology1-Q11-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_생명과학Ⅰ_2023-JUN-biology1-Q11-F02.png",
+    "regions": {"plot": [109, 45, 131, 166]},
+    "minimumInkIoU": {"global": 0.45}
+  },
+  {
+    "id": "2023-SEP-biology1-Q15-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_생명과학Ⅰ_2023-SEP-biology1-Q15-F02.png",
+    "regions": {"plot": [114, 35, 174, 168]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2024-CSAT-biology1-Q10-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_생명과학Ⅰ_2024-CSAT-biology1-Q10-F02.png",
+    "regions": {"plot": [111, 41, 251, 221]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2024-SEP-biology1-Q12-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_생명과학Ⅰ_2024-SEP-biology1-Q12-F02.png",
+    "regions": {"plot": [106, 49, 133, 166]},
+    "minimumInkIoU": {"global": 0.39}
+  },
+  {
+    "id": "2025-CSAT-biology1-Q12-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_생명과학Ⅰ_2025-CSAT-biology1-Q12-F02.png",
+    "regions": {"plot": [128, 37, 144, 137]},
+    "minimumInkIoU": {"global": 0.36}
+  },
+  {
+    "id": "2025-JUN-biology1-Q15-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_생명과학Ⅰ_2025-JUN-biology1-Q15-F02.png",
+    "regions": {"plot": [119, 34, 189, 159]},
+    "minimumInkIoU": {"global": 0.37}
+  },
+  {
+    "id": "2025-SEP-biology1-Q10-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_생명과학Ⅰ_2025-SEP-biology1-Q10-F02.png",
+    "regions": {"plot": [118, 39, 126, 148]},
+    "minimumInkIoU": {"global": 0.34}
+  },
+  {
+    "id": "2026-CSAT-biology1-Q13-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_생명과학Ⅰ_2026-CSAT-biology1-Q13-F02.png",
+    "regions": {"plot": [128, 38, 144, 137]},
+    "minimumInkIoU": {"global": 0.32}
+  },
+  {
+    "id": "2026-JUN-biology1-Q13-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_생명과학Ⅰ_2026-JUN-biology1-Q13-F02.png",
+    "regions": {"plot": [104, 37, 179, 169]},
+    "minimumInkIoU": {"global": 0.33}
+  },
+  {
+    "id": "2027-CSAT-biology1-Q13-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_생명과학Ⅰ_2027-CSAT-biology1-Q13-F02.png",
+    "regions": {"plot": [122, 35, 144, 136]},
+    "minimumInkIoU": {"global": 0.34}
+  },
+  {
+    "id": "2027-JUN-biology1-Q13-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_생명과학Ⅰ_2027-JUN-biology1-Q13-F02.png",
+    "regions": {"plot": [125, 42, 144, 137]},
+    "minimumInkIoU": {"global": 0.39}
+  },
+  {
+    "id": "2026-CSAT-biology2-Q06-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_생명과학Ⅱ_2026-CSAT-biology2-Q06-F01.png",
+    "regions": {"plot": [41, 66, 176, 125]},
+    "minimumInkIoU": {"global": 0.51}
+  },
+  {
+    "id": "2023-CSAT-earth1-Q19-F03",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_지구과학Ⅰ_2023-CSAT-earth1-Q19-F03.png",
+    "regions": {"plot": [94, 20, 203, 178]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2025-CSAT-earth1-Q16-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_지구과학Ⅰ_2025-CSAT-earth1-Q16-F02.png",
+    "regions": {"plot": [151, 11, 200, 225]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2026-CSAT-earth1-Q18-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_지구과학Ⅰ_2026-CSAT-earth1-Q18-F01.png",
+    "regions": {"plot": [170, 10, 325, 257]},
+    "minimumInkIoU": {"global": 0.66}
+  },
+  {
+    "id": "2026-SEP-earth1-Q19-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_지구과학Ⅰ_2026-SEP-earth1-Q19-F01.png",
+    "regions": {"plot": [157, 9, 671, 257]},
+    "minimumInkIoU": {"global": 0.69}
+  },
+  {
+    "id": "2027-CSAT-earth1-Q18-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_지구과학Ⅰ_2027-CSAT-earth1-Q18-F01.png",
+    "regions": {"plot": [155, 11, 298, 237]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2024-CSAT-chem1-Q04-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_화학Ⅰ_2024-CSAT-chem1-Q04-F01.png",
+    "regions": {"plot": [121, 50, 105, 138]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2025-SEP-chem1-Q06-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_화학Ⅰ_2025-SEP-chem1-Q06-F02.png",
+    "regions": {"plot": [145, 74, 149, 129]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2026-CSAT-chem1-Q05-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_화학Ⅰ_2026-CSAT-chem1-Q05-F01.png",
+    "regions": {"plot": [119, 57, 162, 177]},
+    "minimumInkIoU": {"global": 0.45}
+  },
+  {
+    "id": "2026-JUN-chem1-Q09-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_화학Ⅰ_2026-JUN-chem1-Q09-F01.png",
+    "regions": {"plot": [131, 66, 304, 151]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2023-JUN-chem2-Q08-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_화학Ⅱ_2023-JUN-chem2-Q08-F01.png",
+    "regions": {"plot": [93, 38, 281, 219]},
+    "minimumInkIoU": {"global": 0.51}
+  },
+  {
+    "id": "2024-JUN-chem2-Q10-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_화학Ⅱ_2024-JUN-chem2-Q10-F01.png",
+    "regions": {"plot": [160, 63, 223, 246]},
+    "minimumInkIoU": {"global": 0.45}
+  },
+  {
+    "id": "2025-JUN-chem2-Q14-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_화학Ⅱ_2025-JUN-chem2-Q14-F01.png",
+    "regions": {"plot": [124, 87, 126, 147]},
+    "minimumInkIoU": {"global": 0.51}
+  },
+  {
+    "id": "2026-CSAT-chem2-Q07-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_화학Ⅱ_2026-CSAT-chem2-Q07-F02.png",
+    "regions": {"plot": [143, 104, 128, 55]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2026-CSAT-chem2-Q13-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_화학Ⅱ_2026-CSAT-chem2-Q13-F02.png",
+    "regions": {"plot": [147, 50, 156, 140]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2026-SEP-chem2-Q11-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/시계열·계열 비교선/대표_화학Ⅱ_2026-SEP-chem2-Q11-F01.png",
+    "regions": {"plot": [93, 80, 151, 153]},
+    "minimumInkIoU": {"global": 0.41}
+  },
+  {
+    "id": "2024-CSAT-physics1-Q14-F03",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_물리학Ⅰ_2024-CSAT-physics1-Q14-F03.png",
+    "regions": {"plot": [72, 57, 174, 175]},
+    "minimumInkIoU": {"global": 0.62}
+  },
+  {
+    "id": "2024-JUN-physics1-Q17-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_물리학Ⅰ_2024-JUN-physics1-Q17-F01.png",
+    "regions": {"plot": [56, 60, 169, 140]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2026-JUN-physics1-Q17-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_물리학Ⅰ_2026-JUN-physics1-Q17-F02.png",
+    "regions": {"plot": [59, 99, 100, 88]},
+    "minimumInkIoU": {"global": 0.61}
+  },
+  {
+    "id": "2023-JUN-physics2-Q16-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_물리학Ⅱ_2023-JUN-physics2-Q16-F02.png",
+    "regions": {"plot": [128, 69, 77, 76]},
+    "minimumInkIoU": {"global": 0.55}
+  },
+  {
+    "id": "2024-JUN-physics2-Q05-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_물리학Ⅱ_2024-JUN-physics2-Q05-F02.png",
+    "regions": {"plot": [107, 44, 149, 150]},
+    "minimumInkIoU": {"global": 0.45}
+  },
+  {
+    "id": "2024-JUN-physics2-Q06-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_물리학Ⅱ_2024-JUN-physics2-Q06-F02.png",
+    "regions": {"plot": [131, 44, 235, 143]},
+    "minimumInkIoU": {"global": 0.5}
+  },
+  {
+    "id": "2026-JUN-physics2-Q09-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_물리학Ⅱ_2026-JUN-physics2-Q09-F02.png",
+    "regions": {"plot": [116, 102, 210, 198]},
+    "minimumInkIoU": {"global": 0.52}
+  },
+  {
+    "id": "2026-JUN-physics2-Q12-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_물리학Ⅱ_2026-JUN-physics2-Q12-F02.png",
+    "regions": {"plot": [90, 34, 207, 165]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2027-JUN-physics2-Q14-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_물리학Ⅱ_2027-JUN-physics2-Q14-F02.png",
+    "regions": {"plot": [109, 61, 127, 190]},
+    "minimumInkIoU": {"global": 0.53}
+  },
+  {
+    "id": "2027-SEP-physics2-Q13-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_물리학Ⅱ_2027-SEP-physics2-Q13-F02.png",
+    "regions": {"plot": [126, 87, 265, 146]},
+    "minimumInkIoU": {"global": 0.45}
+  },
+  {
+    "id": "2024-JUN-biology1-Q07-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_생명과학Ⅰ_2024-JUN-biology1-Q07-F01.png",
+    "regions": {"plot": [67, 34, 204, 147]},
+    "minimumInkIoU": {"global": 0.5}
+  },
+  {
+    "id": "2024-JUN-biology1-Q11-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_생명과학Ⅰ_2024-JUN-biology1-Q11-F01.png",
+    "regions": {"plot": [65, 38, 237, 174]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2025-SEP-biology1-Q09-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_생명과학Ⅰ_2025-SEP-biology1-Q09-F02.png",
+    "regions": {"plot": [66, 58, 149, 133]},
+    "minimumInkIoU": {"global": 0.44}
+  },
+  {
+    "id": "2025-CSAT-earth1-Q19-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_지구과학Ⅰ_2025-CSAT-earth1-Q19-F02.png",
+    "regions": {"plot": [95, 24, 385, 312]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2026-JUN-earth1-Q20-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_지구과학Ⅰ_2026-JUN-earth1-Q20-F01.png",
+    "regions": {"plot": [196, 12, 242, 241]},
+    "minimumInkIoU": {"global": 0.46}
+  },
+  {
+    "id": "2026-SEP-earth1-Q12-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_지구과학Ⅰ_2026-SEP-earth1-Q12-F02.png",
+    "regions": {"plot": [100, 44, 275, 222]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2027-CSAT-earth1-Q16-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_지구과학Ⅰ_2027-CSAT-earth1-Q16-F02.png",
+    "regions": {"plot": [85, 12, 307, 248]},
+    "minimumInkIoU": {"global": 0.5}
+  },
+  {
+    "id": "2023-CSAT-earth2-Q20-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_지구과학Ⅱ_2023-CSAT-earth2-Q20-F01.png",
+    "regions": {"plot": [99, 25, 265, 276]},
+    "minimumInkIoU": {"global": 0.67}
+  },
+  {
+    "id": "2027-CSAT-earth2-Q14-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_지구과학Ⅱ_2027-CSAT-earth2-Q14-F02.png",
+    "regions": {"plot": [126, 16, 351, 233]},
+    "minimumInkIoU": {"global": 0.59}
+  },
+  {
+    "id": "2023-JUN-chem1-Q02-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_화학Ⅰ_2023-JUN-chem1-Q02-F01.png",
+    "regions": {"plot": [141, 49, 547, 273]},
+    "minimumInkIoU": {"global": 0.62}
+  },
+  {
+    "id": "2026-SEP-chem1-Q14-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_화학Ⅰ_2026-SEP-chem1-Q14-F01.png",
+    "regions": {"plot": [142, 70, 264, 98]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2027-JUN-chem1-Q15-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_화학Ⅰ_2027-JUN-chem1-Q15-F01.png",
+    "regions": {"plot": [129, 93, 164, 69]},
+    "minimumInkIoU": {"global": 0.33}
+  },
+  {
+    "id": "2024-JUN-chem2-Q18-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_화학Ⅱ_2024-JUN-chem2-Q18-F02.png",
+    "regions": {"plot": [121, 71, 120, 138]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2024-SEP-chem2-Q13-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_화학Ⅱ_2024-SEP-chem2-Q13-F01.png",
+    "regions": {"plot": [136, 46, 171, 200]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2025-SEP-chem2-Q10-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_화학Ⅱ_2025-SEP-chem2-Q10-F01.png",
+    "regions": {"plot": [116, 80, 100, 138]},
+    "minimumInkIoU": {"global": 0.34}
+  },
+  {
+    "id": "2026-CSAT-chem2-Q06-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/두 변수의 함수·관계 곡선/대표_화학Ⅱ_2026-CSAT-chem2-Q06-F01.png",
+    "regions": {"plot": [119, 89, 191, 158]},
+    "minimumInkIoU": {"global": 0.41}
+  },
+  {
+    "id": "2024-CSAT-earth1-Q14-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/상태 경로·순환선/대표_지구과학Ⅰ_2024-CSAT-earth1-Q14-F01.png",
+    "regions": {"plot": [73, 21, 246, 213]},
+    "minimumInkIoU": {"global": 0.59}
+  },
+  {
+    "id": "2023-SEP-chem2-Q10-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/상평형·상 경계/대표_화학Ⅱ_2023-SEP-chem2-Q10-F01.png",
+    "regions": {"plot": [88, 129, 88, 81]},
+    "minimumInkIoU": {"global": 0.45}
+  },
+  {
+    "id": "2024-SEP-chem2-Q06-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/상평형·상 경계/대표_화학Ⅱ_2024-SEP-chem2-Q06-F01.png",
+    "regions": {"plot": [130, 148, 96, 55]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2025-CSAT-chem2-Q11-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/상평형·상 경계/대표_화학Ⅱ_2025-CSAT-chem2-Q11-F01.png",
+    "regions": {"plot": [124, 12, 246, 170]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2025-JUN-chem2-Q05-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/상평형·상 경계/대표_화학Ⅱ_2025-JUN-chem2-Q05-F01.png",
+    "regions": {"plot": [83, 19, 213, 216]},
+    "minimumInkIoU": {"global": 0.51}
+  },
+  {
+    "id": "2027-CSAT-chem2-Q10-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/상평형·상 경계/대표_화학Ⅱ_2027-CSAT-chem2-Q10-F01.png",
+    "regions": {"plot": [124, 23, 192, 181]},
+    "minimumInkIoU": {"global": 0.5}
+  },
+  {
+    "id": "2026-JUN-sahoe-Q07-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주별 점 비교/대표_사회·문화_2026-JUN-sahoe-Q07-F01.png",
+    "regions": {"plot": [124, 135, 278, 171]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2027-CSAT-segyeji-Q06-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주별 점 비교/대표_세계지리_2027-CSAT-segyeji-Q06-F01.png",
+    "regions": {"plot": [42, 39, 287, 307]},
+    "minimumInkIoU": {"global": 0.53}
+  },
+  {
+    "id": "2027-SEP-hangukji-Q06-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주별 점 비교/대표_한국지리_2027-SEP-hangukji-Q06-F02.png",
+    "regions": {"plot": [4, 4, 767, 242]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2025-CSAT-kyungje-Q04-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_경제_2025-CSAT-kyungje-Q04-F01.png",
+    "regions": {"plot": [130, 46, 110, 109]},
+    "minimumInkIoU": {"global": 0.41}
+  },
+  {
+    "id": "2025-JUN-kyungje-Q06-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_경제_2025-JUN-kyungje-Q06-F01.png",
+    "regions": {"plot": [75, 50, 272, 158]},
+    "minimumInkIoU": {"global": 0.54}
+  },
+  {
+    "id": "2026-JUN-kyungje-Q15-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_경제_2026-JUN-kyungje-Q15-F01.png",
+    "regions": {"plot": [83, 58, 246, 252]},
+    "minimumInkIoU": {"global": 0.45}
+  },
+  {
+    "id": "2026-SEP-kyungje-Q15-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_경제_2026-SEP-kyungje-Q15-F01.png",
+    "regions": {"plot": [85, 21, 246, 297]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2024-SEP-physics1-Q16-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_물리학Ⅰ_2024-SEP-physics1-Q16-F02.png",
+    "regions": {"plot": [106, 26, 242, 166]},
+    "minimumInkIoU": {"global": 0.44}
+  },
+  {
+    "id": "2025-JUN-physics1-Q13-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_물리학Ⅰ_2025-JUN-physics1-Q13-F01.png",
+    "regions": {"plot": [85, 28, 210, 204]},
+    "minimumInkIoU": {"global": 0.46}
+  },
+  {
+    "id": "2025-SEP-physics1-Q14-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_물리학Ⅰ_2025-SEP-physics1-Q14-F01.png",
+    "regions": {"plot": [89, 27, 289, 166]},
+    "minimumInkIoU": {"global": 0.51}
+  },
+  {
+    "id": "2026-JUN-physics1-Q15-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_물리학Ⅰ_2026-JUN-physics1-Q15-F01.png",
+    "regions": {"plot": [81, 26, 298, 174]},
+    "minimumInkIoU": {"global": 0.49}
+  },
+  {
+    "id": "2026-SEP-physics1-Q13-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_물리학Ⅰ_2026-SEP-physics1-Q13-F01.png",
+    "regions": {"plot": [139, 31, 248, 198]},
+    "minimumInkIoU": {"global": 0.37}
+  },
+  {
+    "id": "2023-CSAT-physics2-Q04-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_물리학Ⅱ_2023-CSAT-physics2-Q04-F02.png",
+    "regions": {"plot": [92, 57, 215, 179]},
+    "minimumInkIoU": {"global": 0.44}
+  },
+  {
+    "id": "2023-CSAT-segyeji-Q15-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_세계지리_2023-CSAT-segyeji-Q15-F01.png",
+    "regions": {"plot": [84, 67, 312, 313]},
+    "minimumInkIoU": {"global": 0.38}
+  },
+  {
+    "id": "2024-SEP-segyeji-Q19-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_세계지리_2024-SEP-segyeji-Q19-F01.png",
+    "regions": {"plot": [69, 50, 277, 256]},
+    "minimumInkIoU": {"global": 0.39}
+  },
+  {
+    "id": "2026-CSAT-segyeji-Q07-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_세계지리_2026-CSAT-segyeji-Q07-F01.png",
+    "regions": {"table": [12, 71, 350, 233]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2024-JUN-earth1-Q16-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅰ_2024-JUN-earth1-Q16-F01.png",
+    "regions": {"plot": [216, 67, 289, 282]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2024-SEP-earth1-Q02-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅰ_2024-SEP-earth1-Q02-F01.png",
+    "regions": {"plot": [41, 11, 295, 265]},
+    "minimumInkIoU": {"global": 0.73}
+  },
+  {
+    "id": "2025-JUN-earth1-Q07-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅰ_2025-JUN-earth1-Q07-F02.png",
+    "regions": {"plot": [66, 12, 310, 240]},
+    "minimumInkIoU": {"global": 0.6}
+  },
+  {
+    "id": "2026-SEP-earth1-Q15-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅰ_2026-SEP-earth1-Q15-F01.png",
+    "regions": {"plot": [116, 14, 257, 255]},
+    "minimumInkIoU": {"global": 0.53}
+  },
+  {
+    "id": "2025-SEP-earth2-Q20-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅱ_2025-SEP-earth2-Q20-F01.png",
+    "regions": {"table": [77, 420, 315, 103]},
+    "minimumInkIoU": {"global": 0.38}
+  },
+  {
+    "id": "2026-CSAT-earth2-Q05-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅱ_2026-CSAT-earth2-Q05-F01.png",
+    "regions": {"plot": [105, 11, 302, 237]},
+    "minimumInkIoU": {"global": 0.54}
+  },
+  {
+    "id": "2026-JUN-earth2-Q06-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅱ_2026-JUN-earth2-Q06-F02.png",
+    "regions": {"plot": [91, 11, 447, 204]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2027-SEP-earth2-Q08-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_지구과학Ⅱ_2027-SEP-earth2-Q08-F01.png",
+    "regions": {"plot": [72, 24, 580, 330]},
+    "minimumInkIoU": {"global": 0.59}
+  },
+  {
+    "id": "2023-CSAT-chem1-Q11-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅰ_2023-CSAT-chem1-Q11-F01.png",
+    "regions": {"plot": [147, 10, 260, 234]},
+    "minimumInkIoU": {"global": 0.41}
+  },
+  {
+    "id": "2023-SEP-chem1-Q02-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅰ_2023-SEP-chem1-Q02-F01.png",
+    "regions": {"plot": [92, 30, 425, 257]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2024-JUN-chem1-Q13-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅰ_2024-JUN-chem1-Q13-F01.png",
+    "regions": {"plot": [72, 11, 304, 282]},
+    "minimumInkIoU": {"global": 0.35}
+  },
+  {
+    "id": "2024-JUN-chem1-Q17-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅰ_2024-JUN-chem1-Q17-F01.png",
+    "regions": {"plot": [148, 12, 286, 211]},
+    "minimumInkIoU": {"global": 0.46}
+  },
+  {
+    "id": "2024-SEP-chem1-Q05-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅰ_2024-SEP-chem1-Q05-F01.png",
+    "regions": {"plot": [168, 28, 296, 183]},
+    "minimumInkIoU": {"global": 0.38}
+  },
+  {
+    "id": "2025-CSAT-chem1-Q12-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅰ_2025-CSAT-chem1-Q12-F01.png",
+    "regions": {"plot": [89, 25, 225, 254]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2027-SEP-chem1-Q08-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅰ_2027-SEP-chem1-Q08-F01.png",
+    "regions": {"plot": [121, 28, 285, 261]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2024-JUN-chem2-Q02-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅱ_2024-JUN-chem2-Q02-F01.png",
+    "regions": {"plot": [109, 26, 254, 220]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2024-SEP-chem2-Q14-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅱ_2024-SEP-chem2-Q14-F01.png",
+    "regions": {"plot": [155, 28, 232, 256]},
+    "minimumInkIoU": {"global": 0.27}
+  },
+  {
+    "id": "2025-SEP-chem2-Q08-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅱ_2025-SEP-chem2-Q08-F02.png",
+    "regions": {"plot": [137, 30, 303, 165]},
+    "minimumInkIoU": {"global": 0.29}
+  },
+  {
+    "id": "2025-SEP-chem2-Q16-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅱ_2025-SEP-chem2-Q16-F01.png",
+    "regions": {"plot": [63, 29, 293, 165]},
+    "minimumInkIoU": {"global": 0.38}
+  },
+  {
+    "id": "2026-CSAT-chem2-Q08-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅱ_2026-CSAT-chem2-Q08-F01.png",
+    "regions": {"plot": [108, 29, 205, 154]},
+    "minimumInkIoU": {"global": 0.32}
+  },
+  {
+    "id": "2027-JUN-chem2-Q03-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅱ_2027-JUN-chem2-Q03-F01.png",
+    "regions": {"plot": [141, 25, 431, 241]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2027-JUN-chem2-Q17-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/산점도·좌표 표지/대표_화학Ⅱ_2027-JUN-chem2-Q17-F01.png",
+    "regions": {"plot": [105, 28, 243, 206]},
+    "minimumInkIoU": {"global": 0.43}
+  },
+  {
+    "id": "2023-JUN-kyungje-Q14-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_경제_2023-JUN-kyungje-Q14-F01.png",
+    "regions": {"interior": [2, 2, 696, 301]},
+    "minimumInkIoU": {"global": 0.66}
+  },
+  {
+    "id": "2024-SEP-kyungje-Q16-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_경제_2024-SEP-kyungje-Q16-F01.png",
+    "regions": {"interior": [2, 2, 583, 331]},
+    "minimumInkIoU": {"global": 0.56}
+  },
+  {
+    "id": "2026-JUN-segyeji-Q15-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_세계지리_2026-JUN-segyeji-Q15-F01.png",
+    "regions": {"interior": [2, 2, 771, 293]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2027-SEP-segyeji-Q13-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_세계지리_2027-SEP-segyeji-Q13-F01.png",
+    "regions": {"interior": [2, 2, 601, 276]},
+    "minimumInkIoU": {"global": 0.59}
+  },
+  {
+    "id": "2026-CSAT-jungchi-Q05-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_정치와법_2026-CSAT-jungchi-Q05-F01.png",
+    "regions": {"interior": [2, 2, 694, 206]},
+    "minimumInkIoU": {"global": 0.21}
+  },
+  {
+    "id": "2023-JUN-earth2-Q01-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_지구과학Ⅱ_2023-JUN-earth2-Q01-F01.png",
+    "regions": {"interior": [2, 2, 383, 314]},
+    "minimumInkIoU": {"global": 0.63}
+  },
+  {
+    "id": "2024-JUN-earth2-Q12-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_지구과학Ⅱ_2024-JUN-earth2-Q12-F02.png",
+    "regions": {"interior": [2, 2, 374, 362]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2027-CSAT-earth2-Q10-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_지구과학Ⅱ_2027-CSAT-earth2-Q10-F02.png",
+    "regions": {"interior": [2, 2, 467, 395]},
+    "minimumInkIoU": {"global": 0.65}
+  },
+  {
+    "id": "2025-JUN-hangukji-Q17-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_한국지리_2025-JUN-hangukji-Q17-F01.png",
+    "regions": {"interior": [2, 2, 763, 301]},
+    "minimumInkIoU": {"global": 0.52}
+  },
+  {
+    "id": "2027-SEP-hangukji-Q11-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_한국지리_2027-SEP-hangukji-Q11-F01.png",
+    "regions": {"interior": [2, 2, 671, 311]},
+    "minimumInkIoU": {"global": 0.5}
+  },
+  {
+    "id": "2027-SEP-hangukji-Q18-F02",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_한국지리_2027-SEP-hangukji-Q18-F02.png",
+    "regions": {"interior": [2, 2, 381, 301]},
+    "minimumInkIoU": {"global": 0.63}
+  },
+  {
+    "id": "2023-JUN-chem1-Q19-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_화학Ⅰ_2023-JUN-chem1-Q19-F01.png",
+    "regions": {"interior": [2, 2, 764, 311]},
+    "minimumInkIoU": {"global": 0.73}
+  },
+  {
+    "id": "2026-SEP-chem1-Q11-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_화학Ⅰ_2026-SEP-chem1-Q11-F01.png",
+    "regions": {"interior": [2, 2, 539, 209]},
+    "minimumInkIoU": {"global": 0.33}
+  },
+  {
+    "id": "2027-JUN-chem1-Q16-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/구성비 원·도넛 그래프/대표_화학Ⅰ_2027-JUN-chem1-Q16-F01.png",
+    "regions": {"interior": [2, 2, 350, 122]},
+    "minimumInkIoU": {"global": 0.59}
+  },
+  {
+    "id": "2023-CSAT-segyeji-Q17-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2023-CSAT-segyeji-Q17-F01.png",
+    "regions": {"plot": [90, 86, 103, 369]},
+    "minimumInkIoU": {"global": 0.48}
+  },
+  {
+    "id": "2023-JUN-segyeji-Q13-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2023-JUN-segyeji-Q13-F01.png",
+    "regions": {"plot": [107, 8, 569, 285]},
+    "minimumInkIoU": {"global": 0.8}
+  },
+  {
+    "id": "2023-SEP-segyeji-Q07-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2023-SEP-segyeji-Q07-F01.png",
+    "regions": {"plot": [62, 12, 588, 231]},
+    "minimumInkIoU": {"global": 0.68}
+  },
+  {
+    "id": "2026-SEP-segyeji-Q11-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2026-SEP-segyeji-Q11-F01.png",
+    "regions": {"plot": [136, 8, 494, 326]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2027-JUN-segyeji-Q15-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2027-JUN-segyeji-Q15-F01.png",
+    "regions": {"table": [6, 35, 388, 243]},
+    "minimumInkIoU": {"global": 0.57}
+  },
+  {
+    "id": "2027-SEP-segyeji-Q17-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_세계지리_2027-SEP-segyeji-Q17-F01.png",
+    "regions": {"table": [26, 438, 727, 212]},
+    "minimumInkIoU": {"global": 0.44}
+  },
+  {
+    "id": "2023-CSAT-hangukji-Q18-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_한국지리_2023-CSAT-hangukji-Q18-F01.png",
+    "regions": {"interior": [2, 2, 776, 409]},
+    "minimumInkIoU": {"global": 0.42}
+  },
+  {
+    "id": "2023-JUN-hangukji-Q20-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_한국지리_2023-JUN-hangukji-Q20-F01.png",
+    "regions": {"table": [33, 62, 281, 187]},
+    "minimumInkIoU": {"global": 0.52}
+  },
+  {
+    "id": "2025-JUN-hangukji-Q16-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_한국지리_2025-JUN-hangukji-Q16-F01.png",
+    "regions": {"plot": [147, 8, 595, 298]},
+    "minimumInkIoU": {"global": 0.54}
+  },
+  {
+    "id": "2026-SEP-hangukji-Q16-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_한국지리_2026-SEP-hangukji-Q16-F01.png",
+    "regions": {"plot": [43, 36, 322, 311]},
+    "minimumInkIoU": {"global": 0.47}
+  },
+  {
+    "id": "2027-JUN-hangukji-Q10-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/누적 막대·구성비 띠/대표_한국지리_2027-JUN-hangukji-Q10-F01.png",
+    "regions": {"plot": [47, 39, 192, 223]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2023-JUN-segyeji-Q12-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/막대·선 복합 그래프/대표_세계지리_2023-JUN-segyeji-Q12-F01.png",
+    "regions": {"plot": [60, 43, 317, 269]},
+    "minimumInkIoU": {"global": 0.6}
+  },
+  {
+    "id": "2026-SEP-kyungje-Q07-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_경제_2026-SEP-kyungje-Q07-F01.png",
+    "regions": {"plot": [107, 24, 428, 256]},
+    "minimumInkIoU": {"global": 0.4}
+  },
+  {
+    "id": "2027-JUN-sahoe-Q20-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_사회·문화_2027-JUN-sahoe-Q20-F01.png",
+    "regions": {"plot": [302, 161, 302, 221]},
+    "minimumInkIoU": {"global": 0.39}
+  },
+  {
+    "id": "2023-SEP-hangukji-Q02-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_한국지리_2023-SEP-hangukji-Q02-F01.png",
+    "regions": {"plot": [71, 44, 606, 289]},
+    "minimumInkIoU": {"global": 0.58}
+  },
+  {
+    "id": "2023-CSAT-chem1-Q07-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2023-CSAT-chem1-Q07-F01.png",
+    "regions": {"plot": [225, 35, 350, 131]},
+    "minimumInkIoU": {"global": 0.7}
+  },
+  {
+    "id": "2026-JUN-chem1-Q07-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2026-JUN-chem1-Q07-F01.png",
+    "regions": {"interior": [2, 2, 350, 122]},
+    "minimumInkIoU": {"global": 0.79}
+  },
+  {
+    "id": "2027-JUN-chem1-Q05-F01",
+    "reference": "reference/01_데이터·함수·통계 그래프/범주 비교 막대/대표_화학Ⅰ_2027-JUN-chem1-Q05-F01.png",
+    "regions": {"interior": [2, 2, 587, 308]},
+    "minimumInkIoU": {"global": 0.79}
   }
 ]

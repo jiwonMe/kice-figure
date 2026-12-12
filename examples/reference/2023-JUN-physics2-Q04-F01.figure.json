@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 399, "height": 207},
+  "description": "2023-JUN-physics2-Q04-F01 · 변압기 양쪽의 교류 전압과 전류, 감은 수.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 399,
+      "height": 207,
+      "strokeWidth": 1.46,
+      "nodes": [
+        {"id": "primaryStart", "x": 132.67, "y": 65.23},
+        {"id": "primaryEnd", "x": 132.67, "y": 165.12},
+        {"id": "secondaryStart", "x": 310.67, "y": 47.83},
+        {"id": "secondaryEnd", "x": 282.32, "y": 166.31},
+        {"id": "a", "x": 57.25, "y": 65.23},
+        {"id": "b", "x": 57.25, "y": 165.12},
+        {"id": "c", "x": 386.13, "y": 47.83},
+        {"id": "d", "x": 386.13, "y": 166.31}
+      ],
+      "wires": [
+        {"id": "wire1", "from": "a", "to": "primaryStart"},
+        {"id": "wire2", "from": "b", "to": "primaryEnd"},
+        {"id": "wire3", "from": "c", "to": "secondaryStart"},
+        {"id": "wire4", "from": "d", "to": "secondaryEnd"}
+      ],
+      "components": [
+        {"id": "T", "kind": "transformer", "ports": {"primaryStart": "primaryStart", "primaryEnd": "primaryEnd", "secondaryStart": "secondaryStart", "secondaryEnd": "secondaryEnd"}, "core": {"x": 132.67, "y": 28.65, "width": 149.65, "height": 175.3, "style": "frame", "depth": 28.35, "rise": 20.4, "leg": 41.8, "secondaryLeg": 45, "yoke": 33.2, "fill": "#a5a5a5", "sideFill": "#737373", "topFill": "#d8d8d8", "primaryTop": 79.8, "secondaryTop": 77.25, "secondaryRise": 22}, "primaryTurns": 8, "secondaryTurns": 16, "strokeWidth": 1.55},
+        {"id": "AC", "kind": "acSource", "from": "a", "to": "b", "radius": 16.95, "placement": {"at": 0.507759}},
+        {"id": "R", "kind": "resistor", "from": "c", "to": "d", "length": 42, "amplitude": 8.1, "placement": {"at": 0.477887}, "lineWidth": 2.25}
+      ],
+      "annotations": [
+        {"text": "*I*_1", "x": 94, "y": 32, "fontSize": 28.5},
+        {"text": "*I*_2", "x": 353, "y": 17, "fontSize": 28.5},
+        {"text": "*V*_1", "x": 24, "y": 116, "fontSize": 27},
+        {"text": "*V*_2", "x": 350, "y": 104, "fontSize": 27},
+        {"text": "*N*_1", "x": 154, "y": 185, "fontSize": 28, "haloWidth": 3.8},
+        {"text": "*N*_2", "x": 261, "y": 185, "fontSize": 27, "haloWidth": 3.8},
+        {"kind": "arrow", "x": 74, "y": 53.7, "x2": 117, "y2": 53.7, "strokeWidth": 0.8, "headLength": 8, "headWidth": 6, "double": true},
+        {"kind": "arrow", "x": 330.5, "y": 37.7, "x2": 374, "y2": 37.7, "strokeWidth": 0.8, "headLength": 8, "headWidth": 6, "double": true},
+        {"kind": "arrow", "x": 350.5, "y": 86.5, "x2": 350.5, "y2": 48, "strokeWidth": 0.85, "headLength": 11, "headWidth": 6, "double": false},
+        {"kind": "arrow", "x": 350.5, "y": 126, "x2": 350.5, "y2": 166, "strokeWidth": 0.85, "headLength": 11, "headWidth": 6, "double": false}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 330, "height": 294},
+  "description": "2027-SEP-physics1-Q16-F01 · 다이오드 D₁–D₄, 접점 a, b 및 c, d와 두 전원",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 330,
+      "height": 294,
+      "strokeWidth": 1.18,
+      "nodes": [
+        {"id": "t1", "x": 23.8, "y": 12.28},
+        {"id": "t2", "x": 106.76, "y": 12.28},
+        {"id": "t3", "x": 189.73, "y": 12.28},
+        {"id": "t4", "x": 272.8, "y": 12.28},
+        {"id": "n1", "x": 23.8, "y": 145.64},
+        {"id": "n2", "x": 106.76, "y": 145.64},
+        {"id": "n3", "x": 189.73, "y": 111.6},
+        {"id": "n4", "x": 272.8, "y": 145.64},
+        {"id": "c", "x": 165.5, "y": 145.64},
+        {"id": "d", "x": 214.04, "y": 145.64},
+        {"id": "lb", "x": 23.8, "y": 234.4},
+        {"id": "rb", "x": 272.8, "y": 234.4},
+        {"id": "common", "x": 212.08, "y": 234.36},
+        {"id": "a", "x": 178.11, "y": 210.08},
+        {"id": "b", "x": 178.11, "y": 258.71},
+        {"id": "topCell", "x": 109.4, "y": 198.1},
+        {"id": "bottomCell", "x": 109.4, "y": 270.77},
+        {"id": "supply", "x": 109.4, "y": 234.36}
+      ],
+      "wires": [
+        {"id": "w1", "from": "t1", "to": "t2"},
+        {"id": "w2", "from": "t2", "to": "t3"},
+        {"id": "w3", "from": "t3", "to": "t4"},
+        {"id": "w4", "from": "n1", "to": "n2"},
+        {"id": "w5", "from": "n2", "to": "c"},
+        {"id": "w6", "from": "d", "to": "n4"},
+        {"id": "w7", "from": "n1", "to": "lb"},
+        {"id": "w8", "from": "n4", "to": "rb"},
+        {"id": "w9", "from": "rb", "to": "common"},
+        {"id": "w10", "from": "topCell", "to": "supply"},
+        {"id": "w11", "from": "bottomCell", "to": "supply"}
+      ],
+      "components": [
+        {"id": "D1", "kind": "pnJunction", "length": 59.58, "thickness": 27.15, "lineWidth": 1.19, "regions": ["n", "p"], "fontSize": 27.74, "from": "t1", "to": "n1", "placement": {"at": 0.380624}},
+        {"id": "D2", "kind": "pnJunction", "length": 59.58, "thickness": 27.15, "lineWidth": 1.19, "regions": ["", "X"], "fontSize": 27.74, "from": "t2", "to": "n2", "placement": {"at": 0.380624}},
+        {"id": "D3", "kind": "pnJunction", "length": 59.58, "thickness": 27.15, "lineWidth": 1.19, "from": "t3", "to": "n3", "placement": {"at": 0.511075}},
+        {"id": "D4", "kind": "pnJunction", "length": 59.58, "thickness": 27.15, "lineWidth": 1.19, "from": "t4", "to": "n4", "placement": {"at": 0.380624}},
+        {"id": "V1", "kind": "battery", "plateLength": 26.35, "shortLength": 13.44, "gap": 7.6, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "a", "to": "topCell", "placement": {"segment": 1, "at": 0.436}, "route": {"mode": "verticalFirst"}},
+        {"id": "V2", "kind": "battery", "plateLength": 26.35, "shortLength": 13.44, "gap": 7.6, "positive": "to", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "b", "to": "bottomCell", "placement": {"segment": 1, "at": 0.436}, "route": {"mode": "verticalFirst"}},
+        {"id": "R", "kind": "resistor", "length": 35.02, "amplitude": 7.38, "lineWidth": 2.14, "from": "lb", "to": "supply", "placement": {"at": 0.521729}},
+        {"id": "S2", "kind": "selector", "ports": {"common": "n3", "a": "c", "b": "d"}, "selected": null, "radius": 3.67, "angle": 90, "bladeLength": 45.1, "lineWidth": 2.77},
+        {"id": "S1", "kind": "selector", "ports": {"common": "common", "a": "a", "b": "b"}, "selected": null, "radius": 3.68, "angle": 180, "bladeLength": 44.82, "lineWidth": 2.73}
+      ],
+      "annotations": [
+        {"text": "D_1", "x": 55.79, "y": 63.83, "fontSize": 28},
+        {"text": "D_2", "x": 138.93, "y": 63.83, "fontSize": 28},
+        {"text": "D_3", "x": 222.05, "y": 63.83, "fontSize": 28},
+        {"text": "D_4", "x": 305.12, "y": 63.83, "fontSize": 28},
+        {"text": "a", "x": 191.93, "y": 204.16, "fontSize": 29.5},
+        {"text": "b", "x": 190.43, "y": 259.31, "fontSize": 28.45},
+        {"text": "c", "x": 165.4, "y": 161.43, "fontSize": 29.35},
+        {"text": "d", "x": 214.71, "y": 162.36, "fontSize": 27.8},
+        {"text": "S_1", "x": 217.37, "y": 252.86, "fontSize": 28},
+        {"text": "S_2", "x": 208.89, "y": 111.94, "fontSize": 28}
+      ]
+    }
+  ]
+}

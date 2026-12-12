@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 231, "height": 300},
+  "description": "2023-SEP-physics2-Q03-F03 · 축전기 C와 A의 병렬 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 231,
+      "height": 300,
+      "strokeWidth": 1.25,
+      "nodes": [
+        {"id": "l", "x": 62.29, "y": 125.79},
+        {"id": "r", "x": 214.06, "y": 125.79},
+        {"id": "a", "x": 62.29, "y": 55.19},
+        {"id": "b", "x": 214.06, "y": 55.19}
+      ],
+      "wires": [
+        {"id": "w1", "from": "l", "to": "a", "strokeWidth": 1.16},
+        {"id": "w2", "from": "r", "to": "b", "strokeWidth": 1.35}
+      ],
+      "components": [
+        {"id": "C", "kind": "capacitor", "from": "a", "to": "b", "placement": {"at": 0.499835}, "gap": 33.95, "plateLength": 42.8, "lineWidth": 2.96, "label": {"text": "C", "dx": 31.25, "dy": -24, "fontSize": 27.95}, "strokeWidth": 1.09, "fill": "#8b8b8b", "labels": [{"text": "𝜀", "fontSize": 29.45, "haloWidth": 3.5, "dx": -3.9, "dy": -9.05}, {"text": "C", "fontSize": 17.65, "haloWidth": 3.5, "dx": 6.25, "dy": 3.45}]},
+        {"id": "A", "kind": "capacitor", "from": "l", "to": "r", "placement": {"at": 0.499835}, "gap": 33.95, "plateLength": 42.8, "lineWidth": 2.96, "label": {"text": "A", "dx": 32.75, "dy": -25, "fontSize": 29.5}, "strokeWidth": 1.4, "fill": "#e4e4e4", "labels": [{"text": "𝜀", "fontSize": 28.95, "haloWidth": 3.5, "dx": -4.15, "dy": -9.05}, {"text": "A", "fontSize": 19.4, "haloWidth": 3.5, "dx": 6.25, "dy": 2.95}]},
+        {"id": "V", "kind": "battery", "from": "l", "to": "r", "placement": {"at": 0.499835}, "gap": 9.4, "plateLength": 34.6, "longWidth": 2, "shortLength": 17.3, "lineWidth": 3.65, "route": {"viaY": 186.81}, "label": {"text": "𝑉", "dx": -5, "dy": 33.75, "fontSize": 26.7}, "labels": [{"text": "0", "fontSize": 19.5, "dx": 8.0, "dy": 43.19}]}
+      ],
+      "annotations": [
+        {"text": "(다)", "x": 138.4, "y": 268.5, "fontSize": 30.85, "font": "kice:serif"}
+      ]
+    }
+  ]
+}

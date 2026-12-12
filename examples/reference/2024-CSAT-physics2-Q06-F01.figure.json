@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 396, "height": 258},
+  "description": "2024-CSAT-physics2-Q06-F01 · 직렬 축전기의 극판 간격과 유전율 비교",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 396,
+      "height": 258,
+      "strokeWidth": 1.18,
+      "nodes": [
+        {"id": "l", "x": 9.75, "y": 78.93},
+        {"id": "r", "x": 310.83, "y": 78.93},
+        {"id": "m", "x": 160.66, "y": 78.93}
+      ],
+      "components": [
+        {"id": "A", "kind": "capacitor", "from": "l", "to": "m", "placement": {"at": 0.443377}, "gap": 30.3, "plateLength": 54.1, "lineWidth": 3, "label": {"text": "A", "dx": 34.5, "dy": 24.75, "fontSize": 29.15}, "dimension": {"text": "𝑑", "side": "top", "offset": 10.73, "fontSize": 28, "inset": 1.24, "extension": 9.4, "labelGap": 14.5, "strokeWidth": 0.8}, "labels": [{"text": "𝜀", "fontSize": 29.65, "dx": -3.0, "dy": -4.43}, {"text": "0", "fontSize": 16.8, "dx": 6.5, "dy": 4.82}]},
+        {"id": "B", "kind": "capacitor", "from": "m", "to": "r", "placement": {"at": 0.559366}, "gap": 30.3, "plateLength": 54.1, "lineWidth": 3, "label": {"text": "B", "dx": 32.75, "dy": 25.25, "fontSize": 28.6}, "dimension": {"text": "𝑑", "side": "top", "offset": 10.73, "fontSize": 28.8, "inset": 1.24, "extension": 9.4, "labelGap": 15.75, "strokeWidth": 0.8}, "labels": [{"text": "𝜀", "fontSize": 29.65, "dx": -3.25, "dy": -4.43}, {"text": "0", "fontSize": 16.8, "dx": 6.5, "dy": 4.82}]},
+        {"id": "V", "kind": "battery", "from": "l", "to": "r", "placement": {"at": 0.502358}, "gap": 9.04, "plateLength": 31.1, "longWidth": 2.28, "shortLength": 15.55, "lineWidth": 3.62, "route": {"viaY": 149.75}, "label": {"text": "𝑉", "dx": -2, "dy": 39.75, "fontSize": 27.2}}
+      ],
+      "annotations": [
+        {"text": "(가)", "x": 160.54, "y": 228.15, "fontSize": 30.7, "font": "kice:serif"}
+      ]
+    }
+  ]
+}

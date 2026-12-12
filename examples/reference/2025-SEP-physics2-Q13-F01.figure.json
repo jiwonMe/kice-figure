@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 444, "height": 330},
+  "description": "2025-SEP-physics2-Q13-F01 · 선택 접점에 따라 X, Y 또는 Y와 Z를 거쳐 전류가 흐르는 교류 회로 (가).",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 444, "height": 330, "strokeWidth": 1.63,
+    "nodes": [
+      {"id": "top", "x": 26.88, "y": 119.12},
+      {"id": "pole", "x": 207.84, "y": 119.12},
+      {"id": "a", "x": 247.57, "y": 74.17},
+      {"id": "b", "x": 269.44, "y": 119.24},
+      {"id": "c", "x": 247.55, "y": 164.21},
+      {"id": "aEnd", "x": 396.49, "y": 74.17},
+      {"id": "bEnd", "x": 396.49, "y": 119.24},
+      {"id": "cEnd", "x": 396.49, "y": 164.21},
+      {"id": "series", "x": 324.35, "y": 164.21},
+      {"id": "left", "x": 26.88, "y": 231.5},
+      {"id": "right", "x": 396.49, "y": 231.5}
+    ],
+    "wires": [
+      {"id": "w1", "from": "aEnd", "to": "bEnd"},
+      {"id": "w2", "from": "bEnd", "to": "cEnd"},
+      {"id": "w3", "from": "cEnd", "to": "right"}
+    ],
+    "components": [
+      {"id": "X", "kind": "box", "from": "a", "to": "aEnd", "length": 32.91, "thickness": 30.6, "regions": ["X"], "fontSize": 28.5, "lineWidth": 0.9, "placement": {"at": 0.51575}},
+      {"id": "Y1", "kind": "box", "from": "b", "to": "bEnd", "length": 32.91, "thickness": 30.9, "regions": ["Y"], "fontSize": 27.4, "lineWidth": 0.8, "placement": {"at": 0.43236}},
+      {"id": "Y2", "kind": "box", "from": "c", "to": "series", "length": 32.7, "thickness": 30.65, "regions": ["Y"], "fontSize": 26.6, "lineWidth": 0.9, "placement": {"at": 0.73828}},
+      {"id": "Z", "kind": "box", "from": "series", "to": "cEnd", "length": 32.79, "thickness": 30.65, "regions": ["Z"], "fontSize": 28.5, "lineWidth": 1, "placement": {"at": 0.27951}},
+      {"id": "R1", "kind": "resistor", "from": "top", "to": "pole", "length": 34.22, "amplitude": 6.9, "lineWidth": 1.85, "placement": {"at": 0.5063}},
+      {"id": "A", "kind": "ammeter", "from": "top", "to": "left", "radius": 16.69, "fontSize": 28, "strokeWidth": 1.54, "mode": "ac", "placement": {"at": 0.5008}},
+      {"id": "AC", "kind": "acSource", "from": "left", "to": "right", "radius": 16.67, "strokeWidth": 1.54, "placement": {"at": 0.47686}, "amplitude": 5.5, "lineWidth": 1.6, "label": {"text": "교류 전원", "dx": 0.15, "dy": 31.61, "fontSize": 24.55}},
+      {"id": "S", "kind": "selector", "ports": {"common": "pole", "a": "a", "b": "b", "c": "c"}, "radius": 5, "angle": -22.2, "bladeLength": 61, "selected": null, "lineWidth": 2.35, "strokeWidth": 1.2}
+    ],
+    "annotations": [
+      {"text": "S", "font": "Latin Modern Math", "fontSize": 28.7, "x": 224.18, "y": 93.8},
+      {"text": "a", "fontSize": 29.9, "x": 248.3, "y": 53.79},
+      {"text": "b", "fontSize": 28.4, "x": 268.88, "y": 136.28},
+      {"text": "c", "fontSize": 28.9, "x": 247.37, "y": 176.96},
+      {"text": "(가)", "font": "kice:serif", "fontSize": 30.4, "x": 203.57, "y": 302.17}
+    ]
+  }]
+}

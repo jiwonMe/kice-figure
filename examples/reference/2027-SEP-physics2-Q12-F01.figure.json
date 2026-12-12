@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 378, "height": 354},
+  "description": "2027-SEP-physics2-Q12-F01 · 소자 X에 선택 스위치, 축전기 두 개와 저항을 연결한 교류 회로 (가).",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 378, "height": 354, "strokeWidth": 1.37,
+    "nodes": [
+      {"id": "top", "x": 27.07, "y": 106.03},
+      {"id": "pole", "x": 122.17, "y": 106.03},
+      {"id": "a", "x": 151.85, "y": 84.06},
+      {"id": "b", "x": 151.85, "y": 127.49},
+      {"id": "aEnd", "x": 271.32, "y": 63.68},
+      {"id": "bEnd", "x": 271.32, "y": 149.79},
+      {"id": "join", "x": 271.32, "y": 106.03},
+      {"id": "left", "x": 27.07, "y": 238.36},
+      {"id": "right", "x": 324.79, "y": 238.36},
+      {"id": "topRight", "x": 324.79, "y": 106.03}
+    ],
+    "wires": [
+      {"id": "w1", "from": "aEnd", "to": "join"},
+      {"id": "w2", "from": "join", "to": "bEnd"},
+      {"id": "w3", "from": "join", "to": "topRight"}
+    ],
+    "components": [
+      {"id": "X", "kind": "box", "from": "top", "to": "pole", "length": 32.74, "thickness": 30.41, "regions": ["X"], "fontSize": 28.5, "lineWidth": 0.9, "placement": {"at": 0.50116}},
+      {"id": "C1", "kind": "capacitor", "from": "a", "to": "aEnd", "gap": 15.83, "plateLength": 40.35, "lineWidth": 3.09, "route": {"mode": "verticalFirst"}, "label": {"text": "𝐶_1", "dx": -0.19, "dy": -38.85, "fontSize": 27.1}},
+      {"id": "C2", "kind": "capacitor", "from": "b", "to": "bEnd", "gap": 15.83, "plateLength": 40.35, "lineWidth": 3.09, "route": {"mode": "verticalFirst"}, "label": {"text": "𝐶_2", "dx": -0.6, "dy": -38.59, "fontSize": 27}},
+      {"id": "R1", "kind": "resistor", "from": "topRight", "to": "right", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.08, "placement": {"at": 0.50072}},
+      {"id": "A", "kind": "ammeter", "from": "top", "to": "left", "radius": 16.67, "fontSize": 28, "strokeWidth": 1.64, "mode": "ac", "placement": {"at": 0.47699}},
+      {"id": "AC", "kind": "acSource", "from": "left", "to": "right", "radius": 16.7, "strokeWidth": 1.46, "placement": {"at": 0.49993}, "amplitude": 5.5, "lineWidth": 1.56, "label": {"text": "교류 전원", "dx": 0.24, "dy": 33.86, "fontSize": 24.75}},
+      {"id": "S", "kind": "selector", "ports": {"common": "pole", "a": "a", "b": "b"}, "radius": 4.1, "angle": 0, "bladeLength": 44.2, "selected": null, "lineWidth": 2.25, "strokeWidth": 1.25}
+    ],
+    "annotations": [
+      {"text": "S", "font": "Latin Modern Math", "fontSize": 28.4, "x": 122.31, "y": 87.16},
+      {"text": "a", "fontSize": 28.3, "x": 166.22, "y": 80.15},
+      {"text": "b", "fontSize": 28.4, "x": 165.03, "y": 125.07},
+      {"text": "(가)", "font": "kice:serif", "fontSize": 30.8, "x": 172.72, "y": 326.7}
+    ]
+  }]
+}

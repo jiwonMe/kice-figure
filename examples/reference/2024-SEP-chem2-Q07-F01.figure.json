@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 243, "height": 321},
+  "description": "2024-SEP-chem2-Q07-F01 · 전원 장치와 백금 전극을 사용한 질산 은 수용액의 전기 분해.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 243,
+      "height": 321,
+      "strokeWidth": 1.68,
+      "nodes": [
+        {"id": "electrodeL", "x": 75.94, "y": 133.37},
+        {"id": "electrodeR", "x": 165.09, "y": 133.37}
+      ],
+      "components": [
+        {"id": "cell", "kind": "electrochemicalCell", "from": "electrodeL", "to": "electrodeR", "electrodeWidth": 25.1, "electrodeLength": 113.2, "electrolyteY": 182.09, "strokeWidth": 0.79, "vessels": [{"x": 37, "y": 150.9, "width": 167, "height": 161.4}], "glass": 3.5},
+        {"id": "source", "kind": "battery", "from": "electrodeL", "to": "electrodeR", "route": {"viaY": 59.9}, "gap": 10.56, "plateLength": 36.7, "longWidth": 1.14, "shortLength": 18.1, "lineWidth": 3.7, "cells": 2, "placement": {"at": 0.489736}}
+      ],
+      "annotations": [
+        {"text": "전원 장치", "x": 119.75, "y": 23.25, "fontSize": 24.75},
+        {"text": "(+)극", "x": 42, "y": 110.25, "fontSize": 21.55},
+        {"text": "(−)극", "x": 202.25, "y": 110, "fontSize": 23.75},
+        {"text": "Pt", "x": 122.5, "y": 118.25, "fontSize": 28.45},
+        {"kind": "line", "x": 75.94, "y": 146.64, "x2": 105.05, "y2": 127.03, "strokeWidth": 0.9},
+        {"kind": "line", "x": 164.58, "y": 146.64, "x2": 140.65, "y2": 127.03, "strokeWidth": 0.9},
+        {"text": "AgNO_3(*aq*)", "x": 124, "y": 278, "fontSize": 30.2}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 252, "height": 324},
+  "description": "2026-SEP-physics2-Q06-F01 · 스위치와 저항 R, 트랜지스터의 세 단자 및 전류 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 252,
+      "height": 324,
+      "strokeWidth": 1.6,
+      "nodes": [
+        {"id": "base", "x": 69.06, "y": 192.09, "contact": 4.25},
+        {"id": "collector", "x": 124.06, "y": 157.75, "contact": 4.25},
+        {"id": "emitter", "x": 124.06, "y": 226.62, "contact": 4.25},
+        {"id": "lt", "x": 19.48, "y": 57.54},
+        {"id": "lb", "x": 19.48, "y": 192.09},
+        {"id": "mt", "x": 124.06, "y": 57.54},
+        {"id": "mb", "x": 124.06, "y": 313.1},
+        {"id": "rt", "x": 228.35, "y": 57.54},
+        {"id": "rb", "x": 228.35, "y": 313.1}
+      ],
+      "wires": [
+        {"id": "w1", "from": "mt", "to": "rt"},
+        {"id": "w2", "from": "mb", "to": "rb"},
+        {"id": "w3", "from": "lb", "to": "base"}
+      ],
+      "components": [
+        {"id": "R1", "kind": "resistor", "length": 40.21, "amplitude": 8.6, "lineWidth": 2.1, "from": "lt", "to": "lb", "placement": {"at": 0.504348}},
+        {"id": "R", "kind": "resistor", "length": 40.21, "amplitude": 8.6, "lineWidth": 2.1, "from": "mt", "to": "collector", "placement": {"at": 0.677178}},
+        {"id": "R2", "kind": "resistor", "length": 40.37, "amplitude": 8.56, "lineWidth": 2.1, "from": "emitter", "to": "mb", "placement": {"at": 0.473751}},
+        {"id": "V", "kind": "battery", "plateLength": 31.4, "shortLength": 16.01, "gap": 9, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "rt", "to": "rb", "placement": {"at": 0.528095}},
+        {"id": "Q1", "kind": "transistor", "variant": "npn", "ports": {"base": "base", "collector": "collector", "emitter": "emitter"}, "radius": 27.27, "bold": true},
+        {"id": "S", "kind": "switch", "length": 35.33, "radius": 4.18, "angle": -28.12, "bladeLength": 39.98, "lineWidth": 3.24, "state": "open", "from": "lt", "to": "mt"}
+      ],
+      "annotations": [
+        {"text": "S", "x": 72.15, "y": 25.35, "fontSize": 29.15},
+        {"text": "R", "x": 101, "y": 125.21, "fontSize": 28.65},
+        {"text": "B", "x": 68.43, "y": 172.28, "fontSize": 29},
+        {"text": "C", "x": 138.92, "y": 157.19, "fontSize": 27.45},
+        {"text": "E", "x": 139, "y": 226.8, "fontSize": 28.55},
+        {"text": "㉠", "x": 93.85, "y": 86.85, "fontSize": 30.35, "font": "kice:serif"},
+        {"text": "㉡", "x": 152.55, "y": 86.85, "fontSize": 30.35, "font": "kice:serif"},
+        {"kind": "arrow", "x": 115.09, "y": 76.83, "x2": 115.09, "y2": 99.08, "strokeWidth": 0.83, "headLength": 10.78, "headWidth": 6.9},
+        {"kind": "arrow", "x": 132.75, "y": 99.08, "x2": 132.75, "y2": 76.83, "strokeWidth": 0.94, "headLength": 10.78, "headWidth": 6.9}
+      ]
+    }
+  ]
+}

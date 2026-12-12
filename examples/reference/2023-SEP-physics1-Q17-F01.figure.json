@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 345, "height": 342},
+  "description": "2023-SEP-physics1-Q17-F01 · 오실로스코프와 검류계를 연결한 다이오드 실험 회로",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 345,
+      "height": 342,
+      "strokeWidth": 1.24,
+      "nodes": [
+        {"id": "ul", "x": 48.95, "y": 94.95},
+        {"id": "ml", "x": 48.95, "y": 211.57},
+        {"id": "ll", "x": 48.95, "y": 328.15},
+        {"id": "ur", "x": 250.57, "y": 94.95},
+        {"id": "mr", "x": 250.57, "y": 211.57},
+        {"id": "lr", "x": 250.57, "y": 328.15},
+        {"id": "rt", "x": 331.65, "y": 94.95},
+        {"id": "scopeL", "x": 287.65, "y": 44.7},
+        {"id": "scopeR", "x": 295.8, "y": 44.7},
+        {"id": "tapL", "x": 261.45, "y": 94.95},
+        {"id": "tapR", "x": 320.8, "y": 94.95},
+        {"id": "supplyL", "x": 92.6, "y": 211.57},
+        {"id": "supplyR", "x": 130.65, "y": 211.57},
+        {"id": "a", "x": 161.95, "y": 211.57, "dot": 3.8},
+        {"id": "b", "x": 232.3, "y": 211.57, "dot": 3.8}
+      ],
+      "wires": [
+        {"id": "w1", "from": "ll", "to": "lr"},
+        {"id": "w2", "from": "lr", "to": "rt", "route": {"mode": "horizontalFirst"}},
+        {"id": "w3", "from": "ur", "to": "tapL"},
+        {"id": "w4", "from": "tapR", "to": "rt"},
+        {"id": "w5", "from": "tapL", "to": "scopeL", "route": {"viaY": 68.1}},
+        {"id": "w6", "from": "tapR", "to": "scopeR", "route": {"viaY": 68.1}},
+        {"id": "w7", "from": "ml", "to": "supplyL"},
+        {"id": "w8", "from": "supplyR", "to": "a"},
+        {"id": "w9", "from": "b", "to": "mr"}
+      ],
+      "components": [
+        {"id": "D1", "kind": "pnJunction", "length": 54, "thickness": 26.8, "lineWidth": 1.08, "from": "ul", "to": "ml", "placement": {"at": 0.499057}},
+        {"id": "X", "kind": "pnJunction", "length": 54.2, "thickness": 26.8, "lineWidth": 1.08, "from": "ml", "to": "ll", "placement": {"at": 0.501201}},
+        {"id": "D2", "kind": "pnJunction", "length": 54, "thickness": 26.8, "lineWidth": 1.08, "regions": ["n", "p"], "fontSize": 26.5, "from": "ur", "to": "mr", "placement": {"at": 0.499486}},
+        {"id": "D3", "kind": "pnJunction", "length": 54.2, "thickness": 26.8, "lineWidth": 1.08, "from": "mr", "to": "lr", "placement": {"at": 0.501201}},
+        {"id": "R", "kind": "resistor", "length": 35.8, "amplitude": 7.5, "lineWidth": 2.15, "from": "tapL", "to": "tapR", "placement": {"at": 0.501264}},
+        {"id": "scope", "kind": "oscilloscope", "width": 74, "height": 33, "from": "scopeL", "to": "scopeR"},
+        {"id": "supply", "kind": "powerSupply", "width": 64.4, "height": 34, "offset": 0, "text": "", "radius": 3.7, "strokeWidth": 1.55, "from": "supplyL", "to": "supplyR"},
+        {"id": "G", "kind": "galvanometer", "radius": 17.05, "fontSize": 28, "from": "a", "to": "b"},
+        {"id": "S", "kind": "switch", "length": 52.45, "radius": 3.9, "angle": -16.4, "bladeLength": 55.4, "lineWidth": 2.45, "state": "open", "from": "ul", "to": "ur", "placement": {"at": 0.50863}}
+      ],
+      "annotations": [
+        {"text": "오실로스코프", "x": 173.5, "y": 32.82, "fontSize": 22.9},
+        {"text": "스위치", "x": 152.75, "y": 114.07, "fontSize": 23.1},
+        {"text": "저항", "x": 291.8, "y": 119.52, "fontSize": 23.45},
+        {"text": "X", "x": 23.55, "y": 269.95, "fontSize": 28.85},
+        {"text": "전원 장치", "x": 113, "y": 246.32, "fontSize": 21.95},
+        {"text": "검류계", "x": 198.15, "y": 245.82, "fontSize": 23.2},
+        {"text": "a", "x": 161.45, "y": 191.2, "fontSize": 29.95},
+        {"text": "b", "x": 231.75, "y": 193.85, "fontSize": 28.3}
+      ]
+    }
+  ]
+}

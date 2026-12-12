@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 360, "height": 273},
+  "description": "2025-JUN-physics2-Q13-F01 · 트랜지스터의 단자 X와 가려진 소자 ㉠, ㉡",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 273,
+      "strokeWidth": 1.47,
+      "nodes": [
+        {"id": "base", "x": 233.5, "y": 193.86, "contact": 4.29},
+        {"id": "collector", "x": 184.82, "y": 136.15, "contact": 4.29},
+        {"id": "emitter", "x": 281.37, "y": 136.15, "contact": 4.29},
+        {"id": "lt", "x": 120.89, "y": 25},
+        {"id": "rt", "x": 345.86, "y": 25},
+        {"id": "mt", "x": 345.86, "y": 136.15},
+        {"id": "rb", "x": 345.86, "y": 247.24},
+        {"id": "mb", "x": 233.5, "y": 247.24},
+        {"id": "g1", "x": 97.86, "y": 76.91},
+        {"id": "g2", "x": 97.86, "y": 86.15},
+        {"id": "n1", "x": 155.15, "y": 217.75},
+        {"id": "n2", "x": 155.15, "y": 227.01}
+      ],
+      "wires": [
+        {"id": "w1", "from": "rt", "to": "mt"},
+        {"id": "w2", "from": "mt", "to": "rb"},
+        {"id": "w3", "from": "emitter", "to": "mt"},
+        {"id": "w4", "from": "lt", "to": "g1", "route": {"mode": "verticalFirst"}},
+        {"id": "w5", "from": "g2", "to": "collector", "route": {"viaX": 120.89}},
+        {"id": "w6", "from": "base", "to": "n1", "route": {"mode": "verticalFirst"}},
+        {"id": "w7", "from": "n2", "to": "mb", "route": {"mode": "horizontalFirst"}}
+      ],
+      "components": [
+        {"id": "V1", "kind": "battery", "plateLength": 31.45, "shortLength": 16.04, "gap": 9.05, "positive": "from", "cells": 2, "lineWidth": 3.6, "longWidth": 2.05, "from": "lt", "to": "rt"},
+        {"id": "V2", "kind": "battery", "plateLength": 31.3, "shortLength": 15.96, "gap": 8.95, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "mb", "to": "rb", "placement": {"at": 0.50089}},
+        {"id": "hidden1", "kind": "concealed", "width": 85.4, "height": 37.7, "text": "㉠", "fontSize": 30, "offset": -1.45, "from": "g1", "to": "g2"},
+        {"id": "hidden2", "kind": "concealed", "width": 85.4, "height": 37.7, "text": "㉡", "fontSize": 30, "from": "n1", "to": "n2"},
+        {"id": "Q1", "kind": "transistor", "variant": "npn", "ports": {"base": "base", "collector": "collector", "emitter": "emitter"}, "radius": 26.52, "bold": false}
+      ],
+      "annotations": [
+        {"text": "A", "x": 231.85, "y": 102.8, "fontSize": 29.7},
+        {"text": "X", "x": 184.65, "y": 157.15, "fontSize": 28.95}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 348, "height": 294},
+  "description": "2024-SEP-physics2-Q11-F01 · 두 가지를 잇는 스위치 S와 전류계가 있는 저항망.",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 348, "height": 294, "strokeWidth": 1,
+    "nodes": [
+      {"id": "topLeft", "x": 51.5, "y": 50.5},
+      {"id": "upper", "x": 172.25, "y": 50.5},
+      {"id": "topRight", "x": 293.25, "y": 50.5},
+      {"id": "left", "x": 51.5, "y": 114.83},
+      {"id": "right", "x": 293.25, "y": 114.83},
+      {"id": "bottomLeft", "x": 51.5, "y": 190.83},
+      {"id": "lower", "x": 172.25, "y": 190.83},
+      {"id": "bottomRight", "x": 293.25, "y": 190.83},
+      {"id": "sourceLeft", "x": 8.75, "y": 260.17},
+      {"id": "sourceRight", "x": 336.07, "y": 260.17}
+    ],
+    "wires": [
+      {"id": "w1", "from": "topLeft", "to": "left"},
+      {"id": "w2", "from": "left", "to": "bottomLeft"},
+      {"id": "w3", "from": "topRight", "to": "right"},
+      {"id": "w4", "from": "left", "to": "sourceLeft", "route": {"mode": "horizontalFirst"}},
+      {"id": "w5", "from": "right", "to": "sourceRight", "route": {"mode": "horizontalFirst"}}
+    ],
+    "components": [
+      {"id": "R1", "kind": "resistor", "from": "topLeft", "to": "upper", "length": 40.4, "amplitude": 8.35, "lineWidth": 2.3, "label": {"text": "𝑅", "dx": -1.05, "dy": -28.42, "fontSize": 26.9}},
+      {"id": "R2", "kind": "resistor", "from": "upper", "to": "topRight", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.3, "label": {"text": "2 Ω", "dx": -0.43, "dy": -26.52, "fontSize": 27.8, "font": "Latin Modern Math"}},
+      {"id": "R3", "kind": "resistor", "from": "bottomLeft", "to": "lower", "length": 40.4, "amplitude": 8.25, "lineWidth": 2.3, "label": {"text": "4 Ω", "dx": 0.25, "dy": -27.94, "fontSize": 27.7, "font": "Latin Modern Math"}},
+      {"id": "R4", "kind": "resistor", "from": "lower", "to": "bottomRight", "length": 40.4, "amplitude": 8.35, "lineWidth": 2.3, "label": {"text": "4 Ω", "dx": -0.42, "dy": -27.73, "fontSize": 27.7, "font": "Latin Modern Math"}},
+      {"id": "S", "kind": "switch", "from": "upper", "to": "lower", "length": 49.35, "radius": 5.36, "state": "open", "angle": -26.5, "bladeLength": 54.1, "lineWidth": 2.15, "strokeWidth": 1.5, "placement": {"at": 0.49982}, "label": {"text": "S", "dx": 25.07, "dy": -9.63, "fontSize": 28.4, "font": "Latin Modern Math"}},
+      {"id": "A", "kind": "ammeter", "from": "right", "to": "bottomRight", "radius": 16.46, "fontSize": 26.9, "strokeWidth": 1.29, "mode": "dc", "placement": {"at": 0.49821}},
+      {"id": "V1", "kind": "battery", "from": "sourceLeft", "to": "sourceRight", "positive": "from", "gap": 12.22, "plateLength": 44.66, "shortLength": 22.33, "longWidth": 2.33, "lineWidth": 3.7, "placement": {"at": 0.50275}}
+    ]
+  }]
+}

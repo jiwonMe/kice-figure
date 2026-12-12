@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 312, "height": 276},
+  "description": "2027-SEP-physics2-Q04-F01 · 트랜지스터의 단자 B, C, E와 전류 방향 ㉠, ㉡",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 312,
+      "height": 276,
+      "strokeWidth": 1.55,
+      "nodes": [
+        {"id": "base", "x": 91.36, "y": 139.69, "contact": 5.38},
+        {"id": "collector", "x": 185.24, "y": 79.89, "contact": 5.38},
+        {"id": "emitter", "x": 185.24, "y": 199.45, "contact": 5.38},
+        {"id": "lt", "x": 10.27, "y": 79.89},
+        {"id": "lm", "x": 10.27, "y": 139.69},
+        {"id": "mt", "x": 185.24, "y": 12.64},
+        {"id": "mb", "x": 185.24, "y": 267},
+        {"id": "rt", "x": 286.2, "y": 12.64},
+        {"id": "rb", "x": 286.2, "y": 267}
+      ],
+      "wires": [
+        {"id": "w1", "from": "lt", "to": "lm"},
+        {"id": "w2", "from": "lm", "to": "base"},
+        {"id": "w3", "from": "mt", "to": "rt"},
+        {"id": "w4", "from": "mb", "to": "rb"}
+      ],
+      "components": [
+        {"id": "R1", "kind": "resistor", "length": 40.16, "amplitude": 8.33, "lineWidth": 2.1, "from": "lt", "to": "collector", "placement": {"at": 0.465737}},
+        {"id": "R2", "kind": "resistor", "length": 40.31, "amplitude": 8.35, "lineWidth": 2.1, "from": "mt", "to": "collector", "placement": {"at": 0.498587}},
+        {"id": "R3", "kind": "resistor", "length": 40.36, "amplitude": 8.41, "lineWidth": 2.1, "from": "emitter", "to": "mb"},
+        {"id": "V", "kind": "battery", "plateLength": 31.18, "shortLength": 15.9, "gap": 9.18, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "rt", "to": "rb"},
+        {"id": "Q1", "kind": "transistor", "variant": "npn", "ports": {"base": "base", "collector": "collector", "emitter": "emitter"}, "radius": 27.24, "bold": true}
+      ],
+      "annotations": [
+        {"text": "B", "x": 91.65, "y": 118.63, "fontSize": 28.7},
+        {"text": "C", "x": 203.25, "y": 80.3, "fontSize": 28},
+        {"text": "E", "x": 203.06, "y": 200.62, "fontSize": 28.3},
+        {"text": "㉠", "x": 67.71, "y": 171.32, "fontSize": 29.95, "font": "kice:serif"},
+        {"text": "㉡", "x": 115.77, "y": 171.32, "fontSize": 30.2, "font": "kice:serif"},
+        {"kind": "arrow", "x": 84.38, "y": 152.48, "x2": 47.25, "y2": 152.48, "strokeWidth": 1.06, "headLength": 10.8, "headWidth": 6.7},
+        {"kind": "arrow", "x": 99.12, "y": 152.48, "x2": 135.97, "y2": 152.48, "strokeWidth": 1.06, "headLength": 10.8, "headWidth": 6.7}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 267, "height": 240},
+  "description": "2023-SEP-physics2-Q07-F01 · 트랜지스터의 층 구조와 전류 방향, 저항 R₁과 R₂",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 267,
+      "height": 240,
+      "strokeWidth": 1.46,
+      "nodes": [
+        {"id": "X", "x": 77.5, "y": 57.98, "contact": 5.2},
+        {"id": "Y", "x": 199.35, "y": 57.98, "contact": 5.2},
+        {"id": "base", "x": 138.4, "y": 89.95, "contact": 5.2},
+        {"id": "lt", "x": 25.9, "y": 57.98},
+        {"id": "lb", "x": 25.9, "y": 209.15},
+        {"id": "bottom", "x": 138.4, "y": 209.15},
+        {"id": "rb", "x": 251.95, "y": 209.15}
+      ],
+      "wires": [
+        {"id": "w1", "from": "lt", "to": "X"},
+        {"id": "w2", "from": "Y", "to": "rb", "route": {"mode": "horizontalFirst"}},
+        {"id": "w3", "from": "lb", "to": "bottom"}
+      ],
+      "components": [
+        {"id": "R1", "kind": "resistor", "length": 49.95, "amplitude": 10.25, "lineWidth": 2.1, "from": "lt", "to": "lb", "placement": {"at": 0.588873}},
+        {"id": "R2", "kind": "resistor", "length": 49.95, "amplitude": 10.25, "lineWidth": 2.1, "from": "base", "to": "bottom", "placement": {"at": 0.478607}},
+        {"id": "V", "kind": "battery", "plateLength": 34.45, "shortLength": 17.57, "gap": 9.63, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "bottom", "to": "rb", "placement": {"at": 0.449406}},
+        {"id": "Q", "kind": "transistor", "variant": "layers", "ports": {"left": "X", "right": "Y", "base": "base"}, "width": 79.6, "height": 29.9, "regions": ["a", "", ""], "fontSize": 28}
+      ],
+      "annotations": [
+        {"text": "트랜지스터", "x": 138.45, "y": 26.72, "fontSize": 24.15},
+        {"text": "베이스", "x": 175.3, "y": 103.02, "fontSize": 24.65},
+        {"text": "X", "x": 62.2, "y": 40.6, "fontSize": 28.85},
+        {"text": "Y", "x": 211.25, "y": 39.6, "fontSize": 28.05},
+        {"text": "R_1", "x": 56, "y": 148.85, "fontSize": 28},
+        {"text": "R_2", "x": 169, "y": 148.85, "fontSize": 28},
+        {"kind": "arrow", "x": 184.45, "y": 69, "x2": 218.55, "y2": 69, "strokeWidth": 1.42, "headLength": 10.5, "headWidth": 8}
+      ]
+    }
+  ]
+}

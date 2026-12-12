@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 393, "height": 204},
+  "description": "2025-SEP-physics2-Q10-F01 · 원통형 저항 X와 두 병렬 저항 Y, Z의 연결.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 393,
+      "height": 204,
+      "strokeWidth": 1.55,
+      "nodes": [
+        {"id": "XL", "x": 46.17, "y": 73.08},
+        {"id": "XR", "x": 182.94, "y": 73.08},
+        {"id": "YL", "x": 246.35, "y": 29.02},
+        {"id": "YR", "x": 322.02, "y": 29.02},
+        {"id": "ZL", "x": 246.35, "y": 117},
+        {"id": "ZR", "x": 318.88, "y": 117},
+        {"id": "leftY", "x": 210.75, "y": 29.02},
+        {"id": "rightY", "x": 347.0, "y": 29.02},
+        {"id": "leftZ", "x": 210.75, "y": 117},
+        {"id": "rightZ", "x": 347.0, "y": 117},
+        {"id": "left", "x": 210.75, "y": 73.08},
+        {"id": "right", "x": 347.0, "y": 73.08},
+        {"id": "a", "x": 11.14, "y": 73.08},
+        {"id": "b", "x": 382.08, "y": 73.08}
+      ],
+      "wires": [
+        {"id": "wire1", "from": "leftY", "to": "YL"},
+        {"id": "wire2", "from": "YR", "to": "rightY"},
+        {"id": "wire3", "from": "leftZ", "to": "ZL"},
+        {"id": "wire4", "from": "ZR", "to": "rightZ"},
+        {"id": "wire5", "from": "leftY", "to": "left"},
+        {"id": "wire6", "from": "left", "to": "leftZ"},
+        {"id": "wire7", "from": "rightY", "to": "right"},
+        {"id": "wire8", "from": "right", "to": "rightZ"},
+        {"id": "wire9", "from": "XR", "to": "left"},
+        {"id": "wire10", "from": "a", "to": "XL"},
+        {"id": "wire11", "from": "right", "to": "b"}
+      ],
+      "components": [
+        {"id": "X", "kind": "cylinderResistor", "from": "XL", "to": "XR", "diameter": 25.45, "endRadius": 7.3, "strokeWidth": 1.15},
+        {"id": "Y", "kind": "cylinderResistor", "from": "YL", "to": "YR", "diameter": 36.1, "endRadius": 10.55, "strokeWidth": 1.15},
+        {"id": "Z", "kind": "cylinderResistor", "from": "ZL", "to": "ZR", "diameter": 25.5, "endRadius": 7.3, "strokeWidth": 1.15},
+        {"id": "V", "kind": "battery", "from": "a", "to": "b", "gap": 7.51, "plateLength": 30, "shortLength": 14.9, "longWidth": 1.83, "lineWidth": 3.7, "route": {"viaY": 179.15}}
+      ],
+      "annotations": [
+        {"text": "X", "x": 110.75, "y": 101.25, "fontSize": 28.95},
+        {"text": "Y", "x": 279, "y": 61.75, "fontSize": 25.55},
+        {"text": "Z", "x": 278.5, "y": 145.5, "fontSize": 28.8}
+      ]
+    }
+  ]
+}

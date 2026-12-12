@@ -634,7 +634,7 @@ aside {
 .stage {
   container-type: inline-size;
 }
-@container (width < 410px) {
+@container (width < 460px) {
   .tools .insert-trigger span {
     display: none;
   }
@@ -677,7 +677,7 @@ aside {
 }
 .quick-insert > div {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   gap: 7px;
 }
 .quick-insert button {
@@ -707,7 +707,7 @@ aside {
 .quick-insert button:hover svg {
   color: inherit;
 }
-@container (width < 540px) {
+@container (width < 615px) {
   .quick-insert {
     padding: 8px;
     box-shadow: none;
@@ -718,11 +718,11 @@ aside {
     font-size: 12px;
   }
   .quick-insert > div {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 4px;
   }
   .quick-insert button {
-    width: clamp(72px, 23cqw, 92px);
+    width: clamp(50px, 21cqw, 92px);
     height: clamp(42px, 25cqh, 62px);
     font-size: 11px;
     gap: 2px;

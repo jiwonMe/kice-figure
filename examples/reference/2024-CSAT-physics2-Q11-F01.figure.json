@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 309, "height": 321},
+  "description": "2024-CSAT-physics2-Q11-F01 · 진동수가 다른 단색광을 비춘 광전관과 전원 장치.",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 309, "height": 321, "strokeWidth": 1.58,
+    "nodes": [
+      {"id": "collector", "x": 117.4, "y": 119},
+      {"id": "plate", "x": 155.65, "y": 119},
+      {"id": "left", "x": 23.1, "y": 211.9},
+      {"id": "right", "x": 211.83, "y": 211.9},
+      {"id": "topRight", "x": 211.83, "y": 119},
+      {"id": "leftContact", "x": 99.83, "y": 281.5},
+      {"id": "rightContact", "x": 135, "y": 281.5}
+    ],
+    "wires": [
+      {"id": "w1", "from": "collector", "to": "left", "route": {"mode": "horizontalFirst"}},
+      {"id": "w2", "from": "plate", "to": "topRight"},
+      {"id": "w3", "from": "left", "to": "leftContact", "route": {"viaY": 308.83}},
+      {"id": "w4", "from": "right", "to": "rightContact", "route": {"viaY": 308.83}}
+    ],
+    "components": [
+      {"id": "A", "kind": "ammeter", "from": "topRight", "to": "right", "radius": 16.68, "fontSize": 26.8, "strokeWidth": 1.5, "mode": "dc", "placement": {"at": 0.49699}},
+      {"id": "V", "kind": "voltmeter", "from": "left", "to": "right", "radius": 16.68, "fontSize": 26.3, "strokeWidth": 1.58, "mode": "dc", "placement": {"at": 0.50066}},
+      {"id": "supply", "kind": "powerSupply", "from": "leftContact", "to": "rightContact", "width": 106.53, "height": 52.05, "offset": -13.8, "radius": 4.05, "strokeWidth": 1.6, "fontSize": 23.8, "textOffset": -8.52},
+      {"id": "P1", "kind": "phototube", "ports": {"anode": "collector", "cathode": "plate"}, "radius": 43.59, "plateLeader": {"dx": 57.4, "dy": -21.7, "angle": -11.8}, "strokeWidth": 0.9, "plateWidth": 2.45, "anodeRadius": 7.5, "light": {"source": {"dx": -33.9, "dy": -48.4}, "target": {"dx": 26.6, "dy": -4.3}, "strokeWidth": 1.6, "headLength": 14, "headWidth": 8}, "plateSpan": 130}
+    ],
+    "annotations": [
+      {"text": "단색광", "fontSize": 24.55, "x": 63.35, "y": 21.74},
+      {"text": "𝑓", "fontSize": 27.3, "x": 16.68, "y": 51.79},
+      {"text": "또는", "fontSize": 24.35, "x": 56.5, "y": 53.79},
+      {"text": "2𝑓", "fontSize": 27.8, "x": 101, "y": 52.01},
+      {"text": "금속판", "fontSize": 24.5, "x": 211.62, "y": 45.9},
+      {"text": "P", "fontSize": 28.4, "x": 170.25, "y": 77.11},
+      {"text": "또는", "fontSize": 24.25, "x": 210.45, "y": 78.27},
+      {"text": "Q", "fontSize": 28.1, "x": 251.99, "y": 77.93},
+      {"text": "광전관", "fontSize": 24.55, "x": 63.17, "y": 171.62}
+    ]
+  }]
+}

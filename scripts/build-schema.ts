@@ -1,3 +1,4 @@
+import {circuitSchema} from "./circuit-schema.js";
 import {livingDefinitions} from "./living-schema.js";
 import {chemistryDefinitions} from "./chemistry-schema.js";
 import {nodeLinkSchema} from "./network-schema.js";
@@ -61,6 +62,7 @@ export function buildFigureSchema() {
   Object.assign(defs, livingDefinitions);
   Object.assign(defs, chemistryDefinitions());
   defs.nodeLink = nodeLinkSchema;
+  defs.circuit = circuitSchema;
   const longitude = {type:"number", minimum:-180, maximum:180};
   const pin = object({lon:longitude, lat:{type:"number", minimum:-90, maximum:90}, label:{type:"string"},
     dx:number, dy:number, leader:{type:"boolean"}, radius:positive, fill:nonempty, strokeWidth:nonnegative,
@@ -416,7 +418,7 @@ export function buildFigureSchema() {
   // Vega accepts custom native mark types. Dispatch dialect types before the
   // Vega fallback so a malformed extension cannot validate as a native mark.
   let items: SchemaNode = {if: {properties: {type: {const: "group"}}}, then: ref("markGroup"), else: ref("markVisual")};
-  for (const type of ["koreaMap", "worldMap", "barSeries", "sectorPattern", "sarcomere", "locusTrack", "cladogram", "plateauSeries", "molecule", "electronShell", "table", "nodeLink", "pointLinks", "ordinalCube", "setDiagram", "timeline", "arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
+  for (const type of ["circuit", "koreaMap", "worldMap", "barSeries", "sectorPattern", "sarcomere", "locusTrack", "cladogram", "plateauSeries", "molecule", "electronShell", "table", "nodeLink", "pointLinks", "ordinalCube", "setDiagram", "timeline", "arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
     items = {if: {properties: {type: {const: type}}, required: ["type"]}, then: ref(type), else: items};
   }
   // The root and group scopes point to this same mark array.

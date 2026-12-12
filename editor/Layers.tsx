@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import {
   ChartColumn,
+  CircuitBoard,
   ChartSpline,
   ChevronRight,
   ChevronsDownUp,
@@ -37,6 +38,7 @@ import { Input } from './components/ui/input'
 
 const icons: Record<string, LucideIcon> = {
   group: Group,
+  circuit: CircuitBoard,
   worldMap: Globe2,
   koreaMap: MapPinned,
   rect: Square,

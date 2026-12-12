@@ -116,6 +116,7 @@ export const names: Record<string, string> = {
   footnotes: '각주',
   table: '자료표',
   timeline: '연표',
+  circuit: '회로도',
   nodeLink: '관계도',
   setDiagram: '집합 도형',
   ordinalCube: '입체 좌표',
@@ -131,6 +132,7 @@ export const names: Record<string, string> = {
 export function label(m: RecordNode, i: number): string {
   const value = (m.encode?.update ?? m.encode?.enter)?.text?.value
   if (m.type === 'text' && typeof value === 'string') return value
+  if (m.type === 'circuit' && m.name === 'network') return '회로도'
   if (m.name) return m.name
   if (m.type === 'group') {
     const series = m.marks?.find((m: RecordNode) => m.type === 'plotSeries')
@@ -150,9 +152,9 @@ export function label(m: RecordNode, i: number): string {
   }
   return names[m.type] ?? m.type
 }
-export type Tool = 'select' | 'pan' | 'text' | 'rect' | 'rule' | 'circle'
+export type Tool = 'select' | 'pan' | 'wire' | 'text' | 'rect' | 'rule' | 'circle'
 export function primitive(
-  tool: Exclude<Tool, 'pan' | 'select'>,
+  tool: Exclude<Tool, 'pan' | 'select' | 'wire'>,
   x: number,
   y: number,
   dx: number,

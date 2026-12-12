@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 345, "height": 231},
+  "description": "2026-CSAT-physics2-Q07-F01 · 축전기와 저항을 병렬로 연결한 두 구간",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 345,
+      "height": 231,
+      "strokeWidth": 1.47,
+      "nodes": [
+        {"id": "lA", "x": 34.24, "y": 76.97},
+        {"id": "rA", "x": 158.26, "y": 76.97},
+        {"id": "lB", "x": 190.24, "y": 76.97},
+        {"id": "rB", "x": 314.17, "y": 76.97},
+        {"id": "left", "x": 12.12, "y": 76.97},
+        {"id": "right", "x": 336.36, "y": 76.97}
+      ],
+      "wires": [
+        {"id": "w1", "from": "rA", "to": "lB"},
+        {"id": "w2", "from": "left", "to": "lA"},
+        {"id": "w3", "from": "rB", "to": "right"}
+      ],
+      "components": [
+        {"id": "A", "kind": "capacitor", "from": "lA", "to": "rA", "placement": {"at": 0.499597}, "gap": 33.3, "plateLength": 42, "lineWidth": 3, "route": {"viaY": 43.97}, "label": {"text": "A", "dx": -31.5, "dy": -18.75, "fontSize": 29.95}, "fill": "#d8d8d8", "labels": [{"text": "𝜀", "fontSize": 28.4, "dx": -6.25, "dy": -5.22}, {"text": "A", "fontSize": 20.6, "dx": 6.0, "dy": 6.53}]},
+        {"id": "RA", "kind": "resistor", "from": "lA", "to": "rA", "placement": {"at": 0.499597}, "route": {"viaY": 109.91}, "length": 40.7, "amplitude": 8.45, "lineWidth": 2.15, "label": {"text": "𝑅", "dx": 0.25, "dy": 24.75, "fontSize": 26.4}},
+        {"id": "B", "kind": "capacitor", "from": "lB", "to": "rB", "placement": {"at": 0.49996}, "gap": 33.3, "plateLength": 42, "lineWidth": 3, "route": {"viaY": 43.97}, "label": {"text": "B", "dx": -31.75, "dy": -18.75, "fontSize": 28.95}, "fill": "#d8d8d8", "labels": [{"text": "𝜀", "fontSize": 28.4, "dx": -5.25, "dy": -5.22}, {"text": "B", "fontSize": 19.6, "dx": 6.0, "dy": 6.53}]},
+        {"id": "RB", "kind": "resistor", "from": "lB", "to": "rB", "placement": {"at": 0.49996}, "route": {"viaY": 109.91}, "length": 40.7, "amplitude": 8.45, "lineWidth": 2.15, "label": {"text": "2𝑅", "dx": 0.5, "dy": 24.75, "fontSize": 27.6}},
+        {"id": "V", "kind": "battery", "from": "left", "to": "right", "placement": {"at": 0.500031}, "gap": 8.5, "plateLength": 31, "longWidth": 2, "shortLength": 15.5, "lineWidth": 3.6, "route": {"viaY": 175.03}, "label": {"text": "𝑉", "dx": -3, "dy": 32.75, "fontSize": 26.35}}
+      ]
+    }
+  ]
+}

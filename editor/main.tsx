@@ -40,6 +40,8 @@ import { useMapEdit } from './useMapEdit'
 import { createObject, type Insert } from './objects'
 import { InsertDialog } from './Insert'
 import type { FigureMark } from '../src/types'
+import type { CircuitMark } from '../src/circuit-types'
+import { removeWireRange, type WireRange } from '../src/circuit-edit'
 import { caption, Library, type Entry } from './Library'
 import { Stage } from './Stage'
 import { Inspector } from './Inspector'
@@ -47,7 +49,14 @@ import { Layers } from './Layers'
 import { assertFigureSchema } from '../src/validate'
 import './style.css'
 
-type Frame = { doc: Document; drawing: Drawing; id: string; hidden: Set<string> }
+type Frame = {
+  doc: Document
+  drawing: Drawing
+  id: string
+  hidden: Set<string>
+  focusPart?: string
+  focusWire?: WireRange
+}
 const blank: Document = { figureVersion: 1, page: { width: 660, height: 353 }, marks: [] }
 function App() {
   const [rows, catalog] = useState<Entry[]>([]),
@@ -104,7 +113,7 @@ function App() {
       set({
         doc,
         drawing,
-        id: ['worldMap', 'koreaMap'].includes(doc.marks?.[0]?.type ?? '') ? '0' : '',
+        id: ['worldMap', 'koreaMap', 'circuit'].includes(doc.marks?.[0]?.type ?? '') ? '0' : '',
         hidden: new Set(),
       })
       edit(undefined)
@@ -123,10 +132,19 @@ function App() {
     version.current++
     merge.current.key = ''
     dst.current.push(state)
-    set(src.current.pop())
+    const frame = src.current.pop()!
+    set(frame)
+    if (tool === 'wire' || frame.focusWire) setTool('select')
     warn('')
   }
-  async function change(doc: Document, id = state!.id, key = '', hidden = state!.hidden, placed?: Drawing) {
+  async function change(
+    doc: Document,
+    id = state!.id,
+    key = '',
+    hidden = state!.hidden,
+    placed?: Drawing,
+    focusPart = id === state?.id ? state.focusPart : undefined,
+  ) {
     if (!state) return
     const token = ++version.current
     try {
@@ -142,7 +160,12 @@ function App() {
       }
       merge.current = { key, time: Date.now() }
       redo.current = []
-      set({ doc, drawing, id, hidden })
+      const mark = node(doc, id)
+      const focused =
+        focusPart &&
+        mark?.type === 'circuit' &&
+        (mark as CircuitMark).components.some((c) => c.id === focusPart)
+      set({ doc, drawing, id, hidden, focusPart: focused ? focusPart : undefined })
       warn('')
       edit(undefined)
     } catch (e) {
@@ -172,11 +195,28 @@ function App() {
     if (state && changes.length) void change(apply(state.doc, changes), state.id, key)
   }
   const { update, draft } = useMapEdit(state?.doc, state?.id ?? '', commit)
+  function editCircuit(id: string, mark: CircuitMark, part?: string) {
+    if (part) setTool('select')
+    if (state)
+      void change(apply(state.doc, [[markPath(id), mark]]), id, '', state.hidden, undefined, part ?? '')
+  }
+  function cutWire(id: string, range: WireRange) {
+    if (!state) return
+    try {
+      const circuit = node(state.doc, id)
+      if (circuit?.type !== 'circuit') return
+      const mark = removeWireRange(circuit as CircuitMark, range)
+      // A second Delete must never remove the parent of the span just cut.
+      void change(apply(state.doc, [[markPath(id), mark]]), tool === 'wire' ? id : '')
+    } catch (e) {
+      warn(e instanceof Error ? e.message : String(e))
+    }
+  }
   function add(mark: FigureMark) {
     if (!state) return
     const marks = [...(state.doc.marks ?? []), mark]
     void change({ ...state.doc, marks }, String(marks.length - 1))
-    setTool('select')
+    setTool(mark.type === 'circuit' ? 'wire' : 'select')
     if (innerWidth < 760) {
       toggleLeft(false)
       toggleRight(false)
@@ -188,12 +228,28 @@ function App() {
     if (kind === 'image') imageInput.current?.click()
     else add(createObject(kind, state.drawing, state.doc.marks?.length ?? 0))
   }
-  function select(id: string) {
+  function select(id: string, focus?: string | WireRange) {
     if (state) {
-      set({ ...state, id })
+      const focusPart = typeof focus === 'string' ? focus : undefined
+      const focusWire = typeof focus === 'object' ? focus : undefined
+      set((current) => (current?.doc === state.doc ? { ...current, id, focusPart, focusWire } : current))
       setTool('select')
       warn('')
     }
+  }
+  function chooseTool(next: Tool) {
+    if (next === 'wire' && state) {
+      const visible = (id: string) => ![...state.hidden].some((h) => id === h || id.startsWith(h + '.'))
+      if (node(state.doc, state.id)?.type !== 'circuit' || !visible(state.id)) {
+        const marks = state.doc.marks ?? []
+        const i = marks.findLastIndex((m, i) => m.type === 'circuit' && visible(String(i)))
+        if (i < 0) return insert('circuit')
+        select(String(i))
+      } else if (state.focusPart || state.focusWire) select(state.id)
+    } else if (next !== 'select' && state?.focusWire) {
+      select(state.id)
+    }
+    setTool(next)
   }
   function action(cmd: string) {
     if (!state) return
@@ -203,6 +259,7 @@ function App() {
     }
     const { id } = state
     if (!id) return
+    if (cmd === 'delete' && state.focusWire) return cutWire(id, state.focusWire)
     const doc = structuredClone(state.doc),
       path = parent(id),
       list = node(doc, path).marks as Record<string, unknown>[]
@@ -240,6 +297,7 @@ function App() {
   }
   useEffect(() => {
     function keyboard(e: KeyboardEvent) {
+      if (e.defaultPrevented) return
       const target = e.target as Element
       if (target.closest('.sheet,.sheet-dialog')) {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !e.defaultPrevented) {
@@ -260,7 +318,8 @@ function App() {
       const k = e.key.toLowerCase(),
         mod = e.metaKey || e.ctrlKey
       if (k === 'escape') {
-        select('')
+        if (tool === 'wire' || state.focusPart || state.focusWire) select(state.id)
+        else select('')
         view(false)
         return
       }
@@ -283,6 +342,15 @@ function App() {
       }
       if (k === 'delete' || k === 'backspace') {
         e.preventDefault()
+        if (tool === 'wire' || e.repeat) return
+        if (state.focusPart) {
+          const mark = node(state.doc, state.id) as CircuitMark
+          editCircuit(state.id, {
+            ...mark,
+            components: mark.components.filter((c) => c.id !== state.focusPart),
+          })
+          return
+        }
         action('delete')
         return
       }
@@ -293,11 +361,12 @@ function App() {
         o: 'circle',
         t: 'text',
         l: 'rule',
+        w: 'wire',
       }
-      if (keys[k]) setTool(keys[k])
-      if (k.startsWith('arrow')) {
+      if (e.code === 'KeyW' || keys[k]) chooseTool(e.code === 'KeyW' ? 'wire' : keys[k])
+      if (k.startsWith('arrow') && !state.focusWire) {
         const n = e.shiftKey ? 10 : 1,
-          drag = movement(state.doc, state.id)
+          drag = movement(state.doc, state.id, state.focusPart)
         if (drag) {
           e.preventDefault()
           update(
@@ -305,7 +374,7 @@ function App() {
               k === 'arrowleft' ? -n : k === 'arrowright' ? n : 0,
               k === 'arrowup' ? -n : k === 'arrowdown' ? n : 0,
             ),
-            'key' + state.id,
+            'key' + state.id + '/' + (state.focusPart ?? ''),
           )
         }
       }
@@ -470,7 +539,8 @@ function App() {
             )}
             <Stage
               {...state}
-              {...{ select, update, tool, setTool, preview }}
+              {...{ select, update, tool, preview, editCircuit, cutWire, warn }}
+              setTool={chooseTool}
               mapDraft={draft}
               placeMap={placeMap}
               add={add}
@@ -478,7 +548,13 @@ function App() {
               more={() => showInsert(true)}
             />
             {!preview && right && (
-              <Inspector {...state} doc={draft?.doc ?? state.doc} action={action} update={update} />
+              <Inspector
+                {...state}
+                doc={draft?.doc ?? state.doc}
+                action={action}
+                update={update}
+                drawWire={() => chooseTool('wire')}
+              />
             )}
           </>
         )}

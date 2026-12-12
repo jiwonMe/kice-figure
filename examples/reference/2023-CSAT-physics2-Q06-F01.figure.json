@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 402, "height": 243},
+  "description": "2023-CSAT-physics2-Q06-F01 · 단색광을 비춘 광전관의 전류와 전압을 측정하는 회로 (가).",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 402, "height": 243, "strokeWidth": 1.1,
+    "nodes": [
+      {"id": "collector", "x": 112.83, "y": 67.25},
+      {"id": "plate", "x": 138.08, "y": 67.25},
+      {"id": "upper", "x": 179.5, "y": 67.25},
+      {"id": "lower", "x": 179.5, "y": 177.5},
+      {"id": "left", "x": 112.83, "y": 177.5},
+      {"id": "topRight", "x": 317.5, "y": 67.25},
+      {"id": "bottomRight", "x": 317.5, "y": 177.5},
+      {"id": "leftContact", "x": 245.25, "y": 153.5},
+      {"id": "rightContact", "x": 267.75, "y": 153.5}
+    ],
+    "wires": [
+      {"id": "w1", "from": "plate", "to": "upper"},
+      {"id": "w2", "from": "upper", "to": "topRight"},
+      {"id": "w3", "from": "topRight", "to": "bottomRight"},
+      {"id": "w4", "from": "left", "to": "lower"},
+      {"id": "w5", "from": "lower", "to": "leftContact", "route": {"mode": "horizontalFirst"}},
+      {"id": "w6", "from": "bottomRight", "to": "rightContact", "route": {"mode": "horizontalFirst"}}
+    ],
+    "components": [
+      {"id": "A", "kind": "ammeter", "from": "collector", "to": "left", "radius": 16.5, "fontSize": 26.5, "strokeWidth": 1.06, "mode": "dc", "placement": {"at": 0.6341}},
+      {"id": "V", "kind": "voltmeter", "from": "upper", "to": "lower", "radius": 16.5, "fontSize": 25, "strokeWidth": 1.16, "mode": "dc", "placement": {"at": 0.50177}},
+      {"id": "supply", "kind": "powerSupply", "from": "leftContact", "to": "rightContact", "width": 93.4, "height": 48.05, "offset": -14.33, "radius": 5, "strokeWidth": 1.5, "fontSize": 21.4, "textOffset": -6},
+      {"id": "P1", "kind": "phototube", "ports": {"anode": "collector", "cathode": "plate"}, "radius": 31.43, "plateLeader": {"dx": 32.97, "dy": -34.55, "angle": -49}, "strokeWidth": 1.9, "plateWidth": 1.2, "anodeRadius": 3.1, "light": {"source": {"dx": -34.83, "dy": -37.85}, "target": {"dx": 20.97, "dy": -0.25}, "strokeWidth": 0.8, "headLength": 11, "headWidth": 6}, "plateSpan": 140, "anodeStyle": "dot"}
+    ],
+    "annotations": [
+      {"text": "단색광", "fontSize": 24.3, "x": 43.69, "y": 22.81},
+      {"text": "금속판", "fontSize": 24.55, "x": 182.06, "y": 22.73},
+      {"text": "(가)", "font": "kice:serif", "fontSize": 30.4, "x": 179.78, "y": 217.33}
+    ]
+  }]
+}

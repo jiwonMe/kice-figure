@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 576, "height": 243},
+  "description": "2024-CSAT-physics1-Q13-F01 · 다이오드 A와 B, 소자 P와 Q 및 접점별 발광 결과표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 576,
+      "height": 243,
+      "strokeWidth": 1.08,
+      "nodes": [
+        {"id": "lt", "x": 9.74, "y": 51.3},
+        {"id": "lm", "x": 9.74, "y": 110.9},
+        {"id": "lb", "x": 9.74, "y": 165.5},
+        {"id": "ut", "x": 97.1, "y": 51.3},
+        {"id": "ub", "x": 97.1, "y": 110.9},
+        {"id": "um", "x": 97.1, "y": 81.15},
+        {"id": "common", "x": 123, "y": 81.15},
+        {"id": "a", "x": 148.15, "y": 71.1},
+        {"id": "b", "x": 148.7, "y": 91.5},
+        {"id": "topL", "x": 148.15, "y": 51.25},
+        {"id": "bottomL", "x": 148.7, "y": 110.9},
+        {"id": "rt", "x": 235.5, "y": 51.25},
+        {"id": "rm", "x": 235.5, "y": 110.9},
+        {"id": "rb", "x": 235.5, "y": 165.5}
+      ],
+      "wires": [
+        {"id": "w1", "from": "lt", "to": "lm"},
+        {"id": "w2", "from": "lm", "to": "lb"},
+        {"id": "w3", "from": "ut", "to": "um"},
+        {"id": "w4", "from": "um", "to": "ub"},
+        {"id": "w5", "from": "um", "to": "common"},
+        {"id": "w6", "from": "rt", "to": "rm"},
+        {"id": "w7", "from": "rm", "to": "rb"},
+        {"id": "w8", "from": "topL", "to": "a"},
+        {"id": "w9", "from": "bottomL", "to": "b"}
+      ],
+      "components": [
+        {"id": "A", "kind": "pnJunction", "length": 64.7, "thickness": 22.9, "lineWidth": 1.42, "regions": ["Y", ""], "fontSize": 27, "from": "lt", "to": "ut", "placement": {"at": 0.498626}},
+        {"id": "B", "kind": "pnJunction", "length": 64.7, "thickness": 23.6, "lineWidth": 1.42, "from": "lm", "to": "ub", "placement": {"at": 0.498626}},
+        {"id": "P", "kind": "box", "length": 50.5, "thickness": 7.5, "lineWidth": 0.7, "from": "topL", "to": "rt", "placement": {"at": 0.498569}},
+        {"id": "Q", "kind": "box", "length": 50.5, "thickness": 7.5, "lineWidth": 0.7, "fill": "#ccc", "from": "bottomL", "to": "rm", "placement": {"at": 0.495392}},
+        {"id": "V", "kind": "battery", "plateLength": 31.05, "shortLength": 15.84, "gap": 8.6, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "lb", "to": "rb", "placement": {"at": 0.493843}},
+        {"id": "S", "kind": "selector", "ports": {"common": "common", "a": "a", "b": "b"}, "selected": null, "radius": 2.9, "angle": 0, "bladeLength": 36.75, "lineWidth": 1.9}
+      ],
+      "annotations": [
+        {"text": "A", "x": 53, "y": 25.85, "fontSize": 28},
+        {"text": "B", "x": 53, "y": 136.85, "fontSize": 28},
+        {"text": "P", "x": 192, "y": 35.35, "fontSize": 28},
+        {"text": "Q", "x": 192, "y": 128.85, "fontSize": 28},
+        {"text": "a", "x": 137.6, "y": 58.1, "fontSize": 28},
+        {"text": "b", "x": 137.6, "y": 97.4, "fontSize": 28},
+        {"text": "(가)", "x": 282, "y": 215.9, "fontSize": 31, "font": "kice:serif"},
+        {"text": "(", "x": 271.22, "y": 173, "fontSize": 21.5},
+        {"text": "○", "x": 287.2, "y": 172.23, "fontSize": 29.2},
+        {"text": ": 방출됨,", "x": 338.12, "y": 174.52, "fontSize": 21.47},
+        {"text": "×", "x": 395.04, "y": 171.87, "fontSize": 35.01},
+        {"text": ": 방출되지 않음)", "x": 481.61, "y": 174.52, "fontSize": 21.32}
+      ]
+    },
+    {"type": "table", "name": "switchResults", "x": 269.1, "y": 41.4, "strokeWidth": 0.9, "rowHeight": 38.25, "snap": false, "columns": [{"width": 128.4, "fontSize": 24.15, "dx": -1.1}, {"width": 77, "fontSize": 34.5, "dy": -1.9}, {"width": 77, "fontSize": 34.5, "dy": -1.9}], "fontSize": 23.3, "rows": [{"cells": ["스위치", {"text": "A", "fontSize": 25.5, "dy": 0}, {"text": "B", "fontSize": 25.5, "dy": 0}]}, {"cells": ["a에 연결", {"text": "○", "fontSize": 29.2, "dy": -1.14}, "×"]}, {"cells": ["b에 연결", "×", "×"]}]}
+  ]
+}

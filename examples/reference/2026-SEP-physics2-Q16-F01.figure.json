@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 315, "height": 288},
+  "description": "2026-SEP-physics2-Q16-F01 · 축전기 네 개를 연결한 회로 · 스위치를 연 상태",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 315,
+      "height": 288,
+      "strokeWidth": 1.57,
+      "nodes": [
+        {"id": "u0", "x": 10.12, "y": 60.55},
+        {"id": "l0", "x": 10.12, "y": 126.36},
+        {"id": "u1", "x": 96.95, "y": 60.55},
+        {"id": "l1", "x": 96.95, "y": 126.36},
+        {"id": "u2", "x": 242.01, "y": 60.55},
+        {"id": "l2", "x": 242.01, "y": 126.36},
+        {"id": "switch", "x": 168.86, "y": 126.36}
+      ],
+      "wires": [
+        {"id": "w1", "from": "u0", "to": "l0", "strokeWidth": 1.67},
+        {"id": "w2", "from": "u1", "to": "l1", "strokeWidth": 1.67},
+        {"id": "w3", "from": "u2", "to": "l2", "strokeWidth": 1.67}
+      ],
+      "components": [
+        {"id": "A", "kind": "capacitor", "from": "u0", "to": "u1", "placement": {"at": 0.501209}, "gap": 33.4, "plateLength": 42, "lineWidth": 3, "strokeWidth": 1.74, "label": {"text": "A", "dx": 0.25, "dy": -35.5, "fontSize": 29.65}},
+        {"id": "B", "kind": "capacitor", "from": "u1", "to": "u2", "placement": {"at": 0.298359}, "gap": 33.4, "plateLength": 42, "lineWidth": 3, "strokeWidth": 1.74, "label": {"text": "B", "dx": 0.25, "dy": -34.75, "fontSize": 28}},
+        {"id": "C", "kind": "capacitor", "from": "l0", "to": "l1", "placement": {"at": 0.501209}, "gap": 33.4, "plateLength": 42, "lineWidth": 3, "strokeWidth": 1.45, "label": {"text": "C", "dx": 0, "dy": 36.25, "fontSize": 27.65}, "fill": "#d8d8d8"},
+        {"id": "D", "kind": "capacitor", "from": "l1", "to": "switch", "placement": {"at": 0.601863}, "gap": 33.4, "plateLength": 42, "lineWidth": 3, "strokeWidth": 1.45, "label": {"text": "D", "dx": 0, "dy": 36.5, "fontSize": 28.05}, "fill": "#d8d8d8"},
+        {"id": "S", "kind": "switch", "from": "switch", "to": "l2", "placement": {"at": 0.341763}, "length": 34.6, "radius": 4.35, "angle": -28, "bladeLength": 39.8, "state": "open", "lineWidth": 3.94, "strokeWidth": 1.32},
+        {"id": "V", "kind": "battery", "from": "l0", "to": "l2", "placement": {"at": 0.499935}, "gap": 8.5, "plateLength": 31, "longWidth": 2, "shortLength": 15.5, "lineWidth": 3.6, "route": {"viaY": 193.5}, "label": {"text": "𝑉", "dx": -2.75, "dy": 30.75, "fontSize": 26.2}}
+      ],
+      "annotations": [
+        {"text": "(가)", "x": 126.55, "y": 261.25, "fontSize": 30.65, "font": "kice:serif"}
+      ]
+    }
+  ]
+}

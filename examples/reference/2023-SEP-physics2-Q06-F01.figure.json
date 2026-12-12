@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 315, "height": 285},
+  "description": "2023-SEP-physics2-Q06-F01 · 저항과 교류 전원에 축전기, 코일 또는 직렬 LC 가지를 연결하는 선택 스위치.",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 315, "height": 285, "strokeWidth": 1.21,
+    "nodes": [
+      {"id": "top", "x": 33.68, "y": 111.02},
+      {"id": "pole", "x": 127.07, "y": 111.02},
+      {"id": "a", "x": 150.16, "y": 69.5},
+      {"id": "b", "x": 174.63, "y": 111.02},
+      {"id": "c", "x": 149.72, "y": 152.82},
+      {"id": "aBend", "x": 171, "y": 52.88},
+      {"id": "cBend", "x": 164.35, "y": 169.29},
+      {"id": "aEnd", "x": 302.9, "y": 52.88},
+      {"id": "bEnd", "x": 302.9, "y": 111.02},
+      {"id": "cEnd", "x": 302.9, "y": 169.29},
+      {"id": "series", "x": 245, "y": 169.29},
+      {"id": "left", "x": 33.68, "y": 227.73},
+      {"id": "right", "x": 302.9, "y": 227.73}
+    ],
+    "wires": [
+      {"id": "w1", "from": "a", "to": "aBend"},
+      {"id": "w2", "from": "c", "to": "cBend"},
+      {"id": "w3", "from": "aEnd", "to": "bEnd"},
+      {"id": "w4", "from": "bEnd", "to": "cEnd"},
+      {"id": "w5", "from": "cEnd", "to": "right"}
+    ],
+    "components": [
+      {"id": "R1", "kind": "resistor", "from": "top", "to": "pole", "length": 37.52, "amplitude": 7.8, "lineWidth": 2.08, "placement": {"at": 0.48656}, "label": {"text": "저항", "dx": -0.12, "dy": 23.19, "fontSize": 24.73}},
+      {"id": "C1", "kind": "capacitor", "from": "aBend", "to": "aEnd", "gap": 9.05, "plateLength": 22.5, "lineWidth": 3.6, "placement": {"at": 0.48218}, "label": {"text": "축전기", "dx": 0.17, "dy": -25.68, "fontSize": 24.73}},
+      {"id": "L1", "kind": "inductor", "from": "b", "to": "bEnd", "length": 46.7, "amplitude": 8, "turns": 3, "placement": {"at": 0.46753}, "label": {"text": "코일", "dx": 0.49, "dy": -22.77, "fontSize": 23.85}},
+      {"id": "L2", "kind": "inductor", "from": "cBend", "to": "series", "length": 46.7, "amplitude": 8, "turns": 3, "placement": {"at": 0.54991}},
+      {"id": "C2", "kind": "capacitor", "from": "series", "to": "cEnd", "gap": 9.15, "plateLength": 22, "lineWidth": 3.5, "placement": {"at": 0.43782}},
+      {"id": "A", "kind": "ammeter", "from": "top", "to": "left", "radius": 17.39, "fontSize": 24.9, "strokeWidth": 1.21, "mode": "ac", "placement": {"at": 0.48585}},
+      {"id": "AC", "kind": "acSource", "from": "left", "to": "right", "radius": 17.25, "strokeWidth": 1.12, "placement": {"at": 0.49996}, "amplitude": 2.5, "lineWidth": 1.45, "label": {"text": "교류 전원", "dx": 0.1, "dy": 30.8, "fontSize": 24.75}},
+      {"id": "S", "kind": "selector", "ports": {"common": "pole", "a": "a", "b": "b", "c": "c"}, "radius": 3.98, "angle": -39.1, "bladeLength": 48, "selected": null, "lineWidth": 2.35, "strokeWidth": 1.5}
+    ],
+    "annotations": [
+      {"text": "S", "fontSize": 29.5, "x": 115.24, "y": 94.74},
+      {"text": "a", "fontSize": 29, "x": 150.67, "y": 50.2},
+      {"text": "b", "fontSize": 28.5, "x": 174.03, "y": 91.88},
+      {"text": "c", "fontSize": 29.8, "x": 149.57, "y": 134.69}
+    ]
+  }]
+}

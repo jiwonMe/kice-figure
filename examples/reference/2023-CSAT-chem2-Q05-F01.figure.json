@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 294, "height": 276},
+  "description": "2023-CSAT-chem2-Q05-F01 · 염다리로 연결한 두 반쪽 전지와 전자 이동 방향.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 294,
+      "height": 276,
+      "strokeWidth": 1.68,
+      "nodes": [
+        {"id": "electrodeL", "x": 50.9, "y": 114.55},
+        {"id": "electrodeR", "x": 242.06, "y": 114.55}
+      ],
+      "components": [
+        {"id": "cell", "kind": "electrochemicalCell", "from": "electrodeL", "to": "electrodeR", "electrodeWidth": 25.12, "electrodeLength": 74.39, "electrolyteY": 141.44, "strokeWidth": 0.77, "vessels": [{"x": 12, "y": 117.42, "width": 126.04, "height": 148.1}, {"x": 155.45, "y": 117.42, "width": 126.02, "height": 148.1}], "glass": 3.5, "bridge": {"x": 99.31, "y": 101.72, "width": 94.25, "height": 87.8}},
+        {"id": "lamp", "kind": "indicatorLamp", "from": "electrodeL", "to": "electrodeR", "top": 63.9, "size": 46, "bend": 6, "strokeWidth": 1.67}
+      ],
+      "annotations": [
+        {"text": "A", "x": 51.5, "y": 131, "fontSize": 30.45},
+        {"text": "B", "x": 242.5, "y": 130.75, "fontSize": 28.5},
+        {"text": "염다리", "x": 146.5, "y": 86.25, "fontSize": 24.55},
+        {"kind": "arrow", "x": 235.9, "y": 56.04, "x2": 201.45, "y2": 56.04, "strokeWidth": 0.84, "headLength": 11, "headWidth": 8, "double": false},
+        {"text": "e^−", "x": 222, "y": 38, "fontSize": 27},
+        {"text": "1 M", "x": 75, "y": 206.5, "fontSize": 25.8},
+        {"text": "A^{2+}(*aq*)", "x": 73, "y": 238, "fontSize": 30.5},
+        {"text": "1 M", "x": 218.5, "y": 206.5, "fontSize": 26.2},
+        {"text": "B^{2+}(*aq*)", "x": 218, "y": 238, "fontSize": 30}
+      ]
+    }
+  ]
+}

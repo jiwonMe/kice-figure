@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 264, "height": 330},
+  "description": "2027-SEP-physics2-Q15-F01 · 극판 간격이 다른 세 축전기와 a, b 선택 스위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 264,
+      "height": 330,
+      "strokeWidth": 1.49,
+      "nodes": [
+        {"id": "l", "x": 10.36, "y": 131.97},
+        {"id": "r", "x": 252.95, "y": 131.97},
+        {"id": "left", "x": 10.36, "y": 264.85},
+        {"id": "right", "x": 252.95, "y": 264.85},
+        {"id": "branch", "x": 65.01, "y": 264.85},
+        {"id": "b", "x": 196.5, "y": 246.2},
+        {"id": "a", "x": 196.5, "y": 282.7},
+        {"id": "common", "x": 227.95, "y": 264.85}
+      ],
+      "wires": [
+        {"id": "w1", "from": "l", "to": "left"},
+        {"id": "w2", "from": "r", "to": "right"},
+        {"id": "w3", "from": "left", "to": "branch"},
+        {"id": "w4", "from": "common", "to": "right"}
+      ],
+      "components": [
+        {"id": "X", "kind": "capacitor", "from": "l", "to": "r", "placement": {"at": 0.500021}, "gap": 30.92, "plateLength": 59.9, "lineWidth": 3.1, "route": {"viaY": 40.79}, "label": {"text": "X", "dx": -29, "dy": -14.75, "fontSize": 28.3}, "dimension": {"text": "𝑑", "side": "bottom", "offset": 10.28, "fontSize": 29.1, "inset": 1.35, "extension": 6.4, "labelGap": 14.75, "strokeWidth": 0.8, "labelPosition": "inside"}},
+        {"id": "Y", "kind": "capacitor", "from": "l", "to": "r", "placement": {"at": 0.500021}, "gap": 62.25, "plateLength": 59.9, "lineWidth": 3.1, "label": {"text": "Y", "dx": -45.5, "dy": -15.25, "fontSize": 27.5}, "dimension": {"text": "2𝑑", "side": "bottom", "offset": 10.1, "fontSize": 27.8, "inset": 1.35, "extension": 6.4, "labelGap": 14.75, "strokeWidth": 0.8, "labelPosition": "inside"}},
+        {"id": "Z", "kind": "capacitor", "from": "branch", "to": "b", "placement": {"at": 0.506883}, "gap": 30.92, "plateLength": 59.9, "lineWidth": 3.1, "route": {"viaY": 222.99}, "strokeWidth": 1.62, "label": {"text": "Z", "dx": -28.5, "dy": -15.5, "fontSize": 28.7}, "dimension": {"text": "𝑑", "side": "bottom", "offset": 10.42, "fontSize": 29.6, "inset": 1.35, "extension": 6.4, "labelGap": 14.75, "strokeWidth": 0.8, "labelPosition": "inside"}},
+        {"id": "V", "kind": "battery", "from": "branch", "to": "a", "placement": {"at": 0.498745}, "gap": 9.04, "plateLength": 31.1, "longWidth": 2.22, "shortLength": 15.55, "lineWidth": 3.55, "route": {"viaY": 306.05}, "strokeWidth": 1.62},
+        {"id": "S", "kind": "selector", "ports": {"common": "common", "a": "a", "b": "b"}, "selected": null, "angle": 180, "bladeLength": 38, "radius": 4.05, "strokeWidth": 1.26, "lineWidth": 2.42}
+      ],
+      "annotations": [
+        {"text": "a", "x": 179.4, "y": 282.75, "fontSize": 30.2},
+        {"text": "b", "x": 177.65, "y": 245.75, "fontSize": 28.05},
+        {"text": "S", "x": 228.25, "y": 286.5, "fontSize": 29.45}
+      ]
+    }
+  ]
+}

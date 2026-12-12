@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 297, "height": 177},
+  "description": "2024-JUN-physics2-Q09-F01 · 유전체가 한 종류인 축전기와 두 종류인 축전기의 병렬 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 297,
+      "height": 177,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "uA", "x": 44.73, "y": 11.12},
+        {"id": "dA", "x": 44.73, "y": 168.12},
+        {"id": "uB", "x": 150.65, "y": 11.12},
+        {"id": "dB", "x": 150.65, "y": 168.12},
+        {"id": "uV", "x": 247.39, "y": 11.12},
+        {"id": "dV", "x": 247.39, "y": 168.12}
+      ],
+      "wires": [
+        {"id": "w1", "from": "uA", "to": "uB"},
+        {"id": "w2", "from": "dA", "to": "dB"},
+        {"id": "w3", "from": "uB", "to": "uV"},
+        {"id": "w4", "from": "dB", "to": "dV"}
+      ],
+      "components": [
+        {"id": "A", "kind": "capacitor", "from": "uA", "to": "dA", "placement": {"at": 0.500127}, "gap": 44.32, "plateLength": 71, "lineWidth": 2.98, "label": {"text": "A", "dx": 21, "dy": -44, "fontSize": 30.3}, "fill": "#e4e4e4", "labels": [{"text": "𝜀", "fontSize": 27, "dx": -3.5, "dy": -2.6399}, {"text": "1", "fontSize": 18.7, "dx": 6.25, "dy": 8.3601}]},
+        {"id": "B", "kind": "capacitor", "from": "uB", "to": "dB", "placement": {"at": 0.500127}, "gap": 44.32, "plateLength": 71, "lineWidth": 2.98, "label": {"text": "B", "dx": 21.25, "dy": -44, "fontSize": 28.85}, "dielectric": {"fill": "#b1b1b1", "coverage": 0.5, "anchor": "top"}, "fill": "#e4e4e4", "labels": [{"text": "𝜀", "fontSize": 27, "dx": -21.75, "dy": -2.6399}, {"text": "1", "fontSize": 18.8, "dx": -11.75, "dy": 8.6101}, {"text": "𝜀", "fontSize": 27.3, "dx": 14.0, "dy": -2.3899}, {"text": "2", "fontSize": 19.15, "dx": 23.75, "dy": 8.3601}]},
+        {"id": "V", "kind": "battery", "from": "uV", "to": "dV", "placement": {"at": 0.500191}, "gap": 9.4, "plateLength": 34.5, "longWidth": 2.28, "shortLength": 17.25, "lineWidth": 3.67, "label": {"text": "𝑉", "dx": 29, "dy": 1.25, "fontSize": 26.6}}
+      ]
+    }
+  ]
+}

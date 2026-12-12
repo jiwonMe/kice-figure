@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 363, "height": 294},
+  "description": "2026-SEP-physics1-Q11-F01 · 교차하는 두 대각선과 다이오드 D₁–D₅, 스위치 S₁, S₂",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 363,
+      "height": 294,
+      "strokeWidth": 1.56,
+      "nodes": [
+        {"id": "ul", "x": 57.65, "y": 28.9},
+        {"id": "ur", "x": 351.03, "y": 28.9},
+        {"id": "bl", "x": 57.65, "y": 268.47},
+        {"id": "br", "x": 351.03, "y": 268.47},
+        {"id": "cross", "x": 204.34, "y": 148.69},
+        {"id": "s", "x": 193.7, "y": 28.9},
+        {"id": "v", "x": 223.5, "y": 28.9},
+        {"id": "qs", "x": 123.09, "y": 215.02},
+        {"id": "qv", "x": 151.1, "y": 192.08},
+        {"id": "otherDiagonal", "x": 204.34, "y": 148.69}
+      ],
+      "wires": [
+        {"id": "w1", "from": "ur", "to": "br"}
+      ],
+      "components": [
+        {"id": "D1", "kind": "pnJunction", "length": 63.39, "thickness": 31.78, "lineWidth": 1.45, "regions": ["X", ""], "fontSize": 28, "from": "ul", "to": "bl"},
+        {"id": "D2", "kind": "pnJunction", "length": 63.75, "thickness": 31.78, "lineWidth": 1.45, "from": "ul", "to": "cross", "placement": {"at": 0.531806}},
+        {"id": "D3", "kind": "pnJunction", "length": 63.75, "thickness": 31.78, "lineWidth": 1.45, "from": "otherDiagonal", "to": "ur", "placement": {"at": 0.468399}},
+        {"id": "D4", "kind": "pnJunction", "length": 63.75, "thickness": 31.78, "lineWidth": 1.45, "from": "cross", "to": "br", "placement": {"at": 0.468715}},
+        {"id": "D5", "kind": "pnJunction", "length": 63.47, "thickness": 31.78, "lineWidth": 1.5, "regions": ["n", "p"], "fontSize": 27.8, "from": "bl", "to": "br"},
+        {"id": "V1", "kind": "battery", "plateLength": 31.35, "shortLength": 15.99, "gap": 9.16, "positive": "to", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "s", "to": "v", "placement": {"at": 0.488926}},
+        {"id": "R1", "kind": "resistor", "length": 40.4, "amplitude": 8.36, "lineWidth": 2.1, "from": "v", "to": "ur", "placement": {"at": 0.231161}},
+        {"id": "V2", "kind": "battery", "plateLength": 31.3, "shortLength": 15.96, "gap": 9.18, "positive": "to", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "qs", "to": "qv", "placement": {"at": 0.642654}},
+        {"id": "R2", "kind": "resistor", "length": 40.2, "amplitude": 8.62, "lineWidth": 2.1, "from": "qv", "to": "otherDiagonal", "placement": {"at": 0.40027}},
+        {"id": "S1", "kind": "switch", "length": 34.32, "radius": 4.12, "angle": -23.5, "bladeLength": 38.42, "lineWidth": 3.64, "state": "open", "from": "ul", "to": "s", "placement": {"at": 0.776553}},
+        {"id": "S2", "kind": "switch", "length": 34.24, "radius": 4.22, "angle": -26.62, "bladeLength": 38.48, "lineWidth": 3.69, "state": "open", "from": "bl", "to": "qs", "placement": {"at": 0.704078}}
+      ],
+      "annotations": [
+        {"text": "D_1", "x": 22, "y": 150.03, "fontSize": 28},
+        {"text": "D_2", "x": 117.07, "y": 116.05, "fontSize": 28},
+        {"text": "D_3", "x": 302.73, "y": 116.03, "fontSize": 28},
+        {"text": "D_4", "x": 302.73, "y": 181.32, "fontSize": 28},
+        {"text": "D_5", "x": 204, "y": 231.52, "fontSize": 28},
+        {"text": "S_1", "x": 163.07, "y": 48.53, "fontSize": 28},
+        {"text": "S_2", "x": 117.02, "y": 243.93, "fontSize": 28}
+      ]
+    }
+  ]
+}

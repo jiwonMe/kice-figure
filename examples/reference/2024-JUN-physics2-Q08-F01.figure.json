@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 429, "height": 231},
+  "description": "2024-JUN-physics2-Q08-F01 · 철심에 감은 1차 코일과 2차 코일, 교류 전원 및 저항.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 429,
+      "height": 231,
+      "strokeWidth": 1.52,
+      "nodes": [
+        {"id": "primaryStart", "x": 129, "y": 64.82},
+        {"id": "primaryEnd", "x": 129, "y": 163.99},
+        {"id": "secondaryStart", "x": 306.5, "y": 56.95},
+        {"id": "secondaryEnd", "x": 279, "y": 165.18},
+        {"id": "a", "x": 79.9, "y": 64.82},
+        {"id": "b", "x": 79.9, "y": 163.99},
+        {"id": "c", "x": 361.9, "y": 56.95},
+        {"id": "d", "x": 361.9, "y": 165.18}
+      ],
+      "wires": [
+        {"id": "wire1", "from": "a", "to": "primaryStart"},
+        {"id": "wire2", "from": "b", "to": "primaryEnd"},
+        {"id": "wire3", "from": "c", "to": "secondaryStart"},
+        {"id": "wire4", "from": "d", "to": "secondaryEnd"}
+      ],
+      "components": [
+        {"id": "T", "kind": "transformer", "ports": {"primaryStart": "primaryStart", "primaryEnd": "primaryEnd", "secondaryStart": "secondaryStart", "secondaryEnd": "secondaryEnd"}, "core": {"x": 129, "y": 28.25, "width": 150, "height": 174.05, "style": "frame", "depth": 27.5, "rise": 20, "leg": 42, "secondaryLeg": 46, "yoke": 33.25, "fill": "#bebebe", "sideFill": "#a5a5a5", "topFill": "#d8d8d8", "primaryTop": 79, "secondaryTop": 79.1, "secondaryRise": 14.4}, "primaryTurns": 8, "secondaryTurns": 12, "strokeWidth": 1.55},
+        {"id": "AC", "kind": "acSource", "from": "a", "to": "b", "radius": 16.7, "placement": {"at": 0.507008}},
+        {"id": "R", "kind": "resistor", "from": "c", "to": "d", "length": 44.3, "amplitude": 8.05, "placement": {"at": 0.497552}, "lineWidth": 2.25}
+      ],
+      "annotations": [
+        {"text": "*N*_1", "x": 153, "y": 46, "fontSize": 28},
+        {"text": "*N*_2", "x": 255, "y": 46, "fontSize": 28},
+        {"text": "교류", "x": 33.5, "y": 100.5, "fontSize": 24.45},
+        {"text": "전원", "x": 33.25, "y": 129.5, "fontSize": 24.75},
+        {"text": "저항", "x": 397.25, "y": 111.75, "fontSize": 25.1},
+        {"text": "1차 코일", "x": 73, "y": 207, "fontSize": 24.75},
+        {"text": "2차 코일", "x": 343.25, "y": 206.75, "fontSize": 24.6},
+        {"kind": "line", "x": 91.3, "y": 190, "x2": 143, "y2": 164, "strokeWidth": 0.9},
+        {"kind": "line", "x": 312.7, "y": 190, "x2": 263, "y2": 165, "strokeWidth": 0.9}
+      ]
+    }
+  ]
+}

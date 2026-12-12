@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 495, "height": 192},
+  "description": "2026-JUN-physics2-Q11-F01 · 극판 면적과 유전체 영역이 다른 세 축전기의 병렬 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 495,
+      "height": 192,
+      "strokeWidth": 1.27,
+      "nodes": [
+        {"id": "uV", "x": 44.86, "y": 11.02},
+        {"id": "dV", "x": 44.86, "y": 174.21},
+        {"id": "uX", "x": 136.39, "y": 11.02},
+        {"id": "dX", "x": 136.39, "y": 174.21},
+        {"id": "uY", "x": 260.12, "y": 11.02},
+        {"id": "dY", "x": 260.12, "y": 174.21},
+        {"id": "uZ", "x": 409.58, "y": 11.02},
+        {"id": "dZ", "x": 409.58, "y": 174.21}
+      ],
+      "wires": [
+        {"id": "w1", "from": "uV", "to": "uX", "strokeWidth": 1.3},
+        {"id": "w2", "from": "dV", "to": "dX", "strokeWidth": 1.42},
+        {"id": "w3", "from": "uX", "to": "uY", "strokeWidth": 1.3},
+        {"id": "w4", "from": "dX", "to": "dY", "strokeWidth": 1.42},
+        {"id": "w5", "from": "uY", "to": "uZ", "strokeWidth": 1.3},
+        {"id": "w6", "from": "dY", "to": "dZ", "strokeWidth": 1.42}
+      ],
+      "components": [
+        {"id": "V", "kind": "battery", "from": "uV", "to": "dV", "placement": {"at": 0.500337}, "gap": 8.6, "plateLength": 31, "longWidth": 1.95, "shortLength": 15.5, "lineWidth": 3.6, "label": {"text": "𝑉", "dx": -28.75, "dy": -0.5, "fontSize": 26.55}},
+        {"id": "X", "kind": "capacitor", "from": "uX", "to": "dX", "placement": {"at": 0.500153}, "gap": 38.5, "plateLength": 51.35, "lineWidth": 3.04, "strokeWidth": 1.12, "label": {"text": "X", "dx": -26.5, "dy": 40, "fontSize": 28.5}, "dimension": {"text": "𝑑", "side": "top", "offset": 7.55, "fontSize": 28.1, "inset": 1.55, "extension": 6.4, "labelGap": 12, "strokeWidth": 1}, "labels": [{"text": "𝑆", "fontSize": 26.65, "dx": 12.0, "dy": -35.64}, {"text": "𝜀", "fontSize": 27, "dx": -3.75, "dy": -4.64}, {"text": "0", "fontSize": 19.5, "dx": 6.0, "dy": 6.61}]},
+        {"id": "Y", "kind": "capacitor", "from": "uY", "to": "dY", "placement": {"at": 0.500153}, "gap": 38.5, "plateLength": 51.35, "lineWidth": 3.04, "strokeWidth": 1.12, "label": {"text": "Y", "dx": -26.5, "dy": 40, "fontSize": 27.45}, "dimension": {"text": "𝑑", "side": "top", "offset": 7.55, "fontSize": 28.4, "inset": 1.55, "extension": 6.4, "labelGap": 12.5, "strokeWidth": 1}, "fill": "#cacaca", "labels": [{"text": "𝑆", "fontSize": 26.5, "dx": 12.25, "dy": -35.64}, {"text": "𝜀", "fontSize": 27, "dx": 1.25, "dy": -4.64}]},
+        {"id": "Z", "kind": "capacitor", "from": "uZ", "to": "dZ", "placement": {"at": 0.500153}, "gap": 38.5, "plateLength": 102.6, "lineWidth": 3.04, "strokeWidth": 1.12, "dielectric": {"anchor": "top", "fill": "#cacaca", "coverage": 0.5}, "label": {"text": "Z", "dx": -52.75, "dy": 40.75, "fontSize": 28.15}, "dimension": {"text": "𝑑", "side": "top", "offset": 7.55, "fontSize": 28.1, "inset": 1.55, "extension": 6.4, "labelGap": 11.75, "strokeWidth": 1}, "labels": [{"text": "2𝑆", "fontSize": 27.65, "dx": 19.75, "dy": -35.39}, {"text": "𝜀", "fontSize": 27, "dx": -30.0, "dy": -4.64}, {"text": "0", "fontSize": 19.2, "dx": -20.0, "dy": 6.61}, {"text": "𝜀", "fontSize": 27.4, "dx": 26.0, "dy": -4.39}]}
+      ]
+    }
+  ]
+}

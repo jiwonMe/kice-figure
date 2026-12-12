@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 249, "height": 276},
+  "description": "2027-SEP-physics2-Q10-F01 · 단색광과 금속판을 바꾸며 광전류를 측정하는 회로.",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 249, "height": 276, "strokeWidth": 1.37,
+    "nodes": [
+      {"id": "collector", "x": 123.17, "y": 109.79},
+      {"id": "plate", "x": 156.85, "y": 109.79},
+      {"id": "left", "x": 28.97, "y": 175.99},
+      {"id": "right", "x": 217.56, "y": 175.99},
+      {"id": "topRight", "x": 217.56, "y": 109.79},
+      {"id": "leftContact", "x": 105.74, "y": 240.5},
+      {"id": "rightContact", "x": 140.85, "y": 240.5}
+    ],
+    "wires": [
+      {"id": "w1", "from": "collector", "to": "left", "route": {"mode": "horizontalFirst"}},
+      {"id": "w2", "from": "plate", "to": "topRight"},
+      {"id": "w3", "from": "left", "to": "leftContact", "route": {"viaY": 263.01}},
+      {"id": "w4", "from": "right", "to": "rightContact", "route": {"viaY": 263.01}}
+    ],
+    "components": [
+      {"id": "A", "kind": "ammeter", "from": "topRight", "to": "right", "radius": 20.27, "fontSize": 30.2, "strokeWidth": 1.24, "mode": "dc", "placement": {"at": 0.51922}},
+      {"id": "V", "kind": "voltmeter", "from": "left", "to": "right", "radius": 20.22, "fontSize": 28.5, "strokeWidth": 1.28, "mode": "dc", "placement": {"at": 0.4995}},
+      {"id": "supply", "kind": "powerSupply", "from": "leftContact", "to": "rightContact", "width": 106.02, "height": 50.23, "offset": -12.7, "radius": 4.05, "strokeWidth": 1.4, "fontSize": 24.7, "textOffset": -7.87},
+      {"id": "P1", "kind": "phototube", "ports": {"anode": "collector", "cathode": "plate"}, "radius": 38.58, "plateLeader": {"dx": 73.53, "dy": -46.49, "angle": -28.8}, "strokeWidth": 0.95, "plateWidth": 2.45, "anodeRadius": 7.5, "light": {"source": {"dx": -53.27, "dy": -44.09}, "target": {"dx": 27.53, "dy": -0.99}, "strokeWidth": 1.8, "headLength": 14, "headWidth": 8}, "plateSpan": 130}
+    ],
+    "annotations": [
+      {"text": "단색광", "fontSize": 24.5, "x": 58.08, "y": 21.43},
+      {"text": "금속판", "fontSize": 24.28, "x": 192.87, "y": 21.3},
+      {"text": "A", "fontSize": 29.1, "x": 19.63, "y": 48.22},
+      {"text": "또는", "fontSize": 23.43, "x": 58.91, "y": 49.28},
+      {"text": "B", "fontSize": 27.6, "x": 97.34, "y": 49.05},
+      {"text": "P", "fontSize": 28, "x": 154.78, "y": 49.25},
+      {"text": "또는", "fontSize": 23.65, "x": 191.74, "y": 49.4},
+      {"text": "Q", "fontSize": 27.5, "x": 230.2, "y": 49}
+    ]
+  }]
+}

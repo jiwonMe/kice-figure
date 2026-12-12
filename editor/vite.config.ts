@@ -28,11 +28,13 @@ function library(): Plugin {
     const doc = JSON.parse(readFileSync(resolve(examples, id + '.figure.json'), 'utf8'))
     if (doc.marks?.some((m: { type: string }) => m.type === 'worldMap' || m.type === 'koreaMap'))
       formats.set(id, 'geographic')
+    else if (doc.marks?.some((m: { type: string }) => m.type === 'circuit'))
+      formats.set(id, 'circuit')
   }
   const catalog = rows.map(({ id, file, ...row }: { id: string; file: string }) => {
     files.set(id + '.png', resolve(ref, paths.get(file.normalize())!))
     if (names.has(id)) files.set(id + '.json', resolve(examples, id + '.figure.json'))
-    return { ...row, id, editable: names.has(id), mapFormat: formats.get(id) }
+    return { ...row, id, editable: names.has(id), format: formats.get(id) }
   })
   if ([...names].some((id) => !files.has(id + '.json'))) throw Error('Unindexed figure in examples/reference')
   const manifest = JSON.stringify(catalog)

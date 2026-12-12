@@ -15,10 +15,10 @@ export type Entry = {
   sub: string
   placement: string
   editable: boolean
-  mapFormat?: 'geographic'
+  format?: 'geographic' | 'circuit'
   evidence: string
 }
-const formats = { geographic: '좌표 지도' }
+const formats = { geographic: '좌표 지도', circuit: '회로도' }
 export const exams: Record<string, string> = { CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가' }
 export const caption = (e: Entry) => `${e.year} ${exams[e.exam]} · ${e.subject} ${e.number}번`
 async function readFigure(id: string) {
@@ -62,7 +62,7 @@ export function Library({
             ? !r.editable
             : kind === '이미지'
               ? r.editable
-              : !r.mapFormat || formats[r.mapFormat] !== kind))
+              : !r.format || formats[r.format] !== kind))
       )
         continue
       if (search && !norm([r.id, caption(r), r.mode, r.sub, r.evidence].join(' ')).includes(norm(search)))
@@ -152,7 +152,11 @@ export function Library({
               <strong>
                 {mode || '전체 기출'} · {filtered.length.toLocaleString()}
               </strong>
-              <span>좌표 지도는 경위도 또는 행정구역 코드로 편집합니다.</span>
+              <span>
+                {kind === formats.circuit || mode.includes('회로')
+                  ? '회로도는 접속점을 드래그하거나 데이터 탭에서 연결을 편집합니다.'
+                  : '좌표 지도는 경위도 또는 행정구역 코드로 편집합니다.'}
+              </span>
             </div>
             <div className="results" key={[mode, sub, subject, year, exam, kind, search].join('/')}>
               {filtered.slice(0, limit).map((r) => (
@@ -165,7 +169,7 @@ export function Library({
                   <strong>{caption(r)}</strong>
                   <span>
                     <em className={r.editable ? 'blue' : ''}>
-                      {r.mapFormat ? formats[r.mapFormat] : r.editable ? 'JSON' : '이미지'}
+                      {r.format ? formats[r.format] : r.editable ? 'JSON' : '이미지'}
                     </em>
                     {r.sub} · {r.id.split('-').at(-1)}
                   </span>

@@ -1,3 +1,4 @@
+import {circuit} from "./circuit.js";
 import {plateauSeries} from "./plateau-series.js";
 import {koreaMap} from "./korea-map.js";
 import {worldMap} from "./world-map.js";
@@ -212,6 +213,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(koreaMap(mark), mark);
     } else if (mark.type === "worldMap") {
       emit(worldMap(mark), mark);
+    } else if (mark.type === "circuit") {
+      emit(circuit(mark), mark);
     } else if (mark.type === "nodeLink") {
       emit(nodeLink(mark, allocate));
     } else if (mark.type === "barSeries") {

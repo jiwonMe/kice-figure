@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 396, "height": 222},
+  "description": "2026-SEP-physics2-Q20-F01 · 대각선 저항 두 개와 외부 우회 도선이 있는 저항망의 지점 p.",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 396, "height": 222, "strokeWidth": 1.58,
+    "nodes": [
+      {"id": "topLeft", "x": 48.32, "y": 57.03},
+      {"id": "upper", "x": 193.21, "y": 57.03},
+      {"id": "topRight", "x": 337.99, "y": 57.03},
+      {"id": "bottomLeft", "x": 48.32, "y": 201.97},
+      {"id": "lower", "x": 193.21, "y": 201.97},
+      {"id": "bottomRight", "x": 337.99, "y": 201.97},
+      {"id": "cornerA", "x": 193.21, "y": 9.12},
+      {"id": "cornerB", "x": 385.01, "y": 9.12},
+      {"id": "cornerC", "x": 385.01, "y": 201.97},
+      {"id": "p", "x": 48.32, "y": 91.7, "dot": 4.35}
+    ],
+    "wires": [
+      {"id": "w1", "from": "topLeft", "to": "p"},
+      {"id": "w2", "from": "upper", "to": "bottomRight", "route": {"via": ["cornerA", "cornerB", "cornerC"]}}
+    ],
+    "components": [
+      {"id": "R1", "kind": "resistor", "from": "topLeft", "to": "upper", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.03, "label": {"text": "𝑅", "dx": 0.59, "dy": -22.27, "fontSize": 26.9}},
+      {"id": "R2", "kind": "resistor", "from": "upper", "to": "topRight", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.13, "label": {"text": "𝑅", "dx": 0.69, "dy": -22.28, "fontSize": 26.9}},
+      {"id": "R3", "kind": "resistor", "from": "bottomLeft", "to": "upper", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.03, "label": {"text": "𝑅", "dx": -17.43, "dy": -17.82, "fontSize": 27.2}},
+      {"id": "R4", "kind": "resistor", "from": "upper", "to": "lower", "length": 40.22, "amplitude": 8.25, "lineWidth": 2.03, "placement": {"at": 0.528}, "label": {"text": "𝑅", "dx": -22.87, "dy": 1.22, "fontSize": 26.9}},
+      {"id": "R5", "kind": "resistor", "from": "lower", "to": "topRight", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.03, "label": {"text": "𝑅", "dx": -17.69, "dy": -17.81, "fontSize": 26.9}},
+      {"id": "R6", "kind": "resistor", "from": "topRight", "to": "bottomRight", "length": 40.22, "amplitude": 8.17, "lineWidth": 2.08, "placement": {"at": 0.528}, "label": {"text": "𝑅", "dx": -23.33, "dy": 1.26, "fontSize": 26.9}},
+      {"id": "R7", "kind": "resistor", "from": "bottomLeft", "to": "lower", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.03, "label": {"text": "𝑅", "dx": 0.55, "dy": -22.83, "fontSize": 26.9}},
+      {"id": "R8", "kind": "resistor", "from": "lower", "to": "bottomRight", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.03, "label": {"text": "𝑅", "dx": 0.74, "dy": -22.74, "fontSize": 26.9}},
+      {"id": "V1", "kind": "battery", "from": "p", "to": "bottomLeft", "positive": "from", "gap": 8.62, "plateLength": 30.92, "shortLength": 15.42, "longWidth": 2.25, "lineWidth": 3.56, "placement": {"at": 0.38016}, "label": {"text": "𝑉", "dx": -31.1, "dy": 0.31, "fontSize": 27}}
+    ],
+    "annotations": [
+      {"text": "p", "fontSize": 27.8, "x": 63.73, "y": 87}
+    ]
+  }]
+}

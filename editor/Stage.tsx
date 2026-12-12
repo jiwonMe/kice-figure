@@ -13,6 +13,7 @@ import {
   ChevronDown,
   Grid2X2,
   Scan,
+  Cable,
 } from 'lucide-react'
 import {
   DropdownMenu,
@@ -27,6 +28,9 @@ import { drawingElement, positionMaps, type Drawing } from './render'
 import { mapPreview, type MapMark } from './map-preview'
 import type { MapDraft } from './useMapEdit'
 import { node, round, primitive, type Document, type Tool, type Update } from './model'
+import { useWireTool } from './useWireTool'
+import type { CircuitMark } from '../src/circuit-types'
+import type { WireRange } from '../src/circuit-edit'
 
 const tools = [
   ['select', MousePointer2, '선택 (V)'],
@@ -34,13 +38,19 @@ const tools = [
   ['rect', Square, '사각형 (R)'],
   ['circle', Circle, '원 (O)'],
   ['rule', Slash, '선 (L)'],
+  ['wire', Cable, '도선 그리기 (W)'],
   ['text', Type, '텍스트 (T)'],
 ] as const
 interface StageProps {
   doc: Document
   drawing: Drawing
   id: string
-  select: (id: string) => void
+  select: (id: string, focus?: string | WireRange) => void
+  focusPart?: string
+  focusWire?: WireRange
+  editCircuit: (id: string, mark: CircuitMark, part?: string) => void
+  cutWire: (id: string, range: WireRange) => void
+  warn: (text: string) => void
   hidden: Set<string>
   update: Update
   mapDraft?: MapDraft
@@ -55,8 +65,8 @@ interface StageProps {
 type Gesture = {
   x: number
   y: number
-  move?: (dx: number, dy: number) => void
-  finish?: (dx: number, dy: number) => void
+  move?: (dx: number, dy: number, e: PointerEvent<HTMLDivElement>) => void
+  finish?: (dx: number, dy: number, e: PointerEvent<HTMLDivElement>) => void
   cancel?: () => void
 }
 export function Stage({
@@ -64,6 +74,11 @@ export function Stage({
   drawing,
   id,
   select,
+  focusPart,
+  focusWire,
+  editCircuit,
+  cutWire,
+  warn,
   hidden,
   update,
   mapDraft,
@@ -92,7 +107,12 @@ export function Stage({
   const z = Math.max(0.05, zoom ?? fit)
   const w = width * z,
     h = height * z
-  const svg = useMemo(() => drawingElement(drawing.svg, hidden), [drawing.svg, hidden])
+  const wire = useWireTool({
+    doc, id, hidden, focusPart, focusWire, tool, z, preview, board, select, editCircuit, cutWire, warn,
+  })
+  const circuitSelected = node(doc, id)?.type === 'circuit'
+  const displayed = wire.sample ?? drawing.svg
+  const svg = useMemo(() => drawingElement(displayed, hidden), [displayed, hidden])
   function reset() {
     setZoom(null)
     move({ x: 0, y: 0 })
@@ -129,7 +149,7 @@ export function Stage({
   useEffect(() => {
     const wheel = (e: WheelEvent) => {
       e.preventDefault()
-      if (gesture.current) return
+      if (gesture.current || wire.isOpen) return
       const rect = host.current!.getBoundingClientRect()
       magnify(
         Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)),
@@ -138,7 +158,15 @@ export function Stage({
       )
     }
     const key = (e: KeyboardEvent) => {
-      if (e.code === 'Space' && !(e.target as Element).closest('input,textarea,button,[role=dialog]')) {
+      // During a drag the highlighted interval is still a preview.
+      if (gesture.current && (e.key === 'Backspace' || e.key === 'Delete')) {
+        e.preventDefault()
+        return
+      }
+      if (
+        e.code === 'Space' &&
+        !(e.target as Element).closest('input,textarea,button,[role=dialog],[role=menu]')
+      ) {
         e.preventDefault()
         setSpace(e.type === 'keydown')
       }
@@ -146,11 +174,11 @@ export function Stage({
     }
     const el = host.current!
     el.addEventListener('wheel', wheel, { passive: false })
-    window.addEventListener('keydown', key)
+    window.addEventListener('keydown', key, true)
     window.addEventListener('keyup', key)
     return () => {
       el.removeEventListener('wheel', wheel)
-      window.removeEventListener('keydown', key)
+      window.removeEventListener('keydown', key, true)
       window.removeEventListener('keyup', key)
     }
   })
@@ -177,12 +205,14 @@ export function Stage({
         gesture.current = null
       }
     }
-  }, [svg, doc, z, tool, preview])
+  }, [svg, doc, z, tool, preview, focusWire])
   function start(e: PointerEvent<HTMLDivElement>) {
     if (
       gesture.current ||
+      wire.isOpen ||
       !e.isPrimary ||
       e.button === 2 ||
+      (e.button === 0 && e.ctrlKey) ||
       (e.target as Element).closest('button,[data-slot]')
     )
       return
@@ -213,6 +243,10 @@ export function Stage({
       }
       return
     }
+    if (tool === 'wire') {
+      gesture.current = wire.press(e) ?? null
+      return
+    }
     if (tool !== 'select') {
       if (!svg.contains(el)) return
       const r = svg.getBoundingClientRect()
@@ -229,22 +263,33 @@ export function Stage({
       }
       return
     }
+    const edge = el.getAttribute('data-wire-end')
+    if (edge === 'start' || edge === 'end') {
+      gesture.current = wire.resize(e, edge) ?? null
+      return
+    }
     const index = el.getAttribute('data-handle')
+    const hit = index === null ? wire.pick(e) : undefined
     let drag: Drag | undefined
     let key = id
+    let range: WireRange | undefined
     if (index !== null) drag = selection.handles[+index]?.drag
-    else {
-      const picked = el.closest('[data-layer]')?.getAttribute('data-layer') ?? ''
+    else if (hit?.part) {
+      select(hit.id, hit.part)
+      drag = hit.drag
+    } else {
+      const picked = hit?.id ?? el.closest('[data-layer]')?.getAttribute('data-layer') ?? ''
       key = id && picked.startsWith(id + '.') && e.shiftKey ? id : picked
-      if (key !== id) select(key)
-      drag = movement(doc, key)
+      if (key === hit?.id) range = hit.range
+      if (key !== id || focusPart || (focusWire && !range)) select(key)
+      drag = hit?.drag ?? movement(doc, key)
     }
     const token = 'drag' + e.timeStamp
     if (drag) {
       const move = (dx: number, dy: number) => commit.current(drag(dx, dy), token)
       const target = node(doc, key)
       const map = target?.type === 'worldMap' || target?.type === 'koreaMap'
-      if (map && index === null) {
+      if (!hit && map && index === null) {
         // This is a rigid translation. Keep the drawing and handles on their
         // own composited layers; no React update, geometry reads or draft per sample.
         const groups = Array.from(svg.querySelectorAll<SVGGElement>(`[data-layer="${key}"] > g`))
@@ -277,24 +322,31 @@ export function Stage({
         x,
         y,
         move: (dx, dy) => {
+          // A wire click targets just the span. Dragging still moves the circuit.
+          if (range && !moved && Math.hypot(dx, dy) * z < 4) return
           moved = true
           move(dx, dy)
         },
         finish: (dx, dy) => {
-          if (map && (moved || Math.hypot(dx, dy) * z > 1)) move(dx, dy)
+          if (range && !moved && Math.hypot(dx, dy) * z < 4) select(key, range)
+          else if ((map || hit) && (moved || Math.hypot(dx, dy) * z > 1)) move(dx, dy)
         },
       }
     }
   }
   function track(e: PointerEvent<HTMLDivElement>, end = false) {
     const g = gesture.current
-    if (!g || !e.isPrimary) return
+    if (!e.isPrimary) return
+    if (!g) {
+      if (!end && !space && board.current?.contains(e.target as Element)) wire.move(e)
+      return
+    }
     const dx = round((e.clientX - g.x) / z),
       dy = round((e.clientY - g.y) / z)
     if (end) {
       gesture.current = null
-      g.finish?.(dx, dy)
-    } else if (g.cancel || Math.hypot(dx, dy) * z > 1) g.move?.(dx, dy)
+      g.finish?.(dx, dy, e)
+    } else if (g.cancel || Math.hypot(dx, dy) * z > 1) g.move?.(dx, dy, e)
   }
   const cursor = space || preview || tool === 'pan' ? 'grab' : tool === 'select' ? 'default' : 'crosshair'
   return (
@@ -302,9 +354,13 @@ export function Stage({
       ref={host}
       className={'stage ' + (grid && !preview ? 'dots' : '')}
       onPointerDown={start}
+      onContextMenu={wire.context}
       onPointerMove={(e) => track(e)}
       onPointerUp={(e) => track(e, true)}
-      onPointerCancel={cancelGesture}
+      onPointerCancel={() => {
+        cancelGesture()
+        wire.cancel()
+      }}
       onLostPointerCapture={(e) => {
         if (e.target === e.currentTarget && gesture.current) cancelGesture()
       }}
@@ -313,6 +369,7 @@ export function Stage({
       <div
         ref={board}
         className="board"
+        onPointerLeave={wire.leave}
         style={{ width: w, height: h, marginLeft: pan.x, marginTop: pan.y - 14 }}
       >
         {!preview && (
@@ -343,17 +400,17 @@ export function Stage({
                   strokeWidth={1.5}
                 />
               ))}
-            {tool === 'select' &&
+            {tool === 'select' && !focusWire &&
               selection.handles.map(({ x, y, label, cursor }, i) => (
                 <rect
                   key={i}
                   data-handle={i}
                   x={x * z - 3.5}
                   y={y * z - 3.5}
-                  rx={0.5}
+                  rx={circuitSelected ? 4 : 0.5}
                   width={7}
                   height={7}
-                  fill="white"
+                  fill={circuitSelected ? 'none' : 'white'}
                   stroke="currentColor"
                   strokeWidth={1.5}
                   style={{ cursor, pointerEvents: 'all' }}
@@ -361,6 +418,7 @@ export function Stage({
                   <title>{label}</title>
                 </rect>
               ))}
+            {wire.guides}
             {draft && (
               <g transform={`translate(${draft[0] * z},${draft[1] * z})`} fill="none" stroke="currentColor">
                 {tool === 'rule' ? (
@@ -380,6 +438,18 @@ export function Stage({
           </svg>
         )}
       </div>
+      {wire.palette}
+      {wire.selectionBar}
+      {wire.drawing && !wire.isOpen && (
+        <div className="wire-hint float">
+          <Cable size={15} />
+          <span>{wire.pending ? '다음 점을 클릭 · Enter로 끝내기' : '클릭 또는 드래그로 도선 그리기'}</span>
+          <span>우클릭으로 소자 추가</span>
+          <button type="button" onClick={() => setTool('select')}>
+            완료
+          </button>
+        </div>
+      )}
       <div className="zoom float">
         <button title="축소" onClick={() => magnify(0.8)}>
           <Minus />

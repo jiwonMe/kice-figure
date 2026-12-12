@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 384, "height": 276},
+  "description": "2027-CSAT-physics2-Q17-F01 · 스위치와 전류계, 네 저항이 있는 브리지 회로.",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 384, "height": 276, "strokeWidth": 1.42,
+    "nodes": [
+      {"id": "topLeft", "x": 42.15, "y": 51.08},
+      {"id": "upper", "x": 190.76, "y": 51.08},
+      {"id": "series", "x": 289, "y": 51.08},
+      {"id": "topRight", "x": 339.12, "y": 51.08},
+      {"id": "left", "x": 42.15, "y": 118.3},
+      {"id": "right", "x": 339.12, "y": 118.3},
+      {"id": "bottomLeft", "x": 42.15, "y": 185.55},
+      {"id": "lower", "x": 190.76, "y": 185.55},
+      {"id": "bottomRight", "x": 339.12, "y": 185.55},
+      {"id": "sourceLeft", "x": 12.35, "y": 250.5},
+      {"id": "sourceRight", "x": 368.95, "y": 250.5}
+    ],
+    "wires": [
+      {"id": "w1", "from": "topLeft", "to": "left"},
+      {"id": "w2", "from": "left", "to": "bottomLeft"},
+      {"id": "w3", "from": "topRight", "to": "right"},
+      {"id": "w4", "from": "right", "to": "bottomRight"},
+      {"id": "w5", "from": "left", "to": "sourceLeft", "route": {"mode": "horizontalFirst"}},
+      {"id": "w6", "from": "right", "to": "sourceRight", "route": {"mode": "horizontalFirst"}}
+    ],
+    "components": [
+      {"id": "R1", "kind": "resistor", "from": "topLeft", "to": "upper", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.08, "label": {"text": "1 Ω", "dx": -1.97, "dy": -27.23, "fontSize": 28.5, "font": "Latin Modern Math"}},
+      {"id": "R2", "kind": "resistor", "from": "upper", "to": "series", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.13, "placement": {"at": 0.7376}, "label": {"text": "R", "dx": 0.44, "dy": -26.73, "fontSize": 28.2}},
+      {"id": "R3", "kind": "resistor", "from": "upper", "to": "lower", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.08, "label": {"text": "1 Ω", "dx": -36.11, "dy": -2.96, "fontSize": 28.4, "font": "Latin Modern Math"}},
+      {"id": "R4", "kind": "resistor", "from": "lower", "to": "bottomRight", "length": 40.22, "amplitude": 8.35, "lineWidth": 2.03, "placement": {"at": 0.48861}, "label": {"text": "1 Ω", "dx": -1.96, "dy": -28.42, "fontSize": 28, "font": "Latin Modern Math"}},
+      {"id": "S", "kind": "switch", "from": "bottomLeft", "to": "lower", "length": 41.9, "radius": 5.25, "state": "open", "angle": -31.8, "bladeLength": 42.8, "lineWidth": 2.45, "strokeWidth": 1.5, "placement": {"at": 0.52089}},
+      {"id": "A", "kind": "ammeter", "from": "series", "to": "topRight", "radius": 16.65, "fontSize": 29.9, "strokeWidth": 1.5, "mode": "dc", "placement": {"at": 0.45152}},
+      {"id": "V1", "kind": "battery", "from": "sourceLeft", "to": "sourceRight", "positive": "from", "gap": 9.02, "plateLength": 30.74, "shortLength": 15.08, "longWidth": 2.25, "lineWidth": 3.62, "placement": {"at": 0.50001}}
+    ]
+  }]
+}

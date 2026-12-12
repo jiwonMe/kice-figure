@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 258, "height": 258},
+  "description": "2026-CSAT-chem2-Q01-F05 · 실험용 전원 장치와 기체 포집 장치를 연결한 물의 전기 분해 실험.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 258,
+      "height": 258,
+      "strokeWidth": 1.55,
+      "nodes": [
+        {"id": "minus", "x": 197.27, "y": 111.77},
+        {"id": "plus", "x": 179.35, "y": 111.77},
+        {"id": "rightElectrode", "x": 87.75, "y": 109.31},
+        {"id": "leftElectrode", "x": 37.27, "y": 109.31}
+      ],
+      "components": [
+        {"id": "positiveCable", "kind": "patchCord", "from": "plus", "to": "rightElectrode", "bendX": 109.6, "loopY": 183.6, "color": "#808080"},
+        {"id": "negativeCable", "kind": "patchCord", "from": "minus", "to": "leftElectrode", "bendX": 13, "loopY": 246.2},
+        {"id": "collector", "kind": "electrolysisKit", "from": "leftElectrode", "to": "rightElectrode", "height": 125.72, "bubbles": true},
+        {"id": "power", "kind": "benchSupply", "from": "plus", "to": "minus", "width": 62.6, "height": 40.25, "outlet": {"x": 98.88, "y": 44.3}}
+      ],
+      "annotations": [
+        {"text": "전원", "x": 179.01, "y": 52.85, "fontSize": 24.68},
+        {"text": "(+)", "x": 153.5, "y": 133, "fontSize": 26.35, "font": "kice:serif"},
+        {"text": "(−)", "x": 227.25, "y": 132.5, "fontSize": 26.05, "font": "kice:serif"},
+        {"text": "물", "x": 93, "y": 222.75, "fontSize": 25.6},
+        {"text": "+", "x": 116.85, "y": 221, "fontSize": 22.5, "font": "kice:serif"},
+        {"text": "전해질", "x": 163.5, "y": 224, "fontSize": 24.6},
+        {"kind": "line", "x": 59.4, "y": 201.36, "x2": 77.4, "y2": 221.95, "strokeWidth": 0.8}
+      ]
+    }
+  ]
+}

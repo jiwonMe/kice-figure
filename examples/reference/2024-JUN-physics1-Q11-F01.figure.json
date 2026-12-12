@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 294, "height": 294},
+  "description": "2024-JUN-physics1-Q11-F01 · 다이오드 A, B, C, D가 연결된 브리지와 선택 스위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 294,
+      "height": 294,
+      "strokeWidth": 1.25,
+      "nodes": [
+        {"id": "common", "x": 82.75, "y": 107.7},
+        {"id": "a", "x": 60.8, "y": 145.14},
+        {"id": "b", "x": 104.7, "y": 145.14},
+        {"id": "pos", "x": 50.42, "y": 145.14},
+        {"id": "neg", "x": 115.02, "y": 145.14},
+        {"id": "pl", "x": 50.42, "y": 281.21},
+        {"id": "nl", "x": 115.02, "y": 281.21},
+        {"id": "top", "x": 223.8, "y": 29.75},
+        {"id": "bottom", "x": 223.8, "y": 260.66},
+        {"id": "ul", "x": 179.1, "y": 29.75},
+        {"id": "ur", "x": 268.43, "y": 29.75},
+        {"id": "ml", "x": 179.1, "y": 145.14},
+        {"id": "mr", "x": 268.43, "y": 145.14},
+        {"id": "ll", "x": 179.1, "y": 260.66},
+        {"id": "lr", "x": 268.43, "y": 260.66}
+      ],
+      "wires": [
+        {"id": "w1", "from": "common", "to": "top", "route": {"viaY": 9.05}},
+        {"id": "w2", "from": "ul", "to": "top"},
+        {"id": "w3", "from": "top", "to": "ur"},
+        {"id": "w4", "from": "ll", "to": "bottom"},
+        {"id": "w5", "from": "bottom", "to": "lr"},
+        {"id": "w6", "from": "bottom", "to": "nl", "route": {"mode": "verticalFirst"}},
+        {"id": "w7", "from": "nl", "to": "pl"},
+        {"id": "w8", "from": "pos", "to": "a"},
+        {"id": "w9", "from": "neg", "to": "b"}
+      ],
+      "components": [
+        {"id": "V1", "kind": "battery", "plateLength": 36.8, "shortLength": 18.77, "gap": 10.7, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 1.2, "from": "pos", "to": "pl", "placement": {"at": 0.269788}},
+        {"id": "V2", "kind": "battery", "plateLength": 36.8, "shortLength": 18.77, "gap": 10.7, "positive": "to", "cells": 1, "lineWidth": 3.6, "longWidth": 1.2, "from": "neg", "to": "nl", "placement": {"at": 0.270523}},
+        {"id": "A", "kind": "pnJunction", "length": 50.9, "thickness": 29.7, "lineWidth": 0.9, "regions": ["n", "p"], "fontSize": 27.8, "from": "ul", "to": "ml", "placement": {"at": 0.382615}},
+        {"id": "B", "kind": "pnJunction", "length": 50.9, "thickness": 29.7, "lineWidth": 0.9, "regions": ["X", ""], "fontSize": 27.8, "from": "ur", "to": "mr", "placement": {"at": 0.382615}},
+        {"id": "C", "kind": "pnJunction", "length": 50.9, "thickness": 29.7, "lineWidth": 0.9, "from": "ml", "to": "ll", "placement": {"at": 0.617296}},
+        {"id": "D", "kind": "pnJunction", "length": 50.9, "thickness": 29.7, "lineWidth": 0.9, "from": "mr", "to": "lr", "placement": {"at": 0.617296}},
+        {"id": "R", "kind": "resistor", "length": 36.25, "amplitude": 4.75, "lineWidth": 2.2, "from": "ml", "to": "mr", "placement": {"at": 0.499272}},
+        {"id": "S", "kind": "selector", "ports": {"common": "common", "a": "a", "b": "b"}, "selected": null, "radius": 4.2, "angle": 90, "bladeLength": 47.8, "lineWidth": 2.6}
+      ],
+      "annotations": [
+        {"text": "스위치", "x": 43.05, "y": 105.72, "fontSize": 24.6},
+        {"text": "a", "x": 49.85, "y": 129.2, "fontSize": 29.45},
+        {"text": "b", "x": 116.7, "y": 129.85, "fontSize": 27.95},
+        {"text": "저항", "x": 224, "y": 167.12, "fontSize": 24.8},
+        {"text": "A", "x": 149.35, "y": 72.9, "fontSize": 28.95},
+        {"text": "B", "x": 238.9, "y": 73.9, "fontSize": 27.8},
+        {"text": "C", "x": 150.35, "y": 216.55, "fontSize": 28.2},
+        {"text": "D", "x": 238.05, "y": 216.55, "fontSize": 27.85}
+      ]
+    }
+  ]
+}

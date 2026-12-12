@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 246, "height": 294},
+  "description": "2024-JUN-physics2-Q06-F01 · 전원 장치에 병렬 연결한 두 원통형 저항.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 246,
+      "height": 294,
+      "strokeWidth": 1.29,
+      "nodes": [
+        {"id": "XL", "x": 51.7, "y": 29.35},
+        {"id": "XR", "x": 138.7, "y": 29.35},
+        {"id": "YL", "x": 51.7, "y": 95.18},
+        {"id": "YR", "x": 138.7, "y": 95.18},
+        {"id": "leftX", "x": 9.05, "y": 29.35},
+        {"id": "rightX", "x": 178.3, "y": 29.35},
+        {"id": "leftY", "x": 9.05, "y": 95.18},
+        {"id": "rightY", "x": 178.3, "y": 95.18},
+        {"id": "plus", "x": 77.55, "y": 200.28},
+        {"id": "minus", "x": 111.3, "y": 200.28}
+      ],
+      "wires": [
+        {"id": "wire1", "from": "leftX", "to": "XL"},
+        {"id": "wire2", "from": "XR", "to": "rightX"},
+        {"id": "wire3", "from": "leftY", "to": "YL"},
+        {"id": "wire4", "from": "YR", "to": "rightY"},
+        {"id": "wire5", "from": "leftX", "to": "leftY"},
+        {"id": "wire6", "from": "rightX", "to": "rightY"},
+        {"id": "wire7", "from": "leftY", "to": "plus", "route": {"viaY": 226.1}},
+        {"id": "wire8", "from": "rightY", "to": "minus", "route": {"viaY": 226.1}}
+      ],
+      "components": [
+        {"id": "X", "kind": "cylinderResistor", "from": "XL", "to": "XR", "diameter": 36.8, "endRadius": 4.72, "strokeWidth": 1.15, "fill": "#d8d8d8"},
+        {"id": "Y", "kind": "cylinderResistor", "from": "YL", "to": "YR", "diameter": 26.1, "endRadius": 4.72, "strokeWidth": 1.15, "fill": "#d8d8d8"},
+        {"id": "power", "kind": "powerSupply", "from": "plus", "to": "minus", "width": 113.25, "height": 57.1, "offset": -11.72, "text": "", "radius": 4, "strokeWidth": 1.07}
+      ],
+      "annotations": [
+        {"text": "X", "x": 95, "y": 28.5, "fontSize": 29.05},
+        {"text": "Y", "x": 95, "y": 94.75, "fontSize": 27.85},
+        {"text": "전원 장치", "x": 94.25, "y": 178.5, "fontSize": 24.7},
+        {"text": "+", "x": 63.25, "y": 199, "fontSize": 21.35},
+        {"text": "−", "x": 125.5, "y": 198, "fontSize": 22.55},
+        {"text": "(가)", "x": 94, "y": 269.5, "fontSize": 30.85, "font": "kice:serif"}
+      ]
+    }
+  ]
+}

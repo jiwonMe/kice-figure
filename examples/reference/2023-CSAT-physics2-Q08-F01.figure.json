@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 414, "height": 228},
+  "description": "2023-CSAT-physics2-Q08-F01 · 저항 네 개와 전류계를 연결한 회로의 선택 스위치 a, b.",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 414, "height": 228, "strokeWidth": 0.97,
+    "nodes": [
+      {"id": "topLeft", "x": 83.5, "y": 49.83},
+      {"id": "upper", "x": 217.93, "y": 49.83},
+      {"id": "topRight", "x": 370.5, "y": 49.83},
+      {"id": "a", "x": 83.5, "y": 125.07},
+      {"id": "b", "x": 121.63, "y": 144.5},
+      {"id": "lower", "x": 217.93, "y": 144.5},
+      {"id": "series", "x": 299, "y": 144.5},
+      {"id": "right", "x": 370.5, "y": 144.5},
+      {"id": "pole", "x": 83.5, "y": 159.04},
+      {"id": "bottomLeft", "x": 83.5, "y": 204.5},
+      {"id": "bottomRight", "x": 370.5, "y": 204.5}
+    ],
+    "wires": [
+      {"id": "w1", "from": "a", "to": "topLeft"},
+      {"id": "w2", "from": "upper", "to": "topRight"},
+      {"id": "w3", "from": "b", "to": "lower"},
+      {"id": "w4", "from": "right", "to": "bottomRight"},
+      {"id": "w5", "from": "pole", "to": "bottomLeft"}
+    ],
+    "components": [
+      {"id": "R1", "kind": "resistor", "from": "topLeft", "to": "upper", "length": 41.72, "amplitude": 8.65, "lineWidth": 2.3, "placement": {"at": 0.50026}, "label": {"text": "1Ω", "dx": 0.02, "dy": -21.73, "fontSize": 27.9, "font": "Latin Modern Math"}},
+      {"id": "R2", "kind": "resistor", "from": "upper", "to": "lower", "length": 41.72, "amplitude": 8.65, "lineWidth": 2.3, "placement": {"at": 0.50776}, "label": {"text": "1Ω", "dx": -30.91, "dy": 1.51, "fontSize": 27.3, "font": "Latin Modern Math"}},
+      {"id": "R3", "kind": "resistor", "from": "topRight", "to": "right", "length": 41.72, "amplitude": 8.55, "lineWidth": 2.3, "placement": {"at": 0.50724}, "label": {"text": "R", "dx": 23.49, "dy": 0.22, "fontSize": 28.7}},
+      {"id": "R4", "kind": "resistor", "from": "lower", "to": "series", "length": 41.72, "amplitude": 8.45, "lineWidth": 2.3, "placement": {"at": 0.64598}, "label": {"text": "1Ω", "dx": -0.29, "dy": -22.94, "fontSize": 28.1, "font": "Latin Modern Math"}},
+      {"id": "A", "kind": "ammeter", "from": "series", "to": "right", "radius": 16.48, "fontSize": 26.9, "strokeWidth": 1.15, "mode": "dc", "placement": {"at": 0.45636}},
+      {"id": "V1", "kind": "battery", "from": "bottomLeft", "to": "bottomRight", "positive": "from", "gap": 9.45, "plateLength": 34.66, "shortLength": 17.33, "longWidth": 2.17, "lineWidth": 3.67, "placement": {"at": 0.46899}},
+      {"id": "S", "kind": "selector", "ports": {"common": "pole", "a": "a", "b": "b"}, "radius": 4.32, "angle": -49.65, "bladeLength": 43, "selected": null, "lineWidth": 2.5, "strokeWidth": 0.87}
+    ],
+    "annotations": [
+      {"text": "a", "fontSize": 29.3, "x": 69.1, "y": 121.05},
+      {"text": "b", "fontSize": 28.5, "x": 121.46, "y": 162.67},
+      {"text": "스위치", "fontSize": 24.75, "x": 42.89, "y": 161.02}
+    ]
+  }]
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 396, "height": 318},
+  "description": "2027-CSAT-physics1-Q15-F01 · 다이오드 D₁–D₅와 선택 스위치, 두 전원의 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 396,
+      "height": 318,
+      "strokeWidth": 1.46,
+      "nodes": [
+        {"id": "lt", "x": 33.91, "y": 16.21},
+        {"id": "lb", "x": 33.91, "y": 300.43},
+        {"id": "mt", "x": 112.81, "y": 16.21},
+        {"id": "mm", "x": 112.81, "y": 158.18},
+        {"id": "mb", "x": 112.81, "y": 300.43},
+        {"id": "rt", "x": 336.93, "y": 16.21},
+        {"id": "rm", "x": 336.93, "y": 158.18},
+        {"id": "rb", "x": 336.93, "y": 300.43},
+        {"id": "common", "x": 292.18, "y": 158.18},
+        {"id": "a", "x": 250.7, "y": 138.32},
+        {"id": "b", "x": 250.7, "y": 178.43},
+        {"id": "topCell", "x": 181.81, "y": 121.08},
+        {"id": "bottomCell", "x": 181.81, "y": 195.72},
+        {"id": "supply", "x": 181.81, "y": 158.18}
+      ],
+      "wires": [
+        {"id": "w1", "from": "lt", "to": "mt"},
+        {"id": "w2", "from": "mt", "to": "rt"},
+        {"id": "w3", "from": "lb", "to": "mb"},
+        {"id": "w4", "from": "rm", "to": "common"},
+        {"id": "w5", "from": "topCell", "to": "supply"},
+        {"id": "w6", "from": "bottomCell", "to": "supply"},
+        {"id": "w7", "from": "mm", "to": "supply"},
+        {"id": "w8", "from": "lt", "to": "lb"},
+        {"id": "w9", "from": "mt", "to": "mm"},
+        {"id": "w10", "from": "mm", "to": "mb"},
+        {"id": "w11", "from": "rt", "to": "rm"},
+        {"id": "w12", "from": "rm", "to": "rb"},
+        {"id": "w13", "from": "a", "to": "topCell", "route": {"mode": "verticalFirst"}},
+        {"id": "w14", "from": "b", "to": "bottomCell", "route": {"mode": "verticalFirst"}},
+        {"id": "w15", "from": "rb", "to": "mb"}
+      ],
+      "components": [
+        {"id": "D1", "kind": "pnJunction", "length": 65.24, "thickness": 35.27, "lineWidth": 1.46, "regions": ["", "X"], "fontSize": 27.8, "placement": {"at": 0.3168671607}, "wire": "w8", "label": {"text": "D_1", "dx": 36.49, "dy": 1.3200156, "fontSize": 28}},
+        {"id": "D2", "kind": "pnJunction", "length": 65.24, "thickness": 35.27, "lineWidth": 1.46, "placement": {"at": 0.6343591615}, "wire": "w9", "regions": ["", ""], "fontSize": 27.8, "label": {"text": "D_2", "dx": 36.15, "dy": 1.3800298, "fontSize": 28}},
+        {"id": "D3", "kind": "pnJunction", "length": 65.24, "thickness": 35.27, "lineWidth": 1.46, "placement": {"at": 0.366326718}, "wire": "w10", "regions": ["", ""], "fontSize": 27.8, "label": {"text": "D_3", "dx": 36.15, "dy": 2.5900244, "fontSize": 28}},
+        {"id": "D4", "kind": "pnJunction", "length": 65.24, "thickness": 35.27, "lineWidth": 1.46, "regions": ["p", "n"], "fontSize": 27.8, "placement": {"at": 0.6386559046}, "wire": "w11", "label": {"text": "D_4", "dx": 36.22, "dy": 0.7700212, "fontSize": 28}},
+        {"id": "D5", "kind": "pnJunction", "length": 65.24, "thickness": 35.27, "lineWidth": 1.46, "placement": {"at": 0.366326718}, "wire": "w12", "regions": ["", ""], "fontSize": 27.8, "label": {"text": "D_5", "dx": 36.22, "dy": 2.4600244, "fontSize": 28}},
+        {"id": "R1", "kind": "resistor", "length": 33.55, "amplitude": 7.07, "lineWidth": 2.28, "placement": {"at": 0.6822885071}, "wire": "w8"},
+        {"id": "R2", "kind": "resistor", "length": 33.55, "amplitude": 7.07, "lineWidth": 2.28, "placement": {"at": 0.1972951418}, "wire": "w9"},
+        {"id": "R3", "kind": "resistor", "length": 33.55, "amplitude": 7.07, "lineWidth": 2.28, "placement": {"at": 0.801194918}, "wire": "w10"},
+        {"id": "R4", "kind": "resistor", "length": 33.55, "amplitude": 7.07, "lineWidth": 2.28, "placement": {"at": 0.1972951418}, "wire": "w11"},
+        {"id": "R5", "kind": "resistor", "length": 33.55, "amplitude": 7.07, "lineWidth": 2.28, "placement": {"at": 0.801194918}, "wire": "w12"},
+        {"id": "V1", "kind": "battery", "plateLength": 26.5, "shortLength": 13.52, "gap": 7.6, "positive": "to", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "placement": {"segment": 1, "at": 0.5}, "wire": "w13"},
+        {"id": "V2", "kind": "battery", "plateLength": 26.5, "shortLength": 13.52, "gap": 7.6, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "placement": {"segment": 1, "at": 0.5}, "wire": "w14"},
+        {"id": "S1", "kind": "selector", "ports": {"common": "common", "a": "a", "b": "b"}, "selected": null, "radius": 3.99, "angle": 180, "bladeLength": 49.1, "lineWidth": 3.02},
+        {"id": "S2", "kind": "switch", "length": 47.4, "radius": 4, "angle": 16.3, "bladeLength": 50.1, "lineWidth": 3.42, "state": "open", "placement": {"at": 0.513564}, "wire": "w15", "label": {"text": "S_2", "dx": 6.9599637, "dy": -27.54, "fontSize": 28}}
+      ],
+      "annotations": [
+        {"text": "a", "x": 264.08, "y": 133.65, "fontSize": 28.95},
+        {"text": "b", "x": 262.75, "y": 182.25, "fontSize": 27.5},
+        {"text": "S_1", "x": 295.97, "y": 179.39, "fontSize": 28}
+      ]
+    }
+  ]
+}

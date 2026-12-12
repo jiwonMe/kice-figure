@@ -6,11 +6,18 @@ export {compileFigure} from "./compile.js";
 export type * from "./types.js";
 export type {Spec as VegaSpec} from "vega";
 
-export async function renderSVG(vegaSpec: Spec): Promise<string> {
+export type SVGRenderOptions =
+  | {portable?: false; fonts?: never}
+  | {portable: true; fonts?: readonly string[]};
+
+export async function renderSVG(vegaSpec: Spec, options: SVGRenderOptions = {}): Promise<string> {
   const view = new View(parse(vegaSpec), {renderer: "none"});
   try {
     const svg = await withTypographyMeasurement(vegaSpec, () => renderPrintView(view, vegaSpec));
-    return applyTypography(svg, vegaSpec);
+    const editable = applyTypography(svg, vegaSpec);
+    if (!options.portable) return editable;
+    const {portableSVG} = await import("./portable-svg.js");
+    return portableSVG(editable, options.fonts);
   } finally {
     view.finalize();
   }

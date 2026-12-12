@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 327, "height": 276},
+  "description": "2023-CSAT-physics1-Q15-F01 · 반도체 접합 네 개와 두 스위치, 검류계가 있는 브리지 회로",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 327,
+      "height": 276,
+      "strokeWidth": 1.08,
+      "nodes": [
+        {"id": "top", "x": 62.2, "y": 10.1},
+        {"id": "common", "x": 62.2, "y": 87.8},
+        {"id": "a", "x": 40.5, "y": 125.1},
+        {"id": "b", "x": 84.1, "y": 125.1},
+        {"id": "pos", "x": 30.1, "y": 125.1},
+        {"id": "neg", "x": 94.8, "y": 125.1},
+        {"id": "left", "x": 30.1, "y": 260.5},
+        {"id": "right", "x": 94.8, "y": 260.5},
+        {"id": "upper", "x": 185.9, "y": 10.1},
+        {"id": "lower", "x": 185.9, "y": 260.5},
+        {"id": "upperX", "x": 299.5, "y": 10.1},
+        {"id": "centerX", "x": 299.5, "y": 135.4},
+        {"id": "lowerX", "x": 299.5, "y": 260.5},
+        {"id": "c", "x": 185.9, "y": 135.4, "dot": 4.45},
+        {"id": "d", "x": 236.8, "y": 135.4, "dot": 4.4}
+      ],
+      "wires": [
+        {"id": "w1", "from": "common", "to": "top"},
+        {"id": "w2", "from": "top", "to": "upper"},
+        {"id": "w3", "from": "upper", "to": "upperX"},
+        {"id": "w4", "from": "a", "to": "pos"},
+        {"id": "w5", "from": "b", "to": "neg"},
+        {"id": "w6", "from": "left", "to": "right"},
+        {"id": "w7", "from": "right", "to": "lower"}
+      ],
+      "components": [
+        {"id": "V1", "kind": "battery", "plateLength": 36.8, "shortLength": 18.77, "gap": 10.65, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 1.2, "from": "pos", "to": "left", "placement": {"at": 0.276957}},
+        {"id": "V2", "kind": "battery", "plateLength": 36.8, "shortLength": 18.77, "gap": 10.65, "positive": "to", "cells": 1, "lineWidth": 3.6, "longWidth": 1.2, "from": "neg", "to": "right", "placement": {"at": 0.278804}},
+        {"id": "D1", "kind": "pnJunction", "length": 63.25, "thickness": 31.85, "lineWidth": 0.72, "from": "upper", "to": "c", "placement": {"at": 0.438148}},
+        {"id": "D2", "kind": "pnJunction", "length": 63.25, "thickness": 31.85, "lineWidth": 0.72, "regions": ["X", ""], "fontSize": 28, "from": "upperX", "to": "centerX", "placement": {"at": 0.438148}},
+        {"id": "A", "kind": "pnJunction", "length": 63.25, "thickness": 31.85, "lineWidth": 0.72, "from": "c", "to": "lower", "placement": {"at": 0.561551}},
+        {"id": "D4", "kind": "pnJunction", "length": 63.25, "thickness": 31.85, "lineWidth": 0.72, "from": "centerX", "to": "lowerX", "placement": {"at": 0.561551}},
+        {"id": "G", "kind": "galvanometer", "radius": 13.2, "fontSize": 22.5, "from": "c", "to": "d"},
+        {"id": "R", "kind": "resistor", "length": 44.5, "amplitude": 9.3, "lineWidth": 2.28, "from": "d", "to": "centerX", "placement": {"at": 0.517544}},
+        {"id": "S1", "kind": "selector", "ports": {"common": "common", "a": "a", "b": "b"}, "selected": null, "radius": 4.2, "angle": 90, "bladeLength": 48, "lineWidth": 2.6},
+        {"id": "S2", "kind": "switch", "length": 34, "radius": 4.3, "angle": -25, "bladeLength": 37.25, "lineWidth": 2.6, "state": "open", "from": "lower", "to": "lowerX"}
+      ],
+      "annotations": [
+        {"text": "a", "x": 29.5, "y": 109.45, "fontSize": 29.95},
+        {"text": "b", "x": 96, "y": 109.1, "fontSize": 28.45},
+        {"text": "S_1", "x": 42.5, "y": 83.85, "fontSize": 28},
+        {"text": "S_2", "x": 242, "y": 227.85, "fontSize": 28},
+        {"text": "A", "x": 155.5, "y": 203.6, "fontSize": 29.7},
+        {"text": "c", "x": 172.5, "y": 131.7, "fontSize": 29.65},
+        {"text": "d", "x": 237.25, "y": 118.6, "fontSize": 27.7}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 387, "height": 354},
+  "description": "2027-CSAT-physics2-Q05-F01 · 입력 신호와 베이스, 컬렉터, 이미터의 전류 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 387,
+      "height": 354,
+      "strokeWidth": 1.39,
+      "nodes": [
+        {"id": "base", "x": 175.5, "y": 157.29, "contact": 5.1},
+        {"id": "collector", "x": 240.01, "y": 107.67, "contact": 5.1},
+        {"id": "emitter", "x": 240.01, "y": 208.63, "contact": 5.1},
+        {"id": "lt", "x": 78.78, "y": 157.29},
+        {"id": "lv", "x": 78.78, "y": 231.64},
+        {"id": "lb", "x": 78.78, "y": 293.46},
+        {"id": "mt", "x": 240.01, "y": 21.36},
+        {"id": "mb", "x": 240.01, "y": 293.46},
+        {"id": "rt", "x": 360.28, "y": 21.36},
+        {"id": "rb", "x": 360.28, "y": 293.46}
+      ],
+      "wires": [
+        {"id": "w1", "from": "lb", "to": "mb"},
+        {"id": "w2", "from": "mb", "to": "rb"},
+        {"id": "w3", "from": "mt", "to": "rt"}
+      ],
+      "components": [
+        {"id": "RB", "kind": "resistor", "length": 40.4, "amplitude": 8.35, "lineWidth": 2.1, "from": "lt", "to": "base", "placement": {"at": 0.521092}},
+        {"id": "RC", "kind": "resistor", "length": 40.42, "amplitude": 8.48, "lineWidth": 2.1, "from": "mt", "to": "collector", "placement": {"at": 0.481057}},
+        {"id": "RE", "kind": "resistor", "length": 40.48, "amplitude": 8.48, "lineWidth": 2.1, "from": "emitter", "to": "mb", "placement": {"at": 0.544383}},
+        {"id": "V1", "kind": "battery", "plateLength": 31.13, "shortLength": 15.88, "gap": 8.71, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "lv", "to": "lb", "placement": {"at": 0.384018}},
+        {"id": "V2", "kind": "battery", "plateLength": 31.22, "shortLength": 15.92, "gap": 9.16, "positive": "from", "cells": 2, "lineWidth": 3.6, "longWidth": 2.05, "from": "rt", "to": "rb"},
+        {"id": "source", "kind": "acSource", "radius": 16.64, "from": "lt", "to": "lv", "placement": {"at": 0.61197}},
+        {"id": "Q1", "kind": "transistor", "variant": "npn", "ports": {"base": "base", "collector": "collector", "emitter": "emitter"}, "radius": 27.13, "bold": true}
+      ],
+      "annotations": [
+        {"text": "입력", "x": 33.6, "y": 188.52, "fontSize": 24.45},
+        {"text": "신호", "x": 33.6, "y": 217.35, "fontSize": 24.5},
+        {"text": "B", "x": 175.36, "y": 178.38, "fontSize": 28.8},
+        {"text": "C", "x": 222, "y": 107.59, "fontSize": 26.95},
+        {"text": "E", "x": 221.99, "y": 208.8, "fontSize": 28},
+        {"text": "*I*_B", "x": 131.45, "y": 113.93, "fontSize": 28},
+        {"text": "*I*_C", "x": 278.55, "y": 60.05, "fontSize": 28},
+        {"text": "㉠", "x": 279.72, "y": 186.8, "fontSize": 30.3, "font": "kice:serif"},
+        {"text": "㉡", "x": 279.72, "y": 229.34, "fontSize": 30.2, "font": "kice:serif"},
+        {"text": "(가)", "x": 193.6, "y": 328.07, "fontSize": 30.9, "font": "kice:serif"},
+        {"kind": "arrow", "x": 111.04, "y": 136.49, "x2": 147.88, "y2": 136.49, "strokeWidth": 0.82, "headLength": 10.7, "headWidth": 6.7},
+        {"kind": "arrow", "x": 260.95, "y": 44.31, "x2": 260.95, "y2": 81.21, "strokeWidth": 0.93, "headLength": 10.7, "headWidth": 6.7},
+        {"kind": "arrow", "x": 260.95, "y": 203.75, "x2": 260.95, "y2": 171.32, "strokeWidth": 1, "headLength": 10.75, "headWidth": 6.96},
+        {"kind": "arrow", "x": 260.95, "y": 214.21, "x2": 260.95, "y2": 246.45, "strokeWidth": 1, "headLength": 10.75, "headWidth": 6.96}
+      ]
+    }
+  ]
+}

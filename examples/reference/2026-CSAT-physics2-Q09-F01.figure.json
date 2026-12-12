@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 333, "height": 267},
+  "description": "2026-CSAT-physics2-Q09-F01 · 코일, 저항, 축전기를 직렬로 연결한 교류 회로",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 333,
+      "height": 267,
+      "strokeWidth": 1.65,
+      "nodes": [
+        {"id": "l", "x": 10.12, "y": 53.95},
+        {"id": "r", "x": 281.93, "y": 53.95},
+        {"id": "p", "x": 108.12, "y": 53.95},
+        {"id": "q", "x": 191.12, "y": 53.95}
+      ],
+      "components": [
+        {"id": "L", "kind": "inductor", "from": "l", "to": "p", "placement": {"at": 0.552347}, "length": 61.1, "amplitude": 11.2, "turns": 3, "lineWidth": 2.04, "label": {"text": "코일", "dx": 0.5, "dy": -32.05, "fontSize": 24.1}},
+        {"id": "R", "kind": "resistor", "from": "p", "to": "q", "placement": {"at": 0.456627}, "length": 49.65, "amplitude": 10.34, "turns": 3, "lineWidth": 2.22, "label": {"text": "저항", "dx": 0, "dy": -31.8, "fontSize": 24.85}},
+        {"id": "C", "kind": "capacitor", "from": "q", "to": "r", "placement": {"at": 0.401277}, "gap": 27.03, "plateLength": 30.05, "lineWidth": 3.59, "label": {"text": "축전기", "dx": 0.25, "dy": -32.05, "fontSize": 24.7}, "dimension": {"text": "𝑑", "side": "bottom", "offset": 13.4, "fontSize": 28.15, "inset": 1.78, "extension": 10.44, "labelGap": 16.6, "strokeWidth": 0.8}},
+        {"id": "AC", "kind": "acSource", "from": "l", "to": "r", "route": {"viaY": 156.76}, "radius": 21.27, "strokeWidth": 1.56, "amplitude": 7.25, "lineWidth": 1.42, "label": {"text": "교류 전원", "dx": 0.25, "dy": 41.85, "fontSize": 24.65}}
+      ],
+      "annotations": [
+        {"text": "(가)", "x": 146.28, "y": 238.25, "fontSize": 30.8, "font": "kice:serif"}
+      ]
+    }
+  ]
+}

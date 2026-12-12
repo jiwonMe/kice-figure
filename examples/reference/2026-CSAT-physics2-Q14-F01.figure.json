@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 360, "height": 408},
+  "description": "2026-CSAT-physics2-Q14-F01 · 중점에 스위치가 연결된 세 원통형 저항과 길이 표시.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 408,
+      "strokeWidth": 1.59,
+      "nodes": [
+        {"id": "tapX", "x": 177.66, "y": 63.15},
+        {"id": "XL", "x": 62.59, "y": 63.15},
+        {"id": "XR", "x": 295.22, "y": 63.15},
+        {"id": "tapY", "x": 177.66, "y": 146.79},
+        {"id": "YL", "x": 62.59, "y": 146.79},
+        {"id": "YR", "x": 296.4, "y": 146.79},
+        {"id": "tapZ", "x": 177.66, "y": 235.4},
+        {"id": "ZL", "x": 62.59, "y": 235.4},
+        {"id": "ZR", "x": 298.14, "y": 235.4},
+        {"id": "leftX", "x": 11.11, "y": 63.15},
+        {"id": "rightX", "x": 349.35, "y": 63.15},
+        {"id": "leftY", "x": 11.11, "y": 146.79},
+        {"id": "rightY", "x": 349.35, "y": 146.79},
+        {"id": "leftZ", "x": 11.11, "y": 235.4},
+        {"id": "rightZ", "x": 349.35, "y": 235.4}
+      ],
+      "wires": [
+        {"id": "wire1", "from": "leftX", "to": "XL"},
+        {"id": "wire2", "from": "XR", "to": "rightX"},
+        {"id": "wire3", "from": "leftY", "to": "YL"},
+        {"id": "wire5", "from": "leftX", "to": "leftY"},
+        {"id": "wire6", "from": "rightX", "to": "rightY"},
+        {"id": "wire8", "from": "ZR", "to": "rightZ"},
+        {"id": "wire9", "from": "leftY", "to": "leftZ"},
+        {"id": "wire10", "from": "rightY", "to": "rightZ"}
+      ],
+      "components": [
+        {"id": "X", "kind": "cylinderResistor", "from": "XL", "to": "XR", "diameter": 10.65, "endRadius": 2.86, "strokeWidth": 1.15, "tap": "tapX"},
+        {"id": "Y", "kind": "cylinderResistor", "from": "YL", "to": "YR", "diameter": 15, "endRadius": 4.03, "strokeWidth": 1.15, "tap": "tapY"},
+        {"id": "Z", "kind": "cylinderResistor", "from": "ZL", "to": "ZR", "diameter": 21.22, "endRadius": 5.59, "strokeWidth": 1.15, "tap": "tapZ"},
+        {"id": "S1", "kind": "switch", "from": "tapY", "to": "tapX", "length": 35.05, "radius": 4.22, "angle": 28.3, "bladeLength": 39.8, "lineWidth": 3.75, "placement": {"at": 0.512912}, "strokeWidth": 1.22},
+        {"id": "S2", "kind": "switch", "from": "tapZ", "to": "tapY", "length": 35.05, "radius": 4.22, "angle": 28.3, "bladeLength": 39.8, "lineWidth": 3.75, "placement": {"at": 0.516307}, "strokeWidth": 1.22},
+        {"id": "V", "kind": "battery", "from": "leftZ", "to": "rightZ", "gap": 8.25, "plateLength": 31.1, "shortLength": 15.42, "longWidth": 2.25, "lineWidth": 3.7, "route": {"viaY": 348.39}, "placement": {"at": 0.486873}}
+      ],
+      "annotations": [
+        {"text": "X", "x": 40.25, "y": 45.25, "fontSize": 27.95},
+        {"text": "Y", "x": 40, "y": 127.75, "fontSize": 25.55},
+        {"text": "Z", "x": 40.25, "y": 216.75, "fontSize": 28.35},
+        {"text": "S_1", "x": 153, "y": 101, "fontSize": 30},
+        {"text": "S_2", "x": 153, "y": 186, "fontSize": 29.5},
+        {"text": "*V*", "x": 172.75, "y": 382, "fontSize": 26.7},
+        {"kind": "line", "x": 62.48, "y": 12.35, "x2": 62.48, "y2": 38.75, "strokeWidth": 0.9},
+        {"kind": "line", "x": 62.48, "y": 39.45, "x2": 62.48, "y2": 54.85, "strokeWidth": 0.9, "dash": [4,3]},
+        {"kind": "line", "x": 292.42, "y": 12.35, "x2": 292.42, "y2": 38.75, "strokeWidth": 0.9},
+        {"kind": "line", "x": 292.42, "y": 39.45, "x2": 292.42, "y2": 54.85, "strokeWidth": 0.9, "dash": [4,3]},
+        {"kind": "line", "x": 62.48, "y": 251.15, "x2": 62.48, "y2": 274.1, "strokeWidth": 0.9, "dash": [4,3]},
+        {"kind": "line", "x": 62.48, "y": 275.1, "x2": 62.48, "y2": 301.2, "strokeWidth": 0.9},
+        {"kind": "line", "x": 177.68, "y": 251.15, "x2": 177.68, "y2": 274.1, "strokeWidth": 0.9, "dash": [4,3]},
+        {"kind": "line", "x": 177.68, "y": 275.1, "x2": 177.68, "y2": 301.2, "strokeWidth": 0.9},
+        {"kind": "arrow", "x": 165.66, "y": 25.61, "x2": 62.48, "y2": 25.61, "strokeWidth": 0.9, "headLength": 11, "headWidth": 7, "double": false},
+        {"kind": "arrow", "x": 189.62, "y": 25.61, "x2": 292.42, "y2": 25.61, "strokeWidth": 0.9, "headLength": 11, "headWidth": 7, "double": false},
+        {"text": "*L*", "x": 178, "y": 26.25, "fontSize": 26.3},
+        {"kind": "arrow", "x": 103.4, "y": 288.1, "x2": 62.48, "y2": 288.1, "strokeWidth": 0.98, "headLength": 11, "headWidth": 7, "double": false},
+        {"kind": "arrow", "x": 136.81, "y": 288.1, "x2": 177.68, "y2": 288.1, "strokeWidth": 0.98, "headLength": 11, "headWidth": 7, "double": false},
+        {"kind": "line", "x": 109, "y": 288.1, "x2": 131.1, "y2": 288.1, "strokeWidth": 1.35},
+        {"text": "*L*", "x": 120.25, "y": 271.5, "fontSize": 26.05},
+        {"text": "2", "x": 120.25, "y": 307.25, "fontSize": 27.3}
+      ]
+    }
+  ]
+}

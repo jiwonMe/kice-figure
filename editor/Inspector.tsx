@@ -1,7 +1,8 @@
-import { useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ColorControl, SelectControl, Slider, TextControl, Toggle } from 'dialkit'
 import {
   ChevronDown,
+  Cable,
   Ellipsis,
   Copy,
   Trash2,
@@ -35,11 +36,35 @@ import { Button } from './components/ui/button'
 import { MapRegions } from './MapRegions'
 import type { KoreaMapMark } from '../src/korea-map'
 import { mapProjection, type WorldMapMark } from '../src/world-map'
+import { circuitSheets, inlineRange, removeCircuitWire, wireParts } from '../src/circuit-sheet'
+import { componentSpan } from '../src/circuit-geometry'
+import type { WireRange } from '../src/circuit-edit'
+import type { CircuitComponent, CircuitInline, CircuitMark } from '../src/circuit-types'
 import { Spreadsheet } from './Spreadsheet'
 import { recordSheet, tableSheet, removeMapPin } from '../src/sheet'
 import { LayerIcon } from './Layers'
 
+const devices: Record<CircuitComponent['kind'], string> = {
+  resistor: '저항', variableResistor: '가변 저항', capacitor: '축전기', inductor: '코일',
+  battery: '전지', acSource: '교류 전원', switch: '스위치', selector: '선택 스위치',
+  ammeter: '전류계', voltmeter: '전압계', galvanometer: '검류계', powerSupply: '전원 장치',
+  box: '소자 상자', pnJunction: '다이오드', transistor: '트랜지스터', phototube: '광전관',
+  oscilloscope: '오실로스코프', ledModule: 'LED 모듈', indicatorLed: '발광 다이오드',
+  concealed: '가려진 부분', piezoIgniter: '압전 소자', loopAntenna: '루프 안테나',
+  transformer: '변압기', cylinderResistor: '원통형 저항', electrochemicalCell: '전기화학 전지',
+  electrolysisKit: '전기 분해 장치', indicatorLamp: '전구', benchSupply: '실험용 전원',
+  fieldCapacitor: '평행판 축전기', tuningCapacitor: '가변 축전기', patchCord: '연결선',
+  antenna: '안테나', ground: '접지', speaker: '스피커',
+}
 const ko: Record<string, string> = {
+  amplitude: '진폭', length: '길이', turns: '굴곡 수', plateLength: '극판 길이',
+  thickness: '두께', mode: '방식', plain: '기본', ac: '교류', dc: '직류',
+  shortLength: '짧은 판 길이', lineWidth: '기호 선 두께', longWidth: '긴 판 두께',
+  dielectric: '유전체', dimension: '치수선', coverage: '삽입 비율', route: '경로',
+  viaX: '경유 X', viaY: '경유 Y', placement: '소자 위치', segment: '구간', at: '비율',
+  annotations: '주석', wires: '도선', dx: '가로 이동', dy: '세로 이동', ports: '단자',
+  bladeLength: '스위치 길이', rest: '접점 위치', positive: '양극', from: '시작', to: '끝',
+  state: '상태', open: '열림', closed: '닫힘', flip: '방향 반전', sections: '영역 수',
   centralMeridian: '중심 경도',
   equator: '적도 Y',
   stretchY: '세로 배율',
@@ -151,6 +176,9 @@ function Section({ name, children, open = true }: { name: string; children: Reac
   )
 }
 const options: Record<string, string[]> = {
+  state: ['open', 'closed'],
+  mode: ['plain', 'ac', 'dc'],
+  positive: ['from', 'to'],
   align: ['left', 'center', 'right'],
   baseline: ['top', 'middle', 'bottom', 'alphabetic', 'line-top', 'line-bottom'],
   orient: ['left', 'right', 'top', 'bottom'],
@@ -158,6 +186,10 @@ const options: Record<string, string[]> = {
   shape: ['circle', 'square', 'cross', 'diamond', 'triangle-up', 'triangle-down'],
 }
 function range(key: string, v: number): [number, number, number] {
+  if (key === 'turns' || key === 'cells') return [1, Math.max(v, 16), 1]
+  if (['thickness', 'amplitude', 'plateLength', 'shortLength'].includes(key))
+    return [Math.min(0.1, v), Math.max(80, Math.ceil(v)), 0.1]
+  if (key === 'lineWidth' || key === 'longWidth') return [Math.min(0.1, v), Math.max(8, Math.ceil(v)), 0.1]
   if (/opacity/i.test(key) || ['paddingInner', 'paddingOuter'].includes(key)) return [0, Math.max(v, 1), 0.01]
   if (/angle/i.test(key)) return [-360, 360, 0.1]
   const min = /width|height|size|radius|spacing|step/i.test(key) ? 0 : -Math.max(100, Math.ceil(Math.abs(v)))
@@ -321,12 +353,149 @@ function DataFields({ doc, path, update }: { doc: Document; path: Path; update: 
     />
   )
 }
+function bodyField(part: CircuitInline) {
+  if (part.kind === 'battery' || part.kind === 'capacitor') return 'gap'
+  if (['acSource', 'ammeter', 'voltmeter', 'galvanometer'].includes(part.kind)) return 'radius'
+  return 'length'
+}
+
+function InlineProperties({
+  mark, part, path, update,
+}: {
+  mark: CircuitMark
+  part: CircuitInline
+  path: Path
+  update: Update
+}) {
+  const { segment, min, max, maxSpan } = inlineRange(mark, part)
+  const body = bodyField(part)
+  const factor = part.kind === 'battery' ? 2 * (part.cells ?? 1) - 1 : body === 'radius' ? 2 : 1
+  const limit = maxSpan / factor
+  const maxCells = part.kind === 'battery' ? Math.min(256, Math.floor((maxSpan / (part.gap ?? 9) + 1) / 2 + 1e-9)) : 0
+  const label = typeof part.label === 'object' ? part.label : { text: part.label ?? '' }
+  const setLabel = (key: string, value: number | string) =>
+    update([[[...path, 'label'], { ...label, [key]: value }]], JSON.stringify([...path, 'label', key]))
+  const at = [...path, 'placement', 'at']
+  const set = (key: string, value: number) =>
+    update([[[...path, key], value]], JSON.stringify([...path, key]))
+  return (
+    <>
+      <InspectorText name="라벨" value={label.text} change={(text) => setLabel('text', text)} />
+      {part.kind === 'pnJunction' &&
+        Array.from({ length: part.sections ?? part.regions?.length ?? 2 }, (_, i) => (
+          <InspectorText
+            key={i}
+            name={`영역 ${i + 1}`}
+            value={part.regions?.[i] ?? ''}
+            change={(text) => {
+              const regions = part.regions?.slice() ?? Array<string>(part.sections ?? 2).fill('')
+              regions[i] = text
+              update([[[...path, 'regions'], regions]], JSON.stringify([...path, 'regions', i]))
+            }}
+          />
+        ))}
+      <p className="text-xs text-muted-foreground">도선 {part.wire} · 구간 {segment}</p>
+      {/* DialKit derives display precision from the bounds. Round them outwards
+          for display and preserve the exact geometric limits on change. */}
+      {max - min > 1e-8 ? (
+        <Slider
+          label="소자 위치 (%)"
+          value={(part.placement?.at ?? 0.5) * 100}
+          min={Math.floor(min * 1000) / 10}
+          max={Math.ceil(max * 1000) / 10}
+          step={0.1}
+          onChange={(v) => update([[at, Math.max(min, Math.min(max, v / 100))]], JSON.stringify(at))}
+        />
+      ) : (
+        <p className="text-xs text-muted-foreground">이 구간에 소자를 이동할 여유가 없습니다.</p>
+      )}
+      {limit > 0.1 && (
+        <Slider
+          label={title(body)}
+          value={componentSpan(part) / factor}
+          min={0.1}
+          max={Math.ceil(limit * 10) / 10}
+          step={0.1}
+          onChange={(value) => set(body, Math.min(limit, value))}
+        />
+      )}
+      {part.kind === 'battery' && maxCells > 1 && (
+        <Slider
+          label="전지 수"
+          value={part.cells ?? 1}
+          min={1}
+          max={maxCells}
+          step={1}
+          onChange={(value) => set('cells', value)}
+        />
+      )}
+      {label.text && (
+        <Section name="라벨 배치" open={false}>
+          <Numeric name="가로 이동" value={label.dx ?? 0} bounds={[-100, 100, 0.1]} change={(v) => setLabel('dx', v)} />
+          <Numeric name="세로 이동" value={label.dy ?? -25} bounds={[-100, 100, 0.1]} change={(v) => setLabel('dy', v)} />
+          <Numeric name="글자 크기" value={label.fontSize ?? 26} bounds={[1, 80, 0.1]} change={(v) => setLabel('fontSize', v)} />
+        </Section>
+      )}
+    </>
+  )
+}
+
+function WireList({ mark, base, update }: { mark: CircuitMark; base: Path; update: Update }) {
+  return (
+    <>
+      {mark.wires?.map((wire, i) => {
+        const parts = wireParts(mark, wire.id)
+        const path = [...base, 'wires', i]
+        return (
+          <Section key={wire.id} name={`${wire.id} · ${wire.from} → ${wire.to}`} open={false}>
+            {(['from', 'to'] as const).map((key) => (
+              <SelectControl
+                key={key}
+                label={title(key)}
+                value={wire[key]}
+                options={mark.nodes
+                  .filter((n) => n.id !== wire[key === 'from' ? 'to' : 'from'])
+                  .map((n) => ({ value: n.id, label: n.id }))}
+                onChange={(v) => update([[[...path, key], v]])}
+              />
+            ))}
+            <Numeric
+              name="도선 두께" value={wire.strokeWidth ?? mark.strokeWidth ?? 1.5}
+              bounds={[0.1, 8, 0.1]}
+              change={(v) => update([[[...path, 'strokeWidth'], v]], JSON.stringify(path))}
+            />
+            {!!parts.length && (
+              <p className="text-xs text-muted-foreground">
+                도선 전체를 지우려면 {parts.map((part) => part.id).join(', ')} 소자를 먼저 옮기거나 삭제하세요.
+                구간만 지우려면 캔버스에서 해당 부분을 선택하세요.
+              </p>
+            )}
+            <Button
+              variant="secondary"
+              size="xs"
+              disabled={!!parts.length}
+              aria-label={`${wire.id} 도선 삭제`}
+              onClick={() => update(removeCircuitWire(mark, base, wire.id))}
+            >
+              <Trash2 /> 도선 삭제
+            </Button>
+          </Section>
+        )
+      })}
+    </>
+  )
+}
+
+type CircuitActions = { focusPart?: string; focusWire?: WireRange; drawWire?: () => void }
+
 function Controls({
   doc,
   id,
   update,
   dataTab,
-}: {
+  focusPart,
+  drawWire,
+}: CircuitActions & {
   doc: Document
   id: string
   update: Update
@@ -351,6 +520,91 @@ function Controls({
     Object.keys(o)
       .filter((k) => !exclude.includes(k))
       .map((k) => field([...prefix, k]))
+  if (m.type === 'circuit') {
+    const circuit = m as CircuitMark
+    const intro = (
+      <div className="flex flex-col gap-2 px-4 pb-4">
+        {drawWire && (
+          <Button size="sm" variant="secondary" onClick={drawWire}>
+            <Cable /> 도선 그리기
+          </Button>
+        )}
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          {!circuit.nodes.length && '캔버스에서 시작점과 끝점을 클릭하세요. '}
+          선택 도구로 도선을 클릭하면 지울 구간을 조절할 수 있습니다. 도선을 우클릭하면 소자를 추가할 수 있습니다.
+        </p>
+      </div>
+    )
+    if (dataTab)
+      return (
+        <>
+          {intro}
+          {Object.entries(circuitSheets(circuit, base)).map(([name, sheet]) =>
+            sheet.rows.length ? <Spreadsheet key={name} sheet={sheet} update={update} title={name} /> : null,
+          )}
+        </>
+      )
+    const ids = circuit.nodes.map((n) => n.id)
+    const partSection = (part: CircuitComponent, i: number) => {
+      const path = ['components', i]
+      const select = (key: string, label: string, choices: string[], value: string, nullable = false) => (
+        <SelectControl
+          key={key}
+          label={label}
+          value={value}
+          options={choices.map((v) => ({ value: v, label: nullable && v === 'none' ? '중립' : v }))}
+          onChange={(v) => update([[[...base, ...path, key], nullable && v === 'none' ? null : v]])}
+        />
+      )
+      const inline = 'wire' in part
+      const skip = ['id', 'kind', 'from', 'to', 'selected', 'state', 'positive', 'ports', 'terminal', 'tap']
+      if (inline) {
+        skip.push('wire', 'placement', 'label', bodyField(part), 'cells')
+        if (part.kind === 'pnJunction') skip.push('regions', 'sections')
+      }
+      return (
+        <Section name={part.id + ' · ' + devices[part.kind]} key={part.id} open={part.id === focusPart}>
+          {inline && <InlineProperties mark={circuit} part={part} path={[...base, ...path]} update={update} />}
+          {'from' in part && select('from', '시작', ids, part.from)}
+          {'to' in part && select('to', '끝', ids, part.to)}
+          {part.kind === 'selector' &&
+            select('selected', '접점', ['none', 'a', 'b', ...(part.ports.c ? ['c'] : [])], part.selected ?? 'none', true)}
+          {part.kind === 'switch' && field([...path, 'state'], 'open')}
+          {part.kind === 'battery' && field([...path, 'positive'], 'from')}
+          {fields(part, skip, path)}
+          {inline && (
+            <Button
+              size="xs"
+              variant="secondary"
+              aria-label={`${part.id} 소자 삭제`}
+              onClick={() => update([[[...base, 'components'], circuit.components.filter((c) => c.id !== part.id)]])}
+            >
+              <Trash2 /> 소자 삭제 · 도선 복원
+            </Button>
+          )}
+        </Section>
+      )
+    }
+    const selected = circuit.components.findIndex((part) => part.id === focusPart)
+    return (
+      <>
+        {intro}
+        {selected >= 0 && partSection(circuit.components[selected], selected)}
+        <Section name="회로도">
+          {field(['x'], 0)}
+          {field(['y'], 0)}
+          {field(['strokeWidth'], 1.5, '도선 두께')}
+        </Section>
+        {!!circuit.wires?.length && (
+          <Section name={`도선 · ${circuit.wires.length}`} open={false}>
+            <WireList mark={circuit} base={base} update={update} />
+          </Section>
+        )}
+        {circuit.components.map((part, i) => i !== selected && partSection(part, i))}
+        {circuit.annotations?.length ? field(['annotations']) : null}
+      </>
+    )
+  }
   const table = m.type === 'table' ? tableSheet(doc, base) : undefined
   if (dataTab) {
     const paths: Path[] = []
@@ -694,13 +948,19 @@ export function Inspector({
   id,
   update,
   action,
-}: {
+  focusPart,
+  focusWire,
+  drawWire,
+}: CircuitActions & {
   doc: Document
   id: string
   update: Update
   action: (cmd: string) => void
 }) {
   const [dataTab, set] = useState(false)
+  useLayoutEffect(() => {
+    if (focusPart) set(false)
+  }, [id, focusPart])
   const m = node(doc, id)
   return (
     <aside className="right dialkit-root" data-mode="inline">
@@ -717,7 +977,7 @@ export function Inspector({
           <CodeXml />
         </button>
       </div>
-      <div key={id + dataTab} className="scroll">
+      <div key={JSON.stringify([id, dataTab, focusPart])} className="scroll">
         <div className="object">
           <span>
             <LayerIcon m={m} />
@@ -748,13 +1008,13 @@ export function Inspector({
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => action('delete')}>
                   <Trash2 />
-                  삭제
+                  {focusWire ? '도선 구간 삭제' : '삭제'}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           )}
         </div>
-        <Controls {...{ doc, id, update, dataTab }} />
+        <Controls {...{ doc, id, update, dataTab, focusPart, drawWire }} />
       </div>
     </aside>
   )

@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 297, "height": 342},
+  "description": "2026-CSAT-physics1-Q13-F01 · 삼각형 도선의 다이오드 D₁–D₄ 및 스위치 S₁, S₂",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 297,
+      "height": 342,
+      "strokeWidth": 1.49,
+      "nodes": [
+        {"id": "t", "x": 149.65, "y": 11.55},
+        {"id": "bl", "x": 12.76, "y": 294},
+        {"id": "br", "x": 286.53, "y": 294},
+        {"id": "m", "x": 149.65, "y": 201.1},
+        {"id": "rv", "x": 149.65, "y": 108},
+        {"id": "sw", "x": 149.65, "y": 141.5},
+        {"id": "lv", "x": 118.28, "y": 294},
+        {"id": "common", "x": 205.89, "y": 294},
+        {"id": "a", "x": 178.93, "y": 276.12},
+        {"id": "b", "x": 178.93, "y": 311.9},
+        {"id": "va", "x": 118.28, "y": 276.12},
+        {"id": "vb", "x": 118.28, "y": 311.9}
+      ],
+      "wires": [
+        {"id": "w1", "from": "va", "to": "lv"},
+        {"id": "w2", "from": "lv", "to": "vb"},
+        {"id": "w3", "from": "common", "to": "br"}
+      ],
+      "components": [
+        {"id": "D1", "kind": "pnJunction", "length": 63.9, "thickness": 31.61, "lineWidth": 1.45, "regions": ["", "X"], "fontSize": 28, "from": "t", "to": "bl", "placement": {"at": 0.444731}},
+        {"id": "D2", "kind": "pnJunction", "length": 63.9, "thickness": 31.61, "lineWidth": 1.45, "from": "t", "to": "br", "placement": {"at": 0.44499}},
+        {"id": "D3", "kind": "pnJunction", "length": 63.86, "thickness": 31.62, "lineWidth": 1.45, "from": "bl", "to": "m", "placement": {"at": 0.457221}},
+        {"id": "D4", "kind": "pnJunction", "length": 63.86, "thickness": 31.62, "lineWidth": 1.45, "from": "m", "to": "br", "placement": {"at": 0.547439}},
+        {"id": "R1", "kind": "resistor", "length": 34.96, "amplitude": 7.34, "lineWidth": 1.98, "from": "t", "to": "rv", "placement": {"at": 0.744946}},
+        {"id": "V1", "kind": "battery", "plateLength": 26.2, "shortLength": 13.36, "gap": 7.57, "positive": "to", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "rv", "to": "sw", "placement": {"at": 0.519403}},
+        {"id": "R2", "kind": "resistor", "length": 34.6, "amplitude": 7.3, "lineWidth": 1.97, "from": "bl", "to": "lv", "placement": {"at": 0.648787}},
+        {"id": "V2", "kind": "battery", "plateLength": 26.2, "shortLength": 13.36, "gap": 7.62, "positive": "to", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "va", "to": "a", "placement": {"at": 0.524979}},
+        {"id": "V3", "kind": "battery", "plateLength": 26.2, "shortLength": 13.36, "gap": 7.62, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "vb", "to": "b", "placement": {"at": 0.524979}},
+        {"id": "S1", "kind": "switch", "length": 29.24, "radius": 3.64, "angle": -25, "bladeLength": 28.44, "lineWidth": 3.46, "state": "open", "from": "sw", "to": "m", "placement": {"at": 0.43104}},
+        {"id": "S2", "kind": "selector", "ports": {"common": "common", "a": "a", "b": "b"}, "selected": null, "radius": 3.68, "angle": 180, "bladeLength": 33.12, "lineWidth": 3.57}
+      ],
+      "annotations": [
+        {"text": "D_1", "x": 50.07, "y": 119.75, "fontSize": 28},
+        {"text": "D_2", "x": 246.04, "y": 122.67, "fontSize": 28},
+        {"text": "D_3", "x": 93.5, "y": 205.5, "fontSize": 28},
+        {"text": "D_4", "x": 207.82, "y": 205.5, "fontSize": 28},
+        {"text": "S_1", "x": 174, "y": 158.85, "fontSize": 28},
+        {"text": "S_2", "x": 220.85, "y": 310.73, "fontSize": 28},
+        {"text": "a", "x": 192.9, "y": 271.75, "fontSize": 29.85},
+        {"text": "b", "x": 192.23, "y": 310.32, "fontSize": 28.5}
+      ]
+    }
+  ]
+}

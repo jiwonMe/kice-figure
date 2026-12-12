@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 771, "height": 264},
+  "description": "2025-CSAT-chem2-Q05-F01 · 두 전지의 금속 전극, 이온 농도와 염다리.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 771,
+      "height": 264,
+      "strokeWidth": 1.14,
+      "nodes": [
+        {"id": "electrodeL1", "x": 50.83, "y": 78.62},
+        {"id": "electrodeR1", "x": 303.1, "y": 78.62},
+        {"id": "electrodeL2", "x": 464.13, "y": 78.62},
+        {"id": "electrodeR2", "x": 716.4, "y": 78.62}
+      ],
+      "components": [
+        {"id": "cell1", "kind": "electrochemicalCell", "from": "electrodeL1", "to": "electrodeR1", "electrodeWidth": 26.15, "electrodeLength": 57.56, "electrolyteY": 100.81, "strokeWidth": 0.85, "electrodeFinish": "brushed", "vessels": [{"x": 10.95, "y": 79.53, "width": 128.35, "height": 133.14}, {"x": 214.76, "y": 79.53, "width": 128.25, "height": 133.14}], "glass": 3.5, "bridge": {"x": 96.93, "y": 58.78, "width": 156.3, "height": 76.95}},
+        {"id": "lamp1", "kind": "indicatorLamp", "from": "electrodeL1", "to": "electrodeR1", "top": 51.12, "size": 36.85, "bend": 7.8, "strokeWidth": 1.14},
+        {"id": "cell2", "kind": "electrochemicalCell", "from": "electrodeL2", "to": "electrodeR2", "electrodeWidth": 26.15, "electrodeLength": 57.56, "electrolyteY": 100.81, "strokeWidth": 0.85, "electrodeFinish": "brushed", "vessels": [{"x": 424.25, "y": 79.53, "width": 128.35, "height": 133.14}, {"x": 628.06, "y": 79.53, "width": 128.25, "height": 133.14}], "glass": 3.5, "bridge": {"x": 510.23, "y": 58.78, "width": 156.3, "height": 76.95}},
+        {"id": "lamp2", "kind": "indicatorLamp", "from": "electrodeL2", "to": "electrodeR2", "top": 51.12, "size": 36.85, "bend": 3.8, "strokeWidth": 1.14}
+      ],
+      "annotations": [
+        {"text": "A", "x": 50.75, "y": 95.75, "fontSize": 30.8},
+        {"text": "B", "x": 303.25, "y": 95.75, "fontSize": 29.2},
+        {"text": "염다리", "x": 176.75, "y": 108.5, "fontSize": 23.9},
+        {"kind": "line", "x": 177.12, "y": 91.45, "x2": 170.18, "y2": 64.64, "strokeWidth": 0.9},
+        {"text": "1 M", "x": 75, "y": 154.25, "fontSize": 25.69},
+        {"text": "A^{2+}(*aq*)", "x": 74, "y": 188, "fontSize": 30.54},
+        {"text": "1 M", "x": 279, "y": 154, "fontSize": 25.39},
+        {"text": "B^{2+}(*aq*)", "x": 277, "y": 189, "fontSize": 30.04},
+        {"text": "(가)", "x": 177.25, "y": 237.25, "fontSize": 30.85, "font": "kice:serif"},
+        {"text": "A", "x": 464.25, "y": 95.75, "fontSize": 30.8},
+        {"text": "C", "x": 716, "y": 96.25, "fontSize": 27.95},
+        {"text": "염다리", "x": 590, "y": 108.5, "fontSize": 23.9},
+        {"kind": "line", "x": 590.42, "y": 91.45, "x2": 583.48, "y2": 64.64, "strokeWidth": 0.9},
+        {"text": "1 M", "x": 488, "y": 153.75, "fontSize": 26.54},
+        {"text": "A^{2+}(*aq*)", "x": 487, "y": 189, "fontSize": 30.54},
+        {"text": "1 M", "x": 692, "y": 153.75, "fontSize": 26.54},
+        {"text": "C^+(*aq*)", "x": 691, "y": 188, "fontSize": 30.04},
+        {"text": "(나)", "x": 590.5, "y": 237.25, "fontSize": 30.8, "font": "kice:serif"},
+        {"kind": "arrow", "x": 296.47, "y": 43.15, "x2": 247.57, "y2": 43.15, "strokeWidth": 0.84, "headLength": 11, "headWidth": 8, "double": false},
+        {"text": "e^−", "x": 270, "y": 28, "fontSize": 28}
+      ]
+    }
+  ]
+}

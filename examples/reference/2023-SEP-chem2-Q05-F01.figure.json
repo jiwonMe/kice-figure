@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 201, "height": 330},
+  "description": "2023-SEP-chem2-Q05-F01 · 묽은 황산에 두 금속판을 넣어 연결한 전지.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 201,
+      "height": 330,
+      "strokeWidth": 1.68,
+      "nodes": [
+        {"id": "electrodeL", "x": 54.19, "y": 112.44},
+        {"id": "electrodeR", "x": 144, "y": 112.44}
+      ],
+      "components": [
+        {"id": "cell", "kind": "electrochemicalCell", "from": "electrodeL", "to": "electrodeR", "electrodeWidth": 25.43, "electrodeLength": 74.4, "electrolyteY": 139.26, "strokeWidth": 0.88, "vessels": [{"x": 15.1, "y": 115.18, "width": 168.38, "height": 148.3}], "glass": 3.5},
+        {"id": "lamp", "kind": "indicatorLamp", "from": "electrodeL", "to": "electrodeR", "top": 61.4, "size": 46, "bend": 6, "strokeWidth": 1.67}
+      ],
+      "annotations": [
+        {"text": "A", "x": 54.75, "y": 129, "fontSize": 30.5},
+        {"text": "B", "x": 144, "y": 129, "fontSize": 29},
+        {"text": "1 M", "x": 99, "y": 204.5, "fontSize": 26.5},
+        {"text": "H_2SO_4(*aq*)", "x": 99, "y": 237, "fontSize": 31},
+        {"text": "(가)", "x": 99.5, "y": 297.5, "fontSize": 30.85, "font": "kice:serif"}
+      ]
+    }
+  ]
+}

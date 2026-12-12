@@ -1,0 +1,151 @@
+.stage .wire-hint {
+  top: 18px;
+  left: 18px;
+  gap: 9px;
+  max-width: calc(100% - 215px);
+  padding: 4px 5px 4px 11px;
+  color: #eeeef0;
+  font-size: 12px;
+  white-space: nowrap;
+  border-radius: 9px;
+}
+.wire-hint > svg {
+  flex: none;
+  color: #78beff;
+}
+.wire-hint span:nth-of-type(2) {
+  color: var(--sub);
+  padding-left: 9px;
+  border-left: 1px solid #535358;
+}
+.stage .wire-hint button {
+  background: #36465b;
+  color: #9ccfff;
+  width: auto;
+  height: 23px;
+  padding: 0 9px;
+  font-weight: 600;
+}
+.stage .wire-selection {
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.stage .wire-selection .wire-dismiss {
+  background: transparent;
+  color: #ceced3;
+  width: 23px;
+  padding: 0;
+}
+.wire-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #45454a;
+}
+.wire-actions button {
+  flex: 1;
+  height: 30px;
+  gap: 5px;
+  font-weight: 550;
+  background: #36363a;
+}
+.wire-actions button:hover,
+.stage .wire-selection .wire-dismiss:hover {
+  background: #46464a;
+}
+.wire-actions .wire-remove,
+.stage .wire-selection .wire-remove {
+  background: #502f35;
+  color: #ffb5b9;
+  gap: 5px;
+}
+.wire-actions .wire-remove:hover,
+.stage .wire-selection .wire-remove:hover {
+  background: #853c44;
+  color: white;
+}
+.wire-actions svg,
+.wire-selection button svg {
+  height: 14px;
+  width: 14px;
+}
+@container (width < 590px) {
+  .wire-hint span:nth-of-type(2) {
+    display: none;
+  }
+}
+@container (width < 465px) {
+  .stage .wire-hint {
+    top: 58px;
+    max-width: calc(100% - 36px);
+  }
+}
+.wire-menu {
+  width: min(284px, calc(100vw - 20px));
+  max-height: var(--radix-popover-content-available-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 13px;
+  border: 1px solid #45454a;
+  background: #27272a;
+  color: var(--text);
+  font: 12px/1.4 var(--font);
+  z-index: 60;
+  box-shadow:
+    0 12px 38px #0004,
+    0 3px 9px #0003;
+  padding: 10px;
+  user-select: none;
+}
+.wire-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1px 3px 10px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.wire-menu-header span {
+  color: #b4b4bc;
+  font-size: 11.5px;
+  font-weight: 450;
+}
+.wire-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  outline: none;
+}
+.wire-menu-grid button {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 5px;
+  font-weight: 520;
+  background: #343437;
+  padding: 5px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+}
+.wire-menu-grid button:hover,
+.wire-menu-grid button:focus-visible {
+  border-color: #51aafa;
+  background: #214d79;
+  outline: none;
+}
+.wire-symbol {
+  width: 65px;
+  height: 35px;
+  max-width: 100%;
+  background-size: 65px auto;
+  background-color: #fefefe;
+  background-position-x: center;
+  background-repeat: no-repeat;
+  border-radius: 4px;
+}
+.wire-menu p {
+  word-break: keep-all;
+  padding: 0 3px 4px;
+  color: #c9c9d0;
+}

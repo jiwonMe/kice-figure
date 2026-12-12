@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 342, "height": 324},
+  "description": "2026-SEP-physics2-Q07-F01 · 전압의 최댓값이 일정한 교류 전원과 두 갈래의 X, Y 소자 (가).",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 342, "height": 324, "strokeWidth": 1.52,
+    "nodes": [
+      {"id": "top", "x": 30.36, "y": 77.85},
+      {"id": "pole", "x": 109.36, "y": 77.85},
+      {"id": "a", "x": 141.34, "y": 41.88},
+      {"id": "b", "x": 141.33, "y": 113.55},
+      {"id": "aEnd", "x": 284.24, "y": 41.88},
+      {"id": "bEnd", "x": 284.24, "y": 113.55},
+      {"id": "series", "x": 219.6, "y": 113.55},
+      {"id": "left", "x": 30.36, "y": 185.24},
+      {"id": "right", "x": 284.24, "y": 185.24}
+    ],
+    "wires": [
+      {"id": "w1", "from": "aEnd", "to": "bEnd"},
+      {"id": "w2", "from": "bEnd", "to": "right"}
+    ],
+    "components": [
+      {"id": "R1", "kind": "resistor", "from": "top", "to": "pole", "length": 37.52, "amplitude": 7.8, "lineWidth": 2.08, "placement": {"at": 0.41063}},
+      {"id": "X1", "kind": "box", "from": "a", "to": "aEnd", "length": 43.35, "thickness": 34.82, "regions": ["X"], "fontSize": 28.9, "lineWidth": 1.35, "placement": {"at": 0.54801}},
+      {"id": "X2", "kind": "box", "from": "b", "to": "series", "length": 43.14, "thickness": 34.76, "regions": ["X"], "fontSize": 28.5, "lineWidth": 1.75, "placement": {"at": 0.64073}},
+      {"id": "Y", "kind": "box", "from": "series", "to": "bEnd", "length": 43.03, "thickness": 34.76, "regions": ["Y"], "fontSize": 27.2, "lineWidth": 1.65, "placement": {"at": 0.44322}},
+      {"id": "A", "kind": "ammeter", "from": "top", "to": "left", "radius": 21.36, "fontSize": 31.5, "strokeWidth": 1.28, "mode": "ac", "placement": {"at": 0.49374}},
+      {"id": "AC", "kind": "acSource", "from": "left", "to": "right", "radius": 21.38, "strokeWidth": 1.28, "placement": {"at": 0.50394}, "amplitude": 4.5, "lineWidth": 2.4},
+      {"id": "S", "kind": "selector", "ports": {"common": "pole", "a": "a", "b": "b"}, "radius": 4.4, "angle": 0, "bladeLength": 52.6, "selected": null, "lineWidth": 3.3, "strokeWidth": 1.2}
+    ],
+    "annotations": [
+      {"text": "S", "fontSize": 28.8, "x": 97.3, "y": 63.28},
+      {"text": "a", "fontSize": 29.4, "x": 129.97, "y": 24.09},
+      {"text": "b", "fontSize": 28.7, "x": 129, "y": 120.96},
+      {"text": "전압의 최댓값이", "fontSize": 24.53, "x": 158.5, "y": 224.4},
+      {"text": "일정한 교류 전원", "fontSize": 24.55, "x": 158.45, "y": 254.3},
+      {"text": "(가)", "font": "kice:serif", "fontSize": 30.8, "x": 156.37, "y": 296.61}
+    ]
+  }]
+}

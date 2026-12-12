@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 279, "height": 294},
+  "description": "2026-CSAT-physics2-Q11-F01 · 광원에서 나온 단색광을 금속판에 비추는 광전관 실험.",
+  "typography": "kice-print",
+  "marks": [{
+    "type": "circuit", "name": "network", "x": 0, "y": 0, "width": 279, "height": 294, "strokeWidth": 1.54,
+    "nodes": [
+      {"id": "collector", "x": 145.22, "y": 91.15},
+      {"id": "plate", "x": 183.53, "y": 91.15},
+      {"id": "left", "x": 50.5, "y": 185.79},
+      {"id": "right", "x": 239.88, "y": 185.79},
+      {"id": "topRight", "x": 239.88, "y": 91.15},
+      {"id": "leftContact", "x": 127.85, "y": 260.5},
+      {"id": "rightContact", "x": 163.03, "y": 260.5}
+    ],
+    "wires": [
+      {"id": "w1", "from": "collector", "to": "left", "route": {"mode": "horizontalFirst"}},
+      {"id": "w2", "from": "plate", "to": "topRight"},
+      {"id": "w3", "from": "left", "to": "leftContact", "route": {"viaY": 284.26}},
+      {"id": "w4", "from": "right", "to": "rightContact", "route": {"viaY": 284.26}}
+    ],
+    "components": [
+      {"id": "A", "kind": "ammeter", "from": "topRight", "to": "right", "radius": 21.31, "fontSize": 33.5, "strokeWidth": 1.2, "mode": "dc", "placement": {"at": 0.50021}},
+      {"id": "V", "kind": "voltmeter", "from": "left", "to": "right", "radius": 21.36, "fontSize": 29.5, "strokeWidth": 1.34, "mode": "dc", "placement": {"at": 0.50016}},
+      {"id": "supply", "kind": "powerSupply", "from": "leftContact", "to": "rightContact", "width": 106.83, "height": 51.61, "offset": -13.85, "radius": 4.05, "strokeWidth": 1.5, "fontSize": 24.63, "textOffset": -8.44},
+      {"id": "P1", "kind": "phototube", "ports": {"anode": "collector", "cathode": "plate"}, "radius": 43.61, "plateLeader": {"dx": 57.08, "dy": -33.35, "angle": -28.7}, "strokeWidth": 0.95, "plateWidth": 2.45, "anodeRadius": 7.5, "light": {"source": {"dx": -44.42, "dy": -38.75}, "target": {"dx": 36.7, "dy": -1.9}, "strokeWidth": 1.8, "headLength": 14, "headWidth": 8, "lamp": true, "leader": {"dx": -11.02, "dy": -54.05}}, "plateSpan": 130}
+    ],
+    "annotations": [
+      {"text": "광원", "fontSize": 24.55, "x": 34.35, "y": 33.14},
+      {"text": "단색광", "fontSize": 24.55, "x": 134.37, "y": 21.89},
+      {"text": "금속판", "fontSize": 24.75, "x": 238.12, "y": 54.87}
+    ]
+  }]
+}

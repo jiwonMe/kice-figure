@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 315, "height": 303},
+  "description": "2025-JUN-physics1-Q16-F01 · 다이오드 A, B와 두 스위치 및 전류계",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 315,
+      "height": 303,
+      "strokeWidth": 1.43,
+      "nodes": [
+        {"id": "lt", "x": 11.2, "y": 94.98},
+        {"id": "lb", "x": 11.2, "y": 226.24},
+        {"id": "ul", "x": 94.04, "y": 54.77},
+        {"id": "ml", "x": 94.04, "y": 94.98},
+        {"id": "ll", "x": 94.04, "y": 135},
+        {"id": "ur", "x": 304.1, "y": 54.5},
+        {"id": "mr", "x": 304.1, "y": 135},
+        {"id": "lr", "x": 304.1, "y": 226.24},
+        {"id": "tap", "x": 218, "y": 135},
+        {"id": "common", "x": 131.02, "y": 226.25},
+        {"id": "a", "x": 159.94, "y": 194.8},
+        {"id": "b", "x": 159.94, "y": 258.22},
+        {"id": "topCell", "x": 219.89, "y": 194.8},
+        {"id": "bottomCell", "x": 219.89, "y": 258.22},
+        {"id": "supply", "x": 219.89, "y": 226.25}
+      ],
+      "wires": [
+        {"id": "w1", "from": "ul", "to": "ml"},
+        {"id": "w2", "from": "ml", "to": "ll"},
+        {"id": "w3", "from": "ur", "to": "mr"},
+        {"id": "w4", "from": "mr", "to": "lr"},
+        {"id": "w5", "from": "topCell", "to": "supply"},
+        {"id": "w6", "from": "bottomCell", "to": "supply"},
+        {"id": "w7", "from": "supply", "to": "lr"},
+        {"id": "w8", "from": "lt", "to": "lb"}
+      ],
+      "components": [
+        {"id": "R", "kind": "resistor", "length": 50.5, "amplitude": 10.9, "lineWidth": 2.17, "from": "lt", "to": "ml", "placement": {"at": 0.509054}},
+        {"id": "A", "kind": "pnJunction", "length": 84.95, "thickness": 29.9, "lineWidth": 1.13, "from": "ul", "to": "ur", "placement": {"at": 0.342331}},
+        {"id": "B", "kind": "pnJunction", "length": 84.95, "thickness": 29.9, "lineWidth": 1.13, "regions": ["X", ""], "fontSize": 28, "from": "ll", "to": "tap", "placement": {"at": 0.580106}},
+        {"id": "V1", "kind": "battery", "plateLength": 30.95, "shortLength": 15.78, "gap": 9.02, "positive": "to", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "a", "to": "topCell", "placement": {"at": 0.522936}},
+        {"id": "V2", "kind": "battery", "plateLength": 30.95, "shortLength": 15.78, "gap": 9.02, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "b", "to": "bottomCell", "placement": {"at": 0.522936}},
+        {"id": "meter", "kind": "ammeter", "radius": 16.63, "fontSize": 26.25, "mode": "dc", "from": "lb", "to": "common", "placement": {"at": 0.479135}},
+        {"id": "S2", "kind": "switch", "length": 44.98, "radius": 4.32, "angle": -20.7, "bladeLength": 45.3, "lineWidth": 2.38, "state": "open", "from": "tap", "to": "mr", "placement": {"at": 0.431243}},
+        {"id": "S1", "kind": "selector", "ports": {"common": "common", "a": "a", "b": "b"}, "selected": null, "radius": 4.2, "angle": -20.6, "bladeLength": 42.91, "lineWidth": 2.14}
+      ],
+      "annotations": [
+        {"text": "A", "x": 166.4, "y": 24.85, "fontSize": 29.95},
+        {"text": "B", "x": 166.2, "y": 105.55, "fontSize": 28.35},
+        {"text": "a", "x": 160.69, "y": 175.11, "fontSize": 29.35},
+        {"text": "b", "x": 161.3, "y": 278.64, "fontSize": 27.45},
+        {"text": "S_1", "x": 135.95, "y": 246.92, "fontSize": 28},
+        {"text": "S_2", "x": 250.76, "y": 103.3, "fontSize": 28},
+        {"text": "전류계", "x": 68.3, "y": 260.91, "fontSize": 24.65}
+      ]
+    }
+  ]
+}

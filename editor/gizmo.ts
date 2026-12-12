@@ -15,6 +15,9 @@ import { koreaPaths, type KoreaMapMark } from '../src/korea-map'
 import { layoutColumns } from '../src/table'
 import type { TableMark } from '../src/table-types'
 import type { Drawing, Scale } from './render'
+import type { CircuitMark } from '../src/circuit-types'
+import { partBounds } from '../src/circuit-palette'
+import { inlineRange } from '../src/circuit-sheet'
 
 export type Box = { x: number; y: number; w: number; h: number }
 export type Drag = (dx: number, dy: number) => Change[]
@@ -35,7 +38,21 @@ function union(boxes: Box[]): Box {
     h: Math.max(...boxes.map((b) => b.y + b.h)) - y,
   }
 }
-export function movement(doc: Document, id: string): Drag | undefined {
+export function partMovement(
+  mark: CircuitMark,
+  id: string,
+  b: ReturnType<typeof partBounds>[number],
+): Drag | undefined {
+  const part = mark.components[b.index]
+  if (!('wire' in part)) return
+  const { min, max } = inlineRange(mark, part)
+  const path = [...markPath(id), 'components', b.index, 'placement', 'at']
+  return (dx, dy) => {
+    const at = Math.max(min, Math.min(max, b.project(dx, dy)))
+    return [[path, at]]
+  }
+}
+export function movement(doc: Document, id: string, focusPart?: string): Drag | undefined {
   if (!id) return
   const m = node(doc, id),
     p = markPath(id)
@@ -51,6 +68,17 @@ export function movement(doc: Document, id: string): Drag | undefined {
       coords.push({ path: [...p, 'encode', phase, key, 'value'], v: ref.value, horizontal })
     else if (m.type === 'group' && !ref && (key === 'x' || key === 'y'))
       coords.push({ path: [...p, 'encode', 'update', key, 'value'], v: 0, horizontal })
+  }
+  if (m.type === 'circuit') {
+    if (focusPart) {
+      const mark = m as CircuitMark
+      const part = partBounds(mark).find((b) => b.id === focusPart)
+      return part && partMovement(mark, id, part)
+    }
+    return (dx, dy) => [
+      [[...p, 'x'], round((m.x ?? 0) + dx)],
+      [[...p, 'y'], round((m.y ?? 0) + dy)],
+    ]
   }
   if (m.type === 'setDiagram') {
     m.sets.forEach((s: RecordNode, i: number) => {
@@ -233,6 +261,15 @@ export function gizmo(
       [[...p, 'height'], Math.max(1, round(map.height + dy))],
     ])
     return { boxes, handles }
+  }
+  if (m.type === 'circuit') {
+    m.nodes.forEach((n: RecordNode, i: number) => {
+      handle(ox + (m.x ?? 0) + n.x, oy + (m.y ?? 0) + n.y, '접속점 ' + n.id, 'move', (dx, dy) => [
+        [[...p, 'nodes', i, 'x'], round(n.x + dx)],
+        [[...p, 'nodes', i, 'y'], round(n.y + dy)],
+      ])
+    })
+    return { boxes: [], handles }
   }
   // Freeze the resolved pair on either side of a dragged divider.
   if (m.type === 'table') {

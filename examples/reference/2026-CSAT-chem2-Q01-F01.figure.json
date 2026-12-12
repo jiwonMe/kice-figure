@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 258, "height": 276},
+  "description": "2026-CSAT-chem2-Q01-F01 · 묽은 황산 속 아연판과 구리판에 연결된 전구.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 258,
+      "height": 276,
+      "strokeWidth": 1.72,
+      "nodes": [
+        {"id": "electrodeL", "x": 106.04, "y": 69.45},
+        {"id": "electrodeR", "x": 153.88, "y": 69.45}
+      ],
+      "components": [
+        {"id": "cell", "kind": "electrochemicalCell", "from": "electrodeL", "to": "electrodeR", "electrodeWidth": 18, "electrodeLength": 118, "electrolyteY": 148.31, "strokeWidth": 0.8, "perspective": true},
+        {"id": "lamp", "kind": "indicatorLamp", "from": "electrodeL", "to": "electrodeR", "top": 47.08, "size": 35.57, "bend": 6.2, "strokeWidth": 1.8}
+      ],
+      "annotations": [
+        {"text": "아연판", "x": 44.75, "y": 93.75, "fontSize": 24.55},
+        {"text": "구리판", "x": 214.75, "y": 93.25, "fontSize": 24.7},
+        {"text": "묽은 황산", "x": 129.75, "y": 245, "fontSize": 24.55},
+        {"kind": "line", "x": 83.27, "y": 91.47, "x2": 98.6, "y2": 94.79, "strokeWidth": 0.9},
+        {"kind": "line", "x": 177.28, "y": 92.42, "x2": 156.73, "y2": 96.41, "strokeWidth": 0.9},
+        {"kind": "line", "x": 129.83, "y": 207.91, "x2": 129.83, "y2": 228.83, "strokeWidth": 0.88}
+      ]
+    }
+  ]
+}

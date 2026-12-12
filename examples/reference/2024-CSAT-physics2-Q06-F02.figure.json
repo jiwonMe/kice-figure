@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 399, "height": 258},
+  "description": "2024-CSAT-physics2-Q06-F02 · 직렬 축전기의 극판 간격과 유전율 비교",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 399,
+      "height": 258,
+      "strokeWidth": 1.18,
+      "nodes": [
+        {"id": "l", "x": 86.83, "y": 79.75},
+        {"id": "r", "x": 387.93, "y": 79.75},
+        {"id": "m", "x": 229.675, "y": 79.75}
+      ],
+      "components": [
+        {"id": "A", "kind": "capacitor", "from": "l", "to": "m", "placement": {"at": 0.47289}, "gap": 30.3, "plateLength": 54.1, "lineWidth": 2.8, "label": {"text": "A", "dx": 33.75, "dy": 24, "fontSize": 28.8}, "dimension": {"text": "𝑑", "side": "top", "offset": 11.55, "fontSize": 28.85, "inset": 1.24, "extension": 9.4, "labelGap": 15.5, "strokeWidth": 0.8}, "labels": [{"text": "𝜀", "fontSize": 30.4, "dx": -3.5, "dy": -5.25}, {"text": "0", "fontSize": 16.85, "dx": 6.0, "dy": 4.0}]},
+        {"id": "B", "kind": "capacitor", "from": "m", "to": "r", "placement": {"at": 0.475783}, "gap": 60, "plateLength": 54.1, "lineWidth": 3, "label": {"text": "B", "dx": 47.5, "dy": 25, "fontSize": 27.85}, "dimension": {"text": "2𝑑", "side": "top", "offset": 11.55, "fontSize": 30.6, "inset": 1.24, "extension": 9.4, "labelGap": 15.5, "strokeWidth": 0.8}, "fill": "#e4e4e4", "labels": [{"text": "2𝜀", "fontSize": 31.3, "haloWidth": 3.5, "dx": -4.25, "dy": -5.25}, {"text": "0", "fontSize": 16.8, "haloWidth": 3.5, "dx": 13.5, "dy": 4.0}]},
+        {"id": "V", "kind": "battery", "from": "l", "to": "r", "placement": {"at": 0.499734}, "gap": 9.04, "plateLength": 31.1, "longWidth": 2.28, "shortLength": 15.55, "lineWidth": 3.62, "route": {"viaY": 150.5}, "label": {"text": "𝑉", "dx": -1.5, "dy": 38.75, "fontSize": 26.7}}
+      ],
+      "annotations": [
+        {"text": "(나)", "x": 237.63, "y": 229.15, "fontSize": 30.85, "font": "kice:serif"}
+      ]
+    }
+  ]
+}

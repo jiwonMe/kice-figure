@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 321, "height": 210},
+  "description": "2026-SEP-chem2-Q01-F01 · 아연과 구리로 구성한 전지의 금속판과 이온 수용액.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 321,
+      "height": 210,
+      "strokeWidth": 1.72,
+      "nodes": [
+        {"id": "electrodeL", "x": 81.54, "y": 81.91},
+        {"id": "electrodeR", "x": 235.11, "y": 81.91}
+      ],
+      "components": [
+        {"id": "cell", "kind": "electrochemicalCell", "from": "electrodeL", "to": "electrodeR", "electrodeWidth": 24.56, "electrodeLength": 66.55, "electrolyteY": 113.7, "strokeWidth": 0.82, "vessels": [{"x": 50.5, "y": 94.49, "width": 100.39, "height": 106.75}, {"x": 165.45, "y": 94.49, "width": 100.68, "height": 106.75}], "glass": 2.95, "bridge": {"x": 120.24, "y": 82, "width": 75.67, "height": 54.5}},
+        {"id": "lamp", "kind": "indicatorLamp", "from": "electrodeL", "to": "electrodeR", "top": 39.69, "size": 35.63, "bend": 5.34, "strokeWidth": 1.75}
+      ],
+      "annotations": [
+        {"text": "염다리", "x": 158, "y": 68, "fontSize": 24.4},
+        {"text": "Zn(*s*)", "x": 41, "y": 66, "fontSize": 30.5},
+        {"text": "Cu(*s*)", "x": 275, "y": 66, "fontSize": 30},
+        {"text": "Zn^{2+}(*aq*)", "x": 101, "y": 176, "fontSize": 26},
+        {"text": "Cu^{2+}(*aq*)", "x": 215, "y": 176, "fontSize": 26},
+        {"kind": "line", "x": 55.46, "y": 80.32, "x2": 81.52, "y2": 99.46, "strokeWidth": 1.13},
+        {"kind": "line", "x": 235.13, "y": 99.46, "x2": 261.34, "y2": 80.32, "strokeWidth": 1.13}
+      ]
+    }
+  ]
+}

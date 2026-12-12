@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 303, "height": 294},
+  "description": "2025-CSAT-physics2-Q08-F01 · 트랜지스터의 베이스 전류와 컬렉터 전류를 나타낸 회로",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 303,
+      "height": 294,
+      "strokeWidth": 1.46,
+      "nodes": [
+        {"id": "base", "x": 125, "y": 157.07, "contact": 4.5},
+        {"id": "collector", "x": 196.75, "y": 103.85, "contact": 4.5},
+        {"id": "emitter", "x": 196.75, "y": 210.13, "contact": 4.5},
+        {"id": "lt", "x": 11.35, "y": 157.07},
+        {"id": "ceTop", "x": 196.75, "y": 9.64},
+        {"id": "rb", "x": 279.08, "y": 266.31},
+        {"id": "rt", "x": 279.08, "y": 9.64},
+        {"id": "lb", "x": 11.35, "y": 266.31},
+        {"id": "bottom", "x": 196.75, "y": 266.31}
+      ],
+      "wires": [
+        {"id": "w1", "from": "ceTop", "to": "rt"},
+        {"id": "w2", "from": "bottom", "to": "rb"},
+        {"id": "w3", "from": "emitter", "to": "bottom"},
+        {"id": "w4", "from": "lt", "to": "lb"}
+      ],
+      "components": [
+        {"id": "RB", "kind": "resistor", "length": 40, "amplitude": 8.45, "lineWidth": 2.1, "from": "lt", "to": "base", "placement": {"at": 0.490541}},
+        {"id": "RC", "kind": "resistor", "length": 40, "amplitude": 8.45, "lineWidth": 2.1, "from": "ceTop", "to": "collector", "placement": {"at": 0.458125}},
+        {"id": "V2", "kind": "battery", "plateLength": 31.3, "shortLength": 15.96, "gap": 9.17, "positive": "from", "cells": 2, "lineWidth": 3.6, "longWidth": 2.05, "from": "rt", "to": "rb"},
+        {"id": "V1", "kind": "battery", "plateLength": 31.3, "shortLength": 15.96, "gap": 8.8, "positive": "from", "cells": 1, "lineWidth": 3.6, "longWidth": 2.05, "from": "lb", "to": "bottom", "placement": {"at": 0.499353}},
+        {"id": "Q1", "kind": "transistor", "variant": "npn", "ports": {"base": "base", "collector": "collector", "emitter": "emitter"}, "radius": 27.15, "bold": true}
+      ],
+      "annotations": [
+        {"text": "B", "x": 125.25, "y": 176.85, "fontSize": 28.15},
+        {"text": "C", "x": 213.95, "y": 105, "fontSize": 28.05},
+        {"text": "E", "x": 213.85, "y": 210.65, "fontSize": 28.15},
+        {"text": "*I*_B", "x": 124.3, "y": 122.2, "fontSize": 28},
+        {"text": "*I*_C", "x": 169.65, "y": 99.75, "fontSize": 28},
+        {"kind": "arrow", "x": 108, "y": 146.5, "x2": 139, "y2": 146.5, "strokeWidth": 0.83, "headLength": 11, "headWidth": 7},
+        {"kind": "arrow", "x": 186.45, "y": 86, "x2": 186.45, "y2": 117.6, "strokeWidth": 0.83, "headLength": 11, "headWidth": 7}
+      ]
+    }
+  ]
+}

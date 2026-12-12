@@ -115,3 +115,26 @@ test("CLI validate checks registered native mark names and Vega data references"
     ';\nMarks.customRule = Marks.rule;\n');
   assert.equal((await run([{type: "customRule"}], ["--import", plugin])).status, 0);
 });
+
+test("CLI render keeps editable text by default and accepts a portable SVG destination", async t => {
+  const dir = await mkdtemp(join(tmpdir(), "kice-svg-"));
+  t.after(() => rm(dir, {recursive: true, force: true}));
+  const input = join(dir, "figure.json"), output = join(dir, "figure.svg");
+  const cli = fileURLToPath(new URL("../cli/figure.js", import.meta.url));
+  const render = (...args: string[]) => spawnSync(process.execPath, [cli, "render", ...args], {encoding: "utf8"});
+  await writeFile(input, JSON.stringify(document({type: "text", encode: {update: {text: {value: "2024"}}}})));
+  const editable = render(input);
+  assert.equal(editable.status, 0, editable.stderr);
+  assert.match(editable.stdout, /<text\b[^>]*>2024</);
+  const missingOption = render("--fonts", dir, input, output);
+  assert.equal(missingOption.status, 1);
+  assert.match(missingOption.stderr, /--fonts requires --portable/);
+
+  // A figure with no labels can be exported on CI hosts with no fonts installed.
+  await writeFile(input, JSON.stringify({...document({type: "rule"}), page: {width: 30, height: 20}}));
+  const portable = render(input, "--portable", output);
+  assert.equal(portable.status, 0, portable.stderr);
+  assert.equal(portable.stdout, "");
+  assert.match(await readFile(output, "utf8"), /<svg\b/);
+  assert.equal(render("--portable", input, input).status, 1);
+});

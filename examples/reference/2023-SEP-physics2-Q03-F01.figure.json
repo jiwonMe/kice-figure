@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 228, "height": 300},
+  "description": "2023-SEP-physics2-Q03-F01 · 축전기 A와 B의 병렬 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "circuit",
+      "name": "network",
+      "x": 0,
+      "y": 0,
+      "width": 228,
+      "height": 300,
+      "strokeWidth": 1.25,
+      "nodes": [
+        {"id": "l", "x": 13.39, "y": 125.79},
+        {"id": "r", "x": 165.14, "y": 125.79},
+        {"id": "a", "x": 13.39, "y": 55.19},
+        {"id": "b", "x": 165.14, "y": 55.19}
+      ],
+      "wires": [
+        {"id": "w1", "from": "l", "to": "a", "strokeWidth": 1.16},
+        {"id": "w2", "from": "r", "to": "b", "strokeWidth": 1.35}
+      ],
+      "components": [
+        {"id": "A", "kind": "capacitor", "from": "a", "to": "b", "placement": {"at": 0.500231}, "gap": 33.95, "plateLength": 42.8, "lineWidth": 2.96, "label": {"text": "A", "dx": 33, "dy": -24.75, "fontSize": 29.95}, "strokeWidth": 1.09, "fill": "#e4e4e4", "labels": [{"text": "𝜀", "fontSize": 29.1, "haloWidth": 3.5, "dx": -4.1501, "dy": -9.05}, {"text": "A", "fontSize": 19.7, "haloWidth": 3.5, "dx": 5.9999, "dy": 2.95}]},
+        {"id": "B", "kind": "capacitor", "from": "l", "to": "r", "placement": {"at": 0.500231}, "gap": 33.95, "plateLength": 42.8, "lineWidth": 2.96, "label": {"text": "B", "dx": 31.75, "dy": -25, "fontSize": 28.35}, "strokeWidth": 1.4, "fill": "#bebebe", "labels": [{"text": "𝜀", "fontSize": 29.1, "haloWidth": 3.5, "dx": -4.1501, "dy": -8.8}, {"text": "B", "fontSize": 18.5, "haloWidth": 3.5, "dx": 6.2499, "dy": 2.95}]},
+        {"id": "V", "kind": "battery", "from": "l", "to": "r", "placement": {"at": 0.500231}, "gap": 9.4, "plateLength": 34.6, "longWidth": 2, "shortLength": 17.3, "lineWidth": 3.65, "route": {"viaY": 186.81}, "label": {"text": "𝑉", "dx": -5.25, "dy": 33.5, "fontSize": 26.1}, "labels": [{"text": "0", "fontSize": 19.2, "dx": 7.7499, "dy": 42.94}]}
+      ],
+      "annotations": [
+        {"text": "(가)", "x": 89.3, "y": 268.5, "fontSize": 30.7, "font": "kice:serif"}
+      ]
+    }
+  ]
+}
