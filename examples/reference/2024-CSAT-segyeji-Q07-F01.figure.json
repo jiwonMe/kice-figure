@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 723,
+    "height": 312
+  },
+  "description": "2024-CSAT-segyeji-Q07-F01 · 행정구역·국가 식별도 · Natural Earth 경위도 기반 재구성. 원본의 위치와 도법으로 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8,
+      "y": 7,
+      "width": 334,
+      "height": 296,
+      "centralMeridian": 45.7,
+      "scale": 15.9,
+      "equator": 534,
+      "projection": "miller",
+      "waterFill": "#e6e6e6",
+      "strokeWidth": 0.7,
+      "fontSize": 26,
+      "borders": true,
+      "countries": [
+        {
+          "id": "682",
+          "label": "A",
+          "fill": "#bfbfbf"
+        },
+        {
+          "id": "634",
+          "fill": "#777777"
+        }
+      ],
+      "pins": [
+        {
+          "lon": 51.18,
+          "lat": 25.32,
+          "label": "B",
+          "dx": 30,
+          "dy": -4,
+          "radius": 1,
+          "leader": true
+        }
+      ]
+    },
+    {
+      "type": "worldMap",
+      "x": 364,
+      "y": 7,
+      "width": 350,
+      "height": 296,
+      "centralMeridian": 127,
+      "scale": 5.45,
+      "equator": 40,
+      "projection": "miller",
+      "waterFill": "#e6e6e6",
+      "strokeWidth": 0.7,
+      "fontSize": 26,
+      "borders": false,
+      "countries": [
+        {
+          "id": "360",
+          "fill": "#686868"
+        },
+        {
+          "id": "036",
+          "fill": "#bfbfbf",
+          "label": "D"
+        }
+      ],
+      "pins": [
+        {
+          "lon": 114,
+          "lat": -3,
+          "label": "C",
+          "dx": -29,
+          "dy": 55,
+          "radius": 1,
+          "leader": true
+        }
+      ],
+      "equatorLabel": true
+    }
+  ]
+}

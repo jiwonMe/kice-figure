@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 457,
+    "height": 265
+  },
+  "description": "2027-CSAT-segyeji-Q17-F01 · 위치점도 · Natural Earth 정각 원뿔 투영. 도법 및 지점 위치는 원본을 바탕으로 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8,
+      "y": 8,
+      "width": 441,
+      "height": 249,
+      "centralMeridian": -97.2656,
+      "projection": "conic",
+      "parallel": 45.1798,
+      "equator": 529.604,
+      "scale": 9.32156,
+      "stretchY": 1.0152,
+      "borders": true,
+      "fontSize": 22,
+      "strokeWidth": 0.63,
+      "pins": [
+        {
+          "lon": -122.42,
+          "lat": 37.77,
+          "label": "A",
+          "dx": 16,
+          "dy": -1,
+          "leader": true,
+          "radius": 4
+        },
+        {
+          "lon": -118.24,
+          "lat": 34.05,
+          "label": "B",
+          "dx": 15,
+          "dy": 0,
+          "leader": true,
+          "radius": 4
+        },
+        {
+          "lon": -87.63,
+          "lat": 41.88,
+          "label": "C",
+          "dx": -6,
+          "dy": 16,
+          "leader": true,
+          "radius": 4
+        },
+        {
+          "lon": -77.04,
+          "lat": 38.91,
+          "label": "D",
+          "dx": -28,
+          "dy": 25,
+          "leader": true,
+          "radius": 4
+        },
+        {
+          "lon": -74.01,
+          "lat": 40.71,
+          "label": "E",
+          "dx": 3,
+          "dy": -25,
+          "leader": true,
+          "radius": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 411,
+    "height": 354
+  },
+  "description": "2025-SEP-earth1-Q03-F01 · 관측소·영역 위치도 · Natural Earth 경위도 기반 재구성. 원본의 위치와 도법으로 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 69,
+      "y": 25,
+      "width": 302,
+      "height": 280,
+      "centralMeridian": -105,
+      "scale": 2.013333333333333,
+      "equator": 140,
+      "projection": "equirectangular",
+      "waterFill": "#ffffff",
+      "strokeWidth": 0,
+      "fontSize": 26,
+      "borders": false,
+      "stretchY": 1.159,
+      "landFill": "#999999",
+      "pins": [
+        {
+          "lon": -157,
+          "lat": 18.6,
+          "dx": 31,
+          "dy": -25,
+          "label": "A",
+          "area": {
+            "rx": 13,
+            "ry": 13
+          },
+          "leader": true
+        },
+        {
+          "lon": -67.5,
+          "lat": -17.3,
+          "dx": -32,
+          "dy": 25,
+          "label": "B",
+          "area": {
+            "rx": 13,
+            "ry": 13
+          },
+          "leader": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 38
+          },
+          "y": {
+            "value": 25
+          },
+          "text": {
+            "value": "60°N"
+          },
+          "fontSize": {
+            "value": 24
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 38
+          },
+          "y": {
+            "value": 305
+          },
+          "text": {
+            "value": "60°S"
+          },
+          "fontSize": {
+            "value": 24
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 69
+          },
+          "y": {
+            "value": 329
+          },
+          "text": {
+            "value": "180°"
+          },
+          "fontSize": {
+            "value": 24
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 371
+          },
+          "y": {
+            "value": 329
+          },
+          "text": {
+            "value": "30°W"
+          },
+          "fontSize": {
+            "value": 24
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    }
+  ]
+}

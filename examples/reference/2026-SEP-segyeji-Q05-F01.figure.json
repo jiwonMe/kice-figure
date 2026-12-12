@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 593,
+    "height": 285
+  },
+  "description": "2026-SEP-segyeji-Q05-F01 · 행정구역·국가 식별도 · Natural Earth 1:1,000만 기반 재구성. 투영·위치·지시선은 원본에서 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8,
+      "y": 8,
+      "width": 577,
+      "height": 269,
+      "centralMeridian": 23.29479,
+      "scale": 6.90594,
+      "equator": 326.09,
+      "projection": "miller",
+      "stretchY": 1.02144,
+      "equatorLabel": false,
+      "borders": true,
+      "fontSize": 22,
+      "waterFill": "#e5e5e5",
+      "strokeWidth": 0.63,
+      "countries": [
+        {
+          "id": "012",
+          "fill": "#b2b2b2",
+          "label": "A"
+        },
+        {
+          "id": "729",
+          "fill": "#b2b2b2",
+          "label": "B"
+        },
+        {
+          "id": "682",
+          "fill": "#b2b2b2",
+          "label": "C"
+        },
+        {
+          "id": "364",
+          "fill": "#b2b2b2",
+          "label": "D"
+        }
+      ]
+    }
+  ]
+}

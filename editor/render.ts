@@ -8,7 +8,15 @@ import { child, node, type Document } from './model'
 type Scene = { name?: string; items: GroupItem[] }
 type GroupItem = { items: Scene[]; context?: { scales: Record<string, { value: Scale }> } }
 export type Scale = ((n: number) => number) & { invert?: (n: number) => number }
-export type Drawing = { svg: string; width: number; height: number; scales: Map<string, Scale> }
+export type Drawing = {
+  svg: string
+  width: number
+  height: number
+  scales: Map<string, Scale>
+  // Absolute coordinates for map moves since the last Vega render. Frames
+  // share the immutable SVG string; undo only needs the previous positions.
+  positions?: ReadonlyMap<string, { x: number; y: number }>
+}
 
 // Annotate the evaluated scene (not the spec): names used by expressions and
 // layout must stay untouched until Vega has resolved all dependencies.
@@ -91,8 +99,26 @@ export function drawingElement(svg: string, hidden: Set<string>) {
   }
   return wrapper.firstElementChild as SVGSVGElement
 }
+export function positionMaps(svg: SVGSVGElement, positions: Drawing['positions']) {
+  const restore: Array<() => void> = []
+  if (!positions) return
+  for (const [id, { x, y }] of positions) {
+    for (const group of svg.querySelectorAll(`[data-layer="${id}"] > g`)) {
+      const prev = group.getAttribute('transform')
+      restore.push(() => {
+        if (prev === null) group.removeAttribute('transform')
+        else group.setAttribute('transform', prev)
+      })
+      group.setAttribute('transform', `translate(${x},${y})`)
+    }
+  }
+  return () => {
+    for (const fn of restore) fn()
+  }
+}
 export function exportSVG(drawing: Drawing, hidden: Set<string>) {
   const el = drawingElement(drawing.svg, hidden)
+  positionMaps(el, drawing.positions)
   for (const group of el.querySelectorAll('[data-layer]')) {
     if (group.getAttribute('display') === 'none') group.remove()
     group.removeAttribute('data-layer')

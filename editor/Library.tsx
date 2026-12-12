@@ -15,8 +15,10 @@ export type Entry = {
   sub: string
   placement: string
   editable: boolean
+  mapFormat?: 'geographic'
   evidence: string
 }
+const formats = { geographic: '좌표 지도' }
 export const exams: Record<string, string> = { CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가' }
 export const caption = (e: Entry) => `${e.year} ${exams[e.exam]} · ${e.subject} ${e.number}번`
 async function readFigure(id: string) {
@@ -55,7 +57,12 @@ export function Library({
         (subject && subject !== r.subject) ||
         (year && +year !== r.year) ||
         (exam && exam !== r.exam) ||
-        (kind && r.editable !== (kind === 'JSON'))
+        (kind &&
+          (kind === 'JSON'
+            ? !r.editable
+            : kind === '이미지'
+              ? r.editable
+              : !r.mapFormat || formats[r.mapFormat] !== kind))
       )
         continue
       if (search && !norm([r.id, caption(r), r.mode, r.sub, r.evidence].join(' ')).includes(norm(search)))
@@ -139,13 +146,13 @@ export function Library({
                   .reverse(),
               )}
               {filter('전체 시험', exam, setExam, Object.keys(exams))}
-              {filter('전체 형식', kind, setKind, ['JSON', '이미지'])}
+              {filter('전체 형식', kind, setKind, ['JSON', ...Object.values(formats), '이미지'])}
             </div>
             <div className="summary">
               <strong>
                 {mode || '전체 기출'} · {filtered.length.toLocaleString()}
               </strong>
-              <span>JSON은 개별 요소로, 이미지는 단일 레이어로 열립니다.</span>
+              <span>좌표 지도는 경위도 또는 행정구역 코드로 편집합니다.</span>
             </div>
             <div className="results" key={[mode, sub, subject, year, exam, kind, search].join('/')}>
               {filtered.slice(0, limit).map((r) => (
@@ -157,7 +164,9 @@ export function Library({
                   <img loading="lazy" alt={r.id} src={'/library/' + r.id + '.png'} />
                   <strong>{caption(r)}</strong>
                   <span>
-                    <em className={r.editable ? 'blue' : ''}>{r.editable ? 'JSON' : '이미지'}</em>
+                    <em className={r.editable ? 'blue' : ''}>
+                      {r.mapFormat ? formats[r.mapFormat] : r.editable ? 'JSON' : '이미지'}
+                    </em>
                     {r.sub} · {r.id.split('-').at(-1)}
                   </span>
                 </button>

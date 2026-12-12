@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 383,
+    "height": 345
+  },
+  "description": "2024-SEP-segyeji-Q10-F01 · 위치점도 · Natural Earth 정각 원뿔 투영. 도법 및 지점 위치는 원본을 바탕으로 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8,
+      "y": 8,
+      "width": 367,
+      "height": 329,
+      "centralMeridian": 0.2367,
+      "projection": "conic",
+      "parallel": 27.5466,
+      "equator": 1058.856,
+      "scale": 16.47666,
+      "stretchY": 1.02513,
+      "borders": true,
+      "fontSize": 22,
+      "strokeWidth": 0.63,
+      "pins": [
+        {
+          "lon": -3.19,
+          "lat": 55.95,
+          "label": "A",
+          "dx": 18,
+          "dy": -2,
+          "leader": false,
+          "radius": 4
+        },
+        {
+          "lon": -0.12,
+          "lat": 51.51,
+          "label": "B",
+          "dx": -15,
+          "dy": 1,
+          "leader": false,
+          "radius": 4
+        },
+        {
+          "lon": 4.35,
+          "lat": 50.85,
+          "label": "C",
+          "dx": 15,
+          "dy": 0,
+          "leader": false,
+          "radius": 4
+        },
+        {
+          "lon": 9.99,
+          "lat": 53.55,
+          "label": "D",
+          "dx": 16,
+          "dy": 11,
+          "leader": false,
+          "radius": 4
+        },
+        {
+          "lon": 4.84,
+          "lat": 45.76,
+          "label": "E",
+          "dx": 0,
+          "dy": -16,
+          "leader": false,
+          "radius": 4
+        },
+        {
+          "lon": 5.37,
+          "lat": 43.3,
+          "label": "F",
+          "dx": -12,
+          "dy": -9,
+          "leader": false,
+          "radius": 4
+        }
+      ]
+    }
+  ]
+}

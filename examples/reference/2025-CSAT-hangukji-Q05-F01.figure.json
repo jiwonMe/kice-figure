@@ -1,0 +1,174 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 307,
+    "height": 258
+  },
+  "description": "2025-CSAT-hangukji-Q05-F01 · 원본 음영을 2025-01-01 시군구 코드에 대응시킨 개략도. 경계와 표기 위치는 원본과 다를 수 있다.",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "level": "district",
+      "province": "48",
+      "x": 8,
+      "y": 8,
+      "width": 291,
+      "height": 242,
+      "strokeWidth": 0.65,
+      "fontSize": 19,
+      "regions": [
+        {
+          "id": "48740",
+          "label": "A",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "48730",
+          "label": "B",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "48250",
+          "label": "C",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "48240",
+          "label": "D",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "48820",
+          "label": "E",
+          "fill": "#b1b1b1"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 220
+          },
+          "y": {
+            "value": 230
+          },
+          "text": {
+            "value": "0"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 272
+          },
+          "y": {
+            "value": 230
+          },
+          "text": {
+            "value": "25 km"
+          },
+          "fontSize": {
+            "value": 16
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 220
+          },
+          "y": {
+            "value": 246
+          },
+          "x2": {
+            "value": 260
+          },
+          "y2": {
+            "value": 246
+          },
+          "stroke": {
+            "value": "#111111"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 220
+          },
+          "y": {
+            "value": 246
+          },
+          "x2": {
+            "value": 220
+          },
+          "y2": {
+            "value": 241
+          },
+          "stroke": {
+            "value": "#111111"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 260
+          },
+          "y": {
+            "value": 246
+          },
+          "x2": {
+            "value": 260
+          },
+          "y2": {
+            "value": 241
+          },
+          "stroke": {
+            "value": "#111111"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    }
+  ]
+}

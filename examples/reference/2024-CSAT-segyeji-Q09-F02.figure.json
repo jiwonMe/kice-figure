@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 480,
+    "height": 375
+  },
+  "description": "2024-CSAT-segyeji-Q09-F02 · 행정구역·국가 식별도 · Natural Earth 1:1,000만 기반 재구성. 투영·위치·지시선은 원본에서 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8,
+      "y": 8,
+      "width": 464,
+      "height": 359,
+      "centralMeridian": 80.37011,
+      "scale": 9.69046,
+      "equator": 409.267,
+      "projection": "miller",
+      "stretchY": 0.99676,
+      "equatorLabel": false,
+      "borders": true,
+      "fontSize": 22,
+      "waterFill": "#e5e5e5",
+      "strokeWidth": 0.63,
+      "countries": [
+        {
+          "id": "004",
+          "fill": "#999999",
+          "label": "A"
+        },
+        {
+          "id": "586",
+          "fill": "#999999",
+          "label": "B"
+        },
+        {
+          "id": "524",
+          "fill": "#999999",
+          "label": "C"
+        },
+        {
+          "id": "050",
+          "fill": "#999999",
+          "label": "D"
+        },
+        {
+          "id": "104",
+          "fill": "#999999",
+          "label": "E"
+        }
+      ]
+    }
+  ]
+}

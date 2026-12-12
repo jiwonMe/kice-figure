@@ -75,9 +75,10 @@ export function buildFigureSchema() {
     regions:regions("^[0-9]{2}([0-9]{3})?$"),classes:ref("mapClasses")},["type","x","y","width","height","level"]);
   defs.koreaMap.description="대한민국 행정구역(2025-01-01). 시도 2자리, 시군구 5자리 코드로 표시한다.";
   defs.worldMap = object({type:{const:"worldMap"}, name:nonempty, x:number, y:number, width:positive, height:positive,
-    projection:{enum:["miller","equirectangular"]}, centralMeridian:longitude, equator:number, scale:positive, stretchY:positive,
+    projection:{enum:["miller","equirectangular","conic"]}, parallel:{type:"number",minimum:1,maximum:85}, centralMeridian:longitude, equator:number, scale:positive, stretchY:positive,
     waterFill:nonempty, landFill:nonempty, stroke:nonempty, strokeWidth:nonnegative, borders:{type:"boolean"},
     equatorLabel:{type:"boolean"}, fontSize:positive, pins:{type:"array",items:pin},
+    routes:{type:"array",items:object({from:{type:"integer",minimum:0},to:{type:"integer",minimum:0},strokeWidth:positive,stroke:nonempty},["from","to"])},
     countries:regions("^[0-9]{3}$"),classes:ref("mapClasses")},
     ["type","x","y","width","height","centralMeridian","equator","scale"]);
   defs.worldMap.description = "세계지도. scale은 경도 1도당 px, equator는 도곽 위에서 적도까지의 px. 지점은 경위도, 라벨은 지점 기준 px.";

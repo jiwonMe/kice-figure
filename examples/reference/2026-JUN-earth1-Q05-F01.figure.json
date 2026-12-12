@@ -1,0 +1,358 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 465,
+    "height": 276
+  },
+  "description": "2026-JUN-earth1-Q05-F01 · 관측소·영역 위치도 · 원본 경위망으로 지점 위치를 추정한 정거 원통도법 개략도.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 73,
+      "y": 12,
+      "width": 381,
+      "height": 224,
+      "centralMeridian": -175.3,
+      "scale": 2.6,
+      "equator": 214,
+      "projection": "equirectangular",
+      "stretchY": 1.17308,
+      "equatorLabel": false,
+      "borders": false,
+      "fontSize": 25,
+      "waterFill": "#ffffff",
+      "strokeWidth": 0,
+      "pins": [
+        {
+          "label": "A",
+          "lon": 131.8154,
+          "lat": 27.8689,
+          "dx": 17,
+          "dy": 0,
+          "leader": false,
+          "radius": 4.4
+        },
+        {
+          "label": "B",
+          "lon": -173.9538,
+          "lat": 14.7541,
+          "dx": 16,
+          "dy": 0,
+          "leader": false,
+          "radius": 4.4
+        },
+        {
+          "label": "C",
+          "lon": -120.8769,
+          "lat": 30.8197,
+          "dx": -17,
+          "dy": 1,
+          "leader": false,
+          "radius": 4.4
+        }
+      ],
+      "landFill": "#b4b4b4"
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "60°N"
+          },
+          "x": {
+            "value": 39
+          },
+          "y": {
+            "value": 43
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "30°"
+          },
+          "x": {
+            "value": 49
+          },
+          "y": {
+            "value": 137
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "0°"
+          },
+          "x": {
+            "value": 55
+          },
+          "y": {
+            "value": 225
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "140°E"
+          },
+          "x": {
+            "value": 148
+          },
+          "y": {
+            "value": 254
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 25
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "180°"
+          },
+          "x": {
+            "value": 252
+          },
+          "y": {
+            "value": 254
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 25
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "140°W"
+          },
+          "x": {
+            "value": 356
+          },
+          "y": {
+            "value": 254
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 25
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 73
+          },
+          "y": {
+            "value": 43
+          },
+          "x2": {
+            "value": 81
+          },
+          "y2": {
+            "value": 43
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 73
+          },
+          "y": {
+            "value": 137
+          },
+          "x2": {
+            "value": 81
+          },
+          "y2": {
+            "value": 137
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 73
+          },
+          "y": {
+            "value": 225
+          },
+          "x2": {
+            "value": 81
+          },
+          "y2": {
+            "value": 225
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 148
+          },
+          "y": {
+            "value": 236
+          },
+          "x2": {
+            "value": 148
+          },
+          "y2": {
+            "value": 228
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 252
+          },
+          "y": {
+            "value": 236
+          },
+          "x2": {
+            "value": 252
+          },
+          "y2": {
+            "value": 228
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 355
+          },
+          "y": {
+            "value": 236
+          },
+          "x2": {
+            "value": 355
+          },
+          "y2": {
+            "value": 228
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    }
+  ]
+}

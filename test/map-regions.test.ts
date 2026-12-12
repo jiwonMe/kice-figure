@@ -23,6 +23,8 @@ test("Korean maps fit all 17 provinces and 252 districts, including single-provi
     }
   }
   assert.equal(ids.size, 252);
+  const islands = koreaPaths({ ...korea, level: "district", province: "47" }).find((r) => r.id === "47940");
+  assert.ok(islands && islands.d.split("M").length - 1 >= 5, "retain the offshore island rings of Ulleung-gun");
   assert.equal(koreaPaths(korea).length, 17);
   assert.equal(koreaPaths({ ...korea, level: "district", province: "51" }).length, 18);
 });

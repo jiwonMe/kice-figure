@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 505,
+    "height": 482
+  },
+  "description": "2023-SEP-segyeji-Q10-F01 · 위치점도 · Natural Earth 1:1,000만 기반 재구성. 투영·위치·지시선은 원본에서 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8,
+      "y": 8,
+      "width": 489,
+      "height": 466,
+      "centralMeridian": 120.97664,
+      "scale": 3.95239,
+      "equator": 233.867,
+      "projection": "miller",
+      "stretchY": 1.02227,
+      "equatorLabel": true,
+      "borders": false,
+      "fontSize": 25,
+      "waterFill": "#e5e5e5",
+      "strokeWidth": 0.63,
+      "pins": [
+        {
+          "label": "A",
+          "lon": 139.573,
+          "lat": 36.1884,
+          "dx": 33,
+          "dy": 11,
+          "leader": true,
+          "area": {
+            "rx": 27,
+            "ry": 8,
+            "angle": -51
+          }
+        },
+        {
+          "label": "B",
+          "lon": 83.4044,
+          "lat": 28.8533,
+          "dx": 11,
+          "dy": -29,
+          "leader": true,
+          "area": {
+            "rx": 24,
+            "ry": 8,
+            "angle": 25
+          }
+        },
+        {
+          "label": "C",
+          "lon": 123.3802,
+          "lat": 12.5253,
+          "dx": 33,
+          "dy": -16,
+          "leader": true,
+          "area": {
+            "rx": 30,
+            "ry": 12,
+            "angle": 70
+          }
+        },
+        {
+          "label": "D",
+          "lon": 148.1754,
+          "lat": -29.5953,
+          "dx": 37,
+          "dy": -25,
+          "leader": true,
+          "area": {
+            "rx": 36,
+            "ry": 12,
+            "angle": 91
+          }
+        },
+        {
+          "label": "E",
+          "lon": 177.5247,
+          "lat": -38.3924,
+          "dx": -37,
+          "dy": -6,
+          "leader": true,
+          "area": {
+            "rx": 19,
+            "ry": 6,
+            "angle": 47
+          }
+        }
+      ]
+    }
+  ]
+}

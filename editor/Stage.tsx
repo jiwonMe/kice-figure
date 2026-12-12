@@ -23,7 +23,7 @@ import {
 import { QuickInsert } from './Insert'
 import type { Insert } from './objects'
 import { gizmo, movement, type Drag } from './gizmo'
-import { drawingElement, type Drawing } from './render'
+import { drawingElement, positionMaps, type Drawing } from './render'
 import { mapPreview, type MapMark } from './map-preview'
 import type { MapDraft } from './useMapEdit'
 import { node, round, primitive, type Document, type Tool, type Update } from './model'
@@ -44,6 +44,7 @@ interface StageProps {
   hidden: Set<string>
   update: Update
   mapDraft?: MapDraft
+  placeMap: (id: string, x: number, y: number, key: string) => void
   tool: Tool
   setTool: (t: Tool) => void
   preview: boolean
@@ -56,6 +57,7 @@ type Gesture = {
   y: number
   move?: (dx: number, dy: number) => void
   finish?: (dx: number, dy: number) => void
+  cancel?: () => void
 }
 export function Stage({
   doc,
@@ -65,6 +67,7 @@ export function Stage({
   hidden,
   update,
   mapDraft,
+  placeMap,
   tool,
   setTool,
   preview,
@@ -72,6 +75,8 @@ export function Stage({
   insert,
   more,
 }: StageProps) {
+  const board = useRef<HTMLDivElement>(null),
+    guides = useRef<SVGSVGElement>(null)
   const host = useRef<HTMLDivElement>(null),
     layer = useRef<HTMLDivElement>(null),
     gesture = useRef<Gesture | null>(null)
@@ -87,7 +92,7 @@ export function Stage({
   const z = Math.max(0.05, zoom ?? fit)
   const w = width * z,
     h = height * z
-  const svg = useMemo(() => drawingElement(drawing.svg, hidden), [drawing, hidden])
+  const svg = useMemo(() => drawingElement(drawing.svg, hidden), [drawing.svg, hidden])
   function reset() {
     setZoom(null)
     move({ x: 0, y: 0 })
@@ -107,6 +112,7 @@ export function Stage({
   useLayoutEffect(() => {
     layer.current!.replaceChildren(svg)
   }, [svg])
+  useLayoutEffect(() => positionMaps(svg, drawing.positions), [svg, drawing.positions])
   const liveMap = useMemo(() => {
     const m = node(doc, id)
     if (m?.type === 'worldMap' || m?.type === 'koreaMap') return mapPreview(svg, id, m as MapMark)
@@ -123,6 +129,7 @@ export function Stage({
   useEffect(() => {
     const wheel = (e: WheelEvent) => {
       e.preventDefault()
+      if (gesture.current) return
       const rect = host.current!.getBoundingClientRect()
       magnify(
         Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)),
@@ -153,8 +160,32 @@ export function Stage({
   useLayoutEffect(() => {
     commit.current = update
   }, [update])
+  function cancelGesture() {
+    gesture.current?.cancel?.()
+    gesture.current = null
+    sketch(undefined)
+  }
+  useLayoutEffect(() => {
+    window.addEventListener('blur', cancelGesture)
+    return () => {
+      window.removeEventListener('blur', cancelGesture)
+      // Non-map handles redraw the document on every sample and must keep
+      // their pointer capture across renders. Only transient translations
+      // depend on the exact DOM nodes that were present at pointerdown.
+      if (gesture.current?.cancel) {
+        gesture.current.cancel()
+        gesture.current = null
+      }
+    }
+  }, [svg, doc, z, tool, preview])
   function start(e: PointerEvent<HTMLDivElement>) {
-    if (!e.isPrimary || e.button === 2 || (e.target as Element).closest('button,[data-slot]')) return
+    if (
+      gesture.current ||
+      !e.isPrimary ||
+      e.button === 2 ||
+      (e.target as Element).closest('button,[data-slot]')
+    )
+      return
     e.preventDefault()
     ;(document.activeElement as HTMLElement)?.blur()
     const el = e.target as Element,
@@ -162,12 +193,29 @@ export function Stage({
       y = e.clientY
     e.currentTarget.setPointerCapture(e.pointerId)
     if (tool === 'pan' || space || preview || e.button === 1) {
-      gesture.current = { x, y, move: (dx, dy) => move({ x: pan.x + dx * z, y: pan.y + dy * z }) }
+      const element = board.current!
+      const cancel = () => {
+        element.style.removeProperty('translate')
+        element.style.removeProperty('will-change')
+      }
+      element.style.willChange = 'translate'
+      gesture.current = {
+        x,
+        y,
+        cancel,
+        move: (dx, dy) => {
+          element.style.translate = `${dx * z}px ${dy * z}px`
+        },
+        finish: (dx, dy) => {
+          cancel()
+          move({ x: pan.x + dx * z, y: pan.y + dy * z })
+        },
+      }
       return
     }
-    const r = svg.getBoundingClientRect()
     if (tool !== 'select') {
       if (!svg.contains(el)) return
+      const r = svg.getBoundingClientRect()
       const a = round((x - r.x) / z),
         b = round((y - r.y) / z)
       gesture.current = {
@@ -188,7 +236,7 @@ export function Stage({
     else {
       const picked = el.closest('[data-layer]')?.getAttribute('data-layer') ?? ''
       key = id && picked.startsWith(id + '.') && e.shiftKey ? id : picked
-      select(key)
+      if (key !== id) select(key)
       drag = movement(doc, key)
     }
     const token = 'drag' + e.timeStamp
@@ -196,6 +244,34 @@ export function Stage({
       const move = (dx: number, dy: number) => commit.current(drag(dx, dy), token)
       const target = node(doc, key)
       const map = target?.type === 'worldMap' || target?.type === 'koreaMap'
+      if (map && index === null) {
+        // This is a rigid translation. Keep the drawing and handles on their
+        // own composited layers; no React update, geometry reads or draft per sample.
+        const groups = Array.from(svg.querySelectorAll<SVGGElement>(`[data-layer="${key}"] > g`))
+        const gizmo = guides.current!
+        const nodes = [...groups, gizmo]
+        for (const n of nodes) n.style.willChange = 'transform, translate'
+        const cancel = () => {
+          for (const n of nodes) {
+            n.style.removeProperty('translate')
+            n.style.removeProperty('will-change')
+          }
+        }
+        gesture.current = {
+          x,
+          y,
+          cancel,
+          move: (dx, dy) => {
+            for (const group of groups) group.style.translate = `${dx}px ${dy}px`
+            gizmo.style.translate = `${dx * z}px ${dy * z}px`
+          },
+          finish: (dx, dy) => {
+            cancel()
+            if (Math.hypot(dx, dy) * z > 1) placeMap(key, round(target.x + dx), round(target.y + dy), token)
+          },
+        }
+        return
+      }
       let moved = false
       gesture.current = {
         x,
@@ -212,13 +288,13 @@ export function Stage({
   }
   function track(e: PointerEvent<HTMLDivElement>, end = false) {
     const g = gesture.current
-    if (!g) return
+    if (!g || !e.isPrimary) return
     const dx = round((e.clientX - g.x) / z),
       dy = round((e.clientY - g.y) / z)
     if (end) {
       gesture.current = null
       g.finish?.(dx, dy)
-    } else if (Math.hypot(dx, dy) * z > 1) g.move?.(dx, dy)
+    } else if (g.cancel || Math.hypot(dx, dy) * z > 1) g.move?.(dx, dy)
   }
   const cursor = space || preview || tool === 'pan' ? 'grab' : tool === 'select' ? 'default' : 'crosshair'
   return (
@@ -228,13 +304,17 @@ export function Stage({
       onPointerDown={start}
       onPointerMove={(e) => track(e)}
       onPointerUp={(e) => track(e, true)}
-      onPointerCancel={() => {
-        gesture.current = null
-        sketch(undefined)
+      onPointerCancel={cancelGesture}
+      onLostPointerCapture={(e) => {
+        if (e.target === e.currentTarget && gesture.current) cancelGesture()
       }}
       style={{ cursor }}
     >
-      <div className="board" style={{ width: w, height: h, marginLeft: pan.x, marginTop: pan.y - 14 }}>
+      <div
+        ref={board}
+        className="board"
+        style={{ width: w, height: h, marginLeft: pan.x, marginTop: pan.y - 14 }}
+      >
         {!preview && (
           <button className="board-label" onClick={() => select('')}>
             <Frame />
@@ -249,7 +329,7 @@ export function Stage({
           <QuickInsert insert={insert} more={more} />
         )}
         {!preview && (
-          <svg className="gizmo" width={w} height={h}>
+          <svg ref={guides} className="gizmo" width={w} height={h}>
             {tool === 'select' &&
               selection.boxes.map(({ x, y, w, h }, i) => (
                 <rect

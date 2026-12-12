@@ -1,4 +1,5 @@
-import { geoIdentity, geoPath } from "d3-geo";
+import { geoIdentity } from "d3-geo";
+import { mapPath } from "./map-path.js";
 import { feature, merge } from "topojson-client";
 import type { Topology, GeometryCollection, Polygon, MultiPolygon } from "topojson-specification";
 import type { GroupMark, Mark } from "vega";
@@ -61,7 +62,7 @@ function project(m: KoreaMapMark) {
   const transform = geoIdentity()
     .reflectY(true)
     .fitSize([m.width, m.height], { type: "GeometryCollection", geometries: regions.map((r) => r.geometry) });
-  const path = geoPath(transform).digits(2);
+  const path = mapPath(transform, 0.05);
   return regions.map((r) => {
     const [x, y] = transform([r.cx, r.cy])!;
     return { id: r.id, name: r.name, x, y, d: path(r.geometry)! };

@@ -1,0 +1,63 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import test from "node:test";
+import { mapProjection } from "../src/world-map.js";
+import { removeMapPin } from "../src/sheet.js";
+import type { FigureMark, FigureSpec } from "../src/types.js";
+
+const directory = new URL(
+  "../examples/reference/",
+  import.meta.resolve("kice-figure/schema/figure-v1.schema.json"),
+);
+function flatten(marks: FigureMark[]): FigureMark[] {
+  return marks.flatMap((m) => (m.type === "group" ? flatten(m.marks ?? []) : [m]));
+}
+
+test("map references use geographic marks, never traced paths or embedded images", () => {
+  let count = 0;
+  for (const name of readdirSync(directory).filter((n) => n.endsWith(".figure.json"))) {
+    const doc: FigureSpec = JSON.parse(readFileSync(new URL(name, directory), "utf8"));
+    assert.ok(!doc.usermeta || !("mapSource" in doc.usermeta), name);
+    const marks = flatten(doc.marks ?? []);
+    const maps = marks.filter((m) => m.type === "worldMap" || m.type === "koreaMap");
+    if (!maps.length) continue;
+    count++;
+    assert.ok(!marks.some((m) => m.type === "path" || m.type === "image"), name);
+    for (const map of maps) {
+      if (map.type === "koreaMap") {
+        assert.ok(map.regions?.length, name);
+        continue;
+      }
+      assert.ok(map.pins?.length || map.countries?.length, name);
+      const project = mapProjection(map);
+      for (const point of map.pins ?? []) {
+        const [x, y] = project([point.lon, point.lat])!;
+        assert.ok(x >= 0 && x <= map.width && y >= 0 && y <= map.height, `${name}: ${point.label} outside map`);
+      }
+    }
+  }
+  assert.ok(count >= 60);
+});
+
+test("removing a route endpoint removes its incident edges and preserves remaining connections", () => {
+  const changes = removeMapPin(
+    {
+      type: "worldMap",
+      x: 0,
+      y: 0,
+      width: 360,
+      height: 180,
+      scale: 1,
+      centralMeridian: 0,
+      equator: 90,
+      pins: [0, 1, 2].map((lon) => ({ lon, lat: 0, label: String(lon) })),
+      routes: [
+        { from: 0, to: 1 },
+        { from: 2, to: 0 },
+      ],
+    },
+    ["marks", 0],
+    1,
+  );
+  assert.deepEqual(changes[1], [["marks", 0, "routes"], [{ from: 1, to: 0 }]]);
+});

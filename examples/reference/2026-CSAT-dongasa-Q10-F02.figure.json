@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 697,
+    "height": 545
+  },
+  "description": "2026-CSAT-dongasa-Q10-F02 · 위치점도 · Natural Earth 경위도 기반 재구성. 원본의 위치와 도법으로 추정한 근삿값이다. 해안과 지점을 표시하며 하천은 생략했다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 16,
+      "y": 8,
+      "width": 677,
+      "height": 533,
+      "centralMeridian": 120,
+      "scale": 19.8,
+      "equator": 875,
+      "projection": "conic",
+      "waterFill": "#e6e6e6",
+      "strokeWidth": 0.7,
+      "fontSize": 23,
+      "borders": false,
+      "parallel": 35,
+      "pins": [
+        {
+          "lon": 108.2,
+          "lat": 16.06,
+          "label": "(가)",
+          "dx": -32,
+          "dy": -2,
+          "radius": 4.5,
+          "leader": true
+        },
+        {
+          "lon": 113.26,
+          "lat": 23.13,
+          "label": "(나)",
+          "dx": 0,
+          "dy": -23,
+          "radius": 4.5,
+          "leader": false
+        },
+        {
+          "lon": 121.5,
+          "lat": 31.24,
+          "label": "(다)",
+          "dx": -27,
+          "dy": 0,
+          "radius": 4.5,
+          "leader": false
+        },
+        {
+          "lon": 126.98,
+          "lat": 37.56,
+          "label": "(라)",
+          "dx": 0,
+          "dy": -22,
+          "radius": 4.5,
+          "leader": false
+        },
+        {
+          "lon": 139.69,
+          "lat": 35.68,
+          "label": "(마)",
+          "dx": -30,
+          "dy": -9,
+          "radius": 4.5,
+          "leader": true
+        }
+      ]
+    }
+  ]
+}

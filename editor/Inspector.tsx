@@ -36,7 +36,7 @@ import { MapRegions } from './MapRegions'
 import type { KoreaMapMark } from '../src/korea-map'
 import { mapProjection, type WorldMapMark } from '../src/world-map'
 import { Spreadsheet } from './Spreadsheet'
-import { recordSheet, tableSheet } from '../src/sheet'
+import { recordSheet, tableSheet, removeMapPin } from '../src/sheet'
 import { LayerIcon } from './Layers'
 
 const ko: Record<string, string> = {
@@ -448,10 +448,22 @@ function Controls({
               options={[
                 { value: 'miller', label: '밀러 원통' },
                 { value: 'equirectangular', label: '정거 원통' },
+                { value: 'conic', label: '정각 원뿔' },
               ]}
-              onChange={(v) => update([[[...base, 'projection'], v]])}
+              onChange={(v) => {
+                const projection = v as WorldMapMark['projection']
+                const center = mapProjection(map).invert!([map.width / 2, map.height / 2])
+                const next = mapProjection({ ...map, projection, equator: 0 })
+                const projected = center && Math.abs(center[1]) <= 90 ? next(center) : null
+                const equator = projected ? map.height / 2 - projected[1] : map.equator
+                update([
+                  [[...base, 'projection'], projection],
+                  [[...base, 'equator'], equator],
+                ])
+              }}
             />
             {slider(['centralMeridian'], '중심 경도', [-180, 180, 0.01])}
+            {map.projection === 'conic' && slider(['parallel'], '표준 위선', [1, 85, 0.1], 45)}
             {slider(['scale'], '배율 (px/°)', [0.1, Math.max(6, map.scale * 2), 0.001])}
             {slider(['equator'], '적도 Y', [-map.height, map.height * 2, 0.1])}
             {slider(['stretchY'], '세로 배율', [0.5, 2, 0.001], 1)}
@@ -462,13 +474,55 @@ function Controls({
             {field(['stroke'], '#111111')}
             {field(['strokeWidth'], 0.65)}
             {field(['borders'], false)}
-            {field(['equatorLabel'], false)}
+            {map.projection !== 'conic' && field(['equatorLabel'], false)}
             {field(['fontSize'], 24)}
           </Section>
         </>
         <Section name="국가별 색상" open={!!map.countries?.length}>
           <MapRegions map={map} base={base} update={update} />
         </Section>
+        {pins.length > 1 && (
+          <Section name="이동 경로" open={!!map.routes?.length}>
+            {map.routes?.map((route, i) => (
+              <Section key={i} name={`연결 ${i + 1}`}>
+                {(['from', 'to'] as const).map((side) => (
+                  <SelectControl
+                    key={side}
+                    label={side === 'from' ? '출발' : '도착'}
+                    value={String(route[side])}
+                    options={pins
+                      .map((p, j) => ({ label: `${j + 1}. ${p.label || '지점'}`, value: String(j) }))
+                      .filter((o) => +o.value !== route[side === 'from' ? 'to' : 'from'])}
+                    onChange={(v) => update([[[...base, 'routes', i, side], Number(v)]])}
+                  />
+                ))}
+                {field(['routes', i, 'strokeWidth'], 1.5)}
+                {field(['routes', i, 'stroke'], map.stroke ?? '#111111')}
+                <Button
+                  variant="secondary"
+                  size="xs"
+                  onClick={() => update([[[...base, 'routes'], map.routes!.filter((_, j) => j !== i)]])}
+                >
+                  연결 삭제
+                </Button>
+              </Section>
+            ))}
+            <Button
+              variant="secondary"
+              size="xs"
+              onClick={() =>
+                update([
+                  [
+                    [...base, 'routes'],
+                    [...(map.routes ?? []), { from: 0, to: 1 }],
+                  ],
+                ])
+              }
+            >
+              + 연결
+            </Button>
+          </Section>
+        )}
         <Section name="지점과 영역">
           <div className="flex gap-2">
             <Button size="xs" variant="secondary" onClick={() => add(false)}>
@@ -501,11 +555,7 @@ function Controls({
                   </>
                 )}
                 {field([...loc, 'strokeWidth'], pin.area ? 1.8 : 0)}
-                <Button
-                  size="xs"
-                  variant="secondary"
-                  onClick={() => update([[[...base, 'pins'], pins.filter((_, j) => i !== j)]])}
-                >
+                <Button size="xs" variant="secondary" onClick={() => update(removeMapPin(map, base, i))}>
                   삭제
                 </Button>
               </Section>

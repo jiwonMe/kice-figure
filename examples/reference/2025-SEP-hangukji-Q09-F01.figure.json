@@ -1,0 +1,174 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 393,
+    "height": 268
+  },
+  "description": "2025-SEP-hangukji-Q09-F01 · 행정구역·국가 식별도 · 2025-01-01 행정구역 기준으로 재구성. 기출과 경계·도서 위치·축척에 차이가 있을 수 있음.",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "level": "district",
+      "province": "51",
+      "x": 7,
+      "y": 8,
+      "width": 284,
+      "height": 250,
+      "fontSize": 21,
+      "strokeWidth": 0.62,
+      "regions": [
+        {
+          "id": "51110",
+          "fill": "#b1b1b1",
+          "label": "A"
+        },
+        {
+          "id": "51810",
+          "fill": "#b1b1b1",
+          "label": "B"
+        },
+        {
+          "id": "51830",
+          "fill": "#b1b1b1",
+          "label": "C"
+        },
+        {
+          "id": "51150",
+          "fill": "#b1b1b1",
+          "label": "D"
+        },
+        {
+          "id": "51760",
+          "fill": "#b1b1b1",
+          "label": "E"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "0"
+          },
+          "x": {
+            "value": 304
+          },
+          "y": {
+            "value": 238
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 17
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "30 km"
+          },
+          "x": {
+            "value": 356
+          },
+          "y": {
+            "value": 238
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 17
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 304
+          },
+          "y": {
+            "value": 254
+          },
+          "x2": {
+            "value": 344
+          },
+          "y2": {
+            "value": 254
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 304
+          },
+          "y": {
+            "value": 249
+          },
+          "x2": {
+            "value": 304
+          },
+          "y2": {
+            "value": 254
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 344
+          },
+          "y": {
+            "value": 249
+          },
+          "x2": {
+            "value": 344
+          },
+          "y2": {
+            "value": 254
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    }
+  ]
+}

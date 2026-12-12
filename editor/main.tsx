@@ -23,7 +23,17 @@ import {
   DropdownMenuTrigger,
 } from './components/ui/dropdown-menu'
 import { Dialog, DialogTitle, DialogDescription, DialogContent } from './components/ui/dialog'
-import { apply, child, download, node, parent, type Document, type Tool, type Update } from './model'
+import {
+  apply,
+  child,
+  download,
+  markPath,
+  node,
+  parent,
+  type Document,
+  type Tool,
+  type Update,
+} from './model'
 import { draw, exportSVG, imageMark, type Drawing } from './render'
 import { movement } from './gizmo'
 import { useMapEdit } from './useMapEdit'
@@ -116,11 +126,11 @@ function App() {
     set(src.current.pop())
     warn('')
   }
-  async function change(doc: Document, id = state!.id, key = '', hidden = state!.hidden) {
+  async function change(doc: Document, id = state!.id, key = '', hidden = state!.hidden, placed?: Drawing) {
     if (!state) return
     const token = ++version.current
     try {
-      const drawing = doc === state.doc ? state.drawing : await draw(doc)
+      const drawing = placed ?? (doc === state.doc ? state.drawing : await draw(doc))
       if (token !== version.current) return
       if (
         !key ||
@@ -138,6 +148,25 @@ function App() {
     } catch (e) {
       if (token === version.current) warn(String(e))
     }
+  }
+  function placeMap(id: string, x: number, y: number, key: string) {
+    if (!state || !Number.isFinite(x) || !Number.isFinite(y)) return
+    const mark = node(state.doc, id)
+    if (!mark || (mark.type !== 'worldMap' && mark.type !== 'koreaMap') || (mark.x === x && mark.y === y))
+      return
+    const path = markPath(id)
+    const doc = apply(state.doc, [
+      [[...path, 'x'], x],
+      [[...path, 'y'], y],
+    ])
+    // Nested layout, auto-sizing, or named dependencies may move other marks.
+    if (!state.doc.page || id.includes('.') || mark.name || state.doc.layout || state.doc.autosize) {
+      void change(doc, id, key)
+      return
+    }
+    const positions = new Map(state.drawing.positions)
+    positions.set(id, { x, y })
+    void change(doc, id, key, state.hidden, { ...state.drawing, positions })
   }
   const commit: Update = (changes, key) => {
     if (state && changes.length) void change(apply(state.doc, changes), state.id, key)
@@ -443,6 +472,7 @@ function App() {
               {...state}
               {...{ select, update, tool, setTool, preview }}
               mapDraft={draft}
+              placeMap={placeMap}
               add={add}
               insert={insert}
               more={() => showInsert(true)}

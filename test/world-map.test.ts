@@ -32,6 +32,31 @@ test("geographic handles invert across the antimeridian for both projections", (
   }
 });
 
+test("conic pin coordinates survive inverse projection and changing the standard parallel", () => {
+  for (const parallel of [30, 45, 60]) {
+    const project = mapProjection({ ...map, projection: "conic", parallel, centralMeridian: -97 });
+    const [lon, lat] = project.invert!(project([-87.63, 41.88])!)!;
+    assert.ok(Math.abs(lon + 87.63) < 1e-6 && Math.abs(lat - 41.88) < 1e-6);
+  }
+});
+
+test("routes use the current projection and reject missing endpoints", () => {
+  const pins = [
+    { lon: 170, lat: 35, label: "A" },
+    { lon: -160, lat: 45, label: "B" },
+  ];
+  const routes = [{ from: 0, to: 1, stroke: "#123abc" }];
+  const route = (centralMeridian: number) => {
+    const marks = worldMap({ ...map, centralMeridian, pins, routes }).marks!;
+    const m = marks.find((m) => m.type === "path" && JSON.stringify(m).includes("#123abc"));
+    assert.ok(m?.type === "path");
+    return (m.encode!.update!.path as { value: string }).value;
+  };
+  assert.equal(route(0).split("M").length - 1, 2);
+  assert.equal(route(150).split("M").length - 1, 1);
+  assert.throws(() => compileFigure(doc({ ...map, pins: [], routes })), /routes/);
+});
+
 test("worldMap lowers to offline clipped paths, country fills, pins and labels", async () => {
   const spec = compileFigure(
     doc({
@@ -60,6 +85,32 @@ test("preview projection never changes full-detail output, including small count
   assert.ok(JSON.stringify(preview).length < JSON.stringify(full).length / 2);
   assert.match(JSON.stringify(preview), /#aaaaaa/);
   assert.deepEqual(worldMap(mark), full);
+});
+
+test("small island winding never paints a Pacific-only viewport as land", () => {
+  const ocean = worldMap({
+    ...map,
+    projection: "equirectangular",
+    width: 254,
+    height: 203,
+    centralMeridian: -160,
+    scale: 78,
+    equator: 3089,
+  });
+  assert.equal(
+    ocean.marks?.some((mark) => mark.type === "path"),
+    false,
+  );
+  const coast = worldMap({
+    ...map,
+    projection: "equirectangular",
+    width: 254,
+    height: 203,
+    centralMeridian: 129.625,
+    scale: 78,
+    equator: 3089,
+  });
+  assert.ok(coast.marks?.some((mark) => mark.type === "path"));
 });
 
 test("worldMap rejects invalid coordinates and unknown country codes", () => {

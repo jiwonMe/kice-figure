@@ -1,4 +1,5 @@
-import { geoPath, geoProjection, type GeoRawProjection } from "d3-geo";
+import { geoArea, geoConicConformalRaw, geoPath, geoProjection, type GeoRawProjection } from "d3-geo";
+import { mapPath } from "./map-path.js";
 import {
   mapLegend,
   regionFill,
@@ -9,7 +10,7 @@ import {
 } from "./map-regions.js";
 import { feature, mesh } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
-import atlas from "world-atlas/countries-50m.json" with { type: "json" };
+import atlas from "world-atlas/countries-10m.json" with { type: "json" };
 import type { GroupMark, Mark } from "vega";
 
 export interface MapPin {
@@ -32,7 +33,9 @@ export interface WorldMapMark {
   y: number;
   width: number;
   height: number;
-  projection?: "miller" | "equirectangular";
+  projection?: "miller" | "equirectangular" | "conic";
+  parallel?: number;
+  routes?: { from: number; to: number; strokeWidth?: number; stroke?: string }[];
   centralMeridian: number;
   /** Local y of the equator; scale is pixels per degree of longitude. */
   equator: number;
@@ -53,17 +56,30 @@ export interface WorldMapMark {
 // The editor uses this same inverse to turn a drag back into lon/lat.
 export function mapProjection(m: WorldMapMark) {
   const k = m.stretchY ?? 1;
-  const miller = m.projection !== "equirectangular";
+  const miller = (m.projection ?? "miller") === "miller";
   const raw: GeoRawProjection = (lon, lat) => [lon, k * (miller ? Math.asinh(Math.tan(0.8 * lat)) / 0.8 : lat)];
   raw.invert = (x, y) => [x, miller ? Math.atan(Math.sinh((0.8 * y) / k)) / 0.8 : y / k];
-  return geoProjection(raw)
-    .rotate([-m.centralMeridian, 0])
-    .scale((m.scale * 180) / Math.PI)
-    .translate([m.width / 2, m.equator])
-    .clipExtent([
-      [0, 0],
-      [m.width, m.height],
-    ]);
+  if (m.projection === "conic") {
+    const parallel = ((m.parallel ?? 45) * Math.PI) / 180;
+    const conic = geoConicConformalRaw(parallel, parallel);
+    const stretched: GeoRawProjection = (lon, lat) => {
+      const [x, y] = conic(lon, lat);
+      return [x, y * k];
+    };
+    stretched.invert = (x, y) => conic.invert!(x, y / k);
+    return configure(stretched);
+  }
+  return configure(raw);
+  function configure(proj: GeoRawProjection) {
+    return geoProjection(proj)
+      .rotate([-m.centralMeridian, 0])
+      .scale((m.scale * 180) / Math.PI)
+      .translate([m.width / 2, m.equator])
+      .clipExtent([
+        [0, 0],
+        [m.width, m.height],
+      ]);
+  }
 }
 
 type WorldTopology = Topology<{ countries: GeometryCollection; land: GeometryCollection }>;
@@ -74,11 +90,19 @@ export const countryIds = [
 ];
 function shapes(source: WorldTopology) {
   const { countries, land } = source.objects;
-  return {
-    land: feature(source, land),
-    borders: mesh(source, countries, (a, b) => a !== b),
-    countries: feature(source, countries).features,
-  };
+  const continents = feature(source, land);
+  const regions = feature(source, countries).features;
+  // Quantization in world-atlas 10m reverses a few tiny Maldivian rings.
+  // D3 would fill their spherical complements, including the entire ocean.
+  // Normalize decoded coordinates, not shared arcs or the imported JSON.
+  for (const { geometry } of [...continents.features, ...regions]) {
+    if (geometry.type !== "MultiPolygon") continue;
+    for (const polygon of geometry.coordinates) {
+      const ring = polygon[0];
+      if (geoArea({ type: "Polygon", coordinates: [ring] }) > 2 * Math.PI) ring.reverse();
+    }
+  }
+  return { land: continents, borders: mesh(source, countries, (a, b) => a !== b), countries: regions };
 }
 // Keep the interactive atlas separate so previews never evict or replace print data.
 const atlases = new WeakMap<WorldTopology, ReturnType<typeof shapes>>();
@@ -94,10 +118,20 @@ const paths = new Map<string, { land: string; borders: string }>();
 const val = <const T>(value: T) => ({ value });
 export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMark {
   const projection = mapProjection(m);
-  const path = geoPath(projection).digits(2);
+  const path = previewAtlas ? geoPath(projection).digits(2) : mapPath(projection);
   const geo = geography(previewAtlas ?? topology);
   const { width, height, scale, centralMeridian, equator, stretchY } = m;
-  const key = JSON.stringify([width, height, scale, centralMeridian, equator, stretchY, m.projection, m.borders]);
+  const key = JSON.stringify([
+    width,
+    height,
+    scale,
+    centralMeridian,
+    equator,
+    stretchY,
+    m.projection,
+    m.parallel,
+    m.borders,
+  ]);
   let cached = previewAtlas ? undefined : paths.get(key);
   if (!cached) {
     cached = { land: path(geo.land) ?? "", borders: m.borders ? (path(geo.borders) ?? "") : "" };
@@ -171,9 +205,33 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
       },
     });
   }
-  if (m.equatorLabel && equator >= 0 && equator <= height) {
+  if (m.equatorLabel && m.projection !== "conic" && equator >= 0 && equator <= height) {
     line(0, equator, 7, equator);
     label(17, equator, "0°", size * 0.75);
+  }
+  for (const route of m.routes ?? []) {
+    const a = m.pins?.[route.from],
+      b = m.pins?.[route.to];
+    if (!a || !b || route.from === route.to) throw new TypeError("worldMap.routes needs two distinct pin indices");
+    const d = geoPath(projection.precision(0.1)).digits(2)({
+      type: "LineString",
+      coordinates: [
+        [a.lon, a.lat],
+        [b.lon, b.lat],
+      ],
+    });
+    if (d)
+      marks.push({
+        type: "path",
+        encode: {
+          update: {
+            path: val(d),
+            fill: val("transparent"),
+            stroke: val(route.stroke ?? ink),
+            strokeWidth: val(route.strokeWidth ?? 1.5),
+          },
+        },
+      });
   }
   for (const pin of m.pins ?? []) {
     const [x, y] = projection([pin.lon, pin.lat])!;
@@ -227,7 +285,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
         },
       });
     }
-    label(x + dx, y + dy, pin.label, size);
+    if (pin.label) label(x + dx, y + dy, pin.label, size);
   }
   marks.push(...mapLegend(m.classes));
   marks.push({

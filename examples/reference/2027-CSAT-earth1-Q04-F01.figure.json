@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 381,
+    "height": 297
+  },
+  "description": "2027-CSAT-earth1-Q04-F01 · 관측소·영역 위치도 · Natural Earth 경위도 기반 재구성. 원본의 위치와 도법으로 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 11,
+      "y": 10,
+      "width": 359,
+      "height": 240,
+      "centralMeridian": 122.7,
+      "scale": 16.7,
+      "equator": 798,
+      "projection": "miller",
+      "waterFill": "#b4b4b4",
+      "strokeWidth": 0,
+      "fontSize": 23,
+      "borders": false,
+      "landFill": "#ffffff",
+      "pins": [
+        {
+          "lon": 127.88,
+          "lat": 37.35,
+          "label": "A",
+          "dx": 18,
+          "dy": 0,
+          "radius": 4,
+          "leader": false
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 191
+          },
+          "y": {
+            "value": 278
+          },
+          "text": {
+            "value": "Ⅰ"
+          },
+          "fontSize": {
+            "value": 25
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    }
+  ]
+}

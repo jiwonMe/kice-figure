@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 258,
+    "height": 328
+  },
+  "description": "2027-CSAT-segyeji-Q11-F01 · 위치점도 · Natural Earth 1:1,000만 기반 재구성. 투영·위치·지시선은 원본에서 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 4,
+      "y": 4,
+      "width": 250,
+      "height": 320,
+      "centralMeridian": -81.25875,
+      "scale": 2.43811,
+      "equator": 166.05,
+      "projection": "miller",
+      "stretchY": 1.00419,
+      "equatorLabel": true,
+      "borders": false,
+      "fontSize": 22,
+      "waterFill": "#e5e5e5",
+      "strokeWidth": 0.63,
+      "pins": [
+        {
+          "label": "",
+          "lon": -114.8914,
+          "lat": 35.9803,
+          "dx": 0,
+          "dy": 0,
+          "leader": false,
+          "radius": 4
+        },
+        {
+          "label": "",
+          "lon": -74.2861,
+          "lat": 45.9263,
+          "dx": 0,
+          "dy": 0,
+          "leader": false,
+          "radius": 4
+        },
+        {
+          "label": "",
+          "lon": -47.6262,
+          "lat": -14.9816,
+          "dx": 0,
+          "dy": 0,
+          "leader": false,
+          "radius": 4
+        },
+        {
+          "label": "",
+          "lon": -59.1105,
+          "lat": -34.1423,
+          "dx": 0,
+          "dy": 0,
+          "leader": false,
+          "radius": 4
+        }
+      ]
+    }
+  ]
+}

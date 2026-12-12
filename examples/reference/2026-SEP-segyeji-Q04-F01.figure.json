@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 560,
+    "height": 365
+  },
+  "description": "2026-SEP-segyeji-Q04-F01 · 위치점도 · Natural Earth 1:1,000만 기반 재구성. 투영·위치·지시선은 원본에서 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8,
+      "y": 8,
+      "width": 544,
+      "height": 349,
+      "centralMeridian": 177.78737,
+      "scale": 3.01411,
+      "equator": 178.322,
+      "projection": "miller",
+      "stretchY": 1.00226,
+      "equatorLabel": true,
+      "borders": false,
+      "fontSize": 24,
+      "waterFill": "#e5e5e5",
+      "strokeWidth": 0.63,
+      "pins": [
+        {
+          "label": "A",
+          "lon": 123.7085,
+          "lat": 42.131,
+          "dx": 0,
+          "dy": -17,
+          "leader": false,
+          "radius": 5
+        },
+        {
+          "label": "B",
+          "lon": 172.8107,
+          "lat": -43.324,
+          "dx": 16,
+          "dy": 4,
+          "leader": false,
+          "radius": 5
+        },
+        {
+          "label": "C",
+          "lon": -122.4936,
+          "lat": 37.6362,
+          "dx": 16,
+          "dy": 0,
+          "leader": false,
+          "radius": 5
+        }
+      ]
+    }
+  ]
+}

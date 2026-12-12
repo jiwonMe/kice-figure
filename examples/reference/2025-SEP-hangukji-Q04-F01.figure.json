@@ -1,0 +1,245 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 745,
+    "height": 445
+  },
+  "description": "2025-SEP-hangukji-Q04-F01 · 행정구역·국가 식별도 · 2025-01-01 행정구역 기준으로 재구성. 기출과 경계·도서 위치·축척에 차이가 있을 수 있음.",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "level": "province",
+      "x": 5,
+      "y": 51,
+      "width": 221,
+      "height": 319,
+      "fontSize": 21,
+      "strokeWidth": 0.62,
+      "regions": [
+        {
+          "id": "41",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "43",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "47",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "51",
+          "fill": "#b1b1b1"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(가)"
+          },
+          "x": {
+            "value": 115
+          },
+          "y": {
+            "value": 19
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 24
+          }
+        }
+      }
+    },
+    {
+      "type": "koreaMap",
+      "level": "province",
+      "x": 260,
+      "y": 51,
+      "width": 221,
+      "height": 319,
+      "fontSize": 21,
+      "strokeWidth": 0.62,
+      "regions": [
+        {
+          "id": "44",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "46",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "47",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "52",
+          "fill": "#b1b1b1"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(나)"
+          },
+          "x": {
+            "value": 370
+          },
+          "y": {
+            "value": 19
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 24
+          }
+        }
+      }
+    },
+    {
+      "type": "koreaMap",
+      "level": "province",
+      "x": 515,
+      "y": 51,
+      "width": 221,
+      "height": 319,
+      "fontSize": 21,
+      "strokeWidth": 0.62,
+      "regions": [
+        {
+          "id": "46",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "47",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "50",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "51",
+          "fill": "#b1b1b1"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(다)"
+          },
+          "x": {
+            "value": 625
+          },
+          "y": {
+            "value": 19
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 24
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "* 수력은 양수식을 제외함."
+          },
+          "x": {
+            "value": 111
+          },
+          "y": {
+            "value": 400
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 17
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(2022)"
+          },
+          "x": {
+            "value": 32
+          },
+          "y": {
+            "value": 427
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 18
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(통계청)"
+          },
+          "x": {
+            "value": 700
+          },
+          "y": {
+            "value": 427
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 17
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 505,
+    "height": 335
+  },
+  "description": "2027-SEP-segyeji-Q07-F01 · 행정구역·국가 식별도 · Natural Earth 1:1,000만 기반 재구성. 투영·위치·지시선은 원본에서 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8,
+      "y": 8,
+      "width": 489,
+      "height": 319,
+      "centralMeridian": 97,
+      "scale": 6.2,
+      "equator": 337,
+      "projection": "miller",
+      "stretchY": 1,
+      "equatorLabel": false,
+      "borders": true,
+      "fontSize": 22,
+      "waterFill": "#e5e5e5",
+      "strokeWidth": 0.63,
+      "countries": [
+        {
+          "id": "860",
+          "fill": "#b2b2b2"
+        },
+        {
+          "id": "356",
+          "fill": "#b2b2b2"
+        },
+        {
+          "id": "104",
+          "fill": "#b2b2b2"
+        },
+        {
+          "id": "608",
+          "fill": "#b2b2b2"
+        }
+      ],
+      "pins": [
+        {
+          "lon": 67.08065,
+          "lat": 43.76492,
+          "label": "(가)",
+          "dx": 49,
+          "dy": -22,
+          "leader": true,
+          "radius": 1,
+          "fill": "transparent"
+        },
+        {
+          "lon": 81.59677,
+          "lat": 30.3399,
+          "label": "(나)",
+          "dx": 59,
+          "dy": -42,
+          "leader": true,
+          "radius": 1,
+          "fill": "transparent"
+        },
+        {
+          "lon": 96.27419,
+          "lat": 26.1715,
+          "label": "(나)",
+          "dx": -32,
+          "dy": -70,
+          "leader": true,
+          "radius": 1,
+          "fill": "transparent"
+        },
+        {
+          "lon": 100.79032,
+          "lat": 22.36912,
+          "label": "(다)",
+          "dx": 46,
+          "dy": -46,
+          "leader": true,
+          "radius": 1,
+          "fill": "transparent"
+        },
+        {
+          "lon": 124.01613,
+          "lat": 15.36464,
+          "label": "(라)",
+          "dx": -44,
+          "dy": 0,
+          "leader": true,
+          "radius": 1,
+          "fill": "transparent"
+        }
+      ]
+    }
+  ]
+}

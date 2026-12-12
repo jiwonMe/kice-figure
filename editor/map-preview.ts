@@ -111,7 +111,8 @@ export function mapPreview(svg: SVGSVGElement, id: string, original: MapMark) {
       const reproject =
         m.type === 'worldMap' &&
         original.type === 'worldMap' &&
-        (m.centralMeridian !== original.centralMeridian ||
+        (m.parallel !== original.parallel ||
+          m.centralMeridian !== original.centralMeridian ||
           m.scale !== original.scale ||
           m.stretchY !== original.stretchY ||
           m.equator !== original.equator ||

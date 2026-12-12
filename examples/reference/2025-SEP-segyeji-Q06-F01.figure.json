@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 440,
+    "height": 310
+  },
+  "description": "2025-SEP-segyeji-Q06-F01 · 행정구역·국가 식별도 · Natural Earth 1:1,000만 기반 재구성. 투영·위치·지시선은 원본에서 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8,
+      "y": 8,
+      "width": 424,
+      "height": 294,
+      "centralMeridian": 119.94585,
+      "scale": 3.45606,
+      "equator": 213.533,
+      "projection": "miller",
+      "stretchY": 0.99948,
+      "equatorLabel": true,
+      "borders": true,
+      "fontSize": 22,
+      "waterFill": "#e5e5e5",
+      "strokeWidth": 0.63,
+      "countries": [
+        {
+          "id": "496",
+          "fill": "#b2b2b2",
+          "label": "A"
+        },
+        {
+          "id": "392",
+          "fill": "#b2b2b2"
+        },
+        {
+          "id": "360",
+          "fill": "#b2b2b2"
+        }
+      ],
+      "pins": [
+        {
+          "lon": 141.64686,
+          "lat": 43.04221,
+          "label": "B",
+          "dx": 21,
+          "dy": 51,
+          "leader": true,
+          "radius": 1,
+          "fill": "transparent"
+        },
+        {
+          "lon": 139.04274,
+          "lat": 36.14853,
+          "label": "B",
+          "dx": 30,
+          "dy": 23,
+          "leader": true,
+          "radius": 1,
+          "fill": "transparent"
+        },
+        {
+          "lon": 131.80907,
+          "lat": 31.77109,
+          "label": "B",
+          "dx": 55,
+          "dy": 6,
+          "leader": true,
+          "radius": 1,
+          "fill": "transparent"
+        },
+        {
+          "lon": 96.50876,
+          "lat": 3.91582,
+          "label": "C",
+          "dx": 41,
+          "dy": 65,
+          "leader": true,
+          "radius": 1,
+          "fill": "transparent"
+        },
+        {
+          "lon": 108.37198,
+          "lat": 0.73328,
+          "label": "C",
+          "dx": 0,
+          "dy": 54,
+          "leader": true,
+          "radius": 1,
+          "fill": "transparent"
+        },
+        {
+          "lon": 119.94585,
+          "lat": -1.87197,
+          "label": "C",
+          "dx": -40,
+          "dy": 45,
+          "leader": true,
+          "radius": 1,
+          "fill": "transparent"
+        },
+        {
+          "lon": 135.85993,
+          "lat": -5.34119,
+          "label": "C",
+          "dx": -95,
+          "dy": 33,
+          "leader": true,
+          "radius": 1,
+          "fill": "transparent"
+        }
+      ]
+    }
+  ]
+}

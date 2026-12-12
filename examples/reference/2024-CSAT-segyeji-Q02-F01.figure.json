@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 777,
+    "height": 375
+  },
+  "description": "2024-CSAT-segyeji-Q02-F01 · 후보 영역 위치도 · Natural Earth 1:1,000만 기반 재구성. 투영·위치·지시선은 원본에서 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8,
+      "y": 8,
+      "width": 761,
+      "height": 359,
+      "centralMeridian": 160,
+      "scale": 2.02,
+      "equator": 225,
+      "projection": "miller",
+      "stretchY": 1.0,
+      "equatorLabel": true,
+      "borders": false,
+      "fontSize": 25,
+      "waterFill": "#e5e5e5",
+      "strokeWidth": 0.63,
+      "pins": [
+        {
+          "label": "A",
+          "lon": -7.0792,
+          "lat": 36.8686,
+          "dx": 14,
+          "dy": 44,
+          "leader": true,
+          "area": {
+            "rx": 17,
+            "ry": 10,
+            "angle": -11
+          },
+          "fill": "#b1b1b1"
+        },
+        {
+          "label": "B",
+          "lon": 59.7525,
+          "lat": 30.6976,
+          "dx": -4,
+          "dy": 47,
+          "leader": true,
+          "area": {
+            "rx": 18,
+            "ry": 10,
+            "angle": 0
+          },
+          "fill": "#b1b1b1"
+        },
+        {
+          "label": "C",
+          "lon": 62.2277,
+          "lat": 42.3426,
+          "dx": 41,
+          "dy": -41,
+          "leader": true,
+          "area": {
+            "rx": 18,
+            "ry": 10,
+            "angle": -17
+          },
+          "fill": "#b1b1b1"
+        },
+        {
+          "label": "D",
+          "lon": 124.1089,
+          "lat": -10.3597,
+          "dx": 67,
+          "dy": -42,
+          "leader": true,
+          "area": {
+            "rx": 18,
+            "ry": 10,
+            "angle": 5
+          },
+          "fill": "#b1b1b1"
+        },
+        {
+          "label": "E",
+          "lon": -108.1683,
+          "lat": 59.828,
+          "dx": 1,
+          "dy": 49,
+          "leader": true,
+          "area": {
+            "rx": 18,
+            "ry": 10,
+            "angle": 10
+          },
+          "fill": "#b1b1b1"
+        }
+      ]
+    }
+  ]
+}

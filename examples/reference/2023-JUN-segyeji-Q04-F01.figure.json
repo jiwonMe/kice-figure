@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 333,
+    "height": 353
+  },
+  "description": "2023-JUN-segyeji-Q04-F01 · 위치점도 · Natural Earth 정각 원뿔 투영. 도법 및 지점 위치는 원본을 바탕으로 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 6,
+      "y": 6,
+      "width": 321,
+      "height": 341,
+      "centralMeridian": 8.7669,
+      "projection": "conic",
+      "parallel": 53.6236,
+      "equator": 725.991,
+      "scale": 10.1162,
+      "stretchY": 0.88844,
+      "borders": true,
+      "fontSize": 22,
+      "strokeWidth": 0.63,
+      "pins": [
+        {
+          "lon": 10.75,
+          "lat": 59.91,
+          "label": "A",
+          "dx": -48,
+          "dy": 0,
+          "leader": true,
+          "radius": 4
+        },
+        {
+          "lon": 21.01,
+          "lat": 52.23,
+          "label": "B",
+          "dx": -21,
+          "dy": -4,
+          "leader": true,
+          "radius": 4
+        },
+        {
+          "lon": 8.95,
+          "lat": 44.41,
+          "label": "C",
+          "dx": -34,
+          "dy": 1,
+          "leader": true,
+          "radius": 4
+        },
+        {
+          "lon": 2.17,
+          "lat": 41.39,
+          "label": "D",
+          "dx": 28,
+          "dy": 6,
+          "leader": true,
+          "radius": 4
+        }
+      ]
+    }
+  ]
+}

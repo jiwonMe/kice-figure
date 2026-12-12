@@ -1,0 +1,199 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 768,
+    "height": 703
+  },
+  "description": "2027-SEP-dongasa-Q11-F02 · 위치점도 · Natural Earth 경위도 기반 재구성. 원본의 위치와 도법으로 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 4,
+      "y": 6,
+      "width": 754,
+      "height": 634,
+      "centralMeridian": 110.5,
+      "scale": 11.05,
+      "equator": 545,
+      "projection": "conic",
+      "waterFill": "#e6e6e6",
+      "strokeWidth": 0.7,
+      "fontSize": 23,
+      "borders": false,
+      "parallel": 22,
+      "pins": [
+        {
+          "lon": 102.25,
+          "lat": 2.19,
+          "label": "㉠",
+          "dx": -85,
+          "dy": 12,
+          "radius": 4.5,
+          "leader": true
+        },
+        {
+          "lon": 106.85,
+          "lat": -6.2,
+          "label": "㉡",
+          "dx": -84,
+          "dy": 9,
+          "radius": 4.5,
+          "leader": true
+        },
+        {
+          "lon": 108.33,
+          "lat": 15.88,
+          "label": "㉢",
+          "dx": 67,
+          "dy": -32,
+          "radius": 4.5,
+          "leader": true
+        },
+        {
+          "lon": 120.98,
+          "lat": 14.6,
+          "label": "㉣",
+          "dx": 81,
+          "dy": -28,
+          "radius": 4.5,
+          "leader": true
+        },
+        {
+          "lon": 129.88,
+          "lat": 32.75,
+          "label": "㉤",
+          "dx": 55,
+          "dy": 44,
+          "radius": 4.5,
+          "leader": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 32
+          },
+          "y": {
+            "value": 682
+          },
+          "text": {
+            "value": "① ㉠"
+          },
+          "fontSize": {
+            "value": 22
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 185
+          },
+          "y": {
+            "value": 682
+          },
+          "text": {
+            "value": "② ㉡"
+          },
+          "fontSize": {
+            "value": 22
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 338
+          },
+          "y": {
+            "value": 682
+          },
+          "text": {
+            "value": "③ ㉢"
+          },
+          "fontSize": {
+            "value": 22
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 491
+          },
+          "y": {
+            "value": 682
+          },
+          "text": {
+            "value": "④ ㉣"
+          },
+          "fontSize": {
+            "value": 22
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 644
+          },
+          "y": {
+            "value": 682
+          },
+          "text": {
+            "value": "⑤ ㉤"
+          },
+          "fontSize": {
+            "value": 22
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          }
+        }
+      }
+    }
+  ]
+}

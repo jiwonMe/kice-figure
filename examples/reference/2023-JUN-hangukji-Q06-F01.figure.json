@@ -1,0 +1,457 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 770,
+    "height": 313
+  },
+  "description": "2023-JUN-hangukji-Q06-F01 · 행정구역·국가 식별도 · 2025-01-01 행정구역 기준으로 재구성. 기출과 경계·도서 위치·축척에 차이가 있을 수 있음. 산점도 수치는 눈금에서 읽은 근삿값이다.",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "level": "district",
+      "province": "11",
+      "x": 471,
+      "y": 26,
+      "width": 291,
+      "height": 240,
+      "fontSize": 21,
+      "strokeWidth": 0.62,
+      "regions": [
+        {
+          "id": "11140",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "11350",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "11680",
+          "fill": "#b1b1b1"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "plot": {
+        "left": 72,
+        "right": 389,
+        "top": 39,
+        "bottom": 240
+      },
+      "data": [
+        {
+          "name": "observations",
+          "values": [
+            {
+              "x": 12,
+              "y": 176,
+              "label": "(가)",
+              "dx": 12,
+              "dy": -19
+            },
+            {
+              "x": 50,
+              "y": 297,
+              "label": "(나)",
+              "dx": -25,
+              "dy": -10
+            },
+            {
+              "x": 50.5,
+              "y": 53,
+              "label": "(다)",
+              "dx": -29,
+              "dy": -6
+            }
+          ]
+        }
+      ],
+      "scales": [
+        {
+          "name": "x",
+          "type": "linear",
+          "domain": [
+            0,
+            60
+          ],
+          "range": "plotX"
+        },
+        {
+          "name": "y",
+          "type": "linear",
+          "domain": [
+            0,
+            350
+          ],
+          "range": "plotY"
+        }
+      ],
+      "marks": [
+        {
+          "type": "plotFrame"
+        },
+        {
+          "type": "plotGuide",
+          "scale": "x",
+          "orient": "bottom",
+          "step": 10,
+          "parts": {
+            "grid": {
+              "encode": {
+                "strokeDash": {
+                  "value": [
+                    3,
+                    3
+                  ]
+                },
+                "strokeWidth": {
+                  "value": 0.65
+                }
+              }
+            },
+            "labels": {
+              "gap": 6,
+              "encode": {
+                "fontSize": {
+                  "value": 19
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "plotGuide",
+          "scale": "y",
+          "orient": "left",
+          "step": 50,
+          "parts": {
+            "grid": {
+              "encode": {
+                "strokeDash": {
+                  "value": [
+                    3,
+                    3
+                  ]
+                },
+                "strokeWidth": {
+                  "value": 0.65
+                }
+              }
+            },
+            "labels": {
+              "gap": 6,
+              "encode": {
+                "fontSize": {
+                  "value": 19
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "plotSeries",
+          "from": {
+            "data": "observations"
+          },
+          "x": {
+            "field": "x",
+            "scale": "x"
+          },
+          "y": {
+            "field": "y",
+            "scale": "y"
+          },
+          "points": {
+            "encode": {
+              "size": {
+                "value": 72
+              },
+              "fill": {
+                "value": "#111111"
+              }
+            }
+          },
+          "labels": {
+            "text": {
+              "field": "label"
+            },
+            "encode": {
+              "dx": {
+                "field": "dx"
+              },
+              "dy": {
+                "field": "dy"
+              },
+              "fontSize": {
+                "value": 22
+              },
+              "align": {
+                "value": "center"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(개)"
+          },
+          "x": {
+            "value": 51
+          },
+          "y": {
+            "value": 17
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 19
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(만 명)"
+          },
+          "x": {
+            "value": 430
+          },
+          "y": {
+            "value": 254
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 18
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "상주인구"
+          },
+          "x": {
+            "value": 230
+          },
+          "y": {
+            "value": 280
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 20
+          }
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "x": 23,
+      "y": 82,
+      "text": "금융 기관 수",
+      "fontSize": 19,
+      "lineHeight": 20
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(2020)"
+          },
+          "x": {
+            "value": 32
+          },
+          "y": {
+            "value": 295
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 16
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(서울시)"
+          },
+          "x": {
+            "value": 433
+          },
+          "y": {
+            "value": 295
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 16
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "0"
+          },
+          "x": {
+            "value": 695
+          },
+          "y": {
+            "value": 271
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 17
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "5 km"
+          },
+          "x": {
+            "value": 737
+          },
+          "y": {
+            "value": 271
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 17
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 695
+          },
+          "y": {
+            "value": 287
+          },
+          "x2": {
+            "value": 725
+          },
+          "y2": {
+            "value": 287
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 695
+          },
+          "y": {
+            "value": 282
+          },
+          "x2": {
+            "value": 695
+          },
+          "y2": {
+            "value": 287
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 725
+          },
+          "y": {
+            "value": 282
+          },
+          "x2": {
+            "value": 725
+          },
+          "y2": {
+            "value": 287
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    }
+  ]
+}

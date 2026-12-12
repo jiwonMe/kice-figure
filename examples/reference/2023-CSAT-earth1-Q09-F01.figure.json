@@ -1,0 +1,299 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 225,
+    "height": 306
+  },
+  "description": "2023-CSAT-earth1-Q09-F01 · 관측소·영역 위치도 · 원본 경위망으로 지점 위치를 추정한 정거 원통도법 개략도.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 75,
+      "y": 10,
+      "width": 139,
+      "height": 251,
+      "centralMeridian": -33.7,
+      "scale": 2.48,
+      "equator": 227,
+      "projection": "equirectangular",
+      "stretchY": 1.27016,
+      "equatorLabel": false,
+      "borders": false,
+      "fontSize": 25,
+      "waterFill": "#ffffff",
+      "strokeWidth": 0.6,
+      "pins": [
+        {
+          "label": "A",
+          "lon": -20.5952,
+          "lat": 55.873,
+          "dx": -15,
+          "dy": 1,
+          "leader": false,
+          "radius": 4
+        },
+        {
+          "label": "B",
+          "lon": -28.2565,
+          "lat": 23.4921,
+          "dx": -15,
+          "dy": -1,
+          "leader": false,
+          "radius": 4
+        }
+      ],
+      "landFill": "#e4e4e4"
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "60°N"
+          },
+          "x": {
+            "value": 38
+          },
+          "y": {
+            "value": 48
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "30°"
+          },
+          "x": {
+            "value": 49
+          },
+          "y": {
+            "value": 143
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "0°"
+          },
+          "x": {
+            "value": 55
+          },
+          "y": {
+            "value": 237
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 26
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "60°"
+          },
+          "x": {
+            "value": 80
+          },
+          "y": {
+            "value": 281
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 25
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "20°W"
+          },
+          "x": {
+            "value": 185
+          },
+          "y": {
+            "value": 281
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 25
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 69
+          },
+          "y": {
+            "value": 48
+          },
+          "x2": {
+            "value": 75
+          },
+          "y2": {
+            "value": 48
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 69
+          },
+          "y": {
+            "value": 143
+          },
+          "x2": {
+            "value": 75
+          },
+          "y2": {
+            "value": 143
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 69
+          },
+          "y": {
+            "value": 237
+          },
+          "x2": {
+            "value": 75
+          },
+          "y2": {
+            "value": 237
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 80
+          },
+          "y": {
+            "value": 261
+          },
+          "x2": {
+            "value": 80
+          },
+          "y2": {
+            "value": 267
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 179
+          },
+          "y": {
+            "value": 261
+          },
+          "x2": {
+            "value": 179
+          },
+          "y2": {
+            "value": 267
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    }
+  ]
+}

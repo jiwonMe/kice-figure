@@ -13,12 +13,17 @@
 - 선택(V), 이동(H), 사각형(R), 원(O), 선(L), 텍스트(T). 휠로 확대·축소, 방향키로 위치 이동, Ctrl/Cmd+Z로 실행 취소, Shift를 함께 누르면 다시 실행한다.
 - 편집 내용은 브라우저 메모리에만 있다. 다른 도판을 열거나 새로고침하기 전에 **내보내기 → Figure JSON**으로 저장한다. JSON은 숨긴 레이어도 보존하고 SVG는 보이는 드로잉만 포함한다. 선택·조작용 SVG(gizmo)는 별도 레이어이며 내보내지 않는다.
 
+### 지도 기출 JSON
+
+기출 라이브러리의 **전체 형식 → 좌표 지도**는 경위도 또는 행정구역 코드가 있는 도판만 보여 준다. 지도 원본을 따라 그린 path, 이미지, 픽셀 좌표열은 지도 기출 JSON으로 사용하지 않는다. 원자료를 확인하지 못한 기출은 원본 이미지로 남겨 둔다.
+
 ### 세계지도
 
 **오브젝트 추가 → 세계지도** 또는 **기출 라이브러리 → 지도·공간 분포와 장 → 위치점도 → JSON**에서 시작한다. [점선 영역과 지시선](examples/reference/2023-JUN-segyeji-Q15-F01.figure.json), [원 기호](examples/reference/2026-CSAT-segyeji-Q11-F01.figure.json), [저위도 확대](examples/reference/2026-SEP-segyeji-Q14-F01.figure.json), [세계 전도](examples/reference/2027-JUN-segyeji-Q09-F01.figure.json)의 경위도는 원본에서 추정한 값이다.
 
-- `worldMap`은 Natural Earth 1:50m 경계(world-atlas 2.0.2)를 D3로 투영한 뒤 일반 Vega 경로와 텍스트로 컴파일한다. 원격 지도 타일은 필요 없다. 현대 국가 경계의 개략도이므로 역사 영토에는 별도 경계 데이터가 필요하다.
-- 도곽은 `x, y, width, height`로 정한다. `projection`은 밀러 원통(miller, 기본) 또는 정거 원통(equirectangular), `centralMeridian`은 가운데 경도, `scale`은 경도 1도당 px, `equator`는 도곽 위에서 적도까지의 px, `stretchY`는 세로 배율이다.
+- `worldMap`은 Natural Earth 1:1,000만 경계(world-atlas 2.0.2)를 D3로 투영한 뒤 일반 Vega 경로와 텍스트로 컴파일한다. 원격 지도 타일은 필요 없다. 현대 국가 경계의 개략도이므로 역사 영토에는 별도 경계 데이터가 필요하다.
+- 도곽은 `x, y, width, height`로 정한다. `projection`은 밀러 원통(miller, 기본), 정거 원통(equirectangular), 정각 원뿔(conic, 표준 위선 `parallel`), `centralMeridian`은 가운데 경도, `scale`은 경도 1도당 px, `equator`는 도곽 위에서 적도까지의 px, `stretchY`는 세로 배율이다.
+- `routes`의 `from`/`to`는 0부터 시작하는 `pins` 인덱스다. 경위도로 대권 경로를 계산하고 도곽과 중심 경도 반대편에서 자른다.
 - `pins`의 중심 핸들은 경위도(lon, lat), 라벨 핸들은 인쇄 좌표 오프셋(dx, dy)을 바꾼다. 지시선(leader), 점선 타원(area: rx, ry, angle), 국가별 음영(countries: ISO 3166-1 숫자 3자리 id와 fill)을 설정할 수 있다.
 
 ### 한국 행정구역과 단계구분도
@@ -27,7 +32,7 @@
 
 - 한국은 `koreaMap.regions`의 2자리 시도 또는 5자리 시군구 코드, 세계는 `worldMap.countries`의 3자리 국가 코드로 지정한다. `label`은 임의의 식별 문자, `dx`·`dy`는 라벨 위치 보정(px)이다.
 - **단계구분도 설정** 후 지역별 자료 값과 구간 경계를 입력한다. `classes.breaks`가 [10,20]이면 `classes.colors`는 10 미만, 10 이상 20 미만, 20 이상 순이다. 미지정 지역은 육지색, 명시한 `fill`은 수치보다 우선한다. `classes.legend`의 x, y는 지도 왼쪽 위 기준이며 범례 핸들로 움직인다.
-- 2025-01-01 기준 통계청 SGIS / [admdongkor](https://github.com/vuski/admdongkor) 경계를 단순화했다. 기출 시점과 경계·명칭이 다를 수 있고 작은 섬은 생략될 수 있다. 재배포 시 [출처 표기](THIRD_PARTY_NOTICES.md)를 유지한다.
+- 2025-01-01 기준 통계청 SGIS / [admdongkor](https://github.com/vuski/admdongkor) 경계를 시군구별 공유 경로로 보존한다. 도판에 투영한 뒤 세계지도 0.08px, 한국지도 0.05px 허용 오차로 경로를 줄인다. 기출 시점과 경계·명칭, 섬의 위치와 표시는 다를 수 있다. 재배포 시 [출처 표기](THIRD_PARTY_NOTICES.md)를 유지한다.
 
 ## 실행
 

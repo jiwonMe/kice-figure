@@ -1,0 +1,242 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 725,
+    "height": 338
+  },
+  "description": "2025-CSAT-segyeji-Q11-F01 · 위치점도 · Natural Earth 1:1,000만 기반 재구성. 투영·위치·지시선은 원본에서 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8,
+      "y": 8,
+      "width": 709,
+      "height": 322,
+      "centralMeridian": 164.7,
+      "scale": 1.9,
+      "equator": 199,
+      "projection": "miller",
+      "stretchY": 0.97368,
+      "equatorLabel": true,
+      "borders": false,
+      "fontSize": 25,
+      "waterFill": "#e5e5e5",
+      "strokeWidth": 0.63,
+      "pins": [
+        {
+          "label": "A",
+          "lon": 31.8053,
+          "lat": 29.9022,
+          "dx": -22,
+          "dy": 58,
+          "leader": false,
+          "radius": 5
+        },
+        {
+          "label": "B",
+          "lon": 151.2789,
+          "lat": -34.7646,
+          "dx": -39,
+          "dy": 17,
+          "leader": false,
+          "radius": 5
+        },
+        {
+          "label": "C",
+          "lon": -73.4579,
+          "lat": 40.3765,
+          "dx": -49,
+          "dy": -14,
+          "leader": false,
+          "radius": 5
+        },
+        {
+          "label": "D",
+          "lon": -76.0895,
+          "lat": -13.434,
+          "dx": 35,
+          "dy": -1,
+          "leader": false,
+          "radius": 5
+        },
+        {
+          "lon": 28.05,
+          "lat": -26.2,
+          "label": "",
+          "radius": 5,
+          "fill": "#ffffff",
+          "strokeWidth": 1.5
+        },
+        {
+          "lon": 115.86,
+          "lat": -31.95,
+          "label": "",
+          "radius": 5,
+          "fill": "#ffffff",
+          "strokeWidth": 1.5
+        },
+        {
+          "lon": -122.42,
+          "lat": 37.77,
+          "label": "",
+          "radius": 5,
+          "fill": "#ffffff",
+          "strokeWidth": 1.5
+        },
+        {
+          "lon": -46.63,
+          "lat": -23.55,
+          "label": "",
+          "radius": 5,
+          "fill": "#ffffff",
+          "strokeWidth": 1.5
+        }
+      ],
+      "routes": [
+        {
+          "from": 4,
+          "to": 0,
+          "strokeWidth": 1.8
+        },
+        {
+          "from": 5,
+          "to": 1,
+          "strokeWidth": 1.8
+        },
+        {
+          "from": 6,
+          "to": 2,
+          "strokeWidth": 1.8
+        },
+        {
+          "from": 7,
+          "to": 3,
+          "strokeWidth": 1.8
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 8
+          },
+          "y": {
+            "value": 290
+          },
+          "width": {
+            "value": 132
+          },
+          "height": {
+            "value": 38
+          },
+          "fill": {
+            "value": "#ffffff"
+          },
+          "stroke": {
+            "value": "#111111"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 20
+          },
+          "y": {
+            "value": 309
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 100
+          },
+          "fill": {
+            "value": "#ffffff"
+          },
+          "stroke": {
+            "value": "#111111"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 85
+          },
+          "y": {
+            "value": 309
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 100
+          },
+          "fill": {
+            "value": "#111111"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "출발"
+          },
+          "x": {
+            "value": 51
+          },
+          "y": {
+            "value": 309
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 18
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "도착"
+          },
+          "x": {
+            "value": 116
+          },
+          "y": {
+            "value": 309
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 18
+          }
+        }
+      }
+    }
+  ]
+}

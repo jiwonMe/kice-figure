@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 503,
+    "height": 333
+  },
+  "description": "2024-CSAT-segyeji-Q04-F01 · 위치점도 · Natural Earth 1:1,000만 기반 재구성. 투영·위치·지시선은 원본에서 추정한 근삿값이다.",
+  "marks": [
+    {
+      "type": "worldMap",
+      "x": 8,
+      "y": 8,
+      "width": 487,
+      "height": 317,
+      "centralMeridian": 10.28765,
+      "scale": 6.91349,
+      "equator": 548.314,
+      "projection": "miller",
+      "stretchY": 0.92857,
+      "equatorLabel": false,
+      "borders": false,
+      "fontSize": 22,
+      "waterFill": "#e5e5e5",
+      "strokeWidth": 0.63,
+      "pins": [
+        {
+          "label": "A",
+          "lon": 25.1138,
+          "lat": 64.5301,
+          "dx": 15,
+          "dy": -19,
+          "leader": true,
+          "radius": 4
+        },
+        {
+          "label": "B",
+          "lon": 10.36,
+          "lat": 59.5918,
+          "dx": 15,
+          "dy": -20,
+          "leader": true,
+          "radius": 4
+        },
+        {
+          "label": "C",
+          "lon": 9.3474,
+          "lat": 53.7951,
+          "dx": 17,
+          "dy": 16,
+          "leader": true,
+          "radius": 4
+        },
+        {
+          "label": "D",
+          "lon": 4.7188,
+          "lat": 52.0682,
+          "dx": 20,
+          "dy": 17,
+          "leader": true,
+          "radius": 4
+        },
+        {
+          "label": "E",
+          "lon": 10.9385,
+          "lat": 44.4058,
+          "dx": -12,
+          "dy": -18,
+          "leader": true,
+          "radius": 4
+        },
+        {
+          "label": "F",
+          "lon": 7.4671,
+          "lat": 44.152,
+          "dx": -13,
+          "dy": -16,
+          "leader": true,
+          "radius": 4
+        }
+      ]
+    }
+  ]
+}

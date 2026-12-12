@@ -1,6 +1,6 @@
 import { layoutColumns } from './table.js'
 import type { TableMark } from './table-types.js'
-import type { FigureSpec as Document } from './types.js'
+import type { WorldMapMark, FigureSpec as Document } from './types.js'
 import { at, type Change, type Path, type RecordNode } from './figure-path.js'
 
 type Scalar = string | number | boolean | null | undefined
@@ -71,6 +71,18 @@ const labels: Record<string, string> = {
   fill: '색상',
   radius: '반경',
   leader: '지시선',
+}
+// A route references the ordered pins. Both the grid and the inspector
+// must drop incident edges and renumber the remaining endpoints together.
+export function removeMapPin(map: WorldMapMark, base: Path, index: number): Change[] {
+  const edits: Change[] = [[[...base, 'pins'], map.pins?.filter((_, i) => i !== index) ?? []]]
+  if (map.routes) {
+    const routes = map.routes
+      .filter((r) => r.from !== index && r.to !== index)
+      .map((r) => ({ ...r, from: r.from > index ? r.from - 1 : r.from, to: r.to > index ? r.to - 1 : r.to }))
+    edits.push([[...base, 'routes'], routes])
+  }
+  return edits
 }
 export type RecordMode = 'data' | 'pins' | 'regions'
 export function recordSheet(doc: Document, path: Path, mode: RecordMode = 'data'): Sheet | undefined {
@@ -157,7 +169,10 @@ export function recordSheet(doc: Document, path: Path, mode: RecordMode = 'data'
     append: editableRows ? () => [[path, [...records, empty(records.length)]]] : undefined,
     removeRow:
       records.length > 1 || mode !== 'data'
-        ? (index) => [[path, records.filter((_, i) => i !== index)]]
+        ? (index) =>
+            mode === 'pins'
+              ? removeMapPin(owner as WorldMapMark, path.slice(0, -1), index)
+              : [[path, records.filter((_, i) => i !== index)]]
         : undefined,
   }
 }

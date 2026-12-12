@@ -208,10 +208,11 @@ export function gizmo(
       })
       const dx = pin.dx ?? 0,
         dy = pin.dy ?? -18
-      handle(a + dx, b + dy, pin.label + ' 라벨', 'move', (u, v) => [
-        [[...base, 'dx'], round(dx + u)],
-        [[...base, 'dy'], round(dy + v)],
-      ])
+      if (pin.label)
+        handle(a + dx, b + dy, pin.label + ' 라벨', 'move', (u, v) => [
+          [[...base, 'dx'], round(dx + u)],
+          [[...base, 'dy'], round(dy + v)],
+        ])
       if (pin.area) {
         const angle = ((pin.area.angle ?? 0) * Math.PI) / 180
         for (const key of ['rx', 'ry'] as const) {

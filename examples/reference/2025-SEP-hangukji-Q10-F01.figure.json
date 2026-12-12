@@ -1,0 +1,728 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 660,
+    "height": 348
+  },
+  "description": "2025-SEP-hangukji-Q10-F01 · 행정구역·국가 식별도 · 2025-01-01 행정구역 기준으로 재구성. 기출과 경계·도서 위치·축척에 차이가 있을 수 있음.",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "level": "district",
+      "province": "11",
+      "x": 7,
+      "y": 49,
+      "width": 232,
+      "height": 194,
+      "fontSize": 21,
+      "strokeWidth": 0.62,
+      "regions": [
+        {
+          "id": "11140",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "11350",
+          "fill": "#b1b1b1"
+        }
+      ]
+    },
+    {
+      "type": "koreaMap",
+      "level": "district",
+      "province": "26",
+      "x": 384,
+      "y": 29,
+      "width": 270,
+      "height": 248,
+      "fontSize": 21,
+      "strokeWidth": 0.62,
+      "regions": [
+        {
+          "id": "26380",
+          "fill": "#b1b1b1"
+        },
+        {
+          "id": "26110",
+          "fill": "#b1b1b1"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "〈서울〉"
+          },
+          "x": {
+            "value": 122
+          },
+          "y": {
+            "value": 18
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 20
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "〈부산〉"
+          },
+          "x": {
+            "value": 520
+          },
+          "y": {
+            "value": 18
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 20
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "A"
+          },
+          "x": {
+            "value": 39
+          },
+          "y": {
+            "value": 65
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 22
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(321)"
+          },
+          "x": {
+            "value": 39
+          },
+          "y": {
+            "value": 89
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 20
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 61
+          },
+          "y": {
+            "value": 93
+          },
+          "x2": {
+            "value": 138
+          },
+          "y2": {
+            "value": 149
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "B"
+          },
+          "x": {
+            "value": 243
+          },
+          "y": {
+            "value": 77
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 22
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(86)"
+          },
+          "x": {
+            "value": 243
+          },
+          "y": {
+            "value": 101
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 20
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 230
+          },
+          "y": {
+            "value": 81
+          },
+          "x2": {
+            "value": 178
+          },
+          "y2": {
+            "value": 77
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "C"
+          },
+          "x": {
+            "value": 436
+          },
+          "y": {
+            "value": 84
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 22
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(93)"
+          },
+          "x": {
+            "value": 436
+          },
+          "y": {
+            "value": 108
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 20
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 436
+          },
+          "y": {
+            "value": 121
+          },
+          "x2": {
+            "value": 480
+          },
+          "y2": {
+            "value": 211
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "D"
+          },
+          "x": {
+            "value": 589
+          },
+          "y": {
+            "value": 195
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 22
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(169)"
+          },
+          "x": {
+            "value": 589
+          },
+          "y": {
+            "value": 220
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 20
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 580
+          },
+          "y": {
+            "value": 197
+          },
+          "x2": {
+            "value": 511
+          },
+          "y2": {
+            "value": 205
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "* 괄호 안의 숫자는 각 구(區)의 주간 인구 지수임."
+          },
+          "x": {
+            "value": 188
+          },
+          "y": {
+            "value": 304
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 17
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(2020)"
+          },
+          "x": {
+            "value": 32
+          },
+          "y": {
+            "value": 329
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 18
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "(통계청)"
+          },
+          "x": {
+            "value": 620
+          },
+          "y": {
+            "value": 329
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 17
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "0"
+          },
+          "x": {
+            "value": 224
+          },
+          "y": {
+            "value": 260
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 17
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "5 km"
+          },
+          "x": {
+            "value": 260
+          },
+          "y": {
+            "value": 260
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 17
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 224
+          },
+          "y": {
+            "value": 276
+          },
+          "x2": {
+            "value": 248
+          },
+          "y2": {
+            "value": 276
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 224
+          },
+          "y": {
+            "value": 271
+          },
+          "x2": {
+            "value": 224
+          },
+          "y2": {
+            "value": 276
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 248
+          },
+          "y": {
+            "value": 271
+          },
+          "x2": {
+            "value": 248
+          },
+          "y2": {
+            "value": 276
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "0"
+          },
+          "x": {
+            "value": 594
+          },
+          "y": {
+            "value": 260
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 17
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "text": {
+            "value": "5 km"
+          },
+          "x": {
+            "value": 630
+          },
+          "y": {
+            "value": 260
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          },
+          "fontSize": {
+            "value": 17
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 594
+          },
+          "y": {
+            "value": 276
+          },
+          "x2": {
+            "value": 618
+          },
+          "y2": {
+            "value": 276
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 594
+          },
+          "y": {
+            "value": 271
+          },
+          "x2": {
+            "value": 594
+          },
+          "y2": {
+            "value": 276
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 618
+          },
+          "y": {
+            "value": 271
+          },
+          "x2": {
+            "value": 618
+          },
+          "y2": {
+            "value": 276
+          },
+          "stroke": {
+            "value": "#222222"
+          },
+          "strokeWidth": {
+            "value": 0.95
+          }
+        }
+      }
+    }
+  ]
+}
