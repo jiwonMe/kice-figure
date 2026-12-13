@@ -1,6 +1,49 @@
 import assert from "node:assert/strict";
 
 export default {
+  async illustrations({page, open, json, wait, shot, h, drag, pick}) {
+    const fixture = async (year) => {
+      await open("과학 삽화와 윤곽선", year + "-JUN-chem1-Q01-F01");
+      await wait(460);
+      assert.equal(await page.locator(".drawing image").count(), 0);
+    };
+    const select = async (i) => {
+      await page.locator('.layer[data-layer-id="' + i + '"] .name').click();
+      await wait(280);
+    };
+    await fixture(2026);
+    const b = await page.locator(".drawing text[data-label-index]").filter({hasText: "에탄올"}).first().boundingBox();
+    await page.mouse.dblclick(b.x + b.width * 0.3, b.y + b.height / 2);
+    const label = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    assert.equal(await label.inputValue(), "에탄올(C_2H_5OH)이");
+    await label.fill("메탄올(CH_3OH)이");
+    await label.press("Enter");
+    await wait(310);
+    assert.equal((await json()).marks[15].annotations[1].text, "메탄올(CH_3OH)이");
+    await page.keyboard.press("Control+z");
+    await wait(410);
+    await select(11);
+    await pick("윤곽", "shapes:s3");
+    await page.getByRole("button", {name: "그라데이션 편집", exact: true}).click();
+    await wait(240);
+    const before = (await json()).marks;
+    assert.equal(before[15].annotations[1].text, "에탄올(C_2H_5OH)이");
+    await shot("kettle-reflections");
+    await drag(h("색상점 2 위치"), -13, -9);
+    const after = (await json()).marks;
+    assert.notDeepEqual(after[11].shapes[2].colorStops, before[11].shapes[2].colorStops);
+    assert.deepEqual(after[12], before[12]);
+    await fixture(2027);
+    await select(6);
+    const initial = (await json()).marks;
+    assert.equal(initial[6].name, "솜사탕 막대");
+    await page.keyboard.press("Shift+ArrowDown");
+    await wait(460);
+    const moved = (await json()).marks;
+    assert(moved[6].y > initial[6].y);
+    assert.deepEqual(moved[5], initial[5]);
+    await shot("cotton-candy");
+  },
   async surfacePaint({page, get, wait, click, h, drag, shot, pick, fresh}) {
     const button = (name) => page.getByRole("button", {name, exact: true});
     const box = await page.locator(".drawing>svg").boundingBox();
