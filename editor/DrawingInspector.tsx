@@ -27,10 +27,23 @@ export function DrawingInspector({
 }) {
   const [name, Icon, key, tip] = definitions[tool]
   const set = (values: Partial<DrawingStyle>) => change({ ...style, ...values })
-  const axis = axesTool(tool)
+  const columns = tool === 'plotColumns'
+  const axis = axesTool(tool) || columns
   const free = tool === 'pen' || tool === 'pencil'
   const fills = shapeTool(tool) || tool === 'rect' || tool === 'circle'
-  const toggle = (field: 'dashed' | 'filled' | 'fillPaths' | 'repeat' | 'grid' | 'ticks', label: string) => (
+  const toggle = (
+    field:
+      | 'dashed'
+      | 'filled'
+      | 'fillPaths'
+      | 'repeat'
+      | 'grid'
+      | 'ticks'
+      | 'numbers'
+      | 'columnsStack'
+      | 'columnsHorizontal',
+    label: string,
+  ) => (
     <button
       className="draw-switch"
       role="checkbox"
@@ -76,18 +89,46 @@ export function DrawingInspector({
         </Section>
         {axis && (
           <Section name="그래프 범위">
-            <Numeric
-              name="가로축 최대"
-              value={style.maxX}
-              bounds={[0.00001, 1e9, 0.1]}
-              change={(maxX) => set({ maxX })}
-            />
-            <Numeric
-              name="세로축 최대"
-              value={style.maxY}
-              bounds={[0.00001, 1e9, 0.1]}
-              change={(maxY) => set({ maxY })}
-            />
+            {columns ? (
+              <>
+                <Numeric
+                  name="범주 수"
+                  value={style.categoryCount}
+                  bounds={[1, 100, 1]}
+                  change={(categoryCount) => set({ categoryCount })}
+                />
+                <Numeric
+                  name="계열 수"
+                  value={style.seriesCount}
+                  bounds={[1, 24, 1]}
+                  change={(seriesCount) => set({ seriesCount })}
+                />
+                <Numeric
+                  name="축 최댓값"
+                  value={style.columnMaximum}
+                  bounds={[1e-5, 1e9, 0.1]}
+                  change={(columnMaximum) => set({ columnMaximum })}
+                />
+                {style.seriesCount > 1 && toggle('columnsStack', '값 누적')}
+                {toggle('columnsHorizontal', '가로 막대')}
+                {toggle('numbers', '막대에 값 표시')}
+              </>
+            ) : (
+              <>
+                <Numeric
+                  name="가로축 최대"
+                  value={style.maxX}
+                  bounds={[0.00001, 1e9, 0.1]}
+                  change={(maxX) => set({ maxX })}
+                />
+                <Numeric
+                  name="세로축 최대"
+                  value={style.maxY}
+                  bounds={[0.00001, 1e9, 0.1]}
+                  change={(maxY) => set({ maxY })}
+                />
+              </>
+            )}
             {toggle('ticks', '눈금과 숫자')}
             {toggle('grid', '격자선')}
             {(style.ticks || style.grid) && (

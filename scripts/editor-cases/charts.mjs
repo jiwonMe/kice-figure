@@ -1,6 +1,117 @@
 import assert from "node:assert/strict";
 
 export default {
+  async columns({page, wait, shot, h, get, drag, pick, tap}) {
+    const b = await page.locator(".drawing>svg").boundingBox(),
+      key = (k) => page.keyboard.press(k);
+    const button = (name) => page.locator(".column-ink").getByRole("button", {name, exact: true});
+    const at = (x, y) => page.mouse.move(b.x + x, b.y + y);
+    const label = page.getByRole("textbox", {name: "라벨 편집"});
+    const edit = async (word, next) => {
+      const b = await page.locator(".drawing text[data-label-index]").filter({hasText: word}).first().boundingBox();
+      await page.mouse.dblclick(b.x + b.width / 2, b.y + b.height / 2);
+      await label.fill(next);
+      await label.press("Enter");
+      await wait(250);
+    };
+    await key("c");
+    await at(90, 80);
+    await page.mouse.down();
+    await at(450, 320);
+    await page.mouse.up();
+    await wait(250);
+    await button("막대 그리기 완료").waitFor();
+    await at(150, 170);
+    await page.mouse.down();
+    await at(258, 212);
+    await page.mouse.up();
+    await wait(180);
+    await page.keyboard.down("Shift");
+    await page.mouse.click(b.x + 270, b.y + 125);
+    await page.keyboard.up("Shift");
+    await wait(180);
+    await at(390, 170);
+    await shot("column-paint");
+    await page.mouse.click(b.x + 390, b.y + 176);
+    await wait(170);
+    await key("Enter");
+    await wait(180);
+    const after = await get();
+    assert.equal(after.type, "columnChart");
+    assert.deepEqual(
+      after.groups.map((g) => g.values[0].value),
+      [45, 80, 60],
+    );
+    await edit("100", "100%");
+    assert.equal((await get()).ticks.at(-1).label.text, "100%");
+    await key("Control+z");
+    await wait(240);
+    assert.equal((await get()).ticks, undefined);
+    await edit("45", "160");
+    assert.equal((await get()).max, 160);
+    await edit("A", "서울");
+    assert.equal((await get()).groups[0].label.text, "서울");
+    await drag(h("B 값"), 0, -24);
+    assert.equal((await get()).groups[1].values[0].value, 96);
+    await page.keyboard.down("Shift");
+    await tap(h("C 값"));
+    await page.keyboard.up("Shift");
+    await shot("column-multiple");
+    await drag(h("C 값"), 0, 24);
+    assert.deepEqual(
+      (await get()).groups.map((g) => g.values[0].value),
+      [160, 80, 44],
+    );
+    await key("Escape");
+    await wait();
+    await page.mouse.click(b.x + 267, b.y + 275);
+    await wait();
+    await button("표 붙여넣기").click();
+    const area = page.getByLabel("막대 데이터 붙여넣기");
+    await area.fill("비교\t봄\t가을\n서울\t24\txx\n부산\t33\t46");
+    await button("표 적용").click();
+    await page.getByRole("alert").filter({hasText: "C2"}).waitFor();
+    await area.fill("비교\t봄\t가을\n서울\t24\t120\n부산\t33\t46\n강릉\t64\t110");
+    await shot("column-paste");
+    await area.press("Control+Enter");
+    await wait(230);
+    assert.deepEqual(
+      (await get()).groups.map((g) => g.values.map((c) => c.value)),
+      [
+        [24, 120],
+        [33, 46],
+        [64, 110],
+      ],
+    );
+    await button("누적 막대").click();
+    await wait(200);
+    assert.equal((await get()).max, 180);
+    await button("가로 막대").click();
+    await wait();
+    await button("막대 그리기").click();
+    await pick("그릴 계열", "1");
+    await page.mouse.click(b.x + 270, b.y + 200);
+    await wait(185);
+    await page.mouse.click(b.x + 270, b.y + 200, {button: "right"});
+    await wait();
+    const q = await get();
+    assert.equal(q.horizontal, true);
+    assert.equal(q.groups[1].values[1].value, 57);
+    assert.equal(q.groups[1].values[0].value, 33);
+    await page.locator(".right .science-row").getByText("범례", {exact: true}).first().click();
+    await wait(230);
+    const loc = (await get()).legend;
+    await drag(h("막대 범례"), -23, 46);
+    assert(Math.abs((await get()).legend.y - loc.y - (46 * 660) / b.width) < 0.1);
+    await shot("column-legend");
+    await page.locator(".right .science-row").getByText("축 생략", {exact: true}).first().click();
+    await wait(160);
+    const cut = (await get()).cut;
+    await drag(h("생략선 위치"), 20, 0);
+    assert((await get()).cut.at > cut.at);
+    await shot("column-done");
+  },
+
   async plotInk({page, wait, shot, get, h, drag}) {
     const b = await page.locator(".drawing>svg").boundingBox(),
       key = (k) => page.keyboard.press(k);

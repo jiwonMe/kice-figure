@@ -66,6 +66,13 @@ export function gripBox(h: Handle): LayerBox {
   const s = h.visual
   const size = (w: number, b: number) => ({ x: h.x - w / 2, y: h.y - b / 2, w, h: b })
   switch (s?.kind) {
+    case 'valueEdge': {
+      const v = s.baseline
+      return s.vertical
+        ? { x: h.x - s.span / 2, y: h.y + Math.min(0, v), w: s.span, h: Math.abs(v) }
+        : { x: h.x + Math.min(0, v), y: h.y - s.span / 2, w: Math.abs(v), h: s.span }
+    }
+    case 'columnBody':
     case 'fringeStrip':
     case 'sliderBody':
     case 'motionInterval':
@@ -142,10 +149,10 @@ export function manyParts(doc: Document, mark: RecordNode, handles: Handle[], ke
     }
     return true
   })
-  return (x, y, shift) =>
+  return (x, y, shift, precise) =>
     disjoint(
       doc,
-      subjects.map((h) => (keyboard ? (h.nudge ?? h.drag) : h.drag)(x, y, shift)),
+      subjects.map((h) => (keyboard ? (h.nudge ?? h.drag) : h.drag)(x, y, shift, precise)),
     )
 }
 export function canAlignParts(handles: Handle[]) {

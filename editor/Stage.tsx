@@ -1,5 +1,6 @@
 import { planPiece, PieceDrop, type DropPlan } from './PieceDrop'
 import { useInclineTool } from './useInclineTool'
+import { useColumnInk } from './useColumnInk'
 import { usePlotInk } from './usePlotInk'
 import { placeFlowNode } from '../src/flow-compose'
 import type { FlowDiagramMark } from '../src/flow-types'
@@ -266,7 +267,8 @@ export function Stage({
   }
   const graph = usePlotInk(inkContext)
   const incline = useInclineTool({ ...inkContext, focusPart })
-  const plot = incline.bar ? incline : graph
+  const columns = useColumnInk({ ...inkContext, focusPart, select })
+  const plot = columns.bar ? columns : incline.bar ? incline : graph
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return
     cancelGesture()
@@ -820,7 +822,7 @@ export function Stage({
           )
           if (!end) setReadout({ x: e.clientX - rect.left, y: e.clientY - rect.top, lines: snap.lines })
           try {
-            commit.current(drag(snap.dx, snap.dy, e.shiftKey), token)
+            commit.current(drag(snap.dx, snap.dy, e.shiftKey, e.metaKey || e.ctrlKey), token)
           } catch (error) {
             warn((error as Error).message)
           }

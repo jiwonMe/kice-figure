@@ -1,5 +1,6 @@
 import type {FigureMark} from "./types.js";
 import type {DiagramPoint as Point} from "./diagram-types.js";
+import {columnLayout} from "./column-geometry.js";
 import {inclineLayout} from "./incline-geometry.js";
 import {flowLayout} from "./flow-geometry.js";
 import {apparatusLayout} from "./apparatus-geometry.js";
@@ -66,6 +67,15 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       const l = motionLayout(m);
       for (const {box: q} of l.positions) box(q, q.width / 2, q.height / 2);
       for (const t of l.ticks) point(t.start, "눈금");
+      break;
+    }
+    case "columnChart": {
+      const {bars, p, level, base} = columnLayout(m);
+      point(p(0, level(base)), "원점");
+      for (const b of bars) {
+        point(b.at, "막대 끝");
+        point(b.foot, "막대 밑점");
+      }
       break;
     }
     case "signalPlot": {

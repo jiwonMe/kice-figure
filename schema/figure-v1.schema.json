@@ -11167,15 +11167,30 @@
                                                                                                                                                         "if": {
                                                                                                                                                           "properties": {
                                                                                                                                                             "type": {
-                                                                                                                                                              "const": "group"
+                                                                                                                                                              "const": "columnChart"
                                                                                                                                                             }
-                                                                                                                                                          }
+                                                                                                                                                          },
+                                                                                                                                                          "required": [
+                                                                                                                                                            "type"
+                                                                                                                                                          ]
                                                                                                                                                         },
                                                                                                                                                         "then": {
-                                                                                                                                                          "$ref": "#/definitions/markGroup"
+                                                                                                                                                          "$ref": "#/definitions/columnChart"
                                                                                                                                                         },
                                                                                                                                                         "else": {
-                                                                                                                                                          "$ref": "#/definitions/markVisual"
+                                                                                                                                                          "if": {
+                                                                                                                                                            "properties": {
+                                                                                                                                                              "type": {
+                                                                                                                                                                "const": "group"
+                                                                                                                                                              }
+                                                                                                                                                            }
+                                                                                                                                                          },
+                                                                                                                                                          "then": {
+                                                                                                                                                            "$ref": "#/definitions/markGroup"
+                                                                                                                                                          },
+                                                                                                                                                          "else": {
+                                                                                                                                                            "$ref": "#/definitions/markVisual"
+                                                                                                                                                          }
                                                                                                                                                         }
                                                                                                                                                       }
                                                                                                                                                     }
@@ -18864,6 +18879,1106 @@
           "minItems": 2,
           "maxItems": 2
         }
+      ]
+    },
+    "columnChart": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "columnChart"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "strokeWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fontSize": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "baseline": {
+          "type": "number"
+        },
+        "horizontal": {
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "grouped",
+            "stacked"
+          ]
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "label": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "font": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "mathSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "leading": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "emptyLineHeight": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "box": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "height": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "corner": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "height"
+                    ]
+                  },
+                  "circle": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "leader": {
+                    "type": "boolean"
+                  },
+                  "haloWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "text"
+                ]
+              },
+              "fill": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "strokeWidth": {
+                "type": "number",
+                "minimum": 0
+              },
+              "pattern": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "hatch",
+                      "dots"
+                    ]
+                  },
+                  "angle": {
+                    "type": "number"
+                  },
+                  "spacing": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "size": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "phase": {
+                    "type": "number"
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "spacing"
+                ]
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "minItems": 1
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "font": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "mathSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "leading": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "emptyLineHeight": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "box": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "height": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "corner": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "height"
+                    ]
+                  },
+                  "circle": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "leader": {
+                    "type": "boolean"
+                  },
+                  "haloWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "text"
+                ]
+              },
+              "at": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "label": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "text": {
+                          "type": "string"
+                        },
+                        "font": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "fill": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "dx": {
+                          "type": "number"
+                        },
+                        "dy": {
+                          "type": "number"
+                        },
+                        "fontSize": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "mathSize": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "align": {
+                          "enum": [
+                            "left",
+                            "center",
+                            "right"
+                          ]
+                        },
+                        "leading": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "emptyLineHeight": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "box": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "width": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "height": {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            "corner": {
+                              "type": "number",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "width",
+                            "height"
+                          ]
+                        },
+                        "circle": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "leader": {
+                          "type": "boolean"
+                        },
+                        "haloWidth": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ]
+                    },
+                    "showValue": {
+                      "type": "boolean"
+                    },
+                    "fill": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "stroke": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "strokeWidth": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "pattern": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "hatch",
+                            "dots"
+                          ]
+                        },
+                        "angle": {
+                          "type": "number"
+                        },
+                        "spacing": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "size": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "phase": {
+                          "type": "number"
+                        },
+                        "color": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "spacing"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ]
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "values"
+            ]
+          },
+          "minItems": 1
+        },
+        "barWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0
+        },
+        "valueSize": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "showValues": {
+          "type": "boolean"
+        },
+        "frame": {
+          "enum": [
+            "axes",
+            "box",
+            "none"
+          ]
+        },
+        "arrow": {
+          "type": "boolean"
+        },
+        "headSize": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "divisions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "ticks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "at": {
+                "type": "number"
+              },
+              "label": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "font": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "mathSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "leading": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "emptyLineHeight": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "box": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "height": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "corner": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "height"
+                    ]
+                  },
+                  "circle": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "leader": {
+                    "type": "boolean"
+                  },
+                  "haloWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "text"
+                ]
+              },
+              "length": {
+                "type": "number",
+                "minimum": 0
+              },
+              "side": {
+                "enum": [
+                  "both",
+                  "positive",
+                  "negative"
+                ]
+              }
+            },
+            "required": [
+              "at"
+            ]
+          },
+          "minItems": 0
+        },
+        "tickLength": {
+          "type": "number",
+          "minimum": 0
+        },
+        "grid": {
+          "type": "boolean"
+        },
+        "valueTitle": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "font": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "dx": {
+              "type": "number"
+            },
+            "dy": {
+              "type": "number"
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "mathSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            },
+            "leading": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "emptyLineHeight": {
+              "type": "number",
+              "minimum": 0
+            },
+            "box": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "corner": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "width",
+                "height"
+              ]
+            },
+            "circle": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "leader": {
+              "type": "boolean"
+            },
+            "haloWidth": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "text"
+          ]
+        },
+        "groupTitle": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "font": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "dx": {
+              "type": "number"
+            },
+            "dy": {
+              "type": "number"
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "mathSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            },
+            "leading": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "emptyLineHeight": {
+              "type": "number",
+              "minimum": 0
+            },
+            "box": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "corner": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "width",
+                "height"
+              ]
+            },
+            "circle": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "leader": {
+              "type": "boolean"
+            },
+            "haloWidth": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "text"
+          ]
+        },
+        "legend": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "swatchWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "swatchHeight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "rowHeight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "gap": {
+              "type": "number",
+              "minimum": 0
+            },
+            "padding": {
+              "type": "number",
+              "minimum": 0
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "corner": {
+              "type": "number",
+              "minimum": 0
+            },
+            "frame": {
+              "type": "boolean"
+            },
+            "reverse": {
+              "type": "boolean"
+            },
+            "strokeWidth": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ]
+        },
+        "cut": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "low": {
+              "type": "number"
+            },
+            "high": {
+              "type": "number"
+            },
+            "at": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "span": {
+              "enum": [
+                "plot",
+                "bars"
+              ]
+            },
+            "gap": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "wavelength": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "amplitude": {
+              "type": "number",
+              "minimum": 0
+            },
+            "strokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "low",
+            "high",
+            "at"
+          ]
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "line"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "x2": {
+                    "type": "number"
+                  },
+                  "y2": {
+                    "type": "number"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "dash": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "x",
+                  "y",
+                  "x2",
+                  "y2"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "north"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "x2": {
+                    "type": "number"
+                  },
+                  "y2": {
+                    "type": "number"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "kind",
+                  "x",
+                  "y",
+                  "x2",
+                  "y2"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "font": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "italic": {
+                    "type": "boolean"
+                  },
+                  "angle": {
+                    "type": "number"
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "haloWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "box": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "height": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "corner": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "tail": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "at": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "width": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "bend": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "height"
+                    ]
+                  },
+                  "leading": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "text",
+                  "x",
+                  "y"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "arrow"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "x2": {
+                    "type": "number"
+                  },
+                  "y2": {
+                    "type": "number"
+                  },
+                  "headLength": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "headWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "double": {
+                    "type": "boolean"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "kind",
+                  "x",
+                  "y",
+                  "x2",
+                  "y2"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "width",
+        "height",
+        "max",
+        "series",
+        "groups"
       ]
     },
     "inclineTrack": {
@@ -76853,15 +77968,30 @@
                                                                                                                                                     "if": {
                                                                                                                                                       "properties": {
                                                                                                                                                         "type": {
-                                                                                                                                                          "const": "group"
+                                                                                                                                                          "const": "columnChart"
                                                                                                                                                         }
-                                                                                                                                                      }
+                                                                                                                                                      },
+                                                                                                                                                      "required": [
+                                                                                                                                                        "type"
+                                                                                                                                                      ]
                                                                                                                                                     },
                                                                                                                                                     "then": {
-                                                                                                                                                      "$ref": "#/definitions/markGroup"
+                                                                                                                                                      "$ref": "#/definitions/columnChart"
                                                                                                                                                     },
                                                                                                                                                     "else": {
-                                                                                                                                                      "$ref": "#/definitions/markVisual"
+                                                                                                                                                      "if": {
+                                                                                                                                                        "properties": {
+                                                                                                                                                          "type": {
+                                                                                                                                                            "const": "group"
+                                                                                                                                                          }
+                                                                                                                                                        }
+                                                                                                                                                      },
+                                                                                                                                                      "then": {
+                                                                                                                                                        "$ref": "#/definitions/markGroup"
+                                                                                                                                                      },
+                                                                                                                                                      "else": {
+                                                                                                                                                        "$ref": "#/definitions/markVisual"
+                                                                                                                                                      }
                                                                                                                                                     }
                                                                                                                                                   }
                                                                                                                                                 }

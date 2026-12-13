@@ -1,3 +1,4 @@
+import {makeColumn} from '../src/column-edit'
 import {isPiece,makePiece,type Piece} from '../src/piece-compose'
 import {makeFlow,makeFlowCycle,makeDivision} from '../src/flow-edit'
 import {makeLattice} from '../src/lattice-presets'
@@ -370,6 +371,8 @@ export function createObject(
       return makeWind(cx,cy,unit)
     case 'drawingGuide':
       return makeGuide(cx,cy,unit)
+    case 'columnChart':
+      return makeColumn(cx,cy,unit)
     case 'inclineTrack':
       return makeIncline(cx,cy,unit)
     case 'fieldDiagram':

@@ -168,6 +168,7 @@ export type PrimitiveTool = 'text' | 'rect' | 'rule' | 'circle'
 export type ShapeTool = import('../src/free-drawing').ShapeTool
 export type GuideTool = import('../src/guide-edit').GuideTool
 export type DrawTool =
+  | import('../src/column-edit').ColumnTool
   | 'slope'
   | import('../src/plot-compose').AxesTool
   | import('../src/flow-compose').FlowTool

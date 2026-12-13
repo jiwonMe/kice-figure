@@ -5,6 +5,9 @@ import { replaceSets } from '../src/venn-edit'
 import type { SetDiagramMark } from '../src/types'
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { assertFigureSchema } from '../src/validate'
+import { columnLayout } from '../src/column-geometry'
+import { setColumnValue } from '../src/column-edit'
+import type { ColumnChartMark } from '../src/column-types'
 import { apply, at, markPath, node, type Change, type Document, type Update } from './model'
 import type { LabelBinding, LabelMap } from './text-bindings'
 import './inline-text.css'
@@ -145,6 +148,19 @@ function edits(doc: Document, { id, path }: LabelBinding, raw: string) {
       : raw
   const changes: Change[] = [[path, value]]
   const m = node(doc, id)
+  if (m.type === 'columnChart' && !m.ticks && path.at(-4) === 'ticks') {
+    const ticks = columnLayout(m as ColumnChartMark).ticks.map(({ t }, i) =>
+      i === Number(path.at(-3)) ? { ...t, label: { ...t.label, text: raw } } : t,
+    )
+    return [[[...markPath(id), 'ticks'], ticks]] as Change[]
+  }
+  if (m.type === 'columnChart' && path.at(-3) === 'values' && path.at(-1) === 'value') {
+    const n = Number(raw.trim().replace(/^−/, '-'))
+    if (!raw.trim() || !Number.isFinite(n)) throw Error('막대 값에는 숫자를 입력하세요.')
+    return [
+      [markPath(id), setColumnValue(m as ColumnChartMark, Number(path.at(-4)), Number(path.at(-2)), n)],
+    ] as Change[]
+  }
   if (m.type === 'setDiagram' && path.at(-3) === 'sets' && path.at(-1) === 'name') {
     const mark = m as SetDiagramMark
     const sets = mark.sets.map((s, i) => (i === path.at(-2) ? { ...s, name: raw } : s))
@@ -231,7 +247,7 @@ export function InlineText({
         assertFigureSchema(apply(doc, changes))
       } catch (e) {
         warn(
-          e instanceof Error && e.message.startsWith('집합')
+          e instanceof Error && /^(집합|막대 값)/.test(e.message)
             ? e.message
             : value.trim()
               ? '이 라벨의 입력 형식을 확인하세요.'

@@ -13,7 +13,7 @@ import {
   position,
   positive,
 } from "./diagram-schema.js";
-import {inkPattern} from "./radial-schema.js";
+import {inkPattern} from "./diagram-schema.js";
 const style = {fill: id, pattern: inkPattern};
 const period = object({...style, end: number, label: offsetLabel, upright: flag, labelAcross: fraction});
 const row = object(

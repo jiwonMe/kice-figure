@@ -249,11 +249,20 @@ function App() {
         ? 'nodes:' + mark.nodes[0].id
         : drawn && mark.type === 'contourDrawing'
           ? 'shapes:' + mark.shapes[0].id
-          : drawn && mark.type === 'inclineTrack'
-            ? 'profile'
-            : undefined)
+          : drawn && mark.type === 'columnChart'
+            ? 'paint'
+            : drawn && mark.type === 'inclineTrack'
+              ? 'profile'
+              : undefined)
     void change({ ...state.doc, marks }, String(marks.length - 1), '', state.hidden, undefined, focus)
-    if (!drawn || !style.repeat || mark.type === 'signalPlot' || mark.type === 'inclineTrack' || writingTool(tool))
+    if (
+      !drawn ||
+      !style.repeat ||
+      mark.type === 'signalPlot' ||
+      mark.type === 'inclineTrack' ||
+      mark.type === 'columnChart' ||
+      writingTool(tool)
+    )
       setTool(mark.type === 'circuit' ? 'wire' : 'select')
     if (innerWidth < 760) {
       toggleLeft(false)

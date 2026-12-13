@@ -150,3 +150,28 @@
     display: none;
   }
 }
+
+.column-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.column-hint select {
+  margin-top: 4px;
+  max-width: 110px;
+  font: inherit;
+  border-radius: 5px;
+  padding: 3px;
+  color: white;
+  border: 0;
+  background: #494949;
+}
+@container (max-width: 650px) {
+  .column-ink .plot-ink-row button span { display: none; }
+}
+@media(max-width: 1120px){
+  .column-ink .plot-ink-row button span { display: none; }
+  .column-ink .plot-ink-row { flex-wrap: wrap; }
+}

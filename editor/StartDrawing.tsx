@@ -14,6 +14,8 @@ const shortcuts: [Tool, string][] = [
   ['dimension', '치수선'],
   ['angle', '각도'],
   ['plotAxes', '그래프'],
+  ['plotColumns', '막대'],
+  ['spring', '용수철'],
   ['flowBox', '순서도'],
   ['slope', '빗면'],
   ['wire', '회로'],

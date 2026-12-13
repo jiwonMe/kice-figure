@@ -4,6 +4,7 @@ import {
   flag,
   fraction,
   id,
+  inkPattern,
   layout,
   list,
   number,
@@ -12,10 +13,6 @@ import {
   positive,
 } from "./diagram-schema.js";
 const zero = {...number, minimum: 0};
-export const inkPattern = object(
-  {kind: {enum: ["hatch", "dots"]}, angle: number, spacing: positive, size: positive, phase: number, color: id},
-  ["kind", "spacing"],
-);
 const label = object(
   {...offsetLabel.properties, at: fraction, depth: fraction, percent: {enum: ["inline", "below"]}, elbow: zero},
   ["text"],

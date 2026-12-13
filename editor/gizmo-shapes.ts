@@ -288,7 +288,13 @@ export type RailShape={x:number;y:number;d:string;angle:number}&(
   | {kind:'railGap';gap:number}
   | {kind:'railResistor';length:number;at:number;radial:boolean;offset:number}
 )
+export type ColumnShape =
+  | {kind:'columnBody';width:number;height:number;horizontal:boolean;value:number}
+  | {kind:'columnWidth'|'columnGroup';horizontal:boolean;span:number;value:number}
+  | {kind:'columnBreak';horizontal:boolean;value:number;d:string;x:number;y:number}
+  | {kind:'columnLegend';width:number;height:number}
 export type GizmoShape =
+  | ColumnShape
   | {kind:'bubbleTip';dx:number;dy:number;angle:number;active:boolean}
   | {kind:'bubbleBase';vertical:boolean;span:number;at:number}
   | {kind:'boxRound';radius:number;max:number}

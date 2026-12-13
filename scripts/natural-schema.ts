@@ -13,7 +13,7 @@ import {
   position,
   positive,
 } from "./diagram-schema.js";
-import {inkPattern} from "./radial-schema.js";
+import {inkPattern} from "./diagram-schema.js";
 const symbol = object(
   {
     ...position,

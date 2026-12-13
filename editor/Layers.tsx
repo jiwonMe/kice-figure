@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   Atom,
   Waypoints,
+  ChartColumnIncreasing,
   ChartColumn,
   CircuitBoard,
   ChartSpline,
@@ -126,6 +127,7 @@ const icons: Record<string, LucideIcon> = {
   glassware: Beaker,
   windField: Wind,
   drawingGuide: Ruler,
+  columnChart: ChartColumnIncreasing,
   inclineTrack: Mountain,
   fieldDiagram: Magnet,
   worldMap: Globe2,

@@ -1,8 +1,10 @@
+import { columnDefaults, draftColumns } from '../src/column-edit'
 import { draftIncline } from '../src/incline-edit'
 import {
   Mountain,
   createLucideIcon,
   Circle,
+  ChartColumnIncreasing,
   ChartSpline,
   SquareChartGantt,
   Axis3D,
@@ -92,6 +94,12 @@ export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
     'K',
     '드래그해 바닥이나 경사를 그리세요. 경로 위를 눌러 물체·위치점·도르래를 놓을 수 있습니다. Shift 15° 단위',
   ],
+  plotColumns: [
+    '막대그래프',
+    ChartColumnIncreasing,
+    'C',
+    '영역을 그린 뒤 막대가 닿을 곳을 클릭하거나 표를 붙여 넣으세요.',
+  ],
   plotAxes: [
     '그래프 축',
     ChartSpline,
@@ -128,7 +136,7 @@ export const families: { name: string; tools: Tool[] }[] = [
   },
   { name: '경로', tools: ['pen', 'pencil'] },
   { name: '텍스트와 수식', tools: ['text', 'formula', 'textBox', 'callout'] },
-  { name: '그래프', tools: ['plotAxes', 'plotPlane', 'plotFrame', 'slope'] },
+  { name: '그래프', tools: ['plotAxes', 'plotColumns', 'plotPlane', 'plotFrame', 'slope'] },
   { name: '순서도', tools: ['flowBox', 'flowDecision', 'flowOval', 'flowStart', 'flowText'] },
   { name: '회로', tools: ['wire'] },
 ]
@@ -139,6 +147,8 @@ export const toolKey = (e: KeyboardEvent) => {
 
 export const defaults = {
   ...chartDefaults,
+  ...columnDefaults,
+  columnMaximum: 100,
   stroke: '#222222',
   strokeWidth: 1.35,
   fill: '#d9d9d9',
@@ -213,6 +223,18 @@ export function makeDrawing(
   alt: boolean,
 ): FigureMark {
   if (tool === 'slope') return draftIncline(x, y, dx, dy, style.fontSize, style.strokeWidth)
+  if (tool === 'plotColumns')
+    return draftColumns(
+      x,
+      y,
+      dx,
+      dy,
+      style.fontSize,
+      style.strokeWidth,
+      { ...style, maxY: style.columnMaximum },
+      shift,
+      alt,
+    )
   if (axesTool(tool)) return axesDraft(tool, x, y, dx, dy, style.fontSize, style.strokeWidth, style, shift, alt)
   if (flowTool(tool)) {
     const mark = flowDraft(tool, x, y, dx, dy, style.fontSize, style.strokeWidth, shift)
