@@ -1,0 +1,581 @@
+import { printPage } from '../../src/workspace/artboard'
+import { layerResize } from '../../src/workspace/layer-resize'
+import type { PlaceSaved } from '../assets/saved-elements'
+import { strokeSelection, type StrokeAction } from '../../src/drawing/path-edit'
+import { joinablePaths } from '../../src/drawing/path-layers'
+import type { ContourDrawingMark } from '../../src/drawing/contour-types'
+import type { PenStart } from '../drawing/DrawingPins'
+import { scaleSelection } from '../../src/charts/number-line-edit'
+import type { NumberLineMark } from '../../src/charts/number-line-types'
+import { selectedPlotPoints, type PointFormat } from '../../src/charts/plot-points'
+import type { SignalPlotMark } from '../../src/charts/signal-types'
+import { flowFragment, pasteFlowFragment } from '../../src/diagrams/flow-compose'
+import { appendFlowLink, reverseFlowLink } from '../../src/diagrams/flow-edit'
+import { flowLayout } from '../../src/diagrams/flow-geometry'
+import type { FlowDiagramMark } from '../../src/diagrams/flow-types'
+import { guideCount } from '../../src/drawing/guide-edit'
+import type { DrawingGuideMark } from '../../src/drawing/guide-types'
+import { scienceHandles as grips } from '../science-handles'
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
+import {
+  alignLayers,
+  layerMotion,
+  markTranslation,
+  spacingLayout,
+  type Alignment,
+  type LayerBox,
+  type LayerBounds,
+} from '../../src/workspace/layer-geometry'
+import {
+  canUngroup,
+  hiddenLayer,
+  editLayers,
+  layerClipboard,
+  layerLocks,
+  lockOwner,
+  setLayerLocks,
+  layersIn,
+  pasteLayers,
+  sameParent,
+  type LayerDrop,
+  type LayerCommand,
+} from '../../src/workspace/layer-selection'
+import { apply, markPath, node, parent, type Document, type Update } from '../model'
+import {
+  alignParts,
+  disjoint,
+  gripBox,
+  canAlignParts,
+  duplicateNotes,
+  layerIds,
+  layerSelection,
+  manyParts,
+  partHandles,
+  partIds,
+  partSelection,
+  removeParts,
+  type Selection,
+} from './selection'
+import { movement } from './gizmo'
+import type { WireRange } from '../../src/circuits/circuit-edit'
+import { annotationIndex, type ScienceMark } from '../properties/annotation-handles'
+import { scienceKind } from '../science-catalog'
+
+export type Command =
+  | LayerCommand
+  | 'selectAll'
+  | 'clear'
+  | 'copy'
+  | 'store'
+  | 'resizeLayer'
+  | 'cut'
+  | 'paste'
+  | 'hide'
+  | 'showAll'
+  | 'lock'
+  | 'unlockAll'
+  | 'parent'
+  | 'partDelete'
+  | 'partDuplicate'
+  | 'sameKind'
+  | 'connect'
+  | 'reverse'
+export type SelectionTools = ReturnType<typeof useSelection>
+export type EditorClipboard = { clip: ReturnType<typeof layerClipboard>; count: number; flow?: FlowDiagramMark }
+type Options = {
+  store: (ids: string[]) => void
+  place: PlaceSaved
+  copied: { current: EditorClipboard | undefined }
+  doc: Document
+  state: Selection
+  hidden: Set<string>
+  select: (pick: Selection) => void
+  save: (doc: Document, pick: Selection, hidden: Set<string>) => void
+  update: Update
+  warn: (s: string) => void
+  activatePen: () => void
+  cutWire: (id: string, range: WireRange) => void
+}
+type MenuSite = { x: number; y: number; under: string[]; locked?: string; editText?: () => void }
+
+export function useSelection({
+  store,
+  place,
+  copied,
+  doc,
+  state,
+  hidden,
+  select,
+  save,
+  update,
+  warn,
+  cutWire,
+  activatePen,
+}: Options) {
+  const [hover, highlight] = useState<string>()
+  const [menu, open] = useState<MenuSite>()
+  const bounds = useRef<LayerBounds>(new Map())
+  const [measured, readBounds] = useState<LayerBounds>()
+  const [linked, setLinked] = useState(false)
+  const [frameId, setFrameId] = useState('')
+
+  const ids = layerIds(state),
+    parts = partIds(state)
+  const mark = node(doc, state.id)
+  const lastCopy = useRef<{ doc: Document; ids: string[]; delta: { x: number; y: number } } | undefined>(undefined)
+  const penFrom = useRef<PenStart | undefined>(undefined)
+  const path =
+    ids.length === 1 && mark?.type === 'contourDrawing' && !hiddenLayer(state.id, hidden)
+      ? strokeSelection(
+          mark as ContourDrawingMark,
+          parts.map((p) => p.focus),
+        )
+      : undefined
+  const joinPaths = joinablePaths(doc, ids, hidden)
+  function changePath(action: StrokeAction | 'continue') {
+    if (action === 'join' && joinPaths) {
+      const result = joinPaths()
+      save(result.doc, { id: result.id, focusPart: result.key }, result.hidden)
+      return
+    }
+    if (!path) return
+    if (action === 'continue') {
+      if (!path.canExtend) return
+      penFrom.current = { layer: state.id, shape: path.i, start: path.fromStart }
+      activatePen()
+      return
+    }
+    const result = path.edit(action)
+    if (!result) return
+    const picked = partSelection(
+      state.id,
+      result.keys.map((focus) => ({ focus, kind: focus.startsWith('knots:') ? 'curveKnot' : 'contourPath' })),
+    )
+    if (result.mark === mark) select(picked)
+    else save(apply(doc, [[markPath(state.id), result.mark]]), picked, hidden)
+  }
+  const soleShape =
+    parts.length === 1 &&
+    ((mark.type === 'drawingGuide' && guideCount(mark as DrawingGuideMark) === 1) ||
+      (mark.type === 'contourDrawing' &&
+        mark.shapes.length === 1 &&
+        !mark.annotations?.length &&
+        parts[0].focus === 'shapes:' + mark.shapes[0].id))
+  const multi = ids.length > 1 || parts.length > 1,
+    inside = parts.length > 0 && !soleShape
+  const handles = parts.length > 1 ? partHandles(doc, state) : []
+  const count = parts.length || ids.length
+  const locks = useMemo(() => layerLocks(doc), [doc])
+  const owner = (id: string) => lockOwner(id, locks)
+  const choose = (values: string[]) =>
+    select(
+      layerSelection(
+        doc,
+        values.filter((id) => !owner(id)),
+      ),
+    )
+  function toggleLock(key: string) {
+    const locked = owner(key)
+    const targets = locked ? [locked] : ids.includes(key) ? ids : [key]
+    if (!key) return
+    const next = setLayerLocks(doc, targets, !locked)
+    const pick = locked ? { id: locked } : ids.includes(key) ? { id: '' } : state
+    save(next, pick, hidden)
+  }
+  const toParent = () => select({ id: inside || state.focusWire ? state.id : parent(state.id) })
+  const canGroup = ids.length > 1 && sameParent(ids)
+  const canRelease = ids.length > 0 && ids.every((id) => canUngroup(node(doc, id)))
+  const flow = inside && mark.type === 'flowDiagram' ? (mark as FlowDiagramMark) : undefined
+  const selectedNodes = flow
+    ? parts.map((p) => (p.focus.startsWith('nodes:') ? p.focus.slice(6) : '')).filter(Boolean)
+    : []
+  const flowNodes = !!flow && selectedNodes.length === parts.length
+  const scale =
+    inside && mark.type === 'numberLine'
+      ? scaleSelection(
+          mark as NumberLineMark,
+          parts.map((p) => p.focus),
+        )
+      : undefined
+  const scaleAction = (action: 'toggle' | 'flip' | 'split') => {
+    if (scale) update([[markPath(state.id), scale.change(action)]])
+  }
+  const plotPoints =
+    inside && mark.type === 'signalPlot'
+      ? selectedPlotPoints(
+          mark as SignalPlotMark,
+          parts.map((p) => p.focus),
+        )
+      : undefined
+  const formatPoints = (format: PointFormat) => {
+    if (plotPoints) update([[markPath(state.id), plotPoints.apply(format)]])
+  }
+  const canConnect = flowNodes && selectedNodes.length === 2
+  const linkIndex =
+    flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
+  const canCopyParts =
+    flowNodes ||
+    (inside && scienceKind(mark.type) && parts.every((q) => annotationIndex(mark as ScienceMark, q.focus) >= 0))
+  function pasteFlow(target: FlowDiagramMark, fragment: FlowDiagramMark, delta: number) {
+    const { roots, mark: next } = pasteFlowFragment(target, fragment, delta)
+    const nextDoc = apply(doc, [[markPath(state.id), next]])
+    save(
+      nextDoc,
+      partSelection(
+        state.id,
+        roots.map((k) => ({ focus: 'nodes:' + k, kind: 'flowNode', label: k + ' 도형 이동' })),
+      ),
+      hidden,
+    )
+  }
+  const allHidden = ids.length > 0 && ids.every((id) => hidden.has(id))
+  const canMove = inside ? handles.length === parts.length : !!layerMotion(doc, ids)
+  const canAlign = inside ? canAlignParts(handles) : canMove && ids.length > 1 && !ids.some((id) => hidden.has(id))
+
+  const boxes = inside
+    ? handles.map(gripBox)
+    : ids.map((id) => bounds.current.get(id)).filter((b): b is LayerBox => !!b)
+  const candidate =
+    measured && !multi && ids.length === 1 && !owner(state.id) && !hiddenLayer(state.id, hidden)
+      ? layerResize(doc, ids, measured)
+      : undefined
+  const canFrame = !!candidate?.single
+  const framing = canFrame && frameId === state.id && !parts.length
+  useEffect(() => {
+    if (frameId && (frameId !== state.id || !!parts.length || !canFrame)) setFrameId('')
+  }, [frameId, state.id, parts.length, canFrame])
+  const toggleFrame = () => {
+    if (!canFrame) return
+    if (!framing && parts.length) select({ id: state.id })
+    setFrameId(framing ? '' : state.id)
+  }
+  const size = framing
+    ? candidate
+    : measured && !inside && ids.length > 1
+      ? layerResize(doc, ids, measured)
+      : mark?.type === 'group'
+        ? candidate
+        : undefined
+  const sizing = size && {
+    ...size,
+    page: printPage(doc) ? doc.page : undefined,
+    uniform: size.uniform || linked,
+    link: size.uniform ? undefined : setLinked,
+  }
+  const spacing = canAlign && boxes.length === count ? spacingLayout(boxes) : undefined
+  function setGap(value: number, key?: string) {
+    if (!spacing || value < 0 || !Number.isFinite(value)) return
+    const shifts = spacing.offsets(value)
+    if (!shifts.some((q) => q.x || q.y)) return
+    try {
+      const edits = inside
+        ? disjoint(
+            doc,
+            handles.map((h, i) => h.drag(shifts[i].x, shifts[i].y)),
+          )
+        : ids.flatMap((id, i) => markTranslation(node(doc, id), markPath(id), true)!(shifts[i].x, shifts[i].y))
+      update(edits, key)
+    } catch (e) {
+      warn((e as Error).message)
+    }
+  }
+  function context(e: MouseEvent, pick: Selection | undefined, under: string[] = [], editText?: () => void) {
+    if (e.defaultPrevented) return
+    e.preventDefault()
+    const locked = pick && owner(pick.id)
+    if (pick) select(locked ? { id: '' } : pick)
+    const box = (e.target as Element).getBoundingClientRect()
+    const x = e.clientX || box.left + 10,
+      y = e.clientY || box.bottom
+    open({ x, y, under, locked, editText })
+  }
+  function align(mode: Alignment) {
+    if (!canAlign) return
+    try {
+      const edits = inside ? alignParts(doc, handles, mode) : alignLayers(doc, ids, bounds.current, mode)
+      if (edits.length) update(edits)
+    } catch (e) {
+      warn((e as Error).message)
+    }
+  }
+  function nudge(x: number, y: number) {
+    const multiPart = parts.length > 1 || !!parts[0]?.label
+    const drag = multiPart
+      ? manyParts(doc, mark, parts.length > 1 ? handles : partHandles(doc, state), true)
+      : ids.length > 1
+        ? layerMotion(doc, ids)
+        : movement(doc, state.id, state.focusPart)
+    if (!drag) return false
+    try {
+      update(drag(x, y), 'nudge-' + JSON.stringify([ids, parts]))
+    } catch (e) {
+      warn((e as Error).message)
+    }
+    return true
+  }
+  // Repeat a precise drag only on the copies in the same document revision.
+  function duplicate(keys: string[], delta?: { x: number; y: number }) {
+    const repeat = lastCopy.current
+    if (
+      !delta &&
+      repeat?.doc === doc &&
+      keys.length === repeat.ids.length &&
+      keys.every((k, i) => k === repeat.ids[i])
+    )
+      delta = repeat.delta
+    const result = editLayers(doc, keys, hidden, 'duplicate', delta)
+    if (!result) return
+    lastCopy.current = delta && { doc: result.doc, ids: result.ids, delta }
+    save(result.doc, layerSelection(result.doc, result.ids), result.hidden)
+  }
+  function perform(cmd: Command) {
+    if (cmd === 'resizeLayer') return toggleFrame()
+    if (cmd === 'clear') return choose([])
+    if (cmd === 'parent') return toParent()
+    if (cmd === 'selectAll') {
+      const scope = sameParent(ids) ? parent(state.id) : ''
+      return choose(layersIn(doc, scope, hidden))
+    }
+    if (cmd === 'lock') return toggleLock(state.id)
+    if (cmd === 'unlockAll') {
+      if (locks.size) save(setLayerLocks(doc, [...locks], false), state, hidden)
+      return
+    }
+    if (cmd === 'showAll') return save(doc, state, new Set())
+    if (cmd === 'paste') {
+      if (!copied.current) return
+      const { clip, count, flow: fragment } = copied.current
+      if (fragment && mark.type === 'flowDiagram' && ids.length === 1 && !hidden.has(state.id)) {
+        copied.current.count++
+        return pasteFlow(mark as FlowDiagramMark, fragment, 12 * (count + 1))
+      }
+      const scope = sameParent(ids) ? parent(state.id) : ''
+      const next = pasteLayers(doc, clip, scope, 12 * (count + 1))
+      copied.current.count++
+      return save(next.doc, layerSelection(next.doc, next.ids), new Set([...hidden, ...next.hidden]))
+    }
+    if (!ids.length) return
+    if (cmd === 'store') return store(ids)
+    if (cmd === 'duplicate') return duplicate(ids)
+    if (cmd === 'connect') {
+      if (!flow || !canConnect) return
+      const { key, next } = appendFlowLink(flow, selectedNodes[0], selectedNodes[1])
+      save(apply(doc, [[markPath(state.id), next]]), { id: state.id, focusPart: key }, hidden)
+      return
+    }
+    if (cmd === 'reverse') {
+      if (!flow || linkIndex < 0) return
+      const q = flowLayout(flow).edges[linkIndex]
+      return update([[[...markPath(state.id), 'links', linkIndex], reverseFlowLink(q.edge, q.bend)]])
+    }
+    if (cmd === 'partDelete') {
+      if (state.focusWire) return cutWire(state.id, state.focusWire)
+      if (soleShape) return perform('delete')
+      if (path?.points && path.same && parts.length >= path.s.knots.length - 1) {
+        const drawing = mark as ContourDrawingMark
+        if (drawing.shapes.length === 1 && !drawing.annotations?.length) return perform('delete')
+        if (drawing.shapes.length > 1) {
+          const shapes = drawing.shapes.filter((_, i) => i !== path.i)
+          return save(apply(doc, [[[...markPath(state.id), 'shapes'], shapes]]), { id: state.id }, hidden)
+        }
+      }
+      if (!inside) return
+      if (mark.type === 'drawingGuide' && parts.length === guideCount(mark as DrawingGuideMark))
+        return perform('delete')
+      if (flow && flowNodes && selectedNodes.length === flow.nodes.length && !flow.annotations?.length)
+        return perform('delete')
+      const next = removeParts(doc, state)
+      if (!next) {
+        warn('이 선택에는 유지해야 하는 요소가 있습니다. 선택 범위를 확인하세요.')
+        return
+      }
+      return save(next, { id: state.id }, hidden)
+    }
+    if (cmd === 'partDuplicate') {
+      if (flow && flowNodes) return pasteFlow(flow, flowFragment(flow, selectedNodes), 12)
+      const next = duplicateNotes(doc, state)
+      if (next) return save(next.doc, next.pick, hidden)
+      return warn('이 요소는 따로 복제할 수 없습니다. Esc로 도판 전체를 선택하세요.')
+    }
+    if (cmd === 'sameKind') {
+      const ref = parts.at(-1)
+      if (!ref?.kind) return
+      const chosen = new Map<string, typeof ref>()
+      for (const grip of allHandles(doc, state.id)) {
+        if (!grip.focus || grip.visual?.kind !== ref.kind || chosen.has(grip.focus)) continue
+        chosen.set(grip.focus, { kind: ref.kind, focus: grip.focus, label: grip.label })
+      }
+      if (chosen.size) select(partSelection(state.id, [...chosen.values()]))
+      return
+    }
+    if (cmd === 'hide') {
+      const off = new Set(hidden)
+      for (const id of ids)
+        if (allHidden) off.delete(id)
+        else off.add(id)
+      return save(doc, layerSelection(doc, ids), off)
+    }
+    if (cmd === 'copy' || cmd === 'cut') {
+      if (flow && flowNodes) {
+        const fragment = flowFragment(flow, selectedNodes)
+        const count = cmd === 'cut' ? -1 : 0
+        copied.current = {
+          flow: fragment,
+          count,
+          clip: { marks: [fragment], scope: parent(state.id), visibility: [] },
+        }
+        if (cmd === 'copy') return
+        if (fragment.nodes.length === flow.nodes.length) {
+          if (flow.annotations?.length)
+            return warn('주석이 있는 순서도를 통째로 잘라내려면 도판 전체를 선택하세요.')
+          return perform('delete')
+        }
+        const next = removeParts(
+          doc,
+          partSelection(
+            state.id,
+            fragment.nodes.map((n) => ({ focus: 'nodes:' + n.id })),
+          ),
+        )
+        if (next) return save(next, { id: state.id }, hidden)
+        return
+      }
+      if (inside) return
+      copied.current = { clip: layerClipboard(doc, ids, hidden), count: cmd === 'cut' ? -1 : 0 }
+      if (cmd === 'copy') return
+      cmd = 'delete'
+    }
+    const result = editLayers(doc, ids, hidden, cmd)
+    if (result) save(result.doc, layerSelection(result.doc, result.ids), result.hidden)
+  }
+  function reorder(keys: string[], drop: LayerDrop) {
+    const result = editLayers(doc, keys, hidden, drop)
+    if (result) save(result.doc, layerSelection(result.doc, result.ids), result.hidden)
+    highlight(undefined)
+  }
+  function run(cmd: Command) {
+    try {
+      perform(cmd)
+    } catch (e) {
+      warn(e instanceof Error ? e.message : String(e))
+    }
+  }
+  function shortcut(e: KeyboardEvent) {
+    const key = e.key.toLowerCase(),
+      mod = e.ctrlKey || e.metaKey
+    if (
+      !mod &&
+      !e.altKey &&
+      !e.shiftKey &&
+      canFrame &&
+      (e.code === 'KeyS' || (framing && key === 'enter' && !(e.target as Element).closest('button,[role=button]')))
+    ) {
+      e.preventDefault()
+      if (!e.repeat) toggleFrame()
+      return true
+    }
+    if (mod && e.shiftKey && (key === 'l' || e.code === 'KeyL')) {
+      e.preventDefault()
+      if (!e.repeat) run(e.altKey ? 'unlockAll' : 'lock')
+      return true
+    }
+    if (mod && e.altKey && e.code === 'KeyK' && ids.length) {
+      e.preventDefault()
+      if (!e.repeat) run('store')
+      return true
+    }
+    if (mod && e.altKey) return false
+    let cmd: Command | undefined
+    if (
+      !mod &&
+      !e.altKey &&
+      !e.shiftKey &&
+      path &&
+      key === 'enter' &&
+      !(e.target as Element).closest('button,[role=button]')
+    ) {
+      e.preventDefault()
+      if (path.points || !parts.length) changePath('edit')
+      else select({ id: state.id })
+      return true
+    }
+    if (mod && !e.shiftKey && (key === 'j' || e.code === 'KeyJ') && (path?.join || joinPaths || path?.canClose)) {
+      e.preventDefault()
+      if (!e.repeat) changePath(path?.join || joinPaths ? 'join' : 'close')
+      return true
+    }
+    if (mod) {
+      if (key === 'a') cmd = e.shiftKey ? 'clear' : 'selectAll'
+      if (key === 'd') cmd = inside ? 'partDuplicate' : 'duplicate'
+      if (key === 'g') cmd = e.shiftKey ? 'ungroup' : 'group'
+      if (key === 'h' && e.shiftKey) cmd = 'hide'
+      if (key === 'enter' && canConnect) cmd = 'connect'
+      if (key === 'c' && (!inside || flowNodes) && !window.getSelection()?.toString()) cmd = 'copy'
+      if (key === 'x' && !window.getSelection()?.toString() && (!inside || flowNodes)) cmd = 'cut'
+      if (key === 'v' && copied.current) cmd = 'paste'
+    }
+    if (!e.altKey && !inside && ids.length && (e.code === 'BracketLeft' || e.code === 'BracketRight')) {
+      const front = e.code === 'BracketRight'
+      cmd = front ? (e.shiftKey ? 'front' : 'up') : e.shiftKey ? 'back' : 'down'
+    }
+    if (!cmd) return false
+    e.preventDefault()
+    if (!e.repeat || cmd === 'up' || cmd === 'down') run(cmd)
+    return true
+  }
+  return {
+    ids,
+    parts,
+    hover,
+    highlight,
+    reorder,
+    select,
+    choose,
+    multi,
+    count,
+    inside,
+    canMove,
+    canAlign,
+    canGroup,
+    canRelease,
+    canCopyParts,
+    flowNodes,
+    canConnect,
+    scale,
+    scaleAction,
+    penFrom,
+    path,
+    joinPaths,
+    changePath,
+    plotPoints,
+    formatPoints,
+    canReverse: linkIndex >= 0,
+    allHidden,
+    locks,
+    owner,
+    toggleLock,
+    duplicate,
+    menu,
+    context,
+    close: () => open(undefined),
+    bounds,
+    readBounds,
+    sizing,
+    canFrame,
+    framing,
+    toggleFrame,
+    spacing,
+    setGap,
+    handles,
+    align,
+    nudge,
+    shortcut,
+    run,
+    place,
+    canPaste: !!copied.current,
+  }
+}
+
+function allHandles(doc: Document, id: string) {
+  return grips(node(doc, id), markPath(id))
+}

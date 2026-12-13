@@ -1,0 +1,409 @@
+import { Plus, Trash2 } from 'lucide-react'
+import { Toggle } from 'dialkit'
+import { Section, Numeric } from '../properties/PropertyControls'
+import { Pick, controls, type ScienceProps } from '../properties/ScienceFields'
+import { Spreadsheet } from './Spreadsheet'
+import { OffsetFields } from '../properties/OffsetFields'
+import { PatternFields } from '../drawing/PatternFields'
+import type { Path } from '../model'
+import type { ColumnChartMark as Chart, ColumnStyle } from '../../src/charts/column-types'
+import { columnLayout, columnInk } from '../../src/charts/column-geometry'
+import {
+  columnSheet,
+  columnPart,
+  removeColumnPart,
+  setColumnValue,
+  addColumn,
+  packColumns,
+  fitColumnDomain,
+  arrangeColumns,
+  resizeColumnPlot,
+  columnBreak,
+  showColumnLegend,
+} from '../../src/charts/column-edit'
+
+export function ColumnControls(props: ScienceProps<Chart>) {
+  const { mark: m, base, update, selectPart, focusPart, dataTab } = props
+  if (dataTab) return <Spreadsheet title="막대 데이터" sheet={columnSheet(m, base)} update={update} />
+  const fields = controls(props),
+    { num, set, text, choose, toggle, clear, change } = fields
+  const l = columnLayout(m),
+    { fs, sw, groups, horizontal, legend } = l
+  const key = focusPart && columnPart(m, focusPart) ? focusPart : 'chart'
+  const { kind, i, j } = columnPart(m, key)!
+  const seriesName = (k: number) => m.series[k].label?.text || m.series[k].id
+  const groupName = (k: number) => m.groups[k].label?.text || '범주 ' + (k + 1)
+  const options: [string, string][] = [
+    ['chart', '그래프 전체'],
+    ['axes', '축과 눈금'],
+  ]
+  if (kind === 'paint') options.push(['paint', '막대 그리기'])
+  if (m.legend) options.push(['legend', '범례'])
+  if (m.cut) options.push(['cut', '축 생략선'])
+  if (m.valueTitle) options.push(['valueTitle', '수치축 제목'])
+  if (m.groupTitle) options.push(['groupTitle', '범주축 제목'])
+  m.series.forEach((_, k) => options.push(['series:' + k, '계열 · ' + seriesName(k)]))
+  groups.forEach(({ i, bars }) => {
+    options.push(['group:' + i, '범주 · ' + groupName(i)])
+    for (const b of bars) options.push(['cell:' + i + ':' + b.j, groupName(i) + ' · ' + seriesName(b.j)])
+  })
+  m.ticks?.forEach((t, k) => options.push(['tick:' + k, '눈금 · ' + (t.label?.text || t.at)]))
+  const stacked = m.mode === 'stacked'
+  const drop = (
+    <div className="science-row">
+      <button
+        className="danger"
+        onClick={() => selectPart('chart', removeColumnPart(m, key))}
+        disabled={(kind === 'group' && groups.length === 1) || (kind === 'series' && m.series.length === 1)}
+      >
+        <Trash2 />
+        {kind === 'cell' ? '값 지우기' : options.find(([v]) => v === key)?.[1] + ' 삭제'}
+      </button>
+    </div>
+  )
+  const v = (i: number, j: number) => (
+    <Numeric
+      key={i + '-' + j}
+      name={kind === 'cell' ? '막대 값' : seriesName(j)}
+      value={m.groups[i].values[j].value}
+      bounds={[-1e12, 1e12, 0.1]}
+      change={(n, k) => update([[base, setColumnValue(m, i, j, n)]], k)}
+    />
+  )
+  const style = (path: Path, s: ColumnStyle, k: number, inherit?: ColumnStyle) => (
+    <>
+      {text([...path, 'fill'], '막대 채우기', inherit?.fill ?? columnInk[k % columnInk.length])}
+      {text([...path, 'stroke'], '막대 테두리', inherit?.stroke ?? 'black')}
+      {num([...path, 'strokeWidth'], '테두리 굵기', inherit?.strokeWidth ?? sw, 0, 30, 0.05)}
+      {inherit?.pattern && !s.pattern && <p className="science-help">계열의 무늬를 사용합니다.</p>}
+      <PatternFields
+        fields={fields}
+        path={[...path, 'pattern']}
+        value={s.pattern}
+        radius={Math.hypot(l.barWidth, l.range) / 2}
+      />
+    </>
+  )
+  const titles = (name: 'valueTitle' | 'groupTitle') => (
+    <OffsetFields
+      fields={fields}
+      p={[name]}
+      label={name === 'valueTitle' ? '수치축 제목' : '범주축 제목'}
+      fs={fs}
+      dx={l[name].offset.x}
+      dy={l[name].offset.y}
+      value={m[name]}
+    />
+  )
+  const ticks = m.ticks ?? l.ticks.map((t) => t.t)
+  const limit = m.series.length * m.groups.length
+  const addRow = limit + m.series.length <= 4096,
+    addSeries = limit + m.groups.length <= 4096
+  const pieces = (
+    <Section name="막대그래프">
+      <Pick value={key} label="편집할 부분" change={(k) => selectPart(k)} options={options} />
+      <div className="science-row">
+        <button onClick={() => selectPart('chart')} aria-pressed={kind === 'chart'}>
+          전체
+        </button>
+        <button onClick={() => selectPart('axes')} aria-pressed={kind === 'axes'}>
+          축·눈금
+        </button>
+        <button
+          aria-pressed={kind === 'legend'}
+          onClick={() => selectPart('legend', m.legend ? undefined : showColumnLegend(m))}
+        >
+          {!m.legend && <Plus />}범례
+        </button>
+        <button
+          aria-pressed={kind === 'cut'}
+          onClick={() => selectPart('cut', m.cut ? undefined : { ...m, cut: columnBreak(m) })}
+        >
+          {!m.cut && <Plus />}축 생략
+        </button>
+      </div>
+    </Section>
+  )
+  function editor() {
+    switch (kind) {
+      case 'cell': {
+        const bar = l.groups[i].bars[j],
+          { cell, label, series } = bar
+        const path = ['groups', i, 'values', j]
+        return (
+          <Section name={groupName(i) + ' · ' + seriesName(j)}>
+            {v(i, j)}
+            {!cell.label && toggle([...path, 'showValue'], '이 값 표시', !!m.showValues)}
+            <OffsetFields
+              fields={fields}
+              p={[...path, 'label']}
+              label="값 대신 쓸 글자"
+              value={cell.label}
+              fs={label.size}
+              dx={label.offset.x}
+              dy={label.offset.y}
+            />
+            {style(path, cell, j, series)}
+            <div className="science-row">
+              <button onClick={() => selectPart('series:' + j)}>계열 서식</button>
+              <button onClick={() => selectPart('group:' + i)}>범주 편집</button>
+              <button
+                onClick={() => {
+                  const q = { ...cell }
+                  delete q.fill
+                  delete q.stroke
+                  delete q.strokeWidth
+                  delete q.pattern
+                  set(path, q)
+                }}
+              >
+                계열 서식 복원
+              </button>
+            </div>
+            {drop}
+          </Section>
+        )
+      }
+      case 'group': {
+        const { group, dx, dy } = groups[i]
+        return (
+          <Section name="범주">
+            <OffsetFields
+              fields={fields}
+              p={['groups', i, 'label']}
+              value={group.label}
+              label="범주 이름"
+              fs={fs}
+              dx={dx}
+              dy={dy}
+            />
+            {num(['groups', i, 'at'], '축 위치', (i + 0.5) / groups.length, 0, 1, 0.005)}
+            {group.values.map((_, k) => v(i, k))}
+            {drop}
+          </Section>
+        )
+      }
+      case 'series': {
+        const s = m.series[i]
+        return (
+          <Section name="계열 서식">
+            <OffsetFields fields={fields} p={['series', i, 'label']} value={s.label} label="계열 이름" fs={fs} />
+            {style(['series', i], s, i)}
+            <p className="science-help">이 계열의 막대와 범례에 적용합니다. 개별 막대 서식은 유지됩니다.</p>
+            {drop}
+          </Section>
+        )
+      }
+      case 'axes':
+      case 'valueTitle':
+      case 'groupTitle':
+        return (
+          <>
+            <Section name="수치축">
+              {num(['min'], '최솟값', 0, -1e12, l.max, 0.1)}
+              {num(['max'], '최댓값', 0, l.min, 1e12, 0.1)}
+              {num(['baseline'], '기준값', l.base, l.min, l.max, 0.1)}
+              <div className="science-row">
+                <button onClick={() => change(fitColumnDomain(m, true))}>값 범위에 맞추기</button>
+                {m.baseline != null && <button onClick={() => clear(['baseline'])}>기준값 자동</button>}
+              </div>
+              {choose(['frame'], '축 모양', { axes: '축', box: '사각 테두리', none: '축 없음' })}
+              {(!m.frame || m.frame === 'axes') && (
+                <>
+                  {toggle(['arrow'], '끝 화살표', true)}
+                  {m.arrow !== false && num(['headSize'], '화살촉 길이', fs * 0.6, 0.1, 100)}
+                </>
+              )}
+              {titles('valueTitle')}
+              {titles('groupTitle')}
+            </Section>
+            <Section name="눈금">
+              {toggle(['grid'], '격자선')}
+              {num(['tickLength'], '눈금 길이', fs * 0.35, 0, 100)}
+              {!m.ticks ? (
+                <>
+                  {num(['divisions'], '구간 수', 4, 0, 100, 1)}
+                  <div className="science-row">
+                    <button onClick={() => set(['ticks'], ticks)}>눈금 개별 편집</button>
+                  </div>
+                  <p className="science-help">구간 수를 0으로 설정하면 눈금과 숫자를 숨깁니다.</p>
+                </>
+              ) : (
+                <>
+                  <div className="science-row">
+                    {ticks.map((t, k) => (
+                      <button key={k} onClick={() => selectPart('tick:' + k)}>
+                        {t.label?.text || t.at}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="science-row">
+                    <button
+                      onClick={() => {
+                        const at = (l.min + l.max) / 2
+                        selectPart('tick:' + ticks.length, {
+                          ...m,
+                          ticks: [...ticks, { at, label: { text: String(at) } }],
+                        })
+                      }}
+                    >
+                      <Plus />
+                      눈금
+                    </button>
+                    <button onClick={() => clear(['ticks'])}>자동 눈금으로 복원</button>
+                  </div>
+                </>
+              )}
+            </Section>
+          </>
+        )
+      case 'tick': {
+        const q = ['ticks', i],
+          t = ticks[i],
+          g = l.ticks.find((s) => s.i === i)
+        return (
+          <Section name="눈금 편집">
+            {num([...q, 'at'], '눈금 값', 0, l.min, l.max, 0.1)}
+            <OffsetFields
+              fields={fields}
+              p={[...q, 'label']}
+              label="표시할 글자"
+              fs={fs}
+              value={t.label}
+              dx={g?.dx}
+              dy={g?.dy}
+            />
+            {num([...q, 'length'], '눈금 길이', g?.length ?? 0, 0, 100)}
+            {choose([...q, 'side'], '방향', { positive: '안쪽', negative: '바깥쪽', both: '양쪽' })}
+            {drop}
+          </Section>
+        )
+      }
+      case 'legend':
+        return (
+          legend && (
+            <Section name="범례">
+              {num(['legend', 'x'], '위치 X', 0, -5000, 5000)}
+              {num(['legend', 'y'], '위치 Y', 0, -5000, 5000)}
+              {num(['legend', 'swatchWidth'], '표본 너비', legend.w, 0.1, 200)}
+              {num(['legend', 'swatchHeight'], '표본 높이', legend.h, 0.1, 200)}
+              {num(['legend', 'rowHeight'], '행 높이', legend.space, 0.1, 200)}
+              {num(['legend', 'padding'], '세로 여백', legend.pad, 0, 200)}
+              {num(['legend', 'paddingX'], '가로 여백', legend.padX, 0, 200)}
+              {num(['legend', 'gap'], '글자 간격', fs * 0.36, 0, 200)}
+              {toggle(['legend', 'frame'], '테두리 표시', true)}
+              {m.legend?.frame !== false && (
+                <>
+                  {num(['legend', 'corner'], '모서리 반경', 0, 0, 100)}
+                  {num(['legend', 'width'], '범례 너비', legend.width, 0.1, 3000)}
+                  {num(['legend', 'strokeWidth'], '선 굵기', sw * 0.82, 0, 30)}
+                </>
+              )}
+              {toggle(['legend', 'reverse'], '역순')}
+              <div className="science-row">
+                {m.series.map((s, k) => (
+                  <button key={s.id} onClick={() => selectPart('series:' + k)}>
+                    {seriesName(k)}
+                  </button>
+                ))}
+              </div>
+              {drop}
+            </Section>
+          )
+        )
+      case 'cut':
+        return (
+          m.cut && (
+            <Section name="수치축 생략">
+              {num(['cut', 'low'], '생략 시작', 0, l.min, m.cut.high)}
+              {num(['cut', 'high'], '생략 끝', 0, m.cut.low, l.max)}
+              {num(['cut', 'at'], '축 위치', 0.5, 0.01, 0.99, 0.01)}
+              {choose(['cut', 'span'], '범위', { plot: '그래프 전체', bars: '막대와 축' })}
+              {num(['cut', 'gap'], '선 간격', fs * 0.2, 0.1, 100)}
+              {num(['cut', 'amplitude'], '물결 높이', fs * 0.12, 0, 100)}
+              {num(['cut', 'wavelength'], '물결 길이', fs * 1.85, 0.1, 500)}
+              {num(['cut', 'strokeWidth'], '선 굵기', sw * 0.83, 0.1, 50)}
+              {drop}
+            </Section>
+          )
+        )
+      default:
+        return (
+          <>
+            <Section name="막대 배치">
+              <Pick
+                label="배치"
+                value={stacked ? 'stacked' : 'grouped'}
+                options={[
+                  ['grouped', '나란히'],
+                  ['stacked', '누적'],
+                ]}
+                change={(v) => change(arrangeColumns(m, v === 'stacked' ? 'stacked' : 'grouped'))}
+              />
+              <Toggle
+                label="가로 방향"
+                checked={horizontal}
+                onChange={(h) => change(arrangeColumns(m, m.mode ?? 'grouped', h))}
+              />
+              <div className="science-row">
+                <button
+                  disabled={!addRow}
+                  onClick={() => selectPart('group:' + groups.length, addColumn(m, 'group'))}
+                >
+                  <Plus />
+                  범주 추가
+                </button>
+                <button
+                  disabled={!addSeries}
+                  onClick={() => selectPart('series:' + m.series.length, addColumn(m, 'series'))}
+                >
+                  <Plus />
+                  계열 추가
+                </button>
+              </div>
+              <div className="science-row">
+                {m.series.map((s, k) => (
+                  <button key={s.id} onClick={() => selectPart('series:' + k)}>
+                    {seriesName(k)}
+                  </button>
+                ))}
+              </div>
+              {num(['barWidth'], '막대 너비', l.barWidth, 0.1, 2000)}
+              {!stacked && m.series.length > 1 && num(['gap'], '계열 간격', l.gap, 0, 500)}
+              <div className="science-row">
+                <button onClick={() => change(packColumns(m))}>너비와 간격 자동 맞춤</button>
+              </div>
+              {toggle(['showValues'], '막대에 값 표시')}
+              {m.showValues && num(['valueSize'], '숫자 크기', fs, 1, 150)}
+              <p className="science-help">
+                막대 끝을 끌어 값을 바꾸고 더블클릭으로 글자와 숫자를 수정하세요. 데이터 탭에서 표 전체를 편집할 수
+                있습니다.
+              </p>
+            </Section>
+            <Section name="그래프 크기">
+              <Numeric
+                name="너비"
+                value={m.width}
+                bounds={[16, 8000, 1]}
+                change={(w, k) => update([[base, resizeColumnPlot(m, w, m.height)]], k)}
+              />
+              <Numeric
+                name="높이"
+                value={m.height}
+                bounds={[16, 8000, 1]}
+                change={(h, k) => update([[base, resizeColumnPlot(m, m.width, h)]], k)}
+              />
+              {num(['fontSize'], '글자 크기', 18, 1, 150)}
+              {num(['strokeWidth'], '선 굵기', 1, 0.01, 50, 0.05)}
+            </Section>
+          </>
+        )
+    }
+  }
+  return (
+    <>
+      {pieces}
+      {editor()}
+    </>
+  )
+}

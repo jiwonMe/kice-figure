@@ -1,0 +1,303 @@
+import { changeLevel, changeScope, koreaGroups, areaName } from '../../src/maps/korea-edit'
+import { useState } from 'react'
+import { ColorControl, Slider, Toggle } from 'dialkit'
+import { Trash2 } from 'lucide-react'
+import { Button } from '../components/ui/button'
+import { Input } from '../components/ui/input'
+import { type Path, type Update } from '../model'
+import { countryIds, type WorldMapMark } from '../../src/maps/world-map'
+import { provinces, koreaRegions, type KoreaMapMark } from '../../src/maps/korea-map'
+import { binLabel, regionFill, type MapClasses, type MapRegion } from '../../src/maps/map-regions'
+
+const countryNames = new Intl.DisplayNames(['ko'], { type: 'region' })
+const countries = countryIds
+  .map((id) => ({ id, name: countryNames.of(new Intl.Locale('und-' + id).region ?? id) ?? id }))
+  .sort((a, b) => a.name.localeCompare(b.name, 'ko'))
+const selectClass = 'h-8 rounded bg-secondary px-2 w-full'
+type Props = { map: KoreaMapMark | WorldMapMark; base: Path; update: Update }
+
+// Commit complete numbers only. Intermediate strings such as '-' and '0.' are valid drafts.
+function NumberField({ label, value, change }: { label: string; value: number; change: (n: number) => void }) {
+  return (
+    <label className="flex items-center justify-between gap-2">
+      {label}
+      <Input
+        type="number"
+        className="h-8 w-28"
+        step="any"
+        defaultValue={value}
+        key={value}
+        onBlur={(e) => {
+          const n = e.target.valueAsNumber
+          if (Number.isFinite(n) && n !== value) change(n)
+          e.target.value = String(value)
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') e.currentTarget.blur()
+        }}
+      />
+    </label>
+  )
+}
+export function MapRegions({ map, base, update }: Props) {
+  const korea = map.type === 'koreaMap'
+  const regions = korea ? koreaRegions(map) : countries
+  const rows = (korea ? map.regions : map.countries) ?? []
+  const path = [...base, korea ? 'regions' : 'countries']
+  const classes = map.classes
+  const [selected, select] = useState('')
+  const visible = rows.filter((r) => regions.some((a) => a.id === r.id))
+  const current = visible.find((r) => r.id === selected) ?? visible[0]
+  const title = (id: string) => {
+    const r = regions.find((r) => r.id === id)
+    return (r && 'province' in r ? `${r.province} ` : '') + (r?.name ?? '') + ` (${id})`
+  }
+  const put = (row: MapRegion, key = '') =>
+    update([[path, rows.map((r) => (r.id === row.id ? row : r))]], key ? `${path}.${row.id}.${key}` : '')
+  const setClasses = (v: MapClasses, key = '') =>
+    update([[[...base, 'classes'], v]], key ? `${base}.classes.${key}` : '')
+  const setStyle = (auto: boolean) => {
+    if (!current) return
+    const { fill, ...row } = current
+    put(auto ? { ...row, value: row.value ?? 0 } : { ...row, fill: fill ?? regionFill(row, classes) ?? '#aaaaaa' })
+  }
+  const add = (id: string) => {
+    if (!id) return
+    select(id)
+    update([[path, [...rows, classes ? { id, value: 0 } : { id, fill: '#a8a8a8' }]]])
+  }
+  return (
+    <>
+      {korea && (
+        <>
+          <select
+            className={selectClass}
+            aria-label="행정구역 단위"
+            value={map.level}
+            onChange={(e) => {
+              const result = changeLevel(map, e.target.value as KoreaMapMark['level'])
+              if (
+                result.conflicts.length &&
+                !window.confirm(
+                  '단위가 달라 값이나 기호를 그대로 옮길 수 없는 지역이 ' +
+                    result.conflicts.length +
+                    '곳 있습니다. 해당 설정을 제외하고 변경할까요?',
+                )
+              )
+                return
+              update([[base, result.map]])
+            }}
+          >
+            <option value="province">시도</option>
+            <option value="city">시군 · 광역시 통합</option>
+            <option value="district">시군구</option>
+          </select>
+          <select
+            className={selectClass}
+            aria-label="시도 범위"
+            value={map.include ? 'custom' : (map.province ?? (map.provinces?.join(' ') || ''))}
+            onChange={(e) => update([[base, changeScope(map, e.target.value ? e.target.value.split(' ') : [])]])}
+          >
+            {map.include && <option value="custom">{areaName(map)}</option>}
+            {map.provinces && !koreaGroups.some((g) => g.ids.join(' ') === map.provinces!.join(' ')) && (
+              <option value={map.provinces.join(' ')}>{areaName(map)}</option>
+            )}
+            {koreaGroups
+              .filter((g) => g.ids.length !== 1)
+              .map((g) => (
+                <option key={g.name} value={g.ids.join(' ')}>
+                  {g.name}
+                </option>
+              ))}
+            {provinces.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+          <small className="text-muted-foreground">2025. 1. 1. 기준 · 통계청 SGIS / admdongkor</small>
+        </>
+      )}
+      <select
+        value=""
+        className={selectClass}
+        aria-label={korea ? '지역 추가' : '국가 추가'}
+        onChange={(e) => add(e.target.value)}
+      >
+        <option value="" disabled>
+          {korea ? '지역 추가' : '국가 추가'}
+        </option>
+        {regions
+          .filter((r) => !rows.some((row) => row.id === r.id))
+          .map((r) => (
+            <option key={r.id} value={r.id}>
+              {title(r.id)}
+            </option>
+          ))}
+      </select>
+      {current && (
+        <div className="fields" key={current.id}>
+          <div className="flex items-center gap-2">
+            <select
+              aria-label="편집할 지역"
+              className={selectClass}
+              value={current.id}
+              onChange={(e) => select(e.target.value)}
+            >
+              {visible.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {title(r.id)}
+                </option>
+              ))}
+            </select>
+            <button title="지역 제거" onClick={() => update([[path, rows.filter((r) => r !== current)]])}>
+              <Trash2 />
+            </button>
+          </div>
+          {classes && <Toggle label="구간 색상 사용" checked={current.fill === undefined} onChange={setStyle} />}
+          {classes && !current.fill ? (
+            <NumberField
+              label="자료 값"
+              value={current.value ?? 0}
+              change={(value) => put({ ...current, value })}
+            />
+          ) : (
+            <ColorControl
+              label="채우기"
+              value={current.fill ?? map.landFill ?? '#ffffff'}
+              onChange={(fill) => put({ ...current, fill }, 'fill')}
+            />
+          )}
+          <Input
+            aria-label="지역 라벨"
+            placeholder="라벨 (예: A)"
+            defaultValue={current.label}
+            key={current.label}
+            onBlur={(e) => {
+              if (e.target.value !== (current.label ?? '')) put({ ...current, label: e.target.value })
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing) e.currentTarget.blur()
+            }}
+          />
+          {current.label &&
+            (['dx', 'dy'] as const).map((k) => (
+              <Slider
+                key={k}
+                label={k === 'dx' ? '라벨 X' : '라벨 Y'}
+                min={-150}
+                max={150}
+                step={0.1}
+                value={current[k] ?? 0}
+                onChange={(v) => put({ ...current, [k]: v }, k)}
+              />
+            ))}
+        </div>
+      )}
+      {!classes ? (
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={() => {
+            const c = {
+              breaks: [10, 20],
+              colors: ['#eeeeee', '#aaaaaa', '#555555'],
+              legend: { x: 8, y: 8, fontSize: 12 },
+            }
+            const edits: [Path, unknown][] = [[[...base, 'classes'], c]]
+            if (current)
+              edits.push([
+                path,
+                rows.map((r) => (r === current ? { ...r, fill: undefined, value: r.value ?? 0 } : r)),
+              ])
+            update(edits)
+          }}
+        >
+          단계구분도 설정
+        </Button>
+      ) : (
+        <>
+          <b className="mt-3">수치 구간</b>
+          {classes.colors.map((color, i) => (
+            <div key={i} className="grid gap-1">
+              {i > 0 && (
+                <NumberField
+                  label={`경계값 ${i}`}
+                  value={classes.breaks[i - 1]}
+                  change={(v) => setClasses({ ...classes, breaks: classes.breaks.with(i - 1, v) })}
+                />
+              )}
+              <ColorControl
+                label={classes.legend?.labels?.[i] ?? binLabel(classes.breaks, i)}
+                value={color}
+                onChange={(v) => setClasses({ ...classes, colors: classes.colors.with(i, v) }, `colors.${i}`)}
+              />
+            </div>
+          ))}
+          <div className="flex gap-2">
+            {[true, false].map((plus) => (
+              <Button
+                key={String(plus)}
+                variant="secondary"
+                size="xs"
+                disabled={!plus && classes.breaks.length === 1}
+                onClick={() => {
+                  const legend = classes.legend && {
+                    x: classes.legend.x,
+                    y: classes.legend.y,
+                    fontSize: classes.legend.fontSize,
+                  }
+                  setClasses({
+                    breaks: plus ? [...classes.breaks, classes.breaks.at(-1)! + 10] : classes.breaks.slice(0, -1),
+                    colors: plus ? [...classes.colors, '#222222'] : classes.colors.slice(0, -1),
+                    legend,
+                  })
+                }}
+              >
+                {plus ? '+ 구간' : '− 구간'}
+              </Button>
+            ))}
+          </div>
+          <Toggle
+            label="범례 표시"
+            checked={!!classes.legend}
+            onChange={(on) => setClasses({ ...classes, legend: on ? { x: 8, y: 8 } : undefined })}
+          />
+          {classes.legend &&
+            (['x', 'y', 'fontSize'] as const).map((k) => (
+              <Slider
+                key={k}
+                label={k === 'fontSize' ? '범례 글자 크기' : `범례 ${k.toUpperCase()}`}
+                value={classes.legend![k] ?? 13}
+                min={k === 'fontSize' ? 4 : -100}
+                max={k === 'fontSize' ? 48 : Math.max(map.width, map.height)}
+                step={0.1}
+                onChange={(v) => setClasses({ ...classes, legend: { ...classes.legend!, [k]: v } }, k)}
+              />
+            ))}
+          <Button
+            variant="secondary"
+            size="xs"
+            onClick={() => {
+              const { classes: _, ...rest } = map
+              update([
+                [
+                  base,
+                  {
+                    ...rest,
+                    [korea ? 'regions' : 'countries']: rows.map((r) => {
+                      const { value, ...rest } = r
+                      return { ...rest, fill: regionFill(r, classes) }
+                    }),
+                  },
+                ],
+              ])
+            }}
+          >
+            색상만 남기고 구간 해제
+          </Button>
+        </>
+      )}
+    </>
+  )
+}

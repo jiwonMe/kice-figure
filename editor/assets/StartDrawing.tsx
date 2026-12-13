@@ -1,0 +1,73 @@
+import { ArrowRight, Component } from 'lucide-react'
+import type { Tool } from '../model'
+import { definitions } from '../drawing/drawing-tools'
+
+const shortcuts: [Tool, string][] = [
+  ['rule', '선'],
+  ['arrow', '화살표'],
+  ['rect', '사각형'],
+  ['circle', '원'],
+  ['pen', '펜'],
+  ['pencil', '연필'],
+  ['text', '텍스트'],
+  ['formula', '수식'],
+  ['dimension', '치수선'],
+  ['angle', '각도'],
+  ['plotAxes', '그래프'],
+  ['plotColumns', '막대'],
+  ['tableGrid', '표'],
+  ['ruler', '수직선'],
+  ['spring', '용수철'],
+  ['flowBox', '순서도'],
+  ['slope', '빗면'],
+  ['wire', '회로'],
+  ['motionArc', '포물선'],
+  ['roundArc', '원호'],
+  ['swing', '진자'],
+  ['strataBox', '지층'],
+  ['waveLine', '물결선'],
+]
+
+export function StartDrawing({
+  tool,
+  choose,
+  assets,
+}: {
+  tool: Tool
+  choose: (t: Tool) => void
+  assets: () => void
+}) {
+  return (
+    <section className="start-drawing" aria-label="그리기 시작">
+      <h3>바로 그리기</h3>
+      <div>
+        {shortcuts.map(([key, label]) => {
+          const [name, Icon, shortcut, tip] = definitions[key]
+          return (
+            <button
+              key={key}
+              title={name + ' (' + shortcut + ') · ' + tip}
+              aria-label={label + ' 도구 선택'}
+              aria-pressed={tool === key}
+              onClick={() => choose(key)}
+            >
+              <Icon />
+              {label}
+              <kbd>{shortcut}</kbd>
+            </button>
+          )
+        })}
+      </div>
+      <button className="start-assets" onClick={assets}>
+        <Component />
+        과학 요소 찾아보기
+        <ArrowRight />
+      </button>
+      <p aria-live="polite">
+        {tool === 'select'
+          ? '도구를 고른 뒤 종이 위에 그리세요. 도구 옆 화살표를 누르면 더 많은 도구가 열립니다.'
+          : definitions[tool][3]}
+      </p>
+    </section>
+  )
+}

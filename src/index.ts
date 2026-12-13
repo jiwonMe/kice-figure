@@ -1,5 +1,5 @@
 import {parse, View, type Spec} from "vega";
-import {applyTypography, renderPrintView, withTypographyMeasurement} from "./typography.js";
+import {applyTypography, renderPrintView, withTypographyMeasurement} from "./print/typography.js";
 
 export {assertFigureSchema} from "./validate.js";
 export {compileFigure} from "./compile.js";
@@ -16,7 +16,7 @@ export async function renderSVG(vegaSpec: Spec, options: SVGRenderOptions = {}):
     const svg = await withTypographyMeasurement(vegaSpec, () => renderPrintView(view, vegaSpec));
     const editable = applyTypography(svg, vegaSpec);
     if (!options.portable) return editable;
-    const {portableSVG} = await import("./portable-svg.js");
+    const {portableSVG} = await import("./print/portable-svg.js");
     return portableSVG(editable, options.fonts);
   } finally {
     view.finalize();

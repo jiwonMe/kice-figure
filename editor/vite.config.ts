@@ -1,7 +1,7 @@
 import { buildImageIndex } from './build-visual-index.ts'
 import { buildCompanion } from '../scripts/chatgpt/bundle.ts'
 import { figureTerms } from '../src/assistant/references.ts'
-import { assetPreviews } from './asset-previews.ts'
+import { assetPreviews } from './assets/asset-previews.ts'
 import { figureFormats } from './science-catalog.ts'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'

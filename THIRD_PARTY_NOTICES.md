@@ -5,7 +5,7 @@
 본 데이터는 통계청 통계지리정보서비스(SGIS, https://sgis.kostat.go.kr)에서 공공누리 제1유형으로 개방한 행정동 경계를 가공한 것이며(가공: vuski/admdongkor, https://github.com/vuski/admdongkor), CC BY 4.0으로 배포됩니다.
 
 - [공공누리 제1유형](https://www.kogl.or.kr/info/licenseType1.do) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [원자료 이용 조건](https://github.com/vuski/admdongkor/blob/078ef4ac13b8bfeb215d2eabace49f4fdea71d5e/LICENSE-DATA)
-- [sgg_20250101.parquet](https://github.com/vuski/admdongkor/blob/078ef4ac13b8bfeb215d2eabace49f4fdea71d5e/parquet/sgg_20250101.parquet) → src/korea-20250101.json. EPSG:5179. Figure Studio computed interior label points (Shapely maximum inscribed circle), snapped boundaries within 1 m, converted to TopoJSON with Mapshaper 0.8.22 (no simplification, quantization 1000000), and derives provinces by merging shared TopoJSON arcs. Generalized for diagrams, not an authoritative boundary survey. Preserve attribution when redistributing.
+- [sgg_20250101.parquet](https://github.com/vuski/admdongkor/blob/078ef4ac13b8bfeb215d2eabace49f4fdea71d5e/parquet/sgg_20250101.parquet) → src/maps/korea-20250101.json. EPSG:5179. Figure Studio computed interior label points (Shapely maximum inscribed circle), snapped boundaries within 1 m, converted to TopoJSON with Mapshaper 0.8.22 (no simplification, quantization 1000000), and derives provinces by merging shared TopoJSON arcs. Generalized for diagrams, not an authoritative boundary survey. Preserve attribution when redistributing.
 
 ## World map
 
@@ -27,7 +27,7 @@ THIS SOFTWARE.
 
 ## Typography
 
-The font stacks, script selection and optical adjustments in [src/typography.ts](src/typography.ts) are adapted from the kice-chart modules core/theme.ts and core/text.ts. The following notice applies to those portions.
+The font stacks, script selection and optical adjustments in [src/print/typography.ts](src/print/typography.ts) are adapted from the kice-chart modules core/theme.ts and core/text.ts. The following notice applies to those portions.
 
 MIT License
 

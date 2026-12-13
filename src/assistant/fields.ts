@@ -1,5 +1,5 @@
 import schema from "kice-figure/schema/figure-v1.schema.json" with {type: "json"};
-import type {RecordNode} from "../figure-path.js";
+import type {RecordNode} from "../workspace/figure-path.js";
 
 export const definitions: Record<string, RecordNode> = schema.definitions;
 export function resolve(rule: RecordNode): RecordNode {

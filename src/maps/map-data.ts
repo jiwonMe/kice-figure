@@ -1,0 +1,111 @@
+import {parseClipboard, clipboardField} from "../workspace/sheet.js";
+import {type MapObject, placeName, searchPlaces, mapPlaces} from "./map-places.js";
+import {patchRows, rowsOf, fontOf} from "./map-edit.js";
+import {type MapClasses} from "./map-regions.js";
+
+export function defaultLegend(m: MapObject) {
+  const s = Math.round(Math.min(fontOf(m) * 0.78, m.width / 19, m.height / 14) * 10) / 10;
+  return {x: Math.max(1, s * 0.6), y: Math.max(1, s * 0.6), fontSize: Math.max(0.1, s)};
+}
+export function mapBreaks(data: number[], count: number, method: "quantile" | "equal" = "equal") {
+  const values = [...new Set(data)].sort((a, b) => a - b);
+  if (values.length < 2) return [values[0] ?? 0];
+  const low = values[0],
+    high = values.at(-1)!;
+  const n = Math.max(2, Math.min(count, values.length));
+  const breaks: number[] = [];
+  for (let i = 1; i < n; i++) {
+    const value = method === "quantile" ? values[Math.floor((values.length * i) / n)] : low + ((high - low) * i) / n;
+    // Keep exact observation values in quantile mode. Bins are left-closed.
+    const v = method === "equal" ? Number(value.toPrecision(5)) : value;
+    const last = breaks.at(-1) ?? low;
+    if (v > last && v <= high) breaks.push(v);
+    else if (value > last && value <= high) breaks.push(value);
+  }
+  return breaks.length ? breaks : [high];
+}
+export function grayClasses(breaks: number[], legend?: MapClasses["legend"]): MapClasses {
+  const colors = Array.from(
+    {length: breaks.length + 1},
+    (_, i) =>
+      "#" +
+      Math.round(241 - (i * 167) / breaks.length)
+        .toString(16)
+        .repeat(3),
+  );
+  return {
+    breaks,
+    colors,
+    ...(legend && {legend: {...legend, labels: legend.labels?.length === colors.length ? legend.labels : undefined}}),
+  };
+}
+export function readMapData(m: MapObject, raw: string) {
+  const matrix = parseClipboard(raw.replace(/^\ufeff/, ""), raw.includes("\t") ? "\t" : ",");
+  const places = mapPlaces(m);
+  const errors: string[] = [];
+  const entries = new Map<string, {value?: number; label?: string}>();
+  const first = matrix[0]?.map((x) => x.trim().toLocaleLowerCase()) ?? [];
+  const header = /^(지역|시군구|시군|시도|국가|지명|지역명|국가명|코드|id|name|country|지역 코드|지역코드)$/.test(
+    first[0],
+  );
+  const labelFirst = header && /^(라벨|기호|이름|label)$/.test(first[1]);
+  if (matrix.length > 1000) return {errors: ["한 번에 1,000행까지 붙여 넣을 수 있습니다."], entries, map: m};
+  matrix.forEach((line, i) => {
+    const cells = line.map((x) => x.trim());
+    if ((header && !i) || cells.every((x) => !x)) return;
+    const [name, x = "", y = ""] = cells;
+    const prefix = i + 1 + "행 · " + (name || "지명 없음") + " · ";
+    if (cells.length > 3 || (!x && !y)) {
+      errors.push(prefix + "지명과 값 또는 기호를 입력하세요.");
+      return;
+    }
+    const found = searchPlaces(
+      places,
+      m.type === "worldMap" && /^\d{1,2}$/.test(name) ? name.padStart(3, "0") : name,
+      true,
+    );
+    if (found.length !== 1) {
+      errors.push(
+        prefix +
+          (found.length
+            ? "시도를 함께 적어 주세요. " + found.slice(0, 3).map(placeName).join(", ")
+            : "현재 범위와 단위를 확인하세요."),
+      );
+      return;
+    }
+    const id = found[0].id;
+    if (entries.has(id)) {
+      errors.push(prefix + "이미 입력한 지역입니다.");
+      return;
+    }
+    const value = (labelFirst ? y : x)
+      .replace(/^(?=[+-]?\d{1,3}(,\d{3})+(\.\d+)?$).+$/, (s) => s.replaceAll(",", ""))
+      .replace(/%$/, "");
+    const label = labelFirst ? x : y;
+    if (value && (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(value) || !Number.isFinite(Number(value)))) {
+      errors.push(prefix + "자료 값은 숫자로 적고, 기호는 별도 열에 적어 주세요.");
+      return;
+    }
+    entries.set(id, {...(value && {value: Number(value)}), ...(label && {label})});
+  });
+  if (errors.length || !entries.size) return {errors, entries, map: m};
+  const values = [...entries.values()].flatMap((e) => (e.value === undefined ? [] : [e.value]));
+  let map = patchRows(m, [...entries.keys()], (r) => {
+    const entry = entries.get(r.id)!;
+    return {...r, ...entry, ...(entry.value !== undefined && {fill: undefined})};
+  });
+  if (values.length && !m.classes) map = {...map, classes: grayClasses(mapBreaks(values, 4), defaultLegend(m))};
+  return {map, entries, errors};
+}
+export function mapDataText(m: MapObject, ids?: string[]) {
+  const places = new Map(mapPlaces(m).map((p) => [p.id, placeName(p)]));
+  const rows = new Map(rowsOf(m).map((r) => [r.id, r]));
+  return [
+    ["지역", "값", "기호"],
+    ...(ids ?? [...rows.keys()])
+      .filter((id) => places.has(id))
+      .map((id) => [places.get(id), rows.get(id)?.value, rows.get(id)?.label]),
+  ]
+    .map((line) => line.map(clipboardField).join("\t"))
+    .join("\n");
+}

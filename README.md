@@ -2,6 +2,8 @@
 
 수능 탐구 도판을 JSON으로 기술하고 SVG로 출력하는 TypeScript 라이브러리다. 명세에 원자료, 계산 방법, 척도, 축, 범례, 표식을 기록한다. 컴파일러가 표준 Vega 6 JSON을 만들고 Vega가 좌표 계산과 렌더링을 맡는다.
 
+[프로젝트 길잡이](docs/project-layout.md)에서 주제별 소스·편집기·테스트와 새 요소를 추가하는 순서를 찾을 수 있다.
+
 ## 웹 에디터 (Figure Studio)
 
 체크아웃에서 `npm ci` 후 `npm run dev`로 실행한다. React + TypeScript, shadcn/ui, DialKit을 사용한다. `npm run editor:check`는 에디터 타입 검사, `npm run editor:build`는 원본 기출 이미지까지 포함한 정적 빌드(`dist/editor`), `npm run editor:preview`는 빌드 결과 확인용이다.
@@ -300,7 +302,7 @@ npm run render -- --portable examples/reference/2027-JUN-segyeji-Q05-F01.figure.
 
 ## 기출 글꼴과 원본 크기 재현
 
-인쇄용 프리셋 `kice-print`는 `kice-chart`와 같이 기본 숫자·라틴 문자·수식에 Latin Modern Math 계열을 사용한다. 숫자 자간은 −0.03em, 장평은 92%다. 일반 한글은 고딕, `(가)`·`㉠`·`Ⅰ` 같은 문항 기호는 명조로 조판한다. 개별 표식은 `kice:gothic`, `kice:serif`, `kice:math` 역할 또는 설치된 글꼴을 지정할 수 있다. SVG에는 줄마다 기준선이 있고, 수식의 위·아래첨자는 글자 크기와 위치를 가진 별도 텍스트로 저장된다. macOS 미리보기에서도 줄바꿈과 첨자 위치가 유지된다. [글꼴 구현](src/typography.ts) · [원 코드 표시](THIRD_PARTY_NOTICES.md)
+인쇄용 프리셋 `kice-print`는 `kice-chart`와 같이 기본 숫자·라틴 문자·수식에 Latin Modern Math 계열을 사용한다. 숫자 자간은 −0.03em, 장평은 92%다. 일반 한글은 고딕, `(가)`·`㉠`·`Ⅰ` 같은 문항 기호는 명조로 조판한다. 개별 표식은 `kice:gothic`, `kice:serif`, `kice:math` 역할 또는 설치된 글꼴을 지정할 수 있다. SVG에는 줄마다 기준선이 있고, 수식의 위·아래첨자는 글자 크기와 위치를 가진 별도 텍스트로 저장된다. macOS 미리보기에서도 줄바꿈과 첨자 위치가 유지된다. [글꼴 구현](src/print/typography.ts) · [원 코드 표시](THIRD_PARTY_NOTICES.md)
 
 한글 고딕만 바꿔 보려면 `"typography": {"preset":"kice-print", "gothicFont":"Toss Product Sans"}`처럼 지정한다. `"Pretendard"`로 바꾸면 같은 도판에서 두 글꼴을 비교할 수 있다. 별도 지정한 손글씨, 숫자·수식, 문항 기호는 유지하고 기본 고딕과 `kice:gothic` 역할의 측정과 출력에만 적용한다.
 

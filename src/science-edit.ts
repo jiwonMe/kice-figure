@@ -1,7 +1,7 @@
-import type {VesselSystemMark} from "./vessel-types.js";
-import type {PedigreeMark, PedigreeMember} from "./pedigree.js";
-import type {Change, Path} from "./figure-path.js";
-import {address, display, type Sheet} from "./sheet.js";
+import type {VesselSystemMark} from "./apparatus/vessel-types.js";
+import type {PedigreeMark, PedigreeMember} from "./biology/pedigree.js";
+import type {Change, Path} from "./workspace/figure-path.js";
+import {address, display, type Sheet} from "./workspace/sheet.js";
 
 export function nextId(rows: {id: string}[], prefix: string) {
   const ids = new Set(rows.map((r) => r.id));

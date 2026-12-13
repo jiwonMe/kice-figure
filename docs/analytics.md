@@ -24,6 +24,6 @@
 ## 전송 범위와 설정
 
 - 운영 주소 `https://kice-figure.vercel.app`의 배포 빌드에서만 켠다. 분석 SDK에 전달하는 주소는 루트로 고정한다. 작업 탭을 브라우저 페이지뷰로 추가 집계하지 않는다.
-- [Vercel의 기본 방문 통계](https://vercel.com/docs/analytics/privacy-policy) 외에 앱에서 보내는 값은 [허용된 항목](../src/product-events.ts)으로 제한한다. 파일 이름, 문항·레이어 내용, 기출 ID, 검색어, 첨부물, 오류 원문, API 주소, 모델 이름, 키와 계정 정보는 넣지 않는다. 화면 녹화, 마우스 이동 추적, 개인별 ID 발급을 하지 않는다.
+- [Vercel의 기본 방문 통계](https://vercel.com/docs/analytics/privacy-policy) 외에 앱에서 보내는 값은 [허용된 항목](../src/workspace/product-events.ts)으로 제한한다. 파일 이름, 문항·레이어 내용, 기출 ID, 검색어, 첨부물, 오류 원문, API 주소, 모델 이름, 키와 계정 정보는 넣지 않는다. 화면 녹화, 마우스 이동 추적, 개인별 ID 발급을 하지 않는다.
 - **Figure Studio 메뉴 → 사용 통계 설정**에서 끌 수 있다. 해제 설정은 이 브라우저에 보존하며 추적 거부(DNT) 또는 GPC가 활성화된 경우와 로컬 저장소에 접근할 수 없는 경우에도 전송을 끈다.
 - 브라우저 검사는 운영 주소에 대한 모든 요청을 로컬 빌드와 가짜 분석 스크립트로 대체한다. `npm run editor:build` 후 `node scripts/check-science-editor.mjs usageAnalytics`로 집계 중복, 전송값, 거부 설정과 저장을 확인할 수 있다.

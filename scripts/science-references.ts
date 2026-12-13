@@ -1,7 +1,7 @@
 import {readdirSync, readFileSync} from "node:fs";
 import {join} from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
-import type {scienceDefinitions} from "./science-schema.js";
+import type {scienceDefinitions} from "./schema/science-schema.js";
 
 type ScienceMark = keyof typeof scienceDefinitions | "setDiagram" | "sarcomere" | "cladogram" | "electronShell" | "molecule" | "table" | "plotSeries";
 type Entry = {

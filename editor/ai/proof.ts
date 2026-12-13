@@ -1,5 +1,5 @@
 import { locateSelection, focusCrop, type CurrentSelection } from './selectionContext'
-import type { Frame } from '../useDocuments'
+import type { Frame } from '../workspace/useDocuments'
 import type { FocusContext } from '../../src/assistant/protocol'
 import { drawingElement, positionMaps, type Drawing } from '../render'
 import type { RenderCheck } from '../../src/assistant/engine'

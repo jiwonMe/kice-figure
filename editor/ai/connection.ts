@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from 'react'
-import { localFigures, unique } from '../local-figures'
+import { localFigures, unique } from '../workspace/local-figures'
 import type { OutputMode } from '../../src/assistant/output'
 import { validModel, type Wire } from '../../src/assistant/protocol'
 

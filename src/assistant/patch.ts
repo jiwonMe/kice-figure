@@ -1,8 +1,8 @@
 import {normalizeNative} from "./fields.js";
 import {canonicalPath, decodeAnswer} from "./decode.js";
 import {assertFigureSchema} from "../validate.js";
-import {node, markPath, type RecordNode} from "../figure-path.js";
-import {layerLocks} from "../layer-selection.js";
+import {node, markPath, type RecordNode} from "../workspace/figure-path.js";
+import {layerLocks} from "../workspace/layer-selection.js";
 import type {FigureSpec} from "../types.js";
 
 export type EditScope = {selected?: string[]; hidden?: Set<string>};

@@ -1,8 +1,8 @@
 import {FigureSchemaError} from "../validate.js";
 import {renamePaths} from "./guide.js";
 import type {FigureSpec} from "../types.js";
-import {markPath} from "../figure-path.js";
-import {layerLocks, containsLayer} from "../layer-selection.js";
+import {markPath} from "../workspace/figure-path.js";
+import {layerLocks, containsLayer} from "../workspace/layer-selection.js";
 import {applyResult, isEmpty, parseResult, type EditScope, type PresetFactory, type Proposal} from "./patch.js";
 import type {Completion, FigureRequest, ReferenceInput, StageName} from "./protocol.js";
 

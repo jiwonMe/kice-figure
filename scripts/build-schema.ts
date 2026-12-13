@@ -1,9 +1,9 @@
-import {annotations,offsetLabel} from "./diagram-schema.js";
-import {scienceDefinitions} from "./science-schema.js";
-import {circuitSchema} from "./circuit-schema.js";
-import {livingDefinitions} from "./living-schema.js";
-import {chemistryDefinitions} from "./chemistry-schema.js";
-import {nodeLinkSchema} from "./network-schema.js";
+import {annotations,offsetLabel} from "./schema/diagram-schema.js";
+import {scienceDefinitions} from "./schema/science-schema.js";
+import {circuitSchema} from "./schema/circuits/circuit-schema.js";
+import {livingDefinitions} from "./schema/biology/living-schema.js";
+import {chemistryDefinitions} from "./schema/chemistry/chemistry-schema.js";
+import {nodeLinkSchema} from "./schema/diagrams/network-schema.js";
 import {readFileSync, writeFileSync} from "node:fs";
 import {createRequire} from "node:module";
 import {fileURLToPath, pathToFileURL} from "node:url";

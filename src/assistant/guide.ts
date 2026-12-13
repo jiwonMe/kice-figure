@@ -1,8 +1,8 @@
 import {validLabelPath} from "./output.js";
 import {definitions, resolve} from "./fields.js";
 import type {FigureSpec} from "../types.js";
-import {child, markPath, type RecordNode} from "../figure-path.js";
-import {layerLocks, containsLayer, hiddenLayer} from "../layer-selection.js";
+import {child, markPath, type RecordNode} from "../workspace/figure-path.js";
+import {layerLocks, containsLayer, hiddenLayer} from "../workspace/layer-selection.js";
 import {applyResult, isEmpty, type EditScope, type PresetFactory, type StepChange} from "./patch.js";
 
 function hint(raw: RecordNode): string {

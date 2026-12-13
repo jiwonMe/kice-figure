@@ -1,7 +1,7 @@
 import { imageDescriptor } from '../../src/assistant/visual'
 import { useEffect, useRef, useState, useMemo, type ClipboardEvent, type DragEvent } from 'react'
 import { attachmentLimit } from '../../src/assistant/protocol'
-import { unique } from '../local-figures'
+import { unique } from '../workspace/local-figures'
 
 export type Attachment = {
   signature?: Uint8Array

@@ -1,0 +1,589 @@
+import { Plus, Trash2, Unlink, ArrowLeftRight } from 'lucide-react'
+import { Toggle } from 'dialkit'
+import { waveLayout, frontMeeting } from '../../../src/physics/waves/wave-geometry'
+import {
+  wavePart,
+  removeWavePart,
+  addWaveSource,
+  addWavePoint,
+  addWaveAngle,
+  addWaveInterface,
+  waveSheet,
+  waveRange,
+  waveAttachment,
+  replaceWaveSources,
+  moveWaveSource,
+} from '../../../src/physics/waves/wave-edit'
+import type { WaveSource, WaveIndex, WavefrontMark, WaveAnchor } from '../../../src/physics/waves/wave-types'
+import { nextId } from '../../../src/science-edit'
+import { controls, Pick, type ScienceProps } from '../../properties/ScienceFields'
+import { OffsetFields } from '../../properties/OffsetFields'
+import { MeasurementFields } from '../../properties/MeasurementFields'
+import { Numeric, Section } from '../../properties/PropertyControls'
+import { Spreadsheet } from '../../charts/Spreadsheet'
+import { round, type Path } from '../../model'
+import { formatSize } from '../../canvas/GripPrimitives'
+
+type Props = ScienceProps<WavefrontMark>
+const colors = { '#e4e4e4': '밝은 회색', '#cacaca': '회색', '#b2b2b2': '진한 회색', white: '흰색' }
+const indexKey = (r: WaveIndex) => JSON.stringify([r.source, r.layer ?? 0, r.front])
+function indexRef(key: string): WaveIndex {
+  const [source, layer, front] = JSON.parse(key)
+  return { source, front, ...(layer ? { layer } : {}) }
+}
+function crossingFields(props: Props, q: WaveAnchor, p: Path) {
+  if (typeof q === 'string' || !('crossing' in q) || !q.crossing) return
+  const { num, choose, set } = controls(props)
+  const s = props.mark.sources.find((s) => s.id === q.source)!
+  const path = [...p, 'crossing']
+  return (
+    <details className="science-detail">
+      <summary>
+        {s.id} · 파면 {q.front + 1} · 경계 {q.crossing.edge + 1}
+      </summary>
+      <Numeric
+        name="파면 번호"
+        value={q.front + 1}
+        bounds={[1, Math.max(s.count, 2), 1]}
+        change={(n) => set([...p, 'front'], Math.max(0, Math.min(s.count, n) - 1), true)}
+      />
+      {s.refraction!.boundaries.length > 1 && (
+        <Numeric
+          name="경계 번호"
+          value={q.crossing.edge + 1}
+          bounds={[1, s.refraction!.boundaries.length, 1]}
+          change={(n) => set([...path, 'edge'], n - 1, true)}
+        />
+      )}
+      {choose([...path, 'axis'], '기준 방향', {
+        incident: '입사파',
+        transmitted: '굴절파',
+        normal: '경계면 법선',
+      })}
+      {num([...path, 'step'], '파면 간격 이동', 0, -5, 5, 0.01)}
+      {num([...path, 'along'], '진행 방향 이동', 0, -500, 500)}
+      {num([...path, 'across'], '파면 방향 이동', 0, -500, 500)}
+    </details>
+  )
+}
+function WavePointFields({
+  props,
+  i,
+  layout,
+}: {
+  props: Props
+  i: number
+  layout: ReturnType<typeof waveLayout>
+}) {
+  const fields = controls(props),
+    { num, set } = fields
+  const path = ['points', i],
+    target = [...path, 'at']
+  const { point, p } = layout.positions[i],
+    { fs } = layout
+  const at = point.at,
+    ref = 'source' in at ? indexRef(indexKey(at)) : undefined,
+    other = 'meet' in at ? at.meet : undefined
+  const choices: [string, string][] = [],
+    joints: [string, string][] = []
+  const front = ref ? layout.front(ref) : undefined
+  for (const { source, layers } of layout.sources)
+    layers.forEach(({ fronts }, layer) => {
+      for (const { f } of fronts) {
+        const index = { source: source.id, layer, front: f.index }
+        const key = indexKey(index)
+        const pair: [string, string] = [
+          key,
+          source.id +
+            (layers.length > 1 ? ' · 매질 ' + (layer + 1) : '') +
+            ' · ' +
+            (f.index + 1) +
+            ' ' +
+            (f.crest ? '마루' : '골'),
+        ]
+        choices.push(pair)
+        if (front && frontMeeting(front, f)) joints.push(pair)
+      }
+    })
+  const link = (first?: WaveIndex, second?: WaveIndex) =>
+    set(target, first ? waveAttachment(layout, p, first, second) : p)
+  return (
+    <>
+      <Pick
+        label="파면 연결"
+        options={[['', '직접 배치'], ...choices]}
+        value={ref ? indexKey(ref) : ''}
+        change={(v) => link(v ? indexRef(v) : undefined)}
+      />
+      {ref && (
+        <>
+          <Pick
+            label="교차 파면"
+            options={[['', '한 파면 위에서 이동'], ...joints]}
+            value={other ? indexKey(other) : ''}
+            change={(v) => link(ref, v ? indexRef(v) : undefined)}
+          />
+          {'crossing' in at && at.crossing
+            ? crossingFields(props, at, target)
+            : other
+              ? (front?.kind === 'circular' || layout.front(other).kind === 'circular') && (
+                  <div className="science-row">
+                    <button onClick={() => set([...target, 'meet', 'side'], other.side === -1 ? 1 : -1)}>
+                      <ArrowLeftRight />
+                      반대 교점
+                    </button>
+                  </div>
+                )
+              : front?.kind === 'circular'
+                ? num([...target, 'angle'], '위치 각도 °', 0, -360, 360)
+                : num([...target, 'along'], '파면 위 거리', 0, -700, 700)}
+          <div className="science-row">
+            <button onClick={() => link()}>
+              <Unlink />
+              현재 위치에 고정
+            </button>
+          </div>
+        </>
+      )}
+      {!ref && (
+        <>
+          {num([...target, 'x'], '위치 X')}
+          {num([...target, 'y'], '위치 Y')}
+        </>
+      )}
+      <p className="science-help">
+        {other
+          ? '두 파면을 따라갑니다. 다른 교점으로 끌어 연결을 바꾸세요.'
+          : '자유점을 Shift와 함께 끌어 가까운 파면이나 교점에 연결하세요.'}{' '}
+        연결된 점은 Shift를 누르고 끌어 분리할 수 있습니다.
+      </p>
+      <OffsetFields
+        fields={fields}
+        p={[...path, 'label']}
+        label="관측점 표기"
+        value={point.label}
+        fs={fs}
+        dy={-fs * 0.72}
+        leader
+      />
+      {num([...path, 'dot'], '점 반지름', fs * 0.16, 0, 70)}
+    </>
+  )
+}
+export function WaveControls(props: Props) {
+  const { mark: m, base, update, dataTab, selectPart, focusPart } = props
+  const fields = controls(props),
+    { set, num, choose, clear, toggle, optional } = fields
+  const layout = waveLayout(m),
+    { fs, positions, regions, sources, angles, guides } = layout
+  const { width: w, height: h } = m
+  const add = ({ key, next }: { key: string; next: WavefrontMark }) => selectPart(key, next)
+  const addSources = (
+    <div className="science-row">
+      <button onClick={() => add(addWaveSource(m, 'circular'))}>
+        <Plus />
+        원형파
+      </button>
+      <button onClick={() => add(addWaveSource(m, 'plane'))}>
+        <Plus />
+        평면파
+      </button>
+      <button onClick={() => add(addWavePoint(m))}>
+        <Plus />
+        관측점
+      </button>
+    </div>
+  )
+  if (dataTab)
+    return (
+      <>
+        {!!sources.length && <Spreadsheet title="파원" sheet={waveSheet(m, base)} update={update} />}
+        {addSources}
+        <p className="science-help">
+          위상은 첫 파면까지의 거리를 파장으로 나눈 값입니다. 파면 수를 줄여 연결이 끊기는 점은 현재 위치에
+          남습니다.
+        </p>
+      </>
+    )
+  const key = wavePart(m, focusPart ?? '') ? focusPart! : 'field'
+  const part = wavePart(m, key)!,
+    { kind, i } = part
+  const options: [string, string][] = [['field', '전체 파면']]
+  const ids: [string, string][] = []
+  for (const { source: s } of sources) {
+    options.push(['sources:' + s.id, (s.kind === 'plane' ? '평면파 ' : '원형파 ') + s.id])
+    ids.push([s.id, '파원 ' + s.id])
+    s.refraction?.boundaries.forEach((_, j) =>
+      options.push(['edge:' + j + ':' + s.id, s.id + ' 매질 경계 ' + (j + 1)]),
+    )
+  }
+  for (const { point } of positions) {
+    options.push(['points:' + point.id, '관측점 ' + point.id])
+    ids.push([point.id, '관측점 ' + point.id])
+  }
+  for (const { area } of regions) options.push(['media:' + area.id, '매질 ' + area.id])
+  if (m.grid) options.push(['grid', '격자'])
+  if (m.legend) options.push(['legend', '마루와 골 범례'])
+  guides.forEach(({ guide }, j) =>
+    options.push(['guides:' + j, '보조선 ' + (j + 1) + (guide.label ? ' · ' + guide.label : '')]),
+  )
+  angles.forEach(({ item }, j) =>
+    options.push(['angles:' + j, '각도 ' + (j + 1) + (item.label ? ' · ' + item.label : '')]),
+  )
+  const name = options.find((row) => row[0] === key)![1]
+  const addArea = () => {
+    const id = nextId(m.media ?? [], 'M')
+    selectPart('media:' + id, {
+      ...m,
+      media: [
+        ...(m.media ?? []),
+        {
+          id,
+          polygon: [
+            { x: 0, y: 0 },
+            { x: w / 2, y: 0 },
+            { x: w / 2, y: h },
+            { x: 0, y: h },
+          ],
+          fill: '#e4e4e4',
+        },
+      ],
+    })
+  }
+  const addGuide = () =>
+    selectPart('guides:' + guides.length, {
+      ...m,
+      guides: [
+        ...(m.guides ?? []),
+        {
+          from: ids[0]?.[0] ?? { x: w * 0.25, y: h * 0.5 },
+          to: ids[1]?.[0] ?? { x: w * 0.75, y: h * 0.5 },
+          kind: 'dimension',
+          baseline: h + fs * 0.74,
+          label: '*d*',
+        },
+      ],
+    })
+  const addAngle = () =>
+    selectPart('angles:' + angles.length, {
+      ...m,
+      angles: [
+        ...(m.angles ?? []),
+        {
+          vertex: { x: w / 2, y: h / 2 },
+          from: { x: w * 0.75, y: h / 2 },
+          to: { x: w * 0.66, y: h * 0.12 },
+          radius: fs * 1.2,
+          label: '*θ*',
+        },
+      ],
+    })
+  const shade = (path: Path) => optional(path, '채움', colors, '투명')
+  const remove = () => selectPart('', removeWavePart(m, key))
+  function sourceFields(s: WaveSource) {
+    const p = ['sources', i],
+      plane = s.kind === 'plane'
+    const scalar = (
+      field: 'x' | 'y' | 'angle' | 'wavelength' | 'phase',
+      label: string,
+      fallback: number,
+      lo: number,
+      hi: number,
+    ) => {
+      const start = s[field] ?? fallback
+      return (
+        <Numeric
+          key={field}
+          name={label}
+          value={start}
+          bounds={[lo, hi, 0.01]}
+          change={(v) =>
+            set(
+              p,
+              moveWaveSource(m, i, (t) => ({ ...s, [field]: round(start + (v - start) * t) })),
+              true,
+            )
+          }
+        />
+      )
+    }
+    const replace = (proposal: WaveSource) =>
+      set(
+        [],
+        replaceWaveSources(
+          m,
+          m.sources.map((v, j) => (i === j ? proposal : v)),
+        ),
+        true,
+      )
+    return (
+      <>
+        {scalar('wavelength', '파장 λ', s.wavelength, 0.1, Math.max(w, h) * 1.5)}
+        <Numeric
+          name="파면 수"
+          value={s.count}
+          bounds={[1, Math.max(48, s.count), 1]}
+          change={(v) => replace({ ...s, count: Math.max(1, Math.round(v)) })}
+        />
+        {choose([...p, 'first'], '첫 파면', { crest: '마루', trough: '골' })}
+        <Toggle
+          label="마루와 골 번갈아 표시"
+          checked={s.alternate !== false}
+          onChange={(v) => replace({ ...s, alternate: v })}
+        />
+        {scalar('phase', '첫 파면 거리 ÷ λ', plane ? 0 : 0.5, plane ? -5 : 0.01, 5)}
+        {plane && (
+          <>
+            {scalar('angle', '진행 방향 °', 0, -360, 360)}
+            <div className="science-row">
+              <button onClick={() => add(addWaveInterface(m, i))}>
+                <Plus />
+                매질 경계
+              </button>
+              {s.refraction?.boundaries.map((_, j) => (
+                <button key={j} onClick={() => selectPart('edge:' + j + ':' + s.id)}>
+                  경계 {j + 1}
+                </button>
+              ))}
+            </div>
+            <Toggle
+              label="파동 발생기"
+              checked={!!s.generator}
+              onChange={(v) =>
+                v
+                  ? set([...p, 'generator'], { length: h * 0.9, distance: w * 0.075, thickness: w * 0.024 })
+                  : clear([...p, 'generator'])
+              }
+            />
+            {s.generator && (
+              <details className="science-detail">
+                <summary>파동 발생기 크기</summary>
+                {num([...p, 'generator', 'length'], '발생기 길이', h, 1, 900)}
+                {num([...p, 'generator', 'distance'], '기준점과 간격', 0, -300, 300)}
+                {num([...p, 'generator', 'thickness'], '두께', 8, 0.1, 100)}
+                {toggle([...p, 'generator', 'mounts'], '고정 장치')}
+              </details>
+            )}
+            <Toggle
+              label="파면 길이 지정"
+              checked={!!s.span}
+              onChange={(v) => (v ? set([...p, 'span'], h * 0.8) : clear([...p, 'span']))}
+            />
+            {s.span && num([...p, 'span'], '파면 길이', h, 1, 1000)}
+          </>
+        )}
+        {regions.length > 0 && (
+          <Pick
+            label="표시 영역"
+            value={s.medium ?? ''}
+            options={[['', '전체'], ...regions.map(({ area }): [string, string] => [area.id, area.id])]}
+            change={(v) => (v ? set([...p, 'medium'], v) : clear([...p, 'medium']))}
+          />
+        )}
+        <OffsetFields
+          fields={fields}
+          p={[...p, 'label']}
+          label="파원 표기"
+          value={s.label}
+          fs={fs}
+          dy={fs * 0.8}
+          leader
+        />
+        <details className="science-detail">
+          <summary>파원 위치와 선 모양</summary>
+          {scalar('x', '파원 X', 0, -w, w * 2)}
+          {scalar('y', '파원 Y', 0, -h, h * 2)}
+          <Toggle
+            label="파원 표시"
+            checked={!!s.dot}
+            onChange={(v) => (v ? set([...p, 'dot'], fs * 0.16) : clear([...p, 'dot']))}
+          />
+          {s.dot && num([...p, 'dot'], '반지름', fs * 0.16, 0.1, 50)}
+          {num([...p, 'strokeWidth'], '파면 굵기', m.strokeWidth ?? 1.24, 0.1, 12)}
+          {num([...p, 'troughWidth'], '골 굵기', s.strokeWidth ?? m.strokeWidth ?? 1.24, 0.1, 12)}
+        </details>
+        <p className="science-help">
+          파면을 끌면 파장이 바뀝니다. 연결된 교점이 사라지기 직전에는 이동이 멈춥니다. 파면 수를 줄이면 사라지는
+          파면의 점은 그 자리에 남습니다.
+        </p>
+      </>
+    )
+  }
+  function edgeFields(s: WaveSource, j: number) {
+    const r = s.refraction!,
+      q = ['sources', i, 'refraction'],
+      v = r.boundaries[j]
+    const [lo, hi] = waveRange(m, r.normal)
+    const scalar = (key: 'angle' | 'normal', label: string, start: number) => (
+      <Numeric
+        name={label}
+        value={start}
+        bounds={[-360, 360, 0.1]}
+        change={(n) => {
+          const next = moveWaveSource(m, i, (t) => {
+            const copy = structuredClone(s),
+              angle = round(start + (n - start) * t)
+            if (key === 'normal') copy.refraction!.normal = angle
+            else copy.refraction!.boundaries[j].angle = angle
+            return copy
+          })
+          set(['sources', i], next, true)
+        }}
+      />
+    )
+    return (
+      <>
+        <p className="science-help">
+          두 매질에서 같은 순서의 파면이 경계에서 만납니다. 굴절 뒤 파장은{' '}
+          {formatSize(sources[i].layers[j + 1].source.wavelength)}입니다.
+        </p>
+        {num(
+          [...q, 'boundaries', j, 'at'],
+          '경계 위치',
+          v.at,
+          (r.boundaries[j - 1]?.at ?? lo) + 0.01,
+          (r.boundaries[j + 1]?.at ?? hi) - 0.01,
+          0.01,
+        )}
+        {scalar('angle', '굴절 뒤 방향 °', v.angle)}
+        {scalar('normal', '공통 법선 °', r.normal)}
+        <details className="science-detail" open>
+          <summary>앞 매질</summary>
+          {shade(j ? [...q, 'boundaries', j - 1, 'fill'] : [...q, 'fill'])}
+        </details>
+        <details className="science-detail" open>
+          <summary>뒤 매질</summary>
+          {shade([...q, 'boundaries', j, 'fill'])}
+        </details>
+        <div className="science-row">
+          <button onClick={() => add(addWaveAngle(m, i, j, false))}>
+            <Plus />
+            입사각
+          </button>
+          <button onClick={() => add(addWaveAngle(m, i, j, true))}>
+            <Plus />
+            굴절각
+          </button>
+        </div>
+        <div className="science-row">
+          <button onClick={() => selectPart('sources:' + s.id)}>파원 {s.id}</button>
+          <button onClick={() => add(addWaveInterface(m, i))}>
+            <Plus />
+            다음 매질
+          </button>
+        </div>
+      </>
+    )
+  }
+  return (
+    <>
+      <Section name="파면과 간섭">
+        <Pick label="편집할 부분" options={options} value={key} change={(v) => selectPart(v)} />
+        {addSources}
+      </Section>
+      {kind === 'field' ? (
+        <Section key={key} name="파동 표시 범위">
+          <p className="science-help">
+            파원은 중심에서, 파장은 파면에서 끌어 조절하세요. 자유점을 Shift와 함께 끌면 가까운 파면이나 교점에
+            붙습니다.
+          </p>
+          <div className="science-row">
+            <button onClick={addArea}>
+              <Plus />
+              영역
+            </button>
+            <button onClick={addGuide}>
+              <Plus />
+              치수선
+            </button>
+            <button onClick={addAngle}>
+              <Plus />
+              각도
+            </button>
+          </div>
+          <Toggle
+            label="격자 표시"
+            checked={!!m.grid}
+            onChange={(v) => (v ? selectPart('grid', { ...m, grid: { rows: 4, columns: 8 } }) : clear(['grid']))}
+          />
+          <Toggle
+            label="범례 표시"
+            checked={!!m.legend}
+            onChange={(v) =>
+              v ? selectPart('legend', { ...m, legend: { x: w * 0.46, y: h + fs } }) : clear(['legend'])
+            }
+          />
+          {num(['width'], '너비', w, 1, 1200)}
+          {num(['height'], '높이', h, 1, 1200)}
+          {num(['fontSize'], '글자 크기', fs, 1, 160)}
+          {num(['strokeWidth'], '파면 굵기', 1.24, 0.1, 20)}
+          {num(['x'], '위치 X')}
+          {num(['y'], '위치 Y')}
+        </Section>
+      ) : (
+        <Section key={key} name={name}>
+          {kind === 'sources' && sourceFields(m.sources[i])}
+          {part.kind === 'edge' && edgeFields(m.sources[i], part.j)}
+          {kind === 'points' && <WavePointFields {...{ props, i, layout }} />}
+          {kind === 'media' && (
+            <>
+              {shade(['media', i, 'fill'])}
+              {num(['media', i, 'strokeWidth'], '테두리 굵기', 0, 0, 20)}
+              <OffsetFields
+                fields={fields}
+                p={['media', i, 'label']}
+                label="매질 표기"
+                value={regions[i].area.label}
+                fs={fs}
+                leader
+              />
+              <p className="science-help">
+                경계의 꼭짓점을 끌어 영역을 바꾸세요. 각 파원에서 이 매질을 표시 영역으로 선택할 수 있습니다.
+              </p>
+            </>
+          )}
+          {kind === 'grid' && (
+            <>
+              {num(['grid', 'columns'], '가로 칸 수', 8, 1, 128, 1)}
+              {num(['grid', 'rows'], '세로 칸 수', 4, 1, 128, 1)}
+              {num(['grid', 'strokeWidth'], '선 굵기', 0.85, 0.1, 20)}
+              {num(['grid', 'width'], '격자 너비', w, 1, 1000)}
+              {num(['grid', 'height'], '격자 높이', h, 1, 1000)}
+              {num(['grid', 'x'], '시작 X')}
+              {num(['grid', 'y'], '시작 Y')}
+              {toggle(['grid', 'extend'], '끝까지 연장')}
+            </>
+          )}
+          {kind === 'legend' && (
+            <>
+              {toggle(['legend', 'vertical'], '세로 배치')}
+              {num(['legend', 'fontSize'], '글자 크기', fs * 0.87, 1, 120)}
+              {num(['legend', 'gap'], '선과 글자 간격', (m.legend?.fontSize ?? fs * 0.87) * 0.46, 0, 200)}
+              {num(['legend', 'length'], '선 길이', (m.legend?.fontSize ?? fs * 0.87) * 1.3, 1, 200)}
+              {num(['legend', 'x'], '위치 X')}
+              {num(['legend', 'y'], '위치 Y')}
+            </>
+          )}
+          {(kind === 'guides' || kind === 'angles') && (
+            <MeasurementFields
+              value={m[kind]![i]}
+              p={[kind, i]}
+              fs={fs}
+              fields={fields}
+              ids={ids}
+              position={layout.anchor}
+              extra={(a, p) => crossingFields(props, a, p)}
+            />
+          )}
+          <div className="science-row">
+            <button onClick={() => selectPart('')}>전체 파면</button>
+            <button className="remove" onClick={remove}>
+              <Trash2 />
+              {name} 삭제
+            </button>
+          </div>
+        </Section>
+      )}
+    </>
+  )
+}

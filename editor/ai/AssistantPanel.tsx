@@ -30,7 +30,7 @@ import {
   ChartSpline,
   Orbit,
 } from 'lucide-react'
-import { caption as examCaption, type Entry } from '../Library'
+import { caption as examCaption, type Entry } from '../assets/Library'
 import { modelName } from './connection'
 import { UsageLink } from './ConnectionDialog'
 import { LocalFix } from './LocalFix'

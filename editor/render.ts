@@ -1,10 +1,10 @@
-import { labelRecorder, textElements, type LabelMap } from './text-bindings'
-import type { TextSources } from '../src/text-source'
+import { labelRecorder, textElements, type LabelMap } from './print/text-bindings'
+import type { TextSources } from '../src/print/text-source'
 import type { FigureMark } from '../src/types'
 import { loader, parse, View } from 'vega'
 import DOMPurify from 'dompurify'
 import { compileFigureInput, type MarkSources } from '../src/compile'
-import { renderPrintView, applyTypography } from '../src/typography'
+import { renderPrintView, applyTypography } from '../src/print/typography'
 import { child, node, type Document } from './model'
 
 type Scene = { name?: string; items: GroupItem[] }

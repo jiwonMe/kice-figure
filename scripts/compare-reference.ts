@@ -3,7 +3,7 @@ import {mkdirSync, readFileSync, writeFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import {PNG} from "pngjs";
-import {renderPortableSVG} from "../src/portable-svg.js";
+import {renderPortableSVG} from "../src/print/portable-svg.js";
 
 type Image = Pick<PNG, "width" | "height" | "data">;
 type Region = [x: number, y: number, width: number, height: number];

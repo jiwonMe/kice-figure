@@ -1,12 +1,12 @@
-import { deviceNames } from '../src/apparatus-edit'
-import { glassNames } from '../src/glass-geometry'
+import { deviceNames } from '../src/apparatus/apparatus-edit'
+import { glassNames } from '../src/apparatus/glass-geometry'
 import { scienceFormats } from './science-catalog'
 import type { FigureSpec, FigureMark } from '../src/types.js'
 
 // Only validated documents enter the editor. The recursive inspector traverses
 // arbitrary Vega encodings and user-defined data fields, not only known marks.
 export type Document = FigureSpec
-import { at, child, parent, markPath, node, type Change, type Path, type RecordNode } from '../src/figure-path.js'
+import { at, child, parent, markPath, node, type Change, type Path, type RecordNode } from '../src/workspace/figure-path.js'
 export { at, child, parent, markPath, node, type Change, type Path, type RecordNode }
 export type Update = (changes: Change[], mergeKey?: string) => void
 export const round = (v: number) => Math.round(v * 1000) / 1000
@@ -165,11 +165,11 @@ export function label(m: RecordNode, i: number): string {
   return names[m.type] ?? m.type
 }
 export type PrimitiveTool = 'text' | 'rect' | 'rule' | 'circle'
-export type ShapeTool = import('../src/free-drawing').ShapeTool
-export type GuideTool = import('../src/guide-edit').GuideTool
+export type ShapeTool = import('../src/drawing/free-drawing').ShapeTool
+export type GuideTool = import('../src/drawing/guide-edit').GuideTool
 export type DrawTool =
-  | import('../src/number-line-edit').ScaleTool
-  | import('../src/column-edit').ColumnTool
+  | import('../src/charts/number-line-edit').ScaleTool
+  | import('../src/charts/column-edit').ColumnTool
   | 'strataBox'
   | 'swing'
   | 'roundArc'
@@ -178,8 +178,8 @@ export type DrawTool =
   | 'tableGrid'
   | 'verticalText'
   | 'fraction'
-  | import('../src/plot-compose').AxesTool
-  | import('../src/flow-compose').FlowTool
+  | import('../src/charts/plot-compose').AxesTool
+  | import('../src/diagrams/flow-compose').FlowTool
   | PrimitiveTool
   | ShapeTool
   | GuideTool

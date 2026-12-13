@@ -1,13 +1,13 @@
-import { layerLocks, lockOwner, hiddenLayer } from '../../src/layer-selection'
-import { unionBounds, type LayerBox } from '../../src/layer-geometry'
-import { partBounds } from '../../src/circuit-palette'
-import { rangePoints } from '../../src/circuit-edit'
-import type { CircuitMark } from '../../src/circuit-types'
+import { layerLocks, lockOwner, hiddenLayer } from '../../src/workspace/layer-selection'
+import { unionBounds, type LayerBox } from '../../src/workspace/layer-geometry'
+import { partBounds } from '../../src/circuits/circuit-palette'
+import { rangePoints } from '../../src/circuits/circuit-edit'
+import type { CircuitMark } from '../../src/circuits/circuit-types'
 import { label, markPath, node, round, type RecordNode } from '../model'
-import { layerIds, partIds, gripBox, resolveParts, type PartPick } from '../selection'
-import { gizmo, type Handle } from '../gizmo'
-import { layerBounds, measureClippedArt } from '../SelectionOverlay'
-import type { Frame } from '../useDocuments'
+import { layerIds, partIds, gripBox, resolveParts, type PartPick } from '../canvas/selection'
+import { gizmo, type Handle } from '../canvas/gizmo'
+import { layerBounds, measureClippedArt } from '../canvas/SelectionOverlay'
+import type { Frame } from '../workspace/useDocuments'
 
 const readable = (s: string) =>
   String(s ?? '')

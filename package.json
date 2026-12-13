@@ -33,7 +33,7 @@
     "precheck:references": "npm run --silent build",
     "check:references": "node dist/scripts/check-references.js",
     "pretest": "npm run --silent build",
-    "test": "node --test \"dist/test/*.test.js\""
+    "test": "node --test \"dist/test/**/*.test.js\""
   },
   "dependencies": {
     "@resvg/resvg-js": "2.6.2",

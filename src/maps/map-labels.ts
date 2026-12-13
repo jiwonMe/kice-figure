@@ -1,0 +1,196 @@
+import {printLabelWidth} from "../print/typography.js";
+import {mapProjection, type MapPin} from "./world-map.js";
+import {koreaLayout} from "./korea-map.js";
+import {type MapObject} from "./map-places.js";
+import {type MapRegion, binLabel} from "./map-regions.js";
+import {rowsOf, fontOf, mapRound, patchRows, type MapPoint} from "./map-edit.js";
+
+export type MapItem = MapPoint & {id: string; row: MapRegion; size: number; dx: number; dy: number; pin?: MapPin};
+export type MapBox = {x: number; y: number; width: number; height: number};
+export const pinIndex = (id: string) => (id.startsWith("pin:") ? Number(id.slice(4)) : -1);
+export function mapItems(m: MapObject, paths: (MapPoint & {id: string})[]) {
+  const rows = new Map(rowsOf(m).map((r) => [r.id, r]));
+  const visible = ({x, y}: MapPoint) => x >= 0 && x <= m.width && y >= 0 && y <= m.height;
+  const items: MapItem[] = paths.filter(visible).map(({id, x, y}) => {
+    const row = rows.get(id) ?? {id};
+    return {id, x, y, row, size: row.fontSize ?? fontOf(m), dx: row.dx ?? 0, dy: row.dy ?? 0};
+  });
+  if (m.type === "worldMap" && m.pins?.length) {
+    const p = mapProjection(m);
+    m.pins.forEach((pin, i) => {
+      const [x, y] = p([pin.lon, pin.lat])!;
+      if (!visible({x, y})) return;
+      const id = "pin:" + i;
+      items.push({
+        id,
+        x,
+        y,
+        pin,
+        row: {id, label: pin.label, leader: pin.leader, radius: pin.radius ?? 5, symbolFill: pin.fill},
+        size: fontOf(m),
+        dx: pin.dx ?? 0,
+        dy: pin.dy ?? -18,
+      });
+    });
+  }
+  return items;
+}
+export type LabelChange = {label?: string; dx?: number; dy?: number; leader?: boolean};
+export function changeLabels(m: MapObject, ids: string[], set: (id: string, i: number) => LabelChange): MapObject {
+  const changes = new Map(ids.map((id, i) => [id, set(id, i)]));
+  const result = patchRows(
+    m,
+    ids.filter((id) => pinIndex(id) < 0),
+    (r) => ({...r, ...changes.get(r.id)}),
+  );
+  if (result.type !== "worldMap" || !result.pins || !ids.some((id) => pinIndex(id) >= 0)) return result;
+  const pins = result.pins.map((pin, i) => {
+    const change = changes.get("pin:" + i);
+    return change ? {...pin, ...change, label: change.label ?? pin.label} : pin;
+  });
+  return {...result, pins};
+}
+export function nudgeLabels(m: MapObject, ids: string[], x: number, y: number, autoLeader = false) {
+  const origins = new Map(rowsOf(m).map((r) => [r.id, r]));
+  return changeLabels(m, ids, (id) => {
+    const pin = pinIndex(id) >= 0 && m.type === "worldMap" ? m.pins?.[pinIndex(id)] : undefined;
+    const row = origins.get(id);
+    const dx = mapRound((pin?.dx ?? row?.dx ?? 0) + x),
+      dy = mapRound((pin?.dy ?? row?.dy ?? (pin ? -18 : 0)) + y);
+    return {
+      dx,
+      dy,
+      ...(autoLeader && (pin ?? row)?.leader === undefined && Math.hypot(dx, dy) > fontOf(m) && {leader: true}),
+    };
+  });
+}
+function extent(text: string, size: number) {
+  const lines = text.split("\n");
+  const width = Math.max(
+    ...lines.map((line) =>
+      Math.max(
+        printLabelWidth(line, size),
+        Array.from(line).reduce((w, c) => w + (c.charCodeAt(0) > 255 ? 0.94 : 0.54), 0) * size,
+      ),
+    ),
+  );
+  return {width: Math.max(width, 0.6 * size) + size * 0.22, height: (lines.length * 1.12 + 0.03) * size};
+}
+export function labelBox({x, y, row, dx, dy, size}: MapItem): MapBox {
+  const {width, height} = extent(row.label ?? "", size);
+  return {x: x + dx - width / 2, y: y + dy - height / 2, width, height};
+}
+export function legendBox(m: MapObject): MapBox | undefined {
+  const l = m.classes?.legend;
+  if (!m.classes || !l) return;
+  const s = l.fontSize ?? 13;
+  const width =
+    1.9 * s +
+    Math.max(...m.classes.colors.map((_, i) => extent(l.labels?.[i] ?? binLabel(m.classes!.breaks, i), s).width));
+  return {x: l.x, y: l.y, width, height: s * (1.55 * m.classes.colors.length - 0.55)};
+}
+export function scaleBox(m: MapObject): MapBox | undefined {
+  if (m.type !== "koreaMap" || !m.scaleBar) return;
+  const {x, y, km, fontSize: s = 15} = m.scaleBar;
+  return {
+    x: x - 0.36 * s,
+    y: y - 1.27 * s,
+    width: km * koreaLayout(m).scale + s * (2.05 + 0.25 * String(km).length),
+    height: 1.4 * s,
+  };
+}
+const overlap = (a: MapBox, b: MapBox) =>
+  Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x)) *
+  Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y));
+function outside(m: MapObject, b: MapBox) {
+  return (
+    Math.max(0, -b.x) +
+    Math.max(0, -b.y) +
+    Math.max(0, b.x + b.width - m.width) +
+    Math.max(0, b.y + b.height - m.height)
+  );
+}
+function reserved(m: MapObject) {
+  return [legendBox(m), scaleBox(m)].filter((b): b is MapBox => !!b);
+}
+export function labelIssues(m: MapObject, items: MapItem[]) {
+  const labels = items.filter((i) => i.row.label);
+  const boxes = labels.map(labelBox);
+  const legends = reserved(m);
+  const issues = new Map<string, string[]>();
+  function add(id: string, kind: string) {
+    const row = issues.get(id) ?? [];
+    if (!row.includes(kind)) issues.set(id, [...row, kind]);
+  }
+  for (const [i, item] of labels.entries()) {
+    const b = boxes[i];
+    if (outside(m, b) > item.size * 0.08) add(item.id, "도곽 밖");
+    if (legends.some((l) => overlap(l, b))) add(item.id, "범례·축척 겹침");
+    for (let j = 0; j < i; j++) {
+      if (overlap(b, boxes[j]) > item.size ** 2 * 0.015) {
+        add(item.id, "글자 겹침");
+        add(labels[j].id, "글자 겹침");
+      }
+      if (labels[j].row.label === item.row.label) {
+        add(item.id, "기호 중복");
+        add(labels[j].id, "기호 중복");
+      }
+    }
+  }
+  return issues;
+}
+// Prefer the centre of the unit. When neighbouring answers crowd it, try
+// successively wider rings, accounting for the frame, fixed captions, dots,
+// the legend and scale. Unselected labels always stay where the author put them.
+export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[]) {
+  const moving = new Set(ids ?? items.map((q) => q.id));
+  const fixed = reserved(m);
+  const targets: MapItem[] = [];
+  for (const q of items) {
+    if (q.row.label) {
+      if (moving.has(q.id)) targets.push(q);
+      else fixed.push(labelBox(q));
+    }
+    const r = q.pin?.area ? 0 : (q.row.radius ?? 0);
+    if (r > 0) fixed.push({x: q.x - r, y: q.y - r, width: r * 2, height: r * 2});
+  }
+  const assigned = new Map<string, LabelChange>();
+  // Schedule crowded areas first; resolve ties in authored order.
+  const crowd = new Map(
+    targets.map((a) => [a, targets.filter((b) => Math.hypot(a.x - b.x, a.y - b.y) < a.size * 2).length]),
+  );
+  targets.sort((a, b) => crowd.get(b)! - crowd.get(a)!);
+  for (const q of targets) {
+    const {x, y, size: s} = q;
+    const {width, height} = labelBox(q);
+    let best = Infinity;
+    let candidate = labelBox(q);
+    for (let i = 0; i <= 80; i++) {
+      const ring = Math.ceil(i / 16);
+      const angle = ((i - 1) * Math.PI) / 8;
+      const mx = Math.cos(angle),
+        my = Math.sin(angle);
+      const extra = (q.pin?.area ? 0 : (q.row.radius ?? 0)) + s * (0.32 + (ring - 1) * 0.88);
+      const dx = i ? (width * 0.5 + extra) * mx : 0,
+        dy = i ? (height * 0.5 + extra) * my : 0;
+      const b = {x: x + dx - width * 0.5, y: y + dy - height * 0.5, width, height};
+      let penalty = (outside(m, b) * 50) / s + Math.hypot(dx, dy) / s;
+      if (penalty >= best) continue;
+      for (const other of fixed) {
+        const area = overlap(b, other);
+        if (area > 0) penalty += 8 + (area / (s * s)) * 50;
+        if (penalty >= best) break;
+      }
+      if (penalty < best) {
+        best = penalty;
+        candidate = b;
+      }
+      if (!best) break;
+    }
+    fixed.push(candidate);
+    const dx = mapRound(candidate.x + width / 2 - x),
+      dy = mapRound(candidate.y + height / 2 - y);
+    assigned.set(q.id, {dx, dy, leader: Math.hypot(dx, dy) > s * 1.02});
+  }
+  return changeLabels(m, [...assigned.keys()], (id) => assigned.get(id)!);
+}

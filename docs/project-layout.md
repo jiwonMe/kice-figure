@@ -1,0 +1,46 @@
+# 프로젝트 길잡이
+
+코드는 역할을 먼저 고르고 그 안에서 같은 주제의 폴더를 찾는다. 예를 들어 지도의 좌표 계산은 [src/maps](../src/maps), 손으로 조작하는 화면은 [editor/maps](../editor/maps), 검증은 [test/maps](../test/maps)에 모여 있다. 문서를 저장할 때는 `.figure.json`만 남는다.
+
+## 작업별 시작점
+
+| 바꾸려는 내용 | 먼저 열 파일 | 연결되는 곳 |
+| --- | --- | --- |
+| 웹 에디터와 작업 탭 | [main.tsx](../editor/main.tsx) | [문서 상태와 자동 저장](../editor/workspace) |
+| 새 요소의 기본값과 검색 | [objects.ts](../editor/objects.ts) | [백지·기출·에셋 삽입](../editor/assets), [과학 유형 이름](../src/science-formats.ts) |
+| 선택, 드래그, 단축키 | [Stage.tsx](../editor/canvas/Stage.tsx) | [선택 상태](../editor/canvas/useSelection.ts), [조작점](../editor/canvas/gizmo.ts), [과학 조작점 연결](../editor/science-handles.ts) |
+| 우측 속성과 데이터 입력 | [Inspector.tsx](../editor/Inspector.tsx) | [공통 입력](../editor/properties), [시트](../editor/charts/Spreadsheet.tsx) |
+| 도판 구조와 출력 | [types.ts](../src/types.ts), [compile.ts](../src/compile.ts) | [공개 API](../src/index.ts), [문서 검증](../src/validate.ts), [CLI](../cli/figure.ts) |
+| 새 문법과 허용 필드 | [스키마 생성기](../scripts/build-schema.ts) | [주제별 정의](../scripts/schema), [생성된 JSON 스키마](../schema/figure-v1.schema.json) |
+| AI 검색·편집·검증 | [생성 루프](../src/assistant/engine.ts) | [브라우저 연결과 UI](../editor/ai), [로컬 ChatGPT 연결](../scripts/chatgpt), [사용법](assistant.md) |
+| 제품 지표와 통계 제외 | [전송 정책](../src/workspace/product-events.ts) | [브라우저 집계](../editor/workspace/analytics.ts), [지표 읽기](analytics.md) |
+| 원본 대조와 커버리지 | [기출 검사](../scripts/check-references.ts) | [과학탐구](../scripts/science-references.ts), [사회탐구](../scripts/social-references.ts), [회로](../scripts/circuit-references.ts) |
+
+## 주제별로 찾기
+
+| 주제 | 구조·기하·렌더링 | 편집기 | 테스트 |
+| --- | --- | --- | --- |
+| 한국·세계 지도 | [maps](../src/maps) | [maps](../editor/maps) | [maps](../test/maps) |
+| 그래프·표·수직선 | [charts](../src/charts) | [charts](../editor/charts) | [charts](../test/charts) |
+| 순서도·집합·범례·연표 | [diagrams](../src/diagrams) | [diagrams](../editor/diagrams) | [diagrams](../test/diagrams) |
+| 역학·진자·운동 궤적 | [mechanics](../src/physics/mechanics) | [mechanics](../editor/physics/mechanics) | [mechanics](../test/physics/mechanics) |
+| 전기장·자기장·유도 | [electricity](../src/physics/electricity) | [electricity](../editor/physics/electricity) | [electricity](../test/physics/electricity) |
+| 빛·소리·파동 | [waves](../src/physics/waves) | [waves](../editor/physics/waves) | [waves](../test/physics/waves) |
+| 전기 회로 | [circuits](../src/circuits) | [circuits](../editor/circuits) | [circuits](../test/circuits) |
+| 실험 장치와 유리 기구 | [apparatus](../src/apparatus) | [apparatus](../editor/apparatus) | [apparatus](../test/apparatus) |
+| 화학·분자·입자·전자 | [chemistry](../src/chemistry) | [chemistry](../editor/chemistry) | [chemistry](../test/chemistry) |
+| 생명과학 | [biology](../src/biology) | [biology](../editor/biology) | [biology](../test/biology) |
+| 지구과학·지형 기호 | [earth](../src/earth) | [earth](../editor/earth) | [earth](../test/earth) |
+| 자유 그리기·치수·무늬 | [drawing](../src/drawing) | [drawing](../editor/drawing) | [drawing](../test/drawing) |
+| 글자·분수·인쇄와 SVG | [print](../src/print) | [print](../editor/print) | [print](../test/print) |
+| 도판과 레이어 편집 | [workspace](../src/workspace) | [canvas](../editor/canvas) · [workspace](../editor/workspace) | [workspace](../test/workspace) |
+
+## 새 요소를 추가할 때
+
+1. 이미 표현 가능한 요소가 있는지 확인한다. 범용 좌표와 도형 출력은 [graphics](../src/graphics), 라벨 원문 연결은 [text-source.ts](../src/print/text-source.ts)를 재사용한다.
+2. 주제 폴더에서 같은 이름을 쓴 파일을 따라간다. 예를 들어 [지층 구조](../src/earth/strata-types.ts), [기하](../src/earth/strata-geometry.ts), [편집 연산](../src/earth/strata-edit.ts), [출력](../src/earth/strata.ts)이 한 묶음이다. [스키마](../scripts/schema/earth/strata-schema.ts)를 고친 뒤 `npm run schema:build`로 생성한다.
+3. [지층 속성](../editor/earth/StrataControls.tsx), [조작점](../editor/earth/strata-handles.ts), [백지 도구](../editor/earth/useStrata.tsx)처럼 화면은 편집 연산을 호출한다. 선택 정보와 미리보기 상태는 도판에 넣지 않는다.
+4. `npm test`로 코어와 문법을 검사한다. `npm run editor:build` 후 `node scripts/check-science-editor.mjs picker`처럼 [브라우저 시나리오](../scripts/editor-cases)를 골라 실행한다. 전체 시나리오는 `npm run check:science-editor`로 실행한다.
+5. [원본](../reference)과 [편집 가능한 기출](../examples/reference)은 기출 ID로 연결한다. `npm run check:references -- --social --regression`처럼 영역을 지정하고 `test-results/reference`의 비교 렌더링을 확인한다. 기존 기준은 [회로](../examples/reference/circuit-baselines.json), [과탐](../examples/reference/science-baselines.json), [사탐](../examples/reference/social-baselines.json)에서 찾는다.
+
+빌드 결과는 `dist/`, 비교 이미지와 임시 작업은 `test-results/` 안에 둔다. 소스 저장소에는 재현에 필요한 코드와 원자료, 확인된 예제만 둔다.

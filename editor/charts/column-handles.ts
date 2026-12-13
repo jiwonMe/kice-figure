@@ -1,0 +1,226 @@
+import type { ColumnChartMark as Chart } from '../../src/charts/column-types'
+import { labelBox } from '../../src/graphics/diagram-label'
+import { columnLayout, clamp, compact } from '../../src/charts/column-geometry'
+import { columnInput, resizeColumnPlot } from '../../src/charts/column-edit'
+import type { Drag, Handle } from '../canvas/gizmo'
+import { round, type Path } from '../model'
+import { offsetGrip } from '../properties/label-handles'
+
+export function columnHandles(m: Chart, base: Path): Handle[] {
+  const l = columnLayout(m)
+  const { p, project, fs, horizontal, extent, range, barWidth, legend } = l
+  const bodies: Handle[] = [],
+    controls: Handle[] = [],
+    labels: Handle[] = []
+  const along = horizontal ? 'ns-resize' : 'ew-resize',
+    across = horizontal ? 'ew-resize' : 'ns-resize'
+  for (const { group, i, anchor, u, dx, dy, bars } of l.groups) {
+    const path = [...base, 'groups', i],
+      g = 'group:' + i
+    const name = group.label?.text || '범주 ' + (i + 1)
+    const fraction = group.at ?? (i + 0.5) / l.groups.length
+    const showFor = [g]
+    for (const b of bars) {
+      const { j, cell, center, high, low, label, series } = b
+      const c = [...path, 'values', j],
+        focus = 'cell:' + i + ':' + j
+      const text = name + (m.series.length === 1 ? '' : ' · ' + (series.label?.text || series.id))
+      const drag: Drag = (x, y, shift, free) => {
+        const value = columnInput(m, i, j, high + project(x, y).v, shift, free, l, true)
+        return [[[...c, 'value'], value]]
+      }
+      showFor.push(focus)
+      if (high !== low)
+        bodies.push({
+          ...center,
+          focus,
+          label: text + ' 막대',
+          cursor: across,
+          visual: { kind: 'columnBody', width: b.w, height: b.h, horizontal, value: cell.value },
+          drag,
+        })
+      controls.push({
+        ...b.at,
+        focus,
+        label: text + ' 값',
+        cursor: across,
+        visual: {
+          kind: 'valueEdge',
+          vertical: !horizontal,
+          span: barWidth,
+          value: cell.value,
+          baseline: (horizontal ? -1 : 1) * (high - low),
+        },
+        drag,
+      })
+      const k = m.mode === 'stacked' ? 0 : m.series.length - 1
+      // Choose the outside edge of a group. Width changes keep every group's centre fixed.
+      const sign = j < k / 2 ? -1 : 1
+      const factor = Math.abs(j - k / 2) + 0.5
+      controls.push({
+        ...p(b.along + (sign * barWidth) / 2, (high + low) / 2),
+        focus,
+        label: text + ' 막대 너비',
+        cursor: along,
+        showFor: [focus],
+        visual: { kind: 'columnWidth', horizontal, span: Math.abs(high - low), value: barWidth },
+        drag: (x, y, shift) => {
+          if (shift) {
+            const q = { ...m }
+            delete q.barWidth
+            return [[base, q]]
+          }
+          return [[[...base, 'barWidth'], Math.max(0.1, round(barWidth + (sign * project(x, y).u) / factor))]]
+        },
+      })
+      if (cell.label)
+        labels.push(
+          offsetGrip(
+            cell.label,
+            label.anchor,
+            label.size,
+            [...c, 'label'],
+            focus,
+            text + ' 값 표기',
+            label.offset.x,
+            label.offset.y,
+          ),
+        )
+    }
+    const box = group.label && labelBox(group.label, anchor, fs, dx, dy)
+    const bottom = box ? (horizontal ? box.width / 2 - box.dx : box.height / 2 + box.dy) : 0
+    controls.push({
+      ...p(u, -Math.max(fs * 0.4, bottom)),
+      focus: g,
+      label: name + ' 범주 위치',
+      cursor: along,
+      visual: { kind: 'columnGroup', horizontal, span: l.groupWidth, value: fraction },
+      showFor: l.groups.length < 20 ? undefined : showFor,
+      drag: (x, y, shift) => [
+        [
+          [...path, 'at'],
+          shift
+            ? (i + 0.5) / l.groups.length
+            : compact(clamp(fraction + ((horizontal ? -1 : 1) * project(x, y).u) / extent, 0, 1)),
+        ],
+      ],
+    })
+    if (group.label)
+      labels.push({
+        ...offsetGrip(group.label, anchor, fs, [...path, 'label'], g, name + ' 범주 이름', dx, dy),
+        showFor: undefined,
+      })
+  }
+  if (m.cut) {
+    const at = p(m.cut.span === 'bars' ? 0 : extent / 2, l.split)
+    controls.push({
+      ...at,
+      focus: 'cut',
+      label: '생략선 위치',
+      cursor: across,
+      visual: { kind: 'columnBreak', ...at, horizontal, value: m.cut.at, d: l.breaks.map((b) => b.d).join('') },
+      drag: (x, y, shift) => [
+        [[...base, 'cut', 'at'], clamp(shift ? 0.5 : compact((l.split + project(x, y).v) / range), 0.01, 0.99)],
+      ],
+    })
+  }
+  for (const key of ['valueTitle', 'groupTitle'] as const) {
+    const { at, offset } = l[key]
+    if (m[key])
+      labels.push({
+        ...offsetGrip(
+          m[key],
+          at,
+          fs,
+          [...base, key],
+          key,
+          key === 'valueTitle' ? '수치축 제목' : '범주축 제목',
+          offset.x,
+          offset.y,
+        ),
+        showFor: undefined,
+      })
+  }
+  if (m.ticks)
+    for (const { t, i, anchor, dx, dy } of l.ticks) {
+      if (t.label)
+        labels.push({
+          ...offsetGrip(
+            t.label,
+            anchor,
+            fs,
+            [...base, 'ticks', i, 'label'],
+            'tick:' + i,
+            '눈금 ' + (i + 1) + ' 표기',
+            dx,
+            dy,
+          ),
+          showFor: ['axes', 'tick:' + i],
+        })
+    }
+  controls.push({
+    x: m.width,
+    y: -m.height,
+    focus: 'chart',
+    label: '막대그래프 크기',
+    cursor: 'nesw-resize',
+    visual: { kind: 'frameCorner', w: m.width, h: m.height, left: false, top: true },
+    drag: (x, y, shift) => {
+      const scale = Math.max(
+        16 / m.width,
+        16 / m.height,
+        1 + (x * m.width - y * m.height) / (m.width ** 2 + m.height ** 2),
+      )
+      return [
+        [
+          base,
+          resizeColumnPlot(
+            m,
+            round(shift ? m.width * scale : m.width + x),
+            round(shift ? m.height * scale : m.height - y),
+          ),
+        ],
+      ]
+    },
+  })
+  if (legend) {
+    const { width, height, x, y, w, h } = legend
+    const drag: Drag = (a, b) => [
+      [[...base, 'legend', 'x'], round(x + a)],
+      [[...base, 'legend', 'y'], round(y + b)],
+    ]
+    labels.push({
+      x: x + width / 2,
+      y: y + height / 2,
+      focus: 'legend',
+      label: '막대 범례',
+      cursor: 'move',
+      visual: { kind: 'columnLegend', width, height },
+      drag,
+    })
+    for (const { s, j, y, x, anchor } of legend.entries) {
+      labels.push({
+        x: x + w / 2,
+        y,
+        focus: 'series:' + j,
+        label: (s.label?.text || s.id) + ' 계열',
+        cursor: 'move',
+        visual: { kind: 'annotation', width: w, height: h },
+        drag,
+      })
+      if (s.label)
+        labels.push({
+          ...offsetGrip(
+            s.label,
+            anchor,
+            fs,
+            [...base, 'series', j, 'label'],
+            'series:' + j,
+            (s.label.text || s.id) + ' 범례 이름',
+          ),
+          showFor: undefined,
+        })
+    }
+  }
+  return [...bodies, ...controls, ...labels]
+}
