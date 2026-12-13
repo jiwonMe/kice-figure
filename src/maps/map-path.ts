@@ -1,9 +1,9 @@
-import { geoPath, type GeoStream, type GeoStreamWrapper } from "d3-geo";
+import {geoPath, type GeoStream, type GeoStreamWrapper} from "d3-geo";
 
 // Simplify after projection and clipping, never in degrees: an enlarged inlet
 // must regain its vertices. Preserve short rings (islands) and line endpoints.
-export function mapPath(projection: GeoStreamWrapper, tolerance = 0.08) {
-  if (!tolerance) return geoPath(projection).digits(3);
+export function mapPath(projection: GeoStreamWrapper, tolerance = 0.08, minArea = 0) {
+  if (!tolerance && !minArea) return geoPath(projection).digits(3);
   const limit = tolerance * tolerance;
   return geoPath({
     stream(output: GeoStream) {
@@ -15,8 +15,18 @@ export function mapPath(projection: GeoStreamWrapper, tolerance = 0.08) {
       }
       function flush() {
         const last = xs.length - 1;
-        if (last < 4) {
+        if (polygon && minArea) {
+          let twiceArea = 0;
+          for (let i = 0, j = last; i <= last; j = i++) twiceArea += xs[j] * ys[i] - xs[i] * ys[j];
+          if (Math.abs(twiceArea) < 2 * minArea) return;
+        }
+        // Never emit an empty ring. geoPath would close it with a bare Z,
+        // which invalidates the entire SVG path when the first island is small.
+        if (last < 0) return;
+        output.lineStart();
+        if (last < 4 || !tolerance) {
           for (let i = 0; i <= last; i++) emit(i);
+          output.lineEnd();
           return;
         }
         // Iterative Douglas-Peucker. Split the initial ring at least once
@@ -48,6 +58,7 @@ export function mapPath(projection: GeoStreamWrapper, tolerance = 0.08) {
             ends.pop();
           }
         }
+        output.lineEnd();
       }
       return projection.stream({
         polygonStart() {
@@ -60,7 +71,6 @@ export function mapPath(projection: GeoStreamWrapper, tolerance = 0.08) {
         },
         lineStart() {
           xs.length = ys.length = 0;
-          output.lineStart();
         },
         point(x, y) {
           xs.push(x);
@@ -68,7 +78,6 @@ export function mapPath(projection: GeoStreamWrapper, tolerance = 0.08) {
         },
         lineEnd() {
           flush();
-          output.lineEnd();
         },
       });
     },

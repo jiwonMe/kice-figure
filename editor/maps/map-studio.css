@@ -335,6 +335,13 @@
 .ms-list-head {
   padding: 8px 12px 9px;
 }
+.map-studio .ms-glyphs button {
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  height: 26px;
+  font-size: 14px;
+}
 .ms-tabs {
   gap: 5px;
   margin-bottom: 7px;
@@ -683,8 +690,62 @@
   align-items: center;
   flex: none;
 }
+.ms-water-chooser {
+  display: grid;
+  gap: 6px;
+  padding: 7px;
+  background: #232323;
+  border-radius: 6px;
+}
+.ms-water-chooser input::-webkit-search-cancel-button {
+  display: none;
+}
+.ms-water-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.map-studio .ms-water-tags button {
+  font-size: 11px;
+  height: 22px;
+  gap: 5px;
+  color: #aadfff;
+  background: #0d99ff29;
+}
+.map-studio .ms-water-tags svg {
+  width: 11px;
+  height: 11px;
+}
+.ms-water-list {
+  max-height: 154px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.map-studio .ms-water-list button {
+  width: 100%;
+  height: 26px;
+  justify-content: flex-start;
+  text-align: left;
+}
+.ms-water-list button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ms-water-list button small {
+  margin-left: auto;
+  flex: none;
+}
+.ms-water-chooser .ms-row {
+  justify-content: space-between;
+}
+.map-studio .ms-water-chooser .ms-field {
+  flex: none;
+  height: 22px;
+  font-size: 10px;
+}
 .ms-row.ms-water select {
-  flex: 0 0 64px;
+  flex: 0 0 78px;
 }
 .ms-toggle {
   cursor: pointer;

@@ -1,3 +1,4 @@
+import { WaterChooser } from './WaterChooser'
 import { cameraLat, radial } from '../../src/maps/world-projection'
 import type { WorldMapMark, MapWater, MapGrid } from '../../src/maps/world-types'
 import type { Studio } from './useMapStudio'
@@ -14,37 +15,43 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
     const set = (patch: Partial<MapWater>, key?: string) => change({ [type]: { ...layer, ...patch } }, key)
     const lake = type === 'lakes'
     return (
-      <div className="ms-row ms-water" key={type}>
-        <span className="ms-water-title">
-          <Swatch
-            label={name + ' 색'}
-            color={lake ? (layer.fill ?? m.waterFill ?? '#e6e6e6') : (layer.stroke ?? '#666666')}
-            change={(v) => set(lake ? { fill: v } : { stroke: v }, type + '-color')}
+      <>
+        <div className="ms-row ms-water" key={type}>
+          <span className="ms-water-title">
+            <Swatch
+              label={name + ' 색'}
+              color={lake ? (layer.fill ?? m.waterFill ?? '#e6e6e6') : (layer.stroke ?? '#666666')}
+              change={(v) => set(lake ? { fill: v } : { stroke: v }, type + '-color')}
+            />
+            {name}
+          </span>
+          <select
+            aria-label={name + ' 표시 범위'}
+            value={layer.names ? 'choose' : (layer.rank ?? 3)}
+            onChange={(e) =>
+              set(e.target.value === 'choose' ? { names: [] } : { rank: +e.target.value, names: undefined })
+            }
+          >
+            <option value={1}>주요</option>
+            <option value={3}>기본</option>
+            <option value={6}>상세</option>
+            <option value={10}>전체</option>
+            <option value="choose">직접 선택</option>
+            {layer.rank != null && ![1, 3, 6, 10].includes(layer.rank) && (
+              <option value={layer.rank}>{layer.rank}등급</option>
+            )}
+          </select>
+          <Measure
+            name={name + ' 선'}
+            value={layer.strokeWidth ?? (lake ? (m.strokeWidth ?? 0.65) : 0.65)}
+            min={0}
+            max={8}
+            step={0.05}
+            onChange={(strokeWidth, k) => set({ strokeWidth }, k)}
           />
-          {name}
-        </span>
-        <select
-          aria-label={name + ' 표시 범위'}
-          value={layer.rank ?? 3}
-          onChange={(e) => set({ rank: +e.target.value })}
-        >
-          <option value={1}>주요</option>
-          <option value={3}>기본</option>
-          <option value={6}>상세</option>
-          <option value={10}>전체</option>
-          {layer.rank != null && ![1, 3, 6, 10].includes(layer.rank) && (
-            <option value={layer.rank}>{layer.rank}등급</option>
-          )}
-        </select>
-        <Measure
-          name={name + ' 선'}
-          value={layer.strokeWidth ?? (lake ? (m.strokeWidth ?? 0.65) : 0.65)}
-          min={0}
-          max={8}
-          step={0.05}
-          onChange={(strokeWidth, k) => set({ strokeWidth }, k)}
-        />
-      </div>
+        </div>
+        {layer.names && <WaterChooser m={m} name={name} type={type} set={(names) => set({ names })} />}
+      </>
     )
   }
   return (

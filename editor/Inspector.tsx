@@ -1,3 +1,4 @@
+import { shapeNames, edgeNames } from './maps/WorldPointStyle'
 import { projectionNames, radial, cameraLat } from '../src/maps/world-projection'
 import { changeProjection } from '../src/maps/map-edit'
 import type { WorldProjection } from '../src/maps/world-types'
@@ -919,14 +920,30 @@ function Controls({
                 {slider([...loc, 'dx'], '라벨 X', [-100, 100, 0.1], 0)}
                 {slider([...loc, 'dy'], '라벨 Y', [-100, 100, 0.1], -18)}
                 {field([...loc, 'leader'], false)}
+                {slider([...loc, 'fontSize'], '기호 크기', [1, 160, 0.2], map.fontSize ?? 24)}
+                {slider([...loc, 'haloWidth'], '흰 테두리', [0, 24, 0.1], 0)}
+                {slider([...loc, 'labelAngle'], '글자 회전', [-180, 180, 1], 0)}
                 {pin.area ? (
                   <>
+                    <SelectControl
+                      label="영역 표현"
+                      value={pin.area.edge ?? 'dashed'}
+                      options={Object.entries(edgeNames).map(([value, label]) => ({ value, label }))}
+                      onChange={(v) => update([[[...base, ...loc, 'area', 'edge'], v]])}
+                    />
+                    {field([...loc, 'fill'], pin.area.edge === 'soft' ? '#777777' : 'transparent')}
                     {field([...loc, 'area', 'rx'])}
                     {field([...loc, 'area', 'ry'])}
                     {field([...loc, 'area', 'angle'], 0)}
                   </>
                 ) : (
                   <>
+                    <SelectControl
+                      label="지점 모양"
+                      value={pin.symbol ?? 'dot'}
+                      options={Object.entries(shapeNames).map(([value, label]) => ({ value, label }))}
+                      onChange={(v) => update([[[...base, ...loc, 'symbol'], v]])}
+                    />
                     {field([...loc, 'radius'], 5)}
                     {field([...loc, 'fill'], map.stroke ?? '#111111')}
                   </>
@@ -954,9 +971,7 @@ function Controls({
         <Section name="셀 세부 설정" open={false}>
           {m.rows.map((r: RecordNode, i: number) => (
             <Section key={i} name={`${i + 1}행`} open={i === 0}>
-              {r.cells.map((_: unknown, j: number) =>
-                field(['rows', i, 'cells', j], undefined, `${j + 1}열`),
-              )}
+              {r.cells.map((_: unknown, j: number) => field(['rows', i, 'cells', j], undefined, `${j + 1}열`))}
               {fields(r, ['cells'], ['rows', i])}
             </Section>
           ))}
@@ -1009,7 +1024,7 @@ function Controls({
       </>
     )
   }
-  if (fixedPrimitive(m)) return <PrimitiveControls mark={m} base={base} update={update} selectPart={selectPart}/>
+  if (fixedPrimitive(m)) return <PrimitiveControls mark={m} base={base} update={update} selectPart={selectPart} />
   const phase = m.encode?.update ? 'update' : m.encode?.enter ? 'enter' : ''
   const enc = m.encode?.[phase]
   const native = ['text', 'rule', 'rect', 'symbol', 'line', 'arc', 'area'].includes(m.type)
@@ -1051,9 +1066,7 @@ function Controls({
         </Section>
       )}
       {m.plot && <Section name="그래프 영역">{fields(m.plot, [], ['plot'])}</Section>}
-      {Object.keys(m).some(
-        (k) => !['marks', 'type', 'encode', 'from', 'data', 'plot', 'name'].includes(k),
-      ) && (
+      {Object.keys(m).some((k) => !['marks', 'type', 'encode', 'from', 'data', 'plot', 'name'].includes(k)) && (
         <Section name="세부 설정">
           {fields(m, ['marks', 'type', 'encode', 'from', 'data', 'plot', 'name'])}
         </Section>

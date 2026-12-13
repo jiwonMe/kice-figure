@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 543, "height": 448},
+  "description": "2026-SEP-dongasa-Q01-F02 · 동아시아 다섯 지역의 위치와 범위 · 원본에서 지점과 도곽을 판독하여 경위도로 환산했다. Natural Earth의 현대 해안선을 사용한 개략도이다. 영역 중심과 범위는 원본의 음영을 기준으로 한 추정치이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "동아시아 다섯 지역의 위치와 범위",
+      "x": 11.5,
+      "y": 11.4,
+      "width": 528.5,
+      "height": 430.4,
+      "projection": "conic",
+      "centralMeridian": 129.51656,
+      "scale": 14.587995,
+      "equator": 772.6545,
+      "stretchY": 1.047214,
+      "offsetX": 98.3065,
+      "parallel": 35.6071,
+      "fontSize": 23.9,
+      "strokeWidth": 0.78,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {
+          "label": "(가)",
+          "dx": 0.0,
+          "dy": 0.0,
+          "area": {"rx": 44, "ry": 22, "angle": 0, "edge": "soft"},
+          "fill": "#727272",
+          "haloWidth": 5.5687,
+          "lon": 120.48714,
+          "lat": 42.24017
+        },
+        {
+          "label": "(나)",
+          "dx": 0.0,
+          "dy": 0.0,
+          "area": {"rx": 92, "ry": 52, "angle": 0, "edge": "soft"},
+          "fill": "#727272",
+          "haloWidth": 5.5687,
+          "lon": 107.12051,
+          "lat": 35.38949
+        },
+        {
+          "label": "(다)",
+          "dx": 0.0,
+          "dy": 0.0,
+          "area": {"rx": 42, "ry": 32, "angle": -7, "edge": "soft"},
+          "fill": "#727272",
+          "haloWidth": 5.5687,
+          "lon": 119.36213,
+          "lat": 30.40057
+        },
+        {
+          "label": "(라)",
+          "dx": 0.0,
+          "dy": 0.0,
+          "area": {"rx": 25, "ry": 57, "angle": -15, "edge": "soft"},
+          "fill": "#727272",
+          "haloWidth": 5.5687,
+          "lon": 126.48414,
+          "lat": 37.61709
+        },
+        {
+          "label": "(마)",
+          "dx": 0.0,
+          "dy": 0.0,
+          "area": {"rx": 23, "ry": 77, "angle": 47, "edge": "soft"},
+          "fill": "#727272",
+          "haloWidth": 5.5687,
+          "lon": 137.36382,
+          "lat": 35.63298
+        }
+      ],
+      "detail": 0.45,
+      "islandMinArea": 4.2,
+      "rivers": {"names": ["Huang", "Yellow", "Yangtze", "Liao", "Xiliao", "Xar Moron"], "stroke": "#222222", "strokeWidth": 0.77}
+    }
+  ]
+}

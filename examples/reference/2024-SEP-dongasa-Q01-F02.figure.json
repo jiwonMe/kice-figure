@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 753, "height": 585},
+  "description": "2024-SEP-dongasa-Q01-F02 · 동아시아 다섯 지역의 위치와 범위 · 원본에서 지점과 도곽을 판독하여 경위도로 환산했다. Natural Earth의 현대 해안선을 사용한 개략도이다. 영역 중심과 범위는 원본의 음영을 기준으로 한 추정치이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "동아시아 다섯 지역의 위치와 범위",
+      "x": 9.5,
+      "y": 7.5,
+      "width": 734.5,
+      "height": 568.0,
+      "projection": "conic",
+      "centralMeridian": 101.24797,
+      "scale": 17.051303,
+      "equator": 847.0877,
+      "stretchY": 0.94088,
+      "offsetX": -332.804,
+      "parallel": 3.8026,
+      "fontSize": 26,
+      "strokeWidth": 0.78,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {
+          "label": "(가)",
+          "dx": 0.0,
+          "dy": 0.0,
+          "area": {"rx": 83, "ry": 56, "angle": 0, "edge": "soft"},
+          "fill": "#727272",
+          "haloWidth": 6.058000000000001,
+          "lon": 111.40676,
+          "lat": 35.79913
+        },
+        {
+          "label": "(나)",
+          "dx": 0.0,
+          "dy": 0.0,
+          "area": {"rx": 67, "ry": 47, "angle": 0, "edge": "soft"},
+          "fill": "#727272",
+          "haloWidth": 6.058000000000001,
+          "lon": 119.70958,
+          "lat": 41.8436
+        },
+        {
+          "label": "(다)",
+          "dx": 0.0,
+          "dy": 0.0,
+          "area": {"rx": 51, "ry": 43, "angle": 0, "edge": "soft"},
+          "fill": "#727272",
+          "haloWidth": 6.058000000000001,
+          "lon": 127.26815,
+          "lat": 37.7758
+        },
+        {
+          "label": "(라)",
+          "dx": 0.0,
+          "dy": 0.0,
+          "area": {"rx": 69, "ry": 44, "angle": 0, "edge": "soft"},
+          "fill": "#727272",
+          "haloWidth": 6.058000000000001,
+          "lon": 138.52912,
+          "lat": 35.98628
+        },
+        {
+          "label": "(마)",
+          "dx": 0.0,
+          "dy": 0.0,
+          "area": {"rx": 78, "ry": 53, "angle": 0, "edge": "soft"},
+          "fill": "#727272",
+          "haloWidth": 6.058000000000001,
+          "lon": 118.84283,
+          "lat": 29.60131
+        },
+        {
+          "label": "동해",
+          "dx": 0.0,
+          "dy": 0.0,
+          "symbol": "none",
+          "fontSize": 19,
+          "labelAngle": 0,
+          "haloWidth": 3.4,
+          "lon": 131.5514,
+          "lat": 38.84452
+        },
+        {
+          "label": "황해",
+          "dx": 0.0,
+          "dy": 0.0,
+          "symbol": "none",
+          "fontSize": 19,
+          "labelAngle": 0,
+          "haloWidth": 3.4,
+          "lon": 122.7228,
+          "lat": 35.68374
+        },
+        {
+          "label": "태평양",
+          "dx": 0.0,
+          "dy": 0.0,
+          "symbol": "none",
+          "fontSize": 19,
+          "labelAngle": 0,
+          "haloWidth": 3.4,
+          "lon": 135.53295,
+          "lat": 22.81983
+        }
+      ],
+      "detail": 0.45,
+      "islandMinArea": 4.2,
+      "rivers": {"names": ["Huang", "Yellow", "Yangtze", "Liao", "Xiliao", "Xar Moron"], "stroke": "#222222", "strokeWidth": 0.77}
+    }
+  ]
+}

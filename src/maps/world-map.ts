@@ -1,5 +1,5 @@
 import {geoArea, geoBounds, geoPath} from "d3-geo";
-import {bindText} from "../print/text-source.js";
+import {pinMarks} from "./world-symbols.js";
 import {mapPath} from "./map-path.js";
 import {mapLegend, regionFill, regionLabel, validateRegions} from "./map-regions.js";
 import {feature, mesh} from "topojson-client";
@@ -76,6 +76,8 @@ function viewKey(m: WorldMapMark) {
     m.offsetX,
     m.clipAngle,
     m.parallel,
+    m.detail,
+    m.islandMinArea,
   ]);
 }
 export type CountryPath = {id: string; x: number; y: number; d: string};
@@ -86,7 +88,7 @@ export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
   const key = viewKey(m);
   const previous = countryPaths.get(key);
   if (previous) return ids ? previous.filter((r) => ids.includes(r.id)) : previous;
-  const path = mapPath(mapProjection(m));
+  const path = mapPath(mapProjection(m), m.detail, m.islandMinArea);
   const byId = new Map<string, CountryPath>();
   const largest = new Map<string, number>();
   for (const f of geography(topology).countries) {
@@ -115,7 +117,7 @@ export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
 const val = <const T>(value: T) => ({value});
 export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMark {
   const projection = mapProjection(m);
-  const path = previewAtlas ? geoPath(projection).digits(2) : mapPath(projection);
+  const path = previewAtlas ? geoPath(projection).digits(2) : mapPath(projection, m.detail, m.islandMinArea);
   const geo = geography(previewAtlas ?? topology);
   const {width, height, equator} = m;
   const key = viewKey(m) + (m.borders ? "b" : "");
@@ -229,59 +231,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     if (!onGlobe(m, pin.lon, pin.lat)) continue;
     const [x, y] = projection([pin.lon, pin.lat])!;
     if (x < 0 || y < 0 || x > width || y > height) continue;
-    const {dx = 0, dy = -18, radius = 5, area} = pin;
-    const length = Math.hypot(dx, dy);
-    if (pin.leader && length > size * 0.5) {
-      const angle = ((area?.angle ?? 0) * Math.PI) / 180;
-      const edge = area
-        ? length /
-          Math.hypot(
-            (dx * Math.cos(angle) + dy * Math.sin(angle)) / area.rx,
-            (dy * Math.cos(angle) - dx * Math.sin(angle)) / area.ry,
-          )
-        : radius;
-      const end = 1 - (size * 0.48) / length;
-      if (edge / length < end) line(x + (dx * edge) / length, y + (dy * edge) / length, x + dx * end, y + dy * end);
-    }
-    if (area) {
-      const {rx, ry, angle = 0} = area;
-      const arc = `a${rx},${ry} 0 1,0 `;
-      marks.push({
-        type: "path",
-        encode: {
-          update: {
-            x: val(x),
-            y: val(y),
-            angle: val(angle),
-            path: val(`M${-rx},0${arc}${2 * rx},0${arc}${-2 * rx},0Z`),
-            fill: val(pin.fill ?? "transparent"),
-            stroke: val(ink),
-            strokeWidth: val(pin.strokeWidth ?? 1.8),
-            strokeDash: {value: [5, 3]},
-          },
-        },
-      });
-    } else {
-      marks.push({
-        type: "symbol",
-        encode: {
-          update: {
-            x: val(x),
-            y: val(y),
-            shape: val("circle"),
-            size: val(4 * radius ** 2),
-            fill: val(pin.fill ?? ink),
-            stroke: val(ink),
-            strokeWidth: val(pin.strokeWidth ?? 0),
-          },
-        },
-      });
-    }
-    if (pin.label) {
-      const start = marks.length;
-      label(x + dx, y + dy, pin.label, size);
-      bindText(marks, start, pin, "label", "block");
-    }
+    marks.push(...pinMarks(pin, x, y, size, ink));
   }
   marks.push(...mapLegend(m.classes));
   if (sphere && m.frame !== false) outline(sphere, "transparent");

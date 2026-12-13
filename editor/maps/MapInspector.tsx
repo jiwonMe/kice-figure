@@ -15,13 +15,13 @@ import {
   ListOrdered,
   WandSparkles,
   Eraser,
-  MapPin,
   AlertTriangle,
 } from 'lucide-react'
 import { rowsOf, fontOf, patchRows, mapRound } from '../../src/maps/map-edit'
 import { pinIndex, changeLabels } from '../../src/maps/map-labels'
 import type { MapRegion } from '../../src/maps/map-regions'
-import type { MapPin as Pin, WorldMapMark } from '../../src/maps/world-map'
+import { PointStyle } from './WorldPointStyle'
+import { atCity } from '../../src/maps/world-cities'
 import { sequences, type Studio } from './useMapStudio'
 import { Toggle, Swatch, LabelField, Measure } from './MapInputs'
 import { MapClassesPanel } from './MapData'
@@ -202,124 +202,15 @@ function RegionStyle({ s }: { s: Studio }) {
     </section>
   )
 }
-function PointStyle({ s, m }: { s: Studio; m: WorldMapMark }) {
-  const point = m.pins![pinIndex(s.points[0])]
-  if (!point) return null
-  const update = (patch: Partial<Pin>, key?: string) => {
-    const pins = m.pins!.map((q, i) => (s.points.includes('pin:' + i) ? { ...q, ...patch } : q))
-    s.change({ ...m, pins }, s.ids, key)
-  }
-  const area = point.area
-  return (
-    <section className="ms-section">
-      <h3>
-        <MapPin />
-        지점 표시
-      </h3>
-      {s.points.length === 1 && (
-        <div className="ms-duo">
-          <Measure
-            name="경도"
-            min={-180}
-            max={180}
-            step={0.01}
-            value={point.lon}
-            onChange={(lon, k) => update({ lon }, k)}
-          />
-          <Measure
-            name="위도"
-            min={-90}
-            max={90}
-            step={0.01}
-            value={point.lat}
-            onChange={(lat, k) => update({ lat }, k)}
-          />
-        </div>
-      )}
-      <div className="ms-segments">
-        <button aria-pressed={!area} onClick={() => update({ area: undefined, fill: '#111111' })}>
-          점
-        </button>
-        <button
-          aria-pressed={!!area}
-          onClick={() => update({ area: area ?? { rx: fontOf(m), ry: fontOf(m) * 0.6 }, fill: 'transparent' })}
-        >
-          타원 영역
-        </button>
-      </div>
-      {area ? (
-        <>
-          <div className="ms-duo">
-            <Measure
-              name="가로 반경"
-              value={area.rx}
-              max={m.width}
-              onChange={(rx, k) => update({ area: { ...area, rx } }, k)}
-            />
-            <Measure
-              name="세로 반경"
-              value={area.ry}
-              max={m.height}
-              onChange={(ry, k) => update({ area: { ...area, ry } }, k)}
-            />
-          </div>
-          <Measure
-            name="회전"
-            min={-180}
-            max={180}
-            value={area.angle ?? 0}
-            unit="°"
-            onChange={(angle, k) => update({ area: { ...area, angle } }, k)}
-          />
-        </>
-      ) : (
-        <Measure name="점 반경" value={point.radius ?? 5} onChange={(radius, k) => update({ radius }, k)} />
-      )}
-      <div className="ms-row">
-        <Swatch
-          label="지점 색"
-          color={point.fill ?? '#111111'}
-          change={(fill) => update({ fill }, 'point-color')}
-        />
-        {area && (
-          <button className="ms-field" onClick={() => update({ fill: 'transparent' })}>
-            비우기
-          </button>
-        )}
-        <Measure
-          name="선 굵기"
-          min={0}
-          value={point.strokeWidth ?? (area ? 1.8 : 0)}
-          onChange={(strokeWidth, k) => update({ strokeWidth }, k)}
-        />
-      </div>
-      {s.points.length > 1 && (
-        <button
-          className="ms-field"
-          onClick={() => {
-            const ids = s.points.map(pinIndex),
-              routes = [...(m.routes ?? [])]
-            ids.slice(1).forEach((to, i) => {
-              const from = ids[i]
-              if (!routes.some((q) => (q.from === from && q.to === to) || (q.from === to && q.to === from)))
-                routes.push({ from, to })
-            })
-            s.feature('route')
-            s.change({ ...m, routes })
-          }}
-        >
-          선택 순서로 경로 연결
-        </button>
-      )}
-    </section>
-  )
-}
 function Labels({ s }: { s: Studio }) {
   const { m, ids } = s
   const tag = ids.length === 1 ? ids[0] : ''
   const size = fontOf(m)
   const has = ids.some((id) => s.label(id))
-  const foreign = s.points.length > 0
+  const canName = s.points.every((id) => {
+    const point = m.type === 'worldMap' ? m.pins?.[pinIndex(id)] : undefined
+    return point && !!atCity(point)
+  })
   const one = s.byId.get(ids[0])
   const allLeaders = ids.every((id) => s.byId.get(id)?.row.leader)
   const focus = (id: string) => s.byId.get(id)
@@ -350,7 +241,7 @@ function Labels({ s }: { s: Studio }) {
         </button>
       </div>
       <div className="ms-row">
-        {!foreign && (
+        {canName && (
           <button className="ms-field" onClick={() => s.mark(ids, 'name')}>
             지명 넣기
           </button>
@@ -391,20 +282,77 @@ function Labels({ s }: { s: Studio }) {
               가운데
             </button>
           </div>
-          {!foreign && (
-            <div className="ms-row">
-              <Swatch
-                label="기호 글자색"
-                color={one?.row.labelFill ?? '#101010'}
-                change={(labelFill) => s.style({ labelFill }, 'letter-color')}
-              />
+          <div className="ms-row">
+            <Swatch
+              label="기호 글자색"
+              color={one?.row.labelFill ?? '#101010'}
+              change={(labelFill) =>
+                s.change(
+                  changeLabels(m, ids, () => ({ labelFill })),
+                  ids,
+                  'letter-color',
+                )
+              }
+            />
+            <Measure
+              name="글자 크기"
+              value={one?.size ?? size}
+              onChange={(fontSize, k) =>
+                s.change(
+                  changeLabels(m, ids, () => ({ fontSize })),
+                  ids,
+                  k,
+                )
+              }
+            />
+          </div>
+          <div className="ms-row">
+            <Measure
+              name="흰 테두리"
+              min={0}
+              max={30}
+              value={one?.row.haloWidth ?? (one?.pin ? 0 : (one?.size ?? size) * 0.17)}
+              onChange={(haloWidth, k) =>
+                s.change(
+                  changeLabels(m, ids, () => ({ haloWidth })),
+                  ids,
+                  k,
+                )
+              }
+            />
+            {allLeaders && (
               <Measure
-                name="글자 크기"
-                value={one?.size ?? size}
-                onChange={(fontSize, k) => s.style({ fontSize }, k)}
+                name="지시선 굵기"
+                min={0.1}
+                max={20}
+                value={one?.row.leaderWidth ?? 0.85}
+                onChange={(leaderWidth, k) =>
+                  s.change(
+                    changeLabels(m, ids, () => ({ leaderWidth })),
+                    ids,
+                    k,
+                  )
+                }
               />
-            </div>
-          )}
+            )}
+            {m.type === 'worldMap' && s.points.length === ids.length && (
+              <Measure
+                name="글자 회전"
+                min={-180}
+                max={180}
+                step={1}
+                unit="°"
+                value={one?.pin?.labelAngle ?? 0}
+                onChange={(labelAngle, k) =>
+                  s.change(
+                    { ...m, pins: m.pins?.map((q, i) => (ids.includes('pin:' + i) ? { ...q, labelAngle } : q)) },
+                    ids,
+                    k,
+                  )
+                }
+              />
+            )}
+          </div>
           {tag && s.issues.has(tag) && (
             <p className="ms-note">
               <AlertTriangle />

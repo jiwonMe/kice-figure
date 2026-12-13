@@ -47,10 +47,12 @@ export function riverLines(rank: number, filter?: (name: string) => boolean): Mu
     ),
   };
 }
-export function lakePolygons(rank: number): MultiPolygon {
+export function lakePolygons(rank: number, filter?: (name: string) => boolean): MultiPolygon {
   return {
     type: "MultiPolygon",
-    coordinates: (lakes as Records).filter(([r]) => r <= rank).map(([, , rings]) => atlasPaths(rings)),
+    coordinates: (lakes as Records)
+      .filter(([r, n]) => r <= rank && (!filter || filter(n)))
+      .map(([, , rings]) => atlasPaths(rings)),
   };
 }
 const cache = new Map<string, string>();
@@ -84,13 +86,19 @@ export function waterMarks(m: WorldMapMark, key: string, quick: boolean) {
   const marks: Mark[] = [];
   const path = mapPath(mapProjection(m), quick ? 0.45 : 0.08);
   if (m.rivers) {
-    const rank = Math.min(m.rivers.rank ?? 3, quick ? 4 : 10);
-    const d = projected(key + "-r" + rank + "-" + quick, () => path(riverLines(rank)));
+    const names = m.rivers.names;
+    const rank = names ? 10 : Math.min(m.rivers.rank ?? 3, quick ? 4 : 10);
+    const d = projected(key + "-r" + rank + "-" + quick + JSON.stringify(names), () =>
+      path(riverLines(rank, names ? (n) => names.includes(n) : undefined)),
+    );
     if (d) marks.push(geographicInk(d, m.rivers, "#666666", 0.65));
   }
   if (m.lakes) {
-    const rank = Math.min(m.lakes.rank ?? 3, quick ? 4 : 10);
-    const d = projected(key + "-l" + rank + "-" + quick, () => path(lakePolygons(rank)));
+    const names = m.lakes.names;
+    const rank = names ? 10 : Math.min(m.lakes.rank ?? 3, quick ? 4 : 10);
+    const d = projected(key + "-l" + rank + "-" + quick + JSON.stringify(names), () =>
+      path(lakePolygons(rank, names ? (n) => names.includes(n) : undefined)),
+    );
     if (d)
       marks.push(
         geographicInk(

@@ -1,7 +1,7 @@
 import atlas from 'world-atlas/countries-110m.json' with { type: 'json' }
 import { worldMap, type WorldMapMark } from '../../src/maps/world-map'
 import { koreaMap, type KoreaMapMark } from '../../src/maps/korea-map'
-import type { Mark } from 'vega'
+import type { Mark, RadialGradient } from 'vega'
 
 export type MapMark = WorldMapMark | KoreaMapMark
 export const coarse = atlas as unknown as Parameters<typeof worldMap>[1]
@@ -14,8 +14,23 @@ function attr(el: Element, key: string, value: string | number) {
   const next = String(value)
   if (el.getAttribute(key) !== next) el.setAttribute(key, next)
 }
+let nextPaint = 0
 export function paint(parent: SVGElement, marks: Mark[]) {
   let i = 0
+  let gradients: SVGDefsElement | undefined
+  function radial(fill: RadialGradient) {
+    gradients ??= document.createElementNS(ns, 'defs')
+    const gradient = document.createElementNS(ns, 'radialGradient')
+    gradient.id = 'ms-shade-' + ++nextPaint
+    for (const { color, offset } of fill.stops) {
+      const stop = document.createElementNS(ns, 'stop')
+      attr(stop, 'offset', offset)
+      attr(stop, 'stop-color', CSS.supports('color', color) ? color : 'transparent')
+      gradient.append(stop)
+    }
+    gradients.append(gradient)
+    return 'url(#' + gradient.id + ')'
+  }
   for (const mark of marks) {
     const tag = mark.type === 'symbol' ? 'circle' : mark.type === 'rule' ? 'line' : mark.type
     if (tag !== 'path' && tag !== 'line' && tag !== 'text' && tag !== 'rect' && tag !== 'circle') continue
@@ -30,7 +45,16 @@ export function paint(parent: SVGElement, marks: Mark[]) {
     const x = Number(enc.x?.value ?? 0),
       y = Number(enc.y?.value ?? 0)
     const color = (key: string) => {
-      const v = String(enc[key]?.value ?? 'none')
+      const value = enc[key]?.value as unknown
+      if (
+        key === 'fill' &&
+        value &&
+        typeof value === 'object' &&
+        'gradient' in value &&
+        value.gradient === 'radial'
+      )
+        return radial(value as RadialGradient)
+      const v = String(value ?? 'none')
       return CSS.supports('color', v) ? v : 'none'
     }
     attr(el, 'fill', tag === 'text' && !enc.fill ? '#111111' : color('fill'))
@@ -40,7 +64,11 @@ export function paint(parent: SVGElement, marks: Mark[]) {
     attr(el, 'stroke-linejoin', enc.strokeJoin?.value ?? 'miter')
     if (tag === 'path') {
       attr(el, 'd', enc.path.value)
-      attr(el, 'transform', `translate(${x} ${y}) rotate(${enc.angle?.value ?? 0})`)
+      attr(
+        el,
+        'transform',
+        `translate(${x} ${y}) rotate(${enc.angle?.value ?? 0}) scale(${enc.scaleX?.value ?? 1} ${enc.scaleY?.value ?? 1})`,
+      )
     } else if (tag === 'circle') {
       attr(el, 'cx', x)
       attr(el, 'cy', y)
@@ -57,6 +85,8 @@ export function paint(parent: SVGElement, marks: Mark[]) {
         attr(el, 'width', enc.width.value)
         attr(el, 'height', enc.height.value)
       } else {
+        if (enc.angle?.value) attr(el, 'transform', `rotate(${enc.angle.value} ${x} ${y})`)
+        else el.removeAttribute('transform')
         attr(el, 'font-size', enc.fontSize.value)
         attr(el, 'dominant-baseline', 'central')
         attr(el, 'font-family', enc.font ? 'Times New Roman, serif' : 'sans-serif')
@@ -67,6 +97,7 @@ export function paint(parent: SVGElement, marks: Mark[]) {
     }
   }
   while (parent.children.length > i) parent.lastElementChild!.remove()
+  if (gradients) parent.append(gradients)
 }
 
 // Keep the committed layer intact: cancelling or switching documents only

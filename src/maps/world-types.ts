@@ -25,8 +25,12 @@ export interface MapGrid extends MapLineStyle {
 export interface MapWater extends MapLineStyle {
   /** Natural Earth cartographic importance; lower ranks are more prominent. */
   rank?: number;
+  /** Explicit named features replace the rank filter. */
+  names?: string[];
   fill?: string;
 }
+export const mapGlyphs = ["dot", "ring", "square", "triangle", "diamond", "star", "none"] as const;
+export const areaEdges = ["dashed", "solid", "soft", "none"] as const;
 export interface MapPin {
   lon: number;
   lat: number;
@@ -34,11 +38,17 @@ export interface MapPin {
   dx?: number;
   dy?: number;
   leader?: boolean;
+  leaderWidth?: number;
+  labelFill?: string;
+  haloWidth?: number;
+  fontSize?: number;
+  labelAngle?: number;
+  symbol?: (typeof mapGlyphs)[number];
   radius?: number;
   fill?: string;
   strokeWidth?: number;
-  /** An oriented, dashed ellipse instead of a point, in print units. */
-  area?: {rx: number; ry: number; angle?: number};
+  /** An oriented region in paper units, anchored at the same geographic location. */
+  area?: {rx: number; ry: number; angle?: number; edge?: (typeof areaEdges)[number]};
 }
 export interface WorldMapMark {
   type: "worldMap";
@@ -56,6 +66,9 @@ export interface WorldMapMark {
   rivers?: MapWater;
   lakes?: MapWater;
   frame?: boolean;
+  /** Projected line simplification tolerance in paper units. */
+  detail?: number;
+  islandMinArea?: number;
   parallel?: number;
   routes?: {from: number; to: number; strokeWidth?: number; stroke?: string}[];
   centralMeridian: number;

@@ -43,6 +43,59 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapWater({page, get, shot, wait}) {
+    await startMap(page, "세계 지도");
+    await input(page, "세계 지도 범위").selectOption({label: "동아시아"});
+    await input(page, "하천").check();
+    await input(page, "하천 표시 범위").selectOption("choose");
+    const search = input(page, "하천 이름 검색");
+    await search.fill("황하");
+    await search.press("Enter");
+    await search.fill("창장");
+    await choose(page, "창장강");
+    await search.fill("랴오");
+    await choose(page, "랴오허강");
+    await wait(200);
+    await shot("map-rivers");
+    await choose(page, "창장강 빼기");
+    await result(page);
+    const m = await get();
+    assert.ok(m.rivers.names.includes("Liao"));
+    assert.ok(m.rivers.names.includes("Xiliao"));
+    assert.ok(m.rivers.names.includes("Yellow"));
+    assert.ok(!m.rivers.names.includes("Yangtze"));
+  },
+  async mapArea({page, get, shot, wait}) {
+    await startMap(page, "세계 지도");
+    await input(page, "세계 지도 범위").selectOption({label: "동아시아"});
+    await choose(page, "영역 표시");
+    const sheet = await studio(page).locator(".ms-sheet").boundingBox();
+    const x = sheet.x + sheet.width * 0.46,
+      y = sheet.y + sheet.height * 0.43;
+    await page.mouse.move(x - 100, y - 47);
+    await page.mouse.down();
+    await page.mouse.move(x + 100, y + 47, {steps: 8});
+    await page.mouse.up();
+    await wait(400);
+    await input(page, "영역 표현").selectOption("soft");
+    await input(page, "선택 기호").fill("(가)");
+    await input(page, "선택 기호").press("Enter");
+    await wait(240);
+    await shot("map-soft");
+    assert.equal(await studio(page).locator("radialGradient").count(), 1);
+    await choose(page, "도시");
+    await find(page, "Tokyo");
+    await choose(page, "별 기호");
+    await wait(180);
+    await shot("map-shape");
+    await result(page);
+    const map = await get();
+    assert.equal(map.pins[0].area.edge, "soft");
+    assert.equal(map.pins[0].label, "(가)");
+    assert.ok(map.pins[0].haloWidth > 0);
+    assert.equal(map.pins[1].symbol, "star");
+    await shot("map-soft-canvas");
+  },
   async mapGlobe({page, get, shot, wait}) {
     await startMap(page, "세계 지도");
     await input(page, "세계 지도 범위").selectOption({label: "북극 중심"});

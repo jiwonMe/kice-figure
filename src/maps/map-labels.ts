@@ -28,8 +28,18 @@ export function mapItems(m: MapObject, paths: (MapPoint & {id: string})[]) {
         x,
         y,
         pin,
-        row: {id, label: pin.label, leader: pin.leader, radius: pin.radius ?? 5, symbolFill: pin.fill},
-        size: fontOf(m),
+        row: {
+          id,
+          label: pin.label,
+          leader: pin.leader,
+          leaderWidth: pin.leaderWidth,
+          labelFill: pin.labelFill,
+          haloWidth: pin.haloWidth,
+          fontSize: pin.fontSize,
+          radius: pin.symbol === "none" ? 0 : (pin.radius ?? 5),
+          symbolFill: pin.fill,
+        },
+        size: pin.fontSize ?? fontOf(m),
         dx: pin.dx ?? 0,
         dy: pin.dy ?? -18,
       });
@@ -37,7 +47,10 @@ export function mapItems(m: MapObject, paths: (MapPoint & {id: string})[]) {
   }
   return items;
 }
-export type LabelChange = {label?: string; dx?: number; dy?: number; leader?: boolean};
+export type LabelChange = Pick<
+  MapRegion,
+  "label" | "dx" | "dy" | "leader" | "labelFill" | "haloWidth" | "leaderWidth" | "fontSize"
+>;
 export function changeLabels(m: MapObject, ids: string[], set: (id: string, i: number) => LabelChange): MapObject {
   const changes = new Map(ids.map((id, i) => [id, set(id, i)]));
   const result = patchRows(
@@ -78,8 +91,13 @@ function extent(text: string, size: number) {
   );
   return {width: Math.max(width, 0.6 * size) + size * 0.22, height: (lines.length * 1.12 + 0.03) * size};
 }
-export function labelBox({x, y, row, dx, dy, size}: MapItem): MapBox {
-  const {width, height} = extent(row.label ?? "", size);
+export function labelBox({x, y, row, dx, dy, size, pin}: MapItem): MapBox {
+  const box = extent(row.label ?? "", size);
+  const a = ((pin?.labelAngle ?? 0) * Math.PI) / 180,
+    c = Math.abs(Math.cos(a)),
+    s = Math.abs(Math.sin(a));
+  const width = box.width * c + box.height * s,
+    height = box.height * c + box.width * s;
   return {x: x + dx - width / 2, y: y + dy - height / 2, width, height};
 }
 export function legendBox(m: MapObject): MapBox | undefined {

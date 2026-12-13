@@ -75117,6 +75117,15 @@
         "frame": {
           "type": "boolean"
         },
+        "detail": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "islandMinArea": {
+          "type": "number",
+          "minimum": 0
+        },
         "grid": {
           "type": "object",
           "additionalProperties": false,
@@ -75199,6 +75208,15 @@
               "minimum": 0,
               "maximum": 10
             },
+            "names": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "uniqueItems": true,
+              "maxItems": 1000
+            },
             "fill": {
               "type": "string",
               "pattern": "\\S"
@@ -75230,6 +75248,15 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 10
+            },
+            "names": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "uniqueItems": true,
+              "maxItems": 1000
             },
             "fill": {
               "type": "string",
@@ -75312,6 +75339,36 @@
               "leader": {
                 "type": "boolean"
               },
+              "leaderWidth": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "labelFill": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "haloWidth": {
+                "type": "number",
+                "minimum": 0
+              },
+              "fontSize": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "labelAngle": {
+                "type": "number"
+              },
+              "symbol": {
+                "enum": [
+                  "dot",
+                  "ring",
+                  "square",
+                  "triangle",
+                  "diamond",
+                  "star",
+                  "none"
+                ]
+              },
               "radius": {
                 "type": "number",
                 "exclusiveMinimum": 0
@@ -75338,6 +75395,14 @@
                   },
                   "angle": {
                     "type": "number"
+                  },
+                  "edge": {
+                    "enum": [
+                      "dashed",
+                      "solid",
+                      "soft",
+                      "none"
+                    ]
                   }
                 },
                 "required": [

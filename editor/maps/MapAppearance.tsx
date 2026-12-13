@@ -209,6 +209,23 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
           onChange={(equator, k) => change({ equator }, k)}
         />
         <Measure
+          name="해안선 단순화"
+          value={m.detail ?? 0.08}
+          min={0}
+          max={5}
+          step={0.02}
+          onChange={(detail, k) => change({ detail }, k)}
+        />
+        <Measure
+          name="섬 최소 면적"
+          value={m.islandMinArea ?? 0}
+          min={0}
+          max={250}
+          unit="px²"
+          step={0.1}
+          onChange={(islandMinArea, k) => change({ islandMinArea }, k)}
+        />
+        <Measure
           name="세로 배율"
           value={m.stretchY ?? 1}
           min={0.2}

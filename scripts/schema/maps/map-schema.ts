@@ -1,4 +1,4 @@
-import {worldProjections} from "../../../src/maps/world-types.js";
+import {worldProjections, mapGlyphs, areaEdges} from "../../../src/maps/world-types.js";
 import {id as nonempty, positive, number, flag, object} from "../diagram-schema.js";
 const ref = (name: string) => ({$ref: "#/definitions/" + name});
 const nonnegative = {type: "number", minimum: 0};
@@ -13,11 +13,17 @@ export function mapDefinitions() {
       label: {type: "string"},
       dx: number,
       dy: number,
-      leader: {type: "boolean"},
+      leader: flag,
+      leaderWidth: positive,
+      labelFill: nonempty,
+      haloWidth: nonnegative,
+      fontSize: positive,
+      labelAngle: number,
+      symbol: {enum: mapGlyphs},
       radius: positive,
       fill: nonempty,
       strokeWidth: nonnegative,
-      area: object({rx: positive, ry: positive, angle: number}, ["rx", "ry"]),
+      area: object({rx: positive, ry: positive, angle: number, edge: {enum: areaEdges}}, ["rx", "ry"]),
     },
     ["lon", "lat", "label"],
   );
@@ -124,7 +130,12 @@ export function mapDefinitions() {
     strokeWidth: nonnegative,
     dash: {type: "array", items: positive, minItems: 1, maxItems: 16},
   };
-  const water = object({...line, rank: {type: "integer", minimum: 0, maximum: 10}, fill: nonempty});
+  const water = object({
+    ...line,
+    rank: {type: "integer", minimum: 0, maximum: 10},
+    names: {type: "array", items: nonempty, uniqueItems: true, maxItems: 1000},
+    fill: nonempty,
+  });
   const interval = {type: "number", minimum: 0, maximum: 180, anyOf: [{const: 0}, {minimum: 1}]};
   defs.worldMap = object(
     {
@@ -139,6 +150,8 @@ export function mapDefinitions() {
       offsetX: number,
       clipAngle: {type: "number", minimum: 1, maximum: 180},
       frame: flag,
+      detail: {type: "number", minimum: 0, maximum: 5},
+      islandMinArea: nonnegative,
       grid: object({...line, longitude: interval, latitude: interval, labels: flag, fontSize: positive}),
       rivers: water,
       lakes: water,

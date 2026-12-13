@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 555, "height": 267},
+  "description": "2025-CSAT-segyeji-Q13-F01 · 북극 중심 경위망과 네 지점 · 원본에서 지점과 도곽을 판독하여 경위도로 환산했다. Natural Earth의 현대 해안선을 사용한 개략도이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "북극 중심 경위망과 네 지점",
+      "x": 8.5,
+      "y": 8.5,
+      "width": 538.3,
+      "height": 249.0,
+      "projection": "azimuthal",
+      "centralMeridian": 0.0,
+      "scale": 4.323304,
+      "equator": 152.4576,
+      "offsetX": -0.1285,
+      "centerLatitude": 90,
+      "clipAngle": 90,
+      "fontSize": 21,
+      "strokeWidth": 0.71,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.95, "lon": -122.92679, "lat": 49.20961},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.95, "lon": -156.67443, "lat": 71.11879},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.95, "lon": 141.4379, "lat": 63.77408},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.95, "lon": 105.26878, "lat": 47.61415},
+        {
+          "label": "0°",
+          "dx": 0.0,
+          "dy": 0.0,
+          "symbol": "none",
+          "fontSize": 17,
+          "labelAngle": 0,
+          "haloWidth": 0,
+          "lon": 2.80601,
+          "lat": 69.78463
+        },
+        {
+          "label": "60°N",
+          "dx": 0.0,
+          "dy": 0.0,
+          "symbol": "none",
+          "fontSize": 18,
+          "labelAngle": 75,
+          "haloWidth": 4.4,
+          "lon": 105.10243,
+          "lat": 60.29732
+        },
+        {
+          "label": "30°N",
+          "dx": 0.0,
+          "dy": 0.0,
+          "symbol": "none",
+          "fontSize": 18,
+          "labelAngle": 75,
+          "haloWidth": 4.4,
+          "lon": 104.10899,
+          "lat": 30.26108
+        }
+      ],
+      "grid": {"latitude": 30, "longitude": 30, "strokeWidth": 0.62, "stroke": "#2f2f2f"},
+      "borders": true,
+      "detail": 0.4,
+      "islandMinArea": 1.4
+    }
+  ]
+}
