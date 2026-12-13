@@ -2,6 +2,7 @@ import {resolveParts,type PartPick} from './selection'
 import {northPath} from '../src/diagram-vector'
 import {FractionGrip} from './FractionGrip'
 import {VerticalGrip} from './VerticalGrip'
+import {NumberLineGrip} from './NumberLineGrip'
 import {ColumnGrip} from './ColumnGrip'
 import {StrokeGrip} from './StrokeGrip'
 import {StripGrip} from './StripGrip'
@@ -81,6 +82,14 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     }
     case 'ratioGrip':return <FractionGrip {...{shape,z}}/>
     case 'typeSpacing':return <VerticalGrip {...{shape,z}}/>
+    case 'rulerSpine':
+    case 'rulerTip':
+    case 'rulerMark':
+    case 'markSize':
+    case 'rangeBand':
+    case 'rangeEnd':
+    case 'rangeSize':
+    case 'rangeLink':return <NumberLineGrip {...{shape,z}}/>
     case 'columnBody':
     case 'columnGroup':
     case 'columnWidth':
@@ -582,6 +591,14 @@ function hint(shape:GizmoShape, label:string) {
     case 'boxRound':return '모서리 반지름 · 대각선으로 드래그'
     case 'ratioGrip':return label+(shape.mode==='space'?' · Shift 위아래 같게':shape.mode==='padding'?' · Shift 기본 여백':' · 상하로 끌기')
     case 'typeSpacing':return label+' · 끌어서 조절 · Shift 기본 간격'
+    case 'rulerSpine':return label
+    case 'rulerTip':return label+' · Shift 중심 고정'
+    case 'rulerMark':return label+' · '+formatSize(shape.value)+' · Ctrl/⌘ 자유 이동'
+    case 'markSize':
+    case 'rangeEnd':
+    case 'rangeSize':return label+' · '+formatSize(shape.value)
+    case 'rangeLink':return label+' · 확대 전 구간을 옮깁니다'
+    case 'rangeBand':return label+' · Shift 방향 고정'
     case 'columnBody':return label+' · 끌어서 높이 변경 · Shift로 여러 막대 선택'
     case 'columnWidth':return '끌어서 막대 너비 변경 · Shift 자동 배치'
     case 'columnGroup':return label+' · 끌어서 범주 이동 · Shift로 원래 위치'
@@ -838,6 +855,14 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'columnGroup':
     case 'columnBreak':return formatSize(s.value*100)+'%'
     case 'columnLegend':return xy
+    case 'rulerSpine':
+    case 'rangeLink':return xy
+    case 'rangeBand':return '거리 '+formatSize(s.offset)
+    case 'rulerMark':
+    case 'rulerTip':
+    case 'markSize':
+    case 'rangeEnd':
+    case 'rangeSize':
     case 'ratioGrip':
     case 'typeSpacing':return formatSize(s.value)
     case 'columnWidth':

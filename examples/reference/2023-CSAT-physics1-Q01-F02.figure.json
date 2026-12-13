@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 486, "height": 306},
+  "description": "2023-CSAT-physics1-Q01-F02 · 전자기파의 상대적 위치 · 상용로그 지수 눈금과 확대 구간",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "numberLine",
+      "x": 27.5,
+      "y": 93.49,
+      "min": 6.69575832,
+      "max": 20.32010986,
+      "length": 446.47,
+      "powers": true,
+      "arrow": "none",
+      "strokeWidth": 0.73,
+      "fontSize": 26.96,
+      "points": [
+        {"at": 7, "kind": "minor", "size": 8.525, "side": "after", "strokeWidth": 0.73},
+        {"at": 8, "kind": "minor", "size": 8.525, "side": "after", "strokeWidth": 0.73},
+        {
+          "at": 9,
+          "kind": "tick",
+          "size": 15.5,
+          "side": "after",
+          "label": {"text": "{value}", "dy": -18.11, "dx": 3, "fontSize": 29.117},
+          "strokeWidth": 0.6935
+        },
+        {"at": 10, "kind": "minor", "size": 8.525, "side": "after", "strokeWidth": 0.73},
+        {"at": 11, "kind": "minor", "size": 8.525, "side": "after", "strokeWidth": 0.73},
+        {
+          "at": 12,
+          "kind": "tick",
+          "size": 15.5,
+          "side": "after",
+          "label": {"text": "{value}", "dy": -18.11},
+          "strokeWidth": 0.6935
+        },
+        {"at": 13, "kind": "minor", "size": 8.525, "side": "after", "strokeWidth": 0.73},
+        {"at": 14, "kind": "minor", "size": 8.525, "side": "after", "strokeWidth": 0.73},
+        {
+          "at": 15,
+          "kind": "tick",
+          "size": 15.5,
+          "side": "after",
+          "label": {"text": "{value}", "dy": -17.11, "dx": 7, "fontSize": 27.769},
+          "strokeWidth": 0.6935
+        },
+        {"at": 16, "kind": "minor", "size": 8.525, "side": "after", "strokeWidth": 0.73},
+        {"at": 17, "kind": "minor", "size": 8.525, "side": "after", "strokeWidth": 0.73},
+        {
+          "at": 18,
+          "kind": "tick",
+          "size": 15.5,
+          "side": "after",
+          "label": {"text": "{value}", "dy": -17.11, "dx": 7, "fontSize": 28.308},
+          "strokeWidth": 0.6935
+        },
+        {"at": 19, "kind": "minor", "size": 8.525, "side": "after", "strokeWidth": 0.73},
+        {"at": 20, "kind": "minor", "size": 8.525, "side": "after", "strokeWidth": 0.73}
+      ],
+      "spans": [
+        {
+          "from": 6.74153189,
+          "to": 9.00274641,
+          "offset": 48,
+          "kind": "bars",
+          "thickness": 34.02,
+          "label": {"text": "라디오파", "dx": 0, "dy": 1.28, "fontSize": 20.635}
+        },
+        {
+          "from": 11.42630455,
+          "to": 14.56332011,
+          "offset": 48,
+          "kind": "bars",
+          "thickness": 34.02,
+          "label": {"text": "적외선", "dx": 0, "dy": 1.28, "fontSize": 20.857}
+        },
+        {
+          "from": 14.89899298,
+          "to": 16.96460177,
+          "offset": 48,
+          "kind": "bars",
+          "thickness": 34.02,
+          "label": {"text": "자외선", "dx": -1, "dy": 1.28, "fontSize": 20.635}
+        },
+        {
+          "from": 18.53707659,
+          "to": 20.28288068,
+          "offset": 48,
+          "kind": "bars",
+          "thickness": 34.02,
+          "label": {"text": "감마선", "dx": 1, "dy": 1.28, "fontSize": 20.635}
+        },
+        {
+          "from": 8.76502899,
+          "to": 11.99023497,
+          "offset": 106.04,
+          "kind": "bars",
+          "thickness": 36.04,
+          "label": {"text": "㉠", "dx": 0, "dy": 1.28, "fontSize": 30.078}
+        },
+        {
+          "from": 13.3561184,
+          "to": 15.98901434,
+          "offset": 106.04,
+          "kind": "bars",
+          "thickness": 36.04,
+          "label": {"text": "㉡", "dx": 1, "dy": 0.28, "fontSize": 30.078},
+          "zoom": {"from": 14.5627098, "to": 14.89899298, "offset": 65.01, "dash": [4.31,2]}
+        },
+        {
+          "from": 16.80317363,
+          "to": 19.77479402,
+          "offset": 106.04,
+          "kind": "bars",
+          "thickness": 36.04,
+          "label": {"text": "㉢", "dx": 0, "dy": 0.28, "fontSize": 30.078}
+        }
+      ],
+      "title": {"text": "진동수(Hz)", "dx": -57.37, "dy": -47.69, "fontSize": 22.481, "mathSize": 27.4},
+      "annotations": [{"x": 226.82, "y": 186.37, "text": "(나)", "fontSize": 31}]
+    }
+  ]
+}

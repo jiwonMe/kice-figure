@@ -1,6 +1,7 @@
 import { planPiece, PieceDrop, type DropPlan } from './PieceDrop'
 import { useInclineTool } from './useInclineTool'
 import { useColumnInk } from './useColumnInk'
+import { useNumberLine } from './useNumberLine'
 import { usePlotInk } from './usePlotInk'
 import { placeFlowNode } from '../src/flow-compose'
 import type { FlowDiagramMark } from '../src/flow-types'
@@ -259,7 +260,10 @@ export function Stage({
   }, [svg, doc, tool])
   const typing = editing?.source === svg && !preview ? editing : undefined
   const editableLabels =
-    typing && ['verticalText', 'fraction', 'columnChart', 'table'].includes(node(doc, typing.binding.id)?.type)
+    typing &&
+    ['verticalText', 'fraction', 'columnChart', 'table', 'numberLine', 'signalPlot'].includes(
+      node(doc, typing.binding.id)?.type,
+    )
       ? (drawing.text?.labels.filter((q) => q.id === typing.binding.id) ?? [])
       : []
   function advanceText(reverse: boolean, applying: boolean) {
@@ -280,10 +284,11 @@ export function Stage({
     editPart,
     warn,
   }
+  const ruler = useNumberLine(inkContext)
   const graph = usePlotInk({ ...inkContext, selected: t.plotPoints, format: t.formatPoints })
   const incline = useInclineTool({ ...inkContext, focusPart })
   const columns = useColumnInk({ ...inkContext, focusPart, select })
-  const plot = columns.bar ? columns : incline.bar ? incline : graph
+  const plot = ruler.bar ? ruler : columns.bar ? columns : incline.bar ? incline : graph
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return
     cancelGesture()

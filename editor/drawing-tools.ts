@@ -1,3 +1,4 @@
+import { draftNumberLine, lineDefaults, scaleTool } from '../src/number-line-edit'
 import { columnDefaults, draftColumns } from '../src/column-edit'
 import { verticalDraft } from '../src/vertical-text'
 import { draftIncline } from '../src/incline-edit'
@@ -106,6 +107,13 @@ export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
     'K',
     '드래그해 바닥이나 경사를 그리세요. 경로 위를 눌러 물체·위치점·도르래를 놓을 수 있습니다. Shift 15° 단위',
   ],
+  ruler: ['수직선', Ruler, 'N', '가로나 세로로 드래그해 축을 그리세요. 위에서 점과 구간을 골라 놓습니다.'],
+  powerRuler: [
+    '로그 눈금자',
+    Ruler,
+    '⇧N',
+    '드래그해서 10의 거듭제곱 눈금자를 그리세요. 지수에 따라 눈금이 배치됩니다.',
+  ],
   plotColumns: [
     '막대그래프',
     ChartColumnIncreasing,
@@ -148,7 +156,7 @@ export const families: { name: string; tools: Tool[] }[] = [
   },
   { name: '경로', tools: ['pen', 'pencil'] },
   { name: '텍스트와 수식', tools: ['text', 'verticalText', 'formula', 'fraction', 'textBox', 'callout'] },
-  { name: '그래프', tools: ['plotAxes', 'plotColumns', 'plotPlane', 'plotFrame', 'slope'] },
+  { name: '그래프', tools: ['plotAxes', 'plotColumns', 'plotPlane', 'plotFrame', 'ruler', 'powerRuler', 'slope'] },
   { name: '순서도', tools: ['flowBox', 'flowDecision', 'flowOval', 'flowStart', 'flowText'] },
   { name: '회로', tools: ['wire'] },
 ]
@@ -158,6 +166,7 @@ export const toolKey = (e: KeyboardEvent) => {
 }
 
 export const defaults = {
+  ...lineDefaults,
   ...chartDefaults,
   ...columnDefaults,
   columnMaximum: 100,
@@ -252,6 +261,7 @@ export function makeDrawing(
   }
   if (tool === 'verticalText') return verticalDraft(x, y, style.fontSize, dy, style.verticalParens, style.stroke)
   if (tool === 'slope') return draftIncline(x, y, dx, dy, style.fontSize, style.strokeWidth)
+  if (scaleTool(tool)) return draftNumberLine(tool, x, y, dx, dy, style.fontSize, style.strokeWidth, style, alt)
   if (tool === 'plotColumns')
     return draftColumns(
       x,

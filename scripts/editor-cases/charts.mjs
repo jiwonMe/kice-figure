@@ -1,6 +1,71 @@
 import assert from "node:assert/strict";
 
 export default {
+  async rulerInk({page, key, wait, shot, h, get, drag, tap}) {
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const press = (k) => page.keyboard.press(k);
+    const move = (x, y) => page.mouse.move(b.x + x, b.y + y, {steps: 4});
+    const stroke = async (x, y, u, v) => {
+      await move(x, y);
+      await page.mouse.down();
+      await move(u, v);
+      await page.mouse.up();
+      await wait(190);
+    };
+    const button = (name) => page.locator(".ruler-ink").getByRole("button", {name, exact: true});
+    await press("n");
+    await stroke(80, 212, 540, 215);
+    await button("점 놓기").click();
+    for (const x of [172, 264, 448]) {
+      await page.mouse.click(b.x + x, b.y + 210);
+      await wait(170);
+    }
+    await page.mouse.click(b.x + 264, b.y + 210, {button: "right"});
+    await wait();
+    const m = await get();
+    assert.deepEqual(
+      m.points.map((q) => q.at),
+      [2, 4, 8],
+    );
+    await tap(h("점 1 위치"));
+    await page.keyboard.down("Shift");
+    await tap(h("점 2 위치"));
+    await tap(h("점 3 위치"));
+    await page.keyboard.up("Shift");
+    const menu = async (name) => {
+      await page.mouse.click(b.x + 172, b.y + 212, {button: "right"});
+      await page.getByRole("menuitem", {name}).click();
+      await wait(200);
+    };
+    await menu("점 사이 간격 균등하게");
+    await menu("빈 점으로 변경");
+    const updated = await get();
+    assert.deepEqual(
+      updated.points.map((q) => q.at),
+      [2, 5, 8],
+    );
+    assert(updated.points.every((q) => q.kind === "open"));
+    await button("평행선 놓기").click();
+    await stroke(220, 104, 400, 104);
+    await press("Enter");
+    await wait(150);
+    await shot("ruler-span");
+    const band = (await get()).spans[0];
+    await drag(h("구간 1 끝"), 20, 0);
+    assert((await get()).spans[0].to > band.to);
+    await page.getByText("일부 구간 확대 표시", {exact: true}).locator("..").getByText("On", {exact: true}).click();
+    await wait(200);
+    const s = await get();
+    assert(s.spans[0].zoom);
+    await shot("ruler-zoom");
+    await drag(h("구간 1 확대 원본 위치"), 12, 5);
+    assert((await get()).spans[0].zoom.offset > s.spans[0].zoom.offset);
+    await drag(h("수직선 끝"), 30, 0);
+    const next = await get();
+    assert(next.length > m.length);
+    assert.deepEqual(next.points, updated.points);
+    await shot("ruler-done");
+  },
   async scatterInk({page, wait, shot, get, h, drag, tap}) {
     const b = await page.locator(".drawing>svg").boundingBox(),
       key = (k) => page.keyboard.press(k);

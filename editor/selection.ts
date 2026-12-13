@@ -72,6 +72,7 @@ export function gripBox(h: Handle): LayerBox {
         ? { x: h.x - s.span / 2, y: h.y + Math.min(0, v), w: s.span, h: Math.abs(v) }
         : { x: h.x + Math.min(0, v), y: h.y - s.span / 2, w: Math.abs(v), h: s.span }
     }
+    case 'rangeBand':
     case 'columnBody':
     case 'fringeStrip':
     case 'sliderBody':

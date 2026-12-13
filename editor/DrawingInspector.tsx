@@ -1,3 +1,4 @@
+import { scaleTool } from '../src/number-line-edit'
 import { axesTool } from '../src/plot-compose'
 import { flowTool } from '../src/flow-compose'
 import { PaintField } from './PaintField'
@@ -28,6 +29,8 @@ export function DrawingInspector({
   const [name, Icon, key, tip] = definitions[tool]
   const set = (values: Partial<DrawingStyle>) => change({ ...style, ...values })
   const columns = tool === 'plotColumns'
+  const ruler = scaleTool(tool),
+    power = tool === 'powerRuler'
   const axis = axesTool(tool) || columns
   const free = tool === 'pen' || tool === 'pencil'
   const fills = shapeTool(tool) || tool === 'rect' || tool === 'circle'
@@ -39,6 +42,9 @@ export function DrawingInspector({
       | 'repeat'
       | 'grid'
       | 'ticks'
+      | 'lineTicks'
+      | 'lineTitle'
+      | 'lineOrigin'
       | 'axisTitles'
       | 'showZero'
       | 'numbers'
@@ -90,6 +96,43 @@ export function DrawingInspector({
             </p>
           )}
         </Section>
+        {ruler && (
+          <Section name="수직선 설정">
+            <Numeric
+              name={power ? '최소 지수' : '시작값'}
+              value={power ? style.powerMin : style.lineMin}
+              bounds={power ? [-100, style.powerMax - 1, 1] : [-1e9, style.lineMax - 0.0001, 0.1]}
+              change={(n) => set(power ? { powerMin: n } : { lineMin: n })}
+            />
+            <Numeric
+              name={power ? '최대 지수' : '끝값'}
+              value={power ? style.powerMax : style.lineMax}
+              bounds={power ? [style.powerMin + 1, 100, 1] : [style.lineMin + 0.0001, 1e9, 0.1]}
+              change={(n) => set(power ? { powerMax: n } : { lineMax: n })}
+            />
+            {!power && toggle('lineOrigin', '시작값 표시')}
+            {!power && toggle('lineTicks', '눈금과 숫자')}
+            {(power || style.lineTicks) && (
+              <>
+                <Numeric
+                  name="눈금 구간 수"
+                  value={style.lineDivisions}
+                  bounds={[1, 100, 1]}
+                  change={(lineDivisions) => set({ lineDivisions })}
+                />
+                {!power && (
+                  <Numeric
+                    name="한 구간의 칸 수"
+                    value={style.minorDivisions}
+                    bounds={[1, 10, 1]}
+                    change={(minorDivisions) => set({ minorDivisions })}
+                  />
+                )}
+              </>
+            )}
+            {toggle('lineTitle', '축 제목')}
+          </Section>
+        )}
         {axis && (
           <Section name="그래프 범위">
             {columns ? (
@@ -182,7 +225,12 @@ export function DrawingInspector({
           {tool === 'polygon' && (
             <Numeric name="꼭짓점 수" value={style.sides} bounds={[3, 32, 1]} change={(sides) => set({ sides })} />
           )}
-          {(tool === 'slope' || axis || writingTool(tool) || tool === 'angle' || tool === 'dimension') && (
+          {(tool === 'slope' ||
+            axis ||
+            ruler ||
+            writingTool(tool) ||
+            tool === 'angle' ||
+            tool === 'dimension') && (
             <Numeric
               name="글자 크기"
               value={style.fontSize}

@@ -288,6 +288,16 @@ export type RailShape={x:number;y:number;d:string;angle:number}&(
   | {kind:'railGap';gap:number}
   | {kind:'railResistor';length:number;at:number;radial:boolean;offset:number}
 )
+export type RulerShape={vertical:boolean}&(
+  | {kind:'rulerSpine';length:number}
+  | {kind:'rulerTip';value:number;first:boolean}
+  | {kind:'rulerMark';shape:import('../src/number-line-types').NumberPointKind;size:number;value:number;dir:number}
+  | {kind:'markSize';sign:number;value:number}
+  | {kind:'rangeBand';width:number;height:number;offset:number}
+  | {kind:'rangeSize';span:number;value:number}
+  | {kind:'rangeLink';width:number}
+  | {kind:'rangeEnd';height:number;first:boolean;zoomed:boolean;value:number}
+)
 export type ColumnShape =
   | {kind:'columnBody';width:number;height:number;horizontal:boolean;value:number}
   | {kind:'columnWidth'|'columnGroup';horizontal:boolean;span:number;value:number}
@@ -298,6 +308,7 @@ export type RatioGrip={kind:'ratioGrip';mode:'ink'|'space'|'padding';value:numbe
 export type GizmoShape =
   | RatioGrip
   | TypeGrip
+  | RulerShape
   | ColumnShape
   | {kind:'bubbleTip';dx:number;dy:number;angle:number;active:boolean}
   | {kind:'bubbleBase';vertical:boolean;span:number;at:number}

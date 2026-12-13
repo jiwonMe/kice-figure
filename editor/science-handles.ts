@@ -1,3 +1,6 @@
+import {numberLineHandles} from './number-line-handles'
+import type { NumberLineMark } from '../src/number-line-types'
+import {numberLinePart,removeNumberLinePart} from '../src/number-line-edit'
 import {columnHandles} from './column-handles'
 import type { ColumnChartMark } from '../src/column-types'
 import {columnPart,removeColumnPart} from '../src/column-edit'
@@ -176,6 +179,7 @@ export function hasSciencePart(mark: RecordNode, id: string) {
     case 'windField': return !!windPart(mark as WindFieldMark,id)
     case 'drawingGuide': return !!guidePart(mark as DrawingGuideMark,id)
     case 'columnChart': return !!columnPart(mark as ColumnChartMark,id)
+    case 'numberLine': return !!numberLinePart(mark as NumberLineMark,id)
     case 'inclineTrack': return !!inclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return !!fieldPart(mark as FieldDiagramMark,id)
     case 'orbitSystem': return !!orbitPart(mark as OrbitSystemMark,id)
@@ -232,6 +236,7 @@ export function removeSciencePart(mark: RecordNode, id: string): FigureMark | un
     case 'windField': return removeWindPart(mark as WindFieldMark,id)
     case 'drawingGuide': return removeGuidePart(mark as DrawingGuideMark,id)
     case 'columnChart': return removeColumnPart(mark as ColumnChartMark,id)
+    case 'numberLine': return removeNumberLinePart(mark as NumberLineMark,id)
     case 'inclineTrack': return removeInclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return removeFieldPart(mark as FieldDiagramMark,id)
     case 'orbitSystem': return removeOrbitPart(mark as OrbitSystemMark,id)
@@ -436,6 +441,7 @@ function objectHandles(mark:RecordNode, base:Path):Handle[]{
     case 'windField': return windHandles(mark as WindFieldMark,base)
     case 'drawingGuide': return guideHandles(mark as DrawingGuideMark,base)
     case 'columnChart': return columnHandles(mark as ColumnChartMark,base)
+    case 'numberLine': return numberLineHandles(mark as NumberLineMark,base)
     case 'inclineTrack': return inclineHandles(mark as InclineTrackMark,base)
     case 'fieldDiagram': return fieldHandles(mark as FieldDiagramMark,base)
     case 'orbitSystem': return orbitHandles(mark as OrbitSystemMark,base)

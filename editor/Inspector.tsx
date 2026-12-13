@@ -1,3 +1,5 @@
+import { NumberLineControls } from './NumberLineControls'
+import type { NumberLineMark } from '../src/number-line-types'
 import { FractionControls } from './FractionControls'
 import type { FractionMark } from '../src/types'
 import { VerticalControls } from './VerticalControls'
@@ -622,6 +624,8 @@ function Controls({
     return <GuideControls mark={m as DrawingGuideMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'columnChart')
     return <ColumnControls mark={m as ColumnChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'numberLine')
+    return <NumberLineControls mark={m as NumberLineMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'inclineTrack')
     return <InclineControls mark={m as InclineTrackMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'fieldDiagram')

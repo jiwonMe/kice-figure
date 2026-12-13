@@ -370,6 +370,38 @@ async function horizontalRig(ctx, second) {
   assert.equal(result[0].bodies.length, second ? 6 : 3);
 }
 export default {
+  async rulerFromBlank(ctx) {
+    const {page, wait, shot} = ctx;
+    const {tool, numbers, clickAt, button, stroke, finish, label} = await board(
+      ctx,
+      "2027-CSAT-chem1-Q06-F01",
+      666,
+      132,
+    );
+    await tool("n");
+    await numbers("글자 크기", 26.8);
+    await numbers("선 굵기", 2.06);
+    await stroke(19.27, 42.55, 656, 42.55);
+    await numbers("화살촉 크기", 18.65);
+    await numbers("시작선 길이", 26.7);
+    await label("시작값 표기", "{value}", 0, 27.3, 28.8);
+    await label("축 제목", "구성 원소의\n전기 음성도 차", -77.5, 50.86, 24.72);
+    await button("점 놓기").click();
+    await page.locator(".ruler-ink").getByLabel("점 이름").selectOption("korean");
+    for (const x of [146.18, 304.45, 462.73]) {
+      await clickAt(x, 42.62);
+      await wait(170);
+    }
+    await shot("ruler-marks");
+    await tool("Enter");
+    await wait(175);
+    const [line] = await finish();
+    assert.equal(line.type, "numberLine");
+    assert.deepEqual(
+      line.points.map((q) => q.label.text),
+      ["(가)", "(나)", "(다)"],
+    );
+  },
   async scatterFromBlank(ctx) {
     const id = "2024-CSAT-chem1-Q15-F01";
     const {tool, clickAt, button, point, numbers, stroke, finish} = await board(ctx, id, 555, 375);

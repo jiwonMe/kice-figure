@@ -1,0 +1,143 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 564, "height": 243},
+  "description": "2023-JUN-physics1-Q03-F01 · 전자기파의 상대적 위치 · 상용로그 지수 눈금과 확대 구간",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "numberLine",
+      "x": 11,
+      "y": 123.98,
+      "min": -13.46306294,
+      "max": 3.46829416,
+      "length": 504.91,
+      "powers": true,
+      "arrow": "none",
+      "strokeWidth": 0.82,
+      "fontSize": 27.95,
+      "points": [
+        {"at": -13, "kind": "minor", "size": 8.525, "side": "before", "strokeWidth": 0.82},
+        {
+          "at": -12,
+          "kind": "tick",
+          "size": 15.5,
+          "side": "before",
+          "label": {"text": "{value}", "dy": 19.53, "dx": 4.2, "fontSize": 29.068},
+          "strokeWidth": 0.7789999999999999
+        },
+        {"at": -11, "kind": "minor", "size": 8.525, "side": "before", "strokeWidth": 0.82},
+        {"at": -10, "kind": "minor", "size": 8.525, "side": "before", "strokeWidth": 0.82},
+        {
+          "at": -9,
+          "kind": "tick",
+          "size": 15.5,
+          "side": "before",
+          "label": {"text": "{value}", "dy": 19.53, "dx": 3, "fontSize": 29.068},
+          "strokeWidth": 0.7789999999999999
+        },
+        {"at": -8, "kind": "minor", "size": 8.525, "side": "before", "strokeWidth": 0.82},
+        {"at": -7, "kind": "minor", "size": 8.525, "side": "before", "strokeWidth": 0.82},
+        {
+          "at": -6,
+          "kind": "tick",
+          "size": 15.5,
+          "side": "before",
+          "label": {"text": "{value}", "dy": 20.53, "dx": 3, "fontSize": 28.229},
+          "strokeWidth": 0.7789999999999999
+        },
+        {"at": -5, "kind": "minor", "size": 8.525, "side": "before", "strokeWidth": 0.82},
+        {"at": -4, "kind": "minor", "size": 8.525, "side": "before", "strokeWidth": 0.82},
+        {
+          "at": -3,
+          "kind": "tick",
+          "size": 15.5,
+          "side": "before",
+          "label": {"text": "{value}", "dy": 19.53, "dx": 3, "fontSize": 29.068},
+          "strokeWidth": 0.7789999999999999
+        },
+        {"at": -2, "kind": "minor", "size": 8.525, "side": "before", "strokeWidth": 0.82},
+        {"at": -1, "kind": "minor", "size": 8.525, "side": "before", "strokeWidth": 0.82},
+        {
+          "at": 0,
+          "kind": "tick",
+          "size": 15.5,
+          "side": "before",
+          "label": {"text": "{value}", "dy": 20.53},
+          "strokeWidth": 0.7789999999999999
+        },
+        {"at": 1, "kind": "minor", "size": 8.525, "side": "before", "strokeWidth": 0.82},
+        {"at": 2, "kind": "minor", "size": 8.525, "side": "before", "strokeWidth": 0.82},
+        {
+          "at": 3,
+          "kind": "tick",
+          "size": 15.5,
+          "side": "before",
+          "label": {"text": "{value}", "dy": 19.53, "dx": 1, "fontSize": 28.788},
+          "strokeWidth": 0.7789999999999999
+        }
+      ],
+      "spans": [
+        {
+          "from": -13.49659636,
+          "to": -11.12813118,
+          "offset": -38.465,
+          "kind": "bars",
+          "thickness": 33.99,
+          "label": {"text": "감마선", "dx": 0, "dy": 1.28, "fontSize": 24.843}
+        },
+        {
+          "from": -9.01351397,
+          "to": -6.76576909,
+          "offset": -38.465,
+          "kind": "bars",
+          "thickness": 33.99,
+          "label": {"text": "자외선", "dx": 0, "dy": 0.28, "fontSize": 24.383}
+        },
+        {
+          "from": -6.13031085,
+          "to": -3.57271721,
+          "offset": -38.465,
+          "kind": "bars",
+          "thickness": 33.99,
+          "label": {"text": "적외선", "dx": 0, "dy": 0.28, "fontSize": 24.843}
+        },
+        {
+          "from": -0.55269776,
+          "to": 3.46158747,
+          "offset": -38.465,
+          "kind": "bars",
+          "thickness": 33.99,
+          "label": {"text": "라디오파", "dx": 0, "dy": 1.28, "fontSize": 24.843}
+        },
+        {
+          "from": -11.5523289,
+          "to": -8.46658395,
+          "offset": -87.24,
+          "kind": "bars",
+          "thickness": 34.52,
+          "label": {"text": "X선", "dx": -1, "dy": 0.28, "fontSize": 22.994, "mathSize": 29.6829}
+        },
+        {
+          "from": -7.97498407,
+          "to": -4.91405385,
+          "offset": -87.24,
+          "kind": "bars",
+          "thickness": 34.52,
+          "label": {"text": "가시광선", "dx": 0, "dy": 0.28, "fontSize": 24.383},
+          "zoom": {"from": -6.76576909, "to": -6.13031085, "offset": -55.46, "dash": [4.31,2]}
+        },
+        {
+          "from": -3.67130546,
+          "to": -0.06243922,
+          "offset": -87.24,
+          "kind": "bars",
+          "thickness": 34.52,
+          "label": {"text": "A", "dx": 0, "dy": -0.72, "fontSize": 29.739}
+        }
+      ],
+      "title": {"text": "파장(m)", "dx": -41.51, "dy": 46.72, "fontSize": 25.599, "mathSize": 29.1},
+      "annotations": [{"x": 254.98000000000002, "y": 94.2, "text": "(가)", "fontSize": 31.18}]
+    }
+  ]
+}

@@ -128,6 +128,7 @@ const icons: Record<string, LucideIcon> = {
   windField: Wind,
   drawingGuide: Ruler,
   columnChart: ChartColumnIncreasing,
+  numberLine: Ruler,
   inclineTrack: Mountain,
   fieldDiagram: Magnet,
   worldMap: Globe2,

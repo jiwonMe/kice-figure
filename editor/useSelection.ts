@@ -1,3 +1,5 @@
+import { scaleSelection } from '../src/number-line-edit'
+import type { NumberLineMark } from '../src/number-line-types'
 import { selectedPlotPoints, type PointFormat } from '../src/plot-points'
 import type { SignalPlotMark } from '../src/signal-types'
 import { flowFragment, pasteFlowFragment } from '../src/flow-compose'
@@ -108,6 +110,16 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
     ? parts.map((p) => (p.focus.startsWith('nodes:') ? p.focus.slice(6) : '')).filter(Boolean)
     : []
   const flowNodes = !!flow && selectedNodes.length === parts.length
+  const scale =
+    inside && mark.type === 'numberLine'
+      ? scaleSelection(
+          mark as NumberLineMark,
+          parts.map((p) => p.focus),
+        )
+      : undefined
+  const scaleAction = (action: 'toggle' | 'flip' | 'split') => {
+    if (scale) update([[markPath(state.id), scale.change(action)]])
+  }
   const plotPoints =
     inside && mark.type === 'signalPlot'
       ? selectedPlotPoints(
@@ -351,6 +363,8 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
     canCopyParts,
     flowNodes,
     canConnect,
+    scale,
+    scaleAction,
     plotPoints,
     formatPoints,
     canReverse: linkIndex >= 0,

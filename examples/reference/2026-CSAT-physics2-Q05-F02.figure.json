@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 168, "height": 207},
+  "description": "2026-CSAT-physics2-Q05-F02 · 스크린 위의 두 지점과 간섭무늬 간격",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fringePattern",
+      "x": 67.5,
+      "y": 15.08,
+      "width": 56,
+      "height": 107.95,
+      "period": 40.35,
+      "phase": -0.15,
+      "vertical": true,
+      "profile": "linear",
+      "dark": 74.45,
+      "light": 255,
+      "fontSize": 28.7,
+      "title": {"text": "스크린", "dx": -34.79, "dy": 71.3, "fontSize": 24.57},
+      "samples": [
+        {"id": "O", "at": 0, "offset": -34.79, "dot": 4.42, "label": {"text": "O", "dx": -13.3, "dy": 14.8, "fontSize": 28.518}},
+        {"id": "P", "at": -1, "offset": -34.79, "dot": 4.38, "label": {"text": "P", "dx": -14, "dy": -1.7, "fontSize": 28.13}}
+      ],
+      "annotations": [
+        {"kind": "line", "x": -6.79, "y": 0, "x2": -6.79, "y2": 107.95, "strokeWidth": 1.09},
+        {"kind": "line", "x": -66.3, "y": 54.4, "x2": -6.79, "y2": 54.4, "strokeWidth": 1.04, "dash": [4.37,3.15]},
+        {"kind": "line", "x": -17.79, "y": 54.4, "x2": -17.79, "y2": 43.45, "strokeWidth": 0.99},
+        {"kind": "line", "x": -17.79, "y": 43.45, "x2": -6.79, "y2": 43.45, "strokeWidth": 0.99}
+      ]
+    }
+  ]
+}

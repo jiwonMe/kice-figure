@@ -95,6 +95,8 @@ function requiredType({code,sub,subject,id}:Entry,legacy:ReadonlySet<string>):Sc
   if(code==="chart"&&sub==="풍향·풍속 관측 시계열"&&!legacy.has(id))return id==="2023-JUN-earth1-Q08-F02"?"windField":"signalPlot";
   if(code==="chart"&&sub==="범주 비교 막대"&&!legacy.has(id))return "columnChart";
   if(code==="chart"&&["2024-SEP-chem1-Q13-F01","2026-CSAT-chem1-Q11-F01","2024-CSAT-chem1-Q15-F01","2026-CSAT-chem2-Q06-F02"].includes(id))return "signalPlot";
+  if(code==="chart"&&["2023-CSAT-physics1-Q01-F02","2023-JUN-physics1-Q03-F01","2024-SEP-physics1-Q01-F01","2025-JUN-physics1-Q01-F01","2027-CSAT-chem1-Q06-F01"].includes(id))return "numberLine";
+  if(code==="chart"&&["2026-CSAT-physics2-Q05-F02","2026-CSAT-physics2-Q05-F04"].includes(id))return "fringePattern";
   if((code==="chart"&&sub==="상태 경로·순환선")||id==="2025-JUN-physics1-Q10-F01")
     return id==="2025-JUN-physics1-Q10-F02"?"table":
       ["2024-CSAT-earth1-Q14-F01","2026-CSAT-physics1-Q16-F01"].includes(id)?"plotSeries":"statePath";

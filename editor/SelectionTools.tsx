@@ -151,6 +151,22 @@ export function SelectionMenu({
           <>
             {item('parent', ChevronLeft, '도판 전체 선택', 'Esc')}
             {parts.at(-1)?.kind && item('sameKind', ListPlus, '같은 종류의 요소 선택')}
+            {t.scale && (
+              <>
+                <DropdownMenuItem onSelect={() => t.scaleAction('toggle')}>
+                  <CircleDot />
+                  {t.scale.allOpen ? '채운 점으로 변경' : '빈 점으로 변경'}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => t.scaleAction('flip')}>
+                  <Type />점 이름 반대편으로
+                </DropdownMenuItem>
+                {t.parts.length > 2 && (
+                  <DropdownMenuItem onSelect={() => t.scaleAction('split')}>
+                    <AlignHorizontalSpaceBetween />점 사이 간격 균등하게
+                  </DropdownMenuItem>
+                )}
+              </>
+            )}
             {t.plotPoints && (
               <>
                 <DropdownMenuSub>

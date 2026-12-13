@@ -1,3 +1,4 @@
+import {numberLineLayout} from "./number-line-geometry.js";
 import type {FigureMark} from "./types.js";
 import type {DiagramPoint as Point} from "./diagram-types.js";
 import {columnLayout} from "./column-geometry.js";
@@ -30,6 +31,13 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
     }
   }
   switch (m.type) {
+    case "numberLine": {
+      const {points, spans, end} = numberLineLayout(m);
+      line({x: 0, y: 0}, end);
+      for (const t of points) point(t.center, t.label?.text ?? String(t.point.at));
+      for (const s of spans) line(s.a, s.b);
+      break;
+    }
     case "inclineTrack": {
       const {pins, bodies} = inclineLayout(m);
       for (const p of pins) point(p.point, p.name, p.id);

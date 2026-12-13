@@ -1,0 +1,55 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 666,
+    "height": 132
+  },
+  "marks": [
+    {
+      "type": "numberLine",
+      "x": 19.27,
+      "y": 42.549,
+      "length": 636.718,
+      "min": 0,
+      "max": 10,
+      "fontSize": 26.8,
+      "strokeWidth": 2.06,
+      "cap": 26.7,
+      "origin": {
+        "text": "{value}",
+        "dy": 27.3,
+        "fontSize": 28.8
+      },
+      "headSize": 18.65,
+      "title": {
+        "text": "구성 원소의\n전기 음성도 차",
+        "dx": -77.5,
+        "dy": 50.86,
+        "fontSize": 24.72
+      },
+      "points": [
+        {
+          "at": 1.992969491,
+          "kind": "dot",
+          "label": {
+            "text": "(가)"
+          }
+        },
+        {
+          "at": 4.478639493,
+          "kind": "dot",
+          "label": {
+            "text": "(나)"
+          }
+        },
+        {
+          "at": 6.964467415,
+          "kind": "dot",
+          "label": {
+            "text": "(다)"
+          }
+        }
+      ]
+    }
+  ]
+}

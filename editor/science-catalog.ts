@@ -1,5 +1,6 @@
 export const scienceFormats = {
   columnChart: '비교·누적 막대그래프',
+  numberLine: '수직선과 구간',
   inclineTrack: '빗면과 도르래',
   drawingGuide: '화살표·치수와 각도',
   windField: '바람과 해류 관측',

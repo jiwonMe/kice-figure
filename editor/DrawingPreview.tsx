@@ -1,5 +1,6 @@
 import { fractionSpacing } from '../src/fraction'
 import { verticalRows } from '../src/vertical-text'
+import { numberLine } from '../src/number-line'
 import { columnChart } from '../src/column'
 import { inclineTrack } from '../src/incline'
 import { signalPlot } from '../src/signal'
@@ -10,7 +11,8 @@ import type { FigureMark } from '../src/types'
 import type { RecordNode } from './model'
 
 function PreviewStroke({ mark }: { mark: RecordNode }) {
-  const e = mark.encode.update
+  const e = mark.encode?.update
+  if (!e) return null
   const attrs = {
     stroke: e.stroke?.value,
     strokeWidth: e.strokeWidth?.value,
@@ -32,6 +34,7 @@ function PreviewStroke({ mark }: { mark: RecordNode }) {
       return <circle {...attrs} cx={x} cy={y} r={Math.sqrt(e.size.value) / 2} />
     case 'text': {
       const text = String(e.text?.value ?? '')
+      const power = /^10\^\{([^}]+)\}$/.exec(text)
       const italic = /^\*[^*]+\*$/.test(text)
       return (
         <text
@@ -44,7 +47,18 @@ function PreviewStroke({ mark }: { mark: RecordNode }) {
           fill={e.fill?.value ?? 'black'}
           dominantBaseline="central"
         >
-          {italic ? text.slice(1, -1) : text}
+          {power ? (
+            <>
+              {'10'}
+              <tspan fontSize="72%" dy="-.5em">
+                {power[1]}
+              </tspan>
+            </>
+          ) : italic ? (
+            text.slice(1, -1)
+          ) : (
+            text
+          )}
         </text>
       )
     }
@@ -84,13 +98,18 @@ export function DrawingPreview({ mark, z }: { mark: FigureMark; z: number }) {
             </text>
           ))}
         </g>
-      ) : mark.type === 'signalPlot' || mark.type === 'columnChart' || mark.type === 'inclineTrack' ? (
+      ) : mark.type === 'numberLine' ||
+        mark.type === 'signalPlot' ||
+        mark.type === 'columnChart' ||
+        mark.type === 'inclineTrack' ? (
         <g transform={'translate(' + mark.x + ' ' + mark.y + ')'}>
-          {(mark.type === 'signalPlot'
-            ? signalPlot(mark)
-            : mark.type === 'columnChart'
-              ? columnChart(mark)
-              : inclineTrack(mark)
+          {(mark.type === 'numberLine'
+            ? numberLine(mark)
+            : mark.type === 'signalPlot'
+              ? signalPlot(mark)
+              : mark.type === 'columnChart'
+                ? columnChart(mark)
+                : inclineTrack(mark)
           ).marks?.map((m, i) => (
             <PreviewStroke key={i} mark={m} />
           ))}

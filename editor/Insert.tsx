@@ -206,6 +206,7 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   windField: ['바람과 해류 관측', Wind, '풍향 풍속 일기도 운량 바람깃 화살표 해류장 벡터장 windField'],
   drawingGuide: ['화살표·치수와 각도', Ruler, '작도 보조선 화살촉 길이 표기 치수 각도 수식 벡터 drawingGuide'],
   columnChart: ['비교·누적 막대그래프', ChartColumnIncreasing, '묶은 막대 비교 막대그래프 누적 가로 세로 범례 높이 축 생략 데이터 비교 값 columnChart'],
+  numberLine: ['수직선과 구간', Ruler, '숫자선 눈금자 구간 표시 범위 열린 점 닫힌 점 로그 파장 진동수 전자기파 numberLine'],
   inclineTrack: ['빗면과 도르래', Mountain, '빗면 경사면 궤도 곡선 수평면 운동 마찰 구간 물체 작용 힘 낙하 실 장력 속도 도르래 inclineTrack'],
   fieldDiagram: [
     '전기장과 자기장',
