@@ -1,0 +1,314 @@
+import { useState, type ReactNode } from 'react'
+import {
+  ChevronDown,
+  FileImage,
+  FileJson,
+  FolderOpen,
+  Frame,
+  Keyboard,
+  PanelLeft,
+  PanelRight,
+  Play,
+  Redo2,
+  Undo2,
+  Upload,
+  X,
+} from 'lucide-react'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+} from './components/ui/dropdown-menu'
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from './components/ui/dialog'
+
+type Side = 'left' | 'right'
+const limits = { left: [208, 240, 408], right: [256, 278, 460] } as const
+const sizeKey = (side: Side) => 'kice-figure.panel.' + side
+function clampSize(side: Side, value: number) {
+  const [min, initial, max] = limits[side]
+  return Math.min(max, Math.max(min, Number.isFinite(value) && value > 0 ? value : initial))
+}
+function initialWidth(side: Side) {
+  try {
+    return clampSize(side, Number(localStorage.getItem(sizeKey(side))))
+  } catch {
+    return limits[side][1]
+  }
+}
+/** Keep the stage mounted while folding either rail so pan, zoom and tool state survive. */
+export function Rail({
+  side,
+  open,
+  bar,
+  children,
+}: {
+  side: Side
+  open: boolean
+  bar: ReactNode
+  children?: ReactNode
+}) {
+  const [width, resize] = useState(() => initialWidth(side))
+  const [drag, setDrag] = useState<{ x: number; w: number }>()
+  const [min, initial, max] = limits[side],
+    dir = side === 'left' ? 1 : -1
+  function save(value: number) {
+    const n = clampSize(side, value)
+    resize(n)
+    try {
+      localStorage.setItem(sizeKey(side), String(n))
+    } catch {
+      /* Storage can be disabled. */
+    }
+  }
+  return (
+    <div
+      className={'rail rail-' + side + (open ? '' : ' folded') + (drag ? ' adjusting' : '')}
+      style={{ width: open ? width : undefined }}
+    >
+      {bar}
+      {open && (
+        <>
+          {children}
+          <div
+            className="rail-resize"
+            role="separator"
+            tabIndex={0}
+            aria-orientation="vertical"
+            aria-valuemin={min}
+            aria-valuemax={max}
+            aria-valuenow={width}
+            aria-label={(side === 'left' ? '레이어' : '속성') + ' 패널 너비'}
+            title="드래그로 너비 변경 · 더블클릭으로 초기화"
+            onPointerDown={(e) => {
+              if (e.button !== 0) return
+              e.preventDefault()
+              e.currentTarget.setPointerCapture(e.pointerId)
+              setDrag({ x: e.clientX, w: e.currentTarget.parentElement!.offsetWidth })
+            }}
+            onPointerMove={(e) => {
+              if (drag) resize(clampSize(side, Math.max(min, drag.w + dir * (e.clientX - drag.x))))
+            }}
+            onPointerUp={() => {
+              if (drag) save(width)
+              setDrag(undefined)
+            }}
+            onLostPointerCapture={() => {
+              setDrag(undefined)
+            }}
+            onDoubleClick={() => save(initial)}
+            onKeyDown={(e) => {
+              const step = e.shiftKey ? 10 : 1
+              if (e.key === 'ArrowLeft' || e.key === 'ArrowRight')
+                save(width + dir * step * (e.key === 'ArrowLeft' ? -1 : 1))
+              else if (e.key === 'Home') save(min)
+              else if (e.key === 'End') save(max)
+              else if (e.key === 'Enter') save(initial)
+              else return
+              e.preventDefault()
+            }}
+          />
+        </>
+      )}
+    </div>
+  )
+}
+type FileProps = {
+  name: string
+  open: boolean
+  toggle: () => void
+  create: () => void
+  library: () => void
+  load: () => void
+  help: () => void
+  undo?: () => void
+  redo?: () => void
+}
+export function FileBar({ name, open, toggle, create, library, load, help, undo, redo }: FileProps) {
+  return (
+    <>
+      <div className="panel-bar file-bar">
+        <DropdownMenu>
+          <DropdownMenuTrigger className="brand" aria-label="Figure Studio 메뉴" title="Figure Studio">
+            <svg viewBox="0 0 28 28" fill="none">
+              <path fill="currentColor" d="M3 6a3 3 0 0 1 3-3h19l-4.2 6H9v12l-6 5zM11 11h9l-4 6h-5z" />
+            </svg>
+            <ChevronDown />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="studio-menu">
+            <strong>Figure Studio</strong>
+            <DropdownMenuItem onSelect={create}>
+              <Frame />새 아트보드
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={library}>
+              <FolderOpen />
+              기출 라이브러리
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={load}>
+              <Upload />
+              JSON 열기
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem disabled={!undo} onSelect={undo}>
+              <Undo2 />
+              실행 취소<DropdownMenuShortcut>{mod}Z</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem disabled={!redo} onSelect={redo}>
+              <Redo2 />
+              다시 실행<DropdownMenuShortcut>{mod}⇧Z</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={help}>
+              <Keyboard />
+              키보드 단축키<DropdownMenuShortcut>?</DropdownMenuShortcut>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        {open && (
+          <>
+            <div className="spacer" />
+            <button title="실행 취소" aria-label="실행 취소" disabled={!undo} onClick={undo}>
+              <Undo2 />
+            </button>
+            <button title="다시 실행" aria-label="다시 실행" disabled={!redo} onClick={redo}>
+              <Redo2 />
+            </button>
+            <i />
+          </>
+        )}
+        <button title="레이어 패널" aria-label="레이어 패널" aria-expanded={open} onClick={toggle}>
+          <PanelLeft />
+        </button>
+      </div>
+      {open && (
+        <button className="filename" title={name} onClick={library}>
+          <span>{name}</span>
+          <ChevronDown />
+        </button>
+      )}
+    </>
+  )
+}
+type OutputProps = {
+  preview: boolean
+  view: () => void
+  open: boolean
+  toggle: () => void
+  saveJson: () => void
+  saveSvg: () => void
+  enabled: boolean
+  zoom: (el: HTMLDivElement | null) => void
+}
+export function OutputBar({ preview, view, open, toggle, saveJson, saveSvg, enabled, zoom }: OutputProps) {
+  return (
+    <div className="panel-bar output-bar">
+      <div ref={zoom} className="zoom-location" />
+      <div className="spacer" />
+      <button
+        title={preview ? '미리보기 닫기' : '미리보기'}
+        aria-label={preview ? '미리보기 닫기' : '미리보기'}
+        aria-pressed={preview}
+        className="preview"
+        onClick={view}
+      >
+        {preview ? <X /> : <Play />}
+      </button>
+      <DropdownMenu>
+        <DropdownMenuTrigger className="export" aria-label="내보내기" disabled={!enabled}>
+          내보내기
+          <ChevronDown />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="studio-menu">
+          <DropdownMenuItem onSelect={saveJson}>
+            <FileJson />
+            Figure JSON · 전체 레이어
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={saveSvg}>
+            <FileImage />
+            SVG · 보이는 레이어
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {!preview && (
+        <button title="속성 패널" aria-label="속성 패널" aria-expanded={open} onClick={toggle}>
+          <PanelRight />
+        </button>
+      )}
+    </div>
+  )
+}
+const mod = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl '
+const shortcuts = [
+  [
+    '도구',
+    ['선택', 'V'],
+    ['손 도구', 'H'],
+    ['사각형 / 원 / 선', 'R / O / L'],
+    ['텍스트', 'T'],
+    ['도선', 'W'],
+    ['에셋 검색', 'I'],
+    ['라벨 편집', '더블클릭'],
+    ['라벨 줄 바꿈', 'Shift Enter'],
+  ],
+  [
+    '화면',
+    ['패널 숨기기 · 표시', 'Tab'],
+    ['화면에 맞추기', 'Shift 1'],
+    ['선택 영역에 맞추기', 'Shift 2'],
+    ['실제 크기', mod + '0'],
+    ['확대 · 축소', '+ / −'],
+    ['이동', 'Space 드래그'],
+    ['격자 표시', 'Shift G'],
+    ['뒤로 · 취소', 'Esc'],
+  ],
+  [
+    '선택',
+    ['여러 개 선택', 'Shift 클릭'],
+    ['그룹 안으로 선택', mod + '클릭'],
+    ['영역 선택', '드래그'],
+    ['완전히 포함된 항목만', 'Alt 드래그'],
+    ['간격 측정', 'Alt 가리키기'],
+    ['전체 선택', mod + 'A'],
+    ['모두 선택 해제', mod + 'Shift A'],
+    ['그룹으로 묶기', mod + 'G'],
+    ['그룹 풀기', mod + 'Shift G'],
+  ],
+  [
+    '편집',
+    ['복제', mod + 'D'],
+    ['복사 · 붙여넣기', mod + 'C / V'],
+    ['실행 취소', mod + 'Z'],
+    ['다시 실행', mod + 'Shift Z'],
+    ['축 고정', 'Shift 드래그'],
+    ['스냅 해제', mod + '드래그'],
+    ['10씩 이동', 'Shift 방향키'],
+    ['뒤로 · 앞으로', '[ / ]'],
+  ],
+] as const
+export function ShortcutDialog({ close }: { close: () => void }) {
+  return (
+    <Dialog open onOpenChange={(v) => !v && close()}>
+      <DialogContent className="shortcut-dialog">
+        <DialogTitle>키보드 단축키</DialogTitle>
+        <DialogDescription className="sr-only">
+          도구와 화면, 선택 및 편집에 사용할 수 있는 단축키
+        </DialogDescription>
+        <div className="shortcut-grid scroll">
+          {shortcuts.map(([title, ...pairs]) => (
+            <section key={title}>
+              <h3>{title}</h3>
+              {pairs.map(([label, keys]) => (
+                <div key={label}>
+                  <span>{label}</span>
+                  <kbd>{keys}</kbd>
+                </div>
+              ))}
+            </section>
+          ))}
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+}

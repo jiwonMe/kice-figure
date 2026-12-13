@@ -1,27 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import {
-  ChevronDown,
-  Undo2,
-  Redo2,
-  Download,
-  FileJson,
-  FileImage,
-  Eye,
-  X,
-  PanelLeft,
-  PanelRight,
-  Upload,
-  FolderOpen,
-  Frame as FrameIcon,
-} from 'lucide-react'
+import { X } from 'lucide-react'
+import { FileBar, OutputBar, Rail, ShortcutDialog } from './Workspace'
 import { Button } from './components/ui/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from './components/ui/dropdown-menu'
 import { Dialog, DialogTitle, DialogDescription, DialogContent } from './components/ui/dialog'
 import { apply, download, markPath, node, parent, type Document, type Tool, type Update } from './model'
 import { draw, exportSVG, imageMark, type Drawing } from './render'
@@ -42,6 +23,7 @@ import { Inspector } from './Inspector'
 import { Layers } from './Layers'
 import { assertFigureSchema } from '../src/validate'
 import './style.css'
+import './workspace.css'
 
 type Frame = Selection & {
   doc: Document
@@ -56,6 +38,9 @@ function App() {
   const [tool, setTool] = useState<Tool>('select'),
     [preview, view] = useState(false)
   const [inserting, showInsert] = useState(false)
+  const [help, showHelp] = useState(false)
+  const [clean, hidePanels] = useState(false)
+  const [zoomHost, attachZoom] = useState<HTMLDivElement | null>(null)
   const imageInput = useRef<HTMLInputElement>(null)
   const [library, browse] = useState(false),
     [code, edit] = useState<string>(),
@@ -116,6 +101,11 @@ function App() {
       warn('')
       setTool('select')
       view(false)
+      hidePanels(false)
+      if (innerWidth < 760) {
+        toggleLeft(false)
+        toggleRight(false)
+      }
     } catch (e) {
       if (token === version.current) warn(String(e))
     }
@@ -231,11 +221,11 @@ function App() {
       toggleRight(false)
     }
   }
-  const insert: Insert = (kind) => {
+  const insert: Insert = (kind, at) => {
     if (!state) return
     showInsert(false)
     if (kind === 'image') imageInput.current?.click()
-    else add(createObject(kind, state.drawing, state.doc.marks?.length ?? 0))
+    else add(createObject(kind, state.drawing, state.doc.marks?.length ?? 0, at))
   }
   function select(id: string, focus?: string | WireRange) {
     if (state) {
@@ -302,6 +292,7 @@ function App() {
       if (
         e.defaultPrevented ||
         !state ||
+        help ||
         inserting ||
         library ||
         code !== undefined ||
@@ -312,6 +303,14 @@ function App() {
       const k = e.key.toLowerCase(),
         mod = e.metaKey || e.ctrlKey
       if (k === 'escape') {
+        if (preview) {
+          view(false)
+          return
+        }
+        if (clean) {
+          hidePanels(false)
+          return
+        }
         if (tool === 'wire' || state.focusPart || state.focusWire) select(state.id)
         else if (!state.layers && parent(state.id)) select(parent(state.id))
         else select('')
@@ -319,6 +318,23 @@ function App() {
         return
       }
       if (preview) return
+      if (
+        !mod &&
+        !e.altKey &&
+        e.key === 'Tab' &&
+        !e.shiftKey &&
+        !(e.target as Element).closest('button:focus-visible,[role=button]:focus-visible,[role=separator]')
+      ) {
+        e.preventDefault()
+        hidePanels(!clean)
+        return
+      }
+      if (e.code === 'Slash' && (e.shiftKey || mod)) {
+        e.preventDefault()
+        if (mod) showInsert(true)
+        else showHelp(true)
+        return
+      }
       if (mod && k === 'z') {
         e.preventDefault()
         step(!e.shiftKey)
@@ -351,7 +367,8 @@ function App() {
         l: 'rule',
         w: 'wire',
       }
-      if (e.code === 'KeyW' || keys[k]) chooseTool(e.code === 'KeyW' ? 'wire' : keys[k])
+      const symbol = e.code.startsWith('Key') ? e.code.slice(3).toLowerCase() : k
+      if (keys[symbol]) chooseTool(keys[symbol])
       if (k.startsWith('arrow') && !state.focusWire) {
         const n = e.shiftKey ? 10 : 1
         if (
@@ -406,123 +423,60 @@ function App() {
           }
         }}
       />
-      <header className="top">
-        <DropdownMenu>
-          <DropdownMenuTrigger className="brand">
-            <svg viewBox="0 0 28 28" fill="none">
-              <path fill="currentColor" d="M3 6a3 3 0 0 1 3-3h19l-4.2 6H9v12l-6 5zM11 11h9l-4 6h-5z" />
-            </svg>
-            <b>Figure Studio</b>
-            <ChevronDown />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start">
-            <DropdownMenuItem onSelect={() => open('새 아트보드', Promise.resolve(blank))}>
-              <FrameIcon /> 새 아트보드
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => browse(true)}>
-              <FolderOpen /> 기출 라이브러리
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={upload}>
-              <Upload /> JSON 열기
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <i />
-        <button title="실행 취소" disabled={!undo.current.length} onClick={() => step(true)}>
-          <Undo2 />
-        </button>
-        <button title="다시 실행" disabled={!redo.current.length} onClick={() => step(false)}>
-          <Redo2 />
-        </button>
-        <button className="filename" title={file} onClick={() => browse(true)}>
-          {entry ? caption(entry) : file}
-          <ChevronDown />
-        </button>
-        <div className="spacer" />
-        {!preview && (
-          <>
-            <button
-              className="compact"
-              title="레이어 패널"
-              onClick={() => {
-                toggleLeft(!left)
-                if (innerWidth < 760) toggleRight(false)
-              }}
-            >
-              <PanelLeft />
-            </button>
-            <button
-              className="compact"
-              title="속성 패널"
-              onClick={() => {
-                toggleRight(!right)
-                if (innerWidth < 760) toggleLeft(false)
-              }}
-            >
-              <PanelRight />
-            </button>
-          </>
-        )}
-        <button className="preview" onClick={() => view(!preview)} title="미리보기">
-          {preview ? (
-            <>
-              <X />
-              닫기
-            </>
-          ) : (
-            <>
-              <Eye />
-              <span>미리보기</span>
-            </>
-          )}
-        </button>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button className="export" disabled={!state} size="sm">
-              <Download />
-              <span>내보내기</span>
-              <ChevronDown />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem
-              onSelect={() =>
-                download(file + '.figure.json', JSON.stringify(state!.doc, null, 2), 'application/json')
-              }
-            >
-              <FileJson />
-              Figure JSON · 전체 레이어
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onSelect={() => download(file + '.svg', exportSVG(state!.drawing, state!.hidden), 'image/svg+xml')}
-            >
-              <FileImage />
-              SVG · 보이는 레이어
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </header>
-      <main key={session.current}>
+      <main key={session.current} className={clean && !preview ? 'hide-ui' : ''}>
         {state && (
           <>
-            {!preview && left && (
-              <Layers
-                {...state}
-                select={select}
-                tools={selectionTools}
-                library={() => browse(true)}
-                more={() => showInsert(true)}
-                toggle={(id) => {
-                  const s = new Set(state.hidden)
-                  if (s.has(id)) s.delete(id)
-                  else s.add(id)
-                  void change(state.doc, state.id, '', s)
+            {!preview && (left || right) && (
+              <div
+                className="rail-dismiss"
+                onPointerDown={() => {
+                  toggleLeft(false)
+                  toggleRight(false)
                 }}
               />
+            )}
+            {!preview && (
+              <Rail
+                side="left"
+                open={left}
+                bar={
+                  <FileBar
+                    name={entry ? caption(entry) : file}
+                    open={left}
+                    toggle={() => {
+                      toggleLeft(!left)
+                      if (innerWidth < 760) toggleRight(false)
+                    }}
+                    create={() => void open('새 아트보드', Promise.resolve(blank))}
+                    load={upload}
+                    library={() => browse(true)}
+                    help={() => showHelp(true)}
+                    undo={undo.current.length ? () => step(true) : undefined}
+                    redo={redo.current.length ? () => step(false) : undefined}
+                  />
+                }
+              >
+                <Layers
+                  {...state}
+                  select={select}
+                  tools={selectionTools}
+                  insert={insert}
+                  library={() => browse(true)}
+                  more={() => showInsert(true)}
+                  toggle={(id) => {
+                    const s = new Set(state.hidden)
+                    if (s.has(id)) s.delete(id)
+                    else s.add(id)
+                    void change(state.doc, state.id, '', s)
+                  }}
+                />
+              </Rail>
             )}
             <Stage
               {...state}
               {...{ select, update, tool, preview, editCircuit, cutWire, warn }}
+              zoomHost={zoomHost}
+              help={() => showHelp(true)}
               selectionTools={selectionTools}
               batchUpdate={commit}
               editPart={(part, next) =>
@@ -545,33 +499,61 @@ function App() {
             {!preview && selectionTools.menu && (
               <SelectionMenu tools={selectionTools} doc={state.doc} hidden={state.hidden} />
             )}
-            {!preview && right && selectionTools.multi && (
-              <MultiInspector tools={selectionTools} doc={state.doc} update={commit} json={() => action('json')} />
-            )}
-            {!preview && right && !selectionTools.multi && (
-              <Inspector
-                {...state}
-                doc={draft?.doc ?? state.doc}
-                action={action}
-                selectPart={(part, next) => {
-                  if (next)
-                    void change(
-                      apply(state.doc, [[markPath(state.id), next]]),
-                      state.id,
-                      '',
-                      state.hidden,
-                      undefined,
-                      part,
-                    )
-                  else select(state.id, part)
-                }}
-                update={update}
-                drawWire={() => chooseTool('wire')}
-              />
-            )}
+            <Rail
+              side="right"
+              open={right && !preview}
+              bar={
+                <OutputBar
+                  open={right && !preview}
+                  preview={preview}
+                  view={() => view(!preview)}
+                  toggle={() => {
+                    toggleRight(!right)
+                    if (innerWidth < 760) toggleLeft(false)
+                  }}
+                  enabled={!!state}
+                  zoom={attachZoom}
+                  saveJson={() =>
+                    download(file + '.figure.json', JSON.stringify(state.doc, null, 2), 'application/json')
+                  }
+                  saveSvg={() => download(file + '.svg', exportSVG(state.drawing, state.hidden), 'image/svg+xml')}
+                />
+              }
+            >
+              {selectionTools.multi && (
+                <MultiInspector
+                  tools={selectionTools}
+                  doc={state.doc}
+                  update={commit}
+                  json={() => action('json')}
+                />
+              )}
+              {!selectionTools.multi && (
+                <Inspector
+                  {...state}
+                  doc={draft?.doc ?? state.doc}
+                  action={action}
+                  selectPart={(part, next) => {
+                    if (next)
+                      void change(
+                        apply(state.doc, [[markPath(state.id), next]]),
+                        state.id,
+                        '',
+                        state.hidden,
+                        undefined,
+                        part,
+                      )
+                    else select(state.id, part)
+                  }}
+                  update={update}
+                  drawWire={() => chooseTool('wire')}
+                />
+              )}
+            </Rail>
           </>
         )}
       </main>
+      {help && <ShortcutDialog close={() => showHelp(false)} />}
       {inserting && <InsertDialog insert={insert} close={() => showInsert(false)} />}
       {library && <Library {...{ rows, open, upload }} close={() => browse(false)} />}
       {code !== undefined && (

@@ -1,7 +1,7 @@
 import { node, parent, type Document } from './model'
 import { scienceKind } from './science-catalog'
 import { canUngroup, containsLayer, addLayer } from '../src/layer-selection'
-import { insideMarquee, unionBounds, type LayerBox, type LayerBounds } from '../src/layer-geometry'
+import { edgeDistances, insideMarquee, unionBounds, type LayerBox, type LayerBounds } from '../src/layer-geometry'
 import type { Handle } from './gizmo'
 import { Badge, formatSize } from './GripPrimitives'
 import { gripBox, resolveParts, type PartPick } from './selection'
@@ -158,6 +158,54 @@ export function SelectionOverlay({
       ))}
       {outline(frame, z, 4, layer ? 'multi-outline' : 'multi-detail')}
       <Badge x={(frame.x + frame.w / 2) * z} y={(frame.y + frame.h) * z + 22} text={title} limit={limit} />
+    </g>
+  )
+}
+
+export function HoverOverlay({
+  bounds,
+  ids,
+  hover,
+  measure,
+  page,
+  z,
+}: {
+  bounds: LayerBounds
+  ids: string[]
+  hover?: string
+  measure: boolean
+  page: LayerBox
+  z: number
+}) {
+  const hovered = hover && !ids.includes(hover) ? bounds.get(hover) : undefined
+  const boxes = ids.map((id) => bounds.get(id)).filter((v): v is LayerBox => !!v)
+  if (!measure || !boxes.length) return hovered ? outline(hovered, z, 1, 'layer-hover') : null
+  const target = hovered ?? page
+  return (
+    <g className="edge-measures">
+      {outline(target, z, 0, 'layer-hover')}
+      {edgeDistances(unionBounds(boxes), target).map(({ vertical, start, end, at, guide }, i) => {
+        const x = (vertical ? at : start) * z,
+          y = (vertical ? start : at) * z,
+          x2 = (vertical ? at : end) * z,
+          y2 = (vertical ? end : at) * z
+        const extra = guide === undefined ? undefined : guide * z
+        const gap = Math.abs(start - end)
+        const tight = gap * z < 42
+        return (
+          <g key={i}>
+            <line {...{ x1: x, y1: y, x2, y2 }} />
+            {extra !== undefined && (
+              <line x1={x2} y1={y2} x2={vertical ? extra : x2} y2={vertical ? y2 : extra} strokeDasharray="2 3" />
+            )}
+            <Badge
+              x={(x + x2) / 2 + (tight && vertical ? 25 : 0)}
+              y={(y + y2) / 2 - (tight && !vertical ? 15 : 0)}
+              text={formatSize(gap)}
+            />
+          </g>
+        )
+      })}
     </g>
   )
 }

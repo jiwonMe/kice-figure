@@ -47,7 +47,7 @@ export default {
   },
   async plots({page, fresh, wait, click, shot, json, get, last, open, insert, drag, h}) {
     await open("JSON", "2024-CSAT-physics2-Q05-F05");
-    await page.locator(".layer .name").filter({hasText: "그래프 계열"}).last().click();
+    await page.locator('.layer[data-layer-id="3"] .name').filter({hasText: "그래프 계열"}).click();
     await wait();
     assert.equal(await page.locator('[data-gizmo="curveKnot"]').count(), 3);
     assert.equal(await page.locator('[data-gizmo="curveTrace"]').count(), 1);

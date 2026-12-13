@@ -1,6 +1,8 @@
-import { addLayer, layerRange } from '../src/layer-selection'
+import { Assets } from './Insert'
+import type { Insert } from './objects'
+import { addLayer, layerRange, sameParent, type LayerDrop } from '../src/layer-selection'
 import type { SelectionTools } from './useSelection'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   Atom,
   Waypoints,
@@ -16,7 +18,7 @@ import {
   Frame,
   Group,
   Image,
-  Layers3,
+  Component,
   Globe2,
   MapPinned,
   LayoutGrid,
@@ -159,6 +161,7 @@ export function Layers({
   toggle,
   library,
   more,
+  insert,
 }: {
   doc: Document
   id: string
@@ -168,7 +171,15 @@ export function Layers({
   toggle: (id: string) => void
   library: () => void
   more: () => void
+  insert: Insert
 }) {
+  const moving = useRef<string[]>([])
+  const [insertion, indicate] = useState<LayerDrop>()
+  const finishDrop = () => {
+    moving.current = []
+    indicate(undefined)
+  }
+  const [assets, switchTab] = useState(false)
   const [closed, set] = useState(new Set<string>()),
     [search, find] = useState<string | null>(null)
   useEffect(() => {
@@ -177,22 +188,73 @@ export function Layers({
   useEffect(() => {
     document.querySelector('.tree [data-primary]')?.scrollIntoView({ block: 'nearest' })
   }, [id, closed])
+  useEffect(() => {
+    const shortcut = (e: KeyboardEvent) => {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.code === 'KeyF' &&
+        !document.querySelector('[role=dialog],[role=menu]') &&
+        !(e.target as Element).closest('input,textarea,[contenteditable=true]')
+      ) {
+        e.preventDefault()
+        if (!assets) find('')
+        requestAnimationFrame(() => document.querySelector<HTMLInputElement>('.left .search input')?.focus())
+      }
+    }
+    window.addEventListener('keydown', shortcut)
+    return () => window.removeEventListener('keydown', shortcut)
+  }, [assets])
   const visible: string[] = []
   function row(m: RecordNode, key = '', i = 0, depth = 0, muted = false): ReactNode {
     const text = key ? label(m, i) : '아트보드 1'
     const kids = m.marks as RecordNode[] | undefined
     const expanded = !closed.has(key) || !!search
     const off = hidden.has(key)
-    const rows = expanded && kids?.map((v, j) => row(v, child(key, j), j, depth + 1, muted || off)).filter(Boolean)
-    if (search && !(rows && rows.length) && !`${text} ${m.type}`.toLowerCase().includes(search.toLowerCase()))
-      return null
     if (key) visible.push(key)
+    const rows =
+      expanded &&
+      kids
+        ?.map((_, k) => {
+          const j = kids.length - k - 1
+          return row(kids[j], child(key, j), j, depth + 1, muted || off)
+        })
+        .filter(Boolean)
+    if (search && !(rows && rows.length) && !`${text} ${m.type}`.toLowerCase().includes(search.toLowerCase())) {
+      if (key) visible.pop()
+      return null
+    }
     const included = key ? tools.ids.includes(key) : !id
     return (
       <div key={key}>
         <div
           data-primary={id === key ? 'true' : undefined}
           data-layer-id={key}
+          data-hover={key && tools.hover === key ? 'true' : undefined}
+          data-insert={insertion?.target === key ? insertion.edge : undefined}
+          onMouseEnter={() => tools.highlight(key || undefined)}
+          onMouseLeave={() => tools.highlight(undefined)}
+          onDragOver={(e) => {
+            const ids = moving.current
+            if (!key || !ids.length || ids.includes(key) || !sameParent([...ids, key])) {
+              indicate(undefined)
+              return
+            }
+            e.preventDefault()
+            e.dataTransfer.dropEffect = 'move'
+            const b = e.currentTarget.getBoundingClientRect()
+            indicate({ target: key, edge: e.clientY < b.top + b.height / 2 ? 'above' : 'below' })
+          }}
+          onDragLeave={(e) => {
+            if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget))
+              indicate(undefined)
+          }}
+          onDrop={(e) => {
+            if (insertion?.target === key && moving.current.length) {
+              e.preventDefault()
+              tools.reorder(moving.current, insertion)
+            }
+            finishDrop()
+          }}
           onContextMenu={(e) => {
             if (e.ctrlKey && e.button === 0) {
               e.preventDefault()
@@ -224,6 +286,19 @@ export function Layers({
           <button
             className="name"
             title={text}
+            draggable={!!key && !search}
+            onDragStart={(e) => {
+              const ids = included ? tools.ids : [key]
+              if (!key || !sameParent(ids)) {
+                e.preventDefault()
+                return
+              }
+              moving.current = ids
+              e.dataTransfer.setData('application/x-figure-layers', JSON.stringify(ids))
+              e.dataTransfer.effectAllowed = 'move'
+              if (!included || tools.inside) tools.choose(ids)
+            }}
+            onDragEnd={finishDrop}
             aria-pressed={included}
             onPointerDown={(e) => {
               // On macOS the browser replaces this click with contextmenu.
@@ -265,38 +340,61 @@ export function Layers({
   }
   return (
     <aside className="left">
-      <div className="launch">
-        <button onClick={library}>
-          <LayoutGrid />
-          기출 라이브러리
-          <ChevronRight />
+      <div className="file-tabs">
+        <button aria-pressed={!assets} onClick={() => switchTab(false)}>
+          레이어
         </button>
-      </div>
-      <div className="layer-title">
-        <Layers3 />
-        레이어
-        <button title="레이어 검색" onClick={() => find(search === null ? '' : null)}>
-          <Search />
+        <button aria-pressed={assets} onClick={() => switchTab(true)}>
+          <Component />
+          에셋
         </button>
-        <button
-          title={closed.size ? '모두 펼치기' : '모두 접기'}
-          onClick={() => set(closed.size ? new Set() : new Set(['', parent(id)]))}
-        >
-          {closed.size ? <ChevronsUpDown /> : <ChevronsDownUp />}
-        </button>
-        <button title="오브젝트 추가 (I)" aria-label="오브젝트 추가" onClick={more}>
+        <button aria-label="오브젝트 추가" title="오브젝트 추가 (I)" onClick={more}>
           <Plus />
         </button>
       </div>
-      {search !== null && (
-        <div className="search">
-          <Input autoFocus placeholder="레이어 검색" value={search} onChange={(e) => find(e.target.value)} />
-          <button onClick={() => find(null)}>
-            <X />
-          </button>
-        </div>
+      {assets ? (
+        <Assets insert={insert} />
+      ) : (
+        <>
+          <div className="launch">
+            <button onClick={library}>
+              <LayoutGrid />
+              기출 라이브러리
+              <ChevronRight />
+            </button>
+          </div>
+          <div className="layer-title">
+            레이어
+            <button title="레이어 검색" onClick={() => find(search === null ? '' : null)}>
+              <Search />
+            </button>
+            <button
+              title={closed.size ? '모두 펼치기' : '모두 접기'}
+              onClick={() => set(closed.size ? new Set() : new Set(['', parent(id)]))}
+            >
+              {closed.size ? <ChevronsUpDown /> : <ChevronsDownUp />}
+            </button>
+          </div>
+          {search !== null && (
+            <div className="search">
+              <Input
+                autoFocus
+                type="search"
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') find(null)
+                }}
+                placeholder="레이어 검색"
+                value={search}
+                onChange={(e) => find(e.target.value)}
+              />
+              <button onClick={() => find(null)}>
+                <X />
+              </button>
+            </div>
+          )}
+          <div className="tree scroll">{row(doc)}</div>
+        </>
       )}
-      <div className="tree scroll">{row(doc)}</div>
     </aside>
   )
 }

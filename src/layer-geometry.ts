@@ -149,3 +149,33 @@ export function snapLayerMotion(
     }
   return {dx: round(motion.x), dy: round(motion.y), lines};
 }
+
+export type EdgeDistance = {vertical: boolean; start: number; end: number; at: number; guide?: number};
+/** Measure a gap when separated, both edge offsets when projected intervals overlap. */
+export function edgeDistances(a: LayerBox, b: LayerBox): EdgeDistance[] {
+  const result: EdgeDistance[] = [];
+  for (const vertical of [false, true]) {
+    const key = vertical ? "y" : "x",
+      size = vertical ? "h" : "w";
+    const cross = vertical ? "x" : "y",
+      span = vertical ? "w" : "h";
+    const l = a[key],
+      r = l + a[size],
+      u = b[key],
+      v = u + b[size];
+    const lo = Math.max(a[cross], b[cross]),
+      hi = Math.min(a[cross] + a[span], b[cross] + b[span]);
+    const at = lo <= hi ? (lo + hi) / 2 : a[cross] + a[span] / 2;
+    const guide = lo <= hi ? undefined : Math.max(b[cross], Math.min(b[cross] + b[span], at));
+    function add(start: number, end: number) {
+      if (Math.abs(start - end) > 0.0005) result.push({vertical, start, end, at, guide});
+    }
+    if (r <= u) add(r, u);
+    else if (v <= l) add(l, v);
+    else {
+      add(l, u);
+      add(r, v);
+    }
+  }
+  return result;
+}

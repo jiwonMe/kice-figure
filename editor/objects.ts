@@ -46,7 +46,7 @@ export type ObjectKind =
   | 'pulleyExperiment'
   | 'fraction'
   | 'circuit'
-export type Insert = (kind: ObjectKind | 'image') => void
+export type Insert = (kind: ObjectKind | 'image', at?:{x:number;y:number}) => void
 
 // Keep dataset and scale names local to each chart so copies remain independent.
 function chart(
@@ -136,12 +136,13 @@ export function createObject(
   kind: ObjectKind,
   page: { width: number; height: number },
   count: number,
+  at?: { x: number; y: number },
 ): FigureMark {
   const unit = Math.min(page.width / 660, page.height / 353)
   const size = (n: number) => round(n * unit)
   const shift = size(14 * (count % 5))
-  const cx = round(page.width / 2 + shift),
-    cy = round(page.height / 2 + shift)
+  const cx = round(at?.x ?? page.width / 2 + shift),
+    cy = round(at?.y ?? page.height / 2 + shift)
   const frame = (w: number, h: number) => ({
     x: round(cx - size(w) / 2),
     y: round(cy - size(h) / 2),

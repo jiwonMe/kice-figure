@@ -2,6 +2,7 @@ import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import path from "node:path";
 import fs from "node:fs";
+import workspace from "./editor-cases/workspace.mjs";
 import selection from "./editor-cases/selection.mjs";
 import structure from "./editor-cases/structure.mjs";
 import fields from "./editor-cases/fields.mjs";
@@ -10,7 +11,16 @@ import mechanics from "./editor-cases/mechanics.mjs";
 import chemistry from "./editor-cases/chemistry.mjs";
 import charts from "./editor-cases/charts.mjs";
 
-const tests = {...selection, ...charts, ...structure, ...fields, ...optics, ...mechanics, ...chemistry};
+const tests = {
+  ...workspace,
+  ...selection,
+  ...charts,
+  ...structure,
+  ...fields,
+  ...optics,
+  ...mechanics,
+  ...chemistry,
+};
 const requested = process.argv.slice(2);
 for (const name of requested) assert(Object.hasOwn(tests, name), "Unknown editor test " + name);
 const directory = path.resolve("dist/editor");

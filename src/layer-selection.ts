@@ -2,6 +2,7 @@ import {child, markPath, node, parent, type Change, type RecordNode} from "./fig
 import {markTranslation} from "./layer-geometry.js";
 import type {FigureMark, FigureSpec} from "./types.js";
 
+export type LayerDrop = {target: string; edge: "above" | "below"};
 export type LayerCommand = "delete" | "duplicate" | "up" | "down" | "front" | "back" | "group" | "ungroup";
 export const containsLayer = (id: string, child: string) => id === child || child.startsWith(id + ".");
 export const hiddenLayer = (id: string, hidden: Set<string>) => [...hidden].some((k) => containsLayer(k, id));
@@ -121,9 +122,19 @@ export function pasteLayers(doc: FigureSpec, clip: ReturnType<typeof layerClipbo
 }
 
 /** Edit sibling runs in one pass. Re-index selected and hidden layers by identity after the edit. */
-export function editLayers(source: FigureSpec, ids: string[], hidden: Set<string>, cmd: LayerCommand) {
+export function editLayers(source: FigureSpec, ids: string[], hidden: Set<string>, cmd: LayerCommand | LayerDrop) {
   ids = selectLayers(source, ids);
   if (!ids.length || (cmd === "group" && (ids.length < 2 || !sameParent(ids)))) return;
+  // A drop changes paint order within one coordinate/data scope. Moving
+  // across groups would also change transforms, anchors and named scales.
+  if (
+    typeof cmd === "object" &&
+    (!cmd.target ||
+      ids.includes(cmd.target) ||
+      !sameParent([...ids, cmd.target]) ||
+      !selectLayers(source, [cmd.target]).length)
+  )
+    return;
   const doc = structuredClone(source),
     picked = new Set<Item>(ids.map((id) => node(doc, id)));
   const invisible = new Set<Item>([...hidden].map((id) => node(doc, id)).filter(Boolean));
@@ -169,7 +180,13 @@ export function editLayers(source: FigureSpec, ids: string[], hidden: Set<string
       });
     } else {
       for (const q of selected) after.add(q);
-      if (cmd === "front") next = [...rest, ...selected];
+      if (typeof cmd === "object") {
+        const at = rest.indexOf(node(doc, cmd.target));
+        if (at < 0) return;
+        next = rest.slice();
+        // SVG paints the last item on top. The Layers list shows it first.
+        next.splice(at + (cmd.edge === "above" ? 1 : 0), 0, ...selected);
+      } else if (cmd === "front") next = [...rest, ...selected];
       else if (cmd === "back") next = [...selected, ...rest];
       else {
         next = list.slice();

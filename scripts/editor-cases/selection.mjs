@@ -37,9 +37,9 @@ export default {
     assert.equal(moved.members[0].x, people.members[0].x);
     const grip = page.locator(".branch-ridges .control-surface").first();
     const size = await grip.boundingBox();
-    await attr("확대").click();
+    await page.keyboard.press("Equal");
     await wait();
-    await attr("확대").click();
+    await page.keyboard.press("Equal");
     await wait();
     const scaled = await grip.boundingBox();
     assert(Math.abs(scaled.width - size.width) < 0.05);
@@ -439,7 +439,7 @@ export default {
     assert.equal(nested.annotations[0].text, "안내");
     assert.equal(nested.annotations[0].angle, -21);
     assert.equal(nested.nodes[0].label.text, "라벨");
-    await attr("확대").click();
+    await page.keyboard.press("Equal");
     await wait();
     assert.equal(await dbl("라벨", 1), "라벨");
     await edit("주석");

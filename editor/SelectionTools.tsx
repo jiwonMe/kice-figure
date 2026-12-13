@@ -8,6 +8,8 @@ import {
   AlignEndHorizontal,
   AlignHorizontalSpaceBetween,
   AlignVerticalSpaceBetween,
+  BringToFront,
+  SendToBack,
   ArrowUp,
   ArrowDown,
   CodeXml,
@@ -174,8 +176,10 @@ export function SelectionMenu({
             <DropdownMenuSeparator />
             {t.canGroup && item('group', Group, '그룹으로 묶기', mod + 'G')}
             {t.canRelease && item('ungroup', Ungroup, '그룹 해제', mod + '⇧G')}
+            {item('front', BringToFront, '맨 앞으로', '⇧]')}
             {item('up', ArrowUp, '앞으로', ']')}
             {item('down', ArrowDown, '뒤로', '[')}
+            {item('back', SendToBack, '맨 뒤로', '⇧[')}
             {item('hide', t.allHidden ? Eye : EyeOff, t.allHidden ? '표시' : '숨기기', mod + '⇧H')}
             {item('delete', Trash2, '삭제', '⌫')}
             <DropdownMenuSeparator />

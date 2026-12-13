@@ -3,6 +3,7 @@ import { InlineText, textAt, textOfLayer, type TextHit } from './InlineText'
 import type { SelectionTools } from './useSelection'
 import { layerMotion, snapLayerMotion } from '../src/layer-geometry'
 import {
+  HoverOverlay,
   layerBounds,
   marquee,
   pickLayer,
@@ -15,29 +16,9 @@ import { manyParts, partSelection, pickHandle, resolveParts, togglePart } from '
 import { scienceKind } from './science-catalog'
 import { addLayer } from '../src/layer-selection'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
-import {
-  MousePointer2,
-  Hand,
-  Type,
-  Square,
-  Circle,
-  Minus,
-  Frame,
-  Maximize,
-  Plus,
-  Slash,
-  ChevronDown,
-  Grid2X2,
-  Scan,
-  Cable,
-} from 'lucide-react'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from './components/ui/dropdown-menu'
-import { QuickInsert } from './Insert'
+import { Cable, Frame } from 'lucide-react'
+import { Toolbar, ZoomMenu } from './ViewTools'
+import { QuickInsert, assetKind, assetMime } from './Insert'
 import type { Insert } from './objects'
 import { alignDrag, type DragReadout } from './gizmo-alignment'
 import { GuideLines, SelectionFrame } from './GripPrimitives'
@@ -51,16 +32,9 @@ import { useWireTool } from './useWireTool'
 import type { CircuitMark } from '../src/circuit-types'
 import type { WireRange } from '../src/circuit-edit'
 
-const tools = [
-  ['select', MousePointer2, '선택 (V)'],
-  ['pan', Hand, '이동 (H)'],
-  ['rect', Square, '사각형 (R)'],
-  ['circle', Circle, '원 (O)'],
-  ['rule', Slash, '선 (L)'],
-  ['wire', Cable, '도선 그리기 (W)'],
-  ['text', Type, '텍스트 (T)'],
-] as const
 interface StageProps {
+  zoomHost: HTMLDivElement | null
+  help: () => void
   selectionTools: SelectionTools
   batchUpdate: Update
   doc: Document
@@ -92,6 +66,8 @@ type Gesture = {
   cancel?: () => void
 }
 export function Stage({
+  zoomHost,
+  help,
   selectionTools: t,
   batchUpdate,
   doc,
@@ -121,10 +97,12 @@ export function Stage({
     layer = useRef<HTMLDivElement>(null),
     gesture = useRef<Gesture | null>(null)
   const [space, setSpace] = useState(false),
-    [grid, toggle] = useState(true)
+    [grid, toggle] = useState(false)
+  const [drop, outlineDrop] = useState<{ x: number; y: number }>()
   const [viewport, resize] = useState({ w: 0, h: 0 }),
     [zoom, setZoom] = useState<number | null>(null),
     [pan, move] = useState({ x: 0, y: 0 })
+  const [measure, measureEdges] = useState(false)
   const [readout, setReadout] = useState<DragReadout>()
   const [activeHandle, setActiveHandle] = useState<number>()
   const [selection, show] = useState<ReturnType<typeof gizmo>>({ boxes: [], handles: [] })
@@ -162,6 +140,20 @@ export function Stage({
   function reset() {
     setZoom(null)
     move({ x: 0, y: 0 })
+  }
+  function focusSelection() {
+    const { frame, boxes } = selectionTargets(t.bounds.current, t.ids)
+    if (!boxes.length) return reset()
+    const scale = Math.max(
+      0.05,
+      Math.min(
+        10,
+        Math.max(60, viewport.w - 128) / Math.max(1, frame.w),
+        Math.max(60, viewport.h - 172) / Math.max(1, frame.h),
+      ),
+    )
+    setZoom(scale)
+    move({ x: scale * (width / 2 - frame.x - frame.w / 2), y: scale * (height / 2 - frame.y - frame.h / 2) })
   }
   function magnify(factor: number, x = 0, y = 0) {
     const next = Math.max(0.05, Math.min(10, z * factor))
@@ -240,6 +232,10 @@ export function Stage({
       e.preventDefault()
       if (gesture.current || wire.isOpen || typing) return
       const rect = host.current!.getBoundingClientRect()
+      if (!e.ctrlKey && !e.metaKey && (e.deltaX || e.shiftKey)) {
+        move((p) => ({ x: p.x - (e.deltaX || e.deltaY), y: p.y - (e.shiftKey ? 0 : e.deltaY) }))
+        return
+      }
       magnify(
         Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)),
         e.clientX - rect.left - rect.width / 2,
@@ -247,7 +243,38 @@ export function Stage({
       )
     }
     const key = (e: KeyboardEvent) => {
+      if (e.key === 'Alt') measureEdges(e.type === 'keydown' && !gesture.current)
       if (typing) return
+      if (
+        e.type === 'keydown' &&
+        !gesture.current &&
+        !e.altKey &&
+        !(e.target as Element).closest(
+          'input,textarea,select,[contenteditable=true],[role=slider],[role=separator]',
+        ) &&
+        !document.querySelector('[role=menu],[role=dialog]')
+      ) {
+        const mod = e.metaKey || e.ctrlKey
+        const command =
+          mod && (e.code === 'Digit0' || e.code === 'Numpad0')
+            ? () => magnify(1 / z)
+            : e.shiftKey && !mod && e.code === 'Digit1'
+              ? reset
+              : e.shiftKey && !mod && e.code === 'Digit2' && !preview
+                ? focusSelection
+                : e.shiftKey && !mod && e.code === 'KeyG' && !preview
+                  ? () => toggle(!grid)
+                  : ['Equal', 'NumpadAdd'].includes(e.code)
+                    ? () => magnify(1.25)
+                    : ['Minus', 'NumpadSubtract'].includes(e.code)
+                      ? () => magnify(0.8)
+                      : undefined
+        if (command) {
+          e.preventDefault()
+          command()
+          return
+        }
+      }
       if (
         e.type === 'keydown' &&
         !e.repeat &&
@@ -293,11 +320,17 @@ export function Stage({
       }
       if (e.type === 'keyup') setSpace(false)
     }
+    const clearKeys = () => {
+      measureEdges(false)
+      setSpace(false)
+    }
+    window.addEventListener('blur', clearKeys)
     const el = host.current!
     el.addEventListener('wheel', wheel, { passive: false })
     window.addEventListener('keydown', key, true)
     window.addEventListener('keyup', key)
     return () => {
+      window.removeEventListener('blur', clearKeys)
       el.removeEventListener('wheel', wheel)
       window.removeEventListener('keydown', key, true)
       window.removeEventListener('keyup', key)
@@ -432,6 +465,8 @@ export function Stage({
     )
       return
     e.preventDefault()
+    t.highlight(undefined)
+    measureEdges(false)
     ;(document.activeElement as HTMLElement)?.blur()
     const el = e.target as Element,
       x = e.clientX,
@@ -714,6 +749,12 @@ export function Stage({
     if (!e.isPrimary) return
     if (!g) {
       if (!end && !space && board.current?.contains(e.target as Element)) wire.move(e)
+      if (!end && tool === 'select' && !space && !preview && !typing && !t.menu) {
+        const hit = (e.target as Element).closest('[data-layer]')?.getAttribute('data-layer') ?? ''
+        const hovered = hit ? pickLayer(doc, hit, t.ids, e.ctrlKey || e.metaKey) : undefined
+        if (hovered !== t.hover) t.highlight(hovered)
+        if (e.altKey !== measure) measureEdges(e.altKey)
+      }
       return
     }
     const dx = round((e.clientX - g.x) / z),
@@ -733,6 +774,7 @@ export function Stage({
       onPointerDown={start}
       onDoubleClick={doubleClick}
       onContextMenu={context}
+      onPointerLeave={() => t.highlight(undefined)}
       onPointerMove={(e) => track(e)}
       onPointerUp={(e) => track(e, true)}
       onPointerCancel={() => {
@@ -747,6 +789,25 @@ export function Stage({
       <div
         ref={board}
         className="board"
+        onDragOver={(e) => {
+          if (preview || !e.dataTransfer.types.includes(assetMime)) return
+          e.preventDefault()
+          e.dataTransfer.dropEffect = 'copy'
+          const b = e.currentTarget.getBoundingClientRect()
+          outlineDrop({ x: e.clientX - b.left, y: e.clientY - b.top })
+        }}
+        onDragLeave={(e) => {
+          if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget))
+            outlineDrop(undefined)
+        }}
+        onDrop={(e) => {
+          outlineDrop(undefined)
+          const kind = assetKind(e.dataTransfer.getData(assetMime))
+          if (!kind || kind === 'image' || preview) return
+          e.preventDefault()
+          const b = e.currentTarget.getBoundingClientRect()
+          insert(kind, { x: round((e.clientX - b.left) / z), y: round((e.clientY - b.top) / z) })
+        }}
         onPointerLeave={wire.leave}
         style={{ width: w, height: h, marginLeft: pan.x, marginTop: pan.y - 14 }}
       >
@@ -760,6 +821,11 @@ export function Stage({
           </button>
         )}
         <div className="drawing" ref={layer} />
+        {drop && (
+          <div className="asset-target">
+            <i style={{ left: drop.x, top: drop.y }} />
+          </div>
+        )}
         {!preview && tool === 'select' && !space && !doc.marks?.length && w >= 240 && h >= 128 && (
           <QuickInsert insert={insert} more={more} />
         )}
@@ -816,6 +882,16 @@ export function Stage({
                 update={update}
               />
             )}
+            {!sweep && !space && tool === 'select' && !gesture.current && (t.hover || measure) && (
+              <HoverOverlay
+                bounds={t.bounds.current}
+                ids={t.ids}
+                hover={t.hover}
+                measure={measure}
+                page={{ x: 0, y: 0, w: width, h: height }}
+                z={z}
+              />
+            )}
             {wire.guides}
             {draft && (
               <g transform={`translate(${draft[0] * z},${draft[1] * z})`} fill="none" stroke="currentColor">
@@ -848,61 +924,12 @@ export function Stage({
           </button>
         </div>
       )}
-      <div className="zoom float">
-        <button title="축소" onClick={() => magnify(0.8)}>
-          <Minus />
-        </button>
-        <DropdownMenu>
-          <DropdownMenuTrigger>
-            {Math.round(z * 100)}%<ChevronDown />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent>
-            {[0.5, 1, 1.5, 2, 3].map((v) => (
-              <DropdownMenuItem key={v} onSelect={() => magnify(v / z)}>
-                {v * 100}%
-              </DropdownMenuItem>
-            ))}
-            <DropdownMenuItem onSelect={reset}>
-              <Scan />
-              화면에 맞추기
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <button title="확대" onClick={() => magnify(1.25)}>
-          <Plus />
-        </button>
-        <i />
-        <button title="화면에 맞추기" onClick={reset}>
-          <Maximize />
-        </button>
-      </div>
-      {!preview && (
-        <div className="tools float">
-          {tools.map(([key, Icon, name]) => (
-            <button
-              key={key}
-              className={tool === key ? 'active' : ''}
-              title={
-                key === 'select'
-                  ? name + ' · Shift로 여러 개 선택 · Ctrl/⌘로 그룹 내부 선택 · 우클릭으로 메뉴 열기'
-                  : name
-              }
-              aria-label={name}
-              onClick={() => setTool(key)}
-            >
-              <Icon />
-            </button>
-          ))}
-          <i />
-          <button className="insert-trigger" title="오브젝트 추가 (I)" aria-label="오브젝트 추가" onClick={more}>
-            <Plus />
-            <span>추가</span>
-          </button>
-          <button title="격자 표시 전환" onClick={() => toggle(!grid)}>
-            <Grid2X2 />
-          </button>
-        </div>
-      )}
+      <ZoomMenu
+        host={zoomHost}
+        {...{ z, reset, magnify, preview, grid, toggle }}
+        focus={t.ids.length && !preview ? focusSelection : undefined}
+      />
+      {!preview && <Toolbar {...{ tool, setTool, more, help }} />}
     </div>
   )
 }

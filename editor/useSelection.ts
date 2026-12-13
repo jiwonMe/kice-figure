@@ -8,6 +8,7 @@ import {
   layersIn,
   pasteLayers,
   sameParent,
+  type LayerDrop,
   type LayerCommand,
 } from '../src/layer-selection'
 import { markPath, node, parent, type Document, type Update } from './model'
@@ -56,6 +57,7 @@ type Options = {
 type MenuSite = { x: number; y: number; under: string[]; editText?: () => void }
 
 export function useSelection({ doc, state, hidden, select, save, update, warn, cutWire }: Options) {
+  const [hover, highlight] = useState<string>()
   const [menu, open] = useState<MenuSite>()
   const copied = useRef<{ clip: ReturnType<typeof layerClipboard>; count: number } | undefined>(undefined)
   const bounds = useRef<LayerBounds>(new Map())
@@ -167,6 +169,11 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
     const result = editLayers(doc, ids, hidden, cmd)
     if (result) save(result.doc, layerSelection(result.doc, result.ids), result.hidden)
   }
+  function reorder(keys: string[], drop: LayerDrop) {
+    const result = editLayers(doc, keys, hidden, drop)
+    if (result) save(result.doc, layerSelection(result.doc, result.ids), result.hidden)
+    highlight(undefined)
+  }
   function run(cmd: Command) {
     try {
       perform(cmd)
@@ -200,6 +207,9 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
   return {
     ids,
     parts,
+    hover,
+    highlight,
+    reorder,
     select,
     choose,
     multi,

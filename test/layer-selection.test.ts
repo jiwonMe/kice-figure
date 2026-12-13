@@ -15,6 +15,7 @@ import {
   hiddenLayer,
 } from "../src/layer-selection.js";
 import {
+  edgeDistances,
   insideMarquee,
   snapLayerMotion,
   alignOffsets,
@@ -233,4 +234,33 @@ test("snapping is four screen pixels, Shift locks direction and Control or Comma
   assert.deepEqual([lock.dx, lock.dy, lock.lines.length], [20, 0, 1]);
   assert.deepEqual(snapLayerMotion(a, [b], 17, 7, 1, true, true), {dx: 17, dy: 0, lines: []});
   assert.deepEqual(snapLayerMotion(a, [b], 18, 28, 1, false, true), {dx: 18, dy: 28, lines: []});
+});
+
+test("a layer drop follows reverse paint order, moves a block and preserves hidden descendants", () => {
+  const before = figure(rect("a"), group([rect("inside")]), rect("b"), rect("c"), rect("d"));
+  const off = new Set(["1.0", "3"]);
+  const moved = editLayers(before, ["3", "1"], off, {target: "4", edge: "above"})!;
+  assert.deepEqual(contents(moved.doc), ["a", "b", "d", "group", "c"]);
+  assert.deepEqual(moved.ids, ["3", "4"]);
+  assert.deepEqual(moved.hidden, new Set(["3.0", "4"]));
+  const lower = editLayers(moved.doc, moved.ids, moved.hidden, {target: "0", edge: "below"})!;
+  assert.deepEqual(contents(lower.doc), ["group", "c", "a", "b", "d"]);
+  assert.deepEqual(lower.hidden, new Set(["0.0", "1"]));
+  assert.deepEqual(contents(before), ["a", "group", "b", "c", "d"]);
+  assert.equal(editLayers(before, ["2"], off, {target: "1.0", edge: "below"}), undefined);
+  assert.equal(editLayers(before, ["2"], off, {target: "3", edge: "below"}), undefined);
+  assert.equal(editLayers(before, ["2"], off, {target: "2", edge: "above"}), undefined);
+});
+
+test("Alt measurement uses edge gaps, projects diagonal separations and measures page margins", () => {
+  const a = {x: 10, y: 15, w: 20, h: 30};
+  const gaps = (b: typeof a) => edgeDistances(a, b).map((d) => Math.abs(d.start - d.end));
+  assert.deepEqual(gaps({x: 36, y: 15, w: 24, h: 30}), [6]);
+  assert.deepEqual(gaps({x: 0, y: 0, w: 120, h: 60}), [10, 90, 15, 15]);
+  assert.deepEqual(gaps({x: -12, y: 55, w: 18, h: 20}), [4, 10]);
+  assert.deepEqual(gaps(a), []);
+  assert.deepEqual(
+    edgeDistances(a, {x: 42, y: 50, w: 10, h: 6}).map((d) => d.guide),
+    [50, 42],
+  );
 });

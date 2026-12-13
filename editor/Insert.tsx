@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Beaker,
   Atom,
   ChartColumn,
+  ChevronRight,
   ChartLine,
   ChartScatter,
   Circle,
@@ -135,13 +136,69 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   electronShell: ['전자 껍질', Atom, '원자핵 이온 전자 배치 공유 결합 화학 electronShell'],
 }
 const sections: [string, Kind[]][] = [
+  ['기본 요소', ['rect', 'circle', 'rule', 'text', 'fraction', 'image']],
+  ['그래프와 표', ['bars', 'lineChart', 'scatter', 'stepPlot', 'signalPlot', 'table', 'radialDiagram', 'symbolLegend']],
+  ['도식과 과정', ['flowDiagram', 'flowCycle', 'setDiagram', 'intervalStrip', 'eventTimeline', 'contourDrawing']],
+  ['물리학', ['motionTrack', 'pendulum', 'apparatusScene', 'pulleyExperiment', 'scaleExperiment', 'soundExperiment', 'rayDiagram', 'opticalBench', 'fringePattern', 'wavefronts', 'statePath', 'circuit', 'railCircuit', 'chargedBodies', 'magneticMoments', 'fieldLines', 'inductionLoop', 'fieldDiagram']],
+  ['화학', ['molecule', 'electronShell', 'orbitalBoxes', 'pointCloud', 'energyLevels', 'spectrum', 'vesselSystem', 'beakers', 'glassware', 'manometer', 'crystalCell', 'latticeNetwork', 'particleScene']],
+  ['생명과학', ['pedigree', 'nerveDiagram', 'chromosomeSet', 'divisionTree', 'readingStrip', 'locusTrack', 'sarcomere', 'cladogram']],
+  ['지구과학', ['windField', 'oceanWave', 'orbitSystem', 'periodChart', 'tetrahedralNet', 'naturalSymbols']],
   ['지도', ['worldMap', 'koreaMap']],
-  ['그래프와 표', ['bars', 'lineChart', 'scatter', 'stepPlot', 'table']],
-  ['기본 요소', ['text', 'rect', 'circle', 'rule', 'image']],
-  ['수식과 도식', ['fraction', 'setDiagram']],
-  ['과학탐구', ['circuit', 'molecule', 'electronShell', 'pedigree', 'vesselSystem', 'beakers', 'orbitSystem', 'energyLevels', 'spectrum', 'motionTrack', 'soundExperiment', 'rayDiagram', 'opticalBench', 'fringePattern', 'wavefronts', 'oceanWave', 'statePath', 'apparatusScene', 'scaleExperiment', 'pulleyExperiment', 'contourDrawing', 'manometer', 'chargedBodies', 'magneticMoments', 'fieldLines', 'inductionLoop', 'symbolLegend', 'signalPlot', 'railCircuit', 'pendulum', 'nerveDiagram', 'chromosomeSet', 'intervalStrip', 'readingStrip', 'eventTimeline', 'locusTrack', 'sarcomere', 'cladogram', 'flowDiagram', 'flowCycle', 'divisionTree', 'crystalCell', 'latticeNetwork', 'tetrahedralNet', 'radialDiagram', 'pointCloud', 'orbitalBoxes', 'particleScene', 'periodChart', 'naturalSymbols', 'glassware', 'windField', 'fieldDiagram']],
 ]
-const quick: Kind[] = ['worldMap', 'koreaMap', 'bars', 'table', 'circuit', 'text']
+const normalize = (s:string)=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'')
+export const assetMime = 'application/x-figure-object'
+export function assetKind(raw:string):Kind | undefined {
+  return Object.hasOwn(items,raw)?raw as Kind:undefined
+}
+function matches(query:string) {
+  const q=normalize(query)
+  const results=sections.map(([title,kinds])=>({
+    title,
+    kinds:kinds.filter(k=>{
+      const [name,,keywords]=items[k]
+      return normalize([title,k,name,keywords].join(' ')).includes(q)
+    })
+  })).filter(s=>s.kinds.length)
+  if(q){
+    const exact=(k:Kind)=>[k,items[k][0]].some(s=>normalize(s)===q)
+    for(const row of results)row.kinds.sort((a,b)=>Number(exact(b))-Number(exact(a)))
+    results.sort((a,b)=>Number(exact(b.kinds[0]))-Number(exact(a.kinds[0])))
+  }
+  return results
+}
+export function Assets({insert}:{insert:Insert}){
+  const [query,set]=useState('')
+  const [closed,fold]=useState<Set<string>>(new Set())
+  const results=matches(query)
+  return <>
+    <div className="asset-search search"><Search/><Input placeholder="에셋 검색" type="search" value={query} onChange={e=>set(e.target.value)}
+      onKeyDown={e=>{
+        if(e.key==='Enter'&&!e.nativeEvent.isComposing&&results.length)insert(results[0].kinds[0])
+        if(e.key==='Escape')set('')
+      }}/></div>
+    <div className="asset-list scroll">
+      {results.map(({title,kinds})=>{
+        const expanded=!!query||!closed.has(title)
+        return <section key={title}>
+          <button className="asset-title" aria-expanded={expanded} onClick={()=>{
+            const next=new Set(closed)
+            if(expanded)next.add(title);else next.delete(title)
+            fold(next)
+          }}><ChevronRight/>{title}<small>{kinds.length}</small></button>
+          {expanded&&<div>{kinds.map(k=>{
+            const [name,Icon]=items[k]
+            return <button key={k} data-asset={k} title={name} draggable={k!=='image'} onClick={()=>insert(k)}
+              onDragStart={e=>{e.dataTransfer.effectAllowed='copy';e.dataTransfer.setData(assetMime,k)}}>
+              <Icon/><span>{name}</span>
+            </button>
+          })}</div>}
+        </section>
+      })}
+      {!results.length&&<p>일치하는 에셋이 없습니다.</p>}
+    </div>
+  </>
+}
+const quick: Kind[] = ['bars', 'table', 'flowDiagram', 'circuit', 'molecule', 'worldMap']
 
 export function QuickInsert({ insert, more }: { insert: Insert; more: () => void }) {
   return (
@@ -167,16 +224,11 @@ export function QuickInsert({ insert, more }: { insert: Insert; more: () => void
 
 export function InsertDialog({ insert, close }: { insert: Insert; close: () => void }) {
   const [query, setQuery] = useState('')
-  const normalize = (s: string) => s.toLowerCase().replace(/\s/g, '')
-  const results = sections
-    .map(([title, kinds]) => ({
-      title,
-      kinds: kinds.filter((k) => {
-        const [name, , keywords] = items[k]
-        return normalize([title, name, keywords].join(' ')).includes(normalize(query))
-      }),
-    }))
-    .filter((s) => s.kinds.length)
+  const results=matches(query)
+  const [active,pick]=useState(0)
+  const choices=results.flatMap(s=>s.kinds)
+  const list=useRef<HTMLDivElement>(null)
+  useEffect(()=>{list.current?.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})},[active,query])
   return (
     <Dialog open onOpenChange={(v) => !v && close()}>
       <DialogContent className="insert-dialog">
@@ -193,14 +245,18 @@ export function InsertDialog({ insert, close }: { insert: Insert; close: () => v
             autoFocus
             placeholder="오브젝트 검색"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {setQuery(e.target.value);pick(0)}}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.nativeEvent.isComposing && results.length)
-                insert(results[0].kinds[0])
+              if(e.nativeEvent.isComposing||!choices.length)return
+              if(e.key==='Enter')insert(choices[active])
+              if(['ArrowUp','ArrowDown'].includes(e.key)){
+                e.preventDefault()
+                pick((active+(e.key==='ArrowUp'?-1:1)+choices.length)%choices.length)
+              }
             }}
           />
         </div>
-        <div className="insert-list scroll">
+        <div ref={list} className="insert-list scroll">
           {results.map(({ title, kinds }) => (
             <section key={title}>
               <h3>{title}</h3>
@@ -208,7 +264,7 @@ export function InsertDialog({ insert, close }: { insert: Insert; close: () => v
                 {kinds.map((kind) => {
                   const [label, Icon] = items[kind]
                   return (
-                    <button key={kind} onClick={() => insert(kind)}>
+                    <button key={kind} aria-current={choices[active]===kind} onClick={() => insert(kind)}>
                       <Icon />
                       {label}
                     </button>
