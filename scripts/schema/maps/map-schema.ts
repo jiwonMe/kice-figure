@@ -1,3 +1,4 @@
+import {cardStyle} from "../diagrams/card-schema.js";
 import {worldProjections, mapGlyphs, areaEdges} from "../../../src/maps/world-types.js";
 import {id as nonempty, inkPattern, positive, number, flag, object} from "../diagram-schema.js";
 const ref = (name: string) => ({$ref: "#/definitions/" + name});
@@ -11,6 +12,7 @@ export function mapDefinitions() {
       lon: longitude,
       lat: {type: "number", minimum: -90, maximum: 90},
       label: {type: "string"},
+      card: cardStyle,
       dx: number,
       dy: number,
       leader: flag,
@@ -44,6 +46,7 @@ export function mapDefinitions() {
         pattern: inkPattern,
         value: number,
         label: {type: "string"},
+        card: cardStyle,
         dx: number,
         dy: number,
         fontSize: positive,

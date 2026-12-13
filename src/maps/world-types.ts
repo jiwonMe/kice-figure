@@ -1,3 +1,4 @@
+import type {CardStyle} from "../diagrams/card-types.js";
 import type {MapClasses, MapRegion} from "./map-regions.js";
 
 export const worldProjections = [
@@ -45,6 +46,7 @@ export interface MapPin {
   lon: number;
   lat: number;
   label: string;
+  card?: CardStyle;
   dx?: number;
   dy?: number;
   leader?: boolean;

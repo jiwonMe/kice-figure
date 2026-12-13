@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useLayoutEffect, useState, type PointerEvent, type MouseEvent } from 'react'
 import { ContextMenu } from 'radix-ui'
 import { koreaMap } from '../../src/maps/korea-map'
+import { cardViewport } from '../../src/maps/card-edit'
 import { locationAt } from '../../src/maps/world-projection'
 import { worldMap } from '../../src/maps/world-map'
 import { fontOf, mapRound, moveMap, type MapPoint } from '../../src/maps/map-edit'
@@ -59,7 +60,8 @@ export function MapCanvas({ s }: { s: Studio }) {
   const view = preview ?? m
   const fast = s.zooming || !!(preview && g?.target.part === 'pan')
   const multiple = (e: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }) => modifier(e) || s.additive
-  const edit = s.byId.get(s.editId)
+  const editingBadge = s.editId.startsWith('badge:')
+  const edit = s.byId.get(editingBadge ? s.editId.slice(6) : s.editId)
   const scope = !print && !fast && !preview
   const box = g && spot ? marquee(g.at, spot) : undefined
   const hover = s.hover && s.byId.get(s.hover)
@@ -84,15 +86,16 @@ export function MapCanvas({ s }: { s: Studio }) {
     show(undefined)
     point(undefined)
   }
+  const { w: fitWidth, h: fitHeight } = cardViewport(m, s.items)
   useLayoutEffect(() => {
     const target = host.current!
     const observer = new ResizeObserver(() => {
-      const scale = Math.min(target.clientWidth / m.width, target.clientHeight / m.height)
+      const scale = Math.min(target.clientWidth / fitWidth, target.clientHeight / fitHeight)
       if (scale > 0 && Number.isFinite(scale)) fit(scale)
     })
     observer.observe(target)
     return () => observer.disconnect()
-  }, [m.width, m.height])
+  }, [fitWidth, fitHeight])
   useEffect(() => {
     let timer = 0
     const el = svg.current!
@@ -250,7 +253,9 @@ export function MapCanvas({ s }: { s: Studio }) {
                 role="application"
                 aria-label="지도 캔버스"
                 tabIndex={0}
-                style={{ overflow: m.type === 'koreaMap' ? 'visible' : 'hidden' }}
+                style={{
+                  overflow: m.type === 'koreaMap' || s.items.some((q) => q.row.card) ? 'visible' : 'hidden',
+                }}
                 viewBox={'0 0 ' + m.width + ' ' + m.height}
                 onPointerDown={down}
                 onPointerMove={move}
@@ -264,9 +269,12 @@ export function MapCanvas({ s }: { s: Studio }) {
                 onDoubleClick={(e) => {
                   if (print || tool !== 'select') return
                   const { id, part } = hit(e.target)
-                  if ((part === 'label' || part === 'region' || part === 'point') && s.byId.has(id)) {
+                  if (
+                    (part === 'label' || part === 'region' || part === 'point' || part === 'cardBadge') &&
+                    s.byId.has(id)
+                  ) {
                     s.select([id])
-                    s.edit(id)
+                    s.edit(part === 'cardBadge' ? 'badge:' + id : id)
                   }
                 }}
               >
@@ -303,7 +311,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                   />
                 )}
               </svg>
-              {edit && <InlineLabel key={edit.id} s={s} item={edit} z={zf} />}
+              {edit && <InlineLabel key={s.editId} badge={editingBadge} s={s} item={edit} z={zf} />}
             </div>
           </ContextMenu.Trigger>
           {!print && <Context s={s} />}

@@ -14,6 +14,9 @@ export interface CardStyle {
   stroke?: string;
   strokeWidth?: number;
   corner?: number;
+  /** The leader is attached to the card and follows its size. */
+  connector?: "line" | "dashed" | "wedge";
+  tailWidth?: number;
   /** A separate, editable numbered disc near the upper left corner. */
   badge?: string;
   badgeX?: number;

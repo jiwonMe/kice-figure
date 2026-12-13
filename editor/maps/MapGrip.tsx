@@ -69,6 +69,16 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
         </>
       )
     }
+    case 'cardWidth':
+      return <TrackGrip />
+    case 'cardBadge':
+      return (
+        <>
+          <circle r={Math.max(w + 2, 10)} className="handle-target" />
+          <circle r={w + 2} className="part-line" />
+          <path className="part-detail part-line" d={`M-${w + 6},-4v8m-3,-8v8`} />
+        </>
+      )
     case 'rx':
     case 'ry':
       return (

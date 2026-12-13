@@ -1,7 +1,9 @@
+import { linkCards } from '../../src/maps/card-edit'
 import { ContextMenu } from 'radix-ui'
 import {
   Eraser,
   Grab,
+  MessageSquareText,
   ListOrdered,
   MapPinPlus,
   Minus,
@@ -103,6 +105,8 @@ export function Context({ s }: { s: Studio }) {
         {s.ids.length > 0 && (
           <>
             {id && s.byId.has(id) && item(PenLine, '기호 편집', () => s.edit(id), 'Enter')}
+            {s.ids.some((k) => s.byId.get(k) && !s.byId.get(k)?.row.card) &&
+              item(MessageSquareText, '설명 카드 연결', () => s.change(linkCards(s.m, s.items, s.ids)))}
             {item(ListOrdered, '선택 순서로 기호 넣기', () => s.mark())}
             {s.regions.length > 0 && !s.points.length && item(Type, '지명 넣기', () => s.mark(s.ids, 'name'))}
             {s.regions.length > 0 && item(Pipette, '회색 음영', () => s.style({ fill: '#c4c4c4' }))}

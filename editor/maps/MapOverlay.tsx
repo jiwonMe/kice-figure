@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, useState } from 'react'
+import { cardLayout } from '../../src/diagrams/card-layout'
 import { changeLabels, labelBox, legendBox, scaleBox, type MapItem } from '../../src/maps/map-labels'
 import { koreaLayout } from '../../src/maps/korea-map'
 import { insetTitle } from '../../src/maps/korea-geography'
@@ -54,7 +55,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
   const selected = new Set(s.ids)
   const attention = (q: MapItem) => selected.has(q.id) || hover === q.id
   const anchors = items.filter((q) => q.pin || (attention(q) && q.row.label))
-  const labels = items.filter((q) => q.row.label)
+  const labels = items.filter((q) => q.row.label || q.row.card)
   return (
     <g>
       {anchors.map((q) => {
@@ -117,6 +118,46 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
           />
         )
       })}
+      {tool === 'select' &&
+        labels.filter(attention).map((q) => {
+          const c = q.row.card
+          if (!c) return null
+          const b = labelBox(q),
+            { badge } = cardLayout(c, q.row.label ?? '', q.size)
+          return (
+            <g key={'card' + q.id} className="ms-grips">
+              <rect
+                data-ms="cardWidth"
+                data-key={q.id}
+                cursor="ew-resize"
+                x={b.x + b.width - 3 * u}
+                y={b.y + b.height / 2 - 7 * u}
+                width={6 * u}
+                height={14 * u}
+                fill="white"
+                rx={3 * u}
+                stroke="var(--ms-blue)"
+                strokeWidth={1.5 * u}
+              >
+                <title>카드 너비 · Alt 양쪽</title>
+              </rect>
+              {badge && (
+                <circle
+                  data-ms="cardBadge"
+                  data-key={q.id}
+                  cursor="move"
+                  cx={q.x + q.dx + badge.x}
+                  cy={q.y + q.dy + badge.y}
+                  r={badge.r + 2 * u}
+                  style={{ fill: 'transparent', stroke: 'var(--ms-blue)' }}
+                  strokeWidth={1.5 * u}
+                >
+                  <title>번호 위치 · Shift 모서리 맞춤</title>
+                </circle>
+              )}
+            </g>
+          )
+        })}
       {tool !== 'route' && anchors.filter(attention).map((q) => <AreaGrips key={q.id} q={q} u={u} />)}
       {mode === 'proof' &&
         labels
@@ -205,8 +246,10 @@ export function MapFurniture({ m, u }: { m: MapMark; u: number }) {
     </g>
   )
 }
-export function InlineLabel({ s, item, z }: { s: Studio; item: MapItem; z: number }) {
-  const original = item.row.label ?? ''
+export function InlineLabel({ s, item, z, badge }: { s: Studio; item: MapItem; z: number; badge: boolean }) {
+  const card = item.row.card
+  const disc = badge && card ? cardLayout(card, item.row.label ?? '', item.size).badge : undefined
+  const original = (badge ? card?.badge : item.row.label) ?? ''
   const [text, draft] = useState(original)
   const input = useRef<HTMLTextAreaElement>(null)
   const done = useRef(false)
@@ -217,10 +260,12 @@ export function InlineLabel({ s, item, z }: { s: Studio; item: MapItem; z: numbe
   function finish(accept: boolean) {
     if (done.current) return
     done.current = true
-    const label = item.pin ? text.replace(/\n/g, ' ') : text
+    const label = text
     if (accept && label !== original)
       s.change(
-        changeLabels(s.m, [item.id], () => ({ label })),
+        changeLabels(s.m, [item.id], () =>
+          badge && card ? { card: { ...card, badge: label || undefined } } : { label },
+        ),
         [item.id],
       )
     s.edit('')
@@ -234,14 +279,14 @@ export function InlineLabel({ s, item, z }: { s: Studio; item: MapItem; z: numbe
   )
   return (
     <textarea
-      aria-label="지도 기호 편집"
+      aria-label={badge ? '지도 카드 번호 편집' : '지도 기호 편집'}
       className="ms-label-editor"
       ref={input}
       value={text}
       rows={Math.max(1, text.split('\n').length)}
       style={{
-        left: (item.x + item.dx) * z,
-        top: (item.y + item.dy) * z,
+        left: (item.x + item.dx + (disc?.x ?? 0)) * z,
+        top: (item.y + item.dy + (disc?.y ?? 0)) * z,
         width: w,
         fontSize: Math.max(13, item.size * z),
         lineHeight: 1.12,
@@ -254,7 +299,7 @@ export function InlineLabel({ s, item, z }: { s: Studio; item: MapItem; z: numbe
         if (e.key === 'Escape') {
           e.preventDefault()
           finish(false)
-        } else if (e.key === 'Enter' && (!e.shiftKey || item.pin)) {
+        } else if (e.key === 'Enter' && (!e.shiftKey || badge)) {
           e.preventDefault()
           finish(true)
         }

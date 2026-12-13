@@ -1,6 +1,8 @@
 import {type MapObject} from "./map-places.js";
 import {groundPoint, mapRound, moveMap, roundDistance, type MapPoint} from "./map-edit.js";
-import {nudgeLabels, pinIndex, type MapBox} from "./map-labels.js";
+import {cardLayout} from "../diagrams/card-layout.js";
+import {rowsOf, fontOf} from "./map-edit.js";
+import {changeLabels, nudgeLabels, pinIndex, type MapBox} from "./map-labels.js";
 import {routeGrip} from "./world-routes.js";
 import {mapProjection} from "./world-map.js";
 import {koreaLayout} from "./korea-map.js";
@@ -8,6 +10,8 @@ export type MapPart =
   | "region"
   | "pan"
   | "label"
+  | "cardWidth"
+  | "cardBadge"
   | "bend"
   | "point"
   | "rx"
@@ -41,11 +45,31 @@ export function dragMap(
   const {id, part} = hit;
   let dx = b.x - a.x,
     dy = b.y - a.y;
-  if (shift && !["corner", "rotate", "rx", "ry", "bend"].includes(part)) {
+  if (shift && !["corner", "rotate", "rx", "ry", "bend", "cardBadge"].includes(part)) {
     if (Math.abs(dx) > Math.abs(dy)) dy = 0;
     else dx = 0;
   }
   if (part === "pan") return moveMap(m, a, {x: a.x + dx, y: a.y + dy});
+  if (part === "cardWidth" || part === "cardBadge") {
+    const q = m.type === "worldMap" && pinIndex(id) >= 0 ? m.pins?.[pinIndex(id)] : rowsOf(m).find((q) => q.id === id);
+    if (!q?.card) return m;
+    const c = q.card,
+      fs = q.fontSize ?? fontOf(m);
+    const {width, height, badge} = cardLayout(c, q.label ?? "", fs);
+    if (part === "cardBadge" && badge)
+      return changeLabels(m, [id], () => ({
+        card: {
+          ...c,
+          badgeX: mapRound(shift ? (dx + badge.x > 0 ? width : 0) : badge.x + width / 2 + dx),
+          badgeY: mapRound(shift ? (dy + badge.y > 0 ? height : 0) : badge.y + height / 2 + dy),
+        },
+      }));
+    const w = mapRound(Math.max(fs * 2, width + dx * (alt ? 2 : 1)));
+    return changeLabels(m, [id], () => ({
+      card: {...c, width: w},
+      dx: mapRound((q.dx ?? 0) + (alt ? 0 : (w - width) / 2)),
+    }));
+  }
   if (part === "label") return nudgeLabels(m, ids.includes(id) ? ids : [id], dx, dy, !alt);
   const move = (p: MapPoint) => ({x: mapRound(p.x + dx), y: mapRound(p.y + dy)});
   if (part === "legend" && m.classes?.legend) {

@@ -1,3 +1,4 @@
+import { cardLayout } from '../../src/diagrams/card-layout'
 import { koreaPaths, koreaLayout } from '../../src/maps/korea-map'
 import { insetTitle } from '../../src/maps/korea-geography'
 import { routeGrip } from '../../src/maps/world-routes'
@@ -129,7 +130,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
     }
   }
   const rows = rowsOf(m)
-    .filter((r) => r.label)
+    .filter((r) => r.label || r.card)
     .map((r) => r.id)
   const paths = !rows.length ? [] : m.type === 'koreaMap' ? koreaPaths(m) : worldPaths(m, rows)
   const items = mapItems(m, paths)
@@ -178,17 +179,43 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       }
     }
   for (const entry of items) {
-    if (!entry.row.label) continue
+    if (!entry.row.label && !entry.row.card) continue
+    const text = entry.row.label ?? ''
     const b = labelBox(entry)
     grip(
       'label',
       entry.id,
       center(b),
-      entry.row.label + ' 라벨',
+      (text || '설명 카드') + ' 라벨',
       '끌어서 이동 · 더블클릭해 수정 · Alt 자동 지시선 끄기',
       '↔ ' + f(entry.dx) + '  ↕ ' + f(entry.dy),
       { width: b.width, height: b.height, dx: entry.dx, dy: entry.dy },
     )
+    if (entry.row.card) {
+      const tag = entry.row.card.badge || text.slice(0, 15)
+      const { badge } = cardLayout(entry.row.card, text, entry.size)
+      const q = center(b)
+      grip(
+        'cardWidth',
+        entry.id,
+        { x: b.x + b.width, y: q.y },
+        tag + ' 카드 너비',
+        '상자 오른쪽을 끌어 줄 바꿈 · Alt 양쪽',
+        f(b.width),
+        {},
+        'ew-resize',
+      )
+      if (badge)
+        grip(
+          'cardBadge',
+          entry.id,
+          { x: q.x + badge.x, y: q.y + badge.y },
+          tag + ' 카드 번호',
+          '번호 이동 · Shift 모서리 맞춤',
+          tag,
+          { width: badge.r },
+        )
+    }
   }
   grip(
     'frame',

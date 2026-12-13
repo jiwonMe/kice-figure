@@ -12,6 +12,8 @@ const fields = {
   stroke: id,
   strokeWidth: distance,
   corner: distance,
+  connector: {enum: ["line", "dashed", "wedge"]},
+  tailWidth: positive,
   badge: text,
   badgeX: number,
   badgeY: number,

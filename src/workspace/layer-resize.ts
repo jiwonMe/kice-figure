@@ -17,7 +17,7 @@ const common = lengths(
 const guides = "baseline extension lead";
 const dashes = lengths("dash guideDash breakDash ropeDash");
 const units: Record<string, [number, number | undefined, Set<string>]> = {
-  examCard: [18, 1, lengths("paddingX paddingY badgeRadius badgeX badgeY blankWidth")],
+  examCard: [18, 1, lengths("paddingX paddingY badgeRadius badgeX badgeY blankWidth tailWidth")],
   symbolLegend: [21, undefined, lengths("size spacing indent separatorAt paddingX paddingY")],
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length dashOffset")],

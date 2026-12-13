@@ -45423,6 +45423,17 @@
           "type": "number",
           "minimum": 0
         },
+        "connector": {
+          "enum": [
+            "line",
+            "dashed",
+            "wedge"
+          ]
+        },
+        "tailWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
         "badge": {
           "type": "string"
         },
@@ -75639,6 +75650,97 @@
               "label": {
                 "type": "string"
               },
+              "card": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "paddingX": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "paddingY": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "leading": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "wrap": {
+                    "type": "boolean"
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "corner": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "connector": {
+                    "enum": [
+                      "line",
+                      "dashed",
+                      "wedge"
+                    ]
+                  },
+                  "tailWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "badge": {
+                    "type": "string"
+                  },
+                  "badgeX": {
+                    "type": "number"
+                  },
+                  "badgeY": {
+                    "type": "number"
+                  },
+                  "badgeRadius": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "badgeFill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "badgeColor": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "blankWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "width"
+                ]
+              },
               "dx": {
                 "type": "number"
               },
@@ -75969,6 +76071,97 @@
               "label": {
                 "type": "string"
               },
+              "card": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "paddingX": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "paddingY": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "leading": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "wrap": {
+                    "type": "boolean"
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "corner": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "connector": {
+                    "enum": [
+                      "line",
+                      "dashed",
+                      "wedge"
+                    ]
+                  },
+                  "tailWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "badge": {
+                    "type": "string"
+                  },
+                  "badgeX": {
+                    "type": "number"
+                  },
+                  "badgeY": {
+                    "type": "number"
+                  },
+                  "badgeRadius": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "badgeFill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "badgeColor": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "blankWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "width"
+                ]
+              },
               "dx": {
                 "type": "number"
               },
@@ -76241,6 +76434,97 @@
               },
               "label": {
                 "type": "string"
+              },
+              "card": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "paddingX": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "paddingY": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "leading": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "wrap": {
+                    "type": "boolean"
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "corner": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "connector": {
+                    "enum": [
+                      "line",
+                      "dashed",
+                      "wedge"
+                    ]
+                  },
+                  "tailWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "badge": {
+                    "type": "string"
+                  },
+                  "badgeX": {
+                    "type": "number"
+                  },
+                  "badgeY": {
+                    "type": "number"
+                  },
+                  "badgeRadius": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "badgeFill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "badgeColor": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "blankWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "width"
+                ]
               },
               "dx": {
                 "type": "number"

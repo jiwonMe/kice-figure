@@ -202,6 +202,10 @@ export function mapGuidance(
       field +
         ' 각 행에 pattern:{"kind":"hatch","spacing":6,"angle":45,"size":1}을 넣으면 실제 영역 내부만 빗금 처리된다. 점 무늬는 kind="dots", size는 점 반지름이다. 무늬마다 선·점을 낱개로 추가하지 않는다.',
     );
+  if (/번호|단서|설명상자|설명카드|설명문|답란|빈칸|행적|연표|사건을/.test(query))
+    notes.push(
+      '지도 설명은 지점 또는 지역 행에 label,dx,dy,leader:true,card:{"width":136,"corner":6,"badge":"1"}을 붙인다. dx,dy는 종이 위 카드 중심까지의 거리다. card.connector는 line, dashed, wedge(말풍선) 중 선택한다. label 안 [[(가)]]는 사각 답란이며 여러 줄도 된다.',
+    );
   if (/범례|견본/.test(query))
     notes.push(
       '독립 범례는 mapLegend 프리셋의 entries에 {"id":"K1","symbol":"swatch","text":"설명","fill":"#ddd","size":24,"height":14}처럼 쓴다. 지도와 같은 pattern도 복사할 수 있다.',

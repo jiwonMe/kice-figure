@@ -9,8 +9,16 @@ const chunks = (s: string) => s.match(/\[\[[^\]\n]*\]\]|\s+|[^\s\[]+|\[/gu) ?? [
 function textLines(text: string, size: number, c: CardStyle, available: number) {
   const lines: Line[] = [];
   const measure = (t: string) => printLabelWidth(t, size);
+  // An inset number shares the first line. Reserve its space even when
+  // the author drags it inside an existing card with automatic wrapping.
+  const r = c.badgeRadius ?? size * 0.63,
+    bx = c.badgeX ?? r * 0.27,
+    by = c.badgeY ?? 0;
+  const inset =
+    c.badge && by > r * 0.5 && by < (c.paddingY ?? size * 0.42) + size * 1.25 && bx >= 0 && bx < c.width * 0.35;
+  const first = inset ? Math.max(0, bx + r + size * 0.42 - (c.paddingX ?? size * 0.58)) : 0;
   for (const line of text.split(/\r?\n/)) {
-    let row: Line = {runs: [], width: 0};
+    let row: Line = {runs: [], width: lines.length ? 0 : first};
     function finish() {
       lines.push(row);
       row = {runs: [], width: 0};
@@ -48,19 +56,21 @@ function textLines(text: string, size: number, c: CardStyle, available: number) 
     }
     finish();
   }
-  return lines;
+  return {lines, first};
 }
 export function cardLayout(c: CardStyle, text: string, fs = 18) {
   const px = c.paddingX ?? fs * 0.58,
     py = c.paddingY ?? fs * 0.42;
   const leading = c.leading ?? fs * 1.3;
-  const lines = textLines(text, fs, c, Math.max(fs, c.width - 2 * px));
+  const {lines, first} = textLines(text, fs, c, Math.max(fs, c.width - 2 * px));
   const needed = lines.reduce((v, l) => Math.max(v, l.width), fs);
   const width = Math.max(c.width, 2 * px + needed);
   const lineHeights = lines.map((l) => (l.runs.some((v) => v.blank) ? fs * 1.31 : fs));
   const rows = lines.map((l, i) => ({
     ...l,
-    x: c.align === "center" ? -l.width / 2 : c.align === "right" ? width / 2 - px - l.width : -width / 2 + px,
+    x:
+      (i === 0 ? first : 0) +
+      (c.align === "center" ? -l.width / 2 : c.align === "right" ? width / 2 - px - l.width : -width / 2 + px),
     y: (i - (lines.length - 1) / 2) * leading,
   }));
   const height = Math.max(
@@ -70,6 +80,14 @@ export function cardLayout(c: CardStyle, text: string, fs = 18) {
   const r = c.badgeRadius ?? fs * 0.63;
   const badge = c.badge ? {x: -width / 2 + (c.badgeX ?? r * 0.27), y: -height / 2 + (c.badgeY ?? 0), r} : undefined;
   return {rows, fs, leading, width, height, px, py, badge};
+}
+
+/** Keep small badges usable when the radius has been customised. */
+export function placeCardBadge(c: CardStyle, fs: number, inside: boolean) {
+  const r = c.badgeRadius ?? fs * 0.63;
+  return inside
+    ? {badgeX: r + (c.paddingX ?? fs * 0.58), badgeY: Math.max(r, (c.paddingY ?? fs * 0.42) + fs * 0.5)}
+    : {badgeX: r * 0.27, badgeY: 0};
 }
 
 export function makeExamCard(x: number, y: number, unit = 1) {

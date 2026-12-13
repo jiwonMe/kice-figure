@@ -2,6 +2,7 @@ import {geoArea, geoBounds, geoPath} from "d3-geo";
 import {routeMarks} from "./world-routes.js";
 import {pinMarks} from "./world-symbols.js";
 import {mapPath} from "./map-path.js";
+import {MapCards} from "./map-cards.js";
 import {MapPatterns} from "./map-patterns.js";
 import {mapLegend, regionFill, regionLabel, validateRegions} from "./map-regions.js";
 import {feature, mesh} from "topojson-client";
@@ -164,6 +165,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
   outline(cached.land, m.landFill ?? "#ffffff");
   const labels: Mark[] = [];
   const patterns = new MapPatterns();
+  const cards = new MapCards();
   for (const [id, row] of validateRegions(m.countries ?? [], countryIds, m.classes)) {
     let matches = geo.countries.filter((f) => f.id === id);
     if (!matches.length && previewAtlas) matches = geography(topology).countries.filter((f) => f.id === id);
@@ -174,10 +176,11 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
         outline(d, fill ?? m.landFill ?? "#ffffff");
         patterns.add(d, row.pattern);
       }
-    if (row.label || row.radius) {
+    if (row.label || row.radius || row.card) {
       const largest = matches.sort((a, b) => path.area(b) - path.area(a))[0];
       const [x, y] = path.centroid(largest);
       if (Number.isFinite(x + y)) labels.push(...regionLabel(row, x, y, size));
+      cards.add(row, x, y, size);
     }
   }
   marks.push(...patterns.marks());
@@ -220,6 +223,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     const [x, y] = projection([pin.lon, pin.lat])!;
     if (x < 0 || y < 0 || x > width || y > height) continue;
     marks.push(...pinMarks(pin, x, y, size, ink));
+    cards.add(pin, x, y, size);
   }
   marks.push(...mapLegend(m.classes));
   if (sphere && m.frame !== false) outline(sphere, "transparent");
@@ -240,8 +244,8 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
   return {
     type: "group",
     ...(m.name && {name: m.name}),
-    clip: true,
+    clip: !cards.active,
     encode: {update: {x: val(m.x), y: val(m.y), width: val(width), height: val(height)}},
-    marks,
+    marks: cards.world(marks, width, height),
   };
 }

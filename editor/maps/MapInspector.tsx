@@ -21,6 +21,7 @@ import { rowsOf, fontOf, patchRows, mapRound } from '../../src/maps/map-edit'
 import { pinIndex, changeLabels } from '../../src/maps/map-labels'
 import type { MapRegion } from '../../src/maps/map-regions'
 import { RegionPattern } from './RegionPattern'
+import { MapCardPanel } from './MapCardPanel'
 import { PointStyle } from './WorldPointStyle'
 import { atCity } from '../../src/maps/world-cities'
 import { sequences, type Studio } from './useMapStudio'
@@ -227,7 +228,7 @@ function Labels({ s }: { s: Studio }) {
           </button>
         )}
       </h3>
-      {tag && (
+      {tag && !one?.row.card && (
         <LabelField
           label="선택 기호"
           placeholder="기호나 지명 입력"
@@ -235,6 +236,7 @@ function Labels({ s }: { s: Studio }) {
           change={(label) => s.change(changeLabels(m, ids, () => ({ label })))}
         />
       )}
+      <MapCardPanel s={s} />
       <div className="ms-row">
         <SymbolChoice s={s} />
         <button className="ms-primary" onClick={() => s.mark()} title="선택 순서대로 기호를 배치합니다">

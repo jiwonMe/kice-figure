@@ -5,25 +5,83 @@ import type {CardStyle, ExamCardMark} from "./card-types.js";
 import {cardLayout} from "./card-layout.js";
 
 type Label = {owner: object; key: "label" | "text"; text: string; fontSize: number; color?: string};
+// The ray from the centre may hit a rounded corner. Find the intersection
+// with the corner arc so even a transparent card has no line through its text.
+export function cardEdge(dx: number, dy: number, width: number, height: number, corner = 0) {
+  const u = Math.abs(dx),
+    v = Math.abs(dy),
+    rx = width / 2,
+    ry = height / 2;
+  if (u <= rx && v <= ry) return 1;
+  const t = Math.min(rx / u, ry / v);
+  const r = Math.min(corner, rx, ry),
+    a = rx - r,
+    b = ry - r;
+  if (u * t <= a || v * t <= b || !r) return t;
+  const d = u * u + v * v,
+    dot = a * u + b * v;
+  return (dot + Math.sqrt(Math.max(0, dot * dot - d * (a * a + b * b - r * r)))) / d;
+}
+
+function cardPointer(
+  p: DiagramPainter,
+  c: CardStyle,
+  at: DiagramPoint,
+  pointer: NonNullable<ExamCardMark["pointer"]>,
+  width: number,
+  height: number,
+  fs: number,
+  ink: string,
+  drawDot: boolean,
+) {
+  const {x, y} = at,
+    {x: dx, y: dy, radius = 3.25} = pointer;
+  const t = cardEdge(dx, dy, width, height, c.corner);
+  if (t >= 1) return;
+  const end = 1 - radius / Math.hypot(dx, dy);
+  if (drawDot && radius) p.circle(x + dx, y + dy, radius, 0, ink);
+  if (end <= t) return;
+  const vertical = Math.abs(dx) * height > Math.abs(dy) * width;
+  const half = (vertical ? height : width) / 2;
+  const room = half - Math.min(c.corner ?? 0, width / 2, height / 2);
+  if (c.connector === "wedge" && room > 0) {
+    const base = Math.min(2 * room, c.tailWidth ?? fs * 0.72);
+    const limit = room - base / 2;
+    const along = (vertical ? dy : dx) * t;
+    return {
+      x: dx * end,
+      y: dy * end,
+      at: limit ? Math.max(0, Math.min(1, 0.5 + along / (2 * limit))) : 0.5,
+      width: base,
+      bend: 0,
+    };
+  }
+  const sw = pointer.strokeWidth ?? 1.1;
+  p.line(
+    x + dx * end,
+    y + dy * end,
+    x + dx * t,
+    y + dy * t,
+    sw,
+    ink,
+    c.connector === "dashed" ? [2.4 * sw, 1.5 * sw] : undefined,
+  );
+}
+
 export function paintCard(
   p: DiagramPainter,
   c: CardStyle,
   at: DiagramPoint,
   label: Label,
   pointer?: ExamCardMark["pointer"],
+  wires?: DiagramPainter,
 ) {
   const {x, y} = at;
   const {rows, fs, width, height, badge} = cardLayout(c, label.text, label.fontSize);
   const ink = c.stroke ?? "#111111",
     sw = c.strokeWidth ?? 1;
-  if (pointer) {
-    const {x: dx, y: dy, radius = 3.25} = pointer;
-    if (Math.abs(dx) > width / 2 || Math.abs(dy) > height / 2) {
-      p.line(x + dx, y + dy, x, y, pointer.strokeWidth ?? 1.1, ink);
-      if (radius) p.circle(x + dx, y + dy, radius, 0, ink);
-    }
-  }
-  p.frame(x, y, {width, height, corner: c.corner}, sw, c.fill ?? "white", ink);
+  const tail = pointer ? cardPointer(wires ?? p, c, at, pointer, width, height, fs, ink, !wires) : undefined;
+  p.frame(x, y, {width, height, corner: c.corner, tail}, sw, c.fill ?? "white", ink);
   const start = p.marks.length;
   for (const row of rows) {
     let u = x + row.x;

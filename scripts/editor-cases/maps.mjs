@@ -43,6 +43,55 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapCards({page, wait, get, shot, drag, h}) {
+    await startMap(page, "세계 지도");
+    await input(page, "세계 지도 범위").selectOption({label: "동아시아"});
+    await choose(page, "도시");
+    await find(page, "Tokyo");
+    await find(page, "Seoul", "Control");
+    await wait(380);
+    await label(page, "pin:1").click({button: "right"});
+    await page.getByRole("menuitem", {name: "설명 카드 연결"}).click();
+    await wait(450);
+    const first = label(page, "pin:0");
+    await first.dblclick();
+    const area = input(page, "지도 기호 편집");
+    await area.fill("첫째 장소");
+    await area.press("End");
+    await area.press("Shift+Enter");
+    await area.pressSequentially("[[A]]");
+    await area.press("Enter");
+    await wait(360);
+    await first.click();
+    const grip = studio(page).locator('[data-ms="cardWidth"][data-key="pin:0"]');
+    await drag(grip, 40, 0);
+    await wait(400);
+    await input(page, "카드 지시선 모양").selectOption("wedge");
+    await choose(page, "번호 안쪽에");
+    await wait(280);
+    await studio(page).locator('[data-ms="cardBadge"][data-key="pin:0"]').dblclick();
+    const badge = input(page, "지도 카드 번호 편집");
+    await badge.fill("가");
+    await badge.press("Enter");
+    await wait(220);
+    await shot("map-cards");
+    await choose(page, "학생용");
+    await wait(270);
+    await shot("map-cards-print");
+    await result(page);
+    const m = await get();
+    assert.deepEqual(
+      m.pins.map((q) => q.card.badge),
+      ["가", "2"],
+    );
+    assert.equal(m.pins[0].label, "첫째 장소\n[[A]]");
+    assert.equal(m.pins[0].card.connector, "wedge");
+    assert.ok(m.pins[0].card.badgeX > 10 && m.pins[0].card.badgeY > 10);
+    assert.ok(m.pins[0].card.width > m.pins[1].card.width);
+    await drag(h("가 카드 너비"), 30, 0);
+    assert.ok((await get()).pins[0].card.width > m.pins[0].card.width);
+    await shot("map-cards-stage");
+  },
   async mapRoute({page, wait, drag, h, shot, get}) {
     await startMap(page, "세계 지도");
     await choose(page, "경로 그리기");

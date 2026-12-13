@@ -1,3 +1,4 @@
+import type {CardStyle} from "../diagrams/card-types.js";
 import type {InkPattern} from "../drawing/pattern-motifs.js";
 import {bindText} from "../print/text-source.js";
 import type {Mark} from "vega";
@@ -8,6 +9,7 @@ export interface MapRegion {
   pattern?: InkPattern;
   value?: number;
   label?: string;
+  card?: CardStyle;
   dx?: number;
   dy?: number;
   fontSize?: number;
@@ -73,7 +75,7 @@ export function regionLabel(r: MapRegion, x: number, y: number, defaultSize: num
         },
       },
     });
-  if (!r.label) return out;
+  if (!r.label || r.card) return out;
   const lines = r.label.split("\n");
   if (r.leader) {
     const distance = Math.hypot(dx, dy);

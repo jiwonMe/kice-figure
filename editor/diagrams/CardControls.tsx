@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Toggle } from 'dialkit'
 import { RectangleHorizontal, RotateCcw } from 'lucide-react'
-import { cardLayout } from '../../src/diagrams/card-layout'
+import { cardLayout, placeCardBadge } from '../../src/diagrams/card-layout'
 import type { ExamCardMark } from '../../src/diagrams/card-types'
 import { controls, type ScienceProps } from '../properties/ScienceFields'
 import { Section } from '../properties/PropertyControls'
@@ -43,7 +43,7 @@ export function CardBody({ text, change }: { text: string; change: (v: string) =
 }
 export function CardControls(props: ScienceProps<ExamCardMark>) {
   const m = props.mark
-  const { text, set, clear, choose, num, toggle } = controls(props)
+  const { text, set, clear, choose, num, toggle, change } = controls(props)
   const { fs, leading, px, py, width, height, badge } = cardLayout(m, m.text, m.fontSize)
   const content = (
     <Section name="설명 카드">
@@ -86,6 +86,10 @@ export function CardControls(props: ScienceProps<ExamCardMark>) {
         />
         {m.badge != null && (
           <>
+            <div className="science-row">
+              <button onClick={() => change({ ...m, ...placeCardBadge(m, fs, false) })}>번호 모서리에</button>
+              <button onClick={() => change({ ...m, ...placeCardBadge(m, fs, true) })}>번호 안쪽에</button>
+            </div>
             {text(['badge'], '번호')}
             {num(['badgeRadius'], '번호 반경', badge?.r ?? fs * 0.63, 0.1, 140)}
             {text(['badgeFill'], '번호 배경색', '#111111')}
@@ -100,7 +104,10 @@ export function CardControls(props: ScienceProps<ExamCardMark>) {
         {m.pointer && (
           <>
             {num(['pointer', 'radius'], '지점 크기', 3.25, 0, 80)}
-            {num(['pointer', 'strokeWidth'], '지시선 굵기', 1.1, 0.1, 30)}
+            {choose(['connector'], '지시선 모양', { line: '실선', dashed: '점선', wedge: '말풍선' })}
+            {m.connector === 'wedge'
+              ? num(['tailWidth'], '꼬리 너비', fs * 0.72, 0.1, 400)
+              : num(['pointer', 'strokeWidth'], '지시선 굵기', 1.1, 0.1, 30)}
             {num(['pointer', 'x'], '지시점 X', 0, -4000, 4000)}
             {num(['pointer', 'y'], '지시점 Y', 0, -4000, 4000)}
             <p className="science-help">

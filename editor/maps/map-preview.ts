@@ -43,14 +43,22 @@ export function paint(parent: SVGElement, marks: Mark[]) {
     if (mark.type === 'group') {
       // DiagramPainter encodes a projected polygon as one JSON string.
       // Accept that literal only, never arbitrary Vega expressions.
-      const clip = mark.clip as { path?: { signal?: unknown } } | undefined
-      const signal = clip?.path?.signal
-      if (typeof signal !== 'string' || signal[0] !== '"') continue
       let d: unknown
-      try {
-        d = JSON.parse(signal)
-      } catch {
-        continue
+      if (mark.clip === true) {
+        const bounds = mark.encode?.update as Record<string, { value: number }>
+        const w = bounds?.width?.value,
+          h = bounds?.height?.value
+        if (!Number.isFinite(w + h)) continue
+        d = 'M0,0L' + w + ',0L' + w + ',' + h + 'L0,' + h + 'Z'
+      } else {
+        const clip = mark.clip as { path?: { signal?: unknown } } | undefined
+        const signal = clip?.path?.signal
+        if (typeof signal !== 'string' || signal[0] !== '"') continue
+        try {
+          d = JSON.parse(signal)
+        } catch {
+          continue
+        }
       }
       if (typeof d !== 'string' || !/^M[MLZ0-9., +e-]+$/i.test(d)) continue
       gradients ??= document.createElementNS(ns, 'defs')
@@ -117,7 +125,7 @@ export function paint(parent: SVGElement, marks: Mark[]) {
         else el.removeAttribute('transform')
         attr(el, 'font-size', enc.fontSize.value)
         attr(el, 'dominant-baseline', 'central')
-        attr(el, 'font-family', enc.font ? 'Times New Roman, serif' : 'sans-serif')
+        attr(el, 'font-family', enc.font?.value === 'kice:math' ? 'Times New Roman, serif' : 'sans-serif')
         attr(el, 'text-anchor', enc.align?.value === 'center' ? 'middle' : 'start')
         const text = String(enc.text.value)
         if (el.textContent !== text) el.textContent = text
@@ -173,6 +181,8 @@ export function mapPreview(svg: SVGSVGElement, id: string, original: MapMark) {
           m.centerLatitude !== original.centerLatitude ||
           m.offsetX !== original.offsetX ||
           m.clipAngle !== original.clipAngle ||
+          m.millerFactor !== original.millerFactor ||
+          m.seam !== original.seam ||
           m.parallel !== original.parallel ||
           m.centralMeridian !== original.centralMeridian ||
           m.scale !== original.scale ||
@@ -186,7 +196,7 @@ export function mapPreview(svg: SVGSVGElement, id: string, original: MapMark) {
         attr(el, 'y', m.y)
         attr(el, 'width', m.width)
         attr(el, 'height', m.height)
-        el.style.overflow = m.type === 'worldMap' ? 'hidden' : 'visible'
+        el.style.overflow = lowered.clip === true ? 'hidden' : 'visible'
         attr(el, 'viewBox', `0 0 ${m.width} ${m.height}`)
         paint(el.firstElementChild as SVGGElement, lowered.marks ?? [])
       }

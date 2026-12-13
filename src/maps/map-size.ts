@@ -1,3 +1,4 @@
+import {scaledCard} from "./map-cards.js";
 import type {MapObject} from "./map-places.js";
 
 // Only paper lengths change when sizing a finished plate. Countries, projected
@@ -23,6 +24,7 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
   for (const r of (m.type === "worldMap" ? m.countries : m.regions) ?? []) {
     for (const key of ["dx", "dy", "radius", "fontSize", "haloWidth", "leaderWidth"] as const)
       if (r[key] != null) r[key] = px(r[key]);
+    if (r.card) r.card = scaledCard(r.card, px);
     if (r.pattern) {
       const pat = {...r.pattern};
       pat.size ??= 1;
@@ -30,7 +32,7 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
         if (pat[prop] != null) pat[prop] = px(pat[prop]);
       r.pattern = pat;
     }
-    if (r.leader && r.leaderWidth === undefined) r.leaderWidth = px(0.85);
+    if ((r.leader || r.card) && r.leaderWidth === undefined) r.leaderWidth = px(0.85);
   }
   if (m.type === "koreaMap") {
     for (const box of m.insets ?? []) {
@@ -68,7 +70,8 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     for (const pin of m.pins ?? []) {
       for (const key of ["fontSize", "haloWidth", "leaderWidth"] as const)
         if (pin[key] != null) pin[key] = px(pin[key]);
-      if (pin.leader && pin.leaderWidth == null) pin.leaderWidth = px(0.85);
+      if (pin.card) pin.card = scaledCard(pin.card, px);
+      if ((pin.leader || pin.card) && pin.leaderWidth == null) pin.leaderWidth = px(0.85);
       if (pin.dx != null) pin.dx = px(pin.dx);
       pin.dy = px(pin.dy ?? -18);
       if (pin.area) {

@@ -1,0 +1,72 @@
+import {cardLayout} from "../diagrams/card-layout.js";
+import {mapRound} from "./map-edit.js";
+import {changeLabels, labelBox, type LabelChange, type MapItem} from "./map-labels.js";
+import type {MapObject} from "./map-places.js";
+import type {CardStyle} from "../diagrams/card-types.js";
+
+// Order determines badge numbers. Position by geographic order separately,
+// so numbering a westbound journey does not cross all the leader lines.
+export function linkCards(m: MapObject, items: MapItem[], ids: string[], reflow = false) {
+  const index = new Map(ids.map((id, i) => [id, i]));
+  const targets = items.filter((q) => index.has(q.id));
+  if (!targets.length) return m;
+  const rows = new Map<string, LabelChange>();
+  const top = targets.filter((q) => q.y < m.height / 2).sort((a, b) => a.x - b.x);
+  const bottom = targets.filter((q) => q.y >= m.height / 2).sort((a, b) => a.x - b.x);
+  for (const list of [top, bottom])
+    list.forEach((q, i) => {
+      if (q.row.card && !reflow) return;
+      const s = q.size;
+      const width = Math.max(s * 4, Math.min(s * 9.8, (m.width - s * 1.5) / Math.max(2, list.length) - s * 0.75));
+      const card = {
+        width: mapRound(width),
+        corner: mapRound(0.42 * s),
+        strokeWidth: mapRound(Math.max(0.3, s * 0.055)),
+        badge: String(index.get(q.id)! + 1),
+        ...q.row.card,
+      };
+      const label = q.row.label ?? "";
+      const box = cardLayout(card, label, s);
+      const at = Math.max(
+        box.width / 2 + s * 0.5,
+        Math.min(m.width - box.width / 2 - s * 0.5, list.length === 1 ? q.x : ((i + 0.5) * m.width) / list.length),
+      );
+      const h = box.height / 2 + s * 0.8;
+      const y = list === top ? Math.min(q.y - h, h) : Math.max(q.y + h, m.height - h);
+      rows.set(q.id, {card, label, leader: true, dx: mapRound(at - q.x), dy: mapRound(y - q.y)});
+    });
+  return changeLabels(m, [...rows.keys()], (id) => rows.get(id)!);
+}
+export function patchCards(
+  m: MapObject,
+  items: MapItem[],
+  ids: string[],
+  patch: (c: CardStyle, i: number) => Partial<CardStyle>,
+) {
+  const cards = new Map(items.filter((q) => q.row.card).map((q) => [q.id, q.row.card!]));
+  return changeLabels(
+    m,
+    ids.filter((id) => cards.has(id)),
+    (id, i) => {
+      const c = cards.get(id)!;
+      return {card: {...c, ...patch(c, i)}};
+    },
+  );
+}
+export function cardViewport(m: MapObject, items: MapItem[]) {
+  let w = m.width,
+    h = m.height;
+  for (const q of items) {
+    if (!q.row.card) continue;
+    const b = labelBox(q);
+    const {badge} = cardLayout(q.row.card, q.row.label ?? "", q.size);
+    if (badge) {
+      w = Math.max(w, 2 * (Math.abs(q.x + q.dx + badge.x - m.width / 2) + badge.r));
+      h = Math.max(h, 2 * (Math.abs(q.y + q.dy + badge.y - m.height / 2) + badge.r));
+    }
+    // Keep the projection centre fixed when the user drags a note outside.
+    w = Math.max(w, m.width - 2 * b.x, 2 * (b.x + b.width) - m.width);
+    h = Math.max(h, m.height - 2 * b.y, 2 * (b.y + b.height) - m.height);
+  }
+  return {w, h};
+}

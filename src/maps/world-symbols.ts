@@ -44,7 +44,7 @@ export function pinMarks(pin: MapPin, x: number, y: number, defaultSize: number,
   const {dx = 0, dy = -18, radius = 5, area, symbol = "dot", fontSize: size = defaultSize} = pin;
   const at = {x: val(x), y: val(y)};
   const length = Math.hypot(dx, dy);
-  if (pin.leader && length > size * 0.5) {
+  if (!pin.card && pin.leader && length > size * 0.5) {
     const angle = ((area?.angle ?? 0) * Math.PI) / 180;
     const edge = area
       ? length /
@@ -120,7 +120,7 @@ export function pinMarks(pin: MapPin, x: number, y: number, defaultSize: number,
         encode: {update: {...update, strokeJoin: val("round"), path: val(symbolPath(symbol, radius))}},
       });
   }
-  if (pin.label) {
+  if (pin.label && !pin.card) {
     const start = marks.length;
     const lines = pin.label.split("\n");
     const a = ((pin.labelAngle ?? 0) * Math.PI) / 180;

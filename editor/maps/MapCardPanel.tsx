@@ -1,0 +1,178 @@
+import { AlignHorizontalSpaceAround, MessageSquareText, Unlink } from 'lucide-react'
+import { placeCardBadge } from '../../src/diagrams/card-layout'
+import type { CardStyle } from '../../src/diagrams/card-types'
+import { linkCards, patchCards } from '../../src/maps/card-edit'
+import { changeLabels } from '../../src/maps/map-labels'
+import { CardBody } from '../diagrams/CardControls'
+import { LabelField, Measure, Swatch, Toggle } from './MapInputs'
+import type { Studio } from './useMapStudio'
+
+export function MapCardPanel({ s }: { s: Studio }) {
+  const { ids, items, m } = s
+  const selected = ids.map((id) => s.byId.get(id)).filter((q) => q !== undefined)
+  const linked = selected.filter((q) => q.row.card)
+  if (!selected.length) return null
+  if (linked.length < selected.length)
+    return (
+      <button className="ms-field" onClick={() => s.change(linkCards(m, items, ids))}>
+        <MessageSquareText />
+        설명 카드 연결
+      </button>
+    )
+  const q = linked[0],
+    card = q.row.card!,
+    size = q.size
+  const patch = (fields: Partial<CardStyle>, key?: string) =>
+    s.change(
+      patchCards(m, items, ids, () => fields),
+      ids,
+      key,
+    )
+  const moveBadges = (inside: boolean) =>
+    s.change(patchCards(m, items, ids, (card, i) => placeCardBadge(card, linked[i].size, inside)))
+  const numbered = linked.every((q) => q.row.card!.badge != null)
+  return (
+    <details className="ms-detail" open>
+      <summary>
+        <MessageSquareText />
+        설명 카드 {linked.length}개
+      </summary>
+      {ids.length === 1 && (
+        <CardBody
+          text={q.row.label ?? ''}
+          change={(label) =>
+            s.change(
+              changeLabels(m, ids, () => ({ label })),
+              ids,
+              'card-text-' + q.id,
+            )
+          }
+        />
+      )}
+      <div className="ms-row">
+        <Measure
+          name="카드 너비"
+          value={card.width}
+          min={1}
+          max={2200}
+          onChange={(width, k) => patch({ width }, k)}
+        />
+        <Measure
+          name="모서리"
+          value={card.corner ?? 0}
+          min={0}
+          max={300}
+          onChange={(corner, k) => patch({ corner }, k)}
+        />
+      </div>
+      <div className="ms-row">
+        <Measure
+          name="줄 간격"
+          value={card.leading ?? size * 1.3}
+          min={1}
+          max={250}
+          onChange={(leading, k) => patch({ leading }, k)}
+        />
+        <Measure
+          name="테두리"
+          value={card.strokeWidth ?? 1}
+          min={0}
+          max={20}
+          onChange={(strokeWidth, k) => patch({ strokeWidth }, k)}
+        />
+        <Swatch label="카드 배경" color={card.fill ?? '#ffffff'} change={(fill) => patch({ fill }, 'card-bg')} />
+      </div>
+      <div className="ms-row">
+        <Toggle
+          checked={numbered}
+          change={(v) => s.change(patchCards(m, items, ids, (_, i) => ({ badge: v ? String(i + 1) : undefined })))}
+        >
+          순서 번호
+        </Toggle>
+        <Toggle checked={card.wrap !== false} change={(wrap) => patch({ wrap })}>
+          자동 줄 바꿈
+        </Toggle>
+      </div>
+      {linked.some((q) => q.row.leader !== false) && (
+        <div className="ms-row">
+          <select
+            aria-label="카드 지시선 모양"
+            value={card.connector ?? 'line'}
+            onChange={(e) => patch({ connector: e.target.value as CardStyle['connector'] })}
+          >
+            <option value="line">실선 지시선</option>
+            <option value="dashed">점선 지시선</option>
+            <option value="wedge">말풍선</option>
+          </select>
+          {card.connector === 'wedge' ? (
+            <Measure
+              name="꼬리 너비"
+              min={0.1}
+              max={400}
+              value={card.tailWidth ?? size * 0.72}
+              onChange={(tailWidth, k) => patch({ tailWidth }, k)}
+            />
+          ) : (
+            <Measure
+              name="선 굵기"
+              min={0.1}
+              max={18}
+              value={q.row.leaderWidth ?? 0.85}
+              onChange={(leaderWidth, k) =>
+                s.change(
+                  changeLabels(m, ids, () => ({ leaderWidth })),
+                  ids,
+                  k,
+                )
+              }
+            />
+          )}
+        </div>
+      )}
+      {numbered && (
+        <div className="ms-row">
+          <button className="ms-field" onClick={() => moveBadges(false)}>
+            번호 모서리에
+          </button>
+          <button className="ms-field" onClick={() => moveBadges(true)}>
+            번호 안쪽에
+          </button>
+        </div>
+      )}
+      {numbered && (
+        <div className="ms-row">
+          {linked.length === 1 ? (
+            <LabelField label="카드 번호" value={card.badge ?? ''} change={(badge) => patch({ badge })} />
+          ) : (
+            <button
+              className="ms-field"
+              onClick={() => s.change(patchCards(m, items, ids, (_, i) => ({ badge: String(i + 1) })))}
+            >
+              다시 번호 매기기
+            </button>
+          )}
+          <Measure
+            name="번호 반경"
+            min={0.5}
+            value={card.badgeRadius ?? size * 0.63}
+            onChange={(badgeRadius, k) => patch({ badgeRadius }, k)}
+          />
+        </div>
+      )}
+      <div className="ms-row">
+        <button className="ms-field" onClick={() => s.change(linkCards(m, items, ids, true))}>
+          <AlignHorizontalSpaceAround />
+          자동 배치
+        </button>
+        <button
+          className="ms-field"
+          title="기호와 지시선은 유지하고 설명 상자만 해제합니다"
+          onClick={() => s.change(changeLabels(m, ids, () => ({ card: undefined })))}
+        >
+          <Unlink />
+          상자 해제
+        </button>
+      </div>
+    </details>
+  )
+}

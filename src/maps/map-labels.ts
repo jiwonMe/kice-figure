@@ -1,3 +1,4 @@
+import {cardLayout} from "../diagrams/card-layout.js";
 import {printLabelWidth} from "../print/typography.js";
 import {onGlobe} from "./world-projection.js";
 import {mapProjection, type MapPin} from "./world-map.js";
@@ -31,6 +32,7 @@ export function mapItems(m: MapObject, paths: (MapPoint & {id: string})[]) {
         row: {
           id,
           label: pin.label,
+          card: pin.card,
           leader: pin.leader,
           leaderWidth: pin.leaderWidth,
           labelFill: pin.labelFill,
@@ -49,7 +51,7 @@ export function mapItems(m: MapObject, paths: (MapPoint & {id: string})[]) {
 }
 export type LabelChange = Pick<
   MapRegion,
-  "label" | "dx" | "dy" | "leader" | "labelFill" | "haloWidth" | "leaderWidth" | "fontSize"
+  "card" | "label" | "dx" | "dy" | "leader" | "labelFill" | "haloWidth" | "leaderWidth" | "fontSize"
 >;
 export function changeLabels(m: MapObject, ids: string[], set: (id: string, i: number) => LabelChange): MapObject {
   const changes = new Map(ids.map((id, i) => [id, set(id, i)]));
@@ -92,6 +94,10 @@ function extent(text: string, size: number) {
   return {width: Math.max(width, 0.6 * size) + size * 0.22, height: (lines.length * 1.12 + 0.03) * size};
 }
 export function labelBox({x, y, row, dx, dy, size, pin}: MapItem): MapBox {
+  if (row.card) {
+    const {width, height} = cardLayout(row.card, row.label ?? "", size);
+    return {x: x + dx - width / 2, y: y + dy - height / 2, width, height};
+  }
   const box = extent(row.label ?? "", size);
   const a = ((pin?.labelAngle ?? 0) * Math.PI) / 180,
     c = Math.abs(Math.cos(a)),
@@ -134,7 +140,7 @@ function reserved(m: MapObject) {
   return [legendBox(m), scaleBox(m)].filter((b): b is MapBox => !!b);
 }
 export function labelIssues(m: MapObject, items: MapItem[]) {
-  const labels = items.filter((i) => i.row.label);
+  const labels = items.filter((i) => i.row.label || i.row.card);
   const boxes = labels.map(labelBox);
   const legends = reserved(m);
   const issues = new Map<string, string[]>();
@@ -144,14 +150,15 @@ export function labelIssues(m: MapObject, items: MapItem[]) {
   }
   for (const [i, item] of labels.entries()) {
     const b = boxes[i];
-    if (outside(m, b) > item.size * 0.08) add(item.id, "도곽 밖");
+    if (item.row.card && !item.row.label?.trim()) add(item.id, "빈 설명 카드");
+    if (!item.row.card && outside(m, b) > item.size * 0.08) add(item.id, "도곽 밖");
     if (legends.some((l) => overlap(l, b))) add(item.id, "범례·축척 겹침");
     for (let j = 0; j < i; j++) {
       if (overlap(b, boxes[j]) > item.size ** 2 * 0.015) {
         add(item.id, "글자 겹침");
         add(labels[j].id, "글자 겹침");
       }
-      if (labels[j].row.label === item.row.label) {
+      if (item.row.label && labels[j].row.label === item.row.label) {
         add(item.id, "기호 중복");
         add(labels[j].id, "기호 중복");
       }
@@ -168,7 +175,7 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[]) {
   const targets: MapItem[] = [];
   for (const q of items) {
     if (q.row.label) {
-      if (moving.has(q.id)) targets.push(q);
+      if (moving.has(q.id) && !q.row.card) targets.push(q);
       else fixed.push(labelBox(q));
     }
     const r = q.pin?.area ? 0 : (q.row.radius ?? 0);
