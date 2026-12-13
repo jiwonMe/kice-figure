@@ -21,7 +21,7 @@ export const address = (row: number, col: number) => columnName(col) + (row + 1)
 export const display = (v: Scalar) => String(v ?? '')
 
 // Excel and Sheets use tab-separated fields, with CSV-style quoting for multiline cells.
-export function parseClipboard(text: string) {
+export function parseClipboard(text: string, delimiter = '\t') {
   const lines: string[][] = [[]]
   let field = '',
     quoted = false
@@ -32,7 +32,7 @@ export function parseClipboard(text: string) {
       field += c
       i++
     } else if (c === '"' && (quoted || !field)) quoted = !quoted
-    else if (!quoted && (c === '\t' || c === '\n')) {
+    else if (!quoted && (c === delimiter || c === '\n')) {
       lines.at(-1)!.push(field)
       field = ''
       if (c === '\n') lines.push([])

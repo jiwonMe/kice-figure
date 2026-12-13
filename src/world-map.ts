@@ -1,13 +1,7 @@
 import { geoArea, geoConicConformalRaw, geoPath, geoProjection, type GeoRawProjection } from "d3-geo";
+import { bindText } from "./text-source.js";
 import { mapPath } from "./map-path.js";
-import {
-  mapLegend,
-  regionFill,
-  regionLabel,
-  validateRegions,
-  type MapClasses,
-  type MapRegion,
-} from "./map-regions.js";
+import { mapLegend, regionFill, regionLabel, validateRegions, type MapClasses, type MapRegion } from "./map-regions.js";
 import { feature, mesh } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import atlas from "world-atlas/countries-10m.json" with { type: "json" };
@@ -85,9 +79,7 @@ export function mapProjection(m: WorldMapMark) {
 type WorldTopology = Topology<{ countries: GeometryCollection; land: GeometryCollection }>;
 const topology = atlas as unknown as WorldTopology;
 const { countries } = topology.objects;
-export const countryIds = [
-  ...new Set(countries.geometries.flatMap((g) => (typeof g.id === "string" ? [g.id] : []))),
-];
+export const countryIds = [...new Set(countries.geometries.flatMap((g) => (typeof g.id === "string" ? [g.id] : [])))];
 function shapes(source: WorldTopology) {
   const { countries, land } = source.objects;
   const continents = feature(source, land);
@@ -115,23 +107,59 @@ function geography(source: WorldTopology) {
   return geo;
 }
 const paths = new Map<string, { land: string; borders: string }>();
+function viewKey(m: WorldMapMark) {
+  return JSON.stringify([
+    m.width,
+    m.height,
+    m.scale,
+    m.centralMeridian,
+    m.equator,
+    m.stretchY,
+    m.projection,
+    m.parallel,
+  ]);
+}
+export type CountryPath = { id: string; x: number; y: number; d: string };
+const countryPaths = new Map<string, CountryPath[]>();
+// Hit regions and printed labels use the same clipped geography and centroid.
+// Only build the full set in the map editor, never for a style-only edit.
+export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
+  const key = viewKey(m);
+  const previous = countryPaths.get(key);
+  if (previous) return ids ? previous.filter((r) => ids.includes(r.id)) : previous;
+  const path = mapPath(mapProjection(m));
+  const byId = new Map<string, CountryPath>();
+  const largest = new Map<string, number>();
+  for (const f of geography(topology).countries) {
+    const id = f.id;
+    if (typeof id !== "string" || (ids && !ids.includes(id))) continue;
+    const d = path(f);
+    if (!d) continue;
+    const area = path.area(f);
+    const prev = byId.get(id);
+    if (prev && largest.get(id)! >= area) {
+      prev.d += d;
+      continue;
+    }
+    const [x, y] = path.centroid(f);
+    if (!Number.isFinite(x + y)) continue;
+    largest.set(id, area);
+    byId.set(id, { id, x, y, d: (prev?.d ?? "") + d });
+  }
+  const all = [...byId.values()];
+  if (!ids) {
+    if (countryPaths.size >= 3) countryPaths.delete(countryPaths.keys().next().value!);
+    countryPaths.set(key, all);
+  }
+  return all;
+}
 const val = <const T>(value: T) => ({ value });
 export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMark {
   const projection = mapProjection(m);
   const path = previewAtlas ? geoPath(projection).digits(2) : mapPath(projection);
   const geo = geography(previewAtlas ?? topology);
-  const { width, height, scale, centralMeridian, equator, stretchY } = m;
-  const key = JSON.stringify([
-    width,
-    height,
-    scale,
-    centralMeridian,
-    equator,
-    stretchY,
-    m.projection,
-    m.parallel,
-    m.borders,
-  ]);
+  const { width, height, equator } = m;
+  const key = viewKey(m) + (m.borders ? "b" : "");
   let cached = previewAtlas ? undefined : paths.get(key);
   if (!cached) {
     cached = { land: path(geo.land) ?? "", borders: m.borders ? (path(geo.borders) ?? "") : "" };
@@ -172,7 +200,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     if (!matches.length && previewAtlas) matches = geography(topology).countries.filter((f) => f.id === id);
     const fill = regionFill(row, m.classes);
     if (fill) for (const shape of matches) outline(path(shape) ?? "", fill);
-    if (row.label) {
+    if (row.label || row.radius) {
       const largest = matches.sort((a, b) => path.area(b) - path.area(a))[0];
       const [x, y] = path.centroid(largest);
       labels.push(...regionLabel(row, x, y, size));
@@ -248,8 +276,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
           )
         : radius;
       const end = 1 - (size * 0.48) / length;
-      if (edge / length < end)
-        line(x + (dx * edge) / length, y + (dy * edge) / length, x + dx * end, y + dy * end);
+      if (edge / length < end) line(x + (dx * edge) / length, y + (dy * edge) / length, x + dx * end, y + dy * end);
     }
     if (area) {
       const { rx, ry, angle = 0 } = area;
@@ -285,7 +312,11 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
         },
       });
     }
-    if (pin.label) label(x + dx, y + dy, pin.label, size);
+    if (pin.label) {
+      const start = marks.length;
+      label(x + dx, y + dy, pin.label, size);
+      bindText(marks, start, pin, "label", "block");
+    }
   }
   marks.push(...mapLegend(m.classes));
   marks.push({
