@@ -5,7 +5,7 @@ const xy = ({x, y}: Point) => x + "," + y;
 
 /** Path and grips share the same tangent points. The tail attaches to the
  * side crossed by the ray from the centre, without touching either corner. */
-export function calloutGeometry({x, y}: Point, box: DiagramBox) {
+export function calloutGeometry({x, y}: Point, box: DiagramBox, forcedSide?: number) {
   const {width: w, height: h, tail} = box;
   const rx = w / 2,
     ry = h / 2,
@@ -13,8 +13,8 @@ export function calloutGeometry({x, y}: Point, box: DiagramBox) {
   const dx = tail?.x ?? 0,
     dy = tail?.y ?? 0,
     tip = {x: x + dx, y: y + dy};
-  const vertical = Math.abs(dx) * ry > Math.abs(dy) * rx;
-  const side = vertical ? (dx > 0 ? 1 : 3) : dy > 0 ? 2 : 0;
+  const side = forcedSide ?? (Math.abs(dx) * ry > Math.abs(dy) * rx ? (dx > 0 ? 1 : 3) : dy > 0 ? 2 : 0);
+  const vertical = side === 1 || side === 3;
   const half = vertical ? ry : rx,
     along = vertical ? dy : dx;
   const width = Math.max(0, Math.min(tail?.width ?? h * 0.2, 2 * (half - r)));

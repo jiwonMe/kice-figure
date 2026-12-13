@@ -45408,7 +45408,8 @@
           "enum": [
             "left",
             "center",
-            "right"
+            "right",
+            "justify"
           ]
         },
         "fill": {
@@ -45433,6 +45434,29 @@
         "tailWidth": {
           "type": "number",
           "exclusiveMinimum": 0
+        },
+        "attachment": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "side": {
+              "enum": [
+                "top",
+                "right",
+                "bottom",
+                "left"
+              ]
+            },
+            "at": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "side",
+            "at"
+          ]
         },
         "badge": {
           "type": "string"
@@ -75688,7 +75712,8 @@
                     "enum": [
                       "left",
                       "center",
-                      "right"
+                      "right",
+                      "justify"
                     ]
                   },
                   "fill": {
@@ -75717,6 +75742,29 @@
                   "tailWidth": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "attachment": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "side": {
+                        "enum": [
+                          "top",
+                          "right",
+                          "bottom",
+                          "left"
+                        ]
+                      },
+                      "at": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "side",
+                      "at"
+                    ]
                   },
                   "badge": {
                     "type": "string"
@@ -76109,7 +76157,8 @@
                     "enum": [
                       "left",
                       "center",
-                      "right"
+                      "right",
+                      "justify"
                     ]
                   },
                   "fill": {
@@ -76138,6 +76187,29 @@
                   "tailWidth": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "attachment": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "side": {
+                        "enum": [
+                          "top",
+                          "right",
+                          "bottom",
+                          "left"
+                        ]
+                      },
+                      "at": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "side",
+                      "at"
+                    ]
                   },
                   "badge": {
                     "type": "string"
@@ -76473,7 +76545,8 @@
                     "enum": [
                       "left",
                       "center",
-                      "right"
+                      "right",
+                      "justify"
                     ]
                   },
                   "fill": {
@@ -76502,6 +76575,29 @@
                   "tailWidth": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "attachment": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "side": {
+                        "enum": [
+                          "top",
+                          "right",
+                          "bottom",
+                          "left"
+                        ]
+                      },
+                      "at": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "side",
+                      "at"
+                    ]
                   },
                   "badge": {
                     "type": "string"

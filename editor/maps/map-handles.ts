@@ -1,3 +1,4 @@
+import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { cardLayout } from '../../src/diagrams/card-layout'
 import { koreaPaths, koreaLayout } from '../../src/maps/korea-map'
 import { insetTitle } from '../../src/maps/korea-geography'
@@ -193,7 +194,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
     )
     if (entry.row.card) {
       const tag = entry.row.card.badge || text.slice(0, 15)
-      const { badge } = cardLayout(entry.row.card, text, entry.size)
+      const box = cardLayout(entry.row.card, text, entry.size)
+      const { badge } = box
       const q = center(b)
       grip(
         'cardWidth',
@@ -205,6 +207,21 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         {},
         'ew-resize',
       )
+      const tip = { x: -entry.dx, y: -entry.dy }
+      const dock = entry.row.leader !== false && cardDock(entry.row.card, box, tip)
+      if (dock) {
+        const { x, y, angle } = dockGrip(dock, tip, 13 / z)
+        grip(
+          'cardDock',
+          entry.id,
+          { x: q.x + x, y: q.y + y },
+          tag + ' 지시선 연결 위치',
+          '변을 따라 옮기기 · Shift ¼씩 · Alt 자동',
+          f(dock.at * 100) + '%',
+          { angle },
+          'grab',
+        )
+      }
       if (badge)
         grip(
           'cardBadge',

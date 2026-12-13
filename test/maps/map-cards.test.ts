@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {cardEdge} from "../../src/diagrams/card.js";
+import {cardEdge, cardDock, moveDock} from "../../src/diagrams/card-dock.js";
 import {placeCardBadge, cardLayout} from "../../src/diagrams/card-layout.js";
 import {compileFigureInput} from "../../src/compile.js";
 import {renderSVG} from "../../src/index.js";
@@ -144,4 +144,27 @@ test("the pointer intersects round corners and an inset number reserves only its
   const p = cardLayout({...c, ...placeCardBadge(c, 16, true)}, "첫째 줄\n둘째 줄", 16);
   assert.ok(p.rows[0].x > p.badge!.x + p.badge!.r);
   assert.equal(p.rows[1].x, -90 + p.px);
+});
+
+test("an attachment follows its side across reflow and never crosses the text", () => {
+  const c = {width: 160, corner: 10, attachment: {side: "left" as const, at: 0.5}};
+  const box = {...c, height: 80, fs: 18};
+  const p = {x: -150, y: 140};
+  assert.equal(cardDock(c, box, p)?.side, "left");
+  assert.deepEqual(moveDock(c, box, p, 121, 40, true), {side: "bottom", at: 0.75});
+  const extended = {...c, attachment: {side: "bottom" as const, at: 0.75}};
+  assert.equal(cardDock(extended, box, p)?.x, 40);
+  assert.equal(cardDock(extended, {...box, width: 240}, p)?.x, 60);
+  assert.equal(cardDock(extended, box, {x: 0, y: -180})?.side, "top");
+  assert.equal(cardDock(c, box, {x: 0, y: 0}), undefined);
+  const wedge = cardDock({...extended, connector: "wedge", tailWidth: 20}, box, p);
+  assert.equal(wedge?.base, 20);
+  assert.ok(wedge && Math.abs(wedge.tailAt - 5 / 6) < 1e-8);
+  const m = linkCards(plate, mapItems(plate, []), ["pin:0"]);
+  const hit = {id: "pin:0", part: "cardDock" as const};
+  const grip = dragMap(m, hit, {x: 0, y: 0}, {x: 25, y: 0}, [], true);
+  const [q] = mapItems(grip, []);
+  assert.equal(q.row.card?.attachment?.side, "bottom");
+  const auto = dragMap(grip, hit, {x: 0, y: 0}, {x: -10, y: 0}, [], false, true);
+  assert.equal(mapItems(auto, [])[0].row.card?.attachment, undefined);
 });

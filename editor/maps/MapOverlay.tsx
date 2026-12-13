@@ -1,4 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react'
+import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
+import { ConnectionGrip } from '../diagrams/CardGrip'
 import { cardLayout } from '../../src/diagrams/card-layout'
 import { changeLabels, labelBox, legendBox, scaleBox, type MapItem } from '../../src/maps/map-labels'
 import { koreaLayout } from '../../src/maps/korea-map'
@@ -66,7 +68,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
         const active = attention(q) || (s.routeStart !== undefined && q.id === 'pin:' + s.routeStart)
         return (
           <g key={q.id}>
-            {active && q.row.label && (
+            {active && q.row.label && !q.row.card && (
               <g className="ms-origin" pointerEvents="none">
                 <line x1={q.x} y1={q.y} x2={x} y2={y} vectorEffect="non-scaling-stroke" />
                 <circle cx={q.x} cy={q.y} r={2.8 * u} vectorEffect="non-scaling-stroke" />
@@ -123,7 +125,11 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
           const c = q.row.card
           if (!c) return null
           const b = labelBox(q),
-            { badge } = cardLayout(c, q.row.label ?? '', q.size)
+            box = cardLayout(c, q.row.label ?? '', q.size),
+            { badge } = box
+          const tip = { x: -q.dx, y: -q.dy }
+          const dock = q.row.leader !== false && cardDock(c, box, tip)
+          const grip = dock && dockGrip(dock, tip, 13 * u)
           return (
             <g key={'card' + q.id} className="ms-grips">
               <rect
@@ -141,6 +147,17 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
               >
                 <title>카드 너비 · Alt 양쪽</title>
               </rect>
+              {grip && (
+                <g
+                  data-ms="cardDock"
+                  data-key={q.id}
+                  cursor="grab"
+                  transform={`translate(${q.x + q.dx + grip.x} ${q.y + q.dy + grip.y}) scale(${u})`}
+                >
+                  <title>지시선 연결 위치 · Shift ¼씩 · Alt 자동</title>
+                  <ConnectionGrip angle={grip.angle} studio />
+                </g>
+              )}
               {badge && (
                 <circle
                   data-ms="cardBadge"

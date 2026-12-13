@@ -1,3 +1,4 @@
+import type {CardAnchor} from "./card-dock.js";
 import type {DiagramPoint, DiagramAnnotation} from "../graphics/diagram-types.js";
 
 /** The same style can be attached to a geographic label or a free-standing note. */
@@ -9,7 +10,7 @@ export interface CardStyle {
   paddingY?: number;
   leading?: number;
   wrap?: boolean;
-  align?: "left" | "center" | "right";
+  align?: "left" | "center" | "right" | "justify";
   fill?: string;
   stroke?: string;
   strokeWidth?: number;
@@ -17,6 +18,7 @@ export interface CardStyle {
   /** The leader is attached to the card and follows its size. */
   connector?: "line" | "dashed" | "wedge";
   tailWidth?: number;
+  attachment?: CardAnchor;
   /** A separate, editable numbered disc near the upper left corner. */
   badge?: string;
   badgeX?: number;

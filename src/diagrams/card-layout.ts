@@ -1,7 +1,7 @@
 import {printLabelWidth} from "../print/typography.js";
 import type {CardStyle} from "./card-types.js";
 
-type Run = {text: string; blank: boolean; width: number};
+type Run = {text: string; blank: boolean; width: number; gap: number};
 type Line = {runs: Run[]; width: number};
 const chunks = (s: string) => s.match(/\[\[[^\]\n]*\]\]|\s+|[^\s\[]+|\[/gu) ?? [];
 // Only explicit double brackets create an answer box. Ordinary parentheses,
@@ -9,8 +9,10 @@ const chunks = (s: string) => s.match(/\[\[[^\]\n]*\]\]|\s+|[^\s\[]+|\[/gu) ?? [
 function textLines(text: string, size: number, c: CardStyle, available: number) {
   const lines: Line[] = [];
   const measure = (t: string) => printLabelWidth(t, size);
-  // An inset number shares the first line. Reserve its space even when
-  // the author drags it inside an existing card with automatic wrapping.
+  // The print layout trims standalone runs. Measure the space between
+  // actual syllables and reserve it before positioning an inline answer.
+  const spaceWidth = Math.max(0.18 * size, measure("한 한") - measure("한한"));
+  const widthOf = (t: string) => (/^[〈〉《》「」『』【】]$/u.test(t) ? Math.max(0.86 * size, measure(t)) : measure(t));
   const r = c.badgeRadius ?? size * 0.63,
     bx = c.badgeX ?? r * 0.27,
     by = c.badgeY ?? 0;
@@ -23,13 +25,20 @@ function textLines(text: string, size: number, c: CardStyle, available: number) 
       lines.push(row);
       row = {runs: [], width: 0};
     }
-    function add(t: string, w: number, blank = false) {
-      const last = row.runs.at(-1);
-      if (!blank && last && !last.blank) {
-        last.text += t;
-        last.width += w;
-      } else row.runs.push({text: t, width: w, blank});
-      row.width += w;
+    function add(t: string, w: number, blank: boolean, spaces: string) {
+      let prev = row.runs.at(-1);
+      let gap = spaces.length * spaceWidth;
+      if (!gap && prev && (prev.blank || blank)) gap = size * 0.135;
+      if (c.wrap !== false && prev && row.width + gap + w > available) {
+        finish();
+        prev = undefined;
+        gap = 0;
+      }
+      if (!blank && prev && !prev.blank && (!spaces || c.align !== "justify")) {
+        prev.text += spaces + t;
+        prev.width += gap + w;
+      } else row.runs.push({text: t, blank, width: w, gap});
+      row.width += w + gap;
     }
     let space = "";
     for (const token of chunks(line)) {
@@ -39,22 +48,28 @@ function textLines(text: string, size: number, c: CardStyle, available: number) 
       }
       const blank = token.startsWith("[[");
       const t = blank ? token.slice(2, -2).trim() : token;
-      const w = blank ? Math.max(measure(t) + size * 0.6, c.blankWidth ?? size * 3.25) : measure(t);
-      if (c.wrap !== false && row.runs.length && row.width + w + measure(space) > available) {
-        finish();
-        space = "";
-      }
-      if (space) add(space, measure(space));
-      space = "";
+      const w = blank ? Math.max(measure(t) + size * 0.6, c.blankWidth ?? size * 3.25) : widthOf(t);
       if (c.wrap !== false && !blank && w > available) {
         for (const char of Array.from(t)) {
-          const width = measure(char);
-          if (row.runs.length && row.width + width > available) finish();
-          add(char, width);
+          add(char, widthOf(char), false, space);
+          space = "";
         }
-      } else add(t, w, blank);
+      } else add(t, w, blank, space);
+      space = "";
     }
     finish();
+  }
+  if (c.align === "justify") {
+    // Korean exam cards often have explicit line breaks. Keep a short
+    // concluding line left aligned, even when followed by a new paragraph.
+    for (const line of lines.slice(0, -1)) {
+      const gaps = line.runs.slice(1).filter((r) => r.gap >= spaceWidth * 0.995);
+      const extra = (available - line.width) / gaps.length;
+      if (gaps.length && extra > 0 && extra <= size * 1.2) {
+        for (const r of gaps) r.gap += extra;
+        line.width = available;
+      }
+    }
   }
   return {lines, first};
 }

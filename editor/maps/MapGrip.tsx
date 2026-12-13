@@ -1,3 +1,4 @@
+import { ConnectionGrip } from '../diagrams/CardGrip'
 import type { MapGripShape } from './map-handles'
 import { NodeGrip, TrackGrip } from '../canvas/GripPrimitives'
 
@@ -44,6 +45,8 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
         </>
       )
     }
+    case 'cardDock':
+      return <ConnectionGrip angle={s.angle} />
     case 'bend':
       return (
         <g transform={turn}>

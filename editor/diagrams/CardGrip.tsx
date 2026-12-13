@@ -1,7 +1,30 @@
 import type { CardGripShape } from './card-handles'
 
+export function ConnectionGrip({ angle = 0, studio = false }: { angle?: number; studio?: boolean }) {
+  return (
+    <g transform={`rotate(${angle})`}>
+      <circle className={studio ? undefined : 'handle-target'} r={9.5} fill="transparent" pointerEvents="all" />
+      <g pointerEvents="none">
+        <path
+          d="M-5 -7Q-9 0 -5 7 M3 0H9"
+          stroke={studio ? '#0d99ff' : 'currentColor'}
+          strokeWidth={1.5}
+          fill="none"
+        />
+        <circle
+          className={studio ? undefined : 'control-surface'}
+          r={3.85}
+          fill="white"
+          stroke="#0d99ff"
+          strokeWidth={1.5}
+        />
+      </g>
+    </g>
+  )
+}
 export function CardGrip({ shape: s, z }: { shape: CardGripShape; z: number }) {
   const r = Math.max(5, z * s.radius + 2)
+  if (s.part === 'dock') return <ConnectionGrip angle={s.angle} />
   if (s.part === 'corner')
     return (
       <>

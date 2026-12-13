@@ -93,6 +93,27 @@ export function MapCardPanel({ s }: { s: Studio }) {
           자동 줄 바꿈
         </Toggle>
       </div>
+      <div className="ms-row">
+        <select
+          aria-label="카드 정렬"
+          value={card.align ?? 'left'}
+          onChange={(e) => patch({ align: e.target.value as CardStyle['align'] })}
+        >
+          <option value="left">왼쪽 정렬</option>
+          <option value="center">가운데 정렬</option>
+          <option value="right">오른쪽 정렬</option>
+          <option value="justify">양쪽 맞춤</option>
+        </select>
+        {q.row.label?.includes('[[') && (
+          <Measure
+            name="답란 너비"
+            min={1}
+            max={600}
+            value={card.blankWidth ?? size * 3.25}
+            onChange={(blankWidth, k) => patch({ blankWidth }, k)}
+          />
+        )}
+      </div>
       {linked.some((q) => q.row.leader !== false) && (
         <div className="ms-row">
           <select
@@ -127,6 +148,13 @@ export function MapCardPanel({ s }: { s: Studio }) {
               }
             />
           )}
+        </div>
+      )}
+      {linked.some((q) => q.row.card?.attachment) && (
+        <div className="ms-row">
+          <button className="ms-field" onClick={() => patch({ attachment: undefined })}>
+            연결 위치 자동
+          </button>
         </div>
       )}
       {numbered && (

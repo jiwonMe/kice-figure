@@ -2,27 +2,11 @@ import type {DiagramPoint} from "../graphics/diagram-types.js";
 import {DiagramPainter} from "../graphics/diagram.js";
 import {bindText} from "../print/text-source.js";
 import type {CardStyle, ExamCardMark} from "./card-types.js";
+import {cardDock, cardSides} from "./card-dock.js";
+import {calloutGeometry} from "../graphics/callout.js";
 import {cardLayout} from "./card-layout.js";
 
 type Label = {owner: object; key: "label" | "text"; text: string; fontSize: number; color?: string};
-// The ray from the centre may hit a rounded corner. Find the intersection
-// with the corner arc so even a transparent card has no line through its text.
-export function cardEdge(dx: number, dy: number, width: number, height: number, corner = 0) {
-  const u = Math.abs(dx),
-    v = Math.abs(dy),
-    rx = width / 2,
-    ry = height / 2;
-  if (u <= rx && v <= ry) return 1;
-  const t = Math.min(rx / u, ry / v);
-  const r = Math.min(corner, rx, ry),
-    a = rx - r,
-    b = ry - r;
-  if (u * t <= a || v * t <= b || !r) return t;
-  const d = u * u + v * v,
-    dot = a * u + b * v;
-  return (dot + Math.sqrt(Math.max(0, dot * dot - d * (a * a + b * b - r * r)))) / d;
-}
-
 function cardPointer(
   p: DiagramPainter,
   c: CardStyle,
@@ -36,32 +20,21 @@ function cardPointer(
 ) {
   const {x, y} = at,
     {x: dx, y: dy, radius = 3.25} = pointer;
-  const t = cardEdge(dx, dy, width, height, c.corner);
-  if (t >= 1) return;
-  const end = 1 - radius / Math.hypot(dx, dy);
+  const dock = cardDock(c, {width, height, fs}, pointer);
+  if (!dock) return;
+  const length = Math.hypot(dx - dock.x, dy - dock.y);
   if (drawDot && radius) p.circle(x + dx, y + dy, radius, 0, ink);
-  if (end <= t) return;
-  const vertical = Math.abs(dx) * height > Math.abs(dy) * width;
-  const half = (vertical ? height : width) / 2;
-  const room = half - Math.min(c.corner ?? 0, width / 2, height / 2);
-  if (c.connector === "wedge" && room > 0) {
-    const base = Math.min(2 * room, c.tailWidth ?? fs * 0.72);
-    const limit = room - base / 2;
-    const along = (vertical ? dy : dx) * t;
-    return {
-      x: dx * end,
-      y: dy * end,
-      at: limit ? Math.max(0, Math.min(1, 0.5 + along / (2 * limit))) : 0.5,
-      width: base,
-      bend: 0,
-    };
+  if (length <= radius) return;
+  const finish = {x: dx + ((dock.x - dx) * radius) / length, y: dy + ((dock.y - dy) * radius) / length};
+  if (dock.base > 0) {
+    return {tail: {...finish, at: dock.tailAt, width: dock.base, bend: 0}, side: cardSides.indexOf(dock.side)};
   }
   const sw = pointer.strokeWidth ?? 1.1;
   p.line(
-    x + dx * end,
-    y + dy * end,
-    x + dx * t,
-    y + dy * t,
+    x + finish.x,
+    y + finish.y,
+    x + dock.x,
+    y + dock.y,
     sw,
     ink,
     c.connector === "dashed" ? [2.4 * sw, 1.5 * sw] : undefined,
@@ -81,12 +54,15 @@ export function paintCard(
   const ink = c.stroke ?? "#111111",
     sw = c.strokeWidth ?? 1;
   const tail = pointer ? cardPointer(wires ?? p, c, at, pointer, width, height, fs, ink, !wires) : undefined;
-  p.frame(x, y, {width, height, corner: c.corner, tail}, sw, c.fill ?? "white", ink);
+  const box = {width, height, corner: c.corner};
+  if (tail) p.path(calloutGeometry(at, {...box, tail: tail.tail}, tail.side).d, sw, c.fill ?? "white", ink);
+  else p.frame(x, y, box, sw, c.fill ?? "white", ink);
   const start = p.marks.length;
   for (const row of rows) {
     let u = x + row.x;
     const v = y + row.y;
     for (const run of row.runs) {
+      u += run.gap;
       if (run.blank) p.rect(u, v - fs * 0.655, run.width, fs * 1.31, Math.max(sw, fs * 0.04), "white", ink);
       p.text(u + (run.blank ? run.width / 2 : 0), v, run.text, {
         fontSize: fs,

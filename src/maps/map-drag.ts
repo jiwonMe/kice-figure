@@ -1,5 +1,6 @@
 import {type MapObject} from "./map-places.js";
 import {groundPoint, mapRound, moveMap, roundDistance, type MapPoint} from "./map-edit.js";
+import {moveDock} from "../diagrams/card-dock.js";
 import {cardLayout} from "../diagrams/card-layout.js";
 import {rowsOf, fontOf} from "./map-edit.js";
 import {changeLabels, nudgeLabels, pinIndex, type MapBox} from "./map-labels.js";
@@ -10,6 +11,7 @@ export type MapPart =
   | "region"
   | "pan"
   | "label"
+  | "cardDock"
   | "cardWidth"
   | "cardBadge"
   | "bend"
@@ -45,17 +47,22 @@ export function dragMap(
   const {id, part} = hit;
   let dx = b.x - a.x,
     dy = b.y - a.y;
-  if (shift && !["corner", "rotate", "rx", "ry", "bend", "cardBadge"].includes(part)) {
+  if (shift && !["corner", "rotate", "rx", "ry", "bend", "cardBadge", "cardDock"].includes(part)) {
     if (Math.abs(dx) > Math.abs(dy)) dy = 0;
     else dx = 0;
   }
   if (part === "pan") return moveMap(m, a, {x: a.x + dx, y: a.y + dy});
-  if (part === "cardWidth" || part === "cardBadge") {
+  if (part === "cardWidth" || part === "cardBadge" || part === "cardDock") {
     const q = m.type === "worldMap" && pinIndex(id) >= 0 ? m.pins?.[pinIndex(id)] : rowsOf(m).find((q) => q.id === id);
     if (!q?.card) return m;
     const c = q.card,
       fs = q.fontSize ?? fontOf(m);
     const {width, height, badge} = cardLayout(c, q.label ?? "", fs);
+    if (part === "cardDock") {
+      const tip = {x: -(q.dx ?? 0), y: -(q.dy ?? ("lon" in q ? -18 : 0))};
+      const attachment = alt ? undefined : moveDock(c, {width, height, fs}, tip, dx, dy, shift);
+      return changeLabels(m, [id], () => ({card: {...c, attachment}}));
+    }
     if (part === "cardBadge" && badge)
       return changeLabels(m, [id], () => ({
         card: {

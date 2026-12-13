@@ -1,4 +1,5 @@
-import {annotations, base, flag, id, layout, number, object, positive, text} from "../diagram-schema.js";
+import {cardSides} from "../../../src/diagrams/card-dock.js";
+import {annotations, base, flag, fraction, id, layout, number, object, positive, text} from "../diagram-schema.js";
 const distance = {...number, minimum: 0};
 const fields = {
   width: positive,
@@ -7,13 +8,14 @@ const fields = {
   paddingY: distance,
   leading: positive,
   wrap: flag,
-  align: {enum: ["left", "center", "right"]},
+  align: {enum: ["left", "center", "right", "justify"]},
   fill: id,
   stroke: id,
   strokeWidth: distance,
   corner: distance,
   connector: {enum: ["line", "dashed", "wedge"]},
   tailWidth: positive,
+  attachment: object({side: {enum: cardSides}, at: fraction}, ["side", "at"]),
   badge: text,
   badgeX: number,
   badgeY: number,

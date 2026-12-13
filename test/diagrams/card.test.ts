@@ -24,6 +24,18 @@ test("card text reflows by width, preserves intentional breaks and keeps answer 
     false,
   );
 });
+test("word gaps, answer padding and justified lines are measured before wrapping", () => {
+  const card = {width: 156, paddingX: 8};
+  const lines = cardLayout({...card, align: "justify"}, "도시 [[A]]와 수도\n마지막 줄", 16);
+  const [first, last] = lines.rows;
+  assert.ok(first.runs[1].gap > 0 && first.runs[2].gap > 0);
+  assert.equal(first.width, 140);
+  assert.ok(last.width < 140);
+  const natural = cardLayout({...card, width: 300}, "서쪽 동쪽", 16);
+  const unspaced = cardLayout({...card, width: 300}, "서쪽동쪽", 16);
+  assert.ok(natural.rows[0].width > unspaced.rows[0].width + 2);
+  assert.equal(cardLayout({...card, width: unspaced.rows[0].width + 17}, "서쪽 동쪽", 16).rows.length, 2);
+});
 test("bare title brackets around an inline answer stay on a CJK print face", async () => {
   const m = {...makeExamCard(200, 80), text: "〈[[(가)]]〉"};
   const svg = await renderSVG(compileFigureInput({figureVersion: 1, page: {width: 400, height: 220}, marks: [m]}));

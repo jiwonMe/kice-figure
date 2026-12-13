@@ -1,17 +1,20 @@
 import type { ExamCardMark } from '../../src/diagrams/card-types'
+import { cardDock, dockGrip, moveDock } from '../../src/diagrams/card-dock'
 import { cardLayout } from '../../src/diagrams/card-layout'
 import { round, type Path } from '../model'
 import type { Handle } from '../canvas/gizmo'
 
 export type CardGripShape = {
   kind: 'cardGrip'
-  part: 'pointer' | 'badge' | 'corner'
+  part: 'pointer' | 'badge' | 'corner' | 'dock'
+  angle?: number
   radius: number
   tip: string
   value: string
 }
 export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
-  const { width, height, badge } = cardLayout(m, m.text, m.fontSize)
+  const box = cardLayout(m, m.text, m.fontSize)
+  const { width, height, badge } = box
   const out: Handle[] = []
   const point = m.pointer
   out.push({
@@ -129,5 +132,27 @@ export function cardHandles(m: ExamCardMark, base: Path): Handle[] {
       [[...base, 'corner'], round(Math.max(0, Math.min(width / 2, height / 2, radius + (dy - dx) / 2)))],
     ],
   })
+  const dock = point && cardDock(m, box, point)
+  if (point && dock) {
+    const { x, y, angle } = dockGrip(dock, point, box.fs * 0.78)
+    out.push({
+      x,
+      y,
+      label: '지시선 연결 위치',
+      cursor: 'grab',
+      focus: 'attachment',
+      visual: {
+        kind: 'cardGrip',
+        part: 'dock',
+        radius: 4,
+        angle,
+        tip: '변을 따라 옮기기 · Shift ¼씩 · Alt 자동',
+        value: round(dock.at * 100) + '%',
+      },
+      drag: (dx, dy, shift, _precise, alt) => [
+        [[...base, 'attachment'], alt ? undefined : moveDock(m, box, point, dx, dy, shift)],
+      ],
+    })
+  }
   return out
 }

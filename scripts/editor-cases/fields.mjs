@@ -30,6 +30,8 @@ export default {
     assert.ok(Math.abs(moved.pointer.x + moved.x - card.pointer.x - card.x) < 0.02);
     await drag(h("카드 오른쪽 너비"), 65, 0);
     assert.ok((await get()).width > card.width);
+    await drag(h("지시선 연결 위치"), 35, 0);
+    assert.ok((await get()).attachment);
     await drag(h("순서 번호 이동"), 16, -8);
     assert.notEqual((await get()).badgeX, undefined);
     await shot("card-blank");

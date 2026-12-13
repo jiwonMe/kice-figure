@@ -49,7 +49,7 @@ export function CardControls(props: ScienceProps<ExamCardMark>) {
     <Section name="설명 카드">
       <CardBody text={m.text} change={(v) => set(['text'], v, true)} />
       {num(['fontSize'], '글자 크기', fs, 1, 240)}
-      {choose(['align'], '정렬', { left: '왼쪽', center: '가운데', right: '오른쪽' })}
+      {choose(['align'], '정렬', { left: '왼쪽', center: '가운데', right: '오른쪽', justify: '양쪽 맞춤' })}
       {toggle(['wrap'], '자동 줄 바꿈', true)}
       {num(['leading'], '줄 간격', leading, 1, 300)}
       {m.text.includes('[[') && num(['blankWidth'], '답란 너비', fs * 3.25, 1, 600)}
@@ -108,6 +108,14 @@ export function CardControls(props: ScienceProps<ExamCardMark>) {
             {m.connector === 'wedge'
               ? num(['tailWidth'], '꼬리 너비', fs * 0.72, 0.1, 400)
               : num(['pointer', 'strokeWidth'], '지시선 굵기', 1.1, 0.1, 30)}
+            {m.attachment && (
+              <div className="science-row">
+                <button onClick={() => clear(['attachment'])}>
+                  <RotateCcw />
+                  연결 위치 자동
+                </button>
+              </div>
+            )}
             {num(['pointer', 'x'], '지시점 X', 0, -4000, 4000)}
             {num(['pointer', 'y'], '지시점 Y', 0, -4000, 4000)}
             <p className="science-help">

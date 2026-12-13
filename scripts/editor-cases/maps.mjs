@@ -74,6 +74,8 @@ export default {
     await badge.fill("가");
     await badge.press("Enter");
     await wait(220);
+    await drag(studio(page).locator('[data-ms="cardDock"][data-key="pin:0"]'), 28, 0);
+    await wait(280);
     await shot("map-cards");
     await choose(page, "학생용");
     await wait(270);
@@ -86,6 +88,7 @@ export default {
     );
     assert.equal(m.pins[0].label, "첫째 장소\n[[A]]");
     assert.equal(m.pins[0].card.connector, "wedge");
+    assert.equal(m.pins[0].card.attachment.side, "top");
     assert.ok(m.pins[0].card.badgeX > 10 && m.pins[0].card.badgeY > 10);
     assert.ok(m.pins[0].card.width > m.pins[1].card.width);
     await drag(h("가 카드 너비"), 30, 0);
