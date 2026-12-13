@@ -1,3 +1,4 @@
+import { assetPreviews } from './asset-previews.ts'
 import { scienceKind } from './science-catalog.ts'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -66,7 +67,7 @@ function library(): Plugin {
 }
 export default defineConfig({
   root,
-  plugins: [react(), tailwindcss(), library()],
+  plugins: [react(), tailwindcss(), library(),assetPreviews()],
   resolve: { alias: { '@': root } },
   server: { fs: { allow: [repo] } },
   build: { outDir: resolve(repo, 'dist/editor'), emptyOutDir: true },

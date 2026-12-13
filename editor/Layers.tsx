@@ -1,3 +1,5 @@
+import { StartDrawing } from './StartDrawing'
+import type { Tool } from './model'
 import { Assets } from './Insert'
 import type { Insert } from './objects'
 import { addLayer, layerRange, sameParent, type LayerDrop } from '../src/layer-selection'
@@ -163,6 +165,8 @@ export function Layers({
   toggle,
   library,
   more,
+  draw,
+  tool,
   insert,
 }: {
   doc: Document
@@ -173,6 +177,8 @@ export function Layers({
   toggle: (id: string) => void
   library: () => void
   more: () => void
+  tool: Tool
+  draw: (t: Tool) => void
   insert: Insert
 }) {
   const moving = useRef<string[]>([])
@@ -394,7 +400,12 @@ export function Layers({
               </button>
             </div>
           )}
-          <div className="tree scroll">{row(doc)}</div>
+          <div className="tree scroll">
+            {row(doc)}
+            {!doc.marks?.length && search === null && (
+              <StartDrawing tool={tool} choose={draw} assets={() => switchTab(true)} />
+            )}
+          </div>
         </>
       )}
     </aside>

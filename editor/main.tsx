@@ -249,7 +249,8 @@ function App() {
           ? 'shapes:' + mark.shapes[0].id
           : undefined
     void change({ ...state.doc, marks }, String(marks.length - 1), '', state.hidden, undefined, focus)
-    if (!drawn || !style.repeat || mark.type==='signalPlot' || writingTool(tool)) setTool(mark.type === 'circuit' ? 'wire' : 'select')
+    if (!drawn || !style.repeat || mark.type === 'signalPlot' || writingTool(tool))
+      setTool(mark.type === 'circuit' ? 'wire' : 'select')
     if (innerWidth < 760) {
       toggleLeft(false)
       toggleRight(false)
@@ -508,6 +509,11 @@ function App() {
                   {...state}
                   select={select}
                   tools={selectionTools}
+                  tool={tool}
+                  draw={(t) => {
+                    chooseTool(t)
+                    if (innerWidth < 760) toggleLeft(false)
+                  }}
                   insert={insert}
                   library={() => browse('open')}
                   more={() => showInsert(true)}

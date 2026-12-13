@@ -1,0 +1,15 @@
+import type { Insert } from './objects'
+type Kind=Parameters<Insert>[0]
+export const sections: [string, Kind[]][] = [
+  ['기본 요소', ['rect', 'circle', 'rule', 'text', 'drawingGuide', 'fraction', 'image']],
+  ['그래프와 표', ['bars', 'lineChart', 'scatter', 'stepPlot', 'signalPlot', 'table', 'radialDiagram', 'symbolLegend']],
+  ['도식과 과정', ['flowDiagram', 'flowCycle', 'setDiagram', 'intervalStrip', 'eventTimeline', 'contourDrawing']],
+  ['물리학', ['motionTrack', 'pendulum', 'apparatusScene', 'pulleyExperiment', 'scaleExperiment', 'soundExperiment', 'rayDiagram', 'opticalBench', 'fringePattern', 'wavefronts', 'statePath', 'circuit', 'railCircuit', 'chargedBodies', 'magneticMoments', 'fieldLines', 'inductionLoop', 'fieldDiagram']],
+  ['화학', ['molecule', 'electronShell', 'orbitalBoxes', 'pointCloud', 'energyLevels', 'spectrum', 'vesselSystem', 'beakers', 'glassware', 'manometer', 'crystalCell', 'latticeNetwork', 'particleScene']],
+  ['생명과학', ['pedigree', 'nerveDiagram', 'chromosomeSet', 'divisionTree', 'readingStrip', 'locusTrack', 'sarcomere', 'cladogram']],
+  ['지구과학', ['windField', 'oceanWave', 'orbitSystem', 'periodChart', 'tetrahedralNet', 'naturalSymbols']],
+  ['지도', ['worldMap', 'koreaMap']],
+]
+
+export const hasPreview = (kind:Kind) => kind !== 'image' && kind !== 'text' && kind !== 'circuit' && kind !== 'fraction'
+export const previewPath = (kind:Kind) => '/objects/' + kind + '.svg'

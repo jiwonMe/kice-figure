@@ -2,6 +2,30 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async picker({page, wait, shot, click, get, attr}) {
+    const button = (name) => page.getByRole("button", {name, exact: true});
+    await wait();
+    await shot("start-tools");
+    await button("그래프 도구 선택").click();
+    await page.getByRole("spinbutton", {name: "가로축 최대"}).waitFor();
+    await page.keyboard.press("Escape");
+    await button("과학 요소 찾아보기").click();
+    const select = page.getByRole("combobox", {name: "에셋 분류"});
+    await select.selectOption({label: "화학"});
+    await page
+      .locator(".asset-list img")
+      .first()
+      .evaluate((el) => el.decode());
+    await wait(250);
+    await shot("asset-previews");
+    await page.keyboard.press("i");
+    await page.locator(".asset-groups").getByRole("button", {name: "물리학"}).click();
+    await wait();
+    await shot("object-previews");
+    await page.locator('.insert-dialog [data-asset="motionTrack"]').click();
+    await wait(300);
+    assert.equal((await get()).type, "motionTrack");
+  },
   async flowClipboard({page, insert, get, wait, h, tap, shot, json}) {
     await insert("flowDiagram");
     const body = (id) => h(id + " 도형 이동", ".part-outline");

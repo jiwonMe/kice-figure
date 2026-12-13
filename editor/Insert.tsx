@@ -1,3 +1,5 @@
+import './asset-picker.css'
+import { sections, hasPreview, previewPath } from './asset-groups'
 import { useEffect, useRef, useState } from 'react'
 import {
   Beaker,
@@ -82,54 +84,122 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   fraction: ['분수', Divide, '수식 fraction'],
   setDiagram: ['벤 다이어그램', Blend, '집합 교집합 포함 분류 영역 비교 setDiagram venn'],
   molecule: ['분자 구조', Waypoints, '화학 결합 구조식 루이스 전자점식 비공유 전자쌍 molecule'],
-  energyLevels: ['에너지 준위와 전이', BetweenHorizontalStart, '양자수 수소 원자 궤도 에너지띠 방출 광자 엔탈피 energyLevels'],
+  energyLevels: [
+    '에너지 준위와 전이',
+    BetweenHorizontalStart,
+    '양자수 수소 원자 궤도 에너지띠 방출 광자 엔탈피 energyLevels',
+  ],
   spectrum: ['스펙트럼과 파장', Barcode, '흡수선 방출선 스펙트럼선 분광 편이 청색 적색 기준 파장 spectrum'],
   soundExperiment: ['음원과 측정기', Volume2, '음파 스피커 도플러 효과 진동수 관측자 이동 음원 수레 motionTrack'],
-  motionTrack: ['운동과 충돌', MoveHorizontal, '물리 직선 수평면 물체 속력 속도 힘 마찰 구간 용수철 벽 수레 motionTrack'],
+  motionTrack: [
+    '운동과 충돌',
+    MoveHorizontal,
+    '물리 직선 수평면 물체 속력 속도 힘 마찰 구간 용수철 벽 수레 motionTrack',
+  ],
   rayDiagram: ['빛의 굴절과 반사', Spline, '광학 광선 매질 입사각 굴절각 반사각 전반사 법선 rayDiagram'],
-  opticalBench: ['렌즈와 광학대', Telescope, '볼록렌즈 오목렌즈 빛 슬릿 레이저 물체 실상 허상 초점 광축 레일 스크린 opticalBench'],
+  opticalBench: [
+    '렌즈와 광학대',
+    Telescope,
+    '볼록렌즈 오목렌즈 빛 슬릿 레이저 물체 실상 허상 초점 광축 레일 스크린 opticalBench',
+  ],
   fringePattern: ['간섭무늬', Blend, '빛 슬릿 스크린 이중슬릿 밝은 무늬 어두운 무늬 파장 간격 fringePattern'],
   wavefronts: ['파면과 간섭', Radio, '파원 파장 마루 골 물결파 평면파 원형파 파동 굴절 wavefronts'],
   oceanWave: ['해파와 수심', Waves, '지구과학 해수면 물 입자 타원 해저면 심해파 천해파 해안 oceanWave'],
   statePath: ['상태 변화 그래프', Route, '압력 부피 절대 온도 열역학 단열 등온 순환 상태점 과정선 statePath'],
   chargedBodies: ['도체구와 대전 막대', Atom, '전하 전기장 실 정전기 유도 받침 접촉 대전체 apparatusScene'],
   magneticMoments: ['자성체와 자기 모멘트', Magnet, '자기장 균일한 장 방향 자화 자성체 배열 회전 fieldDiagram'],
-  scaleExperiment: ['저울과 자석', Scale, '스탠드 전자저울 용수철저울 힘 측정 자성체 접시 물체 코일 솔레노이드 apparatusScene'],
+  scaleExperiment: [
+    '저울과 자석',
+    Scale,
+    '스탠드 전자저울 용수철저울 힘 측정 자성체 접시 물체 코일 솔레노이드 apparatusScene',
+  ],
   pulleyExperiment: ['도르래와 용수철', Cable, '도르래 천장 저울 실 길이 장력 추 연결 물체 역학 apparatusScene'],
-  apparatusScene: ['실험대와 측정 장치', AudioLines, '마이크 음파 스피커 실험 장치 수레 감지기 탁자 노트북 전선 연결 apparatusScene'],
+  apparatusScene: [
+    '실험대와 측정 장치',
+    AudioLines,
+    '마이크 음파 스피커 실험 장치 수레 감지기 탁자 노트북 전선 연결 apparatusScene',
+  ],
   contourDrawing: ['과학 삽화와 윤곽선', PenTool, '벡터 펜 곡선 베지어 그림자 곡면 물결 단면 contourDrawing'],
-  manometer: ['U자관과 압력계', FlaskConical, '수은주 액면 차 압력계 수두 플라스크 반투막 삼투압 기체 증기 압력 화학 manometer'],
+  manometer: [
+    'U자관과 압력계',
+    FlaskConical,
+    '수은주 액면 차 압력계 수두 플라스크 반투막 삼투압 기체 증기 압력 화학 manometer',
+  ],
   fieldLines: ['자기력선과 전기력선', Spline, '자석 자성체 전하 자기장 전기장 극 대칭 곡선 화살표 fieldLines'],
-  inductionLoop: ['이동·회전하는 금속 고리', MoveRight, '자기장 금속 고리 유도 전류 플럭스 부채꼴 속도 전자기 inductionLoop'],
+  inductionLoop: [
+    '이동·회전하는 금속 고리',
+    MoveRight,
+    '자기장 금속 고리 유도 전류 플럭스 부채꼴 속도 전자기 inductionLoop',
+  ],
   symbolLegend: ['기호와 범례', ListTree, '점 십자 화살표 방향 표시 그래프 설명 symbolLegend'],
   stepPlot: ['계단형 그래프', ChartLine, '단계 계단형 상태 변화 구간 불연속 높이 힘 전류 steps'],
-  signalPlot: ['파형과 구간별 그래프', ChartSpline, '그래프 주기 진폭 함수 꺾은선 시간 직선 파동 진동 곡선 신호 signalPlot'],
+  signalPlot: [
+    '파형과 구간별 그래프',
+    ChartSpline,
+    '그래프 주기 진폭 함수 꺾은선 시간 직선 파동 진동 곡선 신호 signalPlot',
+  ],
   railCircuit: ['도체 막대와 레일', TrainTrack, '전자기 유도 회전 금속 막대 도선 저항 railCircuit'],
   pendulum: ['진자와 원호 운동', Timer, '진자 추 실 금속구 원운동 높이 거리 진동 pendulum'],
-  nerveDiagram: ['신경 섬유와 거리 눈금', BrainCircuit, '생명과학 뉴런 신경 세포체 막전위 축삭 흥분 이동 거리 눈금 nerveDiagram'],
+  nerveDiagram: [
+    '신경 섬유와 거리 눈금',
+    BrainCircuit,
+    '생명과학 뉴런 신경 세포체 막전위 축삭 흥분 이동 거리 눈금 nerveDiagram',
+  ],
   chromosomeSet: ['염색체와 핵형', Dna, '유전자 띠 동원체 세포 분열 생명과학 chromosomeSet'],
   readingStrip: ['판독 위치와 검사띠', Barcode, '줄무늬 판독선 행렬 검사판 위치 기호 읽기 intervalStrip'],
   eventTimeline: ['사건 연표', MoveRight, '시간축 사건 순서 기간 구간 지구과학 지질 시대 timeline intervalStrip'],
-  intervalStrip: ['구간 띠와 괄호', BetweenHorizontalEnd, '평행 가닥 유전자 기간 선분 범위 구간 표시 시간 intervalStrip'],
+  intervalStrip: [
+    '구간 띠와 괄호',
+    BetweenHorizontalEnd,
+    '평행 가닥 유전자 기간 선분 범위 구간 표시 시간 intervalStrip',
+  ],
   locusTrack: ['유전자 위치', Columns3, '프로모터 유전자 조절 부위 locusTrack'],
   sarcomere: ['근육 원섬유', AlignHorizontalSpaceBetween, '근육 필라멘트 원섬유 마디 sarcomere'],
   cladogram: ['계통수', GitFork, '분지 분류 생명과학 cladogram'],
   divisionTree: ['세포 분열도', GitFork, '자손 분열 가지 분기 세포 flowDiagram'],
   flowCycle: ['순환 경로', RefreshCw, '원형 반응 순환 과정 고리 cycle flowDiagram'],
   flowDiagram: ['순서도와 분기', Workflow, '화살표 연결망 분류 판별 예 아니요 마름모 순환 전환 flowDiagram'],
-  crystalCell: ['결정 단위 세포', Box, '결정 격자 단면 투영 입방 구조 체심 면심 염화 나트륨 금속 분자 crystalCell'],
-  latticeNetwork: ['입자 결합망', Waypoints, '탄소 다이아몬드 흑연 구슬 막대 사면체 단위 층상 공유 결정 latticeNetwork'],
+  crystalCell: [
+    '결정 단위 세포',
+    Box,
+    '결정 격자 단면 투영 입방 구조 체심 면심 염화 나트륨 금속 분자 crystalCell',
+  ],
+  latticeNetwork: [
+    '입자 결합망',
+    Waypoints,
+    '탄소 다이아몬드 흑연 구슬 막대 사면체 단위 층상 공유 결정 latticeNetwork',
+  ],
   tetrahedralNet: ['규산염 사면체', Triangle, '공유 산소 규소 단사슬 복사슬 판상 고리 실리카 구조 tetrahedralNet'],
-  radialDiagram: ['원형 구간과 층', ChartPie, '도넛 원그래프 원형 차트 비율 통계 세포 주기 항성 중심핵 복사 대류층 radialDiagram'],
+  radialDiagram: [
+    '원형 구간과 층',
+    ChartPie,
+    '도넛 원그래프 원형 차트 비율 통계 세포 주기 항성 중심핵 복사 대류층 radialDiagram',
+  ],
   pointCloud: ['점 분포와 전자 구름', ScatterChart, '오비탈 전자 밀도 좌표축 분포 점 성단 은하 pointCloud'],
   orbitalBoxes: ['오비탈과 스핀', ArrowUpDown, '화학 배치 전자 화살표 파울리 훈트 orbitalBoxes'],
   particleScene: ['입자 모형과 경로', Atom, '원자 전자 빛 입자 전하 충돌 분포 구역 반응 particleScene'],
-  periodChart: ['기간표와 지질 시대', ChartGantt, '시간축 연대표 구간 지층 지질 계통 퇴적 결층 기간 비교 chronostratigraphy periodChart'],
-  naturalSymbols: ['식생과 지형 기호', Trees, '산맥 나무 숲 침엽수 관목 숲의 천이 자갈 퇴적물 광물 결정 산봉우리 scenery naturalSymbols'],
-  glassware: ['유리 용기와 퇴적층', Beaker, '비커 원통 접시 시험관 플라스크 퇴적층 공극 높이 차 수면 유체 실험 첨가물 glassware'],
+  periodChart: [
+    '기간표와 지질 시대',
+    ChartGantt,
+    '시간축 연대표 구간 지층 지질 계통 퇴적 결층 기간 비교 chronostratigraphy periodChart',
+  ],
+  naturalSymbols: [
+    '식생과 지형 기호',
+    Trees,
+    '산맥 나무 숲 침엽수 관목 숲의 천이 자갈 퇴적물 광물 결정 산봉우리 scenery naturalSymbols',
+  ],
+  glassware: [
+    '유리 용기와 퇴적층',
+    Beaker,
+    '비커 원통 접시 시험관 플라스크 퇴적층 공극 높이 차 수면 유체 실험 첨가물 glassware',
+  ],
   windField: ['바람과 해류 관측', Wind, '풍향 풍속 일기도 운량 바람깃 화살표 해류장 벡터장 windField'],
   drawingGuide: ['화살표·치수와 각도', Ruler, '작도 보조선 화살촉 길이 표기 치수 각도 수식 벡터 drawingGuide'],
-  fieldDiagram: ['전기장과 자기장', Magnet, '물리 힘 비교 격자 전하 점전하 관측점 전류 도선 전자기장 벡터 fieldDiagram'],
+  fieldDiagram: [
+    '전기장과 자기장',
+    Magnet,
+    '물리 힘 비교 격자 전하 점전하 관측점 전류 도선 전자기장 벡터 fieldDiagram',
+  ],
   orbitSystem: ['천체와 공전 궤도', Orbit, '천문 지구과학 물리학 케플러 타원 행성 공통 질량 중심 orbitSystem'],
   beakers: ['비커와 용액', Beaker, '수용액 물 부피 농도 비교 액면 화학 vesselSystem'],
   vesselSystem: ['용기와 피스톤', Cylinder, '화학 기체 실린더 고정 용기 상태 부피 꼭지 압력 물리 vesselSystem'],
@@ -137,84 +207,187 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   circuit: ['회로도', CircuitBoard, '도선 그리기 전기 물리 저항 전지 축전기 다이오드 circuit wire'],
   electronShell: ['전자 껍질', Atom, '원자핵 이온 전자 배치 공유 결합 화학 electronShell'],
 }
-const sections: [string, Kind[]][] = [
-  ['기본 요소', ['rect', 'circle', 'rule', 'text', 'drawingGuide', 'fraction', 'image']],
-  ['그래프와 표', ['bars', 'lineChart', 'scatter', 'stepPlot', 'signalPlot', 'table', 'radialDiagram', 'symbolLegend']],
-  ['도식과 과정', ['flowDiagram', 'flowCycle', 'setDiagram', 'intervalStrip', 'eventTimeline', 'contourDrawing']],
-  ['물리학', ['motionTrack', 'pendulum', 'apparatusScene', 'pulleyExperiment', 'scaleExperiment', 'soundExperiment', 'rayDiagram', 'opticalBench', 'fringePattern', 'wavefronts', 'statePath', 'circuit', 'railCircuit', 'chargedBodies', 'magneticMoments', 'fieldLines', 'inductionLoop', 'fieldDiagram']],
-  ['화학', ['molecule', 'electronShell', 'orbitalBoxes', 'pointCloud', 'energyLevels', 'spectrum', 'vesselSystem', 'beakers', 'glassware', 'manometer', 'crystalCell', 'latticeNetwork', 'particleScene']],
-  ['생명과학', ['pedigree', 'nerveDiagram', 'chromosomeSet', 'divisionTree', 'readingStrip', 'locusTrack', 'sarcomere', 'cladogram']],
-  ['지구과학', ['windField', 'oceanWave', 'orbitSystem', 'periodChart', 'tetrahedralNet', 'naturalSymbols']],
-  ['지도', ['worldMap', 'koreaMap']],
-]
-const normalize = (s:string)=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'')
+const normalize = (s: string) => s.normalize('NFKC').toLowerCase().replace(/\s/g, '')
 export const assetMime = 'application/x-figure-object'
-export function assetKind(raw:string):Kind | undefined {
-  return Object.hasOwn(items,raw)?raw as Kind:undefined
+export function assetKind(raw: string): Kind | undefined {
+  return Object.hasOwn(items, raw) ? (raw as Kind) : undefined
 }
-function matches(query:string) {
-  const q=normalize(query)
-  const results=sections.map(([title,kinds])=>({
-    title,
-    kinds:kinds.filter(k=>{
-      const [name,,keywords]=items[k]
-      return normalize([title,k,name,keywords].join(' ')).includes(q)
-    })
-  })).filter(s=>s.kinds.length)
-  if(q){
-    const exact=(k:Kind)=>[k,items[k][0]].some(s=>normalize(s)===q)
-    for(const row of results)row.kinds.sort((a,b)=>Number(exact(b))-Number(exact(a)))
-    results.sort((a,b)=>Number(exact(b.kinds[0]))-Number(exact(a.kinds[0])))
+function matches(query: string, group: string) {
+  const q = normalize(query)
+  const results = sections
+    .filter(([title]) => !group || group === title)
+    .map(([title, kinds]) => ({
+      title,
+      kinds: kinds.filter((k) => {
+        const [name, , keywords] = items[k]
+        const haystack = normalize([title, k, name, keywords].join(' '))
+        return (
+          haystack.includes(q) ||
+          query
+            .trim()
+            .split(/\s+/)
+            .every((x) => haystack.includes(normalize(x)))
+        )
+      }),
+    }))
+    .filter((s) => s.kinds.length)
+  if (q) {
+    const exact = (k: Kind) => [k, items[k][0]].some((s) => normalize(s) === q)
+    for (const row of results) row.kinds.sort((a, b) => Number(exact(b)) - Number(exact(a)))
+    results.sort((a, b) => Number(exact(b.kinds[0])) - Number(exact(a.kinds[0])))
   }
   return results
 }
-export function Assets({insert}:{insert:Insert}){
-  const [query,set]=useState('')
-  const [closed,fold]=useState<Set<string>>(new Set())
-  const results=matches(query)
-  return <>
-    <div className="asset-search search"><Search/><Input placeholder="에셋 검색" type="search" value={query} onChange={e=>set(e.target.value)}
-      onKeyDown={e=>{
-        if(e.key==='Enter'&&!e.nativeEvent.isComposing&&results.length)insert(results[0].kinds[0])
-        if(e.key==='Escape')set('')
-      }}/></div>
-    <div className="asset-list scroll">
-      {results.map(({title,kinds})=>{
-        const expanded=!!query||!closed.has(title)
-        return <section key={title}>
-          <button className="asset-title" aria-expanded={expanded} onClick={()=>{
-            const next=new Set(closed)
-            if(expanded)next.add(title);else next.delete(title)
-            fold(next)
-          }}><ChevronRight/>{title}<small>{kinds.length}</small></button>
-          {expanded&&<div>{kinds.map(k=>{
-            const [name,Icon]=items[k]
-            return <button key={k} data-asset={k} title={name} draggable={k!=='image'} onClick={()=>insert(k)}
-              onDragStart={e=>{e.dataTransfer.effectAllowed='copy';e.dataTransfer.setData(assetMime,k)}}>
-              <Icon/><span>{name}</span>
-            </button>
-          })}</div>}
-        </section>
-      })}
-      {!results.length&&<p>일치하는 에셋이 없습니다.</p>}
+function Preview({ kind }: { kind: Kind }) {
+  const [, Icon] = items[kind]
+  return (
+    <div className="asset-preview" aria-hidden="true">
+      {hasPreview(kind) ? <img draggable={false} loading="lazy" alt="" src={previewPath(kind)} /> : <Icon />}
     </div>
-  </>
+  )
 }
-export function QuickInsert({ draw, more, reference,above }: {above:boolean; draw:()=>void; more:()=>void; reference:()=>void }) {
-  return <div className="quick-insert" data-above={above||undefined}>
-    <button onClick={draw}><PenTool/>펜으로 그리기<kbd>P</kbd></button>
-    <button onClick={more}><Shapes/>에셋 삽입<kbd>I</kbd></button>
-    <button onClick={reference}><Images/>기출 보며 그리기</button>
-  </div>
+function Groups({ value, change }: { value: string; change: (s: string) => void }) {
+  return (
+    <div className="asset-groups" role="group" aria-label="에셋 분류">
+      {['', ...sections.map((s) => s[0])].map((group) => (
+        <button key={group} aria-pressed={group === value} onClick={() => change(group)}>
+          {group || '전체'}
+        </button>
+      ))}
+    </div>
+  )
+}
+export function Assets({ insert }: { insert: Insert }) {
+  const [query, set] = useState('')
+  const [closed, fold] = useState<Set<string>>(new Set())
+  const [group, filter] = useState('')
+  const results = matches(query, group)
+  return (
+    <>
+      <div className="asset-search search">
+        <Search />
+        <Input
+          placeholder="에셋 검색"
+          type="search"
+          value={query}
+          onChange={(e) => {
+            set(e.target.value)
+            filter('')
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.nativeEvent.isComposing && results.length) insert(results[0].kinds[0])
+            if (e.key === 'Escape') set('')
+          }}
+        />
+      </div>
+      <div className="asset-category">
+        <label>
+          분류
+          <select
+            aria-label="에셋 분류"
+            value={group}
+            onChange={(e) => {
+              filter(e.target.value)
+              set('')
+            }}
+          >
+            <option value="">전체</option>
+            {sections.map(([title]) => (
+              <option key={title}>{title}</option>
+            ))}
+          </select>
+        </label>
+        <p>클릭해서 추가하거나 캔버스로 드래그하세요.</p>
+      </div>
+      <div key={group + query} className="asset-list scroll">
+        {results.map(({ title, kinds }) => {
+          const expanded = !!query || !closed.has(title)
+          return (
+            <section key={title}>
+              <button
+                className="asset-title"
+                aria-expanded={expanded}
+                onClick={() => {
+                  const next = new Set(closed)
+                  if (expanded) next.add(title)
+                  else next.delete(title)
+                  fold(next)
+                }}
+              >
+                <ChevronRight />
+                {title}
+                <small>{kinds.length}</small>
+              </button>
+              {expanded && (
+                <div>
+                  {kinds.map((k) => {
+                    const [name] = items[k]
+                    return (
+                      <button
+                        key={k}
+                        data-asset={k}
+                        title={name}
+                        draggable={k !== 'image'}
+                        onClick={() => insert(k)}
+                        onDragStart={(e) => {
+                          e.dataTransfer.effectAllowed = 'copy'
+                          e.dataTransfer.setData(assetMime, k)
+                        }}
+                      >
+                        <Preview kind={k} />
+                        <span>{name}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </section>
+          )
+        })}
+        {!results.length && <p>일치하는 에셋이 없습니다.</p>}
+      </div>
+    </>
+  )
+}
+export function QuickInsert({
+  draw,
+  more,
+  reference,
+  above,
+}: {
+  above: boolean
+  draw: () => void
+  more: () => void
+  reference: () => void
+}) {
+  return (
+    <div className="quick-insert" data-above={above || undefined}>
+      <button onClick={draw}>
+        <PenTool />
+        펜으로 그리기<kbd>P</kbd>
+      </button>
+      <button onClick={more}>
+        <Shapes />
+        에셋 삽입<kbd>I</kbd>
+      </button>
+      <button onClick={reference}>
+        <Images />
+        기출 보며 그리기
+      </button>
+    </div>
+  )
 }
 
 export function InsertDialog({ insert, close }: { insert: Insert; close: () => void }) {
   const [query, setQuery] = useState('')
-  const results=matches(query)
-  const [active,pick]=useState(0)
-  const choices=results.flatMap(s=>s.kinds)
-  const list=useRef<HTMLDivElement>(null)
-  useEffect(()=>{list.current?.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})},[active,query])
+  const [group, filter] = useState('')
+  const results = matches(query, group)
+  const [active, pick] = useState(0)
+  const choices = results.flatMap((s) => s.kinds)
+  const list = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    list.current?.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' })
+  }, [active, query, group])
   return (
     <Dialog open onOpenChange={(v) => !v && close()}>
       <DialogContent className="insert-dialog">
@@ -222,37 +395,53 @@ export function InsertDialog({ insert, close }: { insert: Insert; close: () => v
           <Shapes />
           오브젝트 추가
         </DialogTitle>
-        <DialogDescription className="sr-only">
-          현재 아트보드에 추가할 오브젝트를 선택하세요.
-        </DialogDescription>
+        <DialogDescription className="sr-only">현재 아트보드에 추가할 오브젝트를 선택하세요.</DialogDescription>
         <div className="search">
           <Search />
           <Input
             autoFocus
             placeholder="오브젝트 검색"
             value={query}
-            onChange={(e) => {setQuery(e.target.value);pick(0)}}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              pick(0)
+              filter('')
+            }}
             onKeyDown={(e) => {
-              if(e.nativeEvent.isComposing||!choices.length)return
-              if(e.key==='Enter')insert(choices[active])
-              if(['ArrowUp','ArrowDown'].includes(e.key)){
+              if (e.nativeEvent.isComposing || !choices.length) return
+              if (e.key === 'Enter') insert(choices[active])
+              if (['ArrowUp', 'ArrowDown'].includes(e.key)) {
                 e.preventDefault()
-                pick((active+(e.key==='ArrowUp'?-1:1)+choices.length)%choices.length)
+                pick((active + (e.key === 'ArrowUp' ? -1 : 1) + choices.length) % choices.length)
               }
             }}
           />
         </div>
-        <div ref={list} className="insert-list scroll">
+        <Groups
+          value={group}
+          change={(s) => {
+            filter(s)
+            pick(0)
+            setQuery('')
+          }}
+        />
+        <div key={group} ref={list} className="insert-list scroll">
           {results.map(({ title, kinds }) => (
             <section key={title}>
               <h3>{title}</h3>
               <div>
                 {kinds.map((kind) => {
-                  const [label, Icon] = items[kind]
+                  const [label] = items[kind]
                   return (
-                    <button key={kind} aria-current={choices[active]===kind} onClick={() => insert(kind)}>
-                      <Icon />
-                      {label}
+                    <button
+                      key={kind}
+                      title={label}
+                      data-asset={kind}
+                      aria-current={choices[active] === kind}
+                      onClick={() => insert(kind)}
+                    >
+                      <Preview kind={kind} />
+                      <span>{label}</span>
                     </button>
                   )
                 })}
