@@ -1,3 +1,5 @@
+import {koreaMetres} from "./korea-tm.js";
+import {pinLocation} from "./pin-coordinates.js";
 import {bareLeader} from "./map-leader.js";
 import {divisionKey, newDivisions, divisionBounds, worldRows, updateWorldRows} from "./division-index.js";
 import {geoBounds} from "d3-geo";
@@ -47,10 +49,9 @@ export function mapSymbols(m: MapObject, kind: string, n: number, exclude: strin
       .filter((r) => !exclude.includes(r.id) && !bareLeader(r))
       .map((r) => r.label),
   );
-  if (m.type === "worldMap")
-    m.pins?.forEach((p, i) => {
-      if (!exclude.includes("pin:" + i)) used.add(p.label);
-    });
+  m.pins?.forEach((p, i) => {
+    if (!exclude.includes("pin:" + i)) used.add(p.label);
+  });
   const values: string[] = [];
   for (let i = 0; values.length < n; i++) {
     const label = formatSequence(kind, i);
@@ -60,8 +61,10 @@ export function mapSymbols(m: MapObject, kind: string, n: number, exclude: strin
 }
 export const mapRound = (n: number) => Math.round(n * 1000) / 1000;
 const wrap = (x: number) => ((((x + 180) % 360) + 360) % 360) - 180;
-export function groundPoint(m: WorldMapMark, p: MapPoint) {
-  const ll = locationAt(m, p.x, p.y);
+export function groundPoint(m: MapObject, p: MapPoint) {
+  const ll = pinLocation(m, p.x, p.y);
+  // Retain centimetre precision at the atlas' closest zoom and in islands.
+  if (m.type === "koreaMap") return ll && {lon: +ll[0].toFixed(8), lat: +ll[1].toFixed(8)};
   return ll && Number.isFinite(ll[0] + ll[1]) && Math.abs(ll[1]) <= 90
     ? {lon: mapRound(wrap(ll[0])), lat: mapRound(ll[1])}
     : undefined;
@@ -216,6 +219,39 @@ export function frameCountries(m: WorldMapMark, ids: string[]): WorldMapMark {
   if (!bounds) return m;
   return fitBounds(m, bounds);
 }
+/** Frame selected georeferenced sites without changing their coordinates.
+ * A selected island that was inset is shown in its geographic location. */
+export function frameKoreaPins(m: KoreaMapMark, indices: number[]) {
+  const views = koreaLayout(m).insetViews;
+  const places = indices.flatMap((i) => {
+    const p = m.pins?.[i];
+    if (!p) return [];
+    const coords = koreaMetres(p.lon, p.lat);
+    return Number.isFinite(coords[0] + coords[1]) ? [coords] : [];
+  });
+  if (!places.length) return m;
+  const insets = m.insets?.filter(
+    (b) =>
+      !places.some((p) => {
+        const q = views.find((v) => v.frame.area === b.area)?.project(p);
+        return q && q[0] >= b.x && q[0] <= b.x + b.width && q[1] >= b.y && q[1] <= b.y + b.height;
+      }),
+  );
+  let l = Infinity,
+    r = -Infinity,
+    t = Infinity,
+    b = -Infinity;
+  for (const [x, y] of places) {
+    l = Math.min(l, x);
+    r = Math.max(r, x);
+    t = Math.min(t, y);
+    b = Math.max(b, y);
+  }
+  const km = Math.max((r - l) / 1000, (((b - t) / 1000) * m.width) / m.height) * 1.48;
+  const single = Math.min(koreaLayout(m).view.km, 40);
+  const view = {east: (l + r) / 2, north: (t + b) / 2, km: Math.max(0.05, km || single)};
+  return {...m, view, ...(m.insets && {insets})};
+}
 /** Longitude intervals can cross 180°. Include the great-circle arcs as
  * well as their endpoints when framing a journey. */
 export function framePins(m: WorldMapMark, indices?: number[]) {
@@ -294,7 +330,7 @@ export function removeMapItems(m: MapObject, ids: string[]): MapObject {
     m,
     rowsOf(m).filter((r) => !remove.has(r.id)),
   );
-  if (next.type === "koreaMap" || !next.pins?.length) return next;
+  if (!next.pins?.length) return next;
   const pins: MapPin[] = [],
     address = new Map<number, number>();
   next.pins.forEach((pin, i) => {

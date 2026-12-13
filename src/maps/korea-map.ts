@@ -1,6 +1,10 @@
 import type {GroupMark, Mark} from "vega";
 import {koreaLayout, koreaAttribution, allRegions, type KoreaInset, type KoreaView} from "./korea-geography.js";
 import {koreaRiverMarks, riverAttribution} from "./korea-water.js";
+import {koreaProjector} from "./pin-coordinates.js";
+import {pinMarks} from "./map-symbols.js";
+import {routeMarks} from "./map-routes.js";
+import type {MapPin, MapRoute} from "./world-types.js";
 import {MapCards} from "./map-cards.js";
 import {MapPatterns} from "./map-patterns.js";
 import {mapLegend, regionFill, regionLabel, validateRegions, type MapRegion, type MapClasses} from "./map-regions.js";
@@ -44,6 +48,9 @@ export interface KoreaMapMark {
   stroke?: string;
   strokeWidth?: number;
   fontSize?: number;
+  /** Longitude / latitude in degrees. Independent of the administrative level. */
+  pins?: MapPin[];
+  routes?: MapRoute[];
   regions?: MapRegion[];
   classes?: MapClasses;
 }
@@ -117,7 +124,15 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
       cards.add(row, x, y, m.fontSize ?? 18);
     }
   }
+  const project = koreaProjector(m);
+  const size = m.fontSize ?? 18,
+    ink = m.stroke ?? "#111111";
+  const pins = (m.pins ?? []).flatMap((pin) => {
+    const [x, y] = project([pin.lon, pin.lat]);
+    return x >= 0 && y >= 0 && x <= m.width && y <= m.height ? [{pin, x, y}] : [];
+  });
   marks.push(...patterns.marks());
+  for (const {pin, x, y} of pins) if (pin.area?.underlay) marks.push(...pinMarks(pin, x, y, size, ink, "area"));
   for (const [path, style] of [
     [division, m.provinceLines],
     [outline, m.outline],
@@ -154,6 +169,11 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
         },
       },
     });
+  }
+  for (const route of m.routes ?? []) marks.push(...routeMarks(m, undefined, route));
+  for (const {pin, x, y} of pins) {
+    marks.push(...pinMarks(pin, x, y, size, ink, pin.area?.underlay ? "caption" : "all"));
+    cards.add(pin, x, y, size);
   }
   if (m.frameWidth)
     marks.push({

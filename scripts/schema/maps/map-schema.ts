@@ -78,9 +78,34 @@ export function mapDefinitions() {
       ["id"],
     ),
   });
+  const line = {
+    stroke: nonempty,
+    strokeWidth: nonnegative,
+    dash: {type: "array", items: positive, minItems: 1, maxItems: 16},
+  };
+  const pointLayers = {
+    pins: {type: "array", items: pin},
+    routes: {
+      type: "array",
+      items: object(
+        {
+          from: {type: "integer", minimum: 0},
+          to: {type: "integer", minimum: 0},
+          ...line,
+          strokeWidth: positive,
+          mode: {enum: ["greatCircle", "straight", "curve"]},
+          bend: number,
+          arrow: {enum: ["start", "end", "both"]},
+          headSize: positive,
+        },
+        ["from", "to"],
+      ),
+    },
+  };
   defs.koreaMap = object(
     {
       type: {const: "koreaMap"},
+      ...pointLayers,
       name: nonempty,
       x: number,
       y: number,
@@ -164,12 +189,8 @@ export function mapDefinitions() {
     },
     ["type", "x", "y", "width", "height", "level"],
   );
-  defs.koreaMap.description = "대한민국 행정구역(2025-01-01). 시도 2자리, 시군구 5자리 코드로 표시한다.";
-  const line = {
-    stroke: nonempty,
-    strokeWidth: nonnegative,
-    dash: {type: "array", items: positive, minItems: 1, maxItems: 16},
-  };
+  defs.koreaMap.description =
+    "대한민국 행정구역(2025-01-01). 시도 2자리, 시군구 5자리 코드로 표시한다. pins는 경도·위도, routes는 두 지점의 순번(0부터)을 쓴다.";
   const water = object({
     ...line,
     rank: {type: "integer", minimum: 0, maximum: 10},
@@ -229,23 +250,7 @@ export function mapDefinitions() {
       borderStyle: object({...line, dash: {...line.dash, minItems: 0}}),
       equatorLabel: {type: "boolean"},
       fontSize: positive,
-      pins: {type: "array", items: pin},
-      routes: {
-        type: "array",
-        items: object(
-          {
-            from: {type: "integer", minimum: 0},
-            to: {type: "integer", minimum: 0},
-            ...line,
-            strokeWidth: positive,
-            mode: {enum: ["greatCircle", "straight", "curve"]},
-            bend: number,
-            arrow: {enum: ["start", "end", "both"]},
-            headSize: positive,
-          },
-          ["from", "to"],
-        ),
-      },
+      ...pointLayers,
       countries: regions("^[0-9]{3}$"),
       divisions: object(
         {

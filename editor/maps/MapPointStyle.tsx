@@ -3,7 +3,8 @@ import type { Studio } from './useMapStudio'
 import { Measure, Swatch, Toggle } from './MapInputs'
 import { fontOf, mapRound } from '../../src/maps/map-edit'
 import { pinIndex } from '../../src/maps/map-labels'
-import { mapGlyphs, areaEdges, type MapPin as Pin, type WorldMapMark } from '../../src/maps/world-types'
+import type { MapObject } from '../../src/maps/map-places'
+import { mapGlyphs, areaEdges, type MapPin as Pin } from '../../src/maps/world-types'
 
 export const shapeNames = {
   dot: '원',
@@ -18,7 +19,7 @@ const shapeIcon = { dot: '●', ring: '○', square: '■', diamond: '◆', tria
 export const edgeNames = { dashed: '점선', solid: '실선', soft: '부드러운 음영', none: '채우기만' }
 type Area = NonNullable<Pin['area']>
 
-export function PointStyle({ s, m }: { s: Studio; m: WorldMapMark }) {
+export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
   const point = m.pins![pinIndex(s.points[0])]
   if (!point) return null
   const update = (patch: Partial<Pin> | ((q: Pin) => Partial<Pin>), key?: string) => {
@@ -47,7 +48,7 @@ export function PointStyle({ s, m }: { s: Studio; m: WorldMapMark }) {
             name="경도"
             min={-180}
             max={180}
-            step={0.01}
+            step={m.type === 'koreaMap' ? 0.0001 : 0.01}
             value={point.lon}
             onChange={(lon, k) => update({ lon }, k)}
           />
@@ -55,7 +56,7 @@ export function PointStyle({ s, m }: { s: Studio; m: WorldMapMark }) {
             name="위도"
             min={-90}
             max={90}
-            step={0.01}
+            step={m.type === 'koreaMap' ? 0.0001 : 0.01}
             value={point.lat}
             onChange={(lat, k) => update({ lat }, k)}
           />

@@ -123,7 +123,7 @@ export default function MapStudio({ initial, creating, page, apply, close }: Pro
         k === 'arrowup' ? -step : k === 'arrowdown' ? step : 0,
         'nudge',
       )
-    } else if (shortcuts[k] && (map === 'world' || 'vmh'.includes(k))) s.setTool(shortcuts[k])
+    } else if (shortcuts[k]) s.setTool(shortcuts[k])
     else return
     e.preventDefault()
   }

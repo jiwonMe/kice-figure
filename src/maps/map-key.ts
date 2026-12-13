@@ -65,7 +65,7 @@ function samples(m: MapObject, unit: number) {
     else if (r.fill) add(patch(r.fill, unit), "지역");
     if (r.radius) add({symbol: "dot", size: r.radius * 2, fill: r.symbolFill ?? "#111111"}, "지점");
   }
-  if (m.type === "worldMap") {
+  if (m.pins?.length || m.routes?.length) {
     const ink = m.stroke ?? "#111111";
     for (const p of m.pins ?? []) {
       const {symbol = "dot", radius = 5, area} = p;
@@ -114,9 +114,7 @@ function samples(m: MapObject, unit: number) {
   }
   // Include only a complete, unambiguous numeric series. Never copy arbitrary
   // labels from a map to a student-facing legend.
-  const labels = [...regions, ...(m.type === "worldMap" ? (m.pins ?? []) : [])].flatMap((q) =>
-    q.card?.badge ? [q.card.badge] : [],
-  );
+  const labels = [...regions, ...(m.pins ?? [])].flatMap((q) => (q.card?.badge ? [q.card.badge] : []));
   if (
     labels.length >= 2 &&
     labels.length <= 99 &&

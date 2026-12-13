@@ -7,7 +7,7 @@ import { ExamPaperControls } from './diagrams/ExamPaperControls'
 import type { ExamPaperMark } from '../src/diagrams/exam-paper-types'
 import { ComboControls } from './charts/ComboControls'
 import type { ComboChartMark } from '../src/charts/combo-types'
-import { shapeNames, edgeNames } from './maps/WorldPointStyle'
+import { shapeNames, edgeNames } from './maps/MapPointStyle'
 import { projectionNames, radial, cameraLat } from '../src/maps/world-projection'
 import { changeProjection } from '../src/maps/map-edit'
 import type { WorldProjection } from '../src/maps/world-types'
@@ -164,6 +164,7 @@ import { Button } from './components/ui/button'
 import { regionKey, worldRows } from '../src/maps/division-index'
 import { MapLaunch, MapRegions } from './maps/MapRegions'
 import type { KoreaMapMark } from '../src/maps/korea-map'
+import { groundPoint } from '../src/maps/map-edit'
 import { mapProjection, type WorldMapMark } from '../src/maps/world-map'
 import { circuitSheets, inlineRange, removeCircuitWire, wireParts } from '../src/circuits/circuit-sheet'
 import { componentSpan } from '../src/circuits/circuit-geometry'
@@ -773,7 +774,11 @@ function Controls({
     if (source)
       paths.sort((a, b) => Number(String(b) === String(source)) - Number(String(a) === String(source)))
     const world = m.type === 'worldMap'
-    const pins = world ? recordSheet(doc, [...base, 'pins'], 'pins') : undefined
+    const pins = world || m.type === 'koreaMap'
+      ? recordSheet(doc, [...base, 'pins'], 'pins', m.type === 'koreaMap'
+          ? groundPoint(m as KoreaMapMark, { x: m.width / 2, y: m.height / 2 })
+          : undefined)
+      : undefined
     const regions =
       world || m.type === 'koreaMap'
         ? recordSheet(doc, [...base, ...(world ? regionKey(m as WorldMapMark) : ['regions'])], 'regions')

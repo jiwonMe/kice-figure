@@ -3,8 +3,8 @@ import {divisionPaths, divisionView, divisionLayer, divisionAttribution} from ".
 import {geoArea, geoBounds, geoPath, geoCentroid} from "d3-geo";
 import {visibleCountries, scopedBackground} from "./world-scope.js";
 import {scopedBorders} from "./world-borders.js";
-import {routeMarks} from "./world-routes.js";
-import {pinMarks} from "./world-symbols.js";
+import {routeMarks} from "./map-routes.js";
+import {pinMarks} from "./map-symbols.js";
 import {mapPath} from "./map-path.js";
 import {MapCards} from "./map-cards.js";
 import {MapPatterns} from "./map-patterns.js";

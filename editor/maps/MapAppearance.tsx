@@ -322,7 +322,6 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
           />
         )}
       </details>
-      <RouteControls s={s} m={m} />
     </>
   )
 }
@@ -383,6 +382,7 @@ export function MapAppearance({ s }: { s: Studio }) {
         />
       </div>
       {m.type === 'koreaMap' ? <KoreaExtras s={s} m={m} /> : <WorldExtras s={s} m={m} />}
+      <RouteControls s={s} m={m} />
     </section>
   )
 }

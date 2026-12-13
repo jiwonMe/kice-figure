@@ -553,6 +553,49 @@ export default {
     assert.equal(seq.lastBadge, "2");
     await shot("map-cards-sequence");
   },
+  async mapKoreaPins({page, wait, get, drag, h, shot}) {
+    await startMap(page);
+    const st = studio(page);
+    const b = await st.locator(".ms-sheet").boundingBox();
+    await choose(page, "지점 찍기");
+    await page.mouse.click(b.x + b.width * 0.47, b.y + b.height * 0.27);
+    await page.keyboard.press("Escape");
+    await wait(220);
+    assert.equal(await st.locator(".ms-point").count(), 1);
+    await page.keyboard.press("r");
+    for (const [x, y] of [
+      [0.32, 0.65],
+      [0.66, 0.61],
+    ])
+      await page.mouse.click(b.x + b.width * x, b.y + b.height * y);
+    await page.keyboard.press("Escape");
+    await wait(380);
+    await drag(st.locator('[data-ms="bend"] circle').first(), 4, -18);
+    await wait(310);
+    assert.equal(await input(page, "경로 1 모양").inputValue(), "curve");
+    await input(page, "경로 1 화살표").selectOption("end");
+    await wait(220);
+    await shot("map-korea-pins");
+    await result(page);
+    const m = await get();
+    assert.equal(m.type, "koreaMap");
+    assert.equal(m.pins.length, 3);
+    assert.deepEqual(
+      m.pins.map((p) => p.label),
+      ["A", "B", "C"],
+    );
+    for (const pin of m.pins) assert(pin.lon > 121 && pin.lon < 135 && pin.lat > 31 && pin.lat < 41);
+    assert.equal(m.routes[0].from, 1);
+    assert.equal(m.routes[0].to, 2);
+    assert.equal(m.routes[0].arrow, "end");
+    await drag(h("A 위치"), 11, 13);
+    const next = await get();
+    assert(next.pins[0].lon > m.pins[0].lon && next.pins[0].lat < m.pins[0].lat);
+    assert.deepEqual(next.pins.slice(1), m.pins.slice(1));
+    await page.keyboard.press("Control+z");
+    await wait(300);
+    assert.deepEqual((await get()).pins, m.pins);
+  },
   async mapRoute({page, wait, drag, h, shot, get}) {
     await startMap(page, "세계 지도");
     await choose(page, "경로 그리기");

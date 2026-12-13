@@ -3,7 +3,7 @@ import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { cardLayout } from '../../src/diagrams/card-layout'
 import { koreaPaths, koreaLayout } from '../../src/maps/korea-map'
 import { insetTitle } from '../../src/maps/korea-geography'
-import { routeGrip } from '../../src/maps/world-routes'
+import { routeGrip } from '../../src/maps/map-routes'
 import { mapProjection, worldPaths } from '../../src/maps/world-map'
 import { labelBox, scaleBox, legendBox, mapItems, pinIndex, type MapBox } from '../../src/maps/map-labels'
 import { rowsOf, type MapPoint } from '../../src/maps/map-edit'
@@ -117,8 +117,8 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       )
     }
   }
-  if (m.type === 'worldMap' && m.routes?.length) {
-    const project = mapProjection(m)
+  if (m.routes?.length) {
+    const project = m.type === 'worldMap' ? mapProjection(m) : undefined
     for (const [i, r] of m.routes.entries()) {
       const g = routeGrip(m, r, project)
       if (g && g.length * z >= 28)

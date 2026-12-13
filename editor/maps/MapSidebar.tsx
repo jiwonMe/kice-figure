@@ -192,14 +192,9 @@ export function MapSidebar({ s }: { s: Studio }) {
     setTab('all')
   }, [country])
   const matches = useMemo(() => searchPlaces(s.places, query), [s.places, query])
-  const pins =
-    m.type === 'worldMap'
-      ? (m.pins ?? [])
-          .map((_, i) => 'pin:' + i)
-          .filter((id) =>
-            [s.title(id), s.label(id) ?? ''].some((t) => t.toLowerCase().includes(query.toLowerCase())),
-          )
-      : []
+  const pins = (m.pins ?? [])
+    .map((_, i) => 'pin:' + i)
+    .filter((id) => [s.title(id), s.label(id) ?? ''].some((t) => t.toLowerCase().includes(query.toLowerCase())))
   const choices = only
     ? marked.filter((id) => matches.some((p) => p.id === id) || pins.includes(id))
     : [...pins, ...matches.map((p) => p.id)]
@@ -251,7 +246,7 @@ export function MapSidebar({ s }: { s: Studio }) {
       <div className="ms-list-head">
         <div className="ms-tabs">
           <button aria-pressed={tab === 'all'} onClick={() => switchTo('all')}>
-            {korea ? '지역' : country ? (theme ? '권역' : '주·도') : '국가·지점'}
+            {korea ? (pins.length ? '지역·지점' : '지역') : country ? (theme ? '권역' : '주·도') : '국가·지점'}
           </button>
           {!korea && (
             <button aria-pressed={cities} onClick={() => switchTo('cities')}>
@@ -468,7 +463,7 @@ export function MapSidebar({ s }: { s: Studio }) {
                 s.side('canvas')
               }}
               title={
-                korea
+                korea && (!s.points.length || s.regions.length)
                   ? '선택한 지역만 남기고 크기 맞추기'
                   : s.regions.length
                     ? country
@@ -480,7 +475,7 @@ export function MapSidebar({ s }: { s: Studio }) {
               }
             >
               <Scan />
-              {korea
+              {korea && (!s.points.length || s.regions.length)
                 ? '선택 지역만 보기'
                 : s.points.length && !s.regions.length
                   ? '선택 지점 맞춤'

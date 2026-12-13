@@ -2,7 +2,7 @@ import { memo, useEffect, useRef, useLayoutEffect, useState, type PointerEvent, 
 import { ContextMenu } from 'radix-ui'
 import { koreaMap } from '../../src/maps/korea-map'
 import { cardViewport } from '../../src/maps/card-edit'
-import { locationAt } from '../../src/maps/world-projection'
+import { pinLocation } from '../../src/maps/pin-coordinates'
 import { worldMap } from '../../src/maps/world-map'
 import { fontOf, mapRound, moveMap, type MapPoint } from '../../src/maps/map-edit'
 import { dragMap, inBox, marquee, type MapPart, type MapTarget } from '../../src/maps/map-drag'
@@ -70,13 +70,13 @@ export function MapCanvas({ s }: { s: Studio }) {
   const scope = !print && !fast && !preview
   const box = g && spot ? marquee(g.at, spot) : undefined
   const hover = s.hover && s.byId.get(s.hover)
-  const pos = m.type === 'worldMap' && pointer && over ? locationAt(m, pointer.x, pointer.y) : null
+  const pos = pointer && over ? pinLocation(m, pointer.x, pointer.y) : null
   const hoverTip = hover ? s.title(hover.id, true) + (s.label(hover.id) ? ' · ' + s.label(hover.id) : '') : ''
   const coord =
     pos && Math.abs(pos[1]) <= 90
       ? [
-          Math.abs(pos[0]).toFixed(1) + '°' + (pos[0] >= 0 ? 'E' : 'W'),
-          Math.abs(pos[1]).toFixed(1) + '°' + (pos[1] >= 0 ? 'N' : 'S'),
+          Math.abs(pos[0]).toFixed(m.type === 'koreaMap' ? 4 : 1) + '°' + (pos[0] >= 0 ? 'E' : 'W'),
+          Math.abs(pos[1]).toFixed(m.type === 'koreaMap' ? 4 : 1) + '°' + (pos[1] >= 0 ? 'N' : 'S'),
         ].join('  ')
       : ''
   function cancel() {
@@ -181,7 +181,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       p = local(e.currentTarget, e)
     if (!g) {
       const target = hit(e.target)
-      if (m.type === 'worldMap') cursor(p)
+      cursor(p)
       if (s.hover !== target.id) s.highlight(target.id)
       return
     }
@@ -238,7 +238,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       part === 'leaderTip'
     )
       s.pick(id, modifier(e))
-    else if (part === 'bend' && m.type === 'worldMap') {
+    else if (part === 'bend') {
       const route = m.routes?.[Number(id)]
       if (route) s.select(['pin:' + route.from, 'pin:' + route.to])
     } else if (part === 'background' && !g.add) s.select([])
@@ -331,7 +331,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 {scope && (
                   <>
                     <Areas s={s} />
-                    {m.type === 'worldMap' && tool === 'select' && <RouteGrips m={m} u={1 / zf} />}
+                    {tool === 'select' && <RouteGrips m={m} u={1 / zf} />}
                     <Markers s={s} items={s.items} u={1 / zf} />
                     <MapFurniture m={m} u={1 / zf} />
                   </>

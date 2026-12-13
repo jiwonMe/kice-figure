@@ -6,8 +6,8 @@ import {moveDock} from "../diagrams/card-dock.js";
 import {cardLayout} from "../diagrams/card-layout.js";
 import {rowsOf, fontOf} from "./map-edit.js";
 import {changeLabels, nudgeLabels, pinIndex, type MapBox} from "./map-labels.js";
-import {routeGrip} from "./world-routes.js";
-import {mapProjection} from "./world-map.js";
+import {routeGrip} from "./map-routes.js";
+import {pinProjector} from "./pin-coordinates.js";
 import {koreaLayout} from "./korea-map.js";
 export type MapPart =
   | "region"
@@ -87,7 +87,7 @@ export function dragMap(
     return changeLabels(m, [id], () => ({leaderRun: alt ? undefined : mapRound(run)}));
   }
   if (part === "cardWidth" || part === "cardBadge" || part === "cardDock") {
-    const q = m.type === "worldMap" && pinIndex(id) >= 0 ? m.pins?.[pinIndex(id)] : rowsOf(m).find((q) => q.id === id);
+    const q = pinIndex(id) >= 0 ? m.pins?.[pinIndex(id)] : rowsOf(m).find((q) => q.id === id);
     if (!q?.card) return m;
     const c = q.card,
       fs = q.fontSize ?? fontOf(m);
@@ -117,7 +117,7 @@ export function dragMap(
     const l = m.classes.legend;
     return {...m, classes: {...m.classes, legend: {...l, ...move(l)}}};
   }
-  if (m.type === "koreaMap") {
+  if (m.type === "koreaMap" && ["scale", "km", "corner", "inset"].includes(part)) {
     if (part === "scale" && m.scaleBar) return {...m, scaleBar: {...m.scaleBar, ...move(m.scaleBar)}};
     if (part === "km" && m.scaleBar) {
       const km = Math.max(0.001, m.scaleBar.km + dx / koreaLayout(m).scale);
@@ -153,11 +153,12 @@ export function dragMap(
   }
   const old = m.pins[pinIndex(id)];
   if (!old) return m;
-  const project = mapProjection(m);
+  const project = pinProjector(m);
   if (part === "point") {
     const pins = m.pins.map((pin, i) => {
       if (pin !== old && (!ids.includes(id) || !ids.includes("pin:" + i))) return pin;
       const [x, y] = project([pin.lon, pin.lat])!;
+      if (!Number.isFinite(x + y)) return pin;
       const ll = groundPoint(m, {x: clamp(x + dx, 0, m.width), y: clamp(y + dy, 0, m.height)});
       return ll ? {...pin, ...ll} : pin;
     });

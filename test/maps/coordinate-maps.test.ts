@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { mapProjection } from "../../src/maps/world-map.js";
+import { pinProjector } from "../../src/maps/pin-coordinates.js";
 import { removeMapPin } from "../../src/workspace/sheet.js";
 import type { FigureMark, FigureSpec } from "../../src/types.js";
 
@@ -24,12 +24,11 @@ test("map references use geographic marks, never traced paths or embedded images
     count++;
     assert.ok(!marks.some((m) => m.type === "path" || m.type === "image"), name);
     for (const map of maps) {
-      if (map.type === "koreaMap") {
-        assert.ok(map.regions?.length, name);
-        continue;
-      }
-      assert.ok(map.pins?.length || map.countries?.length || map.divisions?.regions?.length, name);
-      const project = mapProjection(map);
+      const regions = map.type === "koreaMap"
+        ? map.regions?.length
+        : map.countries?.length || map.divisions?.regions?.length;
+      assert.ok(map.pins?.length || regions, name);
+      const project = pinProjector(map);
       for (const point of map.pins ?? []) {
         const [x, y] = project([point.lon, point.lat])!;
         assert.ok(x >= 0 && x <= map.width && y >= 0 && y <= map.height, `${name}: ${point.label} outside map`);

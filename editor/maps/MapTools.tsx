@@ -41,11 +41,10 @@ const tools: [Tool, string, string, LucideIcon][] = [
   ['route', '경로 그리기', 'R', Route],
 ]
 export function Tools({ s }: { s: Studio }) {
-  const korea = s.m.type === 'koreaMap'
   const tool = s.space ? 'hand' : s.tool
   return (
     <div className="ms-tools" role="toolbar" aria-label="지도 도구">
-      {tools.slice(0, korea ? 3 : 6).map(([id, name, key, Icon]) => (
+      {tools.map(([id, name, key, Icon]) => (
         <button
           key={id}
           data-tool={id}

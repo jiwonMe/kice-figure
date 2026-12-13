@@ -4,7 +4,7 @@ import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
 import {dragMap} from "../../src/maps/map-drag.js";
 import {scaleMap} from "../../src/maps/map-size.js";
 import {legendForMap} from "../../src/maps/map-key.js";
-import {routeGrip, routeMarks} from "../../src/maps/world-routes.js";
+import {routeGrip, routeMarks} from "../../src/maps/map-routes.js";
 import {mapProjection, type WorldMapMark} from "../../src/maps/world-map.js";
 const m: WorldMapMark = {
   type: "worldMap",

@@ -23,6 +23,7 @@ import {
   moveMap,
   frameCountries,
   framePins,
+  frameKoreaPins,
   frameKorea,
 } from '../../src/maps/map-edit'
 import {
@@ -108,21 +109,20 @@ export function useMapStudio(initial: MapMark) {
   const title = (id: string, full = false) => {
     const place = names.get(id)
     if (place) return full ? placeName(place) : shortName(place)
-    const pin = m.type === 'worldMap' ? m.pins?.[pinIndex(id)] : undefined
+    const pin = m.pins?.[pinIndex(id)]
     const city = pin && atCity(pin)
     if (city) return full ? city.name + ' · ' + city.country : city.name
+    if (pin && full)
+      return '지점 ' + (pinIndex(id) + 1) + ' · ' + pin.lon.toFixed(4) + '°, ' + pin.lat.toFixed(4) + '°'
     return pinIndex(id) >= 0 ? '지점 ' + (pinIndex(id) + 1) : id
   }
   const label = (id: string) => {
-    if (m.type === 'worldMap' && pinIndex(id) >= 0) return m.pins?.[pinIndex(id)]?.label
+    if (pinIndex(id) >= 0) return m.pins?.[pinIndex(id)]?.label
     const row = rows.get(id)
     return row && bareLeader(row) ? undefined : row?.label
   }
   const marked = useMemo(
-    () =>
-      [...rows.keys()]
-        .filter((id) => names.has(id))
-        .concat(m.type === 'worldMap' ? (m.pins ?? []).map((_, i) => 'pin:' + i) : []),
+    () => [...rows.keys()].filter((id) => names.has(id)).concat((m.pins ?? []).map((_, i) => 'pin:' + i)),
     [m, rows, names],
   )
   const symbols = marked.filter((id) => !!label(id))
@@ -237,9 +237,9 @@ export function useMapStudio(initial: MapMark) {
     notify(count ? count + '개 기호의 위치를 정리했습니다.' : '도곽 안에 정리할 기호가 없습니다.')
   }
   function frame() {
-    if (m.type === 'worldMap' && !regions.length && points.length) {
+    if (!regions.length && points.length) {
       feature('frame')
-      change(framePins(m, points.map(pinIndex)))
+      change(m.type === 'koreaMap' ? frameKoreaPins(m, points.map(pinIndex)) : framePins(m, points.map(pinIndex)))
       highlight('')
       return
     }
@@ -249,7 +249,7 @@ export function useMapStudio(initial: MapMark) {
     highlight('')
   }
   function connect(i: number) {
-    if (m.type !== 'worldMap' || !m.pins?.[i]) return
+    if (!m.pins?.[i]) return
     if (routeStart === undefined || routeStart === i) {
       from(routeStart === i ? undefined : i)
       select(['pin:' + i])
@@ -263,7 +263,6 @@ export function useMapStudio(initial: MapMark) {
     from(i)
   }
   function addPoint(pos: { x: number; y: number }, area?: { rx: number; ry: number }) {
-    if (m.type !== 'worldMap') return
     const ll = groundPoint(m, pos)
     if (!ll) {
       notify('유효한 경위도 안에 지점을 찍어 주세요.')

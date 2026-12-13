@@ -1,6 +1,8 @@
 import {geoInterpolate, geoPath, type GeoProjection} from "d3-geo";
 import type {Mark} from "vega";
-import type {MapPin, MapRoute, WorldMapMark} from "./world-types.js";
+import type {MapObject} from "./map-places.js";
+import {koreaProjector} from "./pin-coordinates.js";
+import type {MapPin, MapRoute} from "./world-types.js";
 import {mapProjection, onGlobe} from "./world-projection.js";
 
 type Point = {x: number; y: number};
@@ -8,7 +10,7 @@ const val = <const V>(value: V) => ({value});
 const point = (a: number[]): Point => ({x: a[0], y: a[1]});
 const pair = (p: MapPin): [number, number] => [p.lon, p.lat];
 const fmt = (p: Point) => p.x.toFixed(3) + "," + p.y.toFixed(3);
-const inSheet = (m: WorldMapMark, p: Point) => p.x >= 0 && p.y >= 0 && p.x <= m.width && p.y <= m.height;
+const inSheet = (m: MapObject, p: Point) => p.x >= 0 && p.y >= 0 && p.x <= m.width && p.y <= m.height;
 
 function arc(a: Point, b: Point) {
   const dx = b.x - a.x,
@@ -22,10 +24,14 @@ function arc(a: Point, b: Point) {
   return {len, normal, at, bend: (q: Point) => (q.x - x) * normal.x + (q.y - y) * normal.y};
 }
 
-export function routeGrip(m: WorldMapMark, r: MapRoute, project = mapProjection(m)) {
+// Korea's SGIS atlas uses a projected plane, with optional independently
+// placed islands. Only the global atlas can split a route at its seam.
+const available = (m: MapObject, lon: number, lat: number) => m.type === "koreaMap" || onGlobe(m, lon, lat);
+export function routeGrip(m: MapObject, r: MapRoute, world?: GeoProjection) {
+  const project = m.type === "koreaMap" ? koreaProjector(m) : (world ?? mapProjection(m));
   const start = m.pins?.[r.from],
     end = m.pins?.[r.to];
-  if (!start || !end || !onGlobe(m, start.lon, start.lat) || !onGlobe(m, end.lon, end.lat)) return;
+  if (!start || !end || !available(m, start.lon, start.lat) || !available(m, end.lon, end.lat)) return;
   const a = point(project(pair(start))!),
     b = point(project(pair(end))!);
   const axis = arc(a, b);
@@ -35,9 +41,9 @@ export function routeGrip(m: WorldMapMark, r: MapRoute, project = mapProjection(
   if (r.mode === "curve") {
     bend = r.bend ?? 0;
     mid = axis.at(bend);
-  } else if (r.mode !== "straight") {
+  } else if (r.mode !== "straight" && (m.type === "worldMap" || r.mode === "greatCircle")) {
     const ll = geoInterpolate(pair(start), pair(end))(0.5);
-    if (!onGlobe(m, ...ll)) return;
+    if (!available(m, ...ll)) return;
     mid = point(project(ll)!);
     // Leave routes split across the edge of the world geodesic.
     if (Math.hypot(mid.x - axis.at(0).x, mid.y - axis.at(0).y) > axis.len * 0.6) return;
@@ -84,23 +90,39 @@ function arrow(end: Point, control: Point, pin: MapPin, length: number, ink: str
   };
 }
 
-export function routeMarks(m: WorldMapMark, project: GeoProjection, r: MapRoute): Mark[] {
+export function routeMarks(m: MapObject, world: GeoProjection | undefined, r: MapRoute): Mark[] {
+  const project = m.type === "koreaMap" ? koreaProjector(m) : (world ?? mapProjection(m));
   const start = m.pins?.[r.from],
     end = m.pins?.[r.to];
-  if (!start || !end || r.from === r.to) throw new TypeError("worldMap.routes needs two distinct pin indices");
+  if (!start || !end || r.from === r.to) throw new TypeError(m.type + ".routes needs two distinct pin indices");
   const a = point(project(pair(start))!),
     b = point(project(pair(end))!);
   const ink = r.stroke ?? m.stroke ?? "#111111";
   let d: string | null, control: Point | undefined;
-  const manual = r.mode === "straight" || r.mode === "curve";
+  if (m.type === "koreaMap" && (!inSheet(m, a) || !inSheet(m, b))) return [];
+  const manual = r.mode === "straight" || r.mode === "curve" || (m.type === "koreaMap" && !r.mode);
   if (manual) {
-    if (!onGlobe(m, start.lon, start.lat) || !onGlobe(m, end.lon, end.lat)) return [];
+    if (!available(m, start.lon, start.lat) || !available(m, end.lon, end.lat)) return [];
     const axis = arc(a, b);
     if (!axis) return [];
     if (r.mode === "curve") control = axis.at(2 * (r.bend ?? 0));
     d = "M" + fmt(a) + (control ? "Q" + fmt(control) + " " : "L") + fmt(b);
   } else {
-    d = geoPath(project.precision(0.1)).digits(2)({type: "LineString", coordinates: [pair(start), pair(end)]});
+    if (m.type === "koreaMap") {
+      // The geographic midpoint is only meaningful on the continuous main
+      // map. Across separate insets the line is a diagram connector.
+      const path = geoInterpolate(pair(start), pair(end));
+      const points = Array.from({length: 33}, (_, i) => point(project(path(i / 32))!));
+      const limit = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y) / 5);
+      const broken = points.some(
+        (q, i) => !inSheet(m, q) || (i > 0 && Math.hypot(q.x - points[i - 1].x, q.y - points[i - 1].y) > limit),
+      );
+      d = "M" + (broken ? [a, b] : points).map(fmt).join("L");
+    } else
+      d = geoPath((world ?? mapProjection(m)).precision(0.1)).digits(2)({
+        type: "LineString",
+        coordinates: [pair(start), pair(end)],
+      });
   }
   if (!d) return [];
   const marks: Mark[] = [
@@ -122,7 +144,7 @@ export function routeMarks(m: WorldMapMark, project: GeoProjection, r: MapRoute)
       if (r.arrow !== "both" && r.arrow !== (last ? "end" : "start")) continue;
       const tip = last ? b : a,
         pin = last ? end : start;
-      if (!inSheet(m, tip) || !onGlobe(m, pin.lon, pin.lat)) continue;
+      if (!inSheet(m, tip) || !available(m, pin.lon, pin.lat)) continue;
       const tangent = control ?? (manual ? (last ? a : b) : terminal(d, last));
       if (!tangent) continue;
       const mark = arrow(tip, tangent, pin, r.headSize ?? 8, ink);

@@ -1,7 +1,8 @@
 import { diagonalText, readDiagonal } from '../charts/table-diagonal.js'
 import { layoutColumns } from '../charts/table.js'
 import type { TableMark } from '../charts/table-types.js'
-import type { WorldMapMark, FigureSpec as Document } from '../types.js'
+import type { MapObject } from '../maps/map-places.js'
+import type { FigureSpec as Document } from '../types.js'
 import { at, type Change, type Path, type RecordNode } from './figure-path.js'
 
 type Scalar = string | number | boolean | null | undefined
@@ -75,7 +76,7 @@ const labels: Record<string, string> = {
 }
 // A route references the ordered pins. Both the grid and the inspector
 // must drop incident edges and renumber the remaining endpoints together.
-export function removeMapPin(map: WorldMapMark, base: Path, index: number): Change[] {
+export function removeMapPin(map: MapObject, base: Path, index: number): Change[] {
   const edits: Change[] = [[[...base, 'pins'], map.pins?.filter((_, i) => i !== index) ?? []]]
   if (map.routes) {
     const routes = map.routes
@@ -86,7 +87,7 @@ export function removeMapPin(map: WorldMapMark, base: Path, index: number): Chan
   return edits
 }
 export type RecordMode = 'data' | 'pins' | 'regions'
-export function recordSheet(doc: Document, path: Path, mode: RecordMode = 'data'): Sheet | undefined {
+export function recordSheet(doc: Document, path: Path, mode: RecordMode = 'data', pinCenter?: { lon:number; lat:number }): Sheet | undefined {
   const original = at(doc, path) ?? []
   if (!Array.isArray(original) || !original.every((v) => v && typeof v === 'object' && !Array.isArray(v)))
     return
@@ -117,7 +118,7 @@ export function recordSheet(doc: Document, path: Path, mode: RecordMode = 'data'
   const editableRows = (!complex || mode === 'pins') && mode !== 'regions'
   function empty(index: number) {
     if (mode === 'pins')
-      return { label: String.fromCharCode(65 + (index % 26)), lon: owner.centralMeridian, lat: 0 }
+      return { label: String.fromCharCode(65 + (index % 26)), ...(pinCenter ?? (owner.type === 'koreaMap' ? {lon:127.5,lat:36} : {lon: owner.centralMeridian, lat: 0})) }
     if (mode === 'regions') return {}
     return Object.fromEntries(
       keys.map((k, i) => [
@@ -172,7 +173,7 @@ export function recordSheet(doc: Document, path: Path, mode: RecordMode = 'data'
       records.length > 1 || mode !== 'data'
         ? (index) =>
             mode === 'pins'
-              ? removeMapPin(owner as WorldMapMark, path.slice(0, -1), index)
+              ? removeMapPin(owner as MapObject, path.slice(0, -1), index)
               : [[path, records.filter((_, i) => i !== index)]]
         : undefined,
   }

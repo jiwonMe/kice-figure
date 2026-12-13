@@ -1,7 +1,7 @@
 import {cardLayout} from "../diagrams/card-layout.js";
 import {bareLeader, extent} from "./map-leader.js";
-import {onGlobe} from "./world-projection.js";
-import {mapProjection, type MapPin} from "./world-map.js";
+import {pinProjector} from "./pin-coordinates.js";
+import {type MapPin} from "./world-map.js";
 import {koreaLayout} from "./korea-map.js";
 import {type MapObject} from "./map-places.js";
 import {type MapRegion, binLabel} from "./map-regions.js";
@@ -17,10 +17,9 @@ export function mapItems(m: MapObject, paths: (MapPoint & {id: string})[]) {
     const row = rows.get(id) ?? {id};
     return {id, x, y, row, size: row.fontSize ?? fontOf(m), dx: row.dx ?? 0, dy: row.dy ?? 0};
   });
-  if (m.type === "worldMap" && m.pins?.length) {
-    const p = mapProjection(m);
+  if (m.pins?.length) {
+    const p = pinProjector(m);
     m.pins.forEach((pin, i) => {
-      if (!onGlobe(m, pin.lon, pin.lat)) return;
       const [x, y] = p([pin.lon, pin.lat])!;
       if (!visible({x, y})) return;
       const id = "pin:" + i;
@@ -84,7 +83,7 @@ export function changeLabels(m: MapObject, ids: string[], set: (id: string, i: n
       return {...r, ...(r.leaderOnly && reveal && {leaderOnly: undefined}), ...change};
     },
   );
-  if (result.type !== "worldMap" || !result.pins || !ids.some((id) => pinIndex(id) >= 0)) return result;
+  if (!result.pins || !ids.some((id) => pinIndex(id) >= 0)) return result;
   const pins = result.pins.map((pin, i) => {
     const change = changes.get("pin:" + i);
     if (!change) return pin;
@@ -96,7 +95,7 @@ export function changeLabels(m: MapObject, ids: string[], set: (id: string, i: n
 export function nudgeLabels(m: MapObject, ids: string[], x: number, y: number, autoLeader = false) {
   const origins = new Map(rowsOf(m).map((r) => [r.id, r]));
   return changeLabels(m, ids, (id) => {
-    const pin = pinIndex(id) >= 0 && m.type === "worldMap" ? m.pins?.[pinIndex(id)] : undefined;
+    const pin = pinIndex(id) >= 0 ? m.pins?.[pinIndex(id)] : undefined;
     const row = origins.get(id);
     const dx = mapRound((pin?.dx ?? row?.dx ?? 0) + x),
       dy = mapRound((pin?.dy ?? row?.dy ?? (pin ? -18 : 0)) + y);

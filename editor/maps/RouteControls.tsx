@@ -1,12 +1,13 @@
 import { Route, X, ArrowLeftRight } from 'lucide-react'
 import { atCity } from '../../src/maps/world-cities'
-import { routeGrip } from '../../src/maps/world-routes'
-import { mapProjection, type MapRoute, type WorldMapMark } from '../../src/maps/world-map'
+import { routeGrip } from '../../src/maps/map-routes'
+import type { MapObject } from '../../src/maps/map-places'
+import { mapProjection, type MapRoute } from '../../src/maps/world-map'
 import { mapRound } from '../../src/maps/map-edit'
 import type { Studio } from './useMapStudio'
 import { Toggle, Swatch, Measure } from './MapInputs'
 
-export function RouteControls({ s, m }: { s: Studio; m: WorldMapMark }) {
+export function RouteControls({ s, m }: { s: Studio; m: MapObject }) {
   const routes = m.routes
   if (!routes?.length) return null
   const name = (i: number) => {
@@ -54,7 +55,7 @@ export function RouteControls({ s, m }: { s: Studio; m: WorldMapMark }) {
             <div className="ms-row">
               <select
                 aria-label={title + ' 모양'}
-                value={r.mode ?? 'greatCircle'}
+                value={r.mode ?? (m.type === 'worldMap' ? 'greatCircle' : 'straight')}
                 onChange={(e) => {
                   const mode = e.target.value as MapRoute['mode']
                   patch({
@@ -118,9 +119,9 @@ export function RouteControls({ s, m }: { s: Studio; m: WorldMapMark }) {
   )
 }
 
-export function RouteGrips({ m, u }: { m: WorldMapMark; u: number }) {
+export function RouteGrips({ m, u }: { m: MapObject; u: number }) {
   if (!m.routes?.length) return null
-  const project = mapProjection(m)
+  const project = m.type === 'worldMap' ? mapProjection(m) : undefined
   return (
     <g>
       {m.routes.map((route, i) => {

@@ -5,7 +5,7 @@ import {fitWorld, resetWorld} from "../../src/maps/map-edit.js";
 import {mapPlaces} from "../../src/maps/map-places.js";
 import {legendForMap} from "../../src/maps/map-key.js";
 import {scaleMap} from "../../src/maps/map-size.js";
-import {pinMarks} from "../../src/maps/world-symbols.js";
+import {pinMarks} from "../../src/maps/map-symbols.js";
 import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
 
 const page = {width: 510, height: 310};

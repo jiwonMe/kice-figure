@@ -83,28 +83,28 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
         if (layer.dash) layer.dash = layer.dash.map(px);
       }
     m.scale = px(m.scale);
-    for (const pin of m.pins ?? []) {
-      for (const key of ["fontSize", "haloWidth", "leaderWidth", "leaderGap"] as const)
-        if (pin[key] != null) pin[key] = px(pin[key]);
-      if (pin.card) pin.card = scaledCard(pin.card, px);
-      if ((pin.leader || pin.card) && pin.leaderWidth == null) pin.leaderWidth = px(0.85);
-      if (pin.dx != null) pin.dx = px(pin.dx);
-      pin.dy = px(pin.dy ?? -18);
-      if (pin.area) {
-        pin.area.rx = px(pin.area.rx);
-        pin.area.ry = px(pin.area.ry);
-        pin.strokeWidth = px(pin.strokeWidth ?? 1.8);
-      } else {
-        pin.radius = px(pin.radius ?? 5);
-        if (pin.strokeWidth != null) pin.strokeWidth = px(pin.strokeWidth);
-      }
+  }
+  for (const pin of m.pins ?? []) {
+    for (const key of ["fontSize", "haloWidth", "leaderWidth", "leaderGap"] as const)
+      if (pin[key] != null) pin[key] = px(pin[key]);
+    if (pin.card) pin.card = scaledCard(pin.card, px);
+    if ((pin.leader || pin.card) && pin.leaderWidth == null) pin.leaderWidth = px(0.85);
+    if (pin.dx != null) pin.dx = px(pin.dx);
+    pin.dy = px(pin.dy ?? -18);
+    if (pin.area) {
+      pin.area.rx = px(pin.area.rx);
+      pin.area.ry = px(pin.area.ry);
+      pin.strokeWidth = px(pin.strokeWidth ?? 1.8);
+    } else {
+      pin.radius = px(pin.radius ?? 5);
+      if (pin.strokeWidth != null) pin.strokeWidth = px(pin.strokeWidth);
     }
-    for (const line of m.routes ?? []) {
-      line.strokeWidth = px(line.strokeWidth ?? 1.5);
-      if (line.dash) line.dash = line.dash.map(px);
-      if (line.bend != null) line.bend = px(line.bend);
-      if (line.headSize != null || line.arrow) line.headSize = px(line.headSize ?? 8);
-    }
+  }
+  for (const line of m.routes ?? []) {
+    line.strokeWidth = px(line.strokeWidth ?? 1.5);
+    if (line.dash) line.dash = line.dash.map(px);
+    if (line.bend != null) line.bend = px(line.bend);
+    if (line.headSize != null || line.arrow) line.headSize = px(line.headSize ?? 8);
   }
   return m;
 }

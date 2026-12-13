@@ -187,6 +187,7 @@ function project(m: KoreaMapMark) {
   const scale = transform.scale() * 1000;
   const view: KoreaView = {east, north, km: m.width / scale, ...(m.view?.rotation ? {rotation: m.view.rotation} : {})};
   const paths = new Map<string, KoreaPath>();
+  const insetViews: {frame: KoreaInset; project: typeof transform}[] = [];
   const waterLayers: {transform: typeof transform; clip: string; districts: Set<string>}[] = [];
   const level = m.level;
   function draw(f: ReturnType<typeof geoIdentity>, parts: ShapeFrame[]) {
@@ -245,6 +246,7 @@ function project(m: KoreaMapMark) {
       ],
       geoCollection(q),
     );
+    insetViews.unshift({frame: b, project: inset});
     draw(inset, q);
   }
   let division = "";
@@ -273,6 +275,7 @@ function project(m: KoreaMapMark) {
     paths: [...paths.values()],
     view,
     waterLayers,
+    insetViews,
     scale,
     division,
     outline: outlineFor(m, main, areas, transform),

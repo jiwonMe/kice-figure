@@ -24,7 +24,7 @@ import { pinIndex, changeLabels } from '../../src/maps/map-labels'
 import type { MapRegion } from '../../src/maps/map-regions'
 import { RegionPattern } from './RegionPattern'
 import { MapCardPanel } from './MapCardPanel'
-import { PointStyle } from './WorldPointStyle'
+import { PointStyle } from './MapPointStyle'
 import { atCity } from '../../src/maps/world-cities'
 import { sequences, type Studio } from './useMapStudio'
 import { Toggle, Swatch, LabelField, Measure } from './MapInputs'
@@ -231,7 +231,7 @@ function Labels({ s }: { s: Studio }) {
   const size = fontOf(m)
   const has = ids.some((id) => s.label(id) || s.byId.get(id)?.row.leaderOnly)
   const canName = s.points.every((id) => {
-    const point = m.type === 'worldMap' ? m.pins?.[pinIndex(id)] : undefined
+    const point = m.pins?.[pinIndex(id)]
     return point && !!atCity(point)
   })
   const one = s.byId.get(ids[0])
@@ -361,7 +361,7 @@ function Labels({ s }: { s: Studio }) {
                 }
               />
             )}
-            {m.type === 'worldMap' && s.points.length === ids.length && (
+            {s.points.length > 0 && s.points.length === ids.length && (
               <Measure
                 name="글자 회전"
                 min={-180}
@@ -443,7 +443,7 @@ export function MapInspector({ s }: { s: Studio }) {
                 {ids.length > 1 && <small>왼쪽 손잡이를 끌면 기호를 넣을 순서가 바뀝니다.</small>}
               </section>
               {s.regions.length > 0 && <RegionStyle s={s} />}
-              {s.points.length > 0 && m.type === 'worldMap' && <PointStyle s={s} m={m} />}
+              {s.points.length > 0 && <PointStyle s={s} m={m} />}
               {s.tool !== 'stamp' && <Labels s={s} />}
               <button
                 className="ms-danger ms-delete"

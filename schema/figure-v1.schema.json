@@ -79024,6 +79024,298 @@
         "type": {
           "const": "koreaMap"
         },
+        "pins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "lon": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "label": {
+                "type": "string"
+              },
+              "card": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "paddingX": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "paddingRight": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "paddingY": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "leading": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "wrap": {
+                    "type": "boolean"
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right",
+                      "justify"
+                    ]
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "corner": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "connector": {
+                    "enum": [
+                      "line",
+                      "dashed",
+                      "wedge"
+                    ]
+                  },
+                  "tailWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "attachment": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "side": {
+                        "enum": [
+                          "top",
+                          "right",
+                          "bottom",
+                          "left"
+                        ]
+                      },
+                      "at": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "side",
+                      "at"
+                    ]
+                  },
+                  "badge": {
+                    "type": "string"
+                  },
+                  "badgeX": {
+                    "type": "number"
+                  },
+                  "badgeY": {
+                    "type": "number"
+                  },
+                  "badgeRadius": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "badgeFill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "badgeColor": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "blankWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "width"
+                ]
+              },
+              "dx": {
+                "type": "number"
+              },
+              "dy": {
+                "type": "number"
+              },
+              "leader": {
+                "type": "boolean"
+              },
+              "leaderWidth": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "leaderGap": {
+                "type": "number",
+                "minimum": 0
+              },
+              "labelFill": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "haloWidth": {
+                "type": "number",
+                "minimum": 0
+              },
+              "fontSize": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "labelAngle": {
+                "type": "number"
+              },
+              "symbol": {
+                "enum": [
+                  "dot",
+                  "ring",
+                  "square",
+                  "triangle",
+                  "diamond",
+                  "star",
+                  "none"
+                ]
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "fill": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "strokeWidth": {
+                "type": "number",
+                "minimum": 0
+              },
+              "area": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "rx": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "ry": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "angle": {
+                    "type": "number"
+                  },
+                  "edge": {
+                    "enum": [
+                      "dashed",
+                      "solid",
+                      "soft",
+                      "none"
+                    ]
+                  },
+                  "underlay": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "rx",
+                  "ry"
+                ]
+              }
+            },
+            "required": [
+              "lon",
+              "lat",
+              "label"
+            ]
+          }
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "strokeWidth": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "dash": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "minItems": 1,
+                "maxItems": 16
+              },
+              "mode": {
+                "enum": [
+                  "greatCircle",
+                  "straight",
+                  "curve"
+                ]
+              },
+              "bend": {
+                "type": "number"
+              },
+              "arrow": {
+                "enum": [
+                  "start",
+                  "end",
+                  "both"
+                ]
+              },
+              "headSize": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ]
+          }
+        },
         "name": {
           "type": "string",
           "pattern": "\\S"
@@ -79640,7 +79932,7 @@
         "height",
         "level"
       ],
-      "description": "대한민국 행정구역(2025-01-01). 시도 2자리, 시군구 5자리 코드로 표시한다."
+      "description": "대한민국 행정구역(2025-01-01). 시도 2자리, 시군구 5자리 코드로 표시한다. pins는 경도·위도, routes는 두 지점의 순번(0부터)을 쓴다."
     },
     "worldMap": {
       "type": "object",
