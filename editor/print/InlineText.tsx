@@ -5,6 +5,8 @@ import { replaceSets } from '../../src/diagrams/venn-edit'
 import type { SetDiagramMark } from '../../src/types'
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { assertFigureSchema } from '../../src/validate'
+import { setComboValue } from '../../src/charts/combo-edit'
+import type { ComboChartMark } from '../../src/charts/combo-types'
 import { columnLayout } from '../../src/charts/column-geometry'
 import { setColumnValue } from '../../src/charts/column-edit'
 import type { ColumnChartMark } from '../../src/charts/column-types'
@@ -190,6 +192,17 @@ function edits(doc: Document, { id, path }: LabelBinding, raw: string) {
       : raw
   const changes: Change[] = [[path, value]]
   const m = node(doc, id)
+  if (m.type === 'comboChart' && path.at(-2) === 'labels') {
+    const target = path.slice(0, -1)
+    return [[target, { ...at(doc, target), [String(path.at(-1))]: raw }]] as Change[]
+  }
+  if (m.type === 'comboChart' && path.at(-2) === 'values') {
+    const n = raw.trim() ? Number(raw.trim().replace(/^−/, '-')) : null
+    if (n !== null && !Number.isFinite(n)) throw Error('관측값에는 숫자 또는 빈칸을 입력하세요.')
+    return [
+      [markPath(id), setComboValue(m as ComboChartMark, Number(path.at(-3)), Number(path.at(-1)), n)],
+    ] as Change[]
+  }
   if (m.type === 'columnChart' && !m.ticks && path.at(-4) === 'ticks') {
     const ticks = columnLayout(m as ColumnChartMark).ticks.map(({ t }, i) =>
       i === Number(path.at(-3)) ? { ...t, label: { ...t.label, text: raw } } : t,

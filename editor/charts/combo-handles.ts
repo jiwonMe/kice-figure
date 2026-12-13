@@ -1,0 +1,191 @@
+import { comboCurve, comboLayout, type ComboSample } from '../../src/charts/combo-geometry'
+import { moveComboValue, resizeCombo } from '../../src/charts/combo-edit'
+import { compact } from '../../src/charts/column-geometry'
+import type { ComboChartMark as Chart } from '../../src/charts/combo-types'
+import type { Handle, Drag } from '../canvas/gizmo'
+import { round, type Path } from '../model'
+import { offsetGrip } from '../properties/label-handles'
+
+export function comboHandles(m: Chart, base: Path): Handle[] {
+  const l = comboLayout(m)
+  const { fs, bar, width, height, axes, traces, titles } = l
+  const bodies: Handle[] = [],
+    corners: Handle[] = [],
+    nodes: Handle[] = [],
+    labels: Handle[] = []
+  const edit =
+    (sample: ComboSample): Drag =>
+    (_, dy, shift, free) => {
+      const next = moveComboValue(m, l, sample, sample.y + dy, shift, free)
+      return next.series.flatMap((s, j): ReturnType<Drag> => {
+        const value = s.values[sample.i]
+        return value === m.series[j].values[sample.i] ? [] : [[[...base, 'series', j, 'values', sample.i], value]]
+      })
+    }
+  for (const { j, s, side, samples, style } of traces) {
+    const seriesKey = 'series:' + j
+    const axis = side === 'right' ? width : 0
+    const first = samples.find((q) => q)
+    if (s.kind === 'line' && first) {
+      const d = comboCurve(samples, s.interpolation)
+      bodies.push({
+        ...first,
+        focus: seriesKey,
+        label: s.name + ' 연결선',
+        cursor: 'pointer',
+        visual: { kind: 'curveTrace', d, x: first.x, y: first.y, dense: true },
+        drag: () => [],
+      })
+    }
+    let last
+    for (const q of samples)
+      if (q) {
+        last = q
+        const { i, x, y, value } = q
+        const name = (m.categories[i].replaceAll('\n', '') || i + 1) + ' · ' + s.name
+        const focus = 'value:' + j + ':' + i
+        const drag = edit(q)
+        const handle = { x, y, drag, focus, label: name + ' 값', cursor: 'ns-resize' }
+        if (s.kind === 'bar') {
+          const h = Math.abs(q.base - y)
+          if (h)
+            bodies.push({
+              ...handle,
+              y: (q.base + y) / 2,
+              label: name + ' 막대',
+              visual: { kind: 'columnBody', width: bar, height: h, horizontal: false, value },
+            })
+          corners.push({
+            ...handle,
+            visual: { kind: 'valueEdge', vertical: true, span: bar, value, baseline: q.base - y },
+          })
+          corners.push({
+            x: x + bar / 2,
+            y: (q.base + y) / 2,
+            focus,
+            showFor: [focus],
+            label: name + ' 막대 너비',
+            cursor: 'ew-resize',
+            visual: { kind: 'columnWidth', horizontal: false, span: h, value: bar },
+            drag: (dx, _, shift) => {
+              if (shift) {
+                const q = { ...m }
+                delete q.barWidth
+                return [[base, q]]
+              }
+              return [[[...base, 'barWidth'], Math.max(0.1, round(bar + 2 * dx))]]
+            },
+          })
+        } else {
+          nodes.push({
+            ...handle,
+            visual: { kind: 'comboNode', axis: axis - x, value, radius: style.radius, dense: samples.length > 18 },
+          })
+        }
+      }
+    if (s.label && last)
+      labels.push({
+        ...offsetGrip(
+          s.label,
+          last,
+          fs,
+          [...base, 'series', j, 'label'],
+          seriesKey,
+          s.name + ' 끝 라벨',
+          fs * 1.4,
+          0,
+        ),
+        showFor: undefined,
+      })
+  }
+  for (const side of ['left', 'right'] as const) {
+    const a = m[side],
+      scale = axes[side]
+    if (!scale || !a || a.hidden) continue
+    const left = side === 'left',
+      x = left ? 0 : width
+    const title = left ? '왼쪽' : '오른쪽'
+    if (a.title)
+      labels.push({
+        ...offsetGrip(a.title, titles[side], fs, [...base, side, 'title'], side, title + ' 축 제목'),
+        showFor: undefined,
+      })
+    for (const max of [false, true]) {
+      const value = max ? scale.max : scale.min
+      const input: Drag = (_, dy, shift, free) => {
+        const raw = value - (dy * (scale.max - scale.min)) / height
+        const step = shift ? scale.step : scale.step / 10
+        let next = free ? raw : Math.round(raw / step) * step
+        const values = traces
+          .filter((t) => t.side === side)
+          .flatMap((t) => t.samples.flatMap((p) => (p ? [p.end] : [])))
+        if (m.stacked && traces.some((t) => t.side === side && t.s.kind === 'bar')) values.push(0)
+        next = max ? Math.max(scale.min + step, ...values, next) : Math.min(scale.max - step, ...values, next)
+        return [[[...base, side, max ? 'max' : 'min'], compact(next)]]
+      }
+      corners.push({
+        x,
+        y: max ? -height : 0,
+        focus: side,
+        cursor: 'ns-resize',
+        label: title + ' 축 ' + (max ? '최댓값' : '최솟값'),
+        visual: { kind: 'comboLimit', left, max, value, span: height },
+        drag: input,
+      })
+    }
+  }
+  for (const key of ['title', 'categoryTitle'] as const)
+    if (m[key])
+      labels.push({
+        ...offsetGrip(
+          m[key],
+          titles[key],
+          fs,
+          [...base, key],
+          'chart',
+          key === 'title' ? '그래프 제목' : '범주축 제목',
+        ),
+        showFor: undefined,
+      })
+  if (m.legend && l.keys) {
+    const k = l.keys
+    labels.push({
+      x: k.x + k.width / 2,
+      y: k.y + k.height / 2,
+      focus: 'legend',
+      label: '복합 그래프 범례',
+      cursor: 'move',
+      visual: { kind: 'columnLegend', width: k.width, height: k.height },
+      drag: (dx, dy) => [
+        [[...base, 'legend', 'x'], round(k.x + dx)],
+        [[...base, 'legend', 'y'], round(k.y + dy)],
+      ],
+    })
+  }
+  corners.push({
+    x: width,
+    y: -height,
+    focus: 'chart',
+    label: '복합 그래프 크기',
+    cursor: 'nesw-resize',
+    visual: { kind: 'frameCorner', w: width, h: height, left: false, top: true },
+    drag: (dx, dy, shift) => {
+      const scale = Math.max(
+        24 / width,
+        24 / height,
+        1 + (width * dx - height * dy) / (width * width + height * height),
+      )
+      return [
+        [
+          base,
+          resizeCombo(
+            m,
+            round(shift ? width * scale : Math.max(24, width + dx)),
+            round(shift ? height * scale : Math.max(24, height - dy)),
+          ),
+        ],
+      ]
+    },
+  })
+  return [...bodies, ...corners, ...nodes, ...labels]
+}

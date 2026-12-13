@@ -1,5 +1,6 @@
+import { ChartPaste } from './ChartPaste'
 import { useEffect, useState, type PointerEvent } from 'react'
-import { ChartColumn, ChartColumnStacked, ChartBar, ClipboardPaste, Check, X, Columns2, Rows2 } from 'lucide-react'
+import { ChartColumn, ChartColumnStacked, ChartBar, ClipboardPaste, Check, Columns2, Rows2 } from 'lucide-react'
 import type { ColumnChartMark as Chart } from '../../src/charts/column-types'
 import type { DiagramPoint as Point } from '../../src/graphics/diagram-types'
 import { columnLayout } from '../../src/charts/column-geometry'
@@ -296,42 +297,19 @@ export function useColumnInk({
           )}
         </>
       ) : (
-        <>
-          <div className="plot-ink-row">
-            <strong>표 붙여넣기</strong>
-            <button title="닫기 (Esc)" aria-label="표 붙여넣기 취소" onClick={close}>
-              <X />
-            </button>
-          </div>
-          <p>
-            스프레드시트에서 표를 복사하세요. 첫 열은 범주, 첫 행은 계열 이름으로 쓸 수 있습니다. 숫자만 넣으면
-            기존 범주 이름을 유지합니다.
-          </p>
-          <textarea
-            aria-label="막대 데이터 붙여넣기"
-            autoFocus
-            placeholder={'범주\t봄\t가을\n서울\t24\t17\n부산\t52\t41'}
-            value={table}
-            onChange={(e) => {
-              write({ source: m, text: e.target.value })
-              report('')
-            }}
-          />
-          {error && <p role="alert">{error}</p>}
-          <div className="plot-ink-row">
-            <strong>기존 표를 교체합니다</strong>
-            <button
-              className="plot-submit"
-              title="적용 (Ctrl/⌘ + Enter)"
-              aria-label="표 적용"
-              onClick={finish}
-              disabled={!table.trim()}
-            >
-              <Check />
-              적용
-            </button>
-          </div>
-        </>
+        <ChartPaste
+          name="막대 데이터 붙여넣기"
+          value={table}
+          error={error}
+          close={close}
+          apply={finish}
+          hint="스프레드시트에서 표를 복사하세요. 첫 열은 범주, 첫 행은 계열 이름으로 쓸 수 있습니다. 숫자만 넣으면 기존 범주 이름을 유지합니다."
+          placeholder={'범주\t봄\t가을\n서울\t24\t17\n부산\t52\t41'}
+          change={(text) => {
+            write({ source: m, text })
+            report('')
+          }}
+        />
       )}
     </div>
   )

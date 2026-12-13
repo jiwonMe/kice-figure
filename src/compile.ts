@@ -1,3 +1,4 @@
+import {comboChart} from "./charts/combo.js";
 import {strata} from "./earth/strata.js";
 import {trajectory} from "./physics/mechanics/trajectory.js";
 import {numberLine} from "./charts/number-line.js";
@@ -358,6 +359,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(trajectory(mark), mark);
     } else if (mark.type === "strata") {
       emit(strata(mark), mark);
+    } else if (mark.type === "comboChart") {
+      emit(comboChart(mark), mark);
     } else if (mark.type === "inclineTrack") {
       emit(inclineTrack(mark), mark);
     } else if (mark.type === "vesselSystem") {

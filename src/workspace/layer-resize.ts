@@ -15,7 +15,7 @@ const common = lengths(
   "x y x2 y2 dx dy width height corner radius fontSize mathSize emptyLineHeight leading circle haloWidth strokeWidth headLength headWidth headSize bend gap",
 );
 const guides = "baseline extension lead";
-const dashes = lengths("dash guideDash breakDash ropeDash");
+const dashes = lengths("dash guideDash breakDash ropeDash gridDash");
 const units: Record<string, [number, number | undefined, Set<string>]> = {
   examCard: [18, 1, lengths("paddingX paddingRight paddingY badgeRadius badgeX badgeY blankWidth tailWidth")],
   symbolLegend: [21, undefined, lengths("size spacing indent separatorAt paddingX paddingY")],
@@ -30,6 +30,13 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
     22,
     1.32,
     lengths("exitOffset entryOffset separation margin padding secondBend rounding startGap endGap"),
+  ],
+  comboChart: [
+    17,
+    1,
+    lengths(
+      "barWidth barGap tickLength labelGap categoryGap categoryLeading categorySize tickSize gridWidth swatchWidth swatchHeight rowHeight padding",
+    ),
   ],
   columnChart: [
     18,

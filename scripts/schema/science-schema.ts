@@ -1,3 +1,4 @@
+import {comboChart} from "./charts/combo-schema.js";
 import {strata} from "./earth/strata-schema.js";
 import {trajectory} from "./physics/mechanics/trajectory-schema.js";
 import {numberLine} from "./charts/number-line-schema.js";
@@ -98,6 +99,7 @@ export const scienceDefinitions = {
   numberLine,
   trajectory,
   strata,
+  comboChart,
   inclineTrack,
   drawingGuide,
   windField,

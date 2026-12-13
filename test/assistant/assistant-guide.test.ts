@@ -14,6 +14,9 @@ const create = (kind: string) =>
       : undefined;
 test("named templates distinguish equipment configurations and chart variants", () => {
   assert.equal(relatedPresets("지역별 교육 기관 수를 대각선 머리글로 교차표에 정리")[0], "crossTable");
+  assert.equal(relatedPresets("여름 기온과 강수량을 그려 줘")[0],"climateChart");
+  assert.equal(relatedPresets("연령층별 인구 비율과 아파트 비율")[0],"compositionChart");
+  assert.equal(relatedPresets("연령별 인구와 성비를 이중축으로")[0],"demographicChart");
   assert.equal(relatedPresets("비커 세 개와 눈금")[0], "beakers");
   assert.equal(relatedPresets("수질 자료로 계단형 그래프를 그려줘")[0], "stepPlot");
   assert.equal(relatedPresets("가로형으로 기울어진 inclineTrack")[0], "inclineTrack");

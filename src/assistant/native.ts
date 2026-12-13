@@ -6,6 +6,9 @@ export const presets = {
   ...scienceFormats,
   circuit: "전기 회로와 도선·소자",
   table: "표, 병합 셀",
+  climateChart: "월별 기온과 강수량",
+  compositionChart: "연령층별 구성비, 누적 막대와 점",
+  demographicChart: "연령별 인구와 성비",
   crossTable: "교차표, 대각선 머리글",
   fraction: "분수",
   worldMap: "세계 지도",
@@ -40,6 +43,10 @@ The following keys are PRESET IDS, not arbitrary mark types or fields. Insert th
 /** Extra keys whose underlying mark differs from the tool name or whose
  * short Korean title alone does not describe the result. */
 const templateTerms: [keyof typeof presets, RegExp][] = [
+  ["climateChart", /기후그래프|기후도표|기온.*강수|강수.*기온|기온.*강우|강우.*기온|월별강수량/],
+  ["compositionChart", /연령층별인구비율|연령별인구구성비|누적막대.*점|인구비율.*아파트|막대와점/],
+  ["demographicChart", /인구.*성비|성비.*인구|연령별인구|연령대별인구/],
+  ["comboChart", /복합그래프|혼합차트|이중축|두개의축|이중세로축|막대.*(?:선그래프|꺾은선|점그래프)|꺾은선.*막대/],
   ["lineChart", /꺾은선(?:차트|그래프)|데이터그래프|자료기반그래프/],
   ["scatter", /산점도|산포도|산포그래프/],
   ["crossTable", /교차표|분할표|이원표|(?:사선|대각선)(?:으로나눈|이있는|을넣은)?(?:셀|머리글|표|헤더)|표.*(?:사선|대각선)|대각선.*자료표/],

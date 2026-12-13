@@ -1,6 +1,33 @@
 import type { ColumnShape } from '../canvas/gizmo-shapes'
 import { TrackGrip } from '../canvas/GripPrimitives'
 export function ColumnGrip({ shape: s, z }: { shape: ColumnShape; z: number }) {
+  if (s.kind === 'comboNode') {
+    const r = Math.max(s.dense ? 3 : 4, Math.min(8, s.radius * z + 1.3))
+    return (
+      <>
+        <circle className="handle-target" r={Math.max(s.dense ? 6 : 9, r + 3)} />
+        <line x2={s.axis * z} className="part-guide part-detail" />
+        <circle className="control-surface" r={r} />
+        <circle className="glyph" r={1.4} />
+        <path className="part-line part-detail" d={'M-3 ' + (-r - 3) + 'l3 -3 3 3M-3 ' + (r + 3) + 'l3 3 3 -3'} />
+      </>
+    )
+  }
+  if (s.kind === 'comboLimit') {
+    const sign = s.left ? -1 : 1
+    const y = s.max ? -5 : 5
+    const x = sign * 42
+    return (
+      <g>
+        <path className="part-guide part-detail" d={'M0 ' + s.span * z * (s.max ? 1 : -1) + 'V0L' + [x, y]} />
+        <g transform={'translate(' + [x, y] + ')'}>
+          <rect className="handle-target" x={-9} y={-12} width={18} height={24} />
+          <rect className="control-surface" x={-5} y={-8} width={10} height={16} rx={5} />
+          <path className="glyph-line" d="M-2 -2L0 -4L2 -2M-2 2L0 4L2 2" />
+        </g>
+      </g>
+    )
+  }
   if (s.kind === 'columnLegend' || s.kind === 'columnBody') {
     const w = s.width * z,
       h = s.height * z

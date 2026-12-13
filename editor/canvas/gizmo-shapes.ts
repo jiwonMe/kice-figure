@@ -309,6 +309,8 @@ export type RulerShape={vertical:boolean}&(
   | {kind:'rangeEnd';height:number;first:boolean;zoomed:boolean;value:number}
 )
 export type ColumnShape =
+  | {kind:'comboNode';axis:number;value:number;radius:number;dense:boolean}
+  | {kind:'comboLimit';left:boolean;max:boolean;value:number;span:number}
   | {kind:'columnBody';width:number;height:number;horizontal:boolean;value:number}
   | {kind:'columnWidth'|'columnGroup';horizontal:boolean;span:number;value:number}
   | {kind:'columnBreak';horizontal:boolean;value:number;d:string;x:number;y:number}

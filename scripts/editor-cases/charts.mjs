@@ -1,6 +1,106 @@
 import assert from "node:assert/strict";
 
 export default {
+  async comboStack({page, wait, shot, h, get, drag, pick, insert}) {
+    await insert("누적 막대와 점");
+    const before = await get();
+    assert.equal(before.type, "comboChart");
+    assert(before.stacked);
+    await drag(h("(나) · 유소년층 값", ".part-hit"), 0, -21);
+    const after = await get();
+    const [a, b, c, d] = after.series.map((s) => s.values[1]);
+    assert(a > 18 && b < 66 && a + b + c === 100);
+    assert.equal(d, before.series[3].values[1]);
+    await shot("combo-stack");
+    await drag(h("(나) · 주택 중 아파트 비율 값"), 0, 26);
+    const point = await get();
+    assert(point.series[3].values[1] < d);
+    assert.deepEqual(point.series.slice(0, 3), after.series.slice(0, 3));
+    await pick("기준 축", "right");
+    const right = await get();
+    assert.equal(right.series[3].axis, "right");
+    assert.equal(right.right.max, 100);
+    assert(!right.right.title);
+    await page.locator(".tabs").getByText("데이터").click();
+    await wait();
+    const cell = page.getByLabel("B1 유소년층", {exact: true});
+    await cell.dblclick();
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.type("7.5");
+    await page.keyboard.press("Enter");
+    await wait(280);
+    assert.equal((await get()).series[0].values[0], 7.5);
+  },
+  async comboChart({page, wait, shot, h, get, drag, pick, insert}) {
+    await insert("기후 그래프");
+    const btn = (name) => page.locator(".column-ink").getByRole("button", {name, exact: true});
+    const initial = await get();
+    assert.equal(initial.type, "comboChart");
+    assert.equal(initial.categories.length, 12);
+    await shot("combo-graph");
+    const edit = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    const tick = await page.locator(".drawing text[data-label-index]").filter({hasText: /^100$/}).first().boundingBox();
+    await page.mouse.dblclick(tick.x + tick.width / 2, tick.y + tick.height / 2);
+    await edit.fill("㉠");
+    await edit.press("Tab");
+    await wait(320);
+    assert.equal(await edit.inputValue(), "200");
+    await edit.press("Escape");
+    assert.equal((await get()).right.labels["100"], "㉠");
+    await wait();
+    await drag(h("2 · 기온 값"), 0, 24);
+    const colder = await get();
+    assert(colder.series[1].values[1] < initial.series[1].values[1]);
+    assert.deepEqual(colder.series[0], initial.series[0]);
+    await drag(h("4 · 강수량 값", ".part-hit"), 0, -22);
+    const rain = await get();
+    assert(rain.series[0].values[3] > initial.series[0].values[3]);
+    assert.deepEqual(rain.series[1], colder.series[1]);
+    await btn("표 붙여넣기").click();
+    const paste = page.getByRole("textbox", {name: "복합 그래프 표 붙여넣기"});
+    await paste.fill("월\t기온\t강수량\n1\t-3\t15\n2\t2\t28\n3\t\t88");
+    await paste.press("Control+Enter");
+    await wait(300);
+    const m = await get();
+    assert.deepEqual(
+      m.series.map((s) => [s.name, s.kind, s.axis, s.values]),
+      [
+        ["기온", "line", "left", [-3, 2, null]],
+        ["강수량", "bar", "right", [15, 28, 88]],
+      ],
+    );
+    const d = await page.locator(".drawing>svg").boundingBox();
+    const z = d.width / 660;
+    const paint = async (i, modifier) => {
+      if (modifier) await page.keyboard.down(modifier);
+      await page.mouse.click(d.x + (m.x + (m.width * (i + 0.5)) / 3) * z, d.y + (m.y - m.height * 0.74) * z);
+      if (modifier) await page.keyboard.up(modifier);
+      await wait(300);
+    };
+    await pick("편집 계열", "0");
+    await btn("값 찍기").click();
+    await paint(2, "Shift");
+    assert.equal((await get()).series[0].values[2], 20);
+    await paint(0, "Alt");
+    assert.equal((await get()).series[0].values[0], null);
+    await pick("편집 계열", "1");
+    await paint(1, "Shift");
+    assert.equal((await get()).series[1].values[1], 300);
+    await btn("값 찍기 완료").click();
+    await btn("점 계열로 전환").click();
+    await wait(240);
+    assert.equal((await get()).series[1].kind, "point");
+    await btn("계열 값 비우기").click();
+    await wait(240);
+    assert.deepEqual((await get()).series[1].values, [null, null, null]);
+    await paint(1, "Shift");
+    await shot("combo-paint");
+    await page.keyboard.press("Escape");
+    await wait();
+    const chart = await get();
+    assert.deepEqual(chart.series[1].values, [null, 300, null]);
+    assert.deepEqual(chart.series[0].values, [null, 2, 20]);
+  },
   async diagonalHeader({page, wait, shot, get, drag, h}) {
     const box = await page.locator(".drawing>svg").boundingBox();
     const btn = (name) => page.getByRole("button", {name, exact: true});

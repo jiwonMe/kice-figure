@@ -1,0 +1,353 @@
+import { Plus, Trash2, Scaling } from 'lucide-react'
+import { Toggle } from 'dialkit'
+import { controls, Pick, type ScienceProps } from '../properties/ScienceFields'
+import { Numeric, Section } from '../properties/PropertyControls'
+import { OffsetFields } from '../properties/OffsetFields'
+import { PatternFields } from '../drawing/PatternFields'
+import { Spreadsheet } from './Spreadsheet'
+import type { ComboChartMark as Chart, ComboKind, ComboSide, ComboSeries } from '../../src/charts/combo-types'
+import {
+  updateComboSeries,
+  comboSheet,
+  comboPart,
+  addComboSeries,
+  fitCombo,
+  setComboValue,
+  removeComboPart,
+  resizeCombo,
+} from '../../src/charts/combo-edit'
+import { comboLayout } from '../../src/charts/combo-geometry'
+import type { Path } from '../model'
+
+export const seriesKinds: Record<ComboKind, string> = { bar: '막대', line: '선', point: '점' }
+export const axisNames: Record<ComboSide, string> = { left: '왼쪽 축', right: '오른쪽 축' }
+
+export function ComboControls(props: ScienceProps<Chart>) {
+  const { mark: m, base, update, dataTab, focusPart, selectPart } = props
+  const sheet = comboSheet(m, base)
+  if (dataTab)
+    return (
+      <>
+        <Spreadsheet title="복합 그래프 데이터" sheet={sheet} update={update} />
+        <p className="science-help">
+          첫 열은 범주입니다. 빈 값은 표시하지 않습니다. 표 전체를 바꾸려면 위 도구에서 표 붙여넣기를 선택하세요.
+        </p>
+      </>
+    )
+  const fields = controls(props),
+    { num, text, toggle, choose, optional, set, clear, change } = fields
+  const l = comboLayout(m),
+    { fs, sw, axes } = l
+  const key = focusPart && comboPart(m, focusPart) ? focusPart : 'chart'
+  const { kind, j, i } = comboPart(m, key)!
+  const s = m.series[j]
+  const label = (i: number) => m.categories[i].replaceAll('\n', '') || String(i + 1)
+  const options: [string, string][] = [
+    ['chart', '그래프 전체'],
+    ['left', '왼쪽 축'],
+  ]
+  if (m.right) options.push(['right', '오른쪽 축'])
+  if (m.legend) options.push(['legend', '범례'])
+  m.series.forEach((s, index) =>
+    options.push(['series:' + index, index + 1 + ' · ' + s.name + ' (' + axisNames[s.axis ?? 'left'] + ')']),
+  )
+  if (kind === 'value') options.push([key, label(i) + ' · ' + s.name])
+  if (kind === 'group') options.push([key, label(i)])
+  function remove(name: string, disabled = false) {
+    return (
+      <div className="science-row">
+        <button onClick={() => selectPart('chart')}>전체 보기</button>
+        <button
+          className="remove"
+          disabled={disabled}
+          onClick={() => selectPart('chart', removeComboPart(m, key))}
+        >
+          <Trash2 />
+          {name} 삭제
+        </button>
+      </div>
+    )
+  }
+  function add(kind: ComboKind) {
+    const side = kind === 'bar' ? m.series.find((q) => q.kind === 'bar')?.axis : undefined
+    selectPart('series:' + m.series.length, addComboSeries(m, kind, side))
+  }
+  function editSeries(patch: Partial<ComboSeries>) {
+    change(updateComboSeries(m, j, patch))
+  }
+  const axisFields = (side: ComboSide) => {
+    const axis = m[side]!,
+      scale = axes[side]!
+    return (
+      <>
+        <p className="science-help">
+          {m.series
+            .filter((s) => (s.axis ?? 'left') === side)
+            .map((s) => s.name)
+            .join(' · ') || '연결된 계열 없음'}
+        </p>
+        {num([side, 'min'], '최솟값', 0, -1e9, scale.max - 0.0001)}
+        {num([side, 'max'], '최댓값', 100, scale.min + 0.0001, 1e9)}
+        {num([side, 'step'], '눈금 간격', scale.step, 0.00001, 1e9)}
+        {num([side, 'subdivisions'], '눈금 사이 분할', 1, 1, 64, 1)}
+        {(axis.subdivisions ?? 1) > 1 &&
+          num([side, 'labelOffset'], '첫 숫자까지 칸 수', 0, 0, (axis.subdivisions ?? 1) - 1, 1)}
+        {axis.labels && (
+          <div className="science-row">
+            <button onClick={() => clear([side, 'labels'])}>직접 쓴 눈금 초기화</button>
+          </div>
+        )}
+        {num([side, 'tickLength'], '눈금 길이', fs * 0.34, 0, 200)}
+        {num([side, 'labelGap'], '글자 간격', fs * 0.18, -100, 200)}
+        {toggle([side, 'hideZero'], '0 표기 숨기기')}
+        {toggle([side, 'hidden'], '이 축 숨기기')}
+        <OffsetFields fields={fields} p={[side, 'title']} label="축 제목" value={axis.title} fs={fs} />
+        {side === 'right' && !m.series.some((s) => s.axis === 'right') && (
+          <div className="science-row">
+            <button
+              className="remove"
+              onClick={() => {
+                const next = { ...m }
+                delete next.right
+                if (next.grid === 'right') delete next.grid
+                selectPart('chart', next)
+              }}
+            >
+              <Trash2 />
+              오른쪽 축 삭제
+            </button>
+          </div>
+        )}
+      </>
+    )
+  }
+  function seriesFields() {
+    const p: Path = ['series', j],
+      { style } = l.traces[j]
+    return (
+      <>
+        {text([...p, 'name'], '계열 이름')}
+        <Pick
+          label="표현"
+          options={Object.entries(seriesKinds)}
+          value={s.kind}
+          change={(v) => editSeries({ kind: v as ComboKind })}
+        />
+        <Pick
+          label="기준 축"
+          options={Object.entries(axisNames)}
+          value={s.axis ?? 'left'}
+          change={(v) => editSeries({ axis: v as ComboSide })}
+        />
+        {s.kind === 'line' && (
+          <>
+            {choose([...p, 'interpolation'], '연결', { linear: '직선', smooth: '곡선', step: '계단' })}
+            <Toggle
+              label="점선"
+              checked={!!s.dash?.length}
+              onChange={(v) => (v ? set([...p, 'dash'], [5, 3]) : clear([...p, 'dash']))}
+            />
+          </>
+        )}
+        {s.kind !== 'bar' && (
+          <>
+            {choose([...p, 'marker'], '점 모양', {
+              circle: '원',
+              square: '네모',
+              diamond: '마름모',
+              triangle: '삼각형',
+            })}
+            {num([...p, 'radius'], '점 반지름', style.radius, 0, 100)}
+          </>
+        )}
+        {text([...p, 'fill'], s.kind === 'bar' ? '막대 색' : '점 색', style.fill)}
+        {text([...p, 'stroke'], '선 색', style.stroke)}
+        {num([...p, 'strokeWidth'], '선 두께', s.kind === 'point' ? 0 : style.strokeWidth, 0, 20, 0.05)}
+        {s.kind === 'bar' && (
+          <PatternFields
+            fields={fields}
+            path={[...p, 'pattern']}
+            value={s.pattern}
+            radius={Math.hypot(l.bar, m.height) / 2}
+          />
+        )}
+        {toggle([...p, 'showValues'], '값 표시')}
+        {m.legend && toggle([...p, 'hideLegend'], '범례에서 제외')}
+        <OffsetFields
+          label="마지막 값 옆 이름"
+          p={[...p, 'label']}
+          fields={fields}
+          value={s.label}
+          fs={fs}
+          dx={fs * 1.4}
+          dy={0}
+          leader
+        />
+        {remove('계열', m.series.length === 1)}
+      </>
+    )
+  }
+  function layout() {
+    return (
+      <>
+        <p className="science-help">
+          막대 끝이나 점을 위아래로 끌어 값을 바꿉니다. Shift는 눈금에, Ctrl/⌘는 포인터에 맞춥니다.
+        </p>
+        <div className="science-row">
+          <button onClick={() => selectPart('left')}>왼쪽 축</button>
+          <button
+            onClick={() =>
+              m.right ? selectPart('right') : selectPart('right', { ...m, right: { max: 100, step: 20 } })
+            }
+          >
+            {m.right ? '오른쪽 축' : '+ 오른쪽 축'}
+          </button>
+          <button title="축을 자료 범위에 맞춤" onClick={() => change(fitCombo(m, true))}>
+            <Scaling />
+            맞춤
+          </button>
+        </div>
+        {m.series.map((s, j) => (
+          <div className="science-row" key={j}>
+            <button onClick={() => selectPart('series:' + j)}>
+              {s.name} · {seriesKinds[s.kind]} · {axisNames[s.axis ?? 'left']}
+            </button>
+          </div>
+        ))}
+        <Numeric
+          name="그림 너비"
+          value={m.width}
+          bounds={[10, 8000, 0.1]}
+          change={(v) => change(resizeCombo(m, v, m.height))}
+        />
+        <Numeric
+          name="그림 높이"
+          value={m.height}
+          bounds={[10, 8000, 0.1]}
+          change={(v) => change(resizeCombo(m, m.width, v))}
+        />
+        {m.series.some((s) => s.kind === 'bar') && (
+          <>
+            <Toggle
+              label="막대 누적"
+              checked={!!m.stacked}
+              onChange={(stacked) => change(fitCombo({ ...m, stacked }))}
+            />
+            {num(['barWidth'], '막대 너비', l.bar, 0.01, 1000)}
+            {num(['barGap'], '막대 사이', l.gap, 0, 500)}
+          </>
+        )}
+        {num(['inset'], '양끝 여백 (칸)', 0.5, 0, 5, 0.05)}
+        {choose(['frame'], '테두리', { box: '상자', open: '위쪽 열기', axes: '축만' })}
+        {optional(['grid'], '격자 기준', m.right ? axisNames : { left: '왼쪽 축' })}
+        {m.grid && (
+          <>
+            {num(['gridWidth'], '격자 두께', sw * 0.7, 0, 10, 0.05)}
+            <Toggle
+              label="격자 점선"
+              checked={m.gridDash?.length !== 0}
+              onChange={(v) => set(['gridDash'], v ? [4, 3] : [])}
+            />
+          </>
+        )}
+        {optional(['categoryTicks'], '가로 눈금', { center: '범주 중앙', between: '범주 사이' })}
+        {num(['strokeWidth'], '테두리 두께', sw, 0.01, 20, 0.05)}
+        {num(['fontSize'], '기본 크기', fs, 1, 180)}
+        {num(['tickSize'], '수치 크기', fs, 1, 180)}
+        {num(['categorySize'], '범주 크기', fs, 1, 180)}
+        {num(['categoryGap'], '범주 간격', fs * 0.35, -50, 200)}
+        {num(['categoryLeading'], '범주 줄 간격', l.leading, 0.1, 200)}
+        <OffsetFields fields={fields} p={['title']} label="그래프 제목" value={m.title} fs={fs} />
+        <OffsetFields fields={fields} p={['categoryTitle']} label="가로축 단위" value={m.categoryTitle} fs={fs} />
+        <div className="science-row">
+          <button
+            onClick={() =>
+              m.legend
+                ? selectPart('legend')
+                : selectPart('legend', {
+                    ...m,
+                    legend: { x: m.width * 0.08, y: fs * 2.2, columns: Math.min(m.series.length, 3) },
+                  })
+            }
+          >
+            {m.legend ? '범례 설정' : '+ 범례'}
+          </button>
+        </div>
+      </>
+    )
+  }
+  const legend = () => (
+    <>
+      {num(['legend', 'x'], '왼쪽 X')}
+      {num(['legend', 'y'], '위쪽 Y')}
+      {num(['legend', 'columns'], '열 수', 1, 1, 64, 1)}
+      {num(['legend', 'width'], '범례 너비', l.keys?.width ?? 100, 1, 3000)}
+      {num(['legend', 'fontSize'], '글자 크기', fs * 0.88, 1, 90)}
+      {num(['legend', 'rowHeight'], '행 높이', (m.legend?.fontSize ?? fs * 0.88) * 1.4, 1, 200)}
+      {num(['legend', 'swatchWidth'], '견본 너비', l.keys?.w ?? fs, 1, 200)}
+      {num(['legend', 'swatchHeight'], '견본 높이', l.keys?.h ?? fs * 0.6, 1, 200)}
+      {num(['legend', 'padding'], '안쪽 여백', fs * 0.35, 0, 200)}
+      {num(['legend', 'gap'], '기호 간격', fs * 0.3, 0, 200)}
+      {toggle(['legend', 'frame'], '범례 테두리', true)}
+      {remove('범례')}
+    </>
+  )
+  return (
+    <Section name="복합 그래프">
+      <Pick label="편집 대상" value={key} change={selectPart} options={options} />
+      <div className="science-row">
+        {(Object.keys(seriesKinds) as ComboKind[]).map((type) => (
+          <button key={type} title={seriesKinds[type] + ' 계열 추가'} onClick={() => add(type)}>
+            <Plus />
+            {seriesKinds[type]}
+          </button>
+        ))}
+      </div>
+      {kind === 'value' && (
+        <>
+          {text(['categories', i], '범주')}
+          <Numeric
+            name="관측값"
+            value={s.values[i] ?? 0}
+            bounds={[-1e9, 1e9, 0.1]}
+            change={(v) => change(setComboValue(m, j, i, v))}
+          />
+          <Toggle
+            label="결측 처리"
+            checked={s.values[i] === null}
+            onChange={(v) => change(setComboValue(m, j, i, v ? null : 0))}
+          />
+          <button className="science-help" onClick={() => selectPart('group:' + i)}>
+            이 범주 편집
+          </button>
+        </>
+      )}
+      {kind === 'group' && (
+        <>
+          {text(['categories', i], '범주 이름')}
+          {remove('범주', m.categories.length === 1)}
+        </>
+      )}
+      {kind === 'chart'
+        ? layout()
+        : kind === 'left' || kind === 'right'
+          ? axisFields(kind)
+          : kind === 'legend'
+            ? legend()
+            : kind === 'group'
+              ? null
+              : seriesFields()}
+      <div className="science-row">
+        <button
+          onClick={() => {
+            const [[, next]] = sheet.append!()
+            selectPart('group:' + m.categories.length, next as Chart)
+          }}
+        >
+          <Plus />
+          범주 추가
+        </button>
+      </div>
+    </Section>
+  )
+}

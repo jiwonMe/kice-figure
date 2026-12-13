@@ -11,6 +11,7 @@ import { useStrata } from '../earth/useStrata'
 import { usePendulum } from '../physics/mechanics/usePendulum'
 import { useTrajectory } from '../physics/mechanics/useTrajectory'
 import { useInclineTool } from '../physics/mechanics/useInclineTool'
+import { useComboInk } from '../charts/useComboInk'
 import { useColumnInk } from '../charts/useColumnInk'
 import { useNumberLine } from '../charts/useNumberLine'
 import { usePlotInk } from '../charts/usePlotInk'
@@ -316,7 +317,7 @@ export function Stage({
   const typing = editing?.source === svg && !preview ? editing : undefined
   const editableLabels =
     typing &&
-    ['verticalText', 'fraction', 'columnChart', 'table', 'numberLine', 'signalPlot'].includes(
+    ['verticalText', 'fraction', 'columnChart', 'comboChart', 'table', 'numberLine', 'signalPlot'].includes(
       node(doc, typing.binding.id)?.type,
     )
       ? (drawing.text?.labels.filter((q) => q.id === typing.binding.id) ?? [])
@@ -358,7 +359,8 @@ export function Stage({
   const swing = usePendulum({ ...inkContext, focusPart })
   const geology = useStrata({ ...inkContext, focusPart, select })
   const venn = useVennInk({ ...inkContext, select })
-  const plot = [venn, geology, swing, motion, ruler, columns, incline].find((tool) => tool.bar) ?? graph
+  const combo = useComboInk({ ...inkContext, focusPart, select })
+  const plot = [combo, venn, geology, swing, motion, ruler, columns, incline].find((tool) => tool.bar) ?? graph
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return
     cancelGesture()

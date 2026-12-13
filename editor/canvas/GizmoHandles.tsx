@@ -103,6 +103,8 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'rangeEnd':
     case 'rangeSize':
     case 'rangeLink':return <NumberLineGrip {...{shape,z}}/>
+    case 'comboNode':
+    case 'comboLimit':
     case 'columnBody':
     case 'columnGroup':
     case 'columnWidth':
@@ -632,6 +634,8 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'rangeSize':return label+' · '+formatSize(shape.value)
     case 'rangeLink':return label+' · 확대 전 구간을 옮깁니다'
     case 'rangeBand':return label+' · Shift 방향 고정'
+    case 'comboNode':return label+' · '+formatSize(shape.value)+' · 세로로 끌기 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'
+    case 'comboLimit':return label+' · '+formatSize(shape.value)+' · 세로로 끌어 범위 조절'
     case 'columnBody':return label+' · 끌어서 높이 변경 · Shift로 여러 막대 선택'
     case 'columnWidth':return '끌어서 막대 너비 변경 · Shift 자동 배치'
     case 'columnGroup':return label+' · 끌어서 범주 이동 · Shift로 원래 위치'
@@ -917,6 +921,8 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'rangeSize':
     case 'ratioGrip':
     case 'typeSpacing':return formatSize(s.value)
+    case 'comboNode':
+    case 'comboLimit':
     case 'columnWidth':
     case 'columnBody':
     case 'valueEdge':

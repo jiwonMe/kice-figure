@@ -1,3 +1,5 @@
+import {makeClimate,makeDemographic,makeComposition} from '../src/charts/combo-presets'
+import {makeCombo} from '../src/charts/combo-edit'
 import {makeExamCard} from '../src/diagrams/card-layout'
 import {makeMapLegend} from '../src/maps/map-key'
 import {makeStrata} from '../src/earth/strata-edit'
@@ -41,6 +43,9 @@ export type ObjectKind =
   | 'koreaMap'
   | 'table'
   | 'crossTable'
+  | 'climateChart'
+  | 'demographicChart'
+  | 'compositionChart'
   | 'bars'
   | 'lineChart'
   | 'scatter'
@@ -388,6 +393,11 @@ export function createObject(
       return makeTrajectory(cx,cy,unit)
     case 'strata':
       return makeStrata(cx,cy,unit)
+    case 'climateChart': return makeClimate(cx,cy,unit)
+    case 'compositionChart': return makeComposition(cx,cy,unit)
+    case 'demographicChart': return makeDemographic(cx,cy,unit)
+    case 'comboChart':
+      return makeCombo(cx,cy,unit)
     case 'inclineTrack':
       return makeIncline(cx,cy,unit)
     case 'fieldDiagram':

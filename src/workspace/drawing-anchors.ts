@@ -5,6 +5,7 @@ import {trajectoryLayout} from "../physics/mechanics/trajectory-geometry.js";
 import {numberLineLayout} from "../charts/number-line-geometry.js";
 import type {FigureMark} from "../types.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
+import {comboLayout} from "../charts/combo-geometry.js";
 import {columnLayout} from "../charts/column-geometry.js";
 import {inclineLayout} from "../physics/mechanics/incline-geometry.js";
 import {flowLayout} from "../diagrams/flow-geometry.js";
@@ -113,10 +114,10 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
         }
       break;
     case "examCard": {
-      const q=cardLayout(m,m.text,m.fontSize);
-      box({x:0,y:0},q.width/2,q.height/2,true);
-      if(m.pointer)point(m.pointer,"지시선 끝");
-      if(q.badge)point(q.badge,"번호");
+      const q = cardLayout(m, m.text, m.fontSize);
+      box({x: 0, y: 0}, q.width / 2, q.height / 2, true);
+      if (m.pointer) point(m.pointer, "지시선 끝");
+      if (q.badge) point(q.badge, "번호");
       break;
     }
     case "drawingGuide":
@@ -144,6 +145,12 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       const l = motionLayout(m);
       for (const {box: q} of l.positions) box(q, q.width / 2, q.height / 2);
       for (const t of l.ticks) point(t.start, "눈금");
+      break;
+    }
+    case "comboChart": {
+      const {traces, width, height} = comboLayout(m);
+      for (const x of [0, width]) for (const y of [0, -height]) point({x, y}, "그래프 모서리");
+      for (const t of traces) for (const p of t.samples) if (p) point(p, t.s.kind === "bar" ? "막대 끝" : "관측점");
       break;
     }
     case "columnChart": {
