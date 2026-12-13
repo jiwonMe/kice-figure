@@ -1,0 +1,358 @@
+import type { SignalPlotMark } from '../src/signal-types'
+import { signalLayout } from '../src/signal-geometry'
+import { directionOf } from '../src/diagram-vector'
+import { offsetGrip } from './label-handles'
+import { curveHandles } from './curve-handles'
+import { measurementHandles } from './measurement-handles'
+import { stepControls } from './signal-steps'
+import { precise, waveControls } from './signal-wave'
+import type { Path } from './model'
+import type { Handle, Drag } from './gizmo'
+
+export function signalHandles(m: SignalPlotMark, base: Path) {
+  const layout = signalLayout(m)
+  const { fs, axes, origin, traces, bands, invert, guides } = layout
+  const bg: Handle[] = [],
+    axesUI: Handle[] = [],
+    ticks: Handle[] = [],
+    paths: Handle[] = [],
+    nodes: Handle[] = [],
+    tips: Handle[] = [],
+    labels: Handle[] = []
+  const measure = measurementHandles(base, fs, guides, [])
+  const move: Drag = (x, y) => [
+    [[...base, 'x'], precise(m.x + x)],
+    [[...base, 'y'], precise(m.y + y)],
+  ]
+  const root: Handle = {
+    ...origin,
+    focus: 'origin',
+    label: '그래프 기준점',
+    cursor: 'move',
+    visual: { kind: 'axisOrigin' },
+    drag: move,
+  }
+  if (m.origin)
+    labels.push(
+      offsetGrip(m.origin, origin, fs, [...base, 'origin'], 'origin', '원점 표기', -fs * 0.54, fs * 0.64),
+    )
+  for (const {
+    axis,
+    key: focus,
+    path: axisPath,
+    aux,
+    horizontal: h,
+    unit,
+    tip,
+    source,
+    ticks: marks,
+    at,
+    sign,
+  } of axes) {
+    if (axis.hidden) continue
+    const p = [...base, ...axisPath],
+      name = 'id' in axis ? axis.id + ' 보조축' : h ? '가로축' : '세로축',
+      cursor = h ? 'ew-resize' : 'ns-resize'
+    const min = axis.min ?? 0,
+      max = axis.max,
+      length = (max - min) * Math.abs(unit)
+    const delta = (x: number, y: number) => (h ? x : y) / unit
+    if (aux && 'id' in axis) {
+      const offset = axis.offset ?? 0
+      axesUI.push({
+        x: (tip.x + source.x) / 2,
+        y: (tip.y + source.y) / 2,
+        focus,
+        label: name + ' 간격',
+        cursor: h ? 'ns-resize' : 'ew-resize',
+        visual: { kind: 'plotSide', horizontal: h, sign, length, offset },
+        drag: (x, y) => [[[...p, 'offset'], precise(offset + sign * (h ? y : -x))]],
+      })
+    } else
+      for (const k of ['max', 'min'] as const) {
+        const end = k === 'max',
+          a = end ? source : tip,
+          b = end ? tip : source
+        axesUI.push({
+          ...b,
+          focus,
+          label: name + (end ? ' 끝' : ' 시작'),
+          cursor,
+          showFor: end ? undefined : [focus],
+          visual: { kind: 'axis', angle: -directionOf(a, b), length, value: end ? max : min },
+          drag: (x, y) => [
+            [
+              [...p, k],
+              precise(end ? Math.max(min + 1e-6, max + delta(x, y)) : Math.min(max - 1e-6, min + delta(x, y))),
+            ],
+          ],
+        })
+      }
+    if (axis.title)
+      labels.push(
+        offsetGrip(
+          axis.title,
+          tip,
+          fs,
+          [...p, 'title'],
+          focus,
+          name + ' 제목',
+          h ? -fs * 0.62 : -sign * fs * 0.87,
+          h ? sign * fs * 0.82 : fs * 0.43,
+        ),
+      )
+    if (axis.breakAt !== undefined)
+      ticks.push({
+        ...at(axis.breakAt),
+        focus,
+        cursor,
+        label: name + ' 생략 기호',
+        visual: { kind: 'axisBreak', horizontal: h, at: axis.breakAt, slashes: axis.breakStyle === 'slashes' },
+        drag: (x, y) => [[[...p, 'breakAt'], Math.max(min, Math.min(max, precise(axis.breakAt! + delta(x, y))))]],
+      })
+    const showFor = [focus, ...marks.map((_, i) => 'ticks:' + focus + ':' + i)]
+    for (const [i, { tick, point }] of marks.entries()) {
+      const path = [...p, 'ticks', i],
+        key = 'ticks:' + focus + ':' + i
+      const title = name + ' 눈금 ' + (i + 1)
+      ticks.push({
+        ...point,
+        focus: key,
+        showFor,
+        label: title,
+        cursor,
+        visual: { kind: 'axisFoot', horizontal: h, span: 0, value: tick.at },
+        drag: (x, y, shift) => {
+          const v = tick.at + delta(x, y),
+            next = precise(shift ? Math.round(v * 10) / 10 : v)
+          return [[[...path, 'at'], next]]
+        },
+      })
+      if (tick.label)
+        labels.push(
+          offsetGrip(
+            tick.label,
+            point,
+            fs,
+            [...path, 'label'],
+            key,
+            title + ' 표기',
+            h ? 0 : -sign * fs * 0.77,
+            h ? sign * fs * 0.71 : 0,
+          ),
+        )
+    }
+  }
+  for (const [i, { band: v, center, width, height, a, b }] of bands.entries()) {
+    const focus = 'bands:' + i,
+      name = '강조 구간 ' + (i + 1),
+      p = [...base, 'bands', i]
+    const h = v.axis === 'x',
+      cursor = h ? 'ew-resize' : 'ns-resize'
+    const delta = (x: number, y: number) => invert({ x, y })[v.axis]
+    bg.push({
+      ...center,
+      focus,
+      label: name,
+      cursor,
+      visual: { kind: 'annotation', width, height },
+      drag: (x, y) => [
+        [[...p, 'start'], precise(v.start + delta(x, y))],
+        [[...p, 'end'], precise(v.end + delta(x, y))],
+      ],
+    })
+    for (const k of ['start', 'end'] as const) {
+      const begin = k === 'start',
+        point = begin ? a : b
+      nodes.push({
+        x: h ? point.x : center.x,
+        y: h ? center.y : point.y,
+        focus,
+        showFor: [focus],
+        label: name + (begin ? ' 시작' : ' 끝'),
+        cursor,
+        visual: { kind: 'deviceEdge', angle: h ? 0 : 90, value: v[k] },
+        drag: (x, y) => {
+          const t = precise(v[k] + delta(x, y))
+          return [[[...p, k], begin ? Math.min(v.end - 1e-5, t) : Math.max(v.start + 1e-5, t)]]
+        },
+      })
+    }
+    if (v.label) labels.push(offsetGrip(v.label, center, fs, [...p, 'label'], focus, name + ' 표기'))
+  }
+  for (const [i, t] of traces.entries()) {
+    const { series: s, knots, d, label } = t
+    const focus = 'series:' + s.id,
+      p = [...base, 'series', i]
+    const showFor = i === 0 ? ['', focus] : [focus]
+    if (s.label) labels.push(offsetGrip(s.label, label, fs, [...p, 'label'], focus, s.id + ' 계열 표기', fs * 0.6))
+    if (s.kind === 'steps') {
+      const step = stepControls(m, s, layout, i, p, showFor)
+      paths.push(...step.paths)
+      nodes.push(...step.nodes)
+      labels.push(...step.labels)
+    } else if (s.kind === 'wave') {
+      const { drift, marks } = waveControls(s, layout, i, p, showFor)
+      const pt = t.position(0.5)
+      paths.push({
+        ...pt,
+        focus,
+        label: s.id + ' 파형',
+        cursor: 'move',
+        visual: { kind: 'curveTrace', motion: 'phase', d, ...pt },
+        drag: drift,
+      })
+      nodes.push(...marks)
+      const related = [...showFor, ...t.points.map((_, j) => 'probes:' + s.id + ':' + j)]
+      for (const [j, { knot: k, point, footX, footY }] of t.points.entries()) {
+        const path = [...p, 'probes', j],
+          id = 'probes:' + s.id + ':' + j,
+          name = s.id + ' 관측점 ' + (j + 1)
+        const drag: Drag = (dx, _, shift) => {
+          let x = k.x + dx / layout.ux
+          if (shift) x = s.crest + (Math.round(((x - s.crest) * 4) / s.period) * s.period) / 4
+          const at = Math.min(1, Math.max(0, (x - s.start) / (s.end - s.start)))
+          return [[[...path, 'at'], precise(at)]]
+        }
+        const angle = (Math.atan2(layout.uy * t.wave!.slope(k.x), layout.ux) * 180) / Math.PI
+        nodes.push({
+          ...point,
+          focus: id,
+          showFor: related,
+          cursor: 'ew-resize',
+          label: name,
+          drag,
+          visual: { kind: 'signalProbe', x: k.x, y: k.y, angle, span: footX.y - point.y, radius: k.dot ?? 0 },
+        })
+        if (k.label)
+          labels.push(offsetGrip(k.label, point, fs, [...path, 'label'], id, name + ' 표기', 0, -fs * 0.74))
+        if (k.xGuide?.label)
+          labels.push(
+            offsetGrip(
+              k.xGuide.label,
+              footX,
+              fs,
+              [...path, 'xGuide', 'label'],
+              id,
+              name + ' 가로축 표기',
+              0,
+              fs * 0.76,
+            ),
+          )
+        if (k.yGuide?.label)
+          labels.push(
+            offsetGrip(
+              k.yGuide.label,
+              footY,
+              fs,
+              [...path, 'yGuide', 'label'],
+              id,
+              name + ' 세로축 표기',
+              -fs * 0.74,
+            ),
+          )
+      }
+    } else {
+      const { invert, delta } = t.transform
+      const path = [...p, 'knots'],
+        prefix = 'knots:' + s.id
+      const c = curveHandles(knots, path, prefix, s.id, {
+        parent: focus,
+        breakBefore: (j) => !!s.knots[j]?.breakBefore,
+        write: (j, q) => {
+          const a = s.knots[j],
+            v = invert(q)
+          const updated = { ...a, x: precise(v.x), y: precise(v.y) }
+          if (q.in) updated.in = delta(q.in)
+          if (q.out) updated.out = delta(q.out)
+          return [[[...path, j], updated]]
+        },
+        drag: (x, y, shift) => {
+          const u = delta({ x, y })
+          if (shift) u.x = 0
+          return [[path, s.knots.map((k) => ({ ...k, x: precise(k.x + u.x), y: precise(k.y + u.y) }))]]
+        },
+      })
+      if (!s.markersOnly)
+        paths.push({
+          ...c.trace,
+          visual: {
+            kind: 'curveTrace',
+            dense: knots.length > 12,
+            motion: 'vertical',
+            x: c.trace.x,
+            y: c.trace.y,
+            d,
+          },
+        })
+      const visible = [...showFor, ...c.knots.map((v) => v.focus!)]
+      for (const [j, h] of c.knots.entries()) {
+        const { knot: k, footX, footY, point } = t.points[j],
+          id = h.focus!,
+          a = [...path, j],
+          name = s.id + ' ' + (j + 1)
+        nodes.push({
+          ...h,
+          showFor: s.markersOnly ? undefined : visible,
+          visual: {
+            kind: 'curveKnot',
+            index: j,
+            smooth: k.smooth,
+            data: k,
+            dense: knots.length > 12 || s.markersOnly,
+          },
+        })
+        if (k.label)
+          labels.push(offsetGrip(k.label, point, fs, [...a, 'label'], id, name + '번 표기', 0, -fs * 0.74))
+        for (const key of ['xGuide', 'yGuide'] as const) {
+          const g = k[key]
+          if (!g) continue
+          const horizontal = key === 'xGuide',
+            foot = horizontal ? footX : footY,
+            axis = horizontal ? 'x' : 'y'
+          const title = name + '번 ' + axis + '축 투영'
+          ticks.push({
+            ...foot,
+            focus: id,
+            showFor: [id],
+            label: title,
+            cursor: horizontal ? 'ew-resize' : 'ns-resize',
+            visual: {
+              kind: 'axisFoot',
+              value: k[axis],
+              horizontal,
+              span: horizontal ? point.y - foot.y : point.x - foot.x,
+            },
+            drag: (x, y) => [[[...a, axis], precise(k[axis] + delta({ x, y })[axis])]],
+          })
+          if (g.label)
+            labels.push(
+              offsetGrip(
+                g.label,
+                foot,
+                fs,
+                [...a, key, 'label'],
+                id,
+                title + ' 표기',
+                horizontal ? 0 : -fs * 0.74,
+                horizontal ? fs * 0.76 : 0,
+              ),
+            )
+        }
+      }
+      if (!s.markersOnly) tips.push(...c.tangents)
+    }
+  }
+  return [
+    ...bg,
+    ...measure.paths,
+    ...paths,
+    ...axesUI,
+    root,
+    ...ticks,
+    ...labels,
+    ...measure.ends,
+    ...nodes,
+    ...tips,
+  ]
+}

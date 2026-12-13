@@ -1,3 +1,4 @@
+import { scienceKind } from './science-catalog.ts'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -23,18 +24,25 @@ function library(): Plugin {
       .filter((n) => n.endsWith('.figure.json'))
       .map((n) => n.split('.')[0]),
   )
-  const formats = new Map<string, string>()
+  type Layer = {type:string;marks?:Layer[]}
+  const formats = new Map<string,string[]>()
+  function collect(marks:Layer[], types:Set<string>) {
+    for(const m of marks) {
+      if(m.type==='worldMap'||m.type==='koreaMap')types.add('geographic')
+      else if(m.type==='circuit'||scienceKind(m.type))types.add(m.type)
+      else if(m.type==='group')collect(m.marks??[],types)
+    }
+  }
   for (const id of names) {
     const doc = JSON.parse(readFileSync(resolve(examples, id + '.figure.json'), 'utf8'))
-    if (doc.marks?.some((m: { type: string }) => m.type === 'worldMap' || m.type === 'koreaMap'))
-      formats.set(id, 'geographic')
-    else if (doc.marks?.some((m: { type: string }) => m.type === 'circuit'))
-      formats.set(id, 'circuit')
+    const types=new Set<string>()
+    collect(doc.marks??[],types)
+    if(types.size)formats.set(id,Array.from(types))
   }
   const catalog = rows.map(({ id, file, ...row }: { id: string; file: string }) => {
     files.set(id + '.png', resolve(ref, paths.get(file.normalize())!))
     if (names.has(id)) files.set(id + '.json', resolve(examples, id + '.figure.json'))
-    return { ...row, id, editable: names.has(id), format: formats.get(id) }
+    return { ...row, id, editable: names.has(id), format: formats.get(id)?.[0], formats: formats.get(id) }
   })
   if ([...names].some((id) => !files.has(id + '.json'))) throw Error('Unindexed figure in examples/reference')
   const manifest = JSON.stringify(catalog)

@@ -1,0 +1,115 @@
+import { Plus, ArrowUp, ArrowDown, Trash2 } from 'lucide-react'
+import { Toggle } from 'dialkit'
+import type { SymbolLegendMark } from '../src/key-types'
+import { keyLayout, legendSymbols } from '../src/key-geometry'
+import { addKeyEntry, keyPart, keySheet, moveKeyEntry, removeKeyPart } from '../src/key-edit'
+import { controls, Pick, type ScienceProps } from './ScienceFields'
+import { Spreadsheet } from './Spreadsheet'
+import { Section } from './PropertyControls'
+
+export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
+  const { mark: m, base, update, focusPart, selectPart, dataTab } = props
+  const { num, text, toggle, set, choose, clear } = controls(props)
+  const { fs, rows, spacing, indent, separatorAt, leading } = keyLayout(m)
+  const key = focusPart && keyPart(m, focusPart) ? focusPart : 'legend'
+  const { i, kind } = keyPart(m, key)!
+  const { entry: e, symbol } = rows[i],
+    p = ['entries', i]
+  const options: [string, string][] = [['legend', '범례 전체']]
+  for (const { entry: q } of rows) options.push(['entries:' + q.id, q.id + ' · ' + q.text.replaceAll('\n', ' ')])
+  const add = (
+    <div className="science-row">
+      <button
+        onClick={() => {
+          const { next, key } = addKeyEntry(m)
+          selectPart(key, next)
+        }}
+      >
+        <Plus />
+        항목 추가
+      </button>
+    </div>
+  )
+  if (dataTab)
+    return (
+      <>
+        {add}
+        <Spreadsheet title="기호와 설명" sheet={keySheet(m, base)} update={update} />
+        <details className="science-detail">
+          <summary>기호 이름</summary>
+          {Object.entries(legendSymbols).map(([key, v]) => (
+            <p key={key} className="science-help">
+              {key} · {v}
+            </p>
+          ))}
+        </details>
+      </>
+    )
+  return (
+    <>
+      <Section name="기호와 범례">
+        <Pick label="편집할 부분" value={key} options={options} change={(v) => selectPart(v)} />
+        {add}
+      </Section>
+      {kind === 'entries' && (
+        <Section key={key} name={e.id + ' · ' + legendSymbols[e.symbol]}>
+          {choose([...p, 'symbol'], '기호', legendSymbols)}
+          {text([...p, 'prefix'], '앞쪽 수식')}
+          {text([...p, 'text'], '설명')}
+          {num([...p, 'size'], '기호 크기', symbol, 0.1, 150)}
+          {num([...p, 'fontSize'], '설명 크기', fs, 1, 120)}
+          {e.prefix && num([...p, 'mathSize'], '수식 크기', e.fontSize ?? fs, 1, 120)}
+          {e.symbol !== 'dot' &&
+            num(
+              [...p, 'strokeWidth'],
+              '선 굵기',
+              m.strokeWidth ?? (e.symbol === 'cross' ? symbol * 0.125 : 1.1),
+              0.1,
+              20,
+            )}
+          {['dot', 'triangle', 'square', 'diamond', 'circle', 'into', 'out'].includes(e.symbol) &&
+            text([...p, 'fill'], '채움색', e.symbol === 'dot' ? 'black' : 'white')}
+          {['line', 'triangle', 'square', 'diamond'].includes(e.symbol) && (
+            <Toggle
+              label="점선"
+              checked={!!e.dash}
+              onChange={(v) => (v ? set([...p, 'dash'], [4, 3]) : clear([...p, 'dash']))}
+            />
+          )}
+          <div className="science-row">
+            <button disabled={!i} onClick={() => set(['entries'], moveKeyEntry(m, i, i - 1))}>
+              <ArrowUp />
+              앞으로
+            </button>
+            <button disabled={i === rows.length - 1} onClick={() => set(['entries'], moveKeyEntry(m, i, i + 1))}>
+              <ArrowDown />
+              뒤로
+            </button>
+            <button
+              className="remove"
+              disabled={rows.length === 1}
+              onClick={() => selectPart('legend', removeKeyPart(m, key))}
+            >
+              <Trash2 />
+              삭제
+            </button>
+          </div>
+        </Section>
+      )}
+      <Section name="전체 배치">
+        <p className="science-help">
+          설명을 끌어 전체를 이동하거나, 기호 옆의 점 여섯 개를 끌어 순서를 조절하세요.
+        </p>
+        {toggle(['horizontal'], '가로로 나열')}
+        {num(['spacing'], '항목 간격', spacing, 0, 300)}
+        {num(['indent'], '설명 들여쓰기', indent, 0.1, 400)}
+        {text(['separator'], '구분자', ':')}
+        {m.separator !== '' && num(['separatorAt'], '구분자 위치', separatorAt, -100, 300)}
+        {num(['fontSize'], '글자 크기', fs, 1, 120)}
+        {num(['leading'], '여러 줄 높이', leading, 1, 300)}
+        {num(['x'], '시작 X')}
+        {num(['y'], '시작 Y')}
+      </Section>
+    </>
+  )
+}

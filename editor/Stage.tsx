@@ -1,3 +1,17 @@
+import type { SelectionTools } from './useSelection'
+import { layerMotion, snapLayerMotion } from '../src/layer-geometry'
+import {
+  layerBounds,
+  marquee,
+  pickLayer,
+  selectionTargets,
+  underPointer,
+  SelectionOverlay,
+  type Marquee,
+} from './SelectionOverlay'
+import { manyParts, partSelection, pickHandle, resolveParts, togglePart } from './selection'
+import { scienceKind } from './science-catalog'
+import { addLayer } from '../src/layer-selection'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import {
   MousePointer2,
@@ -23,6 +37,9 @@ import {
 } from './components/ui/dropdown-menu'
 import { QuickInsert } from './Insert'
 import type { Insert } from './objects'
+import { alignDrag, type DragReadout } from './gizmo-alignment'
+import { GuideLines, SelectionFrame } from './GripPrimitives'
+import { GizmoHandles } from './GizmoHandles'
 import { gizmo, movement, type Drag } from './gizmo'
 import { drawingElement, positionMaps, type Drawing } from './render'
 import { mapPreview, type MapMark } from './map-preview'
@@ -42,12 +59,15 @@ const tools = [
   ['text', Type, '텍스트 (T)'],
 ] as const
 interface StageProps {
+  selectionTools: SelectionTools
+  batchUpdate: Update
   doc: Document
   drawing: Drawing
   id: string
   select: (id: string, focus?: string | WireRange) => void
   focusPart?: string
   focusWire?: WireRange
+  editPart: (part: string, next: import('../src/types').FigureMark) => void
   editCircuit: (id: string, mark: CircuitMark, part?: string) => void
   cutWire: (id: string, range: WireRange) => void
   warn: (text: string) => void
@@ -70,12 +90,15 @@ type Gesture = {
   cancel?: () => void
 }
 export function Stage({
+  selectionTools: t,
+  batchUpdate,
   doc,
   drawing,
   id,
   select,
   focusPart,
   focusWire,
+  editPart,
   editCircuit,
   cutWire,
   warn,
@@ -100,7 +123,11 @@ export function Stage({
   const [viewport, resize] = useState({ w: 0, h: 0 }),
     [zoom, setZoom] = useState<number | null>(null),
     [pan, move] = useState({ x: 0, y: 0 })
+  const [readout, setReadout] = useState<DragReadout>()
+  const [activeHandle, setActiveHandle] = useState<number>()
   const [selection, show] = useState<ReturnType<typeof gizmo>>({ boxes: [], handles: [] })
+  const [sweep, paintSweep] = useState<Marquee>()
+  const bulk = t.ids.length > 1
   const [draft, sketch] = useState<number[]>()
   const { width, height } = drawing
   const fit = Math.min((viewport.w * 0.86) / width, (viewport.h - 175) / height, 2.4)
@@ -108,7 +135,19 @@ export function Stage({
   const w = width * z,
     h = height * z
   const wire = useWireTool({
-    doc, id, hidden, focusPart, focusWire, tool, z, preview, board, select, editCircuit, cutWire, warn,
+    doc,
+    id,
+    hidden,
+    focusPart,
+    focusWire,
+    tool,
+    z,
+    preview,
+    board,
+    select,
+    editCircuit,
+    cutWire,
+    warn,
   })
   const circuitSelected = node(doc, id)?.type === 'circuit'
   const displayed = wire.sample ?? drawing.svg
@@ -141,11 +180,14 @@ export function Stage({
   useLayoutEffect(() => {
     if (mapDraft) liveMap?.show(node(mapDraft.doc, id) as MapMark, mapDraft.moveOnly)
     else liveMap?.clear()
-    const measure = () => show(gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z, mapDraft?.source))
+    const measure = () => {
+      if (!mapDraft) t.bounds.current = layerBounds(doc, svg, z)
+      show(bulk ? { handles: [], boxes: [] } : gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z, mapDraft?.source))
+    }
     measure()
     document.fonts.addEventListener('loadingdone', measure)
     return () => document.fonts.removeEventListener('loadingdone', measure)
-  }, [doc, id, drawing, svg, z, liveMap, mapDraft])
+  }, [doc, id, drawing, svg, z, liveMap, mapDraft, bulk, t.bounds])
   useEffect(() => {
     const wheel = (e: WheelEvent) => {
       e.preventDefault()
@@ -158,6 +200,12 @@ export function Stage({
       )
     }
     const key = (e: KeyboardEvent) => {
+      if (gesture.current && e.key === 'Escape' && gesture.current.cancel) {
+        cancelGesture()
+        e.preventDefault()
+        e.stopPropagation()
+        return
+      }
       // During a drag the highlighted interval is still a preview.
       if (gesture.current && (e.key === 'Backspace' || e.key === 'Delete')) {
         e.preventDefault()
@@ -165,7 +213,7 @@ export function Stage({
       }
       if (
         e.code === 'Space' &&
-        !(e.target as Element).closest('input,textarea,button,[role=dialog],[role=menu]')
+        !(e.target as Element).closest('input,textarea,button,[role=button],[role=dialog],[role=menu]')
       ) {
         e.preventDefault()
         setSpace(e.type === 'keydown')
@@ -189,9 +237,12 @@ export function Stage({
     commit.current = update
   }, [update])
   function cancelGesture() {
+    setActiveHandle(undefined)
+    setReadout(undefined)
     gesture.current?.cancel?.()
     gesture.current = null
     sketch(undefined)
+    paintSweep(undefined)
   }
   useLayoutEffect(() => {
     window.addEventListener('blur', cancelGesture)
@@ -206,13 +257,95 @@ export function Stage({
       }
     }
   }, [svg, doc, z, tool, preview, focusWire])
+  function boxGesture(x: number, y: number, add: boolean, deep: boolean, contain: boolean) {
+    const rect = svg.getBoundingClientRect(),
+      a = (x - rect.x) / z,
+      b = (y - rect.y) / z
+    const choose = (dx: number, dy: number) =>
+      marquee(t.bounds.current, a, b, dx, dy, add ? t.ids : [], deep, contain)
+    gesture.current = {
+      x,
+      y,
+      cancel: () => paintSweep(undefined),
+      move: (dx, dy) => {
+        if (Math.hypot(dx, dy) * z >= 3) paintSweep(choose(dx, dy))
+      },
+      finish: (dx, dy) => {
+        paintSweep(undefined)
+        if (Math.hypot(dx, dy) * z >= 3) t.choose(choose(dx, dy).ids)
+        else if (!add) select('')
+      },
+    }
+  }
+  function batchGesture(x: number, y: number) {
+    const drag = layerMotion(doc, t.ids)
+    if (!drag) {
+      warn('선택한 레이어 중 데이터로 위치가 결정되는 항목이 있어 함께 이동할 수 없습니다.')
+      return
+    }
+    const { frame, peers } = selectionTargets(t.bounds.current, t.ids)
+    const elements = t.ids.flatMap((key) =>
+      Array.from(svg.querySelectorAll<SVGGElement>('[data-layer="' + key + '"]')),
+    )
+    const group = guides.current!.querySelector<SVGGElement>('.layer-batch')
+    const clear = () => {
+      for (const el of elements) el.style.removeProperty('translate')
+      group?.style.removeProperty('translate')
+      setReadout(undefined)
+    }
+    const motion = (dx: number, dy: number, e: PointerEvent<HTMLDivElement>) =>
+      snapLayerMotion(frame, peers, dx, dy, z, e.shiftKey, e.ctrlKey || e.metaKey)
+    gesture.current = {
+      x,
+      y,
+      cancel: clear,
+      move: (dx, dy, e) => {
+        if (Math.hypot(dx, dy) * z < 2) return
+        const q = motion(dx, dy, e)
+        for (const el of elements) el.style.translate = q.dx + 'px ' + q.dy + 'px'
+        if (group) group.style.translate = q.dx * z + 'px ' + q.dy * z + 'px'
+        setReadout({ x: 0, y: 0, lines: q.lines })
+      },
+      finish: (dx, dy, e) => {
+        clear()
+        if (Math.hypot(dx, dy) * z < 2) return
+        const q = motion(dx, dy, e)
+        if (q.dx || q.dy) batchUpdate(drag(q.dx, q.dy))
+      },
+    }
+  }
+  function context(e: React.MouseEvent<HTMLDivElement>) {
+    if (preview || (e.target as Element).closest('button,[data-slot]')) return
+    const el = e.target as Element
+    // Chromium on macOS also sends contextmenu for Control + primary press.
+    // The initiating pointerdown has already handled deep selection.
+    if (tool === 'select' && e.ctrlKey && e.button === 0) {
+      e.preventDefault()
+      return
+    }
+    const key = el.closest('[data-handle]')?.getAttribute('data-handle')
+    const h = key ? selection.handles[+key] : undefined
+    if (!bulk && !h?.focus) wire.context(e)
+    if (e.defaultPrevented || tool !== 'select') return
+    const under = underPointer(svg, e.clientX, e.clientY)
+    const picked = pickLayer(doc, under[0] ?? '', t.ids, e.ctrlKey || e.metaKey)
+    if (h?.focus && scienceKind(node(doc, id)?.type)) {
+      t.context(
+        e,
+        t.parts.some((p) => p.focus === h.focus) ? undefined : partSelection(id, [pickHandle(h)]),
+        under,
+      )
+    } else if ((picked && t.ids.includes(picked)) || el.closest('.multi-active')) {
+      t.context(e, t.inside ? { id } : undefined, under)
+    } else t.context(e, { id: picked }, under)
+  }
   function start(e: PointerEvent<HTMLDivElement>) {
     if (
       gesture.current ||
       wire.isOpen ||
       !e.isPrimary ||
       e.button === 2 ||
-      (e.button === 0 && e.ctrlKey) ||
+      (tool === 'wire' && e.button === 0 && e.ctrlKey) ||
       (e.target as Element).closest('button,[data-slot]')
     )
       return
@@ -268,25 +401,153 @@ export function Stage({
       gesture.current = wire.resize(e, edge) ?? null
       return
     }
-    const index = el.getAttribute('data-handle')
-    const hit = index === null ? wire.pick(e) : undefined
+    const index = el.closest('[data-handle]')?.getAttribute('data-handle') ?? null
+    const deep = e.ctrlKey || e.metaKey
+    const raw =
+      el.closest('[data-layer]')?.getAttribute('data-layer') ??
+      (bulk ? underPointer(svg, x, y)[0] : undefined) ??
+      ''
+    const picked = pickLayer(doc, raw, t.ids, deep)
+    const press = index === null ? undefined : selection.handles[+index]
+    const partPress = !!press?.focus && !!press.visual && scienceKind(node(doc, id)?.type)
+    const isPicked = partPress && t.parts.some((p) => p.focus === press?.focus)
+    const stepPick = () =>
+      partPress && press ? partSelection(id, [pickHandle(press)]) : { id, focusPart: press?.focus }
+    if (bulk && (t.ids.includes(picked) || (el.closest('.multi-active') && !deep && !e.shiftKey))) {
+      batchGesture(x, y)
+      if ((e.shiftKey || deep) && picked && gesture.current) {
+        const g = gesture.current as Gesture,
+          finish = g.finish
+        g.finish = (dx, dy, event) => {
+          if (Math.hypot(dx, dy) * z < 3) {
+            g.cancel?.()
+            t.choose(e.shiftKey ? addLayer(t.ids, picked, true) : [picked])
+          } else finish?.(dx, dy, event)
+        }
+      }
+      return
+    }
+    if (e.shiftKey && index === null && picked && (!id || picked !== id || bulk)) {
+      gesture.current = { x, y, finish: () => t.choose(addLayer(t.ids, picked, true)) }
+      return
+    }
+    const singleToggle = e.shiftKey && index === null && picked === id && !!id
+    const moveWhole = e.altKey && index !== null && !!selection.handles[+index]?.visual
+    const hit = index === null && !e.shiftKey ? wire.pick(e) : undefined
+    if (index === null && !picked && !hit) {
+      boxGesture(x, y, e.shiftKey, deep, e.altKey)
+      return
+    }
+    const join = !!isPicked && t.parts.length > 1 && !moveWhole
+    const extend = e.shiftKey && partPress && !moveWhole
+    let delayed = extend && !join
+    const subjects = join ? resolveParts(selection.handles, t.parts) : []
     let drag: Drag | undefined
     let key = id
     let range: WireRange | undefined
-    if (index !== null) drag = selection.handles[+index]?.drag
-    else if (hit?.part) {
+    if (moveWhole) {
+      if (focusPart) select(id)
+      drag = movement(doc, id)
+    } else if (index !== null) {
+      const handle = selection.handles[+index]
+      if (join) drag = manyParts(doc, node(doc, id), subjects)
+      else if (handle?.grab) {
+        const bounds = guides.current!.getBoundingClientRect()
+        drag = handle.grab((x - bounds.left) / z - handle.x, (y - bounds.top) / z - handle.y)
+      } else drag = handle?.drag
+      if (handle?.visual) {
+        setActiveHandle(+index)
+        if (
+          !join &&
+          !extend &&
+          (handle.focus !== focusPart || t.parts.length > 1 || (partPress && t.parts[0]?.label !== handle.label))
+        )
+          t.select(stepPick())
+      }
+    } else if (hit?.part) {
       select(hit.id, hit.part)
       drag = hit.drag
     } else {
-      const picked = hit?.id ?? el.closest('[data-layer]')?.getAttribute('data-layer') ?? ''
-      key = id && picked.startsWith(id + '.') && e.shiftKey ? id : picked
+      key = hit?.id ?? picked
       if (key === hit?.id) range = hit.range
-      if (key !== id || focusPart || (focusWire && !range)) select(key)
+      if (!singleToggle && (bulk || key !== id || focusPart || (focusWire && !range))) select(key)
       drag = hit?.drag ?? movement(doc, key)
+    }
+    if (singleToggle && !drag) {
+      gesture.current = { x, y, finish: () => select('') }
+      return
     }
     const token = 'drag' + e.timeStamp
     if (drag) {
-      const move = (dx: number, dy: number) => commit.current(drag(dx, dy), token)
+      const grip = index !== null && !moveWhole && selection.handles[+index]?.visual
+      const rect = guides.current!.getBoundingClientRect()
+      // Rewiring is provisional. An invalid drop or Escape leaves the document
+      // and the undo stack untouched. Resolve the target in local coordinates.
+      if (grip && index !== null) {
+        const handle = selection.handles[+index],
+          drop = handle.linkDrop
+        if (drop && !join && !extend) {
+          const target = (event: PointerEvent<HTMLDivElement>) =>
+            drop(
+              (event.clientX - rect.left) / z - handle.x,
+              (event.clientY - rect.top) / z - handle.y,
+              z,
+              event.shiftKey,
+            )
+          gesture.current = {
+            x,
+            y,
+            cancel: () => {
+              setActiveHandle(undefined)
+              setReadout(undefined)
+            },
+            move: (_dx, _dy, event) =>
+              setReadout({
+                x: event.clientX - rect.left,
+                y: event.clientY - rect.top,
+                lines: [],
+                link: target(event).preview,
+              }),
+            finish: (dx, dy, event) => {
+              if (Math.hypot(dx, dy) * z < 3) {
+                if (handle.click)
+                  commit.current(typeof handle.click === 'function' ? handle.click() : handle.click)
+                return
+              }
+              const result = target(event).apply
+              if (result) editPart(result.part, result.mark)
+            },
+          }
+          return
+        }
+      }
+      const move = (dx: number, dy: number, e: PointerEvent<HTMLDivElement>, end = false) => {
+        if (grip && index !== null) {
+          const snap = alignDrag(
+            selection.handles,
+            +index,
+            dx,
+            dy,
+            z,
+            e.shiftKey,
+            e.metaKey || e.ctrlKey,
+            focusPart,
+            subjects,
+          )
+          if (!end) setReadout({ x: e.clientX - rect.left, y: e.clientY - rect.top, lines: snap.lines })
+          try {
+            commit.current(drag(snap.dx, snap.dy, e.shiftKey), token)
+          } catch (error) {
+            warn((error as Error).message)
+          }
+        } else {
+          if (e.shiftKey && index === null && !hit) {
+            if (Math.abs(dx) > Math.abs(dy)) dy = 0
+            else dx = 0
+          }
+          commit.current(drag(dx, dy), token)
+        }
+      }
       const target = node(doc, key)
       const map = target?.type === 'worldMap' || target?.type === 'koreaMap'
       if (!hit && map && index === null) {
@@ -321,15 +582,37 @@ export function Stage({
       gesture.current = {
         x,
         y,
-        move: (dx, dy) => {
+        move: (dx, dy, e) => {
+          if (extend && !moved && Math.hypot(dx, dy) * z < 4) return
+          if (delayed) {
+            t.select(stepPick())
+            delayed = false
+          }
           // A wire click targets just the span. Dragging still moves the circuit.
-          if (range && !moved && Math.hypot(dx, dy) * z < 4) return
+          if (
+            (range || (index !== null && selection.handles[+index]?.click)) &&
+            !moved &&
+            Math.hypot(dx, dy) * z < 4
+          )
+            return
           moved = true
-          move(dx, dy)
+          move(dx, dy, e)
         },
-        finish: (dx, dy) => {
-          if (range && !moved && Math.hypot(dx, dy) * z < 4) select(key, range)
-          else if ((map || hit) && (moved || Math.hypot(dx, dy) * z > 1)) move(dx, dy)
+        finish: (dx, dy, e) => {
+          const handle = index === null || moveWhole ? undefined : selection.handles[+index]
+          if (singleToggle && !moved && Math.hypot(dx, dy) * z < 4) {
+            select('')
+            return
+          }
+          if (extend && !moved && press && Math.hypot(dx, dy) * z < 4) {
+            t.select(togglePart({ id, focusPart, parts: t.parts }, press))
+            return
+          }
+          if (handle?.click && !join && !moved && Math.hypot(dx, dy) * z < 4)
+            commit.current(typeof handle.click === 'function' ? handle.click() : handle.click)
+          else if (handle?.visual && (moved || Math.hypot(dx, dy) * z > 1)) move(dx, dy, e, true)
+          else if (range && !moved && Math.hypot(dx, dy) * z < 4) select(key, range)
+          else if ((map || hit || moveWhole) && (moved || Math.hypot(dx, dy) * z > 1)) move(dx, dy, e, true)
         },
       }
     }
@@ -345,6 +628,8 @@ export function Stage({
       dy = round((e.clientY - g.y) / z)
     if (end) {
       gesture.current = null
+      setActiveHandle(undefined)
+      setReadout(undefined)
       g.finish?.(dx, dy, e)
     } else if (g.cancel || Math.hypot(dx, dy) * z > 1) g.move?.(dx, dy, e)
   }
@@ -354,7 +639,7 @@ export function Stage({
       ref={host}
       className={'stage ' + (grid && !preview ? 'dots' : '')}
       onPointerDown={start}
-      onContextMenu={wire.context}
+      onContextMenu={context}
       onPointerMove={(e) => track(e)}
       onPointerUp={(e) => track(e, true)}
       onPointerCancel={() => {
@@ -387,7 +672,19 @@ export function Stage({
         )}
         {!preview && (
           <svg ref={guides} className="gizmo" width={w} height={h}>
+            {tool === 'select' && (
+              <SelectionOverlay
+                bounds={t.bounds.current}
+                ids={t.ids}
+                parts={t.parts}
+                handles={selection.handles}
+                z={z}
+                limit={w}
+                draft={sweep}
+              />
+            )}
             {tool === 'select' &&
+              !sweep &&
               selection.boxes.map(({ x, y, w, h }, i) => (
                 <rect
                   key={i}
@@ -397,27 +694,34 @@ export function Stage({
                   height={h * z}
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth={1.5}
+                  strokeWidth={1}
                 />
               ))}
-            {tool === 'select' && !focusWire &&
-              selection.handles.map(({ x, y, label, cursor }, i) => (
-                <rect
-                  key={i}
-                  data-handle={i}
-                  x={x * z - 3.5}
-                  y={y * z - 3.5}
-                  rx={circuitSelected ? 4 : 0.5}
-                  width={7}
-                  height={7}
-                  fill={circuitSelected ? 'none' : 'white'}
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                  style={{ cursor, pointerEvents: 'all' }}
-                >
-                  <title>{label}</title>
-                </rect>
-              ))}
+            {tool === 'select' && !sweep && selection.frame && (
+              <SelectionFrame
+                box={selection.frame}
+                handles={selection.handles}
+                z={z}
+                detail={!!focusPart || activeHandle !== undefined}
+                limit={w}
+              />
+            )}
+            {readout && <GuideLines lines={readout.lines} z={z} />}
+            {tool === 'select' && !sweep && !focusWire && (
+              <GizmoHandles
+                toggle={(h) => t.select(togglePart({ id, focusPart, parts: t.parts }, h))}
+                parts={t.parts}
+                readout={readout}
+                width={w}
+                handles={selection.handles}
+                active={activeHandle}
+                circuit={circuitSelected}
+                z={z}
+                focusPart={focusPart}
+                select={(part) => select(id, part)}
+                update={update}
+              />
+            )}
             {wire.guides}
             {draft && (
               <g transform={`translate(${draft[0] * z},${draft[1] * z})`} fill="none" stroke="currentColor">
@@ -484,7 +788,11 @@ export function Stage({
             <button
               key={key}
               className={tool === key ? 'active' : ''}
-              title={name}
+              title={
+                key === 'select'
+                  ? name + ' · Shift로 여러 개 선택 · Ctrl/⌘로 그룹 내부 선택 · 우클릭으로 메뉴 열기'
+                  : name
+              }
               aria-label={name}
               onClick={() => setTool(key)}
             >
@@ -492,12 +800,7 @@ export function Stage({
             </button>
           ))}
           <i />
-          <button
-            className="insert-trigger"
-            title="오브젝트 추가 (I)"
-            aria-label="오브젝트 추가"
-            onClick={more}
-          >
+          <button className="insert-trigger" title="오브젝트 추가 (I)" aria-label="오브젝트 추가" onClick={more}>
             <Plus />
             <span>추가</span>
           </button>

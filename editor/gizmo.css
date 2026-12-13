@@ -1,0 +1,402 @@
+/* All lengths are pixels in the unscaled overlay. Keep the artwork untouched. */
+svg.gizmo {
+  --selection: #0d99ff;
+  --alignment: #f24e96;
+  color: var(--selection);
+}
+.selection-frame,
+.grip-badge,
+.smart-guides,
+.diagram-grip :is(.part-guide, .part-detail, .part-detail *, .orbit-stroke, .spectral-ends) {
+  pointer-events: none;
+}
+.selection-frame > rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+.selection-frame.nested > rect {
+  stroke-opacity: 0.24;
+  stroke-dasharray: 4 4;
+}
+.grip-badge,
+.generation-tab {
+  font: 500 11px var(--font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.grip-badge rect {
+  fill: var(--selection);
+}
+.grip-badge text {
+  fill: white;
+}
+.grip-badge.hint {
+  animation: reveal-grip-tip 0.1s ease 0.4s both;
+}
+.grip-badge.hint rect {
+  fill: #2c2c2c;
+}
+@keyframes reveal-grip-tip {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.smart-guides {
+  fill: none;
+  stroke: var(--alignment);
+  stroke-width: 1;
+}
+.smart-guides line {
+  stroke-dasharray: 3 2;
+}
+.diagram-grip {
+  --node-fill: white;
+  --node-stroke: currentColor;
+  color: var(--selection);
+  pointer-events: all;
+  outline: none;
+}
+.diagram-grip .part-hit {
+  stroke: transparent;
+  stroke-width: 18;
+  fill: none;
+  pointer-events: stroke;
+}
+.diagram-grip .orbit-hit {
+  stroke-width: 14;
+}
+.diagram-grip .handle-target {
+  fill: transparent;
+  stroke: none;
+}
+.diagram-grip .part-outline,
+.diagram-grip .part-line,
+.diagram-grip .part-guide {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.diagram-grip .part-outline {
+  fill: currentColor;
+  fill-opacity: 0;
+  stroke-opacity: 0.42;
+}
+.diagram-grip .part-line {
+  stroke-opacity: 0.64;
+  stroke-linecap: round;
+  stroke-width: 1.25;
+}
+.diagram-grip .part-guide {
+  stroke-dasharray: 3 3;
+  stroke-opacity: 0.66;
+}
+.diagram-grip .part-detail {
+  opacity: 0;
+}
+.diagram-grip :is(.orbit-stroke, .chemical-bond) {
+  opacity: 0.54;
+}
+.diagram-grip:is(:hover, :focus-visible, .is-active, .is-selected) :is(.orbit-stroke, .chemical-bond) {
+  opacity: 1;
+}
+.diagram-grip:is(:hover, :focus-visible, .is-active) .part-detail,
+.diagram-grip.is-selected:is([data-gizmo='stateNode'], [data-gizmo='member'], [data-gizmo='body']) .part-detail {
+  opacity: 1;
+}
+.diagram-grip:is(:hover, :focus-visible, .is-active, .is-selected) :is(.part-line, .part-outline) {
+  stroke-width: 1.5;
+  stroke-opacity: 1;
+}
+.diagram-grip:is(:hover, :focus-visible, .is-active, .is-selected) .part-outline {
+  fill-opacity: 0.035;
+}
+.diagram-grip[data-gizmo='annotation']:not(:hover, :focus-visible, .is-active, .is-selected) .part-outline {
+  stroke-opacity: 0;
+  stroke-width: 1;
+}
+.diagram-grip .control-surface,
+.diagram-grip .orbit-head {
+  fill: var(--node-fill);
+  stroke: var(--node-stroke);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.diagram-grip .glyph,
+.generation-tab text {
+  fill: var(--node-stroke);
+}
+.diagram-grip .glyph-line {
+  stroke: var(--node-stroke);
+}
+.diagram-grip:is(:hover, :focus-visible, .is-active) {
+  --node-fill: var(--selection);
+  --node-stroke: white;
+}
+.diagram-grip:is(:hover, :focus-visible, .is-active) :is(.control-surface, .orbit-head) {
+  stroke-width: 1;
+}
+.diagram-grip:focus-visible :is(.control-surface, .orbit-head, .part-outline) {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+.diagram-grip.circuit-node:not(:hover) .control-surface {
+  fill: none;
+}
+.diagram-grip .travel rect {
+  fill: currentColor;
+  fill-opacity: 0.04;
+}
+.diagram-grip .travel path {
+  stroke-dasharray: 3 2;
+}
+.diagram-grip .spectral-ends {
+  fill: currentColor;
+  stroke: white;
+  stroke-width: 0.7;
+  opacity: 0.25;
+}
+.diagram-grip:is(:hover, .is-active, .is-selected, :focus-visible) .spectral-ends {
+  opacity: 1;
+}
+.diagram-grip[data-gizmo='wavelength'] {
+  color: #9747ff;
+}
+.gizmo:has(.is-active) .diagram-grip:not(.is-active) {
+  opacity: 0.46;
+}
+.gizmo:has(.is-active) .diagram-grip:not(.is-active) .part-detail {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .grip-badge.hint {
+    animation: none;
+  }
+}
+.diagram-grip .traced-path {
+  stroke-width: 1;
+  stroke-opacity: 0.44;
+  pointer-events: none;
+}
+.diagram-grip:is(:hover, :focus-visible, .is-active, .is-selected) .traced-path {
+  stroke-opacity: 1;
+  stroke-width: 1.65;
+}
+.diagram-grip[data-gizmo='opticalPoint'].is-selected .part-detail {
+  opacity: 1;
+}
+.diagram-grip[data-note]:not(:hover, :focus-visible, .is-active, .is-selected) .part-outline,
+.diagram-grip[data-gizmo='noteStroke']:not(:hover, :focus-visible, .is-active, .is-selected) .part-line {
+  stroke-opacity: 0;
+}
+.diagram-grip[data-note].is-selected .part-outline {
+  stroke-opacity: 1;
+}
+.diagram-grip[data-gizmo='focalPoint'] {
+  color: #9747ff;
+}
+.diagram-grip[data-gizmo='benchPart'].is-selected .part-detail {
+  opacity: 1;
+}
+
+.diagram-grip[data-gizmo='waveFront'] .part-hit {
+  stroke-width: 12;
+}
+.diagram-grip[data-gizmo='waveFront'] .traced-path {
+  stroke-opacity: 0.16;
+}
+.diagram-grip[data-gizmo='waveFront'].is-selected .traced-path {
+  stroke-width: 1;
+  stroke-opacity: 0.88;
+}
+.diagram-grip[data-gizmo='waveFront']:is(:hover, :focus-visible, .is-active) .traced-path {
+  stroke-width: 2;
+  stroke-opacity: 1;
+}
+.diagram-grip[data-gizmo='wavePoint'].is-selected .part-detail {
+  opacity: 1;
+}
+.diagram-grip .joint-path {
+  stroke: var(--alignment);
+  fill: none;
+  stroke-width: 1.25;
+}
+.diagram-grip[data-gizmo='soundArc'] .part-hit {
+  stroke-width: 11;
+}
+.diagram-grip[data-gizmo='soundArc'].is-selected:not(:hover, .is-active) .traced-path {
+  stroke-width: 1;
+  stroke-opacity: 0.65;
+}
+
+.diagram-grip[data-gizmo='curveTrace'] .traced-path {
+  stroke-opacity: 0.28;
+}
+.diagram-grip[data-gizmo='curveTrace']:is(:hover, :focus-visible, .is-selected, .is-active) .traced-path {
+  stroke-width: 1.5;
+  stroke-opacity: 1;
+}
+.diagram-grip[data-gizmo='curveTangent'] .control-surface {
+  stroke-width: 1.25;
+}
+.diagram-grip[data-gizmo='waterParticle'].is-selected .part-detail,
+.diagram-grip[data-gizmo='sounding'].is-selected .part-detail {
+  opacity: 1;
+}
+
+.diagram-grip[data-gizmo='contourPath']:not(:hover, :focus-visible, .is-active, .is-selected)
+  :is(.traced-path, .part-outline) {
+  stroke-opacity: 0;
+}
+.diagram-grip[data-gizmo='curveAdd']:not(:hover, :focus-visible, .is-active) {
+  opacity: 0.64;
+}
+
+.diagram-grip:not(:hover, :focus-visible, .is-active, .is-selected) .dense-sample .control-surface {
+  transform: scale(0.5);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.diagram-grip[data-gizmo='geneBand'] {
+  color: #9747ff;
+}
+.diagram-grip[data-gizmo='centromere']:not(:hover, :focus-visible, .is-active, .is-selected) .traced-path {
+  stroke-opacity: 0.16;
+}
+.diagram-grip[data-gizmo='centromere'].is-selected .part-detail {
+  opacity: 1;
+}
+
+.diagram-grip:is([data-gizmo='stripBand'], [data-gizmo='stripSpan']):not(
+    :hover,
+    :focus-visible,
+    .is-active,
+    .is-selected
+  )
+  .traced-path {
+  stroke-opacity: 0.16;
+}
+.diagram-grip[data-gizmo='stripEnd'] .part-guide {
+  stroke: var(--alignment);
+}
+.diagram-grip[data-gizmo='stripEdge'] .traced-path {
+  stroke-opacity: 0.68;
+}
+
+.diagram-grip:is([data-gizmo='flowNode'], [data-gizmo='flowLine']):not(
+    :hover,
+    :focus-visible,
+    .is-active,
+    .is-selected
+  )
+  :is(.part-outline, .part-line) {
+  stroke-opacity: 0.23;
+}
+.diagram-grip[data-gizmo='flowPort']:not(:hover, .is-active, :focus-visible) .control-surface {
+  fill: #fff;
+  stroke-width: 1.25;
+}
+.connection-trace,
+.connection-trace * {
+  pointer-events: none;
+}
+.connection-trace {
+  fill: none;
+  stroke: var(--selection);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.connection-trace:not(.attached) > g:first-child > path {
+  stroke-dasharray: 5 3;
+}
+.connection-trace .drop-outline {
+  stroke-width: 2;
+  fill: var(--selection);
+  fill-opacity: 0.08;
+}
+.connection-trace .port-ring {
+  stroke: var(--alignment);
+}
+
+.diagram-grip .axis-key {
+  fill: currentColor;
+  font: 600 12px var(--font);
+  paint-order: stroke;
+  stroke: white;
+  stroke-width: 3px;
+}
+.diagram-grip[data-gizmo='cellSite']:not(:hover, :focus-visible, .is-active, .is-selected) .part-outline {
+  stroke-opacity: 0.24;
+}
+
+.diagram-grip[data-gizmo='latticeSite']:not(:hover, :focus-visible, .is-active, .is-selected) .part-outline {
+  stroke-opacity: 0.16;
+}
+.diagram-grip[data-gizmo='latticeBond']:not(:hover, :focus-visible, .is-active, .is-selected) .traced-path {
+  stroke-opacity: 0;
+}
+
+.diagram-grip[data-gizmo='tetraTile']:not(:hover, :focus-visible, .is-active, .is-selected) .part-outline {
+  stroke-opacity: 0.135;
+}
+
+.diagram-grip[data-gizmo='ringSlice']:not(:hover, :focus-visible, .is-active, .is-selected) .part-outline {
+  stroke-opacity: 0;
+}
+.diagram-grip[data-gizmo='ringSlice']:is(:hover, :focus-visible, .is-active, .is-selected) .part-outline {
+  fill-opacity: 0.07;
+}
+
+.diagram-grip:is(:hover, :focus-visible, .is-active, .is-selected) .venn-fill {
+  fill-opacity: 0.11;
+}
+.diagram-grip[data-gizmo='vennSet'].is-selected .part-detail {
+  opacity: 1;
+}
+
+.diagram-grip[data-gizmo='sampleBody']:not(:hover, :focus-visible, .is-active, .is-selected) .part-outline {
+  stroke-opacity: 0.12;
+}
+.diagram-grip[data-gizmo='sampleBody'].is-selected .part-detail {
+  opacity: 1;
+}
+.diagram-grip[data-gizmo='spinArrow']:not(:hover, :focus-visible, .is-active, .is-selected) .traced-path {
+  stroke-opacity: 0.22;
+}
+
+.diagram-grip[data-gizmo='periodCell']:not(:hover, :focus-visible, .is-selected, .is-active) .part-outline {
+  stroke-opacity: 0;
+}
+.diagram-grip[data-gizmo='periodBreak']:is(:hover, :focus-visible, .is-active) .part-guide {
+  stroke: #f24e96;
+  stroke-opacity: 1;
+}
+
+.diagram-grip[data-gizmo='naturalSpread'] {
+  color: var(--alignment);
+}
+.diagram-grip[data-gizmo='naturalItem']:not(:hover, :focus-visible, .is-active, .is-selected) .part-outline {
+  stroke-opacity: 0;
+}
+.diagram-grip[data-gizmo='glassBody']:not(:hover, :focus-visible, .is-active, .is-selected) .part-outline {
+  stroke-opacity: 0;
+}
+.diagram-grip[data-gizmo='glassLevel']:not(:hover, :focus-visible, .is-active, .is-selected) .liquid-edge {
+  stroke-opacity: 0.38;
+}
+.diagram-grip[data-gizmo='stepPlateau']:not(:hover, :focus-visible, .is-active, .is-selected) .part-line {
+  stroke-opacity: 0.29;
+}
+.diagram-grip[data-gizmo='stepSeam'] .part-guide {
+  stroke: var(--alignment);
+}
+
+.diagram-grip[data-gizmo='windArrow'].is-selected .part-detail {
+  opacity: 1;
+}

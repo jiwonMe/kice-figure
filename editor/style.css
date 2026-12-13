@@ -366,6 +366,7 @@ aside {
   border-radius: 7px;
 }
 .object b {
+  white-space: nowrap;
   font-size: 14px;
   font-weight: 650;
 }

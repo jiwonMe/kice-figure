@@ -1,7 +1,96 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { ColorControl, SelectControl, Slider, TextControl, Toggle } from 'dialkit'
+import { WindControls } from './WindControls'
+import type { WindFieldMark } from '../src/wind-types'
+import { GlassControls } from './GlassControls'
+import type { GlasswareMark } from '../src/glass-types'
+import { NaturalControls } from './NaturalControls'
+import type { NaturalSymbolsMark } from '../src/natural-types'
+import { PeriodControls } from './PeriodControls'
+import type { PeriodChartMark } from '../src/period-types'
+import { ParticleControls } from './ParticleControls'
+import type { ParticleSceneMark } from '../src/particle-types'
+import { SpinControls } from './SpinControls'
+import type { OrbitalBoxesMark } from '../src/spin-types'
+import { CloudControls } from './CloudControls'
+import type { PointCloudMark } from '../src/cloud-types'
+import { VennControls } from './VennControls'
+import type { SetDiagramMark } from '../src/types'
+import { RadialControls } from './RadialControls'
+import type { RadialDiagramMark } from '../src/radial-types'
+import { TetraControls } from './TetraControls'
+import type { TetrahedralNetMark } from '../src/tetra-types'
+import { LatticeControls } from './LatticeControls'
+import type { LatticeNetworkMark } from '../src/lattice-types'
+import { CrystalControls } from './CrystalControls'
+import type { CrystalCellMark } from '../src/crystal-types'
+import { FlowControls } from './FlowControls'
+import type { FlowDiagramMark } from '../src/flow-types'
+import { CladeControls } from './CladeControls'
+import type { CladogramMark } from '../src/living-types'
+import { SarcomereControls } from './SarcomereControls'
+import type { SarcomereMark } from '../src/living-types'
+import { LocusControls } from './LocusControls'
+import type { LocusTrackMark } from '../src/living-types'
+import { StripControls } from './StripControls'
+import type { IntervalStripMark } from '../src/strip-types'
+import { ChromosomeControls } from './ChromosomeControls'
+import type { ChromosomeSetMark } from '../src/chromosome-types'
+import { NerveControls } from './NerveControls'
+import type { NerveDiagramMark } from '../src/nerve-types'
+import { PendulumControls } from './PendulumControls'
+import type { PendulumMark } from '../src/pendulum-types'
+import { RailControls } from './RailControls'
+import type { RailCircuitMark } from '../src/rail-types'
+import { SignalControls } from './SignalControls'
+import type { SignalPlotMark } from '../src/signal-types'
+import { KeyControls } from './KeyControls'
+import type { SymbolLegendMark } from '../src/key-types'
+import { InductionControls } from './InductionControls'
+import type { InductionLoopMark } from '../src/induction-types'
+import { FluxControls } from './FluxControls'
+import type { FieldLinesMark } from '../src/flux-types'
+import { ManometerControls } from './ManometerControls'
+import type { ManometerMark } from '../src/manometer-types'
+import { ContourControls } from './ContourControls'
+import type { ContourDrawingMark } from '../src/contour-types'
+import { ApparatusControls } from './ApparatusControls'
+import type { ApparatusSceneMark } from '../src/apparatus-types'
+import { StateControls } from './StateControls'
+import type { StatePathMark } from '../src/state-types'
+import { OceanControls } from './OceanControls'
+import type { OceanWaveMark } from '../src/ocean-types'
+import { WaveControls } from './WaveControls'
+import type { WavefrontMark } from '../src/wave-types'
+import { FringeControls } from './FringeControls'
+import type { FringePatternMark } from '../src/fringe-types'
+import { BenchControls } from './BenchControls'
+import type { OpticalBenchMark } from '../src/bench-types'
+import {annotationIndex,type ScienceMark} from './annotation-handles'
+import {AnnotationControls} from './AnnotationControls'
+import {scienceKind} from './science-catalog'
+import { RayControls } from './RayControls'
+import type { RayDiagramMark } from '../src/ray-types'
+import { MotionControls } from './MotionControls'
+import type { MotionTrackMark } from '../src/motion-types'
+import { MoleculeControls } from './MoleculeControls'
+import { ShellControls } from './ShellControls'
+import type { MoleculeMark, ElectronShellMark } from '../src/chemistry-types'
+import { SpectrumControls } from './SpectrumControls'
+import type { SpectrumMark } from '../src/spectrum-types'
+import { EnergyControls } from './EnergyControls'
+import type { EnergyLevelsMark } from '../src/energy-types'
+import { Section, Numeric, InspectorText } from './PropertyControls'
+import { FieldControls } from './FieldControls'
+import type { FieldDiagramMark } from '../src/field-types'
+import { OrbitControls } from './OrbitControls'
+import type { OrbitSystemMark } from '../src/orbit-types'
+import { VesselControls } from './VesselControls'
+import type { VesselSystemMark } from '../src/vessel-types'
+import { PedigreeControls } from './PedigreeControls'
+import type { FigureMark } from '../src/types'
+import type { PedigreeMark } from '../src/pedigree'
+import { useLayoutEffect, useState } from 'react'
+import { ColorControl, SelectControl, Slider, Toggle } from 'dialkit'
 import {
-  ChevronDown,
   Cable,
   Ellipsis,
   Copy,
@@ -163,18 +252,6 @@ const ko: Record<string, string> = {
   paddingOuter: '외부 여백',
 }
 const title = (key: string) => (Object.hasOwn(ko, key) ? ko[key] : key)
-function Section({ name, children, open = true }: { name: string; children: ReactNode; open?: boolean }) {
-  const [expand, set] = useState(open)
-  return (
-    <section className="props">
-      <button onClick={() => set(!expand)} aria-expanded={expand}>
-        {name}
-        <ChevronDown />
-      </button>
-      {expand && <div className="fields">{children}</div>}
-    </section>
-  )
-}
 const options: Record<string, string[]> = {
   state: ['open', 'closed'],
   mode: ['plain', 'ac', 'dc'],
@@ -195,70 +272,6 @@ function range(key: string, v: number): [number, number, number] {
   const min = /width|height|size|radius|spacing|step/i.test(key) ? 0 : -Math.max(100, Math.ceil(Math.abs(v)))
   const max = /strokeWidth/i.test(key) ? 5 : /size|gap|spacing/i.test(key) ? 64 : 300
   return [Math.min(min, v), Math.max(max, Math.ceil(v * 1.5)), Number.isInteger(v) && v >= 10 ? 0.1 : 0.01]
-}
-// The document is committed asynchronously after validation and rendering.
-// DialKit's controlled textarea needs a synchronous value during that gap.
-function InspectorText({
-  name,
-  value,
-  change,
-}: {
-  name: string
-  value: string
-  change: (v: string) => void
-}) {
-  const [draft, setDraft] = useState<string>()
-  const composing = useRef(false)
-  return (
-    <div
-      onBlur={() => {
-        composing.current = false
-        setDraft(undefined)
-      }}
-      onCompositionStart={() => {
-        composing.current = true
-      }}
-      onCompositionEnd={(e) => {
-        composing.current = false
-        const text = (e.target as HTMLTextAreaElement).value
-        setDraft(text)
-        change(text)
-      }}
-    >
-      <TextControl
-        label={name}
-        value={draft ?? value}
-        onChange={(text) => {
-          setDraft(text)
-          if (!composing.current) change(text)
-        }}
-      />
-    </div>
-  )
-}
-function Numeric({
-  value,
-  name,
-  bounds,
-  change,
-}: {
-  value: number
-  name: string
-  bounds: [number, number, number]
-  change: (v: number) => void
-}) {
-  // Do not change the mapping under the pointer during a slider drag.
-  const [[lo, hi, step]] = useState(bounds)
-  return (
-    <Slider
-      label={name}
-      value={value}
-      min={Math.min(lo, value)}
-      max={Math.max(hi, value)}
-      step={step}
-      onChange={change}
-    />
-  )
 }
 function Field({
   doc,
@@ -486,7 +499,12 @@ function WireList({ mark, base, update }: { mark: CircuitMark; base: Path; updat
   )
 }
 
-type CircuitActions = { focusPart?: string; focusWire?: WireRange; drawWire?: () => void }
+type PartActions = {
+  focusPart?: string
+  focusWire?: WireRange
+  drawWire?: () => void
+  selectPart: (part:string, next?:FigureMark) => void
+}
 
 function Controls({
   doc,
@@ -495,7 +513,8 @@ function Controls({
   dataTab,
   focusPart,
   drawWire,
-}: CircuitActions & {
+  selectPart,
+}: PartActions & {
   doc: Document
   id: string
   update: Update
@@ -520,6 +539,92 @@ function Controls({
     Object.keys(o)
       .filter((k) => !exclude.includes(k))
       .map((k) => field([...prefix, k]))
+  if (m.type === 'molecule')
+    return <MoleculeControls mark={m as MoleculeMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'electronShell')
+    return <ShellControls mark={m as ElectronShellMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'energyLevels')
+    return <EnergyControls mark={m as EnergyLevelsMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'spectrum')
+    return <SpectrumControls mark={m as SpectrumMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'motionTrack')
+    return <MotionControls mark={m as MotionTrackMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'rayDiagram')
+    return <RayControls mark={m as RayDiagramMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'opticalBench')
+    return <BenchControls mark={m as OpticalBenchMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'fringePattern')
+    return <FringeControls mark={m as FringePatternMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'wavefronts')
+    return <WaveControls mark={m as WavefrontMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'oceanWave')
+    return <OceanControls mark={m as OceanWaveMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'statePath')
+    return <StateControls mark={m as StatePathMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'apparatusScene')
+    return <ApparatusControls mark={m as ApparatusSceneMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'contourDrawing')
+    return <ContourControls mark={m as ContourDrawingMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'manometer')
+    return <ManometerControls mark={m as ManometerMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'fieldLines')
+    return <FluxControls mark={m as FieldLinesMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'inductionLoop')
+    return <InductionControls mark={m as InductionLoopMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'symbolLegend')
+    return <KeyControls mark={m as SymbolLegendMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'signalPlot')
+    return <SignalControls mark={m as SignalPlotMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'railCircuit')
+    return <RailControls mark={m as RailCircuitMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'pendulum')
+    return <PendulumControls mark={m as PendulumMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'nerveDiagram')
+    return <NerveControls mark={m as NerveDiagramMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'chromosomeSet')
+    return <ChromosomeControls mark={m as ChromosomeSetMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'intervalStrip')
+    return <StripControls mark={m as IntervalStripMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'locusTrack')
+    return <LocusControls mark={m as LocusTrackMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'sarcomere')
+    return <SarcomereControls mark={m as SarcomereMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'cladogram')
+    return <CladeControls mark={m as CladogramMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'flowDiagram')
+    return <FlowControls mark={m as FlowDiagramMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'crystalCell')
+    return <CrystalControls mark={m as CrystalCellMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'latticeNetwork')
+    return <LatticeControls mark={m as LatticeNetworkMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'tetrahedralNet')
+    return <TetraControls mark={m as TetrahedralNetMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'radialDiagram')
+    return <RadialControls mark={m as RadialDiagramMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'setDiagram')
+    return <VennControls mark={m as SetDiagramMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'pointCloud')
+    return <CloudControls mark={m as PointCloudMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'orbitalBoxes')
+    return <SpinControls mark={m as OrbitalBoxesMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'particleScene')
+    return <ParticleControls mark={m as ParticleSceneMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'periodChart')
+    return <PeriodControls mark={m as PeriodChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'naturalSymbols')
+    return <NaturalControls mark={m as NaturalSymbolsMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'glassware')
+    return <GlassControls mark={m as GlasswareMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'windField')
+    return <WindControls mark={m as WindFieldMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'fieldDiagram')
+    return <FieldControls mark={m as FieldDiagramMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'orbitSystem')
+    return <OrbitControls mark={m as OrbitSystemMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'vesselSystem')
+    return <VesselControls mark={m as VesselSystemMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'pedigree')
+    return <PedigreeControls mark={m as PedigreeMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'circuit') {
     const circuit = m as CircuitMark
     const intro = (
@@ -951,7 +1056,8 @@ export function Inspector({
   focusPart,
   focusWire,
   drawWire,
-}: CircuitActions & {
+  selectPart,
+}: PartActions & {
   doc: Document
   id: string
   update: Update
@@ -962,6 +1068,8 @@ export function Inspector({
     if (focusPart) set(false)
   }, [id, focusPart])
   const m = node(doc, id)
+  const science=scienceKind(m.type)&&!dataTab?m as ScienceMark:undefined
+  const showNote=science&&annotationIndex(science,focusPart)>=0
   return (
     <aside className="right dialkit-root" data-mode="inline">
       <div className="tabs">
@@ -987,7 +1095,7 @@ export function Inspector({
               ? label(m, Number(id.split('.').at(-1)))
               : (names[m.type] ?? m.type ?? '아트보드')}
           </b>
-          <small>{m.type ?? 'page'}</small>
+          <small title={m.type ?? 'page'}>{m.type ?? 'page'}</small>
           {id && (
             <DropdownMenu>
               <DropdownMenuTrigger aria-label="레이어 메뉴">
@@ -1014,7 +1122,10 @@ export function Inspector({
             </DropdownMenu>
           )}
         </div>
-        <Controls {...{ doc, id, update, dataTab, focusPart, drawWire }} />
+        {science&&<AnnotationControls mark={science} base={markPath(id)}
+          center={{x:(doc.page?.width??(typeof doc.width==="number"?doc.width:660))/2,y:(doc.page?.height??(typeof doc.height==="number"?doc.height:353))/2}}
+          {...{update,dataTab,focusPart,selectPart}}/>}
+        {!showNote&&<Controls {...{ doc, id, update, dataTab, focusPart, drawWire, selectPart }} />}
       </div>
     </aside>
   )

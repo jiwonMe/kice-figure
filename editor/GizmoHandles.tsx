@@ -1,0 +1,1056 @@
+import {resolveParts,type PartPick} from './selection'
+import {northPath} from '../src/diagram-vector'
+import {StripGrip} from './StripGrip'
+import {LivingGrip} from './LivingGrip'
+import {FlowGrip,LinkTrace} from './FlowGrip'
+import {CrystalGrip} from './CrystalGrip'
+import {LatticeGrip} from './LatticeGrip'
+import {TetraGrip} from './TetraGrip'
+import {RadialGrip} from './RadialGrip'
+import {VennGrip} from './VennGrip'
+import {CloudGrip} from './CloudGrip'
+import {SpinGrip} from './SpinGrip'
+import {ParticleGrip} from './ParticleGrip'
+import {PeriodGrip} from './PeriodGrip'
+import {NaturalGrip} from './NaturalGrip'
+import {GlassGrip} from './GlassGrip'
+import {StepGrip} from './StepGrip'
+import {WindGrip} from './WindGrip'
+import {ChromosomeGrip} from './ChromosomeGrip'
+import {NerveGrip} from './NerveGrip'
+import {PendulumGrip} from './PendulumGrip'
+import {RailGrip} from './RailGrip'
+import {FluxGrip} from './FluxGrip'
+import {RigGrip} from './RigGrip'
+import {ManometerGrip} from './ManometerGrip'
+import {ApparatusGrip} from './ApparatusGrip'
+import {StateGrip} from './StateGrip'
+import {ProfileGrip} from './ProfileGrip'
+import {WaveGrip} from './WaveGrip'
+import {FringeGrip} from './FringeGrip'
+import {BenchGrip} from './BenchGrip'
+import {RayGrip} from './RayGrip'
+import {MotionGrip} from './MotionGrip'
+import {ChemistryGrip} from './ChemistryGrip'
+import {SpectrumGrip} from './SpectrumGrip'
+import {EnergyGrip} from './EnergyGrip'
+import {FieldGrip} from './FieldGrip'
+import {useState,type KeyboardEvent} from 'react'
+import { Badge, TrackGrip, NodeGrip, RotationGrip, formatSize } from './GripPrimitives'
+import type { DragReadout } from './gizmo-alignment'
+import type { Handle } from './gizmo'
+import type { GizmoShape } from './gizmo-shapes'
+import type { Update } from './model'
+import './gizmo.css'
+
+// The illustration scales with the board, while hit targets, arrows and type
+// keep their on-screen size. None of these nodes enter the authored SVG.
+function Chevron({x=0,y=0,angle=0}:{x?:number;y?:number;angle?:number}) {
+  return <path transform={`translate(${x} ${y}) rotate(${angle})`} d="M-2.5,-4L1.5,0L-2.5,4"
+    fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.7}/>
+}
+function Shape({shape,z}:{shape:GizmoShape;z:number}) {
+  switch(shape.kind){
+    case 'bubbleTip':
+      return <>
+        <line x2={shape.dx*z} y2={shape.dy*z} className="part-guide"/>
+        <circle className="handle-target" r={12}/>
+        <path d="M-5,-5L5,-5L0,2Z" className="control-surface" transform={'rotate('+shape.angle+') translate(0,1)'}/>
+        <circle className="part-detail part-line" r={8.5}/>
+      </>
+    case 'bubbleBase':return <g transform={shape.vertical?'rotate(90)':undefined}>
+      <line x1={-shape.span*z/2} x2={shape.span*z/2} className="part-guide"/>
+      <circle className="handle-target" r={9}/>
+      <NodeGrip r={3.7}/>
+      <path className="part-detail part-line" d="M-7,-2L-10,0L-7,2M7,-2L10,0L7,2"/>
+    </g>
+    case 'boxRound':{
+      const r=shape.radius*z
+      return <g>
+        <circle className="handle-target" r={10}/>
+        <path className="part-line" d={`M${-r},0Q${-r},${-r} 0,${-r}`}/>
+        <path className="part-detail part-guide" d={`M${-r},${-r}L0,0`}/>
+        <NodeGrip r={4.1}/><circle r={1.3} className="glyph"/>
+      </g>
+    }
+    case 'valueEdge':{
+      const r=shape.span*z/2,base=shape.baseline*z
+      return <g transform={shape.vertical?'rotate(90)':undefined}>
+        <line y1={-r} y2={r} className="part-hit"/>
+        <line y1={-r} y2={r} className="part-line"/>
+        <path className="part-guide part-detail" d={`M0,${-r}H${base}V${r}H0M${base},0H0`}/>
+        <TrackGrip/>
+        <path className="part-detail part-line" d="M-10,-3L-13,0L-10,3M10,-3L13,0L10,3"/>
+      </g>
+    }
+    case 'tableEdge':
+      return <g transform={shape.column?undefined:'rotate(-90)'}>
+        <line y2={shape.span*z} className="part-hit" style={{strokeWidth:9}}/>
+        <line y2={shape.span*z} className="part-line traced-path"/>
+        <g transform="translate(0 -12)">
+          <TrackGrip/>
+          <path className="part-detail part-line" d="M-9,-3L-12,0L-9,3M9,-3L12,0L9,3"/>
+        </g>
+      </g>
+    case 'frameCorner':
+      return <g transform={'scale('+(shape.left?-1:1)+' '+(shape.top?-1:1)+')'}>
+        <circle r={12} className="handle-target"/>
+        <path className="part-guide part-detail" d={`M${-shape.w*z},0H0V${-shape.h*z}`}/>
+        <path className="part-line" d="M-12,0H0V-12"/>
+        <NodeGrip r={3.75}/>
+      </g>
+    case 'legendSort':{
+      const r=shape.size*z*.5
+      return <g transform={'rotate('+(shape.horizontal?90:0)+') translate('+(-r-15)+' 0)'}>
+        <rect className="handle-target" x={-10} y={-11} width={20} height={22} rx={3}/>
+        {[-4,0,4].map(y=><g key={y} fill="currentColor"><circle cx={-2} cy={y} r={1.2}/><circle cx={2} cy={y} r={1.2}/></g>)}
+        <path className="part-detail part-line" d="M-3,-10L0,-13L3,-10M-3,10L0,13L3,10"/>
+      </g>
+    }
+    case 'loopBody':
+      return <>
+        <g transform={`scale(${z}) translate(${-shape.x} ${-shape.y})`}>
+          <path vectorEffect="non-scaling-stroke" className="part-hit" d={shape.d}/>
+          <path vectorEffect="non-scaling-stroke" className="part-line traced-path" strokeDasharray={shape.ghost?'4 3':undefined} d={shape.d}/>
+        </g>
+        {shape.peer&&<line x2={shape.peer.x*z} y2={shape.peer.y*z} className="part-guide part-detail"/>}
+        <circle className="handle-target" r={10}/>
+        <path className="part-line" d="M-6,0H6M0,-6V6"/>
+        <NodeGrip r={2.4}/>
+      </>
+    case 'loopExtent':
+      return <g transform={'rotate('+shape.angle+')'}>
+        <line y1={-shape.length*z/2} y2={shape.length*z/2} className="part-detail part-line"/>
+        <line x1={-shape.value*z} className="part-detail part-guide"/>
+        <TrackGrip/>
+      </g>
+    case 'loopPin':
+      return <g transform={'rotate('+shape.angle+')'}>
+        <circle className="handle-target" r={9}/>
+        <NodeGrip r={5}/>
+        <circle className="glyph" r={2}/>
+        <path className="part-detail part-line" d="M-8,-3L-11,0L-8,3M8,-3L11,0L8,3"/>
+      </g>
+    case 'stripBand':
+    case 'stripEdge':
+    case 'stripSpan':
+    case 'stripEnd':
+    case 'stripReading':case 'stripPointer':
+    case 'stripSite':
+    case 'stripRungs':return <StripGrip {...{shape,z}}/>
+    case 'cladeNode':
+    case 'siteSlot':
+    case 'filamentEdge':
+    case 'columnGrip':
+    case 'rowInterval':
+    case 'cladeLabel':return <LivingGrip {...{shape,z}}/>
+    case 'flowSpacing':
+    case 'flowJunction':
+    case 'flowNode':
+    case 'flowPort':
+    case 'flowLine':
+    case 'flowDock':
+    case 'flowBend':
+    case 'flowEdge':return <FlowGrip {...{shape,z}}/>
+    case 'cellVector':
+    case 'cellSite':
+    case 'cellRadius':
+    case 'cellMolecule':
+    case 'cellMeasure':
+    case 'cutPlane':
+    case 'cutVertex':return <CrystalGrip {...{shape,z}}/>
+    case 'latticeSite':
+    case 'latticeBond':
+    case 'latticeLayer':
+    case 'latticeWidth':
+    case 'latticeScale':return <LatticeGrip {...{shape,z}}/>
+    case 'tetraTile':
+    case 'tetraOxygen':
+    case 'tetraRepeat':
+    case 'tetraPitch':return <TetraGrip {...{shape,z}}/>
+    case 'ringSlice':
+    case 'ringSeam':
+    case 'ringBand':
+    case 'ringThickness':
+    case 'ringGuide':
+    case 'ringGuideTip':return <RadialGrip {...{shape,z}}/>
+    case 'vennSet':
+    case 'vennRadius':
+    case 'vennTitle':
+    case 'vennArea':return <VennGrip {...{shape,z}}/>
+    case 'cloudLayer':
+    case 'cloudRadius':
+    case 'cloudSpread':
+    case 'cloudAxis':return <CloudGrip {...{shape,z}}/>
+    case 'spinBox':
+    case 'spinArrow':
+    case 'spinAdd':
+    case 'spinGap':
+    case 'spinEdge':return <SpinGrip {...{shape,z}}/>
+    case 'sampleFrame':
+    case 'sampleEdge':
+    case 'sampleBody':
+    case 'sampleRadius':
+    case 'sampleSolo':
+    case 'sampleOrbit':return <ParticleGrip {...{shape,z}}/>
+    case 'periodCell':
+    case 'periodBreak':
+    case 'periodSize':
+    case 'timeTick':return <PeriodGrip {...{shape,z}}/>
+    case 'naturalKnot':
+    case 'naturalItem':
+    case 'naturalAxis':
+    case 'treeCrown':
+    case 'naturalSpread':
+    case 'naturalCount':
+    case 'grainDetail':return <NaturalGrip {...{shape,z}}/>
+    case 'glassGraduations':
+    case 'glassClamp':
+    case 'glassBody':
+    case 'glassRim':
+    case 'glassDepth':
+    case 'glassLevel':
+    case 'glassWidth':
+    case 'glassBase':
+    case 'glassBed':
+    case 'glassTap':
+    case 'glassLift':
+    case 'glassRuler':return <GlassGrip {...{shape,z}}/>
+    case 'stepPlateau':
+    case 'stepSeam':
+    case 'stepRamp':return <StepGrip {...{shape,z}}/>
+    case 'windArrow':
+    case 'windPitch':
+    case 'windSpeed':
+    case 'windSite':
+    case 'windScale':return <WindGrip {...{shape,z}}/>
+    case 'centromere':
+    case 'armTip':
+    case 'armBend':
+    case 'geneBand':
+    case 'cellCorner':
+    case 'spindlePole':return <ChromosomeGrip {...{shape,z}}/>
+    case 'fiberGuide':
+    case 'fiberLine':
+    case 'fiberFeature':
+    case 'fiberTip':
+    case 'fiberScale':return <NerveGrip {...{shape,z}}/>
+    case 'pivot':
+    case 'bob':
+    case 'tether':return <PendulumGrip {...{shape,z}}/>
+    case 'railSlide':
+    case 'railGap':
+    case 'railResistor':return <RailGrip {...{shape,z}}/>
+    case 'fluxPole':
+    case 'fluxEdge':
+    case 'fluxAnchor':return <FluxGrip {...{shape,z}}/>
+    case 'surfaceCharge':
+    case 'hanger':
+    case 'clamp':
+    case 'coilPitch':
+    case 'standHook':
+    case 'pulleyRim':
+    case 'springEnd':
+    case 'platform':
+    case 'scalePanel':
+    case 'magnetSplit':
+    case 'endCap':return <RigGrip {...{shape,z}}/>
+    case 'liquidLevel':
+    case 'tubeMouth':
+    case 'tubeSpan':
+    case 'tubeBore':
+    case 'tubeBend':return <ManometerGrip {...{shape,z}}/>
+    case 'deviceBody':
+    case 'deviceDepth':
+    case 'deviceEdge':
+    case 'cablePlug':return <ApparatusGrip {...{shape,z}}/>
+    case 'stateNode':
+    case 'pathArrow':
+    case 'plotSide':
+    case 'axisFoot':
+    case 'axisOrigin':
+    case 'axisBreak':return <StateGrip {...{shape,z}}/>
+    case 'gradientStop':
+    case 'contourPath':
+    case 'signalProbe':
+    case 'curveCenter':
+    case 'curveAdd':
+    case 'curveKnot':
+    case 'curveTangent':
+    case 'curveTrace':
+    case 'waveHeight':
+    case 'wavePeriod':
+    case 'waterParticle':
+    case 'sounding':return <ProfileGrip {...{shape,z}}/>
+    case 'waveSource':
+    case 'waveFront':
+    case 'wavePoint':
+    case 'waveEdge':
+    case 'waveField':return <WaveGrip {...{shape,z}}/>
+    case 'fringeStrip':
+    case 'fringeAnchor':
+    case 'fringePitch':
+    case 'slitSpacing':
+    case 'sample':return <FringeGrip {...{shape,z}}/>
+    case 'benchPart':
+    case 'heightTip':
+    case 'focalPoint':return <BenchGrip {...{shape,z}}/>
+    case 'opticalPoint':
+    case 'rayHead':
+    case 'opticalPath':
+    case 'angleArc':
+    case 'normalEnd':
+    case 'emitter':return <RayGrip {...{shape,z}}/>
+    case 'soundMouth':
+    case 'soundArc':
+    case 'soundSpread':
+    case 'track':
+    case 'sliderBody':
+    case 'contact':
+    case 'lift':
+    case 'motionArrow':
+    case 'motionInterval':
+    case 'trackTick':
+    case 'spring':
+    case 'wall':
+    case 'length':
+    case 'turn':return <MotionGrip {...{shape,z}}/>
+    case 'bond':
+    case 'chemicalSite':
+    case 'lonePair':
+    case 'addBranch':
+    case 'gap':
+    case 'shell':
+    case 'electron':
+    case 'nucleus':
+    case 'sharedPair':return <ChemistryGrip {...{shape,z}}/>
+    case 'spectrumBand':
+    case 'spectralLine':
+    case 'wavelength':return <SpectrumGrip {...{shape,z}}/>
+    case 'level':
+    case 'radialLevel':
+    case 'band':
+    case 'bandEdge':
+    case 'transition':
+    case 'transitionEnd':
+    case 'photon':
+    case 'energyBreak':return <EnergyGrip {...{shape,z}}/>
+    case 'axis':
+    case 'wire':
+    case 'wireEnd':
+    case 'current':
+    case 'particle':
+    case 'region':
+    case 'fieldCell':
+    case 'momentNeedle':
+    case 'parallelArrow':
+    case 'fieldSign':
+    case 'rippleHeight':
+    case 'ripplePitch':
+    case 'vectorTrail':
+    case 'vector':return <FieldGrip {...{shape,z}}/>
+    case 'orbit':{
+      const a=shape.rx*z,b=shape.ry*z
+      return <g transform={`rotate(${-shape.rotation})`}>
+        <ellipse rx={a} ry={b} className="part-hit orbit-hit"/>
+        <ellipse rx={a} ry={b} className="part-line orbit-stroke"/>
+        <g className="part-detail">
+          <path className="part-guide" d={`M${-a},0H${a}M0,${-b}V${b}`}/>
+          <path d="M-6,0H6M0,-6V6" className="part-line"/>
+        </g>
+      </g>
+    }
+    case 'semiaxis':{
+      const r=shape.length*z
+      return <g transform={`rotate(${shape.angle})`}>
+        <line x1={-r} x2={0} className="part-guide"/>
+        <TrackGrip/>
+      </g>
+    }
+    case 'rotate':return <RotationGrip angle={shape.angle}/>
+    case 'body':{
+      const r=Math.max(8,shape.radius*z+4)
+      return <g transform={`rotate(${shape.tangent??0})`}>
+        <circle r={r+3} className="handle-target"/>
+        <circle r={r} className="part-outline"/>
+        <g className="part-detail" stroke="currentColor">
+          <path d={`M${-r-12},0H${-r-3}M${r+3},0H${r+12}`} className="part-line"/>
+          <Chevron x={-r-12} angle={180}/><Chevron x={r+12}/>
+          {shape.tangent===undefined&&<><Chevron y={-r-7} angle={-90}/><Chevron y={r+7} angle={90}/></>}
+        </g>
+      </g>
+    }
+    case 'direction':
+      return <g transform={`rotate(${shape.angle})`}>
+        <path d="M-18,0H2" className="part-hit"/>
+        <path d="M-16,-6L2,0L-16,6L-12,0Z" className="orbit-head"/>
+        <g className="part-detail" stroke="currentColor"><Chevron x={-23} angle={180}/><Chevron x={10}/></g>
+      </g>
+    case 'sector':
+      return <g transform={`rotate(${shape.angle})`}>
+        <circle r={12} className="handle-target"/>
+        <path d="M13,-4L0,0L13,4Z" className="orbit-head"/>
+        <line x2={shape.span*z} className="part-detail part-guide"/>
+        <g className="part-detail" stroke="currentColor"><Chevron y={-10} angle={-90}/><Chevron y={10} angle={90}/></g>
+      </g>
+    case 'member':{
+      const r=shape.radius*z+3
+      return <>
+        {shape.shape==='square'
+          ? <rect x={-r} y={-r} width={r*2} height={r*2} className="part-outline"/>
+          : <circle r={r} className="part-outline" strokeDasharray={shape.shape==='unknown'?'3 2':undefined}/>}
+        <g className="part-detail" stroke="currentColor">
+          <Chevron x={-r-6} angle={180}/><Chevron x={r+6}/>
+        </g>
+      </>
+    }
+    case 'generation':
+      return <>
+        <line x1={-3} x2={shape.span*z} className="part-guide part-detail"/>
+        <g transform="translate(-18 0)" className="generation-tab">
+          <rect x={-11} y={-9} width={22} height={18} rx={3} className="control-surface"/>
+          <text y={4} textAnchor="middle">{shape.row}</text>
+          <g className="part-detail" stroke="currentColor"><Chevron y={-14} angle={-90}/><Chevron y={14} angle={90}/></g>
+        </g>
+      </>
+    case 'branch':{
+      const r=shape.span*z/2
+      return <>
+        <path d={`M${-r},6V0H${r}V6`} className="part-line"/>
+        <path d={`M${-r},0H${r}`} className="part-hit"/>
+        <TrackGrip angle={90} className="branch-ridges"/>
+      </>
+    }
+    case 'noteStroke':{
+      const half=shape.length*z/2
+      if(shape.north){
+        const d=northPath({x:-half,y:0},{x:half,y:0})
+        return <g transform={'rotate('+shape.angle+')'}>
+          <path d={d} className="part-hit"/>
+          <path d={d} className="part-line"/>
+          <circle cx={-half} r={half*2} className="part-guide part-detail"/>
+        </g>
+      }
+      return <g transform={'rotate('+shape.angle+')'}>
+        <line x1={-half} x2={half} className="part-hit"/>
+        <line x1={-half} x2={half} className="part-line"/>
+        {shape.arrow&&<path d="M-8,-3L0,0L-8,3" className="part-line" transform={'translate('+half+')'}/>}
+        {shape.double&&<path d="M8,-3L0,0L8,3" className="part-line" transform={'translate('+(-half)+')'}/>}
+      </g>
+    }
+    case 'noteEnd':return <g transform={'rotate('+shape.angle+')'}>
+      <circle r={11} className="handle-target"/>
+      {shape.arrow?<path className="orbit-head" d="M-9,-5L2,0L-9,5L-6,0Z"/>:<NodeGrip/>}
+    </g>
+    case 'legend':
+    case 'annotation':{
+      const w=shape.width*z+9,h=shape.height*z+7,r=shape.circle
+      const a=shape.anchor
+      const tether=a&&Math.hypot(a.x,a.y)*z>14?<g className="part-detail">
+        <path d={'M0,0L'+[a.x*z,a.y*z]} className="part-guide"/>
+        <circle className="control-surface" r={2.6} cx={a.x*z} cy={a.y*z}/>
+      </g>:null
+      if(r)return <>{tether}<circle r={Math.max(10,r*z+3)} className="part-outline"/></>
+      return <g transform={'rotate('+(shape.angle??0)+')'}>
+        {tether}
+        <rect x={-w/2} y={-h/2} width={w} height={h} strokeDasharray={shape.kind==='annotation'?undefined:'4 3'} className="part-outline"/>
+        <g className="part-detail"><path d={`M${-w/2},${h/2+3}H${w/2}`} className="part-line"/></g>
+      </g>
+    }
+    case 'beakerLip':return <>
+      <circle r={11} className="handle-target"/>
+      <path d="M-6,9Q-6,0 1,0H5" className="part-line"/>
+      <path className="control-surface" d="M-3,-4L4,0L-3,4Z"/>
+    </>
+    case 'beakerRadius':return <>
+      <circle r={11} className="handle-target"/>
+      <path d={'M'+(-shape.value*z)+',0A'+[shape.value*z,shape.value*z,0,0,0,0,shape.value*z]} className="part-line"/>
+      <path d={'M'+(-shape.value*z)+',0H0V'+shape.value*z} className="part-guide"/>
+      <NodeGrip r={3.75}/>
+    </>
+    case 'vessel':{
+      const w=shape.width*z+6,h=shape.height*z+6,x=-w/2,y=-h/2
+      if(shape.profile){
+        const {d,x,y}=shape.profile
+        return <path d={d} transform={'scale('+z+') translate('+(-x)+' '+(-y)+')'} className="part-outline" vectorEffect="non-scaling-stroke"/>
+      }
+      if(shape.round)return <circle r={w/2} className="part-outline"/>
+      const d=shape.open==='top'?`M${x},${y}v${h}h${w}v${-h}`:
+        shape.open==='left'?`M${x},${y}h${w}v${h}h${-w}`:
+        shape.open==='right'?`M${-x},${y}h${-w}v${h}h${w}`:
+        `M${x},${y}h${w}v${h}h${-w}Z`
+      return <path d={d} className="part-outline"/>
+    }
+    case 'corner':
+      return <>
+        <circle r={14} className="handle-target"/>
+        <path d="M-8,0H0V-8" className="part-line"/><NodeGrip r={3.5}/>
+      </>
+    case 'radius':{
+      const a=shape.radius*z, r=a+3, theta=Math.min(.48,15/r)
+      const dx=r*Math.cos(theta)-a, dy=r*Math.sin(theta)
+      return <g transform={`rotate(${shape.angle})`}>
+        <line x1={-a} x2={0} className="part-detail part-guide"/>
+        <path d={`M${dx},${-dy}A${r},${r},0,0,1,${dx},${dy}`} className="part-line"/>
+        <circle r={14} className="handle-target"/>
+        <NodeGrip x={3}/>
+      </g>
+    }
+    case 'divider':{
+      const w=shape.length*z,h=Math.max(2,shape.thickness*z)
+      const lo=shape.low*z,hi=shape.high*z
+      return <g transform={shape.horizontal?'':'rotate(-90)'}>
+        <g className="part-detail travel">
+          <rect x={-w/2} y={lo} width={w} height={hi-lo}/>
+          <path d={`M${-w/2},${lo}h${w}M${-w/2},${hi}h${w}`} className="part-guide"/>
+        </g>
+        <rect x={-w/2} y={-Math.max(8,h/2)} width={w} height={Math.max(16,h)} className="handle-target"/>
+        <path d={`M${-w/2},0H${w/2}`} className="part-line" strokeDasharray={shape.phase?'5 3':undefined}/>
+        <path d={`M${-w/2},${-h/2-2}v${h+4}M${w/2},${-h/2-2}v${h+4}`} className="part-line"/>
+        {shape.liquid?<g transform={'translate('+(-w*.28)+' 0)'}>
+          <circle r={11} className="handle-target"/>
+          <path d="M0,-8C-1,-6 -5,-2 -5,1A5,5 0 0,0 5,1C5,-2 1,-6 0,-8Z" className="control-surface"/>
+          <path d="M-2,2Q-2,3 0,3" strokeWidth={1.35} className="glyph-line" fill="none"/>
+          <path d="M-3,-11L0,-14L3,-11M-3,10L0,13L3,10" className="part-line part-detail"/>
+        </g>:<TrackGrip x={-w*.29} angle={90} className="piston-grip"/>}
+      </g>
+    }
+    case 'valve':{
+      const r=Math.max(10,shape.size*z*1.15)
+      return <g transform={`rotate(${shape.angle})`}>
+        <circle r={r+3} className="handle-target"/>
+        <circle r={r} className="part-outline" strokeDasharray={shape.open?"4 3":undefined}/>
+        <g className="part-detail" stroke="currentColor">
+          <path d={`M${-r-2},0a${r+2},${r+2},0,0,1,${r+2},${-r-2}`} className="part-line"/>
+          <Chevron y={-r-2}/><Chevron x={-r-6} angle={180}/><Chevron x={r+6}/>
+        </g>
+      </g>
+    }
+    case 'transfer':
+      return <g transform={`rotate(${shape.angle})`}>
+        <line x1={-shape.length*z/2} x2={shape.length*z/2} className="part-hit"/>
+        <line x1={-shape.length*z/2} x2={shape.length*z/2} className="part-line"/>
+        <g className="part-detail"><TrackGrip angle={90}/></g>
+      </g>
+  }
+}
+
+function hint(shape:GizmoShape, label:string) {
+  switch(shape.kind) {
+    case 'bubbleTip':return shape.active?'말풍선 꼬리 끝 · 다른 변으로 끌어 방향 바꾸기':'상자 밖으로 끌어서 꼬리 표시'
+    case 'bubbleBase':return '변을 따라 꼬리 시작 위치 조절'
+    case 'boxRound':return '모서리 반지름 · 대각선으로 드래그'
+    case 'valueEdge':return label+' · 끌어서 값 변경'
+    case 'tableEdge':return label+' · '+formatSize(shape.value)
+    case 'frameCorner':return '그래프 영역 크기 조절'
+    case 'curveTrace':return shape.motion==='phase'?label+' · 위상과 기준 높이 이동 · Shift로 ¼주기씩':
+      shape.motion==='vertical'?label+' · Shift로 수직 이동':shape.motion==='move'?label+' · Shift로 축 고정':label
+    case 'signalProbe':return label+' · 파형을 따라 이동 · Shift로 ¼주기씩'
+    case 'legendSort':return '끌어서 범례 순서 변경'
+    case 'loopBody':return label+' · Shift로 수직 또는 수평 이동'
+    case 'loopExtent':return label+(shape.copies>1?' · 모든 위치에 적용':'')+' · Shift로 비율 유지'
+    case 'loopPin':return label+' · 연결된 선을 따라 이동'
+    case 'stripBand':return label+' · 위아래로 끌어 행 이동'
+    case 'stripEdge':return label+' · 경계 이동 · Shift로 정수 맞춤'
+    case 'stripSpan':return label+' · 띠에서 거리 조절'
+    case 'stripEnd':return label+' · 경계나 지점에 연결 · Shift로 해제'
+    case 'stripReading':return label+' · 클릭하여 '+(shape.enabled?'숨기기':'표시')+' · 끌어서 열 이동'
+    case 'stripPointer':return label+' · 끌어서 판독 위치 조절'
+    case 'stripSite':return label+' · 연결한 구간도 이동'
+    case 'stripRungs':return label+' · 가로로 끌어 칸 수 변경'
+    case 'siteSlot':return label+(shape.enabled?' · 눌러 비우기':' · 눌러 채우기')
+    case 'cladeNode':return label+' · 클릭해 두 갈래 교환 · 세로로 끌어 높이 조절'
+    case 'cladeLabel':return label+' · 가로로 끌어 말단 순서 변경'
+    case 'filamentEdge':return label+' · 대칭으로 조절 · Shift로 5%씩'
+    case 'columnGrip':return label+' · 모든 행에 적용'
+    case 'rowInterval':return label+(shape.count?' · 가로로 끌어 줄 수 변경':' · 세로로 끌어 간격 변경')
+    case 'flowSpacing':return label+' · 양방향 화살표를 대칭으로 조절'
+    case 'flowJunction':return label+' · 본선을 따라 분기점 이동 · Shift로 ¼씩'
+    case 'flowNode':return shape.angle!==undefined?label+' · 원을 따라 이동 · Shift로 15°씩':label+' · Shift로 축 고정 · 선택하면 연결점 표시'
+    case 'flowLine':return shape.pair?label+' · 나란한 선의 간격 조절':shape.radius?label+' · 순환 경로 반지름':label+' · 선택해 연결 변경 · 끌어 휘기'
+    case 'flowPort':return label+' · 다른 도형까지 끌어 연결 · Shift로 꺾기'
+    case 'flowDock':return label+' · 다른 도형이나 변으로 끌어 연결'
+    case 'flowBend':return label+' · 선을 따라 꺾이는 위치 조절'
+    case 'flowEdge':return label+' · Shift로 비율 고정'
+    case 'cellVector':return label+' · Shift로 방향 고정'
+    case 'cellSite':return label+' · 끌어서 배치 · Shift로 절반 눈금에 맞춤'
+    case 'cellRadius':return label+' · 같은 그룹에 적용'
+    case 'cellMolecule':return label+' · Shift로 15°씩 회전'
+    case 'cellMeasure':return label+' · 양 끝을 따라 평행 이동'
+    case 'cutPlane':return label+' · 끌어서 평행 이동'
+    case 'cutVertex':return label+' · Shift로 절반 눈금에 맞춤'
+    case 'latticeSite':return label+' · 이동하면 결합이 따라옵니다'
+    case 'latticeBond':return label+' · 끌어 두 입자 함께 이동'
+    case 'latticeLayer':return label+' · 반복되는 층을 함께 조절'
+    case 'latticeWidth':return label+' · 결합선 굵기'
+    case 'latticeScale':return label+' · 비율 유지'
+    case 'tetraTile':return label+' · 공유 산소 '+shape.shared+'개'
+    case 'tetraOxygen':return label+(shape.peers.length===2?' · 이웃한 두 사면체에 적용':' · 끌어서 배치')
+    case 'tetraRepeat':return label+' · 화살표 방향으로 끌기'
+    case 'tetraPitch':return label+' · 사슬 간격을 함께 조절'
+    case 'ringSlice':return label+' · '+formatSize(shape.share*100)+'%'
+    case 'ringSeam':return label+' · Shift로 15°씩 이동'
+    case 'ringBand':return label+' · 원을 따라 크기 조절'
+    case 'ringThickness':return label+' · 안쪽 화살표 굵기'
+    case 'ringGuide':return label+' · 중심부터 거리 조절'
+    case 'ringGuideTip':return label+' · 원호 길이 조절'
+    case 'vennSet':return label+' · 테두리를 끌어 이동'
+    case 'vennRadius':return label+' · Shift로 비율 유지'
+    case 'vennTitle':return label+' · 타원을 따라 이동'
+    case 'vennArea':return label+' · 영역 안의 표기 이동'
+    case 'cloudLayer':return label+' · '+shape.count+'개'
+    case 'cloudRadius':return label+' · Shift로 비율 유지'
+    case 'cloudSpread':return label+' · 밀도가 퍼지는 정도'
+    case 'cloudAxis':return label+' · Shift로 15°씩 회전'
+    case 'spinBox':return label+' · '+(shape.value||'빈 칸')
+    case 'spinArrow':return label+' · 클릭으로 뒤집기, 끌어 이동'
+    case 'spinAdd':return label
+    case 'spinGap':return label+' · 두 묶음 사이 조절'
+    case 'spinEdge':return label+' · 모든 칸에 적용'
+    case 'sampleFrame':return label+' · 테두리로 구역 이동'
+    case 'sampleEdge':return label
+    case 'sampleBody':return label+(shape.peers?' · 묶음 이동':' · 입자 이동')
+    case 'sampleRadius':return label+(shape.shared?' · 같은 종류에 적용':' · 개별 크기')
+    case 'sampleSolo':return label+' · 이 입자만 이동'
+    case 'sampleOrbit':return label+' · 방향과 길이 조절'
+    case 'periodCell':return label+' · 선택 후 경계를 드래그'
+    case 'periodBreak':return label+(shape.shared?' · Shift로 분리':' · 주변 경계에 맞춤')
+    case 'periodSize':return label+' 조절'
+    case 'timeTick':return label+' · 축을 따라 이동'
+    case 'naturalKnot':return label+' · Shift로 한 축에 고정'
+    case 'naturalItem':return label+' · 드래그로 이동 · Shift로 한 묶음에서 분리 이동'
+    case 'naturalAxis':return label+' · Shift로 비율 고정'
+    case 'treeCrown':return '잎이 시작하는 높이 조절'
+    case 'naturalSpread':return label+' · Shift로 수평 또는 수직 정렬'
+    case 'naturalCount':return '배열 끝을 끌어 개수 조절'
+    case 'grainDetail':return '표면의 굴곡 조절'
+    case 'glassGraduations':return '위아래로 끌어 눈금 수 조절'
+    case 'glassClamp':return '클램프 높이와 지지대 위치 조절'
+    case 'glassBody':return label+' · 드래그로 용기 이동'
+    case 'glassRim':return label+' · 바닥을 고정하고 위아래로 조절'
+    case 'glassDepth':return label+' · 입구와 수면의 원근 조절'
+    case 'glassLevel':return label+' · Shift로 다른 용기에 맞추지 않고 이동'
+    case 'glassWidth':return label+' · 중심 기준으로 조절'
+    case 'glassBase':return label+' · 높이 조절'
+    case 'glassBed':return '퇴적 알갱이 크기 조절'
+    case 'glassTap':return shape.closed===undefined?'밸브 위치와 관의 높이 조절':'클릭으로 꼭지 열기 · 닫기, 드래그로 이동'
+    case 'glassLift':return '첨가물의 투입 높이 조절'
+    case 'glassRuler':return '치수선 위치 조절'
+    case 'stepPlateau':return label+' · 높이 조절 · Shift로 자유 이동'
+    case 'stepSeam':return label+' · 경계 이동 · Shift로 눈금 맞춤 해제'
+    case 'stepRamp':return label+' · 기울기 조절'
+    case 'windArrow':return label+' · '+formatSize(shape.angle)+'° · '+formatSize(shape.value)+(shape.barb?' · 풍향 회전':' · 회전과 세기')
+    case 'windPitch':return label+' · '+formatSize(shape.value)
+    case 'windSpeed':return label+' · 긴 깃 '+Math.floor(shape.count/shape.divisions)+'개 · 짧은 깃 '+shape.count%shape.divisions+'개'
+    case 'windSite':return label+' · 격자 기준 위치 보정'
+    case 'windScale':return label+(shape.tip?' · 모든 화살표의 배율':' · 위치')
+    case 'centromere':return label+' · 이동하거나 클릭해서 편집'
+    case 'armTip':return label+' · Shift로 15°씩 조절'
+    case 'armBend':return label+' · 양쪽으로 끌어서 휘기'
+    case 'geneBand':return label+' · 염색체를 따라 이동'
+    case 'cellCorner':return '세포막 곡률 · Shift로 타원 복원'
+    case 'spindlePole':return label+' · 방추사 연결점 이동'
+    case 'fiberGuide':return label+' · 아래 눈금과 연결된 표기도 이동'
+    case 'fiberLine':return label+' · 위아래로 끌기'
+    case 'fiberFeature':return label+' · 지점 또는 구간 가운데에 맞춤 · Shift로 해제'
+    case 'fiberTip':return label+' · 섬유 범위 조절'
+    case 'fiberScale':return '전체 눈금 간격 조절'
+    case 'pivot':return '회전축과 진자 전체 이동'
+    case 'bob':return label+' · Shift로 15°씩 회전'
+    case 'tether':return '실을 따라 끌어서 모든 위치의 길이 조절'
+    case 'railSlide':return label+(shape.sweep?' · Shift로 15°씩 회전':' · Shift로 10%씩 이동')
+    case 'railGap':return label+' · 접점과 치수 함께 변경'
+    case 'railResistor':return shape.radial?'끌어서 저항의 연결선 길이 변경':'끌어서 저항 위치 변경'
+    case 'fluxPole':return '양쪽을 함께 끌어 간격 조절'
+    case 'fluxEdge':return label+' · 양쪽 대칭 조절'
+    case 'fluxAnchor':return '선을 따라 연결점 이동'
+    case 'surfaceCharge':return '클릭으로 부호 반전 · 끌어서 표면과의 거리 조절'
+    case 'hanger':return label+(shape.peer?' · 양쪽 길이 연동':' · 위아래로 끌기')
+    case 'coilPitch':return '코일 간격을 끌어 감은 수 조절'
+    case 'standHook':return '가로대를 따라 걸이 이동'
+    case 'clamp':return '스탠드 높이 조절'
+    case 'pulleyRim':return '끌어서 반지름 변경 · 클릭해서 실 길이 연동 '+(shape.linked?'해제':'설정')
+    case 'springEnd':return '용수철저울의 아래 고리를 끌어 늘리기'
+    case 'platform':return '저울판 너비 조절'
+    case 'scalePanel':return shape.movable?'표시창 기둥 위치와 높이':'표시창 너비 조절'
+    case 'magnetSplit':return '클릭해서 N극과 S극 교환 · 끌어서 경계 이동'
+    case 'endCap':return '원기둥 단면의 깊이'
+    case 'liquidLevel':return label+(shape.peer?' · 두 액면 연동':' · 상하로 이동')
+    case 'tubeMouth':return label+' · 높이 '+formatSize(shape.height)
+    case 'tubeSpan':return label+' · 관 사이 거리 '+formatSize(Math.abs(shape.other))
+    case 'deviceBody':return label+(shape.support?' · '+shape.support+' 위에 연결됨':' · 끌어서 이동')
+    case 'deviceDepth':return '뒷모서리를 끌어 원근 조절 · Shift로 15°씩 회전'
+    case 'cablePlug':return label+' · 장치 단자로 끌어서 연결'
+    case 'stateNode':return label+'  ('+formatSize(shape.x)+', '+formatSize(shape.y)+')'+(shape.linked.length?' · 연결된 축 함께 이동':'')
+    case 'pathArrow':return '클릭해서 방향 전환 · 끌어서 화살촉 이동'
+    case 'plotSide':return label+' · '+formatSize(shape.offset)
+    case 'axisFoot':return label+'  '+formatSize(shape.value)
+    case 'axisOrigin':return '원점을 끌어 그래프 이동'
+    case 'gradientStop':return shape.radial?'방사형 그라데이션의 시작점':'그라데이션 회전 · Shift로 15°씩 조절'
+    case 'contourPath':return label+(shape.group?' · '+shape.group+' 함께 이동':' · 끌어서 이동')
+    case 'curveCenter':return label
+    case 'curveAdd':return '점 추가 · 끌어서 새 점 이동'
+    case 'curveKnot':return shape.data?label+'   ('+formatSize(shape.data.x)+', '+formatSize(shape.data.y)+')':label+' · 끌어서 점 이동'
+    case 'curveTangent':return label+' · Shift로 15°씩 회전'
+    case 'waveHeight':return shape.amplitude!==undefined?'진폭 '+formatSize(shape.amplitude):'진폭 '+formatSize(shape.height)+' · 파고 '+formatSize(shape.height*2)
+    case 'wavePeriod':return shape.period!==undefined?'주기 '+formatSize(shape.period)+(shape.fraction&&shape.fraction<1?' · 1/'+Math.round(1/shape.fraction)+'주기 표시':''):'파장 '+formatSize(shape.length)
+    case 'waterParticle':return label+' · Shift로 ¼ 주기씩 이동'
+    case 'sounding':return label+' · 수심 '+formatSize(shape.depth)
+    case 'soundMouth':return '눌러서 방향 변경 · 끌어서 나팔 길이 조절'
+    case 'soundArc':return (shape.gap?'첫 파면 거리 ':'음파 간격 ')+formatSize(shape.pitch)
+    case 'soundSpread':return '음파 호의 각도 '+formatSize(shape.spread*2)+'°'
+    case 'waveFront':return label+(shape.move?' · 파원 이동':' · λ '+formatSize(shape.spacing)+' · 끌어서 파장 조절')
+    case 'wavePoint':return label+(shape.mode==='free'?' · Shift로 파면에 연결':shape.mode==='joint'?' · 교점으로 이동 · Shift로 분리':' · 파면 위 이동 · Shift로 분리')
+    case 'waveSource':return label+' · 끌어서 파원 이동'
+    case 'waveEdge':return label+' · 끌어서 매질 두께 조절'
+    case 'fringeAnchor':return '기준 밝은 띠를 끌어서 무늬 이동'
+    case 'fringePitch':return '무늬 간격 '+formatSize(shape.period)
+    case 'sample':return label+' · '+formatSize(shape.order)+'차 · Shift로 반 주기씩 이동'
+    case 'slitSpacing':return label+' · '+formatSize(shape.value)
+    case 'benchPart':return label+' · 광축 위 위치 '+formatSize(shape.at)
+    case 'heightTip':return '끝을 끌어 높이 조절 · 클릭해서 방향 반전'
+    case 'focalPoint':return '초점거리 '+formatSize(shape.distance)+' · 양쪽 초점 함께 이동'
+    case 'noteEnd':return label+' · Shift로 15°씩 회전'
+    case 'opticalPoint':return label+(shape.surface?' · '+shape.surface+' 위에서 이동':' · 끌어서 이동')
+    case 'rayHead':return '클릭해서 광선 반전 · 끌어서 화살촉 이동'
+    case 'angleArc':return formatSize(Math.abs(shape.sweep))+'° · 끌어서 호 크기 조절'
+    case 'normalEnd':return label+' · '+formatSize(shape.length)
+    case 'emitter':return '광원 길이 '+formatSize(shape.length)
+    case 'track':return '수평면 전체 이동'
+    case 'sliderBody':return label+(shape.linked?' · 붙은 물체 함께 이동':' · 수평 이동')
+    case 'motionArrow':return '클릭해서 반전 · 끝을 끌어 길이 조절'
+    case 'motionInterval':return label+' · 양 끝을 끌어 구간 조절'
+    case 'spring':return '용수철 '+shape.coils+'회 · 끌어서 폭 조절'
+    case 'turn':return '곡선 반지름 '+formatSize(shape.radius)
+    case 'bond':return ['','단일','이중','삼중'][shape.order]+' 결합 · 클릭해서 차수 변경'
+    case 'chemicalSite':return label+' · '+({stretch:'원자 간격',move:'분자 이동',branch:'가지 이동'})[shape.action]
+    case 'lonePair':return label+(shape.present?' 빼기':' 넣기')
+    case 'addBranch':return label+' · 끌어서 배치'
+    case 'shell':return '전자 '+shape.electrons+'개 · 반지름 '+Number(shape.radius.toFixed(1))
+    case 'electron':return (shape.present?'전자 빼기':'전자 채우기')+' · 끌어서 회전'
+    case 'sharedPair':return '공유 전자쌍 '+shape.count+'개 · 끌어서 간격 조정'
+    case 'gap':return label+' · '+Number(shape.width.toFixed(1))
+    case 'wavelength':return '기준 파장 '+shape.value
+    case 'spectralLine':return 'λ '+shape.value+(shape.locked?' · 기준선 연결':'')
+    case 'level':return label+'  '+Number(shape.value.toFixed(1))
+    case 'radialLevel':return label+'  '+Number(shape.radius.toFixed(1))
+    case 'transition':return shape.from+(shape.double?' ↔ ':' → ')+shape.to+' · 끌어서 '+(shape.radial?'각도':'위치')+' 조절'
+    case 'transitionEnd':return shape.level+' · 다른 준위에 놓기'+(shape.tip?' · 클릭해서 반전':'')
+    case 'photon':return (shape.incoming?'입사':'방출')+' · 클릭해서 방향 전환'
+    case 'particle':return label+'  ('+Number(shape.x.toFixed(3))+', '+Number(shape.y.toFixed(3))+')'
+    case 'rippleHeight':return '마루를 끌어 진폭 변경'
+    case 'ripplePitch':return '한 파장 너비를 끌어 물결 수 변경'
+    case 'vectorTrail':return label+' · 벡터 방향으로 이동'
+    case 'vector':return '길이 '+Number(shape.value.toFixed(3))+' · '+Number((-shape.angle).toFixed(1))+'°'
+    case 'axis':return label+'  '+Number(shape.value.toFixed(2))
+    case 'parallelArrow':return '당겨서 '+shape.count+'개 화살표 회전 · 클릭해서 반전'
+    case 'momentNeedle':return '끌어서 방향 조절 · 클릭해서 '+(shape.angle===null?'표시':'숨기기')
+    case 'fieldCell':return label+(shape.visible?' · 클릭해서 숨기기':' · 클릭해서 표시')
+    case 'fieldSign':return '클릭해서 자기장 방향 전환'
+    case 'current':return '클릭해서 전류 반전 · 끌어서 이동'
+    case 'orbit':return label+'  '+Math.round(shape.rx)+' × '+Math.round(shape.ry)
+    case 'semiaxis':return label+'  '+Number(shape.length.toFixed(1))
+    case 'body':return label+(shape.angle===undefined?'':'  '+Number(shape.angle.toFixed(1))+'°')
+    case 'direction':return '클릭해서 방향 반전 · '+Number(shape.value.toFixed(1))+'°'
+    case 'rotate':
+    case 'sector':return label+'  '+Number(shape.value.toFixed(1))+'°'
+    case 'beakerLip':
+    case 'beakerRadius':return label+' '+formatSize(shape.value)
+    case 'divider':return shape.liquid?'채운 높이 '+formatSize((1-shape.fraction)*100)+'%':label+'  '+Number((shape.fraction*100).toFixed(1))+'%'+(shape.locked?' · 고정 장치':'')
+    case 'valve':return (shape.open?'닫기':'열기')+' · 끌어서 위치 조절'
+    case 'vessel':return label+'  '+Math.round(shape.width)+' × '+Math.round(shape.height)
+    case 'radius':return label+'  '+Number(shape.radius.toFixed(1))
+    default:return label
+  }
+}
+function valueOf(s:GizmoShape,h:Handle) {
+  const xy='X '+formatSize(h.x)+'   Y '+formatSize(h.y)
+  const degree=(a:number)=>formatSize(a)+'°'
+  switch(s.kind){
+    case 'bubbleTip':return '↔ '+formatSize(-s.dx)+'  ↕ '+formatSize(-s.dy)
+    case 'bubbleBase':return formatSize(s.at*100)+'%'
+    case 'boxRound':return 'R '+formatSize(s.radius)
+    case 'valueEdge':
+    case 'tableEdge':return formatSize(s.value)
+    case 'frameCorner':return formatSize(s.w)+' × '+formatSize(s.h)
+    case 'legendSort':return s.rank+'번'
+    case 'stripBand':return formatSize(s.from)+' – '+formatSize(s.to)
+    case 'stripEdge':
+    case 'stripReading':case 'stripPointer':
+    case 'stripSite':return '위치 '+formatSize(s.value)
+    case 'stripSpan':return '간격 '+formatSize(s.gap)
+    case 'stripEnd':return (s.bound?'연결 ':'위치 ')+formatSize(s.value)
+    case 'stripRungs':return s.count+'칸'
+    case 'cladeLabel':return s.name+' · '+s.index+'번째'
+    case 'cladeNode':return '높이 '+formatSize(s.value)+' · 말단 '+s.count+'개'
+    case 'siteSlot':return s.enabled?'있음':'없음'
+    case 'filamentEdge':return formatSize(s.length)+' · '+formatSize(s.ratio*100)+'%'
+    case 'columnGrip':return formatSize(s.value)
+    case 'rowInterval':return s.count?s.count+'줄':formatSize(s.value)
+    case 'flowSpacing':return '간격 '+formatSize(s.separation)
+    case 'flowJunction':return formatSize(s.value*100)+'%'
+    case 'flowNode':return s.angle===undefined?xy:degree(s.angle)
+    case 'flowLine':return s.pair?'간격 '+formatSize(s.pair):s.radius?'R '+formatSize(s.radius):'길이 '+formatSize(s.length)
+    case 'flowPort':return '놓을 도형을 선택하세요'
+    case 'flowDock':return s.name
+    case 'flowBend':return formatSize(s.value)
+    case 'flowEdge':return formatSize(s.value)
+    case 'cellVector':return s.axis+'  '+formatSize(s.length)+'   '+degree(-s.angle)
+    case 'cellSite':
+    case 'cutVertex':return s.at.map(formatSize).join(' , ')
+    case 'cellRadius':return 'R '+formatSize(s.r)
+    case 'cellMeasure':return formatSize(s.value)
+    case 'cellMolecule':return degree(-s.angle)+'   '+formatSize(s.length)
+    case 'latticeSite':return 'X '+formatSize(s.x)+'  Y '+formatSize(s.y)
+    case 'latticeBond':return formatSize(s.length)
+    case 'latticeLayer':return s.count+'층   '+formatSize(s.length)
+    case 'latticeWidth':return formatSize(s.width)
+    case 'latticeScale':return formatSize(s.value*100)+'%'
+    case 'tetraTile':return xy
+    case 'tetraOxygen':return 'ΔX '+formatSize(s.dx)+'  ΔY '+formatSize(s.dy)
+    case 'tetraRepeat':return s.value+(s.rows?'단':'줄')
+    case 'tetraPitch':return formatSize(s.value)
+    case 'ringSlice':return formatSize(s.share*100)+'%'
+    case 'ringSeam':return s.role==='divider'?formatSize(s.value*100)+'%':degree(s.value)
+    case 'ringBand':return 'R '+formatSize(s.value)
+    case 'ringThickness':return formatSize(s.width)
+    case 'ringGuide':return 'R '+formatSize(s.radius)
+    case 'ringGuideTip':return degree(s.value)
+    case 'vennSet':return 'X '+formatSize(s.x)+'  Y '+formatSize(s.y)
+    case 'vennRadius':return 'R '+formatSize(s.value)
+    case 'vennTitle':return degree(s.value)
+    case 'vennArea':return 'X '+formatSize(s.x)+'  Y '+formatSize(s.y)
+    case 'cloudLayer':return xy
+    case 'cloudRadius':return 'R '+formatSize(s.value)
+    case 'cloudSpread':return formatSize(s.value*100)+'%'
+    case 'cloudAxis':return formatSize(s.length)+'   '+degree(s.angle)
+    case 'spinBox':return s.value||'빈 칸'
+    case 'spinArrow':return s.up?'↑':'↓'
+    case 'spinAdd':return s.up?'↑ 추가':'↓ 추가'
+    case 'spinGap':return formatSize(s.gap)
+    case 'spinEdge':return formatSize(s.value)
+    case 'sampleFrame':return formatSize(s.w)+' × '+formatSize(s.h)
+    case 'sampleEdge':return formatSize(s.value)
+    case 'sampleBody':return 'X '+formatSize(s.x)+'  Y '+formatSize(s.y)
+    case 'sampleRadius':return 'R '+formatSize(s.r)
+    case 'sampleSolo':return xy
+    case 'sampleOrbit':return degree(s.angle)+'   '+formatSize(s.r)
+    case 'periodCell':return formatSize(s.from)+' – '+formatSize(s.to)
+    case 'periodBreak':return (s.shared?'공유 경계 ':'경계 ')+formatSize(s.value)
+    case 'periodSize':case 'timeTick':return formatSize(s.value)
+    case 'naturalKnot':return (s.index+1)+' / '+s.length+' · '+formatSize(h.x)+', '+formatSize(h.y)
+    case 'naturalItem':return s.copies>1?s.copies+'개 · '+formatSize(h.x)+', '+formatSize(h.y):formatSize(h.x)+', '+formatSize(h.y)
+    case 'naturalAxis':return formatSize(s.size)
+    case 'treeCrown':case 'grainDetail':return formatSize(s.value*100)+'%'
+    case 'naturalCount':return s.count+'개'
+    case 'naturalSpread':return '간격 '+formatSize(Math.hypot(s.dx,s.dy))
+    case 'glassGraduations':return s.count+'칸'
+    case 'glassClamp':return formatSize(s.width)
+    case 'glassBody':return formatSize(s.w)+' × '+formatSize(s.h)
+    case 'glassRim':return formatSize(s.dy)
+    case 'glassDepth':return formatSize(s.depth)
+    case 'glassLevel':return (s.bed?'퇴적층 ':'수면 ')+formatSize(s.value*100)+'%'
+    case 'glassWidth':return formatSize(s.r*(s.wall?1:2))
+    case 'glassBase':return formatSize(s.h)
+    case 'glassBed':return formatSize(s.size)
+    case 'glassTap':return s.closed===undefined?formatSize(s.value*100)+'%':s.closed?'닫힘':'열림'
+    case 'glassLift':return formatSize(s.lift)
+    case 'glassRuler':return formatSize(s.height)
+    case 'stepPlateau':return formatSize(s.from)+' – '+formatSize(s.to)+'   높이 '+formatSize(s.value)
+    case 'stepSeam':return '경계 '+formatSize(s.value)
+    case 'stepRamp':return '시작 높이 '+formatSize(s.value)
+    case 'windArrow':return degree(s.angle)+'   '+formatSize(s.value)
+    case 'windPitch':
+    case 'windSpeed':return formatSize(s.value)
+    case 'windSite':return 'X '+formatSize(s.dx)+'   Y '+formatSize(s.dy)
+    case 'windScale':return s.tip?'× '+formatSize(s.scale):xy
+    case 'cellCorner':return formatSize(s.value*100)+'%'
+    case 'spindlePole':
+    case 'centromere':return 'X '+formatSize(h.x)+'  Y '+formatSize(h.y)
+    case 'armTip':return '길이 '+formatSize(s.length)
+    case 'armBend':return '굽힘 '+formatSize(s.value)
+    case 'geneBand':return formatSize(s.at*100)+'%'
+    case 'fiberLine':return 'Y '+formatSize(h.y)
+    case 'fiberGuide':
+    case 'fiberTip':
+    case 'fiberFeature':return '거리 '+formatSize(s.value)
+    case 'fiberScale':return '단위 길이 '+formatSize(s.unit)
+    case 'tether':return '실 길이 '+formatSize(s.length)
+    case 'bob':return degree(s.angle)
+    case 'railSlide':return s.sweep?degree(s.at*s.sweep):formatSize(s.at*100)+'%'
+    case 'railGap':return '간격 '+formatSize(s.gap)
+    case 'railResistor':return s.radial?formatSize(s.offset):formatSize(s.at*100)+'%'
+    case 'loopExtent':return formatSize(s.value)
+    case 'loopPin':return s.edge+' '+formatSize(s.value*100)+'%'
+    case 'fluxPole':return '↔ '+formatSize(s.distance)
+    case 'fluxEdge':return formatSize(s.value)
+    case 'fluxAnchor':return formatSize((s.at+1)*50)+'%'
+    case 'surfaceCharge':return (s.positive?'＋':'−')+'  '+formatSize(s.spacing)
+    case 'hanger':return formatSize(s.value)+(s.peer?'  ↕  '+formatSize(s.peer.length):'')
+    case 'clamp':return '↕ '+formatSize(s.down)
+    case 'coilPitch':return s.turns+'회'
+    case 'standHook':return '↔ '+formatSize(s.reach)
+    case 'pulleyRim':return 'R '+formatSize(s.radius)
+    case 'springEnd':return '+ '+formatSize(s.travel)
+    case 'scalePanel':return s.movable?xy:formatSize(s.width)
+    case 'platform':return formatSize(s.width)
+    case 'magnetSplit':return s.first+'  '+formatSize(s.value*100)+'%'
+    case 'endCap':return '↕ '+formatSize(s.arc)
+    case 'liquidLevel':return s.fraction?formatSize(s.value*100)+'%':formatSize(s.value)
+    case 'tubeMouth':return formatSize(s.height)
+    case 'tubeSpan':return formatSize(Math.abs(s.other))
+    case 'tubeBore':return formatSize(s.width)
+    case 'tubeBend':return formatSize(s.depth)
+    case 'deviceEdge':return formatSize(s.value)
+    case 'deviceDepth':return formatSize(s.dx)+' × '+formatSize(-s.dy)
+    case 'cablePlug':return s.name??'연결 해제'
+    case 'stateNode':return 'X '+formatSize(s.x)+'   Y '+formatSize(s.y)
+    case 'plotSide':return formatSize(s.offset)
+    case 'axisFoot':return formatSize(s.value)
+    case 'pathArrow':return formatSize(s.at*100)+'%'
+    case 'axisBreak':return formatSize(s.at)
+    case 'signalProbe':return 'X '+formatSize(s.x)+'   Y '+formatSize(s.y)
+    case 'gradientStop':return s.radial?formatSize(s.value*100)+'%':formatSize(s.value)+'°'
+    case 'curveKnot':return s.data?'X '+formatSize(s.data.x)+'   Y '+formatSize(s.data.y):xy
+    case 'curveTangent':return degree(s.angle)+'   '+formatSize(Math.hypot(s.dx,s.dy))
+    case 'waveHeight':return s.amplitude!==undefined?'진폭 '+formatSize(s.amplitude):'진폭 '+formatSize(s.height)+' · 파고 '+formatSize(s.height*2)
+    case 'wavePeriod':return s.period!==undefined?'주기 '+formatSize(s.period):'λ '+formatSize(s.length)
+    case 'waterParticle':return formatSize(s.phase)+' λ'
+    case 'sounding':return 'X '+formatSize(s.at)+'   깊이 '+formatSize(s.depth)
+    case 'soundMouth':return '길이 '+formatSize(s.depth)
+    case 'soundArc':return (s.gap?'거리 ':'간격 ')+formatSize(s.pitch)
+    case 'soundSpread':return degree(s.spread*2)
+    case 'waveFront':return s.move?xy:'λ '+formatSize(s.spacing)
+    case 'waveEdge':return '경계 '+formatSize(s.value)
+    case 'waveField':return formatSize(s.width)+' × '+formatSize(s.height)
+    case 'fringeAnchor':return '이동 '+formatSize(s.value)
+    case 'fringePitch':return 'Δx '+formatSize(s.period)
+    case 'slitSpacing':return (s.edge?'폭 ':'d ')+formatSize(s.value)
+    case 'sample':return formatSize(s.order)+'차'
+    case 'benchPart':return 'X '+formatSize(s.at)
+    case 'heightTip':return 'h '+formatSize(s.height)
+    case 'focalPoint':return 'f '+formatSize(s.distance)
+    case 'noteEnd':return formatSize(s.length)+'   '+degree(-s.angle)
+    case 'opticalPoint':return s.at===undefined?xy:s.circular?degree(s.at):formatSize(s.at*100)+'%'
+    case 'rayHead':return formatSize(s.at*100)+'%'
+    case 'angleArc':return degree(Math.abs(s.sweep))+'   R '+formatSize(s.radius)
+    case 'normalEnd':
+    case 'emitter':return formatSize(s.length)
+
+    case 'trackTick':
+    case 'length':return formatSize(s.value)
+    case 'sliderBody':return 'X '+formatSize(s.at)
+    case 'lift':return '↑ '+formatSize(s.amount)
+    case 'motionArrow':return (s.vertical?s.length>0?'↑ ':'↓ ':s.length>0?'→ ':'← ')+formatSize(Math.abs(s.length))
+    case 'wall':return formatSize(s.width)+' × '+formatSize(s.height)
+    case 'spring':
+    case 'turn':return 'R '+formatSize(s.radius)
+    case 'rotate':
+    case 'sector':
+    case 'direction':return degree(s.value)
+    case 'electron':return degree(s.angle)
+    case 'parallelArrow':return degree(s.angle)
+    case 'momentNeedle':return s.angle===null?'미표시':degree(s.angle)
+    case 'rippleHeight':return '진폭 '+formatSize(s.height)
+    case 'ripplePitch':return s.cycles+'회  λ '+formatSize(s.length)
+    case 'vectorTrail':return formatSize(s.value)
+    case 'vector':return formatSize(s.value)+'   '+degree(-s.angle)
+    case 'particle':return formatSize(s.x)+' , '+formatSize(s.y)
+    case 'beakerLip':
+    case 'beakerRadius':return formatSize(s.value)
+    case 'divider':return formatSize((s.liquid?1-s.fraction:s.fraction)*100)+'%'
+    case 'body':return s.angle!==undefined?degree(s.angle):xy
+    case 'shell':
+    case 'radius':
+    case 'radialLevel':return 'R '+formatSize(s.radius)
+    case 'semiaxis':return 'R '+formatSize(s.length)
+    case 'spectralLine':
+    case 'wavelength':return 'λ '+s.value
+    case 'level':return 'Y '+formatSize(s.value)
+    case 'axis':return formatSize(s.value)
+    case 'gap':return formatSize(s.width)
+    case 'sharedPair':return formatSize(s.height)
+    case 'bond':return formatSize(s.length)
+    case 'transitionEnd':return s.level
+    case 'transition':return s.radial?degree(-s.angle):'X '+formatSize(h.x)
+    case 'generation':
+    case 'branch':
+    case 'spectrumBand':return 'Y '+formatSize(h.y)
+    case 'member':return 'X '+formatSize(h.x)
+    default:return xy
+  }
+}
+
+type Props = {
+  parts:PartPick[]; readout?:DragReadout; width:number; handles:Handle[]; z:number; active?:number; focusPart?:string; circuit:boolean
+  update:Update; select:(focus?:string)=>void; toggle:(h:Handle)=>void
+}
+export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,toggle,readout,width,parts}:Props) {
+  const [hover,hoverAt]=useState<{index:number;x:number;y:number;label:string}>()
+  function keydown(e:KeyboardEvent,handle:Handle,i:number){
+    const step=e.shiftKey?10:1
+    if((e.key==='Delete'||e.key==='Backspace')&&!handle.focus){
+      e.preventDefault()
+      return
+    }
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault()
+      if(e.shiftKey&&handle.focus)toggle(handle)
+      else if(handle.click)update(typeof handle.click==='function'?handle.click():handle.click)
+      else select(handle.focus)
+    }else if(e.key.startsWith('Arrow')){
+      if(parts.length>1)return
+      e.preventDefault()
+      const x=e.key==='ArrowLeft'?-step:e.key==='ArrowRight'?step:0
+      const y=e.key==='ArrowUp'?-step:e.key==='ArrowDown'?step:0
+      update((handle.nudge??handle.drag)(x,y),'gizmo-key-'+i)
+    }
+  }
+  const tip=active!==undefined?handles[active]:hover?handles[hover.index]:undefined
+  const showHint=active===undefined&&hover&&tip?.label===hover.label&&tip.visual
+  const multi=parts.length>1
+  const selectedParts=new Set(parts.map(q=>q.focus))
+  const chosen=multi?new Set(resolveParts(handles,parts)):undefined
+  const noteMode=!multi&&!!focusPart&&handles.some(h=>h.focus===focusPart&&
+    ((h.visual?.kind==='annotation'&&h.visual.note)||h.visual?.kind==='noteStroke'))
+  return <>{handles.map((handle,i)=>{
+    if(noteMode&&handle.focus!==focusPart&&!/^:*annotation:\d+$/.test(handle.focus??''))return null
+    if(handle.showFor&&!chosen?.has(handle)){
+      if(multi){
+        if(!handle.showFor.some(k=>selectedParts.has(k))||handle.showFor.length===1&&selectedParts.has(handle.focus??''))return null
+      }else if(!handle.showFor.includes(focusPart??''))return null
+    }
+    const {x,y,cursor,visual,label,focus}=handle
+    const transform={transform:'translate('+x*z+' '+y*z+')'}
+    if(!visual)return <g key={i} data-handle={i} {...transform} className={'diagram-grip legacy'+(circuit?' circuit-node':'')} style={{cursor}}>
+      <title>{label}</title>
+      <circle r={10} className="handle-target"/>
+      {cursor==='ew-resize'||cursor==='ns-resize'?<TrackGrip angle={cursor==='ns-resize'?90:0}/>:cursor==='nwse-resize'?
+        <><path className="part-line" d="M-7,0H0V-7"/><NodeGrip r={3.5}/></>:<NodeGrip r={3.6}/>}
+    </g>
+    const selected=focus&&(focus===focusPart||selectedParts.has(focus))
+    return <g key={i} {...transform} data-handle={i} data-gizmo={visual.kind} data-note={visual.kind==='annotation'&&visual.note?'true':undefined}
+       className={'diagram-grip'+(chosen?.has(handle)?' multi-chosen':'')+(selected?' is-selected':'')+(active===i?' is-active':'')}
+       onPointerEnter={e=>{
+         if(e.buttons)return
+         const b=e.currentTarget.ownerSVGElement!.getBoundingClientRect()
+         hoverAt({index:i,x:e.clientX-b.left,y:e.clientY-b.top,label})
+       }}
+       onPointerLeave={()=>hoverAt(undefined)}
+       onFocus={e=>{if(e.currentTarget.matches(':focus-visible')){
+         hoverAt({index:i,x:x*z,y:y*z,label})
+         if(focus&&!multi&&focus!==focusPart)select(focus)
+       }}}
+       onBlur={()=>hoverAt(undefined)}
+       tabIndex={0} aria-pressed={focus?!!selected:undefined} aria-label={label} aria-description={hint(visual,label)} role="button"
+       onKeyDown={e=>keydown(e,handle,i)} style={{cursor}}>
+      <Shape shape={visual} z={z}/>
+    </g>
+  })}
+  {tip&&readout?.link&&<LinkTrace link={readout.link} x={tip.x} y={tip.y} z={z}/>}
+  {tip?.visual&&readout&&active!==undefined&&<Badge kind="readout" x={readout.x+48} y={readout.y+27} limit={width}
+    text={readout.link?.text??valueOf(tip.visual,tip)}/>}
+  {showHint&&<Badge key={hover.index} kind="hint" x={hover.x} y={hover.y-31} limit={width}
+    text={hint(showHint,tip.label.length>40?tip.label.slice(0,38)+'…':tip.label).replaceAll('\n',' ')}/>}
+  </>
+}

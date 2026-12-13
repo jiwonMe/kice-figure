@@ -1,0 +1,170 @@
+import type { ParticleSceneMark } from '../src/particle-types'
+import { particleLayout } from '../src/particle-geometry'
+import { moveCluster } from '../src/particle-edit'
+import { directionOf, offsetPoint } from '../src/diagram-vector'
+import { signedTurn } from '../src/radial-geometry'
+import { rad } from '../src/orbit-geometry'
+import { round, type Path } from './model'
+import { offsetGrip } from './label-handles'
+import { rippleHandles } from './ripple-handles'
+import { measurementHandles } from './measurement-handles'
+import { dragAngle } from './gizmo-alignment'
+import type { Handle, Drag } from './gizmo'
+
+export function particleHandles(m: ParticleSceneMark, base: Path) {
+  const { fs, frames, particles, guides } = particleLayout(m)
+  const boundaries: Handle[] = [],
+    sites: Handle[] = [],
+    grips: Handle[] = [],
+    labels: Handle[] = []
+  for (const [i, g] of frames.entries()) {
+    const { q, at, oval, d } = g,
+      focus = 'frames:' + i,
+      p = [...base, 'frames', i],
+      name = q.id,
+      showFor = [focus]
+    boundaries.push({
+      x: q.x,
+      y: q.y,
+      focus,
+      label: name + ' 구역',
+      cursor: 'move',
+      visual: { kind: 'sampleFrame', d, x: q.x, y: q.y, w: q.width, h: q.height },
+      drag: (x, y) => [
+        [[...p, 'x'], round(q.x + x)],
+        [[...p, 'y'], round(q.y + y)],
+      ],
+    })
+    if (q.label) labels.push(offsetGrip(q.label, q, fs, [...p, 'label'], focus, name + ' 구역 표기'))
+    if (q.caption)
+      labels.push({
+        ...offsetGrip(q.caption, at(0, 1), fs, [...p, 'caption'], focus, name + ' 제목', 0, fs * 0.94),
+        showFor: undefined,
+      })
+    for (const axis of ['width', 'height', 'skew'] as const) {
+      if (oval && axis === 'skew') continue
+      const w = axis === 'width',
+        h = axis === 'height',
+        skew = axis === 'skew'
+      const value = q[axis] ?? 0
+      grips.push({
+        ...at(w ? 1 : 0, h ? 1 : skew ? -1 : 0),
+        focus,
+        showFor,
+        label: name + (w ? ' 너비' : h ? ' 높이' : ' 윗변 기울기'),
+        cursor: h ? 'ns-resize' : 'ew-resize',
+        visual: { kind: 'sampleEdge', angle: h ? 90 : 0, value, skew },
+        drag: (dx, dy, lock) => {
+          const t = round(value + 2 * (h ? dy : dx)),
+            v = skew ? t : Math.max(0.1, t)
+          const out: ReturnType<Drag> = [[[...p, axis], v]]
+          if (lock && !skew)
+            out.push([
+              [...p, w ? 'height' : 'width'],
+              Math.max(0.1, round((v * (w ? q.height : q.width)) / value)),
+            ])
+          return out
+        },
+      })
+    }
+  }
+  const measure = measurementHandles(base, fs, guides, [])
+  for (const { i, guide, wave, angle } of guides)
+    if (wave && guide.wave) {
+      const t = measure.paths[i]
+      t.visual = { kind: 'opticalPath', style: 'guide', x: t.x, y: t.y, d: wave.path }
+      grips.push(
+        ...rippleHandles(
+          wave,
+          guide.wave,
+          [...base, 'guides', i, 'wave'],
+          angle,
+          'guides:' + i,
+          '보조선 ' + (i + 1),
+        ),
+      )
+    }
+  const styles = new Map(m.species.map((s, i) => [s.id, i]))
+  for (const t of particles) {
+    const { q, i, x, y, r, d, angle, trail, satellite } = t,
+      focus = 'particles:' + i,
+      p = [...base, 'particles', i]
+    const showFor = [focus],
+      name = q.id,
+      stylePath = [...base, 'species', styles.get(q.species)!]
+    const group = q.cluster
+      ? particles.filter((v) => v !== t && v.q.cluster === q.cluster && v.q.frame === q.frame)
+      : []
+    const peers = group.map((v) => v.d).join('')
+    const move =
+      (single: boolean): Drag =>
+      (dx, dy) => [[[...base, 'particles'], moveCluster(m, i, dx, dy, single)]]
+    sites.push({
+      x,
+      y,
+      focus,
+      label: name + ' 입자',
+      cursor: 'move',
+      visual: { kind: 'sampleBody', d, x, y, r, peers },
+      drag: move(false),
+    })
+    const occupied = group.map((t2) => directionOf(t, t2))
+    if (trail || satellite) occupied.push(angle)
+    const free = (ideal: number) => {
+      const choices = Array.from({ length: 12 }, (_, i) => ideal + i * 30)
+      const score = (a: number) =>
+        Math.min(108, ...occupied.map((v) => Math.abs(signedTurn(a, v)))) - 0.2 * Math.abs(signedTurn(a, ideal))
+      return choices.sort((a, b) => score(b) - score(a))[0]
+    }
+    const a = free(40),
+      shared = q.radius === undefined,
+      k = shared ? stylePath : p
+    const size = (n: number): ReturnType<Drag> => [[[...k, 'radius'], Math.max(0.1, round(r + n))]]
+    grips.push({
+      ...offsetPoint(t, a, r),
+      focus,
+      showFor,
+      label: name + ' 반지름',
+      cursor: 'grab',
+      visual: { kind: 'sampleRadius', r, angle: -a, shared },
+      drag: (u, v) => size(u * Math.cos(a * rad) - v * Math.sin(a * rad)),
+      nudge: (u, v) => size(u - v),
+    })
+    if (peers) {
+      occupied.push(a)
+      const axis = free(145)
+      grips.push({
+        ...offsetPoint(t, axis, r),
+        focus,
+        showFor,
+        cursor: 'move',
+        label: name + ' 개별 이동',
+        visual: { kind: 'sampleSolo', angle: -axis },
+        drag: move(true),
+      })
+    }
+    for (const tip of [trail, satellite])
+      if (tip) {
+        const orbit = tip === satellite,
+          len = Math.hypot(tip.x - x, tip.y - y)
+        grips.push({
+          ...tip,
+          focus,
+          showFor,
+          cursor: 'grab',
+          label: name + (orbit ? ' 전자 위치' : '이동선'),
+          visual: { kind: 'sampleOrbit', r: len, angle, satellite: orbit },
+          drag: (u, v, lock) => {
+            const pt = { x: tip.x + u, y: tip.y + v },
+              l = Math.hypot(pt.x - x, pt.y - y)
+            const place: ReturnType<Drag> = [[[...p, 'angle'], round(dragAngle(directionOf(t, pt), lock))]]
+            if (orbit) place.push([[...stylePath, 'orbit', 'radius'], Math.max(0.1, round(l))])
+            else place.push([[...p, 'trail', 'length'], Math.max(0.1, round(l - r - (q.trail?.gap ?? r * 0.46)))])
+            return place
+          },
+        })
+      }
+    if (q.label) labels.push(offsetGrip(q.label, t, fs, [...p, 'label'], focus, name + ' 표기', 0, r + fs * 0.78))
+  }
+  return [...boundaries, ...measure.paths, ...sites, ...labels, ...measure.ends, ...grips]
+}

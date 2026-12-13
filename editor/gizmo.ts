@@ -1,3 +1,4 @@
+import { markTranslation, unionBounds as union } from '../src/layer-geometry'
 import {
   at,
   lookup,
@@ -10,6 +11,10 @@ import {
   type Document,
   type RecordNode,
 } from './model'
+import type { GizmoShape } from './gizmo-shapes'
+import { plotHandles } from './plot-handles'
+import { scienceKind } from './science-catalog'
+import { scienceHandles } from './science-handles'
 import { mapProjection, type WorldMapMark } from '../src/world-map'
 import { koreaPaths, type KoreaMapMark } from '../src/korea-map'
 import { layoutColumns } from '../src/table'
@@ -20,23 +25,44 @@ import { partBounds } from '../src/circuit-palette'
 import { inlineRange } from '../src/circuit-sheet'
 
 export type Box = { x: number; y: number; w: number; h: number }
-export type Drag = (dx: number, dy: number) => Change[]
-export type Handle = { x: number; y: number; drag: Drag; cursor: string; label: string }
+export type Drag = (dx: number, dy: number, shift?: boolean) => Change[]
+export type LinkPreview = {
+  bond?: boolean
+  origin: { x: number; y: number }
+  d: string
+  to: { x: number; y: number }
+  angle: number
+  outline?: string
+  text: string
+}
+export type LinkDrop = (
+  dx: number,
+  dy: number,
+  z: number,
+  shift: boolean,
+) => {
+  preview: LinkPreview
+  apply?: { part: string; mark: import('../src/types').FigureMark }
+}
+export type Handle = {
+  linkDrop?: LinkDrop
+  grab?: (dx: number, dy: number) => Drag
+  showFor?: string[]
+  nudge?: Drag
+  visual?: GizmoShape
+  click?: Change[] | (() => Change[])
+  focus?: string
+  x: number
+  y: number
+  drag: Drag
+  cursor: string
+  label: string
+}
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
 
 function measure(el: Element, base: DOMRect, z: number): Box {
   const b = el.getBoundingClientRect()
   return { x: (b.left - base.left) / z, y: (b.top - base.top) / z, w: b.width / z, h: b.height / z }
-}
-function union(boxes: Box[]): Box {
-  const x = Math.min(...boxes.map((b) => b.x)),
-    y = Math.min(...boxes.map((b) => b.y))
-  return {
-    x,
-    y,
-    w: Math.max(...boxes.map((b) => b.x + b.w)) - x,
-    h: Math.max(...boxes.map((b) => b.y + b.h)) - y,
-  }
 }
 export function partMovement(
   mark: CircuitMark,
@@ -56,39 +82,16 @@ export function movement(doc: Document, id: string, focusPart?: string): Drag | 
   if (!id) return
   const m = node(doc, id),
     p = markPath(id)
-  const coords: { path: Path; v: number; horizontal: boolean }[] = []
-  for (const key of ['x', 'y', 'x2', 'y2', 'xc', 'yc']) {
-    const horizontal = key.startsWith('x')
-    const phase = m.encode?.update?.[key] ? 'update' : 'enter'
-    const ref = m.encode?.[phase]?.[key]
-    if (num(m[key])) coords.push({ path: [...p, key], v: m[key], horizontal })
-    else if (num(m[key]?.value) && !m[key].scale)
-      coords.push({ path: [...p, key, 'value'], v: m[key].value, horizontal })
-    else if (num(ref?.value) && !ref.scale)
-      coords.push({ path: [...p, 'encode', phase, key, 'value'], v: ref.value, horizontal })
-    else if (m.type === 'group' && !ref && (key === 'x' || key === 'y'))
-      coords.push({ path: [...p, 'encode', 'update', key, 'value'], v: 0, horizontal })
+  if (focusPart && scienceKind(m.type)) {
+    const part = scienceHandles(m, p).find((h) => h.focus === focusPart)
+    return part?.nudge ?? part?.drag
   }
-  if (m.type === 'circuit') {
-    if (focusPart) {
-      const mark = m as CircuitMark
-      const part = partBounds(mark).find((b) => b.id === focusPart)
-      return part && partMovement(mark, id, part)
-    }
-    return (dx, dy) => [
-      [[...p, 'x'], round((m.x ?? 0) + dx)],
-      [[...p, 'y'], round((m.y ?? 0) + dy)],
-    ]
+  if (m.type === 'circuit' && focusPart) {
+    const mark = m as CircuitMark
+    const part = partBounds(mark).find((b) => b.id === focusPart)
+    return part && partMovement(mark, id, part)
   }
-  if (m.type === 'setDiagram') {
-    m.sets.forEach((s: RecordNode, i: number) => {
-      for (const k of ['x', 'y']) coords.push({ path: [...p, 'sets', i, k], v: s[k], horizontal: k === 'x' })
-    })
-    if (m.legend)
-      for (const k of ['x', 'y'])
-        coords.push({ path: [...p, 'legend', k], v: m.legend[k], horizontal: k === 'x' })
-  }
-  if (coords.length) return (dx, dy) => coords.map((c) => [c.path, round(c.v + (c.horizontal ? dx : dy))])
+  return markTranslation(m, p)
 }
 export function gizmo(
   doc: Document,
@@ -97,7 +100,7 @@ export function gizmo(
   svg: SVGSVGElement,
   z: number,
   previewSource?: Document,
-) {
+): { handles: Handle[]; boxes: Box[]; frame?: Box } {
   const base = svg.getBoundingClientRect(),
     p = markPath(id),
     m = node(doc, id),
@@ -113,14 +116,27 @@ export function gizmo(
   const mapLayer = m.type === 'worldMap' || m.type === 'koreaMap'
   const box =
     id && !mapLayer
-      ? union(elements.map((el) => measure(el, base, z)))
+      ? union(
+          elements.map((el) => {
+            // A Vega group has a zero-area background at its local origin.
+            // Exclude it so the frame follows the printed diagram's real bounds.
+            const ink = scienceKind(m.type) || m.type === 'group' ? el.querySelector(':scope > g > g') : null
+            return measure(ink ?? el, base, z)
+          }),
+        )
       : { x: 0, y: 0, w: drawing.width, h: drawing.height }
   const origin = mapLayer ? elements[0]?.parentNode : elements[0]
   const matrix = origin instanceof SVGGraphicsElement ? origin.getScreenCTM() : null
   const ox = matrix ? (matrix.e - base.left) / z : 0,
     oy = matrix ? (matrix.f - base.top) / z : 0
-  const handle = (x: number, y: number, label: string, cursor: string, drag: Drag) => {
-    if (num(x) && num(y)) handles.push({ x, y, label, cursor, drag })
+  if (id && scienceKind(m.type)) {
+    for (const h of scienceHandles(m, p)) {
+      handles.push({ ...h, x: ox + (m.x ?? 0) + h.x, y: oy + (m.y ?? 0) + h.y })
+    }
+    return { handles, boxes: [], frame: box }
+  }
+  const handle = (x: number, y: number, label: string, cursor: string, drag: Drag, visual?: GizmoShape) => {
+    if (num(x) && num(y)) handles.push({ x, y, label, cursor, drag, visual })
   }
   const direct = (x: number, y: number, xp: Path, yp: Path, x0 = x, y0 = y) =>
     handle(ox + x, oy + y, '위치', 'move', (dx, dy) => [
@@ -163,14 +179,16 @@ export function gizmo(
         const drag: Drag = (dx, dy) => [
           [[...data, index, field], round(scale.invert!(scale(v) + (horiz ? dx : dy)))],
         ]
-        for (const edge of [0, 1])
-          handle(
-            horiz ? end : b.x + b.w * edge,
-            horiz ? b.y + b.h * edge : end,
-            `${field} · ${v}`,
-            horiz ? 'ew-resize' : 'ns-resize',
-            drag,
-          )
+        const span = horiz ? b.h : b.w
+        const baseline = horiz ? b.x + b.w / 2 : b.y + b.h / 2
+        handle(
+          horiz ? end : b.x + b.w / 2,
+          horiz ? b.y + b.h / 2 : end,
+          `${field} · ${v}`,
+          horiz ? 'ew-resize' : 'ns-resize',
+          drag,
+          { kind: 'valueEdge', vertical: !horiz, span, value: v, baseline: 2 * (baseline - end) },
+        )
       })
     })
     if (m.legend && num(m.legend.x) && num(m.legend.y))
@@ -277,67 +295,72 @@ export function gizmo(
       columns = layoutColumns(table)
     let x = ox + table.x,
       y = oy + table.y
+    const rowSize = (i: number) => table.rows?.[i]?.height ?? table.rowHeight ?? (table.fontSize ?? 18) * 1.6
+    const height = table.from ? box.h : (table.rows ?? []).reduce((h, _, i) => h + rowSize(i), 0)
     columns.forEach(({ width }, i) => {
       x += width
       if (i === columns.length - 1) return
       const next = columns[i + 1].width
-      handle(x, y, '열 너비', 'ew-resize', (dx) => {
-        const w = Math.min(width + next - 1, Math.max(1, round(width + dx)))
-        const updated = columns.map((c, j) => ({
-          ...c,
-          width: j === i ? w : j === i + 1 ? width + next - w : c.width,
-        }))
-        return [[[...p, 'columns'], updated]]
-      })
+      handle(
+        x,
+        y,
+        '열 너비',
+        'ew-resize',
+        (dx) => {
+          const w = Math.min(width + next - 1, Math.max(1, round(width + dx)))
+          const updated = columns.map((c, j) => ({
+            ...c,
+            width: j === i ? w : j === i + 1 ? width + next - w : c.width,
+          }))
+          return [[[...p, 'columns'], updated]]
+        },
+        { kind: 'tableEdge', column: true, span: height, value: width },
+      )
     })
-    table.rows?.forEach((row, i) => {
-      const h = row.height ?? table.rowHeight ?? (table.fontSize ?? 18) * 1.6
+    table.rows?.forEach((_, i) => {
+      const h = rowSize(i)
       y += h
-      handle(ox + table.x, y, '행 높이', 'ns-resize', (_, dy) => [
-        [[...p, 'rows', i, 'height'], Math.max(1, round(h + dy))],
-      ])
+      handle(
+        ox + table.x,
+        y,
+        '행 높이',
+        'ns-resize',
+        (_, dy) => [[[...p, 'rows', i, 'height'], Math.max(1, round(h + dy))]],
+        { kind: 'tableEdge', column: false, span: x - ox - table.x, value: h },
+      )
     })
-    handle(x, oy + table.y, '표 너비', 'ew-resize', (dx) => {
-      const i = columns.length - 1,
-        w = columns[i].width
-      const delta = Math.max(1 - w, round(dx))
-      const edits: Change[] = [
-        [[...p, 'columns'], columns.map((c, j) => (j === i ? { ...c, width: w + delta } : c))],
-      ]
-      if (table.width !== undefined) edits.push([[...p, 'width'], table.width + delta])
-      return edits
-    })
+    handle(
+      x,
+      oy + table.y,
+      '표 너비',
+      'ew-resize',
+      (dx) => {
+        const i = columns.length - 1,
+          w = columns[i].width
+        const delta = Math.max(1 - w, round(dx))
+        const edits: Change[] = [
+          [[...p, 'columns'], columns.map((c, j) => (j === i ? { ...c, width: w + delta } : c))],
+        ]
+        if (table.width !== undefined) edits.push([[...p, 'width'], table.width + delta])
+        return edits
+      },
+      { kind: 'tableEdge', column: true, span: height, value: x - ox - table.x },
+    )
   }
   if (!boxes.length) boxes.push(box)
-  if (data && m.type === 'plotSeries' && rows.length < 200) {
-    const sx = findScale(m.x.scale),
-      sy = findScale(m.y.scale)
-    if (sx?.invert && sy?.invert)
-      rows.forEach((v: RecordNode, i: number) => {
-        if (!num(v[m.x.field]) || !num(v[m.y.field])) return
-        const x = sx(v[m.x.field]),
-          y = sy(v[m.y.field])
-        handle(ox + x, oy + y, '데이터 위치', 'move', (dx, dy) => [
-          [[...data, i, m.x.field], round(sx.invert!(x + dx))],
-          [[...data, i, m.y.field], round(sy.invert!(y + dy))],
-        ])
-      })
+  if (data && m.type === 'plotSeries') {
+    const line = elements.find((el) => el.classList.contains('mark-line'))?.querySelector('path')
+    const path = line?.getAttribute('d') ?? undefined
+    handles.push(
+      ...plotHandles(m as import('../src/types').PlotSeriesMark, rows, data, findScale, ox, oy, path, z),
+    )
+    if (handles.length) return { handles, boxes: [] }
   }
   if (m.type === 'nodeLink' && data) {
     const x = m.nodes.x ?? 'x',
       y = m.nodes.y ?? 'y'
     rows.forEach((r: RecordNode, i: number) => direct(r[x], r[y], [...data, i, x], [...data, i, y]))
   }
-  if (m.type === 'setDiagram')
-    m.sets.forEach((v: RecordNode, i: number) => {
-      direct(v.x, v.y, [...p, 'sets', i, 'x'], [...p, 'sets', i, 'y'])
-      handle(ox + v.x + v.rx, oy + v.y, '가로 반경', 'ew-resize', (dx) => [
-        [[...p, 'sets', i, 'rx'], Math.max(1, round(v.rx + dx))],
-      ])
-      handle(ox + v.x, oy + v.y + v.ry, '세로 반경', 'ns-resize', (_, dy) => [
-        [[...p, 'sets', i, 'ry'], Math.max(1, round(v.ry + dy))],
-      ])
-    })
   const phase = m.encode?.update ? 'update' : 'enter',
     enc = m.encode?.[phase]
   const channel = (k: string) => [...p, 'encode', phase, k, 'value']
@@ -354,15 +377,26 @@ export function gizmo(
     if (plot)
       for (const x of ['left', 'right'])
         for (const y of ['top', 'bottom']) {
-          if (num(plot[x]) && num(plot[y]))
-            direct(
-              plot[x] + (m.type === 'group' ? (enc?.x?.value ?? 0) : 0),
-              plot[y] + (m.type === 'group' ? (enc?.y?.value ?? 0) : 0),
-              [...path, x],
-              [...path, y],
-              plot[x],
-              plot[y],
+          if (num(plot[x]) && num(plot[y])) {
+            const left = x === 'left',
+              top = y === 'top',
+              otherX = plot[left ? 'right' : 'left'],
+              otherY = plot[top ? 'bottom' : 'top']
+            if (!num(otherX) || !num(otherY)) continue
+            const bound = (n: number, edge: number, before: boolean) =>
+              before ? Math.min(round(n), edge - 1) : Math.max(round(n), edge + 1)
+            handle(
+              ox + plot[x] + (m.type === 'group' ? (enc?.x?.value ?? 0) : 0),
+              oy + plot[y] + (m.type === 'group' ? (enc?.y?.value ?? 0) : 0),
+              (top ? '위' : '아래') + (left ? ' 왼쪽' : ' 오른쪽') + ' 모서리',
+              left === top ? 'nwse-resize' : 'nesw-resize',
+              (dx, dy) => [
+                [[...path, x], bound(plot[x] + dx, otherX, left)],
+                [[...path, y], bound(plot[y] + dy, otherY, top)],
+              ],
+              { kind: 'frameCorner', left, top, w: Math.abs(otherX - plot[x]), h: Math.abs(otherY - plot[y]) },
             )
+          }
         }
   }
   const size = m.page ?? m
@@ -378,8 +412,7 @@ export function gizmo(
     }
     return result
   }
-  if (m.type !== 'table' && grow(0, 0).length)
-    handle(box.x + box.w, box.y + box.h, '크기', 'nwse-resize', grow)
+  if (m.type !== 'table' && grow(0, 0).length) handle(box.x + box.w, box.y + box.h, '크기', 'nwse-resize', grow)
   if (m.type === 'text' && num(enc?.fontSize?.value))
     handle(box.x + box.w, box.y + box.h, '글자 크기', 'nwse-resize', (_, dy) => [
       [channel('fontSize'), Math.max(1, round(enc.fontSize.value + dy))],

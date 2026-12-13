@@ -1,3 +1,4 @@
+import { scienceFormats, type ScienceKind } from './science-catalog'
 import { useEffect, useMemo, useState } from 'react'
 import { FolderOpen, LayoutGrid, Search, Upload } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from './components/ui/dialog'
@@ -15,10 +16,11 @@ export type Entry = {
   sub: string
   placement: string
   editable: boolean
-  format?: 'geographic' | 'circuit'
+  format?: 'geographic' | 'circuit' | ScienceKind
+  formats?: ('geographic' | 'circuit' | ScienceKind)[]
   evidence: string
 }
-const formats = { geographic: '좌표 지도', circuit: '회로도' }
+const formats = { geographic: '좌표 지도', circuit: '회로도', ...scienceFormats }
 export const exams: Record<string, string> = { CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가' }
 export const caption = (e: Entry) => `${e.year} ${exams[e.exam]} · ${e.subject} ${e.number}번`
 async function readFigure(id: string) {
@@ -51,6 +53,7 @@ export function Library({
   const filtered = useMemo(() => {
     const seen = new Map<string, Entry>()
     for (const r of rows) {
+      const available=r.formats??(r.format?[r.format]:[])
       if (
         (mode && mode !== r.mode) ||
         (sub && sub !== r.sub) ||
@@ -62,10 +65,10 @@ export function Library({
             ? !r.editable
             : kind === '이미지'
               ? r.editable
-              : !r.format || formats[r.format] !== kind))
+              : !available.some(f=>formats[f]===kind)))
       )
         continue
-      if (search && !norm([r.id, caption(r), r.mode, r.sub, r.evidence].join(' ')).includes(norm(search)))
+      if (search && !norm([r.id, caption(r), r.mode, r.sub, r.evidence, ...available, ...available.map(type=>formats[type])].join(' ')).includes(norm(search)))
         continue
       if (!seen.has(r.id) || r.placement !== '부도구') seen.set(r.id, r)
     }
@@ -155,7 +158,9 @@ export function Library({
               <span>
                 {kind === formats.circuit || mode.includes('회로')
                   ? '회로도는 접속점을 드래그하거나 데이터 탭에서 연결을 편집합니다.'
-                  : '좌표 지도는 경위도 또는 행정구역 코드로 편집합니다.'}
+                  : kind === formats.geographic || mode.includes('지도')
+                    ? '좌표 지도는 경위도 또는 행정구역 코드로 편집합니다.'
+                    : 'JSON 도판을 열면 속성과 데이터 탭에서 내용을 바꿀 수 있습니다.'}
               </span>
             </div>
             <div className="results" key={[mode, sub, subject, year, exam, kind, search].join('/')}>
@@ -169,7 +174,7 @@ export function Library({
                   <strong>{caption(r)}</strong>
                   <span>
                     <em className={r.editable ? 'blue' : ''}>
-                      {r.format ? formats[r.format] : r.editable ? 'JSON' : '이미지'}
+                      {r.formats?.some(f=>formats[f]===kind)?kind:r.format ? formats[r.format] : r.editable ? 'JSON' : '이미지'}
                     </em>
                     {r.sub} · {r.id.split('-').at(-1)}
                   </span>

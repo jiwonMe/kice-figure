@@ -1,0 +1,423 @@
+import { Toggle } from 'dialkit'
+import { Plus, Trash2 } from 'lucide-react'
+import type { SignalPlotMark, SignalTrace } from '../src/signal-types'
+import {
+  addSignalAxis,
+  addTrace,
+  signalPart,
+  axisTicks,
+  removeSignalPart,
+  sampleSheet,
+  waveSheet,
+} from '../src/signal-edit'
+import { Section } from './PropertyControls'
+import { controls, Pick, type ScienceProps } from './ScienceFields'
+import { OffsetFields } from './OffsetFields'
+import { MeasurementFields } from './MeasurementFields'
+import { stepSheet } from '../src/signal-steps'
+import { StepFields } from './StepFields'
+import { SignalTraceFields } from './SignalTraceFields'
+import { Spreadsheet } from './Spreadsheet'
+
+export function SignalControls(props: ScienceProps<SignalPlotMark>) {
+  const { mark: m, base, selectPart, dataTab, focusPart, update } = props
+  const fields = controls(props),
+    { text, num, toggle, set, choose, clear } = fields
+  const { xAxis: X, yAxis: Y, fontSize: fs = 26 } = m
+  const key = focusPart && signalPart(m, focusPart) ? focusPart : 'origin',
+    part = signalPart(m, key)!
+  const { kind, i, j } = part
+  const names = { xAxis: '가로축', yAxis: '세로축' }
+  const options: [string, string][] = [['origin', '그래프 전체']]
+  for (const k of ['xAxis', 'yAxis'] as const) {
+    options.push([k, names[k]])
+    m[k].ticks?.forEach((t, i) =>
+      options.push(['ticks:' + k + ':' + i, names[k] + ' 눈금 ' + (t.label?.text ?? t.at)]),
+    )
+  }
+  m.aux?.forEach((a, i) => {
+    const k = 'aux:' + i,
+      name = a.id + ' 보조축'
+    options.push([k, name])
+    a.ticks?.forEach((t, j) => options.push(['ticks:' + k + ':' + j, name + ' 눈금 ' + (t.label?.text ?? t.at)]))
+  })
+  m.series.forEach((s) => {
+    options.push(['series:' + s.id, (s.kind === 'wave' ? '파형 ' : s.kind === 'steps' ? '계단 ' : '곡선 ') + s.id])
+    if (s.kind === 'steps')
+      s.intervals.forEach((k, j) =>
+        options.push([
+          'steps:' + s.id + ':' + j,
+          s.id + ' · 구간 ' + (j + 1) + (k.label ? ' · ' + k.label.text : ''),
+        ]),
+      )
+    if (s.kind === 'wave')
+      s.probes?.forEach((k, j) =>
+        options.push(['probes:' + s.id + ':' + j, s.id + ' · 관측점 ' + (k.label?.text ?? j + 1)]),
+      )
+    if (s.kind === 'curve')
+      s.knots.forEach((k, j) =>
+        options.push(['knots:' + s.id + ':' + j, s.id + ' · ' + (j + 1) + '번 점 ' + (k.label?.text ?? '')]),
+      )
+  })
+  if (m.grid) options.push(['grid', '격자선'])
+  m.bands?.forEach((_, j) => options.push(['bands:' + j, '강조 구간 ' + (j + 1)]))
+  m.guides?.forEach((_, j) => options.push(['guides:' + j, '보조선 ' + (j + 1)]))
+  const title = options.find((v) => v[0] === key)![1]
+  const add = (kind: SignalTrace['kind']) => {
+    const { next, key } = addTrace(m, kind)
+    selectPart(key, next)
+  }
+  const extras = (
+    <div className="science-row">
+      <button onClick={() => add('curve')}>
+        <Plus />
+        꺾은선
+      </button>
+      <button onClick={() => add('wave')}>
+        <Plus />
+        주기 파형
+      </button>
+      <button onClick={() => add('steps')}>
+        <Plus />
+        계단
+      </button>
+    </div>
+  )
+  if (dataTab)
+    return (
+      <>
+        {extras}
+        {m.series.map((s, i) => (
+          <Spreadsheet
+            key={s.id}
+            title={s.id + (s.kind === 'curve' ? ' · 점 좌표' : s.kind === 'steps' ? ' · 구간' : ' · 파형')}
+            sheet={
+              s.kind === 'curve'
+                ? sampleSheet(s, [...base, 'series', i, 'knots'])
+                : s.kind === 'steps'
+                  ? stepSheet(s, [...base, 'series', i])
+                  : waveSheet(s, [...base, 'series', i])
+            }
+            update={update}
+          />
+        ))}
+        {m.series.some((s) => s.kind === 'curve') && (
+          <p className="science-help">
+            X, Y 두 열을 붙여넣으면 새 점이 추가됩니다. 끊기 열에서 1은 앞 구간과의 연결을 끊고 0은 다시 잇습니다.
+          </p>
+        )}
+        {m.series.some((s) => s.kind === 'steps') && (
+          <p className="science-help">
+            각 끝값은 다음 구간의 시작입니다. 시작 높이를 비워 두면 수평으로 그립니다.
+          </p>
+        )}
+      </>
+    )
+  const drop = (label: string, parent = 'origin') => (
+    <div className="science-row">
+      <button className="remove" onClick={() => selectPart(parent, removeSignalPart(m, key))}>
+        <Trash2 />
+        {label} 삭제
+      </button>
+    </div>
+  )
+  function panel() {
+    const x0 = X.min ?? 0,
+      y0 = Y.min ?? 0
+    switch (part.kind) {
+      case 'origin':
+        return (
+          <>
+            <p className="science-help">
+              선을 선택해 제어점을 펼치거나 파형의 진폭과 주기를 조절하세요. 축을 선택하면 눈금이 나타납니다.
+            </p>
+            <div className="science-row">
+              {(['x', 'y'] as const).map((v) => (
+                <button
+                  key={v}
+                  onClick={() => {
+                    const { next, key } = addSignalAxis(m, v)
+                    selectPart(key, next)
+                  }}
+                >
+                  <Plus />
+                  {v === 'x' ? '가로' : '세로'} 보조축
+                </button>
+              ))}
+            </div>
+            <OffsetFields
+              fields={fields}
+              p={['origin']}
+              label="원점 표기"
+              value={m.origin}
+              fs={fs}
+              dx={-fs * 0.54}
+              dy={fs * 0.64}
+            />
+            {toggle(['frame'], '사각 테두리')}
+            {num(['fontSize'], '글자 크기', fs, 1, 120)}
+            {num(['strokeWidth'], '계열 선 굵기', 2.55, 0.1, 24)}
+            {num(['x'], '원점 X')}
+            {num(['y'], '원점 Y')}
+            <div className="science-row">
+              <button
+                onClick={() =>
+                  selectPart(
+                    'grid',
+                    m.grid
+                      ? undefined
+                      : {
+                          ...m,
+                          grid: {
+                            left: x0,
+                            right: X.max,
+                            top: Y.max,
+                            bottom: y0,
+                            rows: Y.ticks?.map((t) => t.at) ?? axisTicks(Y, 5).map((t) => t.at),
+                            columns: X.ticks?.map((t) => t.at) ?? axisTicks(X, 5).map((t) => t.at),
+                          },
+                        },
+                  )
+                }
+              >
+                격자선
+              </button>
+              <button
+                onClick={() =>
+                  selectPart('bands:' + (m.bands?.length ?? 0), {
+                    ...m,
+                    bands: [
+                      ...(m.bands ?? []),
+                      { axis: 'x', start: (x0 + X.max) * 0.5, end: x0 + (X.max - x0) * 0.68 },
+                    ],
+                  })
+                }
+              >
+                <Plus />
+                강조 구간
+              </button>
+              <button
+                onClick={() =>
+                  selectPart('guides:' + (m.guides?.length ?? 0), {
+                    ...m,
+                    guides: [
+                      ...(m.guides ?? []),
+                      {
+                        kind: 'dimension',
+                        from: { x: 0, y: 0 },
+                        to: { x: X.unit, y: 0 },
+                        label: '*t*',
+                        baseline: fs * 2.45,
+                      },
+                    ],
+                  })
+                }
+              >
+                <Plus />
+                치수선
+              </button>
+            </div>
+          </>
+        )
+      case 'xAxis':
+      case 'yAxis':
+      case 'aux': {
+        const aux = part.kind === 'aux',
+          k = aux ? 'aux:' + i : part.kind,
+          path = aux ? ['aux', i] : [part.kind]
+        const a = aux ? m.aux![i] : m[part.kind],
+          h = 'axis' in a ? a.axis === 'x' : k === 'xAxis',
+          min = a.min ?? 0
+        const sign = (m.frame || aux) && a.farSide ? -1 : 1
+        return (
+          <>
+            <OffsetFields
+              fields={fields}
+              p={[...path, 'title']}
+              value={a.title}
+              label="축 제목"
+              fs={fs}
+              dx={h ? -fs * 0.62 : -sign * fs * 0.87}
+              dy={h ? sign * fs * 0.82 : fs * 0.43}
+            />
+            {num([...path, 'min'], '최솟값', 0, -1500, a.max - 0.0001, 0.0001)}
+            {num([...path, 'max'], '최댓값', a.max, min + 0.0001, 1500, 0.0001)}
+            {'unit' in a ? (
+              num([...path, 'unit'], '한 단위 길이', a.unit, 0.0001, 500, 0.0001)
+            ) : (
+              <>
+                <p className="science-help">
+                  보조축은 그래프 크기에 맞춰집니다. 곡선의 눈금 기준을 선택하면 좌표가 해당 단위로 변환됩니다.
+                </p>
+                {num([...path, 'offset'], '테두리와 간격', 0, -1200, 1200)}
+              </>
+            )}
+            {(aux || m.frame) && (
+              <>
+                {toggle([...path, 'farSide'], h ? '위쪽 축' : '오른쪽 축')}
+                {!aux && toggle([...path, 'mirrorTicks'], '맞은편에도 눈금 표시')}
+              </>
+            )}
+            {toggle([...path, 'reverse'], '축 방향 뒤집기')}
+            {toggle([...path, 'arrow'], '화살촉', !m.frame && !aux)}
+            {toggle([...path, 'hidden'], '축 숨기기')}
+            <Toggle
+              label="축 생략 기호"
+              checked={a.breakAt !== undefined}
+              onChange={(on) =>
+                on ? set([...path, 'breakAt'], min + 0.12 * (a.max - min)) : clear([...path, 'breakAt'])
+              }
+            />
+            {a.breakAt !== undefined && (
+              <>
+                {choose([...path, 'breakStyle'], '생략 기호 모양', { wave: '물결', slashes: '빗금' }, 'wave')}
+                {num([...path, 'breakAt'], '생략 위치', a.breakAt, min, a.max, 0.001)}
+                {num([...path, 'breakSize'], '생략 기호 크기', fs * 0.47, 0.1, 100)}
+              </>
+            )}
+            {num([...path, 'strokeWidth'], '축 굵기', 1.08, 0.1, 20)}
+            {num([...path, 'headSize'], '화살촉 크기', fs * 0.56, 0.1, 100)}
+            {num([...path, 'tickWidth'], '눈금 굵기', 0.98, 0.1, 15)}
+            {num([...path, 'tickLength'], '눈금 길이', fs * 0.36, 0, 100)}
+            <div className="science-row">
+              <button
+                onClick={() => {
+                  const at = +((a.max + min) / 2).toPrecision(5)
+                  const ticks = [...(a.ticks ?? []), { at, label: { text: String(at) } }]
+                  const next = structuredClone(m)
+                  if (aux) next.aux![i].ticks = ticks
+                  else next[h ? 'xAxis' : 'yAxis'].ticks = ticks
+                  selectPart('ticks:' + k + ':' + (ticks.length - 1), next)
+                }}
+              >
+                <Plus />
+                눈금 추가
+              </button>
+              <button onClick={() => set([...path, 'ticks'], axisTicks(a, 5))}>5등분 눈금으로 교체</button>
+            </div>
+            {aux && drop('보조축')}
+          </>
+        )
+      }
+      case 'ticks':
+      case 'auxTick': {
+        const aux = part.kind === 'auxTick',
+          k = aux ? 'aux:' + i : part.axis
+        const p = aux ? ['aux', i, 'ticks', j] : [part.axis, 'ticks', i]
+        const a = aux ? m.aux![i] : m[part.axis],
+          t = a.ticks![aux ? j : i],
+          h = 'axis' in a ? a.axis === 'x' : k === 'xAxis'
+        const sign = (aux || m.frame) && a.farSide ? -1 : 1
+        return (
+          <>
+            {num([...p, 'at'], '눈금 값', t.at, -1000000, 1000000, 0.001)}
+            {num([...p, 'length'], '눈금 길이', a.tickLength ?? fs * 0.36, 0, 100)}
+            {choose([...p, 'side'], '눈금 방향', {
+              both: '양쪽',
+              positive: h ? '위쪽' : '오른쪽',
+              negative: h ? '아래쪽' : '왼쪽',
+            })}
+            <OffsetFields
+              fields={fields}
+              p={[...p, 'label']}
+              value={t.label}
+              label="눈금 표기"
+              fs={fs}
+              dx={h ? 0 : -sign * fs * 0.77}
+              dy={h ? sign * fs * 0.71 : 0}
+            />
+            {drop('눈금', k)}
+          </>
+        )
+      }
+      case 'series':
+      case 'knots':
+      case 'probes':
+      case 'steps':
+        if (m.series[i].kind === 'steps')
+          return <StepFields {...props} i={i} j={kind === 'series' ? undefined : j} />
+        return <SignalTraceFields {...props} i={i} j={kind === 'series' ? undefined : j} />
+      case 'guides':
+        return (
+          <>
+            <MeasurementFields
+              fields={fields}
+              p={['guides', i]}
+              value={m.guides![i]}
+              fs={fs}
+              position={(a) => a}
+              ids={[]}
+            />
+            {drop('보조선')}
+          </>
+        )
+      case 'bands': {
+        const p = ['bands', i],
+          b = m.bands![i]
+        return (
+          <>
+            {choose([...p, 'axis'], '기준축', { x: '가로축', y: '세로축' })}
+            {num([...p, 'start'], '시작', b.start, -1500, b.end - 0.001, 0.001)}
+            {num([...p, 'end'], '끝', b.end, b.start + 0.001, 1500, 0.001)}
+            {text([...p, 'fill'], '영역 색', '#dadada')}
+            <OffsetFields fields={fields} p={[...p, 'label']} value={b.label} label="구간 표기" fs={fs} />
+            {drop('강조 구간')}
+          </>
+        )
+      }
+      case 'grid': {
+        const g = m.grid!
+        return (
+          <>
+            {num(['grid', 'left'], '왼쪽', g.left, -1500, g.right - 0.01, 0.01)}
+            {num(['grid', 'right'], '오른쪽', g.right, g.left + 0.01, 1500, 0.01)}
+            {num(['grid', 'bottom'], '아래쪽', g.bottom, -1500, g.top - 0.01, 0.01)}
+            {num(['grid', 'top'], '위쪽', g.top, g.bottom + 0.01, 1500, 0.01)}
+            {num(['grid', 'strokeWidth'], '격자 굵기', 0.9, 0.1, 20)}
+            {(['columns', 'rows'] as const).map((k) => {
+              const axis = k === 'columns' ? X : Y
+              return (
+                <Toggle
+                  key={k}
+                  label={k === 'columns' ? '세로 격자' : '가로 격자'}
+                  checked={g[k]?.length !== 0}
+                  onChange={(v) =>
+                    set(
+                      ['grid', k],
+                      v ? (axis.ticks?.length ? axis.ticks : axisTicks(axis, 5)).map((t) => t.at) : [],
+                    )
+                  }
+                />
+              )
+            })}
+            <div className="science-row">
+              <button
+                onClick={() =>
+                  set(['grid'], {
+                    ...g,
+                    columns: X.ticks?.map((t) => t.at) ?? [],
+                    rows: Y.ticks?.map((t) => t.at) ?? [],
+                  })
+                }
+              >
+                현재 눈금 위치에 맞추기
+              </button>
+            </div>
+            {drop('격자선')}
+          </>
+        )
+      }
+    }
+  }
+  return (
+    <>
+      <Section name="파형과 구간별 그래프">
+        <Pick label="편집할 부분" options={options} value={key} change={(v) => selectPart(v)} />
+        {extras}
+      </Section>
+      <Section name={title} key={key}>
+        {panel()}
+      </Section>
+    </>
+  )
+}

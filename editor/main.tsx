@@ -23,23 +23,17 @@ import {
   DropdownMenuTrigger,
 } from './components/ui/dropdown-menu'
 import { Dialog, DialogTitle, DialogDescription, DialogContent } from './components/ui/dialog'
-import {
-  apply,
-  child,
-  download,
-  markPath,
-  node,
-  parent,
-  type Document,
-  type Tool,
-  type Update,
-} from './model'
+import { apply, download, markPath, node, parent, type Document, type Tool, type Update } from './model'
 import { draw, exportSVG, imageMark, type Drawing } from './render'
-import { movement } from './gizmo'
+import { useSelection } from './useSelection'
+import { MultiInspector, SelectionMenu } from './SelectionTools'
+import { type Selection } from './selection'
 import { useMapEdit } from './useMapEdit'
 import { createObject, type Insert } from './objects'
 import { InsertDialog } from './Insert'
 import type { FigureMark } from '../src/types'
+import { scienceKind } from './science-catalog'
+import { hasSciencePart } from './science-handles'
 import type { CircuitMark } from '../src/circuit-types'
 import { removeWireRange, type WireRange } from '../src/circuit-edit'
 import { caption, Library, type Entry } from './Library'
@@ -49,13 +43,10 @@ import { Layers } from './Layers'
 import { assertFigureSchema } from '../src/validate'
 import './style.css'
 
-type Frame = {
+type Frame = Selection & {
   doc: Document
   drawing: Drawing
-  id: string
   hidden: Set<string>
-  focusPart?: string
-  focusWire?: WireRange
 }
 const blank: Document = { figureVersion: 1, page: { width: 660, height: 353 }, marks: [] }
 function App() {
@@ -113,7 +104,11 @@ function App() {
       set({
         doc,
         drawing,
-        id: ['worldMap', 'koreaMap', 'circuit'].includes(doc.marks?.[0]?.type ?? '') ? '0' : '',
+        id:
+          scienceKind(doc.marks?.[0]?.type) ||
+          ['worldMap', 'koreaMap', 'circuit'].includes(doc.marks?.[0]?.type ?? '')
+            ? '0'
+            : '',
         hidden: new Set(),
       })
       edit(undefined)
@@ -144,6 +139,7 @@ function App() {
     hidden = state!.hidden,
     placed?: Drawing,
     focusPart = id === state?.id ? state.focusPart : undefined,
+    pick?: Selection,
   ) {
     if (!state) return
     const token = ++version.current
@@ -163,9 +159,24 @@ function App() {
       const mark = node(doc, id)
       const focused =
         focusPart &&
-        mark?.type === 'circuit' &&
-        (mark as CircuitMark).components.some((c) => c.id === focusPart)
-      set({ doc, drawing, id, hidden, focusPart: focused ? focusPart : undefined })
+        mark &&
+        (mark.type === 'circuit'
+          ? (mark as CircuitMark).components.some((c) => c.id === focusPart)
+          : hasSciencePart(mark, focusPart))
+      const layers = pick?.layers ?? (!pick && id === state.id ? state.layers : undefined)
+      const parts =
+        pick?.parts ?? (!pick && id === state.id && focusPart === state.focusPart ? state.parts : undefined)
+      const valid = focused && parts?.filter((q) => hasSciencePart(mark, q.focus))
+      set({
+        doc,
+        drawing,
+        id,
+        hidden,
+        layers,
+        focusPart: focused ? focusPart : undefined,
+        parts: valid && valid.length ? valid : undefined,
+        focusWire: pick?.focusWire,
+      })
       warn('')
       edit(undefined)
     } catch (e) {
@@ -175,8 +186,7 @@ function App() {
   function placeMap(id: string, x: number, y: number, key: string) {
     if (!state || !Number.isFinite(x) || !Number.isFinite(y)) return
     const mark = node(state.doc, id)
-    if (!mark || (mark.type !== 'worldMap' && mark.type !== 'koreaMap') || (mark.x === x && mark.y === y))
-      return
+    if (!mark || (mark.type !== 'worldMap' && mark.type !== 'koreaMap') || (mark.x === x && mark.y === y)) return
     const path = markPath(id)
     const doc = apply(state.doc, [
       [[...path, 'x'], x],
@@ -197,8 +207,7 @@ function App() {
   const { update, draft } = useMapEdit(state?.doc, state?.id ?? '', commit)
   function editCircuit(id: string, mark: CircuitMark, part?: string) {
     if (part) setTool('select')
-    if (state)
-      void change(apply(state.doc, [[markPath(id), mark]]), id, '', state.hidden, undefined, part ?? '')
+    if (state) void change(apply(state.doc, [[markPath(id), mark]]), id, '', state.hidden, undefined, part ?? '')
   }
   function cutWire(id: string, range: WireRange) {
     if (!state) return
@@ -232,11 +241,29 @@ function App() {
     if (state) {
       const focusPart = typeof focus === 'string' ? focus : undefined
       const focusWire = typeof focus === 'object' ? focus : undefined
-      set((current) => (current?.doc === state.doc ? { ...current, id, focusPart, focusWire } : current))
-      setTool('select')
-      warn('')
+      pick({ id, focusPart, focusWire })
     }
   }
+  function pick({ id, layers, parts, focusPart, focusWire }: Selection) {
+    if (!state) return
+    merge.current.key = ''
+    set((current) =>
+      current?.doc === state.doc ? { ...current, id, layers, parts, focusPart, focusWire } : current,
+    )
+    setTool('select')
+    warn('')
+  }
+  const selectionTools = useSelection({
+    doc: state?.doc ?? blank,
+    state: state ?? { id: '' },
+    hidden: state?.hidden ?? new Set(),
+    select: pick,
+    save: (next, selected, hidden) =>
+      void change(next, selected.id, '', hidden, undefined, selected.focusPart ?? '', selected),
+    update: commit,
+    warn,
+    cutWire,
+  })
   function chooseTool(next: Tool) {
     if (next === 'wire' && state) {
       const visible = (id: string) => ![...state.hidden].some((h) => id === h || id.startsWith(h + '.'))
@@ -245,7 +272,7 @@ function App() {
         const i = marks.findLastIndex((m, i) => m.type === 'circuit' && visible(String(i)))
         if (i < 0) return insert('circuit')
         select(String(i))
-      } else if (state.focusPart || state.focusWire) select(state.id)
+      } else if (state.focusPart || state.focusWire || state.layers) select(state.id)
     } else if (next !== 'select' && state?.focusWire) {
       select(state.id)
     }
@@ -257,43 +284,9 @@ function App() {
       edit(JSON.stringify(state.doc, null, 2))
       return
     }
-    const { id } = state
-    if (!id) return
-    if (cmd === 'delete' && state.focusWire) return cutWire(id, state.focusWire)
-    const doc = structuredClone(state.doc),
-      path = parent(id),
-      list = node(doc, path).marks as Record<string, unknown>[]
-    const i = Number(id.split('.').at(-1)),
-      order = list.map((_, j) => j)
-    let next = path
-    if (cmd === 'delete') {
-      list.splice(i, 1)
-      order.splice(i, 1)
-    } else if (cmd === 'copy') {
-      const copy = structuredClone(list[i])
-      delete copy.name
-      list.splice(i + 1, 0, copy)
-      order.splice(i + 1, 0, -1)
-      next = child(path, i + 1)
-    } else {
-      const j = i + (cmd === 'up' ? 1 : -1)
-      if (!list[j]) return
-      ;[list[i], list[j]] = [list[j], list[i]]
-      ;[order[i], order[j]] = [order[j], order[i]]
-      next = child(path, j)
-    }
-    const hidden = new Set<string>(),
-      prefix = path ? path + '.' : ''
-    for (const key of state.hidden) {
-      if (!key.startsWith(prefix)) {
-        hidden.add(key)
-        continue
-      }
-      const [k, ...rest] = key.slice(prefix.length).split('.'),
-        j = order.indexOf(+k)
-      if (j >= 0) hidden.add(prefix + [j, ...rest].join('.'))
-    }
-    void change(doc, next, '', hidden)
+    if (cmd === 'delete' && (state.focusWire || state.focusPart)) selectionTools.run('partDelete')
+    else if (cmd === 'copy') selectionTools.run('duplicate')
+    else if (cmd === 'delete' || cmd === 'up' || cmd === 'down') selectionTools.run(cmd)
   }
   useEffect(() => {
     function keyboard(e: KeyboardEvent) {
@@ -307,6 +300,7 @@ function App() {
         return
       }
       if (
+        e.defaultPrevented ||
         !state ||
         inserting ||
         library ||
@@ -319,6 +313,7 @@ function App() {
         mod = e.metaKey || e.ctrlKey
       if (k === 'escape') {
         if (tool === 'wire' || state.focusPart || state.focusWire) select(state.id)
+        else if (!state.layers && parent(state.id)) select(parent(state.id))
         else select('')
         view(false)
         return
@@ -329,11 +324,12 @@ function App() {
         step(!e.shiftKey)
         return
       }
-      if (mod && k === 'd') {
+      if (mod && k === 'y') {
         e.preventDefault()
-        action('copy')
+        step(false)
         return
       }
+      if (tool !== 'wire' && selectionTools.shortcut(e)) return
       if (mod || e.altKey) return
       if (k === 'i' || e.code === 'KeyI') {
         e.preventDefault()
@@ -343,14 +339,6 @@ function App() {
       if (k === 'delete' || k === 'backspace') {
         e.preventDefault()
         if (tool === 'wire' || e.repeat) return
-        if (state.focusPart) {
-          const mark = node(state.doc, state.id) as CircuitMark
-          editCircuit(state.id, {
-            ...mark,
-            components: mark.components.filter((c) => c.id !== state.focusPart),
-          })
-          return
-        }
         action('delete')
         return
       }
@@ -365,18 +353,14 @@ function App() {
       }
       if (e.code === 'KeyW' || keys[k]) chooseTool(e.code === 'KeyW' ? 'wire' : keys[k])
       if (k.startsWith('arrow') && !state.focusWire) {
-        const n = e.shiftKey ? 10 : 1,
-          drag = movement(state.doc, state.id, state.focusPart)
-        if (drag) {
-          e.preventDefault()
-          update(
-            drag(
-              k === 'arrowleft' ? -n : k === 'arrowright' ? n : 0,
-              k === 'arrowup' ? -n : k === 'arrowdown' ? n : 0,
-            ),
-            'key' + state.id + '/' + (state.focusPart ?? ''),
+        const n = e.shiftKey ? 10 : 1
+        if (
+          selectionTools.nudge(
+            k === 'arrowleft' ? -n : k === 'arrowright' ? n : 0,
+            k === 'arrowup' ? -n : k === 'arrowdown' ? n : 0,
           )
-        }
+        )
+          e.preventDefault()
       }
     }
     window.addEventListener('keydown', keyboard)
@@ -510,9 +494,7 @@ function App() {
               Figure JSON · 전체 레이어
             </DropdownMenuItem>
             <DropdownMenuItem
-              onSelect={() =>
-                download(file + '.svg', exportSVG(state!.drawing, state!.hidden), 'image/svg+xml')
-              }
+              onSelect={() => download(file + '.svg', exportSVG(state!.drawing, state!.hidden), 'image/svg+xml')}
             >
               <FileImage />
               SVG · 보이는 레이어
@@ -527,6 +509,7 @@ function App() {
               <Layers
                 {...state}
                 select={select}
+                tools={selectionTools}
                 library={() => browse(true)}
                 more={() => showInsert(true)}
                 toggle={(id) => {
@@ -540,6 +523,18 @@ function App() {
             <Stage
               {...state}
               {...{ select, update, tool, preview, editCircuit, cutWire, warn }}
+              selectionTools={selectionTools}
+              batchUpdate={commit}
+              editPart={(part, next) =>
+                void change(
+                  apply(state.doc, [[markPath(state.id), next]]),
+                  state.id,
+                  '',
+                  state.hidden,
+                  undefined,
+                  part,
+                )
+              }
               setTool={chooseTool}
               mapDraft={draft}
               placeMap={placeMap}
@@ -547,11 +542,29 @@ function App() {
               insert={insert}
               more={() => showInsert(true)}
             />
-            {!preview && right && (
+            {!preview && selectionTools.menu && (
+              <SelectionMenu tools={selectionTools} doc={state.doc} hidden={state.hidden} />
+            )}
+            {!preview && right && selectionTools.multi && (
+              <MultiInspector tools={selectionTools} doc={state.doc} update={commit} json={() => action('json')} />
+            )}
+            {!preview && right && !selectionTools.multi && (
               <Inspector
                 {...state}
                 doc={draft?.doc ?? state.doc}
                 action={action}
+                selectPart={(part, next) => {
+                  if (next)
+                    void change(
+                      apply(state.doc, [[markPath(state.id), next]]),
+                      state.id,
+                      '',
+                      state.hidden,
+                      undefined,
+                      part,
+                    )
+                  else select(state.id, part)
+                }}
                 update={update}
                 drawWire={() => chooseTool('wire')}
               />
@@ -572,12 +585,7 @@ function App() {
           <DialogContent className="sm:max-w-3xl">
             <DialogTitle>Figure JSON 편집</DialogTitle>
             <DialogDescription>전체 도판 · {file}</DialogDescription>
-            <textarea
-              className="code"
-              spellCheck={false}
-              value={code}
-              onChange={(e) => edit(e.target.value)}
-            />
+            <textarea className="code" spellCheck={false} value={code} onChange={(e) => edit(e.target.value)} />
             <Button
               onClick={() => {
                 try {

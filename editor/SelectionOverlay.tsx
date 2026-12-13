@@ -1,0 +1,163 @@
+import { node, parent, type Document } from './model'
+import { scienceKind } from './science-catalog'
+import { canUngroup, containsLayer, addLayer } from '../src/layer-selection'
+import { insideMarquee, unionBounds, type LayerBox, type LayerBounds } from '../src/layer-geometry'
+import type { Handle } from './gizmo'
+import { Badge, formatSize } from './GripPrimitives'
+import { gripBox, resolveParts, type PartPick } from './selection'
+
+/** Read each rendered layer once, even when it lowered to several Vega marks. */
+export function layerBounds(doc: Document, svg: SVGSVGElement, z: number): LayerBounds {
+  const base = svg.getBoundingClientRect(),
+    bounds: LayerBounds = new Map(),
+    inverse = svg.getScreenCTM()?.inverse()
+  for (const el of svg.querySelectorAll<SVGGElement>('[data-layer]')) {
+    if (el.closest('[display="none"]') || !el.getClientRects().length) continue
+    const id = el.getAttribute('data-layer')!,
+      mark = node(doc, id)
+    if (!mark) continue
+    const group = mark.type === 'group' || scienceKind(mark.type)
+    const ink = group ? el.querySelector<SVGGElement>(':scope > g > g') : undefined
+    const item = ink ?? el,
+      ctm = item.getScreenCTM()
+    let b: LayerBox
+    if (inverse && ctm) {
+      // Do arithmetic in SVG units. Fractional CSS sizing makes a screen-pixel
+      // conversion leave visibly aligned values slightly different in JSON.
+      const t = inverse.multiply(ctm),
+        r = item.getBBox()
+      const x = t.a * r.x + t.c * r.y + t.e,
+        y = t.b * r.x + t.d * r.y + t.f
+      b = {
+        x: x + Math.min(0, t.a * r.width) + Math.min(0, t.c * r.height),
+        y: y + Math.min(0, t.b * r.width) + Math.min(0, t.d * r.height),
+        w: Math.abs(t.a * r.width) + Math.abs(t.c * r.height),
+        h: Math.abs(t.b * r.width) + Math.abs(t.d * r.height),
+      }
+    } else {
+      const r = item.getBoundingClientRect()
+      b = { x: (r.left - base.left) / z, y: (r.top - base.top) / z, w: r.width / z, h: r.height / z }
+    }
+    if (!Number.isFinite(b.x + b.y + b.w + b.h) || (!b.w && !b.h)) continue
+    bounds.set(id, bounds.has(id) ? unionBounds([bounds.get(id)!, b]) : b)
+  }
+  return bounds
+}
+
+export function underPointer(svg: SVGSVGElement, x: number, y: number) {
+  const keys = new Set<string>()
+  for (const el of document.elementsFromPoint(x, y)) {
+    if (!svg.contains(el)) continue
+    let key = el.closest('[data-layer]')?.getAttribute('data-layer') ?? ''
+    while (key) {
+      keys.add(key)
+      key = parent(key)
+    }
+  }
+  return [...keys]
+}
+
+export function pickLayer(doc: Document, picked: string, selected: string[], deep = false) {
+  if (deep || !picked.includes('.')) return picked
+  for (let scope = parent(picked); scope; scope = parent(scope)) {
+    if (selected.some((id) => id.startsWith(scope + '.'))) break
+    if (canUngroup(node(doc, scope))) picked = scope
+  }
+  return picked
+}
+
+export type Marquee = { rect: LayerBox; ids: string[] }
+export function marquee(
+  bounds: LayerBounds,
+  x: number,
+  y: number,
+  dx: number,
+  dy: number,
+  prev: string[],
+  deep: boolean,
+  contain: boolean,
+): Marquee {
+  const rect = { x: Math.min(x, x + dx), y: Math.min(y, y + dy), w: Math.abs(dx), h: Math.abs(dy) }
+  const keys = [...bounds.keys()]
+  const branches = new Set(keys.map(parent))
+  const hits = keys.filter(
+    (id) => (deep ? !branches.has(id) : !id.includes('.')) && insideMarquee(bounds.get(id)!, rect, contain),
+  )
+  return { rect, ids: hits.reduce((out, k) => addLayer(out, k, true), prev) }
+}
+
+export function selectionTargets(bounds: LayerBounds, keys: string[]) {
+  const boxes = keys.map((k) => bounds.get(k)).filter((b): b is LayerBox => !!b)
+  const peers = [...bounds]
+    .filter(([id]) => !keys.some((k) => containsLayer(k, id) || containsLayer(id, k)))
+    .map(([, b]) => b)
+  return { boxes, frame: unionBounds(boxes), peers }
+}
+function outline(box: LayerBox, z: number, inset: number, css: string) {
+  return (
+    <rect
+      className={css}
+      x={box.x * z - inset}
+      y={box.y * z - inset}
+      width={box.w * z + inset * 2}
+      height={box.h * z + inset * 2}
+    />
+  )
+}
+export function SelectionOverlay({
+  bounds,
+  ids,
+  parts,
+  handles,
+  z,
+  limit,
+  draft,
+}: {
+  bounds: LayerBounds
+  ids: string[]
+  parts: PartPick[]
+  handles: Handle[]
+  z: number
+  limit: number
+  draft?: Marquee
+}) {
+  if (draft)
+    return (
+      <>
+        {draft.ids.map((k) => bounds.has(k) && <g key={k}>{outline(bounds.get(k)!, z, 2, 'multi-outline')}</g>)}
+        {outline(draft.rect, z, 0, 'marquee')}
+        <Badge
+          x={(draft.rect.x + draft.rect.w) * z + 26}
+          y={(draft.rect.y + draft.rect.h) * z + 16}
+          text={draft.ids.length + '개'}
+          limit={limit}
+        />
+      </>
+    )
+  const layer = ids.length > 1
+  if (!layer && parts.length < 2) return null
+  const chosen = layer ? [] : resolveParts(handles, parts)
+  const boxes = layer ? ids.map((k) => bounds.get(k)).filter((q): q is LayerBox => !!q) : chosen.map(gripBox)
+  if (!boxes.length) return null
+  const frame = unionBounds(boxes)
+  const title =
+    (layer ? ids.length : parts.length) +
+    '개' +
+    (layer ? '   ' + formatSize(frame.w) + ' × ' + formatSize(frame.h) : ' 요소')
+  return (
+    <g className={layer ? 'layer-batch' : 'part-batch'}>
+      {layer && outline(frame, z, 4, 'multi-active')}
+      {boxes.map((b, i) => (
+        <g key={i}>
+          {b.w || b.h ? (
+            outline(b, z, 1.5, 'multi-outline')
+          ) : (
+            <circle className="multi-node" cx={b.x * z} cy={b.y * z} r={3.75} />
+          )}
+        </g>
+      ))}
+      {outline(frame, z, 4, layer ? 'multi-outline' : 'multi-detail')}
+      <Badge x={(frame.x + frame.w / 2) * z} y={(frame.y + frame.h) * z + 22} text={title} limit={limit} />
+    </g>
+  )
+}

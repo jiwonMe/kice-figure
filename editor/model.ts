@@ -1,15 +1,12 @@
+import { scienceFormats } from './science-catalog'
 import type { FigureSpec, FigureMark } from '../src/types.js'
 
 // Only validated documents enter the editor. The recursive inspector traverses
 // arbitrary Vega encodings and user-defined data fields, not only known marks.
 export type Document = FigureSpec
-import { at, type Change, type Path, type RecordNode } from '../src/figure-path.js'
-export { at, type Change, type Path, type RecordNode }
+import { at, child, parent, markPath, node, type Change, type Path, type RecordNode } from '../src/figure-path.js'
+export { at, child, parent, markPath, node, type Change, type Path, type RecordNode }
 export type Update = (changes: Change[], mergeKey?: string) => void
-export const markPath = (id: string): Path => (id ? id.split('.').flatMap((n) => ['marks', Number(n)]) : [])
-export const parent = (id: string) => id.split('.').slice(0, -1).join('.')
-export const child = (id: string, i: number) => (id ? `${id}.${i}` : String(i))
-export const node = (doc: Document, id: string) => at(doc, markPath(id))
 export const round = (v: number) => Math.round(v * 1000) / 1000
 export function apply(doc: Document, changes: Change[]): Document {
   const next = structuredClone(doc)
@@ -87,6 +84,7 @@ export function orientBars(doc: Document, id: string, orient: string): Change[] 
   return edits
 }
 export const names: Record<string, string> = {
+  ...scienceFormats,
   group: '그룹',
   rect: '사각형',
   symbol: '기호',
@@ -118,13 +116,7 @@ export const names: Record<string, string> = {
   timeline: '연표',
   circuit: '회로도',
   nodeLink: '관계도',
-  setDiagram: '집합 도형',
   ordinalCube: '입체 좌표',
-  molecule: '분자 구조',
-  electronShell: '전자 껍질',
-  sarcomere: '근육 원섬유',
-  locusTrack: '유전자 위치',
-  cladogram: '계통수',
   stipple: '점 패턴',
   hatch: '빗금',
   pointLinks: '연결선',

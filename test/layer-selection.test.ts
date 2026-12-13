@@ -1,0 +1,236 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {assertFigureSchema, type FigureSpec} from "../src/index.js";
+import {
+  addLayer,
+  selectLayers,
+  layerRange,
+  canUngroup,
+  editLayers,
+  layerClipboard,
+  pasteLayers,
+  layersIn,
+  sameParent,
+  sharedStyle,
+  hiddenLayer,
+} from "../src/layer-selection.js";
+import {
+  insideMarquee,
+  snapLayerMotion,
+  alignOffsets,
+  alignLayers,
+  layerMotion,
+  unionBounds,
+  markTranslation,
+} from "../src/layer-geometry.js";
+import {node, type RecordNode} from "../src/figure-path.js";
+
+const rect = (name: string, x = 0, y = 0, width = 8) => ({
+  type: "rect",
+  name,
+  encode: {
+    update: {
+      x: {value: x},
+      y: {value: y},
+      width: {value: width},
+      height: {value: 9},
+      fill: {value: "#cccccc"},
+      strokeWidth: {value: 1},
+    },
+  },
+});
+const group = (marks: unknown[], x = 0, y = 0) => ({
+  type: "group",
+  encode: {update: {x: {value: x}, y: {value: y}}},
+  marks,
+});
+const figure = (...marks: unknown[]) => assertFigureSchema({figureVersion: 1, page: {width: 220, height: 150}, marks});
+const contents = (d: FigureSpec, scope = "") => node(d, scope).marks.map((m: RecordNode) => m.name ?? m.type);
+const empty = new Set<string>();
+
+test("additive, range and deep selections never contain both an ancestor and its child", () => {
+  const d = figure(group([rect("a"), rect("b"), rect("c")]), rect("d"), rect("e"));
+  assert.deepEqual(selectLayers(d, ["0.0", "0.2", "2", "0", "0.1", "9", "0.3"]), ["2", "0.1"]);
+  assert.deepEqual(addLayer(["0.2", "1"], "0.2", true), ["1"]);
+  assert.deepEqual(addLayer(["0.2", "1"], "0"), ["1", "0"]);
+  const rows = ["0", "0.0", "0.1", "0.2", "1", "2"];
+  assert.deepEqual(layerRange("2", "0", rows), ["2", "1", "0"]);
+  assert.deepEqual(layerRange("0.0", "0.2", rows), ["0.0", "0.1", "0.2"]);
+  assert.deepEqual(
+    layerRange(
+      "0.0",
+      "0.2",
+      rows.filter((k) => k !== "0.1"),
+    ),
+    ["0.0", "0.2"],
+  );
+  assert.deepEqual(layerRange("1", "0.1", rows), ["0.1"]);
+  assert.ok(!sameParent(["0.0", "1"]));
+  const hidden = new Set(["0"]);
+  assert.ok(hiddenLayer("0.0", hidden));
+  assert.ok(!hiddenLayer("01.0", hidden));
+  assert.deepEqual(layersIn(d, "", hidden), ["1", "2"]);
+  assert.deepEqual(layersIn(d, "0", hidden), []);
+  assert.equal(editLayers(d, ["0.1", "1"], hidden, "group"), undefined);
+});
+
+test("reorder runs stably, preserve invisible descendants, and reindex each nested deletion", () => {
+  const d = figure(rect("a"), rect("b"), group([rect("p"), rect("q")]), rect("c"), rect("d"), rect("e"));
+  const ids = ["4", "1", "2"],
+    off = new Set(["2.1", "3"]);
+  const up = editLayers(d, ids, off, "up")!;
+  assert.deepEqual(contents(up.doc), ["a", "c", "b", "group", "e", "d"]);
+  assert.deepEqual(up.ids, ["2", "3", "5"]);
+  assert.deepEqual(up.hidden, new Set(["3.1", "1"]));
+  const down = editLayers(up.doc, up.ids, up.hidden, "down")!;
+  assert.deepEqual(down.doc, d);
+  assert.deepEqual(down.hidden, off);
+  assert.deepEqual(contents(editLayers(d, ids, off, "front")!.doc), ["a", "c", "e", "b", "group", "d"]);
+  assert.deepEqual(contents(editLayers(d, ids, off, "back")!.doc), ["b", "group", "d", "a", "c", "e"]);
+  const del = editLayers(d, ["1", "2.0", "4"], off, "delete")!;
+  assert.deepEqual(contents(del.doc), ["a", "group", "c", "e"]);
+  assert.deepEqual(contents(del.doc, "1"), ["q"]);
+  assert.deepEqual(del.hidden, new Set(["1.0", "2"]));
+  assert.deepEqual(contents(d, "2"), ["p", "q"]);
+  assert.equal(editLayers(d, ["0", "1"], empty, "down"), undefined);
+});
+
+test("grouping and dissolving translated groups retains world coordinates and hidden items", () => {
+  const d = figure(rect("a", 2, 4), rect("b", 42, 5), rect("c", 52, 9));
+  const joined = editLayers(d, ["2", "0"], new Set(["0"]), "group")!;
+  assert.deepEqual(joined.ids, ["1"]);
+  assert.deepEqual(contents(joined.doc), ["b", "group"]);
+  assert.deepEqual(contents(joined.doc, "1"), ["a", "c"]);
+  assert.deepEqual(joined.hidden, new Set(["1.0"]));
+  const wrapper = node(joined.doc, "1");
+  wrapper.encode.update.x.value = 24;
+  wrapper.encode.update.y.value = -2;
+  assert.ok(canUngroup(wrapper));
+  assert.ok(!canUngroup({...wrapper, clip: true}));
+  assert.ok(!canUngroup({...wrapper, scales: []}));
+  assert.ok(!canUngroup({...wrapper, marks: [{type: "rect", encode: {update: {x: {field: "x"}, y: {value: 2}}}}]}));
+  const split = editLayers(joined.doc, joined.ids, new Set(["1"]), "ungroup")!;
+  assert.deepEqual(split.doc, figure(rect("b", 42, 5), rect("a", 26, 2), rect("c", 76, 7)));
+  assert.deepEqual(split.ids, ["1", "2"]);
+  assert.deepEqual(split.hidden, new Set(["1", "2"]));
+  assert.ok(!editLayers(d, ["0"], empty, "ungroup"));
+});
+
+test("duplicates and clipboard copies preserve local anchors, scope, names and hidden descendants", () => {
+  const text = {
+    type: "text",
+    name: "title",
+    anchor: {mark: "shape", at: "center"},
+    encode: {update: {text: {value: "Q"}}},
+  };
+  const d = figure(rect("shape", 3, 4), text, group([rect("nested")]));
+  const extra = editLayers(d, ["1", "0", "2"], new Set(["2.0"]), "duplicate")!;
+  assert.deepEqual(extra.ids, ["3", "4", "5"]);
+  assert.deepEqual(contents(extra.doc), ["shape", "title", "group", "shape_2", "title_2", "group"]);
+  assert.equal(node(extra.doc, "4").anchor.mark, "shape_2");
+  assert.equal(node(extra.doc, "3").encode.update.x.value, 15);
+  assert.equal(node(d, "1").anchor.mark, "shape");
+  assert.deepEqual(extra.hidden, new Set(["2.0", "5.0"]));
+  const clip = layerClipboard(d, ["1", "0", "2"], new Set(["2.0", "0"]));
+  const paste = pasteLayers(extra.doc, clip, "", 0);
+  assert.equal(node(paste.doc, "6").encode.update.x.value, 3);
+  assert.equal(node(paste.doc, "7").anchor.mark, "shape_3");
+  assert.deepEqual(paste.hidden, ["6", "8.0"]);
+  assertFigureSchema(paste.doc);
+  assert.throws(() => pasteLayers(d, clip, "0"), /그룹/);
+  const nested = layerClipboard(d, ["2.0"]);
+  assert.equal(nested.scope, "2");
+  assert.deepEqual(pasteLayers(d, nested, "2").ids, ["2.1"]);
+});
+
+test("batch moves use both rule endpoints and reject a partially data-bound mark", () => {
+  const rule = {type: "rule", encode: {enter: {x: {value: 3}, y: {value: 1}, x2: {value: 20}, y2: {value: 10}}}};
+  const d = figure(rule, rect("second", 40, 14));
+  const drag = layerMotion(d, ["0", "1"])!;
+  assert.deepEqual(
+    drag(12, -1).map((q) => q[1]),
+    [15, 0, 32, 9, 52, 13],
+  );
+  const mixed = {type: "symbol", encode: {update: {x: {scale: "a", value: 0}, y: {value: 5}}}};
+  assert.equal(layerMotion({marks: [rule, mixed]}, ["0", "1"]), undefined);
+  assert.equal(markTranslation(mixed, [])!(3, 4)[0][1], 9);
+  assert.deepEqual(
+    markTranslation({type: "group"}, [])!(7, 8).map((c) => c[1]),
+    [7, 8],
+  );
+  assert.deepEqual(
+    markTranslation({type: "circuit"}, [])!(7, 8).map((c) => c[1]),
+    [7, 8],
+  );
+  assert.equal(layerMotion(d, []), undefined);
+  const fill = sharedStyle(d, ["1"], "fill")!;
+  assert.equal(fill.mixed, false);
+  assert.equal(fill.write("#abcd00")[0][1], "#abcd00");
+  assert.equal(sharedStyle(d, ["0", "1"], "fill"), undefined);
+  const varied = figure(rect("a"), rect("b"));
+  node(varied, "0").encode.update.strokeWidth.value = 3;
+  const sw = sharedStyle(varied, ["0", "1"], "strokeWidth")!;
+  assert.equal(sw.mixed, true);
+  assert.deepEqual(
+    sw.write(2).map((v) => v[1]),
+    [2, 2],
+  );
+});
+
+test("marquee intersection, edge alignment and equal spacing account for different item sizes", () => {
+  const a = {x: 4, y: 11, w: 20, h: 15},
+    b = {x: 47, y: 2, w: 16, h: 6},
+    c = {x: 86, y: 32, w: 30, h: 8};
+  assert.deepEqual(unionBounds([a, b, c]), {x: 4, y: 2, w: 112, h: 38});
+  assert.ok(insideMarquee(a, {x: 20, y: 24, w: 10, h: 10}));
+  assert.ok(!insideMarquee(a, {x: 20, y: 24, w: 10, h: 10}, true));
+  assert.ok(insideMarquee(a, a, true));
+  assert.deepEqual(
+    alignOffsets([b, c, a], "distributeX").map((q) => q.x),
+    [0, 0, 0],
+  );
+  assert.deepEqual(
+    alignOffsets([c, {...b, x: 33}, a], "distributeX").map((q) => q.x),
+    [0, 14, 0],
+  );
+  assert.deepEqual(
+    alignOffsets([a, b, c], "top").map((q) => q.y),
+    [-9, 0, -30],
+  );
+  assert.deepEqual(
+    alignOffsets([a, b, c], "centerX").map((q) => q.x),
+    [46, 5, -41],
+  );
+  assert.deepEqual(
+    alignOffsets([a, b, c], "bottom").map((q) => q.y),
+    [14, 32, 0],
+  );
+  const d = figure(rect("a", 4, 11), rect("b", 47, 2), rect("c", 86, 32));
+  const edits = alignLayers(
+    d,
+    ["0", "1", "2"],
+    new Map([
+      ["0", a],
+      ["1", b],
+      ["2", c],
+    ]),
+    "top",
+  );
+  assert.deepEqual(
+    edits.map((q) => q[1]),
+    [4, 2, 86, 2],
+  );
+  assert.equal(alignLayers(d, ["0", "1"], new Map([["0", a]]), "top").length, 0);
+});
+
+test("snapping is four screen pixels, Shift locks direction and Control or Command bypasses snapping", () => {
+  const a = {x: 0, y: 0, w: 10, h: 12},
+    b = {x: 30, y: 30, w: 10, h: 12};
+  const snap = snapLayerMotion(a, [b], 17, 19, 1);
+  assert.deepEqual([snap.dx, snap.dy, snap.lines.length], [20, 18, 2]);
+  assert.deepEqual(snapLayerMotion(a, [b], 17, 7, 2), {dx: 17, dy: 7, lines: []});
+  const lock = snapLayerMotion(a, [b], 17, 7, 1, true);
+  assert.deepEqual([lock.dx, lock.dy, lock.lines.length], [20, 0, 1]);
+  assert.deepEqual(snapLayerMotion(a, [b], 17, 7, 1, true, true), {dx: 17, dy: 0, lines: []});
+  assert.deepEqual(snapLayerMotion(a, [b], 18, 28, 1, false, true), {dx: 18, dy: 28, lines: []});
+});

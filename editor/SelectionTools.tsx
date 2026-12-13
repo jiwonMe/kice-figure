@@ -1,0 +1,368 @@
+import { useState } from 'react'
+import {
+  AlignStartVertical,
+  AlignCenterVertical,
+  AlignEndVertical,
+  AlignStartHorizontal,
+  AlignCenterHorizontal,
+  AlignEndHorizontal,
+  AlignHorizontalSpaceBetween,
+  AlignVerticalSpaceBetween,
+  ArrowUp,
+  ArrowDown,
+  CodeXml,
+  Copy,
+  CopyPlus,
+  ClipboardPaste,
+  Scissors,
+  Group,
+  Ungroup,
+  Eye,
+  EyeOff,
+  Trash2,
+  MousePointer2,
+  Layers3,
+  ListPlus,
+  ChevronLeft,
+  Check,
+  X,
+  type LucideIcon,
+} from 'lucide-react'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuLabel,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuShortcut,
+  DropdownMenuSeparator,
+} from './components/ui/dropdown-menu'
+import { node, label, parent, type Document, type Update } from './model'
+import type { SelectionTools, Command } from './useSelection'
+import { partSelection } from './selection'
+import type { Alignment } from '../src/layer-geometry'
+import { sharedStyle } from '../src/layer-selection'
+import './selection.css'
+
+const mod = /Mac|iPad|iPhone/.test(navigator.platform) ? '⌘' : 'Ctrl+'
+const alignments: [Alignment, string, LucideIcon][] = [
+  ['left', '왼쪽 정렬', AlignStartVertical],
+  ['centerX', '가로 가운데 정렬', AlignCenterVertical],
+  ['right', '오른쪽 정렬', AlignEndVertical],
+  ['top', '위쪽 정렬', AlignStartHorizontal],
+  ['centerY', '세로 가운데 정렬', AlignCenterHorizontal],
+  ['bottom', '아래쪽 정렬', AlignEndHorizontal],
+  ['distributeX', '가로 간격 균등하게', AlignHorizontalSpaceBetween],
+  ['distributeY', '세로 간격 균등하게', AlignVerticalSpaceBetween],
+]
+function name(doc: Document, id: string) {
+  return label(node(doc, id), Number(id.split('.').at(-1)))
+}
+export function SelectionMenu({
+  tools: t,
+  doc,
+  hidden,
+}: {
+  tools: SelectionTools
+  doc: Document
+  hidden: Set<string>
+}) {
+  const site = t.menu
+  if (!site) return null
+  const { ids, parts, inside } = t,
+    id = ids.at(-1)
+  function item(cmd: Command, Icon: LucideIcon, text: string, key?: string, disabled = false) {
+    return (
+      <DropdownMenuItem
+        key={cmd}
+        disabled={disabled}
+        onSelect={() => t.run(cmd)}
+        variant={cmd.endsWith('Delete') || cmd === 'delete' ? 'destructive' : 'default'}
+      >
+        <Icon />
+        {text}
+        {key && <DropdownMenuShortcut>{key}</DropdownMenuShortcut>}
+      </DropdownMenuItem>
+    )
+  }
+  return (
+    <DropdownMenu
+      open
+      modal={false}
+      onOpenChange={(open) => {
+        if (!open) t.close()
+      }}
+    >
+      <DropdownMenuTrigger
+        style={{
+          position: 'fixed',
+          left: site.x,
+          top: site.y,
+          width: 0,
+          height: 0,
+          padding: 0,
+          pointerEvents: 'none',
+        }}
+        tabIndex={-1}
+        aria-hidden
+      />
+      <DropdownMenuContent
+        align="start"
+        sideOffset={1}
+        collisionPadding={9}
+        className="selection-menu"
+        aria-label="선택 메뉴"
+        onContextMenu={(e) => e.preventDefault()}
+        onCloseAutoFocus={(e) => e.preventDefault()}
+      >
+        <DropdownMenuLabel>
+          {inside
+            ? parts.length > 1
+              ? parts.length + '개 요소'
+              : (parts[0].label ?? parts[0].focus)
+            : ids.length > 1
+              ? ids.length + '개 레이어'
+              : id
+                ? name(doc, id)
+                : '아트보드'}
+        </DropdownMenuLabel>
+        {inside && (
+          <>
+            {item('parent', ChevronLeft, '도판 전체 선택', 'Esc')}
+            {parts.at(-1)?.kind && item('sameKind', ListPlus, '같은 종류의 요소 선택')}
+            {t.canCopyParts && item('partDuplicate', CopyPlus, '주석 복제', mod + 'D')}
+            {item('partDelete', Trash2, '선택 요소 삭제', '⌫')}
+            <DropdownMenuSeparator />
+          </>
+        )}
+        {t.multi && (
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger disabled={!t.canAlign}>
+              <AlignStartVertical />
+              정렬 및 간격
+            </DropdownMenuSubTrigger>
+            <DropdownMenuSubContent className="selection-menu">
+              {alignments.map(([key, title, Icon], i) => (
+                <DropdownMenuItem disabled={i > 5 && t.count < 3} key={key} onSelect={() => t.align(key)}>
+                  <Icon />
+                  {title}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        )}
+        {!inside && id && (
+          <>
+            {item('copy', Copy, '복사', mod + 'C')}
+            {item('cut', Scissors, '잘라내기', mod + 'X')}
+          </>
+        )}
+        {!inside && item('paste', ClipboardPaste, '붙여넣기', mod + 'V', !t.canPaste)}
+        {id && !inside && (
+          <>
+            {item('duplicate', CopyPlus, '복제', mod + 'D')}
+            <DropdownMenuSeparator />
+            {t.canGroup && item('group', Group, '그룹으로 묶기', mod + 'G')}
+            {t.canRelease && item('ungroup', Ungroup, '그룹 해제', mod + '⇧G')}
+            {item('up', ArrowUp, '앞으로', ']')}
+            {item('down', ArrowDown, '뒤로', '[')}
+            {item('hide', t.allHidden ? Eye : EyeOff, t.allHidden ? '표시' : '숨기기', mod + '⇧H')}
+            {item('delete', Trash2, '삭제', '⌫')}
+            <DropdownMenuSeparator />
+          </>
+        )}
+        {site.under.length > 1 && (
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>
+              <MousePointer2 />
+              겹친 레이어 선택
+            </DropdownMenuSubTrigger>
+            <DropdownMenuSubContent className="selection-menu">
+              {site.under.map((k) => (
+                <DropdownMenuItem key={k} onSelect={() => t.choose([k])}>
+                  {ids.includes(k) ? <Check /> : <Layers3 />}
+                  {name(doc, k)}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        )}
+        {id && !inside && parent(id) && item('parent', ChevronLeft, '상위 그룹 선택', 'Esc')}
+        {!!hidden.size && item('showAll', Eye, '모두 표시')}
+        {item('selectAll', Layers3, '전체 선택', mod + 'A')}
+        {!!id && item('clear', X, '선택 해제', mod + '⇧A')}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+function SharedField({
+  title,
+  field,
+  write,
+}: {
+  title: string
+  field: NonNullable<ReturnType<typeof sharedStyle>>
+  write: Update
+}) {
+  const [draft, set] = useState<string>()
+  const numeric = typeof field.value === 'number'
+  function finish() {
+    const v = draft?.trim()
+    set(undefined)
+    if (!v || (numeric && (!Number.isFinite(+v) || +v <= 0))) return
+    if (field.mixed || String(field.value) !== v) write(field.write(numeric ? +v : v))
+  }
+  return (
+    <label className="common-field">
+      <span>{title}</span>
+      <input
+        aria-label={title}
+        inputMode={numeric ? 'decimal' : 'text'}
+        value={draft ?? (field.mixed ? '' : String(field.value))}
+        placeholder="혼합"
+        onChange={(e) => set(e.target.value)}
+        onFocus={(e) => e.target.select()}
+        onBlur={finish}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') e.currentTarget.blur()
+          if (e.key === 'Escape') {
+            set(undefined)
+            e.stopPropagation()
+          }
+        }}
+      />
+    </label>
+  )
+}
+
+export function MultiInspector({
+  tools: t,
+  doc,
+  update,
+  json,
+}: {
+  tools: SelectionTools
+  doc: Document
+  update: Update
+  json: () => void
+}) {
+  const { ids, parts, inside } = t
+  const selected = inside
+    ? parts.map((q, j) => ({ key: q.focus, text: t.handles[j]?.label ?? q.label ?? q.focus }))
+    : ids.map((id) => ({ key: id, text: name(doc, id) }))
+  const choose = (k: string, keep: boolean) => {
+    if (inside)
+      t.select(
+        partSelection(
+          ids[0],
+          parts.filter((q) => (q.focus === k) === keep),
+        ),
+      )
+    else t.choose(ids.filter((id) => (id === k) === keep))
+  }
+  return (
+    <aside className="right multi-inspector">
+      <div className="tabs">
+        <Layers3 />
+        <b>
+          {t.count}개 {inside ? '요소' : '레이어'} 선택
+        </b>
+        <button title="JSON 편집" onClick={json}>
+          <CodeXml />
+        </button>
+      </div>
+      <div className="scroll">
+        <section>
+          <h3>정렬 및 간격</h3>
+          <div className="multi-align">
+            {alignments.map(([key, title, Icon], i) => (
+              <button
+                disabled={!t.canAlign || (i > 5 && t.count < 3)}
+                key={key}
+                title={title}
+                aria-label={title}
+                onClick={() => t.align(key)}
+              >
+                <Icon />
+              </button>
+            ))}
+          </div>
+          <p>{t.canMove ? '방향키로 이동 · Shift로 10씩 이동' : '위치가 데이터에 연결된 레이어가 있습니다.'}</p>
+        </section>
+        {!inside && (
+          <section className="shared-style">
+            {(
+              [
+                ['fontSize', '글자 크기'],
+                ['strokeWidth', '선 굵기'],
+                ['fill', '채움 색'],
+                ['stroke', '선 색'],
+              ] as const
+            ).map(([field, title]) => {
+              const style = sharedStyle(doc, ids, field)
+              return (
+                style && <SharedField title={title} field={style} key={ids.join('/') + field} write={update} />
+              )
+            })}
+          </section>
+        )}
+        <section className="multi-actions">
+          {t.canGroup && (
+            <button onClick={() => t.run('group')}>
+              <Group />
+              그룹으로 묶기
+            </button>
+          )}
+          {t.canRelease && (
+            <button onClick={() => t.run('ungroup')}>
+              <Ungroup />
+              그룹 해제
+            </button>
+          )}
+          {(!inside || t.canCopyParts) && (
+            <button onClick={() => t.run(inside ? 'partDuplicate' : 'duplicate')}>
+              <CopyPlus />
+              복제
+            </button>
+          )}
+          {!inside && (
+            <button onClick={() => t.run('hide')}>
+              {t.allHidden ? <Eye /> : <EyeOff />}
+              {t.allHidden ? '표시' : '숨기기'}
+            </button>
+          )}
+          <button onClick={() => t.run(inside ? 'partDelete' : 'delete')}>
+            <Trash2 />
+            삭제
+          </button>
+        </section>
+        <section>
+          <h3>
+            선택 목록<button onClick={() => t.run('clear')}>선택 해제</button>
+          </h3>
+          {selected.map(({ key, text }) => (
+            <div className="selection-item" key={key}>
+              <button onClick={() => choose(key, true)} title={text}>
+                {text}
+              </button>
+              <button aria-label={text + ' 선택에서 제외'} onClick={() => choose(key, false)}>
+                <X />
+              </button>
+            </div>
+          ))}
+          <p>
+            Shift 클릭으로 선택 추가·해제
+            <br />
+            레이어 목록에서 Shift로 범위 선택
+            <br />
+            {mod}클릭으로 그룹 내부 선택
+          </p>
+        </section>
+      </div>
+    </aside>
+  )
+}
