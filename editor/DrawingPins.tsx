@@ -23,6 +23,8 @@ const tools: Tool[] = [
   'rect',
   'slope',
   'motionArc',
+  'roundArc',
+  'swing',
   'ellipse',
   'triangle',
   'polygon',

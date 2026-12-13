@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, type PointerEvent } from 'react'
+import { usePlacement } from './usePlacement'
+import { useMemo, type PointerEvent } from 'react'
 import {
   Navigation2,
   ArrowUpRight,
@@ -59,35 +60,9 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
   const m = raw?.type === 'trajectory' ? (raw as Mark) : undefined
   const origin = useLayerOrigin(m, id, svg, z)
   const data = useMemo(() => m && trajectoryLayout(m), [m])
-  const [mode, choose] = useState<Mode>()
-  const [ghost, preview] = useState<Ghost>()
-  const leave = () => preview(undefined)
-  const finish = () => {
-    leave()
-    choose(undefined)
-  }
-  const active = !!mode && !!m
+  const { mode, choose, ghost, preview, leave, finish, active } = usePlacement<Mode, Ghost>(id, !!m)
   const selected = focusPart && m ? trajectoryPart(m, focusPart)?.i : undefined
   const curve = data?.curves[selected ?? 0]
-  useEffect(finish, [id])
-  useEffect(() => {
-    if (!active) return
-    const key = (e: KeyboardEvent) => {
-      if (
-        e.defaultPrevented ||
-        e.isComposing ||
-        (e.target as Element).closest('textarea,input,select,[contenteditable=true],[role=dialog],[role=menu]')
-      )
-        return
-      if (e.key === 'Escape' || e.key === 'Enter') {
-        finish()
-        e.preventDefault()
-        e.stopImmediatePropagation()
-      }
-    }
-    window.addEventListener('keydown', key, true)
-    return () => window.removeEventListener('keydown', key, true)
-  }, [active])
   const local = (e: Press) => {
     const b = svg.getBoundingClientRect()
     return { x: round((e.clientX - b.left) / z - origin!.x), y: round((e.clientY - b.top) / z - origin!.y) }

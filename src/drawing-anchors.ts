@@ -1,3 +1,4 @@
+import {pendulumLayout} from "./pendulum-geometry.js";
 import {trajectoryLayout} from "./trajectory-geometry.js";
 import {numberLineLayout} from "./number-line-geometry.js";
 import type {FigureMark} from "./types.js";
@@ -37,6 +38,17 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       line({x: 0, y: 0}, end);
       for (const t of points) point(t.center, t.label?.text ?? String(t.point.at));
       for (const s of spans) line(s.a, s.b);
+      break;
+    }
+    case "pendulum": {
+      const {origin, positions, vertical, arc} = pendulumLayout(m);
+      point(origin, "진자 회전축");
+      for (const q of positions) {
+        point(q.bob, q.spec.id + " 추 중심");
+        point(q.half, q.spec.id + " 실 중점");
+      }
+      if (vertical) point(vertical.tip, "수직선 끝");
+      if (arc) point(arc.mid, "원호 중점");
       break;
     }
     case "trajectory": {

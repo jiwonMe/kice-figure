@@ -3,6 +3,56 @@ import type {Path} from "./figure-path.js";
 import {nextId, scienceSheet} from "./science-edit.js";
 import {pendulumLayout} from "./pendulum-geometry.js";
 
+/** A single throw of the string, measured from the downward vertical. */
+export function bobAngle(dx: number, dy: number, shift = false, free = false) {
+  const angle = (Math.atan2(dx, dy) * 180) / Math.PI;
+  const snap = Math.round(angle / 15) * 15;
+  return shift || (!free && Math.abs(angle - snap) < 1.3) ? snap : +angle.toFixed(5);
+}
+export function draftPendulum(
+  x: number,
+  y: number,
+  dx: number,
+  dy: number,
+  fs: number,
+  sw: number,
+  radius: number,
+  ghost = false,
+  shift = false,
+): PendulumMark {
+  const span = Math.hypot(dx, dy);
+  return {
+    type: "pendulum",
+    name: "진자",
+    x,
+    y,
+    length: span < 0.5 ? fs * 6 : +span.toFixed(6),
+    radius,
+    fontSize: fs,
+    strokeWidth: sw,
+    positions: [{id: "A", angle: span < 0.5 ? 0 : bobAngle(dx, dy, shift, true), ...(ghost && {ghost: true})}],
+  };
+}
+export function placeBob(m: PendulumMark, angle: number, ghost = true) {
+  const existing = m.positions.find((q) => Math.abs(Math.sin(((q.angle - angle) * Math.PI) / 360)) < 1e-6);
+  if (existing) return {key: "positions:" + existing.id, next: m};
+  const id = nextId(m.positions, "P");
+  const spec: BobPosition = {id, angle, ...(ghost && {ghost: true})};
+  return {key: "positions:" + id, next: {...m, positions: [...m.positions, spec]}};
+}
+export function traceSwing(m: PendulumMark) {
+  const poses = m.positions.slice().sort((a, b) => a.angle - b.angle);
+  const a = poses[0],
+    b = poses.at(-1)!;
+  if (!m.arc && (a === b || a.angle === b.angle)) return m;
+  if (m.arc) {
+    const next = {...m};
+    delete next.arc;
+    return next;
+  }
+  return {...m, arc: {from: a.id, to: b.id}};
+}
+
 export function makePendulum(x: number, y: number, k = 1): PendulumMark {
   return {
     type: "pendulum",
@@ -57,7 +107,6 @@ export function removePendulumPart(m: PendulumMark, key: string) {
   return next;
 }
 export function addBob(m: PendulumMark) {
-  const id = nextId(m.positions, "P");
   const values = [-84, 84, ...m.positions.map((p) => p.angle).filter((v) => Math.abs(v) <= 84)].sort((a, b) => a - b);
   let gap = 0,
     angle = 0;
@@ -67,8 +116,7 @@ export function addBob(m: PendulumMark) {
       angle = (values[i - 1] + values[i]) / 2;
     }
   }
-  const spec: BobPosition = {id, angle, ghost: true};
-  return {key: "positions:" + id, next: {...m, positions: [...m.positions, spec]}};
+  return placeBob(m, angle);
 }
 export function pendulumSheet(m: PendulumMark, base: Path) {
   return scienceSheet(

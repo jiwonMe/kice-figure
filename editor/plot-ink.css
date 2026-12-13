@@ -204,3 +204,23 @@
   box-shadow: inset 0 0 0 1px #68c2ff90;
   color: #68c2ff;
 }
+
+.stage:has(.studio-rulers) .float.plot-ink {
+  top: 28px;
+}
+@container workspace (width < 1120px) {
+  .rail-left.folded + .canvas-space:not(:has(.reference-tools)) .float.plot-ink,
+  .canvas-space:has(+ .rail-right.folded):not(:has(.reference-tools)) .float.plot-ink {
+    top: 62px;
+  }
+}
+.swing-ink .plot-ink-row,
+.trajectory-ink .plot-ink-row {
+  flex-wrap: wrap;
+}
+.swing-ink small,
+.trajectory-ink small {
+  white-space: normal;
+  text-align: center;
+  word-break: keep-all;
+}

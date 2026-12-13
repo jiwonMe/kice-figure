@@ -22,6 +22,8 @@ const shortcuts: [Tool, string][] = [
   ['slope', '빗면'],
   ['wire', '회로'],
   ['motionArc', '포물선'],
+  ['roundArc', '원호'],
+  ['swing', '진자'],
   ['waveLine', '물결선'],
 ]
 

@@ -260,6 +260,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       mark.type === 'numberLine' ||
       mark.type === 'signalPlot' ||
       mark.type === 'trajectory' ||
+      mark.type === 'pendulum' ||
       mark.type === 'inclineTrack' ||
       mark.type === 'columnChart' ||
       writingTool(tool)

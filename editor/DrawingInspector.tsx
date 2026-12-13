@@ -254,11 +254,29 @@ export function DrawingInspector({
               />
             </>
           )}
+          {tool === 'swing' && (
+            <Numeric
+              name="추 반지름"
+              value={style.swingRadius}
+              bounds={[0.1, 100, 0.1]}
+              change={(swingRadius) => set({ swingRadius })}
+            />
+          )}
+          {tool === 'roundArc' && (
+            <Numeric
+              name="중심각 (°)"
+              value={style.circleSweep}
+              bounds={[1, 359, 1]}
+              change={(circleSweep) => set({ circleSweep })}
+            />
+          )}
           {tool === 'polygon' && (
             <Numeric name="꼭짓점 수" value={style.sides} bounds={[3, 32, 1]} change={(sides) => set({ sides })} />
           )}
           {(tool === 'tableGrid' ||
             tool === 'motionArc' ||
+            tool === 'roundArc' ||
+            tool === 'swing' ||
             tool === 'slope' ||
             axis ||
             ruler ||
@@ -302,6 +320,8 @@ export function DrawingInspector({
             !ruler &&
             tool !== 'tableGrid' &&
             tool !== 'motionArc' &&
+            tool !== 'swing' &&
+            tool !== 'roundArc' &&
             tool !== 'slope' &&
             !writingTool(tool) &&
             toggle('repeat', '이 도구로 계속 그리기')}

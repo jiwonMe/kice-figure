@@ -40,6 +40,25 @@ export function draftTrajectory(
     arcs: [{id: "A", start: {x: 0, y: 0}, end: {x: dx, y: dy}, rise, ...(stroke && {stroke})}],
   };
 }
+
+/** Drag a chord. The bend grip edits the signed sweep without moving its ends. */
+export function draftCircular(
+  x: number,
+  y: number,
+  dx: number,
+  dy: number,
+  fs: number,
+  sw: number,
+  stroke: string,
+  sweep: number,
+  dashed: boolean,
+): Motion {
+  const mark = draftTrajectory(x, y, dx, dy, fs, sw, stroke);
+  mark.name = "원호";
+  mark.arcs[0] = {...mark.arcs[0], mode: "circular", rise: 0, sweep, line: dashed ? "dashed" : "solid"};
+  return mark;
+}
+
 export function makeTrajectory(x: number, y: number, unit = 1): Motion {
   const m = draftTrajectory(x - 169 * unit, y + 53 * unit, 338 * unit, 0, 22 * unit, 1.24 * unit);
   m.arcs[0].rise = 116 * unit;

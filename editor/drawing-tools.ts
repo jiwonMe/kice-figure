@@ -2,7 +2,8 @@ import { tableDefaults, draftTable } from '../src/table-compose'
 import { draftNumberLine, lineDefaults, scaleTool } from '../src/number-line-edit'
 import { columnDefaults, draftColumns } from '../src/column-edit'
 import { verticalDraft } from '../src/vertical-text'
-import { draftTrajectory } from '../src/trajectory-edit'
+import { draftPendulum } from '../src/pendulum-edit'
+import { draftCircular, draftTrajectory } from '../src/trajectory-edit'
 import { draftIncline } from '../src/incline-edit'
 import {
   Table2,
@@ -55,6 +56,16 @@ const VerticalType = createLucideIcon('VerticalType', [
 const Coil = createLucideIcon('Coil', [
   ['path', { key: 'a', d: 'M1 12h3c4 -21 8 21 4 0s0 -21 4 0 8 21 4 0 0 -21 4 0h3' }],
 ])
+const Bob = createLucideIcon('SwingBob', [
+  ['path', { key: 'bar', d: 'M4 3h16M12 3 6 15' }],
+  ['circle', { key: 'bob', cx: '5', cy: '18', r: '3' }],
+  ['path', { key: 'swing', d: 'M10 19a16 16 0 0 0 11-3M12 6V15', strokeDasharray: '2 3' }],
+])
+const CircleArc = createLucideIcon('CircleArc', [
+  ['path', { key: 'arc', d: 'M4 17a8 8 0 0 1 16 0' }],
+  ['circle', { key: 'left', cx: '4', cy: '18', r: '1.8' }],
+  ['circle', { key: 'right', cx: '20', cy: '18', r: '1.8' }],
+])
 const Ripple = createLucideIcon('Ripple', [['path', { key: 'a', d: 'M2 12q2.5-13 5 0t5 0 5 0 5 0' }]])
 const ArcArrow = createLucideIcon('ArcArrow', [['path', { key: 'a', d: 'M3 17a9 9 0 0 1 18 0m-5-4 5 4 1-6' }]])
 
@@ -105,6 +116,8 @@ export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
   formula: ['수식', Sigma, 'M', '수식을 놓을 곳을 클릭하고 기호를 입력하세요.'],
   textBox: ['텍스트 상자', RectangleEllipsis, '', '대각선으로 드래그해 상자를 그리고 내용을 입력하세요.'],
   callout: ['말풍선', MessageSquare, 'B', '상자 크기를 드래그해 정하고 꼬리 끝을 옮기세요.'],
+  swing: ['진자', Bob, 'Y', '매단 곳부터 추 중심까지 드래그하세요. Shift 15° 단위 · Alt 점선 추'],
+  roundArc: ['원호', CircleArc, '⇧Y', '두 끝점을 이으세요. 가운데를 당겨 원호 크기를 바꾸세요. Alt 반대쪽'],
   motionArc: [
     '포물선',
     Spline,
@@ -174,18 +187,9 @@ export const families: { name: string; tools: Tool[] }[] = [
   { name: '텍스트와 수식', tools: ['text', 'verticalText', 'formula', 'fraction', 'textBox', 'callout'] },
   {
     name: '그래프',
-    tools: [
-      'plotAxes',
-      'plotColumns',
-      'tableGrid',
-      'plotPlane',
-      'plotFrame',
-      'ruler',
-      'powerRuler',
-      'slope',
-      'motionArc',
-    ],
+    tools: ['plotAxes', 'plotColumns', 'tableGrid', 'plotPlane', 'plotFrame', 'ruler', 'powerRuler'],
   },
+  { name: '역학', tools: ['slope', 'motionArc', 'roundArc', 'swing'] },
   { name: '순서도', tools: ['flowBox', 'flowDecision', 'flowOval', 'flowStart', 'flowText'] },
   { name: '회로', tools: ['wire'] },
 ]
@@ -200,6 +204,8 @@ export const defaults = {
   ...chartDefaults,
   ...columnDefaults,
   columnMaximum: 100,
+  swingRadius: 9,
+  circleSweep: 90,
   verticalParens: false,
   stroke: '#222222',
   strokeWidth: 1.35,
@@ -223,7 +229,7 @@ export const writingTool = (t: string) =>
 export const connectorTool = (t: string) =>
   ['arrow', 'doubleArrow', 'curveArrow', 'dashedLine', 'spring', 'waveLine'].includes(t)
 export const painted = (t: string) =>
-  ['pen', 'pencil', 'rule', 'rect', 'circle'].includes(t) || shapeTool(t) || connectorTool(t)
+  ['pen', 'pencil', 'rule', 'rect', 'circle', 'roundArc'].includes(t) || shapeTool(t) || connectorTool(t)
 export function decorate(mark: FigureMark, style: DrawingStyle, unit: number) {
   const m = mark as RecordNode
   const sw = round(style.strokeWidth * unit)
@@ -290,6 +296,20 @@ export function makeDrawing(
     }
   }
   if (tool === 'verticalText') return verticalDraft(x, y, style.fontSize, dy, style.verticalParens, style.stroke)
+  if (tool === 'swing')
+    return draftPendulum(x, y, dx, dy, style.fontSize, style.strokeWidth, style.swingRadius, alt, shift)
+  if (tool === 'roundArc')
+    return draftCircular(
+      x,
+      y,
+      dx,
+      dy,
+      style.fontSize,
+      style.strokeWidth,
+      style.stroke,
+      (alt ? 1 : -1) * style.circleSweep,
+      style.dashed,
+    )
   if (tool === 'motionArc') return draftTrajectory(x, y, dx, dy, style.fontSize, style.strokeWidth, style.stroke)
   if (tool === 'slope') return draftIncline(x, y, dx, dy, style.fontSize, style.strokeWidth)
   if (tool === 'tableGrid') return draftTable(x, y, dx, dy, style, shift, alt)

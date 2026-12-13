@@ -314,8 +314,9 @@ export function useAuthoring({
       const a = origin.x,
         b = origin.y
       const line =
-        connectorTool(tool) || ['slope', 'motionArc', 'rule', 'dimension', 'angle', 'leader'].includes(tool)
-      const slope = tool === 'slope' && event.shiftKey
+        connectorTool(tool) ||
+        ['slope', 'motionArc', 'roundArc', 'swing', 'rule', 'dimension', 'angle', 'leader'].includes(tool)
+      const slope = (tool === 'slope' || tool === 'swing') && event.shiftKey
       const theta = (Math.round((Math.atan2(end.y - b, end.x - a) * 12) / Math.PI) * Math.PI) / 12
       const len = Math.hypot(end.x - a, end.y - b)
       const [x, y, u, v] = shapeDraft(
@@ -324,15 +325,18 @@ export function useAuthoring({
         b,
         slope ? len * Math.cos(theta) : end.x - a,
         slope ? len * Math.sin(theta) : end.y - b,
-        event.shiftKey && tool !== 'slope',
+        event.shiftKey && !slope,
         (event.altKey && tool === 'rule') || (event.altKey && tool === 'rect'),
       )
       const mark = makeDrawing(tool, x, y, u, v, unit, style, event.shiftKey, event.altKey)
-      const label = line
-        ? formatSize(Math.hypot(u, v)) + ' · ' + formatSize((-Math.atan2(v, u) * 180) / Math.PI) + '°'
-        : tool === 'circle'
-          ? 'R ' + formatSize(Math.hypot(u, v))
-          : formatSize(Math.abs(u)) + ' × ' + formatSize(Math.abs(v))
+      const label =
+        mark.type === 'pendulum'
+          ? '실 ' + formatSize(mark.length) + ' · 수직 기준 ' + formatSize(mark.positions[0].angle) + '°'
+          : line
+            ? formatSize(Math.hypot(u, v)) + ' · ' + formatSize((-Math.atan2(v, u) * 180) / Math.PI) + '°'
+            : tool === 'circle'
+              ? 'R ' + formatSize(Math.hypot(u, v))
+              : formatSize(Math.abs(u)) + ' × ' + formatSize(Math.abs(v))
       const endPin =
         !click && (!event.shiftKey || Math.hypot(x + u - end.x, y + v - end.y) < 0.001) ? end.pin : undefined
       const pair =

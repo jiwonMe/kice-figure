@@ -1,6 +1,104 @@
 import assert from "node:assert/strict";
 
 export default {
+  async swingInk({page, h, wait, get, shot, drag, json, click}) {
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const z = Number(await page.locator(".gizmo").getAttribute("width")) / 660;
+    const at = (x, y) => [b.x + x * z, b.y + y * z];
+    const press = async (name) => {
+      await page.getByRole("button", {name, exact: true}).click();
+      await wait(165);
+    };
+    const line = async (x, y, a, c) => {
+      await page.mouse.move(...at(x, y));
+      await page.mouse.down();
+      await page.mouse.move(...at(a, c), {steps: 6});
+      await page.mouse.up();
+      await wait(250);
+    };
+    await press("진자 도구 선택");
+    await page.keyboard.down("Shift");
+    await line(230, 48, 140, 207);
+    await page.keyboard.up("Shift");
+    const m = await get();
+    assert.equal(m.type, "pendulum");
+    assert.equal(m.positions.length, 1);
+    assert.equal(m.positions[0].angle, -30);
+    await press("실 길이 표기 전환");
+    await press("추 각도 표기 전환");
+    await press("대칭 위치에 추 놓기");
+    await press("최저점에 추 놓기");
+    await press("원호 궤적 전환");
+    const swing = await get();
+    assert.deepEqual(
+      swing.positions.map((p) => p.angle),
+      [-30, 30, 0],
+    );
+    assert(swing.positions[0].measure.label.text && swing.positions[0].angleMark);
+    assert.equal(swing.arc.to, swing.positions[1].id);
+    await shot("swing-three");
+    await press("점선 추 놓기");
+    await page.keyboard.down("Shift");
+    await page.keyboard.down("Alt");
+    await page.mouse.move(...at(391, 139));
+    await wait();
+    await shot("swing-preview");
+    await page.mouse.click(...at(391, 139));
+    await wait();
+    await page.keyboard.up("Alt");
+    await page.keyboard.up("Shift");
+    await page.mouse.click(...at(391, 139), {button: "right"});
+    await wait();
+    await page.getByRole("button", {name: "진자 배치 완료"}).waitFor({state: "hidden"});
+    const fourth = await get();
+    assert.deepEqual(
+      fourth.positions.map((p) => p.angle),
+      [-30, 30, 0, 60],
+    );
+    assert(fourth.positions[3].ghost);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.deepEqual(await get(), swing);
+    await page.keyboard.press("Shift+k");
+    await line(m.x + 2, m.y + m.length - 2, 440, 309);
+    const all = (await json()).marks;
+    assert.equal(all[1].type, "trajectory");
+    assert(Math.abs(all[1].x - m.x) < 0.02);
+    assert(Math.abs(all[1].y - m.y - m.length) < 0.02);
+    await page.keyboard.press("Shift+y");
+    await page.keyboard.down("Alt");
+    await line(475, 106, 588, 106);
+    await page.keyboard.up("Alt");
+    const arc = (await json()).marks.at(-1);
+    assert.equal(arc.arcs[0].mode, "circular");
+    assert.equal(arc.arcs[0].sweep, 90);
+    await shot("swing-launch");
+    for (const width of [390, 320, 475, 590]) {
+      await page.setViewportSize({width, height: 844});
+      await wait(200);
+      const box = await page.getByRole("toolbar", {name: "그리기 도구"}).boundingBox();
+      assert(box.x >= 0 && box.x + box.width <= width, JSON.stringify({width, box}));
+      const edges = await page.locator(".tools button").evaluateAll((items) =>
+        items.every((item) => {
+          const {x, right} = item.getBoundingClientRect();
+          return x >= 0 && right <= innerWidth;
+        }),
+      );
+      assert(edges);
+      const unobstructed = await page.locator(".plot-ink button").evaluateAll((items) =>
+        items.every((item) => {
+          const {x, y, width, height} = item.getBoundingClientRect();
+          return item.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+        }),
+      );
+      assert(unobstructed, "all placement buttons respond at width " + width);
+      if (width === 390) await shot("swing-narrow");
+    }
+    await press("역학 도구");
+    await page.getByRole("menuitem", {name: /진자/}).click();
+    await wait();
+    assert(await page.locator('.tools button[aria-label="진자 (Y)"]').isVisible());
+  },
   async contactAngle({page, wait, get, shot, drag, pick, h, insert}) {
     await insert("trajectory");
     const click = async (name) => {

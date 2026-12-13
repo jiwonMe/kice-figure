@@ -3,6 +3,7 @@ import { verticalRows } from '../src/vertical-text'
 import { cellGrid } from '../src/table-compose'
 import { numberLine } from '../src/number-line'
 import { columnChart } from '../src/column'
+import { pendulum } from '../src/pendulum'
 import { trajectory } from '../src/trajectory'
 import { inclineTrack } from '../src/incline'
 import { signalPlot } from '../src/signal'
@@ -122,6 +123,7 @@ export function DrawingPreview({ mark, z }: { mark: FigureMark; z: number }) {
       ) : mark.type === 'numberLine' ||
         mark.type === 'signalPlot' ||
         mark.type === 'columnChart' ||
+        mark.type === 'pendulum' ||
         mark.type === 'trajectory' ||
         mark.type === 'inclineTrack' ? (
         <g transform={'translate(' + mark.x + ' ' + mark.y + ')'}>
@@ -133,7 +135,9 @@ export function DrawingPreview({ mark, z }: { mark: FigureMark; z: number }) {
                 ? columnChart(mark)
                 : mark.type === 'trajectory'
                   ? trajectory(mark)
-                  : inclineTrack(mark)
+                  : mark.type === 'pendulum'
+                    ? pendulum(mark)
+                    : inclineTrack(mark)
           ).marks?.map((m, i) => (
             <PreviewStroke key={i} mark={m} />
           ))}

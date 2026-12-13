@@ -1,6 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {makePendulum, removePendulumPart, addBob, pendulumSheet} from "../src/pendulum-edit.js";
+import {drawingAnchors} from "../src/drawing-anchors.js";
+import {
+  draftPendulum,
+  bobAngle,
+  placeBob,
+  traceSwing,
+  makePendulum,
+  removePendulumPart,
+  addBob,
+  pendulumSheet,
+} from "../src/pendulum-edit.js";
 import {pendulumLayout} from "../src/pendulum-geometry.js";
 import {apparatusLayout} from "../src/apparatus-geometry.js";
 import type {ApparatusSceneMark} from "../src/apparatus-types.js";
@@ -90,4 +100,29 @@ test("rotating an incident wave moves its crests and trajectory with the attache
   assert.equal(a.trail?.forward.y, -150);
   assert.ok(Math.abs(a.ripple!.crest.x - 25) < 1e-6);
   assert.equal(a.ripple?.path.split("C").length, 9);
+});
+
+test("drawing a tether, reflecting a bob and snapping a launch to its lowest point keep one string length", () => {
+  const mark = draftPendulum(45, 60, -49.9999, 86.6024, 20, 1, 9, false, true);
+  assert.equal(mark.positions[0].angle, -30);
+  const mirrored = placeBob(mark, 30).next;
+  const both = placeBob(mirrored, 0).next;
+  assert.equal(mark.positions.length, 1);
+  assert.equal(both.positions.length, 3);
+  assert.deepEqual(placeBob(both, 0).next, both);
+  const complete = traceSwing(both);
+  assert.equal(complete.arc?.from, "A");
+  assert.equal(complete.arc?.to, mirrored.positions[1].id);
+  assert.deepEqual(traceSwing(complete), both);
+  const poles = drawingAnchors(complete);
+  const bottom = poles.find((q) => q.name === both.positions[2].id + " 추 중심")!;
+  assert(Math.abs(bottom.x) < 1e-7);
+  assert.equal(bottom.y, mark.length);
+  assert.equal(poles.find((q) => q.name === "진자 회전축")?.y, 0);
+  assert.equal(bobAngle(100, 1), 90);
+  assert.notEqual(bobAngle(100, 1, false, true), 90);
+  assert.equal(bobAngle(22, 47, true), 30);
+  const v = draftPendulum(0, 0, 0, 0, 20, 1, 9, true);
+  assert.equal(v.length, 120);
+  assert(v.positions[0].ghost);
 });
