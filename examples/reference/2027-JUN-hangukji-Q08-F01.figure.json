@@ -1,0 +1,306 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 645, "height": 287},
+  "description": "2027-JUN-hangukji-Q08-F01 · 천안·전주의 특징 비교와 예·아니요 응답 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "천안시와 전주시",
+      "x": 2,
+      "y": 3,
+      "width": 318,
+      "height": 282,
+      "level": "city",
+      "view": {"east": 972281.06, "north": 1798348.67, "km": 232.54658, "rotation": 0.018},
+      "strokeWidth": 0.87,
+      "stroke": "#333333",
+      "fontSize": 23.5,
+      "regions": [
+        {
+          "id": "44130",
+          "fill": "#b2b2b2",
+          "label": "(가)",
+          "dx": 53.42,
+          "dy": -25.61,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        },
+        {
+          "id": "52110",
+          "fill": "#b2b2b2",
+          "label": "(나)",
+          "dx": 112.51,
+          "dy": -59.61,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        }
+      ],
+      "provinces": ["30", "36", "44", "52"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 218, "y": 273.6, "km": 50, "fontSize": 17.5, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 1.12,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    },
+    {
+      "type": "flowDiagram",
+      "name": "두 지역의 공통점과 차이점",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "ga",
+          "x": 357.5,
+          "y": 126.25,
+          "width": 51,
+          "height": 201.5,
+          "label": {"text": "(가)"},
+          "corner": 9.69,
+          "fill": "#e5e5e5"
+        },
+        {
+          "id": "na",
+          "x": 610.5,
+          "y": 126.25,
+          "width": 51,
+          "height": 201.5,
+          "label": {"text": "(나)"},
+          "corner": 9.69,
+          "fill": "#e5e5e5"
+        },
+        {"id": "A", "x": 484.20000000000005, "y": 46.4, "width": 99.80000000000001, "height": 41.8, "label": {"text": "A"}},
+        {
+          "id": "B",
+          "x": 484.20000000000005,
+          "y": 99.9,
+          "width": 99.80000000000001,
+          "height": 41.80000000000001,
+          "label": {"text": "B"}
+        },
+        {
+          "id": "C",
+          "x": 484.20000000000005,
+          "y": 152.8,
+          "width": 99.80000000000001,
+          "height": 41.80000000000001,
+          "label": {"text": "C"}
+        },
+        {
+          "id": "D",
+          "x": 484.20000000000005,
+          "y": 205.1,
+          "width": 99.80000000000001,
+          "height": 41.80000000000001,
+          "label": {"text": "D"}
+        }
+      ],
+      "links": [
+        {
+          "id": "A-ga",
+          "to": "ga",
+          "from": "A",
+          "exit": "left",
+          "entry": "right",
+          "entryOffset": -79.85,
+          "strokeWidth": 1.13,
+          "headSize": 11.6,
+          "headWidth": 6.96,
+          "headShape": "notched"
+        },
+        {
+          "id": "A-na",
+          "to": "na",
+          "from": "A",
+          "exit": "right",
+          "entry": "left",
+          "entryOffset": -79.85,
+          "strokeWidth": 1.13,
+          "headSize": 11.6,
+          "headWidth": 6.96,
+          "headShape": "notched"
+        },
+        {
+          "id": "B-ga",
+          "to": "ga",
+          "from": "B",
+          "exit": "left",
+          "entry": "right",
+          "entryOffset": -26.349999999999994,
+          "strokeWidth": 1.13,
+          "headSize": 11.6,
+          "headWidth": 6.96,
+          "headShape": "notched"
+        },
+        {
+          "id": "B-na",
+          "to": "na",
+          "from": "B",
+          "exit": "right",
+          "entry": "left",
+          "entryOffset": -26.349999999999994,
+          "strokeWidth": 1.13,
+          "headSize": 11.6,
+          "headWidth": 6.96,
+          "headShape": "notched",
+          "dash": [2.4747, 1.8306]
+        },
+        {
+          "id": "C-ga",
+          "to": "ga",
+          "from": "C",
+          "exit": "left",
+          "entry": "right",
+          "entryOffset": 26.55000000000001,
+          "strokeWidth": 1.13,
+          "headSize": 11.6,
+          "headWidth": 6.96,
+          "headShape": "notched",
+          "dash": [2.4747, 1.8306]
+        },
+        {
+          "id": "C-na",
+          "to": "na",
+          "from": "C",
+          "exit": "right",
+          "entry": "left",
+          "entryOffset": 26.55000000000001,
+          "strokeWidth": 1.13,
+          "headSize": 11.6,
+          "headWidth": 6.96,
+          "headShape": "notched"
+        },
+        {
+          "id": "D-ga",
+          "to": "ga",
+          "from": "D",
+          "exit": "left",
+          "entry": "right",
+          "entryOffset": 78.85,
+          "strokeWidth": 1.13,
+          "headSize": 11.6,
+          "headWidth": 6.96,
+          "headShape": "notched",
+          "dash": [2.4747, 1.8306]
+        },
+        {
+          "id": "D-na",
+          "to": "na",
+          "from": "D",
+          "exit": "right",
+          "entry": "left",
+          "entryOffset": 78.85,
+          "strokeWidth": 1.13,
+          "headSize": 11.6,
+          "headWidth": 6.96,
+          "headShape": "notched",
+          "dash": [2.4747, 1.8306]
+        }
+      ],
+      "fontSize": 22,
+      "strokeWidth": 0.97
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 365},
+          "y": {"value": 244},
+          "width": {"value": 190.60000000000002},
+          "height": {"value": 32.5},
+          "stroke": {"value": "#0a0a0a"},
+          "strokeWidth": {"value": 0.95},
+          "fill": {"value": "transparent"}
+        }
+      }
+    },
+    {
+      "type": "flowDiagram",
+      "name": "응답 범례",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "yes1",
+          "x": 377.03789473684213,
+          "y": 260.25,
+          "width": 0.20000000000004547,
+          "height": 0.20000000000004547,
+          "label": {"text": ""},
+          "shape": "text"
+        },
+        {
+          "id": "yes2",
+          "x": 414.15473684210525,
+          "y": 260.25,
+          "width": 0.20000000000004547,
+          "height": 0.20000000000004547,
+          "label": {"text": ""},
+          "shape": "text"
+        },
+        {
+          "id": "no1",
+          "x": 453.2778947368421,
+          "y": 260.25,
+          "width": 0.20000000000004547,
+          "height": 0.20000000000004547,
+          "label": {"text": ""},
+          "shape": "text"
+        },
+        {
+          "id": "no2",
+          "x": 489.39157894736843,
+          "y": 260.25,
+          "width": 0.20000000000004547,
+          "height": 0.20000000000004547,
+          "label": {"text": ""},
+          "shape": "text"
+        },
+        {
+          "id": "y",
+          "x": 428.7005263157895,
+          "y": 260.25,
+          "width": 27.085263157894758,
+          "height": 32.5,
+          "label": {"text": "예"},
+          "shape": "text"
+        },
+        {
+          "id": "n",
+          "x": 520.9910526315789,
+          "y": 260.25,
+          "width": 59.186315789473724,
+          "height": 32.5,
+          "label": {"text": "아니요"},
+          "shape": "text"
+        }
+      ],
+      "links": [
+        {
+          "id": "yes1-yes2",
+          "to": "yes2",
+          "from": "yes1",
+          "strokeWidth": 1.15,
+          "headSize": 12.037894736842107,
+          "headWidth": 7.022105263157895,
+          "headShape": "notched"
+        },
+        {
+          "id": "no1-no2",
+          "to": "no2",
+          "from": "no1",
+          "strokeWidth": 1.15,
+          "headSize": 12.037894736842107,
+          "headWidth": 7.022105263157895,
+          "headShape": "notched",
+          "dash": [2.53, 1.7249999999999999]
+        }
+      ],
+      "fontSize": 17.6,
+      "strokeWidth": 1.02
+    }
+  ]
+}

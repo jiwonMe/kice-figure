@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 407},
+  "description": "2025-JUN-hangukji-Q03-F01 · 다섯 시군의 유소년 인구와 학교·공공 도서관 수 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "table",
+      "name": "지역 선정 조건",
+      "x": 8.3,
+      "y": 8.5,
+      "columns": [{"width": 758.3}],
+      "rows": [
+        {
+          "height": 83.1,
+          "cells": [
+            {
+              "text": "〈조건 1〉 (유소년 인구 ≥ 10,000명) And (초·중·고 학교 수 ≥ 60개) And (공공 도서관 수 ≤ 8개)\n〈조건 2〉 〈조건 1〉을 충족한 지역 중 유소년층 인구 비율이 높은 곳을 선택함.",
+              "align": "left",
+              "lineHeight": 34,
+              "padding": 8
+            }
+          ]
+        }
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 1,
+      "fontSize": 19.6,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "text",
+      "name": "* X And Y: X 조건과 Y 조건을 모",
+      "encode": {
+        "update": {
+          "x": {"value": 7},
+          "y": {"value": 106},
+          "text": {"value": "* X And Y: X 조건과 Y 조건을 모두 만족하는 것을 의미함."},
+          "fontSize": {"value": 19.4},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "table",
+      "name": "경남 기초 통계",
+      "x": 8.3,
+      "y": 136.5,
+      "columns": [{"width": 53.2}, {"width": 88.4}, {"width": 87.7}, {"width": 90.0}, {"width": 89.2}],
+      "rows": [
+        {
+          "height": 62.6,
+          "cells": [
+            {"text": "구분", "fill": "#ebebeb"},
+            {"text": "유소년\n인구(명)", "fill": "#ebebeb"},
+            {"text": "유소년층\n인구 비율(%)", "fill": "#ebebeb"},
+            {"text": "초·중·고\n학교 수(개)", "fill": "#ebebeb"},
+            {"text": "공공 도서관\n수(개)", "fill": "#ebebeb"}
+          ]
+        },
+        {"height": 35.4, "cells": ["A", "8,274", "8.1", "42", "4"]},
+        {"height": 35.6, "cells": ["B", "49,118", "13.9", "69", "7"]},
+        {"height": 35.3, "cells": ["C", "73,706", "13.4", "118", "9"]},
+        {"height": 35.7, "cells": ["D", "42,247", "12.0", "92", "8"]},
+        {"height": 35.5, "cells": ["E", "12,362", "11.3", "39", "3"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0.96,
+      "fontSize": 20.3,
+      "padding": 3,
+      "fit": true,
+      "lineHeight": 23
+    },
+    {
+      "type": "text",
+      "name": "(2022)",
+      "encode": {
+        "update": {
+          "x": {"value": 8},
+          "y": {"value": 390.5},
+          "text": {"value": "(2022)"},
+          "fontSize": {"value": 17.2},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 418},
+          "y": {"value": 390.5},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.2},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "밀양·양산·김해·진주·사천",
+      "x": 440,
+      "y": 134,
+      "width": 332,
+      "height": 269,
+      "level": "city",
+      "view": {"east": 1094323.46, "north": 1696739.04, "km": 181.21742, "rotation": 0.1624},
+      "strokeWidth": 0.58,
+      "stroke": "#333333",
+      "fontSize": 23,
+      "regions": [
+        {"id": "48270", "fill": "#b2b2b2", "label": "A", "dx": 5.56, "dy": -2.82},
+        {"id": "48330", "fill": "#b2b2b2", "label": "B", "dx": 1.71, "dy": 2.06},
+        {"id": "48250", "fill": "#b2b2b2", "label": "C", "dx": 4.37, "dy": -0.09},
+        {"id": "48170", "fill": "#b2b2b2", "label": "D", "dx": 5.39, "dy": 3.21},
+        {"id": "48240", "fill": "#b2b2b2", "label": "E", "dx": -13.13, "dy": -0.16}
+      ],
+      "provinces": ["26", "31", "48"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 241, "y": 255, "km": 25, "fontSize": 18, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.7,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    }
+  ]
+}

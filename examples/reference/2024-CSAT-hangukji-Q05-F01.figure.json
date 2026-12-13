@@ -1,0 +1,148 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 440},
+  "description": "2024-CSAT-hangukji-Q05-F01 · 경남 다섯 시군의 연령별 인구 비율과 조건 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "table",
+      "name": "시군 선정 조건",
+      "x": 8.2,
+      "y": 7.3,
+      "columns": [{"width": 758.3}],
+      "rows": [
+        {
+          "height": 110.5,
+          "cells": [
+            {
+              "text": "〈조건 1〉 ‘시(市)’ 단위 행정 구역인 곳\n〈조건 2〉 유소년 인구 비율이 10% 이상인 곳\n〈조건 3〉 〈조건 1〉과 〈조건 2〉를 모두 충족한 지역 중 총부양비가 가장 높은 곳",
+              "align": "left",
+              "lineHeight": 34,
+              "padding": 11
+            }
+          ]
+        }
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 1.1,
+      "fontSize": 21.2,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "text",
+      "name": "〈연령층별 인구 비율〉",
+      "encode": {
+        "update": {
+          "x": {"value": 206},
+          "y": {"value": 153},
+          "text": {"value": "〈연령층별 인구 비율〉"},
+          "fontSize": {"value": 22.7},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(단위 : %)",
+      "encode": {
+        "update": {
+          "x": {"value": 404},
+          "y": {"value": 176},
+          "text": {"value": "(단위 : %)"},
+          "fontSize": {"value": 17.8},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "table",
+      "name": "연령층별 인구 비율",
+      "x": 9.3,
+      "y": 190.1,
+      "columns": [{"width": 66.6}, {"width": 108.7}, {"width": 108.9}, {"width": 108.8}],
+      "rows": [
+        {
+          "height": 43.2,
+          "cells": [
+            {"text": "구분", "fill": "#d6d6d6"},
+            {"text": "0~14세", "fill": "#d6d6d6"},
+            {"text": "15~64세", "fill": "#d6d6d6"},
+            {"text": "65세 이상", "fill": "#d6d6d6"}
+          ]
+        },
+        {"height": 33.8, "cells": [{"text": "A", "fill": "#d6d6d6"}, "12.8", "70.7", "16.5"]},
+        {"height": 34.2, "cells": [{"text": "B", "fill": "#d6d6d6"}, "8.9", "60.5", "30.6"]},
+        {"height": 33.3, "cells": [{"text": "C", "fill": "#d6d6d6"}, "8.4", "61.8", "29.8"]},
+        {"height": 33.5, "cells": [{"text": "D", "fill": "#d6d6d6"}, "8.9", "63.8", "27.3"]},
+        {"height": 35.4, "cells": [{"text": "E", "fill": "#d6d6d6"}, "14.5", "74.4", "11.1"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0.96,
+      "fontSize": 23,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 9},
+          "y": {"value": 420},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 18.4},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 406},
+          "y": {"value": 420},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 18.4},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "진주·고성·창녕·밀양·김해",
+      "x": 440,
+      "y": 151,
+      "width": 332,
+      "height": 281,
+      "level": "city",
+      "view": {"east": 1092996.35, "north": 1695891.36, "km": 176.35455, "rotation": 0.2554},
+      "strokeWidth": 0.58,
+      "stroke": "#333333",
+      "fontSize": 25.5,
+      "regions": [
+        {"id": "48170", "fill": "#b2b2b2", "label": "A", "dx": 4.94, "dy": 1.44},
+        {"id": "48820", "fill": "#b2b2b2", "label": "B", "dx": 1.32, "dy": -1.36},
+        {"id": "48740", "fill": "#b2b2b2", "label": "C", "dx": 1.68, "dy": 8.29},
+        {"id": "48270", "fill": "#b2b2b2", "label": "D", "dx": 5.13, "dy": -2.98},
+        {"id": "48250", "fill": "#b2b2b2", "label": "E", "dx": 4.6, "dy": -2.34}
+      ],
+      "provinces": ["26", "31", "48"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 233, "y": 269, "km": 25, "fontSize": 18.5, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.7,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    }
+  ]
+}

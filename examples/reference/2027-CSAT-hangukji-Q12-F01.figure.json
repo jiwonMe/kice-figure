@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 743, "height": 318},
+  "description": "2027-CSAT-hangukji-Q12-F01 · 영남권 3일 답사 경유지와 후보지 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "table",
+      "name": "영남권 답사 이동 경로",
+      "x": 8.3,
+      "y": 33.1,
+      "columns": [{"width": 68.8}, {"width": 74.4}, {"width": 230.6}, {"width": 74.3}],
+      "rows": [
+        {
+          "height": 36.6,
+          "cells": [{"text": "일정", "rowSpan": 2, "fill": "#e5e5e5"}, {"text": "이동 경로", "colSpan": 3, "fill": "#e5e5e5"}]
+        },
+        {
+          "height": 36.0,
+          "cells": [{"text": "출발지", "fill": "#e5e5e5"}, {"text": "경유지", "fill": "#e5e5e5"}, {"text": "도착지", "fill": "#e5e5e5"}]
+        },
+        {"height": 58.6, "cells": ["1일 차", "(가)", "→ 대구 → 경산 → 청도 →", "(나)"]},
+        {"height": 58.3, "cells": ["2일 차", "(나)", "→ 울산 → 양산 → 김해 →", "(다)"]},
+        {"height": 58.7, "cells": ["3일 차", "(다)", "→ 창녕 → 대구 → 칠곡 →", "(가)"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 1.04,
+      "fontSize": 20.6,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "koreaMap",
+      "name": "답사 후보지",
+      "x": 498,
+      "y": 1,
+      "width": 245,
+      "height": 317,
+      "level": "city",
+      "view": {"east": 1118777.97, "north": 1761702.03, "km": 235.53662},
+      "strokeWidth": 0.58,
+      "stroke": "#333333",
+      "fontSize": 24,
+      "regions": [
+        {"id": "26", "fill": "#b1b1b1"},
+        {"id": "47130", "fill": "#b1b1b1"},
+        {"id": "47170", "fill": "#b1b1b1"},
+        {"id": "47190", "fill": "#b1b1b1"},
+        {"id": "47250", "fill": "#b1b1b1"},
+        {"id": "47730", "fill": "#b1b1b1"},
+        {"id": "47110", "fill": "#b1b1b1"},
+        {"id": "48120", "fill": "#b1b1b1"}
+      ],
+      "provinces": ["26", "27", "31", "47", "48"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 165.5, "y": 291, "km": 25, "fontSize": 18, "strokeWidth": 1.69},
+      "insets": [
+        {"area": "ulleung", "x": 205.0, "y": 8.0, "width": 29, "height": 29, "padding": 7.83},
+        {"area": "dokdo", "x": 217.47, "y": 37.0, "width": 16.53, "height": 16.53, "padding": 6.81}
+      ],
+      "detail": 0.22,
+      "islandMinKm2": 1.94,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 687, "height": 218},
+  "description": "2023-CSAT-hangukji-Q14-F01 · 경상남도 두 시군의 인구·경지 면적과 제조업 사업체 수 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "table",
+      "name": "두 시군의 통계",
+      "x": 8.5,
+      "y": 7.3,
+      "columns": [{"width": 195.2}, {"width": 89.2}, {"width": 89.4}],
+      "rows": [
+        {"height": 44.0, "cells": ["구분", "(가)", "(나)"]},
+        {"height": 43.8, "cells": ["인구(명)", "33,579", "347,221"]},
+        {"height": 43.9, "cells": ["경지 면적(ha)", "6,575", "2,443"]},
+        {"height": 43.7, "cells": ["제조업 사업체 수(개)", "374", "4,373"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 1.16,
+      "fontSize": 21,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "text",
+      "name": "(2019)",
+      "encode": {
+        "update": {
+          "x": {"value": 8},
+          "y": {"value": 198},
+          "text": {"value": "(2019)"},
+          "fontSize": {"value": 17.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 384},
+          "y": {"value": 198},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.5},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "산청군과 양산시",
+      "x": 420,
+      "y": 5,
+      "width": 265,
+      "height": 206,
+      "level": "city",
+      "view": {"east": 1101907.53, "north": 1698068.33, "km": 196.46898, "rotation": 0.3318},
+      "strokeWidth": 0.58,
+      "stroke": "#333333",
+      "fontSize": 24,
+      "regions": [{"id": "48860", "fill": "#b2b2b2"}, {"id": "48330", "fill": "#b2b2b2"}],
+      "provinces": ["26", "31", "48"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 160, "y": 189, "km": 50, "fontSize": 18, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 1.15,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    }
+  ]
+}

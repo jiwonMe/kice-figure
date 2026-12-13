@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 763, "height": 293},
+  "description": "2025-JUN-hangukji-Q18-F01 · 경상도의 명칭, 원자력 발전소와 역사 마을 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "table",
+      "name": "도시의 특징",
+      "x": 9.8,
+      "y": 37,
+      "columns": [{"width": 431.1}],
+      "rows": [
+        {
+          "height": 220.6,
+          "cells": [
+            {
+              "text": "• (가)와 (나)의 지명 첫 글자는 ‘경상도’라는\n   명칭의 유래가 되었다.\n\n• (나)와 (다)에는 원자력 발전소가 입지해\n   있다.\n\n• (다)와 (라)에는 유네스코 세계 유산에 등재\n   된 역사 마을이 있다.",
+              "align": "left",
+              "padding": 16,
+              "lineHeight": 24
+            }
+          ]
+        }
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 1.15,
+      "fontSize": 21.1,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "koreaMap",
+      "name": "상주·안동·울진·경주",
+      "x": 458,
+      "y": 3,
+      "width": 304,
+      "height": 287,
+      "level": "city",
+      "view": {"east": 1126572.73, "north": 1814532.72, "km": 205.0898, "rotation": 0.3495},
+      "strokeWidth": 0.58,
+      "stroke": "#333333",
+      "fontSize": 23,
+      "regions": [
+        {"id": "47250", "fill": "#b2b2b2", "label": "A", "dx": -2.93, "dy": -2.25},
+        {"id": "47170", "fill": "#b2b2b2", "label": "B", "dx": -6.28, "dy": -0.06},
+        {"id": "47930", "fill": "#b2b2b2", "label": "C", "dx": -0.08, "dy": 1.5},
+        {"id": "47130", "fill": "#b2b2b2", "label": "D", "dx": 0.18, "dy": 0.61}
+      ],
+      "provinces": ["27", "47"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 219.39999999999998, "y": 279.6, "km": 25, "fontSize": 18, "strokeWidth": 1.69},
+      "insets": [
+        {"area": "ulleung", "x": 234.0, "y": 15.0, "width": 44, "height": 44, "padding": 11.88},
+        {"area": "dokdo", "x": 252.92, "y": 59.0, "width": 25.08, "height": 25.08, "padding": 10.34}
+      ],
+      "detail": 0.22,
+      "islandMinKm2": 0.96,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    }
+  ]
+}
