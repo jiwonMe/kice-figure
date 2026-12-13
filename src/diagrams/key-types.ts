@@ -1,3 +1,4 @@
+import type {InkPattern} from "../drawing/pattern-motifs.js";
 import type {DiagramAnnotation, DiagramPoint} from "../graphics/diagram-types.js";
 export type LegendSymbol =
   | "dot"
@@ -5,6 +6,8 @@ export type LegendSymbol =
   | "plus"
   | "circle"
   | "square"
+  | "swatch"
+  | "star"
   | "diamond"
   | "triangle"
   | "line"
@@ -19,8 +22,11 @@ export interface SymbolEntry {
   symbol: LegendSymbol;
   text: string;
   size?: number;
+  height?: number;
+  pattern?: InkPattern;
   strokeWidth?: number;
   fill?: string;
+  stroke?: string;
   dash?: number[];
   fontSize?: number;
   /** Optional math at the start of the description, such as an italic plane name. */
@@ -40,5 +46,7 @@ export interface SymbolLegendMark extends DiagramPoint {
   separator?: string;
   separatorAt?: number;
   horizontal?: boolean;
+  title?: string;
+  frame?: {paddingX?: number; paddingY?: number; fill?: string; strokeWidth?: number};
   annotations?: DiagramAnnotation[];
 }

@@ -1,3 +1,4 @@
+import { PatternFields } from '../drawing/PatternFields'
 import { Plus, ArrowUp, ArrowDown, Trash2 } from 'lucide-react'
 import { Toggle } from 'dialkit'
 import type { SymbolLegendMark } from '../../src/diagrams/key-types'
@@ -9,7 +10,8 @@ import { Section } from '../properties/PropertyControls'
 
 export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
   const { mark: m, base, update, focusPart, selectPart, dataTab } = props
-  const { num, text, toggle, set, choose, clear } = controls(props)
+  const fields = controls(props)
+  const { num, text, toggle, set, choose, clear } = fields
   const { fs, rows, spacing, indent, separatorAt, leading } = keyLayout(m)
   const key = focusPart && keyPart(m, focusPart) ? focusPart : 'legend'
   const { i, kind } = keyPart(m, key)!
@@ -56,7 +58,18 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
           {choose([...p, 'symbol'], '기호', legendSymbols)}
           {text([...p, 'prefix'], '앞쪽 수식')}
           {text([...p, 'text'], '설명')}
-          {num([...p, 'size'], '기호 크기', symbol, 0.1, 150)}
+          {num([...p, 'size'], e.symbol === 'swatch' ? '견본 너비' : '기호 크기', symbol, 0.1, 150)}
+          {e.symbol === 'swatch' && (
+            <>
+              {num([...p, 'height'], '견본 높이', rows[i].symbolHeight, 0.1, 160)}
+              <PatternFields
+                fields={fields}
+                path={[...p, 'pattern']}
+                value={e.pattern}
+                radius={Math.hypot(symbol, rows[i].symbolHeight) / 2}
+              />
+            </>
+          )}
           {num([...p, 'fontSize'], '설명 크기', fs, 1, 120)}
           {e.prefix && num([...p, 'mathSize'], '수식 크기', e.fontSize ?? fs, 1, 120)}
           {e.symbol !== 'dot' &&
@@ -64,12 +77,15 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
               [...p, 'strokeWidth'],
               '선 굵기',
               m.strokeWidth ?? (e.symbol === 'cross' ? symbol * 0.125 : 1.1),
-              0.1,
+              0,
               20,
             )}
-          {['dot', 'triangle', 'square', 'diamond', 'circle', 'into', 'out'].includes(e.symbol) &&
-            text([...p, 'fill'], '채움색', e.symbol === 'dot' ? 'black' : 'white')}
-          {['line', 'triangle', 'square', 'diamond'].includes(e.symbol) && (
+          {['line', 'swatch', 'square', 'star', 'triangle', 'circle', 'diamond'].includes(e.symbol) &&
+            text([...p, 'stroke'], '선 색', 'black')}
+          {['dot', 'swatch', 'star', 'triangle', 'square', 'diamond', 'circle', 'into', 'out'].includes(
+            e.symbol,
+          ) && text([...p, 'fill'], '채움색', e.symbol === 'dot' ? 'black' : 'white')}
+          {['line', 'swatch', 'star', 'circle', 'triangle', 'square', 'diamond'].includes(e.symbol) && (
             <Toggle
               label="점선"
               checked={!!e.dash}
@@ -100,7 +116,21 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
         <p className="science-help">
           설명을 끌어 전체를 이동하거나, 기호 옆의 점 여섯 개를 끌어 순서를 조절하세요.
         </p>
+        {text(['title'], '범례 제목')}
         {toggle(['horizontal'], '가로로 나열')}
+        <Toggle
+          label="범례 테두리"
+          checked={!!m.frame}
+          onChange={(v) => (v ? set(['frame'], {}) : clear(['frame']))}
+        />
+        {m.frame && (
+          <>
+            {num(['frame', 'paddingX'], '좌우 여백', fs * 0.45, 0, 160)}
+            {num(['frame', 'paddingY'], '상하 여백', fs * 0.35, 0, 160)}
+            {num(['frame', 'strokeWidth'], '테두리 굵기', m.strokeWidth ?? 1, 0, 20)}
+            {text(['frame', 'fill'], '배경색', 'white')}
+          </>
+        )}
         {num(['spacing'], '항목 간격', spacing, 0, 300)}
         {num(['indent'], '설명 들여쓰기', indent, 0.1, 400)}
         {text(['separator'], '구분자', ':')}

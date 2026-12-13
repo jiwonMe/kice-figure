@@ -1,3 +1,4 @@
+import {inkPattern} from "../graphics/diagram-pattern.js";
 import {rippleGeometry} from "../drawing/ripple.js";
 import {DiagramPainter} from "../graphics/diagram.js";
 import {curvedArrow} from "../graphics/diagram-guides.js";
@@ -7,16 +8,39 @@ import {polygon, polyline} from "../graphics/projected.js";
 
 export function symbolLegend(m: SymbolLegendMark) {
   const p = new DiagramPainter(m.strokeWidth ?? 1.26);
-  const {rows, indent, separator, separatorAt, leading} = keyLayout(m);
-  for (const {entry: e, x, y, lines, symbol, size, mathSize, prefixWidth} of rows) {
+  const {rows, indent, separator, separatorAt, leading, box, title, fs} = keyLayout(m);
+  if (m.frame)
+    p.rect(box.x, box.y, box.width, box.height, m.frame.strokeWidth ?? m.strokeWidth ?? 1, m.frame.fill ?? "white");
+  if (title && m.title) p.text(title.x, title.y, m.title, {fontSize: fs}, m, "title");
+  for (const {entry: e, x, y, lines, symbol, symbolHeight, size, mathSize, prefixWidth} of rows) {
     const r = symbol / 2,
       sw = e.strokeWidth ?? m.strokeWidth ?? (e.symbol === "cross" ? r * 0.25 : 1.1);
     const at = (u: number, v: number) => ({x: x + u * r, y: y + v * r});
-    const path = (d: string) => p.path(d, sw, e.fill, "black", undefined, e.dash);
+    const path = (d: string) => p.path(d, sw, e.fill, e.stroke ?? "black", undefined, e.dash);
     switch (e.symbol) {
       case "dot":
         p.circle(x, y, r, 0, e.fill ?? "black");
         break;
+      case "swatch": {
+        const d = polygon(
+          {x: x - r, y: y - symbolHeight / 2},
+          {x: x + r, y: y - symbolHeight / 2},
+          {x: x + r, y: y + symbolHeight / 2},
+          {x: x - r, y: y + symbolHeight / 2},
+        );
+        path(d);
+        if (e.pattern) inkPattern(p, d, e.pattern, {x, y}, Math.hypot(r, symbolHeight / 2));
+        break;
+      }
+      case "star": {
+        const vertices = Array.from({length: 10}, (_, i) => {
+          const angle = (i * Math.PI) / 5 - Math.PI / 2,
+            k = i % 2 ? 0.425 : 1;
+          return at(k * Math.cos(angle), k * Math.sin(angle));
+        });
+        path(polygon(...vertices));
+        break;
+      }
       case "square":
         path(polygon(at(-1, -1), at(1, -1), at(1, 1), at(-1, 1)));
         break;
@@ -46,7 +70,34 @@ export function symbolLegend(m: SymbolLegendMark) {
         p.line(x, y - r, x, y + r, sw);
         break;
       default: {
-        if (e.symbol !== "cross") p.circle(x, y, r, sw, e.fill);
+        if (e.symbol !== "cross") {
+          if (e.dash)
+            p.path(
+              "M" +
+                (x - r) +
+                "," +
+                y +
+                "a" +
+                r +
+                "," +
+                r +
+                " 0 1,0 " +
+                2 * r +
+                ",0a" +
+                r +
+                "," +
+                r +
+                " 0 1,0 " +
+                -2 * r +
+                ",0Z",
+              sw,
+              e.fill,
+              e.stroke ?? "black",
+              undefined,
+              e.dash,
+            );
+          else p.circle(x, y, r, sw, e.fill, e.stroke);
+        }
         if (e.symbol === "out") p.circle(x, y, r * 0.335, 0, "black");
         if (e.symbol === "cross" || e.symbol === "into") {
           const d = r * (e.symbol === "cross" ? 1 : 0.6);

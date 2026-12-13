@@ -1,4 +1,16 @@
-import {annotations, base, flag, id, layout, list, number, object, positive, text} from "../diagram-schema.js";
+import {
+  inkPattern,
+  annotations,
+  base,
+  flag,
+  id,
+  layout,
+  list,
+  number,
+  object,
+  positive,
+  text,
+} from "../diagram-schema.js";
 import {legendSymbols} from "../../../src/diagrams/key-geometry.js";
 
 const entry = object(
@@ -7,7 +19,10 @@ const entry = object(
     symbol: {enum: Object.keys(legendSymbols)},
     text,
     size: positive,
-    strokeWidth: positive,
+    height: positive,
+    pattern: inkPattern,
+    strokeWidth: {...number, minimum: 0},
+    stroke: id,
     dash: list(positive, 1),
     fill: id,
     prefix: text,
@@ -27,6 +42,13 @@ export const symbolLegend = object(
     separator: text,
     separatorAt: number,
     horizontal: flag,
+    title: text,
+    frame: object({
+      paddingX: {...number, minimum: 0},
+      paddingY: {...number, minimum: 0},
+      fill: id,
+      strokeWidth: {...number, minimum: 0},
+    }),
     annotations,
   },
   [...base, "entries"],

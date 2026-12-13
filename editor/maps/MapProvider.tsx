@@ -7,6 +7,7 @@ const Studio = lazy(() => import('./MapStudio'))
 type Session = { initial: MapMark; apply: (map: MapMark) => void; creating?: boolean }
 type MapActions = {
   edit: (map: MapMark, path: Path, update: Update) => void
+  legend: (map: MapMark) => void
   start: (kind: MapMark['type']) => void
 }
 const MapContext = createContext<MapActions | undefined>(undefined)
@@ -15,15 +16,18 @@ export function MapProvider({
   children,
   create,
   add,
+  legend,
 }: {
   children: ReactNode
   create: (kind: MapMark['type']) => MapMark | undefined
   add: (map: MapMark) => void
+  legend: MapActions['legend']
 }) {
   const [session, set] = useState<Session>()
   return (
     <MapContext.Provider
       value={{
+        legend,
         edit: (initial, path, update) => set({ initial, apply: (map) => update([[path, map]]) }),
         start: (kind) => {
           const initial = create(kind)

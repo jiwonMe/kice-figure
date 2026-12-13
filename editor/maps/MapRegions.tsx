@@ -1,7 +1,7 @@
 import { changeLevel, changeScope, koreaGroups, areaName } from '../../src/maps/korea-edit'
 import { useState } from 'react'
 import { ColorControl, Slider, Toggle } from 'dialkit'
-import { MapPinned, Trash2 } from 'lucide-react'
+import { MapPinned, Trash2, ListTree } from 'lucide-react'
 import { useMaps } from './MapProvider'
 import { countries } from '../../src/maps/map-places'
 import { Button } from '../components/ui/button'
@@ -45,7 +45,13 @@ export function MapLaunch({ map, base, update }: Props) {
         <MapPinned />
         지도 편집
       </Button>
-      <small className="text-muted-foreground">지도를 더블클릭해 지역 선택 · 기호 배치 · 음영 지정</small>
+      <Button size="sm" variant="outline" className="w-full" onClick={() => maps.legend(map)}>
+        <ListTree />
+        범례 만들기
+      </Button>
+      <small className="text-muted-foreground">
+        지도를 더블클릭해 편집하세요. 범례는 현재 색과 기호를 복사한 독립 레이어입니다.
+      </small>
     </>
   )
 }

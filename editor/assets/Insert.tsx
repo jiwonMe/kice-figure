@@ -86,6 +86,7 @@ const pieces = Object.fromEntries(
 const items: Record<Kind, [string, LucideIcon, string]> = {
   ...pieces,
   worldMap: ['세계지도', Globe2, '지도 국가 지리 worldMap'],
+  mapLegend: ['지도 범례', ListTree, '기호 색상 채움 음영 무늬 범례 설명 상자 mapLegend'],
   koreaMap: ['한국지도', MapPinned, '행정구역 시도 시군구 지리 koreaMap'],
   bars: ['막대그래프', ChartColumn, '차트 barSeries'],
   lineChart: ['꺾은선그래프', ChartLine, '차트 선 그래프 plotSeries'],

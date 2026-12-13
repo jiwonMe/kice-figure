@@ -5,7 +5,7 @@ import { round, type Path } from '../model'
 import type { Handle, Drag } from '../canvas/gizmo'
 
 export function keyHandles(m: SymbolLegendMark, base: Path) {
-  const { rows, indent, spacing, separatorAt, separator } = keyLayout(m)
+  const { rows, box, fs, indent, spacing, separatorAt, separator } = keyLayout(m)
   const move: Drag = (x, y) => [
     [[...base, 'x'], round(m.x + x)],
     [[...base, 'y'], round(m.y + y)],
@@ -62,6 +62,17 @@ export function keyHandles(m: SymbolLegendMark, base: Path) {
       visual: { kind: 'deviceEdge', angle: 180, value: symbol },
       drag: (dx) => [[[...base, 'entries', i, 'size'], Math.max(0.1, round(symbol - 2 * dx))]],
     })
+    if (e.symbol === 'swatch')
+      details.push({
+        x,
+        y: y + r.symbolHeight / 2,
+        focus,
+        showFor,
+        cursor: 'ns-resize',
+        label: name + '견본 높이',
+        visual: { kind: 'deviceEdge', angle: 90, value: r.symbolHeight },
+        drag: (_dx, dy) => [[[...base, 'entries', i, 'height'], Math.max(0.1, round(r.symbolHeight + 2 * dy))]],
+      })
     details.push({
       x: x + indent,
       y: midY - h / 2,
@@ -94,6 +105,30 @@ export function keyHandles(m: SymbolLegendMark, base: Path) {
         visual: { kind: 'deviceEdge', angle: horizontal ? 0 : 90, value: spacing },
         drag: (a, b) => [[[...base, 'spacing'], Math.max(0, round(spacing + (horizontal ? a : b) / i))]],
       })
+  }
+  if (m.frame) {
+    const px = m.frame.paddingX ?? fs * 0.45,
+      py = m.frame.paddingY ?? fs * 0.35
+    details.push(
+      {
+        x: box.x + box.width,
+        y: box.y + box.height / 2,
+        focus: 'legend',
+        cursor: 'ew-resize',
+        label: '범례 좌우 여백',
+        visual: { kind: 'deviceEdge', angle: 0, value: px },
+        drag: (dx) => [[[...base, 'frame', 'paddingX'], Math.max(0, round(px + dx))]],
+      },
+      {
+        x: box.x + box.width / 2,
+        y: box.y,
+        focus: 'legend',
+        cursor: 'ns-resize',
+        label: '범례 상하 여백',
+        visual: { kind: 'deviceEdge', angle: 270, value: py },
+        drag: (_dx, dy) => [[[...base, 'frame', 'paddingY'], Math.max(0, round(py - dy))]],
+      },
+    )
   }
   return [...out, ...details]
 }

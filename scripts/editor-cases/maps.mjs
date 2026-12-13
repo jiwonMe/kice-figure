@@ -43,6 +43,30 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapKey({page, wait, insert, drag, get, h, shot, fresh, last}) {
+    await insert("지도 범례");
+    const key = await get();
+    assert.equal(key.type, "symbolLegend");
+    assert.equal(key.entries[0].symbol, "swatch");
+    await drag(h("범례 좌우 여백"), 8, 0);
+    assert.ok((await get()).frame.paddingX > 10);
+    await drag(h("K1 색·무늬 견본 순서"), 0, 34);
+    assert.equal((await get()).entries[1].id, "K1");
+    await drag(h("K1 견본 높이"), 0, 7);
+    assert.ok((await get()).entries[1].height > key.entries[0].height);
+    await shot("map-key");
+    await fresh();
+    await startMap(page, "세계 지도");
+    await choose(page, "도시");
+    await find(page, "Tokyo");
+    await choose(page, "별 기호");
+    await result(page);
+    await button(page, "범례 만들기").first().click();
+    await wait(400);
+    assert.equal((await get()).type, "worldMap");
+    assert.equal((await last()).entries[0].symbol, "star");
+    await shot("map-key-auto");
+  },
   async mapWater({page, get, shot, wait}) {
     await startMap(page, "세계 지도");
     await input(page, "세계 지도 범위").selectOption({label: "동아시아"});

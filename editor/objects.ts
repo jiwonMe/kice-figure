@@ -1,3 +1,4 @@
+import {makeMapLegend} from '../src/maps/map-key'
 import {makeStrata} from '../src/earth/strata-edit'
 import {makeTrajectory} from '../src/physics/mechanics/trajectory-edit'
 import {makeNumberLine} from '../src/charts/number-line-edit'
@@ -42,6 +43,7 @@ export type ObjectKind =
   | 'lineChart'
   | 'scatter'
   | 'divisionTree'
+  | 'mapLegend'
   | 'flowCycle'
   | 'stepPlot'
   | 'beakers'
@@ -347,6 +349,7 @@ export function createObject(
     case 'cladogram':
       return makeClade(cx,cy,unit)
     case 'divisionTree':return makeDivision(cx,cy,unit)
+    case 'mapLegend':return makeMapLegend(cx,cy,unit)
     case 'flowCycle':return makeFlowCycle(cx,cy,unit)
     case 'flowDiagram':
       return makeFlow(cx,cy,unit)

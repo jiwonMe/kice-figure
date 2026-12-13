@@ -28,6 +28,7 @@ import { useSelection } from './canvas/useSelection'
 import { MultiInspector, SelectionMenu } from './canvas/SelectionTools'
 import { type Selection } from './canvas/selection'
 import { useMapEdit } from './maps/useMapEdit'
+import { legendForMap } from '../src/maps/map-key'
 import { MapProvider } from './maps/MapProvider'
 import { createObject, type Insert } from './objects'
 import { InsertDialog } from './assets/Insert'
@@ -677,6 +678,9 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   )
   return (
     <MapProvider
+      legend={(map) => {
+        if (state) add(legendForMap(map, state.drawing))
+      }}
       create={(kind) => {
         if (!state) return
         const mark = createObject(kind, state.drawing, state.doc.marks?.length ?? 0)

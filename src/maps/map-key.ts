@@ -1,0 +1,125 @@
+import {keyLayout} from "../diagrams/key-geometry.js";
+import type {SymbolEntry, SymbolLegendMark} from "../diagrams/key-types.js";
+import type {MapObject} from "./map-places.js";
+import {binLabel} from "./map-regions.js";
+
+type Sample = Omit<SymbolEntry, "id" | "text">;
+function patch(fill: string, unit: number): Sample {
+  return {symbol: "swatch", size: 24 * unit, height: 14 * unit, strokeWidth: 0.85 * unit, fill};
+}
+
+export function makeMapLegend(cx: number, cy: number, unit = 1, entries?: SymbolEntry[]): SymbolLegendMark {
+  const legend: SymbolLegendMark = {
+    type: "symbolLegend",
+    name: "지도 범례",
+    x: 0,
+    y: 0,
+    separator: "",
+    indent: 20 * unit,
+    fontSize: 16 * unit,
+    spacing: 6 * unit,
+    frame: {fill: "white", strokeWidth: 0.85 * unit},
+    entries: entries?.length
+      ? entries
+      : [
+          {id: "K1", ...patch("#969696", unit), text: "상위 지역"},
+          {id: "K2", ...patch("#e4e4e4", unit), text: "하위 지역"},
+        ],
+  };
+  const {box} = keyLayout(legend);
+  return {...legend, x: cx - box.x - box.width / 2, y: cy - box.y - box.height / 2};
+}
+
+// Build an independent, editable key. Never put a region's answer or a place name
+// in a new legend. Only the examiner's explicit class captions are copied.
+function samples(m: MapObject, unit: number) {
+  const rows: SymbolEntry[] = [];
+  const seen = new Set<string>(),
+    counts = new Map<string, number>();
+  function add(item: Sample, category: string, caption?: string) {
+    const key = JSON.stringify(item);
+    if (!caption && seen.has(key)) return;
+    seen.add(key);
+    const rank = (counts.get(category) ?? 0) + 1;
+    counts.set(category, rank);
+    rows.push({id: "K" + (rows.length + 1), ...item, text: caption ?? category + " " + rank});
+  }
+  const classes = m.classes;
+  if (classes)
+    classes.colors.forEach((fill, i) =>
+      add(patch(fill, unit), "지역", classes.legend?.labels?.[i] ?? binLabel(classes.breaks, i)),
+    );
+  const regions = (m.type === "worldMap" ? m.countries : m.regions) ?? [];
+  for (const r of regions) {
+    if (r.fill) add(patch(r.fill, unit), "지역");
+    if (r.radius) add({symbol: "dot", size: r.radius * 2, fill: r.symbolFill ?? "#111111"}, "지점");
+  }
+  if (m.type === "worldMap") {
+    const ink = m.stroke ?? "#111111";
+    for (const p of m.pins ?? []) {
+      const {symbol = "dot", radius = 5, area} = p;
+      if (area) {
+        const edge = area.edge ?? "dashed";
+        add(
+          {
+            symbol: "circle",
+            size: 14 * unit,
+            fill: p.fill ?? (edge === "soft" ? "#777777" : "transparent"),
+            stroke: ink,
+            strokeWidth: edge === "none" || edge === "soft" ? 0 : (p.strokeWidth ?? 1.8),
+            ...(edge === "dashed" && {dash: [5 * unit, 3 * unit]}),
+          },
+          "분포",
+        );
+      } else if (symbol !== "none") {
+        const fill = p.fill ?? (symbol === "ring" ? "white" : ink);
+        const sw = p.strokeWidth ?? (symbol === "ring" ? 1.2 : 0);
+        const size = 2 * radius * (symbol === "square" ? Math.SQRT1_2 : 1);
+        add(
+          symbol === "dot" && !sw
+            ? {symbol, size, fill}
+            : {
+                symbol: symbol === "ring" || symbol === "dot" ? "circle" : symbol,
+                size,
+                fill,
+                stroke: ink,
+                strokeWidth: sw,
+              },
+          "지점",
+        );
+      }
+    }
+    for (const row of m.routes ?? [])
+      add({symbol: "line", size: 24 * unit, strokeWidth: row.strokeWidth ?? 1.5, stroke: row.stroke ?? ink}, "경로");
+  }
+  return rows;
+}
+
+type Page = {width: number; height: number};
+export function legendForMap(m: MapObject, page: Page) {
+  const unit = Math.min(page.width / 660, page.height / 353);
+  let legend = makeMapLegend(0, 0, unit, samples(m, unit));
+  const gap = 8 * unit;
+  // If the map spans the page, try a single line below it before
+  // falling back to the lower right inside the frame.
+  const fits = (x: number, y: number, w: number, h: number) =>
+    x >= 0 && y >= 0 && x + w <= page.width && y + h <= page.height;
+  for (const horizontal of [false, true]) {
+    const {box: b} = keyLayout({...legend, horizontal});
+    const candidates = [
+      [m.x + m.width + gap, m.y],
+      [m.x + (m.width - b.width) / 2, m.y + m.height + gap],
+      [m.x - gap - b.width, m.y],
+      [m.x + (m.width - b.width) / 2, m.y - b.height - gap],
+    ];
+    for (const [x, y] of candidates)
+      if (fits(x, y, b.width, b.height)) return {...legend, horizontal, x: x - b.x, y: y - b.y};
+  }
+  const {box: b} = keyLayout(legend);
+  const edge = (u: number, v: number, size: number) => Math.max(0, Math.min(u, v) - gap - size);
+  return {
+    ...legend,
+    x: edge(m.x + m.width, page.width, b.width) - b.x,
+    y: edge(m.y + m.height, page.height, b.height) - b.y,
+  };
+}
