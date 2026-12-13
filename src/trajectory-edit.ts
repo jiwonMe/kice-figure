@@ -10,6 +10,7 @@ export const symbolNames: Record<TrajectorySymbol, string> = {
   ball: "공",
   outline: "빈 원",
   ghost: "점선 원",
+  direction: "진행 방향",
   dot: "위치점",
   none: "표시 없음",
 };
@@ -90,8 +91,8 @@ export function removeTrajectoryPart(m: Motion, key: string): Motion {
   return {...m, points};
 }
 export function setArcMode(a: TrajectoryArc, mode: NonNullable<TrajectoryArc["mode"]>): TrajectoryArc {
-  const b = mode === "free" ? a : {...a, mode};
-  const {rise, sway} = trajectoryArc(b);
+  const current = trajectoryArc(a);
+  const {rise, sway} = trajectoryArc({...a, mode, rise: current.rise, sway: current.sway});
   return {...a, mode, rise, sway};
 }
 /** Coincident endpoints form a junction. Control-drag moves just this branch. */
@@ -117,7 +118,14 @@ export function addTimePoint(
   const points = m.points?.slice() ?? [];
   const active = trajectoryArc(m.arcs.find((a) => a.id === arc)!);
   const num = (v: TrajectoryPoint["at"]) => (v === "peak" ? active.peak : v);
-  let j = points.findIndex((p) => p.arc === arc && Math.abs(num(at) - num(p.at)) < 1e-6);
+  // A direction marker can pass through an occupied time without
+  // replacing a body, its formatting or its attached velocity arrow.
+  let j = points.findIndex(
+    (p) =>
+      (kind === "vector" || (kind === "direction") === (p.kind === "direction")) &&
+      p.arc === arc &&
+      Math.abs(num(at) - num(p.at)) < 1e-6,
+  );
   if (j < 0) {
     j = points.length;
     points.push({arc, at, kind: "none"});
@@ -133,10 +141,14 @@ export function addTimePoint(
     };
   else {
     points[j] = {...point, kind, at};
+    if (kind === "direction" && backwards) points[j].reverse = true;
+    else delete points[j].reverse;
     if (point.kind !== kind) {
       delete points[j].fill;
       delete points[j].dash;
       delete points[j].radius;
+      delete points[j].center;
+      delete points[j].strokeWidth;
     }
   }
   return {mark: {...m, points}, key: (kind === "vector" ? "vectors:" : "points:") + j};

@@ -18,7 +18,18 @@ export function TrajectoryGrip({ shape: s, z }: { shape: TrajectoryShape; z: num
           <g transform={'translate(0 ' + dy + ')'}>
             <circle r={12} className="handle-target" />
             <circle r={8.5} className="control-surface" />
-            <path className="glyph-line" d="M-3,-1L0,-4L3,-1M-3,1L0,4L3,1" />
+            {s.axis === 'xy' ? (
+              <path
+                className="glyph-line"
+                d="M0,-5V5M-5,0H5M-1.6,-3.2L0,-5L1.6,-3.2M3.2,-1.6L5,0L3.2,1.6M1.6,3.2L0,5L-1.6,3.2M-3.2,1.6L-5,0L-3.2,-1.6"
+              />
+            ) : (
+              <path
+                transform={s.axis === 'x' ? 'rotate(90)' : undefined}
+                className="glyph-line"
+                d="M-3,-1L0,-4L3,-1M-3,1L0,4L3,1"
+              />
+            )}
           </g>
         </>
       )
@@ -46,7 +57,11 @@ export function TrajectoryGrip({ shape: s, z }: { shape: TrajectoryShape; z: num
       return (
         <g transform={'rotate(' + -s.angle + ')'}>
           <circle r={Math.max(10, r)} className="handle-target" />
-          <circle r={r} className="part-outline" />
+          {s.heading ? (
+            <path className="part-outline" d={`M${r},0L${-r},${-r * 0.8}L${-r * 0.5},0L${-r},${r * 0.8}Z`} />
+          ) : (
+            <circle r={r} className="part-outline" />
+          )}
           <path className="part-detail part-guide" d={`M${-r - 26},0H${r + 26}`} />
           <g className="part-detail">
             <path className="part-line" d={`M${-r - 4},-3l-3,3 3,3 M${r + 4},-3l3,3 -3,3`} />
@@ -56,7 +71,12 @@ export function TrajectoryGrip({ shape: s, z }: { shape: TrajectoryShape; z: num
       )
     }
     case 'timeRadius':
-      return <TrackGrip angle={45} />
+      return (
+        <>
+          <line className="part-guide" x2={13} y2={13} />
+          <TrackGrip x={13} y={13} angle={45} />
+        </>
+      )
     case 'timeVector':
       return (
         <g transform={'rotate(' + -s.angle + ')'}>

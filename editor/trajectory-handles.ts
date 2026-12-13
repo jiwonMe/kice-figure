@@ -81,20 +81,31 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
         },
       })
     }
+    const axis = c.fixedRise === undefined ? 'y' : c.fixedSway === undefined ? 'x' : 'xy'
     ends.push({
       ...middle,
       focus,
-      label: name + ' 높이',
-      cursor: 'ns-resize',
-      visual: { kind: 'timeHeight', rise, sway, radius: radius(0.5) },
+      label: name + (axis === 'x' ? ' 좌우 휨' : axis === 'xy' ? ' 자유 곡선으로 변경' : ' 높이'),
+      cursor: axis === 'x' ? 'ew-resize' : axis === 'y' ? 'ns-resize' : 'move',
+      visual: { kind: 'timeHeight', rise, sway, radius: radius(0.5), axis },
       drag: (x, y, shift, free) => {
-        const value = rise - y,
-          snap = (v: number) => (shift ? Math.round(v / 5) * 5 : round(v))
-        return [[p, { ...arc, mode: 'free', rise: snap(value), sway: free ? snap(sway + x) : sway }]]
+        const snap = (v: number) => (shift ? Math.round(v / 5) * 5 : round(v))
+        const mode = free || axis === 'xy' ? 'free' : arc.mode
+        return [
+          [
+            p,
+            {
+              ...arc,
+              ...(mode && { mode }),
+              rise: free || axis !== 'x' ? snap(rise - y) : rise,
+              sway: free || axis !== 'y' ? snap(sway + x) : sway,
+            },
+          ],
+        ]
       },
     })
   }
-  for (const { p, i, curve, time, anchor, phi, radius, arrow, labelDy } of points) {
+  for (const { p, i, curve, time, anchor, phi, radius, arrow, labelDy, heading } of points) {
     const focus = 'points:' + i,
       field = [...base, 'points', i],
       name = '위치 ' + (i + 1)
@@ -104,9 +115,16 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
     dots.push({
       ...anchor,
       focus,
-      label: name + ' 시각',
+      label: name + (heading ? ' 진행 방향' : ' 시각'),
       cursor: 'grab',
-      visual: { kind: 'timeSample', time, radius, angle: phi, peak: p.at === 'peak' },
+      visual: {
+        kind: 'timeSample',
+        time,
+        radius,
+        angle: heading?.angle ?? phi,
+        peak: p.at === 'peak',
+        heading: !!heading,
+      },
       drag: slide,
       nudge: (x, y) => setTime(timeValue(time + (x - y) / 100)),
     })
@@ -117,7 +135,7 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
         y: anchor.y + v,
         focus,
         showFor: [focus],
-        label: name + ' 반지름',
+        label: name + (heading ? ' 방향 표시 크기' : ' 반지름'),
         cursor: 'nwse-resize',
         visual: { kind: 'timeRadius', value: radius },
         drag: (x, y) => [[[...field, 'radius'], Math.max(0.5, round(radius + (x + y) / Math.SQRT2))]],

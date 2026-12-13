@@ -601,7 +601,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'typeSpacing':return label+' · 끌어서 조절 · Shift 기본 간격'
     case 'timeArc':return label+' · Alt 전체 이동'
     case 'timeEnd':return label+' · Ctrl/⌘ 연결 분리 · Shift 방향 고정'
-    case 'timeHeight':return label+' · Ctrl/⌘ 좌우로 휘기'
+    case 'timeHeight':return label+(shape.axis==='xy'?' · 끌어 자유 곡선으로 변경':shape.axis==='x'?' · Ctrl/⌘ 방향 고정 해제':' · Ctrl/⌘ 좌우로 휘기')
     case 'timeSample':return label+' · 경로를 따라 이동 · Shift 10%씩'
     case 'timeVector':return label+' · 반대쪽으로 끌어 방향 반전 · Ctrl/⌘ 각도 변경'
     case 'timeRadius':return label+' · '+formatSize(shape.value)

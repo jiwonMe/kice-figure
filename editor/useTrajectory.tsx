@@ -1,5 +1,15 @@
 import { useEffect, useMemo, useState, type PointerEvent } from 'react'
-import { ArrowUpRight, Check, Circle, CircleDashed, CircleDot, Dot, Spline, Waypoints } from 'lucide-react'
+import {
+  Navigation2,
+  ArrowUpRight,
+  Check,
+  Circle,
+  CircleDashed,
+  CircleDot,
+  Dot,
+  Spline,
+  Waypoints,
+} from 'lucide-react'
 import {
   addArc,
   addTimePoint,
@@ -24,6 +34,7 @@ const modes = [
   ['ghost', '점선 원', CircleDashed],
   ['dot', '위치점', Dot],
   ['vector', '속도', ArrowUpRight],
+  ['direction', '방향', Navigation2],
 ] as const
 type Props = {
   doc: Document
@@ -113,17 +124,18 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
     const target = points
       .filter((pt) => pt.curve === path && distance(p, pt.anchor) * z < Math.max(10, pt.radius * z + 4))
       .sort((a, b) => distance(a.anchor, p) - distance(b.anchor, p))[0]
+    const directional = mode === 'vector' || mode === 'direction'
     const t: TrajectoryPoint['at'] =
-      !free && target ? target.p.at : snapTime(path, p, z, mode !== 'vector' && e.shiftKey, free)
+      !free && target ? target.p.at : snapTime(path, p, z, !directional && e.shiftKey, free)
     const u = t === 'peak' ? path.peak : t
-    const backwards = mode === 'vector' && e.shiftKey
+    const backwards = directional && e.shiftKey
     const result = addTimePoint(m, path.arc.id, t, mode, backwards)
     const i = Number(result.key.split(':')[1])
-    const { anchor, arrow, radius } = trajectoryLayout(result.mark).points[i]
+    const { anchor, arrow, radius, heading } = trajectoryLayout(result.mark).points[i]
     return {
       at: anchor,
       path: path.path,
-      r: radius,
+      r: mode === 'direction' ? 0 : radius,
       hint:
         path.arc.id +
         ' · ' +
@@ -131,7 +143,12 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
         +(u * 100).toFixed(2) +
         '%' +
         (backwards ? ' · 반대 방향' : ''),
-      vector: mode === 'vector' && arrow ? { ...arrow.tip, angle: arrow.angle } : undefined,
+      vector:
+        mode === 'direction' && heading
+          ? { ...heading.tip, angle: heading.angle }
+          : mode === 'vector' && arrow
+            ? { ...arrow.tip, angle: arrow.angle }
+            : undefined,
       apply: () => {
         editPart(result.key, result.mark)
         if (!e.altKey) finish()
@@ -202,8 +219,11 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
           <small>
             {mode === 'arc'
               ? '양 끝을 드래그 · Shift 수평 · Ctrl/⌘ 자유 배치'
-              : (mode === 'vector' ? '속도를 표시할 위치 클릭 · Shift 반대 방향' : '경로 위 클릭 · Shift 10등분') +
-                ' · Alt 연속 배치 · 우클릭 완료'}
+              : (mode === 'vector'
+                  ? '속도를 표시할 위치 클릭 · Shift 반대 방향'
+                  : mode === 'direction'
+                    ? '경로 위 클릭 · Shift 반대 방향'
+                    : '경로 위 클릭 · Shift 10등분') + ' · Alt 연속 배치 · 우클릭 완료'}
           </small>
         </div>
       )}

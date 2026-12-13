@@ -9,8 +9,26 @@ export function trajectoryArc(arc: TrajectoryArc) {
   const {start: a, end: b, mode} = arc,
     dx = b.x - a.x,
     dy = b.y - a.y;
-  const rise = mode === "straight" ? 0 : mode === "levelStart" ? dy / 4 : mode === "levelEnd" ? -dy / 4 : arc.rise;
-  const sway = mode === "straight" ? 0 : (arc.sway ?? 0);
+  // Each endpoint tangent is (dx ± 4*sway, dy ∓ 4*rise). Constrain just
+  // the requested components, keeping the remaining curvature editable.
+  const fixedRise =
+    mode === "straight"
+      ? 0
+      : mode === "levelStart" || mode === "levelToVertical"
+        ? dy / 4
+        : mode === "levelEnd" || mode === "verticalToLevel"
+          ? -dy / 4
+          : undefined;
+  const fixedSway =
+    mode === "straight"
+      ? 0
+      : mode === "verticalStart" || mode === "verticalToLevel"
+        ? -dx / 4
+        : mode === "verticalEnd" || mode === "levelToVertical"
+          ? dx / 4
+          : undefined;
+  const rise = fixedRise ?? arc.rise;
+  const sway = fixedSway ?? arc.sway ?? 0;
   const half = between(a, b),
     middle = {x: half.x + sway, y: half.y - rise};
   const control = {x: half.x + 2 * sway, y: half.y - 2 * rise};
@@ -53,7 +71,7 @@ export function trajectoryArc(arc: TrajectoryArc) {
     }
     return {t, point: at(t), distance: distance(q, at(t))};
   }
-  return {arc, a, b, middle, control, half, path, rise, sway, at, tangent, angle, peak, closest};
+  return {arc, a, b, middle, control, half, path, rise, sway, fixedRise, fixedSway, at, tangent, angle, peak, closest};
 }
 export type ArcLayout = ReturnType<typeof trajectoryArc>;
 
@@ -74,7 +92,8 @@ export function trajectoryLayout(m: TrajectoryMark) {
   const curves = m.arcs.map(trajectoryArc);
   if (!curves.length || new Set(m.arcs.map((q) => q.id)).size !== curves.length)
     throw Error("운동 경로마다 고유한 이름이 필요합니다.");
-  const defaultRadius = (kind: TrajectorySymbol) => fs * (kind === "dot" ? 0.17 : kind === "none" ? 0 : 0.39);
+  const defaultRadius = (kind: TrajectorySymbol) =>
+    fs * (kind === "dot" ? 0.17 : kind === "none" ? 0 : kind === "direction" ? 0.25 : 0.39);
   const points = (m.points ?? []).map((p, i) => {
     const curve = curves.find((c) => c.arc.id === p.arc);
     if (!curve) throw Error("위치점에 해당하는 운동 경로가 없습니다.");
@@ -101,8 +120,17 @@ export function trajectoryLayout(m: TrajectoryMark) {
           headWidth: v.headWidth ?? fs * 0.38,
         }
       : undefined;
+    const headingAngle = phi + (p.reverse ? 180 : 0);
+    const heading =
+      kind === "direction"
+        ? {
+            angle: headingAngle,
+            start: offsetPoint(anchor, headingAngle, -radius),
+            tip: offsetPoint(anchor, headingAngle, radius),
+          }
+        : undefined;
     const labelDy = time === curve.peak && time > 0 && time < 1 ? -radius - fs * 0.79 : radius + fs * 0.76;
-    return {p, i, curve, time, anchor, kind, radius, angle, phi, arrow, labelDy};
+    return {p, i, curve, time, anchor, kind, radius, angle, phi, arrow, heading, labelDy};
   });
   return {curves, points, fs, sw, defaultRadius};
 }

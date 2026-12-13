@@ -1,6 +1,50 @@
 import assert from "node:assert/strict";
 
 export default {
+  async directionMarker({page, wait, shot, pick, h, drag, get}) {
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const pos = (x, y) => [b.x + x, b.y + y];
+    const button = (name) => page.getByRole("button", {name, exact: true});
+    await page.keyboard.press("Shift+k");
+    await page.mouse.move(...pos(136, 292));
+    await page.mouse.down();
+    await page.mouse.move(...pos(572, 100), {steps: 4});
+    await page.mouse.up();
+    await wait();
+    await pick("경로 모양", "verticalToLevel");
+    await button("방향 놓기").click();
+    await page.keyboard.down("Shift");
+    await page.mouse.move(...pos(245, 148));
+    await page.mouse.click(...pos(245, 148));
+    await page.keyboard.up("Shift");
+    await wait();
+    const marker = (await get()).points[0];
+    assert.equal(marker.kind, "direction");
+    assert.equal(marker.at, 0.5);
+    assert.equal(marker.reverse, true);
+    await shot("tangent-head");
+    await button("진행 방향 반전").click();
+    await wait();
+    assert(!(await get()).points[0].reverse);
+    await drag(h("위치 1 진행 방향"), 78, -29);
+    assert((await get()).points[0].at > 0.6);
+    await drag(h("A 경로 끝점"), -45, 33);
+    assert.equal((await get()).arcs[0].mode, "verticalToLevel");
+    await pick("경로 모양", "levelToVertical");
+    await shot("level-drop");
+    await drag(h("A 경로 자유 곡선으로 변경"), 28, -12);
+    assert.equal((await get()).arcs[0].mode, "free");
+    await pick("경로 모양", "levelStart");
+    const orig = (await get()).arcs[0];
+    await drag(h("A 경로 좌우 휨"), 45, -10);
+    const bent = (await get()).arcs[0];
+    assert.equal(bent.mode, "levelStart");
+    assert(bent.sway > orig.sway + 29);
+    await page.keyboard.down("Control");
+    await drag(h("A 경로 좌우 휨"), -24, 15);
+    await page.keyboard.up("Control");
+    assert.equal((await get()).arcs[0].mode, "free");
+  },
   async librarySelection({page, open, wait, json, shot, h, drag}) {
     const id = "2024-JUN-physics2-Q20-F01";
     const selection = async () => page.locator(".tree .layer.picked").first().getAttribute("data-layer-id");

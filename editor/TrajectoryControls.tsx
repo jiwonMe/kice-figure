@@ -23,6 +23,10 @@ const modeLabels: [string, string][] = [
   ['free', '자유 곡선'],
   ['levelStart', '수평으로 출발'],
   ['levelEnd', '수평으로 도착'],
+  ['verticalStart', '수직으로 출발'],
+  ['verticalEnd', '수직으로 도착'],
+  ['verticalToLevel', '수직 출발 → 수평 도착'],
+  ['levelToVertical', '수평 출발 → 수직 도착'],
   ['straight', '직선 운동'],
 ]
 export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
@@ -34,7 +38,7 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
   const { points, curves, fs, sw, defaultRadius } = trajectoryLayout(m)
   const key = focusPart && trajectoryPart(m, focusPart) ? focusPart : 'motion'
   const { kind, i, j } = trajectoryPart(m, key)!
-  const { arc, peak, rise, sway } = curves[i],
+  const { arc, peak, rise, sway, fixedRise, fixedSway } = curves[i],
     path = ['arcs', i],
     focus = 'arcs:' + arc.id
   const pos = points[j],
@@ -146,26 +150,48 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
               change={(value) => {
                 const next = { ...p, kind: value as TrajectorySymbol }
                 if (next.kind !== 'ghost') delete next.dash
+                if (next.kind !== 'direction') delete next.reverse
+                if (next.kind === 'direction' || pos.kind === 'direction') {
+                  delete next.fill
+                  delete next.center
+                  delete next.radius
+                  delete next.strokeWidth
+                }
                 set(q, next)
               }}
             />
-            {pos.kind !== 'none' && (
+            {pos.kind === 'direction' ? (
               <>
-                {num([...q, 'radius'], '반지름', defaultRadius(pos.kind), 0.2, 180)}
-                {num([...q, 'strokeWidth'], '윤곽선 굵기', pos.kind === 'dot' ? 0 : sw, 0, 18)}
-                {(pos.kind === 'ghost' || p.dash) && dashFields(true)}
-                {text(
-                  [...q, 'fill'],
-                  '면 색상',
-                  pos.kind === 'dot' ? '#000000' : pos.kind === 'ball' ? '#e5e5e5' : '#ffffff',
-                )}
-                <Toggle
-                  label="중심점"
-                  checked={!!p.center}
-                  onChange={(v) => (v ? set([...q, 'center'], pos.radius * 0.32) : clear([...q, 'center']))}
+                <Numeric
+                  name="방향 표시 길이"
+                  value={pos.radius * 2}
+                  bounds={[1, 300, 0.1]}
+                  change={(n, key) => update([[[...base, ...q, 'radius'], n / 2]], key)}
                 />
-                {!!p.center && num([...q, 'center'], '중심점 반지름', 2, 0.1, 80)}
+                {text([...q, 'fill'], '방향 표시 색상', '#000000')}
+                <div className="science-row">
+                  <button onClick={() => set([...q, 'reverse'], !p.reverse)}>진행 방향 반전</button>
+                </div>
               </>
+            ) : (
+              pos.kind !== 'none' && (
+                <>
+                  {num([...q, 'radius'], '반지름', defaultRadius(pos.kind), 0.2, 180)}
+                  {num([...q, 'strokeWidth'], '윤곽선 굵기', pos.kind === 'dot' ? 0 : sw, 0, 18)}
+                  {(pos.kind === 'ghost' || p.dash) && dashFields(true)}
+                  {text(
+                    [...q, 'fill'],
+                    '면 색상',
+                    pos.kind === 'dot' ? '#000000' : pos.kind === 'ball' ? '#e5e5e5' : '#ffffff',
+                  )}
+                  <Toggle
+                    label="중심점"
+                    checked={!!p.center}
+                    onChange={(v) => (v ? set([...q, 'center'], pos.radius * 0.32) : clear([...q, 'center']))}
+                  />
+                  {!!p.center && num([...q, 'center'], '중심점 반지름', 2, 0.1, 80)}
+                </>
+              )
             )}
             <OffsetFields
               fields={fields}
@@ -240,8 +266,8 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
           options={modeLabels}
           change={(v) => set(path, setArcMode(arc, v as NonNullable<TrajectoryArc['mode']>))}
         />
-        {(!arc.mode || arc.mode === 'free') && num([...path, 'rise'], '중간 높이', rise, -8000, 8000)}
-        {arc.mode !== 'straight' && num([...path, 'sway'], '좌우 휨', sway, -8000, 8000)}
+        {fixedRise === undefined && num([...path, 'rise'], '중간 높이', rise, -8000, 8000)}
+        {fixedSway === undefined && num([...path, 'sway'], '좌우 휨', sway, -8000, 8000)}
         <details className="science-detail">
           <summary>시작점과 끝점</summary>
           {link('start', 'x', '시작 X')}
@@ -280,8 +306,11 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
           )}
         </div>
         <p className="science-help">
-          가운데 화살표로 높이를 조절합니다. Ctrl/⌘과 함께 끌면 좌우로도 휘어집니다. 공과 점은 경로를 따라
-          움직입니다.
+          {fixedRise !== undefined && fixedSway !== undefined
+            ? '끝점을 움직여도 경로의 모양이 유지됩니다. 가운데를 끌면 자유 곡선으로 바뀝니다.'
+            : fixedRise !== undefined
+              ? '가운데 화살표를 좌우로 끌어 휨을 조절하세요. Ctrl/⌘을 누르면 방향 고정이 풀립니다.'
+              : '가운데 화살표로 높이를 조절합니다. Ctrl/⌘과 함께 끌면 좌우로도 휘어집니다.'}
         </p>
       </Section>
       <Section name="같은 시간 간격으로 표시">

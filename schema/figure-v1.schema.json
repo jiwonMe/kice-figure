@@ -20897,6 +20897,10 @@
                   "free",
                   "levelStart",
                   "levelEnd",
+                  "verticalStart",
+                  "verticalEnd",
+                  "verticalToLevel",
+                  "levelToVertical",
                   "straight"
                 ]
               },
@@ -20961,6 +20965,7 @@
                   "ball",
                   "outline",
                   "ghost",
+                  "direction",
                   "none"
                 ]
               },
@@ -20987,6 +20992,9 @@
               "center": {
                 "type": "number",
                 "exclusiveMinimum": 0
+              },
+              "reverse": {
+                "type": "boolean"
               },
               "label": {
                 "type": "object",

@@ -11,6 +11,7 @@ import {
   moveArcEndpoint,
   removeTrajectoryPart,
   trajectorySheet,
+  setArcMode,
 } from "../src/trajectory-edit.js";
 import type {TrajectoryMark} from "../src/trajectory-types.js";
 const curve = () => draftTrajectory(70, 243, 320, -50, 23, 1.15);
@@ -78,4 +79,36 @@ test("a trajectory compiles to native vector marks, including the previous posit
   const svg = await renderSVG(compileFigure({figureVersion: 1, page: {width: 470, height: 240}, marks: [m]}));
   assert.match(svg, /stroke-dasharray/);
   assert(!svg.includes("<image"));
+});
+
+test("endpoint tangent constraints recompute after a drag, then release without a shape change", () => {
+  const start = {x: 123, y: 91},
+    end = {x: -36, y: 154};
+  for (const mode of ["levelToVertical", "verticalToLevel", "verticalStart", "verticalEnd"] as const) {
+    const orig = setArcMode(curve().arcs[0], mode),
+      arc = {...orig, start, end};
+    const c = trajectoryArc(arc);
+    if (mode === "verticalStart" || mode === "verticalToLevel") assert.equal(c.tangent(0).x, 0);
+    if (mode === "verticalEnd" || mode === "levelToVertical") assert.equal(c.tangent(1).x, 0);
+    if (mode === "levelToVertical") assert.equal(c.tangent(0).y, 0);
+    if (mode === "verticalToLevel") assert.equal(c.tangent(1).y, 0);
+    assert.equal(trajectoryArc(setArcMode(arc, "free")).path, c.path);
+  }
+});
+
+test("tangent heads are centred on the path and do not replace a body at the same time", async () => {
+  const orig = addTimePoint(curve(), "A", 0.25, "ball").mark;
+  const mark = addTimePoint(orig, "A", 0.25, "direction", true).mark;
+  assert.equal(mark.points?.[0].kind, "ball");
+  const {heading, phi, anchor, radius} = trajectoryLayout(mark).points[1];
+  assert(heading);
+  assert.equal(heading.angle, phi + 180);
+  assert(Math.abs((heading.tip.x + heading.start.x) / 2 - anchor.x) < 1e-7);
+  assert(Math.abs((heading.tip.y + heading.start.y) / 2 - anchor.y) < 1e-7);
+  assert(Math.abs(Math.hypot(heading.tip.y - heading.start.y, heading.tip.x - heading.start.x) - 2 * radius) < 1e-7);
+  mark.arcs[0] = setArcMode(mark.arcs[0], "levelToVertical");
+  const changed = trajectoryLayout(mark).points[1];
+  assert.notEqual(changed.heading?.angle, heading.angle);
+  const svg = await renderSVG(compileFigure({figureVersion: 1, page: {width: 500, height: 400}, marks: [mark]}));
+  assert.doesNotMatch(svg, /NaN|Infinity/);
 });

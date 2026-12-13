@@ -10,7 +10,15 @@ export interface TrajectoryArc {
   /** Horizontal offset from the chord at half time, positive rightwards. */
   sway?: number;
   /** A constraint recomputes the rise when an endpoint is moved. */
-  mode?: "free" | "levelStart" | "levelEnd" | "straight";
+  mode?:
+    | "free"
+    | "levelStart"
+    | "levelEnd"
+    | "verticalStart"
+    | "verticalEnd"
+    | "verticalToLevel"
+    | "levelToVertical"
+    | "straight";
   line?: "dashed" | "solid" | "hidden";
   dash?: number[];
   stroke?: string;
@@ -27,7 +35,7 @@ export interface TrajectoryVector {
   headWidth?: number;
   label?: OffsetLabel;
 }
-export type TrajectorySymbol = "dot" | "ball" | "outline" | "ghost" | "none";
+export type TrajectorySymbol = "dot" | "ball" | "outline" | "ghost" | "direction" | "none";
 export interface TrajectoryPoint {
   arc: string;
   /** Fraction of the elapsed time on this path. A peak follows the highest point. */
@@ -38,6 +46,8 @@ export interface TrajectoryPoint {
   fill?: string;
   dash?: number[];
   center?: number;
+  /** A direction marker follows the local tangent, even after bending the path. */
+  reverse?: boolean;
   label?: OffsetLabel;
   vector?: TrajectoryVector;
 }

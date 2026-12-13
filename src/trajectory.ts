@@ -20,6 +20,7 @@ export function trajectory(m: TrajectoryMark) {
   for (const {
     p,
     arrow,
+    heading,
     anchor: {x, y},
     kind,
     radius: r,
@@ -27,6 +28,10 @@ export function trajectory(m: TrajectoryMark) {
     if (arrow && arrow.v.length !== 0)
       painter.arrow(arrow.start, arrow.tip, arrow.strokeWidth, arrow.headLength, arrow.headWidth);
     if (!r) continue;
+    if (heading) {
+      painter.arrow(heading.start, heading.tip, 0, 2 * r, 1.52 * r, false, p.fill);
+      continue;
+    }
     const fill = p.fill ?? (kind === "dot" ? "black" : kind === "ball" ? "#e5e5e5" : "white");
     const w = p.strokeWidth ?? (kind === "dot" ? 0 : sw);
     if (kind === "ghost" || p.dash) {
