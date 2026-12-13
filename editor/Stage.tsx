@@ -32,7 +32,7 @@ import {
 } from './SelectionOverlay'
 import { gripBox, manyParts, partSelection, pickHandle, resolveParts, togglePart } from './selection'
 import { scienceKind } from './science-catalog'
-import { addLayer } from '../src/layer-selection'
+import { addLayer, hiddenLayer } from '../src/layer-selection'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { BoardCaption, PageHandles, type FitPage } from './Artboard'
 import { printPage, pageMotion, pageChanges, stretchPage, type PageEdge } from '../src/artboard'
@@ -289,7 +289,8 @@ export function Stage({
     id,
     svg,
     z,
-    enabled: tool === 'select' && !typing && !preview && !bulk && !t.menu && !pendingFlow,
+    enabled:
+      tool === 'select' && !typing && !preview && !bulk && !t.menu && !pendingFlow && !hiddenLayer(id, hidden),
     editPart,
     warn,
   }

@@ -33,14 +33,15 @@ const browser = await chromium.launch();
 // Exercise the built application in isolated documents, including local fonts
 // and the compiled library. No external resources or development server.
 async function check(name) {
-  const page = await browser.newPage({viewport: {width: 1390, height: 935}, acceptDownloads: true});
+  const context = await browser.newContext({viewport: {width: 1390, height: 935}, acceptDownloads: true});
+  const page = await context.newPage();
   const errors = [];
   page.setDefaultTimeout(8000);
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.route("**/*", async (route) => {
+  await context.route("**/*", async (route) => {
     const u = new URL(route.request().url());
     if (u.hostname === "fonts.googleapis.com") return route.fulfill({contentType: "text/css", body: ""});
     if (u.hostname !== "figure.test") return route.abort();
@@ -137,7 +138,7 @@ async function check(name) {
     process.exitCode = 1;
     await shot("failure-" + name);
   } finally {
-    await page.close();
+    await context.close();
   }
 }
 try {

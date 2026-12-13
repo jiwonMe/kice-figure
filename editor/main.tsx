@@ -1,3 +1,5 @@
+import { useLocalDrafts, type Draft } from './local-drafts'
+import { RecentDocuments } from './RecentDocuments'
 import { fitPage } from '../src/artboard'
 import { isPiece, clickPiece, firstPiece, type Assembly } from '../src/piece-compose'
 import { DrawingInspector } from './DrawingInspector'
@@ -50,6 +52,15 @@ function App() {
   const [zoomHost, attachZoom] = useState<HTMLDivElement | null>(null)
   const imageInput = useRef<HTMLInputElement>(null)
   const [reference, refer] = useState<Reference>()
+  const drafts = useLocalDrafts(state, file, reference)
+  const [recents, showRecent] = useState<Promise<void>>()
+  const recent = () => showRecent(drafts.ready())
+  const saveJSON = () => {
+    if (state) {
+      download(file + '.figure.json', JSON.stringify(state.doc, null, 2), 'application/json')
+      drafts.backedUp()
+    }
+  }
   const [library, browse] = useState<false | LibraryMode>(false),
     [code, edit] = useState<string>(),
     [error, warn] = useState('')
@@ -104,7 +115,7 @@ function App() {
       }
     }
   }
-  async function open(file: string, content: Promise<unknown>, source?: Reference) {
+  async function open(file: string, content: Promise<unknown>, source?: Reference, resume?: Draft) {
     const token = ++version.current
     try {
       const doc = assertFigureSchema(await content),
@@ -116,7 +127,7 @@ function App() {
       session.current++
       refer(source)
       name(file)
-      set({
+      const initial: Frame = {
         doc,
         drawing,
         id:
@@ -124,8 +135,10 @@ function App() {
           ['worldMap', 'koreaMap', 'circuit'].includes(doc.marks?.[0]?.type ?? '')
             ? '0'
             : '',
-        hidden: new Set(),
-      })
+        hidden: new Set(resume?.hidden),
+      }
+      drafts.start(initial, file, source, resume)
+      set(initial)
       edit(undefined)
       browse(false)
       warn('')
@@ -431,6 +444,14 @@ function App() {
         else showHelp(true)
         return
       }
+      if (mod && e.code === 'KeyS' && !e.altKey) {
+        e.preventDefault()
+        if (!e.repeat) {
+          if (e.shiftKey) saveJSON()
+          else void drafts.save()
+        }
+        return
+      }
       if (mod && k === 'z') {
         e.preventDefault()
         step(!e.shiftKey)
@@ -538,6 +559,13 @@ function App() {
                 open={left}
                 bar={
                   <FileBar
+                    local={{
+                      title: file,
+                      rename: name,
+                      recent,
+                      save: () => void drafts.save(),
+                      status: drafts.status,
+                    }}
                     name={
                       entry
                         ? caption(entry)
@@ -632,9 +660,7 @@ function App() {
                   }}
                   enabled={!!state}
                   zoom={attachZoom}
-                  saveJson={() =>
-                    download(file + '.figure.json', JSON.stringify(state.doc, null, 2), 'application/json')
-                  }
+                  saveJson={saveJSON}
                   saveSvg={() => download(file + '.svg', exportSVG(state.drawing, state.hidden), 'image/svg+xml')}
                 />
               }
@@ -676,6 +702,15 @@ function App() {
           </>
         )}
       </main>
+      {recents && (
+        <RecentDocuments
+          ready={recents}
+          current={drafts.current}
+          forget={drafts.forget}
+          close={() => showRecent(undefined)}
+          restore={(saved) => open(saved.title, Promise.resolve(saved.doc), saved.reference, saved)}
+        />
+      )}
       {help && <ShortcutDialog close={() => showHelp(false)} />}
       {inserting && <InsertDialog insert={insert} close={() => showInsert(false)} />}
       {library && (
@@ -714,6 +749,13 @@ function App() {
         </Dialog>
       )}
       {code === undefined && message}
+      {drafts.status === 'failure' && !error && code === undefined && !preview && (
+        <div className="alert save-warning" role="alert">
+          <span>자동 저장에 실패했습니다. 이 탭을 닫기 전에 도판을 파일로 보관하세요.</span>
+          <button onClick={saveJSON}>JSON 받기</button>
+          <button onClick={() => void drafts.save()}>다시 저장</button>
+        </div>
+      )}
     </>
   )
 }

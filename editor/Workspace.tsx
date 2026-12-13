@@ -1,7 +1,10 @@
+import { DocumentName, type DocumentActions } from './RecentDocuments'
 import { useState, type ReactNode } from 'react'
 import {
   ChevronDown,
   FileImage,
+  History,
+  Save,
   FileJson,
   FolderOpen,
   Frame,
@@ -117,6 +120,7 @@ export function Rail({
   )
 }
 type FileProps = {
+  local: DocumentActions
   name: string
   open: boolean
   toggle: () => void
@@ -128,7 +132,19 @@ type FileProps = {
   undo?: () => void
   redo?: () => void
 }
-export function FileBar({ name, open, toggle, create, library, reference, load, help, undo, redo }: FileProps) {
+export function FileBar({
+  name,
+  local,
+  open,
+  toggle,
+  create,
+  library,
+  reference,
+  load,
+  help,
+  undo,
+  redo,
+}: FileProps) {
   return (
     <>
       <div className="panel-bar file-bar">
@@ -143,6 +159,13 @@ export function FileBar({ name, open, toggle, create, library, reference, load, 
             <strong>Figure Studio</strong>
             <DropdownMenuItem onSelect={create}>
               <Frame />새 아트보드
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={local.recent}>
+              <History />
+              최근 문서
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={local.save}>
+              <Save />이 브라우저에 저장<DropdownMenuShortcut>{mod}S</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={library}>
               <FolderOpen />
@@ -188,12 +211,7 @@ export function FileBar({ name, open, toggle, create, library, reference, load, 
           <PanelLeft />
         </button>
       </div>
-      {open && (
-        <button className="filename" title={name} onClick={library}>
-          <span>{name}</span>
-          <ChevronDown />
-        </button>
-      )}
+      {open && <DocumentName name={name} library={library} local={local} />}
     </>
   )
 }
@@ -295,6 +313,8 @@ const shortcuts = [
   ],
   [
     '편집',
+    ['이 브라우저에 저장', mod + 'S'],
+    ['JSON 내보내기', mod + 'Shift S'],
     ['복제', mod + 'D'],
     ['복사 · 붙여넣기', mod + 'C / V'],
     ['실행 취소', mod + 'Z'],

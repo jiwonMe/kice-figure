@@ -2,6 +2,117 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async localBackup({page, insert, json}) {
+    await page.addInitScript(() =>
+      Object.defineProperty(window, "indexedDB", {
+        get() {
+          throw new DOMException("Storage disabled");
+        },
+      }),
+    );
+    await page.reload();
+    await page.locator(".insert-trigger").waitFor();
+    await insert("자료표");
+    const message = page.locator(".save-warning");
+    await message.waitFor();
+    const pending = page.waitForEvent("download");
+    await message.getByRole("button", {name: "JSON 받기"}).click();
+    const result = await pending;
+    assert.deepEqual(JSON.parse(await readFile(await result.path(), "utf-8")), await json());
+    await message.waitFor({state: "hidden"});
+  },
+  async drafts({page, wait, shot, fresh, insert, json}) {
+    const p = page;
+    const btn = (name, q = p) => q.getByRole("button", {name, exact: true});
+    const saved = async (q = p) => q.locator(".document-state[data-state=saved]").waitFor();
+    const recent = async (q = p) => {
+      await btn("최근 문서", q).click();
+      await q.locator(".recent-dialog .draft-list[aria-busy=false]").waitFor();
+    };
+    const rename = async (title, q = p, key = "Enter") => {
+      await q.locator(".document-title").dblclick();
+      const field = q.getByRole("textbox", {name: "문서 이름", exact: true});
+      await field.fill(title);
+      await field.press(key);
+    };
+    const reopen = async (title, q = p) => {
+      await recent(q);
+      await btn("열기 · " + title, q).click();
+      await q.locator(".recent-dialog").waitFor({state: "hidden"});
+      await saved(q);
+    };
+    await recent();
+    await p.getByText("아트보드에서 그리기 시작하면 여기에 저장됩니다.").waitFor();
+    await p.keyboard.press("Escape");
+    await insert("자료표");
+    await saved();
+    await rename("화학 / 시료");
+    const title = "화학 - 시료";
+    await saved();
+    await rename("잘못 쓴 이름", p, "Escape");
+    assert.equal(await p.locator(".document-title span").textContent(), title);
+    const before = await json();
+    await p.locator(".layer .visibility").first().click({force: true});
+    await wait(250);
+    await saved();
+    assert.equal(await p.locator(".table-host").count(),0);
+    await recent();
+    assert.equal(await p.locator(".draft-row").count(), 1);
+    await p.keyboard.press("Escape");
+    await fresh();
+    assert.equal((await json()).marks.length, 0);
+    await reopen(title);
+    assert.deepEqual(await json(), before);
+    assert.equal(await p.locator(".layer .visibility.off").count(), 1);
+    await p.locator(".layer .visibility").first().click({force: true});
+    await wait(230);
+    await saved();
+    const second = await page.context().newPage();
+    try {
+      second.setDefaultTimeout(8000);
+      await second.goto(page.url());
+      await reopen(title, second);
+      await rename("첫 번째 탭");
+      await wait(200);
+      await saved();
+      await rename("두 번째 탭", second);
+      await second.locator(".document-state[data-state=fork]").waitFor();
+      await recent();
+      await btn("열기 · 두 번째 탭").waitFor();
+      assert.equal(await page.locator(".draft-row").count(), 2);
+      await wait(250);
+      assert(
+        await page
+          .locator(".draft-preview img")
+          .first()
+          .evaluate((x) => x.naturalWidth > 0),
+      );
+      await shot("recent-artboards");
+      const search = page.getByRole("searchbox", {name: "최근 문서 검색"});
+      await search.fill("두번째");
+      assert.equal(await page.locator(".draft-row").count(), 1);
+      const dl = p.waitForEvent("download");
+      await btn("내보내기 · 두 번째 탭").click();
+      const result = await dl;
+      assert.equal(result.suggestedFilename(), "두 번째 탭.figure.json");
+      assert.deepEqual(JSON.parse(await readFile(await result.path(), "utf-8")), before);
+      await btn("삭제 · 두 번째 탭").click();
+      await btn("취소").click();
+      await btn("삭제 · 두 번째 탭").click();
+      await btn("삭제").click();
+      await search.fill("");
+      await btn("열기 · 두 번째 탭").waitFor({state: "hidden"});
+      assert.equal(await page.locator(".draft-row").count(), 1);
+      await p.keyboard.press("Escape");
+    } finally {
+      await second.close();
+    }
+    await fresh();
+    await reopen("첫 번째 탭");
+    const dl = p.waitForEvent("download");
+    await p.keyboard.press("Control+Shift+s");
+    assert.equal((await dl).suggestedFilename(), "첫 번째 탭.figure.json");
+  },
   async artboard({page, wait, shot, json, h, drag}) {
     const press = (k) => page.keyboard.press(k);
     const surface = page.locator(".drawing>svg");
