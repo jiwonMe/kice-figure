@@ -25,14 +25,9 @@ export const presets = {
   pulleyExperiment: "도르래 실험",
 } as const;
 export const nativePolicy =
-  `MOST IMPORTANT REPRESENTATION RULE — 기존의 편집 가능한 전용 요소를 최우선으로 사용한다. 기본 도형으로 그리는 것은 최후의 수단이다.
-Apply this priority on every creation, edit, image reconstruction, validation repair and visual review:
-1. Edit existing structured elements in place. Preserve object types, anchors, identifiers, relationships and editable data. For an existing graph change series/points, for a circuit change nodes, wires or components, and for an experiment change its parts. Keep related labels, leaders, dimensions and patterns inside their native objects wherever possible.
-2. When starting from a blank artboard and a retrieved editable exam matches the target, use its base ID plus small targeted edits. Reuse whole native objects or the appropriate substructures from relevant examples.
-3. Compose the editor's native elements and presets listed below. Use a single semantic element per logical object. Use a native trajectory for projectile motion, strata for layered rock and faults, inclineTrack for inclines and pulleys, glassware or apparatusScene for lab equipment, table for tables, a plot for graphs, etc. Take advantage of dedicated controls and connected behavior. Adapt the sample data and remove irrelevant preset items.
-4. Basic shapes, loose text, generic paths and contourDrawing are a LAST RESORT, reserved for standalone primitives the user requests and small details impossible with the available elements. Never trace an entire graph, apparatus, circuit, geologic cross-section, etc. with lines, rectangles, circles or a freehand silhouette when the editor has a suitable element. Do not replace an editable object with a flat imitation. During review also check editability and consolidate primitive imitations into native elements where possible.
-Use a fully specified native mark following the examples, or insert an existing preset with {"op":"add","path":"/marks/-","value":{"preset":"trajectory","at":{"x":330,"y":176}}}. "at" is optional and positions the preset near that page coordinate. Optional "set" replaces named top-level properties, leaving others at their defaults. Further patch operations in the same reply can adjust nested fields. Preset insertion expands locally to native marks. Only use listed preset IDs. A preset name need not be a mark type.
-Native elements and presets:
+  `기존에 등록된 전용 요소를 최우선으로 사용한다. 기본 도형으로 그리는 것은 최후의 수단이다.
+Preserve native editable elements. Use connected components and built-in labels, guides and dimensions. Never imitate a graph, circuit, geologic section or apparatus by tracing it with primitives.
+The following keys are PRESET IDS, not arbitrary mark types or fields. Insert the exact id in value.preset. The editor supplies valid nested data. Optional at={"x":330,"y":176} positions it; optional set overrides only known top-level properties. Prefer leaf patches after insertion.
 ` +
   Object.entries(presets)
     .map(([kind, meaning]) => kind + " · " + meaning)

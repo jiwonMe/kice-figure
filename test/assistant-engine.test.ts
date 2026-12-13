@@ -69,7 +69,7 @@ test("each visual review receives the last accepted render, editable JSON and lo
   assert.equal(progress.filter((v) => v.characters === 9).length, 3);
   assert.equal(doc.marks?.length, 0);
 });
-test("share one correction across reviews and never send a failed draft as current", async () => {
+test("failed review never triggers a billing retry and keeps the valid version", async () => {
   const {run, requests, drafts} = await scenario(rect, move(-12), move(68), {
     patch: [{op: "remove", path: "/marks/5"}],
   });
@@ -77,16 +77,13 @@ test("share one correction across reviews and never send a failed draft as curre
     if (JSON.stringify(d).includes("-12")) throw Error("아트보드 밖");
     return proof(d);
   };
-  await assert.rejects(generateFigure(run), /검증/);
+  await assert.rejects(generateFigure(run), /아트보드 밖/);
   assert.deepEqual(
     requests.map((v) => v.stage),
-    ["compose", "review", "repair", "review"],
+    ["compose", "review"],
   );
-  assert.match(requests[2].feedback, /아트보드 밖/);
-  assert.equal(requests[1].image, requests[2].image);
-  assert.equal(requests[1].current, requests[2].current);
-  assert.equal(requests[3].image, drafts[1].image);
-  assert.equal(drafts.length, 2);
+  assert.equal(requests[1].image, drafts[0].image);
+  assert.equal(drafts.length, 1);
 });
 test("stop at the review limit, including when the provider never indicates completion", async () => {
   const {run, requests} = await scenario(rect, move(50), move(60), move(70), move(80));
@@ -118,4 +115,31 @@ test("the model sees the selected nested marks at their actual indices without p
   const message = describe(nested, {hidden: new Set(["0"]), selected: ["1.1"]});
   assert.doesNotMatch(message, /hidden value|other value|never send/);
   assert.equal(JSON.parse(message).marks[1].marks[1].name, "selected value");
+});
+
+test("bad first response stops after one call with accounted usage; the user may explicitly request one correction", async () => {
+  const {run, requests, progress} = await scenario(
+    {patch: [{op: "replace", path: "/marks/5/x", value: 1}]},
+    rect,
+    move(60),
+  );
+  await assert.rejects(generateFigure(run), /항목/);
+  assert.equal(requests.length, 1);
+  assert.equal(progress.at(-1)?.tokens, 11);
+  run.correction = "missing path";
+  const final = await generateFigure(run);
+  assert.equal(final.attempt, 1);
+  assert.equal(requests[1].stage, "repair");
+  assert.match(requests[1].feedback, /missing path/);
+});
+test("a final patch or return to an earlier rendering stops reviews without more requests", async () => {
+  const a = await scenario({...rect, done: true}, done);
+  assert.equal((await generateFigure(a.run)).attempt, 1);
+  const b = await scenario(rect, move(72), move(40), move(72));
+  b.run.reviews = 4;
+  b.run.examples = [{id: "exam", title: "A", spec: "{}"}];
+  const output = await generateFigure(b.run);
+  assert.equal(output.valid, 2);
+  assert.equal(output.attempt, 3);
+  assert.equal(b.requests[1].examples.length, 0);
 });

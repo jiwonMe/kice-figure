@@ -1,3 +1,6 @@
+import { operationGuide } from '../../src/assistant/guide'
+import type { EditScope } from '../../src/assistant/patch'
+import type { StageName } from '../../src/assistant/protocol'
 import { presets } from '../../src/assistant/native'
 import type { PresetFactory } from '../../src/assistant/patch'
 import { devicePieces, glassPieces, isPiece, pieceTitle } from '../../src/piece-compose'
@@ -57,7 +60,15 @@ export function factory(size: { width: number; height: number }): PresetFactory 
     return createObject(kind as ObjectKind, page ?? size, 0, at)
   }
 }
-export function guidance(task: string, doc: Document, rows: Entry[], size: { width: number; height: number }) {
+export function guidance(
+  task: string,
+  doc: Document,
+  rows: Entry[],
+  size: { width: number; height: number },
+  scope: EditScope,
+  stage: StageName,
+  focus?: string,
+) {
   const candidates = [
     ...new Set([
       ...requestedTypes(task),
@@ -66,20 +77,16 @@ export function guidance(task: string, doc: Document, rows: Entry[], size: { wid
       ...rows.flatMap((e) => e.formats ?? []),
     ]),
   ]
-  const samples = new Set<string>()
-  let text = kit + '\n'
-  const build = factory(size)
-  for (const kind of candidates) {
-    if (samples.size >= 4) break
-    const key = (kind === 'geographic' ? 'worldMap' : kind) as ObjectKind
-    const sample = build(key)
-    if (!sample) continue
-    const data = key + ' → ' + JSON.stringify(sample)
-    if (data.length + text.length > 22000) continue
-    text += data + '\n'
-    samples.add(kind)
-  }
-  return text
+  const current = operationGuide({
+    doc,
+    scope,
+    task,
+    focus,
+    review: stage === 'review',
+    create: factory(size),
+    presets: candidates.map((kind) => (kind === 'geographic' ? 'worldMap' : kind)),
+  })
+  return current + (stage === 'review' || scope.selected?.length ? '' : '\n' + kit)
 }
 export async function prepareExamples(rows: Source[], signal: AbortSignal, reference?: ReferenceImage) {
   const editable = new Map<string, Document>()
@@ -111,7 +118,7 @@ export async function prepareExamples(rows: Source[], signal: AbortSignal, refer
           if (!res.ok) throw Error()
           const doc = assertFigureSchema(await res.json())
           editable.set(item.id, doc)
-          result.spec = describe(doc, {}, 15500)
+          result.spec = describe(doc, {}, item === rows[0] ? 6500 : 2300)
         } catch {
           signal.throwIfAborted()
         }

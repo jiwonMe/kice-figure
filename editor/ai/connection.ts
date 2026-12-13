@@ -31,7 +31,7 @@ const initial: Connection = {
   model: 'gpt-4.1-mini',
   stream: true,
   planModel: '',
-  reviews: 2,
+  reviews: 1,
   examples: 3,
   lookup: 'attach',
 }

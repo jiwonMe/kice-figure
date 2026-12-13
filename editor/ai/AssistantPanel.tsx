@@ -296,7 +296,7 @@ function Progress({ job, busy }: { job: Run; busy: boolean }) {
       <small>
         {[
           job.model,
-          job.attempt ? '요청 ' + job.attempt + '회' : '',
+          job.attempt ? '도판 요청 ' + job.attempt + '/' + (job.reviews + 1) + '회' : '',
           busy && job.characters
             ? job.characters.toLocaleString() + '자 수신'
             : job.tokens
@@ -349,6 +349,7 @@ function Result({ ai, job, fold }: { ai: Assistant; job: Run; fold: () => void }
         <>
           <div className="ai-problem" role="alert">
             {job.issue}
+            {job.rejected && <p>추가 호출 없이 멈췄습니다.{selected ? ' 마지막 정상 시안을 유지합니다.' : ''}</p>}
           </div>
           <div className="ai-row">
             {job.errorKind === 'limit' && job.channel === 'chatgpt' ? (
@@ -360,7 +361,7 @@ function Result({ ai, job, fold }: { ai: Assistant; job: Run; fold: () => void }
             )}
             <button className="ai-secondary" onClick={() => ai.begin(job.task, true)}>
               <RefreshCw />
-              다시 시도
+              {job.rejected ? 'AI 재요청 1회' : '다시 시도'}
             </button>
           </div>
         </>
@@ -593,9 +594,23 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
       ) : (
         <div
           className="ai-hint"
-          title="현재 이미지, 도판 JSON, 선택한 참고 자료가 연결한 모델로 전송됩니다. 오류가 있으면 한 번 더 요청합니다."
+          title="도판과 선택한 자료를 모델로 보냅니다. 형식 오류가 나면 추가 요청 없이 멈춥니다."
         >
-          <span>{c.configured ? '이미지 검토 최대 ' + c.reviews + '회' : '이미지와 도판 정보를 전송합니다'}</span>
+          {c.configured && c.reviews > 0 ? (
+            <button
+              className="ai-request-budget"
+              disabled={busy}
+              aria-label="이미지 검토 생략"
+              aria-pressed={ai.once}
+              title="이번 탭에서 도판 생성 1회만 요청하도록 전환합니다. 첨부 이미지 검색은 별도입니다."
+              onClick={() => ai.single(!ai.once)}
+            >
+              {ai.once ? <Check /> : <RefreshCw />}
+              {ai.once ? '검토 생략 · 생성 1회' : '생성 1회 + 검토 최대 ' + c.reviews + '회'}
+            </button>
+          ) : (
+            <span>{c.configured ? '도판 생성 1회' : '이미지와 도판 정보를 전송합니다'}</span>
+          )}
           <span>Shift ↵ 줄바꿈</span>
         </div>
       )}

@@ -557,8 +557,9 @@ export function ConnectionDialog({
             <ShieldCheck />
             <p>
               요청하면 입력 문장, 첨부 이미지, 현재 도판의 표시 이미지와 편집 데이터, 선택한 참고 자료가{' '}
-              {chat ? 'OpenAI' : '지정한 서버'}로 전송됩니다. 도판과 설정은 별도로 보관하며, 이미지 검토와 오류
-              수정은 추가 요청입니다. {chat && <>브라우저 설정을 지워도 기기의 계정은 유지됩니다. </>}
+              {chat ? 'OpenAI' : '지정한 서버'}로 전송됩니다. 도판과 설정은 별도로 보관하며, 각 이미지 검토는 별도
+              요청입니다. 형식 오류가 발생하면 자동으로 재요청하지 않습니다.{' '}
+              {chat && <>브라우저 설정을 지워도 기기의 계정은 유지됩니다. </>}
               {chat && (
                 <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noreferrer">
                   OpenAI 개인정보 처리방침

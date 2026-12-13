@@ -1,7 +1,7 @@
 import type {FigureSpec} from "../types.js";
 import {markPath} from "../figure-path.js";
 import {layerLocks, containsLayer} from "../layer-selection.js";
-import {applyResult, parseResult, type EditScope, type PresetFactory, type Proposal} from "./patch.js";
+import {applyResult, isEmpty, parseResult, type EditScope, type PresetFactory, type Proposal} from "./patch.js";
 import type {Completion, FigureRequest, ReferenceInput, StageName} from "./protocol.js";
 
 export type RenderCheck<T> = {drawing: T; image: string; notes: string[]};
@@ -11,6 +11,7 @@ export type ProgressEvent = {
   review: number;
   attempt: number;
   characters?: number;
+  tokens?: number;
 };
 type Engine<T> = {
   task: string;
@@ -22,7 +23,8 @@ type Engine<T> = {
   examples: ReferenceInput[];
   editable: Map<string, FigureSpec>;
   create?: PresetFactory;
-  guidance: string;
+  guidance: string | ((current: FigureSpec, stage: StageName) => string);
+  correction?: string;
   reviews: number;
   signal: AbortSignal;
   progress: (value: ProgressEvent) => void;
@@ -93,69 +95,79 @@ function message(e: unknown) {
 export function visibleChange(reply: ReturnType<typeof parseResult>) {
   return !!(reply.base || reply.figure || reply.patch.length);
 }
-/** One initial proposal followed by at most N visual reviews. The optional
- * repair request is shared across the run. Never execute any text from the model. */
+/** A failed reply is retained only by the active panel, so the user can
+ * correct it locally. No automatic network repair or unbounded retry loop. */
+export class DraftError extends Error {
+  constructor(
+    readonly answer: string,
+    readonly reason: string,
+  ) {
+    super(reason);
+  }
+}
 export async function generateFigure<T>(run: Engine<T>) {
-  const {task, source, before, scope, examples, editable, guidance, signal} = run;
+  const {task, source, before, scope, examples, editable, signal} = run;
   let current = source,
     check = before,
     report = "",
-    repair = "",
     attempt = 0,
     valid = 0,
     tokens = 0;
-  const maximum = Math.max(0, Math.min(4, Math.floor(run.reviews)));
-  let review = 0,
-    retries = 1;
-  while (review <= maximum) {
+  const maximum =
+    run.correction || !Number.isFinite(run.reviews) ? 0 : Math.max(0, Math.min(4, Math.floor(run.reviews)));
+  const seen = new Set([before.image]);
+  for (let review = 0; review <= maximum; review++) {
     signal.throwIfAborted();
-    const stage: StageName = repair ? "repair" : review ? "review" : "compose";
-    attempt++;
-    const step = {stage, review, attempt};
-    run.progress(step);
+    const stage: StageName = run.correction ? "repair" : review ? "review" : "compose";
+    const step = {stage, review, attempt: ++attempt};
+    run.progress({...step, tokens});
+    const blank = isEmpty(current) && !scope.selected?.length;
+    const hints = typeof run.guidance === "function" ? run.guidance(current, stage) : run.guidance;
     const request: FigureRequest = {
       task,
       stage,
       review,
+      blank,
       scope: scopeText(current, scope),
-      examples,
-      guidance,
-      current: describe(current, scope),
+      // In a review, paths must refer to the last successful version.
+      // Keep the requested original, not unrelated exam diagrams.
+      examples: review ? examples.filter((e) => e.id === "user-original") : examples,
+      guidance: hints,
+      current: describe(current, scope, review ? 27000 : 44000),
       image: check.image,
       ...(run.focus ? {focus: run.focus} : {}),
       ...(run.attachments?.length ? {attachments: run.attachments} : {}),
-      feedback: [report, check.notes.join("\n"), repair].filter(Boolean).join("\n").slice(0, 19800),
+      feedback: [run.correction, report, check.notes.join("\n")].filter(Boolean).join("\n").slice(0, 10000),
     };
     const raw = await run.generate(request, (characters) => {
-      if (!signal.aborted) run.progress({...step, characters});
+      if (!signal.aborted) run.progress({...step, characters, tokens});
     });
     signal.throwIfAborted();
     tokens += (raw.input ?? 0) + (raw.output ?? 0);
-    run.progress({...step, stage: "validate"});
+    run.progress({...step, stage: "validate", tokens});
     try {
       const reply = parseResult(raw.text);
       if (!visibleChange(reply)) return {attempt, valid, tokens, report: reply.summary || "현재 구성을 유지합니다."};
       const next = applyResult(current, reply, scope, editable, run.create);
       signal.throwIfAborted();
-      run.progress({...step, stage: "render"});
+      run.progress({...step, stage: "render", tokens});
       const rendered = await run.render(next.doc);
       signal.throwIfAborted();
+      const repeated = seen.has(rendered.image);
+      if (review && repeated) {
+        report = "이미 검토한 모습과 같아 추가 요청을 멈췄습니다.";
+        break;
+      }
       current = next.doc;
       check = rendered;
+      seen.add(rendered.image);
       valid++;
       run.propose({...next, ...rendered, review});
       report = next.summary;
-      repair = "";
-      review++;
+      if (reply.done || repeated) break;
     } catch (e) {
       signal.throwIfAborted();
-      if (!retries) throw Error("변경안을 검증하지 못했습니다. " + message(e));
-      retries--;
-      repair =
-        "The previous answer was rejected: " +
-        message(e) +
-        "\nInvalid answer for correction only: " +
-        JSON.stringify(raw.text.slice(0, 12000));
+      throw new DraftError(raw.text, message(e));
     }
   }
   return {attempt, valid, tokens, report};

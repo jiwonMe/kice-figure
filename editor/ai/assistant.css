@@ -1348,3 +1348,23 @@ main:has(.ai-proof) .canvas-space {
 .ai-panel .ai-source-list .ai-open-source + .ai-icon {
   margin-left: 0;
 }
+
+.ai-panel .ai-request-budget {
+  padding: 1px 3px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 10.5px;
+  color: inherit;
+}
+.ai-panel .ai-request-budget svg {
+  height: 11px;
+  width: 11px;
+}
+.ai-panel .ai-request-budget:is(:hover, [aria-pressed='true']) {
+  color: #d8bcff;
+}
+.ai-panel .ai-problem p {
+  margin-top: 5px;
+  color: #d8d8dc;
+}

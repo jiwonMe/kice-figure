@@ -1,7 +1,13 @@
 import { useImageSearch } from './useImageSearch'
 import { useImageInputs, type Attachment } from './useImageInputs'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { generateFigure, type RenderCheck, type ProgressEvent, type Version } from '../../src/assistant/engine'
+import {
+  DraftError,
+  generateFigure,
+  type RenderCheck,
+  type ProgressEvent,
+  type Version,
+} from '../../src/assistant/engine'
 import { ProviderError } from '../../src/assistant/wire'
 import { currentSelection } from './selectionContext'
 import type { FocusContext } from '../../src/assistant/protocol'
@@ -39,6 +45,7 @@ type Job = {
   tokens?: number
   report?: string
   issue?: string
+  rejected?: string
   missing?: number
   errorKind?: ProviderError['kind']
 }
@@ -76,6 +83,7 @@ export function useAssistant({
   const [original, include] = useState(false)
   const [pins, pin] = useState<string[]>([])
   const [excluded, exclude] = useState<string[]>([])
+  const [once, single] = useState(false)
   const [auto, chooseAuto] = useState(true)
   const [job, update] = useState<Job>()
   const [index, select] = useState(0)
@@ -215,6 +223,13 @@ export function useAssistant({
     const input = start?.doc ?? source.doc
     const scoped = start && job ? job.only : picked
     const prior = job && start ? job.versions.slice(0, index + 1).slice(-7) : []
+    const reviews = retry || once ? 0 : connection.reviews
+    const correction =
+      retry && job?.rejected
+        ? 'Validation failure: ' +
+          job.issue +
+          '\nDo not repeat the failed step. Only patch the current valid figure.'
+        : undefined
     const initial: Job = {
       source,
       task,
@@ -228,7 +243,7 @@ export function useAssistant({
       model: modelName(connection),
       started: Date.now(),
       step: 'search',
-      reviews: connection.reviews,
+      reviews,
       review: 0,
       attempt: 0,
       before: start ? job?.before : undefined,
@@ -272,14 +287,24 @@ export function useAssistant({
         examples: refs.examples,
         editable: refs.editable,
         create: factory(before.drawing),
-        guidance: guidance([task, ...lookup.queries].join(' '), input, examples, before.drawing),
-        reviews: connection.reviews,
+        guidance: (doc, stage) =>
+          guidance(
+            [task, ...lookup.queries].join(' '),
+            doc,
+            examples,
+            before.drawing,
+            { selected: scoped, hidden: source.hidden },
+            stage,
+            selectedArea?.info,
+          ),
+        reviews,
+        correction,
         signal,
         generate: (request, progress) => complete(connection, request, progress, signal),
-        progress: ({ stage, characters, review, attempt }) => {
+        progress: ({ stage, characters, review, attempt, tokens }) => {
           if (characters !== undefined && Date.now() - tick < 90) return
           tick = Date.now()
-          patch({ step: stage, characters, review, attempt })
+          patch({ step: stage, characters, review, attempt, tokens })
         },
         render: async (doc) => {
           const drawing = await draw(doc)
@@ -304,6 +329,7 @@ export function useAssistant({
           patch({
             step: 'error',
             issue: e instanceof Error ? e.message.slice(0, 360) : '작업이 중단되었습니다.',
+            rejected: e instanceof DraftError ? e.answer : undefined,
             errorKind: e instanceof ProviderError ? e.kind : undefined,
           })
       })
@@ -353,6 +379,8 @@ export function useAssistant({
     apply,
     toTab,
     tracking,
+    once,
+    single,
     begin,
     reset,
     stop,

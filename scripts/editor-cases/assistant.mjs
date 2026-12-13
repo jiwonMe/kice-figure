@@ -417,7 +417,7 @@ export default {
     const pending = new Promise((r) => (release = r));
     const log = await service(page, async (i) => {
       if (!i) await pending;
-      return i < 3 ? "not a JSON result" : {summary: "완료", patch: [add(element("완료"))]};
+      return i < 2 ? "not a JSON result" : {summary: "완료", patch: [add(element("완료"))]};
     });
     await start(page);
     await configure(page, {reviews: 0, examples: 0});
@@ -441,11 +441,12 @@ export default {
     assert.ok((await textArea(page).inputValue()).includes("단층"));
     await textArea(page).press("Enter");
     await received(page, "error");
-    assert.equal(log.length, 3);
+    await wait(300);
+    assert.equal(log.length, 2);
     await shot("ai-invalid");
-    await button(page, "다시 시도");
+    await button(page, "AI 재요청 1회");
     await received(page);
-    assert.equal(log.length, 4);
+    assert.equal(log.length, 3);
     await button(page, "적용");
     await button(page, "도판 AI 닫기");
     assert.equal((await json()).marks.length, 1);
@@ -575,6 +576,9 @@ export default {
     await wait();
     await page.getByText("선택 1개만", {exact: true}).waitFor();
     await type(page, "선택한 값만 수정해 줘");
+    await received(page, "error");
+    assert.equal(log.length, 2);
+    await button(page, "AI 재요청 1회");
     await received(page);
     assert.equal(log.length, 3);
     assert.ok(log.every((c) => c.url.endsWith("/responses") && c.payload.store === false));
