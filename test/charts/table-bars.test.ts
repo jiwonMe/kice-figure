@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test, {type TestContext} from "node:test";
 import {changeset, parse, View, type SceneGroup, type SceneRect, type SceneText} from "vega";
-import {assertFigureSchema, compileFigure, type FigureSpec, type BarSeriesMark} from "../../src/index.js";
+import {assertFigureSchema, renderSVG, compileFigure, type FigureSpec, type BarSeriesMark} from "../../src/index.js";
 import {namedItems, sceneItems, sceneRoot} from "../scene.js";
 
 async function draw(t: TestContext, figure: FigureSpec) {
@@ -10,6 +10,28 @@ async function draw(t: TestContext, figure: FigureSpec) {
   await view.runAsync();
   return view;
 }
+
+test("fitting empty cells and blank lines never prints the literal null or hides a numeric zero", async () => {
+  const spec: FigureSpec = {
+    figureVersion: 1,
+    page: {width: 300, height: 180},
+    marks: [
+      {
+        type: "table",
+        x: 20,
+        y: 30,
+        width: 250,
+        rowHeight: 54,
+        fit: true,
+        rows: [{cells: ["", 0, "양\n\n음"]}, {cells: [{fraction: [1, 2]}, {text: "", fit: false}, "가"]}],
+      },
+    ],
+  };
+  const svg = await renderSVG(compileFigure(assertFigureSchema(spec)));
+  assert(!svg.includes(">null<"));
+  assert(svg.includes(">0<"));
+  assert(svg.includes(">양<") && svg.includes(">음<"));
+});
 
 test("a merged table header and fitted multiline cells keep their spans after numeric rows are edited", async (t) => {
   const data = [{name: "scores", values: [{city: "가", score: 42}]}];

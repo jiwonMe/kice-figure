@@ -255,7 +255,7 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
     ...textLayers(plain, {
       x: signal(x),
       y: signal(
-        "datum.y + datum.h / 2 - (length(split(toString(datum.text), '\\n')) - 1) * datum.lineHeight / 2 + datum.dy"
+        "datum.y + datum.h / 2 - (length(split(toString(datum.text) || '', '\\n')) - 1) * datum.lineHeight / 2 + datum.dy"
       ),
       text: signal("isValid(datum.text) ? toString(datum.text) : ''"),
       lineBreak: value("\n"),
@@ -272,7 +272,7 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
       source: from.data,
       transform: [
         {type: "filter", expr: "datum.fit"},
-        {type: "formula", as: "lines", expr: "split(isValid(datum.text) ? toString(datum.text) : '', '\\n')"},
+        {type: "formula", as: "lines", expr: "split(toString(datum.text) || '', '\\n')"},
         {type: "flatten", fields: ["lines"], as: ["line"], index: "lineNumber"},
         {type: "formula", as: "labelX", expr: x},
         {
