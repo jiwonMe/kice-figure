@@ -8,7 +8,7 @@ import { useTabSet, type ViewSettings, type RememberedFile } from './tab-set'
 import { loadDraft } from './local-drafts'
 import type { Draft, DraftStatus } from './local-drafts'
 import { draw, type Drawing } from './render'
-import { scienceKind } from './science-catalog'
+import { initialLayer, type FigureFormat } from './science-catalog'
 import { caption, type Entry } from './Library'
 
 export type Frame = Selection & { doc: Document; drawing: Drawing; hidden: Set<string> }
@@ -136,12 +136,16 @@ function makeTab(seed: Seed): FileTab {
     control: { current: null },
   }
 }
-async function prepare(title: string, content: Promise<unknown>, reference?: Reference, resume?: Draft) {
+async function prepare(
+  title: string,
+  content: Promise<unknown>,
+  reference?: Reference,
+  resume?: Draft,
+  preferred?: FigureFormat,
+) {
   const doc = assertFigureSchema(await content),
     drawing = await draw(doc)
-  const type = doc.marks?.[0]?.type
-  const auto = scienceKind(type) || ['worldMap', 'koreaMap', 'circuit'].includes(type ?? '')
-  const id = auto && !doc.marks?.[0]?.locked ? '0' : ''
+  const id = initialLayer(doc.marks ?? [], preferred)
   return makeTab({ title, frame: { doc, drawing, id, hidden: new Set(resume?.hidden) }, reference, resume })
 }
 const emptyTab = () => prepare('새 아트보드', Promise.resolve(blank))
@@ -182,7 +186,13 @@ export function useDocuments() {
     }
   }, [])
   const all = [...deck.open, ...deck.closed]
-  async function open(title: string, content: Promise<unknown>, source?: Reference, resume?: Draft) {
+  async function open(
+    title: string,
+    content: Promise<unknown>,
+    source?: Reference,
+    resume?: Draft,
+    preferred?: FigureFormat,
+  ) {
     const existing = resume && deck.open.find((t) => t.current === resume.id)
     if (existing) {
       activate(existing.id)
@@ -190,7 +200,7 @@ export function useDocuments() {
     }
     work((n) => n + 1)
     try {
-      const tab = await prepare(title, content, source, resume)
+      const tab = await prepare(title, content, source, resume, preferred)
       dispatch({ type: 'insert', tabs: [tab], replaceStart: true })
     } catch (e) {
       if (source?.src.startsWith('blob:')) URL.revokeObjectURL(source.src)

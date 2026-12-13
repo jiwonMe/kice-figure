@@ -1,0 +1,146 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 402, "height": 297},
+  "description": "2025-JUN-physics2-Q11-F01 · 경사면 위 p에서 r로 가는 공과 연직 방향의 공",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 12.16, "y": 257.54}, "to": {"x": 391.9, "y": 257.54}, "strokeWidth": 0.97},
+        {"from": {"x": 12.02, "y": 60.16}, "to": {"x": 354.03, "y": 257.54}, "strokeWidth": 1.12},
+        {"from": {"x": 52.69, "y": 73.82}, "to": {"x": 142.51, "y": 73.82}, "strokeWidth": 0.9}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 52.69, "y": 73.82},
+          "from": {"x": 144, "y": 73.82},
+          "to": {"x": 116.92, "y": 36.58},
+          "radius": 26.58,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 354.03, "y": 257.54},
+          "from": {"x": 48.41, "y": 81.04},
+          "to": {"x": 253.87, "y": 257.54},
+          "radius": 25.04,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "경사면 위 p에서 r로 가는 공과 연직 방향의 공",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 52.98, "y": 73.82},
+          "end": {"x": 354.03, "y": 73.82},
+          "rise": 43.35,
+          "dash": [4.31,3.22],
+          "strokeWidth": 0.94
+        },
+        {
+          "id": "B",
+          "start": {"x": 354.03, "y": 247.52},
+          "end": {"x": 354.03, "y": 73.82},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.31,3.22],
+          "strokeWidth": 0.91
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "outline",
+          "radius": 10.11,
+          "label": {"text": "A", "dx": -18.56, "dy": -19.02, "fontSize": 28.782},
+          "strokeWidth": 1.08,
+          "vector": {"length": 32.65, "gap": 1.97, "strokeWidth": 2.76, "headLength": 12.74, "headWidth": 9.28, "angle": 30}
+        },
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "outline",
+          "radius": 10.06,
+          "label": {"text": "B", "dx": 23.65, "dy": -3.85, "fontSize": 27.716},
+          "strokeWidth": 1.08,
+          "vector": {
+            "length": 33.02,
+            "label": {"text": "*v*", "dx": 13.13, "dy": -12.71, "fontSize": 28.782},
+            "gap": 1.93,
+            "strokeWidth": 2.74,
+            "headLength": 12.73,
+            "headWidth": 9.31
+          }
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "dot",
+          "radius": 3.72,
+          "label": {"text": "r", "dx": 12.91, "dy": -4.38, "fontSize": 28.249}
+        }
+      ],
+      "annotations": [
+        {"x": 47.77, "y": 92.46, "text": "p", "fontSize": 27.642},
+        {"x": 354.07, "y": 269.05, "text": "q", "fontSize": 27.642},
+        {"x": 51.49, "y": 29.5, "text": "10", "fontSize": 28.556},
+        {"x": 90.78, "y": 30.8, "text": "m/s", "fontSize": 30.189},
+        {"x": 117.74, "y": 60.66, "text": "30°", "fontSize": 28.726},
+        {"x": 293.43, "y": 245.24, "text": "30°", "fontSize": 29.268},
+        {"x": 53.17, "y": 274.24, "text": "수평면", "fontSize": 24.565}
+      ]
+    },
+    {
+      "type": "contourDrawing",
+      "name": "바닥과 만나는 점",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "접점",
+          "closed": true,
+          "knots": [
+            {"x": 44.26, "y": 81.04, "out": {"x": 0, "y": -2.291982}, "in": {"x": 0, "y": 2.291982}},
+            {"x": 48.41, "y": 76.89, "in": {"x": -2.291982, "y": 0}, "out": {"x": 2.291982, "y": 0}},
+            {"x": 52.56, "y": 81.04, "in": {"x": 0, "y": -2.291982}, "out": {"x": 0, "y": 2.291982}},
+            {"x": 48.41, "y": 85.19, "in": {"x": 2.291982, "y": 0}, "out": {"x": -2.291982, "y": 0}}
+          ],
+          "fill": "#000000",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        },
+        {
+          "id": "s2",
+          "title": "접점",
+          "closed": true,
+          "knots": [
+            {"x": 349.95, "y": 257.54, "out": {"x": 0, "y": -2.253322}, "in": {"x": 0, "y": 2.253322}},
+            {"x": 354.03, "y": 253.46, "in": {"x": -2.253322, "y": 0}, "out": {"x": 2.253322, "y": 0}},
+            {"x": 358.11, "y": 257.54, "in": {"x": 0, "y": -2.253322}, "out": {"x": 0, "y": 2.253322}},
+            {"x": 354.03, "y": 261.62, "in": {"x": 2.253322, "y": 0}, "out": {"x": -2.253322, "y": 0}}
+          ],
+          "fill": "#000000",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        }
+      ]
+    }
+  ]
+}

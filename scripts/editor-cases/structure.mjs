@@ -1,6 +1,26 @@
 import assert from "node:assert/strict";
 
 export default {
+  async librarySelection({page, open, wait, json, shot, h, drag}) {
+    const id = "2024-JUN-physics2-Q20-F01";
+    const selection = async () => page.locator(".tree .layer.picked").first().getAttribute("data-layer-id");
+    await open("포물선과 운동 경로", id);
+    const doc = await json();
+    const layer = doc.marks.findIndex((m) => m.type === "trajectory");
+    assert(layer > 0);
+    assert.equal(await selection(), String(layer));
+    await shot("compound-trajectory");
+    await drag(h("B 경로 높이"), 0, 17);
+    const after = await json();
+    assert(after.marks[layer].arcs[1].rise < doc.marks[layer].arcs[1].rise);
+    assert.deepEqual(after.marks[0], doc.marks[0]);
+    await open("화살표·치수와 각도", id);
+    assert.equal(await selection(), String(doc.marks.findIndex((m) => m.type === "drawingGuide")));
+    await page.keyboard.press("Alt+1");
+    await wait();
+    assert.equal(await selection(), String(layer));
+    assert.deepEqual(await json(), after);
+  },
   async trajectory({page, get, drag, h, wait, shot, pick, fresh, insert}) {
     const b = await page.locator(".drawing>svg").boundingBox();
     const pos = async (x, y) => {

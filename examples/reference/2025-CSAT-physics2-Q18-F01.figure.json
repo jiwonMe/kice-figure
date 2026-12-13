@@ -1,0 +1,247 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 552, "height": 300},
+  "description": "2025-CSAT-physics2-Q18-F01 · 마찰 구간을 지난 물체와 두 경사면",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "name": "마찰 구간 S",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "구간 S",
+          "closed": true,
+          "knots": [{"x": 184.51, "y": 174.91}, {"x": 286.99, "y": 97.83}, {"x": 294.47, "y": 107.89}, {"x": 191.97, "y": 184.91}],
+          "fill": "#b1b1b1",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 10.4, "y": 254.13}, "to": {"x": 543.28, "y": 254.13}, "strokeWidth": 1},
+        {"from": {"x": 79.28, "y": 254.13}, "to": {"x": 334.48, "y": 62.1}, "strokeWidth": 1.66},
+        {"from": {"x": 334.48, "y": 62.1}, "to": {"x": 334.48, "y": 254.13}, "strokeWidth": 1.48},
+        {"from": {"x": 404.14, "y": 159.18}, "to": {"x": 404.14, "y": 254.13}, "strokeWidth": 1.83},
+        {"from": {"x": 404.14, "y": 159.18}, "to": {"x": 516.21, "y": 94.54}, "strokeWidth": 1.65},
+        {"from": {"x": 516.21, "y": 93.64}, "to": {"x": 516.21, "y": 254.13}, "strokeWidth": 1.62},
+        {"from": {"x": 334.14, "y": 62.1}, "to": {"x": 379.17, "y": 62.1}, "strokeWidth": 0.88},
+        {
+          "from": {"x": 362.51, "y": 62.1},
+          "to": {"x": 362.51, "y": 254.13},
+          "label": "6*L*",
+          "dx": 2,
+          "dy": 0,
+          "fontSize": 28.419,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 362.51,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.74,
+          "gap": 32.9
+        },
+        {
+          "from": {"x": 79.28, "y": 254.13},
+          "to": {"x": 334.48, "y": 254.13},
+          "label": "8*L*",
+          "dx": 1,
+          "dy": -1,
+          "fontSize": 28.355,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 273.5,
+          "axis": "x",
+          "extension": 15.71,
+          "headSize": 10.74
+        },
+        {
+          "from": {"x": 191.97, "y": 184.91},
+          "to": {"x": 294.47, "y": 107.89},
+          "label": "4*L*",
+          "dx": 2,
+          "dy": 2,
+          "fontSize": 28.836,
+          "strokeWidth": 0.93,
+          "kind": "dimension",
+          "baseline": 14.03,
+          "axis": "aligned",
+          "extension": 12.08,
+          "headSize": 10.86,
+          "gap": 37.91
+        },
+        {"from": {"x": 171.58, "y": 145.88}, "to": {"x": 217.91, "y": 156.69}, "strokeWidth": 0.86},
+        {"from": {"x": 404.31, "y": 159.18}, "to": {"x": 436.72, "y": 159.18}, "strokeWidth": 0.89}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 79.28, "y": 254.13},
+          "from": {"x": 157.11, "y": 254.13},
+          "to": {"x": 334.48, "y": 62.1},
+          "radius": 39.3,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 334.48, "y": 254.13},
+          "from": {"x": 334.48, "y": 62.1},
+          "to": {"x": 79.28, "y": 254.13},
+          "radius": 12.83,
+          "square": true,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 404.14, "y": 159.18},
+          "from": {"x": 516.21, "y": 94.54},
+          "to": {"x": 500.65, "y": 159.18},
+          "radius": 28.58,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 516.21, "y": 254.13},
+          "from": {"x": 516.21, "y": 94.54},
+          "to": {"x": 79.28, "y": 254.13},
+          "radius": 12.86,
+          "square": true,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 463.42, "y": 125.02},
+          "from": {"x": 516.21, "y": 94.54},
+          "to": {"x": 480.12, "y": 154.13},
+          "radius": 10.82,
+          "square": true,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "마찰 구간을 지난 물체와 두 경사면",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 75.94, "y": 244.36},
+          "end": {"x": 327.93, "y": 54.54},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [5.68,3.14],
+          "strokeWidth": 0.97
+        },
+        {
+          "id": "B",
+          "start": {"x": 327.93, "y": 54.54},
+          "end": {"x": 456.56, "y": 117.64},
+          "rise": 40.78,
+          "dash": [5.68,3.14],
+          "strokeWidth": 0.98
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ball",
+          "radius": 9.42,
+          "label": {"text": "*m*", "dx": -24.62, "dy": -3.93, "fontSize": 28.782},
+          "strokeWidth": 1.04,
+          "vector": {
+            "length": 42.28,
+            "label": {"text": "3*v*_0", "dx": -21.82, "dy": -15.38, "fontSize": 28.782},
+            "gap": 3.77,
+            "strokeWidth": 2.64,
+            "headLength": 12.92,
+            "headWidth": 9.22
+          }
+        },
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 9.63,
+          "strokeWidth": 1.04,
+          "vector": {
+            "length": 43.12,
+            "label": {"text": "*v*_0", "dx": -11.21, "dy": -18.43, "fontSize": 28.249},
+            "gap": 3.78,
+            "strokeWidth": 2.61,
+            "headLength": 12.57,
+            "headWidth": 9.19,
+            "angle": 36.87
+          },
+          "dash": [3.27,2.71]
+        },
+        {
+          "arc": "B",
+          "at": 1,
+          "kind": "ghost",
+          "radius": 9.49,
+          "strokeWidth": 1.07,
+          "vector": {"length": 43.59, "gap": 3.75, "strokeWidth": 2.59, "headLength": 12.68, "headWidth": 9.15, "angle": -60},
+          "dash": [3.27,2.71]
+        }
+      ],
+      "annotations": [
+        {"x": 67.18, "y": 265.8, "text": "p", "fontSize": 27.371},
+        {"x": 345.14, "y": 72.12, "text": "q", "fontSize": 27.1},
+        {"x": 129.94, "y": 238.67, "text": "*θ*", "fontSize": 27.642},
+        {"x": 447.33, "y": 148.5, "text": "*ϕ*", "fontSize": 27.371},
+        {"x": 120.17, "y": 143.07, "text": "구간", "fontSize": 23.81},
+        {"x": 160.73, "y": 143.39, "text": "S", "fontSize": 28.726},
+        {"x": 499.82, "y": 272.38, "text": "수평면", "fontSize": 24.942}
+      ]
+    },
+    {
+      "type": "contourDrawing",
+      "name": "바닥과 만나는 점",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "접점",
+          "closed": true,
+          "knots": [
+            {"x": 73.99, "y": 254.13, "out": {"x": 0, "y": -2.921586}, "in": {"x": 0, "y": 2.921586}},
+            {"x": 79.28, "y": 248.84, "in": {"x": -2.921586, "y": 0}, "out": {"x": 2.921586, "y": 0}},
+            {"x": 84.57, "y": 254.13, "in": {"x": 0, "y": -2.921586}, "out": {"x": 0, "y": 2.921586}},
+            {"x": 79.28, "y": 259.42, "in": {"x": 2.921586, "y": 0}, "out": {"x": -2.921586, "y": 0}}
+          ],
+          "fill": "#000000",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        },
+        {
+          "id": "s2",
+          "title": "접점",
+          "closed": true,
+          "knots": [
+            {"x": 329.2, "y": 62.1, "out": {"x": 0, "y": -2.916063}, "in": {"x": 0, "y": 2.916063}},
+            {"x": 334.48, "y": 56.82, "in": {"x": -2.916063, "y": 0}, "out": {"x": 2.916063, "y": 0}},
+            {"x": 339.76, "y": 62.1, "in": {"x": 0, "y": -2.916063}, "out": {"x": 0, "y": 2.916063}},
+            {"x": 334.48, "y": 67.38, "in": {"x": 2.916063, "y": 0}, "out": {"x": -2.916063, "y": 0}}
+          ],
+          "fill": "#000000",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        }
+      ]
+    }
+  ]
+}

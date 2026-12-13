@@ -1,4 +1,4 @@
-import { scienceFormats, type ScienceKind } from './science-catalog'
+import { scienceFormats, type FigureFormat } from './science-catalog'
 import { useEffect, useMemo, useState } from 'react'
 import { FolderOpen, LayoutGrid, Search, Upload, Layers2, PencilRuler, ImagePlus } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from './components/ui/dialog'
@@ -17,8 +17,8 @@ export type Entry = {
   sub: string
   placement: string
   editable: boolean
-  format?: 'geographic' | 'circuit' | ScienceKind
-  formats?: ('geographic' | 'circuit' | ScienceKind)[]
+  format?: FigureFormat
+  formats?: FigureFormat[]
   evidence: string
 }
 const formats = { geographic: '좌표 지도', circuit: '회로도', ...scienceFormats }
@@ -49,13 +49,16 @@ export function Library({
   initialMode: LibraryMode
   refer: (source: ReferenceImage, fresh: boolean) => void
   close: () => void
-  open: (id: string, content: Promise<unknown>) => void
+  open: (id: string, content: Promise<unknown>, preferred?: FigureFormat) => void
   upload: () => void
 }) {
   const [intent, useAs] = useState(initialMode)
   const [error, warn] = useState('')
   async function choose(r: Entry, thumbnail: HTMLImageElement) {
-    if (intent === 'open') return open(r.id, r.editable ? readFigure(r.id) : imageDocument(r.id))
+    if (intent === 'open') {
+      const preferred = r.formats?.find((f) => formats[f] === kind) ?? r.format
+      return open(r.id, r.editable ? readFigure(r.id) : imageDocument(r.id), preferred)
+    }
     try {
       if (!thumbnail.complete) await thumbnail.decode()
       if (!thumbnail.naturalWidth) throw Error()

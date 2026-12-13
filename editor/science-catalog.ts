@@ -52,3 +52,44 @@ export type ScienceKind = keyof typeof scienceFormats
 export function scienceKind(type: unknown): type is ScienceKind {
   return typeof type === 'string' && Object.hasOwn(scienceFormats, type)
 }
+
+export type FigureFormat = ScienceKind | 'circuit' | 'geographic'
+type Layer = { type: string; locked?: boolean; marks?: Layer[] }
+function category(type: string): FigureFormat | undefined {
+  if (type === 'worldMap' || type === 'koreaMap') return 'geographic'
+  if (type === 'circuit' || scienceKind(type)) return type
+}
+
+// A ground line, background or key can be painted before the actual diagram.
+// Keep all formats searchable without making their paint order the primary label.
+export function figureFormats(marks: Layer[]) {
+  const all = new Set<FigureFormat>()
+  function collect(list: Layer[]) {
+    for (const m of list) {
+      const f = category(m.type)
+      if (f) all.add(f)
+      if (m.type === 'group') collect(m.marks ?? [])
+    }
+  }
+  collect(marks)
+  const accessory = (f: FigureFormat) =>
+    f === 'drawingGuide' || f === 'symbolLegend' ? 2 : f === 'contourDrawing' ? 1 : 0
+  return [...all].sort((a, b) => accessory(a) - accessory(b))
+}
+
+export function initialLayer(marks: Layer[], requested?: FigureFormat) {
+  function find(list: Layer[], prefix: string): string {
+    for (const [i, m] of list.entries()) {
+      if (m.locked) continue
+      const key = prefix + i
+      if (category(m.type) === requested) return key
+      if (m.type === 'group') {
+        const nested = find(m.marks ?? [], key + '.')
+        if (nested) return nested
+      }
+    }
+    return ''
+  }
+  if (requested) return find(marks, '')
+  return marks[0] && !marks[0].locked && category(marks[0].type) ? '0' : ''
+}

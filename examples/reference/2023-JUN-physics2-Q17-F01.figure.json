@@ -1,0 +1,180 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 402, "height": 330},
+  "description": "2023-JUN-physics2-Q17-F01 · 빗면에 수직으로 출발하는 물체와 세 지점",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "name": "수평면의 음영",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "수평면",
+          "closed": true,
+          "knots": [{"x": 10.68, "y": 282.52}, {"x": 393.86, "y": 282.52}, {"x": 393.86, "y": 317.97}, {"x": 10.68, "y": 317.97}],
+          "fill": "#ebebeb",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 11.21, "y": 78.18}, "to": {"x": 364.61, "y": 282.44}, "strokeWidth": 1.12},
+        {"from": {"x": 10.45, "y": 282.49}, "to": {"x": 393.98, "y": 282.49}, "strokeWidth": 1.04},
+        {
+          "from": {"x": 50.84, "y": 100.74},
+          "to": {"x": 108.08, "y": 134.04},
+          "label": "*L*",
+          "dx": -10.79,
+          "dy": 12.38,
+          "fontSize": 26.7,
+          "strokeWidth": 0.89,
+          "kind": "dimension",
+          "baseline": 15.27,
+          "axis": "aligned",
+          "extension": 7.47,
+          "headSize": 10.28
+        },
+        {
+          "from": {"x": 108.08, "y": 134.04},
+          "to": {"x": 280.64, "y": 233.95},
+          "label": "3*L*",
+          "dx": -19.26,
+          "dy": 12.98,
+          "fontSize": 28.836,
+          "strokeWidth": 0.91,
+          "kind": "dimension",
+          "baseline": 15.27,
+          "axis": "aligned",
+          "extension": 7.47,
+          "headSize": 10.6
+        },
+        {"from": {"x": 108.08, "y": 134.04}, "to": {"x": 166.17, "y": 33.88}, "dash": [5.27,3.11], "strokeWidth": 0.86},
+        {"from": {"x": 280.64, "y": 233.95}, "to": {"x": 245.36, "y": 135.27}, "strokeWidth": 0.79}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 50.84, "y": 100.74},
+          "from": {"x": 12.6, "y": 78.7},
+          "to": {"x": 75.36, "y": 58.04},
+          "radius": 16.49,
+          "square": true,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 364.56, "y": 282.36},
+          "from": {"x": 295.33, "y": 282.36},
+          "to": {"x": 50.84, "y": 100.74},
+          "radius": 43.24,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 280.64, "y": 233.95},
+          "from": {"x": 50.84, "y": 100.74},
+          "to": {"x": 245.36, "y": 135.27},
+          "radius": 21.48,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "빗면에 수직으로 출발하는 물체와 세 지점",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 53.48, "y": 95.92},
+          "end": {"x": 280.64, "y": 233.95},
+          "rise": 130.5326,
+          "dash": [3.08,3.01],
+          "strokeWidth": 0.94
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 6.37,
+          "strokeWidth": 0.91,
+          "vector": {"length": 38.34, "gap": 1.78, "strokeWidth": 2.66, "headLength": 12.91, "headWidth": 9.36, "angle": 60},
+          "dash": [3.16,2.03]
+        },
+        {
+          "arc": "A",
+          "at": 0.495906,
+          "kind": "dot",
+          "radius": 4.43,
+          "label": {"text": "q", "dx": 7.86, "dy": -18.91, "fontSize": 27.183}
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "dot",
+          "radius": 4.22,
+          "label": {"text": "r", "dx": 16.47, "dy": -7.81, "fontSize": 28.782}
+        }
+      ],
+      "annotations": [
+        {"x": 34.52, "y": 100.09, "text": "p", "fontSize": 27.371},
+        {"x": 104.2, "y": 115.24, "text": "s", "fontSize": 29.268},
+        {"x": 256.43, "y": 206.2, "text": "*θ*", "fontSize": 28.184},
+        {"x": 299.35, "y": 268.73, "text": "30°", "fontSize": 29.268},
+        {"x": 58.39, "y": 301.27, "text": "수평면", "fontSize": 24.791}
+      ]
+    },
+    {
+      "type": "contourDrawing",
+      "name": "바닥과 만나는 점",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "접점",
+          "closed": true,
+          "knots": [
+            {"x": 46.43, "y": 100.74, "out": {"x": 0, "y": -2.435576}, "in": {"x": 0, "y": 2.435576}},
+            {"x": 50.84, "y": 96.33, "in": {"x": -2.435576, "y": 0}, "out": {"x": 2.435576, "y": 0}},
+            {"x": 55.25, "y": 100.74, "in": {"x": 0, "y": -2.435576}, "out": {"x": 0, "y": 2.435576}},
+            {"x": 50.84, "y": 105.15, "in": {"x": 2.435576, "y": 0}, "out": {"x": -2.435576, "y": 0}}
+          ],
+          "fill": "#000000",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        },
+        {
+          "id": "s2",
+          "title": "접점",
+          "closed": true,
+          "knots": [
+            {"x": 103.72, "y": 134.04, "out": {"x": 0, "y": -2.407962}, "in": {"x": 0, "y": 2.407962}},
+            {"x": 108.08, "y": 129.68, "in": {"x": -2.407962, "y": 0}, "out": {"x": 2.407962, "y": 0}},
+            {"x": 112.44, "y": 134.04, "in": {"x": 0, "y": -2.407962}, "out": {"x": 0, "y": 2.407962}},
+            {"x": 108.08, "y": 138.4, "in": {"x": 2.407962, "y": 0}, "out": {"x": -2.407962, "y": 0}}
+          ],
+          "fill": "#000000",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        }
+      ]
+    }
+  ]
+}

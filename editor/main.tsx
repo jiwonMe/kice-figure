@@ -30,6 +30,7 @@ import { hasSciencePart } from './science-handles'
 import type { CircuitMark } from '../src/circuit-types'
 import { removeWireRange, type WireRange } from '../src/circuit-edit'
 import { CanvasSpace, initialReference, type Reference, type ReferenceImage } from './Reference'
+import type { FigureFormat } from './science-catalog'
 import { Library, type LibraryMode } from './Library'
 import { Stage, type StageMemory } from './Stage'
 import { Inspector } from './Inspector'
@@ -116,9 +117,15 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       }
     }
   }
-  async function open(file: string, content: Promise<unknown>, source?: Reference, resume?: Draft) {
+  async function open(
+    file: string,
+    content: Promise<unknown>,
+    source?: Reference,
+    resume?: Draft,
+    preferred?: FigureFormat,
+  ) {
     try {
-      await desk.open(file, content, source, resume)
+      await desk.open(file, content, source, resume, preferred)
       browse(false)
       warn('')
     } catch (e) {
@@ -790,7 +797,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       )}
       {library && (
         <Library
-          {...{ rows, open, upload }}
+          {...{ rows, upload }}
+          open={(id, content, preferred) => open(id, content, undefined, undefined, preferred)}
           initialMode={library}
           refer={showReference}
           close={() => browse(false)}
