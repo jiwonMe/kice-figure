@@ -34,7 +34,10 @@ import { gripBox, manyParts, partSelection, pickHandle, resolveParts, togglePart
 import { scienceKind } from './science-catalog'
 import { addLayer } from '../src/layer-selection'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
-import { Cable, Frame } from 'lucide-react'
+import { BoardCaption, PageHandles, type FitPage } from './Artboard'
+import { printPage, pageMotion, pageChanges, stretchPage, type PageEdge } from '../src/artboard'
+import type { LayerBox } from '../src/layer-geometry'
+import { Cable } from 'lucide-react'
 import { Toolbar, ZoomMenu } from './ViewTools'
 import { QuickInsert, assetKind, assetMime, draggedPiece } from './Insert'
 import type { Insert } from './objects'
@@ -52,6 +55,7 @@ import type { WireRange } from '../src/circuit-edit'
 
 import type { Reference } from './Reference'
 interface StageProps {
+  fitPage: FitPage
   reference?: Reference
   traceBlank: () => void
   zoomHost: HTMLDivElement | null
@@ -88,6 +92,7 @@ type Gesture = {
   cancel?: () => void
 }
 export function Stage({
+  fitPage,
   reference,
   traceBlank,
   zoomHost,
@@ -146,6 +151,8 @@ export function Stage({
     editPart(part, mark)
   }
   const [gap, showGap] = useState<number>()
+  const [pageDraft, outlinePage] = useState<LayerBox>()
+  const nativePage = printPage(doc)
   const [sweep, paintSweep] = useState<Marquee>()
   const bulk = t.ids.length > 1
   const { width, height } = drawing
@@ -667,6 +674,29 @@ export function Stage({
       gesture.current = author.start({ x: round((x - r.x) / z), y: round((y - r.y) / z) }, e)
       return
     }
+    const edgeHit = el.closest<SVGGElement>('[data-page-edge]')?.dataset.pageEdge as PageEdge | undefined
+    if (edgeHit && doc.page && nativePage && !id) {
+      const page = doc.page
+      const drag = pageMotion(doc)
+      const resize = (dx: number, dy: number, p: PointerEvent) =>
+        stretchPage(page, edgeHit, dx, dy, p.shiftKey, p.altKey, p.metaKey || p.ctrlKey)
+      gesture.current = {
+        x,
+        y,
+        cancel: () => outlinePage(undefined),
+        move: (dx, dy, p) => outlinePage(resize(dx, dy, p)),
+        finish: (dx, dy, p) => {
+          outlinePage(undefined)
+          if (Math.hypot(dx, dy) * z < 1) return
+          try {
+            batchUpdate(pageChanges(page, resize(dx, dy, p), drag))
+          } catch (error) {
+            warn(String((error as Error).message))
+          }
+        },
+      }
+      return
+    }
     const gapHit = el.closest('[data-gap]')?.getAttribute('data-gap')
     if (gapHit != null && t.spacing) {
       const { gap, vertical } = t.spacing
@@ -1048,13 +1078,13 @@ export function Stage({
         style={{ width: w, height: h, marginLeft: pan.x, marginTop: pan.y - 14 }}
       >
         {!preview && (
-          <button className="board-label" onClick={() => select('')}>
-            <Frame />
-            아트보드 1
-            <span>
-              {width} × {height}
-            </span>
-          </button>
+          <BoardCaption
+            width={width}
+            height={height}
+            select={() => select('')}
+            bounds={t.bounds.current}
+            fit={nativePage && tool === 'select' && !typing ? fitPage : undefined}
+          />
         )}
         <div className="drawing" ref={layer} />
         {!preview && reference && !reference.hidden && reference.mode === 'trace' && (
@@ -1152,6 +1182,9 @@ export function Stage({
                 detail={!!focusPart || activeHandle !== undefined}
                 limit={w}
               />
+            )}
+            {tool === 'select' && !id && !plot.active && !sweep && nativePage && (
+              <PageHandles doc={doc} z={z} draft={pageDraft} />
             )}
             {readout && <GuideLines lines={readout.lines} z={z} />}
             {tool === 'select' && !plot.active && !sweep && !focusWire && (

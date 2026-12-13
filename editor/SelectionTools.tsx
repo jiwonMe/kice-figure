@@ -1,3 +1,5 @@
+import { printPage } from '../src/artboard'
+import type { FitPage } from './Artboard'
 import { pointNames, type PointNames } from '../src/plot-points'
 import { Numeric } from './PropertyControls'
 import { PaintField } from './PaintField'
@@ -5,6 +7,7 @@ import { useState } from 'react'
 import {
   MoveDown,
   MoveLeft,
+  Scan,
   Type,
   CircleDot,
   AlignStartVertical,
@@ -74,10 +77,12 @@ function name(doc: Document, id: string) {
   return label(node(doc, id), Number(id.split('.').at(-1)))
 }
 export function SelectionMenu({
+  fitPage,
   tools: t,
   doc,
   hidden,
 }: {
+  fitPage: FitPage
   tools: SelectionTools
   doc: Document
   hidden: Set<string>
@@ -141,6 +146,12 @@ export function SelectionMenu({
                 ? name(doc, id)
                 : '아트보드'}
         </DropdownMenuLabel>
+        {!id && !!doc.marks?.length && printPage(doc) && (
+          <DropdownMenuItem onSelect={() => fitPage(12)}>
+            <Scan />
+            아트보드를 내용에 맞추기
+          </DropdownMenuItem>
+        )}
         {site.editText && (
           <DropdownMenuItem onSelect={site.editText}>
             <TextCursorInput />

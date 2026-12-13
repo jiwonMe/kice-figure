@@ -1,3 +1,4 @@
+import { printPage } from '../src/artboard'
 import { fractionHandles } from './fraction-handles'
 import type { FractionMark } from '../src/types'
 import { verticalHandles } from './vertical-handles'
@@ -376,7 +377,7 @@ export function gizmo(
       y = m.nodes.y ?? 'y'
     rows.forEach((r: RecordNode, i: number) => direct(r[x], r[y], [...data, i, x], [...data, i, y]))
   }
-  const controls = primitiveHandles(m, p, box, ox, oy, z)
+  const controls = !id && printPage(doc) ? undefined : primitiveHandles(m, p, box, ox, oy, z)
   if (controls)
     return {
       boxes:
@@ -437,7 +438,8 @@ export function gizmo(
     }
     return result
   }
-  if (m.type !== 'table' && grow(0, 0).length) handle(box.x + box.w, box.y + box.h, '크기', 'nwse-resize', grow)
+  if ((id || !printPage(doc)) && m.type !== 'table' && grow(0, 0).length)
+    handle(box.x + box.w, box.y + box.h, '크기', 'nwse-resize', grow)
   if (m.type === 'text' && num(enc?.fontSize?.value))
     handle(box.x + box.w, box.y + box.h, '글자 크기', 'nwse-resize', (_, dy) => [
       [channel('fontSize'), Math.max(1, round(enc.fontSize.value + dy))],

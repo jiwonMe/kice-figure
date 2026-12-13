@@ -1,0 +1,87 @@
+.artboard-options {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 6px;
+}
+.artboard-options p {
+  color: var(--muted-foreground, #a2a2a2);
+  font: normal 11px/1.55 var(--font);
+  margin: 4px 2px 0;
+}
+.artboard-options .fit-command,
+.paper-presets button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #383838;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 12px;
+  color: #ededed;
+}
+.artboard-options :is(.fit-command, .paper-presets button):hover {
+  background: #484848;
+}
+.artboard-options svg,
+.page-overflow svg {
+  width: 14px;
+  height: 14px;
+}
+.paper-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.paper-presets button {
+  padding: 8px 0;
+  flex-direction: column;
+  font-size: 11px;
+}
+.paper-presets i {
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  margin: auto;
+  align-self: center;
+}
+.paper-presets button[aria-pressed='true'] {
+  background: #0d99ff35;
+  color: #6cc2ff;
+}
+.paper-edge {
+  pointer-events: all;
+}
+.paper-edge .handle-target {
+  fill: transparent;
+  stroke: none;
+}
+.paper-edge:hover .paper-rim {
+  stroke-width: 3;
+}
+.paper-edge:hover .paper-grip {
+  fill: currentColor;
+}
+.page-overflow {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 7px);
+  color: #ffc98a;
+  border-radius: 6px;
+  background: #382f23;
+  padding: 4px 7px;
+  font: 500 11px/1.4 var(--font);
+  gap: 5px;
+  white-space: nowrap;
+  z-index: 1;
+}
+.page-overflow:hover {
+  background: #4b3a21;
+}
+@container (max-width: 370px) {
+  .page-overflow {
+    bottom: auto;
+    top: calc(100% + 10px);
+  }
+}

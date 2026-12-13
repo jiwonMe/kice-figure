@@ -1,3 +1,4 @@
+import { fitPage } from '../src/artboard'
 import { isPiece, clickPiece, firstPiece, type Assembly } from '../src/piece-compose'
 import { DrawingInspector } from './DrawingInspector'
 import { defaults, toolKey, writingTool } from './drawing-tools'
@@ -334,6 +335,15 @@ function App() {
     warn,
     cutWire,
   })
+  function fitContent(margin: number, extend = false) {
+    if (!state) return
+    try {
+      const changes = fitPage(state.doc, selectionTools.bounds.current, margin, extend)
+      commit(changes)
+    } catch (error) {
+      warn((error as Error).message)
+    }
+  }
   function chooseTool(next: Tool) {
     if (next === 'wire' && state) {
       const visible = (id: string) => ![...state.hidden].some((h) => id === h || id.startsWith(h + '.'))
@@ -577,6 +587,7 @@ function App() {
               replace={() => browse('reference')}
             >
               <Stage
+                fitPage={fitContent}
                 reference={reference}
                 traceBlank={() => browse('blank')}
                 {...state}
@@ -605,7 +616,7 @@ function App() {
               />
             </CanvasSpace>
             {!preview && selectionTools.menu && (
-              <SelectionMenu tools={selectionTools} doc={state.doc} hidden={state.hidden} />
+              <SelectionMenu fitPage={fitContent} tools={selectionTools} doc={state.doc} hidden={state.hidden} />
             )}
             <Rail
               side="right"
@@ -641,6 +652,7 @@ function App() {
               )}
               {!isDrawTool(tool) && !selectionTools.multi && (
                 <Inspector
+                  fitPage={fitContent}
                   {...state}
                   doc={draft?.doc ?? state.doc}
                   action={action}

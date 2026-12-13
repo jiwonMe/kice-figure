@@ -1,3 +1,5 @@
+import { ArtboardOptions, type FitPage } from './Artboard'
+import { printPage } from '../src/artboard'
 import { NumberLineControls } from './NumberLineControls'
 import type { NumberLineMark } from '../src/number-line-types'
 import { FractionControls } from './FractionControls'
@@ -500,6 +502,7 @@ function WireList({ mark, base, update }: { mark: CircuitMark; base: Path; updat
 }
 
 type PartActions = {
+  fitPage: FitPage
   focusPart?: string
   focusWire?: WireRange
   drawWire?: () => void
@@ -507,6 +510,7 @@ type PartActions = {
 }
 
 function Controls({
+  fitPage,
   doc,
   id,
   update,
@@ -962,6 +966,7 @@ function Controls({
         <Section name="크기">
           {m.page ? fields(m.page, [], ['page']) : [field(['width']), field(['height'])]}
           {field(['background'], '#fefefe')}
+          {printPage(doc) && <ArtboardOptions doc={doc} update={update} fit={fitPage} />}
         </Section>
         {m.plot && <Section name="그래프 영역">{fields(m.plot, [], ['plot'])}</Section>}
         {m.scales && field(['scales'], undefined, '척도')}
@@ -1061,6 +1066,7 @@ function Controls({
   )
 }
 export function Inspector({
+  fitPage,
   doc,
   id,
   update,
@@ -1138,7 +1144,7 @@ export function Inspector({
         {science&&<AnnotationControls mark={science} base={markPath(id)}
           center={{x:(doc.page?.width??(typeof doc.width==="number"?doc.width:660))/2,y:(doc.page?.height??(typeof doc.height==="number"?doc.height:353))/2}}
           {...{update,dataTab,focusPart,selectPart}}/>}
-        {!showNote&&<Controls {...{ doc, id, update, dataTab, focusPart, drawWire, selectPart }} />}
+        {!showNote&&<Controls {...{ doc, id, update, fitPage, dataTab, focusPart, drawWire, selectPart }} />}
       </div>
     </aside>
   )

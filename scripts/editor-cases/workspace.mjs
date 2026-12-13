@@ -2,6 +2,75 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async artboard({page, wait, shot, json, h, drag}) {
+    const press = (k) => page.keyboard.press(k);
+    const surface = page.locator(".drawing>svg");
+    const button = (name) => page.getByRole("button", {name, exact: true});
+    await button("한 칸").click();
+    await wait();
+    assert.deepEqual((await json()).page, {width: 330, height: 330});
+    await page.keyboard.down("Shift");
+    await drag(h("아트보드 오른쪽 아래 크기"), 50, 12);
+    await page.keyboard.up("Shift");
+    const larger = await json();
+    assert(larger.page.width > 338);
+    assert.equal(larger.page.width, larger.page.height);
+    await button("가로").click();
+    await wait();
+    await shot("blank-artboard");
+    const b = await surface.boundingBox();
+    const ink = async (key, x, y, x2, y2) => {
+      await press(key);
+      await page.mouse.move(b.x + x, b.y + y);
+      await page.mouse.down();
+      await page.mouse.move(b.x + x2, b.y + y2, {steps: 4});
+      await page.mouse.up();
+      await wait(210);
+    };
+    await ink("r", 81, 50, 244, 182);
+    await ink("l", 300, 94, 377, 152);
+    await press("Escape");
+    await wait();
+    const before = await json();
+    assert.deepEqual(
+      before.marks.map((m) => m.type),
+      ["rect", "rule"],
+    );
+    const coords = (f) => f.marks.map((m) => m.encode.update);
+    const displacement = (f) => coords(f)[0].x.value - coords(f)[1].x.value;
+    await drag(h("아트보드 왼쪽 위 크기"), -42, -24);
+    const after = await json();
+    assert(after.page.width > before.page.width + 30);
+    assert(Math.abs(displacement(after) - displacement(before)) < 0.002);
+    assert(Math.abs(coords(before)[1].x2.value + after.page.width - 660 - coords(after)[1].x2.value) < 0.001);
+    await press("Control+z");
+    await wait();
+    assert.deepEqual(await json(), before);
+    const margin = page.getByRole("spinbutton", {name: "바깥 여백"});
+    await margin.fill("17");
+    await margin.press("Enter");
+    await button("내용에 맞추기").click();
+    await wait(270);
+    const fit = await json();
+    assert(fit.page.width < 400);
+    assert(Math.abs(coords(fit)[0].x.value - 17) < 1.01);
+    assert(Math.abs(displacement(fit) - displacement(before)) < 0.002);
+    await shot("fit-print-area");
+    await drag(h("아트보드 오른쪽 크기"), -127, 0);
+    await page.locator(".page-overflow").click();
+    await wait(230);
+    const extended = await json();
+    assert(extended.page.width >= coords(extended)[1].x2.value + 7);
+    assert.equal(extended.page.height, fit.page.height);
+    const edge = await h("아트보드 왼쪽 크기").boundingBox();
+    await page.mouse.move(edge.x + 7, edge.y + 17);
+    await page.mouse.down();
+    await page.mouse.move(edge.x + 67, edge.y + 17, {steps: 3});
+    await press("Escape");
+    await page.mouse.up();
+    await wait(200);
+    assert.deepEqual(await json(), extended);
+  },
   async ratio({page, wait, shot, h, get, drag}) {
     const b = await page.locator(".drawing>svg").boundingBox(),
       z = b.width / 660;
