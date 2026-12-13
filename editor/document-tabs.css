@@ -1,0 +1,241 @@
+#root {
+  --tab-height: 36px;
+}
+#root > main {
+  position: relative;
+  height: calc(100dvh - var(--tab-height));
+}
+#root > main.hide-ui {
+  height: 100dvh;
+}
+#root:has(> main.hide-ui) .document-tabs {
+  display: none;
+}
+.document-tabs {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--tab-height);
+  gap: 0;
+  color: #c7c7c7;
+  background: #181818;
+  box-shadow: inset 0 -1px #ffffff12;
+  font-size: 12px;
+  font-weight: 450;
+  user-select: none;
+  isolation: isolate;
+}
+.document-tabs svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  stroke-width: 1.65;
+}
+.document-tabs button {
+  color: inherit;
+  font: inherit;
+}
+.document-tabs .tab-action {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: 0 5px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  padding: 0;
+}
+.document-tabs .tab-list {
+  width: 37px;
+}
+.document-tabs .tab-list svg:last-child {
+  width: 11px;
+}
+.document-tabs .tab-action:hover,
+.document-tabs .tab-action[data-state='open'] {
+  background: #ffffff14;
+  color: #fff;
+}
+.document-tabs .new-tab svg {
+  width: 17px;
+  height: 17px;
+}
+.tab-strip {
+  display: flex;
+  min-width: 0;
+  align-self: stretch;
+  scrollbar-width: none;
+  overflow-y: hidden;
+  overflow-x: auto;
+}
+.tab-strip::-webkit-scrollbar {
+  display: none;
+}
+.file-tab {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  position: relative;
+  min-width: 116px;
+  max-width: 232px;
+  padding-right: 6px;
+  box-shadow: inset -1px 0 #ffffff10;
+}
+.file-tab .tab-trigger {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  padding: 0 6px 0 13px;
+  border-radius: 0;
+  justify-content: flex-start;
+}
+.file-tab .tab-trigger svg {
+  opacity: 0.75;
+}
+.file-tab .tab-trigger span,
+.tab-caption,
+.file-tab-menu [data-slot='dropdown-menu-label'] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.file-tab:hover {
+  background: #ffffff0b;
+  color: white;
+}
+.file-tab.active {
+  color: #fff;
+  background: var(--panel);
+  box-shadow:
+    inset 0 2px #0d99ff,
+    inset -1px 0 #ffffff0d;
+}
+.file-tab.active .tab-trigger svg {
+  color: #80caff;
+  opacity: 1;
+}
+.file-tab[data-status='failure'] .tab-trigger svg,
+.file-tab[data-status='fork'] .tab-trigger svg {
+  color: #ffc179;
+  opacity: 1;
+}
+.file-tab .close-tab {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  opacity: 0;
+  border-radius: 5px;
+}
+.file-tab .close-tab svg {
+  width: 13px;
+  height: 13px;
+}
+.file-tab:is(.active, :hover, :focus-within) .close-tab {
+  opacity: 0.82;
+}
+.file-tab .close-tab:hover {
+  background: #ffffff24;
+  color: #fff;
+  opacity: 1;
+}
+.file-tab.dragging {
+  opacity: 0.5;
+}
+.file-tab[data-insert]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 3px;
+  bottom: 3px;
+  width: 2px;
+  background: #0d99ff;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.file-tab[data-insert='after']::after {
+  left: auto;
+  right: 0;
+}
+.file-tab.renaming {
+  padding: 0 6px;
+  width: 210px;
+}
+.file-tab input {
+  font-size: 12px;
+  height: 24px;
+  min-width: 0;
+  width: 100%;
+  background: #202020;
+  color: #fff;
+  outline: 2px solid #0d99ff;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+}
+.empty-tab-space {
+  flex: 1;
+  align-self: stretch;
+}
+.document-tabs button:focus-visible {
+  outline: 2px solid #7fc9ff;
+  outline-offset: -2px;
+}
+.file-tab-menu,
+.all-tabs {
+  min-width: min(245px, 85vw);
+  max-width: min(350px, 92vw);
+  max-height: min(75dvh, 560px);
+  overflow: auto;
+}
+.tab-caption {
+  flex: 1;
+  min-width: 0;
+}
+.tab-spin {
+  animation: tab-saving 0.9s linear infinite;
+}
+@keyframes tab-saving {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 759px) {
+  #root {
+    --tab-height: 40px;
+  }
+  .file-tab {
+    min-width: 110px;
+    max-width: min(65vw, 200px);
+    padding-right: 4px;
+  }
+  .file-tab .tab-trigger {
+    padding-left: 10px;
+    gap: 5px;
+  }
+  .file-tab .close-tab {
+    width: 26px;
+    height: 28px;
+  }
+  .document-tabs .tab-action {
+    height: 30px;
+  }
+}
+@media (pointer: coarse) {
+  .file-tab .close-tab {
+    opacity: 0.82;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-spin {
+    animation: none;
+  }
+}

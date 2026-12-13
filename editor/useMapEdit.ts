@@ -5,12 +5,10 @@ export type MapDraft = { source: Document; doc: Document; id: string; moveOnly: 
 
 // Pointer samples from both DialKit and the stage are absolute, not deltas.
 // Keep only the last sample per display frame. Never put a preview in history.
-export function useMapEdit(source: Document | undefined, id: string, commit: Update) {
+export function useMapEdit(source: Document | undefined, id: string, commit: Update, active = true) {
   const [draft, show] = useState<MapDraft>()
   const pointer = useRef<number | null>(null)
-  const pending = useRef<{ source: Document; id: string; changes: Change[]; key: string } | undefined>(
-    undefined,
-  )
+  const pending = useRef<{ source: Document; id: string; changes: Change[]; key: string } | undefined>(undefined)
   const frame = useRef(0)
   const latest = useRef(commit)
   useLayoutEffect(() => {
@@ -18,6 +16,7 @@ export function useMapEdit(source: Document | undefined, id: string, commit: Upd
   }, [commit])
 
   useLayoutEffect(() => {
+    if (!active) return
     function cancel() {
       cancelAnimationFrame(frame.current)
       frame.current = 0
@@ -50,7 +49,7 @@ export function useMapEdit(source: Document | undefined, id: string, commit: Upd
       window.removeEventListener('blur', blur)
       cancel()
     }
-  }, [source, id])
+  }, [source, id, active])
 
   const update: Update = (changes, key) => {
     if (!source || !changes.length) return

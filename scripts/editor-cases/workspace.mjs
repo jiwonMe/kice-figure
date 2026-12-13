@@ -2,6 +2,208 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async tabFiles({page, json, wait, shot}) {
+    const p = page;
+    const tabs = p.locator(".document-tabs [role=tab]");
+    const current = p.locator(".document-tabs [role=tab][aria-selected=true]");
+    const button = (name) => p.getByRole("button", {name, exact: true});
+    const payload = (name, width, broken = false) => ({
+      name: name + ".figure.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(
+        broken ? "{.invalid" : JSON.stringify({figureVersion: 1, page: {width, height: 245}, marks: []}),
+      ),
+    });
+    await p
+      .getByLabel("JSON 파일 열기")
+      .setInputFiles([payload("첫 도판", 430), payload("읽기 실패", 470, true), payload("첫 도판", 560)]);
+    await p.getByRole("alert").filter({hasText: "읽기 실패"}).waitFor();
+    await button("오류 닫기").click();
+    assert.deepEqual(await tabs.allTextContents(), ["첫 도판", "첫 도판 2"]);
+    assert.equal((await json()).page.width, 560);
+    await tabs.first().click();
+    assert.equal((await json()).page.width, 430);
+    await p.keyboard.press("Shift+r");
+    await p.locator(".library input[type=file]").setInputFiles({
+      name: "연습.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+        "base64",
+      ),
+    });
+    const img = p.locator(".reference-image img");
+    await img.waitFor();
+    const original = await img.getAttribute("src");
+    assert.match(original, /^blob:/);
+    await button("겹치기").click();
+    await wait();
+    await tabs.last().click();
+    await wait();
+    assert.equal(await p.locator(".reference-tools").count(), 0);
+    await tabs.first().click();
+    await wait();
+    const trace = p.locator(".trace-image");
+    assert.equal(await trace.getAttribute("src"), original);
+    await tabs.first().click({button: "right"});
+    await p.getByRole("menuitem", {name: "탭 복제"}).click();
+    await wait(340);
+    assert.notEqual(await trace.getAttribute("src"), original);
+    await button("원본 닫기").click();
+    await tabs.first().click();
+    await wait();
+    assert(await trace.evaluate((im) => im.complete && im.naturalWidth > 0));
+    await button("원본 닫기").click();
+    await wait();
+    await p.keyboard.press("Control+s");
+    await p.locator(".document-state[data-state=saved]").waitFor();
+    const n = await tabs.count();
+    await tabs.last().click();
+    await button("최근 문서").click();
+    await button("열기 · 첫 도판").click();
+    await wait(230);
+    assert.equal(await current.textContent(), "첫 도판");
+    assert.equal(await tabs.count(), n);
+    await p.setViewportSize({width: 390, height: 844});
+    await wait(200);
+    await button("새 탭").click();
+    await wait(245);
+    await shot("tab-strip-mobile");
+    const box = await current.boundingBox();
+    assert(box.x > 0 && box.x + box.width < 390);
+    await button("탭 목록").click();
+    await wait(280);
+    await shot("tab-overflow");
+    await p.getByRole("menuitem", {name: /첫 도판 2/}).click();
+    await wait();
+    assert.equal(await current.textContent(), "첫 도판 2");
+    assert.equal(await p.locator(".drawing>svg").count(), 1);
+  },
+  async documentTabs({page, wait, shot, json, insert, open}) {
+    const tablist = page.getByRole("tablist", {name: "작업 파일"});
+    const tabs = tablist.getByRole("tab");
+    const selected = () => tablist.getByRole("tab", {selected: true});
+    const name = async (t) => {
+      await selected().dblclick();
+      const input = page.getByRole("textbox", {name: "탭 이름"});
+      await input.fill(t);
+      await input.press("Enter");
+      await wait();
+    };
+    const press = async (k) => {
+      await page.keyboard.press(k);
+      await wait(225);
+    };
+    const btn = (name) => page.getByRole("button", {name, exact: true});
+    const count = async (n) => assert.equal(await tabs.count(), n);
+    const menu = async (item, i) => {
+      await (i === undefined ? selected() : tabs.nth(i)).click({button: "right"});
+      await page.getByRole("menuitem", {name: item}).click();
+      await wait(290);
+    };
+    const view = async () => {
+      const b = await page.locator(".drawing>svg").boundingBox();
+      return [b.x, b.y, b.width].map((x) => Math.round(x));
+    };
+    await count(1);
+    await insert("포물선과 운동 경로");
+    await name("역학 / 물체 A");
+    assert.equal(await selected().textContent(), "역학 - 물체 A");
+    await press("Control+c");
+    const a = await json();
+    assert.equal(a.marks.length, 1);
+    await press("Equal");
+    await page.keyboard.down("Space");
+    await page.mouse.move(510, 500);
+    await page.mouse.down();
+    await page.mouse.move(616, 464, {steps: 5});
+    await page.mouse.up();
+    await page.keyboard.up("Space");
+    await wait();
+    const first = await view();
+    await btn("새 탭").click();
+    await wait();
+    await count(2);
+    assert.equal((await json()).marks.length, 0);
+    await name("두 번째 문서");
+    await press("Control+v");
+    const b = await json();
+    assert.equal(b.marks.length, 1);
+    assert.equal(b.marks[0].type, "trajectory");
+    assert.notDeepEqual(b, a);
+    await press("Control+z");
+    assert.equal((await json()).marks.length, 0);
+    await press("Alt+1");
+    assert.deepEqual(await view(), first);
+    assert.deepEqual(await json(), a);
+    assert.equal(await page.locator('.layer.picked[data-layer-id="0"]').count(), 1);
+    await press("Control+z");
+    assert.equal((await json()).marks.length, 0);
+    await press("Control+Alt+ArrowRight");
+    assert.equal(await selected().textContent(), "두 번째 문서");
+    await press("Control+Shift+z");
+    assert.deepEqual(await json(), b);
+    await menu("탭 복제");
+    await count(3);
+    assert.equal(await selected().textContent(), "두 번째 문서 사본");
+    assert.deepEqual(await json(), b);
+    await press("Control+a");
+    await press("Delete");
+    assert.equal((await json()).marks.length, 0);
+    await page.locator(".file-tab").last().click({button: "middle"});
+    await wait(440);
+    await count(2);
+    assert.deepEqual(await json(), b);
+    await press("Control+Alt+Shift+t");
+    await count(3);
+    await press("Control+z");
+    assert.deepEqual(await json(), b);
+    await menu("왼쪽으로 이동");
+    assert.equal(await tabs.nth(1).getAttribute("aria-selected"), "true");
+    const loc = tabs.last();
+    await loc.dragTo(tabs.first(), {targetPosition: {x: 5, y: 15}});
+    await wait();
+    assert.equal(await tabs.first().textContent(), "두 번째 문서");
+    await menu("오른쪽 탭 닫기", 1);
+    await count(2);
+    await press("Control+Alt+t");
+    await count(3);
+    await press("p");
+    const rect = await page.locator(".board").boundingBox();
+    const point = (x, y) => page.mouse.click(rect.x + x, rect.y + y);
+    await point(115, 177);
+    await point(227, 71);
+    await press("Alt+1");
+    assert.deepEqual(await json(), b);
+    await press("Alt+3");
+    await page.getByText("2개 점", {exact: true}).waitFor();
+    await point(315, 226);
+    await press("Enter");
+    assert.equal((await json()).marks[0].shapes[0].knots.length, 3);
+    await open("과학 삽화와 윤곽선", "2026-JUN-chem1-Q01-F01");
+    await count(4);
+    await shot("file-tabs");
+    const textarea = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    const word = await page.locator(".drawing text").filter({hasText: "에탄올"}).first().boundingBox();
+    await page.mouse.dblclick(word.x + 5, word.y + word.height / 2);
+    await textarea.fill("기호 A");
+    await tabs.first().click();
+    await wait(400);
+    await tabs.last().click();
+    await wait(240);
+    assert.equal((await json()).marks[15].annotations[1].text, "기호 A");
+    await menu("다른 탭 닫기");
+    await count(1);
+    await press("Control+Alt+w");
+    await wait(310);
+    await count(1);
+    assert.equal((await json()).marks.length, 0);
+    await btn("탭 목록").click();
+    await page.getByRole("menuitem").filter({hasText: "2026 6월 모의평가"}).first().click();
+    await wait(310);
+    await count(2);
+    assert.equal((await json()).marks[15].annotations[1].text, "기호 A");
+  },
   async localBackup({page, insert, json}) {
     await page.addInitScript(() =>
       Object.defineProperty(window, "indexedDB", {

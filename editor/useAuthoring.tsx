@@ -2,7 +2,7 @@ import { extension, type PenExtension } from './pen-extend'
 import type { PenStart } from './DrawingPins'
 import type { ContourDrawingMark } from '../src/contour-types'
 import type { Document } from './model'
-import { useEffect, useState, type PointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { PinHint, closestPin, type Pin, type PinPair } from './DrawingPins'
 import { Check, CornerDownLeft, Undo2, X } from 'lucide-react'
 import { curvePath, type CurveKnot } from '../src/cubic'
@@ -103,7 +103,9 @@ function qControls(path: CurveKnot[], z: number) {
   ))
 }
 
+export type PenMemory = { points: CurveKnot[]; resume?: PenExtension }
 export function useAuthoring({
+  memory,
   doc,
   id,
   extend,
@@ -117,6 +119,7 @@ export function useAuthoring({
   add,
   cancel,
 }: {
+  memory: { pen?: PenMemory }
   doc: Document
   id: string
   penFrom: { current: PenStart | undefined }
@@ -130,8 +133,12 @@ export function useAuthoring({
   add: (m: FigureMark, write: boolean, separate?: boolean, pair?: PinPair) => void
   cancel: () => void
 }) {
-  const [resume, continuePen] = useState<PenExtension>()
-  const [points, place] = useState<CurveKnot[]>([])
+  const restore = useRef(tool === 'pen' && !!memory.pen)
+  const [resume, continuePen] = useState<PenExtension | undefined>(memory.pen?.resume)
+  const [points, place] = useState<CurveKnot[]>(memory.pen?.points ?? [])
+  useLayoutEffect(() => {
+    memory.pen = tool === 'pen' && points.length ? { points, resume } : undefined
+  }, [tool, points, resume, memory])
   const [hover, track] = useState<Target>()
   const [tip, sketch] = useState<CurveKnot>()
   const [draft, preview] = useState<Draft>()
@@ -145,6 +152,10 @@ export function useAuthoring({
     sample([])
   }
   useEffect(() => {
+    if (restore.current) {
+      restore.current = false
+      return
+    }
     clear()
     const request = penFrom.current
     penFrom.current = undefined

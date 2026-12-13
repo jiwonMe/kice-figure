@@ -71,7 +71,9 @@ export type Command =
   | 'connect'
   | 'reverse'
 export type SelectionTools = ReturnType<typeof useSelection>
+export type EditorClipboard = { clip: ReturnType<typeof layerClipboard>; count: number; flow?: FlowDiagramMark }
 type Options = {
+  copied: { current: EditorClipboard | undefined }
   doc: Document
   state: Selection
   hidden: Set<string>
@@ -84,12 +86,20 @@ type Options = {
 }
 type MenuSite = { x: number; y: number; under: string[]; editText?: () => void }
 
-export function useSelection({ doc, state, hidden, select, save, update, warn, cutWire, activatePen }: Options) {
+export function useSelection({
+  copied,
+  doc,
+  state,
+  hidden,
+  select,
+  save,
+  update,
+  warn,
+  cutWire,
+  activatePen,
+}: Options) {
   const [hover, highlight] = useState<string>()
   const [menu, open] = useState<MenuSite>()
-  const copied = useRef<
-    { clip: ReturnType<typeof layerClipboard>; count: number; flow?: FlowDiagramMark } | undefined
-  >(undefined)
   const bounds = useRef<LayerBounds>(new Map())
   const [, readBounds] = useState<LayerBounds>()
 

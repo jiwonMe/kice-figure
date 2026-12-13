@@ -1,3 +1,5 @@
+import { useDocuments, type DocumentWorkspace, type FileTab, type Frame, blank } from './useDocuments'
+import { DocumentTabs } from './DocumentTabs'
 import { useLocalDrafts, type Draft } from './local-drafts'
 import { RecentDocuments } from './RecentDocuments'
 import { fitPage } from '../src/artboard'
@@ -5,7 +7,7 @@ import { isPiece, clickPiece, firstPiece, type Assembly } from '../src/piece-com
 import { DrawingInspector } from './DrawingInspector'
 import { defaults, toolKey, writingTool } from './drawing-tools'
 import { isDrawTool } from './model'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { X } from 'lucide-react'
 import { FileBar, OutputBar, Rail, ShortcutDialog } from './Workspace'
@@ -20,29 +22,25 @@ import { useMapEdit } from './useMapEdit'
 import { createObject, type Insert } from './objects'
 import { InsertDialog } from './Insert'
 import type { FigureMark } from '../src/types'
-import { scienceKind } from './science-catalog'
 import { hasSciencePart } from './science-handles'
 import type { CircuitMark } from '../src/circuit-types'
 import { removeWireRange, type WireRange } from '../src/circuit-edit'
 import { CanvasSpace, initialReference, type Reference, type ReferenceImage } from './Reference'
-import { caption, Library, type LibraryMode, type Entry } from './Library'
-import { Stage } from './Stage'
+import { Library, type LibraryMode } from './Library'
+import { Stage, type StageMemory } from './Stage'
 import { Inspector } from './Inspector'
 import { Layers } from './Layers'
 import { assertFigureSchema } from '../src/validate'
 import './style.css'
 import './workspace.css'
 
-type Frame = Selection & {
-  doc: Document
-  drawing: Drawing
-  hidden: Set<string>
-}
-const blank: Document = { figureVersion: 1, page: { width: 660, height: 353 }, marks: [] }
-function App() {
-  const [rows, catalog] = useState<Entry[]>([]),
-    [file, name] = useState('새 아트보드'),
-    [state, set] = useState<Frame>()
+function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; active: boolean }) {
+  const { seed } = tab
+  const { rows } = desk
+  const [file, name] = useState(seed.title),
+    [state, set] = useState<Frame>(seed.frame)
+  const memory = useRef<StageMemory>({}).current
+  const loading = useRef<Promise<Drawing> | undefined>(undefined)
   const [tool, setTool] = useState<Tool>('select'),
     [preview, view] = useState(false)
   const [style, setStyle] = useState(defaults)
@@ -51,10 +49,13 @@ function App() {
   const [clean, hidePanels] = useState(false)
   const [zoomHost, attachZoom] = useState<HTMLDivElement | null>(null)
   const imageInput = useRef<HTMLInputElement>(null)
-  const [reference, refer] = useState<Reference>()
+  const [reference, refer] = useState<Reference | undefined>(seed.reference)
   const drafts = useLocalDrafts(state, file, reference)
+  useLayoutEffect(() => {
+    drafts.start(seed.frame, seed.title, seed.reference, seed.resume)
+  }, [seed])
   const [recents, showRecent] = useState<Promise<void>>()
-  const recent = () => showRecent(drafts.ready())
+  const recent = () => showRecent(desk.ready())
   const saveJSON = () => {
     if (state) {
       download(file + '.figure.json', JSON.stringify(state.doc, null, 2), 'application/json')
@@ -67,12 +68,12 @@ function App() {
   const [left, toggleLeft] = useState(innerWidth >= 760),
     [right, toggleRight] = useState(innerWidth >= 950)
   const input = useRef<HTMLInputElement>(null),
-    version = useRef(0),
-    session = useRef(0)
+    version = useRef(0)
   const undo = useRef<Frame[]>([]),
     redo = useRef<Frame[]>([]),
     merge = useRef({ key: '', time: 0 })
-  const entry = rows.find((r) => r.id === file)
+  const display =
+    reference?.caption && file === reference.name + '-재현' ? reference.caption + ' · 재현' : desk.title(file)
   useEffect(() => {
     const mobile = matchMedia('(max-width: 759px)')
     const wide = matchMedia('(min-width: 950px)')
@@ -86,13 +87,6 @@ function App() {
       mobile.removeEventListener('change', layout)
       wide.removeEventListener('change', layout)
     }
-  }, [])
-  useEffect(() => {
-    fetch('/library/index.json')
-      .then((r) => r.json())
-      .then(catalog)
-      .catch(() => warn('기출 목록을 불러올 수 없습니다.'))
-    void open('새 아트보드', Promise.resolve(blank))
   }, [])
   useEffect(() => {
     const src = reference?.src
@@ -116,41 +110,13 @@ function App() {
     }
   }
   async function open(file: string, content: Promise<unknown>, source?: Reference, resume?: Draft) {
-    const token = ++version.current
     try {
-      const doc = assertFigureSchema(await content),
-        drawing = await draw(doc)
-      if (token !== version.current) return
-      undo.current = []
-      redo.current = []
-      merge.current.key = ''
-      session.current++
-      refer(source)
-      name(file)
-      const initial: Frame = {
-        doc,
-        drawing,
-        id:
-          scienceKind(doc.marks?.[0]?.type) ||
-          ['worldMap', 'koreaMap', 'circuit'].includes(doc.marks?.[0]?.type ?? '')
-            ? '0'
-            : '',
-        hidden: new Set(resume?.hidden),
-      }
-      drafts.start(initial, file, source, resume)
-      set(initial)
-      edit(undefined)
+      await desk.open(file, content, source, resume)
       browse(false)
       warn('')
-      setTool('select')
-      view(false)
-      hidePanels(false)
-      if (innerWidth < 760) {
-        toggleLeft(false)
-        toggleRight(false)
-      }
     } catch (e) {
-      if (token === version.current) warn(String(e))
+      browse(false)
+      warn(String(e))
     }
   }
   function step(back: boolean) {
@@ -177,7 +143,7 @@ function App() {
     if (!state) return
     const token = ++version.current
     try {
-      const drawing = placed ?? (doc === state.doc ? state.drawing : await draw(doc))
+      const drawing = placed ?? (doc === state.doc ? state.drawing : await (loading.current = draw(doc)))
       if (token !== version.current) return
       if (
         !key ||
@@ -214,6 +180,8 @@ function App() {
       edit(undefined)
     } catch (e) {
       if (token === version.current) warn(String(e))
+    } finally {
+      if (token === version.current) loading.current = undefined
     }
   }
   function placeMap(id: string, x: number, y: number, key: string) {
@@ -237,7 +205,7 @@ function App() {
   const commit: Update = (changes, key) => {
     if (state && changes.length) void change(apply(state.doc, changes), state.id, key)
   }
-  const { update, draft } = useMapEdit(state?.doc, state?.id ?? '', commit)
+  const { update, draft } = useMapEdit(state.doc, state.id, commit, active)
   function editCircuit(id: string, mark: CircuitMark, part?: string) {
     if (part) setTool('select')
     if (state) void change(apply(state.doc, [[markPath(id), mark]]), id, '', state.hidden, undefined, part ?? '')
@@ -341,6 +309,7 @@ function App() {
     warn('')
   }
   const selectionTools = useSelection({
+    copied: desk.clipboard,
     doc: state?.doc ?? blank,
     state: state ?? { id: '' },
     hidden: state?.hidden ?? new Set(),
@@ -386,8 +355,9 @@ function App() {
     else if (cmd === 'delete' || cmd === 'up' || cmd === 'down') selectionTools.run(cmd)
   }
   useEffect(() => {
+    if (!active) return
     function keyboard(e: KeyboardEvent) {
-      if (e.defaultPrevented) return
+      if (e.defaultPrevented || (e.target as Element).closest('.document-tabs input')) return
       const target = e.target as Element
       if (target.closest('.sheet,.sheet-dialog')) {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && !e.defaultPrevented) {
@@ -506,6 +476,45 @@ function App() {
     return () => window.removeEventListener('keydown', keyboard)
   })
   const upload = () => input.current?.click()
+  const pristine =
+    !!tab.starter &&
+    state.doc === seed.frame.doc &&
+    !reference &&
+    file === seed.title &&
+    tool === 'select' &&
+    drafts.status === 'empty' &&
+    !undo.current.length &&
+    !redo.current.length
+  useLayoutEffect(() => {
+    desk.report(tab.id, { title: file, display, status: drafts.status, current: drafts.current, pristine })
+  }, [tab.id, file, display, drafts.status, drafts.current, pristine])
+  useImperativeHandle(tab.control, () => ({
+    rename: name,
+    exportJSON: saveJSON,
+    snapshot: () => ({ title: file, frame: state, reference }),
+    canClose: () => drafts.status !== 'failure' && drafts.status !== 'writing',
+    ready: async () => {
+      if (loading.current) await loading.current.catch(() => {})
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+      await drafts.ready()
+    },
+    openJSON: upload,
+    recent,
+    library: () => browse('open'),
+    forget: drafts.forget,
+  }))
+  useEffect(() => {
+    if (!active) {
+      merge.current.key = ''
+      selectionTools.highlight(undefined)
+      selectionTools.close()
+      browse(false)
+      showRecent(undefined)
+      showInsert(false)
+      showHelp(false)
+    }
+  }, [active])
+  if (!active) return null
   const message = error && (
     <div className="alert" role="alert">
       {error}
@@ -521,10 +530,15 @@ function App() {
         ref={input}
         type="file"
         accept=".json"
+        multiple
+        aria-label="JSON 파일 열기"
         onChange={(e) => {
-          const f = e.target.files?.[0]
-          if (f) void open(f.name.replace(/(\.figure)?\.json$/, ''), f.text().then(JSON.parse))
+          const files = Array.from(e.target.files ?? [])
           e.target.value = ''
+          if (files.length) {
+            browse(false)
+            void desk.upload(files)
+          }
         }}
       />
       <input
@@ -545,7 +559,11 @@ function App() {
           }
         }}
       />
-      <main key={session.current} className={clean && !preview ? 'hide-ui' : ''}>
+      <main
+        id={'panel-' + tab.id}
+        aria-labelledby={'tab-' + tab.id}
+        className={clean && !preview ? 'hide-ui' : ''}
+      >
         {state && (
           <>
             {!preview && (left || right) && (
@@ -570,19 +588,13 @@ function App() {
                       save: () => void drafts.save(),
                       status: drafts.status,
                     }}
-                    name={
-                      entry
-                        ? caption(entry)
-                        : reference?.caption && file === reference.name + '-재현'
-                          ? reference.caption + ' · 재현'
-                          : file
-                    }
+                    name={display}
                     open={left}
                     toggle={() => {
                       toggleLeft(!left)
                       if (innerWidth < 760) toggleRight(false)
                     }}
-                    create={() => void open('새 아트보드', Promise.resolve(blank))}
+                    create={desk.create}
                     load={upload}
                     library={() => browse('open')}
                     reference={() => browse('reference')}
@@ -619,6 +631,7 @@ function App() {
               replace={() => browse('reference')}
             >
               <Stage
+                memory={memory}
                 fitPage={fitContent}
                 reference={reference}
                 traceBlank={() => browse('blank')}
@@ -710,7 +723,7 @@ function App() {
         <RecentDocuments
           ready={recents}
           current={drafts.current}
-          forget={drafts.forget}
+          forget={desk.forget}
           close={() => showRecent(undefined)}
           restore={(saved) => open(saved.title, Promise.resolve(saved.doc), saved.reference, saved)}
         />
@@ -758,6 +771,25 @@ function App() {
           <span>자동 저장에 실패했습니다. 이 탭을 닫기 전에 도판을 파일로 보관하세요.</span>
           <button onClick={saveJSON}>JSON 받기</button>
           <button onClick={() => void drafts.save()}>다시 저장</button>
+        </div>
+      )}
+    </>
+  )
+}
+function App() {
+  const desk = useDocuments()
+  return (
+    <>
+      <DocumentTabs desk={desk} />
+      {desk.all.map((tab) => (
+        <Editor key={tab.id} active={tab.id === desk.deck.active} desk={desk} tab={tab} />
+      ))}
+      {desk.error && (
+        <div className="alert" role="alert">
+          {desk.error}
+          <button aria-label="오류 닫기" onClick={() => desk.warn('')}>
+            <X />
+          </button>
         </div>
       )}
     </>

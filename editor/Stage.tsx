@@ -57,7 +57,14 @@ import type { CircuitMark } from '../src/circuit-types'
 import type { WireRange } from '../src/circuit-edit'
 
 import type { Reference } from './Reference'
+export type StageMemory = {
+  zoom?: number | null
+  pan?: { x: number; y: number }
+  grid?: boolean
+  pen?: import('./useAuthoring').PenMemory
+}
 interface StageProps {
+  memory: StageMemory
   fitPage: FitPage
   reference?: Reference
   traceBlank: () => void
@@ -95,6 +102,7 @@ type Gesture = {
   cancel?: () => void
 }
 export function Stage({
+  memory,
   fitPage,
   reference,
   traceBlank,
@@ -130,11 +138,14 @@ export function Stage({
     layer = useRef<HTMLDivElement>(null),
     gesture = useRef<Gesture | null>(null)
   const [space, setSpace] = useState(false),
-    [grid, toggle] = useState(false)
+    [grid, toggle] = useState(memory.grid ?? false)
   const [drop, outlineDrop] = useState<{ x: number; y: number; plan?: DropPlan }>()
   const [viewport, resize] = useState({ w: 0, h: 0 }),
-    [zoom, setZoom] = useState<number | null>(null),
-    [pan, move] = useState({ x: 0, y: 0 })
+    [zoom, setZoom] = useState<number | null>(memory.zoom ?? null),
+    [pan, move] = useState(memory.pan ?? { x: 0, y: 0 })
+  useLayoutEffect(() => {
+    Object.assign(memory, { zoom, pan, grid })
+  }, [memory, zoom, pan, grid])
   const [measure, measureEdges] = useState(false)
   const [readout, setReadout] = useState<DragReadout>()
   const [activeHandle, setActiveHandle] = useState<number>()
@@ -166,6 +177,7 @@ export function Stage({
     h = height * z
   const pins = useRef<Pin[]>([])
   const author = useAuthoring({
+    memory,
     doc,
     id,
     penFrom: t.penFrom,
