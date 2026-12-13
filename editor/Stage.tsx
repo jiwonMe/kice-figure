@@ -1,3 +1,4 @@
+import { planPiece, PieceDrop, type DropPlan } from './PieceDrop'
 import { usePlotInk } from './usePlotInk'
 import { placeFlowNode } from '../src/flow-compose'
 import type { FlowDiagramMark } from '../src/flow-types'
@@ -27,7 +28,7 @@ import { addLayer } from '../src/layer-selection'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { Cable, Frame } from 'lucide-react'
 import { Toolbar, ZoomMenu } from './ViewTools'
-import { QuickInsert, assetKind, assetMime } from './Insert'
+import { QuickInsert, assetKind, assetMime, draggedPiece } from './Insert'
 import type { Insert } from './objects'
 import { alignDrag, type DragReadout } from './gizmo-alignment'
 import { GuideLines, SelectionFrame } from './GripPrimitives'
@@ -114,7 +115,7 @@ export function Stage({
     gesture = useRef<Gesture | null>(null)
   const [space, setSpace] = useState(false),
     [grid, toggle] = useState(false)
-  const [drop, outlineDrop] = useState<{ x: number; y: number }>()
+  const [drop, outlineDrop] = useState<{ x: number; y: number; plan?: DropPlan }>()
   const [viewport, resize] = useState({ w: 0, h: 0 }),
     [zoom, setZoom] = useState<number | null>(null),
     [pan, move] = useState({ x: 0, y: 0 })
@@ -907,6 +908,31 @@ export function Stage({
       g.finish?.(dx, dy, e)
     } else if (g.cancel || Math.hypot(dx, dy) * z > 1) g.move?.(dx, dy, e)
   }
+  function assetDrop(
+    e: React.DragEvent<HTMLDivElement>,
+    key = draggedPiece(e.dataTransfer) as string | undefined,
+  ) {
+    const b = e.currentTarget.getBoundingClientRect()
+    const x = e.clientX - b.left,
+      y = e.clientY - b.top
+    const at = { x: round(x / z), y: round(y / z) }
+    return {
+      x,
+      y,
+      at,
+      plan: planPiece(
+        doc,
+        svg,
+        bulk ? '' : id,
+        key,
+        at,
+        z,
+        Math.min(width / 660, height / 353),
+        e.ctrlKey || e.metaKey,
+        e.altKey,
+      ),
+    }
+  }
   const cursor =
     space || preview || tool === 'pan'
       ? 'grab'
@@ -941,8 +967,7 @@ export function Stage({
           if (preview || !e.dataTransfer.types.includes(assetMime)) return
           e.preventDefault()
           e.dataTransfer.dropEffect = 'copy'
-          const b = e.currentTarget.getBoundingClientRect()
-          outlineDrop({ x: e.clientX - b.left, y: e.clientY - b.top })
+          outlineDrop(assetDrop(e))
         }}
         onDragLeave={(e) => {
           if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget))
@@ -953,8 +978,11 @@ export function Stage({
           const kind = assetKind(e.dataTransfer.getData(assetMime))
           if (!kind || kind === 'image' || preview) return
           e.preventDefault()
-          const b = e.currentTarget.getBoundingClientRect()
-          insert(kind, { x: round((e.clientX - b.left) / z), y: round((e.clientY - b.top) / z) })
+          const { plan, at } = assetDrop(e, kind)
+          if (plan?.edit) {
+            setTool('select')
+            editPart(plan.edit.key, plan.edit.mark)
+          } else insert(kind, at)
         }}
         onPointerLeave={() => {
           wire.leave()
@@ -984,7 +1012,13 @@ export function Stage({
         )}
         {drop && (
           <div className="asset-target">
-            <i style={{ left: drop.x, top: drop.y }} />
+            {drop.plan ? (
+              <svg width={w} height={h} className="gizmo">
+                <PieceDrop plan={drop.plan} z={z} width={w} at={drop} />
+              </svg>
+            ) : (
+              <i style={{ left: drop.x, top: drop.y }} />
+            )}
           </div>
         )}
         {blankCanvas &&

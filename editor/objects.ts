@@ -1,3 +1,4 @@
+import {isPiece,makePiece,type Piece} from '../src/piece-compose'
 import {makeFlow,makeFlowCycle,makeDivision} from '../src/flow-edit'
 import {makeLattice} from '../src/lattice-presets'
 import {makeTetra} from '../src/tetra-edit'
@@ -26,6 +27,7 @@ import type { FigureMark, FigureGroupMark } from '../src/types'
 import { primitive, round, type PrimitiveTool } from './model'
 
 export type ObjectKind =
+  | Piece
   | ScienceKind
   | PrimitiveTool
   | 'worldMap'
@@ -47,7 +49,7 @@ export type ObjectKind =
   | 'pulleyExperiment'
   | 'fraction'
   | 'circuit'
-export type Insert = (kind: ObjectKind | 'image', at?:{x:number;y:number}) => void
+export type Insert = (kind: ObjectKind | 'image', at?:{x:number;y:number},separate?:boolean) => void
 
 // Keep dataset and scale names local to each chart so copies remain independent.
 function chart(
@@ -150,6 +152,7 @@ export function createObject(
     width: size(w),
     height: size(h),
   })
+  if(isPiece(kind))return makePiece(kind,cx,cy,unit)
   switch (kind) {
     case 'energyLevels':
       return {type:kind,x:cx-size(128),y:cy-size(133),width:size(254),height:size(268),fontSize:size(20),

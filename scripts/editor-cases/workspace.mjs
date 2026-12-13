@@ -2,6 +2,52 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async pieces({page, click, get, wait, shot, json}) {
+    const board = page.locator(".board");
+    const b = await board.boundingBox(),
+      z = b.width / 660;
+    await click("에셋");
+    const search = page.locator(".asset-search input");
+    const part = (k) => page.locator('[data-asset="' + k + '"]');
+    const place = async (k, x, y, shotName) => {
+      await search.fill(k);
+      const bounds = await part(k).boundingBox();
+      await page.mouse.move(bounds.x + 36, bounds.y + 26);
+      await page.mouse.down();
+      await page.mouse.move(b.x + x * z, b.y + y * z, {steps: 8});
+      await page.mouse.move(b.x + x * z + 0.5, b.y + y * z);
+      await page.locator(".assembly-preview").waitFor();
+      if (shotName) await shot(shotName);
+      await page.mouse.up();
+      await wait(310);
+    };
+    await place("device-pulley", 302, 78, "part-pulley");
+    await place("device-load", 280, 228, "part-drop");
+    await place("device-load", 325, 190);
+    const scene = await get();
+    assert.equal(scene.units.length, 3);
+    assert.deepEqual(
+      scene.units.slice(1).map((q) => q.hang.at),
+      ["leftRope", "rightRope"],
+    );
+    assert.equal(scene.units[2].support, scene.units[0].id);
+    await shot("part-joined");
+    await part("device-load").click({modifiers: ["Alt"]});
+    await wait(260);
+    assert.equal((await json()).marks.length, 2);
+    await search.fill("비커");
+    await search.press("Enter");
+    await wait(300);
+    assert.equal((await json()).marks[2].vessels.length, 1);
+    await place("glass-tube", 480, 179, "part-glass");
+    const m = (await json()).marks[2];
+    assert.deepEqual(
+      m.vessels.map((q) => q.kind),
+      ["beaker", "tube"],
+    );
+    assert(Math.abs(m.x + m.vessels[1].x - 480) < 2);
+    await shot("part-breakdown");
+  },
   async picker({page, wait, shot, click, get, attr}) {
     const button = (name) => page.getByRole("button", {name, exact: true});
     await wait();

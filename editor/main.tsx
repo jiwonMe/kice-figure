@@ -1,3 +1,4 @@
+import { isPiece, clickPiece, firstPiece, type Assembly } from '../src/piece-compose'
 import { DrawingInspector } from './DrawingInspector'
 import { defaults, toolKey, writingTool } from './drawing-tools'
 import { isDrawTool } from './model'
@@ -239,15 +240,16 @@ function App() {
       warn(e instanceof Error ? e.message : String(e))
     }
   }
-  function add(mark: FigureMark, drawn = false) {
+  function add(mark: FigureMark, drawn = false, part?: string) {
     if (!state) return
     const marks = [...(state.doc.marks ?? []), mark]
     const focus =
-      drawn && mark.type === 'flowDiagram'
+      part ??
+      (drawn && mark.type === 'flowDiagram'
         ? 'nodes:' + mark.nodes[0].id
         : drawn && mark.type === 'contourDrawing'
           ? 'shapes:' + mark.shapes[0].id
-          : undefined
+          : undefined)
     void change({ ...state.doc, marks }, String(marks.length - 1), '', state.hidden, undefined, focus)
     if (!drawn || !style.repeat || mark.type === 'signalPlot' || writingTool(tool))
       setTool(mark.type === 'circuit' ? 'wire' : 'select')
@@ -256,11 +258,41 @@ function App() {
       toggleRight(false)
     }
   }
-  const insert: Insert = (kind, at) => {
+  const insert: Insert = (kind, at, separate) => {
     if (!state) return
     showInsert(false)
     if (kind === 'image') imageInput.current?.click()
-    else add(createObject(kind, state.drawing, state.doc.marks?.length ?? 0, at))
+    else {
+      if (
+        isPiece(kind) &&
+        !at &&
+        !separate &&
+        state.id &&
+        !state.layers &&
+        !state.parts &&
+        !state.hidden.has(state.id)
+      ) {
+        const m = node(state.doc, state.id)
+        if (m?.type === 'apparatusScene' || m?.type === 'glassware') {
+          const result = clickPiece(m as Assembly, kind, state.focusPart)
+          if (result) {
+            setTool('select')
+            void change(
+              apply(state.doc, [[markPath(state.id), result.next]]),
+              state.id,
+              '',
+              state.hidden,
+              undefined,
+              result.key,
+            )
+            if (innerWidth < 760) toggleLeft(false)
+            return
+          }
+        }
+      }
+      const mark = createObject(kind, state.drawing, state.doc.marks?.length ?? 0, at)
+      add(mark, false, isPiece(kind) ? firstPiece(mark as Assembly) : undefined)
+    }
   }
   function select(id: string, focus?: string | WireRange) {
     if (state) {

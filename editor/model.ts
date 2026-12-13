@@ -1,3 +1,5 @@
+import { deviceNames } from '../src/apparatus-edit'
+import { glassNames } from '../src/glass-geometry'
 import { scienceFormats } from './science-catalog'
 import type { FigureSpec, FigureMark } from '../src/types.js'
 
@@ -137,6 +139,10 @@ export function label(m: RecordNode, i: number): string {
     return m.shapes[0].title
   if (m.type === 'circuit' && m.name === 'network') return '회로도'
   if (m.name) return m.name
+  if (m.type === 'apparatusScene' && m.units?.length === 1)
+    return deviceNames[m.units[0].kind as keyof typeof deviceNames]
+  if (m.type === 'glassware' && m.vessels?.length === 1)
+    return glassNames[m.vessels[0].kind as keyof typeof glassNames]
   if (m.type === 'group') {
     const series = m.marks?.find((m: RecordNode) => m.type === 'plotSeries')
     if (series) return series.line ? '꺾은선그래프' : '산점도'

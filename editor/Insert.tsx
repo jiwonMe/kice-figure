@@ -1,3 +1,4 @@
+import { devicePieces, glassPieces, pieceTitle, isPiece, isGlass, type Piece } from '../src/piece-compose'
 import './asset-picker.css'
 import { sections, hasPreview, previewPath } from './asset-groups'
 import { useEffect, useRef, useState } from 'react'
@@ -69,7 +70,14 @@ import { Input } from './components/ui/input'
 import type { Insert } from './objects'
 
 type Kind = Parameters<Insert>[0]
+const pieces = Object.fromEntries(
+  [...devicePieces, ...glassPieces].map((k) => [
+    k,
+    [pieceTitle(k), isGlass(k) ? Beaker : Box, isGlass(k) ? '화학 실험 용액 실험기구' : '물리 실험기구'],
+  ]),
+) as Record<Piece, [string, LucideIcon, string]>
 const items: Record<Kind, [string, LucideIcon, string]> = {
+  ...pieces,
   worldMap: ['세계지도', Globe2, '지도 국가 지리 worldMap'],
   koreaMap: ['한국지도', MapPinned, '행정구역 시도 시군구 지리 koreaMap'],
   bars: ['막대그래프', ChartColumn, '차트 barSeries'],
@@ -209,6 +217,11 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
 }
 const normalize = (s: string) => s.normalize('NFKC').toLowerCase().replace(/\s/g, '')
 export const assetMime = 'application/x-figure-object'
+export const pieceMime = 'application/x-figure-part-'
+export function draggedPiece(data: DataTransfer) {
+  const type = data.types.find((s) => s.startsWith(pieceMime))
+  if (type) return [...devicePieces, ...glassPieces].find((k) => k.toLowerCase() === type.slice(pieceMime.length))
+}
 export function assetKind(raw: string): Kind | undefined {
   return Object.hasOwn(items, raw) ? (raw as Kind) : undefined
 }
@@ -275,7 +288,8 @@ export function Assets({ insert }: { insert: Insert }) {
             filter('')
           }}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.nativeEvent.isComposing && results.length) insert(results[0].kinds[0])
+            if (e.key === 'Enter' && !e.nativeEvent.isComposing && results.length)
+              insert(results[0].kinds[0], undefined, e.altKey)
             if (e.key === 'Escape') set('')
           }}
         />
@@ -297,7 +311,11 @@ export function Assets({ insert }: { insert: Insert }) {
             ))}
           </select>
         </label>
-        <p>클릭해서 추가하거나 캔버스로 드래그하세요.</p>
+        <p>
+          {results.some((r) => r.kinds.some(isPiece)) && (group || query)
+            ? '선택한 장치나 용기에 추가합니다. Alt를 누르면 새 레이어가 됩니다.'
+            : '클릭해서 추가하거나 캔버스로 드래그하세요.'}
+        </p>
       </div>
       <div key={group + query} className="asset-list scroll">
         {results.map(({ title, kinds }) => {
@@ -328,10 +346,11 @@ export function Assets({ insert }: { insert: Insert }) {
                         data-asset={k}
                         title={name}
                         draggable={k !== 'image'}
-                        onClick={() => insert(k)}
+                        onClick={(e) => insert(k, undefined, e.altKey)}
                         onDragStart={(e) => {
                           e.dataTransfer.effectAllowed = 'copy'
                           e.dataTransfer.setData(assetMime, k)
+                          if (isPiece(k)) e.dataTransfer.setData(pieceMime + k.toLowerCase(), k)
                         }}
                       >
                         <Preview kind={k} />
@@ -409,7 +428,7 @@ export function InsertDialog({ insert, close }: { insert: Insert; close: () => v
             }}
             onKeyDown={(e) => {
               if (e.nativeEvent.isComposing || !choices.length) return
-              if (e.key === 'Enter') insert(choices[active])
+              if (e.key === 'Enter') insert(choices[active], undefined, e.altKey)
               if (['ArrowUp', 'ArrowDown'].includes(e.key)) {
                 e.preventDefault()
                 pick((active + (e.key === 'ArrowUp' ? -1 : 1) + choices.length) % choices.length)
@@ -438,7 +457,7 @@ export function InsertDialog({ insert, close }: { insert: Insert; close: () => v
                       title={label}
                       data-asset={kind}
                       aria-current={choices[active] === kind}
-                      onClick={() => insert(kind)}
+                      onClick={(e) => insert(kind, undefined, e.altKey)}
                     >
                       <Preview kind={kind} />
                       <span>{label}</span>

@@ -3,6 +3,7 @@ import { Cable, Plus, Trash2 } from 'lucide-react'
 import type { ApparatusAnchor, ApparatusKind, ApparatusSceneMark, Hanger } from '../src/apparatus-types'
 import { apparatusLayout } from '../src/apparatus-geometry'
 import {
+  deviceNames as devices,
   apparatusPart,
   validSupports,
   mountUnit,
@@ -21,30 +22,6 @@ import { MeasurementFields } from './MeasurementFields'
 import { Spreadsheet } from './Spreadsheet'
 import type { Path } from './model'
 
-const devices: Record<ApparatusKind, string> = {
-  bench: '실험대',
-  cart: '수레',
-  speaker: '스피커',
-  microphone: '마이크',
-  meter: '소음 측정기',
-  sensor: '운동 센서',
-  laptop: '노트북',
-  rail: '레일',
-  gate: '측정 게이트',
-  block: '직육면체',
-  load: '물체',
-  ceiling: '천장',
-  floor: '수평면',
-  scale: '전자저울',
-  chargingRod: '대전 막대',
-  metalSphere: '도체구',
-  stand: '스탠드',
-  springScale: '용수철저울',
-  pulley: '도르래',
-  magnet: '자석',
-  cylinder: '원기둥',
-  solenoid: '솔레노이드',
-}
 const pinNames = {
   target: '측정점',
   center: '몸체 중심',

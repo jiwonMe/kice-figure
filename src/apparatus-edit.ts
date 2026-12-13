@@ -190,6 +190,30 @@ export function removeApparatusPart(m: ApparatusSceneMark, key: string) {
   return next;
 }
 
+export const deviceNames: Record<ApparatusKind, string> = {
+  bench: "실험대",
+  cart: "수레",
+  speaker: "스피커",
+  microphone: "마이크",
+  meter: "소음 측정기",
+  sensor: "운동 센서",
+  laptop: "노트북",
+  rail: "레일",
+  gate: "측정 게이트",
+  block: "직육면체",
+  load: "물체",
+  ceiling: "천장",
+  floor: "수평면",
+  scale: "전자저울",
+  chargingRod: "대전 막대",
+  metalSphere: "도체구",
+  stand: "스탠드",
+  springScale: "용수철저울",
+  pulley: "도르래",
+  magnet: "자석",
+  cylinder: "원기둥",
+  solenoid: "솔레노이드",
+};
 type UnitPreset = Omit<ApparatusUnit, "id" | "kind" | "x" | "y" | "support">;
 export const apparatusPresets: Record<ApparatusKind, UnitPreset> = {
   bench: {width: 250, height: 10, depth: {x: -30, y: -36}, legs: 28},
@@ -215,6 +239,22 @@ export const apparatusPresets: Record<ApparatusKind, UnitPreset> = {
   magnet: {width: 69, height: 49, magnet: {first: "N", symbols: true}},
   cylinder: {width: 56, height: 48, cylinder: {first: "#999", hidden: true}},
 };
+export function apparatusPreset(kind: ApparatusKind, id: string, scale = 1): ApparatusUnit {
+  const p = structuredClone(apparatusPresets[kind]);
+  const d = p.depth;
+  return {
+    kind,
+    id,
+    x: 0,
+    y: 0,
+    ...p,
+    width: p.width * scale,
+    height: p.height * scale,
+    ...(d && {depth: {x: d.x * scale, y: d.y * scale}}),
+    ...(p.legs && {legs: p.legs * scale}),
+    ...(p.strokeWidth && {strokeWidth: p.strokeWidth * scale}),
+  };
+}
 export function addApparatusPart(
   m: ApparatusSceneMark,
   kind: ApparatusKind | "cables" | "guides" | "angles",
@@ -251,8 +291,7 @@ export function addApparatusPart(
   }
   const key = nextId(m.units, kind),
     scale = layout.fs / 23;
-  const preset = structuredClone(apparatusPresets[kind]),
-    d = preset.depth;
+  const preset = apparatusPreset(kind, key, scale);
   const parent = source ? layout.frame(source).unit : undefined;
   const attached =
     parent &&
@@ -280,15 +319,9 @@ export function addApparatusPart(
   if (hangs && kind === "metalSphere") preset.height = preset.width;
   const pos = layout.frame(id).base;
   next.units.push({
-    kind,
-    id: key,
+    ...preset,
     x: attached ? 0 : pos.x + dx,
     y: hangs ? (kind === "pulley" ? 0 : layout.fs * 1.45) : attached ? 0 : pos.y,
-    ...preset,
-    width: preset.width * scale,
-    height: preset.height * scale,
-    ...(d && {depth: {x: d.x * scale, y: d.y * scale}}),
-    ...(preset.legs && {legs: preset.legs * scale}),
     ...(source && attached && {support: source}),
   });
   return {next, key: "units:" + key};
