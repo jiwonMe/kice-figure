@@ -1,0 +1,248 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 192,
+    "height": 258
+  },
+  "marks": [
+    {
+      "type": "strata",
+      "x": 11.25,
+      "y": 12.25,
+      "width": 170.789,
+      "fontSize": 22.45,
+      "strokeWidth": 1.5,
+      "beds": [
+        {
+          "id": "B1",
+          "bottom": {
+            "y": 34.27
+          },
+          "title": "석회암",
+          "fill": "white",
+          "pattern": {
+            "kind": "brick",
+            "spacing": 7.19,
+            "size": 1.14,
+            "pitch": 14.27,
+            "phase": -2.23,
+            "offset": 3.9
+          },
+          "label": {
+            "text": "석회암",
+            "haloWidth": 7.5,
+            "dx": -1.1,
+            "dy": -0.15,
+            "fontSize": 24.5,
+            "font": "kice:serif"
+          }
+        },
+        {
+          "id": "B2",
+          "bottom": {
+            "y": 138.049,
+            "endY": 175.749,
+            "strokeWidth": 1.06,
+            "points": [
+              {
+                "x": 7.749,
+                "y": 141.749
+              },
+              {
+                "x": 17.749,
+                "y": 149.749
+              },
+              {
+                "x": 25.748,
+                "y": 152.749
+              },
+              {
+                "x": 43.748,
+                "y": 147.749
+              },
+              {
+                "x": 58.748,
+                "y": 146.749
+              },
+              {
+                "x": 64.748,
+                "y": 137.749
+              },
+              {
+                "x": 74.748,
+                "y": 132.749
+              },
+              {
+                "x": 87.748,
+                "y": 134.749
+              },
+              {
+                "x": 100.748,
+                "y": 137.749
+              },
+              {
+                "x": 112.748,
+                "y": 136.749
+              },
+              {
+                "x": 121.748,
+                "y": 138.749
+              },
+              {
+                "x": 132.748,
+                "y": 136.749
+              },
+              {
+                "x": 142.748,
+                "y": 142.749
+              },
+              {
+                "x": 150.748,
+                "y": 144.749
+              },
+              {
+                "x": 157.748,
+                "y": 152.749
+              },
+              {
+                "x": 162.748,
+                "y": 165.749
+              }
+            ]
+          },
+          "title": "셰일",
+          "fill": "#bebebe",
+          "pattern": {
+            "kind": "hatch",
+            "spacing": 6.48,
+            "size": 1.36,
+            "angle": 0,
+            "phase": -0.62
+          },
+          "label": {
+            "text": "셰일",
+            "haloWidth": 6.5,
+            "dx": -1.35,
+            "dy": -4.3,
+            "fontSize": 22.65
+          }
+        },
+        {
+          "id": "B3",
+          "bottom": {
+            "y": 236.498
+          },
+          "title": "화강암",
+          "fill": "white",
+          "pattern": {
+            "kind": "crosses",
+            "spacing": 12.04,
+            "size": 0.91,
+            "pitch": 18.225,
+            "phase": -4.9,
+            "offset": -4.55,
+            "length": 6.67
+          },
+          "label": {
+            "text": "화강암 B",
+            "haloWidth": 7.5,
+            "dx": 1.5,
+            "dy": 9.8,
+            "fontSize": 24.85,
+            "font": "kice:serif"
+          }
+        }
+      ],
+      "fragments": [
+        {
+          "id": "F1",
+          "source": "B3",
+          "x": 11.749,
+          "y": 136.749,
+          "width": 12,
+          "height": 14,
+          "angle": 32,
+          "seed": 17,
+          "strokeWidth": 1.02
+        },
+        {
+          "id": "F2",
+          "source": "B3",
+          "x": 25.2485,
+          "y": 145.749,
+          "width": 18.999,
+          "height": 10,
+          "angle": 6,
+          "seed": 34,
+          "strokeWidth": 1.02
+        },
+        {
+          "id": "F3",
+          "source": "B3",
+          "x": 46.248,
+          "y": 143.749,
+          "width": 15,
+          "height": 14,
+          "angle": 26,
+          "seed": 51,
+          "strokeWidth": 1.02
+        },
+        {
+          "id": "F4",
+          "source": "B3",
+          "x": 66.748,
+          "y": 132.749,
+          "width": 16,
+          "height": 16,
+          "angle": 43,
+          "seed": 68,
+          "strokeWidth": 1.02
+        },
+        {
+          "id": "F5",
+          "source": "B3",
+          "x": 97.248,
+          "y": 127.249,
+          "width": 25,
+          "height": 17,
+          "angle": -22,
+          "seed": 85,
+          "strokeWidth": 1.02
+        },
+        {
+          "id": "F6",
+          "source": "B3",
+          "x": 123.748,
+          "y": 131.249,
+          "width": 24,
+          "height": 15,
+          "angle": -21,
+          "seed": 102,
+          "strokeWidth": 1.02
+        },
+        {
+          "id": "F7",
+          "source": "B3",
+          "x": 148.748,
+          "y": 135.249,
+          "width": 24,
+          "height": 19,
+          "angle": -28,
+          "seed": 119,
+          "strokeWidth": 1.02
+        },
+        {
+          "id": "F8",
+          "source": "B3",
+          "x": 163.2475,
+          "y": 153.249,
+          "width": 14.999,
+          "height": 23,
+          "angle": -66,
+          "seed": 136,
+          "strokeWidth": 1.02
+        }
+      ]
+    }
+  ]
+}

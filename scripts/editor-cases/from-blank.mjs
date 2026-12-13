@@ -397,7 +397,151 @@ async function horizontalRig(ctx, second) {
     assert.equal(body.height ?? body.width, 32.44);
   }
 }
+async function earthSection(ctx, b) {
+  const {page, wait, pick, click} = ctx;
+  const id = "2023-CSAT-earth1-Q19-F0" + (b ? 2 : 1);
+  const {stroke, numbers, tool, button, finish, label, point, color} = await board(ctx, id, 192, 258);
+  const press = async (name) => {
+    await button(name).click();
+    await wait(140);
+  };
+  const x = b ? 11.25 : 9.67,
+    r = b ? 182.04 : 179.7,
+    start = b ? 150.3 : 125.5,
+    end = b ? 188 : 161;
+  await tool("Shift+b");
+  await numbers("글자 크기", 22.45);
+  await numbers("선 굵기", 1.5);
+  await stroke(x, 12.25, r, 248.75);
+  await press("경계 넣기");
+  await stroke(92, 46.52, 92, 46.52);
+  await press("경계 넣기");
+  await stroke(x + 1, start + (end - start) / (r - x), r - 1, end - (end - start) / (r - x));
+  await numbers("경계선 굵기", 1.06);
+  await press("굴곡점 넣기");
+  await page.keyboard.down("Alt");
+  for (const [u, v] of b
+    ? [
+        [19, 154],
+        [29, 162],
+        [37, 165],
+        [55, 160],
+        [70, 159],
+        [76, 150],
+        [86, 145],
+        [99, 147],
+        [112, 150],
+        [124, 149],
+        [133, 151],
+        [144, 149],
+        [154, 155],
+        [162, 157],
+        [169, 165],
+        [174, 178],
+      ]
+    : [
+        [21, 128],
+        [33, 134],
+        [42, 137],
+        [55, 137],
+        [60, 142],
+        [63, 151],
+        [75, 152],
+        [86, 144],
+        [99, 149],
+        [106, 148],
+        [111, 144],
+        [127, 146],
+        [133, 153],
+        [139, 158],
+        [144, 170],
+        [152, 170],
+        [156, 173],
+        [165, 169],
+        [172, 164],
+        [176, 166],
+      ])
+    await stroke(u, v, u, v);
+  await page.keyboard.up("Alt");
+  await page.mouse.click(...point(87, 100), {button: "right"});
+  await wait();
+  async function bed(index, rock, text, offset, w, props) {
+    await pick("편집 대상", "beds:B" + index);
+    await press(rock);
+    if (index === 2) await color("지층 색", "BEBEBE");
+    await press("지층 이름 표시");
+    await label("지층 표기", text, offset[0], offset[1], offset[2]);
+    await click("지층 표기 배치");
+    if (index !== 2) await pick("서체", "kice:serif");
+    await numbers("흰 테두리", w);
+    await click("지층 표기 배치");
+    await press("캔버스에서 무늬 조절");
+    for (const [name, v] of Object.entries(props)) await numbers(name, v);
+    await press("무늬 편집 완료");
+  }
+  await bed(1, "석회암", "석회암", [b ? -1.1 : 0.3, -0.15, 24.5], 7.5, {
+    "세로 간격": b ? 7.19 : 8,
+    "가로 간격": b ? 14.27 : 15.94,
+    "세로 시작 위치": b ? -2.23 : -3.88,
+    "가로 시작 위치": b ? 3.9 : 4.54,
+    "선 굵기": 1.14,
+  });
+  await bed(2, "셰일", "셰일", [b ? -1.35 : 0, b ? -4.3 : -3.85, 22.65], 6.5, {
+    간격: b ? 6.48 : 6.48,
+    "시작 위치": b ? -0.62 : -1,
+    "선 굵기": b ? 1.36 : 1.16,
+  });
+  await bed(3, "화강암", b ? "화강암 B" : "화강암 A", [b ? 1.5 : 1, b ? 9.8 : 10.7, 24.85], 7.5, {
+    "세로 간격": b ? 12.04 : 12.06,
+    "가로 간격": 18.225,
+    "세로 시작 위치": b ? -4.9 : 6.57,
+    "가로 시작 위치": b ? -4.55 : -4.05,
+    "선 굵기": 0.91,
+    "기호 길이": 6.67,
+  });
+  await pick("편집 대상", b ? "beds:B3" : "beds:B2");
+  await press("암편 놓기");
+  await page.keyboard.down("Alt");
+  for (const [a, c, d, e] of b
+    ? [
+        [17, 142, 29, 156],
+        [27, 153, 46, 163],
+        [50, 149, 65, 163],
+        [70, 137, 86, 153],
+        [96, 131, 121, 148],
+        [123, 136, 147, 151],
+        [148, 138, 172, 157],
+        [167, 154, 182, 177],
+      ]
+    : [
+        [19, 136, 52, 162],
+        [68, 148, 99, 169],
+        [112, 154, 137, 179],
+        [154, 173, 179, 199],
+      ])
+    await stroke(a, c, d, e);
+  await page.keyboard.up("Alt");
+  await page.mouse.click(...point(80, 100), {button: "right"});
+  await wait();
+  const angles = b ? [32, 6, 26, 43, -22, -21, -28, -66] : [-18, 20, -41, -32];
+  for (const [j, a] of angles.entries()) {
+    await pick("편집 대상", "fragments:F" + (j + 1));
+    await numbers("회전 각도", a);
+    await numbers("테두리 굵기", 1.02);
+  }
+  const [doc] = await finish();
+  assert.equal(doc.type, "strata");
+  assert.equal(doc.beds.length, 3);
+  assert.equal(doc.beds[1].bottom.points.length, b ? 16 : 20);
+  assert.ok(doc.fragments.every((f) => f.source === (b ? "B3" : "B2")));
+}
 export default {
+  async strataFromBlank(ctx) {
+    await earthSection(ctx, false);
+  },
+  async clastsFromBlank(ctx) {
+    await earthSection(ctx, true);
+  },
   async arcFromBlank(ctx) {
     const {page, wait, pick, json, shot} = ctx;
     const {stroke, numbers, color, tool, option, clickAt, finish, button, point} = await board(

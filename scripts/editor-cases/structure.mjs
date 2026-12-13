@@ -1,6 +1,49 @@
 import assert from "node:assert/strict";
 
 export default {
+  async strataReload({page, open, pick, wait, shot, get, fresh}) {
+    const button = async (name) => {
+      await page.getByRole("button", {name, exact: true}).click();
+      await wait(180);
+    };
+    for (const k of [1, 2]) {
+      await open("지층 단면과 주상도", "2023-CSAT-earth1-Q19-F0" + k);
+      const m = await get();
+      assert.equal(m.type, "strata");
+      const fragments = k === 1 ? 4 : 8;
+      const source = k === 1 ? "B2" : "B3";
+      assert.equal(m.fragments.length, fragments);
+      assert(m.fragments.every((f) => f.source === source));
+      const label = page.locator(".drawing text[data-label-index]").filter({hasText: "석회암"}).first();
+      const b = await label.boundingBox();
+      await page.mouse.dblclick(b.x + b.width / 2, b.y + b.height / 2);
+      const edit = page.getByRole("textbox", {name: "라벨 편집"});
+      await edit.fill("위층");
+      await edit.press("Enter");
+      await wait();
+      assert.equal((await get()).beds[0].label.text, "위층");
+      await pick("편집 대상", "beds:" + source);
+      const channel = page.locator(".paint-field").getByLabel("지층 색", {exact: true});
+      await channel.fill("75BEFA");
+      await channel.press("Enter");
+      await wait(220);
+      const found = await page
+        .locator(".drawing path")
+        .evaluateAll((paths) => paths.filter((n) => n.getAttribute("fill")?.toLowerCase() === "#75befa").length);
+      assert.equal(found, fragments + 1);
+      await shot("linked-fragments-" + k);
+      await button("선택한 지층 무늬");
+      await button("V자 무늬");
+      assert.equal((await get()).beds[k].pattern.kind, "chevron");
+      await button("무늬 편집 완료");
+      await fresh();
+    }
+    await open("지층 단면과 주상도", "2026-SEP-earth1-Q04-F01");
+    assert.equal(await page.locator(".strata-ink").count(), 1);
+    await pick("편집 대상", "beds:B6");
+    await button("사암");
+    await shot("column-logs");
+  },
   async strata({page, get, wait, shot, click, h, drag, pick, insert, fresh}) {
     const box = await page.locator(".drawing>svg").boundingBox();
     const point = async (x, y, u = x, v = y) => {

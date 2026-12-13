@@ -104,6 +104,7 @@ function requiredType({code,sub,subject,id}:Entry,legacy:ReadonlySet<string>):Sc
   if(code==="mechanics"&&["2023-CSAT-physics2-Q12-F01","2023-JUN-physics2-Q14-F01","2023-JUN-physics2-Q18-F01","2023-SEP-physics2-Q20-F01","2025-JUN-physics1-Q02-F01","2026-SEP-physics2-Q14-F01","2026-SEP-physics2-Q18-F01","2027-SEP-physics2-Q16-F01"].includes(id))return "trajectory";
   if(code==="mechanics"&&["2023-CSAT-physics2-Q19-F01","2024-SEP-physics2-Q20-F01","2025-CSAT-physics2-Q14-F01","2025-SEP-physics2-Q16-F01","2026-JUN-physics2-Q18-F01","2027-JUN-physics2-Q18-F01"].includes(id))return "trajectory";
   if(code==="mechanics"&&["2023-SEP-physics2-Q12-F01","2023-SEP-physics2-Q18-F01","2024-JUN-physics2-Q11-F01","2027-CSAT-physics2-Q15-F01","2027-JUN-physics2-Q20-F01"].includes(id))return "trajectory";
+  if(code==="geo"&&["2023-CSAT-earth1-Q19-F01","2023-CSAT-earth1-Q19-F02","2026-SEP-earth1-Q04-F01"].includes(id))return "strata";
   if((code==="chart"&&sub==="상태 경로·순환선")||id==="2025-JUN-physics1-Q10-F01")
     return id==="2025-JUN-physics1-Q10-F02"?"table":
       ["2024-CSAT-earth1-Q14-F01","2026-CSAT-physics1-Q16-F01"].includes(id)?"plotSeries":"statePath";
