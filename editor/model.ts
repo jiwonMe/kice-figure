@@ -171,6 +171,7 @@ export type DrawTool =
   | import('../src/column-edit').ColumnTool
   | 'slope'
   | 'verticalText'
+  | 'fraction'
   | import('../src/plot-compose').AxesTool
   | import('../src/flow-compose').FlowTool
   | PrimitiveTool

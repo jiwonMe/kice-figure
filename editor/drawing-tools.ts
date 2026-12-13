@@ -9,6 +9,7 @@ import {
   ChartSpline,
   SquareChartGantt,
   Axis3D,
+  Divide,
   Diamond,
   RectangleHorizontal,
   Workflow,
@@ -95,6 +96,7 @@ export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
     '⇧T',
     '첫 글자가 놓일 곳을 누르세요. 위아래로 끌면 글자 간격을 정할 수 있습니다.',
   ],
+  fraction: ['분수', Divide, '⇧M', '가운데를 클릭해 분수를 놓거나 선을 그으세요. Tab으로 분자와 분모를 오갑니다.'],
   formula: ['수식', Sigma, 'M', '수식을 놓을 곳을 클릭하고 기호를 입력하세요.'],
   textBox: ['텍스트 상자', RectangleEllipsis, '', '대각선으로 드래그해 상자를 그리고 내용을 입력하세요.'],
   callout: ['말풍선', MessageSquare, 'B', '상자 크기를 드래그해 정하고 꼬리 끝을 옮기세요.'],
@@ -145,7 +147,7 @@ export const families: { name: string; tools: Tool[] }[] = [
     ],
   },
   { name: '경로', tools: ['pen', 'pencil'] },
-  { name: '텍스트와 수식', tools: ['text', 'verticalText', 'formula', 'textBox', 'callout'] },
+  { name: '텍스트와 수식', tools: ['text', 'verticalText', 'formula', 'fraction', 'textBox', 'callout'] },
   { name: '그래프', tools: ['plotAxes', 'plotColumns', 'plotPlane', 'plotFrame', 'slope'] },
   { name: '순서도', tools: ['flowBox', 'flowDecision', 'flowOval', 'flowStart', 'flowText'] },
   { name: '회로', tools: ['wire'] },
@@ -178,7 +180,7 @@ export const defaults = {
 export type DrawingStyle = typeof defaults
 export const shapeTool = (s: string): s is ShapeTool => ['ellipse', 'triangle', 'polygon', 'star'].includes(s)
 export const writingTool = (t: string) =>
-  flowTool(t) || ['text', 'verticalText', 'formula', 'textBox', 'callout', 'leader'].includes(t)
+  flowTool(t) || ['text', 'verticalText', 'formula', 'fraction', 'textBox', 'callout', 'leader'].includes(t)
 export const connectorTool = (t: string) =>
   ['arrow', 'doubleArrow', 'curveArrow', 'dashedLine', 'spring', 'waveLine'].includes(t)
 export const painted = (t: string) =>
@@ -233,6 +235,21 @@ export function makeDrawing(
   shift: boolean,
   alt: boolean,
 ): FigureMark {
+  if (tool === 'fraction') {
+    const span = Math.abs(dx)
+    return {
+      type: 'fraction',
+      x: round(x + dx / 2),
+      y,
+      align: 'center',
+      numerator: '분자',
+      denominator: '분모',
+      fontSize: style.fontSize,
+      fill: style.stroke,
+      strokeWidth: style.strokeWidth,
+      padding: span < 4 ? 1 : round(Math.max(0, span / 2 - style.fontSize)),
+    }
+  }
   if (tool === 'verticalText') return verticalDraft(x, y, style.fontSize, dy, style.verticalParens, style.stroke)
   if (tool === 'slope') return draftIncline(x, y, dx, dy, style.fontSize, style.strokeWidth)
   if (tool === 'plotColumns')

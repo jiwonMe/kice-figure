@@ -2,6 +2,56 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async ratio({page, wait, shot, h, get, drag}) {
+    const b = await page.locator(".drawing>svg").boundingBox(),
+      z = b.width / 660;
+    const label = page.getByRole("textbox", {name: "라벨 편집"});
+    const text = (w) => page.locator(".drawing text[data-label-index]").filter({hasText: w}).first();
+    const switchTo = async (key, word) => {
+      await label.press(key);
+      await wait(230);
+      assert.equal(await label.inputValue(), word);
+    };
+    await page.keyboard.press("Shift+m");
+    await page.mouse.move(b.x + 230, b.y + 205);
+    await page.mouse.down();
+    await page.mouse.move(b.x + 290, b.y + 205, {steps: 3});
+    await page.mouse.up();
+    await label.waitFor();
+    assert.equal(await label.inputValue(), "분자");
+    await label.fill("제1 이온화 에너지");
+    await switchTo("Tab", "분모");
+    await label.fill("원자 반지름");
+    await switchTo("Shift+Tab", "제1 이온화 에너지");
+    await switchTo("Tab", "원자 반지름");
+    await shot("fraction-tab");
+    await label.press("Enter");
+    await wait(180);
+    const first = await get();
+    assert.equal(first.type, "fraction");
+    assert.equal(first.denominator, "원자 반지름");
+    assert.equal(first.numerator, "제1 이온화 에너지");
+    await drag(h("분모 간격"), 0, 11);
+    const lower = await get();
+    assert(Math.abs(lower.denominatorGap - first.fontSize * 0.16 - 11 / z) < 0.1);
+    await drag(h("분수선 길이"), 10, 0);
+    assert((await get()).padding > first.padding);
+    await page.keyboard.down("Shift");
+    await drag(h("분자 간격"), 0, -9);
+    await page.keyboard.up("Shift");
+    const both = await get();
+    assert.equal(both.gap, both.denominatorGap);
+    await shot("fraction-grips");
+    const r = await text("반지름").boundingBox();
+    await page.mouse.dblclick(r.x + r.width / 2, r.y + r.height / 2);
+    await label.fill("*Z*^{∗}");
+    await label.press("Enter");
+    await wait(200);
+    assert.equal((await get()).denominator, "*Z*^{∗}");
+    await page.keyboard.press("Control+z");
+    await wait(220);
+    assert.deepEqual(await get(), both);
+  },
   async verticalLabel({page, wait, shot, get, h, drag}) {
     const b = await page.locator(".drawing>svg").boundingBox();
     const label = page.getByRole("textbox", {name: "라벨 편집"});

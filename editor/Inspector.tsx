@@ -1,3 +1,5 @@
+import { FractionControls } from './FractionControls'
+import type { FractionMark } from '../src/types'
 import { VerticalControls } from './VerticalControls'
 import type { VerticalTextMark } from '../src/types'
 import { ColumnControls } from './ColumnControls'
@@ -535,6 +537,8 @@ function Controls({
     Object.keys(o)
       .filter((k) => !exclude.includes(k))
       .map((k) => field([...prefix, k]))
+  if (m.type==='fraction'&&!m.from&&typeof m.numerator==='string'&&typeof m.denominator==='string')
+    return <FractionControls mark={m as FractionMark} {...{base,update,dataTab,focusPart,selectPart}}/>
   if (m.type==='verticalText')return <VerticalControls mark={m as VerticalTextMark} {...{base,update,dataTab,focusPart,selectPart}}/>
   if (m.type === 'molecule')
     return <MoleculeControls mark={m as MoleculeMark} {...{base,update,dataTab,focusPart,selectPart}} />

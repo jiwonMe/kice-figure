@@ -1,0 +1,286 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 915, "height": 444},
+  "description": "2023-SEP-earth1-Q13-F01 · 풍향·풍속·기압과 강수량의 시간 변화 · 눈금 사이의 값은 인쇄 도판에서 추정",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "columnChart",
+      "x": 197.24,
+      "y": 362.63,
+      "width": 569.55,
+      "height": 102.62,
+      "barWidth": 7.51,
+      "frame": "none",
+      "divisions": 0,
+      "max": 28.28,
+      "series": [{"id": "강수량", "strokeWidth": 0, "fill": "#656565"}],
+      "groups": [
+        {"at": 0.08333333, "values": [{"value": 0.5}]},
+        {"at": 0.125, "values": [{"value": 4.5}]},
+        {"at": 0.16666667, "values": [{"value": 9.6}]},
+        {"at": 0.20833333, "values": [{"value": 3.45}]},
+        {"at": 0.25, "values": [{"value": 6}]},
+        {"at": 0.29166667, "values": [{"value": 7.11}]},
+        {"at": 0.33333333, "values": [{"value": 3}]},
+        {"at": 0.375, "values": [{"value": 19.64}]},
+        {"at": 0.41666667, "values": [{"value": 15.91}]},
+        {"at": 0.45833333, "values": [{"value": 1.05}]},
+        {"at": 0.5, "values": [{"value": 0}]},
+        {"at": 0.54166667, "values": [{"value": 4.57}]},
+        {"at": 0.58333333, "values": [{"value": 5.1}]}
+      ]
+    },
+    {
+      "type": "signalPlot",
+      "x": 197.24,
+      "y": 362.63,
+      "xAxis": {
+        "max": 8,
+        "unit": 71.19375,
+        "min": 0,
+        "strokeWidth": 1.42,
+        "ticks": [
+          {"at": 1, "label": {"text": "*t*_1", "dx": 3.93, "dy": 14.25, "fontSize": 28.922}, "length": 8.4, "side": "positive"},
+          {"at": 2, "label": {"text": "*t*_2", "dx": 3.93, "dy": 15.25, "fontSize": 28.119}, "length": 8.4, "side": "positive"},
+          {"at": 3, "label": {"text": "*t*_3", "dx": 3.93, "dy": 14.25, "fontSize": 28.922}, "length": 8.4, "side": "positive"},
+          {"at": 4, "label": {"text": "*t*_4", "dx": 3.93, "dy": 14.25, "fontSize": 28.922}, "length": 8.4, "side": "positive"},
+          {"at": 5, "label": {"text": "*t*_5", "dx": 3.93, "dy": 14.25, "fontSize": 28.922}, "length": 8.4, "side": "positive"},
+          {"at": 6, "label": {"text": "*t*_6", "dx": 3.93, "dy": 14.25, "fontSize": 28.922}, "length": 8.4, "side": "positive"},
+          {"at": 7, "label": {"text": "*t*_7", "dx": 3.93, "dy": 14.25, "fontSize": 28.922}, "length": 8.4, "side": "positive"}
+        ],
+        "mirrorTicks": false,
+        "title": {"text": "시간", "dx": -62.5, "dy": 54.36, "fontSize": 24.486}
+      },
+      "yAxis": {
+        "max": 28.28,
+        "unit": 3.62871287,
+        "min": 0,
+        "strokeWidth": 1.42,
+        "ticks": [
+          {"at": 0, "label": {"text": "0", "dx": -13.34, "dy": 0.05, "fontSize": 28.323}, "length": 0, "side": "positive"},
+          {"at": 10, "label": {"text": "10", "dx": -19.71, "dy": -0.95, "fontSize": 28.323}, "length": 8.38, "side": "positive"},
+          {"at": 20, "label": {"text": "20", "dx": -19.71, "dy": -0.95, "fontSize": 27.789}, "length": 8.38, "side": "positive"}
+        ]
+      },
+      "series": [],
+      "frame": true,
+      "annotations": [
+        {
+          "kind": "arrow",
+          "x": 536.72,
+          "y": 52.95,
+          "x2": 569.55,
+          "y2": 52.95,
+          "headLength": 13.36,
+          "headWidth": 8.22976,
+          "strokeWidth": 1.27
+        }
+      ],
+      "fontSize": 26.75,
+      "strokeWidth": 2.42
+    },
+    {
+      "type": "signalPlot",
+      "x": 197.24,
+      "y": 260.01,
+      "xAxis": {
+        "max": 8,
+        "unit": 71.19375,
+        "min": 0,
+        "strokeWidth": 1.42,
+        "ticks": [
+          {"at": 1, "length": 8.5, "side": "positive"},
+          {"at": 2, "length": 8.5, "side": "positive"},
+          {"at": 3, "length": 8.5, "side": "positive"},
+          {"at": 4, "length": 8.5, "side": "positive"},
+          {"at": 5, "length": 8.5, "side": "positive"},
+          {"at": 6, "length": 8.5, "side": "positive"},
+          {"at": 7, "length": 8.5, "side": "positive"}
+        ],
+        "mirrorTicks": true
+      },
+      "yAxis": {
+        "max": 24,
+        "unit": 9.55083333,
+        "min": 0,
+        "strokeWidth": 1.42,
+        "ticks": [
+          {"at": 0, "label": {"text": "0", "dx": -13.21, "dy": -7.17, "fontSize": 28.323}, "length": 0, "side": "positive"},
+          {"at": 5, "label": {"text": "5", "dx": -13.21, "dy": 0.05, "fontSize": 26.72}, "length": 8.39, "side": "positive"},
+          {"at": 10, "label": {"text": "10", "dx": -20.44, "dy": 0.05, "fontSize": 28.858}, "length": 8.39, "side": "positive"},
+          {"at": 15, "label": {"text": "15", "dx": -20.44, "dy": 0.05, "fontSize": 28.858}, "length": 8.39, "side": "positive"},
+          {"at": 20, "label": {"text": "20", "dx": -18.44, "dy": 1.05, "fontSize": 28.858}, "length": 8.39, "side": "positive"}
+        ]
+      },
+      "series": [
+        {
+          "id": "풍속",
+          "kind": "curve",
+          "knots": [
+            {"x": -0.00014, "y": 8.09877},
+            {"x": 0.332894, "y": 9.757264},
+            {"x": 0.667474, "y": 11.003228},
+            {"x": 1.00065, "y": 12.410435},
+            {"x": 1.334387, "y": 13.431289},
+            {"x": 1.668124, "y": 13.668964},
+            {"x": 2.000597, "y": 13.97365},
+            {"x": 2.333632, "y": 17.639298},
+            {"x": 2.666948, "y": 19.519763},
+            {"x": 3.001106, "y": 22.677602},
+            {"x": 3.333579, "y": 16.022686},
+            {"x": 3.667738, "y": 11.297444},
+            {"x": 3.998947, "y": 1.2512},
+            {"x": 4.333105, "y": 3.464619},
+            {"x": 4.666561, "y": 8.068406},
+            {"x": 5.000018, "y": 8.471512},
+            {"x": 5.333052, "y": 6.223541},
+            {"x": 5.665947, "y": 10.728907},
+            {"x": 5.999122, "y": 5.40267},
+            {"x": 6.333562, "y": 2.12861},
+            {"x": 6.668142, "y": 1.538086},
+            {"x": 6.998508, "y": 1.533898},
+            {"x": 7.332104, "y": 4.410086},
+            {"x": 7.66528, "y": 1.378937},
+            {"x": 8.000421, "y": 1.598813}
+          ],
+          "strokeWidth": 2.43
+        },
+        {
+          "id": "기압",
+          "kind": "curve",
+          "knots": [
+            {"x": -0.000281, "y": 1001.423174},
+            {"x": 0.332613, "y": 1000.477707},
+            {"x": 0.665789, "y": 998.89774},
+            {"x": 0.999807, "y": 997.931071},
+            {"x": 1.333965, "y": 997.207835},
+            {"x": 1.666579, "y": 995.728383},
+            {"x": 2.000457, "y": 994.777419},
+            {"x": 2.334194, "y": 993.82724},
+            {"x": 2.666245, "y": 992.885699},
+            {"x": 3.000263, "y": 991.03717},
+            {"x": 3.333298, "y": 989.326848},
+            {"x": 3.667597, "y": 987.446122},
+            {"x": 3.999368, "y": 986.50301},
+            {"x": 4.332965, "y": 987.41314},
+            {"x": 4.665859, "y": 989.216124},
+            {"x": 4.999596, "y": 990.858128},
+            {"x": 5.333333, "y": 992.184452},
+            {"x": 5.665385, "y": 993.190385},
+            {"x": 5.999965, "y": 994.706745},
+            {"x": 6.332578, "y": 995.695402},
+            {"x": 6.667018, "y": 996.344822},
+            {"x": 6.999772, "y": 997.486607},
+            {"x": 7.332104, "y": 998.090481},
+            {"x": 7.665561, "y": 998.498037},
+            {"x": 7.999719, "y": 998.702993}
+          ],
+          "strokeWidth": 2.42,
+          "dash": [8.61,4.34],
+          "yScale": "기압"
+        },
+        {
+          "id": "풍향",
+          "kind": "curve",
+          "knots": [
+            {"x": -0.000702, "y": 1.212111},
+            {"x": 0.333175, "y": 1.218742},
+            {"x": 0.667896, "y": 1.551348},
+            {"x": 0.999385, "y": 1.218742},
+            {"x": 1.33228, "y": 1.218916},
+            {"x": 1.667562, "y": 1.218916},
+            {"x": 2.000597, "y": 1.550825},
+            {"x": 2.331946, "y": 1.550999},
+            {"x": 2.666667, "y": 1.551174},
+            {"x": 3.000544, "y": 1.551174},
+            {"x": 3.333439, "y": 1.550825},
+            {"x": 3.669283, "y": 1.551697},
+            {"x": 3.999649, "y": 1.551348},
+            {"x": 4.334369, "y": 3.210366},
+            {"x": 4.665999, "y": 3.210366},
+            {"x": 4.998472, "y": 3.210366},
+            {"x": 5.333895, "y": 3.210366},
+            {"x": 5.667351, "y": 3.210366},
+            {"x": 5.99842, "y": 3.546287},
+            {"x": 6.33314, "y": 3.546113},
+            {"x": 6.667018, "y": 3.889538},
+            {"x": 6.999912, "y": 3.889538},
+            {"x": 7.331964, "y": 3.546287},
+            {"x": 7.665982, "y": 3.889364},
+            {"x": 8.000562, "y": 3.889189}
+          ],
+          "strokeWidth": 2.36,
+          "dot": 4.35,
+          "yScale": "풍향",
+          "markersOnly": true
+        }
+      ],
+      "frame": true,
+      "fontSize": 26.75,
+      "strokeWidth": 2.42,
+      "aux": [
+        {
+          "id": "기압",
+          "axis": "y",
+          "min": 985,
+          "max": 1003,
+          "ticks": [
+            {"at": 985, "label": {"text": "985", "dx": 24.7, "dy": -0.77, "fontSize": 28.75}, "length": 0, "side": "negative"},
+            {"at": 990, "label": {"text": "990", "dx": 24.7, "dy": -1.77, "fontSize": 28.75}, "length": 8.28, "side": "negative"},
+            {"at": 995, "label": {"text": "995", "dx": 24.7, "dy": -0.77, "fontSize": 28.75}, "length": 8.28, "side": "negative"},
+            {"at": 1000, "label": {"text": "1000", "dx": 31.08, "dy": -0.77, "fontSize": 28.75}, "length": 8.28, "side": "negative"}
+          ],
+          "farSide": true,
+          "strokeWidth": 1.42
+        },
+        {
+          "id": "풍향",
+          "axis": "y",
+          "min": 0,
+          "max": 4,
+          "ticks": [
+            {"at": 4, "label": {"text": "N", "dx": -15.94, "dy": -0.59, "fontSize": 28.266}, "length": 15.35, "side": "positive"},
+            {"at": 3, "label": {"text": "W", "dx": -14.94, "dy": -0.59, "fontSize": 26.382}, "length": 15.35, "side": "positive"},
+            {"at": 2, "label": {"text": "S", "dx": -14.94, "dy": -0.59, "fontSize": 27.458}, "length": 15.35, "side": "positive"},
+            {"at": 1, "label": {"text": "E", "dx": -15.94, "dy": -1.59, "fontSize": 28.535}, "length": 15.35, "side": "positive"},
+            {"at": 0, "label": {"text": "N", "dx": -15.94, "dy": -0.59, "fontSize": 28.266}, "length": 15.35, "side": "positive"}
+          ],
+          "title": {"text": "풍\n향", "dx": -41.84, "dy": 114.9, "fontSize": 23.23196, "leading": 25.49324},
+          "farSide": false,
+          "offset": 130.07,
+          "strokeWidth": 1.54,
+          "tickWidth": 1.54
+        }
+      ]
+    },
+    {
+      "type": "verticalText",
+      "x": 126.412,
+      "y": 125.69,
+      "text": "풍속",
+      "fontSize": 24.336,
+      "lineHeight": 23.933,
+      "suffix": {"text": "(m/s)", "gap": 25.834, "fontSize": 24.761, "font": "kice:math"}
+    },
+    {
+      "type": "verticalText",
+      "x": 867.819,
+      "y": 126.372,
+      "text": "기압",
+      "fontSize": 23.988,
+      "lineHeight": 23.689,
+      "suffix": {"text": "(hPa)", "gap": 29.48, "fontSize": 29.33, "font": "kice:math"}
+    },
+    {
+      "type": "verticalText",
+      "x": 123.082,
+      "y": 280.018,
+      "text": "강수량",
+      "fontSize": 24.81,
+      "lineHeight": 23.506,
+      "suffix": {"text": "(mm)", "gap": 30.55, "fontSize": 29.33, "font": "kice:math"}
+    }
+  ]
+}

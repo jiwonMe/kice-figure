@@ -76111,6 +76111,10 @@
           "type": "string",
           "pattern": "\\S"
         },
+        "fill": {
+          "type": "string",
+          "pattern": "\\S"
+        },
         "fontSize": {
           "type": "number",
           "exclusiveMinimum": 0

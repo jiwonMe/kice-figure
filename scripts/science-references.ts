@@ -92,6 +92,8 @@ function requiredType({code,sub,subject,id}:Entry,legacy:ReadonlySet<string>):Sc
   if(code==="mechanics"&&["2025-JUN-physics2-Q17-F01","2025-JUN-physics2-Q17-F02","2026-CSAT-physics1-Q18-F01","2026-CSAT-physics1-Q18-F02","2026-SEP-physics1-Q08-F01","2026-SEP-physics1-Q08-F02","2026-SEP-physics1-Q19-F01","2026-SEP-physics1-Q19-F02"].includes(id))return "inclineTrack";
   if(code==="mechanics"&&["2023-CSAT-physics1-Q14-F01","2023-CSAT-physics1-Q14-F02","2023-SEP-physics1-Q16-F01","2024-CSAT-physics2-Q12-F01","2024-CSAT-physics2-Q12-F02","2024-SEP-physics1-Q20-F01","2026-JUN-physics2-Q06-F01","2027-SEP-physics2-Q14-F01"].includes(id))return "inclineTrack";
   if(code==="mechanics"&&["2023-CSAT-physics1-Q20-F01","2024-CSAT-physics1-Q20-F01","2024-CSAT-physics1-Q20-F02","2024-SEP-physics2-Q12-F01","2025-JUN-physics2-Q16-F01","2025-JUN-physics2-Q16-F02","2025-JUN-physics2-Q16-F03","2025-SEP-physics1-Q20-F01","2026-SEP-physics1-Q17-F01"].includes(id))return "inclineTrack";
+  if(code==="chart"&&sub==="풍향·풍속 관측 시계열"&&!legacy.has(id))return id==="2023-JUN-earth1-Q08-F02"?"windField":"signalPlot";
+  if(code==="chart"&&sub==="범주 비교 막대"&&!legacy.has(id))return "columnChart";
   if((code==="chart"&&sub==="상태 경로·순환선")||id==="2025-JUN-physics1-Q10-F01")
     return id==="2025-JUN-physics1-Q10-F02"?"table":
       ["2024-CSAT-earth1-Q14-F01","2026-CSAT-physics1-Q16-F01"].includes(id)?"plotSeries":"statePath";

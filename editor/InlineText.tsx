@@ -58,11 +58,18 @@ export function textAt(
   }
 }
 
-export function textOfLayer(svg: SVGSVGElement, bindings: LabelMap | undefined, id: string, flowIndex?: number) {
+export function textOfLayer(
+  svg: SVGSVGElement,
+  bindings: LabelMap | undefined,
+  id: string,
+  flowIndex?: number,
+  address?: string,
+) {
   if (!bindings) return
   const key = bindings.labels.findIndex(
     (q) =>
       q.id === id &&
+      (!address || JSON.stringify(q.path) === address) &&
       (flowIndex === undefined ||
         (q.path.at(-4) === 'nodes' && q.path.at(-3) === flowIndex && q.path.at(-2) === 'label')),
   )
@@ -183,11 +190,13 @@ export function InlineText({
   doc,
   update,
   close,
+  advance,
 }: {
   hit: TextHit
   doc: Document
   update: Update
   close: () => void
+  advance?: (reverse: boolean, applying: boolean) => void
 }) {
   const [value, change] = useState(hit.binding.value)
   const [error, warn] = useState('')
@@ -247,9 +256,10 @@ export function InlineText({
     input.style.width = Math.ceil(Math.max(ruler.offsetWidth + 4, layout.minWidth + 3, layout.fs * 0.85)) + 'px'
     input.style.height = Math.ceil(layout.lineHeight * value.split('\n').length) + 'px'
   }, [value, layout])
-  function finish(save: boolean) {
+  function finish(save: boolean, move?: boolean) {
     if (done.current) return
-    if (save && (value !== hit.binding.value || align !== initial)) {
+    const applying = save && (value !== hit.binding.value || align !== initial)
+    if (applying) {
       let changes: Change[]
       try {
         if (layout.vertical && !value.trim()) throw Error('내용을 입력하세요.')
@@ -276,6 +286,7 @@ export function InlineText({
     }
     done.current = true
     close()
+    if (move !== undefined) advance?.(move, applying)
   }
   const range = (input: HTMLTextAreaElement) => ({ start: input.selectionStart, end: input.selectionEnd })
   function format(k: LabelStyle) {
@@ -337,6 +348,10 @@ export function InlineText({
       const dest = math && nextOperand(input.value, range(input), e.shiftKey)
       if (dest) {
         input.setSelectionRange(dest.start, dest.end)
+        return
+      }
+      if (advance) {
+        finish(true, e.shiftKey)
         return
       }
       input.setRangeText('\t', input.selectionStart, input.selectionEnd, 'end')
@@ -419,11 +434,13 @@ export function InlineText({
           <>
             Enter 완료
             <span />
-            {q.vertical
-              ? '띄어쓰기로 단어 구분'
-              : math && value.includes('\\frac{')
-                ? 'Tab 분자 · 분모'
-                : 'Shift ↵ 줄바꿈'}
+            {advance
+              ? 'Tab 다음 라벨 · Shift Tab 이전'
+              : q.vertical
+                ? '띄어쓰기로 단어 구분'
+                : math && value.includes('\\frac{')
+                  ? 'Tab 분자 · 분모'
+                  : 'Shift ↵ 줄바꿈'}
             <span />
             Esc 취소
           </>

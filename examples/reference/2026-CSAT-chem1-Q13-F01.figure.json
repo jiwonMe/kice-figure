@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 243, "height": 252},
+  "description": "2026-CSAT-chem1-Q13-F01 · A, B, C의 비와 기준 눈금 1",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "columnChart",
+      "x": 58.81,
+      "y": 206.98,
+      "width": 179.1,
+      "height": 196.41,
+      "max": 1.9,
+      "barWidth": 23.29,
+      "strokeWidth": 1.21,
+      "fontSize": 26.77,
+      "headSize": 14.46,
+      "ticks": [
+        {"at": 0, "label": {"text": "0", "dx": -12.17, "dy": 0.27, "fontSize": 28.238}, "length": 0},
+        {"at": 1, "label": {"text": "1", "dx": -12.17, "dy": 1.27, "fontSize": 27.173}, "length": 8.64}
+      ],
+      "series": [{"id": "S1", "fill": "#cacaca", "strokeWidth": 0.91}],
+      "groups": [
+        {"at": 0.22171971, "label": {"text": "A", "dx": 0, "dy": 21.44, "fontSize": 28.912}, "values": [{"value": 1.57}]},
+        {"at": 0.50011167, "label": {"text": "B", "dx": 0, "dy": 22.44, "fontSize": 27.305}, "values": [{"value": 0.46}]},
+        {"at": 0.77973199, "label": {"text": "C", "dx": 0, "dy": 22.44, "fontSize": 27.841}, "values": [{"value": 0.45}]}
+      ]
+    },
+    {
+      "type": "fraction",
+      "align": "center",
+      "x": 29.891,
+      "y": 44.19,
+      "numerator": "㉡",
+      "denominator": "㉠",
+      "fontSize": 30.05,
+      "denominatorSize": 30.17,
+      "gap": 4.933,
+      "denominatorGap": 3.54,
+      "padding": 0.07,
+      "strokeWidth": 1.23
+    }
+  ]
+}

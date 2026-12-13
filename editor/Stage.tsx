@@ -129,7 +129,9 @@ export function Stage({
   const [activeHandle, setActiveHandle] = useState<number>()
   const [selection, show] = useState<ReturnType<typeof gizmo>>({ boxes: [], handles: [] })
   const [editing, write] = useState<TextHit>()
-  const newText = useRef<{ source: Document; layer: string; flowIndex?: number } | undefined>(undefined)
+  const newText = useRef<{ source: Document; layer: string; flowIndex?: number; address?: string } | undefined>(
+    undefined,
+  )
   const [continuation, offerFlow] = useState<FlowOffer>()
   const pendingFlow =
     continuation && continuation.source === doc && continuation.id === id && tool === 'select' && !preview
@@ -256,6 +258,19 @@ export function Stage({
     pins.current = collectPins(svg, doc, tool)
   }, [svg, doc, tool])
   const typing = editing?.source === svg && !preview ? editing : undefined
+  const editableLabels =
+    typing && ['verticalText', 'fraction', 'columnChart', 'table'].includes(node(doc, typing.binding.id)?.type)
+      ? (drawing.text?.labels.filter((q) => q.id === typing.binding.id) ?? [])
+      : []
+  function advanceText(reverse: boolean, applying: boolean) {
+    if (!typing || editableLabels.length < 2) return
+    const i = editableLabels.indexOf(typing.binding),
+      n = editableLabels.length
+    const next = editableLabels[(i + (reverse ? -1 : 1) + n) % n]
+    const address = JSON.stringify(next.path)
+    if (applying) newText.current = { source: doc, layer: next.id, address }
+    else write(textOfLayer(svg, drawing.text, next.id, undefined, address))
+  }
   const inkContext = {
     doc,
     id,
@@ -307,7 +322,7 @@ export function Stage({
     if (!target || target.source === doc) return
     newText.current = undefined
     if (target.layer !== id) return
-    const hit = textOfLayer(svg, drawing.text, target.layer, target.flowIndex)
+    const hit = textOfLayer(svg, drawing.text, target.layer, target.flowIndex, target.address)
     if (hit) write(hit)
   }, [doc, svg, drawing.text, editing, id])
   const liveMap = useMemo(() => {
@@ -391,7 +406,7 @@ export function Stage({
         tool === 'select' &&
         (e.key === 'F2' || e.key === 'Enter') &&
         id &&
-        ['text', 'verticalText'].includes(node(doc, id)?.type) &&
+        ['text', 'verticalText', 'fraction'].includes(node(doc, id)?.type) &&
         !(e.target as Element).closest('input,textarea,[role=dialog],[role=menu],[contenteditable=true]') &&
         (e.key === 'F2' || !(e.target as Element).closest('button,[role=button]')) &&
         !document.querySelector('[role=menu]:not([data-state=closed]),[role=dialog]:not([data-state=closed])')
@@ -1067,7 +1082,16 @@ export function Stage({
               reference={traceBlank}
             />
           )}
-        {typing && <InlineText hit={typing} doc={doc} update={batchUpdate} close={() => write(undefined)} />}
+        {typing && (
+          <InlineText
+            key={typing.key}
+            hit={typing}
+            doc={doc}
+            update={batchUpdate}
+            close={() => write(undefined)}
+            advance={editableLabels.length > 1 ? advanceText : undefined}
+          />
+        )}
         {!preview && !typing && (
           <svg ref={guides} className="gizmo" width={w} height={h}>
             {tool === 'select' && !plot.active && (

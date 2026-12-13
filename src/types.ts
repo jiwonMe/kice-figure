@@ -323,7 +323,7 @@ export interface FractionMark extends SourcedMark {
   align?: "left" | "center";
   numerator: string | NonNullable<TextEncodeEntry["text"]>;
   denominator: string | NonNullable<TextEncodeEntry["text"]>;
-  font?: string; fontSize?: number; denominatorSize?: number;
+  font?: string; fill?: string; fontSize?: number; denominatorSize?: number;
   gap?: number; denominatorGap?: number; padding?: number; strokeWidth?: number;
 }
 interface PatternMark extends NamedMark {

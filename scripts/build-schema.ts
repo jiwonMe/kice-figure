@@ -360,7 +360,7 @@ export function buildFigureSchema() {
   defs.fraction = object({
     type: {const: "fraction"}, name: nonempty, from: dataSource, x: coordinate, y: coordinate,
     align: {enum: ["left", "center"], default: "left"},
-    numerator: operand, denominator: operand, font: nonempty, fontSize: positive, denominatorSize: positive,
+    numerator: operand, denominator: operand, font: nonempty, fill: nonempty, fontSize: positive, denominatorSize: positive,
     gap: nonnegative, denominatorGap: nonnegative, padding: nonnegative, strokeWidth: nonnegative
   }, ["type", "x", "y", "numerator", "denominator"]);
   defs.swatchLegend = object({

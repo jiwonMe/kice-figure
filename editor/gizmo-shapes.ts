@@ -294,7 +294,9 @@ export type ColumnShape =
   | {kind:'columnBreak';horizontal:boolean;value:number;d:string;x:number;y:number}
   | {kind:'columnLegend';width:number;height:number}
 export type TypeGrip={kind:'typeSpacing';mode:'size'|'word'|'leading'|'unit';value:number;stem:number;span?:number}
+export type RatioGrip={kind:'ratioGrip';mode:'ink'|'space'|'padding';value:number;span:number;sign:number;offset:number}
 export type GizmoShape =
+  | RatioGrip
   | TypeGrip
   | ColumnShape
   | {kind:'bubbleTip';dx:number;dy:number;angle:number;active:boolean}

@@ -1,3 +1,5 @@
+import { fractionHandles } from './fraction-handles'
+import type { FractionMark } from '../src/types'
 import { verticalHandles } from './vertical-handles'
 import type { VerticalTextMark } from '../src/types'
 import { primitiveHandles } from './primitive-handles'
@@ -135,6 +137,11 @@ export function gizmo(
   const matrix = origin instanceof SVGGraphicsElement ? origin.getScreenCTM() : null
   const ox = matrix ? (matrix.e - base.left) / z : 0,
     oy = matrix ? (matrix.f - base.top) / z : 0
+  if (id && m.type === 'fraction' && !m.from) {
+    const rule = elements[0]?.querySelector('.mark-rule line')
+    if (rule)
+      return { handles: fractionHandles(m as FractionMark, p, measure(rule, base, z)), boxes: [], frame: box }
+  }
   if (id && m.type === 'verticalText')
     return { handles: verticalHandles(m as VerticalTextMark, p, box, ox, oy), boxes: [], frame: box }
   if (id && scienceKind(m.type)) {

@@ -1,5 +1,6 @@
 import {resolveParts,type PartPick} from './selection'
 import {northPath} from '../src/diagram-vector'
+import {FractionGrip} from './FractionGrip'
 import {VerticalGrip} from './VerticalGrip'
 import {ColumnGrip} from './ColumnGrip'
 import {StrokeGrip} from './StrokeGrip'
@@ -78,6 +79,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
         <NodeGrip r={4.1}/><circle r={1.3} className="glyph"/>
       </g>
     }
+    case 'ratioGrip':return <FractionGrip {...{shape,z}}/>
     case 'typeSpacing':return <VerticalGrip {...{shape,z}}/>
     case 'columnBody':
     case 'columnGroup':
@@ -578,6 +580,7 @@ function hint(shape:GizmoShape, label:string) {
     case 'bubbleTip':return shape.active?'말풍선 꼬리 끝 · 다른 변으로 끌어 방향 바꾸기':'상자 밖으로 끌어서 꼬리 표시'
     case 'bubbleBase':return '변을 따라 꼬리 시작 위치 조절'
     case 'boxRound':return '모서리 반지름 · 대각선으로 드래그'
+    case 'ratioGrip':return label+(shape.mode==='space'?' · Shift 위아래 같게':shape.mode==='padding'?' · Shift 기본 여백':' · 상하로 끌기')
     case 'typeSpacing':return label+' · 끌어서 조절 · Shift 기본 간격'
     case 'columnBody':return label+' · 끌어서 높이 변경 · Shift로 여러 막대 선택'
     case 'columnWidth':return '끌어서 막대 너비 변경 · Shift 자동 배치'
@@ -835,6 +838,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'columnGroup':
     case 'columnBreak':return formatSize(s.value*100)+'%'
     case 'columnLegend':return xy
+    case 'ratioGrip':
     case 'typeSpacing':return formatSize(s.value)
     case 'columnWidth':
     case 'columnBody':

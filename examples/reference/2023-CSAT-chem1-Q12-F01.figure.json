@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 456, "height": 360},
+  "description": "2023-CSAT-chem1-Q12-F01 · W, X, Y의 에너지 비교 · 눈금 없는 높이는 상대값",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "columnChart",
+      "x": 88.55,
+      "y": 267.51,
+      "width": 357.33,
+      "height": 258.59,
+      "max": 100,
+      "barWidth": 23.92,
+      "strokeWidth": 1.04,
+      "fontSize": 26.77,
+      "headSize": 14.46,
+      "valueTitle": {"text": "에너지", "dx": -46.03, "dy": 12.63, "fontSize": 24.783},
+      "ticks": [{"at": 0, "label": {"text": "0", "dx": -14.4, "dy": -0.73, "fontSize": 28.771}, "length": 0}],
+      "series": [
+        {"id": "E3", "label": {"text": "*E*_3", "dx": 0, "dy": 0, "fontSize": 25.977}, "fill": "white", "strokeWidth": 1.08},
+        {
+          "id": "E4",
+          "label": {"text": "*E*_4", "dx": 0, "dy": 0, "fontSize": 25.709},
+          "fill": "white",
+          "strokeWidth": 1.08,
+          "pattern": {"kind": "hatch", "spacing": 7.08, "size": 1.56, "phase": 1.37}
+        },
+        {"id": "E5", "label": {"text": "*E*_5", "dx": 0, "dy": 0, "fontSize": 25.173}, "fill": "#313131", "strokeWidth": 1.08}
+      ],
+      "groups": [
+        {
+          "at": 0.18822937,
+          "label": {"text": "W", "dx": 0, "dy": 19.21, "fontSize": 26.502},
+          "values": [{"value": 11.2}, {"value": 15.2}, {"value": 92.37}]
+        },
+        {
+          "at": 0.49951026,
+          "label": {"text": "X", "dx": 0, "dy": 20.21, "fontSize": 28.108},
+          "values": [{"value": 7.87}, {"value": 10.75}, {"value": 39.37}]
+        },
+        {
+          "at": 0.81065122,
+          "label": {"text": "Y", "dx": 0, "dy": 19.21, "fontSize": 26.502},
+          "values": [{"value": 7.1}, {"value": 12.14}, {"value": 15.31}]
+        }
+      ],
+      "gap": 6.12,
+      "legend": {
+        "x": 279.03,
+        "y": -243.9,
+        "swatchWidth": 23.88,
+        "swatchHeight": 15.39,
+        "rowHeight": 30.24,
+        "width": 77.51,
+        "padding": 1.81,
+        "gap": 7.7,
+        "strokeWidth": 0.77,
+        "paddingX": 10.21
+      },
+      "annotations": [{"x": 179.55, "y": 64.91, "text": "(가)", "fontSize": 29.246}]
+    }
+  ]
+}

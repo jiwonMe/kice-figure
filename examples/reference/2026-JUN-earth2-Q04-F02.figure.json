@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 432, "height": 363},
+  "description": "2026-JUN-earth2-Q04-F02 · 대륙 지각과 해양 지각의 평균 지각 열류량",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "columnChart",
+      "x": 207.42,
+      "y": 319.75,
+      "width": 215.87,
+      "height": 294.48,
+      "max": 120,
+      "barWidth": 36.53,
+      "strokeWidth": 1.19,
+      "fontSize": 26.77,
+      "frame": "box",
+      "ticks": [
+        {"at": 0, "label": {"text": "0", "dx": -11.21, "dy": -0.73, "fontSize": 27.972}, "length": 0},
+        {"at": 20, "label": {"text": "20", "dx": -17.48, "dy": -1.73, "fontSize": 28.771}, "length": 8.72},
+        {"at": 40, "label": {"text": "40", "dx": -17.48, "dy": -1.73, "fontSize": 28.771}, "length": 8.72},
+        {"at": 60, "label": {"text": "60", "dx": -17.48, "dy": -1.73, "fontSize": 28.771}, "length": 8.72},
+        {"at": 80, "label": {"text": "80", "dx": -17.48, "dy": -1.73, "fontSize": 28.771}, "length": 8.72},
+        {"at": 100, "label": {"text": "100", "dx": -24.34, "dy": -1.73, "fontSize": 28.771}, "length": 8.72},
+        {"at": 120, "label": {"text": "120", "dx": -24.34, "dy": -1.73, "fontSize": 28.771}, "length": 0}
+      ],
+      "series": [{"id": "S1", "fill": "#e4e4e4", "strokeWidth": 0.98}],
+      "groups": [
+        {"at": 0.2519572, "label": {"text": "대륙 지각", "dx": 0, "dy": 18.83, "fontSize": 23.37}, "values": [{"value": 69}]},
+        {"at": 0.7382684, "label": {"text": "해양 지각", "dx": 0, "dy": 18.83, "fontSize": 23.136}, "values": [{"value": 102}]}
+      ]
+    },
+    {
+      "type": "verticalText",
+      "x": 88.41,
+      "y": 82.204,
+      "text": "평균 지각 열류량",
+      "fontSize": 24.53,
+      "lineHeight": 23.191,
+      "wordGap": 11.477,
+      "suffix": {"text": "(10^{−3} W/m^2)", "gap": 32.25, "fontSize": 27.74, "font": "kice:math"}
+    }
+  ]
+}

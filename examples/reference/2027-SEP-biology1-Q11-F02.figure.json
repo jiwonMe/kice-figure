@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 222, "height": 216},
+  "description": "2027-SEP-biology1-Q11-F02 · 세 상태에서 오줌 삼투압의 상대값",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "columnChart",
+      "x": 68.38,
+      "y": 177.4,
+      "width": 144.29,
+      "height": 166.51,
+      "max": 100,
+      "barWidth": 24.31,
+      "strokeWidth": 1.14,
+      "fontSize": 26.77,
+      "headSize": 14.46,
+      "ticks": [{"at": 0, "label": {"text": "0", "dx": -10.48, "dy": -0.73, "fontSize": 24.775}, "length": 0}],
+      "series": [{"id": "S1", "fill": "#cacaca", "strokeWidth": 0.98}],
+      "groups": [
+        {"at": 0.19807332, "label": {"text": "Ⅰ", "dx": 0, "dy": 18.42, "fontSize": 24.361}, "values": [{"value": 92.76}]},
+        {"at": 0.50336129, "label": {"text": "Ⅱ", "dx": 2, "dy": 18.42, "fontSize": 24.361}, "values": [{"value": 55.47}]},
+        {"at": 0.80864925, "label": {"text": "Ⅲ", "dx": 4, "dy": 18.42, "fontSize": 24.361}, "values": [{"value": 23.78}]}
+      ]
+    },
+    {
+      "type": "verticalText",
+      "x": 22.29,
+      "y": 29.908,
+      "text": "오줌 삼투압",
+      "fontSize": 24.322,
+      "lineHeight": 24.178,
+      "wordGap": 0.373
+    },
+    {
+      "type": "verticalText",
+      "x": 46.039,
+      "y": 34.452,
+      "text": "상댓값",
+      "fontSize": 24.978,
+      "lineHeight": 24.32,
+      "wordGap": 11.5,
+      "parentheses": true
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 432, "height": 171},
+  "description": "2023-JUN-earth1-Q08-F02 · 풍향·풍속 관측 시계열 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "windField",
+      "mode": "barb",
+      "x": 55.57,
+      "y": 89.13,
+      "pitchX": 144.83,
+      "pitchY": 98.55,
+      "samples": [[[-19.79, 7, 1], [-49.47, 10, 1, 0, -6.39], [-139.61, 20, 1, 37.92, 4.49]]],
+      "staff": 54.75,
+      "feather": 22.39,
+      "radius": 10.38,
+      "strokeWidth": 1.4,
+      "featherPitch": 8.42,
+      "featherAngle": 72,
+      "barbUnit": 5,
+      "divisions": 5
+    },
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "시각1",
+          "x": 71.15,
+          "y": 102.21,
+          "width": 122.24,
+          "height": 114.32,
+          "corner": 0.01,
+          "fill": "transparent",
+          "strokeWidth": 1.18
+        },
+        {
+          "id": "시간1",
+          "x": 71.73,
+          "y": 23.61,
+          "width": 86,
+          "height": 29,
+          "label": {"text": "05 시", "fontSize": 23.32, "mathSize": 26.86},
+          "shape": "text"
+        },
+        {"id": "방위1", "x": 119.595, "y": 146.925, "width": 25.37, "height": 24.95, "corner": 0.01, "strokeWidth": 0.94},
+        {
+          "id": "시각2",
+          "x": 214.98,
+          "y": 102.21,
+          "width": 122.24,
+          "height": 114.32,
+          "corner": 0.01,
+          "fill": "transparent",
+          "strokeWidth": 1.18
+        },
+        {
+          "id": "시간2",
+          "x": 215.56,
+          "y": 23.61,
+          "width": 86,
+          "height": 29,
+          "label": {"text": "08 시", "fontSize": 23.32, "mathSize": 26.86},
+          "shape": "text"
+        },
+        {"id": "방위2", "x": 263.425, "y": 146.925, "width": 25.37, "height": 24.95, "corner": 0.01, "strokeWidth": 0.94},
+        {
+          "id": "시각3",
+          "x": 359.33,
+          "y": 102.21,
+          "width": 122.24,
+          "height": 114.32,
+          "corner": 0.01,
+          "fill": "transparent",
+          "strokeWidth": 1.18
+        },
+        {
+          "id": "시간3",
+          "x": 359.91,
+          "y": 23.61,
+          "width": 86,
+          "height": 29,
+          "label": {"text": "11 시", "fontSize": 23.32, "mathSize": 26.86},
+          "shape": "text"
+        },
+        {"id": "방위3", "x": 407.775, "y": 146.925, "width": 25.37, "height": 24.95, "corner": 0.01, "strokeWidth": 0.94}
+      ],
+      "strokeWidth": 1.14,
+      "headSize": 11.48,
+      "fontSize": 23.16,
+      "annotations": [
+        {"kind": "north", "x": 121.38, "y": 154.27, "x2": 121.38, "y2": 139.07, "strokeWidth": 0.7},
+        {"kind": "north", "x": 265.21, "y": 154.27, "x2": 265.21, "y2": 139.07, "strokeWidth": 0.7},
+        {"kind": "north", "x": 409.56, "y": 154.27, "x2": 409.56, "y2": 139.07, "strokeWidth": 0.7}
+      ]
+    }
+  ]
+}

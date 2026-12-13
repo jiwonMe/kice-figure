@@ -203,7 +203,7 @@ export function DrawingInspector({
               )}
             </>
           )}
-          {(tool === 'text' || tool === 'verticalText') && (
+          {(tool === 'text' || tool === 'verticalText' || tool === 'fraction') && (
             <PaintField name="글자 색상" value={style.stroke} change={(stroke) => set({ stroke })} />
           )}
           {flowTool(tool) && toggle('dashed', '점선')}

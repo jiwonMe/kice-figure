@@ -1,3 +1,4 @@
+import { fractionSpacing } from '../src/fraction'
 import { verticalRows } from '../src/vertical-text'
 import { columnChart } from '../src/column'
 import { inclineTrack } from '../src/incline'
@@ -52,6 +53,27 @@ function PreviewStroke({ mark }: { mark: RecordNode }) {
 }
 /** Reuse the same curves and print primitives as the renderer during placement. */
 export function DrawingPreview({ mark, z }: { mark: FigureMark; z: number }) {
+  if (mark.type === 'fraction') {
+    const f = fractionSpacing(mark),
+      r = f.padding + f.fontSize
+    return (
+      <g
+        className="drawing-preview"
+        transform={'scale(' + z + ') translate(' + mark.x + ' ' + mark.y + ')'}
+        opacity={0.84}
+        textAnchor="middle"
+        fill={mark.fill ?? '#222'}
+      >
+        <text fontSize={f.fontSize} y={f.numeratorBaseline}>
+          분자
+        </text>
+        <line x1={-r} x2={r} stroke={mark.fill ?? 'black'} strokeWidth={f.strokeWidth} />
+        <text fontSize={f.denominatorSize} y={f.denominatorBaseline}>
+          분모
+        </text>
+      </g>
+    )
+  }
   return (
     <g className="drawing-preview" transform={'scale(' + z + ')'} opacity={0.84}>
       {mark.type === 'verticalText' ? (
