@@ -746,6 +746,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
               )}
               {!isDrawTool(tool) && !selectionTools.multi && (
                 <Inspector
+                  sizing={selectionTools.sizing}
                   memory={panels}
                   fitPage={fitContent}
                   {...state}

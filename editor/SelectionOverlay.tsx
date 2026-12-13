@@ -171,7 +171,9 @@ export function SelectionOverlay({
   z,
   limit,
   draft,
+  resize,
 }: {
+  resize?: React.ReactNode
   bounds: LayerBounds
   ids: string[]
   parts: PartPick[]
@@ -217,7 +219,7 @@ export function SelectionOverlay({
       </>
     )
   const layer = ids.length > 1
-  if (!layer && parts.length < 2) return null
+  if (!layer && parts.length < 2) return resize ?? null
   const chosen = layer ? [] : resolveParts(handles, parts)
   const boxes = layer ? ids.map((k) => bounds.get(k)).filter((q): q is LayerBox => !!q) : chosen.map(gripBox)
   if (!boxes.length) return null
@@ -238,8 +240,12 @@ export function SelectionOverlay({
           )}
         </g>
       ))}
-      {outline(frame, z, 4, layer ? 'multi-outline' : 'multi-detail')}
-      <Badge x={(frame.x + frame.w / 2) * z} y={(frame.y + frame.h) * z + 22} text={title} limit={limit} />
+      {resize ?? (
+        <>
+          {outline(frame, z, 4, layer ? 'multi-outline' : 'multi-detail')}
+          <Badge x={(frame.x + frame.w / 2) * z} y={(frame.y + frame.h) * z + 22} text={title} limit={limit} />
+        </>
+      )}
     </g>
   )
 }

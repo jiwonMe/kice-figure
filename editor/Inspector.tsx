@@ -96,6 +96,8 @@ import { SpectrumControls } from './SpectrumControls'
 import type { SpectrumMark } from '../src/spectrum-types'
 import { EnergyControls } from './EnergyControls'
 import type { EnergyLevelsMark } from '../src/energy-types'
+import { SelectionSize } from './LayerResize'
+import type { SelectionTools } from './useSelection'
 import { Section, Numeric, InspectorText } from './PropertyControls'
 import { FieldControls } from './FieldControls'
 import type { FieldDiagramMark } from '../src/field-types'
@@ -1071,6 +1073,7 @@ function Controls({
   )
 }
 export function Inspector({
+  sizing,
   memory,
   fitPage,
   doc,
@@ -1082,6 +1085,7 @@ export function Inspector({
   drawWire,
   selectPart,
 }: PartActions & {
+  sizing?: SelectionTools['sizing']
   memory: PanelMemory
   doc: Document
   id: string
@@ -1152,10 +1156,11 @@ export function Inspector({
             </DropdownMenu>
           )}
         </div>
+        {sizing && !dataTab && <SelectionSize plan={sizing} update={update} />}
         {science&&<AnnotationControls mark={science} base={markPath(id)}
           center={{x:(doc.page?.width??(typeof doc.width==="number"?doc.width:660))/2,y:(doc.page?.height??(typeof doc.height==="number"?doc.height:353))/2}}
           {...{update,dataTab,focusPart,selectPart}}/>}
-        {!showNote&&<Controls {...{ doc, id, update, fitPage, dataTab, focusPart, drawWire, selectPart }} />}
+        {!showNote&&(!sizing || dataTab)&&<Controls {...{ doc, id, update, fitPage, dataTab, focusPart, drawWire, selectPart }} />}
       </div>
     </aside>
   )

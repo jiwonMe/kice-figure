@@ -2,6 +2,104 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async layerSize({page, wait, json, drag, shot, insert}) {
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const z = Number(await page.locator(".gizmo").getAttribute("width")) / 660;
+    const near = (a, b) => assert(Math.abs(a - b) < 0.001, a + " ≠ " + b);
+    const key = async (k) => {
+      await page.keyboard.press(k);
+      await wait(185);
+    };
+    const frame = () => page.locator(".resize-frame");
+    const grip = (name) =>
+      frame()
+        .getByRole("button", {name: new RegExp(name + " 크기$")})
+        .locator(".resize-target");
+    const fields = () => page.locator(".selection-size");
+    const input = (name) => fields().getByLabel(name, {exact: true});
+    const down = (k) => page.keyboard.down(k);
+    const release = (k) => page.keyboard.up(k);
+    const button = () => fields().getByRole("button", {name: "가로세로 비율 고정"});
+    const size = async () =>
+      Promise.all(["위치 X", "위치 Y", "너비", "높이"].map(async (n) => Math.round(+(await input(n).inputValue()))));
+    const rect = async (x, y, w, h) => {
+      await key("r");
+      await page.mouse.move(b.x + x * z, b.y + y * z);
+      await page.mouse.down();
+      await page.mouse.move(b.x + (x + w) * z, b.y + (y + h) * z, {steps: 5});
+      await page.mouse.up();
+      await wait(240);
+    };
+    await rect(80, 60, 80, 40);
+    await rect(220, 110, 60, 30);
+    await key("Control+a");
+    assert.deepEqual(await size(), [80, 60, 200, 80]);
+    assert.equal(await frame().getByRole("button").count(), 8);
+    await shot("resize-batch");
+    const initial = await json();
+    await down("Alt");
+    await drag(grip("영역 오른쪽"), 40 * z, 0);
+    await release("Alt");
+    const larger = await json();
+    assert.deepEqual(await size(), [40, 60, 280, 80]);
+    near(larger.marks[0].encode.update.x.value, 40);
+    near(larger.marks[1].encode.update.width.value, 84);
+    await key("Control+z");
+    assert.deepEqual(await json(), initial);
+    await down("Shift");
+    await drag(grip("오른쪽 아래"), 50 * z, 3);
+    await release("Shift");
+    assert.deepEqual(await size(), [80, 60, 250, 100]);
+    const bigger = await json();
+    await button().click();
+    assert.equal(await frame().getByRole("button").count(), 4);
+    const corner = await grip("오른쪽 아래").boundingBox();
+    await page.mouse.move(corner.x + 8, corner.y + 8);
+    await page.mouse.down();
+    await page.mouse.move(corner.x + 90, corner.y + 21, {steps: 4});
+    await wait();
+    await shot("resize-preview");
+    assert.match(await frame().locator("text").textContent(), /%/);
+    await key("Escape");
+    await page.mouse.up();
+    assert.deepEqual(await json(), bigger);
+    await key("Control+g");
+    await shot("resize-group");
+    await input("너비").fill("100*2");
+    await input("너비").press("Enter");
+    await wait(360);
+    assert.deepEqual(await size(), [80, 60, 200, 80]);
+    await key("Control+c");
+    await key("Control+Alt+t");
+    await key("Control+v");
+    assert.equal(await frame().count(), 1);
+    await down("Alt");
+    await down("Shift");
+    await drag(grip("왼쪽 위"), -50 * z, -10 * z);
+    await release("Shift");
+    await release("Alt");
+    const pasted = (await json()).marks[0];
+    assert.equal(pasted.type, "group");
+    near(pasted.marks[0].encode.update.width.value, 120);
+    await key("Alt+1");
+    assert.deepEqual(await size(), [80, 60, 200, 80]);
+    await insert("trajectory");
+    await key("Control+a");
+    assert(await button().isDisabled());
+    assert.equal(await frame().getByRole("button").count(), 4);
+    const old = (await json()).marks[1];
+    await drag(grip("오른쪽 아래"), -55 * z, 0);
+    const reduced = (await json()).marks[1];
+    assert.equal(reduced.type, "trajectory");
+    assert(reduced.arcs[0].rise < old.arcs[0].rise);
+    assert.deepEqual(
+      reduced.points.map((p) => p.at),
+      old.points.map((p) => p.at),
+    );
+    await shot("resize-schematic");
+    await key("Control+z");
+    assert.deepEqual((await json()).marks[1], old);
+  },
   async savedElements({page, json, wait, shot, insert, fresh}) {
     const press = async (k) => {
       await page.keyboard.press(k);

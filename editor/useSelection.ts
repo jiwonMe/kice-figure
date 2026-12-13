@@ -1,3 +1,4 @@
+import { layerResize } from '../src/layer-resize'
 import type { PlaceSaved } from './saved-elements'
 import { strokeSelection, type StrokeAction } from '../src/path-edit'
 import { joinablePaths } from '../src/path-layers'
@@ -112,7 +113,8 @@ export function useSelection({
   const [hover, highlight] = useState<string>()
   const [menu, open] = useState<MenuSite>()
   const bounds = useRef<LayerBounds>(new Map())
-  const [, readBounds] = useState<LayerBounds>()
+  const [measured, readBounds] = useState<LayerBounds>()
+  const [linked, setLinked] = useState(false)
 
   const ids = layerIds(state),
     parts = partIds(state)
@@ -230,6 +232,8 @@ export function useSelection({
   const boxes = inside
     ? handles.map(gripBox)
     : ids.map((id) => bounds.current.get(id)).filter((b): b is LayerBox => !!b)
+  const size = measured && !inside && (ids.length > 1 || mark?.type === 'group') ? layerResize(doc, ids, measured) : undefined
+  const sizing = size && { ...size, uniform: size.uniform || linked, link: size.uniform ? undefined : setLinked }
   const spacing = canAlign && boxes.length === count ? spacingLayout(boxes) : undefined
   function setGap(value: number, key?: string) {
     if (!spacing || value < 0 || !Number.isFinite(value)) return
@@ -516,6 +520,7 @@ export function useSelection({
     close: () => open(undefined),
     bounds,
     readBounds,
+    sizing,
     spacing,
     setGap,
     handles,

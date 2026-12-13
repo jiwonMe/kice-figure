@@ -1,3 +1,4 @@
+import { SelectionSize } from './LayerResize'
 import { PathMenu } from './PathTools'
 import { printPage } from '../src/artboard'
 import type { FitPage } from './Artboard'
@@ -382,6 +383,7 @@ export function MultiInspector({
         </button>
       </div>
       <div className="scroll">
+        {t.sizing && <SelectionSize plan={t.sizing} update={update} />}
         <section>
           <h3>정렬 및 간격</h3>
           <div className="multi-align">

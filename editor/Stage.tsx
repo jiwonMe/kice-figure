@@ -1,5 +1,6 @@
 import { draggingElement, elementMime, type ElementInfo } from './saved-elements'
 import { ElementPreview } from './SavedElements'
+import { ResizeFrame, resizeGesture } from './LayerResize'
 import { copyDrag } from './copy-drag'
 import { PathBar } from './PathTools'
 import { planPiece, PieceDrop, type DropPlan } from './PieceDrop'
@@ -149,6 +150,7 @@ export function Stage({
   useLayoutEffect(() => {
     Object.assign(memory, { zoom, pan, grid })
   }, [memory, zoom, pan, grid])
+  const [resizeDraft, showResize] = useState<LayerBox>()
   const [measure, measureEdges] = useState(false)
   const [readout, setReadout] = useState<DragReadout>()
   const [activeHandle, setActiveHandle] = useState<number>()
@@ -399,7 +401,7 @@ export function Stage({
       measureClippedArt(svg, () => {
         if (!mapDraft) {
           t.bounds.current = layerBounds(doc, svg, z)
-          if (bulk) t.readBounds(t.bounds.current)
+          if (bulk || node(doc, id)?.type === 'group') t.readBounds(t.bounds.current)
         }
         show(
           bulk ? { handles: [], boxes: [] } : gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z, mapDraft?.source),
@@ -658,7 +660,7 @@ export function Stage({
         t.parts.some((p) => p.focus === h.focus) ? undefined : partSelection(id, [pickHandle(h)]),
         under,
       )
-    } else if ((picked && t.ids.includes(picked)) || el.closest('.multi-active')) {
+    } else if ((picked && t.ids.includes(picked)) || el.closest('.multi-active, .resize-grip')) {
       t.context(e, t.inside ? { id } : undefined, under)
     } else t.context(e, { id: picked }, under)
   }
@@ -721,6 +723,11 @@ export function Stage({
       if (!svg.contains(el)) return
       const r = svg.getBoundingClientRect()
       gesture.current = author.start({ x: round((x - r.x) / z), y: round((y - r.y) / z) }, e)
+      return
+    }
+    const resizeHit = el.closest<SVGGElement>('[data-resize-selection]')?.dataset.resizeSelection
+    if (resizeHit != null && t.sizing) {
+      gesture.current = { x, y, ...resizeGesture(t.sizing, +resizeHit, svg, z, showResize, batchUpdate) }
       return
     }
     const edgeHit = el.closest<SVGGElement>('[data-page-edge]')?.dataset.pageEdge as PageEdge | undefined
@@ -1237,11 +1244,15 @@ export function Stage({
                 z={z}
                 limit={w}
                 draft={sweep}
+                resize={t.sizing && (
+                  <ResizeFrame plan={t.sizing} box={resizeDraft} z={z} limit={w} update={batchUpdate} />
+                )}
               />
             )}
             {tool === 'select' &&
               !plot.active &&
               !sweep &&
+              !t.sizing &&
               selection.boxes.map(({ x, y, w, h }, i) => (
                 <rect
                   key={i}
@@ -1254,7 +1265,7 @@ export function Stage({
                   strokeWidth={1}
                 />
               ))}
-            {tool === 'select' && !plot.active && !sweep && selection.frame && (
+            {tool === 'select' && !plot.active && !sweep && !t.sizing && selection.frame && (
               <SelectionFrame
                 box={selection.frame}
                 handles={selection.handles}
@@ -1292,7 +1303,7 @@ export function Stage({
                 z={z}
               />
             )}
-            {!sweep && !space && tool === 'select' && !plot.active && t.spacing && (
+            {!sweep && !space && tool === 'select' && !plot.active && !resizeDraft && t.spacing && (
               <SpacingOverlay
                 boxes={
                   t.inside
