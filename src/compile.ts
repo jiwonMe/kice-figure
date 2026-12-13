@@ -1,3 +1,4 @@
+import {examPaper} from "./diagrams/exam-paper.js";
 import {comboChart} from "./charts/combo.js";
 import {strata} from "./earth/strata.js";
 import {trajectory} from "./physics/mechanics/trajectory.js";
@@ -361,6 +362,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(strata(mark), mark);
     } else if (mark.type === "comboChart") {
       emit(comboChart(mark), mark);
+    } else if (mark.type === "examPaper") {
+      emit(examPaper(mark), mark);
     } else if (mark.type === "inclineTrack") {
       emit(inclineTrack(mark), mark);
     } else if (mark.type === "vesselSystem") {

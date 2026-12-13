@@ -1,6 +1,67 @@
 import assert from "node:assert/strict";
 
 export default {
+  async examPaper({page, drag, h, insert, wait, get, shot, click}) {
+    await insert("자료지");
+    const button = (name) => page.getByRole("button", {name, exact: true}).first();
+    const start = await get();
+    assert.equal(start.type, "examPaper");
+    assert.equal(start.binding, "clip");
+    await drag(h("클립 옮기기"), 124, 0);
+    assert.ok((await get()).at > 0.13);
+    await drag(h("클립 길이"), -14, 20);
+    assert.ok((await get()).size > start.size);
+    await page.keyboard.down("Alt");
+    await drag(h("자료지 오른쪽 변"), -60, 0);
+    await page.keyboard.up("Alt");
+    const smaller = await get();
+    assert.ok(smaller.width < start.width);
+    assert.ok(Math.abs(smaller.x + smaller.width / 2 - start.x - start.width / 2) < 0.15);
+    await shot("paper-clip");
+    await button("철사 제본 자료지").click();
+    await wait();
+    await drag(h("제본 고리 간격"), 28, 0);
+    const wired = await get();
+    assert.equal(wired.binding, "wire");
+    assert.ok(wired.rings >= 2);
+    await button("종이 안쪽 격자").click();
+    await drag(h("종이 줄 간격"), 0, 14);
+    assert.ok((await get()).pitch > 24);
+    await shot("paper-wire");
+    await button("〈보 기〉").click();
+    await wait();
+    const t = await page.locator(".drawing text").filter({hasText: "보 기"}).first().boundingBox();
+    await page.mouse.dblclick(t.x + t.width / 2, t.y + t.height / 2);
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    await edit.fill("〈재료〉");
+    await edit.press("Enter");
+    await wait();
+    assert.equal((await get()).title, "〈재료〉");
+    await drag(h("자료지 제목 위치"), -60, 0);
+    assert.ok((await get()).titleAt < 0.5);
+    await button("접힌 종이 자료지").click();
+    await drag(h("종이 접기"), -10, -10);
+    assert.ok((await get()).size > 36);
+    await shot("paper-title");
+  },
+  async paperGroup({page, insert, wait, json, shot}) {
+    await insert("설명 카드");
+    await insert("표");
+    const before = await json();
+    assert.equal(before.marks.at(-1).type, "table");
+    await page.keyboard.press("Control+a");
+    await wait();
+    await page.getByRole("button", {name: "자료지로 감싸기"}).first().click();
+    await wait();
+    const group = (await json()).marks[0];
+    assert.equal(group.type, "group");
+    assert.equal(group.marks[0].type, "examPaper");
+    assert.deepEqual(group.marks.slice(1), before.marks);
+    await shot("paper-group");
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.deepEqual((await json()).marks, before.marks);
+  },
   async examCard({page, wait, shot, drag, h, get, insert, click}) {
     await insert("설명 카드");
     const original = await get();

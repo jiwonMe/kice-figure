@@ -1,3 +1,4 @@
+import {PaperGrip} from '../diagrams/PaperGrip'
 import {CardGrip} from '../diagrams/CardGrip'
 import {MapGrip} from '../maps/MapGrip'
 import {resolveParts,type PartPick} from './selection'
@@ -61,6 +62,7 @@ function Chevron({x=0,y=0,angle=0}:{x?:number;y?:number;angle?:number}) {
 }
 function Shape({shape,z}:{shape:GizmoShape;z:number}) {
   switch(shape.kind){
+    case 'paperGrip':return <PaperGrip shape={shape} z={z}/>
     case 'cardGrip':return <CardGrip shape={shape} z={z}/>
     case 'mapGrip':return <MapGrip shape={shape} z={z}/>
     case 'bubbleTip':
@@ -611,6 +613,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
 
 function hint(shape:GizmoShape, label:string, focus?:string) {
   switch(shape.kind) {
+    case 'paperGrip':return shape.tip
     case 'cardGrip':return shape.tip
     case 'mapGrip':return shape.tip
     case 'bubbleTip':return shape.active?'말풍선 꼬리 끝 · 다른 변으로 끌어 방향 바꾸기':'상자 밖으로 끌어서 꼬리 표시'
@@ -894,6 +897,7 @@ function valueOf(s:GizmoShape,h:Handle) {
   const xy='X '+formatSize(h.x)+'   Y '+formatSize(h.y)
   const degree=(a:number)=>formatSize(a)+'°'
   switch(s.kind){
+    case 'paperGrip':return s.value
     case 'cardGrip':return s.value
     case 'mapGrip':return s.value
     case 'bubbleTip':return '↔ '+formatSize(-s.dx)+'  ↕ '+formatSize(-s.dy)

@@ -1,0 +1,120 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 655, "height": 570},
+  "description": "2024-JUN-hangukji-Q20-F01 · 태안군·청주시·충주시와 질문별 응답 채점표 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "질문과 답변 자료지",
+      "x": 8.2,
+      "y": 17.38,
+      "width": 629.34,
+      "height": 534.84,
+      "binding": "clip",
+      "pages": 3,
+      "offset": 4.45,
+      "strokeWidth": 1,
+      "stroke": "#111111",
+      "at": 0.064,
+      "size": 48.7
+    },
+    {
+      "type": "koreaMap",
+      "name": "충청권의 세 지역",
+      "x": 104,
+      "y": 26,
+      "width": 407,
+      "height": 231,
+      "level": "city",
+      "view": {"east": 979390.67, "north": 1848660.21, "km": 272.50665, "rotation": 0.3053},
+      "strokeWidth": 0.5,
+      "stroke": "#333333",
+      "fontSize": 22.4,
+      "regions": [
+        {
+          "id": "44825",
+          "fill": "#b2b2b2",
+          "label": "A",
+          "dx": -37.74,
+          "dy": -8.14,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        },
+        {"id": "43110", "fill": "#b2b2b2", "label": "B", "dx": -0.03, "dy": -2.11},
+        {"id": "43130", "fill": "#b2b2b2", "label": "C", "dx": 1.21, "dy": 2.69}
+      ],
+      "provinces": ["30", "36", "43", "44"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 324.4, "y": 225.4, "km": 25, "fontSize": 17.12, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.94,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    },
+    {
+      "type": "table",
+      "name": "지역 판단 문항과 두 학생의 응답",
+      "x": 48.41,
+      "y": 264.11,
+      "columns": [{"width": 406.97}, {"width": 71.53}, {"width": 71.89}],
+      "rows": [
+        {
+          "height": 31.99,
+          "cells": [{"text": "질문", "rowSpan": 2, "fill": "#e5e5e5"}, {"text": "답변", "colSpan": 2, "fill": "#e5e5e5"}]
+        },
+        {"height": 32.86, "cells": [{"text": "갑", "fill": "#e5e5e5"}, {"text": "을", "fill": "#e5e5e5"}]},
+        {
+          "height": 32.57,
+          "cells": [{"text": "A는 군(郡), B와 C는 시(市)에 해당하나요?", "align": "left", "padding": 18, "fontSize": 20.44, "fit": false}, "예", "예"]
+        },
+        {
+          "height": 33.15,
+          "cells": [{"text": "A에는 국제공항이 입지해 있나요?", "align": "left", "padding": 18, "fontSize": 20.44, "fit": false}, "아니요", "예"]
+        },
+        {"height": 32.33, "cells": ["(가)", {"text": "㉠", "font": "kice:gothic", "fontSize": 21.6}, "아니요"]},
+        {"height": 32.85, "cells": ["(나)", {"text": "㉡", "font": "kice:gothic", "fontSize": 21.6}, "예"]},
+        {
+          "height": 32.79,
+          "cells": [{"text": "점수", "fill": "#e5e5e5"}, {"text": "4점", "fill": "#e5e5e5"}, {"text": "2점", "fill": "#e5e5e5"}]
+        }
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0.97,
+      "fontSize": 20,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "text",
+      "name": "＊교사는 질문별로 채점하고, 각 질문에 대해",
+      "encode": {
+        "update": {
+          "x": {"value": 51},
+          "y": {"value": 513.43},
+          "text": {"value": "＊교사는 질문별로 채점하고, 각 질문에 대해 옳은 답변을 하면 1점, 틀린"},
+          "fontSize": {"value": 17.2},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "답변을 하면 0점을 부여함.",
+      "encode": {
+        "update": {
+          "x": {"value": 67},
+          "y": {"value": 534.99},
+          "text": {"value": "답변을 하면 0점을 부여함."},
+          "fontSize": {"value": 17.2},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

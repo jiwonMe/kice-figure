@@ -1,3 +1,4 @@
+import { assetMatches } from '../../src/workspace/asset-search'
 import type { AssetMemory } from '../panel-memory'
 import { ElementShelf, ElementPreview } from './SavedElements'
 import { useElements, elementGroup, type PlaceSaved } from './saved-elements'
@@ -12,6 +13,7 @@ import {
   ChartColumnIncreasing,
   Layers3,
   ChartNoAxesCombined,
+  NotebookPen,
   ChartColumn,
   ChevronRight,
   ChartLine,
@@ -235,6 +237,7 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   climateChart: ['기후 그래프', ChartNoAxesCombined, '기온 강수량 월별 기후 그래프 이중축 기온과 강수량 climateChart'],
   compositionChart: ['누적 막대와 점', ChartNoAxesCombined, '구성비 연령층별 인구 비율 구성 비중 누적 막대와 점 아파트 비율 백분율 compositionChart'],
   demographicChart: ['인구와 성비', ChartNoAxesCombined, '연령별 연령대 인구와 성비 인구 구조 고령화 demographicChart'],
+  examPaper: ['자료지', NotebookPen, '보기 자료지 노트 수첩 철사 링 제본 종이 클립 말린 모서리 게시판 칠판 examPaper'],
   inclineTrack: [
     '빗면과 도르래',
     Mountain,
@@ -252,7 +255,6 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   circuit: ['회로도', CircuitBoard, '도선 그리기 전기 물리 저항 전지 축전기 다이오드 circuit wire'],
   electronShell: ['전자 껍질', Atom, '원자핵 이온 전자 배치 공유 결합 화학 electronShell'],
 }
-const normalize = (s: string) => s.normalize('NFKC').toLowerCase().replace(/\s/g, '')
 export const assetMime = 'application/x-figure-object'
 export const pieceMime = 'application/x-figure-part-'
 export function draggedPiece(data: DataTransfer) {
@@ -262,32 +264,7 @@ export function draggedPiece(data: DataTransfer) {
 export function assetKind(raw: string): Kind | undefined {
   return Object.hasOwn(items, raw) ? (raw as Kind) : undefined
 }
-function matches(query: string, group: string) {
-  const q = normalize(query)
-  const results = sections
-    .filter(([title]) => !group || group === title)
-    .map(([title, kinds]) => ({
-      title,
-      kinds: kinds.filter((k) => {
-        const [name, , keywords] = items[k]
-        const haystack = normalize([title, k, name, keywords].join(' '))
-        return (
-          haystack.includes(q) ||
-          query
-            .trim()
-            .split(/\s+/)
-            .every((x) => haystack.includes(normalize(x)))
-        )
-      }),
-    }))
-    .filter((s) => s.kinds.length)
-  if (q) {
-    const exact = (k: Kind) => [k, items[k][0]].some((s) => normalize(s) === q)
-    for (const row of results) row.kinds.sort((a, b) => Number(exact(b)) - Number(exact(a)))
-    results.sort((a, b) => Number(exact(b.kinds[0])) - Number(exact(a.kinds[0])))
-  }
-  return results
-}
+const matches = (query: string, group: string) => assetMatches(query, group, sections, items)
 function Preview({ kind }: { kind: Kind }) {
   const [, Icon] = items[kind]
   return (

@@ -1,3 +1,4 @@
+import { paperAround } from '../../src/workspace/paper-group'
 import { printPage } from '../../src/workspace/artboard'
 import { layerResize } from '../../src/workspace/layer-resize'
 import type { PlaceSaved } from '../assets/saved-elements'
@@ -63,6 +64,7 @@ import { scienceKind } from '../science-catalog'
 
 export type Command =
   | LayerCommand
+  | 'paper'
   | 'selectAll'
   | 'clear'
   | 'copy'
@@ -183,6 +185,7 @@ export function useSelection({
     save(next, pick, hidden)
   }
   const toParent = () => select({ id: inside || state.focusWire ? state.id : parent(state.id) })
+  const wrapPaper = !inside && measured ? paperAround(doc,ids,hidden,measured) : undefined
   const canGroup = ids.length > 1 && sameParent(ids)
   const canRelease = ids.length > 0 && ids.every((id) => canUngroup(node(doc, id)))
   const flow = inside && mark.type === 'flowDiagram' ? (mark as FlowDiagramMark) : undefined
@@ -329,6 +332,11 @@ export function useSelection({
     save(result.doc, layerSelection(result.doc, result.ids), result.hidden)
   }
   function perform(cmd: Command) {
+    if (cmd === 'paper') {
+      const result = wrapPaper?.()
+      if (result) save(result.doc, layerSelection(result.doc,result.ids), result.hidden)
+      return
+    }
     if (cmd === 'resizeLayer') return toggleFrame()
     if (cmd === 'clear') return choose([])
     if (cmd === 'parent') return toParent()
@@ -537,6 +545,7 @@ export function useSelection({
     canMove,
     canAlign,
     canGroup,
+    canWrapPaper: !!wrapPaper,
     canRelease,
     canCopyParts,
     flowNodes,

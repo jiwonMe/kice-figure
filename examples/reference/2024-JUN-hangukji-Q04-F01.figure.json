@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 595},
+  "description": "2024-JUN-hangukji-Q04-F01 · 강원 답사 일정표와 위치 지도 및 선택지 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "답사 수첩",
+      "x": 8.2,
+      "y": 19.83,
+      "width": 751.3,
+      "height": 207.28,
+      "binding": "wire",
+      "pages": 3,
+      "offset": 3.55,
+      "strokeWidth": 1,
+      "stroke": "#111111",
+      "corner": 8,
+      "rings": 27,
+      "size": 30.6
+    },
+    {
+      "type": "table",
+      "name": "3일간의 강원도 답사 일정",
+      "x": 29.41,
+      "y": 62,
+      "columns": [{"width": 121.79}, {"width": 121.76}, {"width": 465.78}],
+      "rows": [
+        {
+          "height": 42.6,
+          "cells": [
+            {"text": "답사 일정", "fontSize": 22.6, "fill": "#e4e4e4"},
+            {"text": "답사 지역", "fontSize": 22.6, "fill": "#e4e4e4"},
+            {"text": "답사 내용", "fontSize": 22.6, "fill": "#e4e4e4"}
+          ]
+        },
+        {
+          "height": 34.85,
+          "cells": [
+            "1일 차",
+            {"text": "(가)", "fontSize": 23.7},
+            {"text": "의료 산업 클러스터 단지 견학", "align": "left", "padding": 13, "fontSize": 19.55}
+          ]
+        },
+        {
+          "height": 35.06,
+          "cells": [
+            "2일 차",
+            {"text": "(나)", "fontSize": 23.7},
+            {"text": "폐광 지역 산업 유산을 활용한 석탄 박물관 탐방", "align": "left", "padding": 13, "fontSize": 19.6}
+          ]
+        },
+        {
+          "height": 35.97,
+          "cells": [
+            "3일 차",
+            {"text": "(다)", "fontSize": 23.7},
+            {"text": "서울의 정동 쪽에 위치하고 있다는 기차역과 모래 해안 답사", "align": "left", "padding": 13, "justify": true}
+          ]
+        }
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 1.02,
+      "fontSize": 19.33,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "koreaMap",
+      "name": "원주·강릉·태백 답사",
+      "x": 12,
+      "y": 262,
+      "width": 340,
+      "height": 323,
+      "level": "city",
+      "view": {"east": 1065076.65, "north": 1971456.92, "km": 215.81318, "rotation": 0.3561},
+      "strokeWidth": 0.44,
+      "stroke": "#333333",
+      "fontSize": 22.5,
+      "regions": [
+        {"id": "51130", "fill": "#b2b2b2", "label": "A", "dx": 4.85, "dy": -4.63},
+        {"id": "51150", "fill": "#b2b2b2", "label": "B", "dx": -4.02, "dy": -4.26},
+        {
+          "id": "51190",
+          "fill": "#b2b2b2",
+          "label": "C",
+          "dx": 12.5,
+          "dy": 35.97,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        }
+      ],
+      "province": "51",
+      "scaleBar": {"x": 10.54, "y": 314.5, "km": 30, "fontSize": 17.3, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.85,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    },
+    {
+      "type": "table",
+      "name": "답지",
+      "x": 387,
+      "y": 294,
+      "columns": [{"width": 23.34}, {"width": 120.2}, {"width": 120.15}, {"width": 120.61}],
+      "rows": [
+        {
+          "height": 46.86,
+          "cells": [
+            "",
+            {"text": "(가)", "answerLine": {"inset": 30.88, "dy": 17.49, "strokeWidth": 0.97}},
+            {"text": "(나)", "answerLine": {"inset": 30.88, "dy": 17.49, "strokeWidth": 0.97}},
+            {"text": "(다)", "answerLine": {"inset": 30.88, "dy": 17.49, "strokeWidth": 0.97}}
+          ]
+        },
+        {"height": 44.74, "cells": [{"text": "①", "font": "kice:gothic", "fontSize": 26.235, "fit": false}, "A", "B", "C"]},
+        {"height": 43.15, "cells": [{"text": "②", "font": "kice:gothic", "fontSize": 26.235, "fit": false}, "A", "C", "B"]},
+        {"height": 42.74, "cells": [{"text": "③", "font": "kice:gothic", "fontSize": 26.235, "fit": false}, "B", "A", "C"]},
+        {"height": 43.11, "cells": [{"text": "④", "font": "kice:gothic", "fontSize": 26.235, "fit": false}, "B", "C", "A"]},
+        {"height": 43.3, "cells": [{"text": "⑤", "font": "kice:gothic", "fontSize": 26.235, "fit": false}, "C", "A", "B"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0,
+      "fontSize": 29.15,
+      "padding": 3,
+      "fit": true
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {examPaper} from "./diagrams/exam-paper-schema.js";
 import {comboChart} from "./charts/combo-schema.js";
 import {strata} from "./earth/strata-schema.js";
 import {trajectory} from "./physics/mechanics/trajectory-schema.js";
@@ -100,6 +101,7 @@ export const scienceDefinitions = {
   trajectory,
   strata,
   comboChart,
+  examPaper,
   inclineTrack,
   drawingGuide,
   windField,

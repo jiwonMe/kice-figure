@@ -1,3 +1,4 @@
+import { insertPaper } from '../src/workspace/paper-group'
 import { useAssistant } from './ai/useAssistant'
 import { AssistantPanel, ProofStage } from './ai/AssistantPanel'
 import { ConnectionDialog } from './ai/ConnectionDialog'
@@ -282,7 +283,10 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                 : drawn && mark.type === 'inclineTrack'
                   ? 'profile'
                   : undefined)
-    void change({ ...state.doc, marks }, String(marks.length - 1), '', state.hidden, undefined, focus)
+    if (mark.type === 'examPaper') {
+      const result=insertPaper(state.doc,mark,state.hidden)
+      void change(result.doc,'0','',result.hidden)
+    } else void change({ ...state.doc, marks }, String(marks.length - 1), '', state.hidden, undefined, focus)
     if (
       !drawn ||
       !style.repeat ||

@@ -4,6 +4,7 @@ export const scienceFormats = {
   trajectory: '포물선과 운동 경로',
   strata: '지층 단면과 주상도',
   comboChart: '복합 그래프',
+  examPaper: '자료지',
   inclineTrack: '빗면과 도르래',
   drawingGuide: '화살표·치수와 각도',
   windField: '바람과 해류 관측',

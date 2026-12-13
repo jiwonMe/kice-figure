@@ -8,6 +8,7 @@ import { PaintField } from '../properties/PaintField'
 import { useState } from 'react'
 import {
   MapPinned,
+  NotebookPen,
   Maximize2,
   Sparkles,
   MoveDown,
@@ -288,6 +289,7 @@ export function SelectionMenu({
           <>
             {item('duplicate', CopyPlus, '복제', mod + 'D')}
             <DropdownMenuSeparator />
+            {t.canWrapPaper && item('paper', NotebookPen, '자료지로 감싸기')}
             {t.canGroup && item('group', Group, '그룹으로 묶기', mod + 'G')}
             {t.canRelease && item('ungroup', Ungroup, '그룹 해제', mod + '⇧G')}
             {item('front', BringToFront, '맨 앞으로', '⇧]')}
@@ -466,6 +468,12 @@ export function MultiInspector({
           </section>
         )}
         <section className="multi-actions">
+          {t.canWrapPaper && (
+            <button onClick={() => t.run('paper')}>
+              <NotebookPen />
+              자료지로 감싸기
+            </button>
+          )}
           {t.canGroup && (
             <button onClick={() => t.run('group')}>
               <Group />

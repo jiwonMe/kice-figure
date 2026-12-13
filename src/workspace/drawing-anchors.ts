@@ -113,6 +113,9 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
           point(k, key ? (j ? "경로 끝점" : "경로 시작점") : "경로 점", key);
         }
       break;
+    case "examPaper":
+      box({x:m.width/2,y:m.height/2},m.width/2,m.height/2,true);
+      break;
     case "examCard": {
       const q = cardLayout(m, m.text, m.fontSize);
       box({x: 0, y: 0}, q.width / 2, q.height / 2, true);

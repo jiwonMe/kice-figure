@@ -17,6 +17,7 @@ const common = lengths(
 const guides = "baseline extension lead";
 const dashes = lengths("dash guideDash breakDash ropeDash gridDash");
 const units: Record<string, [number, number | undefined, Set<string>]> = {
+  examPaper: [20,1,lengths("pitch margin offset size")],
   examCard: [18, 1, lengths("paddingX paddingRight paddingY badgeRadius badgeX badgeY blankWidth tailWidth")],
   symbolLegend: [21, undefined, lengths("size spacing indent separatorAt paddingX paddingY")],
   drawingGuide: [18, 1.1, lengths(guides)],
@@ -191,7 +192,7 @@ function changeMark(m: RecordNode, sx: number, sy: number, offset: Point) {
   }
 }
 
-function parentOrigin(doc: unknown, id: string) {
+export function parentOrigin(doc: unknown, id: string) {
   let x = 0,
     y = 0;
   for (let p = parent(id); p; p = parent(p)) {

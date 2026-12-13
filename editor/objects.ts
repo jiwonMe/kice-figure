@@ -1,3 +1,4 @@
+import {makeExamPaper} from '../src/diagrams/exam-paper-edit'
 import {makeClimate,makeDemographic,makeComposition} from '../src/charts/combo-presets'
 import {makeCombo} from '../src/charts/combo-edit'
 import {makeExamCard} from '../src/diagrams/card-layout'
@@ -398,6 +399,8 @@ export function createObject(
     case 'demographicChart': return makeDemographic(cx,cy,unit)
     case 'comboChart':
       return makeCombo(cx,cy,unit)
+    case 'examPaper':
+      return makeExamPaper(cx,cy,unit)
     case 'inclineTrack':
       return makeIncline(cx,cy,unit)
     case 'fieldDiagram':

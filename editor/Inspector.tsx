@@ -1,3 +1,5 @@
+import { ExamPaperControls } from './diagrams/ExamPaperControls'
+import type { ExamPaperMark } from '../src/diagrams/exam-paper-types'
 import { ComboControls } from './charts/ComboControls'
 import type { ComboChartMark } from '../src/charts/combo-types'
 import { shapeNames, edgeNames } from './maps/WorldPointStyle'
@@ -654,6 +656,8 @@ function Controls({
     return <StrataControls mark={m as StrataMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'comboChart')
     return <ComboControls mark={m as ComboChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'examPaper')
+    return <ExamPaperControls mark={m as ExamPaperMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'inclineTrack')
     return <InclineControls mark={m as InclineTrackMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'fieldDiagram')

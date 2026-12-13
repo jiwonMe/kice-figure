@@ -153,9 +153,10 @@ export function editLayers(
   hidden: Set<string>,
   cmd: LayerCommand | LayerDrop,
   offset: Offset = 12,
+  backdrop?: FigureMark,
 ) {
   ids = selectLayers(source, ids);
-  if (!ids.length || (cmd === "group" && (ids.length < 2 || !sameParent(ids)))) return;
+  if (!ids.length || (cmd === "group" && (ids.length < (backdrop ? 1 : 2) || !sameParent(ids)))) return;
   // A drop changes paint order within one coordinate/data scope. Moving
   // across groups would also change transforms, anchors and named scales.
   if (
@@ -194,10 +195,10 @@ export function editLayers(
         copyVisibility(selected[i], q);
       });
     } else if (cmd === "group") {
-      const wrapper = {type: "group", encode: {update: {x: {value: 0}, y: {value: 0}}}, marks: selected};
+      const wrapper = {type: "group", encode: {update: {x: {value: 0}, y: {value: 0}}}, marks: backdrop ? [backdrop, ...selected] : selected};
       next = rest.slice();
       next.splice(index + 1 - selected.length, 0, wrapper);
-      after.add(wrapper);
+      after.add(backdrop ?? wrapper);
     } else if (cmd === "ungroup") {
       next = list.flatMap((m) => {
         if (!picked.has(m)) return [m];

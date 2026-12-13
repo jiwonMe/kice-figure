@@ -1,0 +1,110 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  assertFigureSchema,
+  compileFigure,
+  renderSVG,
+  type FigureMark,
+  type FigureSpec,
+  type ExamPaperMark,
+} from "../../src/index.js";
+import {examPaper} from "../../src/diagrams/exam-paper.js";
+import {
+  makeExamPaper,
+  moveBinding,
+  paperBinding,
+  removeExamPaperPart,
+  resizePaper,
+} from "../../src/diagrams/exam-paper-edit.js";
+import {paperLayout} from "../../src/diagrams/exam-paper-geometry.js";
+import {paperAround, insertPaper} from "../../src/workspace/paper-group.js";
+import {editLayers} from "../../src/workspace/layer-selection.js";
+import {drawingAnchors} from "../../src/workspace/drawing-anchors.js";
+
+const page = {width: 660, height: 353};
+const paper = makeExamPaper(330, 176);
+const doc = (marks: FigureMark[]): FigureSpec => ({figureVersion: 1, page, marks});
+
+test("page decorations are local editable vectors on each side of the page", async () => {
+  const marks: ExamPaperMark[] = [];
+  for (const mode of ["plain", "wire", "ring", "clip", "fold", "board"] as const) {
+    for (const edge of ["top", "bottom", "left", "right"] as const) {
+      const m = {...paperBinding(paper, mode), edge, rings: 4};
+      const q = paperLayout(m);
+      const inside = q.xy(q.across * 0.3, q.depth * 0.25);
+      assert.ok(inside.x > 0 && inside.y > 0 && inside.x < m.width && inside.y < m.height);
+      const layer = examPaper(m);
+      assert.ok(layer.marks?.length);
+      assert.ok(layer.marks.every((m) => m.type === "path" || m.type === "symbol"));
+      marks.push(m);
+    }
+  }
+  const svg = await renderSVG(
+    compileFigure(assertFigureSchema(doc([...marks, {...paper, title: "〈보 기〉", ruling: "grid", pitch: 20}]))),
+  );
+  assert.doesNotMatch(svg, /NaN|Infinity|<image/);
+  assert.match(svg, /보 기/);
+  assert.equal(drawingAnchors(paper).length, 9);
+  assert.equal(paperLayout({...paper, width: 5, height: 9, corner: 30}).corner, 2.5);
+  assert.ok(examPaper({...paper, pitch: 0.001, ruling: "grid"}).marks!.length < 400);
+});
+test("paper controls preserve the opposite edge, aspect, centre or snapped clip as requested", () => {
+  const a = resizePaper(paper, "left", 35, 0);
+  assert.equal(a.width + a.x, paper.width + paper.x);
+  const b = resizePaper(paper, "right", 78, 0, true, true);
+  assert.equal(b.x + b.width / 2, 330);
+  assert.ok(Math.abs(b.y + b.height / 2 - 176) < 0.001);
+  assert.ok(Math.abs(b.width / b.height - paper.width / paper.height) < 0.001);
+  const c = moveBinding(paper, paper.width * 0.33, paper.height - 3);
+  assert.equal(c.edge, "bottom");
+  assert.equal(c.at, 0.33);
+  assert.equal(moveBinding(paper, paper.width * 0.33, paper.height - 3, true).at, 0.25);
+  const bare = removeExamPaperPart(paper, "binding");
+  assert.equal(paperLayout(bare).binding, "plain");
+  assert.equal(bare.pages, paper.pages);
+  assert.equal(paperBinding({...bare, title: "자료"}, "wire").edge, "left");
+  for (const p of [{rings: 1}, {pages: 2.5}, {size: -3}, {titleAt: 1.1}, {pitch: 0}])
+    assert.throws(() => assertFigureSchema(doc([{...paper, ...p}])));
+});
+
+test("wrapping a selection keeps nested coordinates, sibling order, visibility, undo data and layout scopes", () => {
+  const rect = (x: number): FigureMark => ({
+    type: "rect",
+    encode: {update: {x: {value: x}, y: {value: 70}, width: {value: 35}, height: {value: 25}}},
+  });
+  const layers = [rect(80), rect(130), rect(170)];
+  const source = doc([{type: "group", encode: {update: {x: {value: 23}, y: {value: 20}}}, marks: layers}]);
+  const hidden = new Set(["0.1"]);
+  const bounds = new Map([
+    ["0.0", {x: 103, y: 90, w: 35, h: 25}],
+    ["0.2", {x: 193, y: 90, w: 35, h: 25}],
+  ]);
+  const group = paperAround(source, ["0.2", "0.0"], hidden, bounds)!()!;
+  assert.deepEqual(group.ids, ["0.1.0"]);
+  assert.deepEqual(group.hidden, new Set(["0.0"]));
+  const parent = group.doc.marks![0];
+  assert.equal(parent.type, "group");
+  if (parent.type !== "group") return;
+  const holder = parent.marks![1];
+  assert.equal(holder.type, "group");
+  if (holder.type !== "group") return;
+  assert.deepEqual(holder.marks!.slice(1), [layers[0], layers[2]]);
+  const bg = holder.marks![0];
+  assert.equal(bg.type, "examPaper");
+  if (bg.type !== "examPaper") return;
+  assert.equal(bg.x, 65);
+  assert.equal(bg.y, 24);
+  assert.equal(bg.width, 155);
+  assert.deepEqual(source.marks![0].type === "group" && source.marks![0].marks, layers);
+  assert.deepEqual(hidden, new Set(["0.1"]));
+  assert.equal(paperAround(source, ["0.0", "0.1"], hidden, bounds), undefined);
+  assert.equal(paperAround(source, ["0.0", "0"], hidden, bounds), undefined);
+  assert.doesNotThrow(() => compileFigure(group.doc));
+  const undone = editLayers(group.doc, ["0.1"], group.hidden, "ungroup")!;
+  assert.deepEqual(undone.ids, ["0.1", "0.2", "0.3"]);
+  const one = paperAround(source, ["0.0"], hidden, bounds)!()!;
+  assert.deepEqual(one.ids, ["0.0.0"]);
+  const inserted = insertPaper(source, paper, hidden);
+  assert.deepEqual(inserted.hidden, new Set(["1.1"]));
+  assert.equal(inserted.doc.marks?.[0].type, "examPaper");
+});

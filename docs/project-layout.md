@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | 웹 에디터와 작업 탭 | [main.tsx](../editor/main.tsx) | [문서 상태와 자동 저장](../editor/workspace) |
 | 새 요소의 기본값과 검색 | [objects.ts](../editor/objects.ts) | [백지·기출·에셋 삽입](../editor/assets), [과학 유형 이름](../src/science-formats.ts) |
+| 검색 순서와 자료지 | [에셋 검색](../src/workspace/asset-search.ts) · [선택한 요소 감싸기](../src/workspace/paper-group.ts) | [자료지 그리기](../src/diagrams/exam-paper.ts) · [자료지 속성](../editor/diagrams/ExamPaperControls.tsx) |
 | 선택, 드래그, 단축키 | [Stage.tsx](../editor/canvas/Stage.tsx) | [선택 상태](../editor/canvas/useSelection.ts), [조작점](../editor/canvas/gizmo.ts), [과학 조작점 연결](../editor/science-handles.ts) |
 | 우측 속성과 데이터 입력 | [Inspector.tsx](../editor/Inspector.tsx) | [공통 입력](../editor/properties), [시트](../editor/charts/Spreadsheet.tsx) |
 | 도판 구조와 출력 | [types.ts](../src/types.ts), [compile.ts](../src/compile.ts) | [공개 API](../src/index.ts), [문서 검증](../src/validate.ts), [CLI](../cli/figure.ts) |
