@@ -361,3 +361,71 @@
   height: 13px;
   width: 13px;
 }
+
+.format-sets,
+.format-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.format-sets {
+  gap: 8px;
+}
+.format-group {
+  flex: 1;
+  background: #242424;
+  padding: 3px;
+  border-radius: 7px;
+  gap: 2px;
+}
+.format-group button {
+  flex: 1;
+  min-width: 0;
+  height: 25px;
+  border-radius: 5px;
+  font-size: 11px;
+  gap: 4px;
+  color: #c7c7c7;
+}
+.format-group button:hover {
+  background: #ffffff0d;
+}
+.format-group button[aria-pressed='true'] {
+  color: white;
+  background: #494949;
+  box-shadow: 0 1px 3px #0003;
+}
+.format-sets .format-group svg {
+  width: 15px;
+  height: 15px;
+}
+.format-sets .format-group:first-child {
+  flex: 0.66;
+}
+.fill-kinds button {
+  flex: auto;
+}
+.fill-sample {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #d9d9d9;
+  box-shadow: inset 0 0 0 1px #ffffff35;
+}
+.fill-sample.none {
+  background: linear-gradient(135deg, transparent 43%, #fe6549 45%, #fe6549 55%, transparent 57%);
+}
+.fill-sample.radial {
+  background: radial-gradient(circle at 32% 32%, white 6%, #777 85%);
+}
+.dash-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.dash-pairs .num-handle {
+  font-size: 11px;
+}
+.dash-pairs .numeric-field input {
+  max-width: 45px;
+}

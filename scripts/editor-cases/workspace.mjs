@@ -2,6 +2,35 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async paintHandles({page, get, h, shot, drag, wait}) {
+    const board = await page.locator(".board").boundingBox();
+    await page.keyboard.press("o");
+    await page.mouse.move(board.x + 270, board.y + 183);
+    await page.mouse.down();
+    await page.mouse.move(board.x + 410, board.y + 183);
+    await page.mouse.up();
+    await page.getByRole("button", {name: "구형 명암"}).click();
+    await wait();
+    await drag(h("광원 위치"), 50, -34);
+    const fill = (await get()).encode.update.fill.value;
+    assert(fill.x1 > 0.56 && fill.y1 < 0.35);
+    await page.getByRole("button", {name: "점선", exact: true}).click();
+    await wait();
+    await drag(h("점선 시작 위치"), 20, 0);
+    await shot("lighting-grips");
+    const mark = async () => (await get()).encode.update;
+    assert((await mark()).strokeDashOffset.value < -10);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await mark()).strokeDashOffset, undefined);
+    await page.getByRole("button", {name: "없음", exact: true}).click();
+    await wait();
+    assert.equal((await mark()).fillOpacity.value, 0);
+    assert.equal(await page.getByRole("button", {name: "광원 위치", exact: true}).count(), 0);
+    await page.getByRole("button", {name: "단색", exact: true}).click();
+    await wait();
+    assert.equal((await mark()).fillOpacity.value, 1);
+  },
   async typeset({page, shot, json, wait}) {
     const edit = page.getByRole("textbox", {name: "라벨 편집"});
     const tool = (name) => page.locator(".text-tools").getByRole("button", {name, exact: true});

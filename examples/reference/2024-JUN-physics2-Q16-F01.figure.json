@@ -1,0 +1,461 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 363,
+    "height": 267
+  },
+  "marks": [
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 117.298
+          },
+          "y": {
+            "value": 117.998
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 46137.322
+          },
+          "fill": {
+            "value": "#e5e5e5"
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 197.696
+          },
+          "y": {
+            "value": 190.297
+          },
+          "width": {
+            "value": 155.297
+          },
+          "height": {
+            "value": 35.899
+          },
+          "fill": {
+            "value": "#cccccc"
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 10
+          },
+          "y": {
+            "value": 226.196
+          },
+          "x2": {
+            "value": 352.994
+          },
+          "y2": {
+            "value": 226.196
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 117.298
+          },
+          "y": {
+            "value": 117.998
+          },
+          "x2": {
+            "value": 117.298
+          },
+          "y2": {
+            "value": 226.196
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "contourDrawing",
+      "x": 117.298,
+      "y": 134.398,
+      "fontSize": 18,
+      "strokeWidth": 1,
+      "shapes": [
+        {
+          "id": "S1",
+          "title": "펜 경로",
+          "knots": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 16.2,
+              "y": 0
+            },
+            {
+              "x": 16.2,
+              "y": -16.4
+            }
+          ],
+          "stroke": "#000000"
+        }
+      ]
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 117.298
+          },
+          "y": {
+            "value": 117.998
+          },
+          "x2": {
+            "value": 224.696
+          },
+          "y2": {
+            "value": 117.998
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "strokeDash": {
+            "value": [
+              4.6,
+              3.1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "drawingGuide",
+      "x": 117.298,
+      "y": 117.998,
+      "fontSize": 18,
+      "strokeWidth": 1,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": -19,
+            "y": 40.499
+          },
+          "strokeWidth": 1,
+          "kind": "line",
+          "dash": [
+            3.2,
+            3
+          ],
+          "bend": 3.1
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 98.298,
+      "y": 183.297,
+      "fontSize": 18,
+      "strokeWidth": 1,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 19,
+            "y": 42.899
+          },
+          "strokeWidth": 1,
+          "kind": "line",
+          "dash": [
+            3.2,
+            3
+          ],
+          "bend": 3.1
+        }
+      ]
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 117.298
+          },
+          "y": {
+            "value": 117.998
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 60.84
+          },
+          "fill": {
+            "value": "#000000"
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 224.696
+          },
+          "y": {
+            "value": 117.998
+          },
+          "x2": {
+            "value": 276.995
+          },
+          "y2": {
+            "value": 117.998
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          }
+        }
+      }
+    },
+    {
+      "type": "drawingGuide",
+      "x": 274.095,
+      "y": 117.998,
+      "fontSize": 18,
+      "strokeWidth": 4.5,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 36.399,
+            "y": 0
+          },
+          "strokeWidth": 4.5,
+          "kind": "arrow",
+          "headSize": 18.2
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 60.399
+          },
+          "y": {
+            "value": 77.199
+          },
+          "text": {
+            "value": "*m*"
+          },
+          "fontSize": {
+            "value": 28
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 96.998
+          },
+          "y": {
+            "value": 113.498
+          },
+          "text": {
+            "value": "O"
+          },
+          "fontSize": {
+            "value": 28
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 310.794
+          },
+          "y": {
+            "value": 127.498
+          },
+          "text": {
+            "value": "*F*"
+          },
+          "fontSize": {
+            "value": 28
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 82.498
+          },
+          "y": {
+            "value": 178.297
+          },
+          "text": {
+            "value": "3*d*"
+          },
+          "fontSize": {
+            "value": 27
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "drawingGuide",
+      "x": 235.696,
+      "y": 190.297,
+      "fontSize": 27,
+      "strokeWidth": 1.05,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 35.899
+          },
+          "strokeWidth": 1.05,
+          "kind": "dimension",
+          "axis": "y",
+          "baseline": 0,
+          "label": "*d*",
+          "dx": 13,
+          "dy": 0,
+          "headSize": 10.7,
+          "extension": 4.5
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14.5
+          },
+          "y": {
+            "value": 251.395
+          },
+          "text": {
+            "value": "수평면"
+          },
+          "fontSize": {
+            "value": 24
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 282.895
+          },
+          "y": {
+            "value": 216.596
+          },
+          "text": {
+            "value": "받침대"
+          },
+          "fontSize": {
+            "value": 24
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    }
+  ]
+}

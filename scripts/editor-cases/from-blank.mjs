@@ -52,7 +52,7 @@ async function board({page, wait, click, shot, h, drag}, id, width, height) {
     await clickAt(x, y);
     await enter(text);
   };
-  const dimension = async (x, y, x2, y2, base, dx, dy, text) => {
+  const dimension = async (x, y, x2, y2, base, dx, dy, text, head = 10.8) => {
     await tool("d");
     await stroke(x, y, x2, y2);
     await numbers("치수선 위치", base);
@@ -62,7 +62,7 @@ async function board({page, wait, click, shot, h, drag}, id, width, height) {
     const pos = await label.boundingBox();
     await page.mouse.dblclick(pos.x + pos.width / 2, pos.y + pos.height / 2);
     await enter(text);
-    await numbers("화살촉 크기", 10.8);
+    await numbers("화살촉 크기", head);
     await numbers("연장 길이", 4.5);
   };
   async function finish() {
@@ -92,7 +92,170 @@ async function board({page, wait, click, shot, h, drag}, id, width, height) {
   }
   return {stroke, numbers, color, write, tool, clickAt, dimension, finish, button};
 }
+async function circularMotion(ctx, double) {
+  const id = double ? "2024-CSAT-physics2-Q09-F01" : "2026-CSAT-physics2-Q06-F01";
+  const w = double ? 408 : 258,
+    h = double ? 423 : 258;
+  const {tool, numbers, color, stroke, write, button, finish} = await board(ctx, id, w, h);
+  const x = double ? 175.9 : 128.4,
+    y = double ? 199.8 : 139.7,
+    r = double ? 62.2 : 79.9;
+  for (const size of double ? [r, r * 2] : [r]) {
+    await tool("o");
+    await color("선 색상", "000000");
+    await numbers("선 굵기", double ? 0.8 : 1.15);
+    await stroke(x, y, x + size, y);
+    await button("없음").click();
+    await ctx.wait();
+    await button("점선").click();
+    await ctx.wait();
+    await numbers("선 길이", double ? 3 : 4);
+    await numbers("공백", double ? 3.015 : 3.85);
+    await numbers("점선 시작 위치", double ? (size === r ? 0 : 2.95) : 2.15);
+    await ctx.shot(id + "-orbit");
+  }
+  const arrow = async (a, b, c, d, width, head) => {
+    await tool("Shift+l");
+    await numbers("선 굵기", width);
+    await stroke(a, b, c, d);
+    await numbers("화살촉 크기", head);
+  };
+  await arrow(9.7, y, double ? 359.8 : 247.9, y, 1.1, 14.5);
+  await arrow(x, double ? 364.5 : 245.5, x, double ? 20.5 : 8.4, 1.1, 14.5);
+  const points = double
+    ? [
+        [x - 2 * r, y, x - 2 * r, y - 40],
+        [x - r, y, x - r, y - 40],
+      ]
+    : [
+        [x - r, y, x - r, y + 46.5],
+        [x, y - r, x - 45.5, y - r],
+      ];
+  for (const [u, v, a, b] of points) await arrow(u, v, a, b, 1.68, double ? 14 : 12.5);
+  for (const [u, v] of points) {
+    await tool("o");
+    await numbers("선 굵기", double ? 0.88 : 0.77);
+    if (double) await color("채움 색", "FFFFFF");
+    else await color("선 색상", "565656");
+    await stroke(u, v, u + (double ? 8.4 : 6.1), v);
+    if (!double) {
+      await button("구형 명암").click();
+      await ctx.wait();
+      await ctx.shot(id + "-beads");
+    }
+  }
+  const labels = double
+    ? [
+        [23.9, 224, "A", 28],
+        [87.1, 224, "B"],
+        [153.6, 224, "O"],
+        [154.7, 33.6, "*y*"],
+        [342.8, 220.7, "*x*"],
+        [145.2, 68.1, "2*d*", 27],
+        [158.2, 133.3, "*d*"],
+        [137.4, 284.4, "−*d*"],
+        [124, 349.4, "−2*d*"],
+        [239.7, 222.2, "*d*"],
+        [302.2, 222.2, "2*d*"],
+        [149.8, 405.8, "(가)", 30],
+      ]
+    : [
+        [23.2, 132.6, "A", 28],
+        [132.6, 52.1, "B"],
+        [106.1, 163.4, "O"],
+        [109.8, 21, "*y*"],
+        [233.1, 159.7, "*x*"],
+        [109.3, 52.1, "*d*", 27],
+        [209.6, 162.6, "*d*"],
+        [10.1, 162.5, "−*d*"],
+        [94.8, 240.8, "−*d*"],
+      ];
+  await tool("t");
+  await color("글자 색상", "000000");
+  for (const args of labels) await write(...args);
+  const marks = await finish();
+  const circles = marks.filter((m) => m.type === "symbol").map((m) => m.encode.update);
+  assert.equal(circles.length, double ? 4 : 3);
+  assert.equal(circles[0].strokeDash.value.length, 2);
+  assert(Math.abs(circles[0].size.value - 4 * r * r) < 10);
+  if (!double) assert.equal(circles[2].fill.value.gradient, "radial");
+  assert.equal(marks.filter((m) => m.type === "text").length, labels.length);
+  assert.equal(marks.filter((m) => m.type === "drawingGuide").length, 4);
+}
 export default {
+  async support(ctx) {
+    const {tool, numbers, write, color, button, stroke, finish, clickAt, dimension} = await board(
+      ctx,
+      "2024-JUN-physics2-Q16-F01",
+      363,
+      267,
+    );
+    await tool("o");
+    await color("선 색상", "000000");
+    await color("채움 색", "E5E5E5");
+    await numbers("선 굵기", 1);
+    await stroke(117.3, 118, 224.7, 118);
+    await tool("r");
+    await color("채움 색", "CCCCCC");
+    await stroke(197.7, 190.3, 353, 226.2);
+    await tool("l");
+    await stroke(10, 226.2, 353, 226.2);
+    await tool("l");
+    await stroke(117.3, 118, 117.3, 226.2);
+    await tool("p");
+    await clickAt(117.3, 134.4);
+    await clickAt(133.5, 134.4);
+    await clickAt(133.5, 118);
+    await tool("Enter");
+    await ctx.wait();
+    await tool("l");
+    await stroke(117.3, 118, 224.7, 118);
+    await button("점선").click();
+    await ctx.wait();
+    await numbers("선 길이", 4.6);
+    await numbers("공백", 3.1);
+    for (const segment of [
+      [117.3, 118, 98.3, 158.5],
+      [98.3, 183.3, 117.3, 226.2],
+    ]) {
+      await button("선과 측정 도구").click();
+      await ctx.page.getByRole("menuitem", {name: /점선/}).click();
+      await stroke(...segment);
+      await numbers("휘어짐", 3.1);
+      await numbers("선 길이", 3.2);
+      await numbers("공백", 3);
+      await numbers("굵기", 1);
+    }
+    await tool("o");
+    await color("채움 색", "000000");
+    await stroke(117.3, 118, 121.2, 118);
+    await tool("l");
+    await numbers("선 굵기", 1.5);
+    await stroke(224.7, 118, 277, 118);
+    await tool("Shift+l");
+    await numbers("선 굵기", 4.5);
+    await stroke(274.1, 118, 310.5, 118);
+    await numbers("화살촉 크기", 18.2);
+    await write(60.4, 77.2, "*m*", 28);
+    await write(97, 113.5, "O");
+    await write(310.8, 127.5, "*F*");
+    await write(82.5, 178.3, "3*d*", 27);
+    await tool("d");
+    await numbers("선 굵기", 1.05);
+    await dimension(235.7, 190.3, 235.7, 226.2, 0, 13, 0, "*d*", 10.7);
+    await write(14.5, 251.4, "수평면", 24);
+    await write(282.9, 216.6, "받침대");
+    const marks = await finish();
+    assert.equal(marks.length, 18);
+    assert.equal(marks.filter((m) => m.guides?.[0]?.bend === 3.1).length, 2);
+  },
+  async circular(ctx) {
+    await circularMotion(ctx, false);
+  },
+  async concentric(ctx) {
+    await circularMotion(ctx, true);
+  },
+
   async equilibrium(ctx) {
     const {tool, numbers, color, clickAt, stroke, dimension, write, finish} = await board(
       ctx,

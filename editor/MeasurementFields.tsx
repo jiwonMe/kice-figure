@@ -104,6 +104,19 @@ export function MeasurementFields<T>({
               onChange={(v) => (v ? set([...p, 'dash'], [4, 3]) : clear([...p, 'dash']))}
             />
           )}
+          {g.dash && (!g.kind || g.kind === 'line' || g.kind === 'dimension') && (
+            <div className="dash-pairs">
+              {g.dash.map((n, i) =>
+                num(
+                  [...p, 'dash', i],
+                  ['선 길이', '공백', '짧은 선', '두 번째 공백'][i] ?? '길이 ' + (i + 1),
+                  n,
+                  0.1,
+                  500,
+                ),
+              )}
+            </div>
+          )}
           {num([...p, 'strokeWidth'], '굵기', 1, 0.1, 20)}
         </>
       )}

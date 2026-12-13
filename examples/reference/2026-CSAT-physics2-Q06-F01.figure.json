@@ -1,0 +1,433 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 258,
+    "height": 258
+  },
+  "marks": [
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 128.397
+          },
+          "y": {
+            "value": 139.697
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 25534.762
+          },
+          "fill": {
+            "value": "#d9d9d9"
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1.15
+          },
+          "fillOpacity": {
+            "value": 0
+          },
+          "strokeDash": {
+            "value": [
+              4,
+              3.85
+            ]
+          },
+          "strokeDashOffset": {
+            "value": 2.15
+          }
+        }
+      }
+    },
+    {
+      "type": "drawingGuide",
+      "x": 9.7,
+      "y": 139.697,
+      "fontSize": 18,
+      "strokeWidth": 1.1,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 238.195,
+            "y": 0
+          },
+          "strokeWidth": 1.1,
+          "kind": "arrow",
+          "headSize": 14.5
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 128.397,
+      "y": 245.495,
+      "fontSize": 18,
+      "strokeWidth": 1.1,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 0,
+            "y": -237.095
+          },
+          "strokeWidth": 1.1,
+          "kind": "arrow",
+          "headSize": 14.5
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 48.499,
+      "y": 139.697,
+      "fontSize": 18,
+      "strokeWidth": 1.68,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 46.499
+          },
+          "strokeWidth": 1.68,
+          "kind": "arrow",
+          "headSize": 12.5
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 128.397,
+      "y": 59.799,
+      "fontSize": 18,
+      "strokeWidth": 1.68,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": -45.499,
+            "y": 0
+          },
+          "strokeWidth": 1.68,
+          "kind": "arrow",
+          "headSize": 12.5
+        }
+      ]
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 48.499
+          },
+          "y": {
+            "value": 139.697
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 148.84
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "x1": 0.42,
+              "y1": 0.42,
+              "r1": 0,
+              "x2": 0.5,
+              "y2": 0.5,
+              "r2": 0.55,
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#717171"
+                }
+              ]
+            }
+          },
+          "stroke": {
+            "value": "#565656"
+          },
+          "strokeWidth": {
+            "value": 0.77
+          },
+          "fillOpacity": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 128.397
+          },
+          "y": {
+            "value": 59.799
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "size": {
+            "value": 148.84
+          },
+          "fill": {
+            "value": {
+              "gradient": "radial",
+              "x1": 0.42,
+              "y1": 0.42,
+              "r1": 0,
+              "x2": 0.5,
+              "y2": 0.5,
+              "r2": 0.55,
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#fff"
+                },
+                {
+                  "offset": 1,
+                  "color": "#717171"
+                }
+              ]
+            }
+          },
+          "stroke": {
+            "value": "#565656"
+          },
+          "strokeWidth": {
+            "value": 0.77
+          },
+          "fillOpacity": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 23.2
+          },
+          "y": {
+            "value": 132.597
+          },
+          "text": {
+            "value": "A"
+          },
+          "fontSize": {
+            "value": 28
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 132.597
+          },
+          "y": {
+            "value": 52.099
+          },
+          "text": {
+            "value": "B"
+          },
+          "fontSize": {
+            "value": 28
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 106.098
+          },
+          "y": {
+            "value": 163.397
+          },
+          "text": {
+            "value": "O"
+          },
+          "fontSize": {
+            "value": 28
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 109.798
+          },
+          "y": {
+            "value": 21
+          },
+          "text": {
+            "value": "*y*"
+          },
+          "fontSize": {
+            "value": 28
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 233.095
+          },
+          "y": {
+            "value": 159.697
+          },
+          "text": {
+            "value": "*x*"
+          },
+          "fontSize": {
+            "value": 28
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 109.298
+          },
+          "y": {
+            "value": 52.099
+          },
+          "text": {
+            "value": "*d*"
+          },
+          "fontSize": {
+            "value": 27
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 209.596
+          },
+          "y": {
+            "value": 162.597
+          },
+          "text": {
+            "value": "*d*"
+          },
+          "fontSize": {
+            "value": 27
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 10.1
+          },
+          "y": {
+            "value": 162.497
+          },
+          "text": {
+            "value": "−*d*"
+          },
+          "fontSize": {
+            "value": 27
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 94.798
+          },
+          "y": {
+            "value": 240.795
+          },
+          "text": {
+            "value": "−*d*"
+          },
+          "fontSize": {
+            "value": 27
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    }
+  ]
+}

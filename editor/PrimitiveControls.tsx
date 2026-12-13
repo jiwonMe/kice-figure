@@ -1,0 +1,357 @@
+import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, type LucideIcon } from 'lucide-react'
+import { type Path, type RecordNode, type Update, round } from './model'
+import { Numeric, Section, InspectorText } from './PropertyControls'
+import { PaintField } from './PaintField'
+import { Pick } from './ScienceFields'
+import { highlight } from '../src/diagram-guides'
+
+const geometry = ['x', 'y', 'x2', 'y2', 'width', 'height', 'size', 'shape', 'cornerRadius', 'opacity']
+const ink = [
+  'fill',
+  'fillOpacity',
+  'stroke',
+  'strokeOpacity',
+  'strokeWidth',
+  'strokeDash',
+  'strokeDashOffset',
+  'strokeCap',
+  'strokeJoin',
+]
+const typography = [
+  'text',
+  'font',
+  'fontStyle',
+  'fontSize',
+  'fontWeight',
+  'lineHeight',
+  'lineBreak',
+  'align',
+  'baseline',
+  'angle',
+]
+/** Only specialize self-contained marks. Keep the full encoding editor for
+ * field, scale, signal and conditional channels and custom Vega settings. */
+export function fixedPrimitive(m: RecordNode) {
+  const enc = m.encode?.update
+  if (!enc || m.from || m.anchor || Object.keys(m.encode).length !== 1) return false
+  if (!['rect', 'symbol', 'text', 'rule'].includes(m.type)) return false
+  if (
+    !Object.keys(enc).every(
+      (k) =>
+        [...geometry, ...ink, ...typography].includes(k) &&
+        enc[k] &&
+        Object.hasOwn(enc[k], 'value') &&
+        Object.keys(enc[k]).length === 1,
+    )
+  )
+    return false
+  if (['x', 'y'].some((k) => typeof enc[k]?.value !== 'number')) return false
+  if (m.type === 'text')
+    return typeof enc.text?.value === 'string' && typeof enc.fontSize?.value === 'number' && !enc.stroke
+  if (
+    m.type === 'symbol' &&
+    (!(enc.size?.value > 0) ||
+      ![
+        'circle',
+        'square',
+        'diamond',
+        'cross',
+        'triangle',
+        'triangle-up',
+        'triangle-down',
+        'triangle-right',
+        'triangle-left',
+      ].includes(enc.shape?.value ?? 'circle'))
+  )
+    return false
+  if (m.type === 'rect' && (!enc.width || !enc.height || enc.x2 || enc.y2)) return false
+  if (m.type === 'rule' && (!enc.x2 || !enc.y2)) return false
+  if (
+    enc.fill &&
+    typeof enc.fill.value !== 'string' &&
+    !(enc.fill.value?.gradient === 'radial' && enc.fill.value.stops?.length === 2)
+  )
+    return false
+  return !enc.stroke || typeof enc.stroke.value === 'string'
+}
+
+const segment = (buttons: [string, LucideIcon, boolean, () => void][]) => (
+  <div className="format-group">
+    {buttons.map(([label, Icon, pressed, run]) => (
+      <button key={label} title={label} aria-label={label} aria-pressed={pressed} onClick={run}>
+        <Icon />
+      </button>
+    ))}
+  </div>
+)
+const large: [number, number, number] = [-100000, 100000, 0.1]
+const unit: [number, number, number] = [0, 1, 0.01]
+const length: [number, number, number] = [0.1, 100000, 0.1]
+const shapes: [string, string][] = [
+  ['circle', '원'],
+  ['square', '정사각형'],
+  ['diamond', '마름모'],
+  ['cross', '십자'],
+  ['triangle-up', '삼각형 위'],
+  ['triangle-down', '삼각형 아래'],
+  ['triangle-left', '삼각형 왼쪽'],
+  ['triangle-right', '삼각형 오른쪽'],
+]
+
+export function PrimitiveControls({ mark: m, base, update }: { mark: RecordNode; base: Path; update: Update }) {
+  const enc = m.encode.update
+  const v = (k: string, fallback: any = 0) => enc[k]?.value ?? fallback
+  const key = (k: string) => [...base, 'encode', 'update', k, 'value']
+  const set = (k: string, val: unknown, merge?: string) => update([[key(k), val]], merge)
+  const num = (k: string, name: string, fallback = 0, bounds = large) => (
+    <Numeric
+      name={name}
+      value={v(k, fallback)}
+      bounds={bounds}
+      change={(value, merge) => set(k, value, merge ?? JSON.stringify(key(k)))}
+    />
+  )
+  const paint = (k: string, name: string, color: string) => (
+    <PaintField
+      name={name}
+      value={v(k, color)}
+      change={(value, merge) => set(k, value, merge ?? JSON.stringify(key(k)))}
+    />
+  )
+  const text = m.type === 'text',
+    symbol = m.type === 'symbol',
+    box = m.type === 'rect',
+    line = m.type === 'rule'
+  const r = Math.sqrt(v('size')) / 2
+  const dash: number[] = v('strokeDash', [])
+  const fill = v('fill', 'transparent')
+  const radial = fill?.gradient === 'radial'
+  const opacity = v('fillOpacity', 1)
+  const fillMode =
+    opacity === 0 || fill === 'transparent' || fill === 'none' ? 'none' : radial ? 'radial' : 'solid'
+  const style = (mode: string) => {
+    const color =
+      mode === 'radial'
+        ? highlight
+        : mode === 'solid' && (radial || fill === 'transparent' || fill === 'none')
+          ? '#d9d9d9'
+          : fill
+    update([
+      [key('fill'), color],
+      [key('fillOpacity'), mode === 'none' ? 0 : opacity || 1],
+    ])
+  }
+  const shade = (name: string, i: number) => (
+    <PaintField
+      name={name}
+      value={fill.stops[i].color}
+      change={(color, merge) => update([[[...key('fill'), 'stops', i, 'color'], color]], merge)}
+    />
+  )
+  const face = v('font', 'kice:gothic')
+  const align = v('align', 'left')
+  const bold = [600, 700, 800, 900, 'bold', 'bolder'].includes(v('fontWeight', 'normal'))
+  const italic = v('fontStyle') === 'italic'
+  const size = v('fontSize', 18)
+  const cap = v('strokeCap', 'butt')
+  return (
+    <>
+      <Section name={box ? '위치와 크기' : line ? '선의 양 끝점' : '위치'}>
+        {num('x', 'X')}
+        {num('y', 'Y')}
+        {box && (
+          <>
+            {num('width', '너비', 80, length)}
+            {num('height', '높이', 50, length)}
+            {num('cornerRadius', '모서리 반경', 0, [0, Math.min(v('width'), v('height')) / 2, 0.1])}
+          </>
+        )}
+        {symbol && (
+          <>
+            <Pick
+              label="모양"
+              value={v('shape', 'circle') === 'triangle' ? 'triangle-up' : v('shape', 'circle')}
+              options={shapes}
+              change={(s) => set('shape', s)}
+            />
+            <Numeric
+              name={v('shape', 'circle') === 'circle' ? '반지름' : '반쪽 크기'}
+              value={r}
+              bounds={length}
+              change={(n, k) => set('size', round(4 * n * n), k)}
+            />
+          </>
+        )}
+        {line && (
+          <>
+            {num('x2', '끝 X')}
+            {num('y2', '끝 Y')}
+          </>
+        )}
+        {text && num('angle', '회전', 0, [-360, 360, 0.1])}
+        {num('opacity', '불투명도', 1, unit)}
+      </Section>
+      {text && (
+        <Section name="텍스트">
+          <InspectorText
+            name="내용"
+            value={v('text', '')}
+            change={(s) => {
+              const edits: import('./model').Change[] = [[key('text'), s]]
+              if (s.includes('\n') && !enc.lineBreak) edits.push([key('lineBreak'), '\n'])
+              update(edits, JSON.stringify(key('text')))
+            }}
+          />
+          <Pick
+            label="글꼴"
+            value={face}
+            options={[
+              ...(!['kice:gothic', 'kice:serif', 'kice:math'].includes(face)
+                ? [[face, face] as [string, string]]
+                : []),
+              ['kice:gothic', '고딕'],
+              ['kice:serif', '명조'],
+              ['kice:math', '수식'],
+            ]}
+            change={(s) => set('font', s)}
+          />
+          {num('fontSize', '글자 크기', 18, [0.5, 1000, 0.1])}
+          {num('lineHeight', '줄 높이', Math.round(size * 1.2), length)}
+          <div className="format-sets">
+            {segment([
+              ['굵게', Bold, bold, () => set('fontWeight', bold ? 'normal' : 'bold')],
+              ['기울임꼴', Italic, italic, () => set('fontStyle', italic ? 'normal' : 'italic')],
+            ])}
+            {segment([
+              ['왼쪽 정렬', AlignLeft, align === 'left', () => set('align', 'left')],
+              ['가운데 정렬', AlignCenter, align === 'center', () => set('align', 'center')],
+              ['오른쪽 정렬', AlignRight, align === 'right', () => set('align', 'right')],
+            ])}
+          </div>
+          <Pick
+            label="기준선"
+            value={v('baseline', 'alphabetic')}
+            options={[
+              ['top', '위쪽'],
+              ['middle', '가운데'],
+              ['alphabetic', '글자 기준선'],
+              ['bottom', '아래쪽'],
+            ]}
+            change={(s) => set('baseline', s)}
+          />
+          {paint('fill', '글자 색상', '#222222')}
+          <p className="science-help">글자를 더블클릭해 기호와 첨자를 넣을 수 있습니다.</p>
+        </Section>
+      )}
+      {(box || symbol) && (
+        <Section name="채우기">
+          <div className="format-group fill-kinds">
+            {(
+              [
+                ['none', '없음'],
+                ['solid', '단색'],
+                ['radial', '구형 명암'],
+              ] as const
+            ).map(([mode, name]) => (
+              <button key={mode} aria-label={name} aria-pressed={fillMode === mode} onClick={() => style(mode)}>
+                <i className={'fill-sample ' + mode} />
+                {name}
+              </button>
+            ))}
+          </div>
+          {radial && fillMode !== 'none' ? (
+            <>
+              {shade('밝은 쪽', 0)}
+              {shade('어두운 쪽', 1)}
+              {(['x1', 'y1'] as const).map((a) => (
+                <Numeric
+                  key={a}
+                  name={a === 'x1' ? '광원 X' : '광원 Y'}
+                  value={fill[a] ?? 0.5}
+                  bounds={unit}
+                  change={(val, merge) => update([[[...key('fill'), a], val]], merge)}
+                />
+              ))}
+            </>
+          ) : (
+            fillMode !== 'none' && !radial && paint('fill', '채우기', '#d9d9d9')
+          )}
+          {fillMode !== 'none' && num('fillOpacity', '채움 불투명도', 1, unit)}
+        </Section>
+      )}
+      {!text && (
+        <Section name="선">
+          {paint('stroke', '선 색상', '#000000')}
+          {num('strokeWidth', '선 두께', 1, [0, 100, 0.05])}
+          <div className="format-group strokes">
+            {(
+              [
+                ['실선', []],
+                ['점선', [5, 4]],
+                ['짧은 점선', [2, 2]],
+                ['일점쇄선', [8, 3, 2, 3]],
+              ] as [string, number[]][]
+            ).map(([name, pattern]) => {
+              const active = !pattern.length
+                ? !dash.length
+                : pattern.length === 4
+                  ? dash.length > 2
+                  : dash.length === 2 && (pattern[0] > 2 ? dash[0] > 2 : dash[0] <= 2)
+              return (
+                <button
+                  key={name}
+                  aria-pressed={active}
+                  aria-label={name}
+                  title={name}
+                  onClick={() => set('strokeDash', pattern)}
+                >
+                  <svg width="34" height="20">
+                    <path
+                      d="M0,10H34"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeDasharray={pattern.join(' ') || undefined}
+                    />
+                  </svg>
+                </button>
+              )
+            })}
+          </div>
+          {dash.length > 0 && (
+            <div className="dash-pairs">
+              {dash.map((n, i) => (
+                <Numeric
+                  key={i}
+                  name={['선 길이', '공백', '짧은 선', '두 번째 공백'][i] ?? '간격 ' + (i + 1)}
+                  value={n}
+                  bounds={[0.1, 500, 0.1]}
+                  change={(next, k) =>
+                    set(
+                      'strokeDash',
+                      dash.map((v, j) => (i === j ? next : v)),
+                      k,
+                    )
+                  }
+                />
+              ))}
+            </div>
+          )}
+          {dash.length > 0 && num('strokeDashOffset', '점선 시작 위치', 0, [-10000, 10000, 0.1])}
+          {(line || dash.length > 0) && (
+            <Pick
+              label="끝 모양"
+              value={cap}
+              options={[
+                ['butt', '평평하게'],
+                ['round', '둥글게'],
+                ['square', '네모로 연장'],
+              ]}
+              change={(v) => set('strokeCap', v)}
+            />
+          )}
+          {num('strokeOpacity', '선 불투명도', 1, unit)}
+        </Section>
+      )}
+    </>
+  )
+}

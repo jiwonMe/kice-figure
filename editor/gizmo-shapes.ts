@@ -253,6 +253,8 @@ export type PrimitiveShape =
  | {kind:'lineEnd';dx:number;dy:number;angle:number;length:number}
  | {kind:'fillet';radius:number;offset:number}
  | {kind:'fontScale';size:number}
+ | {kind:'lightSource';px:number;py:number;width:number;height:number}
+ | {kind:'dashPhase';angle:number;phase:number}
  | {kind:'symbolRadius';rx:number;ry:number;value:number;circle:boolean}
 
 export type ChromosomeShape =

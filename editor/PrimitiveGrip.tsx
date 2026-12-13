@@ -60,6 +60,30 @@ export function PrimitiveGrip({ shape: s, z }: { shape: PrimitiveShape; z: numbe
           <path className="part-line" d="M-3.5,-2V-4H3.5V-2M0,-4V4M-2.5,4H2.5" />
         </g>
       )
+    case 'lightSource':
+      return (
+        <g>
+          <path
+            className="part-guide"
+            d={'M0,0L' + (0.5 - s.px) * s.width * z + ',' + (0.5 - s.py) * s.height * z}
+          />
+          <circle r={12} className="handle-target" />
+          <circle r={5} className="control-surface" />
+          <circle r={2} fill="currentColor" pointerEvents="none" />
+          {Array.from({ length: 8 }, (_, i) => (
+            <path key={i} className="part-line" transform={'rotate(' + 45 * i + ')'} d="M7,0H9" />
+          ))}
+        </g>
+      )
+    case 'dashPhase':
+      return (
+        <g transform={'rotate(' + s.angle + ')'}>
+          <rect x={-15} y={-11} width={30} height={22} rx={7} className="handle-target" />
+          <rect x={-11} y={-5} width={22} height={10} rx={5} className="control-surface" />
+          <path className="part-line" d="M-7,0H-4M-1,0H2M5,0H7" />
+          <path className="part-line part-detail" d="M-15,-4L-19,0L-15,4M15,-4L19,0L15,4" />
+        </g>
+      )
     case 'symbolRadius':
       return (
         <g>

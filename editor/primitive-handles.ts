@@ -55,6 +55,45 @@ export function primitiveHandles(m: RecordNode, p: Path, box: Box, ox: number, o
     enc = m.encode[phase]
   const channel = (k: string) => [...p, 'encode', phase, k, 'value']
   const numeric = (...ks: string[]) => ks.every((k) => literal(enc, k))
+  function appearance(handles: Handle[], b: Box, axis?: { dx: number; dy: number }) {
+    const fill = enc.fill?.value
+    if (fill?.gradient === 'radial' && enc.fillOpacity?.value !== 0 && Math.min(b.w, b.h) * z >= 55) {
+      const px = fill.x1 ?? 0.5,
+        py = fill.y1 ?? 0.5
+      const clamp = (u: number) => round(Math.min(1, Math.max(0, u)))
+      handles.push({
+        x: b.x + px * b.w,
+        y: b.y + py * b.h,
+        label: '광원 위치',
+        cursor: 'move',
+        visual: { kind: 'lightSource', px, py, width: b.w, height: b.h },
+        drag: (dx, dy) => [
+          [[...channel('fill'), 'x1'], clamp(px + dx / b.w)],
+          [[...channel('fill'), 'y1'], clamp(py + dy / b.h)],
+        ],
+      })
+    }
+    const dash = enc.strokeDash?.value
+    if (dash?.length && (!enc.strokeDashOffset || literal(enc, 'strokeDashOffset'))) {
+      const angle = axis ? Math.atan2(axis.dy, axis.dx) : 0
+      const span = axis ? Math.hypot(axis.dx, axis.dy) : b.w
+      if (span * z > 72) {
+        const phase = enc.strokeDashOffset?.value ?? 0
+        handles.push({
+          x: b.x + b.w / 2,
+          y: b.y + (axis ? b.h / 2 : 0),
+          label: '점선 시작 위치',
+          cursor: 'grab',
+          visual: { kind: 'dashPhase', angle: angle * degrees, phase },
+          drag: (dx, dy, shift) => {
+            const q = phase - (dx * Math.cos(angle) + dy * Math.sin(angle))
+            return [[channel('strokeDashOffset'), shift ? Math.round(q) : round(q)]]
+          },
+        })
+      }
+    }
+    return handles
+  }
   if (m.type === 'rect' && numeric('x', 'y', 'width', 'height') && !enc.x2 && !enc.y2) {
     const b = { x: ox + enc.x.value, y: oy + enc.y.value, w: enc.width.value, h: enc.height.value }
     if (!fixed(b.w) || !fixed(b.h)) return
@@ -95,25 +134,28 @@ export function primitiveHandles(m: RecordNode, p: Path, box: Box, ox: number, o
         nudge: (dx, dy) => [[channel('cornerRadius'), round(Math.max(0, Math.min(limit, radius + dx + dy)))]],
       })
     }
-    return handles
+    return appearance(handles, b)
   }
   if (m.type === 'symbol' && numeric('size') && fixed(box.w) && fixed(box.h)) {
     const rx = box.w / 2,
       ry = box.h / 2,
       value = enc.size.value
-    return [
-      {
-        x: box.x + box.w,
-        y: box.y + ry,
-        label: '기호 반지름',
-        cursor: 'ew-resize',
-        visual: { kind: 'symbolRadius', rx, ry, value, circle: !enc.shape || enc.shape.value === 'circle' },
-        drag: (dx, _, shift) => {
-          const next = rx + dx
-          return [[channel('size'), round(value * (Math.max(0.5, shift ? Math.round(next) : next) / rx) ** 2)]]
+    return appearance(
+      [
+        {
+          x: box.x + box.w,
+          y: box.y + ry,
+          label: '기호 반지름',
+          cursor: 'ew-resize',
+          visual: { kind: 'symbolRadius', rx, ry, value, circle: !enc.shape || enc.shape.value === 'circle' },
+          drag: (dx, _, shift) => {
+            const next = rx + dx
+            return [[channel('size'), round(value * (Math.max(0.5, shift ? Math.round(next) : next) / rx) ** 2)]]
+          },
         },
-      },
-    ] satisfies Handle[]
+      ],
+      box,
+    )
   }
   if (m.type === 'rule' && numeric('x', 'y', 'x2', 'y2')) {
     const handles: Handle[] = []
@@ -139,7 +181,7 @@ export function primitiveHandles(m: RecordNode, p: Path, box: Box, ox: number, o
         },
       })
     }
-    return handles
+    return appearance(handles, box, { dx: enc.x2.value - enc.x.value, dy: enc.y2.value - enc.y.value })
   }
   if (m.type === 'text' && numeric('x', 'y', 'fontSize')) {
     const size = enc.fontSize.value
