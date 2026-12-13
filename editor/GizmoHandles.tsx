@@ -85,6 +85,17 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
         <path className="part-detail part-line" d="M-10,-3L-13,0L-10,3M10,-3L13,0L10,3"/>
       </g>
     }
+    case 'dimensionSlide':{
+      const side=shape.span>0?-1:1
+      return <g transform={'rotate('+shape.angle+')'}>
+        <line x2={shape.span*z} className="part-guide part-detail"/>
+        <g transform={'translate('+side*13+' 0)'}>
+          <circle className="handle-target" r={12}/>
+          <rect x={-10} y={-6} width={20} height={12} rx={6} className="control-surface"/>
+          <path className="glyph-line" d="M-6,0H6M-3,-3L-6,0L-3,3M3,-3L6,0L3,3"/>
+        </g>
+      </g>
+    }
     case 'tableEdge':
       return <g transform={shape.column?undefined:'rotate(-90)'}>
         <line y2={shape.span*z} className="part-hit" style={{strokeWidth:9}}/>
@@ -557,6 +568,7 @@ function hint(shape:GizmoShape, label:string) {
     case 'bubbleBase':return '변을 따라 꼬리 시작 위치 조절'
     case 'boxRound':return '모서리 반지름 · 대각선으로 드래그'
     case 'valueEdge':return label+' · 끌어서 값 변경'
+    case 'dimensionSlide':return label+' · 끌어서 치수선 간격 조절'
     case 'tableEdge':return label+' · '+formatSize(shape.value)
     case 'frameCorner':return '그래프 영역 크기 조절'
     case 'curveTrace':return shape.motion==='phase'?label+' · 위상과 기준 높이 이동 · Shift로 ¼주기씩':
@@ -801,6 +813,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'bubbleBase':return formatSize(s.at*100)+'%'
     case 'boxRound':return 'R '+formatSize(s.radius)
     case 'valueEdge':
+    case 'dimensionSlide':
     case 'tableEdge':return formatSize(s.value)
     case 'frameCorner':return formatSize(s.w)+' × '+formatSize(s.h)
     case 'legendSort':return s.rank+'번'

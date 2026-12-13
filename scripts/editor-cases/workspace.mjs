@@ -2,6 +2,42 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async alignMeasure({page, get, h, drag, shot, wait, click, pick, json}) {
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const z = b.width / 660;
+    const draw = async (x, y, u, v, flip = false) => {
+      await page.keyboard.press("d");
+      if (flip) await page.keyboard.down("Alt");
+      await page.mouse.move(b.x + z * x, b.y + z * y);
+      await page.mouse.down();
+      await page.mouse.move(b.x + z * u, b.y + z * v, {steps: 8});
+      await page.mouse.up();
+      if (flip) await page.keyboard.up("Alt");
+      await wait(200);
+    };
+    await draw(90, 210, 278, 91);
+    const measure = async () => (await get()).guides[0];
+    const g = await measure();
+    assert.equal(g.axis, "aligned");
+    await drag(h("치수선 위치"), 20, 31);
+    const q = await measure();
+    assert(q.baseline > g.baseline + 15);
+    await drag(h("보조선 1 끝점"), 16, 26);
+    const p = await measure();
+    assert.equal(p.baseline, q.baseline);
+    assert(p.to.y > g.to.y + 5);
+    await shot("dimension-aligned");
+    await click("방향 반전");
+    const r = await measure();
+    assert(Math.abs(r.baseline + p.baseline) < 0.01);
+    assert.deepEqual(r.to, p.from);
+    await pick("치수선 방향", "x");
+    assert.equal((await measure()).axis, "x");
+    await pick("치수선 방향", "aligned");
+    await draw(373, 96, 536, 240, true);
+    assert((await json()).marks[1].guides[0].baseline < 0);
+    await shot("dimension-alt");
+  },
   async inclineInk({page, wait, h, drag, get, shot}) {
     const board = page.locator(".drawing>svg"),
       b = await board.boundingBox(),

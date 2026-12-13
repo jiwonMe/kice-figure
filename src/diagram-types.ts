@@ -43,7 +43,7 @@ export interface DiagramGuide<Anchor> {
   to: Anchor;
   kind?: "line" | "arrow" | "double" | "dimension";
   baseline?: number;
-  axis?: "x" | "y";
+  axis?: "x" | "y" | "aligned";
   extension?: number;
   /** Gap behind a dimension label, in drawing units along the arrow. */
   gap?: number;

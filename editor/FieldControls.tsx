@@ -1,3 +1,4 @@
+import { DimensionProjection } from './MeasurementFields'
 import { Toggle } from 'dialkit'
 import { Plus, Trash2 } from 'lucide-react'
 import {
@@ -616,8 +617,14 @@ export function FieldControls(props: Props) {
                 })}
                 {a.kind === 'dimension' ? (
                   <>
-                    {choose([...k, 'axis'], '방향', { x: '가로', y: '세로' })}
-                    {num([...k, 'baseline'], '치수선 위치')}
+                    <DimensionProjection
+                      fields={controls(props)}
+                      fs={fontSize}
+                      p={k}
+                      g={a}
+                      a={fieldLayout(mark).resolve(a.from)}
+                      b={fieldLayout(mark).resolve(a.to)}
+                    />
                   </>
                 ) : (
                   num([...k, 'bend'], '휘어짐', 0, -80, 80)

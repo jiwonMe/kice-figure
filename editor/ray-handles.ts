@@ -1,8 +1,9 @@
+import { dimensionHandle } from './measurement-handles'
 import type { DiagramPoint } from '../src/diagram-types'
 import type { RayAnchor, RayDiagramMark } from '../src/ray-types'
 import { rayLayout, surfaceProjection, surfacePoint } from '../src/ray-geometry'
 import { rayHeads, reverseRay, validRayEdit } from '../src/ray-edit'
-import { between, offsetPoint, directionOf } from '../src/diagram-vector'
+import { offsetPoint, directionOf } from '../src/diagram-vector'
 import { arcPosition, rad } from '../src/orbit-geometry'
 import type { Handle, Drag } from './gizmo'
 import type { RayShape } from './gizmo-shapes'
@@ -149,23 +150,8 @@ export function rayHandles(m: RayDiagramMark, base: Path): Handle[] {
   }
   for (const [i, { guide, a, b }] of guides.entries()) {
     const focus = 'guides:' + i
-    const vertical = guide.axis === 'y',
-      baseLine = guide.baseline ?? (vertical ? Math.min(a.x, b.x) - fs * 2 : Math.max(a.y, b.y) + fs * 2)
     if (guide.kind === 'dimension') {
-      const mid = between(a, b)
-      markers.push({
-        x: vertical ? baseLine : mid.x,
-        y: vertical ? mid.y : baseLine,
-        cursor: vertical ? 'ew-resize' : 'ns-resize',
-        label: '거리선 ' + (i + 1),
-        focus,
-        visual: {
-          kind: 'transfer',
-          length: vertical ? Math.abs(a.y - b.y) : Math.abs(a.x - b.x),
-          angle: vertical ? 90 : 0,
-        },
-        drag: (u, v) => [[[...base, 'guides', i, 'baseline'], round(baseLine + (vertical ? u : v))]],
-      })
+      markers.push(dimensionHandle(base, i, fs, guide, a, b, '거리선'))
     } else {
       for (const k of ['from', 'to'] as const) {
         const ref = guide[k]

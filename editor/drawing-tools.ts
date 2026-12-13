@@ -52,7 +52,7 @@ export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
   arrow: ['화살표', MoveRight, '⇧L', '시작점에서 화살촉이 올 곳까지 드래그 · Shift 45° 단위'],
   doubleArrow: ['양쪽 화살표', MoveHorizontal, '', '양 끝을 연결한 뒤 화살촉 크기와 표기를 정하세요.'],
   dashedLine: ['점선', Minus, '', '두 점을 드래그로 이으세요. 속성에서 곡선으로 휠 수 있습니다.'],
-  dimension: ['치수선', Ruler, 'D', '길이를 잴 두 점을 드래그로 연결 · 표기는 더블클릭'],
+  dimension: ['치수선', Ruler, 'D', '두 점을 드래그 · 기울이면 사선 치수 · Alt 반대쪽 · 표기는 더블클릭'],
   angle: ['각도', ChartNoAxesCombined, 'A', '꼭짓점에서 한 변을 그린 뒤 양 끝점을 움직이세요.'],
   leader: ['지시선', ArrowDownRight, '', '가리킬 곳부터 설명 글자가 놓일 곳까지 드래그하세요.'],
   pen: ['펜', PenTool, 'P', '클릭은 직선 · 드래그는 곡선 · 시작점 클릭은 닫기 · Enter 완료'],
@@ -166,5 +166,9 @@ export function makeDrawing(
     return decorate(shapeOutline(tool, x, y, dx, dy, shift, alt, unit, style.sides), style, unit)
   if (tool === 'rect' || tool === 'circle' || tool === 'rule' || tool === 'text')
     return decorate(primitive(tool, x, y, dx, dy), style, unit)
-  return decorate(drawGuide(tool, x, y, dx, dy, unit), style, unit)
+  const mark = drawGuide(tool, x, y, dx, dy, unit)
+  const d = mark.guides?.[0]
+  if (alt && d?.kind === 'dimension' && d.baseline !== undefined)
+    d.baseline = (d.axis === 'aligned' ? 0 : d.axis === 'y' ? dx : dy) - d.baseline
+  return decorate(mark, style, unit)
 }

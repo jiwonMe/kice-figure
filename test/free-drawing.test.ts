@@ -4,6 +4,7 @@ import {assertFigureSchema, compileFigure} from "../src/index.js";
 import {compileFigureInput} from "../src/compile.js";
 import {outlineMark, shapeOutline, simplifyStroke, pencilKnots} from "../src/free-drawing.js";
 import {contourLayout} from "../src/contour-geometry.js";
+import {dimensionBaseline, dimensionEnds, reprojectDimension} from "../src/diagram-dimension.js";
 import {drawGuide, guideCount, guidePart, removeGuidePart} from "../src/guide-edit.js";
 import type {Path} from "../src/figure-path.js";
 
@@ -78,4 +79,34 @@ test("pencil reduction preserves endpoints, corners, and editable curves", () =>
   );
   assert(trace.some((p) => p.in && p.out && p.smooth));
   assert.doesNotThrow(() => compileFigure(document(outlineMark(trace))));
+});
+
+test("inclined dimensions project perpendicularly, preserve length, and keep their centre when flipped", () => {
+  const m = drawGuide("dimension", 50, 80, 120, -90);
+  const g = m.guides![0];
+  assert.equal(g.axis, "aligned");
+  const a = g.from,
+    b = g.to;
+  const d = dimensionEnds(a, b, {axis: g.axis, baseline: 25});
+  assert.deepEqual(d.start, {x: 15, y: 20});
+  assert.deepEqual(d.end, {x: 135, y: -70});
+  assert(Math.abs(d.alongNormal(12, -9)) < 1e-10);
+  assert.equal(Math.hypot(d.end.x - d.start.x, d.end.y - d.start.y), 150);
+  const q = dimensionEnds(b, a, {axis: "aligned", baseline: -25});
+  assert.deepEqual(q.start, d.end);
+  assert.deepEqual(q.end, d.start);
+  const h = reprojectDimension(a, b, {axis: "aligned", baseline: 25}, "x", 18);
+  assert.equal(h.baseline, d.y);
+  const v = reprojectDimension(a, b, {axis: "aligned", baseline: 25}, "y", 18);
+  assert.equal(v.baseline, d.x);
+  assert.equal(dimensionBaseline(a, b, {axis: "aligned"}, 16), 24);
+  assert.equal(drawGuide("dimension", 0, 0, 100, 0.5).guides![0].axis, "x");
+  assert.equal(drawGuide("dimension", 0, 0, 0.1, 100).guides![0].axis, "y");
+  for (const to of [b, a, {x: -120, y: -90}]) {
+    const doc = document({...m, guides: [{...g, to, dash: [2, 3], gap: 22, label: "3*d*"}]});
+    const sources = new Map<string, Path>();
+    const data = compileFigureInput(doc, new Map(), sources);
+    assert([...sources.values()].some((path) => path.join("/") === "marks/0/guides/0/label"));
+    assert.doesNotMatch(JSON.stringify(data), /NaN|Infinity/);
+  }
 });

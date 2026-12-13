@@ -1,3 +1,4 @@
+import { dimensionHandle } from './measurement-handles'
 import type { MotionTrackMark, MotionBody } from '../src/motion-types'
 import { motionBox, motionLayout } from '../src/motion-geometry'
 import { soundHandles } from './sound-handles'
@@ -99,21 +100,7 @@ export function motionHandles(m: MotionTrackMark, base: Path): Handle[] {
     )
   for (const [i, { guide, a, b }] of guides.entries()) {
     if (guide.kind !== 'dimension') continue
-    const vertical = guide.axis === 'y',
-      baseline = guide.baseline ?? (vertical ? Math.min(a.x, b.x) - fs * 2 : Math.max(a.y, b.y) + fs * 2)
-    ground.push({
-      x: vertical ? baseline : (a.x + b.x) / 2,
-      y: vertical ? (a.y + b.y) / 2 : baseline,
-      focus: 'guides:' + i,
-      label: '거리 ' + (i + 1),
-      visual: {
-        kind: 'transfer',
-        angle: vertical ? 90 : 0,
-        length: vertical ? Math.abs(a.y - b.y) : Math.abs(a.x - b.x),
-      },
-      cursor: vertical ? 'ew-resize' : 'ns-resize',
-      drag: (u, v) => [[[...base, 'guides', i, 'baseline'], round(baseline + (vertical ? u : v))]],
-    })
+    ground.push(dimensionHandle(base, i, fs, guide, a, b, '거리'))
   }
   for (const [i, { item, box: b }] of intervals.entries()) {
     const path = [...base, 'intervals', i],

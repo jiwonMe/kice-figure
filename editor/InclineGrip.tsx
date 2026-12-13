@@ -30,6 +30,7 @@ export function InclineGrip({ shape: s, z }: { shape: InclineShape; z: number })
           <line x2={s.dx * z} y2={s.dy * z} className="part-guide" />
           <circle r={Math.max(7, r)} className="part-outline" />
           <circle r={Math.max(9, r + 3)} className="handle-target" />
+          {s.contact < 0.999 * s.r && <circle className="part-guide part-detail" r={s.contact * z} />}
           <NodeGrip r={3.75} />
           <g className="part-detail" transform={'rotate(28)'}>
             <path

@@ -80,8 +80,13 @@ export function drawGuide(kind: GuideTool, x: number, y: number, dx: number, dy:
   if (kind === "dimension") {
     const vertical = Math.abs(dx) < Math.abs(dy);
     g.kind = "dimension";
-    g.axis = vertical ? "y" : "x";
-    g.baseline = vertical ? r(Math.min(0, dx) - size(27)) : r(Math.max(0, dy) + size(27));
+    const angled = Math.min(Math.abs(dx), Math.abs(dy)) > Math.hypot(dx, dy) * 0.05234;
+    g.axis = angled ? "aligned" : vertical ? "y" : "x";
+    g.baseline = angled
+      ? size(dx < 0 ? -27 : 27)
+      : vertical
+        ? r(Math.min(0, dx) - size(27))
+        : r(Math.max(0, dy) + size(27));
     g.label = "*d*";
     g.dx = 0;
     g.dy = 0;

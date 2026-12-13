@@ -123,3 +123,21 @@ test("dashed position copies reuse geometry without extra letters, arrows or sus
   assert.equal(m.bodies!.length, 3);
   validate(c);
 });
+
+test("a cord follows the selected pulley groove through a resize", () => {
+  const m = makeIncline(300, 180);
+  const w = m.wheels![0];
+  w.groove = 0.8;
+  for (const radius of [17, 24]) {
+    w.radius = radius;
+    const a = inclineLayout(m);
+    const {center, contactRadius} = a.wheels[0];
+    assert.equal(contactRadius, radius * 0.8);
+    const rope = a.cords[0].paths;
+    assert(Math.abs(distance(rope[0].b, center) - radius * 0.8) < 1e-6);
+    assert(Math.abs(rope[1].a.x - a.body("C").center.x) < 1e-6);
+    validate(m);
+  }
+  w.groove = 2;
+  assert.throws(() => validate(m));
+});

@@ -1,3 +1,4 @@
+import { DimensionProjection } from './MeasurementFields'
 import { Plus, Trash2, Copy, ArrowLeftRight, Unlink, Link2 } from 'lucide-react'
 import { Toggle } from 'dialkit'
 import type { MotionAnchor, MotionTrackMark } from '../src/motion-types'
@@ -368,17 +369,12 @@ export function MotionControls(props: Props) {
             {anchor(g.to, [...p, 'to'], '끝')}
             {g.kind === 'dimension' && (
               <>
-                {choose([...p, 'axis'], '축', { x: '가로', y: '세로' })}
-                {num(
-                  [...p, 'baseline'],
-                  '측정선 위치',
-                  g.axis === 'y' ? Math.min(a.x, b.x) - fs * 2 : Math.max(a.y, b.y) + fs * 2,
-                )}
+                <DimensionProjection {...{ fields, fs, p, g, a, b }} title="측정선 위치" />
               </>
             )}
             {text([...p, 'label'], '표기')}
             {num([...p, 'dx'], '가로 이동', g.kind === 'dimension' && g.axis === 'y' ? -fs : 0)}
-            {num([...p, 'dy'], '세로 이동', g.kind === 'dimension' && g.axis !== 'y' ? fs * 0.85 : 0)}
+            {num([...p, 'dy'], '세로 이동', g.kind === 'dimension' && (g.axis ?? 'x') === 'x' ? fs * 0.85 : 0)}
             {remove('보조선')}
           </Section>
         )

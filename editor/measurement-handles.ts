@@ -1,7 +1,7 @@
 import type { DiagramPoint as Point, DiagramGuide, DiagramAngleGuide } from '../src/diagram-types'
 import { between, directionOf, offsetPoint } from '../src/diagram-vector'
 import { degrees, orbitArc } from '../src/orbit-geometry'
-import { dimensionEnds } from '../src/diagram-dimension'
+import { dimensionBaseline, dimensionEnds } from '../src/diagram-dimension'
 import { offsetGrip } from './label-handles'
 import { dragAngle } from './gizmo-alignment'
 import type { Handle, Drag } from './gizmo'
@@ -12,6 +12,32 @@ const unbound = (p: unknown): p is Point => typeof p === 'object' && !!p && 'x' 
 const xy = (p: Point) => [p.x, p.y].join(',')
 const length = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 
+/** Shared position control for measurements tethered to other scene objects. */
+export function dimensionHandle<T>(
+  base: Path,
+  i: number,
+  fs: number,
+  g: DiagramGuide<T>,
+  a: Point,
+  b: Point,
+  label: string,
+): Handle {
+  const baseline = dimensionBaseline(a, b, g, fs)
+  const d = dimensionEnds(a, b, { ...g, baseline })
+  return {
+    x: d.x,
+    y: d.y,
+    focus: 'guides:' + i,
+    label: label + ' ' + (i + 1),
+    visual: {
+      kind: 'transfer',
+      angle: d.aligned ? -directionOf(d.start, d.end) : d.vertical ? 90 : 0,
+      length: length(d.start, d.end),
+    },
+    cursor: d.aligned ? 'move' : d.vertical ? 'ew-resize' : 'ns-resize',
+    drag: (u, v) => [[[...base, 'guides', i, 'baseline'], round(baseline + d.alongNormal(u, v))]],
+  }
+}
 export function measurementHandles<T>(
   base: Path,
   fs: number,
@@ -27,7 +53,7 @@ export function measurementHandles<T>(
       p = [...base, 'guides', i],
       label = '보조선 ' + (i + 1)
     const size = g.fontSize ?? fs
-    const baseline = g.baseline ?? (g.axis === 'y' ? Math.min(a.x, b.x) - fs * 2 : Math.max(a.y, b.y) + fs * 2)
+    const baseline = dimensionBaseline(a, b, g, fs)
     const dim = g.kind === 'dimension' ? dimensionEnds(a, b, { ...g, baseline }) : undefined
     const start = dim?.start ?? a,
       end = dim?.end ?? b,
@@ -35,15 +61,32 @@ export function measurementHandles<T>(
     const center = between(start, end),
       bend = dim ? 0 : (g.bend ?? 0),
       mid = offsetPoint(center, angle - 90, bend)
-    const shift: Drag = (x, y) => [[[...p, 'baseline'], round(baseline + (dim?.vertical ? x : y))]]
+    const shift: Drag = (x, y) => [[[...p, 'baseline'], round(baseline + (dim?.alongNormal(x, y) ?? 0))]]
     const move: Drag = dim
       ? shift
       : (x, y) => [[p, { ...g, from: shiftAnchor(g.from, x, y), to: shiftAnchor(g.to, x, y) }]]
+    const cursor = dim?.aligned ? 'move' : dim?.vertical ? 'ew-resize' : 'ns-resize'
+    if (dim) {
+      ends.push({
+        ...end,
+        focus,
+        showFor: [focus],
+        label: guides.length === 1 ? '치수선 위치' : label + ' 치수선 위치',
+        cursor,
+        visual: {
+          kind: 'dimensionSlide',
+          angle: (Math.atan2(dim.normal.y, dim.normal.x) * 180) / Math.PI,
+          value: baseline,
+          span: dim.alongNormal(b.x - end.x, b.y - end.y),
+        },
+        drag: shift,
+      })
+    }
     paths.push({
       ...mid,
       focus,
       label,
-      cursor: dim ? (dim.vertical ? 'ew-resize' : 'ns-resize') : 'move',
+      cursor: dim ? cursor : 'move',
       drag: move,
       visual: bend
         ? {
@@ -94,7 +137,7 @@ export function measurementHandles<T>(
           focus,
           label + ' 표기',
           dim?.vertical ? -size : 0,
-          dim && !dim.vertical ? size * 0.85 : 0,
+          dim && !dim.vertical && !dim.aligned ? size * 0.85 : 0,
         ),
       )
   }

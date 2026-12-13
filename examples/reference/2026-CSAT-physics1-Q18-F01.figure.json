@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 453, "height": 327},
+  "description": "2026-CSAT-physics1-Q18-F01 · 실·도르래 연결 · 경로와 물체 위치, 힘과 연결 관계",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "inclineTrack",
+      "x": 0,
+      "y": 0,
+      "knots": [{"x": 83.49, "y": 69.76}, {"x": 338.92, "y": 120.2}],
+      "bodies": [
+        {
+          "id": "A",
+          "at": {"pulley": "P1", "side": "left", "length": 73.28, "offset": 0},
+          "width": 42.44,
+          "height": 42.91,
+          "strokeWidth": 1,
+          "label": {"text": "5*m*", "dx": -4, "fontSize": 25.555},
+          "caption": {"text": "A", "dx": -37.77, "dy": 0, "fontSize": 29.052},
+          "arrow": {"length": 30.24, "gap": 4.36, "offset": 0, "headSize": 11.03, "strokeWidth": 1.69, "angle": -90}
+        },
+        {
+          "id": "B",
+          "at": 0.3119,
+          "width": 42.44,
+          "height": 42.46,
+          "strokeWidth": 1,
+          "caption": {"text": "B", "dx": 5.05, "dy": -38.1, "fontSize": 27.707}
+        },
+        {
+          "id": "C",
+          "at": 0.6368,
+          "width": 42.44,
+          "height": 42.46,
+          "strokeWidth": 1,
+          "caption": {"text": "C", "dx": 5.69, "dy": -36.43, "fontSize": 27.438}
+        },
+        {
+          "id": "D",
+          "at": {"pulley": "P2", "side": "right", "length": 52.5, "offset": 0},
+          "width": 42.44,
+          "height": 42.75,
+          "strokeWidth": 1,
+          "label": {"text": "*m*", "dy": -4, "fontSize": 28.514},
+          "caption": {"text": "D", "dx": 37.21, "dy": 0.15, "fontSize": 27.169},
+          "arrow": {"length": 30.28, "gap": 3.74, "offset": -10.8, "headSize": 10.9, "strokeWidth": 1.87, "angle": 90}
+        }
+      ],
+      "wheels": [
+        {
+          "id": "P1",
+          "at": {"x": 88.48, "y": 75.26},
+          "dx": -21.41,
+          "dy": -20.52,
+          "radius": 13.93,
+          "armWidth": 7.64,
+          "strokeWidth": 0.9,
+          "pinRadius": 2.28,
+          "groove": 0.795
+        },
+        {
+          "id": "P2",
+          "at": {"x": 330.82, "y": 127.21},
+          "dx": 25.78,
+          "dy": -13.35,
+          "radius": 13.94,
+          "armWidth": 7.88,
+          "strokeWidth": 0.96,
+          "pinRadius": 2.4,
+          "groove": 0.708
+        }
+      ],
+      "cords": [
+        {"id": "R1", "from": "A", "to": "B", "via": [{"wheel": "P1"}], "strokeWidth": 1},
+        {
+          "id": "R2",
+          "from": "B",
+          "to": "C",
+          "label": {"text": "p", "dx": 2.86, "dy": -22.93, "fontSize": 27},
+          "strokeWidth": 0.94
+        },
+        {"id": "R3", "from": "C", "to": "D", "via": [{"wheel": "P2"}], "strokeWidth": 1.02}
+      ],
+      "guides": [
+        {"from": {"x": 83.49, "y": 69.76}, "to": {"x": 83.49, "y": 270.96}, "strokeWidth": 1.12},
+        {"from": {"x": 338.92, "y": 120.2}, "to": {"x": 338.92, "y": 270.96}, "strokeWidth": 1.12}
+      ],
+      "strokeWidth": 1.09,
+      "fontSize": 26.9,
+      "annotations": [{"x": 211.78, "y": 297.92, "text": "(가)", "fontSize": 30.591}]
+    }
+  ]
+}

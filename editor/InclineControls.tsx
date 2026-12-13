@@ -337,6 +337,16 @@ export function InclineControls(props: ScienceProps<InclineTrackMark>) {
             {num([...p, 'dx'], '축 이동 X')}
             {num([...p, 'dy'], '축 이동 Y')}
             {num([...p, 'radius'], '반지름', w.radius, 0.1, 300)}
+            <Numeric
+              name="실이 걸리는 반지름"
+              value={w.radius * (w.groove ?? 1)}
+              bounds={[w.radius * 0.05, w.radius, 0.05]}
+              change={(v) => set([...p, 'groove'], Math.min(1, v / w.radius), true)}
+            />
+            <div className="science-row">
+              <button onClick={() => clear([...p, 'groove'])}>바깥 둘레</button>
+              <button onClick={() => set([...p, 'groove'], 0.73)}>안쪽 홈</button>
+            </div>
             {num([...p, 'armWidth'], '지지대 굵기', w.radius * 0.62, 0, 300)}
             {num([...p, 'pinRadius'], '고정 핀 반지름', 0, 0, 180)}
             {num([...p, 'strokeWidth'], '선 굵기', l.sw * 0.78, 0.05, 20)}

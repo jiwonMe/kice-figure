@@ -19356,6 +19356,11 @@
                 "type": "number",
                 "exclusiveMinimum": 0
               },
+              "groove": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
               "armWidth": {
                 "type": "number",
                 "minimum": 0
@@ -19916,7 +19921,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {
@@ -20380,7 +20386,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {
@@ -23121,7 +23128,8 @@
                                 "axis": {
                                   "enum": [
                                     "x",
-                                    "y"
+                                    "y",
+                                    "aligned"
                                   ]
                                 },
                                 "baseline": {
@@ -25978,7 +25986,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {
@@ -39708,7 +39717,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {
@@ -43357,7 +43367,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {
@@ -45417,7 +45428,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {
@@ -46915,7 +46927,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {
@@ -48094,7 +48107,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {
@@ -49387,7 +49401,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {
@@ -51562,7 +51577,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {
@@ -53130,7 +53146,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {
@@ -54832,7 +54849,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {
@@ -58319,7 +58337,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {
@@ -60281,7 +60300,8 @@
               "axis": {
                 "enum": [
                   "x",
-                  "y"
+                  "y",
+                  "aligned"
                 ]
               },
               "baseline": {

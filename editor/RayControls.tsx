@@ -1,3 +1,4 @@
+import { DimensionProjection } from './MeasurementFields'
 import { ArrowLeftRight, Plus, Trash2, Unlink } from 'lucide-react'
 import { Toggle } from 'dialkit'
 import type { RayDiagramMark, RayHeading, RayGuideAnchor } from '../src/ray-types'
@@ -537,8 +538,12 @@ export function RayControls(props: Props) {
             {anchor(g.to, [...p, 'to'], '끝')}
             {g.kind === 'dimension' && (
               <>
-                {choose([...p, 'axis'], '방향', { x: '수평', y: '수직' })}
-                {num([...p, 'baseline'], '기준선 위치')}
+                <DimensionProjection
+                  {...{ fields, fs, p, g }}
+                  a={layout.guides[i].a}
+                  b={layout.guides[i].b}
+                  title="기준선 위치"
+                />
               </>
             )}
             {text([...p, 'label'], '표기')}

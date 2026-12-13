@@ -63,6 +63,7 @@ const wheel = object(
     dx: number,
     dy: number,
     radius: positive,
+    groove: {...positive, maximum: 1},
     armWidth: zero,
     pinRadius: zero,
     strokeWidth: positive,

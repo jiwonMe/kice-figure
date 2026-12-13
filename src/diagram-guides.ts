@@ -4,7 +4,7 @@ import type {DiagramPoint, DiagramGuide, DiagramAngleGuide} from "./diagram-type
 import type {DiagramPainter} from "./diagram.js";
 import type {Orbit} from "./orbit-types.js";
 import {diagramText} from "./diagram-text.js";
-import {dimension} from "./diagram-dimension.js";
+import {dimension, dimensionBaseline} from "./diagram-dimension.js";
 import {printLabelWidth} from "./typography.js";
 import {degrees, orbitArc, orbitPoint, rad} from "./orbit-geometry.js";
 
@@ -37,7 +37,7 @@ export function diagramGuide(
       b,
       withTextOrigin(g, {
         ...g,
-        baseline: g.baseline ?? (g.axis === "y" ? Math.min(a.x, b.x) - size * 2 : Math.max(a.y, b.y) + size * 2),
+        baseline: dimensionBaseline(a, b, g, size),
       }),
       size,
     );

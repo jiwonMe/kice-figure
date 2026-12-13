@@ -99,7 +99,7 @@ export function measurementSchema(anchor: object) {
       from: anchor,
       to: anchor,
       kind: {enum: ["line", "arrow", "double", "dimension"]},
-      axis: {enum: ["x", "y"]},
+      axis: {enum: ["x", "y","aligned"]},
       baseline: number,
       extension: number,
       gap: positive,

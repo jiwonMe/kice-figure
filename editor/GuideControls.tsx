@@ -70,7 +70,16 @@ export function GuideControls(props: ScienceProps<DrawingGuideMark>) {
                 )}
               />
               <div className="science-row">
-                <button onClick={() => set(path, { ...g, from: g.to, to: g.from })}>
+                <button
+                  onClick={() =>
+                    set(path, {
+                      ...g,
+                      from: g.to,
+                      to: g.from,
+                      ...(!('vertex' in g) && g.axis === 'aligned' ? { baseline: -(g.baseline ?? 1.5 * fs) } : {}),
+                    })
+                  }
+                >
                   <ArrowLeftRight />
                   방향 반전
                 </button>

@@ -1,3 +1,4 @@
+import { DimensionProjection } from './MeasurementFields'
 import { Plus, Copy, Trash2, ArrowUpDown } from 'lucide-react'
 import { Toggle } from 'dialkit'
 import type { BenchAnchor, BenchKind, OpticalBenchMark } from '../src/bench-types'
@@ -265,12 +266,7 @@ export function BenchControls(props: Props) {
         {anchor(g.to, [...p, 'to'], '끝 부품')}
         {g.kind === 'dimension' && (
           <>
-            {choose([...p, 'axis'], '치수 방향', { x: '수평', y: '수직' })}
-            {num(
-              [...p, 'baseline'],
-              '치수 위치',
-              vertical ? Math.min(a.x, b.x) - fs * 2 : Math.max(a.y, b.y) + fs * 2,
-            )}
+            <DimensionProjection {...{ fields, fs, p, g, a, b }} title="치수 위치" />
             {num([...p, 'extension'], '연장 길이', fs * 0.25, 0, 100)}
           </>
         )}
@@ -278,7 +274,7 @@ export function BenchControls(props: Props) {
         {g.label && (
           <>
             {num([...p, 'dx'], '가로 이동', vertical ? -fs : 0)}
-            {num([...p, 'dy'], '세로 이동', vertical ? 0 : fs * 0.85)}
+            {num([...p, 'dy'], '세로 이동', vertical || g.axis === 'aligned' ? 0 : fs * 0.85)}
           </>
         )}
         {num([...p, 'strokeWidth'], '선 굵기', 0.95, 0.1, 10)}

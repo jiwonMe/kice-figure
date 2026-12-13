@@ -259,7 +259,7 @@ export type PrimitiveShape =
 
 export type InclineShape =
  | {kind:'slopeBody';d:string;x:number;y:number;angle:number;mode:'air'|'rail'|'rope';value:number;w:number;h:number}
- | {kind:'slopeWheel';angle:number;r:number;dx:number;dy:number}
+ | {kind:'slopeWheel';angle:number;r:number;contact:number;dx:number;dy:number}
  | {kind:'slopeNode';angle:number;r:number}
  | {kind:'slopeCut';angle:number;value:number}
  | {kind:'slopeGrade';angle:number;length:number}
@@ -292,6 +292,7 @@ export type GizmoShape =
   | {kind:'bubbleBase';vertical:boolean;span:number;at:number}
   | {kind:'boxRound';radius:number;max:number}
   | {kind:'valueEdge';vertical:boolean;span:number;value:number;baseline:number}
+  | {kind:'dimensionSlide';angle:number;span:number;value:number}
   | {kind:'tableEdge';column:boolean;span:number;value:number}
   | {kind:'frameCorner';left:boolean;top:boolean;w:number;h:number}
   | {kind:'legendSort';size:number;horizontal:boolean;rank:number}

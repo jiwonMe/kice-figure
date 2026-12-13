@@ -89,6 +89,7 @@ function requiredType({code,sub,subject,id}:Entry,legacy:ReadonlySet<string>):Sc
   if(code==="mechanics"&&["2024-CSAT-physics2-Q09-F01","2026-CSAT-physics2-Q06-F01","2024-JUN-physics2-Q16-F01"].includes(id))return "drawingGuide";
   if(code==="mechanics"&&["2024-CSAT-physics1-Q10-F01","2024-CSAT-physics1-Q10-F02"].includes(id))return "inclineTrack";
   if(code==="mechanics"&&["2023-JUN-physics1-Q14-F01","2023-JUN-physics1-Q14-F02","2023-SEP-physics1-Q14-F01","2023-SEP-physics1-Q14-F02","2024-SEP-physics1-Q08-F01","2025-JUN-physics1-Q20-F01","2025-SEP-physics1-Q19-F01","2025-SEP-physics1-Q19-F02"].includes(id))return "inclineTrack";
+  if(code==="mechanics"&&["2025-JUN-physics2-Q17-F01","2025-JUN-physics2-Q17-F02","2026-CSAT-physics1-Q18-F01","2026-CSAT-physics1-Q18-F02","2026-SEP-physics1-Q08-F01","2026-SEP-physics1-Q08-F02","2026-SEP-physics1-Q19-F01","2026-SEP-physics1-Q19-F02"].includes(id))return "inclineTrack";
   if((code==="chart"&&sub==="상태 경로·순환선")||id==="2025-JUN-physics1-Q10-F01")
     return id==="2025-JUN-physics1-Q10-F02"?"table":
       ["2024-CSAT-earth1-Q14-F01","2026-CSAT-physics1-Q16-F01"].includes(id)?"plotSeries":"statePath";

@@ -42,23 +42,6 @@ export function guideHandles(m: DrawingGuideMark, base: Path): Handle[] {
       })
     }
   }
-  for (const [i, g] of (m.guides ?? []).entries()) {
-    if (g.kind !== 'dimension') continue
-    const focus = 'guides:' + i
-    const path = [...base, 'guides', i]
-    const vertical = g.axis === 'y'
-    const baseline =
-      g.baseline ?? (vertical ? Math.min(g.from.x, g.to.x) - fs * 2 : Math.max(g.from.y, g.to.y) + fs * 2)
-    const at = vertical ? { x: baseline, y: g.to.y } : { x: g.to.x, y: baseline }
-    ends.push({
-      ...at,
-      focus,
-      label: '치수선 위치',
-      cursor: vertical ? 'ew-resize' : 'ns-resize',
-      visual: { kind: 'tableEdge', column: vertical, span: 0, value: baseline },
-      drag: (dx, dy) => [[[...path, 'baseline'], round(baseline + (vertical ? dx : dy))]],
-    })
-  }
   for (const [i, a] of (m.angles ?? []).entries()) {
     const vertex = ends.find((h) => h.focus === 'angles:' + i && h.label.endsWith('꼭짓점'))
     if (vertex) {

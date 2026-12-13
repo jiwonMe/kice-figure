@@ -1,3 +1,4 @@
+import { DimensionProjection } from './MeasurementFields'
 import { Plus, Trash2 } from 'lucide-react'
 import { Toggle } from 'dialkit'
 import type { Orbit, OrbitAnchor, OrbitBody, OrbitPosition, OrbitSystemMark } from '../src/orbit-types'
@@ -304,8 +305,14 @@ function GuideFields({
               })}
               {entry.kind === 'dimension' && (
                 <>
-                  {choose([...p, 'axis'], '거리 방향', { x: '가로', y: '세로' })}
-                  {num([...p, 'baseline'], '치수선 위치')}
+                  <DimensionProjection
+                    fields={controls(props)}
+                    fs={mark.fontSize ?? 24}
+                    p={p}
+                    g={entry}
+                    a={orbitLayout(mark).guides[i].from}
+                    b={orbitLayout(mark).guides[i].to}
+                  />
                 </>
               )}
               {(!entry.kind || entry.kind === 'line') && num([...p, 'bend'], '휘어짐', 0, -150, 150)}

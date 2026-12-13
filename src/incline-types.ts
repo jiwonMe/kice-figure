@@ -44,6 +44,8 @@ export interface InclineWheel {
   dx: number;
   dy: number;
   radius: number;
+  /** Rope contact radius as a fraction of the outer wheel radius. */
+  groove?: number;
   armWidth?: number;
   pinRadius?: number;
   strokeWidth?: number;

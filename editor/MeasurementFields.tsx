@@ -1,10 +1,48 @@
 import type { ReactNode } from 'react'
+import { dimensionBaseline, reprojectDimension, type DimensionAxis } from '../src/diagram-dimension'
 import type { DiagramPoint as Point, DiagramGuide, DiagramAngleGuide } from '../src/diagram-types'
 import type { CommonFields } from './OffsetFields'
 import { Toggle } from 'dialkit'
 import type { Path } from './model'
 import { Pick } from './ScienceFields'
 
+export function DimensionProjection({
+  fields,
+  fs,
+  p,
+  g,
+  a,
+  b,
+  title = '치수선 위치',
+}: {
+  fields: CommonFields
+  fs: number
+  p: Path
+  g: DiagramGuide<unknown>
+  a: Point
+  b: Point
+  title?: string
+}) {
+  const { set, num } = fields
+  return (
+    <>
+      <Pick
+        label="치수선 방향"
+        value={g.axis ?? 'x'}
+        options={[
+          ['x', '가로'],
+          ['y', '세로'],
+          ['aligned', '두 점과 평행'],
+        ]}
+        change={(axis) => set(p, reprojectDimension(a, b, g, axis as DimensionAxis, fs))}
+      />
+      {g.axis === 'aligned' && (
+        <p className="science-help">치수선을 끌어 간격을 조절하세요. 음수를 입력하면 반대쪽에 표시됩니다.</p>
+      )}
+      {num([...p, 'baseline'], title, dimensionBaseline(a, b, g, fs), -10000, 10000)}
+    </>
+  )
+}
 type Measurement<T> = DiagramGuide<T> | DiagramAngleGuide<T>
 type FieldProps<T> = {
   value: Measurement<T>
@@ -75,12 +113,7 @@ export function MeasurementFields<T>({
           })}
           {g.kind === 'dimension' ? (
             <>
-              {choose([...p, 'axis'], '방향', { x: '가로', y: '세로' })}
-              {num(
-                [...p, 'baseline'],
-                '치수선 위치',
-                g.baseline ?? (g.axis === 'y' ? Math.min(a.x, b.x) - 2 * fs : Math.max(a.y, b.y) + 2 * fs),
-              )}
+              <DimensionProjection {...{ fields, fs, p, g, a, b }} />
               {num([...p, 'extension'], '연장 길이', fs * 0.25, 0, 300)}
               {g.label && (
                 <Toggle
@@ -135,7 +168,7 @@ export function MeasurementFields<T>({
           {num(
             [...p, 'dy'],
             '세로 이동',
-            'kind' in g && g.kind === 'dimension' && g.axis !== 'y' ? (g.fontSize ?? fs) * 0.85 : 0,
+            'kind' in g && g.kind === 'dimension' && (g.axis ?? 'x') === 'x' ? (g.fontSize ?? fs) * 0.85 : 0,
             -200,
             200,
           )}

@@ -174,7 +174,14 @@ export function inclineHandles(m: InclineTrackMark, base: Path): Handle[] {
       focus,
       label: name + ' 중심',
       cursor: 'move',
-      visual: { kind: 'slopeWheel', r: w.radius, angle, dx: -w.dx, dy: -w.dy },
+      visual: {
+        kind: 'slopeWheel',
+        r: w.radius,
+        contact: w.radius * (w.groove ?? 1),
+        angle,
+        dx: -w.dx,
+        dy: -w.dy,
+      },
       drag: (x, y, shift) =>
         shift && typeof w.at === 'number'
           ? [[[...p, 'at'], profile.closest(moved(pin, x, y)).at]]

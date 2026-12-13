@@ -1,3 +1,4 @@
+import { dimensionHandle } from './measurement-handles'
 import { dragAngle } from './gizmo-alignment'
 import type { Orbit, OrbitSystemMark } from '../src/orbit-types'
 import { ellipseHandles, screenAngle as direction } from './ellipse-handles'
@@ -70,21 +71,7 @@ export function orbitHandles(m: OrbitSystemMark, base: Path): Handle[] {
   layout.guides.forEach(({ from, to }, i) => {
     const g = m.guides![i]
     if (g.kind !== 'dimension') return
-    const vertical = g.axis === 'y'
-    const baseAt = g.baseline ?? (vertical ? Math.min(from.x, to.x) - fs * 2 : Math.max(from.y, to.y) + fs * 2)
-    grips.push({
-      x: vertical ? baseAt : (from.x + to.x) / 2,
-      y: vertical ? (from.y + to.y) / 2 : baseAt,
-      label: '거리 표시 ' + (i + 1),
-      focus: 'guides:' + i,
-      cursor: vertical ? 'ew-resize' : 'ns-resize',
-      visual: {
-        kind: 'transfer',
-        angle: vertical ? 90 : 0,
-        length: vertical ? Math.abs(from.y - to.y) : Math.abs(from.x - to.x),
-      },
-      drag: (dx, dy) => [[[...base, 'guides', i, 'baseline'], round(baseAt + (vertical ? dx : dy))]],
-    })
+    grips.push(dimensionHandle(base, i, fs, g, from, to, '거리 표시'))
   })
   layout.sectors.forEach(({ orbit: o, origin, from, to }, i) => {
     for (const side of ['from', 'to'] as const) {

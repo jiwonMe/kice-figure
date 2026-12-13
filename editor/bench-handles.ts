@@ -1,3 +1,4 @@
+import { dimensionHandle } from './measurement-handles'
 import type { OpticalBenchMark, BenchKind } from '../src/bench-types'
 import { graphicOutline } from './graphic-outline'
 import { stripHandles } from './fringe-handles'
@@ -82,31 +83,19 @@ export function benchHandles(m: OpticalBenchMark, base: Path) {
       mid = between(a, b)
     const path = [...base, 'guides', i]
     if (g.kind === 'dimension') {
-      const baseline = g.baseline ?? (vertical ? Math.min(a.x, b.x) - fs * 2 : Math.max(a.y, b.y) + fs * 2)
-      items.push({
-        x: vertical ? baseline : mid.x,
-        y: vertical ? mid.y : baseline,
-        focus,
-        visual: {
-          kind: 'transfer',
-          angle: vertical ? 90 : 0,
-          length: vertical ? Math.abs(a.y - b.y) : Math.abs(a.x - b.x),
-        },
-        label: '거리선 ' + (i + 1),
-        cursor: vertical ? 'ew-resize' : 'ns-resize',
-        drag: (u, v) => [[[...path, 'baseline'], round(baseline + (vertical ? u : v))]],
-      })
+      const bar = dimensionHandle(base, i, fs, g, a, b, '거리선')
+      items.push(bar)
       if (g.label)
         labels.push(
           offsetGrip(
             { text: g.label, dx: g.dx, dy: g.dy, fontSize: g.fontSize },
-            vertical ? { x: baseline, y: mid.y } : { x: mid.x, y: baseline },
+            bar,
             g.fontSize ?? fs,
             path,
             focus,
             '거리 표기 ' + (i + 1),
             vertical ? -(g.fontSize ?? fs) : 0,
-            vertical ? 0 : (g.fontSize ?? fs) * 0.85,
+            vertical || g.axis === 'aligned' ? 0 : (g.fontSize ?? fs) * 0.85,
           ),
         )
     } else {

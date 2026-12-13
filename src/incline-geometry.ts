@@ -112,7 +112,17 @@ export function inclineLayout(m: InclineTrackMark) {
     const corners = [base, center].flatMap((p, i) =>
       [-1, 1].map((j) => offsetPoint(p, angle + 90, (j * (i ? -1 : 1) * arm) / 2)),
     );
-    return {w, id: w.id, base, center, angle, arm, d: ellipse(center, w.radius, w.radius), bar: polygon(...corners)};
+    return {
+      w,
+      id: w.id,
+      base,
+      center,
+      angle,
+      arm,
+      contactRadius: w.radius * (w.groove ?? 1),
+      d: ellipse(center, w.radius, w.radius),
+      bar: polygon(...corners),
+    };
   });
   const wheel = indexed(wheels);
   function bodyFrame(q: InclineBody) {
@@ -125,7 +135,9 @@ export function inclineLayout(m: InclineTrackMark) {
     const hang = typeof at !== "number" && "pulley" in at ? at : undefined;
     const hub = hang && wheel(hang.pulley);
     const tie =
-      hub && hang ? {x: hub.center.x + hub.w.radius * (hang.side === "left" ? -1 : 1), y: hub.center.y} : undefined;
+      hub && hang
+        ? {x: hub.center.x + hub.contactRadius * (hang.side === "left" ? -1 : 1), y: hub.center.y}
+        : undefined;
     const center = attached
       ? offsetPoint(attached.a, angle + 90, height / 2 + (q.lift ?? 0))
       : hang && tie
@@ -179,8 +191,8 @@ export function inclineLayout(m: InclineTrackMark) {
     const from = terminal(c.from),
       to = terminal(c.to);
     const stops = (c.via ?? []).map((v) => {
-      const {center, w} = wheel(v.wheel);
-      return {center, r: w.radius * (v.reverse ? -1 : 1)};
+      const {center, contactRadius} = wheel(v.wheel);
+      return {center, r: contactRadius * (v.reverse ? -1 : 1)};
     });
     if (c.cut && (c.cut.segment > stops.length || c.cut.end < c.cut.start))
       throw Error("실을 자를 구간과 양쪽 끝의 순서를 확인하세요.");

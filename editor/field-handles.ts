@@ -1,3 +1,4 @@
+import { dimensionHandle } from './measurement-handles'
 import { rippleHandles } from './ripple-handles'
 import { offsetGrip } from './label-handles'
 import { dragAngle } from './gizmo-alignment'
@@ -422,23 +423,7 @@ export function fieldHandles(m: FieldDiagramMark, base: Path): Handle[] {
   })
   m.guides?.forEach((g, i) => {
     if (g.kind !== 'dimension') return
-    const a = plane.resolve(g.from),
-      b = plane.resolve(g.to),
-      vertical = g.axis === 'y'
-    const h = g.baseline ?? (vertical ? Math.min(a.x, b.x) - fs * 2 : Math.max(a.y, b.y) + fs * 2)
-    edges.push({
-      x: vertical ? h : (a.x + b.x) / 2,
-      y: vertical ? (a.y + b.y) / 2 : h,
-      focus: 'guides:' + i,
-      label: '거리 표시 ' + (i + 1),
-      visual: {
-        kind: 'transfer',
-        angle: vertical ? 90 : 0,
-        length: vertical ? Math.abs(a.y - b.y) : Math.abs(a.x - b.x),
-      },
-      cursor: vertical ? 'ew-resize' : 'ns-resize',
-      drag: (u, v) => [[[...base, 'guides', i, 'baseline'], round(h + (vertical ? u : v))]],
-    })
+    edges.push(dimensionHandle(base, i, fs, g, plane.resolve(g.from), plane.resolve(g.to), '거리 표시'))
   })
   return [...edges, ...objects, ...tags, ...markers, ...tips]
 }
