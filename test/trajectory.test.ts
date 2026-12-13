@@ -178,3 +178,30 @@ test("a rolling body touches the trajectory even when its radius, slope, time an
   const svg = await renderSVG(compileFigure({figureVersion: 1, page: {width: 520, height: 390}, marks: [m]}));
   assert.doesNotMatch(svg, /NaN|Infinity/);
 });
+
+test("a marked rim or a rolling ball stays normal to the local tangent on both curved and circular paths", async () => {
+  const m = curve();
+  for (const mode of ["free", "circular"] as const) {
+    Object.assign(m.arcs[0], {mode, sweep: -235});
+    for (const at of [0, 0.25, 0.6, 1]) {
+      m.points = [false, true].map((rim) => ({
+        at,
+        arc: "A",
+        kind: "outline",
+        radius: 10,
+        contact: {rim, angle: rim ? -90 : 90, relative: true, dot: 2},
+      }));
+      const positions = trajectoryLayout(m).points;
+      for (const {pin, anchor, foot, phi, p} of positions) {
+        assert.deepEqual(pin, p.contact!.rim ? anchor : foot);
+        const dx = foot.x - anchor.x,
+          dy = foot.y - anchor.y,
+          r = (phi * Math.PI) / 180;
+        assert(Math.abs(Math.hypot(dx, dy) - 10) < 1e-7);
+        assert(Math.abs(dx * Math.cos(r) - dy * Math.sin(r)) < 1e-7);
+        assert(Math.abs(dx * Math.sin(r) + dy * Math.cos(r) - 10) < 1e-7);
+      }
+    }
+  }
+  await renderSVG(compileFigure({figureVersion: 1, page: {width: 600, height: 500}, marks: [m]}));
+});

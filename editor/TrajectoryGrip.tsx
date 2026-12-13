@@ -60,7 +60,7 @@ export function TrajectoryGrip({ shape: s, z }: { shape: TrajectoryShape; z: num
       const d = s.radius ? s.radius * z + 17 : 0
       return (
         <g transform={'rotate(' + (s.first ? 180 - s.angle : -s.angle) + ')'}>
-          {d > 0 && <line x2={d} className="part-guide" />}
+          {d > 0 && <line x2={d} className="part-guide" pointerEvents="none" />}
           <g transform={'translate(' + d + ' 0)'}>
             <circle r={11} className="handle-target" />
             <NodeGrip r={5.4} />
@@ -95,7 +95,7 @@ export function TrajectoryGrip({ shape: s, z }: { shape: TrajectoryShape; z: num
     case 'timeRadius':
       return (
         <g transform={'rotate(' + -s.angle + ')'}>
-          <line className="part-guide" x2={18} />
+          <line className="part-guide" x2={18} pointerEvents="none" />
           <TrackGrip x={18} />
         </g>
       )
@@ -103,8 +103,10 @@ export function TrajectoryGrip({ shape: s, z }: { shape: TrajectoryShape; z: num
       const arm = s.radius * z * 2 + 22
       return (
         <g transform={'rotate(' + -s.angle + ')'}>
-          <path d={'M0,-9V9 M0,0 H' + arm} className="part-guide" />
-          <circle r={2.75} className="control-surface" />
+          <g pointerEvents="none">
+            <path d={'M0,-9V9 M0,0 H' + arm} className="part-guide" />
+            <circle r={2.75} className="control-surface" />
+          </g>
           <g transform={'translate(' + arm + ' 0)'}>
             <circle className="handle-target" r={12} />
             <circle r={8.5} className="control-surface" />

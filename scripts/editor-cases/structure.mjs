@@ -28,6 +28,23 @@ export default {
     assert((bigger.points[0].radius ?? 0) > 16);
     assert.equal(bigger.points[0].contact.angle, 90);
     assert.deepEqual(bigger.arcs, before.arcs);
+    await pick("경로에 맞출 곳", "rim");
+    const edge = (await get()).points[0].contact;
+    assert.equal(edge.rim, true);
+    assert.equal(edge.angle, -90);
+    await page.getByText("경로를 따라 회전", {exact: true}).locator("..").getByText("On", {exact: true}).click();
+    await wait();
+    await click("왼쪽 수직");
+    const normal = (await get()).points[0].contact;
+    assert.equal(normal.relative, true);
+    assert.equal(normal.angle, 90);
+    await drag(h("위치 1 시각"), 50, -24);
+    const moved = (await get()).points[0];
+    assert(moved.at !== bigger.points[0].at);
+    assert.deepEqual(normal, moved.contact);
+    await drag(h("위치 1 둘레점 방향"), 29, 9);
+    assert.notEqual((await get()).points[0].contact.angle, 90);
+    await shot("ball-rim");
     await pick("경로에 맞출 곳", "center");
     assert.equal((await get()).points[0].contact, undefined);
   },

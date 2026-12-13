@@ -1,5 +1,6 @@
 import {arcRoute} from "./routed-path.js";
 import {between, directionOf, offsetPoint} from "./diagram-vector.js";
+import {signedTurn} from "./radial-geometry.js";
 import type {DiagramPoint as Point} from "./diagram-types.js";
 import type {TrajectoryArc, TrajectoryMark, TrajectoryPoint, TrajectorySymbol} from "./trajectory-types.js";
 
@@ -155,10 +156,13 @@ export function trajectoryLayout(m: TrajectoryMark) {
       pin = curve.at(time),
       kind = p.kind ?? "dot";
     const radius = kind === "none" ? 0 : (p.radius ?? defaultRadius(kind));
-    const contact = kind === "ball" || kind === "outline" || kind === "ghost" ? p.contact : undefined;
-    const anchor = contact ? offsetPoint(pin, contact.angle, radius) : pin;
+    const phi = curve.angle(time);
+    const source = kind === "ball" || kind === "outline" || kind === "ghost" ? p.contact : undefined;
+    const contact = source && {...source, angle: source.relative ? signedTurn(0, source.angle + phi) : source.angle};
+    const off = contact ? offsetPoint(pin, contact.angle, radius) : pin;
+    const anchor = contact?.rim ? pin : off;
+    const foot = contact?.rim ? off : pin;
     const v = p.vector,
-      phi = curve.angle(time),
       angle = (v?.angle ?? phi) + (v && v.length < 0 ? 180 : 0);
     const gap = v?.gap ?? (radius > 0 ? fs * 0.1 : 0);
     const start = offsetPoint(anchor, angle, radius + gap);
@@ -186,7 +190,7 @@ export function trajectoryLayout(m: TrajectoryMark) {
           }
         : undefined;
     const labelDy = time === curve.peak && time > 0 && time < 1 ? -radius - fs * 0.79 : radius + fs * 0.76;
-    return {p, i, curve, time, pin, contact, anchor, kind, radius, angle, phi, arrow, heading, labelDy};
+    return {p, i, curve, time, pin, contact, anchor, foot, kind, radius, angle, phi, arrow, heading, labelDy};
   });
   return {curves, points, fs, sw, defaultRadius};
 }

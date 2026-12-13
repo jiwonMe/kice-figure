@@ -188,40 +188,75 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
                     <>
                       <Pick
                         label="경로에 맞출 곳"
-                        value={p.contact ? 'contact' : 'center'}
+                        value={p.contact?.rim ? 'rim' : p.contact ? 'contact' : 'center'}
                         options={[
                           ['center', '공의 중심'],
                           ['contact', '공의 접점'],
+                          ['rim', '공의 중심 + 둘레점'],
                         ]}
                         change={(mode) =>
                           mode === 'center'
                             ? clear([...q, 'contact'])
-                            : set([...q, 'contact'], { angle: 90, dot: round(pos.radius * 0.4) })
+                            : set([...q, 'contact'], {
+                                angle: mode === 'rim' ? -90 : 90,
+                                dot: p.contact?.dot ?? round(pos.radius * 0.4),
+                                ...(mode === 'rim' && { rim: true }),
+                              })
                         }
                       />
                       {p.contact && (
                         <>
-                          {num([...q, 'contact', 'angle'], '접점 방향 (°)', 90, -360, 360)}
+                          <Toggle
+                            label="경로를 따라 회전"
+                            checked={!!p.contact.relative}
+                            onChange={(on) =>
+                              set([...q, 'contact'], {
+                                ...p.contact,
+                                relative: on,
+                                angle: on ? (p.contact?.rim ? -90 : 90) : round(pos.contact?.angle ?? 0),
+                              })
+                            }
+                          />
+                          {num(
+                            [...q, 'contact', 'angle'],
+                            p.contact.relative
+                              ? '접선 기준 (°)'
+                              : p.contact.rim
+                                ? '둘레점 방향 (°)'
+                                : '접점 방향 (°)',
+                            90,
+                            -360,
+                            360,
+                          )}
                           <div className="science-row">
-                            {(
-                              [
-                                ['위', 90],
-                                ['아래', -90],
-                                ['왼쪽', 180],
-                                ['오른쪽', 0],
-                              ] as const
-                            ).map(([label, angle]) => (
-                              <button
-                                key={label}
-                                aria-label={'접점 ' + label + '에 공 놓기'}
-                                onClick={() => set([...q, 'contact', 'angle'], angle)}
-                              >
-                                {label}
-                              </button>
-                            ))}
+                            {p.contact.relative ? (
+                              <>
+                                <button onClick={() => set([...q, 'contact', 'angle'], 90)}>왼쪽 수직</button>
+                                <button onClick={() => set([...q, 'contact', 'angle'], -90)}>오른쪽 수직</button>
+                              </>
+                            ) : (
+                              (
+                                [
+                                  ['위', 90],
+                                  ['아래', -90],
+                                  ['왼쪽', 180],
+                                  ['오른쪽', 0],
+                                ] as const
+                              ).map(([label, angle]) => (
+                                <button
+                                  key={label}
+                                  aria-label={
+                                    p.contact?.rim ? '공 ' + label + '에 점 놓기' : '접점 ' + label + '에 공 놓기'
+                                  }
+                                  onClick={() => set([...q, 'contact', 'angle'], angle)}
+                                >
+                                  {label}
+                                </button>
+                              ))
+                            )}
                           </div>
                           <Toggle
-                            label="접점 표시"
+                            label={p.contact.rim ? '둘레점 표시' : '접점 표시'}
                             checked={!!p.contact.dot}
                             onChange={(yes) =>
                               yes
@@ -229,7 +264,14 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
                                 : clear([...q, 'contact', 'dot'])
                             }
                           />
-                          {p.contact.dot != null && num([...q, 'contact', 'dot'], '접점 반지름', 2, 0.1, 80)}
+                          {p.contact.dot != null &&
+                            num(
+                              [...q, 'contact', 'dot'],
+                              p.contact.rim ? '둘레점 반지름' : '접점 반지름',
+                              2,
+                              0.1,
+                              80,
+                            )}
                         </>
                       )}
                     </>

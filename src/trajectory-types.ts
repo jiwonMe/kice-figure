@@ -50,8 +50,9 @@ export interface TrajectoryPoint {
   fill?: string;
   dash?: number[];
   center?: number;
-  /** The path locates the contact point. Angle points from it to the centre of the ball. */
-  contact?: {angle: number; dot?: number};
+  /** Angle from the path to the ball centre, or from the centre to a mark on the rim.
+   * Relative bearings use the tangent as zero, so ±90 stays normal to a curved track. */
+  contact?: {angle: number; dot?: number; rim?: boolean; relative?: boolean};
   /** A direction marker follows the local tangent, even after bending the path. */
   reverse?: boolean;
   label?: OffsetLabel;

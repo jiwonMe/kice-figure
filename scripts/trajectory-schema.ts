@@ -62,7 +62,7 @@ const point = object(
     fill: id,
     dash: list(positive, 1),
     center: positive,
-    contact: object({angle: number, dot: positive}, ["angle"]),
+    contact: object({angle: number, dot: positive, rim: {type: "boolean"}, relative: {type: "boolean"}}, ["angle"]),
     reverse: {type: "boolean"},
     label: offsetLabel,
     vector,

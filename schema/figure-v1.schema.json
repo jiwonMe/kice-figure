@@ -21009,6 +21009,12 @@
                   "dot": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "rim": {
+                    "type": "boolean"
+                  },
+                  "relative": {
+                    "type": "boolean"
                   }
                 },
                 "required": [

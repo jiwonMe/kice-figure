@@ -3,6 +3,7 @@ import { trajectoryLayout, timeValue, snapTime, sweepFromBend } from '../src/tra
 import { moveArcEndpoint } from '../src/trajectory-edit'
 import { directionOf, offsetPoint } from '../src/diagram-vector'
 import type { Handle, Drag } from './gizmo'
+import { signedTurn } from '../src/radial-geometry'
 import { dragAngle } from './gizmo-alignment'
 import { offsetGrip } from './label-handles'
 import { round, type Path } from './model'
@@ -28,7 +29,7 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
         0,
         ...points
           .filter((q) => Math.hypot(a.x - q.pin.x, a.y - q.pin.y) < 1)
-          .map((q) => (q.contact ? 2 * q.radius : q.radius || 4)),
+          .map((q) => (q.contact && !q.contact.rim ? 2 * q.radius : q.radius || 4)),
       )
     }
     paths.push({
@@ -131,7 +132,7 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
       },
     })
   }
-  for (const { p, i, curve, time, pin, contact, anchor, phi, radius, arrow, labelDy, heading } of points) {
+  for (const { p, i, curve, time, pin, contact, anchor, foot, phi, radius, arrow, labelDy, heading } of points) {
     const focus = 'points:' + i,
       field = [...base, 'points', i],
       name = '위치 ' + (i + 1)
@@ -166,23 +167,29 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
         drag: (x, y) => [[[...field, 'radius'], Math.max(0.5, round(radius + project(direction, x, y)))]],
       })
       if (contact) {
+        const end = contact.rim ? foot : anchor
         const rotate =
           (dx: number, dy: number): Drag =>
           (x, y, shift) => [
             [
               [...field, 'contact', 'angle'],
-              round(dragAngle(directionOf(pin, moved(pin, dx + x, dy + y)), shift)),
+              round(
+                dragAngle(
+                  signedTurn(contact.relative ? phi : 0, directionOf(pin, moved(pin, dx + x, dy + y))),
+                  shift,
+                ),
+              ),
             ],
           ]
         dots.push({
           ...pin,
           focus,
           showFor: [focus],
-          label: name + ' 접점 방향',
+          label: name + (contact.rim ? ' 둘레점 방향' : ' 접점 방향'),
           cursor: 'grab',
-          visual: { kind: 'timeContact', angle: contact.angle, radius },
+          visual: { kind: 'timeContact', angle: contact.angle, radius: contact.rim ? radius / 2 : radius },
           grab: rotate,
-          drag: rotate(anchor.x - pin.x, anchor.y - pin.y),
+          drag: rotate(end.x - pin.x, end.y - pin.y),
         })
       }
     }

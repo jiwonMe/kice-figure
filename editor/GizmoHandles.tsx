@@ -607,7 +607,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'timeHeight':return label+(shape.axis==='xy'?' · 끌어 자유 곡선으로 변경':shape.axis==='x'?' · Ctrl/⌘ 방향 고정 해제':' · Ctrl/⌘ 좌우로 휘기')
     case 'timeSample':return label+' · 경로를 따라 이동 · Shift 10%씩'
     case 'timeVector':return label+' · 반대쪽으로 끌어 방향 반전 · Ctrl/⌘ 각도 변경'
-    case 'timeContact':return label+' · 접점을 중심으로 회전 · Shift 15°씩'
+    case 'timeContact':return label+' · 경로 위의 점을 중심으로 회전 · Shift 15°씩'
     case 'timeRadius':return label+' · '+formatSize(shape.value)
     case 'rulerSpine':return label
     case 'rulerTip':return label+' · Shift 중심 고정'
