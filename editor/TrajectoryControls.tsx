@@ -7,6 +7,7 @@ import {
   trajectoryPart,
   removeTrajectoryPart,
   addTimePoint,
+  applyPointStyle,
   addArc,
   setArcMode,
   trajectorySheet,
@@ -35,6 +36,7 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
   const { mark: m, update, base, dataTab, selectPart, focusPart } = props
   const fields = controls(props),
     { num, choose, text, set, clear, change } = fields
+  const [spacing, spaceBy] = useState<'time' | 'distance'>('time')
   const [steps, count] = useState(5)
   const [symbol, pickSymbol] = useState<TrajectorySymbol>('ghost')
   const { points, curves, fs, sw, defaultRadius } = trajectoryLayout(m)
@@ -292,6 +294,17 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
                 </>
               )
             )}
+            {pos.kind !== 'none' && points.some((other) => other.i !== j && other.kind === pos.kind) && (
+              <div className="science-row">
+                <button
+                  onClick={() => change(applyPointStyle(m, j))}
+                  title="라벨과 속도는 남기고 크기, 색, 윤곽선을 복사합니다."
+                >
+                  <CopyPlus />
+                  같은 모양 {points.filter((v) => v.kind === pos.kind).length}개에 스타일 적용
+                </button>
+              </div>
+            )}
             <OffsetFields
               fields={fields}
               p={[...q, 'label']}
@@ -430,8 +443,22 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
                 : '가운데 화살표로 높이를 조절합니다. Ctrl/⌘과 함께 끌면 좌우로도 휘어집니다.'}
         </p>
       </Section>
-      <Section name="같은 시간 간격으로 표시">
-        <Numeric name="시간 구간 수" value={steps} bounds={[1, 60, 1]} change={(v) => count(Math.round(v))} />
+      <Section name="경로 나누기">
+        <Pick
+          label="간격 기준"
+          options={[
+            ['time', '같은 시간'],
+            ['distance', '같은 거리'],
+          ]}
+          value={spacing}
+          change={(v) => spaceBy(v as 'time' | 'distance')}
+        />
+        <Numeric
+          name={spacing === 'time' ? '시간 구간 수' : '거리 구간 수'}
+          value={steps}
+          bounds={[1, 60, 1]}
+          change={(v) => count(Math.round(v))}
+        />
         <Pick
           label="표시 모양"
           options={Object.entries(symbolNames).filter(([k]) => k !== 'none')}
@@ -439,12 +466,14 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
           change={(v) => pickSymbol(v as TrajectorySymbol)}
         />
         <div className="science-row">
-          <button onClick={() => change(sampleTimes(m, arc.id, steps, symbol))}>
+          <button onClick={() => change(sampleTimes(m, arc.id, steps, symbol, spacing))}>
             <Waypoints />
             {steps}등분 위치 추가
           </button>
         </div>
-        <p className="science-help">양 끝을 포함해 {steps + 1}곳에 놓습니다. 이미 표시한 시각은 그대로 둡니다.</p>
+        <p className="science-help">
+          양 끝을 포함해 {steps + 1}곳에 놓습니다. 같은 위치와 이어진 끝점의 기존 표시는 유지합니다.
+        </p>
       </Section>
     </>
   )

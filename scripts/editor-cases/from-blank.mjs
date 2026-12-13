@@ -398,6 +398,135 @@ async function horizontalRig(ctx, second) {
   }
 }
 export default {
+  async arcFromBlank(ctx) {
+    const {page, wait, pick, json, shot} = ctx;
+    const {stroke, numbers, color, tool, option, clickAt, finish, button, point} = await board(
+      ctx,
+      "2025-JUN-physics1-Q02-F01",
+      312,
+      273,
+    );
+    const press = async (name) => {
+      await button(name).click();
+      await wait(145);
+    };
+    const trace = async (a, b, c, d) => {
+      await press("경로 놓기");
+      await press("원호 경로로 이어 그리기");
+      await page.mouse.move(...point(a, b));
+      await page.mouse.down();
+      await page.keyboard.down("Control");
+      await page.mouse.move(...point(c, d), {steps: 8});
+      await page.mouse.up();
+      await page.keyboard.up("Control");
+      await wait(200);
+    };
+    const onPath = async (x, y) => {
+      await press("빈 원 놓기");
+      await clickAt(x, y);
+      await wait();
+    };
+    await tool("l");
+    await color("선 색상", "000000");
+    await tool("Shift+k");
+    await numbers("선 굵기", 2.19);
+    await numbers("글자 크기", 26.65);
+    await stroke(16.25, 43.78, 201.94, 43.78);
+    await pick("경로 모양", "straight");
+    await option("선 모양", "실선");
+    await onPath(16.24, 43.78);
+    await numbers("반지름", 5.04);
+    await numbers("윤곽선 굵기", 1.25);
+    for (const x of [97.36, 162.35, 201.95]) await onPath(x, 43.78);
+    await trace(201.94, 43.78, 201.94, 157.74);
+    await press("반원");
+    await numbers("경로 굵기", 2.18);
+    await pick("간격 기준", "distance");
+    await numbers("거리 구간 수", 6);
+    await pick("표시 모양", "outline");
+    await press("6등분 위치 추가");
+    const before = (await json()).marks[0];
+    assert.equal(before.points.length, 10);
+    assert.equal(before.arcs[1].sweep, -180);
+    assert.deepEqual(before.arcs[1].start, before.arcs[0].end);
+    await trace(201.94, 157.74, 97.1, 262.6);
+    await numbers("중심각 (°)", 69.43);
+    await numbers("경로 굵기", 2.15);
+    for (const [x, y] of [
+      [169.73, 166.32],
+      [137.75, 189.25],
+      [101.88, 246.33],
+    ])
+      await onPath(x, y);
+    await numbers("반지름", 5.06);
+    await press("같은 모양 13개에 스타일 적용");
+    await shot("arc-from-blank");
+    for (const [l, r, y] of [
+      [279.82, 301.11, 43.8],
+      [279.82, 301.11, 157.6],
+      [55.15, 76.89, 157.74],
+      [55.15, 76.89, 246.39],
+      [203.3, 281.8, 43.78],
+      [77.07, 280.5, 157.74],
+      [76.84, 101.2, 246.39],
+    ]) {
+      await tool("l");
+      await numbers("선 굵기", l === 76.84 ? 0.87 : l === 203.3 ? 0.89 : l === 77.07 ? 0.92 : 0.81);
+      await stroke(l, y, r, y);
+      if (r === 281.8 || r === 280.5 || r === 101.2) {
+        await press("점선");
+        await numbers("선 길이", 4.54);
+        await numbers("공백", 3.08);
+      }
+    }
+    for (const [x, y, r, end, label, size, dy, gap] of [
+      [16.38, 43.72, 201.66, 43.72, "I", 28.706, -1, 17],
+      [290.48, 43.8, 290.48, 157.6, "II", 26.51, -1, 29],
+      [65.91, 157.74, 65.91, 246.39, "III", 24.389, -2, 32],
+    ]) {
+      await tool("d");
+      await numbers("선 굵기", label === "I" ? 0.91 : 0.94);
+      await numbers("글자 크기", size);
+      await stroke(x, y, r, end);
+      if (label === "I") {
+        await numbers("치수선 위치", -19.37);
+        await numbers("연장 길이", 10.3);
+      } else await press("두 점 사이");
+      const el = page.getByRole("textbox", {name: "표기", exact: true}).first();
+      await el.fill(label);
+      await el.press("Tab");
+      await wait();
+      await press("표기 가운데");
+      await numbers("비울 길이", gap);
+      await numbers("화살촉 크기", label === "I" ? 11.46 : 10.86);
+      const summary = page.getByText("표기 위치와 크기", {exact: true}).last();
+      if (!(await summary.locator("..").evaluate((el) => el.open))) await summary.click();
+      await numbers("세로 이동", dy);
+      if (label === "I") await numbers("가로 이동", 2);
+    }
+    for (const [x, y, r, e, w, head, bend] of [
+      [26.01, 53.44, 63.38, 53.44, 1.23, 11.78, 0],
+      [229.42, 64.16, 243.29, 92.15, 1.2, 10.52, -3.12],
+      [158.9, 186.18, 135.16, 212.44, 1.14, 11.64, 2.13],
+    ]) {
+      await tool(bend ? "Shift+a" : "Shift+l");
+      await numbers("선 굵기", w);
+      await stroke(x, y, r, e);
+      await numbers("화살촉 크기", head);
+      if (bend) await numbers("휘어짐", bend);
+    }
+    const row = page.locator('[data-layer-id="0"] .name');
+    await row.click({button: "right"});
+    await page.getByRole("menuitem", {name: /맨 앞으로/}).click();
+    await wait();
+    const result = await finish();
+    assert.equal(result.at(-1).points.length, 13);
+    assert(result.at(-1).points.every((p) => p.radius === 5.06 && p.strokeWidth === 1.25));
+    assert.deepEqual(
+      result.at(-1).arcs.map((a) => a.mode),
+      ["straight", "circular", "circular"],
+    );
+  },
   async trajectoryFromBlank(ctx) {
     const {page, wait} = ctx;
     const {tool, numbers, color, stroke, point, button, label, write, finish} = await board(

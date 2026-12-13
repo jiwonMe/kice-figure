@@ -214,6 +214,9 @@
     top: 62px;
   }
 }
+.float.swing-ink, .float.trajectory-ink {
+  width: max-content;
+}
 .swing-ink .plot-ink-row,
 .trajectory-ink .plot-ink-row {
   flex-wrap: wrap;

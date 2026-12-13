@@ -1,5 +1,5 @@
 import { usePlacement } from './usePlacement'
-import { useMemo, type PointerEvent } from 'react'
+import { useMemo, useState, type PointerEvent } from 'react'
 import {
   Navigation2,
   ArrowUpRight,
@@ -14,7 +14,8 @@ import {
 import {
   addArc,
   addTimePoint,
-  draftTrajectory,
+  continueTrajectory,
+  type SegmentShape,
   sampleTimes,
   trajectoryPart,
   type TrajectoryPlacement,
@@ -63,6 +64,7 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
   const { mode, choose, ghost, preview, leave, finish, active } = usePlacement<Mode, Ghost>(id, !!m)
   const selected = focusPart && m ? trajectoryPart(m, focusPart)?.i : undefined
   const curve = data?.curves[selected ?? 0]
+  const [shape, setShape] = useState<SegmentShape>('free')
   const local = (e: Press) => {
     const b = svg.getBoundingClientRect()
     return { x: round((e.clientX - b.left) / z - origin!.x), y: round((e.clientY - b.top) / z - origin!.y) }
@@ -71,15 +73,19 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
     if (!m || !origin || !data || !mode) return
     const p = local(e),
       free = e.ctrlKey || e.metaKey
-    const { curves, points, fs, sw } = data
+    const { curves, points, fs } = data
     if (mode === 'arc') {
       const next = curves.flatMap((c) => [c.a, c.b]).find((k) => !free && distance(k, p) * z <= 9) ?? p
       if (!start) return { at: next, hint: '시작점에서 끝점까지 끌기' }
       const dx = next.x - start.x,
-        dy = e.shiftKey ? 0 : next.y - start.y
-      if (Math.hypot(dx, dy) * z < 4) return { at: start, hint: '끝점까지 끌기' }
-      const arc = draftTrajectory(start.x, start.y, dx, dy, fs, sw).arcs[0]
-      const placed = { ...arc, start, end: { x: start.x + dx, y: start.y + dy } }
+        dy = next.y - start.y
+      const len = Math.hypot(dx, dy)
+      if (len * z < 4) return { at: start, hint: '끝점까지 끌기' }
+      const theta = (Math.round((Math.atan2(dy, dx) * 4) / Math.PI) * Math.PI) / 4
+      const end = e.shiftKey
+        ? { x: round(start.x + len * Math.cos(theta)), y: round(start.y + len * Math.sin(theta)) }
+        : next
+      const placed = continueTrajectory(m, curve?.arc ?? curves[0].arc, start, end, shape, e.altKey)
       return {
         at: placed.end,
         path: trajectoryArc(placed).path,
@@ -165,6 +171,8 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
             aria-pressed={mode === k}
             onClick={() => {
               leave()
+              if (k === 'arc')
+                setShape(curve.arc.mode === 'straight' || curve.arc.mode === 'circular' ? curve.arc.mode : 'free')
               choose(k === mode ? undefined : k)
             }}
           >
@@ -191,9 +199,29 @@ export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }:
       </div>
       {mode && (
         <div className="plot-ink-row plot-style">
+          {mode === 'arc' &&
+            (
+              [
+                ['straight', '직선'],
+                ['free', '포물선'],
+                ['circular', '원호'],
+              ] as const
+            ).map(([k, title]) => (
+              <button
+                key={k}
+                aria-label={title + ' 경로로 이어 그리기'}
+                aria-pressed={shape === k}
+                onClick={() => {
+                  leave()
+                  setShape(k)
+                }}
+              >
+                {title}
+              </button>
+            ))}
           <small>
             {mode === 'arc'
-              ? '양 끝을 드래그 · Shift 수평 · Ctrl/⌘ 자유 배치'
+              ? '두 끝점 드래그 · Shift 45° · Ctrl/⌘ 자유 배치' + (shape === 'straight' ? '' : ' · Alt 반전')
               : (mode === 'vector'
                   ? '속도를 표시할 위치 클릭 · Shift 반대 방향'
                   : mode === 'direction'

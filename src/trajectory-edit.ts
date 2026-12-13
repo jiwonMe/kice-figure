@@ -3,7 +3,7 @@ import type {DiagramPoint as Point} from "./diagram-types.js";
 import type {Path} from "./figure-path.js";
 import {address, type Sheet} from "./sheet.js";
 import {nextId} from "./science-edit.js";
-import {sweepFromBend, trajectoryArc, timeValue, trajectoryLayout} from "./trajectory-geometry.js";
+import {distanceToTime, sweepFromBend, trajectoryArc, timeValue, trajectoryLayout} from "./trajectory-geometry.js";
 
 const round = (v: number) => +v.toFixed(4);
 export const symbolNames: Record<TrajectorySymbol, string> = {
@@ -136,6 +136,38 @@ export function moveArcEndpoint(m: Motion, index: number, side: "start" | "end",
   return {...m, arcs};
 }
 export type TrajectoryPlacement = TrajectorySymbol | "vector";
+
+function styleFrom(point: TrajectoryPoint | undefined) {
+  if (!point) return {};
+  const {radius, strokeWidth, dash, fill, center} = point;
+  return {
+    ...(radius !== undefined && {radius}),
+    ...(strokeWidth !== undefined && {strokeWidth}),
+    ...(dash && {dash: dash.slice()}),
+    ...(fill !== undefined && {fill}),
+    ...(center !== undefined && {center}),
+  };
+}
+function lastStyle(m: Motion, kind: TrajectorySymbol) {
+  return styleFrom(
+    m.points
+      ?.slice()
+      .reverse()
+      .find((q) => (q.kind ?? "dot") === kind),
+  );
+}
+export function applyPointStyle(m: Motion, index: number) {
+  const source = m.points?.[index];
+  if (!source || source.kind === "none") return m;
+  return {
+    ...m,
+    points: m.points?.map((p) => {
+      if ((p.kind ?? "dot") !== (source.kind ?? "dot") || p === source) return p;
+      const {radius, strokeWidth, dash, fill, center, ...rest} = p;
+      return {...rest, ...styleFrom(source)};
+    }),
+  };
+}
 export function addTimePoint(
   m: Motion,
   arc: string,
@@ -156,7 +188,7 @@ export function addTimePoint(
   );
   if (j < 0) {
     j = points.length;
-    points.push({arc, at, kind: "none"});
+    points.push(kind === "vector" ? {arc, at, kind: "none"} : {arc, at, kind, ...lastStyle(m, kind)});
   }
   const point = points[j];
   if (kind === "vector")
@@ -177,22 +209,77 @@ export function addTimePoint(
       delete points[j].radius;
       delete points[j].center;
       delete points[j].strokeWidth;
+      if (kind === "dot" || kind === "none") delete points[j].contact;
     }
   }
   return {mark: {...m, points}, key: (kind === "vector" ? "vectors:" : "points:") + j};
 }
-export function sampleTimes(m: Motion, id: string, intervals: number, kind: TrajectorySymbol = "ghost") {
-  if (!Number.isInteger(intervals) || intervals < 1 || intervals > 60)
-    throw Error("시간 구간 수는 1~60 사이의 정수입니다.");
-  const {points} = trajectoryLayout(m);
-  const occupied = points.filter((p) => p.p.arc === id).map((p) => p.time);
+
+export function sampleTimes(
+  m: Motion,
+  id: string,
+  intervals: number,
+  kind: TrajectorySymbol = "ghost",
+  spacing: "time" | "distance" = "time",
+) {
+  if (!Number.isInteger(intervals) || intervals < 1 || intervals > 60) throw Error("구간 수는 1~60 사이의 정수입니다.");
+  const {curves, points} = trajectoryLayout(m);
+  const curve = curves.find((c) => c.arc.id === id);
+  if (!curve) throw Error("표시할 경로를 선택하세요.");
+  const asTime = spacing === "distance" ? distanceToTime(curve) : (v: number) => v;
+  const occupied = points.filter((q) => q.kind !== "none" && (q.kind === "direction") === (kind === "direction"));
   const added: TrajectoryPoint[] = [];
+  const style = lastStyle(m, kind);
   for (let i = 0; i <= intervals; i++) {
-    if (!occupied.some((t) => Math.abs(t - i / intervals) < 1e-6))
-      added.push({arc: id, at: timeValue(i / intervals), kind});
+    const at = timeValue(asTime(i / intervals));
+    const pos = curve.at(at);
+    // Two consecutive paths share one endpoint and should only print one symbol.
+    const taken = occupied.some((q) =>
+      q.curve === curve
+        ? Math.abs(q.time - at) < 1e-6
+        : (i === 0 || i === intervals) &&
+          (q.time === 0 || q.time === 1) &&
+          Math.hypot(pos.x - q.pin.x, pos.y - q.pin.y) < 1e-5,
+    );
+    if (!taken) added.push({arc: id, at, kind, ...style});
   }
   return {...m, points: [...(m.points ?? []), ...added]};
 }
+
+export type SegmentShape = "free" | "straight" | "circular";
+export function continueTrajectory(
+  m: Motion,
+  source: TrajectoryArc,
+  start: Point,
+  end: Point,
+  shape: SegmentShape,
+  reverse = false,
+): TrajectoryArc {
+  const draft = draftTrajectory(
+    start.x,
+    start.y,
+    end.x - start.x,
+    end.y - start.y,
+    m.fontSize ?? 22,
+    m.strokeWidth ?? 1.15,
+  ).arcs[0];
+  const {line, stroke, strokeWidth, dash} = source;
+  return {
+    id: draft.id,
+    start,
+    end,
+    mode: shape,
+    rise: shape === "free" ? draft.rise * (reverse ? -1 : 1) : 0,
+    ...(line && line !== "hidden" && {line}),
+    ...(stroke && {stroke}),
+    ...(strokeWidth && {strokeWidth}),
+    ...(dash && {dash: dash.slice()}),
+    ...(shape === "circular" && {
+      sweep: (reverse ? -1 : 1) * (source.mode === "circular" && source.sweep ? source.sweep : -90),
+    }),
+  };
+}
+
 export function addArc(m: Motion, a: Omit<TrajectoryArc, "id">) {
   const id = nextId(m.arcs, "P");
   return {key: "arcs:" + id, mark: {...m, arcs: [...m.arcs, {...a, id}]}};

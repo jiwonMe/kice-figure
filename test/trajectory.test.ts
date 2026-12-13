@@ -4,6 +4,8 @@ import {compileFigure, renderSVG} from "../src/index.js";
 import {trajectoryArc, trajectoryLayout, snapTime, sweepFromBend} from "../src/trajectory-geometry.js";
 import {
   draftTrajectory,
+  continueTrajectory,
+  applyPointStyle,
   makeTrajectory,
   sampleTimes,
   addArc,
@@ -204,4 +206,59 @@ test("a marked rim or a rolling ball stays normal to the local tangent on both c
     }
   }
   await renderSVG(compileFigure({figureVersion: 1, page: {width: 600, height: 500}, marks: [m]}));
+});
+
+test("distance samples follow the length of a bent path even with a stall, overhang or constant speed", () => {
+  for (const spec of [
+    {sway: 117, rise: 192},
+    {sway: -209, rise: -42},
+    {sway: 160, rise: 25, end: {x: 320, y: -50}},
+    {sway: 12, rise: -30, end: {x: 0, y: 0}},
+    {sway: 0, rise: 0, end: {x: 0, y: 0}},
+    {mode: "circular" as const, sweep: -280},
+    {mode: "straight" as const},
+  ]) {
+    const m = curve();
+    Object.assign(m.arcs[0], spec);
+    const a = trajectoryArc(m.arcs[0]);
+    const positions = sampleTimes(m, "A", 7, "outline", "distance").points;
+    const distances = positions.slice(1).map(({at}, i) => {
+      const lo = Number(positions[i].at),
+        hi = Number(at);
+      let last = a.at(lo),
+        d = 0;
+      for (let j = 1; j <= 480; j++) {
+        const q = a.at(lo + ((hi - lo) * j) / 480);
+        d += Math.hypot(q.x - last.x, q.y - last.y);
+        last = q;
+      }
+      return d;
+    });
+    assert(Math.max(...distances) - Math.min(...distances) < 0.003, JSON.stringify(distances));
+    assert.equal(positions[0].at, 0);
+    assert.equal(positions.at(-1)!.at, 1);
+  }
+});
+test("a path extension shares its endpoint and ink and one placed body across the joint", () => {
+  const m = curve();
+  const a = m.arcs[0];
+  Object.assign(a, {stroke: "#263337", strokeWidth: 2.5, line: "solid"});
+  const next = continueTrajectory(m, a, a.end, {x: 320, y: 120}, "circular", true);
+  assert.equal(next.sweep, 90);
+  assert.equal(next.stroke, a.stroke);
+  assert.equal(next.strokeWidth, 2.5);
+  const joined = addArc(m, next).mark;
+  const v = sampleTimes(joined, "A", 2, "outline");
+  Object.assign(v.points[2], {radius: 5, strokeWidth: 1.1, center: 2, vector: {length: 33}, label: {text: "P"}});
+  const w = sampleTimes(v, joined.arcs[1].id, 4, "outline");
+  assert.equal(w.points.length, 7);
+  assert.equal(w.points[3].at, 0.25);
+  assert.equal(w.points[3].radius, 5);
+  assert(!w.points[3].label && !w.points[3].vector);
+  const marked = addTimePoint(w, "A", 0.5, "direction").mark;
+  const common = applyPointStyle(marked, 2);
+  assert.equal(common.points![0].center, 2);
+  assert.equal(common.points!.at(-1)!.radius, undefined);
+  assert.equal(common.points![2].label!.text, "P");
+  assert.equal(v.points[0].center, undefined);
 });

@@ -130,6 +130,40 @@ export function trajectoryArc(arc: TrajectoryArc) {
 }
 export type ArcLayout = ReturnType<typeof trajectoryArc>;
 
+/** Invert distance along a quadratic. In a frame parallel to the constant
+ * acceleration, only the first component of velocity varies with time. */
+export function distanceToTime(curve: ArcLayout) {
+  const identity = (t: number) => t;
+  if (curve.circle) return identity;
+  const a = curve.tangent(0),
+    b = curve.tangent(1);
+  const dx = b.x - a.x,
+    dy = b.y - a.y,
+    speedChange = Math.hypot(dx, dy);
+  if (speedChange <= 1e-8 * Math.max(1, Math.hypot(a.x, a.y))) return identity;
+  const start = (a.x * dx + a.y * dy) / speedChange;
+  const normal = Math.abs((a.y * dx - a.x * dy) / speedChange);
+  const integral = (t: number) => {
+    const v = start + speedChange * t;
+    return v * Math.hypot(v, normal) + (normal > 1e-12 ? normal * normal * Math.asinh(v / normal) : 0);
+  };
+  const lower = integral(0),
+    whole = integral(1) - lower;
+  if (whole <= 1e-12) return identity;
+  return (fraction: number) => {
+    if (fraction <= 0 || fraction >= 1) return toTime(fraction);
+    const target = lower + whole * fraction;
+    let lo = 0,
+      hi = 1;
+    for (let i = 0; i < 32; i++) {
+      const mid = (lo + hi) / 2;
+      if (integral(mid) < target) lo = mid;
+      else hi = mid;
+    }
+    return (lo + hi) / 2;
+  };
+}
+
 export function snapTime(curve: ArcLayout, p: Point, z: number, shift = false, free = false): TrajectoryPoint["at"] {
   const {t} = curve.closest(p);
   if (!free) {
