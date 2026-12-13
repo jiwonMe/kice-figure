@@ -1,4 +1,5 @@
-import { useState, useLayoutEffect, useEffect, useRef, type PointerEvent } from 'react'
+import { useLayerOrigin } from './useLayerOrigin'
+import { useState, useEffect, useRef, type PointerEvent } from 'react'
 import {
   ChartLine,
   ChartSpline,
@@ -33,7 +34,6 @@ type Draft = {
   table?: string
 }
 type Press = PointerEvent<HTMLDivElement>
-type Origin = Point & { source: SVGSVGElement; id: string }
 const display = (x: number) => Number(x.toPrecision(5))
 const minimum = (method: PlotMethod) => (method === 'points' ? 1 : 2)
 
@@ -138,21 +138,12 @@ export function usePlotInk({
 }) {
   const mark = enabled && id ? node(doc, id) : undefined
   const m = mark?.type === 'signalPlot' ? (mark as SignalPlotMark) : undefined
-  const [origin, locate] = useState<Origin>()
+  const origin = useLayerOrigin(m, id, svg, z)
   const [saved, write] = useState<Draft>()
   const [hover, show] = useState<Point>()
   const last = useRef(0)
   const [error, report] = useState('')
-  useLayoutEffect(() => {
-    if (!m) return
-    const g = svg.querySelector<SVGGElement>('[data-layer="' + id + '"]')
-    const matrix = g?.getScreenCTM(),
-      rect = svg.getBoundingClientRect()
-    if (g?.getClientRects().length && matrix)
-      locate({ source: svg, id, x: m.x + (matrix.e - rect.left) / z, y: m.y + (matrix.f - rect.top) / z })
-    else locate(undefined)
-  }, [svg, m, id, z])
-  const visible = !!m && origin?.source === svg && origin?.id === id
+  const visible = !!m && !!origin
   const draft = m && saved?.source === m ? saved : undefined
   const table = draft?.table
   const drawing = !!draft && table === undefined

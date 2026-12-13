@@ -92,7 +92,7 @@ export function DrawingInspector({
           {tool === 'polygon' && (
             <Numeric name="꼭짓점 수" value={style.sides} bounds={[3, 32, 1]} change={(sides) => set({ sides })} />
           )}
-          {(axis || writingTool(tool) || tool === 'angle' || tool === 'dimension') && (
+          {(tool === 'slope' || axis || writingTool(tool) || tool === 'angle' || tool === 'dimension') && (
             <Numeric
               name="글자 크기"
               value={style.fontSize}
@@ -125,7 +125,7 @@ export function DrawingInspector({
           {((fills && style.filled) || (free && style.fillPaths)) && (
             <PaintField name="채움 색" value={style.fill} change={(fill) => set({ fill })} />
           )}
-          {!axis && !writingTool(tool) && toggle('repeat', '이 도구로 계속 그리기')}
+          {!axis && tool !== 'slope' && !writingTool(tool) && toggle('repeat', '이 도구로 계속 그리기')}
           <button className="style-reset" onClick={() => change(defaults)}>
             <RotateCcw />
             기본값으로 재설정

@@ -124,3 +124,29 @@
     display: none;
   }
 }
+
+.plot-ink-guide {
+  color: #0d99ff;
+}
+.float.incline-tools {
+  width: max-content;
+}
+.incline-tools small strong {
+  display: inline-flex;
+  align-items: center;
+  color: white;
+}
+.incline-tools small svg {
+  width: 12px;
+  height: 12px;
+  margin: 0 5px;
+  align-self: center;
+}
+.incline-tools .plot-ink-row {
+  flex-wrap: wrap;
+}
+@container (width < 695px) {
+  .incline-tools .plot-ink-row button span {
+    display: none;
+  }
+}

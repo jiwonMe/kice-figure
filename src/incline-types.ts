@@ -1,0 +1,89 @@
+import type {CurveKnot} from "./cubic.js";
+import type {DiagramAngleGuide, DiagramAnnotation, DiagramGuide, DiagramPoint as Point} from "./diagram-types.js";
+import type {OffsetLabel} from "./diagram-label.js";
+
+export interface InclineSuspension {
+  pulley: string;
+  side: "left" | "right";
+  /** Distance from the wheel centre to the top of the load. */
+  length: number;
+  offset?: number;
+}
+export interface InclineBody {
+  id: string;
+  /** A segment index plus a local Bézier parameter, a free centre, or a suspension. */
+  at: number | Point | InclineSuspension;
+  width: number;
+  height?: number;
+  shape?: "block" | "ball";
+  angle?: number;
+  lift?: number;
+  fill?: string;
+  dash?: number[];
+  strokeWidth?: number;
+  label?: OffsetLabel;
+  caption?: OffsetLabel;
+  arrow?: {
+    length: number;
+    /** Counterclockwise relative to the body's own local x axis. */
+    angle?: number;
+    offset?: number;
+    gap?: number;
+    headSize?: number;
+    strokeWidth?: number;
+    inward?: boolean;
+    label?: OffsetLabel;
+  };
+}
+export interface InclineWheel {
+  id: string;
+  /** Fixed pin on the profile, or a free point. dx and dy reach the axle. */
+  at: number | Point;
+  dx: number;
+  dy: number;
+  radius: number;
+  armWidth?: number;
+  strokeWidth?: number;
+  fill?: string;
+  label?: OffsetLabel;
+}
+export interface InclineCord {
+  id: string;
+  from: string | Point;
+  to: string | Point;
+  /** Each wheel contributes an incoming and an outgoing tangent. */
+  via?: {wheel: string; reverse?: boolean}[];
+  dash?: number[];
+  strokeWidth?: number;
+  label?: OffsetLabel;
+  segment?: number;
+}
+export interface InclineBand {
+  from: number;
+  to: number;
+  thickness: number;
+  above?: boolean;
+  fill?: string;
+  label?: OffsetLabel;
+}
+export interface InclineStation {
+  at: number;
+  radius?: number;
+  label?: OffsetLabel;
+}
+export interface InclineTrackMark extends Point {
+  type: "inclineTrack";
+  name?: string;
+  knots: CurveKnot[];
+  bodies?: InclineBody[];
+  wheels?: InclineWheel[];
+  cords?: InclineCord[];
+  bands?: InclineBand[];
+  stations?: InclineStation[];
+  guides?: DiagramGuide<Point>[];
+  angles?: DiagramAngleGuide<Point>[];
+  annotations?: DiagramAnnotation[];
+  strokeWidth?: number;
+  fontSize?: number;
+  dash?: number[];
+}

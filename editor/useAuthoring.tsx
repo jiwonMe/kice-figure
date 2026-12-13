@@ -235,14 +235,26 @@ export function useAuthoring({
       const end = click ? origin : snapToInk({ x: p.x + dx, y: p.y + dy }, bounds.current, [], z, event)
       const a = origin.x,
         b = origin.y
-      const line = ['arrow', 'doubleArrow', 'rule', 'dashedLine', 'dimension', 'angle', 'leader'].includes(tool)
+      const line = [
+        'slope',
+        'arrow',
+        'doubleArrow',
+        'rule',
+        'dashedLine',
+        'dimension',
+        'angle',
+        'leader',
+      ].includes(tool)
+      const slope = tool === 'slope' && event.shiftKey
+      const theta = (Math.round((Math.atan2(end.y - b, end.x - a) * 12) / Math.PI) * Math.PI) / 12
+      const len = Math.hypot(end.x - a, end.y - b)
       const [x, y, u, v] = shapeDraft(
         tool === 'rect' ? 'rect' : line ? 'rule' : 'text',
         a,
         b,
-        end.x - a,
-        end.y - b,
-        event.shiftKey,
+        slope ? len * Math.cos(theta) : end.x - a,
+        slope ? len * Math.sin(theta) : end.y - b,
+        event.shiftKey && tool !== 'slope',
         (event.altKey && tool === 'rule') || (event.altKey && tool === 'rect'),
       )
       const mark = makeDrawing(tool, x, y, u, v, unit, style, event.shiftKey, event.altKey)

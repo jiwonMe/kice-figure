@@ -1,3 +1,4 @@
+import { inclineTrack } from '../src/incline'
 import { signalPlot } from '../src/signal'
 import { flowDiagram } from '../src/flow'
 import { contourLayout } from '../src/contour-geometry'
@@ -46,9 +47,9 @@ function PreviewStroke({ mark }: { mark: RecordNode }) {
 export function DrawingPreview({ mark, z }: { mark: FigureMark; z: number }) {
   return (
     <g className="drawing-preview" transform={'scale(' + z + ')'} opacity={0.84}>
-      {mark.type === 'signalPlot' ? (
+      {mark.type === 'signalPlot' || mark.type === 'inclineTrack' ? (
         <g transform={'translate(' + mark.x + ' ' + mark.y + ')'}>
-          {signalPlot(mark).marks?.map((m, i) => (
+          {(mark.type === 'signalPlot' ? signalPlot(mark) : inclineTrack(mark)).marks?.map((m, i) => (
             <PreviewStroke key={i} mark={m} />
           ))}
         </g>

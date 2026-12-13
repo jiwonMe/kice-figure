@@ -1,3 +1,5 @@
+import { InclineControls } from './InclineControls'
+import type { InclineTrackMark } from '../src/incline-types'
 import {fixedPrimitive,PrimitiveControls} from './PrimitiveControls'
 import { GuideControls } from './GuideControls'
 import type { DrawingGuideMark } from '../src/guide-types'
@@ -609,6 +611,8 @@ function Controls({
     return <WindControls mark={m as WindFieldMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'drawingGuide')
     return <GuideControls mark={m as DrawingGuideMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'inclineTrack')
+    return <InclineControls mark={m as InclineTrackMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'fieldDiagram')
     return <FieldControls mark={m as FieldDiagramMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'orbitSystem')

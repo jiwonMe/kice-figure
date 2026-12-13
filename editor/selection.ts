@@ -75,6 +75,14 @@ export function gripBox(h: Handle): LayerBox {
     case 'flowNode':
     case 'annotation':
       return size(s.width, s.height)
+    case 'slopeWheel':
+      return size(2 * s.r, 2 * s.r)
+    case 'slopeBody': {
+      const a = (s.angle * Math.PI) / 180,
+        c = Math.abs(Math.cos(a)),
+        d = Math.abs(Math.sin(a))
+      return size(c * s.w + d * s.h, c * s.h + d * s.w)
+    }
     case 'noteStroke': {
       const angle = (s.angle * Math.PI) / 180
       return size(Math.abs(Math.cos(angle) * s.length), Math.abs(Math.sin(angle) * s.length))

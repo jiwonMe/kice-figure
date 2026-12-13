@@ -1,3 +1,4 @@
+import {inclineTrack} from "./incline.js";
 import {drawingGuide} from "./guide.js";
 import {indexTextOwners, collectTextSources, type TextSources} from "./text-source.js";
 import {windField} from "./wind.js";
@@ -325,6 +326,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(windField(mark), mark);
     } else if (mark.type === "drawingGuide") {
       emit(drawingGuide(mark), mark);
+    } else if (mark.type === "inclineTrack") {
+      emit(inclineTrack(mark), mark);
     } else if (mark.type === "vesselSystem") {
       emit(vesselSystem(mark), mark);
     } else if (mark.type === "pedigree") {

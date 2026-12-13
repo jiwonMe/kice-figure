@@ -2,6 +2,86 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async inclineInk({page, wait, h, drag, get, shot}) {
+    const board = page.locator(".drawing>svg"),
+      b = await board.boundingBox(),
+      z = b.width / 660;
+    const xy = (x, y) => [b.x + x * z, b.y + y * z];
+    const option = (title) =>
+      page.locator(".incline-tools").getByRole("button", {name: title + " 놓기", exact: true});
+    const at = async (title, x, y, u, v) => {
+      if (title) await option(title).click();
+      await page.mouse.move(...xy(x, y));
+      await page.mouse.down();
+      if (u !== undefined) await page.mouse.move(...xy(u, v), {steps: 7});
+      await page.mouse.up();
+      await wait(230);
+    };
+    await page.keyboard.press("k");
+    await at(null, 84, 285, 438, 119);
+    await h("경로 1구간 기울기").waitFor();
+    assert(await option("실").isDisabled());
+    await at("물체", 210, 225);
+    const a = await get();
+    assert.equal(a.type, "inclineTrack");
+    assert(Math.abs(a.bodies[0].at - 0.356) < 0.012);
+    await drag(h("A 너비"), 16, -7);
+    assert((await get()).bodies[0].width > a.bodies[0].width);
+    await at("공", 302, 182);
+    await at("마찰", 128, 266, 172, 244);
+    await h("마찰 구간 1 끝").waitFor();
+    await shot("ink-incline-band");
+    await at("도르래", 438, 119, 449, 89);
+    await h("P1 도르래 반지름").waitFor();
+    await at("매달기", 475, 204);
+    const layout = await get();
+    assert.equal(layout.bodies[2].at.pulley, "P1");
+    assert.equal(layout.bodies[2].at.side, "right");
+    assert.equal(layout.bodies[1].shape, "ball");
+    assert(layout.bands[0].to - layout.bands[0].from > 0.1);
+    assert.equal(layout.wheels[0].at, 1);
+    const center = async (el) => {
+      const r = await el.boundingBox();
+      return [r.x + r.width / 2, r.y + r.height / 2];
+    };
+    const body = (id) => h(id + " 물체 이동", ".part-outline");
+    const q = await center(body("B")),
+      hub = await center(h("P1 도르래 중심")),
+      c = await center(body("C"));
+    await option("실").click();
+    await page.mouse.click(...q);
+    await page.keyboard.down("Shift");
+    await page.mouse.click(...hub);
+    await page.keyboard.up("Shift");
+    await page.keyboard.press("Backspace");
+    await page.mouse.click(...hub);
+    await page.mouse.move(...c);
+    await wait();
+    await shot("ink-incline-rope");
+    await page.mouse.click(...c);
+    await wait(260);
+    const link = (await get()).cords[0];
+    assert.equal(link.from, "B");
+    assert.equal(link.to, "C");
+    assert.equal(link.via[0].wheel, "P1");
+    assert(!link.via[0].reverse);
+    await drag(body("C"), 14, 32);
+    assert((await get()).bodies[2].at.length > layout.bodies[2].at.length + 10);
+    await drag(h("P1 도르래 중심"), 31, 5);
+    assert((await get()).wheels[0].dx > layout.wheels[0].dx + 10);
+    await option("공").click();
+    await page.keyboard.down("Control");
+    await at(null, 170, 68);
+    await page.keyboard.up("Control");
+    assert.equal(typeof (await get()).bodies[3].at.x, "number");
+    await at("연장", 551, 119);
+    assert.equal((await get()).knots.length, 3);
+    await option("위치점").click();
+    await page.keyboard.press("Escape");
+    await shot("ink-incline-finished");
+    assert(!(await get()).stations);
+  },
+
   async pieces({page, click, get, wait, shot, json}) {
     const board = page.locator(".board");
     const b = await board.boundingBox(),

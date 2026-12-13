@@ -15,6 +15,8 @@ const shortcuts: [Tool, string][] = [
   ['angle', '각도'],
   ['plotAxes', '그래프'],
   ['flowBox', '순서도'],
+  ['slope', '빗면'],
+  ['wire', '회로'],
 ]
 
 export function StartDrawing({

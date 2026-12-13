@@ -17,6 +17,7 @@ import {GlassGrip} from './GlassGrip'
 import {StepGrip} from './StepGrip'
 import {WindGrip} from './WindGrip'
 import {PrimitiveGrip} from './PrimitiveGrip'
+import {InclineGrip} from './InclineGrip'
 import {ChromosomeGrip} from './ChromosomeGrip'
 import {NerveGrip} from './NerveGrip'
 import {PendulumGrip} from './PendulumGrip'
@@ -232,6 +233,12 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'lightSource':
     case 'dashPhase':
     case 'symbolRadius':return <PrimitiveGrip {...{shape,z}}/>
+    case 'slopeBody':
+    case 'slopeWheel':
+    case 'slopeNode':
+    case 'slopeGrade':
+    case 'slopeSize':
+    case 'slopeStrip':return <InclineGrip {...{shape,z}}/>
     case 'centromere':
     case 'armTip':
     case 'armBend':
@@ -659,6 +666,12 @@ function hint(shape:GizmoShape, label:string) {
     case 'lightSource':return label+' · 밝은 부분을 드래그하세요'
     case 'dashPhase':return label+' · 선을 따라 패턴 이동'
     case 'symbolRadius':return label+' · 중심에서 크기 변경'
+    case 'slopeBody':return label+(shape.mode==='rail'?' · 경로를 따라 이동 · Shift로 분리':shape.mode==='rope'?' · 실 길이 조절 · Shift로 분리':' · 끌어서 이동')
+    case 'slopeWheel':return label+' · 중심을 끌어 축 옮기기'
+    case 'slopeNode':return label+' · 경로를 따라 위치 변경'
+    case 'slopeGrade':return label+' · 끌어서 경사 조절 · Shift 15° 단위'
+    case 'slopeSize':return label+' · 끌어서 조절'
+    case 'slopeStrip':return label+' · 경로 위에서 구간 이동'
     case 'centromere':return label+' · 이동하거나 클릭해서 편집'
     case 'armTip':return label+' · Shift로 15°씩 조절'
     case 'armBend':return label+' · 양쪽으로 끌어서 휘기'
@@ -886,6 +899,12 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'lightSource':return Math.round(s.px*100)+'% · '+Math.round(s.py*100)+'%'
     case 'dashPhase':return formatSize(s.phase)
     case 'symbolRadius':return formatSize(2*s.rx)+' × '+formatSize(2*s.ry)
+    case 'slopeBody':return s.mode==='air'?xy:s.mode==='rail'?'위치 '+formatSize(s.value):'실 '+formatSize(s.value)
+    case 'slopeGrade':return formatSize(s.angle)+'° · '+formatSize(s.length)
+    case 'slopeWheel':return 'R '+formatSize(s.r)
+    case 'slopeSize':return formatSize(s.value)
+    case 'slopeNode':return xy
+    case 'slopeStrip':return '폭 '+formatSize(s.value)
     case 'cellCorner':return formatSize(s.value*100)+'%'
     case 'spindlePole':
     case 'centromere':return 'X '+formatSize(h.x)+'  Y '+formatSize(h.y)

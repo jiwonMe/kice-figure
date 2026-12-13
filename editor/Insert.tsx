@@ -47,6 +47,7 @@ import {
   Trees,
   Wind,
   Ruler,
+  Mountain,
   Magnet,
   Orbit,
   Cylinder,
@@ -203,6 +204,7 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   ],
   windField: ['바람과 해류 관측', Wind, '풍향 풍속 일기도 운량 바람깃 화살표 해류장 벡터장 windField'],
   drawingGuide: ['화살표·치수와 각도', Ruler, '작도 보조선 화살촉 길이 표기 치수 각도 수식 벡터 drawingGuide'],
+  inclineTrack: ['빗면과 도르래', Mountain, '빗면 경사면 궤도 곡선 수평면 운동 마찰 구간 물체 작용 힘 낙하 실 장력 속도 도르래 inclineTrack'],
   fieldDiagram: [
     '전기장과 자기장',
     Magnet,

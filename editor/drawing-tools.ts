@@ -1,4 +1,6 @@
+import { draftIncline } from '../src/incline-edit'
 import {
+  Mountain,
   Circle,
   ChartSpline,
   SquareChartGantt,
@@ -59,6 +61,12 @@ export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
   formula: ['수식', Sigma, 'M', '수식을 놓을 곳을 클릭하고 기호를 입력하세요.'],
   textBox: ['텍스트 상자', RectangleEllipsis, '', '대각선으로 드래그해 상자를 그리고 내용을 입력하세요.'],
   callout: ['말풍선', MessageSquare, 'B', '상자 크기를 드래그해 정하고 꼬리 끝을 옮기세요.'],
+  slope: [
+    '빗면 경로',
+    Mountain,
+    'K',
+    '드래그해 바닥이나 경사를 그리세요. 경로 위를 눌러 물체·위치점·도르래를 놓을 수 있습니다. Shift 15° 단위',
+  ],
   plotAxes: [
     '그래프 축',
     ChartSpline,
@@ -81,7 +89,7 @@ export const families: { name: string; tools: Tool[] }[] = [
   { name: '선과 측정', tools: ['rule', 'arrow', 'doubleArrow', 'dashedLine', 'dimension', 'angle', 'leader'] },
   { name: '경로', tools: ['pen', 'pencil'] },
   { name: '텍스트와 수식', tools: ['text', 'formula', 'textBox', 'callout'] },
-  { name: '그래프', tools: ['plotAxes', 'plotPlane', 'plotFrame'] },
+  { name: '그래프', tools: ['plotAxes', 'plotPlane', 'plotFrame', 'slope'] },
   { name: '순서도', tools: ['flowBox', 'flowDecision', 'flowOval', 'flowStart', 'flowText'] },
   { name: '회로', tools: ['wire'] },
 ]
@@ -147,6 +155,7 @@ export function makeDrawing(
   shift: boolean,
   alt: boolean,
 ): FigureMark {
+  if (tool === 'slope') return draftIncline(x, y, dx, dy, style.fontSize, style.strokeWidth)
   if (axesTool(tool)) return axesDraft(tool, x, y, dx, dy, style.fontSize, style.strokeWidth, style, shift, alt)
   if (flowTool(tool)) {
     const mark = flowDraft(tool, x, y, dx, dy, style.fontSize, style.strokeWidth, shift)

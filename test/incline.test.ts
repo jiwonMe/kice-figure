@@ -1,0 +1,90 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {assertFigureSchema, compileFigure, renderSVG} from "../src/index.js";
+import {
+  makeIncline,
+  splitIncline,
+  extendIncline,
+  removeInclinePart,
+  addIncline,
+  draftIncline,
+  bindIncline,
+  moveInclineBody,
+  joinIncline,
+} from "../src/incline-edit.js";
+import {inclineLayout, tangentSpan} from "../src/incline-geometry.js";
+import {distance} from "../src/routed-path.js";
+import {delta, dot} from "../src/geometry-clip.js";
+const validate = (m: unknown) => compileFigure(assertFigureSchema({figureVersion: 1, marks: [m]}));
+test("common tangents touch both rims and stay normal to the radius even when a belt crosses", () => {
+  const a = {x: 5, y: 73},
+    b = {x: 135, y: 15};
+  for (const r of [0, 15, -15])
+    for (const s of [0, 25, -25]) {
+      const span = tangentSpan(a, r, b, s);
+      const d = delta(span.b, span.a);
+      assert(Math.abs(dot(d, delta(span.a, a))) < 1e-8);
+      assert(Math.abs(dot(d, delta(span.b, b))) < 1e-8);
+      assert(Math.abs(distance(span.a, a) - Math.abs(r)) < 1e-8);
+      assert(Math.abs(distance(span.b, b) - Math.abs(s)) < 1e-8);
+    }
+  assert.deepEqual(tangentSpan(a, 10, a, -10), {a, b: a});
+});
+test("splitting a curved grade preserves the positions and angles of all attached marks", async () => {
+  const m = makeIncline(280, 140);
+  m.knots[0].out = {x: 95, y: 0};
+  m.knots[1].in = {x: -65, y: 0};
+  m.bands = [{from: 0.37, to: 0.81, thickness: 12}];
+  m.stations = [{at: 0.72, radius: 3}];
+  const a = inclineLayout(m);
+  const next = splitIncline(m, 0, 0.4),
+    after = inclineLayout(next);
+  for (const [i, t] of a.bodies.entries()) {
+    const b = after.bodies[i];
+    assert(distance(t.center, b.center) < 1e-6);
+    assert(Math.abs(t.angle - b.angle) < 1e-5);
+  }
+  assert(distance(a.stations[0].a, after.stations[0].a) < 1e-6);
+  assert(distance(a.bands[0].b.a, after.bands[0].b.a) < 1e-6);
+  assert.equal(next.wheels![0].at, 2);
+  const svg = await renderSVG(validate(next));
+  assert(!/NaN|Infinity/.test(svg));
+  assert.equal(m.knots.length, 3);
+});
+test("wheel and mass removal release suspended loads and remove dangling ropes", () => {
+  const m = makeIncline(240, 130, 0.78);
+  const old = inclineLayout(m);
+  const n = removeInclinePart(m, "wheels:P1");
+  assert.equal(n.wheels!.length, 0);
+  assert.deepEqual(n.cords![0].via, []);
+  assert.deepEqual(n.bodies![2].at, old.body("C").center);
+  const q = removeInclinePart(n, "bodies:B");
+  assert.equal(q.cords!.length, 0);
+  validate(q);
+  assert.throws(() => inclineLayout({...m, wheels: []}), /존재하지/);
+  assert.throws(() => inclineLayout({...m, knots: m.knots.slice(0, 1)}), /두 점/);
+  assert.throws(() => inclineLayout({...m, stations: [{at: 7}]}), /경로 밖/);
+});
+test("dragging slides bodies along a surface, detaches them on request, and changes only the length of a suspension", () => {
+  const m = draftIncline(300, 20, -240, 120, 18, 1.2);
+  assert.deepEqual([m.x, m.y, m.knots[1].x], [60, 140, 240]);
+  let q = addIncline(m, "block", 0.25).next;
+  q = addIncline(q, "wheel", 1).next;
+  q = addIncline(q, "load", 1).next;
+  q = joinIncline(q, "A", "B", [{wheel: "P1"}]).next;
+  const a = moveInclineBody(q, 0, 60, -30);
+  assert.equal(a.at, 0.5);
+  const f = moveInclineBody(q, 0, 60, -30, true);
+  assert.equal(typeof f.at, "object");
+  const h = moveInclineBody(q, 1, 20, 21);
+  assert(typeof h.at === "object" && "length" in h.at);
+  assert.equal(h.at.length, 18 * 3.3 + 21);
+  const bound = bindIncline(q, 0, "left", "P1");
+  assert.equal(typeof bound.at, "object");
+  const old = inclineLayout(q);
+  const long = extendIncline(q, {x: -60, y: 20}, true);
+  assert.deepEqual(inclineLayout(long).bodies[0].center, old.bodies[0].center);
+  const shortened = removeInclinePart(long, "knots:1");
+  assert.equal(shortened.knots.length, 2);
+  validate(shortened);
+});

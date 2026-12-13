@@ -1,4 +1,5 @@
 import { planPiece, PieceDrop, type DropPlan } from './PieceDrop'
+import { useInclineTool } from './useInclineTool'
 import { usePlotInk } from './usePlotInk'
 import { placeFlowNode } from '../src/flow-compose'
 import type { FlowDiagramMark } from '../src/flow-types'
@@ -231,7 +232,7 @@ export function Stage({
   }, [svg])
   useLayoutEffect(() => positionMaps(svg, drawing.positions), [svg, drawing.positions])
   const typing = editing?.source === svg && !preview ? editing : undefined
-  const plot = usePlotInk({
+  const inkContext = {
     doc,
     id,
     svg,
@@ -239,7 +240,10 @@ export function Stage({
     enabled: tool === 'select' && !typing && !preview && !bulk && !t.menu && !pendingFlow,
     editPart,
     warn,
-  })
+  }
+  const graph = usePlotInk(inkContext)
+  const incline = useInclineTool(inkContext)
+  const plot = incline.bar ? incline : graph
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return
     cancelGesture()

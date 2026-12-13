@@ -1,0 +1,221 @@
+import type {InclineTrackMark, InclineBody, InclineCord} from "./incline-types.js";
+import type {DiagramPoint as Point} from "./diagram-types.js";
+import {between, directionOf, offsetPoint} from "./diagram-vector.js";
+import {curvePath, cubicSegment, type CurveKnot} from "./cubic.js";
+import {nearestCurveParameter} from "./directed-curve.js";
+import {dot, delta} from "./geometry-clip.js";
+import {polygon, polyline, ellipse} from "./projected.js";
+import {labelBox, type OffsetLabel} from "./diagram-label.js";
+import {distance} from "./routed-path.js";
+
+const clamp = (x: number, top: number) => Math.min(top, Math.max(0, x));
+const rad = Math.PI / 180;
+const orientation = (angle: number) => (angle > 90 ? angle - 180 : angle < -90 ? angle + 180 : angle);
+
+/** Segment-local positions remain stable as the grade or length changes. */
+export function inclineProfile(knots: CurveKnot[]) {
+  const last = knots.length - 1;
+  if (last < 1) throw Error("빗면 경로에는 두 점 이상이 필요합니다.");
+  const segments = knots.slice(1).map((b, i) => cubicSegment(knots[i], b));
+  function resolve(at: number) {
+    if (!Number.isFinite(at) || at < 0 || at > last) throw RangeError("물체나 구간의 위치가 경로 밖에 있습니다.");
+    const i = Math.min(last - 1, Math.floor(at)),
+      q = segments[i],
+      t = at - i;
+    return {a: q.at(t), angle: orientation(q.angle(t)), i, t};
+  }
+  function closest(p: Point) {
+    let at = 0,
+      d = Infinity;
+    for (const [i, q] of segments.entries()) {
+      const v = delta(q.b, q.a);
+      let t =
+        q.a.out || q.b.in
+          ? nearestCurveParameter({segment: q}, p)
+          : clamp(dot(v, delta(p, q.a)) / Math.max(1e-12, dot(v, v)), 1);
+      if (t < 1e-6) t = 0;
+      if (t > 0.999999) t = 1;
+      const error = distance(p, q.at(t));
+      if (error < d) {
+        d = error;
+        at = i + t;
+      }
+    }
+    return {at, d, ...resolve(at)};
+  }
+  function strip(from: number, to: number, thickness: number) {
+    const a = resolve(from),
+      b = resolve(to);
+    const outer: Point[] = [],
+      inside: Point[] = [];
+    for (let i = Math.min(a.i, b.i); i <= Math.max(a.i, b.i); i++) {
+      const q = segments[i],
+        lo = Math.max(0, Math.min(from, to) - i),
+        hi = Math.min(1, Math.max(from, to) - i);
+      if (hi <= lo) continue;
+      const n = q.a.out || q.b.in ? Math.max(2, Math.ceil((hi - lo) * 42)) : 1;
+      for (let j = 0; j <= n; j++) {
+        const t = lo + ((hi - lo) * j) / n;
+        const k = q.at(t);
+        inside.push(k);
+        outer.push(offsetPoint(k, orientation(q.angle(t)) - 90, thickness));
+      }
+    }
+    return inside.length ? polygon(...inside, ...outer.reverse()) : "";
+  }
+  return {last, d: curvePath(knots), segments, resolve, closest, strip};
+}
+
+/** Signed radii distinguish the two common tangents, including crossed belts.
+ * The normal is oriented to the left of travel in mathematical coordinates.
+ * With a degenerate drag, collapse to a straight connection through the centres. */
+export function tangentSpan(a: Point, r1: number, b: Point, r2: number) {
+  const d = distance(a, b);
+  if (d <= Math.abs(r1 - r2) + 1e-8) return {a, b};
+  const t = delta(b, a),
+    c = (r1 - r2) / d,
+    s = Math.sqrt(Math.max(0, 1 - c * c));
+  const nx = (c * t.x + s * t.y) / d,
+    ny = (c * t.y - s * t.x) / d;
+  return {a: {x: a.x + nx * r1, y: a.y + ny * r1}, b: {x: b.x + nx * r2, y: b.y + ny * r2}};
+}
+function indexed<T extends {id: string}>(rows: T[]) {
+  const table = new Map(rows.map((r) => [r.id, r]));
+  if (table.size !== rows.length) throw Error("장치 이름이 중복됩니다.");
+  return (id: string) => {
+    const value = table.get(id);
+    if (!value) throw Error("존재하지 않는 연결 대상입니다. " + id);
+    return value;
+  };
+}
+export function inclineLayout(m: InclineTrackMark) {
+  const profile = inclineProfile(m.knots),
+    fs = m.fontSize ?? 22,
+    sw = m.strokeWidth ?? 1.12;
+  const locate = (at: number | Point) => (typeof at === "number" ? profile.resolve(at).a : at);
+  const wheels = (m.wheels ?? []).map((w) => {
+    const base = locate(w.at),
+      center = {x: base.x + w.dx, y: base.y + w.dy};
+    const angle = directionOf(base, center),
+      arm = w.armWidth ?? w.radius * 0.62;
+    const corners = [base, center].flatMap((p, i) =>
+      [-1, 1].map((j) => offsetPoint(p, angle + 90, (j * (i ? -1 : 1) * arm) / 2)),
+    );
+    return {w, id: w.id, base, center, angle, arm, d: ellipse(center, w.radius, w.radius), bar: polygon(...corners)};
+  });
+  const wheel = indexed(wheels);
+  function bodyFrame(q: InclineBody) {
+    const ball = q.shape === "ball",
+      width = q.width,
+      height = ball ? width : (q.height ?? width);
+    const {at} = q,
+      attached = typeof at === "number" ? profile.resolve(at) : undefined;
+    const angle = q.angle ?? attached?.angle ?? 0;
+    const hang = typeof at !== "number" && "pulley" in at ? at : undefined;
+    const hub = hang && wheel(hang.pulley);
+    const tie =
+      hub && hang ? {x: hub.center.x + hub.w.radius * (hang.side === "left" ? -1 : 1), y: hub.center.y} : undefined;
+    const center = attached
+      ? offsetPoint(attached.a, angle + 90, height / 2 + (q.lift ?? 0))
+      : hang && tie
+        ? {x: tie.x + (hang.offset ?? 0), y: tie.y + hang.length + height / 2}
+        : (at as Point);
+    const local = (x: number, y: number) => offsetPoint(offsetPoint(center, angle, x), angle + 90, y);
+    const corners = [
+      local(-width / 2, height / 2),
+      local(width / 2, height / 2),
+      local(width / 2, -height / 2),
+      local(-width / 2, -height / 2),
+    ];
+    const outline = ball ? ellipse(center, width / 2, width / 2) : polygon(...corners);
+    function edge(dir: number) {
+      if (ball) return width / 2;
+      const r = (dir - angle) * rad;
+      return 0.5 / Math.max(Math.abs(Math.cos(r)) / width, Math.abs(Math.sin(r)) / height);
+    }
+    const arrow = q.arrow;
+    function velocity(t: NonNullable<InclineBody["arrow"]>) {
+      const d = angle + (t.angle ?? 0) + (t.length < 0 ? 180 : 0);
+      const base = offsetPoint(center, d + 90, t.offset ?? 0);
+      const a = offsetPoint(base, d, edge(d) + (t.gap ?? fs * 0.14)),
+        b = offsetPoint(a, d, Math.abs(t.length));
+      return {a, b, dir: d, mid: between(a, b), tip: t.inward ? a : b, head: t.headSize ?? fs * 0.54};
+    }
+    return {
+      id: q.id,
+      q,
+      width,
+      height,
+      ball,
+      center,
+      edge,
+      local,
+      angle,
+      attached,
+      hang,
+      tie,
+      top: local(0, height / 2),
+      corners,
+      outline,
+      arrow: arrow && velocity(arrow),
+    };
+  }
+  const bodies = (m.bodies ?? []).map(bodyFrame),
+    body = indexed(bodies);
+  const terminal = (id: string | Point) => (typeof id === "string" ? body(id).center : id);
+  function cordFrame(c: InclineCord) {
+    if (typeof c.from === "string" && c.from === c.to) throw Error("실의 양 끝에 서로 다른 물체를 선택하세요.");
+    const from = terminal(c.from),
+      to = terminal(c.to);
+    const stops = (c.via ?? []).map((v) => {
+      const {center, w} = wheel(v.wheel);
+      return {center, r: w.radius * (v.reverse ? -1 : 1)};
+    });
+    const nodes = [{center: from, r: 0}, ...stops, {center: to, r: 0}];
+    const spans = nodes.slice(1).map(({center, r}, i) => {
+      const a = nodes[i];
+      return tangentSpan(a.center, a.r, center, r);
+    });
+    const paths = spans.map(({a, b}, i) => {
+      const dir = directionOf(a, b),
+        l = distance(a, b);
+      const x = !i && typeof c.from === "string" ? body(c.from).edge(dir) : 0;
+      const y = i === spans.length - 1 && typeof c.to === "string" ? body(c.to).edge(dir + 180) : 0;
+      const left = offsetPoint(a, dir, Math.min(x, l)),
+        right = offsetPoint(b, dir + 180, Math.min(y, l));
+      return {a: left, b: right, dir, mid: between(left, right), d: x + y < l ? polyline(left, right) : ""};
+    });
+    const mid = paths[clamp(c.segment ?? 0, paths.length - 1)].mid;
+    return {id: c.id, c, from, to, mid, paths, d: paths.map((s) => s.d).join("")};
+  }
+  const cords = (m.cords ?? []).map(cordFrame);
+  indexed(cords);
+  // Horizontal captions clear an oblique surface by their projected half-size.
+  const clearance = (label: OffsetLabel | undefined, angle: number, pad: number, above = false) => {
+    const {width, height} = labelBox(label ?? {text: ""}, {x: 0, y: 0}, fs);
+    const n = offsetPoint({x: 0, y: 0}, angle - 90, above ? -1 : 1);
+    const span = 0.5 * (Math.abs(n.x) * width + Math.abs(n.y) * height) + pad;
+    return {x: n.x * span, y: n.y * span};
+  };
+  const bands = (m.bands ?? []).map((band) => {
+    const {from, to, above} = band,
+      mid = profile.resolve((from + to) / 2);
+    const thickness = (above ? -1 : 1) * band.thickness;
+    const point = offsetPoint(mid.a, mid.angle - 90, thickness);
+    return {
+      band,
+      mid,
+      point,
+      offset: clearance(band.label, mid.angle, fs * 0.145, above),
+      a: profile.resolve(from),
+      b: profile.resolve(to),
+      d: profile.strip(from, to, thickness),
+    };
+  });
+  const stations = (m.stations ?? []).map((s) => {
+    const frame = profile.resolve(s.at);
+    return {s, ...frame, offset: clearance(s.label, frame.angle, (s.radius ?? fs * 0.13) + fs * 0.045)};
+  });
+  return {fs, sw, profile, wheels, wheel, bodies, body, cords, bands, stations, terminal};
+}
+export type InclineLayout = ReturnType<typeof inclineLayout>;

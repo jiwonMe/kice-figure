@@ -1,3 +1,4 @@
+import {inclineTrack} from "./incline-schema.js";
 import {drawingGuide} from "./guide-schema.js";
 import {windField} from "./wind-schema.js";
 import {glassware} from "./glass-schema.js";
@@ -88,6 +89,7 @@ const pedigree = object(
 );
 
 export const scienceDefinitions = {
+  inclineTrack,
   drawingGuide,
   windField,
   glassware,

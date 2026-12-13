@@ -1,3 +1,5 @@
+import type {InclineTrackMark} from "./incline-types.js";
+export type * from "./incline-types.js";
 import type {DrawingGuideMark} from "./guide-types.js";
 export type * from "./guide-types.js";
 import type {WindFieldMark} from "./wind-types.js";
@@ -420,7 +422,7 @@ export type FigureTextMark = NativeMark<Extract<Mark, {type: "text"}>> & {anchor
 export type FigureMark = NativeMark<Exclude<Mark, {type: "group" | "text" | "rect"}>> |
   FigureGroupMark | FigureTextMark | FigureRectMark | FootnotesMark |
   IntervalMark | IntervalGuideMark | PlotSeriesMark | PlotAxisMark | PlotFrameMark | PlotGuideMark | SwatchLegendMark | VerticalTextMark |
-  DrawingGuideMark | WindFieldMark | GlasswareMark | NaturalSymbolsMark | PeriodChartMark | ParticleSceneMark | OrbitalBoxesMark | PointCloudMark | RadialDiagramMark | TetrahedralNetMark | LatticeNetworkMark | CrystalCellMark | FlowDiagramMark | IntervalStripMark | ChromosomeSetMark | NerveDiagramMark | PendulumMark | RailCircuitMark | SignalPlotMark | SymbolLegendMark | InductionLoopMark | FieldLinesMark | ManometerMark | ContourDrawingMark | ApparatusSceneMark | StatePathMark | OceanWaveMark | WavefrontMark | FringePatternMark | OpticalBenchMark | RayDiagramMark | MotionTrackMark | SpectrumMark | EnergyLevelsMark | FieldDiagramMark | OrbitSystemMark | VesselSystemMark | PedigreeMark | CircuitMark | KoreaMapMark | WorldMapMark | BarSeriesMark | SectorPatternMark | NodeLinkMark | TableMark | PlateauSeriesMark | MoleculeMark | ElectronShellMark | SarcomereMark | LocusTrackMark | CladogramMark | PointLinksMark | OrdinalCubeMark | TimelineMark | SetDiagramMark | FractionMark | HatchMark | StippleMark | AxisBreakMark | ArrowheadMark;
+  InclineTrackMark | DrawingGuideMark | WindFieldMark | GlasswareMark | NaturalSymbolsMark | PeriodChartMark | ParticleSceneMark | OrbitalBoxesMark | PointCloudMark | RadialDiagramMark | TetrahedralNetMark | LatticeNetworkMark | CrystalCellMark | FlowDiagramMark | IntervalStripMark | ChromosomeSetMark | NerveDiagramMark | PendulumMark | RailCircuitMark | SignalPlotMark | SymbolLegendMark | InductionLoopMark | FieldLinesMark | ManometerMark | ContourDrawingMark | ApparatusSceneMark | StatePathMark | OceanWaveMark | WavefrontMark | FringePatternMark | OpticalBenchMark | RayDiagramMark | MotionTrackMark | SpectrumMark | EnergyLevelsMark | FieldDiagramMark | OrbitSystemMark | VesselSystemMark | PedigreeMark | CircuitMark | KoreaMapMark | WorldMapMark | BarSeriesMark | SectorPatternMark | NodeLinkMark | TableMark | PlateauSeriesMark | MoleculeMark | ElectronShellMark | SarcomereMark | LocusTrackMark | CladogramMark | PointLinksMark | OrdinalCubeMark | TimelineMark | SetDiagramMark | FractionMark | HatchMark | StippleMark | AxisBreakMark | ArrowheadMark;
 
 /** A v1 authoring document, with shared plot geometry and recursive Vega groups. */
 export type FigureSpec = Omit<Spec, keyof Scope | "encode" | "width" | "height"> & FigureScope & {

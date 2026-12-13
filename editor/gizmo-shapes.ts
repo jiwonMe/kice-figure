@@ -257,6 +257,13 @@ export type PrimitiveShape =
  | {kind:'dashPhase';angle:number;phase:number}
  | {kind:'symbolRadius';rx:number;ry:number;value:number;circle:boolean}
 
+export type InclineShape =
+ | {kind:'slopeBody';d:string;x:number;y:number;angle:number;mode:'air'|'rail'|'rope';value:number;w:number;h:number}
+ | {kind:'slopeWheel';angle:number;r:number;dx:number;dy:number}
+ | {kind:'slopeNode';angle:number;r:number}
+ | {kind:'slopeGrade';angle:number;length:number}
+ | {kind:'slopeSize';angle:number;value:number;mode:'width'|'height'|'radius'|'depth'|'force'}
+ | {kind:'slopeStrip';d:string;x:number;y:number;angle:number;value:number}
 export type ChromosomeShape =
  | {kind:'centromere';d:string;x:number;y:number;radius:number;half:number;angle:number}
  | {kind:'armTip';d:string;x:number;y:number;length:number;radius:number;angle:number}
@@ -307,6 +314,7 @@ export type GizmoShape =
   | StepShape
   | WindShape
   | PrimitiveShape
+  | InclineShape
   | ChromosomeShape
   | NerveShape
   | PendulumShape

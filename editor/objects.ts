@@ -11,6 +11,7 @@ import {makeNatural} from '../src/natural-edit'
 import {makeGlass} from '../src/glass-edit'
 import {makeWind} from '../src/wind-edit'
 import {makeGuide} from '../src/guide-edit'
+import {makeIncline} from '../src/incline-edit'
 import {makeCrystal} from '../src/crystal-edit'
 import {makeReadingStrip,makeIntervalStrip} from '../src/strip-edit'
 import {makeChromosomeSet} from '../src/chromosome-edit'
@@ -369,6 +370,8 @@ export function createObject(
       return makeWind(cx,cy,unit)
     case 'drawingGuide':
       return makeGuide(cx,cy,unit)
+    case 'inclineTrack':
+      return makeIncline(cx,cy,unit)
     case 'fieldDiagram':
       return {type:kind,x:cx,y:cy+size(38),unit:size(71),fontSize:size(18),radius:size(9),strokeWidth:size(1.2),snap:.25,
         xAxis:{min:-2.5,max:2.55,ticks:[{at:-2,label:'−2*d*'},{at:-1,label:'−*d*'},{at:0,label:'O',dx:-size(11)},{at:1,label:'*d*'},{at:2,label:'2*d*'}]},
