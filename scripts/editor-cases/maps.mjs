@@ -43,6 +43,70 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapAxes({page, get, h, drag, shot, wait}) {
+    await startMap(page, "세계 지도");
+    await choose(page, "영역 표시");
+    const sheet = await studio(page).locator(".ms-sheet").boundingBox();
+    const start = {x: sheet.x + 0.46 * sheet.width, y: sheet.y + 0.43 * sheet.height};
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    await page.mouse.move(start.x + 132, start.y + 72, {steps: 8});
+    await page.mouse.up();
+    await wait(280);
+    await result(page);
+    const m = await get();
+    await shot("map-grips-axes");
+    await drag(h("A 가로 반경"), 31, 0);
+    await drag(h("A 세로 반경"), 0, 25);
+    await page.keyboard.down("Shift");
+    await drag(h("A 영역 회전"), 55, 15);
+    await page.keyboard.up("Shift");
+    await wait(280);
+    await drag(h("A 위치"), 28, -10);
+    const n = await get();
+    const a = m.pins[0],
+      b = n.pins[0];
+    assert.ok(b.area.rx > a.area.rx && b.area.ry > a.area.ry);
+    assert.ok(b.area.angle > 0 && b.area.angle % 15 === 0);
+    assert.ok((b.lon - a.lon + 360) % 360 > 0 && (b.lon - a.lon + 360) % 360 < 45);
+    assert.ok(b.lat > a.lat);
+    await shot("map-grips-after");
+  },
+
+  async mapGrips({page, get, h, wait, drag, shot}) {
+    await startMap(page);
+    await find(page, "경북");
+    await choose(page, "기호 넣기");
+    await input(page, "축척").check();
+    await input(page, "제주도").check();
+    await wait();
+    await result(page);
+    const before = await get();
+    await shot("map-grips-before");
+    await drag(h("A 라벨"), 37, -50);
+    await h("A 라벨").dblclick();
+    const text = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    await text.fill("(나)");
+    await text.press("Control+Enter");
+    await wait();
+    await drag(h("제주도 삽도 크기"), -24, -13);
+    await drag(h("축척 위치"), 23, -23);
+    const m = await get();
+    assert.equal(m.regions[0].label, "(나)");
+    assert.ok(m.regions[0].dx > 0 && m.regions[0].dy < 0 && m.regions[0].leader);
+    assert.ok(m.insets[0].width < before.insets[0].width);
+    assert.ok(m.scaleBar.x > before.scaleBar.x);
+    await shot("map-grips-korea");
+    await drag(h("도곽 크기"), -44, -44);
+    const reduced = await get();
+    assert.ok(reduced.width < m.width);
+    assert.ok(Math.abs(reduced.width / reduced.fontSize - m.width / m.fontSize) < 0.001);
+    assert.ok(reduced.scaleBar.km === m.scaleBar.km);
+    assert.deepEqual(reduced.view, m.view);
+    await page.keyboard.press("Control+z");
+    await wait(250);
+    assert.deepEqual(await get(), m);
+  },
   async mapMobile({page, shot, get, wait}) {
     await startMap(page);
     await page.setViewportSize({width: 390, height: 802});

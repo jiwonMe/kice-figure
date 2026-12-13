@@ -324,6 +324,7 @@ export type TrajectoryShape=
   | {kind:'timeContact';angle:number;radius:number}
   | {kind:'timeVector';angle:number;length:number;auto:boolean}
 export type GizmoShape =
+  | import('../maps/map-handles').MapGripShape
   | TrajectoryShape
   | RatioGrip
   | TypeGrip

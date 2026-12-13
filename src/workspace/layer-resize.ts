@@ -1,3 +1,5 @@
+import {scaleMap} from "../maps/map-size.js";
+import type {MapObject} from "../maps/map-places.js";
 import {markPath, node, parent, type Change, type RecordNode} from "./figure-path.js";
 import {canUngroup, containsLayer} from "./layer-selection.js";
 import {layerMotion, unionBounds, type LayerBounds, type LayerBox} from "./layer-geometry.js";
@@ -93,6 +95,7 @@ function mode(m: RecordNode): SizeMode | undefined {
     return result;
   }
   if (primitive.has(m.type)) return primitiveMode(m);
+  if (m.type === "koreaMap" || m.type === "worldMap") return "uniform";
   if (!Object.hasOwn(units, m.type) || !num(m.x) || !num(m.y)) return;
   if (m.type === "glassware" && m.vessels.some((v: RecordNode) => v.contents)) return;
   if (
@@ -172,7 +175,8 @@ function changeMark(m: RecordNode, sx: number, sy: number, offset: Point) {
   } else {
     const x = tx(m.x),
       y = ty(m.y);
-    scaleNative(m, sx, sy, s);
+    if (m.type === "koreaMap" || m.type === "worldMap") Object.assign(m, scaleMap(m as MapObject, s));
+    else scaleNative(m, sx, sy, s);
     m.x = x;
     m.y = y;
   }

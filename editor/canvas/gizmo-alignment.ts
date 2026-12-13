@@ -14,6 +14,8 @@ export function dragAngle(deg: number, shift = false) {
 // at every zoom. Only parts with the same freedom of motion can align.
 function axes(s?: GizmoShape): Axis[] {
   switch (s?.kind) {
+    case 'mapGrip':
+      return ['label', 'legend', 'scale', 'inset'].includes(s.part) ? ['x', 'y'] : []
     case 'benchPart':
     case 'sliderBody':
     case 'trackTick':
@@ -74,7 +76,8 @@ function edges(s: GizmoShape, axis: Axis) {
     s.kind === 'vessel' ||
     s.kind === 'band' ||
     s.kind === 'spectrumBand' ||
-    s.kind === 'annotation'
+    s.kind === 'annotation' ||
+    s.kind === 'mapGrip'
   ) {
     if (s.kind === 'annotation' && s.angle) return [0]
     const r = (axis === 'x' ? s.width : s.height) / 2
@@ -117,6 +120,7 @@ export function alignDrag(
         const s = peer.visual
         if (!s || peer === current || s.kind !== shape.kind || exclude.includes(peer)) continue
         if (peer.showFor && !peer.showFor.includes(focusPart ?? '')) continue
+        if (s.kind === 'mapGrip' && shape.kind === 'mapGrip' && s.part !== shape.part) continue
         if (s.kind === 'flowNode' && shape.kind === 'flowNode' && s.parent !== shape.parent) continue
         if (s.kind === 'hanger' && shape.kind === 'hanger' && shape.peer) continue
         if (s.kind === 'liquidLevel' && shape.kind === 'liquidLevel' && shape.peer) {

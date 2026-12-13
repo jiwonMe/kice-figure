@@ -455,7 +455,7 @@ export function Stage({
           if (id || bulk) t.readBounds(t.bounds.current)
         }
         show(
-          bulk ? { handles: [], boxes: [] } : gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z, mapDraft?.source),
+          bulk ? { handles: [], boxes: [] } : gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z),
         )
       })
     measure()

@@ -146,7 +146,7 @@ import {
   type Update,
 } from './model'
 import { Button } from './components/ui/button'
-import { MapRegions } from './maps/MapRegions'
+import { MapLaunch, MapRegions } from './maps/MapRegions'
 import type { KoreaMapMark } from '../src/maps/korea-map'
 import { mapProjection, type WorldMapMark } from '../src/maps/world-map'
 import { circuitSheets, inlineRange, removeCircuitWire, wireParts } from '../src/circuits/circuit-sheet'
@@ -828,6 +828,7 @@ function Controls({
       <>
         <>
           <Section name="지도 투영">
+            <MapLaunch map={map} base={base} update={update} />
             <SelectControl
               label="도법"
               value={map.projection ?? 'miller'}
@@ -865,7 +866,7 @@ function Controls({
           </Section>
         </>
         <Section name="국가별 색상" open={!!map.countries?.length}>
-          <MapRegions map={map} base={base} update={update} />
+          <MapRegions map={map} base={base} update={update} launch={false} />
         </Section>
         {pins.length > 1 && (
           <Section name="이동 경로" open={!!map.routes?.length}>

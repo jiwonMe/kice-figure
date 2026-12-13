@@ -1,0 +1,99 @@
+import type { MapGripShape } from './map-handles'
+import { NodeGrip, TrackGrip } from '../canvas/GripPrimitives'
+
+export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
+  const w = s.width * z,
+    h = s.height * z,
+    turn = 'rotate(' + s.angle + ')'
+  switch (s.part) {
+    case 'label':
+    case 'scale':
+    case 'legend':
+    case 'inset': {
+      const box = { x: -w / 2, y: -h / 2, width: w, height: h }
+      const rim = s.part === 'inset'
+      return (
+        <>
+          {s.part === 'label' && (
+            <g className="part-detail">
+              <line className="part-guide" x2={-s.dx * z} y2={-s.dy * z} />
+              <circle className="part-line" cx={-s.dx * z} cy={-s.dy * z} r={3.25} />
+            </g>
+          )}
+          {rim ? (
+            <rect {...box} className="part-hit" style={{ strokeWidth: 10 }} />
+          ) : (
+            <rect
+              className="handle-target"
+              x={-Math.max(w / 2 + 2, 7)}
+              y={-Math.max(h / 2 + 1, 7)}
+              width={Math.max(w + 4, 14)}
+              height={Math.max(h + 2, 14)}
+            />
+          )}
+          <rect {...box} className="part-detail part-outline" rx={1} />
+          {s.part === 'label' ? (
+            <line x1={-w / 2} x2={w / 2} y1={h / 2} y2={h / 2} className="part-guide" />
+          ) : (
+            <path
+              d={'M' + (-w / 2 - 3) + ',' + (6 - h / 2) + 'v-9h9M' + (w / 2 + 3) + ',' + (h / 2 - 6) + 'v9h-9'}
+              className="part-line"
+              pointerEvents="none"
+            />
+          )}
+        </>
+      )
+    }
+    case 'point': {
+      const d = h ? 5 : Math.max(4, w + 2)
+      return (
+        <>
+          {h > 0 && (
+            <g transform={`translate(${s.dx * z} ${s.dy * z}) ${turn}`}>
+              <ellipse rx={w} ry={h} className="part-hit" style={{ strokeWidth: 10 }} />
+              <ellipse rx={w} ry={h} className="part-detail part-line" />
+            </g>
+          )}
+          <circle className="handle-target" r={Math.max(10, d + 1)} />
+          <circle r={d} className="part-line" />
+          <path d={`M0,${-d - 4}v4M0,${d}v4M${-d - 4},0h4M${d},0h4`} className="part-line" />
+        </>
+      )
+    }
+    case 'rx':
+    case 'ry':
+      return (
+        <g transform={turn}>
+          <line className="part-detail part-guide" x1={-w} x2={0} />
+          <TrackGrip />
+          <path className="part-line part-detail" d="M-6,-3l-3,3 3,3 M6,-3l3,3 -3,3" />
+        </g>
+      )
+    case 'rotate':
+      return (
+        <g transform={turn}>
+          <line x1={-23} className="part-guide" />
+          <circle className="handle-target" r={11} />
+          <NodeGrip r={4.3} />
+          <path d="M-5,-7A9,9 0 0 1 9,0L6,-3M9,0L12,-3" className="part-line" />
+        </g>
+      )
+    case 'km':
+      return (
+        <>
+          <rect x={-9} y={-6} width={18} height={18} className="handle-target" />
+          <path className="part-detail part-line" d={`M${-w},5v3H0V5`} />
+          <path className="control-surface" d="M0,-3L5,4L0,9L-5,4Z" />
+        </>
+      )
+    case 'frame':
+    case 'corner':
+      return (
+        <>
+          <circle r={12} className="handle-target" />
+          <path className="control-surface" d="M-10,-2H-2V-10H2V2H-10Z" />
+          <path d="M-3,7L7,-3 M2,8L8,2" className="part-line" />
+        </>
+      )
+  }
+}

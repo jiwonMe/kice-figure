@@ -1,0 +1,64 @@
+import type {MapObject} from "./map-places.js";
+
+// Only paper lengths change when sizing a finished plate. Countries, projected
+// ground coordinates, class limits, observed data and real distances must stay
+// identical. This module has no atlas imports so group sizing can use it too.
+export function scaleMap<T extends MapObject>(source: T, factor: number): T {
+  if (!(factor > 0 && Number.isFinite(factor))) throw RangeError("Invalid map scale");
+  const m = structuredClone(source);
+  const px = (n: number) => Math.round(n * factor * 1e6) / 1e6;
+  function place(q: {x: number; y: number}) {
+    q.x = px(q.x);
+    q.y = px(q.y);
+  }
+  m.width = px(m.width);
+  m.height = px(m.height);
+  m.strokeWidth = px(m.strokeWidth ?? (m.type === "worldMap" ? 0.65 : 0.7));
+  m.fontSize = px(m.fontSize ?? (m.type === "worldMap" ? 24 : 18));
+  const legend = m.classes?.legend;
+  if (legend) {
+    place(legend);
+    legend.fontSize = px(legend.fontSize ?? 13);
+  }
+  for (const r of (m.type === "worldMap" ? m.countries : m.regions) ?? []) {
+    for (const key of ["dx", "dy", "radius", "fontSize", "haloWidth", "leaderWidth"] as const)
+      if (r[key] != null) r[key] = px(r[key]);
+    if (r.leader && r.leaderWidth === undefined) r.leaderWidth = px(0.85);
+  }
+  if (m.type === "koreaMap") {
+    for (const box of m.insets ?? []) {
+      place(box);
+      box.width = px(box.width);
+      box.height = px(box.height);
+      if (box.padding != null) box.padding = px(box.padding);
+    }
+    for (const line of [m.outline, m.provinceLines])
+      if (line) {
+        line.strokeWidth = px(line.strokeWidth ?? 1.3);
+        if (line.dash) line.dash = line.dash.map(px);
+      }
+    const bar = m.scaleBar;
+    if (bar) {
+      place(bar);
+      bar.fontSize = px(bar.fontSize ?? 15);
+      bar.strokeWidth = px(bar.strokeWidth ?? 1.15);
+    }
+  } else {
+    m.equator = px(m.equator);
+    m.scale = px(m.scale);
+    for (const pin of m.pins ?? []) {
+      if (pin.dx != null) pin.dx = px(pin.dx);
+      pin.dy = px(pin.dy ?? -18);
+      if (pin.area) {
+        pin.area.rx = px(pin.area.rx);
+        pin.area.ry = px(pin.area.ry);
+        pin.strokeWidth = px(pin.strokeWidth ?? 1.8);
+      } else {
+        pin.radius = px(pin.radius ?? 5);
+        if (pin.strokeWidth != null) pin.strokeWidth = px(pin.strokeWidth);
+      }
+    }
+    for (const line of m.routes ?? []) line.strokeWidth = px(line.strokeWidth ?? 1.5);
+  }
+  return m;
+}

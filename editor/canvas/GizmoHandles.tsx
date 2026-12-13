@@ -1,3 +1,4 @@
+import {MapGrip} from '../maps/MapGrip'
 import {resolveParts,type PartPick} from './selection'
 import {northPath} from '../../src/graphics/diagram-vector'
 import {FractionGrip} from '../print/FractionGrip'
@@ -59,6 +60,7 @@ function Chevron({x=0,y=0,angle=0}:{x?:number;y?:number;angle?:number}) {
 }
 function Shape({shape,z}:{shape:GizmoShape;z:number}) {
   switch(shape.kind){
+    case 'mapGrip':return <MapGrip shape={shape} z={z}/>
     case 'bubbleTip':
       return <>
         <line x2={shape.dx*z} y2={shape.dy*z} className="part-guide"/>
@@ -604,6 +606,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
 
 function hint(shape:GizmoShape, label:string, focus?:string) {
   switch(shape.kind) {
+    case 'mapGrip':return shape.tip
     case 'bubbleTip':return shape.active?'말풍선 꼬리 끝 · 다른 변으로 끌어 방향 바꾸기':'상자 밖으로 끌어서 꼬리 표시'
     case 'bubbleBase':return '변을 따라 꼬리 시작 위치 조절'
     case 'boxRound':return '모서리 반지름 · 대각선으로 드래그'
@@ -883,6 +886,7 @@ function valueOf(s:GizmoShape,h:Handle) {
   const xy='X '+formatSize(h.x)+'   Y '+formatSize(h.y)
   const degree=(a:number)=>formatSize(a)+'°'
   switch(s.kind){
+    case 'mapGrip':return s.value
     case 'bubbleTip':return '↔ '+formatSize(-s.dx)+'  ↕ '+formatSize(-s.dy)
     case 'bubbleBase':return formatSize(s.at*100)+'%'
     case 'boxRound':return 'R '+formatSize(s.radius)

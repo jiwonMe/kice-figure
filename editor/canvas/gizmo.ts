@@ -21,8 +21,8 @@ import type { GizmoShape } from './gizmo-shapes'
 import { plotHandles } from '../charts/plot-handles'
 import { scienceKind } from '../science-catalog'
 import { scienceHandles } from '../science-handles'
-import { mapProjection, type WorldMapMark } from '../../src/maps/world-map'
-import { koreaPaths, type KoreaMapMark } from '../../src/maps/korea-map'
+import { mapHandles } from '../maps/map-handles'
+import type { MapMark } from '../maps/map-preview'
 import { layoutColumns } from '../../src/charts/table'
 import type { TableMark } from '../../src/charts/table-types'
 import type { Drawing, Scale } from '../render'
@@ -108,7 +108,6 @@ export function gizmo(
   drawing: Drawing,
   svg: SVGSVGElement,
   z: number,
-  previewSource?: Document,
 ): { handles: Handle[]; boxes: Box[]; frame?: Box } {
   const base = svg.getBoundingClientRect(),
     p = markPath(id),
@@ -210,92 +209,7 @@ export function gizmo(
     if (m.legend && num(m.legend.x) && num(m.legend.y))
       direct(m.legend.x, m.legend.y, [...p, 'legend', 'x'], [...p, 'legend', 'y'])
   }
-  if (m.type === 'koreaMap' || m.type === 'worldMap') {
-    const legend = m.classes?.legend
-    if (legend)
-      direct(
-        m.x + legend.x,
-        m.y + legend.y,
-        [...p, 'classes', 'legend', 'x'],
-        [...p, 'classes', 'legend', 'y'],
-        legend.x,
-        legend.y,
-      )
-  }
-  if (m.type === 'koreaMap') {
-    const map = m as KoreaMapMark
-    const original = previewSource ? (node(previewSource, id) as KoreaMapMark) : map
-    const paths = new Map(map.regions?.length ? koreaPaths(original).map((r) => [r.id, r]) : [])
-    const scale = Math.min(map.width / original.width, map.height / original.height)
-    map.regions?.forEach((row, i) => {
-      const position = paths.get(row.id)
-      if (!position || !row.label) return
-      const { dx = 0, dy = 0 } = row
-      direct(
-        map.x + (map.width - original.width * scale) / 2 + (position.x + dx) * scale,
-        map.y + (map.height - original.height * scale) / 2 + (position.y + dy) * scale,
-        [...p, 'regions', i, 'dx'],
-        [...p, 'regions', i, 'dy'],
-        dx,
-        dy,
-      )
-    })
-    boxes.push({ x: ox + map.x, y: oy + map.y, w: map.width, h: map.height })
-    handle(ox + map.x + map.width, oy + map.y + map.height, '크기', 'nwse-resize', (dx, dy) => [
-      [[...p, 'width'], Math.max(1, round(map.width + dx))],
-      [[...p, 'height'], Math.max(1, round(map.height + dy))],
-    ])
-    return { boxes, handles }
-  }
-  if (m.type === 'worldMap') {
-    const map = m as WorldMapMark
-    const project = mapProjection(map)
-    boxes.push({ x: ox + map.x, y: oy + map.y, w: map.width, h: map.height })
-    map.pins?.forEach((pin, i) => {
-      const [x, y] = project([pin.lon, pin.lat])!
-      if (x < 0 || y < 0 || x > map.width || y > map.height) return
-      const a = ox + map.x + x,
-        b = oy + map.y + y,
-        base = [...p, 'pins', i]
-      handle(a, b, pin.label + ' 위치', 'move', (dx, dy) => {
-        const pos = project.invert!([
-          Math.max(0, Math.min(map.width, x + dx)),
-          Math.max(0, Math.min(map.height, y + dy)),
-        ])
-        if (!pos || Math.abs(pos[1]) > 90) return []
-        return [
-          [[...base, 'lon'], round(pos[0])],
-          [[...base, 'lat'], round(pos[1])],
-        ]
-      })
-      const dx = pin.dx ?? 0,
-        dy = pin.dy ?? -18
-      if (pin.label)
-        handle(a + dx, b + dy, pin.label + ' 라벨', 'move', (u, v) => [
-          [[...base, 'dx'], round(dx + u)],
-          [[...base, 'dy'], round(dy + v)],
-        ])
-      if (pin.area) {
-        const angle = ((pin.area.angle ?? 0) * Math.PI) / 180
-        for (const key of ['rx', 'ry'] as const) {
-          const r = pin.area[key],
-            theta = angle + (key === 'ry' ? Math.PI / 2 : 0),
-            c = Math.cos(theta),
-            s = Math.sin(theta)
-          // Keep short-axis handles clear of the centre at every zoom level.
-          const distance = Math.max(r, 12 / z)
-          handle(a + distance * c, b + distance * s, '영역 반경', 'crosshair', (u, v) => [
-            [[...base, 'area', key], Math.max(1, round(r + u * c + v * s))],
-          ])
-        }
-      }
-    })
-    handle(ox + map.x + map.width, oy + map.y + map.height, '도곽 크기', 'nwse-resize', (dx, dy) => [
-      [[...p, 'width'], Math.max(1, round(map.width + dx))],
-      [[...p, 'height'], Math.max(1, round(map.height + dy))],
-    ])
-    return { boxes, handles }
-  }
+  if (m.type === 'koreaMap' || m.type === 'worldMap') return mapHandles(m as MapMark, p, ox, oy, z)
   if (m.type === 'circuit') {
     m.nodes.forEach((n: RecordNode, i: number) => {
       handle(ox + (m.x ?? 0) + n.x, oy + (m.y ?? 0) + n.y, '접속점 ' + n.id, 'move', (dx, dy) => [

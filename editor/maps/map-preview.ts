@@ -105,7 +105,6 @@ export function mapPreview(svg: SVGSVGElement, id: string, original: MapMark) {
         }
       }
       if (!overlay.parentElement) return
-      const resize = m.type === 'koreaMap' && (m.width !== original.width || m.height !== original.height)
       // Only a projection change needs a lower-resolution coastline. Pin and
       // style edits reuse the full-resolution cached geometry.
       const reproject =
@@ -118,20 +117,15 @@ export function mapPreview(svg: SVGSVGElement, id: string, original: MapMark) {
           m.equator !== original.equator ||
           m.width !== original.width ||
           m.height !== original.height)
-      const lowered =
-        resize && contents.childElementCount
-          ? undefined
-          : m.type === 'worldMap'
-            ? worldMap(m, reproject ? coarse : undefined)
-            : koreaMap(resize ? { ...m, width: original.width, height: original.height } : m)
+      const lowered = m.type === 'worldMap' ? worldMap(m, reproject ? coarse : undefined) : koreaMap(m)
       for (const el of [overlay, ...copies]) {
         attr(el, 'x', m.x)
         attr(el, 'y', m.y)
         attr(el, 'width', m.width)
         attr(el, 'height', m.height)
         el.style.overflow = m.type === 'worldMap' ? 'hidden' : 'visible'
-        attr(el, 'viewBox', `0 0 ${resize ? original.width : m.width} ${resize ? original.height : m.height}`)
-        if (lowered) paint(el.firstElementChild as SVGGElement, lowered.marks ?? [])
+        attr(el, 'viewBox', `0 0 ${m.width} ${m.height}`)
+        paint(el.firstElementChild as SVGGElement, lowered.marks ?? [])
       }
     },
   }

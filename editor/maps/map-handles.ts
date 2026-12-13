@@ -1,0 +1,187 @@
+import { koreaPaths, koreaLayout } from '../../src/maps/korea-map'
+import { insetTitle } from '../../src/maps/korea-geography'
+import { worldPaths } from '../../src/maps/world-map'
+import { labelBox, scaleBox, legendBox, mapItems, pinIndex, type MapBox } from '../../src/maps/map-labels'
+import { rowsOf, type MapPoint } from '../../src/maps/map-edit'
+import { dragMap, type MapPart } from '../../src/maps/map-drag'
+import { scaleMap } from '../../src/maps/map-size'
+import type { Path } from '../model'
+import type { Handle } from '../canvas/gizmo'
+import type { MapMark } from './map-preview'
+
+type Control = Exclude<MapPart, 'region' | 'pan' | 'background'> | 'frame'
+export type MapGripShape = {
+  kind: 'mapGrip'
+  part: Control
+  width: number
+  height: number
+  angle: number
+  value: string
+  tip: string
+  dx: number
+  dy: number
+}
+const f = (x: number) => String(Math.round(x * 100) / 100)
+const size = (b: { width: number; height: number }) => f(b.width) + ' × ' + f(b.height)
+const location = (p: MapPoint) => 'X ' + f(p.x) + '   Y ' + f(p.y)
+const center = (b: MapBox) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 })
+
+export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: number) {
+  const handles: Handle[] = []
+  const x = ox + m.x,
+    y = oy + m.y
+  const grip = (
+    part: Control,
+    id: string,
+    at: MapPoint,
+    label: string,
+    tip: string,
+    value: string,
+    detail: Partial<MapGripShape> = {},
+    cursor = 'move',
+  ) => {
+    const drag: Handle['drag'] = (dx, dy, shift, precise, alt) => {
+      if (part === 'frame') {
+        if (shift) return [[base, { ...m, width: Math.max(1, m.width + dx), height: Math.max(1, m.height + dy) }]]
+        const factor = Math.max(0.01, 1 + (dx * m.width + dy * m.height) / (m.width ** 2 + m.height ** 2))
+        return [[base, scaleMap(m, factor)]]
+      }
+      const next = dragMap(
+        m,
+        { part, id },
+        at,
+        { x: at.x + dx, y: at.y + dy },
+        [id],
+        shift,
+        alt || (part === 'km' && precise),
+      )
+      return next === m ? [] : [[base, next]]
+    }
+    handles.push({
+      x: x + at.x,
+      y: y + at.y,
+      label,
+      cursor,
+      drag,
+      ...(part === 'km' && { nudge: (dx: number, dy: number) => drag(dx || -dy, 0, false, true) }),
+      visual: { kind: 'mapGrip', part, width: 0, height: 0, angle: 0, dx: 0, dy: 0, tip, value, ...detail },
+    })
+  }
+  const legend = legendBox(m)
+  if (legend)
+    grip('legend', '', center(legend), '지도 범례', '범례를 끌어서 이동', location(legend), {
+      width: legend.width,
+      height: legend.height,
+    })
+  if (m.type === 'koreaMap') {
+    const bar = m.scaleBar,
+      rect = scaleBox(m)
+    if (rect && bar) {
+      const w = koreaLayout(m).scale * bar.km
+      grip('scale', '', center(rect), '축척 위치', '축척과 숫자를 함께 이동', location(bar), {
+        width: rect.width,
+        height: rect.height,
+      })
+      grip(
+        'km',
+        '',
+        { x: bar.x + w, y: bar.y },
+        '축척 거리',
+        '축척 거리 · Alt로 세밀하게 조절',
+        f(bar.km) + ' km',
+        { width: w },
+        'ew-resize',
+      )
+    }
+    for (const box of m.insets ?? []) {
+      const name = insetTitle[box.area] + ' 삽도'
+      grip('inset', box.area, center(box), name + ' 위치', '테두리를 끌어서 ' + name + ' 이동', location(box), {
+        width: box.width,
+        height: box.height,
+      })
+      grip(
+        'corner',
+        box.area,
+        { x: box.x + box.width, y: box.y + box.height },
+        name + ' 크기',
+        '삽도 크기 · Shift로 비율 해제',
+        size(box),
+        {},
+        'nwse-resize',
+      )
+    }
+  }
+  const rows = rowsOf(m)
+    .filter((r) => r.label)
+    .map((r) => r.id)
+  const paths = !rows.length ? [] : m.type === 'koreaMap' ? koreaPaths(m) : worldPaths(m, rows)
+  const items = mapItems(m, paths)
+  for (const { id, x, y, pin } of items)
+    if (pin) {
+      const name = pin.label || '지점 ' + (pinIndex(id) + 1)
+      const pos =
+        f(Math.abs(pin.lat)) +
+        '°' +
+        (pin.lat < 0 ? 'S' : 'N') +
+        '  ' +
+        f(Math.abs(pin.lon)) +
+        '°' +
+        (pin.lon < 0 ? 'W' : 'E')
+      const area = pin.area
+      // A centred exam letter owns the middle of a highlighted ellipse.
+      // Place its movement grip on the opposite end from the long-axis grip.
+      const angle = ((area?.angle ?? 0) * Math.PI) / 180
+      const radius = area ? Math.max(16 / z, area.rx) : 0
+      const dx = radius * Math.cos(angle),
+        dy = radius * Math.sin(angle)
+      grip('point', id, { x: x - dx, y: y - dy }, name + ' 위치', '경위도 이동 · ' + pos, pos, {
+        dx,
+        dy,
+        width: area?.rx ?? pin.radius ?? 5,
+        height: area?.ry ?? 0,
+        angle: area?.angle ?? 0,
+      })
+      if (!area) continue
+      for (const axis of ['rx', 'ry', 'rotate'] as const) {
+        const deg = (area.angle ?? 0) + (axis === 'rx' ? 0 : axis === 'ry' ? 90 : -90)
+        const a = (deg * Math.PI) / 180
+        const d = Math.max(14 / z, axis === 'rx' ? area.rx : area.ry) + (axis === 'rotate' ? 23 / z : 0)
+        const at = { x: x + d * Math.cos(a), y: y + d * Math.sin(a) }
+        const twist = axis === 'rotate'
+        grip(
+          axis,
+          id,
+          at,
+          name + (twist ? ' 영역 회전' : axis === 'rx' ? ' 가로 반경' : ' 세로 반경'),
+          twist ? '범위 회전 · Shift로 15°씩' : '타원 축을 따라 크기 조절',
+          twist ? f(area.angle ?? 0) + '°' : 'R ' + f(area[axis]),
+          { angle: deg, width: d },
+          twist ? 'grab' : 'crosshair',
+        )
+      }
+    }
+  for (const entry of items) {
+    if (!entry.row.label) continue
+    const b = labelBox(entry)
+    grip(
+      'label',
+      entry.id,
+      center(b),
+      entry.row.label + ' 라벨',
+      '끌어서 이동 · 더블클릭해 수정 · Alt 자동 지시선 끄기',
+      '↔ ' + f(entry.dx) + '  ↕ ' + f(entry.dy),
+      { width: b.width, height: b.height, dx: entry.dx, dy: entry.dy },
+    )
+  }
+  grip(
+    'frame',
+    '',
+    { x: m.width, y: m.height },
+    '도곽 크기',
+    '지도 전체 크기 · Shift로 도곽만 조절',
+    size(m),
+    {},
+    'nwse-resize',
+  )
+  return { handles, boxes: [{ x, y, w: m.width, h: m.height }] }
+}

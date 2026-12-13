@@ -15,6 +15,8 @@ import {
 import {readMapData, mapDataText, mapBreaks} from "../../src/maps/map-data.js";
 import {mapPlaces, searchPlaces} from "../../src/maps/map-places.js";
 import {labelIssues, mapItems, arrangeLabels, changeLabels, nudgeLabels} from "../../src/maps/map-labels.js";
+import {layerResize} from "../../src/workspace/layer-resize.js";
+import {scaleMap} from "../../src/maps/map-size.js";
 import {composeKorea, recomposeKorea} from "../../src/maps/map-compose.js";
 import {inBox, dragMap} from "../../src/maps/map-drag.js";
 import {legendBox, scaleBox} from "../../src/maps/map-labels.js";
@@ -196,4 +198,46 @@ test("map grips keep labels, positions, scale units and ellipse axes independent
   assert.equal(moved.pins![0].lat, 0);
   assert.ok(moved.pins![0].lon > p.lon);
   assert.deepEqual(moved.pins![0].area, p.area);
+});
+
+test("scaling a mixed group reflows paper lengths while keeping real distances and observations fixed", () => {
+  const a: KoreaMapMark = {
+    ...composeKorea(korea),
+    scaleBar: defaultBar(korea),
+    classes: {breaks: [12], colors: ["white", "gray"], legend: {x: 2, y: 5}},
+    regions: [{id: "11", label: "A", dx: 8, value: 15}],
+  };
+  const b: WorldMapMark = {
+    ...world,
+    x: 340,
+    y: 5,
+    pins: [{lon: 150, lat: 8, label: "P", area: {rx: 10, ry: 20, angle: 34}}],
+  };
+  const group = layerResize(
+    {marks: [a, b]},
+    ["0", "1"],
+    new Map([
+      ["0", {x: 0, y: 0, w: 340, h: 300}],
+      ["1", {x: 340, y: 5, w: 440, h: 222}],
+    ]),
+  )!;
+  assert.ok(group.uniform);
+  const [[, ra], [, rb]] = group.apply({x: 10, y: 20, w: 390, h: 150});
+  const ka = ra as KoreaMapMark,
+    wb = rb as WorldMapMark;
+  assert.deepEqual([ka.x, ka.y, wb.x, wb.y], [10, 20, 180, 22.5]);
+  assert.deepEqual(ka.view, a.view);
+  assert.equal(ka.scaleBar?.km, a.scaleBar?.km);
+  assert.equal(ka.classes?.legend?.y, 2.5);
+  assert.equal(ka.regions?.[0].value, 15);
+  assert.equal(ka.regions?.[0].dx, 4);
+  assert.deepEqual(wb.pins?.[0].area, {rx: 5, ry: 10, angle: 34});
+  assert.deepEqual(wb.pins?.[0].lon, b.pins?.[0].lon);
+  const old = mapProjection(b)([150, 8])!;
+  assert.deepEqual(
+    mapProjection(wb)([150, 8])!,
+    old.map((x) => x / 2),
+  );
+  assert.deepEqual(wb, {...scaleMap(b, 0.5), x: 180, y: 22.5});
+  assert.equal(b.pins![0].area!.ry, 20);
 });

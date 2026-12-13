@@ -37,8 +37,19 @@ function NumberField({ label, value, change }: { label: string; value: number; c
     </label>
   )
 }
-export function MapRegions({ map, base, update }: Props) {
+export function MapLaunch({ map, base, update }: Props) {
   const maps = useMaps()
+  return (
+    <>
+      <Button size="sm" className="w-full" onClick={() => maps.edit(map, base, update)}>
+        <MapPinned />
+        지도 편집
+      </Button>
+      <small className="text-muted-foreground">지도를 더블클릭해 지역 선택 · 기호 배치 · 음영 지정</small>
+    </>
+  )
+}
+export function MapRegions({ map, base, update, launch = true }: Props & { launch?: boolean }) {
   const korea = map.type === 'koreaMap'
   const regions = korea ? koreaRegions(map) : countries
   const rows = (korea ? map.regions : map.countries) ?? []
@@ -67,11 +78,7 @@ export function MapRegions({ map, base, update }: Props) {
   }
   return (
     <>
-      <Button size="sm" className="w-full" onClick={() => maps.edit(map, base, update)}>
-        <MapPinned />
-        지도 편집
-      </Button>
-      <small className="text-muted-foreground">지도를 더블클릭해 지역 선택 · 기호 배치 · 음영 지정</small>
+      {launch && <MapLaunch map={map} base={base} update={update} />}
       {korea && (
         <>
           <select
