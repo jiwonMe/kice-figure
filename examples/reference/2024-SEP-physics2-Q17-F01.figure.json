@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 573, "height": 426},
+  "description": "2024-SEP-physics2-Q17-F01 · 등속도 구간과 등가속도 구간을 지나는 물체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 318.82,
+      "y": 239.13,
+      "xAxis": {
+        "max": 1.8558118,
+        "unit": 130.94,
+        "min": -2.3545135,
+        "ticks": [{"at": -2, "label": {"text": "−2*L*", "dx": -7, "dy": 26, "fontSize": 28.847}, "length": 0}],
+        "title": {"text": "*x*", "dx": -7, "dy": 10, "fontSize": 27.778},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.13
+      },
+      "yAxis": {
+        "max": 1.7176569,
+        "unit": 130.94,
+        "min": -1.3592485,
+        "ticks": [
+          {"at": 1, "label": {"text": "*L*", "dx": -16, "dy": -11, "fontSize": 27.778}},
+          {"at": -1, "label": {"text": "−*L*", "dx": -26, "dy": 1, "fontSize": 28.313}}
+        ],
+        "title": {"text": "*y*", "dx": -14, "dy": 4, "fontSize": 28.313},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.13
+      },
+      "series": [],
+      "origin": {"text": "0", "dx": -14, "dy": 15, "fontSize": 27.778},
+      "bands": [
+        {"start": -2.354, "end": 0, "fill": "#e5e5e5", "lo": 0, "hi": 1.56, "axis": "x"},
+        {"start": 0, "end": 1.722, "fill": "#cbcbcb", "lo": -1.36, "hi": 1.56, "axis": "x"}
+      ],
+      "fontSize": 26.71,
+      "strokeWidth": 1.13
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "등속도 구간과 등가속도 구간을 지나는 물체",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 57.02, "y": 239.13},
+          "end": {"x": 318.82, "y": 108.2},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.46,2.88],
+          "strokeWidth": 2.22
+        },
+        {
+          "id": "B",
+          "start": {"x": 318.82, "y": 108.2},
+          "end": {"x": 318.82, "y": 370.09},
+          "rise": 99.48,
+          "sway": 65.89,
+          "dash": [4.43,2.9],
+          "strokeWidth": 2.21
+        }
+      ],
+      "points": [
+        {"arc": "A", "at": 0, "kind": "ghost", "radius": 10.03, "strokeWidth": 1.14, "dash": [5.24,2.39]},
+        {"arc": "A", "at": 0.606, "kind": "direction", "radius": 6.59},
+        {"arc": "B", "at": 0.59, "kind": "direction", "radius": 6.5},
+        {"arc": "B", "at": 0.8588, "kind": "outline", "radius": 10.08, "strokeWidth": 1.12},
+        {"arc": "B", "at": 0.918, "kind": "direction", "radius": 6.53}
+      ],
+      "annotations": [
+        {"x": 90.78, "y": 63.24, "text": "등속도 운동", "fontSize": 24.56},
+        {"x": 89.12, "y": 96.52, "text": "영역 Ⅰ", "fontSize": 24.097},
+        {"x": 451.3, "y": 63.46, "text": "등가속도 운동", "fontSize": 24.507},
+        {"x": 449.73, "y": 96.37, "text": "영역 Ⅱ", "fontSize": 24.097}
+      ]
+    }
+  ]
+}

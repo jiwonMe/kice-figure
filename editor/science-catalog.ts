@@ -54,7 +54,7 @@ export function scienceKind(type: unknown): type is ScienceKind {
 }
 
 export type FigureFormat = ScienceKind | 'circuit' | 'geographic'
-type Layer = { type: string; locked?: boolean; marks?: Layer[] }
+type Layer = { type: string; locked?: boolean; marks?: Layer[]; series?: unknown }
 function category(type: string): FigureFormat | undefined {
   if (type === 'worldMap' || type === 'koreaMap') return 'geographic'
   if (type === 'circuit' || scienceKind(type)) return type
@@ -64,16 +64,22 @@ function category(type: string): FigureFormat | undefined {
 // Keep all formats searchable without making their paint order the primary label.
 export function figureFormats(marks: Layer[]) {
   const all = new Set<FigureFormat>()
+  let hasSeries = false
   function collect(list: Layer[]) {
     for (const m of list) {
       const f = category(m.type)
       if (f) all.add(f)
+      if (m.type === 'signalPlot' && Array.isArray(m.series) && m.series.length) hasSeries = true
       if (m.type === 'group') collect(m.marks ?? [])
     }
   }
   collect(marks)
   const accessory = (f: FigureFormat) =>
-    f === 'drawingGuide' || f === 'symbolLegend' ? 2 : f === 'contourDrawing' ? 1 : 0
+    f === 'drawingGuide' || f === 'symbolLegend'
+      ? 2
+      : f === 'contourDrawing' || (f === 'signalPlot' && !hasSeries)
+        ? 1
+        : 0
   return [...all].sort((a, b) => accessory(a) - accessory(b))
 }
 

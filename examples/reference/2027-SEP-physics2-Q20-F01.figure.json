@@ -1,0 +1,130 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 858, "height": 318},
+  "description": "2027-SEP-physics2-Q20-F01 · 서로 다른 방향에서 한 지점으로 진행하는 두 물체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 268.76,
+      "y": 249.96,
+      "xAxis": {
+        "max": 8.7568058,
+        "unit": 66.12,
+        "min": -3.9189353,
+        "ticks": [
+          {"at": -3, "label": {"text": "−3*d*", "dx": -10.03, "dy": 17.1, "fontSize": 28.847}, "length": 0},
+          {"at": 1, "label": {"text": "*d*", "dx": 0, "dy": 16.17, "fontSize": 28.847}, "length": 0},
+          {"at": 7.854, "label": {"text": "*x*_0", "dx": 0, "dy": 15.1, "fontSize": 28.046}, "length": 0}
+        ],
+        "title": {"text": "*x*", "dx": -8, "dy": 12, "fontSize": 28.313},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.32
+      },
+      "yAxis": {
+        "max": 3.6186842,
+        "unit": 65.51,
+        "min": -0.8986414,
+        "ticks": [{"at": 2, "label": {"text": "2*d*", "dx": -20.5, "dy": -10.31, "fontSize": 28.847}, "length": 0}],
+        "title": {"text": "*y*", "dx": -13, "dy": 3, "fontSize": 27.511},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.32
+      },
+      "series": [],
+      "origin": {"text": "O", "dx": -16.64, "dy": 17.51, "fontSize": 27.244},
+      "fontSize": 26.71,
+      "strokeWidth": 1.32
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 334.94, "y": 118.99}, "to": {"x": 334.94, "y": 249.96}, "strokeWidth": 1.21, "dash": [3.76,2.32]},
+        {"from": {"x": 268.76, "y": 118.99}, "to": {"x": 334.94, "y": 118.99}, "strokeWidth": 1.18, "dash": [3.73,2.34]}
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "서로 다른 방향에서 한 지점으로 진행하는 두 물체",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 268.76, "y": 249.96},
+          "end": {"x": 70.43, "y": 249.96},
+          "rise": 147.33,
+          "sway": 149.42,
+          "dash": [5.83,3.04],
+          "strokeWidth": 1.19
+        },
+        {
+          "id": "B",
+          "start": {"x": 788.19, "y": 249.96},
+          "end": {"x": 70.43, "y": 249.96},
+          "rise": 66.09,
+          "sway": 67.34,
+          "dash": [7.9,2.79],
+          "strokeWidth": 1.21
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 7.34,
+          "strokeWidth": 1.01,
+          "vector": {
+            "length": 32.72,
+            "label": {"text": "*v*", "dx": 8.93, "dy": 5.54, "fontSize": 26.383},
+            "gap": 4.02,
+            "strokeWidth": 2.5,
+            "headLength": 11.36,
+            "headWidth": 9.27,
+            "angle": 55.61
+          },
+          "dash": [4.78,2.45]
+        },
+        {
+          "arc": "A",
+          "at": 0.3333,
+          "kind": "ball",
+          "radius": 7.63,
+          "label": {"text": "A", "dx": 21.27, "dy": 0.68, "fontSize": 27.982},
+          "strokeWidth": 0.96,
+          "vector": {"length": 33.93, "gap": 3.59, "strokeWidth": 2.62, "headLength": 11.68, "headWidth": 9.68, "angle": 90}
+        },
+        {"arc": "A", "at": 0.856, "kind": "direction", "radius": 6.49},
+        {"arc": "A", "at": 1, "kind": "dot", "radius": 4.35},
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "ball",
+          "radius": 7.67,
+          "label": {"text": "B", "dx": 15.91, "dy": -18.88, "fontSize": 27.982},
+          "strokeWidth": 1.03,
+          "vector": {
+            "length": 34.1,
+            "label": {"text": "*v*", "dx": 9, "dy": -13.09},
+            "gap": 3.48,
+            "strokeWidth": 2.51,
+            "headLength": 12.19,
+            "headWidth": 9.64,
+            "angle": 151.21
+          }
+        },
+        {"arc": "B", "at": 0.5, "kind": "direction", "radius": 6.56}
+      ]
+    }
+  ]
+}

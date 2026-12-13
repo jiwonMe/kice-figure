@@ -1,0 +1,162 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 513, "height": 273},
+  "description": "2026-JUN-physics2-Q16-F01 · 수직으로 출발해 경계에서 수평으로 진행하는 물체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 150.77,
+      "y": 186.44,
+      "xAxis": {
+        "max": 3.9329678,
+        "unit": 89.36,
+        "min": -1.5928827,
+        "ticks": [
+          {"at": -1, "label": {"text": "−*d*", "dx": -1, "dy": 21.41, "fontSize": 26.977}, "length": 0},
+          {"at": 3, "label": {"text": "3*d*", "dx": 20.57, "dy": 16.67, "fontSize": 28.847}, "length": 0}
+        ],
+        "title": {"text": "*x*", "dx": -6, "dy": 12, "fontSize": 27.244},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.06
+      },
+      "yAxis": {
+        "max": 1.9211056,
+        "unit": 89.36,
+        "min": -0.8707475,
+        "ticks": [{"at": 1, "label": {"text": "*d*", "dx": 13.51, "dy": -16.34, "fontSize": 28.313}, "length": 0}],
+        "title": {"text": "*y*", "dx": -15, "dy": 3, "fontSize": 27.778},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.06
+      },
+      "series": [],
+      "origin": {"text": "O", "dx": -14.17, "dy": 16.83, "fontSize": 27.778},
+      "bands": [
+        {
+          "start": -1.5,
+          "end": 0,
+          "fill": "#d9d9d9",
+          "lo": -0.77,
+          "hi": 1.505,
+          "label": {"text": "영역 Ⅰ", "dx": -23, "dy": -83, "fontSize": 23.3},
+          "axis": "x"
+        },
+        {
+          "start": 0,
+          "end": 3.591,
+          "fill": "#bfbfbf",
+          "lo": -0.77,
+          "hi": 1.505,
+          "label": {"text": "영역 Ⅱ", "dx": 63, "dy": -83, "fontSize": 23.766},
+          "axis": "x"
+        }
+      ],
+      "fontSize": 26.71,
+      "strokeWidth": 1.06
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "angles": [
+        {
+          "vertex": {"x": 61.47, "y": 186.44},
+          "from": {"x": 150.77, "y": 186.44},
+          "to": {"x": 61.47, "y": 143},
+          "radius": 11.03,
+          "square": true,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 150.77, "y": 97.04},
+          "from": {"x": 150.77, "y": 186.44},
+          "to": {"x": 419.26, "y": 97},
+          "radius": 11.09,
+          "square": true,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 419.26, "y": 186.44},
+          "from": {"x": 150.77, "y": 186.44},
+          "to": {"x": 419.26, "y": 231},
+          "radius": 11.26,
+          "square": true,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "수직으로 출발해 경계에서 수평으로 진행하는 물체",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 61.47, "y": 186.44},
+          "end": {"x": 150.77, "y": 97.04},
+          "rise": 0,
+          "mode": "verticalToLevel",
+          "dash": [4.48,3.01],
+          "strokeWidth": 0.94
+        },
+        {
+          "id": "B",
+          "start": {"x": 150.77, "y": 97.04},
+          "end": {"x": 419.26, "y": 186.44},
+          "rise": 0,
+          "mode": "levelToVertical",
+          "dash": [4.45,3.01],
+          "strokeWidth": 0.94
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 7.76,
+          "label": {"text": "p", "dx": -14.92, "dy": -19.51, "fontSize": 26.916},
+          "strokeWidth": 0.97,
+          "vector": {
+            "length": 32.3,
+            "label": {"text": "*v*_0", "dx": -4.27, "dy": -36.14, "fontSize": 28.249},
+            "gap": 4.21,
+            "strokeWidth": 1.83,
+            "headLength": 12.87,
+            "headWidth": 8.67
+          },
+          "center": 2.65
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "ghost",
+          "radius": 7.63,
+          "label": {"text": "q", "dx": -14.05, "dy": -23.42, "fontSize": 27.183},
+          "strokeWidth": 0.98,
+          "center": 2.66
+        },
+        {"arc": "B", "at": 0.073, "kind": "direction", "radius": 6.23},
+        {
+          "arc": "B",
+          "at": 1,
+          "kind": "outline",
+          "radius": 7.8,
+          "label": {"text": "r", "dx": 13.78, "dy": -15.46, "fontSize": 28.782},
+          "strokeWidth": 1.07,
+          "vector": {"length": 31.12, "gap": 2.73, "strokeWidth": 1.72, "headLength": 12.87, "headWidth": 8.63},
+          "center": 2.59
+        }
+      ]
+    }
+  ]
+}

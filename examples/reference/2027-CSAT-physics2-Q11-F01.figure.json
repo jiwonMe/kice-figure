@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 399, "height": 186},
+  "description": "2027-CSAT-physics2-Q11-F01 · 두 물체가 축 위의 같은 점에 도착하는 경로",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 279.07,
+      "y": 133.23,
+      "xAxis": {
+        "max": 1.4765768,
+        "unit": 76.42,
+        "min": -3.5255169,
+        "ticks": [
+          {"at": -3, "label": {"text": "−3*d*", "dx": -1, "dy": 24.6, "fontSize": 28.313}},
+          {"at": -2, "label": {"text": "−2*d*", "dx": -1, "dy": 24.65, "fontSize": 28.313}},
+          {"at": -1, "label": {"text": "−*d*", "dx": -1, "dy": 23.64, "fontSize": 28.313}},
+          {"at": 1, "label": {"text": "*d*", "dx": 0, "dy": 24.6, "fontSize": 28.313}}
+        ],
+        "title": {"text": "*x*", "dx": -10, "dy": 11, "fontSize": 27.778},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.13
+      },
+      "yAxis": {
+        "max": 1.6027218,
+        "unit": 76.42,
+        "min": -0.530882,
+        "title": {"text": "*y*", "dx": -14, "dy": 3, "fontSize": 28.313},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.13
+      },
+      "series": [],
+      "origin": {"text": "O", "dx": -14.66, "dy": 17.62, "fontSize": 28.046},
+      "fontSize": 26.71,
+      "strokeWidth": 1.13
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "두 물체가 축 위의 같은 점에 도착하는 경로",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 49.94, "y": 133.23},
+          "end": {"x": 355.6, "y": 133.23},
+          "rise": 76.66,
+          "mode": "verticalStart",
+          "dash": [5.9,3.38],
+          "strokeWidth": 1.17
+        },
+        {
+          "id": "B",
+          "start": {"x": 126.29, "y": 133.23},
+          "end": {"x": 355.6, "y": 133.23},
+          "rise": 73.52,
+          "sway": -74.62,
+          "dash": [5.93,3.41],
+          "strokeWidth": 1.13
+        }
+      ],
+      "points": [
+        {"arc": "A", "at": 0, "kind": "dot", "radius": 4.57, "label": {"text": "p", "dx": 14.63, "dy": -18.49}},
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "dot",
+          "radius": 4.47,
+          "label": {"text": "q", "dx": 8.97, "dy": -18.54, "fontSize": 28.249}
+        },
+        {
+          "arc": "B",
+          "at": 1,
+          "kind": "dot",
+          "radius": 4.48,
+          "label": {"text": "r", "dx": 6.01, "dy": -18.33, "fontSize": 27.982}
+        },
+        {
+          "arc": "A",
+          "at": 0.223,
+          "kind": "ball",
+          "radius": 8.23,
+          "label": {"text": "A", "dx": -19.98, "dy": -4.38, "fontSize": 28.782},
+          "strokeWidth": 1.03
+        },
+        {
+          "arc": "B",
+          "at": 0.153,
+          "kind": "ball",
+          "radius": 8.31,
+          "label": {"text": "B", "dx": -9.31, "dy": -18.7, "fontSize": 27.982},
+          "strokeWidth": 1.03
+        },
+        {"arc": "A", "at": 0.363, "kind": "direction", "radius": 5.44},
+        {"arc": "B", "at": 0.35, "kind": "direction", "radius": 5.38}
+      ],
+      "annotations": [
+        {"x": 80.88, "y": 92.29, "text": "*m*", "fontSize": 28.726},
+        {"x": 154.32, "y": 93.58, "text": "2*m*", "fontSize": 29.268}
+      ]
+    }
+  ]
+}

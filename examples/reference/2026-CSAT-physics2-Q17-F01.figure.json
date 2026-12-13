@@ -1,0 +1,151 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 693, "height": 240},
+  "description": "2026-CSAT-physics2-Q17-F01 · 두 영역에서 방향이 바뀌는 물체의 네 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 51.67,
+      "y": 121.12,
+      "xAxis": {
+        "max": 5.097557,
+        "unit": 124.03,
+        "min": -0.3489478,
+        "ticks": [
+          {"at": 1, "label": {"text": "*L*", "dx": 3.34, "dy": 21.09, "fontSize": 26.176}},
+          {"at": 2},
+          {"at": 3},
+          {"at": 4, "label": {"text": "4*L*", "dx": 1, "dy": 21.14, "fontSize": 27.511}}
+        ],
+        "title": {"text": "*x*", "dx": -8, "dy": 11, "fontSize": 28.847},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.13
+      },
+      "yAxis": {
+        "max": 0.8847053,
+        "unit": 124.03,
+        "min": -0.8781746,
+        "title": {"text": "*y*", "dx": -12, "dy": 3, "fontSize": 28.847},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.13
+      },
+      "series": [],
+      "origin": {"text": "O", "dx": -15.44, "dy": 16.08, "fontSize": 27.778},
+      "bands": [{"start": -0.349, "end": 5.1, "fill": "#e5e5e5", "lo": -0.881, "hi": 0, "axis": "x"}],
+      "fontSize": 26.71,
+      "strokeWidth": 1.13
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 79.32, "y": 114.95}, "to": {"x": 97.28, "y": 111.49}, "strokeWidth": 0.88},
+        {"from": {"x": 581.79, "y": 118.15}, "to": {"x": 607.27, "y": 114.69}, "strokeWidth": 0.88}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 51.67, "y": 121.12},
+          "from": {"x": 88, "y": 121.12},
+          "to": {"x": 97, "y": 94.74},
+          "radius": 28.36,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 547.75, "y": 121.12},
+          "from": {"x": 582, "y": 121.12},
+          "to": {"x": 603, "y": 107},
+          "radius": 33.68,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "두 영역에서 방향이 바뀌는 물체의 네 위치",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 51.67, "y": 121.12},
+          "end": {"x": 175.84, "y": 121.12},
+          "rise": 53.7,
+          "sway": 62.19,
+          "dash": [5.88,3.25],
+          "strokeWidth": 1.23
+        },
+        {
+          "id": "B",
+          "start": {"x": 175.84, "y": 121.12},
+          "end": {"x": 547.75, "y": 121.12},
+          "rise": -66.62,
+          "sway": -130.15,
+          "dash": [5.85,3.28],
+          "strokeWidth": 1.22
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 6.79,
+          "strokeWidth": 1.09,
+          "vector": {
+            "length": 45.95,
+            "label": {"text": "*v*", "dx": -11.67, "dy": -10.65, "fontSize": 28.249},
+            "gap": 2.31,
+            "strokeWidth": 2.28,
+            "headLength": 15.76,
+            "headWidth": 11.37,
+            "angle": 30
+          },
+          "dash": [4.5,2.13]
+        },
+        {
+          "arc": "A",
+          "at": "peak",
+          "kind": "dot",
+          "radius": 4.42,
+          "label": {"text": "p", "dx": -0.8, "dy": -22.45, "fontSize": 27.982}
+        },
+        {"arc": "A", "at": 1, "kind": "dot", "radius": 4.34, "label": {"text": "q", "dx": -8, "dy": -22.1, "fontSize": 27.982}},
+        {
+          "arc": "B",
+          "at": 0.5,
+          "kind": "dot",
+          "radius": 4.38,
+          "label": {"text": "r", "dx": -1, "dy": 14.11, "fontSize": 27.183}
+        },
+        {
+          "arc": "B",
+          "at": 1,
+          "kind": "outline",
+          "radius": 6.73,
+          "label": {"text": "s", "dx": 0, "dy": -22.7, "fontSize": 28.782},
+          "strokeWidth": 1.14,
+          "vector": {"length": 45.47, "gap": 3.21, "strokeWidth": 2.3, "headLength": 15.71, "headWidth": 11.1, "angle": 15.83},
+          "center": 4.47
+        }
+      ],
+      "annotations": [
+        {"x": 119.92, "y": 106.82, "text": "30°", "fontSize": 29.268},
+        {"x": 616.73, "y": 109.17, "text": "*θ*", "fontSize": 27.913},
+        {"x": 555.33, "y": 43.95, "text": "영역 Ⅰ", "fontSize": 24.071},
+        {"x": 556.03, "y": 194.11, "text": "영역 Ⅱ", "fontSize": 24.719}
+      ]
+    }
+  ]
+}

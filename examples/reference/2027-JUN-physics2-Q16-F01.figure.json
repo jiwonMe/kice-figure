@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 378, "height": 369},
+  "description": "2027-JUN-physics2-Q16-F01 · 수직으로 발사한 A와 수평으로 발사한 B가 만나는 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 47.13,
+      "y": 326.03,
+      "xAxis": {
+        "max": 5.1796281,
+        "unit": 61.85,
+        "min": 0,
+        "ticks": [
+          {"at": 2, "label": {"text": "2*L*", "dx": 1, "dy": 16.5, "fontSize": 28.847}, "length": 0},
+          {"at": 4, "label": {"text": "4*L*", "dx": 2.1, "dy": 16.53, "fontSize": 28.847}, "length": 0}
+        ],
+        "title": {"text": "*x*", "dx": -7, "dy": 13, "fontSize": 27.244},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.11
+      },
+      "yAxis": {
+        "max": 5.1123686,
+        "unit": 61.85,
+        "min": 0,
+        "ticks": [
+          {"at": 3, "label": {"text": "3*L*", "dx": -20.82, "dy": 1.7, "fontSize": 28.313}, "length": 0},
+          {"at": 4, "label": {"text": "4*L*", "dx": -20.82, "dy": -0.29, "fontSize": 28.847}, "length": 0}
+        ],
+        "title": {"text": "*y*", "dx": -16, "dy": 4, "fontSize": 28.313},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.11
+      },
+      "series": [],
+      "origin": {"text": "O", "dx": -16.6, "dy": 16.51, "fontSize": 27.511},
+      "fontSize": 26.71,
+      "strokeWidth": 1.11
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 170.86, "y": 140.41}, "to": {"x": 170.86, "y": 326.03}, "strokeWidth": 0.87, "dash": [4.4,3.14]},
+        {"from": {"x": 294.44, "y": 78.36}, "to": {"x": 294.44, "y": 326.03}, "strokeWidth": 0.87, "dash": [4.4,3.14]},
+        {"from": {"x": 47.13, "y": 140.41}, "to": {"x": 170.86, "y": 140.41}, "strokeWidth": 0.87, "dash": [4.44,3.1]},
+        {"from": {"x": 47.13, "y": 78.36}, "to": {"x": 294.44, "y": 78.36}, "strokeWidth": 0.87, "dash": [4.44,3.1]}
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "수직으로 발사한 A와 수평으로 발사한 B가 만나는 위치",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 47.13, "y": 326.03},
+          "end": {"x": 170.86, "y": 140.41},
+          "rise": 15.95,
+          "mode": "verticalStart",
+          "dash": [9.14,4.16],
+          "strokeWidth": 1.24
+        },
+        {
+          "id": "B",
+          "start": {"x": 294.44, "y": 78.36},
+          "end": {"x": 170.86, "y": 140.41},
+          "rise": 0,
+          "mode": "levelToVertical",
+          "dash": [9.03,4.03],
+          "strokeWidth": 1.21
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 7.91,
+          "label": {"text": "A", "dx": 19.25, "dy": -18.4, "fontSize": 28.782},
+          "strokeWidth": 1.14,
+          "vector": {
+            "length": 41.29,
+            "label": {"text": "*v*", "dx": -15.26, "dy": -9.27, "fontSize": 28.249},
+            "gap": 2.22,
+            "strokeWidth": 2.53,
+            "headLength": 12.68,
+            "headWidth": 9.73
+          },
+          "dash": [3.72,2.09],
+          "center": 4.29
+        },
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 7.89,
+          "label": {"text": "B", "dx": -0.17, "dy": -25.05, "fontSize": 28.782},
+          "strokeWidth": 1.07,
+          "vector": {
+            "length": 42.83,
+            "label": {"text": "*v*", "dx": -3.63, "dy": -20.16, "fontSize": 28.249},
+            "gap": 2.97,
+            "strokeWidth": 2.62,
+            "headLength": 12.55,
+            "headWidth": 9.74
+          },
+          "dash": [3.72,2.09],
+          "center": 4.28
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "outline",
+          "radius": 7.95,
+          "label": {"text": "q", "dx": -15.71, "dy": -22.76, "fontSize": 27.183},
+          "strokeWidth": 1.07,
+          "center": 4.3
+        }
+      ],
+      "annotations": [{"x": 314.14, "y": 74.45, "text": "p", "fontSize": 27.1}]
+    }
+  ]
+}

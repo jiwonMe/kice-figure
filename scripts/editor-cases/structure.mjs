@@ -64,6 +64,13 @@ export default {
     await wait();
     assert.equal(await selection(), String(layer));
     assert.deepEqual(await json(), after);
+    const withAxes = "2027-JUN-physics2-Q16-F01";
+    await open("JSON", withAxes);
+    const axes = (await json()).marks;
+    assert.equal(axes[0].type, "signalPlot");
+    assert.equal(axes[Number(await selection())].type, "trajectory");
+    await open("파형과 구간별 그래프", withAxes);
+    assert.equal(await selection(), "0");
   },
   async trajectory({page, get, drag, h, wait, shot, pick, fresh, insert}) {
     const b = await page.locator(".drawing>svg").boundingBox();
