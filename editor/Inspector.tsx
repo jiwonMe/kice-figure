@@ -89,7 +89,8 @@ import { PedigreeControls } from './PedigreeControls'
 import type { FigureMark } from '../src/types'
 import type { PedigreeMark } from '../src/pedigree'
 import { useLayoutEffect, useState } from 'react'
-import { ColorControl, SelectControl, Slider, Toggle } from 'dialkit'
+import { SelectControl, Slider, Toggle } from 'dialkit'
+import {PaintField} from './PaintField'
 import {
   Cable,
   Ellipsis,
@@ -269,6 +270,8 @@ function range(key: string, v: number): [number, number, number] {
   if (key === 'lineWidth' || key === 'longWidth') return [Math.min(0.1, v), Math.max(8, Math.ceil(v)), 0.1]
   if (/opacity/i.test(key) || ['paddingInner', 'paddingOuter'].includes(key)) return [0, Math.max(v, 1), 0.01]
   if (/angle/i.test(key)) return [-360, 360, 0.1]
+  if (['x','y','x2','y2','xc','yc'].includes(key))return [-100000,100000,.1]
+  if (['width','height'].includes(key))return [0.1,100000,.1]
   const min = /width|height|size|radius|spacing|step/i.test(key) ? 0 : -Math.max(100, Math.ceil(Math.abs(v)))
   const max = /strokeWidth/i.test(key) ? 5 : /size|gap|spacing/i.test(key) ? 64 : 300
   return [Math.min(min, v), Math.max(max, Math.ceil(v * 1.5)), Number.isInteger(v) && v >= 10 ? 0.1 : 0.01]
@@ -293,30 +296,14 @@ function Field({
   const value: unknown = at(doc, path) ?? fallback
   const change = (v: unknown) => update([[path, v]], JSON.stringify(path))
   if (typeof value === 'number') {
-    return <Numeric name={name} value={value} bounds={bounds ?? range(field, value)} change={change} />
+    return <Numeric name={name} value={value} bounds={bounds ?? range(field, value)}
+      change={(v,key) => update([[path,v]],key??JSON.stringify(path))}/>
   }
   if (typeof value === 'boolean') return <Toggle label={name} checked={value} onChange={change} />
   if (typeof value === 'string') {
     if (value.startsWith('data:image/')) return null
-    if (
-      /(fill|stroke|color|background)$/i.test(field) &&
-      (/^#([\da-f]{3}|[\da-f]{6}|[\da-f]{8})$/i.test(value) || ['black', 'white'].includes(value))
-    ) {
-      const hex =
-        value === 'black'
-          ? '#000000'
-          : value === 'white'
-            ? '#ffffff'
-            : value.length === 4
-              ? '#' +
-                value
-                  .slice(1)
-                  .split('')
-                  .map((c) => c + c)
-                  .join('')
-              : value
-      return <ColorControl label={name} value={hex} onChange={change} />
-    }
+    if (/(fill|stroke|color|background)$/i.test(field))
+      return <PaintField name={name} value={value} change={(v,key) => update([[path,v]],key??JSON.stringify(path))}/>
     const opts =
       field === 'orient' && ['vertical', 'horizontal'].includes(value)
         ? ['vertical', 'horizontal']

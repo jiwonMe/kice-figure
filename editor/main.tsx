@@ -296,7 +296,7 @@ function App() {
         inserting ||
         library ||
         code !== undefined ||
-        document.querySelector('[role=menu]') ||
+        document.querySelector('[role=menu],[role=dialog]') ||
         (e.target as Element).closest('input,textarea,select,[contenteditable=true],[role=slider]')
       )
         return

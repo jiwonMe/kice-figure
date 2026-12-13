@@ -1,5 +1,7 @@
 import { useRef, useEffect, useState, type ReactNode } from 'react'
-import { Slider, TextControl } from 'dialkit'
+import { TextControl } from 'dialkit'
+import { numericExpression } from '../src/numeric-expression'
+import './property.css'
 import { ChevronDown } from 'lucide-react'
 
 export function Section({ name, children, open = true }: { name: string; children: ReactNode; open?: boolean }) {
@@ -54,6 +56,22 @@ export function InspectorText({
     </div>
   )
 }
+const shortName = (name: string) => {
+  if (['가로 크기', '너비', '폭'].includes(name)) return 'W'
+  if (['세로 크기', '높이'].includes(name)) return 'H'
+  if (['가로 이동', '세로 이동'].includes(name)) return name === '가로 이동' ? 'ΔX' : 'ΔY'
+  if (/(^| )[XY]$/.test(name)) return name.slice(-1)
+  return name
+}
+type Scrub = {
+  x: number
+  start: number
+  range: [number, number, number]
+  moved: boolean
+  last: number
+  key: string
+}
+
 export function Numeric({
   value,
   name,
@@ -63,36 +81,147 @@ export function Numeric({
   value: number
   name: string
   bounds: [number, number, number]
-  change: (v: number) => void
+  change: (v: number, key?: string) => void
 }) {
-  // Do not change the mapping under the pointer during a slider drag.
-  const [frozen, freeze] = useState<typeof bounds>()
+  const [draft, setDraft] = useState<string>()
+  const [moving, drag] = useState(false)
+  const input = useRef<HTMLInputElement>(null),
+    scrub = useRef<Scrub | null>(null),
+    revert = useRef(false)
+  const live = useRef(change)
+  live.current = change
+  const compact = shortName(name)
+  const [lo, hi, step] = scrub.current?.range ?? bounds
+  const clamp = (v: number) => {
+    // Inspector precision can exceed the gesture step for imported data.
+    const rounded = step >= 1 ? Math.round(v) : Number(v.toFixed(10))
+    return Math.min(Math.max(hi, value), Math.max(Math.min(lo, value), rounded))
+  }
+  function cancel() {
+    const gesture = scrub.current
+    if (!gesture) return
+    if (gesture.moved) live.current(gesture.start, gesture.key)
+    scrub.current = null
+    setDraft(undefined)
+    drag(false)
+  }
   useEffect(() => {
-    if (!frozen) return
-    const end = () => freeze(undefined)
-    window.addEventListener('pointerup', end, true)
-    window.addEventListener('pointercancel', end, true)
-    window.addEventListener('blur', end)
-    return () => {
-      window.removeEventListener('pointerup', end, true)
-      window.removeEventListener('pointercancel', end, true)
-      window.removeEventListener('blur', end)
+    if (!moving) return
+    function key(e: KeyboardEvent) {
+      if (e.key !== 'Escape') return
+      e.preventDefault()
+      e.stopPropagation()
+      cancel()
     }
-  }, [frozen])
-  const [lo, hi, step] = frozen ?? bounds
-  // The slider derives display precision from both ends of its range.
-  // Geometric constraints can have long binary tails, e.g. 41.718000000000035.
-  const digits = Math.max(2, Math.ceil(-Math.log10(step)))
-  const bound = (v: number) => Number(v.toFixed(Math.min(12, digits)))
+    window.addEventListener('keydown', key, true)
+    window.addEventListener('blur', cancel)
+    return () => {
+      window.removeEventListener('keydown', key, true)
+      window.removeEventListener('blur', cancel)
+    }
+  }, [moving])
+  function finish() {
+    const parsed = draft === undefined ? undefined : numericExpression(draft)
+    if (!revert.current && parsed !== undefined && clamp(parsed) !== value) change(clamp(parsed))
+    revert.current = false
+    setDraft(undefined)
+  }
+  const invalid = draft !== undefined && numericExpression(draft) === undefined
   return (
-    <div style={{ display: 'contents' }} onPointerDownCapture={() => freeze(bounds)}>
-      <Slider
-        label={name}
-        value={value}
-        min={bound(Math.min(lo, value))}
-        max={bound(Math.max(hi, value))}
-        step={step}
-        onChange={(v) => change(Math.max(Math.min(lo, value), Math.min(Math.max(hi, value), v)))}
+    <div
+      className="numeric-field"
+      data-pair={compact}
+      data-scrub={moving || undefined}
+      data-invalid={invalid || undefined}
+    >
+      <span
+        className="num-handle"
+        title={name + ' · 좌우로 드래그 · Shift 10배 · Alt 미세 조정'}
+        onPointerDown={(e) => {
+          if (e.button !== 0 || !e.isPrimary) return
+          e.preventDefault()
+          input.current?.blur()
+          e.currentTarget.setPointerCapture(e.pointerId)
+          scrub.current = {
+            x: e.clientX,
+            start: value,
+            range: bounds,
+            moved: false,
+            last: value,
+            key: 'drag-number-' + performance.now(),
+          }
+          drag(true)
+        }}
+        onPointerMove={(e) => {
+          const s = scrub.current
+          if (!s) return
+          const dx = e.clientX - s.x
+          if (!s.moved && Math.abs(dx) < 2) return
+          s.moved = true
+          const factor = e.shiftKey ? 10 : e.altKey ? 0.1 : 1
+          const next = clamp(s.start + Math.round(dx * factor) * step)
+          if (s.last === next) return
+          s.last = next
+          setDraft(String(next))
+          change(next, s.key)
+        }}
+        onPointerCancel={cancel}
+        onLostPointerCapture={cancel}
+        onPointerUp={() => {
+          const s = scrub.current
+          if (!s) return
+          scrub.current = null
+          drag(false)
+          setDraft(undefined)
+          if (!s.moved) {
+            input.current?.focus()
+            input.current?.select()
+          }
+        }}
+      >
+        <span>{name}</span>
+        <b aria-hidden="true">{compact}</b>
+      </span>
+      <input
+        ref={input}
+        inputMode="decimal"
+        role="spinbutton"
+        aria-label={name}
+        aria-invalid={invalid || undefined}
+        aria-valuenow={value}
+        aria-valuemin={Math.min(value, lo)}
+        aria-valuemax={Math.max(value, hi)}
+        title="수치나 계산식 입력"
+        spellCheck={false}
+        value={draft ?? String(Number(value.toFixed(10)))}
+        onChange={(e) => setDraft(e.target.value)}
+        onFocus={(e) => {
+          revert.current = false
+          e.target.select()
+        }}
+        onBlur={finish}
+        onKeyDown={(e) => {
+          if (e.nativeEvent.isComposing) return
+          if (e.key === 'Escape') {
+            e.stopPropagation()
+            revert.current = true
+            e.currentTarget.blur()
+          }
+          if (e.key === 'Enter') {
+            e.preventDefault()
+            if (!invalid) e.currentTarget.blur()
+          }
+          if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+            e.preventDefault()
+            const from = (draft !== undefined ? numericExpression(draft) : undefined) ?? value
+            const jump = e.shiftKey ? 10 : e.altKey ? 0.1 : 1
+            const next = clamp(
+              from + (e.key === 'ArrowUp' ? 1 : -1) * Math.max(step, Math.min(1, step * 10)) * jump,
+            )
+            change(next)
+            setDraft(String(next))
+          }
+        }}
       />
     </div>
   )

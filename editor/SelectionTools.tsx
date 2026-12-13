@@ -1,3 +1,4 @@
+import { PaintField } from './PaintField'
 import { useState } from 'react'
 import {
   AlignStartVertical,
@@ -221,6 +222,15 @@ function SharedField({
 }) {
   const [draft, set] = useState<string>()
   const numeric = typeof field.value === 'number'
+  if (!numeric)
+    return (
+      <PaintField
+        name={title}
+        value={String(field.value)}
+        mixed={field.mixed}
+        change={(v, merge) => write(field.write(v), merge)}
+      />
+    )
   function finish() {
     const v = draft?.trim()
     set(undefined)

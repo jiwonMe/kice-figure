@@ -1,3 +1,4 @@
+import { PaintField } from './PaintField'
 import { SelectControl, Toggle } from 'dialkit'
 import { at, type Path, type Update } from './model'
 import { Numeric, InspectorText } from './PropertyControls'
@@ -21,17 +22,22 @@ export function controls<T extends object>({ mark, base, update }: ScienceProps<
       name={name}
       value={Number(get(key) ?? fallback)}
       bounds={[lo, hi, step]}
-      change={(v) => set(key, v, true)}
+      change={(v, merge) => update([[[...base, ...key], v]], merge ?? JSON.stringify([...base, ...key]))}
     />
   )
-  const text = (key: Path, name: string, fallback = '') => (
-    <InspectorText
-      key={key.join('/')}
-      name={name}
-      value={String(get(key) ?? fallback)}
-      change={(v) => set(key, v, true)}
-    />
-  )
+  const text = (key: Path, name: string, fallback = '') => {
+    const Field = /(fill|stroke|color|background)$/i.test(String(key.at(-1))) ? PaintField : InspectorText
+    return (
+      <Field
+        key={key.join('/')}
+        name={name}
+        value={String(get(key) ?? fallback)}
+        change={(v: string, merge?: string) =>
+          update([[[...base, ...key], v]], merge ?? JSON.stringify([...base, ...key]))
+        }
+      />
+    )
+  }
   const choose = (key: Path, name: string, choices: Record<string, string>, fallback?: string) => (
     <SelectControl
       key={key.join('/')}

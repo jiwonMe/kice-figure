@@ -1,6 +1,61 @@
 import assert from "node:assert/strict";
 
 export default {
+  async attributes({page, insert, wait, shot, json, drag}) {
+    await insert("rect");
+    const width = page.getByRole("spinbutton", {name: "너비", exact: true});
+    const edit = async (input, text) => {
+      await input.fill(text);
+      await input.press("Enter");
+      await wait();
+    };
+    const num = async () => (await json()).marks[0].encode.update.width.value;
+    await edit(width, "(50 + 25) * 2");
+    assert.equal(await num(), 150);
+    await width.fill("5/0");
+    await width.press("Enter");
+    assert.equal(await width.getAttribute("aria-invalid"), "true");
+    await width.press("Escape");
+    assert.equal(await num(), 150);
+    await width.press("Shift+ArrowUp");
+    await width.press("Enter");
+    await wait();
+    assert.equal(await num(), 160);
+    const scrub = width.locator("..").locator(".num-handle");
+    await page.keyboard.down("Shift");
+    await drag(scrub, 30, 0);
+    await page.keyboard.up("Shift");
+    assert.equal(await num(), 190);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal(await num(), 160);
+    const hex = page.getByLabel("채우기", {exact: true});
+    await edit(hex, "C60");
+    const inks = async () => (await json()).marks.map((m) => m.encode.update.fill.value);
+    assert.deepEqual(await inks(), ["#cc6600"]);
+    await page.getByLabel("채우기 색상 선택", {exact: true}).click();
+    await page.getByRole("button", {name: "#555555", exact: true}).last().click();
+    await page.getByRole("slider", {name: "색상 불투명도"}).press("ArrowLeft");
+    await wait();
+    await shot("paint-picker");
+    await page.keyboard.press("Escape");
+    await wait();
+    assert.deepEqual(await inks(), ["#555555fc"]);
+    await insert("circle");
+    await page.keyboard.press("Control+a");
+    const common = page.getByLabel("채움 색", {exact: true});
+    assert.equal(await common.getAttribute("placeholder"), "혼합");
+    await edit(common, "efefef");
+    assert.deepEqual(await inks(), ["#efefef", "#efefef"]);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.deepEqual(await inks(), ["#555555fc", "#bdbdbd"]);
+    await insert("flowDiagram");
+    const x = page.getByRole("spinbutton", {name: "기준 X"});
+    await edit(x, "165*2");
+    assert.equal((await json()).marks[2].x, 330);
+    await shot("property-pairs");
+  },
   async workspace({page, click, wait, shot, json, attr, drag}) {
     const pane = page.getByRole("separator", {name: "레이어 패널 너비"});
     const size = async () => Math.round((await page.locator(".rail-left").boundingBox()).width);
