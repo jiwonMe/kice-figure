@@ -1,3 +1,5 @@
+import {normalizeNative} from "./fields.js";
+import {canonicalPath, decodeAnswer} from "./decode.js";
 import {assertFigureSchema} from "../validate.js";
 import {node, markPath, type RecordNode} from "../figure-path.js";
 import {layerLocks} from "../layer-selection.js";
@@ -67,29 +69,37 @@ function arrayKey(k: string, len: number, add: boolean) {
   if (!/^(0|[1-9]\d*)$/.test(k) || Number(k) >= len + Number(add)) throw Error("배열 위치를 찾을 수 없습니다. " + k);
   return Number(k);
 }
-function step(raw: unknown): StepChange {
+function step(raw: unknown, index: number): StepChange {
+  const path = object(raw) ? canonicalPath(raw.path) : undefined;
   if (
     !object(raw) ||
     !["add", "remove", "replace"].includes(raw.op) ||
-    typeof raw.path !== "string" ||
+    typeof path !== "string" ||
     (raw.op !== "remove" && !Object.hasOwn(raw, "value"))
   )
-    throw Error("각 수정에는 op, path와 필요한 value가 있어야 합니다.");
-  return {op: raw.op, path: raw.path, ...(raw.op !== "remove" ? {value: raw.value} : {})};
+    throw Error(index + 1 + "번째 수정에 op, path와 필요한 value가 있어야 합니다.");
+  return {op: raw.op, path, ...(raw.op !== "remove" ? {value: raw.value} : {})};
 }
 export function parseResult(text: string): Result {
-  if (!text.trim() || text.length > 360000) throw Error("응답이 비어 있거나 너무 깁니다. 작은 단위로 수정하세요.");
-  let obj: unknown;
-  try {
-    obj = JSON.parse(text.trim().replace(/^```(?:json)?\s*|\s*```$/gi, ""));
-  } catch {
-    throw Error("응답을 읽지 못했습니다. 설명이나 코드 블록을 제외하고 완전한 JSON 객체를 반환하세요.");
-  }
+  let obj = decodeAnswer(text);
+  if (typeof obj === "string" && /^[\[{]/.test(obj.trim())) obj = decodeAnswer(obj);
   if (Array.isArray(obj)) obj = {patch: obj};
   if (!object(obj)) throw Error("도판 수정 응답은 JSON 객체여야 합니다.");
   if (obj.figureVersion === 1) obj = {figure: obj};
+  else if (obj.op && obj.path && !obj.patch) obj = {patch: [obj]};
+  else if (!obj.patch && !obj.operations && !obj.base && !obj.figure) {
+    if (Array.isArray(obj.marks)) {
+      const {summary, done, ...figure} = obj;
+      obj = {summary, done, figure};
+    } else if (obj.preset || obj.mark) {
+      const {summary, done, ...rest} = obj;
+      obj = {summary, done, patch: [{op: "add", path: "/marks/-", value: obj.mark ?? rest}]};
+    }
+  }
   const data = obj as RecordNode;
-  const patch = data.patch ?? data.operations ?? [];
+  let patch = data.patch ?? data.operations ?? [];
+  if (typeof patch === "string") patch = decodeAnswer(patch);
+  if (object(patch) && patch.op && patch.path) patch = [patch];
   if (!Array.isArray(patch) || patch.length > 160) throw Error("수정 명령은 최대 160개의 배열로 작성하세요.");
   const base = typeof data.base === "string" && data.base ? data.base : undefined;
   if (data.figure && base) throw Error("figure와 base 중 하나만 지정하세요.");
@@ -114,7 +124,7 @@ export function expandMark(raw: unknown, create?: PresetFactory, page?: FigureSp
       throw Error("preset, at, set만 쓸 수 있습니다. 덮어쓸 속성은 set에 넣으세요.");
     const value = create(preset, at, page);
     if (!object(value)) throw Error("에디터에 등록된 전용 요소를 선택하세요. " + preset);
-    return {...value, ...set};
+    return {...structuredClone(value), ...set};
   }
   const {type, name, ...fields} = raw;
   if (type === "group" && Array.isArray(fields.marks))
@@ -163,7 +173,42 @@ function applyStep(doc: FigureSpec, change: StepChange, scope: EditScope, create
     if (!cur || typeof cur !== "object" || !Object.hasOwn(cur, key)) throw Error("상위 항목이 없습니다. " + path);
     cur = cur[key];
   }
-  const key = parts.at(-1)!;
+  let key = parts.at(-1)!;
+  if (
+    op === "replace" &&
+    object(cur) &&
+    ["text", "symbol", "rect", "rule", "line", "area"].includes(cur.type) &&
+    !Object.hasOwn(cur, key) &&
+    object(cur.encode?.update) &&
+    Object.hasOwn(cur.encode.update, key) &&
+    object(cur.encode.update[key]) &&
+    Object.hasOwn(cur.encode.update[key], "value") &&
+    (typeof change.value === "string" || typeof change.value === "number" || typeof change.value === "boolean")
+  ) {
+    // A scalar property from a recognized shorthand is an existing Vega channel.
+    cur = cur.encode.update[key];
+    change.path = path.slice(0, path.lastIndexOf("/")) + "/encode/update/" + key + "/value";
+    key = "value";
+  } else if (op === "replace" && object(cur) && Object.hasOwn(cur, key) && object(cur[key])) {
+    if (
+      ["label", "title", "text", "caption"].includes(key) &&
+      typeof change.value === "string" &&
+      typeof cur[key].text === "string"
+    ) {
+      cur = cur[key];
+      key = "text";
+      change.path += "/text";
+    } else if (
+      parts.at(-3) === "encode" &&
+      Object.hasOwn(cur[key], "value") &&
+      !object(change.value) &&
+      !Array.isArray(change.value)
+    ) {
+      cur = cur[key];
+      key = "value";
+      change.path += "/value";
+    }
+  }
   if (!cur || typeof cur !== "object" || (!add && !Object.hasOwn(cur, key)))
     throw Error("해당 경로가 없습니다. " + path);
   let value = change.value;
@@ -191,6 +236,15 @@ export function isEmpty(doc: FigureSpec) {
     !doc.title
   );
 }
+function validateDraft(candidate: unknown) {
+  try {
+    return assertFigureSchema(candidate);
+  } catch (e) {
+    // Retain strict validation as the final gate after any local conversion.
+    if (!object(candidate) || !Array.isArray(candidate.marks) || !normalizeNative(candidate.marks)) throw e;
+    return assertFigureSchema(candidate);
+  }
+}
 export function applyResult(
   doc: FigureSpec,
   reply: Result,
@@ -198,7 +252,8 @@ export function applyResult(
   refs = new Map<string, FigureSpec>(),
   create?: PresetFactory,
 ): Proposal {
-  const {patch: changes, base, summary} = reply;
+  const {base, summary} = reply;
+  const changes = structuredClone(reply.patch);
   let next = structuredClone(doc);
   if (base || reply.figure) {
     if (!isEmpty(doc) || scope.selected?.length) throw Error("기존 도판에서는 전체 교체 대신 patch로 수정하세요.");
@@ -207,10 +262,10 @@ export function applyResult(
       if (!sample) throw Error("참고 목록에 있는 편집 가능한 기출 ID를 사용하세요.");
       next = structuredClone(sample);
     } else {
-      const f = reply.figure;
+      const f = structuredClone(reply.figure);
       examine(f);
       if (!object(f) || !Array.isArray(f.marks)) throw Error("새 도판에는 marks 배열이 필요합니다.");
-      next = assertFigureSchema({
+      next = validateDraft({
         figureVersion: 1,
         ...(!f.page && !f.width ? {page: doc.page} : {}),
         ...f,
@@ -219,8 +274,21 @@ export function applyResult(
     }
   }
   next.marks ??= [];
-  for (const item of changes) applyStep(next, item, scope, create);
-  const out = assertFigureSchema(next);
+  for (const [index, item] of changes.entries()) {
+    try {
+      applyStep(next, item, scope, create);
+    } catch (e) {
+      const message = e instanceof Error ? e.message : "변경할 수 없습니다.";
+      throw Error(
+        index +
+          1 +
+          "번째 수정 · " +
+          message +
+          (message.includes(item.path) ? "" : " (" + item.path.slice(0, 110) + ")"),
+      );
+    }
+  }
+  const out = validateDraft(next);
   const page = out.page;
   if (page && [page.width, page.height].some((x) => x <= 0 || x > 8192))
     throw Error("아트보드 한 변은 8192 이내로 지정하세요.");

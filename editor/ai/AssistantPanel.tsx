@@ -33,6 +33,7 @@ import {
 import { caption as examCaption, type Entry } from '../Library'
 import { modelName } from './connection'
 import { UsageLink } from './ConnectionDialog'
+import { LocalFix } from './LocalFix'
 import { SearchTerms } from './SearchTerms'
 import { searchReferences, type Source } from './sources'
 import type { Assistant, Status } from './useAssistant'
@@ -352,7 +353,9 @@ function Result({ ai, job, fold }: { ai: Assistant; job: Run; fold: () => void }
             {job.rejected && <p>추가 호출 없이 멈췄습니다.{selected ? ' 마지막 정상 시안을 유지합니다.' : ''}</p>}
           </div>
           <div className="ai-row">
-            {job.errorKind === 'limit' && job.channel === 'chatgpt' ? (
+            {job.recovery && job.rejected ? (
+              <LocalFix value={job.rejected} recovery={job.recovery} issue={job.issue} accept={ai.addLocal} />
+            ) : job.errorKind === 'limit' && job.channel === 'chatgpt' ? (
               <UsageLink />
             ) : (
               <button className="ai-link" onClick={() => ai.setup(true)}>

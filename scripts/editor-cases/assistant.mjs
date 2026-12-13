@@ -87,6 +87,46 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async aiLocal({page, wait, shot, json}) {
+    const responses = [
+      '{"patch":[{"op":"add","path":"/marks/-","value":{"preset":"trajectory","set":{"misstyped":10}}}]}',
+      '다음처럼 고쳤습니다.\n```json\n{"patch":[{"op":"replace","path":"marks[0].points[1].label","value":"최고점"},],}\n```',
+    ];
+    const log = await service(page, (i) => responses[i] ?? done);
+    await start(page);
+    await configure(page, {reviews: 3});
+    await type(page, "포물선 운동과 최고점을 그려 줘");
+    await received(page, "error");
+    assert.equal(log.length, 1);
+    assert.ok(log[0].words.includes('trajectory → {"patch"'));
+    assert.ok(log[0].words.includes("*arcs"));
+    await button(page, "직접 수정");
+    await field(page, "AI 변경안 JSON").fill('[{"op":"remove","path":"/marks/4"}]');
+    await button(page, "검사 및 미리보기");
+    await page.locator(".ai-fix .ai-problem").waitFor();
+    await button(page, "받은 응답 복원");
+    assert.ok((await field(page, "AI 변경안 JSON").inputValue()).includes("misstyped"));
+    await button(page, "포물선과 운동 경로 예시");
+    await button(page, "검사 및 미리보기");
+    await connected(page, "시안에 추가").waitFor();
+    await wait(190);
+    await shot("ai-local-fix");
+    await button(page, "시안에 추가");
+    await received(page);
+    assert.equal(log.length, 1);
+    await button(page, "이미지 검토 생략");
+    await type(page, "두 번째 위치의 표기를 최고점으로 바꿔 줘");
+    await received(page);
+    await wait(350);
+    assert.equal(log.length, 2);
+    assert.ok(log[1].words.includes("/marks/0/points/1/label/text"));
+    assert.ok(!log[1].payload.messages[0].content.includes("artboard is empty"));
+    await button(page, "적용");
+    await button(page, "도판 AI 닫기");
+    const mark = (await json()).marks[0];
+    assert.equal(mark.type, "trajectory");
+    assert.equal(mark.points[1].label.text, "최고점");
+  },
   async aiLookupCancel({page, wait}) {
     let cancel;
     const hold = new Promise((resolve) => (cancel = resolve));

@@ -361,3 +361,107 @@
     padding-inline: 8px;
   }
 }
+
+.ai-config.ai-fix {
+  max-width: min(680px, calc(100vw - 20px));
+}
+.ai-fix [data-slot='dialog-description'] {
+  font-size: 12px;
+  color: #d2d1d6;
+  margin: 0;
+}
+.ai-fix .ai-config-scroll {
+  gap: 10px;
+}
+.ai-fix-bar,
+.ai-fix-footer,
+.ai-fix-preview span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ai-fix-bar button,
+.ai-fix-footer button {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 6px 8px;
+  color: #efeff3;
+  background: #ffffff12;
+}
+.ai-fix-bar button:hover,
+.ai-fix-footer button:hover:not(:disabled) {
+  background: #ffffff22;
+}
+.ai-fix :is(pre, textarea) {
+  width: 100%;
+  border: 1px solid #ffffff20;
+  outline: 0;
+  border-radius: 8px;
+  color: #dfecff;
+  background: #1a1a1c;
+  font:
+    12px/1.6 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  tab-size: 2;
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+}
+.ai-fix textarea {
+  height: min(300px, 35dvh);
+  min-height: 90px;
+  resize: vertical;
+}
+.ai-fix textarea:focus {
+  border-color: #a57afe;
+  box-shadow: 0 0 0 1px #a57afe;
+}
+.ai-fix pre {
+  margin-top: 8px;
+  max-height: 170px;
+}
+.ai-fix-preview img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  background: white;
+  border-radius: 8px;
+}
+.ai-fix-preview span {
+  margin-top: 5px;
+  justify-content: center;
+  color: #9ff2bc;
+}
+.ai-fix-footer {
+  justify-content: flex-end;
+  border-top: 1px solid #ffffff14;
+  padding: 12px 18px;
+}
+.ai-fix-footer button {
+  height: 32px;
+  font-size: 12px;
+  padding: 5px 12px;
+}
+.ai-fix-footer button.ai-accept-local {
+  background: #7e4ce1;
+  color: white;
+}
+.ai-fix-footer button.ai-accept-local:hover:not(:disabled) {
+  background: #9660fc;
+}
+.ai-fix-footer button:disabled {
+  opacity: 0.5;
+}
+.ai-fix .ai-problem {
+  color: #ffb1a4;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}

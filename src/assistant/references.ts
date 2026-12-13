@@ -16,8 +16,20 @@ export type ReferenceRecord = {
 };
 
 const aliases = [
-  ["trajectory", "포물선", "포물체", "궤적", "수평투사", "물체던지기", "발사각", "projectile"],
-  ["inclineTrack", "빗면", "경사면", "도르래", "줄로연결된물체", "마찰구간", "pulley"],
+  [
+    "trajectory",
+    "포물선",
+    "포물운동",
+    "최고점",
+    "수평발사",
+    "포물체",
+    "궤적",
+    "수평투사",
+    "물체던지기",
+    "발사각",
+    "projectile",
+  ],
+  ["inclineTrack", "빗면", "비탈면", "경사면", "도르래", "줄로연결된물체", "마찰구간", "pulley"],
   ["strata", "지층", "주상도", "단층", "암맥", "암상", "층서", "부정합", "관입", "습곡", "지질단면", "fault"],
   [
     "signalPlot",
@@ -31,8 +43,8 @@ const aliases = [
     "시계열",
     "linegraph",
   ],
-  ["columnChart", "막대", "누적막대", "세로막대", "barchart"],
-  ["circuit", "전기회로", "회로도", "전구", "저항", "축전기", "전압계", "전류계", "병렬연결", "직렬연결"],
+  ["columnChart", "막대그래프", "가로막대", "묶은막대", "누적막대", "세로막대", "barchart"],
+  ["circuit", "회로", "전기회로", "회로도", "전구", "저항", "축전기", "전압계", "전류계", "병렬연결", "직렬연결"],
   ["pendulum", "진자", "단진동", "실에매달린", "그네"],
   ["molecule", "분자구조", "구조식", "화학결합", "탄화수소", "전자쌍", "공유결합", "molecular"],
   ["electronShell", "전자껍질", "원자모형", "전자가배치", "보어모형"],
@@ -49,7 +61,7 @@ const aliases = [
   ["orbitSystem", "공전", "케플러", "행성궤도", "타원궤도", "위성의운동"],
   ["pointCloud", "산점도", "산포도", "점분포", "전자구름", "scatter"],
   ["periodChart", "지질시대", "연대표", "시기별"],
-  ["table", "도표", "비교표", "자료표"],
+  ["table", "표를그려", "표를만들", "표그려", "표만들", "행열", "도표", "비교표", "자료표"],
   ["geographic", "지도", "행정구역", "세계지도", "한반도"],
   ["numberLine", "수직선", "구간표시"],
   ["setDiagram", "벤다이어그램", "집합관계"],
@@ -227,6 +239,24 @@ export function referenceIndex<T extends ReferenceRecord>(rows: T[]) {
   };
 }
 
+/** Local changes already have precise targets. Generic edit verbs and labels
+ * are a poor retrieval signal and can otherwise select unrelated exams. */
+export function directEdit(task: string) {
+  const text = task.trim();
+  if (
+    !text ||
+    /(?:기출|참고|처럼|유사|수능|학년도|모의평가|참조|예시|도판을\s*(?:만들|그려)|20\d\d|csat|(?:^|\b)q\d\d)/i.test(
+      text,
+    )
+  )
+    return false;
+  if (/(?:추가|새로|그려|만들|삽입|복제|붙여|그리기|그려줘|만들어|\b(?:create|insert|add|draw)\b)/i.test(text))
+    return false;
+  return /(?:바꿔|바꾸|옮겨|옮기|늘려|줄여|맞춰|맞추|변경|수정|고쳐|조절|정렬|이동|떼어|부드럽게|키워|작게|크게|넓혀|좁혀|지워|삭제|빼줘|표기해|라벨만|선택한|위치만|글씨만|더\s*굵|\b(?:edit|move|rename|change|delete|resize|remove|recolor|replace|adjust|align|nudge)\b)/i.test(
+    text,
+  );
+}
+
 export type Lookup = {matches: {id: string; score: number; attachment: number}[]; queries: string[]};
 export type Example<T> = T & {via?: string; duplicateImage?: boolean};
 
@@ -261,10 +291,16 @@ export function chooseReferences<T extends ReferenceRecord>(
     if (!query && !kinds.length) return [];
     const hits = search(query, 24, kinds).filter((h) => !used.has(h.item.id));
     const exact = hits.some((h) => h.reason === "지정한 기출");
+    const typed = hits.some((h) => h.reason === "같은 유형");
+    const named = details(query);
     const threshold = Math.max(6, (hits[0]?.score ?? 0) * 0.29);
-    return hits.filter((h) => (exact ? h.reason === "지정한 기출" : h.score >= threshold));
+    return hits.filter((h) => {
+      if (exact) return h.reason === "지정한 기출";
+      if (typed && h.reason !== "같은 유형" && !named.subject && !named.number) return false;
+      return h.score >= threshold;
+    });
   }
-  const direct = good(task, context);
+  const direct = directEdit(task) || !task ? [] : good(task, context);
   for (const h of direct) if (h.reason === "지정한 기출") add(h.item, h.reason);
   const visual = lookup.matches.slice().sort((a, b) => b.score - a.score);
   const includeImage = (match: Lookup["matches"][number]) =>

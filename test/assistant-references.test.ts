@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {readFileSync, readdirSync} from "node:fs";
 import {join} from "node:path";
-import {figureTerms, referenceIndex, requestedTypes, type ReferenceRecord} from "../src/assistant/references.js";
+import {
+  chooseReferences,
+  figureTerms,
+  referenceIndex,
+  requestedTypes,
+  type ReferenceRecord,
+} from "../src/assistant/references.js";
 function library() {
   const file = readdirSync("reference").find((p) => p.normalize() === "목록.js")!;
   const rows: ReferenceRecord[] = JSON.parse(
@@ -41,4 +47,27 @@ test("retrieval weights related types, editable examples and evidence without im
   ]);
   assert(terms.includes("석회암"));
   assert(!terms.includes("base64"));
+});
+
+test("a precise label edit omits unrelated auto references while preserving pins, attachments and explicit exam ids", () => {
+  const rows = library();
+  const search = referenceIndex(rows);
+  const picture = "2025-CSAT-earth1-Q16-F01";
+  for (const task of [
+    "이 라벨을 P로 고쳐줘",
+    "여기를 최고점으로 표기해 줘",
+    "라벨만 조금 오른쪽으로 옮겨",
+    "move this label to the left",
+  ]) {
+    assert.deepEqual(chooseReferences(rows, search, task, ["trajectory"], 3, [], []), []);
+    assert.equal(chooseReferences(rows, search, task, [], 3, [picture], [])[0].id, picture);
+    assert.equal(
+      chooseReferences(rows, search, task, [], 3, [], [], {
+        queries: [],
+        matches: [{id: picture, score: 0.99, attachment: 1}],
+      })[0].id,
+      picture,
+    );
+  }
+  assert.equal(chooseReferences(rows, search, picture + " 라벨 수정해 줘", [], 3, [], [])[0].id, picture);
 });

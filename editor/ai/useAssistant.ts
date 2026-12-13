@@ -1,3 +1,4 @@
+import { parseResult, applyResult } from '../../src/assistant/patch'
 import { useImageSearch } from './useImageSearch'
 import { useImageInputs, type Attachment } from './useImageInputs'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -46,6 +47,7 @@ type Job = {
   report?: string
   issue?: string
   rejected?: string
+  recovery?: { hints: string; run: (value: string, signal: AbortSignal) => Promise<Option> }
   missing?: number
   errorKind?: ProviderError['kind']
 }
@@ -277,26 +279,37 @@ export function useAssistant({
       patch({ before: initial.before ?? before, context: selectedArea })
       let versions = prior
       let tick = 0
+      const scope = { selected: scoped, hidden: source.hidden }
+      const create = factory(before.drawing)
+      const render = async (doc: Frame['doc'], signal: AbortSignal) => {
+        const drawing = await draw(doc)
+        signal.throwIfAborted()
+        const proof = await inspectRender(drawing, source.hidden, signal)
+        if (doc.marks?.length && proof.notes.includes('표시되는 요소가 없습니다.'))
+          throw Error('아트보드 안에 보이는 도형이 없습니다. 좌표와 크기를 확인해 주세요.')
+        return proof
+      }
+      let hints = ''
       const result = await generateFigure({
         task,
         source: input,
         before,
-        scope: { selected: scoped, hidden: source.hidden },
+        scope,
         focus: selectedArea,
         attachments: files.images.map((f) => f.src),
         examples: refs.examples,
         editable: refs.editable,
-        create: factory(before.drawing),
+        create,
         guidance: (doc, stage) =>
-          guidance(
+          (hints = guidance(
             [task, ...lookup.queries].join(' '),
             doc,
             examples,
             before.drawing,
-            { selected: scoped, hidden: source.hidden },
+            scope,
             stage,
             selectedArea?.info,
-          ),
+          )),
         reviews,
         correction,
         signal,
@@ -306,19 +319,33 @@ export function useAssistant({
           tick = Date.now()
           patch({ step: stage, characters, review, attempt, tokens })
         },
-        render: async (doc) => {
-          const drawing = await draw(doc)
-          signal.throwIfAborted()
-          const proof = await inspectRender(drawing, source.hidden, signal)
-          if (doc.marks?.length && proof.notes.includes('표시되는 요소가 없습니다.'))
-            throw Error('아트보드 안에 보이는 도형이 없습니다. 좌표와 크기를 확인해 주세요.')
-          return proof
-        },
+        render: (doc) => render(doc, signal),
         propose: (v) => {
           versions = [...versions, v]
           patch({ versions })
           select(versions.length - 1)
         },
+      }).catch((e) => {
+        if (e instanceof DraftError && !signal.aborted) {
+          const base = versions.at(-1)?.doc ?? input
+          patch({
+            recovery: {
+              hints,
+              run: async (value, signal) => {
+                signal.throwIfAborted()
+                const next = applyResult(base, parseResult(value), scope, refs.editable, create)
+                const proof = await render(next.doc, signal)
+                return {
+                  ...next,
+                  ...proof,
+                  review: versions.at(-1)?.review ?? 0,
+                  summary: next.summary || '브라우저에서 직접 수정했습니다.',
+                }
+              },
+            },
+          })
+        }
+        throw e
       })
       patch({ step: 'finished', characters: undefined, ...result })
     }
@@ -336,6 +363,20 @@ export function useAssistant({
       .finally(() => {
         if (control.current === signalControl) control.current = undefined
       })
+  }
+  function addLocal(version: Option) {
+    if (!job || busy || !job.recovery) return
+    select(job.versions.length)
+    inspect(true)
+    update({
+      ...job,
+      step: 'finished',
+      issue: undefined,
+      recovery: undefined,
+      rejected: undefined,
+      report: version.summary,
+      versions: [...job.versions, version],
+    })
   }
   function apply() {
     if (!job || !current || stale || busy) return
@@ -377,6 +418,7 @@ export function useAssistant({
     index,
     select,
     apply,
+    addLocal,
     toTab,
     tracking,
     once,

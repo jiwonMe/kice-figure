@@ -7,6 +7,7 @@ import { devicePieces, glassPieces, isPiece, pieceTitle } from '../../src/piece-
 import { describe } from '../../src/assistant/engine'
 import type { ReferenceInput } from '../../src/assistant/protocol'
 import {
+  directEdit,
   chooseReferences,
   referenceIndex,
   requestedTypes,
@@ -69,14 +70,18 @@ export function guidance(
   stage: StageName,
   focus?: string,
 ) {
-  const candidates = [
-    ...new Set([
-      ...requestedTypes(task),
-      ...pieces.filter((k) => task.includes(pieceTitle(k))),
-      ...figureFormats(doc.marks ?? []),
-      ...rows.flatMap((e) => e.formats ?? []),
-    ]),
-  ]
+  const existing = !!doc.marks?.length
+  const edit = stage === 'review' || !!scope.selected?.length || (existing && directEdit(task))
+  const primary = [...requestedTypes(task), ...pieces.filter((k) => task.includes(pieceTitle(k)))]
+  const candidates = edit
+    ? []
+    : [
+        ...new Set(
+          primary.length
+            ? primary
+            : [...rows.flatMap((e) => e.formats?.slice(0, 1) ?? []), ...figureFormats(doc.marks ?? [])],
+        ),
+      ]
   const current = operationGuide({
     doc,
     scope,
@@ -86,7 +91,7 @@ export function guidance(
     create: factory(size),
     presets: candidates.map((kind) => (kind === 'geographic' ? 'worldMap' : kind)),
   })
-  return current + (stage === 'review' || scope.selected?.length ? '' : '\n' + kit)
+  return current + (edit ? '' : '\n' + kit)
 }
 export async function prepareExamples(rows: Source[], signal: AbortSignal, reference?: ReferenceImage) {
   const editable = new Map<string, Document>()

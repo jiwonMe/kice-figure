@@ -1,18 +1,18 @@
-import schema from "kice-figure/schema/figure-v1.schema.json" with {type: "json"};
+import {definitions, resolve} from "./fields.js";
 import type {FigureSpec} from "../types.js";
 import {assertFigureSchema} from "../validate.js";
 import {child, markPath, type RecordNode} from "../figure-path.js";
 import {layerLocks, containsLayer, hiddenLayer} from "../layer-selection.js";
 import {applyResult, isEmpty, type EditScope, type PresetFactory} from "./patch.js";
 
-const definitions: Record<string, RecordNode> = schema.definitions;
-function resolve(rule: RecordNode): RecordNode {
-  const ref = rule?.$ref;
-  return ref && ref.startsWith("#/definitions/") ? (definitions[ref.slice(14)] ?? rule) : rule;
-}
 function hint(raw: RecordNode): string {
   const d = resolve(raw);
   if (!d) return "";
+  const choices: RecordNode[] | undefined = d.anyOf ?? d.oneOf;
+  if (choices && choices.length <= 8) {
+    const options = choices.map((v) => (v.type || v.const !== undefined || v.enum ? hint(v) : "")).filter(Boolean);
+    if (options.length === choices.length) return [...new Set(options)].join("|");
+  }
   if (d.enum?.length) return d.enum.length <= 12 ? d.enum.join("|") : "enum";
   if (d.const !== undefined) return String(d.const);
   if (d.type === "array") return (d.items?.type === "number" ? "number" : "") + "[]";

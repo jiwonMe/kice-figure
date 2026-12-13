@@ -90,3 +90,52 @@ test("a registered preset inserts one native element and can be adjusted by foll
   assert.throws(() => build({preset: "fraction", set: {type: "text"}}), /set/);
   assert.throws(() => build({preset: "fraction", at: {x: "abc", y: 1}}), /위치/);
 });
+
+test("local formatting cleanup preserves scientific text and rejects incomplete or multiple answers", () => {
+  const sample = `결과\n\`\`\`json\n{ // one complete operation
+ "patch":{ "op":"add","path":["marks","-"],"value":{"type":"text","x":.5,"y":50,"text":"a,] [ } // *b* 2π"},},
+ }\n\`\`\``;
+  const doc = applyResult(blank, parseResult(sample)).doc;
+  assert.equal((doc.marks?.[0] as any).encode.update.text.value, "a,] [ } // *b* 2π");
+  for (const bad of [
+    '{"patch":[{"op":"remove","path":"/marks/0"}',
+    '{} {"done":true}',
+    '```json\n{"done":true}\n```\n{"patch":[]}',
+    "explanation only",
+  ])
+    assert.throws(() => parseResult(bad));
+});
+test("schema hints normalize offset labels and numeric literals without losing data or accepting unknown keys", () => {
+  const track = {
+    type: "trajectory",
+    x: "10",
+    y: 160,
+    arcs: [{id: "t", start: {x: 20, y: 0}, end: {x: 240, y: 0}, rise: "52"}],
+    points: [{arc: "t", at: "0.5", label: "P"}],
+  };
+  const {doc} = applyResult(blank, proposal({marks: [track]}));
+  const mark = doc.marks![0] as any;
+  assert.deepEqual(mark.points[0].label, {text: "P"});
+  assert.equal(mark.points[0].at, 0.5);
+  assert.equal(mark.x, 10);
+  assert.equal(track.x, "10");
+  mark.points[0].label.dx = 12;
+  const {doc: next, changes} = applyResult(
+    doc,
+    proposal({op: "replace", path: "marks[0].points[0].label", value: "Q"}),
+  );
+  assert.deepEqual((next.marks![0] as any).points[0].label, {text: "Q", dx: 12});
+  assert.equal(changes[0].path, "/marks/0/points/0/label/text");
+  assert.throws(() => applyResult(blank, proposal({marks: [{...track, absent: 1}]})), /absent/);
+  assert.throws(() => applyResult(doc, proposal({op: "replace", path: "marks[1].text", value: "x"})));
+  assert.throws(() => applyResult(doc, proposal({op: "add", path: "$.marks[0].__proto__.flag", value: true})));
+});
+test("existing Vega shorthand resolves only literal channels and still observes edit scope", () => {
+  const {doc} = applyResult(blank, proposal({figure: simple}));
+  const edit = proposal({patch: {op: "replace", path: "marks[2].text", value: "속력"}});
+  const draft = applyResult(doc, edit, {selected: ["2"]});
+  assert.equal(draft.changes[0].path, "/marks/2/encode/update/text/value");
+  assert.equal((draft.doc.marks![2] as any).encode.update.text.value, "속력");
+  assert.throws(() => applyResult(doc, edit, {selected: ["1"]}), /선택/);
+  assert.throws(() => applyResult(doc, edit, {hidden: new Set(["2"])}), /숨겨진/);
+});
