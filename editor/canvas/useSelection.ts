@@ -92,7 +92,7 @@ type Options = {
   state: Selection
   hidden: Set<string>
   select: (pick: Selection) => void
-  save: (doc: Document, pick: Selection, hidden: Set<string>) => void
+  save: (doc: Document, pick: Selection, hidden: Set<string>) => Promise<boolean>
   update: Update
   warn: (s: string) => void
   activatePen: () => void
@@ -329,7 +329,7 @@ export function useSelection({
     const result = editLayers(doc, keys, hidden, 'duplicate', delta)
     if (!result) return
     lastCopy.current = delta && { doc: result.doc, ids: result.ids, delta }
-    save(result.doc, layerSelection(result.doc, result.ids), result.hidden)
+    return save(result.doc, layerSelection(result.doc, result.ids), result.hidden)
   }
   function perform(cmd: Command) {
     if (cmd === 'paper') {

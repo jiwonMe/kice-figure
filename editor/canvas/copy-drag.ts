@@ -1,3 +1,4 @@
+import type { Drop } from './useDropPreview'
 import type { RulerGuide } from '../../src/drawing/ruler-guides'
 import { snapLayerMotion, type LayerBounds } from '../../src/workspace/layer-geometry'
 import { selectionTargets, type Marquee } from './SelectionOverlay'
@@ -17,6 +18,7 @@ export function copyDrag(
   show: (draft?: Marquee) => void,
   guides: (readout?: DragReadout) => void,
   rulers: RulerGuide[],
+  drop: Drop,
 ) {
   const { frame, peers } = selectionTargets(bounds, ids)
   peers.push(frame)
@@ -59,10 +61,13 @@ export function copyDrag(
       guides({ x: 0, y: 0, lines: q.lines })
     },
     finish(dx: number, dy: number, e: Keys) {
-      cancel()
-      if (Math.hypot(dx, dy) * z < 3) return tools.choose(ids)
+      if (Math.hypot(dx, dy) * z < 3) {
+        cancel()
+        return tools.choose(ids)
+      }
       const q = motion(dx, dy, e)
-      if (q.dx || q.dy) tools.duplicate(ids, { x: q.dx, y: q.dy })
+      if (!q.dx && !q.dy) return cancel()
+      drop(() => tools.duplicate(ids, { x: q.dx, y: q.dy }), cancel)
     },
   }
 }

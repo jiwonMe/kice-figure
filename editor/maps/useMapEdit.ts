@@ -1,3 +1,4 @@
+import type { CommitChanges } from '../canvas/useDropPreview'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { apply, node, type Change, type Document, type Update } from '../model'
 
@@ -5,7 +6,7 @@ export type MapDraft = { source: Document; doc: Document; id: string; moveOnly: 
 
 // Pointer samples from both DialKit and the stage are absolute, not deltas.
 // Keep only the last sample per display frame. Never put a preview in history.
-export function useMapEdit(source: Document | undefined, id: string, commit: Update, active = true) {
+export function useMapEdit(source: Document | undefined, id: string, commit: CommitChanges, active = true) {
   const [draft, show] = useState<MapDraft>()
   const pointer = useRef<number | null>(null)
   const pending = useRef<{ source: Document; id: string; changes: Change[]; key: string } | undefined>(undefined)
@@ -17,22 +18,37 @@ export function useMapEdit(source: Document | undefined, id: string, commit: Upd
 
   useLayoutEffect(() => {
     if (!active) return
+    let revision = 0
     function cancel() {
+      revision++
       cancelAnimationFrame(frame.current)
       frame.current = 0
       pending.current = undefined
       show(undefined)
     }
     function down(e: PointerEvent) {
-      if (e.isPrimary) pointer.current = e.pointerId
+      if (e.isPrimary) {
+        revision++
+        pointer.current = e.pointerId
+      }
     }
     function finish(e: PointerEvent) {
       if (pointer.current !== e.pointerId) return
       pointer.current = null
       const sample = pending.current
       if (!sample) return
-      cancel()
-      if (e.type === 'pointerup') latest.current(sample.changes, sample.key)
+      if (e.type !== 'pointerup') return cancel()
+      cancelAnimationFrame(frame.current)
+      frame.current = 0
+      const current = revision
+      pending.current = undefined
+      // The source check hides this draft alongside the committed SVG. Clearing
+      // it on pointerup would briefly reveal the previous map at its old position.
+      const result = latest.current(sample.changes, sample.key)
+      if (!result) return cancel()
+      void result.then((accepted) => {
+        if (!accepted && current === revision) cancel()
+      })
     }
     function blur() {
       pointer.current = null

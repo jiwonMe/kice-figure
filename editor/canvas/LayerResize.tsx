@@ -1,3 +1,4 @@
+import type { CommitChanges, Drop } from './useDropPreview'
 import { useState } from 'react'
 import { Link2, Unlink2, Maximize } from 'lucide-react'
 import type { LayerBox } from '../../src/workspace/layer-geometry'
@@ -108,7 +109,8 @@ export function resizeGesture(
   svg: SVGSVGElement,
   z: number,
   show: (b?: LayerBox) => void,
-  update: Update,
+  update: CommitChanges,
+  drop: Drop,
 ) {
   const [sx, sy] = grips[index]
   const members = plan.items.flatMap(({ id, origin }) =>
@@ -151,8 +153,8 @@ export function resizeGesture(
       show(q)
     },
     finish(dx: number, dy: number, e: Keys) {
-      cancel()
-      if (Math.hypot(dx, dy) * z >= 1) update(plan.apply(at(dx, dy, e)))
+      if (Math.hypot(dx, dy) * z < 1) return cancel()
+      drop(() => update(plan.apply(at(dx, dy, e))), cancel)
     },
   }
 }

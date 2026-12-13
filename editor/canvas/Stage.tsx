@@ -4,6 +4,7 @@ import { ElementPreview } from '../assets/SavedElements'
 import { Rulers } from './Rulers'
 import { emptyRulers, type RulerState } from '../../src/drawing/ruler-guides'
 import { ResizeFrame, resizeGesture } from './LayerResize'
+import { useDropPreview, type CommitChanges, type CommitResult } from './useDropPreview'
 import { copyDrag } from './copy-drag'
 import { PathBar } from '../drawing/PathTools'
 import { planPiece, PieceDrop, type DropPlan } from '../assets/PieceDrop'
@@ -87,7 +88,7 @@ interface StageProps {
   zoomHost: HTMLDivElement | null
   help: () => void
   selectionTools: SelectionTools
-  batchUpdate: Update
+  batchUpdate: CommitChanges
   doc: Document
   drawing: Drawing
   id: string
@@ -101,7 +102,7 @@ interface StageProps {
   hidden: Set<string>
   update: Update
   mapDraft?: MapDraft
-  placeMap: (id: string, x: number, y: number, key: string) => void
+  placeMap: (id: string, x: number, y: number, key: string) => CommitResult
   tool: Tool
   setTool: (t: Tool) => void
   preview: boolean
@@ -156,6 +157,7 @@ export function Stage({
   const host = useRef<HTMLDivElement>(null),
     layer = useRef<HTMLDivElement>(null),
     gesture = useRef<Gesture | null>(null)
+  const dropPreview = useDropPreview(doc)
   const [space, setSpace] = useState(false),
     [grid, toggle] = useState(memory.grid ?? false)
   const [rulers, setRulers] = useState<RulerState>(() => memory.rulers ?? emptyRulers())
@@ -463,7 +465,7 @@ export function Stage({
     const wheel = (e: WheelEvent) => {
       if ((e.target as Element).closest('.plot-ink[data-paste]')) return
       e.preventDefault()
-      if (gesture.current || wire.isOpen || typing) return
+      if (gesture.current || dropPreview.pending.current || wire.isOpen || typing) return
       const rect = host.current!.getBoundingClientRect()
       if (!e.ctrlKey && !e.metaKey && (e.deltaX || e.shiftKey)) {
         move((p) => ({ x: p.x - (e.deltaX || e.deltaY), y: p.y - (e.shiftKey ? 0 : e.deltaY) }))
@@ -657,22 +659,26 @@ export function Stage({
     }
     const motion = (dx: number, dy: number, e: PointerEvent<HTMLDivElement>) =>
       snapLayerMotion(frame, peers, dx, dy, z, e.shiftKey, e.ctrlKey || e.metaKey, snapLines)
+    function previewMove(q: ReturnType<typeof motion>) {
+      for (const el of elements) el.style.translate = q.dx + 'px ' + q.dy + 'px'
+      if (group) group.style.translate = q.dx * z + 'px ' + q.dy * z + 'px'
+    }
     gesture.current = {
       x,
       y,
       cancel: clear,
       move: (dx, dy, e) => {
-        if (Math.hypot(dx, dy) * z < 2) return
+        if (Math.hypot(dx, dy) * z < 2) return clear()
         const q = motion(dx, dy, e)
-        for (const el of elements) el.style.translate = q.dx + 'px ' + q.dy + 'px'
-        if (group) group.style.translate = q.dx * z + 'px ' + q.dy * z + 'px'
+        previewMove(q)
         setReadout({ x: 0, y: 0, lines: q.lines })
       },
       finish: (dx, dy, e) => {
-        clear()
-        if (Math.hypot(dx, dy) * z < 2) return
+        if (Math.hypot(dx, dy) * z < 2) return clear()
         const q = motion(dx, dy, e)
-        if (q.dx || q.dy) batchUpdate(drag(q.dx, q.dy))
+        if (!q.dx && !q.dy) return clear()
+        previewMove(q)
+        dropPreview.drop(() => batchUpdate(drag(q.dx, q.dy)), clear)
       },
     }
   }
@@ -726,6 +732,7 @@ export function Stage({
     if (
       typing ||
       gesture.current ||
+      dropPreview.pending.current ||
       wire.isOpen ||
       !e.isPrimary ||
       e.button === 2 ||
@@ -785,7 +792,11 @@ export function Stage({
     }
     const resizeHit = el.closest<SVGGElement>('[data-resize-selection]')?.dataset.resizeSelection
     if (resizeHit != null && t.sizing) {
-      gesture.current = { x, y, ...resizeGesture(t.sizing, +resizeHit, svg, z, showResize, batchUpdate) }
+      gesture.current = {
+        x,
+        y,
+        ...resizeGesture(t.sizing, +resizeHit, svg, z, showResize, batchUpdate, dropPreview.drop),
+      }
       return
     }
     const edgeHit = el.closest<SVGGElement>('[data-page-edge]')?.dataset.pageEdge as PageEdge | undefined
@@ -859,7 +870,11 @@ export function Stage({
         warn('위치가 데이터에 연결된 레이어는 끌어 복제할 수 없습니다. 복제 메뉴를 사용하세요.')
         return
       }
-      gesture.current = { x, y, ...copyDrag(svg, t.bounds.current, ids, z, t, paintSweep, setReadout, snapLines) }
+      gesture.current = {
+        x,
+        y,
+        ...copyDrag(svg, t.bounds.current, ids, z, t, paintSweep, setReadout, snapLines, dropPreview.drop),
+      }
       return
     }
     if (inBatch && (!e.shiftKey || t.ids.includes(picked))) {
@@ -1058,8 +1073,8 @@ export function Stage({
             gizmo.style.translate = `${dx * z}px ${dy * z}px`
           },
           finish: (dx, dy) => {
-            cancel()
-            if (Math.hypot(dx, dy) * z > 1) placeMap(key, round(target.x + dx), round(target.y + dy), token)
+            if (Math.hypot(dx, dy) * z <= 1) return cancel()
+            dropPreview.drop(() => placeMap(key, round(target.x + dx), round(target.y + dy), token), cancel)
           },
         }
         return

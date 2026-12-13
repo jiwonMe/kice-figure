@@ -22,9 +22,10 @@ import { X } from 'lucide-react'
 import { FileBar, OutputBar, Rail, ShortcutDialog } from './workspace/Workspace'
 import { Button } from './components/ui/button'
 import { Dialog, DialogTitle, DialogDescription, DialogContent } from './components/ui/dialog'
-import { apply, download, label, markPath, node, parent, type Document, type Tool, type Update } from './model'
+import { apply, download, label, markPath, node, parent, type Document, type Tool } from './model'
 import { initAnalytics, useDocumentEvents, editorError, workspaceEvent } from './workspace/analytics'
 import { draw, exportSVG, imageMark, type Drawing } from './render'
+import type { CommitChanges } from './canvas/useDropPreview'
 import { useSelection } from './canvas/useSelection'
 import { MultiInspector, SelectionMenu } from './canvas/SelectionTools'
 import { type Selection } from './canvas/selection'
@@ -178,11 +179,11 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     focusPart = id === state?.id ? state.focusPart : undefined,
     pick?: Selection,
   ) {
-    if (!state) return
+    if (!state) return false
     const token = ++version.current
     try {
       const drawing = placed ?? (doc === state.doc ? state.drawing : await (loading.current = draw(doc)))
-      if (token !== version.current) return
+      if (token !== version.current) return false
       if (
         !key ||
         key !== merge.current.key ||
@@ -220,11 +221,13 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       })
       warn('')
       edit(undefined)
+      return true
     } catch (e) {
       if (token === version.current) {
         editorError('render')
         warn(String(e))
       }
+      return false
     } finally {
       if (token === version.current) loading.current = undefined
     }
@@ -240,15 +243,14 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     ])
     // Nested layout, auto-sizing, or named dependencies may move other marks.
     if (!state.doc.page || id.includes('.') || mark.name || state.doc.layout || state.doc.autosize) {
-      void change(doc, id, key)
-      return
+      return change(doc, id, key)
     }
     const positions = new Map(state.drawing.positions)
     positions.set(id, { x, y })
-    void change(doc, id, key, state.hidden, { ...state.drawing, positions })
+    return change(doc, id, key, state.hidden, { ...state.drawing, positions })
   }
-  const commit: Update = (changes, key) => {
-    if (state && changes.length) void change(apply(state.doc, changes), state.id, key)
+  const commit: CommitChanges = (changes, key) => {
+    if (state && changes.length) return change(apply(state.doc, changes), state.id, key)
   }
   const { update, draft } = useMapEdit(state.doc, state.id, commit, active)
   function editCircuit(id: string, mark: CircuitMark, part?: string) {
@@ -393,7 +395,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     hidden: state?.hidden ?? new Set(),
     select: pick,
     save: (next, selected, hidden) =>
-      void change(next, selected.id, '', hidden, undefined, selected.focusPart ?? '', selected),
+      change(next, selected.id, '', hidden, undefined, selected.focusPart ?? '', selected),
     update: commit,
     warn,
     activatePen: () => setTool('pen'),

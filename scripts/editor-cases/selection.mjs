@@ -1,6 +1,83 @@
 import assert from "node:assert/strict";
 
 export default {
+  async dropFrames({page, wait}) {
+    // Embedded images make the SVG update span multiple frames. Inspect every
+    // painted position, including the interval before the new SVG is mounted.
+    await page.locator(".start-drawing").getByText("삽화·주석", {exact: true}).click();
+    const studio = page.locator(".art-studio");
+    await studio.getByRole("button", {name: "해안 침식 지형", exact: true}).click();
+    await studio.locator(".ink-board image").waitFor();
+    await studio.getByRole("button", {name: "삽화 넣기", exact: true}).click();
+    const first = page.locator('.drawing [data-layer="0"] image');
+    await first.waitFor();
+    await page.keyboard.press("Control+d");
+    await page.locator('.drawing [data-layer="1"] image').waitFor();
+    await page.keyboard.press("Control+a");
+    const frame = page.locator(".gizmo .layer-batch .multi-active");
+    await frame.waitFor();
+    const before = await first.boundingBox();
+    const x = before.x + before.width / 2,
+      y = before.y + before.height / 2;
+    async function gesture(dx, dy) {
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + dx, y + dy, {steps: 5});
+      await wait(65);
+    }
+    await gesture(-84, 27);
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    assert.deepEqual(await first.boundingBox(), before);
+    await gesture(121, -68);
+    await page.evaluate(() => {
+      const old = document.querySelector(".drawing > svg");
+      const read = () =>
+        [
+          '.drawing [data-layer="0"] image',
+          '.drawing [data-layer="1"] image',
+          ".gizmo .layer-batch .multi-active",
+        ].flatMap((selector) => {
+          const r = document.querySelector(selector)?.getBoundingClientRect();
+          return r ? [r.x, r.y] : [];
+        });
+      const frames = [read()];
+      window.dragFrames = new Promise((resolve) => {
+        let settled = 0;
+        const sample = () => {
+          frames.push(read());
+          if (!old.isConnected && ++settled >= 4) resolve(frames);
+          else if (frames.length > 120) resolve([]);
+          else requestAnimationFrame(sample);
+        };
+        window.addEventListener("pointerup", () => requestAnimationFrame(sample), {once: true, capture: true});
+      });
+    });
+    await page.mouse.up();
+    const frames = await page.evaluate(() => window.dragFrames);
+    assert.ok(frames.length >= 5, "The dropped drawing must replace the preview");
+    const [target] = frames;
+    assert.ok(
+      Math.abs(target[0] - before.x - 121) < 0.2 && Math.abs(target[1] - before.y + 68) < 0.2,
+      JSON.stringify(target),
+    );
+    for (const positions of frames) {
+      assert.equal(positions.length, 6);
+      assert.ok(
+        positions.every((value, i) => Math.abs(value - target[i]) < 0.5),
+        JSON.stringify({target, positions}),
+      );
+    }
+    assert.equal(
+      await page.locator('.drawing [data-layer][style*="translate"], .gizmo .layer-batch[style*="translate"]').count(),
+      0,
+    );
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.deepEqual(await first.boundingBox(), before);
+    await frame.waitFor();
+  },
+
   async figma({page, fresh, wait, click, shot, attr, get, insert, handle, drag}) {
     await insert("가계도");
 
