@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 475},
+  "description": "2025-JUN-segyeji-Q15-F01 · 서남아시아와 북아프리카 세 국가의 산업별 비율과 1인당 국내 총생산 비교 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 원의 중심과 면적은 인쇄본에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "bubbleChart",
+      "name": "산업별 비율과 1인당 국내 총생산",
+      "x": 56,
+      "y": 371.32,
+      "width": 321.7,
+      "height": 332.08,
+      "fontSize": 23.2,
+      "strokeWidth": 1.07,
+      "gridWidth": 0.77,
+      "gridDash": [4, 2.1],
+      "tickSize": 20.18,
+      "circleWidth": 1.92,
+      "xAxis": {
+        "min": 40,
+        "max": 70,
+        "step": 5,
+        "hideZero": true,
+        "breakAt": 41.63,
+        "breakSize": 16.1,
+        "labels": {"40": ""},
+        "labelGap": 14.33,
+        "title": {"text": "3차 산업 비율", "dx": -3.76, "dy": -5.31, "fontSize": 19.38},
+        "unit": {"text": "(%)", "dx": -4.8, "dy": -0.68, "fontSize": 18.17}
+      },
+      "yAxis": {
+        "min": 30,
+        "max": 60,
+        "step": 5,
+        "hideZero": true,
+        "breakAt": 31.3,
+        "breakSize": 16.1,
+        "labels": {"30": ""},
+        "labelGap": 3.2,
+        "title": {"text": "2\n차\n\n산\n업\n\n비\n율", "dx": 6.06, "dy": 1.15, "fontSize": 18.72, "leading": 21.2, "emptyLineHeight": 8.56},
+        "unit": {"text": "(%)", "dx": -1.01, "dy": 1.19, "fontSize": 17.34}
+      },
+      "points": [
+        {"x": 49.47, "y": 48.24, "value": 22.94, "label": {"text": "(가)", "dx": -19.36, "dy": -47.8}},
+        {"x": 55.25, "y": 32.8, "value": 3.63, "label": {"text": "(나)", "dx": -31.7, "dy": 15.4}},
+        {"x": 59.04, "y": 34.77, "value": 9.61, "label": {"text": "(다)", "dx": 37.55, "dy": -24.1}}
+      ],
+      "referenceValue": 25,
+      "referenceRadius": 32.96,
+      "fill": "#e5e5e5",
+      "legend": {
+        "x": 173.4,
+        "y": -332.08,
+        "width": 148.3,
+        "height": 122.96,
+        "title": {"text": "1인당 국내 총생산\n(천 달러)", "fontSize": 17.61, "leading": 21.5, "dy": -0.2},
+        "values": [25, 10, 5],
+        "fontSize": 18.73,
+        "center": 53.2,
+        "padding": 3.68,
+        "lineWidth": 0.8,
+        "guideLength": 57.9,
+        "labelSpacing": 16.1,
+        "dash": [4.2, 2.65],
+        "labels": {"25": "25", "10": "10", "5": "5"}
+      },
+      "origin": {"text": "0", "dx": 3.48, "dy": -1.1, "fontSize": 20.18}
+    },
+    {
+      "type": "worldMap",
+      "name": "서남아시아·북아프리카의 세 국가",
+      "x": 444.9,
+      "y": 39.27,
+      "width": 320.85,
+      "height": 353.23,
+      "projection": "conic",
+      "centralMeridian": 46.77624,
+      "scale": 8.088048,
+      "equator": 414.1343,
+      "stretchY": 0.945186,
+      "offsetX": 56.2724,
+      "parallel": 4.5047,
+      "fontSize": 21,
+      "strokeWidth": 0.86,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "countries": [{"id": "792", "fill": "#b2b2b2"}, {"id": "818", "fill": "#b2b2b2"}, {"id": "682", "fill": "#b2b2b2"}],
+      "borders": true,
+      "fillOnly": true,
+      "borderStyle": {"strokeWidth": 0.69, "dash": [2.3, 2.15], "stroke": "#232323"},
+      "detail": 0.51,
+      "islandMinArea": 1.43
+    },
+    {
+      "type": "text",
+      "name": "＊ 2, 3차 산업 비율은 국내 총생산 기준",
+      "encode": {
+        "update": {
+          "x": {"value": 12.5},
+          "y": {"value": 434.15},
+          "text": {"value": "＊ 2, 3차 산업 비율은 국내 총생산 기준이며, 원의 가운데 값임."},
+          "fontSize": {"value": 14.86},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2021)",
+      "encode": {
+        "update": {
+          "x": {"value": 416.1},
+          "y": {"value": 456.67},
+          "text": {"value": "(2021)"},
+          "fontSize": {"value": 16.71},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import {FractionGrip} from '../print/FractionGrip'
 import {VerticalGrip} from '../print/VerticalGrip'
 import {TrajectoryGrip} from '../physics/mechanics/TrajectoryGrip'
 import {NumberLineGrip} from '../charts/NumberLineGrip'
+import {BubbleGrip} from '../charts/BubbleGrip'
 import {ColumnGrip} from '../charts/ColumnGrip'
 import {StrokeGrip} from '../drawing/StrokeGrip'
 import {StripGrip} from '../diagrams/StripGrip'
@@ -107,6 +108,8 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'rangeEnd':
     case 'rangeSize':
     case 'rangeLink':return <NumberLineGrip {...{shape,z}}/>
+    case 'bubbleCenter':
+    case 'bubbleRadius':return <BubbleGrip {...{shape,z}}/>
     case 'comboNode':
     case 'comboLimit':
     case 'columnBody':
@@ -640,6 +643,8 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'rangeSize':return label+' · '+formatSize(shape.value)
     case 'rangeLink':return label+' · 확대 전 구간을 옮깁니다'
     case 'rangeBand':return label+' · Shift 방향 고정'
+    case 'bubbleCenter':return label+' · 좌표 이동 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'
+    case 'bubbleRadius':return shape.scale?'기준 반지름 · 모든 원과 범례를 함께 확대·축소':label+' · 둘레를 끌어 이 원의 크기 값 조절'
     case 'comboNode':return label+' · '+formatSize(shape.value)+' · 세로로 끌기 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'
     case 'comboLimit':return label+' · '+formatSize(shape.value)+' · 세로로 끌어 범위 조절'
     case 'columnBody':return label+' · 끌어서 높이 변경 · Shift로 여러 막대 선택'
@@ -929,6 +934,8 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'rangeSize':
     case 'ratioGrip':
     case 'typeSpacing':return formatSize(s.value)
+    case 'bubbleCenter':return '('+formatSize(s.x)+', '+formatSize(s.y)+') · '+formatSize(s.value)
+    case 'bubbleRadius':return (s.scale?'기준 반지름 ':'크기 값 ')+formatSize(s.value)
     case 'comboNode':
     case 'comboLimit':
     case 'columnWidth':

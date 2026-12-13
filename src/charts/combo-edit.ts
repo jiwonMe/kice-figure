@@ -1,4 +1,6 @@
-import {address, parseClipboard, type Sheet} from "../workspace/sheet.js";
+import {niceStep} from "./numeric-axis.js";
+import {readChartNumber as read} from "./chart-cells.js";
+import {parseClipboard, type Sheet} from "../workspace/sheet.js";
 import type {Path} from "../workspace/figure-path.js";
 import {compact, clamp} from "./column-geometry.js";
 import {comboLayout, type ComboSample} from "./combo-geometry.js";
@@ -30,11 +32,6 @@ export function removeComboPart(m: Chart, key: string): Chart {
   return next;
 }
 
-function niceStep(span: number) {
-  const order = 10 ** Math.floor(Math.log10(span / 5));
-  const n = span / (5 * order);
-  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * order;
-}
 function domain(m: Chart, side: ComboSide, fit: boolean): ComboAxis | undefined {
   const original = m[side];
   let low = Infinity,
@@ -153,16 +150,6 @@ export function moveComboValue(
   return next;
 }
 
-function read(v: string, row: number, col: number) {
-  const raw = v
-    .trim()
-    .replaceAll("−", "-")
-    .replace(/^([+-]?\d{1,3})(,\d{3})+(\.\d+)?$/, (s) => s.replaceAll(",", ""));
-  if (!raw) return null;
-  const value = Number(raw);
-  if (!Number.isFinite(value)) throw Error(address(row, col) + "에는 숫자나 빈칸을 입력하세요.");
-  return value;
-}
 function limit(n: number, s: number) {
   if (n < 1 || s < 1 || n * s > 8192) throw Error("복합 그래프는 한 계열 이상, 총 8,192칸 이내로 입력하세요.");
 }

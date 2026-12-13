@@ -14,6 +14,7 @@ import {
   Layers3,
   ChartNoAxesCombined,
   NotebookPen,
+  Bubbles,
   ChartColumn,
   ChevronRight,
   ChartLine,
@@ -240,6 +241,7 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   compositionChart: ['누적 막대와 점', ChartNoAxesCombined, '구성비 연령층별 인구 비율 구성 비중 누적 막대와 점 아파트 비율 백분율 compositionChart'],
   demographicChart: ['인구와 성비', ChartNoAxesCombined, '연령별 연령대 인구와 성비 인구 구조 고령화 demographicChart'],
   examPaper: ['자료지', NotebookPen, '보기 자료지 노트 수첩 철사 링 제본 종이 클립 말린 모서리 게시판 칠판 examPaper'],
+  bubbleChart: ['거품 그래프', Bubbles, '버블 차트 비례 원 크기 면적 좌표 산점도 강수량 GDP 비교 bubble bubbleChart'],
   inclineTrack: [
     '빗면과 도르래',
     Mountain,

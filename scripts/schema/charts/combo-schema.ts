@@ -1,3 +1,4 @@
+import {numericAxis as axis} from "./numeric-axis.js";
 import {
   annotations,
   base,
@@ -15,27 +16,6 @@ import {
 const zero = {...number, minimum: 0};
 const index = {type: "integer", minimum: 1, maximum: 64};
 const dash = {...list(zero), maxItems: 16};
-const axis = object(
-  {
-    min: number,
-    max: number,
-    step: positive,
-    subdivisions: index,
-    labelOffset: {type: "integer", minimum: 0, maximum: 63},
-    labels: {
-      type: "object",
-      propertyNames: {pattern: "^-?[0-9]+(\\.[0-9]+)?(e[+-]?[0-9]+)?$"},
-      additionalProperties: {type: "string"},
-    },
-    tickLength: zero,
-    labelGap: number,
-    minLabelInset: number,
-    hideZero: flag,
-    hidden: flag,
-    title: offsetLabel,
-  },
-  ["max"],
-);
 const series = object(
   {
     name: id,

@@ -1,34 +1,12 @@
 import type {ComboChartMark as Chart, ComboAxis, ComboSeries, ComboSide} from "./combo-types.js";
-import {compact, clamp, columnInk} from "./column-geometry.js";
+import {numericScale} from "./numeric-axis.js";
+import {compact, columnInk} from "./column-geometry.js";
 import {printLabelWidth} from "../print/typography.js";
 import type {DiagramPoint} from "../graphics/diagram-types.js";
 
 export function comboScale(axis: ComboAxis, height: number) {
-  const {min = 0, max} = axis;
-  if (!(max > min && height > 0 && Number.isFinite(max - min)))
-    throw RangeError("세로축 최댓값은 최솟값보다 커야 합니다.");
-  const step = axis.step ?? (max - min) / 5;
-  const s = axis.subdivisions ?? 1;
-  const interval = step / s;
-  if (!(interval > 0 && (max - min) / interval < 512)) throw RangeError("눈금이 너무 많습니다. 간격을 늘려 주세요.");
-  const y = (value: number) => (value === min ? 0 : (-height * (value - min)) / (max - min));
-  const invert = (px: number) => compact(min - (px * (max - min)) / height);
-  const ticks: {value: number; y: number; major: boolean; label: string}[] = [];
-  for (let i = 0; i <= Math.floor((max - min) / interval + 1e-8); i++) {
-    const value = compact(min + i * interval);
-    const normalized = Math.abs(value) < 1e-10 * step ? 0 : value;
-    const major = i % s === (axis.labelOffset ?? 0) % s;
-    ticks.push({
-      value: normalized,
-      y: y(normalized),
-      major,
-      label:
-        major && (!axis.hideZero || normalized !== 0)
-          ? (axis.labels?.[String(normalized)] ?? String(normalized).replace("-", "−"))
-          : "",
-    });
-  }
-  return {min, max, step, interval, base: clamp(0, min, max), y, invert, ticks};
+  const {position, ticks, ...scale} = numericScale(axis, height, -1);
+  return {...scale, y: position, ticks: ticks.map(({position, ...t}) => ({...t, y: position}))};
 }
 
 export function comboStyle(s: ComboSeries, j: number, fs: number, sw: number) {

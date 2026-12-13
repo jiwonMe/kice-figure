@@ -1,3 +1,4 @@
+import {bubbleChart} from "./charts/bubble.js";
 import {bitmapPlate} from "./illustration/bitmap.js";
 import {examPaper} from "./diagrams/exam-paper.js";
 import {comboChart} from "./charts/combo.js";
@@ -367,6 +368,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(bitmapPlate(mark), mark);
     } else if (mark.type === "examPaper") {
       emit(examPaper(mark), mark);
+    } else if (mark.type === "bubbleChart") {
+      emit(bubbleChart(mark), mark);
     } else if (mark.type === "inclineTrack") {
       emit(inclineTrack(mark), mark);
     } else if (mark.type === "vesselSystem") {

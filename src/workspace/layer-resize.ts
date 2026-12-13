@@ -33,6 +33,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
     1.32,
     lengths("exitOffset entryOffset separation margin padding secondBend rounding startGap endGap"),
   ],
+  bubbleChart: [17,1,lengths("referenceRadius circleWidth tickLength labelGap minLabelInset tickSize gridWidth breakSize padding guideLength labelSpacing lineWidth center")],
   comboChart: [
     17,
     1,
@@ -133,7 +134,7 @@ function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
     }
   }
   function visit(object: RecordNode, branch: string) {
-    const data = (m.type === "signalPlot" && branch === "series") || (m.type === "bitmapPlate" && branch === "notes");
+    const data = (m.type === "bubbleChart" && branch === "points") || (m.type === "signalPlot" && branch === "series") || (m.type === "bitmapPlate" && branch === "notes");
     for (const [key, value] of Object.entries(object)) {
       if (key === "colorStops") continue;
       if (key === "pattern" && value && typeof value === "object") {

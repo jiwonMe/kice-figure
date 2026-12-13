@@ -1,3 +1,5 @@
+import type {NumericAxis as ComboAxis} from "./numeric-axis.js";
+export type {ComboAxis};
 import type {DiagramAnnotation, DiagramPoint} from "../graphics/diagram-types.js";
 import type {OffsetLabel} from "../graphics/diagram-label.js";
 import type {InkPattern} from "../graphics/diagram-pattern.js";
@@ -5,24 +7,6 @@ import type {InkPattern} from "../graphics/diagram-pattern.js";
 export type ComboSide = "left" | "right";
 export type ComboKind = "bar" | "line" | "point";
 export type ComboMarker = "circle" | "square" | "diamond" | "triangle";
-export interface ComboAxis {
-  min?: number;
-  max: number;
-  /** Major labels are spaced in data units, with optional unlabelled subdivisions. */
-  step?: number;
-  subdivisions?: number;
-  /** Major label alignment in subdivisions, measured from the lower limit. */
-  labelOffset?: number;
-  /** Replace a printed tick label without changing data or scale. */
-  labels?: Record<string, string>;
-  tickLength?: number;
-  labelGap?: number;
-  /** Lift the first label to clear the horizontal unit. */
-  minLabelInset?: number;
-  hideZero?: boolean;
-  hidden?: boolean;
-  title?: OffsetLabel;
-}
 export interface ComboSeries {
   name: string;
   kind: ComboKind;

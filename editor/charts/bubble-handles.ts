@@ -1,0 +1,136 @@
+import type { BubbleChartMark as Chart } from '../../src/charts/bubble-types'
+import { printLabelWidth } from '../../src/print/typography'
+import { bubbleLayout, tickPosition } from '../../src/charts/bubble-geometry'
+import { bubbleXY, bubbleSize, resizeBubble } from '../../src/charts/bubble-edit'
+import { compact } from '../../src/charts/column-geometry'
+import { round, type Path } from '../model'
+import type { Drag, Handle } from '../canvas/gizmo'
+import { offsetGrip } from '../properties/label-handles'
+export type BubbleShape =
+  | { kind: 'bubbleCenter'; radius: number; left: number; bottom: number; value: number; x: number; y: number }
+  | { kind: 'bubbleRadius'; radius: number; value: number; scale: boolean }
+export function bubbleHandles(m: Chart, base: Path): Handle[] {
+  const { axes, fs, legend, w, h, points, title, origin } = bubbleLayout(m)
+  const handles: Handle[] = [],
+    radii: Handle[] = [],
+    labels: Handle[] = []
+  const add = (h: Handle) => labels.push({ ...h, showFor: undefined })
+  for (const q of [...points].sort((a, b) => b.r - a.r)) {
+    const { item, i, x, y, r } = q
+    const focus = 'points:' + i
+    const name = q.label?.text || '원 ' + (i + 1)
+    const path = [...base, 'points', i]
+    const move: Drag = (dx, dy, shift, free) => {
+      const pt = bubbleXY(m, x + dx, y + dy, shift, free)
+      return [
+        [[...path, 'x'], dx ? pt.x : item.x],
+        [[...path, 'y'], dy ? pt.y : item.y],
+      ]
+    }
+    handles.push({
+      x,
+      y,
+      focus,
+      cursor: 'move',
+      label: name + ' 원 중심',
+      visual: { kind: 'bubbleCenter', radius: r, left: -x, bottom: -y, x: item.x, y: item.y, value: item.value },
+      drag: move,
+      nudge: (dx, dy) => move(dx, dy, false, true),
+    })
+    radii.push({
+      x: x + r,
+      y,
+      focus,
+      cursor: 'ew-resize',
+      label: name + ' 크기 값',
+      visual: { kind: 'bubbleRadius', radius: r, value: item.value, scale: false },
+      showFor: r < 6 ? [focus] : undefined,
+      drag: (dx, _, shift, free) => [[[...path, 'value'], bubbleSize(m, r + dx, shift, free)]],
+    })
+    if (q.label) add(offsetGrip(q.label, q, fs, [...path, 'label'], focus, name + ' 기호', 0, q.dy))
+  }
+  for (const { id, axis, title, unit, horizontal, scale } of axes) {
+    const name = horizontal ? '가로' : '세로'
+    if (axis.hidden) continue
+    const size = m.tickSize ?? fs
+    for (const tick of scale.ticks) {
+      if (!tick.label) continue
+      const { x, y, shift } = tickPosition(axis, horizontal, tick, size)
+      const width = printLabelWidth(tick.label, size)
+      labels.push({
+        x: x - (horizontal ? 0 : width / 2),
+        y,
+        focus: id,
+        showFor: [id],
+        cursor: 'move',
+        label: name + '축 눈금 ' + tick.value + ' 위치',
+        visual: {
+          kind: 'annotation',
+          width: width + 3,
+          height: size * 1.13,
+          anchor: { x: -shift.x, y: -shift.y },
+        },
+        drag: (dx, dy) => [
+          [[...base, id, 'labelShifts', String(tick.value)], { x: round(shift.x + dx), y: round(shift.y + dy) }],
+        ],
+      })
+    }
+    if (axis.title) add(offsetGrip(axis.title, title, fs, [...base, id, 'title'], id, name + '축 제목'))
+    if (axis.unit) add(offsetGrip(axis.unit, unit, fs, [...base, id, 'unit'], id, name + '축 단위'))
+  }
+  if (m.origin) add(offsetGrip(m.origin, origin, m.tickSize ?? fs, [...base, 'origin'], 'origin', '원점 기호'))
+  if (m.title) add(offsetGrip(m.title, title, fs, [...base, 'title'], 'title', '그래프 제목'))
+  if (legend) {
+    const { key: k, width, height, items } = legend
+    const q = items[0]
+    handles.push({
+      x: k.x + width / 2,
+      y: k.y + height / 2,
+      focus: 'legend',
+      label: '크기 범례 이동',
+      cursor: 'move',
+      visual: { kind: 'columnLegend', width, height },
+      drag: (dx, dy) => [
+        [[...base, 'legend', 'x'], round(k.x + dx)],
+        [[...base, 'legend', 'y'], round(k.y + dy)],
+      ],
+    })
+    if (k.title)
+      add(offsetGrip(k.title, legend.title, legend.fs, [...base, 'legend', 'title'], 'legend', '크기 범례 제목'))
+    radii.push({
+      x: q.x + q.r,
+      y: q.y,
+      focus: 'scale',
+      label: '모든 원의 배율',
+      cursor: 'ew-resize',
+      visual: { kind: 'bubbleRadius', radius: q.r, value: m.referenceRadius, scale: true },
+      drag: (dx, _, shift, free) => {
+        const r = (m.referenceRadius * (q.r + dx)) / q.r
+        const next = free ? compact(r) : shift ? Math.round(r) : round(r)
+        return [[[...base, 'referenceRadius'], Math.max(0.1, Math.min(next, Math.min(w, h)))]]
+      },
+    })
+  }
+  handles.push({
+    x: w,
+    y: -h,
+    focus: 'chart',
+    label: '거품 그래프 크기',
+    cursor: 'nesw-resize',
+    visual: { kind: 'frameCorner', w, h, left: false, top: true },
+    drag: (dx, dy, shift) => {
+      const s = Math.max(24 / w, 24 / h, 1 + (dx * w - dy * h) / (w * w + h * h))
+      return [
+        [
+          base,
+          resizeBubble(
+            m,
+            round(shift ? w * s : Math.max(24, w + dx)),
+            round(shift ? h * s : Math.max(24, h - dy)),
+          ),
+        ],
+      ]
+    },
+  })
+  return [...handles, ...labels, ...radii]
+}

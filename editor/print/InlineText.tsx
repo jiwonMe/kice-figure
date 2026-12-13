@@ -192,7 +192,7 @@ function edits(doc: Document, { id, path }: LabelBinding, raw: string) {
       : raw
   const changes: Change[] = [[path, value]]
   const m = node(doc, id)
-  if (m.type === 'comboChart' && path.at(-2) === 'labels') {
+  if ((m.type === 'comboChart' || m.type === 'bubbleChart') && path.at(-2) === 'labels') {
     const target = path.slice(0, -1)
     return [[target, { ...at(doc, target), [String(path.at(-1))]: raw }]] as Change[]
   }

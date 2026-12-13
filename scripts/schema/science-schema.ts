@@ -1,3 +1,4 @@
+import {bubbleChart} from "./charts/bubble-schema.js";
 import {bitmapPlate} from "./illustration/bitmap-schema.js";
 import {examPaper} from "./diagrams/exam-paper-schema.js";
 import {comboChart} from "./charts/combo-schema.js";
@@ -104,6 +105,7 @@ export const scienceDefinitions = {
   comboChart,
   bitmapPlate,
   examPaper,
+  bubbleChart,
   inclineTrack,
   drawingGuide,
   windField,

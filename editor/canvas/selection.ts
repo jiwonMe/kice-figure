@@ -85,6 +85,7 @@ export function gripBox(h: Handle): LayerBox {
     case 'flowNode':
     case 'annotation':
       return size(s.width, s.height)
+    case 'bubbleCenter':
     case 'timeSample':
       return size(2 * s.radius, 2 * s.radius)
     case 'slopeWheel':

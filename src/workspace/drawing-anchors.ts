@@ -6,6 +6,7 @@ import {trajectoryLayout} from "../physics/mechanics/trajectory-geometry.js";
 import {numberLineLayout} from "../charts/number-line-geometry.js";
 import type {FigureMark} from "../types.js";
 import type {DiagramPoint as Point} from "../graphics/diagram-types.js";
+import {bubbleLayout} from "../charts/bubble-geometry.js";
 import {comboLayout} from "../charts/combo-geometry.js";
 import {columnLayout} from "../charts/column-geometry.js";
 import {inclineLayout} from "../physics/mechanics/incline-geometry.js";
@@ -153,6 +154,18 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       const l = motionLayout(m);
       for (const {box: q} of l.positions) box(q, q.width / 2, q.height / 2);
       for (const t of l.ticks) point(t.start, "눈금");
+      break;
+    }
+    case "bubbleChart": {
+      const l = bubbleLayout(m);
+      for (const x of [0,l.w])for(const y of [0,-l.h])point({x,y},"그래프 모서리");
+      for (const q of l.points){
+        point(q, "원 중심");
+        for (const sign of [-1,1]) {
+          point({x:q.x+sign*q.r,y:q.y},"원 둘레");
+          point({x:q.x,y:q.y+sign*q.r},"원 둘레");
+        }
+      }
       break;
     }
     case "comboChart": {

@@ -1,6 +1,76 @@
 import assert from "node:assert/strict";
 
 export default {
+  async bubbleChart({page, wait, shot, h, get, drag, insert, pick}) {
+    await insert("거품 그래프");
+    const btn = (name) => page.getByRole("group", {name: "거품 그래프 편집"}).getByRole("button", {name, exact: true});
+    const first = await get();
+    assert.equal(first.type, "bubbleChart");
+    await shot("bubble-start");
+    await pick("편집 대상", "yAxis");
+    await drag(h("세로축 눈금 10 위치", ".part-outline"), -3, 7);
+    const tick = await get();
+    assert(tick.yAxis.labelShifts["10"].y > 0);
+    assert.deepEqual(tick.points, first.points);
+    await page.getByRole("button", {name: "눈금 위치 초기화", exact: true}).click();
+    await wait(260);
+    assert(!(await get()).yAxis.labelShifts);
+    await pick("편집 대상", "chart");
+    await drag(h("(가) 원 중심"), 20, 14);
+    const moved = await get();
+    assert.ok(moved.points[0].x > first.points[0].x && moved.points[0].y < first.points[0].y);
+    assert.equal(moved.points[0].value, first.points[0].value);
+    await drag(h("(가) 크기 값"), 12, 0);
+    const larger = await get();
+    assert.ok(larger.points[0].value > moved.points[0].value);
+    assert.deepEqual(larger.points[1], first.points[1]);
+    await drag(h("모든 원의 배율"), 8, 0);
+    const rescaled = await get();
+    assert.ok(rescaled.referenceRadius > first.referenceRadius);
+    assert.deepEqual(rescaled.points, larger.points);
+    await btn("표 붙여넣기").click();
+    const data = page.getByRole("textbox", {name: "거품 그래프 표 붙여넣기"});
+    await data.fill("A\t1\t2\t-5");
+    await data.press("Control+Enter");
+    await page.locator('.plot-ink [role="alert"]').waitFor();
+    await data.fill("기호\t기온\t인구\t연 강수량\nA\t10\t14\t2,000\nB\t25\t4\t500\nC\t14\t9\t800");
+    await data.press("Control+Enter");
+    await wait(310);
+    const pasted = await get();
+    assert.equal(pasted.points[0].value, 2000);
+    assert.equal(pasted.legend.title.text, "연 강수량");
+    assert.equal(pasted.xAxis.title.text, "기온");
+    assert.equal(pasted.yAxis.title.text, "인구");
+    assert(!pasted.xAxis.unit && !pasted.yAxis.unit);
+    const edit = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    const title = await page.locator(".drawing text[data-label-index]").filter({hasText: /^A$/}).first().boundingBox();
+    await page.mouse.dblclick(title.x + title.width / 2, title.y + title.height / 2);
+    await edit.fill("갑");
+    await edit.press("Enter");
+    await wait(300);
+    assert.equal((await get()).points[0].label.text, "갑");
+    const board = await page.locator(".board").boundingBox();
+    const z = board.width / 660;
+    await btn("처음부터 원 그리기").click();
+    await page.mouse.move(board.x + (first.x + first.width * 0.42) * z, board.y + (first.y - first.height * 0.42) * z);
+    await page.mouse.down();
+    await page.mouse.move(
+      board.x + (first.x + first.width * 0.42 + 22) * z,
+      board.y + (first.y - first.height * 0.42) * z,
+      {steps: 7},
+    );
+    await wait(120);
+    await shot("bubble-draw");
+    await page.mouse.up();
+    await wait(240);
+    await page.keyboard.press("Escape");
+    const drawn = await get();
+    assert.equal(drawn.points.length, 1);
+    assert.ok(drawn.points[0].value > 0);
+    await page.keyboard.press("Control+z");
+    await wait(300);
+    assert.equal((await get()).points.length, 3);
+  },
   async comboStack({page, wait, shot, h, get, drag, pick, insert}) {
     await insert("누적 막대와 점");
     const before = await get();

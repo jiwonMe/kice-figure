@@ -1,3 +1,6 @@
+import {bubbleHandles} from './charts/bubble-handles'
+import type { BubbleChartMark } from '../src/charts/bubble-types'
+import {bubblePart,removeBubblePart} from '../src/charts/bubble-edit'
 import {bitmapHandles} from './illustration/bitmap-handles'
 import {noteIndex,removePlatePart} from '../src/illustration/bitmap-edit'
 import type {BitmapPlateMark} from '../src/illustration/bitmap-types'
@@ -203,6 +206,7 @@ export function hasSciencePart(mark: RecordNode, id: string) {
     case 'comboChart': return !!comboPart(mark as ComboChartMark,id)
     case 'bitmapPlate': return noteIndex(mark as BitmapPlateMark,id)>=0
     case 'examPaper': return !!examPaperPart(mark as ExamPaperMark,id)
+    case 'bubbleChart': return !!bubblePart(mark as BubbleChartMark,id)
     case 'inclineTrack': return !!inclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return !!fieldPart(mark as FieldDiagramMark,id)
     case 'orbitSystem': return !!orbitPart(mark as OrbitSystemMark,id)
@@ -273,6 +277,7 @@ export function removeSciencePart(mark: RecordNode, id: string): FigureMark | un
     case 'comboChart': return removeComboPart(mark as ComboChartMark,id)
     case 'bitmapPlate': return removePlatePart(mark as BitmapPlateMark,id)
     case 'examPaper': return removeExamPaperPart(mark as ExamPaperMark,id)
+    case 'bubbleChart': return removeBubblePart(mark as BubbleChartMark,id)
     case 'inclineTrack': return removeInclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return removeFieldPart(mark as FieldDiagramMark,id)
     case 'orbitSystem': return removeOrbitPart(mark as OrbitSystemMark,id)
@@ -484,6 +489,7 @@ function objectHandles(mark:RecordNode, base:Path):Handle[]{
     case 'comboChart': return comboHandles(mark as ComboChartMark,base)
     case 'bitmapPlate': return bitmapHandles(mark as BitmapPlateMark,base)
     case 'examPaper': return examPaperHandles(mark as ExamPaperMark,base)
+    case 'bubbleChart': return bubbleHandles(mark as BubbleChartMark,base)
     case 'inclineTrack': return inclineHandles(mark as InclineTrackMark,base)
     case 'fieldDiagram': return fieldHandles(mark as FieldDiagramMark,base)
     case 'orbitSystem': return orbitHandles(mark as OrbitSystemMark,base)

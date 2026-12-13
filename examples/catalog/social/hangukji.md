@@ -2,7 +2,7 @@
 
 # 한국지리
 
-[과목 목록](../../README.md) · 76 / 276개 편집 가능
+[과목 목록](../../README.md) · 77 / 276개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -30,6 +30,7 @@
 
 | 시험 | 문항 | 유형 | 주요 요소 | 에디터 | 파일 |
 | --- | --- | --- | --- | --- | --- |
+| 수능 | 9번 F01 | 크기 기호 산점도 | 자료지 · 설명 카드 · 거품 그래프 | [편집](https://kice-figure.vercel.app/?figure=2026-CSAT-hangukji-Q09-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-CSAT-hangukji-Q09-F01) | [JSON](../../reference/2026-CSAT-hangukji-Q09-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/크기%20기호%20산점도/대표_한국지리_2026-CSAT-hangukji-Q09-F01.png) |
 | 9월 | 8번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2026-SEP-hangukji-Q08-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-SEP-hangukji-Q08-F01) | [JSON](../../reference/2026-SEP-hangukji-Q08-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2026-SEP-hangukji-Q08-F01.png) |
 | 9월 | 12번 F01 | 막대·선 복합 그래프 | 구간 | [편집](https://kice-figure.vercel.app/?figure=2026-SEP-hangukji-Q12-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-SEP-hangukji-Q12-F01) | [JSON](../../reference/2026-SEP-hangukji-Q12-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/막대·선%20복합%20그래프/대표_한국지리_2026-SEP-hangukji-Q12-F01.png) · [SVG](../../reference/2026-SEP-hangukji-Q12-F01.svg) |
 | 9월 | 16번 F01 | 누적 막대·구성비 띠 | 구간 | [편집](https://kice-figure.vercel.app/?figure=2026-SEP-hangukji-Q16-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-SEP-hangukji-Q16-F01) | [JSON](../../reference/2026-SEP-hangukji-Q16-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/누적%20막대·구성비%20띠/대표_한국지리_2026-SEP-hangukji-Q16-F01.png) · [SVG](../../reference/2026-SEP-hangukji-Q16-F01.svg) |

@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 665},
+  "description": "2026-CSAT-hangukji-Q09-F01 · 극한 기후 지표를 설명한 자료와 네 지점의 한파·폭염·호우 일수 비교 · 원의 위치와 면적은 인쇄본에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "자료 테두리",
+      "x": 6.5,
+      "y": 3.5,
+      "width": 765.0,
+      "height": 655.02,
+      "binding": "plain",
+      "pages": 1,
+      "offset": 4.35,
+      "strokeWidth": 1.01,
+      "stroke": "#111111"
+    },
+    {
+      "type": "examCard",
+      "name": "극한 기후 설명문",
+      "text": "   최근 극한 기후 현상에 대한 관심이 높아지고 있다. 기상청은 극한\n기후의 현황을 파악하기 위해 다양한 지표를 활용하고 있다. 대표적으로는\n폭염 일수(일 최고 기온이 33℃ 이상인 날의 연중 일수), 한파 일수(일 최저\n기온이 −12℃ 이하인 날의 연중 일수), 호우 일수(일 강수량이 80 mm\n이상인 날의 연중 일수) 등이 있다.",
+      "x": 389.4,
+      "y": 110.87,
+      "width": 722.5,
+      "fontSize": 23.02,
+      "align": "justify",
+      "wrap": false,
+      "strokeWidth": 0,
+      "paddingX": 0,
+      "paddingY": 0,
+      "leading": 36.4
+    },
+    {
+      "type": "bubbleChart",
+      "name": "한파·폭염·호우 일수 비교",
+      "x": 245.72,
+      "y": 543.59,
+      "width": 239.72,
+      "height": 284.09,
+      "fontSize": 23.34,
+      "strokeWidth": 1.04,
+      "gridWidth": 0.85,
+      "gridDash": [4.0, 2.45],
+      "tickSize": 20.44,
+      "circleWidth": 2.01,
+      "xAxis": {
+        "min": 0,
+        "max": 20,
+        "step": 5,
+        "hideZero": true,
+        "tickLength": 6.5,
+        "labelGap": 14.85,
+        "title": {"text": "한파 일수", "dx": 0.29, "dy": -5.14, "fontSize": 19.09},
+        "unit": {"text": "(일)", "dx": 0.36, "dy": -0.39, "fontSize": 18.61}
+      },
+      "yAxis": {
+        "min": 0,
+        "max": 25,
+        "step": 5,
+        "hideZero": true,
+        "tickLength": 6.6,
+        "labelGap": 3.39,
+        "labelShifts": {"10": {"x": -0.9, "y": 13.96}},
+        "title": {"text": "폭\n염\n\n일\n수", "dx": 3.14, "dy": 0.3, "fontSize": 18.36, "leading": 19.53, "emptyLineHeight": 8.55},
+        "unit": {"text": "(일)", "dx": -2.06, "dy": 1.15, "fontSize": 18.61}
+      },
+      "points": [
+        {"x": 0.98, "y": 22.8, "value": 1.8, "label": {"text": "(가)", "dx": 38.1, "dy": -0.4}},
+        {"x": 6.18, "y": 15.39, "value": 1, "label": {"text": "(나)", "dx": 11.18, "dy": -27.64}},
+        {"x": 0.0, "y": 11.62, "value": 5.55, "label": {"text": "(다)", "dx": 29.53, "dy": 35.3}},
+        {"x": 18.07, "y": 11.41, "value": 2.78, "label": {"text": "(라)", "dx": -42.03, "dy": -0.82}}
+      ],
+      "referenceValue": 6,
+      "referenceRadius": 23.4,
+      "legend": {
+        "x": 249.99,
+        "y": -284.09,
+        "width": 112.64,
+        "height": 89.98,
+        "title": {"text": "호우 일수(일)", "fontSize": 16.89, "dy": -0.69},
+        "values": [6, 3, 1],
+        "fontSize": 18.1,
+        "center": 47.47,
+        "padding": 6.12,
+        "lineWidth": 0.9,
+        "guideLength": 32.4,
+        "labelSpacing": 14.86,
+        "dash": [3.2, 2.4]
+      },
+      "origin": {"text": "0", "dx": 0.84, "dy": -2.23, "fontSize": 20.34}
+    },
+    {
+      "type": "text",
+      "name": "＊ 폭염 일수와 한파 일수는 원의 가운데 값",
+      "encode": {
+        "update": {
+          "x": {"value": 213},
+          "y": {"value": 614.18},
+          "text": {"value": "＊ 폭염 일수와 한파 일수는 원의 가운데 값임."},
+          "fontSize": {"value": 16.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊＊ 1991~2020년의 평년값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 197.58},
+          "y": {"value": 637.01},
+          "text": {"value": "＊＊ 1991~2020년의 평년값임."},
+          "fontSize": {"value": 16.32},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(기상청)",
+      "encode": {
+        "update": {
+          "x": {"value": 608},
+          "y": {"value": 637.01},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 16.9},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

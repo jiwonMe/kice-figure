@@ -1,3 +1,5 @@
+import { BubbleControls } from './charts/BubbleControls'
+import type { BubbleChartMark } from '../src/charts/bubble-types'
 import { BitmapControls, OpenIllustration } from './illustration/BitmapControls'
 import { asPlate } from './illustration/IllustrationProvider'
 import type { BitmapPlateMark } from '../src/types'
@@ -664,6 +666,8 @@ function Controls({
     return <ComboControls mark={m as ComboChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'examPaper')
     return <ExamPaperControls mark={m as ExamPaperMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'bubbleChart')
+    return <BubbleControls mark={m as BubbleChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'inclineTrack')
     return <InclineControls mark={m as InclineTrackMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'fieldDiagram')
