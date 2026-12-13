@@ -68,8 +68,10 @@ function KoreaScope({ s, m }: { s: Studio; m: KoreaMapMark }) {
           value={current}
           onChange={(e) => {
             const ids = e.target.value
-            if (ids === 'peninsula') commit(showPeninsula(m))
-            else if (ids !== 'current') commit(changeScope(m, ids ? ids.split(' ') : []))
+            if (ids === 'peninsula') {
+              s.feature('peninsula')
+              commit(showPeninsula(m))
+            } else if (ids !== 'current') commit(changeScope(m, ids ? ids.split(' ') : []))
           }}
         >
           <option value="peninsula">한반도</option>

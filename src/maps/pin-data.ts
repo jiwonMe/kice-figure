@@ -1,0 +1,160 @@
+import {clipboardField, parseClipboard} from "../workspace/sheet.js";
+import {parseCoordinate} from "./coordinate-input.js";
+import {frameKoreaPins, framePins} from "./map-edit.js";
+import {pinProjector} from "./pin-coordinates.js";
+import {arrangeLabels, mapItems, pinIndex} from "./map-labels.js";
+import type {MapObject} from "./map-places.js";
+import type {MapPin} from "./world-types.js";
+
+const headerNames = {
+  row: /^(순번|기존순번|행번호|index)$/,
+  label: /^(기호|지점|지명|지점명|관측소|관측소명|지역|라벨|이름|name|label|station|site)$/,
+  lon: /^(경도|lon|lng|longitude)$/,
+  lat: /^(위도|lat|latitude)$/,
+  radius: /^(반지름|점반지름|radius)$/,
+};
+type Column = keyof typeof headerNames;
+const headings = Object.keys(headerNames) as Column[];
+function column(text: string) {
+  const name = text
+    .toLowerCase()
+    .replace(/\s+/g, "")
+    .replace(/\((?:도|°|deg|px)\)$/, "");
+  return headings.find((k) => headerNames[k].test(name));
+}
+function table(raw: string) {
+  return parseClipboard(raw.replace(/^\ufeff/, ""), raw.includes("\t") ? "\t" : ",");
+}
+export function isPointTable(raw: string) {
+  const head = table(raw.split(/\r?\n/, 1)[0])[0]?.map(column) ?? [];
+  return head.includes("lat") && head.includes("lon");
+}
+
+export function pinDataText(m: MapObject, ids?: string[]) {
+  const pins = m.pins ?? [];
+  const indices = ids?.length ? ids.map(pinIndex) : pins.map((_, i) => i);
+  return [
+    ["순번", "기호", "경도", "위도", "반지름"],
+    ...indices
+      .filter((i) => pins[i])
+      .map((i) => {
+        const {label, lon, lat, radius} = pins[i];
+        return [i + 1, label, lon, lat, radius];
+      }),
+  ]
+    .map((row) => row.map(clipboardField).join("\t"))
+    .join("\n");
+}
+
+type Entry = {i: number; pin: MapPin; added: boolean; outside: boolean; line: number};
+export type PinImport = {
+  map: MapObject;
+  entries: Entry[];
+  errors: string[];
+  outside: number;
+  added: number;
+};
+
+/** Only an explicit, one-based 순번 updates a site. Duplicate names are intentional in exam maps. */
+export function readPinData(m: MapObject, raw: string, fit = false): PinImport {
+  const result: PinImport = {map: m, entries: [], errors: [], outside: 0, added: 0};
+  const {errors, entries} = result;
+  const matrix = table(raw);
+  const head = matrix[0]?.map(column) ?? [];
+  const header = head.includes("lon") || head.includes("lat");
+  if (matrix.length > 1000 + (header ? 1 : 0)) {
+    errors.push("한 번에 1,000행까지 붙여 넣을 수 있습니다.");
+    return result;
+  }
+  if (header) {
+    if (!head.includes("lon") || !head.includes("lat")) errors.push("경도와 위도 열이 모두 필요합니다.");
+    if (head.some((c) => !c)) errors.push("머리글에는 순번, 기호, 경도, 위도, 반지름만 쓸 수 있습니다.");
+    if (new Set(head).size !== head.length) errors.push("같은 열을 두 번 넣었습니다.");
+    if (errors.length) return result;
+  }
+  const old = m.pins ?? [];
+  const pins = old.slice();
+  const replaced = new Set<number>();
+  for (const [pos, cells] of matrix.entries()) {
+    const line = pos + 1;
+    if ((header && !pos) || cells.every((v) => !v.trim())) continue;
+    const cols: (Column | undefined)[] = header
+      ? head
+      : cells.length === 2
+        ? ["lon", "lat"]
+        : ["label", "lon", "lat", "radius"];
+    const cell = (key: Column) => cells[cols.indexOf(key)]?.trim() ?? "";
+    const error = (message: string) => errors.push(line + "행 · " + message);
+    if (cells.length > cols.length) {
+      error("열 수를 확인하세요. 쉼표가 든 기호는 따옴표로 감쌉니다.");
+      continue;
+    }
+    const row = cell("row");
+    const i = row ? Number(row) - 1 : pins.length;
+    if (row && (!/^\d+$/.test(row) || !old[i])) {
+      error("현재 지도에 없는 순번입니다. 새 지점은 순번을 비워 두세요.");
+      continue;
+    }
+    if (replaced.has(i)) {
+      error("같은 순번을 두 번 지정했습니다.");
+      continue;
+    }
+    const lon = parseCoordinate(cell("lon"), "lon");
+    const lat = parseCoordinate(cell("lat"), "lat");
+    if (lon === undefined || lat === undefined) {
+      const flipped =
+        lon !== undefined &&
+        lat === undefined &&
+        parseCoordinate(cell("lat"), "lon") !== undefined &&
+        Math.abs(lon) <= 90;
+      error(
+        flipped
+          ? "위도가 범위를 벗어났습니다. 경도와 위도 순서를 확인하세요."
+          : lon === undefined
+            ? "경도는 동서 180° 이내입니다."
+            : "위도는 남북 90° 이내입니다.",
+      );
+      continue;
+    }
+    const size = cell("radius");
+    if (size && (!/^(?:\d+\.?\d*|\.\d+)$/.test(size) || !Number.isFinite(+size) || +size <= 0)) {
+      error("반지름은 0보다 큰 숫자로 입력하세요.");
+      continue;
+    }
+    const pin: MapPin = {
+      ...old[i],
+      lon,
+      lat,
+      label: cols.includes("label") ? cell("label") : (old[i]?.label ?? ""),
+      ...(size && {radius: Number(size)}),
+    };
+    if (row) replaced.add(i);
+    else result.added++;
+    entries.push({i, pin, added: !row, outside: false, line});
+    pins[i] = pin;
+  }
+  if (errors.length || !entries.length) return result;
+  const next = {...m, pins};
+  const indices = entries.map((e) => e.i);
+  const map = fit ? (next.type === "koreaMap" ? frameKoreaPins(next, indices) : framePins(next, indices)) : next;
+  const project = pinProjector(map);
+  for (const e of entries) {
+    const [x, y] = project([e.pin.lon, e.pin.lat]);
+    if (!Number.isFinite(x + y) && m.type === "koreaMap") {
+      errors.push(e.line + "행 · 한국 지도에 투영할 수 없습니다. 세계 지도를 사용하세요.");
+    }
+    if (!(x >= 0 && x <= map.width && y >= 0 && y <= map.height)) {
+      e.outside = true;
+      result.outside++;
+    }
+  }
+  if (!errors.length) result.map = map;
+  return result;
+}
+
+/** Only newly inserted labels can move. Existing cards, routes and formatting are retained. */
+export function placePinData(result: PinImport) {
+  if (result.errors.length || !result.entries.length) return result.map;
+  const ids = result.entries.filter((e) => e.added && !e.outside && e.pin.label).map((e) => "pin:" + e.i);
+  return ids.length ? arrangeLabels(result.map, mapItems(result.map, []), ids) : result.map;
+}

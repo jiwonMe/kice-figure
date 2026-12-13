@@ -1014,6 +1014,70 @@ export default {
       ["A", "B", "C"],
     );
   },
+  async mapSiteImport({page, wait, get, shot}) {
+    await startMap(page);
+    await choose(page, "자료 붙여넣기");
+    const dialog = page.locator(".ms-paste"),
+      field = dialog.getByLabel("지도 자료", {exact: true});
+    await field.fill("위도\t기호\t경도\n37.55\tA\t126.97\n97°\tB\t129.08");
+    assert.equal(await button(dialog, "지점 위경도").getAttribute("aria-pressed"), "true");
+    await dialog.getByRole("alert").getByRole("button").first().click();
+    assert.equal(await field.evaluate((el) => el.value.slice(el.selectionStart, el.selectionEnd)), "97°\tB\t129.08");
+    assert(await button(dialog, "자료 적용").isDisabled());
+    await field.fill("위도\t기호\t경도\t반지름\n북위 37도 33분\tA\t126.97\t4.2\n35.18\tB\t동경 129도 4분 48초\t3.5");
+    await dialog.getByLabel("입력 지점에 지도 맞춤").check();
+    await wait(200);
+    const preview = dialog.getByRole("table", {name: "지점 자료 미리보기"});
+    assert.deepEqual(await preview.getByRole("columnheader").allTextContents(), [
+      "작업",
+      "기호",
+      "경도",
+      "위도",
+      "반지름",
+    ]);
+    assert.deepEqual(await preview.locator("tbody tr").first().locator("td").allTextContents(), [
+      "추가",
+      "A",
+      "126.97°",
+      "37.55°",
+      "4.2",
+    ]);
+    await shot("map-point-paste");
+    await page.setViewportSize({width: 390, height: 802});
+    await wait(270);
+    await shot("map-point-paste-small");
+    assert(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+    await page.setViewportSize({width: 1390, height: 935});
+    await field.press("Control+Enter");
+    await dialog.waitFor({state: "hidden"});
+    const pins = studio(page).locator(".ms-point");
+    await wait(300);
+    assert.equal(await pins.count(), 2);
+    await choose(page, "지도 실행 취소");
+    await wait(210);
+    assert.equal(await pins.count(), 0);
+    await choose(page, "지도 다시 실행");
+    await wait(200);
+    await choose(page, "자료 붙여넣기");
+    await button(dialog, "지점 위경도").click();
+    await field.fill("순번,기호,경도,위도\n2,나,129.08,35.184\n,다,127.14,36.54");
+    await dialog.getByText("추가 1 · 수정 1").waitFor();
+    await button(dialog, "자료 적용").click();
+    await dialog.waitFor({state: "hidden"});
+    await wait(180);
+    assert.equal(await pins.count(), 3);
+    await shot("map-point-import");
+    await result(page);
+    const m = await get();
+    assert.deepEqual(
+      m.pins.map((p) => [p.label, p.lon, p.lat, p.radius]),
+      [
+        ["A", 126.97, 37.55, 4.2],
+        ["나", 129.08, 35.184, 3.5],
+        ["다", 127.14, 36.54, undefined],
+      ],
+    );
+  },
   async mapData({page, shot, get, wait, drag}) {
     await startMap(page);
     await choose(page, "시군");

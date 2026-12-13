@@ -5,6 +5,11 @@ const local: Record<string, string> = {동경: "E", 서경: "W", 북위: "N", �
 
 /** Spreadsheet and field input. Require a consistent axis, direction and unit order. */
 export function parseCoordinate(raw: string, axis: CoordinateAxis): number | undefined {
+  // Spreadsheets may serialize small decimal degrees as 1E-7.
+  if (/^[+-]?(?:\d+\.?\d*|\.\d+)[eE][+-]?\d+$/.test(raw.trim())) {
+    const n = Number(raw);
+    return Math.abs(n) <= (axis === "lon" ? 180 : 90) ? n : undefined;
+  }
   let value = raw
     .trim()
     .toUpperCase()

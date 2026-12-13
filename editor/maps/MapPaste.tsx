@@ -1,0 +1,299 @@
+import { useMemo, useState, useRef } from 'react'
+import { Check, Copy, FileSpreadsheet, X, AlertTriangle, MapPin, Map } from 'lucide-react'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
+import { recomposeKorea } from '../../src/maps/map-compose'
+import { readMapData, mapDataText } from '../../src/maps/map-data'
+import { isPointTable, readPinData, pinDataText, placePinData, type PinImport } from '../../src/maps/pin-data'
+import { regionFill } from '../../src/maps/map-regions'
+import { Toggle } from './MapInputs'
+import type { Studio } from './useMapStudio'
+import './map-paste.css'
+
+function PointPreview({ data }: { data: PinImport }) {
+  return (
+    <table className="ms-site-preview" aria-label="지점 자료 미리보기">
+      <thead>
+        <tr>
+          <th>작업</th>
+          <th>기호</th>
+          <th>경도</th>
+          <th>위도</th>
+          <th>반지름</th>
+        </tr>
+      </thead>
+      <tbody>
+        {data.entries.map(({ i, pin, outside, added }) => (
+          <tr key={i} data-outside={outside || undefined}>
+            <td>
+              <em>{added ? '추가' : i + 1 + '번 수정'}</em>
+              {outside && <small>도곽 밖</small>}
+            </td>
+            <td title={pin.label}>{pin.label || '—'}</td>
+            <td title={String(pin.lon)}>{+pin.lon.toFixed(5)}°</td>
+            <td title={String(pin.lat)}>{+pin.lat.toFixed(5)}°</td>
+            <td>{pin.symbol === 'none' || pin.area ? '—' : (pin.radius ?? 5)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+function exampleSites(s: Studio) {
+  if (s.m.type === 'koreaMap')
+    return '기호\t경도\t위도\nA\t126.978\t37.5665\nB\t129.0756\t35.1796\nC\t126.5312\t33.4996'
+  return '기호\t경도\t위도\nA\t-0.13\t51.51\nB\t31.24\t30.04\nC\t103.85\t1.29'
+}
+
+export function DataImport({ s }: { s: Studio }) {
+  const [points, switchTo] = useState(s.points.length > 0 && !s.regions.length)
+  const [raw, type] = useState('')
+  const [fit, fitView] = useState(false)
+  const [copied, show] = useState(false)
+  const [problem, report] = useState('')
+  const field = useRef<HTMLTextAreaElement>(null)
+  const region = useMemo(() => (points ? undefined : readMapData(s.m, raw)), [s.m, raw, points])
+  const sites = useMemo(() => (points ? readPinData(s.m, raw, fit) : undefined), [s.m, raw, fit, points])
+  const errors = sites?.errors ?? region?.errors ?? []
+  const total = sites?.entries.length ?? region?.entries.size ?? 0
+  const ready = total > 0 && !errors.length
+  const selected = points ? s.points.length : s.regions.length
+  function reset() {
+    show(false)
+    report('')
+  }
+  function input(text: string) {
+    reset()
+    type(text)
+    if (isPointTable(text)) switchTo(true)
+  }
+  const copy = async () => {
+    const text = points ? pinDataText(s.m, s.points) : mapDataText(s.m, selected ? s.regions : undefined)
+    try {
+      await navigator.clipboard.writeText(text)
+      show(true)
+    } catch {
+      type(text)
+      report('아래 표를 선택해 직접 복사할 수 있습니다.')
+    }
+  }
+  const sample = points
+    ? exampleSites(s)
+    : '지역\t값\t기호\n' +
+      s.places
+        .slice(0, 3)
+        .map((p, i) =>
+          [p.group ? [p.group, p.name].join(' ') : p.name, [5, 20, 36][i], String.fromCharCode(65 + i)].join('\t'),
+        )
+        .join('\n')
+  function apply() {
+    if (!ready) return
+    s.feature('data')
+    if (sites) {
+      s.feature('sites')
+      const target = placePinData(sites)
+      s.change(
+        target,
+        sites.entries.filter((q) => !q.outside).map((q) => 'pin:' + q.i),
+      )
+    } else if (region) {
+      const next =
+        region.map.type === 'koreaMap' &&
+        s.m.type === 'koreaMap' &&
+        region.map.classes?.legend &&
+        !s.m.classes?.legend
+          ? recomposeKorea(s.m, region.map)
+          : region.map
+      s.change(next, [...region.entries.keys()])
+    }
+    s.data(false)
+    s.setTool('select')
+    s.side('canvas')
+  }
+  function selectRow(error: string) {
+    const line = Number(error.match(/^(\d+)행/)?.[1])
+    const el = field.current
+    if (!el || !line) return
+    const values = el.value.split('\n')
+    if (line > values.length) return
+    const offset = values.slice(0, line - 1).reduce((a, v) => a + v.length + 1, 0)
+    el.focus()
+    el.setSelectionRange(offset, offset + values[line - 1].length)
+    el.scrollTop = Math.max(0, (line - 3) * parseFloat(getComputedStyle(el).lineHeight))
+  }
+  return (
+    <Dialog open onOpenChange={(v) => !v && s.data(false)}>
+      <DialogContent
+        className="map-data-dialog ms-paste"
+        showCloseButton={false}
+        onKeyDown={(e) => {
+          e.stopPropagation()
+          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !e.nativeEvent.isComposing) {
+            e.preventDefault()
+            apply()
+          }
+        }}
+      >
+        <DialogTitle>
+          <FileSpreadsheet />
+          지도 자료 붙여넣기
+          <button aria-label="자료 창 닫기" onClick={() => s.data(false)}>
+            <X />
+          </button>
+        </DialogTitle>
+        <div className="ms-segments" role="group" aria-label="자료 유형">
+          <button
+            aria-pressed={!points}
+            onClick={() => {
+              switchTo(false)
+              reset()
+            }}
+          >
+            <Map />
+            지역별 음영
+          </button>
+          <button
+            aria-pressed={points}
+            onClick={() => {
+              switchTo(true)
+              reset()
+            }}
+          >
+            <MapPin />
+            지점 위경도
+          </button>
+        </div>
+        <DialogDescription>
+          {points
+            ? '기호, 경도, 위도 순서로 복사하세요. 도·분·초와 십진수 모두 입력할 수 있습니다. 머리글이 있으면 열 순서를 바꿔도 됩니다.'
+            : '엑셀·스프레드시트에서 지명, 값, 기호 순서로 복사하세요. 기호만 지정할 때는 값 칸을 비워 두세요. 같은 지명은 시도까지 쓰거나 코드를 입력하세요.'}
+        </DialogDescription>
+        <div className="ms-data-grid">
+          <div>
+            <div className="ms-row">
+              <b>{points ? '기호 · 경도 · 위도' : '지명 · 값 · 기호'}</b>
+              <button onClick={() => void copy()}>
+                {copied ? <Check /> : <Copy />}
+                {copied
+                  ? '복사됨'
+                  : selected
+                    ? '선택한 자료 복사'
+                    : points && !s.m.pins?.length
+                      ? '머리글 복사'
+                      : '기존 자료 복사'}
+              </button>
+            </div>
+            <textarea
+              ref={field}
+              autoFocus
+              aria-label="지도 자료"
+              placeholder={sample}
+              spellCheck={false}
+              value={raw}
+              onChange={(e) => input(e.target.value)}
+            />
+            <div className="ms-row">
+              <small>{problem || (points ? '4열에 반지름 추가 가능 · 탭 · CSV' : '탭 · CSV 지원')}</small>
+              {raw ? (
+                <button
+                  onClick={() => {
+                    input('')
+                    field.current?.focus()
+                  }}
+                >
+                  입력 비우기
+                </button>
+              ) : (
+                <button onClick={() => input(sample)}>예시 넣기</button>
+              )}
+            </div>
+          </div>
+          <div>
+            <div className="ms-row">
+              <b>미리보기</b>
+              <span>
+                {sites && total ? '추가 ' + sites.added + ' · 수정 ' + (total - sites.added) : total + '곳'}
+              </span>
+            </div>
+            <div className="ms-data-preview" aria-live="polite">
+              {errors.length ? (
+                <div role="alert">
+                  <p>
+                    <AlertTriangle />
+                    확인이 필요한 행 {errors.length}개
+                  </p>
+                  {errors.slice(0, 10).map((t, i) =>
+                    /^\d+행/.test(t) ? (
+                      <button key={i} onClick={() => selectRow(t)} title="입력에서 이 행 선택">
+                        {t}
+                      </button>
+                    ) : (
+                      <p key={i}>{t}</p>
+                    ),
+                  )}
+                </div>
+              ) : !total ? (
+                <p>
+                  {points
+                    ? '각 지점의 위치와 추가·수정 여부를 확인할 수 있습니다.'
+                    : '붙여 넣으면 지역과 숫자가 맞는지 먼저 확인할 수 있습니다.'}
+                </p>
+              ) : sites ? (
+                <PointPreview data={sites} />
+              ) : (
+                region &&
+                [...region.entries].map(([id, entry]) => (
+                  <div key={id} className="ms-row">
+                    <i style={{ background: regionFill({ id, ...entry }, region.map.classes) }} />
+                    <b>{s.title(id, true)}</b>
+                    <span>{entry.value ?? '—'}</span>
+                    <span>{entry.label}</span>
+                  </div>
+                ))
+              )}
+            </div>
+            {sites && (
+              <div className="ms-row">
+                <Toggle checked={fit} change={fitView}>
+                  입력 지점에 지도 맞춤
+                </Toggle>
+                {ready && sites.outside > 0 && <small className="ms-warn">도곽 밖 {sites.outside}곳</small>}
+              </div>
+            )}
+          </div>
+        </div>
+        <footer className="ms-row">
+          <small>
+            {sites ? (
+              <>
+                순번이 비면 새 지점으로 추가합니다. 기존 지점은 순번으로 수정하며 경로는 유지합니다.
+                {fit &&
+                s.m.type === 'koreaMap' &&
+                sites.map.type === 'koreaMap' &&
+                sites.map.insets?.length !== s.m.insets?.length
+                  ? ' 해당 섬의 삽도는 본도로 돌아갑니다.'
+                  : ''}
+                {fit &&
+                sites.map.type === 'worldMap' &&
+                s.m.type === 'worldMap' &&
+                sites.map.projection !== s.m.projection
+                  ? ' 지점이 보이도록 도법도 바뀝니다.'
+                  : ''}
+              </>
+            ) : (
+              <>
+                {s.m.classes ? '기존 구간을 유지합니다.' : '수치 자료가 있으면 음영과 범례를 만듭니다.'} 나머지
+                지역은 유지합니다.
+              </>
+            )}
+          </small>
+          <button onClick={() => s.data(false)}>취소</button>
+          <button className="ms-primary" title="Ctrl / ⌘ Enter" disabled={!ready} onClick={apply}>
+            <Check />
+            자료 적용
+          </button>
+        </footer>
+      </DialogContent>
+    </Dialog>
+  )
+}

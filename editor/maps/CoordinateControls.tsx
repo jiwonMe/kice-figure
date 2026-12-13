@@ -125,8 +125,10 @@ export function CoordinateControls({
   const { points, m, items } = s
   const style = point.card?.coordinates
   const mixed = points.some((id) => m.pins?.[pinIndex(id)]?.card?.coordinates?.axis !== style?.axis)
-  const change = (patch?: Partial<CoordinateLabel>, key?: string) =>
+  const change = (patch?: Partial<CoordinateLabel>, key?: string) => {
+    if (patch) s.feature('coordinates')
     s.change(coordinateCards(m, items, points, patch), s.ids, key)
+  }
   return (
     <div className="ms-coordinates">
       <div className="ms-row">

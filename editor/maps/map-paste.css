@@ -1,0 +1,105 @@
+.map-data-dialog.ms-paste {
+  width: min(790px, 96vw);
+  max-width: 790px;
+}
+.ms-paste .ms-segments {
+  max-width: 390px;
+}
+.ms-paste .ms-segments button[aria-pressed='true'] {
+  background: #484848;
+  color: white;
+}
+.ms-paste .ms-data-grid > div {
+  min-width: 0;
+}
+.ms-paste .ms-data-preview b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ms-paste .ms-data-preview em {
+  font-size: 11px;
+  font-style: normal;
+  color: #9dd5ff;
+}
+.ms-site-preview {
+  width: 100%;
+  text-align: right;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.ms-site-preview th {
+  position: sticky;
+  top: -11px;
+  padding-block: 4px 8px;
+  background: #212121;
+  color: var(--ms-muted);
+  font-weight: 500;
+}
+.ms-site-preview td {
+  white-space: nowrap;
+  padding-block: 7px;
+  border-top: 1px solid var(--ms-line);
+}
+.ms-site-preview td:nth-child(2) {
+  max-width: 70px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  padding-right: 6px;
+}
+.ms-site-preview :is(td, th):nth-child(-n + 2) {
+  text-align: left;
+}
+.ms-site-preview td small {
+  display: block;
+}
+.ms-paste .ms-site-preview [data-outside] small,
+.ms-paste .ms-warn {
+  color: #ffc08c;
+}
+.ms-paste .ms-data-preview [role='alert'] button {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+  height: auto;
+  padding: 5px;
+  color: inherit;
+}
+.ms-paste .ms-data-preview [role='alert'] button:hover {
+  background: #ffffff12;
+  color: #9cd9ff;
+}
+.ms-paste .ms-data-grid > div > .ms-row small {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.ms-paste .ms-row small.ms-warn {
+  text-align: right;
+}
+.ms-paste .ms-data-grid textarea {
+  tab-size: 8;
+}
+@media (max-width: 640px) {
+  .map-data-dialog.ms-paste {
+    padding: 13px;
+    gap: 8px;
+  }
+  .ms-paste .ms-data-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .ms-paste footer {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .ms-paste footer small {
+    flex-basis: 100%;
+  }
+  .ms-paste .ms-data-preview,
+  .ms-paste .ms-data-grid textarea {
+    height: min(155px, 19dvh);
+  }
+}

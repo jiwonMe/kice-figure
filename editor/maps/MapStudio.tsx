@@ -26,7 +26,7 @@ import { MapCanvas } from './MapCanvas'
 import { useMapStudio, type Mode, type Tool } from './useMapStudio'
 import type { FigureGroupMark } from '../../src/types'
 import { MapChoices } from './MapChoices'
-import { DataImport } from './MapData'
+import { DataImport } from './MapPaste'
 import './map-studio.css'
 import './map-canvas.css'
 
