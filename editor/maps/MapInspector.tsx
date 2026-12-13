@@ -204,7 +204,21 @@ function RegionStyle({ s }: { s: Studio }) {
         )}
       </div>
       <RegionPattern s={s} />
-      {s.m.type === 'worldMap' && !s.m.divisions && <BorderControls s={s} m={s.m} />}
+      {s.m.type === 'worldMap' && !s.m.divisions && (
+        <>
+          {!s.points.length && (
+            <button
+              className="ms-field"
+              title="선택한 국가만 남깁니다. 다른 국가의 데이터는 보관됩니다."
+              onClick={() => s.showOnly(s.regions)}
+            >
+              <ScanLine />
+              선택 국가만 표시
+            </button>
+          )}
+          <BorderControls s={s} m={s.m} />
+        </>
+      )}
     </section>
   )
 }

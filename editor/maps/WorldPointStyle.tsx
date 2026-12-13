@@ -1,6 +1,6 @@
 import { MapPin } from 'lucide-react'
 import type { Studio } from './useMapStudio'
-import { Measure, Swatch } from './MapInputs'
+import { Measure, Swatch, Toggle } from './MapInputs'
 import { fontOf, mapRound } from '../../src/maps/map-edit'
 import { pinIndex } from '../../src/maps/map-labels'
 import { mapGlyphs, areaEdges, type MapPin as Pin, type WorldMapMark } from '../../src/maps/world-types'
@@ -140,6 +140,12 @@ export function PointStyle({ s, m }: { s: Studio; m: WorldMapMark }) {
             <Measure name="가로 반경" value={area.rx} max={m.width} onChange={(rx, k) => setArea({ rx }, k)} />
             <Measure name="세로 반경" value={area.ry} max={m.height} onChange={(ry, k) => setArea({ ry }, k)} />
           </div>
+          <Toggle
+            checked={!!area.underlay}
+            change={(underlay) => update((q) => (q.area ? { area: { ...q.area, underlay } } : {}))}
+          >
+            음영 위에 해안선·국경선
+          </Toggle>
           <Measure
             name="회전"
             min={-180}
@@ -153,6 +159,22 @@ export function PointStyle({ s, m }: { s: Studio; m: WorldMapMark }) {
         !hidden && (
           <Measure name="점 반경" value={point.radius ?? 5} onChange={(radius, k) => update({ radius }, k)} />
         )
+      )}
+      {point.leader && !point.card && (
+        <>
+          <Toggle checked={point.leaderGap !== undefined} change={(v) => update({ leaderGap: v ? 2 : undefined })}>
+            글자 폭에 맞춰 지시선 자르기
+          </Toggle>
+          {point.leaderGap !== undefined && (
+            <Measure
+              name="지시선과 글자 간격"
+              value={point.leaderGap}
+              min={0}
+              max={80}
+              onChange={(leaderGap, k) => update({ leaderGap }, k)}
+            />
+          )}
+        </>
       )}
       {!hidden && (
         <div className="ms-row">

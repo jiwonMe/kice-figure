@@ -43,6 +43,46 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapBackground({page, wait, get, shot}) {
+    await startMap(page, "세계 지도");
+    await input(page, "세계 지도 범위").selectOption({label: "유럽"});
+    await find(page, "벨기에");
+    await choose(page, "음영 2");
+    await find(page, "독일");
+    await find(page, "프랑스", "Control");
+    await wait(240);
+    await pickZone(page, "276", null, "right");
+    await page.getByRole("menuitem", {name: "선택 국가만 표시"}).click();
+    await wait(260);
+    assert.equal(await studio(page).locator("[data-region-id]").count(), 2);
+    await input(page, "국경선").first().check();
+    await choose(page, "모든 국가 복원");
+    await wait(280);
+    assert.ok(await zone(page, "056").count());
+    await choose(page, "지도 실행 취소");
+    await wait(250);
+    assert.equal(await zone(page, "056").count(), 0);
+    await input(page, "호수").check();
+    await input(page, "호수 안 국경선 숨기기").check();
+    await choose(page, "영역 표시");
+    const b = await studio(page).locator(".ms-sheet").boundingBox();
+    await page.mouse.click(b.x + b.width * 0.49, b.y + b.height * 0.46);
+    await input(page, "영역 표현").selectOption("none");
+    await input(page, "음영 위에 해안선·국경선").check();
+    await input(page, "지시선").check();
+    await input(page, "글자 폭에 맞춰 지시선 자르기").check();
+    await wait(250);
+    await shot("map-background");
+    await result(page);
+    const m = await get();
+    assert.deepEqual(m.include, ["276", "250"]);
+    assert.ok(m.centralMeridian > -5 && m.centralMeridian < 15 && m.scale > 10);
+    assert.equal(m.countries[0].id, "056");
+    assert.ok(m.countries[0].fill);
+    assert.equal(m.pins[0].area.underlay, true);
+    assert.equal(m.pins[0].leaderGap, 2);
+    assert.equal(m.hideLakeBorders, true);
+  },
   async mapGreatLakes({page, wait, shot, drag, get, h}) {
     await startMap(page, "세계 지도");
     await input(page, "주·도 지도").selectOption({label: "미국"});

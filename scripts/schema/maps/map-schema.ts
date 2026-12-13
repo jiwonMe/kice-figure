@@ -17,6 +17,7 @@ export function mapDefinitions() {
       dy: number,
       leader: flag,
       leaderWidth: positive,
+      leaderGap: nonnegative,
       labelFill: nonempty,
       haloWidth: nonnegative,
       fontSize: positive,
@@ -25,7 +26,7 @@ export function mapDefinitions() {
       radius: positive,
       fill: nonempty,
       strokeWidth: nonnegative,
-      area: object({rx: positive, ry: positive, angle: number, edge: {enum: areaEdges}}, ["rx", "ry"]),
+      area: object({rx: positive, ry: positive, angle: number, edge: {enum: areaEdges}, underlay: flag}, ["rx", "ry"]),
     },
     ["lon", "lat", "label"],
   );
@@ -194,6 +195,8 @@ export function mapDefinitions() {
       stroke: nonempty,
       strokeWidth: nonnegative,
       borders: {type: "boolean"},
+      hideLakeBorders: flag,
+      include: {type: "array", minItems: 1, uniqueItems: true, items: {type: "string", pattern: "^[0-9]{3}$"}},
       borderScope: object(
         {
           mode: {enum: borderModes},

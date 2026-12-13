@@ -1,4 +1,5 @@
 import type {Mark, RadialGradient} from "vega";
+import {extent} from "./map-leader.js";
 import {bindText} from "../print/text-source.js";
 import type {MapPin} from "./world-types.js";
 
@@ -39,12 +40,27 @@ const ellipse = (rx: number, ry: number) => {
   const arc = "a" + rx + "," + ry + " 0 1,0 ";
   return "M" + -rx + ",0" + arc + 2 * rx + ",0" + arc + -2 * rx + ",0Z";
 };
-export function pinMarks(pin: MapPin, x: number, y: number, defaultSize: number, ink: string) {
+function captionLength(pin: MapPin, dx: number, dy: number, length: number, fs: number) {
+  if (pin.leaderGap === undefined || !pin.label) return fs * 0.48;
+  const {width, height} = extent(pin.label, fs);
+  const angle = ((pin.labelAngle ?? 0) * Math.PI) / 180;
+  const u = Math.abs(dx * Math.cos(angle) + dy * Math.sin(angle)) / length;
+  const v = Math.abs(dy * Math.cos(angle) - dx * Math.sin(angle)) / length;
+  return Math.min(width / (2 * u), height / (2 * v)) + pin.leaderGap;
+}
+export function pinMarks(
+  pin: MapPin,
+  x: number,
+  y: number,
+  defaultSize: number,
+  ink: string,
+  layer: "all" | "area" | "caption" = "all",
+) {
   const marks: Mark[] = [];
   const {dx = 0, dy = -18, radius = 5, area, symbol = "dot", fontSize: size = defaultSize} = pin;
   const at = {x: val(x), y: val(y)};
   const length = Math.hypot(dx, dy);
-  if (!pin.card && pin.leader && length > size * 0.5) {
+  if (layer !== "area" && !pin.card && pin.leader && length > size * 0.5) {
     const angle = ((area?.angle ?? 0) * Math.PI) / 180;
     const edge = area
       ? length /
@@ -55,7 +71,7 @@ export function pinMarks(pin: MapPin, x: number, y: number, defaultSize: number,
       : symbol === "none"
         ? 0
         : radius;
-    const end = 1 - (size * 0.48) / length;
+    const end = 1 - captionLength(pin, dx, dy, length, size) / length;
     if (edge / length < end)
       marks.push({
         type: "rule",
@@ -71,7 +87,7 @@ export function pinMarks(pin: MapPin, x: number, y: number, defaultSize: number,
         },
       });
   }
-  if (area) {
+  if (area && layer !== "caption") {
     const {rx, ry, angle = 0, edge = "dashed"} = area;
     if (edge === "soft") {
       // Vega normalizes a radial pattern to a square. Scale the unit circle
@@ -105,7 +121,7 @@ export function pinMarks(pin: MapPin, x: number, y: number, defaultSize: number,
           },
         },
       });
-  } else if (symbol !== "none") {
+  } else if (!area && symbol !== "none") {
     const update = {
       ...at,
       fill: val(pin.fill ?? (symbol === "ring" ? "white" : ink)),
@@ -120,7 +136,7 @@ export function pinMarks(pin: MapPin, x: number, y: number, defaultSize: number,
         encode: {update: {...update, strokeJoin: val("round"), path: val(symbolPath(symbol, radius))}},
       });
   }
-  if (pin.label && !pin.card) {
+  if (layer !== "area" && pin.label && !pin.card) {
     const start = marks.length;
     const lines = pin.label.split("\n");
     const a = ((pin.labelAngle ?? 0) * Math.PI) / 180;

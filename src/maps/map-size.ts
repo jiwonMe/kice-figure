@@ -84,7 +84,7 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
       }
     m.scale = px(m.scale);
     for (const pin of m.pins ?? []) {
-      for (const key of ["fontSize", "haloWidth", "leaderWidth"] as const)
+      for (const key of ["fontSize", "haloWidth", "leaderWidth", "leaderGap"] as const)
         if (pin[key] != null) pin[key] = px(pin[key]);
       if (pin.card) pin.card = scaledCard(pin.card, px);
       if ((pin.leader || pin.card) && pin.leaderWidth == null) pin.leaderWidth = px(0.85);

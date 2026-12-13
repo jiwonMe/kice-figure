@@ -50,6 +50,11 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
             onChange={(strokeWidth, k) => set({ strokeWidth }, k)}
           />
         </div>
+        {lake && m.borders && (
+          <Toggle checked={!!m.hideLakeBorders} change={(hideLakeBorders) => change({ hideLakeBorders })}>
+            호수 안 국경선 숨기기
+          </Toggle>
+        )}
         {layer.names && <WaterChooser m={m} name={name} type={type} set={(names) => set({ names })} />}
       </>
     )

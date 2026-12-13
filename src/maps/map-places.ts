@@ -111,7 +111,9 @@ export function mapPlaces(m: MapObject): Place[] {
     ? koreaRegions(m).map(regionPlace)
     : m.divisions
       ? divisionPlaces(m.divisions.country)
-      : countries;
+      : m.include
+        ? countries.filter((p) => m.include!.includes(p.id))
+        : countries;
 }
 const normalize = (s: string) =>
   s

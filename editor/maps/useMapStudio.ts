@@ -79,7 +79,7 @@ export function useMapStudio(initial: MapMark) {
   const scope =
     m.type === 'koreaMap'
       ? JSON.stringify([m.level, m.province, m.provinces, m.include])
-      : (m.divisions?.country ?? 'world')
+      : (m.divisions?.country ?? JSON.stringify(m.include ?? 'world'))
   const places = useMemo(() => mapPlaces(m), [scope])
   const names = useMemo(() => new Map(places.map((p) => [p.id, p])), [places])
   const rows = useMemo(() => new Map(rowsOf(m).map((r) => [r.id, r])), [m])
@@ -330,6 +330,15 @@ export function useMapStudio(initial: MapMark) {
     if (tool === 'route') from(i)
     if (map !== m) notify(name + ' 지점이 보이도록 지도 중심을 옮겼습니다.')
   }
+  function showOnly(ids: string[] = []) {
+    if (m.type !== 'worldMap') return
+    feature('background')
+    const next = { ...m, include: ids.length ? [...new Set(ids)] : undefined }
+    change(ids.length ? frameCountries(next, ids) : next, [])
+    highlight('')
+    setTool('select')
+    notify(ids.length ? '선택한 국가만 표시합니다. 숨긴 국가의 표시는 보관됩니다.' : '모든 국가를 복원했습니다.')
+  }
   function divisions(country: string) {
     if (m.type !== 'worldMap') return
     if (country) feature('divisions')
@@ -394,6 +403,7 @@ export function useMapStudio(initial: MapMark) {
     select,
     step,
     divisions,
+    showOnly,
     style,
     mark,
     pick,

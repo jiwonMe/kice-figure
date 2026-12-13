@@ -151,6 +151,7 @@ export function changeProjection(m: WorldMapMark, projection: NonNullable<WorldM
 }
 export function resetWorld(m: WorldMapMark): WorldMapMark {
   if (m.divisions) return focusDivisions(m, m.divisions.country);
+  if (m.include?.length) return frameCountries(m, m.include);
   if (!radial(m)) return fitWorld({...m, offsetX: undefined}, "세계 · 태평양 중심");
   const factor =
     m.projection === "orthographic" ? (Math.sin((clipRadius(m)! * Math.PI) / 180) * 180) / Math.PI : clipRadius(m)!;

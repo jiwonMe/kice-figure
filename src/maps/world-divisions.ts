@@ -85,7 +85,7 @@ export function divisionPaths(m: WorldMapMark, key: string, ids?: string[]) {
   return ids ? units.filter((r) => ids.includes(r.id)) : units;
 }
 const val = <T>(value: T) => ({value});
-export function divisionLayer(m: WorldMapMark, key: string, cards: MapCards, labels: Mark[]) {
+export function divisionLayer(m: WorldMapMark, key: string, cards: MapCards, labels: Mark[], underlays: Mark[] = []) {
   const opts = m.divisions!;
   const {country, stroke = m.stroke ?? "#1a1a1a", strokeWidth = 0.55, boundaries = "all"} = opts;
   const rows = validateRegions(
@@ -133,7 +133,7 @@ export function divisionLayer(m: WorldMapMark, key: string, cards: MapCards, lab
     cards.add(row, x, y, size);
   }
   for (const [fill, paths] of fillGroups) paint(paths.join(""), fill, ink, 0);
-  marks.push(...patterns.marks());
+  marks.push(...patterns.marks(), ...underlays);
   let inside = edges;
   if (boundaries === "contrast") {
     const {topology, units} = source(country);

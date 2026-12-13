@@ -20,7 +20,7 @@
       "offsetX": 9.1445,
       "parallel": 39.2867,
       "fontSize": 17,
-      "strokeWidth": 0.73,
+      "strokeWidth": 0.85,
       "stroke": "#151515",
       "waterFill": "#e5e5e5",
       "divisions": {
@@ -41,9 +41,11 @@
           }
         ],
         "stroke": "#414141",
-        "strokeWidth": 0.62
+        "strokeWidth": 0.64
       },
       "borderStyle": {"dash": [2.5, 1.8], "strokeWidth": 0.66},
+      "include": ["124", "484", "840"],
+      "hideLakeBorders": true,
       "borders": true,
       "borderScope": {"ids": ["840"], "mode": "each"},
       "lakes": {"names": ["슈피리어호", "미시간호", "휴런호", "이리호", "온타리오호", "세인트클레어호"], "strokeWidth": 0.72},

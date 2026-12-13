@@ -1,5 +1,7 @@
-import {divisionPaths, divisionLayer, divisionAttribution} from "./world-divisions.js";
-import {geoArea, geoBounds, geoPath} from "d3-geo";
+import {divisionCountries, divisionBounds} from "./division-index.js";
+import {divisionPaths, divisionView, divisionLayer, divisionAttribution} from "./world-divisions.js";
+import {geoArea, geoBounds, geoPath, geoCentroid} from "d3-geo";
+import {visibleCountries, scopedBackground} from "./world-scope.js";
 import {scopedBorders} from "./world-borders.js";
 import {routeMarks} from "./world-routes.js";
 import {pinMarks} from "./world-symbols.js";
@@ -62,7 +64,18 @@ export function countryExtent(ids: string[]) {
     const ranked = parts
       .map((rings) => ({rings, area: geoArea({type: "Polygon", coordinates: rings})}))
       .sort((a, b) => b.area - a.area);
-    for (const part of ranked) if (part.area >= ranked[0].area * 0.028) polygons.push(part.rings);
+    // Match the atlas' mainland framing when distant dependencies share
+    // a numeric country code, e.g. France and French Guiana.
+    const bounds = divisionCountries.includes(f.id) ? divisionBounds(f.id) : undefined;
+    for (const part of ranked) {
+      if (part.area < ranked[0].area * 0.028) continue;
+      if (bounds) {
+        const [[w, s], [e, n]] = bounds;
+        const [x, y] = geoCentroid({type: "Polygon", coordinates: part.rings});
+        if (y < s || y > n || (w > e ? x < w && x > e : x < w || x > e)) continue;
+      }
+      polygons.push(part.rings);
+    }
   }
   if (!polygons.length) return;
   return geoBounds({type: "MultiPolygon", coordinates: polygons});
@@ -85,6 +98,7 @@ function viewKey(m: WorldMapMark) {
     m.parallel,
     m.detail,
     m.islandMinArea,
+    m.include,
   ]);
 }
 export type CountryPath = {id: string; x: number; y: number; d: string};
@@ -94,6 +108,7 @@ const countryPaths = new Map<string, CountryPath[]>();
 export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
   const key = viewKey(m);
   if (m.divisions) return divisionPaths(m, key, ids);
+  const allow = visibleCountries(m);
   const previous = countryPaths.get(key);
   if (previous) return ids ? previous.filter((r) => ids.includes(r.id)) : previous;
   const path = mapPath(mapProjection(m), m.detail, m.islandMinArea);
@@ -101,7 +116,7 @@ export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
   const largest = new Map<string, number>();
   for (const f of geography(topology).countries) {
     const id = f.id;
-    if (typeof id !== "string" || (ids && !ids.includes(id))) continue;
+    if (typeof id !== "string" || (allow && !allow.includes(id)) || (ids && !ids.includes(id))) continue;
     const d = path(f);
     if (!d) continue;
     const area = path.area(f);
@@ -128,12 +143,20 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
   const path = previewAtlas ? geoPath(projection).digits(2) : mapPath(projection, m.detail, m.islandMinArea);
   const geo = geography(previewAtlas ?? topology);
   const {width, height, equator} = m;
-  const key = viewKey(m) + (m.borders ? "b" + JSON.stringify(m.borderScope ?? null) : "");
+  const key =
+    viewKey(m) +
+    JSON.stringify(visibleCountries(m) ?? null) +
+    (m.borders ? "b" + JSON.stringify(m.borderScope ?? null) : "");
   let cached = previewAtlas ? undefined : paths.get(key);
+  const allow = visibleCountries(m);
   if (!cached) {
-    const borders =
-      m.borders && m.borderScope ? scopedBorders(previewAtlas ?? topology, m.borderScope, countryIds) : geo.borders;
-    cached = {land: path(geo.land) ?? "", borders: m.borders ? (path(borders) ?? "") : ""};
+    const scope = allow ? scopedBackground(previewAtlas ?? topology, m, allow, countryIds) : undefined;
+    const borders = scope
+      ? scope.borders
+      : m.borders && m.borderScope
+        ? scopedBorders(previewAtlas ?? topology, m.borderScope, countryIds)
+        : geo.borders;
+    cached = {land: path(scope?.land ?? geo.land) ?? "", borders: m.borders && borders ? (path(borders) ?? "") : ""};
     if (!previewAtlas) {
       if (paths.size >= 6) paths.delete(paths.keys().next().value!);
       paths.set(key, cached);
@@ -151,7 +174,15 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
   const sphere = radial(m) || m.projection === "equalEarth" ? path({type: "Sphere"}) : undefined;
   if (sphere === null) marks.length = 0;
   if (sphere) marks[0] = {type: "path", encode: {update: {path: val(sphere), fill: val(m.waterFill ?? "#e6e6e6")}}};
-  function outline(d: string, fill: string, border = false, painted = false) {
+  const visiblePins = (m.pins ?? []).flatMap((pin) => {
+    if (!onGlobe(m, pin.lon, pin.lat)) return [];
+    const [x, y] = projection([pin.lon, pin.lat])!;
+    return x < 0 || y < 0 || x > width || y > height ? [] : [{pin, x, y}];
+  });
+  const underlays = visiblePins.flatMap(({pin, x, y}) =>
+    pin.area?.underlay ? pinMarks(pin, x, y, size, ink, "area") : [],
+  );
+  function outline(d: string, fill: string, border = false, fillOnly = false) {
     const style = border ? m.borderStyle : undefined;
     const dash = border ? (style?.dash ?? [2, 1.5]) : undefined;
     if (!d) return;
@@ -162,7 +193,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
           path: val(d),
           fill: val(fill),
           stroke: val(style?.stroke ?? ink),
-          strokeWidth: val(painted && m.borderScope ? 0 : (style?.strokeWidth ?? weight)),
+          strokeWidth: val(fillOnly ? 0 : (style?.strokeWidth ?? weight)),
           strokeJoin: val("round"),
           ...(dash?.length && {strokeDash: {value: dash}}),
         },
@@ -170,19 +201,19 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     });
   }
   const isolate = !!m.divisions?.isolate;
-  if (!isolate) outline(cached.land, m.landFill ?? "#ffffff");
+  if (!isolate) outline(cached.land, m.landFill ?? "#ffffff", false, !!underlays.length);
   const labels: Mark[] = [];
   const patterns = new MapPatterns();
   const cards = new MapCards();
   for (const [id, row] of validateRegions(m.countries ?? [], countryIds, m.classes)) {
-    if (isolate) continue;
+    if (isolate || (allow && !allow.includes(id))) continue;
     let matches = geo.countries.filter((f) => f.id === id);
     if (!matches.length && previewAtlas) matches = geography(topology).countries.filter((f) => f.id === id);
     const fill = regionFill(row, m.classes);
     if (fill || row.pattern)
       for (const shape of matches) {
         const d = path(shape) ?? "";
-        outline(d, fill ?? m.landFill ?? "#ffffff", false, true);
+        outline(d, fill ?? m.landFill ?? "#ffffff", false, !!m.borderScope);
         patterns.add(d, row.pattern);
       }
     if (row.label || row.radius || row.card || row.leaderOnly) {
@@ -196,11 +227,24 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     }
   }
   marks.push(...patterns.marks());
-  if (m.divisions) marks.push(...divisionLayer(m, viewKey(m), cards, labels));
-  if (m.rivers || m.lakes) marks.push(...waterMarks(m, key, !!previewAtlas));
-  if (!isolate && m.borderScope && m.countries?.some((r) => r.pattern || r.fill !== undefined || r.value !== undefined))
+  if (m.divisions) marks.push(...divisionLayer(m, viewKey(m), cards, labels, underlays));
+  else marks.push(...underlays);
+  const water = (map: WorldMapMark) => {
+    const layer = waterMarks(map, key, !!previewAtlas);
+    if (!allow) return marks.push(...layer);
+    const d = isolate ? divisionView(m, viewKey(m)).land : cached!.land;
+    if (d && layer.length) marks.push({type: "group", clip: {path: {signal: JSON.stringify(d)}}, marks: layer});
+  };
+  const lakesOnTop = !!(m.hideLakeBorders && m.lakes);
+  if (m.rivers || (m.lakes && !lakesOnTop)) water(lakesOnTop ? {...m, lakes: undefined} : m);
+  if (
+    !isolate &&
+    (underlays.length ||
+      (m.borderScope && m.countries?.some((r) => r.pattern || r.fill !== undefined || r.value !== undefined)))
+  )
     outline(cached.land, "transparent");
   if (!isolate) outline(cached.borders, "transparent", true);
+  if (lakesOnTop) water({...m, rivers: undefined});
   if (m.grid) marks.push(...worldGrid(m, key));
   marks.push(...labels);
   function line(x: number, y: number, x2: number, y2: number) {
@@ -233,11 +277,8 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     label(17, equator, "0°", size * 0.75);
   }
   for (const route of m.routes ?? []) marks.push(...routeMarks(m, projection, route));
-  for (const pin of m.pins ?? []) {
-    if (!onGlobe(m, pin.lon, pin.lat)) continue;
-    const [x, y] = projection([pin.lon, pin.lat])!;
-    if (x < 0 || y < 0 || x > width || y > height) continue;
-    marks.push(...pinMarks(pin, x, y, size, ink));
+  for (const {pin, x, y} of visiblePins) {
+    marks.push(...pinMarks(pin, x, y, size, ink, pin.area?.underlay ? "caption" : "all"));
     cards.add(pin, x, y, size);
   }
   marks.push(...mapLegend(m.classes));

@@ -212,6 +212,14 @@ export function mapGuidance(
           "). regions[].id는 해당 단위의 문자열 코드. province와 provinces는 동시에 쓰지 않는다. view 생략 시 자동 맞춤. view는 EPSG:5179의 east,north와 가로 거리 km다. 지명을 픽셀로 그리지 않는다."
         : "세계지도는 worldMap. countries[].id는 3자리 문자열. pins[]에는 lon,lat,label(빈 문자열 허용)이 필요하다. routes[].from,to는 0부터 세는 핀 인덱스. 경로는 좌표로 계산한다. 현대 경계이므로 과거 영토를 임의로 채우지 않는다. 일부 국경만 그리려면 borders:true, borderScope:{ids:[세 자리 문자열],mode:each(선택국에 닿은 경계) 또는 outline(선택국 외곽) 또는 hideWithin(선택국 사이 숨김)}.",
   ];
+  if (type === "worldMap" && /국가만|나라만|만표시|주변국|배경국가|다른나라|국가제외/.test(query))
+    notes.push(
+      '배경 국가만 제한하려면 worldMap.include에 국가 번호 문자열을 넣는다. 예를 들어 ["840","124","484"]는 미국·캐나다·멕시코만 표시하며 countries의 수치는 보존된다.',
+    );
+  if (type === "worldMap" && /산업지역|해안선|오대호|분포영역|공업지역/.test(query))
+    notes.push(
+      "분포 음영은 핀의 area.underlay=true로 해안선 아래에 둔다. 핀의 leaderGap=2로 지시선을 글자 직전에 자른다. 호수에서 국경을 숨길 때만 지도에 hideLakeBorders:true를 쓴다.",
+    );
   if (hits.length !== unique.length) notes.push("동명 지역은 상위 지명이 확인될 때만 지정한다.");
   const field = division ? "divisions/regions" : type === "koreaMap" ? "regions" : "countries";
   const options = new Map(hits.map((q) => [q.p.id, q.p]));
@@ -317,6 +325,16 @@ export function mapGuidance(
       ...(/같은색|다른색만|다른색경계/.test(query) && {boundaries: "contrast"}),
     };
   } else if (world) Object.assign(set, world.set);
+  if (
+    type === "worldMap" &&
+    !division &&
+    unique.length &&
+    unique.length === hits.length &&
+    /(만표시|만남|만보이|나라만|국가만)/.test(query) &&
+    !/기호만|지점만|선만|이름만|지명만|색만/.test(query)
+  ) {
+    set.include = unique.map(({p}) => p.id);
+  }
   const sequence = /\(가\)|가나다/.test(query) ? "korean" : /㉠/.test(task) ? "jamo" : "latin";
   if (unique.length && unique.length <= 24)
     (division ? (set.divisions as Record<string, unknown>) : set)[division ? "regions" : field] = unique.map(

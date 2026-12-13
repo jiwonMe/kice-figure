@@ -84,6 +84,7 @@ export const products = {
       "drag",
       "water",
       "divisions",
+      "background",
       "grid",
       "places",
     ],

@@ -77691,6 +77691,18 @@
         "borders": {
           "type": "boolean"
         },
+        "hideLakeBorders": {
+          "type": "boolean"
+        },
+        "include": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{3}$"
+          }
+        },
         "borderScope": {
           "type": "object",
           "additionalProperties": false,
@@ -77898,6 +77910,10 @@
                 "type": "number",
                 "exclusiveMinimum": 0
               },
+              "leaderGap": {
+                "type": "number",
+                "minimum": 0
+              },
               "labelFill": {
                 "type": "string",
                 "pattern": "\\S"
@@ -77958,6 +77974,9 @@
                       "soft",
                       "none"
                     ]
+                  },
+                  "underlay": {
+                    "type": "boolean"
                   }
                 },
                 "required": [

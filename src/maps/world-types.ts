@@ -56,6 +56,8 @@ export interface MapPin {
   dy?: number;
   leader?: boolean;
   leaderWidth?: number;
+  /** When set, trim the callout to the measured caption and this paper gap. */
+  leaderGap?: number;
   labelFill?: string;
   haloWidth?: number;
   fontSize?: number;
@@ -65,7 +67,7 @@ export interface MapPin {
   fill?: string;
   strokeWidth?: number;
   /** An oriented region in paper units, anchored at the same geographic location. */
-  area?: {rx: number; ry: number; angle?: number; edge?: (typeof areaEdges)[number]};
+  area?: {rx: number; ry: number; angle?: number; edge?: (typeof areaEdges)[number]; underlay?: boolean};
 }
 /** One country's first-order administrative units, each grounded in a shared arc atlas. */
 export interface MapDivisions extends MapLineStyle {
@@ -110,6 +112,10 @@ export interface WorldMapMark {
   stroke?: string;
   strokeWidth?: number;
   borders?: boolean;
+  /** Draw lake fills above border lines, leaving the shoreline readable. */
+  hideLakeBorders?: boolean;
+  /** A country subset for regional plates. Additional countries remain in the file. */
+  include?: string[];
   /** A subset of the atlas' present-day borders. Does not infer historical boundaries. */
   borderScope?: BorderScope;
   /** No dash uses the atlas style, [] is a solid line. */

@@ -126,6 +126,14 @@ function WorldScope({ s }: { s: Studio }) {
   return (
     <>
       <DivisionScope s={s} m={m} />
+      {m.include && !m.divisions?.isolate && (
+        <div className="ms-row">
+          <small>배경 {m.include.length}개국</small>
+          <button className="ms-field" onClick={() => s.showOnly()}>
+            모든 국가 복원
+          </button>
+        </div>
+      )}
       <select
         aria-label="세계 지도 범위"
         value=""

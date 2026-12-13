@@ -129,6 +129,11 @@ export function Context({ s }: { s: Studio }) {
               item(ScanLine, '선택국 사이 국경선 숨기기', () => {
                 if (s.m.type === 'worldMap') s.change(setBorders(s.m, s.regions, 'hideWithin'))
               })}
+            {s.m.type === 'worldMap' &&
+              !s.m.divisions &&
+              s.regions.length > 0 &&
+              !s.points.length &&
+              item(Scan, '선택 국가만 표시', () => s.showOnly(s.regions))}
             {s.regions.length > 0 && item(Pipette, '회색 음영', () => s.style({ fill: '#c4c4c4' }))}
             {marked && item(WandSparkles, '기호 겹침 정리', () => s.arrange())}
             {s.points.length > 0 && s.regions.length === 0 && item(Scan, '선택 지점 맞춤', () => s.frame())}
@@ -145,6 +150,10 @@ export function Context({ s }: { s: Studio }) {
             <ContextMenu.Separator />
           </>
         )}
+        {s.m.type === 'worldMap' &&
+          s.m.include &&
+          !s.m.divisions?.isolate &&
+          item(RotateCcw, '모든 국가 복원', () => s.showOnly())}
         {item(Check, '보이는 지역 모두 선택', () => s.select(s.items.map((q) => q.id)), 'Ctrl/⌘ A')}
         {item(ScanLine, '지명 대조', () => s.setMode('proof'), 'I')}
         {item(RotateCcw, '도곽에 맞추기', () => resetView(s))}

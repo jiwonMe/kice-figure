@@ -51,7 +51,10 @@ function samples(m: MapObject, unit: number) {
     );
   const regions =
     m.type === "worldMap"
-      ? [...(m.divisions?.isolate ? [] : (m.countries ?? [])), ...(m.divisions?.regions ?? [])]
+      ? [
+          ...(m.divisions?.isolate ? [] : (m.countries ?? []).filter((r) => !m.include || m.include.includes(r.id))),
+          ...(m.divisions?.regions ?? []),
+        ]
       : (m.regions ?? []);
   for (const r of regions) {
     if (r.pattern)
