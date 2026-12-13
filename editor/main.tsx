@@ -683,6 +683,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   )
   return (
     <MapProvider
+      page={state.drawing}
       legend={(map) => {
         if (state) add(legendForMap(map, state.drawing))
       }}

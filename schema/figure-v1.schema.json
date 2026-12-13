@@ -77729,6 +77729,9 @@
         "hideLakeBorders": {
           "type": "boolean"
         },
+        "fillOnly": {
+          "type": "boolean"
+        },
         "include": {
           "type": "array",
           "minItems": 1,

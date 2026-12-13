@@ -1,0 +1,122 @@
+.map-data-dialog.ms-choice-dialog {
+  width: min(750px, 96vw);
+  max-width: 750px;
+}
+.ms-choice-sheet {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #fff;
+  color: #171717;
+}
+.ms-choice-dialog .ms-choice-sheet > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(360px, 38dvh);
+}
+.ms-choice-setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.ms-choice-setup > * {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.ms-choice-order {
+  max-height: 225px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ms-choice-order strong {
+  margin: 1px 3px 5px;
+  display: flex;
+  justify-content: space-between;
+}
+.ms-choice-order .ms-row {
+  padding: 0 3px;
+  gap: 4px;
+  cursor: grab;
+  border-radius: 5px;
+  background: var(--ms-control);
+}
+.ms-choice-order .ms-row:is(:focus-visible, :hover) {
+  background: var(--ms-active);
+  outline: none;
+}
+.ms-choice-order .ms-row > svg {
+  color: var(--ms-muted);
+}
+.ms-choice-order b {
+  min-width: 24px;
+  font-weight: 500;
+}
+.ms-choice-order span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ms-choice-order button {
+  padding: 4px;
+  flex-shrink: 0;
+}
+.ms-choice-style > label:not(.ms-toggle) {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 7px;
+  align-items: center;
+}
+.ms-choice-style :is(select, input:not([type='checkbox'])) {
+  appearance: auto;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: var(--ms-control);
+  height: 28px;
+  padding: 3px 6px;
+  color: inherit;
+  accent-color: var(--ms-blue);
+  color-scheme: dark;
+}
+.ms-choice-style :is(select, input):focus-visible {
+  outline: 1.5px solid var(--ms-blue);
+}
+.ms-choice-style output {
+  text-align: right;
+  width: 36px;
+  font-variant-numeric: tabular-nums;
+}
+.ms-choice-style .ms-toggle {
+  min-height: 24px;
+}
+.ms-choice-dialog footer button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 560px) {
+  .map-data-dialog.ms-choice-dialog {
+    padding: 14px;
+    gap: 9px;
+  }
+  .ms-choice-setup {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .ms-choice-order {
+    max-height: 132px;
+  }
+  .ms-choice-dialog footer {
+    flex-wrap: wrap;
+    justify-content: end;
+  }
+  .ms-choice-dialog footer small {
+    min-width: 100%;
+  }
+}

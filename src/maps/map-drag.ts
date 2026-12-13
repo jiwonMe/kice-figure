@@ -58,8 +58,16 @@ export function dragMap(
   if (part === "pan") return moveMap(m, a, {x: a.x + dx, y: a.y + dy});
   if (part === "leaderTip") {
     const row = rowsOf(m).find((q) => q.id === id);
-    if (row?.leaderStyle !== "fork" || !hit.shape || hit.tip === undefined) return m;
-    const leaderTips = moveTip(hit.shape, row.leaderTips, hit.tip, {x: dx, y: dy}, alt);
+    if (!row?.leader || row.card || !hit.shape || hit.tip === undefined) return m;
+    if (row.leaderStyle !== "fork" && (row.radius || hit.tip !== 0)) return m;
+    const leaderTips = moveTip(
+      hit.shape,
+      row.leaderTips,
+      hit.tip,
+      {x: dx, y: dy},
+      alt,
+      row.leaderStyle !== "fork" && !row.leaderTips?.[0] ? a : undefined,
+    );
     return changeLabels(m, [id], () => ({leaderTips}));
   }
   if (part === "leaderJoint") {

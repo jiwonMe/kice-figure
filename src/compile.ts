@@ -277,7 +277,7 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
     } else if (mark.type === "koreaMap") {
       emit(koreaMap(mark), mark);
     } else if (mark.type === "worldMap") {
-      emit(worldMap(mark), mark);
+      emit(worldMap(mark, undefined, path !== "marks"), mark);
     } else if (mark.type === "orbitSystem") {
       emit(orbitSystem(mark), mark);
     } else if (mark.type === "fieldDiagram") {

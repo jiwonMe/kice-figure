@@ -1,10 +1,11 @@
+import type { FigureGroupMark } from '../../src/types'
 import { composeKorea } from '../../src/maps/map-compose'
 import { createContext, lazy, Suspense, useContext, useState, type ReactNode } from 'react'
 import type { MapMark } from './map-preview'
 import type { Path, Update } from '../model'
 
 const Studio = lazy(() => import('./MapStudio'))
-type Session = { initial: MapMark; apply: (map: MapMark) => void; creating?: boolean }
+type Session = { initial: MapMark; apply: (map: MapMark | FigureGroupMark) => void; creating?: boolean }
 type MapActions = {
   edit: (map: MapMark, path: Path, update: Update) => void
   legend: (map: MapMark) => void
@@ -17,10 +18,12 @@ export function MapProvider({
   create,
   add,
   legend,
+  page,
 }: {
   children: ReactNode
   create: (kind: MapMark['type']) => MapMark | undefined
-  add: (map: MapMark) => void
+  page: { width: number; height: number }
+  add: (map: MapMark | FigureGroupMark) => void
   legend: MapActions['legend']
 }) {
   const [session, set] = useState<Session>()
@@ -52,7 +55,7 @@ export function MapProvider({
             </div>
           }
         >
-          <Studio {...session} close={() => set(undefined)} />
+          <Studio {...session} page={page} close={() => set(undefined)} />
         </Suspense>
       )}
     </MapContext.Provider>

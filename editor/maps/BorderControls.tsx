@@ -28,6 +28,11 @@ export function BorderControls({ s, m }: { s: Studio; m: WorldMapMark }) {
           전체 국경선
         </button>
       </div>
+      {!scope && (
+        <Toggle checked={!!m.fillOnly} change={(fillOnly) => s.change({ ...m, fillOnly })}>
+          채색 국가에도 같은 국경선 적용
+        </Toggle>
+      )}
       {regions.length > 0 ? (
         <div className="ms-row">
           <select

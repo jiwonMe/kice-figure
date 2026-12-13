@@ -5,6 +5,7 @@ import {
   ChevronDown,
   AlignCenter,
   GripVertical,
+  Columns3,
   CircleDot,
   Type,
   Trash2,
@@ -430,6 +431,12 @@ export function MapInspector({ s }: { s: Studio }) {
                     <X />
                   </button>
                 </h3>
+                {s.canCompare && (
+                  <button className="ms-field" disabled={!s.atlas.ready} onClick={() => s.choices(true)}>
+                    <Columns3 />
+                    비교 보기 만들기
+                  </button>
+                )}
                 {ids.length > 1 && <OrderList s={s} />}
                 {ids.length > 1 && <small>왼쪽 손잡이를 끌면 기호를 넣을 순서가 바뀝니다.</small>}
               </section>

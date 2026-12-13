@@ -1,0 +1,176 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 172},
+  "description": "2025-CSAT-segyeji-Q01-F02 · 아르헨티나·모리타니·핀란드·나미비아 위치 비교 보기 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. ",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "자료 테두리",
+      "x": 4.53,
+      "y": 5.5,
+      "width": 766.02,
+      "height": 162.0,
+      "binding": "plain",
+      "pages": 1,
+      "offset": 0,
+      "strokeWidth": 1,
+      "stroke": "#111111",
+      "title": "〈보   기〉",
+      "fontSize": 27.3
+    },
+    {
+      "type": "text",
+      "name": "ㄱ.",
+      "encode": {
+        "update": {
+          "x": {"value": 44.1},
+          "y": {"value": 49.55},
+          "text": {"value": "ㄱ."},
+          "fontSize": {"value": 25.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "ㄱ. 아르헨티나",
+      "x": 66.9,
+      "y": 41,
+      "width": 135.63,
+      "height": 102.6,
+      "projection": "miller",
+      "centralMeridian": -60.13834,
+      "scale": 1.791647,
+      "equator": -21.2761,
+      "stretchY": 1.003722,
+      "fontSize": 21,
+      "strokeWidth": 0.68,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "countries": [{"id": "032", "fill": "#b6b6b6"}],
+      "borders": true,
+      "fillOnly": true,
+      "borderStyle": {"strokeWidth": 0.56, "dash": [2, 1.9], "stroke": "#232323"},
+      "detail": 0.32,
+      "islandMinArea": 0.36,
+      "millerFactor": 0.99
+    },
+    {
+      "type": "text",
+      "name": "ㄴ.",
+      "encode": {
+        "update": {
+          "x": {"value": 224.5},
+          "y": {"value": 49.55},
+          "text": {"value": "ㄴ."},
+          "fontSize": {"value": 25.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "ㄴ. 모리타니",
+      "x": 247.6,
+      "y": 41,
+      "width": 135.8,
+      "height": 102.7,
+      "projection": "mercator",
+      "centralMeridian": -7.24395,
+      "scale": 3.683567,
+      "equator": 126.4352,
+      "fontSize": 21,
+      "strokeWidth": 0.68,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "countries": [{"id": "478", "fill": "#b6b6b6"}],
+      "borders": true,
+      "fillOnly": true,
+      "borderStyle": {"strokeWidth": 0.56, "dash": [2, 1.9], "stroke": "#232323"},
+      "detail": 0.32,
+      "islandMinArea": 0.36
+    },
+    {
+      "type": "text",
+      "name": "ㄷ.",
+      "encode": {
+        "update": {
+          "x": {"value": 405.4},
+          "y": {"value": 49.55},
+          "text": {"value": "ㄷ."},
+          "fontSize": {"value": 25.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "ㄷ. 핀란드",
+      "x": 429.1,
+      "y": 41,
+      "width": 135.55,
+      "height": 102.6,
+      "projection": "mercator",
+      "centralMeridian": 24.33222,
+      "scale": 2.757428,
+      "equator": 285.191,
+      "stretchY": 0.996467,
+      "fontSize": 21,
+      "strokeWidth": 0.68,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "countries": [{"id": "246", "fill": "#b6b6b6"}],
+      "borders": true,
+      "fillOnly": true,
+      "borderStyle": {"strokeWidth": 0.56, "dash": [2, 1.9], "stroke": "#232323"},
+      "detail": 0.32,
+      "islandMinArea": 0.36
+    },
+    {
+      "type": "text",
+      "name": "ㄹ.",
+      "encode": {
+        "update": {
+          "x": {"value": 587},
+          "y": {"value": 49.55},
+          "text": {"value": "ㄹ."},
+          "fontSize": {"value": 25.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "ㄹ. 나미비아",
+      "x": 609.6,
+      "y": 41,
+      "width": 135.0,
+      "height": 102.7,
+      "projection": "mercator",
+      "centralMeridian": 29.48011,
+      "scale": 2.534072,
+      "equator": -0.8768,
+      "stretchY": 1.001779,
+      "fontSize": 21,
+      "strokeWidth": 0.68,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "countries": [{"id": "516", "fill": "#b6b6b6"}],
+      "borders": true,
+      "fillOnly": true,
+      "borderStyle": {"strokeWidth": 0.56, "dash": [2, 1.9], "stroke": "#232323"},
+      "detail": 0.32,
+      "islandMinArea": 0.36
+    }
+  ]
+}

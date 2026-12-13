@@ -117,6 +117,8 @@ export interface WorldMapMark {
   borders?: boolean;
   /** Draw lake fills above border lines, leaving the shoreline readable. */
   hideLakeBorders?: boolean;
+  /** Fill highlighted countries without an extra solid outline. The normal border style still applies. */
+  fillOnly?: boolean;
   /** A country subset for regional plates. Additional countries remain in the file. */
   include?: string[];
   /** A subset of the atlas' present-day borders. Does not infer historical boundaries. */

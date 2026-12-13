@@ -1,3 +1,4 @@
+import { choiceGroups, validPanelCount } from '../../src/maps/map-choices'
 import { divisionKey } from '../../src/maps/division-index'
 import { bareLeader } from '../../src/maps/map-leader'
 import { useMapAtlas } from './useMapAtlas'
@@ -71,6 +72,7 @@ export function useMapStudio(initial: MapMark) {
   const [editId, edit] = useState('')
   const [notice, notify] = useState('')
   const [dataOpen, data] = useState(false)
+  const [choiceOpen, choices] = useState(false)
   const [panel, side] = useState<'regions' | 'options' | 'canvas'>('canvas')
   const [space, hold] = useState(false)
   const [zooming, spin] = useState(false)
@@ -95,6 +97,14 @@ export function useMapStudio(initial: MapMark) {
   const issues = useMemo(() => labelIssues(m, items), [m, items])
   const regions = ids.filter((id) => pinIndex(id) < 0)
   const points = ids.filter((id) => pinIndex(id) >= 0)
+  const canCompare =
+    regions.length >= 2 &&
+    !points.length &&
+    (validPanelCount(regions.length) ||
+      (() => {
+        const groups = choiceGroups(m, regions)
+        return validPanelCount(groups.length) && groups.flat().length === regions.length
+      })())
   const title = (id: string, full = false) => {
     const place = names.get(id)
     if (place) return full ? placeName(place) : shortName(place)
@@ -379,6 +389,10 @@ export function useMapStudio(initial: MapMark) {
     notice,
     notify,
     dataOpen,
+    choiceOpen,
+    choices,
+    canCompare,
+    dialogOpen: dataOpen || choiceOpen,
     data,
     panel,
     side,

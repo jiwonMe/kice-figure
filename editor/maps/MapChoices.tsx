@@ -1,0 +1,286 @@
+import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { ArrowUp, ArrowDown, Check, Columns3, GripVertical, X } from 'lucide-react'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
+import {
+  choiceDefaults,
+  choiceGroups,
+  mapChoices,
+  validPanelCount,
+  type ChoiceOptions,
+} from '../../src/maps/map-choices'
+import type { FigureGroupMark } from '../../src/types'
+import type { MapBox } from '../../src/maps/map-labels'
+import { koreaMap } from '../../src/maps/korea-map'
+import { worldMap } from '../../src/maps/world-map'
+import { paint, type MapMark } from './map-preview'
+import type { Studio } from './useMapStudio'
+import { Toggle } from './MapInputs'
+import './map-choices.css'
+
+const PreviewMap = memo(function PreviewMap({ map }: { map: MapMark }) {
+  const ref = useRef<SVGGElement>(null)
+  useLayoutEffect(() => {
+    const layer = map.type === 'worldMap' ? worldMap(map) : koreaMap(map)
+    paint(ref.current!, layer.marks ?? [])
+  }, [map])
+  return <g ref={ref} transform={'translate(' + map.x + ' ' + map.y + ')'} data-panel-map={map.type} />
+})
+type Props = { s: Studio; box: MapBox; creating?: boolean; apply: (group: FigureGroupMark) => void }
+const arrangements = [
+  ['letter', 'ㄱ. ㄴ. ㄷ.'],
+  ['korean', '(가) (나) (다)'],
+  ['jamo', '㉠ ㉡ ㉢'],
+  ['circle', '① ② ③'],
+  ['latin', 'A B C'],
+]
+export function MapChoices({ s, box, creating, apply }: Props) {
+  const grouped = useMemo(() => choiceGroups(s.m, s.regions), [s.m, s.ids])
+  const [merged, merge] = useState(!validPanelCount(s.regions.length))
+  const [groups, order] = useState(() => (merged ? grouped : s.regions.map((id) => [id])))
+  const [options, set] = useState(() => choiceDefaults(groups.length))
+  const [over, highlight] = useState(-1)
+  const drag = useRef(-1)
+  const patch = (p: Partial<ChoiceOptions>) => set((t) => ({ ...t, ...p }))
+  const count = groups.length
+  const layout = useMemo(() => mapChoices(s.m, groups, box, options), [s.m, groups, box, options])
+  const paper = layout.paper
+  const move = (i: number, j: number) => {
+    if (i === j || i < 0 || j < 0 || j >= count) return
+    const after = groups.slice()
+    after.splice(j, 0, ...after.splice(i, 1))
+    order(after)
+  }
+  function submit() {
+    if (!s.atlas.ready) return
+    s.feature('choices')
+    apply(layout.group)
+  }
+  return (
+    <Dialog open onOpenChange={(v) => !v && s.choices(false)}>
+      <DialogContent
+        className="map-data-dialog ms-choice-dialog"
+        showCloseButton={false}
+        onKeyDown={(e) => {
+          e.stopPropagation()
+          if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !e.nativeEvent.isComposing) submit()
+        }}
+      >
+        <DialogTitle>
+          <Columns3 />
+          지역 비교 보기
+          <button aria-label="보기 설정 닫기" onClick={() => s.choices(false)}>
+            <X />
+          </button>
+        </DialogTitle>
+        <DialogDescription>
+          선택 순서대로 같은 크기의 도곽을 만듭니다. 각 지도의 배율은 지역에 맞춥니다.
+        </DialogDescription>
+        <div className="ms-choice-sheet">
+          <svg
+            viewBox={'0 0 ' + layout.width + ' ' + layout.height}
+            role="img"
+            aria-label="학생용 지도 보기 미리보기"
+          >
+            {paper && (
+              <>
+                <rect
+                  x={0.5}
+                  y={paper.y}
+                  width={paper.width - 1}
+                  height={paper.height - 0.5}
+                  fill="white"
+                  stroke="#171717"
+                  strokeWidth={paper.strokeWidth}
+                />
+                <text
+                  x={paper.width / 2}
+                  y={paper.y}
+                  fontSize={paper.fontSize}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fill="#111"
+                  stroke="white"
+                  strokeWidth={paper.fontSize! * 0.26}
+                  paintOrder="stroke"
+                >
+                  {paper.title}
+                </text>
+              </>
+            )}
+            {layout.tiles.map((tile, i) => (
+              <g key={groups[i][0]}>
+                <text
+                  fontSize={layout.fs}
+                  x={tile.x}
+                  y={tile.y}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fill="#111"
+                >
+                  {tile.symbol}
+                </text>
+                <PreviewMap map={tile.map} />
+                {over === i && (
+                  <rect
+                    x={tile.map.x}
+                    y={tile.map.y}
+                    width={tile.map.width}
+                    height={tile.map.height}
+                    fill="#0d99ff17"
+                    stroke="#0d99ff"
+                    strokeWidth={1.5}
+                    vectorEffect="non-scaling-stroke"
+                  />
+                )}
+              </g>
+            ))}
+          </svg>
+        </div>
+        <div className="ms-choice-setup">
+          <div className="ms-choice-order" onMouseLeave={() => highlight(-1)}>
+            <strong>
+              보기 순서 <small>드래그 · Alt ↑ ↓</small>
+            </strong>
+            {groups.map((ids, i) => {
+              const name = ids.map((id) => s.title(id)).join(' · ')
+              return (
+                <div
+                  className="ms-row"
+                  key={ids[0]}
+                  draggable
+                  tabIndex={0}
+                  onDragStart={(e) => {
+                    drag.current = i
+                    e.dataTransfer.setData('text/plain', String(i + 1))
+                    e.dataTransfer.effectAllowed = 'move'
+                  }}
+                  onDragOver={(e) => {
+                    if (drag.current >= 0) {
+                      e.preventDefault()
+                      highlight(i)
+                    }
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault()
+                    move(drag.current, i)
+                    drag.current = -1
+                  }}
+                  onDragEnd={() => {
+                    drag.current = -1
+                    highlight(-1)
+                  }}
+                  onMouseEnter={() => highlight(i)}
+                  onFocus={() => highlight(i)}
+                  onBlur={() => highlight(-1)}
+                  onKeyDown={(e) => {
+                    if (e.altKey && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+                      e.preventDefault()
+                      move(i, i + (e.key === 'ArrowUp' ? -1 : 1))
+                    }
+                  }}
+                >
+                  <GripVertical />
+                  <b>{layout.tiles[i].symbol}</b>
+                  <span title={name}>{name}</span>
+                  <button aria-label={name + ' 앞으로'} disabled={!i} onClick={() => move(i, i - 1)}>
+                    <ArrowUp />
+                  </button>
+                  <button aria-label={name + ' 뒤로'} disabled={i === count - 1} onClick={() => move(i, i + 1)}>
+                    <ArrowDown />
+                  </button>
+                </div>
+              )
+            })}
+          </div>
+          <div className="ms-choice-style">
+            <label>
+              제목
+              <input
+                aria-label="보기 제목"
+                placeholder="비우면 테두리 없음"
+                maxLength={32}
+                value={options.title}
+                onChange={(e) => patch({ title: e.target.value })}
+              />
+            </label>
+            <label>
+              기호
+              <select
+                aria-label="보기 기호"
+                value={options.sequence}
+                onChange={(e) => patch({ sequence: e.target.value as ChoiceOptions['sequence'] })}
+              >
+                {arrangements.map(([id, name]) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              한 줄에
+              <select
+                aria-label="한 줄에 놓을 지도 수"
+                value={options.columns}
+                onChange={(e) => patch({ columns: +e.target.value })}
+              >
+                {groups.map((_, i) => (
+                  <option key={i} value={i + 1}>
+                    {i + 1}개
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              확대
+              <input
+                aria-label="보기 지도 확대"
+                type="range"
+                min={60}
+                max={125}
+                step={5}
+                value={Math.round(100 * options.zoom)}
+                onChange={(e) => patch({ zoom: +e.target.value / 100 })}
+              />
+              <output>{Math.round(options.zoom * 100)}%</output>
+            </label>
+            {validPanelCount(grouped.length) &&
+              grouped.length < s.regions.length &&
+              grouped.flat().length === s.regions.length && (
+                <Toggle
+                  disabled={!validPanelCount(s.regions.length)}
+                  checked={merged}
+                  change={(v) => {
+                    const next = v ? grouped : s.regions.map((id) => [id])
+                    order(next)
+                    merge(v)
+                    patch({ columns: choiceDefaults(next.length).columns })
+                  }}
+                >
+                  같은 색·무늬끼리 묶기
+                </Toggle>
+              )}
+            <Toggle checked={options.context} change={(context) => patch({ context })}>
+              {s.m.type === 'worldMap' ? '주변 국가 표시' : '주변 지역 표시'}
+            </Toggle>
+            <Toggle checked={options.uniform} change={(uniform) => patch({ uniform })}>
+              음영 한 가지로 통일
+            </Toggle>
+          </div>
+        </div>
+        <footer className="ms-row">
+          <small>
+            {creating
+              ? '지명과 지점, 범례를 뺀 지도와 기호를 한 그룹으로 추가합니다.'
+              : '현재 지도를 교체합니다. 지명·지점·범례는 빠지고, 실행 취소로 이전 지도를 복원할 수 있습니다.'}
+          </small>
+          <button onClick={() => s.choices(false)}>취소</button>
+          <button className="ms-primary" disabled={!s.atlas.ready} onClick={submit}>
+            <Check />
+            {creating ? '보기 추가' : '보기로 교체'}
+          </button>
+        </footer>
+      </DialogContent>
+    </Dialog>
+  )
+}

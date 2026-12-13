@@ -138,7 +138,7 @@ export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
   return all;
 }
 const val = <const T>(value: T) => ({value});
-export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMark {
+export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested = false): GroupMark {
   const projection = mapProjection(m);
   const path = previewAtlas ? geoPath(projection).digits(2) : mapPath(projection, m.detail, m.islandMinArea);
   const geo = geography(previewAtlas ?? topology);
@@ -201,6 +201,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     });
   }
   const isolate = !!m.divisions?.isolate;
+  const fillOnly = !!(m.borderScope || m.fillOnly);
   if (!isolate) outline(cached.land, m.landFill ?? "#ffffff", false, !!underlays.length);
   const labels: Mark[] = [];
   const patterns = new MapPatterns();
@@ -213,14 +214,17 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     if (fill || row.pattern)
       for (const shape of matches) {
         const d = path(shape) ?? "";
-        outline(d, fill ?? m.landFill ?? "#ffffff", false, !!m.borderScope);
+        outline(d, fill ?? m.landFill ?? "#ffffff", false, fillOnly);
         patterns.add(d, row.pattern);
       }
     if (row.label || row.radius || row.card || row.leaderOnly) {
       const largest = matches.sort((a, b) => path.area(b) - path.area(a))[0];
       const [x, y] = path.centroid(largest);
       if (Number.isFinite(x + y)) {
-        const shape = row.leader && row.leaderStyle === "fork" ? matches.map((f) => path(f) ?? "").join("") : "";
+        const shape =
+          row.leader && (row.leaderStyle === "fork" || row.leaderTips?.[0])
+            ? matches.map((f) => path(f) ?? "").join("")
+            : "";
         labels.push(...regionLabel(row, x, y, size, shape));
       }
       cards.add(row, x, y, size);
@@ -240,7 +244,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
   if (
     !isolate &&
     (underlays.length ||
-      (m.borderScope && m.countries?.some((r) => r.pattern || r.fill !== undefined || r.value !== undefined)))
+      (fillOnly && m.countries?.some((r) => r.pattern || r.fill !== undefined || r.value !== undefined)))
   )
     outline(cached.land, "transparent");
   if (!isolate) outline(cached.borders, "transparent", true);
@@ -301,8 +305,10 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     type: "group",
     ...(m.name && {name: m.name}),
     ...(m.divisions && {description: divisionAttribution(m)}),
-    clip: !cards.active,
+    // Vega clips to the enclosing scope. An editor group has an origin
+    // but no dimensions, so place the clip inside this sized map instead.
+    clip: !cards.active && !nested,
     encode: {update: {x: val(m.x), y: val(m.y), width: val(width), height: val(height)}},
-    marks: cards.world(marks, width, height),
+    marks: cards.world(marks, width, height, nested),
   };
 }

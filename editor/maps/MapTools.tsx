@@ -5,6 +5,7 @@ import { linkCards } from '../../src/maps/card-edit'
 import { ContextMenu } from 'radix-ui'
 import {
   GitFork,
+  Columns3,
   Eraser,
   Grab,
   MessageSquareText,
@@ -134,6 +135,7 @@ export function Context({ s }: { s: Studio }) {
               s.regions.length > 0 &&
               !s.points.length &&
               item(Scan, '선택 국가만 표시', () => s.showOnly(s.regions))}
+            {s.canCompare && s.atlas.ready && item(Columns3, '비교 보기 만들기', () => s.choices(true))}
             {s.regions.length > 0 && item(Pipette, '회색 음영', () => s.style({ fill: '#c4c4c4' }))}
             {marked && item(WandSparkles, '기호 겹침 정리', () => s.arrange())}
             {s.points.length > 0 && s.regions.length === 0 && item(Scan, '선택 지점 맞춤', () => s.frame())}

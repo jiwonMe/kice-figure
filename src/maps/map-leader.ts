@@ -77,19 +77,33 @@ function toRim(start: Direction, center: Direction, radius: number): Direction {
   const k = Math.min(1, radius / Math.max(0.001, Math.hypot(dx, dy)));
   return {x: center.x + k * dx, y: center.y + k * dy};
 }
+export function singleTip(row: MapRegion, origin: Direction, shape: string) {
+  if (!shape || !row.leaderTips?.[0] || row.leaderStyle === "fork" || row.radius) return origin;
+  return landings(shape, row.leaderTips)[0] ?? origin;
+}
+export function visibleTips(row: MapRegion, origin: Direction, shape: string, size: number) {
+  if (!row.leader || row.card || !shape) return [];
+  if (row.leaderStyle === "fork") {
+    if (!leaderJoint(row, origin, size)) return [];
+    return landings(shape, row.leaderTips).slice(0, row.leaderCount ?? 2);
+  }
+  if (!row.label || row.radius || Math.hypot(row.dx ?? 0, row.dy ?? 0) < size * 0.6) return [];
+  return [singleTip(row, origin, shape)];
+}
 export function leaderSegments(row: MapRegion, origin: Direction, fs: number, d: string) {
   const joint = leaderJoint(row, origin, fs);
+  const tip = singleTip(row, origin, d);
   if (!joint) {
     if (!row.leader || row.card) return;
     const at = sideLine(row, origin, row.fontSize ?? fs);
     if (!at) return;
-    return [[at.edge, toRim(at.edge, origin, row.radius ?? 0)]] as Segment[];
+    return [[at.edge, toRim(at.edge, tip, row.radius ?? 0)]] as Segment[];
   }
   const targets = row.leaderStyle === "fork" && d ? landings(d, row.leaderTips).slice(0, row.leaderCount ?? 2) : [];
   const segments: Segment[] = [];
   if (joint.run > 0) segments.push([joint.edge, joint.elbow]);
   if (targets.length) {
     for (const p of targets) segments.push([joint.elbow, p]);
-  } else segments.push([joint.elbow, toRim(joint.elbow, origin, row.radius ?? 0)]);
+  } else segments.push([joint.elbow, toRim(joint.elbow, tip, row.radius ?? 0)]);
   return segments;
 }

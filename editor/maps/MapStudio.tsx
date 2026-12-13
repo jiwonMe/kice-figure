@@ -24,18 +24,26 @@ import { MapSidebar } from './MapSidebar'
 import { MapInspector } from './MapInspector'
 import { MapCanvas } from './MapCanvas'
 import { useMapStudio, type Mode, type Tool } from './useMapStudio'
+import type { FigureGroupMark } from '../../src/types'
+import { MapChoices } from './MapChoices'
 import { DataImport } from './MapData'
 import './map-studio.css'
 import './map-canvas.css'
 
-type Props = { initial: MapMark; creating?: boolean; apply: (map: MapMark) => void; close: () => void }
+type Props = {
+  initial: MapMark
+  page: { width: number; height: number }
+  creating?: boolean
+  apply: (map: MapMark | FigureGroupMark) => void
+  close: () => void
+}
 const modes = [
   ['edit', '편집', Pencil],
   ['proof', '지명 대조', ScanSearch],
   ['print', '학생용', Eye],
 ] as const
 const shortcuts: Record<string, Tool> = { v: 'select', m: 'stamp', h: 'hand', p: 'point', o: 'area', r: 'route' }
-export default function MapStudio({ initial, creating, apply, close }: Props) {
+export default function MapStudio({ initial, creating, page, apply, close }: Props) {
   const s = useMapStudio(initial)
   const { m } = s
   const map = m.type === 'koreaMap' ? 'korea' : 'world'
@@ -52,9 +60,9 @@ export default function MapStudio({ initial, creating, apply, close }: Props) {
     window.addEventListener('blur', release)
     return () => window.removeEventListener('blur', release)
   }, [])
-  function save() {
-    if (s.dataOpen || confirm || !s.atlas.ready) return
-    if (s.dirty || creating) apply(JSON.parse(JSON.stringify(m)))
+  function save(group?: FigureGroupMark) {
+    if ((!group && s.dialogOpen) || confirm || !s.atlas.ready) return
+    if (group || s.dirty || creating) apply(JSON.parse(JSON.stringify(group ?? m)))
     metric('Map Studio', { map, action: 'apply' })
     close()
   }
@@ -69,6 +77,7 @@ export default function MapStudio({ initial, creating, apply, close }: Props) {
   function escape() {
     if (s.cancelDrag.current) s.cancelDrag.current()
     else if (confirm) ask(false)
+    else if (s.choiceOpen) s.choices(false)
     else if (s.dataOpen) s.data(false)
     else if (s.editId) s.edit('')
     else if (s.mode !== 'edit') s.setMode('edit')
@@ -84,7 +93,7 @@ export default function MapStudio({ initial, creating, apply, close }: Props) {
       e.defaultPrevented ||
       (e.target instanceof Element && e.target.closest('input,textarea,select,[role="menu"],[contenteditable]')) ||
       confirm ||
-      s.dataOpen
+      s.dialogOpen
     )
       return
     const k = e.key.toLowerCase(),
@@ -148,7 +157,7 @@ export default function MapStudio({ initial, creating, apply, close }: Props) {
     <Dialog
       open
       onOpenChange={(v) => {
-        if (!v && !s.dataOpen) leave()
+        if (!v && !s.dialogOpen) leave()
       }}
     >
       <DialogContent
@@ -171,9 +180,9 @@ export default function MapStudio({ initial, creating, apply, close }: Props) {
           escape()
         }}
         onPointerDownOutside={(e) => {
-          if (s.dirty || s.dataOpen) {
+          if (s.dirty || s.dialogOpen) {
             e.preventDefault()
-            if (!s.dataOpen) ask(true)
+            if (!s.dialogOpen) ask(true)
           }
         }}
         onKeyDown={key}
@@ -237,7 +246,7 @@ export default function MapStudio({ initial, creating, apply, close }: Props) {
               className="ms-primary"
               title="도판에 적용 · Ctrl/⌘ Enter"
               disabled={!s.atlas.ready}
-              onClick={save}
+              onClick={() => save()}
             >
               <Check />
               {creating ? '지도 추가' : '적용'}
@@ -292,6 +301,23 @@ export default function MapStudio({ initial, creating, apply, close }: Props) {
             속성
           </button>
         </footer>
+        {s.choiceOpen && s.canCompare && (
+          <MapChoices
+            s={s}
+            creating={creating}
+            box={
+              creating
+                ? {
+                    x: page.width * 0.03,
+                    y: page.height * 0.04,
+                    width: page.width * 0.94,
+                    height: page.height * 0.92,
+                  }
+                : m
+            }
+            apply={save}
+          />
+        )}
         {s.dataOpen && <DataImport s={s} />}
         {confirm && (
           <div

@@ -83,6 +83,94 @@ export default {
     assert.equal(m.pins[0].leaderGap, 2);
     assert.equal(m.hideLakeBorders, true);
   },
+  async mapChoices({page, shot, get, wait, json}) {
+    await startMap(page, "세계 지도");
+    for (const [i, title] of ["아르헨티나", "모리타니", "핀란드", "나미비아"].entries())
+      await find(page, title, i ? "Control" : undefined);
+    await choose(page, "기호 넣기");
+    await choose(page, "비교 보기 만들기");
+    const dialog = page.getByRole("dialog", {name: "지역 비교 보기"});
+    await dialog.waitFor();
+    assert.equal(await dialog.locator('[data-panel-map="worldMap"]').count(), 4);
+    await wait(250);
+    assert.ok((await dialog.locator(".ms-choice-sheet > svg").boundingBox()).height > 96);
+    await shot("map-choices");
+    await button(dialog, "핀란드 앞으로").click();
+    await dialog.getByLabel("보기 기호").selectOption({value: "korean"});
+    await dialog.getByLabel("한 줄에 놓을 지도 수").selectOption({value: "2"});
+    await dialog.getByLabel("보기 제목").fill("〈두 대륙〉");
+    await dialog.getByLabel("음영 한 가지로 통일").check();
+    await shot("map-choices-grid");
+    await button(dialog, "보기 추가").click();
+    await studio(page).waitFor({state: "hidden"});
+    await wait(500);
+    const sheet = await get();
+    assert.equal(sheet.type, "group");
+    assert.equal(sheet.marks[0].title, "〈두 대륙〉");
+    const maps = sheet.marks.filter((m) => m.type === "worldMap");
+    assert.deepEqual(
+      maps.map((m) => m.countries[0].id),
+      ["032", "246", "478", "516"],
+    );
+    assert.ok(maps.every((m) => !m.countries[0].label && !m.pins?.length));
+    assert.equal(maps[0].x, maps[2].x);
+    assert.equal(maps[0].y, maps[1].y);
+    assert.ok(maps[0].y < maps[2].y);
+    const clips = await page
+      .locator(".drawing clipPath rect")
+      .evaluateAll((nodes) => nodes.map((r) => [+r.getAttribute("width"), +r.getAttribute("height")]));
+    assert.ok(clips.filter(([w, h]) => w > 90 && h > 70).length >= 4, JSON.stringify(clips));
+    assert.equal(await page.locator('.drawing [fill="#b3b3b3"]').count(), 4);
+    await shot("map-choices-on-page");
+    await page.keyboard.press("Control+z");
+    await wait(350);
+    assert.equal((await json()).marks.length, 0);
+    await page.keyboard.press("Control+Shift+z");
+    await wait(350);
+    assert.equal((await get()).type, "group");
+  },
+  async mapCompareKorea({page, shot, get, wait}) {
+    await startMap(page);
+    await result(page);
+    await button(page, "지도 편집").first().click();
+    await studio(page).locator(".ms-sheet").waitFor();
+    await wait(320);
+    await pickZone(page, "51");
+    await pickZone(page, "43", "Shift");
+    await pickZone(page, "47", "Control");
+    await pickZone(page, "47", undefined, "right");
+    await page.getByRole("menuitem", {name: "비교 보기 만들기"}).click();
+    const dialog = page.getByRole("dialog", {name: "지역 비교 보기"});
+    await dialog.getByLabel("주변 지역 표시").uncheck();
+    await dialog.getByLabel("보기 제목").fill("");
+    await shot("map-choices-korea");
+    await button(dialog, "보기로 교체").click();
+    await studio(page).waitFor({state: "hidden"});
+    await wait(460);
+    const sheet = await get();
+    assert.deepEqual(
+      sheet.marks.filter((m) => m.type === "koreaMap").map((m) => m.include),
+      [["51"], ["43"], ["47"]],
+    );
+    await page.keyboard.press("Control+z");
+    await wait(350);
+    assert.equal((await get()).type, "koreaMap");
+  },
+  async mapSingleTip({page, shot, drag, wait, get}) {
+    await startMap(page, "세계 지도");
+    await input(page, "세계 지도 범위").selectOption({label: "유럽"});
+    await wait(340);
+    await find(page, "프랑스");
+    await choose(page, "기호 넣기");
+    await drag(label(page, "250"), -82, 28);
+    const grip = studio(page).locator('g[data-ms="leaderTip"] circle').first();
+    await drag(grip, -9, 6);
+    await wait(250);
+    await shot("map-single-tip");
+    await result(page);
+    const row = (await get()).countries.find((c) => c.id === "250");
+    assert.ok(row.leaderTips[0].x > 0 && row.leaderTips[0].y > 0);
+  },
   async mapLanguages({page, wait, get, shot, drag, h}) {
     await startMap(page, "세계 지도");
     await input(page, "주·도 지도").selectOption({label: "벨기에"});

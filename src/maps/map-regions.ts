@@ -1,4 +1,4 @@
-import {bareLeader, leaderSegments} from "./map-leader.js";
+import {bareLeader, leaderSegments, singleTip} from "./map-leader.js";
 import type {CardStyle} from "../diagrams/card-types.js";
 import type {InkPattern} from "../drawing/pattern-motifs.js";
 import {bindText} from "../print/text-source.js";
@@ -105,12 +105,15 @@ export function regionLabel(r: MapRegion, x: number, y: number, defaultSize: num
         },
       });
   } else if (r.leader) {
-    const distance = Math.hypot(dx, dy);
+    const p = singleTip(r, {x, y}, shape);
+    const tx = dx + (x - p.x),
+      ty = dy + (y - p.y);
+    const distance = Math.hypot(tx, ty);
     const gap =
       Math.min(
         ...[
-          (Math.max(...lines.map((q) => Math.max(0.52, q.length * 0.53))) * 0.5 * size) / Math.abs(dx),
-          (lines.length * 0.55 * size) / Math.abs(dy),
+          (Math.max(...lines.map((q) => Math.max(0.52, q.length * 0.53))) * 0.5 * size) / Math.abs(tx),
+          (lines.length * 0.55 * size) / Math.abs(ty),
         ],
       ) +
       (0.09 * size) / distance;
@@ -119,10 +122,10 @@ export function regionLabel(r: MapRegion, x: number, y: number, defaultSize: num
         type: "rule",
         encode: {
           update: {
-            x: val(x + (dx * radius) / distance),
-            y: val(y + (dy * radius) / distance),
-            x2: val(x + dx * (1 - gap)),
-            y2: val(y + dy * (1 - gap)),
+            x: val(p.x + (tx * radius) / distance),
+            y: val(p.y + (ty * radius) / distance),
+            x2: val(p.x + tx * (1 - gap)),
+            y2: val(p.y + ty * (1 - gap)),
             strokeWidth: val(r.leaderWidth ?? 0.85),
             stroke: val("#181818"),
           },

@@ -201,6 +201,7 @@ export function mapDefinitions() {
       strokeWidth: nonnegative,
       borders: {type: "boolean"},
       hideLakeBorders: flag,
+      fillOnly: flag,
       include: {type: "array", minItems: 1, uniqueItems: true, items: {type: "string", pattern: "^[0-9]{3}$"}},
       borderScope: object(
         {

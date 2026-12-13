@@ -54,8 +54,8 @@ export class MapCards {
   get active() {
     return this.boxes.marks.length > 0;
   }
-  world(marks: Mark[], width: number, height: number): Mark[] {
-    if (!this.active) return marks;
+  world(marks: Mark[], width: number, height: number, localClip = false): Mark[] {
+    if (!this.active && !localClip) return marks;
     return [
       {type: "group", clip: true, encode: {update: {width: {value: width}, height: {value: height}}}, marks},
       ...this.marks,

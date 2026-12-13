@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 375},
+  "description": "2025-JUN-segyeji-Q12-F01 · 은·철광석·구리의 국가별 상대 생산량과 남아메리카의 세 국가 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 상대 생산량은 원본 막대와 축을 판독한 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "은의 국가별 상대 생산량",
+      "x": 40.2,
+      "y": 280.54,
+      "width": 140.63,
+      "height": 237.04,
+      "fontSize": 20.3,
+      "strokeWidth": 1,
+      "categories": ["(가)", "(나)", "(다)"],
+      "series": [{"name": "은", "kind": "bar", "values": [95.1, 6.24, 100], "fill": "#000000", "strokeWidth": 0.9}],
+      "left": {"max": 100, "step": 20, "labelGap": 4.2, "tickLength": 0},
+      "grid": "left",
+      "gridDash": [4, 2.1],
+      "gridWidth": 0.78,
+      "barWidth": 14.55,
+      "categoryGap": 5.8,
+      "categorySize": 23.5,
+      "title": {"text": "은", "dx": 0.02, "dy": 6.16, "fontSize": 19.7}
+    },
+    {
+      "type": "comboChart",
+      "name": "철광석의 국가별 상대 생산량",
+      "x": 223.67,
+      "y": 280.54,
+      "width": 140.63,
+      "height": 237.04,
+      "fontSize": 20.3,
+      "strokeWidth": 1,
+      "categories": ["(가)", "(나)", "(다)"],
+      "series": [{"name": "철광석", "kind": "bar", "values": [1.2, 100, 3.8], "fill": "#b1b1b1", "strokeWidth": 0.9}],
+      "left": {"max": 100, "step": 20, "labelGap": 4.2, "tickLength": 0},
+      "grid": "left",
+      "gridDash": [4, 2.1],
+      "gridWidth": 0.78,
+      "barWidth": 14.5,
+      "categoryGap": 5.8,
+      "categorySize": 23.5,
+      "title": {"text": "철광석", "dx": 0.01, "dy": 6.16, "fontSize": 19.7}
+    },
+    {
+      "type": "comboChart",
+      "name": "구리의 국가별 상대 생산량",
+      "x": 407.45,
+      "y": 280.54,
+      "width": 140.63,
+      "height": 237.04,
+      "fontSize": 20.3,
+      "strokeWidth": 1,
+      "categories": ["(가)", "(나)", "(다)"],
+      "series": [
+        {
+          "name": "구리",
+          "kind": "bar",
+          "values": [0.6, 5.65, 100],
+          "fill": "#ffffff",
+          "strokeWidth": 0.9,
+          "pattern": {"kind": "hatch", "spacing": 5.74, "angle": 45, "size": 1.46}
+        }
+      ],
+      "left": {"max": 100, "step": 20, "labelGap": 4.2, "tickLength": 0},
+      "grid": "left",
+      "gridDash": [4, 2.1],
+      "gridWidth": 0.78,
+      "barWidth": 14.25,
+      "categoryGap": 5.8,
+      "categorySize": 23.5,
+      "title": {"text": "구리", "dx": 0.01, "dy": 6.16, "fontSize": 19.7}
+    },
+    {
+      "type": "worldMap",
+      "name": "남아메리카의 세 자원 생산 국가",
+      "x": 558.57,
+      "y": 43.5,
+      "width": 207.78,
+      "height": 266.8,
+      "projection": "miller",
+      "centralMeridian": -59.73368,
+      "scale": 3.53162,
+      "equator": 49.8498,
+      "stretchY": 1.002324,
+      "fontSize": 21,
+      "strokeWidth": 0.76,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "countries": [{"id": "152", "fill": "#b2b2b2"}, {"id": "068", "fill": "#b2b2b2"}, {"id": "076", "fill": "#b2b2b2"}],
+      "borders": true,
+      "fillOnly": true,
+      "borderStyle": {"strokeWidth": 0.66, "dash": [2.05, 1.69], "stroke": "#232323"},
+      "detail": 0.41,
+      "islandMinArea": 1.29,
+      "millerFactor": 0.68886
+    },
+    {
+      "type": "text",
+      "name": "＊ 세 국가 중 지하자원별 생산량이 가장 많",
+      "encode": {
+        "update": {
+          "x": {"value": 23},
+          "y": {"value": 335.5},
+          "text": {"value": "＊ 세 국가 중 지하자원별 생산량이 가장 많은 국가의 값을 100으로 했을 때의"},
+          "fontSize": {"value": 16.58},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "상댓값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 40},
+          "y": {"value": 357.3},
+          "text": {"value": "상댓값임."},
+          "fontSize": {"value": 17.08},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2022)",
+      "encode": {
+        "update": {
+          "x": {"value": 547},
+          "y": {"value": 357.4},
+          "text": {"value": "(2022)"},
+          "fontSize": {"value": 18},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

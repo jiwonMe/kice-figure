@@ -163,7 +163,7 @@ export function RegionLeaders({ s }: { s: Studio }) {
           <small>{count < 2 ? '도곽 안에 한 곳만 보입니다.' : '끝점을 끌어 구역 안에서 이동합니다.'}</small>
         </div>
       )}
-      {mode === 'fork' && ids.some((id) => s.byId.get(id)?.row.leaderTips?.some(Boolean)) && (
+      {ids.some((id) => s.byId.get(id)?.row.leaderTips?.some(Boolean)) && (
         <button
           className="ms-field"
           onClick={() => s.change(changeLabels(m, ids, () => ({ leaderTips: undefined })))}
@@ -171,6 +171,7 @@ export function RegionLeaders({ s }: { s: Studio }) {
           끝점 자동 배치
         </button>
       )}
+      {mode !== 'fork' && !row.radius && row.leader && <small>파란 십자를 끌어 선 끝을 이동 · Alt 자동</small>}
       {bareLeader(row) ? (
         <small>파란 연결점을 끌어 이동 · Shift 축 고정 · 더블클릭해 기호 추가</small>
       ) : (

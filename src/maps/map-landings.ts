@@ -148,7 +148,14 @@ export function landings(path: string, tips?: Tips) {
 }
 
 const fraction = (n: number) => Math.max(0, Math.min(1, Math.round(n * 1000000) / 1000000));
-export function moveTip(path: string, tips: Tips | undefined, index: number, delta: Point, reset = false) {
+export function moveTip(
+  path: string,
+  tips: Tips | undefined,
+  index: number,
+  delta: Point,
+  reset = false,
+  from?: Point,
+) {
   const part = areas(path).parts[index];
   if (!part) return tips;
   const result = [...(tips ?? [])];
@@ -159,7 +166,8 @@ export function moveTip(path: string, tips: Tips | undefined, index: number, del
     return result.length ? result : undefined;
   }
   const p = landings(path, tips)[index];
-  const at = (k: number) => ({x: p.x + k * delta.x, y: p.y + k * delta.y});
+  const target = {x: (from ?? p).x + delta.x, y: (from ?? p).y + delta.y};
+  const at = (k: number) => ({x: p.x + k * (target.x - p.x), y: p.y + k * (target.y - p.y)});
   let end = at(1);
   if (!onLand(part, end)) {
     let lo = 0,
