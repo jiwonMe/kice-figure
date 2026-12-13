@@ -1,0 +1,129 @@
+import {
+  Circle,
+  Hexagon,
+  MoveRight,
+  MoveHorizontal,
+  PenTool,
+  Pencil,
+  RectangleEllipsis,
+  Square,
+  Star,
+  Triangle,
+  Type,
+  Sigma,
+  MessageSquare,
+  Slash,
+  MousePointer2,
+  Hand,
+  Cable,
+  Proportions,
+  Ruler,
+  ChartNoAxesCombined,
+  ArrowDownRight,
+  Minus,
+  type LucideIcon,
+} from 'lucide-react'
+import { drawGuide } from '../src/guide-edit'
+import { shapeOutline } from '../src/free-drawing'
+import type { FigureMark } from '../src/types'
+import { primitive, round, type Tool, type DrawTool, type ShapeTool, type RecordNode } from './model'
+
+export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
+  select: ['선택', MousePointer2, 'V', '클릭해 선택 · Shift로 여러 개 선택 · 우클릭으로 작업 메뉴'],
+  pan: ['이동', Hand, 'H', '캔버스를 드래그해서 이동하세요. 다른 도구에서는 Space를 누르고 드래그하세요.'],
+  rect: ['사각형', Square, 'R', '드래그로 크기 지정 · Shift 정사각형 · Alt 중심 기준'],
+  circle: ['원', Circle, 'O', '중심에서 바깥쪽으로 드래그해 반지름을 정하세요.'],
+  ellipse: ['타원', Proportions, 'E', '대각선으로 드래그 · Shift 원 · Alt 중심 기준'],
+  triangle: ['삼각형', Triangle, '', '드래그해 크기를 정하고 꼭짓점을 옮겨 모양을 다듬으세요.'],
+  polygon: ['다각형', Hexagon, '', '드래그로 크기 지정 · ↑ ↓ 꼭짓점 수 변경'],
+  star: ['별', Star, '', '드래그해 별을 그린 뒤 각 꼭짓점을 움직일 수 있습니다.'],
+  rule: ['선', Slash, 'L', '처음부터 끝까지 드래그 · Shift 45° 단위 · Alt 중심 기준'],
+  arrow: ['화살표', MoveRight, '⇧L', '시작점에서 화살촉이 올 곳까지 드래그 · Shift 45° 단위'],
+  doubleArrow: ['양쪽 화살표', MoveHorizontal, '', '양 끝을 연결한 뒤 화살촉 크기와 표기를 정하세요.'],
+  dashedLine: ['점선', Minus, '', '두 점을 드래그로 이으세요. 속성에서 곡선으로 휠 수 있습니다.'],
+  dimension: ['치수선', Ruler, 'D', '길이를 잴 두 점을 드래그로 연결 · 표기는 더블클릭'],
+  angle: ['각도', ChartNoAxesCombined, 'A', '꼭짓점에서 한 변을 그린 뒤 양 끝점을 움직이세요.'],
+  leader: ['지시선', ArrowDownRight, '', '가리킬 곳부터 설명 글자가 놓일 곳까지 드래그하세요.'],
+  pen: ['펜', PenTool, 'P', '클릭은 직선 · 드래그는 곡선 · 시작점 클릭은 닫기 · Enter 완료'],
+  pencil: ['연필', Pencil, '⇧P', '누른 채로 자유롭게 그리세요. 놓으면 편집할 수 있는 경로가 됩니다.'],
+  text: ['텍스트', Type, 'T', '빈 곳을 클릭해 글자를 쓰거나 기존 글자를 클릭해 수정하세요.'],
+  formula: ['수식', Sigma, 'M', '수식을 놓을 곳을 클릭하고 기호를 입력하세요.'],
+  textBox: ['텍스트 상자', RectangleEllipsis, '', '대각선으로 드래그해 상자를 그리고 내용을 입력하세요.'],
+  callout: ['말풍선', MessageSquare, 'B', '상자 크기를 드래그해 정하고 꼬리 끝을 옮기세요.'],
+  wire: ['도선 그리기', Cable, 'W', '클릭으로 연결 · 우클릭으로 회로 소자 추가'],
+}
+export const families: { name: string; tools: Tool[] }[] = [
+  { name: '선택', tools: ['select'] },
+  { name: '화면 이동', tools: ['pan'] },
+  { name: '도형', tools: ['rect', 'circle', 'ellipse', 'triangle', 'polygon', 'star'] },
+  { name: '선과 측정', tools: ['rule', 'arrow', 'doubleArrow', 'dashedLine', 'dimension', 'angle', 'leader'] },
+  { name: '경로', tools: ['pen', 'pencil'] },
+  { name: '텍스트와 수식', tools: ['text', 'formula', 'textBox', 'callout'] },
+  { name: '회로', tools: ['wire'] },
+]
+export const toolKey = (e: KeyboardEvent) => {
+  const key = (e.shiftKey ? '⇧' : '') + (e.code.startsWith('Key') ? e.code.slice(3) : e.key.toUpperCase())
+  return (Object.keys(definitions) as Tool[]).find((t) => definitions[t][2] && definitions[t][2] === key)
+}
+
+export const defaults = {
+  stroke: '#222222',
+  strokeWidth: 1.35,
+  fill: '#d9d9d9',
+  filled: true,
+  dashed: false,
+  fillPaths: false,
+  sides: 6,
+  fontSize: 18,
+  repeat: false,
+}
+export type DrawingStyle = typeof defaults
+export const shapeTool = (s: string): s is ShapeTool => ['ellipse', 'triangle', 'polygon', 'star'].includes(s)
+export const writingTool = (t: string) => ['text', 'formula', 'textBox', 'callout', 'leader'].includes(t)
+export const painted = (t: string) => ['pen', 'pencil', 'rule', 'rect', 'circle'].includes(t) || shapeTool(t)
+export function decorate(mark: FigureMark, style: DrawingStyle, unit: number) {
+  const m = mark as RecordNode
+  const sw = round(style.strokeWidth * unit)
+  if (m.type === 'contourDrawing') {
+    const shape = m.shapes[0]
+    m.strokeWidth = sw
+    shape.stroke = style.stroke
+    if (style.dashed) shape.dash = [round(5 * unit), round(4 * unit)]
+    if (shape.fill && !style.filled) delete shape.fill
+    else if (shape.closed && (shape.fill || style.fillPaths)) shape.fill = style.fill
+  } else if (m.type === 'drawingGuide') {
+    m.fontSize = round(style.fontSize * unit)
+    m.strokeWidth = sw
+    for (const a of m.annotations ?? []) if (a.text) a.fontSize = m.fontSize
+    for (const g of m.guides ?? []) g.strokeWidth = sw
+  } else if (m.encode?.update) {
+    const enc = m.encode.update
+    if (m.type === 'text') {
+      enc.fill = { value: style.stroke }
+      enc.fontSize = { value: round(style.fontSize * unit) }
+    } else {
+      enc.stroke = { value: style.stroke }
+      enc.strokeWidth = { value: sw }
+      if (style.dashed) enc.strokeDash = { value: [round(5 * unit), round(4 * unit)] }
+      if (m.type !== 'rule') enc.fill = { value: style.filled ? style.fill : 'transparent' }
+    }
+  }
+  return mark
+}
+export function makeDrawing(
+  tool: Exclude<DrawTool, 'pen' | 'pencil'>,
+  x: number,
+  y: number,
+  dx: number,
+  dy: number,
+  unit: number,
+  style: DrawingStyle,
+  shift: boolean,
+  alt: boolean,
+): FigureMark {
+  if (shapeTool(tool))
+    return decorate(shapeOutline(tool, x, y, dx, dy, shift, alt, unit, style.sides), style, unit)
+  if (tool === 'rect' || tool === 'circle' || tool === 'rule' || tool === 'text')
+    return decorate(primitive(tool, x, y, dx, dy), style, unit)
+  return decorate(drawGuide(tool, x, y, dx, dy, unit), style, unit)
+}

@@ -1,3 +1,6 @@
+import { DrawingInspector } from './DrawingInspector'
+import { defaults, toolKey, writingTool } from './drawing-tools'
+import { isDrawTool } from './model'
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { X } from 'lucide-react'
@@ -37,6 +40,7 @@ function App() {
     [state, set] = useState<Frame>()
   const [tool, setTool] = useState<Tool>('select'),
     [preview, view] = useState(false)
+  const [style, setStyle] = useState(defaults)
   const [inserting, showInsert] = useState(false)
   const [help, showHelp] = useState(false)
   const [clean, hidePanels] = useState(false)
@@ -211,11 +215,12 @@ function App() {
       warn(e instanceof Error ? e.message : String(e))
     }
   }
-  function add(mark: FigureMark) {
+  function add(mark: FigureMark, drawn = false) {
     if (!state) return
     const marks = [...(state.doc.marks ?? []), mark]
-    void change({ ...state.doc, marks }, String(marks.length - 1))
-    setTool(mark.type === 'circuit' ? 'wire' : 'select')
+    const focus = drawn && mark.type === 'contourDrawing' ? 'shapes:' + mark.shapes[0].id : undefined
+    void change({ ...state.doc, marks }, String(marks.length - 1), '', state.hidden, undefined, focus)
+    if (!drawn || !style.repeat || writingTool(tool)) setTool(mark.type === 'circuit' ? 'wire' : 'select')
     if (innerWidth < 760) {
       toggleLeft(false)
       toggleRight(false)
@@ -296,7 +301,7 @@ function App() {
         inserting ||
         library ||
         code !== undefined ||
-        document.querySelector('[role=menu],[role=dialog]') ||
+        document.querySelector('[role=menu]:not([data-state=closed]),[role=dialog]:not([data-state=closed])') ||
         (e.target as Element).closest('input,textarea,select,[contenteditable=true],[role=slider]')
       )
         return
@@ -345,7 +350,7 @@ function App() {
         step(false)
         return
       }
-      if (tool !== 'wire' && selectionTools.shortcut(e)) return
+      if (!isDrawTool(tool) && tool !== 'wire' && selectionTools.shortcut(e)) return
       if (mod || e.altKey) return
       if (k === 'i' || e.code === 'KeyI') {
         e.preventDefault()
@@ -354,21 +359,22 @@ function App() {
       }
       if (k === 'delete' || k === 'backspace') {
         e.preventDefault()
-        if (tool === 'wire' || e.repeat) return
+        if (tool === 'wire' || isDrawTool(tool) || e.repeat) return
         action('delete')
         return
       }
-      const keys: Record<string, Tool> = {
-        v: 'select',
-        h: 'pan',
-        r: 'rect',
-        o: 'circle',
-        t: 'text',
-        l: 'rule',
-        w: 'wire',
+      const next = toolKey(e)
+      if (next) {
+        e.preventDefault()
+        chooseTool(next)
+        return
       }
-      const symbol = e.code.startsWith('Key') ? e.code.slice(3).toLowerCase() : k
-      if (keys[symbol]) chooseTool(keys[symbol])
+      if (tool === 'polygon' && (k === 'arrowup' || k === 'arrowdown')) {
+        e.preventDefault()
+        setStyle((s) => ({ ...s, sides: Math.min(32, Math.max(3, s.sides + (k === 'arrowup' ? 1 : -1))) }))
+        return
+      }
+      if (isDrawTool(tool)) return
       if (k.startsWith('arrow') && !state.focusWire) {
         const n = e.shiftKey ? 10 : 1
         if (
@@ -492,7 +498,8 @@ function App() {
               setTool={chooseTool}
               mapDraft={draft}
               placeMap={placeMap}
-              add={add}
+              style={style}
+              add={(m) => add(m, true)}
               insert={insert}
               more={() => showInsert(true)}
             />
@@ -520,7 +527,10 @@ function App() {
                 />
               }
             >
-              {selectionTools.multi && (
+              {isDrawTool(tool) && (
+                <DrawingInspector {...{ tool, style }} change={setStyle} cancel={() => chooseTool('select')} />
+              )}
+              {!isDrawTool(tool) && selectionTools.multi && (
                 <MultiInspector
                   tools={selectionTools}
                   doc={state.doc}
@@ -528,7 +538,7 @@ function App() {
                   json={() => action('json')}
                 />
               )}
-              {!selectionTools.multi && (
+              {!isDrawTool(tool) && !selectionTools.multi && (
                 <Inspector
                   {...state}
                   doc={draft?.doc ?? state.doc}

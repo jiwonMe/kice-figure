@@ -1,0 +1,71 @@
+import { contourLayout } from '../src/contour-geometry'
+import { drawingGuide } from '../src/guide'
+import type { FigureMark } from '../src/types'
+import type { RecordNode } from './model'
+
+function PreviewStroke({ mark }: { mark: RecordNode }) {
+  const e = mark.encode.update
+  const attrs = {
+    stroke: e.stroke?.value,
+    strokeWidth: e.strokeWidth?.value,
+    strokeDasharray: e.strokeDash?.value?.join(' '),
+    fill: e.fill?.value ?? 'none',
+  }
+  const x = e.x?.value ?? 0,
+    y = e.y?.value ?? 0
+  switch (mark.type) {
+    case 'rect':
+      return (
+        <rect {...attrs} x={x} y={y} width={e.width.value} height={e.height.value} rx={e.cornerRadius?.value} />
+      )
+    case 'path':
+      return <path {...attrs} d={e.path.value} />
+    case 'rule':
+      return <line {...attrs} x1={x} y1={y} x2={e.x2.value} y2={e.y2.value} />
+    case 'symbol':
+      return <circle {...attrs} cx={x} cy={y} r={Math.sqrt(e.size.value) / 2} />
+    case 'text':
+      return (
+        <text
+          x={x}
+          y={y}
+          fontSize={e.fontSize?.value}
+          textAnchor="middle"
+          fill={e.fill?.value ?? 'black'}
+          dominantBaseline="central"
+        >
+          {e.text?.value}
+        </text>
+      )
+  }
+  return null
+}
+/** Reuse the same curves and print primitives as the renderer during placement. */
+export function DrawingPreview({ mark, z }: { mark: FigureMark; z: number }) {
+  return (
+    <g className="drawing-preview" transform={'scale(' + z + ')'} opacity={0.84}>
+      {mark.type === 'contourDrawing' ? (
+        <g transform={'translate(' + mark.x + ' ' + mark.y + ')'}>
+          {contourLayout(mark).shapes.map(({ shape: s, d }) => (
+            <path
+              key={s.id}
+              d={d}
+              fill={s.fill ?? 'none'}
+              stroke={s.stroke ?? '#222'}
+              strokeWidth={s.strokeWidth ?? mark.strokeWidth}
+              strokeDasharray={s.dash?.join(' ')}
+            />
+          ))}
+        </g>
+      ) : mark.type === 'drawingGuide' ? (
+        <g transform={'translate(' + mark.x + ' ' + mark.y + ')'}>
+          {drawingGuide(mark).marks?.map((m, i) => (
+            <PreviewStroke key={i} mark={m} />
+          ))}
+        </g>
+      ) : (
+        <PreviewStroke mark={mark} />
+      )}
+    </g>
+  )
+}

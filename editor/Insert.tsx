@@ -43,6 +43,7 @@ import {
   ChartGantt,
   Trees,
   Wind,
+  Ruler,
   Magnet,
   Orbit,
   Cylinder,
@@ -127,6 +128,7 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   naturalSymbols: ['식생과 지형 기호', Trees, '산맥 나무 숲 침엽수 관목 숲의 천이 자갈 퇴적물 광물 결정 산봉우리 scenery naturalSymbols'],
   glassware: ['유리 용기와 퇴적층', Beaker, '비커 원통 접시 시험관 플라스크 퇴적층 공극 높이 차 수면 유체 실험 첨가물 glassware'],
   windField: ['바람과 해류 관측', Wind, '풍향 풍속 일기도 운량 바람깃 화살표 해류장 벡터장 windField'],
+  drawingGuide: ['화살표·치수와 각도', Ruler, '작도 보조선 화살촉 길이 표기 치수 각도 수식 벡터 drawingGuide'],
   fieldDiagram: ['전기장과 자기장', Magnet, '물리 힘 비교 격자 전하 점전하 관측점 전류 도선 전자기장 벡터 fieldDiagram'],
   orbitSystem: ['천체와 공전 궤도', Orbit, '천문 지구과학 물리학 케플러 타원 행성 공통 질량 중심 orbitSystem'],
   beakers: ['비커와 용액', Beaker, '수용액 물 부피 농도 비교 액면 화학 vesselSystem'],
@@ -136,7 +138,7 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   electronShell: ['전자 껍질', Atom, '원자핵 이온 전자 배치 공유 결합 화학 electronShell'],
 }
 const sections: [string, Kind[]][] = [
-  ['기본 요소', ['rect', 'circle', 'rule', 'text', 'fraction', 'image']],
+  ['기본 요소', ['rect', 'circle', 'rule', 'text', 'drawingGuide', 'fraction', 'image']],
   ['그래프와 표', ['bars', 'lineChart', 'scatter', 'stepPlot', 'signalPlot', 'table', 'radialDiagram', 'symbolLegend']],
   ['도식과 과정', ['flowDiagram', 'flowCycle', 'setDiagram', 'intervalStrip', 'eventTimeline', 'contourDrawing']],
   ['물리학', ['motionTrack', 'pendulum', 'apparatusScene', 'pulleyExperiment', 'scaleExperiment', 'soundExperiment', 'rayDiagram', 'opticalBench', 'fringePattern', 'wavefronts', 'statePath', 'circuit', 'railCircuit', 'chargedBodies', 'magneticMoments', 'fieldLines', 'inductionLoop', 'fieldDiagram']],

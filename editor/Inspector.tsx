@@ -1,3 +1,5 @@
+import { GuideControls } from './GuideControls'
+import type { DrawingGuideMark } from '../src/guide-types'
 import { WindControls } from './WindControls'
 import type { WindFieldMark } from '../src/wind-types'
 import { GlassControls } from './GlassControls'
@@ -604,6 +606,8 @@ function Controls({
     return <GlassControls mark={m as GlasswareMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'windField')
     return <WindControls mark={m as WindFieldMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'drawingGuide')
+    return <GuideControls mark={m as DrawingGuideMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'fieldDiagram')
     return <FieldControls mark={m as FieldDiagramMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'orbitSystem')
@@ -1055,6 +1059,7 @@ export function Inspector({
     if (focusPart) set(false)
   }, [id, focusPart])
   const m = node(doc, id)
+  if(!focusPart&&m.type==='drawingGuide'&&m.annotations?.length===1&&!m.guides?.length&&!m.angles?.length&&!m.formula)focusPart='annotation:0'
   const science=scienceKind(m.type)&&!dataTab?m as ScienceMark:undefined
   const showNote=science&&annotationIndex(science,focusPart)>=0
   return (
@@ -1078,7 +1083,7 @@ export function Inspector({
             <LayerIcon m={m} />
           </span>
           <b>
-            {m.type === 'group' && !m.name
+            {['group','drawingGuide','contourDrawing'].includes(m.type) && !m.name
               ? label(m, Number(id.split('.').at(-1)))
               : (names[m.type] ?? m.type ?? '아트보드')}
           </b>

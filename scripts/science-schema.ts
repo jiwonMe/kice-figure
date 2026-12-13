@@ -1,3 +1,4 @@
+import {drawingGuide} from "./guide-schema.js";
 import {windField} from "./wind-schema.js";
 import {glassware} from "./glass-schema.js";
 import {naturalSymbols} from "./natural-schema.js";
@@ -87,6 +88,7 @@ const pedigree = object(
 );
 
 export const scienceDefinitions = {
+  drawingGuide,
   windField,
   glassware,
   naturalSymbols,

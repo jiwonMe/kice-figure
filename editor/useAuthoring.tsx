@@ -1,0 +1,318 @@
+import { useEffect, useState, type PointerEvent } from 'react'
+import { Check, CornerDownLeft, Undo2, X } from 'lucide-react'
+import { curvePath, type CurveKnot } from '../src/cubic'
+import { pencilKnots, outlineMark } from '../src/free-drawing'
+import { constrainLine, shapeDraft } from '../src/shape-transform'
+import type { LayerBounds } from '../src/layer-geometry'
+import type { DiagramPoint as Point } from '../src/diagram-types'
+import type { FigureMark } from '../src/types'
+import { decorate, definitions, makeDrawing, writingTool, type DrawingStyle } from './drawing-tools'
+import { isDrawTool, round, type Tool } from './model'
+import { Badge, formatSize, GuideLines } from './GripPrimitives'
+import { DrawingPreview } from './DrawingPreview'
+import type { GuideLine } from './gizmo-alignment'
+
+type Keys = { shiftKey: boolean; altKey: boolean; ctrlKey: boolean; metaKey: boolean }
+type Press = PointerEvent<HTMLDivElement>
+type Target = Point & { lines: GuideLine[] }
+type Draft = { mark: FigureMark; lines: GuideLine[]; to: Point; label: string }
+const length = (p: Point, q: Point) => Math.hypot(p.x - q.x, p.y - q.y)
+function constrain(p: Point, base: Point) {
+  const v = constrainLine(p.x - base.x, p.y - base.y)
+  return { x: round(base.x + v.x), y: round(base.y + v.y) }
+}
+/** Object edges, centres and prior pen anchors are magnetic in screen pixels. */
+function snapToInk(p: Point, bounds: LayerBounds, points: Point[], z: number, keys: Keys): Target {
+  const q = { x: round(p.x), y: round(p.y), lines: [] as GuideLine[] }
+  if (keys.metaKey || keys.ctrlKey) return q
+  for (const axis of ['x', 'y'] as const) {
+    const vertical = axis === 'x'
+    const other = vertical ? 'y' : 'x'
+    let nearest = 4 / z
+    let line: GuideLine | undefined
+    const visit = (v: number, cross: number) => {
+      const d = Math.abs(p[axis] - v)
+      if (d >= nearest) return
+      nearest = d
+      q[axis] = round(v)
+      line = vertical ? { x: v, y: p.y, x2: v, y2: cross } : { x: p.x, y: v, x2: cross, y2: v }
+    }
+    for (const b of bounds.values()) {
+      const span = vertical ? b.h : b.w
+      const cross = Math.max(b[other], Math.min(p[other], b[other] + span))
+      for (const f of [0, 0.5, 1]) visit(b[axis] + (vertical ? b.w : b.h) * f, cross)
+    }
+    for (const k of points) visit(k[axis], k[other])
+    if (line) q.lines.push(line)
+  }
+  return q
+}
+function PenPreview({
+  points,
+  tip,
+  hover,
+  closing,
+  z,
+}: {
+  points: CurveKnot[]
+  tip?: CurveKnot
+  hover?: Target
+  closing: boolean
+  z: number
+}) {
+  const path = tip ? [...points, tip] : points
+  const d = curvePath(closing ? [...path, path[0]] : path)
+  const c = path.at(-1)
+  return (
+    <g className="pen-preview">
+      <g transform={'scale(' + z + ')'} stroke="currentColor" strokeWidth={1.5 / z} fill="none">
+        <path d={d} />
+        {!tip && !closing && hover && c && <path opacity={0.65} d={curvePath([c, hover])} />}
+        {qControls(path, z)}
+        {path.map((k, i) => (
+          <circle
+            key={i}
+            cx={k.x}
+            cy={k.y}
+            r={(i === 0 && closing ? 6 : 3.75) / z}
+            fill={i === 0 && closing ? 'currentColor' : 'white'}
+          />
+        ))}
+      </g>
+      {hover && <GuideLines lines={hover.lines} z={z} />}
+      {closing && <Badge x={points[0].x * z} y={points[0].y * z - 24} text="경로 닫기" />}
+    </g>
+  )
+}
+function qControls(path: CurveKnot[], z: number) {
+  return path.slice(-2).map((k, i) => (
+    <g key={i}>
+      {(['in', 'out'] as const).map((side) => {
+        const v = k[side]
+        if (!v) return null
+        return (
+          <g key={side}>
+            <line x1={k.x} y1={k.y} x2={k.x + v.x} y2={k.y + v.y} strokeWidth={1 / z} />
+            <circle cx={k.x + v.x} cy={k.y + v.y} r={3 / z} fill="currentColor" />
+          </g>
+        )
+      })}
+    </g>
+  ))
+}
+
+export function useAuthoring({
+  tool,
+  style,
+  z,
+  unit,
+  bounds,
+  add,
+  cancel,
+}: {
+  tool: Tool
+  style: DrawingStyle
+  z: number
+  unit: number
+  bounds: { current: LayerBounds }
+  add: (m: FigureMark, write: boolean) => void
+  cancel: () => void
+}) {
+  const [points, place] = useState<CurveKnot[]>([])
+  const [hover, track] = useState<Target>()
+  const [tip, sketch] = useState<CurveKnot>()
+  const [draft, preview] = useState<Draft>()
+  const [trace, sample] = useState<Point[]>([])
+  function clear() {
+    place([])
+    sketch(undefined)
+    track(undefined)
+    preview(undefined)
+    sample([])
+  }
+  useEffect(clear, [tool])
+  function finish(closed = false) {
+    if (points.length < (closed ? 3 : 2)) return
+    add(decorate(outlineMark(points, closed, '펜 경로', unit), style, unit), false)
+    clear()
+  }
+  const undo = () => {
+    place(points.slice(0, -1))
+    sketch(undefined)
+    track(undefined)
+  }
+  const close = () => {
+    clear()
+    cancel()
+  }
+  useEffect(() => {
+    if (tool !== 'pen') return
+    const key = (e: KeyboardEvent) => {
+      if (
+        e.defaultPrevented ||
+        document.querySelector('[role=dialog],[role=menu]') ||
+        (e.target as Element).closest('input,textarea,select,[contenteditable=true]')
+      )
+        return
+      if (e.key === 'Escape') close()
+      else if (e.key === 'Enter') finish()
+      else if (
+        e.key === 'Backspace' ||
+        e.key === 'Delete' ||
+        ((e.metaKey || e.ctrlKey) && e.code === 'KeyZ' && points.length)
+      )
+        undo()
+      else return
+      e.preventDefault()
+      e.stopImmediatePropagation()
+    }
+    window.addEventListener('keydown', key, true)
+    return () => window.removeEventListener('keydown', key, true)
+  })
+  function penTarget(p: Point, keys: Keys) {
+    const anchor = points.at(-1)
+    if (points.length >= 3 && length(p, points[0]) * z <= 8 && !keys.ctrlKey && !keys.metaKey)
+      return { x: points[0].x, y: points[0].y, lines: [] }
+    if (keys.shiftKey && anchor) return { ...constrain(p, anchor), lines: [] }
+    return snapToInk(p, bounds.current, points, z, keys)
+  }
+  function move(p: Point, keys: Keys) {
+    if (tool === 'pen') track(penTarget(p, keys))
+  }
+  const nearStart = (q: Point) => points.length >= 3 && length(q, points[0]) * z < 0.1
+  function start(p: Point, e: Press) {
+    if (!isDrawTool(tool)) return null
+    const base = { x: e.clientX, y: e.clientY }
+    if (tool === 'pen') {
+      const next = penTarget(p, e)
+      if (nearStart(next)) return { ...base, finish: () => finish(true) }
+      if (points.length >= 2 && length(points.at(-1)!, next) * z <= 3) return { ...base, finish: () => finish() }
+      const anchor = { x: next.x, y: next.y }
+      function knot(dx: number, dy: number, event: Keys): CurveKnot {
+        if (Math.hypot(dx, dy) * z < 2) return anchor
+        const v = event.shiftKey ? constrainLine(dx, dy) : { x: dx, y: dy }
+        const out = { x: round(v.x), y: round(v.y) }
+        return { ...anchor, out, ...(!event.altKey && { in: { x: -out.x, y: -out.y }, smooth: true }) }
+      }
+      sketch(anchor)
+      track(undefined)
+      return {
+        ...base,
+        cancel: () => sketch(undefined),
+        move: (dx: number, dy: number, event: Press) => sketch(knot(dx, dy, event)),
+        finish: (dx: number, dy: number, event: Press) => {
+          place([...points, knot(dx, dy, event)])
+          sketch(undefined)
+        },
+      }
+    }
+    if (tool === 'pencil') {
+      const samples = [p]
+      const append = (dx: number, dy: number) => {
+        const q = { x: p.x + dx, y: p.y + dy }
+        if (length(samples.at(-1)!, q) * z > 0.7) samples.push(q)
+      }
+      return {
+        ...base,
+        cancel: () => sample([]),
+        move: (dx: number, dy: number) => {
+          append(dx, dy)
+          sample(samples.slice())
+        },
+        finish: (dx: number, dy: number) => {
+          append(dx, dy)
+          sample([])
+          if (samples.length < 2) return
+          const closed = samples.length > 5 && length(samples[0], samples.at(-1)!) * z < 7
+          const knots = pencilKnots(samples, z, closed)
+          add(decorate(outlineMark(knots, closed && knots.length >= 3, '연필 경로', unit), style, unit), false)
+        },
+      }
+    }
+    const origin = snapToInk(p, bounds.current, [], z, e)
+    const draw = (dx: number, dy: number, event: Press): Draft => {
+      const click = Math.hypot(dx, dy) * z < 2
+      const end = click ? origin : snapToInk({ x: p.x + dx, y: p.y + dy }, bounds.current, [], z, event)
+      const a = origin.x,
+        b = origin.y
+      const line = ['arrow', 'doubleArrow', 'rule', 'dashedLine', 'dimension', 'angle', 'leader'].includes(tool)
+      const [x, y, u, v] = shapeDraft(
+        tool === 'rect' ? 'rect' : line ? 'rule' : 'text',
+        a,
+        b,
+        end.x - a,
+        end.y - b,
+        event.shiftKey,
+        (event.altKey && tool === 'rule') || (event.altKey && tool === 'rect'),
+      )
+      const mark = makeDrawing(tool, x, y, u, v, unit, style, event.shiftKey, event.altKey)
+      const label = line
+        ? formatSize(Math.hypot(u, v)) + ' · ' + formatSize((-Math.atan2(v, u) * 180) / Math.PI) + '°'
+        : tool === 'circle'
+          ? 'R ' + formatSize(Math.hypot(u, v))
+          : formatSize(Math.abs(u)) + ' × ' + formatSize(Math.abs(v))
+      return { mark, label, to: end, lines: event.shiftKey ? origin.lines : [...origin.lines, ...end.lines] }
+    }
+    return {
+      ...base,
+      cancel: () => preview(undefined),
+      move: (dx: number, dy: number, event: Press) => preview(draw(dx, dy, event)),
+      finish: (dx: number, dy: number, event: Press) => {
+        preview(undefined)
+        add(draw(dx, dy, event).mark, writingTool(tool))
+      },
+    }
+  }
+  const guides = (
+    <>
+      {draft && (
+        <>
+          <DrawingPreview mark={draft.mark} z={z} />
+          <GuideLines z={z} lines={draft.lines} />
+          <Badge kind="readout" x={draft.to.x * z + 45} y={draft.to.y * z + 26} text={draft.label} />
+        </>
+      )}
+      {tool === 'pen' && (
+        <PenPreview points={points} tip={tip} hover={hover} closing={!!hover && nearStart(hover)} z={z} />
+      )}
+      {tool === 'pencil' && trace.length > 1 && (
+        <path
+          transform={'scale(' + z + ')'}
+          d={curvePath(trace)}
+          stroke={style.stroke}
+          fill="none"
+          strokeWidth={style.strokeWidth * unit}
+        />
+      )}
+    </>
+  )
+  const [name, Icon, , hint] = definitions[tool]
+  const bar = isDrawTool(tool) && (
+    <div className="float draw-hint" data-draw={tool}>
+      <Icon />
+      <strong>{name}</strong>
+      {tool === 'pen' && points.length ? (
+        <>
+          <span>{points.length}개 점</span>
+          <button title="마지막 점 취소 (Backspace)" onClick={undo}>
+            <Undo2 />
+          </button>
+          <button disabled={points.length < 3} onClick={() => finish(true)}>
+            경로 닫기
+          </button>
+          <button disabled={points.length < 2} onClick={() => finish()}>
+            <Check />
+            완료
+            <CornerDownLeft />
+          </button>
+        </>
+      ) : (
+        <span>{hint}</span>
+      )}
+      <button title="그리기 취소 (Esc)" onClick={close}>
+        <X />
+      </button>
+    </div>
+  )
+  return { start, move, bar, guides, leave: () => track(undefined), finish, close, points }
+}

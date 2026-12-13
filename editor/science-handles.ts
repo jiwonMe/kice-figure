@@ -1,3 +1,6 @@
+import {guideHandles} from './guide-handles'
+import type { DrawingGuideMark } from '../src/guide-types'
+import {guidePart,removeGuidePart} from '../src/guide-edit'
 import {windHandles} from './wind-handles'
 import type { WindFieldMark } from '../src/wind-types'
 import {windPart,removeWindPart} from '../src/wind-edit'
@@ -165,6 +168,7 @@ export function hasSciencePart(mark: RecordNode, id: string) {
     case 'naturalSymbols': return !!naturalPart(mark as NaturalSymbolsMark,id)
     case 'glassware': return !!glassPart(mark as GlasswareMark,id)
     case 'windField': return !!windPart(mark as WindFieldMark,id)
+    case 'drawingGuide': return !!guidePart(mark as DrawingGuideMark,id)
     case 'fieldDiagram': return !!fieldPart(mark as FieldDiagramMark,id)
     case 'orbitSystem': return !!orbitPart(mark as OrbitSystemMark,id)
     case 'pedigree': return (mark as PedigreeMark).members.some(m => m.id === id)
@@ -218,6 +222,7 @@ export function removeSciencePart(mark: RecordNode, id: string): FigureMark | un
     case 'naturalSymbols': return removeNaturalPart(mark as NaturalSymbolsMark,id)
     case 'glassware': return removeGlassPart(mark as GlasswareMark,id)
     case 'windField': return removeWindPart(mark as WindFieldMark,id)
+    case 'drawingGuide': return removeGuidePart(mark as DrawingGuideMark,id)
     case 'fieldDiagram': return removeFieldPart(mark as FieldDiagramMark,id)
     case 'orbitSystem': return removeOrbitPart(mark as OrbitSystemMark,id)
     case 'pedigree': return removeMember(mark as PedigreeMark, id)
@@ -419,6 +424,7 @@ function objectHandles(mark:RecordNode, base:Path):Handle[]{
     case 'naturalSymbols': return naturalHandles(mark as NaturalSymbolsMark,base)
     case 'glassware': return glassHandles(mark as GlasswareMark,base)
     case 'windField': return windHandles(mark as WindFieldMark,base)
+    case 'drawingGuide': return guideHandles(mark as DrawingGuideMark,base)
     case 'fieldDiagram': return fieldHandles(mark as FieldDiagramMark,base)
     case 'orbitSystem': return orbitHandles(mark as OrbitSystemMark,base)
     case 'pedigree': return pedigreeHandles(mark as PedigreeMark,base)

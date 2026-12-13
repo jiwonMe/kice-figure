@@ -1,3 +1,5 @@
+import { guideCount } from '../src/guide-edit'
+import type { DrawingGuideMark } from '../src/guide-types'
 import { scienceHandles as grips } from './science-handles'
 import { useRef, useState, type MouseEvent } from 'react'
 import {
@@ -75,9 +77,16 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
 
   const ids = layerIds(state),
     parts = partIds(state)
-  const multi = ids.length > 1 || parts.length > 1,
-    inside = parts.length > 0
   const mark = node(doc, state.id)
+  const soleShape =
+    parts.length === 1 &&
+    ((mark.type === 'drawingGuide' && guideCount(mark as DrawingGuideMark) === 1) ||
+      (mark.type === 'contourDrawing' &&
+        mark.shapes.length === 1 &&
+        !mark.annotations?.length &&
+        parts[0].focus === 'shapes:' + mark.shapes[0].id))
+  const multi = ids.length > 1 || parts.length > 1,
+    inside = parts.length > 0 && !soleShape
   const handles = parts.length > 1 ? partHandles(doc, state) : []
   const count = parts.length || ids.length
   const choose = (values: string[]) => select(layerSelection(doc, values))
@@ -162,7 +171,10 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
     if (!ids.length) return
     if (cmd === 'partDelete') {
       if (state.focusWire) return cutWire(state.id, state.focusWire)
+      if (soleShape) return perform('delete')
       if (!inside) return
+      if (mark.type === 'drawingGuide' && parts.length === guideCount(mark as DrawingGuideMark))
+        return perform('delete')
       const next = removeParts(doc, state)
       if (!next) {
         warn('이 선택에는 유지해야 하는 요소가 있습니다. 선택 범위를 확인하세요.')

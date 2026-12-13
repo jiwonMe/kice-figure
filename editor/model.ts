@@ -124,6 +124,17 @@ export const names: Record<string, string> = {
 export function label(m: RecordNode, i: number): string {
   const value = (m.encode?.update ?? m.encode?.enter)?.text?.value
   if (m.type === 'text' && typeof value === 'string') return value
+  if (m.type === 'drawingGuide' && !m.name) {
+    if (m.formula) return m.formula.leader ? '지시선과 설명' : '수식'
+    if (m.angles?.length) return '각도'
+    if (m.annotations?.[0]) return m.annotations[0].box?.tail ? '말풍선' : '텍스트 상자'
+    const g = m.guides?.[0]
+    if (g?.kind === 'dimension') return '치수선'
+    if (g?.kind === 'line') return g.dash ? '점선' : '선분'
+    return g?.kind === 'double' ? '양쪽 화살표' : '화살표'
+  }
+  if (m.type === 'contourDrawing' && m.shapes?.length === 1 && m.shapes[0].title && !m.name)
+    return m.shapes[0].title
   if (m.type === 'circuit' && m.name === 'network') return '회로도'
   if (m.name) return m.name
   if (m.type === 'group') {
@@ -144,14 +155,13 @@ export function label(m: RecordNode, i: number): string {
   }
   return names[m.type] ?? m.type
 }
-export type Tool = 'select' | 'pan' | 'wire' | 'text' | 'rect' | 'rule' | 'circle'
-export function primitive(
-  tool: Exclude<Tool, 'pan' | 'select' | 'wire'>,
-  x: number,
-  y: number,
-  dx: number,
-  dy: number,
-): FigureMark {
+export type PrimitiveTool = 'text' | 'rect' | 'rule' | 'circle'
+export type ShapeTool = import('../src/free-drawing').ShapeTool
+export type GuideTool = import('../src/guide-edit').GuideTool
+export type DrawTool = PrimitiveTool | ShapeTool | GuideTool | 'pen' | 'pencil'
+export type Tool = 'select' | 'pan' | 'wire' | DrawTool
+export const isDrawTool = (t: Tool): t is DrawTool => t !== 'select' && t !== 'pan' && t !== 'wire'
+export function primitive(tool: PrimitiveTool, x: number, y: number, dx: number, dy: number): FigureMark {
   const click = Math.hypot(dx, dy) < 3
   const type = tool === 'circle' ? 'symbol' : tool
   const size = click ? 36 : Math.max(2, Math.hypot(dx, dy) * 2)

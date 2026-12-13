@@ -9,6 +9,7 @@ import {makePeriod} from '../src/period-edit'
 import {makeNatural} from '../src/natural-edit'
 import {makeGlass} from '../src/glass-edit'
 import {makeWind} from '../src/wind-edit'
+import {makeGuide} from '../src/guide-edit'
 import {makeCrystal} from '../src/crystal-edit'
 import {makeReadingStrip,makeIntervalStrip} from '../src/strip-edit'
 import {makeChromosomeSet} from '../src/chromosome-edit'
@@ -22,11 +23,11 @@ import {makeInductionLoop} from '../src/induction-edit'
 import {makeFieldLines} from '../src/flux-presets'
 import type { ScienceKind } from './science-catalog'
 import type { FigureMark, FigureGroupMark } from '../src/types'
-import { primitive, round, type Tool } from './model'
+import { primitive, round, type PrimitiveTool } from './model'
 
 export type ObjectKind =
   | ScienceKind
-  | Exclude<Tool, 'pan' | 'select' | 'wire'>
+  | PrimitiveTool
   | 'worldMap'
   | 'koreaMap'
   | 'table'
@@ -363,6 +364,8 @@ export function createObject(
       return makeGlass(cx,cy,unit)
     case 'windField':
       return makeWind(cx,cy,unit)
+    case 'drawingGuide':
+      return makeGuide(cx,cy,unit)
     case 'fieldDiagram':
       return {type:kind,x:cx,y:cy+size(38),unit:size(71),fontSize:size(18),radius:size(9),strokeWidth:size(1.2),snap:.25,
         xAxis:{min:-2.5,max:2.55,ticks:[{at:-2,label:'−2*d*'},{at:-1,label:'−*d*'},{at:0,label:'O',dx:-size(11)},{at:1,label:'*d*'},{at:2,label:'2*d*'}]},

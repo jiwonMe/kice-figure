@@ -1,5 +1,7 @@
 import { SpacingOverlay } from './SpacingOverlay'
-import { shapeDraft } from '../src/shape-transform'
+import { useAuthoring } from './useAuthoring'
+import type { DrawingStyle } from './drawing-tools'
+import type { FigureMark } from '../src/types'
 import { flushSync } from 'react-dom'
 import { InlineText, textAt, textOfLayer, type TextHit } from './InlineText'
 import type { SelectionTools } from './useSelection'
@@ -30,7 +32,7 @@ import { gizmo, movement, type Drag } from './gizmo'
 import { drawingElement, positionMaps, type Drawing } from './render'
 import { mapPreview, type MapMark } from './map-preview'
 import type { MapDraft } from './useMapEdit'
-import { node, round, primitive, type Document, type Tool, type Update } from './model'
+import { node, round, type Document, type Tool, type Update } from './model'
 import { useWireTool } from './useWireTool'
 import type { CircuitMark } from '../src/circuit-types'
 import type { WireRange } from '../src/circuit-edit'
@@ -57,7 +59,8 @@ interface StageProps {
   tool: Tool
   setTool: (t: Tool) => void
   preview: boolean
-  add: (mark: ReturnType<typeof primitive>) => void
+  style: DrawingStyle
+  add: (mark: FigureMark) => void
   more: () => void
   insert: Insert
 }
@@ -71,6 +74,7 @@ type Gesture = {
 export function Stage({
   zoomHost,
   help,
+  style,
   selectionTools: t,
   batchUpdate,
   doc,
@@ -114,12 +118,23 @@ export function Stage({
   const [gap, showGap] = useState<number>()
   const [sweep, paintSweep] = useState<Marquee>()
   const bulk = t.ids.length > 1
-  const [draft, sketch] = useState<number[]>()
   const { width, height } = drawing
   const fit = Math.min((viewport.w * 0.86) / width, (viewport.h - 175) / height, 2.4)
   const z = Math.max(0.05, zoom ?? fit)
   const w = width * z,
     h = height * z
+  const author = useAuthoring({
+    tool,
+    style,
+    z,
+    unit: Math.max(0.05, Math.min(width / 660, height / 353)),
+    bounds: t.bounds,
+    cancel: () => setTool('select'),
+    add: (mark, writing) => {
+      if (writing) newText.current = doc.marks?.length ?? 0
+      add(mark)
+    },
+  })
   const wire = useWireTool({
     doc,
     id,
@@ -259,7 +274,7 @@ export function Stage({
         !(e.target as Element).closest(
           'input,textarea,select,[contenteditable=true],[role=slider],[role=separator]',
         ) &&
-        !document.querySelector('[role=menu],[role=dialog]')
+        !document.querySelector('[role=menu]:not([data-state=closed]),[role=dialog]:not([data-state=closed])')
       ) {
         const mod = e.metaKey || e.ctrlKey
         const command =
@@ -298,7 +313,7 @@ export function Stage({
         ['text', 'verticalText'].includes(node(doc, id)?.type) &&
         !(e.target as Element).closest('input,textarea,[role=dialog],[role=menu],[contenteditable=true]') &&
         (e.key === 'F2' || !(e.target as Element).closest('button,[role=button]')) &&
-        !document.querySelector('[role=menu],[role=dialog]')
+        !document.querySelector('[role=menu]:not([data-state=closed]),[role=dialog]:not([data-state=closed])')
       ) {
         const hit = textOfLayer(svg, drawing.text, id)
         if (hit) {
@@ -354,7 +369,6 @@ export function Stage({
     setReadout(undefined)
     gesture.current?.cancel?.()
     gesture.current = null
-    sketch(undefined)
     paintSweep(undefined)
   }
   useLayoutEffect(() => {
@@ -459,6 +473,12 @@ export function Stage({
       )
       return
     }
+    if (tool === 'pen') {
+      e.preventDefault()
+      if (author.points.length >= 2) author.finish()
+      else author.close()
+      return
+    }
     if (!bulk && !h?.focus) wire.context(e)
     if (e.defaultPrevented || tool !== 'select') return
     const under = underPointer(svg, e.clientX, e.clientY)
@@ -527,19 +547,7 @@ export function Stage({
       }
       if (!svg.contains(el)) return
       const r = svg.getBoundingClientRect()
-      const a = round((x - r.x) / z),
-        b = round((y - r.y) / z)
-      gesture.current = {
-        x,
-        y,
-        cancel: () => sketch(undefined),
-        move: (dx, dy, event) => sketch(shapeDraft(tool, a, b, dx, dy, event.shiftKey, event.altKey)),
-        finish: (dx, dy, event) => {
-          sketch(undefined)
-          if (tool === 'text') newText.current = doc.marks?.length ?? 0
-          add(primitive(tool, ...shapeDraft(tool, a, b, dx, dy, event.shiftKey, event.altKey)))
-        },
-      }
+      gesture.current = author.start({ x: round((x - r.x) / z), y: round((y - r.y) / z) }, e)
       return
     }
     const gapHit = el.closest('[data-gap]')?.getAttribute('data-gap')
@@ -796,7 +804,13 @@ export function Stage({
     const g = gesture.current
     if (!e.isPrimary) return
     if (!g) {
-      if (!end && !space && board.current?.contains(e.target as Element)) wire.move(e)
+      if (!end && !space && board.current?.contains(e.target as Element)) {
+        if (tool === 'pen') {
+          const b = svg.getBoundingClientRect()
+          author.move({ x: (e.clientX - b.x) / z, y: (e.clientY - b.y) / z }, e)
+        }
+        wire.move(e)
+      }
       if (!end && tool === 'select' && !space && !preview && !typing && !t.menu) {
         const hit = (e.target as Element).closest('[data-layer]')?.getAttribute('data-layer') ?? ''
         const hovered = hit ? pickLayer(doc, hit, t.ids, e.ctrlKey || e.metaKey) : undefined
@@ -814,7 +828,14 @@ export function Stage({
       g.finish?.(dx, dy, e)
     } else if (g.cancel || Math.hypot(dx, dy) * z > 1) g.move?.(dx, dy, e)
   }
-  const cursor = space || preview || tool === 'pan' ? 'grab' : tool === 'select' ? 'default' : 'crosshair'
+  const cursor =
+    space || preview || tool === 'pan'
+      ? 'grab'
+      : tool === 'select'
+        ? 'default'
+        : tool === 'text'
+          ? 'text'
+          : 'crosshair'
   return (
     <div
       ref={host}
@@ -856,7 +877,10 @@ export function Stage({
           const b = e.currentTarget.getBoundingClientRect()
           insert(kind, { x: round((e.clientX - b.left) / z), y: round((e.clientY - b.top) / z) })
         }}
-        onPointerLeave={wire.leave}
+        onPointerLeave={() => {
+          wire.leave()
+          author.leave()
+        }}
         style={{ width: w, height: h, marginLeft: pan.x, marginTop: pan.y - 14 }}
       >
         {!preview && (
@@ -953,25 +977,11 @@ export function Stage({
               />
             )}
             {wire.guides}
-            {draft && (
-              <g transform={`translate(${draft[0] * z},${draft[1] * z})`} fill="none" stroke="currentColor">
-                {tool === 'rule' ? (
-                  <line x2={draft[2] * z} y2={draft[3] * z} />
-                ) : tool === 'circle' ? (
-                  <circle r={Math.hypot(draft[2], draft[3]) * z} />
-                ) : (
-                  <rect
-                    x={Math.min(0, draft[2] * z)}
-                    y={Math.min(0, draft[3] * z)}
-                    width={Math.abs(draft[2] * z)}
-                    height={Math.abs(draft[3] * z)}
-                  />
-                )}
-              </g>
-            )}
+            {author.guides}
           </svg>
         )}
       </div>
+      {!preview && author.bar}
       {wire.palette}
       {wire.selectionBar}
       {wire.drawing && !wire.isOpen && (

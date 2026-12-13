@@ -1,21 +1,7 @@
 import { createPortal } from 'react-dom'
-import {
-  MousePointer2,
-  Hand,
-  Type,
-  Square,
-  Circle,
-  Plus,
-  Minus,
-  Slash,
-  ChevronDown,
-  Scan,
-  Cable,
-  Check,
-  Grid2X2,
-  Focus,
-  Shapes,
-} from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Plus, Minus, ChevronDown, Scan, Check, Grid2X2, Focus, Shapes } from 'lucide-react'
+import { definitions, families } from './drawing-tools'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -26,15 +12,71 @@ import {
 } from './components/ui/dropdown-menu'
 import type { Tool } from './model'
 
-const tools = [
-  ['select', MousePointer2, '선택', 'V'],
-  ['pan', Hand, '이동', 'H'],
-  ['rect', Square, '사각형', 'R'],
-  ['circle', Circle, '원', 'O'],
-  ['rule', Slash, '선', 'L'],
-  ['wire', Cable, '도선 그리기', 'W'],
-  ['text', Type, '텍스트', 'T'],
-] as const
+function ToolFamily({
+  name,
+  tools,
+  tool,
+  choose,
+}: {
+  name: string
+  tools: Tool[]
+  tool: Tool
+  choose: (t: Tool) => void
+}) {
+  const [last, remember] = useState(tools[0])
+  const active = tools.includes(tool)
+  useEffect(() => {
+    if (active) remember(tool)
+  }, [active, tool])
+  const id = active ? tool : last
+  const [label, Icon, key] = definitions[id]
+  const select = (k: Tool) => {
+    remember(k)
+    choose(k)
+  }
+  return (
+    <div className="tool-family" data-tool={id} data-group={tools.length > 1 || undefined}>
+      <button
+        className={active ? 'active' : ''}
+        aria-pressed={active}
+        aria-label={label + (key ? ' (' + key + ')' : '')}
+        onClick={() => select(id)}
+      >
+        <Icon />
+        <span className="tool-tip" aria-hidden="true">
+          {label}
+          {key && <kbd>{key}</kbd>}
+        </span>
+      </button>
+      {tools.length > 1 && (
+        <DropdownMenu>
+          <DropdownMenuTrigger className="tool-more" aria-label={name + ' 도구'} title={name + ' 도구'}>
+            <ChevronDown />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            align="start"
+            side="top"
+            className="studio-menu drawing-menu"
+            sideOffset={12}
+            onCloseAutoFocus={(e) => e.preventDefault()}
+          >
+            {tools.map((k) => {
+              const [title, Glyph, shortcut] = definitions[k]
+              return (
+                <DropdownMenuItem key={k} onSelect={() => select(k)}>
+                  <Glyph />
+                  {title}
+                  {k === tool && <Check />}
+                  {shortcut && <DropdownMenuShortcut>{shortcut}</DropdownMenuShortcut>}
+                </DropdownMenuItem>
+              )
+            })}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
+    </div>
+  )
+}
 export function Toolbar({
   tool,
   setTool,
@@ -49,21 +91,8 @@ export function Toolbar({
   return (
     <>
       <div className="tools float" role="toolbar" aria-label="그리기 도구">
-        {tools.map(([key, Icon, name, shortcut]) => (
-          <button
-            key={key}
-            aria-pressed={tool === key}
-            className={tool === key ? 'active' : ''}
-            aria-keyshortcuts={shortcut}
-            aria-label={name + ' (' + shortcut + ')'}
-            onClick={() => setTool(key)}
-          >
-            <Icon />
-            <span className="tool-tip" aria-hidden="true">
-              {name}
-              <kbd>{shortcut}</kbd>
-            </span>
-          </button>
+        {families.map((family) => (
+          <ToolFamily key={family.name} {...family} tool={tool} choose={setTool} />
         ))}
         <i />
         <button className="insert-trigger" aria-label="오브젝트 추가" aria-keyshortcuts="I" onClick={more}>

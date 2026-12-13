@@ -390,14 +390,14 @@
   height: 18px;
   stroke-width: 1.65;
 }
-.tools button:first-child svg {
+.tool-family[data-tool='select'] button svg {
   fill: currentColor;
   fill-opacity: 0.12;
 }
-.tools button:nth-child(3) {
+.tool-family:nth-child(3) {
   margin-left: 11px;
 }
-.tools button:nth-child(2)::after {
+.tool-family:nth-child(2)::after {
   content: '';
   position: absolute;
   right: -8px;
@@ -557,14 +557,14 @@
     bottom: 14px;
   }
   .tools button {
-    width: min(32px, 10cqw);
+    width: min(32px, calc((100cqw - 92px) / 8));
     height: 32px;
   }
-  .tools button:nth-child(2)::after,
+  .tool-family:nth-child(2)::after,
   .tools i {
     display: none;
   }
-  .tools button:nth-child(3) {
+  .tool-family:nth-child(3) {
     margin-left: 0;
   }
   .tools .insert-trigger .tool-tip {
@@ -680,4 +680,142 @@
 }
 .edge-measures .grip-badge text {
   fill: #fff;
+}
+
+.tool-family {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 1px;
+}
+.tools .tool-more {
+  height: 30px;
+  width: 14px;
+  border-radius: 4px;
+}
+.tools .tool-more svg {
+  width: 12px;
+  stroke-width: 1.7;
+  height: 12px;
+}
+.tools .tool-more[data-state='open'] {
+  background: #ffffff1a;
+}
+.draw-hint {
+  bottom: 82px;
+  max-width: calc(100% - 22px);
+  min-height: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #292929;
+  box-shadow: 0 3px 16px #0003;
+  border-radius: 10px;
+  padding: 4px 5px 4px 12px;
+  gap: 8px;
+  color: #cfcfcf;
+  white-space: nowrap;
+}
+.draw-hint strong {
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+.draw-hint span {
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.draw-hint svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.6;
+  flex: none;
+}
+.draw-hint button {
+  padding: 0 6px;
+  height: 26px;
+  gap: 5px;
+  font-size: 11.5px;
+  color: white;
+}
+.draw-hint button:hover,
+.style-reset:hover {
+  background: #ffffff14;
+}
+.draw-hint button:has(.lucide-check) {
+  background: #087fd5;
+}
+.draw-inspector p {
+  line-height: 1.58;
+  color: #c9c9c9;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.draw-switch {
+  height: 26px;
+  justify-content: flex-start;
+  text-align: left;
+}
+.draw-switch span {
+  width: 14px;
+  height: 14px;
+  display: grid;
+  place-content: center;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #909090;
+}
+.draw-switch[aria-checked='true'] span {
+  background: #0a85dc;
+  box-shadow: none;
+}
+.draw-switch span svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.5;
+}
+.style-reset {
+  height: 28px;
+  color: var(--sub);
+  background: #363636;
+  font-size: 11.5px;
+  margin-top: 4px;
+}
+.style-reset svg {
+  width: 13px;
+}
+@container (width < 530px) {
+  .draw-hint {
+    bottom: 68px;
+    gap: 5px;
+    padding-left: 8px;
+    max-width: none;
+    width: max-content;
+    max-width: calc(100% - 20px);
+  }
+  .draw-hint strong {
+    display: none;
+  }
+  .draw-hint span {
+    font-size: 11px;
+  }
+  .draw-hint button {
+    padding: 0 4px;
+  }
+}
+@container (width < 385px) {
+  .tools .tool-more {
+    width: 15px;
+  }
+  .tools button:not(.tool-more) svg {
+    width: 16px;
+  }
+  .draw-hint .lucide-corner-down-left,
+  .draw-hint[data-draw='pen'] > svg {
+    display: none;
+  }
+}
+
+.drawing-menu[data-state='closed'] {
+  animation: none;
+  pointer-events: none;
 }

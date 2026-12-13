@@ -1,0 +1,100 @@
+import { PaintField } from './PaintField'
+import { Numeric, Section } from './PropertyControls'
+import { defaults, definitions, painted, shapeTool, writingTool, type DrawingStyle } from './drawing-tools'
+import type { DrawTool } from './model'
+import { Check, RotateCcw, X } from 'lucide-react'
+
+export function DrawingInspector({
+  tool,
+  style,
+  change,
+  cancel,
+}: {
+  tool: DrawTool
+  style: DrawingStyle
+  change: (style: DrawingStyle) => void
+  cancel: () => void
+}) {
+  const [name, Icon, key, tip] = definitions[tool]
+  const set = (values: Partial<DrawingStyle>) => change({ ...style, ...values })
+  const free = tool === 'pen' || tool === 'pencil'
+  const fills = shapeTool(tool) || tool === 'rect' || tool === 'circle'
+  const toggle = (field: 'dashed' | 'filled' | 'fillPaths' | 'repeat', label: string) => (
+    <button
+      className="draw-switch"
+      role="checkbox"
+      aria-checked={style[field]}
+      onClick={() => set({ [field]: !style[field] })}
+    >
+      <span>{style[field] && <Check />}</span>
+      {label}
+    </button>
+  )
+  return (
+    <aside className="right draw-inspector">
+      <div className="object">
+        <span>
+          <Icon />
+        </span>
+        <b>{name}</b>
+        <small>{key}</small>
+        <button title="선택 도구로 돌아가기" onClick={cancel}>
+          <X />
+        </button>
+      </div>
+      <div className="scroll">
+        <Section name="그리는 방법">
+          <p>{tip}</p>
+          {tool === 'pen' && <p>마지막 점을 취소하려면 Backspace, 전체 경로를 취소하려면 Esc를 누르세요.</p>}
+          {tool === 'formula' && (
+            <p>
+              분수는 {'\\frac{a}{b}'}, 벡터는 {'\\vec{v}'}처럼 입력합니다.
+            </p>
+          )}
+        </Section>
+        <Section name="새 요소">
+          {tool === 'polygon' && (
+            <Numeric name="꼭짓점 수" value={style.sides} bounds={[3, 32, 1]} change={(sides) => set({ sides })} />
+          )}
+          {(writingTool(tool) || tool === 'angle' || tool === 'dimension') && (
+            <Numeric
+              name="글자 크기"
+              value={style.fontSize}
+              bounds={[1, 140, 1]}
+              change={(fontSize) => set({ fontSize })}
+            />
+          )}
+          {tool !== 'text' && tool !== 'formula' && (
+            <>
+              <Numeric
+                name="선 굵기"
+                value={style.strokeWidth}
+                bounds={[0.05, 32, 0.05]}
+                change={(strokeWidth) => set({ strokeWidth })}
+              />
+              {painted(tool) && (
+                <>
+                  <PaintField name="선 색상" value={style.stroke} change={(stroke) => set({ stroke })} />
+                  {toggle('dashed', '점선')}
+                </>
+              )}
+            </>
+          )}
+          {tool === 'text' && (
+            <PaintField name="글자 색상" value={style.stroke} change={(stroke) => set({ stroke })} />
+          )}
+          {fills && toggle('filled', '채우기')}
+          {free && toggle('fillPaths', '닫힌 경로 채우기')}
+          {((fills && style.filled) || (free && style.fillPaths)) && (
+            <PaintField name="채움 색" value={style.fill} change={(fill) => set({ fill })} />
+          )}
+          {!writingTool(tool) && toggle('repeat', '이 도구로 계속 그리기')}
+          <button className="style-reset" onClick={() => change(defaults)}>
+            <RotateCcw />
+            기본값으로 재설정
+          </button>
+        </Section>
+      </div>
+    </aside>
+  )
+}
