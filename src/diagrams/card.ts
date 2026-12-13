@@ -90,6 +90,7 @@ export function paintCard(
       if (run.blank) p.rect(u, v - fs * 0.655, run.width, fs * 1.31, Math.max(sw, fs * 0.04), "white", ink);
       p.text(u + (run.blank ? run.width / 2 : 0), v, run.text, {
         fontSize: fs,
+        font: "kice:gothic",
         fill: label.color,
         align: run.blank ? "center" : "left",
       });

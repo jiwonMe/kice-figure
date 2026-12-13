@@ -224,7 +224,9 @@ function appendRun(parent: Element, {data, family, script, slant}: GlyphRun, {su
 }
 
 function addPlain(add: (data: string, family: string) => void, text: string, bodyFamily: string): void {
-  const useBody = needsCjkFace.test(text);
+  // Answer boxes can split a title into standalone CJK punctuation runs.
+  // Keep their width and export face independent of adjacent Hangul.
+  const useBody = needsCjkFace.test(text) || /[\u3001-\u301f]/u.test(text);
   let last = 0;
   function writeChunk(chunk: string): void {
     if (!useBody) return add(chunk, math);

@@ -24,6 +24,16 @@ test("card text reflows by width, preserves intentional breaks and keeps answer 
     false,
   );
 });
+test("bare title brackets around an inline answer stay on a CJK print face", async () => {
+  const m = {...makeExamCard(200, 80), text: "〈[[(가)]]〉"};
+  const svg = await renderSVG(compileFigureInput({figureVersion: 1, page: {width: 400, height: 220}, marks: [m]}));
+  for (const ch of ["〈", "〉"]) {
+    const run = svg.match(new RegExp("<tspan[^>]*>" + ch + "</tspan>"))?.[0];
+    assert.ok(run && /JGothic|AppleGothic/.test(run), run);
+    assert.doesNotMatch(run, /Latin Modern/);
+  }
+});
+
 test("boxed fragments and badge resolve back to separate editable source fields", async () => {
   const m = {...makeExamCard(260, 130), text: "[[A]]는 항구가 있다.\n[[B]]는 제철소가 있다."};
   const doc = {figureVersion: 1, page: {width: 550, height: 340}, marks: [m]};
