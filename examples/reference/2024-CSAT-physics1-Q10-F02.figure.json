@@ -45,6 +45,7 @@
             "text": "A",
             "dy": 1.16
           },
+          "height": 32.44,
           "strokeWidth": 0.97
         },
         {
@@ -55,6 +56,7 @@
             "text": "B",
             "dy": 0.81
           },
+          "height": 32.44,
           "strokeWidth": 0.97
         },
         {
@@ -65,6 +67,7 @@
             "text": "C",
             "dy": 0.81
           },
+          "height": 32.44,
           "strokeWidth": 0.97,
           "arrow": {
             "length": 36.75,
@@ -92,6 +95,7 @@
             "side": "left",
             "length": 78.688
           },
+          "height": 32.44,
           "strokeWidth": 0.97,
           "hideThread": true
         },
@@ -104,6 +108,7 @@
           ],
           "fill": "none",
           "at": 0.117908,
+          "height": 32.44,
           "strokeWidth": 0.97
         },
         {
@@ -115,6 +120,7 @@
           ],
           "fill": "none",
           "at": 0.380665,
+          "height": 32.44,
           "strokeWidth": 0.97
         }
       ],

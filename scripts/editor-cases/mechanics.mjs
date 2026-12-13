@@ -269,7 +269,7 @@ export default {
     await click("점 삭제");
     await wait();
     assert.equal((await get()).shapes[1].knots.length, 4);
-    await open("과학 삽화와 윤곽선", "2023-SEP-physics1-Q05-F01");
+    await open("빛의 굴절과 반사", "2023-SEP-physics1-Q05-F01");
     await shot("contour-refraction");
     await pick("편집할 부분", "objects:T");
     await drag(h("T 겉보기 끝"), 15, -10);

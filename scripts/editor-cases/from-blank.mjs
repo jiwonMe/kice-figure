@@ -1,6 +1,23 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 
+// Browser coordinate conversion can differ by fractions of a pixel between platforms.
+function compareDownload(actual, expected, path) {
+  if (typeof expected === "number") {
+    assert.equal(typeof actual, "number", path);
+    assert(
+      Math.abs(actual - expected) <= Math.max(0.035, Math.abs(expected) * 0.00015),
+      `${path} had ${actual}, expected ${expected}`,
+    );
+  } else if (expected && typeof expected === "object") {
+    assert.equal(Array.isArray(actual), Array.isArray(expected), path);
+    assert.deepEqual(Object.keys(actual).sort(), Object.keys(expected).sort(), path);
+    for (const key of Object.keys(expected)) compareDownload(actual[key], expected[key], path + "." + key);
+  } else {
+    assert.equal(actual, expected, path);
+  }
+}
+
 // Reproduce the originals from empty artboards. These exercises deliberately
 // use only the same gestures, inputs and downloads available to the author.
 async function board({page, wait, click, shot, h, drag}, id, width, height) {
@@ -88,6 +105,11 @@ async function board({page, wait, click, shot, h, drag}, id, width, height) {
     assert.match(svg, new RegExp('viewBox="0 0 ' + width + " " + height + '"'));
     assert.deepEqual(doc.page, {width, height});
     assert(!doc.marks.some((m) => m.type === "image"));
+    // The spring rig exercise is an alternative construction using individual assets.
+    if (id !== "2027-JUN-physics1-Q10-F01") {
+      const fixture = JSON.parse(await readFile("examples/reference/" + id + ".figure.json", "utf8"));
+      compareDownload(doc, fixture, id);
+    }
     return doc.marks;
   }
   const place = async (kind, x, y) => {
@@ -268,12 +290,14 @@ async function horizontalRig(ctx, second) {
   await numbers("선 굵기", 0.88);
   await select("매달기", xa, ya);
   await numbers("너비", 32.44);
+  await numbers("높이", 32.44);
   await numbers("매단 거리", ya - ay - 16.22);
   await numbers("윤곽선 굵기", 0.97);
   await label("내부 글자", "A", 0, 1.16, 27.5);
   for (const x of [xb, xc]) {
     await select("물체", x, top);
     await numbers("너비", 32.44);
+    await numbers("높이", 32.44);
     await numbers("윤곽선 굵기", 0.97);
     await label("내부 글자", x === xb ? "B" : "C", 0, 0.81, 27.5);
   }
@@ -368,6 +392,10 @@ async function horizontalRig(ctx, second) {
   assert.equal(result[0].cords.length, 2);
   assert.equal(result[0].wheels.length, 1);
   assert.equal(result[0].bodies.length, second ? 6 : 3);
+  for (const body of result[0].bodies) {
+    assert.equal(body.width, 32.44);
+    assert.equal(body.height ?? body.width, 32.44);
+  }
 }
 export default {
   async trajectoryFromBlank(ctx) {

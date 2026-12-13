@@ -10,10 +10,10 @@
       "encode": {
         "update": {
           "x": {
-            "value": 175.897
+            "value": 175.898
           },
           "y": {
-            "value": 199.797
+            "value": 199.798
           },
           "shape": {
             "value": "circle"
@@ -47,16 +47,16 @@
       "encode": {
         "update": {
           "x": {
-            "value": 175.897
+            "value": 175.898
           },
           "y": {
-            "value": 199.797
+            "value": 199.798
           },
           "shape": {
             "value": "circle"
           },
           "size": {
-            "value": 61899.45
+            "value": 61900.445
           },
           "fill": {
             "value": "#d9d9d9"
@@ -85,7 +85,7 @@
     {
       "type": "drawingGuide",
       "x": 9.7,
-      "y": 199.797,
+      "y": 199.798,
       "fontSize": 18,
       "strokeWidth": 1.1,
       "guides": [
@@ -95,19 +95,20 @@
             "y": 0
           },
           "to": {
-            "x": 350.095,
+            "x": 350.097,
             "y": 0
           },
           "strokeWidth": 1.1,
           "kind": "arrow",
+          "stroke": "#000000",
           "headSize": 14.5
         }
       ]
     },
     {
       "type": "drawingGuide",
-      "x": 175.897,
-      "y": 364.495,
+      "x": 175.898,
+      "y": 364.497,
       "fontSize": 18,
       "strokeWidth": 1.1,
       "guides": [
@@ -118,18 +119,19 @@
           },
           "to": {
             "x": 0,
-            "y": -343.995
+            "y": -343.997
           },
           "strokeWidth": 1.1,
           "kind": "arrow",
+          "stroke": "#000000",
           "headSize": 14.5
         }
       ]
     },
     {
       "type": "drawingGuide",
-      "x": 51.499,
-      "y": 199.797,
+      "x": 51.5,
+      "y": 199.798,
       "fontSize": 18,
       "strokeWidth": 1.68,
       "guides": [
@@ -140,18 +142,19 @@
           },
           "to": {
             "x": 0,
-            "y": -39.999
+            "y": -40
           },
           "strokeWidth": 1.68,
           "kind": "arrow",
+          "stroke": "#000000",
           "headSize": 14
         }
       ]
     },
     {
       "type": "drawingGuide",
-      "x": 113.698,
-      "y": 199.797,
+      "x": 113.699,
+      "y": 199.798,
       "fontSize": 18,
       "strokeWidth": 1.68,
       "guides": [
@@ -162,10 +165,11 @@
           },
           "to": {
             "x": 0,
-            "y": -39.999
+            "y": -40
           },
           "strokeWidth": 1.68,
           "kind": "arrow",
+          "stroke": "#000000",
           "headSize": 14
         }
       ]
@@ -175,10 +179,10 @@
       "encode": {
         "update": {
           "x": {
-            "value": 51.499
+            "value": 51.5
           },
           "y": {
-            "value": 199.797
+            "value": 199.798
           },
           "shape": {
             "value": "circle"
@@ -203,10 +207,10 @@
       "encode": {
         "update": {
           "x": {
-            "value": 113.698
+            "value": 113.699
           },
           "y": {
-            "value": 199.797
+            "value": 199.798
           },
           "shape": {
             "value": "circle"
@@ -234,7 +238,7 @@
             "value": 23.9
           },
           "y": {
-            "value": 223.997
+            "value": 223.998
           },
           "text": {
             "value": "A"
@@ -256,7 +260,7 @@
             "value": 87.099
           },
           "y": {
-            "value": 223.997
+            "value": 223.998
           },
           "text": {
             "value": "B"
@@ -275,10 +279,10 @@
       "encode": {
         "update": {
           "x": {
-            "value": 153.598
+            "value": 153.599
           },
           "y": {
-            "value": 223.997
+            "value": 223.998
           },
           "text": {
             "value": "O"
@@ -297,10 +301,10 @@
       "encode": {
         "update": {
           "x": {
-            "value": 154.698
+            "value": 154.699
           },
           "y": {
-            "value": 33.599
+            "value": 33.6
           },
           "text": {
             "value": "*y*"
@@ -319,10 +323,10 @@
       "encode": {
         "update": {
           "x": {
-            "value": 342.795
+            "value": 342.797
           },
           "y": {
-            "value": 220.697
+            "value": 220.698
           },
           "text": {
             "value": "*x*"
@@ -341,7 +345,7 @@
       "encode": {
         "update": {
           "x": {
-            "value": 145.198
+            "value": 145.199
           },
           "y": {
             "value": 68.099
@@ -363,10 +367,10 @@
       "encode": {
         "update": {
           "x": {
-            "value": 158.198
+            "value": 158.199
           },
           "y": {
-            "value": 133.298
+            "value": 133.299
           },
           "text": {
             "value": "*d*"
@@ -385,10 +389,10 @@
       "encode": {
         "update": {
           "x": {
-            "value": 137.398
+            "value": 137.399
           },
           "y": {
-            "value": 284.396
+            "value": 284.398
           },
           "text": {
             "value": "−*d*"
@@ -407,10 +411,10 @@
       "encode": {
         "update": {
           "x": {
-            "value": 123.998
+            "value": 123.999
           },
           "y": {
-            "value": 349.395
+            "value": 349.397
           },
           "text": {
             "value": "−2*d*"
@@ -429,10 +433,10 @@
       "encode": {
         "update": {
           "x": {
-            "value": 239.696
+            "value": 239.698
           },
           "y": {
-            "value": 222.197
+            "value": 222.198
           },
           "text": {
             "value": "*d*"
@@ -451,10 +455,10 @@
       "encode": {
         "update": {
           "x": {
-            "value": 302.195
+            "value": 302.197
           },
           "y": {
-            "value": 222.197
+            "value": 222.198
           },
           "text": {
             "value": "2*d*"
@@ -473,10 +477,10 @@
       "encode": {
         "update": {
           "x": {
-            "value": 149.798
+            "value": 149.799
           },
           "y": {
-            "value": 405.794
+            "value": 405.797
           },
           "text": {
             "value": "(가)"

@@ -63,6 +63,7 @@
           },
           "strokeWidth": 1.1,
           "kind": "arrow",
+          "stroke": "#000000",
           "headSize": 14.5
         }
       ]
@@ -85,6 +86,7 @@
           },
           "strokeWidth": 1.1,
           "kind": "arrow",
+          "stroke": "#000000",
           "headSize": 14.5
         }
       ]
@@ -107,6 +109,7 @@
           },
           "strokeWidth": 1.68,
           "kind": "arrow",
+          "stroke": "#000000",
           "headSize": 12.5
         }
       ]
@@ -129,6 +132,7 @@
           },
           "strokeWidth": 1.68,
           "kind": "arrow",
+          "stroke": "#000000",
           "headSize": 12.5
         }
       ]
