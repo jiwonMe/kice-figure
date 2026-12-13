@@ -38,6 +38,7 @@ import {
   clearCells,
   fractionCells,
   diagonalCells,
+  bendDividers,
   editTableLine,
   copyTableRange,
   pasteTableRange,
@@ -47,7 +48,7 @@ import { markPath, node, type Document, type Update } from '../model'
 import { InlineText, textOfLayer, type TextHit } from '../print/InlineText'
 import type { LabelMap } from '../print/text-bindings'
 import { diagonalOf, diagonalHalf } from '../../src/charts/table-diagonal'
-import { DiagonalGlyph, DiagonalTargets, diagonalEditor } from './DiagonalCell'
+import { FoldGlyph, DividerGrip, DiagonalGlyph, DiagonalTargets, diagonalEditor } from './DiagonalCell'
 import './table-canvas.css'
 
 type Selection = { anchor: string; focus: string; ids: string[] }
@@ -292,6 +293,9 @@ export function TableCanvas(props: Props) {
   const up = diagonal?.direction === 'up'
   const toggleDivider = () => change(() => diagonalCells(m, selected, diagonal ? undefined : 'down'))
   const flipDivider = () => change(() => diagonalCells(m, selected, up ? 'down' : 'up'))
+  const folded = diagonal?.bend != null
+  const bend = (n: number | 'auto' | undefined) => change(() => bendDividers(m, selected, n))
+  const toggleFold = () => bend(folded ? undefined : 'auto')
   const fraction = !!active && isFraction(active)
   const label = selected.length > 1 ? selected.length + '셀' : active?.id
   const cursor = site && active
@@ -388,6 +392,9 @@ export function TableCanvas(props: Props) {
             <div className="table-pick" key={'pick-' + q.id} data-current={q === active} style={cellStyle(q)} />
           ))}
         </div>
+        {!editing && !pan && diagonal && active && folded && (
+          <DividerGrip key={active.id} cell={active} d={diagonal} z={z} apply={bend} />
+        )}
         <span
           className="table-grab"
           data-layer={id}
@@ -479,6 +486,15 @@ export function TableCanvas(props: Props) {
                     onClick={() => begin(active, 1)}
                   >
                     아랫칸
+                  </button>
+                  <button
+                    aria-label="꺾은 머리글"
+                    aria-pressed={folded}
+                    data-current={folded}
+                    title="양끝을 꺾어 넓은 셀의 두 제목을 위아래에 놓기"
+                    onClick={toggleFold}
+                  >
+                    <FoldGlyph up={up} />
                   </button>
                   <button aria-label="대각선 방향 바꾸기" title="대각선 방향 바꾸기" onClick={flipDivider}>
                     <FlipHorizontal2 />
@@ -612,6 +628,12 @@ export function TableCanvas(props: Props) {
                 <DiagonalGlyph up={up} />
                 {diagonal ? '대각선 해제' : '대각선 머리글'}
               </DropdownMenuItem>
+              {diagonal && (
+                <DropdownMenuItem onSelect={toggleFold}>
+                  <FoldGlyph up={up} />
+                  {folded ? '직선 머리글' : '꺾은 머리글'}
+                </DropdownMenuItem>
+              )}
               {diagonal && (
                 <DropdownMenuItem onSelect={flipDivider}>
                   <FlipHorizontal2 />

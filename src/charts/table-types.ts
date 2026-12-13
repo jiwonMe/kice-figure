@@ -15,6 +15,8 @@ export type TableDiagonal = {
   bottom: string | number;
   /** Down from top left, or up from bottom left. */
   direction?: "down" | "up";
+  /** Fraction of the cell width occupied by each oblique end of a folded divider. */
+  bend?: number;
   strokeWidth?: number;
   insetY?: number;
   /** Shrink both labels together so they stay clear of the divider. */
@@ -28,10 +30,14 @@ export type TableCell =
       rowSpan?: number;
       colSpan?: number;
     } & (
-      | {text: string | number; justify?: boolean; answerLine?: true | {inset?: number; dy?: number; strokeWidth?: number}}
-      | {diagonal: TableDiagonal}
-      | {fraction: [string | number, string | number]}
-    ));
+        | {
+            text: string | number;
+            justify?: boolean;
+            answerLine?: true | {inset?: number; dy?: number; strokeWidth?: number};
+          }
+        | {diagonal: TableDiagonal}
+        | {fraction: [string | number, string | number]}
+      ));
 export type TableRow = TableStyle & {height?: number; cells: TableCell[]};
 type Column = TableStyle & {width: number};
 type TableCaption = {text: string; align?: "left" | "center" | "right"; fontSize?: number; font?: string; gap?: number};
@@ -60,5 +66,10 @@ export type TableMark = TableLayout &
     | {rows: TableRow[]; columns: (Column & {field?: string})[]; from?: never; width?: never}
     | {from: {data: string}; columns: (Column & {field: string})[]; rows?: TableRow[]; width?: never}
     | {width: number; rows: TableRow[]; columns?: (TableStyle & {width?: number})[]; from?: never}
-    | {width: number; from: {data: string}; columns: (TableStyle & {width?: number; field: string})[]; rows?: TableRow[]}
+    | {
+        width: number;
+        from: {data: string};
+        columns: (TableStyle & {width?: number; field: string})[];
+        rows?: TableRow[];
+      }
   );

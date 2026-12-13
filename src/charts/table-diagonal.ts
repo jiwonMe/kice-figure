@@ -30,6 +30,29 @@ export function diagonalLayout({w, h, fontSize = 18, padding = 4, dx = 0, dy = 0
   const texts = [String(d.top), String(d.bottom)];
   const lineCount = texts.map((v) => v.split("\n").length);
   let size = fontSize;
+  if (d.bend != null) {
+    const room = Math.max(1, w * (1 - 2 * d.bend) - px * 2);
+    if (d.fit !== false) {
+      for (const [i, text] of texts.entries()) {
+        const width = Math.max(0.1, ...text.split("\n").map((line) => printLabelWidth(line, 20) / 20));
+        const depth = 1 + (lineCount[i] - 1) * 1.1;
+        size = Math.min(size, room / width, Math.max(1, h / 2 - 2 * py) / depth);
+      }
+    }
+    const lineHeight = size * 1.1;
+    const labels = texts.map((text, i) => {
+      const center = h * (i ? 0.75 : 0.25) + dy;
+      return {
+        text,
+        align: "center" as const,
+        x: w / 2 + dx,
+        y: center - ((lineCount[i] - 1) * lineHeight) / 2,
+        center,
+        width: room,
+      };
+    });
+    return {size, lineHeight, labels};
+  }
   if (d.fit !== false) {
     texts.forEach((text, i) => {
       if (!text) return;
@@ -57,7 +80,10 @@ export function diagonalLayout({w, h, fontSize = 18, padding = 4, dx = 0, dy = 0
 }
 
 export function diagonalHalf(d: TableDiagonal, u: number, v: number): 0 | 1 {
-  return v > (d.direction === "up" ? 1 - u : u) ? 1 : 0;
+  const x = d.direction === "up" ? 1 - u : u;
+  const r = d.bend;
+  const y = r == null ? x : !r ? 0.5 : x < r ? x / (2 * r) : x > 1 - r ? 1 - (1 - x) / (2 * r) : 0.5;
+  return v > y ? 1 : 0;
 }
 
 const val = <const T>(value: T) => ({value});
@@ -71,19 +97,50 @@ export function drawDiagonal(
   const {x, y, w, h, font} = box;
   const {labels, size, lineHeight} = diagonalLayout(box, d);
   const up = d.direction === "up";
-  marks.push({
-    type: "rule",
-    encode: {
-      update: {
-        x: val(x),
-        x2: val(x + w),
-        y: val(y + (up ? h : 0)),
-        y2: val(y + (up ? 0 : h)),
-        stroke: val(stroke),
-        strokeWidth: val(d.strokeWidth ?? strokeWidth),
+  if (d.bend != null) {
+    const left = x + w * d.bend,
+      right = x + w * (1 - d.bend);
+    const path =
+      "M" +
+      x +
+      "," +
+      (up ? y + h : y) +
+      "L" +
+      left +
+      "," +
+      (y + h / 2) +
+      "H" +
+      right +
+      "L" +
+      (x + w) +
+      "," +
+      (up ? y : y + h);
+    marks.push({
+      type: "path",
+      encode: {
+        update: {
+          path: val(path),
+          stroke: val(stroke),
+          strokeWidth: val(d.strokeWidth ?? strokeWidth),
+          strokeJoin: val("round"),
+          fill: val("transparent"),
+        },
       },
-    },
-  });
+    });
+  } else
+    marks.push({
+      type: "rule",
+      encode: {
+        update: {
+          x: val(x),
+          x2: val(x + w),
+          y: val(y + (up ? h : 0)),
+          y2: val(y + (up ? 0 : h)),
+          stroke: val(stroke),
+          strokeWidth: val(d.strokeWidth ?? strokeWidth),
+        },
+      },
+    });
   for (const [i, label] of labels.entries()) {
     marks.push({
       type: "text",

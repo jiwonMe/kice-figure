@@ -7,6 +7,7 @@ import type {TableDiagonal, TableMark} from "../../src/charts/table-types.js";
 import {diagonalLayout, diagonalOf, diagonalHalf, diagonalText, readDiagonal} from "../../src/charts/table-diagonal.js";
 import {
   cellGrid,
+  bendDividers,
   clearCells,
   copyTableRange,
   diagonalCells,
@@ -31,6 +32,31 @@ const header = (): TableMark => ({
 const doc = (m: TableMark) => ({figureVersion: 1 as const, marks: [m]});
 const corner = (m: TableMark) => cellGrid(m).view(0, 0);
 
+test("folded header geometry keeps both centered text regions and the two bends editable", () => {
+  const table = header();
+  const d = {top: "국가", bottom: "항목", bend: 0.065};
+  const q = diagonalLayout({w: 319, h: 72, fontSize: 23.6}, d);
+  assert.equal(q.size, 23.6);
+  assert.deepEqual(
+    q.labels.map((r) => [r.x, r.y, r.align]),
+    [
+      [159.5, 18, "center"],
+      [159.5, 54, "center"],
+    ],
+  );
+  assert.equal(diagonalHalf(d, 0.11, 0.43), 0);
+  assert.equal(diagonalHalf(d, 0.9, 0.51), 1);
+  assert.equal(diagonalHalf(d, 0.012, 0.32), 1);
+  assert.equal(diagonalHalf({...d, direction: "up"}, 0.012, 0.32), 0);
+  assert.equal(diagonalHalf({...d, bend: 0}, 0.88, 0.51), 1);
+  const folded = bendDividers(table, [cellGrid(table).view(0, 0)], 0.065);
+  const cell = cellGrid(folded).view(0, 0);
+  assert.equal(cell.colSpan, 2);
+  assert.deepEqual(diagonalOf(cell.cell), {...diagonal, bend: 0.065});
+  assert.deepEqual(readDiagonal("국가 \\ 항목", diagonalOf(cell.cell)!), d);
+  const back = bendDividers(folded, [cell], undefined);
+  assert.deepEqual(back, table);
+});
 test("two independently bound diagonal titles and their shared rule follow merged cell size", async () => {
   const m = header();
   const labels: TextSources = new Map();

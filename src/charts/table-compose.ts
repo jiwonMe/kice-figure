@@ -238,6 +238,20 @@ export function styleCells(m: TableMark, selection: GridCell[], style: TableStyl
 export function clearCells(m: TableMark, selection: GridCell[]) {
   return editCells(m, selection, (cell) => replaceText(cell, ""));
 }
+/** Preserve text, merged spans and custom styles when changing the divider. */
+export function bendDividers(m: TableMark, selection: GridCell[], bend: number | "auto" | undefined) {
+  return editCells(m, selection, (cell, c) => {
+    if (typeof cell !== "object" || !("diagonal" in cell)) return cell;
+    const diagonal = {...cell.diagonal};
+    if (bend == null) delete diagonal.bend;
+    else
+      diagonal.bend = Math.max(
+        0,
+        Math.min(0.42, bend === "auto" ? Math.min(0.15, Math.round(((c.h * 0.29) / c.w) * 1000) / 1000) : bend),
+      );
+    return {...cell, diagonal};
+  });
+}
 export function diagonalCells(m: TableMark, selection: GridCell[], direction: "down" | "up" | undefined) {
   return editCells(m, selection, (cell) => {
     const spec = objectCell(cell);

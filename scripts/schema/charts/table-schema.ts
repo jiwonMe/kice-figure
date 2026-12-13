@@ -36,6 +36,7 @@ const tableCell = {
             top: cellText,
             bottom: cellText,
             direction: {enum: ["down", "up"]},
+            bend: {type: "number", minimum: 0, maximum: 0.42},
             strokeWidth: nonnegative,
             insetY: nonnegative,
             fit: {type: "boolean"},
@@ -88,7 +89,7 @@ const layout = object(
 export const tableSchema = {
   ...layout,
   description:
-    "표와 표제를 조판한다. 셀 서식은 표, 열, 행, 셀 순서로 덮어쓴다. from의 행은 고정 행 아래에 이어 붙인다. 대각선 머리글은 한 셀 안의 diagonal.top과 diagonal.bottom에 입력한다.",
+    "표와 표제를 조판한다. 셀 서식은 표, 열, 행, 셀 순서로 덮어쓴다. from의 행은 고정 행 아래에 이어 붙인다. 대각선 머리글은 한 셀 안의 diagonal.top과 diagonal.bottom에 입력한다. 양끝만 꺾으려면 diagonal.bend에 폭의 비율(예: 0.1)을 준다.",
   allOf: [
     {
       if: {required: ["from"]},

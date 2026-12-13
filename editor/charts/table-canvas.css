@@ -169,6 +169,15 @@
   min-width: 20px;
 }
 
+.table-host svg.table-fold-handle {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+  touch-action: none;
+}
+.table-fold-handle [role='slider']:is(:hover, :focus-visible) circle:first-of-type {
+  fill: #0d99ff22;
+}
 .table-cell [data-half] {
   display: block;
   position: absolute;
