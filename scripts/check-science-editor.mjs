@@ -46,9 +46,10 @@ async function check(name) {
   const context = await browser.newContext({viewport: {width: 1390, height: 935}, acceptDownloads: true});
   const page = await context.newPage();
   const errors = [];
+  const expected = [];
   page.setDefaultTimeout(8000);
   page.on("console", (m) => {
-    if (m.type() === "error") errors.push(m.text());
+    if (m.type() === "error") errors.push({url: m.location().url, text: m.text()});
   });
   page.on("pageerror", (e) => errors.push(e.message));
   await context.route("**/*", async (route) => {
@@ -131,6 +132,7 @@ async function check(name) {
     await page.locator(".insert-trigger").waitFor();
     await tests[name]({
       page,
+      expectConsoleError: (url, text) => expected.push({url, text}),
       fresh,
       wait,
       click,
@@ -147,7 +149,7 @@ async function check(name) {
       h,
       pick,
     });
-    assert.deepEqual(errors, []);
+    assert.deepEqual(errors, expected);
     console.log("✓ " + name);
   } catch (e) {
     console.error("✕ " + name, e, ...errors);

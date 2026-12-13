@@ -1,4 +1,5 @@
-import { useEffect, useSyncExternalStore } from 'react'
+import { combineChoices, imageChoices, guessWire, type ImageChoice } from '../../src/illustration/model-catalog'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { apiBase, apiKey, type Connection, useConnection } from '../ai/connection'
 import { credentialStore, matches, type Handle } from '../ai/credential-store'
 import { unique } from '../workspace/local-figures'
@@ -18,6 +19,7 @@ type Source = 'separate' | 'shared'
 export type ArtProfile = {
   source: Source
   wire: ArtWire
+  auto?: boolean
   model: string
   base: string
   access?: Handle
@@ -28,9 +30,16 @@ export type ArtProfile = {
 export const configuredApi = (c: Connection) => c.channel === 'api' && c.configured
 export function defaultImageServer(ai: Connection): ArtProfile {
   const shared = configuredApi(ai)
-  const base = shared ? ai.base : routerBase
+  const base = shared ? ai.base : openAIBase
   const wire = base === routerBase ? 'openrouter' : 'images'
-  return { source: shared ? 'shared' : 'separate', base, wire, model: artModels[wire], configured: shared }
+  return {
+    source: shared ? 'shared' : 'separate',
+    base,
+    wire,
+    auto: true,
+    model: artModels[wire],
+    configured: shared,
+  }
 }
 export function imageBase(value: string) {
   const base = apiBase(value).replace(/\/images(?:\/generations|\/edits|\/models)?$/, '')
@@ -58,7 +67,26 @@ export function useArtConnection() {
       .then(update)
       .catch(() => update())
   }, [])
-  const current = profile ?? defaultImageServer(ai)
+  const selected = profile ?? defaultImageServer(ai)
+  const [picking, switching] = useState(false)
+  const [catalog, receive] = useState<{ key: string; models: ImageChoice[] }>()
+  const identity = JSON.stringify([
+    selected.base,
+    selected.source,
+    selected.source === 'shared' ? ai.access?.id : selected.access?.id,
+  ])
+  const models = catalog?.key === identity ? catalog.models : []
+  const recommended = profile
+    ? undefined
+    : (models.find((q) => q.id === selected.model) ??
+      models.find((q) => q.family === 'banana' || q.family === 'gpt') ??
+      models[0])
+  const current: ArtProfile = recommended
+    ? { ...selected, model: recommended.id, wire: recommended.wire }
+    : selected.auto
+      ? { ...selected, wire: guessWire(selected.base, selected.model, models) }
+      : selected
+
   const active =
     current.source === 'shared'
       ? configuredApi(ai) && current.base === ai.base && current.configured
@@ -79,6 +107,7 @@ export function useArtConnection() {
         base,
         source: p.source,
         wire: p.wire,
+        auto: p.auto,
         model: p.model.trim(),
         owner: profile?.owner ?? unique(),
         configured: true,
@@ -100,6 +129,7 @@ export function useArtConnection() {
       ...req,
       wire,
       model,
+      family: models.find((m) => m.id === model)?.family,
       ...(base === openAIBase && { owner: current.owner ?? (await localOwner()) }),
     })
     const res = await send(base + path, key, signal, form ?? JSON.stringify(json))
@@ -109,24 +139,57 @@ export function useArtConnection() {
   async function list(p: ArtProfile, typed?: string, signal?: AbortSignal) {
     const shared = p.source === 'shared'
     const base = shared ? ai.base : imageBase(p.base)
+    if (shared && (!configuredApi(ai) || p.base !== base)) throw Error('도판 AI의 API 연결을 다시 선택하세요.')
     const key = shared ? await apiKey(ai.access, base) : (typed ?? (await store.apiKey(profile?.access, base)))
-    const path = p.wire === 'openrouter' ? '/images/models' : '/models'
-    const res = await send(base + path, key, signal ?? AbortSignal.timeout(12000))
-    const packet = await res.json().catch(() => null)
-    const models = Array.isArray(packet?.data) ? packet.data : []
-    const ids: string[] = models
-      .filter(
-        (x: any) =>
-          !Array.isArray(x?.architecture?.output_modalities) || x.architecture.output_modalities.includes('image'),
+    const get = async (images: boolean) => {
+      const res = await send(
+        base + (images ? '/images/models' : '/models'),
+        key,
+        signal ?? AbortSignal.timeout(12000),
       )
-      .map((q: any) => q?.id ?? q)
-      .filter(validModel)
-    return Array.from(new Set(ids)).sort(
-      (a, b) =>
-        Number(!/image|banana|flux/i.test(a)) - Number(!/image|banana|flux/i.test(b)) || a.localeCompare(b),
-    )
+      return imageChoices(await res.json(), base, images)
+    }
+    if (base !== routerBase && p.wire !== 'openrouter') return combineChoices(await get(false))
+    const both = await Promise.allSettled([get(true), get(false)])
+    const lists = both.flatMap((q) => (q.status === 'fulfilled' ? [q.value] : []))
+    if (!lists.length) throw (both[0] as PromiseRejectedResult).reason
+    return combineChoices(...lists)
   }
-  return { current, loading: loading || ai.loading, active, save, clear, run, list, ai }
+  const discovering = !!active && catalog?.key !== identity
+  useEffect(() => {
+    if (!active || loading || ai.loading || !discovering) return
+    const ctrl = new AbortController()
+    const resolve = (models: ImageChoice[]) => {
+      if (!ctrl.signal.aborted) receive({ key: identity, models })
+    }
+    void list(selected, undefined, ctrl.signal).then(resolve, () => resolve([]))
+    return () => ctrl.abort()
+  }, [identity, active, loading, ai.loading, discovering])
+  async function pick(model: string) {
+    if (!active || picking || model === current.model) return
+    switching(true)
+    try {
+      const wire = current.auto ? guessWire(current.base, model, models) : current.wire
+      await save({ ...current, model, wire }, undefined, !!current.access?.remember)
+    } finally {
+      switching(false)
+    }
+  }
+  const busy = loading || ai.loading || picking || (discovering && current.auto)
+  return {
+    current,
+    loading: loading || ai.loading,
+    busy,
+    active,
+    save,
+    clear,
+    run,
+    list,
+    ai,
+    models,
+    pick,
+    discovering,
+  }
 }
 export type ArtConnection = ReturnType<typeof useArtConnection>
 // Installation-scoped, random and never derived from a name, file, or credential.

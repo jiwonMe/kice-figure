@@ -3,6 +3,13 @@ export const routerBase = "https://openrouter.ai/api/v1";
 export const openAIBase = "https://api.openai.com/v1";
 export const artModels = {openrouter: nanoBanana, images: "gpt-image-2.5-flare", chat: nanoBanana};
 export type ArtWire = keyof typeof artModels;
+export type ImageFamily = "banana" | "gpt" | "other";
+export function imageFamily(name: string): ImageFamily {
+  const s = name.toLowerCase().replace(/[\s/_:.-]+/g, "");
+  if (/nanobanana|gemini(?:[0-9a-z]{0,22})image/.test(s)) return "banana";
+  if (/gptimage|chatgptimage/.test(s)) return "gpt";
+  return "other";
+}
 export type Ratio = "3:2" | "1:1" | "2:3" | "16:9" | "4:3" | "3:4";
 export type Resolution = "1K" | "2K" | "4K";
 export type IllustrationRequest = {
@@ -13,6 +20,7 @@ export type IllustrationRequest = {
   prompt: string;
   reference?: string;
   owner?: string;
+  family?: ImageFamily;
 };
 const sizes: Record<Ratio, string> = {
   "3:2": "1536x1024",
@@ -27,6 +35,7 @@ export function imageRequest(q: IllustrationRequest) {
   const {wire, ratio, resolution, reference, owner} = q;
   const prompt = q.prompt.trim(),
     model = q.model.trim();
+  const banana = (q.family ?? imageFamily(model)) === "banana";
   if (!prompt || !model || model.length > 200 || /[\s\u0000-\u001f]/.test(model))
     throw Error("삽화 모델과 설명을 확인하세요.");
   if (reference && (!binary.test(reference) || reference.length > 16_000_000)) throw Error("참고 이미지를 확인하세요.");
@@ -39,7 +48,7 @@ export function imageRequest(q: IllustrationRequest) {
         prompt,
         n: 1,
         aspect_ratio: ratio,
-        ...(model.startsWith("google/") && {resolution}),
+        ...(banana && {resolution}),
         response_format: "b64_json",
         ...(image && {input_references: [image]}),
       },
@@ -52,7 +61,7 @@ export function imageRequest(q: IllustrationRequest) {
         messages: [{role: "user", content: [{type: "text", text: prompt}, ...(image ? [image] : [])]}],
         modalities: ["image", "text"],
         stream: false,
-        image_config: {aspect_ratio: ratio, ...(model.includes("gemini") && {image_size: resolution})},
+        image_config: {aspect_ratio: ratio, ...(banana && {image_size: resolution})},
       },
     };
   const common = {model, prompt, size: sizes[ratio], ...(owner && {safety_identifier: owner})};
@@ -67,21 +76,48 @@ export function imageRequest(q: IllustrationRequest) {
   return {path: "/images/generations", json: {...common, n: 1}};
 }
 type Packet = Record<string, any>;
+const limit = 48_000_000;
+// Gateways vary between OpenAI Images, chat image blocks, Gemini inline
+// parts and Markdown in the assistant text. Never fetch an embedded link.
+function inlineText(value: unknown): string | undefined {
+  if (typeof value !== "string") return;
+  if (value.length > limit) throw Error("생성된 파일이 너무 큽니다. 낮은 해상도를 선택하세요.");
+  const begin = value.indexOf("data:image/");
+  if (begin < 0) return;
+  return /^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/]+={0,2}/i.exec(value.slice(begin))?.[0];
+}
+function part(value: unknown): string | undefined {
+  if (typeof value === "string") return inlineText(value);
+  const p = value as Packet | undefined;
+  const url = p?.image_url?.url ?? p?.image_url ?? p?.url;
+  const encoded = p?.b64_json ?? p?.inline_data?.data ?? p?.inlineData?.data;
+  if (typeof encoded === "string" && encoded) return encoded;
+  if (typeof url === "string" && url) return url;
+  return inlineText(p?.text);
+}
 export function readIllustration(raw: unknown): string {
   const p = raw as Packet | undefined,
     msg = p?.choices?.[0]?.message;
-  const value =
-    p?.data?.[0]?.b64_json ??
-    p?.data?.[0]?.url ??
-    msg?.images?.[0]?.image_url?.url ??
-    (Array.isArray(msg?.content)
-      ? msg.content.find((entry: Packet) => entry?.type === "image_url")?.image_url?.url
-      : undefined);
-  if (typeof value !== "string" || !value)
-    throw Error("이미지 결과가 없습니다. 모델의 이미지 출력 지원 여부와 요청 방식을 확인하세요.");
-  if (value.length > 48_000_000) throw Error("생성된 파일이 너무 큽니다. 낮은 해상도를 선택하세요.");
-  if (/^https?:/i.test(value))
+  let value: string | undefined;
+  let remote = false;
+  for (const container of [p?.data, msg?.images, msg?.content, p?.candidates?.[0]?.content?.parts]) {
+    const entries = Array.isArray(container) ? container : [container];
+    for (const entry of entries) {
+      const result = part(entry);
+      if (!result) continue;
+      if (/^https?:/i.test(result)) {
+        remote = true;
+        continue;
+      }
+      value = result;
+      break;
+    }
+    if (value) break;
+  }
+  if (!value && remote)
     throw Error("서버가 임시 링크만 보냈습니다. 인라인 이미지(b64_json) 응답을 지원하는 연결이 필요합니다.");
+  if (!value) throw Error("이미지 결과가 없습니다. 모델의 이미지 출력 지원 여부와 요청 방식을 확인하세요.");
+  if (value.length > limit) throw Error("생성된 파일이 너무 큽니다. 낮은 해상도를 선택하세요.");
   const bytes = binary.exec(value)?.[2] ?? value;
   if (!/^[a-zA-Z0-9+/]+={0,2}$/.test(bytes)) throw Error("이미지 응답 형식을 확인하세요.");
   const type = bytes.startsWith("iVBORw0KGgo")

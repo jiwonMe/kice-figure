@@ -1,5 +1,6 @@
+import { guessWire, matchChoice, imageFamily, type ImageChoice } from '../../src/illustration/model-catalog'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Check, ChevronRight, LoaderCircle, RefreshCw, Trash2 } from 'lucide-react'
+import { ArrowLeft, Check, LoaderCircle, RefreshCw, Trash2 } from 'lucide-react'
 import { artModels, nanoBanana, openAIBase, routerBase, type ArtWire } from '../../src/illustration/image-api'
 import { matches } from '../ai/credential-store'
 import { configuredApi, imageBase, type ArtConnection, type ArtProfile } from './art-connection'
@@ -10,12 +11,17 @@ const protocols: Record<ArtWire, string> = {
   chat: 'Chat Completions · 이미지 출력',
 }
 export function ArtSettings({ connection: c, close }: { connection: ArtConnection; close: () => void }) {
-  const [p, update] = useState<ArtProfile>(c.current)
+  const [p, update] = useState<ArtProfile>(() =>
+    c.current.source === 'shared' && !c.active ? { ...c.current, source: 'separate' } : c.current,
+  )
   const [remember, saveKey] = useState(c.current.access?.remember ?? true)
   const [key, type] = useState<string>()
   const [busy, wait] = useState(false)
   const [error, fail] = useState('')
-  const [models, found] = useState<string[]>()
+  const [loaded, found] = useState<ImageChoice[] | undefined>()
+  const models =
+    loaded ??
+    (p.base === c.current.base && p.source === c.current.source && !key && c.models.length ? c.models : undefined)
   const [confirm, ask] = useState(false)
   const request = useRef<AbortController | undefined>(undefined)
   const shared = p.source === 'shared'
@@ -24,18 +30,21 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
   function change(q: Partial<ArtProfile>) {
     fail('')
     ask(false)
-    if (q.source || q.base !== undefined || q.wire) {
+    if (q.source || q.base !== undefined) {
       request.current?.abort()
       found(undefined)
-      if (q.source || q.base !== undefined) type(undefined)
+      type(undefined)
     }
-    update({ ...p, ...q })
+    const next = { ...p, ...q }
+    if (next.auto) next.wire = guessWire(next.base, next.model, q.base !== undefined || q.source ? [] : models)
+    update(next)
   }
   function preset(wire: ArtWire) {
     const base = wire === 'openrouter' ? routerBase : openAIBase
     change({
       base,
       wire,
+      auto: true,
       model: artModels[wire],
       source: configuredApi(c.ai) && c.ai.base === base ? 'shared' : 'separate',
     })
@@ -44,7 +53,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
     if (!shared) {
       const base = c.ai.base,
         wire = base === routerBase ? 'openrouter' : 'images'
-      change({ source: 'shared', base, wire, model: artModels[wire] })
+      change({ source: 'shared', base, wire, auto: true, model: artModels[wire] })
     } else change({ source: 'separate' })
   }
   async function task(action: () => Promise<void>) {
@@ -64,16 +73,29 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
     const entries = await c.list(p, key?.trim(), controller.signal)
     if (controller.signal.aborted) return
     found(entries)
+    const match =
+      entries.find((q) => q.id === p.model) ?? entries.find((q) => q.family === imageFamily(p.model)) ?? entries[0]
+    if (match) update({ ...p, model: match.id, wire: p.auto ? match.wire : p.wire })
     if (!entries.length) fail('서버에 표시되는 모델이 없습니다. 모델 ID를 직접 입력하세요.')
   }
-  const choices = Array.from(
-    new Set([
-      ...(models ?? []),
-      ...(p.wire === 'images'
-        ? ['gpt-image-2.5-flare', 'gpt-image-2.5-sunburst', 'gpt-image-2']
-        : [nanoBanana, 'google/gemini-3.1-flash-image-preview']),
-    ]),
-  )
+  const choices = models?.length
+    ? models.map((q) => q.id)
+    : [
+        nanoBanana,
+        'nanobanana',
+        'google/gemini-3.1-flash-image-preview',
+        'gpt-image-2.5-flare',
+        'gpt-image-2',
+        'gpt-image-1.5',
+        'gpt-image-1',
+      ]
+  const match = models?.find((q) => q.id === p.model)
+  function chooseFamily(f: 'banana' | 'gpt') {
+    const id =
+      matchChoice(models ?? [], f, p.model)?.id ??
+      (f === 'banana' ? nanoBanana : p.base === routerBase ? 'openai/gpt-image-2.5-flare' : artModels.images)
+    change({ model: id })
+  }
   return (
     <form
       className="art-settings art-stack"
@@ -81,10 +103,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
         e.preventDefault()
         void task(async () => {
           if (shared && p.base !== c.ai.base) throw Error('도판 AI 주소가 변경됐습니다. 연결을 다시 선택하세요.')
-          if (!shared && imageBase(p.base) !== p.base.trim().replace(/\/+$/, '') && key?.trim()) {
-            const next = imageBase(p.base)
-            if (new URL(next).origin !== new URL(p.base).origin) throw Error('주소를 확인하세요.')
-          }
+          if (!shared) imageBase(p.base)
           await c.save(p, same && !key ? undefined : key, remember)
           close()
         })
@@ -97,32 +116,6 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
         <h3>이미지 연결</h3>
       </header>
       <fieldset className="art-stack" disabled={busy}>
-        <div className="art-vendor">
-          <button
-            type="button"
-            aria-pressed={p.base === routerBase && p.wire === 'openrouter'}
-            onClick={() => preset('openrouter')}
-          >
-            <span className="art-star">✦</span>
-            <div>
-              <b>Nano Banana 3</b>
-              <small>OpenRouter</small>
-            </div>
-            <ChevronRight />
-          </button>
-          <button
-            type="button"
-            aria-pressed={p.base === openAIBase && p.wire === 'images'}
-            onClick={() => preset('images')}
-          >
-            <span className="art-star">◉</span>
-            <div>
-              <b>GPT Image</b>
-              <small>OpenAI</small>
-            </div>
-            <ChevronRight />
-          </button>
-        </div>
         {configuredApi(c.ai) ? (
           <label className="art-switch">
             <input type="checkbox" checked={shared} onChange={toggleSource} />
@@ -135,6 +128,14 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
           <small>{p.base}</small>
         ) : (
           <>
+            <div className="art-pills" aria-label="서버 주소 채우기">
+              <button type="button" aria-pressed={p.base === openAIBase} onClick={() => preset('images')}>
+                OpenAI 서버
+              </button>
+              <button type="button" aria-pressed={p.base === routerBase} onClick={() => preset('openrouter')}>
+                OpenRouter 서버
+              </button>
+            </div>
             <label>
               Base URL
               <input
@@ -154,6 +155,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
                 autoComplete="off"
                 spellCheck={false}
                 onChange={(e) => {
+                  found(undefined)
                   type(e.target.value)
                   fail('')
                 }}
@@ -172,7 +174,14 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
         )}
         <label>
           요청 방식
-          <select value={p.wire} onChange={(e) => change({ wire: e.target.value as ArtWire })}>
+          <select
+            aria-label="이미지 요청 방식"
+            value={p.auto ? 'auto' : p.wire}
+            onChange={(e) =>
+              change(e.target.value === 'auto' ? { auto: true } : { auto: false, wire: e.target.value as ArtWire })
+            }
+          >
+            <option value="auto">자동 · {protocols[p.wire]}</option>
             {Object.entries(protocols).map(([k, v]) => (
               <option key={k} value={k}>
                 {v}
@@ -180,6 +189,22 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
             ))}
           </select>
         </label>
+        <div className="art-segment" aria-label="이미지 모델 종류">
+          <button
+            type="button"
+            aria-pressed={(match?.family ?? imageFamily(p.model)) === 'banana'}
+            onClick={() => chooseFamily('banana')}
+          >
+            Nano Banana
+          </button>
+          <button
+            type="button"
+            aria-pressed={(match?.family ?? imageFamily(p.model)) === 'gpt'}
+            onClick={() => chooseFamily('gpt')}
+          >
+            GPT Image
+          </button>
+        </div>
         <label>
           이미지 모델 ID
           <input
@@ -204,14 +229,11 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
           <>
             <label>
               서버의 모델 {models.length}개
-              <select
-                value={models.includes(p.model) ? p.model : ''}
-                onChange={(e) => change({ model: e.target.value })}
-              >
+              <select value={match ? p.model : ''} onChange={(e) => change({ model: e.target.value })}>
                 <option value="" disabled>
                   모델 선택
                 </option>
-                {models.map((k) => (
+                {models.map(({ id: k }) => (
                   <option key={k} value={k}>
                     {k}
                   </option>
@@ -219,9 +241,7 @@ export function ArtSettings({ connection: c, close }: { connection: ArtConnectio
               </select>
             </label>
             <small>
-              {models.includes(p.model)
-                ? '선택한 모델을 목록에서 확인했습니다.'
-                : '직접 입력한 모델입니다. 목록에는 없습니다.'}
+              {match ? '선택한 모델을 목록에서 확인했습니다.' : '직접 입력한 모델입니다. 목록에는 없습니다.'}
             </small>
           </>
         )}

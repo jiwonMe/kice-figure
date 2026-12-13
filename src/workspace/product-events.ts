@@ -63,6 +63,7 @@ export const products = {
   },
   "AI Decision": {action: ["apply", "new-tab", "local-fix", "discard"], medium},
   "AI Invalid": {cause: ["json", "patch", "schema", "render"], phase: ["compose", "repair", "review"]},
+  "Illustration API": {wire: ["images", "chat", "openrouter"], result: ["created", "edited", "cancelled", "error"]},
   "Map Studio": {map, action: ["create", "edit", "apply", "cancel"]},
   "Map Feature": {
     map,

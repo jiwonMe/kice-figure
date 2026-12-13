@@ -12,6 +12,155 @@ async function sample(page) {
   await page.locator(".ink-board").waitFor();
 }
 export default {
+  async illustrationGateway({page, wait, shot, json}) {
+    await page.goto("https://figure.test/?new");
+    const base = "https://gateway.test/v1";
+    const token = "fixture-gateway";
+    const banana = "vendor-lab/nanobanana-3";
+    const gpt = "proxy/gpt-image-2";
+    const calls = [];
+    const [cart, edit] = JSON.parse(fs.readFileSync("examples/illustrations/cart.figure.json", "utf8")).marks;
+    const raw = cart.url.split(",")[1];
+    await page.route(base + "/**", async (route) => {
+      const req = route.request();
+      const path = req.url().slice(base.length);
+      assert.equal(req.headers().authorization, "Bearer " + token);
+      if (path === "/models")
+        return route.fulfill({
+          json: {
+            data: [
+              {id: banana, architecture: {output_modalities: ["image", "text"]}},
+              {id: gpt},
+              {id: "chat-only", architecture: {input_modalities: ["text", "image"], output_modalities: ["text"]}},
+            ],
+          },
+        });
+      calls.push(path);
+      if (path === "/chat/completions") {
+        const q = req.postDataJSON();
+        assert.equal(q.model, banana);
+        assert.equal(q.image_config.image_size, "1K");
+        assert.deepEqual(q.modalities, ["image", "text"]);
+        return route.fulfill({json: {choices: [{message: {images: [{image_url: {url: cart.url}}]}}]}});
+      }
+      if (path === "/images/generations") {
+        const q = req.postDataJSON();
+        assert.equal(q.model, gpt);
+        assert.equal(q.size, "1536x1024");
+        assert.ok(!("safety_identifier" in q));
+        return route.fulfill({json: {data: [{b64_json: raw}]}});
+      }
+      assert.equal(path, "/images/edits");
+      assert.match(req.headers()["content-type"], /^multipart\/form-data/);
+      const data = req.postDataBuffer().toString("latin1");
+      assert.ok(data.includes('name="model"\r\n\r\n' + gpt));
+      assert.ok(data.includes('name="image"; filename="reference.'));
+      assert.ok(!data.includes(token));
+      await route.fulfill({json: {data: [{b64_json: edit.url.split(",")[1]}]}});
+    });
+    await enter(page);
+    const dialog = studio(page);
+    const field = (label) => dialog.getByLabel(label, {exact: true});
+    await dialog.locator(".art-server").click();
+    await field("이미지 Base URL").fill(base + "/");
+    await field("이미지 API 키").fill(token);
+    await button(page, "서버 모델 목록 확인").click();
+    await dialog.getByText("선택한 모델을 목록에서 확인했습니다.").waitFor();
+    await button(page, "Nano Banana").click();
+    assert.equal(await field("이미지 모델 ID").inputValue(), banana);
+    assert.match(await field("이미지 요청 방식").locator("option:checked").innerText(), /Chat Completions/);
+    await button(page, "GPT Image").click();
+    assert.equal(await field("이미지 모델 ID").inputValue(), gpt);
+    assert.equal(await field("이미지 Base URL").inputValue(), base + "/");
+    assert.equal(await field("이미지 API 키").inputValue(), token);
+    await shot("art-gateway-settings");
+    await button(page, "Nano Banana").click();
+    await button(page, "이미지 연결 저장").click();
+    const picker = field("생성 모델");
+    await picker.waitFor();
+    assert.deepEqual(await picker.locator("option").evaluateAll((opts) => opts.map((o) => o.value)), [banana, gpt]);
+    const prompt = field("그림 설명");
+    await prompt.fill("역학 수레 한 대");
+    await shot("art-gateway-picker");
+    await button(page, "삽화 생성").click();
+    await dialog.locator(".ink-board").waitFor();
+    assert.deepEqual(calls, ["/chat/completions"]);
+    await button(page, "이미지 생성").click();
+    await picker.selectOption(gpt);
+    await page.waitForFunction((gpt) => document.querySelector(".art-server b")?.textContent === gpt, gpt);
+    await page.reload();
+    await enter(page);
+    await picker.waitFor();
+    assert.equal(await picker.inputValue(), gpt);
+    await prompt.fill("수레 한 대를 정측면에서");
+    await prompt.press("Control+Enter");
+    await dialog.locator(".ink-board").waitFor();
+    await button(page, "현재 그림을 참고해 다시 그리기").click();
+    await prompt.fill("추 두 개");
+    await button(page, "참고 그림으로 생성").click();
+    await dialog.getByAltText("새 그림").waitFor();
+    await dialog.locator(".art-screen .art-primary").click();
+    await button(page, "삽화 넣기").click();
+    await page.locator(".drawing image").waitFor();
+    assert.deepEqual(calls, ["/chat/completions", "/images/generations", "/images/edits"]);
+    assert.doesNotMatch(JSON.stringify((await json()).marks[0]), /fixture-gateway|gateway\.test|proxy\/gpt-image/);
+  },
+  async illustrationShared({page, wait, expectConsoleError}) {
+    await page.goto("https://figure.test/?new");
+    const base = "https://shared.test/v1";
+    const token = "fixture-drawing";
+    expectConsoleError(
+      base + "/images/generations",
+      "Failed to load resource: the server responded with a status of 402 (Payment Required)",
+    );
+    let requests = 0,
+      models = 0;
+    const id = "local-banana-eval-v1";
+    await page.route(base + "/**", async (route) => {
+      const req = route.request();
+      assert.equal(req.headers().authorization, "Bearer " + token);
+      if (req.url() === base + "/models") {
+        models++;
+        return route.fulfill({json: {data: [{id, name: "Nano Banana 3"}, {id: "text-model"}]}});
+      }
+      requests++;
+      assert.equal(req.url(), base + "/images/generations");
+      assert.equal(req.postDataJSON().model, id);
+      return route.fulfill({status: 402, json: {error: {message: token}}});
+    });
+    await page.locator(".ai-quick").click();
+    await page.getByRole("button", {name: "AI 연결 설정", exact: true}).click();
+    const field = (label) => page.getByLabel(label, {exact: true});
+    await field("Base URL").fill(base);
+    await field("API 키").fill(token);
+    await field("모델 이름").fill("text-model");
+    await page.getByRole("button", {name: "연결 설정 저장", exact: true}).click();
+    await page.locator(".ai-config").waitFor({state: "hidden"});
+    await page.getByRole("button", {name: "평가원 삽화 생성·주석"}).click();
+    await field("생성 모델").waitFor();
+    assert.equal(await field("생성 모델").inputValue(), id);
+    assert.ok(models >= 1);
+    await field("그림 설명").fill("올챙이");
+    await button(page, "삽화 생성").click();
+    await studio(page)
+      .getByText(/이미지 API 402/)
+      .waitFor();
+    await wait(250);
+    assert.equal(requests, 1);
+    assert.ok(!(await studio(page).textContent()).includes(token));
+    await studio(page).locator(".art-server").click();
+    const shared = studio(page).getByRole("checkbox", {name: /도판 AI와 같은/});
+    assert.ok(await shared.isChecked());
+    await shared.uncheck();
+    await field("이미지 Base URL").fill("https://another.test/api/v1");
+    await page.route("https://another.test/**", async (route) => {
+      assert.ok(!route.request().headers().authorization);
+      await route.fulfill({json: {data: [{id: "gpt-image-1"}]}});
+    });
+    await button(page, "서버 모델 목록 확인").click();
+    await studio(page).getByText("선택한 모델을 목록에서 확인했습니다.").waitFor();
+    assert.equal(await field("이미지 모델 ID").inputValue(), "gpt-image-1");
+  },
   async illustrationTools({page, shot, wait, json}) {
     await sample(page);
     const dlg = studio(page);
@@ -94,7 +243,7 @@ export default {
     await page.route("https://openrouter.ai/api/v1/**", async (route) => {
       const r = route.request();
       assert.equal(r.headers().authorization, "Bearer " + token);
-      if (r.url().endsWith("/images/models"))
+      if (r.url().endsWith("/models"))
         return route.fulfill({
           json: {data: [{id: model}, {id: "chat-only", architecture: {output_modalities: ["text"]}}]},
         });
@@ -114,6 +263,7 @@ export default {
     const dialog = studio(page);
     await dialog.locator(".art-server").click();
     const settings = dialog.locator(".art-settings");
+    await button(page, "OpenRouter 서버").click();
     await settings.getByLabel("이미지 API 키", {exact: true}).fill(token);
     await button(page, "서버 모델 목록 확인").click();
     await dialog.getByText("선택한 모델을 목록에서 확인했습니다.", {exact: true}).waitFor();

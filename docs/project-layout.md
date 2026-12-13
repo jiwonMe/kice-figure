@@ -13,6 +13,7 @@
 | 우측 속성과 데이터 입력 | [Inspector.tsx](../editor/Inspector.tsx) | [공통 입력](../editor/properties), [시트](../editor/charts/Spreadsheet.tsx) |
 | 도판 구조와 출력 | [types.ts](../src/types.ts), [compile.ts](../src/compile.ts) | [공개 API](../src/index.ts), [문서 검증](../src/validate.ts), [CLI](../cli/figure.ts) |
 | 새 문법과 허용 필드 | [스키마 생성기](../scripts/build-schema.ts) | [주제별 정의](../scripts/schema), [생성된 JSON 스키마](../schema/figure-v1.schema.json) |
+| 삽화 생성과 보조선 | [모델 목록](../src/illustration/model-catalog.ts) · [이미지 요청](../src/illustration/image-api.ts) | [모달](../editor/illustration/IllustrationStudio.tsx), [주석 문법](../scripts/schema/illustration/bitmap-schema.ts), [예제](../examples/illustrations), [사용법](illustrations.md) |
 | AI 검색·편집·검증 | [생성 루프](../src/assistant/engine.ts) | [브라우저 연결과 UI](../editor/ai), [로컬 ChatGPT 연결](../scripts/chatgpt), [사용법](assistant.md) |
 | 제품 지표와 통계 제외 | [전송 정책](../src/workspace/product-events.ts) | [브라우저 집계](../editor/workspace/analytics.ts), [지표 읽기](analytics.md) |
 | 기출 검색과 목차 | [과목별 기출](../examples/README.md) · [지도 모음](../examples/catalog/social/maps.md) | [원본 목록 읽기](../scripts/references/inventory.ts) · [목차 생성기](../scripts/references/catalog.ts) · [기출 열기](../editor/assets/library-data.ts) |
@@ -22,6 +23,7 @@
 
 | 주제 | 구조·기하·렌더링 | 편집기 | 테스트 |
 | --- | --- | --- | --- |
+| 비트맵 삽화·주석 | [illustration](../src/illustration) | [illustration](../editor/illustration) | [illustration](../test/illustration) |
 | 한국·세계 지도 | [maps](../src/maps) | [maps](../editor/maps) | [maps](../test/maps) |
 | 그래프·표·수직선 | [charts](../src/charts) | [charts](../editor/charts) | [charts](../test/charts) |
 | 순서도·집합·범례·연표 | [diagrams](../src/diagrams) | [diagrams](../editor/diagrams) | [diagrams](../test/diagrams) |

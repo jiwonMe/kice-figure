@@ -5,6 +5,7 @@ import type { Ratio, Resolution } from '../../src/illustration/image-api'
 import { illustrationPrompt, type ArtStyle } from '../../src/illustration/art-prompt'
 import { prepareImage, readSample, processArt, type Bitmap } from './media'
 import type { Session } from './IllustrationProvider'
+import { metric } from '../workspace/analytics'
 import { useArtConnection } from './art-connection'
 import type { Ink } from './useInk'
 
@@ -117,6 +118,7 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
     })
   }
   function generate() {
+    if (connection.busy) return
     if (!connection.active) {
       s.left('settings')
       return
@@ -126,12 +128,19 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
       signal.throwIfAborted()
       const job = illustrationPrompt(prompt, style, !!input, arrows)
       work(input ? '참고 그림을 바탕으로 다시 그리는 중' : '평가원식 삽화를 그리는 중')
-      const raw = await connection.run({ prompt: job, reference: input, ratio, resolution }, signal)
-      signal.throwIfAborted()
-      work('인쇄용 흑백으로 정리하는 중')
-      const art = await prepareImage(raw, true)
-      signal.throwIfAborted()
-      offer(art, true)
+      const { wire } = connection.current
+      try {
+        const raw = await connection.run({ prompt: job, reference: input, ratio, resolution }, signal)
+        signal.throwIfAborted()
+        work('인쇄용 흑백으로 정리하는 중')
+        const art = await prepareImage(raw, true)
+        signal.throwIfAborted()
+        offer(art, true)
+        metric('Illustration API', { wire, result: input ? 'edited' : 'created' })
+      } catch (e) {
+        metric('Illustration API', { wire, result: signal.aborted ? 'cancelled' : 'error' })
+        throw e
+      }
     })
   }
   return {

@@ -169,7 +169,6 @@
 .art-heading,
 .art-row,
 .art-mobile,
-.art-vendor > button,
 .art-ref,
 .ink-preview {
   display: flex;
@@ -386,7 +385,6 @@
 }
 .art-server,
 .art-ref,
-.art-vendor button,
 .ink-preview {
   padding: 8px !important;
   justify-content: flex-start !important;
@@ -397,7 +395,6 @@
 }
 .art-server > span,
 .art-ref > span,
-.art-vendor button > div,
 .ink-preview > span {
   display: block;
   flex: 1;
@@ -421,25 +418,6 @@
   background: #fafafa;
   width: 54px;
   height: 42px;
-}
-.art-vendor {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.art-star {
-  display: grid;
-  place-items: center;
-  width: 29px;
-  height: 29px;
-  border-radius: 8px;
-  background: #1d1d20;
-  color: white;
-  font-size: 18px;
-}
-.art-vendor button:first-child .art-star {
-  color: #4d3410;
-  background: #ffdc54;
 }
 .art-studio .art-prompt textarea {
   background: #333;

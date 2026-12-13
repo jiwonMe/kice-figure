@@ -1,3 +1,4 @@
+import { imageFamily } from '../../src/illustration/model-catalog'
 import {
   ImagePlus,
   ImageUp,
@@ -43,10 +44,16 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
         : new URL(c.current.base).hostname
   const name = c.current.model === nanoBanana ? 'Nano Banana 3' : c.current.model
   const extended = c.current.wire !== 'images'
-  const specific = extended && c.current.model.includes('gemini')
+  const chosen = c.models.find((q) => q.id === c.current.model)
+  const specific = extended && (chosen?.family ?? imageFamily(c.current.model)) === 'banana'
   return (
     <div className="art-stack">
-      <button className="art-server" onClick={() => s.left('settings')} title="이미지 연결 설정">
+      <button
+        className="art-server"
+        disabled={c.loading}
+        onClick={() => s.left('settings')}
+        title="이미지 연결 설정"
+      >
         <Settings2 />
         <span>
           <b>{c.loading ? '연결 확인 중' : c.active ? name : '이미지 API 연결'}</b>
@@ -57,6 +64,41 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
         </span>
         <ChevronRight />
       </button>
+      {c.active && c.discovering && <small role="status">이미지 모델 확인 중…</small>}
+      {c.active && c.models.length > 0 && (
+        <label>
+          생성 모델
+          <select
+            aria-label="생성 모델"
+            disabled={c.busy || !!a.progress}
+            value={c.current.model}
+            onChange={(e) => {
+              void c.pick(e.target.value).catch((error) => a.warn(error.message))
+            }}
+          >
+            {!chosen && <option value={c.current.model}>{name} · 직접 입력</option>}
+            {(
+              [
+                ['banana', 'Nano Banana'],
+                ['gpt', 'GPT Image'],
+                ['other', '기타 이미지 모델'],
+              ] as const
+            ).map(([group, title]) => {
+              const choices = c.models.filter((q) => q.family === group)
+              if (!choices.length) return null
+              return (
+                <optgroup key={group} label={title}>
+                  {choices.map((q) => (
+                    <option key={q.id} title={q.id} value={q.id}>
+                      {q.name === q.id ? q.id : q.name + ' · ' + q.id}
+                    </option>
+                  ))}
+                </optgroup>
+              )
+            })}
+          </select>
+        </label>
+      )}
       <label className="art-prompt">
         그림 설명
         <textarea
@@ -154,11 +196,17 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
       <p>글자와 지시선은 비워 둡니다. 결과를 확인한 뒤 편집 가능한 주석으로 직접 추가하세요.</p>
       <button
         className="art-primary art-generate"
-        disabled={c.loading || !!a.progress || !!(c.active && !a.prompt.trim() && !a.reference)}
+        disabled={c.busy || !!a.progress || !!(c.active && !a.prompt.trim() && !a.reference)}
         onClick={() => void a.generate()}
       >
         <Sparkles />
-        {!c.active ? '이미지 API 연결' : a.reference ? '참고 그림으로 생성' : '삽화 생성'}
+        {c.busy
+          ? '모델 확인 중…'
+          : !c.active
+            ? '이미지 API 연결'
+            : a.reference
+              ? '참고 그림으로 생성'
+              : '삽화 생성'}
         {c.active && <kbd aria-hidden="true">⌘ ↵</kbd>}
       </button>
       {c.active && (

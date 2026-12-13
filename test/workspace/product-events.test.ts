@@ -37,6 +37,12 @@ test("product events have at most two bounded dimensions and no raw text or nume
   assert.equal(eventValues("AI Result", {channel: "chatgpt", outcome: "A request contained a prompt"}), undefined);
   assert.equal(eventValues("Document Open", Object.create({source: "blank"})), undefined);
   assert.equal(eventValues("nonexistent" as any, privateValues), undefined);
+  assert.deepEqual(eventValues("Illustration API", {wire: "images", result: "created", ...privateValues}), {
+    wire: "images",
+    result: "created",
+  });
+  assert.equal(eventValues("Illustration API", {wire: "https://host.invalid/v1", result: "error"}), undefined);
+  assert.equal(elementType("bitmapPlate"), "bitmapPlate");
   assert.equal(elementType("secret"), "other");
   assert.equal(elementType("koreaMap"), "koreaMap");
   assert.equal(elementType("rule"), "basic");
