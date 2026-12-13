@@ -2,6 +2,62 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async tabSet({page, wait, insert, fresh, json, shot}) {
+    const p = page;
+    const current = () => p.locator(".document-tabs [role=tab][aria-selected=true]");
+    const tab = p.locator(".document-tabs [role=tab]");
+    const btn = (name) => p.getByRole("button", {name, exact: true});
+    const key = async (k) => {
+      await p.keyboard.press(k);
+      await wait(180);
+    };
+    const menu = async (pattern) => {
+      await btn("탭 목록").click();
+      await p.getByRole("menuitem", {name: pattern}).click();
+      await wait(310);
+    };
+    const rename = async (t) => {
+      await current().dblclick();
+      const input = p.getByRole("textbox", {name: "탭 이름"});
+      await input.fill(t);
+      await input.press("Enter");
+      await wait(230);
+    };
+    await insert("수직선과 구간");
+    await rename("기준선");
+    const first = await json();
+    await key("Equal");
+    const zoom = await p.locator(".zoom").innerText();
+    await key("Control+Alt+t");
+    await insert("자료표");
+    await rename("관측 자료");
+    await key("Control+Alt+t");
+    await key("Alt+1");
+    await menu("열린 탭 구성 저장");
+    await p.getByRole("status").filter({hasText: "탭 3개"}).waitFor();
+    const order = await tab.allTextContents();
+    await key("Alt+2");
+    await insert("포물선과 운동 경로");
+    await p.locator(".document-state[data-state=saved]").waitFor();
+    const second = await json();
+    assert.equal(second.marks.length, 2);
+    await fresh();
+    await menu(/^저장한 탭 열기/);
+    assert.deepEqual(await tab.allTextContents(), order);
+    assert.equal(await current().textContent(), "기준선");
+    assert.equal(await p.locator(".zoom").innerText(), zoom);
+    assert.deepEqual(await json(), first);
+    await tab.nth(1).click();
+    assert.deepEqual(await json(), second);
+    await btn("새 탭").click();
+    await wait();
+    await rename("열어 둔 파일");
+    await menu(/^저장한 탭 열기/);
+    assert.deepEqual(await tab.allTextContents(), ["열어 둔 파일", ...order]);
+    await shot("saved-tab-set");
+    await key("Control+Alt+s");
+    await p.getByRole("status").filter({hasText: "탭 4개"}).waitFor();
+  },
   async tabFiles({page, json, wait, shot}) {
     const p = page;
     const tabs = p.locator(".document-tabs [role=tab]");

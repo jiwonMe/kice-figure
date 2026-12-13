@@ -239,3 +239,25 @@
     animation: none;
   }
 }
+
+.tab-saved {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: fixed;
+  z-index: 10;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #292929;
+  color: white;
+  box-shadow: 0 4px 16px #0004;
+  padding: 9px 14px;
+  border-radius: 9px;
+  pointer-events: none;
+  max-width: 90vw;
+  word-break: keep-all;
+}
+.tab-saved svg {
+  color: #74d19b;
+}

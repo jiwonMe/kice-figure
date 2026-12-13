@@ -24,6 +24,8 @@ import {
   PenLine,
   Plus,
   RotateCcw,
+  SaveAll,
+  PanelsTopLeft,
   Upload,
   X,
 } from 'lucide-react'
@@ -102,6 +104,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
       let command: (() => void) | undefined
       if (chord && e.code === 'KeyT') command = e.shiftKey ? () => desk.restore() : desk.create
       if (chord && !e.shiftKey) {
+        if (e.code === 'KeyS') command = desk.saveSet
         if (e.code === 'KeyW') command = () => desk.close([active])
         if (e.code === 'KeyO') command = () => current.control.current?.openJSON()
         if (e.code === 'ArrowLeft' || e.code === 'ArrowRight')
@@ -209,6 +212,19 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
           <DropdownMenuItem onSelect={() => current?.control.current?.recent()}>
             <History />
             최근 문서
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem
+            onSelect={desk.saveSet}
+            disabled={!!desk.pending}
+            title="현재 브라우저에 열린 파일과 탭 순서를 함께 저장합니다."
+          >
+            <SaveAll />
+            열린 탭 구성 저장<DropdownMenuShortcut>{mod}S</DropdownMenuShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuItem disabled={!desk.tabSet.saved || !!desk.pending} onSelect={desk.openSet}>
+            <PanelsTopLeft />
+            저장한 탭 열기{desk.tabSet.saved ? ' · ' + desk.tabSet.saved.files.length + '개' : ''}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuLabel>열린 파일 {open.length}</DropdownMenuLabel>
@@ -365,6 +381,11 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
         }}
         onDrop={dropped}
       />
+      {!!desk.tabSet.success && (
+        <div className="tab-saved" role="status" key={desk.tabSet.success}>
+          <Check />이 브라우저에 탭 {desk.tabSet.saved?.files.length}개를 저장했습니다.
+        </div>
+      )}
       {site && target && (
         <DropdownMenu
           open

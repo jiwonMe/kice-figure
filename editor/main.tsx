@@ -39,7 +39,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const { rows } = desk
   const [file, name] = useState(seed.title),
     [state, set] = useState<Frame>(seed.frame)
-  const memory = useRef<StageMemory>({}).current
+  const memory = useRef<StageMemory>({ ...seed.view }).current
   const loading = useRef<Promise<Drawing> | undefined>(undefined)
   const [tool, setTool] = useState<Tool>('select'),
     [preview, view] = useState(false)
@@ -491,7 +491,16 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   useImperativeHandle(tab.control, () => ({
     rename: name,
     exportJSON: saveJSON,
-    snapshot: () => ({ title: file, frame: state, reference }),
+    snapshot: () => ({
+      title: file,
+      frame: state,
+      reference,
+      view: { pan: memory.pan, zoom: memory.zoom, grid: memory.grid },
+    }),
+    persist: async () => {
+      const id = await drafts.persist()
+      if (id) return { id, view: { pan: memory.pan, zoom: memory.zoom, grid: memory.grid } }
+    },
     canClose: () => drafts.status !== 'failure' && drafts.status !== 'writing',
     ready: async () => {
       if (loading.current) await loading.current.catch(() => {})

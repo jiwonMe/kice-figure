@@ -93,6 +93,7 @@ type Session = {
   ref?: Reference
   pending: Promise<void>
   sequence: number
+  failed?: boolean
 }
 
 function librarySource(ref?: Reference) {
@@ -163,12 +164,16 @@ export function useLocalDrafts(content: Content | undefined, title: string, ref:
         s.id = meta.id
         s.revision = meta.revision
         s.fork = meta.fork
+        s.failed = false
         if (session.current === s && s.sequence === n) {
           identify(meta.id)
           show(meta.fork ? 'fork' : 'saved')
         }
       } catch {
-        if (session.current === s && s.sequence === n) show('failure')
+        if (session.current === s && s.sequence === n) {
+          s.failed = true
+          show('failure')
+        }
       }
     })
     return s.pending
@@ -193,6 +198,21 @@ export function useLocalDrafts(content: Content | undefined, title: string, ref:
     window.addEventListener('beforeunload', check)
     return () => window.removeEventListener('beforeunload', check)
   }, [status])
+  async function persist() {
+    const s = session.current
+    if (!s || !content) return
+    if (
+      !s.revision ||
+      s.failed ||
+      s.last.doc !== content.doc ||
+      s.last.hidden !== content.hidden ||
+      s.title !== title ||
+      librarySource(s.ref) !== librarySource(ref)
+    )
+      await save()
+    await s.pending
+    if (session.current === s && s.revision && !s.failed) return s.id
+  }
   function forget(id: string) {
     if (id === session.current?.id && content) start(content, title, ref)
   }
@@ -202,6 +222,7 @@ export function useLocalDrafts(content: Content | undefined, title: string, ref:
   return {
     start,
     current,
+    persist,
     status,
     save,
     forget,
