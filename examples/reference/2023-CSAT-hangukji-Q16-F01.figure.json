@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 763, "height": 402},
+  "description": "2023-CSAT-hangukji-Q16-F01 · 경기도 네 시의 서울 통근·통학 비율과 경지 면적 · 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "서울로의 통근·통학 비율과 경지 면적",
+      "x": 41.55,
+      "y": 251.94,
+      "width": 355.22,
+      "height": 210.37,
+      "fontSize": 21.8,
+      "strokeWidth": 1,
+      "categories": ["(가)", "(나)", "(다)", "(라)"],
+      "series": [
+        {"name": "서울로의 통근·통학 비율", "kind": "point", "values": [27.1, 24.52, 5.88, 1.78], "fill": "#000000", "radius": 4.4},
+        {
+          "name": "경지 면적",
+          "kind": "bar",
+          "values": [2.45, 0.4, 20.1, 14.6],
+          "fill": "#cbcbcb",
+          "strokeWidth": 1,
+          "axis": "right"
+        }
+      ],
+      "left": {
+        "max": 30,
+        "step": 5,
+        "labelGap": 6,
+        "tickLength": 0,
+        "title": {"text": "(%)", "dx": 3.63, "dy": 8.66, "fontSize": 20.65}
+      },
+      "barWidth": 28.0,
+      "grid": "left",
+      "gridWidth": 0.94,
+      "gridDash": [4, 2.3],
+      "categoryTicks": "between",
+      "categorySize": 24.3,
+      "categoryGap": 7.5,
+      "right": {
+        "max": 30,
+        "step": 5,
+        "labelGap": 6,
+        "tickLength": 0,
+        "title": {"text": "(천 ha)", "dx": -1.65, "dy": 7.76, "fontSize": 20.35}
+      },
+      "legend": {
+        "x": 12.6,
+        "y": 43.08,
+        "padding": 5.25,
+        "strokeWidth": 0.76,
+        "fontSize": 16.4,
+        "width": 329.67,
+        "swatchWidth": 21.13,
+        "swatchHeight": 13.74,
+        "rowHeight": 18.0,
+        "gap": 4.25,
+        "columns": 2
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "화성·성남·남양주·안성",
+      "x": 464,
+      "y": 5,
+      "width": 296,
+      "height": 295,
+      "level": "city",
+      "view": {"east": 956253.69, "north": 1956863.26, "km": 161.19741, "rotation": 0.3459},
+      "strokeWidth": 0.58,
+      "stroke": "#333333",
+      "fontSize": 24,
+      "regions": [
+        {"id": "41590", "fill": "#b2b2b2"},
+        {"id": "41130", "fill": "#b2b2b2"},
+        {"id": "41360", "fill": "#b2b2b2"},
+        {"id": "41550", "fill": "#b2b2b2"}
+      ],
+      "provinces": ["11", "28", "41"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 9, "y": 290, "km": 20, "fontSize": 18, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 2.4,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    },
+    {
+      "type": "text",
+      "name": "＊서울로의 통근·통학 비율은 각 지역의 통근",
+      "encode": {
+        "update": {
+          "x": {"value": 10.83},
+          "y": {"value": 340.15},
+          "text": {"value": "＊서울로의 통근·통학 비율은 각 지역의 통근·통학 인구에서"},
+          "fontSize": {"value": 17},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "서울로 통근·통학하는 인구가 차지하는 비율임",
+      "encode": {
+        "update": {
+          "x": {"value": 31.52},
+          "y": {"value": 360.4},
+          "text": {"value": "서울로 통근·통학하는 인구가 차지하는 비율임."},
+          "fontSize": {"value": 17},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 11},
+          "y": {"value": 382.8},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.75},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 444},
+          "y": {"value": 382.8},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.75},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

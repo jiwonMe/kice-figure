@@ -29,6 +29,8 @@ export interface KoreaMapMark {
   /** EPSG:5179 centre and ground distance across the frame. Omit for auto-fit. */
   view?: KoreaView;
   insets?: KoreaInset[];
+  /** Enclose the whole map, including the scale and insets. */
+  frameWidth?: number;
   /** Projected line simplification in page pixels, island area in square km. */
   detail?: number;
   islandMinKm2?: number;
@@ -148,6 +150,21 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
       },
     });
   }
+  if (m.frameWidth)
+    marks.push({
+      type: "rect",
+      encode: {
+        update: {
+          x: val(0),
+          y: val(0),
+          width: val(m.width),
+          height: val(m.height),
+          fill: val("transparent"),
+          stroke: val(m.stroke ?? "#111111"),
+          strokeWidth: val(m.frameWidth),
+        },
+      },
+    });
   if (m.scaleBar) labels.push(...scaleMarks(m.scaleBar, scale));
   return {
     type: "group",

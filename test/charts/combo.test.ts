@@ -146,6 +146,18 @@ test("multiline labels, series keys, units and printed values keep editable path
     assert(svg.includes("<svg") && !/NaN|Infinity/.test(svg));
   }
 });
+test("long renamed series stay inside an explicit legend and do not rescale the observations", () => {
+  const m = makeCombo(320, 210);
+  m.legend!.width = 50;
+  m.series[0].name = "연령층별 인구 구성 비율";
+  const before = comboLayout({...m, legend: undefined});
+  const {keys, traces} = comboLayout(m);
+  assert(keys && keys.width > 50 && keys.size >= m.fontSize! * 0.88 * 0.8);
+  assert.deepEqual(
+    traces.map((t) => t.samples),
+    before.traces.map((t) => t.samples),
+  );
+});
 test("inconsistent axes, shape, cell types and runaway tick counts give local errors", () => {
   const m = climate();
   assert.throws(() => comboLayout({...m, right: undefined}), /오른쪽/);

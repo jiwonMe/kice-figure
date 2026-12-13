@@ -23162,6 +23162,9 @@
             "labelGap": {
               "type": "number"
             },
+            "minLabelInset": {
+              "type": "number"
+            },
             "hideZero": {
               "type": "boolean"
             },
@@ -23293,6 +23296,9 @@
               "minimum": 0
             },
             "labelGap": {
+              "type": "number"
+            },
+            "minLabelInset": {
               "type": "number"
             },
             "hideZero": {
@@ -76545,6 +76551,10 @@
             "km"
           ]
         },
+        "frameWidth": {
+          "type": "number",
+          "minimum": 0
+        },
         "insets": {
           "type": "array",
           "maxItems": 3,
@@ -76558,6 +76568,9 @@
                   "dokdo",
                   "jeju"
                 ]
+              },
+              "mainIsland": {
+                "type": "boolean"
               },
               "x": {
                 "type": "number"

@@ -17,6 +17,8 @@ export interface ComboAxis {
   labels?: Record<string, string>;
   tickLength?: number;
   labelGap?: number;
+  /** Lift the first label to clear the horizontal unit. */
+  minLabelInset?: number;
   hideZero?: boolean;
   hidden?: boolean;
   title?: OffsetLabel;

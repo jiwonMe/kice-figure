@@ -372,6 +372,9 @@ export default {
     await choose(page, "기호 넣기");
     await input(page, "축척").check();
     await input(page, "제주도").check();
+    await input(page, "도곽선").check();
+    await input(page, "제주 본섬만").uncheck();
+    await input(page, "제주 본섬만").check();
     await wait();
     await result(page);
     const before = await get();
@@ -388,6 +391,8 @@ export default {
     assert.equal(m.regions[0].label, "(나)");
     assert.ok(m.regions[0].dx > 0 && m.regions[0].dy < 0 && m.regions[0].leader);
     assert.ok(m.insets[0].width < before.insets[0].width);
+    assert.equal(m.insets[0].mainIsland, true);
+    assert.equal(m.frameWidth,1);
     assert.ok(m.scaleBar.x > before.scaleBar.x);
     await shot("map-grips-korea");
     await drag(h("도곽 크기"), -44, -44);

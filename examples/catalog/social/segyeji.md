@@ -2,7 +2,7 @@
 
 # 세계지리
 
-[과목 목록](../../README.md) · 95 / 272개 편집 가능
+[과목 목록](../../README.md) · 96 / 272개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -97,6 +97,7 @@
 | 9월 | 7번 F01 | 누적 막대·구성비 띠 | 막대그래프 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-segyeji-Q07-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-segyeji-Q07-F01) | [JSON](../../reference/2024-SEP-segyeji-Q07-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/누적%20막대·구성비%20띠/대표_세계지리_2024-SEP-segyeji-Q07-F01.png) · [SVG](../../reference/2024-SEP-segyeji-Q07-F01.svg) |
 | 9월 | 10번 F01 | 위치점도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-segyeji-Q10-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-segyeji-Q10-F01) | [JSON](../../reference/2024-SEP-segyeji-Q10-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_세계지리_2024-SEP-segyeji-Q10-F01.png) |
 | 9월 | 15번 F01 | 행정구역·국가 식별도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-segyeji-Q15-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-segyeji-Q15-F01) | [JSON](../../reference/2024-SEP-segyeji-Q15-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2024-SEP-segyeji-Q15-F01.png) |
+| 9월 | 16번 F01 | 위치점도 | 세계 지도 · 복합 그래프 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-segyeji-Q16-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-segyeji-Q16-F01) | [JSON](../../reference/2024-SEP-segyeji-Q16-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_세계지리_2024-SEP-segyeji-Q16-F01.png) |
 | 9월 | 19번 F01 | 산점도·좌표 표지 | 좌표 그래프 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-segyeji-Q19-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-segyeji-Q19-F01) | [JSON](../../reference/2024-SEP-segyeji-Q19-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/산점도·좌표%20표지/대표_세계지리_2024-SEP-segyeji-Q19-F01.png) · [SVG](../../reference/2024-SEP-segyeji-Q19-F01.svg) |
 | 6월 | 10번 F01 | 누적 막대·구성비 띠 | 막대그래프 | [편집](https://kice-figure.vercel.app/?figure=2024-JUN-segyeji-Q10-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-JUN-segyeji-Q10-F01) | [JSON](../../reference/2024-JUN-segyeji-Q10-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/누적%20막대·구성비%20띠/대표_세계지리_2024-JUN-segyeji-Q10-F01.png) · [SVG](../../reference/2024-JUN-segyeji-Q10-F01.svg) |
 | 6월 | 11번 F01 | 두 변수 좌표의 변화 경로 | 좌표 그래프 · 표 | [편집](https://kice-figure.vercel.app/?figure=2024-JUN-segyeji-Q11-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-JUN-segyeji-Q11-F01) | [JSON](../../reference/2024-JUN-segyeji-Q11-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/두%20변수%20좌표의%20변화%20경로/대표_세계지리_2024-JUN-segyeji-Q11-F01.png) · [SVG](../../reference/2024-JUN-segyeji-Q11-F01.svg) |

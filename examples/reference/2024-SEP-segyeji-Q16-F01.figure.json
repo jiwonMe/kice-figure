@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 308},
+  "description": "2024-SEP-segyeji-Q16-F01 · 고위도 두 지점과 기후 그래프 · 원본에서 지점과 도곽을 판독하여 경위도로 환산했다. Natural Earth의 현대 해안선을 사용한 개략도이다.그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "고위도 두 지점과 기후 그래프",
+      "x": 8.8,
+      "y": 18.2,
+      "width": 278.3,
+      "height": 279.2,
+      "projection": "azimuthal",
+      "centralMeridian": -180.0,
+      "scale": 3.709912,
+      "equator": 139.3277,
+      "offsetX": 0.0166,
+      "centerLatitude": 90,
+      "clipAngle": 37.5,
+      "fontSize": 23.5,
+      "strokeWidth": 0.85,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {"label": "A", "dx": -37.0, "dy": -18.8, "radius": 3.65, "leader": true, "lon": -41.74689, "lat": 69.86674},
+        {"label": "B", "dx": -14.75, "dy": -30.83, "radius": 3.65, "leader": true, "lon": -159.95075, "lat": 69.88505},
+        {
+          "label": "0°",
+          "dx": 0.0,
+          "dy": 0.0,
+          "symbol": "none",
+          "fontSize": 17.6,
+          "labelAngle": 0,
+          "haloWidth": 0,
+          "lon": -3.56163,
+          "lat": 64.25487
+        }
+      ],
+      "grid": {"latitude": 15, "longitude": 30, "strokeWidth": 0.62, "stroke": "#2f2f2f"},
+      "borders": true,
+      "detail": 0.38,
+      "islandMinArea": 1
+    },
+    {
+      "type": "comboChart",
+      "name": "월평균 기온과 강수량 (가)",
+      "x": 363.71,
+      "y": 271.5,
+      "width": 130.4,
+      "height": 179.4,
+      "fontSize": 19.8,
+      "strokeWidth": 0.96,
+      "categories": ["1", "", "", "", "", "6", "", "", "", "", "", "12"],
+      "series": [
+        {
+          "name": "강수량",
+          "kind": "bar",
+          "values": [4, 5, 3, 4, 4, 11, 18, 24, 14, 13, 6, 6],
+          "fill": "#7e7e7e",
+          "strokeWidth": 0.64,
+          "axis": "right"
+        },
+        {
+          "name": "온도",
+          "kind": "line",
+          "values": [-27.5, -27.5, -26.4, -17.1, -8.7, 0.6, 4.7, 2.5, -1.8, -11.1, -20.1, -24],
+          "stroke": "#050505",
+          "strokeWidth": 2.12,
+          "interpolation": "smooth"
+        }
+      ],
+      "left": {
+        "max": 10,
+        "step": 20,
+        "labelGap": 3.2,
+        "min": -50,
+        "subdivisions": 2,
+        "labelOffset": 1,
+        "title": {"text": "온도\n(℃)", "dx": 7.84, "dy": -5.37, "fontSize": 18.8, "leading": 21.3}
+      },
+      "right": {
+        "max": 400,
+        "step": 200,
+        "subdivisions": 2,
+        "labelGap": 6,
+        "minLabelInset": 7,
+        "title": {"text": "강수량\n(mm)", "dx": 4.36, "dy": -5.37, "fontSize": 18.8, "leading": 21.3}
+      },
+      "categoryGap": 3.8,
+      "barWidth": 8.3,
+      "inset": 1.07,
+      "title": {"text": "(가)", "dx": -0.2, "dy": -41.61, "fontSize": 23.9},
+      "categoryTitle": {"text": "(월)", "dx": 5.18, "dy": 1.2, "fontSize": 19.4}
+    },
+    {
+      "type": "comboChart",
+      "name": "월평균 기온과 강수량 (나)",
+      "x": 591.04,
+      "y": 271.5,
+      "width": 130.4,
+      "height": 179.4,
+      "fontSize": 19.8,
+      "strokeWidth": 0.96,
+      "categories": ["1", "", "", "", "", "6", "", "", "", "", "", "12"],
+      "series": [
+        {
+          "name": "강수량",
+          "kind": "bar",
+          "values": [14, 8, 8, 7, 4, 3, 3, 11, 9, 14, 16, 27],
+          "fill": "#7e7e7e",
+          "strokeWidth": 0.64,
+          "axis": "right"
+        },
+        {
+          "name": "온도",
+          "kind": "line",
+          "values": [-43.5, -47, -39.6, -31.7, -21.6, -14.7, -11.6, -11.1, -11.2, -36.4, -42.7, -40.6],
+          "stroke": "#050505",
+          "strokeWidth": 2.12,
+          "interpolation": "smooth"
+        }
+      ],
+      "left": {
+        "max": 10,
+        "step": 20,
+        "labelGap": 3.2,
+        "min": -50,
+        "subdivisions": 2,
+        "labelOffset": 1,
+        "title": {"text": "온도\n(℃)", "dx": 7.84, "dy": -5.37, "fontSize": 18.8, "leading": 21.3}
+      },
+      "right": {
+        "max": 400,
+        "step": 200,
+        "subdivisions": 2,
+        "labelGap": 6,
+        "minLabelInset": 7,
+        "title": {"text": "강수량\n(mm)", "dx": 4.36, "dy": -5.37, "fontSize": 18.8, "leading": 21.3}
+      },
+      "categoryGap": 3.8,
+      "barWidth": 8.3,
+      "inset": 1.07,
+      "title": {"text": "(나)", "dx": -0.2, "dy": -41.61, "fontSize": 23.9},
+      "categoryTitle": {"text": "(월)", "dx": 5.18, "dy": 1.2, "fontSize": 19.4}
+    }
+  ]
+}

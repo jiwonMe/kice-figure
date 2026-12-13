@@ -1,0 +1,399 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 732, "height": 947},
+  "description": "2023-CSAT-hangukji-Q17-F01 · 화천·세종·거제의 5세별 인구 비율과 성비 · 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "화천·세종·거제",
+      "x": 393.5,
+      "y": 41.6,
+      "width": 329.70000000000005,
+      "height": 453.2,
+      "level": "city",
+      "view": {"east": 1019943.27, "north": 1821527.52, "km": 373.82773, "rotation": 0.4245},
+      "strokeWidth": 0.55,
+      "stroke": "#333333",
+      "fontSize": 26.2,
+      "regions": [
+        {
+          "id": "51790",
+          "fill": "#b2b2b2",
+          "label": "A",
+          "dx": 92.78,
+          "dy": -26.18,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        },
+        {
+          "id": "36110",
+          "fill": "#b2b2b2",
+          "label": "B",
+          "dx": -91.28,
+          "dy": 32.87,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        },
+        {
+          "id": "48310",
+          "fill": "#b2b2b2",
+          "label": "C",
+          "dx": 45.52,
+          "dy": -0.12,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        }
+      ],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "insets": [
+        {"area": "ulleung", "x": 303.9, "y": 93.4, "width": 25, "height": 25, "padding": 6.75},
+        {"area": "dokdo", "x": 314.65, "y": 118.4, "width": 14.25, "height": 14.25, "padding": 5.88},
+        {"area": "jeju", "x": 250.1, "y": 400.7, "width": 79.6, "height": 52.5, "padding": 5.75, "mainIsland": true}
+      ],
+      "detail": 0.22,
+      "islandMinKm2": 2.7,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true},
+      "frameWidth": 1.16
+    },
+    {
+      "type": "comboChart",
+      "name": "연령별 인구와 성비 (가)",
+      "x": 31.5,
+      "y": 222.43,
+      "width": 283.95,
+      "height": 180.63,
+      "fontSize": 14.5,
+      "strokeWidth": 1.06,
+      "categories": [
+        "0\n∼\n4",
+        "5\n∼\n9",
+        "10\n∼\n14",
+        "15\n∼\n19",
+        "20\n∼\n24",
+        "25\n∼\n29",
+        "30\n∼\n34",
+        "35\n∼\n39",
+        "40\n∼\n44",
+        "45\n∼\n49",
+        "50\n∼\n54",
+        "55\n∼\n59",
+        "60\n∼\n64",
+        "65\n∼\n69",
+        "70\n∼\n74",
+        "75\n∼\n79",
+        "80\n∼\n84",
+        "85\n∼\n89",
+        "90\n∼\n94",
+        "95\n∼\n99",
+        "100\n세\n\n이\n상"
+      ],
+      "series": [
+        {
+          "name": "인구",
+          "kind": "bar",
+          "values": [3.8, 3.9, 3.5, 3.45, 6.5, 8.85, 6.65, 5.5, 5.05, 6, 7.42, 8.63, 8.78, 6.3, 4.7, 5.12, 3.8, 1.56, 0.62, 0.18, 0.02],
+          "fill": "#7e7e7e",
+          "strokeWidth": 0
+        },
+        {
+          "name": "성비",
+          "kind": "line",
+          "values": [97, 104, 97, 103, 251, 232, 154, 119, 128, 115, 118, 115, 113, 110, 85, 74, 60, 49, 32, 73, 26],
+          "stroke": "#050505",
+          "strokeWidth": 1.94,
+          "axis": "right"
+        }
+      ],
+      "left": {"max": 12, "step": 2, "labelGap": 3.2, "title": {"text": "(%)", "dx": 0.89, "dy": 3.97, "fontSize": 15.5}},
+      "right": {"max": 300, "step": 50, "labelGap": 3.5},
+      "categorySize": 12,
+      "categoryLeading": 11.4,
+      "categoryGap": 3.2,
+      "tickSize": 14.3,
+      "barWidth": 6,
+      "inset": 0.59,
+      "title": {"text": "(가)", "dx": 0.0, "dy": -0.33, "fontSize": 24.5},
+      "legend": {
+        "x": 221.95,
+        "y": -169.63,
+        "padding": 3.7,
+        "strokeWidth": 0.72,
+        "fontSize": 13.9,
+        "width": 51,
+        "swatchWidth": 10.5,
+        "swatchHeight": 5.85,
+        "rowHeight": 16.8,
+        "gap": 4.4,
+        "columns": 1
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 8.6},
+          "y": {"value": 293.2},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.9},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 340.5},
+          "y": {"value": 293.2},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.9},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "comboChart",
+      "name": "연령별 인구와 성비 (나)",
+      "x": 31.5,
+      "y": 536.1,
+      "width": 283.95,
+      "height": 180.5,
+      "fontSize": 14.5,
+      "strokeWidth": 1.06,
+      "categories": [
+        "0\n∼\n4",
+        "5\n∼\n9",
+        "10\n∼\n14",
+        "15\n∼\n19",
+        "20\n∼\n24",
+        "25\n∼\n29",
+        "30\n∼\n34",
+        "35\n∼\n39",
+        "40\n∼\n44",
+        "45\n∼\n49",
+        "50\n∼\n54",
+        "55\n∼\n59",
+        "60\n∼\n64",
+        "65\n∼\n69",
+        "70\n∼\n74",
+        "75\n∼\n79",
+        "80\n∼\n84",
+        "85\n∼\n89",
+        "90\n∼\n94",
+        "95\n∼\n99",
+        "100\n세\n\n이\n상"
+      ],
+      "series": [
+        {
+          "name": "인구",
+          "kind": "bar",
+          "values": [4.5, 6.6, 5.88, 4.88, 4.78, 5.0, 6.4, 9.9, 9.8, 9.9, 8.7, 7.2, 6.5, 4.1, 2.5, 1.85, 1.25, 0.71, 0.29, 0.06, 0.02],
+          "fill": "#7e7e7e",
+          "strokeWidth": 0
+        },
+        {
+          "name": "성비",
+          "kind": "line",
+          "values": [109, 107, 107, 119, 158, 134, 125, 123, 125, 124, 123, 107, 111, 102, 103, 70, 51, 35, 21, 20, 20],
+          "stroke": "#050505",
+          "strokeWidth": 1.94,
+          "axis": "right"
+        }
+      ],
+      "left": {"max": 12, "step": 2, "labelGap": 3.2, "title": {"text": "(%)", "dx": 0.89, "dy": 3.97, "fontSize": 15.5}},
+      "right": {"max": 300, "step": 50, "labelGap": 3.5},
+      "categorySize": 12,
+      "categoryLeading": 11.4,
+      "categoryGap": 3.2,
+      "tickSize": 14.3,
+      "barWidth": 6,
+      "inset": 0.59,
+      "title": {"text": "(나)", "dx": 0.0, "dy": -0.32, "fontSize": 24.5},
+      "legend": {
+        "x": 221.95,
+        "y": -169.5,
+        "padding": 3.7,
+        "strokeWidth": 0.72,
+        "fontSize": 13.9,
+        "width": 51,
+        "swatchWidth": 10.5,
+        "swatchHeight": 5.85,
+        "rowHeight": 16.8,
+        "gap": 4.4,
+        "columns": 1
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 8.6},
+          "y": {"value": 610.3},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.9},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 340.5},
+          "y": {"value": 610.3},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.9},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "comboChart",
+      "name": "연령별 인구와 성비 (다)",
+      "x": 31.5,
+      "y": 855.1,
+      "width": 283.95,
+      "height": 180.65,
+      "fontSize": 14.5,
+      "strokeWidth": 1.06,
+      "categories": [
+        "0\n∼\n4",
+        "5\n∼\n9",
+        "10\n∼\n14",
+        "15\n∼\n19",
+        "20\n∼\n24",
+        "25\n∼\n29",
+        "30\n∼\n34",
+        "35\n∼\n39",
+        "40\n∼\n44",
+        "45\n∼\n49",
+        "50\n∼\n54",
+        "55\n∼\n59",
+        "60\n∼\n64",
+        "65\n∼\n69",
+        "70\n∼\n74",
+        "75\n∼\n79",
+        "80\n∼\n84",
+        "85\n∼\n89",
+        "90\n∼\n94",
+        "95\n∼\n99",
+        "100\n세\n\n이\n상"
+      ],
+      "series": [
+        {
+          "name": "인구",
+          "kind": "bar",
+          "values": [5.9, 7.3, 6.62, 5.4, 6.15, 6.02, 7.4, 9.91, 10, 8.9, 6.82, 5.71, 4.95, 3.31, 2.26, 1.68, 1.22, 0.71, 0.24, 0.1, 0.01],
+          "fill": "#7e7e7e",
+          "strokeWidth": 0
+        },
+        {
+          "name": "성비",
+          "kind": "line",
+          "values": [105, 106, 102, 100, 115, 109, 99, 97, 100, 111, 110, 106, 101, 98, 94, 78, 61, 43, 32, 26, 16],
+          "stroke": "#050505",
+          "strokeWidth": 1.94,
+          "axis": "right"
+        }
+      ],
+      "left": {"max": 12, "step": 2, "labelGap": 3.2, "title": {"text": "(%)", "dx": 0.89, "dy": 3.98, "fontSize": 15.5}},
+      "right": {"max": 300, "step": 50, "labelGap": 3.5},
+      "categorySize": 12,
+      "categoryLeading": 11.4,
+      "categoryGap": 3.2,
+      "tickSize": 14.3,
+      "barWidth": 6,
+      "inset": 0.59,
+      "title": {"text": "(다)", "dx": 0.0, "dy": -0.32, "fontSize": 24.5},
+      "legend": {
+        "x": 221.95,
+        "y": -169.65,
+        "padding": 3.7,
+        "strokeWidth": 0.72,
+        "fontSize": 13.9,
+        "width": 51,
+        "swatchWidth": 10.5,
+        "swatchHeight": 5.85,
+        "rowHeight": 16.8,
+        "gap": 4.4,
+        "columns": 1
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 8.6},
+          "y": {"value": 928.3},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.9},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 340.5},
+          "y": {"value": 928.3},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.9},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "table",
+      "name": "세 지역의 기호 선택지",
+      "x": 384,
+      "y": 614.5,
+      "columns": [{"width": 40.0}, {"width": 90.0}, {"width": 122.0}, {"width": 91.0}],
+      "rows": [
+        {
+          "height": 47.5,
+          "cells": [
+            "",
+            {"text": "(가)", "answerLine": {"inset": 15.6, "dy": 21.6, "strokeWidth": 1.8}},
+            {"text": "(나)", "answerLine": {"inset": 31.6, "dy": 21.6, "strokeWidth": 1.8}},
+            {"text": "(다)", "answerLine": {"inset": 15.8, "dy": 21.6, "strokeWidth": 1.8}}
+          ]
+        },
+        {"height": 47.1, "cells": [{"text": "①", "fontSize": 26}, "A", "B", "C"]},
+        {"height": 43.0, "cells": [{"text": "②", "fontSize": 26}, "A", "C", "B"]},
+        {"height": 43.1, "cells": [{"text": "③", "fontSize": 26}, "B", "A", "C"]},
+        {"height": 43.1, "cells": [{"text": "④", "fontSize": 26}, "B", "C", "A"]},
+        {"height": 43.1, "cells": [{"text": "⑤", "fontSize": 26}, "C", "B", "A"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0,
+      "fontSize": 28.8,
+      "padding": 3,
+      "fit": true
+    }
+  ]
+}

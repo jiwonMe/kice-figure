@@ -29,6 +29,7 @@ const axis = object(
     },
     tickLength: zero,
     labelGap: number,
+    minLabelInset: number,
     hideZero: flag,
     hidden: flag,
     title: offsetLabel,

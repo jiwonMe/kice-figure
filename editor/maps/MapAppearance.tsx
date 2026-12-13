@@ -27,12 +27,20 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
         const height = mapRound((big ? 0.155 : 0.14) * a)
         const x = mapRound(m.width - width - 0.035 * a)
         const y = mapRound(big ? m.height - height - 0.035 * a : (area === 'ulleung' ? 0.035 : 0.195) * a)
-        kept.push({ area, x, y, width, height })
+        kept.push({
+          area,
+          x,
+          y,
+          width,
+          height,
+          ...(big ? { mainIsland: true, padding: mapRound(height * 0.13) } : {}),
+        })
       }
       s.feature('inset')
     }
     s.change(composeKorea({ ...m, insets: kept }))
   }
+  const island = m.insets?.find((q) => q.area === 'jeju')
   const bar = m.scaleBar
   return (
     <>
@@ -54,6 +62,20 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
           >
             시도 경계
           </Toggle>
+        )}
+      </div>
+      <div className="ms-row">
+        <Toggle checked={!!m.frameWidth} change={(on) => change({ frameWidth: on ? 1 : undefined })}>
+          도곽선
+        </Toggle>
+        {!!m.frameWidth && (
+          <Measure
+            name="도곽선 굵기"
+            value={m.frameWidth}
+            min={0.1}
+            max={10}
+            onChange={(frameWidth, k) => change({ frameWidth }, k)}
+          />
         )}
       </div>
       {m.outline && (
@@ -125,6 +147,27 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
               </Toggle>
             )}
           </div>
+          {island && (
+            <div className="ms-row">
+              <Toggle
+                checked={!!island.mainIsland}
+                change={(mainIsland) =>
+                  change({ insets: m.insets?.map((q) => (q === island ? { ...q, mainIsland } : q)) })
+                }
+              >
+                제주 본섬만
+              </Toggle>
+              <Measure
+                name="제주 삽도 여백"
+                value={island.padding ?? Math.min(island.width, island.height) * 0.24}
+                min={0}
+                max={Math.min(island.width, island.height) * 0.48}
+                onChange={(padding, k) =>
+                  change({ insets: m.insets?.map((q) => (q === island ? { ...q, padding } : q)) }, k)
+                }
+              />
+            </div>
+          )}
           {!!m.insets?.length && (
             <small>
               {m.insets.map((q) => insetTitle[q.area]).join(' · ')}의 테두리를 끌어 위치와 크기를 조절하세요.

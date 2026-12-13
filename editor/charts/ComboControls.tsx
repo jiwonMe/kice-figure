@@ -99,6 +99,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
         )}
         {num([side, 'tickLength'], '눈금 길이', fs * 0.34, 0, 200)}
         {num([side, 'labelGap'], '글자 간격', fs * 0.18, -100, 200)}
+        {num([side, 'minLabelInset'], '최솟값 글자 올리기', 0, -100, 200)}
         {toggle([side, 'hideZero'], '0 표기 숨기기')}
         {toggle([side, 'hidden'], '이 축 숨기기')}
         <OffsetFields fields={fields} p={[side, 'title']} label="축 제목" value={axis.title} fs={fs} />

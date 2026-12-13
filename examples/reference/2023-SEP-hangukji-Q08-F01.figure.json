@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 707, "height": 407},
+  "description": "2023-SEP-hangukji-Q08-F01 · 충남·전남·경남의 시군 규모별 인구 비율 · 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "연령층별 인구 비율",
+      "x": 87.08,
+      "y": 262.65,
+      "width": 325.42,
+      "height": 193.25,
+      "fontSize": 21.5,
+      "strokeWidth": 0.98,
+      "categories": ["(가)", "(나)", "(다)"],
+      "series": [
+        {"name": "100만 명 이상 시 지역", "kind": "bar", "values": [31, 0, 0], "fill": "#000000", "strokeWidth": 0.7},
+        {
+          "name": "50만~100만 명 미만 시 지역",
+          "kind": "bar",
+          "values": [16.4, 31.4, 0],
+          "fill": "#ffffff",
+          "strokeWidth": 0.7,
+          "pattern": {"kind": "hatch", "spacing": 6.3, "size": 1.24, "angle": 45}
+        },
+        {"name": "20만~50만 명 미만 시 지역", "kind": "bar", "values": [28.2, 15.6, 43.1], "fill": "#7e7e7e", "strokeWidth": 0.7},
+        {"name": "20만 명 미만 시 지역", "kind": "bar", "values": [10.6, 32.5, 14.3], "fill": "#d6d6d6", "strokeWidth": 0.7},
+        {"name": "군(郡) 지역", "kind": "bar", "values": [13.8, 20.5, 42.6], "fill": "#ffffff", "strokeWidth": 0.7}
+      ],
+      "left": {"max": 100, "step": 20, "labelGap": 3.2, "title": {"text": "(%)", "dx": -0.65, "dy": 9.9, "fontSize": 18.35}},
+      "stacked": true,
+      "barWidth": 44.05,
+      "grid": "left",
+      "gridWidth": 0.98,
+      "gridDash": [4, 2.4],
+      "categoryTicks": "between",
+      "categoryGap": 3.75,
+      "categorySize": 24.8,
+      "inset": 0.5,
+      "title": {"text": "〈인구 규모에 따른 시·군 지역 인구 비율〉", "dx": 0.67, "dy": -12.67, "fontSize": 20.3},
+      "legend": {
+        "x": -72.8,
+        "y": 33.35,
+        "padding": 6.6,
+        "strokeWidth": 1.05,
+        "fontSize": 15.56,
+        "width": 438.17,
+        "swatchWidth": 14.35,
+        "swatchHeight": 14.35,
+        "rowHeight": 21.09,
+        "gap": 4.21,
+        "columns": 2
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "충청남도·전라남도·경상남도",
+      "x": 468.38,
+      "y": 65.54,
+      "width": 227.34000000000003,
+      "height": 307.09999999999997,
+      "level": "province",
+      "view": {"east": 1029199.66, "north": 1754652.79, "km": 472.31983, "rotation": 0.014},
+      "strokeWidth": 0.77,
+      "stroke": "#0f0f0f",
+      "fontSize": 24,
+      "regions": [{"id": "44", "fill": "#b2b2b2"}, {"id": "46", "fill": "#b2b2b2"}, {"id": "48", "fill": "#b2b2b2"}],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "insets": [
+        {"area": "ulleung", "x": 202.52, "y": 46.66, "width": 20.6, "height": 20.6, "padding": 5.56},
+        {"area": "dokdo", "x": 211.38, "y": 67.26, "width": 11.74, "height": 11.74, "padding": 4.84}
+      ],
+      "detail": 0.22,
+      "islandMinKm2": 9.06,
+      "frameWidth": 1.03
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 13.25},
+          "y": {"value": 385.3},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 16.84},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 453.05},
+          "y": {"value": 385.3},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 16.84},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

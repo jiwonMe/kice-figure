@@ -84,12 +84,14 @@ export function mapDefinitions() {
         uniqueItems: true,
       },
       view: object({east: number, north: number, km: positive, rotation: number}, ["east", "north", "km"]),
+      frameWidth: nonnegative,
       insets: {
         type: "array",
         maxItems: 3,
         items: object(
           {
             area: {enum: ["ulleung", "dokdo", "jeju"]},
+            mainIsland: {type: "boolean"},
             x: number,
             y: number,
             width: positive,

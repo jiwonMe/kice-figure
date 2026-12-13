@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 715, "height": 435},
+  "description": "2023-CSAT-hangukji-Q19-F01 · 영남 세 지역의 외국인 주민 구성 · 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "연령층별 인구 비율",
+      "x": 45.86,
+      "y": 281.27,
+      "width": 353.88,
+      "height": 237.24,
+      "fontSize": 21.5,
+      "strokeWidth": 1.06,
+      "categories": ["(가)", "(나)", "(다)"],
+      "series": [
+        {"name": "외국인 근로자", "kind": "bar", "values": [16.3, 17.3, 30.7], "fill": "#7e7e7e", "strokeWidth": 0.7},
+        {
+          "name": "결혼 이민자",
+          "kind": "bar",
+          "values": [5.8, 31.3, 14.6],
+          "fill": "#ffffff",
+          "strokeWidth": 0.7,
+          "pattern": {"kind": "hatch", "spacing": 6.1, "size": 1.54, "angle": 45}
+        },
+        {"name": "유학생", "kind": "bar", "values": [38.1, 0, 4.8], "fill": "#cccccc", "strokeWidth": 0.7},
+        {"name": "기타", "kind": "bar", "values": [39.8, 51.4, 49.9], "fill": "#ffffff", "strokeWidth": 0.7}
+      ],
+      "left": {
+        "max": 100,
+        "step": 20,
+        "labelGap": 3.2,
+        "tickLength": 0,
+        "title": {"text": "(%)", "dx": -2.23, "dy": 10.9, "fontSize": 21.1}
+      },
+      "stacked": true,
+      "barWidth": 38.9,
+      "grid": "left",
+      "gridWidth": 0.98,
+      "gridDash": [4, 2.4],
+      "categoryTicks": "between",
+      "categoryGap": 3.75,
+      "categorySize": 24.8,
+      "inset": 0.653,
+      "title": {"text": "〈유형별 외국인 주민 구성〉", "dx": -0.45, "dy": 7.87, "fontSize": 18.64},
+      "legend": {
+        "x": -0.03,
+        "y": 44.72,
+        "padding": 5.67,
+        "strokeWidth": 1.12,
+        "fontSize": 15.25,
+        "width": 353.95,
+        "swatchWidth": 15.1,
+        "swatchHeight": 15.1,
+        "rowHeight": 28.19,
+        "gap": 3.7,
+        "columns": 4
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "경산·봉화·창원",
+      "x": 455,
+      "y": 33,
+      "width": 256,
+      "height": 315,
+      "level": "city",
+      "view": {"east": 1109495.37, "north": 1767323.97, "km": 244.85169, "rotation": 0.0766},
+      "strokeWidth": 0.58,
+      "stroke": "#333333",
+      "fontSize": 24,
+      "regions": [{"id": "47290", "fill": "#b2b2b2"}, {"id": "47920", "fill": "#b2b2b2"}, {"id": "48120", "fill": "#b2b2b2"}],
+      "provinces": ["26", "27", "31", "47", "48"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 168.60000000000002, "y": 301, "km": 50, "fontSize": 16.4, "strokeWidth": 1.69},
+      "insets": [
+        {"area": "ulleung", "x": 221.1, "y": 14.5, "width": 31.1, "height": 31.1, "padding": 8.4},
+        {"area": "dokdo", "x": 234.47, "y": 45.6, "width": 17.73, "height": 17.73, "padding": 7.31}
+      ],
+      "detail": 0.22,
+      "islandMinKm2": 1.92,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    },
+    {
+      "type": "text",
+      "name": "＊외국인 주민은 한국 국적을 가지지 않은 자",
+      "encode": {
+        "update": {
+          "x": {"value": 11},
+          "y": {"value": 394.48},
+          "text": {"value": "＊외국인 주민은 한국 국적을 가지지 않은 자만 해당함."},
+          "fontSize": {"value": 16.1},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 10},
+          "y": {"value": 415.7},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.4},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 398},
+          "y": {"value": 415.7},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.4},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

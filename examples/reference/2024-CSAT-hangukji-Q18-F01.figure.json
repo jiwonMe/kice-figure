@@ -1,0 +1,200 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 497},
+  "description": "2024-CSAT-hangukji-Q18-F01 · 수도권 주택 수와 통근·통학 지역별 인구 · 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "건축 연도별 주택 수",
+      "x": 55.94,
+      "y": 173.51,
+      "width": 349.13,
+      "height": 130.34,
+      "fontSize": 20.6,
+      "strokeWidth": 1,
+      "categories": ["1990~1999", "2000~2009", "2010~2019"],
+      "series": [
+        {"name": "(가)", "kind": "bar", "values": [18, 57, 62], "fill": "#ffffff", "strokeWidth": 0.7},
+        {
+          "name": "(나)",
+          "kind": "bar",
+          "values": [64, 167, 104],
+          "fill": "#ffffff",
+          "strokeWidth": 0.7,
+          "pattern": {"kind": "hatch", "spacing": 5.02, "size": 1.15, "angle": -45}
+        },
+        {"name": "(다)", "kind": "bar", "values": [6, 5, 9], "fill": "#646464", "strokeWidth": 0.7},
+        {"name": "(라)", "kind": "bar", "values": [134, 55, 46], "fill": "#b0b0b0", "strokeWidth": 0.7}
+      ],
+      "left": {"max": 200, "step": 50, "labelGap": 3.2, "title": {"text": "(천 호)", "dx": -4.45, "dy": 6.64, "fontSize": 17.55}},
+      "categorySize": 16.2,
+      "categoryGap": 3.17,
+      "barWidth": 18.71,
+      "barGap": 0,
+      "grid": "left",
+      "gridWidth": 0.84,
+      "gridDash": [4, 2.4],
+      "categoryTicks": "between",
+      "title": {"text": "〈건축 연도별 주택 수〉", "dx": -0.41, "dy": 7.58, "fontSize": 21.26},
+      "categoryTitle": {"text": "(년)", "dx": -28.01, "dy": 0.82, "fontSize": 15.8},
+      "legend": {
+        "x": 20.06,
+        "y": 23.49,
+        "padding": 0,
+        "strokeWidth": 0.95,
+        "fontSize": 21.4,
+        "width": 306.7,
+        "swatchWidth": 21,
+        "swatchHeight": 21,
+        "rowHeight": 27.7,
+        "gap": 6.26,
+        "columns": 4,
+        "frame": false
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 9.42},
+          "y": {"value": 235.1},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.8},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 403.42},
+          "y": {"value": 235.1},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.8},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "〈통근·통학지별 인구 비율〉",
+      "encode": {
+        "update": {
+          "x": {"value": 207.67},
+          "y": {"value": 283.1},
+          "text": {"value": "〈통근·통학지별 인구 비율〉"},
+          "fontSize": {"value": 20.82},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(단위: %)",
+      "encode": {
+        "update": {
+          "x": {"value": 404.7},
+          "y": {"value": 305.5},
+          "text": {"value": "(단위: %)"},
+          "fontSize": {"value": 17.75},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "table",
+      "name": "통근·통학지별 인구 비율",
+      "x": 9.22,
+      "y": 318.68,
+      "columns": [{"width": 66.1}, {"width": 109.81}, {"width": 110.06}, {"width": 109.98}],
+      "rows": [
+        {
+          "height": 29.4,
+          "cells": [
+            {"text": "지역", "fill": "#d6d6d6"},
+            {"text": "지역 내", "fill": "#d6d6d6"},
+            {"text": "서울", "fill": "#d6d6d6"},
+            {"text": "기타", "fill": "#d6d6d6"}
+          ]
+        },
+        {"height": 28.74, "cells": ["(가)", "70.9", "12.0", "17.1"]},
+        {"height": 29.65, "cells": ["(나)", "56.8", "15.7", "27.5"]},
+        {"height": 29.48, "cells": ["(다)", "83.4", "6.4", "10.2"]},
+        {"height": 29.77, "cells": ["(라)", "60.1", "24.5", "15.4"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0.95,
+      "fontSize": 20.4,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 9.42},
+          "y": {"value": 478.7},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.8},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 403.42},
+          "y": {"value": 478.7},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.8},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "파주·가평·성남·용인",
+      "x": 435,
+      "y": 62,
+      "width": 336,
+      "height": 371,
+      "level": "city",
+      "view": {"east": 956223.98, "north": 1947632.96, "km": 155.88216, "rotation": 0.8353},
+      "strokeWidth": 0.58,
+      "stroke": "#333333",
+      "fontSize": 24,
+      "regions": [
+        {"id": "41480", "fill": "#b2b2b2"},
+        {"id": "41820", "fill": "#b2b2b2"},
+        {"id": "41130", "fill": "#b2b2b2"},
+        {"id": "41460", "fill": "#b2b2b2"}
+      ],
+      "provinces": ["11", "28", "41"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 242, "y": 363, "km": 20, "fontSize": 17.4, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 2.6,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    }
+  ]
+}

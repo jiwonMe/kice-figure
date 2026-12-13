@@ -22,6 +22,21 @@ import {inBox, dragMap} from "../../src/maps/map-drag.js";
 import {legendBox, scaleBox} from "../../src/maps/map-labels.js";
 import {regionFill} from "../../src/maps/map-regions.js";
 const korea: KoreaMapMark = {type: "koreaMap", x: 0, y: 0, width: 340, height: 300, level: "city", fontSize: 14};
+test("the Jeju inset may fit the main island while preserving both cities, map scale and print borders", () => {
+  const box = {area: "jeju" as const, width: 80, height: 50, x: 251, y: 238, padding: 5};
+  const full = {...korea, frameWidth: 1.25, insets: [box]};
+  const main = {...full, insets: [{...box, mainIsland: true}]};
+  const simple = koreaLayout(main),
+    original = koreaLayout(full);
+  const jeju = (map: typeof simple) => map.paths.filter((r) => r.id.startsWith("50"));
+  assert.equal(jeju(simple).length, 2);
+  assert(jeju(simple).every((p) => p.x > box.x && p.y > box.y && p.x < 331 && p.y < 288));
+  assert(jeju(simple).every((p) => p.d.split("M").length === 2));
+  assert(jeju(original).some((p) => p.d.split("M").length > 2));
+  assert.deepEqual(simple.view, original.view);
+  assert.equal(scaleMap(main, 2).frameWidth, 2.5);
+  assert.equal(koreaMap(main).marks!.filter((q) => q.type === "rect").length, 2);
+});
 const world: WorldMapMark = {
   type: "worldMap",
   x: 0,

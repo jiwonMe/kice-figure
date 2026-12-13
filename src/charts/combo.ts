@@ -63,7 +63,7 @@ export function comboChart(m: Chart) {
       if (t.label)
         p.text(
           x + sign * (axis.labelGap ?? fs * 0.18),
-          t.y,
+          t.y - (t.value === scale.min ? (axis.minLabelInset ?? 0) : 0),
           t.label,
           {
             fontSize: tickSize,

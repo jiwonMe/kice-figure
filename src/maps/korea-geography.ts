@@ -85,6 +85,8 @@ export type KoreaInset = {
   width: number;
   height: number;
   padding?: number;
+  /** Limit a Jeju inset to the main island so remote groups do not shrink it. */
+  mainIsland?: boolean;
 };
 export const insetTitle = {ulleung: "울릉도", dokdo: "독도", jeju: "제주도"};
 export type KoreaPath = {id: string; name: string; x: number; y: number; d: string};
@@ -201,7 +203,15 @@ function project(m: KoreaMapMark) {
   }
   draw(transform, main);
   for (const b of insets) {
-    const q = parts(b.area);
+    const selected = parts(b.area);
+    const q =
+      b.area === "jeju" && b.mainIsland
+        ? selected.map((r) => {
+            const part = simplifyIslands(r, Infinity);
+            const [cx, cy] = geoPath().centroid(part.geometry);
+            return {...part, cx, cy};
+          })
+        : selected;
     if (!q.length) throw Error("현재 지도에 " + insetTitle[b.area] + " 경계가 없습니다.");
     const inset = geoIdentity().reflectY(true);
     const pad = Math.min(
