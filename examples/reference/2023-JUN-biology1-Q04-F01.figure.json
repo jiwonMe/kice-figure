@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 387, "height": 267},
+  "description": "2023-JUN-biology1-Q04-F01 · 구간별 직선·운동 그래프 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 59.87,
+      "y": 225.49,
+      "xAxis": {"max": 267.37, "unit": 1, "title": {"text": "시기", "dx": -21.5, "dy": 19.7, "fontSize": 23.22}},
+      "yAxis": {
+        "max": 4.957,
+        "unit": 40.94,
+        "ticks": [
+          {"at": 2, "label": {"text": "2", "dx": -11.2, "dy": 0}, "length": 8.77, "side": "positive"},
+          {"at": 4, "label": {"text": "4", "dx": -11.2, "dy": 0}, "length": 8.77, "side": "positive"}
+        ]
+      },
+      "series": [
+        {
+          "id": "DNA",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 2},
+            {"x": 70.31, "y": 2},
+            {"x": 134.07, "y": 4},
+            {"x": 201.64, "y": 4},
+            {"x": 201.64, "y": 2},
+            {"x": 253.18, "y": 2}
+          ],
+          "strokeWidth": 2.49
+        }
+      ],
+      "origin": {"text": "0", "dx": -11.49, "dy": 1.2},
+      "grid": {
+        "left": 0,
+        "right": 257,
+        "bottom": 0,
+        "top": 4.539,
+        "rows": [],
+        "columns": [23.71, 59.47, 134.07, 201.64],
+        "strokeWidth": 0.83
+      },
+      "annotations": [
+        {"x": -36.83, "y": -192.38, "text": "D", "fontSize": 25.8},
+        {"x": -36.83, "y": -168.38, "text": "N", "fontSize": 25.8},
+        {"x": -36.83, "y": -144.38, "text": "A", "fontSize": 25.8},
+        {"x": -37.03, "y": -88.58, "text": "상\n대\n량", "fontSize": 21.49}
+      ],
+      "guides": [
+        {
+          "from": {"x": 23.71, "y": -185.93},
+          "to": {"x": 59.47, "y": -185.93},
+          "label": "Ⅰ",
+          "dy": -14,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": -185.93,
+          "axis": "x",
+          "extension": 6.4,
+          "headSize": 10
+        },
+        {
+          "from": {"x": 134.07, "y": -185.93},
+          "to": {"x": 201.64, "y": -185.93},
+          "label": "Ⅱ",
+          "dy": -14,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": -185.93,
+          "axis": "x",
+          "extension": 6.4,
+          "headSize": 10
+        }
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 720, "height": 255},
+  "description": "2026-JUN-chem1-Q03-F01 · 반응 전후 상태쌍 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 93.8,
+          "y": 10.4,
+          "width": 218.7,
+          "height": 194.0,
+          "chambers": [
+            {"text": ""},
+            {"text": "C_3H_6O(*g*)\t*x* g\nO_2(*g*)\t1 mol\n*V*_1 L", "dy": 7, "lineHeight": 36, "columnWidth": 197}
+          ],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.239175, "thickness": 6.6, "label": {"text": "피스톤", "along": 0.18, "dx": -52, "dy": -30}}],
+          "caption": "반응 전",
+          "captionGap": 25.6,
+          "captionSize": 23,
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 491,
+          "y": 10.4,
+          "width": 218.7,
+          "height": 194.0,
+          "chambers": [
+            {"text": ""},
+            {"text": "CO_2(*g*)\t\nH_2O(*g*)\t0.6 mol\nO_2(*g*)\t*y* g\n*V*_2 L", "lineHeight": 36, "columnWidth": 196}
+          ],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.119588, "thickness": 6.7}],
+          "caption": "반응 후",
+          "captionGap": 25.6,
+          "captionSize": 23,
+          "id": "B"
+        }
+      ],
+      "links": [{"kind": "arrow", "from": "A", "to": "B", "gap": 27}]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 297, "height": 363},
+  "description": "2027-CSAT-earth2-Q14-F01 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.45,
+      "fontSize": 26,
+      "orbits": [
+        {"id": "o", "cx": 150.5, "cy": 145.9, "rx": 129.4, "arrows": [{"angle": 220, "size": 13}], "clockwise": true},
+        {"id": "b", "cx": 150.5, "cy": 145.9, "rx": 64.6, "arrows": [{"angle": 215, "size": 12}], "clockwise": true},
+        {"id": "c", "cx": 150.5, "cy": 145.9, "rx": 32.4, "arrows": [{"angle": 205, "size": 11}], "clockwise": true}
+      ],
+      "bodies": [
+        {"id": "G", "at": {"orbit": "o", "angle": "center"}, "radius": 4.1},
+        {"id": "A", "at": {"orbit": "o", "angle": 151.2}, "radius": 4.2, "label": "A", "dx": -16, "dy": -2},
+        {"id": "B", "at": {"orbit": "o", "angle": 59}, "radius": 4.2, "label": "B", "dx": 18, "dy": -7},
+        {"id": "C", "at": {"orbit": "b", "angle": 76}, "radius": 4.2, "label": "C", "dx": 11, "dy": -13},
+        {"id": "D", "at": {"orbit": "c", "angle": 315}, "radius": 4.2, "label": "D", "dx": 12, "dy": 17}
+      ],
+      "guides": [
+        {"from": "G", "to": "A", "dash": [4, 3]},
+        {"from": "G", "to": "C", "dash": [4, 3]},
+        {"from": "G", "to": "D", "dash": [4, 3]},
+        {"from": "A", "to": "G", "strokeWidth": 1, "label": "4 kpc", "fontSize": 26, "dx": -17, "dy": 5, "bend": 18},
+        {"from": "G", "to": "C", "strokeWidth": 1, "label": "2 kpc", "fontSize": 26, "dx": 34, "dy": -6, "bend": 9},
+        {"from": "G", "to": "D", "strokeWidth": 0.9, "bend": 7}
+      ],
+      "annotations": [
+        {"x": 130, "y": 232, "text": "1 kpc", "fontSize": 25.8},
+        {"kind": "line", "x": 131, "y": 220, "x2": 155.8, "y2": 162.5, "strokeWidth": 1},
+        {"x": 150.5, "y": 341, "text": "(가)", "fontSize": 28}
+      ]
+    }
+  ]
+}

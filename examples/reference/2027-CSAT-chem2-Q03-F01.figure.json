@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 294, "height": 378},
+  "description": "2027-CSAT-chem2-Q03-F01 · 지정 평면·단면 투영 · (가) 금속 M 결정의 단위 세포 안에서 한 변이 a/2인 정육면체 A와 정사각형 단면 B를 음영으로 표시한 모형.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "crystalCell",
+      "x": 14.4,
+      "y": 43.49,
+      "a": {"x": 105.73, "y": 42.77},
+      "b": {"x": 0, "y": 184.98},
+      "c": {"x": 159.21, "y": -28.23},
+      "dimensions": [
+        {
+          "from": [0,1,0],
+          "to": [0.5,1,0],
+          "offset": 16.4,
+          "extension": 8.5,
+          "gap": 3,
+          "strokeWidth": 0.88,
+          "headSize": 10.77,
+          "label": {"text": "\\frac{*a*}{2}", "dx": 3, "dy": 21, "fontSize": 27.132}
+        },
+        {
+          "from": [1,1,0],
+          "to": [1,1,1],
+          "offset": 13.55,
+          "extension": 8.5,
+          "gap": 3,
+          "strokeWidth": 0.88,
+          "headSize": 11.57,
+          "label": {"text": "*a*", "dx": -3, "dy": 7.7, "fontSize": 27.664}
+        }
+      ],
+      "labels": [
+        {"at": [0.54,0.68,0.05], "text": "A", "dx": -38.1, "dy": -8.79, "leader": true, "fontSize": 28.728},
+        {"at": [0.54,0.33,0.05], "text": "B", "dx": -38.1, "dy": -12.95, "leader": true, "fontSize": 28.728},
+        {"at": [0.58,1,0.38], "text": "(가)", "dx": 11.77, "dy": 110.23, "fontSize": 28.728}
+      ],
+      "sections": [
+        {"points": [[0.5,0,0],[0.5,0,1],[0.5,1,1],[0.5,1,0]], "fill": "#e5e5e5", "strokeWidth": 0.84},
+        {"points": [[0.5,0.5,0],[0.5,0.5,0.5],[1,0.5,0.5],[1,1,0.5],[1,1,0],[0.5,1,0]], "fill": "#ccc", "strokeWidth": 0.82},
+        {"points": [[0.5,0.5,0],[1,0.5,0]], "strokeWidth": 0.91},
+        {"points": [[1,0.5,0],[1,0.5,0.5]], "strokeWidth": 0.9},
+        {"points": [[0.5,0.5,0.5],[0.5,1,0.5]], "strokeWidth": 0.85, "dash": [4.4,3.22]},
+        {"points": [[0.5,1,0.5],[0.5,1,0]], "strokeWidth": 0.85, "dash": [4.4,3.22]},
+        {"points": [[0.5,1,0.5],[1,1,0.5]], "strokeWidth": 0.85, "dash": [4.4,3.22]}
+      ],
+      "strokeWidth": 1.47,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.93,
+      "dash": [2.51,2.77]
+    }
+  ]
+}

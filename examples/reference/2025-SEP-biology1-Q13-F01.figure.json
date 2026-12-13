@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 198, "height": 174},
+  "description": "2025-SEP-biology1-Q13-F01 · 핵형·염색체 배열 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 86.072,
+      "y": 86.738,
+      "cell": {"rx": 76.178, "strokeWidth": 1.552},
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 8.91,
+          "fill": "#ccc",
+          "x": -46.492,
+          "y": -0.118,
+          "arms": [
+            {"x": -5.71, "y": -26.71, "bend": 0.42},
+            {"x": 12.67, "y": -23.65, "bend": 0.56},
+            {"x": -13.57, "y": 23.61, "bend": 0.76},
+            {"x": 5.86, "y": 27.43, "bend": 0.49}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.12,
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 8.91,
+          "fill": "#ccc",
+          "x": 48.158,
+          "y": 1.572,
+          "arms": [
+            {"x": -5.71, "y": -26.71, "bend": 0.42},
+            {"x": 12.67, "y": -23.65, "bend": 0.56},
+            {"x": -13.57, "y": 23.61, "bend": 0.76},
+            {"x": 5.86, "y": 27.43, "bend": 0.49}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.12,
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 3.94,
+          "fill": "#303030",
+          "x": -13.372,
+          "y": 27.402,
+          "arms": [
+            {"x": -13.04, "y": -1.54, "bend": 0.25},
+            {"x": -9.11, "y": -10.65, "bend": 0.03},
+            {"x": 8.06, "y": 10.44, "bend": 0.11},
+            {"x": 13.09, "y": 1.68, "bend": 0.07}
+          ],
+          "neck": 0.27,
+          "centerRadius": 1.98,
+          "id": "C3"
+        },
+        {
+          "kind": "arms",
+          "width": 5.51,
+          "fill": "white",
+          "x": -3.982,
+          "y": -43.928,
+          "arms": [
+            {"x": -18.87, "y": -14.82, "bend": -0.77},
+            {"x": -23.77, "y": 0.67, "bend": 0.55},
+            {"x": 23.43, "y": -0.57, "bend": -0.46},
+            {"x": 17.88, "y": 13.33, "bend": 0.85}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.48,
+          "id": "C4"
+        }
+      ],
+      "strokeWidth": 1,
+      "fontSize": 26.6,
+      "annotations": [
+        {"x": 7.628, "y": -2.328, "text": "ㄱ", "fontSize": 20.37, "box": {"width": 25.46, "height": 25.46, "corner": 12.73}},
+        {"x": 17.568, "y": 51.602, "text": "ㄴ", "fontSize": 20.37, "box": {"width": 25.46, "height": 25.46, "corner": 12.73}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 504, "height": 345},
+  "description": "2027-SEP-physics2-Q17-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 224.67,
+      "y": 212.26,
+      "unit": 54.42,
+      "points": [
+        {"id": "s1", "x": 1.00276, "y": 1.63984, "kind": "into", "radius": 9.96, "dy": 0, "fill": "#e5e5e5"},
+        {"id": "s2", "x": 3.00257, "y": 1.63984, "kind": "out", "radius": 9.8, "dy": 0, "fill": "#b2b2b2", "strokeWidth": 1.88},
+        {
+          "id": "s3",
+          "x": 2.00478,
+          "y": -1.12422,
+          "kind": "out",
+          "radius": 9.83,
+          "label": "3*B*_0",
+          "dx": 34.4,
+          "dy": 0,
+          "fill": "#cbcbcb",
+          "strokeWidth": 1.9
+        }
+      ],
+      "xAxis": {
+        "min": -3.929989,
+        "max": 4.97115,
+        "ticks": [
+          {"at": -3, "label": "−3*d*", "dx": -28, "dy": 17.48, "length": 14.28, "haloWidth": 2.99},
+          {"at": -2, "label": "−2*d*", "dx": -15, "dy": 17.48, "length": 14.28, "haloWidth": 2.99},
+          {"at": -1, "label": "−*d*", "dx": -19, "dy": 17.48, "length": 14.28, "haloWidth": 2.99},
+          {"at": 1, "label": "*d*", "dx": 0, "dy": 17.48, "length": 14.28, "haloWidth": 2.99},
+          {"at": 2, "label": "2*d*", "dx": 0, "dy": 17.48, "length": 14.28, "haloWidth": 2.99},
+          {"at": 3, "label": "3*d*", "dx": 0, "dy": 17.48, "length": 14.28, "haloWidth": 2.99},
+          {"at": 4, "label": "4*d*", "dx": 0, "dy": 17.48, "length": 14.28, "haloWidth": 2.99},
+          {"at": 0, "label": "0", "dx": -10.68, "dy": 18.9, "length": 0}
+        ]
+      },
+      "yAxis": {
+        "min": -2.239985,
+        "max": 3.590775,
+        "ticks": [
+          {"at": -1, "label": "−*d*", "dx": -20.1, "dy": 16.4, "length": 13.29},
+          {"at": 1, "label": "*d*", "dx": -12.27, "dy": 16.3, "length": 13.29},
+          {"at": 2, "label": "2*d*", "dx": -18.14, "dy": -15.89, "length": 13.34}
+        ]
+      },
+      "regions": [
+        {"x": 0.0, "y": 0.0, "width": 2.00055, "height": 2.84032, "fill": "#e5e5e5", "strokeWidth": 0.96},
+        {"x": 0.0, "y": -1.82121, "width": 3.99504, "height": 1.82121, "fill": "#cbcbcb", "strokeWidth": 0.96},
+        {"x": 2.00055, "y": 0.0, "width": 1.99449, "height": 2.84032, "fill": "#b2b2b2", "strokeWidth": 0.96}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": 16.03, "y": -136.16, "text": "Ⅰ", "fontSize": 26.5},
+        {"x": 16.03, "y": 79.06, "text": "Ⅱ", "fontSize": 26.5},
+        {"x": 195.96, "y": -136.16, "text": "Ⅲ", "fontSize": 26.5},
+        {"kind": "line", "x": -54.27, "y": -108.86, "x2": 0.0, "y2": -108.86, "dash": [4.4, 3], "strokeWidth": 0.93},
+        {"kind": "line", "x": -54.27, "y": -54.7, "x2": 0.0, "y2": -54.7, "dash": [4.4, 3], "strokeWidth": 0.93},
+        {"kind": "line", "x": -54.27, "y": 53.42, "x2": 0.0, "y2": 53.42, "dash": [4.4, 3], "strokeWidth": 0.93},
+        {"kind": "line", "x": -54.27, "y": -54.7, "x2": -54.27, "y2": 0.0, "dash": [4.4, 3], "strokeWidth": 0.93}
+      ]
+    },
+    {
+      "type": "inductionLoop",
+      "x": 116.24,
+      "y": 184.55,
+      "shape": {"kind": "frame", "width": 108.68, "height": 162.34, "notch": {"top": 0.334, "bottom": 0.671, "depth": 0.5}},
+      "positions": [
+        {
+          "id": "P1",
+          "x": 0.0,
+          "y": 0.0,
+          "marker": {"edge": "right", "at": 0.32, "radius": 4.32, "label": {"text": "p", "dx": -16.1, "dy": -2}},
+          "velocity": {"angle": 0, "gap": 6, "length": 27.86, "label": {"text": "*v*", "dx": -3}, "strokeWidth": 1.99, "headSize": 11.83},
+          "callout": {"edge": "top", "at": 0.642, "label": {"text": "금속 고리", "dx": -14.36, "dy": -46.5, "fontSize": 22.3, "leader": true}},
+          "squares": [{"edge": "left", "at": 0.67, "size": 12.32, "angle": 0}, {"edge": "inset", "at": 1, "size": 12.32, "angle": 0}]
+        }
+      ],
+      "strokeWidth": 2.94,
+      "fontSize": 26.4
+    }
+  ]
+}

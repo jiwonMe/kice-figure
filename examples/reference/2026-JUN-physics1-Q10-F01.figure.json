@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 594, "height": 327},
+  "description": "2026-JUN-physics1-Q10-F01 · 파형·주기 곡선 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 64.9,
+      "y": 184.93,
+      "xAxis": {
+        "max": 9.627,
+        "unit": 53.61,
+        "ticks": [
+          {"at": 1, "label": {"text": "1", "dx": -6.36, "dy": 15.28, "haloWidth": 4.75}, "length": 0},
+          {"at": 2, "label": {"text": "2", "dx": -6.36, "dy": 15.28, "haloWidth": 4.75}, "length": 0},
+          {"at": 3, "label": {"text": "3", "dx": 6.52, "dy": 15.28, "haloWidth": 4.75}, "length": 0},
+          {"at": 4, "label": {"text": "4", "dx": 6.52, "dy": 15.28, "haloWidth": 4.75}, "length": 0},
+          {"at": 5, "label": {"text": "5", "dx": -6.36, "dy": 15.28, "haloWidth": 4.75}, "length": 0},
+          {"at": 6, "label": {"text": "6", "dx": -6.36, "dy": 15.28, "haloWidth": 4.75}, "length": 0},
+          {"at": 7, "label": {"text": "7", "dx": 6.52, "dy": 15.28, "haloWidth": 4.75}, "length": 0},
+          {"at": 8, "label": {"text": "8", "dx": 6.52, "dy": 15.28, "haloWidth": 4.75}, "length": 0}
+        ],
+        "title": {"text": "*x* (m)", "dx": -28.7, "dy": 19.62}
+      },
+      "yAxis": {
+        "max": 3.305,
+        "unit": 52.91,
+        "min": -2.51,
+        "ticks": [
+          {"at": 2, "label": {"text": "2", "dx": -14.16}, "length": 0},
+          {"at": -2, "label": {"text": "−2", "dx": -21.54}, "length": 0}
+        ]
+      },
+      "series": [
+        {"id": "A", "kind": "wave", "start": 0, "end": 8.189, "amplitude": 2, "period": 4, "crest": 1, "strokeWidth": 2.51},
+        {
+          "id": "B",
+          "kind": "wave",
+          "start": 0,
+          "end": 8.189,
+          "amplitude": 2,
+          "period": 4,
+          "crest": 0,
+          "strokeWidth": 2.47,
+          "dash": [12.08, 4.35]
+        }
+      ],
+      "origin": {"text": "0", "dx": -12.9, "dy": 1.13},
+      "grid": {
+        "left": 0,
+        "right": 8,
+        "bottom": -2,
+        "top": 2,
+        "rows": [-2, 2],
+        "columns": [],
+        "strokeWidth": 0.89,
+        "dash": [4.75, 2.94]
+      },
+      "annotations": [
+        {"x": -31.93, "y": -164.03, "text": "변위", "fontSize": 22.71},
+        {"x": -31.93, "y": -137.54, "text": "(m)", "fontSize": 26.4}
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    },
+    {
+      "type": "symbolLegend",
+      "x": 500.52,
+      "y": 26.02,
+      "entries": [
+        {"symbol": "line", "size": 47, "strokeWidth": 2.4, "text": "*t* = 0", "id": "K1"},
+        {"symbol": "line", "size": 47, "strokeWidth": 2.4, "text": "*t* = *t*_0", "dash": [12.08, 4.35], "id": "K2"}
+      ],
+      "fontSize": 26.48,
+      "spacing": 2.14,
+      "indent": 31,
+      "separatorAt": 1,
+      "separator": ""
+    }
+  ]
+}

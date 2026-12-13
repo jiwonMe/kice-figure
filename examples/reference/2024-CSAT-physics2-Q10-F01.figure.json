@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 534, "height": 348},
+  "description": "2024-CSAT-physics2-Q10-F01 · 음원과 음파 측정기 · 위치와 진행 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 10.22,
+      "y": 214.25,
+      "length": 482.89,
+      "size": 40,
+      "bodies": [
+        {
+          "id": "A",
+          "at": 56.61,
+          "width": 35.46,
+          "height": 86.185,
+          "lift": 0,
+          "shape": "speaker",
+          "fill": "#aaa",
+          "strokeWidth": 0.91,
+          "title": {"text": "음원 A", "dx": -3.0, "dy": -82.847, "fontSize": 23.5, "mathSize": 27.6},
+          "sound": {
+            "facing": "right",
+            "mount": "wheels",
+            "aperture": 36.17,
+            "depth": 16.99,
+            "neck": 11.24,
+            "post": 5.65,
+            "baseHeight": 15,
+            "wheel": 4.25,
+            "waves": {"count": 3, "pitch": 13.28, "gap": 11.36, "radius": 18.13, "spread": 37, "strokeWidth": 0.84},
+            "frequency": {"text": "*f*_0", "dx": 0.92, "dy": -126.558, "fontSize": 26.93},
+            "offset": -5.18
+          }
+        },
+        {
+          "id": "S",
+          "at": 231.5,
+          "width": 46.43,
+          "height": 86.16,
+          "lift": 0,
+          "shape": "soundMeter",
+          "fill": "#999",
+          "strokeWidth": 0.98,
+          "label": {"text": "정지", "dx": 49.48, "dy": 27.7, "fontSize": 23.12},
+          "title": {"text": "음파\n측정기 S", "dx": 0.23, "dy": -99.5, "fontSize": 23.5, "mathSize": 27.6, "leading": 31.55},
+          "sound": {
+            "facing": "both",
+            "mount": "stand",
+            "aperture": 36.12,
+            "depth": 17.63,
+            "neck": 11.17,
+            "post": 5.3,
+            "baseHeight": 11.68
+          }
+        },
+        {
+          "id": "B",
+          "at": 406.2,
+          "width": 35.46,
+          "height": 86.185,
+          "lift": 0,
+          "shape": "speaker",
+          "fill": "#aaa",
+          "strokeWidth": 0.91,
+          "title": {"text": "음원 B", "dx": 7.0, "dy": -82.847, "fontSize": 23.5, "mathSize": 27.6},
+          "sound": {
+            "facing": "left",
+            "mount": "wheels",
+            "aperture": 36.17,
+            "depth": 16.99,
+            "neck": 11.24,
+            "post": 5.65,
+            "baseHeight": 15,
+            "wheel": 4.25,
+            "waves": {"count": 3, "pitch": 13.28, "gap": 11.36, "radius": 18.13, "spread": 37, "strokeWidth": 0.84},
+            "frequency": {"text": "\\frac{4}{3}*f*_0", "dx": 6.41, "dy": -126.558, "fontSize": 26.93},
+            "offset": 5.18
+          }
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.54,
+      "surface": {"text": "수평면", "dx": -32.8, "dy": 13.89, "fontSize": 22.9},
+      "caption": {"text": "(가)", "dx": -7.045, "dy": 105.36, "fontSize": 30.7},
+      "guides": [
+        {
+          "from": {"body": "A", "edge": "baseRight"},
+          "to": {"body": "S", "edge": "baseLeft"},
+          "baseline": 17.75,
+          "kind": "dimension",
+          "label": "*s*_A",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 26.85,
+          "headSize": 11,
+          "extension": 16,
+          "strokeWidth": 0.86
+        },
+        {
+          "from": {"body": "S", "edge": "baseRight"},
+          "to": {"body": "B", "edge": "baseLeft"},
+          "baseline": 17.75,
+          "kind": "dimension",
+          "label": "*s*_B",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 26.85,
+          "headSize": 11,
+          "extension": 16,
+          "strokeWidth": 0.86
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 351, "height": 264},
+  "description": "2024-JUN-biology2-Q09-F01 · 순환 반응 경로 · 공통 원 위의 단계와 연결선, 출입하는 가지 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "ring": {"x": 176.49, "y": 153.73, "radius": 86.04},
+      "nodes": [
+        {
+          "id": "X",
+          "x": 0.6837,
+          "y": 0.3483,
+          "width": 72.57,
+          "height": 28.35,
+          "label": {"text": "X", "dy": -0.04, "fontSize": 25.459},
+          "caption": {"text": "ㄱ", "dx": -55, "dy": 0, "fontSize": 20.42, "circle": 11.86},
+          "angle": 153.00224,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "Y",
+          "x": 2.371,
+          "y": -1.1504,
+          "width": 72.57,
+          "height": 28.35,
+          "label": {"text": "Y", "dy": 0.96, "fontSize": 27.316},
+          "caption": {"text": "ㄴ", "dx": -55, "dy": 0, "fontSize": 22.054, "circle": 11.86},
+          "angle": 25.88309,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "Z",
+          "x": -0.0011,
+          "y": -0.6999,
+          "width": 72.57,
+          "height": 28.35,
+          "label": {"text": "Z", "dy": -0.04, "fontSize": 25.459},
+          "caption": {"text": "ㄷ", "dx": -55, "dy": 0, "fontSize": 22.054, "circle": 11.86},
+          "angle": -89.90601,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "포도당",
+          "x": 45.21,
+          "y": 35.81,
+          "width": 64.1,
+          "height": 52.1,
+          "label": {"text": "포도당\n합성", "fontSize": 24.289, "leading": 26.64, "dx": -1, "dy": 1},
+          "shape": "text",
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "기체",
+          "x": 317.63,
+          "y": 187.73,
+          "width": 53.74,
+          "height": 23.24,
+          "label": {"text": "3CO_2", "fontSize": 26.326},
+          "shape": "text",
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "경유",
+          "x": 103.21,
+          "y": 57.99,
+          "width": 1.19,
+          "height": 0.62,
+          "label": {"text": ""},
+          "shape": "text",
+          "strokeWidth": 1.14
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "X",
+          "to": "Y",
+          "label": {"text": "Ⅰ", "dx": 0, "dy": -18.12, "fontSize": 25.099},
+          "route": "clockwise"
+        },
+        {
+          "id": "e2",
+          "from": "Y",
+          "to": "Z",
+          "route": "clockwise",
+          "branches": [{"at": 0.488, "target": "기체", "bend": -9.75, "gap": 4.77, "direction": "in"}]
+        },
+        {
+          "id": "e3",
+          "from": "Z",
+          "to": "X",
+          "label": {"text": "Ⅱ", "dx": -20.82, "dy": 3.48, "fontSize": 26.029},
+          "route": "clockwise"
+        },
+        {"id": "e4", "from": "X", "to": "경유", "route": "arc", "bend": 7.63, "exit": "top", "exitOffset": 8.52},
+        {"id": "e5", "from": "경유", "to": "포도당", "route": "arc", "bend": 1.64, "startGap": 2.64, "endGap": 0.66}
+      ],
+      "strokeWidth": 2.44,
+      "headSize": 14.48,
+      "fontSize": 26.31
+    }
+  ]
+}

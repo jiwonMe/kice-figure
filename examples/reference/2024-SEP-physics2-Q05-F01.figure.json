@@ -1,0 +1,112 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 726, "height": 207},
+  "description": "2024-SEP-physics2-Q05-F01 · 이동 음원·관측기 · 장치와 받침, 연결점의 상대 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "table",
+          "kind": "bench",
+          "x": 327.34,
+          "y": 199.03,
+          "width": 632.32,
+          "height": 9.55,
+          "depth": {"x": 73.17, "y": -130.18},
+          "openEnd": true,
+          "strokeWidth": 0.83
+        },
+        {
+          "id": "sensor",
+          "kind": "sensor",
+          "x": -310.845,
+          "y": 19.65,
+          "width": 8.17,
+          "height": 56.55,
+          "depth": {"x": 16.14, "y": -16.43},
+          "support": "table",
+          "label": {"text": "운동 센서", "dx": -6.23, "dy": -75.93, "fontSize": 23.9},
+          "caption": {"text": "정지", "dx": 2.78, "dy": 17.42},
+          "face": "side"
+        },
+        {
+          "id": "cart",
+          "kind": "cart",
+          "x": -55.795,
+          "y": 25.19,
+          "width": 37.14,
+          "height": 25.47,
+          "depth": {"x": 15.78, "y": -14.72},
+          "support": "table",
+          "radius": 6.85
+        },
+        {
+          "id": "speaker",
+          "kind": "speaker",
+          "x": -4.44,
+          "y": 4.11,
+          "width": 30.16,
+          "height": 28.39,
+          "depth": {"x": 12.18, "y": -12.11},
+          "support": "cart",
+          "label": {"text": "음파 발생기", "dx": -13.46, "dy": -76.82, "fontSize": 23.91},
+          "face": "side",
+          "grille": true,
+          "fill": "#b6b6b6",
+          "waves": {"count": 4, "pitch": 7.21, "radius": 10.95, "gap": 13.56, "spread": 31.47, "strokeWidth": 1.61}
+        },
+        {
+          "id": "mic",
+          "kind": "microphone",
+          "x": 179.055,
+          "y": 8.74,
+          "width": 44.16,
+          "height": 35.2,
+          "support": "table",
+          "label": {"text": "음파 측정기", "dx": 20.42, "dy": -77.41, "fontSize": 23.92},
+          "caption": {"text": "정지", "dx": 0, "dy": 28.31},
+          "angle": 160.38
+        },
+        {
+          "id": "pc",
+          "kind": "laptop",
+          "x": 255.775,
+          "y": -34.34,
+          "width": 34.42,
+          "height": 34.82,
+          "depth": {"x": 39.44, "y": -18.91},
+          "skew": 22.25,
+          "support": "table",
+          "tilt": 9.05,
+          "screenSkew": 8.64
+        }
+      ],
+      "guides": [
+        {"from": {"unit": "sensor", "dx": -6, "dy": -12}, "to": {"x": 34.13, "y": 38.64}, "strokeWidth": 0.88},
+        {"from": {"unit": "speaker", "dx": -13.15, "dy": -11.23}, "to": {"x": 294.17, "y": 38.57}, "strokeWidth": 0.86},
+        {"from": {"unit": "mic", "dx": 1, "dy": -6.44}, "to": {"x": 516.64, "y": 38.24}, "strokeWidth": 0.84}
+      ],
+      "cables": [
+        {
+          "id": "audio",
+          "from": {"unit": "mic", "pin": "jack"},
+          "in": {"x": -15, "y": -6.26},
+          "to": {"unit": "pc", "pin": "jack"},
+          "out": {"x": 24, "y": 10},
+          "knots": [
+            {"x": -5.48, "y": 10.85, "in": {"x": 9.62, "y": 9.28}, "out": {"x": -10.11, "y": -9.13}, "smooth": true},
+            {"x": -46.61, "y": 4.9, "in": {"x": -6.19, "y": 13.84}, "out": {"x": 6.31, "y": -14.06}, "smooth": true}
+          ]
+        }
+      ],
+      "strokeWidth": 0.97,
+      "fontSize": 23.21,
+      "annotations": [{"x": 358.34, "y": 65.4, "text": "*f*_0", "fontSize": 26.7, "haloWidth": 8}]
+    }
+  ]
+}

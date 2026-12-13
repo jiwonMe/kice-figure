@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 816, "height": 171},
+  "description": "2025-SEP-physics1-Q10-F01 · 센서·측정 방향 · 장치와 받침, 연결점의 상대 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "table",
+          "kind": "bench",
+          "x": 433.47,
+          "y": 159.75,
+          "width": 575.49,
+          "height": 6.05,
+          "depth": {"x": 83.38, "y": -105.23},
+          "label": {"text": "수평면", "dx": 191.13, "dy": 36.7},
+          "fill": "#eaeaea"
+        },
+        {
+          "id": "track",
+          "kind": "rail",
+          "x": -86.82,
+          "y": 36.305,
+          "width": 380.9,
+          "height": 4.56,
+          "depth": {"x": 12.12, "y": -13.13},
+          "support": "table",
+          "label": {"text": "마찰이 없는 레일", "dx": -299.67, "dy": -38.45, "fontSize": 23.9}
+        },
+        {
+          "id": "A",
+          "kind": "cart",
+          "x": -26.46,
+          "y": 3.015,
+          "width": 62.47,
+          "height": 18.17,
+          "depth": {"x": 5.24, "y": -7.63},
+          "support": "track",
+          "label": {"text": "수레 A", "dx": 2.5, "dy": -43.17, "fontSize": 23.4, "mathSize": 27.6},
+          "radius": 8.27,
+          "stops": true,
+          "fill": "#e4e4e4"
+        },
+        {
+          "id": "B",
+          "kind": "cart",
+          "x": -205.75,
+          "y": -12.785,
+          "width": 69.59,
+          "height": 18.32,
+          "depth": {"x": 5.5, "y": -7.57},
+          "support": "table",
+          "label": {"text": "수레 B", "dx": 2.21, "dy": -45.16, "fontSize": 23.4, "mathSize": 27.6},
+          "radius": 8.6,
+          "stops": true,
+          "fill": "#939393"
+        },
+        {
+          "id": "gate",
+          "kind": "gate",
+          "x": 14.5,
+          "y": 45.405,
+          "width": 12.15,
+          "height": 50.83,
+          "depth": {"x": 20.23, "y": -22.15},
+          "support": "table",
+          "label": {"text": "속도 측정 장치", "dx": -40.37, "dy": -87.83, "fontSize": 23.75}
+        },
+        {
+          "id": "sensor",
+          "kind": "block",
+          "x": 100.98,
+          "y": 38.185,
+          "width": 19.33,
+          "height": 41.84,
+          "depth": {"x": 17.5, "y": -17.64},
+          "support": "table",
+          "label": {"text": "힘 센서", "dx": 15.1, "dy": -97.49, "fontSize": 23.75}
+        },
+        {
+          "id": "pc",
+          "kind": "laptop",
+          "x": 204.03,
+          "y": 9.775,
+          "width": 81.59,
+          "height": 52.28,
+          "depth": {"x": 14.76, "y": -18.5},
+          "skew": 7.91,
+          "support": "table",
+          "tilt": 5.33,
+          "display": "peak"
+        }
+      ],
+      "guides": [
+        {"from": {"unit": "track", "dx": -186, "dy": -0.8}, "to": {"x": 163.65, "y": 102.9}, "strokeWidth": 0.96},
+        {"from": {"unit": "gate", "dx": -0.04, "dy": -26.49}, "to": {"x": 459.93, "y": 36.18}, "strokeWidth": 0.96},
+        {"from": {"unit": "sensor", "dx": 8.46, "dy": -29.8}, "to": {"x": 592.74, "y": 36.97}, "strokeWidth": 0.96}
+      ],
+      "strokeWidth": 0.97,
+      "fontSize": 23.21
+    }
+  ]
+}

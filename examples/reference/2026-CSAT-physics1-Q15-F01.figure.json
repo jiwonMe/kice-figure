@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 315, "height": 321},
+  "description": "2026-CSAT-physics1-Q15-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 39.65,
+      "y": 275.9,
+      "unit": 51.25,
+      "points": [
+        {"id": "p", "x": 2, "y": 3, "kind": "dot", "radius": 3.5, "label": "p", "dx": 11, "dy": -16},
+        {"id": "q", "x": 3, "y": 2, "kind": "dot", "radius": 3.5, "label": "q", "dx": 10, "dy": 10},
+        {"id": "r", "x": 2, "y": 1, "kind": "dot", "radius": 3.5, "label": "r", "dx": -10, "dy": 14}
+      ],
+      "xAxis": {"min": -0.570732, "max": 5.206829, "ticks": [{"at": 0, "label": "O", "dx": -17, "dy": 19, "length": 0}]},
+      "yAxis": {"min": -0.593171, "max": 5.188293},
+      "guides": [
+        {
+          "from": {"x": 3, "y": 4},
+          "to": {"x": 4, "y": 4},
+          "label": "*d*",
+          "dy": -14,
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "baseline": -216.2,
+          "axis": "x",
+          "extension": 6,
+          "headSize": 11
+        },
+        {
+          "from": {"x": 4, "y": 3},
+          "to": {"x": 4, "y": 4},
+          "label": "*d*",
+          "dx": 12,
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "baseline": 215,
+          "axis": "y",
+          "extension": 7,
+          "headSize": 11
+        }
+      ],
+      "grid": {
+        "left": 0,
+        "right": 4,
+        "bottom": 0,
+        "top": 4,
+        "rows": [1, 2, 3, 4],
+        "columns": [1, 2, 3, 4],
+        "strokeWidth": 0.9,
+        "dash": [4.5, 3]
+      },
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "A",
+          "from": {"x": 0, "y": -0.594},
+          "to": {"x": 0, "y": 4.58},
+          "thickness": 5,
+          "label": "A",
+          "dx": -16,
+          "dy": 0
+        },
+        {
+          "kind": "straight",
+          "id": "C",
+          "from": {"x": -0.578537, "y": -0.001951},
+          "to": {"x": 4.6, "y": -0.001951},
+          "thickness": 5,
+          "label": "C",
+          "dx": 0,
+          "dy": 19
+        },
+        {
+          "kind": "straight",
+          "id": "B",
+          "from": {"x": -0.529756, "y": 4.54439},
+          "to": {"x": 4.56878, "y": -0.567805},
+          "thickness": 5,
+          "label": "B",
+          "dx": -48,
+          "dy": -76,
+          "current": {
+            "at": 0.346,
+            "offset": -12.5,
+            "length": 39,
+            "label": "*I*_0",
+            "dx": -6,
+            "dy": 15,
+            "reverse": true,
+            "strokeWidth": 1.25,
+            "haloWidth": 4
+          },
+          "fill": "#ccc",
+          "haloWidth": 5
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.1
+    }
+  ]
+}

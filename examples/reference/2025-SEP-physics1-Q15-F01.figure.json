@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 312, "height": 279},
+  "description": "2025-SEP-physics1-Q15-F01 · 상태 변화 과정과 진행 방향 · 축 눈금이 없는 곳은 도판상의 상대 좌표로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "statePath",
+      "x": 62.02,
+      "y": 181.75,
+      "xAxis": {
+        "length": 170.41,
+        "title": {"text": "부피", "dx": -23.16, "dy": 19.31, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.07
+      },
+      "yAxis": {
+        "length": 170.37,
+        "title": {"text": "압력", "dx": -29.23, "dy": 12.07, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.07
+      },
+      "origin": {"text": "0", "dx": -12.64, "dy": 14.69, "fontSize": 26.75},
+      "points": [
+        {
+          "id": "A",
+          "x": 93.29,
+          "y": 29.02,
+          "label": {"text": "A", "dx": 15.69, "dy": -0.36, "fontSize": 27.67},
+          "xGuide": {"dash": [4.47, 2.72], "strokeWidth": 0.9},
+          "yGuide": {"dash": [4.47, 2.73], "strokeWidth": 0.89}
+        },
+        {
+          "id": "B",
+          "x": "A",
+          "y": 71.93,
+          "label": {"text": "B", "dx": 16.33, "dy": -9.72, "fontSize": 27.46},
+          "yGuide": {"dash": [4.47, 2.73], "strokeWidth": 0.89}
+        },
+        {
+          "id": "C",
+          "x": 46.75,
+          "y": 143.36,
+          "label": {"text": "C", "dx": 16.75, "dy": -0.35, "fontSize": 27.51},
+          "xGuide": {"dash": [4.47, 2.72], "strokeWidth": 0.9},
+          "yGuide": {"dash": [4.47, 2.73], "strokeWidth": 0.89}
+        }
+      ],
+      "paths": [
+        {"id": "AB", "from": "A", "to": "B", "at": 0.462, "headSize": 12.35},
+        {
+          "id": "BC",
+          "from": "B",
+          "in": {"x": 7.433, "y": 28.353},
+          "to": "C",
+          "out": {"x": -17.002, "y": -10.621},
+          "at": 0.509,
+          "headSize": 13.51
+        }
+      ],
+      "strokeWidth": 2.35,
+      "fontSize": 26.75,
+      "dot": 4.32,
+      "annotations": [{"x": 59.36, "y": 69.89, "text": "(가)", "fontSize": 30.78}]
+    }
+  ]
+}

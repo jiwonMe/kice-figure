@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 798, "height": 285},
+  "description": "2026-CSAT-chem2-Q18-F01 · 수은주 높이와 기체 부피 · 구형 용기 4개와 꼭지 2개",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "manometer",
+      "x": 0,
+      "y": 0,
+      "tubes": [
+        {
+          "id": "U",
+          "x": 374.17,
+          "y": 225.32,
+          "span": 101.52,
+          "drop": 45.085,
+          "bore": 8.63,
+          "left": {"height": 126.18, "level": 12.06, "link": {"flask": "B", "offset": 0, "bend": 17.26, "at": 0.5}},
+          "right": {"height": 126.18, "level": 52.89, "link": {"flask": "C", "offset": 0, "bend": 17.54, "at": 0.5}},
+          "strokeWidth": 2.17,
+          "coupled": true
+        }
+      ],
+      "strokeWidth": 2.19,
+      "fontSize": 26.88,
+      "flasks": [
+        {
+          "id": "A",
+          "kind": "round",
+          "x": 65.38,
+          "y": 99.14,
+          "width": 108.43,
+          "strokeWidth": 2.48,
+          "gas": {"text": "A (*g*)\n3 atm\n*V* L", "fontSize": 27.37, "leading": 28.81}
+        },
+        {
+          "id": "B",
+          "kind": "round",
+          "x": 223.48,
+          "y": 99.14,
+          "width": 108.57,
+          "strokeWidth": 2.48,
+          "gas": {"text": "B (*g*)\n2 atm\n*V* L", "fontSize": 27.37, "leading": 28.81}
+        },
+        {
+          "id": "C",
+          "kind": "round",
+          "x": 542.2,
+          "y": 99.14,
+          "width": 172.83,
+          "strokeWidth": 2.48,
+          "gas": {"text": "C (*g*)\n*yV* L", "fontSize": 27.37, "leading": 38.28}
+        },
+        {
+          "id": "B2",
+          "kind": "round",
+          "x": 732.84,
+          "y": 99.14,
+          "width": 108.41,
+          "strokeWidth": 2.48,
+          "gas": {"text": "B (*g*)\n2 atm\n*V* L", "fontSize": 27.37, "leading": 28.81}
+        }
+      ],
+      "bridges": [
+        {
+          "id": "K1",
+          "from": "A",
+          "to": "B",
+          "width": 9.17,
+          "label": {"text": "꼭지 1", "dx": 0.14, "dy": 44.47, "fontSize": 23.35, "mathSize": 27.24}
+        },
+        {
+          "id": "K2",
+          "from": "C",
+          "to": "B2",
+          "width": 9.17,
+          "label": {"text": "꼭지 2", "dx": 0.14, "dy": 44.47, "fontSize": 23.35, "mathSize": 27.24}
+        }
+      ],
+      "guides": [
+        {
+          "from": {"tube": "U", "at": "left", "dx": -4.28},
+          "to": {"tube": "U", "at": "right", "dx": -4.72},
+          "dash": [4.46, 3.15],
+          "strokeWidth": 0.99,
+          "kind": "dimension",
+          "axis": "y",
+          "baseline": 375.42,
+          "headSize": 10.85,
+          "extension": 47.64
+        },
+        {
+          "from": {"tube": "U", "at": "left", "dx": -4.37},
+          "to": {"tube": "U", "at": "bottom", "dx": -1.23},
+          "dash": [4.46, 3.15],
+          "strokeWidth": 0.99,
+          "kind": "dimension",
+          "axis": "y",
+          "baseline": 298.24,
+          "label": "*h*_1",
+          "dx": -0.72,
+          "dy": -2.6,
+          "fontSize": 27.49,
+          "headSize": 11.42,
+          "extension": 17.57
+        },
+        {
+          "from": {"tube": "U", "at": "right", "dx": 4.46},
+          "to": {"tube": "U", "at": "bottom", "dx": 1.13},
+          "dash": [4.46, 3.15],
+          "strokeWidth": 0.99,
+          "kind": "dimension",
+          "axis": "y",
+          "baseline": 450.57,
+          "label": "*h*_2",
+          "dx": 0.06,
+          "dy": -3.145,
+          "fontSize": 27.39,
+          "headSize": 11.72,
+          "extension": 17.58
+        },
+        {
+          "from": {"tube": "U", "at": "left", "dx": -15.9, "dy": -30.39},
+          "to": {"tube": "U", "at": "left", "dx": 52.24, "dy": -20.48},
+          "strokeWidth": 0.93
+        },
+        {
+          "from": {"tube": "U", "at": "right", "dx": -25.0, "dy": -16.88},
+          "to": {"tube": "U", "at": "right", "dx": -0.33, "dy": 4.94},
+          "strokeWidth": 0.93
+        }
+      ],
+      "annotations": [
+        {"x": 375.32, "y": 145.6, "text": "수은", "fontSize": 23.66},
+        {"x": 259.91, "y": 181.39, "text": "380 mm", "fontSize": 27.97}
+      ]
+    }
+  ]
+}

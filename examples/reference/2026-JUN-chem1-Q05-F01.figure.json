@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 276, "height": 189},
+  "description": "2026-JUN-chem1-Q05-F01 · 입자 반지름·중심 거리 · 위치와 크기, 수량 편집",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "particleScene",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22.85,
+      "strokeWidth": 1.29,
+      "species": [
+        {"id": "양이온", "radius": 31.01, "fill": "#777777", "strokeWidth": 0.96, "highlight": "#d5d5d5", "centerDot": 4.33},
+        {"id": "음이온", "radius": 52.48, "fill": "#eeeeee", "strokeWidth": 0.96, "highlight": "white", "centerDot": 4.33}
+      ],
+      "particles": [
+        {
+          "id": "P1",
+          "species": "양이온",
+          "x": 94.39,
+          "y": 88.2,
+          "label": {"text": "양이온", "dx": -50.69, "dy": -65.55, "fontSize": 23.1}
+        },
+        {
+          "id": "P2",
+          "species": "음이온",
+          "x": 177.75,
+          "y": 88.2,
+          "label": {"text": "음이온", "dx": 53.53, "dy": -65.76, "fontSize": 23.14}
+        }
+      ],
+      "guides": [
+        {
+          "from": "P1",
+          "to": "P2",
+          "kind": "dimension",
+          "label": "*r*_0",
+          "dx": 0,
+          "dy": 10.93,
+          "fontSize": 26.96,
+          "strokeWidth": 0.92,
+          "headSize": 11.1,
+          "dash": [4.56, 2.73],
+          "baseline": 153.23,
+          "extension": 3.08
+        },
+        {"from": "P1", "to": {"x": 44.85, "y": 38.13}, "strokeWidth": 1.25, "startGap": 16.49, "foreground": true},
+        {"from": "P2", "to": {"x": 227.84, "y": 38.07}, "strokeWidth": 1.25, "startGap": 28.45, "foreground": true}
+      ]
+    }
+  ]
+}

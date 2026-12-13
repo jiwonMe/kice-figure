@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 483, "height": 198},
+  "description": "2026-JUN-chem2-Q11-F01 · 지정 평면·단면 투영 · 단위 세포의 사각형·삼각형 단면 모형.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "crystalCell",
+      "x": 29.14,
+      "y": 28.73,
+      "a": {"x": 46.39, "y": 24.41},
+      "b": {"x": 0, "y": 114.1},
+      "c": {"x": 107.85, "y": -11.14},
+      "labels": [
+        {"at": [0,0,0], "text": "a", "dx": -10.71, "dy": -4.21, "fontSize": 27.398},
+        {"at": [0,1,0], "text": "b", "dx": -11.67, "dy": -3.58, "fontSize": 27.132},
+        {"at": [1,0,1], "text": "d", "dx": 11.65, "dy": -3.12, "fontSize": 26.6},
+        {"at": [1,1,1], "text": "c", "dx": 11.65, "dy": -3.23, "fontSize": 27.93},
+        {"at": [0.925,0.4,0.925], "text": "Ⅰ", "dx": 48.1, "dy": 6.21, "fontSize": 26.481, "leader": true}
+      ],
+      "sections": [{"points": [[0,0,0],[1,0,1],[1,1,1],[0,1,0]], "fill": "#cacaca", "strokeWidth": 1.6}],
+      "strokeWidth": 1.11,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.79
+    },
+    {
+      "type": "crystalCell",
+      "x": 314.17,
+      "y": 28.73,
+      "a": {"x": 46.8, "y": 24.41},
+      "b": {"x": 0, "y": 114.1},
+      "c": {"x": 109.37, "y": -11.14},
+      "labels": [
+        {"at": [0,0,0], "text": "a", "dx": -10.24, "dy": -4.21, "fontSize": 27.398},
+        {"at": [1,1,0], "text": "e", "dx": 0, "dy": 7.22, "fontSize": 28.728},
+        {"at": [0,1,1], "text": "f", "dx": 7.05, "dy": -10.65, "fontSize": 26.866},
+        {"at": [0.358,0.614,0.207], "text": "Ⅱ", "dx": -67.37, "dy": -11.99, "fontSize": 27.63, "leader": true}
+      ],
+      "sections": [{"points": [[0,0,0],[1,1,0],[0,1,1]], "fill": "#cacaca", "strokeWidth": 1.67}],
+      "strokeWidth": 1.1,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.78
+    }
+  ]
+}

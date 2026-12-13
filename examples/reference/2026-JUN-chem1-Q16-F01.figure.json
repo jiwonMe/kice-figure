@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 771, "height": 324},
+  "description": "2026-JUN-chem1-Q16-F01 · 비커별 용액과 조건 · 액면 위치와 조건 표기는 각각 편집 가능",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "x": 14.63,
+          "y": 9.47,
+          "width": 191.46,
+          "height": 250.08,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.05,
+          "radius": 9.52,
+          "strokeWidth": 2.19,
+          "caption": "(가)",
+          "captionGap": 37.77,
+          "captionSize": 29.34,
+          "chambers": [
+            {"text": ""},
+            {"text": "p H = 2*x*\n[ H_3O^+] = *a*\n*V* L", "dy": 1.99, "fontSize": 27.74, "lineHeight": 34.62, "fill": "#e5e5e5"}
+          ],
+          "dividers": [{"kind": "surface", "at": 0.56869802, "thickness": 1.08}],
+          "id": "A"
+        },
+        {
+          "x": 288.03,
+          "y": 9.47,
+          "width": 191.46,
+          "height": 250.08,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.05,
+          "radius": 9.52,
+          "strokeWidth": 2.19,
+          "caption": "(나)",
+          "captionGap": 37.77,
+          "captionSize": 29.34,
+          "chambers": [
+            {"text": ""},
+            {"text": "p H = 8*x*\n[ OH^−] = 10*a*\n*V* L", "dy": 1.99, "fontSize": 27.74, "lineHeight": 34.62, "fill": "#e5e5e5"}
+          ],
+          "dividers": [{"kind": "surface", "at": 0.56869802, "thickness": 1.08}],
+          "id": "B"
+        },
+        {
+          "x": 561.39,
+          "y": 9.47,
+          "width": 191.46,
+          "height": 250.08,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.05,
+          "radius": 9.52,
+          "strokeWidth": 2.19,
+          "caption": "(다)",
+          "captionGap": 37.77,
+          "captionSize": 29.34,
+          "chambers": [
+            {"text": ""},
+            {
+              "text": "p H = *kx*\n[ OH^−] = 100*b*\n[ H_3O^+] = *b*\n2*V* L",
+              "dy": 4.795,
+              "fontSize": 27.74,
+              "lineHeight": 41.64,
+              "fill": "#e5e5e5"
+            }
+          ],
+          "dividers": [{"kind": "surface", "at": 0.14647313, "thickness": 1.08}],
+          "id": "C"
+        }
+      ],
+      "fontSize": 26.66
+    }
+  ]
+}

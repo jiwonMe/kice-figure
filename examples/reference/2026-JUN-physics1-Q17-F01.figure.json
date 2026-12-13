@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 387, "height": 330},
+  "description": "2026-JUN-physics1-Q17-F01 · 자석·자기력선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 137.09,
+      "y": 141.81,
+      "unit": 65,
+      "points": [{"id": "O", "x": 0, "y": 0, "kind": "dot", "radius": 4.41, "label": "O", "dx": 0.34, "dy": 19.21}],
+      "wires": [
+        {
+          "kind": "loop",
+          "id": "X",
+          "center": {"x": 0, "y": 0},
+          "radius": 1.9404615384615385,
+          "thickness": 5.17,
+          "label": "X",
+          "dx": -119.61,
+          "dy": -79.28999999999999,
+          "fill": "#b5b5b5",
+          "rimWidth": 1.06
+        },
+        {
+          "kind": "loop",
+          "id": "Y",
+          "center": {"x": 0, "y": 0},
+          "radius": 1.3673846153846154,
+          "thickness": 5.17,
+          "label": "Y",
+          "dx": -85.58000000000001,
+          "dy": -55.97,
+          "current": {
+            "at": 16.2,
+            "offset": 20.53,
+            "length": 48.57,
+            "label": "*I*_Y",
+            "dx": -18.74,
+            "dy": -30.88,
+            "reverse": true,
+            "strokeWidth": 1.53
+          },
+          "fill": "#b5b5b5",
+          "rimWidth": 1.06
+        },
+        {
+          "kind": "loop",
+          "id": "Z",
+          "center": {"x": 0, "y": 0},
+          "radius": 0.799076923076923,
+          "thickness": 5.17,
+          "label": "Z",
+          "dx": -55.24000000000001,
+          "dy": -37.22,
+          "fill": "#b5b5b5",
+          "rimWidth": 1.06
+        },
+        {
+          "kind": "loop",
+          "id": "dir",
+          "center": {"x": 1.482462, "y": -1.881385},
+          "radius": 0.07846153846153846,
+          "thickness": 0.01,
+          "current": {
+            "at": 172.27,
+            "offset": 5.22,
+            "length": 58.42,
+            "label": "： 시계 방향",
+            "dx": 66.8,
+            "dy": 0.06,
+            "reverse": true,
+            "strokeWidth": 1.05
+          },
+          "surface": "solid"
+        }
+      ],
+      "fontSize": 27.33,
+      "strokeWidth": 1.1,
+      "annotations": [
+        {"x": 117.73, "y": -84.35, "text": "*I*_0", "fontSize": 27.61},
+        {"x": 54.85, "y": -43.47, "text": "*I*_0", "fontSize": 27.76},
+        {"x": 0.45, "y": 161.75, "text": "(가)", "fontSize": 29.26}
+      ]
+    }
+  ]
+}

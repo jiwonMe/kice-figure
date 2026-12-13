@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 204, "height": 174},
+  "description": "2025-JUN-biology1-Q09-F02 · 핵형·염색체 배열 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 102.586,
+      "y": 87.75,
+      "cell": {"rx": 75.896, "strokeWidth": 1.209},
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 6.67,
+          "fill": "#303030",
+          "x": -14.096,
+          "y": -33.45,
+          "arms": [
+            {"x": -4.62, "y": -22.76, "bend": 0.08},
+            {"x": 7.08, "y": -21.95, "bend": 0.18},
+            {"x": -8.3, "y": 22.78, "bend": -0.19},
+            {"x": 7.51, "y": 23.16, "bend": 0.04}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.13,
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 8.41,
+          "fill": "white",
+          "x": 11.924,
+          "y": -14.49,
+          "arms": [
+            {"x": 0.33, "y": -33.04, "bend": -0.09},
+            {"x": 16.96, "y": -27.8, "bend": -0.59},
+            {"x": -19.56, "y": 29.2, "bend": 0.68},
+            {"x": 1.47, "y": 35.75, "bend": -0.28}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.11,
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 6.96,
+          "fill": "#303030",
+          "x": 46.574,
+          "y": -13.52,
+          "arms": [
+            {"x": -8.89, "y": -21.51, "bend": -0.43},
+            {"x": 2.82, "y": -22.42, "bend": 0.14},
+            {"x": -6.28, "y": 23.85, "bend": -0.71},
+            {"x": 9.05, "y": 22.82, "bend": 0.22}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.05,
+          "id": "C3"
+        },
+        {
+          "kind": "arms",
+          "width": 8.27,
+          "fill": "white",
+          "x": -20.016,
+          "y": 31.19,
+          "arms": [
+            {"x": -24.31, "y": -24.31, "bend": -0.38},
+            {"x": -34.96, "y": -3.76, "bend": 1.1},
+            {"x": 33.64, "y": 5.27, "bend": -0.61},
+            {"x": 25.54, "y": 21.16, "bend": 0.42}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.13,
+          "id": "C4"
+        }
+      ],
+      "strokeWidth": 0.87,
+      "fontSize": 26.6
+    }
+  ]
+}

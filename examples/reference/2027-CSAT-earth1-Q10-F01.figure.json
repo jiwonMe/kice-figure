@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 804, "height": 96},
+  "description": "2027-CSAT-earth1-Q10-F01 · 사건 순서·기간 띠 · 구간 띠와 범위 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "intervalStrip",
+      "x": 0,
+      "y": 0,
+      "unit": 1,
+      "rows": [
+        {
+          "id": "R",
+          "y": 43.07,
+          "height": 2.52,
+          "style": "axis",
+          "start": 12.73,
+          "bands": [{"end": 788.31}],
+          "head": 21.07,
+          "label": {"text": "시간", "dx": -20.61, "dy": 23.54, "fontSize": 24.15}
+        }
+      ],
+      "spans": [
+        {
+          "row": "R",
+          "from": "E1",
+          "to": "E2",
+          "label": {"text": "A", "dx": -1.12, "dy": -1.2, "fontSize": 27.14},
+          "side": "top",
+          "gap": 18.41,
+          "depth": 11.04,
+          "strokeWidth": 0.91,
+          "style": "dimension",
+          "extension": 10.94
+        },
+        {
+          "row": "R",
+          "from": "E2",
+          "to": "E3",
+          "label": {"text": "B", "dx": -0.51, "dy": -1.2, "fontSize": 27.14},
+          "side": "top",
+          "gap": 18.41,
+          "depth": 11.04,
+          "strokeWidth": 0.91,
+          "style": "dimension",
+          "extension": 10.94
+        },
+        {
+          "row": "R",
+          "from": "E3",
+          "to": "E4",
+          "label": {"text": "C", "dx": 0, "dy": -1.2, "fontSize": 27.14},
+          "side": "top",
+          "gap": 18.41,
+          "depth": 11.04,
+          "strokeWidth": 0.91,
+          "style": "dimension",
+          "extension": 10.94
+        }
+      ],
+      "sites": [
+        {
+          "at": 62.69,
+          "radius": 4.31,
+          "caption": {"text": "ㄱ", "circle": 13.15, "dx": 0, "dy": 24.51, "fontSize": 20.57},
+          "row": "R",
+          "id": "E1"
+        },
+        {
+          "at": 278.51,
+          "radius": 4.31,
+          "caption": {"text": "ㄴ", "circle": 13.15, "dx": 0, "dy": 24.51, "fontSize": 20.57},
+          "row": "R",
+          "id": "E2"
+        },
+        {
+          "at": 494.52,
+          "radius": 4.31,
+          "caption": {"text": "ㄷ", "circle": 13.15, "dx": 0, "dy": 24.51, "fontSize": 20.57},
+          "row": "R",
+          "id": "E3"
+        },
+        {
+          "at": 710.29,
+          "radius": 4.31,
+          "caption": {"text": "ㄹ", "circle": 13.15, "dx": 0, "dy": 24.51, "fontSize": 20.57},
+          "row": "R",
+          "id": "E4"
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 0.91
+    }
+  ]
+}

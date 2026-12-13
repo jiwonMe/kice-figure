@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 492, "height": 453},
+  "description": "2024-JUN-physics2-Q19-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 173.42,
+      "y": 297,
+      "unit": 67.46,
+      "points": [],
+      "xAxis": {
+        "min": 0.0,
+        "max": 4.134747,
+        "ticks": [
+          {"at": 0, "label": "0", "dy": 19, "length": 0},
+          {"at": 1, "label": "*d*", "dy": 19, "length": 0},
+          {"at": 2, "label": "2*d*", "dy": 19, "length": 0},
+          {"at": 3, "label": "3*d*", "dy": 19, "length": 0}
+        ]
+      },
+      "yAxis": {"min": 0.0, "max": 2.918322, "ticks": []},
+      "regions": [
+        {"x": 0.0, "y": 0.0, "width": 1.0, "height": 2.28417, "fill": "#e5e5e5", "strokeWidth": 0.87},
+        {"x": 1.0, "y": 0.0, "width": 1.0, "height": 2.28417, "fill": "#d8d8d8", "strokeWidth": 0.87},
+        {"x": 2.0, "y": 0.0, "width": 1.0, "height": 2.28417, "fill": "#cbcbcb", "strokeWidth": 0.87}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": 32.78, "y": -174, "text": "Ⅰ", "fontSize": 29},
+        {"x": 100.08, "y": -174, "text": "Ⅱ", "fontSize": 29},
+        {"x": 166.38, "y": -174, "text": "Ⅲ", "fontSize": 29},
+        {"x": 35.58, "y": -132.9, "text": "*B*_0", "fontSize": 26.5},
+        {"x": 48.38, "y": 125, "text": "(가)", "fontSize": 31}
+      ]
+    },
+    {
+      "type": "inductionLoop",
+      "x": 173.42,
+      "y": 219.35,
+      "shape": {"kind": "frame", "width": 139.5, "height": 70.18},
+      "positions": [
+        {
+          "id": "P1",
+          "x": -69.75,
+          "y": 0.0,
+          "marker": {"edge": "right", "radius": 4.2, "label": {"text": "p", "dx": -15, "dy": 0}},
+          "velocity": {"angle": 0, "gap": 7.8, "length": 31, "label": {"text": "*v*"}},
+          "dash": [5.7, 3.23],
+          "dimensions": [
+            {"label": {"text": "*d*"}, "distance": 17.4, "side": "left", "headSize": 11, "curved": true},
+            {"label": {"text": "2*d*"}, "distance": 18.5, "side": "bottom", "headSize": 11, "curved": true}
+          ]
+        },
+        {
+          "id": "P2",
+          "x": 170.65,
+          "y": 0.0,
+          "marker": {"edge": "right", "radius": 4.2, "label": {"text": "p", "dx": -15, "dy": 0}},
+          "velocity": {"angle": 0, "gap": 7.8, "length": 31, "label": {"text": "*v*"}}
+        }
+      ],
+      "strokeWidth": 2.88,
+      "fontSize": 26.4
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 417, "height": 126},
+  "description": "2027-SEP-physics2-Q09-F01 · 음원과 음파 측정기 · 위치와 진행 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 11.74,
+      "y": 113.92,
+      "length": 396.86,
+      "size": 40,
+      "bodies": [
+        {
+          "id": "A",
+          "at": 48.78,
+          "width": 38.36,
+          "height": 76.095,
+          "lift": 0,
+          "shape": "soundMeter",
+          "fill": "#b3b3b3",
+          "strokeWidth": 0.97,
+          "title": {"text": "A", "dx": 6.84, "dy": -56.493, "fontSize": 27.51},
+          "sound": {
+            "facing": "right",
+            "mount": "stand",
+            "aperture": 30.77,
+            "depth": 13.73,
+            "neck": 8.39,
+            "post": 4.52,
+            "baseHeight": 8.42,
+            "offset": -0.48
+          }
+        },
+        {
+          "id": "B",
+          "at": 347.98,
+          "width": 38.36,
+          "height": 76.095,
+          "lift": 0,
+          "shape": "soundMeter",
+          "fill": "#b3b3b3",
+          "strokeWidth": 0.97,
+          "title": {"text": "B", "dx": -7.22, "dy": -56.493, "fontSize": 27.5},
+          "sound": {
+            "facing": "left",
+            "mount": "stand",
+            "aperture": 30.77,
+            "depth": 13.73,
+            "neck": 8.39,
+            "post": 4.52,
+            "baseHeight": 8.42,
+            "offset": 0.48
+          }
+        },
+        {
+          "id": "S",
+          "at": 198.26,
+          "width": 42.53,
+          "height": 76.14,
+          "lift": 0,
+          "shape": "speaker",
+          "fill": "#999",
+          "strokeWidth": 1.02,
+          "title": {"text": "음원 S", "dx": -0.03, "dy": -56.43, "fontSize": 23.5, "mathSize": 27.6},
+          "arrow": {
+            "length": 45.44,
+            "label": {"text": "*v*", "dx": -3.32, "dy": -12.65, "fontSize": 26.8},
+            "gap": 10.185,
+            "offset": 18.94,
+            "headSize": 12.9,
+            "strokeWidth": 2.45
+          },
+          "sound": {
+            "facing": "both",
+            "mount": "wheels",
+            "aperture": 30.78,
+            "depth": 15.06,
+            "neck": 10.56,
+            "post": 4.67,
+            "baseHeight": 29.46,
+            "wheel": 5.42,
+            "hub": true,
+            "waves": {"count": 3, "pitch": 8.42, "gap": 9.64, "radius": 13.41, "spread": 36.4, "strokeWidth": 0.93}
+          }
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.08
+    }
+  ]
+}

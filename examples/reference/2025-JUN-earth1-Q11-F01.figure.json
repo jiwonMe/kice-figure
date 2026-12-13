@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 618, "height": 159},
+  "description": "2025-JUN-earth1-Q11-F01 · 사건 순서·기간 띠 · 구간 띠와 범위 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "intervalStrip",
+      "x": 0,
+      "y": 0,
+      "unit": 1,
+      "rows": [
+        {
+          "id": "R",
+          "y": 52.21,
+          "height": 1.53,
+          "style": "axis",
+          "start": 9.54,
+          "bands": [{"end": 606.95}],
+          "head": 18.86,
+          "label": {"text": "시간", "dx": -20.61, "dy": 23.54, "fontSize": 24.15}
+        }
+      ],
+      "spans": [
+        {
+          "row": "R",
+          "from": "E1",
+          "to": "E2",
+          "label": {"text": "A", "dx": -1.12, "dy": -0.43, "fontSize": 27.14},
+          "side": "top",
+          "gap": 22.28,
+          "depth": 11.04,
+          "strokeWidth": 0.91,
+          "style": "dimension",
+          "extension": 18.37
+        },
+        {
+          "row": "R",
+          "from": "E2",
+          "to": "E3",
+          "label": {"text": "B", "dx": -0.51, "dy": -0.43, "fontSize": 27.14},
+          "side": "top",
+          "gap": 22.28,
+          "depth": 11.04,
+          "strokeWidth": 0.91,
+          "style": "dimension",
+          "extension": 18.37
+        }
+      ],
+      "sites": [
+        {
+          "at": 110.45,
+          "radius": 4.34,
+          "caption": {"text": "헬륨 원자핵\n형성", "dy": 71.12, "dx": 0, "fontSize": 24.23, "leading": 28.01},
+          "arrow": 40.61,
+          "strokeWidth": 0.91,
+          "head": 11.34,
+          "row": "R",
+          "id": "E1"
+        },
+        {
+          "at": 285.97,
+          "radius": 4.34,
+          "caption": {"text": "중성 원자\n형성", "dy": 71.12, "dx": 0, "fontSize": 24.23, "leading": 28.01},
+          "arrow": 40.61,
+          "strokeWidth": 0.91,
+          "head": 11.34,
+          "row": "R",
+          "id": "E2"
+        },
+        {
+          "at": 470.82,
+          "radius": 4.34,
+          "caption": {"text": "최초의 별과 은하\n형성", "dy": 71.12, "dx": 0, "fontSize": 24.23, "leading": 28.01},
+          "arrow": 40.61,
+          "strokeWidth": 0.91,
+          "head": 11.34,
+          "row": "R",
+          "id": "E3"
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 0.91
+    }
+  ]
+}

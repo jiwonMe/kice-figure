@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 441, "height": 294},
+  "description": "2026-JUN-physics1-Q12-F01 · 파면·간섭 중첩 · 장치와 받침, 연결점의 상대 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "left",
+          "kind": "bench",
+          "x": 73.43,
+          "y": 104.34,
+          "width": 77.88,
+          "height": 6.7,
+          "depth": {"x": -25.43, "y": -23.94},
+          "skew": -6.43,
+          "legs": 12.55
+        },
+        {
+          "id": "right",
+          "kind": "bench",
+          "x": 245.41,
+          "y": 90.69,
+          "width": 78.17,
+          "height": 6.81,
+          "depth": {"x": -25.42, "y": -23.68},
+          "skew": -6.18,
+          "legs": 12.55
+        },
+        {
+          "id": "A",
+          "kind": "speaker",
+          "x": 2.805,
+          "y": 1.66,
+          "width": 27.62,
+          "height": 48.48,
+          "depth": {"x": -13.29, "y": -12.37},
+          "skew": -2.18,
+          "support": "left",
+          "label": {"text": "A", "dx": 29.28, "dy": -23.1, "fontSize": 27.69}
+        },
+        {
+          "id": "B",
+          "kind": "speaker",
+          "x": 2.89,
+          "y": 1.78,
+          "width": 27.9,
+          "height": 48.46,
+          "depth": {"x": -13.37, "y": -12.43},
+          "skew": -2.21,
+          "support": "right",
+          "label": {"text": "B", "dx": 28.8, "dy": -18.22, "fontSize": 27.78}
+        },
+        {
+          "id": "O",
+          "kind": "meter",
+          "x": 277.34,
+          "y": 175.39,
+          "width": 10.37,
+          "height": 42.96,
+          "label": {"text": "0", "dx": 11.86, "dy": 15.92, "fontSize": 27.75},
+          "caption": {"text": "소음 측정기", "dx": -90.89, "dy": 31.88, "fontSize": 23.86},
+          "angle": 65.32,
+          "radius": 4.81,
+          "foreground": true
+        }
+      ],
+      "guides": [
+        {"from": "A", "to": "B", "dash": [5.72, 3.07], "strokeWidth": 1},
+        {"from": {"between": ["A", "B"]}, "to": "O", "dash": [5.49, 3.39], "strokeWidth": 0.94},
+        {
+          "from": {"unit": "O", "dx": -125.88, "dy": 9.94},
+          "to": {"unit": "O", "dx": 124.18, "dy": -9.78},
+          "strokeWidth": 1.15,
+          "kind": "arrow",
+          "headSize": 13.61,
+          "label": "*x*",
+          "dx": 117.59,
+          "dy": 6.64,
+          "fontSize": 26.66
+        },
+        {
+          "from": {"between": ["A", "B"], "at": 0.216, "dx": -4.04, "dy": -3.24},
+          "to": {"between": ["A", "B"], "at": 0.216, "dx": 4.04, "dy": 3.24},
+          "strokeWidth": 0.91
+        },
+        {
+          "from": {"between": ["A", "B"], "at": 0.239, "dx": -4.04, "dy": -3.24},
+          "to": {"between": ["A", "B"], "at": 0.239, "dx": 4.04, "dy": 3.24},
+          "strokeWidth": 0.91
+        },
+        {
+          "from": {"between": ["A", "B"], "at": 0.726, "dx": -4.04, "dy": -3.24},
+          "to": {"between": ["A", "B"], "at": 0.726, "dx": 4.04, "dy": 3.24},
+          "strokeWidth": 0.91
+        },
+        {
+          "from": {"between": ["A", "B"], "at": 0.751, "dx": -4.04, "dy": -3.24},
+          "to": {"between": ["A", "B"], "at": 0.751, "dx": 4.04, "dy": 3.24},
+          "strokeWidth": 0.91
+        }
+      ],
+      "angles": [
+        {"vertex": {"between": ["A", "B"]}, "from": "A", "to": "O", "radius": 15.88, "square": true},
+        {
+          "vertex": "O",
+          "from": {"unit": "O", "dx": -100, "dy": 7.95},
+          "to": {"between": ["A", "B"]},
+          "radius": 14.78,
+          "square": true
+        }
+      ],
+      "strokeWidth": 0.97,
+      "fontSize": 23.21,
+      "annotations": [{"x": 206.38, "y": 264.52, "text": "(가)", "fontSize": 29.34}]
+    }
+  ]
+}

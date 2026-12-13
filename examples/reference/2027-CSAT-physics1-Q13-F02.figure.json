@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 348, "height": 312},
+  "description": "2027-CSAT-physics1-Q13-F02 · 평행한 네 매질에서 경계 간 거리와 입사각",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "pB", "on": "B", "at": 0.3863018, "normal": {"forward": 37, "backward": 0}},
+        {"id": "qB", "on": "B", "at": 0.6808285, "normal": {"forward": 37, "backward": 0}},
+        {"id": "pC", "on": "C", "at": 0.3863018},
+        {"id": "qC", "on": "C", "at": 0.6808285},
+        {"id": "pD", "on": "D", "at": 0.3863018},
+        {"id": "qD", "on": "D", "at": 0.6808285},
+        {"id": "P", "x": 78.8, "y": 70, "label": {"text": "P", "dx": -7, "dy": -4}},
+        {"id": "end", "x": 293.8, "y": 70.3}
+      ],
+      "boundaries": [
+        {"id": "B", "kind": "line", "from": {"x": 9.75, "y": 92.9}, "to": {"x": 340.45, "y": 92.9}, "strokeWidth": 1.55},
+        {"id": "C", "kind": "line", "from": {"x": 9.75, "y": 141.35}, "to": {"x": 340.45, "y": 141.35}, "strokeWidth": 1.55},
+        {"id": "D", "kind": "line", "from": {"x": 9.75, "y": 190.4}, "to": {"x": 340.45, "y": 190.4}, "strokeWidth": 1.55}
+      ],
+      "rays": [
+        {"id": "P", "via": ["P", "pB"], "heads": [0.57], "strokeWidth": 2.42, "headSize": 12},
+        {"id": "exit", "via": ["qB", "end"], "heads": [1], "strokeWidth": 2.42, "headSize": 12}
+      ],
+      "angles": [
+        {"at": "pB", "from": 0, "to": 270, "radius": 8.3, "square": true},
+        {"at": "qB", "from": 180, "to": 270, "radius": 8.3, "square": true},
+        {"at": "pC", "from": 0, "to": 270, "radius": 8.3, "square": true},
+        {"at": "qC", "from": 180, "to": 270, "radius": 8.3, "square": true},
+        {"at": "pD", "from": 0, "to": 90, "radius": 8.3, "square": true},
+        {"at": "qD", "from": 180, "to": 90, "radius": 8.3, "square": true},
+        {"at": "pB", "from": {"normal": 1}, "to": "P", "radius": 22, "label": "*θ*_3", "dx": -1, "dy": 1},
+        {"at": "qB", "from": {"normal": 1}, "to": "end", "radius": 22, "label": "*θ*_3", "dx": 0, "dy": 0}
+      ],
+      "guides": [
+        {"from": "pB", "to": "pC", "dash": [3.2, 2.5], "strokeWidth": 0.95},
+        {"from": "qB", "to": "qC", "dash": [3.2, 2.5], "strokeWidth": 0.95},
+        {"from": "pC", "to": "pD", "dash": [3.2, 2.5], "strokeWidth": 0.95},
+        {"from": "qC", "to": "qD", "dash": [3.2, 2.5], "strokeWidth": 0.95},
+        {
+          "from": "pB",
+          "to": "qB",
+          "label": "2*d*",
+          "dx": 0,
+          "dy": -13,
+          "strokeWidth": 0.9,
+          "dash": [3.2, 2.5],
+          "kind": "dimension",
+          "baseline": 84.2,
+          "axis": "x",
+          "extension": 0,
+          "headSize": 10
+        },
+        {
+          "from": {"x": 315.5, "y": 92.9},
+          "to": {"x": 315.5, "y": 141.35},
+          "label": "*d*",
+          "dx": -12,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "baseline": 315.5,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 11
+        },
+        {
+          "from": {"x": 315.5, "y": 141.35},
+          "to": {"x": 315.5, "y": 190.4},
+          "label": "*d*",
+          "dx": -12,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "baseline": 315.5,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 11
+        }
+      ],
+      "media": [
+        {
+          "id": "A",
+          "polygon": [{"x": 9.75, "y": 12.4}, {"x": 340.45, "y": 12.4}, {"x": 340.45, "y": 92.9}, {"x": 9.75, "y": 92.9}],
+          "fill": "#d8d8d8",
+          "label": {"text": "A", "dx": -138, "dy": 14}
+        },
+        {
+          "id": "B",
+          "polygon": [{"x": 9.75, "y": 92.9}, {"x": 340.45, "y": 92.9}, {"x": 340.45, "y": 141.35}, {"x": 9.75, "y": 141.35}],
+          "fill": "white",
+          "label": {"text": "B", "dx": -138, "dy": 0}
+        },
+        {
+          "id": "C",
+          "polygon": [{"x": 9.75, "y": 141.35}, {"x": 340.45, "y": 141.35}, {"x": 340.45, "y": 190.4}, {"x": 9.75, "y": 190.4}],
+          "fill": "#e4e4e4",
+          "label": {"text": "C", "dx": -138, "dy": 0}
+        },
+        {
+          "id": "D",
+          "polygon": [{"x": 9.75, "y": 190.4}, {"x": 340.45, "y": 190.4}, {"x": 340.45, "y": 256.7}, {"x": 9.75, "y": 256.7}],
+          "fill": "#cacaca",
+          "label": {"text": "D", "dx": -138, "dy": -7}
+        }
+      ],
+      "annotations": [{"x": 175, "y": 286, "text": "(나)", "fontSize": 33}]
+    }
+  ]
+}

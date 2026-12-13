@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 558, "height": 276},
+  "description": "2025-SEP-physics2-Q12-F01 · 광학대 위의 장치와 거리",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 55,
+      "y": 124.2,
+      "length": 481.6,
+      "fontSize": 26.5,
+      "strokeWidth": 1.18,
+      "parts": [
+        {
+          "id": "lamp",
+          "kind": "lamp",
+          "at": -23.1,
+          "height": 93.2,
+          "width": 24.3,
+          "label": {"text": "광원", "dx": 4, "dy": 121.1, "fontSize": 23},
+          "offset": 4,
+          "carriage": 32.5
+        },
+        {
+          "id": "object",
+          "kind": "target",
+          "at": 56.6,
+          "height": 122,
+          "width": 40.7,
+          "label": {"text": "물체", "dx": 6, "dy": 123.7, "fontSize": 23},
+          "carriage": 28.5
+        },
+        {
+          "id": "lens",
+          "kind": "lens",
+          "at": 169.4,
+          "height": 60.7,
+          "width": 25.6,
+          "label": {"text": "볼록 렌즈", "dx": 6, "dy": 113.5, "fontSize": 23},
+          "offset": 10,
+          "carriage": 28.5
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "at": 398.3,
+          "height": 158.2,
+          "width": 37.7,
+          "label": {"text": "스크린", "dx": 10, "dy": 102.2, "fontSize": 23},
+          "offset": 22.7,
+          "carriage": 28.5
+        },
+        {"id": "sample", "kind": "magnifier", "at": 310.1, "height": 25.1, "width": 60.3, "offset": 128.4}
+      ],
+      "guides": [
+        {
+          "kind": "dimension",
+          "from": {"part": "object", "end": "top"},
+          "to": {"part": "screen", "end": "top"},
+          "baseline": -96.3,
+          "axis": "x",
+          "extension": 8.5,
+          "label": "80 cm",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        },
+        {
+          "kind": "dimension",
+          "from": {"part": "object", "end": "top"},
+          "to": {"part": "lens", "end": "top"},
+          "baseline": -71.15,
+          "axis": "x",
+          "extension": 9,
+          "label": "*d*",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        }
+      ],
+      "rail": {"top": 70.1, "depth": 22.6, "skew": 11.93, "thickness": 13.5, "spacing": 7.52}
+    }
+  ]
+}

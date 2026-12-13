@@ -1,0 +1,112 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 507, "height": 465},
+  "description": "2027-CSAT-physics1-Q16-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 178.89,
+      "y": 246.69,
+      "unit": 49.9,
+      "points": [{"id": "s1", "x": 0.68096, "y": 3.03988, "kind": "into", "radius": 8.49, "label": "*B*_0", "dx": 26.7, "dy": 0}],
+      "xAxis": {
+        "min": 0.0,
+        "max": 6.388377,
+        "ticks": [
+          {"at": 0, "label": "0", "dx": -14.54, "dy": 17.48, "length": 0},
+          {"at": 1, "label": "*d*", "dx": -11, "dy": 17},
+          {"at": 2, "label": "2*d*", "dy": 17},
+          {"at": 3, "label": "3*d*", "dx": 19.4, "dy": 17}
+        ],
+        "tickLength": 12.6
+      },
+      "yAxis": {
+        "min": 0.0,
+        "max": 4.633467,
+        "ticks": [
+          {"at": 1, "label": "*d*", "dx": -14, "dy": 17.2, "length": 12.9},
+          {"at": 2, "label": "2*d*", "dx": -20, "length": 12.9},
+          {"at": 3, "label": "3*d*", "dx": -20, "dy": -12.9, "length": 12.9}
+        ]
+      },
+      "regions": [
+        {"x": 0.0, "y": 2.001, "width": 1.9998, "height": 2.00321, "strokeWidth": 0.98},
+        {"x": 1.9998, "y": 2.001, "width": 2.0014, "height": 2.00321, "fill": "#e5e5e5", "strokeWidth": 0.97},
+        {"x": 0.0, "y": 0.0, "width": 1.9998, "height": 2.001, "fill": "#cbcbcb", "strokeWidth": 0.88},
+        {"x": 1.9998, "y": 0.0, "width": 2.0014, "height": 2.001, "fill": "#b2b2b2", "strokeWidth": 0.88}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": 13.71, "y": -182.79, "text": "Ⅰ", "fontSize": 26.5},
+        {"x": 185.39, "y": -182.79, "text": "Ⅱ", "fontSize": 26.4, "haloWidth": 4.7},
+        {"x": 21.3, "y": -17.81, "text": "Ⅲ", "fontSize": 26.4, "haloWidth": 4.7},
+        {"x": 181.38, "y": -17.81, "text": "Ⅳ", "fontSize": 26.4, "haloWidth": 4.7},
+        {"x": 149.25, "y": -152.55, "text": "5*B*_0", "fontSize": 26.5},
+        {"kind": "line", "x": -67.34, "y": -149.7, "x2": 0.0, "y2": -149.7, "dash": [4.4, 3], "strokeWidth": 0.93},
+        {"kind": "line", "x": -67.34, "y": -49.99, "x2": 0.0, "y2": -49.99, "dash": [4.4, 3], "strokeWidth": 0.93},
+        {"kind": "line", "x": 50.06, "y": 0.0, "x2": 50.06, "y2": 60.08, "dash": [4.4, 3], "strokeWidth": 0.93},
+        {"kind": "line", "x": 149.72, "y": 0.0, "x2": 149.72, "y2": 60.08, "dash": [4.4, 3], "strokeWidth": 0.93}
+      ]
+    },
+    {
+      "type": "inductionLoop",
+      "x": 61.67,
+      "y": 146.92,
+      "shape": {"kind": "frame", "width": 99.78, "height": 99.8},
+      "positions": [
+        {
+          "id": "P1",
+          "x": 0.0,
+          "y": 0.0,
+          "marker": {"edge": "right", "radius": 3.7, "label": {"text": "p", "dx": -15, "dy": -2}},
+          "velocity": {"angle": 0, "gap": 5.4, "length": 20.31, "strokeWidth": 1.43, "headSize": 10.56},
+          "dash": [5.62, 3.25],
+          "dimensions": [{"label": {"text": "2*d*"}, "distance": 17.5, "side": "bottom", "extension": 8.62, "headSize": 11}],
+          "squares": [{"edge": "right", "at": 0, "size": 9.2, "angle": 270}]
+        },
+        {
+          "id": "P2",
+          "x": 345.5,
+          "y": 0.0,
+          "marker": {"edge": "right", "radius": 3.7, "label": {"text": "p", "dx": -15, "dy": -2}},
+          "velocity": {"angle": 0, "gap": 5.4, "length": 20.31, "strokeWidth": 1.43, "headSize": 10.56},
+          "dash": [5.62, 3.1]
+        },
+        {
+          "id": "P3",
+          "x": 217.08,
+          "y": 209.81,
+          "marker": {"edge": "right", "radius": 3.7, "label": {"text": "p", "dx": -15, "dy": -2}},
+          "velocity": {"angle": 90, "gap": 3.59, "length": 20.31, "strokeWidth": 1.43, "headSize": 10.56, "site": {"edge": "top"}},
+          "dimensions": [{"label": {"text": "2*d*"}, "distance": 17.9, "side": "left", "extension": 8.62, "headSize": 11}],
+          "squares": [{"edge": "top", "at": 0, "size": 9.2, "angle": 0}]
+        }
+      ],
+      "strokeWidth": 2.47,
+      "fontSize": 26.4
+    },
+    {
+      "type": "symbolLegend",
+      "x": 66.29,
+      "y": 439.36,
+      "entries": [
+        {
+          "symbol": "into",
+          "size": 21.01,
+          "strokeWidth": 0.92,
+          "prefix": "*xy*",
+          "mathSize": 27.3,
+          "text": "평면에 수직으로 들어가는 방향",
+          "id": "K1"
+        }
+      ],
+      "fontSize": 24.04,
+      "spacing": 2.16,
+      "indent": 30.96,
+      "separatorAt": 17.8
+    }
+  ]
+}

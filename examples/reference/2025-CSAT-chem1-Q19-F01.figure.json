@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 888, "height": 240},
+  "description": "2025-CSAT-chem1-Q19-F01 · 물질 순차 투입·상태 단계 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 10.9,
+          "y": 9.4,
+          "width": 187.0,
+          "height": 166.6,
+          "chambers": [{"text": ""}, {"text": "B(*g*) 8*w* g"}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.684874, "thickness": 8.8, "label": {"text": "피스톤", "along": 0.14, "dx": 1, "dy": -37}}],
+          "caption": "(가)",
+          "captionGap": 35.5,
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 350.6,
+          "y": 9.4,
+          "width": 187.2,
+          "height": 166.6,
+          "chambers": [{"text": ""}, {"text": "A(*g*)\nB(*g*)\nC(*g*)"}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.339736, "thickness": 9}],
+          "caption": "(나)",
+          "captionGap": 35.5,
+          "id": "B"
+        },
+        {
+          "shape": "box",
+          "x": 690.2,
+          "y": 9.4,
+          "width": 187.2,
+          "height": 166.6,
+          "chambers": [{"text": ""}, {"text": "B(*g*)\nC(*g*)", "dy": 2, "lineHeight": 32}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.255102, "thickness": 8.8}],
+          "caption": "(다)",
+          "captionGap": 35.5,
+          "id": "C"
+        }
+      ],
+      "links": [
+        {"kind": "arrow", "from": "A", "to": "B", "gap": 9, "fontSize": 26, "label": "A(*g*) 10*w* g\n첨가"},
+        {"kind": "arrow", "from": "B", "to": "C", "gap": 11}
+      ]
+    }
+  ]
+}

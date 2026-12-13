@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 204, "height": 279},
+  "description": "2025-SEP-chem2-Q02-F03 · 분자 묶음·격자 배열 · 아이오딘 분자 결정 결정 구조 모형.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "crystalCell",
+      "x": 22.67,
+      "y": 76.78,
+      "a": {"x": 116.01, "y": 0},
+      "b": {"x": 0, "y": 116.17},
+      "c": {"x": 47.57, "y": -41.28},
+      "sites": [
+        {
+          "at": "fcc",
+          "radius": 5.61,
+          "tone": "silver",
+          "strokeWidth": 1.04,
+          "molecule": "pair",
+          "vector": {"x": 2.01, "y": 3.66},
+          "vectors": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {"x": 2.02, "y": 3.74},
+            {"x": 2.02, "y": 3.74},
+            {"x": 4.32, "y": -0.24},
+            {"x": 4.32, "y": -0.24},
+            {"x": 4.21, "y": -0.29},
+            {"x": 4.21, "y": -0.29}
+          ]
+        }
+      ],
+      "labels": [{"at": [0.5,1,0.5], "text": "I_2(*s*)", "dx": 0, "dy": 74.38, "fontSize": 26.6}],
+      "strokeWidth": 1.32,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.84,
+      "dash": [5.4,3.45]
+    }
+  ]
+}

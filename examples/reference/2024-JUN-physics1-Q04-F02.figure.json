@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 264, "height": 318},
+  "description": "2024-JUN-physics1-Q04-F02 · 외부 자기장·자성체 반응 · 방향과 시료의 배열",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "base",
+          "kind": "bench",
+          "x": 139.34,
+          "y": 305.64,
+          "width": 226.54,
+          "height": 9.85,
+          "fill": "#eee",
+          "strokeWidth": 0.99,
+          "depth": {"x": 0, "y": -75.88},
+          "backWidth": 104.65
+        },
+        {
+          "id": "plate",
+          "kind": "load",
+          "x": -0.02,
+          "y": 17.72,
+          "width": 138.55,
+          "height": 4.68,
+          "support": "base",
+          "fill": "#bbb",
+          "strokeWidth": 0.88,
+          "depth": {"x": 0, "y": -32.59},
+          "backWidth": 87.93
+        }
+      ],
+      "fontSize": 26.83,
+      "strokeWidth": 1.04
+    },
+    {
+      "type": "fieldDiagram",
+      "x": 0,
+      "y": 0,
+      "unit": 60,
+      "points": [],
+      "regions": [
+        {
+          "x": 1.858667,
+          "y": -4.2455,
+          "width": 0.924833,
+          "height": 0.543833,
+          "border": "none",
+          "direction": "parallel",
+          "angle": 90,
+          "columns": 3,
+          "insetX": 0,
+          "symbolSize": 11.16,
+          "symbolStrokeWidth": 1.44,
+          "label": "균일한 자기장",
+          "dx": 0.125,
+          "dy": -33.105,
+          "fontSize": 23.58
+        }
+      ],
+      "fontSize": 26.77,
+      "strokeWidth": 1.1
+    }
+  ]
+}

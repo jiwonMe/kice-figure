@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 636, "height": 225},
+  "description": "2027-CSAT-biology1-Q19-F01 · 가계도 · 복수 형질·미지 구성원",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "pedigree",
+      "x": 0,
+      "y": 0,
+      "size": 38.3,
+      "generations": [32.5, 104.4, 166],
+      "strokeWidth": 1.12,
+      "fontSize": 27,
+      "labelGap": 16.3,
+      "gray": "#d7d7d7",
+      "symbols": [
+        {"id": "f", "shape": "circle", "pattern": "plain", "title": "정상 여자"},
+        {"id": "ma", "shape": "square", "pattern": "hatch", "title": "(가) 발현 남자"},
+        {"id": "mb", "shape": "square", "pattern": "grid", "title": "(나) 발현 남자"},
+        {"id": "fb", "shape": "circle", "pattern": "grid", "title": "(나) 발현 여자"},
+        {"id": "mc", "shape": "square", "pattern": "gray", "title": "(가), (나) 발현 남자"}
+      ],
+      "members": [
+        {"id": "1", "x": 28.2, "generation": 0, "label": "1", "symbol": "ma"},
+        {"id": "2", "x": 109.4, "generation": 0, "label": "2", "symbol": "fb"},
+        {"id": "3", "x": 231.3, "generation": 0, "label": "3", "symbol": "mb"},
+        {"id": "4", "x": 312.6, "generation": 0, "label": "4", "symbol": "f"},
+        {"id": "a", "x": 68.8, "generation": 1, "label": "ⓐ"},
+        {"id": "5", "x": 271.8, "generation": 1, "label": "5", "symbol": "f"},
+        {"id": "6", "x": 170.4, "generation": 2, "label": "6", "symbol": "mc"}
+      ],
+      "families": [
+        {"parents": ["1", "2"], "children": ["a"]},
+        {"parents": ["3", "4"], "children": ["5"]},
+        {"parents": ["a", "5"], "children": ["6"]}
+      ],
+      "legend": {"x": 406.3, "y": 25.9, "size": 25.6, "fontSize": 21.6, "rowHeight": 36.6, "gap": 8}
+    }
+  ]
+}

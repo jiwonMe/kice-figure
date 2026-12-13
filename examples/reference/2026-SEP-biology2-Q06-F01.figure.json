@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 279, "height": 186},
+  "description": "2026-SEP-biology2-Q06-F01 · 순환 반응 경로 · 공통 원 위의 단계와 연결선, 출입하는 가지 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "ring": {"x": 121.76, "y": 88.81, "radius": 77.37},
+      "nodes": [
+        {
+          "id": "Y",
+          "x": 0.1108,
+          "y": 0.026,
+          "width": 71.22,
+          "height": 29.63,
+          "label": {"text": "Y", "dy": 0.96, "fontSize": 27.05},
+          "angle": 166.81638,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "RuBP",
+          "x": -0.5467,
+          "y": 0.1288,
+          "width": 71.22,
+          "height": 29.63,
+          "label": {"text": "RuBP", "dy": 0.96, "fontSize": 28.111, "dx": 1},
+          "angle": 13.26188,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "X",
+          "x": 0.0047,
+          "y": -8.21,
+          "width": 71.22,
+          "height": 29.63,
+          "label": {"text": "X", "dy": -0.04, "fontSize": 26.52},
+          "angle": -90.03314,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "기체",
+          "x": 248.66,
+          "y": 111.81,
+          "width": 41.74,
+          "height": 24.8,
+          "label": {"text": "CO_2", "fontSize": 26.245, "dx": 1},
+          "shape": "text",
+          "strokeWidth": 1.14
+        }
+      ],
+      "links": [
+        {"id": "e1", "from": "Y", "to": "RuBP", "route": "clockwise"},
+        {
+          "id": "e2",
+          "from": "RuBP",
+          "to": "X",
+          "route": "clockwise",
+          "branches": [{"at": 0.468, "target": "기체", "bend": -8.79, "gap": 3.53, "direction": "in"}]
+        },
+        {
+          "id": "e3",
+          "from": "X",
+          "to": "Y",
+          "label": {"text": "Ⅰ", "dx": -12.58, "dy": 10.55, "fontSize": 24.682},
+          "route": "clockwise"
+        }
+      ],
+      "strokeWidth": 2.49,
+      "headSize": 12.9,
+      "fontSize": 26.31
+    }
+  ]
+}

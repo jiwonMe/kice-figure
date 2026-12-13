@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 738, "height": 255},
+  "description": "2024-JUN-biology2-Q11-F01 · 항목·특징 대응선 · 구간 띠와 범위 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "intervalStrip",
+      "x": 0,
+      "y": 0,
+      "unit": 1,
+      "rows": [
+        {
+          "id": "R1",
+          "y": 83.28,
+          "height": 35.83,
+          "style": "tube",
+          "start": 47.23,
+          "strokeWidth": 1.14,
+          "bands": [
+            {"end": 64.78, "fill": "white"},
+            {"end": 98.11, "fill": "#dedede", "label": {"text": "A", "dx": -5.01, "dy": -0.08, "fontSize": 26.93}},
+            {"end": 112.86, "fill": "white"},
+            {"end": 146.61, "fill": "#dedede", "label": {"text": "C", "dx": -5.23, "dy": -0.3, "fontSize": 26.88}},
+            {"end": 160.92, "fill": "white"},
+            {"end": 258.13, "fill": "#cacaca", "label": {"text": "프로모터", "dx": -5.58, "dy": -0.18, "fontSize": 23.54}},
+            {"end": 362.56, "fill": "white", "label": {"text": "*x*", "dx": -6.26, "dy": -3.46, "fontSize": 29.36}}
+          ],
+          "cap": 7.76,
+          "output": {
+            "gap": 19.18,
+            "dy": -28.41,
+            "length": 236.8,
+            "strokeWidth": 1.43,
+            "headSize": 12.08,
+            "headWidth": 10.01,
+            "label": {"text": "*x*의 발현", "fontSize": 23.34, "mathSize": 27.38, "dy": -18.78},
+            "target": {"text": "이자 세포", "dx": 60.23, "dy": 0, "fontSize": 23.57}
+          }
+        },
+        {
+          "id": "R2",
+          "y": 136.07,
+          "height": 35.83,
+          "style": "tube",
+          "start": 47.23,
+          "strokeWidth": 1.14,
+          "bands": [
+            {"end": 64.78, "fill": "white"},
+            {"end": 98.11, "fill": "#dedede", "label": {"text": "B", "dx": -5.01, "dy": -0.08, "fontSize": 26.93}},
+            {"end": 112.86, "fill": "white"},
+            {"end": 146.61, "fill": "#dedede", "label": {"text": "C", "dx": -5.23, "dy": -0.3, "fontSize": 26.88}},
+            {"end": 160.92, "fill": "white"},
+            {"end": 258.13, "fill": "#cacaca", "label": {"text": "프로모터", "dx": -5.58, "dy": -0.18, "fontSize": 23.54}},
+            {"end": 362.56, "fill": "white", "label": {"text": "*y*", "dx": -6.26, "dy": -3.46, "fontSize": 29.36}}
+          ],
+          "cap": 7.76,
+          "output": {
+            "gap": 19.18,
+            "dy": 26.01,
+            "length": 236.8,
+            "strokeWidth": 1.43,
+            "headSize": 12.08,
+            "headWidth": 10.01,
+            "label": {"text": "*y*의 발현", "fontSize": 23.34, "mathSize": 27.38, "dy": -18.78},
+            "target": {"text": "간세포", "dx": 44.4, "dy": 0, "fontSize": 23.57}
+          }
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 0.91,
+      "envelope": {
+        "rx": 194.93,
+        "ry": 99.57,
+        "strokeWidth": 1.54,
+        "label": {"text": "세포 P", "dx": 0, "dy": 20.695, "fontSize": 23.69, "mathSize": 26.96}
+      }
+    }
+  ]
+}

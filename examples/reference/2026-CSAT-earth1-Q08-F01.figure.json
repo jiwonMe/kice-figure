@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 789, "height": 144},
+  "description": "2026-CSAT-earth1-Q08-F01 · 사건 순서·기간 띠 · 구간 띠와 범위 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "intervalStrip",
+      "x": 0,
+      "y": 0,
+      "unit": 1,
+      "rows": [
+        {
+          "id": "R",
+          "y": 49.94,
+          "height": 3.04,
+          "style": "axis",
+          "start": 10.34,
+          "bands": [{"end": 777.02}],
+          "head": 18.54,
+          "label": {"text": "시간", "dx": -20.61, "dy": 23.54, "fontSize": 24.15}
+        }
+      ],
+      "spans": [
+        {
+          "row": "R",
+          "from": "E1",
+          "to": "E2",
+          "label": {"text": "A", "dx": -1.12, "dy": -14.02, "fontSize": 27.14},
+          "side": "top",
+          "gap": 10.43,
+          "depth": 11.04,
+          "strokeWidth": 0.91,
+          "style": "dimension",
+          "extension": 13.36
+        },
+        {
+          "row": "R",
+          "from": "E2",
+          "to": "E3",
+          "label": {"text": "B", "dx": -0.51, "dy": -14.02, "fontSize": 27.14},
+          "side": "top",
+          "gap": 10.43,
+          "depth": 11.04,
+          "strokeWidth": 0.91,
+          "style": "dimension",
+          "extension": 13.36
+        },
+        {
+          "row": "R",
+          "from": "E3",
+          "to": "E4",
+          "label": {"text": "C", "dx": 0, "dy": -14.02, "fontSize": 27.14},
+          "side": "top",
+          "gap": 10.43,
+          "depth": 11.04,
+          "strokeWidth": 0.91,
+          "style": "dimension",
+          "extension": 13.36
+        }
+      ],
+      "sites": [
+        {
+          "at": 96.85,
+          "radius": 4.34,
+          "caption": {"text": "최초의\n다세포 생물 출현", "dy": 57.62, "dx": 0, "fontSize": 24.23, "leading": 28.01},
+          "arrow": 26.12,
+          "strokeWidth": 0.91,
+          "head": 11.34,
+          "row": "R",
+          "id": "E1"
+        },
+        {
+          "at": 292.54,
+          "radius": 4.34,
+          "caption": {"text": "최초의\n육상 식물 출현", "dy": 57.62, "dx": 0, "fontSize": 24.23, "leading": 28.01},
+          "arrow": 26.12,
+          "strokeWidth": 0.91,
+          "head": 11.34,
+          "row": "R",
+          "id": "E2"
+        },
+        {
+          "at": 488.07,
+          "radius": 4.34,
+          "caption": {"text": "최초의\n속씨식물 출현", "dy": 57.62, "dx": 0, "fontSize": 24.23, "leading": 28.01},
+          "arrow": 26.12,
+          "strokeWidth": 0.91,
+          "head": 11.34,
+          "row": "R",
+          "id": "E3"
+        },
+        {
+          "at": 683.62,
+          "radius": 4.34,
+          "caption": {"text": "화폐석\n멸종", "dy": 57.62, "dx": 0, "fontSize": 24.23, "leading": 28.01},
+          "arrow": 26.12,
+          "strokeWidth": 0.91,
+          "head": 11.34,
+          "row": "R",
+          "id": "E4"
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 0.91
+    }
+  ]
+}

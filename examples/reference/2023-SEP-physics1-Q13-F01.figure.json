@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 405, "height": 309},
+  "description": "2023-SEP-physics1-Q13-F01 · 직선 충돌 전후 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 13.75,
+      "y": 217.45,
+      "length": 362.95,
+      "size": 45.9,
+      "bodies": [
+        {"id": "A", "at": 49.7, "label": {"text": "A"}, "arrow": {"length": 35, "label": {"text": "2*p*"}, "gap": 3.4}},
+        {"id": "B", "at": 150.93, "label": {"text": "B"}, "arrow": {"length": 35, "label": {"text": "*p*"}, "gap": 4}},
+        {"id": "C", "at": 299.42, "label": {"text": "C"}, "arrow": {"length": -35, "label": {"text": "*p*"}, "gap": 3.5}}
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.19,
+      "axis": {"label": {"text": "*x*", "dx": -8, "dy": 13.6}, "headSize": 14.8},
+      "caption": {"text": "(가)", "dx": 0.275, "dy": 59.65, "fontSize": 27.8},
+      "ticks": [
+        {"at": 49.7, "label": {"text": "0", "dy": 24.5}, "size": 8},
+        {"at": 299.42, "label": {"text": "18*L*", "dy": 24.5}, "size": 8}
+      ]
+    }
+  ]
+}

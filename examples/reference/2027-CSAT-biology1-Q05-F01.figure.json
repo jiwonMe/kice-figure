@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 384, "height": 195},
+  "description": "2027-CSAT-biology1-Q05-F01 · 요소 간 상호작용망 · 생태계와 개체군, 구성 요소 사이의 상호 작용",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {"id": "생태계", "x": 191.69, "y": 106.95, "width": 369.04, "height": 160.44, "corner": 8.99},
+        {"id": "군집", "x": -15.08, "y": 5.64, "width": 295.44, "height": 133.92, "corner": 8.29, "parent": "생태계"},
+        {
+          "id": "표제",
+          "x": -0.03,
+          "y": -80.21,
+          "width": 111.89,
+          "height": 29.21,
+          "label": {"text": "생태계", "fontSize": 20.1},
+          "shape": "pill",
+          "parent": "생태계",
+          "fill": "#e6e6e6"
+        },
+        {
+          "id": "왼쪽",
+          "x": -146.94,
+          "y": -0.07,
+          "width": 28.65,
+          "height": 119.21,
+          "label": {"text": "생\n물\n\n군\n집", "fontSize": 20.1, "leading": 21.61, "emptyLineHeight": 11.06},
+          "shape": "pill",
+          "parent": "군집",
+          "fill": "#e6e6e6"
+        },
+        {
+          "id": "환경",
+          "x": 165.53,
+          "y": -0.36,
+          "width": 20.1,
+          "height": 145.39,
+          "label": {"text": "비\n생\n물\n적\n\n요\n인", "fontSize": 20.1, "leading": 20.77, "emptyLineHeight": 10.68, "dx": 1, "dy": 4},
+          "shape": "text",
+          "parent": "생태계"
+        },
+        {"id": "A", "x": -73.87, "y": 11.97, "width": 98.16, "height": 98.16, "shape": "ellipse", "parent": "군집"},
+        {
+          "id": "A이름",
+          "x": 0,
+          "y": -56.68,
+          "width": 94.17,
+          "height": 29.14,
+          "label": {"text": "개체군 A", "fontSize": 20.1, "mathSize": 22.8738, "dy": -0.14, "dx": 3},
+          "shape": "pill",
+          "parent": "A",
+          "fill": "#e6e6e6"
+        },
+        {"id": "B", "x": 65.88, "y": 11.97, "width": 98.16, "height": 98.16, "shape": "ellipse", "parent": "군집"},
+        {
+          "id": "B이름",
+          "x": 0,
+          "y": -56.68,
+          "width": 94.17,
+          "height": 29.14,
+          "label": {"text": "개체군 B", "fontSize": 20.301, "mathSize": 22.8738, "dy": -0.14, "dx": 4},
+          "shape": "pill",
+          "parent": "B",
+          "fill": "#e6e6e6"
+        },
+        {"id": "A1", "x": 7.73, "y": -29.84, "width": 14.06, "height": 14.06, "shape": "box", "parent": "A"},
+        {"id": "A2", "x": -20.87, "y": 21.95, "width": 18.68, "height": 18.68, "shape": "box", "parent": "A"},
+        {"id": "A3", "x": 24.18, "y": 16.3, "width": 23.52, "height": 23.52, "shape": "box", "parent": "A"},
+        {"id": "B1", "x": 2.44, "y": -25.83, "width": 16.64, "height": 16.64, "shape": "ellipse", "parent": "B"},
+        {"id": "B2", "x": -21.79, "y": 13.29, "width": 20.44, "height": 20.44, "shape": "ellipse", "parent": "B"},
+        {"id": "B3", "x": 21.87, "y": 12.14, "width": 25.92, "height": 25.92, "shape": "ellipse", "parent": "B"}
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "A",
+          "to": "B",
+          "label": {"text": "ㄴ", "dx": 0, "dy": -28.565, "fontSize": 22.06, "circle": 12.83},
+          "route": "pair",
+          "startGap": 10.495,
+          "endGap": 10.495,
+          "strokeWidth": 1.25,
+          "headSize": 11.56,
+          "separation": 11.590000000000003,
+          "frame": {"margin": 3.66, "padding": 6.91, "strokeWidth": 0.91, "dash": [3.4,2.2]},
+          "exit": "right",
+          "entry": "left",
+          "exitOffset": 0.5450000000000017,
+          "entryOffset": 0.5450000000000017
+        },
+        {
+          "id": "e2",
+          "from": "A2",
+          "to": "A1",
+          "label": {"text": "ㄱ", "dx": -21.73, "dy": -12.21, "fontSize": 23.384, "circle": 12.83},
+          "route": "pair",
+          "startGap": 8.51,
+          "endGap": 8.65,
+          "strokeWidth": 1.14,
+          "headSize": 9.68,
+          "separation": 7.45,
+          "frame": {"margin": 4.06, "padding": 6.11, "strokeWidth": 0.91, "dash": [3.4,2.2]},
+          "swap": true
+        },
+        {
+          "id": "e3",
+          "from": "B",
+          "to": "환경",
+          "label": {"text": "ㄷ", "dx": -12.04, "dy": -26.590000000000003, "fontSize": 22.06, "circle": 12.83},
+          "caption": {"text": "ㄹ", "dx": -12.04, "dy": 24.219999999999985, "fontSize": 23.825, "circle": 12.83},
+          "route": "pair",
+          "startGap": 3.57,
+          "endGap": 3.71,
+          "strokeWidth": 2.24,
+          "headSize": 14.41,
+          "separation": 11.819999999999993,
+          "exit": "right",
+          "entry": "left",
+          "exitOffset": -10.39,
+          "entryOffset": 7.579999999999998
+        }
+      ],
+      "strokeWidth": 1.17,
+      "headSize": 11.75,
+      "fontSize": 20.1
+    }
+  ]
+}

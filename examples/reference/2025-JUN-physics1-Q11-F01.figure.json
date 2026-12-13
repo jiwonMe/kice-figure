@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 897, "height": 207},
+  "description": "2025-JUN-physics1-Q11-F01 · 시간에 따른 두 물체의 위치 비교 · 실험 결과 표",
+  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "marks": [
+    {
+      "type": "table",
+      "x": 11.49,
+      "y": 56.5,
+      "width": 874.04,
+      "rowHeight": 47,
+      "fontSize": 28.67,
+      "fit": false,
+      "padding": 1,
+      "strokeWidth": 0.98,
+      "columns": [{"width": 220.03}],
+      "snap": true,
+      "caption": {"text": "〔실험 결과〕", "fontSize": 34.22, "align": "left", "gap": 16.91},
+      "rows": [
+        {"cells": ["시간(초)", "0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "0.8"]},
+        {"cells": ["A의 위치(cm)", 6, 12, 18, 24, 28, 31, 34, 37]},
+        {"cells": ["B의 위치(cm)", 26, 26, 26, 26, 30, 36, 42, 48]}
+      ]
+    }
+  ]
+}

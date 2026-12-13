@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 612, "height": 168},
+  "description": "2026-JUN-physics1-Q06-F02 · 직선 충돌 전후 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 0,
+      "y": 86.02,
+      "length": 130.29,
+      "size": 40.6,
+      "bodies": [
+        {
+          "id": "C",
+          "at": 64.12,
+          "fill": "#e5e5e5",
+          "label": {"text": "C"},
+          "arrow": {"length": 37.4, "label": {"text": "*v*_1"}, "gap": 4}
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.05,
+      "surface": {"text": "수평면", "dx": -34.49, "dy": 20.65, "fontSize": 22.9}
+    },
+    {
+      "type": "motionTrack",
+      "x": 196,
+      "y": 86.02,
+      "length": 408.17,
+      "size": 40.65,
+      "bodies": [
+        {
+          "id": "B0",
+          "at": 78.56,
+          "dash": [4.5, 3],
+          "label": {"text": "B"},
+          "title": {"text": "2 m/s", "dx": 0, "dy": -39.6},
+          "arrow": {"length": 37.4, "gap": 4}
+        },
+        {
+          "id": "C0",
+          "at": 188.84,
+          "dash": [4.5, 3],
+          "label": {"text": "C"},
+          "title": {"text": "정지", "dx": 0, "dy": -41.4, "fontSize": 23}
+        },
+        {"id": "B", "at": 247.05, "label": {"text": "B"}},
+        {
+          "id": "C",
+          "at": {"body": "B", "side": "right"},
+          "fill": "#e5e5e5",
+          "label": {"text": "C"},
+          "arrow": {"length": 37.5, "label": {"text": "*v*_2"}, "gap": 4}
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.05,
+      "surface": {"text": "수평면", "dx": -34.17, "dy": 20.65, "fontSize": 22.9},
+      "caption": {"text": "(나)", "dx": -0.085, "dy": 54.98, "fontSize": 27.8}
+    }
+  ]
+}

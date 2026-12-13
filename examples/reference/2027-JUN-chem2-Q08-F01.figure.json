@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 711, "height": 240},
+  "description": "2027-JUN-chem2-Q08-F01 · 비커의 액면과 반응 전후의 조건 · 상태 변화 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "x": 15.98,
+          "y": 11.94,
+          "width": 216.86,
+          "height": 175.64,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.32,
+          "radius": 12.45,
+          "strokeWidth": 2.54,
+          "caption": "(가)",
+          "captionGap": 26.63,
+          "captionSize": 29.12,
+          "chambers": [
+            {"text": ""},
+            {"text": "0.1 M  HA (*aq*)\n500 mL", "dy": 5.235, "fontSize": 28.683, "lineHeight": 36.47, "fill": "#e5e5e5", "dx": 0}
+          ],
+          "dividers": [{"kind": "surface", "at": 0.29190389, "thickness": 1.07}],
+          "id": "A"
+        },
+        {
+          "x": 477.76,
+          "y": 11.94,
+          "width": 216.86,
+          "height": 175.64,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.32,
+          "radius": 12.45,
+          "strokeWidth": 2.54,
+          "caption": "(나)",
+          "captionGap": 26.63,
+          "captionSize": 29.12,
+          "chambers": [
+            {"text": ""},
+            {"text": "\\frac{[A^−]}{[HA]}  =  1\n500 mL", "dy": 11.675, "fontSize": 27.58, "lineHeight": 54.98, "fill": "#e5e5e5"}
+          ],
+          "dividers": [{"kind": "surface", "at": 0.29190389, "thickness": 1.07}],
+          "id": "B"
+        }
+      ],
+      "links": [
+        {
+          "from": "A",
+          "to": "B",
+          "kind": "arrow",
+          "fromAt": 0.5000569,
+          "toAt": 0.5000569,
+          "gap": 33.345,
+          "headSize": 13.71,
+          "headWidth": 11.15,
+          "strokeWidth": 1.56,
+          "notes": [
+            {"text": "NaOH (*s*)", "dx": -0.67, "dy": -52.93, "fontSize": 29.256},
+            {"text": "*x* g", "dx": -33.52, "dy": -22.03, "fontSize": 28.54},
+            {"text": "첨가", "dx": 20.73, "dy": -18.86, "fontSize": 24.612}
+          ]
+        }
+      ],
+      "fontSize": 26.82
+    }
+  ]
+}

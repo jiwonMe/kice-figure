@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 612, "height": 426},
+  "description": "2026-JUN-earth2-Q02-F01 · 예·아니요 판단 분기 · 두 판단과 예·아니요에 따른 세 갈래",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "시작",
+          "x": 242.42,
+          "y": 31.135,
+          "width": 378.1,
+          "height": 42.17,
+          "label": {"text": "변성 광상, 퇴적 광상, 화성 광상", "dy": 0.42, "dx": 1, "fontSize": 24.775}
+        },
+        {
+          "id": "판단1",
+          "x": 243.21,
+          "y": 140.39,
+          "width": 464.24,
+          "height": 112.87,
+          "label": {"text": "암석이나 기존 광상의\n변성 작용으로 형성되었는가?", "dy": -5.05, "leading": 28.82, "dx": 3},
+          "shape": "diamond"
+        },
+        {
+          "id": "A",
+          "x": 558.29,
+          "y": 140.39,
+          "width": 90.2,
+          "height": 42.25,
+          "label": {"text": "A", "dy": -1.87, "fontSize": 28.868}
+        },
+        {
+          "id": "판단2",
+          "x": 243.21,
+          "y": 285.01,
+          "width": 464.24,
+          "height": 112.87,
+          "label": {"text": "마그마가 냉각되는 과정에서\n형성되었는가?", "dy": 8.65, "leading": 28.82, "fontSize": 24.087},
+          "shape": "diamond"
+        },
+        {
+          "id": "B",
+          "x": 558.29,
+          "y": 285.01,
+          "width": 90.2,
+          "height": 42.25,
+          "label": {"text": "B", "dy": -0.87, "fontSize": 28.868}
+        },
+        {
+          "id": "C",
+          "x": 243.21,
+          "y": 394.42,
+          "width": 90.2,
+          "height": 42.25,
+          "label": {"text": "C", "dy": -0.87, "fontSize": 27.265}
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "판단1",
+          "to": "A",
+          "label": {"text": "예", "dx": -5.45, "dy": -14.6, "fontSize": 21.624, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e2",
+          "from": "판단2",
+          "to": "B",
+          "label": {"text": "예", "dx": -5.45, "dy": -14.6, "fontSize": 22.032, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {"id": "e3", "from": "시작", "to": "판단1", "route": "yFirst"},
+        {
+          "id": "e4",
+          "from": "판단1",
+          "to": "판단2",
+          "label": {"text": "아니요", "dx": 38.56, "dy": -1, "fontSize": 21.63},
+          "route": "yFirst"
+        },
+        {
+          "id": "e5",
+          "from": "판단2",
+          "to": "C",
+          "label": {"text": "아니요", "dx": 38.56, "dy": -2, "fontSize": 21.424},
+          "route": "yFirst"
+        }
+      ],
+      "strokeWidth": 1.21,
+      "headSize": 11.08,
+      "fontSize": 22.94
+    }
+  ]
+}

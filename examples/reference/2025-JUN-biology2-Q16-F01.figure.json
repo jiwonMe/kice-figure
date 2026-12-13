@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 294, "height": 282},
+  "description": "2025-JUN-biology2-Q16-F01 · 순환 반응 경로 · 공통 원 위의 단계와 연결선, 출입하는 가지 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "ring": {"x": 147.14, "y": 129.38, "radius": 108.7},
+      "nodes": [
+        {
+          "id": "X",
+          "x": -0.0016,
+          "y": 5.53,
+          "width": 72.59,
+          "height": 28.49,
+          "label": {"text": "X", "dy": -1.04, "fontSize": 25.99},
+          "angle": 89.98334,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "Y",
+          "x": -2.3346,
+          "y": -0.7757,
+          "width": 72.59,
+          "height": 28.49,
+          "label": {"text": "Y", "dy": -0.04, "fontSize": 25.99},
+          "angle": -18.38037,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "Z",
+          "x": 2.4154,
+          "y": -0.8033,
+          "width": 72.59,
+          "height": 28.49,
+          "label": {"text": "Z", "dy": -0.04, "fontSize": 25.724},
+          "angle": -161.60431,
+          "strokeWidth": 1.14
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "X",
+          "to": "Y",
+          "label": {"text": "Ⅰ", "dx": 15.03, "dy": -5.36, "fontSize": 23.913},
+          "route": "clockwise"
+        },
+        {
+          "id": "e2",
+          "from": "Y",
+          "to": "Z",
+          "label": {"text": "Ⅱ", "dx": -2, "dy": 18.62, "fontSize": 26.989},
+          "route": "clockwise"
+        },
+        {
+          "id": "e3",
+          "from": "Z",
+          "to": "X",
+          "label": {"text": "Ⅲ", "dx": -18.8, "dy": -4.51, "fontSize": 24.872},
+          "route": "clockwise"
+        }
+      ],
+      "strokeWidth": 2.43,
+      "headSize": 15.98,
+      "fontSize": 26.31
+    }
+  ]
+}

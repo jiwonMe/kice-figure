@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 294, "height": 252},
+  "description": "2027-JUN-physics1-Q08-F01 · 상태 변화 과정과 진행 방향 · 축 눈금이 없는 곳은 도판상의 상대 좌표로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "statePath",
+      "x": 63.47,
+      "y": 209.44,
+      "xAxis": {
+        "length": 218.18,
+        "title": {"text": "절대 온도", "dx": -48.26, "dy": 20.27, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.07
+      },
+      "yAxis": {
+        "length": 197.52,
+        "title": {"text": "압력", "dx": -31.35, "dy": 10.64, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.07
+      },
+      "origin": {"text": "0", "dx": -6.26, "dy": 13.22, "fontSize": 26.75},
+      "points": [
+        {"id": "A", "x": 88.45, "y": 89.01, "label": {"text": "A", "dx": -17.79, "dy": -2.04, "fontSize": 27.68}},
+        {"id": "B", "x": 176.54, "y": 177.17, "label": {"text": "B", "dx": 14.81, "dy": -4.88, "fontSize": 27.47}},
+        {"id": "C", "x": "B", "y": 39.58, "label": {"text": "C", "dx": 14.66, "dy": -3.98, "fontSize": 27.49}},
+        {"id": "D", "x": "A", "y": 20.07, "label": {"text": "D", "dx": -17.78, "dy": -1.96, "fontSize": 27.66}}
+      ],
+      "paths": [
+        {"id": "AB", "from": "A", "to": "B", "at": 0.496, "headSize": 11.68},
+        {"id": "BC", "from": "B", "to": "C", "at": 0.496, "headSize": 11.68},
+        {"id": "CD", "from": "C", "to": "D", "at": 0.496, "headSize": 11.68},
+        {"id": "DA", "from": "D", "to": "A", "at": 0.496, "headSize": 11.68}
+      ],
+      "strokeWidth": 2.46,
+      "fontSize": 26.75,
+      "dot": 3.1
+    }
+  ]
+}

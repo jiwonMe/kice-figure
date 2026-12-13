@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 330, "height": 279},
+  "description": "2024-JUN-physics1-Q08-F01 · 상태 변화 과정과 진행 방향 · 축 눈금이 없는 곳은 도판상의 상대 좌표로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "statePath",
+      "x": 65.56,
+      "y": 234.23,
+      "xAxis": {
+        "length": 254.34,
+        "title": {"text": "부피", "dx": -23.53, "dy": 19.82, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.14
+      },
+      "yAxis": {
+        "length": 226.11,
+        "title": {"text": "압력", "dx": -32.17, "dy": 13.29, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.14
+      },
+      "origin": {"text": "0", "dx": -11.69, "dy": 11.26, "fontSize": 26.75},
+      "points": [
+        {"id": "A", "x": 47.42, "y": 205.85},
+        {"id": "B", "x": 209.11, "y": 46.9},
+        {"id": "C", "x": "B", "y": 16.2, "xGuide": {"dash": [6.91, 3.17], "strokeWidth": 1.02}},
+        {"id": "D", "x": "A", "y": 67.9, "xGuide": {"dash": [6.91, 3.17], "strokeWidth": 1.04}}
+      ],
+      "paths": [
+        {
+          "id": "AB",
+          "from": "A",
+          "in": {"x": -96.767, "y": -19.102},
+          "to": "B",
+          "out": {"x": 19.129, "y": 98.377},
+          "at": 0.6188,
+          "headSize": 13.23,
+          "label": {"text": "I", "dx": 11.718, "dy": -13.5, "fontSize": 27.9}
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C",
+          "headSize": 12.8,
+          "label": {"text": "II", "dx": 17.53, "dy": 0.05, "fontSize": 27.81}
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "in": {"x": 29.28, "y": 39.262},
+          "to": "D",
+          "out": {"x": -70.39, "y": -4.506},
+          "at": 0.4635,
+          "headSize": 12.58,
+          "label": {"text": "III", "dx": -16.684, "dy": 13.362, "fontSize": 27.73}
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A",
+          "at": 0.408,
+          "headSize": 12.66,
+          "label": {"text": "IV", "dx": -21.35, "dy": 0.1336, "fontSize": 27.7}
+        }
+      ],
+      "strokeWidth": 2.34,
+      "fontSize": 26.75,
+      "dot": 4.34
+    }
+  ]
+}

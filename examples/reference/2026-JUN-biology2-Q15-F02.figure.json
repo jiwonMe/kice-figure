@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 462, "height": 204},
+  "description": "2026-JUN-biology2-Q15-F02 · 평행 가닥·구간 괄호 · 구간 띠와 범위 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "intervalStrip",
+      "x": 9.48,
+      "y": 0,
+      "unit": 1,
+      "rows": [
+        {"id": "A", "y": 51.28, "height": 7.35, "bands": [{"end": 442.45}]},
+        {"id": "B", "y": 61.59, "height": 7.35, "bands": [{"end": 442.45, "fill": "#999"}]},
+        {
+          "id": "C",
+          "y": 140.45,
+          "height": 7.35,
+          "bands": [{"end": 219.655, "fill": "#999"}, {"end": 442.45, "fill": "#999", "gap": 3.14}]
+        },
+        {"id": "D", "y": 150.9, "height": 7.35, "bands": [{"end": 442.45}]}
+      ],
+      "spans": [
+        {
+          "row": "A",
+          "from": {"edge": 0},
+          "to": {"edge": 1},
+          "label": {"text": "Ⅰ", "dx": 0, "dy": -18.31, "fontSize": 27.39},
+          "side": "top",
+          "gap": 5.52,
+          "depth": 3.02,
+          "strokeWidth": 0.92
+        },
+        {
+          "row": "B",
+          "from": {"edge": 0},
+          "to": {"edge": 1},
+          "label": {"text": "가", "circle": 12.55, "dx": 0, "dy": 20.66, "fontSize": 20.66},
+          "side": "bottom",
+          "gap": 5.72,
+          "depth": 3.32,
+          "strokeWidth": 0.91
+        },
+        {
+          "row": "C",
+          "from": {"edge": 0},
+          "to": {"edge": 1},
+          "label": {"text": "나", "circle": 12.55, "dx": -0.12, "dy": -20.77, "fontSize": 20.66},
+          "side": "top",
+          "gap": 5.73,
+          "depth": 3.11,
+          "strokeWidth": 0.89,
+          "inset": 0.7
+        },
+        {
+          "row": "C",
+          "from": 222.795,
+          "to": {"edge": 2},
+          "label": {"text": "다", "circle": 12.55, "dx": 0.19, "dy": -20.77, "fontSize": 20.66},
+          "side": "top",
+          "gap": 5.73,
+          "depth": 3.02,
+          "strokeWidth": 0.89,
+          "inset": 0.7
+        },
+        {
+          "row": "D",
+          "from": {"edge": 0},
+          "to": {"edge": 1},
+          "label": {"text": "Ⅱ", "dx": 0.18, "dy": 19.17, "fontSize": 27.39},
+          "side": "bottom",
+          "gap": 5.87,
+          "depth": 3.29,
+          "strokeWidth": 0.95
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 0.91
+    }
+  ]
+}

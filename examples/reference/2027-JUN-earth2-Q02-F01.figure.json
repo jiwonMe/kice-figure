@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 561, "height": 462},
+  "description": "2027-JUN-earth2-Q02-F01 · 예·아니요 판단 분기 · 두 판단과 예·아니요에 따른 세 갈래",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "시작",
+          "x": 225.675,
+          "y": 35.395,
+          "width": 430.23,
+          "height": 46.69,
+          "label": {"text": "조력 발전, 파력 발전, 해수 온도차 발전", "dy": -0.58, "fontSize": 24.775}
+        },
+        {
+          "id": "판단1",
+          "x": 225.67,
+          "y": 156.32,
+          "width": 378.38,
+          "height": 109.41,
+          "label": {"text": "조수 간만의 차를\n이용하는가?", "dy": 2.88, "leading": 28.82, "dx": -1, "fontSize": 24.775},
+          "shape": "diamond"
+        },
+        {
+          "id": "A",
+          "x": 511.75,
+          "y": 156.32,
+          "width": 78.02,
+          "height": 46.44,
+          "label": {"text": "A", "dy": -0.87, "fontSize": 28.868}
+        },
+        {
+          "id": "판단2",
+          "x": 225.67,
+          "y": 308.98,
+          "width": 378.38,
+          "height": 109.41,
+          "label": {"text": "파도의 운동 에너지를\n이용하는가?", "dy": 6.88, "leading": 28.82, "dx": -1, "fontSize": 24.775},
+          "shape": "diamond"
+        },
+        {
+          "id": "B",
+          "x": 511.75,
+          "y": 308.98,
+          "width": 78.02,
+          "height": 46.44,
+          "label": {"text": "B", "dy": 0.13, "fontSize": 28.067}
+        },
+        {
+          "id": "C",
+          "x": 225.67,
+          "y": 429.83,
+          "width": 78.02,
+          "height": 46.44,
+          "label": {"text": "C", "dy": -0.87, "fontSize": 28.334}
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "판단1",
+          "to": "A",
+          "label": {"text": "예", "dx": 0, "dy": -17.36, "fontSize": 22.032, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e2",
+          "from": "판단2",
+          "to": "B",
+          "label": {"text": "예", "dx": 0, "dy": -17.36, "fontSize": 22.032, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {"id": "e3", "from": "시작", "to": "판단1", "route": "yFirst"},
+        {
+          "id": "e4",
+          "from": "판단1",
+          "to": "판단2",
+          "label": {"text": "아니요", "dx": 37.56, "dy": -1, "fontSize": 22.248},
+          "route": "yFirst"
+        },
+        {
+          "id": "e5",
+          "from": "판단2",
+          "to": "C",
+          "label": {"text": "아니요", "dx": 37.56, "dy": -1, "fontSize": 22.248},
+          "route": "yFirst"
+        }
+      ],
+      "strokeWidth": 1.21,
+      "headSize": 12.8,
+      "fontSize": 22.94
+    }
+  ]
+}

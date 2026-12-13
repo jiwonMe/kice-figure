@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 573, "height": 240},
+  "description": "2025-SEP-chem2-Q20-F01 · 꼭지로 연결한 복수 용기 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "round",
+          "x": 10.45,
+          "y": 83.55,
+          "width": 133.7,
+          "chambers": [{"text": "A(*g*)\n0.5 atm\n*V* L", "dy": 1, "lineHeight": 37}],
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 207.1,
+          "y": 9.5,
+          "width": 159.4,
+          "height": 220.5,
+          "chambers": [{"text": ""}, {"text": "B(*g*)\nC(*g*) 2 mol\n2*V* L", "dy": -1, "lineHeight": 37}],
+          "open": "top",
+          "dividers": [
+            {
+              "kind": "piston",
+              "at": 0.275283,
+              "thickness": 8,
+              "lock": "end",
+              "label": {"text": "피스톤", "along": 0.19, "dx": -56, "dy": -33}
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "shape": "round",
+          "x": 429.15,
+          "y": 83.55,
+          "width": 133.7,
+          "chambers": [{"text": "A(*g*)\n*a* mol\n*V* L", "dy": 1, "lineHeight": 37}],
+          "id": "C"
+        }
+      ],
+      "callouts": [{"x": 402, "y": 70, "text": "고정\n장치", "fontSize": 22.6, "targets": [{"vessel": "B", "divider": 0, "along": 1}]}],
+      "links": [
+        {
+          "kind": "valve",
+          "from": "A",
+          "to": "B",
+          "width": 9.7,
+          "toAt": 0.64,
+          "labelGap": 41,
+          "fontSize": 20.8,
+          "below": "꼭지 1"
+        },
+        {
+          "kind": "valve",
+          "from": "B",
+          "to": "C",
+          "width": 9.7,
+          "fromAt": 0.64,
+          "labelGap": 41,
+          "fontSize": 20.8,
+          "at": 0.55,
+          "below": "꼭지 2"
+        }
+      ]
+    }
+  ]
+}

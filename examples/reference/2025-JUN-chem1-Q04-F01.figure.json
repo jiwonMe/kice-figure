@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 915, "height": 201},
+  "description": "2025-JUN-chem1-Q04-F01 · 공유 결합 입자 모형 · 결합과 원자 배치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "electronShell",
+      "x": 118.69,
+      "y": 76.33,
+      "radius": 31.11,
+      "pitch": 31.01,
+      "atoms": [
+        {"shells": [0]},
+        {
+          "shells": [2, {"slots": 8, "occupied": [0, 3, 4, 7], "phase": 22.5}],
+          "sharedBefore": {"order": 1},
+          "gapBefore": -16.65
+        },
+        {"shells": [0], "sharedBefore": {"order": 1}, "gapBefore": -16.49}
+      ],
+      "strokeWidth": 1.04,
+      "electronRadius": 5.08,
+      "nucleusRadius": 10.55,
+      "fontSize": 27.5
+    },
+    {
+      "type": "electronShell",
+      "x": 404.735,
+      "y": 76.33,
+      "radius": 31.11,
+      "pitch": 31.01,
+      "atoms": [
+        {"shells": [0]},
+        {"shells": [2, {"slots": 8, "occupied": [0, 4], "phase": 0}], "sharedBefore": {"order": 1}, "gapBefore": -16.46},
+        {
+          "shells": [2, {"slots": 8, "occupied": [0, 1, 2, 3], "phase": 22.5}],
+          "sharedBefore": {"order": 2, "separation": 47.6, "gap": 14.31},
+          "gapBefore": -24.35
+        }
+      ],
+      "strokeWidth": 1.04,
+      "electronRadius": 5.08,
+      "nucleusRadius": 10.55,
+      "fontSize": 27.5
+    },
+    {
+      "type": "electronShell",
+      "x": 744.76,
+      "y": 76.33,
+      "radius": 31.11,
+      "pitch": 31.01,
+      "atoms": [
+        {"shells": [2, {"slots": 8, "occupied": [4, 5, 6, 7], "phase": 22.5}]},
+        {"shells": [2, 0], "sharedBefore": {"order": 2, "separation": 47.6, "gap": 14.25}, "gapBefore": -24.6},
+        {
+          "shells": [2, {"slots": 8, "occupied": [0, 1, 2, 3], "phase": 22.5}],
+          "sharedBefore": {"order": 2, "separation": 47.6, "gap": 14.25},
+          "gapBefore": -24.62
+        }
+      ],
+      "strokeWidth": 1.04,
+      "electronRadius": 5.08,
+      "nucleusRadius": 10.55,
+      "fontSize": 27.5
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 118.6},
+          "y": {"value": 171.4},
+          "text": {"value": "W_2X"},
+          "fontSize": {"value": 28.2},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "font": {"value": "kice:math"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 404.26},
+          "y": {"value": 171.4},
+          "text": {"value": "WYX"},
+          "fontSize": {"value": 28.2},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "font": {"value": "kice:math"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 744.87},
+          "y": {"value": 171.4},
+          "text": {"value": "ZX_2"},
+          "fontSize": {"value": 28.2},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "font": {"value": "kice:math"}
+        }
+      }
+    }
+  ]
+}

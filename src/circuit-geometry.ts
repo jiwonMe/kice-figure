@@ -7,6 +7,13 @@ import type {
   CircuitWire
 } from "./circuit-types.js";
 
+/** Construct the standard zigzag in the local frame of a wire or a conducting rail. */
+export function resistorBends<T>(point: (x: number, y: number) => T, span: number, amplitude: number, turns: number) {
+  return Array.from({length: 2 * turns}, (_, i) =>
+    point(span * ((i + 0.5) / (2 * turns) - 0.5), (i % 2 ? 1 : -1) * amplitude)
+  );
+}
+
 export function isTwoTerminal(c: CircuitComponent): c is CircuitTwoTerminal {
   if (!("from" in c)) return false;
   switch (c.kind) {

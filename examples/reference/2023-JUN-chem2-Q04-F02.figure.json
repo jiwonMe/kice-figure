@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 324, "height": 249},
+  "description": "2023-JUN-chem2-Q04-F02 · 분자 묶음·격자 배열 · 고체 이산화 탄소의 분자 배열 모형.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "crystalCell",
+      "x": 146.38,
+      "y": 61.36,
+      "a": {"x": 116.34, "y": 0},
+      "b": {"x": 0, "y": 119.32},
+      "c": {"x": 38.43, "y": -31.78},
+      "sites": [
+        {
+          "at": "fcc",
+          "radius": 8.43,
+          "tone": "charcoal",
+          "strokeWidth": 0,
+          "molecule": "linear",
+          "outerRadius": 7.64,
+          "vector": {"x": 6.48, "y": 8.47},
+          "vectors": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {"x": 8.21, "y": 6.4},
+            {"x": 8.21, "y": 6.4},
+            {"x": -7.81, "y": 6.53},
+            {"x": -7.81, "y": 6.53},
+            {"x": 7.51, "y": -7.77},
+            {"x": 7.51, "y": -7.77}
+          ],
+          "planar": true
+        }
+      ],
+      "dimensions": [
+        {
+          "from": [0,0,0],
+          "to": [0,1,0],
+          "offset": 25.51,
+          "extension": 8.5,
+          "gap": 16.71,
+          "strokeWidth": 0.88,
+          "headSize": 11.4,
+          "label": {"text": "*b*", "dx": -13.15, "fontSize": 27.93}
+        }
+      ],
+      "labels": [{"at": [0.5,1,0.5], "text": "CO_2(*s*)", "dx": -5, "dy": 55.8, "fontSize": 28.196}],
+      "name": "이산화 탄소",
+      "strokeWidth": 1.38,
+      "fontSize": 26.6,
+      "hidden": "solid",
+      "hiddenWidth": 0.88
+    }
+  ]
+}

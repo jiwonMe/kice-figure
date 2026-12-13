@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 234, "height": 156},
+  "description": "2023-SEP-biology1-Q11-F02 · 분열·계통 분기수 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {"id": "A", "x": 120.58, "y": 43.88, "width": 57.12, "height": 57.12, "shape": "ellipse"},
+        {
+          "id": "B",
+          "x": -35.87,
+          "y": 75.35,
+          "width": 47.56,
+          "height": 47.56,
+          "shape": "ellipse",
+          "caption": {"text": "b", "dx": -51.19, "dy": -22.58, "fontSize": 22.17, "leader": true, "circle": 12.76},
+          "parent": "A"
+        },
+        {
+          "id": "C",
+          "x": 35.87,
+          "y": 75.35,
+          "width": 47.56,
+          "height": 47.56,
+          "shape": "ellipse",
+          "caption": {"text": "c", "dx": 51.19, "dy": -22.58, "fontSize": 22.17, "leader": true, "circle": 12.76},
+          "parent": "A"
+        }
+      ],
+      "links": [
+        {"id": "e1", "from": "A", "to": "B", "strokeWidth": 1.12, "headSize": 13.43},
+        {"id": "e2", "from": "A", "to": "C", "strokeWidth": 1.12, "headSize": 13.43}
+      ],
+      "strokeWidth": 1.59,
+      "headSize": 11.48,
+      "fontSize": 23
+    }
+  ]
+}

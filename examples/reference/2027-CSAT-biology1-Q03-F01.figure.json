@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 186, "height": 228},
+  "description": "2027-CSAT-biology1-Q03-F01 · 세포 주기 구간환 · 중심각과 층의 경계를 공유",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "radialDiagram",
+      "x": 92.21,
+      "y": 94.74,
+      "radius": 87.18,
+      "hole": 0.456297,
+      "start": -35.48,
+      "bands": [
+        {
+          "slices": [
+            {"value": 104.24, "label": {"text": "ㄴ", "dx": 2.652, "dy": 1.3516, "fontSize": 24.581, "circle": 13.28}},
+            {"value": 82.9, "label": {"text": "ㄷ", "dx": -1.6217, "dy": 0.75, "fontSize": 24.126, "circle": 13.28}},
+            {"value": 38.1, "label": {"text": "ㄹ", "dx": -0.1477, "dy": -1.7974, "fontSize": 24.581, "circle": 13.28}},
+            {"value": 134.76, "label": {"text": "ㄱ", "dx": 0.7177, "dy": -0.7287, "fontSize": 24.581, "circle": 13.28}}
+          ]
+        }
+      ],
+      "cycle": {"width": 5.85, "headSize": 14.39, "headWidth": 16.08, "strokeWidth": 0.7},
+      "center": {"text": "세포\n주기", "fontSize": 24.743, "dy": 3.21, "leading": 28.31},
+      "caption": {"text": "(가)", "dx": 1, "dy": 24.45, "fontSize": 28.201},
+      "strokeWidth": 1.44,
+      "fontSize": 22.79
+    }
+  ]
+}

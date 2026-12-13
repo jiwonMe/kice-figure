@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 210, "height": 228},
+  "description": "2024-CSAT-physics1-Q14-F02 · 반원형 매질에 입사하는 레이저",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "center", "x": 120.2, "y": 138.8, "normal": {"forward": 79, "backward": 79, "angle": 90, "dash": [4.5, 2.3]}},
+        {"id": "left", "on": "rim", "at": 180},
+        {"id": "right", "on": "rim", "at": 0},
+        {"id": "laser", "x": 43.2, "y": 60.8, "label": {"text": "P", "dx": 1, "dy": 23}}
+      ],
+      "boundaries": [
+        {"id": "rim", "kind": "arc", "center": "center", "radius": 78.72},
+        {"id": "diameter", "kind": "line", "from": "left", "to": "right"}
+      ],
+      "rays": [
+        {
+          "id": "P",
+          "via": ["laser", "center"],
+          "heads": [0.594],
+          "strokeWidth": 1.63,
+          "headSize": 13,
+          "emitter": {"length": 35.2, "width": 9.1, "fill": "#303030"}
+        }
+      ],
+      "angles": [
+        {"at": "center", "from": {"normal": 1}, "to": 0, "radius": 11.9, "square": true},
+        {"at": "center", "from": {"normal": 1}, "to": "laser", "radius": 17, "label": "*i*", "dx": 3, "dy": 4}
+      ],
+      "media": [
+        {"id": "lower", "rim": "rim", "start": 180, "sweep": 180, "label": {"text": "C", "dx": 60, "dy": -21}},
+        {"id": "upper", "rim": "rim", "start": 0, "sweep": 180, "label": {"text": "B", "dx": 60, "dy": 22}}
+      ],
+      "annotations": [{"x": 118.2, "y": 27, "text": "실험 Ⅱ", "fontSize": 23}]
+    }
+  ]
+}

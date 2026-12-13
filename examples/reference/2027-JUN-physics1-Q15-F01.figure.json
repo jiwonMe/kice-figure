@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 387, "height": 411},
+  "description": "2027-JUN-physics1-Q15-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 46.4,
+      "y": 197.12,
+      "unit": 62.22,
+      "points": [],
+      "xAxis": {
+        "min": 0.0,
+        "max": 4.899068,
+        "ticks": [
+          {"at": 1, "label": "*d*", "dx": -14, "dy": 18, "length": 0},
+          {"at": 2, "label": "2*d*", "dx": 0, "dy": 18, "length": 0},
+          {"at": 3, "label": "3*d*", "dx": 21, "dy": 18, "length": 0}
+        ]
+      },
+      "yAxis": {
+        "min": -2.204757,
+        "max": 2.828994,
+        "ticks": [
+          {"at": -1, "label": "−*d*", "dx": -21, "length": 0},
+          {"at": 0, "label": "0", "dx": -14, "length": 0},
+          {"at": 1, "label": "*d*", "dx": -14, "length": 0}
+        ]
+      },
+      "regions": [
+        {"x": 0.0, "y": 0.0, "width": 1.99775, "height": 2.03102, "fill": "#bebebe", "strokeWidth": 0.9},
+        {"x": 0.0, "y": -2.03311, "width": 3.9955, "height": 2.03311, "fill": "#e5e5e5", "strokeWidth": 0.9}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": 31.0, "y": -95.12, "text": "Ⅰ", "fontSize": 26.4, "haloWidth": 4.7},
+        {"x": 29.6, "y": 92.18, "text": "Ⅱ", "fontSize": 26.4, "haloWidth": 4.7},
+        {"kind": "line", "x": 0.0, "y": -62.27, "x2": 62.2, "y2": -62.27, "dash": [4.4, 3], "strokeWidth": 0.93},
+        {"kind": "line", "x": 0.0, "y": 62.44, "x2": 62.2, "y2": 62.44, "dash": [4.4, 3], "strokeWidth": 0.93},
+        {"x": 134.2, "y": 186.88, "text": "(가)", "fontSize": 29}
+      ]
+    },
+    {
+      "type": "inductionLoop",
+      "x": 170.75,
+      "y": 197.205,
+      "shape": {"kind": "frame", "width": 124.3, "height": 124.71},
+      "positions": [
+        {
+          "id": "P1",
+          "x": 0.0,
+          "y": 0.0,
+          "marker": {"edge": "right", "at": 0.225, "radius": 4.05, "label": {"text": "p", "dx": 14.3, "dy": -2}}
+        }
+      ],
+      "strokeWidth": 2.57,
+      "fontSize": 26.4
+    }
+  ]
+}

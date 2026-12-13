@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 321, "height": 300},
+  "description": "2024-CSAT-physics1-Q11-F01 · 상태 변화 과정과 진행 방향 · 축 눈금이 없는 곳은 도판상의 상대 좌표로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "statePath",
+      "x": 63.25,
+      "y": 256.79,
+      "xAxis": {
+        "length": 246.52,
+        "breakAt": 13.49,
+        "title": {"text": "부피", "dx": -21.86, "dy": 18.53, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.07
+      },
+      "yAxis": {
+        "length": 248.7,
+        "breakAt": 13.81,
+        "title": {"text": "압력", "dx": -28.64, "dy": 13.08, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.07
+      },
+      "origin": {"text": "0", "dx": -11.83, "dy": 8.55, "fontSize": 26.75},
+      "points": [
+        {
+          "id": "A",
+          "x": 37.16,
+          "y": 170.36,
+          "label": {"text": "A", "dx": -14.11, "dy": -2.39, "fontSize": 27.95},
+          "xGuide": {"label": {"text": "*V*_1", "dx": 0.41, "dy": 18.02}, "dash": [4, 2.16], "strokeWidth": 0.81}
+        },
+        {"id": "B", "x": "A", "y": 211.45, "label": {"text": "B", "dx": -14.01, "dy": -0.68, "fontSize": 27.91}},
+        {"id": "C", "x": 182.44, "y": 83.87, "label": {"text": "C", "dx": 15.63, "dy": -0.27, "fontSize": 27.21}},
+        {
+          "id": "D",
+          "x": "C",
+          "y": 27.18,
+          "label": {"text": "D", "dx": 15.81, "dy": -0.76, "fontSize": 27.32},
+          "xGuide": {"label": {"text": "*V*_2", "dx": 0.69, "dy": 18.06}, "dash": [4, 2.16], "strokeWidth": 0.81}
+        }
+      ],
+      "paths": [
+        {"id": "AB", "from": "A", "to": "B", "at": 0.46, "headSize": 11.5},
+        {
+          "id": "BC",
+          "from": "B",
+          "in": {"x": -70.188, "y": -28.141},
+          "to": "C",
+          "out": {"x": 22.932, "y": 45.783},
+          "at": 0.5794,
+          "headSize": 11.91,
+          "label": {"text": "등온", "dx": 24.762, "dy": -16.525, "fontSize": 23.16}
+        },
+        {"id": "CD", "from": "C", "to": "D", "at": 0.48, "headSize": 11.68},
+        {
+          "id": "DA",
+          "from": "D",
+          "in": {"x": 35.131, "y": 81.975},
+          "to": "A",
+          "out": {"x": -65.537, "y": -24.298},
+          "at": 0.5113,
+          "headSize": 12.16,
+          "label": {"text": "단열", "dx": -22.044, "dy": 20.368, "fontSize": 23.3}
+        }
+      ],
+      "strokeWidth": 2.27,
+      "fontSize": 26.75,
+      "dot": 4.06
+    }
+  ]
+}

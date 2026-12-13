@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 447, "height": 342},
+  "description": "2025-JUN-physics1-Q15-F01 · 직각으로 만나는 세 매질을 지나는 빛",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "P", "x": 80, "y": 27.6, "label": {"text": "P", "dx": -12, "dy": 1}},
+        {"id": "tl", "x": 10.55, "y": 98.6},
+        {"id": "join", "x": 225.1, "y": 98.6},
+        {"id": "tr", "x": 345.6, "y": 98.6},
+        {"id": "bl", "x": 10.55, "y": 330.8},
+        {"id": "mid", "x": 225.1, "y": 330.8},
+        {"id": "br", "x": 345.6, "y": 330.8},
+        {"id": "a", "on": "top", "at": 0.484, "normal": {"forward": 56, "backward": 56}},
+        {"id": "b", "on": "middle", "at": 0.479, "normal": {"forward": 56, "backward": 56}},
+        {"id": "c", "on": "right", "at": 0.727, "normal": {"forward": 56, "backward": 50}},
+        {"id": "end", "x": 401, "y": 323}
+      ],
+      "boundaries": [
+        {"id": "top", "kind": "line", "from": "tl", "to": "join"},
+        {"id": "middle", "kind": "line", "from": "join", "to": "mid"},
+        {"id": "right", "kind": "line", "from": "tr", "to": "br"}
+      ],
+      "rays": [{"id": "P", "via": ["P", "a", "b", "c", "end"], "heads": [0.45, 0.57, 0.6, 0.88], "strokeWidth": 2.2, "headSize": 17}],
+      "angles": [
+        {"at": "a", "from": 180, "to": {"normal": -1}, "radius": 12.9, "square": true},
+        {"at": "b", "from": {"normal": -1}, "to": 270, "radius": 12.7, "square": true},
+        {"at": "c", "from": {"normal": -1}, "to": 270, "radius": 12.9, "square": true},
+        {"at": "join", "from": 180, "to": 270, "radius": 12.4, "square": true},
+        {"at": "tr", "from": 180, "to": 270, "radius": 12.5, "square": true},
+        {"at": "a", "from": "P", "to": {"normal": 1}, "radius": 28, "label": "*θ*_1", "dx": 30, "dy": -3, "leader": true},
+        {"at": "a", "from": "b", "to": {"normal": -1}, "radius": 26, "label": "*θ*_2", "dx": 0, "dy": 0},
+        {"at": "b", "from": "a", "to": {"normal": -1}, "radius": 24, "label": "*θ*_3", "dx": 0, "dy": 0},
+        {"at": "b", "from": "c", "to": {"normal": 1}, "radius": 28, "label": "*θ*_1", "dx": 6, "dy": -42, "leader": true},
+        {"at": "c", "from": "end", "to": {"normal": 1}, "radius": 26, "label": "*θ*_2", "dx": -4, "dy": -1}
+      ],
+      "guides": [
+        {
+          "from": "a",
+          "to": {"node": "a", "direction": {"reverse": "b"}, "distance": 58},
+          "dash": [1.4, 2.4],
+          "strokeWidth": 0.95
+        },
+        {
+          "from": "b",
+          "to": {"node": "b", "direction": {"reverse": "a"}, "distance": 58},
+          "dash": [1.4, 2.4],
+          "strokeWidth": 0.95
+        },
+        {
+          "from": "c",
+          "to": {"node": "c", "direction": {"reverse": "end"}, "distance": 58},
+          "dash": [1.4, 2.4],
+          "strokeWidth": 0.95
+        }
+      ],
+      "media": [
+        {
+          "id": "I",
+          "polygon": [{"x": 10.55, "y": 9}, {"x": 436, "y": 9}, {"x": 436, "y": 331}, {"x": 10.55, "y": 331}],
+          "fill": "#cacaca",
+          "label": {"text": "Ⅰ", "dx": 0, "dy": -115, "fontSize": 28}
+        },
+        {
+          "id": "II",
+          "polygon": ["tl", "join", "mid", "bl"],
+          "fill": "white",
+          "strokeWidth": 1.52,
+          "label": {"text": "Ⅱ", "dx": 0, "dy": 84}
+        },
+        {
+          "id": "III",
+          "polygon": ["tr", "br", "mid", "join"],
+          "fill": "#e4e4e4",
+          "strokeWidth": 1.52,
+          "label": {"text": "Ⅲ", "dx": 0, "dy": 84}
+        }
+      ]
+    }
+  ]
+}

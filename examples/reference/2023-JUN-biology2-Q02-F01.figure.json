@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 348, "height": 132},
+  "description": "2023-JUN-biology2-Q02-F01 · 사건 순서·기간 띠 · 구간 띠와 범위 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "intervalStrip",
+      "x": 0,
+      "y": 0,
+      "unit": 1,
+      "rows": [
+        {
+          "id": "R",
+          "y": 50.94,
+          "height": 15.07,
+          "style": "arrow",
+          "start": 11.29,
+          "strokeWidth": 1.14,
+          "bands": [{"end": 338.62, "fill": "#d7d7d7"}],
+          "head": 26.02
+        }
+      ],
+      "sites": [
+        {
+          "id": "T0",
+          "row": "R",
+          "at": 43.12,
+          "label": {"text": "1600년", "dy": -29.21, "dx": 2.21, "fontSize": 23.37, "leading": 28.09, "mathSize": 26.85},
+          "tick": 27.84,
+          "dash": [5.51, 1.3],
+          "strokeWidth": 0.73
+        },
+        {"id": "T1", "row": "R", "at": 104.57, "tick": 27.84, "dash": [5.51, 1.3], "strokeWidth": 0.73},
+        {
+          "id": "T2",
+          "row": "R",
+          "at": 166.54,
+          "label": {"text": "1800년", "dy": -29.21, "dx": 3.1, "fontSize": 23.37, "leading": 28.09, "mathSize": 26.85},
+          "tick": 27.84,
+          "dash": [5.51, 1.3],
+          "strokeWidth": 0.73
+        },
+        {"id": "T3", "row": "R", "at": 228.4, "tick": 27.84, "dash": [5.51, 1.3], "strokeWidth": 0.73},
+        {
+          "id": "T4",
+          "row": "R",
+          "at": 290.08,
+          "label": {"text": "2000년", "dy": -29.21, "dx": 3.1, "fontSize": 23.37, "leading": 28.09, "mathSize": 26.85},
+          "tick": 27.84,
+          "dash": [5.51, 1.3],
+          "strokeWidth": 0.73
+        },
+        {
+          "id": "E1",
+          "row": "R",
+          "at": 87.78,
+          "radius": 4.05,
+          "caption": {"text": "Ⅰ", "dx": 0, "dy": 51.42, "fontSize": 26.17},
+          "arrow": 30.7,
+          "head": 10.06,
+          "strokeWidth": 0.86
+        },
+        {
+          "id": "E2",
+          "row": "R",
+          "at": 208.46,
+          "radius": 4.05,
+          "caption": {"text": "Ⅱ", "dx": 0, "dy": 51.42, "fontSize": 26.17},
+          "arrow": 30.7,
+          "head": 10.06,
+          "strokeWidth": 0.86
+        },
+        {
+          "id": "E3",
+          "row": "R",
+          "at": 244.48,
+          "radius": 4.05,
+          "caption": {"text": "Ⅲ", "dx": 0, "dy": 51.42, "fontSize": 26.17},
+          "arrow": 30.7,
+          "head": 10.06,
+          "strokeWidth": 0.86
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 0.91
+    }
+  ]
+}

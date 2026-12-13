@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 90, "height": 93},
+  "description": "2027-CSAT-chem2-Q03-F03 · 지정 평면·단면 투영 · 보기 ㄷ에서 정사각형 B의 네 변 가운데에 원자의 중심을 검은 점으로 표시한 평면도.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "crystalCell",
+      "x": 13.69,
+      "y": 13.17,
+      "a": {"x": 67.84, "y": 0},
+      "b": {"x": 0, "y": 68.13},
+      "c": {"x": 0, "y": 0},
+      "sites": [{"at": [[0.5, 0, 0], [1, 0.5, 0], [0.5, 1, 0], [0, 0.5, 0]], "radius": 4.47, "tone": "black", "strokeWidth": 0}],
+      "strokeWidth": 1.59,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88,
+      "frame": "face"
+    }
+  ]
+}

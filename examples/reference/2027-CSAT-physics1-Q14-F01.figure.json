@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 477, "height": 165},
+  "description": "2027-CSAT-physics1-Q14-F01 · 직선 충돌 전후 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 11.6,
+      "y": 74.33,
+      "length": 455.3,
+      "size": 32.4,
+      "bodies": [
+        {"id": "A", "at": 100.16, "label": {"text": "A"}, "title": {"text": "6*p*", "dx": 0, "dy": -35.9}},
+        {"id": "B", "at": 241.31, "label": {"text": "B"}, "title": {"text": "정지", "dx": 0, "dy": -35.8, "fontSize": 23}},
+        {"id": "C", "at": 382.49, "label": {"text": "C"}, "title": {"text": "6*p*", "dx": 0, "dy": -35.9}}
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.19,
+      "surface": {"text": "수평면", "dx": -414.7, "dy": 16.4, "fontSize": 22.9},
+      "axis": {"label": {"text": "*x*", "dx": -8, "dy": 13.6}, "headSize": 14.38},
+      "caption": {"text": "(가)", "dx": 0.15, "dy": 63.07, "fontSize": 27.8},
+      "ticks": [
+        {"at": 100.16, "label": {"text": "0", "dy": 21.86}, "size": 8.8},
+        {"at": 147.21, "label": {"text": "*d*", "dy": 21.86}, "size": 8.8},
+        {"at": 194.26, "label": {"text": "2*d*", "dy": 21.86}, "size": 8.8},
+        {"at": 241.31, "label": {"text": "3*d*", "dy": 21.86}, "size": 8.8},
+        {"at": 288.36, "label": {"text": "4*d*", "dy": 21.86}, "size": 8.8},
+        {"at": 335.41, "label": {"text": "5*d*", "dy": 21.86}, "size": 8.8},
+        {"at": 382.46, "label": {"text": "6*d*", "dy": 21.86}, "size": 8.8}
+      ]
+    }
+  ]
+}

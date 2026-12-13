@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 534, "height": 279},
+  "description": "2026-JUN-biology1-Q19-F01 · 가계도 · 복수 형질·미지 구성원",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "pedigree",
+      "x": 0,
+      "y": 0,
+      "size": 39.5,
+      "generations": [31.8, 125.1, 218],
+      "strokeWidth": 1.12,
+      "fontSize": 27,
+      "labelGap": 15.5,
+      "gray": "#c9c9c9",
+      "symbols": [
+        {"id": "m", "shape": "square", "pattern": "plain", "title": "정상 남자"},
+        {"id": "f", "shape": "circle", "pattern": "plain", "title": "정상 여자"},
+        {"id": "fb", "shape": "circle", "pattern": "grid", "title": "(나) 발현 여자", "divisions": 3},
+        {"id": "mc", "shape": "square", "pattern": "gray", "title": "(가), (나) 발현 남자"}
+      ],
+      "members": [
+        {"id": "1", "x": 31.8, "generation": 0, "label": "1", "symbol": "mc"},
+        {"id": "2", "x": 124.4, "generation": 0, "label": "2", "symbol": "f"},
+        {"id": "3", "x": 31.8, "generation": 1, "label": "3", "symbol": "fb"},
+        {"id": "a", "x": 124.4, "generation": 1, "label": "ⓐ"},
+        {"id": "4", "x": 218.0, "generation": 1, "label": "4", "symbol": "m"},
+        {"id": "5", "x": 125.1, "generation": 2, "label": "5", "symbol": "m"},
+        {"id": "6", "x": 218.0, "generation": 2, "label": "6", "symbol": "mc"}
+      ],
+      "families": [
+        {"parents": ["1", "2"], "children": ["3", "a"], "branch": 0.597},
+        {"parents": ["a", "4"], "children": ["5", "6"], "branch": 0.591}
+      ],
+      "legend": {"x": 314.9, "y": 87, "size": 27, "fontSize": 21.6, "rowHeight": 35, "gap": 8}
+    }
+  ]
+}

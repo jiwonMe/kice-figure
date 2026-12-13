@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 909, "height": 288},
+  "description": "2023-SEP-chem2-Q18-F01 · 혼합 기체의 피스톤과 전후 상태",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "fontSize": 27.61,
+      "strokeWidth": 2.38,
+      "vessels": [
+        {
+          "id": "A",
+          "shape": "box",
+          "x": 14.93,
+          "y": 50.28,
+          "width": 382.47,
+          "height": 155.84,
+          "axis": "x",
+          "caption": "(가)",
+          "captionGap": 55.38,
+          "captionSize": 29.75,
+          "chambers": [
+            {"text": "A (*g*) \\frac{1}{4}mol\nC (*g*) \\frac{1}{2}mol", "fontSize": 27.59, "lineHeight": 56.47, "dy": 1.32},
+            {"text": "C (*g*) 1 mol", "fontSize": 27.59, "lineHeight": 56.47, "dy": 1.32}
+          ],
+          "dividers": [
+            {
+              "at": 0.4294,
+              "kind": "piston",
+              "thickness": 8.96,
+              "label": {"text": "피스톤", "dx": 34.54, "dy": -43.62, "along": 0.093, "fontSize": 23.36}
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "shape": "box",
+          "x": 510.91,
+          "y": 50.28,
+          "width": 382.47,
+          "height": 155.84,
+          "axis": "x",
+          "caption": "(나)",
+          "captionGap": 55.38,
+          "captionSize": 29.75,
+          "chambers": [
+            {"text": "*χ*_A = \\frac{3}{8}", "fontSize": 27.59, "lineHeight": 56.47, "dy": 1.32},
+            {"text": "*V* L", "fontSize": 27.59, "lineHeight": 56.47, "dy": 1.32}
+          ],
+          "dividers": [{"at": 0.4032, "kind": "piston", "thickness": 8.96}]
+        }
+      ],
+      "links": [{"from": "A", "to": "B", "kind": "arrow", "headSize": 13.94, "headWidth": 11.29, "gap": 25.11, "strokeWidth": 1.54}],
+      "annotations": [
+        {"x": 94.56, "y": 229.49, "text": "Ⅰ", "fontSize": 29.87},
+        {"x": 290.06, "y": 229.49, "text": "Ⅱ", "fontSize": 29.87},
+        {"x": 585.41, "y": 229.49, "text": "Ⅰ", "fontSize": 29.87},
+        {"x": 781.76, "y": 229.49, "text": "Ⅱ", "fontSize": 29.87}
+      ]
+    }
+  ]
+}

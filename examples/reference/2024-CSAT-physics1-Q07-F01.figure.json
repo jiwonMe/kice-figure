@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 369, "height": 372},
+  "description": "2024-CSAT-physics1-Q07-F01 · 직선 충돌 전후 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 10.9,
+      "y": 193.8,
+      "length": 333.1,
+      "size": 59.3,
+      "bodies": [
+        {
+          "id": "A",
+          "at": 88,
+          "height": 38,
+          "shape": "trolley",
+          "strokeWidth": 0.9,
+          "arrow": {"length": -39, "gap": 4, "offset": -0.5, "headSize": 13.5, "strokeWidth": 1.6}
+        },
+        {
+          "id": "A0",
+          "at": 210.1,
+          "height": 38,
+          "shape": "trolley",
+          "dash": [3, 1.7],
+          "strokeWidth": 0.76,
+          "arrow": {"length": 39, "gap": 4, "offset": -0.5, "headSize": 13.5, "strokeWidth": 1.6}
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.19,
+      "surface": {"text": "수평면", "dx": -39, "dy": 15, "fontSize": 22.9},
+      "caption": {"text": "(가)", "dx": 0.15, "dy": 149.6, "fontSize": 27.8},
+      "walls": [{"side": "right", "width": 29.35, "height": 76.8, "label": {"text": "벽", "dx": 0, "dy": -7.8, "fontSize": 23}}]
+    }
+  ]
+}

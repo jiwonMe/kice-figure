@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 249, "height": 243},
+  "description": "2026-CSAT-biology2-Q17-F01 · 순환 반응 경로 · 공통 원 위의 단계와 연결선, 출입하는 가지 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "ring": {"x": 125.28, "y": 104.5, "radius": 86.75},
+      "nodes": [
+        {
+          "id": "X",
+          "x": 0.0007,
+          "y": 5.55,
+          "width": 59.95,
+          "height": 28.47,
+          "label": {"text": "X", "dy": -0.04, "fontSize": 26.52},
+          "angle": 90.00706,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "Y",
+          "x": -0.136,
+          "y": -0.0335,
+          "width": 59.95,
+          "height": 28.47,
+          "label": {"text": "Y", "dy": -0.04, "fontSize": 26.52},
+          "angle": -13.85494,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "Z",
+          "x": -0.062,
+          "y": 0.0152,
+          "width": 59.95,
+          "height": 28.47,
+          "label": {"text": "Z", "dy": -0.04, "fontSize": 25.724},
+          "angle": -166.17825,
+          "strokeWidth": 1.14
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "X",
+          "to": "Y",
+          "label": {"text": "Ⅱ", "dx": 20.42, "dy": -7.82, "fontSize": 27.529},
+          "route": "clockwise"
+        },
+        {
+          "id": "e2",
+          "from": "Z",
+          "to": "X",
+          "label": {"text": "Ⅰ", "dx": -22.34, "dy": -6.82, "fontSize": 26.47},
+          "route": "clockwise"
+        },
+        {"id": "e3", "from": "Y", "to": "Z", "route": "clockwise", "arrow": "none"},
+        {
+          "id": "e4",
+          "from": "Y",
+          "to": "Z",
+          "label": {"text": "ㄴ", "dx": 0, "dy": 17.99, "fontSize": 20.84, "circle": 11.85},
+          "route": "clockwise",
+          "startGap": 84.03,
+          "endGap": 84.09,
+          "strokeWidth": 1.59,
+          "headSize": 10.67,
+          "radiusScale": 1.094
+        },
+        {
+          "id": "e5",
+          "from": "Z",
+          "to": "Y",
+          "label": {"text": "ㄱ", "dx": 0, "dy": -18.55, "fontSize": 21.851, "circle": 11.84},
+          "route": "counterclockwise",
+          "startGap": 57.53,
+          "endGap": 57.53,
+          "strokeWidth": 1.59,
+          "headSize": 10.67,
+          "radiusScale": 0.906
+        }
+      ],
+      "strokeWidth": 2.44,
+      "headSize": 15.76,
+      "fontSize": 26.31
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 543, "height": 333},
+  "description": "2027-CSAT-chem2-Q17-F02 · 이동 피스톤·두 상 공존 · 용기 안의 상태",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 11.6,
+          "y": 56.8,
+          "width": 520.0,
+          "height": 135.6,
+          "chambers": [
+            {"text": "A(*g*) 1 mol\n*V* L", "dy": 10, "fontSize": 27, "lineHeight": 49},
+            {"text": "B(*g*)\t15*w* g\nB(*l*)\t*w* g\n3*V* L", "dy": 1, "lineHeight": 34, "columnWidth": 130}
+          ],
+          "axis": "x",
+          "dividers": [{"kind": "piston", "at": 0.254423, "thickness": 6.4, "label": {"text": "피스톤", "along": 0.11, "dx": 1, "dy": -44}}],
+          "caption": "(나)",
+          "captionGap": 113.6,
+          "id": "A"
+        }
+      ]
+    }
+  ]
+}

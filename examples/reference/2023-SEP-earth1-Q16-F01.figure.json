@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 471, "height": 297},
+  "description": "2023-SEP-earth1-Q16-F01 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.7,
+      "fontSize": 26,
+      "orbits": [
+        {
+          "id": "o",
+          "cx": 235.1,
+          "cy": 138.6,
+          "rx": 147.1,
+          "ry": 89.2,
+          "arrows": [{"angle": 42.5, "size": 14}, {"angle": 221, "size": 14}]
+        }
+      ],
+      "bodies": [
+        {
+          "id": "Sun",
+          "at": {"x": 165.2, "y": 138.6},
+          "kind": "sun",
+          "radius": 13.6,
+          "label": "태양",
+          "dx": 33,
+          "dy": 23,
+          "fontSize": 22.5
+        },
+        {"id": "p", "at": {"orbit": "o", "angle": 180}, "radius": 4.1, "label": "근일점", "dx": -41, "dy": 0, "fontSize": 22.6},
+        {"id": "q", "at": {"orbit": "o", "angle": 0}, "radius": 4.1, "label": "원일점", "dx": 42, "dy": 0, "fontSize": 22.6},
+        {"id": "A", "at": {"orbit": "o", "angle": 241.6}, "radius": 4.2, "label": "A", "dx": 0, "dy": 22}
+      ],
+      "guides": [
+        {"from": {"orbit": "o", "angle": 0}, "to": {"orbit": "o", "angle": 180}, "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": "A", "to": {"orbit": "o", "angle": 118.4}, "dash": [4, 3], "strokeWidth": 1}
+      ]
+    }
+  ]
+}

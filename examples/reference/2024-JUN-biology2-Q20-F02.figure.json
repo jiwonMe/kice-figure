@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 432, "height": 144},
+  "description": "2024-JUN-biology2-Q20-F02 · 유전자 구간 위치도 · 구간 띠와 범위 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "intervalStrip",
+      "x": 0,
+      "y": 0,
+      "unit": 1,
+      "rows": [
+        {
+          "id": "R",
+          "y": 69.52,
+          "height": 30.53,
+          "style": "tube",
+          "start": 66.98,
+          "strokeWidth": 1.13,
+          "bands": [
+            {"end": 86.46, "fill": "white"},
+            {"end": 136.96, "fill": "#252525", "highlight": "#cbcbcb"},
+            {"end": 160.03, "fill": "white"},
+            {"end": 196.74, "fill": "#b7b7b7", "highlight": "white"},
+            {"end": 224.59, "fill": "#858585", "highlight": "#d1d1d1"},
+            {"end": 266.79, "fill": "white"},
+            {"end": 308.74, "fill": "white", "divider": "dashed"},
+            {"end": 357.61, "fill": "white", "divider": "dashed"}
+          ],
+          "cap": 6.27,
+          "left": {"length": 55.12, "turns": 1.9, "height": 24.7},
+          "right": {"length": 59.12, "turns": 2.11, "height": 24.7}
+        }
+      ],
+      "spans": [
+        {
+          "row": "R",
+          "from": 86.07,
+          "to": 136.59,
+          "label": {"text": "ㄱ", "circle": 11.86, "dx": 0.42, "dy": -16.36, "fontSize": 20.41},
+          "side": "top",
+          "gap": 12.23,
+          "depth": 8.14,
+          "strokeWidth": 0.91,
+          "style": "square"
+        },
+        {
+          "row": "R",
+          "from": 224.28,
+          "to": 350.24,
+          "label": {"text": "구조 유전자", "dx": -0.17, "dy": -16.6, "fontSize": 23.69},
+          "side": "top",
+          "gap": 12.23,
+          "depth": 8.14,
+          "strokeWidth": 0.91,
+          "style": "square"
+        },
+        {
+          "row": "R",
+          "from": 159.66,
+          "to": 196.35,
+          "label": {"text": "ㄴ", "circle": 11.85, "dx": 0.46, "dy": -16.48, "fontSize": 20.41},
+          "side": "top",
+          "gap": 12.23,
+          "depth": 8.14,
+          "strokeWidth": 0.91,
+          "style": "square"
+        },
+        {
+          "row": "R",
+          "from": {"edge": 4},
+          "to": {"edge": 5},
+          "label": {"text": "작동 부위", "dx": -0.17, "dy": 24.04, "fontSize": 23.72, "leader": true},
+          "side": "bottom",
+          "gap": 11.56,
+          "depth": 8.14,
+          "strokeWidth": 0.91,
+          "style": "square"
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 0.91
+    }
+  ]
+}

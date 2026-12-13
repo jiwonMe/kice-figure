@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 369, "height": 324},
+  "description": "2023-SEP-physics1-Q09-F01 · 동심원으로 나뉜 매질의 광선 경로",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1,
+      "nodes": [
+        {"id": "o", "x": 15.6, "y": 258},
+        {"id": "X", "x": 34.8, "y": 171.6, "label": {"text": "X", "dx": -11, "dy": 3}},
+        {"id": "one", "on": "inner", "at": 56.7, "normal": {"forward": 28, "backward": 127.4}},
+        {"id": "two", "on": "middle", "at": 33.12, "normal": {"forward": 29, "backward": 184.5}},
+        {"id": "end", "on": "outer", "at": 17.1}
+      ],
+      "boundaries": [
+        {"id": "inner", "kind": "arc", "center": "o", "radius": 127.45, "start": 0, "sweep": 90},
+        {"id": "middle", "kind": "arc", "center": "o", "radius": 184.55, "start": 0, "sweep": 90},
+        {"id": "outer", "kind": "arc", "center": "o", "radius": 240.3, "start": 0, "sweep": 90}
+      ],
+      "rays": [{"id": "X", "via": ["X", "one", "two", "end"], "heads": [0.59, 0.61, 0.65], "strokeWidth": 1.25, "headSize": 10}],
+      "angles": [
+        {"at": "one", "from": {"normal": 1}, "to": 146.7, "radius": 10, "square": true},
+        {"at": "two", "from": {"normal": 1}, "to": 123.12, "radius": 10, "square": true}
+      ],
+      "guides": [
+        {
+          "from": "one",
+          "to": {"node": "one", "direction": {"reverse": "X"}, "distance": 37},
+          "dash": [4.5, 3],
+          "strokeWidth": 0.95
+        },
+        {
+          "from": "two",
+          "to": {"node": "two", "direction": {"reverse": "one"}, "distance": 38},
+          "dash": [4.5, 3],
+          "strokeWidth": 0.95
+        }
+      ],
+      "media": [{"id": "III", "rim": "outer", "inner": "middle", "fill": "#e4e4e4"}],
+      "annotations": [
+        {"x": 126, "y": 241, "text": "Ⅰ", "fontSize": 29},
+        {"x": 172, "y": 241, "text": "Ⅱ", "fontSize": 29},
+        {"x": 228, "y": 241, "text": "Ⅲ", "fontSize": 29},
+        {"x": 142, "y": 293, "text": "(가)", "fontSize": 33}
+      ]
+    }
+  ]
+}

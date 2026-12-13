@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 363, "height": 258},
+  "description": "2024-CSAT-physics2-Q18-F01 · 점전하·관측점 벡터 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 178.8,
+      "y": 200.4,
+      "unit": 69.1,
+      "points": [
+        {"id": "A", "x": 0, "y": 2, "label": "A", "dx": 20, "dy": -11},
+        {"id": "B", "x": -1.73, "y": 0, "label": "B"},
+        {"id": "C", "x": 1.73, "y": 0, "label": "C"},
+        {"id": "field", "x": 0, "y": 1, "kind": "dot", "radius": 3.7}
+      ],
+      "xAxis": {
+        "min": -2.422576,
+        "max": 2.441389,
+        "ticks": [
+          {"at": -1.73, "label": "−√3 *d*", "dy": 28},
+          {"at": 1.73, "label": "√3 *d*", "dy": 28},
+          {"at": 0, "label": "O", "dx": -12, "dy": 15, "length": 0}
+        ]
+      },
+      "yAxis": {
+        "min": -0.65123,
+        "max": 2.76411,
+        "ticks": [
+          {"at": 1, "label": "*d*", "dx": -12, "dy": 16, "length": 0},
+          {"at": 2, "label": "2*d*", "dx": -27, "dy": 1, "length": 0}
+        ]
+      },
+      "vectors": [
+        {
+          "from": "field",
+          "angle": 180,
+          "length": 1.02,
+          "label": "*E*",
+          "dy": -18,
+          "fontSize": 28,
+          "strokeWidth": 1.8,
+          "headSize": 14
+        }
+      ],
+      "radius": 6.9,
+      "fontSize": 26.4,
+      "strokeWidth": 1.1
+    }
+  ]
+}

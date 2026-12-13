@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 720, "height": 234},
+  "description": "2025-JUN-earth2-Q05-F01 · 해파의 진행과 해수면 · 물 입자의 궤적과 수심",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "oceanWave",
+      "x": 59.54,
+      "y": 93.39,
+      "width": 597.87,
+      "depth": 135.65,
+      "wavelength": 298.94,
+      "amplitude": 41.25,
+      "crest": 74.735,
+      "fontSize": 23.4,
+      "travel": {
+        "x": 214.11,
+        "y": -54.43,
+        "length": 177.73,
+        "label": {"text": "파의 진행 방향", "dx": -3.12, "dy": -16.16, "fontSize": 23.17},
+        "headSize": 12.53
+      },
+      "mean": {"strokeWidth": 0.77},
+      "strokeWidth": 1.07,
+      "guides": [
+        {"from": {"at": -39.7, "on": "crest"}, "to": {"at": 378.24, "on": "crest"}, "dash": [4.89, 2.71], "strokeWidth": 0.81},
+        {
+          "from": {"at": -39.7, "on": "trough"},
+          "to": {"at": 529.01, "on": "trough"},
+          "dash": [4.89, 2.71],
+          "strokeWidth": 0.81
+        },
+        {
+          "from": {"at": -31.15, "on": "crest"},
+          "to": {"at": -31.15, "on": "trough"},
+          "strokeWidth": 0.84,
+          "kind": "double",
+          "headSize": 10.7,
+          "label": "2 m",
+          "fontSize": 26.34
+        },
+        {
+          "from": {"x": 373.88, "y": 63.5},
+          "to": {"at": 373.88, "on": "mean"},
+          "strokeWidth": 0.8,
+          "kind": "arrow",
+          "headSize": 10.61
+        },
+        {"from": {"x": 373.88, "y": 90.83}, "to": {"at": 373.88, "on": "bottom"}, "strokeWidth": 0.84},
+        {"from": {"x": 479.81, "y": -14.96}, "to": {"at": 464.73, "on": "mean"}, "strokeWidth": 0.84},
+        {"from": {"at": 0.0, "on": "mean", "dy": -8.21}, "to": {"at": 0.0, "on": "mean", "dy": 8.21}, "strokeWidth": 1.22},
+        {
+          "from": {"at": 298.95, "on": "mean", "dy": -8.21},
+          "to": {"at": 298.95, "on": "mean", "dy": 8.21},
+          "strokeWidth": 1.22
+        },
+        {
+          "from": {"at": 597.87, "on": "mean", "dy": -8.21},
+          "to": {"at": 597.87, "on": "mean", "dy": 8.21},
+          "strokeWidth": 1.22
+        }
+      ],
+      "annotations": [
+        {"x": 539.02, "y": -21.69, "text": "평균 해수면", "fontSize": 23.27},
+        {"x": 0.04, "y": 22.55, "text": "0", "fontSize": 26.54},
+        {"x": 300.43, "y": 22.56, "text": "50", "fontSize": 26.54},
+        {"x": 618.26, "y": 22.6, "text": "100 m", "fontSize": 26.61},
+        {"x": 318.06, "y": 79.32, "text": "수심", "fontSize": 23.09},
+        {"x": 385.81, "y": 77.3, "text": "1000 m", "fontSize": 26.5}
+      ],
+      "water": "#ececec",
+      "harmonic": 0.061,
+      "surfaceWidth": 2.22
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 501, "height": 132},
+  "description": "2024-JUN-biology1-Q09-F01 · 전후 상태·단계열 · 식생의 천이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "naturalSymbols",
+      "name": "수목 종류와 수관",
+      "x": 0,
+      "y": 0,
+      "items": [
+        {
+          "id": "S1",
+          "kind": "shrub",
+          "x": 19.16,
+          "y": 77.94,
+          "width": 17.61,
+          "height": 22.32,
+          "group": "관목림",
+          "repeat": {"count": 5, "dx": 19.29, "dy": 0},
+          "seed": 45,
+          "crown": 0.58
+        },
+        {
+          "id": "S2",
+          "kind": "conifer",
+          "x": 158.84,
+          "y": 50.445,
+          "width": 39.88,
+          "height": 77.31,
+          "group": "침엽수림",
+          "seed": 52,
+          "crown": 0.65
+        },
+        {
+          "id": "S3",
+          "kind": "conifer",
+          "x": 212.47,
+          "y": 50.445,
+          "width": 39.88,
+          "height": 77.31,
+          "group": "침엽수림",
+          "seed": 53,
+          "crown": 0.65
+        },
+        {
+          "id": "S4",
+          "kind": "conifer",
+          "x": 186.46,
+          "y": 56.75,
+          "width": 39.88,
+          "height": 64.7,
+          "group": "침엽수림",
+          "seed": 54,
+          "crown": 0.65
+        },
+        {
+          "id": "S5",
+          "kind": "broadleaf",
+          "x": 171.99,
+          "y": 77.12,
+          "width": 14.15,
+          "height": 23.96,
+          "group": "침엽수림",
+          "seed": 55,
+          "crown": 0.61
+        },
+        {
+          "id": "S6",
+          "kind": "broadleaf",
+          "x": 200.69,
+          "y": 77.12,
+          "width": 14.15,
+          "height": 23.96,
+          "group": "침엽수림",
+          "seed": 56,
+          "crown": 0.61
+        },
+        {
+          "id": "S7",
+          "kind": "conifer",
+          "x": 285.74,
+          "y": 50.445,
+          "width": 39.88,
+          "height": 77.31,
+          "group": "혼합림",
+          "seed": 52,
+          "crown": 0.65
+        },
+        {
+          "id": "S8",
+          "kind": "conifer",
+          "x": 339.37,
+          "y": 50.445,
+          "width": 39.88,
+          "height": 77.31,
+          "group": "혼합림",
+          "seed": 53,
+          "crown": 0.65
+        },
+        {
+          "id": "S9",
+          "kind": "broadleaf",
+          "x": 313.36,
+          "y": 50.445,
+          "width": 43.22,
+          "height": 77.31,
+          "group": "혼합림",
+          "seed": 54,
+          "crown": 0.61
+        },
+        {
+          "id": "S10",
+          "kind": "broadleaf",
+          "x": 298.89,
+          "y": 77.12,
+          "width": 14.15,
+          "height": 23.96,
+          "group": "혼합림",
+          "seed": 55,
+          "crown": 0.61
+        },
+        {
+          "id": "S11",
+          "kind": "broadleaf",
+          "x": 327.59,
+          "y": 77.12,
+          "width": 14.15,
+          "height": 23.96,
+          "group": "혼합림",
+          "seed": 56,
+          "crown": 0.61
+        },
+        {
+          "id": "S12",
+          "kind": "broadleaf",
+          "x": 412.99,
+          "y": 50.445,
+          "width": 43.22,
+          "height": 77.31,
+          "group": "활엽수림",
+          "seed": 52,
+          "crown": 0.61
+        },
+        {
+          "id": "S13",
+          "kind": "broadleaf",
+          "x": 466.62,
+          "y": 50.445,
+          "width": 43.22,
+          "height": 77.31,
+          "group": "활엽수림",
+          "seed": 53,
+          "crown": 0.61
+        },
+        {
+          "id": "S14",
+          "kind": "broadleaf",
+          "x": 440.61,
+          "y": 59.095,
+          "width": 43.22,
+          "height": 60.01,
+          "group": "활엽수림",
+          "seed": 54,
+          "crown": 0.61
+        },
+        {
+          "id": "S15",
+          "kind": "broadleaf",
+          "x": 426.14,
+          "y": 77.12,
+          "width": 14.15,
+          "height": 23.96,
+          "group": "활엽수림",
+          "seed": 55,
+          "crown": 0.61
+        },
+        {
+          "id": "S16",
+          "kind": "broadleaf",
+          "x": 454.84,
+          "y": 77.12,
+          "width": 14.15,
+          "height": 23.96,
+          "group": "활엽수림",
+          "seed": 56,
+          "crown": 0.61
+        }
+      ]
+    },
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "관목림",
+          "x": 57.66,
+          "y": 105.76,
+          "width": 91.3,
+          "height": 33.32,
+          "label": {"text": "관목림", "fontSize": 24.783},
+          "strokeWidth": 1.33
+        },
+        {
+          "id": "침엽수림",
+          "x": 184.82,
+          "y": 105.76,
+          "width": 91.3,
+          "height": 33.32,
+          "label": {"text": "A", "fontSize": 31.428},
+          "strokeWidth": 1.33
+        },
+        {
+          "id": "혼합림",
+          "x": 311.72,
+          "y": 105.76,
+          "width": 91.3,
+          "height": 33.32,
+          "label": {"text": "혼합림", "fontSize": 24.315},
+          "strokeWidth": 1.33
+        },
+        {
+          "id": "활엽수림",
+          "x": 438.97,
+          "y": 105.76,
+          "width": 91.3,
+          "height": 33.32,
+          "label": {"text": "B", "fontSize": 30.264},
+          "strokeWidth": 1.33
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "관목림",
+          "to": "침엽수림",
+          "startGap": 4.02,
+          "endGap": 4.55,
+          "strokeWidth": 1.51,
+          "headSize": 11.53,
+          "headWidth": 8.55
+        },
+        {
+          "id": "e2",
+          "from": "침엽수림",
+          "to": "혼합림",
+          "startGap": 4.02,
+          "endGap": 4.55,
+          "strokeWidth": 1.51,
+          "headSize": 11.53,
+          "headWidth": 8.55
+        },
+        {
+          "id": "e3",
+          "from": "혼합림",
+          "to": "활엽수림",
+          "startGap": 4.02,
+          "endGap": 4.55,
+          "strokeWidth": 1.51,
+          "headSize": 11.53,
+          "headWidth": 8.55
+        }
+      ],
+      "strokeWidth": 1.19,
+      "headSize": 11.48,
+      "fontSize": 23
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 270, "height": 441},
+  "description": "2027-JUN-chem2-Q20-F01 · 꼭지로 연결한 복수 용기 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 95,
+          "y": 11,
+          "width": 106,
+          "height": 272.1,
+          "chambers": [
+            {"text": "He(*g*)\n*P*_2 atm\n6 L", "dy": 1, "lineHeight": 31},
+            {"text": "A(*g*)\n*P*_1 atm\n4 L", "dy": 3, "lineHeight": 31}
+          ],
+          "dividers": [
+            {
+              "kind": "piston",
+              "at": 0.599044,
+              "thickness": 5,
+              "lock": "end",
+              "label": {"text": "피스톤", "along": 0.07, "dx": -23, "dy": -22}
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "shape": "round",
+          "x": 90.1,
+          "y": 315.1,
+          "width": 115.8,
+          "chambers": [{"text": "B(*g*)\n3 atm\n4 L", "dy": 3, "lineHeight": 29}],
+          "id": "B"
+        }
+      ],
+      "callouts": [
+        {"x": 236, "y": 174, "text": "고정\n장치", "fontSize": 22.6, "targets": [{"vessel": "A", "divider": 0, "along": 1}]},
+        {"x": 79.5, "y": 91.5, "text": "Ⅱ", "fontSize": 25, "targets": [{"vessel": "A", "x": 0.06, "y": 0.27}]},
+        {"x": 79.5, "y": 230, "text": "Ⅰ", "fontSize": 25, "targets": [{"vessel": "A", "x": 0.06, "y": 0.805}]}
+      ],
+      "links": [{"kind": "valve", "from": "A", "to": "B", "axis": "y", "flip": true, "width": 8.8, "labelGap": 33, "below": "꼭지"}]
+    }
+  ]
+}

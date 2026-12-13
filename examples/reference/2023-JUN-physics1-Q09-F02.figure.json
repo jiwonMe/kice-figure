@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 351, "height": 243},
+  "description": "2023-JUN-physics1-Q09-F02 · 구간별 직선·운동 그래프 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 144.18,
+      "y": 153.48,
+      "xAxis": {"max": 194.57, "unit": 1, "title": {"text": "시간 (s)", "dx": -40.24, "dy": 18.94, "fontSize": 23.77, "mathSize": 26.8}},
+      "yAxis": {"max": 141.84, "unit": 1, "title": {"text": "힘 (N)", "dx": -39.3, "dy": 12.89, "fontSize": 23.39, "mathSize": 26.8}},
+      "series": [
+        {
+          "id": "F",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 0, "out": {"x": 17.25, "y": 11.6}},
+            {"x": 28.23, "y": 54.58, "smooth": true, "in": {"x": -3.58, "y": -24.49}, "out": {"x": 5.48, "y": 35.97}},
+            {"x": 55.96, "y": 108.52, "smooth": true, "in": {"x": -17.48, "y": 0}, "out": {"x": 18.52, "y": 0}},
+            {"x": 83.1, "y": 54.58, "smooth": true, "in": {"x": -4.64, "y": 34.26}, "out": {"x": 3.34, "y": -24.92}},
+            {"x": 112.33, "y": 0, "in": {"x": -16.1, "y": 11.3}}
+          ],
+          "strokeWidth": 2.55,
+          "label": {"text": "6 N· s", "dx": 0, "dy": 88.18, "haloWidth": 4.3},
+          "labelAt": 0.5,
+          "fill": "#e5e5e5"
+        }
+      ],
+      "origin": {"text": "0", "dx": -11.47, "dy": 16},
+      "annotations": [{"x": 68.25, "y": 61.26, "text": "(나)", "fontSize": 29.4}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

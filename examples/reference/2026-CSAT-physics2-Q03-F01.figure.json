@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 495, "height": 162},
+  "description": "2026-CSAT-physics2-Q03-F01 · 음원과 음파 측정기 · 위치와 진행 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 9.47,
+      "y": 119.8,
+      "length": 475.75,
+      "size": 40,
+      "bodies": [
+        {
+          "id": "A",
+          "at": 48.94,
+          "width": 38.36,
+          "height": 75.385,
+          "lift": 0,
+          "shape": "soundMeter",
+          "fill": "#b3b3b3",
+          "strokeWidth": 0.97,
+          "title": {"text": "A", "dx": -0.19, "dy": -51.557, "fontSize": 27.5},
+          "sound": {
+            "facing": "right",
+            "mount": "stand",
+            "aperture": 30.77,
+            "depth": 13.73,
+            "neck": 8.39,
+            "post": 4.52,
+            "baseHeight": 8.42,
+            "offset": -0.48
+          }
+        },
+        {
+          "id": "B",
+          "at": 426.41,
+          "width": 38.36,
+          "height": 75.385,
+          "lift": 0,
+          "shape": "soundMeter",
+          "fill": "#b3b3b3",
+          "strokeWidth": 0.97,
+          "title": {"text": "B", "dx": -0.43, "dy": -51.557, "fontSize": 27.5},
+          "sound": {
+            "facing": "left",
+            "mount": "stand",
+            "aperture": 30.77,
+            "depth": 13.73,
+            "neck": 8.39,
+            "post": 4.52,
+            "baseHeight": 8.42,
+            "offset": 0.48
+          }
+        },
+        {
+          "id": "S",
+          "at": 175.81,
+          "width": 42.53,
+          "height": 75.39,
+          "lift": 0,
+          "shape": "speaker",
+          "fill": "#999",
+          "strokeWidth": 1.02,
+          "title": {"text": "음원", "dx": -0.16, "dy": -56.355, "fontSize": 23.25},
+          "arrow": {
+            "length": 45.08000000000001,
+            "label": {"text": "*v*", "dx": -3.12, "dy": -13.59, "fontSize": 26.7},
+            "gap": 7.535,
+            "offset": 18.345,
+            "headSize": 12.9,
+            "strokeWidth": 2.45
+          },
+          "sound": {
+            "facing": "both",
+            "mount": "wheels",
+            "aperture": 30.78,
+            "depth": 15.06,
+            "neck": 10.56,
+            "post": 4.67,
+            "baseHeight": 29.46,
+            "wheel": 5.42,
+            "hub": true
+          }
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.23,
+      "surface": {"text": "수평면", "dx": -34.78, "dy": 18.86, "fontSize": 22.9}
+    }
+  ]
+}

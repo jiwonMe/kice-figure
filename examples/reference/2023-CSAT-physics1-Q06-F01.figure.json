@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 240, "height": 291},
+  "description": "2023-CSAT-physics1-Q06-F01 · 측정기·받침·시료 · 받침면과 매단 물체의 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "base",
+          "kind": "floor",
+          "x": 107.095,
+          "y": 253.36,
+          "width": 196.73,
+          "height": 1,
+          "label": {"text": "수평면", "dx": 62.975, "dy": 15.44, "fontSize": 23.56},
+          "strokeWidth": 1.08
+        },
+        {"id": "roof", "kind": "ceiling", "x": 106.84, "y": 11.56, "width": 158.98, "height": 2, "strokeWidth": 0.83},
+        {
+          "id": "P",
+          "kind": "pulley",
+          "x": -19.63,
+          "y": 0.0,
+          "width": 40.08,
+          "height": 49.0,
+          "support": "roof",
+          "hang": {"at": "hook"},
+          "strokeWidth": 0.94,
+          "coupled": true
+        },
+        {
+          "id": "W",
+          "kind": "scale",
+          "x": 107.07,
+          "y": 252.36,
+          "width": 138.95,
+          "height": 55.86,
+          "label": {"text": "저울", "dx": 97.7, "dy": 0.56, "fontSize": 23.26},
+          "fill": "white",
+          "strokeWidth": 1.04,
+          "scale": {
+            "reading": {"text": "2 N", "dx": 5.94, "dy": 0.17, "fontSize": 27.97},
+            "buttons": 1,
+            "plate": 0.739,
+            "screen": 0.5,
+            "segments": true,
+            "plateHeight": 8.21
+          }
+        },
+        {
+          "id": "A",
+          "kind": "load",
+          "x": -0.11,
+          "y": 35.95,
+          "width": 46.82,
+          "height": 43.21,
+          "label": {"text": "A", "dx": 0, "dy": 0.22, "fontSize": 27.56},
+          "support": "P",
+          "hang": {"at": "leftRope"}
+        },
+        {
+          "id": "B",
+          "kind": "load",
+          "x": -0.14,
+          "y": 113.29,
+          "width": 46.32,
+          "height": 42.7,
+          "label": {"text": "B", "dx": 0, "dy": 0.22, "fontSize": 27.72},
+          "support": "P",
+          "hang": {"at": "rightRope", "label": {"text": "실", "dx": 14.84, "dy": 3.52, "fontSize": 23.11}}
+        }
+      ],
+      "strokeWidth": 0.98,
+      "fontSize": 26.7
+    }
+  ]
+}

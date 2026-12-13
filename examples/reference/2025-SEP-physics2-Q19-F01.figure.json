@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 372, "height": 297},
+  "description": "2025-SEP-physics2-Q19-F01 · 점전하·관측점 벡터 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 61.55,
+      "y": 220.2,
+      "unit": 127,
+      "points": [
+        {"id": "A", "x": 0, "y": 1, "label": "A", "dx": 17, "dy": -22, "fill": "#d9d9d9"},
+        {"id": "B", "x": 0, "y": 0, "label": "B", "dx": 17, "dy": -20, "fill": "#d9d9d9"},
+        {"id": "C", "x": 1.733, "y": 0, "label": "C", "dx": 0, "dy": -25, "fill": "#d9d9d9"},
+        {"id": "P", "x": 0.867, "y": 0.5, "kind": "dot", "radius": 4.35, "label": "P", "dx": -13, "dy": 16}
+      ],
+      "xAxis": {
+        "min": -0.409843,
+        "max": 2.363386,
+        "ticks": [
+          {"at": 0, "label": "0", "dx": -16, "dy": 19, "length": 0},
+          {"at": 0.867, "label": "\\frac{√3}{2}*d*", "dx": 2, "dy": 37, "length": 0},
+          {"at": 1.733, "label": "√3*d*", "dx": 0, "dy": 31, "length": 0}
+        ]
+      },
+      "yAxis": {
+        "min": -0.52126,
+        "max": 1.548031,
+        "ticks": [
+          {"at": 0.5, "label": "\\frac{*d*}{2}", "dx": -21, "dy": 0, "length": 0},
+          {"at": 1, "label": "*d*", "dx": -21, "dy": 0, "length": 0}
+        ]
+      },
+      "vectors": [{"from": "P", "angle": 0, "length": 0.35, "strokeWidth": 2.1, "headSize": 13}],
+      "guides": [
+        {"from": "A", "to": "C", "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": "P", "to": {"x": 0, "y": 0.5}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": "P", "to": {"x": 0.867, "y": 0}, "strokeWidth": 0.95, "dash": [4.5, 3]}
+      ],
+      "radius": 10.2,
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [
+        {"x": 182.95, "y": -92.2, "text": "전기장의", "fontSize": 22.5},
+        {"x": 182.95, "y": -64.2, "text": "방향", "fontSize": 22.5}
+      ]
+    }
+  ]
+}

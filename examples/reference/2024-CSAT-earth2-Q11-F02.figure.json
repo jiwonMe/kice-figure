@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 207, "height": 207},
+  "description": "2024-CSAT-earth2-Q11-F02 · 규산염 사면체 반복 · 판 모양 규산염 구조",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "tetrahedralNet",
+      "x": 32.86,
+      "y": 32.39,
+      "rows": 7,
+      "chains": 4,
+      "radius": 13.96,
+      "aspect": 1.005395,
+      "style": "spheres",
+      "trim": true,
+      "oxygenRadius": 8.68,
+      "centerRadius": 8.78,
+      "dotRadius": 3.17,
+      "strokeWidth": 0.89,
+      "annotations": [{"kind": "line", "x": -32.86, "y": -29.98, "x2": 174.14, "y2": -29.98, "strokeWidth": 0.92}]
+    }
+  ]
+}

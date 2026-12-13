@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 189, "height": 168},
+  "description": "2026-JUN-biology1-Q18-F03 · 염색체상 대립유전자 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 94.25,
+      "y": 83.72,
+      "cell": {"rx": 73.31, "strokeWidth": 1.1},
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 5.23,
+          "fill": "black",
+          "x": -35.04,
+          "y": -17.96,
+          "arms": [{"x": 6.86, "y": -18.42}, {"x": 15.5, "y": -12.23}, {"x": -17.4, "y": 11.87}, {"x": -7.15, "y": 20.5}],
+          "neck": 0.27,
+          "centerRadius": 2.5104,
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 8.58,
+          "fill": "white",
+          "x": 25.93,
+          "y": -26.63,
+          "arms": [
+            {"x": 28.38, "y": 15.74, "bend": 0.67, "band": {"at": 0.761, "width": 3.77}},
+            {
+              "x": 17.15,
+              "y": 27.87,
+              "bend": -0.42,
+              "band": {"at": 0.761, "width": 3.77, "label": {"text": "b", "dx": -9.8409, "dy": 11.4108}}
+            },
+            {"x": -32.27, "y": -16.34, "bend": 0.42},
+            {"x": -14.89, "y": -32.42, "bend": 0.43}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.9172,
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 6.93,
+          "fill": "#d3d3d3",
+          "x": -8.07,
+          "y": 33.4,
+          "arms": [
+            {"x": -27.69, "y": 0.3, "bend": 1.25, "band": {"at": 0.758, "width": 3.77}},
+            {
+              "x": -23.85,
+              "y": -13.86,
+              "bend": 0.54,
+              "band": {"at": 0.758, "width": 3.77, "label": {"text": "a", "dx": 4.6174, "dy": -17.1167}}
+            },
+            {"x": 29.4, "y": -1.64, "bend": -1.52},
+            {"x": 23.79, "y": 16.35, "bend": 0.79}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.3562,
+          "id": "C3"
+        }
+      ],
+      "strokeWidth": 0.94,
+      "fontSize": 26.6
+    }
+  ]
+}

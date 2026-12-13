@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 408, "height": 399},
+  "description": "2027-JUN-chem2-Q09-F01 · 분리 피스톤·구획 부피 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 84,
+          "y": 59.4,
+          "width": 315.7,
+          "height": 144.6,
+          "chambers": [{"text": "A(*g*)"}, {"text": "B(*g*)"}, {"text": "*P*_1 atm"}],
+          "axis": "x",
+          "open": "right",
+          "dividers": [{"kind": "piston", "at": 0.329427, "thickness": 6.9}, {"kind": "piston", "at": 0.670257, "thickness": 6.9}],
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 84,
+          "y": 242.4,
+          "width": 315.7,
+          "height": 145.2,
+          "chambers": [{"text": "A(*g*)\nA(*l*)", "dy": 17, "lineHeight": 38}, {"text": "B(*g*)"}, {"text": "*P*_2 atm"}],
+          "axis": "x",
+          "open": "right",
+          "dividers": [{"kind": "piston", "at": 0.307254, "thickness": 6.9}, {"kind": "piston", "at": 0.63668, "thickness": 6.9}],
+          "id": "B"
+        }
+      ],
+      "annotations": [
+        {"x": 39.8, "y": 131.4, "text": "(가)", "fontSize": 28},
+        {"x": 39.8, "y": 314.5, "text": "(나)", "fontSize": 28},
+        {"kind": "line", "x": 102, "y": 385, "x2": 116, "y2": 364, "strokeWidth": 1}
+      ],
+      "callouts": [
+        {
+          "x": 242,
+          "y": 22.6,
+          "text": "피스톤",
+          "fontSize": 22.6,
+          "targets": [{"vessel": "A", "divider": 0, "along": 0.08}, {"vessel": "A", "divider": 1, "along": 0.08}]
+        }
+      ]
+    }
+  ]
+}

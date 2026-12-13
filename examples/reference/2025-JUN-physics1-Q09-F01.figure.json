@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 354, "height": 297},
+  "description": "2025-JUN-physics1-Q09-F01 · 반원형 매질에 나란히 들어가는 빛",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "O", "x": 178.65, "y": 69.5},
+        {"id": "a", "on": "rim", "at": 180},
+        {"id": "b", "on": "rim", "at": 360},
+        {"id": "X", "x": 285.7, "y": 38.8, "label": {"text": "X", "dx": 0, "dy": -17}},
+        {"id": "Y", "x": 325.6, "y": 38.8, "label": {"text": "Y", "dx": 0, "dy": -17}},
+        {"id": "p", "on": "face", "at": 0.8213, "dot": 4.4, "label": {"text": "p", "dx": 12, "dy": -15}},
+        {"id": "q", "on": "face", "at": 0.941, "dot": 4.4, "label": {"text": "q", "dx": 12, "dy": -15}},
+        {"id": "hit", "on": "rim", "at": 310, "normal": {"forward": 28, "backward": 29}},
+        {"id": "r", "on": "rim", "at": 210, "dot": 4.35, "label": {"text": "r", "dx": -14, "dy": -2}},
+        {"id": "s", "on": "rim", "at": 331.66, "dot": 4.4, "label": {"text": "s", "dx": 0, "dy": 16}},
+        {"id": "cutoff", "on": "reflected", "at": 0.338},
+        {"id": "through", "on": "vertical", "at": 0.7}
+      ],
+      "boundaries": [
+        {"id": "rim", "kind": "arc", "center": "O", "radius": 166.5, "start": 180, "sweep": 180, "strokeWidth": 1.2},
+        {"id": "face", "kind": "line", "from": "a", "to": "b"},
+        {"id": "reflected", "kind": "line", "from": "hit", "to": "r", "hidden": true},
+        {"id": "vertical", "kind": "line", "from": "q", "to": "s", "hidden": true}
+      ],
+      "rays": [
+        {"id": "X", "via": ["X", "p", "hit", "cutoff"], "heads": [0, 0.445, 1], "strokeWidth": 2.55},
+        {"id": "Y", "via": ["Y", "q", "through"], "heads": [0, 1], "strokeWidth": 2.55}
+      ],
+      "angles": [
+        {"at": "hit", "from": {"normal": 1}, "to": -140, "radius": 13.5, "square": true},
+        {"at": "p", "from": {"normal": -1}, "to": 180, "radius": 13.5, "square": true},
+        {"at": "q", "from": {"normal": -1}, "to": 180, "radius": 13.5, "square": true}
+      ],
+      "guides": [
+        {"from": "r", "to": "cutoff", "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": "through", "to": "s", "dash": [4.5, 3], "strokeWidth": 0.95}
+      ],
+      "media": [
+        {
+          "id": "II",
+          "polygon": [{"x": 12, "y": 69.5}, {"x": 345.3, "y": 69.5}, {"x": 345.3, "y": 289}, {"x": 12, "y": 289}],
+          "fill": "#e4e4e4"
+        },
+        {"id": "I", "rim": "rim", "label": {"text": "Ⅰ", "dx": 0, "dy": -30}}
+      ],
+      "annotations": [{"x": 179, "y": 263, "text": "Ⅱ", "fontSize": 26.5}]
+    }
+  ]
+}

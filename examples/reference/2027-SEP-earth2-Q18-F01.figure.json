@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 387, "height": 399},
+  "description": "2027-SEP-earth2-Q18-F01 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.55,
+      "fontSize": 26,
+      "orbits": [
+        {"id": "o", "cx": 218.2, "cy": 197.9, "rx": 157.7, "arrows": [{"angle": 268, "size": 11}], "clockwise": true},
+        {"id": "b", "cx": 218.2, "cy": 197.9, "rx": 111.5, "arrows": [{"angle": 267, "size": 11}], "clockwise": true},
+        {"id": "a", "cx": 218.2, "cy": 197.9, "rx": 78.8, "arrows": [{"angle": 267, "size": 11}], "clockwise": true}
+      ],
+      "bodies": [
+        {
+          "id": "G",
+          "at": {"orbit": "o", "angle": "center"},
+          "radius": 4.4,
+          "label": "은하 중심",
+          "dx": 0,
+          "dy": 17,
+          "fontSize": 22.5
+        },
+        {"id": "P", "at": {"orbit": "o", "angle": 90}, "radius": 4.2, "label": "P", "dx": 0, "dy": -17},
+        {"id": "A", "at": {"orbit": "a", "angle": 30}, "radius": 4.2, "label": "A", "dx": 17, "dy": -3},
+        {"id": "B", "at": {"orbit": "b", "angle": 135}, "radius": 4.2, "label": "B", "dx": -17, "dy": -4},
+        {"id": "C", "at": {"orbit": "o", "angle": 180}, "radius": 4.2, "label": "C", "dx": -15, "dy": -6}
+      ],
+      "guides": [
+        {"from": "P", "to": {"x": 11.2, "y": 247.4}},
+        {"from": "P", "to": {"x": 371.7, "y": 306.5}},
+        {"from": "P", "to": "G"},
+        {"from": "G", "to": "A", "dash": [4, 3]},
+        {"from": "G", "to": "B", "dash": [4, 3]},
+        {"from": "G", "to": "C", "dash": [4, 3]},
+        {"from": "G", "to": "A", "strokeWidth": 0.8, "label": "*r*_A", "fontSize": 25, "dx": -1, "dy": -10, "bend": -17},
+        {"from": "G", "to": "B", "strokeWidth": 0.8, "label": "*r*_B", "fontSize": 25, "dx": 6, "dy": -2, "bend": 11},
+        {"from": "G", "to": "C", "strokeWidth": 0.8, "label": "*r*_C", "fontSize": 25, "dx": -12, "dy": -2, "bend": 17}
+      ],
+      "angles": [
+        {"vertex": "A", "from": "G", "to": {"x": 371.7, "y": 306.5}, "radius": 12, "square": true},
+        {"vertex": "B", "from": "G", "to": "C", "radius": 12, "square": true},
+        {"vertex": "P", "from": "B", "to": "G", "radius": 26, "label": "45°", "dx": -49, "dy": -11},
+        {"vertex": "P", "from": "G", "to": "A", "radius": 32, "label": "30°", "dx": 44, "dy": -14}
+      ],
+      "annotations": [
+        {"x": 218, "y": 374, "text": "공전 방향", "fontSize": 22.5},
+        {"kind": "line", "x": 209, "y": 63, "x2": 201, "y2": 73, "strokeWidth": 0.8},
+        {"kind": "arrow", "x": 201, "y": 73, "x2": 167, "y2": 74, "strokeWidth": 0.8, "headLength": 8, "headWidth": 5},
+        {"kind": "line", "x": 225, "y": 70, "x2": 231, "y2": 78, "strokeWidth": 0.8},
+        {"kind": "arrow", "x": 231, "y": 78, "x2": 255, "y2": 76, "strokeWidth": 0.8, "headLength": 8, "headWidth": 5}
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {scienceReferences} from "./science-references.js";
 import {circuitReferences} from "./circuit-references.js";
 import {spawnSync} from "node:child_process";
 import {mkdir, readFile, writeFile} from "node:fs/promises";
@@ -22,7 +23,7 @@ const compare = fileURLToPath(new URL("./compare-reference.js", import.meta.url)
 async function readJSON<T = unknown>(file: string): Promise<T> {
   return JSON.parse(await readFile(file, "utf8"));
 }
-const usage = "Usage: node dist/scripts/check-references.js [--circuits] [--only <case-id>] [--fonts <directory-or-file> ...] [--regression]";
+const usage = "Usage: node dist/scripts/check-references.js [--circuits | --science] [--only <case-id>] [--fonts <directory-or-file> ...] [--regression]";
 
 function scores(region: ComparisonMetrics["global"]) {
   const iou = region.inkIoU === null ? "n/a" : region.inkIoU.toFixed(3);
@@ -62,16 +63,19 @@ async function checkCase({id, reference, regions, minimumInkIoU}: ReferenceCase,
 
 async function main() {
   const {values} = parseArgs({options: {
-    circuits: {type: "boolean"}, only: {type: "string"}, fonts: {type: "string", multiple: true, default: []},
+    circuits: {type: "boolean"}, science: {type: "boolean"}, only: {type: "string"}, fonts: {type: "string", multiple: true, default: []},
     regression: {type: "boolean"},
     help: {type: "boolean", short: "h"}
   }});
   if (values.help) return console.log(usage);
-  const manifest: ReferenceCase[] = values.circuits
+  if (values.science && values.circuits) throw Error(usage);
+  const suite = values.science ? "science" : values.circuits ? "circuit" : undefined;
+  const title = values.science ? "과탐" : "회로";
+  const manifest: ReferenceCase[] = values.science ? scienceReferences(root) : values.circuits
     ? circuitReferences(root)
     : await readJSON<ReferenceCase[]>(join(fixtures, "cases.json"));
-  if (values.circuits && values.regression) {
-    const floors = await readJSON<Record<string, number>>(join(fixtures,"circuit-baselines.json"));
+  if (suite && values.regression) {
+    const floors = await readJSON<Record<string, number>>(join(fixtures,suite+"-baselines.json"));
     for (const item of manifest) {
       if (Number.isFinite(floors[item.id])) item.minimumInkIoU = {global:floors[item.id]};
     }
@@ -88,15 +92,15 @@ async function main() {
     }
   }
   if (values.only === undefined && results.length === cases.length) {
-    if (values.circuits) {
+    if (suite) {
       results.sort((a,b) => (a.global.inkIoU ?? 0)-(b.global.inkIoU ?? 0));
       const average = (score: (c: GalleryCase) => number) =>
         (results.reduce((total,r) => total+score(r),0) / results.length).toFixed(5);
-      console.log(`회로 ${results.length}건 평균  잉크 IoU ${average(r => r.global.inkIoU ?? 0)}  ` +
+      console.log(`${title} ${results.length}건 평균  잉크 IoU ${average(r => r.global.inkIoU ?? 0)}  ` +
         `1px 정밀도 ${average(r => r.global.ink.precisionAt1Px ?? 0)}  재현율 ${average(r => r.global.ink.recallAt1Px ?? 0)}  ` +
         `회색조 MAE ${average(r => r.global.meanAbsoluteGrayError)}`);
     }
-    const gallery = await writeReferenceGallery(root, results, values.circuits ? "circuits.html" : "index.html");
+    const gallery = await writeReferenceGallery(root, results, values.science ? "science.html" : values.circuits ? "circuits.html" : "index.html");
     console.log(`비교 갤러리  ${gallery}`);
   }
 }

@@ -1,0 +1,144 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 762, "height": 192},
+  "description": "2024-CSAT-physics1-Q19-F01 · 직선·구간 경로와 운동 표지 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 10.15,
+      "y": 155.91,
+      "length": 742.21,
+      "size": 38.7,
+      "bodies": [
+        {
+          "id": "A1",
+          "at": 57.14,
+          "width": 38.7,
+          "height": 17.9,
+          "lift": 80.26,
+          "shape": "car",
+          "dash": [3, 2.6],
+          "strokeWidth": 0.85,
+          "label": {"text": "A", "dx": -32, "dy": -0.3},
+          "arrow": {
+            "length": 45,
+            "label": {"text": "*v*_A", "dx": -2, "dy": -19.55},
+            "gap": 6,
+            "offset": 0,
+            "headSize": 11,
+            "strokeWidth": 1.6
+          }
+        },
+        {
+          "id": "A2",
+          "at": 310.1,
+          "width": 38.7,
+          "height": 17.9,
+          "lift": 80.26,
+          "shape": "car",
+          "strokeWidth": 0.85,
+          "arrow": {"length": 36.6, "gap": 4.6, "offset": 0, "headSize": 11, "strokeWidth": 1.6}
+        },
+        {
+          "id": "A3",
+          "at": 679.95,
+          "width": 38.7,
+          "height": 17.9,
+          "lift": 80.26,
+          "shape": "car",
+          "fill": "#b0b0b0",
+          "strokeWidth": 0.85,
+          "label": {"text": "A", "dx": -32, "dy": -0.3},
+          "arrow": {"length": 36.6, "gap": 4.7, "offset": 0, "headSize": 11, "strokeWidth": 1.6}
+        },
+        {
+          "id": "B1",
+          "at": 265.11,
+          "width": 38.7,
+          "height": 17.9,
+          "lift": 20.76,
+          "shape": "car",
+          "dash": [3, 2.6],
+          "strokeWidth": 0.85,
+          "label": {"text": "B", "dx": -32, "dy": -0.3},
+          "arrow": {
+            "length": 44,
+            "label": {"text": "*v*_B", "dx": -2, "dy": -19.55},
+            "gap": 6,
+            "offset": 0,
+            "headSize": 11,
+            "strokeWidth": 1.6
+          }
+        },
+        {
+          "id": "B2",
+          "at": 472.65,
+          "width": 38.7,
+          "height": 17.9,
+          "lift": 20.76,
+          "shape": "car",
+          "strokeWidth": 0.85,
+          "arrow": {"length": 36.6, "gap": 4.6, "offset": 0, "headSize": 11, "strokeWidth": 1.6}
+        },
+        {
+          "id": "B3",
+          "at": 679.95,
+          "width": 38.7,
+          "height": 17.9,
+          "lift": 20.76,
+          "shape": "car",
+          "fill": "#b0b0b0",
+          "strokeWidth": 0.85,
+          "label": {"text": "B", "dx": -32, "dy": -0.3},
+          "arrow": {"length": 36.6, "gap": 4.7, "offset": 0, "headSize": 11, "strokeWidth": 1.6}
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.18,
+      "ticks": [
+        {"at": 77.18, "label": {"text": "P", "dy": 17.1}, "size": 10, "kind": "gate"},
+        {"at": 284.55, "label": {"text": "Q", "dy": 17.1}, "size": 10, "kind": "gate"},
+        {"at": 491.92, "label": {"text": "R", "dy": 17.1}, "size": 10, "kind": "gate"},
+        {"at": 699.29, "label": {"text": "S", "dy": 17.1}, "size": 10, "kind": "gate"}
+      ],
+      "guides": [
+        {
+          "from": {"x": 77.18, "y": -123},
+          "to": {"x": 284.55, "y": -123},
+          "baseline": -134.92,
+          "kind": "dimension",
+          "label": "*L*",
+          "dy": 0,
+          "headSize": 11,
+          "extension": 10.49,
+          "strokeWidth": 0.9
+        },
+        {
+          "from": {"x": 284.55, "y": -123},
+          "to": {"x": 491.92, "y": -123},
+          "baseline": -134.92,
+          "kind": "dimension",
+          "label": "*L*",
+          "dy": 0,
+          "headSize": 11,
+          "extension": 10.49,
+          "strokeWidth": 0.9
+        },
+        {
+          "from": {"x": 491.92, "y": -123},
+          "to": {"x": 699.29, "y": -123},
+          "baseline": -134.92,
+          "kind": "dimension",
+          "label": "*L*",
+          "dy": 0,
+          "headSize": 11,
+          "extension": 10.49,
+          "strokeWidth": 0.9
+        }
+      ],
+      "road": {"height": 118.86, "dash": [9, 13, 23.39, 13]}
+    }
+  ]
+}

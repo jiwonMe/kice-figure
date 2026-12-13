@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 231, "height": 321},
+  "description": "2027-JUN-physics1-Q07-F02 · 용수철·연결체 · 받침면과 매단 물체의 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "base",
+          "kind": "floor",
+          "x": 119.545,
+          "y": 239.42,
+          "width": 197.37,
+          "height": 10.81,
+          "label": {"text": "수평면", "dx": 66.955, "dy": 20.84, "fontSize": 23.56},
+          "fill": "fade",
+          "strokeWidth": 1.31
+        },
+        {
+          "id": "roof",
+          "kind": "ceiling",
+          "x": 119.565,
+          "y": 23.79,
+          "width": 197.37,
+          "height": 14.98,
+          "fill": "#e6e6e6",
+          "strokeWidth": 1.13
+        },
+        {
+          "id": "A",
+          "kind": "cylinder",
+          "x": -4.355,
+          "y": 84.02,
+          "width": 58.66,
+          "height": 48.04,
+          "label": {"text": "A", "dx": -43.89, "dy": -2.39, "fontSize": 27.73},
+          "support": "roof",
+          "hang": {
+            "at": "hook",
+            "kind": "spring",
+            "radius": 12.26,
+            "coils": 7,
+            "corners": "both",
+            "cornerSize": 7.02,
+            "label": {"text": "P", "dx": -30.53, "dy": -1.01, "fontSize": 27.64},
+            "strokeWidth": 1.14,
+            "offset": 4.34
+          },
+          "strokeWidth": 1.14,
+          "cylinder": {"first": "#999", "arc": 11.83, "hidden": true}
+        },
+        {
+          "id": "C",
+          "kind": "cylinder",
+          "x": -4.335,
+          "y": 23.21,
+          "width": 58.66,
+          "height": 48.32,
+          "label": {"text": "C", "dx": -43.82, "dy": -14.17, "fontSize": 27.67},
+          "support": "base",
+          "strokeWidth": 1.14,
+          "cylinder": {"last": "#d9d9d9", "arc": 11.84, "hidden": true}
+        }
+      ],
+      "strokeWidth": 1.05,
+      "fontSize": 26.7,
+      "annotations": [{"x": 115.22, "y": 291.25, "text": "(나)", "fontSize": 29.4}]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 360, "height": 279},
+  "description": "2023-CSAT-physics2-Q14-F01 · 점전하·관측점 벡터 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 47.7,
+      "y": 237.7,
+      "unit": 61.2,
+      "points": [
+        {"id": "O", "x": 0, "y": 0, "kind": "dot", "radius": 4.45, "label": "O", "dx": -16, "dy": 22},
+        {"id": "A", "x": 2, "y": 0, "label": "A", "dy": -23},
+        {"id": "B", "x": 3, "y": 0, "label": "B", "dy": -23},
+        {"id": "P", "x": 4, "y": 0, "kind": "dot", "radius": 4.45, "label": "P", "dx": 0, "dy": -23},
+        {"id": "C", "x": 0, "y": 2.987, "label": "C", "dx": 22, "dy": 0}
+      ],
+      "xAxis": {
+        "min": -0.609477,
+        "max": 4.903595,
+        "ticks": [
+          {"at": 1, "label": "*d*", "dy": 22.5, "length": 8.6, "side": "positive"},
+          {"at": 2, "label": "2*d*", "dy": 22.5, "length": 8.6, "side": "positive"},
+          {"at": 3, "label": "3*d*", "dy": 22.5, "length": 8.6, "side": "positive"},
+          {"at": 4, "label": "4*d*", "dy": 22.5, "length": 8.6, "side": "positive"}
+        ]
+      },
+      "yAxis": {
+        "min": -0.517974,
+        "max": 3.687908,
+        "ticks": [
+          {"at": 1, "label": "*d*", "dx": -23, "dy": 0, "length": 8.6, "side": "negative"},
+          {"at": 2, "label": "2*d*", "dx": -23, "dy": 0, "length": 8.6, "side": "negative"},
+          {"at": 3, "label": "3*d*", "dx": -23, "dy": 0, "length": 8.6, "side": "negative"}
+        ]
+      },
+      "radius": 6.8,
+      "fontSize": 26.4,
+      "strokeWidth": 1.1
+    }
+  ]
+}

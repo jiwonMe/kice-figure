@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 294, "height": 279},
+  "description": "2027-JUN-physics1-Q04-F01 · 매질 경계를 통과하는 파면과 진행 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "wavefronts",
+      "x": 11.56,
+      "y": 9.75,
+      "width": 272.33,
+      "height": 258.8,
+      "fontSize": 26.5,
+      "strokeWidth": 2.41,
+      "sources": [
+        {
+          "id": "A",
+          "kind": "plane",
+          "x": -74.44,
+          "y": 83.1,
+          "angle": -59.75,
+          "wavelength": 31.969497,
+          "count": 8,
+          "alternate": false,
+          "refraction": {
+            "normal": -90,
+            "fill": "#e4e4e4",
+            "boundaries": [{"at": 83.1, "angle": -29.55}, {"at": 175.44, "angle": -45, "fill": "#cacaca"}]
+          }
+        }
+      ],
+      "guides": [
+        {
+          "from": {"source": "A", "front": 2, "crossing": {"edge": 0, "along": -39.615, "across": 66.398}},
+          "to": {"source": "A", "front": 2, "crossing": {"edge": 0, "along": 20.337, "across": 65.342}},
+          "strokeWidth": 1.4,
+          "headSize": 14,
+          "kind": "arrow"
+        }
+      ],
+      "angles": [
+        {
+          "vertex": {"source": "A", "front": 4, "crossing": {"edge": 0}},
+          "from": {"source": "A", "front": 4, "crossing": {"edge": 0, "across": 45}},
+          "to": {"source": "A", "front": 4, "crossing": {"edge": 0, "axis": "normal", "across": 45}},
+          "radius": 20.7,
+          "label": "*θ*_1",
+          "dx": 4.6,
+          "dy": -7.33,
+          "haloWidth": 4
+        },
+        {
+          "vertex": {"source": "A", "front": 4, "crossing": {"edge": 0}},
+          "from": {"source": "A", "front": 4, "crossing": {"edge": 0, "axis": "transmitted", "across": -45}},
+          "to": {"source": "A", "front": 4, "crossing": {"edge": 0, "axis": "normal", "across": -45}},
+          "radius": 18.8,
+          "label": "*θ*_2",
+          "dx": 5.6,
+          "dy": -7.07,
+          "haloWidth": 4
+        },
+        {
+          "vertex": {"source": "A", "front": 4, "crossing": {"edge": 1}},
+          "from": {"source": "A", "front": 4, "crossing": {"edge": 1, "across": 45}},
+          "to": {"source": "A", "front": 4, "crossing": {"edge": 1, "axis": "normal", "across": 45}},
+          "radius": 18.5,
+          "label": "*θ*_2",
+          "dx": -5.52,
+          "dy": -0.44,
+          "haloWidth": 4
+        },
+        {
+          "vertex": {"source": "A", "front": 4, "crossing": {"edge": 1}},
+          "from": {"source": "A", "front": 4, "crossing": {"edge": 1, "axis": "transmitted", "across": -45}},
+          "to": {"source": "A", "front": 4, "crossing": {"edge": 1, "axis": "normal", "across": -45}},
+          "radius": 20.12,
+          "label": "*θ*_3",
+          "dx": -4.39,
+          "dy": -2.27,
+          "haloWidth": 4
+        },
+        {
+          "vertex": {"source": "A", "front": 2, "crossing": {"edge": 0, "along": -10.375, "across": 65.68}},
+          "from": {"source": "A", "front": 2, "crossing": {"edge": 0, "along": -10.423, "across": 9.621}},
+          "to": {"source": "A", "front": 2, "crossing": {"edge": 0, "along": 20.337, "across": 65.342}},
+          "radius": 7.6,
+          "square": true
+        }
+      ],
+      "annotations": [
+        {"x": 17.44, "y": 13.25, "text": "I", "fontSize": 27.8, "haloWidth": 4},
+        {"x": 17.44, "y": 100.25, "text": "II", "fontSize": 27.8},
+        {"x": 17.44, "y": 191.8, "text": "III", "fontSize": 27.8, "haloWidth": 4},
+        {"x": 155.84, "y": 30.86, "text": "진행 방향", "fontSize": 23.7, "haloWidth": 4}
+      ]
+    }
+  ]
+}

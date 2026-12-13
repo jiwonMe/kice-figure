@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 369, "height": 282},
+  "description": "2024-JUN-physics1-Q16-F02 · 물속 매질의 윗면과 옆면에서 만나는 광선",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "left", "x": 43.8, "y": 113.35},
+        {"id": "right", "x": 342.3, "y": 113.35},
+        {"id": "floor", "x": 226.3, "y": 229.3},
+        {"id": "base", "x": 43.8, "y": 229.3},
+        {"id": "corner", "on": "surface", "at": 0.6113903},
+        {"id": "in", "on": "surface", "at": 0.4656616, "normal": {"forward": 53.4, "backward": 36}},
+        {"id": "laser", "x": 120.8, "y": 55.3},
+        {"id": "l", "x": 43.8, "y": 39.5},
+        {"id": "r", "x": 342.3, "y": 39.5}
+      ],
+      "boundaries": [
+        {"id": "surface", "kind": "line", "from": "left", "to": "right"},
+        {"id": "side", "kind": "line", "from": "corner", "to": "floor", "strokeWidth": 2.47},
+        {"id": "waterline", "kind": "line", "from": "l", "to": "r", "strokeWidth": 0.9},
+        {
+          "id": "left",
+          "kind": "line",
+          "from": {"x": 43.8, "y": 39},
+          "to": {"x": 43.8, "y": 223.4},
+          "strokeWidth": 4.7,
+          "stroke": "#666666"
+        },
+        {
+          "id": "left-lip",
+          "kind": "arc",
+          "center": {"x": 11.8, "y": 39},
+          "radius": 32,
+          "start": 0,
+          "sweep": 60,
+          "strokeWidth": 4.7,
+          "stroke": "#666666"
+        },
+        {
+          "id": "left-base",
+          "kind": "arc",
+          "center": {"x": 50.2, "y": 222.9},
+          "radius": 6.4,
+          "start": 180,
+          "sweep": 90,
+          "strokeWidth": 4.7,
+          "stroke": "#666666"
+        },
+        {
+          "id": "right",
+          "kind": "line",
+          "from": {"x": 342.3, "y": 39},
+          "to": {"x": 342.3, "y": 223.4},
+          "strokeWidth": 4.7,
+          "stroke": "#666666"
+        },
+        {
+          "id": "right-lip",
+          "kind": "arc",
+          "center": {"x": 374.3, "y": 39},
+          "radius": 32,
+          "start": 120,
+          "sweep": 60,
+          "strokeWidth": 4.7,
+          "stroke": "#666666"
+        },
+        {
+          "id": "right-base",
+          "kind": "arc",
+          "center": {"x": 335.9, "y": 222.9},
+          "radius": 6.4,
+          "start": 270,
+          "sweep": 90,
+          "strokeWidth": 4.7,
+          "stroke": "#666666"
+        },
+        {
+          "id": "glass",
+          "kind": "line",
+          "from": {"x": 49.8, "y": 229.3},
+          "to": {"x": 336.3, "y": 229.3},
+          "strokeWidth": 4.7,
+          "stroke": "#666666"
+        }
+      ],
+      "rays": [
+        {
+          "id": "P",
+          "via": ["laser", "in"],
+          "heads": [0.44],
+          "strokeWidth": 2.35,
+          "headSize": 11.5,
+          "emitter": {"length": 46, "width": 14.2}
+        }
+      ],
+      "angles": [
+        {"at": "corner", "from": 180, "to": -90, "radius": 13.8, "square": true},
+        {"at": "floor", "from": 180, "to": 90, "radius": 13.6, "square": true},
+        {"at": "in", "from": 180, "to": {"normal": -1}, "radius": 13.7, "square": true},
+        {"at": "in", "from": {"normal": 1}, "to": "laser", "radius": 22, "label": "*θ*_i", "dx": -3, "dy": -3}
+      ],
+      "guides": [{"from": {"x": 226.3, "y": 203.5}, "to": {"x": 246.3, "y": 209}, "strokeWidth": 1.1}],
+      "media": [
+        {"id": "over", "polygon": ["l", "r", "right", "left"], "fill": "#ebebeb"},
+        {
+          "id": "water",
+          "polygon": ["left", "right", {"x": 342.3, "y": 229.3}, "base"],
+          "fill": "#ebebeb",
+          "label": {"text": "물", "dx": 90, "dy": -20, "fontSize": 23}
+        },
+        {
+          "id": "A",
+          "polygon": ["left", "corner", "floor", "base"],
+          "fill": "#cacaca",
+          "label": {"text": "매질 A", "dx": -21, "dy": -5, "fontSize": 23.8}
+        }
+      ],
+      "annotations": [
+        {"x": 150.8, "y": 23, "text": "단색광", "fontSize": 23},
+        {"x": 282.3, "y": 211, "text": "옆면 P", "fontSize": 23.6},
+        {"x": 192.8, "y": 256, "text": "(나)", "fontSize": 33}
+      ]
+    }
+  ]
+}

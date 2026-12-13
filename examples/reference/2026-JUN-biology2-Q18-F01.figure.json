@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 366, "height": 159},
+  "description": "2026-JUN-biology2-Q18-F01 · 물질 전환·반응식 연결 · 각 단계의 전환과 계수 표기",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "L1",
+          "x": 83.875,
+          "y": 46.35,
+          "width": 134.73,
+          "height": 43.28,
+          "label": {"text": "피루브산", "dx": 0, "dy": 1.2, "fontSize": 24.721},
+          "corner": 8.41
+        },
+        {
+          "id": "R1",
+          "x": 286.415,
+          "y": 46.35,
+          "width": 134.91,
+          "height": 43.28,
+          "label": {"text": "A", "dx": 0, "dy": -0.8, "fontSize": 28.782},
+          "corner": 8.41
+        },
+        {
+          "id": "L2",
+          "x": 83.875,
+          "y": 122.25,
+          "width": 134.73,
+          "height": 43.28,
+          "label": {"text": "피루브산", "dx": 0, "dy": 0.2, "fontSize": 24.721},
+          "corner": 8.41
+        },
+        {
+          "id": "R2",
+          "x": 286.415,
+          "y": 122.25,
+          "width": 134.91,
+          "height": 43.28,
+          "label": {"text": "B", "dx": 1, "dy": 0.2, "fontSize": 26.916},
+          "corner": 8.41
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "L1",
+          "to": "R1",
+          "label": {"text": "Ⅰ", "dx": 0, "dy": -17.77, "fontSize": 26.62},
+          "startGap": 6.64,
+          "endGap": 5.21,
+          "strokeWidth": 2.38
+        },
+        {
+          "id": "e2",
+          "from": "L2",
+          "to": "R2",
+          "label": {"text": "Ⅱ", "dx": -2, "dy": -17.77, "fontSize": 24.757},
+          "startGap": 6.64,
+          "endGap": 5.21,
+          "strokeWidth": 2.38
+        }
+      ],
+      "strokeWidth": 1.65,
+      "headSize": 14.65,
+      "fontSize": 22.9
+    }
+  ]
+}

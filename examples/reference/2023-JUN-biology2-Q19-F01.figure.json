@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 234, "height": 174},
+  "description": "2023-JUN-biology2-Q19-F01 · 물질 전환·반응식 연결 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "반응0",
+          "x": 43.37,
+          "y": 61.71,
+          "width": 65.65,
+          "height": 32.32,
+          "label": {"text": "A", "fontSize": 32.195, "dy": -1},
+          "corner": 3.54
+        },
+        {
+          "id": "결과0",
+          "x": 189.03,
+          "y": 61.71,
+          "width": 65.68,
+          "height": 32.32,
+          "label": {"text": "B", "fontSize": 29.81},
+          "corner": 3.54
+        },
+        {
+          "id": "반응1",
+          "x": 43.37,
+          "y": 147.69,
+          "width": 65.65,
+          "height": 32.32,
+          "label": {"text": "A", "fontSize": 32.195, "dy": -1},
+          "corner": 3.54
+        },
+        {
+          "id": "결과1",
+          "x": 189.03,
+          "y": 147.69,
+          "width": 65.68,
+          "height": 32.32,
+          "label": {"text": "C", "fontSize": 29.81},
+          "corner": 3.54
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "반응0",
+          "to": "결과0",
+          "startGap": 4.01,
+          "endGap": 3.41,
+          "branches": [
+            {
+              "at": 0.177,
+              "dx": 27,
+              "dy": -20.95,
+              "bend": 3.66,
+              "label": {"text": "㉠, ㉡", "dx": 0, "dy": -17.66, "fontSize": 26.48, "at": 1}
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "from": "반응1",
+          "to": "결과1",
+          "startGap": 4.01,
+          "endGap": 3.41,
+          "branches": [
+            {
+              "at": 0.177,
+              "dx": 27,
+              "dy": -20.95,
+              "bend": 3.66,
+              "label": {"text": "㉡", "dx": 0, "dy": -17.66, "fontSize": 26.48, "at": 1}
+            }
+          ]
+        }
+      ],
+      "strokeWidth": 1.25,
+      "headSize": 12.56,
+      "fontSize": 23
+    }
+  ]
+}

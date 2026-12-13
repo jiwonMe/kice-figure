@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 915, "height": 324},
+  "description": "2027-JUN-chem2-Q10-F01 · 물질 순차 투입·상태 단계 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 11.9,
+          "y": 9.8,
+          "width": 178.3,
+          "height": 257.2,
+          "chambers": [
+            {"text": ""},
+            {"text": "A(*g*)\t2 mol\nB(*g*)\t2 mol\nC(*g*)\t1 mol\n2*V* L", "dy": 2, "lineHeight": 31, "columnWidth": 138}
+          ],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.460731, "thickness": 7, "label": {"text": "피스톤", "along": 0.88, "dx": 44, "dy": -41}}],
+          "caption": "(가)",
+          "captionGap": 30.8,
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 369.5,
+          "y": 9.8,
+          "width": 178.4,
+          "height": 257.2,
+          "chambers": [{"text": ""}, {"text": "2.4*V* L"}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.354588, "thickness": 7}],
+          "caption": "(나)",
+          "captionGap": 30.8,
+          "id": "B"
+        },
+        {
+          "shape": "box",
+          "x": 727.2,
+          "y": 9.8,
+          "width": 178.3,
+          "height": 257.2,
+          "chambers": [{"text": ""}, {"text": "3.2*V* L"}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.144635, "thickness": 7}],
+          "caption": "(다)",
+          "captionGap": 30.8,
+          "id": "C"
+        }
+      ],
+      "links": [
+        {
+          "kind": "arrow",
+          "from": "A",
+          "to": "B",
+          "fromAt": 0.674,
+          "toAt": 0.674,
+          "gap": 15,
+          "fontSize": 25,
+          "label": "X(*g*) 추가"
+        },
+        {
+          "kind": "arrow",
+          "from": "B",
+          "to": "C",
+          "fromAt": 0.674,
+          "toAt": 0.674,
+          "gap": 15,
+          "fontSize": 25,
+          "label": "Y(*g*) 추가"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 474, "height": 186},
+  "description": "2026-JUN-chem1-Q02-F01 · 루이스 전자점식 · 결합과 원자 배치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "molecule",
+      "x": 82.6,
+      "y": 92.12,
+      "chain": ["Y", {"symbol": "X", "lonePairs": ["below"], "above": "Y"}, "Y"],
+      "spacing": 46.93,
+      "rowSpacing": 49.68,
+      "fontSize": 36.65,
+      "bondSpacing": 10.22,
+      "bondGap": 1,
+      "strokeWidth": 1.04,
+      "lewis": {"dotRadius": 2.89, "pairGap": 15.2, "distance": 25.5},
+      "ion": {"charge": 1, "gap": 2.15, "inset": 9.22, "lip": 9.1, "fontSize": 24.7}
+    },
+    {
+      "type": "molecule",
+      "x": 405.1,
+      "y": 92.13,
+      "chain": ["Y", {"symbol": "Z", "above": {"symbol": "X", "lonePairs": ["left", "right"], "order": 2}}, "Y"],
+      "spacing": 48.47,
+      "rowSpacing": 58.7,
+      "fontSize": 36.65,
+      "bondSpacing": 11.7,
+      "bondGap": 1,
+      "strokeWidth": 1.04,
+      "lewis": {"dotRadius": 2.87, "pairGap": 14.8, "distance": 24.51}
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 82},
+          "y": {"value": 156.8},
+          "text": {"value": "(가)"},
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "font": {"value": "kice:math"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 405},
+          "y": {"value": 156.8},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 28},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "font": {"value": "kice:math"}
+        }
+      }
+    }
+  ]
+}

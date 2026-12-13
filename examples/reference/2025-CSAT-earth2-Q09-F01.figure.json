@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 540, "height": 309},
+  "description": "2025-CSAT-earth2-Q09-F01 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.15,
+      "fontSize": 26,
+      "orbits": [
+        {
+          "id": "o",
+          "cx": 271.7,
+          "cy": 155.2,
+          "rx": 182.3,
+          "ry": 144,
+          "arrows": [{"angle": 234, "size": 13, "tail": 11, "strokeWidth": 1.1, "offset": 8}]
+        }
+      ],
+      "bodies": [
+        {
+          "id": "Sun",
+          "at": {"x": 180.6, "y": 155.2},
+          "kind": "globe",
+          "radius": 10,
+          "label": "태양",
+          "dx": -9,
+          "dy": -46,
+          "fontSize": 22.5,
+          "leader": true
+        },
+        {"id": "P", "at": {"orbit": "o", "angle": 218}, "kind": "disk", "radius": 5.9, "label": "P", "dx": -14, "dy": 15},
+        {"id": "p", "at": {"orbit": "o", "angle": 180}, "radius": 4.2, "label": "근일점", "dx": -45, "dy": -2, "fontSize": 22.5},
+        {"id": "q", "at": {"orbit": "o", "angle": 0}, "radius": 4.2, "label": "원일점", "dx": 41, "dy": -2, "fontSize": 22.5}
+      ],
+      "guides": [
+        {"from": "p", "to": "q"},
+        {"from": "p", "to": "Sun", "dash": [4, 3], "strokeWidth": 0.9, "label": "*d*", "bend": 21},
+        {"from": "Sun", "to": "q", "dash": [4, 3], "strokeWidth": 0.9, "label": "6 AU", "bend": 24}
+      ],
+      "sectors": [
+        {
+          "orbit": "o",
+          "origin": "Sun",
+          "from": "q",
+          "to": 29.5,
+          "fill": "#e6e6e6",
+          "label": "*S*",
+          "fontSize": 28,
+          "dx": 3,
+          "dy": -2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 201, "height": 192},
+  "description": "2023-CSAT-biology1-Q16-F01 · 핵형·염색체 배열 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 95.257,
+      "y": 97.154,
+      "cell": {"rx": 85.502, "strokeWidth": 1.207},
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 8.82,
+          "fill": "#b3b3b3",
+          "x": -60.097,
+          "y": -14.544,
+          "arms": [{"x": 16.25, "y": -29.86, "bend": 0.79}, {"x": 2.82, "y": 49.9, "bend": 0.66}],
+          "neck": 0.27,
+          "centerRadius": 3.087,
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 8.7,
+          "fill": "#b3b3b3",
+          "x": 56.873,
+          "y": -17.674,
+          "arms": [{"x": -21.55, "y": -27.09, "bend": -1.71}, {"x": 4.06, "y": 49.78, "bend": 0.14}],
+          "neck": 0.27,
+          "centerRadius": 3.045,
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 5.19,
+          "fill": "white",
+          "x": -8.787,
+          "y": -58.524,
+          "arms": [{"x": -13.87, "y": -3.22, "bend": 0.35}, {"x": 29.29, "y": -8.35, "bend": -0.67}],
+          "neck": 0.27,
+          "centerRadius": 3.02,
+          "id": "C3"
+        },
+        {
+          "kind": "arms",
+          "width": 5.04,
+          "fill": "white",
+          "x": -4.047,
+          "y": -31.084,
+          "arms": [{"x": -15.23, "y": -0.59, "bend": 0.72}, {"x": 11.25, "y": 11.47, "bend": 1.44}],
+          "neck": 0.27,
+          "centerRadius": 3.09,
+          "id": "C4"
+        },
+        {
+          "kind": "arms",
+          "width": 6.44,
+          "fill": "#434343",
+          "x": -17.527,
+          "y": 12.886,
+          "arms": [{"x": -6.28, "y": 20.37, "bend": -1.85}, {"x": 19.31, "y": -7.56, "bend": 2.38}],
+          "neck": 0.27,
+          "centerRadius": 3.08,
+          "id": "C5"
+        },
+        {
+          "kind": "arms",
+          "width": 5.45,
+          "fill": "#dadada",
+          "x": 38.193,
+          "y": 29.416,
+          "arms": [{"x": -3.01, "y": -13.95, "bend": -0.27}, {"x": -5.65, "y": 30.14, "bend": 0.36}],
+          "neck": 0.27,
+          "centerRadius": 3.08,
+          "id": "C6"
+        },
+        {
+          "kind": "arms",
+          "width": 5.01,
+          "fill": "white",
+          "x": -16.197,
+          "y": 62.686,
+          "arms": [{"x": -12.94, "y": -6.88, "bend": -0.22}, {"x": 15.74, "y": -3.82, "bend": -0.44}],
+          "neck": 0.27,
+          "centerRadius": 3,
+          "id": "C7"
+        }
+      ],
+      "strokeWidth": 0.87,
+      "fontSize": 26.6
+    }
+  ]
+}

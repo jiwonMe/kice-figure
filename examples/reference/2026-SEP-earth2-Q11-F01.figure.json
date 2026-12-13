@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 789, "height": 303},
+  "description": "2026-SEP-earth2-Q11-F01 · 해파의 진행과 해수면 · 물 입자의 궤적과 수심",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "oceanWave",
+      "x": 10.9,
+      "y": 73.28,
+      "width": 766.53,
+      "depth": 218.93,
+      "wavelength": 127.5,
+      "amplitude": 18.78,
+      "crest": 96.55,
+      "fontSize": 23.4,
+      "bottom": [
+        {"x": 0.0, "y": 176.17},
+        {"x": 315.39, "y": 176.17, "out": {"x": 89.33, "y": -7.79}},
+        {"x": 503.91, "y": 42.38, "in": {"x": -48.78, "y": 33.91}, "out": {"x": 41.82, "y": -26.85}, "smooth": true},
+        {"x": 766.53, "y": -8.91, "in": {"x": -92.63, "y": 10.37}}
+      ],
+      "stations": [
+        {
+          "id": "A",
+          "at": 192.89,
+          "label": {"text": "A", "dx": 0.62, "dy": -24.74, "fontSize": 27.36},
+          "depth": {"label": {"text": "1000 m", "dx": 47.48, "dy": 2.14, "fontSize": 26.6}, "headSize": 11.46, "gap": 0.42},
+          "dot": 4.46
+        },
+        {
+          "id": "B",
+          "at": 502.04,
+          "label": {"text": "B", "dx": 0.3, "dy": -24.64, "fontSize": 27.45},
+          "depth": {"label": {"text": "250 m", "dx": -41.24, "dy": 1.78, "fontSize": 26.7}, "headSize": 11.13, "gap": 0.52},
+          "dot": 4.46
+        },
+        {"id": "C", "at": 647.04, "label": {"text": "C", "dx": 0.78, "dy": -24.59, "fontSize": 27.45}, "dot": 4.38},
+        {"id": "tree1", "at": 725.93, "dot": 0, "on": "bed", "tree": {"height": 33.69, "width": 26.6}},
+        {"id": "tree2", "at": 744.63, "dot": 0, "on": "bed", "tree": {"height": 52.78, "width": 38.27}}
+      ],
+      "travel": {
+        "x": 343.57,
+        "y": -25.21,
+        "length": 52.07,
+        "label": {"text": "해파의 진행 방향", "dx": -0.72, "dy": -27.53, "fontSize": 23.07},
+        "headSize": 12.95,
+        "shade": true
+      },
+      "mean": {"strokeWidth": 1.05, "dash": [5.63, 2.77], "solidFrom": 265.59},
+      "strokeWidth": 1.02,
+      "water": "#e4e4e4",
+      "land": "#b3b3b3",
+      "frame": "sides",
+      "stop": 265.59
+    }
+  ]
+}

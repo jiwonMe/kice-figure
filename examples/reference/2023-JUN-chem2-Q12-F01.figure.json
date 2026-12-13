@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 675, "height": 255},
+  "description": "2023-JUN-chem2-Q12-F01 · 비커별 용액과 조건 · 액면 위치와 조건 표기는 각각 편집 가능",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "x": 9.74,
+          "y": 8.53,
+          "width": 184.96,
+          "height": 180.9,
+          "shape": "box",
+          "open": "top",
+          "strokeWidth": 2.43,
+          "caption": "(가)",
+          "captionGap": 36.78,
+          "captionSize": 29.34,
+          "chambers": [{"text": ""}, {"text": "NaCl  0.5  mol", "dy": 0.05, "fontSize": 28.03, "lineHeight": 32.49, "fill": "#e5e5e5"}],
+          "dividers": [{"kind": "surface", "at": 0.38905473, "thickness": 1.07}],
+          "id": "A"
+        },
+        {
+          "x": 244.68,
+          "y": 8.53,
+          "width": 184.96,
+          "height": 180.9,
+          "shape": "box",
+          "open": "top",
+          "strokeWidth": 2.43,
+          "caption": "(나)",
+          "captionGap": 36.78,
+          "captionSize": 29.34,
+          "chambers": [{"text": ""}, {"text": "HA  0.5  mol", "dy": 0.05, "fontSize": 28.03, "lineHeight": 32.49, "fill": "#e5e5e5"}],
+          "dividers": [{"kind": "surface", "at": 0.38905473, "thickness": 1.07}],
+          "id": "B"
+        },
+        {
+          "x": 479.56,
+          "y": 8.53,
+          "width": 184.96,
+          "height": 180.9,
+          "shape": "box",
+          "open": "top",
+          "strokeWidth": 2.43,
+          "caption": "(다)",
+          "captionGap": 36.78,
+          "captionSize": 29.34,
+          "chambers": [
+            {"text": ""},
+            {"text": "NaA  0.25  mol\n HA  0.25  mol", "dy": 0.05, "fontSize": 28.03, "lineHeight": 32.49, "fill": "#e5e5e5"}
+          ],
+          "dividers": [{"kind": "surface", "at": 0.38905473, "thickness": 1.07}],
+          "id": "C"
+        }
+      ],
+      "fontSize": 26.66
+    }
+  ]
+}

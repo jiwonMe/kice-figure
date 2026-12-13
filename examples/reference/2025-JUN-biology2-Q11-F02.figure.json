@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 363, "height": 282},
+  "description": "2025-JUN-biology2-Q11-F02 · 유전자 구간 위치도 · 구간 띠와 범위 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "intervalStrip",
+      "x": 0,
+      "y": 0,
+      "unit": 1,
+      "rows": [
+        {
+          "id": "R1",
+          "y": 84.69,
+          "height": 30.44,
+          "style": "tube",
+          "start": 52.7,
+          "strokeWidth": 1.14,
+          "bands": [
+            {"end": 67.42, "fill": "white"},
+            {"end": 95.59, "fill": "#e3e3e3", "label": {"text": "A", "dx": -4.91, "dy": 0.07, "fontSize": 26.3}},
+            {"end": 108.45, "fill": "white"},
+            {"end": 136.58, "fill": "#e3e3e3", "label": {"text": "C", "dx": -4.51, "dy": 0.08, "fontSize": 26.33}},
+            {"end": 149.2, "fill": "white"},
+            {"end": 251.92, "fill": "#cacaca", "label": {"text": "프로모터", "dx": -5.68, "dy": 0.16, "fontSize": 23.53}},
+            {"end": 320.71, "fill": "white", "label": {"text": "*x*", "dx": -3.52, "dy": -0.84, "fontSize": 31.46}}
+          ],
+          "cap": 6.43
+        },
+        {
+          "id": "R2",
+          "y": 124.06,
+          "height": 30.44,
+          "style": "tube",
+          "start": 52.7,
+          "strokeWidth": 1.14,
+          "bands": [
+            {"end": 67.42, "fill": "white"},
+            {"end": 95.59, "fill": "#e3e3e3", "label": {"text": "A", "dx": -4.91, "dy": 0.07, "fontSize": 26.3}},
+            {"end": 108.45, "fill": "white"},
+            {"end": 136.58, "fill": "#e3e3e3", "label": {"text": "D", "dx": -4.51, "dy": 0.08, "fontSize": 26.33}},
+            {"end": 149.2, "fill": "white"},
+            {"end": 251.92, "fill": "#cacaca", "label": {"text": "프로모터", "dx": -5.68, "dy": 0.16, "fontSize": 23.53}},
+            {"end": 320.71, "fill": "white", "label": {"text": "*y*", "dx": -3.52, "dy": -0.84, "fontSize": 31.46}}
+          ],
+          "cap": 6.43
+        },
+        {
+          "id": "R3",
+          "y": 163.43,
+          "height": 30.44,
+          "style": "tube",
+          "start": 52.7,
+          "strokeWidth": 1.14,
+          "bands": [
+            {"end": 67.42, "fill": "white"},
+            {"end": 95.59, "fill": "#e3e3e3", "label": {"text": "B", "dx": -4.91, "dy": 0.07, "fontSize": 26.3}},
+            {"end": 108.45, "fill": "white"},
+            {"end": 136.58, "fill": "#e3e3e3", "label": {"text": "C", "dx": -4.51, "dy": 0.08, "fontSize": 26.33}},
+            {"end": 149.2, "fill": "white"},
+            {"end": 251.92, "fill": "#cacaca", "label": {"text": "프로모터", "dx": -5.68, "dy": 0.16, "fontSize": 23.53}},
+            {"end": 320.71, "fill": "white", "label": {"text": "*z*", "dx": -3.52, "dy": -0.84, "fontSize": 31.46}}
+          ],
+          "cap": 6.43
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 0.91,
+      "envelope": {
+        "rx": 165.22,
+        "ry": 112.98,
+        "strokeWidth": 1.59,
+        "label": {"text": "세포 Q", "dx": 0, "dy": 20.68, "fontSize": 23.53, "mathSize": 26.83}
+      }
+    }
+  ]
+}

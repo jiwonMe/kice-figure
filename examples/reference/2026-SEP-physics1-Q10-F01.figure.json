@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 591, "height": 126},
+  "description": "2026-SEP-physics1-Q10-F01 · 직선 충돌 전후 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 8.48,
+      "y": 85.36,
+      "length": 569.33,
+      "size": 42.6,
+      "bodies": [
+        {
+          "id": "A",
+          "at": 42.2,
+          "label": {"text": "*M*"},
+          "title": {"text": "A"},
+          "arrow": {"length": 31.2, "label": {"text": "3*p*"}, "gap": 11, "offset": 0, "headSize": 10, "strokeWidth": 1.08}
+        },
+        {
+          "id": "B",
+          "at": 177.8,
+          "label": {"text": "*m*"},
+          "title": {"text": "B"},
+          "arrow": {"length": 31.2, "label": {"text": "*p*"}, "gap": 6, "offset": 0, "headSize": 10, "strokeWidth": 1.08}
+        },
+        {
+          "id": "C",
+          "at": 498.9,
+          "label": {"text": "2*m*"},
+          "title": {"text": "C"},
+          "arrow": {"length": -31.2, "label": {"text": "4*p*"}, "gap": 11, "offset": 0, "headSize": 10, "strokeWidth": 1.08}
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.09,
+      "surface": {"text": "수평면", "dx": -534.28, "dy": 19, "fontSize": 22.9},
+      "axis": {"label": {"text": "*x*", "dx": -8, "dy": 13.6}, "headSize": 14.5}
+    }
+  ]
+}

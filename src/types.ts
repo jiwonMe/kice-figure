@@ -1,5 +1,80 @@
+import type {WindFieldMark} from "./wind-types.js";
+export type * from "./wind-types.js";
+import type {GlasswareMark} from "./glass-types.js";
+export type * from "./glass-types.js";
+import type {NaturalSymbolsMark} from "./natural-types.js";
+export type * from "./natural-types.js";
+import type {PeriodChartMark} from "./period-types.js";
+export type * from "./period-types.js";
+import type {ParticleSceneMark} from "./particle-types.js";
+export type * from "./particle-types.js";
+import type {OrbitalBoxesMark} from "./spin-types.js";
+export type * from "./spin-types.js";
+import type {PointCloudMark} from "./cloud-types.js";
+export type * from "./cloud-types.js";
+import type {RadialDiagramMark} from "./radial-types.js";
+export type * from "./radial-types.js";
+import type {TetrahedralNetMark} from "./tetra-types.js";
+export type * from "./tetra-types.js";
+import type {LatticeNetworkMark} from "./lattice-types.js";
+export type * from "./lattice-types.js";
+import type {CrystalCellMark} from "./crystal-types.js";
+export type * from "./crystal-types.js";
+import type {FlowDiagramMark} from "./flow-types.js";
+export type * from "./flow-types.js";
+import type {IntervalStripMark} from "./strip-types.js";
+export type * from "./strip-types.js";
+import type {ChromosomeSetMark} from "./chromosome-types.js";
+export type * from "./chromosome-types.js";
+import type {NerveDiagramMark} from "./nerve-types.js";
+export type * from "./nerve-types.js";
+import type {PendulumMark} from "./pendulum-types.js";
+export type * from "./pendulum-types.js";
+import type {RailCircuitMark} from "./rail-types.js";
+export type * from "./rail-types.js";
+import type {SignalPlotMark} from "./signal-types.js";
+export type * from "./signal-types.js";
+import type {SymbolLegendMark} from "./key-types.js";
+export type * from "./key-types.js";
+import type {InductionLoopMark} from "./induction-types.js";
+export type * from "./induction-types.js";
+import type {FieldLinesMark} from "./flux-types.js";
+export type * from "./flux-types.js";
+import type {ManometerMark} from "./manometer-types.js";
+export type * from "./manometer-types.js";
+import type {ContourDrawingMark} from "./contour-types.js";
+export type * from "./contour-types.js";
+import type {ApparatusSceneMark} from "./apparatus-types.js";
+export type * from "./apparatus-types.js";
+import type {StatePathMark} from "./state-types.js";
+export type * from "./state-types.js";
+import type {OceanWaveMark} from "./ocean-types.js";
+export type * from "./ocean-types.js";
+import type {WavefrontMark} from "./wave-types.js";
+export type * from "./wave-types.js";
+import type {FringePatternMark} from "./fringe-types.js";
+export type * from "./fringe-types.js";
+import type {OpticalBenchMark} from "./bench-types.js";
+export type * from "./bench-types.js";
+import type {RayDiagramMark} from "./ray-types.js";
+export type * from "./ray-types.js";
+import type {MotionTrackMark} from "./motion-types.js";
+export type * from "./motion-types.js";
+import type {SpectrumMark} from "./spectrum-types.js";
+export type * from "./spectrum-types.js";
+import type {EnergyLevelsMark} from "./energy-types.js";
+export type * from "./energy-types.js";
+import type {FieldDiagramMark} from "./field-types.js";
+export type * from "./field-types.js";
+import type {OrbitSystemMark} from "./orbit-types.js";
+export type * from "./orbit-types.js";
+import type {VesselSystemMark} from "./vessel-types.js";
+export type * from "./vessel-types.js";
+import type {PedigreeMark} from "./pedigree.js";
+export type {PedigreeMark, PedigreeSymbol, PedigreeFamily, PedigreeMember} from "./pedigree.js";
 import type {CircuitMark} from "./circuit-types.js";
 export type * from "./circuit-types.js";
+export type * from "./diagram-types.js";
 import type {KoreaMapMark} from "./korea-map.js";
 export type {KoreaMapMark} from "./korea-map.js";
 export type {MapRegion, MapClasses} from "./map-regions.js";
@@ -183,9 +258,12 @@ export interface DiagramSet {
 }
 export interface DiagramRegion {
   members: string[]; label?: string; description?: string; angles?: number[]; dx?: number; dy?: number;
+  /** Extra lines and circled identifiers anchored to the exact region. */
+  notes?: import("./diagram-label.js").OffsetLabel[];
 }
 export interface SetDiagramMark extends NamedMark {
   type: "setDiagram"; sets: DiagramSet[]; regions: DiagramRegion[];
+  x?: number; y?: number; annotations?: import("./diagram-types.js").DiagramAnnotation[];
   titles?: {fontSize?: number; padding?: number; dy?: number};
   legend?: {x: number; y: number; width: number; title?: string; fontSize?: number; titleSize?: number;
     rowHeight?: number; firstBaseline?: number; inset?: number; bottomPadding?: number;
@@ -340,7 +418,7 @@ export type FigureTextMark = NativeMark<Extract<Mark, {type: "text"}>> & {anchor
 export type FigureMark = NativeMark<Exclude<Mark, {type: "group" | "text" | "rect"}>> |
   FigureGroupMark | FigureTextMark | FigureRectMark | FootnotesMark |
   IntervalMark | IntervalGuideMark | PlotSeriesMark | PlotAxisMark | PlotFrameMark | PlotGuideMark | SwatchLegendMark | VerticalTextMark |
-  CircuitMark | KoreaMapMark | WorldMapMark | BarSeriesMark | SectorPatternMark | NodeLinkMark | TableMark | PlateauSeriesMark | MoleculeMark | ElectronShellMark | SarcomereMark | LocusTrackMark | CladogramMark | PointLinksMark | OrdinalCubeMark | TimelineMark | SetDiagramMark | FractionMark | HatchMark | StippleMark | AxisBreakMark | ArrowheadMark;
+  WindFieldMark | GlasswareMark | NaturalSymbolsMark | PeriodChartMark | ParticleSceneMark | OrbitalBoxesMark | PointCloudMark | RadialDiagramMark | TetrahedralNetMark | LatticeNetworkMark | CrystalCellMark | FlowDiagramMark | IntervalStripMark | ChromosomeSetMark | NerveDiagramMark | PendulumMark | RailCircuitMark | SignalPlotMark | SymbolLegendMark | InductionLoopMark | FieldLinesMark | ManometerMark | ContourDrawingMark | ApparatusSceneMark | StatePathMark | OceanWaveMark | WavefrontMark | FringePatternMark | OpticalBenchMark | RayDiagramMark | MotionTrackMark | SpectrumMark | EnergyLevelsMark | FieldDiagramMark | OrbitSystemMark | VesselSystemMark | PedigreeMark | CircuitMark | KoreaMapMark | WorldMapMark | BarSeriesMark | SectorPatternMark | NodeLinkMark | TableMark | PlateauSeriesMark | MoleculeMark | ElectronShellMark | SarcomereMark | LocusTrackMark | CladogramMark | PointLinksMark | OrdinalCubeMark | TimelineMark | SetDiagramMark | FractionMark | HatchMark | StippleMark | AxisBreakMark | ArrowheadMark;
 
 /** A v1 authoring document, with shared plot geometry and recursive Vega groups. */
 export type FigureSpec = Omit<Spec, keyof Scope | "encode" | "width" | "height"> & FigureScope & {

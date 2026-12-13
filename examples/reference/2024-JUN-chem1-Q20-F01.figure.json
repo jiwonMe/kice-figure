@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 819, "height": 276},
+  "description": "2024-JUN-chem1-Q20-F01 · 물질 순차 투입·상태 단계 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 95.6,
+          "y": 25,
+          "width": 169.9,
+          "height": 191.8,
+          "chambers": [{"text": ""}, {"text": "A(*g*), B(*g*)\n*w* g", "dy": 3, "lineHeight": 40}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.115746, "thickness": 8.8, "label": {"text": "피스톤", "along": 0.07, "dx": -31, "dy": -24}}],
+          "caption": "(가)",
+          "captionGap": 28.5,
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 365.7,
+          "y": 25,
+          "width": 169.9,
+          "height": 191.8,
+          "chambers": [
+            {"text": ""},
+            {
+              "text": "A(*g*)\t2*x* g\nB(*g*)\t\nC(*g*)\t\nD(*s*)\t3*x* g",
+              "dy": -2,
+              "lineHeight": 33,
+              "columnWidth": 117,
+              "solid": "mound",
+              "solidWidth": 35,
+              "solidHeight": 8
+            }
+          ],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.187696, "thickness": 8.8}],
+          "caption": "(나)",
+          "captionGap": 28.5,
+          "id": "B"
+        },
+        {
+          "shape": "box",
+          "x": 635.7,
+          "y": 25,
+          "width": 170.2,
+          "height": 191.8,
+          "chambers": [
+            {"text": ""},
+            {
+              "text": "B(*g*)\t3*n* mol\nC(*g*)\t2*n* mol\nD(*s*)\t",
+              "dy": -0.2,
+              "lineHeight": 34,
+              "columnWidth": 146,
+              "solid": "mound",
+              "solidWidth": 51,
+              "solidHeight": 10
+            }
+          ],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.260167, "thickness": 8.8}],
+          "caption": "(다)",
+          "captionGap": 28.5,
+          "id": "C"
+        }
+      ],
+      "links": [{"kind": "arrow", "from": "A", "to": "B"}, {"kind": "arrow", "from": "B", "to": "C"}]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 450, "height": 291},
+  "description": "2024-SEP-earth1-Q18-F01 · 관측자 시선·공통 질량 중심 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.4,
+      "fontSize": 26,
+      "orbits": [
+        {
+          "id": "o",
+          "cx": 192,
+          "cy": 143.5,
+          "rx": 96.6,
+          "strokeWidth": 1.25,
+          "arrows": [{"angle": 240, "size": 15, "tail": 27, "strokeWidth": 2.8}]
+        },
+        {"id": "inner", "cx": 192, "cy": 143.5, "rx": 42, "strokeWidth": 1.25}
+      ],
+      "bodies": [
+        {
+          "id": "M",
+          "at": {"orbit": "o", "angle": "center"},
+          "radius": 4.7,
+          "label": "공통 질량 중심",
+          "dx": 136,
+          "dy": -101,
+          "fontSize": 22.1,
+          "leader": true
+        },
+        {"id": "a", "at": {"orbit": "o", "angle": 90}, "radius": 4.9, "label": "㉠", "dx": 0, "dy": -22, "fontSize": 26},
+        {"id": "b", "at": {"orbit": "o", "angle": 180}, "radius": 4.9, "label": "㉡", "dx": -23, "dy": 0, "fontSize": 26},
+        {"id": "c", "at": {"orbit": "o", "angle": 270}, "radius": 4.9, "label": "㉢", "dx": 0, "dy": 23, "fontSize": 26}
+      ],
+      "guides": [
+        {"from": {"orbit": "o", "angle": 0}, "to": {"orbit": "o", "angle": 180}, "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": {"orbit": "o", "angle": 90}, "to": {"orbit": "o", "angle": 270}, "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": {"orbit": "o", "angle": 225}, "to": {"x": 97, "y": 229}, "strokeWidth": 0.9}
+      ],
+      "angles": [{"vertex": {"orbit": "o", "angle": "center"}, "from": "b", "to": "c", "radius": 11, "square": true}],
+      "annotations": [
+        {"x": 59.6, "y": 228.5, "text": "행성의", "fontSize": 22.5},
+        {"x": 59.6, "y": 257.5, "text": "공전 방향", "fontSize": 22.5},
+        {"kind": "arrow", "x": 336, "y": 143.4, "x2": 297, "y2": 143.4, "strokeWidth": 1.1, "headLength": 15, "headWidth": 10},
+        {"x": 391, "y": 145, "text": "시선 방향", "fontSize": 22.5}
+      ]
+    }
+  ]
+}

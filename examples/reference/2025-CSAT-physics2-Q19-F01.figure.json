@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 309, "height": 279},
+  "description": "2025-CSAT-physics2-Q19-F01 · 점전하·관측점 벡터 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 84.6,
+      "y": 230.6,
+      "unit": 159.4,
+      "points": [
+        {"id": "A", "x": 0, "y": 1, "label": "A", "dx": -19, "dy": -21, "second": {"label": "+*q*", "dx": 20, "dy": -18}},
+        {"id": "B", "x": 0, "y": 0, "label": "B", "dx": -20, "dy": -19},
+        {"id": "C", "x": 0.994, "y": 0, "label": "C", "dx": 15, "dy": -19},
+        {"id": "p", "x": 0.994, "y": 1, "kind": "dot", "radius": 4.3, "label": "p", "dx": 13, "dy": -14}
+      ],
+      "xAxis": {
+        "min": -0.464241,
+        "max": 1.340652,
+        "ticks": [
+          {"at": 0, "label": "O", "dx": -16, "dy": 19, "length": 0},
+          {"at": 0.994, "label": "*d*", "dx": 0, "dy": 25, "length": 0}
+        ]
+      },
+      "yAxis": {"min": -0.209536, "max": 1.392095, "ticks": [{"at": 1, "label": "*d*", "dx": -19, "dy": 19, "length": 0}]},
+      "vectors": [
+        {"from": "A", "angle": 180, "length": 0.32, "label": "*F*", "dx": -43, "dy": 0, "strokeWidth": 2.35, "headSize": 11},
+        {
+          "from": "B",
+          "angle": 45,
+          "length": 0.317,
+          "strokeWidth": 2.4,
+          "headSize": 13,
+          "reference": 0,
+          "angleLabel": "45°",
+          "angleRadius": 25
+        }
+      ],
+      "guides": [
+        {"from": "A", "to": "p", "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": "C", "to": "p", "strokeWidth": 0.95, "dash": [4.5, 3]}
+      ],
+      "angles": [{"vertex": "p", "from": "A", "to": "C", "radius": 15, "square": true}],
+      "radius": 6.8,
+      "fontSize": 26.4,
+      "strokeWidth": 1.1
+    }
+  ]
+}

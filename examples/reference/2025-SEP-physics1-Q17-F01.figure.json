@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 900, "height": 306},
+  "description": "2025-SEP-physics1-Q17-F01 · 점전하·관측점 벡터 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 51.7,
+      "y": 154,
+      "unit": 67.92,
+      "points": [
+        {"id": "A", "x": 0, "y": 0, "label": "A", "dy": -30.4},
+        {"id": "B", "x": 1.375, "y": 0, "label": "B", "dy": -30.4},
+        {"id": "C", "x": 5, "y": 0, "kind": "positive", "label": "C", "dy": -30.4}
+      ],
+      "xAxis": {
+        "min": -0.61,
+        "max": 5.73,
+        "ticks": [
+          {"at": 0, "label": "0", "dy": 32},
+          {"at": 1, "label": "*d*", "dy": 32},
+          {"at": 2, "label": "2*d*", "dy": 32},
+          {"at": 3, "label": "3*d*", "dy": 32},
+          {"at": 4, "label": "4*d*", "dy": 32},
+          {"at": 5, "label": "5*d*", "dy": 32}
+        ],
+        "tickLength": 9
+      },
+      "radius": 10.5,
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": 174.3, "y": 125, "text": "(가)", "fontSize": 28}]
+    },
+    {
+      "type": "fieldDiagram",
+      "x": 616.8,
+      "y": 162.6,
+      "unit": 67.95,
+      "points": [],
+      "xAxis": {
+        "min": 0,
+        "max": 4.013,
+        "ticks": [
+          {"at": 1, "label": "*d*", "dy": -20.4, "length": 8.2, "side": "positive"},
+          {"at": 2, "label": "2*d*", "dy": -20.4, "length": 8.2, "side": "positive"},
+          {"at": 3, "label": "3*d*", "dy": -20.4, "length": 8.2, "side": "positive"}
+        ],
+        "label": ""
+      },
+      "yAxis": {
+        "min": -1.155,
+        "max": 2.182,
+        "ticks": [
+          {"at": -0.56, "label": "−*F*", "dx": -28, "dy": 0, "length": 0},
+          {"at": 0, "label": "0", "dx": -13, "dy": 0, "length": 0},
+          {"at": 1.144, "label": "2*F*", "dx": -25, "dy": 0, "length": 0}
+        ],
+        "label": ""
+      },
+      "guides": [
+        {"from": {"x": 0, "y": -0.56}, "to": {"x": 1, "y": -0.56}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": 1, "y": -0.56}, "to": {"x": 1, "y": 0}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": 0, "y": 1.144}, "to": {"x": 3, "y": 1.144}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": 3, "y": 1.144}, "to": {"x": 3, "y": 0.5}, "strokeWidth": 0.95, "dash": [4.5, 3]}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [
+        {"x": -84.8, "y": -137.6, "text": "C에 작용하는", "fontSize": 22.6},
+        {"x": -84.8, "y": -108.6, "text": "전기력", "fontSize": 22.6},
+        {"x": 253.2, "y": 20.4, "text": "B의", "fontSize": 22.6},
+        {"x": 252.2, "y": 49.4, "text": "위치", "fontSize": 22.6},
+        {"x": 60.2, "y": 116.4, "text": "(나)", "fontSize": 28}
+      ]
+    },
+    {
+      "type": "group",
+      "plot": {"left": 616.8, "right": 820.65, "top": 84.8, "bottom": 201.5},
+      "data": [
+        {
+          "name": "forceByDistance",
+          "values": [
+            {"position": 1, "force": -1},
+            {"position": 1.3, "force": -0.816},
+            {"position": 1.6, "force": -0.542},
+            {"position": 1.9, "force": -0.24},
+            {"position": 2.25, "force": 0.19},
+            {"position": 2.54, "force": 0.64},
+            {"position": 2.8, "force": 1.23},
+            {"position": 3, "force": 2}
+          ]
+        }
+      ],
+      "scales": [
+        {"name": "position", "type": "linear", "domain": [0, 3], "range": "plotX"},
+        {"name": "force", "type": "linear", "domain": [-1, 2], "range": "plotY"}
+      ],
+      "marks": [
+        {
+          "type": "plotSeries",
+          "x": "position",
+          "y": "force",
+          "line": {"encode": {"strokeWidth": {"value": 2.45}, "interpolate": {"value": "monotone"}}},
+          "from": {"data": "forceByDistance"}
+        }
+      ]
+    }
+  ]
+}

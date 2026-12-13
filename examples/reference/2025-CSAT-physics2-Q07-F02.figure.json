@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 339, "height": 339},
+  "description": "2025-CSAT-physics2-Q07-F02 · 계단형 상태 변화 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 98.53,
+      "y": 235.51,
+      "xAxis": {
+        "max": 3.76,
+        "unit": 61.67,
+        "ticks": [{"at": 3, "length": 8.71, "side": "positive"}],
+        "title": {"text": "*t*", "dx": -9.88, "dy": 16.39, "fontSize": 27.12},
+        "headSize": 14.96,
+        "strokeWidth": 1.06
+      },
+      "yAxis": {
+        "max": 7.454,
+        "unit": 20.59,
+        "title": {"text": "*F*", "dx": -17.02, "dy": 7.86, "fontSize": 25.101},
+        "headSize": 15.86,
+        "strokeWidth": 1
+      },
+      "series": [
+        {
+          "id": "F",
+          "kind": "steps",
+          "start": 0,
+          "intervals": [
+            {"end": 1, "value": 3, "tick": {"text": "*t*_1", "dx": 0, "dy": 16.58, "fontSize": 28.256}},
+            {"end": 2, "value": 5, "tick": {"text": "*t*_2", "dx": 0, "dy": 16.58, "fontSize": 27.986}},
+            {"end": 3, "value": 0, "tick": {"text": "*t*_3", "dx": 0, "dy": 16.58, "fontSize": 28.256}}
+          ],
+          "guideWidth": 0.87,
+          "guideDash": [4.51,2.99]
+        }
+      ],
+      "origin": {"text": "0", "dx": -10.79, "dy": 16.46, "fontSize": 28.203},
+      "annotations": [{"x": 116.2, "y": 74.46, "text": "(나)", "fontSize": 27.03}],
+      "fontSize": 26.91,
+      "strokeWidth": 2.65
+    }
+  ]
+}

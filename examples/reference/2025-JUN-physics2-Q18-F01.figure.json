@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 378, "height": 345},
+  "description": "2025-JUN-physics2-Q18-F01 · 점전하·관측점 벡터 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 181.8,
+      "y": 211.5,
+      "unit": 112.5,
+      "points": [
+        {"id": "A", "x": 0, "y": 1, "radius": 9.5, "label": "A,  2*q*", "dx": 47, "dy": -19, "fill": "#e5e5e5"},
+        {"id": "B", "x": -1, "y": 0, "kind": "positive", "label": "B,  *q*", "dy": -27},
+        {"id": "C", "x": 1, "y": 0, "label": "C", "dy": -27}
+      ],
+      "xAxis": {
+        "min": -1.532444,
+        "max": 1.535111,
+        "ticks": [
+          {"at": -1, "label": "−*d*", "dy": 26},
+          {"at": 0, "label": "O", "dx": -14, "dy": 18, "length": 0},
+          {"at": 1, "label": "*d*", "dy": 26}
+        ]
+      },
+      "yAxis": {"min": -0.624, "max": 1.690667, "ticks": [{"at": 1, "label": "*d*", "dx": -22, "dy": 1, "length": 0}]},
+      "vectors": [
+        {
+          "from": {"x": 0, "y": 0},
+          "angle": 135,
+          "length": 0.734,
+          "label": "*E*",
+          "dx": -24,
+          "dy": 5,
+          "strokeWidth": 1.7,
+          "headSize": 14,
+          "reference": 90,
+          "angleLabel": "45°",
+          "angleRadius": 31
+        }
+      ],
+      "radius": 9.4,
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": 0.0, "y": 107.5, "text": "(가)", "fontSize": 28}]
+    }
+  ]
+}

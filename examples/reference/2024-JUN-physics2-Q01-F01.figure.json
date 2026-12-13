@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 297, "height": 297},
+  "description": "2024-JUN-physics2-Q01-F01 · 힘 벡터 비교 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 9.83,
+      "y": 288.5,
+      "unit": 39.8,
+      "points": [],
+      "vectors": [
+        {
+          "from": {"x": 3, "y": 1},
+          "angle": 116.56505117707799,
+          "length": 4.472136,
+          "label": "\\vec{*F*_1}",
+          "dx": 18,
+          "dy": -18.06,
+          "strokeWidth": 2.07,
+          "headSize": 12
+        },
+        {
+          "from": {"x": 4, "y": 1},
+          "angle": 45.0,
+          "length": 2.828427,
+          "label": "\\vec{*F*_2}",
+          "dx": -21.58,
+          "dy": -15.7,
+          "strokeWidth": 2.07,
+          "headSize": 12
+        }
+      ],
+      "guides": [
+        {
+          "from": {"x": 5, "y": 5.83},
+          "to": {"x": 6, "y": 5.83},
+          "label": "1N",
+          "dx": 0,
+          "dy": 17.17,
+          "fontSize": 22.03,
+          "strokeWidth": 0.87,
+          "kind": "double",
+          "headSize": 11
+        },
+        {
+          "from": {"x": 6.16, "y": 6},
+          "to": {"x": 6.16, "y": 7},
+          "label": "1N",
+          "dx": 17.2,
+          "dy": 0,
+          "fontSize": 22.03,
+          "strokeWidth": 0.94,
+          "kind": "double",
+          "headSize": 11
+        }
+      ],
+      "grid": {"left": 0, "right": 7, "bottom": 0, "top": 7, "strokeWidth": 0.97, "dash": [5.13, 3.02]},
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "snap": 1
+    }
+  ]
+}

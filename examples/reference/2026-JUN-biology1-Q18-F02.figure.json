@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 189, "height": 168},
+  "description": "2026-JUN-biology1-Q18-F02 · 염색체상 대립유전자 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 94.23,
+      "y": 83.825,
+      "cell": {"rx": 73.33, "strokeWidth": 1.15, "ry": 73.48},
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 8.64,
+          "fill": "white",
+          "x": 17.26,
+          "y": -24.53,
+          "arms": [
+            {"x": -24.58, "y": -22.14, "bend": 0.86, "band": {"at": 0.733, "width": 3.77}},
+            {
+              "x": -32.16,
+              "y": -6.75,
+              "bend": 1.38,
+              "band": {"at": 0.733, "width": 3.77, "label": {"text": "B", "dx": -3.0248, "dy": 17.2}}
+            },
+            {"x": 35.36, "y": 4.81, "bend": -1.58},
+            {"x": 24.52, "y": 25.59, "bend": -1.09}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.8968,
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 5.11,
+          "fill": "black",
+          "x": -18.055,
+          "y": 24.16,
+          "arms": [{"x": -15.88, "y": -10.8}, {"x": -8.26, "y": -17.85}, {"x": 18.05, "y": 11.18}, {"x": 7.12, "y": 19.77}],
+          "neck": 0.27,
+          "centerRadius": 2.5104,
+          "id": "C2"
+        }
+      ],
+      "strokeWidth": 0.94,
+      "fontSize": 26.99
+    }
+  ]
+}

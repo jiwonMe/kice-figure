@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 372, "height": 297},
+  "description": "2026-CSAT-physics2-Q16-F01 · 광축 위 렌즈와 물체·상의 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 59.8,
+      "y": 126.3,
+      "length": 285.9,
+      "fontSize": 26.5,
+      "strokeWidth": 1.49,
+      "parts": [
+        {"id": "L", "kind": "lens", "at": 60.2, "height": 157.3, "width": 25.55, "strokeWidth": 0.86, "centerLine": "below"},
+        {
+          "id": "O",
+          "kind": "object",
+          "at": 138.4,
+          "height": 43.8,
+          "width": 5.64,
+          "label": {"text": "물체", "dx": 0, "dy": -61, "fontSize": 23},
+          "fill": "#4d4d4d",
+          "headWidth": 13.9,
+          "headLength": 12
+        },
+        {"id": "F", "kind": "point", "at": 159.4, "label": {"text": "초점", "dx": 26, "dy": 19, "fontSize": 23}, "dot": 4.46}
+      ],
+      "axis": {"label": {"text": "광축", "dx": -27, "dy": 0, "fontSize": 23}},
+      "guides": [
+        {
+          "kind": "dimension",
+          "from": {"part": "O", "end": "tip"},
+          "to": "O",
+          "baseline": 120.8,
+          "axis": "y",
+          "extension": 10.7,
+          "label": "*h*",
+          "dx": -11,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        },
+        {
+          "kind": "dimension",
+          "from": "L",
+          "to": "O",
+          "baseline": 12.8,
+          "axis": "x",
+          "extension": 10,
+          "label": "*a*",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        },
+        {
+          "kind": "dimension",
+          "from": {"part": "L", "end": "bottom"},
+          "to": "F",
+          "baseline": 91.9,
+          "axis": "x",
+          "extension": 10.3,
+          "label": "*f*",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "dash": [4.4, 2.7],
+          "headSize": 11.4
+        }
+      ],
+      "annotations": [{"x": 143.2, "y": 141.7, "text": "(가)", "fontSize": 33}]
+    }
+  ]
+}

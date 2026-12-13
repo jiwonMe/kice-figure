@@ -350,6 +350,12 @@ function printAdvance(item: TextMeasurementItem, line: string, {subscript, faces
   return Math.max(0, width * (standaloneCircle ? 1 : horizontalScale));
 }
 
+/** Print advance for locally composed labels before Vega layout. */
+export function printLabelWidth(text: string, fontSize: number): number {
+  const faces = printFaces();
+  return printAdvance({font: faces.body, fontSize}, text, {faces, subscript: defaultSubscript}, textMetrics.width);
+}
+
 let measurementScope: Promise<AsyncLocalStorage<PrintSettings>> | undefined;
 async function installMeasurementScope(): Promise<AsyncLocalStorage<PrintSettings>> {
   // Headless Vega exposes one process-wide callback. Return the application's

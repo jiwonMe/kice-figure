@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 597, "height": 327},
+  "description": "2023-SEP-physics1-Q12-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 89.53,
+      "y": 151.74,
+      "unit": 96,
+      "points": [],
+      "xAxis": {
+        "min": -0.341979,
+        "max": 5.129896,
+        "ticks": [
+          {"at": 0, "label": "0", "dy": 21.8, "length": 15, "haloWidth": 3.8},
+          {"at": 1, "label": "*d*", "dy": 21.8, "length": 15, "haloWidth": 3.8},
+          {"at": 2, "label": "2*d*", "dy": 21.8, "length": 15, "haloWidth": 3.8},
+          {"at": 3, "label": "3*d*", "dy": 21.8, "length": 15, "haloWidth": 3.8},
+          {"at": 4, "label": "4*d*", "dy": 21.8, "length": 15, "haloWidth": 3.8}
+        ]
+      },
+      "regions": [
+        {
+          "x": 0,
+          "y": -0.9975,
+          "width": 1.99885,
+          "height": 1.99479,
+          "fill": "#e5e5e5",
+          "direction": "into",
+          "columns": 4,
+          "rows": 4,
+          "symbolSize": 12.9,
+          "insetX": 0.125,
+          "insetY": 0.126,
+          "strokeWidth": 0.94,
+          "symbolStrokeWidth": 1.5
+        },
+        {
+          "x": 1.99885,
+          "y": -0.9975,
+          "width": 2.00156,
+          "height": 1.99479,
+          "direction": "out",
+          "columns": 4,
+          "rows": 4,
+          "symbolSize": 7.54,
+          "insetX": 0.125,
+          "insetY": 0.125,
+          "strokeWidth": 0.94
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": 92.07, "y": -117.94, "text": "영역 Ⅰ", "fontSize": 22.75},
+        {"x": 286.27, "y": -117.94, "text": "영역 Ⅱ", "fontSize": 22.75}
+      ]
+    },
+    {
+      "type": "inductionLoop",
+      "x": 89.53,
+      "y": 151.65,
+      "shape": {
+        "kind": "frame",
+        "width": 96.1,
+        "height": 95.27,
+        "sensor": {
+          "width": 68.8,
+          "height": 28.5,
+          "text": "A",
+          "label": {"text": "LED", "dx": 26, "dy": -36, "fontSize": 26.4, "leader": true}
+        }
+      },
+      "positions": [
+        {
+          "id": "P1",
+          "x": 0,
+          "y": 0,
+          "velocity": {"angle": 0, "gap": 6.1, "length": 34.4, "site": {"edge": "right", "at": 0.414}},
+          "dash": [5.45, 3.23],
+          "dimensions": [{"label": {"text": "*d*"}, "distance": 16.3, "side": "left", "extension": 10.2, "headSize": 11}]
+        },
+        {
+          "id": "P2",
+          "x": 384.18,
+          "y": 0,
+          "velocity": {"angle": 0, "gap": 6, "length": 34.5, "site": {"edge": "right", "at": 0.414}}
+        }
+      ],
+      "strokeWidth": 2.86,
+      "fontSize": 26.4
+    },
+    {
+      "type": "symbolLegend",
+      "x": 21.38,
+      "y": 270.56,
+      "entries": [
+        {"id": "K1", "symbol": "cross", "text": "종이면에 수직으로 들어가는 방향", "size": 11.35},
+        {"id": "K2", "symbol": "dot", "text": "종이면에서 수직으로 나오는 방향", "size": 7.34}
+      ],
+      "fontSize": 21.695,
+      "spacing": 7.475,
+      "indent": 26,
+      "separatorAt": 13.5
+    }
+  ]
+}

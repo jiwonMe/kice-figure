@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 258, "height": 159},
+  "description": "2027-JUN-earth1-Q11-F02 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.28,
+      "fontSize": 26,
+      "orbits": [
+        {
+          "id": "o",
+          "cx": 127.9,
+          "cy": 79.2,
+          "rx": 108.2,
+          "ry": 64.2,
+          "arrows": [{"angle": 42, "size": 13}, {"angle": 234, "size": 13}]
+        }
+      ],
+      "bodies": [
+        {"id": "Sun", "at": {"x": 90.4, "y": 78.5}, "kind": "sun", "radius": 10.8, "dx": 0, "dy": 33, "fontSize": 22.5},
+        {"id": "Earth", "at": {"orbit": "o", "angle": 0}, "kind": "planet", "radius": 11.4, "strokeWidth": 1, "tilt": 21.7}
+      ],
+      "guides": [{"from": {"orbit": "o", "angle": 0}, "to": {"orbit": "o", "angle": 180}, "dash": [5, 3], "strokeWidth": 0.9}]
+    }
+  ]
+}

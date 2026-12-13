@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 384, "height": 357},
+  "description": "2023-SEP-physics1-Q15-F01 · 상태 변화 과정과 진행 방향 · 축 눈금이 없는 곳은 도판상의 상대 좌표로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "statePath",
+      "x": 69.08,
+      "y": 305.31,
+      "xAxis": {
+        "length": 297.29,
+        "breakAt": 42.38,
+        "title": {"text": "부피", "dx": -21.35, "dy": 20.5, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.22
+      },
+      "yAxis": {
+        "length": 289.95,
+        "title": {"text": "압력", "dx": -32.97, "dy": 10.71, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.22
+      },
+      "origin": {"text": "0", "dx": -12.85, "dy": 13.06, "fontSize": 26.75},
+      "points": [
+        {
+          "id": "A",
+          "x": 84.9,
+          "y": 211.44,
+          "label": {"text": "A", "dx": -15.93, "dy": -0.06, "fontSize": 27.67},
+          "xGuide": {"label": {"text": "*V*_1", "dx": 0.35, "dy": 16.91}}
+        },
+        {"id": "B", "x": "A", "y": 255.79, "label": {"text": "B", "dx": -15.65, "dy": 0.69, "fontSize": 27.59}},
+        {"id": "C", "x": 227.13, "y": 153.37, "label": {"text": "C", "dx": 17.53, "dy": -0.08, "fontSize": 27.67}},
+        {
+          "id": "D",
+          "x": "C",
+          "y": 90.22,
+          "label": {"text": "D", "dx": 17.12, "dy": -0.51, "fontSize": 27.58},
+          "xGuide": {"label": {"text": "*V*_2", "dx": 0.14, "dy": 16.84}}
+        }
+      ],
+      "paths": [
+        {"id": "AB", "from": "A", "to": "B", "at": 0.498},
+        {
+          "id": "BC",
+          "from": "B",
+          "in": {"x": -60.021, "y": -22.679},
+          "to": "C",
+          "out": {"x": 25.57, "y": 34.07},
+          "at": 0.5830000000000001,
+          "headSize": 13.51
+        },
+        {"id": "CD", "from": "C", "to": "D", "at": 0.47},
+        {
+          "id": "DA",
+          "from": "D",
+          "in": {"x": 33.837, "y": 58.318},
+          "to": "A",
+          "out": {"x": -51.685, "y": -17.579},
+          "at": 0.45990000000000003,
+          "headSize": 13.51
+        }
+      ],
+      "strokeWidth": 2.43,
+      "fontSize": 26.75,
+      "dot": 4.19
+    }
+  ]
+}

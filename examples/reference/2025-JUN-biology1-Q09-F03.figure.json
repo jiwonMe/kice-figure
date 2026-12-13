@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 207, "height": 174},
+  "description": "2025-JUN-biology1-Q09-F03 · 핵형·염색체 배열 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 103.012,
+      "y": 88.37,
+      "cell": {"rx": 75.896, "strokeWidth": 1.217},
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 5.37,
+          "fill": "white",
+          "x": -3.862,
+          "y": -47.13,
+          "arms": [{"x": -22.8, "y": 1.65, "bend": 1.22}, {"x": 23.12, "y": 9.13, "bend": 1.66}],
+          "neck": 0.27,
+          "centerRadius": 1.98,
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 3.33,
+          "fill": "#7b7b7b",
+          "x": -28.962,
+          "y": -11.08,
+          "arms": [{"x": -12.71, "y": -10.78, "bend": -0.22}, {"x": 14.92, "y": 6.03, "bend": -0.25}],
+          "neck": 0.27,
+          "centerRadius": 2.08,
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 5.19,
+          "fill": "white",
+          "x": -46.102,
+          "y": 15.11,
+          "arms": [{"x": -4.07, "y": -24.87, "bend": 0.71}, {"x": 14.85, "y": 18.26, "bend": -0.16}],
+          "neck": 0.27,
+          "centerRadius": 2.04,
+          "id": "C3"
+        },
+        {
+          "kind": "arms",
+          "width": 8.28,
+          "fill": "#303030",
+          "x": -0.702,
+          "y": 19.29,
+          "arms": [{"x": 17.95, "y": -30.9, "bend": 1.03}, {"x": -5.82, "y": 32.21, "bend": -1.06}],
+          "neck": 0.27,
+          "centerRadius": 2.09,
+          "id": "C4"
+        },
+        {
+          "kind": "arms",
+          "width": 8.49,
+          "fill": "#303030",
+          "x": 48.378,
+          "y": -3.63,
+          "arms": [{"x": -10.76, "y": -31.08, "bend": -1.05}, {"x": 0.12, "y": 35.31, "bend": 1.63}],
+          "neck": 0.27,
+          "centerRadius": 2.07,
+          "id": "C5"
+        }
+      ],
+      "strokeWidth": 0.87,
+      "fontSize": 26.6
+    }
+  ]
+}

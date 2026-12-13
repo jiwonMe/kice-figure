@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 618, "height": 288},
+  "description": "2025-SEP-chem2-Q18-F01 · 가열·하중·고정 조건 변화 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 11.6,
+          "y": 10.4,
+          "width": 230.3,
+          "height": 222.9,
+          "chambers": [
+            {"text": ""},
+            {
+              "text": "A(*g*), B(*g*), C(*g*)\nB(*g*)의 몰 분율 = \\frac{1}{3}\n1 atm, *V* L",
+              "dy": 4,
+              "fontSize": 27.4,
+              "lineHeight": 52
+            }
+          ],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.20009, "thickness": 9.2, "label": {"text": "피스톤", "along": 0.79, "dx": 79, "dy": -36}}],
+          "caption": "(가)",
+          "captionGap": 27.7,
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 378.3,
+          "y": 10.4,
+          "width": 230.4,
+          "height": 222.8,
+          "chambers": [{"text": ""}, {"text": "\\frac{2}{3}*V* L", "dy": 3}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.454668, "thickness": 9.1, "load": "weight"}],
+          "caption": "(나)",
+          "captionGap": 27.8,
+          "id": "B"
+        }
+      ],
+      "callouts": [{"x": 543, "y": 68, "text": "추", "fontSize": 22.6, "targets": [{"vessel": "B", "x": 0.54, "y": 0.34}]}],
+      "links": [{"kind": "arrow", "from": "A", "to": "B", "gap": 21}]
+    }
+  ]
+}

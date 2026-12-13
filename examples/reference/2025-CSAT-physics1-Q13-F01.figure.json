@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 465, "height": 144},
+  "description": "2025-CSAT-physics1-Q13-F01 · 점전하·관측점 벡터 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 82.2,
+      "y": 52.7,
+      "unit": 45.8,
+      "points": [
+        {"id": "A", "x": 0, "y": 0, "label": "A", "dy": -27.5},
+        {"id": "B", "x": 3, "y": 0, "label": "B", "dy": -27.5},
+        {"id": "P", "x": 0.59, "y": 0, "kind": "negative", "label": "P", "dy": -27.5}
+      ],
+      "xAxis": {
+        "min": -1.59,
+        "max": 8.13,
+        "ticks": [
+          {"at": -1, "label": "−*d*", "dy": 25.5},
+          {"at": 0, "label": "0", "dy": 25.5},
+          {"at": 1, "label": "*d*", "dy": 25.5},
+          {"at": 2, "label": "2*d*", "dy": 25.5},
+          {"at": 3, "label": "3*d*", "dy": 25.5}
+        ],
+        "tickLength": 17.2
+      },
+      "radius": 9,
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": 149.5, "y": 63.3, "text": "(가)", "fontSize": 28}]
+    }
+  ]
+}

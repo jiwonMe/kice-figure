@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 144, "height": 258},
+  "description": "2025-SEP-earth2-Q10-F01 · 규산염 사면체 반복 · 두 줄로 연결된 규산염 사슬",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "tetrahedralNet",
+      "x": 36.644,
+      "y": 32.365,
+      "rows": 7,
+      "chains": 2,
+      "radius": 18.755,
+      "aspect": 0.993881,
+      "style": "faces",
+      "oxygenRadius": 5.93,
+      "centerRadius": 5.89,
+      "dotRadius": 2.37,
+      "strokeWidth": 1.16
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 258, "height": 231},
+  "description": "2023-JUN-physics1-Q04-F01 · 렌즈 코팅 막의 위아래 표면에서 반사되는 빛",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "a", "x": 9, "y": 133.5},
+        {"id": "b", "x": 242, "y": 133.5},
+        {"id": "c", "x": 9, "y": 162},
+        {"id": "d", "x": 242, "y": 162},
+        {"id": "source", "x": 51, "y": 43},
+        {"id": "p", "on": "film", "at": 0.503},
+        {"id": "q", "on": "lens", "at": 0.5475},
+        {"id": "r", "on": "film", "at": 0.593},
+        {"id": "one", "x": 202.5, "y": 43.2, "label": {"text": "㉠", "dx": 0, "dy": -17, "fontSize": 28}},
+        {"id": "two", "x": 223.7, "y": 43, "label": {"text": "㉡", "dx": 9, "dy": -17, "fontSize": 28}}
+      ],
+      "boundaries": [{"id": "film", "kind": "line", "from": "a", "to": "b"}, {"id": "lens", "kind": "line", "from": "c", "to": "d"}],
+      "rays": [
+        {"id": "incident", "via": ["source", "p", "one"], "heads": [0.5, 0.57], "strokeWidth": 2.65, "headSize": 14},
+        {"id": "reflected", "via": ["p", "q", "r", "two"], "heads": [0.75, 0.76, 0.565], "strokeWidth": 2.65, "headSize": 14}
+      ],
+      "media": [
+        {"id": "coating", "polygon": ["a", "b", "d", "c"], "fill": "#b2b2b2"},
+        {"id": "glass", "polygon": ["c", "d", {"x": 242, "y": 221}, {"x": 9, "y": 221}], "fill": "#e4e4e4"}
+      ],
+      "annotations": [
+        {"x": 37, "y": 112, "text": "공기", "fontSize": 23},
+        {"x": 54, "y": 148, "text": "코팅 막", "fontSize": 23, "haloWidth": 4},
+        {"x": 38, "y": 182, "text": "렌즈", "fontSize": 23, "haloWidth": 4}
+      ]
+    }
+  ]
+}

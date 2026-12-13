@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 264, "height": 171},
+  "description": "2024-SEP-biology2-Q09-F01 · 물질 전환·반응식 연결 · 각 단계의 전환과 계수 표기",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "L1",
+          "x": 48.98,
+          "y": 40.1,
+          "width": 74.92,
+          "height": 36.98,
+          "label": {"text": "A", "dx": 0, "dy": -1.8, "fontSize": 28.782},
+          "corner": 7.81
+        },
+        {
+          "id": "R1",
+          "x": 216.565,
+          "y": 40.1,
+          "width": 75.01,
+          "height": 36.98,
+          "label": {"text": "B", "dx": 1, "dy": -0.8, "fontSize": 26.65},
+          "corner": 7.81
+        },
+        {
+          "id": "L2",
+          "x": 48.98,
+          "y": 90.97,
+          "width": 74.92,
+          "height": 36.98,
+          "label": {"text": "B", "dx": 0, "dy": -0.8, "fontSize": 27.45},
+          "corner": 7.81
+        },
+        {
+          "id": "R2",
+          "x": 216.565,
+          "y": 90.97,
+          "width": 75.01,
+          "height": 36.98,
+          "label": {"text": "C", "dx": 0, "dy": -1.8, "fontSize": 26.117},
+          "corner": 7.81
+        },
+        {
+          "id": "L3",
+          "x": 48.98,
+          "y": 141.84,
+          "width": 74.92,
+          "height": 36.98,
+          "label": {"text": "B", "dx": 0, "dy": -0.8, "fontSize": 27.982},
+          "corner": 7.81
+        },
+        {
+          "id": "R3",
+          "x": 216.565,
+          "y": 141.84,
+          "width": 75.01,
+          "height": 36.98,
+          "label": {"text": "D", "dx": 1, "dy": -0.8, "fontSize": 27.183},
+          "corner": 7.81
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "L1",
+          "to": "R1",
+          "label": {"text": "Ⅰ", "dx": 0, "dy": -16.45, "fontSize": 26.62},
+          "caption": {"text": "2", "dx": 11.898, "dy": -1, "fontSize": 27.178, "at": 1},
+          "startGap": 13.95,
+          "endGap": 22.24,
+          "strokeWidth": 1.39
+        },
+        {
+          "id": "e2",
+          "from": "L2",
+          "to": "R2",
+          "label": {"text": "Ⅱ", "dx": -3, "dy": -15.45, "fontSize": 24.49},
+          "startGap": 13.95,
+          "endGap": 22.24,
+          "strokeWidth": 1.39
+        },
+        {
+          "id": "e3",
+          "from": "L3",
+          "to": "R3",
+          "label": {"text": "Ⅲ", "dx": -5, "dy": -16.45, "fontSize": 24.49},
+          "startGap": 13.95,
+          "endGap": 22.24,
+          "strokeWidth": 1.39
+        }
+      ],
+      "strokeWidth": 0.8,
+      "headSize": 17.13,
+      "fontSize": 22.9
+    }
+  ]
+}

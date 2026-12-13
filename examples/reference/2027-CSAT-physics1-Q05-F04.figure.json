@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 150, "height": 315},
+  "description": "2027-CSAT-physics1-Q05-F04 · 측정기·받침·시료 · 받침면과 매단 물체의 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {"id": "base", "kind": "floor", "x": 73.115, "y": 221.91, "width": 127.35, "height": 1, "strokeWidth": 1.29},
+        {
+          "id": "W",
+          "kind": "scale",
+          "x": 73.08,
+          "y": 220.91,
+          "width": 96.58,
+          "height": 53.54,
+          "fill": "white",
+          "strokeWidth": 1.18,
+          "scale": {"reading": {"text": "0.95 N", "dx": 0, "dy": 0.15, "fontSize": 25.11}, "buttons": 0, "plate": 0.787, "screen": 0.772}
+        },
+        {
+          "id": "plinth",
+          "kind": "load",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 56.24,
+          "height": 53.17,
+          "support": "W",
+          "strokeWidth": 1.27
+        },
+        {
+          "id": "A",
+          "kind": "load",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 25.31,
+          "height": 25.92,
+          "label": {"text": "A", "dx": 0, "dy": 0.22, "fontSize": 27.44},
+          "support": "plinth",
+          "fill": "#ddd",
+          "strokeWidth": 1.35
+        },
+        {
+          "id": "roof",
+          "kind": "ceiling",
+          "x": 73.08,
+          "y": 18.64,
+          "width": 120.08,
+          "height": 8.3,
+          "fill": "#d9d9d9",
+          "strokeWidth": 1.1
+        },
+        {
+          "id": "C",
+          "kind": "load",
+          "x": 0.0,
+          "y": 27.82,
+          "width": 25.41,
+          "height": 25.97,
+          "label": {"text": "C", "dx": 0, "dy": 0.22, "fontSize": 27.41},
+          "support": "roof",
+          "hang": {"at": "hook", "corners": "top", "cornerSize": 8.69},
+          "fill": "#ddd",
+          "strokeWidth": 1.37
+        }
+      ],
+      "strokeWidth": 1.03,
+      "fontSize": 26.7,
+      "annotations": [{"x": 73.08, "y": 289.14, "text": "(다)", "fontSize": 29.39}]
+    }
+  ]
+}

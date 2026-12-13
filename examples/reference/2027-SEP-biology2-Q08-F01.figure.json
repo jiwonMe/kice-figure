@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 294, "height": 177},
+  "description": "2027-SEP-biology2-Q08-F01 · 순환 반응 경로 · 공통 원 위의 단계와 연결선, 출입하는 가지 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "ring": {"x": 181.52, "y": 89.62, "radius": 77.73},
+      "nodes": [
+        {
+          "id": "P",
+          "x": 8,
+          "y": 16.5,
+          "width": 71.36,
+          "height": 34.46,
+          "label": {"text": "ㄱ", "fontSize": 23.755, "circle": 13.18},
+          "corner": 7.84,
+          "caption": {"text": "5", "dx": -45.98, "dy": 0, "fontSize": 27.875},
+          "angle": 90,
+          "strokeWidth": 1.22
+        },
+        {
+          "id": "Q",
+          "x": 8,
+          "y": -16.74,
+          "width": 71.36,
+          "height": 34.46,
+          "label": {"text": "ㄴ", "fontSize": 23.53, "circle": 13.18},
+          "corner": 7.84,
+          "caption": {"text": "6", "dx": -45.98, "dy": 0, "fontSize": 25.81},
+          "angle": -90,
+          "strokeWidth": 1.22
+        },
+        {
+          "id": "R",
+          "x": 47.92,
+          "y": 31.86,
+          "width": 71.39,
+          "height": 34.57,
+          "label": {"text": "ㄷ", "fontSize": 21.065, "circle": 13.18},
+          "corner": 7.64,
+          "strokeWidth": 1.22
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "P",
+          "to": "Q",
+          "label": {"text": "Ⅱ", "dx": 17.16, "dy": -1, "fontSize": 24.816},
+          "route": "clockwise",
+          "startGap": 8.32,
+          "endGap": 8.32
+        },
+        {
+          "id": "e2",
+          "from": "Q",
+          "to": "P",
+          "label": {"text": "Ⅰ", "dx": -10.32, "dy": -1, "fontSize": 24.079},
+          "route": "clockwise",
+          "startGap": 24.11,
+          "endGap": 24.11,
+          "branches": [{"at": 0.787, "target": "R", "bend": 9.31, "gap": 7.23}]
+        }
+      ],
+      "strokeWidth": 2.56,
+      "headSize": 14.32,
+      "fontSize": 26.31
+    }
+  ]
+}

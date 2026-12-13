@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 324, "height": 291},
+  "description": "2027-CSAT-chem1-Q17-F01 · 용기에 시료 넣기·혼합 · 고체 투입과 용액 비교",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "glassware",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "id": "A",
+          "kind": "beaker",
+          "x": 77.93,
+          "y": 98.23,
+          "width": 111.36,
+          "height": 128.44,
+          "depth": 20.28,
+          "wall": 2.62,
+          "level": 0.5989,
+          "liquid": {"text": "A^{𝑎+}\n*x* mol", "dx": 0.03, "dy": 14.59, "fontSize": 30.694, "leading": 33.47},
+          "caption": {"text": "I", "dx": 0, "dy": 22.52, "fontSize": 27.985},
+          "addition": {
+            "lift": 35.17,
+            "width": 17.49,
+            "fill": "white",
+            "label": {"text": "B(*s*) *N* mol", "dx": 0, "dy": -35.32, "fontSize": 28.11}
+          }
+        },
+        {
+          "id": "B",
+          "kind": "beaker",
+          "x": 243.48,
+          "y": 98.23,
+          "width": 111.36,
+          "height": 128.44,
+          "depth": 20.28,
+          "wall": 2.62,
+          "level": 0.5989,
+          "liquid": {"text": "C^{𝑐+}\n*x* mol", "dx": 0.03, "dy": 15.59, "fontSize": 28.42, "leading": 33.47},
+          "caption": {"text": "II", "dx": 0, "dy": 22.52, "fontSize": 27.713},
+          "addition": {
+            "lift": 35.17,
+            "width": 17.49,
+            "fill": "#c9c9c9",
+            "label": {"text": "A(*s*) *N* mol", "dx": 0, "dy": -35.32, "fontSize": 28.11}
+          }
+        }
+      ],
+      "strokeWidth": 1.24,
+      "fontSize": 22.98
+    }
+  ]
+}

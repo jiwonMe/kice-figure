@@ -1,0 +1,121 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 186, "height": 222},
+  "description": "2027-SEP-physics2-Q01-F01 · 입자 입사·방출 경로 · 위치와 크기, 수량 편집",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "particleScene",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22.85,
+      "strokeWidth": 1.29,
+      "species": [{"id": "전자", "radius": 9.55, "fill": "#c4c4c4", "strokeWidth": 0.96, "highlight": "#ffffff"}],
+      "particles": [
+        {
+          "id": "P1",
+          "species": "전자",
+          "x": 76.88,
+          "y": 171.86,
+          "label": {"text": "전자", "dx": 0, "dy": 25.91, "fontSize": 23.43}
+        }
+      ],
+      "guides": [
+        {
+          "from": {"x": 20.58, "y": 123.68},
+          "to": "P1",
+          "kind": "arrow",
+          "strokeWidth": 1.23,
+          "headSize": 10.12,
+          "wave": {"cycles": 2, "amplitude": 3.16},
+          "endGap": 13
+        },
+        {
+          "from": "P1",
+          "to": {"x": 91.6, "y": 90.38},
+          "kind": "arrow",
+          "strokeWidth": 1.21,
+          "headSize": 10.59,
+          "wave": {"cycles": 3, "amplitude": 2.56},
+          "startGap": 15.31
+        },
+        {"from": {"x": 22.81, "y": 79.91}, "to": "P1", "dash": [5.08, 2.63], "endGap": 9.73},
+        {"from": {"x": 130.43, "y": 79.91}, "to": "P1", "dash": [5.08, 2.63], "endGap": 9.73}
+      ],
+      "annotations": [
+        {"x": 126.36, "y": 115.78, "text": "산란된", "fontSize": 23.65},
+        {"x": 126.36, "y": 144.98, "text": "광자", "fontSize": 23.33},
+        {"x": 76.61, "y": 23.65, "text": "현미경", "fontSize": 23.96}
+      ]
+    },
+    {
+      "type": "contourDrawing",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "경통 음영",
+          "group": "경통",
+          "closed": true,
+          "knots": [{"x": 22.82, "y": 75.04}, {"x": 76.625, "y": 75.04}, {"x": 76.625, "y": 80.09}, {"x": 22.82, "y": 80.09}],
+          "fill": "#b8b8b8",
+          "endFill": "white",
+          "strokeWidth": 0,
+          "angle": 0
+        },
+        {
+          "id": "s2",
+          "title": "경통 음영",
+          "group": "경통",
+          "closed": true,
+          "knots": [{"x": 76.625, "y": 75.04}, {"x": 130.43, "y": 75.04}, {"x": 130.43, "y": 80.09}, {"x": 76.625, "y": 80.09}],
+          "fill": "white",
+          "endFill": "#b8b8b8",
+          "strokeWidth": 0,
+          "angle": 0
+        },
+        {
+          "id": "s3",
+          "title": "경통 윤곽",
+          "group": "경통",
+          "closed": true,
+          "knots": [{"x": 22.82, "y": 75.04}, {"x": 130.43, "y": 75.04}, {"x": 130.43, "y": 80.09}, {"x": 22.82, "y": 80.09}],
+          "strokeWidth": 1.11
+        },
+        {
+          "id": "s4",
+          "title": "경통 음영",
+          "group": "경통",
+          "closed": true,
+          "knots": [{"x": 9.34, "y": 40.41}, {"x": 76.625, "y": 40.41}, {"x": 76.625, "y": 75.29}, {"x": 9.34, "y": 75.29}],
+          "fill": "#b8b8b8",
+          "endFill": "white",
+          "strokeWidth": 0,
+          "angle": 0
+        },
+        {
+          "id": "s5",
+          "title": "경통 음영",
+          "group": "경통",
+          "closed": true,
+          "knots": [{"x": 76.625, "y": 40.41}, {"x": 143.91, "y": 40.41}, {"x": 143.91, "y": 75.29}, {"x": 76.625, "y": 75.29}],
+          "fill": "white",
+          "endFill": "#b8b8b8",
+          "strokeWidth": 0,
+          "angle": 0
+        },
+        {
+          "id": "s6",
+          "title": "경통 윤곽",
+          "group": "경통",
+          "closed": true,
+          "knots": [{"x": 9.34, "y": 40.41}, {"x": 143.91, "y": 40.41}, {"x": 143.91, "y": 75.29}, {"x": 9.34, "y": 75.29}],
+          "strokeWidth": 1.11
+        }
+      ],
+      "name": "현미경"
+    }
+  ]
+}

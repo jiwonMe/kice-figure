@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 429, "height": 462},
+  "description": "2026-SEP-physics1-Q18-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 164.6,
+      "y": 243.1,
+      "unit": 59.7,
+      "points": [],
+      "xAxis": {
+        "min": -2.556114,
+        "max": 3.711893,
+        "ticks": [
+          {"at": 0, "label": "0", "dx": -13, "dy": 22, "length": 0},
+          {"at": -2, "label": "−2*d*", "dx": -1, "dy": 29, "length": 12.4},
+          {"at": -1, "label": "−*d*", "dx": -1, "dy": 22, "length": 12.4},
+          {"at": 1, "label": "*d*", "dx": -1, "dy": 22, "length": 12.4},
+          {"at": 2, "label": "2*d*", "dx": -1, "dy": 29, "length": 12.4},
+          {"at": 3, "label": "3*d*", "dx": -1, "dy": 22, "length": 12.4}
+        ]
+      },
+      "yAxis": {
+        "min": -2.653266,
+        "max": 3.658291,
+        "ticks": [
+          {"at": -2, "label": "−2*d*", "dx": -36, "dy": -4, "length": 12.4},
+          {"at": -1, "label": "−*d*", "dx": -23, "dy": 0, "length": 12.4},
+          {"at": 1, "label": "*d*", "dx": -17, "dy": 0, "length": 12.4},
+          {"at": 2, "label": "2*d*", "dx": -30, "dy": 0, "length": 12.4}
+        ]
+      },
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "B",
+          "from": {"x": -2.527638, "y": -0.542714},
+          "to": {"x": 1.065327, "y": 3.065327},
+          "thickness": 5.2,
+          "label": "B",
+          "dx": 119,
+          "dy": -86,
+          "fill": "#ccc"
+        },
+        {
+          "kind": "straight",
+          "id": "C",
+          "from": {"x": -0.537688, "y": -2.544389},
+          "to": {"x": 3.060302, "y": 1.067002},
+          "thickness": 5.3,
+          "label": "C",
+          "dx": 85,
+          "dy": -116,
+          "fill": "#ccc"
+        },
+        {
+          "kind": "straight",
+          "id": "A",
+          "from": {"x": -1.060302, "y": 3.067002},
+          "to": {"x": 2.9933, "y": -0.99665},
+          "thickness": 5.2,
+          "label": "A",
+          "dx": -133,
+          "dy": -100,
+          "fill": "#ccc"
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.2,
+      "annotations": [
+        {"x": -77.6, "y": -201.1, "text": "*I*_0", "fontSize": 26.5},
+        {"x": 75.4, "y": -201.1, "text": "*I*_0", "fontSize": 26.5},
+        {"x": -0.2, "y": 191.9, "text": "(가)", "fontSize": 28}
+      ]
+    }
+  ]
+}

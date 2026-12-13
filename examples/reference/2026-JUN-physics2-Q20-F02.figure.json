@@ -1,0 +1,57 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 456, "height": 435},
+  "description": "2026-JUN-physics2-Q20-F02 · 점전하·관측점 벡터 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 227.1,
+      "y": 242.8,
+      "unit": 66.73,
+      "points": [
+        {"id": "A", "x": 1, "y": 2, "label": "A", "dx": -16, "dy": -19, "fill": "#ccc"},
+        {"id": "B", "x": -2, "y": -1, "label": "B", "dx": -15, "dy": 18, "fill": "#ccc"},
+        {"id": "C", "x": 2, "y": -1, "label": "C", "dx": -15, "dy": 18, "fill": "#ccc"}
+      ],
+      "xAxis": {
+        "min": -3.102053,
+        "max": 3.302862,
+        "ticks": [
+          {"at": -2, "label": "−2*d*", "dx": -27, "dy": 16.5, "length": 0},
+          {"at": -1, "label": "−*d*", "dx": -21, "dy": 16.5, "length": 0},
+          {"at": 0, "label": "O", "dx": -12, "dy": 16.5, "length": 0},
+          {"at": 1, "label": "*d*", "dx": 11, "dy": 16.5, "length": 0},
+          {"at": 2, "label": "2*d*", "dx": 18, "dy": 16.5, "length": 0}
+        ]
+      },
+      "yAxis": {
+        "min": -2.109996,
+        "max": 3.308857,
+        "ticks": [
+          {"at": 1, "label": "*d*", "dx": -13, "dy": -11, "length": 0},
+          {"at": 2, "label": "2*d*", "dx": -19, "dy": -13, "length": 0},
+          {"at": -1, "label": "−*d*", "dx": -20, "dy": 15, "length": 0}
+        ]
+      },
+      "vectors": [
+        {"from": {"x": 0, "y": 0}, "angle": 0, "length": 1.42, "label": "3*E*", "dy": -16, "strokeWidth": 3.8, "headSize": 12}
+      ],
+      "grid": {
+        "left": -2.58,
+        "right": 2.58,
+        "bottom": -1.575,
+        "top": 2.59,
+        "rows": [1, 2, -1],
+        "columns": [-2, -1, 1, 2],
+        "strokeWidth": 0.98,
+        "dash": [4.5, 3]
+      },
+      "radius": 7.7,
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": 0.0, "y": 167.2, "text": "(나)", "fontSize": 28}]
+    }
+  ]
+}

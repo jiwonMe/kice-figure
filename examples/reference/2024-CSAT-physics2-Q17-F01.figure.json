@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 513, "height": 360},
+  "description": "2024-CSAT-physics2-Q17-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 238.96,
+      "y": 269.6,
+      "unit": 49.63,
+      "points": [
+        {
+          "id": "s1",
+          "x": -3.51018,
+          "y": 3.23736,
+          "kind": "into",
+          "radius": 9.86,
+          "label": "*B*",
+          "dx": 25.3,
+          "dy": 0,
+          "fill": "#e5e5e5"
+        },
+        {
+          "id": "s2",
+          "x": 3.00705,
+          "y": 3.23736,
+          "kind": "out",
+          "radius": 10,
+          "label": "*B*",
+          "dx": 25.3,
+          "dy": 0,
+          "fill": "#cbcbcb"
+        }
+      ],
+      "xAxis": {
+        "min": -4.621398,
+        "max": 4.702599,
+        "ticks": [
+          {"at": 0, "label": "0", "dy": 16, "length": 0},
+          {"at": 1, "label": "*L*", "dy": 18, "length": 0},
+          {"at": 2, "label": "2*L*", "dy": 18, "length": 0}
+        ]
+      },
+      "yAxis": {"min": 0.0, "max": 5.06347, "ticks": []},
+      "regions": [
+        {"x": -4.27967, "y": 0.0, "width": 4.28048, "height": 4.59339, "fill": "#e5e5e5", "border": "none"},
+        {"x": 0.00081, "y": 0.0, "width": 4.27967, "height": 4.59339, "fill": "#cbcbcb", "border": "none"}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": -159.16, "y": -202.6, "text": "Ⅰ", "fontSize": 26.5},
+        {"x": 163.54, "y": -202.6, "text": "Ⅱ", "fontSize": 26.5},
+        {"x": 17.04, "y": 64.4, "text": "(가)", "fontSize": 29},
+        {"kind": "line", "x": 49.84, "y": -227.6, "x2": 49.84, "y2": -0.6, "dash": [4.4, 3], "strokeWidth": 0.93},
+        {"kind": "line", "x": 99.54, "y": -227.6, "x2": 99.54, "y2": -0.6, "dash": [4.4, 3], "strokeWidth": 0.93}
+      ]
+    },
+    {
+      "type": "inductionLoop",
+      "x": 221.505,
+      "y": 155.825,
+      "shape": {"kind": "frame", "width": 99.19, "height": 99.15},
+      "positions": [
+        {
+          "id": "P1",
+          "x": 0.0,
+          "y": 0.0,
+          "marker": {"edge": "right", "radius": 6.4, "label": {"text": "P", "dx": -15, "dy": -12}},
+          "velocity": {"angle": 0, "gap": 9.2, "length": 39.5, "strokeWidth": 2.95, "headSize": 14},
+          "callout": {"edge": "bottom", "at": 0.31, "label": {"text": "금속 고리", "dx": -64, "dy": 36, "fontSize": 24.2, "leader": true}},
+          "dimensions": [{"label": {"text": "2*L*", "dx": -20, "dy": 0}, "distance": 16.5, "side": "left", "extension": 11, "headSize": 11}],
+          "squares": [{"edge": "bottom", "at": 0.677, "size": 12, "angle": 90}]
+        }
+      ],
+      "strokeWidth": 2.49,
+      "fontSize": 26.4
+    }
+  ]
+}

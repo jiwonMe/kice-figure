@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 276, "height": 126},
+  "description": "2025-CSAT-chem1-Q02-F02 · 전자 껍질·원자와 이온 · 결합과 원자 배치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "electronShell",
+      "x": 127.855,
+      "y": 65.13,
+      "radius": 19.08,
+      "pitch": 14.29,
+      "atoms": [{"shells": [2, 8], "charge": 1}, {"shells": [2, 8, 8], "charge": -1, "gapBefore": 55.47}],
+      "strokeWidth": 1.23,
+      "electronRadius": 3.44,
+      "nucleusRadius": 8.6,
+      "fontSize": 19.5,
+      "bracketGap": 8.52,
+      "bracketInset": 2.88,
+      "bracketWidth": 6.76
+    }
+  ]
+}

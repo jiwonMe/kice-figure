@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 936, "height": 288},
+  "description": "2025-SEP-physics1-Q12-F01 · 직선 충돌 전후 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 70.95,
+      "y": 88.05,
+      "length": 854.65,
+      "size": 47.16,
+      "bodies": [
+        {"id": "A", "at": 107.0, "title": {"text": "A"}, "arrow": {"length": 38, "label": {"text": "*v*"}, "gap": 8}},
+        {"id": "B", "at": 323.65, "label": {"text": "2*m*"}, "title": {"text": "B"}},
+        {"id": "C", "at": 756.77, "label": {"text": "*m*"}, "title": {"text": "C"}}
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.07,
+      "surface": {"text": "수평면", "dx": -819.2, "dy": 18.3, "fontSize": 22.9},
+      "axis": {"label": {"text": "*x*", "dx": -8, "dy": 13.6}, "headSize": 14.9},
+      "ticks": [
+        {"at": 107.0, "label": {"text": "0", "dy": 26.2}, "size": 8.5},
+        {"at": 215.28, "label": {"text": "*d*", "dy": 26.2}, "size": 8.5},
+        {"at": 323.56, "label": {"text": "2*d*", "dy": 26.2}, "size": 8.5},
+        {"at": 431.84, "label": {"text": "3*d*", "dy": 26.2}, "size": 8.5},
+        {"at": 540.12, "label": {"text": "4*d*", "dy": 26.2}, "size": 8.5},
+        {"at": 648.4, "label": {"text": "5*d*", "dy": 26.2}, "size": 8.5},
+        {"at": 756.68, "label": {"text": "6*d*", "dy": 26.2}, "size": 8.5}
+      ],
+      "annotations": [
+        {"x": -31.85, "y": -27.1, "text": "(가)", "fontSize": 27.4},
+        {"x": 800.65, "y": -64.0, "text": "정지", "fontSize": 22.8},
+        {"x": 368.95, "y": -64.0, "text": "정지", "fontSize": 22.8}
+      ]
+    },
+    {
+      "type": "motionTrack",
+      "x": 70.95,
+      "y": 237.24,
+      "length": 854.65,
+      "size": 47.16,
+      "bodies": [
+        {"id": "A", "at": 215.45, "title": {"text": "A"}, "arrow": {"length": -38, "gap": 8}},
+        {"id": "B", "at": 540.29, "label": {"text": "2*m*"}, "title": {"text": "B"}, "arrow": {"length": 38, "gap": 8}},
+        {"id": "C", "at": 756.77, "label": {"text": "*m*"}, "title": {"text": "C"}}
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.07,
+      "surface": {"text": "수평면", "dx": -819.2, "dy": 18.3, "fontSize": 22.9},
+      "axis": {"label": {"text": "*x*", "dx": -8, "dy": 13.6}, "headSize": 14.9},
+      "ticks": [
+        {"at": 107.0, "label": {"text": "0", "dy": 26.2}, "size": 8.5},
+        {"at": 215.28, "label": {"text": "*d*", "dy": 26.2}, "size": 8.5},
+        {"at": 323.56, "label": {"text": "2*d*", "dy": 26.2}, "size": 8.5},
+        {"at": 431.84, "label": {"text": "3*d*", "dy": 26.2}, "size": 8.5},
+        {"at": 540.12, "label": {"text": "4*d*", "dy": 26.2}, "size": 8.5},
+        {"at": 648.4, "label": {"text": "5*d*", "dy": 26.2}, "size": 8.5},
+        {"at": 756.68, "label": {"text": "6*d*", "dy": 26.2}, "size": 8.5}
+      ],
+      "annotations": [{"x": -31.85, "y": -27.1, "text": "(나)", "fontSize": 27.4}, {"x": 800.65, "y": -64.0, "text": "정지", "fontSize": 22.8}]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 342, "height": 261},
+  "description": "2026-SEP-physics1-Q05-F01 · 측정기·받침·시료 · 받침면과 매단 물체의 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "base",
+          "kind": "floor",
+          "x": 168.02,
+          "y": 222.93,
+          "width": 327.8,
+          "height": 1,
+          "label": {"text": "수평면", "dx": 133.82, "dy": 16.91, "fontSize": 23.56},
+          "strokeWidth": 1.12
+        },
+        {
+          "id": "rod",
+          "kind": "stand",
+          "x": 290.36,
+          "y": 221.97,
+          "width": 113.11,
+          "height": 211.28,
+          "strokeWidth": 1.08,
+          "stand": {"foot": 56.29, "overhang": 19.46, "reach": 81.0, "altitude": 183.34}
+        },
+        {
+          "id": "W",
+          "kind": "scale",
+          "x": 209.31,
+          "y": 221.91,
+          "width": 90.39,
+          "height": 45.07,
+          "label": {"text": "저울", "dx": -20.41, "dy": 39.11, "fontSize": 23.57},
+          "fill": "white",
+          "strokeWidth": 1.42,
+          "scale": {
+            "reading": {"text": "0.99 N", "dx": -1.15, "dy": 0, "fontSize": 21.64},
+            "buttons": 2,
+            "plate": 0.85,
+            "screen": 0.66,
+            "stacked": true
+          }
+        },
+        {
+          "id": "plinth",
+          "kind": "load",
+          "x": -0.08,
+          "y": 0.08,
+          "width": 56.54,
+          "height": 24.6,
+          "label": {"text": "아크릴 관", "dx": -101.21, "dy": -7.77, "fontSize": 23.69},
+          "support": "W",
+          "strokeWidth": 1.18
+        },
+        {
+          "id": "mag",
+          "kind": "magnet",
+          "x": 0.0,
+          "y": 0.0,
+          "width": 56.55,
+          "height": 16.81,
+          "label": {"text": "자석", "dx": -75.92, "dy": -22.83, "fontSize": 23.63},
+          "support": "plinth",
+          "fill": "#999",
+          "strokeWidth": 1.33,
+          "magnet": {"first": "N", "symbols": false}
+        },
+        {
+          "id": "A",
+          "kind": "load",
+          "x": -0.19,
+          "y": 51.0003,
+          "width": 25.67,
+          "height": 26.05,
+          "label": {"text": "A", "dx": 0, "dy": 0.22, "fontSize": 27.06},
+          "support": "rod",
+          "hang": {"at": "hook"},
+          "fill": "#ddd",
+          "strokeWidth": 1.48
+        },
+        {
+          "id": "B",
+          "kind": "load",
+          "x": -140.41,
+          "y": -0.04,
+          "width": 25.62,
+          "height": 25.93,
+          "label": {"text": "B", "dx": 0, "dy": 0.22, "fontSize": 27.34},
+          "support": "base",
+          "fill": "#ddd",
+          "strokeWidth": 1.41
+        },
+        {
+          "id": "C",
+          "kind": "load",
+          "x": -99.41,
+          "y": -0.04,
+          "width": 25.62,
+          "height": 25.93,
+          "label": {"text": "C", "dx": 0, "dy": 0.22, "fontSize": 27.34},
+          "support": "base",
+          "fill": "#ddd",
+          "strokeWidth": 1.41
+        }
+      ],
+      "strokeWidth": 1.12,
+      "fontSize": 26.7,
+      "guides": [
+        {
+          "from": {"unit": "mag", "dx": -28.36, "dy": -0.265, "pin": "center"},
+          "to": {"unit": "mag", "dx": -50.37, "dy": -21.105, "pin": "center"},
+          "strokeWidth": 0.87
+        },
+        {
+          "from": {"unit": "plinth", "dx": -28.37, "dy": 1.25, "pin": "center"},
+          "to": {"unit": "plinth", "dx": -49.49, "dy": -6.76, "pin": "center"},
+          "strokeWidth": 0.87
+        },
+        {
+          "from": {"unit": "W", "dx": 2.31, "dy": 33.735, "pin": "center"},
+          "to": {"unit": "W", "dx": 10.81, "dy": 22.135, "pin": "center"},
+          "strokeWidth": 0.87
+        }
+      ]
+    }
+  ]
+}

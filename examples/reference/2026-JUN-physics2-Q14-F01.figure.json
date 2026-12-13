@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 279, "height": 285},
+  "description": "2026-JUN-physics2-Q14-F01 · 점전하·관측점 벡터 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 130.4,
+      "y": 156.5,
+      "unit": 86.4,
+      "points": [
+        {"id": "P", "x": -1.019, "y": 0, "label": "P", "dy": -28, "fill": "#ccc"},
+        {"id": "Q", "x": 1.013, "y": 0, "label": "Q", "dy": -28, "fill": "#ccc"},
+        {"id": "R", "x": 0, "y": -1, "label": "R", "dx": 22, "dy": -4, "fill": "#ccc"},
+        {"id": "a", "x": 0, "y": 0.99, "kind": "dot", "radius": 4.45, "label": "a", "dx": 17, "dy": -5}
+      ],
+      "xAxis": {
+        "min": -1.412037,
+        "max": 1.606481,
+        "ticks": [
+          {"at": -1, "label": "−*d*", "dx": 0, "dy": 26, "length": 0},
+          {"at": 1, "label": "*d*", "dx": 0, "dy": 26, "length": 0},
+          {"at": 0, "label": "O", "dx": -13, "dy": 15, "length": 0}
+        ]
+      },
+      "yAxis": {
+        "min": -1.396991,
+        "max": 1.542824,
+        "ticks": [
+          {"at": -1, "label": "−*d*", "dx": -27, "dy": 0, "length": 0},
+          {"at": 1, "label": "*d*", "dx": -20, "dy": 2, "length": 0}
+        ]
+      },
+      "radius": 8.5,
+      "fontSize": 26.4,
+      "strokeWidth": 1.1
+    }
+  ]
+}

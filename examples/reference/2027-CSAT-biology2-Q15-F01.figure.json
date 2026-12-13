@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 156, "height": 294},
+  "description": "2027-CSAT-biology2-Q15-F01 · 구조 위 이동·전달 경로 · 전자 수용체 사이의 전달 경로",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "전자",
+          "x": 100.04,
+          "y": 54.08,
+          "width": 90.16,
+          "height": 90.16,
+          "label": {"text": "전자\n수용체", "fontSize": 25.175, "leading": 28.65, "dy": -4},
+          "shape": "ellipse",
+          "strokeWidth": 1.36
+        },
+        {
+          "id": "광계",
+          "x": 100.01,
+          "y": 221.13,
+          "width": 54.88,
+          "height": 54.88,
+          "shape": "ellipse",
+          "caption": {"text": "ㄱ", "dx": -40.27, "dy": 49.16, "fontSize": 22.53, "leader": true, "circle": 13.03},
+          "strokeWidth": 1.02
+        },
+        {
+          "id": "광계0",
+          "x": 0,
+          "y": 0,
+          "width": 9.1982,
+          "height": 9.1982,
+          "shape": "ellipse",
+          "parent": "광계",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "광계1",
+          "x": 0,
+          "y": -20.2383,
+          "width": 9.1982,
+          "height": 9.1982,
+          "shape": "ellipse",
+          "parent": "광계",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "광계2",
+          "x": 14.5318,
+          "y": -7.7857,
+          "width": 9.1982,
+          "height": 9.1982,
+          "shape": "ellipse",
+          "parent": "광계",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "광계3",
+          "x": 11.6616,
+          "y": 11.3226,
+          "width": 9.1982,
+          "height": 9.1982,
+          "shape": "ellipse",
+          "parent": "광계",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "광계4",
+          "x": -11.2096,
+          "y": 11.8876,
+          "width": 9.1982,
+          "height": 9.1982,
+          "shape": "ellipse",
+          "parent": "광계",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "광계5",
+          "x": -15.3115,
+          "y": -7.7857,
+          "width": 9.1982,
+          "height": 9.1982,
+          "shape": "ellipse",
+          "parent": "광계",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "빛광계",
+          "x": 24.11,
+          "y": 190.94,
+          "width": 13.41,
+          "height": 16.21,
+          "label": {"text": "빛", "dx": -6.87, "dy": 1.96, "fontSize": 24.775},
+          "shape": "text"
+        },
+        {"id": "꺾임", "x": 17.49, "y": 134.21, "width": 0.01, "height": 0.01, "shape": "text"}
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "빛광계",
+          "to": "광계",
+          "route": "wave",
+          "bend": 1.65,
+          "startGap": 1.03,
+          "strokeWidth": 1.17,
+          "headSize": 12.28,
+          "cycles": 3,
+          "headWidth": 10.23
+        },
+        {
+          "id": "e2",
+          "from": "전자",
+          "to": "꺾임",
+          "label": {"text": "2e^−", "dx": -9.87, "dy": -12.45, "fontSize": 27.387},
+          "strokeWidth": 2.66,
+          "headSize": 14.85,
+          "headWidth": 12.11
+        },
+        {
+          "id": "e3",
+          "from": "꺾임",
+          "to": "광계",
+          "label": {"text": "2e^−", "dx": 19.11, "dy": -14.97, "fontSize": 28.193},
+          "strokeWidth": 2.66,
+          "headSize": 14.85,
+          "headWidth": 12.11
+        },
+        {
+          "id": "e4",
+          "from": "광계",
+          "to": "전자",
+          "label": {"text": "2e^−", "dx": 24.41, "dy": 5.59, "fontSize": 28.461},
+          "strokeWidth": 2.66,
+          "headSize": 14.85,
+          "headWidth": 12.11
+        }
+      ],
+      "strokeWidth": 1.19,
+      "headSize": 11.48,
+      "fontSize": 23
+    }
+  ]
+}

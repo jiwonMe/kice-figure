@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 405, "height": 258},
+  "description": "2024-CSAT-physics2-Q14-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 204.7,
+      "y": 134.5,
+      "unit": 73.36,
+      "points": [{"id": "Q", "x": -2, "y": 0, "label": "Q", "dy": -23}, {"id": "R", "x": 1, "y": 0, "label": "R", "dy": -23}],
+      "xAxis": {
+        "min": -2.535442,
+        "max": 1.645311,
+        "ticks": [
+          {"at": 0, "label": "O", "dx": -13, "dy": 15, "length": 0},
+          {"at": -2, "label": "−2*d*", "dx": -9, "dy": 20, "length": 0},
+          {"at": 1, "label": "*d*", "dx": -1, "dy": 20, "length": 0}
+        ]
+      },
+      "yAxis": {"min": -1.083697, "max": 1.667121},
+      "wires": [
+        {
+          "kind": "loop",
+          "id": "P",
+          "center": {"x": 0, "y": 0},
+          "radius": 0.575,
+          "thickness": 2.2,
+          "label": "P",
+          "dx": 24,
+          "dy": -53,
+          "surface": "solid"
+        }
+      ],
+      "radius": 5.55,
+      "fontSize": 26.4,
+      "strokeWidth": 1.35,
+      "annotations": [{"x": -33.7, "y": 99.5, "text": "(가)", "fontSize": 28}]
+    }
+  ]
+}

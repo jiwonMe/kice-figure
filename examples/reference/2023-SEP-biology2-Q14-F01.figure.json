@@ -1,0 +1,153 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 582, "height": 348},
+  "description": "2023-SEP-biology2-Q14-F01 · 평행 가닥·구간 괄호 · 구간 띠와 범위 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "intervalStrip",
+      "x": 12.88,
+      "y": 0,
+      "unit": 1,
+      "rows": [
+        {"id": "A", "y": 61.44, "height": 7.11, "bands": [{"end": 552.86}], "rungs": {"row": "B", "count": 48, "width": 1.7}},
+        {"id": "B", "y": 87.12, "height": 7.02, "bands": [{"end": 274.47}, {"end": 552.86, "gap": 3.77}]},
+        {"id": "C", "y": 258.42, "height": 7.02, "bands": [{"end": 552.86}], "rungs": {"row": "D", "count": 48, "width": 1.71}},
+        {"id": "D", "y": 283.9, "height": 7.06, "bands": [{"end": 552.86}]}
+      ],
+      "spans": [
+        {
+          "row": "A",
+          "from": 0,
+          "to": 552.86,
+          "label": {"text": "(가)", "dx": 0, "dy": -21.93, "fontSize": 28.57},
+          "side": "top",
+          "gap": 9.21,
+          "depth": 3.61,
+          "strokeWidth": 0.94
+        },
+        {
+          "row": "C",
+          "from": 0,
+          "to": 552.86,
+          "label": {"text": "Ⅲ", "dx": 0, "dy": -16.02, "fontSize": 27.86},
+          "side": "top",
+          "gap": 45.69,
+          "depth": 3.61,
+          "strokeWidth": 0.94
+        },
+        {
+          "row": "C",
+          "from": 483.38,
+          "to": 552.86,
+          "label": {"text": "ㅁ", "circle": 12.94, "dx": 0, "dy": -18.02, "fontSize": 20.41},
+          "side": "top",
+          "gap": 8.29,
+          "depth": 3.61,
+          "strokeWidth": 0.94
+        },
+        {
+          "row": "D",
+          "from": 0,
+          "to": 552.86,
+          "label": {"text": "(나)", "dx": 0, "dy": 21.61, "fontSize": 28.57},
+          "side": "bottom",
+          "gap": 9.06,
+          "depth": 3.61,
+          "strokeWidth": 0.94
+        },
+        {
+          "row": "B",
+          "from": 0,
+          "to": 67.7,
+          "label": {"text": "ㄱ", "circle": 12.57, "dx": 0, "dy": 20.97, "fontSize": 20.41},
+          "side": "bottom",
+          "gap": 9.12,
+          "depth": 3.51,
+          "strokeWidth": 0.93,
+          "inset": 1.73
+        },
+        {
+          "row": "B",
+          "from": 67.7,
+          "to": 205.84,
+          "label": {"text": "X", "dx": 0, "dy": 20.68, "fontSize": 26.5},
+          "side": "bottom",
+          "gap": 9.12,
+          "depth": 3.51,
+          "strokeWidth": 0.93,
+          "inset": 1.73
+        },
+        {
+          "row": "B",
+          "from": 205.84,
+          "to": 276.12,
+          "label": {"text": "ㄴ", "circle": 12.57, "dx": 0, "dy": 20.97, "fontSize": 20.41},
+          "side": "bottom",
+          "gap": 9.12,
+          "depth": 3.51,
+          "strokeWidth": 0.93,
+          "inset": 1.73
+        },
+        {
+          "row": "B",
+          "from": 276.12,
+          "to": 346.21,
+          "label": {"text": "ㄷ", "circle": 12.57, "dx": 0, "dy": 20.97, "fontSize": 20.41},
+          "side": "bottom",
+          "gap": 9.12,
+          "depth": 3.51,
+          "strokeWidth": 0.93,
+          "inset": 1.73
+        },
+        {
+          "row": "B",
+          "from": 346.21,
+          "to": 484.19,
+          "label": {"text": "Y", "dx": 0, "dy": 20.68, "fontSize": 26.5},
+          "side": "bottom",
+          "gap": 9.12,
+          "depth": 3.51,
+          "strokeWidth": 0.93,
+          "inset": 1.73
+        },
+        {
+          "row": "B",
+          "from": 484.19,
+          "to": 552.86,
+          "label": {"text": "ㄹ", "circle": 12.57, "dx": 0, "dy": 20.97, "fontSize": 20.41},
+          "side": "bottom",
+          "gap": 9.12,
+          "depth": 3.51,
+          "strokeWidth": 0.93,
+          "inset": 1.73
+        },
+        {
+          "row": "B",
+          "from": 0,
+          "to": 276.12,
+          "label": {"text": "Ⅰ", "dx": 0, "dy": 15.7, "fontSize": 26.5},
+          "side": "bottom",
+          "gap": 50.89,
+          "depth": 3.51,
+          "strokeWidth": 0.93,
+          "inset": 1.73
+        },
+        {
+          "row": "B",
+          "from": 276.12,
+          "to": 552.86,
+          "label": {"text": "Ⅱ", "dx": 0, "dy": 15.7, "fontSize": 26.5},
+          "side": "bottom",
+          "gap": 50.89,
+          "depth": 3.51,
+          "strokeWidth": 0.93,
+          "inset": 1.73
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 0.91
+    }
+  ]
+}

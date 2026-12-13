@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 423, "height": 363},
+  "description": "2026-SEP-chem2-Q19-F01 · 꼭지로 연결한 복수 용기 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "round",
+          "x": 11.5,
+          "y": 182.7,
+          "width": 121.6,
+          "chambers": [{"text": "A(*g*)\n1 atm\n*V* L", "dy": 2, "lineHeight": 30}],
+          "id": "A"
+        },
+        {
+          "shape": "round",
+          "x": 180.5,
+          "y": 9.4,
+          "width": 121.6,
+          "chambers": [{"text": "B(*g*)\n*P*_1 atm\n*V* L", "dy": 2, "lineHeight": 31}],
+          "id": "B"
+        },
+        {
+          "shape": "box",
+          "x": 186.6,
+          "y": 185,
+          "width": 225.4,
+          "height": 116.9,
+          "chambers": [
+            {"text": "B(*g*)\n1 atm\n*V* L", "dy": 2, "lineHeight": 31},
+            {"text": "Ne(*g*)\n*P*_2 atm\n*V* L", "dy": 2, "lineHeight": 31}
+          ],
+          "axis": "x",
+          "dividers": [
+            {
+              "kind": "piston",
+              "at": 0.500887,
+              "thickness": 5.3,
+              "lock": "start",
+              "label": {"text": "피스톤", "along": 0.21, "dx": 29, "dy": -54}
+            }
+          ],
+          "id": "C"
+        }
+      ],
+      "callouts": [
+        {"x": 359, "y": 110, "text": "고정 장치", "fontSize": 22.6, "targets": [{"vessel": "C", "divider": 0, "along": 0}]},
+        {"x": 79, "y": 150, "text": "Ⅰ", "fontSize": 25, "targets": [{"vessel": "A", "x": 0.49, "y": 0.065}]},
+        {"x": 155, "y": 87, "text": "Ⅱ", "fontSize": 25, "targets": [{"vessel": "B", "x": 0.1, "y": 0.71}]},
+        {"x": 234.5, "y": 335, "text": "Ⅲ", "fontSize": 25, "targets": [{"vessel": "C", "x": 0.25, "y": 0.94}]},
+        {"x": 365, "y": 335, "text": "Ⅳ", "fontSize": 25, "targets": [{"vessel": "C", "x": 0.75, "y": 0.94}]}
+      ],
+      "links": [
+        {"kind": "valve", "from": "A", "to": "C", "width": 8.9, "labelGap": 41, "below": "꼭지1"},
+        {
+          "kind": "valve",
+          "from": "B",
+          "to": "C",
+          "axis": "y",
+          "toAt": 0.243,
+          "width": 8.8,
+          "flip": true,
+          "labelGap": 56,
+          "label": "꼭지2"
+        }
+      ]
+    }
+  ]
+}

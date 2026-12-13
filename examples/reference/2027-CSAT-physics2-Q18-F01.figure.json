@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 450, "height": 357},
+  "description": "2027-CSAT-physics2-Q18-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 213.08,
+      "y": 187.74,
+      "unit": 59.88,
+      "points": [
+        {
+          "id": "s1",
+          "x": 1.86022,
+          "y": 1.86373,
+          "kind": "out",
+          "radius": 9.73,
+          "label": "*B*_0",
+          "dx": -31.76,
+          "dy": 0,
+          "fill": "#e5e5e5",
+          "strokeWidth": 1.97
+        }
+      ],
+      "xAxis": {
+        "min": -3.351369,
+        "max": 3.733467,
+        "ticks": [
+          {"at": -1.7320508075688772, "label": "−√3*d*", "dx": -41, "dy": 23, "length": 0},
+          {"at": 1, "label": "*d*", "dx": 8.1, "dy": 17, "length": 0}
+        ]
+      },
+      "yAxis": {
+        "min": -2.427188,
+        "max": 2.877589,
+        "ticks": [
+          {"at": -1.7320508075688772, "label": "−√3*d*", "dx": -43.31, "dy": 21.28, "length": 8.5, "side": "positive"},
+          {"at": -1, "label": "−*d*", "dx": -29.5, "dy": -1, "length": 8.5, "side": "positive"},
+          {"at": 1, "label": "*d*", "dx": -20.2, "dy": -1, "length": 8.5, "side": "positive"},
+          {"at": 1.7320508075688772, "label": "√3*d*", "dx": -32.47, "dy": -18.9, "length": 8.5, "side": "positive"}
+        ]
+      },
+      "regions": [
+        {"x": 0.0, "y": 0.0, "width": 3.13176, "height": 2.42368, "fill": "#e5e5e5", "strokeWidth": 0.84},
+        {"x": -3.13444, "y": 0.0, "width": 3.13444, "height": 2.42368, "fill": "#cbcbcb", "strokeWidth": 0.84},
+        {"x": -3.13444, "y": -2.42418, "width": 3.13444, "height": 2.42418, "fill": "#b2b2b2", "strokeWidth": 0.84}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": -15.17, "y": 16.56, "text": "O", "fontSize": 26.5},
+        {"x": 157.96, "y": -114.61, "text": "Ⅰ", "fontSize": 26.4, "haloWidth": 4.7},
+        {"x": -158.47, "y": -114.61, "text": "Ⅱ", "fontSize": 26.4, "haloWidth": 4.7},
+        {"x": -158.47, "y": 112.06, "text": "Ⅲ", "fontSize": 26.4, "haloWidth": 4.7}
+      ]
+    },
+    {
+      "type": "inductionLoop",
+      "x": 213.08,
+      "y": 187.74,
+      "shape": {"kind": "sector", "radius": 59.88, "sweep": 180, "returnRadius": 103.73},
+      "positions": [
+        {
+          "id": "P1",
+          "x": 0.0,
+          "y": 0.0,
+          "angle": -90,
+          "rotation": {
+            "radius": 80.73,
+            "start": 21,
+            "sweep": 32.2,
+            "headSize": 11.01,
+            "strokeWidth": 1.03,
+            "label": {"text": "회전 방향", "dx": 59.91, "dy": -1, "fontSize": 22}
+          }
+        }
+      ],
+      "strokeWidth": 3.08,
+      "fontSize": 26.4
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 402, "height": 222},
+  "description": "2026-CSAT-physics1-Q11-F01 · 세 개의 정삼각형 매질을 통과하는 광선",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "a", "x": 30.3, "y": 209.2},
+        {"id": "b", "x": 120.1, "y": 51},
+        {"id": "c", "x": 210.6, "y": 209.2},
+        {"id": "d", "x": 301.4, "y": 51},
+        {"id": "e", "x": 391.3, "y": 209.2},
+        {"id": "P", "x": 30.5, "y": 166.6, "label": {"text": "P", "dx": -11, "dy": 1}},
+        {"id": "in", "on": "left", "at": 0.502, "normal": {"forward": 39, "backward": 39}},
+        {"id": "first", "on": "AB", "at": 0.246},
+        {"id": "peak", "on": "top", "at": 0.5, "normal": {"forward": 35, "backward": 36}},
+        {"id": "second", "on": "BC", "at": 0.754},
+        {"id": "exit", "on": "right", "at": 0.497, "normal": {"forward": 39, "backward": 39}},
+        {"id": "out", "x": 346.1, "y": 169.5},
+        {"id": "transmitted", "x": 264.4, "y": 32.95}
+      ],
+      "boundaries": [
+        {"id": "left", "kind": "line", "from": "a", "to": "b"},
+        {"id": "AB", "kind": "line", "from": "b", "to": "c"},
+        {"id": "top", "kind": "line", "from": "b", "to": "d"},
+        {"id": "BC", "kind": "line", "from": "c", "to": "d"},
+        {"id": "right", "kind": "line", "from": "d", "to": "e"}
+      ],
+      "rays": [
+        {
+          "id": "P",
+          "via": ["P", "in", "first", "peak", "second", "exit", "out"],
+          "heads": [0.6, 0, 0, 0, 0, 1],
+          "strokeWidth": 2.37,
+          "headSize": 12
+        },
+        {"id": "refraction", "via": ["peak", "transmitted"], "heads": [1], "strokeWidth": 2.37, "headSize": 12}
+      ],
+      "angles": [
+        {"at": "a", "from": "b", "to": "c", "radius": 16, "label": "60°", "dx": 9, "dy": 5},
+        {"at": "c", "from": "a", "to": "b", "radius": 17, "label": "60°", "dx": -4, "dy": 5},
+        {"at": "c", "from": "b", "to": "d", "radius": 17, "label": "60°", "dx": 3, "dy": -2},
+        {"at": "c", "from": "d", "to": "e", "radius": 17, "label": "60°", "dx": 7, "dy": 5},
+        {"at": "e", "from": "d", "to": "c", "radius": 17, "label": "60°", "dx": -4, "dy": 5},
+        {"at": "in", "from": {"normal": -1}, "to": 240, "radius": 10.6, "square": true},
+        {"at": "first", "from": {"normal": -1}, "to": "c", "radius": 10, "square": true},
+        {"at": "second", "from": {"normal": -1}, "to": "c", "radius": 10, "square": true},
+        {"at": "peak", "from": {"normal": 1}, "to": 180, "radius": 10, "square": true},
+        {"at": "exit", "from": {"normal": 1}, "to": "d", "radius": 10, "square": true},
+        {"at": "in", "from": "P", "to": {"normal": 1}, "radius": 17, "label": "*θ*_1", "dx": 5, "dy": -3},
+        {"at": "peak", "from": {"normal": 1}, "to": "transmitted", "radius": 16, "label": "*θ*_2", "dx": 0, "dy": 0}
+      ],
+      "guides": [
+        {
+          "from": "in",
+          "to": {"node": "in", "direction": {"reverse": "P"}, "distance": 40},
+          "dash": [3, 2],
+          "strokeWidth": 0.95
+        }
+      ],
+      "media": [
+        {
+          "id": "A",
+          "polygon": ["a", "b", "c"],
+          "fill": "#d8d8d8",
+          "strokeWidth": 1.16,
+          "label": {"text": "A", "dx": 16, "dy": 6}
+        },
+        {
+          "id": "B",
+          "polygon": ["b", "c", "d"],
+          "fill": "white",
+          "strokeWidth": 1.16,
+          "label": {"text": "B", "dx": 0, "dy": 18}
+        },
+        {
+          "id": "C",
+          "polygon": ["c", "d", "e"],
+          "fill": "#e4e4e4",
+          "strokeWidth": 1.16,
+          "label": {"text": "C", "dx": -17, "dy": 6}
+        }
+      ],
+      "annotations": [{"x": 164.7, "y": 29, "text": "공기", "fontSize": 23}]
+    }
+  ]
+}

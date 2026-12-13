@@ -1,0 +1,85 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 222, "height": 174},
+  "description": "2025-SEP-biology1-Q13-F02 · 핵형·염색체 배열 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 109.654,
+      "y": 86.736,
+      "cell": {"rx": 76.183, "strokeWidth": 1.567},
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 4.17,
+          "fill": "white",
+          "x": -17.334,
+          "y": -30.196,
+          "arms": [{"x": -11.87, "y": -3.21, "bend": 0.23}, {"x": 11.89, "y": -3.05, "bend": -0.91}],
+          "neck": 0.27,
+          "centerRadius": 2.06,
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 7.88,
+          "fill": "#303030",
+          "x": -38.714,
+          "y": 8.414,
+          "arms": [{"x": -19.21, "y": -16.31, "bend": -1.22}, {"x": 24.27, "y": -0.32, "bend": -1.01}],
+          "neck": 0.27,
+          "centerRadius": 2.01,
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 5.47,
+          "fill": "white",
+          "x": 4.336,
+          "y": 3.934,
+          "arms": [{"x": -4.25, "y": -17.4, "bend": -0.15}, {"x": -4.16, "y": 24.26, "bend": 0.06}],
+          "neck": 0.27,
+          "centerRadius": 2.01,
+          "id": "C3"
+        },
+        {
+          "kind": "arms",
+          "width": 6.85,
+          "fill": "#c6c6c6",
+          "x": 17.766,
+          "y": -32.556,
+          "arms": [{"x": -12.51, "y": -26.86, "bend": -0.6}, {"x": 10.41, "y": 49.21, "bend": 0.29, "width": 8.47}],
+          "neck": 0.27,
+          "centerRadius": 2.09,
+          "id": "C4"
+        },
+        {
+          "kind": "arms",
+          "width": 7.85,
+          "fill": "#303030",
+          "x": 52.696,
+          "y": -20.876,
+          "arms": [{"x": -9.62, "y": -22.52, "bend": -1.58}, {"x": -6.22, "y": 23.86, "bend": 1.25}],
+          "neck": 0.27,
+          "centerRadius": 2.08,
+          "id": "C5"
+        },
+        {
+          "kind": "arms",
+          "width": 8.03,
+          "fill": "#ccc",
+          "x": 19.586,
+          "y": 41.154,
+          "arms": [{"x": -50.28, "y": 8.29, "bend": 1.16}, {"x": 26.17, "y": -10.13, "bend": 0.32, "width": 6.74}],
+          "neck": 0.27,
+          "centerRadius": 2.09,
+          "id": "C6"
+        }
+      ],
+      "strokeWidth": 1,
+      "fontSize": 26.6
+    }
+  ]
+}

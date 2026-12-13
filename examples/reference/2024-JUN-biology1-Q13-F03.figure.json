@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 147, "height": 108},
+  "description": "2024-JUN-biology1-Q13-F03 · 검사판·검사띠 판독 위치 · 구간 띠와 범위 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "intervalStrip",
+      "x": 0,
+      "y": 0,
+      "unit": 1,
+      "rows": [
+        {
+          "id": "A",
+          "y": 81.14000000000001,
+          "height": 33.7,
+          "start": 8.42,
+          "strokeWidth": 1.27,
+          "bands": [{"end": 134.49, "fill": "white"}]
+        }
+      ],
+      "sites": [
+        {
+          "id": "S1",
+          "row": "A",
+          "at": 34.81,
+          "label": {"text": "I", "dx": 0, "dy": -57.99, "fontSize": 28.15},
+          "arrow": 27.38,
+          "head": 13.29,
+          "strokeWidth": 1.21,
+          "arrowFrom": "top",
+          "reading": {"width": 10.73, "rows": [], "fill": "#b2b2b2"}
+        },
+        {
+          "id": "S2",
+          "row": "A",
+          "at": 71.65,
+          "label": {"text": "II", "dx": 0, "dy": -57.99, "fontSize": 28.15},
+          "arrow": 27.38,
+          "head": 13.29,
+          "strokeWidth": 1.21,
+          "arrowFrom": "top",
+          "reading": {"width": 10.73, "rows": [], "fill": "#b2b2b2"}
+        },
+        {
+          "id": "S3",
+          "row": "A",
+          "at": 108.49,
+          "label": {"text": "III", "dx": 0, "dy": -57.99, "fontSize": 28.15},
+          "arrow": 27.38,
+          "head": 13.29,
+          "strokeWidth": 1.21,
+          "arrowFrom": "top",
+          "reading": {"width": 10.73, "rows": ["A"], "fill": "#b2b2b2"}
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 0.91
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 933, "height": 252},
+  "description": "2027-JUN-biology2-Q11-F01 · 물질 전환·반응식 연결 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "S0",
+          "x": 51.91,
+          "y": 33.71,
+          "width": 83.04,
+          "height": 42.58,
+          "label": {"text": "ㄱ", "dx": 0, "dy": 0, "fontSize": 24.116, "circle": 13.07},
+          "shape": "pill"
+        },
+        {
+          "id": "S1",
+          "x": 51.91,
+          "y": 155.59,
+          "width": 83.04,
+          "height": 42.58,
+          "label": {"text": "ㄴ", "dx": 0, "dy": 0, "fontSize": 24.116, "circle": 13.07},
+          "shape": "pill"
+        },
+        {
+          "id": "S2",
+          "x": 51.91,
+          "y": 222.73,
+          "width": 83.04,
+          "height": 42.58,
+          "label": {"text": "단백질", "dy": 1, "fontSize": 24.84},
+          "shape": "pill"
+        },
+        {
+          "id": "표기0",
+          "x": 287.98,
+          "y": 85,
+          "width": 27.97,
+          "height": 26.92,
+          "label": {"text": "a", "dx": 0, "dy": 0, "fontSize": 20.275, "circle": 12.54},
+          "shape": "text"
+        },
+        {
+          "id": "표기1",
+          "x": 588.59,
+          "y": 85,
+          "width": 27.97,
+          "height": 26.92,
+          "label": {"text": "b", "dx": 0, "dy": 0, "fontSize": 20.052, "circle": 12.54},
+          "shape": "text"
+        },
+        {
+          "id": "포도당",
+          "x": 180.58,
+          "y": 155.45,
+          "width": 68.42,
+          "height": 24.33,
+          "label": {"text": "포도당", "dy": -1, "fontSize": 24.38},
+          "shape": "text"
+        },
+        {
+          "id": "피루브산",
+          "x": 406.11,
+          "y": 155.45,
+          "width": 91.46,
+          "height": 24.33,
+          "label": {"text": "피루브산", "fontSize": 24.84},
+          "shape": "text"
+        },
+        {
+          "id": "아세틸",
+          "x": 588.55,
+          "y": 155.45,
+          "width": 75.4,
+          "height": 50.53,
+          "label": {"text": "아세틸\nCoA", "dy": 1.53, "fontSize": 24.926, "leading": 28.17},
+          "shape": "text"
+        },
+        {
+          "id": "TCA",
+          "x": 729.44,
+          "y": 155.37,
+          "width": 79.82,
+          "height": 79.82,
+          "label": {"text": "TCA\n회로", "fontSize": 24.076, "mathSize": 26.81, "leading": 28.1, "dy": 2.18},
+          "shape": "ellipse"
+        },
+        {
+          "id": "산화",
+          "x": 881.085,
+          "y": 155.37,
+          "width": 79.59,
+          "height": 79.74,
+          "label": {"text": "산화적\n인산화", "leading": 28.27, "dy": -1, "fontSize": 24.38}
+        },
+        {
+          "id": "아미노산",
+          "x": 191.42,
+          "y": 222.99,
+          "width": 91.13,
+          "height": 23.45,
+          "label": {"text": "아미노산", "dy": 1, "fontSize": 24.84},
+          "shape": "text"
+        },
+        {"id": "상단줄", "x": 437.47, "y": 46.96, "width": 0.29, "height": 0.31, "label": {"text": ""}, "shape": "text"},
+        {"id": "첫경로", "x": 287.98, "y": 128.9, "width": 1, "height": 1, "label": {"text": ""}, "shape": "text"}
+      ],
+      "links": [
+        {"id": "e1", "from": "S0", "to": "상단줄", "route": "xFirst", "startGap": 5.75, "arrow": "none"},
+        {"id": "e2", "from": "상단줄", "to": "표기0", "route": "xFirst", "endGap": 0.38},
+        {"id": "e3", "from": "표기0", "to": "첫경로", "startGap": 2.88},
+        {"id": "e4", "from": "상단줄", "to": "표기1", "route": "xFirst", "endGap": 0.38},
+        {"id": "e5", "from": "표기1", "to": "아세틸", "startGap": 2.73, "endGap": 4.74, "entry": "top", "entryOffset": 0},
+        {"id": "e6", "from": "S1", "to": "포도당", "startGap": 4.76, "endGap": 4.13},
+        {
+          "id": "e7",
+          "from": "포도당",
+          "to": "피루브산",
+          "label": {"text": "해당 과정", "dx": 0, "dy": -16.39, "fontSize": 24.721},
+          "startGap": 5.48,
+          "endGap": 4.35
+        },
+        {
+          "id": "e8",
+          "from": "피루브산",
+          "to": "아세틸",
+          "label": {"text": "(가)", "dx": 0.79, "dy": -19.44, "fontSize": 29.819},
+          "startGap": 4.69,
+          "endGap": 1.21
+        },
+        {"id": "e9", "from": "아세틸", "to": "TCA", "startGap": 1.62, "endGap": 4.58},
+        {"id": "e10", "from": "TCA", "to": "산화", "startGap": 5.62, "endGap": 4.45},
+        {"id": "e11", "from": "S2", "to": "아미노산", "startGap": 4.7, "endGap": 3.17},
+        {
+          "id": "e12",
+          "from": "아미노산",
+          "to": "TCA",
+          "route": "xFirst",
+          "startGap": 5.09,
+          "endGap": 3.36,
+          "branches": [{"at": 0.319, "target": "피루브산", "gap": 3.52}, {"at": 0.676, "target": "아세틸", "gap": 7.86}]
+        }
+      ],
+      "strokeWidth": 1.36,
+      "headSize": 11.75,
+      "fontSize": 23
+    }
+  ]
+}

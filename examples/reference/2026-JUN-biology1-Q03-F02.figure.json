@@ -1,0 +1,415 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 192, "height": 216},
+  "description": "2026-JUN-biology1-Q03-F02 · 분열기·방추사 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "세포막 1",
+          "group": "세포 1",
+          "closed": true,
+          "knots": [
+            {"x": 10.93, "y": 80.33, "out": {"x": -0.88, "y": -21.96}, "in": {"x": 0.49, "y": 10.08}},
+            {"x": 43.54, "y": 32.21, "in": {"x": -25.75, "y": 13.5}, "out": {"x": 32.79, "y": -18.02}},
+            {"x": 109.28, "y": 12.72, "in": {"x": -34.04, "y": -5.61}, "out": {"x": 17.74, "y": 1.87}},
+            {"x": 134.97, "y": 60.96, "in": {"x": 5.09, "y": -18.94}, "out": {"x": -2.18, "y": 11.82}},
+            {"x": 97.42, "y": 92.14, "in": {"x": 16.71, "y": -6.52}, "out": {"x": -20.31, "y": 9.77}},
+            {"x": 23.28, "y": 105.87, "in": {"x": 19.35, "y": 17.23}, "out": {"x": -7.94, "y": -6.73}}
+          ],
+          "fill": "#fff",
+          "endFill": "#b9b9b9",
+          "stroke": "#949494",
+          "strokeWidth": 0.86,
+          "radialStart": 0.58,
+          "followContour": true
+        },
+        {
+          "id": "s2",
+          "title": "세포막 2",
+          "group": "세포 2",
+          "closed": true,
+          "knots": [
+            {"x": 36.13, "y": 171.21, "out": {"x": 0.38, "y": -33.09}, "in": {"x": 0.16, "y": 10.06}},
+            {"x": 91.34, "y": 123.46, "in": {"x": -32.81, "y": -1.09}, "out": {"x": 28.05, "y": -0.49}},
+            {"x": 134.74, "y": 154.42, "in": {"x": -4.43, "y": -21.95}, "out": {"x": 4.12, "y": 15.95}},
+            {"x": 109.96, "y": 199.08, "in": {"x": 14.16, "y": -5.04}, "out": {"x": -23.62, "y": 10.03}},
+            {"x": 48.36, "y": 196.08, "in": {"x": 15.97, "y": 9.18}, "out": {"x": -8.85, "y": -5.25}}
+          ],
+          "fill": "#fff",
+          "endFill": "#b5b5b5",
+          "stroke": "#949494",
+          "strokeWidth": 0.86,
+          "radialStart": 0.58,
+          "followContour": true
+        }
+      ],
+      "annotations": [
+        {"x": 168.89, "y": 78.73, "text": "a", "fontSize": 27.29, "box": {"width": 25.17, "height": 25.17, "corner": 12.585}},
+        {"x": 168.86, "y": 145.05, "text": "b", "fontSize": 27.37, "box": {"width": 25.08, "height": 25.08, "corner": 12.54}},
+        {"kind": "line", "x": 124.2, "y": 57.53, "x2": 154.5, "y2": 73.11, "strokeWidth": 0.91},
+        {"kind": "line", "x": 124.25, "y": 167, "x2": 154.54, "y2": 152.03, "strokeWidth": 0.91}
+      ]
+    },
+    {
+      "type": "chromosomeSet",
+      "x": 0,
+      "y": 0,
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 1.08,
+          "fill": "black",
+          "x": 44.68,
+          "y": 62.57,
+          "arms": [{"x": 1.33, "y": -8.26, "bend": -0.35}, {"x": 6.74, "y": -11.15, "bend": 0.56}, {"x": 6.93, "y": -5.6, "bend": -0.29}],
+          "neck": 0.61,
+          "centerRadius": 0.2808,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "left",
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 1.08,
+          "fill": "black",
+          "x": 50.22,
+          "y": 65.28,
+          "arms": [
+            {"x": 10.29, "y": -9.84, "bend": 0.85},
+            {"x": 1.82, "y": -4.11, "bend": 0.63},
+            {"x": -2.69, "y": -4.67, "bend": -0.34}
+          ],
+          "neck": 0.61,
+          "centerRadius": 0.2808,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "left",
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 1.08,
+          "fill": "black",
+          "x": 56.64,
+          "y": 69.51,
+          "arms": [
+            {"x": -5.23, "y": -3.88, "bend": -0.21},
+            {"x": 6.28, "y": -6.19, "bend": 0.19},
+            {"x": 10.07, "y": -1.9, "bend": -0.61}
+          ],
+          "neck": 0.61,
+          "centerRadius": 0.2808,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "left",
+          "id": "C3"
+        },
+        {
+          "kind": "arms",
+          "width": 1.08,
+          "fill": "black",
+          "x": 59.99,
+          "y": 74.04,
+          "arms": [{"x": 4.52, "y": -0.55, "bend": -0.44}, {"x": 4.23, "y": -2.43, "bend": 0.09}, {"x": -3.76, "y": -2.83, "bend": 0.45}],
+          "neck": 0.61,
+          "centerRadius": 0.2808,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "left",
+          "id": "C4"
+        },
+        {
+          "kind": "arms",
+          "width": 1.08,
+          "fill": "black",
+          "x": 59.87,
+          "y": 80.49,
+          "arms": [{"x": 6.54, "y": -4.62, "bend": 0.18}, {"x": 9.61, "y": -1.35, "bend": -0.62}, {"x": -1.26, "y": -5.2, "bend": 0.37}],
+          "neck": 0.61,
+          "centerRadius": 0.2808,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "left",
+          "id": "C5"
+        },
+        {
+          "kind": "arms",
+          "width": 1.08,
+          "fill": "black",
+          "x": 63.96,
+          "y": 83.6,
+          "arms": [
+            {"x": 5.76, "y": -1.87, "bend": 0.03},
+            {"x": 10.16, "y": -2.01, "bend": -0.18},
+            {"x": 13.15, "y": 2.4, "bend": -0.4},
+            {"x": 3.77, "y": 2.65, "bend": 0.12}
+          ],
+          "neck": 0.61,
+          "centerRadius": 0.2808,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "left",
+          "id": "C6"
+        },
+        {
+          "kind": "arms",
+          "width": 1.08,
+          "fill": "black",
+          "x": 80.28,
+          "y": 41.51,
+          "arms": [
+            {"x": -5.44, "y": -0.22, "bend": -0.11},
+            {"x": -14.59, "y": 6.2, "bend": -0.31},
+            {"x": -11.97, "y": 3.1, "bend": 0.54}
+          ],
+          "neck": 0.61,
+          "centerRadius": 0.2808,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "right",
+          "id": "C7"
+        },
+        {
+          "kind": "arms",
+          "width": 1.08,
+          "fill": "black",
+          "x": 83.43,
+          "y": 46.65,
+          "arms": [{"x": -11.17, "y": 3.18, "bend": 0.4}, {"x": -3.69, "y": 3.94, "bend": 0.18}, {"x": 0.53, "y": 5.16, "bend": -0.4}],
+          "neck": 0.61,
+          "centerRadius": 0.2808,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "right",
+          "id": "C8"
+        },
+        {
+          "kind": "arms",
+          "width": 1.08,
+          "fill": "black",
+          "x": 89.83,
+          "y": 54.11,
+          "arms": [{"x": -11.19, "y": 3.71, "bend": 0.36}, {"x": -7.46, "y": 9.51, "bend": -0.91}, {"x": 0.5, "y": 5.89, "bend": 0.26}],
+          "neck": 0.61,
+          "centerRadius": 0.2808,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "right",
+          "id": "C9"
+        },
+        {
+          "kind": "arms",
+          "width": 1.08,
+          "fill": "black",
+          "x": 91.31,
+          "y": 61.9,
+          "arms": [
+            {"x": -7.31, "y": 1.87, "bend": -0.05},
+            {"x": -0.49, "y": 5.81, "bend": 0.15},
+            {"x": -4.86, "y": -6.84, "bend": -0.49}
+          ],
+          "neck": 0.61,
+          "centerRadius": 0.2808,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "right",
+          "id": "C10"
+        },
+        {
+          "kind": "arms",
+          "width": 1.08,
+          "fill": "black",
+          "x": 94.77,
+          "y": 67.61,
+          "arms": [
+            {"x": -3.41, "y": -5.35, "bend": 0.3},
+            {"x": -8.33, "y": 6.9, "bend": -0.65},
+            {"x": -4.14, "y": 9.03, "bend": 0.89},
+            {"x": 1.12, "y": 6.38, "bend": 0.82}
+          ],
+          "neck": 0.61,
+          "centerRadius": 0.2808,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "right",
+          "id": "C11"
+        }
+      ],
+      "strokeWidth": 0.94,
+      "fontSize": 26.6,
+      "spindle": {
+        "left": {"x": 38.48, "y": 80.59, "size": 13, "style": "rays"},
+        "right": {"x": 104.72, "y": 44.17, "size": 11.19, "style": "rays"},
+        "curvature": 0.41,
+        "strokeWidth": 0.85,
+        "stroke": "#a8a8a8"
+      }
+    },
+    {
+      "type": "chromosomeSet",
+      "x": 0,
+      "y": 0,
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 1.0184,
+          "fill": "black",
+          "x": 72.4719,
+          "y": 150.858,
+          "arms": [{"x": -2.6559, "y": -6.0956, "bend": 0.09132}, {"x": -8.5004, "y": -0.936, "bend": -0.7077300000000001}],
+          "neck": 0.65,
+          "centerRadius": 0.2648,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 1.4592,
+          "fill": "black",
+          "x": 74.3744,
+          "y": 153.6508,
+          "arms": [
+            {"x": 8.1427, "y": -14.2839, "bend": 2.9678999999999998},
+            {"x": 7.4578, "y": -9.2385, "bend": 0.24352000000000001},
+            {"x": -9.2385, "y": -0.2511, "bend": 0.27396},
+            {"x": -9.2461, "y": 1.8797, "bend": 0.18264}
+          ],
+          "neck": 0.65,
+          "centerRadius": 0.3794,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 1.3148,
+          "fill": "black",
+          "x": 78.9633,
+          "y": 157.1591,
+          "arms": [
+            {"x": -4.7639, "y": -4.4367, "bend": -0.09132},
+            {"x": 6.7957, "y": -10.7454, "bend": -1.39263},
+            {"x": -16.7268, "y": 3.1809, "bend": 0.31962},
+            {"x": 2.0394, "y": 4.6344, "bend": -0.41094}
+          ],
+          "neck": 0.65,
+          "centerRadius": 0.3418,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C3"
+        },
+        {
+          "kind": "arms",
+          "width": 1.3908,
+          "fill": "black",
+          "x": 84.0619,
+          "y": 163.7037,
+          "arms": [
+            {"x": -11.9629, "y": -1.8949, "bend": -0.61641},
+            {"x": 5.327, "y": -9.3071, "bend": 2.00143},
+            {"x": -8.4775, "y": 3.0668, "bend": 0.03805},
+            {"x": 7.7318, "y": 2.1155, "bend": -0.73817}
+          ],
+          "neck": 0.65,
+          "centerRadius": 0.3616,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C4"
+        },
+        {
+          "kind": "arms",
+          "width": 1.3528,
+          "fill": "black",
+          "x": 86.1243,
+          "y": 166.9075,
+          "arms": [
+            {"x": 15.3874, "y": -7.0773, "bend": -2.32866},
+            {"x": 2.2069, "y": 1.6057, "bend": 1.07301},
+            {"x": -7.0393, "y": 6.1945, "bend": -2.03948},
+            {"x": 13.3022, "y": 5.1519, "bend": -1.04257}
+          ],
+          "neck": 0.65,
+          "centerRadius": 0.3517,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C5"
+        },
+        {
+          "kind": "arms",
+          "width": 1.3604,
+          "fill": "black",
+          "x": 91.9687,
+          "y": 171.9072,
+          "arms": [
+            {"x": -6.9935, "y": 1.2937, "bend": -0.94364},
+            {"x": 9.5506, "y": -6.3391, "bend": -0.65446},
+            {"x": -13.0739, "y": 7.9221, "bend": 0.42616000000000004},
+            {"x": -4.566, "y": 9.0788, "bend": -0.32723}
+          ],
+          "neck": 0.65,
+          "centerRadius": 0.3537,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C6"
+        },
+        {
+          "kind": "arms",
+          "width": 1.2691999999999999,
+          "fill": "black",
+          "x": 92.9504,
+          "y": 175.9405,
+          "arms": [
+            {"x": -2.2525, "y": 7.7394, "bend": -0.36528},
+            {"x": 1.4079, "y": 3.1049, "bend": 0.015220000000000001},
+            {"x": 16.2398, "y": -1.9101, "bend": -0.7077300000000001},
+            {"x": -0.8066, "y": -4.8323, "bend": 0.35767}
+          ],
+          "neck": 0.65,
+          "centerRadius": 0.33,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C7"
+        },
+        {
+          "kind": "arms",
+          "width": 1.0336,
+          "fill": "black",
+          "x": 95.6139,
+          "y": 178.3377,
+          "arms": [{"x": 2.2906, "y": 6.674, "bend": 0.25113}, {"x": 4.2616, "y": 4.9769, "bend": 0.60119}],
+          "neck": 0.65,
+          "centerRadius": 0.2687,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C8"
+        }
+      ],
+      "strokeWidth": 0.94,
+      "fontSize": 26.6,
+      "spindle": {
+        "left": {"x": 58.4086, "y": 178.9465, "size": 9.87, "style": "rays"},
+        "right": {"x": 110.1871, "y": 146.7486, "size": 12.55, "style": "rays"},
+        "curvature": 0.45,
+        "strokeWidth": 0.91,
+        "stroke": "#a2a2a2"
+      }
+    }
+  ]
+}

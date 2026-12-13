@@ -1,0 +1,241 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 372, "height": 132},
+  "description": "2025-CSAT-biology1-Q16-F01 · 전후 상태·단계열 · 식생의 천이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "naturalSymbols",
+      "name": "수목 종류와 수관",
+      "x": 0,
+      "y": 0,
+      "items": [
+        {
+          "id": "S1",
+          "kind": "conifer",
+          "x": 31.05,
+          "y": 50.935,
+          "width": 39.88,
+          "height": 77.31,
+          "group": "침엽수림",
+          "seed": 52,
+          "crown": 0.65
+        },
+        {
+          "id": "S2",
+          "kind": "conifer",
+          "x": 84.68,
+          "y": 50.935,
+          "width": 39.88,
+          "height": 77.31,
+          "group": "침엽수림",
+          "seed": 53,
+          "crown": 0.65
+        },
+        {
+          "id": "S3",
+          "kind": "conifer",
+          "x": 58.67,
+          "y": 57.24,
+          "width": 39.88,
+          "height": 64.7,
+          "group": "침엽수림",
+          "seed": 54,
+          "crown": 0.65
+        },
+        {
+          "id": "S4",
+          "kind": "broadleaf",
+          "x": 44.2,
+          "y": 77.61,
+          "width": 14.15,
+          "height": 23.96,
+          "group": "침엽수림",
+          "seed": 55,
+          "crown": 0.61
+        },
+        {
+          "id": "S5",
+          "kind": "broadleaf",
+          "x": 72.9,
+          "y": 77.61,
+          "width": 14.15,
+          "height": 23.96,
+          "group": "침엽수림",
+          "seed": 56,
+          "crown": 0.61
+        },
+        {
+          "id": "S6",
+          "kind": "conifer",
+          "x": 158.04,
+          "y": 50.935,
+          "width": 39.88,
+          "height": 77.31,
+          "group": "혼합림",
+          "seed": 52,
+          "crown": 0.65
+        },
+        {
+          "id": "S7",
+          "kind": "conifer",
+          "x": 211.67,
+          "y": 50.935,
+          "width": 39.88,
+          "height": 77.31,
+          "group": "혼합림",
+          "seed": 53,
+          "crown": 0.65
+        },
+        {
+          "id": "S8",
+          "kind": "broadleaf",
+          "x": 185.66,
+          "y": 50.935,
+          "width": 43.22,
+          "height": 77.31,
+          "group": "혼합림",
+          "seed": 54,
+          "crown": 0.61
+        },
+        {
+          "id": "S9",
+          "kind": "broadleaf",
+          "x": 171.19,
+          "y": 77.61,
+          "width": 14.15,
+          "height": 23.96,
+          "group": "혼합림",
+          "seed": 55,
+          "crown": 0.61
+        },
+        {
+          "id": "S10",
+          "kind": "broadleaf",
+          "x": 199.89,
+          "y": 77.61,
+          "width": 14.15,
+          "height": 23.96,
+          "group": "혼합림",
+          "seed": 56,
+          "crown": 0.61
+        },
+        {
+          "id": "S11",
+          "kind": "broadleaf",
+          "x": 284.91,
+          "y": 50.935,
+          "width": 43.22,
+          "height": 77.31,
+          "group": "활엽수림",
+          "seed": 52,
+          "crown": 0.61
+        },
+        {
+          "id": "S12",
+          "kind": "broadleaf",
+          "x": 338.54,
+          "y": 50.935,
+          "width": 43.22,
+          "height": 77.31,
+          "group": "활엽수림",
+          "seed": 53,
+          "crown": 0.61
+        },
+        {
+          "id": "S13",
+          "kind": "broadleaf",
+          "x": 312.53,
+          "y": 59.585,
+          "width": 43.22,
+          "height": 60.01,
+          "group": "활엽수림",
+          "seed": 54,
+          "crown": 0.61
+        },
+        {
+          "id": "S14",
+          "kind": "broadleaf",
+          "x": 298.06,
+          "y": 77.61,
+          "width": 14.15,
+          "height": 23.96,
+          "group": "활엽수림",
+          "seed": 55,
+          "crown": 0.61
+        },
+        {
+          "id": "S15",
+          "kind": "broadleaf",
+          "x": 326.76,
+          "y": 77.61,
+          "width": 14.15,
+          "height": 23.96,
+          "group": "활엽수림",
+          "seed": 56,
+          "crown": 0.61
+        }
+      ]
+    },
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "침엽수림",
+          "x": 57.03,
+          "y": 106.25,
+          "width": 91.3,
+          "height": 33.32,
+          "label": {"text": "A", "fontSize": 31.428},
+          "strokeWidth": 1.33
+        },
+        {
+          "id": "혼합림",
+          "x": 184.02,
+          "y": 106.25,
+          "width": 91.3,
+          "height": 33.32,
+          "label": {"text": "혼합림", "fontSize": 25.25},
+          "strokeWidth": 1.33
+        },
+        {
+          "id": "활엽수림",
+          "x": 310.89,
+          "y": 106.25,
+          "width": 91.3,
+          "height": 33.32,
+          "label": {"text": "B", "fontSize": 30.555},
+          "strokeWidth": 1.33
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "침엽수림",
+          "to": "혼합림",
+          "startGap": 4.02,
+          "endGap": 4.55,
+          "strokeWidth": 1.51,
+          "headSize": 11.53,
+          "headWidth": 8.55
+        },
+        {
+          "id": "e2",
+          "from": "혼합림",
+          "to": "활엽수림",
+          "startGap": 4.02,
+          "endGap": 4.55,
+          "strokeWidth": 1.51,
+          "headSize": 11.53,
+          "headWidth": 8.55
+        }
+      ],
+      "strokeWidth": 1.19,
+      "headSize": 11.48,
+      "fontSize": 23
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 555, "height": 267},
+  "description": "2026-CSAT-earth2-Q03-F01 · 파형·주기 곡선 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 100.04,
+      "y": 162.66,
+      "xAxis": {
+        "max": 24,
+        "unit": 17.9,
+        "ticks": [
+          {"at": 0, "label": {"text": "0", "dy": 17.51}, "length": 0, "side": "positive"},
+          {"at": 4, "label": {"text": "4", "dy": 17.51}, "length": 7.4, "side": "positive"},
+          {"at": 8, "label": {"text": "8", "dy": 17.51}, "length": 7.4, "side": "positive"},
+          {"at": 12, "label": {"text": "12", "dy": 17.51}, "length": 7.4, "side": "positive"},
+          {"at": 16, "label": {"text": "16", "dy": 17.51}, "length": 7.4, "side": "positive"},
+          {"at": 20, "label": {"text": "20", "dy": 17.51}, "length": 7.4, "side": "positive"},
+          {"at": 24, "label": {"text": "24", "dy": 17.51}, "length": 0, "side": "positive"}
+        ]
+      },
+      "yAxis": {
+        "max": 4,
+        "unit": 35.08,
+        "min": -1,
+        "ticks": [
+          {"at": -1, "label": {"text": "−1", "dx": -25.89}, "length": 0, "side": "positive"},
+          {"at": 0, "label": {"text": "0", "dx": -16.35}, "length": 7.3, "side": "positive"},
+          {"at": 1, "label": {"text": "1", "dx": -16.35}, "length": 7.3, "side": "positive"},
+          {"at": 2, "label": {"text": "2", "dx": -16.35}, "length": 7.3, "side": "positive"},
+          {"at": 3, "label": {"text": "3", "dx": -16.35}, "length": 7.3, "side": "positive"},
+          {"at": 4, "label": {"text": "4", "dx": -16.35}, "length": 0, "side": "positive"}
+        ]
+      },
+      "series": [
+        {
+          "id": "A",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.0, "y": 0.7326112, "out": {"x": 0.041341, "y": -0.09618}},
+            {
+              "x": 2.0335196,
+              "y": -0.0877993,
+              "in": {"x": -0.801397, "y": -0.038911},
+              "out": {"x": 2.288212, "y": 0.059521},
+              "smooth": true
+            },
+            {
+              "x": 8.2592179,
+              "y": 3.2941847,
+              "in": {"x": -2.370335, "y": -0.020867},
+              "out": {"x": 2.542179, "y": -0.082896},
+              "smooth": true
+            },
+            {
+              "x": 14.5385475,
+              "y": -0.0076967,
+              "in": {"x": -2.404804, "y": 0.003677},
+              "out": {"x": 2.059832, "y": 0.002452},
+              "smooth": true
+            },
+            {
+              "x": 20.7603352,
+              "y": 3.3791334,
+              "in": {"x": -2.396592, "y": 2.9e-05},
+              "out": {"x": 0.856369, "y": -0.020182},
+              "smooth": true
+            },
+            {"x": 23.9938547, "y": 1.6174458, "in": {"x": -1.41257, "y": 1.295296}}
+          ],
+          "strokeWidth": 2.31,
+          "label": {"text": "A", "dx": -27.13, "dy": -36.23, "fontSize": 26.31, "leader": true},
+          "labelAt": 0.325
+        },
+        {
+          "id": "B",
+          "kind": "curve",
+          "knots": [
+            {"x": -0.0022346, "y": 2.2192132, "out": {"x": 0.533184, "y": 0.054162}},
+            {
+              "x": 1.9039106,
+              "y": 2.3309578,
+              "in": {"x": -0.714972, "y": 0.005587},
+              "out": {"x": 3.753631, "y": 0.016733},
+              "smooth": true
+            },
+            {
+              "x": 14.3949721,
+              "y": 0.5173888,
+              "in": {"x": -4.100056, "y": 0.072406},
+              "out": {"x": 3.121508, "y": 0.047349},
+              "smooth": true
+            },
+            {"x": 23.9888268, "y": 2.0441847, "in": {"x": -3.503687, "y": -0.590992}}
+          ],
+          "strokeWidth": 2.43,
+          "dash": [6.59, 4.39],
+          "label": {"text": "B", "dx": -24.13, "dy": 32.33, "fontSize": 26.57, "leader": true},
+          "labelAt": 0.52
+        }
+      ],
+      "grid": {"left": 0, "right": 24, "bottom": -1, "top": 4, "rows": [], "columns": [12], "strokeWidth": 1.04},
+      "frame": true,
+      "annotations": [
+        {"x": -69.36, "y": -119.97, "text": "해", "fontSize": 22.22},
+        {"x": -69.36, "y": -95.97, "text": "수", "fontSize": 22.22},
+        {"x": -69.36, "y": -71.97, "text": "면", "fontSize": 22.22},
+        {"x": -69.36, "y": -38.29, "text": "높", "fontSize": 22.35},
+        {"x": -69.36, "y": -14.29, "text": "이", "fontSize": 22.35},
+        {"x": -69.15, "y": 13.75, "text": "(m)", "fontSize": 26.4},
+        {"x": 213.79, "y": 79.57, "text": "시간(시)", "fontSize": 23.52}
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

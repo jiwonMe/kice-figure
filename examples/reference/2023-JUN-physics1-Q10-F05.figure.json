@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 354, "height": 159},
+  "description": "2023-JUN-physics1-Q10-F05 · 파형·주기 곡선 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 60.5,
+      "y": 87.42,
+      "xAxis": {
+        "max": 4.287,
+        "unit": 64.92,
+        "ticks": [
+          {"at": 0.5, "length": 17.24},
+          {"at": 1, "label": {"text": "1", "dx": 3.5, "dy": 20.51, "haloWidth": 4.75}, "length": 17.24},
+          {"at": 1.5, "length": 17.24},
+          {"at": 2, "label": {"text": "2", "dx": -3.5, "dy": 20.51, "haloWidth": 4.75}, "length": 17.24},
+          {"at": 2.5, "length": 17.24},
+          {"at": 3, "label": {"text": "3", "dx": 3.5, "dy": 20.51, "haloWidth": 4.75}, "length": 17.24}
+        ],
+        "title": {"text": "*t* (s)", "dx": -23.98, "dy": 21.18, "fontSize": 27.08}
+      },
+      "yAxis": {"max": 1.547, "unit": 48.5, "min": -1.285, "title": {"text": "변위", "dx": -30.38, "dy": 10.88, "fontSize": 22.54}},
+      "series": [
+        {
+          "id": "wave",
+          "kind": "wave",
+          "start": 0,
+          "end": 3.31,
+          "amplitude": 1,
+          "period": 2,
+          "crest": -0.5,
+          "strokeWidth": 2.39
+        }
+      ],
+      "origin": {"text": "0", "dx": -12.9, "dy": 1.13},
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

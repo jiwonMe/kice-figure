@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 285, "height": 279},
+  "description": "2025-SEP-physics1-Q15-F02 · 가열·하중·고정 조건 변화 · 용기 안의 상태",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 84.2,
+          "y": 52.2,
+          "width": 93.1,
+          "height": 129.6,
+          "chambers": [{"text": ""}, {"text": "*T*_0", "dy": -3, "particles": 8}],
+          "open": "top",
+          "wall": 5.3,
+          "dividers": [{"kind": "piston", "at": 0.229938, "thickness": 5.7}],
+          "id": "A"
+        }
+      ],
+      "annotations": [
+        {"x": 234, "y": 60, "text": "모래를", "fontSize": 23},
+        {"x": 234, "y": 89, "text": "올림", "fontSize": 23},
+        {"kind": "arrow", "x": 201, "y": 114, "x2": 267, "y2": 114, "strokeWidth": 2.4, "headLength": 15, "headWidth": 12},
+        {"x": 234, "y": 252, "text": "(나)", "fontSize": 28}
+      ],
+      "callouts": [{"x": 122, "y": 23, "text": "피스톤", "fontSize": 22.6, "targets": [{"vessel": "A", "divider": 0, "along": 0.53}]}]
+    }
+  ]
+}

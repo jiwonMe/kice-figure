@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 333, "height": 399},
+  "description": "2023-SEP-chem2-Q20-F01 · 피스톤 실린더의 조성·부피 · 용기 안의 상태",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 111.6,
+          "y": 59.5,
+          "width": 169.7,
+          "height": 225.4,
+          "chambers": [{"text": "*P* atm"}, {"text": "A(*g*) 1 mol\nB(*g*) 1 mol", "dy": 4, "lineHeight": 34}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.432564, "thickness": 9, "label": {"text": "피스톤", "along": 0.09, "dx": -44, "dy": -31}}],
+          "caption": "(가)",
+          "captionGap": 86.9,
+          "id": "A"
+        }
+      ]
+    }
+  ]
+}

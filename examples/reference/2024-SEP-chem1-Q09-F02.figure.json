@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 453, "height": 246},
+  "description": "2024-SEP-chem1-Q09-F02 · 구간별 직선·운동 그래프 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 166.48,
+      "y": 195.29,
+      "xAxis": {"max": 268.97, "unit": 1, "title": {"text": "넣어 준 금속의 양(mol)", "dx": -126.87, "dy": 21.86, "fontSize": 23.41}},
+      "yAxis": {
+        "max": 180.04,
+        "unit": 1,
+        "ticks": [
+          {"at": 62.74, "label": {"text": "3*N*", "dx": -20.21}, "length": 0},
+          {"at": 31.56, "label": {"text": "*x*", "dx": -13.84}, "length": 0}
+        ],
+        "breakAt": 15.08,
+        "breakSize": 13.11
+      },
+      "series": [
+        {
+          "id": "I",
+          "kind": "curve",
+          "knots": [{"x": 0, "y": 62.74}, {"x": 138.21, "y": 155.93}, {"x": 242.72, "y": 155.93}],
+          "strokeWidth": 2.71,
+          "label": {"text": "Ⅰ", "dx": 16.28},
+          "stroke": "#656565"
+        },
+        {
+          "id": "II",
+          "kind": "curve",
+          "knots": [{"x": 0, "y": 62.74}, {"x": 46.4, "y": 31.56, "yGuide": {}}, {"x": 242.72, "y": 31.56}],
+          "strokeWidth": 2.72,
+          "label": {"text": "Ⅱ", "dx": 16.45}
+        }
+      ],
+      "origin": {"text": "0", "dx": -13.13, "dy": 15.95},
+      "annotations": [{"x": -80.4, "y": -156.27, "text": "전체 양이온의\n양(mol)", "fontSize": 23.57}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

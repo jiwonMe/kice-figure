@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 285, "height": 246},
+  "description": "2025-SEP-physics2-Q11-F03 · 파형·주기 곡선 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 98.39,
+      "y": 160.88,
+      "xAxis": {"max": 2.39, "unit": 73.94, "title": {"text": "시간", "dx": -20.44, "dy": 18.77, "fontSize": 23.31}},
+      "yAxis": {
+        "max": 1.9773575,
+        "unit": 75.08,
+        "ticks": [{"at": 1, "label": {"text": "*I*_2", "dx": -13.21, "dy": -2.42}, "length": 0}],
+        "breakAt": 0.319,
+        "breakSize": 11.7
+      },
+      "series": [
+        {
+          "id": "current",
+          "kind": "wave",
+          "start": 0,
+          "end": 2.094,
+          "amplitude": 0.45831113478955776,
+          "period": 1,
+          "crest": 0.25,
+          "offset": 1,
+          "strokeWidth": 2.29
+        }
+      ],
+      "origin": {"text": "0", "dx": -11.13, "dy": 9.36},
+      "grid": {"left": 0, "right": 2.194, "bottom": 0, "top": 1, "rows": [1], "columns": [], "strokeWidth": 1, "dash": [4.24, 3.02]},
+      "annotations": [
+        {"x": -41.42, "y": -124.85, "text": "전류의\n세기", "fontSize": 23.08},
+        {"x": 82.21, "y": 57.44, "text": "(다)", "fontSize": 29.11}
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

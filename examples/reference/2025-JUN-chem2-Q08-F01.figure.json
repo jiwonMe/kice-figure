@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 639, "height": 288},
+  "description": "2025-JUN-chem2-Q08-F01 · 압력계·플라스크 · 세 개의 U자관과 공통 플라스크",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "manometer",
+      "x": 0,
+      "y": 0,
+      "tubes": [
+        {
+          "id": "U",
+          "x": 57.305,
+          "y": 176.51,
+          "span": 90.51,
+          "drop": 45.71,
+          "bore": 6.52,
+          "left": {"height": 164.55, "level": 113.7, "end": "cap"},
+          "right": {"height": 150.82, "level": 41.98, "link": {"flask": "X", "offset": -5.46, "bend": 11.49, "at": 0.5, "valve": "clamp"}},
+          "label": {"text": "수은", "dx": 39.385, "dy": 37.41, "fontSize": 23.83},
+          "strokeWidth": 0.92,
+          "coupled": true
+        },
+        {
+          "id": "V",
+          "x": 304.345,
+          "y": 176.51,
+          "span": 90.63,
+          "drop": 45.71,
+          "bore": 6.52,
+          "left": {"height": 150.82, "level": 124.55, "link": {"flask": "X", "offset": 5.46, "bend": 11.49, "at": 0.5, "valve": "clamp"}},
+          "right": {"height": 150.82, "level": 16.03, "link": {"flask": "Y", "offset": -5.46, "bend": 11.49, "at": 0.5, "valve": "clamp"}},
+          "label": {"text": "수은", "dx": 37.085, "dy": 37.46, "fontSize": 23.83},
+          "strokeWidth": 0.92,
+          "coupled": true
+        },
+        {
+          "id": "W",
+          "x": 550.625,
+          "y": 176.51,
+          "span": 90.49,
+          "drop": 45.71,
+          "bore": 6.52,
+          "left": {"height": 150.82, "level": 15.16, "link": {"flask": "Y", "offset": 5.46, "bend": 11.49, "at": 0.5, "valve": "clamp"}},
+          "right": {"height": 136.45, "level": 59.89, "end": "open"},
+          "label": {"text": "수은", "dx": 36.505, "dy": 37.41, "fontSize": 23.83},
+          "strokeWidth": 0.92,
+          "coupled": true
+        }
+      ],
+      "flasks": [
+        {
+          "id": "X",
+          "kind": "bulb",
+          "x": 180.78,
+          "y": 180.39,
+          "width": 96.64,
+          "neck": 72.16,
+          "neckWidth": 24.7398,
+          "level": 0.3894,
+          "gas": {"text": "X (*g*)", "dx": 0, "dy": 7.435, "fontSize": 27.64},
+          "liquid": {"text": "X (*l*)", "dx": 0, "dy": -2.815, "fontSize": 27.64},
+          "strokeWidth": 1.21
+        },
+        {
+          "id": "Y",
+          "kind": "bulb",
+          "x": 427.56,
+          "y": 180.39,
+          "width": 96.64,
+          "neck": 72.16,
+          "neckWidth": 24.7398,
+          "level": 0.3894,
+          "gas": {"text": "Y (*g*)", "dx": 0, "dy": 7.435, "fontSize": 27.64},
+          "liquid": {"text": "Y (*l*)", "dx": 0, "dy": -2.815, "fontSize": 27.64},
+          "strokeWidth": 1.21
+        }
+      ],
+      "guides": [
+        {
+          "from": {"tube": "U", "at": "bottom", "dx": -0.365, "dy": -3.88},
+          "to": {"tube": "U", "at": "bottom", "dx": 25.415, "dy": 22.17},
+          "strokeWidth": 0.91
+        },
+        {
+          "from": {"tube": "V", "at": "bottom", "dx": -1.895, "dy": -3.89},
+          "to": {"tube": "V", "at": "bottom", "dx": 24.075, "dy": 22.22},
+          "strokeWidth": 0.91
+        },
+        {
+          "from": {"tube": "W", "at": "bottom", "dx": -2.015, "dy": -3.91},
+          "to": {"tube": "W", "at": "bottom", "dx": 22.615, "dy": 22.21},
+          "strokeWidth": 0.91
+        },
+        {
+          "from": {"tube": "U", "at": "left", "dx": 2.99},
+          "to": {"tube": "U", "at": "right", "dx": -3.35},
+          "dash": [4.46, 3.15],
+          "strokeWidth": 0.99,
+          "kind": "dimension",
+          "axis": "y",
+          "baseline": 24.27,
+          "label": "400 mm",
+          "dx": 32.52,
+          "dy": 0.35,
+          "fontSize": 24.25,
+          "headSize": 11.68,
+          "extension": 7,
+          "gap": 21.21
+        },
+        {
+          "from": {"tube": "V", "at": "left", "dx": 3.33},
+          "to": {"tube": "V", "at": "right", "dx": -3.02},
+          "dash": [4.46, 3.15],
+          "strokeWidth": 0.99,
+          "kind": "dimension",
+          "axis": "y",
+          "baseline": 339.26,
+          "label": "*h*_1 mm",
+          "dx": -28.9,
+          "dy": -2.38,
+          "fontSize": 24.91,
+          "headSize": 11.48,
+          "extension": 7,
+          "gap": 20.42
+        },
+        {
+          "from": {"tube": "W", "at": "right", "dx": -3.51},
+          "to": {"tube": "W", "at": "left", "dx": 3.35},
+          "dash": [4.46, 3.15],
+          "strokeWidth": 0.99,
+          "kind": "dimension",
+          "axis": "y",
+          "baseline": 582.44,
+          "label": "*h*_2 mm",
+          "dx": -25.26,
+          "dy": -2.525,
+          "fontSize": 24.51,
+          "headSize": 11.4,
+          "extension": 10.66,
+          "gap": 22.82
+        },
+        {
+          "from": {"tube": "U", "at": "leftEnd", "dx": 0.3, "dy": 31.9},
+          "to": {"tube": "U", "at": "leftEnd", "dx": 18.49, "dy": 13.05},
+          "strokeWidth": 0.93
+        }
+      ],
+      "fontSize": 26.82,
+      "strokeWidth": 0.92,
+      "annotations": [
+        {"x": 55.72, "y": 23.64, "text": "진공", "fontSize": 23.63},
+        {"x": 596.02, "y": 24.67, "text": "대기압", "fontSize": 23.45}
+      ]
+    }
+  ]
+}

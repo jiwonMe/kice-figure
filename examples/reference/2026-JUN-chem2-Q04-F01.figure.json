@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 546, "height": 378},
+  "description": "2026-JUN-chem2-Q04-F01 · 에너지 준위·전이 · 연결된 준위와 전이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "energyLevels",
+      "x": 85.5,
+      "y": 9.9,
+      "width": 450.7,
+      "height": 359.4,
+      "levels": [
+        {
+          "id": "C",
+          "y": 53.8,
+          "state": {"text": "3C(*s*,  흑연) + 4H_2(*g*) + 5O_2(*g*)", "dx": -258, "dy": -21, "fontSize": 25.7},
+          "start": 12.9
+        },
+        {
+          "id": "CO",
+          "y": 190,
+          "state": {"text": "3CO_2(*g*) + 4H_2(*g*) + 2O_2(*g*)", "dx": -277, "dy": -21, "fontSize": 27.5},
+          "start": 12.9
+        },
+        {
+          "id": "gas",
+          "y": 268.7,
+          "state": {"text": "3CO_2(*g*) + 4H_2O(*g*)", "dx": -317, "dy": -21, "fontSize": 27.5},
+          "start": 12.9
+        },
+        {
+          "id": "liq",
+          "y": 336.1,
+          "state": {"text": "3CO_2(*g*) + 4H_2O(*l*)", "dx": -318, "dy": -21, "fontSize": 27.5},
+          "start": 12.9
+        }
+      ],
+      "transitions": [
+        {
+          "id": "*a*",
+          "from": "CO",
+          "to": "C",
+          "x": 367.6,
+          "label": {"text": "Δ*H*\n=*a* kJ", "dx": 42, "dy": 0},
+          "headSize": 13,
+          "strokeWidth": 1.55
+        },
+        {
+          "id": "*b*",
+          "from": "gas",
+          "to": "CO",
+          "x": 367.6,
+          "label": {"text": "Δ*H*\n=*b* kJ", "dx": 42, "dy": 0},
+          "headSize": 13,
+          "strokeWidth": 1.55
+        },
+        {
+          "id": "*c*",
+          "from": "liq",
+          "to": "gas",
+          "x": 367.6,
+          "label": {"text": "Δ*H*\n=*c* kJ", "dx": 42, "dy": 0},
+          "headSize": 13,
+          "strokeWidth": 1.55
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 2.1,
+      "title": {"text": "엔탈피\n(kJ)", "dx": -42, "dy": 27.6, "fontSize": 23.4},
+      "axisWidth": 1.1,
+      "breaks": [
+        {"x": -6.5, "y": 123.2, "width": 13, "cycles": 1, "amplitude": 1.75, "gap": 4.5},
+        {"x": -6.5, "y": 230.4, "width": 13, "cycles": 1, "amplitude": 1.75, "gap": 4.5},
+        {"x": 361.2, "y": 123.2, "width": 13, "cycles": 1, "amplitude": 1.75, "gap": 4.5},
+        {"x": 361.2, "y": 230.4, "width": 13, "cycles": 1, "amplitude": 1.75, "gap": 4.5}
+      ]
+    }
+  ]
+}

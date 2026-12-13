@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 297, "height": 378},
+  "description": "2026-JUN-physics2-Q07-F01 · 대전체·도체구 접촉과 분리 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "천장",
+          "kind": "ceiling",
+          "x": 193.025,
+          "y": 21.55,
+          "width": 128.13,
+          "height": 12.25,
+          "fill": "fade",
+          "strokeWidth": 0.96
+        },
+        {
+          "kind": "chargingRod",
+          "id": "막대",
+          "x": 66.59,
+          "y": 274.14,
+          "width": 132.47,
+          "height": 13.07,
+          "angle": 76.95,
+          "charge": {"sign": "negative", "count": 14, "size": 12.87, "spacing": 13.47, "strokeWidth": 1.03, "tip": true},
+          "fill": "#cbcbcb"
+        }
+      ],
+      "annotations": [
+        {"x": 66.83, "y": 297.43, "text": "막대", "fontSize": 22.64},
+        {"x": 147.9, "y": 347.71, "text": "(가)", "fontSize": 29.35}
+      ],
+      "strokeWidth": 1.02,
+      "fontSize": 26.34
+    },
+    {
+      "type": "pendulum",
+      "x": 193.03,
+      "y": 21.55,
+      "length": 138.8,
+      "radius": 12.54,
+      "positions": [
+        {
+          "id": "A",
+          "angle": -18.84,
+          "label": {"text": "금속구", "dx": -42.09, "dy": -74.82, "fontSize": 22.91, "leader": true},
+          "fill": "#e5e5e5",
+          "strokeWidth": 0.96
+        },
+        {"id": "B", "angle": 0, "ghost": true, "strokeWidth": 0.96}
+      ],
+      "arc": {"from": "B", "to": "A", "strokeWidth": 1.21, "offset": 25.3, "arrow": true, "headSize": 12.56},
+      "fontSize": 26.41,
+      "strokeWidth": 1.02
+    }
+  ]
+}

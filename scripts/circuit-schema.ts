@@ -1,31 +1,8 @@
+import {id, number, positive, count, fraction, flag, object, position, label, annotations} from "./diagram-schema.js";
 import {extraSchemas as apparatus} from "./circuit-apparatus-schema.js";
 import {extraSchemas as photo} from "./circuit-photo-schema.js";
 import {extraSchemas as semiconductor} from "./circuit-semiconductor-schema.js";
 
-const id = {type: "string", pattern: "\\S"};
-const number = {type: "number"};
-const positive = {type: "number", exclusiveMinimum: 0};
-const count = {type: "integer", minimum: 1, maximum: 256};
-const fraction = {type: "number", minimum: 0, maximum: 1};
-const flag = {type: "boolean"};
-const object = (properties: Record<string, unknown>, required: string[] = []) => ({
-  type: "object",
-  additionalProperties: false,
-  properties,
-  ...(required.length ? {required} : {})
-});
-const position = {x: number, y: number};
-const label = {
-  text: {type: "string"},
-  fontSize: positive,
-  font: id,
-  italic: flag,
-  align: {enum: ["left", "center", "right"]},
-  fill: id,
-  haloWidth: positive,
-  stroke: id,
-  strokeWidth: positive
-};
 const route = {
   oneOf: [
     object({mode: {enum: ["horizontalFirst", "verticalFirst"]}}, ["mode"]),
@@ -148,38 +125,7 @@ export const circuitSchema = object(
     nodes: {type: "array", items: object({id, ...position, dot: positive, contact: positive}, ["id", "x", "y"])},
     wires: {type: "array", items: object(wire, ["id", "from", "to"])},
     components: {type: "array", items: {oneOf: components}},
-    annotations: {
-      type: "array",
-      items: {
-        oneOf: [
-          object(
-            {
-              kind: {const: "line"},
-              ...position,
-              x2: number,
-              y2: number,
-              strokeWidth: positive,
-              dash: {type: "array", items: positive, minItems: 1}
-            },
-            ["kind", "x", "y", "x2", "y2"]
-          ),
-          object({...position, ...label}, ["text", "x", "y"]),
-          object(
-            {
-              kind: {const: "arrow"},
-              ...position,
-              x2: number,
-              y2: number,
-              headLength: positive,
-              headWidth: positive,
-              double: flag,
-              strokeWidth: positive
-            },
-            ["kind", "x", "y", "x2", "y2"]
-          )
-        ]
-      }
-    }
+    annotations
   },
   ["type", "nodes", "components"]
 );

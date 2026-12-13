@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 483, "height": 393},
+  "description": "2023-JUN-earth1-Q20-F01 · 관측자 시선·공통 질량 중심 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.4,
+      "fontSize": 26,
+      "orbits": [
+        {"id": "o", "cx": 169.8, "cy": 195.4, "rx": 153.2, "strokeWidth": 1.25},
+        {"id": "inner", "cx": 169.8, "cy": 195.4, "rx": 42, "strokeWidth": 1.25}
+      ],
+      "bodies": [
+        {"id": "A", "at": {"orbit": "o", "angle": 90}, "radius": 3.8, "label": "A", "dx": 0, "dy": -18},
+        {"id": "B", "at": {"orbit": "o", "angle": 135}, "radius": 3.8, "label": "B", "dx": -15, "dy": -13},
+        {"id": "C", "at": {"orbit": "o", "angle": 150}, "radius": 3.8, "label": "C", "dx": -18, "dy": -8},
+        {
+          "id": "M",
+          "at": {"orbit": "o", "angle": "center"},
+          "radius": 3.7,
+          "label": "공통 질량 중심",
+          "dx": 38,
+          "dy": 67,
+          "fontSize": 22.1,
+          "leader": true
+        }
+      ],
+      "guides": [
+        {"from": {"orbit": "o", "angle": "center"}, "to": "A", "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": {"orbit": "o", "angle": "center"}, "to": "B", "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": {"orbit": "o", "angle": "center"}, "to": "C", "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": {"orbit": "inner", "angle": 30}, "to": {"x": 221, "y": 154}, "strokeWidth": 0.9},
+        {"from": {"orbit": "o", "angle": 233}, "to": {"x": 57, "y": 352}, "strokeWidth": 0.9},
+        {"from": {"x": 79, "y": 163}, "to": {"x": 116, "y": 153}}
+      ],
+      "angles": [
+        {"vertex": {"orbit": "o", "angle": "center"}, "from": "A", "to": "B", "radius": 59, "label": "45°", "dx": 6, "dy": 3},
+        {
+          "vertex": {"orbit": "o", "angle": "center"},
+          "from": "B",
+          "to": "C",
+          "radius": 63,
+          "label": "15°",
+          "dx": -41,
+          "dy": 19
+        }
+      ],
+      "annotations": [
+        {"x": 234, "y": 109.5, "text": "중심별의", "fontSize": 22.5},
+        {"x": 234, "y": 138.5, "text": "공전 궤도", "fontSize": 22.5},
+        {"x": 93, "y": 367, "text": "행성의 공전 궤도", "fontSize": 22.5},
+        {"kind": "arrow", "x": 374.5, "y": 195.5, "x2": 330, "y2": 195.5, "strokeWidth": 1, "headLength": 10, "headWidth": 7},
+        {"x": 426, "y": 196, "text": "시선 방향", "fontSize": 22.5}
+      ]
+    }
+  ]
+}

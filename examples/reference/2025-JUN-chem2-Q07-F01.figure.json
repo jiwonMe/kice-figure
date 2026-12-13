@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 210, "height": 204},
+  "description": "2025-JUN-chem2-Q07-F01 · 입자 종·개수·영역 · 위치와 크기, 수량 편집",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "particleScene",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22.85,
+      "strokeWidth": 1.29,
+      "species": [
+        {"id": "원", "radius": 12.21, "fill": "#303030", "strokeWidth": 0},
+        {"id": "사각형", "radius": 11.76, "fill": "#303030", "strokeWidth": 0, "shape": "square"}
+      ],
+      "particles": [
+        {"id": "P1", "species": "원", "x": -46.63, "y": -59.45, "frame": "영역"},
+        {"id": "P2", "species": "원", "x": 48.49, "y": -54.2, "frame": "영역"},
+        {"id": "P3", "species": "원", "x": -4.37, "y": 32.75, "frame": "영역"},
+        {"id": "P4", "species": "원", "x": 40.77, "y": 63.48, "frame": "영역"},
+        {"id": "P5", "species": "사각형", "x": -63.27, "y": -4.05, "frame": "영역"},
+        {"id": "P6", "species": "사각형", "x": 7.21, "y": -27.62, "frame": "영역"},
+        {"id": "P7", "species": "사각형", "x": 58.61, "y": 18.92, "frame": "영역"},
+        {"id": "P8", "species": "사각형", "x": -52.91, "y": 63.53, "frame": "영역"}
+      ],
+      "frames": [{"id": "영역", "x": 106.84, "y": 102.76, "width": 188.39, "height": 181.91, "strokeWidth": 2.56}]
+    }
+  ]
+}

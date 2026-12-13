@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 282, "height": 243},
+  "description": "2027-JUN-biology2-Q18-F01 · 순환 반응 경로 · 공통 원 위의 단계와 연결선, 출입하는 가지 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "ring": {"x": 142.57, "y": 135.61, "radius": 92.46},
+      "nodes": [
+        {
+          "id": "RuBP",
+          "x": 0.3891,
+          "y": 0.1142,
+          "width": 83.93,
+          "height": 34.78,
+          "label": {"text": "RuBP", "dy": 0.96, "fontSize": 28.111},
+          "angle": 163.64594,
+          "strokeWidth": 1.39
+        },
+        {
+          "id": "3PG",
+          "x": -0.2694,
+          "y": 0.0789,
+          "width": 83.93,
+          "height": 34.78,
+          "label": {"text": "3PG", "dy": -0.04, "fontSize": 26.52},
+          "angle": 16.33131,
+          "strokeWidth": 1.39
+        },
+        {
+          "id": "PGAL",
+          "x": 0.0049,
+          "y": -10.07,
+          "width": 83.93,
+          "height": 34.78,
+          "label": {"text": "PGAL", "dy": -0.04, "fontSize": 28.111, "dx": -1},
+          "angle": -90.02782,
+          "strokeWidth": 1.39
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "RuBP",
+          "to": "3PG",
+          "label": {"text": "Ⅰ", "dx": 0, "dy": -19.02, "fontSize": 23.778},
+          "route": "clockwise"
+        },
+        {
+          "id": "e2",
+          "from": "3PG",
+          "to": "PGAL",
+          "label": {"text": "Ⅱ", "dx": 20.19, "dy": -4.63, "fontSize": 26.44},
+          "route": "clockwise"
+        },
+        {
+          "id": "e3",
+          "from": "PGAL",
+          "to": "RuBP",
+          "label": {"text": "Ⅲ", "dx": -20.32, "dy": -4.63, "fontSize": 26.44},
+          "route": "clockwise"
+        }
+      ],
+      "strokeWidth": 2.43,
+      "headSize": 15.07,
+      "fontSize": 26.31
+    }
+  ]
+}

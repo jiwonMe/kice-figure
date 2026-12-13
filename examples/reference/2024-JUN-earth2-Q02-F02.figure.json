@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 258, "height": 156},
+  "description": "2024-JUN-earth2-Q02-F02 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1,
+      "fontSize": 26,
+      "orbits": [
+        {"id": "o0", "cx": 132, "cy": 62, "rx": 116, "ry": 27.2},
+        {"id": "o1", "cx": 132, "cy": 57.3, "rx": 93.7, "ry": 20.1},
+        {"id": "o2", "cx": 132, "cy": 54.2, "rx": 81, "ry": 17.4},
+        {"id": "o3", "cx": 132, "cy": 52.7, "rx": 68, "ry": 13.4},
+        {"id": "o4", "cx": 132, "cy": 51.4, "rx": 56, "ry": 11.3},
+        {"id": "o5", "cx": 132, "cy": 50.2, "rx": 46, "ry": 9.4},
+        {"id": "o6", "cx": 132, "cy": 49.2, "rx": 38, "ry": 8.1},
+        {"id": "o7", "cx": 132, "cy": 48.8, "rx": 32, "ry": 7.1}
+      ],
+      "bodies": [
+        {"id": "sun", "at": {"x": 132, "y": 52.7}, "kind": "disk", "radius": 17.1, "strokeWidth": 0.8, "behindOrbits": true},
+        {"id": "p0", "at": {"orbit": "o0", "angle": 180}, "kind": "disk", "radius": 4, "fill": "#ccc", "strokeWidth": 0.8},
+        {"id": "p1", "at": {"orbit": "o1", "angle": 201}, "kind": "disk", "radius": 3.9, "fill": "#aaa", "strokeWidth": 0.8},
+        {"id": "p2", "at": {"orbit": "o2", "angle": 159.5}, "kind": "disk", "radius": 3.8, "fill": "#999", "strokeWidth": 0.8},
+        {"id": "p3", "at": {"orbit": "o3", "angle": 205}, "kind": "disk", "radius": 5.5, "fill": "#bbb", "strokeWidth": 0.8},
+        {"id": "p4", "at": {"orbit": "o4", "angle": 352}, "kind": "disk", "radius": 2.6, "fill": "#ccc", "strokeWidth": 0.8},
+        {"id": "p5", "at": {"orbit": "o5", "angle": 4}, "kind": "disk", "radius": 2.9, "fill": "#bbb", "strokeWidth": 0.8},
+        {"id": "p6", "at": {"orbit": "o6", "angle": 328}, "kind": "disk", "radius": 3, "fill": "#ddd", "strokeWidth": 0.8},
+        {"id": "p7", "at": {"orbit": "o7", "angle": 313}, "kind": "disk", "radius": 2.8, "fill": "white", "strokeWidth": 0.8}
+      ],
+      "guides": [
+        {
+          "from": "p0",
+          "to": "p3",
+          "dash": [4, 3],
+          "strokeWidth": 1,
+          "label": "㉠",
+          "fontSize": 26,
+          "dy": 20,
+          "kind": "dimension",
+          "baseline": 103.5,
+          "extension": 2,
+          "headSize": 10
+        },
+        {
+          "from": "p7",
+          "to": "p4",
+          "dash": [4, 3],
+          "strokeWidth": 1,
+          "label": "㉡",
+          "fontSize": 26,
+          "dy": 22,
+          "kind": "dimension",
+          "baseline": 101.7,
+          "extension": 2,
+          "headSize": 10
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 396, "height": 234},
+  "description": "2025-CSAT-biology1-Q12-F01 · 신경 섬유와 기준점, 거리 눈금",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "nerveDiagram",
+      "x": 88.52,
+      "y": 0,
+      "unit": 55.9,
+      "fibers": [
+        {
+          "id": "A",
+          "start": -0.604293,
+          "end": 5.01288,
+          "y": 36.22,
+          "label": {"text": "A", "dx": -34.64, "dy": -0.6},
+          "features": [
+            {
+              "kind": "box",
+              "at": {"from": "d2", "to": "d3"},
+              "width": 42.65,
+              "height": 37.67,
+              "corner": 9.31,
+              "strokeWidth": 1.39,
+              "label": {"text": "ㄱ", "dx": 0, "dy": 0.14, "fontSize": 20.01, "circle": 12.04}
+            },
+            {
+              "kind": "box",
+              "at": {"from": "d4", "to": "d5"},
+              "width": 42.65,
+              "height": 37.67,
+              "corner": 9.31,
+              "strokeWidth": 1.39,
+              "label": {"text": "ㄴ", "dx": 0, "dy": 0.14, "fontSize": 20.01, "circle": 12.04}
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "start": -0.604293,
+          "end": 5.01288,
+          "y": 80.52,
+          "label": {"text": "B", "dx": -34.64, "dy": -0.6},
+          "features": [
+            {
+              "kind": "box",
+              "at": {"from": "d2", "to": "d3"},
+              "width": 42.65,
+              "height": 37.67,
+              "corner": 9.31,
+              "strokeWidth": 1.39,
+              "label": {"text": "ㄷ", "dx": 0, "dy": 0.14, "fontSize": 20.01, "circle": 12.04}
+            },
+            {
+              "kind": "box",
+              "at": {"from": "d4", "to": "d5"},
+              "width": 42.65,
+              "height": 37.67,
+              "corner": 9.31,
+              "strokeWidth": 1.39,
+              "label": {"text": "ㄹ", "dx": 0, "dy": 0.14, "fontSize": 20.01, "circle": 12.04}
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "start": -0.604293,
+          "end": 5.01288,
+          "y": 125.08,
+          "label": {"text": "C", "dx": -34.64, "dy": -0.6},
+          "features": [
+            {
+              "kind": "box",
+              "at": {"from": "d2", "to": "d3"},
+              "width": 42.65,
+              "height": 37.67,
+              "corner": 9.31,
+              "strokeWidth": 1.39,
+              "label": {"text": "ㅁ", "dx": 0, "dy": 0.14, "fontSize": 20.01, "circle": 12.04}
+            },
+            {
+              "kind": "box",
+              "at": {"from": "d4", "to": "d5"},
+              "width": 42.65,
+              "height": 37.67,
+              "corner": 9.31,
+              "strokeWidth": 1.39,
+              "label": {"text": "ㅂ", "dx": 0, "dy": 0.14, "fontSize": 20.01, "circle": 12.04}
+            }
+          ]
+        }
+      ],
+      "sites": [
+        {
+          "id": "d1",
+          "at": 0,
+          "value": {"text": "auto", "dx": 0, "dy": 16.07},
+          "above": 24.06,
+          "below": 27.15,
+          "label": {"text": "*d*_1", "dx": 0, "dy": 13.41}
+        },
+        {
+          "id": "d2",
+          "at": 1,
+          "value": {"text": "auto", "dx": 0, "dy": 16.07},
+          "above": 24.06,
+          "below": 27.15,
+          "label": {"text": "*d*_2", "dx": 0, "dy": 13.41}
+        },
+        {
+          "id": "d3",
+          "at": 2,
+          "value": {"text": "auto", "dx": 0, "dy": 16.07},
+          "above": 24.06,
+          "below": 27.15,
+          "label": {"text": "*d*_3", "dx": 0, "dy": 13.41}
+        },
+        {
+          "id": "d4",
+          "at": 3,
+          "value": {"text": "auto", "dx": 0, "dy": 16.07},
+          "above": 24.06,
+          "below": 27.15,
+          "label": {"text": "*d*_4", "dx": 0, "dy": 13.41}
+        },
+        {
+          "id": "d5",
+          "at": 4,
+          "value": {"text": "auto", "dx": 0, "dy": 16.07},
+          "above": 24.06,
+          "below": 27.15,
+          "label": {"text": "*d*_5", "dx": 0, "dy": 13.41}
+        }
+      ],
+      "ruler": {"y": 194.07, "label": {"text": "(cm)", "dx": 34.1, "dy": 16.37}, "height": 8.54, "strokeWidth": 0.84},
+      "scale": 0.922,
+      "strokeWidth": 2.44,
+      "lineWidth": 0.77,
+      "fontSize": 25.82
+    }
+  ]
+}

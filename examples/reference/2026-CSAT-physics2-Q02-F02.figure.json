@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 273, "height": 270},
+  "description": "2026-CSAT-physics2-Q02-F02 · 전자 분포 표시 · 위치와 크기, 수량 편집",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "pointCloud",
+      "x": 154.54,
+      "y": 139.22,
+      "layers": [{"x": 0, "y": 0, "rx": 84.5, "ry": 84.5, "count": 4080, "spread": 0.198, "seed": 84, "profile": "central"}],
+      "axes": [
+        {
+          "angle": -144,
+          "length": 108.9,
+          "label": {"text": "*x*", "dx": 10.18, "dy": 7.11, "fontSize": 26.72},
+          "headSize": 15.39
+        },
+        {"angle": 0, "length": 109.4, "label": {"text": "*y*", "dx": -7.56, "dy": 15.94, "fontSize": 26.72}, "headSize": 15.65},
+        {
+          "angle": 90,
+          "length": 108.7,
+          "label": {"text": "*z*", "dx": -13.49, "dy": 5.37, "fontSize": 26.72},
+          "headSize": 15.43
+        }
+      ],
+      "caption": {"text": "(나)", "dx": 0, "dy": 18.63, "fontSize": 28.13},
+      "dot": 0.877,
+      "strokeWidth": 1.63
+    }
+  ]
+}

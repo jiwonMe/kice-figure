@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 600, "height": 501},
+  "description": "2025-SEP-earth2-Q02-F01 · 예·아니요 판단 분기 · 두 판단과 예·아니요에 따른 세 갈래",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "시작",
+          "x": 214.595,
+          "y": 35.425,
+          "width": 269.19,
+          "height": 46.65,
+          "label": {"text": "경도풍, 지균풍, 지상풍", "dy": -0.58, "fontSize": 24.775}
+        },
+        {
+          "id": "판단1",
+          "x": 214.48,
+          "y": 166.97,
+          "width": 407.7,
+          "height": 125.45,
+          "label": {"text": "지표 마찰이 있는\n곳에서 부는 바람인가?", "dy": -5.57, "leading": 28.82, "dx": 2, "fontSize": 24.775},
+          "shape": "diamond"
+        },
+        {
+          "id": "A",
+          "x": 535.19,
+          "y": 166.97,
+          "width": 103.78,
+          "height": 46.83,
+          "label": {"text": "A", "dy": -0.87, "fontSize": 28.868}
+        },
+        {
+          "id": "판단2",
+          "x": 214.48,
+          "y": 336.41,
+          "width": 407.7,
+          "height": 125.45,
+          "label": {"text": "수평 기압 경도력과\n전향력이 평형을 이루는가?", "dy": -5.57, "leading": 28.82, "dx": 1, "fontSize": 24.316},
+          "shape": "diamond"
+        },
+        {
+          "id": "B",
+          "x": 535.19,
+          "y": 336.41,
+          "width": 103.78,
+          "height": 46.83,
+          "label": {"text": "B", "dy": 1.13, "fontSize": 27.532}
+        },
+        {
+          "id": "C",
+          "x": 214.48,
+          "y": 468.89,
+          "width": 103.78,
+          "height": 46.83,
+          "label": {"text": "C", "dy": 0.13, "fontSize": 28.067}
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "판단1",
+          "to": "A",
+          "label": {"text": "예", "dx": -2.44, "dy": -15.6, "fontSize": 21.012, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e2",
+          "from": "판단2",
+          "to": "B",
+          "label": {"text": "예", "dx": -2.44, "dy": -14.6, "fontSize": 21.012, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {"id": "e3", "from": "시작", "to": "판단1", "route": "yFirst"},
+        {
+          "id": "e4",
+          "from": "판단1",
+          "to": "판단2",
+          "label": {"text": "아니요", "dx": 42.56, "dy": -2, "fontSize": 20.6},
+          "route": "yFirst"
+        },
+        {
+          "id": "e5",
+          "from": "판단2",
+          "to": "C",
+          "label": {"text": "아니요", "dx": 42.56, "dy": -2, "fontSize": 20.6},
+          "route": "yFirst"
+        }
+      ],
+      "strokeWidth": 1.21,
+      "headSize": 11.05,
+      "fontSize": 22.94
+    }
+  ]
+}

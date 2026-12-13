@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 219, "height": 249},
+  "description": "2025-CSAT-biology1-Q15-F04 · 염색체상 대립유전자 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 114.78,
+      "y": 106.125,
+      "cell": {"rx": 95.555, "strokeWidth": 1.21, "ry": 95.855},
+      "chromosomes": [
+        {
+          "kind": "pair",
+          "id": "1",
+          "x": -47.76,
+          "y": 5.64,
+          "width": 9.36,
+          "separation": 15.48,
+          "upper": 32.18,
+          "lower": 31.77,
+          "centerRadius": 3.42,
+          "centerFill": "#aaa",
+          "loci": [
+            {
+              "at": -0.6973,
+              "left": {"text": "D", "dx": -16.94, "dy": 0.14},
+              "right": {"text": "ㄷ", "dx": 20.97, "dy": 0.22, "fontSize": 20.61, "circle": 12.04}
+            }
+          ]
+        },
+        {
+          "kind": "pair",
+          "id": "2",
+          "x": 40.385,
+          "y": -19.7,
+          "width": 9.21,
+          "separation": 15.7,
+          "upper": 17.18,
+          "lower": 50.73,
+          "centerRadius": 3.56,
+          "centerFill": "#aaa",
+          "loci": [
+            {
+              "at": 0.8133,
+              "left": {"text": "R", "dx": -16.58, "dy": -0.88},
+              "right": {"text": "ㅁ", "dx": 20.66, "dy": -1.1, "fontSize": 21.18, "circle": 11.75}
+            }
+          ]
+        }
+      ],
+      "label": {"text": "여자 Ⅳ", "dx": -1.4, "dy": 19.89, "fontSize": 23.1},
+      "strokeWidth": 0.96,
+      "fontSize": 26.99
+    }
+  ]
+}

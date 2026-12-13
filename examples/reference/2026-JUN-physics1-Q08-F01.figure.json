@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 456, "height": 258},
+  "description": "2026-JUN-physics1-Q08-F01 · 직선 충돌 전후 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 10.54,
+      "y": 131.95,
+      "length": 415.85,
+      "size": 81.28,
+      "bodies": [
+        {
+          "id": "cart",
+          "at": 93.42,
+          "height": 41.14,
+          "shape": "cart",
+          "arrow": {"length": -30.5, "gap": 4, "offset": -0.25, "headSize": 12, "strokeWidth": 2.78}
+        },
+        {
+          "id": "ghost",
+          "at": 212.42,
+          "height": 41.14,
+          "shape": "cart",
+          "dash": [4, 2.3],
+          "arrow": {"length": 30.8, "gap": 4, "offset": -0.25, "headSize": 12, "strokeWidth": 2.78}
+        },
+        {
+          "id": "B",
+          "at": 348.23,
+          "width": 73.28,
+          "height": 41.1,
+          "title": {"text": "A 또는 B", "dx": -32.5, "dy": -70.6, "fontSize": 25.7},
+          "corner": 8
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.09,
+      "surface": {"text": "수평면", "dx": -381.59, "dy": 15.8, "fontSize": 22.9},
+      "caption": {"text": "(가)", "dx": -17.465, "dy": 95.85, "fontSize": 27.8},
+      "walls": [
+        {
+          "side": "right",
+          "width": 30.9,
+          "height": 84.4,
+          "label": {"text": "벽", "dx": 0, "dy": -0.4, "fontSize": 23},
+          "shadow": true
+        }
+      ],
+      "annotations": [{"kind": "line", "x": 325.46, "y": -74.15, "x2": 339.46, "y2": -41.25, "strokeWidth": 0.94}]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 834, "height": 258},
+  "description": "2027-CSAT-chem2-Q11-F01 · 전후 상태·단계열 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "전",
+          "x": 165.38,
+          "y": 107.49,
+          "width": 302.98,
+          "height": 191.37,
+          "caption": {"text": "(가)", "dx": 0, "dy": 125.26, "fontSize": 30.683},
+          "strokeWidth": 2.32
+        },
+        {
+          "id": "전0",
+          "x": -70.23,
+          "y": -58.71,
+          "width": 105,
+          "height": 31,
+          "label": {"text": "N_2(*g*)", "fontSize": 27.18},
+          "shape": "text",
+          "parent": "전"
+        },
+        {
+          "id": "전1",
+          "x": -70.23,
+          "y": -23.05,
+          "width": 105,
+          "height": 31,
+          "label": {"text": "O_2(*g*)", "fontSize": 27.18},
+          "shape": "text",
+          "parent": "전"
+        },
+        {
+          "id": "전2",
+          "x": -55.39,
+          "y": 12.61,
+          "width": 105,
+          "height": 31,
+          "label": {"text": "H_2O(*g*)", "fontSize": 27.18},
+          "shape": "text",
+          "parent": "전"
+        },
+        {
+          "id": "전아래",
+          "x": 0,
+          "y": 61.51,
+          "width": 285,
+          "height": 34,
+          "label": {"text": "4×10^4 L,  300 K,  1 atm", "fontSize": 26.23},
+          "shape": "text",
+          "parent": "전"
+        },
+        {
+          "id": "압력",
+          "x": 71.81,
+          "y": -22.87,
+          "width": 82,
+          "height": 32,
+          "label": {"text": "*a* atm", "fontSize": 28.879, "dy": -1},
+          "shape": "text",
+          "parent": "전"
+        },
+        {
+          "id": "전수증기",
+          "x": 54.7,
+          "y": 12.36,
+          "width": 112,
+          "height": 31,
+          "label": {"text": "0.03 atm", "fontSize": 28.858, "dx": 1},
+          "shape": "text",
+          "parent": "전"
+        },
+        {
+          "id": "후",
+          "x": 669.09,
+          "y": 107.49,
+          "width": 302.98,
+          "height": 191.37,
+          "caption": {"text": "(나)", "dx": 0, "dy": 125.26, "fontSize": 30.683},
+          "strokeWidth": 2.32
+        },
+        {
+          "id": "후0",
+          "x": -70.23,
+          "y": -58.71,
+          "width": 105,
+          "height": 31,
+          "label": {"text": "N_2(*g*)", "fontSize": 27.18},
+          "shape": "text",
+          "parent": "후"
+        },
+        {
+          "id": "후1",
+          "x": -70.23,
+          "y": -23.05,
+          "width": 105,
+          "height": 31,
+          "label": {"text": "O_2(*g*)", "fontSize": 27.18},
+          "shape": "text",
+          "parent": "후"
+        },
+        {
+          "id": "후2",
+          "x": -55.39,
+          "y": 12.61,
+          "width": 105,
+          "height": 31,
+          "label": {"text": "H_2O(*g*)", "fontSize": 27.18},
+          "shape": "text",
+          "parent": "후"
+        },
+        {
+          "id": "후아래",
+          "x": 0,
+          "y": 61.51,
+          "width": 285,
+          "height": 34,
+          "label": {"text": "4×10^4 L,  300 K", "fontSize": 26.23},
+          "shape": "text",
+          "parent": "후"
+        },
+        {
+          "id": "후수증기",
+          "x": 54.7,
+          "y": 12.36,
+          "width": 112,
+          "height": 31,
+          "label": {"text": "0.01 atm", "fontSize": 26.72},
+          "shape": "text",
+          "parent": "후"
+        },
+        {
+          "id": "물",
+          "x": 382.73,
+          "y": 86.2,
+          "width": 94,
+          "height": 32,
+          "label": {"text": "H_2O(*g*)", "fontSize": 27.934, "dx": -4},
+          "shape": "text"
+        },
+        {
+          "id": "동작",
+          "x": 462.66,
+          "y": 86.2,
+          "width": 51,
+          "height": 27,
+          "label": {"text": "제거", "fontSize": 24.926, "dx": -1, "dy": 2},
+          "shape": "text"
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "전",
+          "to": "후",
+          "startGap": 18.65,
+          "endGap": 18.29,
+          "strokeWidth": 1.68,
+          "headSize": 13.59,
+          "headWidth": 11.04
+        }
+      ],
+      "strokeWidth": 1.19,
+      "headSize": 11.48,
+      "fontSize": 23
+    }
+  ]
+}

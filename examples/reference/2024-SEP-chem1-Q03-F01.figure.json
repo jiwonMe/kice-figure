@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 627, "height": 231},
+  "description": "2024-SEP-chem1-Q03-F01 · 반응 전후 상태쌍 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 10.9,
+          "y": 10.7,
+          "width": 170.1,
+          "height": 174.1,
+          "chambers": [{"text": ""}, {"text": "AB_3(*g*)\nC_2(*g*)", "dy": 1, "lineHeight": 40}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.255026, "thickness": 8.6, "label": {"text": "피스톤", "along": 0.15, "dx": 25, "dy": -33}}],
+          "caption": "반응 전",
+          "captionGap": 20.7,
+          "captionSize": 23,
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 325.6,
+          "y": 10.7,
+          "width": 170.6,
+          "height": 174.1,
+          "chambers": [{"text": ""}, {"text": "B_2(*g*)", "dy": 2, "solid": "mound", "solidWidth": 52, "solidHeight": 12}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.35784, "thickness": 9.3}],
+          "caption": "반응 후",
+          "captionGap": 20.7,
+          "captionSize": 23,
+          "id": "B"
+        }
+      ],
+      "callouts": [{"x": 571, "y": 139, "text": "A_2C_3(*s*)", "fontSize": 28, "targets": [{"vessel": "B", "x": 0.58, "y": 0.966}]}],
+      "links": [{"kind": "arrow", "from": "A", "to": "B", "gap": 34}]
+    }
+  ]
+}

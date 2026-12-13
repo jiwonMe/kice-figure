@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 699, "height": 378},
+  "description": "2024-JUN-physics1-Q12-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 329.9,
+      "y": 217.3,
+      "unit": 127.6,
+      "points": [
+        {"id": "a", "x": 0.5, "y": 0.862, "kind": "dot", "radius": 4.45, "label": "a", "dx": 0, "dy": -20},
+        {"id": "b", "x": 2, "y": 0, "kind": "dot", "radius": 4.45, "label": "b", "dx": 15, "dy": -15}
+      ],
+      "xAxis": {"min": -2.503135, "max": 2.797022, "ticks": [{"at": 0, "label": "0", "dx": -11, "dy": 26, "length": 0}]},
+      "yAxis": {"min": -1.173197, "max": 1.628527},
+      "vectors": [{"from": {"x": -1.574451, "y": 0.778213}, "angle": 150, "length": 0.376, "strokeWidth": 2.4, "headSize": 12}],
+      "guides": [
+        {"from": {"x": 0, "y": 0}, "to": "a", "strokeWidth": 1.15, "dash": [4.5, 3]},
+        {"from": "a", "to": {"x": 0.75, "y": 0.433}, "strokeWidth": 1.15, "dash": [4.5, 3]},
+        {"from": "b", "to": {"x": 1.5, "y": 0.866}, "strokeWidth": 1.15, "dash": [4.5, 3]},
+        {"from": "b", "to": {"x": 1.5, "y": -0.866}, "strokeWidth": 1.15, "dash": [4.5, 3]},
+        {
+          "from": {"x": 0, "y": 0},
+          "to": "a",
+          "label": "2*d*",
+          "dx": 8,
+          "dy": -10,
+          "strokeWidth": 0.98,
+          "dash": [4.5, 3],
+          "bend": -21
+        },
+        {
+          "from": "a",
+          "to": {"x": 0.75, "y": 0.433},
+          "label": "*d*",
+          "dx": 2,
+          "dy": -2,
+          "strokeWidth": 0.98,
+          "dash": [4.5, 3],
+          "bend": -9
+        },
+        {
+          "from": "b",
+          "to": {"x": 1.5, "y": 0.866},
+          "label": "2*d*",
+          "dx": -1,
+          "dy": 10,
+          "strokeWidth": 0.98,
+          "dash": [4.5, 3],
+          "bend": 32
+        },
+        {
+          "from": "b",
+          "to": {"x": 1.5, "y": -0.866},
+          "label": "2*d*",
+          "dx": 0,
+          "dy": -7,
+          "strokeWidth": 0.98,
+          "dash": [4.5, 3],
+          "bend": -31
+        }
+      ],
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "P",
+          "from": {"x": -1.966301, "y": -1.14185},
+          "to": {"x": 2.030564, "y": 1.170063},
+          "thickness": 7.8,
+          "label": "도선 P",
+          "dx": 254,
+          "dy": -171,
+          "current": {"at": 0.908, "offset": 15, "length": 48, "label": "*I*_0", "dx": -8, "dy": -24, "strokeWidth": 2.5},
+          "fill": "#fff",
+          "rimWidth": 2
+        },
+        {
+          "kind": "straight",
+          "id": "Q",
+          "from": {"x": -2.036834, "y": 1.170063},
+          "to": {"x": 1.960031, "y": -1.14185},
+          "thickness": 7.8,
+          "label": "도선 Q",
+          "dx": -262,
+          "dy": -171,
+          "current": {"at": 0.087, "offset": 15, "length": 48, "reverse": false, "strokeWidth": 2.4},
+          "fill": "#fff",
+          "rimWidth": 2
+        }
+      ],
+      "angles": [
+        {"vertex": {"x": 0, "y": 0}, "from": "a", "to": {"x": -1, "y": 0.577}, "radius": 14, "square": true},
+        {"vertex": {"x": 0.75, "y": 0.433}, "from": "a", "to": {"x": 0, "y": 0}, "radius": 13, "square": true},
+        {"vertex": {"x": 1.5, "y": 0.866}, "from": {"x": 0, "y": 0}, "to": "b", "radius": 12, "square": true},
+        {"vertex": {"x": 1.5, "y": -0.866}, "from": {"x": 0, "y": 0}, "to": "b", "radius": 12, "square": true}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": -199.9, "y": -159.3, "text": "㉡", "fontSize": 26.5}, {"x": -230.9, "y": -88.3, "text": "㉠", "fontSize": 26.5}]
+    }
+  ]
+}

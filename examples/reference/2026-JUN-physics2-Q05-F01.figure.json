@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 315, "height": 267},
+  "description": "2026-JUN-physics2-Q05-F01 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 0.94,
+      "fontSize": 26,
+      "orbits": [
+        {
+          "id": "o",
+          "cx": 157.2,
+          "cy": 137.7,
+          "rx": 126,
+          "ry": 101.8,
+          "dash": [3.4, 3.1],
+          "arrows": [{"angle": 134, "size": 14}]
+        }
+      ],
+      "bodies": [
+        {
+          "id": "planet",
+          "at": {"x": 82.5, "y": 137.7},
+          "kind": "disk",
+          "radius": 9.6,
+          "fill": "#999",
+          "label": "행성",
+          "dx": 0,
+          "dy": -25,
+          "fontSize": 22.5
+        },
+        {
+          "id": "moon",
+          "at": {"orbit": "o", "angle": 115.4},
+          "kind": "globe",
+          "radius": 5.9,
+          "label": "위성",
+          "dx": 0,
+          "dy": -24,
+          "fontSize": 22.5
+        },
+        {"id": "a", "at": {"orbit": "o", "angle": 180}, "radius": 4.2, "label": "a", "dx": -14, "dy": 0},
+        {"id": "b", "at": {"orbit": "o", "angle": 300.2}, "radius": 4.2, "label": "b", "dx": 1, "dy": 20},
+        {"id": "c", "at": {"orbit": "o", "angle": 0}, "radius": 4.2, "label": "c", "dx": 14, "dy": -1}
+      ],
+      "guides": [{"from": "a", "to": "c", "dash": [6, 3], "strokeWidth": 1}],
+      "sectors": [
+        {
+          "orbit": "o",
+          "origin": "planet",
+          "from": "a",
+          "to": "b",
+          "fill": "#d9d9d9",
+          "label": "\\frac{1}{4}*S*",
+          "dx": 24,
+          "dy": 3,
+          "fontSize": 26
+        }
+      ]
+    }
+  ]
+}

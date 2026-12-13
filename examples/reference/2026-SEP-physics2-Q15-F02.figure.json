@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 471, "height": 381},
+  "description": "2026-SEP-physics2-Q15-F02 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 160.8,
+      "y": 184.7,
+      "unit": 95.2,
+      "points": [
+        {"id": "P", "x": -1, "y": 1.008, "radius": 5.1, "label": "P", "dx": -19, "dy": 1, "fill": "#ccc", "strokeWidth": 1.55},
+        {"id": "Q", "x": -1, "y": -1, "radius": 5.1, "label": "Q", "dx": -19, "dy": 1, "fill": "#ccc", "strokeWidth": 1.55},
+        {"id": "A", "x": 2, "y": 0.8, "kind": "dot", "radius": 4.45, "label": "A", "dx": -18, "dy": 0}
+      ],
+      "xAxis": {
+        "min": -1.445378,
+        "max": 3.162815,
+        "ticks": [
+          {"at": -1, "label": "−*d*", "dx": -19.5, "dy": 16, "length": 0},
+          {"at": 1, "label": "*d*", "dx": 14, "dy": 16, "length": 0},
+          {"at": 2, "label": "2*d*", "dx": 19, "dy": 16, "length": 8.5, "side": "positive"},
+          {"at": 0, "label": "O", "dx": -14, "dy": 16, "length": 0}
+        ]
+      },
+      "yAxis": {
+        "min": -1.485294,
+        "max": 1.706933,
+        "ticks": [
+          {"at": 1.008, "label": "*d*", "dx": -10, "dy": -13, "length": 17},
+          {"at": -1, "label": "−*d*", "dx": -18, "dy": 17, "length": 17}
+        ]
+      },
+      "guides": [
+        {"from": "P", "to": {"x": 0, "y": 1.008}, "strokeWidth": 0.95, "dash": [6, 3]},
+        {"from": "P", "to": "Q", "strokeWidth": 0.95, "dash": [6, 3]},
+        {"from": "Q", "to": {"x": 0, "y": -1}, "strokeWidth": 0.95, "dash": [6, 3]},
+        {"from": {"x": 2, "y": 1.56}, "to": {"x": 2, "y": -1.39}, "strokeWidth": 0.95, "dash": [4.5, 3]}
+      ],
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "R",
+          "from": {"x": 1, "y": -1.395},
+          "to": {"x": 1, "y": 1.56},
+          "thickness": 5.6,
+          "label": "R",
+          "dx": -17,
+          "dy": -122
+        },
+        {
+          "kind": "loop",
+          "id": "S",
+          "center": {"x": 2, "y": 0.8},
+          "radius": 0.57,
+          "thickness": 5,
+          "label": "S",
+          "dx": -49,
+          "dy": -51
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.23,
+      "annotations": [{"x": 95.2, "y": 166.6, "text": "(나)", "fontSize": 28}]
+    }
+  ]
+}

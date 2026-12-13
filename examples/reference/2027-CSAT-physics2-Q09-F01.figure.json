@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 291, "height": 279},
+  "description": "2027-CSAT-physics2-Q09-F01 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 0.95,
+      "fontSize": 26,
+      "orbits": [
+        {"id": "o", "cx": 138.8, "cy": 140.5, "rx": 123.6, "dash": [4, 3], "arrows": [{"angle": 50, "size": 10}]},
+        {"id": "c", "cx": 188.2, "cy": 140.5, "rx": 74.2, "ry": 55.1, "dash": [4, 3], "arrows": [{"angle": 279, "size": 10}]},
+        {"id": "a", "cx": 138.8, "cy": 140.5, "rx": 24.9, "dash": [4, 3], "arrows": [{"angle": 109, "size": 10}]}
+      ],
+      "bodies": [
+        {
+          "id": "planet",
+          "at": {"orbit": "o", "angle": "center"},
+          "kind": "disk",
+          "radius": 5.7,
+          "fill": "#ccc",
+          "label": "행성",
+          "dx": -58,
+          "dy": 42,
+          "fontSize": 22.5,
+          "leader": true
+        },
+        {"id": "p", "at": {"orbit": "a", "angle": 180}, "radius": 4.2, "label": "p", "dx": -14, "dy": -5},
+        {"id": "q", "at": {"orbit": "o", "angle": 0}, "radius": 4.2, "label": "q", "dx": 14, "dy": -5},
+        {
+          "id": "A",
+          "at": {"orbit": "a", "angle": 46.5},
+          "kind": "disk",
+          "radius": 3.9,
+          "fill": "#ccc",
+          "label": "A",
+          "dx": 13,
+          "dy": -15
+        },
+        {
+          "id": "B",
+          "at": {"orbit": "o", "angle": 38.5},
+          "kind": "disk",
+          "radius": 3.9,
+          "fill": "#ccc",
+          "label": "B",
+          "dx": 8,
+          "dy": -17
+        },
+        {
+          "id": "C",
+          "at": {"orbit": "c", "angle": 258.6},
+          "kind": "disk",
+          "radius": 3.9,
+          "fill": "#ccc",
+          "label": "C",
+          "dx": 8,
+          "dy": -16
+        }
+      ]
+    }
+  ]
+}

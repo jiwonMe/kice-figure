@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 426, "height": 375},
+  "description": "2027-CSAT-physics1-Q08-F03 · 구간별 직선·운동 그래프 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 65.83,
+      "y": 300.69,
+      "xAxis": {"max": 10.63, "unit": 32.52, "title": {"text": "시간", "dx": -21.97, "dy": 19.2, "fontSize": 23.5}},
+      "yAxis": {
+        "max": 6.77,
+        "unit": 42.04,
+        "ticks": [
+          {"at": 5, "label": {"text": "5*v*_0", "dx": -24.57, "dy": -1.65}, "length": 0},
+          {"at": 1, "label": {"text": "*v*_0", "dx": -18.76, "dy": -1.65}, "length": 0},
+          {"at": 2, "label": {"text": "2*v*_0", "dx": -24.57, "dy": -1.65}, "length": 0}
+        ]
+      },
+      "series": [
+        {
+          "id": "I",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 5},
+            {"x": 4.55, "y": 5, "out": {"x": 0.67, "y": 0}},
+            {"x": 5.55, "y": 2, "yGuide": {}, "in": {"x": -1.05, "y": 0}},
+            {"x": 9.29, "y": 2}
+          ],
+          "strokeWidth": 2.12,
+          "label": {"text": "Ⅰ", "dx": 11.41}
+        },
+        {
+          "id": "II",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 5},
+            {"x": 2, "y": 5, "out": {"x": 0.45, "y": 0}},
+            {"x": 4, "y": 4.34, "yGuide": {}, "in": {"x": -0.86, "y": 0}},
+            {"x": 6.08, "y": 4.34, "out": {"x": 0.55, "y": 0}},
+            {"x": 8.08, "y": 1, "yGuide": {}, "in": {"x": -0.91, "y": 0}},
+            {"x": 9.29, "y": 1}
+          ],
+          "strokeWidth": 2.52,
+          "dash": [7.74, 4.46],
+          "label": {"text": "Ⅱ", "dx": 11.42}
+        }
+      ],
+      "origin": {"text": "0", "dx": -12.9, "dy": 13.43},
+      "annotations": [
+        {"x": -34.51, "y": -275.11, "text": "A의", "fontSize": 24.22},
+        {"x": -34.51, "y": -247.94, "text": "속도", "fontSize": 23.78},
+        {"x": 173.28, "y": 45.31, "text": "(나)", "fontSize": 29.62}
+      ],
+      "guides": [
+        {
+          "from": {"x": 65.04, "y": -226.77},
+          "to": {"x": 130.08, "y": -226.77},
+          "label": "2*t*_0",
+          "dy": -19.52,
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "baseline": -227.77,
+          "axis": "x",
+          "extension": 8.03,
+          "headSize": 11
+        },
+        {
+          "from": {"x": 147.966, "y": -226.77},
+          "to": {"x": 180.486, "y": -226.77},
+          "label": "*t*_0",
+          "dy": -19.52,
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "baseline": -227.77,
+          "axis": "x",
+          "extension": 8.03,
+          "headSize": 11
+        },
+        {
+          "from": {"x": 197.7216, "y": -226.77},
+          "to": {"x": 262.7616, "y": -226.77},
+          "label": "2*t*_0",
+          "dy": -19.52,
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "baseline": -227.77,
+          "axis": "x",
+          "extension": 8.03,
+          "headSize": 11
+        },
+        {"from": {"x": 65.04, "y": -221.08}, "to": {"x": 65.04, "y": -210.2}, "strokeWidth": 0.91, "dash": [4.5, 3]},
+        {"from": {"x": 130.08, "y": -221.08}, "to": {"x": 130.08, "y": -182.4536}, "strokeWidth": 0.91, "dash": [4.5, 3]},
+        {"from": {"x": 147.966, "y": -221.08}, "to": {"x": 147.966, "y": -210.2}, "strokeWidth": 0.91, "dash": [4.5, 3]},
+        {"from": {"x": 180.486, "y": -221.08}, "to": {"x": 180.486, "y": -84.08}, "strokeWidth": 0.91, "dash": [4.5, 3]},
+        {"from": {"x": 197.7216, "y": -221.08}, "to": {"x": 197.7216, "y": -182.4536}, "strokeWidth": 0.91, "dash": [4.5, 3]},
+        {"from": {"x": 262.7616, "y": -221.08}, "to": {"x": 262.7616, "y": -42.04}, "strokeWidth": 0.91, "dash": [4.5, 3]}
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

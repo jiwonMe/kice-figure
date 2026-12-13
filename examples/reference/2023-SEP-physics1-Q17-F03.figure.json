@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 342, "height": 156},
+  "description": "2023-SEP-physics1-Q17-F03 · 파형·주기 곡선 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 65.03,
+      "y": 80.16,
+      "xAxis": {
+        "max": 2.72,
+        "unit": 96.24,
+        "ticks": [
+          {"at": 1, "label": {"text": "*t*", "dy": 24.91}, "length": 17.3},
+          {"at": 2, "label": {"text": "2*t*", "dy": 24.91}, "length": 17.3}
+        ],
+        "title": {"text": "시간", "dx": -22.49, "dy": 18.92, "fontSize": 23.6}
+      },
+      "yAxis": {"max": 1.43, "unit": 44.64, "min": -1.4, "title": {"text": "전압", "dx": -28.76, "dy": 10.58, "fontSize": 23.46}},
+      "series": [
+        {
+          "id": "voltage",
+          "kind": "wave",
+          "start": 0,
+          "end": 2,
+          "amplitude": 1,
+          "period": 1,
+          "crest": 0.5,
+          "strokeWidth": 2.93,
+          "waveform": "rectified"
+        }
+      ],
+      "origin": {"text": "0", "dx": -12.82, "dy": 2.61},
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 486, "height": 240},
+  "description": "2025-CSAT-physics1-Q16-F01 · 직선 충돌 전후 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 9.7,
+      "y": 198.32,
+      "length": 407.89,
+      "size": 21.57,
+      "bodies": [
+        {
+          "id": "A0",
+          "at": 70.41,
+          "height": 26.96,
+          "lift": 101.2,
+          "shape": "cube",
+          "dash": [4, 2.7],
+          "label": {"text": "A", "dx": -29.8, "dy": -6.5},
+          "arrow": {"length": 26, "label": {"text": "*v*"}, "gap": 2, "offset": 9, "headSize": 13.1, "strokeWidth": 1.35}
+        },
+        {
+          "id": "A1",
+          "at": 217.72,
+          "height": 26.96,
+          "lift": 101.2,
+          "shape": "cube",
+          "dash": [4, 2.7],
+          "arrow": {"length": 26, "gap": 2, "offset": 9, "headSize": 13.1, "strokeWidth": 1.35}
+        },
+        {
+          "id": "A2",
+          "at": 401.12,
+          "height": 26.96,
+          "lift": 101.2,
+          "shape": "cube",
+          "label": {"text": "A", "dx": -29.8, "dy": -6.5},
+          "arrow": {"length": 26, "label": {"text": "5*v*"}, "gap": 2, "offset": 9, "headSize": 13.1, "strokeWidth": 1.35}
+        },
+        {
+          "id": "B0",
+          "at": 40.38,
+          "height": 26.96,
+          "lift": 30.51,
+          "shape": "cube",
+          "dash": [4, 2.7],
+          "label": {"text": "B", "dx": -29.8, "dy": -6.5},
+          "arrow": {"length": 26, "gap": 2, "offset": 9, "headSize": 13.1, "strokeWidth": 1.35}
+        },
+        {
+          "id": "B1",
+          "at": 186.98,
+          "height": 26.96,
+          "lift": 30.51,
+          "shape": "cube",
+          "dash": [4, 2.7],
+          "arrow": {"length": 26, "gap": 2, "offset": 9, "headSize": 13.1, "strokeWidth": 1.35}
+        },
+        {
+          "id": "B2",
+          "at": 370.76,
+          "height": 26.96,
+          "lift": 30.51,
+          "shape": "cube",
+          "label": {"text": "B", "dx": -29.8, "dy": -6.5},
+          "arrow": {"length": 26, "gap": 2, "offset": 9, "headSize": 13.1, "strokeWidth": 1.35}
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1,
+      "axis": {"label": {"text": "*x*", "dx": -8, "dy": 13.6}, "headSize": 14.9},
+      "ticks": [
+        {"at": 34.1, "label": {"text": "0", "dy": 18.2}, "size": 9.6, "kind": "gate"},
+        {"at": 70.8, "label": {"text": "*L*", "dy": 18.2}, "size": 9.6, "kind": "none"},
+        {"at": 181.2, "label": {"text": "4*L*", "dy": 18.2}, "size": 9.6, "kind": "gate"},
+        {"at": 365.17, "label": {"text": "9*L*", "dy": 18.2}, "size": 9.6, "kind": "gate"}
+      ],
+      "guides": [
+        {
+          "from": {"x": 100.78, "y": -158.61},
+          "to": {"x": 137.97, "y": -158.61},
+          "baseline": -158.61,
+          "kind": "dimension",
+          "label": "Ⅰ",
+          "dy": -15.3,
+          "headSize": 11,
+          "extension": 0,
+          "strokeWidth": 0.9
+        },
+        {
+          "from": {"x": 137.97, "y": -158.61},
+          "to": {"x": 247.55, "y": -158.61},
+          "baseline": -158.61,
+          "kind": "dimension",
+          "label": "Ⅱ",
+          "dy": -15.3,
+          "headSize": 11,
+          "extension": 0,
+          "strokeWidth": 0.9
+        },
+        {
+          "from": {"x": 247.55, "y": -158.61},
+          "to": {"x": 432.18, "y": -158.61},
+          "baseline": -158.61,
+          "kind": "dimension",
+          "label": "Ⅲ",
+          "dy": -15.3,
+          "headSize": 11,
+          "extension": 0,
+          "strokeWidth": 0.9
+        }
+      ],
+      "road": {
+        "height": 141.66,
+        "skew": 0.427,
+        "fill": "#e5e5e5",
+        "centerColor": "white",
+        "centerWidth": 2.58,
+        "dash": [10.25, 4.85],
+        "laneGuides": true
+      },
+      "annotations": [
+        {"kind": "line", "x": 107.51, "y": -173.32, "x2": 94.09, "y2": -142.87, "strokeWidth": 0.94},
+        {"kind": "line", "x": 144.51, "y": -173.32, "x2": 131.09, "y2": -142.87, "strokeWidth": 0.94},
+        {"kind": "line", "x": 254.3, "y": -173.32, "x2": 240.88, "y2": -142.87, "strokeWidth": 0.94},
+        {"kind": "line", "x": 438.4, "y": -173.32, "x2": 424.98, "y2": -142.87, "strokeWidth": 0.94},
+        {"kind": "line", "x": 70.8, "y": 0.0, "x2": 131.4, "y2": -141.65, "dash": [4.5, 3], "strokeWidth": 0.97}
+      ]
+    }
+  ]
+}

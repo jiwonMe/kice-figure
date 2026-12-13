@@ -1,0 +1,103 @@
+import {fringeStrip} from "./fringe-schema.js";
+import {
+  annotations,
+  base,
+  flag,
+  id,
+  layout,
+  list,
+  measurementSchema,
+  number,
+  object,
+  offsetLabel,
+  position,
+  positive,
+} from "./diagram-schema.js";
+
+const anchor = {
+  oneOf: [
+    number,
+    id,
+    object(position, ["x", "y"]),
+    object(
+      {part: id, end: {enum: ["top", "bottom", "tip", "base", "upperSlit", "lowerSlit"]}, dx: number, dy: number},
+      ["part"],
+    ),
+  ],
+};
+const part = object(
+  {
+    id,
+    kind: {
+      enum: [
+        "lens",
+        "object",
+        "image",
+        "point",
+        "eye",
+        "lamp",
+        "screen",
+        "target",
+        "magnifier",
+        "laser",
+        "slit",
+        "illumination",
+        "sensor",
+      ],
+    },
+    at: number,
+    height: number,
+    width: positive,
+    offset: number,
+    strokeWidth: {...number, minimum: 0},
+    fill: id,
+    dash: list(positive, 1),
+    label: offsetLabel,
+    axisLabel: offsetLabel,
+    dot: positive,
+    tick: positive,
+    centerLine: {enum: ["above", "below", "both"]},
+    profile: {enum: ["convex", "concave"]},
+    headWidth: positive,
+    headLength: positive,
+    carriage: positive,
+    slant: number,
+    free: flag,
+    aperture: positive,
+    separation: positive,
+    count: {type: "integer", minimum: 1, maximum: 64},
+    pattern: fringeStrip,
+    patternGap: number,
+  },
+  ["id", "kind", "at"],
+);
+export const opticalBench = object(
+  {
+    type: {const: "opticalBench"},
+    ...layout,
+    length: positive,
+    parts: list(part),
+    axis: object({hidden: flag, head: positive, label: offsetLabel}),
+    rail: object(
+      {
+        top: number,
+        depth: positive,
+        skew: number,
+        thickness: positive,
+        spacing: positive,
+        openEnd: flag,
+        plain: flag,
+        fill: id,
+        faceFill: id,
+      },
+      ["top", "depth", "skew", "thickness"],
+    ),
+    construction: object(
+      {lens: id, object: id, focalLength: positive, imageLabel: offsetLabel, showRays: flag, showFoci: flag},
+      ["lens", "object", "focalLength"],
+    ),
+    guides: list(measurementSchema(anchor).guide),
+    annotations,
+  },
+  [...base, "parts", "length"],
+);

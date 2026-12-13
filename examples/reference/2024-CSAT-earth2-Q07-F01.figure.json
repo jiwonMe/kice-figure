@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 762, "height": 240},
+  "description": "2024-CSAT-earth2-Q07-F01 · 해파의 진행과 해수면 · 물 입자의 궤적과 수심",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "oceanWave",
+      "x": 10.64,
+      "y": 87.15,
+      "width": 670.63,
+      "depth": 141.91,
+      "wavelength": 440.47,
+      "amplitude": 13.82,
+      "crest": 115.62,
+      "fontSize": 23.4,
+      "particles": [
+        {"id": "P", "phase": 0, "rx": 24.08, "label": {"text": "물 입자", "dx": -54.78, "dy": -27.93}, "dot": 3.42},
+        {"id": "Q", "phase": 0.5022, "rx": 24.08, "trackLabel": {"text": "궤적", "dx": -48.3, "dy": -41.98}, "dot": 3.42},
+        {"id": "R", "phase": 1, "rx": 24.08, "dot": 3.42}
+      ],
+      "bottom": [{"x": 0.0, "y": 108.06}, {"x": 670.63, "y": 108.06}],
+      "travel": {
+        "x": 444.85,
+        "y": -48.9,
+        "length": 169.16,
+        "label": {"text": "파의 진행 방향", "dx": -6.95, "dy": -16.09, "fontSize": 23.02},
+        "headSize": 12.35
+      },
+      "strokeWidth": 1.14,
+      "guides": [
+        {"from": {"x": 98.77, "y": -30.98}, "to": "P", "strokeWidth": 0.92},
+        {"from": {"x": 310.85, "y": -31.32}, "to": {"x": 328.11, "y": -13.02}, "strokeWidth": 0.92}
+      ],
+      "annotations": [
+        {"x": 710.01, "y": -0.35, "text": "해수면", "fontSize": 23.08},
+        {"x": 710.0, "y": 105.83, "text": "해저면", "fontSize": 23.06}
+      ],
+      "water": "#d8d8d8",
+      "land": "#828282",
+      "landEnd": "#d9d9d9",
+      "drift": 2.52
+    }
+  ]
+}

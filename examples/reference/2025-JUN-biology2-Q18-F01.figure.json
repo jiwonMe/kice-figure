@@ -1,0 +1,103 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 402, "height": 225},
+  "description": "2025-JUN-biology2-Q18-F01 · 물질 전환·반응식 연결 · 각 단계의 전환과 계수 표기",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "L1",
+          "x": 79.47,
+          "y": 37.19,
+          "width": 136.5,
+          "height": 44.35,
+          "label": {"text": "포도당", "dx": 0, "dy": 0.2, "fontSize": 24.721},
+          "corner": 8.01
+        },
+        {
+          "id": "R1",
+          "x": 323.005,
+          "y": 37.19,
+          "width": 136.41,
+          "height": 44.35,
+          "label": {"text": "과당 2인산", "dx": 0, "dy": 0.2, "fontSize": 23.348},
+          "corner": 8.01
+        },
+        {
+          "id": "L2",
+          "x": 79.47,
+          "y": 113.76,
+          "width": 136.5,
+          "height": 44.35,
+          "label": {"text": "과당 2인산", "dx": 0, "dy": 0.2, "fontSize": 23.348},
+          "corner": 8.01
+        },
+        {
+          "id": "R2",
+          "x": 323.005,
+          "y": 113.76,
+          "width": 136.41,
+          "height": 44.35,
+          "label": {"text": "피루브산", "dx": 0, "dy": 0.2, "fontSize": 24.721},
+          "corner": 8.01
+        },
+        {
+          "id": "L3",
+          "x": 79.47,
+          "y": 190.33,
+          "width": 136.5,
+          "height": 44.35,
+          "label": {"text": "피루브산", "dx": 0, "dy": 0.2, "fontSize": 24.721},
+          "corner": 8.01
+        },
+        {
+          "id": "R3",
+          "x": 323.005,
+          "y": 190.33,
+          "width": 136.41,
+          "height": 44.35,
+          "label": {"text": "아세틸 CoA", "dx": -1, "dy": -0.8, "fontSize": 22.203},
+          "corner": 8.01
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "L1",
+          "to": "R1",
+          "label": {"text": "Ⅰ", "dx": -5, "dy": -16.26, "fontSize": 24.224},
+          "startGap": 10.93,
+          "endGap": 23.86,
+          "strokeWidth": 1.49
+        },
+        {
+          "id": "e2",
+          "from": "L2",
+          "to": "R2",
+          "label": {"text": "Ⅱ", "dx": -3, "dy": -17.26, "fontSize": 25.023},
+          "caption": {"text": "2", "dx": 13.691, "dy": -1, "fontSize": 27.691, "at": 1},
+          "startGap": 10.93,
+          "endGap": 23.86,
+          "strokeWidth": 1.49
+        },
+        {
+          "id": "e3",
+          "from": "L3",
+          "to": "R3",
+          "label": {"text": "Ⅲ", "dx": -1, "dy": -16.26, "fontSize": 24.224},
+          "startGap": 10.93,
+          "endGap": 23.86,
+          "strokeWidth": 1.49
+        }
+      ],
+      "strokeWidth": 1.21,
+      "headSize": 17.36,
+      "fontSize": 22.9
+    }
+  ]
+}

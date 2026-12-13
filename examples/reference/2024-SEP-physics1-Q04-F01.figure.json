@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 486, "height": 321},
+  "description": "2024-SEP-physics1-Q04-F01 · 에너지 준위·전이 · 연결된 준위와 전이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "energyLevels",
+      "x": 87.2,
+      "y": 13.1,
+      "width": 294.8,
+      "height": 254.1,
+      "levels": [
+        {
+          "id": "5",
+          "y": 50.6,
+          "energy": {"text": "*E*_5", "dx": -24, "dy": -2},
+          "state": {"text": "*n*=5", "dx": 31, "dy": -6},
+          "n": 5
+        },
+        {"id": "4", "y": 70.23, "energy": {"text": "*E*_4", "dx": -24, "dy": 0}, "n": 4},
+        {"id": "3", "y": 113, "energy": {"text": "*E*_3", "dx": -24, "dy": 0}, "n": 3},
+        {"id": "2", "y": 236.45, "energy": {"text": "*E*_2", "dx": -24, "dy": 0}, "n": 2}
+      ],
+      "transitions": [
+        {
+          "id": "A",
+          "from": "3",
+          "to": "2",
+          "x": 41.1,
+          "label": {"text": "A", "dx": -14, "dy": -6},
+          "headSize": 13.6,
+          "strokeWidth": 0.9
+        },
+        {
+          "id": "B",
+          "from": "4",
+          "to": "2",
+          "x": 106.8,
+          "label": {"text": "B", "dx": -14, "dy": 16},
+          "headSize": 13.6,
+          "strokeWidth": 0.9
+        },
+        {
+          "id": "C",
+          "from": "5",
+          "to": "2",
+          "x": 171.8,
+          "label": {"text": "C", "dx": -14, "dy": 26},
+          "headSize": 13.6,
+          "strokeWidth": 0.9
+        },
+        {
+          "id": "D",
+          "from": "4",
+          "to": "5",
+          "x": 237.1,
+          "label": {"text": "D", "dx": -14, "dy": 33},
+          "headSize": 13.6,
+          "strokeWidth": 0.9
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 2.55,
+      "title": {"text": "에너지", "dx": -45, "dy": 11, "fontSize": 23.6},
+      "axisWidth": 1.1,
+      "annotations": [{"x": 138.0, "y": 281.9, "text": "(가)", "fontSize": 28}]
+    }
+  ]
+}

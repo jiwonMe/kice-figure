@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 324, "height": 330},
+  "description": "2024-CSAT-physics1-Q09-F01 · 실·도르래 연결 · 받침면과 매단 물체의 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {"id": "roof", "kind": "ceiling", "x": 136.085, "y": 9.96, "width": 242.81, "height": 2, "strokeWidth": 2.75},
+        {
+          "id": "base",
+          "kind": "floor",
+          "x": 137.18,
+          "y": 246.88,
+          "width": 242.66,
+          "height": 1,
+          "label": {"text": "수평면", "dx": 87.09, "dy": 19.14, "fontSize": 23.56},
+          "strokeWidth": 1.52
+        },
+        {
+          "id": "P",
+          "kind": "pulley",
+          "x": -51.095,
+          "y": 0.06,
+          "width": 36.08,
+          "height": 43.74,
+          "support": "roof",
+          "hang": {"at": "hook"},
+          "strokeWidth": 0.96,
+          "coupled": true
+        },
+        {
+          "id": "Q",
+          "kind": "pulley",
+          "x": 50.945,
+          "y": 0.06,
+          "width": 36.12,
+          "height": 43.76,
+          "support": "roof",
+          "hang": {"at": "hook"},
+          "strokeWidth": 0.96,
+          "coupled": true
+        },
+        {
+          "id": "pan",
+          "kind": "load",
+          "x": 0.11,
+          "y": 141.77,
+          "width": 61.35,
+          "height": 16.12,
+          "label": {"text": "판", "dx": -45.89, "dy": 0.28, "fontSize": 23.65},
+          "support": "P",
+          "hang": {"at": "leftRope", "label": {"text": "p", "dx": -12.65, "dy": -12.97, "fontSize": 27.55}, "strokeWidth": 0.99},
+          "fill": "#ccc",
+          "strokeWidth": 1.23
+        },
+        {
+          "id": "load",
+          "kind": "load",
+          "x": 0.05,
+          "y": 113.99,
+          "width": 42.65,
+          "height": 43.89,
+          "label": {"text": "추", "dx": 36.77, "dy": 14.71, "fontSize": 23.66},
+          "support": "Q",
+          "hang": {"at": "rightRope", "strokeWidth": 0.99},
+          "fill": "#ccc",
+          "strokeWidth": 1.28
+        }
+      ],
+      "strokeWidth": 1.05,
+      "fontSize": 26.7,
+      "guides": [
+        {
+          "from": {"unit": "P", "dx": 0, "dy": -18.14, "pin": "center"},
+          "to": {"unit": "Q", "dx": 0, "dy": -18.14, "pin": "center"},
+          "strokeWidth": 0.96
+        },
+        {
+          "from": {"unit": "pan", "pin": "base"},
+          "to": {"unit": "base", "dx": -70.12, "dy": 0.03, "pin": "top"},
+          "strokeWidth": 0.96,
+          "label": "q",
+          "fontSize": 27.56,
+          "dx": -12.36,
+          "dy": -3.21
+        },
+        {
+          "from": {"unit": "base", "dx": -70.12, "dy": -14.36, "pin": "center"},
+          "to": {"unit": "base", "dx": -55.65, "dy": -14.36, "pin": "center"},
+          "strokeWidth": 0.89
+        },
+        {
+          "from": {"unit": "base", "dx": -55.65, "dy": -14.36, "pin": "center"},
+          "to": {"unit": "base", "dx": -55.65, "dy": -0.04, "pin": "center"},
+          "strokeWidth": 0.89
+        }
+      ],
+      "annotations": [{"x": 136.03, "y": 300.44, "text": "(가)", "fontSize": 29.4}]
+    }
+  ]
+}

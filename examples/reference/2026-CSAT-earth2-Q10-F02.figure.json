@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 216, "height": 222},
+  "description": "2026-CSAT-earth2-Q10-F02 · 규산염 사면체 반복 · 판상으로 연결된 규산염 구조",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "tetrahedralNet",
+      "x": 35.731,
+      "y": 33.366,
+      "rows": 7,
+      "chains": 4,
+      "radius": 14.853,
+      "aspect": 1.007939,
+      "style": "spheres",
+      "inward": true,
+      "oxygenRadius": 9.57,
+      "centerRadius": 9.58,
+      "dotRadius": 4.1,
+      "strokeWidth": 1.03,
+      "annotations": [
+        {"kind": "line", "x": -35.9, "y": -31.14, "x2": 180.1, "y2": -31.14, "strokeWidth": 0.92},
+        {"kind": "line", "x": -35.9, "y": 185.02, "x2": 180.1, "y2": 185.02, "strokeWidth": 0.92}
+      ]
+    }
+  ]
+}

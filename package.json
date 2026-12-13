@@ -25,6 +25,8 @@
     "validate": "node dist/cli/figure.js validate",
     "preschema:build": "npm run --silent build",
     "schema:build": "node dist/scripts/build-schema.js",
+    "precoverage:science": "npm run --silent build",
+    "coverage:science": "node dist/scripts/science-references.js",
     "precheck:references": "npm run --silent build",
     "check:references": "node dist/scripts/check-references.js",
     "pretest": "npm run --silent build",

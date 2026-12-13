@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 828, "height": 231},
+  "description": "2023-CSAT-earth2-Q02-F01 · 해파의 진행과 해수면 · 물 입자의 궤적과 수심",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "oceanWave",
+      "x": 22.83,
+      "y": 118.82,
+      "width": 784.73,
+      "depth": 99.4,
+      "wavelength": 656.2,
+      "amplitude": 27.12,
+      "crest": 394.68,
+      "fontSize": 23.4,
+      "particles": [
+        {
+          "id": "A",
+          "phase": -0.5,
+          "rx": 40.6,
+          "arrow": {"angle": -96, "sweep": -58, "gap": 18.59, "headSize": 11.84},
+          "dot": 4.52
+        },
+        {
+          "id": "B",
+          "phase": -0.225,
+          "rx": 40.6,
+          "label": {"text": "물 입자", "dx": 19, "dy": -51.25},
+          "arrow": {"angle": -21, "sweep": -80, "gap": 15.05, "headSize": 11.84},
+          "dot": 4.34
+        },
+        {"id": "C", "phase": 0, "rx": 40.6, "arrow": {"angle": 90, "sweep": -75, "gap": 20.35, "headSize": 11.84}, "dot": 4.52},
+        {
+          "id": "D",
+          "phase": 0.2225,
+          "rx": 40.6,
+          "trackLabel": {"text": "궤적", "dx": 60, "dy": -51.25},
+          "arrow": {"angle": 150, "sweep": -75, "gap": 16.88, "headSize": 11.84},
+          "dot": 4.45
+        },
+        {
+          "id": "E",
+          "phase": 0.5,
+          "rx": 40.6,
+          "arrow": {"angle": -92, "sweep": -60, "gap": 18.4, "headSize": 11.88},
+          "dot": 4.52
+        }
+      ],
+      "strokeWidth": 1.19,
+      "guides": [
+        {"from": {"x": 153.24, "y": -16.55}, "to": {"at": 137.54, "on": "surface"}, "strokeWidth": 0.92},
+        {"from": {"x": 293.39, "y": -37.35}, "to": "B", "strokeWidth": 0.92},
+        {"from": {"x": 601.99, "y": -37.24}, "to": {"x": 583.77, "y": -14.89}, "strokeWidth": 0.92}
+      ],
+      "annotations": [
+        {"x": 0.62, "y": -96.89, "text": "서", "fontSize": 23.18},
+        {"x": 784.47, "y": -97.21, "text": "동", "fontSize": 23.29},
+        {"x": 154.81, "y": -33.95, "text": "해수면", "fontSize": 23.4}
+      ],
+      "drift": 30.79,
+      "water": "#d8d8d8",
+      "sky": 79.84,
+      "frame": "full"
+    }
+  ]
+}

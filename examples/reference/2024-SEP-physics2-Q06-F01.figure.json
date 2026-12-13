@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 372, "height": 222},
+  "description": "2024-SEP-physics2-Q06-F01 · 광축 위 렌즈와 물체·상의 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 8.5,
+      "y": 110,
+      "length": 259.5,
+      "fontSize": 26.5,
+      "strokeWidth": 1.5,
+      "parts": [
+        {
+          "id": "o",
+          "kind": "object",
+          "at": 36.6,
+          "height": 49.3,
+          "width": 9.2,
+          "label": {"text": "물체", "dx": -1, "dy": -64.8, "fontSize": 23},
+          "fill": "#808080",
+          "headWidth": 22.5,
+          "headLength": 11.4
+        },
+        {"id": "L", "kind": "lens", "at": 165.8, "height": 158.7, "width": 19.7, "strokeWidth": 0.86, "centerLine": "below"}
+      ],
+      "axis": {"label": {"text": "광축", "dx": 286.5, "dy": 0, "fontSize": 23}},
+      "guides": [
+        {
+          "kind": "dimension",
+          "from": "o",
+          "to": "L",
+          "baseline": 39.2,
+          "axis": "x",
+          "extension": 17.5,
+          "label": "*x*",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "dash": [4.5, 3.6],
+          "headSize": 11.6
+        }
+      ]
+    }
+  ]
+}

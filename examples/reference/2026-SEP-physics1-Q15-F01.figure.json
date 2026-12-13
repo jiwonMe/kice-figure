@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 477, "height": 252},
+  "description": "2026-SEP-physics1-Q15-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 160.35,
+      "y": 141.59,
+      "unit": 42.05,
+      "points": [],
+      "xAxis": {
+        "min": 0.0,
+        "max": 7.241379,
+        "ticks": [
+          {"at": 0, "label": "0", "dx": -11, "dy": 0, "length": 0},
+          {"at": 1, "length": 11.7},
+          {"at": 2, "label": "2*d*", "dy": 16.52, "length": 0, "haloWidth": 6.3},
+          {"at": 3, "length": 11.7},
+          {"at": 4, "label": "4*d*", "dy": 16.52, "length": 0, "haloWidth": 6.3},
+          {"at": 5, "length": 11.7},
+          {"at": 6, "label": "6*d*", "dy": 16.52, "length": 11.7, "haloWidth": 6.3}
+        ]
+      },
+      "yAxis": {
+        "min": -2.36742,
+        "max": 2.844709,
+        "ticks": [
+          {"at": -1, "label": "−*d*", "dx": -20.3, "dy": 14, "length": 12.5},
+          {"at": 1, "label": "*d*", "dx": -13, "dy": -12.3, "length": 12.5}
+        ]
+      },
+      "regions": [
+        {"x": 0.0, "y": -2.02378, "width": 1.99905, "height": 4.05208, "fill": "#b2b2b2", "strokeWidth": 1.6},
+        {"x": 1.99905, "y": -2.02378, "width": 2.00166, "height": 2.02378, "fill": "#cbcbcb", "strokeWidth": 1.6},
+        {"x": 4.00071, "y": 0.0, "width": 2.0038, "height": 2.0283, "fill": "#e5e5e5", "strokeWidth": 1.6}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": 41.5, "y": -64.59, "text": "Ⅰ", "fontSize": 27.37, "haloWidth": 4.7},
+        {"x": 125.62, "y": 64.71, "text": "Ⅱ", "fontSize": 27.37, "haloWidth": 4.7},
+        {"x": 210.45, "y": -64.59, "text": "Ⅲ", "fontSize": 27.37, "haloWidth": 4.7},
+        {"kind": "line", "x": -66.43, "y": -42.5, "x2": 0.0, "y2": -42.5, "dash": [4.4, 3], "strokeWidth": 0.93},
+        {"kind": "line", "x": -66.43, "y": 42.47, "x2": 0.0, "y2": 42.47, "dash": [4.4, 3], "strokeWidth": 0.93}
+      ]
+    },
+    {
+      "type": "inductionLoop",
+      "x": 51.745,
+      "y": 141.635,
+      "shape": {"kind": "frame", "width": 84.15, "height": 84.85},
+      "positions": [
+        {
+          "id": "P1",
+          "x": 0.0,
+          "y": 0.0,
+          "marker": {"edge": "right", "radius": 4.4, "label": {"text": "p", "dx": -15.8, "dy": -2.25}},
+          "velocity": {"angle": 0, "gap": 7.7, "length": 27.75, "headSize": 11.24},
+          "dimensions": [{"label": {"text": "2*d*", "dy": 15.6}, "distance": 10.48, "side": "bottom", "extension": 7.5, "headSize": 11}],
+          "squares": [{"edge": "right", "at": 1, "size": 11.5, "angle": 0}]
+        }
+      ],
+      "strokeWidth": 2.56,
+      "fontSize": 26.4
+    }
+  ]
+}

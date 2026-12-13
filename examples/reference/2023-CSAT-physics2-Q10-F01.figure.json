@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 435, "height": 294},
+  "description": "2023-CSAT-physics2-Q10-F01 · 음원과 음파 측정기 · 위치와 진행 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 12.19,
+      "y": 200.5,
+      "length": 347.91,
+      "size": 40,
+      "bodies": [
+        {
+          "id": "P",
+          "at": 55.07,
+          "width": 22.12,
+          "height": 65.395,
+          "lift": 0,
+          "shape": "soundMeter",
+          "fill": "#d9d9d9",
+          "strokeWidth": 1,
+          "label": {"text": "정지", "dx": -31.28, "dy": 1.237, "fontSize": 23.1},
+          "title": {"text": "음파\n측정기", "dx": 5.04, "dy": -64.163, "fontSize": 23.45},
+          "sound": {
+            "facing": "right",
+            "mount": "stand",
+            "aperture": 23.95,
+            "depth": 10.87,
+            "neck": 7.47,
+            "post": 4.11,
+            "baseHeight": 7.42
+          }
+        },
+        {
+          "id": "S",
+          "at": 208.26,
+          "width": 33.86,
+          "height": 65.17,
+          "lift": 0,
+          "shape": "speaker",
+          "fill": "#cacaca",
+          "strokeWidth": 1,
+          "title": {"text": "음원", "dx": -0.49, "dy": -49.195, "fontSize": 23.32},
+          "sound": {
+            "facing": "left",
+            "mount": "wheels",
+            "aperture": 23.7,
+            "depth": 10.7,
+            "neck": 7.64,
+            "post": 3.8,
+            "baseHeight": 27,
+            "wheel": 4.96,
+            "waves": {"count": 3, "pitch": 8, "gap": 3.7, "radius": 8.6, "spread": 33, "strokeWidth": 1.48, "stroke": "#666"}
+          }
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.06,
+      "surface": {"text": "수평면", "dx": -31.43, "dy": 15.41, "fontSize": 22.9},
+      "caption": {"text": "(가)", "dx": 0.075, "dy": 65.45, "fontSize": 30.7},
+      "guides": [
+        {
+          "from": {"body": "P", "edge": "bottom"},
+          "to": {"body": "S", "edge": "bottom"},
+          "baseline": 12.51,
+          "kind": "dimension",
+          "label": "*x*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 26.8,
+          "headSize": 11,
+          "extension": 10,
+          "strokeWidth": 0.75
+        }
+      ]
+    }
+  ]
+}

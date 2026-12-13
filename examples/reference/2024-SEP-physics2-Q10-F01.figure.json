@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 573, "height": 288},
+  "description": "2024-SEP-physics2-Q10-F01 · 이중 슬릿과 스크린의 간섭무늬",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 25.6,
+      "y": 118.1,
+      "length": 504.4,
+      "parts": [
+        {
+          "id": "light",
+          "kind": "illumination",
+          "at": 21.95,
+          "height": 0,
+          "width": 43.9,
+          "label": {"text": "단색광", "dx": -4, "dy": -20, "fontSize": 23.7},
+          "strokeWidth": 1.72,
+          "axisLabel": {"text": "*λ*", "dx": 0, "dy": 20},
+          "headLength": 11,
+          "count": 1
+        },
+        {
+          "id": "S",
+          "kind": "slit",
+          "at": 66.45,
+          "height": 135.2,
+          "width": 8.1,
+          "label": {"text": "단일\n슬릿", "dx": 0, "dy": 98.45, "fontSize": 23.5},
+          "aperture": 10.1
+        },
+        {
+          "id": "D",
+          "kind": "slit",
+          "at": 152.9,
+          "height": 207.1,
+          "width": 8.2,
+          "label": {"text": "이중\n슬릿", "dx": 0, "dy": 134.2, "fontSize": 23},
+          "aperture": 10.1,
+          "separation": 72.9
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "at": 468.4,
+          "height": 221.7,
+          "width": 1.5,
+          "label": {"text": "스크린", "dx": 0, "dy": 130.7, "fontSize": 23},
+          "offset": 0.2,
+          "pattern": {
+            "width": 29.1,
+            "height": 213.7,
+            "period": 26.76,
+            "phase": 0,
+            "profile": "linear",
+            "dark": 126,
+            "light": 247,
+            "measure": {
+              "start": 0,
+              "baseline": 30.6,
+              "cycles": 2,
+              "extension": 10,
+              "clearance": 2,
+              "headSize": 11,
+              "label": {"text": "*y*", "dx": 12, "dy": 0, "fontSize": 27}
+            }
+          },
+          "patternGap": 6.5
+        },
+        {"id": "P", "kind": "point", "at": 467.9, "label": {"text": "P", "dx": -17, "dy": -13}, "offset": -66, "dot": 4.5},
+        {"id": "O", "kind": "point", "at": 467.9, "label": {"text": "O", "dx": -16, "dy": -15}, "dot": 4.55},
+        {"id": "Q", "kind": "point", "at": 467.9, "label": {"text": "Q", "dx": -16, "dy": 0}, "offset": 53.3, "dot": 4.45}
+      ],
+      "guides": [
+        {"from": "S", "to": "O", "strokeWidth": 0.9, "dash": [4.5, 3]},
+        {
+          "kind": "dimension",
+          "from": {"part": "D", "end": "upperSlit", "dx": 0, "dy": 0},
+          "to": {"part": "D", "end": "lowerSlit", "dx": 0, "dy": 0},
+          "baseline": 121.0,
+          "axis": "y",
+          "extension": 12,
+          "label": "*d*",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        },
+        {
+          "kind": "dimension",
+          "from": {"part": "D", "dx": 4.2, "dy": 93.2},
+          "to": {"part": "O", "dy": 93.2},
+          "baseline": 93.2,
+          "axis": "x",
+          "extension": 0,
+          "label": "*L*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 30,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        },
+        {"from": "S", "to": {"part": "D", "end": "upperSlit", "dx": 0, "dy": 0}, "strokeWidth": 0.86},
+        {"from": "S", "to": {"part": "D", "end": "lowerSlit", "dx": 0, "dy": 0}, "strokeWidth": 0.86},
+        {"from": {"part": "D", "end": "upperSlit", "dx": 0, "dy": 0}, "to": "P", "strokeWidth": 0.94},
+        {
+          "from": {"x": 300.4, "y": -50.3385},
+          "to": {"x": 310.4, "y": -51.225},
+          "strokeWidth": 0.96,
+          "kind": "arrow",
+          "headSize": 10.8
+        },
+        {"from": {"part": "D", "end": "lowerSlit", "dx": 0, "dy": 0}, "to": "P", "strokeWidth": 0.94},
+        {
+          "from": {"x": 300.4, "y": -11.7015},
+          "to": {"x": 310.4, "y": -14.775},
+          "strokeWidth": 0.96,
+          "kind": "arrow",
+          "headSize": 10.8
+        },
+        {
+          "from": {"part": "D", "end": "upperSlit", "dx": 0, "dy": 0},
+          "to": {"x": 175.4, "y": 29.9},
+          "strokeWidth": 0.8,
+          "dash": [3.6, 2.25]
+        },
+        {
+          "from": {"part": "D", "end": "lowerSlit", "dx": 0, "dy": 0},
+          "to": {"x": 170.4, "y": 42.1},
+          "strokeWidth": 0.8,
+          "dash": [3.6, 2.25]
+        },
+        {"from": {"x": 175.4, "y": 29.9}, "to": {"x": 170.4, "y": 42.1}, "strokeWidth": 0.8, "dash": [3.6, 2.25]},
+        {"from": {"x": 170.4, "y": 42.1}, "to": {"x": 184.1, "y": 51.4}, "strokeWidth": 0.88},
+        {"from": {"x": 172.2, "y": 19.1}, "to": {"x": 181.8, "y": 16.3}, "strokeWidth": 0.9},
+        {"from": {"x": 181.8, "y": 16.3}, "to": {"x": 184.7, "y": 26.2}, "strokeWidth": 0.9},
+        {"from": {"part": "D", "dx": -14.1, "dy": 0}, "to": {"part": "D", "dx": -14.1, "dy": 10}, "strokeWidth": 0.85},
+        {"from": {"part": "D", "dx": -14.1, "dy": 10}, "to": {"part": "D", "dx": -4.1, "dy": 10}, "strokeWidth": 0.85},
+        {"from": {"part": "O", "dx": -9.3, "dy": 0}, "to": {"part": "O", "dx": -9.3, "dy": 10.5}, "strokeWidth": 0.85},
+        {"from": {"part": "O", "dx": -9.3, "dy": 10.5}, "to": {"part": "O", "dx": 0, "dy": 10.5}, "strokeWidth": 0.85}
+      ],
+      "axis": {"hidden": true},
+      "fontSize": 26.5,
+      "annotations": [
+        {"x": 131.3, "y": -55.599999999999994, "text": "S_1", "fontSize": 26.5},
+        {"x": 131.3, "y": 52.30000000000001, "text": "S_2", "fontSize": 26.5},
+        {"x": 191.4, "y": 52.900000000000006, "text": "*x*", "fontSize": 26.5}
+      ]
+    }
+  ]
+}

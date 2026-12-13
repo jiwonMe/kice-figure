@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 321, "height": 261},
+  "description": "2026-CSAT-biology1-Q06-F01 · 세부형 재검토 · 군집과 환경의 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "particleScene",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22.85,
+      "strokeWidth": 1.29,
+      "species": [
+        {"id": "A", "radius": 6.67, "fill": "white", "strokeWidth": 0.93, "shape": "triangle"},
+        {"id": "B", "radius": 6.39, "fill": "#b3b3b3", "strokeWidth": 0.94, "shape": "square"},
+        {"id": "C", "radius": 6.01, "fill": "black", "strokeWidth": 0}
+      ],
+      "particles": [
+        {"id": "P1", "species": "A", "x": -9.65, "y": -12.2, "frame": "2-2"},
+        {"id": "P2", "species": "A", "x": -12.62, "y": 6.69, "frame": "2-2"},
+        {"id": "P3", "species": "A", "x": 7.23, "y": 10.43, "frame": "2-2"},
+        {"id": "P4", "species": "A", "x": -10.66, "y": -1.35, "frame": "2-4"},
+        {"id": "P5", "species": "A", "x": -9.79, "y": -10.23, "frame": "3-2"},
+        {"id": "P6", "species": "A", "x": 9.45, "y": 5.18, "frame": "3-2"},
+        {"id": "P7", "species": "A", "x": -5.23, "y": -10.35, "frame": "3-4"},
+        {"id": "P8", "species": "A", "x": 11.37, "y": 11.33, "frame": "3-4"},
+        {"id": "P9", "species": "B", "x": -4.07, "y": 0.72, "frame": "1-2"},
+        {"id": "P10", "species": "B", "x": -4.16, "y": -2.68, "frame": "1-3"},
+        {"id": "P11", "species": "B", "x": 6.77, "y": -10.38, "frame": "2-3"},
+        {"id": "P12", "species": "B", "x": 4.33, "y": 8.66, "frame": "2-3"},
+        {"id": "P13", "species": "B", "x": 8.45, "y": -7.33, "frame": "3-1"},
+        {"id": "P14", "species": "B", "x": -10.4, "y": 9.76, "frame": "3-4"},
+        {"id": "P15", "species": "B", "x": 6.28, "y": -8.54, "frame": "4-1"},
+        {"id": "P16", "species": "B", "x": -2.54, "y": -4.29, "frame": "4-2"},
+        {"id": "P17", "species": "B", "x": -11.86, "y": 7.02, "frame": "4-3"},
+        {"id": "P18", "species": "B", "x": 8.24, "y": -8.27, "frame": "4-3"},
+        {"id": "P19", "species": "C", "x": -7.89, "y": -3.82, "frame": "1-4"},
+        {"id": "P20", "species": "C", "x": 8.07, "y": 4.84, "frame": "1-4"},
+        {"id": "P21", "species": "C", "x": 9.37, "y": 6.61, "frame": "2-1"},
+        {"id": "P22", "species": "C", "x": -13.98, "y": -13.36, "frame": "2-3"},
+        {"id": "P23", "species": "C", "x": -14.04, "y": 6.6, "frame": "2-3"},
+        {"id": "P24", "species": "C", "x": -14.09, "y": -15.44, "frame": "3-3"},
+        {"id": "P25", "species": "C", "x": -5.28, "y": 3.98, "frame": "3-3"}
+      ],
+      "frames": [
+        {"id": "1-1", "x": 34.56, "y": 65.23, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "1-2", "x": 88.63, "y": 65.23, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "1-3", "x": 142.7, "y": 65.23, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "1-4", "x": 196.77, "y": 65.23, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "2-1", "x": 34.56, "y": 119.22, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "2-2", "x": 88.63, "y": 119.22, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "2-3", "x": 142.7, "y": 119.22, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "2-4", "x": 196.77, "y": 119.22, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "3-1", "x": 34.56, "y": 173.21, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "3-2", "x": 88.63, "y": 173.21, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "3-3", "x": 142.7, "y": 173.21, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "3-4", "x": 196.77, "y": 173.21, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "4-1", "x": 34.56, "y": 227.2, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "4-2", "x": 88.63, "y": 227.2, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "4-3", "x": 142.7, "y": 227.2, "width": 50.14, "height": 49.89, "strokeWidth": 1.21},
+        {"id": "4-4", "x": 196.77, "y": 227.2, "width": 50.14, "height": 49.89, "strokeWidth": 1.21}
+      ],
+      "guides": [
+        {"from": {"x": 171.81, "y": 40.07}, "to": {"x": 178.03, "y": 33.64}, "strokeWidth": 1, "dash": [4.47, 3]},
+        {"from": {"x": 221.81, "y": 40.08}, "to": {"x": 216.16, "y": 33.25}, "strokeWidth": 1, "dash": [4.47, 3]},
+        {"from": {"x": 222.42, "y": 40.11}, "to": {"x": 235.42, "y": 53.25}, "strokeWidth": 1, "dash": [4.47, 3]},
+        {"from": {"x": 222.46, "y": 90.24}, "to": {"x": 235.42, "y": 77.31}, "strokeWidth": 1, "dash": [4.47, 3]}
+      ],
+      "annotations": [
+        {"x": 196.88, "y": 21.78, "text": "10 m", "fontSize": 25.52},
+        {"x": 249.58, "y": 65.57, "text": "10 m", "fontSize": 25.42}
+      ]
+    },
+    {
+      "type": "symbolLegend",
+      "x": 243.57,
+      "y": 178.34,
+      "entries": [
+        {"id": "종 A", "text": "종 A", "symbol": "triangle", "size": 13.32, "strokeWidth": 0.88},
+        {"id": "종 B", "text": "종 B", "symbol": "square", "size": 12.72, "fill": "#b2b2b2", "strokeWidth": 0.94},
+        {"id": "종 C", "text": "종 C", "symbol": "dot", "size": 12.09}
+      ],
+      "fontSize": 23.53,
+      "indent": 14.54,
+      "spacing": 5.66,
+      "separator": ""
+    }
+  ]
+}

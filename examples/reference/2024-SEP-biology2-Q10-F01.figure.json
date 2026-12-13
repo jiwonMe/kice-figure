@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 495, "height": 279},
+  "description": "2024-SEP-biology2-Q10-F01 · 순환 반응 경로 · 공통 원 위의 단계와 연결선, 출입하는 가지 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "ring": {"x": 209.84, "y": 121.6, "radius": 109.83},
+      "nodes": [
+        {
+          "id": "X",
+          "x": 0.1206,
+          "y": 0.0695,
+          "width": 72.55,
+          "height": 28.7,
+          "label": {"text": "X", "dy": 0.96, "fontSize": 27.316},
+          "caption": {"text": "ㄱ", "dx": -55, "dy": 0, "fontSize": 22.054, "circle": 11.86},
+          "angle": 150.05751,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "Y1",
+          "x": 1.7432,
+          "y": -0.9788,
+          "width": 72.55,
+          "height": 28.7,
+          "label": {"text": "Y", "dy": 0.96, "fontSize": 27.05},
+          "caption": {"text": "6", "dx": -47.91, "dy": 0.49, "fontSize": 26.89},
+          "angle": 29.31338,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "Y2",
+          "x": 2.8018,
+          "y": 1.6453,
+          "width": 72.55,
+          "height": 28.7,
+          "label": {"text": "Y", "dy": 0.96, "fontSize": 27.05},
+          "caption": {"text": "ㄷ", "dx": -55, "dy": 0, "fontSize": 22.054, "circle": 11.86},
+          "angle": -30.42239,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "RuBP",
+          "x": -0.9721,
+          "y": 0.5856,
+          "width": 72.55,
+          "height": 28.7,
+          "label": {"text": "RuBP", "dy": 0.96, "fontSize": 28.111},
+          "caption": {"text": "3", "dx": -47.91, "dy": 0.49, "fontSize": 25.61},
+          "angle": -148.93441,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "왼쪽",
+          "x": 37.64,
+          "y": 125.82,
+          "width": 55.68,
+          "height": 21.4,
+          "label": {"text": "3CO_2", "fontSize": 25.56},
+          "shape": "text",
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "오른쪽",
+          "x": 368.35,
+          "y": 123.18,
+          "width": 25.91,
+          "height": 23.71,
+          "label": {"text": "ㄴ", "dx": 0, "dy": 0, "fontSize": 22.313, "circle": 11.64},
+          "shape": "text",
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "산물",
+          "x": 423.51,
+          "y": 123.21,
+          "width": 72.44,
+          "height": 28.55,
+          "label": {"text": "Y", "dy": 1, "fontSize": 27.099},
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "경유",
+          "x": 423.51,
+          "y": 170.21,
+          "width": 0.19,
+          "height": 0.2,
+          "label": {"text": ""},
+          "shape": "text",
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "합성",
+          "x": 423.51,
+          "y": 216.3,
+          "width": 121.12,
+          "height": 23.46,
+          "label": {"text": "포도당 합성", "fontSize": 24.338},
+          "shape": "text",
+          "strokeWidth": 1.14
+        }
+      ],
+      "links": [
+        {"id": "e1", "from": "X", "to": "Y1", "route": "clockwise"},
+        {
+          "id": "e2",
+          "from": "Y1",
+          "to": "Y2",
+          "route": "clockwise",
+          "branches": [{"at": 0.26, "target": "오른쪽", "bend": 8.06, "gap": 4.39}]
+        },
+        {
+          "id": "e3",
+          "from": "Y2",
+          "to": "RuBP",
+          "label": {"text": "Ⅰ", "dx": 2.86, "dy": 20.67, "fontSize": 23.778},
+          "route": "clockwise"
+        },
+        {
+          "id": "e4",
+          "from": "RuBP",
+          "to": "X",
+          "route": "clockwise",
+          "branches": [{"at": 0.625, "target": "왼쪽", "bend": -9.48, "gap": 2.01, "direction": "in"}]
+        },
+        {"id": "e5", "from": "산물", "to": "경유", "endGap": 2.61},
+        {"id": "e6", "from": "경유", "to": "합성", "endGap": 4.14}
+      ],
+      "strokeWidth": 2.56,
+      "headSize": 14.31,
+      "fontSize": 26.31
+    }
+  ]
+}

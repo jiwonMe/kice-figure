@@ -1,0 +1,66 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 384, "height": 345},
+  "description": "2026-CSAT-physics2-Q15-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 131.5,
+      "y": 161.3,
+      "unit": 53.94,
+      "points": [
+        {"id": "L", "x": 0, "y": 0, "kind": "dot", "radius": 2.08},
+        {"id": "R", "x": 3, "y": 0, "kind": "dot", "radius": 2.08}
+      ],
+      "guides": [
+        {"from": "L", "to": {"x": -1.375, "y": 1.31}, "strokeWidth": 0.95},
+        {"from": "R", "to": {"x": 3.215, "y": 0.943}, "strokeWidth": 0.95},
+        {
+          "from": {"x": -0.011, "y": 0.11},
+          "to": {"x": -1.28, "y": 1.32},
+          "label": "2*d*",
+          "dx": 4,
+          "dy": 8,
+          "strokeWidth": 0.98,
+          "dash": [4.5, 3],
+          "bend": 32
+        },
+        {
+          "from": {"x": 2.954, "y": 0.08},
+          "to": {"x": 3.173, "y": 0.884},
+          "label": "*d*",
+          "dx": 0,
+          "dy": 1,
+          "strokeWidth": 0.98,
+          "dash": [4.5, 3],
+          "bend": -9
+        }
+      ],
+      "wires": [
+        {"kind": "loop", "id": "large", "center": {"x": 0, "y": 0}, "radius": 1.985, "thickness": 9.2, "surface": "metal"},
+        {"kind": "loop", "id": "small", "center": {"x": 3, "y": 0}, "radius": 1.021, "thickness": 9.2, "surface": "metal"}
+      ],
+      "regions": [
+        {
+          "x": -2.135,
+          "y": -2.148,
+          "width": 6.31,
+          "height": 4.267,
+          "direction": "into",
+          "columns": 9,
+          "rows": 7,
+          "insetX": 0,
+          "insetY": 0,
+          "symbolStrokeWidth": 0.95,
+          "symbolSize": 12.4,
+          "border": "none"
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": 55.0, "y": 155.7, "text": "(가)", "fontSize": 28}]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 327, "height": 234},
+  "description": "2026-CSAT-earth1-Q18-F02 · 관측자 시선·공통 질량 중심 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.4,
+      "fontSize": 26,
+      "orbits": [{"id": "o", "cx": 205, "cy": 100, "rx": 89.8, "strokeWidth": 1.25}],
+      "bodies": [
+        {
+          "id": "M",
+          "at": {"orbit": "o", "angle": "center"},
+          "radius": 3.1,
+          "label": "공통 질량 중심",
+          "dx": 0,
+          "dy": -31,
+          "fontSize": 22.1,
+          "leader": true
+        },
+        {
+          "id": "start",
+          "at": {"orbit": "o", "angle": 350},
+          "radius": 3.1,
+          "label": "*t*_2",
+          "dx": 16,
+          "dy": 2,
+          "fontSize": 25.7
+        }
+      ],
+      "guides": [
+        {"from": {"orbit": "o", "angle": "center"}, "to": "start", "strokeWidth": 0.8},
+        {"from": {"x": 91, "y": 100}, "to": {"orbit": "o", "angle": 0}, "dash": [4, 3], "strokeWidth": 1.05},
+        {"from": {"orbit": "o", "angle": 234}, "to": {"x": 128, "y": 197}, "strokeWidth": 0.9}
+      ],
+      "angles": [
+        {
+          "vertex": {"orbit": "o", "angle": "center"},
+          "from": {"orbit": "o", "angle": 0},
+          "to": "start",
+          "radius": 49,
+          "label": "10°",
+          "dx": -16,
+          "dy": 39
+        }
+      ],
+      "annotations": [
+        {"kind": "arrow", "x": 60, "y": 100, "x2": 96, "y2": 100, "strokeWidth": 1.6, "headLength": 12, "headWidth": 10},
+        {"x": 34, "y": 85.5, "text": "시선", "fontSize": 22.5},
+        {"x": 34, "y": 114.5, "text": "방향", "fontSize": 22.5},
+        {"x": 139, "y": 210, "text": "중심별의 공전 궤도", "fontSize": 22.5},
+        {"kind": "line", "x": 256, "y": 105, "x2": 269, "y2": 113, "strokeWidth": 0.85},
+        {"kind": "line", "x": 269, "y": 113, "x2": 267, "y2": 130, "strokeWidth": 0.85}
+      ]
+    }
+  ]
+}

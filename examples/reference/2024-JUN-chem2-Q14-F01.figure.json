@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 684, "height": 213},
+  "description": "2024-JUN-chem2-Q14-F01 · 꼭지로 연결한 복수 용기 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "round",
+          "x": 12.35,
+          "y": 49.85,
+          "width": 151.7,
+          "chambers": [{"text": "C_4H_8(*g*)\n\\frac{1}{4} atm\n2 L", "dy": 6, "lineHeight": 41}],
+          "id": "A"
+        },
+        {
+          "shape": "round",
+          "x": 205.3,
+          "y": 49.6,
+          "width": 152.2,
+          "chambers": [{"text": "O_2(*g*)\n2 atm\n2 L", "dy": 4, "lineHeight": 36}],
+          "id": "B"
+        },
+        {
+          "shape": "box",
+          "x": 404.2,
+          "y": 53.6,
+          "width": 270.8,
+          "height": 144.4,
+          "chambers": [{"text": "He(*g*)\n1 L", "dy": 3, "lineHeight": 35}, {"text": "1 atm", "dx": -34, "dy": 3}],
+          "axis": "x",
+          "open": "right",
+          "dividers": [{"kind": "piston", "at": 0.344904, "thickness": 10, "label": {"text": "피스톤", "along": 0.17, "dx": 46, "dy": -55}}],
+          "id": "C"
+        }
+      ],
+      "callouts": [
+        {
+          "x": 185,
+          "y": 23,
+          "text": "강철 용기",
+          "fontSize": 22.6,
+          "targets": [{"vessel": "A", "x": 0.59, "y": 0.07}, {"vessel": "B", "x": 0.39, "y": 0.07}]
+        },
+        {"x": 448, "y": 23, "text": "실린더", "fontSize": 22.6, "targets": [{"vessel": "C", "x": 0.1, "y": 0.065}]}
+      ],
+      "links": [
+        {"kind": "valve", "from": "A", "to": "B", "width": 8.0, "labelGap": 47, "fontSize": 19.5, "label": "꼭지 *a*"},
+        {
+          "kind": "valve",
+          "from": "B",
+          "to": "C",
+          "width": 8.0,
+          "at": 0.41,
+          "labelGap": 47,
+          "fontSize": 18.5,
+          "label": "꼭지 *b*"
+        }
+      ]
+    }
+  ]
+}

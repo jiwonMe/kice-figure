@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 471, "height": 201},
+  "description": "2027-CSAT-physics1-Q09-F01 · 파형·주기 곡선 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 67.1,
+      "y": 117.56,
+      "xAxis": {"max": 10.915, "unit": 36.26, "min": -0.24, "title": {"text": "*x* (m)", "dx": -28.67, "dy": 19.87}},
+      "yAxis": {
+        "max": 2.836,
+        "unit": 37.58,
+        "min": -1.886,
+        "ticks": [
+          {"at": 1, "label": {"text": "1", "dx": -15.41}, "length": 0},
+          {"at": -1, "label": {"text": "−1", "dx": -20.95}, "length": 0}
+        ]
+      },
+      "series": [
+        {
+          "id": "I",
+          "kind": "wave",
+          "start": -0.24,
+          "end": 3.7575,
+          "amplitude": 1,
+          "period": 3.006,
+          "crest": 0,
+          "strokeWidth": 2.47,
+          "probes": [
+            {"at": 0.624015009, "label": {"text": "P", "dx": -9.54, "dy": -17.28}, "dot": 4.48},
+            {"at": 0.436022514, "yGuide": {}}
+          ]
+        },
+        {
+          "id": "II",
+          "kind": "wave",
+          "start": 3.7575,
+          "end": 8.7745,
+          "amplitude": 1,
+          "period": 5.017,
+          "crest": 7.52025,
+          "strokeWidth": 2.47,
+          "probes": [
+            {"at": 0.5, "label": {"text": "Q", "dx": -13.21, "dy": -17.53}, "dot": 4.32},
+            {"at": 1.0, "label": {"text": "R", "dx": 10.54, "dy": -17.68}, "dot": 4.18},
+            {"at": 0.75, "yGuide": {}}
+          ]
+        }
+      ],
+      "origin": {"text": "0", "dx": -15.84, "dy": 0},
+      "grid": {
+        "left": 0,
+        "right": 6.266,
+        "bottom": -1.44,
+        "top": 2.36,
+        "rows": [],
+        "columns": [3.7575],
+        "strokeWidth": 2,
+        "dash": [8.3, 3.3]
+      },
+      "annotations": [
+        {"x": -35.28, "y": -95.31, "text": "변위", "fontSize": 23.24},
+        {"x": -34.81, "y": -65.87, "text": "(m)", "fontSize": 26.4},
+        {"x": 66.64, "y": -73.09, "text": "매질 Ⅰ", "fontSize": 23.65}
+      ],
+      "bands": [
+        {
+          "start": 3.7575,
+          "end": 10.915,
+          "fill": "#e4e4e4",
+          "lo": -1.405,
+          "hi": 2.364,
+          "label": {"text": "매질 Ⅱ", "dx": -1.87, "dy": -55.08, "fontSize": 23.62},
+          "axis": "x"
+        }
+      ],
+      "guides": [
+        {
+          "from": {"x": 81.74817, "y": 0},
+          "to": {"x": 227.20516, "y": 0},
+          "label": "4 m",
+          "dy": 0,
+          "strokeWidth": 0.92,
+          "dash": [4.35, 3.11],
+          "kind": "dimension",
+          "baseline": 66.6,
+          "axis": "x",
+          "extension": 7.86,
+          "headSize": 12.32
+        }
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

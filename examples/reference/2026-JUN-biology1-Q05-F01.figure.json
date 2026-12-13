@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 816, "height": 141},
+  "description": "2026-JUN-biology1-Q05-F01 · 요소 간 상호작용망 · 표적과 작용을 잇는 단계",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "시상하부",
+          "x": 70.89,
+          "y": 45.335,
+          "width": 119.3,
+          "height": 43.39,
+          "label": {"text": "시상 하부", "dy": 1, "fontSize": 24.797}
+        },
+        {
+          "id": "전엽",
+          "x": 287.38,
+          "y": 45.335,
+          "width": 170.06,
+          "height": 43.39,
+          "label": {"text": "뇌하수체 전엽", "fontSize": 24.797}
+        },
+        {"id": "갑상샘", "x": 503.725, "y": 45.335, "width": 119.51, "height": 43.39, "label": {"text": "갑상샘", "fontSize": 24.797}},
+        {
+          "id": "촉진",
+          "x": 720.29,
+          "y": 45.335,
+          "width": 170,
+          "height": 43.39,
+          "label": {"text": "물질대사 촉진", "fontSize": 24.797},
+          "corner": 12.22
+        },
+        {
+          "id": "후엽",
+          "x": 287.38,
+          "y": 109.615,
+          "width": 170.06,
+          "height": 43.41,
+          "label": {"text": "뇌하수체 후엽", "fontSize": 24.797}
+        },
+        {
+          "id": "결과",
+          "x": 720.29,
+          "y": 109.615,
+          "width": 170,
+          "height": 43.41,
+          "label": {"text": "(가)", "fontSize": 29.84, "dy": 1},
+          "corner": 12.21
+        }
+      ],
+      "links": [
+        {"id": "e1", "from": "시상하부", "to": "전엽", "label": {"text": "TRH", "dx": 0, "dy": -17.01, "fontSize": 24.365}},
+        {"id": "e2", "from": "전엽", "to": "갑상샘", "label": {"text": "TSH", "dx": 1, "dy": -17.01, "fontSize": 24.365}},
+        {
+          "id": "e3",
+          "from": "갑상샘",
+          "to": "촉진",
+          "label": {"text": "ㄱ", "dx": 0, "dy": -19.48, "fontSize": 21.86, "circle": 13.74}
+        },
+        {
+          "id": "e4",
+          "from": "후엽",
+          "to": "결과",
+          "label": {"text": "ㄴ", "dx": 0, "dy": -17.65, "fontSize": 20.767, "circle": 13.74}
+        }
+      ],
+      "strokeWidth": 1.51,
+      "headSize": 12.59,
+      "fontSize": 22.96
+    }
+  ]
+}

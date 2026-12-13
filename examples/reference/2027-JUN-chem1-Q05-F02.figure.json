@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 204, "height": 312},
+  "description": "2027-JUN-chem1-Q05-F02 · 고정 용기의 상 경계 · 용기 안의 상태",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 59.7,
+          "y": 64.7,
+          "width": 135.0,
+          "height": 158.1,
+          "chambers": [{"text": "H_2O(*g*)"}, {"text": "H_2O(*l*)", "fill": "#e4e4e4"}],
+          "dividers": [{"kind": "surface", "at": 0.667299, "thickness": 1}],
+          "caption": "(다)",
+          "captionGap": 62.2,
+          "id": "A"
+        }
+      ]
+    }
+  ]
+}

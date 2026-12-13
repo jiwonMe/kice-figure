@@ -1,0 +1,230 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 270, "height": 264},
+  "description": "2024-SEP-biology1-Q11-F01 · 분열·계통 분기수 · 상위 세포와 각 분기, 말단 표기",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "A",
+          "x": 124.76,
+          "y": 31.59,
+          "width": 42.26,
+          "height": 42.26,
+          "shape": "ellipse",
+          "caption": {"text": "Ⅰ", "dx": -46.52, "dy": -0.43, "fontSize": 26.76, "leader": true}
+        },
+        {
+          "id": "B",
+          "x": 0.0,
+          "y": 71.25,
+          "width": 42.26,
+          "height": 42.26,
+          "shape": "ellipse",
+          "caption": {"text": "Ⅱ", "dx": -50.32, "dy": -0.43, "fontSize": 26.76, "leader": true},
+          "parent": "A"
+        },
+        {
+          "id": "C",
+          "x": -51.93,
+          "y": 44.15,
+          "width": 32.12,
+          "height": 32.12,
+          "shape": "ellipse",
+          "caption": {"text": "Ⅲ", "dx": -50.53, "dy": -0.43, "fontSize": 26.76, "leader": true},
+          "parent": "B"
+        },
+        {"id": "D", "x": 51.74, "y": 44.15, "width": 32.12, "height": 32.12, "shape": "ellipse", "parent": "B"},
+        {"id": "G1", "x": -26.4, "y": 49.52, "width": 19.26, "height": 19.26, "shape": "ellipse", "parent": "C"},
+        {
+          "id": "F1",
+          "x": 0.92,
+          "y": 43.0,
+          "width": 5.71,
+          "height": 9.69,
+          "shape": "sperm",
+          "parent": "G1",
+          "strokeWidth": 0.92,
+          "tail": {"x": 6.81, "y": 13.86}
+        },
+        {"id": "G2", "x": 26.61, "y": 49.52, "width": 19.26, "height": 19.26, "shape": "ellipse", "parent": "C"},
+        {
+          "id": "F2",
+          "x": 0.92,
+          "y": 43.0,
+          "width": 5.71,
+          "height": 9.69,
+          "shape": "sperm",
+          "parent": "G2",
+          "strokeWidth": 0.92,
+          "tail": {"x": 6.81, "y": 13.86}
+        },
+        {"id": "G3", "x": -26.24, "y": 49.52, "width": 19.26, "height": 19.26, "shape": "ellipse", "parent": "D"},
+        {
+          "id": "F3",
+          "x": 0.92,
+          "y": 43.0,
+          "width": 5.71,
+          "height": 9.69,
+          "shape": "sperm",
+          "parent": "G3",
+          "strokeWidth": 0.92,
+          "tail": {"x": 6.81, "y": 13.86}
+        },
+        {
+          "id": "G4",
+          "x": 26.54,
+          "y": 49.52,
+          "width": 19.26,
+          "height": 19.26,
+          "shape": "ellipse",
+          "caption": {"text": "Ⅳ", "dx": 45.39, "dy": -0.43, "fontSize": 26.76, "leader": true},
+          "parent": "D"
+        },
+        {
+          "id": "F4",
+          "x": 0.92,
+          "y": 43.0,
+          "width": 5.71,
+          "height": 9.69,
+          "shape": "sperm",
+          "parent": "G4",
+          "strokeWidth": 0.92,
+          "tail": {"x": 6.81, "y": 13.86}
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "A",
+          "to": "B",
+          "startGap": 3.93,
+          "endGap": 4.44,
+          "strokeWidth": 0.95,
+          "headSize": 11.59,
+          "headWidth": 7.71
+        },
+        {
+          "id": "e2",
+          "from": "B",
+          "to": "C",
+          "startGap": 3.61,
+          "endGap": 4.44,
+          "strokeWidth": 0.95,
+          "headSize": 11.59,
+          "headWidth": 7.71
+        },
+        {
+          "id": "e3",
+          "from": "B",
+          "to": "D",
+          "startGap": 3.61,
+          "endGap": 4.44,
+          "strokeWidth": 0.95,
+          "headSize": 11.59,
+          "headWidth": 7.71
+        },
+        {
+          "id": "e4",
+          "from": "C",
+          "to": "G1",
+          "startGap": 3.93,
+          "endGap": 4.44,
+          "strokeWidth": 0.95,
+          "headSize": 11.59,
+          "headWidth": 7.71
+        },
+        {
+          "id": "e5",
+          "from": "G1",
+          "to": "F1",
+          "startGap": 3.53,
+          "endGap": 3.85,
+          "strokeWidth": 0.91,
+          "headSize": 11.57,
+          "headWidth": 6.95,
+          "exit": "bottom",
+          "entry": "top",
+          "entryOffset": -0.92
+        },
+        {
+          "id": "e6",
+          "from": "C",
+          "to": "G2",
+          "startGap": 3.93,
+          "endGap": 4.44,
+          "strokeWidth": 0.95,
+          "headSize": 11.59,
+          "headWidth": 7.71
+        },
+        {
+          "id": "e7",
+          "from": "G2",
+          "to": "F2",
+          "startGap": 3.53,
+          "endGap": 3.85,
+          "strokeWidth": 0.91,
+          "headSize": 11.57,
+          "headWidth": 6.95,
+          "exit": "bottom",
+          "entry": "top",
+          "entryOffset": -0.92
+        },
+        {
+          "id": "e8",
+          "from": "D",
+          "to": "G3",
+          "startGap": 3.93,
+          "endGap": 4.44,
+          "strokeWidth": 0.95,
+          "headSize": 11.59,
+          "headWidth": 7.71
+        },
+        {
+          "id": "e9",
+          "from": "G3",
+          "to": "F3",
+          "startGap": 3.53,
+          "endGap": 3.85,
+          "strokeWidth": 0.91,
+          "headSize": 11.57,
+          "headWidth": 6.95,
+          "exit": "bottom",
+          "entry": "top",
+          "entryOffset": -0.92
+        },
+        {
+          "id": "e10",
+          "from": "D",
+          "to": "G4",
+          "startGap": 3.93,
+          "endGap": 4.44,
+          "strokeWidth": 0.95,
+          "headSize": 11.59,
+          "headWidth": 7.71
+        },
+        {
+          "id": "e11",
+          "from": "G4",
+          "to": "F4",
+          "startGap": 3.53,
+          "endGap": 3.85,
+          "strokeWidth": 0.91,
+          "headSize": 11.57,
+          "headWidth": 6.95,
+          "exit": "bottom",
+          "entry": "top",
+          "entryOffset": -0.92
+        }
+      ],
+      "strokeWidth": 1.54,
+      "headSize": 11.69,
+      "fontSize": 26.54
+    }
+  ]
+}

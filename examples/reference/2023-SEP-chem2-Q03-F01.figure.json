@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 801, "height": 363},
+  "description": "2023-SEP-chem2-Q03-F01 · 예·아니요 판단 분기 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "시작",
+          "x": 287.935,
+          "y": 38.52,
+          "width": 301.93,
+          "height": 46.26,
+          "label": {"text": "CH_4(*l*),  H_2O(*l*),  OF_2(*l*)", "dy": -2.18, "fontSize": 26.83}
+        },
+        {
+          "id": "판단1",
+          "x": 287.88,
+          "y": 149.44,
+          "width": 297.46,
+          "height": 131.86,
+          "label": {"text": "분자 사이에\n수소 결합이 존재하는가?", "dy": -13.67, "leading": 27.43, "fontSize": 23.18},
+          "shape": "diamond"
+        },
+        {
+          "id": "판단2",
+          "x": 511.88,
+          "y": 257.49,
+          "width": 296.91,
+          "height": 133.55,
+          "label": {"text": "ㄱ", "dx": 0, "dy": -0.76, "fontSize": 23.868, "circle": 13.26},
+          "shape": "diamond"
+        },
+        {
+          "id": "X",
+          "x": 64.76,
+          "y": 324.07,
+          "width": 100.95,
+          "height": 45.97,
+          "label": {"text": "X", "dy": 1.36, "fontSize": 28.067}
+        },
+        {
+          "id": "Y",
+          "x": 735.63,
+          "y": 324.07,
+          "width": 100.95,
+          "height": 45.97,
+          "label": {"text": "Y", "dy": 0.36, "fontSize": 26.73}
+        },
+        {
+          "id": "산소",
+          "x": 288.04,
+          "y": 324.07,
+          "width": 100.95,
+          "height": 45.97,
+          "label": {"text": "OF_2(*l*)", "dy": -1.64, "fontSize": 27.799}
+        }
+      ],
+      "links": [
+        {"id": "e1", "from": "시작", "to": "판단1", "route": "yFirst"},
+        {
+          "id": "e2",
+          "from": "판단1",
+          "to": "X",
+          "label": {"text": "예", "dx": -27.23, "dy": -15.51, "fontSize": 24.764, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e3",
+          "from": "판단1",
+          "to": "판단2",
+          "label": {"text": "아니요", "dx": 2.16, "dy": -15.51, "fontSize": 24.764, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e4",
+          "from": "판단2",
+          "to": "산소",
+          "label": {"text": "예", "dx": -27.23, "dy": -15.51, "fontSize": 24.076, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e5",
+          "from": "판단2",
+          "to": "Y",
+          "label": {"text": "아니요", "dx": 2.16, "dy": -15.51, "fontSize": 24.764, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        }
+      ],
+      "strokeWidth": 1.14,
+      "headSize": 15.87,
+      "fontSize": 22.95
+    }
+  ]
+}

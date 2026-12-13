@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 465, "height": 417},
+  "description": "2027-JUN-physics1-Q19-F02 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 244.5,
+      "y": 166.9,
+      "unit": 71.78,
+      "points": [
+        {"id": "p", "x": -1, "y": 0, "kind": "dot", "radius": 4.45, "label": "p", "dx": 0, "dy": -24},
+        {"id": "q", "x": 1, "y": 0, "kind": "dot", "radius": 4.45, "label": "q", "dx": 0, "dy": -24}
+      ],
+      "xAxis": {
+        "min": -2.900529,
+        "max": 2.882419,
+        "ticks": [
+          {"at": 0, "label": "O", "dx": -13, "dy": 14, "length": 0},
+          {"at": -2, "label": "−2*d*", "dx": -29, "dy": 19.5, "length": 0},
+          {"at": -1, "label": "−*d*", "dx": -8, "dy": 19.5, "length": 11},
+          {"at": 2, "label": "2*d*", "dx": 20, "dy": 19.5, "length": 0}
+        ]
+      },
+      "yAxis": {
+        "min": -2.623293,
+        "max": 2.056283,
+        "ticks": [
+          {"at": 1, "label": "*d*", "dx": -18, "dy": 0, "length": 14},
+          {"at": -1, "label": "−*d*", "dx": -25, "dy": 0, "length": 14},
+          {"at": -2, "label": "−2*d*", "dx": -31, "dy": 17, "length": 0}
+        ]
+      },
+      "vectors": [{"from": {"x": 0, "y": -1}, "angle": 90, "length": 0.597, "strokeWidth": 2.1, "headSize": 12}],
+      "guides": [{"from": {"x": 0, "y": -1}, "to": {"x": 0, "y": -1.61}, "strokeWidth": 1, "dash": [3, 3]}],
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "A",
+          "from": {"x": -2, "y": -2.622},
+          "to": {"x": -2, "y": 1.763},
+          "thickness": 5.3,
+          "label": "A",
+          "dx": 0,
+          "dy": -173,
+          "current": {
+            "at": 0.903,
+            "offset": -13.6,
+            "length": 47,
+            "label": "*I*_0",
+            "dx": 20,
+            "dy": -2,
+            "reverse": true,
+            "strokeWidth": 1.05
+          },
+          "fill": "#ccc"
+        },
+        {
+          "kind": "straight",
+          "id": "B",
+          "from": {"x": 2, "y": -2.622},
+          "to": {"x": 2, "y": 1.763},
+          "thickness": 5.3,
+          "label": "B",
+          "dx": 0,
+          "dy": -173,
+          "fill": "#ccc"
+        },
+        {
+          "kind": "straight",
+          "id": "C",
+          "from": {"x": -2.65, "y": -2},
+          "to": {"x": 2.673, "y": -2},
+          "thickness": 5.2,
+          "label": "C",
+          "dx": -203,
+          "dy": 0,
+          "fill": "#ccc"
+        },
+        {
+          "kind": "loop",
+          "id": "D",
+          "center": {"x": 0, "y": -1},
+          "radius": 0.597,
+          "thickness": 2.29,
+          "label": "D",
+          "dx": -60,
+          "dy": 0,
+          "dash": [6, 3.7],
+          "surface": "solid"
+        }
+      ],
+      "angles": [
+        {"vertex": {"x": -2, "y": 0}, "from": {"x": -2, "y": 1}, "to": {"x": -3, "y": 0}, "radius": 16.2, "square": true},
+        {"vertex": {"x": 2, "y": 0}, "from": {"x": 2, "y": 1}, "to": {"x": 3, "y": 0}, "radius": 16.2, "square": true},
+        {"vertex": {"x": -2, "y": -2}, "from": {"x": -2, "y": -1}, "to": {"x": -3, "y": -2}, "radius": 16.2, "square": true}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.24,
+      "annotations": [
+        {"x": 166.0, "y": -98.9, "text": "*I*_0", "fontSize": 26.5},
+        {"x": 105.0, "y": 162.1, "text": "*I*_0", "fontSize": 26.5},
+        {"x": 0.0, "y": 222.1, "text": "(나)", "fontSize": 28}
+      ]
+    }
+  ]
+}

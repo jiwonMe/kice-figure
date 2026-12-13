@@ -1,3 +1,5 @@
+import {annotations,offsetLabel} from "./diagram-schema.js";
+import {scienceDefinitions} from "./science-schema.js";
 import {circuitSchema} from "./circuit-schema.js";
 import {livingDefinitions} from "./living-schema.js";
 import {chemistryDefinitions} from "./chemistry-schema.js";
@@ -59,7 +61,7 @@ export function buildFigureSchema() {
   schema.title = "KICE Figure v1";
   schema.$comment = "Generated with npm run schema:build from Vega's bundled JSON Schema.\n" + license;
   const defs = schema.definitions;
-  Object.assign(defs, livingDefinitions);
+  Object.assign(defs, livingDefinitions, scienceDefinitions);
   Object.assign(defs, chemistryDefinitions());
   defs.nodeLink = nodeLinkSchema;
   defs.circuit = circuitSchema;
@@ -290,10 +292,10 @@ export function buildFigureSchema() {
       fontSize:positive,lineHeight:positive,indent:nonnegative,padding:nonnegative,paddingY:nonnegative,
       rowGap:nonnegative,justify:{type:"boolean"}},["x","y","width","criteria"])
   },["type","x","y","size","from","xField","yField","zField","labelField"]);
-  defs.setDiagram = object({type:{const:"setDiagram"}, name: nonempty,
+  defs.setDiagram = object({type:{const:"setDiagram"}, name: nonempty, x:number,y:number,annotations,
     sets:{type:"array",minItems:1,items:object({name:nonempty,x:number,y:number,rx:positive,ry:positive,angle:number,step:positive,phase:number,titleAngle:number}, ["name","x","y","rx","ry"])},
     regions:{type:"array",items:object({members:{type:"array",minItems:1,uniqueItems:true,items:nonempty}, label:nonempty,description:nonempty,
-      angles:{type:"array",items:number},dx:number,dy:number},["members"])},
+      angles:{type:"array",items:number},dx:number,dy:number,notes:{type:"array",items:offsetLabel}},["members"])},
     titles:object({fontSize:positive,padding:nonnegative,dy:number}),
     legend:object({x:number,y:number,width:positive,title:nonempty,fontSize:positive,titleSize:positive,
       rowHeight:positive,firstBaseline:number,inset:number,bottomPadding:nonnegative,titlePadding:number,membershipLabels:{type:"boolean"},
@@ -418,7 +420,7 @@ export function buildFigureSchema() {
   // Vega accepts custom native mark types. Dispatch dialect types before the
   // Vega fallback so a malformed extension cannot validate as a native mark.
   let items: SchemaNode = {if: {properties: {type: {const: "group"}}}, then: ref("markGroup"), else: ref("markVisual")};
-  for (const type of ["circuit", "koreaMap", "worldMap", "barSeries", "sectorPattern", "sarcomere", "locusTrack", "cladogram", "plateauSeries", "molecule", "electronShell", "table", "nodeLink", "pointLinks", "ordinalCube", "setDiagram", "timeline", "arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
+  for (const type of [...Object.keys(scienceDefinitions), "circuit", "koreaMap", "worldMap", "barSeries", "sectorPattern", "sarcomere", "locusTrack", "cladogram", "plateauSeries", "molecule", "electronShell", "table", "nodeLink", "pointLinks", "ordinalCube", "setDiagram", "timeline", "arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
     items = {if: {properties: {type: {const: type}}, required: ["type"]}, then: ref(type), else: items};
   }
   // The root and group scopes point to this same mark array.

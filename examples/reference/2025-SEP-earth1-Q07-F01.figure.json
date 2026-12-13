@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 795, "height": 153},
+  "description": "2025-SEP-earth1-Q07-F01 · 사건 순서·기간 띠 · 구간 띠와 범위 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "intervalStrip",
+      "x": 0,
+      "y": 0,
+      "unit": 1,
+      "rows": [
+        {
+          "id": "R",
+          "y": 42.11,
+          "height": 3.03,
+          "style": "axis",
+          "start": 9.37,
+          "bands": [{"end": 783.85}],
+          "head": 18.92,
+          "label": {"text": "시간", "dx": -20.61, "dy": 23.54, "fontSize": 24.15}
+        }
+      ],
+      "spans": [
+        {
+          "row": "R",
+          "from": "E1",
+          "to": "E2",
+          "label": {"text": "A", "dx": -3.65, "dy": -0.43, "fontSize": 27.14},
+          "side": "top",
+          "gap": 15.82,
+          "depth": 11.04,
+          "strokeWidth": 0.91,
+          "style": "dimension",
+          "extension": 8.93
+        },
+        {
+          "row": "R",
+          "from": "E2",
+          "to": "E3",
+          "label": {"text": "B", "dx": -2.11, "dy": -0.43, "fontSize": 27.14},
+          "side": "top",
+          "gap": 15.82,
+          "depth": 11.04,
+          "strokeWidth": 0.91,
+          "style": "dimension",
+          "extension": 8.93
+        },
+        {
+          "row": "R",
+          "from": "E3",
+          "to": "E4",
+          "label": {"text": "C", "dx": -0.92, "dy": -0.43, "fontSize": 27.14},
+          "side": "top",
+          "gap": 15.82,
+          "depth": 11.04,
+          "strokeWidth": 0.91,
+          "style": "dimension",
+          "extension": 8.93
+        }
+      ],
+      "sites": [
+        {
+          "at": 60.48,
+          "radius": 4.34,
+          "caption": {"text": "로디니아\n형성 시작", "dy": 73.57000000000001, "dx": -0.25, "fontSize": 24.23, "leading": 28.01},
+          "arrow": 42.63,
+          "strokeWidth": 0.91,
+          "head": 11.34,
+          "row": "R",
+          "id": "E1"
+        },
+        {
+          "at": 280.07,
+          "radius": 4.34,
+          "caption": {"text": "대서양 확장\n시작", "dy": 73.57000000000001, "dx": -6.4, "fontSize": 24.23, "leading": 28.01},
+          "arrow": 42.63,
+          "strokeWidth": 0.91,
+          "head": 11.34,
+          "row": "R",
+          "id": "E2"
+        },
+        {
+          "at": 499.54,
+          "radius": 4.34,
+          "caption": {"text": "속씨식물\n출현", "dy": 73.57000000000001, "dx": -2.83, "fontSize": 24.23, "leading": 28.01},
+          "arrow": 42.63,
+          "strokeWidth": 0.91,
+          "head": 11.34,
+          "row": "R",
+          "id": "E3"
+        },
+        {
+          "at": 719.03,
+          "radius": 4.34,
+          "caption": {"text": "매머드\n멸종", "dy": 73.57000000000001, "dx": 0.55, "fontSize": 24.23, "leading": 28.01},
+          "arrow": 42.63,
+          "strokeWidth": 0.91,
+          "head": 11.34,
+          "row": "R",
+          "id": "E4"
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 0.91
+    }
+  ]
+}

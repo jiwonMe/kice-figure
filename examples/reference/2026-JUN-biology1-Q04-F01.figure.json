@@ -1,0 +1,88 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 252, "height": 171},
+  "description": "2026-JUN-biology1-Q04-F01 · 물질 전환·반응식 연결 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "포도당",
+          "x": 42.74,
+          "y": 28.36,
+          "width": 66,
+          "height": 26.01,
+          "label": {"text": "포도당", "fontSize": 24.38},
+          "shape": "text"
+        },
+        {
+          "id": "기호",
+          "x": 108.1,
+          "y": 26.47,
+          "width": 28.09,
+          "height": 29.65,
+          "label": {"text": "ㄱ", "dx": 1, "dy": 0, "fontSize": 23.216, "circle": 12.95},
+          "shape": "text"
+        },
+        {
+          "id": "호흡",
+          "x": 75.315,
+          "y": 89.92,
+          "width": 121.69,
+          "height": 37.26,
+          "label": {"text": "세포 호흡", "fontSize": 24.38},
+          "strokeWidth": 0.9
+        },
+        {
+          "id": "에너지",
+          "x": 207.92,
+          "y": 89.53,
+          "width": 64.63,
+          "height": 25.48,
+          "label": {"text": "에너지", "dy": 1, "fontSize": 24.84},
+          "shape": "text"
+        },
+        {
+          "id": "노폐물",
+          "x": 75.29,
+          "y": 150.44,
+          "width": 70,
+          "height": 28,
+          "label": {"text": "노폐물", "dy": -1, "fontSize": 24.84},
+          "shape": "text"
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "포도당",
+          "to": "호흡",
+          "route": "yFirst",
+          "startGap": 4.97,
+          "endGap": 1.17,
+          "entry": "top",
+          "entryOffset": -32.61
+        },
+        {
+          "id": "e2",
+          "from": "기호",
+          "to": "호흡",
+          "route": "yFirst",
+          "startGap": 4.97,
+          "endGap": 1.17,
+          "entry": "top",
+          "entryOffset": 32.61
+        },
+        {"id": "e3", "from": "호흡", "to": "에너지", "route": "wave", "bend": 2.86, "startGap": 0.54, "endGap": 2.5, "cycles": 1},
+        {"id": "e4", "from": "호흡", "to": "노폐물", "startGap": 0.3, "endGap": 3.74}
+      ],
+      "strokeWidth": 1.08,
+      "headSize": 13.72,
+      "fontSize": 23
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 474, "height": 327},
+  "description": "2025-CSAT-earth1-Q18-F02 · 스펙트럼선 위치 · 기준선에 연결한 파장과 편이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "spectrum",
+      "x": 93.2,
+      "y": 60.7,
+      "width": 368.95,
+      "min": 0,
+      "max": 368.95,
+      "strokeWidth": 1.27,
+      "lineWidth": 4.53,
+      "rows": [
+        {"id": "T0", "y": 0, "height": 33.4, "label": {"text": "*t*_0", "dx": -18}, "lines": [{"id": "λ0", "at": 266.83}]},
+        {
+          "id": "T1",
+          "y": 54.34,
+          "height": 33.4,
+          "label": {"text": "*t*_0+*T*", "dx": -39},
+          "lines": [{"id": "λ1", "at": 299.73, "separation": {"reference": "λ", "label": {"text": "Δ*λ*_1", "dx": 0}, "headSize": 11.5}}]
+        },
+        {
+          "id": "T2",
+          "y": 108.66,
+          "height": 33.4,
+          "label": {"text": "*t*_0+2*T*", "dx": -52},
+          "lines": [{"id": "λ2", "at": 44.53, "separation": {"reference": "λ", "label": {"text": "Δ*λ*_2", "dx": 0}, "headSize": 11.5}}]
+        },
+        {
+          "id": "T3",
+          "y": 163.29,
+          "height": 33.4,
+          "label": {"text": "*t*_0+3*T*", "dx": -52},
+          "lines": [{"id": "λ3", "at": 142}]
+        },
+        {
+          "id": "T4",
+          "y": 217.45,
+          "height": 33.4,
+          "label": {"text": "*t*_0+4*T*", "dx": -52},
+          "lines": [
+            {"id": "λ4", "at": "red", "separation": {"reference": "λ", "label": {"text": "Δ*λ*_{max}", "dx": 0}, "headSize": 11.5}}
+          ]
+        }
+      ],
+      "references": [
+        {"id": "λ", "at": 184.24, "label": {"text": "기준 파장  *λ*_0", "dx": 0, "dy": -37}, "arrow": true},
+        {"id": "red", "at": 349.3}
+      ],
+      "fontSize": 26.5,
+      "annotations": [
+        {"x": 24.6, "y": -15.7, "text": "청색", "fontSize": 22.5},
+        {"x": 344.8, "y": -15.7, "text": "적색", "fontSize": 22.5},
+        {
+          "kind": "arrow",
+          "x": 77.8,
+          "y": -14.4,
+          "x2": 55.8,
+          "y2": -14.4,
+          "strokeWidth": 1.02,
+          "double": false,
+          "headLength": 11.3,
+          "headWidth": 7
+        },
+        {
+          "kind": "arrow",
+          "x": 290.2,
+          "y": -14.4,
+          "x2": 311.7,
+          "y2": -14.4,
+          "strokeWidth": 1.02,
+          "double": false,
+          "headLength": 11.3,
+          "headWidth": 7
+        }
+      ]
+    }
+  ]
+}

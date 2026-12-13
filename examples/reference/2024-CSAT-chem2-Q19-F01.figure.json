@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 378, "height": 240},
+  "description": "2024-CSAT-chem2-Q19-F01 · 고정 용기 상태 비교 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "round",
+          "x": 9.6,
+          "y": 10.3,
+          "width": 164.2,
+          "chambers": [{"text": "A(*g*) 2*n* mol\n*T*_1, *V* L", "dy": 0.5, "lineHeight": 35}],
+          "caption": "(가)",
+          "captionGap": 35.5,
+          "id": "A"
+        },
+        {
+          "shape": "round",
+          "x": 202.6,
+          "y": 10.3,
+          "width": 164.2,
+          "chambers": [{"text": "D(*g*)\t*n* mol\nE(*g*)\t*a* mol\n*T*_2, *V* L", "dy": 4.7, "lineHeight": 33, "columnWidth": 135}],
+          "caption": "(나)",
+          "captionGap": 35.5,
+          "id": "B"
+        }
+      ]
+    }
+  ]
+}

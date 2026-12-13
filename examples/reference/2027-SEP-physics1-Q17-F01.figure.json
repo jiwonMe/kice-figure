@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 507, "height": 453},
+  "description": "2027-SEP-physics1-Q17-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 229.3,
+      "y": 279.3,
+      "unit": 53.67,
+      "points": [],
+      "xAxis": {
+        "min": -4.106577,
+        "max": 3.623999,
+        "ticks": [
+          {"at": 0, "label": "0", "dx": -13, "dy": 20, "length": 0},
+          {"at": -3, "label": "−3*d*", "dx": 0, "dy": 23, "length": 17},
+          {"at": 1, "label": "*d*", "dx": -5, "dy": 23, "length": 17}
+        ]
+      },
+      "yAxis": {"min": -2.248929, "max": 4.97671},
+      "vectors": [{"from": {"x": 1.430967, "y": 2.899199}, "angle": 210, "length": 0.657, "strokeWidth": 1.02, "headSize": 10.4}],
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "P",
+          "from": {"x": -1.298677, "y": 3.98733},
+          "to": {"x": 2.042109, "y": -1.781256},
+          "thickness": 5.45,
+          "label": "P",
+          "dx": -95,
+          "dy": -128,
+          "surface": "metal"
+        },
+        {
+          "kind": "straight",
+          "id": "Q",
+          "from": {"x": -3.98733, "y": -0.555245},
+          "to": {"x": 3.202907, "y": 3.597913},
+          "thickness": 5.4,
+          "label": "Q",
+          "dx": 192,
+          "dy": -87,
+          "current": {"at": 0.835, "offset": 13.1, "length": 35, "strokeWidth": 1.02},
+          "surface": "metal"
+        }
+      ],
+      "angles": [
+        {
+          "vertex": {"x": -3, "y": 0},
+          "from": {"x": -1, "y": 0},
+          "to": {"x": 3.202907, "y": 3.597913},
+          "radius": 38,
+          "square": false,
+          "label": "30°",
+          "dx": 4,
+          "dy": 3
+        },
+        {
+          "vertex": {"x": 1, "y": 0},
+          "from": {"x": 0, "y": 0},
+          "to": {"x": -1.298677, "y": 3.98733},
+          "radius": 22,
+          "square": false,
+          "label": "60°",
+          "dx": 2,
+          "dy": 10
+        },
+        {
+          "vertex": {"x": 0.0, "y": 1.748649},
+          "from": {"x": -1.298677, "y": 3.98733},
+          "to": {"x": -3.98733, "y": -0.555245},
+          "radius": 13,
+          "square": true
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.37,
+      "annotations": [
+        {"x": -74.3, "y": -237.3, "text": "*I*_0", "fontSize": 26.5},
+        {"x": 52.7, "y": -164.3, "text": "㉠", "fontSize": 26.5},
+        {"x": 91.7, "y": -188.3, "text": "㉡", "fontSize": 26.5},
+        {"x": 0.3, "y": 146.7, "text": "(가)", "fontSize": 28}
+      ]
+    }
+  ]
+}

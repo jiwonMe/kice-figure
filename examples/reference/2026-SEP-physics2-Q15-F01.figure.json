@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 474, "height": 381},
+  "description": "2026-SEP-physics2-Q15-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 146.95,
+      "y": 184.7,
+      "unit": 95.2,
+      "points": [
+        {"id": "P", "x": -1, "y": 1.008, "radius": 5.1, "label": "P", "dx": -19, "dy": 1, "fill": "#ccc", "strokeWidth": 1.55},
+        {"id": "Q", "x": -1, "y": -1, "radius": 5.1, "label": "Q", "dx": -19, "dy": 1, "fill": "#ccc", "strokeWidth": 1.55},
+        {"id": "O", "x": 0, "y": 0, "kind": "dot", "radius": 4.45, "label": "O", "dx": -14, "dy": 16}
+      ],
+      "xAxis": {
+        "min": -1.445378,
+        "max": 3.162815,
+        "ticks": [
+          {"at": -1, "label": "−*d*", "dx": -19.5, "dy": 16, "length": 0},
+          {"at": 1, "label": "*d*", "dx": 14, "dy": 16, "length": 0},
+          {"at": 2, "label": "2*d*", "dx": 0, "dy": 16, "length": 8.5, "side": "positive"}
+        ]
+      },
+      "yAxis": {
+        "min": -1.485294,
+        "max": 1.706933,
+        "ticks": [
+          {"at": 1.008, "label": "*d*", "dx": -10, "dy": -13, "length": 17},
+          {"at": -1, "label": "−*d*", "dx": -18, "dy": 17, "length": 17}
+        ]
+      },
+      "vectors": [
+        {"from": "O", "angle": 0, "length": 0.39, "strokeWidth": 2.6, "headSize": 14},
+        {"from": {"x": 1.266282, "y": 1.404412}, "angle": 0, "length": 0.39, "strokeWidth": 2.6, "headSize": 13}
+      ],
+      "guides": [
+        {"from": "P", "to": {"x": 0, "y": 1.008}, "strokeWidth": 0.95, "dash": [6, 3]},
+        {"from": "P", "to": "Q", "strokeWidth": 0.95, "dash": [6, 3]},
+        {"from": "Q", "to": {"x": 0, "y": -1}, "strokeWidth": 0.95, "dash": [6, 3]}
+      ],
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "R",
+          "from": {"x": 1, "y": -1.395},
+          "to": {"x": 1, "y": 1.56},
+          "thickness": 5.6,
+          "label": "R",
+          "dx": -17,
+          "dy": -122
+        },
+        {
+          "kind": "loop",
+          "id": "S",
+          "center": {"x": 0, "y": 0},
+          "radius": 0.57,
+          "thickness": 5,
+          "label": "S",
+          "dx": -49,
+          "dy": -51
+        }
+      ],
+      "regions": [
+        {
+          "x": 1.1570378151260508,
+          "y": 1.2174369747899159,
+          "width": 2.008,
+          "height": 0.338,
+          "border": "solid",
+          "strokeWidth": 1
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.23,
+      "annotations": [
+        {"x": 95.2, "y": 166.6, "text": "(가)", "fontSize": 28},
+        {"x": 228.05, "y": -131.7, "text": "자기장의 방향", "fontSize": 20.7}
+      ]
+    }
+  ]
+}

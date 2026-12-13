@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 378, "height": 231},
+  "description": "2024-SEP-physics1-Q18-F01 · 점전하·관측점 벡터 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 102.6,
+      "y": 54.2,
+      "unit": 68.5,
+      "points": [
+        {"id": "A", "x": 0, "y": 0, "kind": "positive", "label": "A", "dy": -28.3},
+        {"id": "B", "x": 1, "y": 0, "label": "B", "dy": -28.3},
+        {"id": "C", "x": 2, "y": 0, "label": "C", "dy": -28.3}
+      ],
+      "xAxis": {
+        "min": -0.4,
+        "max": 3.85,
+        "ticks": [
+          {"at": 0, "label": "0", "dy": 28.5},
+          {"at": 1, "label": "*d*", "dy": 28.5},
+          {"at": 2, "label": "2*d*", "dy": 28.5},
+          {"at": 3, "label": "3*d*", "dy": 28.5}
+        ],
+        "tickLength": 7.7
+      },
+      "vectors": [{"from": "A", "angle": 0, "length": 0.65, "strokeWidth": 3.9, "headSize": 16}],
+      "radius": 10.9,
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": -65.1, "y": 0.0, "text": "(가)", "fontSize": 28}]
+    },
+    {
+      "type": "fieldDiagram",
+      "x": 102.6,
+      "y": 178.5,
+      "unit": 68.5,
+      "points": [
+        {"id": "A", "x": 0, "y": 0, "kind": "positive", "label": "A", "dy": -28.3},
+        {"id": "B", "x": 3, "y": 0, "label": "B", "dy": -28.3},
+        {"id": "C", "x": 2, "y": 0, "label": "C", "dy": -28.3}
+      ],
+      "xAxis": {
+        "min": -0.4,
+        "max": 3.85,
+        "ticks": [
+          {"at": 0, "label": "0", "dy": 28.5},
+          {"at": 1, "label": "*d*", "dy": 28.5},
+          {"at": 2, "label": "2*d*", "dy": 28.5},
+          {"at": 3, "label": "3*d*", "dy": 28.5}
+        ],
+        "tickLength": 7.7
+      },
+      "vectors": [{"from": "A", "angle": 0, "length": 0.65, "strokeWidth": 3.9, "headSize": 16}],
+      "radius": 10.9,
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": -65.1, "y": 0.0, "text": "(나)", "fontSize": 28}]
+    }
+  ]
+}

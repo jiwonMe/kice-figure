@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 774, "height": 216},
+  "description": "2025-SEP-chem2-Q09-F01 · 비커의 액면과 반응 전후의 조건 · 상태 변화 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "x": 15.89,
+          "y": 10.05,
+          "width": 155.12,
+          "height": 152.67,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.25,
+          "radius": 12.82,
+          "strokeWidth": 2.19,
+          "caption": "(가)",
+          "captionGap": 27.14,
+          "captionSize": 29.12,
+          "chambers": [{"text": ""}, {"text": "10 %  A (*aq*)\n300 g", "dy": 1.8, "fontSize": 27.87, "lineHeight": 31.42, "fill": "#e5e5e5"}],
+          "dividers": [{"kind": "surface", "at": 0.5129364, "thickness": 1.07}],
+          "id": "A"
+        },
+        {
+          "x": 309.74,
+          "y": 10.05,
+          "width": 155.12,
+          "height": 152.67,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.25,
+          "radius": 12.82,
+          "strokeWidth": 2.19,
+          "caption": "(나)",
+          "captionGap": 27.14,
+          "captionSize": 29.12,
+          "chambers": [{"text": ""}, {"text": "2.0 *m*  A (*aq*)", "dy": 1.17, "fontSize": 27.87, "lineHeight": 31.42, "fill": "#e5e5e5"}],
+          "dividers": [{"kind": "surface", "at": 0.47245693, "thickness": 1.07}],
+          "id": "B"
+        },
+        {
+          "x": 603.43,
+          "y": 10.05,
+          "width": 155.12,
+          "height": 152.67,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.25,
+          "radius": 12.82,
+          "strokeWidth": 2.19,
+          "caption": "(다)",
+          "captionGap": 27.14,
+          "captionSize": 29.12,
+          "chambers": [{"text": ""}, {"text": "1.2 *m*  A (*aq*)", "dy": 1.155, "fontSize": 27.87, "lineHeight": 31.42, "fill": "#e5e5e5"}],
+          "dividers": [{"kind": "surface", "at": 0.15838082, "thickness": 1.07}],
+          "id": "C"
+        }
+      ],
+      "links": [
+        {
+          "from": "A",
+          "to": "B",
+          "kind": "arrow",
+          "fromAt": 0.5009498,
+          "toAt": 0.5009498,
+          "gap": 22.425,
+          "headSize": 13.91,
+          "headWidth": 11.26,
+          "strokeWidth": 1.71,
+          "notes": [
+            {"text": "A (*s*)", "dx": -1.005, "dy": -52.16, "fontSize": 26.438},
+            {"text": "*x* g", "dx": -26.795, "dy": -23.41, "fontSize": 29.579},
+            {"text": "추가", "dx": 21.355, "dy": -21.89, "fontSize": 24.434}
+          ]
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "kind": "arrow",
+          "fromAt": 0.5009498,
+          "toAt": 0.5009498,
+          "gap": 22.345,
+          "headSize": 13.91,
+          "headWidth": 11.26,
+          "strokeWidth": 1.71,
+          "notes": [
+            {"text": "물", "dx": -1.625, "dy": -51.16, "fontSize": 23.695},
+            {"text": "*y* g", "dx": -29.415, "dy": -23.41, "fontSize": 28.17},
+            {"text": "추가", "dx": 18.735, "dy": -21.89, "fontSize": 24.201}
+          ]
+        }
+      ],
+      "fontSize": 26.82
+    }
+  ]
+}

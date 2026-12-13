@@ -1,0 +1,164 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 531, "height": 294},
+  "description": "2023-JUN-biology1-Q02-F01 · 물질 전환·반응식 연결 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "포도당",
+          "x": 99.31,
+          "y": 22.79,
+          "width": 70,
+          "height": 25.56,
+          "label": {"text": "포도당", "dx": 1, "fontSize": 24.84},
+          "shape": "text"
+        },
+        {
+          "id": "기호",
+          "x": 32.06,
+          "y": 57.98,
+          "width": 28,
+          "height": 26,
+          "label": {"text": "a", "dx": 0, "dy": 0, "fontSize": 20.772, "circle": 12.77},
+          "shape": "text"
+        },
+        {
+          "id": "호흡",
+          "x": 99.51,
+          "y": 120.415,
+          "width": 121.68,
+          "height": 45.51,
+          "label": {"text": "세포 호흡", "dx": 1, "dy": 2, "fontSize": 24.38}
+        },
+        {
+          "id": "산물",
+          "x": 99.315,
+          "y": 216.785,
+          "width": 174.45,
+          "height": 42.67,
+          "label": {"text": "최종 분해 산물", "dy": 2.01, "dx": 1, "fontSize": 24.84}
+        },
+        {
+          "id": "표기",
+          "x": 99.315,
+          "y": 259.46,
+          "width": 174.45,
+          "height": 42.68,
+          "label": {"text": "ⓑ,  CO_2", "fontSize": 26.61}
+        },
+        {
+          "id": "열",
+          "x": 289.37,
+          "y": 44.99,
+          "width": 23.06,
+          "height": 25,
+          "label": {"text": "열", "fontSize": 24.84},
+          "shape": "text"
+        },
+        {
+          "id": "상단",
+          "x": 365.22,
+          "y": 70.24,
+          "width": 31,
+          "height": 26,
+          "label": {"text": "ㄱ", "dx": 1, "dy": 0, "fontSize": 23.429, "circle": 13.31},
+          "shape": "text"
+        },
+        {
+          "id": "하단",
+          "x": 365.22,
+          "y": 172.62,
+          "width": 31,
+          "height": 26,
+          "label": {"text": "ㄴ", "dx": 0, "dy": 0, "fontSize": 22.97, "circle": 13.31},
+          "shape": "text"
+        },
+        {
+          "id": "인1",
+          "x": 290.94,
+          "y": 151.96,
+          "width": 27,
+          "height": 27,
+          "label": {"text": "P", "dx": 1, "dy": 0, "fontSize": 25.809, "circle": 12.23},
+          "shape": "text"
+        },
+        {
+          "id": "인2",
+          "x": 440.04,
+          "y": 150.86,
+          "width": 27,
+          "height": 27,
+          "label": {"text": "P", "dx": 0, "dy": 0, "fontSize": 26.055, "circle": 12.23},
+          "shape": "text"
+        },
+        {"id": "경로1", "x": 320.14, "y": 120.32, "width": 1, "height": 1, "label": {"text": ""}, "shape": "text"},
+        {"id": "경로2", "x": 410.15, "y": 120.32, "width": 1, "height": 1, "label": {"text": ""}, "shape": "text"},
+        {
+          "id": "생명활동",
+          "x": 498.23,
+          "y": 121.36,
+          "width": 45.56,
+          "height": 161.91,
+          "label": {"text": "생\n명\n\n활\n동", "leading": 23.59},
+          "corner": 8.22
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "포도당",
+          "to": "호흡",
+          "endGap": 2.14,
+          "branches": [{"at": 0.678, "target": "기호", "direction": "in", "gap": 4.28, "bend": 8.58}]
+        },
+        {"id": "e2", "from": "호흡", "to": "산물", "endGap": 2.11},
+        {
+          "id": "e3",
+          "from": "호흡",
+          "to": "경로1",
+          "label": {"text": "에너지", "dx": 0, "dy": -16.55, "fontSize": 24.862, "at": 0.29},
+          "startGap": 8.07,
+          "endGap": 4.38,
+          "strokeWidth": 1.56,
+          "branches": [{"at": 0.53, "target": "열", "bend": 12.65, "gap": 2.27}]
+        },
+        {
+          "id": "e4",
+          "from": "상단",
+          "to": "하단",
+          "route": "arc",
+          "bend": 29.58,
+          "startGap": 8.73,
+          "endGap": 10.36,
+          "strokeWidth": 1.61,
+          "exit": "left",
+          "entry": "left",
+          "branches": [{"at": 0.521, "target": "인1", "direction": "in", "bend": 3.37, "headSize": 7.84, "strokeWidth": 1.01}]
+        },
+        {
+          "id": "e5",
+          "from": "하단",
+          "to": "상단",
+          "route": "arc",
+          "bend": 29.58,
+          "startGap": 8.73,
+          "endGap": 10.36,
+          "strokeWidth": 1.61,
+          "exit": "right",
+          "entry": "right",
+          "branches": [{"at": 0.462, "target": "인2", "bend": 3.37, "headSize": 7.84, "strokeWidth": 1.01}]
+        },
+        {"id": "e6", "from": "경로2", "to": "생명활동", "startGap": 7.81, "endGap": 3.67, "strokeWidth": 1.59}
+      ],
+      "strokeWidth": 1.15,
+      "headSize": 15.53,
+      "fontSize": 23
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 510, "height": 261},
+  "description": "2026-JUN-biology2-Q09-F01 · 구조 위 이동·전달 경로 · 실선과 점선으로 구별한 전자 전달 경로",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "P",
+          "x": 116.24,
+          "y": 90.95,
+          "width": 81.48,
+          "height": 81.97,
+          "label": {"text": "전자\n수용체", "fontSize": 24.709, "leading": 28.65, "dy": -2},
+          "shape": "ellipse",
+          "strokeWidth": 1.59
+        },
+        {
+          "id": "Q",
+          "x": 308.48,
+          "y": 52.79,
+          "width": 81.49,
+          "height": 81.97,
+          "label": {"text": "전자\n수용체", "fontSize": 25.175, "leading": 28.65, "dy": -2},
+          "shape": "ellipse",
+          "strokeWidth": 1.59
+        },
+        {
+          "id": "A",
+          "x": 116.13,
+          "y": 232.9,
+          "width": 76.05,
+          "height": 37.06,
+          "label": {"text": "A", "fontSize": 28.843, "dy": -1},
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "B",
+          "x": 307.82,
+          "y": 221.31,
+          "width": 76.28,
+          "height": 36.73,
+          "label": {"text": "B", "fontSize": 27.21, "dx": 1, "dy": 1},
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "빛A",
+          "x": 53.07,
+          "y": 169.98,
+          "width": 13.41,
+          "height": 16.21,
+          "label": {"text": "빛", "dx": -6.31, "dy": -3.62, "fontSize": 24.775},
+          "shape": "text"
+        },
+        {
+          "id": "빛B",
+          "x": 367.19,
+          "y": 160.29,
+          "width": 13.41,
+          "height": 16.21,
+          "label": {"text": "빛", "dx": 6.75, "dy": -2.23, "fontSize": 24.775},
+          "shape": "text"
+        },
+        {
+          "id": "들어옴",
+          "x": 45.76,
+          "y": 233,
+          "width": 12,
+          "height": 16.1,
+          "label": {"text": "2e^−", "dx": -19.43, "dy": 0.94, "fontSize": 28.077},
+          "shape": "text"
+        },
+        {
+          "id": "최종",
+          "x": 449.08,
+          "y": 141.01,
+          "width": 95.21,
+          "height": 53.04,
+          "label": {"text": "최종 전자\n수용체", "dx": 1, "fontSize": 24.707, "leading": 29.43, "dy": 1},
+          "shape": "text"
+        },
+        {"id": "되돌림", "x": 194.61, "y": 136.56, "width": 0.01, "height": 0.01, "shape": "text"},
+        {"id": "범례", "x": 443.06, "y": 219.49, "width": 107.33, "height": 57.19, "strokeWidth": 1.02},
+        {
+          "id": "경로0",
+          "x": 19.73,
+          "y": -14.09,
+          "width": 52.27,
+          "height": 23.76,
+          "label": {"text": "경로 1", "fontSize": 20.845, "dx": 1, "dy": 2},
+          "shape": "text",
+          "parent": "범례"
+        },
+        {"id": "표식0", "x": -47.8, "y": -14.09, "width": 0.1, "height": 0.1, "shape": "text", "parent": "범례"},
+        {
+          "id": "경로1",
+          "x": 19.73,
+          "y": 13.17,
+          "width": 52.27,
+          "height": 23.76,
+          "label": {"text": "경로 2", "fontSize": 20.845, "dx": 1, "dy": 2},
+          "shape": "text",
+          "parent": "범례"
+        },
+        {"id": "표식1", "x": -47.8, "y": 13.17, "width": 0.1, "height": 0.1, "shape": "text", "parent": "범례"}
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "빛A",
+          "to": "A",
+          "route": "wave",
+          "bend": 2.89,
+          "startGap": 1.03,
+          "strokeWidth": 1.37,
+          "headSize": 12.28,
+          "cycles": 3,
+          "headWidth": 10.23,
+          "entry": "top",
+          "entryOffset": -26.37
+        },
+        {
+          "id": "e2",
+          "from": "빛B",
+          "to": "B",
+          "route": "wave",
+          "bend": 2.94,
+          "startGap": 1.03,
+          "strokeWidth": 1.37,
+          "headSize": 12.28,
+          "cycles": 3,
+          "headWidth": 10.23,
+          "entry": "top",
+          "entryOffset": 21.56
+        },
+        {"id": "e3", "from": "들어옴", "to": "A", "strokeWidth": 1.27, "headSize": 12.72, "headWidth": 10.36, "exit": "right"},
+        {
+          "id": "e4",
+          "from": "A",
+          "to": "P",
+          "label": {"text": "2e^−", "dx": -25.55, "dy": 0.18, "fontSize": 27.387},
+          "strokeWidth": 1.48,
+          "headSize": 12.48,
+          "headWidth": 10.43
+        },
+        {
+          "id": "e5",
+          "from": "P",
+          "to": "B",
+          "label": {"text": "2e^−", "dx": -19.27, "dy": 14.19, "fontSize": 28.998},
+          "strokeWidth": 1.48,
+          "headSize": 12.48,
+          "headWidth": 10.43,
+          "entry": "top",
+          "entryOffset": -37.86
+        },
+        {
+          "id": "e6",
+          "from": "B",
+          "to": "Q",
+          "label": {"text": "2e^−", "dx": 23, "dy": 1.02, "fontSize": 26.85},
+          "strokeWidth": 1.48,
+          "headSize": 12.48,
+          "headWidth": 10.43,
+          "exit": "top",
+          "exitOffset": 6.03,
+          "entry": "bottom",
+          "entryOffset": 4.97
+        },
+        {
+          "id": "e7",
+          "from": "Q",
+          "to": "최종",
+          "label": {"text": "2e^−", "dx": 12.21, "dy": -17.01, "fontSize": 28.193},
+          "endGap": 2.04,
+          "strokeWidth": 1.48,
+          "headSize": 12.48,
+          "headWidth": 10.43,
+          "exit": "right",
+          "exitOffset": 26.28,
+          "entry": "left",
+          "entryOffset": -21.25
+        },
+        {
+          "id": "e8",
+          "from": "B",
+          "to": "Q",
+          "label": {"text": "2e^−", "dx": -25.17, "dy": -25.18, "fontSize": 27.656},
+          "strokeWidth": 1.48,
+          "headSize": 12.48,
+          "headWidth": 10.43,
+          "dash": [6.36,3.52],
+          "exit": "top",
+          "exitOffset": -6.11,
+          "entry": "bottom",
+          "entryOffset": -6.63
+        },
+        {
+          "id": "e9",
+          "from": "Q",
+          "to": "되돌림",
+          "label": {"text": "2e^−", "dx": -3.77, "dy": -15.34, "fontSize": 28.193},
+          "strokeWidth": 1.48,
+          "headSize": 12.48,
+          "headWidth": 10.43,
+          "dash": [6.36,3.52],
+          "exit": "left",
+          "exitOffset": 25.55
+        },
+        {
+          "id": "e10",
+          "from": "되돌림",
+          "to": "B",
+          "label": {"text": "2e^−", "dx": 18.03, "dy": -15.08, "fontSize": 27.387},
+          "strokeWidth": 1.48,
+          "headSize": 12.48,
+          "headWidth": 10.43,
+          "dash": [6.36,3.52],
+          "entry": "top",
+          "entryOffset": -17.65
+        },
+        {"id": "e11", "from": "표식0", "to": "경로0", "endGap": 8.35, "strokeWidth": 1.38, "headSize": 12.62, "headWidth": 9.92},
+        {
+          "id": "e12",
+          "from": "표식1",
+          "to": "경로1",
+          "endGap": 8.35,
+          "strokeWidth": 1.38,
+          "headSize": 12.62,
+          "headWidth": 9.92,
+          "dash": [6.12,3.46]
+        }
+      ],
+      "strokeWidth": 1.19,
+      "headSize": 11.48,
+      "fontSize": 23
+    }
+  ]
+}

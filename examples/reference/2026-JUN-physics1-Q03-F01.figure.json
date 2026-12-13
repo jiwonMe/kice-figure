@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 420, "height": 273},
+  "description": "2026-JUN-physics1-Q03-F01 · 구간별 직선·운동 그래프 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 62.16,
+      "y": 179.14,
+      "xAxis": {
+        "max": 6.84,
+        "unit": 50.71,
+        "ticks": [
+          {"at": 1, "label": {"text": "1", "dy": 19.22}, "length": 12.49},
+          {"at": 2, "label": {"text": "2", "dy": 19.22}, "length": 12.49},
+          {"at": 3, "label": {"text": "3", "dy": 19.22, "haloWidth": 3.5}, "length": 12.49},
+          {"at": 4, "label": {"text": "4", "dy": 19.22}, "length": 12.49},
+          {"at": 5, "label": {"text": "5", "dy": 19.22}, "length": 12.49}
+        ],
+        "title": {"text": "시간 (s)", "dx": -39.1, "dy": 19.31, "fontSize": 23.51, "mathSize": 26.61}
+      },
+      "yAxis": {
+        "max": 10.15,
+        "unit": 16.58,
+        "min": -5.07,
+        "ticks": [
+          {"at": 6, "label": {"text": "6", "dx": -10}, "length": 0},
+          {"at": 4, "label": {"text": "4", "dx": -10}, "length": 0},
+          {"at": -2, "label": {"text": "−2", "dx": -19.51}, "length": 0},
+          {"at": -4, "label": {"text": "−4", "dx": -19.51}, "length": 0}
+        ]
+      },
+      "series": [
+        {
+          "id": "x",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.0, "y": 0.0, "out": {"x": 0.404871, "y": 1.820446}},
+            {"x": 1.4464603, "y": 4, "in": {"x": -0.399053, "y": 0.068577}, "out": {"x": 0.79505, "y": 0.02889}, "yGuide": {}},
+            {"x": 3.7357523, "y": -4, "in": {"x": -0.734687, "y": -0.054282}, "out": {"x": 0.774916, "y": 0.202593}, "yGuide": {}},
+            {"x": 5.1804378, "y": 9.2466828, "in": {"x": -0.175587, "y": -3.457057}}
+          ],
+          "strokeWidth": 2.47
+        }
+      ],
+      "origin": {"text": "0", "dx": -11.38, "dy": 0.1},
+      "grid": {"left": 0, "right": 5, "bottom": 0, "top": 6, "rows": [6], "columns": [5], "strokeWidth": 0.91},
+      "annotations": [
+        {"x": -29.07, "y": -155.7, "text": "위치", "fontSize": 23.04},
+        {"x": -29.52, "y": -133.87, "text": "(m)", "fontSize": 26.4}
+      ],
+      "guides": [
+        {"from": {"x": 152.13, "y": 0}, "to": {"x": 152.13, "y": 33.16}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": 0, "y": 33.16}, "to": {"x": 155.1726, "y": 33.16}, "strokeWidth": 0.89, "dash": [4.5, 3]}
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

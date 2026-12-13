@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 60, "height": 63},
+  "description": "2027-JUN-earth2-Q07-F03 · 사면체 단위 투영 · 독립된 규산염 사면체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "tetrahedralNet",
+      "x": 12.61,
+      "y": 32.47,
+      "rows": 1,
+      "chains": 1,
+      "radius": 13.88,
+      "aspect": 1.00038,
+      "style": "spheres",
+      "inward": true,
+      "oxygenRadius": 8.96,
+      "centerRadius": 8.92,
+      "dotRadius": 3.15,
+      "strokeWidth": 0.89
+    }
+  ]
+}

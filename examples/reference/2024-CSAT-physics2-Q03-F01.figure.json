@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 447, "height": 231},
+  "description": "2024-CSAT-physics2-Q03-F01 · 이중 슬릿과 스크린의 간섭무늬",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 35.9,
+      "y": 84,
+      "length": 276.8,
+      "parts": [
+        {
+          "id": "laser",
+          "kind": "laser",
+          "at": 35.5,
+          "height": 26.9,
+          "width": 45.8,
+          "label": {"text": "레이저", "dx": -16, "dy": -58.5, "fontSize": 23},
+          "fill": "#ededed",
+          "offset": -0.8,
+          "slant": -12.3,
+          "carriage": 17
+        },
+        {
+          "id": "D",
+          "kind": "slit",
+          "at": 89.3,
+          "height": 49.2,
+          "width": 17.9,
+          "label": {"text": "이중 슬릿", "dx": 51, "dy": -25, "fontSize": 23},
+          "offset": -1.2,
+          "slant": 17.5,
+          "carriage": 17.3,
+          "aperture": 5.166,
+          "separation": 16.728
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "at": 277.65,
+          "height": 144.3,
+          "width": 64.8,
+          "label": {"text": "스크린", "dx": 31.2, "dy": -58.7, "fontSize": 23},
+          "fill": "white",
+          "offset": 0.4,
+          "slant": 76.8,
+          "carriage": 17
+        },
+        {
+          "id": "sensor",
+          "kind": "sensor",
+          "at": 212.0,
+          "height": 6,
+          "width": 30.8,
+          "label": {"text": "광센서", "dx": -0.3, "dy": 23, "fontSize": 23},
+          "fill": "#c0c0c0",
+          "offset": 59.3,
+          "slant": -2,
+          "free": true
+        },
+        {"id": "O", "kind": "point", "at": 274.9, "label": {"text": "0", "dx": -1.3, "dy": 13.9, "fontSize": 22}, "dot": 2.8}
+      ],
+      "guides": [
+        {"from": {"part": "laser", "dx": 21.9, "dy": 0.8}, "to": "O", "strokeWidth": 0.98, "dash": [4.5, 3.5]},
+        {"from": "O", "to": {"part": "O", "dx": 24, "dy": 28.7}, "strokeWidth": 1, "kind": "arrow", "headSize": 9.4}
+      ],
+      "rail": {
+        "top": 23.6,
+        "depth": 17.9,
+        "skew": 14.6,
+        "thickness": 8.7,
+        "plain": true,
+        "openEnd": true,
+        "fill": "#ededed",
+        "faceFill": "#c1c1c1"
+      },
+      "axis": {"hidden": true},
+      "fontSize": 26.5,
+      "annotations": [
+        {"x": -13.099999999999998, "y": -32, "text": "A", "fontSize": 26.5},
+        {"x": 19.6, "y": -32, "text": "또는", "fontSize": 23},
+        {"x": 56.6, "y": -32, "text": "B", "fontSize": 26.5},
+        {"x": 294.8, "y": 35.349999999999994, "text": "*x*", "fontSize": 25},
+        {"x": 157.29999999999998, "y": 120, "text": "(가)", "fontSize": 33}
+      ]
+    }
+  ]
+}

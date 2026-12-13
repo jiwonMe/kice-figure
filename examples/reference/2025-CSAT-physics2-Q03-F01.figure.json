@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 456, "height": 207},
+  "description": "2025-CSAT-physics2-Q03-F01 · 광축 위 렌즈와 물체·상의 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 60.8,
+      "y": 111.4,
+      "length": 350.7,
+      "fontSize": 26.5,
+      "strokeWidth": 1.18,
+      "parts": [
+        {
+          "id": "L",
+          "kind": "lens",
+          "at": 240.2,
+          "height": 172.7,
+          "width": 14.3,
+          "label": {"text": "볼록 렌즈", "dx": 87, "dy": 71, "fontSize": 23},
+          "strokeWidth": 1.22,
+          "centerLine": "both"
+        },
+        {
+          "id": "o",
+          "kind": "object",
+          "at": 165.9,
+          "height": 38.5,
+          "width": 4.7,
+          "label": {"text": "물체", "dx": 0, "dy": 16, "fontSize": 23},
+          "fill": "black",
+          "headWidth": 10.9,
+          "headLength": 9.2
+        },
+        {
+          "id": "i",
+          "kind": "image",
+          "at": 54.3,
+          "height": 95.3,
+          "width": 6.5,
+          "label": {"text": "상", "dx": 16, "dy": 16, "fontSize": 23},
+          "strokeWidth": 1,
+          "dash": [4.2, 3],
+          "headWidth": 15.8,
+          "headLength": 12.6
+        },
+        {"id": "eye", "kind": "eye", "at": 367.7, "height": 26.7, "width": 32, "offset": 1.8}
+      ],
+      "axis": {"label": {"text": "광축", "dx": -27, "dy": 0, "fontSize": 23}},
+      "guides": [
+        {
+          "kind": "dimension",
+          "from": {"part": "i", "end": "tip"},
+          "to": "i",
+          "baseline": 33.6,
+          "axis": "y",
+          "extension": 0,
+          "label": "*H*",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 11
+        },
+        {
+          "kind": "dimension",
+          "from": {"part": "o", "end": "tip"},
+          "to": "o",
+          "baseline": 150.3,
+          "axis": "y",
+          "extension": 0,
+          "label": "*h*",
+          "dx": -12,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 10.6
+        },
+        {
+          "kind": "dimension",
+          "from": "i",
+          "to": "L",
+          "baseline": 44.1,
+          "axis": "x",
+          "extension": 8.3,
+          "label": "*d*",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        },
+        {
+          "kind": "dimension",
+          "from": {"part": "o", "end": "tip"},
+          "to": {"part": "L", "dy": -69.4},
+          "baseline": -69.4,
+          "axis": "x",
+          "extension": 0,
+          "label": "10 cm",
+          "dx": 0,
+          "dy": -16,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        },
+        {"from": {"part": "L", "dy": 49}, "to": {"part": "L", "dx": 32, "dy": 69}, "strokeWidth": 0.92},
+        {"from": {"part": "i", "end": "tip"}, "to": {"part": "L", "dy": -38.5}, "strokeWidth": 0.89, "dash": [9, 4]},
+        {"from": {"part": "o", "end": "tip"}, "to": {"part": "L", "dy": -38.5}, "strokeWidth": 1},
+        {"from": {"part": "L", "dy": -38.5}, "to": {"part": "eye", "dx": -17, "dy": -3.5}, "strokeWidth": 1},
+        {"from": {"part": "i", "end": "tip"}, "to": {"part": "L", "dy": -27}, "strokeWidth": 0.89, "dash": [9, 4]},
+        {"from": {"part": "o", "end": "tip"}, "to": {"part": "L", "dy": -27}, "strokeWidth": 1},
+        {"from": {"part": "L", "dy": -27}, "to": {"part": "eye", "dx": -17, "dy": 12}, "strokeWidth": 1}
+      ]
+    }
+  ]
+}

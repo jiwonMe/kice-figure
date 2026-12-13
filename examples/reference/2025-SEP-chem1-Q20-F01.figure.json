@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 855, "height": 276},
+  "description": "2025-SEP-chem1-Q20-F01 · 물질 순차 투입·상태 단계 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 98.1,
+          "y": 10.3,
+          "width": 153.0,
+          "height": 202.5,
+          "chambers": [{"text": ""}, {"text": "A(*g*)\t\nB(*g*)\t1.5*w* g\n4*V* L", "dy": 0.4, "lineHeight": 37, "columnWidth": 137}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.397037, "thickness": 7, "label": {"text": "피스톤", "along": 0.09, "dx": -33, "dy": -27}}],
+          "caption": "(가)",
+          "captionGap": 36.2,
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 395.3,
+          "y": 10.3,
+          "width": 153.2,
+          "height": 202.5,
+          "chambers": [{"text": ""}, {"text": "B(*g*)\nC(*g*)"}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.543704, "thickness": 7}],
+          "caption": "(나)",
+          "captionGap": 36.2,
+          "id": "B"
+        },
+        {
+          "shape": "box",
+          "x": 692.6,
+          "y": 10.3,
+          "width": 153.0,
+          "height": 202.5,
+          "chambers": [{"text": ""}, {"text": "A(*g*)\t3*w* g\nC(*g*)\t\n6*V* L", "lineHeight": 37, "columnWidth": 115}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.106667, "thickness": 7}],
+          "caption": "(다)",
+          "captionGap": 36.2,
+          "id": "C"
+        }
+      ],
+      "links": [
+        {"kind": "arrow", "from": "A", "to": "B", "gap": 9},
+        {"kind": "arrow", "from": "B", "to": "C", "gap": 9, "fontSize": 25, "label": "A(*g*) 추가"}
+      ]
+    }
+  ]
+}

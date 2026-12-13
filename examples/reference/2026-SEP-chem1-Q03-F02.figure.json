@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 483, "height": 213},
+  "description": "2026-SEP-chem1-Q03-F02 · 전자 껍질·원자와 이온 · 결합과 원자 배치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "electronShell",
+      "x": 140.13,
+      "y": 89.86,
+      "radius": 33.55,
+      "pitch": 22.25,
+      "atoms": [{"shells": [2, 8], "label": {"text": "X"}, "charge": 1}],
+      "strokeWidth": 1.5,
+      "electronRadius": 4.35,
+      "nucleusRadius": 8.42,
+      "fontSize": 24.5,
+      "labelGap": 21.2,
+      "bracketGap": 7.65,
+      "bracketInset": 8.69,
+      "bracketWidth": 8.18,
+      "labelSize": 27.7
+    },
+    {
+      "type": "electronShell",
+      "x": 350.845,
+      "y": 89.86,
+      "radius": 33.55,
+      "pitch": 22.25,
+      "atoms": [
+        {"shells": [2, {"slots": 8, "occupied": [0, 3, 4, 5, 6, 7], "phase": 22.5}]},
+        {"shells": [0], "sharedBefore": {"order": 1, "separation": 42.89}, "gapBefore": -11.93}
+      ],
+      "strokeWidth": 1.5,
+      "electronRadius": 4.35,
+      "nucleusRadius": 8.42,
+      "fontSize": 27.5,
+      "enclosure": {
+        "charge": -1,
+        "gap": 7.65,
+        "inset": 8.6,
+        "lip": 8.35,
+        "fontSize": 24.1,
+        "label": {"text": "ZH", "gap": 34.7, "fontSize": 27.9}
+      }
+    }
+  ]
+}

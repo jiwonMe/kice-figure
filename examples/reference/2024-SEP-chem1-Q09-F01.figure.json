@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 303, "height": 294},
+  "description": "2024-SEP-chem1-Q09-F01 · 용기에 시료 넣기·혼합 · 고체 투입과 용액 비교",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "glassware",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "id": "A",
+          "kind": "beaker",
+          "x": 73.92,
+          "y": 96.12,
+          "width": 111.36,
+          "height": 128.44,
+          "depth": 20.28,
+          "wall": 2.62,
+          "level": 0.5998,
+          "liquid": {"text": "A^{𝑎+} (*aq*)\n*V* mL", "dx": 0.03, "dy": 15.59, "fontSize": 28.42, "leading": 33.47},
+          "caption": {"text": "I", "dx": 0, "dy": 22.52, "fontSize": 29.344},
+          "addition": {
+            "lift": 35.17,
+            "width": 17.49,
+            "fill": "#e5e5e5",
+            "label": {"text": "B(*s*)", "dx": -1, "dy": -36.32, "fontSize": 29.797}
+          }
+        },
+        {
+          "id": "B",
+          "kind": "beaker",
+          "x": 229.09,
+          "y": 96.12,
+          "width": 111.36,
+          "height": 128.44,
+          "depth": 20.28,
+          "wall": 2.62,
+          "level": 0.5998,
+          "liquid": {"text": "A^{𝑎+} (*aq*)\n*V* mL", "dx": 0.03, "dy": 15.59, "fontSize": 28.42, "leading": 33.47},
+          "caption": {"text": "II", "dx": 0, "dy": 23.52, "fontSize": 27.985},
+          "addition": {
+            "lift": 35.17,
+            "width": 17.49,
+            "fill": "white",
+            "label": {"text": "C(*s*)", "dx": -1, "dy": -36.32, "fontSize": 30.359}
+          }
+        }
+      ],
+      "strokeWidth": 1.24,
+      "fontSize": 22.98
+    }
+  ]
+}

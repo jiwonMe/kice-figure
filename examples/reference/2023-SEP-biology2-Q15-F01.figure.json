@@ -1,0 +1,271 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 591, "height": 288},
+  "description": "2023-SEP-biology2-Q15-F01 · 항목·특징 대응선 · 발현 경로와 두 꺾임의 연결선",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {"id": "A", "x": 98.29, "y": 70.11, "width": 163.44, "height": 15.89, "strokeWidth": 1.21},
+        {"id": "A-영역", "x": 0, "y": 0, "width": 60.24, "height": 15.91, "parent": "A", "fill": "#a7a7a7", "strokeWidth": 1.16},
+        {
+          "id": "A-명칭",
+          "x": 12.1,
+          "y": -43.94,
+          "width": 144,
+          "height": 27.61,
+          "label": {"text": "마이오디 유전자", "fontSize": 24.794},
+          "shape": "text",
+          "parent": "A"
+        },
+        {
+          "id": "RNAA",
+          "x": 98.29,
+          "y": 148.06,
+          "width": 81.91,
+          "height": 26.28,
+          "label": {"text": "mRNA", "fontSize": 28.75, "dx": -1, "dy": -1},
+          "shape": "text"
+        },
+        {
+          "id": "PA",
+          "x": 98.29,
+          "y": 220.87,
+          "width": 22.99,
+          "height": 34.64,
+          "shape": "ellipse",
+          "caption": {"text": "마이오디 단백질", "dx": 0, "dy": 35.34, "fontSize": 25.358, "mathSize": 26.44},
+          "fill": "#d8d8d8",
+          "strokeWidth": 1.22
+        },
+        {"id": "B", "x": 288.65, "y": 70.11, "width": 163.44, "height": 15.89, "strokeWidth": 1.21},
+        {"id": "B-영역", "x": 0, "y": 0, "width": 60.16, "height": 15.91, "parent": "B", "fill": "#a7a7a7", "strokeWidth": 1.16},
+        {
+          "id": "B-명칭",
+          "x": 12.1,
+          "y": -43.94,
+          "width": 144,
+          "height": 27.61,
+          "label": {"text": "유전자 *x*", "dx": 2, "dy": 0, "fontSize": 24.46, "mathSize": 27.25},
+          "shape": "text",
+          "parent": "B"
+        },
+        {
+          "id": "RNAB",
+          "x": 288.65,
+          "y": 148.06,
+          "width": 81.91,
+          "height": 26.28,
+          "label": {"text": "mRNA", "fontSize": 28.75, "dx": -1, "dy": -1},
+          "shape": "text"
+        },
+        {
+          "id": "PB",
+          "x": 288.65,
+          "y": 221.89,
+          "width": 24.11,
+          "height": 34.09,
+          "shape": "diamond",
+          "caption": {"text": "전사 인자 X", "dx": 0, "dy": 35.34, "fontSize": 24.419, "mathSize": 26.44},
+          "fill": "#d8d8d8",
+          "strokeWidth": 1.22
+        },
+        {
+          "id": "수용B",
+          "x": -35.78,
+          "y": 0,
+          "width": 23.26,
+          "height": 34.41,
+          "shape": "ellipse",
+          "parent": "B",
+          "fill": "#d8d8d8",
+          "strokeWidth": 1.22
+        },
+        {"id": "C", "x": 480.69, "y": 70.11, "width": 163.44, "height": 15.89, "strokeWidth": 1.21},
+        {"id": "C-영역", "x": 0, "y": 0, "width": 60.64, "height": 15.91, "parent": "C", "fill": "#a7a7a7", "strokeWidth": 1.16},
+        {
+          "id": "C-명칭",
+          "x": 12.1,
+          "y": -43.94,
+          "width": 144,
+          "height": 27.61,
+          "label": {"text": "마이오신 유전자", "fontSize": 24.078},
+          "shape": "text",
+          "parent": "C"
+        },
+        {
+          "id": "RNAC",
+          "x": 480.69,
+          "y": 148.06,
+          "width": 81.91,
+          "height": 26.28,
+          "label": {"text": "mRNA", "fontSize": 28.75, "dx": -1, "dy": -1},
+          "shape": "text"
+        },
+        {
+          "id": "수용C",
+          "x": -35.78,
+          "y": 0,
+          "width": 24.5,
+          "height": 34.41,
+          "shape": "diamond",
+          "parent": "C",
+          "fill": "#d8d8d8",
+          "strokeWidth": 1.22
+        },
+        {
+          "id": "단백질",
+          "x": 480.69,
+          "y": 223.06,
+          "width": 83.23,
+          "height": 26.64,
+          "label": {"text": "마이오신", "fontSize": 24.783, "dy": 1},
+          "shape": "text"
+        },
+        {
+          "id": "기호",
+          "x": -57.05,
+          "y": 0,
+          "width": 25.16,
+          "height": 25.16,
+          "label": {"text": "ㄱ", "dx": 1, "dy": 0, "fontSize": 20.884},
+          "shape": "ellipse",
+          "parent": "RNAC",
+          "strokeWidth": 0.79
+        },
+        {"id": "밑줄", "x": 0, "y": 12.34, "width": 81.14, "height": 0.93, "parent": "RNAC", "fill": "black", "strokeWidth": 0}
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "A-명칭",
+          "to": "A",
+          "startGap": 1.99,
+          "arrow": "none",
+          "strokeWidth": 0.94,
+          "entry": "top",
+          "exit": "bottom"
+        },
+        {
+          "id": "e2",
+          "from": "A",
+          "to": "RNAA",
+          "startGap": 7.64,
+          "endGap": 6.97,
+          "strokeWidth": 1.86,
+          "headSize": 10.75,
+          "headWidth": 9.47
+        },
+        {
+          "id": "e3",
+          "from": "RNAA",
+          "to": "PA",
+          "startGap": 5.52,
+          "endGap": 6.33,
+          "strokeWidth": 1.84,
+          "headSize": 10.77,
+          "headWidth": 9.45
+        },
+        {
+          "id": "e4",
+          "from": "B-명칭",
+          "to": "B",
+          "startGap": 1.99,
+          "arrow": "none",
+          "strokeWidth": 0.94,
+          "entry": "top",
+          "exit": "bottom"
+        },
+        {
+          "id": "e5",
+          "from": "B",
+          "to": "RNAB",
+          "startGap": 7.64,
+          "endGap": 6.97,
+          "strokeWidth": 1.86,
+          "headSize": 10.75,
+          "headWidth": 9.47
+        },
+        {
+          "id": "e6",
+          "from": "RNAB",
+          "to": "PB",
+          "startGap": 5.52,
+          "endGap": 6.33,
+          "strokeWidth": 1.84,
+          "headSize": 10.77,
+          "headWidth": 9.45
+        },
+        {
+          "id": "e7",
+          "from": "PA",
+          "to": "수용B",
+          "route": "stepX",
+          "bend": 7.6025,
+          "endGap": 4.75,
+          "strokeWidth": 1.13,
+          "headSize": 10.78,
+          "secondBend": -36.9125,
+          "rounding": 12.05,
+          "exit": "right",
+          "entry": "bottom",
+          "dash": [4.45,3.42],
+          "headWidth": 9.07
+        },
+        {
+          "id": "e8",
+          "from": "C-명칭",
+          "to": "C",
+          "startGap": 1.99,
+          "arrow": "none",
+          "strokeWidth": 0.94,
+          "entry": "top",
+          "exit": "bottom"
+        },
+        {
+          "id": "e9",
+          "from": "C",
+          "to": "RNAC",
+          "startGap": 7.64,
+          "endGap": 6.97,
+          "strokeWidth": 1.86,
+          "headSize": 10.75,
+          "headWidth": 9.47
+        },
+        {
+          "id": "e10",
+          "from": "PB",
+          "to": "수용C",
+          "route": "stepX",
+          "bend": 4.5125,
+          "endGap": 4.75,
+          "strokeWidth": 1.13,
+          "headSize": 10.78,
+          "secondBend": -37.4225,
+          "rounding": 12.05,
+          "exit": "right",
+          "entry": "bottom",
+          "dash": [4.45,3.42],
+          "headWidth": 9.07
+        },
+        {
+          "id": "e11",
+          "from": "RNAC",
+          "to": "단백질",
+          "startGap": 5.64,
+          "endGap": 5.35,
+          "strokeWidth": 1.93,
+          "headSize": 10.68,
+          "headWidth": 9.09
+        }
+      ],
+      "strokeWidth": 1.19,
+      "headSize": 11.48,
+      "fontSize": 23
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 369, "height": 270},
+  "description": "2025-SEP-physics1-Q08-F01 · 서로 다른 매질의 경계에서 반사와 굴절",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "P", "x": 48.3, "y": 64.7, "label": {"text": "P", "dx": -10, "dy": -11}},
+        {"id": "a", "on": "top", "at": 0.303, "normal": {"forward": 25, "backward": 26}},
+        {"id": "b", "on": "bottom", "at": 0.583, "normal": {"forward": 25, "backward": 25}},
+        {"id": "c", "on": "top", "at": 0.8646, "normal": {"forward": 25, "backward": 26}},
+        {"id": "end", "x": 339.4, "y": 24.2}
+      ],
+      "boundaries": [
+        {"id": "top", "kind": "line", "from": {"x": 10, "y": 100.9}, "to": {"x": 360.4, "y": 100.9}},
+        {"id": "bottom", "kind": "line", "from": {"x": 10, "y": 199.5}, "to": {"x": 360.4, "y": 199.5}},
+        {"id": "divider", "kind": "line", "from": {"x": 214.5, "y": 10.1}, "to": {"x": 214.5, "y": 100.9}}
+      ],
+      "rays": [{"id": "P", "via": ["P", "a", "b", "c", "end"], "heads": [0.62, 0.546, 0.56, 1], "strokeWidth": 2.15}],
+      "angles": [
+        {"at": "a", "from": {"normal": -1}, "to": 180, "radius": 13, "square": true},
+        {"at": "b", "from": {"normal": -1}, "to": 180, "radius": 13, "square": true},
+        {"at": "c", "from": {"normal": -1}, "to": 0, "radius": 13, "square": true},
+        {"at": "a", "from": {"normal": -1}, "to": "b", "radius": 17, "label": "45°", "dx": -19, "dy": 25, "leader": true}
+      ],
+      "guides": [
+        {
+          "from": "a",
+          "to": {"node": "a", "direction": {"reverse": "P"}, "distance": 42},
+          "dash": [1.8, 2.8],
+          "strokeWidth": 0.95
+        },
+        {
+          "from": "c",
+          "to": {"node": "c", "direction": {"reverse": "b"}, "distance": 41},
+          "dash": [1.8, 2.8],
+          "strokeWidth": 0.95
+        },
+        {"from": {"x": 23, "y": 100.9}, "to": {"x": 23, "y": 87.9}, "strokeWidth": 0.83},
+        {"from": {"x": 23, "y": 87.9}, "to": {"x": 10, "y": 87.9}, "strokeWidth": 0.83},
+        {"from": {"x": 23, "y": 199.5}, "to": {"x": 23, "y": 186.5}, "strokeWidth": 0.83},
+        {"from": {"x": 23, "y": 186.5}, "to": {"x": 10, "y": 186.5}, "strokeWidth": 0.83},
+        {"from": {"x": 347.4, "y": 100.9}, "to": {"x": 347.4, "y": 87.9}, "strokeWidth": 0.83},
+        {"from": {"x": 347.4, "y": 87.9}, "to": {"x": 360.4, "y": 87.9}, "strokeWidth": 0.83},
+        {"from": {"x": 347.4, "y": 199.5}, "to": {"x": 347.4, "y": 186.5}, "strokeWidth": 0.83},
+        {"from": {"x": 347.4, "y": 186.5}, "to": {"x": 360.4, "y": 186.5}, "strokeWidth": 0.83}
+      ],
+      "media": [
+        {
+          "id": "A",
+          "polygon": [{"x": 10, "y": 10}, {"x": 214.5, "y": 10}, {"x": 214.5, "y": 100.9}, {"x": 10, "y": 100.9}],
+          "fill": "#cacaca",
+          "label": {"text": "A", "dx": 64, "dy": -1}
+        },
+        {
+          "id": "D",
+          "polygon": [{"x": 214.5, "y": 10}, {"x": 360.4, "y": 10}, {"x": 360.4, "y": 100.9}, {"x": 214.5, "y": 100.9}],
+          "fill": "#b2b2b2",
+          "label": {"text": "D", "dx": -35, "dy": -1}
+        },
+        {
+          "id": "C",
+          "polygon": [{"x": 10, "y": 199.5}, {"x": 360.4, "y": 199.5}, {"x": 360.4, "y": 259.4}, {"x": 10, "y": 259.4}],
+          "fill": "#e4e4e4",
+          "label": {"text": "C", "dx": -121, "dy": 0}
+        },
+        {
+          "id": "box",
+          "polygon": [{"x": 10, "y": 10}, {"x": 360.4, "y": 10}, {"x": 360.4, "y": 259.4}, {"x": 10, "y": 259.4}],
+          "fill": "none",
+          "strokeWidth": 1.25
+        }
+      ],
+      "annotations": [{"x": 65, "y": 151, "text": "B", "fontSize": 26.5}]
+    }
+  ]
+}

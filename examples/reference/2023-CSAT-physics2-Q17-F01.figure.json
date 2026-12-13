@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 405, "height": 396},
+  "description": "2023-CSAT-physics2-Q17-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 181.99,
+      "y": 189.52,
+      "unit": 51.57,
+      "points": [],
+      "xAxis": {
+        "min": -3.363196,
+        "max": 3.539655,
+        "ticks": [
+          {"at": -2, "label": "−2*d*", "dx": -27, "dy": 14.41, "length": 0},
+          {"at": -1, "label": "−*d*", "dx": -19, "dy": 14.41, "length": 0},
+          {"at": 1, "label": "*d*", "dx": 13, "dy": 14.41, "length": 0},
+          {"at": 2, "label": "2*d*", "dx": 26, "dy": 14.41, "length": 0}
+        ]
+      },
+      "yAxis": {"min": -2.747722, "max": 3.242583, "ticks": []},
+      "regions": [
+        {"x": -3.01454, "y": -2.74539, "width": 6.02967, "height": 5.49835, "fill": "#d8d8d8", "strokeWidth": 0.76},
+        {
+          "x": -0.99922,
+          "y": -0.99922,
+          "width": 1.99845,
+          "height": 1.99845,
+          "strokeWidth": 0.92,
+          "sector": {"start": 0, "sweep": 360}
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": -13.39, "y": 14.18, "text": "O", "fontSize": 26.5},
+        {"x": -0.08, "y": -23.81, "text": "영역 Ⅰ", "fontSize": 22.5, "haloWidth": 5},
+        {"x": 0.11, "y": 76.96, "text": "영역 Ⅱ", "fontSize": 22.5, "haloWidth": 5},
+        {"x": -0.17, "y": 180.7, "text": "(가)", "fontSize": 29.5}
+      ]
+    },
+    {
+      "type": "inductionLoop",
+      "x": 181.99,
+      "y": 189.52,
+      "shape": {"kind": "ring", "radius": 103.27},
+      "positions": [
+        {
+          "id": "P1",
+          "x": 0.0,
+          "y": 0.0,
+          "callout": {"edge": "arc", "at": 0.158, "label": {"text": "금속 고리", "dx": 44, "dy": -33, "fontSize": 23.5, "leader": true}}
+        }
+      ],
+      "strokeWidth": 5.96,
+      "fontSize": 26.4,
+      "coreWidth": 2.97
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 435, "height": 345},
+  "description": "2027-CSAT-earth1-Q18-F02 · 관측자 시선·공통 질량 중심 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.4,
+      "fontSize": 26,
+      "orbits": [{"id": "o", "cx": 235, "cy": 122.6, "rx": 105.4, "strokeWidth": 1.25}],
+      "bodies": [
+        {
+          "id": "M",
+          "at": {"orbit": "o", "angle": "center"},
+          "radius": 4.2,
+          "label": "공통 질량\n중심",
+          "dx": 0,
+          "dy": -46,
+          "fontSize": 22.1,
+          "leader": true
+        },
+        {"id": "a", "at": {"orbit": "o", "angle": 351}, "radius": 4.1, "label": "*t*_0", "dx": 19, "dy": 3},
+        {"id": "b", "at": {"orbit": "o", "angle": 7}, "radius": 4.1, "label": "*t*_0+9*T*", "dx": 44, "dy": 1}
+      ],
+      "guides": [
+        {"from": {"orbit": "o", "angle": "center"}, "to": "a", "strokeWidth": 1.25},
+        {"from": {"orbit": "o", "angle": "center"}, "to": "b", "strokeWidth": 1.25},
+        {"from": {"x": 112, "y": 122.6}, "to": {"orbit": "o", "angle": 0}, "dash": [4, 3], "strokeWidth": 0.85},
+        {"from": {"orbit": "o", "angle": 249}, "to": {"x": 181.5, "y": 244}, "strokeWidth": 0.9}
+      ],
+      "angles": [
+        {
+          "vertex": {"orbit": "o", "angle": "center"},
+          "from": {"orbit": "o", "angle": 0},
+          "to": "a",
+          "radius": 69,
+          "label": "*a*",
+          "dx": -13,
+          "dy": 21
+        },
+        {
+          "vertex": {"orbit": "o", "angle": "center"},
+          "from": {"orbit": "o", "angle": 0},
+          "to": "b",
+          "radius": 60,
+          "label": "*b*",
+          "dx": -8,
+          "dy": -27
+        }
+      ],
+      "annotations": [
+        {"kind": "arrow", "x": 64, "y": 122.6, "x2": 100, "y2": 122.6, "strokeWidth": 1.6, "headLength": 12, "headWidth": 10},
+        {"x": 38, "y": 108.1, "text": "시선", "fontSize": 22.5},
+        {"x": 38, "y": 137.1, "text": "방향", "fontSize": 22.5},
+        {"x": 181, "y": 260, "text": "중심별의 공전 궤도", "fontSize": 22.5},
+        {"x": 217.5, "y": 324, "text": "(나)", "fontSize": 27.5},
+        {"kind": "line", "x": 307, "y": 128, "x2": 321, "y2": 139, "strokeWidth": 1},
+        {"kind": "line", "x": 321, "y": 139, "x2": 318, "y2": 148, "strokeWidth": 1},
+        {"kind": "line", "x": 311, "y": 100, "x2": 312, "y2": 110, "strokeWidth": 1},
+        {"kind": "line", "x": 312, "y": 110, "x2": 300, "y2": 118, "strokeWidth": 1},
+        {"kind": "line", "x": 301, "y": 118, "x2": 307, "y2": 121, "strokeWidth": 1}
+      ]
+    }
+  ]
+}

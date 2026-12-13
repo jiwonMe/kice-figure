@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 273, "height": 237},
+  "description": "2024-SEP-chem2-Q04-F02 · 분자 묶음·격자 배열 · 고체 이산화 탄소의 분자 배열 결정 구조 모형.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "crystalCell",
+      "x": 93.47,
+      "y": 41.98,
+      "a": {"x": 122.08, "y": 5.28},
+      "b": {"x": 0, "y": 126.35},
+      "c": {"x": 38.92, "y": -23.6},
+      "sites": [
+        {
+          "at": "fcc",
+          "radius": 7.24,
+          "tone": "charcoal",
+          "strokeWidth": 0.91,
+          "molecule": "linear",
+          "outerRadius": 5.08,
+          "vector": {"x": 3.93, "y": -4.05},
+          "vectors": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {"x": 3.56, "y": 5.55},
+            {"x": 3.56, "y": 5.55},
+            {"x": -5.58, "y": 5.49},
+            {"x": -5.58, "y": 5.49},
+            {"x": -6.68, "y": -4.19},
+            {"x": -6.68, "y": -4.19}
+          ],
+          "planar": false
+        }
+      ],
+      "labels": [{"at": [0.5,1,0.5], "text": "CO_2(*s*)", "dx": -5, "dy": 43.22, "fontSize": 28.196}],
+      "strokeWidth": 1.02,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.75
+    }
+  ]
+}

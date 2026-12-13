@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 459, "height": 276},
+  "description": "2027-JUN-physics1-Q14-F01 · 직선 충돌 전후 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 9.77,
+      "y": 176.15,
+      "length": 419.75,
+      "size": 28.1,
+      "bodies": [
+        {
+          "id": "A",
+          "at": 89.15,
+          "height": 30.28,
+          "label": {"text": "A"},
+          "arrow": {"length": 30, "label": {"text": "*v*"}, "gap": 7, "offset": -0.2, "headSize": 10, "strokeWidth": 1.24}
+        },
+        {
+          "id": "B",
+          "at": 275.9,
+          "height": 30.28,
+          "label": {"text": "B"},
+          "title": {"text": "정지", "dx": 0, "dy": -31.8, "fontSize": 23}
+        },
+        {
+          "id": "C",
+          "at": 369.05,
+          "height": 30.28,
+          "label": {"text": "C"},
+          "arrow": {"length": -30, "gap": 6, "offset": -0.2, "headSize": 10, "strokeWidth": 1.24}
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.19,
+      "surface": {"text": "수평면", "dx": -386.52, "dy": 15.8, "fontSize": 22.9},
+      "axis": {"label": {"text": "*x*", "dx": -8, "dy": 13.6}, "headSize": 14.64},
+      "caption": {"text": "(가)", "dx": -8.145, "dy": 71.58, "fontSize": 27.8},
+      "ticks": [
+        {"at": 89.15, "label": {"text": "0", "dy": 21.8}, "size": 8.8},
+        {"at": 135.8, "label": {"text": "*d*", "dy": 21.8}, "size": 8.8},
+        {"at": 182.45, "label": {"text": "2*d*", "dy": 21.8}, "size": 8.8},
+        {"at": 229.1, "label": {"text": "3*d*", "dy": 21.8}, "size": 8.8},
+        {"at": 275.75, "label": {"text": "4*d*", "dy": 21.8}, "size": 8.8},
+        {"at": 322.4, "label": {"text": "5*d*", "dy": 21.8}, "size": 8.8},
+        {"at": 369.05, "label": {"text": "6*d*", "dy": 21.8}, "size": 8.8}
+      ]
+    }
+  ]
+}

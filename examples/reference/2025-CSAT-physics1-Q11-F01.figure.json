@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 276, "height": 291},
+  "description": "2025-CSAT-physics1-Q11-F01 · 파면과 관측점 · 마루와 골의 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "wavefronts",
+      "x": 8,
+      "y": 8,
+      "width": 240,
+      "height": 243,
+      "fontSize": 26.5,
+      "strokeWidth": 1.2,
+      "sources": [
+        {
+          "id": "O",
+          "kind": "circular",
+          "x": 120.12,
+          "y": 129.4,
+          "wavelength": 164.7,
+          "count": 1,
+          "label": {"text": "O", "dx": -11, "dy": 18.2},
+          "dot": 4.25
+        }
+      ],
+      "points": [
+        {"id": "S1", "at": {"x": 80.7, "y": 129.4}, "label": {"text": "S_1", "dx": 3.5, "dy": 19.5}},
+        {"id": "S2", "at": {"x": 159.8, "y": 129.4}, "label": {"text": "S_2", "dx": 4.6, "dy": 19.5}},
+        {"id": "p", "at": {"source": "O", "front": 0, "angle": 127.35}, "label": {"text": "p", "dx": -8, "dy": -17}},
+        {"id": "q", "at": {"source": "O", "front": 0, "angle": -52.65}, "label": {"text": "q", "dx": 10, "dy": 9}}
+      ],
+      "guides": [
+        {
+          "from": {"x": 1.4, "y": 129.4},
+          "to": {"x": 238.7, "y": 129.4},
+          "strokeWidth": 1.18,
+          "headSize": 14.1,
+          "kind": "arrow"
+        },
+        {
+          "from": {"x": 120.12, "y": 238},
+          "to": {"x": 120.12, "y": 1.7},
+          "strokeWidth": 1.18,
+          "headSize": 14.1,
+          "kind": "arrow"
+        },
+        {"from": "p", "to": "q", "strokeWidth": 0.99, "dash": [4.5, 3]}
+      ],
+      "annotations": [
+        {"x": 107.7, "y": 8, "text": "*y*", "fontSize": 26.5},
+        {"x": 231, "y": 143.2, "text": "*x*", "fontSize": 26.5},
+        {"x": 120.3, "y": 258, "text": "(가)", "fontSize": 33}
+      ]
+    }
+  ]
+}

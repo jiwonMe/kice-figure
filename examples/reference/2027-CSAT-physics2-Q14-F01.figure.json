@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 363, "height": 348},
+  "description": "2027-CSAT-physics2-Q14-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 152.1,
+      "y": 203.5,
+      "unit": 52,
+      "points": [],
+      "xAxis": {
+        "min": -2.99,
+        "max": 4.26,
+        "ticks": [
+          {"at": -2.12, "label": "−2*d*", "dx": -17, "dy": 20, "length": 0},
+          {"at": 2.12, "label": "2*d*", "dx": -6, "dy": 18, "length": 0},
+          {"at": 0, "label": "O", "dx": 0, "dy": 16, "length": 0}
+        ],
+        "dy": 11,
+        "angle": -25.5
+      },
+      "yAxis": {
+        "min": -3.685,
+        "max": 5.19,
+        "ticks": [
+          {"at": 1, "label": "*d*", "dx": 13, "dy": 5, "length": 1.1},
+          {"at": 2.12, "label": "2*d*", "dx": -23, "dy": -4, "length": 0}
+        ],
+        "dx": -20,
+        "dy": -5,
+        "angle": 43
+      },
+      "guides": [
+        {"from": {"x": -2.154011, "y": 1.020166}, "to": {"x": -0.59703, "y": -0.901351}, "strokeWidth": 0.85, "dash": [3.2, 3]},
+        {
+          "from": {"x": -2.058157, "y": 1.080673},
+          "to": {"x": -0.501176, "y": -0.840844},
+          "strokeWidth": 0.85,
+          "dash": [3.2, 3]
+        },
+        {"from": {"x": 2.100287, "y": 2.067404}, "to": {"x": 3.657269, "y": 0.145887}, "strokeWidth": 0.85, "dash": [3.2, 3]},
+        {"from": {"x": 2.196142, "y": 2.127912}, "to": {"x": 3.753123, "y": 0.206395}, "strokeWidth": 0.85, "dash": [3.2, 3]},
+        {"from": {"x": -0.024863, "y": -2.172817}, "to": {"x": 0.972815, "y": -3.40408}, "strokeWidth": 0.85, "dash": [3.2, 3]},
+        {"from": {"x": 0.070991, "y": -2.112309}, "to": {"x": 1.068669, "y": -3.343572}, "strokeWidth": 0.85, "dash": [3.2, 3]},
+        {"from": {"x": -2.106084, "y": 1.050419}, "to": {"x": -2.12, "y": 0}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": -2.106084, "y": 1.050419}, "to": {"x": -0.002013, "y": 1.067422}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": 2.148215, "y": 2.097658}, "to": {"x": 2.12, "y": 0}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": 2.148215, "y": 2.097658}, "to": {"x": 0, "y": 2.12}, "strokeWidth": 0.95, "dash": [4.5, 3]}
+      ],
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "A",
+          "from": {"x": -3.663066, "y": 2.971936},
+          "to": {"x": -2.106084, "y": 1.050419},
+          "thickness": 8,
+          "label": "A",
+          "dx": -19,
+          "dy": -13,
+          "surface": "metal"
+        },
+        {
+          "kind": "straight",
+          "id": "B",
+          "from": {"x": 0.589721, "y": 4.021041},
+          "to": {"x": 2.148215, "y": 2.097658},
+          "thickness": 8,
+          "label": "B",
+          "dx": -18,
+          "dy": -13,
+          "surface": "metal"
+        },
+        {
+          "kind": "straight",
+          "id": "C",
+          "from": {"x": -1.538452, "y": -0.215449},
+          "to": {"x": 0.023064, "y": -2.142563},
+          "thickness": 8,
+          "label": "C",
+          "dx": -17,
+          "dy": -13,
+          "surface": "metal"
+        },
+        {
+          "kind": "loop",
+          "id": "D",
+          "center": {"x": 0, "y": 0},
+          "radius": 1.265,
+          "thickness": 7.6,
+          "label": "D",
+          "dx": -32,
+          "dy": -43,
+          "radiusY": 0.486,
+          "rotation": 78.3,
+          "half": true,
+          "halfStart": -61.7,
+          "surface": "metal"
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.32
+    }
+  ]
+}

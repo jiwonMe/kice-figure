@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 279, "height": 240},
+  "description": "2024-SEP-physics1-Q07-F01 · 상태 변화 과정과 진행 방향 · 축 눈금이 없는 곳은 도판상의 상대 좌표로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "statePath",
+      "x": 61.58,
+      "y": 194.72,
+      "xAxis": {
+        "length": 204.69,
+        "breakAt": 20.69,
+        "title": {"text": "절대 온도", "dx": -49.04, "dy": 20.62, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.07
+      },
+      "yAxis": {
+        "length": 184.17,
+        "breakAt": 23.36,
+        "title": {"text": "부피", "dx": -31.03, "dy": 11.48, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.07
+      },
+      "origin": {"text": "0", "dx": -10.33, "dy": 11.32, "fontSize": 26.75},
+      "points": [
+        {
+          "id": "A",
+          "x": 40.03,
+          "y": 45.17,
+          "label": {"text": "A", "dx": -12.82, "dy": 15.11, "fontSize": 27.29},
+          "xGuide": {"dash": [5.2, 3.02], "strokeWidth": 0.9},
+          "yGuide": {"dash": [5.2, 2.7], "strokeWidth": 0.91}
+        },
+        {
+          "id": "B",
+          "x": 163.18,
+          "y": "A",
+          "label": {"text": "B", "dx": 14.95, "dy": 15.04, "fontSize": 27.29},
+          "xGuide": {"dash": [5.2, 3.02], "strokeWidth": 0.9}
+        },
+        {"id": "C", "x": "B", "y": 142.79, "label": {"text": "C", "dx": 10.9, "dy": -14.28, "fontSize": 27.17}},
+        {
+          "id": "D",
+          "x": "A",
+          "y": "C",
+          "label": {"text": "D", "dx": -10.88, "dy": -15.74, "fontSize": 27.2},
+          "yGuide": {"dash": [5.2, 2.7], "strokeWidth": 0.91}
+        }
+      ],
+      "paths": [
+        {"id": "AB", "from": "A", "to": "B", "at": 0.475, "headSize": 12.28},
+        {"id": "BC", "from": "B", "to": "C", "at": 0.475, "headSize": 12.28},
+        {"id": "CD", "from": "C", "to": "D", "at": 0.475, "headSize": 12.28},
+        {"id": "DA", "from": "D", "to": "A", "at": 0.475, "headSize": 12.28}
+      ],
+      "strokeWidth": 2.13,
+      "fontSize": 26.75,
+      "dot": 4.08
+    }
+  ]
+}

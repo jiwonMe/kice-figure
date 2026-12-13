@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 429, "height": 216},
+  "description": "2026-JUN-physics1-Q13-F01 · 직각삼각형 매질의 경계에서 반사하는 빛",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "a", "x": 69.6, "y": 186.2},
+        {"id": "b", "x": 228.5, "y": 27.5},
+        {"id": "c", "x": 228.5, "y": 186.2},
+        {"id": "d", "x": 387.4, "y": 27.5},
+        {"id": "X", "x": 9.5, "y": 148, "label": {"text": "X", "dx": 14, "dy": -24}},
+        {"id": "in", "on": "left", "at": 0.5, "normal": {"forward": 27, "backward": 27}},
+        {"id": "cross", "on": "middle", "at": 0.5},
+        {"id": "exit", "on": "right", "at": 0.5, "normal": {"forward": 27, "backward": 27}},
+        {"id": "end", "x": 307.8, "y": 42}
+      ],
+      "boundaries": [
+        {"id": "left", "kind": "line", "from": "a", "to": "b"},
+        {"id": "middle", "kind": "line", "from": "b", "to": "c"},
+        {"id": "right", "kind": "line", "from": "c", "to": "d"}
+      ],
+      "rays": [
+        {
+          "id": "X",
+          "via": ["X", "in", "cross", "exit", "end"],
+          "heads": [0.563, 0.594, 0.564, 0.603],
+          "strokeWidth": 2.45,
+          "headSize": 13
+        }
+      ],
+      "angles": [
+        {"at": "in", "from": {"normal": -1}, "to": "a", "radius": 12.7, "square": true},
+        {"at": "cross", "from": 180, "to": 270, "radius": 12.8, "square": true},
+        {"at": "b", "from": 0, "to": 270, "radius": 13, "square": true},
+        {"at": "c", "from": 180, "to": 90, "radius": 13, "square": true},
+        {"at": "exit", "from": {"normal": -1}, "to": "c", "radius": 12.7, "square": true},
+        {"at": "in", "from": "X", "to": {"normal": 1}, "radius": 17, "label": "*θ*", "dx": 9, "dy": 3},
+        {"at": "a", "from": "b", "to": "c", "radius": 29, "label": "45°", "dx": 9, "dy": 0},
+        {"at": "d", "from": "b", "to": "c", "radius": 30, "label": "45°", "dx": -6, "dy": 2}
+      ],
+      "media": [
+        {
+          "id": "A",
+          "polygon": [{"x": 9.5, "y": 9.5}, {"x": 418, "y": 9.5}, {"x": 418, "y": 205.3}, {"x": 9.5, "y": 205.3}],
+          "fill": "#e4e4e4",
+          "label": {"text": "A", "dx": -141, "dy": -40}
+        },
+        {
+          "id": "B",
+          "polygon": ["a", "b", "c"],
+          "fill": "white",
+          "strokeWidth": 0.95,
+          "label": {"text": "B", "dx": 8, "dy": 13}
+        },
+        {
+          "id": "C",
+          "polygon": ["b", "c", "d"],
+          "fill": "#cacaca",
+          "strokeWidth": 0.95,
+          "label": {"text": "C", "dx": -12, "dy": -13}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 384, "height": 120},
+  "description": "2026-CSAT-physics1-Q10-F01 · 직선 충돌 전후 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 9.45,
+      "y": 76.68,
+      "length": 364.6,
+      "size": 33.35,
+      "bodies": [
+        {"id": "A", "at": 55.68, "height": 30.7, "label": {"text": "A"}, "title": {"text": "*p*"}},
+        {"id": "B", "at": 165.68, "height": 30.7, "label": {"text": "B"}, "title": {"text": "*p*"}},
+        {"id": "C", "at": 275.68, "height": 30.7, "label": {"text": "C"}, "title": {"text": "*p*"}}
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.19,
+      "surface": {"text": "수평면", "dx": -330.45, "dy": 17.6, "fontSize": 22.9},
+      "axis": {"label": {"text": "*x*", "dx": -8, "dy": 13.6}, "headSize": 14.9}
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 840, "height": 288},
+  "description": "2024-CSAT-chem2-Q11-F01 · 비커의 액면과 반응 전후의 조건 · 상태 변화 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "x": 15.22,
+          "y": 9.98,
+          "width": 175.12,
+          "height": 212.38,
+          "shape": "box",
+          "open": "top",
+          "lip": 4.55,
+          "radius": 8.08,
+          "strokeWidth": 2.37,
+          "caption": "(가)",
+          "captionGap": 36.87,
+          "captionSize": 29.12,
+          "chambers": [
+            {"text": ""},
+            {"text": "1 M  HA (*aq*)\n50 mL", "dy": 2.92, "fontSize": 27.948, "lineHeight": 35.55, "fill": "#e5e5e5", "dx": 1}
+          ],
+          "dividers": [{"kind": "surface", "at": 0.60128072, "thickness": 1.07}],
+          "id": "A"
+        },
+        {
+          "x": 332.43,
+          "y": 9.98,
+          "width": 175.12,
+          "height": 213.84,
+          "shape": "box",
+          "open": "top",
+          "lip": 4.55,
+          "radius": 8.08,
+          "strokeWidth": 2.37,
+          "caption": "(나)",
+          "captionGap": 35.41,
+          "captionSize": 29.12,
+          "chambers": [{"text": ""}, {"text": "HA (*aq*)\n100 mL", "dy": 0.45, "fontSize": 27.4, "lineHeight": 35.33, "fill": "#e5e5e5"}],
+          "dividers": [{"kind": "surface", "at": 0.20080434, "thickness": 1.07}],
+          "id": "B"
+        },
+        {
+          "x": 649.28,
+          "y": 9.98,
+          "width": 175.12,
+          "height": 213.84,
+          "shape": "box",
+          "open": "top",
+          "lip": 4.55,
+          "radius": 8.08,
+          "strokeWidth": 2.37,
+          "caption": "(다)",
+          "captionGap": 35.41,
+          "captionSize": 29.12,
+          "chambers": [
+            {"text": ""},
+            {
+              "text": "\\frac{[HA]}{[A^−]} = \\frac{3}{2}\n100 mL",
+              "dy": 9.17,
+              "fontSize": 27.4,
+              "lineHeight": 58.5,
+              "fill": "#e5e5e5"
+            }
+          ],
+          "dividers": [{"kind": "surface", "at": 0.20080434, "thickness": 1.07}],
+          "id": "C"
+        }
+      ],
+      "links": [
+        {
+          "from": "A",
+          "to": "B",
+          "kind": "arrow",
+          "fromAt": 0.5907807,
+          "toAt": 0.5867471,
+          "gap": 23.105,
+          "headSize": 15.02,
+          "headWidth": 12.83,
+          "strokeWidth": 3.03,
+          "notes": [{"text": "물 추가", "dx": -3.285, "dy": -20.66, "fontSize": 24.528}]
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "kind": "arrow",
+          "fromAt": 0.5867471,
+          "toAt": 0.5867471,
+          "gap": 22.87,
+          "headSize": 15.02,
+          "headWidth": 12.83,
+          "strokeWidth": 3.03,
+          "notes": [
+            {"text": "NaOH(*s*)", "dx": 0.395, "dy": -53.79, "fontSize": 29.214},
+            {"text": "*x* g", "dx": -30.065, "dy": -22.68, "fontSize": 29.11},
+            {"text": "첨가", "dx": 23.205, "dy": -19.52, "fontSize": 24.539}
+          ]
+        }
+      ],
+      "fontSize": 26.82
+    }
+  ]
+}

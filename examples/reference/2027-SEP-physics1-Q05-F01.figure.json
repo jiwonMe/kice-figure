@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 465, "height": 354},
+  "description": "2027-SEP-physics1-Q05-F01 · 에너지 준위·전이 · 연결된 준위와 전이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "energyLevels",
+      "x": 92.1,
+      "y": 11.2,
+      "width": 263.1,
+      "height": 295.5,
+      "levels": [
+        {"id": "5", "y": 42.6, "energy": {"text": "*E*_5", "dx": -24, "dy": -2}, "n": 5},
+        {"id": "4", "y": 69.35, "energy": {"text": "*E*_4", "dx": -24, "dy": 0}, "n": 4},
+        {"id": "3", "y": 128.47, "energy": {"text": "*E*_3", "dx": -24, "dy": 0}, "n": 3},
+        {"id": "2", "y": 272.16, "energy": {"text": "*E*_2", "dx": -24, "dy": 0}, "n": 2}
+      ],
+      "transitions": [
+        {
+          "id": "a",
+          "from": "5",
+          "to": "2",
+          "x": 33.53,
+          "label": {"text": "a", "dx": 11, "dy": 40},
+          "headSize": 12.5,
+          "strokeWidth": 1.5
+        },
+        {
+          "id": "b",
+          "from": "4",
+          "to": "2",
+          "x": 89.04,
+          "label": {"text": "b", "dx": 11, "dy": 27},
+          "headSize": 12.5,
+          "strokeWidth": 1.5
+        },
+        {
+          "id": "c",
+          "from": "3",
+          "to": "2",
+          "x": 144.05,
+          "label": {"text": "c", "dx": 11, "dy": -2},
+          "headSize": 12.5,
+          "strokeWidth": 1.5
+        },
+        {
+          "id": "d",
+          "from": "5",
+          "to": "3",
+          "x": 199.79,
+          "label": {"text": "d", "dx": 12, "dy": 7},
+          "headSize": 12.5,
+          "strokeWidth": 1.5
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 1.2,
+      "title": {"text": "에너지", "dx": -45, "dy": 11, "fontSize": 23.6},
+      "axisWidth": 1.1,
+      "annotations": [{"x": 131.9, "y": 316.24, "text": "(가)", "fontSize": 28}]
+    }
+  ]
+}

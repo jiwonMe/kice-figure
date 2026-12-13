@@ -1,0 +1,34 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 207, "height": 207},
+  "description": "2023-JUN-chem2-Q17-F01 · 고정 용기 상태 비교 · 용기 안의 상태",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "round",
+          "x": 11.95,
+          "y": 12.75,
+          "width": 183.7,
+          "chambers": [
+            {
+              "text": "A(*g*)\t*x* mol\nB(*g*)\t3*x* mol\nC(*g*)\t3*x* mol\n2 L",
+              "dx": -1.4,
+              "dy": 8,
+              "lineHeight": 35.3,
+              "columnWidth": 143
+            }
+          ],
+          "id": "A"
+        }
+      ]
+    }
+  ]
+}

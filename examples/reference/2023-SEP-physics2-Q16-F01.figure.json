@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 516, "height": 366},
+  "description": "2023-SEP-physics2-Q16-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 231.46,
+      "y": 245.72,
+      "unit": 49.76,
+      "points": [],
+      "xAxis": {"min": -4.364952, "max": 4.800442, "ticks": []},
+      "yAxis": {"min": 0.0, "max": 4.592444, "ticks": []},
+      "regions": [
+        {"x": -4.36495, "y": 0.0, "width": 4.36495, "height": 4.18047, "fill": "#b2b2b2", "border": "dot", "strokeWidth": 1},
+        {"x": 0.0, "y": 0.0, "width": 4.36274, "height": 4.18047, "fill": "#e5e5e5", "border": "dot", "strokeWidth": 0.94}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": -175.35, "y": -177.75, "text": "자기장\n영역 Ⅱ", "fontSize": 22.65},
+        {"x": 175.22, "y": -177.74, "text": "자기장\n영역 Ⅰ", "fontSize": 22.65},
+        {"x": 191.64, "y": -25.45, "text": "*B*_0", "fontSize": 26.5},
+        {"x": -0.05, "y": 19.94, "text": "O", "fontSize": 26.5},
+        {"x": -13.46, "y": -63.41, "text": "*d*", "fontSize": 26.5},
+        {"x": 120.7, "y": 14.98, "text": "2*d*", "fontSize": 26.5},
+        {"x": -19.95, "y": -163.04, "text": "3*d*", "fontSize": 26.5},
+        {"x": 10.69, "y": 86.05, "text": "(가)", "fontSize": 29.53}
+      ]
+    },
+    {
+      "type": "railCircuit",
+      "x": 231.46,
+      "y": 245.72,
+      "track": {"kind": "radial", "innerRadius": 49.97, "sweep": 172.6},
+      "gap": 50.24,
+      "rods": [
+        {
+          "id": "P",
+          "at": 0.3476246,
+          "thickness": 9.03,
+          "overhang": 52.11,
+          "label": {"text": "금속 막대", "dx": 81.12, "dy": 44.77, "fontSize": 22.15, "leader": true},
+          "labelAt": 0.752,
+          "fill": "#cacaca",
+          "strokeWidth": 1.24,
+          "angle": {"radius": 26.17, "label": {"text": "*θ*", "dx": 8.96, "dy": -2.3}},
+          "turn": {
+            "at": 0.806,
+            "start": -24.6,
+            "sweep": 53.51,
+            "radius": 44.42,
+            "headSize": 9.71,
+            "strokeWidth": 0.91,
+            "label": {"text": "*ω*", "dx": 11, "dy": -12.8}
+          }
+        }
+      ],
+      "strokeWidth": 3.03,
+      "fontSize": 26.46,
+      "step": {"at": 0.2607184, "gap": 99.12},
+      "resistor": {
+        "length": 31.5,
+        "amplitude": 6.8,
+        "strokeWidth": 2.84,
+        "offset": 23.76,
+        "label": {"text": "저항", "dx": 0, "dy": 25.2, "fontSize": 22.76}
+      }
+    }
+  ]
+}

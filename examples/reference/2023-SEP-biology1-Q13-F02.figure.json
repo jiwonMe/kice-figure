@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 330, "height": 357},
+  "description": "2023-SEP-biology1-Q13-F02 · 파형·주기 곡선 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 116.88,
+      "y": 161.72,
+      "xAxis": {"max": 198.36, "unit": 1, "title": {"text": "시간", "dx": -22.82, "dy": 18.43, "fontSize": 23.12}},
+      "yAxis": {"max": 1.3, "unit": 82.12, "min": -0.082},
+      "series": [
+        {
+          "id": "before",
+          "kind": "wave",
+          "start": 0,
+          "end": 47.13,
+          "amplitude": 0.916,
+          "period": 8,
+          "crest": 4.2,
+          "offset": 0.084,
+          "strokeWidth": 2.29,
+          "waveform": "pulse"
+        },
+        {
+          "id": "after",
+          "kind": "wave",
+          "start": 47.13,
+          "end": 183.6,
+          "amplitude": 0.956,
+          "period": 17.17,
+          "crest": 55.7,
+          "offset": 0.044,
+          "strokeWidth": 2.26,
+          "waveform": "pulse"
+        }
+      ],
+      "origin": {"text": "0", "dx": -1.45, "dy": 17.64},
+      "annotations": [
+        {"x": -31.94, "y": -70.19, "text": "막\n전\n위", "fontSize": 22.46},
+        {"x": -32.9, "y": -21.67, "text": "(mV)", "fontSize": 24.62},
+        {"x": -79.53, "y": -71.58, "text": "심장", "fontSize": 22.57},
+        {"x": -79.53, "y": -38.33, "text": "Ⅰ", "fontSize": 26.42},
+        {"x": 46.44, "y": -137.33, "text": "자극", "fontSize": 23.77},
+        {
+          "kind": "arrow",
+          "x": 46.43,
+          "y": -126.34,
+          "x2": 46.43,
+          "y2": -103.66,
+          "strokeWidth": 0.97,
+          "headLength": 11,
+          "headWidth": 7.37
+        },
+        {"kind": "line", "x": 46.43, "y": -103.57, "x2": 46.43, "y2": 148.32, "dash": [4.4, 3], "strokeWidth": 0.93}
+      ],
+      "fontSize": 23.52,
+      "strokeWidth": 2.42
+    },
+    {
+      "type": "signalPlot",
+      "x": 116.88,
+      "y": 311.48,
+      "xAxis": {"max": 198.36, "unit": 1, "title": {"text": "시간", "dx": -22.82, "dy": 18.43, "fontSize": 23.12}},
+      "yAxis": {"max": 1.3, "unit": 81.76000000000002, "min": -0.082},
+      "series": [
+        {
+          "id": "before",
+          "kind": "wave",
+          "start": 0,
+          "end": 118.69,
+          "amplitude": 0.916,
+          "period": 8,
+          "crest": 4.2,
+          "offset": 0.084,
+          "strokeWidth": 2.29,
+          "waveform": "pulse"
+        },
+        {
+          "id": "after",
+          "kind": "wave",
+          "start": 118.69,
+          "end": 183.6,
+          "amplitude": 0.956,
+          "period": 17.17,
+          "crest": 127.25999999999999,
+          "offset": 0.044,
+          "strokeWidth": 2.26,
+          "waveform": "pulse"
+        }
+      ],
+      "origin": {"text": "0", "dx": -1.45, "dy": 17.64},
+      "annotations": [
+        {"x": -31.94, "y": -70.19, "text": "막\n전\n위", "fontSize": 22.46},
+        {"x": -32.9, "y": -21.67, "text": "(mV)", "fontSize": 24.62},
+        {"x": -79.53, "y": -71.58, "text": "심장", "fontSize": 22.57},
+        {"x": -79.53, "y": -38.33, "text": "Ⅱ", "fontSize": 26.42}
+      ],
+      "fontSize": 23.52,
+      "strokeWidth": 2.42
+    }
+  ]
+}

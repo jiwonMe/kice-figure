@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 693, "height": 315},
+  "description": "2024-JUN-chem2-Q08-F01 · 비커별 용액과 조건 · 액면 위치와 조건 표기는 각각 편집 가능",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "x": 14.5,
+          "y": 12.26,
+          "width": 162.4,
+          "height": 247.97,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.31,
+          "radius": 8.08,
+          "strokeWidth": 2.28,
+          "caption": "(가)",
+          "captionGap": 27.36,
+          "captionSize": 28.92,
+          "chambers": [{"text": ""}, {"text": "1 M\n100 mL", "dy": 0.575, "fontSize": 27.8, "lineHeight": 29.36, "fill": "#e5e5e5"}],
+          "dividers": [{"kind": "surface", "at": 0.17671493, "thickness": 1.07}],
+          "id": "A"
+        },
+        {
+          "x": 264.94,
+          "y": 12.26,
+          "width": 162.4,
+          "height": 247.97,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.31,
+          "radius": 8.08,
+          "strokeWidth": 2.28,
+          "caption": "(나)",
+          "captionGap": 27.36,
+          "captionSize": 28.92,
+          "chambers": [{"text": ""}, {"text": "0.5 *m*\n42 g", "dy": 0.65, "fontSize": 27.8, "lineHeight": 29.36, "fill": "#e5e5e5"}],
+          "dividers": [{"kind": "surface", "at": 0.68399403, "thickness": 1.07}],
+          "id": "B"
+        },
+        {
+          "x": 515.52,
+          "y": 12.26,
+          "width": 162.4,
+          "height": 247.97,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.31,
+          "radius": 8.08,
+          "strokeWidth": 2.28,
+          "caption": "(다)",
+          "captionGap": 27.36,
+          "captionSize": 28.92,
+          "chambers": [{"text": ""}, {"text": "10 %\n100 g", "dy": 2.64, "fontSize": 27.8, "lineHeight": 29.36, "fill": "#e5e5e5"}],
+          "dividers": [{"kind": "surface", "at": 0.25168367, "thickness": 1.07}],
+          "id": "C"
+        }
+      ],
+      "fontSize": 26.66
+    }
+  ]
+}

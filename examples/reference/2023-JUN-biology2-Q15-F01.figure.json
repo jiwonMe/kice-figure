@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 312, "height": 219},
+  "description": "2023-JUN-biology2-Q15-F01 · 물질 전환·반응식 연결 · 각 단계의 전환과 계수 표기",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "L1",
+          "x": 61.34,
+          "y": 39.16,
+          "width": 99.66,
+          "height": 36.96,
+          "label": {"text": "a", "dx": 0, "dy": -0.28, "fontSize": 21.385, "circle": 12.85},
+          "corner": 3.44
+        },
+        {
+          "id": "R1",
+          "x": 252.53,
+          "y": 39.16,
+          "width": 99.78,
+          "height": 36.96,
+          "label": {"text": "b", "dx": 1, "dy": -0.28, "fontSize": 24.44, "circle": 12.85},
+          "corner": 3.44
+        },
+        {
+          "id": "L2",
+          "x": 61.34,
+          "y": 89.69,
+          "width": 99.66,
+          "height": 36.96,
+          "label": {"text": "b", "dx": 0, "dy": -0.28, "fontSize": 22.56, "circle": 12.85},
+          "corner": 3.44
+        },
+        {
+          "id": "R2",
+          "x": 252.53,
+          "y": 89.69,
+          "width": 99.78,
+          "height": 36.96,
+          "label": {"text": "c", "dx": 0, "dy": -0.28, "fontSize": 21.62, "circle": 12.85},
+          "corner": 3.44
+        },
+        {
+          "id": "L3",
+          "x": 61.34,
+          "y": 140.22,
+          "width": 99.66,
+          "height": 36.96,
+          "label": {"text": "a", "dx": 0, "dy": -0.28, "fontSize": 23.5, "circle": 12.85},
+          "corner": 3.44
+        },
+        {
+          "id": "R3",
+          "x": 252.53,
+          "y": 140.22,
+          "width": 99.78,
+          "height": 36.96,
+          "label": {"text": "시트르산", "dx": 0, "dy": 0.2, "fontSize": 24.721},
+          "corner": 3.44
+        },
+        {
+          "id": "L4",
+          "x": 61.34,
+          "y": 190.75,
+          "width": 99.66,
+          "height": 36.96,
+          "label": {"text": "b", "dx": 0, "dy": -0.28, "fontSize": 23.265, "circle": 12.85},
+          "corner": 3.44
+        },
+        {
+          "id": "R4",
+          "x": 252.53,
+          "y": 190.75,
+          "width": 99.78,
+          "height": 36.96,
+          "label": {"text": "시트르산", "dx": 0, "dy": 0.2, "fontSize": 24.721},
+          "corner": 3.44
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "L1",
+          "to": "R1",
+          "label": {"text": "Ⅰ", "dx": -5, "dy": -14.44, "fontSize": 24.224},
+          "startGap": 5.73,
+          "endGap": 3.99,
+          "strokeWidth": 1.4
+        },
+        {
+          "id": "e2",
+          "from": "L2",
+          "to": "R2",
+          "label": {"text": "Ⅱ", "dx": -3, "dy": -15.44, "fontSize": 24.757},
+          "startGap": 5.73,
+          "endGap": 3.99,
+          "strokeWidth": 1.4
+        },
+        {
+          "id": "e3",
+          "from": "L3",
+          "to": "R3",
+          "label": {"text": "Ⅲ", "dx": -2, "dy": -15.44, "fontSize": 24.224},
+          "startGap": 5.73,
+          "endGap": 3.99,
+          "strokeWidth": 1.4
+        },
+        {
+          "id": "e4",
+          "from": "L4",
+          "to": "R4",
+          "label": {"text": "Ⅳ", "dx": 0, "dy": -15.44, "fontSize": 26.62},
+          "startGap": 5.73,
+          "endGap": 3.99,
+          "strokeWidth": 1.4
+        }
+      ],
+      "strokeWidth": 1.16,
+      "headSize": 16.82,
+      "fontSize": 22.9
+    }
+  ]
+}

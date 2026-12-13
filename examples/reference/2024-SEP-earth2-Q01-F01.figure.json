@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 393, "height": 408},
+  "description": "2024-SEP-earth2-Q01-F01 · 예·아니요 판단 분기 · 두 판단과 예·아니요에 따른 세 갈래",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "시작",
+          "x": 138.95,
+          "y": 32.405,
+          "width": 238.26,
+          "height": 44.09,
+          "label": {"text": "방해석, 석영, 흑운모", "dy": -1.58, "fontSize": 24.775}
+        },
+        {
+          "id": "판단1",
+          "x": 138.98,
+          "y": 139.98,
+          "width": 255.75,
+          "height": 100.26,
+          "label": {"text": "묽은 염산과\n반응하는가?", "dy": 0.14, "leading": 28.82, "fontSize": 23.858},
+          "shape": "diamond"
+        },
+        {
+          "id": "A",
+          "x": 351.315,
+          "y": 139.98,
+          "width": 60.43,
+          "height": 33,
+          "label": {"text": "A", "dy": 0.13, "fontSize": 28.868}
+        },
+        {
+          "id": "판단2",
+          "x": 138.98,
+          "y": 276.42,
+          "width": 255.75,
+          "height": 100.26,
+          "label": {"text": "쪼개짐이\n있는가?", "dy": 1.14, "leading": 28.82, "fontSize": 22.711},
+          "shape": "diamond"
+        },
+        {
+          "id": "B",
+          "x": 351.315,
+          "y": 276.42,
+          "width": 60.43,
+          "height": 33,
+          "label": {"text": "B", "dy": 0.13, "fontSize": 28.334}
+        },
+        {
+          "id": "C",
+          "x": 138.98,
+          "y": 378.64,
+          "width": 60.43,
+          "height": 33,
+          "label": {"text": "C", "dy": 0.13, "fontSize": 27.265}
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "판단1",
+          "to": "A",
+          "label": {"text": "예", "dx": -3.72, "dy": 17.01, "fontSize": 22.032, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e2",
+          "from": "판단2",
+          "to": "B",
+          "label": {"text": "예", "dx": -3.72, "dy": 17.01, "fontSize": 22.032, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {"id": "e3", "from": "시작", "to": "판단1", "route": "yFirst"},
+        {
+          "id": "e4",
+          "from": "판단1",
+          "to": "판단2",
+          "label": {"text": "아니요", "dx": 42.56, "dy": -2, "fontSize": 20.6},
+          "route": "yFirst"
+        },
+        {
+          "id": "e5",
+          "from": "판단2",
+          "to": "C",
+          "label": {"text": "아니요", "dx": 42.56, "dy": -2, "fontSize": 20.6},
+          "route": "yFirst"
+        }
+      ],
+      "strokeWidth": 1.21,
+      "headSize": 10.13,
+      "fontSize": 22.94
+    }
+  ]
+}

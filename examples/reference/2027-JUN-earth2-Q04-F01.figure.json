@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 324, "height": 231},
+  "description": "2027-JUN-earth2-Q04-F01 · 수조·유체 조작 장치 · 밸브로 연결한 두 원통의 수위차",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "glassware",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "id": "A",
+          "kind": "cylinder",
+          "x": 63.83,
+          "y": 23.59,
+          "width": 108.52,
+          "height": 156.58,
+          "depth": 13.35,
+          "wall": 0,
+          "level": 0.6828,
+          "liquid": {"text": "A", "dx": 0, "dy": 32.46, "fontSize": 28.879, "haloWidth": 3},
+          "shade": "dark"
+        },
+        {
+          "id": "B",
+          "kind": "cylinder",
+          "x": 256.48,
+          "y": 23.55,
+          "width": 108.51,
+          "height": 156.61,
+          "depth": 13.41,
+          "wall": 0,
+          "level": 0.3608,
+          "liquid": {"text": "B", "dx": 0, "dy": 7.63, "fontSize": 26.87, "haloWidth": 3},
+          "shade": "dark"
+        }
+      ],
+      "bridges": [
+        {
+          "from": "A",
+          "to": "B",
+          "at": 0.0273,
+          "tap": 0.501,
+          "bore": 17.6,
+          "label": {"text": "밸브", "dx": 0, "dy": -36.9, "fontSize": 22.85},
+          "difference": {"text": "Δ*h*", "dx": 23.5, "dy": 0, "fontSize": 27.24},
+          "differenceOffset": -21.44
+        }
+      ],
+      "strokeWidth": 1.43,
+      "fontSize": 22.93,
+      "annotations": [
+        {"kind": "line", "x": 161.16, "y": 178.22, "x2": 183.12, "y2": 194.04, "strokeWidth": 0.94},
+        {"x": 212.67, "y": 207.4, "text": "칸막이", "fontSize": 22.98}
+      ]
+    }
+  ]
+}

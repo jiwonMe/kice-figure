@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 315, "height": 243},
+  "description": "2025-SEP-biology2-Q06-F01 · 순환 반응 경로 · 공통 원 위의 단계와 연결선, 출입하는 가지 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "ring": {"x": 175.47, "y": 132.11, "radius": 91.87},
+      "nodes": [
+        {
+          "id": "3PG",
+          "x": 0.1707,
+          "y": 0.049,
+          "width": 83.52,
+          "height": 34.73,
+          "label": {"text": "3PG", "dy": -0.04, "fontSize": 25.99},
+          "angle": 163.9765,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "PGAL",
+          "x": -0.2077,
+          "y": 0.0597,
+          "width": 83.52,
+          "height": 34.73,
+          "label": {"text": "PGAL", "dy": 0.96, "fontSize": 27.846, "dx": -1},
+          "angle": 16.03041,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "RuBP",
+          "x": -0.0021,
+          "y": -8.8,
+          "width": 83.52,
+          "height": 34.73,
+          "label": {"text": "RuBP", "dy": 0.96, "fontSize": 28.111},
+          "angle": -89.98621,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "기체",
+          "x": 30.72,
+          "y": 215.53,
+          "width": 42,
+          "height": 25.43,
+          "label": {"text": "CO_2", "fontSize": 26.149},
+          "shape": "text",
+          "strokeWidth": 1.14
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "3PG",
+          "to": "PGAL",
+          "label": {"text": "Ⅰ", "dx": 0, "dy": -17.55, "fontSize": 25.363},
+          "route": "clockwise"
+        },
+        {
+          "id": "e2",
+          "from": "PGAL",
+          "to": "RuBP",
+          "label": {"text": "Ⅱ", "dx": 22.03, "dy": -4.04, "fontSize": 26.33},
+          "route": "clockwise"
+        },
+        {
+          "id": "e3",
+          "from": "RuBP",
+          "to": "3PG",
+          "route": "clockwise",
+          "branches": [{"at": 0.526, "target": "기체", "bend": -10.89, "gap": 1.06, "direction": "in"}]
+        }
+      ],
+      "strokeWidth": 2.44,
+      "headSize": 14.48,
+      "fontSize": 26.31
+    }
+  ]
+}

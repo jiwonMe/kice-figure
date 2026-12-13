@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 252, "height": 219},
+  "description": "2027-SEP-biology1-Q02-F02 · 계단형 상태 변화 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 57.32,
+      "y": 174.57,
+      "xAxis": {
+        "max": 5.704,
+        "unit": 31.83,
+        "title": {"text": "시기", "dx": -17.32, "dy": 19.26, "fontSize": 20.384},
+        "headSize": 14.5,
+        "strokeWidth": 1.09
+      },
+      "yAxis": {
+        "max": 5.621,
+        "unit": 28.612,
+        "ticks": [
+          {"at": 2, "label": {"text": "2", "dx": -11.42, "dy": -1, "fontSize": 25.855}, "length": 8.4, "side": "positive"},
+          {"at": 4, "label": {"text": "4", "dx": -10.42, "dy": 0, "fontSize": 24.449}, "length": 8.47, "side": "positive"}
+        ],
+        "headSize": 14.48,
+        "strokeWidth": 1.08
+      },
+      "series": [
+        {
+          "id": "상대량",
+          "kind": "steps",
+          "start": 0,
+          "intervals": [
+            {"end": 1.49, "value": 2},
+            {"end": 2.889, "value": 4, "join": "gap", "startValue": 2},
+            {"end": 4.282, "value": 4},
+            {"end": 5.3, "value": 2, "join": "gap"}
+          ],
+          "join": "solid",
+          "guideWidth": 0.95,
+          "guideDash": [4.5,3]
+        }
+      ],
+      "origin": {"text": "0", "dx": -10.98, "dy": -1.6, "fontSize": 25.024},
+      "annotations": [
+        {"x": -36.9, "y": -132.61, "text": "D\nN\nA", "fontSize": 23.43, "leading": 18.83},
+        {"x": -37.02, "y": -57.47, "text": "상\n대\n량", "fontSize": 20.62, "leading": 21.36}
+      ],
+      "guides": [
+        {
+          "kind": "dimension",
+          "from": {"x": 57.39, "y": 0},
+          "to": {"x": 80.46, "y": 0},
+          "baseline": -135.56,
+          "extension": 7.94,
+          "dash": [4.44,2.74],
+          "headSize": 9.55,
+          "strokeWidth": 1.19,
+          "label": "I",
+          "dy": -16.45,
+          "fontSize": 23.42
+        },
+        {
+          "kind": "dimension",
+          "from": {"x": 92.07, "y": 0},
+          "to": {"x": 136.55, "y": 0},
+          "baseline": -135.56,
+          "extension": 7.94,
+          "dash": [4.44,2.74],
+          "headSize": 9.55,
+          "strokeWidth": 1.19,
+          "label": "II",
+          "dy": -16.45,
+          "fontSize": 23.42
+        }
+      ],
+      "fontSize": 23.08,
+      "strokeWidth": 2.14
+    }
+  ]
+}

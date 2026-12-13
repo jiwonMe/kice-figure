@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 843, "height": 309},
+  "description": "2025-SEP-chem2-Q04-F01 · 예·아니요 판단 분기 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "시작",
+          "x": 296.365,
+          "y": 34.615,
+          "width": 570.73,
+          "height": 49.23,
+          "label": {"text": "CH_3COONa(*aq*),   NH_4Cl(*aq*),   NaCl(*aq*)", "dy": -1.39, "fontSize": 26.58}
+        },
+        {
+          "id": "판단1",
+          "x": 296.49,
+          "y": 135.73,
+          "width": 289.68,
+          "height": 94,
+          "label": {"text": "수용액은\n산성인가?", "dy": -2.42, "leading": 26.89, "dx": 1, "fontSize": 24.15},
+          "shape": "diamond"
+        },
+        {
+          "id": "판단2",
+          "x": 534.01,
+          "y": 220.18,
+          "width": 289.08,
+          "height": 94.51,
+          "label": {"text": "ㄱ", "dx": 0, "dy": -2.15, "fontSize": 23.036, "circle": 12.8},
+          "shape": "diamond"
+        },
+        {
+          "id": "X",
+          "x": 77.06,
+          "y": 275.83,
+          "width": 131.9,
+          "height": 47.1,
+          "label": {"text": "X", "fontSize": 28.067, "dy": 1}
+        },
+        {"id": "Y", "x": 292.49, "y": 275.83, "width": 131.9, "height": 47.1, "label": {"text": "Y", "fontSize": 28.334}},
+        {"id": "염", "x": 768.2, "y": 275.83, "width": 131.9, "height": 47.1, "label": {"text": "NaCl(*aq*)", "fontSize": 26.73}}
+      ],
+      "links": [
+        {"id": "e1", "from": "시작", "to": "판단1", "route": "yFirst"},
+        {
+          "id": "e2",
+          "from": "판단1",
+          "to": "X",
+          "label": {"text": "예", "dx": -30.56, "dy": -16.73, "fontSize": 22.032, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e3",
+          "from": "판단1",
+          "to": "판단2",
+          "label": {"text": "아니요", "dx": 15.96, "dy": -16.73, "fontSize": 21.216, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e4",
+          "from": "판단2",
+          "to": "Y",
+          "label": {"text": "예", "dx": -42.67, "dy": -16.73, "fontSize": 22.032, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e5",
+          "from": "판단2",
+          "to": "염",
+          "label": {"text": "아니요", "dx": 14.91, "dy": -15.73, "fontSize": 21.624, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        }
+      ],
+      "strokeWidth": 1.27,
+      "headSize": 12.02,
+      "fontSize": 23
+    }
+  ]
+}

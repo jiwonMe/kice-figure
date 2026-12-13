@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 327, "height": 78},
+  "description": "2026-SEP-physics2-Q04-F03 · 스크린의 간섭무늬와 관측점",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fringePattern",
+      "x": 10.4,
+      "y": 9.6,
+      "width": 308,
+      "height": 59.8,
+      "period": 68.4,
+      "phase": 0,
+      "samples": [
+        {"id": "O", "at": 0, "offset": 8.5, "dot": 4.35, "label": {"text": "O", "dx": 0, "dy": -20.5}, "halo": 4.5},
+        {
+          "id": "P",
+          "at": 1.5,
+          "offset": 8.5,
+          "dot": 4.35,
+          "label": {"text": "P", "dx": 0, "dy": -20.5},
+          "fill": "white",
+          "halo": 4.5
+        }
+      ]
+    }
+  ]
+}

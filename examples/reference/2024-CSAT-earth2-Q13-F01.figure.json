@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 900, "height": 249},
+  "description": "2024-CSAT-earth2-Q13-F01 · 지질 시대와 지층의 상대 위치 · 열과 행을 공유하는 시간축",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "periodChart",
+      "x": 103.17,
+      "y": 11.09,
+      "length": 786.26,
+      "max": 786.26,
+      "rows": [
+        {
+          "thickness": 32.79,
+          "periods": [
+            {"end": 418.0, "label": {"text": "고생대", "fontSize": 23.47}},
+            {"end": 688.14, "label": {"text": "중생대", "fontSize": 23.47}},
+            {"label": {"text": "신생대", "fontSize": 23.47}}
+          ],
+          "title": {"text": "지질 시대", "fontSize": 21.02, "leading": 30.47},
+          "titleSpan": 2,
+          "titleFill": "#d8d8d8"
+        },
+        {
+          "thickness": 129.31,
+          "periods": [
+            {"end": 78.06, "label": {"text": "캄브리아기", "fontSize": 20.88, "leading": 25.31}, "upright": true},
+            {"end": 138.68, "label": {"text": "오르도비스기", "fontSize": 20.88, "leading": 21.18}, "upright": true},
+            {"end": 174.97, "label": {"text": "실루리아기", "fontSize": 20.88, "leading": 25.31}, "upright": true},
+            {"end": 263.31, "label": {"text": "데본기", "fontSize": 20.88, "leading": 25.31}, "upright": true},
+            {"end": 348.65, "label": {"text": "석탄기", "fontSize": 20.88, "leading": 25.31}, "upright": true},
+            {"end": 418.0, "label": {"text": "페름기", "fontSize": 20.88, "leading": 25.31}, "upright": true},
+            {"end": 491.48, "label": {"text": "트라이아스기", "fontSize": 20.88, "leading": 21.18}, "upright": true},
+            {"end": 573.67, "label": {"text": "쥐라기", "fontSize": 20.88, "leading": 25.31}, "upright": true},
+            {"end": 688.14, "label": {"text": "백악기", "fontSize": 20.88, "leading": 25.31}, "upright": true},
+            {"end": 752.4, "label": {"text": "팔레오기", "fontSize": 20.88, "leading": 25.31}, "upright": true},
+            {"end": 781.52, "label": {"text": "네오기", "fontSize": 20.88, "leading": 25.31}, "upright": true},
+            {}
+          ]
+        },
+        {
+          "thickness": 33.96,
+          "periods": [
+            {"end": 23.18, "pattern": {"kind": "hatch", "angle": 0, "spacing": 6.99, "phase": 3.49, "size": 0.81}},
+            {"end": 113.78, "label": {"text": "A", "fontSize": 27.66}},
+            {"end": 310.62, "pattern": {"kind": "hatch", "angle": 0, "spacing": 6.99, "phase": 3.49, "size": 0.81}},
+            {"end": 440.47, "label": {"text": "B", "fontSize": 27.66}},
+            {"end": 466.68, "pattern": {"kind": "hatch", "angle": 0, "spacing": 6.99, "phase": 3.49, "size": 0.81}},
+            {"end": 517.02},
+            {"end": 573.68, "pattern": {"kind": "hatch", "angle": 0, "spacing": 6.99, "phase": 3.49, "size": 0.81}},
+            {"end": 688.14, "label": {"text": "C", "fontSize": 27.66}},
+            {"end": 752.4, "pattern": {"kind": "hatch", "angle": 0, "spacing": 6.99, "phase": 3.49, "size": 0.81}},
+            {"end": 781.5},
+            {}
+          ],
+          "title": {"text": "지질 계통", "fontSize": 21.43, "leading": 30.57},
+          "titleFill": "#d8d8d8"
+        }
+      ],
+      "heading": 90.68,
+      "key": {
+        "x": 720.71,
+        "y": 213.76,
+        "width": 37.06,
+        "height": 17.61,
+        "label": {"text": "결층", "fontSize": 23.22, "dx": 43.9},
+        "pattern": {"kind": "hatch", "angle": 0, "spacing": 6.09, "phase": 2.72, "size": 0.84}
+      },
+      "strokeWidth": 1.09,
+      "fontSize": 23.24
+    }
+  ]
+}

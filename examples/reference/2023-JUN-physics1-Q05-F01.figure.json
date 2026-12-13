@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 489, "height": 240},
+  "description": "2023-JUN-physics1-Q05-F01 · 에너지띠·띠 간격 · 연결된 준위와 전이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "energyLevels",
+      "x": 83.55,
+      "y": 12,
+      "width": 369.6,
+      "height": 185.8,
+      "levels": [
+        {
+          "id": "3",
+          "y": 43.55,
+          "energy": {"text": "*E*_3", "dx": -20, "dy": -2, "fontSize": 27},
+          "end": 254,
+          "strokeWidth": 0.81,
+          "pattern": "dash",
+          "dash": [4.5, 3]
+        },
+        {
+          "id": "2",
+          "y": 90.95,
+          "energy": {"text": "*E*_2", "dx": -20, "dy": -2, "fontSize": 27},
+          "end": 31,
+          "strokeWidth": 0.81,
+          "pattern": "dash",
+          "dash": [4.5, 3]
+        },
+        {
+          "id": "1",
+          "y": 128,
+          "energy": {"text": "*E*_1", "dx": -20, "dy": -2, "fontSize": 27},
+          "end": 254,
+          "strokeWidth": 0.81,
+          "pattern": "dash",
+          "dash": [4.5, 3]
+        }
+      ],
+      "transitions": [
+        {
+          "id": "A",
+          "from": "2",
+          "to": "1",
+          "x": 90.2,
+          "headSize": 10.8,
+          "strokeWidth": 1.53,
+          "photon": {
+            "at": 0.46,
+            "gap": 2.8,
+            "length": 54.3,
+            "label": {"text": "빛", "dx": 15, "dy": 0},
+            "angle": 0,
+            "amplitude": 3.62,
+            "cycles": 3
+          },
+          "fromCarrier": {"band": "Ac", "index": 2},
+          "toCarrier": {"band": "Av", "index": 2}
+        },
+        {
+          "id": "B",
+          "from": "3",
+          "to": "1",
+          "x": 314.15,
+          "headSize": 10.8,
+          "strokeWidth": 1.53,
+          "photon": {
+            "at": 0.485,
+            "gap": 2.8,
+            "length": 54,
+            "label": {"text": "빛", "dx": 15, "dy": 0},
+            "angle": 0,
+            "amplitude": 3.6,
+            "cycles": 3
+          },
+          "fromCarrier": {"band": "Bc", "index": 1},
+          "toCarrier": {"band": "Bv", "index": 1}
+        }
+      ],
+      "fontSize": 26.5,
+      "title": {"text": "에너지", "dx": -45, "dy": 11, "fontSize": 23.6},
+      "axisWidth": 1.07,
+      "bands": [
+        {
+          "id": "Ac",
+          "level": "2",
+          "x": 30.6,
+          "width": 115.2,
+          "height": 40,
+          "side": "above",
+          "carriers": [0.077, 0.33, 0.517, 0.69, 0.799, 0.913],
+          "radius": 3.65,
+          "label": {"text": "전자", "dx": -30, "dy": -6, "fontSize": 23.2}
+        },
+        {
+          "id": "Bc",
+          "level": "3",
+          "x": 254.2,
+          "width": 115.4,
+          "height": 39.8,
+          "side": "above",
+          "carriers": [0.106, 0.52, 0.675, 0.866],
+          "radius": 3.68,
+          "label": {"text": "전자", "dx": -31, "dy": -5, "fontSize": 23.2}
+        },
+        {
+          "id": "Av",
+          "level": "1",
+          "x": 30.6,
+          "width": 115.2,
+          "height": 48.8,
+          "side": "below",
+          "fill": "#e5e5e5",
+          "carriers": [0.105, 0.295, 0.517, 0.68, 0.822, 0.942],
+          "radius": 3.65,
+          "label": {"text": "양공", "dx": -17, "dy": 10, "fontSize": 23.3}
+        },
+        {
+          "id": "Bv",
+          "level": "1",
+          "x": 254.2,
+          "width": 115.4,
+          "height": 48.8,
+          "side": "below",
+          "fill": "#e5e5e5",
+          "carriers": [0.15, 0.52, 0.705, 0.92],
+          "radius": 3.68,
+          "label": {"text": "양공", "dx": -14, "dy": 10, "fontSize": 23.3}
+        }
+      ],
+      "annotations": [
+        {"x": 88.35, "y": 206.5, "text": "A", "fontSize": 26.5},
+        {"x": 312.05, "y": 206.5, "text": "B", "fontSize": 26.5},
+        {"x": 201.05, "y": 62, "text": "전도띠", "fontSize": 22},
+        {"x": 199.95, "y": 178, "text": "원자가 띠", "fontSize": 22.5},
+        {"kind": "line", "x": 146.45, "y": 64, "x2": 165.45, "y2": 63, "strokeWidth": 0.9},
+        {"kind": "line", "x": 235.45, "y": 58, "x2": 254.45, "y2": 34, "strokeWidth": 0.9},
+        {"kind": "line", "x": 146.45, "y": 157, "x2": 158.05, "y2": 165, "strokeWidth": 0.9},
+        {"kind": "line", "x": 242.45, "y": 165, "x2": 254.25, "y2": 157, "strokeWidth": 0.9},
+        {"kind": "line", "x": 82.45, "y": 75, "x2": 89.45, "y2": 83, "strokeWidth": 0.9},
+        {"kind": "line", "x": 304.45, "y": 25.5, "x2": 312.45, "y2": 34.6, "strokeWidth": 0.9},
+        {"kind": "line", "x": 80.45, "y": 147, "x2": 89.45, "y2": 137, "strokeWidth": 0.9},
+        {"kind": "line", "x": 302.45, "y": 147, "x2": 312.45, "y2": 137, "strokeWidth": 0.9}
+      ]
+    }
+  ]
+}

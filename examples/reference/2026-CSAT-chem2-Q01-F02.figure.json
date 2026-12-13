@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 225, "height": 276},
+  "description": "2026-CSAT-chem2-Q01-F02 · 뷰렛·비커 조립 · 뷰렛과 삼각 플라스크",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "glassware",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "id": "A",
+          "kind": "cone",
+          "x": 111.57,
+          "y": 122.61,
+          "width": 76.11,
+          "height": 66.78,
+          "depth": 3.89,
+          "wall": 2.13,
+          "strokeWidth": 1.07,
+          "level": 0.183,
+          "liquid": {"text": "식초", "dx": 69.45, "dy": -27.58, "fontSize": 23.1, "leader": true},
+          "shade": "dark",
+          "fill": "#bbb",
+          "neck": 29.36,
+          "neckWidth": 22.46,
+          "stopper": "open",
+          "burette": {
+            "height": 78.67,
+            "lift": 21.56,
+            "width": 18.72,
+            "valveWidth": 28.38,
+            "tip": 27.04,
+            "level": 1,
+            "divisions": 10,
+            "side": "right",
+            "drops": 4,
+            "stand": {
+              "offset": -71.07,
+              "at": 0.831,
+              "diameter": 4.04,
+              "baseWidth": 155.3,
+              "baseDepth": 38.29,
+              "baseOffset": -21.75,
+              "baseGap": 11.12
+            },
+            "label": {"text": "뷰렛", "dx": -34.21, "dy": 16.55, "fontSize": 22.41}
+          }
+        }
+      ],
+      "strokeWidth": 1.14,
+      "fontSize": 23.11,
+      "annotations": [
+        {"x": 180.5, "y": 62.04, "text": "수산화\n나트륨\n수용액", "fontSize": 24.51, "leading": 28.68},
+        {"kind": "line", "x": 112.88, "y": 46.99, "x2": 142.77, "y2": 31.3, "strokeWidth": 0.84}
+      ]
+    }
+  ]
+}

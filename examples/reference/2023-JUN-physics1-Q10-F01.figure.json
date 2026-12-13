@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 693, "height": 219},
+  "description": "2023-JUN-physics1-Q10-F01 · 파형·주기 곡선 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 62.83,
+      "y": 132.51,
+      "xAxis": {
+        "max": 8.59,
+        "unit": 71.98,
+        "ticks": [
+          {"at": 0.5, "length": 17.2},
+          {"at": 1.0, "label": {"text": "1", "dx": -1.42, "dy": 27.14, "haloWidth": 4.75}, "length": 17.2},
+          {"at": 1.5, "length": 17.2},
+          {"at": 2.0, "label": {"text": "2", "dx": 0, "dy": 27.14, "haloWidth": 4.75}, "length": 17.2},
+          {"at": 2.5, "length": 17.2},
+          {"at": 3.0, "label": {"text": "3", "dx": -1.42, "dy": 27.14, "haloWidth": 4.75}, "length": 17.2},
+          {"at": 3.5, "length": 17.2},
+          {"at": 4.0, "label": {"text": "4", "dx": 0, "dy": 27.14, "haloWidth": 4.75}, "length": 17.2},
+          {"at": 4.5, "length": 17.2},
+          {"at": 5.0, "label": {"text": "5", "dx": -1.42, "dy": 27.14, "haloWidth": 4.75}, "length": 17.2},
+          {"at": 5.5, "length": 17.2},
+          {"at": 6.0, "label": {"text": "6", "dx": 0, "dy": 27.14, "haloWidth": 4.75}, "length": 17.2},
+          {"at": 6.5, "length": 17.2},
+          {"at": 7.0, "label": {"text": "7", "dx": -1.42, "dy": 27.14, "haloWidth": 4.75}, "length": 17.2},
+          {"at": 7.5, "length": 17.2}
+        ],
+        "title": {"text": "*x* (m)", "dx": -30.57, "dy": 20.84, "fontSize": 26.63}
+      },
+      "yAxis": {"max": 2.01, "unit": 54.27, "min": -1.46, "title": {"text": "변위", "dx": -31.09, "dy": 12.12, "fontSize": 23.16}},
+      "series": [
+        {"id": "wave", "kind": "wave", "start": 0, "end": 7.65, "amplitude": 1, "period": 2, "crest": 0.5, "strokeWidth": 2.46}
+      ],
+      "origin": {"text": "0", "dx": -12.9, "dy": 1.13},
+      "annotations": [
+        {
+          "kind": "arrow",
+          "x": 68.42500000000001,
+          "y": -77.52,
+          "x2": 141.195,
+          "y2": -77.52,
+          "strokeWidth": 1.5,
+          "headLength": 12,
+          "headWidth": 8.040000000000001
+        },
+        {"x": 104.81, "y": -100.99, "text": "진행 방향", "fontSize": 23.16}
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

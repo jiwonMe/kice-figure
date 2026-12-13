@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 387, "height": 426},
+  "description": "2027-SEP-physics2-Q08-F01 · 점전하·관측점 벡터 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 180.3,
+      "y": 287.6,
+      "unit": 120,
+      "points": [
+        {"id": "A", "x": 1.018, "y": 0, "label": "A", "dy": -22, "second": {"label": "+*q*", "dx": 0, "dy": 21}},
+        {"id": "B", "x": 0, "y": 0.893, "label": "B", "dy": -22, "second": {"label": "−*q*", "dx": 0, "dy": 22}},
+        {"id": "C", "x": -0.965, "y": 0, "label": "C", "dy": -23, "second": {"label": "+*q*", "dx": 0, "dy": 22}},
+        {"id": "D", "x": 0, "y": -0.895, "label": "D", "dy": -23, "second": {"label": "−2*q*", "dx": 0, "dy": 22}},
+        {"id": "p", "x": -1.977937, "y": 2.222361, "kind": "dot", "radius": 4.6, "label": "p", "dx": 16, "dy": -2},
+        {"id": "O", "x": 0, "y": 0, "kind": "hidden", "label": "O", "dx": 0, "dy": 19}
+      ],
+      "xAxis": {"min": -1.57, "max": 1.823, "angle": -25.45},
+      "yAxis": {"min": -1.764, "max": 1.743, "dx": -5, "dy": 20, "angle": 36.52},
+      "guides": [
+        {"from": "p", "to": {"x": 0, "y": 0}, "label": "2*d*", "strokeWidth": 1.2, "dash": [4.5, 3]},
+        {"from": {"x": -0.12325, "y": -0.003579}, "to": {"x": -0.248436, "y": 0.137076}, "strokeWidth": 0.95},
+        {"from": {"x": -0.248436, "y": 0.137076}, "to": {"x": -0.120043, "y": 0.131767}, "strokeWidth": 0.95},
+        {"from": {"x": -0.120043, "y": 0.131767}, "to": {"x": -0.117537, "y": 0.259605}, "strokeWidth": 0.95},
+        {"from": {"x": -0.117537, "y": 0.259605}, "to": {"x": 6.2e-05, "y": 0.127474}, "strokeWidth": 0.95}
+      ],
+      "radius": 6.6,
+      "fontSize": 26.4,
+      "strokeWidth": 1.25
+    }
+  ]
+}

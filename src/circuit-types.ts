@@ -1,7 +1,9 @@
-export interface CircuitPoint {
-  x: number;
-  y: number;
-}
+import type {DiagramPoint, DiagramText, DiagramLabel, DiagramAnnotation} from "./diagram-types.js";
+
+export type CircuitPoint = DiagramPoint;
+export type CircuitText = DiagramText;
+export type CircuitLabel = DiagramLabel;
+export type CircuitAnnotation = DiagramAnnotation;
 export interface CircuitNode extends CircuitPoint {
   id: string;
   dot?: number;
@@ -22,31 +24,6 @@ export interface CircuitWire {
   route?: CircuitRoute;
   strokeWidth?: number;
 }
-
-export interface CircuitText {
-  text: string;
-  fontSize?: number;
-  font?: string;
-  italic?: boolean;
-  align?: "left" | "center" | "right";
-  fill?: string;
-  haloWidth?: number;
-  stroke?: string;
-  strokeWidth?: number;
-}
-export type CircuitLabel = string | (CircuitText & {dx?: number; dy?: number});
-export type CircuitAnnotation =
-  | (CircuitPoint & CircuitText)
-  | (CircuitPoint & {kind: "line"; x2: number; y2: number; dash?: number[]; strokeWidth?: number})
-  | (CircuitPoint & {
-      kind: "arrow";
-      x2: number;
-      y2: number;
-      headLength?: number;
-      headWidth?: number;
-      double?: boolean;
-      strokeWidth?: number;
-    });
 
 interface CircuitElement {
   id: string;

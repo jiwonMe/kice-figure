@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 171, "height": 174},
+  "description": "2023-SEP-chem2-Q11-F02 · 구조식·원자 연결 · 결합과 원자 배치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "molecule",
+      "x": 86.75,
+      "y": 88.35,
+      "chain": [
+        {"symbol": "C", "above": {"symbol": "H", "order": 1, "dx": -30.4}, "below": {"symbol": "H", "order": 1, "dx": -30.4}},
+        {"symbol": "C", "above": {"symbol": "H", "order": 1, "dx": 30.4}, "below": {"symbol": "H", "order": 1, "dx": 30.4}}
+      ],
+      "orders": [2],
+      "spacing": 51.4,
+      "rowSpacing": 48.74,
+      "fontSize": 33.74,
+      "bondSpacing": 5.67,
+      "bondGap": 2.8,
+      "strokeWidth": 1.02
+    }
+  ]
+}

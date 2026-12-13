@@ -1,0 +1,295 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 423, "height": 240},
+  "description": "2023-SEP-biology2-Q06-F02 · 구조 위 이동·전달 경로 · 광계와 수용체의 진행 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "P",
+          "x": 66.37,
+          "y": 74.5,
+          "width": 98.57,
+          "height": 64.27,
+          "label": {"text": "전자\n수용체", "fontSize": 23.73, "leading": 26.7, "dy": -1.1},
+          "shape": "ellipse",
+          "strokeWidth": 1.21
+        },
+        {
+          "id": "Q",
+          "x": 210.75,
+          "y": 46.12,
+          "width": 98.57,
+          "height": 64.27,
+          "label": {"text": "전자\n수용체", "fontSize": 23.73, "leading": 26.7, "dy": -1.1},
+          "shape": "ellipse",
+          "strokeWidth": 1.21
+        },
+        {
+          "id": "A",
+          "x": 66.35,
+          "y": 180.92,
+          "width": 59.91,
+          "height": 30.46,
+          "shape": "ellipse",
+          "caption": {"text": "A", "dx": 0, "dy": 29.95, "fontSize": 27.73, "mathSize": 26.94},
+          "strokeWidth": 1.02
+        },
+        {
+          "id": "A0",
+          "x": 0,
+          "y": 0.9612,
+          "width": 5.1282,
+          "height": 5.1282,
+          "shape": "ellipse",
+          "parent": "A",
+          "fill": "#969696",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "A1",
+          "x": 0,
+          "y": -8.6184,
+          "width": 5.1282,
+          "height": 5.1282,
+          "shape": "ellipse",
+          "parent": "A",
+          "fill": "#969696",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "A2",
+          "x": 12.1347,
+          "y": -4.0392,
+          "width": 5.1282,
+          "height": 5.1282,
+          "shape": "ellipse",
+          "parent": "A",
+          "fill": "#969696",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "A3",
+          "x": 9.2344,
+          "y": 8.1162,
+          "width": 5.1282,
+          "height": 5.1282,
+          "shape": "ellipse",
+          "parent": "A",
+          "fill": "#969696",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "A4",
+          "x": -9.3217,
+          "y": 8.1162,
+          "width": 5.1282,
+          "height": 5.1282,
+          "shape": "ellipse",
+          "parent": "A",
+          "fill": "#969696",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "A5",
+          "x": -12.1056,
+          "y": -4.0392,
+          "width": 5.1282,
+          "height": 5.1282,
+          "shape": "ellipse",
+          "parent": "A",
+          "fill": "#969696",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "B",
+          "x": 210.61,
+          "y": 165.63,
+          "width": 59.81,
+          "height": 30.42,
+          "shape": "ellipse",
+          "caption": {"text": "B", "dx": 0, "dy": 30.67, "fontSize": 27.73, "mathSize": 26.94},
+          "strokeWidth": 1.02
+        },
+        {
+          "id": "B0",
+          "x": 0,
+          "y": 0.9612,
+          "width": 5.1282,
+          "height": 5.1282,
+          "shape": "ellipse",
+          "parent": "B",
+          "fill": "#969696",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "B1",
+          "x": 0,
+          "y": -8.6184,
+          "width": 5.1282,
+          "height": 5.1282,
+          "shape": "ellipse",
+          "parent": "B",
+          "fill": "#969696",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "B2",
+          "x": 12.1347,
+          "y": -4.0392,
+          "width": 5.1282,
+          "height": 5.1282,
+          "shape": "ellipse",
+          "parent": "B",
+          "fill": "#969696",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "B3",
+          "x": 9.2344,
+          "y": 8.1162,
+          "width": 5.1282,
+          "height": 5.1282,
+          "shape": "ellipse",
+          "parent": "B",
+          "fill": "#969696",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "B4",
+          "x": -9.3217,
+          "y": 8.1162,
+          "width": 5.1282,
+          "height": 5.1282,
+          "shape": "ellipse",
+          "parent": "B",
+          "fill": "#969696",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "B5",
+          "x": -12.1056,
+          "y": -4.0392,
+          "width": 5.1282,
+          "height": 5.1282,
+          "shape": "ellipse",
+          "parent": "B",
+          "fill": "#969696",
+          "strokeWidth": 0.95
+        },
+        {
+          "id": "빛A",
+          "x": 19.57,
+          "y": 136.97,
+          "width": 13.41,
+          "height": 16.21,
+          "label": {"text": "빛", "dx": 5.81, "dy": -11.34, "fontSize": 23.858},
+          "shape": "text"
+        },
+        {
+          "id": "빛B",
+          "x": 264.47,
+          "y": 124.43,
+          "width": 13.41,
+          "height": 16.21,
+          "label": {"text": "빛", "dx": 6.76, "dy": 0.93, "fontSize": 24.316},
+          "shape": "text"
+        },
+        {"id": "입구", "x": 5.31, "y": 180.78, "width": 0.01, "height": 0.01, "shape": "text"},
+        {
+          "id": "최종",
+          "x": 358.55,
+          "y": 125.61,
+          "width": 95.21,
+          "height": 53.04,
+          "label": {"text": "최종 전자\n수용체", "dx": 0, "fontSize": 24.471, "leading": 29.43, "dy": 1},
+          "shape": "text"
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "빛A",
+          "to": "A",
+          "route": "wave",
+          "bend": 2.11,
+          "startGap": 1.03,
+          "strokeWidth": 1.17,
+          "headSize": 12.28,
+          "cycles": 2,
+          "headWidth": 10.23,
+          "entry": "left",
+          "entryOffset": -13.04
+        },
+        {
+          "id": "e2",
+          "from": "빛B",
+          "to": "B",
+          "route": "wave",
+          "bend": 1.45,
+          "startGap": 1.03,
+          "strokeWidth": 1.17,
+          "headSize": 12.28,
+          "cycles": 2,
+          "headWidth": 10.23,
+          "entry": "right",
+          "entryOffset": -8.71
+        },
+        {"id": "e3", "from": "입구", "to": "A", "strokeWidth": 1.51, "headSize": 12.51},
+        {
+          "id": "e4",
+          "from": "A",
+          "to": "P",
+          "label": {"text": "2e^−", "dx": 23.02, "dy": 4.21, "fontSize": 27.924},
+          "strokeWidth": 1.48,
+          "headSize": 12.48,
+          "headWidth": 10.43
+        },
+        {
+          "id": "e5",
+          "from": "B",
+          "to": "Q",
+          "label": {"text": "2e^−", "dx": 23.07, "dy": 1.26, "fontSize": 27.119},
+          "strokeWidth": 1.48,
+          "headSize": 12.48,
+          "headWidth": 10.43
+        },
+        {
+          "id": "e6",
+          "from": "P",
+          "to": "B",
+          "label": {"text": "2e^−", "dx": 13.18, "dy": -17.08, "fontSize": 27.656},
+          "strokeWidth": 1.48,
+          "headSize": 12.48,
+          "headWidth": 10.43,
+          "exit": "right",
+          "exitOffset": 26.12,
+          "entry": "left",
+          "entryOffset": -10.81
+        },
+        {
+          "id": "e7",
+          "from": "Q",
+          "to": "최종",
+          "label": {"text": "2e^−", "dx": 15.85, "dy": -15.14, "fontSize": 27.656},
+          "endGap": 7.02,
+          "strokeWidth": 1.48,
+          "headSize": 12.48,
+          "headWidth": 10.43,
+          "entry": "left",
+          "entryOffset": -12.22,
+          "exit": "right",
+          "exitOffset": 25.9
+        }
+      ],
+      "strokeWidth": 1.19,
+      "headSize": 11.48,
+      "fontSize": 23
+    }
+  ]
+}

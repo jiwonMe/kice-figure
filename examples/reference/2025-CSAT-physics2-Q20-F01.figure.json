@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 738, "height": 378},
+  "description": "2025-CSAT-physics2-Q20-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 54.5,
+      "y": 274.6,
+      "unit": 91.95,
+      "points": [
+        {"id": "A", "x": 0, "y": 2, "radius": 10.7, "label": "A", "dx": -16, "dy": -27},
+        {"id": "B", "x": 1, "y": 0, "radius": 10.7, "label": "B", "dx": 22, "dy": -16},
+        {"id": "x1", "x": 2.6, "y": 0, "kind": "dot", "radius": 4.45, "label": "*x*_1", "dx": 0, "dy": 14}
+      ],
+      "xAxis": {
+        "min": -0.445,
+        "max": 3.437,
+        "ticks": [
+          {"at": 0, "label": "O", "dx": -15, "dy": 17, "length": 0},
+          {"at": 1, "label": "*d*", "dx": 0, "dy": 25.1, "length": 0}
+        ]
+      },
+      "yAxis": {"min": -0.375, "max": 2.765, "ticks": [{"at": 2, "label": "2*d*", "dx": -29, "dy": 0, "length": 0}]},
+      "vectors": [
+        {
+          "from": "A",
+          "angle": 0,
+          "length": 0.569,
+          "label": "*v*_1",
+          "dx": -4,
+          "dy": -18,
+          "strokeWidth": 2.15,
+          "headSize": 12,
+          "gap": 14
+        },
+        {
+          "from": "B",
+          "angle": 90,
+          "length": 0.57,
+          "label": "*v*_2",
+          "dx": -16,
+          "dy": 0,
+          "strokeWidth": 2.15,
+          "headSize": 12,
+          "gap": 14
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": 137.5, "y": 76.4, "text": "(가)", "fontSize": 28}]
+    },
+    {
+      "type": "fieldDiagram",
+      "x": 465.6,
+      "y": 213.1,
+      "unit": 53.5,
+      "points": [],
+      "xAxis": {
+        "min": 0,
+        "max": 4.91,
+        "ticks": [{"at": 3.924, "label": "*t*_1", "dx": 0, "dy": 19, "length": 0, "haloWidth": 5}],
+        "label": "*t*"
+      },
+      "yAxis": {
+        "min": -1.79,
+        "max": 3.602,
+        "ticks": [
+          {"at": 0, "label": "0", "dx": -13, "dy": 1, "length": 0},
+          {"at": 2, "label": "2*d*", "dx": -19, "dy": -1, "length": 0},
+          {"at": -1, "label": "−*d*", "dx": -21, "dy": 0, "length": 0}
+        ],
+        "label": "*L*_x, *L*_y",
+        "dx": -39,
+        "dy": 10
+      },
+      "grid": {
+        "left": 0,
+        "right": 3.924,
+        "bottom": -1,
+        "top": 2,
+        "rows": [-1, 1, 2],
+        "columns": [1.962, 3.924],
+        "strokeWidth": 1.15,
+        "dash": [4.5, 3]
+      },
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [
+        {"x": 77.4, "y": -90.1, "text": "*L*_y", "fontSize": 26.5},
+        {"x": 160.4, "y": 30.9, "text": "*L*_x", "fontSize": 26.5},
+        {"x": 111.4, "y": 137.9, "text": "(나)", "fontSize": 28}
+      ]
+    },
+    {
+      "type": "group",
+      "plot": {"left": 465.6, "right": 675.5, "top": 106.1, "bottom": 266.5},
+      "data": [
+        {"name": "Lx", "values": [{"time": 0, "momentum": 2}, {"time": 1, "momentum": 0}]},
+        {"name": "Ly", "values": [{"time": 0, "momentum": -1}, {"time": 1, "momentum": 0}]}
+      ],
+      "scales": [
+        {"name": "time", "type": "linear", "domain": [0, 1], "range": "plotX"},
+        {"name": "momentum", "type": "linear", "domain": [-1, 2], "range": "plotY"}
+      ],
+      "marks": [
+        {
+          "type": "plotSeries",
+          "x": "time",
+          "y": "momentum",
+          "line": {"encode": {"strokeWidth": {"value": 2.45}}},
+          "from": {"data": "Lx"}
+        },
+        {
+          "type": "plotSeries",
+          "x": "time",
+          "y": "momentum",
+          "line": {"encode": {"strokeWidth": {"value": 2.45}, "strokeDash": {"value": [12, 3.6]}}},
+          "from": {"data": "Ly"}
+        }
+      ]
+    }
+  ]
+}

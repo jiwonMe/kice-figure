@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 357, "height": 351},
+  "description": "2026-SEP-earth2-Q15-F01 · 포함·교집합 분류 · 타원의 공통 영역에 붙는 항목들",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "setDiagram",
+      "sets": [
+        {"name": "A", "x": 179.04, "y": 120.56, "rx": 97.73, "ry": 97.73, "titleAngle": 0},
+        {"name": "B", "x": 108.92, "y": 240.4, "rx": 97.72, "ry": 97.72, "titleAngle": -120.22},
+        {"name": "C", "x": 249.51, "y": 240.4, "rx": 97.72, "ry": 97.72, "titleAngle": 120.22}
+      ],
+      "fontSize": 22.74,
+      "strokeWidth": 1.58,
+      "titles": {"fontSize": 26.94, "padding": 3.8, "dy": 0.06},
+      "regions": [
+        {"members": ["A", "B"], "notes": [{"text": "ㄱ", "dx": 0, "dy": 0, "circle": 12.97, "fontSize": 22.82}], "angles": []},
+        {"members": ["A", "C"], "notes": [{"text": "ㄴ", "dx": 0, "dy": 0, "circle": 12.97, "fontSize": 22.82}], "angles": []},
+        {"members": ["B", "C"], "notes": [{"text": "ㄷ", "dx": 0, "dy": 0, "circle": 12.97, "fontSize": 22.82}], "angles": []}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 381, "height": 408},
+  "description": "2023-SEP-earth2-Q19-F01 · 관측자 시선·공통 질량 중심 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.4,
+      "fontSize": 26,
+      "orbits": [
+        {"id": "o", "cx": 190.4, "cy": 167.6, "rx": 153.4, "strokeWidth": 1.6, "arrows": [{"angle": 272, "size": 10}]},
+        {"id": "inner", "cx": 190.4, "cy": 167.6, "rx": 46.4, "strokeWidth": 1.6}
+      ],
+      "bodies": [
+        {
+          "id": "star",
+          "at": {"orbit": "o", "angle": "center"},
+          "kind": "disk",
+          "radius": 10,
+          "fill": "#888",
+          "label": "중심별",
+          "dx": 0,
+          "dy": -23,
+          "fontSize": 20.8
+        },
+        {"id": "A", "at": {"orbit": "inner", "angle": 234}, "kind": "disk", "radius": 4.1, "label": "A", "dx": -21, "dy": 0},
+        {"id": "B", "at": {"orbit": "o", "angle": 234}, "kind": "disk", "radius": 4.3, "label": "B", "dx": -3, "dy": -25},
+        {"id": "A2", "at": {"orbit": "inner", "angle": 306}, "kind": "disk", "radius": 3.6, "strokeWidth": 0.65},
+        {"id": "B2", "at": {"orbit": "o", "angle": 306}, "kind": "disk", "radius": 4, "strokeWidth": 0.65}
+      ],
+      "guides": [{"from": "star", "to": "B"}, {"from": "star", "to": "B2"}],
+      "angles": [
+        {"vertex": {"orbit": "o", "angle": "center"}, "from": "A", "to": "A2", "radius": 18, "label": "*θ*", "dx": 0, "dy": -7}
+      ],
+      "annotations": [
+        {"x": 77.5, "y": 313, "text": "현재", "fontSize": 22.5},
+        {"x": 305, "y": 314, "text": "*S*일 후", "fontSize": 24},
+        {"kind": "line", "x": 14.2, "y": 350.5, "x2": 366.6, "y2": 350.5, "strokeWidth": 0.95},
+        {"kind": "line", "x": 14.2, "y": 350.5, "x2": 14.2, "y2": 393.1, "strokeWidth": 0.95},
+        {"kind": "line", "x": 366.6, "y": 350.5, "x2": 366.6, "y2": 393.1, "strokeWidth": 0.95},
+        {"kind": "line", "x": 14.2, "y": 393.1, "x2": 366.6, "y2": 393.1, "strokeWidth": 0.95},
+        {"x": 190, "y": 372, "text": "*θ*: *S*일 동안 B가 이동하는 각도(°)", "fontSize": 23}
+      ]
+    }
+  ]
+}

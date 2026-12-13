@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 381, "height": 150},
+  "description": "2025-JUN-biology1-Q02-F01 · 물질 전환·반응식 연결 · 각 단계의 전환과 계수 표기",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "L1",
+          "x": 79.77,
+          "y": 41.53,
+          "width": 134.62,
+          "height": 42.76,
+          "label": {"text": "포도당", "dx": 0, "dy": 1.2, "fontSize": 24.721},
+          "corner": 0
+        },
+        {
+          "id": "R1",
+          "x": 297.885,
+          "y": 41.53,
+          "width": 148.15,
+          "height": 42.76,
+          "label": {"text": "물,  ㉠", "dx": -4, "dy": 1.2, "fontSize": 23.806},
+          "corner": 0
+        },
+        {
+          "id": "L2",
+          "x": 79.77,
+          "y": 119.56,
+          "width": 134.62,
+          "height": 42.76,
+          "label": {"text": "아미노산", "dx": -1, "dy": 1.2, "fontSize": 24.721},
+          "corner": 0
+        },
+        {
+          "id": "R2",
+          "x": 297.885,
+          "y": 119.56,
+          "width": 148.15,
+          "height": 42.76,
+          "label": {"text": "물,  ㉠,  ㉡", "dx": 0, "dy": -0.8, "fontSize": 22.89},
+          "corner": 0
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "L1",
+          "to": "R1",
+          "label": {"text": "Ⅰ", "dx": -5, "dy": -14.36, "fontSize": 24.757},
+          "startGap": 7.03,
+          "endGap": 5.71,
+          "strokeWidth": 1.41
+        },
+        {
+          "id": "e2",
+          "from": "L2",
+          "to": "R2",
+          "label": {"text": "Ⅱ", "dx": -2, "dy": -15.36, "fontSize": 26.354},
+          "startGap": 7.03,
+          "endGap": 5.71,
+          "strokeWidth": 1.41
+        }
+      ],
+      "strokeWidth": 1.15,
+      "headSize": 12.77,
+      "fontSize": 22.9
+    }
+  ]
+}

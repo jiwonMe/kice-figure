@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 597, "height": 267},
+  "description": "2024-CSAT-chem1-Q03-F01 · 반응 전후 상태쌍 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 100.6,
+          "y": 10.5,
+          "width": 170.4,
+          "height": 211.5,
+          "chambers": [
+            {"text": ""},
+            {
+              "text": "HF(*g*)\t\nAl(*s*)\t*x* g",
+              "dy": -3,
+              "lineHeight": 40,
+              "columnWidth": 117,
+              "solid": "bar",
+              "solidWidth": 29,
+              "solidHeight": 7
+            }
+          ],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.100236, "thickness": 8.6, "label": {"text": "피스톤", "along": 0.09, "dx": -34, "dy": 32}}],
+          "caption": "반응 전",
+          "captionGap": 20.8,
+          "captionSize": 23,
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 415.6,
+          "y": 10.5,
+          "width": 170.1,
+          "height": 211.5,
+          "chambers": [
+            {"text": ""},
+            {
+              "text": "H_2(*g*)\t*y* g\nAlF_3(*s*)\t",
+              "dy": -4,
+              "lineHeight": 40,
+              "columnWidth": 118,
+              "solid": "mound",
+              "solidWidth": 53,
+              "solidHeight": 7
+            }
+          ],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.536643, "thickness": 9.3}],
+          "caption": "반응 후",
+          "captionGap": 20.8,
+          "captionSize": 23,
+          "id": "B"
+        }
+      ],
+      "links": [{"kind": "arrow", "from": "A", "to": "B", "gap": 34}]
+    }
+  ]
+}

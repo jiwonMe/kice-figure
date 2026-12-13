@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 360, "height": 267},
+  "description": "2025-JUN-earth1-Q14-F01 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.15,
+      "fontSize": 26,
+      "orbits": [
+        {
+          "id": "o",
+          "cx": 210.5,
+          "cy": 135.1,
+          "rx": 138.1,
+          "ry": 123,
+          "arrows": [{"angle": 133.7, "size": 11}, {"angle": 330.5, "size": 11}]
+        }
+      ],
+      "bodies": [
+        {
+          "id": "Sun",
+          "at": {"x": 251.1, "y": 135.1},
+          "kind": "sun",
+          "radius": 13.8,
+          "label": "태양",
+          "dx": 0,
+          "dy": 34,
+          "fontSize": 22.5
+        },
+        {"id": "E", "at": {"orbit": "o", "angle": 180}, "kind": "disk", "radius": 33.2, "pole": "north", "tilt": 90},
+        {"id": "symbol", "at": {"x": 21.5, "y": 236.1}, "radius": 3.2, "label": "북극점", "dx": 43, "dy": 0, "fontSize": 22.7}
+      ],
+      "guides": [{"from": {"orbit": "o", "angle": 0}, "to": {"orbit": "o", "angle": 180}, "dash": [4, 3], "strokeWidth": 0.8}],
+      "annotations": [
+        {"kind": "line", "x": 10.5, "y": 220.6, "x2": 101.6, "y2": 220.6, "strokeWidth": 1},
+        {"kind": "line", "x": 10.5, "y": 220.6, "x2": 10.5, "y2": 252.4, "strokeWidth": 1},
+        {"kind": "line", "x": 101.6, "y": 220.6, "x2": 101.6, "y2": 252.4, "strokeWidth": 1},
+        {"kind": "line", "x": 10.5, "y": 252.4, "x2": 101.6, "y2": 252.4, "strokeWidth": 1}
+      ]
+    }
+  ]
+}

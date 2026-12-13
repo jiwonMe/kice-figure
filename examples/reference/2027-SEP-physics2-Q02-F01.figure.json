@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 468, "height": 219},
+  "description": "2027-SEP-physics2-Q02-F01 · 이중 슬릿과 스크린의 간섭무늬",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 10.9,
+      "y": 70,
+      "length": 427.3,
+      "parts": [
+        {
+          "id": "A",
+          "kind": "laser",
+          "at": 47.2,
+          "height": 30.7,
+          "width": 55,
+          "label": {"text": "레이저", "dx": -14.4, "dy": -32.6, "fontSize": 23},
+          "offset": 7.4,
+          "slant": -15,
+          "carriage": 21.7
+        },
+        {
+          "id": "D",
+          "kind": "slit",
+          "at": 128.2,
+          "height": 64.1,
+          "width": 22.7,
+          "label": {"text": "이중 슬릿", "dx": 14.7, "dy": -48.8, "fontSize": 23.6},
+          "offset": 2.3,
+          "slant": 24,
+          "carriage": 21.4,
+          "aperture": 6.730499999999999,
+          "separation": 21.794
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "at": 416.6,
+          "height": 124.5,
+          "width": 52,
+          "label": {"text": "스크린", "dx": -65.6, "dy": -47.6, "fontSize": 23},
+          "offset": 6.8,
+          "slant": 62.5,
+          "carriage": 21.6
+        },
+        {
+          "id": "B",
+          "kind": "laser",
+          "at": 55.7,
+          "height": 31.7,
+          "width": 55.3,
+          "label": {"text": "레이저", "dx": -13, "dy": 33.5, "fontSize": 23},
+          "offset": 93.5,
+          "slant": -15.3,
+          "free": true
+        }
+      ],
+      "guides": [
+        {
+          "kind": "dimension",
+          "from": {"part": "D", "dx": 12, "dy": 67.5},
+          "to": {"part": "screen", "dx": 5.2, "dy": 63},
+          "baseline": 82.8,
+          "axis": "x",
+          "extension": 12.4,
+          "label": "2 m",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        }
+      ],
+      "rail": {"top": 28.1, "depth": 25.8, "skew": 21.4, "thickness": 10.4, "plain": true, "openEnd": true},
+      "axis": {"hidden": true},
+      "fontSize": 26.5,
+      "annotations": [{"x": 85.8, "y": -25.9, "text": "A", "fontSize": 26.5}, {"x": 94.1, "y": 126, "text": "B", "fontSize": 26.5}]
+    }
+  ]
+}

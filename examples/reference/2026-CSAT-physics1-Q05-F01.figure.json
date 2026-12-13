@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 276, "height": 195},
+  "description": "2026-CSAT-physics1-Q05-F01 · 매질 경계를 통과하는 파면과 진행 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "wavefronts",
+      "x": 11.36,
+      "y": 8.39,
+      "width": 253.8,
+      "height": 176.87,
+      "fontSize": 26.5,
+      "strokeWidth": 1.2,
+      "sources": [
+        {
+          "id": "A",
+          "kind": "plane",
+          "x": 28.7,
+          "y": 0.0,
+          "angle": 19.55,
+          "wavelength": 39.531575,
+          "count": 6,
+          "alternate": false,
+          "refraction": {"normal": -120, "fill": "#b2b2b2", "boundaries": [{"at": 12.7, "angle": 0, "fill": "#e4e4e4"}]}
+        }
+      ],
+      "guides": [
+        {
+          "from": {"source": "A", "front": 2, "crossing": {"edge": 0, "across": 57.3}},
+          "to": {"source": "A", "front": 3, "crossing": {"edge": 0, "across": 104.68}},
+          "strokeWidth": 0.93,
+          "headSize": 11,
+          "kind": "double"
+        },
+        {
+          "from": {"source": "A", "front": 2, "crossing": {"edge": 0, "axis": "transmitted", "across": -40.06}},
+          "to": {"source": "A", "front": 3, "crossing": {"edge": 0, "axis": "transmitted", "across": -9.6}},
+          "strokeWidth": 0.95,
+          "headSize": 11,
+          "kind": "double"
+        }
+      ],
+      "angles": [
+        {
+          "vertex": {"source": "A", "front": 1, "crossing": {"edge": 0}},
+          "from": {"source": "A", "front": 1, "crossing": {"edge": 0, "axis": "transmitted", "across": -45}},
+          "to": {"source": "A", "front": 1, "crossing": {"edge": 0, "axis": "normal", "across": 45}},
+          "radius": 23.45,
+          "label": "60°",
+          "dx": 0.3,
+          "dy": -2.62,
+          "haloWidth": 4
+        }
+      ],
+      "annotations": [
+        {"x": 21.29, "y": 41.73, "text": "A", "fontSize": 27.5, "haloWidth": 4},
+        {"x": 57.27, "y": 20.0, "text": "B", "fontSize": 27.5, "haloWidth": 4},
+        {"x": 141.14, "y": 24.01, "text": "3 cm", "fontSize": 26, "angle": -19.55, "haloWidth": 4},
+        {"x": 174.9, "y": 159.13, "text": "4 cm", "fontSize": 26.5, "haloWidth": 4}
+      ]
+    }
+  ]
+}

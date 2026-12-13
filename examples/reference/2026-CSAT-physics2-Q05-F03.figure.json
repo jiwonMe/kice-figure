@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 276, "height": 207},
+  "description": "2026-CSAT-physics2-Q05-F03 · 이중 슬릿과 스크린의 간섭무늬",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 61.25,
+      "y": 69.36,
+      "length": 216.2,
+      "parts": [
+        {
+          "id": "light",
+          "kind": "illumination",
+          "at": 25.65,
+          "height": 31.3,
+          "width": 51.3,
+          "label": {"text": "단색광", "dx": -8.8, "dy": 37.5, "fontSize": 23.5},
+          "strokeWidth": 2.18,
+          "axisLabel": {"text": "*λ*_2", "dx": 1, "dy": -39},
+          "headLength": 11
+        },
+        {
+          "id": "D",
+          "kind": "slit",
+          "at": 60.12,
+          "height": 107.5,
+          "width": 4.17,
+          "label": {"text": "이중 슬릿", "dx": 0, "dy": 73.7, "fontSize": 23.6},
+          "fill": "#e4e4e4",
+          "aperture": 4.3,
+          "separation": 31.3
+        }
+      ],
+      "guides": [
+        {"from": "D", "to": {"x": 216.2, "y": 0.0}, "strokeWidth": 1.1, "dash": [4.7, 3]},
+        {"from": {"part": "D", "dx": 13.0, "dy": 0}, "to": {"part": "D", "dx": 13.0, "dy": -10.9}, "strokeWidth": 0.85},
+        {"from": {"part": "D", "dx": 13.0, "dy": -10.9}, "to": {"part": "D", "dx": 2.1, "dy": -10.9}, "strokeWidth": 0.85}
+      ],
+      "axis": {"hidden": true},
+      "fontSize": 26.5,
+      "annotations": [{"x": 163.5, "y": 112.64, "text": "(나)", "fontSize": 33}]
+    }
+  ]
+}

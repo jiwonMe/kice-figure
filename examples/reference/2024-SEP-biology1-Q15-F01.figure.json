@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 243, "height": 207},
+  "description": "2024-SEP-biology1-Q15-F01 · 핵형·염색체 배열 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 103.774,
+      "y": 102.537,
+      "cell": {"rx": 93.422, "strokeWidth": 1.21},
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 6.49,
+          "fill": "#666",
+          "x": -40.314,
+          "y": -38.087,
+          "arms": [{"x": -21.06, "y": 3.02, "bend": -1.31}, {"x": 20.62, "y": 23.35, "bend": 2.38}],
+          "neck": 0.27,
+          "centerRadius": 3.17,
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 9.45,
+          "fill": "#b3b3b3",
+          "x": 33.426,
+          "y": -50.107,
+          "arms": [{"x": -30.82, "y": -13.14, "bend": -0.36}, {"x": 26.2, "y": 40.69, "bend": 0.73}],
+          "neck": 0.27,
+          "centerRadius": 3.18,
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 5.36,
+          "fill": "#e5e5e5",
+          "x": -41.594,
+          "y": 30.913,
+          "arms": [{"x": 4.39, "y": -14.89, "bend": -0.02}, {"x": -12.71, "y": 7.26, "bend": -0.13}],
+          "neck": 0.27,
+          "centerRadius": 3.13,
+          "id": "C3"
+        },
+        {
+          "kind": "arms",
+          "width": 5.71,
+          "fill": "white",
+          "x": 22.306,
+          "y": 35.263,
+          "arms": [{"x": -7.53, "y": -17.61, "bend": -0.61}, {"x": -2.96, "y": 23.75, "bend": -0.56}],
+          "neck": 0.27,
+          "centerRadius": 3.06,
+          "id": "C4"
+        }
+      ],
+      "strokeWidth": 0.87,
+      "fontSize": 26.6
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 405, "height": 330},
+  "description": "2024-JUN-physics1-Q14-F01 · 파형·주기 곡선 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 99.21,
+      "y": 94.68,
+      "xAxis": {
+        "max": 8.67,
+        "unit": 33.83,
+        "ticks": [
+          {"at": 2, "label": {"text": "2", "dx": -3.31, "dy": 17, "haloWidth": 4.75}, "length": 0},
+          {"at": 4, "label": {"text": "4", "dx": 4.66, "dy": 17, "haloWidth": 4.75}, "length": 0},
+          {"at": 6, "label": {"text": "6", "dx": -3.31, "dy": 17, "haloWidth": 4.75}, "length": 0}
+        ],
+        "title": {"text": "*x* (m)", "dx": -23.31, "dy": 17.29}
+      },
+      "yAxis": {
+        "max": 1.76,
+        "unit": 47.73,
+        "min": -1.26,
+        "ticks": [
+          {"at": 1, "label": {"text": "*A*", "dx": -15.82}, "length": 0},
+          {"at": -1, "label": {"text": "−*A*", "dx": -27.22}, "length": 0}
+        ],
+        "title": {"text": "변위", "dx": -30.19, "dy": 10.49, "fontSize": 23.11}
+      },
+      "series": [{"id": "P", "kind": "wave", "start": 0, "end": 7, "amplitude": 1, "period": 4, "crest": 1, "strokeWidth": 2.24}],
+      "origin": {"text": "0", "dx": -12.82, "dy": -1.24},
+      "grid": {
+        "left": 0,
+        "right": 7,
+        "bottom": -1,
+        "top": 1,
+        "rows": [-1, 1],
+        "columns": [1, 2, 3, 4, 5, 6, 7],
+        "strokeWidth": 0.93,
+        "dash": [3.88, 2.18]
+      },
+      "annotations": [{"x": -79.79, "y": -1.36, "text": "P", "fontSize": 31.67}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    },
+    {
+      "type": "signalPlot",
+      "x": 99.35,
+      "y": 261.96,
+      "xAxis": {
+        "max": 8.67,
+        "unit": 33.83,
+        "ticks": [
+          {"at": 2, "label": {"text": "2", "dx": -3.52, "dy": 17, "haloWidth": 4.75}, "length": 0},
+          {"at": 4, "label": {"text": "4", "dx": -3.52, "dy": 17, "haloWidth": 4.75}, "length": 0},
+          {"at": 6, "label": {"text": "6", "dx": -3.52, "dy": 17, "haloWidth": 4.75}, "length": 0}
+        ],
+        "title": {"text": "*x* (m)", "dx": -23.31, "dy": 17.29}
+      },
+      "yAxis": {
+        "max": 1.76,
+        "unit": 47.73,
+        "min": -1.26,
+        "ticks": [
+          {"at": 1, "label": {"text": "*A*", "dx": -15.82}, "length": 0},
+          {"at": -1, "label": {"text": "−*A*", "dx": -27.22}, "length": 0}
+        ],
+        "title": {"text": "변위", "dx": -30.19, "dy": 10.49, "fontSize": 23.11}
+      },
+      "series": [{"id": "Q", "kind": "wave", "start": 0, "end": 7, "amplitude": 1, "period": 4, "crest": 2, "strokeWidth": 2.24}],
+      "origin": {"text": "0", "dx": -12.82, "dy": -1.24},
+      "grid": {
+        "left": 0,
+        "right": 7,
+        "bottom": -1,
+        "top": 1,
+        "rows": [-1, 1],
+        "columns": [1, 2, 3, 4, 5, 6, 7],
+        "strokeWidth": 0.93,
+        "dash": [3.88, 2.18]
+      },
+      "annotations": [{"x": -79.79, "y": -1.36, "text": "Q", "fontSize": 31.67}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

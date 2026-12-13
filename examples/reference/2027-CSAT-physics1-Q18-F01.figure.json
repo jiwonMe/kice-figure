@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 534, "height": 378},
+  "description": "2027-CSAT-physics1-Q18-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 198.1,
+      "y": 226.2,
+      "unit": 62.66,
+      "points": [],
+      "xAxis": {
+        "min": -2.985956,
+        "max": 5.209065,
+        "ticks": [
+          {"at": 0, "label": "0", "dx": -14, "dy": 18, "length": 0},
+          {"at": -1.3333333333333333, "label": "−\\frac{4}{3}*d*", "dx": 0, "dy": 33, "length": 8.6, "side": "positive"}
+        ]
+      },
+      "yAxis": {
+        "min": -1.60549,
+        "max": 3.346633,
+        "ticks": [
+          {"at": 1, "label": "*d*", "dx": -14, "dy": -13, "length": 0},
+          {"at": 2, "label": "2*d*", "dx": -20, "dy": -15, "length": 0},
+          {"at": -0.982, "label": "−*d*", "dx": -22, "dy": 17, "length": 0}
+        ]
+      },
+      "guides": [
+        {"from": {"x": -2.985956, "y": 1.000638}, "to": {"x": 4.810086, "y": 1.000638}, "strokeWidth": 0.95, "dash": [4.5, 3]}
+      ],
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "A",
+          "from": {"x": -2.985956, "y": 1.998085},
+          "to": {"x": 4.80849, "y": 1.998085},
+          "thickness": 5.7,
+          "label": "A",
+          "dx": 256,
+          "dy": 0,
+          "fill": "#ddd",
+          "rimWidth": 1.02
+        },
+        {
+          "kind": "straight",
+          "id": "B",
+          "from": {"x": -2.985956, "y": -0.983083},
+          "to": {"x": 4.80849, "y": -0.983083},
+          "thickness": 5.7,
+          "label": "B",
+          "dx": 256,
+          "dy": 1,
+          "fill": "#ddd",
+          "rimWidth": 1.02
+        },
+        {
+          "kind": "straight",
+          "id": "C",
+          "from": {"x": -2.94127, "y": -1.201724},
+          "to": {"x": 2.832748, "y": 3.139164},
+          "thickness": 5.4,
+          "label": "C",
+          "dx": 194,
+          "dy": -138,
+          "surface": "metal"
+        }
+      ],
+      "angles": [
+        {"vertex": {"x": 0, "y": 2}, "from": {"x": 1, "y": 2}, "to": {"x": 0, "y": 3}, "radius": 12.9, "square": true},
+        {
+          "vertex": {"x": 0, "y": -0.982},
+          "from": {"x": 1, "y": -0.982},
+          "to": {"x": 0, "y": 1},
+          "radius": 12.9,
+          "square": true
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.2,
+      "annotations": [{"x": 281.9, "y": -148.2, "text": "*I*_0", "fontSize": 26.5}]
+    }
+  ]
+}

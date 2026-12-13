@@ -1,0 +1,156 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 519, "height": 318},
+  "description": "2023-CSAT-biology2-Q20-F01 · 평행 가닥·구간 괄호 · 구간 띠와 범위 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "intervalStrip",
+      "x": 10.52,
+      "y": 0,
+      "unit": 1,
+      "rows": [
+        {"id": "A", "y": 55.12, "height": 8.85, "bands": [{"end": 501.58, "fill": "#333"}]},
+        {
+          "id": "B",
+          "y": 71.37,
+          "height": 8.69,
+          "bands": [
+            {"end": 27.64, "fill": "#b1b1b1"},
+            {"end": 249.06, "fill": "#747474"},
+            {"end": 277.96, "fill": "#b1b1b1"},
+            {"end": 501.58, "fill": "#747474"}
+          ]
+        },
+        {
+          "id": "C",
+          "y": 241.5,
+          "height": 8.63,
+          "bands": [{"end": 474.19, "fill": "#747474"}, {"end": 501.58, "fill": "#b1b1b1"}]
+        },
+        {"id": "D", "y": 257.81, "height": 8.81, "bands": [{"end": 501.58, "fill": "#333"}]}
+      ],
+      "spans": [
+        {
+          "row": "A",
+          "from": {"edge": 0},
+          "to": {"edge": 1},
+          "label": {"text": "(가)", "dx": 0, "dy": -20.91, "fontSize": 28.74},
+          "side": "top",
+          "gap": 7.77,
+          "depth": 3.61,
+          "strokeWidth": 0.94
+        },
+        {
+          "row": "B",
+          "from": 0,
+          "to": 249.49,
+          "label": {"text": "a", "circle": 12.73, "dx": -1.96, "dy": 19.57, "fontSize": 24.62},
+          "side": "bottom",
+          "gap": 46.06,
+          "depth": 3.61,
+          "strokeWidth": 0.94
+        },
+        {
+          "row": "B",
+          "from": 252.25,
+          "to": 501.58,
+          "label": {"text": "b", "circle": 12.66, "dx": -1.75, "dy": 19.71, "fontSize": 24.81},
+          "side": "bottom",
+          "gap": 46.06,
+          "depth": 3.61,
+          "strokeWidth": 0.94
+        },
+        {
+          "row": "C",
+          "from": 0,
+          "to": 501.58,
+          "label": {"text": "c", "circle": 12.67, "dx": -0.87, "dy": -22.25, "fontSize": 24.69},
+          "side": "top",
+          "gap": 47.95,
+          "depth": 3.61,
+          "strokeWidth": 0.94
+        },
+        {
+          "row": "D",
+          "from": 0,
+          "to": 501.58,
+          "label": {"text": "(나)", "dx": 0, "dy": 21.4, "fontSize": 28.74},
+          "side": "bottom",
+          "gap": 7.81,
+          "depth": 3.61,
+          "strokeWidth": 0.94
+        },
+        {
+          "row": "B",
+          "from": {"edge": 0},
+          "to": {"edge": 1},
+          "label": {"text": "ㄱ", "circle": 13.09, "dx": 0, "dy": 18.63, "fontSize": 20.01},
+          "side": "bottom",
+          "gap": 8,
+          "depth": 3.38,
+          "strokeWidth": 0.95,
+          "inset": 1.35
+        },
+        {
+          "row": "B",
+          "from": {"edge": 1},
+          "to": {"edge": 2},
+          "label": {"text": "ㄴ", "circle": 13.09, "dx": 0, "dy": 18.63, "fontSize": 20.01},
+          "side": "bottom",
+          "gap": 8,
+          "depth": 3.38,
+          "strokeWidth": 0.95,
+          "inset": 1.35
+        },
+        {
+          "row": "B",
+          "from": {"edge": 2},
+          "to": {"edge": 3},
+          "label": {"text": "ㄷ", "circle": 13.09, "dx": 0, "dy": 18.63, "fontSize": 20.01},
+          "side": "bottom",
+          "gap": 8,
+          "depth": 3.38,
+          "strokeWidth": 0.95,
+          "inset": 1.35
+        },
+        {
+          "row": "B",
+          "from": {"edge": 3},
+          "to": {"edge": 4},
+          "label": {"text": "ㄹ", "circle": 13.09, "dx": 0, "dy": 18.63, "fontSize": 20.01},
+          "side": "bottom",
+          "gap": 8,
+          "depth": 3.38,
+          "strokeWidth": 0.95,
+          "inset": 1.35
+        },
+        {
+          "row": "C",
+          "from": {"edge": 0},
+          "to": {"edge": 1},
+          "label": {"text": "ㅁ", "circle": 13.09, "dx": 0, "dy": -18.63, "fontSize": 20.01},
+          "side": "top",
+          "gap": 8.29,
+          "depth": 3.38,
+          "strokeWidth": 0.95,
+          "inset": 1.35
+        },
+        {
+          "row": "C",
+          "from": {"edge": 1},
+          "to": {"edge": 2},
+          "label": {"text": "ㅂ", "circle": 13.09, "dx": 0, "dy": -18.63, "fontSize": 20.01},
+          "side": "top",
+          "gap": 8.29,
+          "depth": 3.38,
+          "strokeWidth": 0.95,
+          "inset": 1.35
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 0.91
+    }
+  ]
+}

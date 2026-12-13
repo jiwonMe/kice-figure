@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 465, "height": 378},
+  "description": "2026-CSAT-earth2-Q19-F01 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 0.92,
+      "fontSize": 26,
+      "orbits": [
+        {"id": "o", "cx": 233.7, "cy": 188.9, "rx": 222.8, "ry": 178.6},
+        {"id": "b", "cx": 333.8, "cy": 188.9, "rx": 55.8, "ry": 44.6}
+      ],
+      "bodies": [
+        {"id": "A", "at": {"orbit": "o", "angle": 122.9}, "radius": 4.2, "label": "A", "dx": -15, "dy": -14},
+        {"id": "B", "at": {"orbit": "b", "angle": 111.6}, "radius": 4.2, "label": "B", "dx": -13, "dy": -15},
+        {
+          "id": "Sun",
+          "at": {"x": 367.1, "y": 188.9},
+          "radius": 6.4,
+          "label": "태양",
+          "dx": 39,
+          "dy": 51,
+          "fontSize": 22.5,
+          "leader": true
+        }
+      ],
+      "guides": [{"from": {"orbit": "o", "angle": 180}, "to": {"orbit": "o", "angle": 0}, "dash": [4, 3], "strokeWidth": 1.3}],
+      "annotations": [
+        {"kind": "line", "x": 11, "y": 178.1, "x2": 11, "y2": 199.7, "strokeWidth": 1.2},
+        {"kind": "line", "x": 100, "y": 178.1, "x2": 100, "y2": 199.7, "strokeWidth": 1.2},
+        {"kind": "line", "x": 189, "y": 178.1, "x2": 189, "y2": 199.7, "strokeWidth": 1.2},
+        {"kind": "line", "x": 278.2, "y": 178.1, "x2": 278.2, "y2": 199.7, "strokeWidth": 1.2},
+        {"kind": "line", "x": 367.3, "y": 178.1, "x2": 367.3, "y2": 199.7, "strokeWidth": 1.2},
+        {"kind": "line", "x": 456.4, "y": 178.1, "x2": 456.4, "y2": 199.7, "strokeWidth": 1.2}
+      ]
+    }
+  ]
+}

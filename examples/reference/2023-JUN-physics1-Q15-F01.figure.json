@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 219, "height": 243},
+  "description": "2023-JUN-physics1-Q15-F01 · 원형 매질의 중심에 입사하는 단색광",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "center", "x": 113.9, "y": 107.25, "normal": {"forward": 96, "backward": 96}},
+        {"id": "a", "on": "rim", "at": 180},
+        {"id": "b", "on": "rim", "at": 0},
+        {"id": "source", "x": 53, "y": 205}
+      ],
+      "boundaries": [
+        {"id": "rim", "kind": "arc", "center": "center", "radius": 96},
+        {"id": "divider", "kind": "line", "from": "a", "to": "b"}
+      ],
+      "rays": [{"id": "light", "via": ["source", "center"], "heads": [0.536], "strokeWidth": 1.2, "headSize": 12}],
+      "angles": [
+        {"at": "center", "from": {"normal": 1}, "to": 180, "radius": 8.4, "square": true},
+        {"at": "center", "from": {"normal": -1}, "to": "source", "radius": 22}
+      ],
+      "guides": [{"from": {"x": 109, "y": 129}, "to": {"x": 122, "y": 152}, "strokeWidth": 0.85}],
+      "media": [
+        {"id": "A", "rim": "rim", "start": 180, "sweep": 180, "label": {"text": "A", "dx": -81, "dy": -33}},
+        {"id": "B", "rim": "rim", "start": 0, "sweep": 180, "label": {"text": "B", "dx": -81, "dy": 33}}
+      ],
+      "annotations": [{"x": 149, "y": 164, "text": "입사각", "fontSize": 23}, {"x": 46, "y": 220, "text": "단색광", "fontSize": 23}]
+    }
+  ]
+}

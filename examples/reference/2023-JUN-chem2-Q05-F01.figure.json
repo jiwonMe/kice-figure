@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 201, "height": 258},
+  "description": "2023-JUN-chem2-Q05-F01 · 반투막·양쪽 액면 · 양쪽 액면과 높이 차",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "manometer",
+      "x": 0,
+      "y": 0,
+      "tubes": [
+        {
+          "id": "U",
+          "x": 101.37,
+          "y": 152.08,
+          "span": 94.1,
+          "drop": 45.05,
+          "bore": 26.58,
+          "left": {
+            "height": 104.55,
+            "level": 40.8,
+            "end": "rim",
+            "label": {"text": "A", "dx": 0, "dy": -21.77, "fontSize": 27.69},
+            "surface": "ellipse"
+          },
+          "right": {
+            "height": 104.55,
+            "level": 40.8,
+            "end": "rim",
+            "label": {"text": "B", "dx": 0, "dy": -21.77, "fontSize": 27.69},
+            "surface": "ellipse"
+          },
+          "membrane": 2.82,
+          "label": {"text": "반투막", "dx": -33.79, "dy": 24.29, "fontSize": 23.89},
+          "fill": "#d8d8d8"
+        }
+      ],
+      "guides": [
+        {
+          "from": {"tube": "U", "at": "left", "dx": 13.3},
+          "to": {"tube": "U", "at": "right", "dx": -13.3},
+          "dash": [6.6, 2.66],
+          "strokeWidth": 0.96
+        },
+        {
+          "from": {"tube": "U", "at": "bottom", "dx": -65.56, "dy": -14.79},
+          "to": {"tube": "U", "at": "bottom", "dx": -39.03, "dy": -33.07},
+          "strokeWidth": 0.91
+        },
+        {
+          "from": {"tube": "U", "at": "bottom", "dx": -22.51, "dy": 8.87},
+          "to": {"tube": "U", "at": "bottom", "dx": 0.39, "dy": -13.88},
+          "strokeWidth": 0.91
+        },
+        {
+          "from": {"tube": "U", "at": "bottom", "dx": 38.94, "dy": -33.16},
+          "to": {"tube": "U", "at": "bottom", "dx": 65.88, "dy": -14.51},
+          "strokeWidth": 0.91
+        }
+      ],
+      "annotations": [{"x": 21.38, "y": 198.29, "text": "물", "fontSize": 22.94}, {"x": 178.25, "y": 198.12, "text": "I", "fontSize": 27.84}],
+      "fontSize": 26.82,
+      "strokeWidth": 0.92
+    }
+  ]
+}

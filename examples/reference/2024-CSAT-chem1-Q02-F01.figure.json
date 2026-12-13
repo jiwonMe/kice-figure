@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 870, "height": 207},
+  "description": "2024-CSAT-chem1-Q02-F01 · 입자 반지름·중심 거리 · 위치와 크기, 수량 편집",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "particleScene",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22.85,
+      "strokeWidth": 1.29,
+      "species": [
+        {"id": "X", "radius": 66.73, "fill": "#cccccc", "strokeWidth": 0},
+        {"id": "Y", "radius": 50.35, "fill": "#a5a5a5", "strokeWidth": 0}
+      ],
+      "particles": [
+        {
+          "id": "P1",
+          "species": "X",
+          "x": 80.48,
+          "y": 80.97,
+          "label": {"text": "X 원자", "dx": 0, "dy": 93.72, "fontSize": 23.54, "mathSize": 27.22},
+          "radius": 66.7
+        },
+        {
+          "id": "P2",
+          "species": "X",
+          "x": 384.73,
+          "y": 80.97,
+          "label": {"text": "X 이온", "dx": 0, "dy": 93.72, "fontSize": 23.54, "mathSize": 27.22},
+          "radius": 34.21
+        },
+        {
+          "id": "P3",
+          "species": "Y",
+          "x": 542.91,
+          "y": 80.97,
+          "label": {"text": "Y 원자", "dx": 0, "dy": 93.72, "fontSize": 23.54, "mathSize": 27.22},
+          "radius": 26.38
+        },
+        {
+          "id": "P4",
+          "species": "Y",
+          "x": 806.6,
+          "y": 80.97,
+          "label": {"text": "Y 이온", "dx": 0, "dy": 93.72, "fontSize": 23.54, "mathSize": 27.22},
+          "radius": 50.25
+        }
+      ],
+      "frames": [
+        {
+          "id": "ㄱ",
+          "x": 325.59,
+          "y": 174.1,
+          "width": 26.22,
+          "height": 26.22,
+          "shape": "ellipse",
+          "label": {"text": "ㄱ", "dx": 0, "dy": 0, "fontSize": 21.7},
+          "strokeWidth": 0.74
+        },
+        {
+          "id": "ㄴ",
+          "x": 747.71,
+          "y": 174.1,
+          "width": 26.22,
+          "height": 26.22,
+          "shape": "ellipse",
+          "label": {"text": "ㄴ", "dx": 0, "dy": 0, "fontSize": 21.7},
+          "strokeWidth": 0.74
+        }
+      ],
+      "guides": [
+        {
+          "from": {"x": 171.94, "y": 81.14},
+          "to": {"x": 329.06, "y": 81.14},
+          "kind": "arrow",
+          "strokeWidth": 1.18,
+          "headSize": 13.42
+        },
+        {
+          "from": {"x": 584.67, "y": 81.14},
+          "to": {"x": 741.29, "y": 81.14},
+          "kind": "arrow",
+          "strokeWidth": 1.18,
+          "headSize": 13.42
+        },
+        {"from": {"x": 347.08, "y": 190.12}, "to": {"x": 422.77, "y": 190.12}, "strokeWidth": 1.12},
+        {"from": {"x": 768.61, "y": 190.12}, "to": {"x": 844.34, "y": 190.12}, "strokeWidth": 1.12}
+      ],
+      "annotations": [
+        {"x": 228.32, "y": 24.39, "text": "*m*", "fontSize": 27.06},
+        {"x": 260.85, "y": 24.39, "text": "개의", "fontSize": 23.39},
+        {"x": 250.5, "y": 54.15, "text": "전자를 잃음", "fontSize": 23.04},
+        {"x": 640.8000000000001, "y": 24.39, "text": "*n*", "fontSize": 27.06},
+        {"x": 673.33, "y": 24.39, "text": "개의", "fontSize": 23.39},
+        {"x": 662.98, "y": 54.15, "text": "전자를 얻음", "fontSize": 23.04}
+      ]
+    }
+  ]
+}

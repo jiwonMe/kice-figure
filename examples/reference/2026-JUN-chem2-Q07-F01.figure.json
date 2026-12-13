@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 726, "height": 276},
+  "description": "2026-JUN-chem2-Q07-F01 · 분리 피스톤·구획 부피 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 11.6,
+          "y": 56.4,
+          "width": 316.1,
+          "height": 115.6,
+          "chambers": [
+            {"text": "A(*g*)\n2.7 L\n*w*_1 g"},
+            {"text": "B(*g*)\n1.3 L\n*w*_2 g"},
+            {"text": "A(*g*)\n1 L", "dy": -16, "lineHeight": 32}
+          ],
+          "axis": "x",
+          "dividers": [
+            {"kind": "piston", "at": 0.527048, "thickness": 6.8, "lock": "end"},
+            {"kind": "piston", "at": 0.796583, "thickness": 6.8, "lock": "end"}
+          ],
+          "caption": "(가)",
+          "captionGap": 76.4,
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 400.3,
+          "y": 56.4,
+          "width": 316.5,
+          "height": 115.6,
+          "chambers": [{"text": "A(*g*)\n2 L"}, {"text": "B(*g*)\n1 L"}, {"text": "A(*g*)\n2 L"}],
+          "axis": "x",
+          "dividers": [{"kind": "piston", "at": 0.393681, "thickness": 6.8}, {"kind": "piston", "at": 0.606319, "thickness": 6.8}],
+          "caption": "(나)",
+          "captionGap": 76.4,
+          "id": "B"
+        }
+      ],
+      "callouts": [
+        {
+          "x": 220.5,
+          "y": 22.6,
+          "text": "피스톤",
+          "fontSize": 22.6,
+          "targets": [{"vessel": "A", "divider": 0, "along": 0.07}, {"vessel": "A", "divider": 1, "along": 0.07}]
+        },
+        {"x": 144, "y": 207.9, "text": "고정 장치 Ⅰ", "fontSize": 22.6, "targets": [{"vessel": "A", "divider": 0, "along": 1}]},
+        {"x": 294, "y": 207.9, "text": "고정 장치 Ⅱ", "fontSize": 22.6, "targets": [{"vessel": "A", "divider": 1, "along": 1}]}
+      ],
+      "links": [{"kind": "arrow", "from": "A", "to": "B", "gap": 15}],
+      "lineHeight": 31.5
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 360, "height": 360},
+  "description": "2026-CSAT-physics2-Q18-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 175.5,
+      "y": 192.9,
+      "unit": 62.35,
+      "points": [
+        {"id": "A", "x": -1, "y": 2, "radius": 5.5, "label": "A", "dx": -20, "dy": -17, "fill": "#999"},
+        {"id": "B", "x": -2, "y": -1, "radius": 5.5, "label": "B", "dx": -19, "dy": 16, "fill": "#999"},
+        {"id": "C", "x": 2, "y": -1, "radius": 5.5, "label": "C", "dx": 15, "dy": 16, "fill": "#999"},
+        {"id": "D", "x": 2, "y": 1, "radius": 5.5, "label": "D", "dx": 17, "dy": -17, "fill": "#999"}
+      ],
+      "xAxis": {
+        "min": -2.680032,
+        "max": 2.776263,
+        "ticks": [
+          {"at": 0, "label": "O", "dx": -14, "dy": 18, "length": 0},
+          {"at": -2, "label": "−2*d*", "dx": -9, "dy": 23, "length": 17.2},
+          {"at": -1, "label": "−*d*", "dx": -9, "dy": 23, "length": 17.2},
+          {"at": 1, "label": "*d*", "dx": 0, "dy": 23, "length": 17.2},
+          {"at": 2, "label": "2*d*", "dx": 0, "dy": 23, "length": 17.2}
+        ]
+      },
+      "yAxis": {
+        "min": -2.538893,
+        "max": 2.896552,
+        "ticks": [
+          {"at": -2, "label": "−2*d*", "dx": -30.5, "dy": 1, "length": 17.2},
+          {"at": -1, "label": "−*d*", "dx": -24.0, "dy": 1, "length": 17.2},
+          {"at": 1, "label": "*d*", "dx": -17.5, "dy": 1, "length": 17.2},
+          {"at": 2, "label": "2*d*", "dx": -24.0, "dy": 1, "length": 17.2}
+        ]
+      },
+      "guides": [
+        {"from": "A", "to": {"x": -1, "y": 0}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": "A", "to": {"x": -0.63, "y": 2}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": "B", "to": {"x": -0.7, "y": -1}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": "B", "to": {"x": -2, "y": -0.61}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": "C", "to": {"x": 0, "y": -1}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": "C", "to": {"x": 2, "y": -0.61}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": "D", "to": {"x": 0, "y": 1}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": "D", "to": {"x": 2, "y": 0}, "strokeWidth": 0.95, "dash": [4.5, 3]}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.1
+    }
+  ]
+}

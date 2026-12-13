@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 255, "height": 216},
+  "description": "2024-SEP-physics1-Q05-F01 · 외부 자기장·자성체 반응 · 방향과 시료의 배열",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 0,
+      "y": 0,
+      "unit": 60,
+      "points": [],
+      "regions": [
+        {
+          "x": 0.412833,
+          "y": -2.891167,
+          "width": 2.938333,
+          "height": 1.694167,
+          "border": "none",
+          "direction": "parallel",
+          "angle": 90,
+          "columns": 4,
+          "insetX": 0,
+          "symbolSize": 11.64,
+          "symbolStrokeWidth": 1.74,
+          "label": "균일한 자기장 영역",
+          "dx": 0.4,
+          "dy": 66.475,
+          "fontSize": 23.59
+        }
+      ],
+      "fontSize": 26.77,
+      "strokeWidth": 1.1
+    },
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "A",
+          "kind": "load",
+          "x": 53.41,
+          "y": 135.46,
+          "width": 36.27,
+          "height": 25.38,
+          "label": {"text": "A", "dx": 0, "dy": 0.22, "fontSize": 27.34},
+          "strokeWidth": 0.82
+        },
+        {
+          "id": "B",
+          "kind": "load",
+          "x": 112.1767,
+          "y": 135.46,
+          "width": 36.27,
+          "height": 25.38,
+          "label": {"text": "B", "dx": 0, "dy": 0.22, "fontSize": 27.34},
+          "strokeWidth": 0.82
+        },
+        {
+          "id": "C",
+          "kind": "load",
+          "x": 170.9433,
+          "y": 135.46,
+          "width": 36.27,
+          "height": 25.38,
+          "label": {"text": "C", "dx": 0, "dy": 0.22, "fontSize": 27.34},
+          "strokeWidth": 0.82
+        }
+      ],
+      "fontSize": 26.83,
+      "strokeWidth": 1.04
+    }
+  ]
+}

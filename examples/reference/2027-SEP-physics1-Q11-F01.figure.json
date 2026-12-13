@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 312, "height": 270},
+  "description": "2027-SEP-physics1-Q11-F01 · 상태 변화 과정과 진행 방향 · 축 눈금이 없는 곳은 도판상의 상대 좌표로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "statePath",
+      "x": 62.13,
+      "y": 226.49,
+      "xAxis": {
+        "length": 237.4,
+        "title": {"text": "절대 온도", "dx": -46.86, "dy": 18.13, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.07
+      },
+      "yAxis": {
+        "length": 216.17,
+        "title": {"text": "압력", "dx": -30.44, "dy": 10.95, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.07
+      },
+      "origin": {"text": "0", "dx": -12.5, "dy": 15.69, "fontSize": 26.75},
+      "points": [
+        {
+          "id": "A",
+          "x": 90.53,
+          "y": 145.38,
+          "label": {"text": "A", "dx": -14.04, "dy": -16.25, "fontSize": 27.79},
+          "yGuide": {"strokeWidth": 0.91}
+        },
+        {"id": "B", "x": 180.16, "y": "A", "label": {"text": "B", "dx": 12.51, "dy": -16.33, "fontSize": 27.63}},
+        {
+          "id": "C",
+          "x": "B",
+          "y": 53.91,
+          "label": {"text": "C", "dx": 11.24, "dy": 15.1, "fontSize": 27.63},
+          "xGuide": {"strokeWidth": 0.91}
+        },
+        {
+          "id": "D",
+          "x": "A",
+          "y": "C",
+          "label": {"text": "D", "dx": -14.04, "dy": 14.79, "fontSize": 27.65},
+          "xGuide": {"strokeWidth": 0.91},
+          "yGuide": {"strokeWidth": 0.91}
+        }
+      ],
+      "paths": [
+        {"id": "AB", "from": "A", "to": "B", "at": 0.497, "headSize": 9.61},
+        {"id": "BC", "from": "B", "to": "C", "at": 0.497, "headSize": 9.61},
+        {"id": "CD", "from": "C", "to": "D", "at": 0.497, "headSize": 9.61},
+        {"id": "DA", "from": "D", "to": "A", "at": 0.497, "headSize": 9.61}
+      ],
+      "strokeWidth": 2.45,
+      "fontSize": 26.75,
+      "dot": 2.9
+    }
+  ]
+}

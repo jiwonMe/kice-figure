@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 624, "height": 330},
+  "description": "2024-CSAT-physics1-Q04-F01 · 에너지 준위·전이 · 연결된 준위와 전이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "energyLevels",
+      "x": 71.05,
+      "y": 10.45,
+      "width": 228,
+      "height": 210,
+      "levels": [
+        {"id": "∞", "y": 10.2, "energy": {"text": "*n*=∞", "dx": -30, "dy": 0}, "state": {"text": "0", "dx": 37, "dy": 0}},
+        {"id": "5", "y": 18.12, "energy": {"text": "*n*=5", "dx": -34, "dy": 0}, "step": {"x": 113.4, "y": 92.1}},
+        {"id": "4", "y": 22.55, "energy": {"text": "*n*=4", "dx": -34, "dy": 0}, "step": {"x": 126.6, "y": 136.05}},
+        {
+          "id": "3",
+          "y": 31.9,
+          "energy": {"text": "*n*=3", "dx": -34, "dy": 0},
+          "state": {"text": "−1.51 eV", "dx": 47, "dy": 0, "fontSize": 22.5},
+          "step": {"x": 139.4, "y": 171.07}
+        },
+        {
+          "id": "2",
+          "y": 59,
+          "energy": {"text": "*n*=2", "dx": -34, "dy": 0},
+          "state": {"text": "−3.40 eV", "dx": 47, "dy": 0},
+          "step": {"x": 152.5, "y": 195.5}
+        },
+        {
+          "id": "1",
+          "y": 205.09,
+          "energy": {"text": "*n*=1", "dx": -34, "dy": 9.5},
+          "state": {"text": "−13.6 eV", "dx": 47, "dy": 0}
+        }
+      ],
+      "transitions": [
+        {"id": "L0", "from": "∞", "to": "1", "x": 159.39, "headSize": 7, "strokeWidth": 0.82},
+        {"id": "L1", "from": "5", "to": "1", "x": 164.61, "headSize": 7, "strokeWidth": 0.82},
+        {"id": "L2", "from": "4", "to": "1", "x": 169.83, "headSize": 7, "strokeWidth": 0.82},
+        {"id": "L3", "from": "3", "to": "1", "x": 175.05, "headSize": 7, "strokeWidth": 0.82},
+        {"id": "L4", "from": "2", "to": "1", "x": 180.27, "headSize": 7, "strokeWidth": 0.82},
+        {"id": "B0", "from": "∞", "to": "2", "x": 199.59, "headSize": 7, "strokeWidth": 0.82},
+        {"id": "B1", "from": "5", "to": "2", "x": 205.05, "headSize": 7, "strokeWidth": 0.82},
+        {"id": "B2", "from": "4", "to": "2", "x": 210.51, "headSize": 7, "strokeWidth": 0.82},
+        {"id": "B3", "from": "3", "to": "2", "x": 215.97, "headSize": 7, "strokeWidth": 0.82}
+      ],
+      "fontSize": 23.65,
+      "strokeWidth": 0.79,
+      "axisWidth": 1.1,
+      "annotations": [
+        {"x": -34.05, "y": 43.55, "text": "⋮", "fontSize": 24},
+        {"x": 206.95, "y": 74.55, "text": "발머", "fontSize": 22.3},
+        {"x": 206.95, "y": 102.55, "text": "계열", "fontSize": 22.3},
+        {"x": 169.7, "y": 221.55, "text": "라이먼", "fontSize": 22.3},
+        {"x": 169.7, "y": 248.55, "text": "계열", "fontSize": 22.3},
+        {"x": 83.95, "y": 290.05, "text": "(가)", "fontSize": 28}
+      ],
+      "axis": false
+    },
+    {
+      "type": "energyLevels",
+      "x": 71.05,
+      "y": 102.3,
+      "width": 123.6,
+      "height": 123.8,
+      "levels": [
+        {"id": "5", "y": 0.3},
+        {"id": "4", "y": 44.1},
+        {"id": "3", "y": 79.26},
+        {"id": "2", "y": 103.7},
+        {"id": "1", "y": 113.1}
+      ],
+      "fontSize": 23.55,
+      "strokeWidth": 2.56,
+      "axisWidth": 1.1,
+      "radial": {
+        "start": -6,
+        "sweep": 101,
+        "nucleusRadius": 7.12,
+        "caption": {"text": "원자핵", "dx": -26.7, "dy": 45.1, "fontSize": 22.2}
+      },
+      "annotations": [{"kind": "line", "x": -0.25, "y": 129.2, "x2": -0.25, "y2": 154.8, "strokeWidth": 0.88}]
+    },
+    {
+      "type": "spectrum",
+      "x": 400,
+      "y": 152.6,
+      "width": 208.76,
+      "min": 0.025,
+      "max": 0.735,
+      "strokeWidth": 1.1,
+      "lineWidth": 3,
+      "rows": [
+        {
+          "id": "H",
+          "y": 0,
+          "height": 59.66,
+          "lines": [
+            {"id": "L0", "at": 0.09098, "width": 1.19},
+            {"id": "L1", "at": 0.103224, "width": 1.03},
+            {"id": "L2", "at": 0.107645, "width": 0.85},
+            {"id": "L3", "at": 0.12499, "width": 1.36},
+            {"id": "L4", "at": 0.377347, "width": 1.4},
+            {"id": "L5", "at": 0.38585, "width": 1.6},
+            {"id": "L6", "at": 0.401358, "width": 1.1},
+            {"id": "L7", "at": 0.407957, "width": 1.1},
+            {"id": "L8", "at": 0.432444, "width": 1.3},
+            {"id": "L9", "at": 0.48482, "width": 1.2},
+            {"id": "L10", "at": 0.654532, "width": 1.41}
+          ],
+          "kind": "emission",
+          "ranges": [
+            {"from": "L0", "to": "L3", "height": 20, "label": {"text": "X"}},
+            {"from": "L4", "to": "L10", "height": 20, "label": {"text": "Y"}}
+          ]
+        }
+      ],
+      "fontSize": 26.5,
+      "ticks": [{"at": 0.2}, {"at": 0.4}, {"at": 0.6}],
+      "title": {"text": "파장(×10^{−6}m)", "dx": 24, "dy": 45, "fontSize": 26.7},
+      "annotations": [
+        {"x": 53.3, "y": -50.5, "text": "㉠", "fontSize": 27.5},
+        {"x": 199.5, "y": -50.5, "text": "㉡", "fontSize": 27.5},
+        {"kind": "line", "x": 29.5, "y": -0.6, "x2": 46.6, "y2": -35.4, "strokeWidth": 0.88},
+        {"kind": "line", "x": 185.2, "y": -0.6, "x2": 197.7, "y2": -35.3, "strokeWidth": 0.88},
+        {"x": 103.7, "y": 147.9, "text": "(나)", "fontSize": 28}
+      ]
+    }
+  ]
+}

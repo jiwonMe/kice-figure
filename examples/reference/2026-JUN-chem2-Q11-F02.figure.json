@@ -1,0 +1,171 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 693, "height": 318},
+  "description": "2026-JUN-chem2-Q11-F02 · 지정 평면·단면 투영 · 단위 세포 단면에 위치한 격자점을 표시한 선택지 모형.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "crystalCell",
+      "x": 13.61,
+      "y": 19.5,
+      "a": {"x": 77.45, "y": 0},
+      "b": {"x": 0, "y": 55.32},
+      "c": {"x": 0, "y": 0},
+      "sites": [{"at": [[0,0,0],[1,0,0],[1,1,0],[0,1,0]], "radius": 3.21, "tone": "black", "strokeWidth": 0}],
+      "sections": [{"points": [[0,0,0],[1,0,0],[1,1,0],[0,1,0]], "strokeWidth": 1.23}],
+      "strokeWidth": 1.15,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88,
+      "frame": "none"
+    },
+    {
+      "type": "crystalCell",
+      "x": 140.84,
+      "y": 13.52,
+      "a": {"x": 77.45, "y": 0},
+      "b": {"x": 0, "y": 67.32},
+      "c": {"x": 0, "y": 0},
+      "sites": [
+        {
+          "at": [[0,1,0],[1,1,0],[0.5,0,0],[0.25,0.5,0],[0.75,0.5,0],[0.5,1,0]],
+          "radius": 3.21,
+          "tone": "black",
+          "strokeWidth": 0
+        }
+      ],
+      "sections": [{"points": [[0,1,0],[1,1,0],[0.5,0,0]], "strokeWidth": 1.23}],
+      "strokeWidth": 1.15,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88,
+      "frame": "none"
+    },
+    {
+      "type": "crystalCell",
+      "x": 13.61,
+      "y": 131.62,
+      "a": {"x": 77.45, "y": 0},
+      "b": {"x": 0, "y": 55.32},
+      "c": {"x": 0, "y": 0},
+      "sites": [{"at": [[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0.5,0,0],[0.5,1,0]], "radius": 3.21, "tone": "black", "strokeWidth": 0}],
+      "sections": [{"points": [[0,0,0],[1,0,0],[1,1,0],[0,1,0]], "strokeWidth": 1.23}],
+      "strokeWidth": 1.15,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88,
+      "frame": "none"
+    },
+    {
+      "type": "crystalCell",
+      "x": 140.84,
+      "y": 125.61,
+      "a": {"x": 77.45, "y": 0},
+      "b": {"x": 0, "y": 67.32},
+      "c": {"x": 0, "y": 0},
+      "sites": [{"at": [[0,1,0],[1,1,0],[0.5,0,0]], "radius": 3.21, "tone": "black", "strokeWidth": 0}],
+      "sections": [{"points": [[0,1,0],[1,1,0],[0.5,0,0]], "strokeWidth": 1.23}],
+      "strokeWidth": 1.15,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88,
+      "frame": "none"
+    },
+    {
+      "type": "crystalCell",
+      "x": 13.61,
+      "y": 244.55,
+      "a": {"x": 77.45, "y": 0},
+      "b": {"x": 0, "y": 55.32},
+      "c": {"x": 0, "y": 0},
+      "sites": [{"at": [[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0.5,0.5,0]], "radius": 3.21, "tone": "black", "strokeWidth": 0}],
+      "sections": [{"points": [[0,0,0],[1,0,0],[1,1,0],[0,1,0]], "strokeWidth": 1.23}],
+      "strokeWidth": 1.15,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88,
+      "frame": "none"
+    },
+    {
+      "type": "crystalCell",
+      "x": 140.84,
+      "y": 238.58,
+      "a": {"x": 77.45, "y": 0},
+      "b": {"x": 0, "y": 67.32},
+      "c": {"x": 0, "y": 0},
+      "sites": [
+        {
+          "at": [[0,1,0],[1,1,0],[0.5,0,0],[0.25,0.5,0],[0.75,0.5,0],[0.5,1,0]],
+          "radius": 3.21,
+          "tone": "black",
+          "strokeWidth": 0
+        }
+      ],
+      "sections": [{"points": [[0,1,0],[1,1,0],[0.5,0,0]], "strokeWidth": 1.23}],
+      "strokeWidth": 1.15,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88,
+      "frame": "none"
+    },
+    {
+      "type": "crystalCell",
+      "x": 472.75,
+      "y": 19.5,
+      "a": {"x": 77.45, "y": 0},
+      "b": {"x": 0, "y": 55.32},
+      "c": {"x": 0, "y": 0},
+      "sites": [{"at": [[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0.5,0.5,0]], "radius": 3.21, "tone": "black", "strokeWidth": 0}],
+      "labels": [
+        {"text": "2", "circle": 14.5, "dx": -155.32, "dy": 26.38, "fontSize": 33.134, "at": [0,0,0]},
+        {"text": "체심\n입방", "dx": -89.14, "dy": 26.17, "fontSize": 33.61, "leading": 49.23, "at": [0,0,0], "font": "kice:serif"}
+      ],
+      "sections": [{"points": [[0,0,0],[1,0,0],[1,1,0],[0,1,0]], "strokeWidth": 1.23}],
+      "strokeWidth": 1.15,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88,
+      "frame": "none"
+    },
+    {
+      "type": "crystalCell",
+      "x": 599.52,
+      "y": 13.5,
+      "a": {"x": 77.45, "y": 0},
+      "b": {"x": 0, "y": 67.32},
+      "c": {"x": 0, "y": 0},
+      "sites": [{"at": [[0,1,0],[1,1,0],[0.5,0,0]], "radius": 3.21, "tone": "black", "strokeWidth": 0}],
+      "sections": [{"points": [[0,1,0],[1,1,0],[0.5,0,0]], "strokeWidth": 1.23}],
+      "strokeWidth": 1.15,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88,
+      "frame": "none"
+    },
+    {
+      "type": "crystalCell",
+      "x": 472.75,
+      "y": 131.62,
+      "a": {"x": 77.45, "y": 0},
+      "b": {"x": 0, "y": 55.32},
+      "c": {"x": 0, "y": 0},
+      "sites": [{"at": [[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0.5,0,0],[0.5,1,0]], "radius": 3.21, "tone": "black", "strokeWidth": 0}],
+      "labels": [
+        {"text": "4", "circle": 14.5, "dx": -156.32, "dy": 27.38, "fontSize": 28.532, "at": [0,0,0]},
+        {"text": "면심\n입방", "dx": -89.14, "dy": 27.17, "fontSize": 33.61, "leading": 49.23, "at": [0,0,0], "font": "kice:serif"}
+      ],
+      "sections": [{"points": [[0,0,0],[1,0,0],[1,1,0],[0,1,0]], "strokeWidth": 1.23}],
+      "strokeWidth": 1.15,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88,
+      "frame": "none"
+    },
+    {
+      "type": "crystalCell",
+      "x": 599.52,
+      "y": 125.61,
+      "a": {"x": 77.45, "y": 0},
+      "b": {"x": 0, "y": 67.32},
+      "c": {"x": 0, "y": 0},
+      "sites": [{"at": [[0,1,0],[1,1,0],[0.5,0,0]], "radius": 3.21, "tone": "black", "strokeWidth": 0}],
+      "sections": [{"points": [[0,1,0],[1,1,0],[0.5,0,0]], "strokeWidth": 1.23}],
+      "strokeWidth": 1.15,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88,
+      "frame": "none"
+    }
+  ]
+}

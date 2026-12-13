@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 405, "height": 366},
+  "description": "2024-SEP-physics2-Q19-F01 · 점전하·관측점 벡터 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 145.7,
+      "y": 185.9,
+      "unit": 66,
+      "points": [
+        {"id": "A", "x": -1, "y": 0, "label": "A", "dy": -20},
+        {"id": "B", "x": 1, "y": 0, "label": "B", "dy": -20},
+        {"id": "C", "x": 0, "y": -1, "label": "C", "dx": 21, "dy": 0},
+        {"id": "O", "x": 0, "y": 0, "kind": "dot", "radius": 4.9, "label": "O", "dx": -13, "dy": 17}
+      ],
+      "xAxis": {
+        "min": -2.019697,
+        "max": 3.307576,
+        "ticks": [{"at": -1, "label": "−*d*"}, {"at": 1, "label": "*d*"}, {"at": 2, "label": "2*d*", "length": 16}]
+      },
+      "yAxis": {"min": -1.810606, "max": 2.513636, "ticks": [{"at": -1, "label": "−*d*", "dx": -28, "dy": 2, "length": 0}]},
+      "vectors": [
+        {
+          "from": "O",
+          "angle": 120,
+          "length": 1.77,
+          "strokeWidth": 1.8,
+          "headSize": 12,
+          "reference": 90,
+          "angleLabel": "30°",
+          "angleRadius": 46
+        }
+      ],
+      "radius": 7.4,
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [
+        {"x": -90.1, "y": -124.9, "text": "전기장의", "fontSize": 22.5},
+        {"x": -90.1, "y": -95.9, "text": "방향", "fontSize": 22.5},
+        {"x": 43.3, "y": 153.1, "text": "(가)", "fontSize": 28}
+      ]
+    }
+  ]
+}

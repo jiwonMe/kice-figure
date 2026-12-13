@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 747, "height": 243},
+  "description": "2027-CSAT-chem2-Q18-F01 · 꼭지로 연결한 복수 용기 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "round",
+          "x": 12.9,
+          "y": 44.4,
+          "width": 153.2,
+          "chambers": [{"text": "A(*g*)\n*x* atm\n30 L", "dy": 2, "lineHeight": 33}],
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 219,
+          "y": 48.4,
+          "width": 515.7,
+          "height": 144.8,
+          "chambers": [{"text": "He(*g*)\n6 mol", "dy": 1, "fontSize": 28, "lineHeight": 32}, {"text": "8 atm", "dy": 2}],
+          "axis": "x",
+          "open": "right",
+          "dividers": [
+            {
+              "kind": "piston",
+              "at": 0.275354,
+              "thickness": 7,
+              "lock": "end",
+              "label": {"text": "피스톤", "along": 0.09, "dx": 1, "dy": -39}
+            }
+          ],
+          "id": "B"
+        }
+      ],
+      "callouts": [{"x": 360, "y": 218, "text": "고정 장치", "fontSize": 22.6, "targets": [{"vessel": "B", "divider": 0, "along": 1}]}],
+      "links": [{"kind": "valve", "from": "A", "to": "B", "labelGap": 32, "width": 8.6, "below": "꼭지"}]
+    }
+  ]
+}

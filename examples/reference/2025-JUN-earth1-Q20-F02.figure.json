@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 432, "height": 324},
+  "description": "2025-JUN-earth1-Q20-F02 · 스펙트럼선 위치 · 기준선에 연결한 파장과 편이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "spectrum",
+      "x": 38.45,
+      "y": 66.43,
+      "width": 383.6,
+      "min": 599.994,
+      "max": 600.006,
+      "strokeWidth": 0.82,
+      "lineWidth": 2.91,
+      "rows": [
+        {"id": "A", "y": 0, "height": 42.68, "label": {"text": "A"}, "lines": [{"id": "A", "at": "λ"}]},
+        {"id": "B", "y": 55.08, "height": 42.68, "label": {"text": "B"}, "lines": [{"id": "B", "at": 600.003464}]},
+        {
+          "id": "C",
+          "y": 110.28,
+          "height": 42.68,
+          "label": {"text": "C"},
+          "lines": [
+            {
+              "id": "C",
+              "at": 599.998,
+              "separation": {"reference": "λ", "dy": 10.2, "label": {"text": "0.004 nm", "dx": 0, "dy": -15.6}, "headSize": 11.5}
+            }
+          ]
+        },
+        {"id": "D", "y": 165.48, "height": 42.68, "label": {"text": "D"}, "lines": [{"id": "D", "at": 599.996538}]}
+      ],
+      "references": [{"id": "λ", "at": 600.002, "label": {"text": "600.002 nm", "dx": 20, "dy": -41.4}, "arrow": true}],
+      "fontSize": 26.5,
+      "step": 1e-05,
+      "annotations": [
+        {"x": 34.15, "y": 232.57, "text": "청색", "fontSize": 22.5},
+        {"x": 347.75, "y": 232.57, "text": "적색", "fontSize": 22.5},
+        {
+          "kind": "arrow",
+          "x": 63.35,
+          "y": 231.57,
+          "x2": 320.05,
+          "y2": 231.57,
+          "strokeWidth": 1.02,
+          "double": true,
+          "headLength": 11.3,
+          "headWidth": 7
+        }
+      ]
+    }
+  ]
+}

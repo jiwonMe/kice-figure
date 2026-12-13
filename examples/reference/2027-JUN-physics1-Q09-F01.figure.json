@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 255, "height": 249},
+  "description": "2027-JUN-physics1-Q09-F01 · 기울어진 경계면에서 반사하는 빛",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "a", "x": 11.65, "y": 94.2},
+        {"id": "b", "x": 246.9, "y": 94.2},
+        {"id": "c", "x": 246.9, "y": 241},
+        {"id": "P", "x": 96.1, "y": 41.5, "label": {"text": "P", "dx": 0, "dy": -13}},
+        {"id": "first", "on": "AB", "at": 0.359},
+        {"id": "second", "on": "BC", "at": 0.359},
+        {"id": "third", "on": "AB", "at": 0.823, "normal": {"forward": 44, "backward": 52}}
+      ],
+      "boundaries": [{"id": "AB", "kind": "line", "from": "a", "to": "b"}, {"id": "BC", "kind": "line", "from": "a", "to": "c"}],
+      "rays": [{"id": "P", "via": ["P", "first", "second", "third"], "heads": [0.65, 0, 0.518], "strokeWidth": 2.37, "headSize": 11}],
+      "angles": [
+        {"at": "first", "from": 180, "to": {"normal": 1}, "radius": 9.8, "square": true},
+        {"at": "third", "from": 0, "to": {"normal": 1}, "radius": 9.8, "square": true},
+        {"at": "a", "from": "b", "to": "c", "radius": 33, "label": "*θ*_0"},
+        {"at": "third", "from": "second", "to": {"normal": -1}, "radius": 20, "label": "*θ*_c", "dx": 4, "dy": -3}
+      ],
+      "media": [
+        {
+          "id": "A",
+          "polygon": [{"x": 11.65, "y": 11.65}, {"x": 246.9, "y": 11.65}, "b", "a"],
+          "fill": "#e4e4e4",
+          "label": {"text": "A", "dx": -92, "dy": -4}
+        },
+        {
+          "id": "C",
+          "polygon": ["a", "c", {"x": 11.65, "y": 241}],
+          "fill": "#cacaca",
+          "label": {"text": "C", "dx": -53, "dy": -20}
+        }
+      ],
+      "annotations": [{"x": 226, "y": 171, "text": "B", "fontSize": 26.5}]
+    }
+  ]
+}

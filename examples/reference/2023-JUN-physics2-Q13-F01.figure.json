@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 444, "height": 303},
+  "description": "2023-JUN-physics2-Q13-F01 · 구간별 직선·운동 그래프 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 109.72,
+      "y": 259.14,
+      "xAxis": {
+        "max": 6.18,
+        "unit": 51.76,
+        "ticks": [
+          {"at": 1, "label": {"text": "1", "dy": 16.29}, "length": 8.62, "side": "positive"},
+          {"at": 2, "label": {"text": "2", "dy": 16.29}, "length": 8.62, "side": "positive"},
+          {"at": 3, "label": {"text": "3", "dy": 16.29}, "length": 8.62, "side": "positive"},
+          {"at": 4, "label": {"text": "4", "dy": 16.29}, "length": 8.62, "side": "positive"}
+        ],
+        "title": {"text": "시간 (s)", "dx": -40.29, "dy": 19.8, "fontSize": 23.37}
+      },
+      "yAxis": {
+        "max": 11.02,
+        "unit": 22.6,
+        "ticks": [
+          {"at": 2, "label": {"text": "2", "dx": -14.14, "dy": 0}, "length": 8.85, "side": "positive"},
+          {"at": 4, "label": {"text": "4", "dx": -14.14, "dy": 0}, "length": 8.85, "side": "positive"},
+          {"at": 6, "label": {"text": "6", "dx": -14.14, "dy": 0}, "length": 8.85, "side": "positive"},
+          {"at": 8, "label": {"text": "8", "dx": -14.14, "dy": 0}, "length": 8.85, "side": "positive"}
+        ]
+      },
+      "series": [
+        {
+          "id": "vx",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 0},
+            {"x": 2, "y": 4, "yGuide": {}},
+            {"x": 4, "y": 8, "xGuide": {}, "yGuide": {}},
+            {"x": 4.586, "y": 9.172}
+          ],
+          "strokeWidth": 2.7,
+          "label": {"text": "*v*_x", "dx": 12.48, "dy": -10.15}
+        },
+        {
+          "id": "vy",
+          "kind": "curve",
+          "knots": [{"x": 0, "y": 2}, {"x": 2, "y": 2, "xGuide": {}}, {"x": 4.586, "y": 4.586}],
+          "strokeWidth": 2.61,
+          "dash": [6.34, 2.69],
+          "label": {"text": "*v*_y", "dx": 12.48, "dy": -10.41}
+        }
+      ],
+      "origin": {"text": "0", "dx": -12.86, "dy": 14.79},
+      "annotations": [
+        {"x": -62.48, "y": -221.36, "text": "속도의\n성분", "fontSize": 23.82},
+        {"x": -62.8, "y": -177.26, "text": "(m/s)", "fontSize": 26.96}
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

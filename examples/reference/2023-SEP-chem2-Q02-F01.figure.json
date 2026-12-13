@@ -1,0 +1,93 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 720, "height": 189},
+  "description": "2023-SEP-chem2-Q02-F01 · 단위 세포·점유 · 고체 X, Y, Z에서 입자의 배열과 단위 세포를 비교한 모형.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "crystalCell",
+      "x": 37.65,
+      "y": 51.99,
+      "a": {"x": 87.7, "y": 0},
+      "b": {"x": 0, "y": 87.52},
+      "c": {"x": 36.22, "y": -31.68},
+      "sites": [
+        {"at": "fcc", "radius": 5.76, "tone": "light", "strokeWidth": 0.88},
+        {"at": "octahedral", "radius": 3.27, "tone": "dark", "strokeWidth": 0.82}
+      ],
+      "labels": [{"at": [0.5,1,0.5], "text": "X", "dx": 1, "dy": 38.68, "fontSize": 28.728}],
+      "name": "X",
+      "strokeWidth": 1.26,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88,
+      "dash": [4.17,3.21],
+      "grid": true
+    },
+    {
+      "type": "crystalCell",
+      "x": 293.89,
+      "y": 51.79,
+      "a": {"x": 86.53, "y": 0},
+      "b": {"x": 0, "y": 88.44},
+      "c": {"x": 35.74, "y": -30.37},
+      "sites": [
+        {
+          "at": "fcc",
+          "radius": 4.25,
+          "tone": "silver",
+          "strokeWidth": 0.99,
+          "molecule": "pair",
+          "vector": {"x": 1.77, "y": 2.88},
+          "vectors": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {"x": 1.78, "y": 3.02},
+            {"x": 1.78, "y": 3.02},
+            {"x": 3.23, "y": -0.41},
+            {"x": 3.23, "y": -0.41},
+            {"x": 3.37, "y": -0.25},
+            {"x": 3.37, "y": -0.25}
+          ]
+        }
+      ],
+      "labels": [{"at": [0.5,1,0.5], "text": "Y", "dx": 0, "dy": 38.59, "fontSize": 28.196}],
+      "name": "Y",
+      "strokeWidth": 1.29,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88
+    },
+    {
+      "type": "crystalCell",
+      "x": 557.97,
+      "y": 49.85,
+      "a": {"x": 86.81, "y": 0},
+      "b": {"x": 0, "y": 87.53},
+      "c": {"x": 35.62, "y": -31.55},
+      "sites": [{"at": "bcc", "radius": 3.98, "tone": "light", "strokeWidth": 0.98}],
+      "dimensions": [
+        {
+          "from": [0,0,0],
+          "to": [0,1,0],
+          "offset": 17.53,
+          "extension": 8.83,
+          "gap": 7.69,
+          "strokeWidth": 0.88,
+          "headSize": 11.4,
+          "label": {"text": "*a*", "dx": -11.54, "dy": -4, "fontSize": 25.802}
+        }
+      ],
+      "labels": [{"at": [0.5,1,0.5], "text": "Z", "dx": 0, "dy": 42.44, "fontSize": 28.728}],
+      "name": "Z",
+      "strokeWidth": 1.08,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88
+    }
+  ]
+}

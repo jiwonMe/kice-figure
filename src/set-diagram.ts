@@ -1,3 +1,5 @@
+import {DiagramPainter} from "./diagram.js";
+import {offsetLabel} from "./diagram-label.js";
 import type {Data, GroupMark, Mark} from "vega";
 import type {DiagramRegion, DiagramSet, SetDiagramMark} from "./types.js";
 
@@ -69,6 +71,16 @@ function labelCenter(sets: DiagramSet[], members: Set<string>): Point | undefine
   return samples.reduce((best, p) => distance(p) < distance(best) ? p : best);
 }
 
+export function regionAnchor(sets: DiagramSet[], region: DiagramRegion) {
+  const p = labelCenter(sets, new Set(region.members));
+  if (p) return {x:p.x+(region.dx ?? 0), y:p.y+(region.dy ?? 0)};
+}
+
+export function setTitlePosition(s: DiagramSet, dy=0) {
+  const a = (s.titleAngle ?? 0) * Math.PI / 180;
+  return {x:s.x + s.rx*Math.sin(a), y:s.y - s.ry*Math.cos(a) + dy};
+}
+
 // The conjunctive particle is 과 after a final consonant, 와 after a vowel.
 function membershipDescription(members: string[], setCount: number) {
   const phrase = members.map((s,i) => {
@@ -83,6 +95,7 @@ export function setDiagram(mark: SetDiagramMark, allocate: (purpose: string) => 
   const {sets, regions, hatchStep = 7, fontSize = 20, labelPadding = 2} = mark;
   const names = new Set(sets.map(s => s.name));
   if (names.size !== sets.length) throw new TypeError("setDiagram set names must be distinct");
+  const details = new DiagramPainter(mark.strokeWidth ?? 1.2);
   const marks: Mark[] = [], labels: {x:number;y:number;text:string}[] = [];
   const path = (d: string, width: number): Mark => ({type:"path", encode:{update:{
     path:{value:d}, stroke:{value:"black"}, strokeWidth:{value:width}, fill:{value:null}
@@ -100,9 +113,11 @@ export function setDiagram(mark: SetDiagramMark, allocate: (purpose: string) => 
       const d = hatching(sets, members, angle, step, phase);
       if (d) marks.push(path(d, mark.hatchWidth ?? 1));
     }
-    if (region.label) {
-      const p = labelCenter(sets, members);
-      if (p) labels.push({x:p.x+(region.dx ?? 0), y:p.y+(region.dy ?? 0), text:region.label});
+    if (region.label || region.notes?.length) {
+      const p = regionAnchor(sets, region);
+      if (!p) return;
+      if (region.label) labels.push({...p, text:region.label});
+      for (const note of region.notes ?? []) offsetLabel(details,note,p,fontSize);
     }
   }
   regions.forEach(draw);
@@ -124,10 +139,9 @@ export function setDiagram(mark: SetDiagramMark, allocate: (purpose: string) => 
   }
   centeredLabels(labels, fontSize, labelPadding);
   const titles = mark.titles;
-  if (titles) centeredLabels(sets.map(s => {
-    const a = (s.titleAngle ?? 0) * Math.PI / 180;
-    return {text:s.name, x:s.x + s.rx*Math.sin(a), y:s.y - s.ry*Math.cos(a) + (titles.dy ?? 0)};
-  }), titles.fontSize ?? fontSize, titles.padding ?? 2);
+  if (titles) centeredLabels(sets.map(s => ({
+    text:s.name, ...setTitlePosition(s, titles.dy)
+  })), titles.fontSize ?? fontSize, titles.padding ?? 2);
   if (mark.legend) {
     const {x, y, width, fontSize:size = fontSize, rowHeight = size*1.4, firstBaseline = size*1.8,
       inset = size*.65, bottomPadding = size*.7, titleSize = size, title = "〈범 례〉"} = mark.legend;
@@ -164,5 +178,8 @@ export function setDiagram(mark: SetDiagramMark, allocate: (purpose: string) => 
       previousColumn = columnName;
     }
   }
-  return {type:"group", ...(mark.name && {name:mark.name}), data, marks};
+  details.annotate(mark.annotations);
+  marks.push(...details.marks);
+  const offset = mark.x || mark.y ? {encode:{update:{x:{value:mark.x??0}, y:{value:mark.y??0}}}} : {};
+  return {type:"group", ...(mark.name && {name:mark.name}), ...offset, data, marks};
 }

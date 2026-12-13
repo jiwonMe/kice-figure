@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 567, "height": 273},
+  "description": "2027-JUN-chem2-Q05-F01 · 압력계·플라스크 · 양쪽 액면과 높이 차",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "manometer",
+      "x": 0,
+      "y": 0,
+      "tubes": [
+        {
+          "id": "U",
+          "x": 155.93,
+          "y": 217.98,
+          "span": 48.82,
+          "drop": 21.89,
+          "bore": 6.42,
+          "left": {
+            "height": 137.69,
+            "level": 33.81,
+            "link": {"flask": "A", "offset": 5.24, "bend": 6.71, "at": 0.418, "valve": "branch"}
+          },
+          "right": {"height": 174.23, "level": 33.81, "end": "flat", "label": {"text": "진공", "dx": 47.82, "dy": 18.72, "fontSize": 23.48}},
+          "label": {"text": "수은", "dx": 55.29, "dy": 0.22, "fontSize": 23.84},
+          "shaded": true,
+          "coupled": true
+        },
+        {
+          "id": "V",
+          "x": 461.7,
+          "y": 217.96,
+          "span": 49.02,
+          "drop": 21.91,
+          "bore": 6.52,
+          "left": {
+            "height": 137.68,
+            "level": 18.92,
+            "link": {"flask": "B", "offset": 5.24, "bend": 6.71, "at": 0.418, "valve": "branch"}
+          },
+          "right": {"height": 174.29, "level": 48.6, "end": "flat", "label": {"text": "진공", "dx": 47.92, "dy": 19.02, "fontSize": 23.48}},
+          "shaded": true,
+          "coupled": true
+        }
+      ],
+      "flasks": [
+        {
+          "id": "A",
+          "x": 61.17,
+          "y": 194.16,
+          "kind": "cone",
+          "height": 94.15,
+          "width": 99.39,
+          "neck": 51.68,
+          "neckWidth": 32.66,
+          "level": 0,
+          "shade": true,
+          "funnel": {"width": 30.21, "height": 82.65, "label": {"text": "A (*l*)", "dx": 42, "dy": -2.46, "fontSize": 27.51}},
+          "strokeWidth": 1.26
+        },
+        {
+          "id": "B",
+          "x": 366.61,
+          "y": 194.16,
+          "kind": "cone",
+          "height": 94.15,
+          "width": 99.39,
+          "neck": 51.68,
+          "neckWidth": 32.66,
+          "level": 0.16,
+          "particles": 21,
+          "shade": true,
+          "funnel": {"width": 30.21, "height": 82.65},
+          "strokeWidth": 1.26
+        }
+      ],
+      "guides": [
+        {
+          "from": {"tube": "U", "at": "left", "dx": 3.1},
+          "to": {"tube": "U", "at": "right", "dx": -3.1},
+          "dash": [4.46, 2.73],
+          "strokeWidth": 0.96
+        },
+        {
+          "from": {"tube": "U", "at": "bottom", "dx": 19.41, "dy": -8.77},
+          "to": {"tube": "U", "at": "bottom", "dx": 30.58, "dy": -1.89},
+          "strokeWidth": 0.91
+        },
+        {
+          "from": {"tube": "U", "at": "rightEnd", "dx": 0.79, "dy": 21.64},
+          "to": {"tube": "U", "at": "rightEnd", "dx": 20.73, "dy": 21.64},
+          "strokeWidth": 0.93
+        },
+        {
+          "from": {"tube": "V", "at": "rightEnd", "dx": 0.16, "dy": 21.67},
+          "to": {"tube": "V", "at": "rightEnd", "dx": 21.18, "dy": 21.67},
+          "strokeWidth": 0.93
+        },
+        {
+          "from": {"tube": "V", "at": "left", "dx": 3.22},
+          "to": {"tube": "V", "at": "right", "dx": -3.49},
+          "dash": [4.46, 3.15],
+          "strokeWidth": 0.99,
+          "kind": "dimension",
+          "axis": "y",
+          "baseline": 476.32,
+          "label": "*h*_1",
+          "dx": -18.95,
+          "dy": -2.82,
+          "fontSize": 26.85,
+          "headSize": 10.32,
+          "extension": 6.52
+        },
+        {"from": {"x": 69.75, "y": 28.28}, "to": {"x": 84.12, "y": 28.29}, "strokeWidth": 0.96}
+      ],
+      "annotations": [
+        {"x": 61.36, "y": 239.46, "text": "진공", "fontSize": 23.68},
+        {
+          "kind": "arrow",
+          "x": 258.65,
+          "y": 143.25,
+          "x2": 286.63,
+          "y2": 143.25,
+          "strokeWidth": 8.27,
+          "headLength": 12.87,
+          "headWidth": 18.63
+        }
+      ],
+      "fontSize": 26.82,
+      "strokeWidth": 0.92
+    }
+  ]
+}

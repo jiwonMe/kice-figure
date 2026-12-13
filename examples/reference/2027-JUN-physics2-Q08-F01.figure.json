@@ -1,0 +1,99 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 426, "height": 348},
+  "description": "2027-JUN-physics2-Q08-F01 · 원운동·진자 · 원호와 진자",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "천장",
+          "kind": "ceiling",
+          "x": 184.15,
+          "y": 23.74,
+          "width": 353.52,
+          "height": 14,
+          "fill": "fade",
+          "strokeWidth": 1.07
+        },
+        {
+          "id": "base",
+          "kind": "floor",
+          "x": 184.195,
+          "y": 269.65,
+          "width": 353.57,
+          "height": 1,
+          "label": {"text": "수평면", "dx": 141.375, "dy": 20.8, "fontSize": 21.59},
+          "strokeWidth": 1.06
+        }
+      ],
+      "annotations": [{"x": 184.29, "y": 321.69, "text": "(가)", "fontSize": 29.62}],
+      "strokeWidth": 0.86,
+      "fontSize": 26.34
+    },
+    {
+      "type": "pendulum",
+      "x": 136.42,
+      "y": 23.64,
+      "length": 221.18,
+      "radius": 9.79,
+      "positions": [
+        {
+          "id": "L",
+          "angle": -22.06,
+          "label": {"text": "A", "dx": -22.95, "dy": 0.54},
+          "angleMark": {"radius": 36.13, "label": {"text": "*θ*", "dx": -2.09, "dy": 14.12}},
+          "measure": {"bend": 32.65, "label": {"text": "*l*_1", "dx": -3.61, "dy": 1.04}, "dash": [5.31, 2.32], "strokeWidth": 0.91},
+          "ropeWidth": 1.25,
+          "shaded": true
+        },
+        {"id": "O", "angle": 0, "ghost": true, "dot": 3.07, "strokeWidth": 1.04, "ropeWidth": 1.15, "ropeDash": [4.4, 3]},
+        {"id": "R", "angle": 22.06, "ghost": true, "dot": 2.95, "strokeWidth": 1.02, "ropeWidth": 1.07, "ropeDash": [4.4, 3]}
+      ],
+      "arc": {"from": "L", "to": "R", "strokeWidth": 0.91, "dash": [4.83, 2.59]},
+      "vertical": {"length": 11.95, "square": 11.07, "strokeWidth": 0.86, "dash": [4.4, 3]},
+      "heights": [
+        {
+          "x": 119.65,
+          "from": "R",
+          "to": "O",
+          "label": {"text": "*h*_0", "dx": 27.67, "dy": 0},
+          "headSize": 10.05,
+          "strokeWidth": 0.92,
+          "outside": 14.99,
+          "extension": 11.67
+        }
+      ],
+      "fontSize": 26.41,
+      "strokeWidth": 1.19
+    },
+    {
+      "type": "pendulum",
+      "x": 297.35,
+      "y": 23.64,
+      "length": 72.12,
+      "radius": 9.79,
+      "positions": [
+        {
+          "id": "L",
+          "angle": -21.83,
+          "label": {"text": "B", "dx": -22.95, "dy": 0.54},
+          "angleMark": {"radius": 36.13, "label": {"text": "*θ*", "dx": -2.09, "dy": 14.12}},
+          "measure": {"bend": 12.34, "label": {"text": "*l*_2", "dx": -9.52, "dy": -5.04}, "dash": [5.31, 2.32], "strokeWidth": 0.91},
+          "ropeWidth": 1.25,
+          "shaded": true
+        },
+        {"id": "O", "angle": 0, "ghost": true, "strokeWidth": 1.04, "ropeWidth": 1.15, "ropeDash": [4.4, 3]},
+        {"id": "R", "angle": 21.83, "ghost": true, "strokeWidth": 1.02, "ropeWidth": 1.07, "ropeDash": [4.4, 3]}
+      ],
+      "arc": {"from": "L", "to": "R", "strokeWidth": 0.91, "dash": [4.83, 2.59]},
+      "vertical": {"length": 11.95, "square": 11.07, "strokeWidth": 0.86, "dash": [4.4, 3]},
+      "fontSize": 26.41,
+      "strokeWidth": 1.19
+    }
+  ]
+}

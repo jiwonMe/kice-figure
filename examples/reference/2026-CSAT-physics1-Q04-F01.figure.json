@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 375, "height": 270},
+  "description": "2026-CSAT-physics1-Q04-F01 · 전자 궤도·전이 화살표 · 연결된 준위와 전이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "energyLevels",
+      "x": 208.55,
+      "y": 11.68,
+      "width": 211.87,
+      "height": 211.87,
+      "levels": [
+        {"id": "4", "y": 0.11, "energy": {"text": "*n*=4", "dx": -27, "dy": 13}},
+        {"id": "3", "y": 90.62, "energy": {"text": "*n*=3", "dx": -25, "dy": 11}},
+        {"id": "2", "y": 151.01, "energy": {"text": "*n*=2", "dx": -26, "dy": 10}},
+        {"id": "1", "y": 186.22, "energy": {"text": "*n*=1", "dx": -24, "dy": 14}}
+      ],
+      "transitions": [
+        {
+          "id": "a",
+          "from": "4",
+          "to": "1",
+          "label": {"text": "a", "dx": -37, "dy": -57},
+          "headSize": 11,
+          "strokeWidth": 1.48,
+          "photon": {"at": 0.144, "gap": 5.4, "length": 27, "angle": 22, "amplitude": 1.4, "cycles": 3},
+          "angle": 114.7
+        },
+        {
+          "id": "b",
+          "from": "4",
+          "to": "2",
+          "label": {"text": "b", "dx": -11, "dy": -9},
+          "headSize": 12,
+          "strokeWidth": 1.55,
+          "photon": {
+            "at": 0.429,
+            "gap": 5,
+            "length": 27.5,
+            "label": {"text": "*f*_b", "dx": 15, "dy": 1},
+            "angle": 0,
+            "amplitude": 1.45,
+            "cycles": 3
+          },
+          "angle": 94.13
+        },
+        {
+          "id": "c",
+          "from": "3",
+          "to": "2",
+          "label": {"text": "c", "dx": -9, "dy": -6},
+          "headSize": 11.5,
+          "strokeWidth": 1.68,
+          "photon": {
+            "at": 0.44,
+            "gap": 5,
+            "length": 27.7,
+            "label": {"text": "*f*_c", "dx": 14, "dy": 5},
+            "angle": -15,
+            "amplitude": 1.42,
+            "cycles": 3
+          },
+          "angle": 73.3
+        },
+        {
+          "id": "d",
+          "from": "2",
+          "to": "1",
+          "label": {"text": "d", "dx": -13, "dy": -6},
+          "headSize": 10.8,
+          "strokeWidth": 1.54,
+          "photon": {"at": 0.43, "gap": 3, "length": 26.1, "angle": -35, "amplitude": 1.6, "cycles": 3},
+          "angle": 53
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 2.42,
+      "axisWidth": 1.1,
+      "radial": {
+        "start": 43.7,
+        "sweep": 90.25,
+        "nucleusRadius": 9.43,
+        "caption": {"text": "원자핵", "dx": 0, "dy": 23.3, "fontSize": 23.5}
+      }
+    }
+  ]
+}

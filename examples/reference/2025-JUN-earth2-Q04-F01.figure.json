@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 666, "height": 441},
+  "description": "2025-JUN-earth2-Q04-F01 · 예·아니요 판단 분기 · 두 판단과 예·아니요에 따른 세 갈래",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "시작",
+          "x": 228.86,
+          "y": 26.245,
+          "width": 321,
+          "height": 34.47,
+          "label": {"text": "금강석, 방해석, 정장석", "dy": 0.42, "fontSize": 24.775}
+        },
+        {
+          "id": "판단1",
+          "x": 229,
+          "y": 139.27,
+          "width": 435.18,
+          "height": 124.73,
+          "label": {"text": "묽은 염산을\n떨어뜨리면 이산화 탄소\n기포가 발생하는가?", "dy": -2.95, "leading": 24.04, "fontSize": 24.775},
+          "shape": "diamond"
+        },
+        {
+          "id": "A",
+          "x": 580.785,
+          "y": 139.27,
+          "width": 150.89,
+          "height": 34.35,
+          "label": {"text": "A", "dy": -0.87, "fontSize": 28.868}
+        },
+        {
+          "id": "판단2",
+          "x": 229,
+          "y": 297.1,
+          "width": 435.18,
+          "height": 124.73,
+          "label": {"text": "석영에 의해 긁히는가?", "dy": 1.12, "leading": 24.04, "dx": 2, "fontSize": 24.775},
+          "shape": "diamond"
+        },
+        {
+          "id": "B",
+          "x": 580.785,
+          "y": 297.1,
+          "width": 150.89,
+          "height": 34.35,
+          "label": {"text": "B", "dy": 0.13, "fontSize": 28.868}
+        },
+        {
+          "id": "C",
+          "x": 229,
+          "y": 410.7,
+          "width": 150.89,
+          "height": 34.35,
+          "label": {"text": "C", "dy": 1.13, "fontSize": 28.067}
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "판단1",
+          "to": "A",
+          "label": {"text": "예", "dx": -3.6, "dy": -18.3, "fontSize": 22.032, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e2",
+          "from": "판단2",
+          "to": "B",
+          "label": {"text": "예", "dx": -3.6, "dy": -18.3, "fontSize": 22.032, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {"id": "e3", "from": "시작", "to": "판단1", "route": "yFirst"},
+        {
+          "id": "e4",
+          "from": "판단1",
+          "to": "판단2",
+          "label": {"text": "아니요", "dx": 42.56, "dy": -2, "fontSize": 20.6},
+          "route": "yFirst"
+        },
+        {
+          "id": "e5",
+          "from": "판단2",
+          "to": "C",
+          "label": {"text": "아니요", "dx": 42.56, "dy": -2, "fontSize": 20.6},
+          "route": "yFirst"
+        }
+      ],
+      "strokeWidth": 1.52,
+      "headSize": 16.02,
+      "fontSize": 22.94
+    }
+  ]
+}

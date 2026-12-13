@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 342, "height": 204},
+  "description": "2026-SEP-physics2-Q08-F01 · 광축 위 렌즈와 물체·상의 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 58.85,
+      "y": 116.4,
+      "length": 270.55,
+      "fontSize": 26.5,
+      "strokeWidth": 1.46,
+      "parts": [
+        {
+          "id": "L",
+          "kind": "lens",
+          "at": 33.75,
+          "height": 153.8,
+          "width": 21.6,
+          "label": {"text": "볼록 렌즈", "dx": 0, "dy": -93.9, "fontSize": 23},
+          "strokeWidth": 0.93,
+          "centerLine": "above",
+          "axisLabel": {"text": "0", "dx": 0, "dy": 19.8},
+          "tick": 8.3
+        },
+        {"id": "unit", "kind": "point", "at": 71.65, "label": {"text": "*d*", "dx": 0, "dy": 18.2}, "tick": 8.3},
+        {
+          "id": "O",
+          "kind": "object",
+          "at": 223.15,
+          "height": 29,
+          "width": 5.85,
+          "label": {"text": "물체", "dx": 0, "dy": -43.8, "fontSize": 23},
+          "fill": "#484848",
+          "headWidth": 13.83,
+          "headLength": 11.8,
+          "tick": 8.4,
+          "axisLabel": {"text": "5*d*", "dx": 0, "dy": 18.3}
+        }
+      ],
+      "axis": {"label": {"text": "광축", "dx": -27.8, "dy": 0, "fontSize": 23}, "head": 14.7},
+      "annotations": [{"x": 263.15, "y": 12.599999999999994, "text": "*x*", "fontSize": 26.5}]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 261, "height": 324},
+  "description": "2023-SEP-physics1-Q07-F01 · 측정기·받침·시료 · 받침면과 매단 물체의 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "base",
+          "kind": "floor",
+          "x": 148.395,
+          "y": 281.59,
+          "width": 196.71,
+          "height": 1,
+          "label": {"text": "수평면", "dx": 62.505, "dy": 14.78, "fontSize": 23.56},
+          "strokeWidth": 1.16
+        },
+        {
+          "id": "roof",
+          "kind": "ceiling",
+          "x": 148.515,
+          "y": 39.03,
+          "width": 157.85,
+          "height": 2,
+          "label": {"text": "천장", "dx": 55.52, "dy": -13.97, "fontSize": 23.67},
+          "strokeWidth": 0.84
+        },
+        {
+          "id": "W",
+          "kind": "scale",
+          "x": 148.53,
+          "y": 280.56,
+          "width": 162.09,
+          "height": 56.12,
+          "label": {"text": "저울", "dx": -111.46, "dy": 1.18, "fontSize": 23.29},
+          "fill": "white",
+          "strokeWidth": 1.08,
+          "scale": {
+            "reading": {"text": "3 N", "dx": -0.43, "dy": 0.37, "fontSize": 28.14},
+            "buttons": 3,
+            "plate": 0.777,
+            "screen": 0.425,
+            "segments": true,
+            "plateHeight": 8.14
+          }
+        },
+        {
+          "id": "A",
+          "kind": "load",
+          "x": -0.045,
+          "y": 47.41,
+          "width": 68.38,
+          "height": 42.73,
+          "label": {"text": "A", "dx": 0, "dy": 0.22, "fontSize": 27.39},
+          "support": "roof",
+          "hang": {
+            "at": "hook",
+            "corners": "top",
+            "cornerSize": 8.82,
+            "label": {"text": "실", "dx": 14.62, "dy": 3.17, "fontSize": 23.49}
+          },
+          "strokeWidth": 0.86
+        },
+        {
+          "id": "B",
+          "kind": "load",
+          "x": 0.0,
+          "y": 52.28,
+          "width": 68.38,
+          "height": 42.96,
+          "label": {"text": "B", "dx": 0, "dy": 0.22, "fontSize": 27.48},
+          "support": "A",
+          "hang": {
+            "at": "hook",
+            "kind": "spring",
+            "radius": 11.92,
+            "coils": 5,
+            "corners": "both",
+            "cornerSize": 8.78,
+            "label": {"text": "용수철", "dx": 51.14, "dy": -4.72, "fontSize": 23.46}
+          },
+          "strokeWidth": 0.86
+        }
+      ],
+      "strokeWidth": 0.92,
+      "fontSize": 26.7
+    }
+  ]
+}

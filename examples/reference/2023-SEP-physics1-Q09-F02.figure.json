@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 381, "height": 324},
+  "description": "2023-SEP-physics1-Q09-F02 · 동심원으로 나뉜 매질의 광선 경로",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1,
+      "nodes": [
+        {"id": "o", "x": 127.35, "y": 258},
+        {"id": "X", "x": 127, "y": 104.5, "label": {"text": "X", "dx": -12, "dy": 3}},
+        {"id": "one", "on": "middle", "at": 79, "normal": {"forward": 31, "backward": 184}},
+        {
+          "id": "two",
+          "on": "inner",
+          "at": 46.3,
+          "dot": 4.1,
+          "label": {"text": "p", "dx": 2, "dy": 15},
+          "normal": {"forward": 27, "backward": 128}
+        }
+      ],
+      "boundaries": [
+        {"id": "inner", "kind": "arc", "center": "o", "radius": 127.45, "start": 0, "sweep": 90},
+        {"id": "middle", "kind": "arc", "center": "o", "radius": 184.55, "start": 0, "sweep": 87.5},
+        {"id": "outer", "kind": "arc", "center": "o", "radius": 240.3, "start": 0, "sweep": 87.5}
+      ],
+      "rays": [{"id": "X", "via": ["X", "one", "two"], "heads": [0.75, 0.615], "strokeWidth": 1.25, "headSize": 10}],
+      "angles": [
+        {"at": "one", "from": {"normal": 1}, "to": 169, "radius": 10, "square": true},
+        {"at": "two", "from": {"normal": 1}, "to": -43.7, "radius": 10, "square": true}
+      ],
+      "media": [{"id": "III", "rim": "inner", "fill": "#e4e4e4"}],
+      "annotations": [
+        {"x": 232, "y": 241, "text": "Ⅲ", "fontSize": 29},
+        {"x": 280, "y": 240, "text": "㉠", "fontSize": 28},
+        {"x": 339.5, "y": 240, "text": "㉡", "fontSize": 28},
+        {"x": 251, "y": 293, "text": "(나)", "fontSize": 33}
+      ]
+    }
+  ]
+}

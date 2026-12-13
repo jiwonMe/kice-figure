@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 294, "height": 300},
+  "description": "2024-SEP-chem1-Q05-F02 · 고정 용기의 상 경계 · 용기 안의 상태",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "round",
+          "x": 36.25,
+          "y": 54.65,
+          "width": 165.3,
+          "chambers": [{"text": "CO_2(*g*)", "dy": -1, "solid": "pellet", "solidWidth": 44, "solidHeight": 24}],
+          "wall": 4.6,
+          "caption": "(나)",
+          "captionGap": 52.05,
+          "id": "A"
+        }
+      ],
+      "annotations": [
+        {"x": 244, "y": 203, "text": "CO_2(*s*)", "fontSize": 28},
+        {"kind": "line", "x": 135, "y": 203, "x2": 200, "y2": 203, "strokeWidth": 0.7}
+      ]
+    }
+  ]
+}

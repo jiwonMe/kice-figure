@@ -1,0 +1,121 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 591, "height": 330},
+  "description": "2024-CSAT-physics1-Q17-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 275.43,
+      "y": 146.69,
+      "unit": 45.91,
+      "points": [],
+      "xAxis": {
+        "min": -5.76846,
+        "max": 6.640601,
+        "ticks": [
+          {"at": -2, "label": "−2*d*", "dx": -12, "dy": 17, "haloWidth": 3.5},
+          {"at": 0, "label": "0", "dx": -9.9, "dy": 14.9, "length": 0},
+          {"at": 2, "label": "2*d*", "dy": 17},
+          {"at": 4, "label": "4*d*", "dx": -3, "dy": 17, "haloWidth": 4.3}
+        ],
+        "tickLength": 15
+      },
+      "yAxis": {"min": -2.031148, "max": 2.977347, "ticks": []},
+      "regions": [
+        {
+          "x": -1.90612,
+          "y": -2.01285,
+          "width": 1.90612,
+          "height": 4.38031,
+          "direction": "into",
+          "columns": 2,
+          "rows": 4,
+          "symbolSize": 13.7,
+          "insetX": 0.216,
+          "insetY": 0.119,
+          "strokeWidth": 1.16,
+          "symbolStrokeWidth": 1.55,
+          "topInset": 0.193
+        },
+        {
+          "x": 0,
+          "y": -0.00283,
+          "width": 4.00283,
+          "height": 2.37029,
+          "direction": "out",
+          "columns": 4,
+          "rows": 2,
+          "symbolSize": 7.43,
+          "insetX": 0.122,
+          "insetY": 0.211,
+          "strokeWidth": 1.16,
+          "topInset": 0.37
+        },
+        {"x": 0, "y": -2.01481, "width": 4.00283, "height": 2.01198, "fill": "#d8d8d8", "border": "none"}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": -43.43, "y": -93.69, "text": "영역 Ⅰ", "fontSize": 22.65},
+        {"x": 91.17, "y": -93.69, "text": "영역 Ⅱ", "fontSize": 22.65},
+        {"x": 95.77, "y": 75.71, "text": "영역 Ⅲ", "fontSize": 22},
+        {"x": -45.43, "y": -66.69, "text": "*B*_0", "fontSize": 27.4, "haloWidth": 4.7},
+        {"x": 90.77, "y": -65.99, "text": "*B*_0", "fontSize": 27.4, "haloWidth": 4.7},
+        {"kind": "line", "x": 183.77, "y": -0.03, "x2": 183.77, "y2": 92.51, "dash": [4.4, 3], "strokeWidth": 1.25},
+        {"kind": "line", "x": 0, "y": 92.5, "x2": 184.07, "y2": 92.5, "dash": [4.4, 3], "strokeWidth": 1.25}
+      ]
+    },
+    {
+      "type": "inductionLoop",
+      "x": 76.7,
+      "y": 146.86,
+      "shape": {"kind": "frame", "width": 91.78, "height": 91.75},
+      "positions": [
+        {
+          "id": "P1",
+          "x": 0,
+          "y": 0,
+          "marker": {"edge": "right", "radius": 4.54},
+          "velocity": {"angle": 0, "gap": 4.2, "length": 34.3, "strokeWidth": 1.45, "headSize": 12, "site": {"edge": "right", "at": 0.42}},
+          "dash": [4.5, 2.8],
+          "dimensions": [{"label": {"text": "2*d*", "dx": 0, "dy": 0}, "distance": 16, "side": "bottom", "extension": 8.1, "headSize": 11}],
+          "squares": [{"edge": "left", "at": 0.5, "size": 13.9, "angle": 0}]
+        },
+        {
+          "id": "P2",
+          "x": 198.8,
+          "y": 0,
+          "marker": {"edge": "right", "radius": 4.54},
+          "velocity": {"angle": 0, "gap": 4.2, "length": 34.3, "strokeWidth": 1.45, "headSize": 12, "site": {"edge": "right", "at": 0.42}},
+          "dash": [4.5, 2.8],
+          "squares": [{"edge": "left", "at": 0.5, "size": 13.9, "angle": 0}]
+        },
+        {
+          "id": "P3",
+          "x": 382.5,
+          "y": 0,
+          "marker": {"edge": "right", "radius": 4.54, "label": {"text": "p", "dx": 14, "dy": 9}},
+          "velocity": {"angle": 0, "gap": 4.2, "length": 34.3, "strokeWidth": 1.45, "headSize": 12, "site": {"edge": "right", "at": 0.42}},
+          "squares": [{"edge": "left", "at": 0.5, "size": 13.9, "angle": 0}]
+        }
+      ],
+      "strokeWidth": 1.43,
+      "fontSize": 26.4
+    },
+    {
+      "type": "symbolLegend",
+      "x": 136.2,
+      "y": 277.2,
+      "entries": [
+        {"id": "K1", "symbol": "dot", "text": "평면에서 수직으로 나오는 방향", "prefix": "*xy*", "mathSize": 28.313, "size": 7.24},
+        {"id": "K2", "symbol": "cross", "text": "평면에 수직으로 들어가는 방향", "prefix": "*xy*", "mathSize": 28.313, "size": 11.5}
+      ],
+      "fontSize": 24.62,
+      "spacing": 0,
+      "indent": 34.2,
+      "separatorAt": 13.5
+    }
+  ]
+}

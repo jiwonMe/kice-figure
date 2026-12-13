@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 375, "height": 321},
+  "description": "2023-CSAT-physics1-Q11-F01 · 원형 매질의 경계와 임계각",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "O", "x": 180.3, "y": 136.5},
+        {"id": "top", "on": "B", "at": 90},
+        {"id": "bottom", "on": "B", "at": 270},
+        {"id": "src", "x": 49, "y": 56, "label": {"text": "P", "dx": -12, "dy": -2}},
+        {"id": "in", "on": "B", "at": 131.7, "normal": {"forward": 45, "backward": 40}},
+        {"id": "out", "on": "B", "at": 15.3, "normal": {"forward": 0, "backward": 41}}
+      ],
+      "boundaries": [
+        {"id": "B", "kind": "arc", "center": "O", "radius": 101.1, "strokeWidth": 1.5},
+        {"id": "top", "kind": "line", "from": {"x": 180.3, "y": 9.2}, "to": "top", "strokeWidth": 1.45},
+        {"id": "bottom", "kind": "line", "from": "bottom", "to": {"x": 180.3, "y": 263.8}, "strokeWidth": 1.45}
+      ],
+      "rays": [{"id": "P", "via": ["src", "in", "out"], "heads": [0.407, 0.533], "strokeWidth": 1.6, "headSize": 13}],
+      "angles": [
+        {"at": "in", "from": "src", "to": {"normal": 1}, "radius": 29, "label": "*θ*_1", "dx": -1, "dy": -2},
+        {"at": "in", "from": {"normal": 1}, "to": 41.7, "radius": 8, "square": true},
+        {"at": "out", "from": "in", "to": {"normal": -1}, "radius": 29, "label": "*θ*_c", "dx": -5, "dy": 0}
+      ],
+      "guides": [
+        {
+          "from": "in",
+          "to": {"node": "in", "direction": {"reverse": "src"}, "distance": 45},
+          "dash": [4.5, 3],
+          "strokeWidth": 0.95
+        }
+      ],
+      "media": [
+        {
+          "id": "outer",
+          "polygon": [{"x": 11.5, "y": 9.2}, {"x": 349.1, "y": 9.2}, {"x": 349.1, "y": 263.8}, {"x": 11.5, "y": 263.8}],
+          "strokeWidth": 1.48
+        }
+      ],
+      "annotations": [
+        {"x": 77.80000000000001, "y": 208, "text": "A", "fontSize": 26.5},
+        {"x": 180.3, "y": 208, "text": "B", "fontSize": 26.5},
+        {"x": 284.3, "y": 208, "text": "C", "fontSize": 26.5},
+        {"x": 180.3, "y": 293, "text": "(가)", "fontSize": 33}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 489, "height": 399},
+  "description": "2024-JUN-biology2-Q14-F01 · 순환 반응 경로 · 공통 원 위의 단계와 연결선, 출입하는 가지 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "ring": {"x": 247.3, "y": 200.71, "radius": 124.45},
+      "nodes": [
+        {
+          "id": "X",
+          "x": 1.0905,
+          "y": 0.6237,
+          "width": 154.4,
+          "height": 37.91,
+          "label": {"text": "(다)", "dy": -0.04, "fontSize": 29.646, "dx": 1},
+          "angle": 150.23435,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "Y",
+          "x": -1.1355,
+          "y": 0.6498,
+          "width": 154.4,
+          "height": 37.91,
+          "label": {"text": "(가)", "dy": -0.04, "fontSize": 29.646, "dx": 1},
+          "angle": 29.77951,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "Z",
+          "x": -0.9873,
+          "y": -0.5681,
+          "width": 154.4,
+          "height": 37.91,
+          "label": {"text": "(나)", "dy": -0.04, "fontSize": 29.646, "dx": 1},
+          "angle": -29.91663,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "W",
+          "x": 0.9423,
+          "y": -0.5419,
+          "width": 154.4,
+          "height": 37.91,
+          "label": {"text": "4탄소 화합물", "dy": -0.04, "fontSize": 24.775, "dx": -1},
+          "angle": -150.09727,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "P0",
+          "x": 442.4,
+          "y": 201.35,
+          "width": 75,
+          "height": 23.72,
+          "label": {"text": "㉠,  ㉡", "fontSize": 27.788, "dx": -2},
+          "shape": "text",
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "P1",
+          "x": 247.57,
+          "y": 372.34,
+          "width": 124.09,
+          "height": 25.98,
+          "label": {"text": "㉠,  ㉡,  ㉢", "fontSize": 25.73},
+          "shape": "text",
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "P2",
+          "x": 47.9,
+          "y": 201.36,
+          "width": 75.62,
+          "height": 24,
+          "label": {"text": "㉠,  ㉣", "fontSize": 25.73},
+          "shape": "text",
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "입력",
+          "x": 247.29,
+          "y": 28.02,
+          "width": 154.51,
+          "height": 37.98,
+          "label": {"text": "아세틸 CoA", "fontSize": 23.861, "mathSize": 25.92, "dx": -1},
+          "strokeWidth": 1.14
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "X",
+          "to": "Y",
+          "route": "clockwise",
+          "branches": [{"at": 0.58, "target": "입력", "bend": -6.51, "gap": 0.57, "direction": "in"}]
+        },
+        {
+          "id": "e2",
+          "from": "Y",
+          "to": "Z",
+          "route": "clockwise",
+          "branches": [{"at": 0.23, "target": "P0", "bend": 12.07, "gap": 4.7}]
+        },
+        {
+          "id": "e3",
+          "from": "Z",
+          "to": "W",
+          "route": "clockwise",
+          "branches": [{"at": 0.376, "target": "P1", "bend": 6.12, "gap": 6.61}]
+        },
+        {
+          "id": "e4",
+          "from": "W",
+          "to": "X",
+          "route": "clockwise",
+          "branches": [{"at": 0.23, "target": "P2", "bend": 12.43, "gap": 5.24}]
+        }
+      ],
+      "strokeWidth": 2.49,
+      "headSize": 14.78,
+      "fontSize": 26.31
+    }
+  ]
+}

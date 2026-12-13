@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 606, "height": 447},
+  "description": "2027-CSAT-earth2-Q01-F01 · 예·아니요 판단 분기 · 두 판단과 예·아니요에 따른 세 갈래",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "시작",
+          "x": 220.105,
+          "y": 28.83,
+          "width": 417.63,
+          "height": 39.48,
+          "label": {"text": "변성 광상, 퇴적 광상, 화성 광상", "dy": -0.58, "dx": -1, "fontSize": 24.775}
+        },
+        {
+          "id": "판단1",
+          "x": 220.05,
+          "y": 148.05,
+          "width": 417.22,
+          "height": 110.04,
+          "label": {"text": "기존 광상의 변성 작용으로\n형성되었는가?", "dy": 7.05, "leading": 28.82, "dx": 1, "fontSize": 23.628},
+          "shape": "diamond"
+        },
+        {
+          "id": "A",
+          "x": 541.125,
+          "y": 148.05,
+          "width": 112.17,
+          "height": 35.35,
+          "label": {"text": "A", "dy": 0.13, "fontSize": 28.868}
+        },
+        {
+          "id": "판단2",
+          "x": 220.05,
+          "y": 304.56,
+          "width": 417.22,
+          "height": 110.04,
+          "label": {"text": "풍화 및 퇴적 작용에 의해\n형성되었는가?", "dy": 7.05, "leading": 28.82},
+          "shape": "diamond"
+        },
+        {
+          "id": "B",
+          "x": 541.125,
+          "y": 304.56,
+          "width": 112.17,
+          "height": 35.35,
+          "label": {"text": "B", "dy": -0.87, "fontSize": 26.73}
+        },
+        {
+          "id": "C",
+          "x": 220.05,
+          "y": 421.39,
+          "width": 112.17,
+          "height": 35.35,
+          "label": {"text": "C", "dy": 1.13, "fontSize": 27.799}
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "판단1",
+          "to": "A",
+          "label": {"text": "예", "dx": 0, "dy": -17.54, "fontSize": 22.032, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e2",
+          "from": "판단2",
+          "to": "B",
+          "label": {"text": "예", "dx": 0, "dy": -18.54, "fontSize": 22.032, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {"id": "e3", "from": "시작", "to": "판단1", "route": "yFirst"},
+        {
+          "id": "e4",
+          "from": "판단1",
+          "to": "판단2",
+          "label": {"text": "아니요", "dx": 42.56, "dy": -2, "fontSize": 20.6},
+          "route": "yFirst"
+        },
+        {
+          "id": "e5",
+          "from": "판단2",
+          "to": "C",
+          "label": {"text": "아니요", "dx": 42.56, "dy": -2, "fontSize": 20.6},
+          "route": "yFirst"
+        }
+      ],
+      "strokeWidth": 1.53,
+      "headSize": 16.2,
+      "fontSize": 22.94
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 414, "height": 336},
+  "description": "2025-JUN-physics2-Q08-F01 · 원운동·진자 · 원호와 진자",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "천장",
+          "kind": "ceiling",
+          "x": 191.43,
+          "y": 38.95,
+          "width": 222.18,
+          "height": 29.96,
+          "fill": "#e5e5e5",
+          "strokeWidth": 1.18
+        },
+        {
+          "id": "base",
+          "kind": "floor",
+          "x": 191.195,
+          "y": 248.33,
+          "width": 364.19,
+          "height": 1,
+          "label": {"text": "수평면", "dx": 119.145, "dy": 16.94, "fontSize": 22.84},
+          "strokeWidth": 1.34
+        }
+      ],
+      "annotations": [{"x": 191.1, "y": 306.99, "text": "(가)", "fontSize": 29.12}],
+      "strokeWidth": 0.86,
+      "fontSize": 26.34
+    },
+    {
+      "type": "pendulum",
+      "x": 191.21,
+      "y": 38.99,
+      "length": 189.93,
+      "radius": 11.06,
+      "positions": [
+        {
+          "id": "L",
+          "angle": -36.6,
+          "ghost": true,
+          "dot": 4.38,
+          "caption": {"text": "p", "dx": 0, "dy": -30.05},
+          "strokeWidth": 0.84,
+          "ropeWidth": 1.24,
+          "dash": [3.82, 2.87],
+          "ropeDash": [6.7, 2.42]
+        },
+        {
+          "id": "O",
+          "angle": 0,
+          "dot": 4.4,
+          "caption": {"text": "q", "dx": 18.25, "dy": -24.97},
+          "strokeWidth": 0.94,
+          "ropeWidth": 1.33,
+          "shaded": true
+        },
+        {
+          "id": "R",
+          "angle": 36.6,
+          "ghost": true,
+          "strokeWidth": 0.84,
+          "ropeWidth": 1.24,
+          "dash": [3.82, 2.87],
+          "ropeDash": [6.7, 2.42]
+        }
+      ],
+      "arc": {"from": "L", "to": "R", "strokeWidth": 0.79, "dash": [4.5, 3.31]},
+      "heights": [
+        {
+          "x": -156.49,
+          "from": "L",
+          "to": "O",
+          "label": {"text": "*h*", "dx": -14.77, "dy": -1},
+          "headSize": 11.93,
+          "strokeWidth": 1.2,
+          "extension": 0,
+          "dash": [4.58, 3]
+        }
+      ],
+      "fontSize": 26.41,
+      "strokeWidth": 1.16
+    }
+  ]
+}

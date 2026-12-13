@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 324, "height": 252},
+  "description": "2024-SEP-earth2-Q10-F01 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.8,
+      "fontSize": 26,
+      "orbits": [
+        {
+          "id": "o",
+          "cx": 162.1,
+          "cy": 129,
+          "rx": 150.4,
+          "ry": 113.7,
+          "arrows": [{"angle": 67, "size": 11, "tail": 12, "strokeWidth": 1, "offset": 10}]
+        }
+      ],
+      "bodies": [
+        {
+          "id": "Sun",
+          "at": {"x": 56.8, "y": 129},
+          "kind": "disk",
+          "radius": 9.9,
+          "fill": "#e5e5e5",
+          "strokeWidth": 1.55,
+          "label": "태양",
+          "dx": 0,
+          "dy": -27,
+          "fontSize": 22.5
+        },
+        {"id": "P", "at": {"orbit": "o", "angle": 48.5}, "radius": 5.3, "label": "P", "dx": 10, "dy": -19}
+      ],
+      "guides": [{"from": {"orbit": "o", "angle": 0}, "to": {"orbit": "o", "angle": 180}, "dash": [4, 3], "strokeWidth": 0.8}],
+      "sectors": [
+        {"orbit": "o", "origin": "Sun", "from": 202.6, "to": 225.6, "fill": "#bbb", "strokeWidth": 1.6},
+        {"orbit": "o", "origin": "Sun", "from": 295.3, "to": 303.9, "fill": "#bbb", "strokeWidth": 1.6}
+      ],
+      "annotations": [
+        {"x": 85.3, "y": 180, "text": "A_1", "fontSize": 26},
+        {"x": 233.5, "y": 189, "text": "A_2", "fontSize": 26},
+        {"kind": "line", "x": 48, "y": 169, "x2": 68, "y2": 177, "strokeWidth": 0.85},
+        {"kind": "line", "x": 216, "y": 216, "x2": 230, "y2": 202, "strokeWidth": 0.85}
+      ]
+    }
+  ]
+}

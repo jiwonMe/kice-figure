@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 192, "height": 186},
+  "description": "2027-CSAT-biology1-Q18-F01 · 염색체상 대립유전자 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 95.61,
+      "y": 92.84,
+      "cell": {"rx": 83.49, "strokeWidth": 1.16},
+      "chromosomes": [
+        {
+          "kind": "pair",
+          "id": "1",
+          "x": -32.27,
+          "y": 6.61,
+          "width": 7.22,
+          "separation": 12.25,
+          "upper": 23.07,
+          "lower": 34.01,
+          "centerRadius": 2.89,
+          "centerFill": "#aaa",
+          "loci": [
+            {"at": -0.7187, "left": {"text": "A", "dx": -17.61, "dy": -0.86}, "right": {"text": "A", "dx": 17.22, "dy": -0.36}},
+            {"at": 0.7063, "left": {"text": "B", "dx": -16.89, "dy": 0}, "right": {"text": "b", "dx": 13.74, "dy": 0.15}}
+          ]
+        },
+        {
+          "kind": "pair",
+          "id": "2",
+          "x": 33.99,
+          "y": -11.0,
+          "width": 7.25,
+          "separation": 12.17,
+          "upper": 33.49,
+          "lower": 36.63,
+          "centerRadius": 2.83,
+          "centerFill": "#aaa",
+          "loci": [
+            {"at": -0.6211, "left": {"text": "D", "dx": -16.84, "dy": -0.86}, "right": {"text": "d", "dx": 14.46, "dy": -0.36}},
+            {"at": 0.6143, "left": {"text": "E", "dx": -16.46, "dy": 1.1}, "right": {"text": "e", "dx": 14.12, "dy": 1.06}}
+          ]
+        }
+      ],
+      "strokeWidth": 0.96,
+      "fontSize": 26.6
+    }
+  ]
+}

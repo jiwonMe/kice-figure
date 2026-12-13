@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 330, "height": 222},
+  "description": "2027-JUN-physics1-Q05-F01 · 전자 궤도·전이 화살표 · 연결된 준위와 전이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "energyLevels",
+      "x": 96.1,
+      "y": 13.26,
+      "width": 170.54000000000002,
+      "height": 170.54000000000002,
+      "levels": [
+        {"id": "3", "y": 0.24, "state": {"text": "*n*=3", "dx": 0, "dy": 16}},
+        {"id": "2", "y": 95.04, "state": {"text": "*n*=2", "dx": 0, "dy": 16}},
+        {"id": "1", "y": 151.69, "state": {"text": "*n*=1", "dx": 0, "dy": 16}}
+      ],
+      "transitions": [
+        {
+          "id": "a",
+          "from": "1",
+          "to": "3",
+          "label": {"text": "a", "dx": -14, "dy": -24},
+          "headSize": 12.5,
+          "strokeWidth": 1.52,
+          "photon": {
+            "at": 0.16,
+            "gap": 2.2,
+            "length": 47.9,
+            "label": {"text": "*λ*_a", "dx": -28, "dy": -20},
+            "angle": 180,
+            "amplitude": 2.85,
+            "cycles": 3,
+            "incoming": true
+          },
+          "angle": 90
+        },
+        {
+          "id": "b",
+          "from": "3",
+          "to": "2",
+          "label": {"text": "b", "dx": -15, "dy": -7},
+          "headSize": 12,
+          "strokeWidth": 1.5,
+          "photon": {
+            "at": 0.54,
+            "gap": 7,
+            "length": 48,
+            "label": {"text": "*λ*_b", "dx": -12, "dy": -29},
+            "angle": -30,
+            "amplitude": 3.61,
+            "cycles": 3
+          },
+          "angle": 65.92
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 1.18,
+      "axisWidth": 1.1,
+      "radial": {"start": 0, "sweep": 93.5, "nucleusRadius": 6.93, "caption": {"text": "원자핵", "dx": -50, "dy": -2, "fontSize": 22.8}}
+    }
+  ]
+}

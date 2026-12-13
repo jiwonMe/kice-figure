@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 339, "height": 372},
+  "description": "2024-CSAT-physics1-Q07-F02 · 구간별 직선·운동 그래프 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 148.46,
+      "y": 110.05,
+      "xAxis": {
+        "max": 1.293,
+        "unit": 140.08,
+        "ticks": [
+          {"at": 0.3, "label": {"text": "0.3", "dy": 17.86, "haloWidth": 4.8}, "length": 15},
+          {"at": 0.7, "label": {"text": "0.7", "dy": 17.86, "haloWidth": 4.8}, "length": 15}
+        ],
+        "title": {"text": "*t*(s)", "dx": -21.89, "dy": 23.4}
+      },
+      "yAxis": {
+        "max": 5.17,
+        "unit": 19.34,
+        "min": -2.56,
+        "ticks": [
+          {"at": 3, "label": {"text": "3", "dx": -11.41}, "length": 0},
+          {"at": -2, "label": {"text": "−2", "dx": -21.54}, "length": 0}
+        ],
+        "title": {"text": "속도 (m/s)", "dx": -66.62, "dy": 14.04, "fontSize": 23.6, "mathSize": 26.62}
+      },
+      "series": [
+        {
+          "id": "v",
+          "kind": "curve",
+          "knots": [
+            {"x": 0, "y": 3},
+            {"x": 0.3, "y": 3, "out": {"x": 0.205, "y": 0}},
+            {"x": 0.7, "y": -2, "in": {"x": -0.207, "y": 0}},
+            {"x": 1.04, "y": -2}
+          ],
+          "strokeWidth": 2.55
+        }
+      ],
+      "origin": {"text": "0", "dx": -11.63, "dy": 1},
+      "grid": {"left": 0.3, "right": 0.7, "bottom": -8.76, "top": 3, "rows": [], "columns": [0.3], "strokeWidth": 0.94},
+      "annotations": [
+        {"kind": "line", "x": 98.056, "y": 38.68, "x2": 98.056, "y2": 169.3, "dash": [4.4, 3], "strokeWidth": 0.93},
+        {"kind": "line", "x": 0, "y": 38.68, "x2": 98.056, "y2": 38.68, "dash": [4.4, 3], "strokeWidth": 0.93}
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    },
+    {
+      "type": "signalPlot",
+      "x": 148.46,
+      "y": 279.51,
+      "xAxis": {
+        "max": 1.282,
+        "unit": 140.08,
+        "ticks": [
+          {"at": 0.3, "label": {"text": "0.3", "dy": 17.86, "haloWidth": 4.8}, "length": 15},
+          {"at": 0.7, "label": {"text": "0.7", "dy": 17.86, "haloWidth": 4.8}, "length": 15}
+        ],
+        "title": {"text": "*t*(s)", "dx": -20.4, "dy": 23.07}
+      },
+      "yAxis": {"max": 101.38, "unit": 1, "title": {"text": "힘의 크기", "dx": -56.3, "dy": 12.91, "fontSize": 23.4}},
+      "series": [
+        {
+          "id": "F",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.3, "y": 0, "out": {"x": 0.175, "y": 0}},
+            {"x": 0.5, "y": 71.27, "in": {"x": -0.079, "y": 0}, "out": {"x": 0.078, "y": 0}},
+            {"x": 0.7, "y": 0, "in": {"x": -0.163, "y": 0}}
+          ],
+          "strokeWidth": 2.6,
+          "label": {"text": "10 N· s", "dx": 68, "dy": -27.14, "fontSize": 26.46, "leader": true},
+          "labelAt": 0.753,
+          "fill": "#e5e5e5"
+        }
+      ],
+      "origin": {"text": "0", "dx": -11.13, "dy": 11.61},
+      "annotations": [
+        {"x": -26.6, "y": -61.46, "text": "(N)", "fontSize": 26.72},
+        {"x": 82.21, "y": 64.57, "text": "(나)", "fontSize": 29.55}
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

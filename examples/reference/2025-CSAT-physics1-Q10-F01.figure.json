@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 261, "height": 342},
+  "description": "2025-CSAT-physics1-Q10-F01 · 직선·구간 경로와 운동 표지 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 9.71,
+      "y": 268.54,
+      "length": 251.29,
+      "size": 42.8,
+      "bodies": [
+        {
+          "id": "A",
+          "at": 58.38,
+          "height": 35.92,
+          "label": {"text": "4*m*"},
+          "title": {"text": "A", "dx": 0, "dy": -32.7},
+          "arrow": {"length": 25.3, "label": {"text": "4*v*"}, "gap": 3.8, "offset": 1.79, "headSize": 9, "strokeWidth": 1.2}
+        },
+        {"id": "B", "at": 144.39, "height": 35.92, "title": {"text": "B", "dx": 0, "dy": -32.7}}
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 0.95,
+      "caption": {"text": "(가)", "dx": 56.945, "dy": 47.76, "fontSize": 27.8},
+      "annotations": [{"x": 190.01, "y": -44.09, "text": "정지", "fontSize": 22.8}]
+    }
+  ]
+}

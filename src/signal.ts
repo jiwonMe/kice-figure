@@ -1,0 +1,76 @@
+import {axisBreak} from "./state.js";
+import {signalLayout} from "./signal-geometry.js";
+import type {SignalPlotMark} from "./signal-types.js";
+import {DiagramPainter} from "./diagram.js";
+import {drawGrid} from "./diagram-grid.js";
+import {diagramGuide} from "./diagram-guides.js";
+import {offsetLabel} from "./diagram-label.js";
+import {polyline} from "./projected.js";
+
+export function signalPlot(m: SignalPlotMark) {
+  const {fs, axes, rect, bands, traces, project, origin, y0, guides} = signalLayout(m);
+  const p = new DiagramPainter(m.strokeWidth ?? 2.55);
+  for (const {band, x, y, width, height} of bands) p.rect(x, y, width, height, 0, band.fill ?? "#dadada");
+  for (const {series: s, branches, transform} of traces)
+    if (s.fill) {
+      const y = transform.y.position(s.baseline ?? transform.y0);
+      for (const {d, points} of branches)
+        p.path(d + "L" + [points.at(-1)!.x, y] + "L" + [points[0].x, y] + "Z", 0, s.fill);
+    }
+  drawGrid(p, m.grid, project);
+  if (m.frame) p.rect(rect.x, rect.y, rect.width, rect.height, m.xAxis.strokeWidth ?? 1.08);
+  for (const {points} of traces) {
+    for (const [i, {knot: k, point, footX, footY}] of points.entries()) {
+      if (i && k.breakBefore && k.breakDash)
+        p.path(polyline(points[i - 1].point, point), k.breakWidth ?? 0.92, undefined, "black", undefined, k.breakDash);
+      for (const [q, foot, h] of [
+        [k.xGuide, footX, true],
+        [k.yGuide, footY, false],
+      ] as const) {
+        if (!q) continue;
+        p.path(polyline(point, foot), q.strokeWidth ?? 0.91, undefined, "black", undefined, q.dash ?? [4.5, 3]);
+        offsetLabel(p, q.label, foot, fs, h ? 0 : -fs * 0.74, h ? fs * 0.76 : 0);
+      }
+    }
+  }
+  for (const {axis: a, horizontal: h, source, tip, ticks, at, sign, aux} of axes) {
+    if (a.hidden) continue;
+    const width = a.strokeWidth ?? 1.08,
+      head = a.headSize ?? fs * 0.56;
+    if (a.arrow ?? (!m.frame && !aux)) p.arrow(source, tip, width, head, head * 0.63);
+    else if (!m.frame || ("offset" in a && a.offset)) p.path(polyline(source, tip), width);
+    if (a.breakAt !== undefined) axisBreak(p, at(a.breakAt), h, a.breakSize ?? fs * 0.47, width, a.breakStyle);
+    for (const {tick: t, point: q, mirror} of ticks) {
+      const length = t.length ?? a.tickLength ?? fs * 0.36;
+      const start = t.side === "positive" ? 0 : t.side === "negative" ? -length : -length / 2;
+      const draw = (point: typeof q, direction: number) => {
+        const pt = (u: number) => ({x: point.x + (h ? 0 : u * direction), y: point.y + (h ? -u * direction : 0)});
+        if (length) p.path(polyline(pt(start), pt(start + length)), a.tickWidth ?? 0.98);
+      };
+      draw(q, 1);
+      if (mirror) draw(mirror, -1);
+      offsetLabel(p, t.label, q, fs, h ? 0 : -sign * fs * 0.77, h ? sign * fs * 0.71 : 0);
+    }
+    offsetLabel(p, a.title, tip, fs, h ? -fs * 0.62 : -sign * fs * 0.87, h ? sign * fs * 0.82 : fs * 0.43);
+  }
+  offsetLabel(p, m.origin, origin, fs, -fs * 0.54, fs * 0.64);
+  for (const {guide, a, b} of guides) diagramGuide(p, guide, a, b, fs);
+  for (const {series: s, points, d, label, steps} of traces) {
+    if (s.kind !== "curve" || !s.markersOnly)
+      p.path(d, s.strokeWidth ?? p.strokeWidth, undefined, s.stroke ?? "black", "butt", s.dash);
+    for (const {point: q, knot: k} of points) {
+      const radius = k.dot ?? (s.kind === "curve" ? s.dot : 0) ?? 0;
+      if (radius) p.circle(q.x, q.y, radius, 0, s.stroke ?? "black");
+      offsetLabel(p, k.label, q, fs, 0, -fs * 0.74);
+    }
+    if (steps)
+      for (const {item, mid} of steps.intervals) {
+        offsetLabel(p, item.label, project(mid.x, mid.y), fs, 0, -fs * 0.74);
+        offsetLabel(p, item.tick, project(item.end, y0), fs, 0, fs * 0.71);
+      }
+    offsetLabel(p, s.label, label, fs, fs * 0.6, 0);
+  }
+  for (const {band, center} of bands) offsetLabel(p, band.label, center, fs);
+  p.annotate(m.annotations, 1);
+  return p.group(m);
+}

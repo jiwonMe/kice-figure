@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 255, "height": 363},
+  "description": "2027-CSAT-chem2-Q03-F02 · 단위 세포·점유 · (나) 단위 세포의 윤곽과 정육면체 A에 포함된 금속 M 원자의 위치를 구로 표시한 모형.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "crystalCell",
+      "x": 45.08,
+      "y": 142.65,
+      "a": {"x": 52.91, "y": 21.35},
+      "b": {"x": 0, "y": 92.22},
+      "c": {"x": 79.56, "y": -14.12},
+      "sites": [{"at": [[0,0,0],[1,0,1],[1,1,0],[0,1,1]], "radius": 10.78, "tone": "light", "strokeWidth": 0.99}],
+      "dimensions": [
+        {
+          "from": [0,-1,2],
+          "to": [0,1,2],
+          "offset": -15.35,
+          "extension": 12.22,
+          "gap": 3.66,
+          "strokeWidth": 0.88,
+          "headSize": 11.4,
+          "label": {"text": "*a*", "dx": 11.95, "dy": 0, "fontSize": 28.196}
+        },
+        {
+          "from": [0,1,0],
+          "to": [1,1,0],
+          "offset": 22.21,
+          "extension": 8.5,
+          "gap": 11.34,
+          "strokeWidth": 0.88,
+          "headSize": 11.21,
+          "label": {"text": "\\frac{*a*}{2}", "dx": 5, "dy": 25.43, "fontSize": 27.132}
+        }
+      ],
+      "labels": [
+        {"at": [0,0.391,0.14], "text": "A", "dx": -37.88, "dy": -9.88, "leader": true, "fontSize": 28.728},
+        {"at": [0,-0.31,0.14], "text": "B", "dx": -37.48, "dy": -13.7, "leader": true, "fontSize": 27.93},
+        {"at": [0.5,1,0.62], "text": "(나)", "dx": 2, "dy": 102.1, "fontSize": 30.888}
+      ],
+      "sections": [
+        {"points": [[0,-1,0],[0,-1,2]], "strokeWidth": 0.81},
+        {"points": [[0,-1,2],[0,1,2]], "strokeWidth": 0.81},
+        {"points": [[0,1,2],[0,1,1.664]], "strokeWidth": 0.81},
+        {"points": [[0,-1,0],[0,0,0]], "strokeWidth": 0.81}
+      ],
+      "strokeWidth": 0.92,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88
+    }
+  ]
+}

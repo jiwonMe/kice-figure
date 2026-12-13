@@ -1,0 +1,96 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 513, "height": 417},
+  "description": "2023-CSAT-physics2-Q18-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 201.9,
+      "y": 369.8,
+      "unit": 107.7,
+      "points": [
+        {"id": "O", "x": 0, "y": 0, "kind": "dot", "radius": 4.45, "label": "O", "dx": -14, "dy": 18},
+        {"id": "P", "x": 0, "y": 1, "kind": "dot", "radius": 4.45, "label": "P", "dx": -14, "dy": 18},
+        {"id": "Q", "x": 2, "y": 0, "kind": "dot", "radius": 4.45, "label": "Q", "dx": -16, "dy": 16},
+        {
+          "id": "B",
+          "x": -1,
+          "y": 0,
+          "radius": 9.7,
+          "label": "도선 B",
+          "dx": -45,
+          "dy": 19,
+          "strokeWidth": 2.4,
+          "second": {"label": "2*I*_0", "dx": -27, "dy": -22}
+        },
+        {
+          "id": "C",
+          "x": 1,
+          "y": 0,
+          "radius": 9.7,
+          "label": "도선 C",
+          "dx": -44,
+          "dy": 19,
+          "strokeWidth": 2.4,
+          "second": {"label": "*I*_0", "dx": -18, "dy": -22}
+        }
+      ],
+      "xAxis": {"min": -1.786444, "max": 2.791086},
+      "yAxis": {"min": -0.354689, "max": 3.346332},
+      "guides": [
+        {
+          "from": {"x": 1, "y": 1.17},
+          "to": {"x": 2, "y": 1.17},
+          "label": "*d*",
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "baseline": -126,
+          "axis": "x",
+          "extension": 0,
+          "headSize": 11
+        },
+        {
+          "from": {"x": 2.175, "y": 0},
+          "to": {"x": 2.175, "y": 1},
+          "label": "*d*",
+          "dx": -2,
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "baseline": 234.3,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 11
+        }
+      ],
+      "grid": {
+        "left": -1.79,
+        "right": 2.66,
+        "bottom": -0.33,
+        "top": 3.21,
+        "rows": [1, 2.992],
+        "columns": [-1, 1, 2],
+        "strokeWidth": 0.81,
+        "dash": [4.5, 3]
+      },
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "A",
+          "from": {"x": -1.79, "y": 1.995},
+          "to": {"x": 2.66, "y": 1.995},
+          "thickness": 8,
+          "label": "도선 A",
+          "dx": -201,
+          "dy": 21,
+          "surface": "metal"
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": -152.9, "y": -241.8, "text": "*I*_A", "fontSize": 26.5}]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 459, "height": 501},
+  "description": "2023-CSAT-earth2-Q09-F01 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.4,
+      "fontSize": 26,
+      "orbits": [
+        {"id": "o", "cx": 218.8, "cy": 219.7, "rx": 208.1, "strokeWidth": 1.5, "dash": [12, 3, 3, 3]},
+        {"id": "b", "cx": 218.8, "cy": 219.7, "rx": 104.1, "strokeWidth": 1.5},
+        {"id": "a", "cx": 166.7, "cy": 219.7, "rx": 104.1, "ry": 90.5, "dash": [6, 3]},
+        {"id": "e", "cx": 218.8, "cy": 219.7, "rx": 10.5, "strokeWidth": 1.5}
+      ],
+      "bodies": [
+        {"id": "A", "at": {"orbit": "a", "angle": 180}, "radius": 4.2, "label": "A", "dx": -16, "dy": -13},
+        {"id": "B", "at": {"orbit": "b", "angle": 0}, "radius": 4.2, "label": "B", "dx": 13, "dy": -13},
+        {"id": "C", "at": {"orbit": "o", "angle": 0}, "radius": 4.2, "label": "C", "dx": 13, "dy": -13},
+        {
+          "id": "Sun",
+          "at": {"orbit": "o", "angle": "center"},
+          "radius": 4.4,
+          "label": "태양",
+          "dx": -33,
+          "dy": -28,
+          "fontSize": 23,
+          "leader": true
+        },
+        {
+          "id": "Earth",
+          "at": {"orbit": "e", "angle": 180},
+          "kind": "disk",
+          "radius": 4.3,
+          "fill": "#888",
+          "strokeWidth": 0.8,
+          "label": "지구",
+          "dx": -33,
+          "dy": 30,
+          "fontSize": 22.5,
+          "leader": true
+        }
+      ],
+      "guides": [
+        {"from": {"orbit": "o", "angle": 0}, "to": {"orbit": "o", "angle": 180}, "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": {"orbit": "o", "angle": "center"}, "to": {"orbit": "o", "angle": 90}, "strokeWidth": 0.8},
+        {
+          "from": {"orbit": "o", "angle": 180},
+          "to": "A",
+          "strokeWidth": 1.1,
+          "label": "5AU",
+          "fontSize": 25,
+          "dy": 28,
+          "kind": "dimension",
+          "baseline": 449.1,
+          "extension": 9,
+          "headSize": 13
+        },
+        {
+          "from": "A",
+          "to": "Sun",
+          "strokeWidth": 1.1,
+          "label": "15AU",
+          "fontSize": 25,
+          "dy": 28,
+          "kind": "dimension",
+          "baseline": 449.1,
+          "extension": 9,
+          "headSize": 13
+        },
+        {
+          "from": "Sun",
+          "to": {"orbit": "a", "angle": 0},
+          "strokeWidth": 1.1,
+          "label": "5AU",
+          "fontSize": 25,
+          "dy": 28,
+          "kind": "dimension",
+          "baseline": 449.1,
+          "extension": 9,
+          "headSize": 13
+        },
+        {
+          "from": {"orbit": "a", "angle": 0},
+          "to": "B",
+          "strokeWidth": 1.1,
+          "label": "5AU",
+          "fontSize": 25,
+          "dy": 28,
+          "kind": "dimension",
+          "baseline": 449.1,
+          "extension": 9,
+          "headSize": 13
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "strokeWidth": 1.1,
+          "label": "10AU",
+          "fontSize": 25,
+          "dy": 28,
+          "kind": "dimension",
+          "baseline": 449.1,
+          "extension": 9,
+          "headSize": 13
+        }
+      ]
+    }
+  ]
+}

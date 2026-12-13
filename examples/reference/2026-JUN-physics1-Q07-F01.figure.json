@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 270, "height": 303},
+  "description": "2026-JUN-physics1-Q07-F01 · 에너지 준위·전이 · 연결된 준위와 전이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "energyLevels",
+      "x": 79.4,
+      "y": 10.4,
+      "width": 116.3,
+      "height": 284.4,
+      "levels": [
+        {
+          "id": "5",
+          "y": 70.6,
+          "energy": {"text": "−0.54", "dx": -38, "dy": 0, "fontSize": 28.1},
+          "n": 5,
+          "state": {"text": "*n* = 5", "dx": 35.7, "dy": -1, "fontSize": 26.8}
+        },
+        {
+          "id": "4",
+          "y": 96.3,
+          "energy": {"text": "−0.85", "dx": -38, "dy": 0, "fontSize": 28.1},
+          "n": 4,
+          "state": {"text": "*n* = 4", "dx": 35.7, "dy": -1, "fontSize": 26.8}
+        },
+        {
+          "id": "3",
+          "y": 144.85,
+          "energy": {"text": "㉠", "dx": -38, "dy": 0, "fontSize": 28.1, "box": {"width": 62.4, "height": 36.3}},
+          "n": 3,
+          "state": {"text": "*n* = 3", "dx": 35.7, "dy": -1, "fontSize": 26.8}
+        },
+        {
+          "id": "2",
+          "y": 271,
+          "energy": {"text": "−3.40", "dx": -38, "dy": 0, "fontSize": 28.1},
+          "n": 2,
+          "state": {"text": "*n* = 2", "dx": 35.7, "dy": -1, "fontSize": 26.8}
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 2.65,
+      "title": {"text": "에너지\n(eV)", "dx": -40, "dy": 24.7, "fontSize": 23.3},
+      "axisWidth": 1.1
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 234, "height": 165},
+  "description": "2023-SEP-physics1-Q02-F05 · 막대자석과 자기력선",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldLines",
+      "x": 116.15,
+      "y": 81.29,
+      "lines": [
+        {
+          "id": "L1",
+          "from": {"pole": "first", "at": -0.53},
+          "to": {"edge": "top", "at": -0.227},
+          "out": {"x": 11, "y": -15},
+          "in": {"x": 0, "y": 17},
+          "at": 0.45,
+          "mirror": "both"
+        },
+        {
+          "id": "L2",
+          "from": {"pole": "first", "at": -0.26},
+          "to": {"edge": "top", "at": -0.105},
+          "out": {"x": 22, "y": -9},
+          "in": {"x": 0, "y": 27},
+          "at": 0.44,
+          "mirror": "both"
+        },
+        {
+          "id": "L3",
+          "from": {"pole": "first", "at": -0.088},
+          "to": {"edge": "top", "at": -0.02},
+          "out": {"x": 35, "y": -4},
+          "in": {"x": -2, "y": 55},
+          "at": 0.285,
+          "mirror": "both"
+        },
+        {
+          "id": "L4",
+          "from": {"pole": "first", "side": "top", "at": 0.8823529411764706},
+          "to": {"edge": "top", "at": -0.406},
+          "out": {"x": 0, "y": -11},
+          "in": {"x": 3, "y": 10},
+          "at": 0.59,
+          "mirror": "both"
+        },
+        {
+          "id": "L5",
+          "from": {"pole": "first", "side": "top", "at": 0.5},
+          "to": {"edge": "top", "at": -0.65},
+          "out": {"x": -3.5, "y": -14},
+          "in": {"x": 7, "y": 9},
+          "at": 0.62,
+          "mirror": "both"
+        },
+        {
+          "id": "L6",
+          "from": {"pole": "first", "side": "top", "at": 0.14705882352941177},
+          "to": {"edge": "left", "at": -0.86},
+          "out": {"x": -10, "y": -15},
+          "in": {"x": 14, "y": 0.6},
+          "at": 0.53,
+          "mirror": "both"
+        },
+        {
+          "id": "L7",
+          "from": {"pole": "first", "side": "top", "at": -0.5588235294117647},
+          "to": {"edge": "left", "at": -0.555},
+          "out": {"x": -5, "y": -2},
+          "in": {"x": 5, "y": 0},
+          "at": 0.53,
+          "mirror": "both"
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 1.08,
+      "poleStrokeWidth": 1.19,
+      "headSize": 11.4,
+      "shape": "bar",
+      "length": 203.84,
+      "span": 135.94,
+      "gap": 67.96,
+      "poleWidth": 67.92,
+      "first": {"label": {"text": "a", "dx": 13}},
+      "second": {"label": {"text": "b", "dx": -13}}
+    }
+  ]
+}

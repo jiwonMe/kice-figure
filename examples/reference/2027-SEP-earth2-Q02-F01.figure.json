@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 537, "height": 393},
+  "description": "2027-SEP-earth2-Q02-F01 · 예·아니요 판단 분기 · 두 판단과 예·아니요에 따른 세 갈래",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "시작",
+          "x": 198.47,
+          "y": 30.48,
+          "width": 242.16,
+          "height": 38.34,
+          "label": {"text": "고령토, 석영, 텅스텐", "dy": -1.58, "dx": 1, "fontSize": 24.316}
+        },
+        {
+          "id": "판단1",
+          "x": 198.53,
+          "y": 132.51,
+          "width": 373.31,
+          "height": 89.29,
+          "label": {"text": "금속 광물 자원인가?", "dy": -0.27, "leading": 28.82, "fontSize": 24.775},
+          "shape": "diamond"
+        },
+        {
+          "id": "A",
+          "x": 478.525,
+          "y": 132.51,
+          "width": 93.69,
+          "height": 38.42,
+          "label": {"text": "A", "dy": 0.13, "fontSize": 28.868}
+        },
+        {
+          "id": "판단2",
+          "x": 198.53,
+          "y": 260.52,
+          "width": 373.31,
+          "height": 89.29,
+          "label": {"text": "도자기의 주원료로\n사용되는가?", "dy": 4.73, "leading": 28.82, "fontSize": 23.628},
+          "shape": "diamond"
+        },
+        {
+          "id": "B",
+          "x": 478.525,
+          "y": 260.52,
+          "width": 93.69,
+          "height": 38.42,
+          "label": {"text": "B", "dy": -0.87, "fontSize": 28.334}
+        },
+        {
+          "id": "C",
+          "x": 198.53,
+          "y": 362.69,
+          "width": 93.69,
+          "height": 38.42,
+          "label": {"text": "C", "dy": 0.13, "fontSize": 28.334}
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "판단1",
+          "to": "A",
+          "label": {"text": "예", "dx": -5, "dy": -15.6, "fontSize": 22.032, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e2",
+          "from": "판단2",
+          "to": "B",
+          "label": {"text": "예", "dx": -5, "dy": -15.6, "fontSize": 21.624, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {"id": "e3", "from": "시작", "to": "판단1", "route": "yFirst"},
+        {
+          "id": "e4",
+          "from": "판단1",
+          "to": "판단2",
+          "label": {"text": "아니요", "dx": 42.56, "dy": -2, "fontSize": 20.6},
+          "route": "yFirst"
+        },
+        {
+          "id": "e5",
+          "from": "판단2",
+          "to": "C",
+          "label": {"text": "아니요", "dx": 42.56, "dy": -2, "fontSize": 20.6},
+          "route": "yFirst"
+        }
+      ],
+      "strokeWidth": 1.43,
+      "headSize": 14.51,
+      "fontSize": 22.94
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 279, "height": 300},
+  "description": "2024-SEP-physics1-Q12-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 50.5,
+      "y": 256.9,
+      "unit": 36.13,
+      "points": [
+        {"id": "a", "x": 3, "y": 2, "kind": "dot", "radius": 3.85, "label": "a", "dx": 0, "dy": -14, "haloWidth": 4},
+        {"id": "b", "x": 3, "y": 4, "kind": "dot", "radius": 3.85, "label": "b", "dx": 0, "dy": -16},
+        {"id": "c", "x": 1, "y": 4, "kind": "dot", "radius": 3.85, "label": "c", "dx": 0, "dy": -16}
+      ],
+      "xAxis": {
+        "min": -0.797122,
+        "max": 6.011625,
+        "ticks": [
+          {"at": 0, "label": "0", "dx": -17, "dy": 18, "length": 0},
+          {"at": 1, "label": "*d*", "dx": 0, "dy": 19, "length": 0},
+          {"at": 3, "label": "3*d*", "dx": 0, "dy": 19, "length": 0}
+        ]
+      },
+      "yAxis": {
+        "min": -0.916136,
+        "max": 6.825353,
+        "ticks": [
+          {"at": 2, "label": "2*d*", "dx": -24, "dy": 0, "length": 0},
+          {"at": 4, "label": "4*d*", "dx": -24, "dy": 0, "length": 0}
+        ]
+      },
+      "guides": [
+        {"from": {"x": 1, "y": 0}, "to": "c", "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": 3, "y": 0}, "to": "b", "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": 0, "y": 2}, "to": "a", "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": 0, "y": 4}, "to": "b", "strokeWidth": 0.95, "dash": [4.5, 3]}
+      ],
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "P",
+          "from": {"x": -0.796, "y": 0},
+          "to": {"x": 5.455, "y": 0},
+          "thickness": 5,
+          "label": "P",
+          "dx": 80,
+          "dy": 18,
+          "current": {"at": 0.84, "offset": 12, "length": 46, "label": "2*I*_0", "dx": 4, "dy": -21, "reverse": true}
+        },
+        {
+          "kind": "straight",
+          "id": "Q",
+          "from": {"x": 0, "y": -0.93},
+          "to": {"x": 0, "y": 6.252},
+          "thickness": 5,
+          "label": "Q",
+          "dx": -17,
+          "dy": -104
+        },
+        {
+          "kind": "loop",
+          "id": "R",
+          "center": {"x": 3, "y": 2},
+          "radius": 0.692,
+          "thickness": 5,
+          "label": "R",
+          "dx": 35,
+          "dy": -27
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": 22.5, "y": -199.9, "text": "3*I*_0", "fontSize": 26.5}]
+    }
+  ]
+}

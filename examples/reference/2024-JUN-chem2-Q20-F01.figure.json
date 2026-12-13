@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 600, "height": 306},
+  "description": "2024-JUN-chem2-Q20-F01 · 꼭지로 연결한 복수 용기 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "round",
+          "x": 10.4,
+          "y": 60.0,
+          "width": 177.2,
+          "chambers": [{"text": "C(*g*)\n9*w* g\n1 L", "dy": 2, "lineHeight": 38}],
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 251.4,
+          "y": 60.6,
+          "width": 338.2,
+          "height": 176.2,
+          "chambers": [
+            {"text": "진공\n1 L", "dy": 3, "fontSize": 26, "lineHeight": 34},
+            {"text": "C(*g*)\n*w* g\n1 L", "dx": 3, "dy": 2, "lineHeight": 38}
+          ],
+          "axis": "x",
+          "dividers": [
+            {
+              "kind": "piston",
+              "at": 0.5,
+              "thickness": 10,
+              "lock": "start",
+              "label": {"text": "피스톤", "along": 0.27, "dx": 79, "dy": -79}
+            }
+          ],
+          "id": "B"
+        }
+      ],
+      "callouts": [
+        {"x": 420, "y": 35, "text": "고정 장치", "fontSize": 22.6, "targets": [{"vessel": "B", "divider": 0, "along": 0}]},
+        {"x": 98, "y": 281, "text": "강철 용기 (가)", "fontSize": 22.6, "targets": [{"vessel": "A", "x": 0.525, "y": 0.95}]},
+        {"x": 328, "y": 281, "text": "실린더 (나)", "fontSize": 22.6, "targets": [{"vessel": "B", "x": 0.255, "y": 0.95}]},
+        {"x": 511, "y": 281, "text": "실린더 (다)", "fontSize": 22.6, "targets": [{"vessel": "B", "x": 0.741, "y": 0.95}]}
+      ],
+      "links": [{"kind": "valve", "from": "A", "to": "B", "width": 10.5, "labelGap": 56, "strokeWidth": 2.4, "label": "꼭지"}]
+    }
+  ]
+}

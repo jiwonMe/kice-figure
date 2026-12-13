@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 270, "height": 279},
+  "description": "2023-SEP-biology2-Q09-F01 · 순환 반응 경로 · 공통 원 위의 단계와 연결선, 출입하는 가지 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "ring": {"x": 133.61, "y": 159.79, "radius": 93.86},
+      "nodes": [
+        {
+          "id": "X",
+          "x": 0.3197,
+          "y": 0.1491,
+          "width": 70.66,
+          "height": 33.05,
+          "label": {"text": "X", "dy": 0.96, "fontSize": 26.255},
+          "angle": 155.00532,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "Y",
+          "x": -0.0897,
+          "y": 0.0417,
+          "width": 70.66,
+          "height": 33.05,
+          "label": {"text": "Y", "dy": 0.96, "fontSize": 26.52},
+          "angle": 24.92239,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "Z",
+          "x": -0.0018,
+          "y": -5.33,
+          "width": 70.66,
+          "height": 33.05,
+          "label": {"text": "Z", "dy": 0.96, "fontSize": 26.255},
+          "angle": -89.98058,
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "위",
+          "x": 109.44,
+          "y": 26.47,
+          "width": 40.38,
+          "height": 22.65,
+          "label": {"text": "CO_2", "fontSize": 26.967, "dx": 1},
+          "shape": "text",
+          "strokeWidth": 1.14
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "X",
+          "to": "Y",
+          "route": "clockwise",
+          "branches": [{"at": 0.49, "target": "위", "bend": -4.14, "gap": 1.13, "direction": "in", "headSize": 11.95, "strokeWidth": 1.44}]
+        },
+        {"id": "e2", "from": "Y", "to": "Z", "route": "clockwise"},
+        {
+          "id": "e3",
+          "from": "Z",
+          "to": "X",
+          "label": {"text": "Ⅰ", "dx": -13.09, "dy": 10.44, "fontSize": 25.686},
+          "route": "clockwise"
+        }
+      ],
+      "strokeWidth": 1.58,
+      "headSize": 11.96,
+      "fontSize": 26.31
+    }
+  ]
+}

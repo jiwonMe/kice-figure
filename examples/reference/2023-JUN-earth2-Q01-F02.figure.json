@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 384, "height": 318},
+  "description": "2023-JUN-earth2-Q01-F02 · 구성비 원·도넛 그래프 · 중심각과 층의 경계를 공유",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "radialDiagram",
+      "x": 214.55,
+      "y": 153.92,
+      "radius": 113.97,
+      "bands": [
+        {
+          "slices": [
+            {
+              "value": 79.3,
+              "label": {
+                "text": "석회석",
+                "dx": 7.8894,
+                "dy": -18.114,
+                "percent": "below",
+                "fontSize": 23.47,
+                "mathSize": 28.38,
+                "haloWidth": 4.92,
+                "leading": 31.28
+              },
+              "fill": "#e5e5e5"
+            },
+            {
+              "value": 18.1,
+              "label": {
+                "text": "규석",
+                "dx": -17.304,
+                "dy": -13.862,
+                "percent": "below",
+                "fontSize": 23.47,
+                "mathSize": 28.38,
+                "haloWidth": 4.92,
+                "leading": 31.28
+              },
+              "pattern": {"kind": "hatch", "spacing": 6.499, "size": 1.27, "angle": 45, "phase": -0.52}
+            },
+            {
+              "value": 0.7,
+              "label": {
+                "text": "고령토",
+                "dx": -110.5944,
+                "dy": -19.829,
+                "percent": "inline",
+                "fontSize": 23.47,
+                "mathSize": 28.38,
+                "depth": 0.95,
+                "elbow": 24.5,
+                "leader": true
+              },
+              "fill": "#a2a2a2"
+            },
+            {
+              "value": 1.9,
+              "label": {
+                "text": "기타",
+                "dx": 97.5389,
+                "dy": -20.201,
+                "percent": "inline",
+                "fontSize": 23.47,
+                "mathSize": 28.38,
+                "depth": 0.95,
+                "elbow": 19,
+                "leader": true
+              },
+              "fill": "white"
+            }
+          ]
+        }
+      ],
+      "caption": {"text": "(총 매장량: 166억 7천6백만 톤)", "dx": 0, "dy": 28.79, "fontSize": 22.846},
+      "strokeWidth": 1.38,
+      "fontSize": 22.79
+    }
+  ]
+}

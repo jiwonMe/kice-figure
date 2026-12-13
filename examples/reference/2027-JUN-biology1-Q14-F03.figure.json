@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 186, "height": 186},
+  "description": "2027-JUN-biology1-Q14-F03 · 염색체상 대립유전자 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 92.154,
+      "y": 93.183,
+      "cell": {"rx": 82.465, "strokeWidth": 1.2},
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 8.41,
+          "fill": "#d3d3d3",
+          "x": 7.226,
+          "y": -36.433,
+          "arms": [
+            {"x": 32.66, "y": -3.32, "bend": 0.83, "band": {"at": 0.77, "width": 3.62}},
+            {"x": 29.76, "y": 12.3, "bend": 1.14, "band": {"at": 0.77, "width": 3.62}},
+            {"x": -28.53, "y": -16.06, "bend": 0.35},
+            {"x": -32.47, "y": 5.54, "bend": 0.45}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.8594,
+          "strokeWidth": 0.96,
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 2.5,
+          "fill": "#4f4f4f",
+          "x": -37.284,
+          "y": 5.187,
+          "arms": [{"x": 1.57, "y": -8.21}, {"x": -7.73, "y": 5.57}, {"x": 9.15, "y": -5.8}, {"x": -3.32, "y": 8.61}],
+          "neck": 0.27,
+          "centerRadius": 1.18,
+          "strokeWidth": 0.83,
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 6.14,
+          "fill": "white",
+          "x": 18.996,
+          "y": 35.027,
+          "arms": [
+            {
+              "x": -21.61,
+              "y": 3.14,
+              "bend": -0.92,
+              "band": {"at": 0.75, "width": 3.02, "label": {"text": "A", "dx": -4.5933, "dy": -15.3522}}
+            },
+            {"x": -15.58, "y": 14.65, "bend": -0.29, "band": {"at": 0.75, "width": 3.02}},
+            {"x": 23.57, "y": -0.83, "bend": 0.96},
+            {"x": 15.52, "y": -17.19, "bend": 0.85}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.0876,
+          "strokeWidth": 0.96,
+          "id": "C3"
+        }
+      ],
+      "strokeWidth": 0.94,
+      "fontSize": 26.6
+    }
+  ]
+}

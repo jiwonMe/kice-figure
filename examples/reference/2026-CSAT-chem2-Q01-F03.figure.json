@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 225, "height": 276},
+  "description": "2026-CSAT-chem2-Q01-F03 · 반투막·양쪽 액면 · 양쪽 액면과 높이 차",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "manometer",
+      "x": 0,
+      "y": 0,
+      "tubes": [
+        {
+          "id": "U",
+          "x": 96.845,
+          "y": 151.49,
+          "span": 85.67,
+          "drop": 42.48,
+          "bore": 24.5,
+          "left": {"height": 111.98, "level": 22.71, "end": "rim", "surface": "white"},
+          "right": {"height": 111.98, "level": 52.43, "end": "rim", "surface": "white"},
+          "membrane": 3.31,
+          "label": {"text": "반투막", "dx": -22.83, "dy": 41.28, "fontSize": 23.61},
+          "fill": "#ccc",
+          "shaded": true,
+          "strokeWidth": 1.13
+        }
+      ],
+      "guides": [
+        {
+          "from": {"tube": "U", "at": "bottom", "dx": -59.225, "dy": -9.21},
+          "to": {"tube": "U", "at": "bottom", "dx": -41.825, "dy": -26.1},
+          "strokeWidth": 0.91
+        },
+        {
+          "from": {"tube": "U", "at": "bottom", "dx": -22.725, "dy": 23.26},
+          "to": {"tube": "U", "at": "bottom", "dx": 0.365, "dy": -10.29},
+          "strokeWidth": 0.91
+        },
+        {
+          "from": {"tube": "U", "at": "bottom", "dx": 41.865, "dy": -25.71},
+          "to": {"tube": "U", "at": "bottom", "dx": 61.285, "dy": -5.19},
+          "strokeWidth": 0.91
+        }
+      ],
+      "annotations": [
+        {"x": 21.85, "y": 201.41, "text": "물", "fontSize": 23.69},
+        {"x": 181.98, "y": 217.51, "text": "설탕\n수용액", "fontSize": 23.92}
+      ],
+      "fontSize": 26.82,
+      "strokeWidth": 0.92
+    }
+  ]
+}

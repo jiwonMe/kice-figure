@@ -1,0 +1,146 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 432, "height": 246},
+  "description": "2026-JUN-physics1-Q09-F01 · 에너지띠·띠 간격 · 연결된 준위와 전이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "energyLevels",
+      "x": 83.53,
+      "y": 12.35,
+      "width": 336,
+      "height": 212.8,
+      "levels": [
+        {
+          "id": "3",
+          "y": 53.35,
+          "energy": {"text": "*E*_3", "dx": -20, "dy": -2, "fontSize": 27},
+          "end": 32,
+          "strokeWidth": 0.81,
+          "pattern": "dash",
+          "dash": [4.5, 3]
+        },
+        {
+          "id": "2",
+          "y": 115.65,
+          "energy": {"text": "*E*_2", "dx": -20, "dy": -2, "fontSize": 27},
+          "end": 219,
+          "strokeWidth": 0.81,
+          "pattern": "dash",
+          "dash": [4.5, 3]
+        },
+        {
+          "id": "1",
+          "y": 147.65,
+          "energy": {"text": "*E*_1", "dx": -20, "dy": -2, "fontSize": 27},
+          "end": 32,
+          "strokeWidth": 0.81,
+          "pattern": "dash",
+          "dash": [4.5, 3]
+        }
+      ],
+      "transitions": [
+        {
+          "id": "A",
+          "from": "3",
+          "to": "1",
+          "x": 81,
+          "headSize": 11,
+          "strokeWidth": 1.4,
+          "photon": {
+            "at": 0.495,
+            "gap": 3.6,
+            "length": 43.4,
+            "label": {"text": "빛", "dx": 14, "dy": 0},
+            "angle": 0,
+            "amplitude": 2.45,
+            "cycles": 4
+          },
+          "fromCarrier": {"band": "Ac", "index": 0},
+          "toCarrier": {"band": "Av", "index": 0}
+        },
+        {
+          "id": "B",
+          "from": "2",
+          "to": "1",
+          "x": 266.4,
+          "headSize": 11,
+          "strokeWidth": 1.4,
+          "photon": {
+            "at": 0.48,
+            "gap": 3.6,
+            "length": 43.4,
+            "label": {"text": "빛", "dx": 14, "dy": 0},
+            "angle": 0,
+            "amplitude": 2.45,
+            "cycles": 4
+          },
+          "fromCarrier": {"band": "Bc", "index": 0},
+          "toCarrier": {"band": "Bv", "index": 0}
+        }
+      ],
+      "fontSize": 26.5,
+      "title": {"text": "에너지", "dx": -45, "dy": 11, "fontSize": 23.6},
+      "axisWidth": 1.07,
+      "bands": [
+        {
+          "id": "Ac",
+          "level": "3",
+          "x": 31.6,
+          "width": 117,
+          "height": 39.1,
+          "side": "above",
+          "carriers": [0.421],
+          "radius": 5.46,
+          "label": {"text": "전자", "dx": 16, "dy": -4, "fontSize": 23.2}
+        },
+        {
+          "id": "Bc",
+          "level": "2",
+          "x": 218.8,
+          "width": 117,
+          "height": 38.8,
+          "side": "above",
+          "carriers": [0.401],
+          "radius": 5.46,
+          "label": {"text": "전자", "dx": 16, "dy": -4, "fontSize": 23.2}
+        },
+        {
+          "id": "Av",
+          "level": "1",
+          "x": 31.6,
+          "width": 117,
+          "height": 38.9,
+          "side": "below",
+          "fill": "#ccc",
+          "carriers": [0.421],
+          "radius": 5.46,
+          "label": {"text": "양공", "dx": 16, "dy": 2, "fontSize": 23.3}
+        },
+        {
+          "id": "Bv",
+          "level": "1",
+          "x": 218.8,
+          "width": 117,
+          "height": 38.9,
+          "side": "below",
+          "fill": "#ccc",
+          "carriers": [0.401],
+          "radius": 5.46,
+          "label": {"text": "양공", "dx": 16, "dy": 2, "fontSize": 23.3}
+        }
+      ],
+      "annotations": [
+        {"x": 90.87, "y": 204.15, "text": "A", "fontSize": 26.5},
+        {"x": 276.77, "y": 204.15, "text": "B", "fontSize": 26.5},
+        {"x": 220.47, "y": 29.25, "text": "전도띠", "fontSize": 22},
+        {"x": 185.77, "y": 209.35, "text": "원자가 띠", "fontSize": 22.5},
+        {"kind": "line", "x": 148.67, "y": 34.25, "x2": 181.87, "y2": 27.95, "strokeWidth": 0.9},
+        {"kind": "line", "x": 253.67, "y": 44.25, "x2": 279.07, "y2": 76.65, "strokeWidth": 0.9},
+        {"kind": "line", "x": 115.17, "y": 186.65, "x2": 132.97, "y2": 200.95, "strokeWidth": 0.9},
+        {"kind": "line", "x": 233.27, "y": 200.85, "x2": 253.47, "y2": 186.65, "strokeWidth": 0.9}
+      ]
+    }
+  ]
+}

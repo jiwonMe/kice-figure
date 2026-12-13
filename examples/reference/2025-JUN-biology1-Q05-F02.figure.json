@@ -1,0 +1,381 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 222, "height": 141},
+  "description": "2025-JUN-biology1-Q05-F02 · 분열기·방추사 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "세포벽",
+          "group": "세포벽",
+          "closed": true,
+          "knots": [
+            {"x": 19.26, "y": 14.02, "out": {"x": 26.92, "y": -3.653333}, "in": {"x": -4.126667, "y": 25.86}},
+            {"x": 100.16, "y": 14.01, "in": {"x": -27.013333, "y": -3.646667}, "out": {"x": 4.5, "y": 26.66}},
+            {"x": 100.16, "y": 91.81, "in": {"x": 4.5, "y": -25.206667}, "out": {"x": -26.946667, "y": 4.006667}},
+            {"x": 19.26, "y": 91.75, "in": {"x": 26.986667, "y": 4.046667}, "out": {"x": -4.126667, "y": -25.96}}
+          ],
+          "fill": "#eee",
+          "endFill": "#dedede",
+          "stroke": "#555",
+          "strokeWidth": 0.93,
+          "radialStart": 0.67
+        },
+        {
+          "id": "s2",
+          "title": "세포벽",
+          "group": "세포벽",
+          "closed": true,
+          "knots": [
+            {"x": 127.21, "y": 14.02, "out": {"x": 26.92, "y": -3.653333}, "in": {"x": -4.126667, "y": 25.86}},
+            {"x": 208.11, "y": 14.01, "in": {"x": -27.013333, "y": -3.646667}, "out": {"x": 4.5, "y": 26.66}},
+            {"x": 208.11, "y": 91.81, "in": {"x": 4.5, "y": -25.206667}, "out": {"x": -26.946667, "y": 4.006667}},
+            {"x": 127.21, "y": 91.75, "in": {"x": 26.986667, "y": 4.046667}, "out": {"x": -4.126667, "y": -25.96}}
+          ],
+          "fill": "#eee",
+          "endFill": "#dedede",
+          "stroke": "#555",
+          "strokeWidth": 0.93,
+          "radialStart": 0.67
+        },
+        {
+          "id": "s3",
+          "title": "핵",
+          "group": "핵",
+          "closed": true,
+          "knots": [
+            {"x": 28.94, "y": 55.24, "out": {"x": -0.3786, "y": -16.226}, "in": {"x": 0.0, "y": 15.5306}},
+            {"x": 41.56, "y": 32.06, "in": {"x": -6.8148, "y": 0.0}, "out": {"x": 10.096, "y": -1.6226}},
+            {"x": 54.18, "y": 55.24, "in": {"x": 0.0, "y": -7.8812}, "out": {"x": 0.0, "y": 19.9348}},
+            {"x": 41.56, "y": 78.42, "in": {"x": 7.572, "y": 0.0}, "out": {"x": -7.8244, "y": 2.7816}}
+          ],
+          "fill": "#e5e5e5",
+          "strokeWidth": 0
+        },
+        {
+          "id": "s4",
+          "title": "핵",
+          "group": "핵",
+          "closed": true,
+          "knots": [
+            {"x": 62.61, "y": 51.13, "out": {"x": -0.4722, "y": -17.024}, "in": {"x": 0.0, "y": 16.2944}},
+            {"x": 78.35, "y": 26.81, "in": {"x": -8.4996, "y": 0.0}, "out": {"x": 12.592, "y": -1.7024}},
+            {"x": 94.09, "y": 51.13, "in": {"x": 0.0, "y": -8.2688}, "out": {"x": -0.0, "y": 20.9152}},
+            {"x": 78.35, "y": 75.45, "in": {"x": 9.444, "y": 0.0}, "out": {"x": -9.7588, "y": 2.9184}}
+          ],
+          "fill": "#e5e5e5",
+          "strokeWidth": 0
+        },
+        {
+          "id": "s5",
+          "title": "핵",
+          "group": "핵",
+          "closed": true,
+          "knots": [
+            {"x": 149.76, "y": 53.31, "out": {"x": -0.5547, "y": -18.508}, "in": {"x": 0.0, "y": 17.7148}},
+            {"x": 168.25, "y": 26.87, "in": {"x": -9.9846, "y": 0.0}, "out": {"x": 14.792, "y": -1.8508}},
+            {"x": 186.74, "y": 53.31, "in": {"x": 0.0, "y": -8.9896}, "out": {"x": 0.0, "y": 22.7384}},
+            {"x": 168.25, "y": 79.75, "in": {"x": 11.094, "y": 0.0}, "out": {"x": -11.4638, "y": 3.1728}}
+          ],
+          "fill": "#e5e5e5",
+          "strokeWidth": 0
+        }
+      ],
+      "annotations": [{"x": 59.71, "y": 113.76, "text": "Ⅱ", "fontSize": 28.6}, {"x": 167.89, "y": 113.76, "text": "Ⅲ", "fontSize": 28.6}]
+    },
+    {
+      "type": "chromosomeSet",
+      "x": 59.79,
+      "y": 53,
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 1.98,
+          "fill": "black",
+          "x": -30.36,
+          "y": -2.8,
+          "arms": [{"x": 12.73, "y": -13.43, "bend": 2.06}, {"x": 14.92, "y": -10.02, "bend": 0.72}],
+          "neck": 0.37,
+          "centerRadius": 0.5148,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 1.98,
+          "fill": "black",
+          "x": -27.48,
+          "y": 0.29,
+          "arms": [{"x": 11.98, "y": -8.46, "bend": 0.51}, {"x": 18.14, "y": -5.61, "bend": 0.51}],
+          "neck": 0.37,
+          "centerRadius": 0.5148,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 1.98,
+          "fill": "black",
+          "x": -24.97,
+          "y": 3.58,
+          "arms": [{"x": 12.46, "y": -4.5, "bend": 0.72}, {"x": 14.01, "y": 2.14, "bend": -0.46}],
+          "neck": 0.37,
+          "centerRadius": 0.5148,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C3"
+        },
+        {
+          "kind": "arms",
+          "width": 1.98,
+          "fill": "black",
+          "x": -25.45,
+          "y": 6.78,
+          "arms": [{"x": 14.62, "y": 2.89, "bend": -0.04}, {"x": 14.97, "y": 7.19, "bend": 0.21}],
+          "neck": 0.37,
+          "centerRadius": 0.5148,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C4"
+        },
+        {
+          "kind": "arms",
+          "width": 1.98,
+          "fill": "black",
+          "x": -27.25,
+          "y": 9.2,
+          "arms": [{"x": 10.56, "y": 8.01, "bend": -0.4}],
+          "neck": 0.37,
+          "centerRadius": 0.5148,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C5"
+        },
+        {
+          "kind": "arms",
+          "width": 1.98,
+          "fill": "black",
+          "x": -29.29,
+          "y": 11.22,
+          "arms": [{"x": 14.8, "y": 10.21, "bend": -1.28}],
+          "neck": 0.37,
+          "centerRadius": 0.5148,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C6"
+        },
+        {
+          "kind": "arms",
+          "width": 1.98,
+          "fill": "black",
+          "x": 29.66,
+          "y": -10.73,
+          "arms": [{"x": -16.21, "y": -11.11, "bend": -2.25}, {"x": -20.54, "y": -7.32, "bend": -1.68}],
+          "neck": 0.37,
+          "centerRadius": 0.5148,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C7"
+        },
+        {
+          "kind": "arms",
+          "width": 1.98,
+          "fill": "black",
+          "x": 25.25,
+          "y": -12.26,
+          "arms": [{"x": -14.87, "y": -2.58, "bend": -0.61}],
+          "neck": 0.37,
+          "centerRadius": 0.5148,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C8"
+        },
+        {
+          "kind": "arms",
+          "width": 1.98,
+          "fill": "black",
+          "x": 24.75,
+          "y": -8.16,
+          "arms": [{"x": -16.33, "y": -1.68, "bend": -1.14}],
+          "neck": 0.37,
+          "centerRadius": 0.5148,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C9"
+        },
+        {
+          "kind": "arms",
+          "width": 1.98,
+          "fill": "black",
+          "x": 27.77,
+          "y": -4.26,
+          "arms": [{"x": -18.93, "y": 1.93, "bend": -2.13}, {"x": -16.46, "y": 6.45, "bend": -0.97}],
+          "neck": 0.37,
+          "centerRadius": 0.5148,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C10"
+        },
+        {
+          "kind": "arms",
+          "width": 1.98,
+          "fill": "black",
+          "x": 25.99,
+          "y": 0.21,
+          "arms": [{"x": -15.57, "y": 6.42, "bend": 1.12}, {"x": -10.06, "y": 9.4, "bend": 0.51}],
+          "neck": 0.37,
+          "centerRadius": 0.5148,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C11"
+        },
+        {
+          "kind": "arms",
+          "width": 1.98,
+          "fill": "black",
+          "x": 31.38,
+          "y": 1.83,
+          "arms": [{"x": -16.85, "y": 12.63, "bend": 1.14}, {"x": -11.83, "y": 14.62, "bend": 2.06}],
+          "neck": 0.37,
+          "centerRadius": 0.5148,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C12"
+        }
+      ],
+      "strokeWidth": 0.94,
+      "fontSize": 26.6
+    },
+    {
+      "type": "chromosomeSet",
+      "x": 167.68,
+      "y": 53,
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 2.14,
+          "fill": "black",
+          "x": 0.65,
+          "y": -15.17,
+          "arms": [
+            {"x": -9.92, "y": -7.6, "bend": -2.34},
+            {"x": 4.89, "y": -9.31, "bend": 0.16},
+            {"x": 12.18, "y": -7.38, "bend": 4.91},
+            {"x": 7.53, "y": -0.25, "bend": 0.38}
+          ],
+          "neck": 0.77,
+          "centerRadius": 0.5564,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 2.12,
+          "fill": "black",
+          "x": 3.06,
+          "y": -11.52,
+          "arms": [
+            {"x": -16.17, "y": -7.75, "bend": -2.18},
+            {"x": -17.52, "y": -2.16, "bend": -0.54},
+            {"x": 7.98, "y": -3.67, "bend": 0.62}
+          ],
+          "neck": 0.82,
+          "centerRadius": 0.5512,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 2.34,
+          "fill": "black",
+          "x": 3.71,
+          "y": -7.54,
+          "arms": [
+            {"x": -12.95, "y": -3.18, "bend": 0.04},
+            {"x": -15.46, "y": 2.07, "bend": -1.4},
+            {"x": 11.38, "y": -1.39, "bend": 1.61}
+          ],
+          "neck": 0.88,
+          "centerRadius": 0.6084,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C3"
+        },
+        {
+          "kind": "arms",
+          "width": 2.21,
+          "fill": "black",
+          "x": 3.73,
+          "y": -2.44,
+          "arms": [{"x": -12.09, "y": -1.37, "bend": 0.64}, {"x": 10.85, "y": 2.1, "bend": -0.36}, {"x": -1.03, "y": 5.6, "bend": 0}],
+          "neck": 0.86,
+          "centerRadius": 0.5746,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C4"
+        },
+        {
+          "kind": "arms",
+          "width": 2.39,
+          "fill": "black",
+          "x": 2.04,
+          "y": 2.41,
+          "arms": [{"x": -12.95, "y": 3.01, "bend": -1.76}, {"x": 11.04, "y": 0.34, "bend": 0.42}, {"x": -2.44, "y": 8.28, "bend": 0.25}],
+          "neck": 0.88,
+          "centerRadius": 0.6214,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C5"
+        },
+        {
+          "kind": "arms",
+          "width": 2.44,
+          "fill": "black",
+          "x": -0.31,
+          "y": 8.61,
+          "arms": [
+            {"x": -11.96, "y": -2.33, "bend": 0.25},
+            {"x": -10.7, "y": 5.33, "bend": 0},
+            {"x": 13.7, "y": 3.12, "bend": 0.37},
+            {"x": 7.84, "y": 6.74, "bend": 1.03}
+          ],
+          "neck": 0.85,
+          "centerRadius": 0.6344,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C6"
+        },
+        {
+          "kind": "arms",
+          "width": 2.18,
+          "fill": "black",
+          "x": -1.76,
+          "y": 15.01,
+          "arms": [
+            {"x": -11.79, "y": -5.72, "bend": 0.62},
+            {"x": -11.59, "y": 0.1, "bend": 2.19},
+            {"x": 5.17, "y": 5.89, "bend": 1.47},
+            {"x": 3.42, "y": 8.16, "bend": 0.41}
+          ],
+          "neck": 0.81,
+          "centerRadius": 0.5668,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "id": "C7"
+        }
+      ],
+      "strokeWidth": 0.94,
+      "fontSize": 26.6
+    }
+  ]
+}

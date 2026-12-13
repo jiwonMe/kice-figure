@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 312, "height": 132},
+  "description": "2027-SEP-physics2-Q02-F03 · 스크린의 간섭무늬와 관측점",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fringePattern",
+      "x": 0,
+      "y": 48.4,
+      "width": 228.1,
+      "height": 68.2,
+      "period": 69,
+      "phase": -39.3,
+      "measure": {
+        "start": 0,
+        "baseline": -43.6,
+        "cycles": 1,
+        "extension": 12.5,
+        "clearance": -30,
+        "headSize": 11,
+        "label": {"text": "Δ*x*", "dx": 0, "dy": -16.8},
+        "dash": [4, 2]
+      },
+      "title": {"text": "스크린", "dx": 154.7, "dy": 13.6, "fontSize": 23},
+      "samples": [
+        {"id": "O", "at": 0, "offset": 0, "dot": 4.35, "label": {"text": "O", "dx": 0, "dy": 20.8}, "halo": 4},
+        {"id": "point", "at": 1, "offset": 0, "dot": 4.35}
+      ]
+    }
+  ]
+}

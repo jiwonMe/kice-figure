@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 402, "height": 189},
+  "description": "2025-JUN-biology2-Q14-F01 · 물질 전환·반응식 연결 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "반응0",
+          "x": 120.62,
+          "y": 67.48,
+          "width": 114.3,
+          "height": 37.36,
+          "label": {"text": "피루브산", "fontSize": 24.38},
+          "corner": 8.61,
+          "caption": {"text": "Ⅰ", "dx": -97.3, "dy": 0, "fontSize": 24.887}
+        },
+        {
+          "id": "결과0",
+          "x": 334.19,
+          "y": 67.48,
+          "width": 114.3,
+          "height": 37.36,
+          "label": {"text": "ㄱ", "dx": 0, "dy": 0.72, "fontSize": 25.38, "circle": 12.85},
+          "corner": 8.61
+        },
+        {
+          "id": "반응1",
+          "x": 120.62,
+          "y": 161.69,
+          "width": 114.3,
+          "height": 37.36,
+          "label": {"text": "피루브산", "fontSize": 24.38},
+          "corner": 8.61,
+          "caption": {"text": "Ⅱ", "dx": -99.3, "dy": -1, "fontSize": 25.154}
+        },
+        {
+          "id": "결과1",
+          "x": 334.19,
+          "y": 161.69,
+          "width": 114.3,
+          "height": 37.36,
+          "label": {"text": "ㄴ", "dx": 0, "dy": -0.28, "fontSize": 23.5, "circle": 12.85},
+          "corner": 8.61
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "반응0",
+          "to": "결과0",
+          "startGap": 15.99,
+          "endGap": 15.83,
+          "branches": [
+            {
+              "at": 0.132,
+              "dx": 28.8,
+              "dy": -25.47,
+              "bend": 6.11,
+              "label": {"text": "ⓐ, ⓑ", "dx": -0.76, "dy": -17, "fontSize": 27.23, "at": 1}
+            }
+          ]
+        },
+        {
+          "id": "e2",
+          "from": "반응1",
+          "to": "결과1",
+          "startGap": 15.99,
+          "endGap": 15.83,
+          "branches": [
+            {
+              "at": 0.132,
+              "dx": 28.8,
+              "dy": -25.47,
+              "bend": 6.11,
+              "label": {"text": "a", "dx": 3.61, "dy": -17.67, "fontSize": 22.8, "at": 1, "circle": 12.94}
+            }
+          ]
+        }
+      ],
+      "strokeWidth": 1.19,
+      "headSize": 17.01,
+      "fontSize": 23
+    }
+  ]
+}

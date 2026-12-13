@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 390, "height": 177},
+  "description": "2026-SEP-physics2-Q04-F01 · 이중 슬릿과 스크린의 간섭무늬",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 10.6,
+      "y": 83.4,
+      "length": 329.59999999999997,
+      "parts": [
+        {
+          "id": "laser",
+          "kind": "laser",
+          "at": 37.6,
+          "height": 25.3,
+          "width": 44.3,
+          "label": {"text": "레이저", "dx": -3.8, "dy": -27.8, "fontSize": 23},
+          "offset": 2.8,
+          "slant": -11.8,
+          "carriage": 16.8
+        },
+        {
+          "id": "D",
+          "kind": "slit",
+          "at": 103.3,
+          "height": 49.8,
+          "width": 17.6,
+          "label": {"text": "이중 슬릿", "dx": 16.5, "dy": -44.3, "fontSize": 23},
+          "offset": -0.5,
+          "slant": 19.6,
+          "carriage": 17.2,
+          "aperture": 5.228999999999999,
+          "separation": 16.932
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "at": 336.0,
+          "height": 144.5,
+          "width": 65.6,
+          "label": {"text": "스크린", "dx": -74.2, "dy": -42.9, "fontSize": 23},
+          "offset": -2,
+          "slant": 80.1,
+          "carriage": 16.8
+        },
+        {
+          "id": "spare",
+          "kind": "laser",
+          "at": 40.0,
+          "height": 25.4,
+          "width": 44.2,
+          "offset": 70.4,
+          "slant": -11.6,
+          "free": true
+        },
+        {"id": "O", "kind": "point", "at": 332.0, "dot": 3.55},
+        {"id": "P", "kind": "point", "at": 348.3, "offset": 20.6, "dot": 3.55}
+      ],
+      "guides": [{"from": {"part": "laser", "dx": 20, "dy": -2.8}, "to": "O", "strokeWidth": 1, "dash": [5, 3]}],
+      "rail": {"top": 19.6, "depth": 20.7, "skew": 17, "thickness": 8.1, "plain": true, "openEnd": true},
+      "axis": {"hidden": true},
+      "fontSize": 26.5,
+      "annotations": [
+        {"x": 332.0, "y": -17.10000000000001, "text": "O", "fontSize": 24, "haloWidth": 4},
+        {"x": 348.29999999999995, "y": 3.6999999999999886, "text": "P", "fontSize": 24, "haloWidth": 4}
+      ]
+    }
+  ]
+}

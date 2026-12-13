@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 366, "height": 207},
+  "description": "2023-CSAT-physics2-Q11-F02 · 광축 위 렌즈와 물체·상의 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 116.3,
+      "y": 96.5,
+      "length": 240.7,
+      "fontSize": 26.5,
+      "strokeWidth": 0.89,
+      "parts": [
+        {
+          "id": "p",
+          "kind": "object",
+          "at": 146.1,
+          "height": 29.5,
+          "width": 8.6,
+          "label": {"text": "물체", "dx": 0, "dy": 17.1, "fontSize": 23},
+          "fill": "#808080",
+          "headWidth": 17.7,
+          "headLength": 11
+        },
+        {"id": "L", "kind": "lens", "at": 182.6, "height": 115.3, "width": 17.1, "strokeWidth": 0.86}
+      ],
+      "axis": {"label": {"text": "광축", "dx": -27, "dy": 0, "fontSize": 23}},
+      "annotations": [{"x": 97.10000000000001, "y": 83.5, "text": "(나)", "fontSize": 33}]
+    }
+  ]
+}

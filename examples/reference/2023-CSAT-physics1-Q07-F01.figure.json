@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 273, "height": 156},
+  "description": "2023-CSAT-physics1-Q07-F01 · 자석·자기력선 · 받침면과 매단 물체의 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "P",
+          "kind": "cylinder",
+          "x": 69.95,
+          "y": 100.19,
+          "width": 65.38,
+          "height": 58.66,
+          "label": {"text": "P", "dx": 2.12, "dy": -46.32, "fontSize": 27.57},
+          "strokeWidth": 0.93,
+          "cylinder": {"arc": 12.62, "hidden": false, "horizontal": true}
+        },
+        {
+          "id": "coil",
+          "kind": "solenoid",
+          "x": 198.34,
+          "y": 103.91,
+          "width": 90.73,
+          "height": 62.72,
+          "label": {"text": "솔레노이드", "dx": -1.45, "dy": -48.04, "fontSize": 23.64},
+          "fill": "#777",
+          "strokeWidth": 2.23,
+          "coil": {"turns": 5, "depth": 8.82, "startLead": 73.5, "endLead": 73.5}
+        }
+      ],
+      "strokeWidth": 0.98,
+      "fontSize": 26.7,
+      "guides": [
+        {
+          "from": {"unit": "P", "dx": -61.28, "dy": 1.07, "pin": "center"},
+          "to": {"unit": "P", "dx": -45.12, "dy": 1.07, "pin": "center"},
+          "strokeWidth": 0.83
+        },
+        {
+          "from": {"unit": "P", "dx": -45.12, "dy": 1.07, "pin": "center"},
+          "to": {"unit": "P", "dx": 32.66, "dy": 1.07, "pin": "center"},
+          "dash": [4.61, 2.78],
+          "strokeWidth": 0.88
+        },
+        {
+          "from": {"unit": "P", "dx": 32.66, "dy": 1.05, "pin": "center"},
+          "to": {"unit": "coil", "dx": -48.12, "dy": -0.65, "pin": "center"},
+          "strokeWidth": 0.86
+        },
+        {
+          "from": {"unit": "coil", "dx": -41.61, "dy": -0.64, "pin": "center"},
+          "to": {"unit": "coil", "dx": 73.4, "dy": -0.64, "pin": "center"},
+          "strokeWidth": 0.83
+        },
+        {
+          "from": {"unit": "coil", "dx": -10.015, "dy": -3.14, "pin": "leadA"},
+          "to": {"unit": "coil", "dx": -10.015, "dy": -42.59, "pin": "leadA"},
+          "strokeWidth": 1.45,
+          "kind": "arrow",
+          "label": "a",
+          "dx": -11.72,
+          "dy": 2.85,
+          "fontSize": 27.62,
+          "headSize": 12.89
+        },
+        {
+          "from": {"unit": "coil", "dx": 9.365, "dy": -42.53, "pin": "leadA"},
+          "to": {"unit": "coil", "dx": 9.365, "dy": -3.06, "pin": "leadA"},
+          "strokeWidth": 1.51,
+          "kind": "arrow",
+          "label": "b",
+          "dx": 13.4,
+          "dy": 0.21,
+          "fontSize": 27.54,
+          "headSize": 12.96
+        }
+      ]
+    }
+  ]
+}

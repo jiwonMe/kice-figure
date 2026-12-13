@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 363, "height": 189},
+  "description": "2026-SEP-chem2-Q02-F01 · 단위 세포·점유 · 두 금속 결정의 단위 세포 결정 구조 모형.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "crystalCell",
+      "x": 47.04,
+      "y": 33.14,
+      "a": {"x": 90.14, "y": 4.44},
+      "b": {"x": 0, "y": 92.84},
+      "c": {"x": 28.71, "y": -17.32},
+      "sites": [{"at": "bcc", "radius": 5.64, "tone": "dark", "strokeWidth": 0.93}],
+      "dimensions": [
+        {
+          "from": [0,0,0],
+          "to": [0,1,0],
+          "offset": 18.42,
+          "extension": 7.11,
+          "gap": 9.47,
+          "strokeWidth": 0.88,
+          "headSize": 11.4,
+          "label": {"text": "*a*", "dx": -11.36, "dy": -2, "fontSize": 28.196}
+        }
+      ],
+      "labels": [{"at": [0.5,1,0.5], "text": "(가)", "dx": 0.94, "dy": 41.52, "fontSize": 28.966}],
+      "name": "(가)",
+      "strokeWidth": 1.15,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88
+    },
+    {
+      "type": "crystalCell",
+      "x": 228.9,
+      "y": 33.14,
+      "a": {"x": 90.12, "y": 4.44},
+      "b": {"x": 0, "y": 92.84},
+      "c": {"x": 28.89, "y": -17.32},
+      "sites": [{"at": "fcc", "radius": 5.74, "tone": "dark", "strokeWidth": 0.93}],
+      "dimensions": [
+        {
+          "from": [0,0,0],
+          "to": [0,1,0],
+          "offset": 18.24,
+          "extension": 7.18,
+          "gap": 8.77,
+          "strokeWidth": 0.88,
+          "headSize": 11.4,
+          "label": {"text": "*b*", "dx": -12.73, "dy": 1, "fontSize": 27.93}
+        }
+      ],
+      "labels": [{"at": [0.5,1,0.5], "text": "(나)", "dx": 1.25, "dy": 42.54, "fontSize": 28.966}],
+      "name": "(나)",
+      "strokeWidth": 1.15,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.88
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 645, "height": 267},
+  "description": "2024-SEP-physics1-Q17-F01 · 직선 충돌 전후 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 81.55,
+      "y": 103.07,
+      "length": 550.34,
+      "size": 33.96,
+      "bodies": [
+        {
+          "id": "C",
+          "at": 55.38,
+          "height": 29.42,
+          "fill": "#e5e5e5",
+          "label": {"text": "*m*"},
+          "title": {"text": "C"},
+          "arrow": {"length": 27.37, "label": {"text": "2*v*"}, "gap": 3, "offset": 0, "headSize": 11.1, "strokeWidth": 1.03}
+        },
+        {
+          "id": "A",
+          "at": 182.65,
+          "height": 29.42,
+          "fill": "#e5e5e5",
+          "title": {"text": "A"},
+          "arrow": {"length": -27.33, "gap": 3, "offset": 0, "headSize": 11.1, "strokeWidth": 1.02}
+        },
+        {"id": "A0", "at": 237.9, "height": 29.42, "dash": [4.5, 3], "title": {"text": "A"}},
+        {"id": "B0", "at": 286.91, "height": 29.42, "dash": [4.5, 3], "title": {"text": "B"}},
+        {
+          "id": "B",
+          "at": 333.08,
+          "height": 29.42,
+          "fill": "#e5e5e5",
+          "title": {"text": "B"},
+          "arrow": {"length": 27.3, "gap": 2.67, "offset": 0, "headSize": 11.3, "strokeWidth": 1.08}
+        },
+        {
+          "id": "D",
+          "at": 460.56,
+          "height": 29.42,
+          "fill": "#e5e5e5",
+          "title": {"text": "D"},
+          "arrow": {"length": -27.3, "label": {"text": "*v*"}, "gap": 3.25, "offset": 0, "headSize": 11.3, "strokeWidth": 1.04}
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 0.97,
+      "surface": {"text": "수평면", "dx": -33.33, "dy": 18.78, "fontSize": 22.9},
+      "springs": [
+        {
+          "from": {"body": "A0", "edge": "right"},
+          "to": {"body": "B0", "edge": "left"},
+          "radius": 4.19,
+          "coils": 6,
+          "strokeWidth": 0.81,
+          "held": true
+        }
+      ],
+      "annotations": [{"x": -42.35, "y": -17.67, "text": "(가)", "fontSize": 27.8}]
+    },
+    {
+      "type": "motionTrack",
+      "x": 81.55,
+      "y": 222.36,
+      "length": 550.34,
+      "size": 33.96,
+      "bodies": [
+        {"id": "C", "at": 108.52, "height": 29.42, "fill": "#e5e5e5", "label": {"text": "*m*"}, "title": {"text": "C"}},
+        {"id": "A", "at": {"body": "C", "side": "right"}, "height": 29.42, "fill": "#e5e5e5", "title": {"text": "A"}},
+        {"id": "B", "at": 411.85, "height": 29.42, "fill": "#e5e5e5", "title": {"text": "B"}},
+        {
+          "id": "D",
+          "at": {"body": "B", "side": "right"},
+          "height": 29.42,
+          "fill": "#e5e5e5",
+          "title": {"text": "D"},
+          "arrow": {
+            "length": 28,
+            "label": {"text": "\\frac{1}{3}*v*", "dx": -1.35, "dy": -31.5},
+            "gap": 4,
+            "offset": 0,
+            "headSize": 11.2,
+            "strokeWidth": 1.25
+          }
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 0.97,
+      "surface": {"text": "수평면", "dx": -33.33, "dy": 19.6, "fontSize": 22.9},
+      "springs": [{"from": {"x": 245.5, "y": -3.38}, "to": {"x": 278.4, "y": -3.38}, "radius": 3.5, "coils": 7, "strokeWidth": 0.65}],
+      "annotations": [
+        {"x": -42.35, "y": -17.66, "text": "(나)", "fontSize": 27.8},
+        {"x": 185.33, "y": -14.78, "text": "정지", "fontSize": 22.5}
+      ]
+    }
+  ]
+}

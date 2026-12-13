@@ -1,0 +1,466 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 510, "height": 285},
+  "description": "2024-SEP-chem1-Q02-F01 · 입자 종·개수·영역 · 위치와 크기, 수량 편집",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "확대",
+          "group": "확대",
+          "closed": true,
+          "knots": [{"x": 134, "y": 171}, {"x": 166.48, "y": 122}, {"x": 188.81, "y": 190.14}],
+          "fill": "#ededed",
+          "endFill": "#bcbcbc",
+          "strokeWidth": 0,
+          "angle": 0
+        }
+      ],
+      "name": "확대 영역"
+    },
+    {
+      "type": "contourDrawing",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "옆면",
+          "group": "은괴 1",
+          "closed": true,
+          "knots": [
+            {"x": 33.27, "y": 177.41},
+            {"x": 82.5, "y": 160.42},
+            {"x": 100.57, "y": 167.37},
+            {"x": 108.71, "y": 192.4},
+            {"x": 52.02, "y": 209.22},
+            {"x": 22.68, "y": 194.37}
+          ],
+          "fill": "#ededed",
+          "endFill": "#888888",
+          "stroke": "#4d4d4d",
+          "strokeWidth": 0.71
+        },
+        {
+          "id": "s2",
+          "title": "앞면",
+          "group": "은괴 1",
+          "closed": true,
+          "knots": [{"x": 52.02, "y": 209.22}, {"x": 22.68, "y": 194.37}, {"x": 53.7, "y": 187.6}, {"x": 108.71, "y": 192.4}],
+          "fill": "#eeeeee",
+          "endFill": "#a2a2a2",
+          "stroke": "#d3d3d3",
+          "strokeWidth": 0.39
+        },
+        {
+          "id": "s3",
+          "title": "윗면",
+          "group": "은괴 1",
+          "closed": true,
+          "knots": [{"x": 33.27, "y": 177.41}, {"x": 82.5, "y": 160.42}, {"x": 100.57, "y": 167.37}, {"x": 53.7, "y": 187.6}],
+          "fill": "#dedede",
+          "endFill": "#f9f9f9",
+          "stroke": "#fafafa",
+          "strokeWidth": 0.68
+        },
+        {
+          "id": "s4",
+          "title": "윤곽",
+          "group": "은괴 1",
+          "closed": true,
+          "knots": [
+            {"x": 33.27, "y": 177.41},
+            {"x": 82.5, "y": 160.42},
+            {"x": 100.57, "y": 167.37},
+            {"x": 108.71, "y": 192.4},
+            {"x": 52.02, "y": 209.22},
+            {"x": 22.68, "y": 194.37}
+          ],
+          "stroke": "#777777",
+          "strokeWidth": 0.65
+        }
+      ],
+      "name": "은괴 1",
+      "annotations": [{"x": 68.59, "y": 174.44, "text": "SILVER", "fontSize": 9.86, "angle": -20, "font": "Arial Black", "haloWidth": 0.87}]
+    },
+    {
+      "type": "contourDrawing",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "옆면",
+          "group": "은괴 2",
+          "closed": true,
+          "knots": [
+            {"x": 60.34, "y": 189.32},
+            {"x": 112.07, "y": 169.55},
+            {"x": 128.21, "y": 176.43},
+            {"x": 139.32, "y": 188.44},
+            {"x": 83.39, "y": 225.94},
+            {"x": 52.21, "y": 209.71}
+          ],
+          "fill": "#ededed",
+          "endFill": "#888888",
+          "stroke": "#4d4d4d",
+          "strokeWidth": 0.71
+        },
+        {
+          "id": "s2",
+          "title": "앞면",
+          "group": "은괴 2",
+          "closed": true,
+          "knots": [{"x": 83.39, "y": 225.94}, {"x": 52.21, "y": 209.71}, {"x": 83.01, "y": 201.31}, {"x": 139.32, "y": 188.44}],
+          "fill": "#eeeeee",
+          "endFill": "#a2a2a2",
+          "stroke": "#d3d3d3",
+          "strokeWidth": 0.39
+        },
+        {
+          "id": "s3",
+          "title": "윗면",
+          "group": "은괴 2",
+          "closed": true,
+          "knots": [{"x": 60.34, "y": 189.32}, {"x": 112.07, "y": 169.55}, {"x": 128.21, "y": 176.43}, {"x": 83.01, "y": 201.31}],
+          "fill": "#dedede",
+          "endFill": "#f9f9f9",
+          "stroke": "#fafafa",
+          "strokeWidth": 0.68
+        },
+        {
+          "id": "s4",
+          "title": "윤곽",
+          "group": "은괴 2",
+          "closed": true,
+          "knots": [
+            {"x": 60.34, "y": 189.32},
+            {"x": 112.07, "y": 169.55},
+            {"x": 128.21, "y": 176.43},
+            {"x": 139.32, "y": 188.44},
+            {"x": 83.39, "y": 225.94},
+            {"x": 52.21, "y": 209.71}
+          ],
+          "stroke": "#777777",
+          "strokeWidth": 0.65
+        }
+      ],
+      "name": "은괴 2",
+      "annotations": [{"x": 93.19, "y": 186.64, "text": "SILVER", "fontSize": 9.86, "angle": -24, "font": "Arial Black", "haloWidth": 0.87}]
+    },
+    {
+      "type": "contourDrawing",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "옆면",
+          "group": "은괴 3",
+          "closed": true,
+          "knots": [
+            {"x": 44.62, "y": 160.42},
+            {"x": 96.23, "y": 142.65},
+            {"x": 114.14, "y": 150.22},
+            {"x": 119.28, "y": 165.55},
+            {"x": 66.21, "y": 192.61},
+            {"x": 36.41, "y": 179.12}
+          ],
+          "fill": "#ededed",
+          "endFill": "#888888",
+          "stroke": "#4d4d4d",
+          "strokeWidth": 0.71
+        },
+        {
+          "id": "s2",
+          "title": "앞면",
+          "group": "은괴 3",
+          "closed": true,
+          "knots": [{"x": 66.21, "y": 192.61}, {"x": 36.41, "y": 179.12}, {"x": 66.19, "y": 168.67}, {"x": 119.28, "y": 165.55}],
+          "fill": "#eeeeee",
+          "endFill": "#a2a2a2",
+          "stroke": "#d3d3d3",
+          "strokeWidth": 0.39
+        },
+        {
+          "id": "s3",
+          "title": "윗면",
+          "group": "은괴 3",
+          "closed": true,
+          "knots": [{"x": 44.62, "y": 160.42}, {"x": 96.23, "y": 142.65}, {"x": 114.14, "y": 150.22}, {"x": 66.19, "y": 168.67}],
+          "fill": "#dedede",
+          "endFill": "#f9f9f9",
+          "stroke": "#fafafa",
+          "strokeWidth": 0.68
+        },
+        {
+          "id": "s4",
+          "title": "윤곽",
+          "group": "은괴 3",
+          "closed": true,
+          "knots": [
+            {"x": 44.62, "y": 160.42},
+            {"x": 96.23, "y": 142.65},
+            {"x": 114.14, "y": 150.22},
+            {"x": 119.28, "y": 165.55},
+            {"x": 66.21, "y": 192.61},
+            {"x": 36.41, "y": 179.12}
+          ],
+          "stroke": "#777777",
+          "strokeWidth": 0.65
+        }
+      ],
+      "name": "은괴 3",
+      "annotations": [{"x": 75.89, "y": 154.88, "text": "SILVER", "fontSize": 9.86, "angle": -20, "font": "Arial Black", "haloWidth": 0.87}]
+    },
+    {
+      "type": "contourDrawing",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "은괴 측면",
+          "group": "은괴 4",
+          "closed": true,
+          "knots": [
+            {"x": 83.29, "y": 145.37},
+            {"x": 96.15, "y": 135.81},
+            {"x": 125.81, "y": 130.61},
+            {"x": 166.32, "y": 206.81},
+            {"x": 160.27, "y": 222.32},
+            {"x": 124.31, "y": 231.29}
+          ],
+          "fill": "#b2b2b2",
+          "endFill": "#eeeeee",
+          "stroke": "#727272",
+          "strokeWidth": 0.7,
+          "angle": -17
+        },
+        {
+          "id": "s2",
+          "title": "윗면",
+          "group": "은괴 4",
+          "closed": true,
+          "knots": [{"x": 96.15, "y": 135.81}, {"x": 125.81, "y": 130.61}, {"x": 166.32, "y": 206.81}, {"x": 135.52, "y": 211.59}],
+          "fill": "#f7f7f7",
+          "endFill": "#d5d5d5",
+          "stroke": "#fdfdfd",
+          "strokeWidth": 1
+        },
+        {
+          "id": "s3",
+          "title": "앞면",
+          "group": "은괴 4",
+          "closed": true,
+          "knots": [{"x": 135.52, "y": 211.59}, {"x": 166.32, "y": 206.81}, {"x": 160.27, "y": 222.32}, {"x": 124.31, "y": 231.29}],
+          "fill": "#f4f4f4",
+          "endFill": "#949494",
+          "stroke": "#dcdcdc",
+          "strokeWidth": 0.57
+        },
+        {
+          "id": "s4",
+          "title": "외곽",
+          "group": "은괴 4",
+          "closed": true,
+          "knots": [
+            {"x": 83.29, "y": 145.37},
+            {"x": 96.15, "y": 135.81},
+            {"x": 125.81, "y": 130.61},
+            {"x": 166.32, "y": 206.81},
+            {"x": 160.27, "y": 222.32},
+            {"x": 124.31, "y": 231.29}
+          ],
+          "stroke": "#767676",
+          "strokeWidth": 0.72
+        }
+      ],
+      "name": "은괴 4",
+      "annotations": [
+        {
+          "x": 130.89,
+          "y": 171.26,
+          "text": "SILVER",
+          "fontSize": 11.77,
+          "angle": 63.83,
+          "font": "Arial Black",
+          "haloWidth": 1.22
+        }
+      ]
+    },
+    {
+      "type": "particleScene",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22.85,
+      "strokeWidth": 1.29,
+      "species": [
+        {"id": "금속 양이온", "radius": 13.32, "fill": "#d8d8d8", "strokeWidth": 0.97, "shape": "positive", "signWidth": 2.86},
+        {"id": "자유 전자", "radius": 5.49, "fill": "white", "strokeWidth": 0.66, "shape": "negative", "signWidth": 1.13}
+      ],
+      "particles": [
+        {"id": "양이온1", "species": "금속 양이온", "x": -72.11, "y": -49.71, "frame": "은"},
+        {"id": "양이온2", "species": "금속 양이온", "x": -24.0, "y": -49.71, "frame": "은"},
+        {"id": "양이온3", "species": "금속 양이온", "x": 23.97, "y": -49.71, "frame": "은"},
+        {"id": "양이온4", "species": "금속 양이온", "x": 71.96, "y": -49.71, "frame": "은"},
+        {"id": "양이온5", "species": "금속 양이온", "x": -72.11, "y": -1.59, "frame": "은"},
+        {"id": "양이온6", "species": "금속 양이온", "x": -24.0, "y": -1.59, "frame": "은"},
+        {"id": "양이온7", "species": "금속 양이온", "x": 23.97, "y": -1.59, "frame": "은"},
+        {"id": "양이온8", "species": "금속 양이온", "x": 71.96, "y": -1.59, "frame": "은"},
+        {"id": "양이온9", "species": "금속 양이온", "x": -72.11, "y": 46.48, "frame": "은"},
+        {"id": "양이온10", "species": "금속 양이온", "x": -24.0, "y": 46.48, "frame": "은"},
+        {"id": "양이온11", "species": "금속 양이온", "x": 23.97, "y": 46.48, "frame": "은"},
+        {
+          "id": "양이온12",
+          "species": "금속 양이온",
+          "x": 71.96,
+          "y": 46.48,
+          "frame": "은",
+          "label": {"text": "금속 양이온", "dx": 66.51, "dy": 55.95, "fontSize": 23.36}
+        },
+        {
+          "id": "전자1",
+          "species": "자유 전자",
+          "x": -97.79,
+          "y": -29.3,
+          "frame": "은",
+          "angle": -54,
+          "trail": {"length": 7.03, "gap": 2.64, "strokeWidth": 0.68}
+        },
+        {
+          "id": "전자2",
+          "species": "자유 전자",
+          "x": -45.31,
+          "y": -26.67,
+          "frame": "은",
+          "angle": 0,
+          "trail": {"length": 7.03, "gap": 2.64, "strokeWidth": 0.68}
+        },
+        {
+          "id": "전자3",
+          "species": "자유 전자",
+          "x": 2.82,
+          "y": -41.07,
+          "frame": "은",
+          "angle": 91,
+          "trail": {"length": 7.03, "gap": 2.64, "strokeWidth": 0.68}
+        },
+        {
+          "id": "전자4",
+          "species": "자유 전자",
+          "x": 56.47,
+          "y": -20.35,
+          "frame": "은",
+          "angle": 107,
+          "trail": {"length": 7.03, "gap": 2.64, "strokeWidth": 0.68}
+        },
+        {
+          "id": "전자5",
+          "species": "자유 전자",
+          "x": 91.12,
+          "y": -30.84,
+          "frame": "은",
+          "angle": 194,
+          "trail": {"length": 7.03, "gap": 2.64, "strokeWidth": 0.68}
+        },
+        {
+          "id": "전자6",
+          "species": "자유 전자",
+          "x": -93.91,
+          "y": 18.62,
+          "frame": "은",
+          "angle": 233,
+          "trail": {"length": 7.03, "gap": 2.64, "strokeWidth": 0.68}
+        },
+        {
+          "id": "전자7",
+          "species": "자유 전자",
+          "x": -52.95,
+          "y": 18.38,
+          "frame": "은",
+          "angle": 96,
+          "trail": {"length": 7.03, "gap": 2.64, "strokeWidth": 0.68}
+        },
+        {
+          "id": "전자8",
+          "species": "자유 전자",
+          "x": 6.64,
+          "y": 13.55,
+          "frame": "은",
+          "angle": 213,
+          "trail": {"length": 7.03, "gap": 2.64, "strokeWidth": 0.68}
+        },
+        {
+          "id": "전자9",
+          "species": "자유 전자",
+          "x": 48.55,
+          "y": 29.43,
+          "frame": "은",
+          "angle": 3,
+          "trail": {"length": 7.03, "gap": 2.64, "strokeWidth": 0.68}
+        },
+        {
+          "id": "전자10",
+          "species": "자유 전자",
+          "x": 85.81,
+          "y": 21.35,
+          "frame": "은",
+          "angle": 325,
+          "trail": {"length": 7.03, "gap": 2.64, "strokeWidth": 0.68}
+        },
+        {
+          "id": "전자11",
+          "species": "자유 전자",
+          "x": -57.81,
+          "y": 71.18,
+          "frame": "은",
+          "angle": 48,
+          "trail": {"length": 7.03, "gap": 2.64, "strokeWidth": 0.68}
+        },
+        {
+          "id": "전자12",
+          "species": "자유 전자",
+          "x": 6.43,
+          "y": 62.82,
+          "frame": "은",
+          "angle": 289,
+          "trail": {"length": 7.03, "gap": 2.64, "strokeWidth": 0.68}
+        }
+      ],
+      "frames": [
+        {
+          "id": "은",
+          "x": 276.22,
+          "y": 122.43,
+          "width": 222.94,
+          "height": 222.94,
+          "shape": "ellipse",
+          "caption": {"text": "은(Ag)", "dx": -6.18, "dy": 24.71, "fontSize": 23.59, "mathSize": 27.4},
+          "fill": "white",
+          "strokeWidth": 2.72
+        },
+        {
+          "id": "기호",
+          "x": 425.28,
+          "y": 60.72,
+          "width": 25.86,
+          "height": 25.86,
+          "shape": "ellipse",
+          "label": {"text": "ㄱ", "dx": 0, "dy": 0, "fontSize": 22.1},
+          "strokeWidth": 0.63
+        }
+      ],
+      "guides": [
+        {"from": "전자5", "to": {"x": 406.74, "y": 68.31}, "strokeWidth": 0.91, "startGap": 7.39},
+        {"from": "양이온12", "to": {"x": 380.29, "y": 208.76}, "strokeWidth": 0.9, "startGap": 13.11}
+      ]
+    }
+  ]
+}

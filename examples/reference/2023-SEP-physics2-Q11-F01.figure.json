@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 303, "height": 288},
+  "description": "2023-SEP-physics2-Q11-F01 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.3,
+      "fontSize": 26,
+      "orbits": [{"id": "o", "cx": 140.6, "cy": 121, "rx": 105, "ry": 73.4, "dash": [4, 3], "arrows": [{"angle": 156, "size": 11}]}],
+      "bodies": [
+        {"id": "p", "at": {"orbit": "o", "angle": 180}, "radius": 3.8, "label": "p", "dx": -14, "dy": -3},
+        {"id": "q", "at": {"orbit": "o", "angle": 0}, "radius": 3.8, "label": "q", "dx": 13, "dy": -3},
+        {
+          "id": "M",
+          "at": {"orbit": "o", "angle": "focus+"},
+          "kind": "globe",
+          "radius": 10.6,
+          "label": "*M*",
+          "dx": 0,
+          "dy": 26,
+          "fontSize": 25
+        },
+        {
+          "id": "m",
+          "at": {"orbit": "o", "angle": 133.7},
+          "kind": "disk",
+          "radius": 7.3,
+          "label": "8*m*",
+          "dx": -29,
+          "dy": -14,
+          "fontSize": 26
+        }
+      ],
+      "guides": [
+        {"from": "p", "to": "q"},
+        {"from": {"orbit": "o", "angle": 90}, "to": {"orbit": "o", "angle": 270}},
+        {
+          "from": "p",
+          "to": {"orbit": "o", "angle": "center"},
+          "dash": [2.5, 2],
+          "strokeWidth": 0.9,
+          "label": "*r*",
+          "bend": 15.5
+        }
+      ],
+      "angles": [
+        {
+          "vertex": {"orbit": "o", "angle": "center"},
+          "from": {"orbit": "o", "angle": 90},
+          "to": "q",
+          "radius": 9,
+          "square": true
+        }
+      ],
+      "annotations": [{"x": 151.5, "y": 258, "text": "(가)", "fontSize": 28}]
+    }
+  ]
+}

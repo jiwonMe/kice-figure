@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 480, "height": 138},
+  "description": "2023-SEP-biology2-Q07-F01 · 물질 전환·반응식 연결 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "P00",
+          "x": 57.58,
+          "y": 43.07,
+          "width": 84.29,
+          "height": 37.02,
+          "label": {"text": "포도당", "dx": 0, "dy": 0.2, "fontSize": 24.263},
+          "corner": 7.91
+        },
+        {
+          "id": "P01",
+          "x": 240.57,
+          "y": 43.07,
+          "width": 84.29,
+          "height": 37.02,
+          "label": {"text": "A", "dx": 0, "dy": -0.8, "fontSize": 28.782},
+          "corner": 7.91
+        },
+        {
+          "id": "P02",
+          "x": 423.7,
+          "y": 43.07,
+          "width": 84.29,
+          "height": 37.02,
+          "label": {"text": "B", "dx": 0, "dy": 0.2, "fontSize": 27.183},
+          "corner": 7.91
+        },
+        {
+          "id": "P10",
+          "x": 57.58,
+          "y": 103.41,
+          "width": 84.29,
+          "height": 37.02,
+          "label": {"text": "포도당", "dx": 0, "dy": 1.2, "fontSize": 24.721},
+          "corner": 7.91
+        },
+        {
+          "id": "P11",
+          "x": 240.57,
+          "y": 103.41,
+          "width": 84.29,
+          "height": 37.02,
+          "label": {"text": "C", "dx": 0, "dy": 0.2, "fontSize": 26.117},
+          "corner": 7.91
+        },
+        {
+          "id": "P12",
+          "x": 423.7,
+          "y": 103.41,
+          "width": 84.29,
+          "height": 37.02,
+          "label": {"text": "D", "dx": 0, "dy": 0.2, "fontSize": 26.117},
+          "corner": 7.91
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "P00",
+          "to": "P01",
+          "label": {"text": "Ⅰ", "dx": -5.66, "dy": -16.52, "fontSize": 23.931},
+          "caption": {"text": "2", "dx": 10.27, "dy": 0, "fontSize": 26.525, "at": 1},
+          "startGap": 6.34,
+          "endGap": 21.6,
+          "strokeWidth": 1.66
+        },
+        {
+          "id": "e2",
+          "from": "P01",
+          "to": "P02",
+          "label": {"text": "Ⅱ", "dx": -2.66, "dy": -16.52, "fontSize": 23.931},
+          "caption": {"text": "2", "dx": 10.27, "dy": 0, "fontSize": 26.525, "at": 1},
+          "startGap": 6.34,
+          "endGap": 21.6,
+          "strokeWidth": 1.66
+        },
+        {
+          "id": "e3",
+          "from": "P10",
+          "to": "P11",
+          "label": {"text": "Ⅲ", "dx": -1.66, "dy": -15.52, "fontSize": 24.995},
+          "caption": {"text": "2", "dx": 10.27, "dy": 0, "fontSize": 26.525, "at": 1},
+          "startGap": 6.34,
+          "endGap": 21.6,
+          "strokeWidth": 1.66
+        },
+        {
+          "id": "e4",
+          "from": "P11",
+          "to": "P12",
+          "label": {"text": "Ⅳ", "dx": -8.66, "dy": -16.52, "fontSize": 23.931},
+          "caption": {"text": "2", "dx": 10.27, "dy": 0, "fontSize": 26.525, "at": 1},
+          "startGap": 6.34,
+          "endGap": 21.6,
+          "strokeWidth": 1.66
+        }
+      ],
+      "strokeWidth": 1.25,
+      "headSize": 11.96,
+      "fontSize": 23
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {
+    "width": 327,
+    "height": 396
+  },
+  "description": "2025-CSAT-physics1-Q08-F01 · 매질 경계를 통과하는 파면과 진행 방향 · 아래 그래프의 시간 단위는 t₀, 변위는 진폭을 1로 놓은 상대값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "wavefronts",
+      "x": 19.37,
+      "y": 12.12,
+      "width": 292.92,
+      "height": 147.7,
+      "fontSize": 26.5,
+      "strokeWidth": 1.48,
+      "sources": [
+        {
+          "id": "A",
+          "kind": "plane",
+          "x": -20.49,
+          "y": 48.0,
+          "angle": 25.81,
+          "wavelength": 28.006553,
+          "count": 8,
+          "alternate": false,
+          "refraction": {
+            "normal": 0,
+            "fill": "#e4e4e4",
+            "boundaries": [
+              {
+                "at": 135.08,
+                "angle": 60.99,
+                "fill": "#cacaca"
+              }
+            ]
+          }
+        }
+      ],
+      "points": [
+        {
+          "id": "p",
+          "at": {
+            "source": "A",
+            "front": 3,
+            "crossing": {
+              "edge": 0,
+              "across": 146.06
+            }
+          },
+          "dot": 4.32,
+          "label": {
+            "text": "p",
+            "dx": -14.3,
+            "dy": 0.55
+          }
+        },
+        {
+          "id": "q",
+          "at": {
+            "source": "A",
+            "front": 6,
+            "crossing": {
+              "edge": 0,
+              "axis": "transmitted",
+              "across": -124.67
+            }
+          },
+          "dot": 4.33,
+          "label": {
+            "text": "q",
+            "dx": -15.64,
+            "dy": 0.5
+          }
+        }
+      ],
+      "guides": [
+        {
+          "from": {
+            "source": "A",
+            "front": 4,
+            "crossing": {
+              "edge": 0,
+              "along": -112.87,
+              "step": 0.495
+            }
+          },
+          "to": {
+            "source": "A",
+            "front": 4,
+            "crossing": {
+              "edge": 0,
+              "axis": "transmitted",
+              "along": 0,
+              "step": 0.495
+            }
+          },
+          "strokeWidth": 1.04,
+          "dash": [
+            4.75,
+            3.5
+          ]
+        },
+        {
+          "from": {
+            "source": "A",
+            "front": 4,
+            "crossing": {
+              "edge": 0,
+              "axis": "transmitted",
+              "along": 0,
+              "step": 0.495
+            }
+          },
+          "to": {
+            "source": "A",
+            "front": 4,
+            "crossing": {
+              "edge": 0,
+              "axis": "transmitted",
+              "along": 77.64,
+              "step": 0.495
+            }
+          },
+          "strokeWidth": 1.04,
+          "dash": [
+            4.75,
+            3.5
+          ]
+        },
+        {
+          "from": {
+            "source": "A",
+            "front": 4,
+            "crossing": {
+              "edge": 0,
+              "along": -61.61,
+              "step": 0.495
+            }
+          },
+          "to": {
+            "source": "A",
+            "front": 4,
+            "crossing": {
+              "edge": 0,
+              "along": -50.23,
+              "step": 0.495
+            }
+          },
+          "strokeWidth": 1.12,
+          "headSize": 11,
+          "kind": "arrow"
+        },
+        {
+          "from": {
+            "source": "A",
+            "front": 4,
+            "crossing": {
+              "edge": 0,
+              "axis": "transmitted",
+              "along": 54.9,
+              "step": 0.495
+            }
+          },
+          "to": {
+            "source": "A",
+            "front": 4,
+            "crossing": {
+              "edge": 0,
+              "axis": "transmitted",
+              "along": 65.7,
+              "step": 0.495
+            }
+          },
+          "strokeWidth": 1.12,
+          "headSize": 11,
+          "kind": "arrow"
+        },
+        {
+          "from": {
+            "source": "A",
+            "front": 4,
+            "crossing": {
+              "edge": 0,
+              "across": 73.17
+            }
+          },
+          "to": {
+            "source": "A",
+            "front": 5,
+            "crossing": {
+              "edge": 0,
+              "across": 15.25
+            }
+          },
+          "strokeWidth": 0.85,
+          "headSize": 10,
+          "kind": "double"
+        },
+        {
+          "from": {
+            "source": "A",
+            "front": 4,
+            "crossing": {
+              "edge": 0,
+              "axis": "transmitted",
+              "across": -46.72
+            }
+          },
+          "to": {
+            "source": "A",
+            "front": 5,
+            "crossing": {
+              "edge": 0,
+              "axis": "transmitted",
+              "across": -77.9
+            }
+          },
+          "strokeWidth": 0.85,
+          "headSize": 10,
+          "kind": "double"
+        },
+        {
+          "from": {
+            "x": 45.18,
+            "y": 278.03
+          },
+          "to": {
+            "x": 299.78,
+            "y": 278.03
+          },
+          "strokeWidth": 1.47,
+          "headSize": 15,
+          "kind": "arrow"
+        },
+        {
+          "from": {
+            "x": 45.18,
+            "y": 344.54
+          },
+          "to": {
+            "x": 45.18,
+            "y": 193.48
+          },
+          "strokeWidth": 1.47,
+          "headSize": 15,
+          "kind": "arrow"
+        },
+        {
+          "from": {
+            "x": 45.18,
+            "y": 231.21
+          },
+          "to": {
+            "x": 231.83,
+            "y": 231.21
+          },
+          "strokeWidth": 0.9,
+          "dash": [
+            3.4,
+            2.7
+          ]
+        },
+        {
+          "from": {
+            "x": 231.83,
+            "y": 231.21
+          },
+          "to": {
+            "x": 231.83,
+            "y": 287.48
+          },
+          "strokeWidth": 0.9,
+          "dash": [
+            3.4,
+            2.7
+          ]
+        },
+        {
+          "from": {
+            "x": 138.53,
+            "y": 269.88
+          },
+          "to": {
+            "x": 138.53,
+            "y": 286.8
+          },
+          "strokeWidth": 0.9
+        },
+        {
+          "from": {
+            "x": 138.53,
+            "y": 310.9
+          },
+          "to": {
+            "x": 138.53,
+            "y": 324.86
+          },
+          "strokeWidth": 0.9,
+          "dash": [
+            3.4,
+            2.7
+          ]
+        },
+        {
+          "from": {
+            "x": 45.18,
+            "y": 324.86
+          },
+          "to": {
+            "x": 138.53,
+            "y": 324.86
+          },
+          "strokeWidth": 0.9,
+          "dash": [
+            3.4,
+            2.7
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "x": 15.38,
+          "y": 16.68,
+          "text": "A",
+          "fontSize": 27.5
+        },
+        {
+          "x": 278.63,
+          "y": 16.88,
+          "text": "B",
+          "fontSize": 27.5
+        },
+        {
+          "x": 109.13,
+          "y": 27.33,
+          "text": "*d*",
+          "fontSize": 26.5
+        },
+        {
+          "x": 208.23,
+          "y": 118.58,
+          "text": "2*d*",
+          "fontSize": 26.5
+        },
+        {
+          "x": 40.78,
+          "y": 109.78,
+          "text": "진행",
+          "fontSize": 20.8,
+          "angle": -25.8
+        },
+        {
+          "x": 89.97,
+          "y": 85.9,
+          "text": "방향",
+          "fontSize": 20.8,
+          "angle": -25.8
+        },
+        {
+          "x": 146.43,
+          "y": 169.13,
+          "text": "(가)",
+          "fontSize": 31.5
+        },
+        {
+          "x": 15.23,
+          "y": 205.43,
+          "text": "변위",
+          "fontSize": 24
+        },
+        {
+          "x": 33.93,
+          "y": 278.03,
+          "text": "0",
+          "fontSize": 26.5
+        },
+        {
+          "x": 137.98,
+          "y": 297.28,
+          "text": "*t*_0",
+          "fontSize": 26.5
+        },
+        {
+          "x": 232.01,
+          "y": 297.28,
+          "text": "2*t*_0",
+          "fontSize": 26.5
+        },
+        {
+          "x": 293.43,
+          "y": 297.48,
+          "text": "*t*",
+          "fontSize": 26.5
+        },
+        {
+          "x": 146.43,
+          "y": 361.75,
+          "text": "(나)",
+          "fontSize": 31.5
+        }
+      ]
+    },
+    {
+      "type": "plotSeries",
+      "from": {
+        "data": "trace"
+      },
+      "x": {
+        "scale": "time",
+        "field": "time"
+      },
+      "y": {
+        "scale": "ordinate",
+        "field": "displacement"
+      },
+      "line": {
+        "name": "traceLine",
+        "encode": {
+          "stroke": {
+            "value": "black"
+          },
+          "strokeWidth": {
+            "value": 2.7
+          }
+        }
+      }
+    }
+  ],
+  "signals": [
+    {
+      "name": "period",
+      "value": 2
+    }
+  ],
+  "data": [
+    {
+      "name": "trace",
+      "transform": [
+        {
+          "type": "wave",
+          "start": 0,
+          "end": 2.36,
+          "period": {
+            "signal": "period"
+          },
+          "amplitude": 1,
+          "phase": 0,
+          "as": [
+            "time",
+            "displacement"
+          ]
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "time",
+      "type": "linear",
+      "domain": {
+        "data": "trace",
+        "field": "time"
+      },
+      "range": "plotX",
+      "zero": false
+    },
+    {
+      "name": "ordinate",
+      "type": "linear",
+      "domain": [
+        0,
+        1
+      ],
+      "range": "plotY",
+      "zero": false
+    }
+  ],
+  "plot": {
+    "left": 64.55,
+    "right": 284.85,
+    "bottom": 290.15,
+    "top": 243.32
+  }
+}

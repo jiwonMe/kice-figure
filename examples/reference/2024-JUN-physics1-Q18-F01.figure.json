@@ -1,0 +1,153 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 927, "height": 252},
+  "description": "2024-JUN-physics1-Q18-F01 · 직선·구간 경로와 운동 표지 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 9.39,
+      "y": 143.78,
+      "length": 907.83,
+      "size": 38.7,
+      "bodies": [
+        {
+          "id": "A1",
+          "at": 51.05,
+          "width": 38.7,
+          "height": 17.9,
+          "lift": 71.01,
+          "shape": "car",
+          "dash": [3, 2.6],
+          "strokeWidth": 0.85,
+          "label": {"text": "A", "dx": -32, "dy": -0.3}
+        },
+        {
+          "id": "A2",
+          "at": 204.86,
+          "width": 38.7,
+          "height": 17.9,
+          "lift": 71.01,
+          "shape": "car",
+          "strokeWidth": 0.85,
+          "arrow": {"length": 34.67, "gap": 6.35, "offset": 0, "headSize": 11, "strokeWidth": 1.6}
+        },
+        {
+          "id": "A3",
+          "at": 780.41,
+          "width": 38.7,
+          "height": 17.9,
+          "lift": 71.01,
+          "shape": "car",
+          "fill": "#b0b0b0",
+          "strokeWidth": 0.85,
+          "arrow": {
+            "length": 34.7,
+            "label": {"text": "*v*_A", "dx": -2, "dy": -19.55},
+            "gap": 6.33,
+            "offset": 0,
+            "headSize": 11,
+            "strokeWidth": 1.6
+          }
+        },
+        {
+          "id": "B1",
+          "at": 51.05,
+          "width": 38.7,
+          "height": 17.9,
+          "lift": 17.58,
+          "shape": "car",
+          "strokeWidth": 0.85,
+          "label": {"text": "B", "dx": -32, "dy": -0.3}
+        },
+        {
+          "id": "B2",
+          "at": 626.74,
+          "width": 38.7,
+          "height": 17.9,
+          "lift": 17.58,
+          "shape": "car",
+          "fill": "#b0b0b0",
+          "strokeWidth": 0.85,
+          "arrow": {
+            "length": 34.87,
+            "label": {"text": "*v*_B", "dx": -2, "dy": -19.55},
+            "gap": 6.25,
+            "offset": 0,
+            "headSize": 11,
+            "strokeWidth": 1.6
+          }
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.12,
+      "ticks": [
+        {"at": 70.78, "label": {"text": "출발선", "dy": 17.6, "fontSize": 22.96}, "size": 9.55, "kind": "gate"},
+        {"at": 224.18, "label": {"text": "P", "dy": 17.6, "fontSize": 26.7}, "size": 9.55, "kind": "gate"},
+        {"at": 554.31, "size": 9.55, "kind": "gate"},
+        {"at": 861.07, "label": {"text": "도착선", "dy": 17.6, "fontSize": 22.96}, "size": 9.55, "kind": "gate"}
+      ],
+      "guides": [
+        {
+          "from": {"x": 70.78, "y": -110},
+          "to": {"x": 224.18, "y": -110},
+          "baseline": -123.29,
+          "kind": "dimension",
+          "label": "*L*",
+          "dy": 0,
+          "headSize": 11,
+          "extension": 13.1,
+          "strokeWidth": 0.9
+        },
+        {
+          "from": {"x": 646.1, "y": -110},
+          "to": {"x": 799.6, "y": -110},
+          "baseline": -123.29,
+          "kind": "dimension",
+          "label": "*L*",
+          "dy": 0,
+          "headSize": 11,
+          "extension": 13.1,
+          "strokeWidth": 0.9
+        },
+        {
+          "from": {"x": 70.78, "y": 31.4},
+          "to": {"x": 224.18, "y": 31.4},
+          "baseline": 41.62,
+          "kind": "dimension",
+          "headSize": 11,
+          "extension": 7,
+          "strokeWidth": 0.9
+        },
+        {
+          "from": {"x": 224.18, "y": 31.4},
+          "to": {"x": 554.31, "y": -1},
+          "baseline": 41.62,
+          "kind": "dimension",
+          "headSize": 11,
+          "extension": 7,
+          "strokeWidth": 0.9
+        },
+        {
+          "from": {"x": 554.31, "y": -1},
+          "to": {"x": 861.07, "y": 31.4},
+          "baseline": 41.62,
+          "kind": "dimension",
+          "headSize": 11,
+          "extension": 7,
+          "strokeWidth": 0.9
+        }
+      ],
+      "road": {"height": 106.53, "dash": [14.77, 9.32]},
+      "annotations": [
+        {"x": 148.11, "y": 57.94, "text": "등가속도 운동", "fontSize": 22.86},
+        {"x": 148.11, "y": 84.86, "text": "구간 Ⅰ", "fontSize": 23.78},
+        {"x": 385.8, "y": 57.94, "text": "등속도 운동", "fontSize": 22.86},
+        {"x": 385.8, "y": 84.86, "text": "구간 Ⅱ", "fontSize": 23.78},
+        {"x": 706.52, "y": 57.94, "text": "등가속도 운동", "fontSize": 22.86},
+        {"x": 706.52, "y": 84.86, "text": "구간 Ⅲ", "fontSize": 23.78}
+      ]
+    }
+  ]
+}

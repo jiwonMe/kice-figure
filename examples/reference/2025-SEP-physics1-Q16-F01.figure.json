@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 315, "height": 324},
+  "description": "2025-SEP-physics1-Q16-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 122.4,
+      "y": 152.2,
+      "unit": 60.68,
+      "points": [{"id": "O", "x": 0, "y": 0, "kind": "dot", "radius": 4.45, "label": "O", "dx": -13, "dy": 15}],
+      "xAxis": {
+        "min": -1.69,
+        "max": 3,
+        "ticks": [
+          {"at": -1, "label": "−*d*", "dx": -21, "dy": 16, "length": 0},
+          {"at": 1, "label": "*d*", "dx": 0, "dy": 16, "length": 9, "side": "positive"},
+          {"at": 2, "label": "2*d*", "dx": 18, "dy": 16, "length": 0}
+        ]
+      },
+      "yAxis": {"min": -2.091, "max": 2.15},
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "A",
+          "from": {"x": -1, "y": -2.09},
+          "to": {"x": -1, "y": 1.596},
+          "thickness": 5,
+          "label": "A",
+          "dx": 0,
+          "dy": -127,
+          "current": {"at": 0.92, "offset": -11, "length": 35, "label": "*I*_0", "dx": 17, "dy": 4, "strokeWidth": 1.1}
+        },
+        {
+          "kind": "loop",
+          "id": "B",
+          "center": {"x": 0, "y": 0},
+          "radius": 0.626,
+          "thickness": 5,
+          "label": "B",
+          "dx": 13,
+          "dy": -55
+        },
+        {
+          "kind": "straight",
+          "id": "C",
+          "from": {"x": 2, "y": -2.09},
+          "to": {"x": 2, "y": 1.596},
+          "thickness": 5,
+          "label": "C",
+          "dx": 0,
+          "dy": -127
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": 47.4, "y": 147.8, "text": ":  시계 방향", "fontSize": 20.5}]
+    },
+    {
+      "type": "orbitSystem",
+      "x": 100.8,
+      "y": 300.7,
+      "fontSize": 19.5,
+      "bodies": [],
+      "orbits": [{"id": "clockwise", "rx": 10.45, "strokeWidth": 1.02, "clockwise": true, "arrows": [{"angle": 358, "size": 5.2}]}]
+    }
+  ]
+}

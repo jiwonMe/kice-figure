@@ -1,0 +1,75 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 888, "height": 315},
+  "description": "2026-JUN-chem1-Q20-F01 · 분리 피스톤·구획 부피 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 10.6,
+          "y": 142.4,
+          "width": 274.3,
+          "height": 116.5,
+          "chambers": [
+            {"text": "X_aY_{2a}(*g*)\n3*V* L", "lineHeight": 48},
+            {"text": "X_bY_{2b}(*g*)\n2*V* L", "fontSize": 26, "lineHeight": 48}
+          ],
+          "axis": "x",
+          "dividers": [{"kind": "piston", "at": 0.597521, "thickness": 6.8, "label": {"text": "피스톤", "along": 0.13, "dx": 41, "dy": -34}}],
+          "caption": "(가)",
+          "captionGap": 29.1,
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 349.9,
+          "y": 9.4,
+          "width": 213.0,
+          "height": 249.5,
+          "chambers": [
+            {"text": ""},
+            {"text": "X_aY_{2a}(*g*)\t*m* mol\nX_bY_{2b}(*g*)\t3*n* mol\n7*w* g", "dy": 2, "lineHeight": 47, "columnWidth": 196}
+          ],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.36513, "thickness": 6.7}],
+          "caption": "(나)",
+          "captionGap": 29.1,
+          "id": "B"
+        },
+        {
+          "shape": "box",
+          "x": 664.8,
+          "y": 9.4,
+          "width": 213.0,
+          "height": 249.5,
+          "chambers": [
+            {"text": ""},
+            {"text": "X_aY_{3a}(*g*)\t*m* mol\nX_bY_{2b}(*g*)\t5*n* mol\n10*w* g", "lineHeight": 54, "columnWidth": 195}
+          ],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.157916, "thickness": 6.7}],
+          "caption": "(다)",
+          "captionGap": 29.1,
+          "id": "C"
+        }
+      ],
+      "callouts": [
+        {
+          "x": 612,
+          "y": 26,
+          "text": "피스톤",
+          "fontSize": 22.6,
+          "targets": [{"vessel": "B", "divider": 0, "along": 0.9}, {"vessel": "C", "divider": 0, "along": 0.24}]
+        }
+      ]
+    }
+  ]
+}

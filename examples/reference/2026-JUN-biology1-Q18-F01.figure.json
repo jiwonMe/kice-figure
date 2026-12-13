@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 177, "height": 168},
+  "description": "2026-JUN-biology1-Q18-F01 · 염색체상 대립유전자 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 82.23,
+      "y": 83.75,
+      "cell": {"rx": 73.28, "strokeWidth": 1.32},
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 5.34,
+          "fill": "black",
+          "x": -32.88,
+          "y": -23.49,
+          "arms": [{"x": 3.63, "y": -21.84, "bend": 0.94}, {"x": -14.07, "y": 11.7, "bend": 0.87}],
+          "neck": 0.27,
+          "centerRadius": 2.21,
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 9.19,
+          "fill": "white",
+          "x": 1.41,
+          "y": -29.26,
+          "arms": [
+            {
+              "x": 12.95,
+              "y": -29.66,
+              "bend": 1.45,
+              "band": {"at": 0.83, "width": 4.05, "label": {"text": "B", "dx": -17.9585, "dy": -3.5347}}
+            },
+            {"x": 0.02, "y": 35.64, "bend": -1.25}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.75,
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 9.19,
+          "fill": "white",
+          "x": 20.68,
+          "y": -19.84,
+          "arms": [
+            {
+              "x": 5.13,
+              "y": 32.53,
+              "bend": -1.35,
+              "band": {"at": 0.83, "width": 4.05, "label": {"text": "b", "dx": 14.3147, "dy": -8.0386}}
+            },
+            {"x": 9.21, "y": -34.85, "bend": 1.33}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.75,
+          "id": "C3"
+        },
+        {
+          "kind": "arms",
+          "width": 7.02,
+          "fill": "#d3d3d3",
+          "x": -27.46,
+          "y": 21.62,
+          "arms": [
+            {
+              "x": -19.41,
+              "y": -20.19,
+              "bend": 2.2,
+              "band": {"at": 0.75, "width": 3.67, "label": {"text": "A", "dx": -10.213, "dy": 13.089}}
+            },
+            {"x": 31.14, "y": 1.53, "bend": -1.42}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.54,
+          "id": "C4"
+        },
+        {
+          "kind": "arms",
+          "width": 5.34,
+          "fill": "black",
+          "x": -11.3,
+          "y": 43.14,
+          "arms": [{"x": -18.14, "y": -10.56, "bend": -1.39}, {"x": 5.63, "y": 18.27, "bend": 0.67}],
+          "neck": 0.27,
+          "centerRadius": 2.21,
+          "id": "C5"
+        },
+        {
+          "kind": "arms",
+          "width": 7.02,
+          "fill": "#d3d3d3",
+          "x": 37.78,
+          "y": 31.43,
+          "arms": [
+            {
+              "x": -27.3,
+              "y": 4.14,
+              "bend": 1.31,
+              "band": {"at": 0.83, "width": 3.67, "label": {"text": "A", "dx": 0.0381, "dy": 17.1228}}
+            },
+            {"x": 19.25, "y": -24.99, "bend": -1.6}
+          ],
+          "neck": 0.27,
+          "centerRadius": 2.54,
+          "id": "C6"
+        }
+      ],
+      "strokeWidth": 0.94,
+      "fontSize": 26.6
+    }
+  ]
+}

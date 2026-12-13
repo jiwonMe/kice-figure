@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 864, "height": 348},
+  "description": "2025-SEP-physics1-Q09-F01 · 파면과 관측점 · 마루와 골의 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "wavefronts",
+      "x": 8.5,
+      "y": 7.95,
+      "width": 399,
+      "height": 269,
+      "fontSize": 26.5,
+      "strokeWidth": 1.02,
+      "dash": [4.4, 3.1],
+      "sources": [
+        {
+          "id": "S1",
+          "kind": "circular",
+          "x": 133.4,
+          "y": 133.47,
+          "wavelength": 65.68,
+          "count": 4,
+          "first": "trough",
+          "label": {"text": "S_1", "dx": -16, "dy": 0, "haloWidth": 4},
+          "dot": 4.25
+        },
+        {
+          "id": "S2",
+          "kind": "circular",
+          "x": 264.48,
+          "y": 133.47,
+          "wavelength": 65.68,
+          "count": 4,
+          "label": {"text": "S_2", "dx": 20, "dy": 0, "haloWidth": 4},
+          "dot": 4.25
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "at": {"source": "S1", "front": 2, "meet": {"source": "S2", "front": 3, "side": 1}},
+          "dot": 4.5,
+          "label": {"text": "A", "dx": -2, "dy": -17}
+        }
+      ],
+      "legend": {"x": 387.7, "y": 255.75, "length": 29.8, "fontSize": 22.5, "vertical": true, "gap": 7.8},
+      "guides": [
+        {
+          "from": {"source": "S2", "front": 0, "angle": 60},
+          "to": {"source": "S2", "front": 2, "angle": 60},
+          "label": "*d*_1",
+          "dx": 14.5,
+          "dy": 6.6,
+          "strokeWidth": 0.92,
+          "headSize": 10,
+          "kind": "double"
+        }
+      ],
+      "annotations": [{"x": 199.4, "y": 311.95, "text": "(가)", "fontSize": 33}]
+    },
+    {
+      "type": "wavefronts",
+      "x": 460,
+      "y": 8.1,
+      "width": 397,
+      "height": 269,
+      "fontSize": 26.5,
+      "strokeWidth": 1.02,
+      "dash": [4.5, 3.1],
+      "sources": [
+        {
+          "id": "S1",
+          "kind": "circular",
+          "x": 133.45,
+          "y": 133.37,
+          "wavelength": 32.82,
+          "count": 8,
+          "label": {"text": "S_1", "dx": -17, "dy": 0, "haloWidth": 4},
+          "dot": 4.25
+        },
+        {
+          "id": "S2",
+          "kind": "circular",
+          "x": 264.25,
+          "y": 133.37,
+          "wavelength": 32.82,
+          "count": 8,
+          "label": {"text": "S_2", "dx": 21, "dy": 0, "haloWidth": 4},
+          "dot": 4.25
+        }
+      ],
+      "guides": [
+        {
+          "from": {"source": "S2", "front": 2, "angle": 60},
+          "to": {"source": "S2", "front": 4, "angle": 60},
+          "label": "*d*_2",
+          "dx": 14.2,
+          "dy": 6.6,
+          "strokeWidth": 0.91,
+          "headSize": 10,
+          "kind": "double"
+        }
+      ],
+      "annotations": [{"x": 198.5, "y": 311.9, "text": "(나)", "fontSize": 33}]
+    }
+  ]
+}

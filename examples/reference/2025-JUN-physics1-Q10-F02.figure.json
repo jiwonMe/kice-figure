@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 525, "height": 315},
+  "description": "2025-JUN-physics1-Q10-F02 · 기체의 과정별 일 · 상태 그래프와 함께 제시한 표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "table",
+      "x": 11.5,
+      "y": 11.47,
+      "columns": [{"width": 141}, {"width": 362.98}],
+      "rowHeight": 52.78,
+      "font": "Latin Modern Math",
+      "fontSize": 30.52,
+      "snap": false,
+      "strokeWidth": 1.05,
+      "rows": [
+        {
+          "height": 81.05,
+          "fontSize": 28.9,
+          "lineHeight": 36.01,
+          "font": "kice:gothic",
+          "cells": ["과정", "기체가 외부에 한 일 또는\n외부로부터 받은 일(J)"]
+        },
+        {"height": 52.75, "cells": ["A → B", 140]},
+        {"height": 52.75, "cells": ["B → C", 400]},
+        {"height": 52.75, "cells": ["C → D", 240]},
+        {"height": 52.75, "cells": ["D → A", 150]}
+      ]
+    }
+  ]
+}

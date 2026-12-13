@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 387, "height": 150},
+  "description": "2023-SEP-physics1-Q10-F07 · 파형·주기 곡선 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 60.08,
+      "y": 84.51,
+      "xAxis": {"max": 1.272, "unit": 102.56, "title": {"text": "*t*", "dx": -9.25, "dy": 12.8, "fontSize": 21.42}},
+      "yAxis": {"max": 2.43, "unit": 28.57, "min": -1.749, "title": {"text": "변위", "dx": -27.08, "dy": 10.56, "fontSize": 21.03}},
+      "series": [{"id": "wave", "kind": "wave", "start": 0, "end": 1, "amplitude": 1, "period": 1, "crest": 0, "strokeWidth": 2.95}],
+      "origin": {"text": "0", "dx": -9.96, "dy": 0.1},
+      "fontSize": 20.64,
+      "strokeWidth": 2.42
+    },
+    {
+      "type": "signalPlot",
+      "x": 241.34,
+      "y": 84.51,
+      "xAxis": {"max": 1.272, "unit": 102.56, "title": {"text": "*t*", "dx": -9.25, "dy": 12.8, "fontSize": 21.42}},
+      "yAxis": {"max": 2.43, "unit": 28.57, "min": -1.749, "title": {"text": "변위", "dx": -27.08, "dy": 10.56, "fontSize": 21.03}},
+      "series": [{"id": "constant", "kind": "curve", "knots": [{"x": 0, "y": 1}, {"x": 1, "y": 1}], "strokeWidth": 3}],
+      "origin": {"text": "0", "dx": -9.96, "dy": 0.1},
+      "fontSize": 20.64,
+      "strokeWidth": 2.42
+    }
+  ]
+}

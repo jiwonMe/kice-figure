@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 141, "height": 312},
+  "description": "2027-SEP-physics1-Q08-F01 · 용수철·연결체 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 10.84,
+      "y": 269.47,
+      "length": 119.33,
+      "size": 34.58,
+      "bodies": [
+        {
+          "id": "A",
+          "at": 57.62,
+          "lift": 178.73,
+          "label": {"text": "A"},
+          "arrow": {
+            "length": 46.72,
+            "label": {"text": "10 N", "dx": 32.27, "dy": 0},
+            "gap": 0,
+            "offset": 0,
+            "headSize": 13.15,
+            "strokeWidth": 2.81,
+            "axis": "y"
+          }
+        },
+        {"id": "B", "at": 57.62, "lift": 72.07, "label": {"text": "B"}}
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.03,
+      "surface": {"text": "수평면", "dx": -33.29, "dy": 16.71, "fontSize": 22.9},
+      "springs": [
+        {
+          "from": {"body": "A", "edge": "bottom"},
+          "to": {"body": "B", "edge": "top"},
+          "radius": 13.47,
+          "coils": 6,
+          "strokeWidth": 1.55
+        },
+        {"from": {"body": "B", "edge": "bottom"}, "to": 57.62, "radius": 13.47, "coils": 6, "strokeWidth": 1.55}
+      ],
+      "annotations": [
+        {"x": 90.51, "y": -141.98, "text": "P", "fontSize": 26.5},
+        {"x": 89.82, "y": -34.86, "text": "Q", "fontSize": 26.5},
+        {"kind": "line", "x": 57.62, "y": -221.69, "x2": 66.0, "y2": -221.69, "strokeWidth": 1.0},
+        {"kind": "line", "x": 57.62, "y": -170.3, "x2": 66.0, "y2": -170.3, "strokeWidth": 1.0},
+        {"kind": "line", "x": 57.62, "y": -114.82, "x2": 66.0, "y2": -114.82, "strokeWidth": 1.0},
+        {"kind": "line", "x": 57.62, "y": -63.76, "x2": 66.0, "y2": -63.76, "strokeWidth": 1.0},
+        {"kind": "line", "x": 57.62, "y": -8.45, "x2": 66.0, "y2": -8.45, "strokeWidth": 1.0}
+      ]
+    }
+  ]
+}

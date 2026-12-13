@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 447, "height": 216},
+  "description": "2025-CSAT-physics1-Q14-F01 · 3층 매질에서의 굴절과 반사",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "P", "x": 60, "y": 34.5, "label": {"text": "P", "dx": -8, "dy": -3}},
+        {"id": "a", "on": "AB", "at": 0.283, "normal": {"forward": 29, "backward": 29}},
+        {"id": "b", "on": "BC", "at": 0.36},
+        {"id": "end", "x": 183, "y": 98},
+        {"id": "Q", "x": 224, "y": 100, "label": {"text": "Q", "dx": -11, "dy": -6}},
+        {"id": "q", "on": "BC", "at": 0.668, "normal": {"forward": 29, "backward": 29}},
+        {"id": "R", "x": 407, "y": 179.7, "label": {"text": "R", "dx": 13, "dy": 2}},
+        {"id": "r", "on": "BC", "at": 0.774, "normal": {"forward": 29, "backward": 29}}
+      ],
+      "boundaries": [
+        {"id": "AB", "kind": "line", "from": {"x": 9, "y": 74.5}, "to": {"x": 434.7, "y": 74.5}},
+        {"id": "BC", "kind": "line", "from": {"x": 9, "y": 139.8}, "to": {"x": 434.7, "y": 139.8}}
+      ],
+      "rays": [
+        {"id": "P", "via": ["P", "a", "b", "end"], "heads": [0.635, 0.73, 1], "strokeWidth": 2.54},
+        {"id": "Q", "via": ["Q", "q"], "heads": [0.638], "strokeWidth": 2.54},
+        {"id": "R", "via": ["R", "r"], "heads": [0.626], "strokeWidth": 2.54}
+      ],
+      "angles": [
+        {"at": "a", "from": "P", "to": {"normal": 1}, "radius": 11, "label": "*θ*", "dx": 4, "dy": 3},
+        {"at": "a", "from": 180, "to": {"normal": -1}, "radius": 11.2, "square": true},
+        {"at": "q", "from": "Q", "to": {"normal": 1}, "radius": 11, "label": "*θ*", "dx": 4, "dy": 3},
+        {"at": "q", "from": 180, "to": {"normal": -1}, "radius": 11.6, "square": true},
+        {"at": "r", "from": "R", "to": {"normal": -1}, "radius": 11.8, "label": "*θ*", "dx": -4, "dy": -2},
+        {"at": "r", "from": 0, "to": {"normal": 1}, "radius": 11.5, "square": true}
+      ],
+      "guides": [
+        {
+          "from": "a",
+          "to": {"node": "a", "direction": {"reverse": "P"}, "distance": 42},
+          "dash": [1, 2.5],
+          "strokeWidth": 0.95
+        },
+        {"from": {"x": 423.2, "y": 74.5}, "to": {"x": 423.2, "y": 63.0}, "strokeWidth": 0.83},
+        {"from": {"x": 423.2, "y": 63.0}, "to": {"x": 434.7, "y": 63.0}, "strokeWidth": 0.83},
+        {"from": {"x": 423.2, "y": 139.8}, "to": {"x": 423.2, "y": 128.3}, "strokeWidth": 0.83},
+        {"from": {"x": 423.2, "y": 128.3}, "to": {"x": 434.7, "y": 128.3}, "strokeWidth": 0.83}
+      ],
+      "media": [
+        {
+          "id": "block",
+          "polygon": [{"x": 9, "y": 9}, {"x": 434.7, "y": 9}, {"x": 434.7, "y": 205.3}, {"x": 9, "y": 205.3}],
+          "strokeWidth": 1.2
+        }
+      ],
+      "annotations": [
+        {"x": 24, "y": 43, "text": "A", "fontSize": 26.5},
+        {"x": 24, "y": 108, "text": "B", "fontSize": 26.5},
+        {"x": 24, "y": 171, "text": "C", "fontSize": 26.5}
+      ]
+    }
+  ]
+}

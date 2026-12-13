@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 594, "height": 291},
+  "description": "2027-JUN-physics2-Q12-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 272.63,
+      "y": 51.96,
+      "unit": 40,
+      "points": [
+        {
+          "id": "s1",
+          "x": -1.48925,
+          "y": 0.533,
+          "kind": "into",
+          "radius": 9.65,
+          "label": "2*B*_0",
+          "dx": -36.05,
+          "dy": -3.25,
+          "fill": "#d2d2d2",
+          "strokeWidth": 0.92
+        },
+        {
+          "id": "s2",
+          "x": 6.68525,
+          "y": 0.5145,
+          "kind": "into",
+          "radius": 9.65,
+          "label": "*B*_0",
+          "dx": -29.7,
+          "dy": -2.96,
+          "fill": "#e5e5e5",
+          "strokeWidth": 0.92
+        }
+      ],
+      "xAxis": {"min": 0.0, "max": 1.12225, "ticks": [], "dy": 12},
+      "yAxis": {"min": 0.0, "max": 1.12425, "ticks": [], "dy": 5},
+      "regions": [
+        {"x": -6.62225, "y": -5.76075, "width": 5.70375, "height": 6.9195, "fill": "#d2d2d2", "strokeWidth": 0.91},
+        {"x": 1.55425, "y": -5.76075, "width": 5.7035, "height": 6.9195, "fill": "#e5e5e5", "strokeWidth": 0.91}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": -220.83, "y": -24.97, "text": "영역 Ⅰ", "fontSize": 22.81},
+        {"x": 107.35, "y": -25.01, "text": "영역 Ⅱ", "fontSize": 22.81}
+      ]
+    },
+    {
+      "type": "railCircuit",
+      "x": 7.76,
+      "y": 241.04,
+      "track": {"kind": "linear", "length": 555.13},
+      "gap": 79.72,
+      "rods": [
+        {
+          "id": "A",
+          "at": 0.2069425,
+          "thickness": 5.98,
+          "overhang": 10.72,
+          "label": {"text": "A", "dx": 0, "dy": 16.35},
+          "labelAt": 0,
+          "velocity": {"reverse": true, "gap": 11.03, "length": 40.61, "label": {"text": "*v*"}, "strokeWidth": 2.49, "headSize": 11.85},
+          "square": 15.67
+        },
+        {
+          "id": "B",
+          "at": 0.7944085,
+          "thickness": 5.98,
+          "overhang": 10.72,
+          "label": {"text": "B", "dx": 0, "dy": 16.35},
+          "labelAt": 0,
+          "velocity": {"gap": 11.03, "length": 40.61, "strokeWidth": 2.49, "headSize": 11.85},
+          "square": 15.67
+        }
+      ],
+      "strokeWidth": 1.47,
+      "fontSize": 26.46,
+      "step": {
+        "at": 0.50005,
+        "gap": 159.51,
+        "probe": {"at": 0.5, "radius": 4.17, "label": {"text": "p", "dx": 14.4, "dy": -6.73}},
+        "square": 15.59
+      },
+      "resistor": {
+        "length": 40.13,
+        "amplitude": 8.27,
+        "strokeWidth": 2.03,
+        "label": {"text": "저항", "dx": 0, "dy": 24.23, "fontSize": 22.76}
+      },
+      "measures": [
+        {"at": 0.2918956, "label": {"text": "*l*"}, "headSize": 11.29},
+        {"at": 0.7096356, "label": {"text": "2*l*"}, "headSize": 11.29}
+      ]
+    }
+  ]
+}

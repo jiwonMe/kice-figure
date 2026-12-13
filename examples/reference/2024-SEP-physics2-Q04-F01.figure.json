@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 375, "height": 258},
+  "description": "2024-SEP-physics2-Q04-F01 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 0.93,
+      "fontSize": 26,
+      "orbits": [
+        {"id": "o", "cx": 185.1, "cy": 131.1, "rx": 154.7, "ry": 114.5, "dash": [4, 3], "arrows": [{"angle": 155, "size": 16}]}
+      ],
+      "bodies": [
+        {"id": "a", "at": {"orbit": "o", "angle": 180}, "radius": 4.2, "label": "a", "dx": -15, "dy": -1},
+        {"id": "b", "at": {"orbit": "o", "angle": 0}, "radius": 4.2, "label": "b", "dx": 15, "dy": -1},
+        {"id": "c", "at": {"orbit": "o", "angle": 48.1}, "radius": 4.2, "label": "c", "dx": 0, "dy": -18},
+        {"id": "d", "at": {"x": 288.5, "y": 131.1}, "radius": 4.2, "label": "d", "dx": 0, "dy": 19},
+        {
+          "id": "moon",
+          "at": {"orbit": "o", "angle": 131.8},
+          "kind": "globe",
+          "radius": 6.4,
+          "label": "위성",
+          "dx": 0,
+          "dy": -24,
+          "fontSize": 22.5
+        },
+        {
+          "id": "planet",
+          "at": {"orbit": "o", "angle": "focus-"},
+          "kind": "globe",
+          "radius": 9.6,
+          "label": "행성",
+          "dx": 0,
+          "dy": 26,
+          "fontSize": 22.5
+        }
+      ],
+      "guides": [
+        {"from": {"orbit": "o", "angle": 0}, "to": {"orbit": "o", "angle": 180}, "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": "c", "to": "d", "dash": [4, 3], "strokeWidth": 0.85}
+      ],
+      "angles": [{"vertex": "d", "from": "c", "to": "b", "radius": 14, "square": true}]
+    }
+  ]
+}

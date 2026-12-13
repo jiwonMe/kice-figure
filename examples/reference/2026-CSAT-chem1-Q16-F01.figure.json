@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 807, "height": 258},
+  "description": "2026-CSAT-chem1-Q16-F01 · 비커별 용액과 조건 · 액면 위치와 조건 표기는 각각 편집 가능",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "x": 16.82,
+          "y": 11.28,
+          "width": 217.95,
+          "height": 191.23,
+          "shape": "box",
+          "open": "top",
+          "lip": 8.13,
+          "radius": 14,
+          "strokeWidth": 2.24,
+          "caption": "(가)",
+          "captionGap": 27.35,
+          "captionSize": 28.92,
+          "chambers": [{"text": ""}, {"text": "200 mL", "dy": -2.525, "fontSize": 27.64, "lineHeight": 32.74, "fill": "#e5e5e5"}],
+          "dividers": [{"kind": "surface", "at": 0.21304189, "thickness": 1.08}],
+          "id": "A"
+        },
+        {
+          "x": 292.75,
+          "y": 11.28,
+          "width": 217.95,
+          "height": 191.23,
+          "shape": "box",
+          "open": "top",
+          "lip": 8.13,
+          "radius": 14,
+          "strokeWidth": 2.24,
+          "caption": "(나)",
+          "captionGap": 27.35,
+          "captionSize": 28.92,
+          "chambers": [
+            {"text": ""},
+            {"text": "|pH−pOH| = 10.0\n100 mL", "dy": 1.215, "fontSize": 27.64, "lineHeight": 32.74, "fill": "#e5e5e5"}
+          ],
+          "dividers": [{"kind": "surface", "at": 0.60743607, "thickness": 1.08}],
+          "id": "B"
+        },
+        {
+          "x": 568.5,
+          "y": 11.28,
+          "width": 217.95,
+          "height": 191.23,
+          "shape": "box",
+          "open": "top",
+          "lip": 8.13,
+          "radius": 14,
+          "strokeWidth": 2.24,
+          "caption": "(다)",
+          "captionGap": 27.35,
+          "captionSize": 28.92,
+          "chambers": [{"text": ""}, {"text": "100 mL", "dy": 0.325, "fontSize": 27.64, "lineHeight": 32.74, "fill": "#e5e5e5"}],
+          "dividers": [{"kind": "surface", "at": 0.60743607, "thickness": 1.08}],
+          "id": "C"
+        }
+      ],
+      "fontSize": 26.66
+    }
+  ]
+}

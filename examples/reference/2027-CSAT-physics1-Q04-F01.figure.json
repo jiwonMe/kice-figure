@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 351, "height": 387},
+  "description": "2027-CSAT-physics1-Q04-F01 · 에너지 준위·전이 · 연결된 준위와 전이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "energyLevels",
+      "x": 130.25,
+      "y": 10.5,
+      "width": 156.5,
+      "height": 366.3,
+      "levels": [
+        {
+          "id": "4",
+          "y": 53.599999999999994,
+          "energy": {"text": "−\\frac{1}{16}*E*_0", "dx": -84, "dy": 0.0, "fontSize": 26.2, "leader": true},
+          "n": 4
+        },
+        {
+          "id": "3",
+          "y": 77.4,
+          "energy": {"text": "−\\frac{1}{9}*E*_0", "dx": -80, "dy": 57.099999999999994, "fontSize": 26.2, "leader": true},
+          "n": 3
+        },
+        {
+          "id": "2",
+          "y": 115.9,
+          "energy": {"text": "−\\frac{1}{4}*E*_0", "dx": -80, "dy": 110.6, "fontSize": 26.2, "leader": true},
+          "n": 2
+        },
+        {"id": "1", "y": 349.0, "energy": {"text": "−*E*_0", "dx": -27, "dy": 0}, "n": 1}
+      ],
+      "transitions": [
+        {"id": "a", "from": "4", "to": "1", "x": 30.9, "label": {"text": "a", "dx": 10, "dy": 28}},
+        {"id": "b", "from": "3", "to": "2", "x": 78.6, "label": {"text": "b", "dx": 11, "dy": -3}},
+        {"id": "c", "from": "4", "to": "3", "x": 126.1, "label": {"text": "c", "dx": 11, "dy": -2}}
+      ],
+      "fontSize": 26.1,
+      "strokeWidth": 2.42,
+      "title": {"text": "에너지", "dx": -45, "dy": 11, "fontSize": 23.6},
+      "axisWidth": 1.1
+    }
+  ]
+}

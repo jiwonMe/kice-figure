@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 453, "height": 363},
+  "description": "2027-JUN-physics1-Q11-F02 · 구간별 직선·운동 그래프 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 84.5,
+      "y": 274.97,
+      "xAxis": {
+        "max": 2.396,
+        "unit": 148.7,
+        "ticks": [
+          {"at": 1, "label": {"text": "*t*_0"}, "length": 0},
+          {"at": 2, "label": {"text": "2*t*_0"}, "length": 8.91, "side": "positive"}
+        ],
+        "title": {"text": "*t*", "dx": -9.37, "dy": 15.58}
+      },
+      "yAxis": {
+        "max": 1.212,
+        "unit": 217.98,
+        "ticks": [
+          {"at": 1, "label": {"text": "*v*_0", "dx": -16.61, "dy": -2.21}, "length": 8.75, "side": "positive"},
+          {
+            "at": 0.25,
+            "label": {"text": "\\frac{1}{4}*v*_0", "dx": -27.56, "dy": -1.48, "fontSize": 23.55},
+            "length": 8.75,
+            "side": "positive"
+          }
+        ],
+        "title": {"text": "속력", "dx": -29.61, "dy": 10.4, "fontSize": 23.48}
+      },
+      "series": [
+        {
+          "id": "A",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.0, "y": 1.0, "out": {"x": 0.313531, "y": -0.52914}},
+            {"x": 1.0, "y": 0.0, "in": {"x": -0.299906, "y": 0.109368}}
+          ],
+          "strokeWidth": 2.57,
+          "dash": [8.15, 4.42],
+          "label": {"text": "A", "dx": -21.14, "dy": -6.19},
+          "labelAt": 0.385
+        },
+        {
+          "id": "B",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.0, "y": 1.0, "out": {"x": 0.348756, "y": -0.30907}},
+            {
+              "x": 1.0,
+              "y": 0.25,
+              "in": {"x": -0.308507, "y": 0.174388},
+              "out": {"x": 0.324116, "y": -0.171773},
+              "xGuide": {},
+              "yGuide": {}
+            },
+            {"x": 2.0, "y": 0.0, "in": {"x": -0.385763, "y": 0.026516}}
+          ],
+          "strokeWidth": 2.53,
+          "label": {"text": "B", "dx": 6.42, "dy": -21.56},
+          "labelAt": 0.366
+        }
+      ],
+      "origin": {"text": "0", "dx": -11.39, "dy": 13.48},
+      "annotations": [{"x": 152.97, "y": 59.68, "text": "(나)", "fontSize": 29.6}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

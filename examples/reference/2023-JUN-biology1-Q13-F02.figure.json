@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 237, "height": 222},
+  "description": "2023-JUN-biology1-Q13-F02 · 핵형·염색체 배열 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 119.547,
+      "y": 112.156,
+      "cell": {"rx": 100.607, "strokeWidth": 1.577},
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 6.77,
+          "fill": "#303030",
+          "x": -42.977,
+          "y": 6.024,
+          "arms": [{"x": 2.98, "y": -22.62, "bend": -1.46}, {"x": -12.74, "y": 11.81, "bend": -0.32}],
+          "neck": 0.27,
+          "centerRadius": 3.19,
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 10.39,
+          "fill": "#b3b3b3",
+          "x": 17.133,
+          "y": -28.916,
+          "arms": [{"x": -1.43, "y": -32.23, "bend": 0.73}, {"x": 24.59, "y": 20.28, "bend": -0.5}],
+          "neck": 0.27,
+          "centerRadius": 3.15,
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 9.5,
+          "fill": "white",
+          "x": 1.073,
+          "y": 52.644,
+          "arms": [{"x": -31.19, "y": 8.26, "bend": 0.72}, {"x": 40.32, "y": -6.62, "bend": 1.39}],
+          "neck": 0.27,
+          "centerRadius": 3.02,
+          "id": "C3"
+        }
+      ],
+      "strokeWidth": 0.87,
+      "fontSize": 26.6
+    }
+  ]
+}

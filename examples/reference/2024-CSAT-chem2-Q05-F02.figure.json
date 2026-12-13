@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 381, "height": 330},
+  "description": "2024-CSAT-chem2-Q05-F02 · 구간별 직선·운동 그래프 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 85.01,
+      "y": 215.73,
+      "xAxis": {"max": 272.99, "unit": 1, "title": {"text": "가한 열량", "dx": -47.61, "dy": 22.04, "fontSize": 23.57}},
+      "yAxis": {
+        "max": 203.28,
+        "unit": 1,
+        "ticks": [
+          {"at": 131.04, "label": {"text": "*t*_3", "dx": -15.42}, "length": 0},
+          {"at": 109.05, "label": {"text": "*t*_2", "dx": -15.42}, "length": 0}
+        ]
+      },
+      "series": [
+        {
+          "id": "upper",
+          "kind": "curve",
+          "knots": [{"x": 0, "y": 18.91}, {"x": 19.8, "y": 131.04, "yGuide": {}}, {"x": 223.7, "y": 131.04}, {"x": 226.25, "y": 161.7}],
+          "strokeWidth": 2.73,
+          "label": {"text": "㉠", "dx": 43.81, "dy": -8.32, "fontSize": 26, "leader": true},
+          "labelAt": 0.808
+        },
+        {
+          "id": "lower",
+          "kind": "curve",
+          "knots": [{"x": 0, "y": 18.91}, {"x": 18.47, "y": 89.89}, {"x": 220.93, "y": 89.89}, {"x": 226.36, "y": 123.9}],
+          "strokeWidth": 2.73,
+          "label": {"text": "㉡", "dx": 44.01, "dy": -9.41, "fontSize": 26, "leader": true},
+          "labelAt": 0.803
+        }
+      ],
+      "origin": {"text": "0", "dx": 0, "dy": 15.05},
+      "grid": {"left": 0, "right": 224.53, "bottom": 0, "top": 130, "rows": [109.05], "columns": [], "strokeWidth": 0.83},
+      "annotations": [
+        {"x": -35.8, "y": -177.52, "text": "온도\n(℃)", "fontSize": 22.9},
+        {"x": 136.11, "y": 87.91, "text": "(나)", "fontSize": 29.14}
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

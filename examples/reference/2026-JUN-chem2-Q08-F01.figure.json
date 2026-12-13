@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 396, "height": 252},
+  "description": "2026-JUN-chem2-Q08-F01 · 피스톤 실린더의 조성·부피 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 9.7,
+          "y": 9.3,
+          "width": 145.3,
+          "height": 189.0,
+          "chambers": [{"text": ""}, {"text": "A(*g*)\t1 mol\nB(*g*)\t1 mol\n*V* L", "dy": 1, "lineHeight": 32, "columnWidth": 126}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.469312, "thickness": 5.7, "label": {"text": "피스톤", "along": 0.9, "dx": 34, "dy": -41}}],
+          "caption": "(가)",
+          "captionGap": 26.1,
+          "id": "A"
+        },
+        {
+          "shape": "round",
+          "x": 235.15,
+          "y": 43.95,
+          "width": 147.5,
+          "chambers": [{"text": "A(*g*)\t1 mol\nB(*g*)\t1 mol\n*V* L", "dy": 7, "lineHeight": 31, "columnWidth": 127}],
+          "caption": "(나)",
+          "captionGap": 32.95,
+          "strokeWidth": 4.55,
+          "id": "B"
+        }
+      ]
+    }
+  ]
+}

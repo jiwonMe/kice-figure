@@ -1,0 +1,223 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 726, "height": 420},
+  "description": "2023-CSAT-chem2-Q02-F01 · 예·아니요 판단 분기 · 리튬과 흑연, 구리의 결정 분류",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {"id": "시작", "x": 263.355, "y": 97.315, "width": 503.77, "height": 171.65},
+        {
+          "id": "판단1",
+          "x": 267.43,
+          "y": 252.89,
+          "width": 254.62,
+          "height": 74.67,
+          "label": {"text": "공유 결정인가?", "dy": 0.66, "dx": -1, "fontSize": 24.221},
+          "shape": "diamond"
+        },
+        {
+          "id": "판단2",
+          "x": 466.3,
+          "y": 322.31,
+          "width": 254.37,
+          "height": 81.47,
+          "label": {"text": "체심 입방\n구조인가?", "dy": 0.28, "leading": 24.14, "dx": -2, "fontSize": 24.221},
+          "shape": "diamond"
+        },
+        {
+          "id": "X",
+          "x": 68.68,
+          "y": 393.08,
+          "width": 114.14,
+          "height": 36.14,
+          "label": {"text": "X", "fontSize": 28.387, "dy": 1}
+        },
+        {
+          "id": "Y",
+          "x": 272.61,
+          "y": 393.08,
+          "width": 114.14,
+          "height": 36.14,
+          "label": {"text": "Y", "fontSize": 24.102, "dy": 1}
+        },
+        {
+          "id": "Z",
+          "x": 660.03,
+          "y": 393.08,
+          "width": 114.14,
+          "height": 36.14,
+          "label": {"text": "Z", "fontSize": 28.387, "dy": 1}
+        }
+      ],
+      "links": [
+        {"id": "e1", "from": "시작", "to": "판단1", "exit": "bottom", "exitOffset": 4.08, "entry": "top"},
+        {
+          "id": "e2",
+          "from": "판단1",
+          "to": "X",
+          "label": {"text": "예", "dx": -24.13, "dy": -14.72, "fontSize": 24.168, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e3",
+          "from": "판단1",
+          "to": "판단2",
+          "label": {"text": "아니요", "dx": 2.54, "dy": -14.72, "fontSize": 24.624, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e4",
+          "from": "판단2",
+          "to": "Y",
+          "label": {"text": "예", "dx": -23.4, "dy": -15.02, "fontSize": 24.168, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e5",
+          "from": "판단2",
+          "to": "Z",
+          "label": {"text": "아니요", "dx": 0, "dy": -15.02, "fontSize": 24.624, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        }
+      ],
+      "strokeWidth": 1.17,
+      "headSize": 10.14,
+      "fontSize": 22.85
+    },
+    {
+      "type": "crystalCell",
+      "x": 66.04,
+      "y": 58.94,
+      "a": {"x": 66.85, "y": 0},
+      "b": {"x": 0, "y": 69.32},
+      "c": {"x": 24.86, "y": -22.99},
+      "sites": [{"at": "bcc", "radius": 4.75, "tone": "light", "strokeWidth": 0.99}],
+      "dimensions": [
+        {
+          "from": [0,0,0],
+          "to": [0,1,0],
+          "offset": 16.61,
+          "extension": 8.37,
+          "gap": 8.08,
+          "strokeWidth": 0.88,
+          "headSize": 11.4,
+          "label": {"text": "*a*", "dx": -9.57, "dy": -1, "fontSize": 26.866}
+        }
+      ],
+      "labels": [{"at": [0.5,1,0.5], "text": "Li(*s*)", "dx": 0, "dy": 36.26, "fontSize": 26.6}],
+      "strokeWidth": 0.91,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.81
+    },
+    {
+      "type": "latticeNetwork",
+      "x": 256.8,
+      "y": 77,
+      "scale": 0.557,
+      "fontSize": 22.79,
+      "nodes": [
+        {"id": "C1", "x": -63.573, "y": -76.923},
+        {"id": "C2", "x": -37.128, "y": -77.886},
+        {"id": "C3", "x": -15.381, "y": -70.605},
+        {"id": "C4", "x": 10.532, "y": -71.559},
+        {"id": "C5", "x": 32.921, "y": -64.341},
+        {"id": "C6", "x": 59.176, "y": -65.079},
+        {"id": "C7", "x": 81.264, "y": -58.041},
+        {"id": "C8", "x": 69.818, "y": -48.996},
+        {"id": "C9", "x": 43.333, "y": -48.168},
+        {"id": "C10", "x": 32.088, "y": -39.195},
+        {"id": "C11", "x": 5.713, "y": -38.214},
+        {"id": "C12", "x": -16.415, "y": -45.423},
+        {"id": "C13", "x": -42.62, "y": -44.748},
+        {"id": "C14", "x": -64.376, "y": -51.84},
+        {"id": "C15", "x": -53.152, "y": -60.75},
+        {"id": "C16", "x": -75.099, "y": -67.941},
+        {"id": "C17", "x": -26.877, "y": -61.65},
+        {"id": "C18", "x": -5.251, "y": -54.459},
+        {"id": "C19", "x": 21.395, "y": -55.368},
+        {"id": "C20", "x": 106.544, "y": -58.941, "parity": "even"},
+        {"id": "C21", "x": 129.265, "y": -51.489, "parity": "even"},
+        {"id": "C22", "x": 118.111, "y": -42.768, "parity": "even"},
+        {"id": "C23", "x": 91.535, "y": -41.814, "parity": "even"},
+        {"id": "C24", "x": 81.193, "y": -32.868, "parity": "even"},
+        {"id": "C25", "x": 53.834, "y": -31.941, "parity": "even"}
+      ],
+      "bonds": [
+        {"from": "C1", "to": "C2"},
+        {"from": "C2", "to": "C3"},
+        {"from": "C3", "to": "C17"},
+        {"from": "C15", "to": "C17"},
+        {"from": "C15", "to": "C16"},
+        {"from": "C1", "to": "C16"},
+        {"from": "C3", "to": "C4"},
+        {"from": "C4", "to": "C5"},
+        {"from": "C5", "to": "C19"},
+        {"from": "C18", "to": "C19"},
+        {"from": "C17", "to": "C18"},
+        {"from": "C5", "to": "C6"},
+        {"from": "C6", "to": "C7"},
+        {"from": "C7", "to": "C8"},
+        {"from": "C8", "to": "C9"},
+        {"from": "C9", "to": "C19"},
+        {"from": "C12", "to": "C18"},
+        {"from": "C12", "to": "C13"},
+        {"from": "C13", "to": "C14"},
+        {"from": "C14", "to": "C15"},
+        {"from": "C9", "to": "C10"},
+        {"from": "C10", "to": "C11"},
+        {"from": "C11", "to": "C12"},
+        {"from": "C7", "to": "C20"},
+        {"from": "C20", "to": "C21"},
+        {"from": "C21", "to": "C22"},
+        {"from": "C22", "to": "C23"},
+        {"from": "C8", "to": "C23"},
+        {"from": "C23", "to": "C24"},
+        {"from": "C24", "to": "C25"},
+        {"from": "C10", "to": "C25"}
+      ],
+      "layers": {
+        "x": 0,
+        "y": 58.5,
+        "count": 3,
+        "stagger": {"x": -26.757, "y": -2.7},
+        "guides": true,
+        "tolerance": 4.75,
+        "strokeWidth": 1.59,
+        "dash": [6,4.04]
+      },
+      "strokeWidth": 1.688,
+      "styles": [{"id": "C", "tone": "light", "radius": 4.524, "strokeWidth": 1.4}],
+      "caption": {"text": "C(*s*,  흑연)", "dx": 8.1, "dy": 24.45, "fontSize": 22.79, "mathSize": 26.57}
+    },
+    {
+      "type": "crystalCell",
+      "x": 394.83,
+      "y": 55.96,
+      "a": {"x": 66.64, "y": 0},
+      "b": {"x": 0, "y": 70.05},
+      "c": {"x": 24.9, "y": -22.95},
+      "sites": [{"at": "fcc", "radius": 5.43, "tone": "dark", "strokeWidth": 0.89}],
+      "dimensions": [
+        {
+          "from": [0,0,0],
+          "to": [0,1,0],
+          "offset": 17.31,
+          "extension": 8.46,
+          "gap": 8.57,
+          "strokeWidth": 0.88,
+          "headSize": 11.4,
+          "label": {"text": "*b*", "dx": -9.37, "dy": -2, "fontSize": 26.334}
+        }
+      ],
+      "labels": [{"at": [0.5,1,0.5], "text": "Cu(*s*)", "dx": 0, "dy": 36.57, "fontSize": 28.728}],
+      "strokeWidth": 1.03,
+      "fontSize": 26.6,
+      "hiddenWidth": 0.81
+    }
+  ]
+}

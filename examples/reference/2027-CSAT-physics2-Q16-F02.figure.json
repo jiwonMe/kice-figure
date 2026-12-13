@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 354, "height": 363},
+  "description": "2027-CSAT-physics2-Q16-F02 · 점전하·관측점 벡터 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 157.6,
+      "y": 158.8,
+      "unit": 95.8,
+      "points": [
+        {"id": "A", "x": -1, "y": 0, "label": "A", "dx": 16, "dy": -19},
+        {"id": "B", "x": 1, "y": -1, "label": "B", "dx": 15, "dy": -18},
+        {"id": "C", "x": 0, "y": 1, "label": "C", "dx": 15, "dy": -18},
+        {"id": "obs", "x": 1, "y": 0, "kind": "dot", "radius": 5.1}
+      ],
+      "xAxis": {
+        "min": -1.560543,
+        "max": 1.865344,
+        "ticks": [
+          {"at": -1, "label": "−*d*", "dx": -20, "dy": 19, "length": 0},
+          {"at": 1, "label": "*d*", "dx": -12, "dy": 19, "length": 0},
+          {"at": 0, "label": "O", "dx": -15, "dy": 17, "length": 0}
+        ]
+      },
+      "yAxis": {
+        "min": -1.54071,
+        "max": 1.485386,
+        "ticks": [
+          {"at": 1, "label": "*d*", "dx": -14, "dy": 17, "length": 0},
+          {"at": -1, "label": "−*d*", "dx": -21, "dy": 16.5, "length": 0}
+        ]
+      },
+      "vectors": [
+        {"from": "obs", "angle": 0, "length": 0.555, "label": "*E*_2", "dx": 2, "dy": -21, "strokeWidth": 2.4, "headSize": 14}
+      ],
+      "guides": [
+        {"from": {"x": -1, "y": 1}, "to": {"x": 1, "y": 1}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": 1, "y": 1}, "to": {"x": 1, "y": -1}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": 1, "y": -1}, "to": {"x": -1, "y": -1}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": -1, "y": 1}, "to": {"x": -1, "y": -1}, "strokeWidth": 0.95, "dash": [4.5, 3]}
+      ],
+      "radius": 6.8,
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": 0.0, "y": 171.7, "text": "(나)", "fontSize": 28}]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 426, "height": 285},
+  "description": "2023-JUN-physics1-Q07-F01 · 에너지 준위·전이 · 연결된 준위와 전이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "energyLevels",
+      "x": 87.5,
+      "y": 11.2,
+      "width": 201.6,
+      "height": 228.5,
+      "levels": [
+        {
+          "id": "5",
+          "y": 66.6,
+          "energy": {"text": "−0.54", "dx": -35, "dy": 1, "fontSize": 24.5},
+          "n": 5,
+          "state": {"text": "*n* = 5", "dx": 35.7, "dy": -1, "fontSize": 26.8}
+        },
+        {
+          "id": "4",
+          "y": 85.3,
+          "energy": {"text": "−0.85", "dx": -35, "dy": 1, "fontSize": 24.5},
+          "n": 4,
+          "state": {"text": "*n* = 4", "dx": 35.7, "dy": -1, "fontSize": 26.8}
+        },
+        {
+          "id": "3",
+          "y": 136,
+          "energy": {"text": "−1.51", "dx": -35, "dy": 1, "fontSize": 24.5},
+          "n": 3,
+          "state": {"text": "*n* = 3", "dx": 35.7, "dy": -1, "fontSize": 26.8}
+        },
+        {
+          "id": "2",
+          "y": 209.2,
+          "energy": {"text": "−3.40", "dx": -35, "dy": 1, "fontSize": 24.5},
+          "n": 2,
+          "state": {"text": "*n* = 2", "dx": 35.7, "dy": -1, "fontSize": 26.8}
+        }
+      ],
+      "transitions": [
+        {
+          "id": "a",
+          "from": "2",
+          "to": "3",
+          "x": 40.1,
+          "label": {"text": "a", "dx": -12, "dy": 0},
+          "headSize": 12,
+          "strokeWidth": 1.1
+        },
+        {
+          "id": "b",
+          "from": "2",
+          "to": "4",
+          "x": 87.1,
+          "label": {"text": "b", "dx": -13, "dy": 6},
+          "headSize": 12,
+          "strokeWidth": 1.6
+        },
+        {
+          "id": "c",
+          "from": "4",
+          "to": "2",
+          "x": 133.7,
+          "label": {"text": "c", "dx": -13, "dy": 6},
+          "headSize": 12,
+          "strokeWidth": 1.47
+        },
+        {
+          "id": "d",
+          "from": "5",
+          "to": "2",
+          "x": 180.8,
+          "label": {"text": "d", "dx": -13, "dy": -29},
+          "headSize": 12,
+          "strokeWidth": 1.55
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 2.34,
+      "title": {"text": "에너지\n(eV)", "dx": -44, "dy": 24, "fontSize": 23.5},
+      "axisWidth": 1.1,
+      "annotations": [{"x": 93.5, "y": 247.8, "text": "(가)", "fontSize": 28}]
+    }
+  ]
+}

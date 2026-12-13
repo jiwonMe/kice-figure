@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 423, "height": 327},
+  "description": "2023-JUN-chem2-Q10-F01 · 비커별 용액과 조건 · 액면 위치와 조건 표기는 각각 편집 가능",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "x": 11.7,
+          "y": 8.52,
+          "width": 170.75,
+          "height": 251.67,
+          "shape": "box",
+          "open": "top",
+          "strokeWidth": 2.39,
+          "caption": "(가)",
+          "captionGap": 37.91,
+          "captionSize": 29.05,
+          "chambers": [
+            {"text": ""},
+            {"text": "0.2 M  HA (*aq*)\n100 mL\npH = 3.0", "dy": -0.62, "fontSize": 23.72, "lineHeight": 33.22, "fill": "#e5e5e5"}
+          ],
+          "dividers": [{"kind": "surface", "at": 0.5479795, "thickness": 0.91}],
+          "id": "A"
+        },
+        {
+          "x": 240.73,
+          "y": 8.52,
+          "width": 170.79,
+          "height": 251.67,
+          "shape": "box",
+          "open": "top",
+          "strokeWidth": 2.39,
+          "caption": "(나)",
+          "captionGap": 37.91,
+          "captionSize": 29.05,
+          "chambers": [
+            {"text": ""},
+            {
+              "text": "0.1 M  BOH (*aq*)\n100 mL\npH = 13.0",
+              "dy": -0.62,
+              "fontSize": 23.72,
+              "lineHeight": 33.22,
+              "fill": "#e5e5e5"
+            }
+          ],
+          "dividers": [{"kind": "surface", "at": 0.5479795, "thickness": 0.91}],
+          "id": "B"
+        }
+      ],
+      "fontSize": 26.66
+    }
+  ]
+}

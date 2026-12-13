@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 582, "height": 213},
+  "description": "2023-SEP-physics2-Q04-F01 · 이중 슬릿과 스크린의 간섭무늬",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 170.6,
+      "y": 89.2,
+      "length": 398.69999999999993,
+      "parts": [
+        {
+          "id": "laser",
+          "kind": "laser",
+          "at": 39.3,
+          "height": 37.2,
+          "width": 64.6,
+          "label": {"text": "레이저", "dx": 5, "dy": -35.6, "fontSize": 23},
+          "offset": 0,
+          "slant": 17.4,
+          "carriage": 21.7
+        },
+        {
+          "id": "D",
+          "kind": "slit",
+          "at": 95.9,
+          "height": 73.6,
+          "width": 28.1,
+          "label": {"text": "이중\n슬릿", "dx": 40, "dy": -1.6, "fontSize": 23},
+          "offset": -5.8,
+          "slant": -33.5,
+          "carriage": 21.8,
+          "aperture": 7.727999999999999,
+          "separation": 25.024
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "at": 354.2,
+          "height": 136.1,
+          "width": 57.8,
+          "label": {"text": "스크린", "dx": -51.5, "dy": -32.1, "fontSize": 23},
+          "offset": -2.5,
+          "slant": -66,
+          "carriage": 21.6
+        },
+        {"id": "X", "kind": "laser", "at": -122.1, "height": 37.3, "width": 64.6, "offset": 86.8, "slant": 17.4, "free": true},
+        {"id": "Y", "kind": "laser", "at": -54.0, "height": 37.3, "width": 64.6, "offset": 86.8, "slant": 17.4, "free": true},
+        {"id": "card0", "kind": "laser", "at": 4.4, "height": 22.3, "width": 44.2, "offset": 86.8, "slant": 16.6, "free": true},
+        {
+          "id": "card1",
+          "kind": "laser",
+          "at": 52.4,
+          "height": 22.3,
+          "width": 44.2,
+          "offset": 86.8,
+          "slant": 16.6,
+          "free": true
+        }
+      ],
+      "guides": [
+        {
+          "kind": "dimension",
+          "from": {"part": "D", "dx": -14.4, "dy": 73.9},
+          "to": {"part": "screen", "dx": -5.8, "dy": 76.4},
+          "baseline": 78.9,
+          "axis": "x",
+          "extension": 10.1,
+          "label": "*L*",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        },
+        {"from": {"x": 87.8, "y": -24.6}, "to": {"x": 109.8, "y": -51.4}, "strokeWidth": 0.9},
+        {"from": {"x": 95.8, "y": -42.6}, "to": {"x": 95.8, "y": 1.8}, "strokeWidth": 0.87},
+        {"from": {"x": 102.4, "y": -49.7}, "to": {"x": 102.4, "y": -6.9}, "strokeWidth": 0.87},
+        {"from": {"x": 87.8, "y": -24.6}, "to": {"x": 95.8, "y": -34.6}, "strokeWidth": 1, "kind": "arrow", "headSize": 6.9},
+        {"from": {"x": 109.7, "y": -51.5}, "to": {"x": 102.5, "y": -42.6}, "strokeWidth": 1, "kind": "arrow", "headSize": 6.9},
+        {"from": {"x": -5.4, "y": 88.2}, "to": {"x": 9.6, "y": 88.2}, "strokeWidth": 0.76},
+        {"from": {"x": 9.6, "y": 88.2}, "to": {"x": 11.0, "y": 86.84}, "strokeWidth": 0.76},
+        {"from": {"x": 11.0, "y": 86.84}, "to": {"x": -4.0, "y": 86.84}, "strokeWidth": 0.76},
+        {"from": {"x": -4.0, "y": 86.84}, "to": {"x": -5.4, "y": 88.2}, "strokeWidth": 0.76},
+        {"from": {"x": -0.4, "y": 82.2}, "to": {"x": 14.6, "y": 82.2}, "strokeWidth": 0.76},
+        {"from": {"x": 14.6, "y": 82.2}, "to": {"x": 16.0, "y": 80.84}, "strokeWidth": 0.76},
+        {"from": {"x": 16.0, "y": 80.84}, "to": {"x": 1.0, "y": 80.84}, "strokeWidth": 0.76},
+        {"from": {"x": 1.0, "y": 80.84}, "to": {"x": -0.4, "y": 82.2}, "strokeWidth": 0.76},
+        {"from": {"x": 42.6, "y": 88.2}, "to": {"x": 57.6, "y": 88.2}, "strokeWidth": 0.76},
+        {"from": {"x": 57.6, "y": 88.2}, "to": {"x": 59.0, "y": 86.84}, "strokeWidth": 0.76},
+        {"from": {"x": 59.0, "y": 86.84}, "to": {"x": 44.0, "y": 86.84}, "strokeWidth": 0.76},
+        {"from": {"x": 44.0, "y": 86.84}, "to": {"x": 42.6, "y": 88.2}, "strokeWidth": 0.76},
+        {"from": {"x": 47.6, "y": 82.2}, "to": {"x": 62.6, "y": 82.2}, "strokeWidth": 0.76},
+        {"from": {"x": 62.6, "y": 82.2}, "to": {"x": 64.0, "y": 80.84}, "strokeWidth": 0.76},
+        {"from": {"x": 64.0, "y": 80.84}, "to": {"x": 49.0, "y": 80.84}, "strokeWidth": 0.76},
+        {"from": {"x": 49.0, "y": 80.84}, "to": {"x": 47.6, "y": 82.2}, "strokeWidth": 0.76}
+      ],
+      "rail": {"top": 24.2, "depth": 26.7, "skew": -21.9, "thickness": 10.36, "plain": true, "openEnd": true},
+      "axis": {"hidden": true},
+      "fontSize": 26.5,
+      "annotations": [{"x": 96.9, "y": -61.1, "text": "*d*", "fontSize": 26.5}]
+    }
+  ]
+}

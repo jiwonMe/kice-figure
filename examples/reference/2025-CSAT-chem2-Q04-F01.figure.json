@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 498, "height": 324},
+  "description": "2025-CSAT-chem2-Q04-F01 · 에너지 준위·전이 · 연결된 준위와 전이",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "energyLevels",
+      "x": 84.5,
+      "y": 14,
+      "width": 401.3,
+      "height": 299,
+      "levels": [
+        {
+          "id": "U",
+          "y": 37.6,
+          "state": {"text": "C(*s*, 흑연)+O_2(*g*)", "dx": -194, "dy": -25, "fontSize": 26.4},
+          "start": 20.7,
+          "stroke": "#4d4d4d"
+        },
+        {
+          "id": "I",
+          "y": 132.2,
+          "state": {"text": "CO(*g*)+\\frac{1}{2}O_2(*g*)", "dx": -100, "dy": -30, "fontSize": 26.3},
+          "start": 179.5,
+          "stroke": "#4d4d4d"
+        },
+        {
+          "id": "F",
+          "y": 247.95,
+          "state": {"text": "CO_2(*g*)", "dx": -101, "dy": -22, "fontSize": 26.3},
+          "start": 19,
+          "stroke": "#4d4d4d"
+        }
+      ],
+      "transitions": [
+        {
+          "id": "1",
+          "from": "U",
+          "to": "F",
+          "x": 43.9,
+          "label": {"text": "Δ*H*_1\n   =−394 kJ", "dx": 72, "dy": -43},
+          "headSize": 12,
+          "strokeWidth": 1.46,
+          "endLabel": {"text": "경로 Ⅰ", "dx": 0, "dy": 30, "fontSize": 23, "box": {"width": 78.2, "height": 42, "corner": 8.2}}
+        },
+        {
+          "id": "2",
+          "from": "U",
+          "to": "I",
+          "x": 194.5,
+          "label": {"text": "Δ*H*_2=−111 kJ", "dx": 103, "dy": -25},
+          "headSize": 12,
+          "strokeWidth": 1.46
+        },
+        {
+          "id": "3",
+          "from": "I",
+          "to": "F",
+          "x": 194.5,
+          "label": {"text": "Δ*H*_3=", "dx": 42, "dy": -6},
+          "headSize": 12,
+          "strokeWidth": 1.46,
+          "endLabel": {"text": "경로 Ⅱ", "dx": 0, "dy": 30, "fontSize": 23, "box": {"width": 78.2, "height": 42, "corner": 8.2}}
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 4.51,
+      "title": {"text": "엔탈피\n(kJ)", "dx": -41, "dy": 24.9, "fontSize": 23.3},
+      "axisWidth": 1.1,
+      "breaks": [{"x": -9.5, "y": 151.4, "width": 411, "cycles": 3, "amplitude": 3.37, "gap": 6.3}],
+      "annotations": [
+        {"x": 380.5, "y": 185, "text": "kJ", "fontSize": 26.5},
+        {"x": 322.1, "y": 184.5, "text": "㉡", "fontSize": 26, "box": {"width": 81.8, "height": 34}}
+      ]
+    }
+  ]
+}

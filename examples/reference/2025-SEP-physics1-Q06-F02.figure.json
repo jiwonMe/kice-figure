@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 444, "height": 276},
+  "description": "2025-SEP-physics1-Q06-F02 · 외부 자기장·자성체 반응 · 방향과 시료의 배열",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "table",
+      "x": 11.83,
+      "y": 10.86,
+      "columns": [{"width": 208.92}, {"width": 214.82}],
+      "font": "kice:gothic",
+      "fontSize": 23.49,
+      "snap": false,
+      "strokeWidth": 1.01,
+      "rows": [
+        {"height": 46.36, "cells": ["자성체의 위치", "자기력"]},
+        {"height": 69.36, "cells": ["", "없음"]},
+        {"height": 69.36, "cells": ["", "서로 미는 힘"]},
+        {"height": 69.36, "cells": ["", "서로 당기는 힘"]}
+      ]
+    },
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "A1",
+          "kind": "cylinder",
+          "x": 71.83,
+          "y": 119.4,
+          "width": 54.22,
+          "height": 34.46,
+          "label": {"text": "A", "dx": 0.15, "dy": -30.91, "fontSize": 24.06},
+          "strokeWidth": 1.02,
+          "cylinder": {"first": "white", "arc": 7.37, "hidden": false, "horizontal": true, "face": "first"}
+        },
+        {
+          "id": "B1",
+          "kind": "cylinder",
+          "x": 158.39,
+          "y": 119.4,
+          "width": 54.22,
+          "height": 34.46,
+          "label": {"text": "B", "dx": 0.15, "dy": -30.91, "fontSize": 24.06},
+          "strokeWidth": 1.02,
+          "cylinder": {"first": "black", "arc": 7.37, "hidden": false, "horizontal": true, "face": "first"}
+        },
+        {
+          "id": "A2",
+          "kind": "cylinder",
+          "x": 71.83,
+          "y": 188.8,
+          "width": 54.22,
+          "height": 34.46,
+          "label": {"text": "A", "dx": 0.15, "dy": -30.91, "fontSize": 24.06},
+          "strokeWidth": 1.02,
+          "cylinder": {"first": "black", "arc": 7.37, "hidden": false, "horizontal": true, "face": "first"}
+        },
+        {
+          "id": "C2",
+          "kind": "cylinder",
+          "x": 158.39,
+          "y": 188.8,
+          "width": 54.22,
+          "height": 34.46,
+          "label": {"text": "C", "dx": 0.15, "dy": -30.91, "fontSize": 24.06},
+          "strokeWidth": 1.02,
+          "cylinder": {"first": "white", "arc": 7.37, "hidden": false, "horizontal": true, "face": "first"}
+        },
+        {
+          "id": "B3",
+          "kind": "cylinder",
+          "x": 71.83,
+          "y": 258.2,
+          "width": 54.22,
+          "height": 34.46,
+          "label": {"text": "B", "dx": 0.15, "dy": -30.91, "fontSize": 24.06},
+          "strokeWidth": 1.02,
+          "cylinder": {"first": "white", "arc": 7.37, "hidden": false, "horizontal": true, "face": "first"}
+        },
+        {
+          "id": "C3",
+          "kind": "cylinder",
+          "x": 158.39,
+          "y": 258.2,
+          "width": 54.22,
+          "height": 34.46,
+          "label": {"text": "C", "dx": 0.15, "dy": -30.91, "fontSize": 24.06},
+          "strokeWidth": 1.02,
+          "cylinder": {"first": "black", "arc": 7.37, "hidden": false, "horizontal": true, "face": "first"}
+        }
+      ],
+      "fontSize": 26.83,
+      "strokeWidth": 1.04
+    }
+  ]
+}

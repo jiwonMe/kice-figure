@@ -1,0 +1,65 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 156, "height": 216},
+  "description": "2024-SEP-physics1-Q05-F04 · 측정기·받침·시료 · 받침면과 매단 물체의 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {"id": "base", "kind": "floor", "x": 89.425, "y": 174.49, "width": 111.81, "height": 1, "strokeWidth": 0.79},
+        {
+          "id": "rod",
+          "kind": "stand",
+          "x": 123.49,
+          "y": 173.49,
+          "width": 94.37,
+          "height": 162.26,
+          "strokeWidth": 0.78,
+          "stand": {"foot": 27.28, "overhang": 7.47, "reach": 54.93, "altitude": 147.07}
+        },
+        {
+          "id": "meter",
+          "kind": "springScale",
+          "x": 0.0,
+          "y": 1.684,
+          "width": 11.47,
+          "height": 47.57,
+          "support": "rod",
+          "hang": {"at": "hook"},
+          "strokeWidth": 0.68,
+          "gauge": {"extension": 11.04, "ticks": 18}
+        },
+        {
+          "id": "A",
+          "kind": "load",
+          "x": 0.0,
+          "y": 2.8977,
+          "width": 36.34,
+          "height": 25.13,
+          "label": {"text": "A", "dx": 0, "dy": 0.22, "fontSize": 27.2},
+          "support": "meter",
+          "hang": {"at": "hook"},
+          "strokeWidth": 0.73
+        },
+        {
+          "id": "C",
+          "kind": "load",
+          "x": -20.865,
+          "y": 0.01,
+          "width": 36.29,
+          "height": 25.51,
+          "label": {"text": "C", "dx": 0, "dy": 0.22, "fontSize": 27.22},
+          "support": "base",
+          "strokeWidth": 0.78
+        }
+      ],
+      "strokeWidth": 0.82,
+      "fontSize": 26.7,
+      "annotations": [{"x": 68.56, "y": 190.46, "text": "Ⅲ", "fontSize": 27.3}]
+    }
+  ]
+}

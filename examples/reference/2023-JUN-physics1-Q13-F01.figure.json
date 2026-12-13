@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 654, "height": 339},
+  "description": "2023-JUN-physics1-Q13-F01 · 직선 충돌 전후 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 206,
+      "y": 81.33,
+      "length": 439.5,
+      "size": 42.56,
+      "bodies": [
+        {
+          "id": "A",
+          "at": 42.84,
+          "label": {"text": "A"},
+          "arrow": {"length": 48, "label": {"text": "4*v*"}, "gap": 3, "offset": -1.7}
+        },
+        {
+          "id": "B",
+          "at": 215.11,
+          "label": {"text": "B"},
+          "arrow": {"length": 48, "label": {"text": "*v*"}, "gap": 3, "offset": -1.7}
+        },
+        {"id": "C", "at": 361.47, "label": {"text": "C"}, "title": {"text": "정지", "dx": 0, "dy": -37, "fontSize": 22.6}}
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.19,
+      "surface": {"text": "수평면", "dx": -33.9, "dy": 17.6, "fontSize": 22.9},
+      "annotations": [{"x": -44, "y": -21.1, "text": "충돌 전", "fontSize": 23.2}]
+    },
+    {
+      "type": "motionTrack",
+      "x": 206,
+      "y": 190.77,
+      "length": 439.5,
+      "size": 42.56,
+      "bodies": [
+        {"id": "A", "at": 215.11, "label": {"text": "A"}},
+        {
+          "id": "B",
+          "at": {"body": "A", "side": "right"},
+          "label": {"text": "B"},
+          "arrow": {"length": 48, "label": {"text": "3*v*"}, "gap": 3, "offset": -1.7}
+        },
+        {"id": "C", "at": 361.47, "label": {"text": "C"}, "title": {"text": "정지", "dx": 0, "dy": -37, "fontSize": 22.6}}
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.19,
+      "surface": {"text": "수평면", "dx": -33.9, "dy": 17.6, "fontSize": 22.9},
+      "annotations": [{"x": -82, "y": -21.1, "text": "A와 B 충돌 후", "fontSize": 23.2}]
+    },
+    {
+      "type": "motionTrack",
+      "x": 206,
+      "y": 299.8,
+      "length": 439.5,
+      "size": 42.56,
+      "bodies": [
+        {"id": "A", "at": 276.48, "label": {"text": "A"}},
+        {"id": "B", "at": {"body": "A", "side": "right"}, "label": {"text": "B"}},
+        {
+          "id": "C",
+          "at": {"body": "B", "side": "right"},
+          "label": {"text": "C"},
+          "arrow": {"length": 48, "label": {"text": "*v*"}, "gap": 4}
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.19,
+      "surface": {"text": "수평면", "dx": -33.9, "dy": 17.6, "fontSize": 22.9},
+      "annotations": [{"x": -101, "y": -21.1, "text": "A, B와 C 충돌 후", "fontSize": 23.2}]
+    }
+  ]
+}

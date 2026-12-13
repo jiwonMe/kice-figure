@@ -1,0 +1,195 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 144, "height": 201},
+  "description": "2027-CSAT-biology1-Q03-F02 · 분열기·방추사 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "세포막 1",
+          "group": "세포 1",
+          "closed": true,
+          "knots": [
+            {"x": 11.85, "y": 89.61, "out": {"x": -4.44, "y": -7.91}, "in": {"x": 2.56, "y": 7.11}},
+            {"x": 6.68, "y": 62.21, "in": {"x": -0.9, "y": 12.46}, "out": {"x": -0.5, "y": -12.04}},
+            {"x": 59.72, "y": 15.93, "in": {"x": -39.35, "y": 4.93}, "out": {"x": 48.89, "y": -4.62}},
+            {"x": 136.73, "y": 59.11, "in": {"x": -8.6, "y": -38.8}, "out": {"x": 3.8, "y": 19.23}},
+            {"x": 105.37, "y": 113.94, "in": {"x": 14.79, "y": -9.93}, "out": {"x": -30.18, "y": 10.47}},
+            {"x": 19.47, "y": 109.31, "in": {"x": 19.58, "y": 17.8}, "out": {"x": -3.7, "y": -3.82}}
+          ],
+          "fill": "#fff",
+          "endFill": "#bababa",
+          "stroke": "#949494",
+          "strokeWidth": 0.86,
+          "radialStart": 0.605,
+          "followContour": true
+        }
+      ],
+      "annotations": [{"x": 71.26, "y": 178.23, "text": "(나)", "fontSize": 28.27}]
+    },
+    {
+      "type": "chromosomeSet",
+      "x": 0,
+      "y": 0,
+      "chromosomes": [
+        {
+          "kind": "arms",
+          "width": 1.34,
+          "fill": "black",
+          "x": 54.72,
+          "y": 51.18,
+          "arms": [{"x": -3.49, "y": -8.01, "bend": 0.12}, {"x": -11.17, "y": -1.23, "bend": -0.93}],
+          "neck": 0.65,
+          "centerRadius": 0.3484,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C1"
+        },
+        {
+          "kind": "arms",
+          "width": 1.92,
+          "fill": "black",
+          "x": 57.22,
+          "y": 54.85,
+          "arms": [
+            {"x": 10.7, "y": -18.77, "bend": 3.9},
+            {"x": 9.8, "y": -12.14, "bend": 0.32},
+            {"x": -12.14, "y": -0.33, "bend": 0.36},
+            {"x": -12.15, "y": 2.47, "bend": 0.24}
+          ],
+          "neck": 0.65,
+          "centerRadius": 0.4992,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C2"
+        },
+        {
+          "kind": "arms",
+          "width": 1.73,
+          "fill": "black",
+          "x": 63.25,
+          "y": 59.46,
+          "arms": [
+            {"x": -6.26, "y": -5.83, "bend": -0.12},
+            {"x": 8.93, "y": -14.12, "bend": -1.83},
+            {"x": -21.98, "y": 4.18, "bend": 0.42},
+            {"x": 2.68, "y": 6.09, "bend": -0.54}
+          ],
+          "neck": 0.65,
+          "centerRadius": 0.4498,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C3"
+        },
+        {
+          "kind": "arms",
+          "width": 1.83,
+          "fill": "black",
+          "x": 69.95,
+          "y": 68.06,
+          "arms": [
+            {"x": -15.72, "y": -2.49, "bend": -0.81},
+            {"x": 7.0, "y": -12.23, "bend": 2.63},
+            {"x": -11.14, "y": 4.03, "bend": 0.05},
+            {"x": 10.16, "y": 2.78, "bend": -0.97}
+          ],
+          "neck": 0.65,
+          "centerRadius": 0.4758,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C4"
+        },
+        {
+          "kind": "arms",
+          "width": 1.78,
+          "fill": "black",
+          "x": 72.66,
+          "y": 72.27,
+          "arms": [
+            {"x": 20.22, "y": -9.3, "bend": -3.06},
+            {"x": 2.9, "y": 2.11, "bend": 1.41},
+            {"x": -9.25, "y": 8.14, "bend": -2.68},
+            {"x": 17.48, "y": 6.77, "bend": -1.37}
+          ],
+          "neck": 0.65,
+          "centerRadius": 0.4628,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C5"
+        },
+        {
+          "kind": "arms",
+          "width": 1.79,
+          "fill": "black",
+          "x": 80.34,
+          "y": 78.84,
+          "arms": [
+            {"x": -9.19, "y": 1.7, "bend": -1.24},
+            {"x": 12.55, "y": -8.33, "bend": -0.86},
+            {"x": -17.18, "y": 10.41, "bend": 0.56},
+            {"x": -6.0, "y": 11.93, "bend": -0.43}
+          ],
+          "neck": 0.65,
+          "centerRadius": 0.4654,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C6"
+        },
+        {
+          "kind": "arms",
+          "width": 1.67,
+          "fill": "black",
+          "x": 81.63,
+          "y": 84.14,
+          "arms": [
+            {"x": -2.96, "y": 10.17, "bend": -0.48},
+            {"x": 1.85, "y": 4.08, "bend": 0.02},
+            {"x": 21.34, "y": -2.51, "bend": -0.93},
+            {"x": -1.06, "y": -6.35, "bend": 0.47}
+          ],
+          "neck": 0.65,
+          "centerRadius": 0.4342,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C7"
+        },
+        {
+          "kind": "arms",
+          "width": 1.36,
+          "fill": "black",
+          "x": 85.13,
+          "y": 87.29,
+          "arms": [{"x": 3.01, "y": 8.77, "bend": 0.33}, {"x": 5.6, "y": 6.54, "bend": 0.79}],
+          "neck": 0.65,
+          "centerRadius": 0.3536,
+          "strokeWidth": 0.29,
+          "centerFill": "black",
+          "fibers": "both",
+          "id": "C8"
+        }
+      ],
+      "strokeWidth": 0.94,
+      "fontSize": 26.6,
+      "spindle": {
+        "left": {"x": 36.24, "y": 88.09, "size": 12.81, "style": "rays"},
+        "right": {"x": 104.28, "y": 45.78, "size": 16.49, "style": "rays"},
+        "curvature": 0.45,
+        "strokeWidth": 1.31,
+        "stroke": "#a2a2a2"
+      }
+    }
+  ]
+}

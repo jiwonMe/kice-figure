@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 441, "height": 321},
+  "description": "2025-JUN-earth1-Q20-F01 · 관측자 시선·공통 질량 중심 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.4,
+      "fontSize": 26,
+      "orbits": [
+        {
+          "id": "o",
+          "cx": 222.5,
+          "cy": 147.6,
+          "rx": 120.9,
+          "strokeWidth": 1.25,
+          "arrows": [{"angle": 252, "size": 16, "tail": 26, "strokeWidth": 4}]
+        },
+        {"id": "inner", "cx": 222.5, "cy": 147.6, "rx": 52.5, "strokeWidth": 1.25}
+      ],
+      "bodies": [
+        {
+          "id": "M",
+          "at": {"orbit": "o", "angle": "center"},
+          "radius": 4.55,
+          "label": "공통\n질량 중심",
+          "dx": 160,
+          "dy": 86,
+          "fontSize": 22.1,
+          "leader": true
+        },
+        {"id": "a", "at": {"orbit": "o", "angle": 119.8}, "radius": 4.9, "label": "㉠", "dx": -11, "dy": -17, "fontSize": 26},
+        {"id": "b", "at": {"orbit": "o", "angle": 210}, "radius": 4.9, "label": "㉡", "dx": -19, "dy": 8, "fontSize": 26},
+        {"id": "c", "at": {"orbit": "o", "angle": 300}, "radius": 4.9, "label": "㉢", "dx": 10, "dy": 18, "fontSize": 26},
+        {"id": "d", "at": {"orbit": "o", "angle": 30}, "radius": 4.9, "label": "㉣", "dx": 17, "dy": -10, "fontSize": 26}
+      ],
+      "guides": [
+        {"from": {"orbit": "o", "angle": 0}, "to": {"orbit": "o", "angle": 180}, "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": {"orbit": "o", "angle": 90}, "to": {"orbit": "o", "angle": 270}, "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": "a", "to": "c", "dash": [2.5, 2], "strokeWidth": 0.8},
+        {"from": "b", "to": "d", "dash": [2.5, 2], "strokeWidth": 0.8},
+        {"from": {"orbit": "o", "angle": 236}, "to": {"x": 141, "y": 268}, "strokeWidth": 0.9}
+      ],
+      "angles": [{"vertex": {"orbit": "o", "angle": "center"}, "from": "a", "to": "d", "radius": 13, "square": true}],
+      "annotations": [
+        {"x": 55.5, "y": 128, "text": "시선 방향", "fontSize": 22.5},
+        {"kind": "arrow", "x": 30.4, "y": 147.6, "x2": 79, "y2": 147.6, "strokeWidth": 1.5, "headLength": 14, "headWidth": 10},
+        {"kind": "line", "x": 79, "y": 147.6, "x2": 102, "y2": 147.6, "strokeWidth": 1, "dash": [4, 3]},
+        {"x": 103, "y": 268.5, "text": "행성의", "fontSize": 22.5},
+        {"x": 103, "y": 297.5, "text": "공전 방향", "fontSize": 22.5}
+      ]
+    }
+  ]
+}

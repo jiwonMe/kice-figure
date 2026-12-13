@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 540, "height": 276},
+  "description": "2024-CSAT-physics2-Q08-F01 · 광축 위 렌즈와 물체·상의 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 57.2,
+      "y": 138.3,
+      "length": 475.3,
+      "fontSize": 26.5,
+      "strokeWidth": 1.27,
+      "parts": [
+        {
+          "id": "object",
+          "kind": "object",
+          "at": 36.7,
+          "height": 29.6,
+          "width": 5.8,
+          "label": {"text": "물체", "dx": 0, "dy": -46.5, "fontSize": 23},
+          "fill": "#808080",
+          "headWidth": 14.8,
+          "headLength": 9.9
+        },
+        {
+          "id": "A",
+          "kind": "lens",
+          "at": 126.9,
+          "height": 117,
+          "width": 12,
+          "label": {"text": "A", "dx": 0, "dy": -74},
+          "strokeWidth": 0.73,
+          "dash": [1.6, 3.1],
+          "centerLine": "both"
+        },
+        {
+          "id": "B",
+          "kind": "lens",
+          "at": 309.2,
+          "height": 200.9,
+          "width": 20.8,
+          "label": {"text": "B", "dx": 0, "dy": -116},
+          "strokeWidth": 0.85,
+          "dash": [1.6, 3.1],
+          "centerLine": "both"
+        },
+        {
+          "id": "P",
+          "kind": "image",
+          "at": 234.8,
+          "height": -34.4,
+          "width": 5.7,
+          "label": {"text": "P", "dx": -2, "dy": 48, "fontSize": 21},
+          "strokeWidth": 0.78,
+          "headWidth": 13.6,
+          "headLength": 9
+        },
+        {
+          "id": "Q",
+          "kind": "image",
+          "at": 83.5,
+          "height": -105.2,
+          "width": 8.1,
+          "label": {"text": "Q", "dx": 0, "dy": 118, "fontSize": 24},
+          "strokeWidth": 0.8,
+          "dash": [4.5, 3],
+          "headWidth": 18.5,
+          "headLength": 14.2
+        }
+      ],
+      "axis": {"label": {"text": "광축", "dx": -24.4, "dy": 0, "fontSize": 23}},
+      "guides": [
+        {
+          "kind": "dimension",
+          "from": {"part": "P", "dy": -3},
+          "to": "B",
+          "baseline": -21.4,
+          "axis": "x",
+          "extension": 0,
+          "label": "2*d*",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        },
+        {"from": {"part": "P", "dy": -3}, "to": {"part": "P", "dy": -39}, "strokeWidth": 0.69},
+        {
+          "kind": "dimension",
+          "from": "Q",
+          "to": {"part": "Q", "end": "tip"},
+          "baseline": 63.4,
+          "axis": "y",
+          "extension": 0,
+          "label": "*H*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 23.5,
+          "strokeWidth": 0.9,
+          "headSize": 10
+        },
+        {
+          "kind": "dimension",
+          "from": "P",
+          "to": {"part": "P", "end": "tip"},
+          "baseline": 251.6,
+          "axis": "y",
+          "extension": 0,
+          "label": "*h*",
+          "dx": 14,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 10
+        },
+        {"from": {"part": "object", "end": "tip"}, "to": {"part": "A", "dy": 0}, "strokeWidth": 0.87},
+        {"from": {"part": "A", "dy": 0}, "to": {"part": "B", "dy": 59.5}, "strokeWidth": 0.87},
+        {
+          "from": {"part": "B", "dy": 59.5},
+          "to": {"x": 474.8, "y": 25.3},
+          "strokeWidth": 0.84,
+          "kind": "arrow",
+          "headSize": 10.5
+        },
+        {"from": {"part": "B", "dy": 59.5}, "to": {"part": "Q", "end": "tip"}, "strokeWidth": 0.82, "dash": [9, 4]},
+        {"from": {"part": "object", "end": "tip"}, "to": {"part": "A", "dy": 34.8}, "strokeWidth": 0.87},
+        {"from": {"part": "A", "dy": 34.8}, "to": {"part": "B", "dy": 34.8}, "strokeWidth": 0.87},
+        {
+          "from": {"part": "B", "dy": 34.8},
+          "to": {"x": 473.3, "y": -16.2},
+          "strokeWidth": 0.84,
+          "kind": "arrow",
+          "headSize": 10.5
+        },
+        {"from": {"part": "B", "dy": 34.8}, "to": {"part": "Q", "end": "tip"}, "strokeWidth": 0.82, "dash": [9, 4]}
+      ]
+    }
+  ]
+}

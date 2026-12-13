@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 513, "height": 465},
+  "description": "2024-SEP-physics2-Q16-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 242.8,
+      "y": 334.2,
+      "unit": 77.59,
+      "points": [
+        {"id": "p", "x": 0, "y": 1, "kind": "dot", "radius": 4.45, "label": "p", "dx": 16, "dy": 1},
+        {"id": "q", "x": 0, "y": -1, "kind": "dot", "radius": 4.45, "label": "q", "dx": 16, "dy": 1},
+        {
+          "id": "C",
+          "x": 0,
+          "y": 0,
+          "radius": 7.6,
+          "label": "도선 C",
+          "dx": 48,
+          "dy": -18,
+          "strokeWidth": 2.7,
+          "fill": "#ccc",
+          "second": {"label": "*I*_C", "dx": 22, "dy": 22}
+        }
+      ],
+      "xAxis": {
+        "min": -2.992654,
+        "max": 3.378013,
+        "ticks": [
+          {"at": 0, "label": "O", "dx": -16, "dy": 21, "length": 0},
+          {"at": -1.732, "label": "−√3*d*", "dx": -36, "dy": -19, "length": 0},
+          {"at": 1.732, "label": "√3*d*", "dx": 32, "dy": -19, "length": 0}
+        ]
+      },
+      "yAxis": {
+        "min": -1.52597,
+        "max": 4.170641,
+        "ticks": [
+          {"at": 1, "label": "*d*", "dx": -17, "dy": 0, "length": 0},
+          {"at": -1, "label": "−*d*", "dx": -27, "dy": 0, "length": 0},
+          {"at": 3, "label": "3*d*", "dx": -27, "dy": 2, "length": 21}
+        ]
+      },
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "A",
+          "from": {"x": -2.420415, "y": -1.19603},
+          "to": {"x": 0.530996, "y": 3.90772},
+          "thickness": 8,
+          "label": "도선 A",
+          "dx": -22,
+          "dy": -56,
+          "surface": "metal"
+        },
+        {
+          "kind": "straight",
+          "id": "B",
+          "from": {"x": -0.538729, "y": 3.90772},
+          "to": {"x": 2.412682, "y": -1.19603},
+          "thickness": 8,
+          "label": "도선 B",
+          "dx": 21,
+          "dy": -56,
+          "surface": "metal"
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [
+        {"x": -93.8, "y": -116.2, "text": "*I*_0", "fontSize": 26.5},
+        {"x": 98.2, "y": -116.2, "text": "*I*_0", "fontSize": 26.5}
+      ]
+    }
+  ]
+}

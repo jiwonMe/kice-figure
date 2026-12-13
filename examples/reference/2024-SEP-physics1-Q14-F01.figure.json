@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 300, "height": 249},
+  "description": "2024-SEP-physics1-Q14-F01 · 원형 매질 속 두 광선의 교점",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rayDiagram",
+      "x": 0,
+      "y": 0,
+      "fontSize": 26.5,
+      "strokeWidth": 1.1,
+      "nodes": [
+        {"id": "O", "x": 178.6, "y": 125.6, "dot": 4.5, "label": {"text": "O", "dx": 18, "dy": 0}},
+        {"id": "A", "x": 36.4, "y": 46.6, "label": {"text": "A", "dx": -16, "dy": 0}},
+        {"id": "B", "x": 36.6, "y": 204.9, "label": {"text": "B", "dx": -16, "dy": 1}},
+        {"id": "one", "on": "rim", "at": 120, "normal": {"forward": 35, "backward": 91.9, "dash": [1, 2.5]}},
+        {"id": "two", "on": "rim", "at": 240, "normal": {"forward": 35, "backward": 91.9, "dash": [1, 2.5]}},
+        {"id": "p", "on": "rim", "at": 18.86, "dot": 4.4, "label": {"text": "p", "dx": 13, "dy": -4}}
+      ],
+      "boundaries": [{"id": "rim", "kind": "arc", "center": "O", "radius": 91.9, "strokeWidth": 1.27}],
+      "rays": [
+        {"id": "A", "via": ["A", "one", "p"], "heads": [0.605, 0.59]},
+        {"id": "B", "via": ["B", "two", "p"], "heads": [0.61, 0.58]}
+      ],
+      "angles": [
+        {"at": "one", "from": "A", "to": {"normal": 1}, "radius": 16.8, "label": "*θ*", "dx": 5, "dy": 4},
+        {"at": "one", "from": {"normal": 1}, "to": 30, "radius": 10, "square": true},
+        {"at": "two", "from": "B", "to": {"normal": 1}, "radius": 17, "label": "*θ*", "dx": 4, "dy": -3},
+        {"at": "two", "from": {"normal": 1}, "to": -30, "radius": 10, "square": true}
+      ],
+      "guides": [
+        {"from": {"x": 45.7, "y": 46.6}, "to": {"x": 45.7, "y": 56.6}, "strokeWidth": 0.83},
+        {"from": {"x": 45.7, "y": 56.6}, "to": {"x": 55.2, "y": 56.6}, "strokeWidth": 0.83},
+        {"from": {"x": 65.2, "y": 125.6}, "to": {"x": 65.2, "y": 115.6}, "strokeWidth": 0.83},
+        {"from": {"x": 65.2, "y": 115.6}, "to": {"x": 55.2, "y": 115.6}, "strokeWidth": 0.83},
+        {"from": {"x": 45.7, "y": 204.9}, "to": {"x": 45.7, "y": 194.9}, "strokeWidth": 0.83},
+        {"from": {"x": 45.7, "y": 194.9}, "to": {"x": 55.2, "y": 194.9}, "strokeWidth": 0.83},
+        {"from": {"x": 55, "y": 125.6}, "to": {"x": 86.5, "y": 125.6}, "strokeWidth": 0.95},
+        {"from": {"x": 270.5, "y": 125.6}, "to": {"x": 290, "y": 125.6}, "strokeWidth": 0.95},
+        {"from": {"x": 86, "y": 125.6}, "to": {"x": 171, "y": 125.6}, "label": "Ⅲ", "strokeWidth": 0.94, "dash": [1, 3]},
+        {"from": {"x": 213, "y": 125.6}, "to": {"x": 271, "y": 125.6}, "dash": [1, 3], "strokeWidth": 0.95}
+      ],
+      "media": [
+        {
+          "id": "block",
+          "polygon": [{"x": 55.2, "y": 11.5}, {"x": 289.9, "y": 11.5}, {"x": 289.9, "y": 239.95}, {"x": 55.2, "y": 239.95}],
+          "strokeWidth": 1.1
+        },
+        {"id": "III", "rim": "rim"}
+      ],
+      "annotations": [{"x": 251, "y": 39, "text": "Ⅰ", "fontSize": 26.5}, {"x": 251, "y": 214, "text": "Ⅱ", "fontSize": 26.5}]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 909, "height": 54},
+  "description": "2025-SEP-biology1-Q03-F01 · 전후 상태·단계열 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "단계1",
+          "x": 70.58,
+          "y": 27.09,
+          "width": 121.61,
+          "height": 32.71,
+          "label": {"text": "호수(습지)", "fontSize": 23.354, "dx": 1, "dy": -1},
+          "strokeWidth": 1.05
+        },
+        {
+          "id": "단계2",
+          "x": 224.01,
+          "y": 27.09,
+          "width": 121.61,
+          "height": 32.71,
+          "label": {"text": "초원", "fontSize": 23.59, "dx": 1, "dy": -1},
+          "strokeWidth": 1.05
+        },
+        {
+          "id": "단계3",
+          "x": 377.44,
+          "y": 27.09,
+          "width": 121.61,
+          "height": 32.71,
+          "label": {"text": "A", "dx": 0, "dy": -1, "fontSize": 28.987},
+          "strokeWidth": 1.05
+        },
+        {
+          "id": "단계4",
+          "x": 530.87,
+          "y": 27.09,
+          "width": 121.61,
+          "height": 32.71,
+          "label": {"text": "양수림", "fontSize": 24.534},
+          "strokeWidth": 1.05
+        },
+        {
+          "id": "단계5",
+          "x": 684.3,
+          "y": 27.09,
+          "width": 121.61,
+          "height": 32.71,
+          "label": {"text": "B", "dx": 0, "dy": 0, "fontSize": 26.84},
+          "strokeWidth": 1.05
+        },
+        {
+          "id": "단계6",
+          "x": 837.73,
+          "y": 27.09,
+          "width": 121.61,
+          "height": 32.71,
+          "label": {"text": "음수림", "fontSize": 24.534},
+          "strokeWidth": 1.05
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "단계1",
+          "to": "단계2",
+          "startGap": 7.27,
+          "endGap": 6.89,
+          "strokeWidth": 5.39,
+          "headSize": 7.61,
+          "headWidth": 11.06,
+          "headShape": "triangle"
+        },
+        {
+          "id": "e2",
+          "from": "단계2",
+          "to": "단계3",
+          "startGap": 7.27,
+          "endGap": 6.89,
+          "strokeWidth": 5.39,
+          "headSize": 7.61,
+          "headWidth": 11.06,
+          "headShape": "triangle"
+        },
+        {
+          "id": "e3",
+          "from": "단계3",
+          "to": "단계4",
+          "startGap": 7.27,
+          "endGap": 6.89,
+          "strokeWidth": 5.39,
+          "headSize": 7.61,
+          "headWidth": 11.06,
+          "headShape": "triangle"
+        },
+        {
+          "id": "e4",
+          "from": "단계4",
+          "to": "단계5",
+          "startGap": 7.27,
+          "endGap": 6.89,
+          "strokeWidth": 5.39,
+          "headSize": 7.61,
+          "headWidth": 11.06,
+          "headShape": "triangle"
+        },
+        {
+          "id": "e5",
+          "from": "단계5",
+          "to": "단계6",
+          "startGap": 7.27,
+          "endGap": 6.89,
+          "strokeWidth": 5.39,
+          "headSize": 7.61,
+          "headWidth": 11.06,
+          "headShape": "triangle"
+        }
+      ],
+      "strokeWidth": 1.19,
+      "headSize": 11.48,
+      "fontSize": 23
+    }
+  ]
+}

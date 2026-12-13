@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 408, "height": 234},
+  "description": "2024-SEP-biology1-Q20-F01 · 요소 간 상호작용망 · 중첩 범위와 개체군 사이의 상호 작용",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {"id": "생태계", "x": 203.73, "y": 122.64, "width": 387.02, "height": 197.68, "corner": 10.35},
+        {"id": "군집", "x": -16.35, "y": 0.48, "width": 301.46, "height": 137.22, "corner": 10.16, "parent": "생태계"},
+        {
+          "id": "표제",
+          "x": 0.03,
+          "y": -98.83,
+          "width": 89.57,
+          "height": 27.56,
+          "label": {"text": "생태계", "fontSize": 24.44, "dy": 1},
+          "shape": "pill",
+          "parent": "생태계",
+          "fill": "#e6e6e6"
+        },
+        {
+          "id": "왼쪽",
+          "x": -151.39,
+          "y": -0.24,
+          "width": 29.79,
+          "height": 123.69,
+          "label": {"text": "생\n물\n\n군\n집", "fontSize": 23.762, "leading": 22.29, "emptyLineHeight": 11.06},
+          "shape": "pill",
+          "parent": "군집",
+          "fill": "#e6e6e6"
+        },
+        {
+          "id": "환경",
+          "x": 171.46,
+          "y": -0.1,
+          "width": 22.63,
+          "height": 150.99,
+          "label": {"text": "비\n생\n물\n적\n\n요\n인", "fontSize": 23.988, "leading": 21.57, "emptyLineHeight": 10.68, "dx": 1, "dy": 4},
+          "shape": "text",
+          "parent": "생태계"
+        },
+        {
+          "id": "A",
+          "x": -80.71,
+          "y": -0.34,
+          "width": 90.2,
+          "height": 90.2,
+          "label": {"text": "개체군\nA", "fontSize": 24.721, "mathSize": 27.56, "dy": 4.63, "leading": 27.46},
+          "shape": "ellipse",
+          "parent": "군집"
+        },
+        {
+          "id": "B",
+          "x": 51.17,
+          "y": -0.34,
+          "width": 90.2,
+          "height": 90.2,
+          "label": {"text": "개체군\nB", "fontSize": 24.721, "mathSize": 27.56, "dy": 4.63, "leading": 27.46, "dx": 1},
+          "shape": "ellipse",
+          "parent": "군집"
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "A",
+          "to": "B",
+          "route": "pair",
+          "startGap": 5.024999999999997,
+          "endGap": 5.024999999999997,
+          "strokeWidth": 1.38,
+          "headSize": 12.87,
+          "separation": 10.38,
+          "exit": "right",
+          "entry": "left",
+          "exitOffset": -1.5700000000000074,
+          "entryOffset": -1.5700000000000074
+        },
+        {
+          "id": "e2",
+          "from": "B",
+          "to": "환경",
+          "label": {"text": "ㄱ", "dx": -3.46, "dy": -28.39, "fontSize": 23.825, "circle": 12.83},
+          "caption": {"text": "ㄴ", "dx": -3.46, "dy": 29.099999999999994, "fontSize": 23.163, "circle": 12.83},
+          "route": "pair",
+          "startGap": 7.18,
+          "endGap": 5.135,
+          "strokeWidth": 2.8,
+          "headSize": 18.82,
+          "separation": 19.25999999999999,
+          "exit": "right",
+          "entry": "left",
+          "exitOffset": -2.469999999999999,
+          "entryOffset": -2.230000000000004
+        }
+      ],
+      "strokeWidth": 1.12,
+      "headSize": 12.4,
+      "fontSize": 22.91
+    }
+  ]
+}

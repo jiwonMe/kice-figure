@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 261, "height": 210},
+  "description": "2023-JUN-chem1-Q03-F01 · 공유 결합 입자 모형 · 결합과 원자 배치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "electronShell",
+      "x": 106.065,
+      "y": 87.03,
+      "radius": 27.42,
+      "pitch": 23.3,
+      "atoms": [
+        {"shells": [0], "label": {"text": "A"}},
+        {
+          "shells": [{"count": 2, "phase": 90}, {"slots": 8, "occupied": [0, 3, 4, 7], "phase": 22.5}],
+          "label": {"text": "B"},
+          "sharedBefore": {"order": 1},
+          "gapBefore": -11.96
+        },
+        {"shells": [0], "label": {"text": "A"}, "sharedBefore": {"order": 1}, "gapBefore": -11.97}
+      ],
+      "strokeWidth": 1.16,
+      "electronRadius": 4.43,
+      "nucleusRadius": 8.35,
+      "fontSize": 27.5,
+      "labelGap": 35.23
+    }
+  ]
+}

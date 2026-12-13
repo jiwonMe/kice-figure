@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 495, "height": 267},
+  "description": "2026-SEP-physics2-Q03-F01 · 파형·주기 곡선 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 64.16,
+      "y": 210.5,
+      "xAxis": {
+        "max": 7.194,
+        "unit": 58.67,
+        "ticks": [
+          {"at": 1, "label": {"text": "*t*_0", "dx": 0, "dy": 24.22}, "length": 0},
+          {"at": 2, "label": {"text": "2*t*_0", "dx": 0, "dy": 24.22}, "length": 0},
+          {"at": 2.8284271, "label": {"text": "2√2 *t*_0", "dx": 19.44, "dy": 24.22}, "length": 0},
+          {"at": 5.6568542, "label": {"text": "4√2 *t*_0", "dx": 0, "dy": 24.22}, "length": 0}
+        ],
+        "title": {"text": "시간", "dx": -21.18, "dy": 20.46, "fontSize": 23.48}
+      },
+      "yAxis": {
+        "max": 200.79,
+        "unit": 1,
+        "title": {"text": "속력", "dx": -32.08, "dy": 10.34, "fontSize": 23.48},
+        "breakAt": 12.62,
+        "breakSize": 12.75
+      },
+      "series": [
+        {
+          "id": "A",
+          "kind": "wave",
+          "start": 0,
+          "end": 6,
+          "amplitude": 17.68,
+          "period": 2,
+          "crest": 0,
+          "offset": 157.46,
+          "strokeWidth": 2.39,
+          "label": {"text": "A", "dx": 14.57, "dy": -1.24},
+          "probes": [{"at": 0.166666667, "xGuide": {}, "yGuide": {}}, {"at": 0.333333333, "xGuide": {}, "yGuide": {}}]
+        },
+        {
+          "id": "B",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.0, "y": 132.4, "out": {"x": 0.594904, "y": 3.069}},
+            {
+              "x": 2.8284271,
+              "y": 26.1,
+              "in": {"x": -1.545901, "y": -0.512},
+              "out": {"x": 1.56949, "y": 0.748},
+              "xGuide": {},
+              "yGuide": {}
+            },
+            {
+              "x": 5.6568542,
+              "y": 132.4,
+              "in": {"x": -0.61759, "y": 2.0},
+              "out": {"x": 0.190421, "y": 0.227},
+              "xGuide": {},
+              "yGuide": {}
+            },
+            {"x": 5.996932, "y": 124.75, "in": {"x": -0.042066, "y": 0.463}}
+          ],
+          "strokeWidth": 2.47,
+          "dash": [10.38, 2.86],
+          "label": {"text": "B", "dx": 14.67, "dy": 2.4}
+        }
+      ],
+      "origin": {"text": "0", "dx": -12.9, "dy": 13.43},
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

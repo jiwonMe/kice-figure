@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 216, "height": 231},
+  "description": "2025-JUN-physics1-Q08-F02 · 둥근 두 극과 자기력선",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldLines",
+      "x": 124.77,
+      "y": 88.8,
+      "lines": [
+        {
+          "id": "L1",
+          "from": {"pole": "second", "at": 0},
+          "to": {"pole": "first", "at": 0},
+          "out": {"x": -29, "y": 0},
+          "in": {"x": 29, "y": 0},
+          "at": 0.62
+        },
+        {
+          "id": "L2",
+          "from": {"pole": "second", "at": 0.54},
+          "to": {"pole": "first", "at": 0.17},
+          "out": {"x": -16, "y": 6},
+          "in": {"x": 36, "y": 9},
+          "at": 0.76,
+          "mirror": "axis"
+        },
+        {
+          "id": "L3",
+          "from": {"edge": "right", "at": 0.94},
+          "to": {"pole": "first", "at": 0.32},
+          "out": {"x": -17, "y": -20},
+          "in": {"x": 58, "y": 24},
+          "at": 0.835,
+          "mirror": "axis"
+        },
+        {
+          "id": "L4",
+          "from": {"edge": "bottom", "at": -0.215},
+          "to": {"pole": "first", "at": 0.52},
+          "out": {"x": 1, "y": -25},
+          "in": {"x": 13, "y": 10},
+          "at": 0.66,
+          "mirror": "axis"
+        },
+        {
+          "id": "L5",
+          "from": {"edge": "left", "at": 0.92},
+          "to": {"pole": "first", "at": 0.73},
+          "out": {"x": 24, "y": -1},
+          "in": {"x": 16, "y": 16},
+          "at": 0.69,
+          "mirror": "axis"
+        },
+        {
+          "id": "L6",
+          "from": {"edge": "left", "at": 0.56},
+          "to": {"pole": "first", "at": 0.94},
+          "out": {"x": 11, "y": -1},
+          "in": {"x": 3, "y": 7},
+          "at": 0.44,
+          "mirror": "axis"
+        }
+      ],
+      "fontSize": 26.5,
+      "strokeWidth": 1.08,
+      "poleStrokeWidth": 1.19,
+      "headSize": 11.4,
+      "shape": "round",
+      "length": 158.6,
+      "span": 161.44,
+      "gap": 81.4,
+      "poleWidth": 49.44,
+      "angle": -90,
+      "first": {"label": {"text": "B", "dy": -0.4}},
+      "second": {"label": {"text": "C", "dy": 2}},
+      "annotations": [{"x": 0, "y": 113, "text": "(나)", "fontSize": 29.8}]
+    }
+  ]
+}

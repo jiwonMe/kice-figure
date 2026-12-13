@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 513, "height": 342},
+  "description": "2024-CSAT-chem2-Q20-F01 · 가열·하중·고정 조건 변화 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 65.1,
+          "y": 9.5,
+          "width": 177.8,
+          "height": 258.3,
+          "chambers": [{"text": ""}, {"text": "A(*g*) 3 mol\n20 L", "dy": 2, "lineHeight": 34}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.554394, "thickness": 10.5, "lock": "start"}],
+          "caption": "(가)",
+          "captionGap": 48.2,
+          "id": "A"
+        },
+        {
+          "shape": "box",
+          "x": 325.9,
+          "y": 9.5,
+          "width": 177.8,
+          "height": 258.3,
+          "chambers": [{"text": "*P* atm", "dy": 19}, {"text": "B(*g*) 6 mol\n30 L", "dy": 2, "lineHeight": 36}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.337592, "thickness": 9.6}],
+          "caption": "(나)",
+          "captionGap": 48.2,
+          "id": "B"
+        }
+      ],
+      "annotations": [{"x": 32, "y": 138, "text": "고정", "fontSize": 23}, {"x": 32, "y": 166, "text": "장치", "fontSize": 23}],
+      "callouts": [
+        {
+          "x": 284,
+          "y": 59,
+          "text": "피스톤",
+          "fontSize": 22.6,
+          "targets": [{"vessel": "A", "divider": 0, "along": 0.95}, {"vessel": "B", "divider": 0, "along": 0.05}]
+        }
+      ]
+    }
+  ]
+}

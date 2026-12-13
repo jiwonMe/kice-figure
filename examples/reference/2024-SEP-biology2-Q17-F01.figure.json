@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 918, "height": 213},
+  "description": "2024-SEP-biology2-Q17-F01 · 전후 상태·단계열 · 군집과 환경의 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "particleScene",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22.85,
+      "strokeWidth": 1.29,
+      "species": [
+        {"id": "RR", "radius": 8.05, "fill": "black", "strokeWidth": 1.14},
+        {"id": "Rr", "radius": 8.05, "fill": "#b3b3b3", "strokeWidth": 1.14},
+        {"id": "rr", "radius": 8.05, "fill": "white", "strokeWidth": 1.14}
+      ],
+      "particles": [
+        {"id": "P1", "species": "RR", "x": -23.31, "y": -47.04, "frame": "T1"},
+        {"id": "P2", "species": "RR", "x": -44.86, "y": -21.01, "frame": "T1"},
+        {"id": "P3", "species": "RR", "x": -44.3, "y": 8.07, "frame": "T1"},
+        {"id": "P4", "species": "RR", "x": 18.34, "y": 7.42, "frame": "T1"},
+        {"id": "P5", "species": "RR", "x": 6.21, "y": 21.73, "frame": "T2"},
+        {"id": "P6", "species": "RR", "x": -24.56, "y": -36.38, "frame": "T3"},
+        {"id": "P7", "species": "RR", "x": -36.16, "y": 42.45, "frame": "T3"},
+        {"id": "P8", "species": "RR", "x": 21.98, "y": 49.7, "frame": "T3"},
+        {"id": "P9", "species": "Rr", "x": 9.1, "y": -38.81, "frame": "T1"},
+        {"id": "P10", "species": "Rr", "x": 53.12, "y": -13.15, "frame": "T1"},
+        {"id": "P11", "species": "Rr", "x": 28.26, "y": 35.43, "frame": "T1"},
+        {"id": "P12", "species": "rr", "x": -12.85, "y": -13.05, "frame": "T1"},
+        {"id": "P13", "species": "rr", "x": 26.7, "y": -17.02, "frame": "T1"},
+        {"id": "P14", "species": "rr", "x": -6.07, "y": 15.47, "frame": "T1"},
+        {"id": "P15", "species": "rr", "x": -23.2, "y": 41.58, "frame": "T1"},
+        {"id": "P16", "species": "rr", "x": 15.47, "y": 57.45, "frame": "T1"},
+        {"id": "P17", "species": "rr", "x": -9.58, "y": -21.01, "frame": "T2"},
+        {"id": "P18", "species": "rr", "x": 23.51, "y": -13.84, "frame": "T2"},
+        {"id": "P19", "species": "rr", "x": -22.51, "y": 11.26, "frame": "T2"},
+        {"id": "P20", "species": "rr", "x": 9.64, "y": -41.24, "frame": "T3"},
+        {"id": "P21", "species": "rr", "x": 43.04, "y": -34.83, "frame": "T3"},
+        {"id": "P22", "species": "rr", "x": -41.02, "y": -7.83, "frame": "T3"},
+        {"id": "P23", "species": "rr", "x": -5.62, "y": -10.6, "frame": "T3"},
+        {"id": "P24", "species": "rr", "x": 31.28, "y": -10.57, "frame": "T3"},
+        {"id": "P25", "species": "rr", "x": -22.07, "y": 17.19, "frame": "T3"},
+        {"id": "P26", "species": "rr", "x": 15.02, "y": 18.18, "frame": "T3"},
+        {"id": "P27", "species": "rr", "x": 47.58, "y": 25.12, "frame": "T3"},
+        {"id": "P28", "species": "rr", "x": -7.07, "y": 44.78, "frame": "T3"}
+      ],
+      "frames": [
+        {
+          "id": "T1",
+          "x": 90.12,
+          "y": 126.29,
+          "width": 155.46,
+          "height": 155.46,
+          "shape": "ellipse",
+          "label": {"text": "*t*_1", "dx": 0, "dy": -97.44, "fontSize": 31.52},
+          "strokeWidth": 1.43
+        },
+        {
+          "id": "T2",
+          "x": 313.03,
+          "y": 126.29,
+          "width": 155.46,
+          "height": 155.46,
+          "shape": "ellipse",
+          "label": {"text": "*t*_2", "dx": 0, "dy": -97.44, "fontSize": 31.52},
+          "strokeWidth": 1.43
+        },
+        {
+          "id": "T3",
+          "x": 534.56,
+          "y": 126.29,
+          "width": 155.46,
+          "height": 155.46,
+          "shape": "ellipse",
+          "label": {"text": "*t*_3", "dx": 0, "dy": -97.44, "fontSize": 31.52},
+          "strokeWidth": 1.43
+        }
+      ],
+      "guides": [
+        {
+          "from": {"x": 179.66, "y": 126.12},
+          "to": {"x": 223.97, "y": 126.12},
+          "kind": "arrow",
+          "label": "I",
+          "dx": -7.13,
+          "dy": -18.15,
+          "fontSize": 28.24,
+          "strokeWidth": 2.58,
+          "headSize": 14.76
+        },
+        {
+          "from": {"x": 401.96, "y": 126.12},
+          "to": {"x": 446.27, "y": 126.12},
+          "kind": "arrow",
+          "label": "II",
+          "dx": -7.13,
+          "dy": -18.15,
+          "fontSize": 28.24,
+          "strokeWidth": 2.58,
+          "headSize": 14.76
+        }
+      ]
+    },
+    {
+      "type": "symbolLegend",
+      "x": 650.04,
+      "y": 91.97,
+      "entries": [
+        {"id": "유전자형이 RR인 개체", "text": "유전자형이 RR인 개체", "symbol": "circle", "size": 16.05, "fill": "black", "strokeWidth": 1.1},
+        {
+          "id": "유전자형이 Rr인 개체",
+          "text": "유전자형이 Rr인 개체",
+          "symbol": "circle",
+          "size": 16.05,
+          "fill": "#b3b3b3",
+          "strokeWidth": 1.1
+        },
+        {"id": "유전자형이 rr인 개체", "text": "유전자형이 rr인 개체", "symbol": "circle", "size": 16.05, "fill": "white", "strokeWidth": 1.1}
+      ],
+      "fontSize": 23.27,
+      "indent": 21.48,
+      "spacing": 11.02,
+      "separator": ":",
+      "separatorAt": 14.23
+    }
+  ]
+}

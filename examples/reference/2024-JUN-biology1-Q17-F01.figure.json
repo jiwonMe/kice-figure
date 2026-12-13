@@ -1,0 +1,89 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 369, "height": 216},
+  "description": "2024-JUN-biology1-Q17-F01 · 염색체상 대립유전자 · 염색체와 동원체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "chromosomeSet",
+      "x": 91.99,
+      "y": 91.35,
+      "cell": {"rx": 82.12, "strokeWidth": 1.16},
+      "chromosomes": [
+        {
+          "kind": "pair",
+          "id": "1",
+          "x": -31.65,
+          "y": 20.77,
+          "width": 8.1,
+          "separation": 14.49,
+          "upper": 47.27,
+          "lower": 28.13,
+          "centerRadius": 2.89,
+          "centerFill": "#aaa",
+          "loci": [
+            {"at": -0.8739, "left": {"text": "A", "dx": -17.64, "dy": -0.86}, "right": {"text": "a", "dx": 14.61, "dy": -0.36}},
+            {"at": 0.6225, "left": {"text": "b", "dx": -14.64, "dy": -0.86}, "right": {"text": "B", "dx": 16.91, "dy": -0.36}}
+          ]
+        },
+        {
+          "kind": "pair",
+          "id": "2",
+          "x": 37.36,
+          "y": -23.81,
+          "width": 8.04,
+          "separation": 14.91,
+          "upper": 13.36,
+          "lower": 40.87,
+          "centerRadius": 2.96,
+          "centerFill": "#aaa",
+          "loci": [{"at": 0.782, "left": {"text": "d", "dx": -14.54, "dy": -2.33}, "right": {"text": "d", "dx": 14.17, "dy": -2.08}}]
+        }
+      ],
+      "label": {"text": "어머니", "dx": 0, "dy": 18.31, "fontSize": 22.51},
+      "strokeWidth": 0.96,
+      "fontSize": 26.6
+    },
+    {
+      "type": "chromosomeSet",
+      "x": 276.34,
+      "y": 91.35,
+      "cell": {"rx": 82.12, "strokeWidth": 1.16},
+      "chromosomes": [
+        {
+          "kind": "pair",
+          "id": "1",
+          "x": -31.65,
+          "y": 20.77,
+          "width": 8.1,
+          "separation": 14.49,
+          "upper": 47.27,
+          "lower": 28.13,
+          "centerRadius": 2.89,
+          "centerFill": "#aaa",
+          "loci": [
+            {"at": -0.8739, "left": {"text": "A", "dx": -17.64, "dy": -0.86}, "right": {"text": "A", "dx": 18.27, "dy": -0.36}},
+            {"at": 0.6225, "left": {"text": "B", "dx": -16.8, "dy": -0.86}, "right": {"text": "b", "dx": 14.72, "dy": -0.36}}
+          ]
+        },
+        {
+          "kind": "pair",
+          "id": "2",
+          "x": 37.36,
+          "y": -23.81,
+          "width": 8.04,
+          "separation": 14.91,
+          "upper": 13.36,
+          "lower": 40.87,
+          "centerRadius": 2.96,
+          "centerFill": "#aaa",
+          "loci": [{"at": 0.782, "left": {"text": "D", "dx": -16.23, "dy": -2.33}, "right": {"text": "d", "dx": 14.17, "dy": -2.08}}]
+        }
+      ],
+      "label": {"text": "아버지", "dx": 0, "dy": 18.31, "fontSize": 22.51},
+      "strokeWidth": 0.96,
+      "fontSize": 26.6
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 210, "height": 219},
+  "description": "2024-SEP-chem2-Q16-F01 · 비커별 용액과 조건 · 액면 위치와 조건 표기는 각각 편집 가능",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "x": 15.3,
+          "y": 15.54,
+          "width": 179.02,
+          "height": 189.7,
+          "shape": "box",
+          "open": "top",
+          "strokeWidth": 2.34,
+          "chambers": [
+            {"text": ""},
+            {
+              "text": "[N a^+] = 0.1 M\n\\frac{[A^−]}{[HA]} = 300",
+              "dy": -9.175,
+              "fontSize": 28.52,
+              "lineHeight": 67.52,
+              "fill": "#e5e5e5"
+            }
+          ],
+          "dividers": [{"kind": "surface", "at": 0.21291513, "thickness": 1.01}],
+          "id": "A"
+        }
+      ],
+      "fontSize": 26.66
+    }
+  ]
+}

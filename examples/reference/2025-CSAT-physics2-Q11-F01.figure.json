@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 321, "height": 423},
+  "description": "2025-CSAT-physics2-Q11-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 79.3,
+      "y": 256.7,
+      "unit": 63.98,
+      "points": [
+        {"id": "p", "x": 1.732051, "y": 0, "kind": "dot", "radius": 4.45, "label": "p", "dx": 0, "dy": -21},
+        {"id": "B", "x": 0, "y": 3, "radius": 6.4, "label": "B", "dx": 19, "dy": -11, "fill": "#d9d9d9"},
+        {"id": "A", "x": 0, "y": -1, "radius": 6.4, "label": "A", "dx": 21, "dy": -10, "fill": "#d9d9d9"}
+      ],
+      "xAxis": {
+        "min": -1.101907,
+        "max": 2.869647,
+        "ticks": [
+          {"at": 0, "label": "O", "dx": -14, "dy": 16.5, "length": 0},
+          {"at": 1.7320508075688772, "label": "√3*d*", "dx": -4, "dy": 26, "length": 0}
+        ]
+      },
+      "yAxis": {
+        "min": -1.659894,
+        "max": 3.674586,
+        "ticks": [
+          {"at": 3, "label": "3*d*", "dx": -25, "dy": 1, "length": 0},
+          {"at": -1, "label": "−*d*", "dx": -25, "dy": 1, "length": 0}
+        ]
+      },
+      "fontSize": 26.4,
+      "strokeWidth": 1.25,
+      "annotations": [{"x": 56.3, "y": 140.3, "text": "(가)", "fontSize": 28}]
+    }
+  ]
+}

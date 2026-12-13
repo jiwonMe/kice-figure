@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 513, "height": 207},
+  "description": "2023-JUN-biology1-Q17-F01 · 가계도 · 세대·배우·친자 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "pedigree",
+      "x": 0,
+      "y": 0,
+      "size": 32.4,
+      "generations": [26.4, 126.6, 187.4],
+      "strokeWidth": 1.12,
+      "fontSize": 27,
+      "labelGap": 17.3,
+      "gray": "#d7d7d7",
+      "symbols": [
+        {"id": "fc", "shape": "circle", "pattern": "gray", "title": "㉠ 발현 여자"},
+        {"id": "ma", "shape": "square", "pattern": "hatch", "title": "㉡ 발현 남자", "divisions": 3},
+        {"id": "mb", "shape": "square", "pattern": "grid", "title": "㉢ 발현 남자", "divisions": 3}
+      ],
+      "members": [
+        {"id": "1", "x": 28.4, "generation": 0, "label": "1", "symbol": "ma"},
+        {"id": "2", "x": 111.8, "generation": 0, "label": "2", "symbol": "fc"},
+        {"id": "3", "x": 214.7, "generation": 0, "label": "3", "symbol": "mb"},
+        {"id": "4", "x": 297.9, "generation": 0, "label": "4", "symbol": "fc"},
+        {"id": "5", "x": 28.4, "generation": 1, "label": "5", "symbol": "fc"},
+        {"id": "6", "x": 111.8, "generation": 1, "label": "6", "symbol": "fc"},
+        {"id": "7", "x": 214.7, "generation": 1, "label": "7", "symbol": "mb"},
+        {"id": "8", "x": 297.9, "generation": 1, "label": "8", "symbol": "fc"},
+        {"id": "child", "x": 163.3, "generation": 2, "label": "?"}
+      ],
+      "families": [
+        {"parents": ["1", "2"], "children": ["5", "6"], "branch": 0.6297},
+        {"parents": ["3", "4"], "children": ["7", "8"], "branch": 0.6297},
+        {"parents": ["6", "7"], "children": ["child"]}
+      ],
+      "legend": {"x": 364.6, "y": 58.7, "size": 21.6, "fontSize": 21.8, "rowHeight": 37.2, "gap": 11}
+    }
+  ]
+}

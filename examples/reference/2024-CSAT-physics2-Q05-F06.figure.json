@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 225, "height": 177},
+  "description": "2024-CSAT-physics2-Q05-F06 · 구간별 직선·운동 그래프 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 35.73,
+      "y": 135.17,
+      "xAxis": {
+        "max": 3.8019698,
+        "unit": 47.72,
+        "ticks": [{"at": 1, "label": {"text": "*t*_0"}}, {"at": 3, "label": {"text": "3*t*_0"}}],
+        "title": {"text": "*t*", "dx": -8, "dy": 17.34},
+        "tickLength": 0
+      },
+      "yAxis": {"max": 1.4512731, "unit": 86.4, "title": {"text": "*F*", "dx": -15.1, "dy": 5.28}},
+      "series": [
+        {
+          "id": "step",
+          "kind": "curve",
+          "knots": [{"x": 0, "y": 1}, {"x": 1, "y": 1, "xGuide": {}}, {"x": 3, "y": 0}],
+          "strokeWidth": 2.56
+        }
+      ],
+      "origin": {"text": "0", "dx": -13.36, "dy": 12.66},
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

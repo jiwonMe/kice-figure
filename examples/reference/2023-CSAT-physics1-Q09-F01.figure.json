@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 432, "height": 162},
+  "description": "2023-CSAT-physics1-Q09-F01 · 직선·구간 경로와 운동 표지 · 운동 방향과 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 8.6,
+      "y": 62.53,
+      "length": 352.83,
+      "size": 34.04,
+      "bodies": [
+        {
+          "id": "past",
+          "at": 56.35,
+          "dash": [4, 2],
+          "label": {"text": "A"},
+          "arrow": {"length": 47.8, "label": {"text": "*v*"}, "gap": 7.3, "offset": 0, "headSize": 12, "strokeWidth": 1.84}
+        },
+        {
+          "id": "A",
+          "at": 258.83,
+          "label": {"text": "A"},
+          "arrow": {"length": 47.8, "label": {"text": "2*v*"}, "gap": 8, "offset": 0, "headSize": 12, "strokeWidth": 1.84}
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.05,
+      "surface": {"text": "수평면", "dx": -319.04, "dy": 16.17, "fontSize": 22.9},
+      "axis": {"label": {"text": "*x*", "dx": -8, "dy": 13.6}, "headSize": 14.73},
+      "caption": {"text": "(가)", "dx": -0.015, "dy": 74.17, "fontSize": 27.8},
+      "intervals": [
+        {
+          "from": 142.01,
+          "to": 207.1,
+          "thickness": 9.18,
+          "label": {"text": "구간 P", "dx": 0, "dy": 19.8, "fontSize": 22.8},
+          "fill": "#ccc"
+        }
+      ]
+    }
+  ]
+}

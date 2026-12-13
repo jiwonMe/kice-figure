@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 525, "height": 213},
+  "description": "2023-CSAT-earth1-Q11-F01 · 입자 종·개수·영역 · 위치와 크기, 수량 편집",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "particleScene",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22.85,
+      "strokeWidth": 1.29,
+      "species": [
+        {"id": "양성자", "radius": 7.91, "fill": "#cccccc", "strokeWidth": 0.89},
+        {"id": "전자", "radius": 2.64, "fill": "#929292", "strokeWidth": 0.87}
+      ],
+      "particles": [
+        {"id": "P1", "species": "양성자", "x": -63.24, "y": -59.44, "frame": "처음"},
+        {"id": "P2", "species": "양성자", "x": -10.98, "y": -78.51, "frame": "처음"},
+        {"id": "P3", "species": "양성자", "x": 59.94, "y": -78.57, "frame": "처음"},
+        {"id": "P4", "species": "양성자", "x": 4.75, "y": -24.73, "frame": "처음"},
+        {"id": "P5", "species": "양성자", "x": 60.63, "y": 5.23, "frame": "처음"},
+        {"id": "P6", "species": "양성자", "x": -12.49, "y": 26.97, "frame": "처음"},
+        {"id": "P7", "species": "양성자", "x": -74.87, "y": 74.23, "frame": "처음"},
+        {"id": "P8", "species": "양성자", "x": 34.49, "y": 77.72, "frame": "처음"},
+        {"id": "P9", "species": "전자", "x": -42.38, "y": -83.75, "frame": "처음"},
+        {"id": "P10", "species": "전자", "x": 69.35, "y": -26.79, "frame": "처음"},
+        {"id": "P11", "species": "전자", "x": -19.74, "y": -0.75, "frame": "처음"},
+        {"id": "P12", "species": "전자", "x": 27.92, "y": 25.14, "frame": "처음"},
+        {"id": "P13", "species": "전자", "x": -57.36, "y": 47.51, "frame": "처음"},
+        {"id": "P14", "species": "전자", "x": -8.28, "y": 57.08, "frame": "처음"}
+      ],
+      "frames": [{"id": "처음", "x": 106.3, "y": 105.47, "width": 191.86, "height": 192.98, "strokeWidth": 1.06}],
+      "guides": [
+        {"from": {"x": 63, "y": 25}, "to": {"x": 60, "y": 61}, "strokeWidth": 1.55, "wave": {"cycles": 3, "amplitude": 1.98}},
+        {
+          "from": {"x": 99.88, "y": 49.93},
+          "to": {"x": 132.83, "y": 62.18},
+          "strokeWidth": 1.55,
+          "wave": {"cycles": 3, "amplitude": 1.98}
+        },
+        {
+          "from": {"x": 149.41, "y": 64.89},
+          "to": {"x": 177.55, "y": 43.2},
+          "strokeWidth": 1.55,
+          "wave": {"cycles": 3, "amplitude": 1.98}
+        },
+        {
+          "from": {"x": 24.48, "y": 89.16},
+          "to": {"x": 56.53, "y": 78.42},
+          "strokeWidth": 1.55,
+          "wave": {"cycles": 3, "amplitude": 1.98}
+        },
+        {
+          "from": {"x": 30.14, "y": 115.99},
+          "to": {"x": 66.71, "y": 102.57},
+          "strokeWidth": 1.55,
+          "wave": {"cycles": 3, "amplitude": 1.98}
+        },
+        {
+          "from": {"x": 91.39, "y": 104.62},
+          "to": {"x": 116.2, "y": 110.8},
+          "strokeWidth": 1.55,
+          "wave": {"cycles": 3, "amplitude": 1.98}
+        },
+        {
+          "from": {"x": 51.73, "y": 157.41},
+          "to": {"x": 81.32, "y": 171.53},
+          "strokeWidth": 1.55,
+          "wave": {"cycles": 3, "amplitude": 1.98}
+        },
+        {
+          "from": {"x": 102.14, "y": 162.21},
+          "to": {"x": 138.66, "y": 158.29},
+          "strokeWidth": 1.55,
+          "wave": {"cycles": 3, "amplitude": 1.98}
+        },
+        {
+          "from": {"x": 170.73, "y": 170.13},
+          "to": {"x": 187.38, "y": 137.22},
+          "strokeWidth": 1.55,
+          "wave": {"cycles": 3, "amplitude": 1.98}
+        }
+      ],
+      "name": "자유 입자와 빛"
+    },
+    {
+      "type": "particleScene",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22.85,
+      "strokeWidth": 1.29,
+      "species": [
+        {
+          "id": "원자",
+          "radius": 7.96,
+          "fill": "#cccccc",
+          "strokeWidth": 0.85,
+          "orbit": {"radius": 17.96, "dot": 2.81, "strokeWidth": 0.92}
+        }
+      ],
+      "particles": [
+        {"id": "P1", "species": "원자", "x": -62.55, "y": -49.98, "frame": "나중", "angle": 101.44},
+        {"id": "P2", "species": "원자", "x": 28.81, "y": -62.99, "frame": "나중", "angle": 98.8},
+        {"id": "P3", "species": "원자", "x": 70.12, "y": -21.21, "frame": "나중", "angle": 98.88},
+        {"id": "P4", "species": "원자", "x": -5.57, "y": 12.94, "frame": "나중", "angle": 134.11},
+        {"id": "P5", "species": "원자", "x": -60.97, "y": 71.52, "frame": "나중", "angle": 49.91},
+        {"id": "P6", "species": "원자", "x": 63.5, "y": 69.97, "frame": "나중", "angle": 101.64}
+      ],
+      "frames": [{"id": "나중", "x": 312.11, "y": 105.47, "width": 191.7, "height": 192.98, "strokeWidth": 1.09}],
+      "guides": [
+        {
+          "from": {"x": 216.13, "y": 192.28},
+          "to": {"x": 311.94, "y": 8.77},
+          "strokeWidth": 1.53,
+          "wave": {"cycles": 16, "amplitude": 1.32}
+        },
+        {
+          "from": {"x": 216.07, "y": 151.11},
+          "to": {"x": 407.94, "y": 138.97},
+          "strokeWidth": 1.53,
+          "wave": {"cycles": 12, "amplitude": 1.32}
+        },
+        {
+          "from": {"x": 267.23, "y": 9.27},
+          "to": {"x": 407.93, "y": 165.08},
+          "strokeWidth": 1.53,
+          "wave": {"cycles": 12, "amplitude": 1.32}
+        }
+      ],
+      "name": "원자와 빛"
+    },
+    {
+      "type": "particleScene",
+      "x": 0,
+      "y": 0,
+      "fontSize": 22.85,
+      "strokeWidth": 1.29,
+      "species": [{"id": "기호", "radius": 1, "fill": "white"}],
+      "particles": [],
+      "frames": [{"id": "범례 상자", "x": 466.15, "y": 160.21, "width": 95.73, "height": 83.5, "strokeWidth": 0.85}]
+    },
+    {
+      "type": "symbolLegend",
+      "x": 434.69,
+      "y": 134.58,
+      "entries": [
+        {"id": "빛", "text": "빛", "symbol": "wave", "size": 25.92, "strokeWidth": 1.52},
+        {"id": "양성자", "text": "양성자", "symbol": "circle", "size": 15.85, "fill": "#ccc", "strokeWidth": 0.87},
+        {"id": "전자", "text": "전자", "symbol": "circle", "size": 5.46, "fill": "#999", "strokeWidth": 0.81}
+      ],
+      "fontSize": 19.16,
+      "indent": 20.43,
+      "spacing": 7.61,
+      "separator": ""
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 936, "height": 366},
+  "description": "2025-SEP-physics1-Q01-F01 · 예·아니요 판단 분기 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "시작",
+          "x": 202.19,
+          "y": 34.67,
+          "width": 312.83,
+          "height": 47.01,
+          "label": {"text": "가시광선, 마이크로파, X선", "dy": -0.63},
+          "shape": "pill"
+        },
+        {
+          "id": "판단1",
+          "x": 202.45,
+          "y": 182.35,
+          "width": 380.47,
+          "height": 180.91,
+          "label": {"text": "자외선보다 파장이 짧고\n투과력이 강해 인체 내부의 뼈 사진을\n찍는 데 이용되는가?", "dy": 3.67, "leading": 28.93, "fontSize": 20.44},
+          "shape": "diamond"
+        },
+        {
+          "id": "판단2",
+          "x": 664.32,
+          "y": 182.35,
+          "width": 380.47,
+          "height": 180.91,
+          "label": {"text": "전자레인지에서 음식물\n속의 물 분자를 운동시켜 음식물을\n데우는 데 이용되는가?", "dy": 3.67, "leading": 28.93, "fontSize": 22.156},
+          "shape": "diamond"
+        },
+        {"id": "A", "x": 202.45, "y": 334.56, "width": 65.95, "height": 41.22, "label": {"text": "A", "fontSize": 27.982}},
+        {"id": "B", "x": 664.32, "y": 334.56, "width": 65.95, "height": 41.22, "label": {"text": "B", "fontSize": 28.782}},
+        {
+          "id": "C",
+          "x": 892.2,
+          "y": 334.56,
+          "width": 65.95,
+          "height": 41.22,
+          "label": {"text": "C", "fontSize": 27.183, "dx": -1}
+        }
+      ],
+      "links": [
+        {"id": "e1", "from": "시작", "to": "판단1", "route": "yFirst"},
+        {
+          "id": "e2",
+          "from": "판단1",
+          "to": "A",
+          "label": {"text": "예", "dx": 16.02, "dy": -1, "fontSize": 23.792},
+          "route": "yFirst"
+        },
+        {
+          "id": "e3",
+          "from": "판단2",
+          "to": "B",
+          "label": {"text": "예", "dx": 16.02, "dy": -1, "fontSize": 23.792},
+          "route": "yFirst"
+        },
+        {
+          "id": "e4",
+          "from": "판단1",
+          "to": "판단2",
+          "label": {"text": "아니요", "dx": -6.31, "dy": -16.74, "fontSize": 24.343, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e5",
+          "from": "판단2",
+          "to": "C",
+          "label": {"text": "아니요", "dx": 11.72, "dy": -16.74, "fontSize": 24.343, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        }
+      ],
+      "strokeWidth": 1.57,
+      "headSize": 14.35,
+      "fontSize": 22.38
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 660, "height": 222},
+  "description": "2024-SEP-chem2-Q09-F01 · 전후 상태·단계열 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "1A",
+          "x": 118.05,
+          "y": 55.08,
+          "width": 215.95,
+          "height": 84.74,
+          "label": {"text": "CH_3COOH(*aq*)\n2 M, 100 mL", "fontSize": 28.782, "leading": 36.38, "dx": -1, "dy": -1}
+        },
+        {
+          "id": "1B",
+          "x": 380.73,
+          "y": 55.08,
+          "width": 215.94,
+          "height": 84.74,
+          "label": {"text": "NaOH(*aq*)\n1 M, 100 mL", "fontSize": 26.65, "leading": 36.38}
+        },
+        {
+          "id": "1결",
+          "x": 610.78,
+          "y": 55.08,
+          "width": 76.84,
+          "height": 84.74,
+          "label": {"text": "(가)", "fontSize": 30.316, "dx": 1, "dy": -1}
+        },
+        {
+          "id": "1plus",
+          "x": 250.09,
+          "y": 55.08,
+          "width": 24.1,
+          "height": 23.8,
+          "label": {"text": "+", "fontSize": 29.149, "dy": -3},
+          "shape": "text"
+        },
+        {
+          "id": "2A",
+          "x": 118.05,
+          "y": 168.28,
+          "width": 215.95,
+          "height": 84.74,
+          "label": {"text": "HCl(*aq*)\n2*a* M, 100 mL", "fontSize": 26.65, "leading": 36.38}
+        },
+        {
+          "id": "2B",
+          "x": 380.73,
+          "y": 168.28,
+          "width": 215.94,
+          "height": 84.74,
+          "label": {"text": "NaOH(*aq*)\n*a* M, 100 mL", "fontSize": 26.65, "leading": 36.38}
+        },
+        {
+          "id": "2결",
+          "x": 610.78,
+          "y": 168.28,
+          "width": 76.84,
+          "height": 84.74,
+          "label": {"text": "(나)", "fontSize": 30.316, "dx": 1}
+        },
+        {
+          "id": "2plus",
+          "x": 250.09,
+          "y": 168.28,
+          "width": 24.1,
+          "height": 23.8,
+          "label": {"text": "+", "fontSize": 29.432, "dy": -3},
+          "shape": "text"
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "1B",
+          "to": "1결",
+          "startGap": 18.56,
+          "endGap": 18.48,
+          "strokeWidth": 3.96,
+          "headSize": 8.64,
+          "headWidth": 11.71,
+          "headShape": "triangle"
+        },
+        {
+          "id": "e2",
+          "from": "2B",
+          "to": "2결",
+          "startGap": 18.56,
+          "endGap": 18.48,
+          "strokeWidth": 3.96,
+          "headSize": 8.64,
+          "headWidth": 11.71,
+          "headShape": "triangle"
+        }
+      ],
+      "strokeWidth": 1.41,
+      "headSize": 11.48,
+      "fontSize": 23
+    }
+  ]
+}

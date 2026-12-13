@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 417, "height": 258},
+  "description": "2026-JUN-physics1-Q08-F02 · 구간별 직선·운동 그래프 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 82.92,
+      "y": 124.95,
+      "xAxis": {
+        "max": 5.665,
+        "unit": 56.96,
+        "ticks": [
+          {"at": 0.575, "label": {"text": "*t*_1", "dx": -4.52, "dy": 14.05, "haloWidth": 3.7}, "length": 12.49},
+          {"at": 1.571, "label": {"text": "*t*_2", "dx": -9.87, "dy": 14.05, "haloWidth": 3.7}, "length": 0},
+          {"at": 2.57, "label": {"text": "*t*_3", "dx": -9.87, "dy": 14.05, "haloWidth": 3.7}, "length": 12.49},
+          {"at": 4.57, "label": {"text": "*t*_4", "dx": -9.87, "dy": 14.05, "haloWidth": 3.7}, "length": 12.49}
+        ],
+        "title": {"text": "시간", "dx": -21, "dy": 20.72, "fontSize": 23.43}
+      },
+      "yAxis": {
+        "max": 1.64,
+        "unit": 67.68,
+        "min": -1.2,
+        "ticks": [
+          {"at": 1, "label": {"text": "*v*_0", "dx": -16.74, "dy": -4.42}, "length": 0},
+          {"at": -1, "label": {"text": "−*v*_0", "dx": -24.07, "dy": -4.42}, "length": 0}
+        ],
+        "title": {"text": "속도", "dx": -28.98, "dy": 10.35, "fontSize": 23.55}
+      },
+      "series": [
+        {
+          "id": "B",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.0, "y": 1.0},
+            {"x": 0.575, "y": 1.0, "out": {"x": 2.472173, "y": 0.051433}},
+            {"x": 4.5714537, "y": -1.0, "in": {"x": -2.450808, "y": -0.078738}},
+            {"x": 5.4569874, "y": -1.0026596}
+          ],
+          "strokeWidth": 2.54,
+          "dash": [4.58, 3.02],
+          "label": {"text": "B와 충돌한 경우", "dx": 96.27, "dy": -27.16, "fontSize": 24.53, "leader": true},
+          "labelAt": 0.473
+        },
+        {
+          "id": "A",
+          "kind": "curve",
+          "knots": [
+            {"x": 0.0, "y": 1.0},
+            {"x": 0.575, "y": 1.0, "out": {"x": 1.132198, "y": -0.022015}},
+            {"x": 2.5719803, "y": -1.0, "in": {"x": -1.140186, "y": 0.026788}},
+            {"x": 5.4569874, "y": -1.0026596}
+          ],
+          "strokeWidth": 2.54,
+          "label": {"text": "A와 충돌한 경우", "dx": 109.45, "dy": -45.41, "fontSize": 24.53, "leader": true},
+          "labelAt": 0.438
+        }
+      ],
+      "origin": {"text": "0", "dx": -12.9, "dy": 1.13},
+      "grid": {"left": 2.57, "right": 4.57, "bottom": -1, "top": 0, "rows": [], "columns": [2.57, 4.57], "strokeWidth": 0.9},
+      "annotations": [{"x": 160.05, "y": 101.68, "text": "(나)", "fontSize": 29.55}],
+      "guides": [
+        {"from": {"x": 32.752, "y": 0}, "to": {"x": 32.752, "y": -67.68}, "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": {"x": 0, "y": 67.68}, "to": {"x": 146.3872, "y": 67.68}, "strokeWidth": 0.95, "dash": [4.5, 3]}
+      ],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

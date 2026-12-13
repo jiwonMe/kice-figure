@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 927, "height": 429},
+  "description": "2025-SEP-physics1-Q18-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 32.56,
+      "y": 266.44,
+      "unit": 60,
+      "points": [],
+      "xAxis": {"min": 0.0, "max": 6.645333, "ticks": []},
+      "yAxis": {"min": 0.0, "max": 3.920667, "ticks": []},
+      "regions": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 3.03167,
+          "height": 3.27917,
+          "direction": "into",
+          "columns": 4,
+          "rows": 5,
+          "symbolSize": 10.65,
+          "insetX": 0.145,
+          "insetY": 0.108,
+          "strokeWidth": 0.96,
+          "symbolStrokeWidth": 1.0,
+          "topInset": 0.11,
+          "hiddenSymbols": []
+        },
+        {
+          "x": 3.03167,
+          "y": 0.0,
+          "width": 3.03083,
+          "height": 3.27917,
+          "fill": "#d8d8d8",
+          "direction": "out",
+          "columns": 4,
+          "rows": 5,
+          "symbolSize": 7.13,
+          "insetX": 0.131,
+          "insetY": 0.108,
+          "strokeWidth": 1,
+          "topInset": 0.11
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": 39.97, "y": -155.22, "text": "영역 Ⅰ", "fontSize": 22.53, "haloWidth": 4.7},
+        {"x": 323.25, "y": -155.22, "text": "영역 Ⅱ", "fontSize": 22.53, "haloWidth": 4.7},
+        {"x": 188.5, "y": 135.91, "text": "(가)", "fontSize": 29.4}
+      ]
+    },
+    {
+      "type": "inductionLoop",
+      "x": 214.45,
+      "y": 167.64,
+      "shape": {"kind": "ring", "radius": 54.92},
+      "positions": [{"id": "P1", "x": 0.0, "y": 0.0}],
+      "strokeWidth": 4.68,
+      "fontSize": 26.4
+    },
+    {
+      "type": "symbolLegend",
+      "x": 56.63,
+      "y": 295.15,
+      "entries": [
+        {"symbol": "clockwise", "size": 20, "text": "시계 방향", "strokeWidth": 0.87, "id": "K1"},
+        {
+          "symbol": "cross",
+          "size": 9.06,
+          "text": "평면에 수직으로 들어가는 방향",
+          "prefix": "*xy*",
+          "mathSize": 25.5,
+          "strokeWidth": 0.97,
+          "id": "K2"
+        },
+        {"symbol": "dot", "size": 7.31, "text": "평면에서 수직으로 나오는 방향", "prefix": "*xy*", "mathSize": 25.5, "id": "K3"}
+      ],
+      "fontSize": 21.9,
+      "spacing": 1.76,
+      "indent": 34.84,
+      "separatorAt": 19.54
+    },
+    {
+      "type": "signalPlot",
+      "x": 558.28,
+      "y": 266.33,
+      "xAxis": {
+        "max": 5.37,
+        "unit": 66.24,
+        "ticks": [
+          {"at": 1, "label": {"text": "1", "dy": 16.88}, "length": 8.4, "side": "positive"},
+          {"at": 2, "label": {"text": "2", "dy": 16.88}, "length": 8.4, "side": "positive"},
+          {"at": 3, "label": {"text": "3", "dy": 16.88}, "length": 8.4, "side": "positive"},
+          {"at": 4, "label": {"text": "4", "dy": 16.88}, "length": 8.4, "side": "positive"}
+        ],
+        "title": {"text": "시간 (s)", "dx": -38.72, "dy": 17.09, "fontSize": 21.9}
+      },
+      "yAxis": {
+        "max": 4.44,
+        "unit": 57.59,
+        "ticks": [
+          {"at": 1, "label": {"text": "*B*_0", "dx": -17.31}, "length": 0},
+          {"at": 2, "label": {"text": "2*B*_0", "dx": -23.48}, "length": 0},
+          {"at": 3, "label": {"text": "3*B*_0", "dx": -23.48}, "length": 0}
+        ],
+        "title": {"text": "자기장의\n세기", "dx": -56, "dy": 25.6, "fontSize": 23.82}
+      },
+      "series": [
+        {
+          "id": "a",
+          "kind": "curve",
+          "knots": [{"x": 0, "y": 3}, {"x": 1, "y": 3}, {"x": 3, "y": 2}, {"x": 4, "y": 2}],
+          "strokeWidth": 3,
+          "label": {"text": "Ⅰ", "dx": 0, "dy": -18.81, "fontSize": 28},
+          "labelAt": 0.16666666666666666
+        },
+        {
+          "id": "b",
+          "kind": "curve",
+          "knots": [{"x": 0, "y": 1}, {"x": 3, "y": 1}, {"x": 4, "y": 2}],
+          "strokeWidth": 3,
+          "dash": [12, 4.6],
+          "label": {"text": "Ⅱ", "dx": 0, "dy": -21.1},
+          "labelAt": 0.0828
+        }
+      ],
+      "origin": {"text": "0", "dx": -12.53, "dy": 14.2},
+      "grid": {"left": 0, "right": 4, "bottom": 0, "top": 4, "rows": [1, 2, 3, 4], "columns": [1, 2, 3, 4], "strokeWidth": 0.94},
+      "annotations": [{"x": 118, "y": 136.4, "text": "(나)", "fontSize": 29.7}],
+      "fontSize": 26.56,
+      "strokeWidth": 2.42
+    }
+  ]
+}

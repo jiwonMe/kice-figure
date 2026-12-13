@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 174, "height": 198},
+  "description": "2027-SEP-earth2-Q04-F01 · 사면체 단위 투영 · 옆에서 본 규산염 사면체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "latticeNetwork",
+      "x": 87.71,
+      "y": 86.78,
+      "scale": 1,
+      "fontSize": 24.28,
+      "styles": [{"id": "O", "radius": 23, "tone": "light"}, {"id": "Si", "radius": 10.8, "tone": "dark"}],
+      "nodes": [
+        {"id": "O1", "x": 0.06, "y": -52.75},
+        {"id": "O2", "x": 40.92, "y": -0.18},
+        {"id": "O3", "x": 12.71, "y": 41.63},
+        {"id": "O4", "x": -51.59, "y": 11.92},
+        {"id": "Si", "x": 0, "y": 0, "style": "Si"}
+      ],
+      "bonds": [
+        {"from": "Si", "to": "O1", "hollow": true},
+        {"from": "Si", "to": "O2", "hollow": true},
+        {"from": "Si", "to": "O3", "hollow": true},
+        {"from": "Si", "to": "O4", "hollow": true}
+      ],
+      "strokeWidth": 4.6,
+      "caption": {"text": "옆에서 본 모습", "dx": 4.83, "dy": 24.44, "fontSize": 24.523}
+    }
+  ]
+}

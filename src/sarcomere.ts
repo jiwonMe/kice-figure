@@ -1,15 +1,17 @@
+import {filamentLayout} from "./living-geometry.js";
 import type {GroupMark, Mark} from "vega";
 import {arrowhead} from "./print-marks.js";
 import type {SarcomereMark} from "./living-types.js";
 
 export function sarcomere(mark: SarcomereMark, allocateMeasurement: (purpose: string) => string): GroupMark {
-  const {x, y, width, height, thin, thick, rows = 5, fontSize = 27,
+  const {x, y, width, height, fontSize = 27,
     thinWidth = 1.5, thickWidth = 4.5, midlineWidth = 1.5, zWidth = 4.5,
-    dimensionGap = fontSize*.46, labelGap = fontSize*.22, endLabels = ["Z_{1}","Z_{2}"],
+    labelGap = fontSize*.22, endLabels = ["Z_{1}","Z_{2}"],
     regionLabels = ["㉠","㉡","㉢"], spanLabel = "X"} = mark;
+  const {rows,spacing,thinEnd:a,halfThick,gap:dimensionGap,separated}=filamentLayout(mark);
   const right = x+width, bottom = y+height, center = x+width/2;
-  const thinEnd = x+width*thin, otherThinEnd = right-width*thin;
-  const thickStart = center-width*thick/2, thickEnd = center+width*thick/2;
+  const thinEnd = x+a, otherThinEnd = right-a;
+  const thickStart = center-halfThick, thickEnd = center+halfThick;
   const strokes: {x:number; y:number; x2:number; y2:number; weight:number}[] = [];
   const labels: {text:string; x:number; y:number}[] = [];
   const ends: typeof labels = [];
@@ -20,7 +22,6 @@ export function sarcomere(mark: SarcomereMark, allocateMeasurement: (purpose: st
   function label(text: string, x: number, y: number) {
     labels.push({text,x,y});
   }
-  const spacing = height/(rows-1);
   for (let i=0; i<rows; i++) {
     const rowY = y + i*spacing;
     line(x,rowY,thinEnd,rowY,thinWidth);
@@ -47,9 +48,8 @@ export function sarcomere(mark: SarcomereMark, allocateMeasurement: (purpose: st
       marks.push(arrowhead({type:"arrowhead",x:tip,y:level,direction,shape:"curved",
         width:arrowLength*.62,length:arrowLength},bounds));
     }
-    label(text,(start+end)/2,level+(below ? fontSize*.76+labelGap : -labelGap-2));
+    label(text,(start+end)/2,level+(below ? fontSize*.76+(mark.regionGap??labelGap) : -labelGap-2));
   }
-  const separated = mark.measure === "filament";
   const firstTop = y-dimensionGap;
   dimension(x,right,separated ? firstTop-fontSize*1.48 : firstTop,spanLabel,false);
   if (separated) {
@@ -66,7 +66,7 @@ export function sarcomere(mark: SarcomereMark, allocateMeasurement: (purpose: st
     line(end,y+fontSize*.36,end+sign*leaderX,y-leaderY*.8,.85);
     // The printed leader points to the middle of the name above each Z line.
     // A longer name such as "Z선" expands equally on either side of that center.
-    ends.push({text:endLabels[i], x:end+sign*fontSize*.95, y:y-leaderY});
+    ends.push({text:endLabels[i], x:end+sign*fontSize*.95, y:y-(mark.endLabelGap??leaderY)});
   }
   marks.unshift({type:"rule",from:{data:"strokes"},encode:{update:{x:{field:"x"},y:{field:"y"},
     x2:{field:"x2"},y2:{field:"y2"},stroke:{value:"black"},strokeWidth:{field:"weight"}}}});

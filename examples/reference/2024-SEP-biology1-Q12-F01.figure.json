@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 426, "height": 237},
+  "description": "2024-SEP-biology1-Q12-F01 · 신경 섬유와 기준점, 거리 눈금",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "nerveDiagram",
+      "x": 91.36,
+      "y": 0,
+      "unit": 33.43,
+      "fibers": [
+        {
+          "id": "A",
+          "start": -1.089441,
+          "end": 8.304517,
+          "y": 32.48,
+          "label": {"text": "A", "dx": -33.589999999999996, "dy": -0.6},
+          "features": [
+            {
+              "kind": "box",
+              "at": {"from": "d2", "to": "d3"},
+              "width": 43.92,
+              "height": 32.28,
+              "strokeWidth": 1.36,
+              "label": {"text": "(가)", "dx": 0, "dy": 0.14, "fontSize": 20.43}
+            }
+          ],
+          "coreWidth": 1.03
+        },
+        {
+          "id": "B",
+          "start": -1.089441,
+          "end": 8.304517,
+          "y": 86.45,
+          "label": {"text": "B", "dx": -33.589999999999996, "dy": -0.6},
+          "features": [
+            {
+              "kind": "box",
+              "at": {"from": "d3", "to": "d4"},
+              "width": 43.92,
+              "height": 32.28,
+              "strokeWidth": 1.36,
+              "label": {"text": "(나)", "dx": 0, "dy": 0.14, "fontSize": 20.43}
+            }
+          ],
+          "coreWidth": 1.03
+        },
+        {
+          "id": "C",
+          "start": -1.089441,
+          "end": 8.304517,
+          "y": 140.56,
+          "label": {"text": "C", "dx": -33.589999999999996, "dy": -0.6},
+          "features": [
+            {
+              "kind": "box",
+              "at": {"from": "d2", "to": "d3"},
+              "width": 43.92,
+              "height": 32.28,
+              "strokeWidth": 1.36,
+              "label": {"text": "(다)", "dx": 0, "dy": 0.14, "fontSize": 20.43}
+            }
+          ],
+          "coreWidth": 1.03
+        }
+      ],
+      "sites": [
+        {
+          "id": "d1",
+          "at": 0,
+          "value": {"text": "auto", "dx": 0, "dy": 14.73},
+          "above": 16,
+          "below": 23.01,
+          "label": {"text": "*d*_1", "dx": 0, "dy": 13.71}
+        },
+        {
+          "id": "d2",
+          "at": 2,
+          "value": {"text": "auto", "dx": 0, "dy": 14.73},
+          "above": 16,
+          "below": 23.01,
+          "label": {"text": "*d*_2", "dx": 0, "dy": 13.71}
+        },
+        {
+          "id": "d3",
+          "at": 4,
+          "value": {"text": "auto", "dx": 0, "dy": 14.73},
+          "above": 16,
+          "below": 23.01,
+          "label": {"text": "*d*_3", "dx": 0, "dy": 13.71}
+        },
+        {
+          "id": "d4",
+          "at": 6,
+          "value": {"text": "auto", "dx": 0, "dy": 14.73},
+          "above": 16,
+          "below": 23.01,
+          "label": {"text": "*d*_4", "dx": 0, "dy": 13.71}
+        },
+        {
+          "id": "d5",
+          "at": 8,
+          "value": {"text": "auto", "dx": 0, "dy": 14.73},
+          "above": 16,
+          "below": 23.01,
+          "label": {"text": "*d*_5", "dx": 0, "dy": 13.71}
+        }
+      ],
+      "ruler": {"y": 198.03, "label": {"text": "(cm)", "dx": 34.1, "dy": 16.37}, "height": 8.54, "strokeWidth": 0.84},
+      "scale": 0.797,
+      "strokeWidth": 2.65,
+      "lineWidth": 0.81,
+      "fontSize": 26.2,
+      "dash": [5.36, 2.69]
+    }
+  ]
+}

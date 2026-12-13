@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 363, "height": 354},
+  "description": "2023-SEP-chem2-Q07-F01 · 압력계·플라스크 · 양쪽 액면과 높이 차",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "manometer",
+      "x": 0,
+      "y": 0,
+      "tubes": [
+        {
+          "id": "U",
+          "x": 170.365,
+          "y": 177.24,
+          "span": 90.59,
+          "drop": 45.775,
+          "bore": 6.51,
+          "left": {"height": 128.2, "level": 17.08, "link": {"flask": "X", "offset": 0, "bend": 11.49, "at": 0.48, "valve": "clamp"}},
+          "right": {"height": 128.2, "level": 80.68, "link": {"flask": "Y", "offset": 0, "bend": 11.49, "at": 0.52, "valve": "clamp"}},
+          "label": {"text": "Hg (*l*)", "dx": 0.91, "dy": 31.69, "fontSize": 28.22},
+          "coupled": true
+        }
+      ],
+      "flasks": [
+        {
+          "id": "X",
+          "kind": "bulb",
+          "x": 61.67,
+          "y": 181.44,
+          "width": 96.69,
+          "neck": 62.345,
+          "neckWidth": 24.7526,
+          "level": 0.3905,
+          "gas": {"text": "X (*g*)", "dx": 0, "dy": 6.5075, "fontSize": 27.64},
+          "liquid": {"text": "X (*l*)", "dx": 0, "dy": -1.7775, "fontSize": 27.64},
+          "strokeWidth": 1.21
+        },
+        {
+          "id": "Y",
+          "kind": "bulb",
+          "x": 279.54,
+          "y": 181.47,
+          "width": 96.78,
+          "neck": 62.33,
+          "neckWidth": 24.7757,
+          "level": 0.3909,
+          "gas": {"text": "Y (*g*)", "dx": 0, "dy": 6.515, "fontSize": 27.64},
+          "liquid": {"text": "Y (*l*)", "dx": 0, "dy": -1.815, "fontSize": 27.64},
+          "strokeWidth": 1.21
+        }
+      ],
+      "guides": [
+        {
+          "from": {"tube": "U", "at": "left", "dx": 3.94},
+          "to": {"tube": "U", "at": "right", "dx": -3.19},
+          "dash": [4.63, 2.84],
+          "strokeWidth": 0.99,
+          "kind": "dimension",
+          "axis": "y",
+          "baseline": 139.28,
+          "label": "*h* mm",
+          "dx": 36.17,
+          "dy": 0.35,
+          "fontSize": 27.79,
+          "headSize": 11.26,
+          "extension": 9.83
+        },
+        {
+          "from": {"tube": "U", "at": "bottom", "dx": 1.815, "dy": 17.34},
+          "to": {"tube": "U", "at": "bottom", "dx": 1.755, "dy": -1.9},
+          "strokeWidth": 0.91
+        }
+      ],
+      "annotations": [{"x": 170.56, "y": 331.1, "text": "(가)", "fontSize": 28.68}],
+      "fontSize": 26.82,
+      "strokeWidth": 0.92
+    }
+  ]
+}

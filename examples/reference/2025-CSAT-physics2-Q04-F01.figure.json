@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 618, "height": 243},
+  "description": "2025-CSAT-physics2-Q04-F01 · 이중 슬릿과 스크린의 간섭무늬",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fringePattern",
+      "x": 403.1,
+      "y": 10.45,
+      "width": 56.45,
+      "height": 134.85,
+      "period": 32.86,
+      "phase": 15,
+      "profile": "linear",
+      "dark": 80,
+      "light": 245,
+      "title": {"text": "*L*=1 m", "dx": 0, "dy": 84, "fontSize": 25.9},
+      "vertical": true
+    },
+    {
+      "type": "fringePattern",
+      "x": 516.65,
+      "y": 10.45,
+      "width": 56.45,
+      "height": 134.85,
+      "period": 65.6,
+      "phase": -17.6,
+      "profile": "linear",
+      "dark": 70,
+      "light": 246,
+      "title": {"text": "*L*=*L*_x", "dx": 0, "dy": 84.3},
+      "vertical": true
+    },
+    {
+      "type": "opticalBench",
+      "x": 41,
+      "y": 77,
+      "length": 257,
+      "parts": [
+        {
+          "id": "light",
+          "kind": "illumination",
+          "at": 19.075,
+          "height": 31.46,
+          "width": 37.55,
+          "label": {"text": "단색광", "dx": -14, "dy": -36, "fontSize": 23},
+          "strokeWidth": 1.95,
+          "headLength": 11
+        },
+        {
+          "id": "D",
+          "kind": "slit",
+          "at": 47.1,
+          "height": 133.9,
+          "width": 4.26,
+          "label": {"text": "이중\n슬릿", "dx": 0, "dy": 98.4, "fontSize": 23},
+          "fill": "#e4e4e4",
+          "aperture": 4,
+          "separation": 31.1
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "at": 256.6,
+          "height": 133.9,
+          "width": 8.6,
+          "label": {"text": "스크린", "dx": 0, "dy": 82.2, "fontSize": 23},
+          "fill": "#b2b2b2",
+          "patternGap": 5
+        },
+        {"id": "P", "kind": "point", "at": 252.3, "label": {"text": "P", "dx": -14, "dy": 0}, "offset": -51, "dot": 4.35},
+        {"id": "O", "kind": "point", "at": 252.3, "label": {"text": "O", "dx": -14, "dy": 14}, "dot": 4.35}
+      ],
+      "guides": [
+        {"from": "D", "to": "O", "strokeWidth": 1.1, "dash": [5, 2.5]},
+        {
+          "kind": "dimension",
+          "from": {"part": "D", "dx": 2.15, "dy": 52.3},
+          "to": {"part": "O", "dy": 52.3},
+          "baseline": 52.3,
+          "axis": "x",
+          "extension": 0,
+          "label": "*L*",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        },
+        {"from": "P", "to": {"x": 546, "y": -51}, "strokeWidth": 0.97, "dash": [3.6, 2.25]},
+        {"from": "O", "to": {"x": 362, "y": 47.45}, "strokeWidth": 0.97, "dash": [3.6, 2.25]},
+        {"from": {"x": 362, "y": 47.45}, "to": {"x": 546, "y": 47.45}, "strokeWidth": 0.97, "dash": [5, 3]},
+        {
+          "from": {"part": "D", "dx": 13.100000000000001, "dy": 0},
+          "to": {"part": "D", "dx": 13.100000000000001, "dy": -10.75},
+          "strokeWidth": 0.85
+        },
+        {
+          "from": {"part": "D", "dx": 13.100000000000001, "dy": -10.75},
+          "to": {"part": "D", "dx": 2.2, "dy": -10.75},
+          "strokeWidth": 0.85
+        },
+        {"from": {"part": "O", "dx": -10.9, "dy": 0}, "to": {"part": "O", "dx": -10.9, "dy": -10.75}, "strokeWidth": 0.85},
+        {"from": {"part": "O", "dx": -10.9, "dy": -10.75}, "to": {"part": "O", "dx": 0, "dy": -10.75}, "strokeWidth": 0.85}
+      ],
+      "axis": {"hidden": true},
+      "fontSize": 26.5,
+      "annotations": [
+        {"x": 151, "y": 137, "text": "(가)", "fontSize": 33},
+        {"x": 444, "y": 137, "text": "(나)", "fontSize": 33},
+        {"x": 559, "y": -52, "text": "P", "fontSize": 26.5},
+        {"x": 559, "y": 47, "text": "O", "fontSize": 26.5}
+      ]
+    }
+  ]
+}

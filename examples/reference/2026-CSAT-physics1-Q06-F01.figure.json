@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 423, "height": 258},
+  "description": "2026-CSAT-physics1-Q06-F01 · 파면과 관측점 · 마루와 골의 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "wavefronts",
+      "x": 8.3,
+      "y": 10.37,
+      "width": 403.7,
+      "height": 197.8,
+      "fontSize": 26.5,
+      "strokeWidth": 1.2,
+      "dash": [6, 4.1],
+      "sources": [
+        {
+          "id": "S1",
+          "kind": "circular",
+          "x": 118.05,
+          "y": 119.33,
+          "wavelength": 76.15,
+          "count": 7,
+          "label": {"text": "S_1", "dx": 0, "dy": 17, "haloWidth": 4},
+          "dot": 4.25
+        },
+        {
+          "id": "S2",
+          "kind": "circular",
+          "x": 285.43,
+          "y": 119.33,
+          "wavelength": 76.15,
+          "count": 7,
+          "first": "trough",
+          "label": {"text": "S_2", "dx": 0, "dy": 17, "haloWidth": 4},
+          "dot": 4.25
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "at": {"source": "S1", "front": 1, "meet": {"source": "S2", "front": 5, "side": 1}},
+          "label": {"text": "P", "dx": -14, "dy": -3}
+        },
+        {
+          "id": "Q",
+          "at": {"source": "S1", "front": 6, "meet": {"source": "S2", "front": 2, "side": 1}},
+          "label": {"text": "Q", "dx": 17, "dy": -2}
+        }
+      ],
+      "legend": {"x": 114.2, "y": 223.57, "length": 37.8, "fontSize": 22.1, "gap": 6.2},
+      "guides": [{"from": "P", "to": "Q", "strokeWidth": 2.32}]
+    }
+  ]
+}

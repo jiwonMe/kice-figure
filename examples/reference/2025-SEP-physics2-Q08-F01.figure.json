@@ -1,0 +1,58 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 444, "height": 285},
+  "description": "2025-SEP-physics2-Q08-F01 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.1,
+      "fontSize": 26,
+      "orbits": [
+        {
+          "id": "o",
+          "cx": 222.7,
+          "cy": 132.9,
+          "rx": 184.7,
+          "ry": 121.9,
+          "dash": [4.6, 3],
+          "arrows": [{"angle": 306, "size": 11}]
+        },
+        {
+          "id": "inner",
+          "cx": 130.3,
+          "cy": 133,
+          "rx": 92.3,
+          "ry": 79.7,
+          "dash": [4.6, 3],
+          "arrows": [{"angle": 72, "size": 11}]
+        }
+      ],
+      "bodies": [
+        {"id": "P", "at": {"orbit": "o", "angle": 180}, "radius": 4.2, "label": "P", "dx": -18, "dy": 0},
+        {"id": "Q", "at": {"orbit": "o", "angle": 0}, "radius": 4.2, "label": "Q", "dx": 18, "dy": 1},
+        {"id": "O", "at": {"orbit": "o", "angle": "center"}, "radius": 4.2, "label": "O", "dx": 15, "dy": 17},
+        {
+          "id": "planet",
+          "at": {"x": 84.4, "y": 133},
+          "kind": "globe",
+          "radius": 11.6,
+          "strokeWidth": 0.5,
+          "label": "행성",
+          "dx": 0,
+          "dy": 26,
+          "fontSize": 22.5
+        },
+        {"id": "A", "at": {"orbit": "inner", "angle": 54}, "kind": "globe", "radius": 6, "label": "A", "dx": 0, "dy": -21},
+        {"id": "B", "at": {"orbit": "o", "angle": 298.2}, "kind": "globe", "radius": 5.9, "label": "B", "dx": 0, "dy": 22}
+      ],
+      "guides": [
+        {"from": {"orbit": "o", "angle": 0}, "to": {"orbit": "o", "angle": 180}, "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": "O", "to": "Q", "dash": [4, 3], "strokeWidth": 0.85, "label": "4*r*", "bend": -32}
+      ]
+    }
+  ]
+}

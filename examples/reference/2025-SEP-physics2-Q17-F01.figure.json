@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 480, "height": 336},
+  "description": "2025-SEP-physics2-Q17-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 221,
+      "y": 210.35,
+      "unit": 72.35,
+      "points": [
+        {"id": "O", "x": 0, "y": 0, "kind": "dot", "radius": 4.45, "label": "O", "dx": -13, "dy": 15},
+        {
+          "id": "C",
+          "x": 1,
+          "y": 0,
+          "radius": 6.84,
+          "label": "C",
+          "dx": -10,
+          "dy": -22,
+          "fill": "#ccc",
+          "strokeWidth": 1.55,
+          "second": {"label": "*I*_0", "dx": 14, "dy": -18}
+        },
+        {"id": "P", "x": 2, "y": 0, "kind": "dot", "radius": 4.45, "label": "P", "dx": 0, "dy": -20}
+      ],
+      "xAxis": {
+        "min": -2.911541,
+        "max": 2.909468,
+        "ticks": [
+          {"at": -2, "label": "−2*d*", "dx": 6, "dy": 22, "length": 17},
+          {"at": 1, "label": "*d*", "dx": 0, "dy": 21, "length": 0},
+          {"at": 2, "label": "2*d*", "dx": 0, "dy": 21, "length": 14}
+        ]
+      },
+      "yAxis": {"min": -0.852108, "max": 2.603317, "ticks": [{"at": 2, "label": "2*d*", "dx": -28, "dy": 0, "length": 17}]},
+      "wires": [
+        {
+          "kind": "straight",
+          "id": "B",
+          "from": {"x": -2.349689, "y": -0.329648},
+          "to": {"x": 0.351071, "y": 2.351762},
+          "thickness": 5,
+          "label": "B",
+          "dx": 109,
+          "dy": -106,
+          "fill": "#ccc"
+        },
+        {
+          "kind": "loop",
+          "id": "A",
+          "center": {"x": 0, "y": 0},
+          "radius": 0.485,
+          "thickness": 5,
+          "label": "A",
+          "dx": 20,
+          "dy": -50
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.27,
+      "annotations": [{"x": -92, "y": -98.35, "text": "4*I*_0", "fontSize": 26.5}, {"x": 0, "y": 97.65, "text": "(가)", "fontSize": 28}]
+    }
+  ]
+}

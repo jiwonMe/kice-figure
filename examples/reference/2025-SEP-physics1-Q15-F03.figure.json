@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 120, "height": 279},
+  "description": "2025-SEP-physics1-Q15-F03 · 가열·하중·고정 조건 변화 · 용기 안의 상태",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 18.3,
+          "y": 52.2,
+          "width": 93.3,
+          "height": 129.6,
+          "chambers": [{"text": ""}, {"text": "*T*_0", "dy": -2, "particles": 8}],
+          "open": "top",
+          "wall": 5.3,
+          "dividers": [{"kind": "piston", "at": 0.580247, "thickness": 5.6, "load": "sand"}],
+          "id": "A"
+        }
+      ],
+      "callouts": [{"x": 54, "y": 35, "text": "모래", "fontSize": 22.6, "targets": [{"vessel": "A", "x": 0.51, "y": 0.41}]}]
+    }
+  ]
+}

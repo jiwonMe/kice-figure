@@ -1,10 +1,23 @@
-/** A branch is one drawn atom above or below its attachment point. */
+import type {DiagramAnnotation} from "./diagram-types.js";
+export type PairSide = "left" | "right" | "above" | "below";
+export interface PairAtom {symbol:string;lonePairs?:PairSide[]}
+export interface IonFrame {
+  charge:number;
+  brackets?:boolean;
+  gap?:number;
+  inset?:number;
+  lip?:number;
+  fontSize?:number;
+  label?:{text:string;gap?:number;fontSize?:number};
+}
+/** Side branches are attached to a backbone atom. Offsets follow that atom. */
 export type BondOrder = 1 | 2 | 3;
-export type Substituent = string | {symbol: string; order: BondOrder};
-export type ChainAtom = string | {symbol: string; above?: Substituent; below?: Substituent};
-export interface StructuralFormula {chain: ChainAtom[]; orders?: BondOrder[]}
+export type Substituent = string | (PairAtom & {order:BondOrder; dx?:number; distance?:number});
+export type ChainAtom = string | (PairAtom & {above?:Substituent; below?:Substituent});
+export interface StructuralFormula {caption?:{text:string;gap?:number;fontSize?:number};chain: ChainAtom[]; orders?: BondOrder[];ion?:IonFrame}
 interface MoleculeLayout {
   type: "molecule";
+  annotations?:DiagramAnnotation[];
   name?: string;
   x: number; y: number;
   /** Horizontal centre-to-centre pitch of the backbone. */
@@ -16,7 +29,8 @@ interface MoleculeLayout {
   strokeWidth?: number;
   bondGap?: number;
   bondSpacing?: number;
-  caption?: {text: string; gap?: number; fontSize?: number};
+  /** Replace bond strokes with paired electrons and show explicit lone pairs. */
+  lewis?:{dotRadius?:number;pairGap?:number;distance?:number};
 }
 
 export type MoleculeMark = MoleculeLayout & (StructuralFormula | {structures: StructuralFormula[]; panelGap?: number;
@@ -26,14 +40,23 @@ export type ElectronRing = number | {count: number; phase: number} | {
   /** Equally spaced slots around the ring. Index zero is at the top. */
   slots: number; occupied: number[]; phase?: number;
 };
+export interface SharedPair {
+  order:BondOrder;
+  /** Distance between adjacent pairs, in print units. */
+  gap?:number;
+  /** Omit to place the two electrons at shell intersections. */
+  separation?:number;
+}
 export interface ShellAtom {
   shells: ElectronRing[];
   charge?: number;
   label?: {text: string; gap?: number; fontSize?: number; charge?: boolean};
   gapBefore?: number;
+  sharedBefore?:SharedPair;
 }
 interface ShellLayout {
   type: "electronShell";
+  annotations?:DiagramAnnotation[];
   name?: string;
   x: number; y: number;
   /** Innermost ring radius. Later shells are spaced at pitch. */
@@ -49,7 +72,7 @@ interface ShellLayout {
   labelSize?: number;
 }
 
-export type ElectronShellMark = ShellLayout & (ShellAtom | {atoms: (Omit<ShellAtom,"shells"> & {shells?: ElectronRing[]})[]; shells?: ElectronRing[]; atomGap?: number});
+export type ElectronShellMark = ShellLayout & (ShellAtom | {atoms: (Omit<ShellAtom,"shells"> & {shells?: ElectronRing[]})[]; shells?: ElectronRing[]; atomGap?: number;enclosure?:IonFrame});
 
 /** Ordered intervals are specified by their end coordinate and constant value. */
 export interface PlateauSeriesMark {

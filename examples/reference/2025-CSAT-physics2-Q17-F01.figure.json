@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 357, "height": 342},
+  "description": "2025-CSAT-physics2-Q17-F01 · 장 영역·고리 이동 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 172.52,
+      "y": 160.03,
+      "unit": 76.3,
+      "points": [{"id": "s1", "x": 0.0, "y": 0.0, "kind": "dot", "radius": 4, "dy": 0}],
+      "xAxis": {"min": -2.12346, "max": 1.801835, "ticks": []},
+      "yAxis": {"min": -1.424246, "max": 1.814548, "ticks": []},
+      "regions": [
+        {"x": -1.69528, "y": 0.0, "width": 1.69528, "height": 1.28768, "fill": "#bebebe", "strokeWidth": 0.89},
+        {"x": -1.69528, "y": -1.28532, "width": 1.69528, "height": 1.28532, "fill": "#e5e5e5", "strokeWidth": 0.89}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 0, "y": 0},
+          "from": {"x": 1, "y": 1.103},
+          "to": {"x": 0, "y": 1},
+          "radius": 23.6,
+          "square": false,
+          "label": "*θ*",
+          "dx": -4,
+          "dy": 4
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.08,
+      "annotations": [
+        {"x": -112.52, "y": -81.03, "text": "Ⅰ", "fontSize": 26.4, "haloWidth": 4.7},
+        {"x": -112.52, "y": 16.97, "text": "Ⅱ", "fontSize": 26.4, "haloWidth": 4.7},
+        {"x": 15.18, "y": 15.97, "text": "O", "fontSize": 26.5},
+        {"x": 0.28, "y": 155.97, "text": "(가)", "fontSize": 29}
+      ]
+    },
+    {
+      "type": "inductionLoop",
+      "x": 172.52,
+      "y": 160.03,
+      "shape": {"kind": "sector", "radius": 76.55, "sweep": 180},
+      "positions": [
+        {
+          "id": "P1",
+          "x": 0.0,
+          "y": 0.0,
+          "marker": {"edge": "arc", "at": 0, "radius": 4.3, "label": {"text": "A", "dx": 16.7, "dy": 1}},
+          "angle": 47.8,
+          "callout": {"edge": "arc", "at": 0.159, "label": {"text": "금속 고리", "dx": 34, "dy": -39, "fontSize": 22.3, "leader": true}},
+          "rotation": {"radius": 68.35, "start": 44, "sweep": -32, "headSize": 10, "strokeWidth": 1}
+        }
+      ],
+      "strokeWidth": 2.52,
+      "fontSize": 26.4
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 195, "height": 195},
+  "description": "2025-CSAT-chem2-Q15-F01 · 고정 용기 상태 비교 · 용기 안의 상태",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 4.6,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "round",
+          "x": 11.7,
+          "y": 11.6,
+          "width": 171,
+          "chambers": [{"text": "A(*g*)\nHe(*g*)", "dy": 1, "lineHeight": 37.5}],
+          "id": "A"
+        }
+      ]
+    }
+  ]
+}

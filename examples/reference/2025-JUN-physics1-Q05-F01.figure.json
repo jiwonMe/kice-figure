@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 306, "height": 423},
+  "description": "2025-JUN-physics1-Q05-F01 · 측정기·받침·시료 · 받침면과 매단 물체의 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "H0",
+          "kind": "ceiling",
+          "x": 69.35,
+          "y": 20.54,
+          "width": 122.08,
+          "height": 11.21,
+          "fill": "#c9c9c9",
+          "strokeWidth": 0.8
+        },
+        {
+          "id": "M0",
+          "kind": "springScale",
+          "x": 0.0,
+          "y": 38.84,
+          "width": 45.73,
+          "height": 167.1,
+          "support": "H0",
+          "hang": {"at": "hook"},
+          "strokeWidth": 1.1,
+          "gauge": {"extension": 0, "ticks": 20, "max": 20}
+        },
+        {
+          "id": "H1",
+          "kind": "ceiling",
+          "x": 235.14,
+          "y": 20.54,
+          "width": 122.08,
+          "height": 11.21,
+          "fill": "#c9c9c9",
+          "strokeWidth": 0.8
+        },
+        {
+          "id": "M1",
+          "kind": "springScale",
+          "x": 0.0,
+          "y": 38.84,
+          "width": 45.73,
+          "height": 167.1,
+          "support": "H1",
+          "hang": {"at": "hook"},
+          "strokeWidth": 1.1,
+          "gauge": {"extension": 60.58, "ticks": 20, "max": 20}
+        },
+        {
+          "id": "weight",
+          "kind": "load",
+          "x": -0.01,
+          "y": 7.3919,
+          "width": 50.94,
+          "height": 37.45,
+          "label": {"text": "추", "dx": 0, "dy": 0.51, "fontSize": 23.89},
+          "support": "M1",
+          "hang": {"at": "hook"},
+          "strokeWidth": 1.22
+        }
+      ],
+      "strokeWidth": 0.96,
+      "fontSize": 26.7,
+      "guides": [
+        {"from": {"unit": "M0", "dy": -25.32, "pin": "top"}, "to": {"x": 141.67, "y": 45.26}, "strokeWidth": 0.89},
+        {
+          "from": {"unit": "M0", "dx": 22.74, "dy": -1.34, "pin": "center"},
+          "to": {"x": 115.62, "y": 145.89},
+          "strokeWidth": 0.84
+        },
+        {"from": {"unit": "M1", "dy": -25.32, "pin": "top"}, "to": {"x": 162.64, "y": 45.26}, "strokeWidth": 0.89},
+        {
+          "from": {"unit": "M1", "dx": -22.74, "dy": -1.34, "pin": "center"},
+          "to": {"x": 189.32, "y": 145.89},
+          "strokeWidth": 0.84
+        }
+      ],
+      "annotations": [
+        {"x": 152.53, "y": 43.3, "text": "p", "fontSize": 27.41},
+        {"x": 152.59, "y": 145.41, "text": "용수철", "fontSize": 23.53},
+        {"x": 152.61, "y": 174.13, "text": "저울", "fontSize": 23.72},
+        {"x": 69.07, "y": 397.04, "text": "(가)", "fontSize": 29.71},
+        {"x": 235.12, "y": 397.12, "text": "(나)", "fontSize": 29.71}
+      ]
+    }
+  ]
+}

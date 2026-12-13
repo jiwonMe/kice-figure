@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 279, "height": 252},
+  "description": "2023-CSAT-physics1-Q13-F01 · 상태 변화 과정과 진행 방향 · 축 눈금이 없는 곳은 도판상의 상대 좌표로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "statePath",
+      "x": 62.84,
+      "y": 208.46,
+      "xAxis": {
+        "length": 203.23,
+        "title": {"text": "부피", "dx": -20.36, "dy": 18.2, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.04
+      },
+      "yAxis": {
+        "length": 198.09,
+        "title": {"text": "압력", "dx": -30.28, "dy": 11.51, "fontSize": 23.4},
+        "headSize": 15.04,
+        "strokeWidth": 1.04
+      },
+      "origin": {"text": "0", "dx": -13.5, "dy": 11.86, "fontSize": 26.75},
+      "points": [
+        {"id": "A", "x": 47.62, "y": 152.89, "label": {"text": "A", "dx": -14.58, "dy": 0.4, "fontSize": 27.49}},
+        {"id": "B", "x": 77.94, "y": "A", "label": {"text": "B", "dx": 16.95, "dy": 0.4, "fontSize": 27.45}},
+        {"id": "C", "x": 163.07, "y": 37.15, "label": {"text": "C", "dx": 14.94, "dy": 1.45, "fontSize": 27.49}}
+      ],
+      "paths": [
+        {"id": "AB", "from": "A", "to": "B", "at": 0.51, "headSize": 11.84},
+        {
+          "id": "BC",
+          "from": "B",
+          "in": {"x": -30.936, "y": -10.23},
+          "to": "C",
+          "out": {"x": 20.86, "y": 66.029},
+          "at": 0.34700000000000003,
+          "headSize": 13.51
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "in": {"x": 31.775, "y": 93.189},
+          "to": "A",
+          "out": {"x": -40.167, "y": -15.869},
+          "at": 0.7455,
+          "headSize": 13.51
+        }
+      ],
+      "strokeWidth": 2.48,
+      "fontSize": 26.75,
+      "dot": 4.41
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 561, "height": 294},
+  "description": "2025-SEP-chem1-Q06-F01 · 전후 상태·단계열 · 플라스크와 입자 모형",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "glassware",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "id": "I",
+          "kind": "bulb",
+          "x": 71.64,
+          "y": 41.63,
+          "width": 121.68,
+          "height": 121.68,
+          "depth": 2.71,
+          "wall": 4.86,
+          "level": 0.386,
+          "caption": {"text": "I", "dx": 0, "dy": 22.41, "fontSize": 30.32},
+          "neck": 39.32,
+          "neckWidth": 29.8,
+          "shade": "dark",
+          "contents": {
+            "anchor": "center",
+            "mark": {
+              "type": "particleScene",
+              "x": 0,
+              "y": 0,
+              "species": [{"id": "물", "radius": 4.68, "fill": "#292929", "strokeWidth": 0, "highlight": "#ededed"}],
+              "particles": [
+                {"id": "P1", "species": "물", "x": -43.12, "y": 19.99, "cluster": "액체1"},
+                {"id": "P2", "species": "물", "x": -28.81, "y": 24.29, "cluster": "액체1"},
+                {"id": "P3", "species": "물", "x": -18.23, "y": 21.3, "cluster": "액체1"},
+                {"id": "P4", "species": "물", "x": -4.52, "y": 21.21, "cluster": "액체1"},
+                {"id": "P5", "species": "물", "x": 7.48, "y": 23.52, "cluster": "액체1"},
+                {"id": "P6", "species": "물", "x": 20.93, "y": 20.85, "cluster": "액체1"},
+                {"id": "P7", "species": "물", "x": 32.08, "y": 22.07, "cluster": "액체1"},
+                {"id": "P8", "species": "물", "x": 43.22, "y": 25.27, "cluster": "액체1"},
+                {"id": "P9", "species": "물", "x": -36.07, "y": 33.54, "cluster": "액체1"},
+                {"id": "P10", "species": "물", "x": -18.08, "y": 33.42, "cluster": "액체1"},
+                {"id": "P11", "species": "물", "x": -7.61, "y": 37.98, "cluster": "액체1"},
+                {"id": "P12", "species": "물", "x": 2.4, "y": 32.7, "cluster": "액체1"},
+                {"id": "P13", "species": "물", "x": 12.72, "y": 37.5, "cluster": "액체1"},
+                {"id": "P14", "species": "물", "x": 22.29, "y": 31.67, "cluster": "액체1"},
+                {"id": "P15", "species": "물", "x": 32.55, "y": 38.77, "cluster": "액체1"},
+                {"id": "P16", "species": "물", "x": -26.03, "y": 42.03, "cluster": "액체1"},
+                {"id": "P17", "species": "물", "x": -7.98, "y": 49.33, "cluster": "액체1"},
+                {"id": "P18", "species": "물", "x": 10.81, "y": 48.78, "cluster": "액체1"}
+              ],
+              "guides": [
+                {
+                  "from": {"x": -42.97, "y": 15.51},
+                  "to": {"x": -36.88, "y": -1.99},
+                  "kind": "arrow",
+                  "strokeWidth": 0.93,
+                  "headSize": 6.48
+                },
+                {
+                  "from": {"x": -18.13, "y": 17.96},
+                  "to": {"x": -23.47, "y": -1.28},
+                  "kind": "arrow",
+                  "strokeWidth": 0.93,
+                  "headSize": 6.48
+                },
+                {
+                  "from": {"x": 20.89, "y": 16.16},
+                  "to": {"x": 27.52, "y": -0.69},
+                  "kind": "arrow",
+                  "strokeWidth": 0.93,
+                  "headSize": 6.48
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "II",
+          "kind": "bulb",
+          "x": 270.69,
+          "y": 41.63,
+          "width": 121.68,
+          "height": 121.68,
+          "depth": 2.71,
+          "wall": 4.86,
+          "level": 0.351,
+          "caption": {"text": "II", "dx": 0, "dy": 22.41, "fontSize": 30.32},
+          "neck": 39.32,
+          "neckWidth": 29.8,
+          "shade": "dark",
+          "contents": {
+            "anchor": "center",
+            "mark": {
+              "type": "particleScene",
+              "x": 0,
+              "y": 0,
+              "species": [{"id": "물", "radius": 4.68, "fill": "#292929", "strokeWidth": 0, "highlight": "#ededed"}],
+              "particles": [
+                {"id": "P19", "species": "물", "x": -42.77, "y": 24.06, "cluster": "액체2"},
+                {"id": "P20", "species": "물", "x": -24.77, "y": 26.74, "cluster": "액체2"},
+                {"id": "P21", "species": "물", "x": -12.4, "y": 29.42, "cluster": "액체2"},
+                {"id": "P22", "species": "물", "x": 0.53, "y": 25.55, "cluster": "액체2"},
+                {"id": "P23", "species": "물", "x": 21.19, "y": 30.7, "cluster": "액체2"},
+                {"id": "P24", "species": "물", "x": 30.55, "y": 24.87, "cluster": "액체2"},
+                {"id": "P25", "species": "물", "x": -34.82, "y": 34.12, "cluster": "액체2"},
+                {"id": "P26", "species": "물", "x": -3.41, "y": 37.63, "cluster": "액체2"},
+                {"id": "P27", "species": "물", "x": 9.4, "y": 35.52, "cluster": "액체2"},
+                {"id": "P28", "species": "물", "x": 37.09, "y": 33.59, "cluster": "액체2"},
+                {"id": "P29", "species": "물", "x": -23.46, "y": 41.99, "cluster": "액체2"},
+                {"id": "P30", "species": "물", "x": -7.16, "y": 47.88, "cluster": "액체2"},
+                {"id": "P31", "species": "물", "x": 6.8, "y": 47.7, "cluster": "액체2"},
+                {"id": "P32", "species": "물", "x": 21.14, "y": 46.02, "cluster": "액체2"},
+                {
+                  "id": "P45",
+                  "species": "물",
+                  "x": -38.86,
+                  "y": -13.06,
+                  "cluster": "기체1",
+                  "angle": 62.81,
+                  "trail": {"length": 14.42, "gap": 0, "soft": true, "strokeWidth": 9.15}
+                },
+                {
+                  "id": "P46",
+                  "species": "물",
+                  "x": 0.28,
+                  "y": -20.96,
+                  "cluster": "기체1",
+                  "angle": 129.4,
+                  "trail": {"length": 14.42, "gap": 0, "soft": true, "strokeWidth": 9.15}
+                },
+                {
+                  "id": "P47",
+                  "species": "물",
+                  "x": 19.12,
+                  "y": -6.44,
+                  "cluster": "기체1",
+                  "angle": 70.1,
+                  "trail": {"length": 14.42, "gap": 0, "soft": true, "strokeWidth": 9.15}
+                },
+                {
+                  "id": "P48",
+                  "species": "물",
+                  "x": -0.84,
+                  "y": -64.4,
+                  "cluster": "기체1",
+                  "angle": 63.74,
+                  "trail": {"length": 14.42, "gap": 0, "soft": true, "strokeWidth": 9.15}
+                }
+              ],
+              "guides": [
+                {
+                  "from": {"x": -43.08, "y": 19.77},
+                  "to": {"x": -37.01, "y": 1.51},
+                  "kind": "arrow",
+                  "strokeWidth": 0.93,
+                  "headSize": 6.48
+                },
+                {"from": {"x": 0.58, "y": 21.33}, "to": {"x": -0.3, "y": 2.08}, "kind": "arrow", "strokeWidth": 0.93, "headSize": 6.48},
+                {
+                  "from": {"x": 30.76, "y": 20.31},
+                  "to": {"x": 32.17, "y": 1.46},
+                  "kind": "arrow",
+                  "strokeWidth": 0.93,
+                  "headSize": 6.48
+                },
+                {
+                  "from": {"x": 17.58, "y": -2.26},
+                  "to": {"x": 12.17, "y": 16.04},
+                  "kind": "arrow",
+                  "strokeWidth": 0.94,
+                  "headSize": 6.38,
+                  "dash": [2.71, 1.75]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "III",
+          "kind": "bulb",
+          "x": 469.98,
+          "y": 41.63,
+          "width": 121.68,
+          "height": 121.68,
+          "depth": 2.71,
+          "wall": 4.86,
+          "level": 0.304,
+          "caption": {"text": "III", "dx": 0, "dy": 22.41, "fontSize": 30.32},
+          "neck": 39.32,
+          "neckWidth": 29.8,
+          "shade": "dark",
+          "contents": {
+            "anchor": "center",
+            "mark": {
+              "type": "particleScene",
+              "x": 0,
+              "y": 0,
+              "species": [{"id": "물", "radius": 4.68, "fill": "#292929", "strokeWidth": 0, "highlight": "#ededed"}],
+              "particles": [
+                {"id": "P33", "species": "물", "x": -38.35, "y": 31.69, "cluster": "액체3"},
+                {"id": "P34", "species": "물", "x": -22.66, "y": 31.16, "cluster": "액체3"},
+                {"id": "P35", "species": "물", "x": -10.08, "y": 34.48, "cluster": "액체3"},
+                {"id": "P36", "species": "물", "x": 2.19, "y": 31.43, "cluster": "액체3"},
+                {"id": "P37", "species": "물", "x": 21.57, "y": 33.02, "cluster": "액체3"},
+                {"id": "P38", "species": "물", "x": 38.78, "y": 31.62, "cluster": "액체3"},
+                {"id": "P39", "species": "물", "x": -27.65, "y": 40.52, "cluster": "액체3"},
+                {"id": "P40", "species": "물", "x": -10.23, "y": 46.15, "cluster": "액체3"},
+                {"id": "P41", "species": "물", "x": 6.76, "y": 41.64, "cluster": "액체3"},
+                {"id": "P42", "species": "물", "x": 17.38, "y": 47.95, "cluster": "액체3"},
+                {"id": "P43", "species": "물", "x": 29.22, "y": 40.25, "cluster": "액체3"},
+                {"id": "P44", "species": "물", "x": -2.09, "y": 49.88, "cluster": "액체3"},
+                {
+                  "id": "P49",
+                  "species": "물",
+                  "x": -32.28,
+                  "y": -25.44,
+                  "cluster": "기체2",
+                  "angle": 20.5,
+                  "trail": {"length": 14.42, "gap": 0, "soft": true, "strokeWidth": 9.15}
+                },
+                {
+                  "id": "P50",
+                  "species": "물",
+                  "x": -8.2,
+                  "y": -14.06,
+                  "cluster": "기체2",
+                  "angle": 73.41,
+                  "trail": {"length": 14.42, "gap": 0, "soft": true, "strokeWidth": 9.15}
+                },
+                {
+                  "id": "P51",
+                  "species": "물",
+                  "x": 20.91,
+                  "y": -35.35,
+                  "cluster": "기체2",
+                  "angle": -148.81,
+                  "trail": {"length": 14.42, "gap": 0, "soft": true, "strokeWidth": 9.15}
+                },
+                {
+                  "id": "P52",
+                  "species": "물",
+                  "x": -23.63,
+                  "y": 0.67,
+                  "cluster": "기체2",
+                  "angle": 126.13,
+                  "trail": {"length": 14.42, "gap": 0, "soft": true, "strokeWidth": 9.15}
+                },
+                {
+                  "id": "P53",
+                  "species": "물",
+                  "x": 13.41,
+                  "y": -0.27,
+                  "cluster": "기체2",
+                  "angle": 86.45,
+                  "trail": {"length": 14.42, "gap": 0, "soft": true, "strokeWidth": 9.15}
+                },
+                {
+                  "id": "P54",
+                  "species": "물",
+                  "x": 40.87,
+                  "y": -0.75,
+                  "cluster": "기체2",
+                  "angle": 71.48,
+                  "trail": {"length": 14.42, "gap": 0, "soft": true, "strokeWidth": 9.15}
+                }
+              ],
+              "guides": [
+                {
+                  "from": {"x": -22.67, "y": 26.72},
+                  "to": {"x": -30.86, "y": 8.98},
+                  "kind": "arrow",
+                  "strokeWidth": 0.93,
+                  "headSize": 6.48
+                },
+                {"from": {"x": 2.26, "y": 26.83}, "to": {"x": 1.75, "y": 8.23}, "kind": "arrow", "strokeWidth": 0.93, "headSize": 6.48},
+                {
+                  "from": {"x": 21.78, "y": 28.57},
+                  "to": {"x": 23.82, "y": 8.7},
+                  "kind": "arrow",
+                  "strokeWidth": 0.93,
+                  "headSize": 6.48
+                },
+                {
+                  "from": {"x": -22.11, "y": 5.29},
+                  "to": {"x": -15.44, "y": 22.34},
+                  "kind": "arrow",
+                  "strokeWidth": 0.94,
+                  "headSize": 6.38,
+                  "dash": [2.71, 1.75]
+                },
+                {
+                  "from": {"x": 12.87, "y": 4.36},
+                  "to": {"x": 11.3, "y": 23.23},
+                  "kind": "arrow",
+                  "strokeWidth": 0.94,
+                  "headSize": 6.38,
+                  "dash": [2.71, 1.75]
+                },
+                {
+                  "from": {"x": 39.58, "y": 3.42},
+                  "to": {"x": 35.35, "y": 21.09},
+                  "kind": "arrow",
+                  "strokeWidth": 0.94,
+                  "headSize": 6.38,
+                  "dash": [2.71, 1.75]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "strokeWidth": 0.88,
+      "fontSize": 22.98,
+      "annotations": [
+        {
+          "kind": "arrow",
+          "x": 141.28,
+          "y": 109.24,
+          "x2": 201.16,
+          "y2": 109.24,
+          "strokeWidth": 1.62,
+          "headLength": 12.04,
+          "headWidth": 10.22
+        },
+        {
+          "kind": "arrow",
+          "x": 340.68,
+          "y": 109.24,
+          "x2": 400.56,
+          "y2": 109.24,
+          "strokeWidth": 1.62,
+          "headLength": 12.04,
+          "headWidth": 10.22
+        },
+        {"kind": "line", "x": 104.01, "y": 180.03, "x2": 129.41, "y2": 201.14, "strokeWidth": 1.02},
+        {"kind": "line", "x": 269.74, "y": 77.56, "x2": 306.67, "y2": 60.73, "strokeWidth": 0.94},
+        {"x": 172.97, "y": 203.15, "text": "H_2O (*l*)", "fontSize": 27.22},
+        {"x": 348.9, "y": 60.53, "text": "H_2O (*g*)", "fontSize": 27.41},
+        {"x": 272.19, "y": 265.97, "text": "(가)", "fontSize": 27.21}
+      ]
+    }
+  ]
+}

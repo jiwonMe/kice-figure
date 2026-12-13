@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 267, "height": 183},
+  "description": "2026-JUN-earth1-Q11-F02 · 원·타원 공전 궤도 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.65,
+      "fontSize": 26,
+      "orbits": [
+        {
+          "id": "o",
+          "cx": 144.6,
+          "cy": 92.1,
+          "rx": 110.9,
+          "ry": 80.9,
+          "arrows": [{"angle": 36, "size": 15}, {"angle": 216, "size": 15}]
+        }
+      ],
+      "bodies": [
+        {
+          "id": "Sun",
+          "at": {"x": 100.8, "y": 92.1},
+          "kind": "sun",
+          "radius": 11.4,
+          "label": "태양",
+          "dx": 0,
+          "dy": 31,
+          "fontSize": 22.5
+        },
+        {"id": "P", "at": {"orbit": "o", "angle": 180}, "radius": 4.3, "label": "P", "dx": -16, "dy": 0}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 846, "height": 426},
+  "description": "2025-CSAT-chem2-Q02-F01 · 예·아니요 판단 분기 · 철과 다이아몬드, 이산화 탄소의 결정 분류",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {"id": "시작", "x": 304.785, "y": 97.165, "width": 586.63, "height": 171.35},
+        {
+          "id": "판단1",
+          "x": 305.81,
+          "y": 252.54,
+          "width": 286.61,
+          "height": 101.88,
+          "label": {"text": "입방", "dx": 30.28, "dy": -9.31, "fontSize": 24.066},
+          "shape": "diamond",
+          "caption": {"text": "구조인가?", "dx": 0, "dy": 21.38, "fontSize": 24.295}
+        },
+        {
+          "id": "판단2",
+          "x": 542.32,
+          "y": 331.24,
+          "width": 286.66,
+          "height": 95.77,
+          "label": {"text": "결정인가?", "dx": 41.73, "dy": 0.52, "fontSize": 24.295},
+          "shape": "diamond"
+        },
+        {
+          "id": "빈칸1",
+          "x": -29.06,
+          "y": -9.94,
+          "width": 60.49,
+          "height": 33.41,
+          "label": {"text": "ㄱ", "dx": 1, "dy": 0, "fontSize": 23.836, "circle": 13.27},
+          "parent": "판단1"
+        },
+        {
+          "id": "빈칸2",
+          "x": -45.92,
+          "y": -0.06,
+          "width": 60.48,
+          "height": 33.39,
+          "label": {"text": "ㄴ", "dx": 0, "dy": 0, "fontSize": 23.836, "circle": 13.29},
+          "parent": "판단2"
+        },
+        {"id": "철", "x": 69.33, "y": 395.06, "width": 114.24, "height": 41.39, "label": {"text": "Fe(*s*)", "fontSize": 26.7}},
+        {
+          "id": "탄소",
+          "x": 311.21,
+          "y": 395.04,
+          "width": 206.85,
+          "height": 41.38,
+          "label": {"text": "C(*s*,  다이아몬드)", "fontSize": 24.732, "mathSize": 26.6, "dx": 2, "dy": 3}
+        },
+        {
+          "id": "분자",
+          "x": 778.82,
+          "y": 395.03,
+          "width": 114.27,
+          "height": 41.38,
+          "label": {"text": "CO_2(*s*)", "fontSize": 28.879, "dx": -1}
+        }
+      ],
+      "links": [
+        {"id": "e1", "from": "시작", "to": "판단1", "exit": "bottom", "exitOffset": 1.15, "entry": "top"},
+        {
+          "id": "e2",
+          "from": "판단1",
+          "to": "철",
+          "label": {"text": "예", "dx": -34.71, "dy": -14.6, "fontSize": 24.391, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e3",
+          "from": "판단1",
+          "to": "판단2",
+          "label": {"text": "아니요", "dx": 12.79, "dy": -14.62, "fontSize": 24.422, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e4",
+          "from": "판단2",
+          "to": "탄소",
+          "label": {"text": "예", "dx": -34.46, "dy": -13.78, "fontSize": 24.743, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        },
+        {
+          "id": "e5",
+          "from": "판단2",
+          "to": "분자",
+          "label": {"text": "아니요", "dx": 12.11, "dy": -14.81, "fontSize": 24.84, "at": 0.5, "segment": "first"},
+          "route": "xFirst"
+        }
+      ],
+      "strokeWidth": 1.39,
+      "headSize": 9.04,
+      "fontSize": 22.92
+    },
+    {
+      "type": "crystalCell",
+      "x": 70.98,
+      "y": 51.89,
+      "a": {"x": 80.05, "y": 0},
+      "b": {"x": 0, "y": 82.02},
+      "c": {"x": 26.62, "y": -21.86},
+      "sites": [{"at": "bcc", "radius": 8.09, "tone": "silver", "strokeWidth": 0}],
+      "dimensions": [
+        {
+          "from": [0,0,0],
+          "to": [0,1,0],
+          "offset": 17.52,
+          "extension": 5.6,
+          "gap": 11.58,
+          "strokeWidth": 0.88,
+          "headSize": 11.42,
+          "label": {"text": "*a*", "dx": -12.72, "dy": -5, "fontSize": 27.132}
+        }
+      ],
+      "labels": [{"at": [0.5,1,0.5], "text": "Fe(*s*)", "dx": 0, "dy": 41.07, "fontSize": 26.6}],
+      "strokeWidth": 1.42,
+      "fontSize": 26.6,
+      "hiddenWidth": 1.09,
+      "dash": [5.23,3.64]
+    },
+    {
+      "type": "latticeNetwork",
+      "x": 304.86,
+      "y": 82.52,
+      "scale": 0.59,
+      "fontSize": 22.8,
+      "nodes": [
+        {"id": "C1", "x": 2.54, "y": -99.16},
+        {"id": "C2", "x": 3.21, "y": -64.3},
+        {"id": "C3", "x": -30.36, "y": -52.61},
+        {"id": "C4", "x": 38.58, "y": -53.14},
+        {"id": "C5", "x": 12.79, "y": -38.29},
+        {"id": "C6", "x": -29.69, "y": -14.58},
+        {"id": "C7", "x": 39.32, "y": -14.66},
+        {"id": "C8", "x": -64.83, "y": 0.21},
+        {"id": "C9", "x": 1.89, "y": -3.05},
+        {"id": "C10", "x": 13.42, "y": 0.92},
+        {"id": "C11", "x": 73.87, "y": -2.71},
+        {"id": "C12", "x": -19.9, "y": 12.59},
+        {"id": "C13", "x": 48.63, "y": 12.34},
+        {"id": "C14", "x": 23.27, "y": 27.74},
+        {"id": "C15", "x": -64.71, "y": 43.31},
+        {"id": "C16", "x": 2.59, "y": 37.72},
+        {"id": "C17", "x": 74.7, "y": 36.4},
+        {"id": "C18", "x": -101.63, "y": 53.37},
+        {"id": "C19", "x": -34.9, "y": 49.42},
+        {"id": "C20", "x": -18.42, "y": 58.27},
+        {"id": "C21", "x": 12.21, "y": 64.21},
+        {"id": "C22", "x": 34.64, "y": 47.64},
+        {"id": "C23", "x": 49.81, "y": 51.78},
+        {"id": "C24", "x": 81.6, "y": 61.58},
+        {"id": "C25", "x": 102.11, "y": 43.41},
+        {"id": "C26", "x": -61.35, "y": 70.16},
+        {"id": "C27", "x": -13.62, "y": 84.36},
+        {"id": "C28", "x": 27.42, "y": 71.63},
+        {"id": "C29", "x": 58.91, "y": 80.22},
+        {"id": "C30", "x": 33.83, "y": 99.2}
+      ],
+      "bonds": [
+        {"from": "C1", "to": "C2"},
+        {"from": "C2", "to": "C3"},
+        {"from": "C2", "to": "C4"},
+        {"from": "C2", "to": "C5"},
+        {"from": "C3", "to": "C6"},
+        {"from": "C4", "to": "C7"},
+        {"from": "C6", "to": "C8"},
+        {"from": "C6", "to": "C9"},
+        {"from": "C7", "to": "C9"},
+        {"from": "C5", "to": "C10"},
+        {"from": "C7", "to": "C11"},
+        {"from": "C6", "to": "C12"},
+        {"from": "C10", "to": "C12"},
+        {"from": "C7", "to": "C13"},
+        {"from": "C10", "to": "C13"},
+        {"from": "C10", "to": "C14"},
+        {"from": "C8", "to": "C15"},
+        {"from": "C9", "to": "C16"},
+        {"from": "C11", "to": "C17"},
+        {"from": "C15", "to": "C18"},
+        {"from": "C15", "to": "C19"},
+        {"from": "C16", "to": "C19"},
+        {"from": "C12", "to": "C20"},
+        {"from": "C16", "to": "C21"},
+        {"from": "C20", "to": "C21"},
+        {"from": "C16", "to": "C22"},
+        {"from": "C17", "to": "C22"},
+        {"from": "C13", "to": "C23"},
+        {"from": "C21", "to": "C23"},
+        {"from": "C17", "to": "C24"},
+        {"from": "C23", "to": "C24"},
+        {"from": "C17", "to": "C25"},
+        {"from": "C15", "to": "C26"},
+        {"from": "C20", "to": "C26"},
+        {"from": "C20", "to": "C27"},
+        {"from": "C14", "to": "C28"},
+        {"from": "C27", "to": "C28"},
+        {"from": "C23", "to": "C29"},
+        {"from": "C28", "to": "C29"},
+        {"from": "C28", "to": "C30"}
+      ],
+      "strokeWidth": 2.678,
+      "styles": [{"id": "C", "tone": "dark", "radius": 7, "strokeWidth": 1.712}],
+      "caption": {"text": "C(*s*,  다이아몬드)", "dx": 1.91, "dy": 19.78, "fontSize": 24.624, "mathSize": 26.57}
+    },
+    {
+      "type": "crystalCell",
+      "x": 465.24,
+      "y": 53.92,
+      "a": {"x": 79.94, "y": 0},
+      "b": {"x": 0, "y": 81.78},
+      "c": {"x": 26.47, "y": -21.94},
+      "sites": [
+        {
+          "at": "fcc",
+          "radius": 4.26,
+          "tone": "charcoal",
+          "strokeWidth": 0,
+          "molecule": "linear",
+          "outerRadius": 3.81,
+          "vector": {"x": 3.09, "y": 3.67},
+          "vectors": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {"x": 4.38, "y": 2.82},
+            {"x": 4.38, "y": 2.82},
+            {"x": -3.49, "y": 3.23},
+            {"x": -3.49, "y": 3.23},
+            {"x": 3.47, "y": -3.59},
+            {"x": 3.47, "y": -3.59}
+          ],
+          "planar": true
+        }
+      ],
+      "dimensions": [
+        {
+          "from": [0,0,0],
+          "to": [0,1,0],
+          "offset": 17.92,
+          "extension": 6.2,
+          "gap": 11.61,
+          "strokeWidth": 0.88,
+          "headSize": 10.93,
+          "label": {"text": "*b*", "dx": -9.95, "dy": -2, "fontSize": 28.728}
+        }
+      ],
+      "labels": [{"at": [0.5,1,0.5], "text": "CO_2(*s*)", "dx": -5.88, "dy": 39.33, "fontSize": 28.196}],
+      "strokeWidth": 1.36,
+      "fontSize": 26.6,
+      "hiddenWidth": 1.15,
+      "dash": [5.13,3.87]
+    }
+  ]
+}

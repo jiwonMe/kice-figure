@@ -1,0 +1,67 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 219, "height": 267},
+  "description": "2023-JUN-physics1-Q11-F03 · 측정기·받침·시료 · 받침면과 매단 물체의 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "W",
+          "kind": "scale",
+          "x": 128.11,
+          "y": 215.45,
+          "width": 159.98,
+          "height": 92.12,
+          "strokeWidth": 0.98,
+          "scale": {"buttons": 1, "plate": 0.891, "screen": 0.478, "style": "pan"}
+        },
+        {
+          "id": "A",
+          "kind": "magnet",
+          "x": 0.0,
+          "y": 5.6666,
+          "width": 107.52,
+          "height": 37.78,
+          "label": {"text": "A", "dx": -86.78, "dy": -15.65, "fontSize": 30.18},
+          "support": "W",
+          "strokeWidth": 0.81,
+          "magnet": {"first": "S", "fontSize": 18.21, "relief": true},
+          "cylinder": {"arc": 13.64}
+        },
+        {
+          "id": "B",
+          "kind": "magnet",
+          "x": -0.1,
+          "y": -2.01,
+          "width": 65.68,
+          "height": 62.09,
+          "label": {"text": "B", "dx": -60.71, "dy": -13.76, "fontSize": 30.61},
+          "support": "A",
+          "strokeWidth": 0.75,
+          "magnet": {"first": "S", "fontSize": 18.37, "relief": true},
+          "cylinder": {"arc": 6.69}
+        }
+      ],
+      "strokeWidth": 0.98,
+      "fontSize": 26.7,
+      "guides": [
+        {
+          "from": {"unit": "A", "dx": -53.66, "dy": -5.42, "pin": "center"},
+          "to": {"unit": "A", "dx": -74.34, "dy": -13.95, "pin": "center"},
+          "strokeWidth": 0.87
+        },
+        {
+          "from": {"unit": "B", "dx": -33.0, "dy": -6.125, "pin": "center"},
+          "to": {"unit": "B", "dx": -44.77, "dy": -12.765, "pin": "center"},
+          "strokeWidth": 0.87
+        }
+      ],
+      "annotations": [{"x": 126.60000000000001, "y": 242.16, "text": "(라)", "fontSize": 30.97}]
+    }
+  ]
+}

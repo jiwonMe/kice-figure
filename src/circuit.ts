@@ -9,6 +9,7 @@ import {
   inlinePlacements,
   isTwoTerminal,
   placementSegment,
+  resistorBends,
   wirePoints
 } from "./circuit-geometry.js";
 import type {
@@ -144,9 +145,7 @@ function drawDevice(c: Device, p: CircuitPainter, pt: Local) {
     case "resistor":
     case "variableResistor": {
       const {amplitude = 8, turns = 3} = c;
-      const zig = Array.from({length: 2 * turns}, (_, i) =>
-        pt(span * ((i + 0.5) / (2 * turns) - 0.5), (i % 2 ? 1 : -1) * (c.flip ? -1 : 1) * amplitude)
-      );
+      const zig = resistorBends(pt, span, c.flip ? -amplitude : amplitude, turns);
       p.conductor(polyline([pt(-span / 2), ...zig, pt(span / 2)]), c.lineWidth ?? p.strokeWidth * 1.47);
       if (c.kind === "variableResistor")
         p.arrow(pt(-span * 0.31, amplitude * 2.2), pt(span * 0.34, -amplitude * 2.4), 2, 12, 9);
@@ -313,26 +312,7 @@ export function circuit(mark: CircuitMark): GroupMark {
     if (n.contact) p.circle(n.x, n.y, n.contact, width, "white");
     if (n.dot) p.circle(n.x, n.y, n.dot, 0, "black");
   }
-  for (const note of mark.annotations ?? []) {
-    if (!("kind" in note)) p.text(note.x, note.y, note.text, note);
-    else if (note.kind === "arrow")
-      p.arrow(note, {x: note.x2, y: note.y2}, note.strokeWidth ?? width, note.headLength, note.headWidth, note.double);
-    else
-      p.marks.push({
-        type: "rule",
-        encode: {
-          update: {
-            x: {value: note.x},
-            y: {value: note.y},
-            x2: {value: note.x2},
-            y2: {value: note.y2},
-            stroke: {value: "black"},
-            strokeWidth: {value: note.strokeWidth ?? width},
-            ...(note.dash && {strokeDash: {value: note.dash}})
-          }
-        }
-      });
-  }
+  p.annotate(mark.annotations, width);
   return {
     type: "group",
     ...(mark.name && {name: mark.name}),

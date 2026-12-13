@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 348, "height": 210},
+  "description": "2027-JUN-physics2-Q10-F01 · 대전체·도체구 접촉과 분리 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {"id": "바닥", "kind": "floor", "x": 134.56, "y": 152.95, "width": 155.26, "height": 1, "strokeWidth": 1.36},
+        {
+          "kind": "metalSphere",
+          "id": "A",
+          "x": 81.58,
+          "y": 151.94,
+          "width": 36.98,
+          "height": 94.61,
+          "label": {"text": "A", "dx": 0, "dy": 0.09}
+        },
+        {
+          "kind": "metalSphere",
+          "id": "B",
+          "x": 150.89,
+          "y": 151.94,
+          "width": 36.98,
+          "height": 94.61,
+          "label": {"text": "B", "dx": 0, "dy": 0.09}
+        },
+        {
+          "kind": "metalSphere",
+          "id": "C",
+          "x": 187.56,
+          "y": 151.94,
+          "width": 36.98,
+          "height": 94.61,
+          "label": {"text": "C", "dx": 0, "dy": 0.09}
+        },
+        {
+          "kind": "chargingRod",
+          "id": "P",
+          "x": 7.53,
+          "y": 75.83,
+          "width": 48.7,
+          "height": 14.34,
+          "angle": 0,
+          "charge": {"sign": "negative", "count": 4, "size": 10, "spacing": 9.14, "strokeWidth": 0.77},
+          "fill": "#e5e5e5",
+          "openBack": true,
+          "label": {"text": "P", "dx": 38.72, "dy": -47.46, "fontSize": 26.49}
+        }
+      ],
+      "guides": [
+        {"from": {"unit": "P", "dx": -3.38, "dy": -7.22}, "to": {"x": 61.72, "y": 34.16}, "strokeWidth": 0.95},
+        {"from": {"unit": "A", "dx": 1.29, "dy": -25.87, "pin": "base"}, "to": {"x": 214.24, "y": 109.9}, "strokeWidth": 0.91},
+        {"from": {"unit": "B", "dx": 1.29, "dy": -25.87, "pin": "base"}, "to": {"x": 214.24, "y": 109.9}, "strokeWidth": 0.91},
+        {"from": {"unit": "C", "dx": 1.29, "dy": -25.87, "pin": "base"}, "to": {"x": 214.24, "y": 109.9}, "strokeWidth": 0.91}
+      ],
+      "annotations": [
+        {"x": 162.19, "y": 184.74, "text": "(가)", "fontSize": 29.49},
+        {"x": 251.69, "y": 119.63, "text": "절연된\n받침대", "fontSize": 22.68}
+      ],
+      "strokeWidth": 0.89,
+      "fontSize": 26.34
+    }
+  ]
+}

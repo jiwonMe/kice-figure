@@ -1,0 +1,59 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 237, "height": 252},
+  "description": "2027-CSAT-physics1-Q10-F01 · 자석·자기력선 · 받침면과 매단 물체의 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "apparatusScene",
+      "x": 0,
+      "y": 0,
+      "units": [
+        {
+          "id": "base",
+          "kind": "floor",
+          "x": 117.625,
+          "y": 208.4,
+          "width": 218.11,
+          "height": 1,
+          "label": {"text": "수평면", "dx": 75.675, "dy": 18.77, "fontSize": 23.56},
+          "strokeWidth": 1.05
+        },
+        {
+          "id": "A",
+          "kind": "load",
+          "x": 113.06,
+          "y": 73.44,
+          "width": 76.73,
+          "height": 60.36,
+          "label": {"text": "A", "dx": -54.93, "dy": 1.09, "fontSize": 27.51},
+          "fill": "#ccc",
+          "strokeWidth": 1.19
+        },
+        {
+          "id": "B",
+          "kind": "load",
+          "x": 0.0,
+          "y": 73.81,
+          "width": 76.73,
+          "height": 60.15,
+          "label": {"text": "*m*", "dx": 0, "dy": -0.24, "fontSize": 27.49},
+          "caption": {"text": "B", "dx": -53.75, "dy": -29.71, "fontSize": 27.59},
+          "support": "A",
+          "hang": {
+            "at": "hook",
+            "corners": "both",
+            "cornerSize": 12.81,
+            "label": {"text": "실", "dx": -15.52, "dy": -0.55, "fontSize": 23.12},
+            "strokeWidth": 1.11
+          },
+          "fill": "#e6e6e6",
+          "strokeWidth": 1.2
+        }
+      ],
+      "strokeWidth": 1.05,
+      "fontSize": 26.7
+    }
+  ]
+}

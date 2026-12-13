@@ -1,0 +1,61 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 342, "height": 93},
+  "description": "2027-CSAT-biology1-Q10-F01 · 물질 전환·반응식 연결 · 도형의 경계와 화살표를 연결",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "포도당",
+          "x": 69.865,
+          "y": 47.05,
+          "width": 121.37,
+          "height": 38.52,
+          "label": {"text": "포도당", "dx": 1, "fontSize": 24.15}
+        },
+        {
+          "id": "글리코젠",
+          "x": 273.24,
+          "y": 47.05,
+          "width": 121.28,
+          "height": 38.52,
+          "label": {"text": "글리코젠", "dy": 1, "fontSize": 24.84}
+        }
+      ],
+      "links": [
+        {
+          "id": "e1",
+          "from": "포도당",
+          "to": "글리코젠",
+          "label": {"text": "Ⅰ", "dx": 0, "dy": -17.54, "fontSize": 23.697},
+          "startGap": 7.03,
+          "endGap": 7.05,
+          "exit": "right",
+          "entry": "left",
+          "exitOffset": -5.25,
+          "entryOffset": -5.25
+        },
+        {
+          "id": "e2",
+          "from": "글리코젠",
+          "to": "포도당",
+          "label": {"text": "Ⅱ", "dx": -2, "dy": 18.54, "fontSize": 25.013},
+          "startGap": 7.03,
+          "endGap": 7.05,
+          "exit": "left",
+          "entry": "right",
+          "exitOffset": 5.25,
+          "entryOffset": 5.25
+        }
+      ],
+      "strokeWidth": 1.63,
+      "headSize": 10.61,
+      "fontSize": 23
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 513, "height": 243},
+  "description": "2025-CSAT-chem1-Q04-F01 · 반응 전후 상태쌍 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 4.6,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "round",
+          "x": 13.0,
+          "y": 11.0,
+          "width": 180,
+          "chambers": [
+            {
+              "text": "A_2(*g*) 9.6 g\nB(*s*) 9.6 g",
+              "dy": -2,
+              "lineHeight": 46,
+              "solid": "mound",
+              "solidWidth": 66,
+              "solidHeight": 15
+            }
+          ],
+          "caption": "반응 전",
+          "captionGap": 27.5,
+          "captionSize": 23,
+          "id": "A"
+        },
+        {
+          "shape": "round",
+          "x": 322.1,
+          "y": 11.0,
+          "width": 180,
+          "chambers": [
+            {"text": "A_3B(*g*)\nB(*s*) *x* mol", "dy": -2, "lineHeight": 46, "solid": "mound", "solidWidth": 45, "solidHeight": 9}
+          ],
+          "caption": "반응 후",
+          "captionGap": 27.5,
+          "captionSize": 23,
+          "id": "B"
+        }
+      ],
+      "links": [{"kind": "arrow", "from": "A", "to": "B", "gap": 16}]
+    }
+  ]
+}

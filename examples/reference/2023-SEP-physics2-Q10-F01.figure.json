@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 366, "height": 288},
+  "description": "2023-SEP-physics2-Q10-F01 · 광축 위 렌즈와 물체·상의 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "opticalBench",
+      "x": 13.7,
+      "y": 154,
+      "length": 267.4,
+      "fontSize": 26.5,
+      "strokeWidth": 1.36,
+      "parts": [
+        {"id": "L", "kind": "lens", "at": 117.2, "height": 111.8, "width": 15.6, "strokeWidth": 2.07, "centerLine": "below"},
+        {
+          "id": "object",
+          "kind": "object",
+          "at": 40.2,
+          "height": 22.4,
+          "width": 6.8,
+          "label": {"text": "물체", "dx": 0, "dy": -37.5, "fontSize": 23},
+          "strokeWidth": 1.14,
+          "fill": "#b2b2b2",
+          "headWidth": 15.5,
+          "headLength": 12.7,
+          "dot": 3.35,
+          "axisLabel": {"text": "p", "dx": -10.8, "dy": 9}
+        },
+        {
+          "id": "image",
+          "kind": "image",
+          "at": 194.1,
+          "height": -22.7,
+          "width": 6.7,
+          "label": {"text": "상", "dx": 16, "dy": 28, "fontSize": 23},
+          "strokeWidth": 1.14,
+          "headWidth": 15.8,
+          "headLength": 12.7,
+          "dot": 3.35,
+          "axisLabel": {"text": "q", "dx": -17, "dy": 9}
+        }
+      ],
+      "axis": {"label": {"text": "광축", "dx": 293.90000000000003, "dy": 0, "fontSize": 23}},
+      "guides": [
+        {
+          "kind": "dimension",
+          "from": "object",
+          "to": {"part": "L", "end": "bottom"},
+          "baseline": 67,
+          "axis": "x",
+          "extension": 8,
+          "label": "*a*",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        },
+        {
+          "kind": "dimension",
+          "from": {"part": "L", "end": "bottom"},
+          "to": "image",
+          "baseline": 67,
+          "axis": "x",
+          "extension": 8,
+          "label": "*a*",
+          "dx": 0,
+          "dy": 0,
+          "strokeWidth": 0.9,
+          "headSize": 11.4
+        }
+      ],
+      "annotations": [{"x": 157.3, "y": 105, "text": "(가)", "fontSize": 33}]
+    }
+  ]
+}

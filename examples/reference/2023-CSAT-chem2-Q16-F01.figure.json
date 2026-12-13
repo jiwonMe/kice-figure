@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 717, "height": 501},
+  "description": "2023-CSAT-chem2-Q16-F01 · 꼭지로 연결한 복수 용기 · 용기와 상태 변화",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "round",
+          "x": 88.75,
+          "y": 33.25,
+          "width": 189.5,
+          "chambers": [{"text": "A(*g*) 5 mol\nB(*g*) 6 mol\n30 L", "dy": 5, "lineHeight": 38}],
+          "id": "A"
+        },
+        {
+          "shape": "round",
+          "x": 323.5,
+          "y": 45.5,
+          "width": 165,
+          "chambers": [{"text": "A(*g*) 3 mol\nB(*g*) 3 mol\n20 L", "dx": -1, "dy": 5, "lineHeight": 38}],
+          "id": "B"
+        },
+        {
+          "shape": "box",
+          "x": 533.2,
+          "y": 50,
+          "width": 171.8,
+          "height": 156.4,
+          "chambers": [{"text": "A(*g*)\n1 mol", "dy": -5}, {"text": "*P*_1 atm"}],
+          "axis": "x",
+          "open": "right",
+          "dividers": [
+            {
+              "kind": "piston",
+              "at": 0.485448,
+              "thickness": 5.4,
+              "lock": "start",
+              "label": {"text": "피스톤", "along": 0.93, "dx": 11, "dy": 45}
+            }
+          ],
+          "id": "C"
+        },
+        {
+          "shape": "round",
+          "x": 88.25,
+          "y": 301.05,
+          "width": 189.5,
+          "chambers": [{"text": "A(*g*)\nB(*g*)\nC(*g*) 2*x* mol\n*P*_2 atm", "dy": -4, "lineHeight": 33}],
+          "id": "D"
+        },
+        {
+          "shape": "round",
+          "x": 323.0,
+          "y": 313.3,
+          "width": 165,
+          "chambers": [{"text": "A(*g*)\nB(*g*)\nC(*g*) *x* mol", "dy": -3, "lineHeight": 33}],
+          "id": "E"
+        },
+        {
+          "shape": "box",
+          "x": 533.2,
+          "y": 317.6,
+          "width": 171.8,
+          "height": 156.2,
+          "chambers": [{"text": "A(*g*)\n1 mol", "dy": -5}, {"text": "*P*_1 atm"}],
+          "axis": "x",
+          "open": "right",
+          "dividers": [{"kind": "piston", "at": 0.485448, "thickness": 5.4, "lock": "start"}],
+          "id": "F"
+        }
+      ],
+      "annotations": [
+        {"x": 37, "y": 128, "text": "(가)", "fontSize": 28},
+        {"x": 37, "y": 395, "text": "(나)", "fontSize": 28},
+        {
+          "kind": "arrow",
+          "x": 396.8,
+          "y": 247.3,
+          "x2": 396.8,
+          "y2": 292.5,
+          "strokeWidth": 1.5,
+          "headLength": 14,
+          "headWidth": 11.4
+        }
+      ],
+      "callouts": [
+        {
+          "x": 303,
+          "y": 218,
+          "text": "강철 용기",
+          "fontSize": 22.6,
+          "targets": [{"vessel": "A", "x": 0.87, "y": 0.77}, {"vessel": "B", "x": 0.18, "y": 0.81}]
+        },
+        {"x": 577, "y": 240, "text": "실린더", "fontSize": 22.6, "targets": [{"vessel": "C", "x": 0.255, "y": 0.93}]},
+        {"x": 616, "y": 23, "text": "고정 장치", "fontSize": 22.6, "targets": [{"vessel": "C", "divider": 0, "along": 0}]}
+      ],
+      "links": [
+        {"kind": "valve", "from": "A", "to": "B", "width": 8.5, "labelGap": 48, "label": "꼭지"},
+        {"kind": "valve", "from": "B", "to": "C", "width": 8.5, "labelGap": 48, "label": "꼭지"},
+        {"kind": "valve", "from": "D", "to": "E", "width": 8.5},
+        {"kind": "valve", "from": "E", "to": "F", "width": 8.5}
+      ]
+    }
+  ]
+}

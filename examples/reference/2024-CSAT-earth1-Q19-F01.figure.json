@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 375, "height": 333},
+  "description": "2024-CSAT-earth1-Q19-F01 · 관측자 시선·공통 질량 중심 · 천체와 공전 궤도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "orbitSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 1.4,
+      "fontSize": 26,
+      "orbits": [
+        {"id": "o", "cx": 230, "cy": 164.5, "rx": 125.3, "strokeWidth": 1.25},
+        {"id": "inner", "cx": 230, "cy": 164.5, "rx": 34.5, "strokeWidth": 1.25}
+      ],
+      "bodies": [
+        {"id": "A", "at": {"orbit": "o", "angle": 90}, "radius": 4.2, "label": "A", "dx": 0, "dy": -17},
+        {"id": "C", "at": {"orbit": "o", "angle": 135}, "radius": 4.2, "label": "C", "dx": -14, "dy": -11},
+        {"id": "B", "at": {"orbit": "o", "angle": 330}, "radius": 4.2, "label": "B", "dx": 16, "dy": 5},
+        {
+          "id": "M",
+          "at": {"orbit": "o", "angle": "center"},
+          "radius": 3.5,
+          "label": "공통\n질량 중심",
+          "dx": 55,
+          "dy": -71,
+          "fontSize": 22.1,
+          "leader": true
+        }
+      ],
+      "guides": [
+        {"from": {"orbit": "o", "angle": 0}, "to": {"orbit": "o", "angle": 180}, "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": {"orbit": "o", "angle": "center"}, "to": "A", "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": "C", "to": "B", "dash": [4, 3], "strokeWidth": 0.8},
+        {"from": {"orbit": "inner", "angle": 239}, "to": {"x": 203, "y": 209}, "strokeWidth": 0.9}
+      ],
+      "angles": [
+        {
+          "vertex": {"orbit": "o", "angle": "center"},
+          "from": {"orbit": "o", "angle": 0},
+          "to": "A",
+          "radius": 11,
+          "square": true
+        },
+        {
+          "vertex": {"orbit": "o", "angle": "center"},
+          "from": "B",
+          "to": {"orbit": "o", "angle": 0},
+          "radius": 44,
+          "label": "30°",
+          "dx": 2,
+          "dy": -2
+        },
+        {
+          "vertex": {"orbit": "o", "angle": "center"},
+          "from": "C",
+          "to": {"orbit": "o", "angle": 180},
+          "radius": 44,
+          "label": "45°",
+          "dx": 4,
+          "dy": 5
+        }
+      ],
+      "annotations": [
+        {"x": 33, "y": 149.5, "text": "시선", "fontSize": 22.5},
+        {"x": 33, "y": 178.5, "text": "방향", "fontSize": 22.5},
+        {"kind": "arrow", "x": 59, "y": 164.5, "x2": 96, "y2": 164.5, "strokeWidth": 1, "headLength": 10, "headWidth": 7},
+        {"x": 213.5, "y": 225.5, "text": "중심별의", "fontSize": 22.5},
+        {"x": 213.5, "y": 254.5, "text": "공전 궤도", "fontSize": 22.5},
+        {"x": 119, "y": 304, "text": "행성의 공전 궤도", "fontSize": 22.5},
+        {"kind": "line", "x": 140, "y": 252, "x2": 116, "y2": 291, "strokeWidth": 1}
+      ]
+    }
+  ]
+}

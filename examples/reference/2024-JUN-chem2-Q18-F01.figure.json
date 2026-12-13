@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 333, "height": 300},
+  "description": "2024-JUN-chem2-Q18-F01 · 피스톤 실린더의 조성·부피 · 용기 안의 상태",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "strokeWidth": 2.45,
+      "fontSize": 28,
+      "vessels": [
+        {
+          "shape": "box",
+          "x": 108.9,
+          "y": 16.3,
+          "width": 162.0,
+          "height": 218.8,
+          "chambers": [{"text": "2 atm", "dy": 4}, {"text": "B(*g*)\nC(*g*)", "dx": -3, "lineHeight": 39}],
+          "open": "top",
+          "dividers": [{"kind": "piston", "at": 0.285649, "thickness": 10, "label": {"text": "피스톤", "along": 0.17, "dx": -58, "dy": -45}}],
+          "caption": "(가)",
+          "captionGap": 37.1,
+          "id": "A"
+        }
+      ]
+    }
+  ]
+}

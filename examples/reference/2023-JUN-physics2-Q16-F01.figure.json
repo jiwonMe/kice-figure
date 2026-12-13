@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 390, "height": 303},
+  "description": "2023-JUN-physics2-Q16-F01 · 직선·원형 전류 도선 · 좌표와 벡터",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 170.2,
+      "y": 193.2,
+      "unit": 112.1,
+      "points": [
+        {"id": "A", "x": -1, "y": 0, "radius": 6.1, "label": "도선 A", "dx": 0, "dy": -22, "fill": "#e5e5e5"},
+        {"id": "B", "x": 1, "y": 0, "radius": 6.1, "label": "도선 B", "dx": 0, "dy": -22, "fill": "#e5e5e5", "haloWidth": 5},
+        {"id": "C", "x": 1, "y": 1, "radius": 6.1, "label": "도선 C", "dx": 0, "dy": -22, "fill": "#e5e5e5"},
+        {"id": "p", "x": 0, "y": 1, "kind": "dot", "radius": 4.45, "label": "p", "dx": 11, "dy": -16}
+      ],
+      "xAxis": {
+        "min": -1.433541,
+        "max": 1.511151,
+        "ticks": [
+          {"at": 0, "label": "O", "dx": -14, "dy": 19, "length": 0},
+          {"at": -1, "label": "−*d*", "dx": -9, "dy": 21, "length": 0},
+          {"at": 1, "label": "*d*", "dx": 0, "dy": 21, "length": 0}
+        ]
+      },
+      "yAxis": {"min": -0.479929, "max": 1.530776, "ticks": [{"at": 1, "label": "*d*", "dx": -15, "dy": 0, "length": 0}]},
+      "guides": [
+        {"from": "p", "to": "C", "strokeWidth": 0.95, "dash": [4.5, 3]},
+        {"from": "B", "to": "C", "strokeWidth": 0.95, "dash": [4.5, 3]}
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.1,
+      "annotations": [{"x": -0.2, "y": 83.8, "text": "(가)", "fontSize": 28}]
+    }
+  ]
+}

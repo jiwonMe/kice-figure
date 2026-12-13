@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 561, "height": 432},
+  "description": "2024-JUN-physics2-Q13-F01 · 전기장 영역과 입자 경로 · 전기장과 자기장",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "fieldDiagram",
+      "x": 209.71,
+      "y": 220.36,
+      "unit": 52.14,
+      "points": [
+        {
+          "id": "s1",
+          "x": -1.02532,
+          "y": 1.97142,
+          "kind": "charge",
+          "radius": 12.26,
+          "label": "A",
+          "dx": -27.67,
+          "dy": 2.13,
+          "strokeWidth": 1.63
+        },
+        {
+          "id": "s2",
+          "x": 1.68604,
+          "y": -0.972,
+          "kind": "charge",
+          "radius": 12.29,
+          "label": "B",
+          "dx": 28.67,
+          "dy": -0.68,
+          "strokeWidth": 1.63
+        }
+      ],
+      "xAxis": {"min": -3.839662, "max": 3.847909, "ticks": []},
+      "yAxis": {"min": -3.847142, "max": 3.808209, "ticks": [], "dy": 8.1},
+      "vectors": [
+        {
+          "from": "s1",
+          "angle": 300,
+          "length": 0.863,
+          "strokeWidth": 2.4,
+          "headSize": 13.33,
+          "gap": 15.5,
+          "trail": {"back": 0.74, "forward": 2.067, "strokeWidth": 1.57}
+        },
+        {
+          "from": "s2",
+          "angle": 225,
+          "length": 0.814,
+          "strokeWidth": 2.4,
+          "headSize": 13.33,
+          "gap": 15.5,
+          "trail": {"back": 0.79, "forward": 2.376, "strokeWidth": 1.57}
+        },
+        {
+          "from": {"x": 4.63809, "y": 2.92616},
+          "angle": 180,
+          "length": 0.916,
+          "label": "전기장 방향",
+          "dx": 0,
+          "dy": -20.46,
+          "fontSize": 20.4,
+          "strokeWidth": 1.4,
+          "headSize": 13
+        },
+        {
+          "from": {"x": 4.63809, "y": 2.92616},
+          "angle": 270,
+          "length": 0.915,
+          "label": "중력 방향",
+          "dx": 55.6,
+          "dy": -5.16,
+          "fontSize": 20.4,
+          "strokeWidth": 1.4,
+          "headSize": 13
+        }
+      ],
+      "regions": [
+        {"x": -2.99731, "y": -3.09091, "width": 2.99731, "height": 6.00077, "fill": "#ececec", "strokeWidth": 0.83},
+        {"x": 0.0, "y": -3.09091, "width": 3.0069, "height": 6.00077, "fill": "#d8d8d8", "strokeWidth": 0.83}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 0.0, "y": 0.178366},
+          "from": "s1",
+          "to": {"x": 0, "y": 1},
+          "radius": 31.03,
+          "square": false,
+          "label": "30°",
+          "dx": -36.56,
+          "dy": 19.24
+        },
+        {
+          "vertex": {"x": 0.0, "y": -2.662447},
+          "from": "s2",
+          "to": {"x": 0, "y": 0},
+          "radius": 31,
+          "square": false,
+          "label": "45°",
+          "dx": 1.96,
+          "dy": 3.14
+        }
+      ],
+      "fontSize": 26.4,
+      "strokeWidth": 1.14,
+      "annotations": [
+        {"x": -135.48, "y": -130.01, "text": "Ⅰ", "fontSize": 26.5},
+        {"x": 134.45, "y": -130.01, "text": "Ⅱ", "fontSize": 26.5},
+        {"x": -18.97, "y": 18.0, "text": "O", "fontSize": 26.5}
+      ]
+    }
+  ]
+}

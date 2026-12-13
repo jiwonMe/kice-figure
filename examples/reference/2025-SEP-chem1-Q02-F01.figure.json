@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 804, "height": 213},
+  "description": "2025-SEP-chem1-Q02-F01 · 공유 결합 입자 모형 · 결합과 원자 배치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "electronShell",
+      "x": 55.8,
+      "y": 85.94,
+      "radius": 27.4,
+      "pitch": 23.32,
+      "atoms": [{"shells": [2], "label": {"text": "X"}, "charge": 1}],
+      "strokeWidth": 1.16,
+      "electronRadius": 4.43,
+      "nucleusRadius": 8.35,
+      "fontSize": 23,
+      "labelGap": 46.7,
+      "bracketGap": 14.3,
+      "bracketWidth": 8.4,
+      "bracketInset": 3.22,
+      "labelSize": 28.5
+    },
+    {
+      "type": "electronShell",
+      "x": 218.14,
+      "y": 85.94,
+      "radius": 27.4,
+      "pitch": 23.32,
+      "atoms": [
+        {"shells": [{"count": 2, "phase": 90}, {"slots": 8, "occupied": [0, 3, 4, 5, 6, 7], "phase": 22.5}]},
+        {"shells": [0], "sharedBefore": {"order": 1}, "gapBefore": -12.22}
+      ],
+      "strokeWidth": 1.16,
+      "electronRadius": 4.43,
+      "nucleusRadius": 8.35,
+      "fontSize": 27.5,
+      "enclosure": {
+        "charge": -1,
+        "fontSize": 22.35,
+        "gap": 12.5,
+        "inset": 4.73,
+        "lip": 8.4,
+        "label": {"text": "OH", "gap": 40.1, "fontSize": 28}
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 345},
+          "y": {"value": 85.9},
+          "text": {"value": "+"},
+          "fontSize": {"value": 27.5},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "font": {"value": "kice:math"}
+        }
+      }
+    },
+    {
+      "type": "electronShell",
+      "x": 465.685,
+      "y": 85.94,
+      "radius": 27.4,
+      "pitch": 23.32,
+      "atoms": [
+        {"shells": [0]},
+        {
+          "shells": [{"count": 2, "phase": 90}, 8, {"slots": 8, "occupied": [0, 1, 2, 3, 4, 7], "phase": 22.5}],
+          "sharedBefore": {"order": 1},
+          "gapBefore": -10.59
+        }
+      ],
+      "strokeWidth": 1.16,
+      "electronRadius": 4.43,
+      "nucleusRadius": 8.35,
+      "fontSize": 27.5
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {"value": 583.9},
+          "y": {"value": 85.2},
+          "x2": {"value": 620.7},
+          "y2": {"value": 85.2},
+          "stroke": {"value": "black"},
+          "strokeWidth": {"value": 1.03}
+        }
+      }
+    },
+    {
+      "type": "arrowhead",
+      "x": {"value": 626.7},
+      "y": {"value": 85.2},
+      "direction": "right",
+      "shape": "curved",
+      "length": 10.65,
+      "width": 10.2
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 715.1},
+          "y": {"value": 85.6},
+          "text": {"value": "XY + H_2O"},
+          "fontSize": {"value": 30.33},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "font": {"value": "kice:math"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {"value": 442.8},
+          "y": {"value": 189},
+          "text": {"value": "HY"},
+          "fontSize": {"value": 28.2},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "font": {"value": "kice:math"}
+        }
+      }
+    }
+  ]
+}

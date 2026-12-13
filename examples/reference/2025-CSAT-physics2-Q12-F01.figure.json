@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 465, "height": 228},
+  "description": "2025-CSAT-physics2-Q12-F01 · 음원과 음파 측정기 · 위치와 진행 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "motionTrack",
+      "x": 10.68,
+      "y": 144.96,
+      "length": 424.05,
+      "size": 40,
+      "bodies": [
+        {
+          "id": "A",
+          "at": 49.89,
+          "width": 31.57,
+          "height": 76.77,
+          "lift": 0,
+          "shape": "speaker",
+          "fill": "#aaa",
+          "strokeWidth": 1,
+          "title": {"text": "음원 A", "dx": 9.7, "dy": -63.375, "fontSize": 23.5, "mathSize": 27.6},
+          "arrow": {
+            "length": 32.25,
+            "label": {"text": "*v*_A", "dx": -5.5, "dy": -19.99, "fontSize": 26.55},
+            "gap": 7.695,
+            "offset": 29.985,
+            "headSize": 12.9,
+            "strokeWidth": 1.28
+          },
+          "sound": {
+            "facing": "right",
+            "mount": "wheels",
+            "aperture": 32.26,
+            "depth": 15.42,
+            "neck": 9.93,
+            "post": 5.03,
+            "baseHeight": 13.65,
+            "wheel": 3.64,
+            "waves": {"count": 3, "pitch": 11.67, "gap": 10.12, "radius": 15.83, "spread": 36.85, "strokeWidth": 0.93},
+            "offset": -5.06
+          }
+        },
+        {
+          "id": "S",
+          "at": 203.46,
+          "width": 41.37,
+          "height": 76.74,
+          "lift": 0,
+          "shape": "soundMeter",
+          "fill": "#999",
+          "strokeWidth": 1.02,
+          "label": {"text": "정지", "dx": 47.25, "dy": 22.69, "fontSize": 23.16},
+          "title": {"text": "음파 측정기\nS", "dx": 0.0, "dy": -70.45, "fontSize": 23.5, "mathSize": 27.6, "leading": 27.73},
+          "sound": {"facing": "both", "mount": "stand", "aperture": 32.24, "depth": 15.64, "neck": 9.82, "post": 4.6, "baseHeight": 10.62}
+        },
+        {
+          "id": "B",
+          "at": 357.37,
+          "width": 31.57,
+          "height": 76.77,
+          "lift": 0,
+          "shape": "speaker",
+          "fill": "#aaa",
+          "strokeWidth": 1,
+          "title": {"text": "음원 B", "dx": -3.9, "dy": -63.375, "fontSize": 23.5, "mathSize": 27.6},
+          "arrow": {
+            "length": 32.25,
+            "label": {"text": "*v*_B", "dx": -6.33, "dy": -19.99, "fontSize": 26.55},
+            "gap": 7.695,
+            "offset": 29.985,
+            "headSize": 12.9,
+            "strokeWidth": 1.28
+          },
+          "sound": {
+            "facing": "left",
+            "mount": "wheels",
+            "aperture": 32.26,
+            "depth": 15.42,
+            "neck": 9.93,
+            "post": 5.03,
+            "baseHeight": 13.65,
+            "wheel": 3.64,
+            "waves": {"count": 3, "pitch": 11.67, "gap": 10.12, "radius": 15.83, "spread": 36.85, "strokeWidth": 0.93},
+            "offset": 5.06
+          }
+        }
+      ],
+      "fontSize": 26.7,
+      "strokeWidth": 1.43,
+      "surface": {"text": "수평면", "dx": -33.33, "dy": 20.44, "fontSize": 22.9},
+      "caption": {"text": "(가)", "dx": -0.315, "dy": 54.87, "fontSize": 30.7}
+    }
+  ]
+}

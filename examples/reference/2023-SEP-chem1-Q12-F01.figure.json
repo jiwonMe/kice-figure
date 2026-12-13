@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 945, "height": 345},
+  "description": "2023-SEP-chem1-Q12-F01 · 비커의 액면과 반응 전후의 조건 · 상태 변화 화살표",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "vesselSystem",
+      "x": 0,
+      "y": 0,
+      "vessels": [
+        {
+          "x": 19.78,
+          "y": 14.78,
+          "width": 153.93,
+          "height": 276.08,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.03,
+          "radius": 8.77,
+          "strokeWidth": 2.28,
+          "chambers": [
+            {"text": ""},
+            {"text": "*a* M  X (*aq*)\n100 mL", "dy": -1.255, "fontSize": 26.94, "lineHeight": 29.44, "fill": "#e5e5e5"}
+          ],
+          "dividers": [{"kind": "surface", "at": 0.77205882, "thickness": 1.07}],
+          "id": "A"
+        },
+        {
+          "x": 270.12,
+          "y": 14.78,
+          "width": 153.93,
+          "height": 276.08,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.03,
+          "radius": 8.77,
+          "strokeWidth": 2.28,
+          "caption": "(가)",
+          "captionGap": 27.2,
+          "captionSize": 29.12,
+          "chambers": [{"text": ""}, {"text": "*b* M  X (*aq*)", "dy": -2.68, "fontSize": 26.94, "lineHeight": 29.44, "fill": "#e5e5e5"}],
+          "dividers": [{"kind": "surface", "at": 0.54933353, "thickness": 1.07}],
+          "id": "B"
+        },
+        {
+          "x": 520.42,
+          "y": 14.78,
+          "width": 153.93,
+          "height": 276.08,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.03,
+          "radius": 8.77,
+          "strokeWidth": 2.28,
+          "caption": "(나)",
+          "captionGap": 27.2,
+          "captionSize": 29.12,
+          "chambers": [
+            {"text": ""},
+            {"text": "\\frac{2}{3}*b* M  X (*aq*)", "dy": -0.83, "fontSize": 26.94, "lineHeight": 29.44, "fill": "#e5e5e5"}
+          ],
+          "dividers": [{"kind": "surface", "at": 0.32700666, "thickness": 1.07}],
+          "id": "C"
+        },
+        {
+          "x": 770.69,
+          "y": 14.78,
+          "width": 153.93,
+          "height": 276.08,
+          "shape": "box",
+          "open": "top",
+          "lip": 6.03,
+          "radius": 8.77,
+          "strokeWidth": 2.28,
+          "caption": "(다)",
+          "captionGap": 27.2,
+          "captionSize": 29.12,
+          "chambers": [{"text": ""}, {"text": "X (*aq*)", "dy": -2.345, "fontSize": 24.246, "lineHeight": 29.44, "fill": "#e5e5e5", "dx": -1}],
+          "dividers": [{"kind": "surface", "at": 0.09950014, "thickness": 1.07}],
+          "id": "D"
+        }
+      ],
+      "links": [
+        {
+          "from": "A",
+          "to": "B",
+          "kind": "arrow",
+          "fromAt": 0.7037091,
+          "toAt": 0.7037091,
+          "gap": 12.695,
+          "headSize": 17.92,
+          "headWidth": 15.04,
+          "strokeWidth": 3.06,
+          "notes": [
+            {"text": "ㄱ", "dx": 0.015, "dy": -99.25, "fontSize": 22.324, "circle": 12.59},
+            {"text": "100 mL", "dx": 0.015, "dy": -62.65, "fontSize": 28.955},
+            {"text": "추가", "dx": 0.015, "dy": -26.7, "fontSize": 24.496}
+          ]
+        },
+        {
+          "from": "B",
+          "to": "C",
+          "kind": "arrow",
+          "fromAt": 0.7037091,
+          "toAt": 0.7037091,
+          "gap": 12.675,
+          "headSize": 17.92,
+          "headWidth": 15.04,
+          "strokeWidth": 3.06,
+          "notes": [
+            {"text": "ㄴ", "dx": 0.405, "dy": -99.25, "fontSize": 22.113, "circle": 12.59},
+            {"text": "100 mL", "dx": 0.405, "dy": -62.65, "fontSize": 28.955},
+            {"text": "추가", "dx": 0.405, "dy": -26.7, "fontSize": 24.263}
+          ]
+        },
+        {
+          "from": "C",
+          "to": "D",
+          "kind": "arrow",
+          "fromAt": 0.7037091,
+          "toAt": 0.7037091,
+          "gap": 12.66,
+          "headSize": 17.92,
+          "headWidth": 15.04,
+          "strokeWidth": 3.06,
+          "notes": [
+            {"text": "ㄷ", "dx": 0.44, "dy": -99.25, "fontSize": 22.113, "circle": 12.59},
+            {"text": "100 mL", "dx": 0.44, "dy": -62.65, "fontSize": 28.955},
+            {"text": "추가", "dx": 0.44, "dy": -26.7, "fontSize": 24.496}
+          ]
+        }
+      ],
+      "fontSize": 26.82
+    }
+  ]
+}

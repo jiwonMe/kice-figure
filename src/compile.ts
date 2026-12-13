@@ -1,3 +1,41 @@
+import {windField} from "./wind.js";
+import {glassware} from "./glass.js";
+import {naturalSymbols} from "./natural.js";
+import {periodChart} from "./period.js";
+import {particleScene} from "./particle.js";
+import {orbitalBoxes} from "./spin.js";
+import {pointCloud} from "./cloud.js";
+import {radialDiagram} from "./radial.js";
+import {tetrahedralNet} from "./tetra.js";
+import {latticeNetwork} from "./lattice.js";
+import {crystalCell} from "./crystal.js";
+import {flowDiagram} from "./flow.js";
+import {DiagramPainter} from "./diagram.js";
+import {intervalStrip} from "./strip.js";
+import {chromosomeSet} from "./chromosome.js";
+import {nerveDiagram} from "./nerve.js";
+import {pendulum} from "./pendulum.js";
+import {railCircuit} from "./rail.js";
+import {signalPlot} from "./signal.js";
+import {symbolLegend} from "./key.js";
+import {inductionLoop} from "./induction.js";
+import {fieldLines} from "./flux.js";
+import {manometer} from "./manometer.js";
+import {contourDrawing} from "./contour.js";
+import {apparatusScene} from "./apparatus.js";
+import {statePath} from "./state.js";
+import {oceanWave} from "./ocean.js";
+import {wavefronts} from "./wavefronts.js";
+import {fringePattern} from "./fringe.js";
+import {opticalBench} from "./bench.js";
+import {rayDiagram} from "./ray.js";
+import {motionTrack} from "./motion.js";
+import {spectrum} from "./spectrum.js";
+import {energyLevels} from "./energy.js";
+import {fieldDiagram} from "./field.js";
+import {orbitSystem} from "./orbit.js";
+import {vesselSystem} from "./vessel.js";
+import {pedigree} from "./pedigree.js";
 import {circuit} from "./circuit.js";
 import {plateauSeries} from "./plateau-series.js";
 import {koreaMap} from "./korea-map.js";
@@ -213,6 +251,80 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(koreaMap(mark), mark);
     } else if (mark.type === "worldMap") {
       emit(worldMap(mark), mark);
+    } else if (mark.type === "orbitSystem") {
+      emit(orbitSystem(mark), mark);
+    } else if (mark.type === "fieldDiagram") {
+      emit(fieldDiagram(mark), mark);
+    } else if (mark.type === "energyLevels") {
+      emit(energyLevels(mark), mark);
+    } else if (mark.type === "spectrum") {
+      emit(spectrum(mark), mark);
+    } else if (mark.type === "motionTrack") {
+      emit(motionTrack(mark), mark);
+    } else if (mark.type === "rayDiagram") {
+      emit(rayDiagram(mark), mark);
+    } else if (mark.type === "opticalBench") {
+      emit(opticalBench(mark), mark);
+    } else if (mark.type === "fringePattern") {
+      emit(fringePattern(mark), mark);
+    } else if (mark.type === "wavefronts") {
+      emit(wavefronts(mark), mark);
+    } else if (mark.type === "oceanWave") {
+      emit(oceanWave(mark), mark);
+    } else if (mark.type === "statePath") {
+      emit(statePath(mark), mark);
+    } else if (mark.type === "apparatusScene") {
+      emit(apparatusScene(mark), mark);
+    } else if (mark.type === "contourDrawing") {
+      emit(contourDrawing(mark), mark);
+    } else if (mark.type === "manometer") {
+      emit(manometer(mark), mark);
+    } else if (mark.type === "fieldLines") {
+      emit(fieldLines(mark), mark);
+    } else if (mark.type === "inductionLoop") {
+      emit(inductionLoop(mark), mark);
+    } else if (mark.type === "symbolLegend") {
+      emit(symbolLegend(mark), mark);
+    } else if (mark.type === "signalPlot") {
+      emit(signalPlot(mark), mark);
+    } else if (mark.type === "railCircuit") {
+      emit(railCircuit(mark), mark);
+    } else if (mark.type === "pendulum") {
+      emit(pendulum(mark), mark);
+    } else if (mark.type === "nerveDiagram") {
+      emit(nerveDiagram(mark), mark);
+    } else if (mark.type === "chromosomeSet") {
+      emit(chromosomeSet(mark), mark);
+    } else if (mark.type === "intervalStrip") {
+      emit(intervalStrip(mark), mark);
+    } else if (mark.type === "flowDiagram") {
+      emit(flowDiagram(mark), mark);
+    } else if (mark.type === "crystalCell") {
+      emit(crystalCell(mark), mark);
+    } else if (mark.type === "latticeNetwork") {
+      emit(latticeNetwork(mark), mark);
+    } else if (mark.type === "tetrahedralNet") {
+      emit(tetrahedralNet(mark), mark);
+    } else if (mark.type === "radialDiagram") {
+      emit(radialDiagram(mark), mark);
+    } else if (mark.type === "pointCloud") {
+      emit(pointCloud(mark), mark);
+    } else if (mark.type === "orbitalBoxes") {
+      emit(orbitalBoxes(mark), mark);
+    } else if (mark.type === "particleScene") {
+      emit(particleScene(mark), mark);
+    } else if (mark.type === "periodChart") {
+      emit(periodChart(mark), mark);
+    } else if (mark.type === "naturalSymbols") {
+      emit(naturalSymbols(mark), mark);
+    } else if (mark.type === "glassware") {
+      emit(glassware(mark), mark);
+    } else if (mark.type === "windField") {
+      emit(windField(mark), mark);
+    } else if (mark.type === "vesselSystem") {
+      emit(vesselSystem(mark), mark);
+    } else if (mark.type === "pedigree") {
+      emit(pedigree(mark), mark);
     } else if (mark.type === "circuit") {
       emit(circuit(mark), mark);
     } else if (mark.type === "nodeLink") {
@@ -237,12 +349,16 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(molecule(mark));
     } else if (mark.type === "electronShell") {
       emit(electronShell(mark));
-    } else if (mark.type === "sarcomere") {
-      emit(sarcomere(mark, allocateMeasurement));
-    } else if (mark.type === "locusTrack") {
-      emit(locusTrack(mark));
-    } else if (mark.type === "cladogram") {
-      emit(cladogram(mark));
+    } else if (mark.type === "sarcomere" || mark.type === "locusTrack" || mark.type === "cladogram") {
+      const layer = mark.type === "sarcomere" ? sarcomere(mark, allocateMeasurement) :
+        mark.type === "locusTrack" ? locusTrack(mark) : cladogram(mark);
+      // These three original mark types store absolute coordinates inside their group.
+      if (mark.annotations?.length) {
+        const notes = new DiagramPainter(1);
+        notes.annotate(mark.annotations);
+        layer.marks!.push(notes.group(mark));
+      }
+      emit(layer, mark);
     } else if (mark.type === "timeline") {
       if (mark.x && !scales.has(mark.x.scale)) throw new TypeError(where + ".x.scale must name a scale in scope");
       const strip = timeline(mark, plot, allocate);
