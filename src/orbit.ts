@@ -59,7 +59,7 @@ function body(p: DiagramPainter, b: OrbitBody, {x, y}: DiagramPoint, fs: number)
       p.circle(x + k * s, y - k * c, r * 0.102, 0, "black");
     }
   }
-  if (b.label) diagramText(p, x + dx, y + dy, b.label, size);
+  if (b.label) p.label(b, "label", () => diagramText(p, x + dx, y + dy, b.label!, size));
 }
 
 export function orbitSystem(mark: OrbitSystemMark) {
@@ -76,12 +76,14 @@ export function orbitSystem(mark: OrbitSystemMark) {
     p.path(edges, sector.strokeWidth ?? 1);
     if (sector.label) {
       const mid = orbitPoint(o, from + sweep / 2);
-      diagramText(
-        p,
-        origin.x + (mid.x - origin.x) * 0.62 + (sector.dx ?? 0),
-        origin.y + (mid.y - origin.y) * 0.62 + (sector.dy ?? 0),
-        sector.label,
-        sector.fontSize ?? fs,
+      p.label(sector, "label", () =>
+        diagramText(
+          p,
+          origin.x + (mid.x - origin.x) * 0.62 + (sector.dx ?? 0),
+          origin.y + (mid.y - origin.y) * 0.62 + (sector.dy ?? 0),
+          sector.label!,
+          sector.fontSize ?? fs,
+        ),
       );
     }
   });

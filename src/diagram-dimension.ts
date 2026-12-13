@@ -28,7 +28,14 @@ export function dimensionEnds(a: DiagramPoint, b: DiagramPoint, d: Dimension) {
     end = project(b);
   return {start, end, x: (start.x + end.x) / 2, y: (start.y + end.y) / 2, vertical};
 }
-export function dimension(p: DiagramPainter, a: DiagramPoint, b: DiagramPoint, d: Dimension, size: number) {
+export function dimension(
+  p: DiagramPainter,
+  a: DiagramPoint,
+  b: DiagramPoint,
+  d: Dimension,
+  size: number,
+  source?: OffsetLabel,
+) {
   const {start, end, x, y, vertical} = dimensionEnds(a, b, d);
   const fs = d.fontSize ?? size,
     sw = d.strokeWidth ?? 1,
@@ -60,7 +67,7 @@ export function dimension(p: DiagramPainter, a: DiagramPoint, b: DiagramPoint, d
       const w = printLabelWidth(d.label, fs) + fs * 0.34;
       p.rect(x + dx - w / 2, y + dy - fs * 0.55, w, fs * 1.1, 0, "white");
     }
-    diagramText(p, x + dx, y + dy, d.label, fs);
+    p.label(source ?? d, source ? "text" : "label", () => diagramText(p, x + dx, y + dy, d.label!, fs));
   }
 }
 

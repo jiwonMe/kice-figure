@@ -57,12 +57,14 @@ export function rayDiagram(m: RayDiagramMark) {
         const a = offsetPoint(label, directionOf(label, mid), size * 0.65);
         if (Math.hypot(a.x - mid.x, a.y - mid.y) > 1) p.arrow(a, mid, 0.88, size * 0.42, size * 0.23);
       }
-      diagramText(
-        p,
-        label.x,
-        label.y,
-        item.label === "auto" ? Number(Math.abs(sweep).toFixed(1)) + "°" : item.label,
-        size,
+      p.label(item, "label", () =>
+        diagramText(
+          p,
+          label.x,
+          label.y,
+          item.label === "auto" ? Number(Math.abs(sweep).toFixed(1)) + "°" : item.label!,
+          size,
+        ),
       );
     }
   }

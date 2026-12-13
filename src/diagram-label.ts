@@ -1,3 +1,4 @@
+import {bindText} from "./text-source.js";
 import type {DiagramPainter} from "./diagram.js";
 import type {DiagramPoint} from "./diagram-types.js";
 import {diagramText} from "./diagram-text.js";
@@ -126,6 +127,7 @@ export function offsetLabel(
   }
   if (text.box) p.frame(x, y, text.box);
   if (text.circle) p.circle(x, y, text.circle, 0.87, "white");
+  const start = p.marks.length;
   const {lines, offsets} = labelLines(text, size);
   const draw = (line: string, cx: number, cy: number, fontSize: number) => {
     if (text.haloWidth || text.font || text.fill)
@@ -140,4 +142,5 @@ export function offsetLabel(
     draw(run.symbol, x + (run.width - run.right) / 2 - (run.close ?? 0), cy, run.prefix ? size : text.mathSize!);
     if (run.close) draw(")", x + (run.width - run.close) / 2, cy, text.mathSize!);
   });
+  bindText(p.marks, start, text);
 }

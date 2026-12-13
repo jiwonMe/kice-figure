@@ -20,7 +20,10 @@ export function particleScene(m: ParticleSceneMark) {
       }
       p.path(wave.path, g.strokeWidth ?? sw, undefined, "black", "round", g.dash);
       if (head) p.arrow(wave.base, b, 0, head, head * 0.7);
-      if (g.label) offsetLabel(p, {text: g.label, dx: g.dx, dy: g.dy, fontSize: g.fontSize}, wave.mid, fs);
+      if (g.label)
+        p.label(g, "label", () =>
+          offsetLabel(p, {text: g.label!, dx: g.dx, dy: g.dy, fontSize: g.fontSize}, wave.mid, fs),
+        );
     }
   }
   drawTracks(false);

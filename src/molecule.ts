@@ -1,3 +1,4 @@
+import {bindText} from "./text-source.js";
 import {annotatedGroup} from "./diagram.js";
 import type {GroupMark, Mark} from "vega";
 import type {MoleculeMark, StructuralFormula} from "./chemistry-types.js";
@@ -53,6 +54,7 @@ function singleMolecule(mark: MoleculeMark & StructuralFormula): GroupMark {
     const size = mark.caption.fontSize ?? fontSize, bottom = Math.max(...atoms.map(a => a.y));
     marks.push({type:"text", encode:{update:{x:value(0), y:value(bottom + fontSize*.5 + (mark.caption.gap ?? size*.45)),
       text:value(mark.caption.text), align:value("center"), baseline:value("top"), fontSize:value(size)}}});
+    bindText(marks,marks.length-1,mark.caption);
   }
   return {type:"group", ...(mark.name && {name:mark.name}), encode:{update:{x:value(mark.x),y:value(mark.y)}},
     data:[{name:"nodes",values:atoms},{name:"bonds",values:bonds},...(mark.lewis?[{name:"pairs",values:dots}]:[])], marks};

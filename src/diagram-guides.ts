@@ -1,3 +1,4 @@
+import {withTextOrigin} from "./text-source.js";
 import type {RadialGradient} from "vega";
 import type {DiagramPoint, DiagramGuide, DiagramAngleGuide} from "./diagram-types.js";
 import type {DiagramPainter} from "./diagram.js";
@@ -34,7 +35,10 @@ export function diagramGuide(
       p,
       a,
       b,
-      {...g, baseline: g.baseline ?? (g.axis === "y" ? Math.min(a.x, b.x) - size * 2 : Math.max(a.y, b.y) + size * 2)},
+      withTextOrigin(g, {
+        ...g,
+        baseline: g.baseline ?? (g.axis === "y" ? Math.min(a.x, b.x) - size * 2 : Math.max(a.y, b.y) + size * 2),
+      }),
       size,
     );
     return;
@@ -59,7 +63,7 @@ export function diagramGuide(
     const fs = g.fontSize ?? size;
     const w = printLabelWidth(g.label, fs);
     p.rect(x + u + (g.dx ?? 0) - w / 2 - 2, y + v + (g.dy ?? 0) - fs * 0.45, w + 4, fs * 0.9, 0, "white");
-    diagramText(p, x + u + (g.dx ?? 0), y + v + (g.dy ?? 0), g.label, fs);
+    p.label(g, "label", () => diagramText(p, x + u + (g.dx ?? 0), y + v + (g.dy ?? 0), g.label!, fs));
   }
 }
 
@@ -70,6 +74,7 @@ export function diagramAngle(
   from: DiagramPoint,
   to: DiagramPoint,
   size: number,
+  source?: {owner: object; key: string},
 ) {
   const {x, y} = origin,
     r = g.radius;
@@ -89,8 +94,10 @@ export function diagramAngle(
     const text = g.label === "auto" ? Number(Math.abs(sweep).toFixed(1)) + "°" : g.label;
     const x = mid.x + (g.dx ?? 0),
       y = mid.y + (g.dy ?? 0);
-    if (g.haloWidth) p.text(x, y, text, {fontSize: fs, haloWidth: g.haloWidth});
-    else diagramText(p, x, y, text, fs);
+    p.label(source?.owner ?? g, source?.key ?? "label", () => {
+      if (g.haloWidth) p.text(x, y, text, {fontSize: fs, haloWidth: g.haloWidth});
+      else diagramText(p, x, y, text, fs);
+    });
   }
 }
 

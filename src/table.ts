@@ -1,3 +1,4 @@
+import {bindText} from "./text-source.js";
 import {splitAccessPath, type Data, type EncodeEntry, type GroupMark, type Mark, type TextMark} from "vega";
 import type {TableMark, TableStyle} from "./table-types.js";
 import {compileFraction} from "./fraction.js";
@@ -116,6 +117,9 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
         answers.push(compileFraction({type: "fraction", align: "center", x: x + w/2 + dx, y: y + h/2 + dy,
           numerator: String(cell.fraction[0]), denominator: String(cell.fraction[1]), fontSize, font,
           padding: fontSize * .35, strokeWidth: mark.strokeWidth}, allocate, plotBounds()));
+        const fraction=answers.at(-1) as GroupMark;
+        const grid=fraction.marks![0] as GroupMark;
+        grid.marks!.forEach((operand,i)=>bindText((operand as GroupMark).marks!,0,cell.fraction,i));
       }
       if ("answerLine" in cell && cell.answerLine) {
         const opt = cell.answerLine === true ? {} : cell.answerLine;

@@ -1,3 +1,4 @@
+import {bindText} from "./text-source.js";
 import {annotatedGroup} from "./diagram.js";
 import {DiagramPainter} from "./diagram.js";
 import {ringPoint,ringSlots,shellLayout} from "./chemistry-geometry.js";
@@ -75,6 +76,7 @@ function singleShell(mark: ElectronShellMark & ShellAtom, captionEdge?: number):
     marks.push({type:"text",name:"label",encode:{update:{
       x:value(0), y:value(y), text:value(mark.label.text), align:value("center"), baseline:value("top"),fontSize:value(size)
     }}});
+    bindText(marks, marks.length-1, mark.label);
     if (charge && mark.label.charge !== false) marks.push({type:"text",from:{data:"label"},encode:{update:{
       x:{field:"bounds.x2"}, y:value(y-size*.18), text:value(chargeText), baseline:value("top"),
       font:value("kice:math"),fontSize:value(size*.72)

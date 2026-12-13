@@ -1,3 +1,5 @@
+import { labelRecorder, textElements, type LabelMap } from './text-bindings'
+import type { TextSources } from '../src/text-source'
 import type { FigureMark } from '../src/types'
 import { loader, parse, View } from 'vega'
 import DOMPurify from 'dompurify'
@@ -10,6 +12,7 @@ type GroupItem = { items: Scene[]; context?: { scales: Record<string, { value: S
 export type Scale = ((n: number) => number) & { invert?: (n: number) => number }
 export type Drawing = {
   svg: string
+  text?: LabelMap
   width: number
   height: number
   scales: Map<string, Scale>
@@ -25,6 +28,8 @@ function annotate(
   doc: Document,
   sources: MarkSources,
   scales: Drawing['scales'],
+  labels: ReturnType<typeof labelRecorder>,
+  lowered = '',
   id = '',
   path = 'marks',
 ) {
@@ -38,16 +43,20 @@ function annotate(
     if (!scene) return
     const key = child(id, index)
     scene.name = `${scene.name ?? ''} kice-layer-${key}`.trim()
+    const location = child(lowered, i)
     if (scope.marks[index].type === 'group') {
-      for (const item of scene.items) annotate(item, doc, sources, scales, key, `${path}[${index}].marks`)
-    }
+      for (const item of scene.items)
+        annotate(item, doc, sources, scales, labels, location, key, `${path}[${index}].marks`)
+    } else labels.attach(scene, key, location)
   })
 }
 
 export async function draw(doc: Document): Promise<Drawing> {
   const sources: MarkSources = new Map(),
     scales: Drawing['scales'] = new Map()
-  const spec = compileFigureInput(doc, sources)
+  const origins: TextSources = new Map()
+  const spec = compileFigureInput(doc, sources, origins)
+  const labels = labelRecorder(doc, origins)
   const local = loader()
   local.sanitize = async (uri) => {
     if (!/^data:image\/(png|jpeg|webp);base64,/i.test(uri)) throw Error('내장 이미지 형식만 지원합니다.')
@@ -65,7 +74,7 @@ export async function draw(doc: Document): Promise<Drawing> {
     await view.runAsync()
     if (failure) throw failure
     const root = (view.scenegraph() as unknown as { root: Scene }).root
-    annotate(root.items[0], doc, sources, scales)
+    annotate(root.items[0], doc, sources, scales, labels)
     const output = applyTypography(await renderPrintView(view, spec), spec)
     if (failure) throw failure
     const svg = DOMPurify.sanitize(output, {
@@ -77,6 +86,7 @@ export async function draw(doc: Document): Promise<Drawing> {
     const size = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)
     return {
       svg,
+      text: labels.bindings,
       width: Number(size?.[1] ?? doc.page?.width),
       height: Number(size?.[2] ?? doc.page?.height),
       scales,
@@ -86,9 +96,10 @@ export async function draw(doc: Document): Promise<Drawing> {
   }
 }
 
-export function drawingElement(svg: string, hidden: Set<string>) {
+export function drawingElement(svg: string, hidden: Set<string>, text?: LabelMap) {
   const wrapper = document.createElement('div')
   wrapper.innerHTML = svg
+  textElements(wrapper, text)
   for (const el of wrapper.querySelectorAll('g[class*="kice-layer-"]')) {
     const tag = Array.from(el.classList).find((c) => /^kice-layer-\d+(\.\d+)*$/.test(c))
     if (!tag) continue

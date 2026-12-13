@@ -1,3 +1,4 @@
+import {withTextOrigin} from "./text-source.js";
 import {DiagramPainter} from "./diagram.js";
 import {offsetLabel} from "./diagram-label.js";
 import {offsetPoint} from "./diagram-vector.js";
@@ -22,7 +23,7 @@ export function inductionLoop(m: InductionLoopMark) {
         for (const q of [start, end]) p.path(polyline(offsetPoint(q, normal, -ext), offsetPoint(q, normal, ext)), w);
         dimensionArrow(p, start, end, length, d.label, fs, w, h);
       }
-      offsetLabel(p, d.curved && d.label ? {haloWidth: 5, ...d.label} : d.label, mid, fs);
+      offsetLabel(p, d.curved && d.label ? withTextOrigin(d.label, {haloWidth: 5, ...d.label}) : d.label, mid, fs);
     }
     p.path(outline, p.strokeWidth, undefined, "black", undefined, pose.dash);
     if (m.coreWidth) p.path(outline, m.coreWidth, undefined, m.fill ?? "white", undefined, pose.dash);
@@ -31,7 +32,7 @@ export function inductionLoop(m: InductionLoopMark) {
       const {spec: s, d, divider, name, anchor} = sensor;
       p.path(d, 1.26, "white", "black", undefined, pose.dash);
       p.path(divider, 1.26, undefined, "black", undefined, pose.dash);
-      p.text(name.x, name.y, s.text, {fontSize: fs});
+      p.text(name.x, name.y, s.text, {fontSize: fs}, s);
       if (!pose.dash) offsetLabel(p, s.label, anchor, fs, 0, -fs * 1.4);
     }
     if (marker && pose.marker) {

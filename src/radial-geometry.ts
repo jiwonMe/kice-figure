@@ -1,3 +1,4 @@
+import {withTextOrigin} from "./text-source.js";
 import {degrees, rad} from "./orbit-geometry.js";
 import type {RadialDiagramMark, RadialSlice, CycleArrows} from "./radial-types.js";
 import {xy} from "./projected.js";
@@ -26,7 +27,10 @@ export function radialText(s: RadialSlice, total: number): OffsetLabel | undefin
   const label = s.label;
   if (!label?.percent) return label;
   const percent = "(" + Number(((s.value / total) * 100).toFixed(1)) + "%)";
-  return {...label, text: label.text + (label.text && label.percent === "below" ? "\n" : "") + percent};
+  return withTextOrigin(label, {
+    ...label,
+    text: label.text + (label.text && label.percent === "below" ? "\n" : "") + percent,
+  });
 }
 function cycleRibbon(cycle: CycleArrows, r: number, begin: number, sweep: number) {
   const sign = cycle.reverse ? -1 : 1,

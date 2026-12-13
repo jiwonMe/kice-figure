@@ -128,15 +128,15 @@ export function pedigree(mark: PedigreeMark) {
     const y = mark.generations[m.generation];
     if (m.symbol) {
       drawSymbol(p, symbols.get(m.symbol)!, m.x, y, size, gray);
-      p.text(m.x, y + size / 2 + (mark.labelGap ?? fontSize * 0.6), m.label, {fontSize});
+      p.text(m.x, y + size / 2 + (mark.labelGap ?? fontSize * 0.6), m.label, {fontSize}, m, "label");
     } else {
       // Keep an unknown person's sex and phenotype unspecified.
       const code = m.label.codePointAt(0)!;
       p.circle(m.x, y, fontSize * 0.57, 0, "white");
       if (m.label.length === 1 && code >= 0x24d0 && code <= 0x24e9) {
         p.circle(m.x, y, fontSize * 0.45, p.strokeWidth * 0.88, "white");
-        p.text(m.x, y - fontSize * 0.07, String.fromCharCode(97 + code - 0x24d0), {fontSize});
-      } else p.text(m.x, y, m.label, {fontSize});
+        p.text(m.x, y - fontSize * 0.07, String.fromCharCode(97 + code - 0x24d0), {fontSize}, m, "label");
+      } else p.text(m.x, y, m.label, {fontSize}, m, "label");
     }
   }
   if (mark.legend) {
@@ -152,7 +152,7 @@ export function pedigree(mark: PedigreeMark) {
       .filter((s) => s.title)
       .forEach((s, i) => {
         drawSymbol(p, s, x, y + i * rowHeight, key, gray);
-        p.text(x + key / 2 + gap, y + i * rowHeight, s.title, {fontSize: fs, align: "left"});
+        p.text(x + key / 2 + gap, y + i * rowHeight, s.title, {fontSize: fs, align: "left"}, s, "title");
       });
   }
   p.annotate(mark.annotations, 1);

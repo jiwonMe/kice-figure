@@ -37,10 +37,16 @@ export function fringePattern(m: FringePatternMark) {
     p.circle(b.x, b.y, t.dot ?? fs * 0.16, 0, t.fill ?? "black");
     const label = t.label;
     if (t.halo && label)
-      p.text(b.x + (label.dx ?? 0), b.y + (label.dy ?? -fs * 0.78), label.text, {
-        fontSize: label.fontSize ?? fs,
-        haloWidth: t.halo,
-      });
+      p.text(
+        b.x + (label.dx ?? 0),
+        b.y + (label.dy ?? -fs * 0.78),
+        label.text,
+        {
+          fontSize: label.fontSize ?? fs,
+          haloWidth: t.halo,
+        },
+        label,
+      );
     else offsetLabel(p, label, b, fs, 0, -fs * 0.78);
   }
   offsetLabel(p, m.title, center, fs, 0, -m.height / 2 - fs * 0.7);

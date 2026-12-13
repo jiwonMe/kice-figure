@@ -1,10 +1,11 @@
+import {withTextOrigin} from "./text-source.js";
 import type {DiagramPoint} from "./diagram-types.js";
 import type {EnergyCarrier, EnergyLevel, EnergyLevelsMark, EnergyTransition} from "./energy-types.js";
 import {between, directionOf, offsetPoint} from "./diagram-vector.js";
 export {arcPosition} from "./orbit-geometry.js";
 
 export function energyState(l: EnergyLevel) {
-  return l.state ?? (l.n ? {text: "*n*=" + l.n} : undefined);
+  return l.state ?? (l.n ? withTextOrigin(l, {text: "*n*=" + l.n}, "state") : undefined);
 }
 export function levelRange(m: EnergyLevelsMark, i: number) {
   const {levels, height} = m,

@@ -44,6 +44,7 @@ export function spectrum(m: SpectrumMark) {
             fontSize: label?.fontSize,
           },
           fs,
+          label,
         );
       }
     });
@@ -64,7 +65,7 @@ export function spectrum(m: SpectrumMark) {
         row.kind === "emission" ? "white" : "black",
       ),
     );
-    p.text(u, bottom + fs * 0.57, t.text ?? String(t.at), {fontSize: fs});
+    p.text(u, bottom + fs * 0.57, t.text ?? String(t.at), {fontSize: fs}, t);
   }
   offsetLabel(p, m.title, {x: width / 2, y: bottom}, fs, 0, fs * (m.ticks ? 1.74 : 0.8));
   p.annotate(m.annotations, 1);

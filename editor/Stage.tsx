@@ -1,3 +1,5 @@
+import { flushSync } from 'react-dom'
+import { InlineText, textAt, textOfLayer, type TextHit } from './InlineText'
 import type { SelectionTools } from './useSelection'
 import { layerMotion, snapLayerMotion } from '../src/layer-geometry'
 import {
@@ -126,6 +128,8 @@ export function Stage({
   const [readout, setReadout] = useState<DragReadout>()
   const [activeHandle, setActiveHandle] = useState<number>()
   const [selection, show] = useState<ReturnType<typeof gizmo>>({ boxes: [], handles: [] })
+  const [editing, write] = useState<TextHit>()
+  const newText = useRef<number | undefined>(undefined)
   const [sweep, paintSweep] = useState<Marquee>()
   const bulk = t.ids.length > 1
   const [draft, sketch] = useState<number[]>()
@@ -151,7 +155,10 @@ export function Stage({
   })
   const circuitSelected = node(doc, id)?.type === 'circuit'
   const displayed = wire.sample ?? drawing.svg
-  const svg = useMemo(() => drawingElement(displayed, hidden), [displayed, hidden])
+  const svg = useMemo(
+    () => drawingElement(displayed, hidden, wire.sample ? undefined : drawing.text),
+    [displayed, hidden, wire.sample, drawing.text],
+  )
   function reset() {
     setZoom(null)
     move({ x: 0, y: 0 })
@@ -172,6 +179,46 @@ export function Stage({
     layer.current!.replaceChildren(svg)
   }, [svg])
   useLayoutEffect(() => positionMaps(svg, drawing.positions), [svg, drawing.positions])
+  const typing = editing?.source === svg && !preview ? editing : undefined
+  function beginText(hit: TextHit) {
+    if (!hit.target.isConnected || hit.source !== svg) return
+    cancelGesture()
+    if (id !== hit.binding.id || t.multi || focusWire || tool !== 'select') select(hit.binding.id)
+    write(hit)
+  }
+  function doubleClick(e: React.MouseEvent<HTMLDivElement>) {
+    if (
+      typing ||
+      tool !== 'select' ||
+      space ||
+      preview ||
+      e.button !== 0 ||
+      (e.target as Element).closest('button,[data-slot]')
+    )
+      return
+    const hit = textAt(svg, drawing.text, e.clientX, e.clientY)
+    if (hit) {
+      e.preventDefault()
+      beginText(hit)
+      return
+    }
+    const raw = underPointer(svg, e.clientX, e.clientY)[0]
+    if (raw && id && raw.startsWith(id + '.'))
+      select(
+        raw
+          .split('.')
+          .slice(0, id.split('.').length + 1)
+          .join('.'),
+      )
+  }
+  useLayoutEffect(() => {
+    if (editing && editing.source !== svg) write(undefined)
+    if (newText.current === undefined || newText.current !== (doc.marks?.length ?? 0) - 1) return
+    const i = newText.current
+    newText.current = undefined
+    const hit = textOfLayer(svg, drawing.text, String(i))
+    if (hit) write(hit)
+  }, [doc, svg, drawing.text, editing])
   const liveMap = useMemo(() => {
     const m = node(doc, id)
     if (m?.type === 'worldMap' || m?.type === 'koreaMap') return mapPreview(svg, id, m as MapMark)
@@ -191,7 +238,7 @@ export function Stage({
   useEffect(() => {
     const wheel = (e: WheelEvent) => {
       e.preventDefault()
-      if (gesture.current || wire.isOpen) return
+      if (gesture.current || wire.isOpen || typing) return
       const rect = host.current!.getBoundingClientRect()
       magnify(
         Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)),
@@ -200,6 +247,32 @@ export function Stage({
       )
     }
     const key = (e: KeyboardEvent) => {
+      if (typing) return
+      if (
+        e.type === 'keydown' &&
+        !e.repeat &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.shiftKey &&
+        !e.altKey &&
+        !gesture.current &&
+        !preview &&
+        !t.multi &&
+        tool === 'select' &&
+        (e.key === 'F2' || e.key === 'Enter') &&
+        id &&
+        ['text', 'verticalText'].includes(node(doc, id)?.type) &&
+        !(e.target as Element).closest('input,textarea,[role=dialog],[role=menu],[contenteditable=true]') &&
+        (e.key === 'F2' || !(e.target as Element).closest('button,[role=button]')) &&
+        !document.querySelector('[role=menu],[role=dialog]')
+      ) {
+        const hit = textOfLayer(svg, drawing.text, id)
+        if (hit) {
+          e.preventDefault()
+          beginText(hit)
+          return
+        }
+      }
       if (gesture.current && e.key === 'Escape' && gesture.current.cancel) {
         cancelGesture()
         e.preventDefault()
@@ -315,7 +388,7 @@ export function Stage({
     }
   }
   function context(e: React.MouseEvent<HTMLDivElement>) {
-    if (preview || (e.target as Element).closest('button,[data-slot]')) return
+    if (preview || typing || (e.target as Element).closest('button,[data-slot]')) return
     const el = e.target as Element
     // Chromium on macOS also sends contextmenu for Control + primary press.
     // The initiating pointerdown has already handled deep selection.
@@ -325,6 +398,14 @@ export function Stage({
     }
     const key = el.closest('[data-handle]')?.getAttribute('data-handle')
     const h = key ? selection.handles[+key] : undefined
+    const text = tool === 'select' ? textAt(svg, drawing.text, e.clientX, e.clientY) : undefined
+    if (text) {
+      const under = underPointer(svg, e.clientX, e.clientY)
+      t.context(e, t.ids.includes(text.binding.id) ? undefined : { id: text.binding.id }, under, () =>
+        beginText(text),
+      )
+      return
+    }
     if (!bulk && !h?.focus) wire.context(e)
     if (e.defaultPrevented || tool !== 'select') return
     const under = underPointer(svg, e.clientX, e.clientY)
@@ -341,6 +422,7 @@ export function Stage({
   }
   function start(e: PointerEvent<HTMLDivElement>) {
     if (
+      typing ||
       gesture.current ||
       wire.isOpen ||
       !e.isPrimary ||
@@ -381,6 +463,13 @@ export function Stage({
       return
     }
     if (tool !== 'select') {
+      if (tool === 'text') {
+        const hit = textAt(svg, drawing.text, x, y)
+        if (hit) {
+          beginText(hit)
+          return
+        }
+      }
       if (!svg.contains(el)) return
       const r = svg.getBoundingClientRect()
       const a = round((x - r.x) / z),
@@ -391,6 +480,7 @@ export function Stage({
         move: (dx, dy) => sketch([a, b, dx, dy]),
         finish: (dx, dy) => {
           sketch(undefined)
+          if (tool === 'text') newText.current = doc.marks?.length ?? 0
           add(primitive(tool, a, b, dx, dy))
         },
       }
@@ -585,7 +675,9 @@ export function Stage({
         move: (dx, dy, e) => {
           if (extend && !moved && Math.hypot(dx, dy) * z < 4) return
           if (delayed) {
-            t.select(stepPick())
+            // Shift distinguishes a click from a constrained drag. Publish
+            // its target before the first change captures the undo frame.
+            flushSync(() => t.select(stepPick()))
             delayed = false
           }
           // A wire click targets just the span. Dragging still moves the circuit.
@@ -639,6 +731,7 @@ export function Stage({
       ref={host}
       className={'stage ' + (grid && !preview ? 'dots' : '')}
       onPointerDown={start}
+      onDoubleClick={doubleClick}
       onContextMenu={context}
       onPointerMove={(e) => track(e)}
       onPointerUp={(e) => track(e, true)}
@@ -670,7 +763,8 @@ export function Stage({
         {!preview && tool === 'select' && !space && !doc.marks?.length && w >= 240 && h >= 128 && (
           <QuickInsert insert={insert} more={more} />
         )}
-        {!preview && (
+        {typing && <InlineText hit={typing} doc={doc} update={batchUpdate} close={() => write(undefined)} />}
+        {!preview && !typing && (
           <svg ref={guides} className="gizmo" width={w} height={h}>
             {tool === 'select' && (
               <SelectionOverlay

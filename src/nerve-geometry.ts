@@ -1,3 +1,4 @@
+import {withTextOrigin} from "./text-source.js";
 import type {NerveDiagramMark, FiberAnchor, FiberFeature} from "./nerve-types.js";
 import type {DiagramPoint} from "./diagram-types.js";
 import {cellSymbol, terminalSymbol} from "./nerve-symbol.js";
@@ -65,7 +66,10 @@ export function nerveLayout(m: NerveDiagramMark) {
       b = spec.to ? row(spec.to).y : bottom;
     const start = point(spec.id, Math.min(a, b) - (spec.above ?? fs * 0.64));
     const end = point(spec.id, Math.max(a, b) + (spec.below ?? fs * 0.64));
-    const display = spec.value?.text === "auto" ? {...spec.value, text: String(+spec.at.toFixed(4))} : spec.value;
+    const display =
+      spec.value?.text === "auto"
+        ? withTextOrigin(spec.value, {...spec.value, text: String(+spec.at.toFixed(4))})
+        : spec.value;
     return {spec, start, end, display, tick: r ? point(spec.id, r.y) : undefined};
   });
   const xs = sites.map((q) => q.start.x);

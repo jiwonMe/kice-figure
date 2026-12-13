@@ -1,3 +1,4 @@
+import {bindTextItem} from "./text-source.js";
 import {DiagramPainter} from "./diagram.js";
 import {offsetLabel} from "./diagram-label.js";
 import type {Data, GroupMark, Mark} from "vega";
@@ -96,6 +97,7 @@ export function setDiagram(mark: SetDiagramMark, allocate: (purpose: string) => 
   const names = new Set(sets.map(s => s.name));
   if (names.size !== sets.length) throw new TypeError("setDiagram set names must be distinct");
   const details = new DiagramPainter(mark.strokeWidth ?? 1.2);
+  const printed: DiagramRegion[] = [];
   const marks: Mark[] = [], labels: {x:number;y:number;text:string}[] = [];
   const path = (d: string, width: number): Mark => ({type:"path", encode:{update:{
     path:{value:d}, stroke:{value:"black"}, strokeWidth:{value:width}, fill:{value:null}
@@ -116,7 +118,7 @@ export function setDiagram(mark: SetDiagramMark, allocate: (purpose: string) => 
     if (region.label || region.notes?.length) {
       const p = regionAnchor(sets, region);
       if (!p) return;
-      if (region.label) labels.push({...p, text:region.label});
+      if (region.label) { printed.push(region); labels.push({...p, text:region.label}); }
       for (const note of region.notes ?? []) offsetLabel(details,note,p,fontSize);
     }
   }
@@ -126,28 +128,31 @@ export function setDiagram(mark: SetDiagramMark, allocate: (purpose: string) => 
     marks.push(path(`M${x-rx},${y}${arc}${2*rx},0${arc}${-2*rx},0Z`, mark.strokeWidth ?? 1.2));
   }
   const data: Data[] = [];
-  function centeredLabels(rows: typeof labels, size: number, padding: number, horizontalPadding = padding) {
+  function centeredLabels(rows: typeof labels, owners: object[], field:string, size: number, padding: number, horizontalPadding = padding) {
     const table = allocate("entries"), text = allocate("labels");
     data.push({name:table, values:rows});
     marks.push({type:"text", name:text, from:{data:table}, zindex:2, encode:{update:{
       x:{field:"x"}, y:{field:"y"}, text:{field:"text"}, baseline:{value:"middle"}, align:{value:"center"}, fontSize:{value:size}
     }}});
+    const layer=marks.at(-1)!;
+    owners.forEach((owner,i)=>bindTextItem(layer,i,owner,field));
     if (padding) marks.push({type:"rect", from:{data:text}, zindex:1, interactive:false, encode:{update:{
       x:{field:"bounds.x1",offset:-horizontalPadding}, x2:{field:"bounds.x2",offset:horizontalPadding},
       y:{field:"bounds.y1",offset:-padding}, y2:{field:"bounds.y2",offset:padding}, fill:{signal:"background || 'white'"}
     }}});
   }
-  centeredLabels(labels, fontSize, labelPadding);
+  centeredLabels(labels,printed,"label",fontSize,labelPadding);
   const titles = mark.titles;
   if (titles) centeredLabels(sets.map(s => ({
     text:s.name, ...setTitlePosition(s, titles.dy)
-  })), titles.fontSize ?? fontSize, titles.padding ?? 2);
+  })), sets,"name",titles.fontSize ?? fontSize,titles.padding ?? 2);
   if (mark.legend) {
     const {x, y, width, fontSize:size = fontSize, rowHeight = size*1.4, firstBaseline = size*1.8,
       inset = size*.65, bottomPadding = size*.7, titleSize = size, title = "〈범 례〉"} = mark.legend;
     const columns = mark.legend.columns;
     const infer = mark.legend.membershipLabels;
-    const rows = regions.filter(r => r.description !== undefined || (infer && r.label)).map((r,i) => ({
+    const legendRegions=regions.filter(r => r.description !== undefined || (infer && r.label));
+    const rows = legendRegions.map((r,i) => ({
       label: r.label ?? "", separator: r.label ? ":" : "", description: r.description ?? membershipDescription(r.members, sets.length), y: y + firstBaseline + i * rowHeight
     }));
     const rowsName = allocate("legendRows");
@@ -158,7 +163,7 @@ export function setDiagram(mark: SetDiagramMark, allocate: (purpose: string) => 
     // The CJK angle brackets on the standard header have wide side bearings.
     // Bring the knockout inside their advance so the box meets the printed glyphs.
     const titlePadding = mark.legend.titlePadding ?? (title === "〈범 례〉" ? -0.38 * titleSize : 2);
-    centeredLabels([{x:x+width/2,y,text:title}],titleSize,2,titlePadding);
+    centeredLabels([{x:x+width/2,y,text:title}],[mark.legend],"title",titleSize,2,titlePadding);
     // A narrow printed column is a minimum offset. Leave room for the widest
     // actual label in this font, including when an author changes the labels.
     let previousColumn: string | undefined;
@@ -175,6 +180,7 @@ export function setDiagram(mark: SetDiagramMark, allocate: (purpose: string) => 
         // The exam aligns the colon with the centre of the adjacent capital.
         ...(field === "separator" && {dy: {value: -size * .125}})
       }}});
+      if(field!=="separator")legendRegions.forEach((r,i)=>bindTextItem(marks.at(-1)!,i,r,field));
       previousColumn = columnName;
     }
   }

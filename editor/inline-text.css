@@ -1,0 +1,90 @@
+.drawing text[data-label-index] {
+  cursor: text;
+}
+.inline-anchor {
+  position: absolute;
+  z-index: 7;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  cursor: text;
+}
+.inline-field {
+  position: absolute;
+  width: max-content;
+  letter-spacing: normal;
+  white-space: pre;
+}
+.inline-field span {
+  display: block;
+  visibility: hidden;
+  position: absolute;
+  pointer-events: none;
+  white-space: pre;
+  tab-size: 4;
+}
+.inline-field textarea {
+  display: block;
+  resize: none;
+  overflow: hidden;
+  min-width: 8px;
+  min-height: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  letter-spacing: inherit;
+  tab-size: 4;
+  background: transparent;
+  white-space: pre;
+  caret-color: #0d99ff;
+  border: 0;
+  padding: 0;
+  outline: 1.5px solid #0d99ff;
+  outline-offset: 2px;
+  border-radius: 0;
+}
+.inline-field textarea::selection {
+  color: inherit;
+  background: #0d99ff4d;
+}
+.inline-field textarea[aria-invalid='true'] {
+  outline-color: #f24822;
+}
+.inline-tip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 5px;
+  color: white;
+  font-size: 11px;
+  line-height: 16px;
+  background: #262626;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 3px 9px #0003;
+  opacity: 0;
+  animation: inline-fade 3s 0.4s forwards;
+}
+.inline-tip span {
+  width: 1px;
+  height: 10px;
+  background: #ffffff45;
+}
+.inline-tip.invalid {
+  opacity: 1;
+  background: #c5371d;
+  animation: none;
+}
+@keyframes inline-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  86% {
+    opacity: 1;
+  }
+}

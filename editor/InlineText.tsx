@@ -1,0 +1,280 @@
+import { replaceSets } from '../src/venn-edit'
+import type { SetDiagramMark } from '../src/types'
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { assertFigureSchema } from '../src/validate'
+import { apply, at, markPath, node, type Change, type Document, type Update } from './model'
+import type { LabelBinding, LabelMap } from './text-bindings'
+import './inline-text.css'
+
+export type TextHit = { key: number; binding: LabelBinding; source: SVGSVGElement; target: SVGTextElement }
+
+function shown(element: SVGElement) {
+  return (
+    !element.closest('[display="none"],[visibility="hidden"],[opacity="0"]') && element.getClientRects().length > 0
+  )
+}
+export function textAt(
+  svg: SVGSVGElement,
+  bindings: LabelMap | undefined,
+  x: number,
+  y: number,
+): TextHit | undefined {
+  if (!bindings?.labels.length) return
+  // A selected object's handles sit above the original type. Test through
+  // those handles, keeping the underlying text in SVG paint order.
+  for (const el of document.elementsFromPoint(x, y)) {
+    if (!svg.contains(el)) continue
+    const raw = el.closest('[data-label-index]')?.getAttribute('data-label-index')
+    if (raw == null || !bindings.labels[+raw]) continue
+    const t =
+      el.closest('text') ?? svg.querySelector<SVGTextElement>('text[data-label-index="' + Number(raw) + '"]')
+    if (t) return { key: +raw, binding: bindings.labels[+raw], source: svg, target: t }
+  }
+  // Vega may disable pointer events for a non-interactive print group.
+  const texts = svg.querySelectorAll<SVGTextElement>('text[data-label-index]')
+  for (let i = texts.length - 1; i >= 0; i--) {
+    const t = texts[i],
+      box = t.getBoundingClientRect()
+    if (x < box.left - 2 || x > box.right + 2 || y < box.top - 2 || y > box.bottom + 2 || !shown(t)) continue
+    const transform = t.getScreenCTM()
+    if (!transform) continue
+    const p = new DOMPoint(x, y).matrixTransform(transform.inverse()),
+      bounds = t.getBBox()
+    if (
+      p.x < bounds.x - 2 ||
+      p.x > bounds.x + bounds.width + 2 ||
+      p.y < bounds.y - 2 ||
+      p.y > bounds.y + bounds.height + 2
+    )
+      continue
+    const key = Number(t.dataset.labelIndex)
+    if (bindings.labels[key]) return { key, binding: bindings.labels[key], source: svg, target: t }
+  }
+}
+
+export function textOfLayer(svg: SVGSVGElement, bindings: LabelMap | undefined, id: string) {
+  if (!bindings) return
+  const key = bindings.labels.findIndex((q) => q.id === id)
+  if (key < 0) return
+  const target = svg.querySelector<SVGTextElement>('text[data-label-index="' + key + '"]')
+  if (target && shown(target)) return { key, binding: bindings.labels[key], source: svg, target }
+}
+
+function dimensions(hit: TextHit, doc: Document) {
+  const { key, binding, source, target } = hit
+  const fragments = Array.from(
+    source.querySelectorAll<SVGGraphicsElement>('[data-label-index="' + key + '"]'),
+  ).filter(shown)
+  const svg = source.getBoundingClientRect(),
+    t = target.getScreenCTM()!
+  const angle = Math.atan2(t.b, t.a),
+    scale = Math.hypot(t.a, t.b)
+  const u = Math.cos(angle),
+    v = Math.sin(angle)
+  let left = Infinity,
+    right = -Infinity,
+    top = Infinity,
+    bottom = -Infinity
+  const text = fragments.filter((q) => q.tagName === 'text')
+  for (const item of text) {
+    const r = item.getBBox(),
+      m = item.getScreenCTM()!
+    for (const a of [r.x, r.x + r.width])
+      for (const b of [r.y, r.y + r.height]) {
+        const p = new DOMPoint(a, b).matrixTransform(m)
+        const x = p.x - svg.left,
+          y = p.y - svg.top
+        const dx = u * x + v * y,
+          dy = -v * x + u * y
+        left = Math.min(left, dx)
+        right = Math.max(right, dx)
+        top = Math.min(top, dy)
+        bottom = Math.max(bottom, dy)
+      }
+  }
+  const style = getComputedStyle(target),
+    anchor = text.length === 1 ? style.textAnchor : 'middle'
+  const ratio = anchor === 'start' ? 0 : anchor === 'end' ? 1 : 0.5
+  const cx = left + ratio * (right - left),
+    cy = (top + bottom) / 2
+  const owner = at(doc, binding.path.slice(0, -1))
+  const fs = Math.max(12, parseFloat(style.fontSize) * scale)
+  const leading = Number(owner?.leading ?? owner?.lineHeight)
+  return {
+    fragments,
+    x: cx * u - cy * v,
+    y: cx * v + cy * u,
+    angle,
+    ratio,
+    fs,
+    minWidth: right - left,
+    family: style.fontFamily,
+    fontWeight: style.fontWeight,
+    fontStyle: style.fontStyle,
+    fill: style.fill,
+    lineHeight: leading > 0 ? Math.max(fs, leading * scale) : fs * 1.24,
+  }
+}
+
+function edits(doc: Document, { id, path }: LabelBinding, raw: string) {
+  const original: unknown = at(doc, path)
+  const value = Array.isArray(original)
+    ? raw.split('\n')
+    : typeof original === 'number' && raw.trim() !== '' && Number.isFinite(Number(raw))
+      ? Number(raw)
+      : raw
+  const changes: Change[] = [[path, value]]
+  const m = node(doc, id)
+  if (m.type === 'setDiagram' && path.at(-3) === 'sets' && path.at(-1) === 'name') {
+    const mark = m as SetDiagramMark
+    const sets = mark.sets.map((s, i) => (i === path.at(-2) ? { ...s, name: raw } : s))
+    return [[markPath(id), replaceSets(mark, sets)]] as Change[]
+  }
+  if (path.at(-1) === 'value' && path.at(-2) === 'text' && raw.includes('\n') && !Array.isArray(original)) {
+    const phase = path.slice(0, -2)
+    if (!at(doc, phase).lineBreak) changes.push([[...phase, 'lineBreak'], { value: '\n' }])
+  }
+  return changes
+}
+
+export function InlineText({
+  hit,
+  doc,
+  update,
+  close,
+}: {
+  hit: TextHit
+  doc: Document
+  update: Update
+  close: () => void
+}) {
+  const [value, change] = useState(hit.binding.value)
+  const [error, warn] = useState('')
+  const [layout] = useState(() => dimensions(hit, doc))
+  const field = useRef<HTMLTextAreaElement>(null),
+    composing = useRef(false),
+    done = useRef(false)
+  const measure = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    const restore = layout.fragments.map((q) => q.style.visibility)
+    for (const q of layout.fragments) q.style.visibility = 'hidden'
+    const input = field.current!
+    input.focus({ preventScroll: true })
+    input.select()
+    return () => {
+      layout.fragments.forEach((q, i) => (q.style.visibility = restore[i]))
+    }
+  }, [layout])
+  useLayoutEffect(() => {
+    const input = field.current!,
+      ruler = measure.current!
+    input.style.width = Math.ceil(Math.max(ruler.offsetWidth + 4, layout.minWidth + 3, layout.fs * 0.85)) + 'px'
+    input.style.height = Math.ceil(layout.lineHeight * value.split('\n').length) + 'px'
+  }, [value, layout])
+  function finish(save: boolean) {
+    if (done.current) return
+    if (save && value !== hit.binding.value) {
+      let changes: Change[]
+      try {
+        changes = edits(doc, hit.binding, value)
+        assertFigureSchema(apply(doc, changes))
+      } catch (e) {
+        warn(
+          e instanceof Error && e.message.startsWith('집합')
+            ? e.message
+            : value.trim()
+              ? '이 라벨의 입력 형식을 확인하세요.'
+              : '비워 둘 수 없는 라벨입니다.',
+        )
+        field.current?.focus({ preventScroll: true })
+        return
+      }
+      update(changes)
+    }
+    done.current = true
+    close()
+  }
+  function keyboard(e: KeyboardEvent<HTMLTextAreaElement>) {
+    e.stopPropagation()
+    if (composing.current || e.nativeEvent.isComposing || e.keyCode === 229) return
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      finish(false)
+    }
+    if (e.key === 'Enter' && (!e.shiftKey || e.metaKey || e.ctrlKey)) {
+      e.preventDefault()
+      finish(true)
+    }
+    if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault()
+      const input = e.currentTarget
+      input.setRangeText('\t', input.selectionStart, input.selectionEnd, 'end')
+      change(input.value)
+    }
+  }
+  const q = layout
+  return (
+    <div
+      className="inline-anchor"
+      style={{ left: q.x, top: q.y, transform: 'rotate(' + q.angle + 'rad)' }}
+      onPointerDown={(e) => e.stopPropagation()}
+      onDoubleClick={(e) => e.stopPropagation()}
+      onContextMenu={(e) => e.stopPropagation()}
+    >
+      <div
+        className="inline-field"
+        style={{
+          transform: 'translate(' + -q.ratio * 100 + '%,-50%)',
+          fontFamily: q.family,
+          fontSize: q.fs,
+          fontWeight: q.fontWeight,
+          fontStyle: q.fontStyle,
+          lineHeight: q.lineHeight + 'px',
+          color: q.fill,
+          textAlign: q.ratio === 0 ? 'left' : q.ratio === 1 ? 'right' : 'center',
+        }}
+      >
+        <span ref={measure} aria-hidden>
+          {value + '\u200b'}
+        </span>
+        <textarea
+          aria-label="라벨 편집"
+          ref={field}
+          rows={1}
+          wrap="off"
+          spellCheck={false}
+          value={value}
+          aria-invalid={!!error}
+          aria-describedby="inline-keys"
+          onChange={(e) => {
+            warn('')
+            change(e.target.value)
+          }}
+          onKeyDown={keyboard}
+          onBlur={() => finish(true)}
+          onCompositionStart={() => (composing.current = true)}
+          onCompositionEnd={(e) => {
+            composing.current = false
+            change(e.currentTarget.value)
+          }}
+        />
+      </div>
+      <div
+        id="inline-keys"
+        className={error ? 'inline-tip invalid' : 'inline-tip'}
+        role={error ? 'alert' : undefined}
+        style={{ top: (q.lineHeight * value.split('\n').length) / 2 + 11 }}
+      >
+        {error || (
+          <>
+            Enter 완료
+            <span />
+            Shift ↵ 줄바꿈
+            <span />
+            Esc 취소
+          </>
+        )}
+      </div>
+    </div>
+  )
+}

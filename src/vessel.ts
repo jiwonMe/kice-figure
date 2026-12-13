@@ -136,7 +136,7 @@ function divider(p: DiagramPainter, v: Vessel, d: VesselDivider, fontSize: numbe
       ty = start.y + dy;
     const pad = Math.min(0.6, (size * 0.38) / Math.max(1, Math.hypot(dx, dy)));
     p.line(start.x, start.y, tx - pad * dx, ty - pad * dy, Math.max(0.65, size * 0.04));
-    p.text(tx, ty, text, {fontSize: size, align: dx < 0 ? "right" : "left"});
+    p.text(tx, ty, text, {fontSize: size, align: dx < 0 ? "right" : "left"}, d.label);
   }
 }
 
@@ -171,7 +171,7 @@ function vessel(p: DiagramPainter, v: Vessel, mark: VesselSystemMark) {
     const tx = cx + (c.dx ?? 0),
       ty = cy + (c.dy ?? 0),
       leading = c.lineHeight ?? mark.lineHeight ?? fs * 1.24;
-    diagramText(p, tx, ty, c.text, fs, leading, c.columnWidth, width * 0.89);
+    p.label(c, "text", () => diagramText(p, tx, ty, c.text!, fs, leading, c.columnWidth, width * 0.89));
     if (c.pour && !across(v) && v.dividers?.[index]?.kind === "surface") {
       const top = ty + (leading * (c.text.split("\n").length - 1)) / 2 + fs * 0.52;
       const bottom = box.y + height - fs * 0.2;
@@ -183,7 +183,7 @@ function vessel(p: DiagramPainter, v: Vessel, mark: VesselSystemMark) {
   outline(p, v);
   if (v.caption) {
     const fs = v.captionSize ?? size;
-    diagramText(p, x + w / 2, y + h + (v.captionGap ?? fs), v.caption, fs);
+    p.label(v, "caption", () => diagramText(p, x + w / 2, y + h + (v.captionGap ?? fs), v.caption!, fs));
   }
 }
 
@@ -270,8 +270,8 @@ function link(p: DiagramPainter, ports: ReturnType<typeof vesselPorts>[number], 
     const offset = gap + (text.split("\n").length - 1) * fs * 0.63;
     diagramText(p, c.x + (vertical ? sign * (gap + fs * 0.45) : 0), c.y + (vertical ? 0 : sign * offset), text, fs);
   };
-  if (l.label) label(l.label, -1);
-  if (l.below) label(l.below, 1);
+  if (l.label) p.label(l, "label", () => label(l.label!, -1));
+  if (l.below) p.label(l, "below", () => label(l.below!, 1));
   for (const note of l.notes ?? []) offsetLabel(p, note, c, fs);
 }
 
@@ -297,7 +297,7 @@ export function vesselSystem(mark: VesselSystemMark) {
       const reach = Math.min(1, half / Math.max(0.01, Math.abs(dx)), h / Math.max(0.01, Math.abs(dy)));
       p.line(x + dx * reach, y + dy * reach, target.x, target.y, Math.max(0.6, size * 0.04));
     }
-    diagramText(p, x, y, text, size);
+    p.label(callout, "text", () => diagramText(p, x, y, text, size));
   }
   p.annotate(mark.annotations, 1);
   return p.group(mark);

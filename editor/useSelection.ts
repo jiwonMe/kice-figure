@@ -53,7 +53,7 @@ type Options = {
   warn: (s: string) => void
   cutWire: (id: string, range: WireRange) => void
 }
-type MenuSite = { x: number; y: number; under: string[] }
+type MenuSite = { x: number; y: number; under: string[]; editText?: () => void }
 
 export function useSelection({ doc, state, hidden, select, save, update, warn, cutWire }: Options) {
   const [menu, open] = useState<MenuSite>()
@@ -76,14 +76,14 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
   const canMove = inside ? handles.length === parts.length : !!layerMotion(doc, ids)
   const canAlign = inside ? canAlignParts(handles) : canMove && ids.length > 1 && !ids.some((id) => hidden.has(id))
 
-  function context(e: MouseEvent, pick: Selection | undefined, under: string[] = []) {
+  function context(e: MouseEvent, pick: Selection | undefined, under: string[] = [], editText?: () => void) {
     if (e.defaultPrevented) return
     e.preventDefault()
     if (pick) select(pick)
     const box = (e.target as Element).getBoundingClientRect()
     const x = e.clientX || box.left + 10,
       y = e.clientY || box.bottom
-    open({ x, y, under })
+    open({ x, y, under, editText })
   }
   function align(mode: Alignment) {
     if (!canAlign) return

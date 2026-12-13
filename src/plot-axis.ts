@@ -1,3 +1,4 @@
+import {bindText} from "./text-source.js";
 import type {Config, Mark, RuleMark} from "vega";
 import {plotValueRef} from "./plot.js";
 import {arrowhead} from "./print-marks.js";
@@ -61,6 +62,7 @@ export function plotAxis(mark: PlotAxisMark, plot: Required<PlotBounds>, config:
         ...(title.font && {font: {value: title.font}}), ...(title.fontSize && {fontSize: {value: title.fontSize}}),
         ...(title.lineHeight && {lineHeight: {value: title.lineHeight}})
       }}});
+    bindText(marks, marks.length-1, title);
   }
   return marks;
 }

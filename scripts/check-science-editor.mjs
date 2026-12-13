@@ -1,0 +1,135 @@
+import {chromium} from "playwright";
+import assert from "node:assert/strict";
+import path from "node:path";
+import fs from "node:fs";
+import selection from "./editor-cases/selection.mjs";
+import structure from "./editor-cases/structure.mjs";
+import fields from "./editor-cases/fields.mjs";
+import optics from "./editor-cases/optics.mjs";
+import mechanics from "./editor-cases/mechanics.mjs";
+import chemistry from "./editor-cases/chemistry.mjs";
+import charts from "./editor-cases/charts.mjs";
+
+const tests = {...selection, ...charts, ...structure, ...fields, ...optics, ...mechanics, ...chemistry};
+const requested = process.argv.slice(2);
+for (const name of requested) assert(Object.hasOwn(tests, name), "Unknown editor test " + name);
+const directory = path.resolve("dist/editor");
+const dir = path.resolve("test-results/science-editor");
+fs.mkdirSync(dir, {recursive: true});
+const browser = await chromium.launch();
+
+// Exercise the built application in isolated documents, including local fonts
+// and the compiled library. No external resources or development server.
+async function check(name) {
+  const page = await browser.newPage({viewport: {width: 1390, height: 935}, acceptDownloads: true});
+  const errors = [];
+  page.setDefaultTimeout(8000);
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.route("**/*", async (route) => {
+    const u = new URL(route.request().url());
+    if (u.hostname === "fonts.googleapis.com") return route.fulfill({contentType: "text/css", body: ""});
+    if (u.hostname !== "figure.test") return route.abort();
+    const file = path.resolve(
+      directory,
+      u.pathname === "/" ? "index.html" : decodeURIComponent(u.pathname.slice(1)),
+    );
+    if (!file.startsWith(directory + path.sep) || !fs.existsSync(file)) return route.abort();
+    await route.fulfill({path: file});
+  });
+  const click = async (text) => page.getByText(text, {exact: true}).first().click();
+  const shot = async (name) => page.screenshot({path: path.join(dir, name + ".png")});
+  const wait = async (ms = 160) => page.waitForTimeout(ms);
+  const attr = (title) => page.locator('[title="' + title + '"]').first();
+  const json = async () => {
+    await attr("JSON 편집").click();
+    const val = JSON.parse(await page.locator("textarea.code").inputValue());
+    await page.keyboard.press("Escape");
+    await wait(240);
+    return val;
+  };
+  const open = async (f, id) => {
+    await page.locator(".filename").click();
+    await page.locator('[aria-label="전체 형식"]').selectOption({label: f});
+    await page.locator(".library .search input").fill(id);
+    await page.locator(".results button").first().click();
+    await page.locator(".library").waitFor({state: "hidden"});
+    await wait();
+  };
+  const insert = async (f) => {
+    await page.locator(".insert-trigger").click();
+    await page.locator(".insert-dialog input").fill(f);
+    await page.locator(".insert-list button").first().click();
+    await wait(310);
+  };
+  const handle = (l) =>
+    page
+      .getByRole("button", {name: l})
+      .first()
+      .locator(".part-outline, .generation-tab > rect, .branch-ridges, .piston-grip > rect, .handle-target")
+      .first();
+  const tap = async (el) => {
+    const b = await el.boundingBox();
+    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+    await wait();
+  };
+  const drag = async (el, dx, dy) => {
+    const b = await el.boundingBox();
+    const x = b.x + b.width / 2,
+      y = b.y + b.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx, y + dy, {steps: 6});
+    await page.mouse.up();
+    await wait(220);
+  };
+
+  const fresh = async () => {
+    await page.reload();
+    await page.locator(".insert-trigger").waitFor();
+  };
+  const get = async () => (await json()).marks[0];
+  const last = async () => (await json()).marks.at(-1);
+  const h = (name, part = ".handle-target") => page.getByRole("button", {name, exact: true}).locator(part).first();
+  const pick = async (label, value) => {
+    await page.locator('select[aria-label="' + label + '"]').selectOption(value);
+    await wait();
+  };
+  try {
+    await page.goto("http://figure.test/");
+    await page.locator(".insert-trigger").waitFor();
+    await tests[name]({
+      page,
+      fresh,
+      wait,
+      click,
+      shot,
+      attr,
+      json,
+      get,
+      last,
+      open,
+      insert,
+      handle,
+      tap,
+      drag,
+      h,
+      pick,
+    });
+    assert.deepEqual(errors, []);
+    console.log("✓ " + name);
+  } catch (e) {
+    console.error("✕ " + name, e, ...errors);
+    process.exitCode = 1;
+    await shot("failure-" + name);
+  } finally {
+    await page.close();
+  }
+}
+try {
+  for (const name of requested.length ? requested : Object.keys(tests)) await check(name);
+} finally {
+  await browser.close();
+}

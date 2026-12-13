@@ -56,9 +56,9 @@ export function symbolLegend(m: SymbolLegendMark) {
       }
     }
     if (separator) p.text(x + separatorAt, y, separator, {fontSize: size});
-    if (e.prefix) p.text(x + indent, y, e.prefix, {align: "left", fontSize: mathSize});
+    if (e.prefix) p.text(x + indent, y, e.prefix, {align: "left", fontSize: mathSize}, e, "prefix");
     lines.forEach((line, i) =>
-      p.text(x + indent + (i === 0 ? prefixWidth : 0), y + i * leading, line, {align: "left", fontSize: size}),
+      p.text(x + indent + (i === 0 ? prefixWidth : 0), y + i * leading, line, {align: "left", fontSize: size}, e),
     );
   }
   p.annotate(m.annotations);

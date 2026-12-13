@@ -1,3 +1,4 @@
+import {withTextOrigin} from "./text-source.js";
 import type {PendulumMark} from "./pendulum-types.js";
 import {pendulumLayout} from "./pendulum-geometry.js";
 import {DiagramPainter} from "./diagram.js";
@@ -32,7 +33,7 @@ export function pendulum(m: PendulumMark) {
     if (measure) {
       const {spec: d, mid} = measure;
       p.path(measure.d, d.strokeWidth ?? 0.92, undefined, "black", undefined, d.dash ?? [4, 2.6]);
-      if (d.label) offsetLabel(p, {haloWidth: 5, ...d.label}, mid, fs);
+      if (d.label) offsetLabel(p, withTextOrigin(d.label, {haloWidth: 5, ...d.label}), mid, fs);
     }
     if (indicator) {
       const {spec: d, mid} = indicator;

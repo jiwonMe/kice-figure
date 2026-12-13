@@ -10,13 +10,16 @@ import {orbitArc, orbitPoint, rad} from "./orbit-geometry.js";
 type Layout = ReturnType<typeof fieldLayout>;
 const xy = ({x, y}: DiagramPoint) => x + "," + y;
 
-function label(p: DiagramPainter, g: FieldLabel, at: DiagramPoint, size: number, dx = 0, dy = 0) {
-  if (!g.label) return;
+function label(p: DiagramPainter, g: FieldLabel, at: DiagramPoint, size: number, dx = 0, dy = 0, fallback?: string) {
+  const value = g.label ?? fallback;
+  if (!value) return;
   const x = at.x + (g.dx ?? dx),
     y = at.y + (g.dy ?? dy),
     fontSize = g.fontSize ?? size;
-  if (g.haloWidth) p.text(x, y, g.label, {fontSize, haloWidth: g.haloWidth});
-  else diagramText(p, x, y, g.label, fontSize);
+  p.label(g, "label", () => {
+    if (g.haloWidth) p.text(x, y, value, {fontSize, haloWidth: g.haloWidth});
+    else diagramText(p, x, y, value, fontSize);
+  });
 }
 
 function axis(p: DiagramPainter, m: FieldDiagramMark, key: "x" | "y", fs: number) {
@@ -32,11 +35,12 @@ function axis(p: DiagramPainter, m: FieldDiagramMark, key: "x" | "y", fs: number
   p.arrow(pt(a.min), tip, a.strokeWidth ?? p.strokeWidth, head, head * 0.67);
   label(
     p,
-    {...a, label: a.label ?? "*" + key + "*"},
+    a,
     tip,
     size,
     horizontal ? -head * 0.52 : -size * 0.54,
     horizontal ? size * 0.56 : size * 0.22,
+    "*" + key + "*",
   );
   for (const tick of a.ticks ?? []) {
     const center = pt(tick.at),
@@ -214,6 +218,7 @@ export function fieldDiagram(mark: FieldDiagramMark) {
         ref,
         end,
         fs,
+        {owner: v, key: "angleLabel"},
       );
     }
   });

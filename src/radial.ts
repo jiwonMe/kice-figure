@@ -1,3 +1,4 @@
+import {withTextOrigin} from "./text-source.js";
 import {DiagramPainter} from "./diagram.js";
 import {inkPattern} from "./diagram-pattern.js";
 import {labelBox, offsetLabel} from "./diagram-label.js";
@@ -40,7 +41,7 @@ export function radialDiagram(m: RadialDiagramMark) {
         const {x, y, dx, width} = labelBox(label, anchor, fs);
         const inner = x - Math.sign(dx) * (width / 2 + 3);
         p.path(polyline(anchor, {x: inner - Math.sign(dx) * s.label.elbow, y}, {x: inner, y}), 0.81);
-        offsetLabel(p, {...label, leader: false}, anchor, fs);
+        offsetLabel(p, withTextOrigin(label, {...label, leader: false}), anchor, fs);
       } else offsetLabel(p, label, anchor, fs);
     }
   offsetLabel(p, m.center, {x: 0, y: 0}, fs);

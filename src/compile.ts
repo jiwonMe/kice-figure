@@ -1,3 +1,4 @@
+import {indexTextOwners, collectTextSources, type TextSources} from "./text-source.js";
 import {windField} from "./wind.js";
 import {glassware} from "./glass.js";
 import {naturalSymbols} from "./natural.js";
@@ -414,7 +415,7 @@ export function compileFigure(figure: FigureSpec): Spec {
 
 // JSON file readers have an unknown input. Share one validation pass with the
 // typed authoring API before either path enters the compiler.
-export function compileFigureInput(input: unknown, sources?: MarkSources): Spec {
+export function compileFigureInput(input: unknown, sources?: MarkSources, labels?: TextSources): Spec {
   const figure = assertFigureSchema(input);
   const {figureVersion, typography, page, ...spec} = structuredClone(figure);
   spec.$schema = vegaSchema;
@@ -433,7 +434,12 @@ export function compileFigureInput(input: unknown, sources?: MarkSources): Spec 
     return name;
   };
   const context = {sources, allocate, allocateMeasurement, roles: new Set<string>(), config: spec.config, background: spec.background};
+  if (labels && spec.marks) indexTextOwners(spec.marks);
   compileScope(spec, new Map(), "marks", context);
+  if (labels) {
+    labels.clear();
+    collectTextSources((spec as Spec).marks ?? [], labels);
+  }
   installGuideStyles(spec, context.roles);
   if (measurementMarks.length) spec.usermeta = {...spec.usermeta, kiceFigureMeasurementMarks: measurementMarks};
   // compileScope has resolved all Figure-only geometry in this cloned spec.

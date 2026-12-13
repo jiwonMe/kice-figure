@@ -19,7 +19,7 @@ export function ionFrame(ion: IonFrame, bounds: Parameters<typeof ionBounds>[0],
   if (sign) p.text(right + fs * 0.12, top, sign, {fontSize: fs, align: "left"});
   if (label) {
     const t = label.text + (sign ? "^{" + sign + "}" : "");
-    p.text((left + right) / 2, bottom + (label.gap ?? size * 0.95), t, {fontSize: label.fontSize ?? size});
+    p.text((left + right) / 2, bottom + (label.gap ?? size * 0.95), t, {fontSize: label.fontSize ?? size}, label);
   }
   return p.marks;
 }

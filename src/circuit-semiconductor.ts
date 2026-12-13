@@ -275,7 +275,7 @@ export function drawExtra(c: ExtraComponent, p: CircuitPainter) {
           }
         }
       });
-      p.text(x - w / 2, cy, c.text, {fontSize: c.fontSize ?? 26, font: "kice:serif"});
+      p.text(x - w / 2, cy, c.text, {fontSize: c.fontSize ?? 26, font: "kice:serif"},c);
       break;
     }
     case "ledModule":

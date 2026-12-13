@@ -1,3 +1,4 @@
+import {bindText} from "./text-source.js";
 import type {Gradient, GroupMark, Mark, RadialGradient} from "vega";
 import {northPath} from "./diagram-vector.js";
 import {calloutGeometry} from "./callout.js";
@@ -19,10 +20,18 @@ export class DiagramPainter {
     };
   }
 
+  /** Include all pieces of a multi-line label or formula in the same edit. */
+  label(owner: object, key: string, paint: () => void) {
+    const start = this.marks.length;
+    paint();
+    bindText(this.marks, start, owner, key);
+  }
+
   annotate(notes: DiagramAnnotation[] | undefined, width = this.strokeWidth) {
     for (const note of notes ?? []) {
       if (!("kind" in note)) {
         if (note.box) this.frame(note.x, note.y, note.box);
+        const start = this.marks.length;
         const lines = note.text.split("\n");
         const angle = ((note.angle ?? 0) * Math.PI) / 180,
           leading = note.leading ?? (note.fontSize ?? 26) * 1.24;
@@ -30,6 +39,7 @@ export class DiagramPainter {
           const d = (i - (lines.length - 1) / 2) * leading;
           this.text(note.x - d * Math.sin(angle), note.y + d * Math.cos(angle), line, note);
         });
+        bindText(this.marks, start, note);
       } else if (note.kind === "north") this.path(northPath(note, {x: note.x2, y: note.y2}), note.strokeWidth ?? width);
       else if (note.kind === "arrow")
         this.arrow(
@@ -135,8 +145,16 @@ export class DiagramPainter {
     });
   }
 
-  text(x: number, y: number, text: string, style: Partial<DiagramText> = {}) {
+  text(
+    x: number,
+    y: number,
+    text: string,
+    style: Partial<DiagramText> = {},
+    owner: object = style,
+    key: string | number = "text",
+  ) {
     if (!text) return;
+    const start = this.marks.length;
     if (style.haloWidth) {
       this.text(x, y, text, {...style, haloWidth: undefined, stroke: "white", strokeWidth: style.haloWidth});
     }
@@ -159,6 +177,7 @@ export class DiagramPainter {
         },
       },
     });
+    bindText(this.marks, start, owner, key);
   }
 
   arrow(a: DiagramPoint, b: DiagramPoint, width = this.strokeWidth, length = 11, span = 7, double = false) {

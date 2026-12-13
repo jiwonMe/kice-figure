@@ -13,6 +13,7 @@ import {
   CodeXml,
   Copy,
   CopyPlus,
+  TextCursorInput,
   ClipboardPaste,
   Scissors,
   Group,
@@ -129,6 +130,12 @@ export function SelectionMenu({
                 ? name(doc, id)
                 : '아트보드'}
         </DropdownMenuLabel>
+        {site.editText && (
+          <DropdownMenuItem onSelect={site.editText}>
+            <TextCursorInput />
+            텍스트 편집<DropdownMenuShortcut>더블클릭</DropdownMenuShortcut>
+          </DropdownMenuItem>
+        )}
         {inside && (
           <>
             {item('parent', ChevronLeft, '도판 전체 선택', 'Esc')}

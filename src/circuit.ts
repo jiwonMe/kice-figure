@@ -30,7 +30,7 @@ function supply(c: CircuitSupply, p: CircuitPainter) {
     y = (a.y + b.y) / 2 + c.offset,
     size = c.fontSize ?? 22;
   p.rect(x - c.width / 2, y - c.height / 2, c.width, c.height);
-  p.text(x, y + (c.textOffset ?? -c.height * 0.15), c.text ?? "전원 장치", {fontSize: size});
+  p.text(x, y + (c.textOffset ?? -c.height * 0.15), c.text ?? "전원 장치", {fontSize: size},c);
   for (const key of ["from", "to"] as const) {
     const n = p.node(c[key]);
     p.circle(n.x, n.y, c.radius ?? 4.5, p.strokeWidth, "white");
@@ -83,7 +83,7 @@ function capacitor(c: Device & {kind: "capacitor"}, p: CircuitPainter, pt: Local
     for (const x of [-end, end]) p.path(polyline([pt(x, y - ext), pt(x, y + ext)]), width);
     p.arrow(pt(-end, y), pt(end, y), width, Math.min(11, end * 0.85), Math.min(6, end * 0.55), true);
     const label = pt(0, y + side * (dim.labelPosition === "inside" ? -1 : 1) * (dim.labelGap ?? 18));
-    p.text(label.x, label.y, dim.text, {fontSize: dim.fontSize});
+    p.text(label.x, label.y, dim.text, {fontSize: dim.fontSize},dim);
   }
 }
 
@@ -209,7 +209,7 @@ function drawDevice(c: Device, p: CircuitPainter, pt: Local) {
         const pos = pt((span * (i + 0.5)) / n - r);
         const fontSize = c.fontSize ?? thickness * 0.76;
         const rise = /^[a-z]+$/.test(text) ? 0.11 * fontSize : 0;
-        p.text(pos.x, pos.y - rise, text, {fontSize});
+        p.text(pos.x, pos.y - rise, text, {fontSize}, c.regions!,i);
       });
       break;
     }
@@ -246,7 +246,7 @@ function drawDevice(c: Device, p: CircuitPainter, pt: Local) {
   for (const t of c.labels ?? []) p.text(center.x + t.dx, center.y + t.dy, t.text, t);
   if (c.label) {
     const style = typeof c.label === "string" ? {text: c.label} : c.label;
-    p.text(center.x + (style.dx ?? 0), center.y + (style.dy ?? -25), style.text, style);
+    p.text(center.x + (style.dx ?? 0), center.y + (style.dy ?? -25), style.text, style,typeof c.label==="string"?c:style,typeof c.label==="string"?"label":"text");
   }
 }
 

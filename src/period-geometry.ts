@@ -1,3 +1,4 @@
+import {withTextOrigin} from "./text-source.js";
 import type {PeriodChartMark} from "./period-types.js";
 import {polygon} from "./projected.js";
 
@@ -45,7 +46,9 @@ export function periodLayout(m: PeriodChartMark) {
       const a = (from - min) * scale,
         b = (to - min) * scale;
       const label =
-        p.upright && p.label ? {...p.label, text: Array.from(p.label.text.replaceAll("\n", "")).join("\n")} : p.label;
+        p.upright && p.label
+          ? withTextOrigin(p.label, {...p.label, text: Array.from(p.label.text.replaceAll("\n", "")).join("\n")})
+          : p.label;
       const anchor = point((a + b) / 2, near + (p.labelAcross ?? 0.5) * (far - near));
       const entry = {i, j, p, label, from, to, a, b, final, anchor, rect: box(a, b, near, far)};
       from = to;
