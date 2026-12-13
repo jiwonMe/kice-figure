@@ -1,6 +1,36 @@
 import assert from "node:assert/strict";
 
 export default {
+  async contactAngle({page, wait, get, shot, drag, pick, h, insert}) {
+    await insert("trajectory");
+    const click = async (name) => {
+      await page.getByRole("button", {name, exact: true}).click();
+      await wait(170);
+    };
+    const before = await get();
+    await drag(h("위치 1 시각"), 12, -9);
+    await pick("경로에 맞출 곳", "contact");
+    const after = await get();
+    assert.equal(after.points[0].contact.angle, 90);
+    assert(after.points[0].contact.dot > 0);
+    const grab = h("위치 1 접점 방향");
+    await shot("ball-contact");
+    await page.keyboard.down("Shift");
+    await drag(grab, 36, 16);
+    await page.keyboard.up("Shift");
+    const oblique = await get();
+    assert(oblique.points[0].contact.angle > 0 && oblique.points[0].contact.angle < 90);
+    assert.equal(oblique.points[0].contact.angle % 15, 0);
+    assert.equal(oblique.points[0].at, after.points[0].at);
+    await click("접점 위에 공 놓기");
+    await drag(h("위치 1 반지름"), 18, -4);
+    const bigger = await get();
+    assert((bigger.points[0].radius ?? 0) > 16);
+    assert.equal(bigger.points[0].contact.angle, 90);
+    assert.deepEqual(bigger.arcs, before.arcs);
+    await pick("경로에 맞출 곳", "center");
+    assert.equal((await get()).points[0].contact, undefined);
+  },
   async circularArc({page, drag, wait, shot, json, get, h, pick}) {
     const b = await page.locator(".drawing>svg").boundingBox();
     const z = Number(await page.locator(".gizmo").getAttribute("width")) / 660;

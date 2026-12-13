@@ -17,7 +17,7 @@ const dashes = lengths("dash guideDash breakDash");
 const units: Record<string, [number, number | undefined, Set<string>]> = {
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length")],
-  trajectory: [22, 1.15, lengths("rise sway center length")],
+  trajectory: [22, 1.15, lengths("rise sway center length dot")],
   inclineTrack: [22, 1.12, lengths(guides + " length offset normalOffset lift armWidth pinRadius thickness curl")],
   numberLine: [22, 1.35, lengths("length size offset thickness cap")],
   flowDiagram: [

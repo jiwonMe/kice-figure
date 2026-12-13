@@ -1,7 +1,7 @@
 import type { TrajectoryMark } from '../src/trajectory-types'
 import { trajectoryLayout, timeValue, snapTime, sweepFromBend } from '../src/trajectory-geometry'
 import { moveArcEndpoint } from '../src/trajectory-edit'
-import { directionOf } from '../src/diagram-vector'
+import { directionOf, offsetPoint } from '../src/diagram-vector'
 import type { Handle, Drag } from './gizmo'
 import { dragAngle } from './gizmo-alignment'
 import { offsetGrip } from './label-handles'
@@ -26,7 +26,9 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
       const a = c.at(t)
       return Math.max(
         0,
-        ...points.filter((q) => Math.hypot(a.x - q.anchor.x, a.y - q.anchor.y) < 1).map((q) => q.radius || 4),
+        ...points
+          .filter((q) => Math.hypot(a.x - q.pin.x, a.y - q.pin.y) < 1)
+          .map((q) => (q.contact ? 2 * q.radius : q.radius || 4)),
       )
     }
     paths.push({
@@ -129,13 +131,13 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
       },
     })
   }
-  for (const { p, i, curve, time, anchor, phi, radius, arrow, labelDy, heading } of points) {
+  for (const { p, i, curve, time, pin, contact, anchor, phi, radius, arrow, labelDy, heading } of points) {
     const focus = 'points:' + i,
       field = [...base, 'points', i],
       name = '위치 ' + (i + 1)
     const setTime = (v: number | 'peak'): ReturnType<Drag> => [[[...field, 'at'], v]]
     const slide = (x: number, y: number, shift?: boolean, free?: boolean) =>
-      setTime(snapTime(curve, moved(anchor, x, y), 1, shift, free))
+      setTime(snapTime(curve, moved(pin, x, y), 1, shift, free))
     dots.push({
       ...anchor,
       focus,
@@ -153,17 +155,36 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
       nudge: (x, y) => setTime(timeValue(time + (x - y) / 100)),
     })
     if (radius > 0) {
-      const v = radius / Math.SQRT2
+      const direction = contact ? contact.angle - 90 : -45
       dots.push({
-        x: anchor.x + v,
-        y: anchor.y + v,
+        ...offsetPoint(anchor, direction, radius),
         focus,
         showFor: [focus],
         label: name + (heading ? ' 방향 표시 크기' : ' 반지름'),
-        cursor: 'nwse-resize',
-        visual: { kind: 'timeRadius', value: radius },
-        drag: (x, y) => [[[...field, 'radius'], Math.max(0.5, round(radius + (x + y) / Math.SQRT2))]],
+        cursor: contact ? 'move' : 'nwse-resize',
+        visual: { kind: 'timeRadius', value: radius, angle: direction },
+        drag: (x, y) => [[[...field, 'radius'], Math.max(0.5, round(radius + project(direction, x, y)))]],
       })
+      if (contact) {
+        const rotate =
+          (dx: number, dy: number): Drag =>
+          (x, y, shift) => [
+            [
+              [...field, 'contact', 'angle'],
+              round(dragAngle(directionOf(pin, moved(pin, dx + x, dy + y)), shift)),
+            ],
+          ]
+        dots.push({
+          ...pin,
+          focus,
+          showFor: [focus],
+          label: name + ' 접점 방향',
+          cursor: 'grab',
+          visual: { kind: 'timeContact', angle: contact.angle, radius },
+          grab: rotate,
+          drag: rotate(anchor.x - pin.x, anchor.y - pin.y),
+        })
+      }
     }
     if (p.label)
       labels.push(offsetGrip(p.label, anchor, fs, [...field, 'label'], focus, name + ' 표기', 0, labelDy))

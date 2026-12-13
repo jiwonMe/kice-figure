@@ -312,7 +312,8 @@ export type TrajectoryShape=
   | {kind:'timeBend';angle:number;value:number;bend:number;radius:number;arm:number}
   | {kind:'timeHeight';rise:number;sway:number;radius:number;axis:'x'|'y'|'xy'}
   | {kind:'timeSample';time:number;angle:number;radius:number;peak:boolean;heading:boolean}
-  | {kind:'timeRadius';value:number}
+  | {kind:'timeRadius';value:number;angle:number}
+  | {kind:'timeContact';angle:number;radius:number}
   | {kind:'timeVector';angle:number;length:number;auto:boolean}
 export type GizmoShape =
   | TrajectoryShape

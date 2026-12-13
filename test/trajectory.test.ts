@@ -160,3 +160,21 @@ test("a circular arc may be pulled through zero or collapsed without producing i
     assert.doesNotMatch(c.path, /NaN|Infinity/);
   }
 });
+
+test("a rolling body touches the trajectory even when its radius, slope, time and speed change", async () => {
+  const m = curve();
+  m.points = [{arc: "A", at: 0.44, kind: "ball", radius: 8, contact: {angle: 90, dot: 2}, vector: {length: 26}}];
+  const q = trajectoryLayout(m).points[0];
+  assert.equal(q.pin.x, q.anchor.x);
+  assert.equal(q.pin.y, q.anchor.y + 8);
+  m.points[0].radius = 54;
+  m.points[0].at = 0.55;
+  m.points[0].contact!.angle = 120;
+  const s = trajectoryLayout(m).points[0];
+  assert.equal(s.pin.x, s.curve.at(0.55).x);
+  assert(Math.abs(s.pin.x - s.anchor.x - 27) < 1e-7);
+  assert(Math.abs(Math.hypot(s.pin.x - s.anchor.x, s.pin.y - s.anchor.y) - 54) < 1e-7);
+  assert.equal(s.arrow?.angle, s.curve.angle(0.55));
+  const svg = await renderSVG(compileFigure({figureVersion: 1, page: {width: 520, height: 390}, marks: [m]}));
+  assert.doesNotMatch(svg, /NaN|Infinity/);
+});

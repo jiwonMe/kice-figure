@@ -1,3 +1,4 @@
+import { round } from './model'
 import { useState } from 'react'
 import { Toggle } from 'dialkit'
 import { ArrowUpRight, CircleDot, CopyPlus, Trash2, Waypoints } from 'lucide-react'
@@ -154,6 +155,7 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
               options={Object.entries(symbolNames)}
               change={(value) => {
                 const next = { ...p, kind: value as TrajectorySymbol }
+                if (!['ball', 'ghost', 'outline'].includes(next.kind)) delete next.contact
                 if (next.kind !== 'ghost') delete next.dash
                 if (next.kind !== 'direction') delete next.reverse
                 if (next.kind === 'direction' || pos.kind === 'direction') {
@@ -182,6 +184,56 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
               pos.kind !== 'none' && (
                 <>
                   {num([...q, 'radius'], '반지름', defaultRadius(pos.kind), 0.2, 180)}
+                  {pos.kind !== 'dot' && (
+                    <>
+                      <Pick
+                        label="경로에 맞출 곳"
+                        value={p.contact ? 'contact' : 'center'}
+                        options={[
+                          ['center', '공의 중심'],
+                          ['contact', '공의 접점'],
+                        ]}
+                        change={(mode) =>
+                          mode === 'center'
+                            ? clear([...q, 'contact'])
+                            : set([...q, 'contact'], { angle: 90, dot: round(pos.radius * 0.4) })
+                        }
+                      />
+                      {p.contact && (
+                        <>
+                          {num([...q, 'contact', 'angle'], '접점 방향 (°)', 90, -360, 360)}
+                          <div className="science-row">
+                            {(
+                              [
+                                ['위', 90],
+                                ['아래', -90],
+                                ['왼쪽', 180],
+                                ['오른쪽', 0],
+                              ] as const
+                            ).map(([label, angle]) => (
+                              <button
+                                key={label}
+                                aria-label={'접점 ' + label + '에 공 놓기'}
+                                onClick={() => set([...q, 'contact', 'angle'], angle)}
+                              >
+                                {label}
+                              </button>
+                            ))}
+                          </div>
+                          <Toggle
+                            label="접점 표시"
+                            checked={!!p.contact.dot}
+                            onChange={(yes) =>
+                              yes
+                                ? set([...q, 'contact', 'dot'], round(pos.radius * 0.4))
+                                : clear([...q, 'contact', 'dot'])
+                            }
+                          />
+                          {p.contact.dot != null && num([...q, 'contact', 'dot'], '접점 반지름', 2, 0.1, 80)}
+                        </>
+                      )}
+                    </>
+                  )}
                   {num([...q, 'strokeWidth'], '윤곽선 굵기', pos.kind === 'dot' ? 0 : sw, 0, 18)}
                   {(pos.kind === 'ghost' || p.dash) && dashFields(true)}
                   {text(

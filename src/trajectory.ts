@@ -21,6 +21,8 @@ export function trajectory(m: TrajectoryMark) {
     p,
     arrow,
     heading,
+    pin,
+    contact,
     anchor: {x, y},
     kind,
     radius: r,
@@ -45,6 +47,7 @@ export function trajectory(m: TrajectoryMark) {
       );
     } else painter.circle(x, y, r, w, fill);
     if (p.center) painter.circle(x, y, p.center, 0, "black");
+    if (contact?.dot) painter.circle(pin.x, pin.y, contact.dot, 0, "black");
   }
   for (const {p, anchor, arrow, labelDy} of points) {
     offsetLabel(painter, p.label, anchor, fs, 0, labelDy);

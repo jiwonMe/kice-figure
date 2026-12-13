@@ -48,6 +48,7 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       }
       for (const q of points) {
         point(q.anchor, "물체 중심");
+        if (q.contact) point(q.pin, "물체 접점");
         if (q.arrow) point(q.arrow.tip, "속도 화살표 끝");
       }
       break;

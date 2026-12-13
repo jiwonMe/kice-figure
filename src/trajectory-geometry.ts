@@ -152,9 +152,11 @@ export function trajectoryLayout(m: TrajectoryMark) {
     const curve = curves.find((c) => c.arc.id === p.arc);
     if (!curve) throw Error("위치점에 해당하는 운동 경로가 없습니다.");
     const time = p.at === "peak" ? curve.peak : p.at,
-      anchor = curve.at(time),
+      pin = curve.at(time),
       kind = p.kind ?? "dot";
     const radius = kind === "none" ? 0 : (p.radius ?? defaultRadius(kind));
+    const contact = kind === "ball" || kind === "outline" || kind === "ghost" ? p.contact : undefined;
+    const anchor = contact ? offsetPoint(pin, contact.angle, radius) : pin;
     const v = p.vector,
       phi = curve.angle(time),
       angle = (v?.angle ?? phi) + (v && v.length < 0 ? 180 : 0);
@@ -184,7 +186,7 @@ export function trajectoryLayout(m: TrajectoryMark) {
           }
         : undefined;
     const labelDy = time === curve.peak && time > 0 && time < 1 ? -radius - fs * 0.79 : radius + fs * 0.76;
-    return {p, i, curve, time, anchor, kind, radius, angle, phi, arrow, heading, labelDy};
+    return {p, i, curve, time, pin, contact, anchor, kind, radius, angle, phi, arrow, heading, labelDy};
   });
   return {curves, points, fs, sw, defaultRadius};
 }

@@ -20999,6 +20999,22 @@
                 "type": "number",
                 "exclusiveMinimum": 0
               },
+              "contact": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "angle": {
+                    "type": "number"
+                  },
+                  "dot": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "angle"
+                ]
+              },
               "reverse": {
                 "type": "boolean"
               },

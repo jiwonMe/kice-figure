@@ -94,11 +94,25 @@ export function TrajectoryGrip({ shape: s, z }: { shape: TrajectoryShape; z: num
     }
     case 'timeRadius':
       return (
-        <>
-          <line className="part-guide" x2={13} y2={13} />
-          <TrackGrip x={13} y={13} angle={45} />
-        </>
+        <g transform={'rotate(' + -s.angle + ')'}>
+          <line className="part-guide" x2={18} />
+          <TrackGrip x={18} />
+        </g>
       )
+    case 'timeContact': {
+      const arm = s.radius * z * 2 + 22
+      return (
+        <g transform={'rotate(' + -s.angle + ')'}>
+          <path d={'M0,-9V9 M0,0 H' + arm} className="part-guide" />
+          <circle r={2.75} className="control-surface" />
+          <g transform={'translate(' + arm + ' 0)'}>
+            <circle className="handle-target" r={12} />
+            <circle r={8.5} className="control-surface" />
+            <path className="glyph-line" d="M-2,-5 Q4,0 -2,5 M-2,-2L-2,-5H1 M-2,2L-2,5H1" />
+          </g>
+        </g>
+      )
+    }
     case 'timeVector':
       return (
         <g transform={'rotate(' + -s.angle + ')'}>

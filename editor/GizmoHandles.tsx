@@ -88,6 +88,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'timeHeight':
     case 'timeBend':
     case 'timeSample':
+    case 'timeContact':
     case 'timeRadius':
     case 'timeVector':return <TrajectoryGrip {...{shape,z}}/>
     case 'rulerSpine':
@@ -606,6 +607,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'timeHeight':return label+(shape.axis==='xy'?' · 끌어 자유 곡선으로 변경':shape.axis==='x'?' · Ctrl/⌘ 방향 고정 해제':' · Ctrl/⌘ 좌우로 휘기')
     case 'timeSample':return label+' · 경로를 따라 이동 · Shift 10%씩'
     case 'timeVector':return label+' · 반대쪽으로 끌어 방향 반전 · Ctrl/⌘ 각도 변경'
+    case 'timeContact':return label+' · 접점을 중심으로 회전 · Shift 15°씩'
     case 'timeRadius':return label+' · '+formatSize(shape.value)
     case 'rulerSpine':return label
     case 'rulerTip':return label+' · Shift 중심 고정'
@@ -878,6 +880,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'timeHeight':return '높이 '+formatSize(s.rise)+' · 가로 '+formatSize(s.sway)
     case 'timeVector':return formatSize(Math.abs(s.length))+' · '+degree(s.angle)
     case 'timeSample':return (s.peak?'최고점 · ':'')+formatSize(s.time*100)+'%'
+    case 'timeContact':return formatSize(s.angle)+'°'
     case 'timeRadius':return 'R '+formatSize(s.value)
     case 'rulerSpine':
     case 'rangeLink':return xy

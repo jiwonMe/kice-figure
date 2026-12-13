@@ -50,6 +50,8 @@ export interface TrajectoryPoint {
   fill?: string;
   dash?: number[];
   center?: number;
+  /** The path locates the contact point. Angle points from it to the centre of the ball. */
+  contact?: {angle: number; dot?: number};
   /** A direction marker follows the local tangent, even after bending the path. */
   reverse?: boolean;
   label?: OffsetLabel;
