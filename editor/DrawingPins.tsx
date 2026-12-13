@@ -10,6 +10,9 @@ const tools: Tool[] = [
   'rule',
   'arrow',
   'doubleArrow',
+  'curveArrow',
+  'spring',
+  'waveLine',
   'dashedLine',
   'dimension',
   'angle',
@@ -80,7 +83,7 @@ export function PinHint({
         <circle r={7} fill="#fff" fillOpacity={0.9} />
         <path d="M-4,0H4 M0,-4V4" />
       </g>
-      {!active && <Badge x={x} y={y - 26} text={p.name + (link ? ' · 치수 연결' : '')} kind="readout" />}
+      {!active && <Badge x={x} y={y - 26} text={p.name + (link ? ' · 함께 이동' : '')} kind="readout" />}
     </g>
   )
 }

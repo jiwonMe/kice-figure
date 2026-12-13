@@ -1,6 +1,7 @@
 import { draftIncline } from '../src/incline-edit'
 import {
   Mountain,
+  createLucideIcon,
   Circle,
   ChartSpline,
   SquareChartGantt,
@@ -39,6 +40,12 @@ import { shapeOutline } from '../src/free-drawing'
 import type { FigureMark } from '../src/types'
 import { primitive, round, type Tool, type DrawTool, type ShapeTool, type RecordNode } from './model'
 
+const Coil = createLucideIcon('Coil', [
+  ['path', { key: 'a', d: 'M1 12h3c4 -21 8 21 4 0s0 -21 4 0 8 21 4 0 0 -21 4 0h3' }],
+])
+const Ripple = createLucideIcon('Ripple', [['path', { key: 'a', d: 'M2 12q2.5-13 5 0t5 0 5 0 5 0' }]])
+const ArcArrow = createLucideIcon('ArcArrow', [['path', { key: 'a', d: 'M3 17a9 9 0 0 1 18 0m-5-4 5 4 1-6' }]])
+
 export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
   select: ['선택', MousePointer2, 'V', '클릭해 선택 · Shift로 여러 개 선택 · 우클릭으로 작업 메뉴'],
   pan: ['이동', Hand, 'H', '캔버스를 드래그해서 이동하세요. 다른 도구에서는 Space를 누르고 드래그하세요.'],
@@ -49,7 +56,25 @@ export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
   polygon: ['다각형', Hexagon, '', '드래그로 크기 지정 · ↑ ↓ 꼭짓점 수 변경'],
   star: ['별', Star, '', '드래그해 별을 그린 뒤 각 꼭짓점을 움직일 수 있습니다.'],
   rule: ['선', Slash, 'L', '처음부터 끝까지 드래그 · Shift 45° 단위 · Alt 중심 기준'],
-  arrow: ['화살표', MoveRight, '⇧L', '시작점에서 화살촉이 올 곳까지 드래그 · Shift 45° 단위'],
+  arrow: ['화살표', MoveRight, '⇧L', '시작점부터 화살촉까지 끄세요. 가운데를 당겨 곡선으로 바꿀 수 있습니다.'],
+  curveArrow: [
+    '곡선 화살표',
+    ArcArrow,
+    '⇧A',
+    '양 끝을 드래그로 정하고 가운데를 끌어 휘세요. Alt로 반대쪽으로 휩니다.',
+  ],
+  spring: [
+    '용수철',
+    Coil,
+    'J',
+    '양 끝을 이으세요. 위쪽 손잡이는 폭, 아래쪽은 감은 횟수, 끝 쪽은 직선 길이를 조절합니다.',
+  ],
+  waveLine: [
+    '물결선',
+    Ripple,
+    '⇧J',
+    '양 끝을 이으세요. 마루 쪽 손잡이로 진폭을, 아래쪽 손잡이로 파동 수를 바꾸세요.',
+  ],
   doubleArrow: ['양쪽 화살표', MoveHorizontal, '', '양 끝을 연결한 뒤 화살촉 크기와 표기를 정하세요.'],
   dashedLine: ['점선', Minus, '', '두 점을 드래그로 이으세요. 속성에서 곡선으로 휠 수 있습니다.'],
   dimension: ['치수선', Ruler, 'D', '두 점을 드래그 · 기울이면 사선 치수 · Alt 반대쪽 · 표기는 더블클릭'],
@@ -86,7 +111,21 @@ export const families: { name: string; tools: Tool[] }[] = [
   { name: '선택', tools: ['select'] },
   { name: '화면 이동', tools: ['pan'] },
   { name: '도형', tools: ['rect', 'circle', 'ellipse', 'triangle', 'polygon', 'star'] },
-  { name: '선과 측정', tools: ['rule', 'arrow', 'doubleArrow', 'dashedLine', 'dimension', 'angle', 'leader'] },
+  {
+    name: '선과 측정',
+    tools: [
+      'rule',
+      'arrow',
+      'curveArrow',
+      'doubleArrow',
+      'dashedLine',
+      'spring',
+      'waveLine',
+      'dimension',
+      'angle',
+      'leader',
+    ],
+  },
   { name: '경로', tools: ['pen', 'pencil'] },
   { name: '텍스트와 수식', tools: ['text', 'formula', 'textBox', 'callout'] },
   { name: '그래프', tools: ['plotAxes', 'plotPlane', 'plotFrame', 'slope'] },
@@ -107,6 +146,11 @@ export const defaults = {
   dashed: false,
   fillPaths: false,
   sides: 6,
+  coils: 7,
+  cycles: 4,
+  amplitude: 9,
+  springLead: 12,
+  waveLead: 0,
   fontSize: 18,
   repeat: false,
 }
@@ -114,7 +158,10 @@ export type DrawingStyle = typeof defaults
 export const shapeTool = (s: string): s is ShapeTool => ['ellipse', 'triangle', 'polygon', 'star'].includes(s)
 export const writingTool = (t: string) =>
   flowTool(t) || ['text', 'formula', 'textBox', 'callout', 'leader'].includes(t)
-export const painted = (t: string) => ['pen', 'pencil', 'rule', 'rect', 'circle'].includes(t) || shapeTool(t)
+export const connectorTool = (t: string) =>
+  ['arrow', 'doubleArrow', 'curveArrow', 'dashedLine', 'spring', 'waveLine'].includes(t)
+export const painted = (t: string) =>
+  ['pen', 'pencil', 'rule', 'rect', 'circle'].includes(t) || shapeTool(t) || connectorTool(t)
 export function decorate(mark: FigureMark, style: DrawingStyle, unit: number) {
   const m = mark as RecordNode
   const sw = round(style.strokeWidth * unit)
@@ -129,7 +176,17 @@ export function decorate(mark: FigureMark, style: DrawingStyle, unit: number) {
     m.fontSize = round(style.fontSize * unit)
     m.strokeWidth = sw
     for (const a of m.annotations ?? []) if (a.text) a.fontSize = m.fontSize
-    for (const g of m.guides ?? []) g.strokeWidth = sw
+    for (const g of m.guides ?? []) {
+      g.strokeWidth = sw
+      if (g.kind === 'dimension') continue
+      g.stroke = style.stroke
+      if (style.dashed && !g.dash) g.dash = [round(5 * unit), round(4 * unit)]
+      if (g.kind === 'spring' || g.kind === 'wave') {
+        g.coils = g.kind === 'spring' ? style.coils : style.cycles
+        g.radius = round(style.amplitude * unit)
+        g.lead = round((g.kind === 'spring' ? style.springLead : style.waveLead) * unit)
+      }
+    }
   } else if (m.encode?.update) {
     const enc = m.encode.update
     if (m.type === 'text') {
@@ -168,6 +225,8 @@ export function makeDrawing(
     return decorate(primitive(tool, x, y, dx, dy), style, unit)
   const mark = drawGuide(tool, x, y, dx, dy, unit)
   const d = mark.guides?.[0]
+  if (alt && d?.bend) d.bend = -d.bend
+  if (alt && (d?.kind === 'wave' || d?.kind === 'spring')) d.invert = true
   if (alt && d?.kind === 'dimension' && d.baseline !== undefined)
     d.baseline = (d.axis === 'aligned' ? 0 : d.axis === 'y' ? dx : dy) - d.baseline
   return decorate(mark, style, unit)

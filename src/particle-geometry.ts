@@ -67,7 +67,7 @@ export function particleLayout(m: ParticleSceneMark) {
       b = right ? offsetPoint(end, angle, -right * k) : end;
     const head = guide.kind === "arrow" ? (guide.headSize ?? fs * 0.43) : 0;
     const wave =
-      guide.wave && !dim && guide.kind !== "double" && left + right < len
+      guide.wave && (!guide.kind || guide.kind === "line" || guide.kind === "arrow") && left + right < len
         ? rippleGeometry(a, b, angle, head, guide.wave)
         : undefined;
     return {i, guide, a, b, angle, wave, head};

@@ -192,7 +192,7 @@ export class DiagramPainter {
     bindText(this.marks, start, owner, key);
   }
 
-  arrow(a: DiagramPoint, b: DiagramPoint, width = this.strokeWidth, length = 11, span = 7, double = false) {
+  arrow(a: DiagramPoint, b: DiagramPoint, width = this.strokeWidth, length = 11, span = 7, double = false, color = "black") {
     const distance = Math.hypot(b.x - a.x, b.y - a.y);
     if (!distance) throw new RangeError("An arrow needs distinct endpoints");
     const ux = (b.x - a.x) / distance,
@@ -204,7 +204,7 @@ export class DiagramPainter {
       this.path(
         `M${tip.x},${tip.y}L${x - (uy * span) / 2},${y + (ux * span) / 2}l${sign * ux * h * 0.22 + (uy * span) / 2},${sign * uy * h * 0.22 - (ux * span) / 2}L${x + (uy * span) / 2},${y - (ux * span) / 2}Z`,
         0,
-        "black",
+        color,
       );
     };
     this.line(
@@ -213,6 +213,7 @@ export class DiagramPainter {
       b.x - (ux * h) / 2,
       b.y - (uy * h) / 2,
       width,
+      color,
     );
     head(b, 1);
     if (double) head(a, -1);

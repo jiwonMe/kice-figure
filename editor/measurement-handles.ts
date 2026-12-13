@@ -2,6 +2,7 @@ import type { DiagramPoint as Point, DiagramGuide, DiagramAngleGuide } from '../
 import { between, directionOf, offsetPoint } from '../src/diagram-vector'
 import { degrees, orbitArc } from '../src/orbit-geometry'
 import { dimensionBaseline, dimensionEnds } from '../src/diagram-dimension'
+import { guideStroke } from '../src/guide-geometry'
 import { offsetGrip } from './label-handles'
 import { dragAngle } from './gizmo-alignment'
 import type { Handle, Drag } from './gizmo'
@@ -58,9 +59,9 @@ export function measurementHandles<T>(
     const start = dim?.start ?? a,
       end = dim?.end ?? b,
       angle = directionOf(start, end)
-    const center = between(start, end),
-      bend = dim ? 0 : (g.bend ?? 0),
-      mid = offsetPoint(center, angle - 90, bend)
+    const stroke = dim ? undefined : guideStroke(g, a, b, fs)
+    const mid = stroke?.mid ?? between(start, end)
+    const waveOverride = 'wave' in g && g.wave && (!g.kind || g.kind === 'arrow' || g.kind === 'line')
     const shift: Drag = (x, y) => [[[...p, 'baseline'], round(baseline + (dim?.alongNormal(x, y) ?? 0))]]
     const move: Drag = dim
       ? shift
@@ -88,21 +89,92 @@ export function measurementHandles<T>(
       label,
       cursor: dim ? cursor : 'move',
       drag: move,
-      visual: bend
-        ? {
-            kind: 'opticalPath',
-            style: 'guide',
-            ...mid,
-            d: 'M' + xy(a) + 'Q' + xy(offsetPoint(center, angle - 90, 2 * bend)) + ' ' + xy(b),
-          }
-        : {
-            kind: 'noteStroke',
-            length: length(start, end),
-            angle: -angle,
-            arrow: g.kind === 'arrow' || g.kind === 'double' || !!dim,
-            double: !!dim || g.kind === 'double',
-          },
+      visual:
+        stroke && (stroke.bend || stroke.repeat)
+          ? {
+              kind: 'opticalPath',
+              style: 'guide',
+              ...mid,
+              d: stroke.full,
+            }
+          : {
+              kind: 'noteStroke',
+              length: length(start, end),
+              angle: -angle,
+              arrow: g.kind === 'arrow' || g.kind === 'double' || !!dim,
+              double: !!dim || g.kind === 'double',
+            },
     })
+    if (stroke && stroke.len > 0 && !waveOverride) {
+      const shared = { focus, showFor: [focus] }
+      const { repeat, bend, across, along, len, head, back, front } = stroke
+      const normalCursor = Math.abs(Math.cos((angle * Math.PI) / 180)) >= 0.7 ? 'ns-resize' : 'ew-resize'
+      const alongCursor = normalCursor === 'ns-resize' ? 'ew-resize' : 'ns-resize'
+      if (repeat) {
+        const { radius, coils, lead, wave } = repeat
+        const n = wave ? '물결선' : '용수철'
+        const count = (by: number) =>
+          [[[...p, 'coils'], Math.min(128, Math.max(1, coils + Math.round(by)))]] satisfies ReturnType<Drag>
+        ends.push(
+          {
+            ...shared,
+            ...offsetPoint(mid, angle + 90, radius),
+            label: label + (wave ? ' 진폭' : ' 용수철 반지름'),
+            cursor: normalCursor,
+            visual: { kind: 'strokeControl', mode: 'radius', value: radius, span: len - 2 * lead, angle: -angle },
+            drag: (x, y) => [[[...p, 'radius'], Math.max(0.05, round(radius - across(x, y)))]],
+            nudge: (x, y) => [[[...p, 'radius'], Math.max(0.05, round(radius + x - y))]],
+          },
+          {
+            ...shared,
+            ...offsetPoint(mid, angle - 90, radius),
+            label: label + (wave ? ' 파동 수' : ' 감은 횟수'),
+            cursor: alongCursor,
+            visual: { kind: 'strokeControl', mode: 'coils', value: coils, span: len, angle: -angle },
+            drag: (x, y) => count(along(x, y) / 8),
+            nudge: (x, y) => count(x - y),
+          },
+          {
+            ...shared,
+            ...repeat.start,
+            label: label + ' ' + n + ' 직선 길이',
+            cursor: alongCursor,
+            visual: { kind: 'strokeControl', mode: 'lead', value: lead, span: radius, angle: -angle },
+            drag: (x, y) => [[[...p, 'lead'], round(Math.min(0.45 * len, Math.max(0, lead + along(x, y))))]],
+          },
+        )
+      } else {
+        ends.push({
+          ...shared,
+          ...mid,
+          label: label + ' 휘어짐',
+          cursor: normalCursor,
+          visual: {
+            kind: 'strokeControl',
+            mode: 'bend',
+            angle: -angle,
+            span: len,
+            value: bend,
+            lift: g.label ? -size * 0.87 : 0,
+          },
+          drag: (x, y, shift) => [[[...p, 'bend'], shift ? 0 : round(bend + across(x, y))]],
+          nudge: (x, y) => [[[...p, 'bend'], round(bend + x + y)]],
+        })
+        if (head) {
+          const alongTip = (x: number, y: number) =>
+            x * Math.cos((back * Math.PI) / 180) - y * Math.sin((back * Math.PI) / 180)
+          ends.push({
+            ...shared,
+            ...front,
+            label: label + ' 화살촉 크기',
+            cursor: 'grab',
+            visual: { kind: 'strokeControl', mode: 'head', angle: 180 - back, span: len, value: head },
+            drag: (x, y) => [[[...p, 'headSize'], round(Math.min(500, Math.max(0.5, head + alongTip(x, y))))]],
+            nudge: (x, y) => [[[...p, 'headSize'], round(Math.min(500, Math.max(0.5, head + x - y)))]],
+          })
+        }
+      }
+    }
     for (const key of ['from', 'to'] as const) {
       if (!unbound(g[key])) continue
       const point = key === 'from' ? a : b,
@@ -116,7 +188,11 @@ export function measurementHandles<T>(
         visual: {
           kind: 'noteEnd',
           arrow: g.kind === 'double' || (key === 'to' && g.kind === 'arrow'),
-          angle: -angle + (key === 'from' ? 180 : 0),
+          angle: stroke?.head
+            ? key === 'from'
+              ? 180 - stroke.tangent
+              : 180 - stroke.back
+            : -angle + (key === 'from' ? 180 : 0),
           length: length(a, b),
         },
         drag: (u, v, lock) => {

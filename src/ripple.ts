@@ -9,6 +9,7 @@ export function rippleGeometry(
   angle: number,
   head: number,
   spec: {cycles: number; amplitude: number},
+  invert = false,
 ) {
   const {cycles, amplitude} = spec;
   if (!Number.isInteger(cycles) || cycles < 1 || cycles > 128 || !(amplitude > 0))
@@ -20,7 +21,7 @@ export function rippleGeometry(
   let path = "M" + xy(start);
   for (let i = 0; i < cycles * 2; i++) {
     const x = (period * i) / 2,
-      h = ((i % 2 ? -1 : 1) * amplitude * 4) / 3;
+      h = (((i % 2 === 1) !== invert ? -1 : 1) * amplitude * 4) / 3;
     path += "C" + [at(x + period / 6, h), at(x + period / 3, h), at(x + period / 2)].map(xy).join(" ");
   }
   const middle = Math.floor((cycles - 1) / 2);
@@ -29,7 +30,7 @@ export function rippleGeometry(
     length,
     period,
     base: at(length),
-    crest: at((middle + 0.25) * period, amplitude),
+    crest: at((middle + 0.25) * period, invert ? -amplitude : amplitude),
     periodTip: at(period),
     mid: at(length / 2),
   };

@@ -98,7 +98,12 @@ export function measurementSchema(anchor: object) {
     {
       from: anchor,
       to: anchor,
-      kind: {enum: ["line", "arrow", "double", "dimension"]},
+      kind: {enum: ["line", "arrow", "double", "dimension", "spring", "wave"]},
+      stroke: id,
+      radius: positive,
+      coils: {...count, maximum: 128},
+      lead: {...number, minimum: 0},
+      invert: flag,
       axis: {enum: ["x", "y","aligned"]},
       baseline: number,
       extension: number,

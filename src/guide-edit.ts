@@ -4,6 +4,9 @@ import type {DiagramGuide, DiagramPoint} from "./diagram-types.js";
 export type GuideTool =
   | "arrow"
   | "doubleArrow"
+  | "curveArrow"
+  | "spring"
+  | "waveLine"
   | "dimension"
   | "angle"
   | "formula"
@@ -90,6 +93,14 @@ export function drawGuide(kind: GuideTool, x: number, y: number, dx: number, dy:
     g.label = "*d*";
     g.dx = 0;
     g.dy = 0;
+  } else if (kind === "spring" || kind === "waveLine") {
+    g.kind = kind === "spring" ? "spring" : "wave";
+    g.coils = kind === "spring" ? 7 : 4;
+    g.radius = size(9);
+    g.lead = kind === "spring" ? size(12) : 0;
+  } else if (kind === "curveArrow") {
+    g.kind = "arrow";
+    g.bend = r(-Math.hypot(dx, dy) * 0.25);
   } else if (kind === "dashedLine") {
     g.kind = "line";
     g.dash = [size(5), size(4)];

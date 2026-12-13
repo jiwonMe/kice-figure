@@ -19931,8 +19931,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [
@@ -20420,8 +20442,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [
@@ -23162,8 +23206,30 @@
                                     "line",
                                     "arrow",
                                     "double",
-                                    "dimension"
+                                    "dimension",
+                                    "spring",
+                                    "wave"
                                   ]
+                                },
+                                "stroke": {
+                                  "type": "string",
+                                  "pattern": "\\S"
+                                },
+                                "radius": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                "coils": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 128
+                                },
+                                "lead": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "invert": {
+                                  "type": "boolean"
                                 },
                                 "axis": {
                                   "enum": [
@@ -26020,8 +26086,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [
@@ -39751,8 +39839,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [
@@ -43401,8 +43511,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [
@@ -45462,8 +45594,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [
@@ -46961,8 +47115,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [
@@ -48141,8 +48317,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [
@@ -49435,8 +49633,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [
@@ -51611,8 +51831,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [
@@ -53180,8 +53422,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [
@@ -54883,8 +55147,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [
@@ -58371,8 +58657,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [
@@ -60334,8 +60642,30 @@
                   "line",
                   "arrow",
                   "double",
-                  "dimension"
+                  "dimension",
+                  "spring",
+                  "wave"
                 ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "radius": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "coils": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "lead": {
+                "type": "number",
+                "minimum": 0
+              },
+              "invert": {
+                "type": "boolean"
               },
               "axis": {
                 "enum": [

@@ -2,6 +2,67 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async drawingStrokes({page, wait, shot, json, h, drag}) {
+    const b = await page.locator(".drawing>svg").boundingBox(),
+      z = b.width / 660;
+    const draw = async (key, x, y, u, v) => {
+      await page.keyboard.press(key);
+      await page.mouse.move(b.x + x * z, b.y + y * z);
+      await page.mouse.down();
+      await page.mouse.move(b.x + u * z, b.y + v * z, {steps: 9});
+      await page.mouse.up();
+      await wait(260);
+    };
+    const current = async () => (await json()).marks.at(-1).guides[0];
+    const grip = (name) => h("보조선 1 " + name);
+    await draw("j", 95, 72, 350, 72);
+    assert.equal((await current()).kind, "spring");
+    await drag(grip("용수철 반지름"), 0, -12 * z);
+    assert((await current()).radius > 18);
+    await drag(grip("감은 횟수"), 25 * z, 0);
+    assert.equal((await current()).coils, 10);
+    await drag(grip("용수철 직선 길이"), 12 * z, 0);
+    const q = await current();
+    assert(q.lead > 21 && q.coils === 10);
+    await shot("stroke-spring");
+    await draw("Shift+j", 95, 180, 350, 180);
+    assert.equal((await current()).kind, "wave");
+    await drag(grip("파동 수"), 16 * z, 0);
+    assert.equal((await current()).coils, 6);
+    await drag(grip("진폭"), 0, -10 * z);
+    assert((await current()).radius > 17);
+    await draw("Shift+a", 430, 160, 570, 160);
+    const a = await current();
+    assert.equal(a.kind, "arrow");
+    assert(a.bend < 0);
+    await drag(grip("휘어짐"), 0, -24 * z);
+    const arc = await current();
+    assert(arc.bend < a.bend - 17);
+    await shot("stroke-curve");
+    await page.getByRole("button", {name: "방향 반전"}).click();
+    await wait();
+    const reversed = await current();
+    assert.deepEqual(reversed.to, a.from);
+    assert.equal(reversed.bend, -arc.bend);
+    await page.keyboard.down("Shift");
+    await drag(grip("휘어짐"), 0, 21 * z);
+    await page.keyboard.up("Shift");
+    assert.equal((await current()).bend, 0);
+    await drag(grip("화살촉 크기"), 10 * z, 0);
+    assert((await current()).headSize > 11);
+    await page.keyboard.press("k");
+    await page.mouse.move(b.x + 100 * z, b.y + 305 * z);
+    await page.mouse.down();
+    await page.mouse.move(b.x + 360 * z, b.y + 252 * z, {steps: 9});
+    await page.mouse.up();
+    await wait(260);
+    await draw("j", 101, 306, 359, 251);
+    const linked = await current();
+    assert.deepEqual([linked.kind, linked.from, linked.to], ["spring", "knot:0", "knot:1"]);
+    assert(!("baseline" in linked));
+    assert.equal((await json()).marks.length, 4);
+    await shot("stroke-linked");
+  },
   async linkedGuide({page, wait, shot, h, drag, json, get}) {
     const b = await page.locator(".drawing>svg").boundingBox(),
       z = b.width / 660;

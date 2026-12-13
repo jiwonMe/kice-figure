@@ -5,7 +5,14 @@ import { controls, Pick, type ScienceProps } from './ScienceFields'
 import { Section } from './PropertyControls'
 import { MeasurementFields } from './MeasurementFields'
 
-const names = { arrow: '화살표', double: '양쪽 화살표', line: '선분', dimension: '치수선' }
+const names = {
+  spring: '용수철',
+  wave: '물결선',
+  arrow: '화살표',
+  double: '양쪽 화살표',
+  line: '선분',
+  dimension: '치수선',
+}
 export function GuideControls(props: ScienceProps<DrawingGuideMark>) {
   const { mark: m, focusPart, selectPart } = props
   const fields = controls(props)
@@ -76,6 +83,7 @@ export function GuideControls(props: ScienceProps<DrawingGuideMark>) {
                       ...g,
                       from: g.to,
                       to: g.from,
+                      ...(!('vertex' in g) && g.bend ? { bend: -g.bend } : {}),
                       ...(!('vertex' in g) && g.axis === 'aligned' ? { baseline: -(g.baseline ?? 1.5 * fs) } : {}),
                     })
                   }

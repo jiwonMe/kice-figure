@@ -41,7 +41,13 @@ export type DiagramAnnotation =
 export interface DiagramGuide<Anchor> {
   from: Anchor;
   to: Anchor;
-  kind?: "line" | "arrow" | "double" | "dimension";
+  kind?: "line" | "arrow" | "double" | "dimension" | "spring" | "wave";
+  stroke?: string;
+  /** Repeated shape amplitude, count and length of either straight end. */
+  radius?: number;
+  coils?: number;
+  lead?: number;
+  invert?: boolean;
   baseline?: number;
   axis?: "x" | "y" | "aligned";
   extension?: number;
@@ -50,7 +56,7 @@ export interface DiagramGuide<Anchor> {
   strokeWidth?: number;
   dash?: number[];
   headSize?: number;
-  /** Signed midpoint sagitta, for dotted measurement arcs. */
+  /** Signed sagitta at the midpoint of the chord. Positive is down for rightward lines. */
   bend?: number;
   label?: string;
   dx?: number;

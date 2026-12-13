@@ -1,6 +1,7 @@
 import {withTextOrigin} from "./text-source.js";
 import type {RadialGradient} from "vega";
 import type {DiagramPoint, DiagramGuide, DiagramAngleGuide} from "./diagram-types.js";
+import {guideStroke} from "./guide-geometry.js";
 import type {DiagramPainter} from "./diagram.js";
 import type {Orbit} from "./orbit-types.js";
 import {diagramText} from "./diagram-text.js";
@@ -43,27 +44,31 @@ export function diagramGuide(
     );
     return;
   }
-  const dx = b.x - a.x,
-    dy = b.y - a.y,
-    len = Math.hypot(dx, dy);
-  if (len < 0.001) return;
-  const u = (-dy / len) * (g.bend ?? 0),
-    v = (dx / len) * (g.bend ?? 0);
-  const x = (a.x + b.x) / 2,
-    y = (a.y + b.y) / 2,
-    sw = g.strokeWidth ?? 0.95;
-  if (g.kind === "arrow" || g.kind === "double") {
+  if (Math.hypot(b.x - a.x, b.y - a.y) < 0.001) return;
+  const {
+    mid: {x, y},
+    path,
+    repeat,
+    head,
+    rear,
+    front,
+  } = guideStroke(g, a, b, size);
+  const sw = g.strokeWidth ?? 0.95;
+  if (head && !g.bend && !g.dash) {
     const h = g.headSize ?? size * 0.43;
-    p.arrow(a, b, sw, h, h * 0.7, g.kind === "double");
+    p.arrow(a, b, sw, h, h * 0.7, g.kind === "double", g.stroke);
   } else {
-    const d = g.bend ? "Q" + (x + 2 * u) + "," + (y + 2 * v) + " " : "L";
-    p.path("M" + xy(a) + d + xy(b), sw, undefined, "black", undefined, g.dash);
+    p.path(path, sw, undefined, g.stroke, repeat ? "round" : undefined, g.dash);
+    if (head) {
+      p.arrow(front, b, 0, head, head * 0.7, false, g.stroke);
+      if (g.kind === "double") p.arrow(rear, a, 0, head, head * 0.7, false, g.stroke);
+    }
   }
   if (g.label) {
     const fs = g.fontSize ?? size;
     const w = printLabelWidth(g.label, fs);
-    p.rect(x + u + (g.dx ?? 0) - w / 2 - 2, y + v + (g.dy ?? 0) - fs * 0.45, w + 4, fs * 0.9, 0, "white");
-    p.label(g, "label", () => diagramText(p, x + u + (g.dx ?? 0), y + v + (g.dy ?? 0), g.label!, fs));
+    p.rect(x + (g.dx ?? 0) - w / 2 - 2, y + (g.dy ?? 0) - fs * 0.45, w + 4, fs * 0.9, 0, "white");
+    p.label(g, "label", () => diagramText(p, x + (g.dx ?? 0), y + (g.dy ?? 0), g.label!, fs));
   }
 }
 

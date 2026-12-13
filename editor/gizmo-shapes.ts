@@ -292,6 +292,7 @@ export type GizmoShape =
   | {kind:'bubbleBase';vertical:boolean;span:number;at:number}
   | {kind:'boxRound';radius:number;max:number}
   | {kind:'valueEdge';vertical:boolean;span:number;value:number;baseline:number}
+  | {kind:'strokeControl';mode:'bend'|'radius'|'lead'|'coils'|'head';angle:number;value:number;span:number;lift?:number}
   | {kind:'dimensionSlide';angle:number;span:number;value:number}
   | {kind:'tableEdge';column:boolean;span:number;value:number}
   | {kind:'frameCorner';left:boolean;top:boolean;w:number;h:number}

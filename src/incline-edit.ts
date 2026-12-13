@@ -112,9 +112,10 @@ export function measureIncline(
   const layout = inclineLayout(m),
     a = layout.anchor(from),
     b = layout.anchor(to);
-  if (distance(a, b) < 0.001 || guide.kind !== "dimension") throw Error("거리를 표시할 두 점을 선택하세요.");
-  const baseline = (guide.baseline ?? 0) + (guide.axis === "aligned" ? 0 : guide.axis === "y" ? a.x : a.y);
-  const entry = {...guide, from, to, baseline, fontSize: guide.fontSize ?? fontSize};
+  if (distance(a, b) < 0.001) throw Error("서로 다른 두 점을 선택하세요.");
+  const entry = {...guide, from, to, fontSize: guide.fontSize ?? fontSize};
+  if (guide.kind === "dimension")
+    entry.baseline = (guide.baseline ?? 0) + (guide.axis === "aligned" ? 0 : guide.axis === "y" ? a.x : a.y);
   const key = "guides:" + (m.guides?.length ?? 0);
   return {key, next: {...m, guides: [...(m.guides ?? []), entry]}};
 }

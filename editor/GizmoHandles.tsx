@@ -1,5 +1,6 @@
 import {resolveParts,type PartPick} from './selection'
 import {northPath} from '../src/diagram-vector'
+import {StrokeGrip} from './StrokeGrip'
 import {StripGrip} from './StripGrip'
 import {LivingGrip} from './LivingGrip'
 import {FlowGrip,LinkTrace} from './FlowGrip'
@@ -85,6 +86,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
         <path className="part-detail part-line" d="M-10,-3L-13,0L-10,3M10,-3L13,0L10,3"/>
       </g>
     }
+    case 'strokeControl':return <StrokeGrip {...{shape,z}}/>
     case 'dimensionSlide':{
       const side=shape.span>0?-1:1
       return <g transform={'rotate('+shape.angle+')'}>
@@ -568,6 +570,7 @@ function hint(shape:GizmoShape, label:string) {
     case 'bubbleBase':return '변을 따라 꼬리 시작 위치 조절'
     case 'boxRound':return '모서리 반지름 · 대각선으로 드래그'
     case 'valueEdge':return label+' · 끌어서 값 변경'
+    case 'strokeControl':return label+({bend:' · 가운데를 당겨 휘기 · Shift 직선',radius:' · 위아래로 끌어 폭 변경',coils:' · 좌우로 끌어 횟수 변경',lead:' · 안쪽으로 끌어 양쪽 여백 늘리기',head:' · 화살촉 끝에서 멀어지면 커집니다'}[shape.mode])
     case 'dimensionSlide':return label+' · 끌어서 치수선 간격 조절'
     case 'tableEdge':return label+' · '+formatSize(shape.value)
     case 'frameCorner':return '그래프 영역 크기 조절'
@@ -812,6 +815,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'bubbleTip':return '↔ '+formatSize(-s.dx)+'  ↕ '+formatSize(-s.dy)
     case 'bubbleBase':return formatSize(s.at*100)+'%'
     case 'boxRound':return 'R '+formatSize(s.radius)
+    case 'strokeControl':return formatSize(s.value)+(s.mode==='coils'?'회':'')
     case 'valueEdge':
     case 'dimensionSlide':
     case 'tableEdge':return formatSize(s.value)

@@ -2,7 +2,15 @@ import { axesTool } from '../src/plot-compose'
 import { flowTool } from '../src/flow-compose'
 import { PaintField } from './PaintField'
 import { Numeric, Section } from './PropertyControls'
-import { defaults, definitions, painted, shapeTool, writingTool, type DrawingStyle } from './drawing-tools'
+import {
+  connectorTool,
+  defaults,
+  definitions,
+  painted,
+  shapeTool,
+  writingTool,
+  type DrawingStyle,
+} from './drawing-tools'
 import type { DrawTool } from './model'
 import { Check, RotateCcw, X } from 'lucide-react'
 
@@ -55,10 +63,9 @@ export function DrawingInspector({
             </>
           )}
           {tool === 'pen' && <p>마지막 점을 취소하려면 Backspace, 전체 경로를 취소하려면 Esc를 누르세요.</p>}
-          {tool === 'dimension' && (
+          {(tool === 'dimension' || connectorTool(tool)) && (
             <p>
-              빗면의 두 점에 맞추면 점을 옮길 때 치수선이 따라옵니다. Ctrl 또는 ⌘을 누르고 그리면 연결하지
-              않습니다.
+              빗면의 두 점에 맞추면 점을 옮길 때 선이 따라옵니다. Ctrl 또는 ⌘을 누르고 그리면 연결하지 않습니다.
             </p>
           )}
           {tool === 'formula' && (
@@ -95,6 +102,37 @@ export function DrawingInspector({
           </Section>
         )}
         <Section name="새 요소">
+          {(tool === 'spring' || tool === 'waveLine') && (
+            <>
+              {tool === 'spring' ? (
+                <Numeric
+                  name="감은 횟수"
+                  value={style.coils}
+                  bounds={[1, 128, 1]}
+                  change={(coils) => set({ coils })}
+                />
+              ) : (
+                <Numeric
+                  name="파동 수"
+                  value={style.cycles}
+                  bounds={[1, 128, 1]}
+                  change={(cycles) => set({ cycles })}
+                />
+              )}
+              <Numeric
+                name={tool === 'spring' ? '용수철 반지름' : '진폭'}
+                value={style.amplitude}
+                bounds={[0.05, 500, 0.1]}
+                change={(amplitude) => set({ amplitude })}
+              />
+              <Numeric
+                name="양 끝 직선 길이"
+                value={tool === 'spring' ? style.springLead : style.waveLead}
+                bounds={[0, 500, 0.1]}
+                change={(v) => set(tool === 'spring' ? { springLead: v } : { waveLead: v })}
+              />
+            </>
+          )}
           {tool === 'polygon' && (
             <Numeric name="꼭짓점 수" value={style.sides} bounds={[3, 32, 1]} change={(sides) => set({ sides })} />
           )}
@@ -117,7 +155,7 @@ export function DrawingInspector({
               {painted(tool) && (
                 <>
                   <PaintField name="선 색상" value={style.stroke} change={(stroke) => set({ stroke })} />
-                  {toggle('dashed', '점선')}
+                  {tool !== 'dashedLine' && toggle('dashed', '점선')}
                 </>
               )}
             </>

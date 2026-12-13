@@ -7,7 +7,7 @@ import { constrainLine, shapeDraft } from '../src/shape-transform'
 import type { LayerBounds } from '../src/layer-geometry'
 import type { DiagramPoint as Point } from '../src/diagram-types'
 import type { FigureMark } from '../src/types'
-import { decorate, definitions, makeDrawing, writingTool, type DrawingStyle } from './drawing-tools'
+import { connectorTool, decorate, definitions, makeDrawing, writingTool, type DrawingStyle } from './drawing-tools'
 import { isDrawTool, round, type Tool } from './model'
 import { Badge, formatSize, GuideLines } from './GripPrimitives'
 import { DrawingPreview } from './DrawingPreview'
@@ -246,16 +246,7 @@ export function useAuthoring({
         : snapToInk({ x: p.x + dx, y: p.y + dy }, bounds.current, [], z, event, pins.current)
       const a = origin.x,
         b = origin.y
-      const line = [
-        'slope',
-        'arrow',
-        'doubleArrow',
-        'rule',
-        'dashedLine',
-        'dimension',
-        'angle',
-        'leader',
-      ].includes(tool)
+      const line = connectorTool(tool) || ['slope', 'rule', 'dimension', 'angle', 'leader'].includes(tool)
       const slope = tool === 'slope' && event.shiftKey
       const theta = (Math.round((Math.atan2(end.y - b, end.x - a) * 12) / Math.PI) * Math.PI) / 12
       const len = Math.hypot(end.x - a, end.y - b)
@@ -277,7 +268,7 @@ export function useAuthoring({
       const endPin =
         !click && (!event.shiftKey || Math.hypot(x + u - end.x, y + v - end.y) < 0.001) ? end.pin : undefined
       const pair =
-        tool === 'dimension' &&
+        (tool === 'dimension' || connectorTool(tool)) &&
         origin.pin?.key &&
         endPin?.key &&
         endPin.layer === origin.pin.layer &&

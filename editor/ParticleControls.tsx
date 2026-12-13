@@ -304,7 +304,7 @@ export function ParticleControls(props: ScienceProps<ParticleSceneMark>) {
             {toggle([...p, 'surface'], '입자 가장자리에서 시작')}
             {num([...p, 'startGap'], '시작 여백', 0, 0, 500)}
             {num([...p, 'endGap'], '끝 여백', 0, 0, 500)}
-            {g.kind !== 'double' && (
+            {(!g.kind || g.kind === 'line' || g.kind === 'arrow') && (
               <>
                 <Toggle
                   label="물결 경로"

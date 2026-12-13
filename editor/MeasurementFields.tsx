@@ -4,6 +4,7 @@ import type { DiagramPoint as Point, DiagramGuide, DiagramAngleGuide } from '../
 import type { CommonFields } from './OffsetFields'
 import { Toggle } from 'dialkit'
 import type { Path } from './model'
+import { periodicGuide } from '../src/guide-geometry'
 import { Pick } from './ScienceFields'
 
 export function DimensionProjection({
@@ -109,6 +110,8 @@ export function MeasurementFields<T>({
             line: '선분',
             arrow: '화살표',
             double: '양쪽 화살표',
+            spring: '용수철',
+            wave: '물결선',
             dimension: '치수선',
           })}
           {g.kind === 'dimension' ? (
@@ -124,20 +127,45 @@ export function MeasurementFields<T>({
               )}
               {g.gap && num([...p, 'gap'], '비울 길이', fs, 0.1, 250)}
             </>
+          ) : periodicGuide(g) ? (
+            <>
+              {num(
+                [...p, 'coils'],
+                g.kind === 'wave' ? '파동 수' : '감은 횟수',
+                g.kind === 'wave' ? 4 : 7,
+                1,
+                128,
+                1,
+              )}
+              {num([...p, 'radius'], g.kind === 'wave' ? '진폭' : '용수철 반지름', fs * 0.5, 0.05, 500)}
+              {num([...p, 'lead'], '양 끝 직선 길이', g.kind === 'wave' ? 0 : (fs * 2) / 3, 0, 1000)}
+              {toggle([...p, 'invert'], '반대쪽부터 시작')}
+              <p className="science-help">
+                가운데 손잡이를 위아래로 끌어 폭을, 숫자를 좌우로 끌어 반복 횟수를 바꾸세요.
+              </p>
+            </>
           ) : (
-            (!g.kind || g.kind === 'line') && num([...p, 'bend'], '휘어짐', 0, -150, 150)
+            !('wave' in g && g.wave && g.kind !== 'double') && (
+              <>
+                {num([...p, 'bend'], '휘어짐', 0, -2000, 2000)}
+                {!!g.bend && (
+                  <div className="science-row">
+                    <button onClick={() => clear([...p, 'bend'])}>직선으로</button>
+                    <button onClick={() => set([...p, 'bend'], -g.bend!)}>반대로 휘기</button>
+                  </div>
+                )}
+              </>
+            )
           )}
-          {g.kind &&
-            g.kind !== 'line' &&
-            num([...p, 'headSize'], '화살촉 크기', fs * (g.kind === 'dimension' ? 0.47 : 0.43), 1, 100)}
-          {(!g.kind || g.kind === 'line' || g.kind === 'dimension') && (
-            <Toggle
-              label="점선"
-              checked={!!g.dash}
-              onChange={(v) => (v ? set([...p, 'dash'], [4, 3]) : clear([...p, 'dash']))}
-            />
-          )}
-          {g.dash && (!g.kind || g.kind === 'line' || g.kind === 'dimension') && (
+          {(g.kind === 'arrow' || g.kind === 'double' || g.kind === 'dimension') &&
+            num([...p, 'headSize'], '화살촉 크기', fs * (g.kind === 'dimension' ? 0.47 : 0.43), 0.5, 500)}
+          {g.kind !== 'dimension' && text([...p, 'stroke'], '선 색상', '#000000')}
+          <Toggle
+            label="점선"
+            checked={!!g.dash}
+            onChange={(v) => (v ? set([...p, 'dash'], [4, 3]) : clear([...p, 'dash']))}
+          />
+          {g.dash && (
             <div className="dash-pairs">
               {g.dash.map((n, i) =>
                 num(

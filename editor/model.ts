@@ -131,6 +131,9 @@ export function label(m: RecordNode, i: number): string {
     if (m.angles?.length) return '각도'
     if (m.annotations?.[0]) return m.annotations[0].box?.tail ? '말풍선' : '텍스트 상자'
     const g = m.guides?.[0]
+    if (g?.kind === 'spring') return '용수철'
+    if (g?.kind === 'wave') return '물결선'
+    if (g?.kind === 'arrow' && g.bend) return '곡선 화살표'
     if (g?.kind === 'dimension') return '치수선'
     if (g?.kind === 'line') return g.dash ? '점선' : '선분'
     return g?.kind === 'double' ? '양쪽 화살표' : '화살표'

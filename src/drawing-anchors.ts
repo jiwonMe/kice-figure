@@ -5,6 +5,7 @@ import {flowLayout} from "./flow-geometry.js";
 import {apparatusLayout} from "./apparatus-geometry.js";
 import {motionLayout} from "./motion-geometry.js";
 import {signalLayout} from "./signal-geometry.js";
+import {guideStroke} from "./guide-geometry.js";
 import {between} from "./diagram-vector.js";
 
 /** Actual construction points, in layer coordinates, without stroke bounds or label padding. */
@@ -41,7 +42,10 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       for (const s of m.shapes) for (const k of s.knots) point(k, "경로 점");
       break;
     case "drawingGuide":
-      for (const g of m.guides ?? []) line(g.from, g.to);
+      for (const g of m.guides ?? []) {
+        line(g.from, g.to);
+        if (g.bend && g.kind !== "dimension") point(guideStroke(g, g.from, g.to, m.fontSize ?? 18).mid, "곡선 중점");
+      }
       for (const g of m.angles ?? []) {
         point(g.vertex, "각의 꼭짓점");
         point(g.from, "시작점");

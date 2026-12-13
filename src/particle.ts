@@ -18,8 +18,8 @@ export function particleScene(m: ParticleSceneMark) {
         diagramGuide(p, g, a, b, fs);
         continue;
       }
-      p.path(wave.path, g.strokeWidth ?? sw, undefined, "black", "round", g.dash);
-      if (head) p.arrow(wave.base, b, 0, head, head * 0.7);
+      p.path(wave.path, g.strokeWidth ?? sw, undefined, g.stroke, "round", g.dash);
+      if (head) p.arrow(wave.base, b, 0, head, head * 0.7, false, g.stroke);
       if (g.label)
         p.label(g, "label", () =>
           offsetLabel(p, {text: g.label!, dx: g.dx, dy: g.dy, fontSize: g.fontSize}, wave.mid, fs),
