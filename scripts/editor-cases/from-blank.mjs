@@ -20,7 +20,7 @@ async function board({page, wait, click, shot, h, drag}, id, width, height) {
     const el = page.getByRole("spinbutton", {name, exact: true}).first();
     await el.fill(String(v));
     await el.press("Enter");
-    await wait(75);
+    await wait(85);
   };
   const color = async (name, v) => {
     const el = page.locator(".paint-field").getByLabel(name, {exact: true});
@@ -90,7 +90,51 @@ async function board({page, wait, click, shot, h, drag}, id, width, height) {
     assert(!doc.marks.some((m) => m.type === "image"));
     return doc.marks;
   }
-  return {stroke, numbers, color, write, tool, clickAt, dimension, finish, button};
+  const place = async (kind, x, y) => {
+    if (!(await page.locator(".asset-search").count())) await button("에셋").click();
+    const key = "device-" + kind;
+    const search = page.locator(".asset-search input");
+    await search.fill(key);
+    await page
+      .locator('[data-asset="' + key + '"]')
+      .dragTo(page.locator(".board"), {targetPosition: {x: x * z, y: y * z}});
+    await wait(200);
+  };
+  const option = async (label, choice) => {
+    await page
+      .locator(".dialkit-select-trigger")
+      .filter({has: page.getByText(label, {exact: true})})
+      .first()
+      .click();
+    await page.locator(".dialkit-select-option").filter({hasText: choice}).first().click();
+    await wait(135);
+  };
+  const label = async (name, text, x, y, fs) => {
+    const input = page.getByLabel(name, {exact: true}).first();
+    await input.fill(text);
+    await page.keyboard.press("Tab");
+    await wait(120);
+    if (x === undefined && y === undefined && fs === undefined) return;
+    const pos = page
+      .locator("details")
+      .filter({has: page.getByText(name + " 배치", {exact: true})})
+      .last();
+    const title = page.getByText(name + " 배치", {exact: true}).last();
+    await title.click();
+    for (const [title, value] of [
+      ["가로 이동", x],
+      ["세로 이동", y],
+      ["글자 크기", fs],
+    ]) {
+      if (value === undefined) continue;
+      const field = pos.getByRole("spinbutton", {name: title, exact: true});
+      await field.fill(String(value));
+      await field.press("Enter");
+      await wait(90);
+    }
+    await title.click();
+  };
+  return {stroke, numbers, color, write, tool, clickAt, dimension, finish, button, place, option, label};
 }
 async function circularMotion(ctx, double) {
   const id = double ? "2024-CSAT-physics2-Q09-F01" : "2026-CSAT-physics2-Q06-F01";
@@ -183,6 +227,99 @@ async function circularMotion(ctx, double) {
   assert.equal(marks.filter((m) => m.type === "drawingGuide").length, 4);
 }
 export default {
+  async springLoad(ctx) {
+    const {tool, numbers, stroke, write, place, option, label, finish} = await board(
+      ctx,
+      "2027-JUN-physics1-Q10-F01",
+      324,
+      384,
+    );
+    const {pick, wait, page} = ctx;
+    await place("ceiling", 141, 24);
+    await pick("편집할 부분", "scene");
+    await numbers("위치 X", 141.315);
+    await numbers("위치 Y", 23.61);
+    await numbers("기본 선 굵기", 1.08);
+    await numbers("기본 글자 크기", 26.7);
+    await pick("편집할 부분", "units:ceiling1");
+    await numbers("너비", 258.6);
+    await numbers("높이", 15.1);
+    await numbers("선 굵기", 1.12);
+    await place("pulley", 141, 60);
+    await numbers("매단 거리", 0);
+    await numbers("걸이에서 X", 0.035);
+    await numbers("바퀴 지름", 69.2);
+    await numbers("높이", 71.66);
+    await numbers("선 굵기", 0.93);
+    const coupled = page.getByText("양쪽 실 길이 연동", {exact: true}).locator("..");
+    await coupled.getByText("Off", {exact: true}).click();
+    await wait();
+    await place("load", 107, 214);
+    await numbers("매단 거리", 134.16);
+    await numbers("걸이에서 X", 0.86);
+    await numbers("너비", 50.62);
+    await numbers("높이", 37.57);
+    await numbers("연결선 굵기", 1);
+    await label("장치 표기", "3*m*", 0, 0.28, 27.57);
+    await label("설명", "A", -40.14, -17.41, 27.68);
+    await label("연결 표기", "실", -15.44, -10.73, 23.32);
+    await place("load", 175.5, 129.5);
+    await numbers("매단 거리", 48.19);
+    await numbers("걸이에서 X", -0.72);
+    await numbers("너비", 50.62);
+    await numbers("높이", 37.56);
+    await numbers("연결선 굵기", 1);
+    await label("장치 표기", "*m*_B", 0, 0.28, 27.65);
+    await label("설명", "B", 40.1, -17.61, 27.69);
+    await numbers("선 굵기", 1.09);
+    await place("load", 175.5, 278);
+    await option("매단 방식", "용수철");
+    await numbers("매단 거리", 111.64);
+    await numbers("너비", 50.62);
+    await numbers("높이", 37.56);
+    await numbers("코일 반지름", 12.47);
+    await numbers("감은 수", 8);
+    await numbers("연결선 굵기", 1.22);
+    await label("장치 표기", "*m*_C", 0, 0.28, 27.65);
+    await label("설명", "C", 40.2, -18, 27.6);
+    await label("연결 표기", "S", -24.9, 4.71, 27.71);
+    await pick("편집할 부분", "units:pulley1");
+    await coupled.getByText("On", {exact: true}).click();
+    await wait();
+    await place("floor", 141, 296);
+    await numbers("위치 X", 0);
+    await numbers("위치 Y", 299.78);
+    await numbers("너비", 258.65);
+    await numbers("높이", 27.75);
+    await numbers("선 굵기", 1.37);
+    await pick("바탕색", "#e4e4e4");
+    await label("장치 표기", "수평면", 91.15, 14.44, 23.56);
+    await page.locator(".file-tabs").getByText("레이어", {exact: true}).click();
+    for (const y of [170.5, 184.5]) {
+      await tool("l");
+      await numbers("선 굵기", 1.05);
+      const dd = page.getByRole("checkbox", {name: "점선", exact: true});
+      if ((await dd.getAttribute("aria-checked")) !== "true") await dd.click();
+      await stroke(191.5, y, 230, y);
+    }
+    for (const [a, b] of [
+      [151.6, 170],
+      [203.6, 185],
+    ]) {
+      await tool("Shift+l");
+      await numbers("선 굵기", 1.35);
+      await stroke(210.4, a, 210.4, b);
+      await numbers("화살촉 크기", 10.65);
+    }
+    await write(240, 181, "*d*", 27);
+    await write(141.6, 365, "(가)", 29.4);
+    await wait();
+    const result = await finish();
+    assert.equal(result[0].units.length, 6);
+    assert.equal(result[0].units[4].hang.kind, "spring");
+    assert.equal(result[0].units[4].support, result[0].units[3].id);
+  },
+
   async support(ctx) {
     const {tool, numbers, write, color, button, stroke, finish, clickAt, dimension} = await board(
       ctx,

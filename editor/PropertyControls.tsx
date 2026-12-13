@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState, type ReactNode } from 'react'
+import { useRef, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { TextControl } from 'dialkit'
 import { numericExpression } from '../src/numeric-expression'
 import './property.css'
@@ -89,6 +89,11 @@ export function Numeric({
   const input = useRef<HTMLInputElement>(null),
     scrub = useRef<Scrub | null>(null),
     revert = useRef(false)
+  // Focus reveals extra decimal places. Select after React writes the
+  // precise value, otherwise the browser collapses the selection at the end.
+  useLayoutEffect(() => {
+    if (focused) input.current?.select()
+  }, [focused])
   const live = useRef(change)
   live.current = change
   const compact = shortName(name)
@@ -197,10 +202,9 @@ export function Numeric({
         spellCheck={false}
         value={draft ?? String(Number(value.toFixed(focused ? 10 : 4)))}
         onChange={(e) => setDraft(e.target.value)}
-        onFocus={(e) => {
+        onFocus={() => {
           focus(true)
           revert.current = false
-          e.target.select()
         }}
         onBlur={finish}
         onKeyDown={(e) => {
