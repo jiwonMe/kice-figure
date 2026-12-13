@@ -19016,6 +19016,9 @@
                 "type": "number",
                 "exclusiveMinimum": 0
               },
+              "hideThread": {
+                "type": "boolean"
+              },
               "shape": {
                 "enum": [
                   "block",
@@ -19618,6 +19621,34 @@
               "segment": {
                 "type": "integer",
                 "minimum": 0
+              },
+              "cut": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "segment": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "start": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "end": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "curl": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "segment",
+                  "start",
+                  "end"
+                ]
               }
             },
             "required": [

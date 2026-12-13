@@ -15,7 +15,8 @@ export function inclineTrack(m: InclineTrackMark) {
   for (const q of m.angles ?? []) diagramAngle(p, q, q.vertex, q.from, q.to, fs);
   for (const {c, d} of cords) if (d) p.path(d, c.strokeWidth ?? sw, undefined, "black", "butt", c.dash);
   for (const b of bodies)
-    if (b.tie && !cords.some(({c}) => c.from === b.id || c.to === b.id)) p.line(b.tie.x, b.tie.y, b.top.x, b.top.y, sw);
+    if (b.tie && !b.q.hideThread && !cords.some(({c}) => c.from === b.id || c.to === b.id))
+      p.line(b.tie.x, b.tie.y, b.top.x, b.top.y, sw);
   for (const {w, center: q, base, arm} of wheels) {
     const width = w.strokeWidth ?? sw * 0.78;
     p.circle(q.x, q.y, w.radius, width, w.fill ?? "#ccc");

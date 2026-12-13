@@ -44,6 +44,7 @@ const body = object(
     at: {oneOf: [...at.oneOf, hook]},
     width: positive,
     height: positive,
+    hideThread: flag,
     shape: {enum: ["block", "ball"]},
     angle: number,
     lift: number,
@@ -60,6 +61,7 @@ const wheel = object(
   ["id", "at", "dx", "dy", "radius"],
 );
 const end = {oneOf: [p, id]};
+const fraction = {...zero, maximum: 1};
 const cord = object(
   {
     id,
@@ -69,6 +71,11 @@ const cord = object(
     ...line,
     ...label,
     segment: {type: "integer", minimum: 0},
+    cut: object({segment: {type: "integer", minimum: 0}, start: fraction, end: fraction, curl: number}, [
+      "segment",
+      "start",
+      "end",
+    ]),
   },
   ["id", "from", "to"],
 );

@@ -242,7 +242,7 @@ export function Stage({
     warn,
   }
   const graph = usePlotInk(inkContext)
-  const incline = useInclineTool(inkContext)
+  const incline = useInclineTool({ ...inkContext, focusPart })
   const plot = incline.bar ? incline : graph
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return

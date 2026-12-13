@@ -110,7 +110,7 @@ async function board({page, wait, click, shot, h, drag}, id, width, height) {
     await wait(135);
   };
   const label = async (name, text, x, y, fs) => {
-    const input = page.getByLabel(name, {exact: true}).first();
+    const input = page.getByRole("textbox", {name, exact: true}).first();
     await input.fill(text);
     await page.keyboard.press("Tab");
     await wait(120);
@@ -134,7 +134,8 @@ async function board({page, wait, click, shot, h, drag}, id, width, height) {
     }
     await title.click();
   };
-  return {stroke, numbers, color, write, tool, clickAt, dimension, finish, button, place, option, label};
+  const point = (x, y) => [b.x + z * x, b.y + z * y];
+  return {stroke, numbers, color, write, tool, clickAt, dimension, finish, button, place, option, label, point};
 }
 async function circularMotion(ctx, double) {
   const id = double ? "2024-CSAT-physics2-Q09-F01" : "2026-CSAT-physics2-Q06-F01";
@@ -226,7 +227,155 @@ async function circularMotion(ctx, double) {
   assert.equal(marks.filter((m) => m.type === "text").length, labels.length);
   assert.equal(marks.filter((m) => m.type === "drawingGuide").length, 4);
 }
+async function horizontalRig(ctx, second) {
+  const {page, wait} = ctx;
+  const id = "2024-CSAT-physics1-Q10-F0" + (second ? 2 : 1);
+  const width = second ? 576 : 306;
+  const {stroke, numbers, color, write, tool, clickAt, dimension, finish, button, label, point} = await board(
+    ctx,
+    id,
+    width,
+    279,
+  );
+  const top = 84.55,
+    edge = second ? 207.65 : 53,
+    end = second ? 563 : 306,
+    axle = second ? 192.1 : 37.42,
+    ay = 77.17;
+  const xa = second ? 183.7 : 29,
+    ya = second ? 131.05 : 172.06,
+    xb = second ? 290.47 : 94.82,
+    xc = second ? 506.45 : 187.99,
+    y = 68.35;
+  const select = async (title, x, y) => {
+    await page
+      .locator(".incline-tools")
+      .getByRole("button", {name: title + " 놓기", exact: true})
+      .click();
+    if (x !== undefined) {
+      await page.mouse.click(...point(x, y));
+      await wait(185);
+    }
+  };
+  await tool("k");
+  await numbers("글자 크기", 27.5);
+  await numbers("선 굵기", 1.6);
+  await stroke(edge, top, end, top);
+  await select("도르래");
+  await stroke(edge, top, axle, ay);
+  await numbers("반지름", 8.4);
+  await numbers("지지대 굵기", 4.55);
+  await numbers("선 굵기", 0.88);
+  await select("매달기", xa, ya);
+  await numbers("너비", 32.44);
+  await numbers("매단 거리", ya - ay - 16.22);
+  await numbers("윤곽선 굵기", 0.97);
+  await label("내부 글자", "A", 0, 1.16, 27.5);
+  for (const x of [xb, xc]) {
+    await select("물체", x, top);
+    await numbers("너비", 32.44);
+    await numbers("윤곽선 굵기", 0.97);
+    await label("내부 글자", x === xb ? "B" : "C", 0, 0.81, 27.5);
+  }
+  const on = async (name) => {
+    await page.getByText(name, {exact: true}).locator("..").getByText("On", {exact: true}).click();
+    await wait();
+  };
+  await on("힘·속도 화살표");
+  await numbers("화살표 간격", 0);
+  await numbers("화살표 길이", 36.75);
+  await numbers("화살표 굵기", 1.85);
+  await numbers("화살촉 크기", 13);
+  await label("화살표 표기", "*F*", -1.78, -17.22, 26.8);
+  await select("실", xa, ya);
+  await page.mouse.click(...point(axle, ay));
+  await page.mouse.click(...point(xb, y));
+  await wait(190);
+  await numbers("실 굵기", 0.86);
+  {
+    await select("실", xb, y);
+    await page.mouse.click(...point(xc, y));
+    await wait(190);
+    await numbers("실 굵기", 0.86);
+    if (second) {
+      await ctx.click("실 자르기");
+      await wait();
+      const grip = ctx.h("R2 앞쪽 실 끝");
+      await ctx.drag(grip, -22, 0);
+      assert(Number(await page.getByRole("spinbutton", {name: "앞쪽 끝 위치"}).inputValue()) < 0.36);
+      await numbers("앞쪽 끝 위치", 0);
+      await numbers("뒤쪽 끝 위치", 0.902);
+      await numbers("잘린 끝 휘어짐", -4);
+      await ctx.shot("pulley-cut");
+      for (const [key, x, y] of [
+        ["A", 183.72, 172.08],
+        ["B", 249.55, 84.5],
+        ["B", 342.92, 84.5],
+      ]) {
+        await ctx.pick("편집할 부분", "bodies:" + key);
+        await select("이전 위치", x, y);
+        await numbers("선 길이", 4.32);
+        await numbers("공백", 3.06);
+      }
+    }
+  }
+  await tool("l");
+  await color("선 색상", "000000");
+  await numbers("선 굵기", 1.25);
+  await stroke(edge, top, edge, 231);
+  if (!second) {
+    await tool("Shift+l");
+    await numbers("선 굵기", 1.83);
+    await stroke(120, 42.2, 162.81, 42.2);
+    await numbers("화살촉 크기", 13.65);
+    await write(92.3, 29.65, "운동 방향", 24.4);
+  } else {
+    await tool("l");
+    await numbers("선 굵기", 1.57);
+    await stroke(0, top, 114.2, top);
+    await tool("l");
+    await numbers("선 굵기", 0.83);
+    await stroke(xa, 147.27, xa, 155.89);
+    await button("점선").click();
+    await wait();
+    await numbers("선 길이", 3.75);
+    await numbers("공백", 3);
+    for (const [x1, x2, t] of [
+      [232.98, 274.45, "*d*"],
+      [326.48, 490.41, "4*d*"],
+    ]) {
+      await tool("d");
+      await numbers("선 굵기", 0.9);
+      await numbers("글자 크기", 26.5);
+      await stroke(x1, top, x2, top);
+      await numbers("치수선 위치", 10.34);
+      await numbers("연장 길이", 9.2);
+      await numbers("화살촉 크기", 11.35);
+      const text = page.getByRole("textbox", {name: "표기", exact: true}).first();
+      await text.fill(t);
+      await text.press("Tab");
+      await wait();
+      await ctx.click("표기 위치와 크기");
+      await numbers("세로 이동", 18.19);
+    }
+    await write(268.53, 43.33, "정지", 24.31);
+    await write(51.9, 108.96, "수평면");
+    await write(500.2, 108.96, "수평면");
+  }
+  await write(second ? 357.09 : 203.25, 262.04, second ? "(나)" : "(가)", 30.7);
+  const result = await finish();
+  assert.equal(result[0].type, "inclineTrack");
+  assert.equal(result[0].cords.length, 2);
+  assert.equal(result[0].wheels.length, 1);
+  assert.equal(result[0].bodies.length, second ? 6 : 3);
+}
 export default {
+  async pulleyA(ctx) {
+    await horizontalRig(ctx, false);
+  },
+  async pulleyB(ctx) {
+    await horizontalRig(ctx, true);
+  },
   async springLoad(ctx) {
     const {tool, numbers, stroke, write, place, option, label, finish} = await board(
       ctx,

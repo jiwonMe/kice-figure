@@ -67,7 +67,7 @@ export function inclineHandles(m: InclineTrackMark, base: Path): Handle[] {
         },
       })
   }
-  for (const [i, { mid, d, c }] of cords.entries()) {
+  for (const [i, { mid, d, c, paths: spans }] of cords.entries()) {
     const p = [...base, 'cords', i],
       focus = 'cords:' + c.id
     paths.push({
@@ -78,6 +78,26 @@ export function inclineHandles(m: InclineTrackMark, base: Path): Handle[] {
       visual: { kind: 'curveTrace', d, ...mid },
       drag: () => [],
     })
+    const cut = c.cut
+    if (cut) {
+      const span = spans[cut.segment]
+      if (span.cut)
+        for (const side of ['start', 'end'] as const) {
+          const start = side === 'start'
+          controls.push({
+            ...span.cut[side],
+            focus,
+            showFor: [focus],
+            label: c.id + (start ? ' 앞쪽 실 끝' : ' 뒤쪽 실 끝'),
+            cursor: 'move',
+            visual: { kind: 'slopeCut', angle: span.dir + (start ? 0 : 180), value: cut[side] },
+            drag: (x, y) => {
+              const v = cut[side] + along(span.dir, x, y) / Math.max(0.001, span.length)
+              return [[[...p, 'cut', side], Math.max(start ? 0 : cut.start, Math.min(start ? cut.end : 1, v))]]
+            },
+          })
+        }
+    }
     if (c.label)
       labels.push(offsetGrip(c.label, mid, fs, [...p, 'label'], focus, c.id + ' 실 표기', 0, -fs * 0.61))
   }

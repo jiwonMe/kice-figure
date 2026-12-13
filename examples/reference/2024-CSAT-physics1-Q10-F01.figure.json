@@ -1,0 +1,197 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 306,
+    "height": 279
+  },
+  "marks": [
+    {
+      "type": "inclineTrack",
+      "x": 52.999,
+      "y": 84.549,
+      "knots": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 252.997,
+          "y": 0
+        }
+      ],
+      "fontSize": 27.5,
+      "strokeWidth": 1.6,
+      "wheels": [
+        {
+          "id": "P1",
+          "at": 0,
+          "dx": -15.579,
+          "dy": -7.38,
+          "radius": 8.4,
+          "armWidth": 4.55,
+          "strokeWidth": 0.88
+        }
+      ],
+      "bodies": [
+        {
+          "id": "A",
+          "at": {
+            "pulley": "P1",
+            "side": "left",
+            "length": 78.67
+          },
+          "width": 32.44,
+          "label": {
+            "text": "A",
+            "dy": 1.16
+          },
+          "strokeWidth": 0.97
+        },
+        {
+          "id": "B",
+          "at": 0.165298,
+          "width": 32.44,
+          "label": {
+            "text": "B",
+            "dy": 0.81
+          },
+          "strokeWidth": 0.97
+        },
+        {
+          "id": "C",
+          "at": 0.53356,
+          "width": 32.44,
+          "label": {
+            "text": "C",
+            "dy": 0.81
+          },
+          "strokeWidth": 0.97,
+          "arrow": {
+            "length": 36.75,
+            "label": {
+              "text": "*F*",
+              "dx": -1.78,
+              "dy": -17.22,
+              "fontSize": 26.8
+            },
+            "gap": 0,
+            "strokeWidth": 1.85,
+            "headSize": 13
+          }
+        }
+      ],
+      "cords": [
+        {
+          "id": "R1",
+          "from": "A",
+          "to": "B",
+          "via": [
+            {
+              "wheel": "P1",
+              "reverse": false
+            }
+          ],
+          "strokeWidth": 0.86
+        },
+        {
+          "id": "R2",
+          "from": "B",
+          "to": "C",
+          "via": [],
+          "strokeWidth": 0.86
+        }
+      ]
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 52.999
+          },
+          "y": {
+            "value": 84.549
+          },
+          "x2": {
+            "value": 52.999
+          },
+          "y2": {
+            "value": 230.997
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1.25
+          }
+        }
+      }
+    },
+    {
+      "type": "drawingGuide",
+      "x": 119.998,
+      "y": 42.199,
+      "fontSize": 27.5,
+      "strokeWidth": 1.83,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 42.809,
+            "y": 0
+          },
+          "strokeWidth": 1.83,
+          "kind": "arrow",
+          "headSize": 13.65
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 92.299
+          },
+          "y": {
+            "value": 29.65
+          },
+          "text": {
+            "value": "운동 방향"
+          },
+          "fontSize": {
+            "value": 24.4
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 203.247
+          },
+          "y": {
+            "value": 262.037
+          },
+          "text": {
+            "value": "(가)"
+          },
+          "fontSize": {
+            "value": 30.7
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {assertFigureSchema, compileFigure, renderSVG} from "../src/index.js";
 import {
   makeIncline,
+  priorInclineBody,
+  toggleInclineCut,
   splitIncline,
   extendIncline,
   removeInclinePart,
@@ -87,4 +89,37 @@ test("dragging slides bodies along a surface, detaches them on request, and chan
   const shortened = removeInclinePart(long, "knots:1");
   assert.equal(shortened.knots.length, 2);
   validate(shortened);
+});
+
+test("cut and reconnect the chosen segment while both terminals stay attached", async () => {
+  const m = makeIncline(298, 213);
+  const c = m.cords![0];
+  m.cords![0] = toggleInclineCut(c, 1);
+  const layout = inclineLayout(m);
+  const [first, last] = layout.cords[0].paths;
+  assert(!first.cut);
+  assert(last.cut && last.d.includes("C"));
+  assert(Math.abs(distance(last.a, last.cut.start) / last.length - 0.36) < 1e-4);
+  const svg = await renderSVG(validate(m));
+  assert(!svg.includes("NaN"));
+  const short = removeInclinePart(m, "wheels:P1");
+  assert.equal(short.cords![0].cut!.segment, 0);
+  validate(short);
+  assert.deepEqual(toggleInclineCut(m.cords![0]), c);
+  m.cords![0].cut!.end = 0.1;
+  assert.throws(() => inclineLayout(m), /순서/);
+});
+test("dashed position copies reuse geometry without extra letters, arrows or suspension lines", () => {
+  const m = makeIncline(210, 130);
+  const a = priorInclineBody(m, "A", 0.38, {x: 22, y: 15});
+  assert.equal(a.key, "bodies:A1");
+  const b = a.next.bodies.at(-1)!;
+  assert.deepEqual([b.at, b.label, b.caption, b.arrow, b.fill], [0.38, undefined, undefined, undefined, "none"]);
+  const c = priorInclineBody(a.next, "C", 1, {x: 23, y: 35}).next;
+  const part = inclineLayout(c).body("C1");
+  assert.equal(part.hang!.pulley, "P1");
+  assert.equal(part.q.hideThread, true);
+  assert(Math.abs(part.center.y - 35) < 1e-5);
+  assert.equal(m.bodies!.length, 3);
+  validate(c);
 });

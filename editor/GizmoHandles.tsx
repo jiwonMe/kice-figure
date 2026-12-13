@@ -236,6 +236,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'slopeBody':
     case 'slopeWheel':
     case 'slopeNode':
+    case 'slopeCut':
     case 'slopeGrade':
     case 'slopeSize':
     case 'slopeStrip':return <InclineGrip {...{shape,z}}/>
@@ -669,6 +670,7 @@ function hint(shape:GizmoShape, label:string) {
     case 'slopeBody':return label+(shape.mode==='rail'?' · 경로를 따라 이동 · Shift로 분리':shape.mode==='rope'?' · 실 길이 조절 · Shift로 분리':' · 끌어서 이동')
     case 'slopeWheel':return label+' · 중심을 끌어 축 옮기기'
     case 'slopeNode':return label+' · 경로를 따라 위치 변경'
+    case 'slopeCut':return label+' · 끌어서 실 길이 조절'
     case 'slopeGrade':return label+' · 끌어서 경사 조절 · Shift 15° 단위'
     case 'slopeSize':return label+' · 끌어서 조절'
     case 'slopeStrip':return label+' · 경로 위에서 구간 이동'
@@ -900,6 +902,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'dashPhase':return formatSize(s.phase)
     case 'symbolRadius':return formatSize(2*s.rx)+' × '+formatSize(2*s.ry)
     case 'slopeBody':return s.mode==='air'?xy:s.mode==='rail'?'위치 '+formatSize(s.value):'실 '+formatSize(s.value)
+    case 'slopeCut':return formatSize(s.value*100)+'%'
     case 'slopeGrade':return formatSize(s.angle)+'° · '+formatSize(s.length)
     case 'slopeWheel':return 'R '+formatSize(s.r)
     case 'slopeSize':return formatSize(s.value)

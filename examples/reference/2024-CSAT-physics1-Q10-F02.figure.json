@@ -1,0 +1,375 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 576,
+    "height": 279
+  },
+  "marks": [
+    {
+      "type": "inclineTrack",
+      "x": 207.646,
+      "y": 84.548,
+      "knots": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 355.344,
+          "y": 0
+        }
+      ],
+      "fontSize": 27.5,
+      "strokeWidth": 1.6,
+      "wheels": [
+        {
+          "id": "P1",
+          "at": 0,
+          "dx": -15.551,
+          "dy": -7.379,
+          "radius": 8.4,
+          "armWidth": 4.55,
+          "strokeWidth": 0.88
+        }
+      ],
+      "bodies": [
+        {
+          "id": "A",
+          "at": {
+            "pulley": "P1",
+            "side": "left",
+            "length": 37.66
+          },
+          "width": 32.44,
+          "label": {
+            "text": "A",
+            "dy": 1.16
+          },
+          "strokeWidth": 0.97
+        },
+        {
+          "id": "B",
+          "at": 0.233064,
+          "width": 32.44,
+          "label": {
+            "text": "B",
+            "dy": 0.81
+          },
+          "strokeWidth": 0.97
+        },
+        {
+          "id": "C",
+          "at": 0.840858,
+          "width": 32.44,
+          "label": {
+            "text": "C",
+            "dy": 0.81
+          },
+          "strokeWidth": 0.97,
+          "arrow": {
+            "length": 36.75,
+            "label": {
+              "text": "*F*",
+              "dx": -1.78,
+              "dy": -17.22,
+              "fontSize": 26.8
+            },
+            "gap": 0,
+            "strokeWidth": 1.85,
+            "headSize": 13
+          }
+        },
+        {
+          "id": "A1",
+          "width": 32.44,
+          "dash": [
+            4.32,
+            3.06
+          ],
+          "fill": "none",
+          "at": {
+            "pulley": "P1",
+            "side": "left",
+            "length": 78.688
+          },
+          "strokeWidth": 0.97,
+          "hideThread": true
+        },
+        {
+          "id": "B1",
+          "width": 32.44,
+          "dash": [
+            4.32,
+            3.06
+          ],
+          "fill": "none",
+          "at": 0.117908,
+          "strokeWidth": 0.97
+        },
+        {
+          "id": "B2",
+          "width": 32.44,
+          "dash": [
+            4.32,
+            3.06
+          ],
+          "fill": "none",
+          "at": 0.380665,
+          "strokeWidth": 0.97
+        }
+      ],
+      "cords": [
+        {
+          "id": "R1",
+          "from": "A",
+          "to": "B",
+          "via": [
+            {
+              "wheel": "P1",
+              "reverse": false
+            }
+          ],
+          "strokeWidth": 0.86
+        },
+        {
+          "id": "R2",
+          "from": "B",
+          "to": "C",
+          "via": [],
+          "strokeWidth": 0.86,
+          "cut": {
+            "segment": 0,
+            "start": 0,
+            "end": 0.902,
+            "curl": -4
+          }
+        }
+      ]
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 207.646
+          },
+          "y": {
+            "value": 84.548
+          },
+          "x2": {
+            "value": 207.646
+          },
+          "y2": {
+            "value": 230.995
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1.25
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 84.548
+          },
+          "x2": {
+            "value": 114.198
+          },
+          "y2": {
+            "value": 84.548
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1.57
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 183.697
+          },
+          "y": {
+            "value": 147.267
+          },
+          "x2": {
+            "value": 183.697
+          },
+          "y2": {
+            "value": 155.887
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 0.83
+          },
+          "strokeDash": {
+            "value": [
+              3.75,
+              3
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "drawingGuide",
+      "x": 232.976,
+      "y": 84.548,
+      "fontSize": 26.5,
+      "strokeWidth": 0.9,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 41.469,
+            "y": 0
+          },
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "axis": "x",
+          "baseline": 10.34,
+          "label": "*d*",
+          "dx": 0,
+          "dy": 18.19,
+          "extension": 9.2,
+          "headSize": 11.35
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 326.474,
+      "y": 84.548,
+      "fontSize": 26.5,
+      "strokeWidth": 0.9,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 163.927,
+            "y": 0
+          },
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "axis": "x",
+          "baseline": 10.34,
+          "label": "4*d*",
+          "dx": 0,
+          "dy": 18.19,
+          "extension": 9.2,
+          "headSize": 11.35
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 268.525
+          },
+          "y": {
+            "value": 43.329
+          },
+          "text": {
+            "value": "정지"
+          },
+          "fontSize": {
+            "value": 24.31
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 51.899
+          },
+          "y": {
+            "value": 108.958
+          },
+          "text": {
+            "value": "수평면"
+          },
+          "fontSize": {
+            "value": 24.31
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 500.191
+          },
+          "y": {
+            "value": 108.958
+          },
+          "text": {
+            "value": "수평면"
+          },
+          "fontSize": {
+            "value": 24.31
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 357.083
+          },
+          "y": {
+            "value": 262.035
+          },
+          "text": {
+            "value": "(나)"
+          },
+          "fontSize": {
+            "value": 30.7
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -40,6 +40,14 @@ export function InclineGrip({ shape: s, z }: { shape: InclineShape; z: number })
         </>
       )
     }
+    case 'slopeCut':
+      return (
+        <g transform={rotate}>
+          <circle className="handle-target" r={12} />
+          <circle className="control-surface" r={6} />
+          <path d="M-4,0 C-3,-5 1,4 4,0M7,-3L10,0L7,3" className="glyph-line" />
+        </g>
+      )
     case 'slopeGrade':
       return (
         <g transform={rotate}>

@@ -261,6 +261,7 @@ export type InclineShape =
  | {kind:'slopeBody';d:string;x:number;y:number;angle:number;mode:'air'|'rail'|'rope';value:number;w:number;h:number}
  | {kind:'slopeWheel';angle:number;r:number;dx:number;dy:number}
  | {kind:'slopeNode';angle:number;r:number}
+ | {kind:'slopeCut';angle:number;value:number}
  | {kind:'slopeGrade';angle:number;length:number}
  | {kind:'slopeSize';angle:number;value:number;mode:'width'|'height'|'radius'|'depth'|'force'}
  | {kind:'slopeStrip';d:string;x:number;y:number;angle:number;value:number}

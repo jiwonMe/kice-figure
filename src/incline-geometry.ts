@@ -79,6 +79,17 @@ export function tangentSpan(a: Point, r1: number, b: Point, r2: number) {
     ny = (c * t.y - s * t.x) / d;
   return {a: {x: a.x + nx * r1, y: a.y + ny * r1}, b: {x: b.x + nx * r2, y: b.y + ny * r2}};
 }
+/** A cut end goes slack near the opening. Keep the taut part tangent to its wheel. */
+function looseEnd(a: Point, b: Point, dir: number, curl: number, fs: number) {
+  const d = distance(a, b);
+  if (d < 0.001) return "";
+  const length = Math.min(fs * 0.86, d),
+    start = offsetPoint(b, dir, -length);
+  const v = Math.min(length * 0.5, Math.abs(curl)) * Math.sign(curl);
+  const first = offsetPoint(offsetPoint(start, dir, length * 0.4), dir + 90, v);
+  const second = offsetPoint(offsetPoint(b, dir, -length * 0.37), dir - 90, v);
+  return polyline(a, start) + "C" + [first.x, first.y, second.x, second.y, b.x, b.y].join(",");
+}
 function indexed<T extends {id: string}>(rows: T[]) {
   const table = new Map(rows.map((r) => [r.id, r]));
   if (table.size !== rows.length) throw Error("장치 이름이 중복됩니다.");
@@ -171,6 +182,8 @@ export function inclineLayout(m: InclineTrackMark) {
       const {center, w} = wheel(v.wheel);
       return {center, r: w.radius * (v.reverse ? -1 : 1)};
     });
+    if (c.cut && (c.cut.segment > stops.length || c.cut.end < c.cut.start))
+      throw Error("실을 자를 구간과 양쪽 끝의 순서를 확인하세요.");
     const nodes = [{center: from, r: 0}, ...stops, {center: to, r: 0}];
     const spans = nodes.slice(1).map(({center, r}, i) => {
       const a = nodes[i];
@@ -183,7 +196,19 @@ export function inclineLayout(m: InclineTrackMark) {
       const y = i === spans.length - 1 && typeof c.to === "string" ? body(c.to).edge(dir + 180) : 0;
       const left = offsetPoint(a, dir, Math.min(x, l)),
         right = offsetPoint(b, dir + 180, Math.min(y, l));
-      return {a: left, b: right, dir, mid: between(left, right), d: x + y < l ? polyline(left, right) : ""};
+      const length = Math.max(0, l - x - y);
+      const span = {a: left, b: right, dir, length, mid: between(left, right)};
+      if (c.cut?.segment === i && length > 0) {
+        const {start, end, curl = fs * 0.23} = c.cut;
+        const p = offsetPoint(left, dir, length * start),
+          q = offsetPoint(left, dir, length * end);
+        return {
+          ...span,
+          cut: {start: p, end: q},
+          d: looseEnd(left, p, dir, curl, fs) + looseEnd(right, q, dir + 180, -curl, fs),
+        };
+      }
+      return {...span, cut: undefined, d: length ? polyline(left, right) : ""};
     });
     const mid = paths[clamp(c.segment ?? 0, paths.length - 1)].mid;
     return {id: c.id, c, from, to, mid, paths, d: paths.map((s) => s.d).join("")};

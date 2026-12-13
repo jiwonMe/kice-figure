@@ -16,6 +16,8 @@ export interface InclineBody {
   width: number;
   height?: number;
   shape?: "block" | "ball";
+  /** A previous position can follow a suspension without drawing an extra thread. */
+  hideThread?: boolean;
   angle?: number;
   lift?: number;
   fill?: string;
@@ -57,6 +59,8 @@ export interface InclineCord {
   strokeWidth?: number;
   label?: OffsetLabel;
   segment?: number;
+  /** Free ends, measured along the visible span, from 0 to 1. */
+  cut?: {segment: number; start: number; end: number; curl?: number};
 }
 export interface InclineBand {
   from: number;

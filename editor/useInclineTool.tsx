@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type PointerEvent } from 'react'
 import {
   ArrowDownToLine,
+  SquareDashed,
   Box,
   ChevronRight,
   Circle,
@@ -14,7 +15,7 @@ import {
 } from 'lucide-react'
 import { inclineLayout } from '../src/incline-geometry'
 import type { InclineTrackMark, InclineCord } from '../src/incline-types'
-import { addIncline, joinIncline, type TrackAsset } from '../src/incline-edit'
+import { priorInclineBody, addIncline, joinIncline, type TrackAsset } from '../src/incline-edit'
 import { polyline } from '../src/projected'
 import { offsetPoint, directionOf } from '../src/diagram-vector'
 import { distance } from '../src/routed-path'
@@ -44,22 +45,25 @@ const modes = [
   ['wheel', Disc, '도르래', '축을 놓을 곳에서 바퀴 중심까지 드래그'],
   ['load', ArrowDownToLine, '매달기', '도르래 아래 왼쪽 또는 오른쪽을 클릭'],
   ['cord', Waypoints, '실', '시작 물체 → 도르래 → 끝 물체 · Shift 반대쪽'],
+  ['prior', SquareDashed, '이전 위치', '이전 위치를 클릭해 점선으로 복사 · Ctrl/⌘ 자유 배치'],
 ] as const
 type Props = {
   doc: Document
   id: string
   svg: SVGSVGElement
   z: number
+  focusPart?: string
   enabled: boolean
   editPart: (part: string, q: InclineTrackMark) => void
   warn: (s: string) => void
 }
-export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn }: Props) {
+export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn, focusPart }: Props) {
   const raw = enabled && id ? node(doc, id) : undefined
   const m = raw?.type === 'inclineTrack' ? (raw as InclineTrackMark) : undefined
   const origin = useLayerOrigin(m, id, svg, z)
   const l = useMemo(() => m && inclineLayout(m), [m])
-  const [pick, choose] = useState<TrackAsset>()
+  const source = l?.bodies.find((b) => 'bodies:' + b.id === focusPart)
+  const [pick, choose] = useState<TrackAsset | 'prior'>()
   const [ghost, paint] = useState<Ghost>()
   const [trail, route] = useState<Trail>({ via: [] })
   const mode = m && origin ? pick : undefined
@@ -149,6 +153,12 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn }: Pro
   function plan(q?: Cursor, start?: Cursor): Ghost | undefined {
     if (!m || !l || !q || !mode) return
     if (mode === 'cord') return connect(q)
+    if (mode === 'prior') {
+      if (!source) return
+      const result = priorInclineBody(m, source.id, q.at, q.local, q.free)
+      const b = inclineLayout(result.next).bodies.at(-1)!
+      return { ...result, path: b.outline, pin: b.center, hint: source.id + ' · 이전 위치' }
+    }
     let pin = l.profile.resolve(q.at).a
     const last = m.knots.at(-1)!
     const moved = start && distance(start.local, q.local) * z > 3
@@ -262,6 +272,7 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn }: Pro
             {ghost.path && (
               <path
                 d={ghost.path}
+                strokeDasharray={mode === 'prior' ? 4 / z + ' ' + 3 / z : undefined}
                 fill={ghost.fill ? 'currentColor' : 'none'}
                 fillOpacity={0.13}
                 strokeWidth={1.65 / z}
@@ -292,6 +303,7 @@ export function useInclineTool({ doc, id, svg, z, enabled, editPart, warn }: Pro
     >
       <div className="plot-ink-row">
         {modes.map(([key, Icon, title, tip]) => {
+          if (key === 'prior' && !source) return null
           const reason =
             key === 'load' && !l.wheels.length
               ? '도르래를 먼저 놓으세요'

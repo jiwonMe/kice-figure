@@ -125,6 +125,7 @@ export function removeInclinePart(m: InclineTrackMark, key: string) {
       if (typeof b.at === "object" && "pulley" in b.at && b.at.pulley === w.id) b.at = layout.body(b.id).center;
     for (const c of q.cords ?? []) {
       if (c.via) c.via = c.via.filter((v) => v.wheel !== w.id);
+      if (c.cut) c.cut.segment = Math.min(c.cut.segment, c.via?.length ?? 0);
       if (c.segment !== undefined) c.segment = Math.min(c.segment, c.via?.length ?? 0);
     }
   } else q[kind]!.splice(i, 1);
@@ -204,6 +205,32 @@ export function joinIncline(m: InclineTrackMark, from: string, to: string, via: 
   const next = {...m, cords: [...(m.cords ?? []), {id, from, to, via}]};
   inclineLayout(next);
   return {next, key: "cords:" + id};
+}
+/** Independent dashed copy, constrained to the same surface or pulley by default. */
+export function priorInclineBody(m: InclineTrackMark, source: string, at: number, cursor: Point, free = false) {
+  const {q, hang, attached, height, angle} = inclineLayout(m).body(source);
+  const id = nextId(m.bodies!, source);
+  const b: InclineBody = {id, width: q.width, dash: q.dash ?? [4, 3], fill: "none", at: cursor};
+  if (q.height !== undefined) b.height = q.height;
+  if (q.shape) b.shape = q.shape;
+  if (q.strokeWidth) b.strokeWidth = q.strokeWidth;
+  if (!free && attached) {
+    b.at = at;
+    if (q.lift) b.lift = q.lift;
+    if (q.angle !== undefined) b.angle = q.angle;
+  } else if (!free && hang) {
+    const wheel = inclineLayout(m).wheel(hang.pulley);
+    b.at = {...hang, length: Math.max(0, cursor.y - wheel.center.y - height / 2)};
+    b.hideThread = true;
+  } else if (angle) b.angle = angle;
+  return {next: {...m, bodies: [...m.bodies!, b]}, key: "bodies:" + id};
+}
+export function toggleInclineCut(c: InclineCord, segment = c.segment ?? 0): InclineCord {
+  if (c.cut) {
+    const {cut, ...rest} = c;
+    return rest;
+  }
+  return {...c, cut: {segment, start: 0.36, end: 0.64}};
 }
 export function moveInclineBody(m: InclineTrackMark, i: number, dx: number, dy: number, free = false) {
   const {bodies, profile} = inclineLayout(m),

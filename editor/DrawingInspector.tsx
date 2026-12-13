@@ -96,7 +96,7 @@ export function DrawingInspector({
             <Numeric
               name="글자 크기"
               value={style.fontSize}
-              bounds={[1, 140, 1]}
+              bounds={[1, 140, 0.1]}
               change={(fontSize) => set({ fontSize })}
             />
           )}

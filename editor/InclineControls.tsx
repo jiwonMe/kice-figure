@@ -1,4 +1,4 @@
-import { Plus, Trash2, Spline, ArrowLeftRight } from 'lucide-react'
+import { Plus, Trash2, Spline, ArrowLeftRight, Scissors, Link2 } from 'lucide-react'
 import { Toggle } from 'dialkit'
 import { Section, Numeric } from './PropertyControls'
 import { Pick, controls, type ScienceProps } from './ScienceFields'
@@ -16,6 +16,7 @@ import {
   splitIncline,
   bindIncline,
   type TrackAsset,
+  toggleInclineCut,
 } from '../src/incline-edit'
 import { scienceSheet } from '../src/science-edit'
 
@@ -242,6 +243,7 @@ export function InclineControls(props: ScienceProps<InclineTrackMark>) {
                 />
                 {num([...p, 'at', 'length'], '매단 거리', hang.length, 0, 4000)}
                 {num([...p, 'at', 'offset'], '수평 이동')}
+                {toggle([...p, 'hideThread'], '매달린 실 숨기기')}
               </>
             ) : (
               position([...p, 'at'])
@@ -266,6 +268,14 @@ export function InclineControls(props: ScienceProps<InclineTrackMark>) {
               checked={!!q.dash}
               onChange={(v) => (v ? set([...p, 'dash'], [4, 3]) : clear([...p, 'dash']))}
             />
+            {q.dash && (
+              <>
+                <div className="fields">
+                  {num([...p, 'dash', 0], '선 길이', 4, 0.1, 200)}
+                  {num([...p, 'dash', 1], '공백', 3, 0.1, 200)}
+                </div>
+              </>
+            )}
             <OffsetFields fields={fields} value={q.label} p={[...p, 'label']} label="내부 글자" fs={fs} />
             <OffsetFields
               fields={fields}
@@ -345,9 +355,41 @@ export function InclineControls(props: ScienceProps<InclineTrackMark>) {
         const { c, paths } = cords[i]
         const via = c.via ?? []
         const route = (list: typeof via) =>
-          set(p, { ...c, via: list, segment: Math.min(list.length, c.segment ?? 0) })
+          set(p, {
+            ...c,
+            via: list,
+            segment: Math.min(list.length, c.segment ?? 0),
+            ...(c.cut ? { cut: { ...c.cut, segment: Math.min(c.cut.segment, list.length) } } : {}),
+          })
         return (
           <>
+            <button onClick={() => set(p, toggleInclineCut(c))}>
+              {c.cut ? (
+                <>
+                  <Link2 />실 다시 잇기
+                </>
+              ) : (
+                <>
+                  <Scissors />실 자르기
+                </>
+              )}
+            </button>
+            {c.cut && (
+              <>
+                <p className="science-help">끊어진 양쪽 끝을 끌어 빈 구간을 조절하세요.</p>
+                {paths.length > 1 && (
+                  <Pick
+                    label="자르는 구간"
+                    options={paths.map((_, j) => [String(j), j + 1 + '구간'])}
+                    value={String(c.cut.segment)}
+                    change={(v) => set([...p, 'cut', 'segment'], Number(v))}
+                  />
+                )}
+                {num([...p, 'cut', 'start'], '앞쪽 끝 위치', 0.36, 0, c.cut.end, 0.01)}
+                {num([...p, 'cut', 'end'], '뒤쪽 끝 위치', 0.64, c.cut.start, 1, 0.01)}
+                {num([...p, 'cut', 'curl'], '잘린 끝 휘어짐', fs * 0.23, -200, 200)}
+              </>
+            )}
             {(['from', 'to'] as const).map((end, j) => {
               const q = c[end],
                 peer = c[j ? 'from' : 'to']
