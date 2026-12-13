@@ -139,6 +139,13 @@
   padding: 0 9px;
   outline: none;
 }
+.map-studio textarea.ms-symbol-input {
+  height: auto;
+  min-height: 30px;
+  padding-block: 6px;
+  line-height: 18px;
+  resize: vertical;
+}
 .map-studio :is(input, textarea),
 .map-data-dialog textarea {
   user-select: text;

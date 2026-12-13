@@ -234,7 +234,8 @@ function Labels({ s }: { s: Studio }) {
       {tag && !one?.row.card && (
         <LabelField
           label="선택 기호"
-          placeholder="기호나 지명 입력"
+          multiline
+          placeholder="기호나 지명 입력 · Shift+Enter 줄바꿈"
           value={s.label(tag) ?? ''}
           change={(label) => s.change(changeLabels(m, ids, () => ({ label })))}
         />

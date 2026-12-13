@@ -22,6 +22,8 @@ export interface MapRegion {
   leaderStyle?: "straight" | "elbow" | "fork";
   leaderRun?: number;
   leaderCount?: number;
+  /** Connect beside a specific line of a multiline label, counted from 1. */
+  leaderLine?: number;
   radius?: number;
   symbolFill?: string;
 }

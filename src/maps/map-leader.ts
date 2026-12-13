@@ -18,13 +18,30 @@ export function extent(text: string, size: number) {
 export type Direction = {x: number; y: number};
 type Segment = [Direction, Direction];
 
-export function leaderJoint(row: MapRegion, base: Direction, defaultSize: number) {
-  if (!row.leader || !row.label || row.card || !row.leaderStyle || row.leaderStyle === "straight") return;
-  const size = row.fontSize ?? defaultSize;
-  const {width, height} = extent(row.label, size);
+/** The line index is 1-based in the file and the inspector. When the caption
+ * is shortened, or the label has moved directly above its target, fall back
+ * to the full block rather than drawing through text. */
+function sideLine(row: MapRegion, base: Direction, size: number) {
+  if (!row.label || !row.leaderLine) return;
+  const lines = row.label.split("\n");
+  const i = row.leaderLine - 1;
+  if (lines.length < 2 || !lines[i]?.trim()) return;
+  const dx = row.dx ?? 0;
+  const dir = {x: -Math.sign(dx), y: 0};
+  const gap = Math.max(size * 0.11, (row.haloWidth ?? 0) * 0.5);
+  const offset = Math.max(printLabelWidth(lines[i], size) * 0.5, size * 0.29) + gap;
+  const limit = Math.abs(dx) - offset - (row.radius ?? 0);
+  if (limit <= 0) return;
+  const edge = {
+    x: base.x + dx + dir.x * offset,
+    y: base.y + (row.dy ?? 0) + (i - (lines.length - 1) * 0.5) * size * 1.12,
+  };
+  return {horizontal: true, dir, edge, limit};
+}
+function blockSide(row: MapRegion, base: Direction, size: number, label: string) {
+  const {width, height} = extent(label, size);
   const dx = row.dx ?? 0,
     dy = row.dy ?? 0;
-  // A leader departs perpendicularly from a side, never through the label.
   const xRoom = Math.abs(dx) - width / 2,
     yRoom = Math.abs(dy) - height / 2;
   const horizontal = xRoom > 0 && (yRoom <= 0 || Math.abs(dx) >= Math.abs(dy));
@@ -32,6 +49,13 @@ export function leaderJoint(row: MapRegion, base: Direction, defaultSize: number
   const length = (horizontal ? width : height) * 0.5 + size * 0.08;
   const edge = {x: base.x + dx + dir.x * length, y: base.y + dy + dir.y * length};
   const limit = Math.max(0, (horizontal ? xRoom : yRoom) - size * 0.08 - (row.radius ?? 0));
+  return {horizontal, dir, edge, limit};
+}
+
+export function leaderJoint(row: MapRegion, base: Direction, defaultSize: number) {
+  if (!row.leader || !row.label || row.card || !row.leaderStyle || row.leaderStyle === "straight") return;
+  const size = row.fontSize ?? defaultSize;
+  const {horizontal, dir, edge, limit} = sideLine(row, base, size) ?? blockSide(row, base, size, row.label);
   const run = Math.min(limit, row.leaderRun ?? (row.leaderStyle === "fork" ? 0 : limit * 0.52));
   if (!limit) return;
   const elbow = {x: edge.x + run * dir.x, y: edge.y + run * dir.y};
@@ -45,7 +69,12 @@ function toRim(start: Direction, center: Direction, radius: number): Direction {
 }
 export function leaderSegments(row: MapRegion, origin: Direction, fs: number, d: string) {
   const joint = leaderJoint(row, origin, fs);
-  if (!joint) return;
+  if (!joint) {
+    if (!row.leader || row.card) return;
+    const at = sideLine(row, origin, row.fontSize ?? fs);
+    if (!at) return;
+    return [[at.edge, toRim(at.edge, origin, row.radius ?? 0)]] as Segment[];
+  }
   const targets = row.leaderStyle === "fork" && d ? landings(d).slice(0, row.leaderCount ?? 2) : [];
   const segments: Segment[] = [];
   if (joint.run > 0) segments.push([joint.edge, joint.elbow]);

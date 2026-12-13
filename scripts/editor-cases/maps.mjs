@@ -142,6 +142,26 @@ export default {
     assert.equal(moved.dx, row.dx);
     assert.equal(moved.dy, row.dy);
     await shot("map-fork-grip");
+    await button(page, "지도 편집").first().click();
+    await wait();
+    await label(page, "27710").dblclick();
+    const inline = input(page, "지도 기호 편집");
+    await inline.press("End");
+    await inline.press("Shift+Enter");
+    await inline.pressSequentially("(92.3)");
+    await inline.press("Enter");
+    await input(page, "지시선을 연결할 줄").selectOption("1");
+    const text = input(page, "선택 기호");
+    assert.equal(await text.inputValue(), "D\n(92.3)");
+    await text.fill("D");
+    await text.press("Shift+Enter");
+    await text.pressSequentially("(95.1)");
+    await text.press("Enter");
+    await wait();
+    await result(page, "적용");
+    const anchor = (await get()).regions.find((r) => r.id === "27710");
+    assert.equal(anchor.leaderLine, 1);
+    assert.equal(anchor.label, "D\n(95.1)");
   },
   async mapBorders({page, wait, shot, get}) {
     await startMap(page, "세계 지도");

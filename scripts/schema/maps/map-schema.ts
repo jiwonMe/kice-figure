@@ -57,6 +57,7 @@ export function mapDefinitions() {
         leaderStyle: {enum: ["straight", "elbow", "fork"]},
         leaderCount: {type: "integer", minimum: 2, maximum: 6},
         leaderRun: nonnegative,
+        leaderLine: {type: "integer", minimum: 1},
         radius: nonnegative,
         symbolFill: nonempty,
       },

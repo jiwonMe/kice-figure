@@ -36,6 +36,17 @@ async function render(spec: Spec): Promise<string> {
   }
 }
 
+test("isolated fullwidth punctuation in a footnote uses the same face as a Korean caption", async () => {
+  const svg = await renderSVG(compileFigure({figureVersion:1, page:{width:130,height:46},
+    marks:["＊＊","＊각주","（", "）"].map((v,i)=>textMark(v,{x:{value:i*32},y:{value:25}}))}));
+  const spans = elements(documentOf(svg),"tspan");
+  for (const label of ["＊＊","＊각주","（","）"]) {
+    const run=spans.find((el)=>el.textContent===label);
+    assert.ok(run,label);
+    assert.doesNotMatch(attribute(run,"font-family"),/Latin Modern/);
+  }
+});
+
 test("static SVG retains Vega's laid-out labels and author-hidden text without duplicate measuring layers", async () => {
   const figure: FigureSpec = {
     figureVersion: 1, width: 320, height: 200,

@@ -77027,6 +77027,10 @@
                 "type": "number",
                 "minimum": 0
               },
+              "leaderLine": {
+                "type": "integer",
+                "minimum": 1
+              },
               "radius": {
                 "type": "number",
                 "minimum": 0
@@ -77932,6 +77936,10 @@
               "leaderRun": {
                 "type": "number",
                 "minimum": 0
+              },
+              "leaderLine": {
+                "type": "integer",
+                "minimum": 1
               },
               "radius": {
                 "type": "number",

@@ -30,6 +30,25 @@ const map: KoreaMapMark = {
 };
 const find = (m: KoreaMapMark) => koreaPaths(m).find((p) => p.id === row.id)!;
 
+test("a multiline region leader attaches alongside one line, falling back after shortening the label", () => {
+  const label = {...row, label: "D\n(92.3)", leaderLine: 1, leaderRun: 0, fontSize: 20, dx: -128, dy: 42};
+  const origin = {x: 180, y: 70};
+  const a = leaderJoint(label, origin, 20)!;
+  const b = leaderJoint({...label, leaderLine: 2}, origin, 20)!;
+  assert.ok(a.horizontal && b.horizontal);
+  assert.ok(a.edge.x < b.edge.x);
+  assert.ok(Math.abs(b.edge.y - a.edge.y - 22.4) < 1e-5);
+  const direct = leaderSegments({...label, leaderStyle: "straight"}, origin, 20, "")!;
+  assert.deepEqual(direct, [[a.edge, origin]]);
+  assert.deepEqual(
+    leaderJoint({...label, label: "D", leaderLine: 2}, origin, 20),
+    leaderJoint({...label, label: "D", leaderLine: undefined}, origin, 20),
+  );
+  const spec = {figureVersion: 1, page: {width: 365, height: 365}, marks: [{...map, regions: [label]}]};
+  assert.doesNotThrow(() => assertFigureSchema(spec));
+  assert.throws(() => assertFigureSchema({...spec, marks: [{...map, regions: [{...label, leaderLine: 0}]}]}));
+});
+
 test("one label connects the two detached parts of Dalseong, preserving ground coordinates during a resize", async () => {
   const p = find(map),
     joints = landings(p.d);

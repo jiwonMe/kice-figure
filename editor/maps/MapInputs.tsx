@@ -75,13 +75,40 @@ export function LabelField({
   label,
   value,
   placeholder,
+  multiline = false,
   change,
 }: {
   label: string
   value: string
   placeholder?: string
+  multiline?: boolean
   change: (value: string) => void
 }) {
+  if (multiline)
+    return (
+      <textarea
+        aria-label={label}
+        title="Shift+Enter로 줄바꿈 · Enter로 완료"
+        className="ms-input ms-symbol-input"
+        key={value}
+        defaultValue={value}
+        placeholder={placeholder}
+        rows={Math.min(6, value.split('\n').length)}
+        onInput={(e) => {
+          e.currentTarget.rows = Math.min(6, e.currentTarget.value.split('\n').length)
+        }}
+        onBlur={(e) => {
+          if (e.currentTarget.value !== value) change(e.currentTarget.value)
+        }}
+        onKeyDown={(e) => {
+          if (e.nativeEvent.isComposing) return
+          if (e.key === 'Escape') e.currentTarget.value = value
+          else if (e.key !== 'Enter' || e.shiftKey) return
+          e.preventDefault()
+          e.currentTarget.blur()
+        }}
+      />
+    )
   return (
     <input
       className="ms-input"

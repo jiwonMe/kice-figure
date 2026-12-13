@@ -54,6 +54,8 @@ export function RegionLeaders({ s }: { s: Studio }) {
   const row = s.byId.get(ids[0])?.row
   if (!ids.length || s.points.length || !row || row.card) return null
   const count = ids.length === 1 ? branches(s, ids[0]) : 6
+  const lines = (row.label ?? '').split('\n')
+  const showLines = lines.length > 1 && ids.every((id) => (s.label(id) ?? '').split('\n').length === lines.length)
   const current = row.leaderStyle ?? 'straight'
   const mode = ids.every((id) => (s.byId.get(id)?.row.leaderStyle ?? 'straight') === current) ? current : undefined
   return (
@@ -87,6 +89,29 @@ export function RegionLeaders({ s }: { s: Studio }) {
           </button>
         ))}
       </div>
+      {showLines && (
+        <label className="ms-row">
+          <span>연결할 줄</span>
+          <select
+            aria-label="지시선을 연결할 줄"
+            value={row.leaderLine && lines[row.leaderLine - 1]?.trim() ? row.leaderLine : 0}
+            onChange={(e) => {
+              const leaderLine = Number(e.target.value) || undefined
+              s.change(changeLabels(m, ids, () => ({ leaderLine })))
+            }}
+          >
+            <option value={0}>전체 기호</option>
+            {lines.map(
+              (line, i) =>
+                line.trim() && (
+                  <option key={i} value={i + 1}>
+                    {i + 1}행 · {line.slice(0, 18)}
+                  </option>
+                ),
+            )}
+          </select>
+        </label>
+      )}
       {mode === 'fork' && (
         <div className="ms-row">
           <select
