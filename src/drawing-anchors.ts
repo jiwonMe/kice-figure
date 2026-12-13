@@ -1,0 +1,94 @@
+import type {FigureMark} from "./types.js";
+import type {DiagramPoint as Point} from "./diagram-types.js";
+import {inclineLayout} from "./incline-geometry.js";
+import {flowLayout} from "./flow-geometry.js";
+import {apparatusLayout} from "./apparatus-geometry.js";
+import {motionLayout} from "./motion-geometry.js";
+import {signalLayout} from "./signal-geometry.js";
+import {between} from "./diagram-vector.js";
+
+/** Actual construction points, in layer coordinates, without stroke bounds or label padding. */
+export type DrawingAnchor = Point & {name: string; key?: string};
+export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
+  const list: DrawingAnchor[] = [];
+  const point = (p: Point, name: string, key?: string) => {
+    if (Number.isFinite(p.x) && Number.isFinite(p.y)) list.push({x: p.x, y: p.y, name, key});
+  };
+  function line(a: Point, b: Point) {
+    point(a, "시작점");
+    point(b, "끝점");
+    point(between(a, b), "중점");
+  }
+  function box(p: Point, w: number, h: number, corners = false) {
+    point(p, "중심");
+    for (const sign of [-1, 1]) {
+      point({x: p.x + w * sign, y: p.y}, "가로 끝점");
+      point({x: p.x, y: p.y + h * sign}, "세로 끝점");
+      if (corners) for (const side of [-1, 1]) point({x: p.x + w * sign, y: p.y + h * side}, "꼭짓점");
+    }
+  }
+  switch (m.type) {
+    case "inclineTrack": {
+      const {pins, bodies} = inclineLayout(m);
+      for (const p of pins) point(p.point, p.name, p.id);
+      for (const b of bodies) {
+        if (!b.ball) for (const p of b.corners) point(p, b.id + " 모서리");
+        if (b.arrow) point(b.arrow.tip, b.id + " 화살촉");
+      }
+      break;
+    }
+    case "contourDrawing":
+      for (const s of m.shapes) for (const k of s.knots) point(k, "경로 점");
+      break;
+    case "drawingGuide":
+      for (const g of m.guides ?? []) line(g.from, g.to);
+      for (const g of m.angles ?? []) {
+        point(g.vertex, "각의 꼭짓점");
+        point(g.from, "시작점");
+        point(g.to, "끝점");
+      }
+      break;
+    case "apparatusScene":
+      for (const {pins} of apparatusLayout(m).units) {
+        point(pins.center, "장치 중심");
+        point(pins.target, "연결점");
+        point(pins.seat, "받침");
+      }
+      break;
+    case "flowDiagram":
+      for (const f of flowLayout(m).frames) box(f, f.w, f.h);
+      break;
+    case "motionTrack": {
+      const l = motionLayout(m);
+      for (const {box: q} of l.positions) box(q, q.width / 2, q.height / 2);
+      for (const t of l.ticks) point(t.start, "눈금");
+      break;
+    }
+    case "signalPlot": {
+      const {traces, origin} = signalLayout(m);
+      point(origin, "원점");
+      for (const t of traces) for (const p of t.points) point(p.point, "좌표점");
+      break;
+    }
+    case "rule":
+    case "rect":
+    case "symbol": {
+      const channels = m.encode?.update ?? m.encode?.enter;
+      const value = (k: string) => (channels as Record<string, {value?: number}> | undefined)?.[k]?.value ?? NaN;
+      const x = value("x"),
+        y = value("y");
+      if (m.type === "rule") line({x, y}, {x: value("x2"), y: value("y2")});
+      if (m.type === "rect") {
+        const w = value("width") / 2,
+          h = value("height") / 2;
+        box({x: x + w, y: y + h}, w, h, true);
+      }
+      if (m.type === "symbol") {
+        const r = Math.sqrt(value("size")) / 2;
+        box({x, y}, r, r);
+      }
+      break;
+    }
+  }
+  return list;
+}

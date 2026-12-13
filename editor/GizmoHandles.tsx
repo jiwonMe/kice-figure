@@ -1068,7 +1068,7 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
   const multi=parts.length>1
   const selectedParts=new Set(parts.map(q=>q.focus))
   const chosen=multi?new Set(resolveParts(handles,parts)):undefined
-  const noteMode=!multi&&!!focusPart&&handles.some(h=>h.focus===focusPart&&
+  const noteMode=!multi&&!!focusPart&&/^:*annotation:\d+$/.test(focusPart)&&handles.some(h=>h.focus===focusPart&&
     ((h.visual?.kind==='annotation'&&h.visual.note)||h.visual?.kind==='noteStroke'))
   return <>{handles.map((handle,i)=>{
     if(noteMode&&handle.focus!==focusPart&&!/^:*annotation:\d+$/.test(handle.focus??''))return null

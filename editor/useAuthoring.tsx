@@ -1,4 +1,5 @@
 import { useEffect, useState, type PointerEvent } from 'react'
+import { PinHint, closestPin, type Pin, type PinPair } from './DrawingPins'
 import { Check, CornerDownLeft, Undo2, X } from 'lucide-react'
 import { curvePath, type CurveKnot } from '../src/cubic'
 import { pencilKnots, outlineMark } from '../src/free-drawing'
@@ -14,17 +15,19 @@ import type { GuideLine } from './gizmo-alignment'
 
 type Keys = { shiftKey: boolean; altKey: boolean; ctrlKey: boolean; metaKey: boolean }
 type Press = PointerEvent<HTMLDivElement>
-type Target = Point & { lines: GuideLine[] }
-type Draft = { mark: FigureMark; lines: GuideLine[]; to: Point; label: string }
+type Target = Point & { lines: GuideLine[]; pin?: Pin }
+type Draft = { mark: FigureMark; lines: GuideLine[]; to: Target; label: string; start?: Pin; pair?: PinPair }
 const length = (p: Point, q: Point) => Math.hypot(p.x - q.x, p.y - q.y)
 function constrain(p: Point, base: Point) {
   const v = constrainLine(p.x - base.x, p.y - base.y)
   return { x: round(base.x + v.x), y: round(base.y + v.y) }
 }
 /** Object edges, centres and prior pen anchors are magnetic in screen pixels. */
-function snapToInk(p: Point, bounds: LayerBounds, points: Point[], z: number, keys: Keys): Target {
+function snapToInk(p: Point, bounds: LayerBounds, points: Point[], z: number, keys: Keys, pins: Pin[]): Target {
   const q = { x: round(p.x), y: round(p.y), lines: [] as GuideLine[] }
   if (keys.metaKey || keys.ctrlKey) return q
+  const pin = closestPin(pins, p, z)
+  if (pin) return { x: pin.x, y: pin.y, lines: [], pin }
   for (const axis of ['x', 'y'] as const) {
     const vertical = axis === 'x'
     const other = vertical ? 'y' : 'x'
@@ -107,6 +110,7 @@ export function useAuthoring({
   z,
   unit,
   bounds,
+  pins,
   add,
   cancel,
 }: {
@@ -115,7 +119,8 @@ export function useAuthoring({
   z: number
   unit: number
   bounds: { current: LayerBounds }
-  add: (m: FigureMark, write: boolean, separate?: boolean) => void
+  pins: { current: Pin[] }
+  add: (m: FigureMark, write: boolean, separate?: boolean, pair?: PinPair) => void
   cancel: () => void
 }) {
   const [points, place] = useState<CurveKnot[]>([])
@@ -174,10 +179,14 @@ export function useAuthoring({
     if (points.length >= 3 && length(p, points[0]) * z <= 8 && !keys.ctrlKey && !keys.metaKey)
       return { x: points[0].x, y: points[0].y, lines: [] }
     if (keys.shiftKey && anchor) return { ...constrain(p, anchor), lines: [] }
-    return snapToInk(p, bounds.current, points, z, keys)
+    return snapToInk(p, bounds.current, points, z, keys, pins.current)
   }
   function move(p: Point, keys: Keys) {
     if (tool === 'pen') track(penTarget(p, keys))
+    else if (pins.current.length) {
+      const pin = keys.ctrlKey || keys.metaKey ? undefined : closestPin(pins.current, p, z)
+      if (pin !== hover?.pin) track(pin ? { ...pin, lines: [], pin } : undefined)
+    }
   }
   const nearStart = (q: Point) => points.length >= 3 && length(q, points[0]) * z < 0.1
   function start(p: Point, e: Press) {
@@ -229,10 +238,12 @@ export function useAuthoring({
         },
       }
     }
-    const origin = snapToInk(p, bounds.current, [], z, e)
+    const origin = snapToInk(p, bounds.current, [], z, e, pins.current)
     const draw = (dx: number, dy: number, event: Press): Draft => {
       const click = Math.hypot(dx, dy) * z < 2
-      const end = click ? origin : snapToInk({ x: p.x + dx, y: p.y + dy }, bounds.current, [], z, event)
+      const end = click
+        ? origin
+        : snapToInk({ x: p.x + dx, y: p.y + dy }, bounds.current, [], z, event, pins.current)
       const a = origin.x,
         b = origin.y
       const line = [
@@ -263,7 +274,25 @@ export function useAuthoring({
         : tool === 'circle'
           ? 'R ' + formatSize(Math.hypot(u, v))
           : formatSize(Math.abs(u)) + ' × ' + formatSize(Math.abs(v))
-      return { mark, label, to: end, lines: event.shiftKey ? origin.lines : [...origin.lines, ...end.lines] }
+      const endPin =
+        !click && (!event.shiftKey || Math.hypot(x + u - end.x, y + v - end.y) < 0.001) ? end.pin : undefined
+      const pair =
+        tool === 'dimension' &&
+        origin.pin?.key &&
+        endPin?.key &&
+        endPin.layer === origin.pin.layer &&
+        endPin.key !== origin.pin.key &&
+        Math.hypot(u, v) >= 3 * unit
+          ? { from: origin.pin, to: endPin }
+          : undefined
+      return {
+        mark,
+        label,
+        to: { ...end, pin: endPin },
+        start: origin.pin,
+        pair,
+        lines: event.shiftKey ? origin.lines : [...origin.lines, ...end.lines],
+      }
     }
     return {
       ...base,
@@ -271,15 +300,20 @@ export function useAuthoring({
       move: (dx: number, dy: number, event: Press) => preview(draw(dx, dy, event)),
       finish: (dx: number, dy: number, event: Press) => {
         preview(undefined)
-        add(draw(dx, dy, event).mark, writingTool(tool), event.altKey)
+        const result = draw(dx, dy, event)
+        track(undefined)
+        add(result.mark, writingTool(tool), event.altKey, result.pair)
       },
     }
   }
   const guides = (
     <>
+      {!draft && !tip && <PinHint pin={hover?.pin} z={z} />}
       {draft && (
         <>
           <DrawingPreview mark={draft.mark} z={z} />
+          <PinHint pin={draft.start} z={z} active />
+          <PinHint pin={draft.to.pin} z={z} link={!!draft.pair} />
           <GuideLines z={z} lines={draft.lines} />
           <Badge kind="readout" x={draft.to.x * z + 45} y={draft.to.y * z + 26} text={draft.label} />
         </>

@@ -505,14 +505,8 @@ export function InclineControls(props: ScienceProps<InclineTrackMark>) {
             p={p}
             fields={fields}
             fs={fs}
-            ids={[]}
-            position={(q) => q}
-            anchorEditor={(_, a, name) => (
-              <details className="science-detail">
-                <summary>{name} 좌표</summary>
-                <div className="fields">{position(a, name)}</div>
-              </details>
-            )}
+            ids={l.pins.map((pin) => [pin.id, pin.name])}
+            position={l.anchor}
           />
         )
     }

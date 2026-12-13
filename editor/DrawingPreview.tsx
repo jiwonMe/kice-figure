@@ -27,19 +27,24 @@ function PreviewStroke({ mark }: { mark: RecordNode }) {
       return <line {...attrs} x1={x} y1={y} x2={e.x2.value} y2={e.y2.value} />
     case 'symbol':
       return <circle {...attrs} cx={x} cy={y} r={Math.sqrt(e.size.value) / 2} />
-    case 'text':
+    case 'text': {
+      const text = String(e.text?.value ?? '')
+      const italic = /^\*[^*]+\*$/.test(text)
       return (
         <text
           x={x}
           y={y}
           fontSize={e.fontSize?.value}
+          fontStyle={italic ? 'italic' : undefined}
+          fontFamily={italic ? 'Times New Roman, serif' : undefined}
           textAnchor="middle"
           fill={e.fill?.value ?? 'black'}
           dominantBaseline="central"
         >
-          {e.text?.value}
+          {italic ? text.slice(1, -1) : text}
         </text>
       )
+    }
   }
   return null
 }

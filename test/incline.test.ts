@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {assertFigureSchema, compileFigure, renderSVG} from "../src/index.js";
 import {
   makeIncline,
+  measureIncline,
   priorInclineBody,
   toggleInclineCut,
   splitIncline,
@@ -15,6 +16,7 @@ import {
   joinIncline,
 } from "../src/incline-edit.js";
 import {inclineLayout, tangentSpan} from "../src/incline-geometry.js";
+import {drawingAnchors} from "../src/drawing-anchors.js";
 import {distance} from "../src/routed-path.js";
 import {delta, dot} from "../src/geometry-clip.js";
 const validate = (m: unknown) => compileFigure(assertFigureSchema({figureVersion: 1, marks: [m]}));
@@ -140,4 +142,46 @@ test("a cord follows the selected pulley groove through a resize", () => {
   }
   w.groove = 2;
   assert.throws(() => validate(m));
+});
+
+test("drawing between magnet points creates a local measurement that survives edits, splits and removals", () => {
+  let m = draftIncline(95, 217, 244, -135, 17, 1.1);
+  for (const at of [0.18, 0.5, 0.7]) m = addIncline(m, "dot", at).next;
+  const guide = {kind: "dimension", from: {x: 0, y: 0}, to: {x: 123, y: -52}, axis: "aligned", baseline: 26} as const;
+  const {key, next} = measureIncline(m, "station:0", "station:2", guide, 23);
+  assert.equal(key, "guides:0");
+  assert(!m.guides);
+  assert.equal(next.guides[0].fontSize, 23);
+  const a = inclineLayout(next).guides[0];
+  assert.deepEqual(
+    a.a,
+    drawingAnchors(next)
+      .filter((q) => q.key === "station:0")
+      .map(({x, y}) => ({x, y}))[0],
+  );
+  next.stations![2].at = 0.91;
+  const b = inclineLayout(next).guides[0];
+  assert.notDeepEqual(a.b, b.b);
+  const more = measureIncline(next, "knot:0", "knot:1", {...guide, axis: "y", baseline: -22}, 19).next;
+  const split = splitIncline(more, 0);
+  assert.equal(split.guides![1].to, "knot:2");
+  assert.equal(split.guides![1].baseline, -22);
+  const drop = removeInclinePart(split, "stations:0");
+  assert.equal(drop.guides![0].to, "station:1");
+  assert(typeof drop.guides![0].from === "object");
+  assert(distance(inclineLayout(drop).guides[0].a, a.a) < 1e-5);
+  validate(drop);
+  assert.throws(() => inclineLayout({...m, guides: [{...guide, from: "body:unknown"}]}), /존재하지/);
+});
+test("linked endpoints become fixed points at their last valid position when an attached body disappears", () => {
+  let m = makeIncline(200, 180);
+  const g = {kind: "dimension", from: {x: 0, y: 0}, to: {x: 70, y: 0}, axis: "x", baseline: 25} as const;
+  m = measureIncline(m, "foot:B", "wheel:P1", g, 22).next;
+  const {a, b} = inclineLayout(m).guides.at(-1)!;
+  assert.equal(m.guides!.at(-1)?.baseline, a.y + 25);
+  const n = removeInclinePart(removeInclinePart(m, "bodies:B"), "wheels:P1");
+  const last = n.guides!.at(-1)!;
+  assert.deepEqual(last.from, a);
+  assert.deepEqual(last.to, b);
+  validate(n);
 });

@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 294, "height": 282},
+  "description": "2026-JUN-physics2-Q06-F01 · 빗면·마찰 구간 운동 · 경로와 물체 위치, 힘과 연결 관계",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "x": 0,
+      "y": 0,
+      "name": "수평면",
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "수평면의 음영",
+          "closed": true,
+          "knots": [{"x": 9.93, "y": 240.61}, {"x": 283.91, "y": 240.61}, {"x": 283.91, "y": 253.57}, {"x": 9.93, "y": 253.57}],
+          "fill": "#c6c6c6",
+          "endFill": "#fdfdfd",
+          "strokeWidth": 0
+        }
+      ]
+    },
+    {
+      "type": "inclineTrack",
+      "x": 0,
+      "y": 0,
+      "knots": [{"x": 9.93, "y": 240.61}, {"x": 239.79, "y": 10.7}],
+      "bodies": [
+        {
+          "id": "A",
+          "at": 0.549,
+          "width": 36.64,
+          "height": 36.77,
+          "strokeWidth": 2.16,
+          "fill": "#e4e4e4",
+          "caption": {"text": "정지", "dx": 18.18, "dy": -41.19, "fontSize": 24.617},
+          "arrow": {
+            "length": 59.51,
+            "label": {"text": "*F*", "dx": -4.12, "dy": -16.47, "fontSize": 25.824},
+            "gap": 0,
+            "offset": 0,
+            "headSize": 14.13,
+            "strokeWidth": 1.59,
+            "angle": 135,
+            "inward": true
+          }
+        }
+      ],
+      "guides": [{"from": {"x": 9.93, "y": 240.53}, "to": {"x": 283.87, "y": 240.53}, "strokeWidth": 1.21}],
+      "angles": [
+        {
+          "vertex": {"x": 9.93, "y": 240.61},
+          "from": {"x": 219, "y": 240.61},
+          "to": {"x": 239.79, "y": 10.7},
+          "radius": 47.79,
+          "square": false,
+          "label": "45°",
+          "dx": 3.61,
+          "dy": -0.12,
+          "fontSize": 27.91
+        }
+      ],
+      "strokeWidth": 1.12,
+      "fontSize": 26.9,
+      "annotations": [{"x": 242.9, "y": 258.96, "text": "수평면", "fontSize": 24.452}]
+    }
+  ]
+}

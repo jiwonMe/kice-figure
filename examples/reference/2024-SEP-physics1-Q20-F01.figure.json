@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 648, "height": 225},
+  "description": "2024-SEP-physics1-Q20-F01 · 빗면·마찰 구간 운동 · 경로와 물체 위치, 힘과 연결 관계",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "inclineTrack",
+      "x": 0,
+      "y": 0,
+      "knots": [{"x": 10.44, "y": 41.31}, {"x": 637.75, "y": 185.97}],
+      "bodies": [
+        {
+          "id": "M1",
+          "at": 0.0524,
+          "width": 22.38,
+          "shape": "ball",
+          "strokeWidth": 1.58,
+          "fill": "none",
+          "dash": [5.79,2.96],
+          "arrow": {
+            "length": 28.66,
+            "label": {"text": "*v*", "dx": -1.68, "dy": -18.6, "fontSize": 28.245},
+            "gap": 3.73,
+            "offset": 0,
+            "headSize": 11.05,
+            "strokeWidth": 1.76
+          }
+        },
+        {
+          "id": "M2",
+          "at": 0.1403,
+          "width": 22.38,
+          "shape": "ball",
+          "strokeWidth": 1.58,
+          "fill": "none",
+          "dash": [5.79,2.96],
+          "arrow": {"length": 28.66, "gap": 3.73, "offset": 0, "headSize": 11.05, "strokeWidth": 1.76}
+        },
+        {
+          "id": "M3",
+          "at": 0.6612,
+          "width": 22.38,
+          "shape": "ball",
+          "strokeWidth": 1.58,
+          "fill": "none",
+          "dash": [5.79,2.96],
+          "arrow": {"length": 28.66, "gap": 3.73, "offset": 0, "headSize": 11.05, "strokeWidth": 1.76}
+        },
+        {
+          "id": "M4",
+          "at": 0.926,
+          "width": 22.38,
+          "shape": "ball",
+          "strokeWidth": 1.58,
+          "arrow": {"length": 28.66, "gap": 3.73, "offset": 0, "headSize": 11.05, "strokeWidth": 1.76}
+        }
+      ],
+      "guides": [
+        {
+          "from": "station:0",
+          "to": "station:1",
+          "label": "*L*",
+          "fontSize": 28.949,
+          "strokeWidth": 0.85,
+          "kind": "dimension",
+          "axis": "aligned",
+          "baseline": 24.94,
+          "extension": 19.39,
+          "headSize": 11.23,
+          "gap": 23.8,
+          "dx": 2,
+          "dy": -1
+        },
+        {
+          "from": "station:1",
+          "to": "station:2",
+          "label": "6*L*",
+          "fontSize": 29.776,
+          "strokeWidth": 0.85,
+          "kind": "dimension",
+          "axis": "aligned",
+          "baseline": 24.94,
+          "extension": 19.39,
+          "headSize": 11.23,
+          "gap": 43.14,
+          "dx": -1,
+          "dy": -1
+        },
+        {
+          "from": "station:2",
+          "to": "station:3",
+          "label": "3*L*",
+          "fontSize": 28.397,
+          "strokeWidth": 0.85,
+          "kind": "dimension",
+          "axis": "aligned",
+          "baseline": 24.94,
+          "extension": 19.39,
+          "headSize": 11.23,
+          "gap": 42.18,
+          "dx": 1,
+          "dy": 0
+        }
+      ],
+      "stations": [
+        {"at": 0.0524, "label": {"text": "a", "dx": -11.61, "dy": 4.26, "fontSize": 28.663}, "radius": 4.45},
+        {"at": 0.1403, "label": {"text": "b", "dx": 12.22, "dy": 14.83, "fontSize": 27.336}, "radius": 4.45},
+        {"at": 0.6612, "label": {"text": "c", "dx": 7.53, "dy": 9.73, "fontSize": 28.132}, "radius": 4.45},
+        {"at": 0.926, "label": {"text": "d", "dx": 6.04, "dy": 18.12, "fontSize": 27.602}, "radius": 4.45}
+      ],
+      "strokeWidth": 0.84,
+      "fontSize": 26.9
+    }
+  ]
+}

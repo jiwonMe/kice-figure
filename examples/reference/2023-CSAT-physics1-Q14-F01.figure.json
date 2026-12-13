@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 369, "height": 171},
+  "description": "2023-CSAT-physics1-Q14-F01 · 빗면·마찰 구간 운동 · 경로와 물체 위치, 힘과 연결 관계",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "inclineTrack",
+      "x": 0,
+      "y": 0,
+      "knots": [{"x": 9.95, "y": 32.94}, {"x": 261.18, "y": 120.28}],
+      "bodies": [
+        {
+          "id": "A1",
+          "at": 0.1666,
+          "width": 32.69,
+          "height": 32.54,
+          "strokeWidth": 1,
+          "fill": "none",
+          "dash": [3.61,2.94],
+          "label": {"text": "A", "dx": -1.94, "dy": -2.45, "fontSize": 29.052}
+        },
+        {
+          "id": "A",
+          "at": 0.3843,
+          "width": 32.63,
+          "height": 32.49,
+          "strokeWidth": 1,
+          "label": {"text": "A", "dx": -1.08, "dy": -2, "fontSize": 29.052},
+          "arrow": {"length": 39.82, "gap": 6.87, "offset": -0.47, "headSize": 11.65, "strokeWidth": 1.67}
+        }
+      ],
+      "stations": [{"at": 0.1619, "label": {"text": "p", "dx": -5.13, "dy": 11.71, "fontSize": 26.417}, "radius": 4.36}],
+      "strokeWidth": 1.15,
+      "fontSize": 26.9,
+      "annotations": [{"x": 136.18, "y": 143.49, "text": "(가)", "fontSize": 30.702}]
+    }
+  ]
+}

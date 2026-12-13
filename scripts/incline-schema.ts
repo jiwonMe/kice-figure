@@ -19,7 +19,7 @@ const zero = {...number, minimum: 0};
 const at = {oneOf: [zero, p]};
 const line = {dash: list(positive, 1), strokeWidth: positive};
 const label = {label: offsetLabel};
-const {guide, angle} = measurementSchema(p);
+const {guide, angle} = measurementSchema({oneOf: [p, id]});
 const hook = object({pulley: id, side: {enum: ["left", "right"]}, length: zero, offset: number}, [
   "pulley",
   "side",

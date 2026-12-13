@@ -6,12 +6,12 @@ import {offsetLabel} from "./diagram-label.js";
 import {distance} from "./routed-path.js";
 
 export function inclineTrack(m: InclineTrackMark) {
-  const {fs, sw, profile, wheels, bands, bodies, cords, stations} = inclineLayout(m);
+  const {fs, sw, profile, wheels, bands, bodies, cords, stations, guides, angles} = inclineLayout(m);
   const p = new DiagramPainter(sw);
   for (const {d, band} of bands) if (d) p.path(d, 0, band.fill ?? "#aaa");
   p.path(profile.d, sw, undefined, "black", "butt", m.dash);
-  for (const g of m.guides ?? []) diagramGuide(p, g, g.from, g.to, fs);
-  for (const q of m.angles ?? []) diagramAngle(p, q, q.vertex, q.from, q.to, fs);
+  for (const {guide, a, b} of guides) diagramGuide(p, guide, a, b, fs);
+  for (const {item, p: origin, a, b} of angles) diagramAngle(p, item, origin, a, b, fs);
   for (const {c, d} of cords) if (d) p.path(d, c.strokeWidth ?? sw, undefined, "black", "butt", c.dash);
   for (const b of bodies)
     if (b.tie && !b.q.hideThread && !cords.some(({c}) => c.from === b.id || c.to === b.id))

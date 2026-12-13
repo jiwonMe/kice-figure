@@ -2,6 +2,57 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async linkedGuide({page, wait, shot, h, drag, json, get}) {
+    const b = await page.locator(".drawing>svg").boundingBox(),
+      z = b.width / 660;
+    const pos = (x, y) => [b.x + x * z, b.y + y * z];
+    const line = async (a, b, preview) => {
+      await page.mouse.move(...a);
+      await page.mouse.down();
+      await page.mouse.move(...b, {steps: 8});
+      if (preview) {
+        await page.locator(".drawing-pin").last().waitFor();
+        await shot("linked-guide-preview");
+      }
+      await page.mouse.up();
+      await wait(270);
+    };
+    await page.keyboard.press("k");
+    await line(pos(70, 275), pos(490, 95));
+    const dot = async (x, y) => {
+      await page.getByRole("button", {name: "위치점 놓기", exact: true}).click();
+      await page.mouse.click(...pos(x, y));
+      await wait(200);
+    };
+    await dot(140, 245);
+    await dot(420, 125);
+    await page.keyboard.press("d");
+    await line(pos(143, 247), pos(417, 122), true);
+    const doc = await json();
+    assert.equal(doc.marks.length, 1);
+    const m = doc.marks[0],
+      d = m.guides[0];
+    assert.deepEqual([d.from, d.to, d.axis], ["station:0", "station:1", "aligned"]);
+    const box = async () => await h("치수선 위치").boundingBox();
+    const before = await box();
+    await shot("linked-guide");
+    await drag(h("위치점 2"), 42, -18);
+    assert((await get()).stations[1].at > m.stations[1].at);
+    await page.locator('select[aria-label="편집할 부분"]').selectOption("guides:0");
+    await wait();
+    assert((await box()).x > before.x + 23);
+    await page.locator('select[aria-label="시작점"]').selectOption("");
+    await wait();
+    assert.equal(typeof (await get()).guides[0].from.x, "number");
+    await page.keyboard.press("d");
+    await page.keyboard.down("Control");
+    await line(pos(143, 247), pos(490, 94));
+    await page.keyboard.up("Control");
+    const after = (await json()).marks;
+    assert.equal(after.length, 2);
+    assert.equal(after[1].type, "drawingGuide");
+    assert(Math.abs(after[1].x - 143) < 0.15);
+  },
   async alignMeasure({page, get, h, drag, shot, wait, click, pick, json}) {
     const b = await page.locator(".drawing>svg").boundingBox();
     const z = b.width / 660;

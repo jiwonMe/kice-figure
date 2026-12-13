@@ -574,10 +574,10 @@ function App() {
                 help={() => showHelp(true)}
                 selectionTools={selectionTools}
                 batchUpdate={commit}
-                editPart={(part, next) =>
+                editPart={(part, next, owner = state.id) =>
                   void change(
-                    apply(state.doc, [[markPath(state.id), next]]),
-                    state.id,
+                    apply(state.doc, [[markPath(owner), next]]),
+                    owner,
                     '',
                     state.hidden,
                     undefined,

@@ -5,6 +5,9 @@ import { placeFlowNode } from '../src/flow-compose'
 import type { FlowDiagramMark } from '../src/flow-types'
 import { FlowChoice, type FlowOffer } from './FlowChoice'
 import { SpacingOverlay } from './SpacingOverlay'
+import { collectPins, type Pin } from './DrawingPins'
+import { measureIncline } from '../src/incline-edit'
+import type { InclineTrackMark } from '../src/incline-types'
 import { useAuthoring } from './useAuthoring'
 import type { DrawingStyle } from './drawing-tools'
 import type { FigureMark } from '../src/types'
@@ -57,7 +60,7 @@ interface StageProps {
   select: (id: string, focus?: string | WireRange) => void
   focusPart?: string
   focusWire?: WireRange
-  editPart: (part: string, next: import('../src/types').FigureMark) => void
+  editPart: (part: string, next: import('../src/types').FigureMark, owner?: string) => void
   editCircuit: (id: string, mark: CircuitMark, part?: string) => void
   cutWire: (id: string, range: WireRange) => void
   warn: (text: string) => void
@@ -145,14 +148,31 @@ export function Stage({
   const z = Math.max(0.05, zoom ?? fit)
   const w = width * z,
     h = height * z
+  const pins = useRef<Pin[]>([])
   const author = useAuthoring({
+    pins,
     tool,
     style,
     z,
     unit: 1,
     bounds: t.bounds,
     cancel: () => setTool('select'),
-    add: (mark, writing, separate) => {
+    add: (mark, writing, separate, pair) => {
+      if (pair && mark.type === 'drawingGuide' && mark.guides?.[0]) {
+        const parent = node(doc, pair.from.layer)
+        if (parent?.type === 'inclineTrack') {
+          const { key, next } = measureIncline(
+            parent as InclineTrackMark,
+            pair.from.key!,
+            pair.to.key!,
+            mark.guides[0],
+            mark.fontSize ?? 18,
+          )
+          if (!style.repeat) setTool('select')
+          editPart(key, next, pair.from.layer)
+          return
+        }
+      }
       if (mark.type === 'flowDiagram' && !separate && id && !bulk && node(doc, id)?.type === 'flowDiagram') {
         const m = node(doc, id) as FlowDiagramMark
         const root = layer.current?.querySelector<SVGGElement>('[data-layer="' + id + '"]')
@@ -231,6 +251,9 @@ export function Stage({
     layer.current!.replaceChildren(svg)
   }, [svg])
   useLayoutEffect(() => positionMaps(svg, drawing.positions), [svg, drawing.positions])
+  useLayoutEffect(() => {
+    pins.current = collectPins(svg, doc, tool)
+  }, [svg, doc, tool])
   const typing = editing?.source === svg && !preview ? editing : undefined
   const inkContext = {
     doc,
@@ -889,7 +912,7 @@ export function Stage({
         return
       }
       if (!end && !space && board.current?.contains(e.target as Element)) {
-        if (tool === 'pen') {
+        if (tool === 'pen' || pins.current.length) {
           const b = svg.getBoundingClientRect()
           author.move({ x: (e.clientX - b.x) / z, y: (e.clientY - b.y) / z }, e)
         }

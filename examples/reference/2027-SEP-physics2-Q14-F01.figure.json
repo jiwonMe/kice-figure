@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 405, "height": 246},
+  "description": "2027-SEP-physics2-Q14-F01 · 빗면·마찰 구간 운동 · 경로와 물체 위치, 힘과 연결 관계",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "inclineTrack",
+      "x": 0,
+      "y": 0,
+      "knots": [{"x": 32.58, "y": 204.83}, {"x": 391.32, "y": 24.24}],
+      "bodies": [
+        {
+          "id": "A0",
+          "at": 0.1376,
+          "width": 22.97,
+          "height": 17.65,
+          "strokeWidth": 1.52,
+          "fill": "none",
+          "dash": [4,2.84],
+          "arrow": {
+            "length": 25.61,
+            "label": {"text": "*E*_0", "dx": -38.72, "dy": -16.52, "fontSize": 27.934},
+            "gap": 4.49,
+            "offset": 0,
+            "headSize": 10.39,
+            "strokeWidth": 1.8
+          }
+        },
+        {
+          "id": "A",
+          "at": 0.5161,
+          "width": 23.18,
+          "height": 17.66,
+          "strokeWidth": 1.16,
+          "caption": {"text": "정지", "dx": -4.59, "dy": -26.71, "fontSize": 24.492}
+        },
+        {"id": "A1", "at": 0.8935, "width": 22.99, "height": 17.83, "strokeWidth": 1.49, "fill": "none", "dash": [4,2.81]}
+      ],
+      "guides": [
+        {"from": {"x": 8.54, "y": 204.81}, "to": {"x": 393.19, "y": 204.81}, "strokeWidth": 1.09},
+        {"from": {"x": 255.68, "y": 101.75}, "to": {"x": 270.63, "y": 123.54}, "strokeWidth": 0.87},
+        {
+          "from": {"x": 343.68, "y": 18.53},
+          "to": {"x": 333.56, "y": 24.09},
+          "strokeWidth": 0.84,
+          "kind": "arrow",
+          "headSize": 8.28
+        }
+      ],
+      "bands": [{"from": 0.3268, "to": 0.7049, "thickness": 12.31, "fill": "#bdbdbd"}],
+      "stations": [
+        {"at": 0.1376, "label": {"text": "o", "dx": 0, "dy": 12.96, "fontSize": 28.08}, "radius": 3.42},
+        {"at": 0.3268, "label": {"text": "p", "dx": 0, "dy": 15.96, "fontSize": 26.52}, "radius": 3.42},
+        {"at": 0.5161, "label": {"text": "q", "dx": 0, "dy": 18.96, "fontSize": 27.3}, "radius": 3.42},
+        {"at": 0.7049, "label": {"text": "r", "dx": -1, "dy": 19.96, "fontSize": 28.08}, "radius": 3.42},
+        {"at": 0.8935, "label": {"text": "s", "dx": 0, "dy": 14.96, "fontSize": 28.08}, "radius": 3.42}
+      ],
+      "strokeWidth": 1.14,
+      "fontSize": 26.9,
+      "annotations": [
+        {"x": 287.06, "y": 138.29, "text": "마찰 구간", "fontSize": 24.452},
+        {"x": 357.81, "y": 221.96, "text": "수평면", "fontSize": 25.053}
+      ]
+    },
+    {
+      "type": "contourDrawing",
+      "x": 0,
+      "y": 0,
+      "name": "속도 변화 방향",
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "회전 방향",
+          "knots": [{"x": 327.91, "y": 18.83, "out": {"x": 16.74, "y": -9.53}}, {"x": 340.75, "y": 20.01, "in": {"x": 18.72, "y": -10.65}}],
+          "strokeWidth": 0.91
+        }
+      ]
+    }
+  ]
+}

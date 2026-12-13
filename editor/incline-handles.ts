@@ -15,13 +15,8 @@ const along = (angle: number, x: number, y: number) =>
   x * Math.cos((angle * Math.PI) / 180) - y * Math.sin((angle * Math.PI) / 180)
 
 export function inclineHandles(m: InclineTrackMark, base: Path): Handle[] {
-  const { fs, profile, bodies, bands, wheels, cords, stations } = inclineLayout(m)
-  const { paths, ends } = measurementHandles(
-    base,
-    fs,
-    (m.guides ?? []).map((guide) => ({ guide, a: guide.from, b: guide.to })),
-    (m.angles ?? []).map((item) => ({ item, p: item.vertex, a: item.from, b: item.to })),
-  )
+  const { fs, profile, bodies, bands, wheels, cords, stations, guides, angles, anchor } = inclineLayout(m)
+  const { paths, ends } = measurementHandles(base, fs, guides, angles, (ref, x, y) => moved(anchor(ref), x, y))
   const controls: Handle[] = [],
     labels: Handle[] = []
   const curve = curveHandles(m.knots, [...base, 'knots'], 'knots', '경로', {

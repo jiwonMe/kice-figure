@@ -19879,35 +19879,51 @@
             "additionalProperties": false,
             "properties": {
               "from": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "x": {
-                    "type": "number"
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
                   },
-                  "y": {
-                    "type": "number"
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
                   }
-                },
-                "required": [
-                  "x",
-                  "y"
                 ]
               },
               "to": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "x": {
-                    "type": "number"
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
                   },
-                  "y": {
-                    "type": "number"
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
                   }
-                },
-                "required": [
-                  "x",
-                  "y"
                 ]
               },
               "kind": {
@@ -19982,51 +19998,75 @@
             "additionalProperties": false,
             "properties": {
               "vertex": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "x": {
-                    "type": "number"
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
                   },
-                  "y": {
-                    "type": "number"
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
                   }
-                },
-                "required": [
-                  "x",
-                  "y"
                 ]
               },
               "from": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "x": {
-                    "type": "number"
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
                   },
-                  "y": {
-                    "type": "number"
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
                   }
-                },
-                "required": [
-                  "x",
-                  "y"
                 ]
               },
               "to": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "x": {
-                    "type": "number"
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
                   },
-                  "y": {
-                    "type": "number"
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
                   }
-                },
-                "required": [
-                  "x",
-                  "y"
                 ]
               },
               "radius": {

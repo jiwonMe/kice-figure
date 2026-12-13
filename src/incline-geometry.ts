@@ -5,6 +5,7 @@ import {curvePath, cubicSegment, type CurveKnot} from "./cubic.js";
 import {nearestCurveParameter} from "./directed-curve.js";
 import {dot, delta} from "./geometry-clip.js";
 import {polygon, polyline, ellipse} from "./projected.js";
+import {dimensionBaseline, dimensionEnds} from "./diagram-dimension.js";
 import {labelBox, type OffsetLabel} from "./diagram-label.js";
 import {distance} from "./routed-path.js";
 
@@ -253,6 +254,53 @@ export function inclineLayout(m: InclineTrackMark) {
     const frame = profile.resolve(s.at);
     return {s, ...frame, offset: clearance(s.label, frame.angle, (s.radius ?? fs * 0.13) + fs * 0.045)};
   });
-  return {fs, sw, profile, wheels, wheel, bodies, body, cords, bands, stations, terminal};
+  const pins: {id: string; point: Point; name: string}[] = [];
+  const pin = (id: string, p: Point, name: string) => pins.push({id, point: {x: p.x, y: p.y}, name});
+  stations.forEach(({a, s}, i) => pin("station:" + i, a, "위치점 " + (s.label?.text || i + 1)));
+  for (const b of bodies) {
+    pin("body:" + b.id, b.center, b.id + " 중심");
+    pin("foot:" + b.id, b.local(0, -b.height / 2), b.id + " 밑면");
+    pin("top:" + b.id, b.top, b.id + " 위");
+    pin("left:" + b.id, b.local(-b.width / 2, 0), b.id + " 왼쪽");
+    pin("right:" + b.id, b.local(b.width / 2, 0), b.id + " 오른쪽");
+  }
+  for (const w of wheels) pin("wheel:" + w.id, w.center, w.id + " 바퀴 중심");
+  m.knots.forEach((p, i) => pin("knot:" + i, p, "경로 " + (i + 1) + "번 점"));
+  bands.forEach(({a, b}, i) => {
+    pin("start:" + i, a.a, "마찰 구간 " + (i + 1) + " 시작");
+    pin("end:" + i, b.a, "마찰 구간 " + (i + 1) + " 끝");
+  });
+  const find = indexed(pins);
+  const anchor = (p: Point | string) => (typeof p === "string" ? find(p).point : p);
+  const guides = (m.guides ?? []).map((guide) => ({guide, a: anchor(guide.from), b: anchor(guide.to)}));
+  // Pull automatic station labels to the clear side when an extension line
+  // leaves through the same part of the surface. Explicit offsets always win.
+  for (const {guide, a, b} of guides)
+    if (guide.kind === "dimension") {
+      const {start, end} = dimensionEnds(a, b, {...guide, baseline: dimensionBaseline(a, b, guide, fs)});
+      for (const [ref, edge] of [
+        [guide.from, start],
+        [guide.to, end],
+      ] as const) {
+        if (typeof ref !== "string" || !ref.startsWith("station:")) continue;
+        const station = stations[Number(ref.slice(8))];
+        const {s, a: q, offset} = station;
+        if (!s.label || s.label.dx !== undefined || s.label.dy !== undefined) continue;
+        const towards = delta(edge, q);
+        if (dot(towards, offset) > 0) {
+          const sign = ref === guide.from ? -1 : 1;
+          const span = labelBox(s.label, q, fs).width / 2 + fs * 0.26;
+          const slide = offsetPoint(offset, station.angle, sign * span);
+          station.offset = slide;
+        }
+      }
+    }
+  const angles = (m.angles ?? []).map((item) => ({
+    item,
+    p: anchor(item.vertex),
+    a: anchor(item.from),
+    b: anchor(item.to),
+  }));
+  return {fs, sw, profile, wheels, wheel, bodies, body, cords, bands, stations, terminal, pins, anchor, guides, angles};
 }
 export type InclineLayout = ReturnType<typeof inclineLayout>;

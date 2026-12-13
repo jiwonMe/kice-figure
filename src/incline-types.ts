@@ -78,6 +78,9 @@ export interface InclineStation {
   radius?: number;
   label?: OffsetLabel;
 }
+/** Points are independent. A string binds a measurement to a named feature,
+ * e.g. "station:0", "knot:1", "foot:A", "body:B", "wheel:P1" or "end:0". */
+export type InclineAnchor = Point | string;
 export interface InclineTrackMark extends Point {
   type: "inclineTrack";
   name?: string;
@@ -87,8 +90,8 @@ export interface InclineTrackMark extends Point {
   cords?: InclineCord[];
   bands?: InclineBand[];
   stations?: InclineStation[];
-  guides?: DiagramGuide<Point>[];
-  angles?: DiagramAngleGuide<Point>[];
+  guides?: DiagramGuide<InclineAnchor>[];
+  angles?: DiagramAngleGuide<InclineAnchor>[];
   annotations?: DiagramAnnotation[];
   strokeWidth?: number;
   fontSize?: number;

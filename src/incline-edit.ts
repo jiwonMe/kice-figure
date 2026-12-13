@@ -89,10 +89,40 @@ function remap(m: InclineTrackMark, at: (v: number) => number) {
     b.to = at(b.to);
   }
 }
+/** Reindex array-backed pins. Removing a target preserves the measurement at its last position. */
+function rebind(m: InclineTrackMark, map: (id: string) => string | Point) {
+  for (const g of [...(m.guides ?? []), ...(m.angles ?? [])]) {
+    if (typeof g.from === "string") g.from = map(g.from);
+    if (typeof g.to === "string") g.to = map(g.to);
+    if ("vertex" in g && typeof g.vertex === "string") g.vertex = map(g.vertex);
+  }
+}
+function shiftKnots(m: InclineTrackMark, first: number) {
+  rebind(m, (id) =>
+    id.startsWith("knot:") && Number(id.slice(5)) >= first ? "knot:" + (Number(id.slice(5)) + 1) : id,
+  );
+}
+export function measureIncline(
+  m: InclineTrackMark,
+  from: string,
+  to: string,
+  guide: import("./diagram-types.js").DiagramGuide<Point>,
+  fontSize: number,
+) {
+  const layout = inclineLayout(m),
+    a = layout.anchor(from),
+    b = layout.anchor(to);
+  if (distance(a, b) < 0.001 || guide.kind !== "dimension") throw Error("거리를 표시할 두 점을 선택하세요.");
+  const baseline = (guide.baseline ?? 0) + (guide.axis === "aligned" ? 0 : guide.axis === "y" ? a.x : a.y);
+  const entry = {...guide, from, to, baseline, fontSize: guide.fontSize ?? fontSize};
+  const key = "guides:" + (m.guides?.length ?? 0);
+  return {key, next: {...m, guides: [...(m.guides ?? []), entry]}};
+}
 /** A split preserves every existing profile attachment exactly. */
 export function splitIncline(m: InclineTrackMark, i: number, t = 0.5) {
   const q = structuredClone(m);
   q.knots = splitSegment(m.knots, i, t);
+  shiftKnots(q, i + 1);
   remap(q, (v) => (v <= i ? v : v >= i + 1 ? v + 1 : v <= i + t ? i + (v - i) / t : i + 1 + (v - i - t) / (1 - t)));
   return q;
 }
@@ -101,6 +131,7 @@ export function extendIncline(m: InclineTrackMark, p: Point, start = false) {
   if (start) {
     remap(q, (v) => v + 1);
     q.knots.unshift(p);
+    shiftKnots(q, 0);
   } else q.knots.push(p);
   return q;
 }
@@ -129,6 +160,26 @@ export function removeInclinePart(m: InclineTrackMark, key: string) {
       if (c.segment !== undefined) c.segment = Math.min(c.segment, c.via?.length ?? 0);
     }
   } else q[kind]!.splice(i, 1);
+  const prefixes: Record<string, string[]> = {
+    knots: ["knot"],
+    stations: ["station"],
+    bands: ["start", "end"],
+    bodies: ["body", "foot", "top", "left", "right"],
+    wheels: ["wheel"],
+  };
+  if (prefixes[kind] && (q.guides?.length || q.angles?.length)) {
+    const layout = inclineLayout(m);
+    const target = kind === "bodies" ? m.bodies![i].id : kind === "wheels" ? m.wheels![i].id : undefined;
+    rebind(q, (id) => {
+      const colon = id.indexOf(":"),
+        k = id.slice(0, colon),
+        v = id.slice(colon + 1);
+      if (!prefixes[kind].includes(k)) return id;
+      if (v === (target ?? String(i))) return layout.anchor(id);
+      if (target === undefined && Number(v) > i) return k + ":" + (Number(v) - 1);
+      return id;
+    });
+  }
   return q;
 }
 

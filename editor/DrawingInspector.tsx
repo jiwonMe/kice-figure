@@ -55,6 +55,12 @@ export function DrawingInspector({
             </>
           )}
           {tool === 'pen' && <p>마지막 점을 취소하려면 Backspace, 전체 경로를 취소하려면 Esc를 누르세요.</p>}
+          {tool === 'dimension' && (
+            <p>
+              빗면의 두 점에 맞추면 점을 옮길 때 치수선이 따라옵니다. Ctrl 또는 ⌘을 누르고 그리면 연결하지
+              않습니다.
+            </p>
+          )}
           {tool === 'formula' && (
             <p>
               분수는 {'\\frac{a}{b}'}, 벡터는 {'\\vec{v}'}처럼 입력합니다.
