@@ -72,14 +72,20 @@ function textLines(text: string, size: number, c: CardStyle, available: number) 
   }
   return {lines, first};
 }
-export function cardLayout(c: CardStyle, text: string, fs = 18) {
+export type CardFooter = {lines: string[]; size: number};
+export function cardLayout(c: CardStyle, text: string, fs = 18, footer?: CardFooter) {
   const px = c.paddingX ?? fs * 0.58,
     right = c.paddingRight ?? px,
     py = c.paddingY ?? fs * 0.42;
   const leading = c.leading ?? fs * 1.3;
   const {lines, first} = textLines(text, fs, c, Math.max(fs, c.width - px - right));
   const needed = lines.reduce((v, l) => Math.max(v, l.width), fs);
-  const width = Math.max(c.width, px + right + needed);
+  const footerWidth = footer
+    ? Math.max(...footer.lines.map((t) => printLabelWidth(t, footer.size))) + footer.size * 0.55
+    : 0;
+  const footerHeight = footer ? (footer.lines.length * 1.24 + 0.3) * footer.size : 0;
+  const onlyFooter = !!footer && !text.trim() && !c.badge;
+  const width = Math.max(c.width, onlyFooter ? 0 : px + right + needed, footerWidth);
   const lineHeights = lines.map((l) => (l.runs.some((v) => v.blank) ? fs * 1.31 : fs));
   const rows = lines.map((l, i) => ({
     ...l,
@@ -90,15 +96,22 @@ export function cardLayout(c: CardStyle, text: string, fs = 18) {
         : c.align === "right"
           ? width / 2 - right - l.width
           : -width / 2 + px),
-    y: (i - (lines.length - 1) / 2) * leading,
+    y: (i - (lines.length - 1) / 2) * leading - footerHeight / 2,
   }));
   const height = Math.max(
     c.height ?? 0,
-    2 * py + (lines.length - 1) * leading + Math.max(lineHeights[0], lineHeights.at(-1)!),
+    footerHeight +
+      (onlyFooter ? 0 : 2 * py + (lines.length - 1) * leading + Math.max(lineHeights[0], lineHeights.at(-1)!)),
   );
   const r = c.badgeRadius ?? fs * 0.63;
   const badge = c.badge ? {x: -width / 2 + (c.badgeX ?? r * 0.27), y: -height / 2 + (c.badgeY ?? 0), r} : undefined;
-  return {rows, fs, leading, width, height, px, right, py, badge};
+  const footerCenter = onlyFooter ? 0 : (height - footerHeight) / 2;
+  const footerRows = footer?.lines.map((text, i) => ({
+    text,
+    y: footerCenter + (i - (footer.lines.length - 1) / 2) * footer.size * 1.24,
+    size: footer.size,
+  }));
+  return {rows, fs, leading, width, height, px, right, py, badge, footerHeight, onlyFooter, footerRows};
 }
 
 /** Keep small badges usable when the radius has been customised. */

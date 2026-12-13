@@ -1,4 +1,4 @@
-import {cardLayout} from "../diagrams/card-layout.js";
+import {mapCardLayout} from "./coordinate-label.js";
 import {mapRound} from "./map-edit.js";
 import {changeLabels, labelBox, type LabelChange, type MapItem} from "./map-labels.js";
 import type {MapObject} from "./map-places.js";
@@ -26,7 +26,7 @@ export function linkCards(m: MapObject, items: MapItem[], ids: string[], reflow 
         ...q.row.card,
       };
       const label = q.row.label ?? "";
-      const box = cardLayout(card, label, s);
+      const box = mapCardLayout(card, label, s, q.pin);
       const at = Math.max(
         box.width / 2 + s * 0.5,
         Math.min(m.width - box.width / 2 - s * 0.5, list.length === 1 ? q.x : ((i + 0.5) * m.width) / list.length),
@@ -59,7 +59,7 @@ export function cardViewport(m: MapObject, items: MapItem[]) {
   for (const q of items) {
     if (!q.row.card) continue;
     const b = labelBox(q);
-    const {badge} = cardLayout(q.row.card, q.row.label ?? "", q.size);
+    const {badge} = mapCardLayout(q.row.card, q.row.label ?? "", q.size, q.pin);
     if (badge) {
       w = Math.max(w, 2 * (Math.abs(q.x + q.dx + badge.x - m.width / 2) + badge.r));
       h = Math.max(h, 2 * (Math.abs(q.y + q.dy + badge.y - m.height / 2) + badge.r));

@@ -752,7 +752,7 @@
   font-weight: 500;
   white-space: nowrap;
 }
-.ms-kr-water .ms-water-list :is(span,small),
+.ms-kr-water .ms-water-list :is(span, small),
 .ms-kr-water > small {
   font-size: 10px;
   color: #aaa;
@@ -1043,4 +1043,36 @@
 }
 .map-data-dialog footer small {
   margin-right: auto;
+}
+
+.ms-coordinates {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.ms-coordinates .ms-row > span,
+.ms-coordinate span {
+  flex: none;
+  color: var(--ms-muted);
+  font-size: 11px;
+}
+.ms-coordinates .ms-row > select {
+  min-width: 0;
+  flex: 1 1 0;
+}
+.ms-coordinate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ms-coordinate .ms-input {
+  min-width: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ms-coordinates [role='alert'] {
+  color: #fbb778;
+}
+.map-studio .ms-coordinate [aria-invalid='true'] {
+  box-shadow: 0 0 0 1px #e9a066;
 }

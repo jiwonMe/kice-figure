@@ -120,7 +120,12 @@ export function CardControls(props: ScienceProps<ExamCardMark>) {
         {m.pointer && (
           <>
             {num(['pointer', 'radius'], '지점 크기', 3.25, 0, 80)}
-            {choose(['connector'], '지시선 모양', { line: '실선', dashed: '점선', wedge: '말풍선' })}
+            {choose(['connector'], '지시선 모양', {
+              line: '실선',
+              dashed: '점선',
+              elbow: '직각',
+              wedge: '말풍선',
+            })}
             {m.connector === 'wedge'
               ? num(['tailWidth'], '꼬리 너비', fs * 0.72, 0.1, 400)
               : num(['pointer', 'strokeWidth'], '지시선 굵기', 1.1, 0.1, 30)}

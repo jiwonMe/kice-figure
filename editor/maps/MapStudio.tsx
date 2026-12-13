@@ -173,6 +173,13 @@ export default function MapStudio({ initial, creating, page, apply, close }: Pro
           if (e.isComposing) return e.preventDefault()
           if (e.target instanceof Element && e.target.closest('[role="menu"]')) return
           e.preventDefault()
+          // Radix sees Escape in capture, before the field can revert its draft.
+          // Let the local editor handle it without deselecting the point.
+          if (
+            e.target instanceof Element &&
+            e.target.closest('.numeric-field, .ms-coordinate, .ms-label-editor, .ms-section .ms-input')
+          )
+            return
           if (e.target instanceof HTMLInputElement && e.target === s.search.current) {
             e.target.blur()
             return

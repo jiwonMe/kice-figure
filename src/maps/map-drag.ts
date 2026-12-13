@@ -3,7 +3,7 @@ import {groundPoint, mapRound, moveMap, roundDistance, type MapPoint} from "./ma
 import {moveTip} from "./map-landings.js";
 import {bareLeader, leaderJoint} from "./map-leader.js";
 import {moveDock} from "../diagrams/card-dock.js";
-import {cardLayout} from "../diagrams/card-layout.js";
+import {mapCardLayout} from "./coordinate-label.js";
 import {rowsOf, fontOf} from "./map-edit.js";
 import {changeLabels, nudgeLabels, pinIndex, type MapBox} from "./map-labels.js";
 import {routeGrip} from "./map-routes.js";
@@ -91,7 +91,7 @@ export function dragMap(
     if (!q?.card) return m;
     const c = q.card,
       fs = q.fontSize ?? fontOf(m);
-    const {width, height, badge} = cardLayout(c, q.label ?? "", fs);
+    const {width, height, badge} = mapCardLayout(c, q.label ?? "", fs, "lon" in q ? q : undefined);
     if (part === "cardDock") {
       const tip = {x: -(q.dx ?? 0), y: -(q.dy ?? ("lon" in q ? -18 : 0))};
       const attachment = alt ? undefined : moveDock(c, {width, height, fs}, tip, dx, dy, shift);

@@ -44,6 +44,7 @@ function edgePoint(c: CardStyle, box: Box, edge: CardSide, pos: number) {
     tailAt: limit ? 0.5 + along / (2 * limit) : 0.5,
     base,
     vertical,
+    elbow: c.connector === "elbow",
   };
 }
 // Keep a chosen attachment in relative paper coordinates when its card
@@ -60,6 +61,7 @@ export function cardDock(c: CardStyle, box: Box, tip: DiagramPoint) {
   }
   const vertical = Math.abs(x) * h > Math.abs(y) * w;
   const side = vertical ? (x > 0 ? "right" : "left") : y > 0 ? "bottom" : "top";
+  if (c.connector === "elbow") return edgePoint(c, box, side, 0);
   const q = edgePoint(c, box, side, (vertical ? y : x) * t);
   return q.base ? q : {...q, x: x * t, y: y * t};
 }
@@ -88,9 +90,27 @@ export function moveDock(
   }
   return best;
 }
-export function dockGrip(q: DiagramPoint, tip: DiagramPoint, space: number) {
-  const x = tip.x - q.x,
-    y = tip.y - q.y;
+type Dock = NonNullable<ReturnType<typeof cardDock>>;
+function elbowPoint(q: Dock, tip: DiagramPoint) {
+  return q.vertical ? {x: tip.x, y: q.y} : {x: q.x, y: tip.y};
+}
+
+/** Intersect the right-angled leader with the marker, including bends inside its disc. */
+export function elbowLeader(q: Dock, tip: DiagramPoint, radius: number): DiagramPoint[] {
+  const mid = elbowPoint(q, tip);
+  const leg = Math.hypot(tip.x - mid.x, tip.y - mid.y);
+  const end = (p: DiagramPoint, goal: DiagramPoint, trim: number) => ({
+    x: p.x + Math.sign(goal.x - p.x) * trim,
+    y: p.y + Math.sign(goal.y - p.y) * trim,
+  });
+  if (leg <= radius) return [end(mid, q, Math.sqrt(radius * radius - leg * leg))];
+  return [mid, end(tip, mid, radius)];
+}
+
+export function dockGrip(q: Dock, tip: DiagramPoint, space: number) {
+  const target = q.elbow ? elbowPoint(q, tip) : tip;
+  const x = target.x - q.x,
+    y = target.y - q.y;
   const strut = Math.min(0.38, space / Math.max(0.01, Math.hypot(x, y)));
   return {x: q.x + x * strut, y: q.y + y * strut, angle: (Math.atan2(y, x) * 180) / Math.PI};
 }

@@ -1,4 +1,4 @@
-import {cardLayout} from "../diagrams/card-layout.js";
+import {mapCardLayout} from "./coordinate-label.js";
 import {bareLeader, extent} from "./map-leader.js";
 import {pinProjector} from "./pin-coordinates.js";
 import {type MapPin} from "./world-map.js";
@@ -108,7 +108,7 @@ export function nudgeLabels(m: MapObject, ids: string[], x: number, y: number, a
 }
 export function labelBox({x, y, row, dx, dy, size, pin}: MapItem): MapBox {
   if (row.card) {
-    const {width, height} = cardLayout(row.card, row.label ?? "", size);
+    const {width, height} = mapCardLayout(row.card, row.label ?? "", size, pin);
     return {x: x + dx - width / 2, y: y + dy - height / 2, width, height};
   }
   const box = extent(row.label ?? "", size);
@@ -163,7 +163,7 @@ export function labelIssues(m: MapObject, items: MapItem[]) {
   }
   for (const [i, item] of labels.entries()) {
     const b = boxes[i];
-    if (item.row.card && !item.row.label?.trim()) add(item.id, "빈 설명 카드");
+    if (item.row.card && !item.pin?.card?.coordinates && !item.row.label?.trim()) add(item.id, "빈 설명 카드");
     if (!item.row.card && outside(m, b) > item.size * 0.08) add(item.id, "도곽 밖");
     if (legends.some((l) => overlap(l, b))) add(item.id, "범례·축척 겹침");
     for (let j = 0; j < i; j++) {
@@ -182,13 +182,13 @@ export function labelIssues(m: MapObject, items: MapItem[]) {
 // Prefer the centre of the unit. When neighbouring answers crowd it, try
 // successively wider rings, accounting for the frame, fixed captions, dots,
 // the legend and scale. Unselected labels always stay where the author put them.
-export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[]) {
+export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[], options?: {cards?: boolean}) {
   const moving = new Set(ids ?? items.map((q) => q.id));
   const fixed = reserved(m);
   const targets: MapItem[] = [];
   for (const q of items) {
-    if (q.row.label && !bareLeader(q.row)) {
-      if (moving.has(q.id) && !q.row.card) targets.push(q);
+    if ((q.row.label || q.row.card) && !bareLeader(q.row)) {
+      if (moving.has(q.id) && (!q.row.card || options?.cards)) targets.push(q);
       else fixed.push(labelBox(q));
     }
     const r = q.pin?.area ? 0 : (q.row.radius ?? 0);
@@ -210,10 +210,11 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[]) {
       const angle = ((i - 1) * Math.PI) / 8;
       const mx = Math.cos(angle),
         my = Math.sin(angle);
-      const extra = (q.pin?.area ? 0 : (q.row.radius ?? 0)) + s * (0.32 + (ring - 1) * 0.88);
+      const extra = (q.pin?.area ? 0 : (q.row.radius ?? 0)) + s * ((q.row.card ? 1.2 : 0.32) + (ring - 1) * 0.88);
       const dx = i ? (width * 0.5 + extra) * mx : 0,
         dy = i ? (height * 0.5 + extra) * my : 0;
       const b = {x: x + dx - width * 0.5, y: y + dy - height * 0.5, width, height};
+      if (q.row.card && Math.abs(dx) < width / 2 + s * 0.7 && Math.abs(dy) < height / 2 + s * 0.7) continue;
       let penalty = (outside(m, b) * 50) / s + Math.hypot(dx, dy) / s;
       if (penalty >= best) continue;
       for (const other of fixed) {
@@ -230,7 +231,7 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[]) {
     fixed.push(candidate);
     const dx = mapRound(candidate.x + width / 2 - x),
       dy = mapRound(candidate.y + height / 2 - y);
-    assigned.set(q.id, {dx, dy, leader: Math.hypot(dx, dy) > s * 1.02 ? true : undefined});
+    assigned.set(q.id, {dx, dy, leader: q.row.card || Math.hypot(dx, dy) > s * 1.02 ? true : undefined});
   }
   return changeLabels(m, [...assigned.keys()], (id) => assigned.get(id)!);
 }

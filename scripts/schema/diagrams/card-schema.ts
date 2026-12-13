@@ -14,7 +14,7 @@ const fields = {
   stroke: id,
   strokeWidth: distance,
   corner: distance,
-  connector: {enum: ["line", "dashed", "wedge"]},
+  connector: {enum: ["line", "dashed", "elbow", "wedge"]},
   tailWidth: positive,
   attachment: object({side: {enum: cardSides}, at: fraction}, ["side", "at"]),
   badge: text,

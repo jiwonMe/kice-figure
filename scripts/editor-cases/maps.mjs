@@ -553,6 +553,75 @@ export default {
     assert.equal(seq.lastBadge, "2");
     await shot("map-cards-sequence");
   },
+  async mapCoordinates({page, wait, get, shot, drag, h}) {
+    await startMap(page);
+    const st = studio(page);
+    const b = await st.locator(".ms-sheet").boundingBox();
+    await choose(page, "지점 찍기");
+    await page.mouse.click(b.x + b.width * 0.49, b.y + b.height * 0.41);
+    await page.keyboard.press("Escape");
+    await wait(180);
+    await st.locator(".ms-point").first().click();
+    const mode = input(page, "좌표 카드");
+    await mode.selectOption("both");
+    const lat = input(page, "위도 도분초 입력"),
+      lon = input(page, "경도 도분초 입력");
+    const before = await lat.inputValue();
+    await lat.fill("동경 127도");
+    await lat.press("Enter");
+    assert.equal(await lat.getAttribute("aria-invalid"), "true");
+    await lat.press("Escape");
+    assert.equal(await lat.inputValue(), before);
+    await lat.fill("북위 37도 30분 06초");
+    await lat.press("Enter");
+    assert.equal(await lat.inputValue(), "37° 30′ 06″N");
+    await lon.fill("127° 24′ 36″E");
+    await lon.press("Enter");
+    await input(page, "좌표 형식").selectOption("decimal");
+    assert.equal(await lon.inputValue(), "127.4100°E");
+    await input(page, "좌표 형식").selectOption("dms");
+    await wait(270);
+    const card = label(page, "pin:0");
+    const editAt = async (relative) => {
+      const box = await card.boundingBox();
+      await page.mouse.dblclick(box.x + box.width * 0.5, box.y + box.height * relative);
+    };
+    await editAt(0.82);
+    const longitude = input(page, "경도 직접 편집");
+    assert.equal(await longitude.inputValue(), "127° 24′ 36″E");
+    await longitude.fill("동경 127도 26분 14초");
+    await longitude.press("Enter");
+    assert.equal(await lon.inputValue(), "127° 26′ 14″E");
+    await wait(220);
+    await editAt(0.56);
+    const latitude = input(page, "위도 직접 편집");
+    await latitude.fill("33° 12′ 37″N");
+    await latitude.press("Escape");
+    assert.equal(await lat.inputValue(), "37° 30′ 06″N");
+    await wait(180);
+    await editAt(0.18);
+    await input(page, "지도 기호 편집").fill("(가)");
+    await input(page, "지도 기호 편집").press("Enter");
+    await wait(250);
+    await drag(card, 42, -12);
+    await wait(260);
+    assert.equal(await lon.inputValue(), "127° 26′ 14″E");
+    await shot("map-coordinates");
+    await result(page);
+    const m = await get(),
+      p = m.pins[0];
+    assert.equal(p.label, "(가)");
+    assert.equal(p.card.coordinates.axis, "both");
+    assert.equal(p.card.connector, "elbow");
+    assert(Math.abs(p.lat - (37.5 + 6 / 3600)) < 1e-7);
+    await drag(h("(가) 위치"), -17, 4);
+    const after = (await get()).pins[0];
+    assert(after.lon < p.lon);
+    assert.deepEqual(after.card, p.card);
+    await page.keyboard.press("Control+z");
+    await wait(380);
+    assert.deepEqual((await get()).pins, [p]);
+  },
   async mapPeninsula({page, wait, get, shot}) {
     await startMap(page);
     await input(page, "지도 범위").selectOption({label: "한반도"});

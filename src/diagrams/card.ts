@@ -2,9 +2,9 @@ import type {DiagramPoint} from "../graphics/diagram-types.js";
 import {DiagramPainter} from "../graphics/diagram.js";
 import {bindText} from "../print/text-source.js";
 import type {CardStyle, ExamCardMark} from "./card-types.js";
-import {cardDock, cardSides} from "./card-dock.js";
+import {cardDock, cardSides, elbowLeader} from "./card-dock.js";
 import {calloutGeometry} from "../graphics/callout.js";
-import {cardLayout} from "./card-layout.js";
+import {cardLayout, type CardFooter} from "./card-layout.js";
 
 type Label = {owner: object; key: "label" | "text"; text: string; fontSize: number; color?: string};
 function cardPointer(
@@ -30,6 +30,11 @@ function cardPointer(
     return {tail: {...finish, at: dock.tailAt, width: dock.base, bend: 0}, side: cardSides.indexOf(dock.side)};
   }
   const sw = pointer.strokeWidth ?? 1.1;
+  if (dock.elbow) {
+    const points = [dock, ...elbowLeader(dock, pointer, radius)];
+    p.path("M" + points.map((a) => [x + a.x, y + a.y].join(",")).join("L"), sw, undefined, ink);
+    return;
+  }
   p.line(
     x + finish.x,
     y + finish.y,
@@ -48,15 +53,45 @@ export function paintCard(
   label: Label,
   pointer?: ExamCardMark["pointer"],
   wires?: DiagramPainter,
+  footer?: CardFooter,
 ) {
   const {x, y} = at;
-  const {rows, fs, width, height, badge} = cardLayout(c, label.text, label.fontSize);
+  const {rows, fs, width, height, badge, footerHeight, onlyFooter, footerRows} = cardLayout(
+    c,
+    label.text,
+    label.fontSize,
+    footer,
+  );
   const ink = c.stroke ?? "#111111",
     sw = c.strokeWidth ?? 1;
   const tail = pointer ? cardPointer(wires ?? p, c, at, pointer, width, height, fs, ink, !wires) : undefined;
   const box = {width, height, corner: c.corner};
   if (tail) p.path(calloutGeometry(at, {...box, tail: tail.tail}, tail.side).d, sw, c.fill ?? "white", ink);
   else p.frame(x, y, box, sw, c.fill ?? "white", ink);
+  if (footer) {
+    const bottom = y + height / 2,
+      top = bottom - footerHeight;
+    if (!onlyFooter) {
+      const left = x - width / 2 + sw / 2;
+      const right = x + width / 2 - sw / 2;
+      const h = bottom - sw / 2;
+      const r = Math.max(
+        0,
+        Math.min(c.corner ?? 0, width / 2, height / 2, footerHeight, height - footerHeight) - sw / 2,
+      );
+      if (c.fill && c.fill !== "white" && c.fill !== "#ffffff") {
+        p.path(`M${left},${top}H${right}V${h - r}q0,${r} ${-r},${r}H${left + r}q${-r},0 ${-r},${-r}Z`, 0, "white");
+      }
+      if (sw) p.line(left, top, right, top, sw, ink);
+    }
+    footerRows?.forEach((row) => {
+      p.text(x, y + row.y, row.text, {
+        fontSize: row.size,
+        font: "kice:math",
+        fill: label.color,
+      });
+    });
+  }
   const start = p.marks.length;
   for (const row of rows) {
     let u = x + row.x;

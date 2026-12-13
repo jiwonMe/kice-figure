@@ -177,6 +177,33 @@
   white-space: pre;
   z-index: 1;
 }
+.ms-edit-coordinate {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+.ms-edit-coordinate .ms-label-editor {
+  position: static;
+  width: 100%;
+  font-size: inherit;
+  line-height: 1.16;
+  transform: none;
+}
+.ms-edit-coordinate [aria-invalid='true'] {
+  outline-color: #d84226;
+}
+.ms-edit-coordinate [role='alert'] {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  width: 100%;
+  min-width: 175px;
+  padding: 6px;
+  background: #272727;
+  color: #ffbc8a;
+  border-radius: 5px;
+  font-size: 11px;
+}
 .ms-label-editor::selection {
   background: #b0dcff;
 }

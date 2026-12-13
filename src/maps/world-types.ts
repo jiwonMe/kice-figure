@@ -70,11 +70,19 @@ export interface MapWater extends MapLineStyle {
 }
 export const mapGlyphs = ["dot", "ring", "square", "triangle", "diamond", "star", "none"] as const;
 export const areaEdges = ["dashed", "solid", "soft", "none"] as const;
+export type CoordinateAxis = "lon" | "lat";
+export interface CoordinateLabel {
+  axis: CoordinateAxis | "both";
+  format?: "dms" | "dm" | "decimal";
+  /** Decimal places in the last field, e.g. seconds or decimal degrees. */
+  digits?: number;
+  fontSize?: number;
+}
 export interface MapPin {
   lon: number;
   lat: number;
   label: string;
-  card?: CardStyle;
+  card?: CardStyle & {coordinates?: CoordinateLabel};
   dx?: number;
   dy?: number;
   leader?: boolean;

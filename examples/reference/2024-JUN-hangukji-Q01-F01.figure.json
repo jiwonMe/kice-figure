@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 463, "height": 468},
+  "description": "2024-JUN-hangukji-Q01-F01 · 한반도 네 끝 지점의 위도와 경도 · 카드에 표시한 좌표는 기출 원문, 다른 축과 바다 이름의 위치는 개략도에서 읽은 값이다. 남쪽은 2025년 1월 SGIS, 북부와 접경 지역은 Natural Earth 1:10m를 사용했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "국토 끝 지점과 위도·경도",
+      "x": 9.16,
+      "y": 10.22,
+      "width": 444.03999999999996,
+      "height": 449.79999999999995,
+      "level": "province",
+      "view": {"east": 994000.59, "north": 1961648.82, "km": 1233.98474, "rotation": 0.0318},
+      "strokeWidth": 0.81,
+      "stroke": "#111111",
+      "fontSize": 25.38,
+      "detail": 0.16,
+      "islandMinKm2": 2.38,
+      "frameWidth": 1.1,
+      "peninsula": {"border": "none", "neighbors": "adjacent"},
+      "boundaries": false,
+      "pins": [
+        {
+          "lon": 129.938662,
+          "lat": 43.01,
+          "label": "(가)",
+          "fill": "#000000",
+          "radius": 3.63,
+          "card": {
+            "width": 127.94,
+            "height": 71.01,
+            "strokeWidth": 1.06,
+            "align": "center",
+            "fill": "#e3e3e3",
+            "paddingY": 4.2,
+            "paddingX": 4.76,
+            "connector": "elbow",
+            "attachment": {"side": "top", "at": 0.5},
+            "coordinates": {"axis": "lat", "fontSize": 21.46}
+          },
+          "dx": 76.34,
+          "dy": 71.58,
+          "leader": true,
+          "leaderWidth": 1.3
+        },
+        {
+          "lon": 124.66,
+          "lat": 37.981735,
+          "label": "(나)",
+          "fill": "#000000",
+          "radius": 3.63,
+          "card": {
+            "width": 127.94,
+            "height": 71.01,
+            "strokeWidth": 1.06,
+            "align": "center",
+            "fill": "#e3e3e3",
+            "paddingY": 4.2,
+            "paddingX": 4.76,
+            "connector": "elbow",
+            "attachment": {"side": "top", "at": 0.5},
+            "coordinates": {"axis": "lon", "fontSize": 21.46}
+          },
+          "dx": -46.5,
+          "dy": 64.42,
+          "leader": true,
+          "leaderWidth": 1.3
+        },
+        {
+          "lon": 125.322232,
+          "lat": 32.12277778,
+          "label": "(라)",
+          "fill": "#000000",
+          "radius": 3.63,
+          "card": {
+            "width": 127.94,
+            "height": 71.01,
+            "strokeWidth": 1.06,
+            "align": "center",
+            "fill": "#e3e3e3",
+            "paddingY": 4.2,
+            "paddingX": 4.76,
+            "connector": "elbow",
+            "attachment": {"side": "bottom", "at": 0.5},
+            "coordinates": {"axis": "lat", "fontSize": 21.46}
+          },
+          "dx": -62.42,
+          "dy": -53.03,
+          "leader": true,
+          "leaderWidth": 1.3
+        },
+        {
+          "lon": 131.87277778,
+          "lat": 37.342548,
+          "label": "(다)",
+          "fill": "#000000",
+          "radius": 3.63,
+          "card": {
+            "width": 127.94,
+            "height": 71.01,
+            "strokeWidth": 1.06,
+            "align": "center",
+            "fill": "#e3e3e3",
+            "paddingY": 4.2,
+            "paddingX": 4.76,
+            "connector": "elbow",
+            "attachment": {"side": "top", "at": 0.5},
+            "coordinates": {"axis": "lon", "fontSize": 21.46}
+          },
+          "dx": 8.4,
+          "dy": 58.64,
+          "leader": true,
+          "leaderWidth": 1.3
+        },
+        {
+          "lon": 130.373953,
+          "lat": 39.377339,
+          "label": "동 해",
+          "fill": "#000000",
+          "dx": 0,
+          "dy": 0,
+          "symbol": "none",
+          "fontSize": 18.38
+        },
+        {
+          "lon": 124.15534,
+          "lat": 34.872945,
+          "label": "황 해",
+          "fill": "#000000",
+          "dx": 0,
+          "dy": 0,
+          "symbol": "none",
+          "fontSize": 18.38
+        }
+      ]
+    }
+  ]
+}

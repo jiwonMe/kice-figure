@@ -71,6 +71,7 @@ export function mapTerms(marks: FigureMark[]) {
   const terms = new Set<string>();
   for (const {m} of maps(marks)) {
     const places = new Map(mapPlaces(m).map((p) => [p.id, p]));
+    if (m.pins?.some((p) => p.card?.coordinates)) terms.add("위도 경도 도분초 좌표 카드");
     if (m.type === "koreaMap") {
       terms.add("한국지도 한국지리 행정구역");
       if (m.peninsula) terms.add("한반도 북한 북부");
@@ -156,7 +157,7 @@ export function mapGuidance(
   const geographic =
     water.domestic ||
     divisionRequest.test(query) ||
-    /(지도|세계전도|위치점도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|경위도|위경망|경위망|위경선|경위선|지구본|도법|koreamap|worldmap)/.test(
+    /(지도|세계전도|위치점도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|한반도|위경도|좌표카드|경위도|위경망|경위망|위경선|경위선|지구본|도법|koreamap|worldmap)/.test(
       query,
     );
   if (!current.length && !geographic && !/(항로|경유|도시|거쳐|거치는|대권(?!역)|항공로|연결|→|경로|->)/.test(query))
@@ -309,9 +310,13 @@ export function mapGuidance(
       field +
         ' 각 행에 pattern:{"kind":"hatch","spacing":6,"angle":45,"size":1}을 넣으면 실제 영역 내부만 빗금 처리된다. 점 무늬는 kind="dots", size는 점 반지름이다. 무늬마다 선·점을 낱개로 추가하지 않는다.',
     );
+  if (/좌표카드|위도|경도|도분초|위경도|경위도|동경[0-9]|북위[0-9]/.test(query))
+    notes.push(
+      '지점 좌표를 인쇄할 때는 해당 pins 행의 lon, lat에 십진 도를 넣고 label은 제목만 쓴다. 예를 들어 dx:50,dy:60,leader:true,card:{"width":102,"align":"center","connector":"elbow","coordinates":{"axis":"lat","format":"dms"}}. axis는 lat, lon, both, format은 dms, dm, decimal. 좌표가 없는 축을 추측해 기입하지 않는다.',
+    );
   if (/번호|단서|설명상자|설명카드|설명문|답란|빈칸|행적|연표|사건을/.test(query))
     notes.push(
-      '지도 설명은 지점 또는 지역 행에 label,dx,dy,leader:true,card:{"width":136,"corner":6,"badge":"1"}을 붙인다. dx,dy는 종이 위 카드 중심까지의 거리다. card.connector는 line, dashed, wedge(말풍선) 중 선택한다. label 안 [[(가)]]는 사각 답란, __단서__는 밑줄이다. 여러 줄도 된다.',
+      '지도 설명은 지점 또는 지역 행에 label,dx,dy,leader:true,card:{"width":136,"corner":6,"badge":"1"}을 붙인다. dx,dy는 종이 위 카드 중심까지의 거리다. card.connector는 line, dashed, elbow(직각), wedge(말풍선) 중 선택한다. label 안 [[(가)]]는 사각 답란, __단서__는 밑줄이다. 여러 줄도 된다.',
     );
   if (/범례|견본/.test(query))
     notes.push(

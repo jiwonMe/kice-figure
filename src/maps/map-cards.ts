@@ -1,5 +1,6 @@
 import type {Mark} from "vega";
 import {DiagramPainter} from "../graphics/diagram.js";
+import {coordinateFooter} from "./coordinate-label.js";
 import {paintCard} from "../diagrams/card.js";
 import type {CardStyle} from "../diagrams/card-types.js";
 import type {MapRegion} from "./map-regions.js";
@@ -46,6 +47,7 @@ export class MapCards {
       {text: q.label, fontSize: fs, color: q.labelFill, owner: q, key: "label"},
       q.leader === false ? undefined : {x: -dx, y: -dy, radius, strokeWidth: q.leaderWidth ?? 0.85},
       this.wires,
+      pin ? coordinateFooter(q, fs) : undefined,
     );
   }
   get marks() {

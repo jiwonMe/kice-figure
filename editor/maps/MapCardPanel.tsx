@@ -165,6 +165,7 @@ export function MapCardPanel({ s }: { s: Studio }) {
           >
             <option value="line">실선 지시선</option>
             <option value="dashed">점선 지시선</option>
+            <option value="elbow">직각 지시선</option>
             <option value="wedge">말풍선</option>
           </select>
           {card.connector === 'wedge' ? (

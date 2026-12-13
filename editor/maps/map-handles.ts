@@ -1,6 +1,6 @@
 import { bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
-import { cardLayout } from '../../src/diagrams/card-layout'
+import { mapCardLayout } from '../../src/maps/coordinate-label'
 import { koreaPaths, koreaLayout } from '../../src/maps/korea-map'
 import { insetTitle } from '../../src/maps/korea-geography'
 import { routeGrip } from '../../src/maps/map-routes'
@@ -248,7 +248,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       )
     if (entry.row.card) {
       const tag = entry.row.card.badge || text.slice(0, 15)
-      const box = cardLayout(entry.row.card, text, entry.size)
+      const box = mapCardLayout(entry.row.card, text, entry.size, entry.pin)
       const { badge } = box
       const q = center(b)
       grip(

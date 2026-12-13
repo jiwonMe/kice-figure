@@ -1,6 +1,8 @@
 import { memo, useEffect, useRef, useLayoutEffect, useState, type PointerEvent, type MouseEvent } from 'react'
 import { ContextMenu } from 'radix-ui'
 import { koreaMap } from '../../src/maps/korea-map'
+import { InlineCoordinate } from './CoordinateControls'
+import { coordinateLineAt } from '../../src/maps/coordinate-cards'
 import { cardViewport } from '../../src/maps/card-edit'
 import { pinLocation } from '../../src/maps/pin-coordinates'
 import { worldMap } from '../../src/maps/world-map'
@@ -66,7 +68,8 @@ export function MapCanvas({ s }: { s: Studio }) {
   const fast = s.zooming || !!(preview && g?.target.part === 'pan')
   const multiple = (e: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }) => modifier(e) || s.additive
   const editingBadge = s.editId.startsWith('badge:')
-  const edit = s.byId.get(editingBadge ? s.editId.slice(6) : s.editId)
+  const axis = s.editId.startsWith('lat:') ? 'lat' : s.editId.startsWith('lon:') ? 'lon' : undefined
+  const edit = s.byId.get(editingBadge ? s.editId.slice(6) : axis ? s.editId.slice(4) : s.editId)
   const scope = !print && !fast && !preview
   const box = g && spot ? marquee(g.at, spot) : undefined
   const hover = s.hover && s.byId.get(s.hover)
@@ -314,7 +317,9 @@ export function MapCanvas({ s }: { s: Studio }) {
                     s.byId.has(id)
                   ) {
                     s.select([id])
-                    s.edit(part === 'cardBadge' ? 'badge:' + id : id)
+                    const a =
+                      part === 'label' ? coordinateLineAt(s.byId.get(id)!, local(e.currentTarget, e).y) : undefined
+                    s.edit(part === 'cardBadge' ? 'badge:' + id : a ? a + ':' + id : id)
                   }
                 }}
               >
@@ -360,7 +365,12 @@ export function MapCanvas({ s }: { s: Studio }) {
                   />
                 )}
               </svg>
-              {edit && <InlineLabel key={s.editId} badge={editingBadge} s={s} item={edit} z={zf} />}
+              {edit &&
+                (axis ? (
+                  <InlineCoordinate key={s.editId} item={edit} axis={axis} z={zf} s={s} />
+                ) : (
+                  <InlineLabel key={s.editId} badge={editingBadge} s={s} item={edit} z={zf} />
+                ))}
             </div>
           </ContextMenu.Trigger>
           {!print && <Context s={s} />}

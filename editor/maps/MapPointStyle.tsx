@@ -1,3 +1,4 @@
+import { CoordinateControls } from './CoordinateControls'
 import { MapPin } from 'lucide-react'
 import type { Studio } from './useMapStudio'
 import { Measure, Swatch, Toggle } from './MapInputs'
@@ -62,6 +63,7 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
           />
         </div>
       )}
+      <CoordinateControls s={s} point={point} update={update} />
       <div className="ms-segments">
         <button
           aria-pressed={!area}

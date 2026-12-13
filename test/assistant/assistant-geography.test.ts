@@ -32,6 +32,19 @@ test("peninsular climate requests choose the Korean projection and country compa
   assert.doesNotThrow(() => koreaMap(m));
   assert.equal(inserted("세계지도에서 한반도와 일본 색칠").type, "worldMap");
 });
+test("coordinate cards bind to geographic sites and remain discoverable without typing the printed number", () => {
+  const g = mapGuidance("한반도 위도와 경도 좌표 카드를 직각으로 연결", blank, {}, create)!;
+  assert.equal(g.type, "koreaMap");
+  assert.match(g.hint, /"coordinates":\{"axis":"lat","format":"dms"\}/);
+  const m: KoreaMapMark = {
+    ...frame,
+    type: "koreaMap",
+    level: "province",
+    pins: [{lon: 124.66, lat: 38, label: "가", card: {width: 130, coordinates: {axis: "lon"}}}],
+  };
+  assert.match(mapTerms([m]), /위도 경도 도분초/);
+  assert.doesNotMatch(mapGuidance("한국 지도에 충청권 표시", blank, {}, create)!.hint, /"coordinates":/);
+});
 test("regional map examples are runnable and never expose atlas lookup keys as country IDs", () => {
   for (const [task, country, scheme, ids] of [
     ["벨기에 언어권 지도에 독일어권, 수도 브뤼셀과 프랑스어권을 칠해", "056", "language", ["BE-DE", "BE-BI", "BE-FR"]],

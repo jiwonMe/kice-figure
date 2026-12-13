@@ -49112,6 +49112,7 @@
           "enum": [
             "line",
             "dashed",
+            "elbow",
             "wedge"
           ]
         },
@@ -79102,6 +79103,7 @@
                     "enum": [
                       "line",
                       "dashed",
+                      "elbow",
                       "wedge"
                     ]
                   },
@@ -79156,6 +79158,38 @@
                   "blankWidth": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "coordinates": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "axis": {
+                        "enum": [
+                          "lon",
+                          "lat",
+                          "both"
+                        ]
+                      },
+                      "format": {
+                        "enum": [
+                          "dms",
+                          "dm",
+                          "decimal"
+                        ]
+                      },
+                      "digits": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 6
+                      },
+                      "fontSize": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      }
+                    },
+                    "required": [
+                      "axis"
+                    ]
                   }
                 },
                 "required": [
@@ -79794,6 +79828,7 @@
                     "enum": [
                       "line",
                       "dashed",
+                      "elbow",
                       "wedge"
                     ]
                   },
@@ -80400,6 +80435,7 @@
                     "enum": [
                       "line",
                       "dashed",
+                      "elbow",
                       "wedge"
                     ]
                   },
@@ -80454,6 +80490,38 @@
                   "blankWidth": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "coordinates": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "axis": {
+                        "enum": [
+                          "lon",
+                          "lat",
+                          "both"
+                        ]
+                      },
+                      "format": {
+                        "enum": [
+                          "dms",
+                          "dm",
+                          "decimal"
+                        ]
+                      },
+                      "digits": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 6
+                      },
+                      "fontSize": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      }
+                    },
+                    "required": [
+                      "axis"
+                    ]
                   }
                 },
                 "required": [
@@ -80799,6 +80867,7 @@
                     "enum": [
                       "line",
                       "dashed",
+                      "elbow",
                       "wedge"
                     ]
                   },
@@ -81180,6 +81249,7 @@
                         "enum": [
                           "line",
                           "dashed",
+                          "elbow",
                           "wedge"
                         ]
                       },

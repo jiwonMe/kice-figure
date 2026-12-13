@@ -3,7 +3,7 @@ import { LeaderGrip, LeaderTip } from './RegionLeaders'
 import { memo, useEffect, useRef, useState } from 'react'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { ConnectionGrip } from '../diagrams/CardGrip'
-import { cardLayout } from '../../src/diagrams/card-layout'
+import { mapCardLayout } from '../../src/maps/coordinate-label'
 import { changeLabels, labelBox, legendBox, scaleBox, type MapItem } from '../../src/maps/map-labels'
 import { koreaLayout } from '../../src/maps/korea-map'
 import { insetTitle } from '../../src/maps/korea-geography'
@@ -183,7 +183,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
             )
           }
           const b = labelBox(q),
-            box = cardLayout(c, q.row.label ?? '', q.size),
+            box = mapCardLayout(c, q.row.label ?? '', q.size, q.pin),
             { badge } = box
           const tip = { x: -q.dx, y: -q.dy }
           const dock = q.row.leader !== false && cardDock(c, box, tip)
@@ -323,7 +323,9 @@ export function MapFurniture({ m, u }: { m: MapMark; u: number }) {
 }
 export function InlineLabel({ s, item, z, badge }: { s: Studio; item: MapItem; z: number; badge: boolean }) {
   const card = item.row.card
-  const disc = badge && card ? cardLayout(card, item.row.label ?? '', item.size).badge : undefined
+  const box = card && mapCardLayout(card, item.row.label ?? '', item.size, item.pin)
+  const disc = badge ? box?.badge : undefined
+  const textCenter = box && !box.onlyFooter ? -box.footerHeight / 2 : 0
   const original = (badge ? card?.badge : item.row.label) ?? ''
   const [text, draft] = useState(original)
   const input = useRef<HTMLTextAreaElement>(null)
@@ -361,7 +363,7 @@ export function InlineLabel({ s, item, z, badge }: { s: Studio; item: MapItem; z
       rows={Math.max(1, text.split('\n').length)}
       style={{
         left: (item.x + item.dx + (disc?.x ?? 0)) * z,
-        top: (item.y + item.dy + (disc?.y ?? 0)) * z,
+        top: (item.y + item.dy + (disc?.y ?? textCenter)) * z,
         width: w,
         fontSize: Math.max(13, item.size * z),
         lineHeight: 1.12,

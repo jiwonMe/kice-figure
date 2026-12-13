@@ -19,7 +19,21 @@ export function mapDefinitions() {
       lon: longitude,
       lat: {type: "number", minimum: -90, maximum: 90},
       label: {type: "string"},
-      card: cardStyle,
+      card: object(
+        {
+          ...cardStyle.properties,
+          coordinates: object(
+            {
+              axis: {enum: ["lon", "lat", "both"]},
+              format: {enum: ["dms", "dm", "decimal"]},
+              digits: {type: "integer", minimum: 0, maximum: 6},
+              fontSize: positive,
+            },
+            ["axis"],
+          ),
+        },
+        ["width"],
+      ),
       dx: number,
       dy: number,
       leader: flag,
