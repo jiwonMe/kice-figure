@@ -48,6 +48,7 @@ const body = object(
     shape: {enum: ["block", "ball"]},
     angle: number,
     lift: number,
+    contact: {enum:["left","center","right"]},
     fill: text,
     ...line,
     ...label,
@@ -91,7 +92,8 @@ const cord = object(
   },
   ["id", "from", "to"],
 );
-const band = object({from: zero, to: zero, thickness: positive, above: flag, fill: text, ...label}, [
+const edge = {enum: ["normal","horizontal","vertical"]};
+const band = object({from: zero, to: zero, thickness: positive, above: flag, startEdge:edge, endEdge:edge, fill: text, ...label}, [
   "from",
   "to",
   "thickness",
@@ -107,7 +109,7 @@ export const inclineTrack = object(
     cords: list(cord),
     bands: list(band),
     stations: list(station),
-    guides: list(guide),
+    guides: list({...guide, properties:{...guide.properties,normalOffset:number}}),
     angles: list(angle),
     annotations,
     dash: line.dash,

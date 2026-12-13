@@ -1,4 +1,4 @@
-import type {InclineTrackMark, InclineBody, InclineCord} from "./incline-types.js";
+import type {InclineBand, InclineTrackMark, InclineBody, InclineCord} from "./incline-types.js";
 import type {DiagramPoint as Point} from "./diagram-types.js";
 import {between, directionOf, offsetPoint} from "./diagram-vector.js";
 import {curvePath, cubicSegment, type CurveKnot} from "./cubic.js";
@@ -44,7 +44,7 @@ export function inclineProfile(knots: CurveKnot[]) {
     }
     return {at, d, ...resolve(at)};
   }
-  function strip(from: number, to: number, thickness: number) {
+  function strip(from: number, to: number, thickness: number, edges?: Pick<InclineBand, "startEdge" | "endEdge">) {
     const a = resolve(from),
       b = resolve(to);
     const outer: Point[] = [],
@@ -62,6 +62,19 @@ export function inclineProfile(knots: CurveKnot[]) {
         outer.push(offsetPoint(k, orientation(q.angle(t)) - 90, thickness));
       }
     }
+    // Intersect the outside edge with a level or plumb cut through its endpoint.
+    // At a parallel or too-short edge, keep the original cap instead of folding it inside out.
+    const cut = (i: number, j: number, style: InclineBand["startEdge"]) => {
+      if (!style || style === "normal" || outer.length < 2) return;
+      const v = delta(outer[j], outer[i]);
+      const k = style === "horizontal" ? "y" : "x";
+      if (Math.abs(v[k]) < 1e-6) return;
+      const t = (inside[i][k] - outer[i][k]) / v[k];
+      if (t > 1 || Math.abs(t) * distance(outer[i], outer[j]) > 8 * Math.abs(thickness)) return;
+      outer[i] = between(outer[i], outer[j], t);
+    };
+    cut(0, 1, from <= to ? edges?.startEdge : edges?.endEdge);
+    cut(outer.length - 1, outer.length - 2, from <= to ? edges?.endEdge : edges?.startEdge);
     return inside.length ? polygon(...inside, ...outer.reverse()) : "";
   }
   return {last, d: curvePath(knots), segments, resolve, closest, strip};
@@ -139,8 +152,9 @@ export function inclineLayout(m: InclineTrackMark) {
       hub && hang
         ? {x: hub.center.x + hub.contactRadius * (hang.side === "left" ? -1 : 1), y: hub.center.y}
         : undefined;
+    const shift = ball ? 0 : q.contact === "left" ? width / 2 : q.contact === "right" ? -width / 2 : 0;
     const center = attached
-      ? offsetPoint(attached.a, angle + 90, height / 2 + (q.lift ?? 0))
+      ? offsetPoint(shift ? offsetPoint(attached.a, angle, shift) : attached.a, angle + 90, height / 2 + (q.lift ?? 0))
       : hang && tie
         ? {x: tie.x + (hang.offset ?? 0), y: tie.y + hang.length + height / 2}
         : (at as Point);
@@ -247,7 +261,7 @@ export function inclineLayout(m: InclineTrackMark) {
       offset: clearance(band.label, mid.angle, fs * 0.145, above),
       a: profile.resolve(from),
       b: profile.resolve(to),
-      d: profile.strip(from, to, thickness),
+      d: profile.strip(from, to, thickness, band),
     };
   });
   const stations = (m.stations ?? []).map((s) => {
@@ -272,7 +286,15 @@ export function inclineLayout(m: InclineTrackMark) {
   });
   const find = indexed(pins);
   const anchor = (p: Point | string) => (typeof p === "string" ? find(p).point : p);
-  const guides = (m.guides ?? []).map((guide) => ({guide, a: anchor(guide.from), b: anchor(guide.to)}));
+  const guides = (m.guides ?? []).map((guide) => {
+    const originA = anchor(guide.from),
+      originB = anchor(guide.to);
+    const normal = directionOf(originA, originB) - 90;
+    const offset = guide.kind === "dimension" ? 0 : (guide.normalOffset ?? 0);
+    const a = offset ? offsetPoint(originA, normal, offset) : originA;
+    const b = offset ? offsetPoint(originB, normal, offset) : originB;
+    return {guide, a, b, normal, originA, originB};
+  });
   // Pull automatic station labels to the clear side when an extension line
   // leaves through the same part of the surface. Explicit offsets always win.
   for (const {guide, a, b} of guides)

@@ -1,0 +1,170 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 612, "height": 300},
+  "description": "2025-JUN-physics2-Q16-F01 · 빗면·마찰 구간 운동 · 경로와 물체 위치, 힘과 연결 관계",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "inclineTrack",
+      "x": 0,
+      "y": 0,
+      "knots": [
+        {"x": 22.21, "y": 11.59},
+        {"x": 119.68, "y": 152.88, "out": {"x": 6.49, "y": 9.28}},
+        {"x": 152.01, "y": 169.79, "in": {"x": -12.46, "y": 0}},
+        {"x": 472.06, "y": 169.79, "out": {"x": 14.05, "y": 0}},
+        {"x": 504.88, "y": 151.96, "in": {"x": -5.34, "y": 9.71}},
+        {"x": 602.56, "y": 11.59}
+      ],
+      "bodies": [
+        {"id": "X0", "at": 0.2047, "width": 24.11, "height": 24.14, "strokeWidth": 0.9, "fill": "none", "dash": [4.33,3.09]},
+        {
+          "id": "X1",
+          "at": 2.1203,
+          "width": 24.19,
+          "height": 24.1,
+          "strokeWidth": 0.84,
+          "fill": "none",
+          "dash": [4.47,3.01],
+          "arrow": {
+            "length": 24.26,
+            "label": {"text": "*F*", "dx": 22.46, "dy": -3.79, "fontSize": 29.532},
+            "gap": -0.27,
+            "offset": 0,
+            "headSize": 8.71,
+            "strokeWidth": 0.94
+          }
+        },
+        {
+          "id": "X",
+          "at": 4.4996,
+          "width": 24.15,
+          "height": 24.23,
+          "strokeWidth": 1.18,
+          "caption": {"text": "정지", "dx": 0.19, "dy": -34.62, "fontSize": 24.493}
+        },
+        {
+          "id": "X2",
+          "at": 2.7686,
+          "width": 24.27,
+          "height": 24.1,
+          "strokeWidth": 0.84,
+          "fill": "none",
+          "dash": [4.53,3.04],
+          "arrow": {
+            "length": -23.96,
+            "label": {"text": "*F*", "dx": -24.15, "dy": -3.75, "fontSize": 29.542},
+            "gap": -0.13,
+            "offset": 0,
+            "headSize": 8.47,
+            "strokeWidth": 0.91
+          }
+        }
+      ],
+      "guides": [
+        {
+          "from": {"x": 28.56, "y": 40.3},
+          "to": {"x": 28.56, "y": 169.79},
+          "label": "*h*_1",
+          "dx": 0.45,
+          "dy": -0.68,
+          "fontSize": 28.631,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 28.56,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.86,
+          "gap": 33.61
+        },
+        {"from": {"x": 18.09, "y": 40.3}, "to": {"x": 41.7, "y": 40.3}, "strokeWidth": 0.8083999999999999},
+        {"from": {"x": 18.09, "y": 169.79}, "to": {"x": 41.7, "y": 169.79}, "strokeWidth": 0.8083999999999999},
+        {"from": {"x": 9.38, "y": 169.79}, "to": {"x": 151.69, "y": 169.79}, "strokeWidth": 0.78, "dash": [4.5,3]},
+        {
+          "from": "start:0",
+          "to": "end:0",
+          "label": "*s*",
+          "dx": 0,
+          "dy": -2.68,
+          "fontSize": 26.977,
+          "strokeWidth": 0.92,
+          "kind": "dimension",
+          "baseline": 195.59,
+          "axis": "x",
+          "extension": 10.83,
+          "headSize": 11.69,
+          "gap": 27.1
+        },
+        {
+          "from": {"x": 178.42, "y": 134.27},
+          "to": {"x": 202.71, "y": 134.27},
+          "strokeWidth": 0.81,
+          "kind": "arrow",
+          "headSize": 8.63
+        },
+        {
+          "from": {"x": 566.57, "y": 81.93},
+          "to": {"x": 566.57, "y": 169.79},
+          "label": "*h*_2",
+          "dx": -0.02,
+          "dy": -2,
+          "fontSize": 28.101,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 566.57,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.86,
+          "gap": 33.33
+        },
+        {"from": {"x": 553.9, "y": 81.93}, "to": {"x": 577.27, "y": 81.93}, "strokeWidth": 0.8083999999999999},
+        {"from": {"x": 553.9, "y": 169.79}, "to": {"x": 577.27, "y": 169.79}, "strokeWidth": 0.8083999999999999},
+        {"from": {"x": 472.06, "y": 169.79}, "to": {"x": 602.56, "y": 169.79}, "strokeWidth": 0.79, "dash": [4.5,3]},
+        {
+          "from": "start:1",
+          "to": "end:1",
+          "label": "2*s*",
+          "dx": 0,
+          "dy": -2.68,
+          "fontSize": 27.778,
+          "strokeWidth": 0.92,
+          "kind": "dimension",
+          "baseline": 195.59,
+          "axis": "x",
+          "extension": 10.83,
+          "headSize": 11.69,
+          "gap": 32.42
+        },
+        {"from": {"x": 385.8, "y": 134}, "to": {"x": 410.22, "y": 134}, "strokeWidth": 0.77, "kind": "arrow", "headSize": 8.33}
+      ],
+      "bands": [
+        {
+          "from": 2.014,
+          "to": 2.2278,
+          "thickness": 10.36,
+          "label": {"text": "구간Ⅰ", "dx": 5, "dy": 46.2, "fontSize": 24.948},
+          "fill": "#d9d9d9"
+        },
+        {
+          "from": 2.5566,
+          "to": 2.9824,
+          "thickness": 10.36,
+          "label": {"text": "구간Ⅱ", "dx": 0, "dy": 46.2, "fontSize": 24.255},
+          "fill": "#d9d9d9"
+        }
+      ],
+      "stations": [
+        {"at": 0.2047, "label": {"text": "p", "dx": -21.22, "dy": -18.16, "fontSize": 27.404}, "radius": 3.61},
+        {"at": 2.5566, "label": {"text": "r", "dx": -11.19, "dy": 10.63, "fontSize": 28.188}, "radius": 3.63},
+        {"at": 4.4996, "label": {"text": "q", "dx": 19.98, "dy": -16.43, "fontSize": 27.223}, "radius": 3.54}
+      ],
+      "strokeWidth": 1.16,
+      "fontSize": 26.67,
+      "annotations": [
+        {"x": 561.68, "y": 190.62, "text": "수평면", "fontSize": 24.917},
+        {"x": 312.56, "y": 272.74, "text": "(가)", "fontSize": 30.57}
+      ]
+    }
+  ]
+}

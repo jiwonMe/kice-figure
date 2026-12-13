@@ -20,6 +20,8 @@ export interface InclineBody {
   hideThread?: boolean;
   angle?: number;
   lift?: number;
+  /** Which point of the lower edge matches the selected position on the track. */
+  contact?: "left" | "center" | "right";
   fill?: string;
   dash?: number[];
   strokeWidth?: number;
@@ -70,6 +72,8 @@ export interface InclineBand {
   to: number;
   thickness: number;
   above?: boolean;
+  startEdge?: "normal" | "horizontal" | "vertical";
+  endEdge?: "normal" | "horizontal" | "vertical";
   fill?: string;
   label?: OffsetLabel;
 }
@@ -90,7 +94,8 @@ export interface InclineTrackMark extends Point {
   cords?: InclineCord[];
   bands?: InclineBand[];
   stations?: InclineStation[];
-  guides?: DiagramGuide<InclineAnchor>[];
+  /** Move the complete stroke along the normal without detaching either end. */
+  guides?: (DiagramGuide<InclineAnchor> & {normalOffset?: number})[];
   angles?: DiagramAngleGuide<InclineAnchor>[];
   annotations?: DiagramAnnotation[];
   strokeWidth?: number;

@@ -258,6 +258,7 @@ export type PrimitiveShape =
  | {kind:'symbolRadius';rx:number;ry:number;value:number;circle:boolean}
 
 export type InclineShape =
+ | {kind:'slopeContact';angle:number;value:number;w:number}
  | {kind:'slopeBody';d:string;x:number;y:number;angle:number;mode:'air'|'rail'|'rope';value:number;w:number;h:number}
  | {kind:'slopeWheel';angle:number;r:number;contact:number;dx:number;dy:number}
  | {kind:'slopeNode';angle:number;r:number}

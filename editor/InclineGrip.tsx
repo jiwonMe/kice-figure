@@ -3,6 +3,24 @@ import type { InclineShape } from './gizmo-shapes'
 export function InclineGrip({ shape: s, z }: { shape: InclineShape; z: number }) {
   const rotate = 'rotate(' + -s.angle + ')'
   switch (s.kind) {
+    case 'slopeContact': {
+      const w = (s.w * z) / 2
+      return (
+        <g transform={rotate}>
+          <g transform={'translate(' + -w * s.value + ' 12)'} className="part-detail">
+            <line className="part-guide" x1={-w} x2={w} />
+            {[-w, 0, w].map((x, i) => (
+              <NodeGrip key={i} x={x} r={2.9} />
+            ))}
+          </g>
+          <g transform="translate(0 13)">
+            <circle className="handle-target" r={9} />
+            <path className="control-surface" d="M0,-6L6,4H-6Z" />
+            <circle className="glyph" r={1.4} cy={1} />
+          </g>
+        </g>
+      )
+    }
     case 'slopeBody':
     case 'slopeStrip': {
       const mode = s.kind === 'slopeStrip' ? 'rail' : s.mode

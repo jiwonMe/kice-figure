@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 792, "height": 267},
+  "description": "2024-SEP-physics2-Q12-F01 · 빗면·마찰 구간 운동 · 경로와 물체 위치, 힘과 연결 관계",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "inclineTrack",
+      "x": 0,
+      "y": 0,
+      "knots": [{"x": 20.14, "y": 9.36}, {"x": 297.72, "y": 221.12}, {"x": 497.83, "y": 221.12}, {"x": 775.28, "y": 9.45}],
+      "bodies": [
+        {
+          "id": "M0",
+          "at": 0.1564,
+          "width": 27.67,
+          "shape": "ball",
+          "strokeWidth": 1.18,
+          "fill": "none",
+          "dash": [4.5,3],
+          "arrow": {
+            "length": 34.47,
+            "label": {"text": "*v*", "dx": 5.18, "dy": -17.49, "fontSize": 28.199},
+            "gap": 4.59,
+            "offset": 0,
+            "headSize": 12.63,
+            "strokeWidth": 2.19
+          }
+        },
+        {
+          "id": "M1",
+          "at": 1.4106,
+          "width": 27.64,
+          "shape": "ball",
+          "strokeWidth": 1.21,
+          "fill": "none",
+          "dash": [4.5,3],
+          "lift": 1.22,
+          "arrow": {
+            "length": 34.77,
+            "label": {"text": "2*v*", "dx": -2.62, "dy": -17.58, "fontSize": 27.542},
+            "gap": 1.58,
+            "offset": 0,
+            "headSize": 12.48,
+            "strokeWidth": 2.14
+          }
+        },
+        {"id": "M", "at": 2.2828, "width": 27.69, "shape": "ball", "strokeWidth": 1.21}
+      ],
+      "guides": [
+        {"from": {"x": 10.95, "y": 221.05}, "to": {"x": 295.33, "y": 221.05}, "strokeWidth": 1.2, "dash": [4.5,3]},
+        {"from": {"x": 498.06, "y": 221.05}, "to": {"x": 779.32, "y": 221.05}, "strokeWidth": 1.2, "dash": [4.5,3]},
+        {"from": {"x": 165.38, "y": 120.27}, "to": {"x": 133.84, "y": 154.12}, "strokeWidth": 0.89},
+        {"from": {"x": 646.88, "y": 107.16}, "to": {"x": 677.38, "y": 141.62}, "strokeWidth": 0.89},
+        {
+          "from": {"x": 45, "y": 42.13},
+          "to": {"x": 45, "y": 221.1},
+          "label": "*h*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 28.631,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 45,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.86,
+          "gap": 28.33
+        },
+        {
+          "from": {"x": 596.73, "y": 161.09},
+          "to": {"x": 596.73, "y": 221.11},
+          "label": "\\frac{*h*}{3}",
+          "dx": 19.82,
+          "dy": 1,
+          "fontSize": 24.919,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 596.73,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.86
+        },
+        {"from": {"x": 23.58, "y": 42.13}, "to": {"x": 68.26, "y": 42.13}, "strokeWidth": 0.97},
+        {"from": {"x": 571.01, "y": 161.18}, "to": {"x": 618.69, "y": 161.18}, "strokeWidth": 0.97}
+      ],
+      "bands": [
+        {"from": 0, "to": 1, "thickness": 12.67, "fill": "#a6a6a6", "endEdge": "horizontal"},
+        {"from": 2, "to": 3, "thickness": 12.67, "fill": "#a6a6a6", "startEdge": "horizontal"}
+      ],
+      "strokeWidth": 1.21,
+      "fontSize": 26.9,
+      "annotations": [
+        {"x": 131.41, "y": 187.11, "text": "마찰이\n있는 빗면", "fontSize": 24.493, "leading": 29.487},
+        {"x": 719.45, "y": 153.52, "text": "마찰이\n있는 빗면", "fontSize": 24.493, "leading": 29.487},
+        {"x": 400.12, "y": 240.43, "text": "마찰이 없는 수평면", "fontSize": 24.617}
+      ]
+    }
+  ]
+}

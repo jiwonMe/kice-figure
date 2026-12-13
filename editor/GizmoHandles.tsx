@@ -246,6 +246,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'lightSource':
     case 'dashPhase':
     case 'symbolRadius':return <PrimitiveGrip {...{shape,z}}/>
+    case 'slopeContact':
     case 'slopeBody':
     case 'slopeWheel':
     case 'slopeNode':
@@ -682,12 +683,13 @@ function hint(shape:GizmoShape, label:string) {
     case 'lightSource':return label+' · 밝은 부분을 드래그하세요'
     case 'dashPhase':return label+' · 선을 따라 패턴 이동'
     case 'symbolRadius':return label+' · 중심에서 크기 변경'
+    case 'slopeContact':return label+' · 모서리나 가운데로 끌어 기준점 변경'
     case 'slopeBody':return label+(shape.mode==='rail'?' · 경로를 따라 이동 · Shift로 분리':shape.mode==='rope'?' · 실 길이 조절 · Shift로 분리':' · 끌어서 이동')
     case 'slopeWheel':return label+' · 중심을 끌어 축 옮기기'
     case 'slopeNode':return label+' · 경로를 따라 위치 변경'
     case 'slopeCut':return label+' · 끌어서 실 길이 조절'
     case 'slopeGrade':return label+' · 끌어서 경사 조절 · Shift 15° 단위'
-    case 'slopeSize':return label+' · 끌어서 조절'
+    case 'slopeSize':return label+(['width','height'].includes(shape.mode)&&/너비|높이/.test(label)?' · Shift 비율 유지':' · 끌어서 조절')
     case 'slopeStrip':return label+' · 경로 위에서 구간 이동'
     case 'centromere':return label+' · 이동하거나 클릭해서 편집'
     case 'armTip':return label+' · Shift로 15°씩 조절'
@@ -918,6 +920,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'lightSource':return Math.round(s.px*100)+'% · '+Math.round(s.py*100)+'%'
     case 'dashPhase':return formatSize(s.phase)
     case 'symbolRadius':return formatSize(2*s.rx)+' × '+formatSize(2*s.ry)
+    case 'slopeContact':return s.value<0?'왼쪽':s.value>0?'오른쪽':'가운데'
     case 'slopeBody':return s.mode==='air'?xy:s.mode==='rail'?'위치 '+formatSize(s.value):'실 '+formatSize(s.value)
     case 'slopeCut':return formatSize(s.value*100)+'%'
     case 'slopeGrade':return formatSize(s.angle)+'° · '+formatSize(s.length)

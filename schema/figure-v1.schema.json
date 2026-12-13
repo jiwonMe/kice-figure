@@ -19031,6 +19031,13 @@
               "lift": {
                 "type": "number"
               },
+              "contact": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ]
+              },
               "fill": {
                 "type": "string"
               },
@@ -19689,6 +19696,20 @@
               "above": {
                 "type": "boolean"
               },
+              "startEdge": {
+                "enum": [
+                  "normal",
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "endEdge": {
+                "enum": [
+                  "normal",
+                  "horizontal",
+                  "vertical"
+                ]
+              },
               "fill": {
                 "type": "string"
               },
@@ -20004,6 +20025,9 @@
               "fontSize": {
                 "type": "number",
                 "exclusiveMinimum": 0
+              },
+              "normalOffset": {
+                "type": "number"
               }
             },
             "required": [

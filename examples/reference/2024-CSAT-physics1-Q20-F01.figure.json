@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 414, "height": 252},
+  "description": "2024-CSAT-physics1-Q20-F01 · 빗면·마찰 구간 운동 · 경로와 물체 위치, 힘과 연결 관계",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "inclineTrack",
+      "x": 0,
+      "y": 0,
+      "knots": [
+        {"x": 15.14, "y": 23.78},
+        {"x": 95.81, "y": 124.64, "out": {"x": 7.8, "y": 9.41}},
+        {"x": 125.5, "y": 139.58, "in": {"x": -11.78, "y": 0}},
+        {"x": 288.21, "y": 139.58, "out": {"x": 12.46, "y": 0}},
+        {"x": 321.82, "y": 127.27, "in": {"x": -10.59, "y": 8.39}},
+        {"x": 384.47, "y": 76.81}
+      ],
+      "bodies": [
+        {
+          "id": "A0",
+          "at": 0.121,
+          "width": 24.26,
+          "height": 24.12,
+          "strokeWidth": 1.23,
+          "fill": "none",
+          "dash": [4.48,2.9],
+          "label": {"text": "A", "dx": 0.6, "dy": -3.51, "fontSize": 28.912}
+        },
+        {
+          "id": "A",
+          "at": 2.3916,
+          "width": 24.24,
+          "height": 24.09,
+          "strokeWidth": 1,
+          "label": {"text": "A", "fontSize": 28.26},
+          "arrow": {"length": 22.65, "gap": -23.04, "offset": 18.58, "headSize": 8.06, "strokeWidth": 1.18}
+        },
+        {
+          "id": "B",
+          "at": 2.623,
+          "width": 24.02,
+          "height": 24.12,
+          "strokeWidth": 1,
+          "label": {"text": "B", "fontSize": 27.46},
+          "caption": {"text": "정지", "dx": 0.09, "dy": -26.67, "fontSize": 24.225}
+        }
+      ],
+      "guides": [
+        {
+          "from": {"x": 24.37, "y": 45.44},
+          "to": {"x": 24.37, "y": 139.58},
+          "label": "9*h*",
+          "dx": 0,
+          "dy": -1,
+          "fontSize": 28.631,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 24.37,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.86,
+          "gap": 26.18
+        },
+        {"from": {"x": 17.49, "y": 45.44}, "to": {"x": 33.08, "y": 45.44}, "strokeWidth": 0.8083999999999999},
+        {"from": {"x": 17.49, "y": 139.58}, "to": {"x": 33.08, "y": 139.58}, "strokeWidth": 0.8083999999999999},
+        {"from": {"x": 17.44, "y": 139.58}, "to": {"x": 384.87, "y": 139.58}, "strokeWidth": 1.06}
+      ],
+      "bands": [
+        {
+          "from": 2.0273,
+          "to": 2.2695,
+          "thickness": 7.39,
+          "label": {"text": "마찰\n구간Ⅰ", "dx": -1.49, "dy": 31.51, "fontSize": 23.47, "leading": 27.93},
+          "fill": "#b1b1b1"
+        },
+        {
+          "from": 2.7595,
+          "to": 3.0017,
+          "thickness": 7.39,
+          "label": {"text": "마찰\n구간Ⅱ", "dx": -1.49, "dy": 31.51, "fontSize": 23.47, "leading": 27.93},
+          "fill": "#b1b1b1"
+        }
+      ],
+      "strokeWidth": 1.89,
+      "fontSize": 26.66,
+      "annotations": [
+        {"x": 352.17, "y": 155.79, "text": "수평면", "fontSize": 24.938},
+        {"x": 211.35, "y": 226.86, "text": "(가)", "fontSize": 30.653}
+      ]
+    }
+  ]
+}

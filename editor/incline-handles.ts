@@ -1,6 +1,6 @@
 import type { InclineTrackMark } from '../src/incline-types'
 import { inclineLayout } from '../src/incline-geometry'
-import { slopeOf, moveInclineBody, splitIncline } from '../src/incline-edit'
+import { resizeInclineBody, slopeOf, moveInclineBody, splitIncline } from '../src/incline-edit'
 import { offsetPoint, directionOf, between } from '../src/diagram-vector'
 import { distance } from '../src/routed-path'
 import { markTranslation } from '../src/layer-geometry'
@@ -17,6 +17,14 @@ const along = (angle: number, x: number, y: number) =>
 export function inclineHandles(m: InclineTrackMark, base: Path): Handle[] {
   const { fs, profile, bodies, bands, wheels, cords, stations, guides, angles, anchor } = inclineLayout(m)
   const { paths, ends } = measurementHandles(base, fs, guides, angles, (ref, x, y) => moved(anchor(ref), x, y))
+  guides.forEach(({ guide: g, normal }, i) => {
+    if (g.kind === 'dimension' || (typeof g.from !== 'string' && typeof g.to !== 'string')) return
+    const offset = g.normalOffset ?? 0
+    paths[i].cursor = 'grab'
+    paths[i].drag = (x, y, lock) => [
+      [[...base, 'guides', i, 'normalOffset'], lock ? 0 : round(offset + along(normal, x, y))],
+    ]
+  })
   const controls: Handle[] = [],
     labels: Handle[] = []
   const curve = curveHandles(m.knots, [...base, 'knots'], 'knots', '경로', {
@@ -24,7 +32,8 @@ export function inclineHandles(m: InclineTrackMark, base: Path): Handle[] {
     always: true,
     drag: markTranslation(m, base),
   })
-  paths.push(curve.trace)
+  // The long surface hit region sits behind the connectors resting on it.
+  paths.unshift(curve.trace)
   for (const [i, seg] of profile.segments.entries()) {
     const focus = 'knots:' + (i + 1),
       showFor = ['profile', 'knots:' + i, focus],
@@ -221,14 +230,41 @@ export function inclineHandles(m: InclineTrackMark, base: Path): Handle[] {
       },
       drag: (x, y, shift) => [[p, moveInclineBody(m, i, x, y, shift)]],
     })
+    const contact = attached && !ball ? (q.contact === 'left' ? -1 : q.contact === 'right' ? 1 : 0) : 0
+    if (attached && !ball) {
+      const choose = (c: number) =>
+        [[[...p, 'contact'], c < -0.5 ? 'left' : c > 0.5 ? 'right' : 'center']] satisfies ReturnType<Drag>
+      controls.push({
+        ...attached.a,
+        focus,
+        showFor,
+        label: q.id + ' 바닥 기준점',
+        cursor: 'grab',
+        visual: { kind: 'slopeContact', angle, value: contact, w: width },
+        drag: (x, y) => choose(contact + (2 * along(angle, x, y)) / width),
+        nudge: (x, y) => choose(contact + x - y),
+        click: () => choose(contact === 1 ? -1 : contact + 1),
+      })
+    }
+    const gripSide = contact > 0 ? -1 : 1
     controls.push({
-      ...local(width / 2, 0),
+      ...local((width / 2) * gripSide, 0),
       focus,
       showFor,
       label: q.id + (ball ? ' 지름' : ' 너비'),
       cursor: 'ew-resize',
       visual: { kind: 'slopeSize', mode: 'width', value: width, angle },
-      drag: (dx, dy) => [[[...p, 'width'], positive(width + 2 * along(angle, dx, dy))]],
+      drag: (dx, dy, shift) => [
+        [
+          p,
+          resizeInclineBody(
+            q,
+            'width',
+            positive(width + gripSide * (contact ? 1 : 2) * along(angle, dx, dy)),
+            shift,
+          ),
+        ],
+      ],
     })
     if (!ball)
       controls.push({
@@ -238,8 +274,16 @@ export function inclineHandles(m: InclineTrackMark, base: Path): Handle[] {
         label: q.id + ' 높이',
         cursor: 'ns-resize',
         visual: { kind: 'slopeSize', mode: 'height', value: height, angle: angle + 90 },
-        drag: (dx, dy) => [
-          [[...p, 'height'], positive(height + along(angle + 90, dx, dy) * (hang ? -1 : attached ? 1 : 2))],
+        drag: (dx, dy, shift) => [
+          [
+            p,
+            resizeInclineBody(
+              q,
+              'height',
+              positive(height + along(angle + 90, dx, dy) * (hang ? -1 : attached ? 1 : 2)),
+              shift,
+            ),
+          ],
         ],
       })
     if (q.caption)

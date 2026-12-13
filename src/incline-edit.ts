@@ -269,6 +269,7 @@ export function priorInclineBody(m: InclineTrackMark, source: string, at: number
   if (!free && attached) {
     b.at = at;
     if (q.lift) b.lift = q.lift;
+    if (q.contact) b.contact = q.contact;
     if (q.angle !== undefined) b.angle = q.angle;
   } else if (!free && hang) {
     const wheel = inclineLayout(m).wheel(hang.pulley);
@@ -283,6 +284,17 @@ export function toggleInclineCut(c: InclineCord, segment = c.segment ?? 0): Incl
     return rest;
   }
   return {...c, cut: {segment, start: 0.36, end: 0.64}};
+}
+export function resizeInclineBody(
+  q: InclineBody,
+  key: "width" | "height",
+  value: number,
+  proportional = false,
+): InclineBody {
+  if (q.shape === "ball") return {...q, width: value};
+  const height = q.height ?? q.width;
+  if (key === "width") return {...q, width: value, height: proportional ? (height * value) / q.width : height};
+  return {...q, height: value, width: proportional ? (q.width * value) / height : q.width};
 }
 export function moveInclineBody(m: InclineTrackMark, i: number, dx: number, dy: number, free = false) {
   const {bodies, profile} = inclineLayout(m),
@@ -310,8 +322,10 @@ export function bindIncline(
     q.angle = b.angle;
   } else {
     delete q.angle;
-    if (mode === "profile") q.at = layout.profile.closest(b.center).at;
-    else {
+    if (mode === "profile") {
+      const offset = b.ball ? 0 : q.contact === "left" ? -b.width / 2 : q.contact === "right" ? b.width / 2 : 0;
+      q.at = layout.profile.closest(b.local(offset, -b.height / 2)).at;
+    } else {
       const w = wheel ? layout.wheel(wheel) : layout.wheels[0];
       if (!w) throw Error("도르래를 먼저 추가하세요.");
       q.at = {pulley: w.id, side: mode, length: Math.max(0, b.center.y - w.center.y - b.height / 2)};

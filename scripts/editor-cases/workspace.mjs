@@ -2,6 +2,67 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async contactSpring({page, h, get, drag, wait, shot}) {
+    const b = await page.locator(".drawing>svg").boundingBox(),
+      z = b.width / 660;
+    const point = (x, y) => [b.x + x * z, b.y + y * z];
+    const line = async (p, q) => {
+      await page.mouse.move(...p);
+      await page.mouse.down();
+      await page.mouse.move(...q, {steps: 6});
+      await page.mouse.up();
+      await wait(250);
+    };
+    const block = async (x) => {
+      await page.getByRole("button", {name: "물체 놓기", exact: true}).click();
+      await page.mouse.click(...point(x, 174));
+      await wait(250);
+    };
+    await page.keyboard.press("k");
+    await line(point(65, 174), point(550, 174));
+    await block(115);
+    await drag(h("A 바닥 기준점"), -21 * z, 0);
+    const first = (await get()).bodies[0];
+    assert.equal(first.contact, "left");
+    const size = first.width;
+    await drag(h("A 너비"), 16 * z, 0);
+    assert(Math.abs((await get()).bodies[0].width - size - 16) < 1.5);
+    assert.equal((await get()).bodies[0].height, size);
+    await shot("body-contact");
+    await block(350);
+    const edge = async (id, side) => {
+      const r = await h(id + " 물체 이동", ".part-outline").boundingBox();
+      return [r.x + side * r.width, r.y + r.height / 2];
+    };
+    const p = await edge("A", 1),
+      q = await edge("B", 0);
+    await page.keyboard.press("j");
+    await line(p, q);
+    const guide = async () => (await get()).guides[0];
+    assert.deepEqual([(await guide()).from, (await guide()).to], ["right:A", "left:B"]);
+    const target = async () =>
+      h("보조선 1", ".part-hit").evaluate((el) => {
+        const p = el.getPointAtLength(el.getTotalLength() * 0.28).matrixTransform(el.getScreenCTM());
+        return [p.x, p.y];
+      });
+    const start = await target();
+    await line(start, [start[0], start[1] + 8 * z]);
+    assert(Math.abs((await guide()).normalOffset - 8) < 1.35);
+    await shot("tethered-spring");
+    const body = h("B 물체 이동", ".part-outline");
+    await drag(body, 33 * z, 0);
+    const m = await get();
+    assert(m.bodies[1].at > 0.63);
+    assert.equal(m.guides[0].to, "left:B");
+    assert(Math.abs(m.guides[0].normalOffset - 8) < 1.35);
+    await page.locator('select[aria-label="편집할 부분"]').selectOption("guides:0");
+    await wait();
+    const last = await target();
+    await page.keyboard.down("Shift");
+    await line(last, [last[0], last[1] - 12 * z]);
+    await page.keyboard.up("Shift");
+    assert.equal((await guide()).normalOffset, 0);
+  },
   async drawingStrokes({page, wait, shot, json, h, drag}) {
     const b = await page.locator(".drawing>svg").boundingBox(),
       z = b.width / 660;

@@ -9,6 +9,7 @@ import type { Path } from './model'
 import type { InclineTrackMark } from '../src/incline-types'
 import { inclineLayout } from '../src/incline-geometry'
 import {
+  resizeInclineBody,
   slopeOf,
   removeInclinePart,
   inclinePart,
@@ -231,6 +232,18 @@ export function InclineControls(props: ScienceProps<InclineTrackMark>) {
                   물체를 끌면 경로를 따라 이동합니다. Shift를 누른 채 끌면 경로에서 분리합니다.
                 </p>
                 {location('at')}
+                {!ball && (
+                  <Pick
+                    label="바닥 기준점"
+                    value={q.contact ?? 'center'}
+                    options={[
+                      ['left', '왼쪽 모서리'],
+                      ['center', '가운데'],
+                      ['right', '오른쪽 모서리'],
+                    ]}
+                    change={(value) => set([...p, 'contact'], value)}
+                  />
+                )}
                 {num([...p, 'lift'], '바닥과의 간격')}
               </>
             ) : hang ? (
@@ -249,7 +262,12 @@ export function InclineControls(props: ScienceProps<InclineTrackMark>) {
               position([...p, 'at'])
             )}
             {choose([...p, 'shape'], '형태', { block: '상자', ball: '공' })}
-            {num([...p, 'width'], ball ? '지름' : '너비', width, 0.1, 1800)}
+            <Numeric
+              name={ball ? '지름' : '너비'}
+              value={width}
+              bounds={[0.1, 1800, 0.1]}
+              change={(w) => set(p, resizeInclineBody(q, 'width', w), true)}
+            />
             {!ball && (
               <>
                 {num([...p, 'height'], '높이', height, 0.1, 1800)}
@@ -483,6 +501,19 @@ export function InclineControls(props: ScienceProps<InclineTrackMark>) {
             {location('to', '끝 위치')}
             {num([...p, 'thickness'], '두께', band.thickness, 0.1, 600)}
             {toggle([...p, 'above'], '경로 위에 표시')}
+            {(['startEdge', 'endEdge'] as const).map((k) => (
+              <Pick
+                key={k}
+                label={k === 'startEdge' ? '시작 단면' : '끝 단면'}
+                value={band[k] ?? 'normal'}
+                options={[
+                  ['normal', '경로에 직각'],
+                  ['horizontal', '수평'],
+                  ['vertical', '수직'],
+                ]}
+                change={(v) => set([...p, k], v)}
+              />
+            ))}
             {text([...p, 'fill'], '구간 색상', '#aaaaaa')}
             <OffsetFields
               fields={fields}
@@ -500,14 +531,26 @@ export function InclineControls(props: ScienceProps<InclineTrackMark>) {
       case 'guides':
       case 'angles':
         return (
-          <MeasurementFields
-            value={m[kind]![i]}
-            p={p}
-            fields={fields}
-            fs={fs}
-            ids={l.pins.map((pin) => [pin.id, pin.name])}
-            position={l.anchor}
-          />
+          <>
+            {kind === 'guides' && m.guides![i].kind !== 'dimension' && (
+              <>
+                {num([...p, 'normalOffset'], '연결선 평행 이동', 0, -1500, 1500)}
+                {(typeof m.guides![i].from === 'string' || typeof m.guides![i].to === 'string') && (
+                  <p className="science-help">
+                    선을 끌면 연결을 유지한 채 나란히 움직입니다. Shift와 함께 끌면 연결점으로 돌아갑니다.
+                  </p>
+                )}
+              </>
+            )}
+            <MeasurementFields
+              value={m[kind]![i]}
+              p={p}
+              fields={fields}
+              fs={fs}
+              ids={l.pins.map((pin) => [pin.id, pin.name])}
+              position={l.anchor}
+            />
+          </>
         )
     }
   }

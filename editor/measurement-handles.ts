@@ -42,14 +42,14 @@ export function dimensionHandle<T>(
 export function measurementHandles<T>(
   base: Path,
   fs: number,
-  guides: { a: Point; b: Point; guide: DiagramGuide<T> }[],
+  guides: { a: Point; b: Point; guide: DiagramGuide<T>; originA?: Point; originB?: Point }[],
   angles: { p: Point; a: Point; b: Point; item: DiagramAngleGuide<T> }[],
   slide?: (anchor: T, x: number, y: number) => T,
 ) {
   const shiftAnchor = (a: T, x: number, y: number) => (unbound(a) ? moved(a, x, y) : (slide?.(a, x, y) ?? a))
   const paths: Handle[] = [],
     ends: Handle[] = []
-  for (const [i, { a, b, guide: g }] of guides.entries()) {
+  for (const [i, { a, b, guide: g, originA = a, originB = b }] of guides.entries()) {
     const focus = 'guides:' + i,
       p = [...base, 'guides', i],
       label = '보조선 ' + (i + 1)
@@ -178,7 +178,8 @@ export function measurementHandles<T>(
     for (const key of ['from', 'to'] as const) {
       if (!unbound(g[key])) continue
       const point = key === 'from' ? a : b,
-        other = key === 'from' ? b : a
+        origin = key === 'from' ? originA : originB,
+        other = key === 'from' ? originB : originA
       ends.push({
         ...point,
         focus,
@@ -196,7 +197,7 @@ export function measurementHandles<T>(
           length: length(a, b),
         },
         drag: (u, v, lock) => {
-          const q = moved(point, u, v)
+          const q = moved(origin, u, v)
           return [
             [[...p, key], lock ? offsetPoint(other, dragAngle(directionOf(other, q), true), length(other, q)) : q],
           ]
