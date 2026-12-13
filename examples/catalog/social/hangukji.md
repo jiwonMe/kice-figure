@@ -2,7 +2,7 @@
 
 # 한국지리
 
-[과목 목록](../../README.md) · 72 / 276개 편집 가능
+[과목 목록](../../README.md) · 73 / 276개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -17,6 +17,7 @@
 | 9월 | 6번 F02 | 범주별 점 비교 | 좌표 그래프 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-hangukji-Q06-F02) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-hangukji-Q06-F02) | [JSON](../../reference/2027-SEP-hangukji-Q06-F02.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/범주별%20점%20비교/대표_한국지리_2027-SEP-hangukji-Q06-F02.png) · [SVG](../../reference/2027-SEP-hangukji-Q06-F02.svg) |
 | 9월 | 7번 F01 | 누적 막대·구성비 띠 | 기본 도형·글자 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-hangukji-Q07-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-hangukji-Q07-F01) | [JSON](../../reference/2027-SEP-hangukji-Q07-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/누적%20막대·구성비%20띠/대표_한국지리_2027-SEP-hangukji-Q07-F01.png) · [SVG](../../reference/2027-SEP-hangukji-Q07-F01.svg) |
 | 9월 | 8번 F02 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-hangukji-Q08-F02) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-hangukji-Q08-F02) | [JSON](../../reference/2027-SEP-hangukji-Q08-F02.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-SEP-hangukji-Q08-F02.png) |
+| 9월 | 10번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-hangukji-Q10-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-hangukji-Q10-F01) | [JSON](../../reference/2027-SEP-hangukji-Q10-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-SEP-hangukji-Q10-F01.png) |
 | 9월 | 11번 F01 | 구성비 원·도넛 그래프 | 부채꼴 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-hangukji-Q11-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-hangukji-Q11-F01) | [JSON](../../reference/2027-SEP-hangukji-Q11-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/구성비%20원·도넛%20그래프/대표_한국지리_2027-SEP-hangukji-Q11-F01.png) · [SVG](../../reference/2027-SEP-hangukji-Q11-F01.svg) |
 | 9월 | 18번 F02 | 구성비 원·도넛 그래프 | 부채꼴 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-hangukji-Q18-F02) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-hangukji-Q18-F02) | [JSON](../../reference/2027-SEP-hangukji-Q18-F02.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/구성비%20원·도넛%20그래프/대표_한국지리_2027-SEP-hangukji-Q18-F02.png) · [SVG](../../reference/2027-SEP-hangukji-Q18-F02.svg) |
 | 9월 | 19번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-hangukji-Q19-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-hangukji-Q19-F01) | [JSON](../../reference/2027-SEP-hangukji-Q19-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-SEP-hangukji-Q19-F01.png) |

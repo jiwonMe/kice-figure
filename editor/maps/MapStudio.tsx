@@ -51,7 +51,7 @@ export default function MapStudio({ initial, creating, apply, close }: Props) {
     return () => window.removeEventListener('blur', release)
   }, [])
   function save() {
-    if (s.dataOpen || confirm) return
+    if (s.dataOpen || confirm || !s.atlas.ready) return
     if (s.dirty || creating) apply(JSON.parse(JSON.stringify(m)))
     metric('Map Studio', { map, action: 'apply' })
     close()
@@ -223,7 +223,12 @@ export default function MapStudio({ initial, creating, apply, close }: Props) {
               <X />
               <span>취소</span>
             </button>
-            <button className="ms-primary" title="도판에 적용 · Ctrl/⌘ Enter" onClick={save}>
+            <button
+              className="ms-primary"
+              title="도판에 적용 · Ctrl/⌘ Enter"
+              disabled={!s.atlas.ready}
+              onClick={save}
+            >
               <Check />
               {creating ? '지도 추가' : '적용'}
             </button>
@@ -244,7 +249,8 @@ export default function MapStudio({ initial, creating, apply, close }: Props) {
             지역
           </button>
           <span className="ms-hint" role="status">
-            {s.notice || hint}
+            {s.atlas.notice || s.notice || hint}
+            {s.atlas.error && <button onClick={s.atlas.retry}>다시 시도</button>}
           </span>
           {warning > 0 && (
             <button

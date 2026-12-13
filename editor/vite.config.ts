@@ -89,7 +89,11 @@ export default defineConfig({
       },
     },
   ],
-  resolve: { alias: { '@': root } },
+  resolve: {
+    // The Node renderer ships with the atlas. In the editor, only a document
+    // that actually draws rivers needs the detailed geometry chunk.
+    alias: { '@': root, './korea-river-store.js': resolve(root, 'maps/river-store.ts') },
+  },
   server: { fs: { allow: [repo] } },
   build: { outDir: resolve(repo, 'dist/editor'), emptyOutDir: true },
 })

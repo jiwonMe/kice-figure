@@ -22,6 +22,26 @@ function inserted(task: string) {
   const step = lines.find((l) => l.startsWith(geography.type + " → "))!;
   return applyResult(blank, parseResult(step.split(" → ")[1]), {}, new Map(), create).doc.marks![0];
 }
+test("Korean river prompts provide scoped codes, joined sections and map-specific RAG terms", () => {
+  const m = inserted("서울 구별 지도에 한강과 청계천, 중랑천 표시") as KoreaMapMark;
+  assert.equal(m.type, "koreaMap");
+  assert.equal(m.province, "11");
+  assert.equal(m.level, "district");
+  assert.deepEqual(m.rivers?.ids, ["1000010", "1015270", "1025271", "1005090"]);
+  assert.ok(!m.regions?.some((r) => r.id === "11260"));
+  assert.match(mapTerms([m]), /하천.*한강.*청계천/);
+  assert.doesNotThrow(() => koreaMap(m));
+  const northern = inserted("북한강 유역 지도") as KoreaMapMark;
+  assert.equal(northern.type, "koreaMap");
+  assert.deepEqual(northern.rivers?.ids, ["1002710"]);
+  assert.equal((inserted("전국 5대강을 표시한 지도") as KoreaMapMark).rivers?.ids.length, 5);
+  assert.equal((inserted("국가별 아시아 지도에 북한 표시") as WorldMapMark).type, "worldMap");
+  assert.equal((inserted("인천과 순천 시군 지도") as KoreaMapMark).rivers, undefined);
+  const edit = mapGuidance("중랑천만 지우기", {...blank, marks: [m]}, {selected: ["0"]}, create, true)!;
+  assert.match(edit.hint, /\/marks\/0\/rivers/);
+  assert.match(edit.hint, /중랑천=1005090/);
+  assert.ok(!edit.hint.includes("2000010"));
+});
 test("the ready-to-apply route suggestion uses native line style and direction", () => {
   const m = inserted(
     "서울에서 도쿄를 거쳐 오사카로 가는 경로를 점선 직선으로 잇고 도착 화살표를 넣어 줘",

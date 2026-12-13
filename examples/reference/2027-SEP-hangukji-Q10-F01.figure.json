@@ -1,0 +1,183 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 620, "height": 370},
+  "description": "2027-SEP-hangukji-Q10-F01 · 서울과 대구의 주간 인구 지수. 2020년 당시 대구에서 군위를 제외했다. 한강은 기후에너지환경부 하천정보관리(2026.9.) 경계를 단순화했다 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "서울 중구와 송파구",
+      "x": 6,
+      "y": 36,
+      "width": 293,
+      "height": 248,
+      "level": "district",
+      "view": {"east": 957846.13, "north": 1949515.1, "km": 46.59761, "rotation": 0.1304},
+      "strokeWidth": 0.53,
+      "stroke": "#333333",
+      "fontSize": 21.35,
+      "regions": [
+        {
+          "id": "11140",
+          "fill": "#b2b2b2",
+          "label": "A\n(321.0)",
+          "dx": -99.75,
+          "dy": -73.08,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        },
+        {
+          "id": "11710",
+          "fill": "#b2b2b2",
+          "label": "B\n(100.4)",
+          "dx": 57.6,
+          "dy": 29.0,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        }
+      ],
+      "province": "11",
+      "scaleBar": {"x": 221, "y": 239.5, "km": 5, "fontSize": 17.4, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.7,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true},
+      "rivers": {"ids": ["1000010"], "stroke": "#171717", "strokeWidth": 0.84, "fill": "#ffffff"}
+    },
+    {
+      "type": "koreaMap",
+      "name": "대구 중구와 달성군",
+      "x": 374,
+      "y": 33,
+      "width": 241,
+      "height": 252,
+      "level": "district",
+      "view": {"east": 1088698.0, "north": 1755861.28, "km": 52.67714, "rotation": -0.6594},
+      "strokeWidth": 0.7,
+      "stroke": "#171717",
+      "fontSize": 21.7,
+      "regions": [
+        {
+          "id": "27110",
+          "fill": "#b1b1b1",
+          "label": "C\n(144.5)",
+          "leader": true,
+          "leaderStyle": "elbow",
+          "leaderRun": 52,
+          "dx": -126.11,
+          "dy": -50.0,
+          "haloWidth": 0
+        },
+        {
+          "id": "27710",
+          "fill": "#b2b2b2",
+          "label": "D\n(92.3)",
+          "dx": -82.72,
+          "dy": -27.23,
+          "leaderStyle": "fork",
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        }
+      ],
+      "province": "27",
+      "scaleBar": {"x": 155.5, "y": 242.39999999999998, "km": 10, "fontSize": 17, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.7,
+      "outline": {"strokeWidth": 1.06},
+      "include": ["27110", "27140", "27170", "27200", "27230", "27260", "27290", "27710"]
+    },
+    {
+      "type": "text",
+      "name": "〈서울〉",
+      "encode": {
+        "update": {
+          "x": {"value": 126.13},
+          "y": {"value": 17.75},
+          "text": {"value": "〈서울〉"},
+          "fontSize": {"value": 19.1},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "〈대구〉",
+      "encode": {
+        "update": {
+          "x": {"value": 521},
+          "y": {"value": 17.75},
+          "text": {"value": "〈대구〉"},
+          "fontSize": {"value": 19.1},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊괄호 안의 숫자는 각 지역의 주간 인구 지",
+      "encode": {
+        "update": {
+          "x": {"value": 26},
+          "y": {"value": 307.4},
+          "text": {"value": "＊괄호 안의 숫자는 각 지역의 주간 인구 지수임."},
+          "fontSize": {"value": 17},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊＊2020년의 행정 구역을 기준으로 함.",
+      "encode": {
+        "update": {
+          "x": {"value": 11},
+          "y": {"value": 329.6},
+          "text": {"value": "＊＊2020년의 행정 구역을 기준으로 함."},
+          "fontSize": {"value": 17},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 10.5},
+          "y": {"value": 351},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(국가데이터처)",
+      "encode": {
+        "update": {
+          "x": {"value": 608.5},
+          "y": {"value": 351},
+          "text": {"value": "(국가데이터처)"},
+          "fontSize": {"value": 17.5},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

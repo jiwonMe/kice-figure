@@ -2,7 +2,7 @@
 
 # 사회탐구 지도·공간 분포
 
-[과목 목록](../../README.md) · 124 / 371개 편집 가능
+[과목 목록](../../README.md) · 125 / 371개 편집 가능
 
 지도와 함께 쓰인 표와 그래프 등 보조 분류를 포함합니다. **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -15,6 +15,7 @@
 | 2027 수능 | 17번 F01 | 주제별 범주 분포도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-CSAT-hangukji-Q17-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-hangukji-Q17-F01) | [JSON](../../reference/2027-CSAT-hangukji-Q17-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/주제별%20범주%20분포도/대표_한국지리_2027-CSAT-hangukji-Q17-F01.png) |
 | 2027 9월 | 5번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-hangukji-Q05-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-hangukji-Q05-F01) | [JSON](../../reference/2027-SEP-hangukji-Q05-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-SEP-hangukji-Q05-F01.png) |
 | 2027 9월 | 8번 F02 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-hangukji-Q08-F02) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-hangukji-Q08-F02) | [JSON](../../reference/2027-SEP-hangukji-Q08-F02.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-SEP-hangukji-Q08-F02.png) |
+| 2027 9월 | 10번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-hangukji-Q10-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-hangukji-Q10-F01) | [JSON](../../reference/2027-SEP-hangukji-Q10-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-SEP-hangukji-Q10-F01.png) |
 | 2027 9월 | 19번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-hangukji-Q19-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-hangukji-Q19-F01) | [JSON](../../reference/2027-SEP-hangukji-Q19-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-SEP-hangukji-Q19-F01.png) |
 | 2027 6월 | 8번 F01 | 행정구역·국가 식별도 | 한국 지도 · 순서도와 분기 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q08-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q08-F01) | [JSON](../../reference/2027-JUN-hangukji-Q08-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-JUN-hangukji-Q08-F01.png) |
 | 2027 6월 | 11번 F02 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-hangukji-Q11-F02) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-hangukji-Q11-F02) | [JSON](../../reference/2027-JUN-hangukji-Q11-F02.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-JUN-hangukji-Q11-F02.png) |

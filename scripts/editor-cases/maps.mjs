@@ -43,6 +43,73 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapRiverFile({page, json, wait}) {
+    const id = "2027-SEP-hangukji-Q10-F01";
+    const ready = page.waitForRequest((req) => req.url().includes("korea-river-shapes"));
+    await page.goto("http://figure.test/?figure=" + id);
+    await ready;
+    const bank = page.locator('svg path[stroke="#171717"][stroke-width="0.84"]').first();
+    await bank.waitFor({state: "attached"});
+    const saved = (await json()).marks;
+    assert.equal(saved[0].rivers.ids[0], "1000010");
+    await wait(900);
+    await page.reload();
+    await bank.waitFor({state: "attached"});
+    assert.deepEqual((await json()).marks, saved);
+  },
+  async mapRivers({page, get, shot, wait}) {
+    const loads = [];
+    page.on("request", (req) => {
+      if (req.url().includes("korea-river-shapes")) loads.push(req.url());
+    });
+    await startMap(page);
+    await input(page, "지도 범위").selectOption({label: "서울특별시"});
+    await choose(page, "시군구");
+    await wait(300);
+    assert.equal(loads.length, 0);
+    await input(page, "하천 표시").check();
+    const rivers = studio(page).locator("[data-map-layer] g[clip-path] > path");
+    await rivers.first().waitFor({state: "attached"});
+    assert.equal(loads.length, 1);
+    assert.equal(await rivers.count(), 1);
+    assert.equal(await rivers.first().getAttribute("fill"), "#ffffff");
+    await shot("map-han");
+    const field = input(page, "하천 찾기");
+    await field.fill("서울 중랑천");
+    await field.press("Enter");
+    await field.fill("청계천");
+    await field.press("Enter");
+    await wait();
+    assert.equal(await rivers.count(), 4);
+    await field.press("Shift+Enter");
+    assert.equal(await rivers.count(), 3);
+    await field.press("Enter");
+    assert.equal(await rivers.count(), 4);
+    await choose(page, "회색 면");
+    await wait();
+    assert.equal(await rivers.first().getAttribute("stroke-width"), "0");
+    await choose(page, "양안선");
+    await field.fill("한강");
+    await wait();
+    await shot("map-korea-rivers");
+    await choose(page, "청계천 빼기");
+    await input(page, "하천 표시").uncheck();
+    assert.equal(await rivers.count(), 0);
+    await input(page, "하천 표시").check();
+    await result(page);
+    const m = await get();
+    assert.deepEqual(m.rivers.ids, ["1000010", "1005090"]);
+    assert.ok(m.rivers.strokeWidth > 0);
+    await button(page, "지도 편집").first().click();
+    await wait();
+    await input(page, "지도 범위").selectOption({label: "대구광역시"});
+    await choose(page, "5대강");
+    await wait();
+    assert.equal(await rivers.count(), 1);
+    await result(page, "적용");
+    assert.deepEqual((await get()).rivers.ids, ["2000010"]);
+    assert.equal(loads.length, 1);
+  },
   async mapFork({page, get, h, drag, shot, wait}) {
     await startMap(page);
     await input(page, "지도 범위").selectOption({label: "대구광역시"});

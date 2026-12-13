@@ -4,6 +4,7 @@ import { koreaLayout, type KoreaInset, type KoreaMapMark } from '../../src/maps/
 import { type WorldMapMark } from '../../src/maps/world-map'
 import { RouteControls } from './RouteControls'
 import { BorderControls } from './BorderControls'
+import { KoreaRivers } from './KoreaRivers'
 import { WorldLayers } from './WorldLayers'
 import { radial } from '../../src/maps/world-projection'
 import { defaultBar, resetWorld, fontOf, mapRound } from '../../src/maps/map-edit'
@@ -129,6 +130,7 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
           </button>
         </div>
       )}
+      <KoreaRivers s={s} m={m} />
       {active && (islands || jeju) && (
         <>
           <h4>도서 확대 삽도</h4>

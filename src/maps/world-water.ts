@@ -1,3 +1,4 @@
+import {decodeLine} from "./atlas-code.js";
 import rivers from "./data/rivers.json" with {type: "json"};
 import lakes from "./data/lakes.json" with {type: "json"};
 import {mapPath} from "./map-path.js";
@@ -7,34 +8,11 @@ import type {Mark} from "vega";
 import type {MultiLineString, MultiPolygon} from "geojson";
 
 type Records = [number, string, string[]][];
-function decode(code: string) {
-  const path: number[][] = [];
-  let x = 0,
-    y = 0,
-    i = 0;
-  function delta() {
-    let n = 0,
-      shift = 0,
-      v;
-    do {
-      v = code.charCodeAt(i++) - 63;
-      n |= (v & 31) << shift;
-      shift += 5;
-    } while (v & 32);
-    return (n >>> 1) ^ -(n & 1);
-  }
-  while (i < code.length) {
-    x += delta();
-    y += delta();
-    path.push([x / 10000, y / 10000]);
-  }
-  return path;
-}
 const decoded = new WeakMap<string[], number[][][]>();
 export function atlasPaths(paths: string[]) {
   let cached = decoded.get(paths);
   if (!cached) {
-    cached = paths.map(decode);
+    cached = paths.map((code) => decodeLine(code));
     decoded.set(paths, cached);
   }
   return cached;

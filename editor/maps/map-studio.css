@@ -731,6 +731,27 @@
   background: #232323;
   border-radius: 6px;
 }
+.ms-kr-water .ms-water-tags {
+  max-height: 84px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.map-studio .ms-kr-water [data-outside='true'] {
+  background: #fc9d3424;
+  color: #ffc180;
+}
+.ms-kr-water .ms-water-list strong {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ms-kr-water .ms-water-list :is(span,small),
+.ms-kr-water > small {
+  font-size: 10px;
+  color: #aaa;
+}
+.ms-kr-water .ms-water-list button[aria-pressed='true'] span {
+  color: inherit;
+}
 .ms-water-chooser input::-webkit-search-cancel-button {
   display: none;
 }

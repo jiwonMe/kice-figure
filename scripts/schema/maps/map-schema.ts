@@ -88,6 +88,22 @@ export function mapDefinitions() {
       },
       view: object({east: number, north: number, km: positive, rotation: number}, ["east", "north", "km"]),
       frameWidth: nonnegative,
+      rivers: object(
+        {
+          ids: {
+            type: "array",
+            items: {type: "string", pattern: "^[0-9]{7}$"},
+            uniqueItems: true,
+            minItems: 1,
+            maxItems: 500,
+          },
+          stroke: nonempty,
+          strokeWidth: nonnegative,
+          fill: nonempty,
+          dash: {type: "array", items: positive, minItems: 1, maxItems: 16},
+        },
+        ["ids"],
+      ),
       insets: {
         type: "array",
         maxItems: 3,

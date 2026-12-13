@@ -76555,6 +76555,46 @@
           "type": "number",
           "minimum": 0
         },
+        "rivers": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9]{7}$"
+              },
+              "uniqueItems": true,
+              "minItems": 1,
+              "maxItems": 500
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "strokeWidth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 1,
+              "maxItems": 16
+            }
+          },
+          "required": [
+            "ids"
+          ]
+        },
         "insets": {
           "type": "array",
           "maxItems": 3,

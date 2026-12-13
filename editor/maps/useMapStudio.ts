@@ -1,3 +1,4 @@
+import { useMapAtlas } from './useMapAtlas'
 import { composeKorea } from '../../src/maps/map-compose'
 import { metric } from '../workspace/analytics'
 import type { Dimensions } from '../../src/workspace/product-events'
@@ -57,6 +58,7 @@ export function useMapStudio(initial: MapMark) {
   }
   const [stack, history] = useState<Timeline>({ back: [], now: { map: initial, ids: [] }, next: [] })
   const { map: m, ids } = stack.now
+  const atlas = useMapAtlas(m)
   const [hover, highlight] = useState('')
   const [tool, switchTool] = useState<Tool>('select')
   const [mode, view] = useState<Mode>('edit')
@@ -318,6 +320,7 @@ export function useMapStudio(initial: MapMark) {
   return {
     m,
     feature,
+    atlas,
     zooming,
     spin,
     ids,

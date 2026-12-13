@@ -35,6 +35,10 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     if ((r.leader || r.card) && r.leaderWidth === undefined) r.leaderWidth = px(0.85);
   }
   if (m.type === "koreaMap") {
+    if (m.rivers) {
+      m.rivers.strokeWidth = px(m.rivers.strokeWidth ?? 0.72);
+      if (m.rivers.dash) m.rivers.dash = m.rivers.dash.map(px);
+    }
     if (m.frameWidth) m.frameWidth = px(m.frameWidth);
     for (const box of m.insets ?? []) {
       place(box);

@@ -187,11 +187,17 @@ function project(m: KoreaMapMark) {
   const scale = transform.scale() * 1000;
   const view: KoreaView = {east, north, km: m.width / scale, ...(m.view?.rotation ? {rotation: m.view.rotation} : {})};
   const paths = new Map<string, KoreaPath>();
+  const waterLayers: {transform: typeof transform; clip: string; districts: Set<string>}[] = [];
+  const level = m.level;
   function draw(f: ReturnType<typeof geoIdentity>, parts: ShapeFrame[]) {
+    const polygons: string[] = [],
+      ids: string[] = [];
     const path = mapPath(f, m.detail ?? 0.05);
     for (const r of parts) {
       const d = path(r.geometry);
       if (!d) continue;
+      polygons.push(d);
+      ids.push(r.id);
       const old = paths.get(r.id);
       if (old) {
         old.d += d;
@@ -199,6 +205,20 @@ function project(m: KoreaMapMark) {
       }
       const [x, y] = f([r.cx, r.cy])!;
       paths.set(r.id, {id: r.id, name: r.name, x, y, d});
+    }
+    if (polygons.length) {
+      // Regional cutouts use their own projection. Build their clipping masks
+      // only when water is requested, reusing the displayed district paths.
+      let clip: string | undefined, local: Set<string> | undefined;
+      waterLayers.push({
+        transform: f,
+        get clip() {
+          return (clip ??= polygons.join(""));
+        },
+        get districts() {
+          return (local ??= new Set(ids.flatMap((id) => regionMembers(level, id))));
+        },
+      });
     }
   }
   draw(transform, main);
@@ -252,6 +272,7 @@ function project(m: KoreaMapMark) {
   return {
     paths: [...paths.values()],
     view,
+    waterLayers,
     scale,
     division,
     outline: outlineFor(m, main, areas, transform),

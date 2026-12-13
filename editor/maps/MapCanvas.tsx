@@ -278,7 +278,10 @@ export function MapCanvas({ s }: { s: Studio }) {
                   }
                 }}
               >
-                <Layer m={view} quick={fast} />
+                <Layer
+                  m={view.type === 'koreaMap' && !s.atlas.ready ? { ...view, rivers: undefined } : view}
+                  quick={fast}
+                />
                 {scope && (
                   <>
                     <Areas s={s} />

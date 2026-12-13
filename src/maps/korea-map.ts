@@ -1,5 +1,6 @@
 import type {GroupMark, Mark} from "vega";
 import {koreaLayout, koreaAttribution, allRegions, type KoreaInset, type KoreaView} from "./korea-geography.js";
+import {koreaRiverMarks, riverAttribution} from "./korea-water.js";
 import {MapCards} from "./map-cards.js";
 import {MapPatterns} from "./map-patterns.js";
 import {mapLegend, regionFill, regionLabel, validateRegions, type MapRegion, type MapClasses} from "./map-regions.js";
@@ -31,6 +32,8 @@ export interface KoreaMapMark {
   insets?: KoreaInset[];
   /** Enclose the whole map, including the scale and insets. */
   frameWidth?: number;
+  /** Seven-digit river codes from the national and local waterway atlas. */
+  rivers?: {ids: string[]; stroke?: string; fill?: string; strokeWidth?: number; dash?: number[]};
   /** Projected line simplification in page pixels, island area in square km. */
   detail?: number;
   islandMinKm2?: number;
@@ -86,7 +89,8 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
     allRegions(m.level).map((r) => r.id),
     m.classes,
   );
-  const {paths, scale, division, outline} = koreaLayout(m);
+  const layout = koreaLayout(m);
+  const {paths, scale, division, outline} = layout;
   const marks: Mark[] = [],
     labels: Mark[] = [];
   const patterns = new MapPatterns();
@@ -134,6 +138,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
       },
     });
   }
+  if (m.rivers) marks.push(...koreaRiverMarks(m, layout));
   for (const q of m.insets ?? []) {
     marks.push({
       type: "rect",
@@ -169,7 +174,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
   return {
     type: "group",
     ...(m.name && {name: m.name}),
-    description: koreaAttribution,
+    description: m.rivers ? koreaAttribution + " · " + riverAttribution : koreaAttribution,
     encode: {update: {x: val(m.x), y: val(m.y), width: val(m.width), height: val(m.height)}},
     marks: [...marks, ...labels, ...mapLegend(m.classes), ...cards.marks],
   };

@@ -1,3 +1,5 @@
+import {riverById} from "../maps/korea-river-index.js";
+import {riverIntent, riverHints} from "./korea-rivers.js";
 import type {FigureMark, FigureSpec} from "../types.js";
 import {child, markPath} from "../workspace/figure-path.js";
 import {containsLayer, hiddenLayer} from "../workspace/layer-selection.js";
@@ -71,6 +73,13 @@ export function mapTerms(marks: FigureMark[]) {
       terms.add(units[m.level]);
       terms.add(areaName(m));
       for (const code of m.provinces ?? (m.province ? [m.province] : [])) terms.add(provinceNames[code]);
+      if (m.rivers) {
+        terms.add("하천 수계");
+        for (const id of m.rivers.ids) {
+          const r = riverById.get(id);
+          if (r) terms.add(r.name);
+        }
+      }
       if (m.scaleBar) terms.add("축척");
       if (m.insets?.length) terms.add("삽도");
     } else {
@@ -95,7 +104,9 @@ export function mapGuidance(
   const query = compact(task);
   const current = maps(doc.marks ?? [], scope);
   if (!current.length && scope.selected?.length) return;
+  const water = riverIntent(query);
   const geographic =
+    water.domestic ||
     /(지도|세계전도|위치점도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|경위도|위경망|경위망|위경선|경위선|지구본|도법|koreamap|worldmap)/.test(
       query,
     );
@@ -115,14 +126,15 @@ export function mapGuidance(
           : undefined);
   const foreign = mentioned(countries, query);
   const groups = koreaGroups.filter((g) => g.ids.length > 1 && query.includes(g.name));
-  const broad = mentioned(koreaPlaces("province"), query);
-  const local = mentioned(koreaPlaces("city"), query);
-  const ward = mentioned(koreaPlaces("district"), query);
+  const broad = mentioned(koreaPlaces("province"), water.places);
+  const local = mentioned(koreaPlaces("city"), water.places);
+  const ward = mentioned(koreaPlaces("district"), water.places);
   const worldwide =
     !!view ||
-    (intent.international && !/시군|행정구역|한국지도|시도별/.test(query)) ||
-    /세계지도|세계지리|세계전도|worldmap|국가별|북한/.test(query);
+    (intent.international && !water.domestic && !/시군|행정구역|한국지도|시도별/.test(query)) ||
+    /세계지도|세계지리|세계전도|worldmap|국가별|북한(?!강)/.test(query);
   const domestic =
+    water.domestic ||
     !!groups.length ||
     /한국지도|한국지리|우리나라|남한|시군|행정구역|koreamap/.test(query) ||
     broad.length + local.length + ward.length > 0;
@@ -132,7 +144,7 @@ export function mapGuidance(
   const level: Level =
     existing?.type === "koreaMap"
       ? existing.level
-      : /시군구|자치구|구별지도|일반구/.test(query) || ward.some((a) => a.p.name.endsWith("구"))
+      : /시군구|자치구|구별지도|구별로|일반구/.test(query) || ward.some((a) => a.p.name.endsWith("구"))
         ? "district"
         : /시군|시·군|시별|군별|도시별/.test(query) || local.some((a) => a.p.id.length === 5)
           ? "city"
@@ -145,7 +157,9 @@ export function mapGuidance(
           ...local.map((a) => a.p.id.slice(0, 2)),
         ]),
       ].sort()
-    : broad.length === 1 && level !== "province" && local.every((x) => x.p.id.slice(0, 2) === broad[0].p.id)
+    : broad.length === 1 &&
+        (level !== "province" || water.domestic) &&
+        local.every((x) => x.p.id.slice(0, 2) === broad[0].p.id)
       ? [broad[0].p.id]
       : [];
   const active = existing
@@ -153,7 +167,7 @@ export function mapGuidance(
     : type === "worldMap"
       ? countries
       : koreaPlaces(level).filter((p) => !scopeIds.length || scopeIds.includes(p.id.slice(0, 2)));
-  const hits = mentioned(active, query);
+  const hits = mentioned(active, type === "koreaMap" ? water.places : query);
   const unique = hits.filter((a) => !hits.some((b) => a !== b && a.at === b.at));
   const notes = [
     type === "koreaMap"
@@ -221,11 +235,25 @@ export function mapGuidance(
         )
       : undefined;
   if (world) notes.push(...world.notes);
+  const rivers =
+    type === "koreaMap"
+      ? riverHints(
+          query,
+          water,
+          existing?.type === "koreaMap"
+            ? existing
+            : {type: "koreaMap", x: 0, y: 0, width: 1, height: 1, level, ...(scopeIds.length && {provinces: scopeIds})},
+          existing ? current[0]?.path : undefined,
+        )
+      : undefined;
+  if (rivers) notes.push(...rivers.notes);
   const hint = notes.join("\n");
   if (existing || edit) return {type, hint};
   const set: Record<string, unknown> = {};
   if (type === "koreaMap") {
     set.level = level;
+    if (rivers?.ids.length)
+      set.rivers = {ids: rivers.ids, ...(!scopeIds.length && {fill: "#252525", strokeWidth: 0.5})};
     if (scopeIds.length === 1) set.province = scopeIds[0];
     else if (scopeIds.length > 1) set.provinces = scopeIds;
   } else if (world) Object.assign(set, world.set);
