@@ -1,0 +1,184 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 447},
+  "description": "2023-SEP-hangukji-Q14-F01 · 서울과 네 지점의 시기별 강수량 차이 · 남쪽은 2025년 1월 SGIS 행정 경계, 북쪽과 주변국은 Natural Earth 1:10m를 사용한 개략도. 지점과 그래프 수치는 인쇄본에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "name": "서울과 네 지점의 시기별 강수량 차이",
+      "x": 383.94,
+      "y": 236.87,
+      "xAxis": {
+        "min": -600,
+        "max": 0,
+        "unit": 0.4845833,
+        "strokeWidth": 1.01,
+        "tickLength": 0,
+        "ticks": [
+          {"at": -600, "label": {"text": "-600", "dx": -3.35, "dy": 14.02, "fontSize": 20.12}},
+          {"at": -500, "label": {"text": "-500", "dx": -3.35, "dy": 14.02, "fontSize": 20.12}},
+          {"at": -400, "label": {"text": "-400", "dx": -3.35, "dy": 14.02, "fontSize": 20.12}},
+          {"at": -300, "label": {"text": "-300", "dx": -3.35, "dy": 14.02, "fontSize": 20.12}},
+          {"at": -200, "label": {"text": "-200", "dx": -3.35, "dy": 14.02, "fontSize": 20.12}},
+          {"at": -100, "label": {"text": "-100", "dx": -3.35, "dy": 14.02, "fontSize": 20.12}},
+          {"at": 0, "label": {"text": "0", "dx": 0, "dy": 14.02}}
+        ],
+        "title": {"text": "(나) 시기 강수량 차이", "dx": -144.21, "dy": 41.54, "fontSize": 20.56}
+      },
+      "yAxis": {
+        "min": -200,
+        "max": 400,
+        "unit": 0.4832,
+        "strokeWidth": 1.01,
+        "tickLength": 0,
+        "ticks": [
+          {"at": -200, "label": {"text": "-200", "dx": 25.16, "dy": 0}},
+          {"at": -100, "label": {"text": "-100", "dx": 25.16, "dy": 0}},
+          {"at": 0, "label": {"text": "0", "dx": 18.3, "dy": 0}},
+          {"at": 100, "label": {"text": "100", "dx": 28.68, "dy": 0}},
+          {"at": 200, "label": {"text": "200", "dx": 28.68, "dy": 0}},
+          {"at": 300, "label": {"text": "300", "dx": 28.68, "dy": 0}},
+          {"at": 400, "label": {"text": "400", "dx": 28.68, "dy": 0}}
+        ],
+        "farSide": true,
+        "title": {
+          "text": "(가)\n\n시\n기\n\n강\n수\n량\n\n차\n이",
+          "dx": 67.6,
+          "dy": 147.88,
+          "fontSize": 20.73,
+          "leading": 19.1,
+          "emptyLineHeight": 9.75
+        }
+      },
+      "fontSize": 22.26,
+      "strokeWidth": 1.01,
+      "frame": true,
+      "series": [
+        {
+          "kind": "curve",
+          "id": "관측값",
+          "markersOnly": true,
+          "knots": [
+            {"x": -497.05, "y": -40.77, "label": {"text": "A", "dx": -15.86, "dy": 1.53, "fontSize": 25.3}},
+            {"x": -423.35, "y": 268.63, "label": {"text": "B", "dx": -14.1, "dy": 13.18, "fontSize": 25.03}},
+            {"x": -33.31, "y": 126.32, "label": {"text": "C", "dx": -12.06, "dy": -13.68, "fontSize": 25.42}},
+            {"x": -165.05, "y": 16.51, "label": {"text": "D", "dx": 14.35, "dy": -12.12, "fontSize": 25.32}}
+          ],
+          "dot": 3.61
+        }
+      ],
+      "grid": {
+        "left": -600,
+        "right": 0,
+        "bottom": -200,
+        "top": 400,
+        "columns": [-500, -400, -300, -200, -100],
+        "rows": [-100, 100, 200, 300],
+        "dash": [2.35, 2.6],
+        "strokeWidth": 0.8
+      },
+      "guides": [{"from": {"x": -290.75, "y": 0}, "to": {"x": 0, "y": 0}, "strokeWidth": 1.65}]
+    },
+    {
+      "type": "koreaMap",
+      "name": "강수량을 비교한 지점",
+      "x": 503.09,
+      "y": 43.69,
+      "width": 259.38000000000005,
+      "height": 391.12,
+      "level": "province",
+      "view": {"east": 1042730.11, "north": 2011345.25, "km": 751.55976, "rotation": 0.2696},
+      "strokeWidth": 0.84,
+      "stroke": "#111111",
+      "fontSize": 22,
+      "detail": 0.087,
+      "islandMinKm2": 1.94,
+      "frameWidth": 1,
+      "peninsula": {"border": "none", "neighbors": "adjacent"},
+      "boundaries": false,
+      "pins": [
+        {"lon": 127.278029, "lat": 40.377772, "label": "", "fill": "#000000", "radius": 3.63},
+        {"lon": 127.426398, "lat": 39.145682, "label": "", "fill": "#000000", "radius": 3.63},
+        {"lon": 130.865063, "lat": 37.441779, "label": "", "fill": "#000000", "radius": 3.63},
+        {"lon": 126.580891, "lat": 33.198429, "label": "", "fill": "#000000", "radius": 3.63}
+      ]
+    },
+    {
+      "type": "text",
+      "name": "(mm)",
+      "encode": {
+        "update": {
+          "x": {"value": 35.45},
+          "y": {"value": 346.64},
+          "text": {"value": "(mm)"},
+          "fontSize": {"value": 23.47},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(mm)",
+      "encode": {
+        "update": {
+          "x": {"value": 412.45},
+          "y": {"value": 20.55},
+          "text": {"value": "(mm)"},
+          "fontSize": {"value": 21.58},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊강수량 차이=해당 지역 강수량−서울 강수량",
+      "encode": {
+        "update": {
+          "x": {"value": 24.4},
+          "y": {"value": 402.36},
+          "text": {"value": "＊강수량 차이=해당 지역 강수량−서울 강수량"},
+          "fontSize": {"value": 16.9},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊＊1991~2020년의 평년값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 10.65},
+          "y": {"value": 425.39},
+          "text": {"value": "＊＊1991~2020년의 평년값임."},
+          "fontSize": {"value": 16.78},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(기상청)",
+      "encode": {
+        "update": {
+          "x": {"value": 469.78999999999996},
+          "y": {"value": 425.39},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 16.78},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

@@ -15,6 +15,7 @@ export const koreaGroups = [
 ].map(([name, codes]) => ({name, ids: codes ? codes.split(" ") : []}));
 export function areaName(m: KoreaMapMark) {
   const ids = koreaScope(m);
+  if (m.peninsula) return "한반도";
   if (m.include) return "지역 " + m.include.length + "곳";
   if (ids.length === provinces.length) return "전국";
   const group = koreaGroups.find((g) => g.ids.length === ids.length && g.ids.every((s) => ids.includes(s)));
@@ -23,7 +24,7 @@ export function areaName(m: KoreaMapMark) {
   return "시도 " + ids.length + "곳";
 }
 export function changeScope(m: KoreaMapMark, ids: string[]): KoreaMapMark {
-  const {province, provinces: old, view, insets, include, ...others} = m;
+  const {province, provinces: old, view, insets, include, peninsula, ...others} = m;
   const kept = insets?.filter((q) => !ids.length || ids.includes(q.area === "jeju" ? "50" : "47"));
   return {
     ...others,
@@ -32,6 +33,9 @@ export function changeScope(m: KoreaMapMark, ids: string[]): KoreaMapMark {
   };
 }
 
+export function showPeninsula(m: KoreaMapMark): KoreaMapMark {
+  return {...changeScope(m, []), peninsula: {border: "none"}, boundaries: false};
+}
 /** Map assignments by the districts they actually cover. Never add
  * observations together when joining unrelated statistics. */
 export function changeLevel(m: KoreaMapMark, level: KoreaMapMark["level"]) {

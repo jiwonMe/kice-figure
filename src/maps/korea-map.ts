@@ -1,6 +1,7 @@
 import type {GroupMark, Mark} from "vega";
 import {koreaLayout, koreaAttribution, allRegions, type KoreaInset, type KoreaView} from "./korea-geography.js";
 import {koreaRiverMarks, riverAttribution} from "./korea-water.js";
+import {northAttribution} from "./korea-peninsula.js";
 import {koreaProjector} from "./pin-coordinates.js";
 import {pinMarks} from "./map-symbols.js";
 import {routeMarks} from "./map-routes.js";
@@ -38,6 +39,13 @@ export interface KoreaMapMark {
   frameWidth?: number;
   /** Hide interior boundaries without losing fills, hit targets or the shoreline. */
   boundaries?: boolean;
+  /** On a national map, include the northern coastline and optional regional context. */
+  peninsula?: {
+    border?: "none" | "solid" | "dashed";
+    neighbors?: "none" | "adjacent" | "all";
+    fill?: string;
+    strokeWidth?: number;
+  };
   /** Seven-digit river codes from the national and local waterway atlas. */
   rivers?: {ids: string[]; stroke?: string; fill?: string; strokeWidth?: number; dash?: number[]};
   /** Projected line simplification in page pixels, island area in square km. */
@@ -110,6 +118,9 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
       type: "path",
       encode: {update: {path: val(coast), fill: val(m.landFill ?? "#ffffff"), strokeWidth: val(0)}},
     });
+  const pen = m.peninsula;
+  if (pen?.fill && layout.north)
+    marks.push({type: "path", encode: {update: {path: val(layout.north), fill: val(pen.fill), strokeWidth: val(0)}}});
   for (const {id, name, x, y, d} of paths) {
     const row = rows.get(id);
     const fill = row && regionFill(row, m.classes);
@@ -142,8 +153,19 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
   });
   marks.push(...patterns.marks());
   for (const {pin, x, y} of pins) if (pin.area?.underlay) marks.push(...pinMarks(pin, x, y, size, ink, "area"));
+  const thin = {stroke: m.stroke ?? "#222222", strokeWidth: m.strokeWidth ?? 0.7, dash: undefined};
   for (const [path, style] of [
-    [coast, {stroke: m.stroke ?? "#222222", strokeWidth: m.strokeWidth ?? 0.7, dash: undefined}],
+    [layout.context, thin],
+    [layout.interior, thin],
+    [
+      pen?.border && pen.border !== "none" ? layout.divider : "",
+      {
+        ...thin,
+        strokeWidth: pen?.strokeWidth ?? thin.strokeWidth,
+        dash: pen?.border === "dashed" ? [4, 2.5] : undefined,
+      },
+    ],
+    [coast, thin],
     [m.boundaries === false ? "" : division, m.provinceLines],
     [outline, m.outline],
   ] as const) {
@@ -204,7 +226,9 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
   return {
     type: "group",
     ...(m.name && {name: m.name}),
-    description: m.rivers ? koreaAttribution + " · " + riverAttribution : koreaAttribution,
+    description: [koreaAttribution, m.rivers && riverAttribution, m.peninsula && northAttribution]
+      .filter(Boolean)
+      .join(" · "),
     encode: {update: {x: val(m.x), y: val(m.y), width: val(m.width), height: val(m.height)}},
     marks: [...marks, ...labels, ...mapLegend(m.classes), ...cards.marks],
   };

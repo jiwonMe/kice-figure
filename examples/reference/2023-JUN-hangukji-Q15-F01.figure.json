@@ -1,0 +1,128 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 370},
+  "description": "2023-JUN-hangukji-Q15-F01 · 한반도 네 지점의 기온 연교차와 연 강수량 · 남쪽은 2025년 1월 SGIS 행정 경계, 북쪽과 주변국은 Natural Earth 1:10m를 사용한 개략도. 지점과 그래프 수치는 인쇄본에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "기온 연교차와 연 강수량",
+      "x": 49.17,
+      "y": 249.1,
+      "width": 334.05,
+      "height": 197.44,
+      "fontSize": 20.6,
+      "strokeWidth": 0.97,
+      "categories": ["(가)", "(나)", "(다)", "(라)"],
+      "series": [
+        {
+          "name": "기온의 연교차",
+          "kind": "point",
+          "values": [39, 26.9, 25.7, 21.1],
+          "fill": "#000000",
+          "radius": 3.62,
+          "strokeWidth": 0
+        },
+        {
+          "name": "연 강수량",
+          "kind": "bar",
+          "values": [675, 617, 1082, 1503],
+          "fill": "#9a9a9a",
+          "strokeWidth": 0.91,
+          "axis": "right"
+        }
+      ],
+      "left": {"max": 50, "step": 10, "labelGap": 3.2, "title": {"text": "(℃)", "dx": -6.17, "dy": 5.8, "fontSize": 21.55}},
+      "barWidth": 26.2,
+      "categoryTicks": "between",
+      "tickSize": 21.54,
+      "categorySize": 25.37,
+      "categoryGap": 5.29,
+      "right": {
+        "max": 1600,
+        "step": 400,
+        "labelGap": 5.03,
+        "labels": {"1000": "1,000", "1100": "1,100", "1200": "1,200", "1300": "1,300", "1400": "1,400", "1500": "1,500", "1600": "1,600"},
+        "title": {"text": "(mm)", "dx": 14.41, "dy": 5.73, "fontSize": 21.85}
+      },
+      "legend": {
+        "x": 25.47,
+        "y": 46.58,
+        "padding": 5,
+        "strokeWidth": 0.96,
+        "fontSize": 19,
+        "width": 283.27,
+        "swatchWidth": 20.24,
+        "swatchHeight": 17.53,
+        "rowHeight": 21.0,
+        "gap": 5.7,
+        "columns": 2
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "기온과 강수량을 관측한 네 지점",
+      "x": 491.81,
+      "y": 9.23,
+      "width": 235.21999999999997,
+      "height": 351.41999999999996,
+      "level": "province",
+      "view": {"east": 1043124.48, "north": 2018439.84, "km": 750.30945, "rotation": 0.2763},
+      "strokeWidth": 0.83,
+      "stroke": "#111111",
+      "fontSize": 25.21,
+      "detail": 0.126,
+      "islandMinKm2": 2.63,
+      "frameWidth": 1,
+      "peninsula": {"border": "none", "neighbors": "adjacent"},
+      "boundaries": false,
+      "pins": [
+        {"lon": 126.879567, "lat": 41.772643, "label": "A", "fill": "#000000", "radius": 3.99, "dx": 0.42, "dy": -15.38},
+        {"lon": 129.777864, "lat": 41.812523, "label": "B", "fill": "#000000", "radius": 3.99, "dx": 16.41, "dy": 1.59},
+        {"lon": 128.605174, "lat": 35.910619, "label": "C", "fill": "#000000", "radius": 3.99, "dx": -1.14, "dy": -16.85},
+        {
+          "lon": 126.542022,
+          "lat": 33.522586,
+          "label": "D",
+          "fill": "#000000",
+          "radius": 3.99,
+          "dx": -12.65,
+          "dy": -9.97,
+          "leader": true,
+          "leaderWidth": 0.76
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "＊1991~2020년의 평년값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 16.06},
+          "y": {"value": 348.4},
+          "text": {"value": "＊1991~2020년의 평년값임."},
+          "fontSize": {"value": 16.87},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(기상청)",
+      "encode": {
+        "update": {
+          "x": {"value": 434.14},
+          "y": {"value": 348.4},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 16.87},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

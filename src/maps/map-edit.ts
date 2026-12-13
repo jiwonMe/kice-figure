@@ -309,6 +309,7 @@ export function frameKorea(m: KoreaMapMark, ids: string[]): KoreaMapMark {
     q.area === "jeju" ? ids.some((id) => id.startsWith("50")) : ids.some((id) => id === "47940" || id === "47"),
   );
   const frame = {...m, view: undefined, include: ids, insets};
+  delete frame.peninsula;
   if (ids.every((id) => id === "47940" || id.startsWith("50"))) frame.insets = undefined;
   return frame;
 }

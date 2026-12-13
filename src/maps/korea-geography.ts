@@ -4,6 +4,7 @@ import type {Topology, GeometryCollection, Polygon, MultiPolygon} from "topojson
 import type {Geometry, MultiPolygon as GeoMulti} from "geojson";
 import data from "./data/korea-20250101.json" with {type: "json"};
 import type {KoreaMapMark} from "./korea-map.js";
+import {peninsulaLand, neighboringLines} from "./korea-peninsula.js";
 import {mapPath} from "./map-path.js";
 
 export const koreaAttribution = data.attribution;
@@ -157,9 +158,10 @@ function outlineFor(
   areas: Set<string>,
   transform: ReturnType<typeof geoIdentity>,
   mainland = false,
+  whole?: GeoMulti,
 ) {
   const ids = main.flatMap((s) => regionMembers(m.level, s.id));
-  const full = outlineSource(ids);
+  const full = whole ?? outlineSource(ids);
   const largest = mainland ? Math.max(...full.coordinates.map(islandArea)) : 0;
   const coordinates = full.coordinates.filter((q) => {
     if (largest && islandArea(q) < largest) return false;
@@ -182,7 +184,31 @@ function project(m: KoreaMapMark) {
   const parts = (key?: string) => src.map((q) => cluster(q, areas, key)).filter((q): q is ShapeFrame => !!q);
   const main = (areas.size ? parts() : src).map((r) => simplifyIslands(r, m.islandMinKm2 ?? 0));
   if (!main.length) throw Error("주 지도에 표시할 지역을 남겨 두세요.");
-  const transform = projection(m, main);
+  const pen =
+    m.peninsula && !m.include && scope.length === provinces.length
+      ? peninsulaLand(outlineSource(main.flatMap((r) => regionMembers(m.level, r.id))))
+      : undefined;
+  const visible = pen ? main.concat({id: "north", name: "한반도 북부", cx: 0, cy: 0, geometry: pen.north}) : main;
+  const transform = projection(m, visible);
+  const path = mapPath(transform, m.detail ?? 0.05);
+  const northernPath = pen ? (path(simplifyIslands(visible.at(-1)!, m.islandMinKm2 ?? 0).geometry) ?? "") : "";
+  const divider = pen ? (path(pen.line) ?? "") : "";
+  const context =
+    pen && m.peninsula?.neighbors && m.peninsula.neighbors !== "none"
+      ? (mapPath(
+          geoIdentity()
+            .reflectY(true)
+            .angle(transform.angle())
+            .scale(transform.scale())
+            .translate(transform.translate())
+            .clipExtent([
+              [0, 0],
+              [m.width, m.height],
+            ]),
+          m.detail ?? 0.05,
+        )(neighboringLines(m.peninsula.neighbors)) ?? "")
+      : "";
+  let interior = "";
   const [east, north] = transform.invert([m.width / 2, m.height / 2])!;
   const scale = transform.scale() * 1000;
   const view: KoreaView = {east, north, km: m.width / scale, ...(m.view?.rotation ? {rotation: m.view.rotation} : {})};
@@ -207,6 +233,15 @@ function project(m: KoreaMapMark) {
       const [x, y] = f([r.cx, r.cy])!;
       paths.set(r.id, {id: r.id, name: r.name, x, y, d});
     }
+    if (pen && m.boundaries !== false && ids.length > 1) {
+      const key = new Map(ids.flatMap((id) => regionMembers(level, id).map((code) => [code, id] as const)));
+      const lines = mesh(topology, topology.objects.districts, (a, b) => {
+        const u = key.get(String(a.id)),
+          v = key.get(String(b.id));
+        return a !== b && !!u && !!v && u !== v;
+      });
+      interior += path(lines) ?? "";
+    }
     if (polygons.length) {
       // Regional cutouts use their own projection. Build their clipping masks
       // only when water is requested, reusing the displayed district paths.
@@ -223,9 +258,13 @@ function project(m: KoreaMapMark) {
     }
   }
   draw(transform, main);
-  const outline = m.outline ? outlineFor(m, main, areas, transform, m.outline.mainland) : "";
+  const outline = m.outline ? outlineFor(m, main, areas, transform, m.outline.mainland, pen?.whole) : "";
   let coast =
-    m.boundaries === false ? (m.outline && !m.outline.mainland ? outline : outlineFor(m, main, areas, transform)) : "";
+    m.boundaries === false || pen
+      ? m.outline && !m.outline.mainland
+        ? outline
+        : outlineFor(m, main, areas, transform, false, pen?.whole)
+      : "";
   for (const b of insets) {
     const selected = parts(b.area);
     const q =
@@ -250,7 +289,7 @@ function project(m: KoreaMapMark) {
       geoCollection(q),
     );
     insetViews.unshift({frame: b, project: inset});
-    if (m.boundaries === false) {
+    if (m.boundaries === false || pen) {
       // Merge Jeju's two cities. The other inset geometries have already
       // been separated from the Gyeongbuk mainland in cluster().
       const geometry =
@@ -282,7 +321,7 @@ function project(m: KoreaMapMark) {
   const footprint = (point: (x: number, y: number) => void) => {
     const noop = () => {};
     geoStream(
-      geoCollection(main),
+      geoCollection(visible),
       transform.stream({point, lineStart: noop, lineEnd: noop, polygonStart: noop, polygonEnd: noop, sphere: noop}),
     );
   };
@@ -295,6 +334,10 @@ function project(m: KoreaMapMark) {
     division,
     outline,
     coast,
+    north:northernPath,
+    divider,
+    interior,
+    context,
     transform,
     footprint,
   };
@@ -311,6 +354,8 @@ export function koreaLayout(m: KoreaMapMark) {
     m.view,
     m.insets,
     m.boundaries !== false,
+    !!m.peninsula,
+    m.peninsula?.neighbors,
     !!m.provinceLines,
     !!m.outline,
     m.outline?.mainland,

@@ -821,6 +821,21 @@
   align-items: center;
   gap: 4px;
 }
+.ms-peninsula {
+  display: grid;
+  gap: 6px;
+  padding: 4px 0 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--ms-line, #444);
+}
+.ms-peninsula small {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--ms-muted, #aaa);
+}
+.ms-peninsula select {
+  flex: 1;
+}
 .ms-toggle input {
   width: 14px;
   height: 14px;

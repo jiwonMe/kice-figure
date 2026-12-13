@@ -1,4 +1,4 @@
-import { changeLevel, changeScope, koreaGroups, areaName } from '../../src/maps/korea-edit'
+import { changeLevel, changeScope, showPeninsula, koreaGroups, areaName } from '../../src/maps/korea-edit'
 import { useState } from 'react'
 import { ColorControl, Slider, Toggle } from 'dialkit'
 import { MapPinned, Trash2, ListTree } from 'lucide-react'
@@ -122,9 +122,25 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
           <select
             className={selectClass}
             aria-label="시도 범위"
-            value={map.include ? 'custom' : (map.province ?? (map.provinces?.join(' ') || ''))}
-            onChange={(e) => update([[base, changeScope(map, e.target.value ? e.target.value.split(' ') : [])]])}
+            value={
+              map.peninsula
+                ? 'peninsula'
+                : map.include
+                  ? 'custom'
+                  : (map.province ?? (map.provinces?.join(' ') || ''))
+            }
+            onChange={(e) =>
+              update([
+                [
+                  base,
+                  e.target.value === 'peninsula'
+                    ? showPeninsula(map)
+                    : changeScope(map, e.target.value ? e.target.value.split(' ') : []),
+                ],
+              ])
+            }
           >
+            <option value="peninsula">한반도</option>
             {map.include && <option value="custom">{areaName(map)}</option>}
             {map.provinces && !koreaGroups.some((g) => g.ids.join(' ') === map.provinces!.join(' ')) && (
               <option value={map.provinces.join(' ')}>{areaName(map)}</option>

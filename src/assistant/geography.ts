@@ -73,6 +73,11 @@ export function mapTerms(marks: FigureMark[]) {
     const places = new Map(mapPlaces(m).map((p) => [p.id, p]));
     if (m.type === "koreaMap") {
       terms.add("한국지도 한국지리 행정구역");
+      if (m.peninsula) terms.add("한반도 북한 북부");
+      if (m.peninsula?.border && m.peninsula.border !== "none") terms.add("군사분계선");
+      if (m.boundaries === false) terms.add("백지도 해안선");
+      if (m.pins?.length) terms.add("위치점도 관측지점");
+      if (m.routes?.length) terms.add("이동 경로");
       terms.add(units[m.level]);
       terms.add(areaName(m));
       for (const code of m.provinces ?? (m.province ? [m.province] : [])) terms.add(provinceNames[code]);
@@ -154,7 +159,8 @@ export function mapGuidance(
     /(지도|세계전도|위치점도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|경위도|위경망|경위망|위경선|경위선|지구본|도법|koreamap|worldmap)/.test(
       query,
     );
-  if (!current.length && !geographic && !/(항로|경유|도시|거쳐|거치는|대권(?!역)|항공로|연결|→|경로|->)/.test(query)) return;
+  if (!current.length && !geographic && !/(항로|경유|도시|거쳐|거치는|대권(?!역)|항공로|연결|→|경로|->)/.test(query))
+    return;
   const intent = worldIntent(task);
   if (!current.length && !geographic && !intent.travel) return;
   const selected = current[0]?.m;
@@ -174,6 +180,10 @@ export function mapGuidance(
   const broad = mentioned(koreaPlaces("province"), water.places);
   const local = mentioned(koreaPlaces("city"), water.places);
   const ward = mentioned(koreaPlaces("district"), water.places);
+  const peninsula =
+    /한반도|군사분계선|북한(?:의)?(?:기후|강수|지점|백지도)/.test(query) &&
+    !/세계지도|국가별|세계전도|동아시아지도|worldmap/.test(query) &&
+    !division;
   const worldwide =
     !!division ||
     !!view ||
@@ -186,7 +196,15 @@ export function mapGuidance(
     broad.length + local.length + ward.length > 0;
   const type =
     existing?.type ??
-    (worldwide ? "worldMap" : domestic ? "koreaMap" : foreign.length ? "worldMap" : (selected?.type ?? "worldMap"));
+    (peninsula
+      ? "koreaMap"
+      : worldwide
+        ? "worldMap"
+        : domestic
+          ? "koreaMap"
+          : foreign.length
+            ? "worldMap"
+            : (selected?.type ?? "worldMap"));
   const level: Level =
     existing?.type === "koreaMap"
       ? existing.level
@@ -195,19 +213,21 @@ export function mapGuidance(
         : /시군|시·군|시별|군별|도시별/.test(query) || local.some((a) => a.p.id.length === 5)
           ? "city"
           : "province";
-  const scopeIds = groups.length
-    ? [
-        ...new Set([
-          ...groups.flatMap((g) => g.ids),
-          ...broad.map((a) => a.p.id),
-          ...local.map((a) => a.p.id.slice(0, 2)),
-        ]),
-      ].sort()
-    : broad.length === 1 &&
-        (level !== "province" || water.domestic) &&
-        local.every((x) => x.p.id.slice(0, 2) === broad[0].p.id)
-      ? [broad[0].p.id]
-      : [];
+  const scopeIds = peninsula
+    ? []
+    : groups.length
+      ? [
+          ...new Set([
+            ...groups.flatMap((g) => g.ids),
+            ...broad.map((a) => a.p.id),
+            ...local.map((a) => a.p.id.slice(0, 2)),
+          ]),
+        ].sort()
+      : broad.length === 1 &&
+          (level !== "province" || water.domestic) &&
+          local.every((x) => x.p.id.slice(0, 2) === broad[0].p.id)
+        ? [broad[0].p.id]
+        : [];
   const active = division
     ? divisionPlaces(division)
     : existing
@@ -228,7 +248,7 @@ export function mapGuidance(
           level +
           " (" +
           units[level] +
-          "). regions[].id는 해당 단위의 문자열 코드. province와 provinces는 동시에 쓰지 않는다. view 생략 시 자동 맞춤. view는 EPSG:5179의 east,north와 가로 거리 km다. 내부 경계를 숨기는 백지도는 boundaries:false. 관측 지점은 pins:[{lon:126.978,lat:37.5665,label:\"A\"}]처럼 실제 경도·위도(도)를 사용한다. 기호 없는 점도 label은 빈 문자열로 둔다. routes[].from,to는 0부터 세는 지점 순번이다. 지명을 픽셀로 그리지 않는다."
+          '). regions[].id는 해당 단위의 문자열 코드. province와 provinces는 동시에 쓰지 않는다. view 생략 시 자동 맞춤. view는 EPSG:5179의 east,north와 가로 거리 km다. 내부 경계를 숨기는 백지도는 boundaries:false. 한반도는 전국 범위에서 peninsula:{border:"none"}와 boundaries:false를 함께 쓴다. 군사분계선은 border:"dashed", 주변국 윤곽은 peninsula.neighbors:"all", 접경 지역만은 "adjacent". 북부는 지점 표시 가능, 행정구역 코드 없음. 관측 지점은 pins:[{lon:126.978,lat:37.5665,label:"A"}]처럼 실제 경도·위도(도)를 사용한다. 기호 없는 점도 label은 빈 문자열로 둔다. routes[].from,to는 0부터 세는 지점 순번이다. 지명을 픽셀로 그리지 않는다.'
         : "세계지도는 worldMap. countries[].id는 3자리 문자열. pins[]에는 lon,lat,label(빈 문자열 허용)이 필요하다. routes[].from,to는 0부터 세는 핀 인덱스. 경로는 좌표로 계산한다. 현대 경계이므로 과거 영토를 임의로 채우지 않는다. 채색 국가도 동일한 점선으로 표시하려면 fillOnly:true를 쓴다. 일부 국경만 그리려면 borders:true, borderScope:{ids:[세 자리 문자열],mode:each(선택국에 닿은 경계) 또는 outline(선택국 외곽) 또는 hideWithin(선택국 사이 숨김)}.",
   ];
   if (type === "worldMap" && /국가만|나라만|만표시|주변국|배경국가|다른나라|국가제외/.test(query))
@@ -325,6 +345,25 @@ export function mapGuidance(
   const set: Record<string, unknown> = {};
   if (type === "koreaMap") {
     set.level = level;
+    if (peninsula) {
+      set.peninsula = {
+        border: /분계선.{0,6}(숨|없이|제외)/.test(query)
+          ? "none"
+          : /군사분계선/.test(query)
+            ? /실선/.test(query)
+              ? "solid"
+              : "dashed"
+            : "none",
+        ...(/주변국|주변해안|접경/.test(query) && {
+          neighbors: /(?:주변국|주변해안).{0,6}(숨|없이|제외)/.test(query)
+            ? "none"
+            : /접경/.test(query)
+              ? "adjacent"
+              : "all",
+        }),
+      };
+    }
+    if (peninsula || /백지도|행정(?:구역)?경계(?:선)?(?:를)?(?:숨|없이|빼고)/.test(query)) set.boundaries = false;
     if (rivers?.ids.length)
       set.rivers = {ids: rivers.ids, ...(!scopeIds.length && {fill: "#252525", strokeWidth: 0.5})};
     if (scopeIds.length === 1) set.province = scopeIds[0];

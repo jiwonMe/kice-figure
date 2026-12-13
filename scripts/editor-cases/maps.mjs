@@ -553,6 +553,25 @@ export default {
     assert.equal(seq.lastBadge, "2");
     await shot("map-cards-sequence");
   },
+  async mapPeninsula({page, wait, get, shot}) {
+    await startMap(page);
+    await input(page, "지도 범위").selectOption({label: "한반도"});
+    await input(page, "군사분계선").selectOption("dashed");
+    await input(page, "주변국 해안선").selectOption("adjacent");
+    assert(!(await input(page, "행정구역 경계").isChecked()));
+    await choose(page, "지점 찍기");
+    const b = await studio(page).locator(".ms-sheet").boundingBox();
+    await page.mouse.click(b.x + b.width * 0.51, b.y + b.height * 0.25);
+    await page.keyboard.press("Escape");
+    await wait(340);
+    await shot("map-peninsula");
+    await result(page);
+    const m = await get();
+    assert.equal(m.peninsula.border, "dashed");
+    assert.equal(m.peninsula.neighbors, "adjacent");
+    assert(!m.boundaries);
+    assert(m.pins[0].lat > 38 && m.pins[0].lat < 43.5);
+  },
   async mapKoreaPins({page, wait, get, drag, h, shot}) {
     await startMap(page);
     const st = studio(page);

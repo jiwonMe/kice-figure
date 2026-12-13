@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 780, "height": 372},
+  "description": "2024-SEP-hangukji-Q15-F01 · 북부 네 지점의 시기별 평균 기온 차이 · 남쪽은 2025년 1월 SGIS 행정 경계, 북쪽과 주변국은 Natural Earth 1:10m를 사용한 개략도. 지점과 그래프 수치는 인쇄본에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "name": "북부 네 지점의 시기별 평균 기온 차이",
+      "x": 191.395,
+      "y": 173.31,
+      "xAxis": {
+        "min": -8,
+        "max": 8,
+        "unit": 21.264375,
+        "strokeWidth": 0.91,
+        "tickLength": 7.8,
+        "ticks": [
+          {"at": -8, "label": {"text": "-8", "dx": 0, "dy": 14.15}},
+          {"at": -6, "label": {"text": "-6", "dx": 0, "dy": 14.15}},
+          {"at": -4, "label": {"text": "-4", "dx": 0, "dy": 14.15}},
+          {"at": -2, "label": {"text": "-2", "dx": 0, "dy": 14.15}},
+          {"at": 2, "label": {"text": "2", "dx": 0, "dy": 14.15}},
+          {"at": 4, "label": {"text": "4", "dx": 0, "dy": 14.15}},
+          {"at": 6, "label": {"text": "6", "dx": 0, "dy": 14.15}},
+          {"at": 8, "label": {"text": "8", "dx": 0, "dy": 14.15}}
+        ],
+        "arrow": false,
+        "tickWidth": 0.77,
+        "title": {"text": "(나)", "dx": 31.53, "dy": 0.35, "fontSize": 24.79}
+      },
+      "yAxis": {
+        "min": -6,
+        "max": 6,
+        "unit": 21.2833333,
+        "strokeWidth": 0.91,
+        "tickLength": 7.8,
+        "ticks": [
+          {"at": -6, "label": {"text": "-6", "dx": -16.27, "dy": 0}, "side": "positive"},
+          {"at": -4, "label": {"text": "-4", "dx": -16.27, "dy": 0}, "side": "positive"},
+          {"at": -2, "label": {"text": "-2", "dx": -16.27, "dy": 0}, "side": "positive"},
+          {"at": 2, "label": {"text": "2", "dx": -11.58, "dy": 0}, "side": "positive"},
+          {"at": 4, "label": {"text": "4", "dx": -11.58, "dy": 0}, "side": "positive"},
+          {"at": 6, "label": {"text": "6", "dx": -11.58, "dy": 0}, "side": "positive"}
+        ],
+        "arrow": false,
+        "tickWidth": 0.77,
+        "title": {"text": "(가)", "dx": -0.49, "dy": -25.5, "fontSize": 24.63}
+      },
+      "fontSize": 20.89,
+      "strokeWidth": 0.91,
+      "series": [
+        {
+          "kind": "curve",
+          "id": "관측값",
+          "markersOnly": true,
+          "knots": [
+            {"x": -5.5, "y": 0.29, "label": {"text": "A", "dx": 14.35, "dy": -12.44, "fontSize": 25.44}},
+            {"x": 3.9, "y": 3.1, "label": {"text": "B", "dx": 13.01, "dy": -12.33, "fontSize": 25.25}},
+            {"x": 5.71, "y": 0.58, "label": {"text": "C", "dx": 10.25, "dy": -12.72, "fontSize": 24.93}},
+            {"x": -4.0, "y": -4.07, "label": {"text": "D", "dx": 14.39, "dy": -11.04, "fontSize": 25.25}}
+          ],
+          "dot": 3.71
+        }
+      ],
+      "origin": {"text": "0", "dx": -9.26, "dy": 14.31, "fontSize": 20.5}
+    },
+    {
+      "type": "koreaMap",
+      "name": "평균 기온을 관측한 북부 네 지점",
+      "x": 464.64,
+      "y": 16.62,
+      "width": 307.07000000000005,
+      "height": 291.14,
+      "level": "province",
+      "view": {"east": 988598.98, "north": 2262617.45, "km": 639.01054, "rotation": -0.4542},
+      "strokeWidth": 0.79,
+      "stroke": "#111111",
+      "fontSize": 22,
+      "detail": 0.16,
+      "islandMinKm2": 2.38,
+      "frameWidth": 1,
+      "peninsula": {"border": "dashed", "neighbors": "adjacent"},
+      "boundaries": false,
+      "pins": [
+        {"lon": 126.852095, "lat": 41.768714, "label": "", "fill": "#000000", "radius": 3.77},
+        {"lon": 129.824156, "lat": 41.754359, "label": "", "fill": "#000000", "radius": 3.77},
+        {"lon": 128.128147, "lat": 40.814992, "label": "", "fill": "#000000", "radius": 3.77},
+        {"lon": 125.630742, "lat": 39.596403, "label": "", "fill": "#000000", "radius": 3.77}
+      ]
+    },
+    {
+      "type": "text",
+      "name": "(℃)",
+      "encode": {
+        "update": {
+          "x": {"value": 361.16},
+          "y": {"value": 206.64},
+          "text": {"value": "(℃)"},
+          "fontSize": {"value": 18.51},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(℃)",
+      "encode": {
+        "update": {
+          "x": {"value": 155.22},
+          "y": {"value": 45.4},
+          "text": {"value": "(℃)"},
+          "fontSize": {"value": 16.9},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊평균 기온 차이=해당 지역의 평균 기온−네",
+      "encode": {
+        "update": {
+          "x": {"value": 22.29},
+          "y": {"value": 328.28},
+          "text": {"value": "＊평균 기온 차이=해당 지역의 평균 기온−네 지역 평균 기온의 평균"},
+          "fontSize": {"value": 15.71},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊＊1991~2020년의 평년값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 9.36},
+          "y": {"value": 353.23},
+          "text": {"value": "＊＊1991~2020년의 평년값임."},
+          "fontSize": {"value": 16.45},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(기상청)",
+      "encode": {
+        "update": {
+          "x": {"value": 448.86},
+          "y": {"value": 353.23},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 16.45},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

@@ -18,7 +18,7 @@ import {
   LocateFixed,
   CheckCheck,
 } from 'lucide-react'
-import { changeLevel, changeScope, areaName, koreaGroups } from '../../src/maps/korea-edit'
+import { changeLevel, changeScope, showPeninsula, areaName, koreaGroups } from '../../src/maps/korea-edit'
 import { type KoreaMapMark, provinces } from '../../src/maps/korea-map'
 import { koreaScope } from '../../src/maps/korea-geography'
 import { mapPlaces, placeName, provinceNames, searchPlaces } from '../../src/maps/map-places'
@@ -38,7 +38,13 @@ function KoreaScope({ s, m }: { s: Studio; m: KoreaMapMark }) {
   const [pending, offer] = useState<ReturnType<typeof changeLevel>>()
   useEffect(() => offer(undefined), [m])
   const scope = koreaScope(m)
-  const current = m.include ? 'current' : scope.length === provinces.length ? '' : scope.join(' ')
+  const current = m.peninsula
+    ? 'peninsula'
+    : m.include
+      ? 'current'
+      : scope.length === provinces.length
+        ? ''
+        : scope.join(' ')
   const options = [
     ...koreaGroups.filter((g) => g.ids.length !== 1),
     ...provinces.map((p) => ({ ids: [p.id], name: p.name })),
@@ -62,10 +68,14 @@ function KoreaScope({ s, m }: { s: Studio; m: KoreaMapMark }) {
           value={current}
           onChange={(e) => {
             const ids = e.target.value
-            if (ids !== 'current') commit(changeScope(m, ids ? ids.split(' ') : []))
+            if (ids === 'peninsula') commit(showPeninsula(m))
+            else if (ids !== 'current') commit(changeScope(m, ids ? ids.split(' ') : []))
           }}
         >
-          {!options.some((g) => g.ids.join(' ') === current) && <option value={current}>{areaName(m)}</option>}
+          <option value="peninsula">한반도</option>
+          {current !== 'peninsula' && !options.some((g) => g.ids.join(' ') === current) && (
+            <option value={current}>{areaName(m)}</option>
+          )}
           {options.map((g) => (
             <option key={g.name} value={g.ids.join(' ')}>
               {g.name}

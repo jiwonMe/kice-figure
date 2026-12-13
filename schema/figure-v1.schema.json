@@ -79395,6 +79395,34 @@
         "boundaries": {
           "type": "boolean"
         },
+        "peninsula": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "border": {
+              "enum": [
+                "none",
+                "solid",
+                "dashed"
+              ]
+            },
+            "neighbors": {
+              "enum": [
+                "none",
+                "adjacent",
+                "all"
+              ]
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "strokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
         "rivers": {
           "type": "object",
           "additionalProperties": false,

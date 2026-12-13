@@ -69,7 +69,7 @@ const templateTerms: [keyof typeof presets, RegExp][] = [
   ["magneticMoments", /자기모멘트/],
   ["pulleyExperiment", /도르래실험/],
   ["worldMap", /세계지도|세계전도|한반도/],
-  ["koreaMap", /한국지도|우리나라지도|남한지도|행정구역|시군구|시군지도|(?:수도|충청|영남|호남|강원)권지도/],
+  ["koreaMap", /한국지도|우리나라지도|한반도지도|남한지도|행정구역|시군구|시군지도|(?:수도|충청|영남|호남|강원)권지도/],
 ];
 export function relatedPresets(task: string) {
   const query = task

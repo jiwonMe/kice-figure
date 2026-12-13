@@ -34,6 +34,12 @@ THIS SOFTWARE.
 
 - [행정구역](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), [호수를 제외한 행정구역](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_admin_1_states_provinces_lakes.geojson), [국가](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) 자료도 같은 판본이다. [prepare-divisions.mjs](scripts/maps/prepare-divisions.mjs)는 ISO 숫자 코드를 기존 지도와 대조하고 공유 경계를 구성한 뒤 0.0025° 이내에서 단순화한다. 0.0001° 단위의 압축 좌표를 풀어서 면적과 방향을 확인한다. 고유 ISO 3166-2 코드가 없으면 원본의 행정구역 코드를 쓴다. `node scripts/maps/prepare-divisions.mjs [GeoJSON 폴더]`로 다시 만든다.
 
+## Korean peninsula
+
+[한반도 북부와 주변국](src/maps/data/peninsula.json)은 공개 도메인인 [Natural Earth v5.1.2의 1:1,000만 국가 경계](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/)를 가공했다. 북부 외곽의 양 끝을 위에 명시한 남쪽 SGIS 경계의 가장 가까운 꼭짓점에 맞췄다. 군사분계선 표시는 남쪽 경계에서 두 꼭짓점을 잇는 구간을 사용한 개략도다. 남쪽 자료의 출처와 라이선스 표시는 그대로 적용된다.
+
+`node scripts/maps/prepare-peninsula.mjs`는 원본 체크섬을 검증하고 남북 공유 경계를 분리한다. 좌표는 0.0001° 단위로 반올림한다. 주변국 선만 허용 오차 0.0025°로 단순화하며, 한반도에 직접 닿는 선을 따로 묶는다. 로컬의 `ne_10m_admin_0_countries.geojson`을 사용하려면 [준비 스크립트](scripts/maps/prepare-peninsula.mjs)에 원본 폴더 경로를 인자로 준다.
+
 ## Belgian language areas
 
 Source: SIG-GR / GIS-GR 2026, NGI-Belgium, Statbel. [German-speaking community of Belgium 2026](https://data.public.lu/en/datasets/german-speaking-community-of-belgium-2026/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The German-speaking area was combined with the Natural Earth v5.1.2 regional boundaries, subtracted from Wallonia and simplified. Small fragments caused by differing country borders were removed. [Preparation and attribution](docs/maps.md#자료-출처와-재생성).

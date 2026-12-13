@@ -45,8 +45,59 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
   }
   const island = m.insets?.find((q) => q.area === 'jeju')
   const bar = m.scaleBar
+  const north = m.peninsula
+  const configure = (value: Partial<NonNullable<KoreaMapMark['peninsula']>>, key?: string) =>
+    change({ peninsula: { ...north, ...value } }, key)
   return (
     <>
+      {north && (
+        <section className="ms-peninsula">
+          <div className="ms-row">
+            <span>군사분계선</span>
+            <select
+              aria-label="군사분계선"
+              value={north.border ?? 'none'}
+              onChange={(e) => configure({ border: e.target.value as typeof north.border })}
+            >
+              <option value="none">숨김</option>
+              <option value="dashed">점선</option>
+              <option value="solid">실선</option>
+            </select>
+          </div>
+          {north.border && north.border !== 'none' && (
+            <Measure
+              name="분계선 굵기"
+              min={0.1}
+              max={8}
+              value={north.strokeWidth ?? m.strokeWidth ?? 0.7}
+              onChange={(strokeWidth, k) => configure({ strokeWidth }, k)}
+            />
+          )}
+          <div className="ms-row">
+            <span>주변국 해안선</span>
+            <select
+              aria-label="주변국 해안선"
+              value={north.neighbors ?? 'none'}
+              onChange={(e) => configure({ neighbors: e.target.value as typeof north.neighbors })}
+            >
+              <option value="none">숨김</option>
+              <option value="adjacent">접경 지역만</option>
+              <option value="all">전체</option>
+            </select>
+          </div>
+          <div className="ms-row">
+            <Swatch
+              label="북부 색"
+              color={north.fill ?? m.landFill ?? '#ffffff'}
+              change={(fill) => configure({ fill }, 'north-fill')}
+            />
+            <button className="ms-field" disabled={!north.fill} onClick={() => configure({ fill: undefined })}>
+              육지색으로
+            </button>
+          </div>
+          <small>북부는 배경 지도입니다. 지점과 경로를 직접 표시할 수 있습니다.</small>
+        </section>
+      )}
       <Toggle
         checked={m.boundaries !== false}
         change={(on) => change({ boundaries: on ? undefined : false })}

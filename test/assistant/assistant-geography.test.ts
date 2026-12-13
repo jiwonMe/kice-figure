@@ -22,6 +22,16 @@ function inserted(task: string) {
   const step = lines.find((l) => l.startsWith(geography.type + " → "))!;
   return applyResult(blank, parseResult(step.split(" → ")[1]), {}, new Map(), create).doc.marks![0];
 }
+test("peninsular climate requests choose the Korean projection and country comparisons stay global", () => {
+  const m = inserted("한반도 백지도에 군사분계선은 점선, 주변국 해안선도 표시") as KoreaMapMark;
+  assert.equal(m.type, "koreaMap");
+  assert.deepEqual(m.peninsula, {border: "dashed", neighbors: "all"});
+  assert.equal(m.boundaries, false);
+  const north = inserted("한반도 지도에 접경 해안만 표시") as KoreaMapMark;
+  assert.equal(north.peninsula?.neighbors, "adjacent");
+  assert.doesNotThrow(() => koreaMap(m));
+  assert.equal(inserted("세계지도에서 한반도와 일본 색칠").type, "worldMap");
+});
 test("regional map examples are runnable and never expose atlas lookup keys as country IDs", () => {
   for (const [task, country, scheme, ids] of [
     ["벨기에 언어권 지도에 독일어권, 수도 브뤼셀과 프랑스어권을 칠해", "056", "language", ["BE-DE", "BE-BI", "BE-FR"]],

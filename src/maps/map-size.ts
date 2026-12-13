@@ -53,6 +53,7 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
         line.strokeWidth = px(line.strokeWidth ?? 1.3);
         if (line.dash) line.dash = line.dash.map(px);
       }
+    if (m.peninsula?.strokeWidth != null) m.peninsula.strokeWidth = px(m.peninsula.strokeWidth);
     const bar = m.scaleBar;
     if (bar) {
       place(bar);

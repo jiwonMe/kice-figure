@@ -129,6 +129,15 @@ export function mapDefinitions() {
       view: object({east: number, north: number, km: positive, rotation: number}, ["east", "north", "km"]),
       frameWidth: nonnegative,
       boundaries: flag,
+      peninsula: object(
+        {
+          border: {enum: ["none", "solid", "dashed"]},
+          neighbors: {enum: ["none", "adjacent", "all"]},
+          fill: nonempty,
+          strokeWidth: positive,
+        },
+        [],
+      ),
       rivers: object(
         {
           ids: {

@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 740, "height": 390},
+  "description": "2025-JUN-hangukji-Q08-F01 · 한반도 네 지점의 최한월 평균 기온과 연 강수량 · 남쪽은 2025년 1월 SGIS 행정 경계, 북쪽과 주변국은 Natural Earth 1:10m를 사용한 개략도. 지점과 그래프 수치는 인쇄본에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "최한월 평균 기온과 연 강수량",
+      "x": 35.18,
+      "y": 273.1,
+      "width": 322.67,
+      "height": 223.93,
+      "fontSize": 20.12,
+      "strokeWidth": 0.98,
+      "categories": ["(가)", "(나)", "(다)", "(라)"],
+      "series": [
+        {
+          "name": "최한월 평균 기온",
+          "kind": "point",
+          "values": [-1.7, -4.4, 2.4, -0.2],
+          "radius": 4.42,
+          "strokeWidth": 0.85,
+          "fill": "#ffffff"
+        },
+        {
+          "name": "연 강수량",
+          "kind": "bar",
+          "values": [1349, 766, 1292, 1237],
+          "fill": "#b2b2b2",
+          "strokeWidth": 0.83,
+          "axis": "right"
+        }
+      ],
+      "left": {
+        "max": 3,
+        "step": 1,
+        "labelGap": 4.32,
+        "min": -5,
+        "tickLength": 0,
+        "title": {"text": "(℃)", "dx": 7.67, "dy": 5.24, "fontSize": 19.84}
+      },
+      "inset": 0.65,
+      "barWidth": 38.21,
+      "tickSize": 21.23,
+      "categorySize": 25.39,
+      "categoryGap": 4.31,
+      "right": {
+        "max": 1600,
+        "step": 200,
+        "labelGap": 5.83,
+        "labels": {"1000": "1,000", "1100": "1,100", "1200": "1,200", "1300": "1,300", "1400": "1,400", "1500": "1,500", "1600": "1,600"},
+        "tickLength": 0,
+        "title": {"text": "(mm)", "dx": 9.67, "dy": 4.36, "fontSize": 21.23}
+      },
+      "grid": "left",
+      "gridWidth": 0.89,
+      "gridDash": [4.6, 2.42],
+      "legend": {
+        "x": 21.03,
+        "y": 42.65,
+        "padding": 4.4,
+        "strokeWidth": 1,
+        "fontSize": 17.68,
+        "width": 280.36,
+        "swatchWidth": 15.64,
+        "swatchHeight": 16.31,
+        "rowHeight": 19.8,
+        "gap": 4.84,
+        "columns": 2
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "한반도 네 관측 지점",
+      "x": 478.6,
+      "y": 9.28,
+      "width": 252.52999999999997,
+      "height": 370.47,
+      "level": "province",
+      "view": {"east": 993078.01, "north": 2055664.51, "km": 693.88005, "rotation": -0.0965},
+      "strokeWidth": 0.79,
+      "stroke": "#111111",
+      "fontSize": 22,
+      "detail": 0.134,
+      "islandMinKm2": 1.43,
+      "frameWidth": 1,
+      "peninsula": {"border": "none", "neighbors": "adjacent"},
+      "boundaries": false,
+      "insets": [
+        {"area": "ulleung", "x": 223.28, "y": 160.54, "width": 29.25, "height": 28.86, "padding": 7.32},
+        {"area": "dokdo", "x": 234.91, "y": 189.52, "width": 17.62, "height": 17.27, "padding": 7.07},
+        {"area": "jeju", "x": 186.88, "y": 332.07, "width": 65.64, "height": 38.4, "mainIsland": true, "padding": 9.14}
+      ],
+      "pins": [
+        {"lon": 125.689996, "lat": 38.693262, "label": "", "fill": "#000000", "radius": 5.11},
+        {"lon": 127.400581, "lat": 39.133893, "label": "", "fill": "#000000", "radius": 5.11},
+        {"lon": 126.748538, "lat": 35.72147, "label": "", "fill": "#000000", "radius": 5.11},
+        {"lon": 129.261457, "lat": 35.58235, "label": "", "fill": "#000000", "radius": 5.11}
+      ]
+    },
+    {
+      "type": "text",
+      "name": "＊1991~2020년의 평년값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 9.89},
+          "y": {"value": 367.27},
+          "text": {"value": "＊1991~2020년의 평년값임."},
+          "fontSize": {"value": 16.11},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(기상청)",
+      "encode": {
+        "update": {
+          "x": {"value": 410.06},
+          "y": {"value": 367.27},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 16.11},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

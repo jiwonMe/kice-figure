@@ -287,7 +287,9 @@ export default function MapStudio({ initial, creating, page, apply, close }: Pro
           )}
           <span className="ms-meta">
             {map === 'korea'
-              ? 'SGIS · 2025. 1. 1.'
+              ? m.type === 'koreaMap' && m.peninsula
+                ? 'SGIS · Natural Earth'
+                : 'SGIS · 2025. 1. 1.'
               : m.type === 'worldMap' && m.divisions?.scheme === 'language'
                 ? 'Natural Earth · SIG-GR 2026 · CC BY 4.0'
                 : 'Natural Earth · 1:1,000만'}
