@@ -1,7 +1,9 @@
+import { branches, setLeader } from './RegionLeaders'
 import { setBorders } from '../../src/maps/world-borders'
 import { linkCards } from '../../src/maps/card-edit'
 import { ContextMenu } from 'radix-ui'
 import {
+  GitFork,
   Eraser,
   Grab,
   MessageSquareText,
@@ -108,6 +110,11 @@ export function Context({ s }: { s: Studio }) {
             {id && s.byId.has(id) && item(PenLine, '기호 편집', () => s.edit(id), 'Enter')}
             {s.ids.some((k) => s.byId.get(k) && !s.byId.get(k)?.row.card) &&
               item(MessageSquareText, '설명 카드 연결', () => s.change(linkCards(s.m, s.items, s.ids)))}
+            {id &&
+              !s.points.length &&
+              !s.byId.get(id)?.row.card &&
+              branches(s, id) > 1 &&
+              item(GitFork, '떨어진 구역 함께 가리키기', () => setLeader(s, 'fork'))}
             {item(ListOrdered, '선택 순서로 기호 넣기', () => s.mark())}
             {s.regions.length > 0 && !s.points.length && item(Type, '지명 넣기', () => s.mark(s.ids, 'name'))}
             {s.m.type === 'worldMap' &&

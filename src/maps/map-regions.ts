@@ -1,3 +1,4 @@
+import {leaderSegments} from "./map-leader.js";
 import type {CardStyle} from "../diagrams/card-types.js";
 import type {InkPattern} from "../drawing/pattern-motifs.js";
 import {bindText} from "../print/text-source.js";
@@ -17,6 +18,10 @@ export interface MapRegion {
   haloWidth?: number;
   leader?: boolean;
   leaderWidth?: number;
+  /** A fork connects a single label to several separate land masses. */
+  leaderStyle?: "straight" | "elbow" | "fork";
+  leaderRun?: number;
+  leaderCount?: number;
   radius?: number;
   symbolFill?: string;
 }
@@ -55,7 +60,7 @@ export function validateRegions(rows: MapRegion[], ids: readonly string[], class
 }
 
 const val = <const T>(value: T) => ({value});
-export function regionLabel(r: MapRegion, x: number, y: number, defaultSize: number): Mark[] {
+export function regionLabel(r: MapRegion, x: number, y: number, defaultSize: number, shape = ""): Mark[] {
   if (!Number.isFinite(x + y)) return [];
   const out: Mark[] = [];
   const size = r.fontSize ?? defaultSize;
@@ -77,7 +82,23 @@ export function regionLabel(r: MapRegion, x: number, y: number, defaultSize: num
     });
   if (!r.label || r.card) return out;
   const lines = r.label.split("\n");
-  if (r.leader) {
+  const segments = leaderSegments(r, {x, y}, defaultSize, shape);
+  if (segments) {
+    for (const [a, b] of segments)
+      out.push({
+        type: "rule",
+        encode: {
+          update: {
+            x: val(a.x),
+            y: val(a.y),
+            x2: val(b.x),
+            y2: val(b.y),
+            strokeWidth: val(r.leaderWidth ?? 0.85),
+            stroke: val("#181818"),
+          },
+        },
+      });
+  } else if (r.leader) {
     const distance = Math.hypot(dx, dy);
     const gap =
       Math.min(

@@ -43,6 +43,39 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapFork({page, get, h, drag, shot, wait}) {
+    await startMap(page);
+    await input(page, "지도 범위").selectOption({label: "대구광역시"});
+    await choose(page, "시군구");
+    await wait(250);
+    await pickZone(page, "27710", null, "right");
+    await page.getByRole("menuitem", {name: "떨어진 구역 함께 가리키기"}).click();
+    await input(page, "선택 기호").fill("D");
+    await input(page, "선택 기호").press("Enter");
+    await wait(300);
+    await choose(page, "꺾은선 지시선");
+    const joint = studio(page).locator('[data-ms="leaderJoint"] circle').first();
+    await drag(joint, 20, 0);
+    await choose(page, "갈래 지시선");
+    await wait(200);
+    await shot("map-split");
+    await result(page);
+    const before = await get();
+    const row = before.regions.find((r) => r.id === "27710");
+    assert.equal(row.label, "D");
+    assert.equal(row.leaderStyle, "fork");
+    assert.equal(row.leader, true);
+    await page.keyboard.down("Shift");
+    await drag(h("D 지시선 연결점"), row.dx < 0 ? 17 : -17, 0);
+    await page.keyboard.up("Shift");
+    await wait();
+    const after = await get();
+    const moved = after.regions.find((r) => r.id === "27710");
+    assert(moved.leaderRun > 0);
+    assert.equal(moved.dx, row.dx);
+    assert.equal(moved.dy, row.dy);
+    await shot("map-fork-grip");
+  },
   async mapBorders({page, wait, shot, get}) {
     await startMap(page, "세계 지도");
     await input(page, "세계 지도 범위").selectOption({label: "유럽"});
@@ -392,7 +425,7 @@ export default {
     assert.ok(m.regions[0].dx > 0 && m.regions[0].dy < 0 && m.regions[0].leader);
     assert.ok(m.insets[0].width < before.insets[0].width);
     assert.equal(m.insets[0].mainIsland, true);
-    assert.equal(m.frameWidth,1);
+    assert.equal(m.frameWidth, 1);
     assert.ok(m.scaleBar.x > before.scaleBar.x);
     await shot("map-grips-korea");
     await drag(h("도곽 크기"), -44, -44);

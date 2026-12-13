@@ -1,3 +1,4 @@
+import { LeaderGrip } from './RegionLeaders'
 import { ConnectionGrip } from '../diagrams/CardGrip'
 import type { MapGripShape } from './map-handles'
 import { NodeGrip, TrackGrip } from '../canvas/GripPrimitives'
@@ -15,7 +16,7 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
       const rim = s.part === 'inset'
       return (
         <>
-          {s.part === 'label' && (
+          {s.part === 'label' && !s.fork && (
             <g className="part-detail">
               <line className="part-guide" x2={-s.dx * z} y2={-s.dy * z} />
               <circle className="part-line" cx={-s.dx * z} cy={-s.dy * z} r={3.25} />
@@ -45,6 +46,8 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
         </>
       )
     }
+    case 'leaderJoint':
+      return <LeaderGrip angle={s.angle} fork={s.fork} />
     case 'cardDock':
       return <ConnectionGrip angle={s.angle} />
     case 'bend':

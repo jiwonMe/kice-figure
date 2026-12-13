@@ -109,7 +109,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
     });
     patterns.add(d, row?.pattern);
     if (row && x >= 0 && y >= 0 && x <= m.width && y <= m.height) {
-      labels.push(...regionLabel(row, x, y, m.fontSize ?? 18));
+      labels.push(...regionLabel(row, x, y, m.fontSize ?? 18, d));
       cards.add(row, x, y, m.fontSize ?? 18);
     }
   }

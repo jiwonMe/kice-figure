@@ -1,0 +1,153 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 680, "height": 283},
+  "description": "2023-SEP-hangukji-Q04-F01 · 대구 중구·달성군의 상주인구와 주간 인구 지수 · 통계 당시 대구 경계에 맞춰 군위를 제외함 · 산점도 좌표는 원본을 판독한 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "name": "상주인구와 주간 인구 지수",
+      "x": 76.84,
+      "y": 200.55,
+      "xAxis": {
+        "min": 0,
+        "max": 30,
+        "unit": 7.8586667,
+        "strokeWidth": 1.02,
+        "tickLength": 0,
+        "ticks": [
+          {"at": 10, "label": {"text": "10", "dx": 0, "dy": 12.8}},
+          {"at": 20, "label": {"text": "20", "dx": 0, "dy": 12.8}},
+          {"at": 30, "label": {"text": "30", "dx": 0, "dy": 12.8}}
+        ],
+        "title": {"text": "상주 인구", "fontSize": 19.35, "dx": -117.6, "dy": 37.2}
+      },
+      "yAxis": {
+        "min": 0,
+        "max": 150,
+        "unit": 1.18,
+        "strokeWidth": 1.02,
+        "tickLength": 0,
+        "ticks": [
+          {"at": 50, "label": {"text": "50", "dx": -16.5, "dy": 0}},
+          {"at": 100, "label": {"text": "100", "dx": -20.66, "dy": 0}},
+          {"at": 150, "label": {"text": "150", "dx": -20.66, "dy": 0}}
+        ]
+      },
+      "fontSize": 21.02,
+      "strokeWidth": 1.02,
+      "frame": true,
+      "series": [
+        {
+          "kind": "curve",
+          "id": "관측값",
+          "markersOnly": true,
+          "knots": [
+            {"x": 7.37, "y": 144.92, "label": {"text": "(가)", "dx": -0.25, "dy": 19.14, "fontSize": 25.2}},
+            {"x": 25.29, "y": 91.38, "label": {"text": "(나)", "dx": 2.92, "dy": 17.71, "fontSize": 25.2}}
+          ],
+          "dot": 3.63
+        }
+      ],
+      "grid": {
+        "left": 0,
+        "right": 30,
+        "bottom": 0,
+        "top": 150,
+        "columns": [10, 20],
+        "rows": [50, 100],
+        "dash": [4, 2.6],
+        "strokeWidth": 0.86
+      },
+      "origin": {"text": "0", "dx": -10.8, "dy": 12.6}
+    },
+    {
+      "type": "verticalText",
+      "x": 20.9,
+      "y": 57.65,
+      "text": "주간 인구 지수",
+      "fontSize": 19.4,
+      "lineHeight": 20.35,
+      "wordGap": 8.2
+    },
+    {
+      "type": "text",
+      "name": "(만 명)",
+      "encode": {
+        "update": {
+          "x": {"value": 347.2},
+          "y": {"value": 213.1},
+          "text": {"value": "(만 명)"},
+          "fontSize": {"value": 17.8},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 10.85},
+          "y": {"value": 258.65},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.6},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 370.79},
+          "y": {"value": 258.65},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.6},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "대구 중구와 달성군",
+      "x": 371,
+      "y": 12,
+      "width": 305,
+      "height": 266,
+      "level": "district",
+      "view": {"east": 1084828.99, "north": 1755784.57, "km": 62.03491, "rotation": -0.7249},
+      "strokeWidth": 0.7,
+      "stroke": "#171717",
+      "fontSize": 19.5,
+      "regions": [
+        {"id": "27110", "fill": "#4b4b4b"},
+        {
+          "id": "27710",
+          "fill": "#b2b2b2",
+          "label": "동일 지역임.",
+          "dx": -112.88,
+          "dy": -41.63,
+          "leaderStyle": "fork",
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        }
+      ],
+      "province": "27",
+      "scaleBar": {"x": 217, "y": 256.7, "km": 10, "fontSize": 17.6, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.7,
+      "outline": {"strokeWidth": 1.06},
+      "include": ["27110", "27140", "27170", "27200", "27230", "27260", "27290", "27710"]
+    }
+  ]
+}

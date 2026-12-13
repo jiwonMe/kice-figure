@@ -184,7 +184,10 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     if (row.label || row.radius || row.card) {
       const largest = matches.sort((a, b) => path.area(b) - path.area(a))[0];
       const [x, y] = path.centroid(largest);
-      if (Number.isFinite(x + y)) labels.push(...regionLabel(row, x, y, size));
+      if (Number.isFinite(x + y)) {
+        const shape = row.leader && row.leaderStyle === "fork" ? matches.map((f) => path(f) ?? "").join("") : "";
+        labels.push(...regionLabel(row, x, y, size, shape));
+      }
       cards.add(row, x, y, size);
     }
   }

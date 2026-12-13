@@ -1,3 +1,4 @@
+import { RegionLeaders } from './RegionLeaders'
 import { useRef, useState } from 'react'
 import {
   Check,
@@ -288,6 +289,7 @@ function Labels({ s }: { s: Studio }) {
               가운데
             </button>
           </div>
+          {allLeaders && <RegionLeaders s={s} />}
           <div className="ms-row">
             <Swatch
               label="기호 글자색"

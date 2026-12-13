@@ -1,3 +1,5 @@
+import { leaderJoint } from '../../src/maps/map-leader'
+import { LeaderGrip } from './RegionLeaders'
 import { memo, useEffect, useRef, useState } from 'react'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { ConnectionGrip } from '../diagrams/CardGrip'
@@ -68,7 +70,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
         const active = attention(q) || (s.routeStart !== undefined && q.id === 'pin:' + s.routeStart)
         return (
           <g key={q.id}>
-            {active && q.row.label && !q.row.card && (
+            {active && q.row.label && !q.row.card && !leaderJoint(q.row, q, q.size) && (
               <g className="ms-origin" pointerEvents="none">
                 <line x1={q.x} y1={q.y} x2={x} y2={y} vectorEffect="non-scaling-stroke" />
                 <circle cx={q.x} cy={q.y} r={2.8 * u} vectorEffect="non-scaling-stroke" />
@@ -123,7 +125,27 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
       {tool === 'select' &&
         labels.filter(attention).map((q) => {
           const c = q.row.card
-          if (!c) return null
+          if (!c) {
+            const joint = leaderJoint(q.row, q, q.size)
+            if (!joint) return null
+            const { elbow, dir } = joint
+            return (
+              <g
+                key={'leader' + q.id}
+                data-ms="leaderJoint"
+                data-key={q.id}
+                cursor={joint.horizontal ? 'ew-resize' : 'ns-resize'}
+                transform={'translate(' + elbow.x + ' ' + elbow.y + ') scale(' + u + ')'}
+              >
+                <title>지시선 연결점 · Shift ¼씩 · Alt 자동</title>
+                <LeaderGrip
+                  angle={(Math.atan2(dir.y, dir.x) * 180) / Math.PI}
+                  fork={q.row.leaderStyle === 'fork'}
+                  studio
+                />
+              </g>
+            )
+          }
           const b = labelBox(q),
             box = cardLayout(c, q.row.label ?? '', q.size),
             { badge } = box

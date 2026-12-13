@@ -22,7 +22,7 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     legend.fontSize = px(legend.fontSize ?? 13);
   }
   for (const r of (m.type === "worldMap" ? m.countries : m.regions) ?? []) {
-    for (const key of ["dx", "dy", "radius", "fontSize", "haloWidth", "leaderWidth"] as const)
+    for (const key of ["dx", "dy", "radius", "fontSize", "haloWidth", "leaderWidth", "leaderRun"] as const)
       if (r[key] != null) r[key] = px(r[key]);
     if (r.card) r.card = scaledCard(r.card, px);
     if (r.pattern) {

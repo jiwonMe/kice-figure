@@ -1,5 +1,6 @@
 import {type MapObject} from "./map-places.js";
 import {groundPoint, mapRound, moveMap, roundDistance, type MapPoint} from "./map-edit.js";
+import {leaderJoint} from "./map-leader.js";
 import {moveDock} from "../diagrams/card-dock.js";
 import {cardLayout} from "../diagrams/card-layout.js";
 import {rowsOf, fontOf} from "./map-edit.js";
@@ -11,6 +12,7 @@ export type MapPart =
   | "region"
   | "pan"
   | "label"
+  | "leaderJoint"
   | "cardDock"
   | "cardWidth"
   | "cardBadge"
@@ -47,11 +49,20 @@ export function dragMap(
   const {id, part} = hit;
   let dx = b.x - a.x,
     dy = b.y - a.y;
-  if (shift && !["corner", "rotate", "rx", "ry", "bend", "cardBadge", "cardDock"].includes(part)) {
+  if (shift && !["corner", "rotate", "rx", "ry", "bend", "cardBadge", "cardDock", "leaderJoint"].includes(part)) {
     if (Math.abs(dx) > Math.abs(dy)) dy = 0;
     else dx = 0;
   }
   if (part === "pan") return moveMap(m, a, {x: a.x + dx, y: a.y + dy});
+  if (part === "leaderJoint") {
+    const row = rowsOf(m).find((q) => q.id === id);
+    const joint = row && leaderJoint(row, {x: 0, y: 0}, fontOf(m));
+    if (!joint) return m;
+    const raw = joint.run + dx * joint.dir.x + dy * joint.dir.y;
+    const step = joint.limit / 4;
+    const run = clamp(shift ? Math.round(raw / step) * step : raw, 0, joint.limit);
+    return changeLabels(m, [id], () => ({leaderRun: alt ? undefined : mapRound(run)}));
+  }
   if (part === "cardWidth" || part === "cardBadge" || part === "cardDock") {
     const q = m.type === "worldMap" && pinIndex(id) >= 0 ? m.pins?.[pinIndex(id)] : rowsOf(m).find((q) => q.id === id);
     if (!q?.card) return m;

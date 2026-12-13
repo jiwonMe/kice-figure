@@ -1,0 +1,182 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 620, "height": 375},
+  "description": "2023-SEP-hangukji-Q09-F01 · 네 시도의 겸업 농가와 밭 면적 비율 · 산점도 좌표는 원본을 판독한 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "경기·전남·경북·제주",
+      "x": 387.2,
+      "y": 68.27,
+      "width": 219.90000000000003,
+      "height": 292.38,
+      "level": "province",
+      "view": {"east": 1029573.36, "north": 1758791.89, "km": 471.08714, "rotation": 0.0347},
+      "strokeWidth": 0.71,
+      "stroke": "#121212",
+      "fontSize": 24,
+      "regions": [
+        {"id": "41", "fill": "#b2b2b2"},
+        {"id": "46", "fill": "#b2b2b2"},
+        {"id": "47", "fill": "#b2b2b2"},
+        {"id": "50", "fill": "#b2b2b2"}
+      ],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "insets": [
+        {"area": "ulleung", "x": 195.6, "y": 44.35, "width": 24.23, "height": 24.23, "padding": 6.54},
+        {"area": "dokdo", "x": 206.02, "y": 68.58, "width": 13.81, "height": 13.81, "padding": 5.69}
+      ],
+      "detail": 0.22,
+      "islandMinKm2": 9.64,
+      "frameWidth": 1.03
+    },
+    {
+      "type": "signalPlot",
+      "name": "겸업 농가와 밭 면적 비율",
+      "x": -150.04,
+      "y": 312.6125,
+      "xAxis": {
+        "min": 30,
+        "max": 60,
+        "unit": 7.2226667,
+        "strokeWidth": 1.02,
+        "tickLength": 0,
+        "ticks": [
+          {"at": 30, "label": {"text": "30", "dx": 0, "dy": 15.55}},
+          {"at": 40, "label": {"text": "40", "dx": 0, "dy": 15.55}},
+          {"at": 50, "label": {"text": "50", "dx": 0, "dy": 15.55}},
+          {"at": 60, "label": {"text": "60", "dx": 0, "dy": 15.55}}
+        ],
+        "title": {"text": "겸업 농가 비율", "fontSize": 19.1, "dx": -108.6, "dy": 39.34}
+      },
+      "yAxis": {
+        "min": 20,
+        "max": 100,
+        "unit": 2.452625,
+        "strokeWidth": 1.02,
+        "tickLength": 0,
+        "ticks": [
+          {"at": 20, "label": {"text": "20", "dx": -16.48, "dy": 0}},
+          {"at": 40, "label": {"text": "40", "dx": -16.48, "dy": 0}},
+          {"at": 60, "label": {"text": "60", "dx": -16.48, "dy": 0}},
+          {"at": 80, "label": {"text": "80", "dx": -16.48, "dy": 0}},
+          {"at": 100, "label": {"text": "100", "dx": -21.2, "dy": 0}}
+        ],
+        "title": {"text": "(%)", "fontSize": 18.6, "dx": -21, "dy": -18.85}
+      },
+      "fontSize": 21.4,
+      "strokeWidth": 1.02,
+      "frame": true,
+      "series": [
+        {
+          "kind": "curve",
+          "id": "관측값",
+          "markersOnly": true,
+          "knots": [
+            {"x": 34.94, "y": 58.91, "label": {"text": "(나)", "dx": 0.16, "dy": -19.8, "fontSize": 24}},
+            {"x": 37.33, "y": 39.77, "label": {"text": "(다)", "dx": -3.07, "dy": 18.47, "fontSize": 24}},
+            {"x": 45.04, "y": 99.48, "label": {"text": "(가)", "dx": 0.59, "dy": 18.96, "fontSize": 24}},
+            {"x": 50.76, "y": 46.86, "label": {"text": "(라)", "dx": 26.48, "dy": -0.79, "fontSize": 24}}
+          ],
+          "dot": 3.33
+        }
+      ],
+      "grid": {
+        "left": 30,
+        "right": 60,
+        "bottom": 20,
+        "top": 100,
+        "columns": [40, 50],
+        "rows": [40, 60, 80],
+        "dash": [4, 2.6],
+        "strokeWidth": 0.85
+      }
+    },
+    {
+      "type": "text",
+      "name": "〈지역 내 겸업 농가 및 밭 면적 비율〉",
+      "encode": {
+        "update": {
+          "x": {"value": 170},
+          "y": {"value": 21.3},
+          "text": {"value": "〈지역 내 겸업 농가 및 밭 면적 비율〉"},
+          "fontSize": {"value": 18.88},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "verticalText",
+      "x": 22,
+      "y": 123.26,
+      "text": "밭 면적 비율",
+      "fontSize": 18.9,
+      "lineHeight": 19.15,
+      "wordGap": 9.4
+    },
+    {
+      "type": "text",
+      "name": "(%)",
+      "encode": {
+        "update": {
+          "x": {"value": 309.8},
+          "y": {"value": 279.1},
+          "text": {"value": "(%)"},
+          "fontSize": {"value": 18.3},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊밭 면적 비율은 노지 재배 면적만 고려함.",
+      "encode": {
+        "update": {
+          "x": {"value": 13.9},
+          "y": {"value": 329.3},
+          "text": {"value": "＊밭 면적 비율은 노지 재배 면적만 고려함."},
+          "fontSize": {"value": 16.4},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2021)",
+      "encode": {
+        "update": {
+          "x": {"value": 13.36},
+          "y": {"value": 351.2},
+          "text": {"value": "(2021)"},
+          "fontSize": {"value": 17.4},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 325.16},
+          "y": {"value": 351.2},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.4},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

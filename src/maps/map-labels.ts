@@ -1,5 +1,5 @@
 import {cardLayout} from "../diagrams/card-layout.js";
-import {printLabelWidth} from "../print/typography.js";
+import {extent} from "./map-leader.js";
 import {onGlobe} from "./world-projection.js";
 import {mapProjection, type MapPin} from "./world-map.js";
 import {koreaLayout} from "./korea-map.js";
@@ -51,7 +51,18 @@ export function mapItems(m: MapObject, paths: (MapPoint & {id: string})[]) {
 }
 export type LabelChange = Pick<
   MapRegion,
-  "card" | "label" | "dx" | "dy" | "leader" | "labelFill" | "haloWidth" | "leaderWidth" | "fontSize"
+  | "card"
+  | "label"
+  | "dx"
+  | "dy"
+  | "leader"
+  | "labelFill"
+  | "haloWidth"
+  | "leaderWidth"
+  | "fontSize"
+  | "leaderStyle"
+  | "leaderRun"
+  | "leaderCount"
 >;
 export function changeLabels(m: MapObject, ids: string[], set: (id: string, i: number) => LabelChange): MapObject {
   const changes = new Map(ids.map((id, i) => [id, set(id, i)]));
@@ -63,7 +74,9 @@ export function changeLabels(m: MapObject, ids: string[], set: (id: string, i: n
   if (result.type !== "worldMap" || !result.pins || !ids.some((id) => pinIndex(id) >= 0)) return result;
   const pins = result.pins.map((pin, i) => {
     const change = changes.get("pin:" + i);
-    return change ? {...pin, ...change, label: change.label ?? pin.label} : pin;
+    if (!change) return pin;
+    const {leaderRun, leaderStyle, leaderCount, ...rest} = change;
+    return {...pin, ...rest, label: change.label ?? pin.label};
   });
   return {...result, pins};
 }
@@ -80,18 +93,6 @@ export function nudgeLabels(m: MapObject, ids: string[], x: number, y: number, a
       ...(autoLeader && (pin ?? row)?.leader === undefined && Math.hypot(dx, dy) > fontOf(m) && {leader: true}),
     };
   });
-}
-function extent(text: string, size: number) {
-  const lines = text.split("\n");
-  const width = Math.max(
-    ...lines.map((line) =>
-      Math.max(
-        printLabelWidth(line, size),
-        Array.from(line).reduce((w, c) => w + (c.charCodeAt(0) > 255 ? 0.94 : 0.54), 0) * size,
-      ),
-    ),
-  );
-  return {width: Math.max(width, 0.6 * size) + size * 0.22, height: (lines.length * 1.12 + 0.03) * size};
 }
 export function labelBox({x, y, row, dx, dy, size, pin}: MapItem): MapBox {
   if (row.card) {

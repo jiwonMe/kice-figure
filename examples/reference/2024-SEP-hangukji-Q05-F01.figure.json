@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 725, "height": 302},
+  "description": "2024-SEP-hangukji-Q05-F01 · 경기도 세 지역의 유소년 부양비와 노년 부양비 · 산점도 좌표는 원본을 판독한 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "name": "유소년 부양비와 노년 부양비",
+      "x": 59.46,
+      "y": 223.51,
+      "xAxis": {
+        "min": 0,
+        "max": 40,
+        "unit": 6.9245,
+        "strokeWidth": 0.83,
+        "tickLength": 0,
+        "ticks": [
+          {"at": 10, "label": {"text": "10", "dx": 0, "dy": 13.6}},
+          {"at": 20, "label": {"text": "20", "dx": 0, "dy": 13.6}},
+          {"at": 30, "label": {"text": "30", "dx": 0, "dy": 13.6}},
+          {"at": 40, "label": {"text": "40", "dx": 0, "dy": 13.6}}
+        ],
+        "title": {"text": "노년 부양비", "fontSize": 19.4, "dx": -138.36, "dy": 38.41}
+      },
+      "yAxis": {
+        "min": 0,
+        "max": 30,
+        "unit": 6.9346667,
+        "strokeWidth": 0.83,
+        "tickLength": 0,
+        "ticks": [
+          {"at": 10, "label": {"text": "10", "dx": -13.85, "dy": 0}},
+          {"at": 20, "label": {"text": "20", "dx": -13.85, "dy": 0}},
+          {"at": 30, "label": {"text": "30", "dx": -13.85, "dy": 0}}
+        ]
+      },
+      "fontSize": 21.6,
+      "strokeWidth": 0.83,
+      "frame": true,
+      "series": [
+        {
+          "kind": "curve",
+          "id": "관측값",
+          "markersOnly": true,
+          "knots": [
+            {"x": 11.36, "y": 24.1, "label": {"text": "A", "dx": 0.43, "dy": -15.76, "fontSize": 24.6}},
+            {"x": 18.92, "y": 15.74, "label": {"text": "B", "dx": -3.11, "dy": -15.5, "fontSize": 24.6}},
+            {"x": 38.5, "y": 14.18, "label": {"text": "C", "dx": -1.81, "dy": -15.73, "fontSize": 24.6}}
+          ],
+          "dot": 3.73
+        }
+      ],
+      "grid": {
+        "left": 0,
+        "right": 40,
+        "bottom": 0,
+        "top": 30,
+        "columns": [10, 20, 30],
+        "rows": [10, 20],
+        "dash": [4, 2.6],
+        "strokeWidth": 0.79
+      },
+      "origin": {"text": "0", "dx": -8.8, "dy": 13.54}
+    },
+    {
+      "type": "verticalText",
+      "x": 16.21,
+      "y": 70.11,
+      "text": "유소년 부양비",
+      "fontSize": 18.9,
+      "lineHeight": 20.04,
+      "wordGap": 8.4
+    },
+    {
+      "type": "text",
+      "name": "(2020)",
+      "encode": {
+        "update": {
+          "x": {"value": 7.8},
+          "y": {"value": 284.1},
+          "text": {"value": "(2020)"},
+          "fontSize": {"value": 17.9},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 345.3},
+          "y": {"value": 284.1},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.9},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "화성·가평·성남",
+      "x": 398,
+      "y": 1,
+      "width": 324,
+      "height": 299,
+      "level": "city",
+      "view": {"east": 962674.97, "north": 1951745.34, "km": 176.77711, "rotation": 0.1294},
+      "strokeWidth": 0.58,
+      "stroke": "#333333",
+      "fontSize": 24,
+      "regions": [{"id": "41590", "fill": "#b2b2b2"}, {"id": "41820", "fill": "#b2b2b2"}, {"id": "41130", "fill": "#b2b2b2"}],
+      "provinces": ["11", "28", "41"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 242, "y": 292, "km": 20, "fontSize": 18, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 2.45,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    }
+  ]
+}

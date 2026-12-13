@@ -1,3 +1,4 @@
+import { leaderJoint } from '../../src/maps/map-leader'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { cardLayout } from '../../src/diagrams/card-layout'
 import { koreaPaths, koreaLayout } from '../../src/maps/korea-map'
@@ -21,6 +22,7 @@ export type MapGripShape = {
   angle: number
   value: string
   tip: string
+  fork?: boolean
   dx: number
   dy: number
 }
@@ -190,8 +192,29 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       (text || '설명 카드') + ' 라벨',
       '끌어서 이동 · 더블클릭해 수정 · Alt 자동 지시선 끄기',
       '↔ ' + f(entry.dx) + '  ↕ ' + f(entry.dy),
-      { width: b.width, height: b.height, dx: entry.dx, dy: entry.dy },
+      {
+        width: b.width,
+        height: b.height,
+        dx: entry.dx,
+        dy: entry.dy,
+        fork: !!leaderJoint(entry.row, entry, entry.size),
+      },
     )
+    const leader = leaderJoint(entry.row, entry, entry.size)
+    if (leader)
+      grip(
+        'leaderJoint',
+        entry.id,
+        leader.elbow,
+        text + ' 지시선 연결점',
+        '꺾이는 위치 · Shift ¼씩 · Alt 자동',
+        f(leader.run),
+        {
+          fork: entry.row.leaderStyle === 'fork',
+          angle: (Math.atan2(leader.dir.y, leader.dir.x) * 180) / Math.PI,
+        },
+        leader.horizontal ? 'ew-resize' : 'ns-resize',
+      )
     if (entry.row.card) {
       const tag = entry.row.card.badge || text.slice(0, 15)
       const box = cardLayout(entry.row.card, text, entry.size)

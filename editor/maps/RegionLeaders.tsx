@@ -1,0 +1,133 @@
+import { GitFork, MoveUpRight, CornerUpRight } from 'lucide-react'
+import { extent, leaderJoint } from '../../src/maps/map-leader'
+import { landings } from '../../src/maps/map-landings'
+import { changeLabels } from '../../src/maps/map-labels'
+import { mapRound } from '../../src/maps/map-edit'
+import type { MapRegion } from '../../src/maps/map-regions'
+import type { Studio } from './useMapStudio'
+
+type Mode = NonNullable<MapRegion['leaderStyle']>
+
+export function setLeader(s: Studio, mode: Mode) {
+  const { m, regions } = s
+  s.change(
+    changeLabels(m, regions, (id) => {
+      const q = s.byId.get(id)
+      if (!q || q.row.card) return {}
+      const label = q.row.label || s.title(id)
+      const row = { ...q.row, label, leader: true, leaderStyle: mode, leaderRun: undefined }
+      if (mode === 'straight' || leaderJoint(row, q, q.size)) return row
+      const { width } = extent(label, q.size)
+      if (mode === 'fork') {
+        const path = s.paths.find((p) => p.id === id)?.d
+        if (path) {
+          const targets = landings(path).slice(0, row.leaderCount ?? 2)
+          if (targets.length > 1) {
+            const meanY = targets.reduce((total, c) => total + c.y, 0) / targets.length
+            const a = Math.min(...targets.map((t) => t.x))
+            const b = Math.max(...targets.map((t) => t.x))
+            const side = q.x <= m.width / 2 ? -1 : 1
+            const dir =
+              side < 0 && a < width + q.size && m.width - b > width + q.size
+                ? 1
+                : side > 0 && m.width - b < width + q.size && a > width + q.size
+                  ? -1
+                  : side
+            const center = (dir < 0 ? a : b) + dir * (width * 0.5 + q.size * 1.75)
+            const x = Math.min(m.width - width / 2 - 2, Math.max(width / 2 + 2, center))
+            return { ...row, dx: mapRound(x - q.x), dy: mapRound(meanY - q.y) }
+          }
+        }
+      }
+      const sign = q.x > m.width / 2 ? -1 : 1
+      const dx = mapRound(sign * (width / 2 + 1.55 * q.size))
+      return { ...row, dx, dy: mode === 'elbow' ? mapRound((q.y > m.height / 2 ? -1 : 1) * q.size * 1.5) : 0 }
+    }),
+  )
+}
+export function branches(s: Studio, id: string) {
+  const path = s.paths.find((p) => p.id === id)?.d
+  return path ? landings(path).length : 0
+}
+export function RegionLeaders({ s }: { s: Studio }) {
+  const { m, regions: ids } = s
+  const row = s.byId.get(ids[0])?.row
+  if (!ids.length || s.points.length || !row || row.card) return null
+  const count = ids.length === 1 ? branches(s, ids[0]) : 6
+  const current = row.leaderStyle ?? 'straight'
+  const mode = ids.every((id) => (s.byId.get(id)?.row.leaderStyle ?? 'straight') === current) ? current : undefined
+  return (
+    <>
+      <div className="ms-row">
+        {(
+          [
+            ['straight', '직선', MoveUpRight],
+            ['elbow', '꺾은선', CornerUpRight],
+            ['fork', '갈래', GitFork],
+          ] as const
+        ).map(([key, name, Icon]) => (
+          <button
+            type="button"
+            className="ms-field"
+            key={key}
+            aria-label={name + ' 지시선'}
+            aria-pressed={mode === key}
+            disabled={key === 'fork' && count < 2}
+            title={
+              key === 'fork'
+                ? count < 2
+                  ? '떨어진 구역이 보일 때 사용할 수 있습니다'
+                  : '떨어진 구역에 하나의 기호를 연결합니다'
+                : name + ' 지시선'
+            }
+            onClick={() => setLeader(s, key)}
+          >
+            <Icon />
+            {name}
+          </button>
+        ))}
+      </div>
+      {mode === 'fork' && (
+        <div className="ms-row">
+          <select
+            aria-label="지시선 갈래 수"
+            value={Math.min(Math.max(2, count), row.leaderCount ?? 2)}
+            disabled={count < 3}
+            onChange={(e) => {
+              const n = +e.target.value
+              s.change(changeLabels(m, ids, () => ({ leaderCount: n })))
+            }}
+          >
+            {Array.from({ length: Math.max(1, count - 1) }, (_, k) => (
+              <option key={k} value={k + 2}>
+                큰 구역 {k + 2}곳
+              </option>
+            ))}
+          </select>
+          <small>{count < 2 ? '도곽 안에 한 곳만 보입니다.' : '떨어진 구역을 함께 가리킵니다.'}</small>
+        </div>
+      )}
+      {(mode === 'fork' || mode === 'elbow') && <small>파란 연결점을 끌어 위치 조절 · Shift ¼씩 · Alt 자동</small>}
+    </>
+  )
+}
+
+export function LeaderGrip({
+  angle = 0,
+  studio = false,
+  fork = false,
+}: {
+  angle?: number
+  studio?: boolean
+  fork?: boolean
+}) {
+  return (
+    <g transform={'rotate(' + angle + ')'}>
+      <circle className={studio ? undefined : 'handle-target'} r={10} fill="transparent" pointerEvents="all" />
+      <g pointerEvents="none" stroke="#0d99ff" strokeWidth={1.5} fill="none" strokeLinecap="round">
+        <path d={fork ? 'M-9 0H0L7-5M0 0L7 5' : 'M-9 0H0L6-6'} />
+        <circle r={3.6} fill="white" />
+      </g>
+    </g>
+  )
+}

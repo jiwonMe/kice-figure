@@ -76971,6 +76971,22 @@
                 "type": "number",
                 "exclusiveMinimum": 0
               },
+              "leaderStyle": {
+                "enum": [
+                  "straight",
+                  "elbow",
+                  "fork"
+                ]
+              },
+              "leaderCount": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 6
+              },
+              "leaderRun": {
+                "type": "number",
+                "minimum": 0
+              },
               "radius": {
                 "type": "number",
                 "minimum": 0
@@ -77860,6 +77876,22 @@
               "leaderWidth": {
                 "type": "number",
                 "exclusiveMinimum": 0
+              },
+              "leaderStyle": {
+                "enum": [
+                  "straight",
+                  "elbow",
+                  "fork"
+                ]
+              },
+              "leaderCount": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 6
+              },
+              "leaderRun": {
+                "type": "number",
+                "minimum": 0
               },
               "radius": {
                 "type": "number",
