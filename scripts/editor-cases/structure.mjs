@@ -1,6 +1,91 @@
 import assert from "node:assert/strict";
 
 export default {
+  async trajectory({page, get, drag, h, wait, shot, pick, fresh, insert}) {
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const pos = async (x, y) => {
+      await page.mouse.move(b.x + x, b.y + y);
+    };
+    const press = async (x, y) => {
+      await page.mouse.click(b.x + x, b.y + y);
+      await wait();
+    };
+    const btn = (name) => page.getByRole("button", {name, exact: true});
+    const put = async (name, x, y) => {
+      await btn(name + " 놓기").click();
+      await pos(x, y);
+      await press(x, y);
+    };
+    await page.keyboard.press("Shift+k");
+    await pos(106, 292);
+    await page.mouse.down();
+    await pos(574, 292);
+    await page.mouse.up();
+    await wait();
+    const orig = await get();
+    assert.equal(orig.type, "trajectory");
+    assert(!orig.points);
+    await shot("motion-initial");
+    await put("공", 106, 292);
+    await put("점선 원", 574, 292);
+    await btn("최고점").click();
+    await wait();
+    const start = await get();
+    assert.equal(start.points.length, 3);
+    assert.equal(start.points[2].at, "peak");
+    await btn("속도 놓기").click();
+    await page.keyboard.down("Shift");
+    await press(574, 292);
+    await page.keyboard.up("Shift");
+    assert((await get()).points[1].vector.length < 0);
+    await drag(h("A 경로 높이"), -4, -40);
+    const raised = await get();
+    assert(raised.arcs[0].rise > orig.arcs[0].rise + 32);
+    assert.equal(raised.points[2].at, "peak");
+    await shot("motion-velocity");
+    const before = raised.points[1].vector.length;
+    await drag(h("위치 2 속도"), -16, -27);
+    assert((await get()).points[1].vector.length < before - 12);
+    await page.keyboard.down("Control");
+    await drag(h("위치 2 속도"), 63, -5);
+    await page.keyboard.up("Control");
+    assert(Number.isFinite((await get()).points[1].vector.angle));
+    await drag(h("위치 3 시각"), 70, 15);
+    const later = await get();
+    assert(later.points[2].at > 0.56 && later.points[2].at < 0.75);
+    await page.keyboard.down("Control");
+    await drag(h("A 경로 높이"), 67, 18);
+    await page.keyboard.up("Control");
+    assert((await get()).arcs[0].sway > 50);
+    await btn("같은 시간 간격으로 5등분").click();
+    await wait();
+    assert.equal((await get()).points.length, 7);
+    await btn("같은 양 끝으로 복제").click();
+    await wait();
+    const pair = await get();
+    assert.equal(pair.arcs.length, 2);
+    await pick("경로 모양", "levelStart");
+    await shot("motion-junction");
+    await drag(h("P1 경로 끝점"), -46, -71);
+    const moved = await get();
+    assert.deepEqual(moved.arcs[0].end, moved.arcs[1].end);
+    assert(moved.arcs[0].end.y < -50);
+    await page.keyboard.down("Control");
+    await drag(h("P1 경로 끝점"), 45, 90);
+    await page.keyboard.up("Control");
+    const apart = await get();
+    assert.notDeepEqual(apart.arcs[0].end, apart.arcs[1].end);
+    await fresh();
+    await insert("포물선과 운동 경로");
+    const t = await page.locator(".drawing text[data-label-index]").filter({hasText: "P"}).first().boundingBox();
+    await page.mouse.dblclick(t.x + t.width / 2, t.y + t.height / 2);
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    await edit.fill("최고점");
+    await edit.press("Enter");
+    await wait();
+    assert.equal((await get()).points[1].label.text, "최고점");
+    await shot("motion-peak");
+  },
   async pathTools({page, wait, json, h, drag, shot}) {
     const b = await page.locator(".drawing>svg").boundingBox();
     const click = (x, y) => page.mouse.click(b.x + x, b.y + y);

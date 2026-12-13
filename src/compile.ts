@@ -1,3 +1,4 @@
+import {trajectory} from "./trajectory.js";
 import {numberLine} from "./number-line.js";
 import {columnChart} from "./column.js";
 import {inclineTrack} from "./incline.js";
@@ -332,6 +333,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(columnChart(mark), mark);
     } else if (mark.type === "numberLine") {
       emit(numberLine(mark), mark);
+    } else if (mark.type === "trajectory") {
+      emit(trajectory(mark), mark);
     } else if (mark.type === "inclineTrack") {
       emit(inclineTrack(mark), mark);
     } else if (mark.type === "vesselSystem") {

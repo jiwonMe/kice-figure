@@ -1,3 +1,5 @@
+import { TrajectoryControls } from './TrajectoryControls'
+import type { TrajectoryMark } from '../src/trajectory-types'
 import { ArtboardOptions, type FitPage } from './Artboard'
 import { printPage } from '../src/artboard'
 import { NumberLineControls } from './NumberLineControls'
@@ -630,6 +632,8 @@ function Controls({
     return <ColumnControls mark={m as ColumnChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'numberLine')
     return <NumberLineControls mark={m as NumberLineMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'trajectory')
+    return <TrajectoryControls mark={m as TrajectoryMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'inclineTrack')
     return <InclineControls mark={m as InclineTrackMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'fieldDiagram')

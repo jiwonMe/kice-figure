@@ -1,0 +1,52 @@
+import type {DiagramPoint, DiagramAnnotation} from "./diagram-types.js";
+import type {OffsetLabel} from "./diagram-label.js";
+/** A constant-acceleration path over one normalized time interval. */
+export interface TrajectoryArc {
+  id: string;
+  start: DiagramPoint;
+  end: DiagramPoint;
+  /** Height above the chord at half time, positive upwards on the page. */
+  rise: number;
+  /** Horizontal offset from the chord at half time, positive rightwards. */
+  sway?: number;
+  /** A constraint recomputes the rise when an endpoint is moved. */
+  mode?: "free" | "levelStart" | "levelEnd" | "straight";
+  line?: "dashed" | "solid" | "hidden";
+  dash?: number[];
+  stroke?: string;
+  strokeWidth?: number;
+}
+export interface TrajectoryVector {
+  /** Signed length along the tangent. Negative values point backwards. */
+  length: number;
+  gap?: number;
+  /** Absolute angle in degrees counterclockwise from the horizontal. Omit to follow the tangent. */
+  angle?: number;
+  strokeWidth?: number;
+  headLength?: number;
+  headWidth?: number;
+  label?: OffsetLabel;
+}
+export type TrajectorySymbol = "dot" | "ball" | "outline" | "ghost" | "none";
+export interface TrajectoryPoint {
+  arc: string;
+  /** Fraction of the elapsed time on this path. A peak follows the highest point. */
+  at: number | "peak";
+  kind?: TrajectorySymbol;
+  radius?: number;
+  strokeWidth?: number;
+  fill?: string;
+  dash?: number[];
+  center?: number;
+  label?: OffsetLabel;
+  vector?: TrajectoryVector;
+}
+export interface TrajectoryMark extends DiagramPoint {
+  type: "trajectory";
+  name?: string;
+  arcs: TrajectoryArc[];
+  points?: TrajectoryPoint[];
+  fontSize?: number;
+  strokeWidth?: number;
+  annotations?: DiagramAnnotation[];
+}

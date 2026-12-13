@@ -1,0 +1,81 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {compileFigure, renderSVG} from "../src/index.js";
+import {trajectoryArc, trajectoryLayout, snapTime} from "../src/trajectory-geometry.js";
+import {
+  draftTrajectory,
+  makeTrajectory,
+  sampleTimes,
+  addArc,
+  addTimePoint,
+  moveArcEndpoint,
+  removeTrajectoryPart,
+  trajectorySheet,
+} from "../src/trajectory-edit.js";
+import type {TrajectoryMark} from "../src/trajectory-types.js";
+const curve = () => draftTrajectory(70, 243, 320, -50, 23, 1.15);
+test("quadratic path passes through its midpoint with constant second differences and a horizontal tangent at the peak", () => {
+  const {
+    curves: [c],
+  } = trajectoryLayout(curve());
+  assert.deepEqual(c.at(0.5), c.middle);
+  assert.deepEqual(c.at(1), c.b);
+  assert(Math.abs(c.angle(c.peak)) < 1e-8);
+  const v = c.at(0.25),
+    u = c.at(0.75);
+  assert(Math.abs(c.a.y - 2 * v.y + c.middle.y - (c.middle.y - 2 * u.y + c.b.y)) < 1e-9);
+  assert.equal(snapTime(c, c.at(c.peak), 1), "peak");
+  assert.equal(snapTime(c, c.at(0.422), 1, false, true), 0.422);
+  for (const mode of ["levelStart", "levelEnd"] as const)
+    assert(Math.abs(trajectoryArc({...c.arc, mode}).angle(mode === "levelStart" ? 0 : 1)) < 1e-8);
+});
+test("dragging a point follows the nearest branch, including sideways and reversed paths", () => {
+  const a = curve().arcs[0];
+  for (const opts of [
+    {sway: 210, rise: -5},
+    {sway: -80, rise: 251},
+    {start: a.end, end: a.start},
+    {end: {x: 0, y: 86}, sway: 68},
+  ]) {
+    const c = trajectoryArc({...a, ...opts});
+    for (const t of [0.001, 0.08, 0.36, 0.68, 0.81, 0.999]) assert(Math.abs(c.closest(c.at(t)).t - t) < 1e-5);
+  }
+});
+test("shared endpoints, vectors and apex labels follow reshaping and can be detached", () => {
+  const m = makeTrajectory(250, 200),
+    a = m.arcs[0];
+  const {key, mark} = addArc(m, {...a, start: a.end, end: {x: 420, y: 84}, rise: 53, mode: "levelStart"});
+  const next = moveArcEndpoint(mark, 0, "end", {x: 240, y: 90});
+  assert.deepEqual(next.arcs[0].end, next.arcs[1].start);
+  const {points} = trajectoryLayout(next);
+  assert.equal(points[1].time, points[1].curve.peak);
+  assert.equal(points[0].arrow!.angle, points[0].curve.angle(0));
+  assert.deepEqual(moveArcEndpoint(mark, 0, "end", {x: 91, y: 5}, true).arcs[1], mark.arcs[1]);
+  const aug = addTimePoint(next, next.arcs[1].id, 0.3, "vector", true);
+  assert(aug.mark.points[3].vector!.length < 0);
+  assert.deepEqual(removeTrajectoryPart(aug.mark, key).points, mark.points);
+});
+test("equal time samples do not overwrite a named position and a pasted grid stays atomic", () => {
+  const m = curve();
+  const n = addTimePoint(m, "A", 0.25, "ball");
+  const r = sampleTimes(n.mark, "A", 4);
+  assert.equal(r.points.length, 5);
+  assert.equal(r.points[0].kind, "ball");
+  const grid = trajectorySheet(r, ["marks", 0]);
+  assert.throws(() =>
+    grid.write({row: 0, col: 0}, [
+      ["A", "33"],
+      ["A", "102"],
+    ]),
+  );
+  assert.equal(r.points[0].at, 0.25);
+  const result = grid.write({row: 0, col: 0}, [["A", "최고점", "P", "-21", "v_1"]])[0][1] as TrajectoryMark;
+  assert.equal(result.points![0].at, "peak");
+  assert.equal(result.points![0].vector!.label!.text, "v_1");
+});
+test("a trajectory compiles to native vector marks, including the previous position and tangent arrow", async () => {
+  const m = makeTrajectory(225, 112);
+  const svg = await renderSVG(compileFigure({figureVersion: 1, page: {width: 470, height: 240}, marks: [m]}));
+  assert.match(svg, /stroke-dasharray/);
+  assert(!svg.includes("<image"));
+});

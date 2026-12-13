@@ -2,9 +2,11 @@ import { tableDefaults, draftTable } from '../src/table-compose'
 import { draftNumberLine, lineDefaults, scaleTool } from '../src/number-line-edit'
 import { columnDefaults, draftColumns } from '../src/column-edit'
 import { verticalDraft } from '../src/vertical-text'
+import { draftTrajectory } from '../src/trajectory-edit'
 import { draftIncline } from '../src/incline-edit'
 import {
   Table2,
+  Spline,
   Mountain,
   createLucideIcon,
   Circle,
@@ -103,6 +105,12 @@ export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
   formula: ['수식', Sigma, 'M', '수식을 놓을 곳을 클릭하고 기호를 입력하세요.'],
   textBox: ['텍스트 상자', RectangleEllipsis, '', '대각선으로 드래그해 상자를 그리고 내용을 입력하세요.'],
   callout: ['말풍선', MessageSquare, 'B', '상자 크기를 드래그해 정하고 꼬리 끝을 옮기세요.'],
+  motionArc: [
+    '포물선',
+    Spline,
+    '⇧K',
+    '시작점에서 끝점까지 드래그한 뒤, 가운데 손잡이로 높이를 조절하세요. Shift 방향 고정',
+  ],
   slope: [
     '빗면 경로',
     Mountain,
@@ -166,7 +174,17 @@ export const families: { name: string; tools: Tool[] }[] = [
   { name: '텍스트와 수식', tools: ['text', 'verticalText', 'formula', 'fraction', 'textBox', 'callout'] },
   {
     name: '그래프',
-    tools: ['plotAxes', 'plotColumns', 'tableGrid', 'plotPlane', 'plotFrame', 'ruler', 'powerRuler', 'slope'],
+    tools: [
+      'plotAxes',
+      'plotColumns',
+      'tableGrid',
+      'plotPlane',
+      'plotFrame',
+      'ruler',
+      'powerRuler',
+      'slope',
+      'motionArc',
+    ],
   },
   { name: '순서도', tools: ['flowBox', 'flowDecision', 'flowOval', 'flowStart', 'flowText'] },
   { name: '회로', tools: ['wire'] },
@@ -272,6 +290,7 @@ export function makeDrawing(
     }
   }
   if (tool === 'verticalText') return verticalDraft(x, y, style.fontSize, dy, style.verticalParens, style.stroke)
+  if (tool === 'motionArc') return draftTrajectory(x, y, dx, dy, style.fontSize, style.strokeWidth, style.stroke)
   if (tool === 'slope') return draftIncline(x, y, dx, dy, style.fontSize, style.strokeWidth)
   if (tool === 'tableGrid') return draftTable(x, y, dx, dy, style, shift, alt)
   if (scaleTool(tool)) return draftNumberLine(tool, x, y, dx, dy, style.fontSize, style.strokeWidth, style, alt)

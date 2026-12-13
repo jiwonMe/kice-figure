@@ -2,6 +2,7 @@ import {resolveParts,type PartPick} from './selection'
 import {northPath} from '../src/diagram-vector'
 import {FractionGrip} from './FractionGrip'
 import {VerticalGrip} from './VerticalGrip'
+import {TrajectoryGrip} from './TrajectoryGrip'
 import {NumberLineGrip} from './NumberLineGrip'
 import {ColumnGrip} from './ColumnGrip'
 import {StrokeGrip} from './StrokeGrip'
@@ -82,6 +83,12 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     }
     case 'ratioGrip':return <FractionGrip {...{shape,z}}/>
     case 'typeSpacing':return <VerticalGrip {...{shape,z}}/>
+    case 'timeArc':
+    case 'timeEnd':
+    case 'timeHeight':
+    case 'timeSample':
+    case 'timeRadius':
+    case 'timeVector':return <TrajectoryGrip {...{shape,z}}/>
     case 'rulerSpine':
     case 'rulerTip':
     case 'rulerMark':
@@ -592,6 +599,12 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'boxRound':return '모서리 반지름 · 대각선으로 드래그'
     case 'ratioGrip':return label+(shape.mode==='space'?' · Shift 위아래 같게':shape.mode==='padding'?' · Shift 기본 여백':' · 상하로 끌기')
     case 'typeSpacing':return label+' · 끌어서 조절 · Shift 기본 간격'
+    case 'timeArc':return label+' · Alt 전체 이동'
+    case 'timeEnd':return label+' · Ctrl/⌘ 연결 분리 · Shift 방향 고정'
+    case 'timeHeight':return label+' · Ctrl/⌘ 좌우로 휘기'
+    case 'timeSample':return label+' · 경로를 따라 이동 · Shift 10%씩'
+    case 'timeVector':return label+' · 반대쪽으로 끌어 방향 반전 · Ctrl/⌘ 각도 변경'
+    case 'timeRadius':return label+' · '+formatSize(shape.value)
     case 'rulerSpine':return label
     case 'rulerTip':return label+' · Shift 중심 고정'
     case 'rulerMark':return label+' · '+formatSize(shape.value)+' · Ctrl/⌘ 자유 이동'
@@ -857,6 +870,12 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'columnGroup':
     case 'columnBreak':return formatSize(s.value*100)+'%'
     case 'columnLegend':return xy
+    case 'timeArc':
+    case 'timeEnd':return xy
+    case 'timeHeight':return '높이 '+formatSize(s.rise)+' · 가로 '+formatSize(s.sway)
+    case 'timeVector':return formatSize(Math.abs(s.length))+' · '+degree(s.angle)
+    case 'timeSample':return (s.peak?'최고점 · ':'')+formatSize(s.time*100)+'%'
+    case 'timeRadius':return 'R '+formatSize(s.value)
     case 'rulerSpine':
     case 'rangeLink':return xy
     case 'rangeBand':return '거리 '+formatSize(s.offset)

@@ -1,5 +1,6 @@
 import { PathBar } from './PathTools'
 import { planPiece, PieceDrop, type DropPlan } from './PieceDrop'
+import { useTrajectory } from './useTrajectory'
 import { useInclineTool } from './useInclineTool'
 import { useColumnInk } from './useColumnInk'
 import { useNumberLine } from './useNumberLine'
@@ -310,7 +311,8 @@ export function Stage({
   const graph = usePlotInk({ ...inkContext, selected: t.plotPoints, format: t.formatPoints })
   const incline = useInclineTool({ ...inkContext, focusPart })
   const columns = useColumnInk({ ...inkContext, focusPart, select })
-  const plot = ruler.bar ? ruler : columns.bar ? columns : incline.bar ? incline : graph
+  const motion = useTrajectory({ ...inkContext, focusPart })
+  const plot = motion.bar ? motion : ruler.bar ? ruler : columns.bar ? columns : incline.bar ? incline : graph
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return
     cancelGesture()

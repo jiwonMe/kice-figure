@@ -170,6 +170,7 @@ export type GuideTool = import('../src/guide-edit').GuideTool
 export type DrawTool =
   | import('../src/number-line-edit').ScaleTool
   | import('../src/column-edit').ColumnTool
+  | 'motionArc'
   | 'slope'
   | 'tableGrid'
   | 'verticalText'

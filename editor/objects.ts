@@ -1,3 +1,4 @@
+import {makeTrajectory} from '../src/trajectory-edit'
 import {makeNumberLine} from '../src/number-line-edit'
 import {makeColumn} from '../src/column-edit'
 import {isPiece,makePiece,type Piece} from '../src/piece-compose'
@@ -376,6 +377,8 @@ export function createObject(
       return makeColumn(cx,cy,unit)
     case 'numberLine':
       return makeNumberLine(cx,cy,unit)
+    case 'trajectory':
+      return makeTrajectory(cx,cy,unit)
     case 'inclineTrack':
       return makeIncline(cx,cy,unit)
     case 'fieldDiagram':

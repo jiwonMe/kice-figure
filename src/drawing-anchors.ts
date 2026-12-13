@@ -1,3 +1,4 @@
+import {trajectoryLayout} from "./trajectory-geometry.js";
 import {numberLineLayout} from "./number-line-geometry.js";
 import type {FigureMark} from "./types.js";
 import type {DiagramPoint as Point} from "./diagram-types.js";
@@ -36,6 +37,19 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       line({x: 0, y: 0}, end);
       for (const t of points) point(t.center, t.label?.text ?? String(t.point.at));
       for (const s of spans) line(s.a, s.b);
+      break;
+    }
+    case "trajectory": {
+      const {curves, points} = trajectoryLayout(m);
+      for (const c of curves) {
+        point(c.a, "운동 시작점");
+        point(c.b, "운동 끝점");
+        if (c.peak > 0 && c.peak < 1) point(c.at(c.peak), "경로 최고점");
+      }
+      for (const q of points) {
+        point(q.anchor, "물체 중심");
+        if (q.arrow) point(q.arrow.tip, "속도 화살표 끝");
+      }
       break;
     }
     case "inclineTrack": {

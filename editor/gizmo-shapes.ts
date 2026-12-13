@@ -306,7 +306,15 @@ export type ColumnShape =
   | {kind:'columnLegend';width:number;height:number}
 export type TypeGrip={kind:'typeSpacing';mode:'size'|'word'|'leading'|'unit';value:number;stem:number;span?:number}
 export type RatioGrip={kind:'ratioGrip';mode:'ink'|'space'|'padding';value:number;span:number;sign:number;offset:number}
+export type TrajectoryShape=
+  | {kind:'timeArc';x:number;y:number;d:string}
+  | {kind:'timeEnd';angle:number;first:boolean;radius:number}
+  | {kind:'timeHeight';rise:number;sway:number;radius:number}
+  | {kind:'timeSample';time:number;angle:number;radius:number;peak:boolean}
+  | {kind:'timeRadius';value:number}
+  | {kind:'timeVector';angle:number;length:number;auto:boolean}
 export type GizmoShape =
+  | TrajectoryShape
   | RatioGrip
   | TypeGrip
   | RulerShape

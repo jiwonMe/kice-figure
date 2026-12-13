@@ -1,0 +1,252 @@
+import { useEffect, useMemo, useState, type PointerEvent } from 'react'
+import { ArrowUpRight, Check, Circle, CircleDashed, CircleDot, Dot, Spline, Waypoints } from 'lucide-react'
+import {
+  addArc,
+  addTimePoint,
+  draftTrajectory,
+  sampleTimes,
+  trajectoryPart,
+  type TrajectoryPlacement,
+} from '../src/trajectory-edit'
+import { trajectoryLayout, trajectoryArc, snapTime } from '../src/trajectory-geometry'
+import type { TrajectoryMark as Mark, TrajectoryPoint } from '../src/trajectory-types'
+import type { DiagramPoint as Point } from '../src/diagram-types'
+import { Badge } from './GripPrimitives'
+import { useLayerOrigin } from './useLayerOrigin'
+import { node, round, type Document } from './model'
+
+type Press = PointerEvent<HTMLDivElement>
+type Mode = TrajectoryPlacement | 'arc'
+const modes = [
+  ['arc', '경로', Spline],
+  ['ball', '공', CircleDot],
+  ['outline', '빈 원', Circle],
+  ['ghost', '점선 원', CircleDashed],
+  ['dot', '위치점', Dot],
+  ['vector', '속도', ArrowUpRight],
+] as const
+type Props = {
+  doc: Document
+  id: string
+  z: number
+  svg: SVGSVGElement
+  enabled: boolean
+  focusPart?: string
+  editPart: (part: string, m: Mark) => void
+}
+type Ghost = {
+  at: Point
+  hint: string
+  path?: string
+  vector?: { x: number; y: number; angle: number }
+  r?: number
+  apply?: () => void
+}
+const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
+export function useTrajectory({ doc, id, z, svg, enabled, focusPart, editPart }: Props) {
+  const raw = enabled && id ? node(doc, id) : undefined
+  const m = raw?.type === 'trajectory' ? (raw as Mark) : undefined
+  const origin = useLayerOrigin(m, id, svg, z)
+  const data = useMemo(() => m && trajectoryLayout(m), [m])
+  const [mode, choose] = useState<Mode>()
+  const [ghost, preview] = useState<Ghost>()
+  const leave = () => preview(undefined)
+  const finish = () => {
+    leave()
+    choose(undefined)
+  }
+  const active = !!mode && !!m
+  const selected = focusPart && m ? trajectoryPart(m, focusPart)?.i : undefined
+  const curve = data?.curves[selected ?? 0]
+  useEffect(finish, [id])
+  useEffect(() => {
+    if (!active) return
+    const key = (e: KeyboardEvent) => {
+      if (
+        e.defaultPrevented ||
+        e.isComposing ||
+        (e.target as Element).closest('textarea,input,select,[contenteditable=true],[role=dialog],[role=menu]')
+      )
+        return
+      if (e.key === 'Escape' || e.key === 'Enter') {
+        finish()
+        e.preventDefault()
+        e.stopImmediatePropagation()
+      }
+    }
+    window.addEventListener('keydown', key, true)
+    return () => window.removeEventListener('keydown', key, true)
+  }, [active])
+  const local = (e: Press) => {
+    const b = svg.getBoundingClientRect()
+    return { x: round((e.clientX - b.left) / z - origin!.x), y: round((e.clientY - b.top) / z - origin!.y) }
+  }
+  function plan(e: Press, start?: Point): Ghost | undefined {
+    if (!m || !origin || !data || !mode) return
+    const p = local(e),
+      free = e.ctrlKey || e.metaKey
+    const { curves, points, fs, sw } = data
+    if (mode === 'arc') {
+      const next = curves.flatMap((c) => [c.a, c.b]).find((k) => !free && distance(k, p) * z <= 9) ?? p
+      if (!start) return { at: next, hint: '시작점에서 끝점까지 끌기' }
+      const dx = next.x - start.x,
+        dy = e.shiftKey ? 0 : next.y - start.y
+      if (Math.hypot(dx, dy) * z < 4) return { at: start, hint: '끝점까지 끌기' }
+      const arc = draftTrajectory(start.x, start.y, dx, dy, fs, sw).arcs[0]
+      const placed = { ...arc, start, end: { x: start.x + dx, y: start.y + dy } }
+      return {
+        at: placed.end,
+        path: trajectoryArc(placed).path,
+        hint: '경로 추가',
+        apply: () => {
+          const result = addArc(m, placed)
+          editPart(result.key, result.mark)
+          finish()
+        },
+      }
+    }
+    const c = curves
+      .map((c) => ({ c, d: c.closest(p).distance }))
+      .sort((a, b) => a.d - b.d || (a.c === curve ? -1 : b.c === curve ? 1 : 0))[0]
+    if (c.d * z > Math.max(42, fs * z * 1.4)) return { at: p, hint: '경로 가까이에 놓으세요.' }
+    const path = c.c
+    const target = points
+      .filter((pt) => pt.curve === path && distance(p, pt.anchor) * z < Math.max(10, pt.radius * z + 4))
+      .sort((a, b) => distance(a.anchor, p) - distance(b.anchor, p))[0]
+    const t: TrajectoryPoint['at'] =
+      !free && target ? target.p.at : snapTime(path, p, z, mode !== 'vector' && e.shiftKey, free)
+    const u = t === 'peak' ? path.peak : t
+    const backwards = mode === 'vector' && e.shiftKey
+    const result = addTimePoint(m, path.arc.id, t, mode, backwards)
+    const i = Number(result.key.split(':')[1])
+    const { anchor, arrow, radius } = trajectoryLayout(result.mark).points[i]
+    return {
+      at: anchor,
+      path: path.path,
+      r: radius,
+      hint:
+        path.arc.id +
+        ' · ' +
+        (t === 'peak' ? '최고점 · ' : '') +
+        +(u * 100).toFixed(2) +
+        '%' +
+        (backwards ? ' · 반대 방향' : ''),
+      vector: mode === 'vector' && arrow ? { ...arrow.tip, angle: arrow.angle } : undefined,
+      apply: () => {
+        editPart(result.key, result.mark)
+        if (!e.altKey) finish()
+      },
+    }
+  }
+  function track(e: Press) {
+    preview(plan(e))
+  }
+  function start(e: Press) {
+    const q = plan(e)
+    if (!q) return
+    const draft = (e: Press) => plan(e, q.at)
+    return {
+      x: e.clientX,
+      y: e.clientY,
+      cancel: leave,
+      move: (_: number, __: number, ev: Press) => preview(draft(ev)),
+      finish: (_: number, __: number, ev: Press) => {
+        const next = draft(ev)
+        leave()
+        next?.apply?.()
+      },
+    }
+  }
+  const bar = m && curve && (
+    <div
+      className="float plot-ink trajectory-ink"
+      role="group"
+      aria-label="운동 경로 도구"
+      onPointerDown={(e) => e.stopPropagation()}
+    >
+      <div className="plot-ink-row">
+        {modes.map(([k, name, Icon]) => (
+          <button
+            key={k}
+            aria-label={name + ' 놓기'}
+            title={name + ' 놓기'}
+            aria-pressed={mode === k}
+            onClick={() => {
+              leave()
+              choose(k === mode ? undefined : k)
+            }}
+          >
+            <Icon />
+            <span>{name}</span>
+          </button>
+        ))}
+        <button
+          aria-label="같은 시간 간격으로 5등분"
+          title="선택한 경로를 같은 시간 간격으로 5등분"
+          onClick={() => {
+            finish()
+            editPart('arcs:' + curve.arc.id, sampleTimes(m, curve.arc.id, 5))
+          }}
+        >
+          <Waypoints />
+          <span>5등분</span>
+        </button>
+        {mode && (
+          <button className="plot-submit" title="배치 마치기" aria-label="운동 경로 배치 완료" onClick={finish}>
+            <Check />
+          </button>
+        )}
+      </div>
+      {mode && (
+        <div className="plot-ink-row plot-style">
+          <small>
+            {mode === 'arc'
+              ? '양 끝을 드래그 · Shift 수평 · Ctrl/⌘ 자유 배치'
+              : (mode === 'vector' ? '속도를 표시할 위치 클릭 · Shift 반대 방향' : '경로 위 클릭 · Shift 10등분') +
+                ' · Alt 연속 배치 · 우클릭 완료'}
+          </small>
+        </div>
+      )}
+    </div>
+  )
+  const a = ghost?.vector
+  const guides = active && origin && ghost && (
+    <g className="plot-ink-guide" pointerEvents="none">
+      <g
+        transform={`translate(${origin.x * z} ${origin.y * z}) scale(${z})`}
+        fill="none"
+        stroke="#0d99ff"
+        strokeWidth={1.6 / z}
+      >
+        {ghost.path && <path d={ghost.path} opacity={mode === 'arc' ? 1 : 0.5} />}
+        {!!ghost.r && (
+          <circle
+            cx={ghost.at.x}
+            cy={ghost.at.y}
+            r={ghost.r}
+            strokeDasharray={mode === 'ghost' ? '3 2' : undefined}
+            fill={mode === 'ball' || mode === 'dot' ? '#0d99ff38' : 'white'}
+          />
+        )}
+        {a && (
+          <>
+            <line x1={ghost.at.x} y1={ghost.at.y} x2={a.x} y2={a.y} />
+            <path
+              transform={`translate(${a.x} ${a.y}) rotate(${-a.angle}) scale(${1 / z})`}
+              d="M-9,-4L0,0L-9,4Z"
+              fill="#0d99ff"
+              stroke="none"
+            />
+          </>
+        )}
+        <circle cx={ghost.at.x} cy={ghost.at.y} r={3.5 / z} fill="#0d99ff" />
+      </g>
+      <Badge
+        x={(origin.x + ghost.at.x) * z}
+        y={(origin.y + ghost.at.y) * z - 29 - (ghost.r ?? 0) * z}
+        text={ghost.hint}
+      />
+    </g>
+  )
+  return { active, bar, start, track, finish, leave, guides }
+}

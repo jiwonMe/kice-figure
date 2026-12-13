@@ -283,7 +283,8 @@ export function useAuthoring({
         : snapToInk({ x: p.x + dx, y: p.y + dy }, bounds.current, [], z, event, pins.current)
       const a = origin.x,
         b = origin.y
-      const line = connectorTool(tool) || ['slope', 'rule', 'dimension', 'angle', 'leader'].includes(tool)
+      const line =
+        connectorTool(tool) || ['slope', 'motionArc', 'rule', 'dimension', 'angle', 'leader'].includes(tool)
       const slope = tool === 'slope' && event.shiftKey
       const theta = (Math.round((Math.atan2(end.y - b, end.x - a) * 12) / Math.PI) * Math.PI) / 12
       const len = Math.hypot(end.x - a, end.y - b)

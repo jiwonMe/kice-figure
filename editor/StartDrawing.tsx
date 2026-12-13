@@ -21,6 +21,8 @@ const shortcuts: [Tool, string][] = [
   ['flowBox', '순서도'],
   ['slope', '빗면'],
   ['wire', '회로'],
+  ['motionArc', '포물선'],
+  ['waveLine', '물결선'],
 ]
 
 export function StartDrawing({

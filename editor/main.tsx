@@ -265,9 +265,11 @@ function App() {
           ? 'shapes:' + mark.shapes[0].id
           : drawn && mark.type === 'columnChart'
             ? 'paint'
-            : drawn && mark.type === 'inclineTrack'
-              ? 'profile'
-              : undefined)
+            : drawn && mark.type === 'trajectory'
+              ? 'arcs:' + mark.arcs[0].id
+              : drawn && mark.type === 'inclineTrack'
+                ? 'profile'
+                : undefined)
     void change({ ...state.doc, marks }, String(marks.length - 1), '', state.hidden, undefined, focus)
     if (
       !drawn ||
@@ -275,6 +277,7 @@ function App() {
       mark.type === 'table' ||
       mark.type === 'numberLine' ||
       mark.type === 'signalPlot' ||
+      mark.type === 'trajectory' ||
       mark.type === 'inclineTrack' ||
       mark.type === 'columnChart' ||
       writingTool(tool)

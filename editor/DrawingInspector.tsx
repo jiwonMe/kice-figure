@@ -258,6 +258,7 @@ export function DrawingInspector({
             <Numeric name="꼭짓점 수" value={style.sides} bounds={[3, 32, 1]} change={(sides) => set({ sides })} />
           )}
           {(tool === 'tableGrid' ||
+            tool === 'motionArc' ||
             tool === 'slope' ||
             axis ||
             ruler ||
@@ -300,6 +301,7 @@ export function DrawingInspector({
           {!axis &&
             !ruler &&
             tool !== 'tableGrid' &&
+            tool !== 'motionArc' &&
             tool !== 'slope' &&
             !writingTool(tool) &&
             toggle('repeat', '이 도구로 계속 그리기')}

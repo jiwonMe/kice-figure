@@ -1,3 +1,4 @@
+import {trajectory} from "./trajectory-schema.js";
 import {numberLine} from "./number-line-schema.js";
 import {columnChart} from "./column-schema.js";
 import {inclineTrack} from "./incline-schema.js";
@@ -93,6 +94,7 @@ const pedigree = object(
 export const scienceDefinitions = {
   columnChart,
   numberLine,
+  trajectory,
   inclineTrack,
   drawingGuide,
   windField,
