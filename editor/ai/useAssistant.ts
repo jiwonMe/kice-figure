@@ -1,3 +1,5 @@
+import { metric } from '../analytics'
+import { aiMedium, usageGroup, type Dimensions } from '../../src/product-events'
 import { parseResult, applyResult } from '../../src/assistant/patch'
 import { useImageSearch } from './useImageSearch'
 import { useImageInputs, type Attachment } from './useImageInputs'
@@ -187,7 +189,11 @@ export function useAssistant({
   function stop() {
     control.current?.abort()
   }
-  function reset(restore = false) {
+  function decision(action: Dimensions<'AI Decision'>['action']) {
+    if (job) metric('AI Decision', { action, medium: aiMedium(!!job.images.length, !!job.context) })
+  }
+  function reset(restore = false, applied = false) {
+    if (!applied && !restore && current) decision('discard')
     stop()
     control.current = undefined
     if (restore && job) type(job.task)
@@ -250,6 +256,26 @@ export function useAssistant({
       attempt: 0,
       before: start ? job?.before : undefined,
     }
+    metric('AI Start', {
+      mode: retry
+        ? 'retry'
+        : start
+          ? 'follow-up'
+          : scoped.length
+            ? 'selection'
+            : input.marks?.length
+              ? 'edit'
+              : 'blank',
+      medium: aiMedium(!!files.images.length, contextual),
+    })
+    let stageOfFailure: Dimensions<'AI Result'>['outcome'] = 'reference'
+    let pass: Dimensions<'AI Invalid'>['phase'] = 'compose'
+    let consumed = 0,
+      passes = 0
+    function resultEvent(outcome: Dimensions<'AI Result'>['outcome']) {
+      metric('AI Result', { channel: initial.channel, outcome })
+      metric('AI Usage', usageGroup(consumed, passes))
+    }
     select(Math.max(0, prior.length - 1))
     update(initial)
     type('')
@@ -270,6 +296,7 @@ export function useAssistant({
       patch({ items: examples, queries: lookup.queries, lookupIssue: lookup.problem })
       const refs = await prepareExamples(examples, signal, sendOriginal ? reference : undefined)
       signal.throwIfAborted()
+      stageOfFailure = 'snapshot'
       patch({ step: 'snapshot', missing: refs.missing.length })
       const before = start ?? (await inspectRender(source.drawing, source.hidden, signal))
       signal.throwIfAborted()
@@ -290,6 +317,7 @@ export function useAssistant({
         return proof
       }
       let hints = ''
+      stageOfFailure = 'unknown'
       const result = await generateFigure({
         task,
         source: input,
@@ -316,6 +344,9 @@ export function useAssistant({
         signal,
         generate: (request, progress) => complete(connection, request, progress, signal),
         progress: ({ stage, characters, review, attempt, tokens }) => {
+          if (stage === 'compose' || stage === 'review' || stage === 'repair') pass = stage
+          if (tokens !== undefined) consumed = tokens
+          passes = attempt
           if (characters !== undefined && Date.now() - tick < 90) return
           tick = Date.now()
           patch({ step: stage, characters, review, attempt, tokens })
@@ -348,10 +379,21 @@ export function useAssistant({
         }
         throw e
       })
+      resultEvent(result.valid ? 'generated' : 'no-change')
       patch({ step: 'finished', characters: undefined, ...result })
     }
     void run()
       .catch((e) => {
+        resultEvent(
+          signal.aborted
+            ? 'cancelled'
+            : e instanceof DraftError
+              ? e.category
+              : e instanceof ProviderError
+                ? e.kind
+                : stageOfFailure,
+        )
+        if (!signal.aborted && e instanceof DraftError) metric('AI Invalid', { cause: e.category, phase: pass })
         if (signal.aborted) patch({ step: 'stopped' })
         else
           patch({
@@ -367,6 +409,7 @@ export function useAssistant({
   }
   function addLocal(version: Option) {
     if (!job || busy || !job.recovery) return
+    decision('local-fix')
     select(job.versions.length)
     inspect(true)
     update({
@@ -382,13 +425,15 @@ export function useAssistant({
   function apply() {
     if (!job || !current || stale || busy) return
     commit(current, job.source)
-    reset()
+    decision('apply')
+    reset(false, true)
     message('변경안을 적용했습니다. 실행 취소로 되돌릴 수 있습니다.')
   }
   async function toTab() {
     if (current && job && !busy) {
       try {
         await separate(current, job.source)
+        decision('new-tab')
       } catch (e) {
         message(e instanceof Error ? e.message : '새 탭을 열 수 없습니다.')
       }

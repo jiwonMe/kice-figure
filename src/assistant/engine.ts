@@ -1,3 +1,4 @@
+import {FigureSchemaError} from "../validate.js";
 import {renamePaths} from "./guide.js";
 import type {FigureSpec} from "../types.js";
 import {markPath} from "../figure-path.js";
@@ -102,6 +103,7 @@ export class DraftError extends Error {
   constructor(
     readonly answer: string,
     readonly reason: string,
+    readonly category: "json" | "patch" | "schema" | "render" = "patch",
   ) {
     super(reason);
   }
@@ -151,12 +153,15 @@ export async function generateFigure<T>(run: Engine<T>) {
     signal.throwIfAborted();
     tokens += (raw.input ?? 0) + (raw.output ?? 0);
     run.progress({...step, stage: "validate", tokens});
+    let category: DraftError["category"] = "json";
     try {
       const reply = parseResult(raw.text);
+      category = "patch";
       if (!visibleChange(reply)) return {attempt, valid, tokens, report: reply.summary || "현재 구성을 유지합니다."};
       const next = applyResult(current, reply, scope, editable, run.create);
       signal.throwIfAborted();
       run.progress({...step, stage: "render", tokens});
+      category = "render";
       const rendered = await run.render(next.doc);
       signal.throwIfAborted();
       const repeated = seen.has(rendered.image);
@@ -173,7 +178,7 @@ export async function generateFigure<T>(run: Engine<T>) {
       if (reply.done || repeated) break;
     } catch (e) {
       signal.throwIfAborted();
-      throw new DraftError(raw.text, message(e));
+      throw new DraftError(raw.text, message(e), e instanceof FigureSchemaError ? "schema" : category);
     }
   }
   return {attempt, valid, tokens, report};

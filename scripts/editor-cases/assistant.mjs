@@ -88,6 +88,69 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async usageAnalytics({page, wait, insert, click, shot}) {
+    const host = "https://kice-figure.vercel.app/";
+    const injected = () => page.locator('script[src*="/_vercel/insights/"]').count();
+    const records = () => page.evaluate(() => window.vaq?.filter(([name]) => name === "event").map(([, v]) => v) ?? []);
+    const current = (event) => page.evaluate((type) => {
+      const hook = window.vaq?.find(([name]) => name === "beforeSend")?.[1];
+      return hook?.({type, url: location.href});
+    }, event);
+    assert.equal(await injected(), 0);
+    const client = await service(page, i => i === 0 ?
+      {patch:[add({preset:"trajectory",set:{mistyped:"secret-value"}})]} :
+      {summary:"private-text",patch:[add(element("비공개 문항"))]});
+    await page.goto(host + "?diagnostic=private#private");
+    await page.locator(".insert-trigger").waitFor();
+    await wait();
+    assert.equal(await injected(), 1);
+    for(const type of ["event","pageview"])assert.equal((await current(type)).url, host);
+    assert.equal(await page.evaluate(()=>window.vaq.filter(([key])=>key==="pageview").length),1);
+    await page.locator(".ai-quick").click();
+    await configure(page,{reviews:0,examples:0,lookup:"off"});
+    await type(page, "비공개 문항 secret-value");
+    await received(page,"error");
+    assert.equal(client.length,1);
+    await button(page,"AI 재요청 1회");
+    await received(page);
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    await wait();
+    for(let i=0;i<2;i++){
+      await button(page,"내보내기");
+      await click("SVG · 보이는 레이어");
+      await wait();
+    }
+    const events = await records();
+    const entries = (key) => events.filter(e=>e.name===key).map(e=>e.data);
+    assert.deepEqual(entries("Document Open"),[{source:"blank"}]);
+    assert.equal(entries("First Edit").length,1);
+    assert.deepEqual(entries("AI Start").map(e=>e.mode),["blank","retry"]);
+    assert.deepEqual(entries("AI Result").map(e=>e.outcome),["schema","generated"]);
+    assert.deepEqual(entries("AI Invalid"),[{phase:"compose",cause:"schema"}]);
+    assert.deepEqual(entries("AI Decision"),[{action:"apply",medium:"text"}]);
+    for(const key of ["First Export","Export Edited"])assert.deepEqual(entries(key),[{source:"blank",format:"svg"}]);
+    assert.doesNotMatch(JSON.stringify(events),/private|secret-value|비공개|vision.test|fixture|vision-1|문항|\/(marks|v1)/);
+    assert.ok(events.every(e=>Object.keys(e.data).length<=2));
+    await button(page,"Figure Studio 메뉴");
+    await click("사용 통계 설정");
+    await wait(250);
+    await shot("analytics-settings");
+    const toggle=page.getByRole("switch",{name:"이 브라우저에서 사용 통계 보내기"});
+    await toggle.click();
+    assert.equal(await current("event"),null);
+    await page.keyboard.press("Escape");
+    await insert("막대그래프");
+    assert.deepEqual(await records(),events);
+    await page.reload();
+    await page.locator(".insert-trigger").waitFor();
+    assert.equal(await injected(),0);
+    await page.evaluate(()=>localStorage.removeItem("kice-figure.analytics.off"));
+    await page.addInitScript(()=>Object.defineProperty(navigator,"globalPrivacyControl",{value:true}));
+    await page.reload();
+    await page.locator(".insert-trigger").waitFor();
+    assert.equal(await injected(),0);
+  },
   async aiLocal({page, wait, shot, json}) {
     const responses = [
       '{"patch":[{"op":"add","path":"/marks/-","value":{"preset":"trajectory","set":{"misstyped":10}}}]}',

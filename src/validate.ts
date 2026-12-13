@@ -16,6 +16,8 @@ function problem(error: ErrorObject): string {
   return (location || "$") + " " + message;
 }
 
+export class FigureSchemaError extends TypeError {}
+
 /** Throws a path-qualified TypeError if the authoring document fails its JSON Schema. */
 export function assertFigureSchema(figure: unknown): FigureSpec {
   validate ??= new Ajv({inlineRefs: false, ownProperties: true, strictTuples: false}).compile<FigureSpec>(schema);
@@ -26,7 +28,7 @@ export function assertFigureSchema(figure: unknown): FigureSpec {
     const specific = errors.filter(e => !["if", "oneOf", "anyOf"].includes(e.keyword));
     const error = specific.reduce((a, b) => b.instancePath.length > a.instancePath.length ? b : a,
       specific[0] ?? errors[0]);
-    throw new TypeError(problem(error));
+    throw new FigureSchemaError(problem(error));
   }
   return figure;
 }

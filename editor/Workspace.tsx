@@ -1,6 +1,8 @@
+import { allowed, allowAnalytics, productionAnalytics, privacySignal } from './analytics'
 import { DocumentName, type DocumentActions } from './RecentDocuments'
 import { useState, type ReactNode } from 'react'
 import {
+  ChartNoAxesColumn,
   ChevronDown,
   Sparkles,
   FileImage,
@@ -148,6 +150,7 @@ export function FileBar({
   undo,
   redo,
 }: FileProps) {
+  const [privacy, settings] = useState(false)
   return (
     <>
       <div className="panel-bar file-bar">
@@ -196,12 +199,19 @@ export function FileBar({
               다시 실행<DropdownMenuShortcut>{mod}⇧Z</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
+            {productionAnalytics && (
+              <DropdownMenuItem onSelect={() => settings(true)}>
+                <ChartNoAxesColumn />
+                사용 통계 설정
+              </DropdownMenuItem>
+            )}
             <DropdownMenuItem onSelect={help}>
               <Keyboard />
               키보드 단축키<DropdownMenuShortcut>?</DropdownMenuShortcut>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+        {privacy && <UsageSettings close={() => settings(false)} />}
         {open && (
           <>
             <div className="spacer" />
@@ -222,6 +232,50 @@ export function FileBar({
     </>
   )
 }
+function UsageSettings({ close }: { close: () => void }) {
+  const [on, show] = useState(allowed)
+  const [issue, warn] = useState(false)
+  const locked = privacySignal()
+  return (
+    <Dialog open onOpenChange={(v) => !v && close()}>
+      <DialogContent className="sm:max-w-sm text-xs leading-relaxed">
+        <DialogTitle>사용 통계 설정</DialogTitle>
+        <DialogDescription className="text-xs leading-relaxed">
+          편집기를 개선하기 위해 Vercel Web Analytics로 방문과 기능 사용을 집계합니다. 기출 유형, 첫 편집까지 걸린
+          시간대, 내보내기 형식, AI 오류 단계와 토큰 사용 구간이 포함됩니다.
+        </DialogDescription>
+        <p>문항과 파일 이름, 이미지, AI 대화 내용, API 키와 로그인 정보는 통계로 보내지 않습니다.</p>
+        <label className="flex items-center justify-between gap-3 rounded-md bg-secondary px-3 py-2.5">
+          이 브라우저에서 사용 통계 보내기
+          <input
+            type="checkbox"
+            role="switch"
+            checked={on}
+            disabled={locked}
+            className="size-4 accent-sky-500"
+            onChange={(e) => {
+              const next = e.currentTarget.checked
+              const saved = allowAnalytics(next)
+              show(saved && next)
+              warn(!saved)
+            }}
+          />
+        </label>
+        {locked && <p>브라우저의 추적 거부 설정에 따라 꺼져 있습니다.</p>}
+        {issue && <p role="alert">설정을 저장할 수 없어 이 창의 통계를 껐습니다.</p>}
+        <a
+          href="https://vercel.com/docs/analytics/privacy-policy"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sky-300 underline"
+        >
+          Vercel이 집계하는 방문 정보 보기
+        </a>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 type OutputProps = {
   preview: boolean
   view: () => void

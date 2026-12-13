@@ -1,4 +1,6 @@
 import { useEffect, useReducer, useRef, useState, type RefObject } from 'react'
+import type { EntryPoint } from '../src/product-events'
+import { workspaceEvent, editorError } from './analytics'
 import { assertFigureSchema } from '../src/validate'
 import type { Document } from './model'
 import type { Selection } from './selection'
@@ -16,6 +18,7 @@ import { caption, type Entry } from './Library'
 export type Frame = Selection & { doc: Document; drawing: Drawing; hidden: Set<string> }
 export const blank: Document = { figureVersion: 1, page: { width: 660, height: 353 }, marks: [] }
 type Seed = {
+  entry?: EntryPoint
   empty?: boolean
   title: string
   frame: Frame
@@ -187,6 +190,10 @@ export function useDocuments() {
   const clipboard = useRef<EditorClipboard | undefined>(undefined)
   const closing = useRef(false)
   const current = deck.open.find((t) => t.id === deck.active)
+  useEffect(() => {
+    if (deck.open.length > 1) workspaceEvent('tabs')
+    if (autosave.problem) editorError('autosave')
+  }, [deck.open.length, autosave.problem])
   const restore = (id = deck.closed[0]?.id) => {
     if (id) dispatch({ type: 'restore', id })
   }
@@ -229,6 +236,8 @@ export function useDocuments() {
         }
         if (!live) return
         const omitted = saved.files.length - tabs.length
+        if (omitted) editorError('restore')
+        if (tabs.some((t) => t.current)) workspaceEvent('restore')
         if (omitted)
           warn('이전 작업 중 ' + omitted + '개를 복원할 수 없습니다. 최근 문서에서 저장 상태를 확인하세요.')
         if (tabs.some((t) => t.current) || tabs.length > 1) autosave.announce(tabs.length)
@@ -259,6 +268,8 @@ export function useDocuments() {
     work((n) => n + 1)
     try {
       const tab = await prepare(title, content, source, resume, preferred)
+      if (!resume && !source)
+        tab.seed.entry = tab.seed.frame.doc.marks?.[0]?.type === 'image' ? 'image' : 'example'
       dispatch({ type: 'insert', tabs: [tab], replaceStart: true })
     } catch (e) {
       if (source?.src.startsWith('blob:')) URL.revokeObjectURL(source.src)
@@ -288,13 +299,20 @@ export function useDocuments() {
         }
       }
       if (tabs.length) dispatch({ type: 'insert', tabs, replaceStart: true })
-      if (failures.length) warn(failures.join('\n'))
+      if (failures.length) {
+        editorError('upload')
+        warn(failures.join('\n'))
+      }
     } finally {
       work((n) => n - 1)
     }
   }
   function addProposal(tab: FileTab, frame: Frame) {
-    dispatch({ type: 'insert', nextTo: tab.id, tabs: [makeTab({ title: tab.title + ' · AI', frame })] })
+    dispatch({
+      type: 'insert',
+      nextTo: tab.id,
+      tabs: [makeTab({ title: tab.title + ' · AI', frame, entry: 'ai' })],
+    })
   }
   async function duplicate(tab: FileTab) {
     try {
@@ -310,7 +328,9 @@ export function useDocuments() {
       dispatch({
         type: 'insert',
         nextTo: tab.id,
-        tabs: [makeTab({ ...seed, title: seed.title + ' 사본', reference, resume: undefined })],
+        tabs: [
+          makeTab({ ...seed, title: seed.title + ' 사본', reference, resume: undefined, entry: 'duplicate' }),
+        ],
       })
     } catch (e) {
       warn(String(e))
@@ -356,7 +376,9 @@ export function useDocuments() {
         files.push(item)
       }
       tabSet.remember({ files, active: files[deck.open.indexOf(current)].id })
+      workspaceEvent('save-set')
     } catch (e) {
+      editorError('save-set')
       warn(String(e))
     } finally {
       work((n) => n - 1)
@@ -383,7 +405,10 @@ export function useDocuments() {
           /* An individual draft can have been removed in another window. */
         }
       }
-      if (tabs.length) dispatch({ type: 'restoreSet', tabs, current: saved.active })
+      if (tabs.length) {
+        dispatch({ type: 'restoreSet', tabs, current: saved.active })
+        workspaceEvent('open-set')
+      }
       const omitted = saved.files.length - tabs.length
       if (omitted) warn('저장된 탭 중 ' + omitted + '개를 열 수 없습니다. 최근 문서에서 저장 상태를 확인하세요.')
     } finally {

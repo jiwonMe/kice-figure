@@ -48,7 +48,12 @@ async function check(name) {
   await context.route("**/*", async (route) => {
     const u = new URL(route.request().url());
     if (u.hostname === "fonts.googleapis.com") return route.fulfill({contentType: "text/css", body: ""});
-    if (u.hostname !== "figure.test") return route.abort();
+    // Simulate the production origin entirely on disk. Never contact the live
+    // application or the analytics service from the browser suite.
+    if (name === "usageAnalytics" && u.origin === "https://kice-figure.vercel.app") {
+      if (u.pathname === "/_vercel/insights/script.js")
+        return route.fulfill({contentType: "text/javascript", body: "/* inspect the SDK queue */"});
+    } else if (u.hostname !== "figure.test") return route.abort();
     const file = path.resolve(
       directory,
       u.pathname === "/" ? "index.html" : decodeURIComponent(u.pathname.slice(1)),

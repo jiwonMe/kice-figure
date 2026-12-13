@@ -22,6 +22,7 @@ import { FileBar, OutputBar, Rail, ShortcutDialog } from './Workspace'
 import { Button } from './components/ui/button'
 import { Dialog, DialogTitle, DialogDescription, DialogContent } from './components/ui/dialog'
 import { apply, download, label, markPath, node, parent, type Document, type Tool, type Update } from './model'
+import { initAnalytics, useDocumentEvents, editorError, workspaceEvent } from './analytics'
 import { draw, exportSVG, imageMark, type Drawing } from './render'
 import { useSelection } from './useSelection'
 import { MultiInspector, SelectionMenu } from './SelectionTools'
@@ -45,6 +46,10 @@ import './workspace.css'
 
 function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; active: boolean }) {
   const { seed } = tab
+  const usage = useDocumentEvents(
+    seed.entry ?? (seed.empty ? 'blank' : seed.resume ? 'restore' : seed.reference ? 'reference' : 'file'),
+    active,
+  )
   const { rows } = desk
   const [file, name] = useState(seed.title),
     [state, set] = useState<Frame>(seed.frame)
@@ -72,12 +77,19 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const saveJSON = () => {
     if (state) {
       download(file + '.figure.json', JSON.stringify(state.doc, null, 2), 'application/json')
+      usage.exported('json')
       drafts.backedUp()
     }
   }
   const [library, browse] = useState<false | LibraryMode>(false),
     [code, edit] = useState<string>(),
     [error, warn] = useState('')
+  useEffect(() => {
+    if (drafts.status === 'failure') editorError('autosave')
+    if (library) workspaceEvent('library')
+    if (preview) workspaceEvent('preview')
+    if (reference && active) workspaceEvent('reference')
+  }, [drafts.status, library, preview, reference, active])
   const [left, toggleLeft] = useState(innerWidth >= 760),
     [right, toggleRight] = useState(innerWidth >= 950)
   const input = useRef<HTMLInputElement>(null),
@@ -134,6 +146,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       browse(false)
       warn('')
     } catch (e) {
+      editorError('open')
       browse(false)
       warn(String(e))
     }
@@ -175,6 +188,10 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       merge.current = { key, time: Date.now() }
       redo.current = []
       const mark = node(doc, id)
+      if (doc !== state.doc) {
+        const added = (doc.marks?.length ?? 0) > (state.doc.marks?.length ?? 0)
+        usage.edit(added ? mark?.type ?? doc.marks?.at(-1)?.type : undefined)
+      }
       const focused =
         focusPart &&
         mark &&
@@ -198,7 +215,10 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       warn('')
       edit(undefined)
     } catch (e) {
-      if (token === version.current) warn(String(e))
+      if (token === version.current) {
+        editorError('render')
+        warn(String(e))
+      }
     } finally {
       if (token === version.current) loading.current = undefined
     }
@@ -345,6 +365,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         point ?? { x: state.drawing.width / 2, y: state.drawing.height / 2 },
       )
       const id = result.ids[0]
+      workspaceEvent('reuse')
       void change(result.doc, id, '', state.hidden, undefined, '', { id })
     } catch (e) {
       warn(e instanceof Error ? e.message : '요소를 불러오지 못했습니다.')
@@ -824,7 +845,15 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                   enabled={!!state}
                   zoom={attachZoom}
                   saveJson={saveJSON}
-                  saveSvg={() => download(file + '.svg', exportSVG(state.drawing, state.hidden), 'image/svg+xml')}
+                  saveSvg={() => {
+                    try {
+                      download(file + '.svg', exportSVG(state.drawing, state.hidden), 'image/svg+xml')
+                      usage.exported('svg')
+                    } catch (e) {
+                      editorError('export')
+                      warn(String(e))
+                    }
+                  }}
                 />
               }
             >
@@ -971,4 +1000,5 @@ function App() {
     </>
   )
 }
+initAnalytics()
 createRoot(document.getElementById('root')!).render(<App />)

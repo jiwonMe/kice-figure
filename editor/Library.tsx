@@ -1,3 +1,5 @@
+import { subjectArea } from '../src/product-events'
+import { metric, editorError } from './analytics'
 import { scienceFormats, type FigureFormat } from './science-catalog'
 import { useEffect, useMemo, useState } from 'react'
 import { FolderOpen, LayoutGrid, Search, Upload, Layers2, PencilRuler, ImagePlus } from 'lucide-react'
@@ -56,6 +58,10 @@ export function Library({
   const [intent, useAs] = useState(initialMode)
   const [error, warn] = useState('')
   async function choose(r: Entry, thumbnail: HTMLImageElement) {
+    metric('Library Pick', {
+      use: intent === 'open' ? (r.editable ? 'editable' : 'image') : intent,
+      subject: subjectArea(r.subject),
+    })
     if (intent === 'open') {
       const preferred = r.formats?.find((f) => formats[f] === kind) ?? r.format
       return open(r.id, r.editable ? readFigure(r.id) : imageDocument(r.id), preferred)
@@ -75,6 +81,7 @@ export function Library({
           intent === 'blank',
         )
     } catch {
+      editorError('library')
       warn('원본을 불러올 수 없습니다. 다시 선택해 주세요.')
     }
   }
