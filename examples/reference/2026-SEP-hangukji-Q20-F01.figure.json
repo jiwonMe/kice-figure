@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 310, "height": 407},
+  "description": "2026-SEP-hangukji-Q20-F01 · 영남권 다섯 시군 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "영남권 다섯 시군",
+      "x": 0,
+      "y": 0,
+      "width": 310,
+      "height": 407,
+      "level": "city",
+      "view": {"east": 1116921.9, "north": 1762844.12, "km": 230.88723},
+      "strokeWidth": 0.55,
+      "stroke": "#333333",
+      "fontSize": 23,
+      "regions": [
+        {"id": "48170", "fill": "#b2b2b2", "label": "A", "dx": 4.89, "dy": -0.9},
+        {"id": "48120", "fill": "#b2b2b2", "label": "B", "dx": 5.64, "dy": -3.33},
+        {"id": "48250", "fill": "#b2b2b2", "label": "C", "dx": 1.17, "dy": -0.59},
+        {"id": "47130", "fill": "#b2b2b2", "label": "D", "dx": 1.69, "dy": -1.8},
+        {"id": "47110", "fill": "#b2b2b2", "label": "E", "dx": -4.29, "dy": -13.1}
+      ],
+      "provinces": ["26", "27", "31", "47", "48"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 213, "y": 376, "km": 25, "fontSize": 18, "strokeWidth": 1.69},
+      "insets": [
+        {"area": "ulleung", "x": 264.0, "y": 12.0, "width": 37, "height": 37, "padding": 9.99},
+        {"area": "dokdo", "x": 279.91, "y": 49.0, "width": 21.09, "height": 21.09, "padding": 8.7}
+      ],
+      "detail": 0.22,
+      "islandMinKm2": 1.16,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    }
+  ]
+}

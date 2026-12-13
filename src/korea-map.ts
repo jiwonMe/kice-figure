@@ -1,18 +1,16 @@
-import { geoIdentity } from "d3-geo";
-import { mapPath } from "./map-path.js";
-import { feature, merge } from "topojson-client";
-import type { Topology, GeometryCollection, Polygon, MultiPolygon } from "topojson-specification";
-import type { GroupMark, Mark } from "vega";
-import data from "./korea-20250101.json" with { type: "json" };
-import {
-  mapLegend,
-  regionFill,
-  regionLabel,
-  validateRegions,
-  type MapRegion,
-  type MapClasses,
-} from "./map-regions.js";
+import type {GroupMark, Mark} from "vega";
+import {koreaLayout, koreaAttribution, allRegions, type KoreaInset, type KoreaView} from "./korea-geography.js";
+import {mapLegend, regionFill, regionLabel, validateRegions, type MapRegion, type MapClasses} from "./map-regions.js";
+export {koreaAttribution, provinces, districts, koreaRegions, koreaPaths, koreaLayout} from "./korea-geography.js";
+export type {KoreaInset, KoreaView} from "./korea-geography.js";
 
+export interface KoreaScaleBar {
+  x: number;
+  y: number;
+  km: number;
+  fontSize?: number;
+  strokeWidth?: number;
+}
 export interface KoreaMapMark {
   type: "koreaMap";
   name?: string;
@@ -20,8 +18,21 @@ export interface KoreaMapMark {
   y: number;
   width: number;
   height: number;
-  level: "province" | "district";
+  level: "province" | "city" | "district";
   province?: string;
+  /** Display several provinces together, preserving the same coordinate system. */
+  provinces?: string[];
+  /** An optional subset of the selected level, for city or district close-ups. */
+  include?: string[];
+  /** EPSG:5179 centre and ground distance across the frame. Omit for auto-fit. */
+  view?: KoreaView;
+  insets?: KoreaInset[];
+  /** Projected line simplification in page pixels, island area in square km. */
+  detail?: number;
+  islandMinKm2?: number;
+  outline?: {mainland?: boolean; stroke?: string; strokeWidth?: number; dash?: number[]};
+  provinceLines?: {stroke?: string; strokeWidth?: number; dash?: number[]};
+  scaleBar?: KoreaScaleBar;
   landFill?: string;
   stroke?: string;
   strokeWidth?: number;
@@ -29,66 +40,52 @@ export interface KoreaMapMark {
   regions?: MapRegion[];
   classes?: MapClasses;
 }
-export const koreaAttribution = data.attribution;
-export const provinces = data.provinces;
-const topology = data as unknown as Topology<{ districts: GeometryCollection }>;
-const shapes = topology.objects.districts.geometries as (Polygon | MultiPolygon)[];
-export const districts = data.objects.districts.geometries.map((g) => g.properties);
-export function koreaRegions(m: KoreaMapMark) {
-  return (m.level === "province" ? provinces : districts).filter(
-    (r) => !m.province || r.id.startsWith(m.province),
-  );
-}
-// Input is already projected (EPSG:5179). Keep aspect ratio, flip northing
-// for the SVG y axis, and derive the provinces from the same district arcs.
-function geometry() {
-  const entries = feature(topology, topology.objects.districts).features.map((f, i) => ({
-    ...districts[i],
-    geometry: f.geometry,
-  }));
-  const merged = provinces.map((p) => ({
-    ...p,
-    geometry: merge(
-      topology,
-      shapes.filter((s) => String(s.id).startsWith(p.id)),
-    ),
-  }));
-  return { province: merged, district: entries };
-}
-let cached: ReturnType<typeof geometry> | undefined;
-function project(m: KoreaMapMark) {
-  const regions = (cached ??= geometry())[m.level].filter((r) => !m.province || r.id.startsWith(m.province));
-  if (!regions.length) throw new TypeError(`Unknown province: ${m.province}`);
-  const transform = geoIdentity()
-    .reflectY(true)
-    .fitSize([m.width, m.height], { type: "GeometryCollection", geometries: regions.map((r) => r.geometry) });
-  const path = mapPath(transform, 0.05);
-  return regions.map((r) => {
-    const [x, y] = transform([r.cx, r.cy])!;
-    return { id: r.id, name: r.name, x, y, d: path(r.geometry)! };
+const val = <const T>(value: T) => ({value});
+function scaleMarks({x, y, km, fontSize: s = 15, strokeWidth: sw = 1.15}: KoreaScaleBar, pixelsPerKm: number): Mark[] {
+  const x2 = x + km * pixelsPerKm;
+  const tick = s * 0.36;
+  const text = (x: number, label: string, align: "center" | "left" = "center"): Mark => ({
+    type: "text",
+    encode: {
+      update: {
+        x: val(x),
+        y: val(y - s * 0.72),
+        fontSize: val(s),
+        text: val(label),
+        align: val(align),
+        baseline: val("middle"),
+        fill: val("#111111"),
+        font: val("kice:math"),
+      },
+    },
   });
+  return [
+    {
+      type: "path",
+      encode: {
+        update: {
+          path: val("M" + x + "," + (y - tick) + "V" + y + "H" + x2 + "V" + (y - tick)),
+          fill: val("transparent"),
+          stroke: val("#111111"),
+          strokeWidth: val(sw),
+        },
+      },
+    },
+    text(x, "0"),
+    text(x2, String(km)),
+    text(x2 + s * (String(km).length * 0.25 + 0.13), "km", "left"),
+  ];
 }
-const views = new Map<string, ReturnType<typeof project>>();
-export function koreaPaths(m: KoreaMapMark) {
-  const key = [m.level, m.province, m.width, m.height].join(":");
-  let paths = views.get(key);
-  if (!paths) {
-    paths = project(m);
-    if (views.size >= 8) views.delete(views.keys().next().value!);
-    views.set(key, paths);
-  }
-  return paths;
-}
-const val = <const T>(value: T) => ({ value });
 export function koreaMap(m: KoreaMapMark): GroupMark {
   const rows = validateRegions(
     m.regions ?? [],
-    (m.level === "province" ? provinces : districts).map((r) => r.id),
+    allRegions(m.level).map((r) => r.id),
     m.classes,
   );
+  const {paths, scale, division, outline} = koreaLayout(m);
   const marks: Mark[] = [],
     labels: Mark[] = [];
-  for (const { id, name, x, y, d } of koreaPaths(m)) {
+  for (const {id, name, x, y, d} of paths) {
     const row = rows.get(id);
     const fill = row && regionFill(row, m.classes);
     marks.push({
@@ -96,7 +93,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
       encode: {
         update: {
           path: val(d),
-          description: val(`${name} (${id})`),
+          description: val(name + " (" + id + ")"),
           fill: val(fill ?? m.landFill ?? "#ffffff"),
           stroke: val(m.stroke ?? "#222222"),
           strokeWidth: val(m.strokeWidth ?? 0.7),
@@ -104,13 +101,51 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
         },
       },
     });
-    if (row) labels.push(...regionLabel(row, x, y, m.fontSize ?? 18));
+    if (row && x >= 0 && y >= 0 && x <= m.width && y <= m.height)
+      labels.push(...regionLabel(row, x, y, m.fontSize ?? 18));
   }
+  for (const [path, style] of [
+    [division, m.provinceLines],
+    [outline, m.outline],
+  ] as const) {
+    if (!path || !style) continue;
+    const {stroke, strokeWidth, dash} = style;
+    marks.push({
+      type: "path",
+      encode: {
+        update: {
+          path: val(path),
+          stroke: val(stroke ?? "#101010"),
+          strokeWidth: val(strokeWidth ?? 1.3),
+          strokeJoin: val("round"),
+          fill: val("transparent"),
+          ...(dash && {strokeDash: val(dash)}),
+        },
+      },
+    });
+  }
+  for (const q of m.insets ?? []) {
+    marks.push({
+      type: "rect",
+      encode: {
+        update: {
+          x: val(q.x),
+          y: val(q.y),
+          width: val(q.width),
+          height: val(q.height),
+          stroke: val(m.stroke ?? "#222"),
+          strokeWidth: val(Math.max(m.strokeWidth ?? 0.7, 0.65)),
+          fill: val("transparent"),
+        },
+      },
+    });
+  }
+  if (m.scaleBar) labels.push(...scaleMarks(m.scaleBar, scale));
   return {
     type: "group",
-    ...(m.name && { name: m.name }),
+    ...(m.name && {name: m.name}),
     description: koreaAttribution,
-    encode: { update: { x: val(m.x), y: val(m.y), width: val(m.width), height: val(m.height) } },
+    encode: {update: {x: val(m.x), y: val(m.y), width: val(m.width), height: val(m.height)}},
     marks: [...marks, ...labels, ...mapLegend(m.classes)],
   };
 }

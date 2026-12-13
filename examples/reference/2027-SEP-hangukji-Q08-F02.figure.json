@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 310, "height": 325},
+  "description": "2027-SEP-hangukji-Q08-F02 · 수도권의 네 도시 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "수도권의 네 도시",
+      "x": 0,
+      "y": 0,
+      "width": 310,
+      "height": 325,
+      "level": "city",
+      "view": {"east": 958440.37, "north": 1947669.09, "km": 168.65217, "rotation": -0.0506},
+      "strokeWidth": 0.58,
+      "stroke": "#333333",
+      "fontSize": 23,
+      "regions": [
+        {"id": "41800", "fill": "#b2b2b2", "label": "A", "dx": -9.42, "dy": 9.53},
+        {
+          "id": "41280",
+          "fill": "#b2b2b2",
+          "label": "B",
+          "dx": -47.74,
+          "dy": -50.21,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        },
+        {"id": "11", "fill": "#b2b2b2", "label": "C", "dx": -0.33, "dy": -2.88},
+        {"id": "41220", "fill": "#b2b2b2", "label": "D", "dx": -5.84, "dy": -0.16}
+      ],
+      "provinces": ["11", "28", "41"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 225, "y": 315, "km": 25, "fontSize": 18, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.7,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    }
+  ]
+}

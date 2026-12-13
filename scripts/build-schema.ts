@@ -72,9 +72,18 @@ export function buildFigureSchema() {
   defs.mapClasses = object({breaks:{type:"array", items:number, minItems:1}, colors:{type:"array", items:nonempty, minItems:2},
     legend:object({x:number,y:number,fontSize:positive,labels:{type:"array",items:nonempty}},["x","y"])},["breaks","colors"]);
   const regions = (pattern:string)=>({type:"array",items:object({id:{type:"string",pattern},fill:nonempty,value:number,
-    label:{type:"string"},dx:number,dy:number},["id"])});
+    label:{type:"string"},dx:number,dy:number,fontSize:positive,labelFill:nonempty,haloWidth:nonnegative,
+    leader:{type:"boolean"},leaderWidth:positive,radius:nonnegative,symbolFill:nonempty},["id"])});
   defs.koreaMap = object({type:{const:"koreaMap"},name:nonempty,x:number,y:number,width:positive,height:positive,
-    level:{enum:["province","district"]},province:{type:"string",pattern:"^[0-9]{2}$"},
+    level:{enum:["province","city","district"]},province:{type:"string",pattern:"^[0-9]{2}$"},
+    provinces:{type:"array",items:{type:"string",pattern:"^[0-9]{2}$"},minItems:1,maxItems:17,uniqueItems:true},
+    include:{type:"array",items:{type:"string",pattern:"^[0-9]{2}([0-9]{3})?$"},minItems:1,uniqueItems:true},
+    view:object({east:number,north:number,km:positive,rotation:number},["east","north","km"]),
+    insets:{type:"array",maxItems:3,items:object({area:{enum:["ulleung","dokdo","jeju"]},x:number,y:number,width:positive,height:positive,padding:nonnegative},["area","x","y","width","height"])},
+    detail:{type:"number",minimum:0,maximum:5},islandMinKm2:nonnegative,
+    outline:object({mainland:{type:"boolean"},stroke:nonempty,strokeWidth:positive,dash:{type:"array",items:positive,minItems:1}},[]),
+    provinceLines:object({stroke:nonempty,strokeWidth:positive,dash:{type:"array",items:positive,minItems:1}},[]),
+    scaleBar:object({x:number,y:number,km:positive,fontSize:positive,strokeWidth:positive},["x","y","km"]),
     landFill:nonempty,stroke:nonempty,strokeWidth:nonnegative,fontSize:positive,
     regions:regions("^[0-9]{2}([0-9]{3})?$"),classes:ref("mapClasses")},["type","x","y","width","height","level"]);
   defs.koreaMap.description="대한민국 행정구역(2025-01-01). 시도 2자리, 시군구 5자리 코드로 표시한다.";

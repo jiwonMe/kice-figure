@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 292, "height": 365},
+  "description": "2024-SEP-hangukji-Q04-F01 · 호남권 시군 다섯 곳 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "호남권 시군 다섯 곳",
+      "x": 0,
+      "y": 0,
+      "width": 292,
+      "height": 365,
+      "level": "city",
+      "view": {"east": 941142.51, "north": 1671517.61, "km": 207.5243, "rotation": 0.4365},
+      "strokeWidth": 0.53,
+      "stroke": "#333333",
+      "fontSize": 25,
+      "regions": [
+        {"id": "52210", "fill": "#b2b2b2", "label": "A", "dx": 1.16, "dy": -0.79},
+        {"id": "52190", "fill": "#b2b2b2", "label": "B", "dx": 0.2, "dy": -0.8},
+        {"id": "46150", "fill": "#b2b2b2", "label": "C", "dx": -2.43, "dy": 0.31},
+        {"id": "46820", "fill": "#b2b2b2", "label": "D", "dx": 0.61, "dy": 2.44},
+        {"id": "46860", "fill": "#b2b2b2", "label": "E", "dx": 0.7, "dy": 0.99}
+      ],
+      "provinces": ["29", "46", "52"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 218, "y": 355, "km": 25, "fontSize": 19, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 1.06,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 368, "height": 285},
+  "description": "2026-JUN-hangukji-Q04-F02 · 광주와 전남 시군 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "광주와 전남 시군",
+      "x": 0,
+      "y": 0,
+      "width": 368,
+      "height": 285,
+      "level": "city",
+      "view": {"east": 953691.88, "north": 1643915.23, "km": 212.2017},
+      "strokeWidth": 0.73,
+      "stroke": "#333333",
+      "fontSize": 25,
+      "regions": [
+        {"id": "46870", "fill": "#cccccc", "label": "A", "dx": -0.39, "dy": -5.05},
+        {"id": "46170", "fill": "#cccccc", "label": "B", "dx": -11.82, "dy": -7.28},
+        {"id": "46780", "fill": "#cccccc", "label": "C", "dx": 4.81, "dy": -10.21},
+        {"id": "46770", "fill": "#cccccc", "label": "D", "dx": -1.12, "dy": -1.92},
+        {"id": "46130", "fill": "#cccccc", "label": "E", "dx": -4.03, "dy": 0.52}
+      ],
+      "provinces": ["29", "46"],
+      "scaleBar": {"x": 278, "y": 264, "km": 25, "fontSize": 18, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.7
+    }
+  ]
+}

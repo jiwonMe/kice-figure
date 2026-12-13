@@ -1,3 +1,4 @@
+import {socialReferences} from "./social-references.js";
 import {scienceReferences} from "./science-references.js";
 import {circuitReferences} from "./circuit-references.js";
 import {spawnSync} from "node:child_process";
@@ -23,7 +24,7 @@ const compare = fileURLToPath(new URL("./compare-reference.js", import.meta.url)
 async function readJSON<T = unknown>(file: string): Promise<T> {
   return JSON.parse(await readFile(file, "utf8"));
 }
-const usage = "Usage: node dist/scripts/check-references.js [--circuits | --science] [--only <case-id>] [--fonts <directory-or-file> ...] [--regression]";
+const usage = "Usage: node dist/scripts/check-references.js [--circuits | --science | --social] [--only <case-id>] [--fonts <directory-or-file> ...] [--regression]";
 
 function scores(region: ComparisonMetrics["global"]) {
   const iou = region.inkIoU === null ? "n/a" : region.inkIoU.toFixed(3);
@@ -63,15 +64,15 @@ async function checkCase({id, reference, regions, minimumInkIoU}: ReferenceCase,
 
 async function main() {
   const {values} = parseArgs({options: {
-    circuits: {type: "boolean"}, science: {type: "boolean"}, only: {type: "string"}, fonts: {type: "string", multiple: true, default: []},
+    circuits: {type: "boolean"}, science: {type: "boolean"}, social: {type: "boolean"}, only: {type: "string"}, fonts: {type: "string", multiple: true, default: []},
     regression: {type: "boolean"},
     help: {type: "boolean", short: "h"}
   }});
   if (values.help) return console.log(usage);
-  if (values.science && values.circuits) throw Error(usage);
-  const suite = values.science ? "science" : values.circuits ? "circuit" : undefined;
-  const title = values.science ? "과탐" : "회로";
-  const manifest: ReferenceCase[] = values.science ? scienceReferences(root) : values.circuits
+  if ([values.science,values.social,values.circuits].filter(Boolean).length>1) throw Error(usage);
+  const suite = values.social ? "social" : values.science ? "science" : values.circuits ? "circuit" : undefined;
+  const title = values.social ? "사탐" : values.science ? "과탐" : "회로";
+  const manifest: ReferenceCase[] = values.social ? socialReferences(root) : values.science ? scienceReferences(root) : values.circuits
     ? circuitReferences(root)
     : await readJSON<ReferenceCase[]>(join(fixtures, "cases.json"));
   if (suite && values.regression) {
@@ -100,7 +101,7 @@ async function main() {
         `1px 정밀도 ${average(r => r.global.ink.precisionAt1Px ?? 0)}  재현율 ${average(r => r.global.ink.recallAt1Px ?? 0)}  ` +
         `회색조 MAE ${average(r => r.global.meanAbsoluteGrayError)}`);
     }
-    const gallery = await writeReferenceGallery(root, results, values.science ? "science.html" : values.circuits ? "circuits.html" : "index.html");
+    const gallery = await writeReferenceGallery(root, results, values.social ? "social.html" : values.science ? "science.html" : values.circuits ? "circuits.html" : "index.html");
     console.log(`비교 갤러리  ${gallery}`);
   }
 }

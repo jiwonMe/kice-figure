@@ -74793,12 +74793,183 @@
         "level": {
           "enum": [
             "province",
+            "city",
             "district"
           ]
         },
         "province": {
           "type": "string",
           "pattern": "^[0-9]{2}$"
+        },
+        "provinces": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{2}$"
+          },
+          "minItems": 1,
+          "maxItems": 17,
+          "uniqueItems": true
+        },
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{2}([0-9]{3})?$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "east": {
+              "type": "number"
+            },
+            "north": {
+              "type": "number"
+            },
+            "km": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "rotation": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "east",
+            "north",
+            "km"
+          ],
+          "additionalProperties": false
+        },
+        "insets": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "properties": {
+              "area": {
+                "enum": [
+                  "ulleung",
+                  "dokdo",
+                  "jeju"
+                ]
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "padding": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "area",
+              "x",
+              "y",
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "detail": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "islandMinKm2": {
+          "type": "number",
+          "minimum": 0
+        },
+        "outline": {
+          "type": "object",
+          "properties": {
+            "mainland": {
+              "type": "boolean"
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "strokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "provinceLines": {
+          "type": "object",
+          "properties": {
+            "stroke": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "strokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "scaleBar": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "km": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "strokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "km"
+          ],
+          "additionalProperties": false
         },
         "landFill": {
           "type": "string",
@@ -74840,6 +75011,33 @@
               },
               "dy": {
                 "type": "number"
+              },
+              "fontSize": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "labelFill": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "haloWidth": {
+                "type": "number",
+                "minimum": 0
+              },
+              "leader": {
+                "type": "boolean"
+              },
+              "leaderWidth": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0
+              },
+              "symbolFill": {
+                "type": "string",
+                "pattern": "\\S"
               }
             },
             "required": [
@@ -75067,6 +75265,33 @@
               },
               "dy": {
                 "type": "number"
+              },
+              "fontSize": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "labelFill": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "haloWidth": {
+                "type": "number",
+                "minimum": 0
+              },
+              "leader": {
+                "type": "boolean"
+              },
+              "leaderWidth": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0
+              },
+              "symbolFill": {
+                "type": "string",
+                "pattern": "\\S"
               }
             },
             "required": [

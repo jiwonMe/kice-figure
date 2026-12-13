@@ -28,6 +28,7 @@
     "preschema:build": "npm run --silent build",
     "schema:build": "node dist/scripts/build-schema.js",
     "precoverage:science": "npm run --silent build",
+    "coverage:social": "node dist/scripts/social-references.js",
     "coverage:science": "node dist/scripts/science-references.js",
     "precheck:references": "npm run --silent build",
     "check:references": "node dist/scripts/check-references.js",

@@ -1,0 +1,263 @@
+import {geoIdentity, geoPath} from "d3-geo";
+import {feature, merge, mesh} from "topojson-client";
+import type {Topology, GeometryCollection, Polygon, MultiPolygon} from "topojson-specification";
+import type {Geometry, MultiPolygon as GeoMulti} from "geojson";
+import data from "./korea-20250101.json" with {type: "json"};
+import type {KoreaMapMark} from "./korea-map.js";
+import {mapPath} from "./map-path.js";
+
+export const koreaAttribution = data.attribution;
+export const provinces = data.provinces;
+export const districts = data.objects.districts.geometries.map((g) => g.properties);
+const topology = data as unknown as Topology<{districts: GeometryCollection}>;
+const shapes = topology.objects.districts.geometries as (Polygon | MultiPolygon)[];
+export type RegionInfo = {id: string; name: string; province?: string; cx: number; cy: number};
+type Area = RegionInfo & {geometry: Geometry};
+const metro = new Set(["11", "26", "27", "28", "29", "30", "31"]);
+// General (non-autonomous) wards inherit the four-digit city prefix.
+// A city/county map also shows a metropolitan city as one province.
+export function cityCode(d: (typeof districts)[number]) {
+  const p = d.id.slice(0, 2);
+  if (metro.has(p)) return p;
+  return /시.+구$/.test(d.name) ? d.id.slice(0, 4) + "0" : d.id;
+}
+function merged(ids: string[]) {
+  const wanted = new Set(ids);
+  return merge(
+    topology,
+    shapes.filter((s) => wanted.has(String(s.id))),
+  );
+}
+const cityIds = new Map<string, string[]>();
+for (const r of districts) {
+  const key = cityCode(r);
+  const members = cityIds.get(key) ?? [];
+  members.push(r.id);
+  cityIds.set(key, members);
+}
+export function regionMembers(level: KoreaMapMark["level"], id: string) {
+  if (level === "city") return [...(cityIds.get(id) ?? [])];
+  if (level === "province") return districts.filter((d) => d.id.startsWith(id)).map((d) => d.id);
+  return districts.some((d) => d.id === id) ? [id] : [];
+}
+function geometry() {
+  const entries = feature(topology, topology.objects.districts).features.map((f, i) => ({
+    ...districts[i],
+    geometry: f.geometry,
+  }));
+  const province = provinces.map((p) => ({...p, geometry: merged(regionMembers("province", p.id))}));
+  const byId = new Map(entries.map((r) => [r.id, r]));
+  const city = [...cityIds].map(([id, ids]): Area => {
+    if (metro.has(id)) return province.find((p) => p.id === id)!;
+    const first = byId.get(ids[0])!;
+    if (ids.length === 1) return first;
+    const geometry = merged(ids);
+    const [cx, cy] = geoPath().centroid(geometry);
+    return {id, geometry, cx, cy, province: first.province, name: first.name.split("시")[0] + "시"};
+  });
+  return {province, district: entries, city};
+}
+let cached: ReturnType<typeof geometry> | undefined;
+export function allRegions(level: KoreaMapMark["level"]): RegionInfo[] {
+  if (level === "province") return provinces;
+  if (level === "district") return districts;
+  return (cached ??= geometry()).city;
+}
+export function koreaScope(m: KoreaMapMark) {
+  if (m.province && m.provinces) throw Error("시도 합성 범위와 단일 시도 중 하나만 지정하세요.");
+  const scope = m.provinces ?? (m.province ? [m.province] : provinces.map((p) => p.id));
+  if (!scope.length || scope.some((id) => !provinces.some((p) => p.id === id)))
+    throw Error("Unknown province: " + scope.join(", "));
+  return scope;
+}
+export function koreaRegions(m: KoreaMapMark) {
+  const scope = koreaScope(m);
+  return allRegions(m.level).filter(
+    (r) => scope.includes(r.id.slice(0, 2)) && (!m.include || m.include.includes(r.id)),
+  );
+}
+
+export type KoreaView = {east: number; north: number; km: number; rotation?: number};
+export type KoreaInset = {
+  area: "ulleung" | "dokdo" | "jeju";
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  padding?: number;
+};
+export const insetTitle = {ulleung: "울릉도", dokdo: "독도", jeju: "제주도"};
+export type KoreaPath = {id: string; name: string; x: number; y: number; d: string};
+type ShapeFrame = {id: string; geometry: Geometry; cx: number; cy: number; name: string};
+// All island paths are real rings of the same SGIS topology. Separated
+// longitude clusters in Ulleung-gun distinguish Ulleungdo from Dokdo.
+function cluster(r: ShapeFrame, available: Set<string>, area?: string): ShapeFrame | undefined {
+  const p = r.id.slice(0, 2);
+  if (p === "50") return area === "jeju" || (!area && !available.has("jeju")) ? r : undefined;
+  if ((r.id !== "47940" && r.id !== "47") || r.geometry.type !== "MultiPolygon") return area ? undefined : r;
+  const coordinates = r.geometry.coordinates.filter((rings) => {
+    const e = rings[0][0][0];
+    const key = e > 1350000 ? "dokdo" : e > 1280000 ? "ulleung" : "";
+    return area ? area === key : !available.has(key);
+  });
+  if (!coordinates.length) return;
+  const geometry: GeoMulti = {type: "MultiPolygon", coordinates};
+  if (!area) return {...r, geometry};
+  const [cx, cy] = geoPath().centroid(geometry);
+  return {...r, geometry, cx, cy};
+}
+const geoCollection = (areas: ShapeFrame[]) => ({
+  type: "GeometryCollection" as const,
+  geometries: areas.map((r) => r.geometry),
+});
+function projection(m: KoreaMapMark, main: ShapeFrame[]) {
+  const {width, height, view} = m;
+  const f = geoIdentity().reflectY(true);
+  if (!view) return f.fitSize([width, height], geoCollection(main));
+  f.angle(view.rotation ?? 0).scale(width / (view.km * 1000));
+  const [dx, dy] = f([view.east, view.north])!;
+  return f.translate([width / 2 - dx, height / 2 - dy]).clipExtent([
+    [0, 0],
+    [width, height],
+  ]);
+}
+// At exam scale some island chains are smaller than a printed dot.
+// Filter only secondary rings outside the insets. Keep the largest land
+// mass of each selected administrative unit even with a large threshold.
+const planar = geoPath();
+function islandArea(ring: number[][][]) {
+  return planar.area({type: "Polygon", coordinates: ring}) / 1e6;
+}
+function simplifyIslands(r: ShapeFrame, threshold: number) {
+  if (!threshold || r.geometry.type !== "MultiPolygon") return r;
+  const sizes = r.geometry.coordinates.map(islandArea);
+  const keep = Math.min(threshold, Math.max(...sizes));
+  const geometry: GeoMulti = {
+    type: "MultiPolygon",
+    coordinates: r.geometry.coordinates.filter((_, i) => sizes[i] >= keep),
+  };
+  return {...r, geometry};
+}
+const outlineCache = new Map<string, ReturnType<typeof merged>>();
+function outlineSource(ids: string[]) {
+  const key = ids.join(",");
+  let shape = outlineCache.get(key);
+  if (!shape) {
+    if (outlineCache.size >= 8) outlineCache.delete(outlineCache.keys().next().value!);
+    shape = merged(ids);
+    outlineCache.set(key, shape);
+  }
+  return shape;
+}
+function outlineFor(
+  m: KoreaMapMark,
+  main: ShapeFrame[],
+  areas: Set<string>,
+  transform: ReturnType<typeof geoIdentity>,
+) {
+  if (!m.outline) return "";
+  const ids = main.flatMap((s) => regionMembers(m.level, s.id));
+  const full = outlineSource(ids);
+  const largest = m.outline.mainland ? Math.max(...full.coordinates.map(islandArea)) : 0;
+  const coordinates = full.coordinates.filter((q) => {
+    if (largest && islandArea(q) < largest) return false;
+    if (islandArea(q) < (m.islandMinKm2 ?? 0)) return false;
+    const [x, y] = q[0][0];
+    if (y > 1900000 && x > 1280000 && areas.has(x > 1350000 ? "dokdo" : "ulleung")) return false;
+    return true;
+  });
+  return mapPath(transform, m.detail ?? 0.05)({type: "MultiPolygon", coordinates}) ?? "";
+}
+function project(m: KoreaMapMark) {
+  const scope = koreaScope(m);
+  const all = (cached ??= geometry())[m.level] as Area[];
+  const src = all.filter((r) => scope.includes(r.id.slice(0, 2)) && (!m.include || m.include.includes(r.id)));
+  if (!src.length || (m.include && m.include.some((id) => !src.some((r) => r.id === id))))
+    throw Error("지도 범위의 행정구역 코드를 확인하세요.");
+  const insets = m.insets ?? [];
+  const areas = new Set(insets.map((q) => q.area));
+  if (areas.size !== insets.length) throw Error("같은 지역의 삽도는 한 번만 넣을 수 있습니다.");
+  const parts = (key?: string) => src.map((q) => cluster(q, areas, key)).filter((q): q is ShapeFrame => !!q);
+  const main = (areas.size ? parts() : src).map((r) => simplifyIslands(r, m.islandMinKm2 ?? 0));
+  if (!main.length) throw Error("주 지도에 표시할 지역을 남겨 두세요.");
+  const transform = projection(m, main);
+  const [east, north] = transform.invert([m.width / 2, m.height / 2])!;
+  const scale = transform.scale() * 1000;
+  const view: KoreaView = {east, north, km: m.width / scale, ...(m.view?.rotation ? {rotation: m.view.rotation} : {})};
+  const paths = new Map<string, KoreaPath>();
+  function draw(f: ReturnType<typeof geoIdentity>, parts: ShapeFrame[]) {
+    const path = mapPath(f, m.detail ?? 0.05);
+    for (const r of parts) {
+      const d = path(r.geometry);
+      if (!d) continue;
+      const old = paths.get(r.id);
+      if (old) {
+        old.d += d;
+        continue;
+      }
+      const [x, y] = f([r.cx, r.cy])!;
+      paths.set(r.id, {id: r.id, name: r.name, x, y, d});
+    }
+  }
+  draw(transform, main);
+  for (const b of insets) {
+    const q = parts(b.area);
+    if (!q.length) throw Error("현재 지도에 " + insetTitle[b.area] + " 경계가 없습니다.");
+    const inset = geoIdentity().reflectY(true);
+    const pad = Math.min(
+      b.padding ?? (b.area === "dokdo" ? 0.34 : 0.24) * Math.min(b.width, b.height),
+      Math.min(b.width, b.height) * 0.48,
+    );
+    inset.fitExtent(
+      [
+        [b.x + pad, b.y + pad],
+        [b.x + b.width - pad, b.y + b.height - pad],
+      ],
+      geoCollection(q),
+    );
+    draw(inset, q);
+  }
+  let division = "";
+  if (m.provinceLines && m.level !== "province") {
+    const ids = new Set(src.flatMap((s) => regionMembers(m.level, s.id)));
+    const lines = mesh(
+      topology,
+      topology.objects.districts,
+      (a, b) =>
+        a !== b &&
+        ids.has(String(a.id)) &&
+        ids.has(String(b.id)) &&
+        String(a.id).slice(0, 2) !== String(b.id).slice(0, 2),
+    );
+    division = mapPath(transform, m.detail ?? 0.05)(lines) ?? "";
+  }
+  return {paths: [...paths.values()], view, scale, division, outline: outlineFor(m, main, areas, transform), transform};
+}
+const views = new Map<string, ReturnType<typeof project>>();
+export function koreaLayout(m: KoreaMapMark) {
+  const key = JSON.stringify([
+    m.level,
+    m.province,
+    m.provinces,
+    m.include,
+    m.width,
+    m.height,
+    m.view,
+    m.insets,
+    !!m.provinceLines,
+    !!m.outline,
+    m.outline?.mainland,
+    m.islandMinKm2,
+    m.detail,
+  ]);
+  let v = views.get(key);
+  if (!v) {
+    v = project(m);
+    if (views.size >= 10) views.delete(views.keys().next().value!);
+    views.set(key, v);
+  }
+  return v;
+}
+export function koreaPaths(m: KoreaMapMark) {
+  return koreaLayout(m).paths;
+}

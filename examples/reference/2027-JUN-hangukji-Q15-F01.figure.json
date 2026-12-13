@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 382, "height": 278},
+  "description": "2027-JUN-hangukji-Q15-F01 · 충북·경북의 세 도시 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "충북·경북의 세 도시",
+      "x": 0,
+      "y": 0,
+      "width": 382,
+      "height": 278,
+      "level": "city",
+      "view": {"east": 1090129.4, "north": 1824055.75, "km": 274.78618, "rotation": -0.0355},
+      "strokeWidth": 0.62,
+      "stroke": "#333333",
+      "fontSize": 27,
+      "regions": [
+        {"id": "43130", "fill": "#b2b2b2", "label": "A", "dx": 1.25, "dy": 1.01},
+        {"id": "47280", "fill": "#b2b2b2", "label": "B", "dx": -1.72, "dy": -0.88},
+        {"id": "47130", "fill": "#b2b2b2", "label": "C", "dx": 1.69, "dy": 0.47}
+      ],
+      "provinces": ["27", "47", "43"],
+      "scaleBar": {"x": 15, "y": 254, "km": 50, "fontSize": 18, "strokeWidth": 1.69},
+      "insets": [
+        {"area": "ulleung", "x": 334.0, "y": 60.0, "width": 38, "height": 38, "padding": 10.26},
+        {"area": "dokdo", "x": 350.34, "y": 98.0, "width": 21.66, "height": 21.66, "padding": 8.93}
+      ],
+      "detail": 0.22,
+      "islandMinKm2": 1.09
+    }
+  ]
+}

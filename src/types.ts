@@ -90,7 +90,7 @@ import type {CircuitMark} from "./circuit-types.js";
 export type * from "./circuit-types.js";
 export type * from "./diagram-types.js";
 import type {KoreaMapMark} from "./korea-map.js";
-export type {KoreaMapMark} from "./korea-map.js";
+export type {KoreaMapMark,KoreaView,KoreaInset,KoreaScaleBar} from "./korea-map.js";
 export type {MapRegion, MapClasses} from "./map-regions.js";
 import type {WorldMapMark} from "./world-map.js";
 export type {WorldMapMark, MapPin} from "./world-map.js";

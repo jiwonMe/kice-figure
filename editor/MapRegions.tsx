@@ -1,3 +1,4 @@
+import { changeLevel, changeScope, koreaGroups, areaName } from '../src/korea-edit'
 import { useState } from 'react'
 import { ColorControl, Slider, Toggle } from 'dialkit'
 import { Trash2 } from 'lucide-react'
@@ -16,15 +17,7 @@ const selectClass = 'h-8 rounded bg-secondary px-2 w-full'
 type Props = { map: KoreaMapMark | WorldMapMark; base: Path; update: Update }
 
 // Commit complete numbers only. Intermediate strings such as '-' and '0.' are valid drafts.
-function NumberField({
-  label,
-  value,
-  change,
-}: {
-  label: string
-  value: number
-  change: (n: number) => void
-}) {
+function NumberField({ label, value, change }: { label: string; value: number; change: (n: number) => void }) {
   return (
     <label className="flex items-center justify-between gap-2">
       {label}
@@ -66,11 +59,7 @@ export function MapRegions({ map, base, update }: Props) {
   const setStyle = (auto: boolean) => {
     if (!current) return
     const { fill, ...row } = current
-    put(
-      auto
-        ? { ...row, value: row.value ?? 0 }
-        : { ...row, fill: fill ?? regionFill(row, classes) ?? '#aaaaaa' },
-    )
+    put(auto ? { ...row, value: row.value ?? 0 } : { ...row, fill: fill ?? regionFill(row, classes) ?? '#aaaaaa' })
   }
   const add = (id: string) => {
     if (!id) return
@@ -86,30 +75,40 @@ export function MapRegions({ map, base, update }: Props) {
             aria-label="행정구역 단위"
             value={map.level}
             onChange={(e) => {
+              const result = changeLevel(map, e.target.value as KoreaMapMark['level'])
               if (
-                rows.length &&
-                !window.confirm('단위를 바꾸면 현재 지도에 지정한 지역 값과 라벨이 초기화됩니다. 계속할까요?')
+                result.conflicts.length &&
+                !window.confirm(
+                  '단위가 달라 값이나 기호를 그대로 옮길 수 없는 지역이 ' +
+                    result.conflicts.length +
+                    '곳 있습니다. 해당 설정을 제외하고 변경할까요?',
+                )
               )
                 return
-              update([
-                [[...base, 'level'], e.target.value],
-                [path, []],
-              ])
+              update([[base, result.map]])
             }}
           >
             <option value="province">시도</option>
+            <option value="city">시군 · 광역시 통합</option>
             <option value="district">시군구</option>
           </select>
           <select
             className={selectClass}
             aria-label="시도 범위"
-            value={map.province ?? ''}
-            onChange={(e) => {
-              const { province: _, ...rest } = map
-              update([[base, e.target.value ? { ...rest, province: e.target.value } : rest]])
-            }}
+            value={map.include ? 'custom' : (map.province ?? (map.provinces?.join(' ') || ''))}
+            onChange={(e) => update([[base, changeScope(map, e.target.value ? e.target.value.split(' ') : [])]])}
           >
-            <option value="">전국</option>
+            {map.include && <option value="custom">{areaName(map)}</option>}
+            {map.provinces && !koreaGroups.some((g) => g.ids.join(' ') === map.provinces!.join(' ')) && (
+              <option value={map.provinces.join(' ')}>{areaName(map)}</option>
+            )}
+            {koreaGroups
+              .filter((g) => g.ids.length !== 1)
+              .map((g) => (
+                <option key={g.name} value={g.ids.join(' ')}>
+                  {g.name}
+                </option>
+              ))}
             {provinces.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name}
@@ -155,9 +154,7 @@ export function MapRegions({ map, base, update }: Props) {
               <Trash2 />
             </button>
           </div>
-          {classes && (
-            <Toggle label="구간 색상 사용" checked={current.fill === undefined} onChange={setStyle} />
-          )}
+          {classes && <Toggle label="구간 색상 사용" checked={current.fill === undefined} onChange={setStyle} />}
           {classes && !current.fill ? (
             <NumberField
               label="자료 값"
@@ -251,9 +248,7 @@ export function MapRegions({ map, base, update }: Props) {
                     fontSize: classes.legend.fontSize,
                   }
                   setClasses({
-                    breaks: plus
-                      ? [...classes.breaks, classes.breaks.at(-1)! + 10]
-                      : classes.breaks.slice(0, -1),
+                    breaks: plus ? [...classes.breaks, classes.breaks.at(-1)! + 10] : classes.breaks.slice(0, -1),
                     colors: plus ? [...classes.colors, '#222222'] : classes.colors.slice(0, -1),
                     legend,
                   })
