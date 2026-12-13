@@ -1,0 +1,190 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 879, "height": 300},
+  "description": "2023-CSAT-physics2-Q19-F01 · 수평 구간과 경사진 구간을 떠난 두 공이 만나는 점",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 10.5, "y": 65.44}, "to": {"x": 169.89, "y": 65.44}, "strokeWidth": 1.1},
+        {"from": {"x": 169.89, "y": 65.44}, "to": {"x": 169.89, "y": 248.04}, "strokeWidth": 1.1},
+        {"from": {"x": 10.47, "y": 248.04}, "to": {"x": 169.89, "y": 248.04}, "strokeWidth": 1.05, "dash": [4.54,3.08]},
+        {"from": {"x": 169.89, "y": 248.04}, "to": {"x": 562.15, "y": 248.04}, "strokeWidth": 1.23},
+        {"from": {"x": 562.15, "y": 126.39}, "to": {"x": 562.15, "y": 248.04}, "strokeWidth": 1.05},
+        {"from": {"x": 562.15, "y": 126.39}, "to": {"x": 772.2, "y": 248.04}, "strokeWidth": 1.24},
+        {"from": {"x": 562.15, "y": 248.04}, "to": {"x": 772.07, "y": 248.04}, "strokeWidth": 1, "dash": [4.54,3.08]},
+        {"from": {"x": 772.05, "y": 248.04}, "to": {"x": 867.78, "y": 248.04}, "strokeWidth": 1.21},
+        {
+          "from": {"x": 43.75, "y": 37.14},
+          "to": {"x": 169.92, "y": 37.14},
+          "label": "*L*",
+          "dx": -1,
+          "dy": 0,
+          "fontSize": 24.424,
+          "strokeWidth": 0.89,
+          "kind": "dimension",
+          "baseline": 23.49,
+          "axis": "x",
+          "extension": 14.16,
+          "headSize": 10.76
+        },
+        {
+          "from": {"x": 169.93, "y": 254.12},
+          "to": {"x": 351.85, "y": 254.12},
+          "label": "3*d*",
+          "dx": -1,
+          "dy": 0,
+          "fontSize": 28.966,
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "baseline": 272.11,
+          "axis": "x",
+          "extension": 17.66,
+          "headSize": 10.74
+        },
+        {
+          "from": {"x": 351.98, "y": 254.12},
+          "to": {"x": 562.18, "y": 254.12},
+          "label": "2√3*d*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 28.966,
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "baseline": 272.11,
+          "axis": "x",
+          "extension": 17.66,
+          "headSize": 10.74
+        },
+        {
+          "from": {"x": 577.64, "y": 99.46},
+          "to": {"x": 787.68, "y": 220.97},
+          "label": "4*d*",
+          "dx": -2,
+          "dy": 0,
+          "fontSize": 28.836,
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "baseline": -13.89,
+          "axis": "aligned",
+          "extension": 14.37,
+          "headSize": 11.54
+        }
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 772.06, "y": 248.04},
+          "from": {"x": 720.5, "y": 248.04},
+          "to": {"x": 690.94, "y": 201.77},
+          "radius": 46,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "수평 구간과 경사진 구간을 떠난 두 공이 만나는 점",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 43.72, "y": 54.43},
+          "end": {"x": 169.91, "y": 54.43},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.54,3.08],
+          "strokeWidth": 0.87
+        },
+        {
+          "id": "A2",
+          "start": {"x": 169.91, "y": 54.43},
+          "end": {"x": 352, "y": 248.04},
+          "rise": 0,
+          "sway": 0.71,
+          "mode": "levelStart",
+          "dash": [4.54,3.08],
+          "strokeWidth": 0.91
+        },
+        {
+          "id": "B",
+          "start": {"x": 775.31, "y": 236.98},
+          "end": {"x": 562.15, "y": 116.33},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.54,3.08],
+          "strokeWidth": 0.88
+        },
+        {
+          "id": "B2",
+          "start": {"x": 562.15, "y": 116.33},
+          "end": {"x": 352, "y": 248.04},
+          "rise": 59.4608,
+          "sway": 0.96,
+          "dash": [4.54,3.08],
+          "strokeWidth": 0.91
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "outline",
+          "radius": 10.86,
+          "label": {"text": "A", "dx": -16.76, "dy": -22.43, "fontSize": 28.782},
+          "strokeWidth": 1.06,
+          "vector": {
+            "length": 33.97,
+            "label": {"text": "*v*", "dx": -2.71, "dy": -14.55, "fontSize": 28.782},
+            "gap": 3.75,
+            "strokeWidth": 2.48,
+            "headLength": 12.76,
+            "headWidth": 10.47
+          },
+          "contact": {"angle": -90, "dot": 4.23, "rim": true, "relative": true}
+        },
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "outline",
+          "radius": 10.96,
+          "label": {"text": "B", "dx": 24.38, "dy": -4.28, "fontSize": 27.45},
+          "strokeWidth": 1.07,
+          "vector": {
+            "length": 34.65,
+            "label": {"text": "2*v*", "dx": 15.03, "dy": -12.11, "fontSize": 28.782},
+            "gap": 3.73,
+            "strokeWidth": 2.45,
+            "headLength": 12.62,
+            "headWidth": 10.28
+          },
+          "contact": {"angle": -107.21, "dot": 4.25, "rim": true}
+        },
+        {
+          "arc": "A2",
+          "at": 1,
+          "kind": "dot",
+          "radius": 4.38,
+          "label": {"text": "r", "dx": 1.01, "dy": -20.55, "fontSize": 28.249}
+        }
+      ],
+      "annotations": [
+        {"x": 43.81, "y": 76.85, "text": "p", "fontSize": 28.455},
+        {"x": 113.59, "y": 83.63, "text": "수평 구간", "fontSize": 24.759},
+        {"x": 772.18, "y": 260.1, "text": "q", "fontSize": 27.371},
+        {"x": 836.32, "y": 267.27, "text": "수평면", "fontSize": 24.791},
+        {"x": 702.52, "y": 234.07, "text": "30°", "fontSize": 29.268}
+      ]
+    }
+  ]
+}

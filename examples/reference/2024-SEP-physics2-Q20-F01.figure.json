@@ -1,0 +1,196 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 306, "height": 369},
+  "description": "2024-SEP-physics2-Q20-F01 · 수직으로 던진 B와 빗면을 떠나는 A의 진행 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "name": "빗면의 음영",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "빗면과 수평면",
+          "closed": true,
+          "knots": [
+            {"x": 24.07, "y": 71.69},
+            {"x": 94.13, "y": 112.65},
+            {"x": 94.13, "y": 315.56},
+            {"x": 296.5, "y": 315.56},
+            {"x": 296.5, "y": 357.39},
+            {"x": 24.07, "y": 357.39}
+          ],
+          "fill": "#e4e4e4",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 24.01, "y": 71.62}, "to": {"x": 94.16, "y": 112.49}, "strokeWidth": 1.17},
+        {"from": {"x": 94.16, "y": 112.49}, "to": {"x": 94.16, "y": 315.62}, "strokeWidth": 1.2},
+        {"from": {"x": 94.16, "y": 315.62}, "to": {"x": 296.45, "y": 315.62}, "strokeWidth": 1.27},
+        {"from": {"x": 24.65, "y": 112.5}, "to": {"x": 94.16, "y": 112.5}, "strokeWidth": 0.84, "dash": [4.54,3.08]},
+        {"from": {"x": 40.24, "y": 70.19}, "to": {"x": 212.23, "y": 70.19}, "strokeWidth": 0.96, "dash": [5.86,3]},
+        {
+          "from": {"x": 24.1, "y": 97.35},
+          "to": {"x": 82.61, "y": 131.71},
+          "label": "*L*",
+          "dx": -1.84,
+          "dy": -0.57,
+          "fontSize": 25.899,
+          "strokeWidth": 0.88,
+          "kind": "dimension",
+          "baseline": 20.09,
+          "axis": "aligned",
+          "extension": 9.45,
+          "headSize": 10.19,
+          "gap": 27.23
+        },
+        {
+          "from": {"x": 94.44, "y": 318.77},
+          "to": {"x": 212.02, "y": 318.77},
+          "label": "√3*L*",
+          "dx": 0,
+          "dy": 2,
+          "fontSize": 27.199,
+          "strokeWidth": 0.89,
+          "kind": "dimension",
+          "baseline": 21.46,
+          "axis": "aligned",
+          "extension": 5.36,
+          "headSize": 10.48,
+          "gap": 67.34
+        }
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 94.12, "y": 112.61},
+          "from": {"x": 44.01, "y": 112.61},
+          "to": {"x": 32.41, "y": 77.02},
+          "radius": 23.87,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 94.14, "y": 315.63},
+          "from": {"x": 105.65, "y": 315.63},
+          "to": {"x": 94.14, "y": 304.12},
+          "radius": 11.51,
+          "square": true,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "수직으로 던진 B와 빗면을 떠나는 A의 진행 방향",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 40.24, "y": 70.19},
+          "end": {"x": 99.81, "y": 104.18},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.59,2.85],
+          "strokeWidth": 1.14
+        },
+        {
+          "id": "A2",
+          "start": {"x": 99.81, "y": 104.18},
+          "end": {"x": 212.22, "y": 315.62},
+          "rise": 35.35,
+          "sway": 0.15,
+          "dash": [4.53,2.85],
+          "strokeWidth": 1.16
+        },
+        {
+          "id": "B",
+          "start": {"x": 212.22, "y": 70.19},
+          "end": {"x": 212.22, "y": 315.62},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [5.87,3.1],
+          "strokeWidth": 1.07
+        },
+        {
+          "id": "C",
+          "start": {"x": 205.06, "y": 34.82},
+          "end": {"x": 205.06, "y": 18.31},
+          "rise": 0,
+          "mode": "straight",
+          "line": "solid",
+          "strokeWidth": 0.86
+        },
+        {
+          "id": "D",
+          "start": {"x": 205.06, "y": 18.31},
+          "end": {"x": 219.48, "y": 18.31},
+          "rise": 0,
+          "mode": "circular",
+          "line": "solid",
+          "strokeWidth": 0.84,
+          "sweep": -180
+        },
+        {
+          "id": "E",
+          "start": {"x": 219.48, "y": 18.31},
+          "end": {"x": 219.48, "y": 35.84},
+          "rise": 0,
+          "mode": "straight",
+          "line": "solid",
+          "strokeWidth": 0.86
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "outline",
+          "radius": 9.72,
+          "label": {"text": "A", "dx": 0.86, "dy": -21.75, "fontSize": 27.982},
+          "strokeWidth": 1.21
+        },
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "outline",
+          "radius": 9.56,
+          "label": {"text": "B", "dx": -17.3, "dy": -22.48, "fontSize": 28.782},
+          "strokeWidth": 1.04,
+          "vector": {
+            "length": 21.78,
+            "label": {"text": "*v*_0", "dx": 21.84, "dy": 0.34, "fontSize": 28.782},
+            "gap": 2.11,
+            "strokeWidth": 2.57,
+            "headLength": 12.16,
+            "headWidth": 10.03,
+            "angle": 90
+          }
+        },
+        {"arc": "B", "at": 1, "kind": "dot", "radius": 4.3, "label": {"text": "p", "dx": 13.56, "dy": -18.09}},
+        {"arc": "A2", "at": 0.552, "kind": "direction", "radius": 5.95},
+        {"arc": "B", "at": 0.391, "kind": "direction", "radius": 5.95},
+        {"arc": "E", "at": 0.682, "kind": "direction", "radius": 5.41}
+      ],
+      "annotations": [
+        {"x": 44.8, "y": 101.8, "text": "30°", "fontSize": 26.558},
+        {"x": 262.26, "y": 334.09, "text": "수평면", "fontSize": 24.748}
+      ]
+    }
+  ]
+}

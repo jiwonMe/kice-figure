@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 468, "height": 339},
+  "description": "2025-SEP-physics2-Q16-F01 · 수평면과 45° 빗면을 따라 움직인 공의 위치",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 8.33, "y": 297.18}, "to": {"x": 457.59, "y": 297.18}, "strokeWidth": 1.45},
+        {"from": {"x": 176.31, "y": 297.18}, "to": {"x": 457.33, "y": 15.63}, "strokeWidth": 1.64},
+        {
+          "from": {"x": 55.58, "y": 297.64},
+          "to": {"x": 176.31, "y": 297.64},
+          "label": "2*h*",
+          "dx": 2,
+          "dy": 1,
+          "fontSize": 27.903,
+          "strokeWidth": 0.96,
+          "kind": "dimension",
+          "baseline": 315.92,
+          "axis": "x",
+          "extension": 10.58,
+          "headSize": 10.9
+        },
+        {"from": {"x": 236.69, "y": 236.51}, "to": {"x": 273.64, "y": 236.51}, "strokeWidth": 0.97},
+        {
+          "from": {"x": 259.72, "y": 236.51},
+          "to": {"x": 259.72, "y": 297.18},
+          "label": "*h*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 28.598,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 259.72,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.74,
+          "gap": 30.47
+        },
+        {"from": {"x": 419.81, "y": 53.57}, "to": {"x": 448.63, "y": 53.57}, "strokeWidth": 0.93},
+        {
+          "from": {"x": 437.17, "y": 53.58},
+          "to": {"x": 437.17, "y": 297.18},
+          "label": "4*h*",
+          "dx": -3,
+          "dy": 0,
+          "fontSize": 24.49,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 437.17,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.74,
+          "gap": 28.09
+        },
+        {"from": {"x": 55.58, "y": 287.92}, "to": {"x": 76.83, "y": 266.67}, "strokeWidth": 0.96}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 176.31, "y": 297.18},
+          "from": {"x": 209.1, "y": 297.18},
+          "to": {"x": 198.74, "y": 274.78},
+          "radius": 22.25,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 46.25, "y": 297.18},
+          "from": {"x": 85.44, "y": 297.18},
+          "to": {"x": 71.14, "y": 272.32},
+          "radius": 32.11,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "수평면과 45° 빗면을 따라 움직인 공의 위치",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 415.24, "y": 45.44},
+          "end": {"x": 232.44, "y": 228.62},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.39,2.98],
+          "strokeWidth": 1.68
+        },
+        {
+          "id": "B",
+          "start": {"x": 55.58, "y": 287.92},
+          "end": {"x": 232.44, "y": 228.62},
+          "rise": 30.3116,
+          "sway": -0.18,
+          "dash": [4.44,2.89],
+          "strokeWidth": 1.66
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "outline",
+          "radius": 8.35,
+          "label": {"text": "A", "dx": 0.14, "dy": -21.96, "fontSize": 28.249},
+          "strokeWidth": 1.09,
+          "vector": {
+            "length": 29.7,
+            "label": {"text": "*v*_A", "dx": -11.94, "dy": -27.86, "fontSize": 27.982},
+            "gap": 3.44,
+            "strokeWidth": 2.48,
+            "headLength": 12.71,
+            "headWidth": 9.97
+          },
+          "contact": {"angle": -58.22, "dot": 4.27, "rim": true}
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "ghost",
+          "radius": 8.43,
+          "label": {"text": "A, B", "dx": -11.56, "dy": -26.77},
+          "strokeWidth": 1.11,
+          "contact": {"angle": -59.41, "dot": 4.55, "rim": true}
+        },
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "outline",
+          "radius": 8.24,
+          "label": {"text": "B", "dx": -21.06, "dy": -6.32, "fontSize": 27.45},
+          "strokeWidth": 1.09,
+          "vector": {
+            "length": 29.87,
+            "label": {"text": "*v*_B", "dx": -18.42, "dy": -17.06, "fontSize": 26.916},
+            "gap": 3.24,
+            "strokeWidth": 2.43,
+            "headLength": 12.53,
+            "headWidth": 9.78,
+            "angle": 45
+          },
+          "contact": {"angle": -90, "dot": 4.29, "rim": true}
+        }
+      ],
+      "annotations": [
+        {"x": 420.99, "y": 66.16, "text": "p", "fontSize": 27.371},
+        {"x": 43.39, "y": 307.17, "text": "q", "fontSize": 26.829},
+        {"x": 239.85, "y": 248.98, "text": "r", "fontSize": 29.268},
+        {"x": 99.48, "y": 282.62, "text": "45°", "fontSize": 29.268},
+        {"x": 217.48, "y": 282.46, "text": "45°", "fontSize": 29.268},
+        {"x": 423.5, "y": 314.85, "text": "수평면", "fontSize": 24.875}
+      ]
+    }
+  ]
+}

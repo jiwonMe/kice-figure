@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 654, "height": 273},
+  "description": "2025-CSAT-physics2-Q14-F01 · 경사면에서 마주 오는 두 공과 만나기 전 속도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 27.56, "y": 33.45}, "to": {"x": 606.44, "y": 227.26}, "strokeWidth": 1.58},
+        {"from": {"x": 10.67, "y": 227.26}, "to": {"x": 645.67, "y": 227.26}, "strokeWidth": 0.99},
+        {"from": {"x": 95.78, "y": 56.05}, "to": {"x": 95.78, "y": 227.26}, "strokeWidth": 0.88, "dash": [4.54,3.08]},
+        {"from": {"x": 350.98, "y": 142.04}, "to": {"x": 350.98, "y": 227.26}, "strokeWidth": 0.87, "dash": [4.54,3.08]},
+        {"from": {"x": 60.59, "y": 56.05}, "to": {"x": 95.78, "y": 56.05}, "strokeWidth": 0.86},
+        {"from": {"x": 317.31, "y": 142.04}, "to": {"x": 350.98, "y": 142.04}, "strokeWidth": 0.86},
+        {
+          "from": {"x": 78.24, "y": 56.05},
+          "to": {"x": 78.24, "y": 227.26},
+          "label": "2*h*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 28.728,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 78.24,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.74,
+          "gap": 30
+        },
+        {
+          "from": {"x": 334.73, "y": 142.04},
+          "to": {"x": 334.73, "y": 227.26},
+          "label": "*h*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 26.61,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 334.73,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.74,
+          "gap": 29
+        },
+        {
+          "from": {"x": 95.78, "y": 228.97},
+          "to": {"x": 350.98, "y": 228.97},
+          "label": "3*h*",
+          "dx": 0,
+          "dy": 1,
+          "fontSize": 28.89,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 244.81,
+          "axis": "x",
+          "extension": 15.66,
+          "headSize": 10.74
+        },
+        {
+          "from": {"x": 350.98, "y": 228.97},
+          "to": {"x": 606.44, "y": 228.97},
+          "label": "3*h*",
+          "dx": 0,
+          "dy": 1,
+          "fontSize": 28.89,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 244.81,
+          "axis": "x",
+          "extension": 15.66,
+          "headSize": 10.74
+        },
+        {"from": {"x": 606.5, "y": 216.92}, "to": {"x": 571.2, "y": 181.2}, "strokeWidth": 0.94}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 95.78, "y": 227.26},
+          "from": {"x": 108.71, "y": 227.26},
+          "to": {"x": 95.78, "y": 214.33},
+          "radius": 12.93,
+          "square": true,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 350.98, "y": 227.26},
+          "from": {"x": 363.86, "y": 227.26},
+          "to": {"x": 350.98, "y": 214.38},
+          "radius": 12.88,
+          "square": true,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 624.01, "y": 233.05},
+          "from": {"x": 556.12, "y": 210.47},
+          "to": {"x": 558.23, "y": 167.27},
+          "radius": 55.31,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "경사면에서 마주 오는 두 공과 만나기 전 속도",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 98.61, "y": 46.97},
+          "end": {"x": 353.94, "y": 132.97},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.54,3.08],
+          "strokeWidth": 0.94
+        },
+        {
+          "id": "B",
+          "start": {"x": 606.5, "y": 216.92},
+          "end": {"x": 353.94, "y": 132.97},
+          "rise": 39.95,
+          "sway": 0.14,
+          "dash": [4.54,3.08],
+          "strokeWidth": 0.94
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ball",
+          "radius": 9.72,
+          "label": {"text": "A", "dx": -19.12, "dy": -21.13, "fontSize": 28.249},
+          "strokeWidth": 0.98,
+          "vector": {
+            "length": 53.31,
+            "label": {"text": "*v*_A", "dx": 0.81, "dy": -20.63},
+            "gap": 3.6,
+            "strokeWidth": 2.5,
+            "headLength": 12.61,
+            "headWidth": 10.36
+          },
+          "contact": {"angle": -90, "dot": 4.39, "rim": true, "relative": true}
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "ghost",
+          "radius": 9.65,
+          "label": {"text": "A, B", "dx": 1.06, "dy": -26.37, "fontSize": 28.249},
+          "strokeWidth": 0.96,
+          "contact": {"angle": -90, "dot": 4.32, "rim": true, "relative": true}
+        },
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "ball",
+          "radius": 9.62,
+          "label": {"text": "B", "dx": 22.92, "dy": -14.74, "fontSize": 28.782},
+          "strokeWidth": 0.95,
+          "vector": {
+            "length": 54.89,
+            "label": {"text": "*v*_B", "dx": 22.61, "dy": -1.33},
+            "gap": 1.73,
+            "strokeWidth": 2.52,
+            "headLength": 12.51,
+            "headWidth": 10.1,
+            "angle": 135
+          },
+          "contact": {"angle": -90, "dot": 4.31, "rim": true}
+        }
+      ],
+      "annotations": [
+        {"x": 106.53, "y": 69.03, "text": "p", "fontSize": 28.726},
+        {"x": 360.09, "y": 153.82, "text": "r", "fontSize": 28.726},
+        {"x": 618.56, "y": 234.69, "text": "q", "fontSize": 27.913},
+        {"x": 49.08, "y": 247.75, "text": "수평면", "fontSize": 24.707},
+        {"x": 550.78, "y": 193.18, "text": "45°", "fontSize": 27.913}
+      ]
+    }
+  ]
+}

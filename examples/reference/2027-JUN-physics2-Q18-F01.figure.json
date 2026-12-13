@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 708, "height": 279},
+  "description": "2027-JUN-physics2-Q18-F01 · 쌍경사면에서 포물선을 그리며 움직이는 공",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 8.56, "y": 240.38}, "to": {"x": 695.62, "y": 240.38}, "strokeWidth": 1.25},
+        {"from": {"x": 30.82, "y": 240.38}, "to": {"x": 352.21, "y": 54.32}, "strokeWidth": 1.58},
+        {"from": {"x": 352.21, "y": 54.32}, "to": {"x": 673.54, "y": 240.38}, "strokeWidth": 1.59},
+        {
+          "from": {"x": 206.1, "y": 114.8},
+          "to": {"x": 341.63, "y": 36.22},
+          "label": "5*d*",
+          "dx": 0,
+          "dy": -1,
+          "fontSize": 28.302,
+          "strokeWidth": 0.99,
+          "kind": "dimension",
+          "baseline": -18.87,
+          "axis": "aligned",
+          "extension": 9.29,
+          "headSize": 10.84
+        },
+        {
+          "from": {"x": 347.45, "y": 62.83},
+          "to": {"x": 564.47, "y": 188.31},
+          "label": "8*d*",
+          "dx": -1,
+          "dy": -2,
+          "fontSize": 28.836,
+          "strokeWidth": 0.96,
+          "kind": "dimension",
+          "baseline": 19.86,
+          "axis": "aligned",
+          "extension": 8.36,
+          "headSize": 10.81
+        }
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 30.82, "y": 240.38},
+          "from": {"x": 78.63, "y": 240.38},
+          "to": {"x": 352.21, "y": 54.32},
+          "radius": 48.27,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 673.54, "y": 240.38},
+          "from": {"x": 626.67, "y": 240.38},
+          "to": {"x": 352.21, "y": 54.32},
+          "radius": 48.12,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "쌍경사면에서 포물선을 그리며 움직이는 공",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 211.57, "y": 123.97},
+          "end": {"x": 347.57, "y": 45.6},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.54,3.08],
+          "strokeWidth": 0.89
+        },
+        {
+          "id": "B",
+          "start": {"x": 347.57, "y": 45.6},
+          "end": {"x": 574.59, "y": 170.68},
+          "rise": 66.1552,
+          "sway": -1.16,
+          "dash": [4.54,3.08],
+          "strokeWidth": 0.91
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 10.91,
+          "strokeWidth": 1.16,
+          "vector": {
+            "length": 39.34,
+            "label": {"text": "*v*", "dx": -9.44, "dy": -11.18, "fontSize": 24.518},
+            "gap": 2.83,
+            "strokeWidth": 2.45,
+            "headLength": 12.42,
+            "headWidth": 10.26
+          },
+          "dash": [5.77,3],
+          "contact": {"angle": -90, "dot": 4.34, "rim": true, "relative": true}
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "ghost",
+          "radius": 11.1,
+          "strokeWidth": 1.19,
+          "dash": [5.64,3.04],
+          "contact": {"angle": -90, "dot": 4.21, "rim": true, "relative": true}
+        },
+        {
+          "arc": "B",
+          "at": 1,
+          "kind": "outline",
+          "radius": 10.92,
+          "strokeWidth": 1.23,
+          "contact": {"angle": -120.08, "dot": 4.28, "rim": true}
+        }
+      ],
+      "annotations": [
+        {"x": 213.44, "y": 146.84, "text": "p", "fontSize": 27.371},
+        {"x": 368.71, "y": 46.06, "text": "q", "fontSize": 28.184},
+        {"x": 572.84, "y": 193.75, "text": "r", "fontSize": 28.184},
+        {"x": 101.25, "y": 224.27, "text": "30°", "fontSize": 29.268},
+        {"x": 599.56, "y": 223.52, "text": "30°", "fontSize": 29.268},
+        {"x": 664.1, "y": 255.95, "text": "수평면", "fontSize": 24.617}
+      ]
+    }
+  ]
+}

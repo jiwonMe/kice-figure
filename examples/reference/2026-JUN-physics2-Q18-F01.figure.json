@@ -1,0 +1,189 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 405, "height": 378},
+  "description": "2026-JUN-physics2-Q18-F01 · 마찰 구간을 지나 수평면에 닿는 공과 세 지점의 속도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "name": "수평면의 그림자",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "수평면의 그림자",
+          "closed": true,
+          "knots": [{"x": 10.56, "y": 332.47}, {"x": 393.75, "y": 332.47}, {"x": 393.75, "y": 346.05}, {"x": 10.56, "y": 346.05}],
+          "fill": "#c5c5c5",
+          "endFill": "#ffffff",
+          "stroke": "#181818",
+          "strokeWidth": 0,
+          "angle": -90
+        }
+      ]
+    },
+    {
+      "type": "inclineTrack",
+      "x": 0,
+      "y": 0,
+      "name": "마찰 구간이 있는 빗면",
+      "knots": [{"x": 57.05, "y": 37.11}, {"x": 221.38, "y": 161.4}],
+      "bands": [{"from": 0.3891, "to": 0.5642, "thickness": 9.86, "fill": "#b2b2b2"}],
+      "strokeWidth": 1.27,
+      "fontSize": 26.65
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 10.61, "y": 332.47}, "to": {"x": 393.75, "y": 332.47}, "strokeWidth": 1.06},
+        {"from": {"x": 57.05, "y": 37.11}, "to": {"x": 57.05, "y": 332.47}, "strokeWidth": 1.37},
+        {"from": {"x": 221.38, "y": 161.4}, "to": {"x": 221.38, "y": 332.47}, "strokeWidth": 1.11},
+        {"from": {"x": 12.04, "y": 37.18}, "to": {"x": 29.68, "y": 37.18}, "strokeWidth": 0.89},
+        {"from": {"x": 31.55, "y": 37.18}, "to": {"x": 57.05, "y": 37.18}, "strokeWidth": 0.88, "dash": [4.54,3.08]},
+        {"from": {"x": 157.16, "y": 161.31}, "to": {"x": 174.69, "y": 161.31}, "strokeWidth": 0.89},
+        {"from": {"x": 174.65, "y": 161.31}, "to": {"x": 221.38, "y": 161.31}, "strokeWidth": 0.96, "dash": [4.54,3.08]},
+        {
+          "from": {"x": 20.57, "y": 37.18},
+          "to": {"x": 20.57, "y": 332.47},
+          "label": "*H*",
+          "dx": -1,
+          "dy": -1,
+          "fontSize": 25.06,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 20.57,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.74,
+          "gap": 30.67
+        },
+        {
+          "from": {"x": 165.75, "y": 161.31},
+          "to": {"x": 165.75, "y": 332.47},
+          "label": "5*L*",
+          "dx": 3,
+          "dy": -1,
+          "fontSize": 28.228,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 165.75,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.74,
+          "gap": 33.9
+        },
+        {
+          "from": {"x": 116.53, "y": 94.91},
+          "to": {"x": 144.82, "y": 116.26},
+          "label": "*L*",
+          "dx": -7.1,
+          "dy": 11.62,
+          "fontSize": 26.7,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 9.17,
+          "axis": "aligned",
+          "extension": 7.93,
+          "headSize": 10.69
+        },
+        {"from": {"x": 162.37, "y": 82.93}, "to": {"x": 133.77, "y": 100.68}, "strokeWidth": 0.92}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 221.38, "y": 161.31},
+          "from": {"x": 194.23, "y": 161.31},
+          "to": {"x": 180.17, "y": 130.23},
+          "radius": 27.73,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "마찰 구간을 지나 수평면에 닿는 공과 세 지점의 속도",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 57.24, "y": 27.78},
+          "end": {"x": 223.77, "y": 151.92},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [5.82,3.21],
+          "strokeWidth": 0.92
+        },
+        {
+          "id": "B",
+          "start": {"x": 223.77, "y": 151.92},
+          "end": {"x": 367.29, "y": 323.24},
+          "rise": 14.52,
+          "sway": 1.73,
+          "dash": [5.82,3.21],
+          "strokeWidth": 0.95
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ball",
+          "radius": 8.46,
+          "strokeWidth": 0.92,
+          "vector": {
+            "length": 26.41,
+            "label": {"text": "*v*", "dx": 5.72, "dy": -16.31, "fontSize": 27.716},
+            "gap": 2.88,
+            "strokeWidth": 1.45,
+            "headLength": 10.16,
+            "headWidth": 7.09
+          },
+          "contact": {"angle": -91.49, "dot": 3.82, "rim": true}
+        },
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 8.3,
+          "strokeWidth": 0.95,
+          "vector": {
+            "length": 26.75,
+            "label": {"text": "2*v*", "dx": 10.53, "dy": -17.04, "fontSize": 28.249},
+            "gap": 2.6,
+            "strokeWidth": 1.47,
+            "headLength": 10.31,
+            "headWidth": 7.27,
+            "angle": -37.15
+          },
+          "contact": {"angle": -104.27, "dot": 3.94, "rim": true}
+        },
+        {
+          "arc": "B",
+          "at": 1,
+          "kind": "ghost",
+          "radius": 8.53,
+          "label": {"text": "3*v*", "dx": -7.43, "dy": 22.44, "fontSize": 28.782},
+          "strokeWidth": 0.91,
+          "vector": {"length": 27.23, "gap": 2.98, "strokeWidth": 1.47, "headLength": 10.62, "headWidth": 7.47, "angle": -61.4}
+        }
+      ],
+      "annotations": [
+        {"x": 46.94, "y": 46.35, "text": "p", "fontSize": 27.371},
+        {"x": 230.54, "y": 171.16, "text": "q", "fontSize": 27.913},
+        {"x": 183.72, "y": 148.14, "text": "*θ*", "fontSize": 28.455},
+        {"x": 216.08, "y": 77.45, "text": "마찰 구간", "fontSize": 24.591},
+        {"x": 58.35, "y": 352.31, "text": "수평면", "fontSize": 24.329}
+      ]
+    }
+  ]
+}
