@@ -651,9 +651,22 @@ export function AssistantPanel({ ai, blank, fold }: { ai: Assistant; blank: bool
       <div className="ai-heading">
         <Sparkles />
         <strong>도판 AI</strong>
-        <Action name="평가원 삽화 생성·주석" disabled={ai.busy} onClick={() => illustrations.start({ prompt: ai.prompt, reference: ai.files.images[0]?.src })}>
+        <button
+          className="ai-art-launch"
+          title="평가원 삽화 생성·주석"
+          aria-label="평가원 삽화 생성·주석"
+          disabled={ai.busy}
+          onClick={() =>
+            illustrations.start({
+              prompt: ai.prompt,
+              reference: ai.files.images[0]?.src,
+              selection: ai.artworkSource,
+            })
+          }
+        >
           <ImageUp />
-        </Action>
+          삽화
+        </button>
         <Action name="요청 기록" disabled={!ai.last.length} onClick={() => pick('history')}>
           <History />
         </Action>

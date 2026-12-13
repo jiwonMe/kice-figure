@@ -125,6 +125,7 @@ function currentPaths({doc, scope, task, focus}: Pick<GuideOptions, "doc" | "sco
     }
     if (node && typeof node === "object") {
       const entry = node as RecordNode;
+      if (/\/notes\/\d+$/.test(path) && (entry.locked || entry.hidden)) return;
       const match = [entry.name, entry.id, entry.text, entry.label?.text, entry.label, entry.text?.value].some(
         (s) => typeof s === "string" && s.length > 0 && s.length <= 65 && task.includes(s),
       );
@@ -264,6 +265,10 @@ export function operationGuide(o: GuideOptions) {
   if (o.geography) add(o.geography.hint);
   if (!blank) {
     const {types, paths} = currentPaths(o);
+    if (types.includes("bitmapPlate"))
+      add(
+        "bitmapPlate is an existing illustration. Keep the raster, URL, hidden and locked notes intact. Edit visible notes by index. For new notes add to /notes/- inside that plate. Only note coordinates are normalized to the image (x,y 0..1). A label needs kind=label, text, x, y. A leader needs kind=leader, text, a={x,y}, b={x,y} with a at the target and b at the caption center.",
+      );
     if (paths.length) {
       const command = example(o, paths);
       if (command)

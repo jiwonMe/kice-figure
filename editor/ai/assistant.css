@@ -53,6 +53,25 @@
   color: #cda6ff;
   margin-right: 4px;
 }
+.ai-heading .ai-art-launch {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: #bb86ff1c;
+  color: #dcbfff;
+  font-weight: 500;
+}
+.ai-heading .ai-art-launch svg {
+  width: 14px;
+  height: 14px;
+}
+.ai-heading .ai-art-launch:hover:not(:disabled) {
+  background: #bb86ff35;
+  color: #f4e8ff;
+}
 .ai-heading strong {
   font-weight: 600;
   flex: 1;

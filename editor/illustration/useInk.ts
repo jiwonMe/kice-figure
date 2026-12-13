@@ -7,7 +7,7 @@ import type { Session } from './IllustrationProvider'
 type Edit = { m?: Plate; ids: number[] }
 type History = { past: Edit[]; now: Edit; future: Edit[]; merge?: string }
 export type Tool = PlateTool | 'select' | 'hand'
-export type Side = 'layers' | 'generate' | 'settings'
+export type Side = 'layers' | 'generate' | 'settings' | 'notes'
 export function useInk(session: Session) {
   const [history, set] = useState<History>({
     past: [],

@@ -198,12 +198,14 @@ export function ConnectionDialog({
   )
   const planPane = (
     <>
-      {info && !info.structured && (
+      {info && (!info.structured || !info.imageNotes) && (
         <div className="ai-local-info">
           <p>
-            {info.imageQuery
-              ? '새 형식 검사와 AI 지침을 적용하려면'
-              : '첨부 이미지 검색과 새 AI 지침을 사용하려면'}{' '}
+            {info.structured
+              ? '삽화의 AI 주석 초안을 사용하려면'
+              : info.imageQuery
+                ? '새 형식 검사와 AI 지침을 적용하려면'
+                : '첨부 이미지 검색과 새 AI 지침을 사용하려면'}{' '}
             연결 프로그램을 업데이트하세요. 기존 프로그램을 종료하고 새 파일을 실행하면 로그인은 유지됩니다.
           </p>
           <a href={'/' + helper} download={helper}>

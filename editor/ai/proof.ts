@@ -1,4 +1,4 @@
-import { locateSelection, focusCrop, type CurrentSelection } from './selectionContext'
+import { currentSelection, locateSelection, focusCrop, type CurrentSelection } from './selectionContext'
 import type { Frame } from '../workspace/useDocuments'
 import type { FocusContext } from '../../src/assistant/protocol'
 import { drawingElement, positionMaps, type Drawing } from '../render'
@@ -101,10 +101,16 @@ function paper(drawing: Drawing, hidden: Set<string>) {
   return { svg, holder }
 }
 
+export async function selectionArtwork(frame: Frame, signal: AbortSignal) {
+  const selected = currentSelection(frame)
+  if (selected) return (await sampleSelection(frame, selected, signal, 'artwork')).image
+}
+
 export async function sampleSelection(
   frame: Frame,
   selected: CurrentSelection,
   signal: AbortSignal,
+  purpose: 'context' | 'artwork' = 'context',
 ): Promise<FocusContext> {
   signal.throwIfAborted()
   const { svg, holder } = paper(frame.drawing, frame.hidden)
@@ -112,13 +118,13 @@ export async function sampleSelection(
     await document.fonts.ready
     signal.throwIfAborted()
     const area = locateSelection(svg, frame, selected)
-    const crop = focusCrop(svg, area, frame)
+    const crop = focusCrop(svg, area, frame, purpose === 'artwork' ? selected.ids : undefined)
     if (!crop) return { info: area.info }
     const url = URL.createObjectURL(
       new Blob([new XMLSerializer().serializeToString(crop)], { type: 'image/svg+xml' }),
     )
     try {
-      return { info: area.info, image: await sampleImage(url, signal, 820) }
+      return { info: area.info, image: await sampleImage(url, signal, purpose === 'artwork' ? 1200 : 820) }
     } finally {
       URL.revokeObjectURL(url)
     }

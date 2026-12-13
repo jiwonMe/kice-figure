@@ -61,6 +61,8 @@ export function describe(doc: FigureSpec, scope: EditScope = {}, budget = 100000
       if (scope.selected?.length && !scope.selected.some((k) => containsLayer(k, id) || containsLayer(id, k)))
         return "[other layer]";
       if (m.type === "image") return "[embedded layer]";
+      if (m.type === "bitmapPlate" && Array.isArray(m.notes))
+        return {...m, notes: m.notes.map((n) => (n.hidden ? "[hidden]" : n))};
       if (m.type === "group" && Array.isArray(m.marks)) return {...m, marks: visible(m.marks, id + ".")};
       return m;
     });

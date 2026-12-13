@@ -88,6 +88,137 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async illustrationSelection({page, attr, click, wait, shot, json}) {
+    const rect = (x, fill) => ({
+      type: "rect",
+      encode: {update: {x: {value: x}, y: {value: 102}, width: {value: 62}, height: {value: 58}, fill: {value: fill}}},
+    });
+    const doc = {
+      figureVersion: 1,
+      page: {width: 520, height: 265},
+      marks: [rect(80, "black"), rect(200, "#ff2200"), rect(321, "black")],
+    };
+    await attr("JSON 편집").click();
+    await page.locator("textarea.code").fill(JSON.stringify(doc));
+    await click("적용");
+    await wait(300);
+    const row = (i) => page.locator('.layer[data-layer-id="' + i + '"] .name');
+    await row(0).click();
+    await row(2).click({modifiers: ["Control"]});
+    await row(0).click({button: "right"});
+    await page.getByRole("menuitem", {name: "선택 영역으로 삽화 만들기"}).click();
+    const modal = page.locator(".art-studio");
+    const picture = modal.getByAltText("다시 그릴 참고 이미지");
+    await picture.waitFor();
+    await wait(200);
+    await shot("illustration-selection");
+    const url = await picture.getAttribute("src");
+    const counts = await picture.evaluate(async (img) => {
+      await img.decode();
+      const c = document.createElement("canvas");
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      const p = ctx.getImageData(0, 0, c.width, c.height).data;
+      let color = 0,
+        left = 0,
+        right = 0;
+      for (let i = 0; i < p.length; i += 4) {
+        if (Math.abs(p[i] - p[i + 2]) > 15) color++;
+        if (p[i] < 32) {
+          if ((i / 4) % c.width < c.width / 2) left++;
+          else right++;
+        }
+      }
+      return {color, left, right, width: c.width, height: c.height};
+    });
+    assert.equal(counts.color, 0, JSON.stringify(counts));
+    assert.ok(counts.left > 5000 && counts.right > 5000 && counts.width > counts.height * 3, JSON.stringify(counts));
+    await button(modal, "삽화 닫기");
+    await modal.waitFor({state: "hidden"});
+    await page.keyboard.press("Control+k");
+    await page.locator(".ai-context-chip img").waitFor();
+    await button(page.locator(".ai-panel"), "평가원 삽화 생성·주석");
+    await button(modal, "선택 영역");
+    await picture.waitFor();
+    assert.equal(await picture.getAttribute("src"), url);
+    await button(modal, "복사본에 주석 달기");
+    await modal.locator(".ink-board image").waitFor();
+    await button(modal, "삽화 넣기");
+    await page.locator(".drawing image").waitFor();
+    await button(page, "도판 AI 닫기");
+    const saved = await json();
+    assert.equal(saved.marks.length, 4);
+    assert.deepEqual(saved.marks.slice(0, 3), doc.marks);
+    assert.equal(saved.marks[3].type, "bitmapPlate");
+    assert.ok(saved.marks[3].width > 3 * saved.marks[3].height);
+  },
+  async annotationDraft({page, wait, shot, json}) {
+    await page.goto("https://figure.test/?new");
+    const log = await service(page, () => ({
+      notes: [
+        {kind: "leader", text: "A", x: 149, y: 427, x2: 120, y2: 153},
+        {kind: "line", text: "", x: 200, y: 635, x2: 853, y2: 635},
+        {kind: "point", text: "", x: 860, y: 475},
+        {kind: "leader", text: "잘못된 제안", x: -130, y: 480, x2: 270, y2: 80},
+      ],
+    }));
+    await page.locator(".start-drawing").getByText("삽화·주석", {exact: true}).click();
+    const modal = page.locator(".art-studio");
+    await button(modal, "해안 침식 지형");
+    const img = modal.locator(".ink-board image");
+    await img.waitFor();
+    const source = await img.getAttribute("href");
+    await button(modal, "AI 주석 초안");
+    await button(modal, "도판 AI 연결하기");
+    await field(page, "Base URL").fill(target);
+    await field(page, "API 키").fill("test-only-fixture");
+    await field(page, "모델 이름").fill("vision-1");
+    await field(page, "응답 형식").selectOption("structured");
+    await button(page, "연결 설정 저장");
+    await page.locator(".ai-config").waitFor({state: "hidden"});
+    await field(modal, "AI 주석 요청").fill("A에 지시선 한 개, 점선과 점을 표시");
+    await shot("note-request");
+    await button(modal, "주석 제안받기");
+    const boxes = modal.locator(".note-suggestions input");
+    await boxes.first().waitFor();
+    assert.equal(await boxes.count(), 3);
+    assert.equal(log.length, 1);
+    assert.equal(log[0].payload.response_format.json_schema.name, "figure_annotations");
+    assert.equal(log[0].images.length, 1);
+    assert.match(log[0].images[0], /^data:image\/jpeg/);
+    assert.doesNotMatch(log[0].words, /marks|해안 침식 지형|잘못된 제안/);
+    assert.match(log[0].words, /시 아치/);
+    assert.ok(await connected(modal, "삽화 넣기").isDisabled());
+    await boxes.last().uncheck();
+    assert.equal(await modal.locator(".ink-board .art-note").count(), 6);
+    await wait(160);
+    await shot("note-review");
+    await button(modal, "적용 전 보기");
+    assert.equal(await modal.locator(".ink-board .art-note").count(), 4);
+    await button(modal, "제안 보기");
+    assert.equal(await modal.locator(".ink-board .art-note").count(), 6);
+    await button(modal, "선택한 주석 2개 넣기");
+    const entries = modal.locator(".ink-entry");
+    assert.equal(await entries.count(), 6);
+    assert.equal(await img.getAttribute("href"), source);
+    await page.keyboard.press("Control+z");
+    assert.equal(await entries.count(), 4);
+    await page.keyboard.press("Control+Shift+z");
+    assert.equal(await entries.count(), 6);
+    await modal.locator('[data-note="4"] [data-type="caption"] text').dblclick();
+    await field(modal, "주석 글자 편집").fill("A 지점");
+    await field(modal, "주석 글자 편집").press("Enter");
+    await button(modal, "삽화 넣기");
+    await page.locator(".drawing image").waitFor();
+    const m = (await json()).marks[0];
+    assert.equal(m.notes.length, 6);
+    assert.equal(m.notes[4].text, "A 지점");
+    assert.equal(m.notes[5].kind, "line");
+    assert.equal(m.url.length, source.length);
+    assert.equal(log.length, 1);
+  },
   async aiCityRoute({page, json, shot}) {
     const log = await service(page, (i, r) => {
       if (i) return done;

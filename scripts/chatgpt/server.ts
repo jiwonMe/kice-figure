@@ -90,7 +90,7 @@ export function companion(auth: Awaited<ReturnType<typeof accountManager>>, net:
       const signal = AbortSignal.any([abort.signal, AbortSignal.timeout(210000)]);
       switch (u.pathname) {
         case "/status":
-          send({...auth.status(origin, attempt), imageQuery: true, structured: true});
+          send({...auth.status(origin, attempt), imageQuery: true, structured: true, imageNotes: true});
           return;
         case "/login":
           send(auth.start(origin, account));

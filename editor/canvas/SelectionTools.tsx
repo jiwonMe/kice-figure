@@ -178,6 +178,12 @@ export function SelectionMenu({
             지도 편집
           </DropdownMenuItem>
         )}
+        {id && !site.locked && (ids.length > 1 || !asPlate(node(doc, id))) && (
+          <DropdownMenuItem onSelect={() => illustrations.start({ useSelection: true })}>
+            <ImageUp />
+            선택 영역으로 삽화 만들기
+          </DropdownMenuItem>
+        )}
         {id && !site.locked && (
           <DropdownMenuItem onSelect={() => assist(false)}>
             <Sparkles />

@@ -1,10 +1,17 @@
 import { createContext, lazy, Suspense, useContext, useState, type ReactNode } from 'react'
 import type { BitmapPlateMark as Plate, DiagramPoint } from '../../src/types'
 import type { Size } from '../../src/illustration/bitmap-edit'
+import type { Frame } from '../workspace/useDocuments'
 import type { Path, Update, RecordNode } from '../model'
 
 const Studio = lazy(() => import('./IllustrationStudio'))
-export type Start = { at?: DiagramPoint; prompt?: string; reference?: string }
+export type Start = {
+  at?: DiagramPoint
+  prompt?: string
+  reference?: string
+  selection?: Frame | null
+  useSelection?: boolean
+}
 export type Session = Start & { initial?: Plate; selected?: number; apply?: (next: Plate) => void }
 type Actions = {
   start: (options?: Start) => void
@@ -55,10 +62,10 @@ export function asPlate(m: RecordNode): Plate | undefined {
     notes: [],
   }
 }
-export function useIllustrationDialog() {
+export function useIllustrationDialog(frame: Frame) {
   const [session, set] = useState<Session>()
   const actions: Actions = {
-    start: (options) => set({ ...options }),
+    start: (options) => set({ selection: frame.id ? frame : undefined, ...options }),
     edit: (m, path, update, selected) => {
       const initial = asPlate(m)
       if (initial) set({ initial, selected, apply: (next) => update([[path, next]]) })

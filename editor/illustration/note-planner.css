@@ -1,0 +1,74 @@
+.art-studio[data-planning='true'] .art-body {
+  grid-template-columns: min(290px, 34vw) minmax(0, 1fr);
+}
+.art-studio .plan-start {
+  justify-content: flex-start;
+  margin: 11px 0 3px;
+  padding: 8px 10px;
+  width: 100%;
+  color: #d1bcff;
+  font-weight: 560;
+  border: 1px solid #ab8eff38;
+  background: #8d63ff1a;
+}
+.art-studio .plan-start svg:last-child {
+  margin-left: auto;
+}
+.note-planner h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.note-planner h3 svg {
+  color: var(--art-violet);
+}
+.note-suggestions {
+  display: grid;
+  gap: 4px;
+}
+.art-studio .note-suggestions label {
+  flex-direction: row;
+  display: flex;
+  padding: 10px 8px;
+  align-items: center;
+  gap: 9px;
+  color: var(--art-muted);
+  background: #ffffff06;
+  border-radius: 6px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.note-suggestions label[data-keep='true'] {
+  background: #483762;
+  color: #fff;
+}
+.art-studio .note-suggestions input[type='checkbox'] {
+  width: 14px;
+  height: 14px;
+  accent-color: #9066e9;
+  flex-shrink: 0;
+}
+.note-suggestions svg {
+  flex-shrink: 0;
+}
+.note-suggestions small {
+  display: block;
+}
+.art-studio .note-review {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel);
+  padding: 5px;
+  display: flex;
+  gap: 6px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px #0004;
+  white-space: nowrap;
+}
+@media (max-width: 895px) {
+  .art-studio .note-review {
+    bottom: 46px;
+  }
+}

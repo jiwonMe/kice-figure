@@ -1,3 +1,4 @@
+import {noteFields} from "../illustration/note-protocol.js";
 import type {ModelRequest} from "./protocol.js";
 
 export const outputModes = ["auto", "structured", "json", "text"] as const;
@@ -43,6 +44,7 @@ export const validLabelPath = (s: unknown): s is string =>
 export function answerFormat(r: ModelRequest, mode: Output) {
   if (mode === "text") return;
   if (mode === "structured") {
+    if (r.stage === "image-notes") return strict("figure_annotations", noteFields(r));
     if (r.stage === "image-query") {
       const count = r.attachments.length;
       return strict("figure_search", {queries: {type: "array", items: field, minItems: count, maxItems: count}});

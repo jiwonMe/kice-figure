@@ -245,6 +245,22 @@ function validateDraft(candidate: unknown) {
     return assertFigureSchema(candidate);
   }
 }
+// Keep the identity of each plate, not its layer index. Removing an
+// unrelated sibling or an unlocked note must still be possible.
+function protectedNotes(doc: FigureSpec) {
+  const states = new Map<RecordNode, string>();
+  function visit(marks: RecordNode[]) {
+    for (const mark of marks) {
+      if (mark.type === "group") visit(mark.marks ?? []);
+      if (mark.type === "bitmapPlate") {
+        const fixed = mark.notes.filter((n: RecordNode) => n.locked || n.hidden);
+        if (fixed.length) states.set(mark, JSON.stringify(fixed));
+      }
+    }
+  }
+  visit(doc.marks ?? []);
+  return states;
+}
 export function applyResult(
   doc: FigureSpec,
   reply: Result,
@@ -274,6 +290,7 @@ export function applyResult(
     }
   }
   next.marks ??= [];
+  const fixed = protectedNotes(next);
   for (const [index, item] of changes.entries()) {
     try {
       applyStep(next, item, scope, create);
@@ -297,6 +314,11 @@ export function applyResult(
   for (const id of new Set([...layerLocks(doc), ...(scope.hidden ?? [])])) {
     if (JSON.stringify(node(out, id)) !== JSON.stringify(node(doc, id)))
       throw Error("잠겼거나 숨겨진 레이어를 수정하거나 순서를 바꿀 수 없습니다. " + id);
+  }
+  if (fixed.size) {
+    const current = protectedNotes(out);
+    for (const [plate, notes] of fixed)
+      if (current.get(plate) !== notes) throw Error("잠그거나 숨긴 삽화 주석은 수정하거나 삭제할 수 없습니다.");
   }
   if (isEmpty(out) && isEmpty(doc)) throw Error("빈 아트보드입니다. 새 요소를 추가하세요.");
   if (JSON.stringify(out) === JSON.stringify(doc))

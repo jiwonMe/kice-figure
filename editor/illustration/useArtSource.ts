@@ -30,7 +30,13 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
     source.current?.click()
   }
   const h = s.m
-  useEffect(() => () => control.current?.abort(), [])
+  useEffect(() => {
+    if (session.useSelection) void selection()
+    return () => {
+      control.current?.abort()
+      control.current = null
+    }
+  }, [])
   useEffect(() => {
     if (!message) return
     const timer = window.setTimeout(() => notify(''), 4800)
@@ -100,6 +106,25 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
       } else offer(art)
     })
   }
+  function selection() {
+    const frame = session.selection
+    if (!frame) return
+    return run('선택한 부분을 가져오는 중', async (signal) => {
+      const { selectionArtwork } = await import('../ai/proof')
+      const url = await selectionArtwork(frame, signal)
+      signal.throwIfAborted()
+      if (!url) throw Error('선택한 요소가 종이 안에 있는지 확인해 주세요.')
+      ref(url)
+    })
+  }
+  function annotate() {
+    if (!reference) return
+    return run('참고 이미지를 여는 중', async (signal) => {
+      const art = await prepareImage(reference)
+      signal.throwIfAborted()
+      offer(art)
+    })
+  }
   function sample(i: number) {
     return run('예시를 여는 중', async (signal) => {
       const plate = await readSample(i, page, session.at)
@@ -157,6 +182,8 @@ export function useArtSource(s: Ink, page: Size, session: Session) {
     keep,
     reference,
     ref,
+    selection: session.selection ? selection : undefined,
+    annotate,
     candidate,
     show,
     accept,

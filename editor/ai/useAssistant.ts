@@ -446,6 +446,7 @@ export function useAssistant({
     files,
     context,
     sample,
+    artworkSource: contextual && !stale ? basis : null,
     contextual,
     referSelection,
     request,

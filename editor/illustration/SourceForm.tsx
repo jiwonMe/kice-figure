@@ -1,6 +1,7 @@
 import { imageFamily } from '../../src/illustration/model-catalog'
 import {
   ImagePlus,
+  Scan,
   ImageUp,
   RefreshCw,
   Settings2,
@@ -131,22 +132,40 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
         ))}
       </div>
       {a.reference ? (
-        <div className="art-ref">
-          <img src={a.reference} alt="다시 그릴 참고 이미지" />
-          <span>
-            <b>참고 이미지</b>
-            <small>생성 시 함께 전송</small>
-          </span>
-          <button onClick={() => a.ref(undefined)} title="참고 이미지 빼기">
-            <X />
-          </button>
-        </div>
+        <>
+          <div className="art-ref">
+            <img src={a.reference} alt="다시 그릴 참고 이미지" />
+            <span>
+              <b>참고 이미지</b>
+              <small>생성 시 함께 전송</small>
+            </span>
+            <button onClick={() => a.ref(undefined)} title="참고 이미지 빼기">
+              <X />
+            </button>
+          </div>
+          {!s.m && (
+            <button
+              className="art-subtle art-annotate-mobile"
+              onClick={a.annotate}
+              title="기기에 있는 이미지를 복사합니다. AI를 호출하지 않습니다."
+            >
+              <Copy />
+              참고 이미지에 바로 주석 달기
+            </button>
+          )}
+        </>
       ) : (
         <div className="art-row">
           <button className="art-subtle" onClick={() => a.open('ref')}>
             <ImagePlus />
             참고 이미지
           </button>
+          {!s.m && a.selection && (
+            <button className="art-subtle" onClick={a.selection} title="선택한 부분만 참고 이미지로 가져오기">
+              <Scan />
+              선택 영역
+            </button>
+          )}
           {s.m && (
             <button className="art-subtle" onClick={() => a.ref(s.m!.url)}>
               <Copy />
@@ -223,6 +242,20 @@ export function SourceForm({ s, a }: { s: Ink; a: Art }) {
   )
 }
 export function EmptyArtwork({ a }: { a: Art }) {
+  if (a.reference)
+    return (
+      <div className="art-reference-stage">
+        <img src={a.reference} alt="참고 이미지 미리보기" />
+        <div>
+          <b>참고 이미지</b>
+          <small>이대로 주석을 넣거나, 그림 설명을 작성해 새 삽화를 생성하세요.</small>
+          <button className="art-subtle" onClick={a.annotate}>
+            <Copy />
+            복사본에 주석 달기
+          </button>
+        </div>
+      </div>
+    )
   return (
     <div className="art-empty">
       <button className="art-drop" onClick={() => a.open()}>

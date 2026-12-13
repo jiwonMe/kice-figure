@@ -1,4 +1,4 @@
-import { layerLocks, lockOwner, hiddenLayer } from '../../src/workspace/layer-selection'
+import { containsLayer, layerLocks, lockOwner, hiddenLayer } from '../../src/workspace/layer-selection'
 import { unionBounds, type LayerBox } from '../../src/workspace/layer-geometry'
 import { partBounds } from '../../src/circuits/circuit-palette'
 import { rangePoints } from '../../src/circuits/circuit-edit'
@@ -40,7 +40,14 @@ function component(m: RecordNode, key: string) {
     const i = m.components.findIndex((c: RecordNode) => c.id === key)
     if (i !== -1) return '/components/' + i
   }
-  const root = field === 'annotation' ? 'annotations' : field === 'contact' ? 'horizons' : field
+  const root =
+    field === 'annotation'
+      ? 'annotations'
+      : field === 'contact'
+        ? 'horizons'
+        : field === 'note' && m.type === 'bitmapPlate'
+          ? 'notes'
+          : field
   if (!/^[a-zA-Z]\w*$/.test(root) || !Object.hasOwn(m, root)) return
   const list = m[root]
   if (!Array.isArray(list) || !value) return '/' + root
@@ -160,10 +167,11 @@ export function locateSelection(svg: SVGSVGElement, frame: Frame, selected: Curr
 
 /** Produce a separate annotated crop. The original print and model review
  * image always remain free of editor chrome and focus overlays. */
-export function focusCrop(svg: SVGSVGElement, area: ReturnType<typeof inspect>, frame: Frame) {
+export function focusCrop(svg: SVGSVGElement, area: ReturnType<typeof inspect>, frame: Frame, artwork?: string[]) {
   const box = area.all
   if (!box) return
-  const pad = Math.max(42, Math.min(72, Math.max(box.w, box.h) * 0.18))
+  const span = Math.max(box.w, box.h)
+  const pad = artwork ? Math.max(5, Math.min(24, span * 0.075)) : Math.max(42, Math.min(72, span * 0.18))
   const x = Math.max(0, box.x - pad),
     y = Math.max(0, box.y - pad)
   const w = Math.min(frame.drawing.width, box.x + box.w + pad) - x
@@ -171,10 +179,22 @@ export function focusCrop(svg: SVGSVGElement, area: ReturnType<typeof inspect>, 
   if (w <= 0 || h <= 0) return
   const clone = svg.cloneNode(true) as SVGSVGElement
   const largest = Math.max(w, h)
-  const scale = Math.min(8, 820 / largest)
+  const scale = Math.min(8, (artwork ? 1200 : 820) / largest)
   clone.setAttribute('viewBox', [x, y, w, h].join(' '))
   clone.setAttribute('width', String(Math.ceil(w * scale)))
   clone.setAttribute('height', String(Math.ceil(h * scale)))
+  if (artwork) {
+    // Keep parent transforms and clipping paths, but leave other layers and
+    // the violet focus overlay out of the user's illustration.
+    for (const el of clone.querySelectorAll<SVGGElement>('[data-layer]')) {
+      const id = el.dataset.layer!
+      if (!artwork.some((k) => containsLayer(k, id) || containsLayer(id, k))) el.remove()
+    }
+    for (const el of clone.querySelectorAll('.role-title, .role-legend, .role-axis')) {
+      if (!el.closest('[data-layer]')) el.remove()
+    }
+    return clone
+  }
   const line = Math.max(0.4, largest / 470)
   for (const b of area.boxes.slice(0, 80)) {
     const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect')

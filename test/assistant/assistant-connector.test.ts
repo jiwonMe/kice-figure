@@ -31,6 +31,18 @@ test("the local connector only dispatches first-party drawing requests and retur
     assert.equal(u, "https://api.openai.com/v1/responses");
     const b = JSON.parse(String(init?.body));
     assert(b.stream && !b.store);
+    if (b.text.format.name === "figure_annotations") {
+      assert.equal(b.text.format.strict, true);
+      assert.equal(b.text.format.schema.properties.notes.maxItems, 4);
+      assert.equal(b.input[0].content.length, 2);
+      assert.equal(b.input[0].content[1].image_url, "data:image/png;base64,Yw==");
+      assert.match(b.instructions, /editable annotations/);
+      const data = {type: "response.output_text.delta", delta: JSON.stringify({notes: []})};
+      const done = {type: "response.completed", response: {}};
+      return new Response([data, done].map((d) => "data: " + JSON.stringify(d) + "\n\n").join(""), {
+        headers: {"content-type": "text/event-stream"},
+      });
+    }
     if (b.instructions.includes("extract short search terms")) {
       assert.equal(b.text.format.name, "figure_search");
       assert.equal(b.text.format.strict, true);
@@ -133,8 +145,18 @@ test("the local connector only dispatches first-party drawing requests and retur
   });
   assert.equal(lookup.status, 200);
   assert.match(lookup.body, /포물선/);
+  assert.equal(JSON.parse((await post("/status", {})).body).imageNotes, true);
+  const proposal = await post("/draw", {
+    output: "structured",
+    account: "a",
+    model: "x",
+    request: {stage: "image-notes", image: "data:image/png;base64,Yw==", task: "바퀴에 A", limit: 4, existing: []},
+  });
+  assert.equal(proposal.status, 200);
+  assert.match(proposal.body, /notes/);
   assert.deepEqual(calls, [
     "https://api.openai.com/v1/models",
+    "https://api.openai.com/v1/responses",
     "https://api.openai.com/v1/responses",
     "https://api.openai.com/v1/responses",
   ]);

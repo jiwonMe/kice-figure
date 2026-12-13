@@ -12,6 +12,7 @@ import { checkResponse, parseModels, ProviderError, readCompletion } from '../..
 
 type AccountStatus = {
   imageQuery?: boolean
+  imageNotes?: boolean
   structured?: boolean
   active?: Account
   saved: Account[]

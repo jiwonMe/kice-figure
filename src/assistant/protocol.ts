@@ -1,3 +1,4 @@
+import {noteInstructions, validNoteRequest, type NoteRequest} from "../illustration/note-protocol.js";
 import {answerFormat, validLabelPath, type Output, type AnswerFormat} from "./output.js";
 import {directEdit} from "./references.js";
 import {nativePolicy, nativePreference} from "./native.js";
@@ -111,9 +112,9 @@ Return patch, an array of up to 160 sequential operations. Each has op, path (JS
 /** A standalone catalog lookup only sees the newly attached pixels.
  * It has no access to the editable drawing, selected layers, filenames or prompt. */
 export type ImageQuery = {stage: "image-query"; attachments: string[]};
-export type ModelRequest = FigureRequest | ImageQuery;
+export type ModelRequest = FigureRequest | ImageQuery | NoteRequest;
 export function validModelRequest(raw: unknown): raw is ModelRequest {
-  if (validRequest(raw)) return true;
+  if (validRequest(raw) || validNoteRequest(raw)) return true;
   const r = raw as Partial<ImageQuery> | undefined;
   return (
     r?.stage === "image-query" &&
@@ -164,6 +165,20 @@ export function requestBody<W extends Wire>(
   output?: Output,
 ): Extract<ReturnType<typeof pack>, W extends "responses" ? {instructions: string} : {messages: unknown}>;
 export function requestBody(model: string, r: ModelRequest, wire: Wire, stream: boolean, output: Output = "text") {
+  if (r.stage === "image-notes") {
+    if (!validNoteRequest(r) || !validModel(model)) throw Error("삽화와 주석 요청을 확인하세요.");
+    return pack(
+      model,
+      wire,
+      stream,
+      noteInstructions(r.limit),
+      [
+        {text: "Return JSON. User request: " + JSON.stringify(r.task) + "\nExisting labels: " + JSON.stringify(r.existing)},
+        {image: r.image},
+      ],
+      answerFormat(r, output),
+    );
+  }
   if (r.stage === "image-query") {
     if (!validModelRequest(r) || !validModel(model)) throw Error("첨부 이미지를 확인하세요.");
     return pack(

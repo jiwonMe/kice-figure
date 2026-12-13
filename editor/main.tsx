@@ -65,7 +65,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const [tool, setTool] = useState<Tool>('select'),
     [preview, view] = useState(false)
   const [style, setStyle] = useState(defaults)
-  const illustrations = useIllustrationDialog()
+  const illustrations = useIllustrationDialog(state)
   const [inserting, showInsert] = useState(false)
   const [savingElement, askStore] = useState<SaveRequest>()
   const [savedElement, showSaved] = useState<string>()

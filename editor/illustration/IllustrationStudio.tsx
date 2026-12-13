@@ -5,6 +5,7 @@ import {
   Shrink,
   Layers,
   ChevronLeft,
+  ChevronRight,
   Undo2,
   Redo2,
   X,
@@ -24,6 +25,7 @@ import { assertFigureSchema } from '../../src/validate'
 import { useInk } from './useInk'
 import { useArtKeys } from './useArtKeys'
 import { useArtSource } from './useArtSource'
+import { NotePlanner, useNotePlanner } from './NotePlanner'
 import { InkCanvas } from './InkCanvas'
 import { InkList, InkToolbar } from './InkTools'
 import { InkInspector } from './InkInspector'
@@ -39,10 +41,15 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
   const s = useInk(session)
   const a = useArtSource(s, page, session)
   const { m } = s
+  const plan = useNotePlanner(s, a, page)
+  const planning = !!m && s.side === 'notes'
+  const reviewing = planning && !!plan.proposal
+  const preview = m && reviewing && !plan.original ? { ...m, notes: [...m.notes, ...plan.selected] } : m
+  const view = planning ? { ...s, view: 'print' as const, draft: undefined, inline: undefined } : s
   const [roomy, resize] = useState(false)
   const [confirm, ask] = useState(false)
   function save() {
-    if (!m || a.progress || a.candidate) return
+    if (!m || a.progress || a.candidate || reviewing) return
     try {
       assertFigureSchema({ figureVersion: 1, page: { width: page.width, height: page.height }, marks: [m] })
       apply(m)
@@ -52,13 +59,13 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
     }
   }
   function leave() {
-    if (a.progress || a.candidate || s.dirty) {
+    if (a.progress || a.candidate || s.dirty || reviewing) {
       ask(true)
       return
     }
     close()
   }
-  const keyboard = useArtKeys(s, a, save, confirm)
+  const keyboard = useArtKeys(s, a, save, confirm || planning)
   function escape() {
     if (confirm) {
       ask(false)
@@ -74,6 +81,10 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
     }
     if (s.inline !== undefined) {
       s.edit(undefined)
+      return
+    }
+    if (planning) {
+      plan.back()
       return
     }
     if (s.side === 'settings') {
@@ -110,6 +121,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
         showCloseButton={false}
         className="art-studio"
         data-has-art={!!m}
+        data-planning={planning}
         data-side={s.compact}
         data-roomy={roomy}
         onOpenAutoFocus={(e) => {
@@ -139,12 +151,12 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
           e.preventDefault()
           e.stopPropagation()
           const f = e.dataTransfer.files[0]
-          if (f && !a.candidate && !a.progress)
+          if (f && !a.candidate && !a.progress && !planning)
             void a.file(f, (e.target as Element).closest('.art-left') && s.side === 'generate' ? 'ref' : 'base')
         }}
         onPaste={(e) => {
           const f = Array.from(e.clipboardData.files).find((v) => v.type.startsWith('image/'))
-          if (!f || a.candidate || a.progress) return
+          if (!f || a.candidate || a.progress || planning) return
           e.preventDefault()
           e.stopPropagation()
           void a.file(f, (e.target as Element).closest('.art-prompt') ? 'ref' : 'base')
@@ -174,7 +186,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
             <button
               title="실행 취소"
               aria-label="삽화 실행 취소"
-              disabled={!s.canUndo || !!a.progress}
+              disabled={!s.canUndo || !!a.progress || planning}
               onClick={() => s.step()}
             >
               <Undo2 />
@@ -182,13 +194,13 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
             <button
               title="다시 실행"
               aria-label="삽화 다시 실행"
-              disabled={!s.canRedo || !!a.progress}
+              disabled={!s.canRedo || !!a.progress || planning}
               onClick={() => s.step(false)}
             >
               <Redo2 />
             </button>
           </div>
-          {m && (
+          {m && !planning && (
             <nav className="art-segment" aria-label="삽화 보기">
               {(
                 [
@@ -216,7 +228,11 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
             <button onClick={leave} title="닫기" aria-label="삽화 닫기">
               <X />
             </button>
-            <button className="art-primary" onClick={save} disabled={!m || !!a.progress || !!a.candidate}>
+            <button
+              className="art-primary"
+              onClick={save}
+              disabled={!m || !!a.progress || !!a.candidate || reviewing}
+            >
               <Check />
               {session.initial ? '변경 적용' : '삽화 넣기'}
             </button>
@@ -224,7 +240,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
         </header>
         <div className="art-body">
           <aside className="art-left">
-            {s.side !== 'settings' && (
+            {s.side !== 'settings' && !planning && (
               <div className="art-switcher art-segment">
                 <button aria-pressed={s.side === 'generate'} onClick={() => s.left('generate')}>
                   <Sparkles />
@@ -236,19 +252,41 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
                 </button>
               </div>
             )}
-            {s.side === 'settings' ? (
+            {planning ? (
+              <NotePlanner a={a} p={plan} />
+            ) : s.side === 'settings' ? (
               <ArtSettings connection={a.connection} close={() => s.left('generate')} />
             ) : s.side === 'generate' || !m ? (
               <SourceForm a={a} s={s} />
             ) : (
-              <InkList s={s} />
+              <>
+                <button className="plan-start" onClick={plan.open}>
+                  <Sparkles />
+                  AI 주석 초안
+                  <ChevronRight />
+                </button>
+                <InkList s={s} />
+              </>
             )}
           </aside>
           <section className="art-main" aria-label="삽화 작업 공간">
-            {m ? <InkCanvas s={s} m={m} page={page} /> : <EmptyArtwork a={a} />}
-            {m && s.view === 'edit' && <InkToolbar s={s} />}
+            {preview ? <InkCanvas s={view} m={preview} page={page} /> : <EmptyArtwork a={a} />}
+            {m && s.view === 'edit' && !planning && <InkToolbar s={s} />}
+            {reviewing && (
+              <div className="note-review">
+                <button onClick={plan.back}>취소</button>
+                <button aria-pressed={plan.original} onClick={() => plan.compare(!plan.original)}>
+                  <Layers />
+                  {plan.original ? '제안 보기' : '적용 전 보기'}
+                </button>
+                <button className="art-primary" onClick={plan.accept} disabled={!plan.selected.length}>
+                  <Check />
+                  {plan.selected.length}개 적용
+                </button>
+              </div>
+            )}
           </section>
-          {m && (
+          {m && !planning && (
             <aside className="art-right">
               <InkInspector a={a} s={s} />
             </aside>
@@ -257,13 +295,13 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
         <nav className="art-mobile">
           <button aria-pressed={s.compact === 'left'} onClick={() => s.section('left')}>
             <Layers />
-            이미지·레이어
+            {planning ? 'AI 주석' : '이미지·레이어'}
           </button>
           <button aria-pressed={s.compact === 'canvas'} onClick={() => s.section('canvas')}>
             <MousePointer2 />
-            {m ? '편집' : '예시·불러오기'}
+            {planning ? '미리보기' : m ? '편집' : '예시·불러오기'}
           </button>
-          {m && (
+          {m && !planning && (
             <button aria-pressed={s.compact === 'right'} onClick={() => s.section('right')}>
               <SlidersHorizontal />
               속성
