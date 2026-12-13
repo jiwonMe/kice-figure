@@ -85,3 +85,21 @@ test("compatible servers can send complete JSON or streaming chat results", asyn
     (e) => e instanceof Error && /인증/.test(e.message) && !e.message.includes("never echo"),
   );
 });
+
+test("uploaded images remain ordered between the canvas and retrieved examples", () => {
+  const a = "data:image/png;base64,Yg==",
+    b = "data:image/jpeg;base64,Yw==";
+  const entry = {...sample, attachments: [a, b]};
+  const chat = requestBody("model", entry, "chat", true).messages![1].content as Array<{image_url?: {url: string}}>;
+  assert.deepEqual(
+    chat.flatMap((p) => p.image_url?.url ?? []),
+    [image, a, b, image],
+  );
+  const response = requestBody("model", entry, "responses", true).input![0].content;
+  assert.deepEqual(
+    response.flatMap((p) => ("image_url" in p ? (p.image_url ?? []) : [])),
+    [image, a, b, image],
+  );
+  assert.ok(!validRequest({...sample, attachments: ["https://example.invalid/picture.png"]}));
+  assert.ok(!validRequest({...sample, attachments: [a, b, a, b, a]}));
+});

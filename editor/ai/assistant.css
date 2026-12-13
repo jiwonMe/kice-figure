@@ -913,3 +913,226 @@ main:has(.ai-proof) .rail.folded {
 main:has(.ai-proof) .canvas-space {
   padding-top: 0;
 }
+.ai-panel .ai-tags .ai-add-image {
+  gap: 3px;
+}
+.ai-file-issue,
+.ai-file-drop,
+.ai-attachments,
+.ai-attachments > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ai-panel .ai-file-issue {
+  justify-content: space-between;
+  color: #ffc29e;
+  line-height: 1.45;
+  font-size: 11px;
+  padding-top: 9px;
+  overflow-wrap: anywhere;
+}
+.ai-file-issue button {
+  flex: none;
+}
+.ai-file-drop {
+  position: absolute;
+  inset: 6px;
+  z-index: 5;
+  border-radius: 14px;
+  justify-content: center;
+  flex-direction: column;
+  pointer-events: none;
+  background: #2f2444eb;
+  border: 1.5px dashed #b380ff;
+  backdrop-filter: blur(9px);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ai-file-drop svg {
+  width: 34px;
+  height: 34px;
+  color: #d7baff;
+  stroke-width: 1.45;
+  margin-bottom: 6px;
+}
+.ai-file-drop small {
+  font-weight: 400;
+}
+.ai-attachments {
+  margin-top: 13px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ai-attachments > div,
+.ai-attach-more {
+  flex: none;
+  position: relative;
+  width: 55px;
+  height: 49px;
+  justify-content: center;
+  border-radius: 8px;
+  background: #252529;
+  color: #b3acc3;
+}
+.ai-attachment {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: white;
+}
+.ai-attachment img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ai-attachment span {
+  position: absolute;
+  font-size: 10px;
+  bottom: 2px;
+  left: 2px;
+  line-height: 14px;
+  padding: 0 4px;
+  border-radius: 4px;
+  color: white;
+  background: #242127cf;
+}
+.ai-attachment svg {
+  opacity: 0;
+  position: absolute;
+  color: white;
+  background: #161519a1;
+  box-shadow: 0 0 0 50px #161519a1;
+}
+.ai-attachment:hover svg,
+.ai-attachment:focus-visible svg {
+  opacity: 1;
+}
+.ai-attachments .ai-detach {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  width: 18px;
+  height: 18px;
+  background: #48474c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #ffffff2b;
+  color: white;
+}
+.ai-attachments .ai-detach:hover {
+  background: #16161c;
+}
+.ai-attachments .ai-detach svg {
+  width: 12px;
+  height: 12px;
+}
+.ai-attach-more {
+  background: transparent;
+  border: 1px dashed #ffffff32;
+}
+.ai-attach-more:hover {
+  border-color: #b59afd;
+  background: #c8a1ff0d;
+}
+.ai-panel .ai-file-note {
+  font-size: 10.5px;
+  line-height: 1.45;
+  margin-top: 8px;
+  word-break: keep-all;
+  color: #c8c2d2;
+}
+.ai-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #29292c;
+  border: 1px solid #ffffff26;
+  border-radius: 14px;
+  width: min(870px, 94vw);
+  max-width: min(870px, 94vw);
+  max-height: 90dvh;
+  padding: 16px;
+  color: #f2f2f2;
+  overflow: hidden;
+}
+.ai-photo > h2 {
+  font-size: 13px;
+  font-weight: 600;
+  padding-right: 42px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ai-photo > p {
+  color: #bab9c3;
+  font-size: 11px;
+}
+.ai-photo-scroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 8px;
+  background: #202023;
+}
+.ai-photo-scroll > button {
+  width: 100%;
+  height: min(66dvh, 690px);
+  cursor: zoom-in;
+  display: flex;
+}
+.ai-photo-scroll > button[data-zoom='true'] {
+  width: 200%;
+  height: 135dvh;
+  cursor: zoom-out;
+}
+.ai-photo-scroll img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+@container (width<315px) {
+  .ai-tags button {
+    font-size: 10.5px;
+    padding-inline: 5px;
+    gap: 3px;
+  }
+  .ai-attachments > div,
+  .ai-attach-more {
+    width: 46px;
+    height: 42px;
+  }
+  .ai-attachments {
+    gap: 9px;
+  }
+}
+@media (pointer: coarse) {
+  .ai-attachments .ai-detach {
+    height: 23px;
+    width: 23px;
+    top: -9px;
+    right: -7px;
+  }
+}
+
+.ai-compare-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.ai-compare-bar label {
+  font-size: 11px;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ai-compare-bar select {
+  background: #313137;
+  color: white;
+  color-scheme: dark;
+  border-radius: 7px;
+  padding: 6px;
+  font-size: 12px;
+}

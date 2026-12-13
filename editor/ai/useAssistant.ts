@@ -1,3 +1,4 @@
+import { useImageInputs, type Attachment } from './useImageInputs'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { generateFigure, type RenderCheck, type ProgressEvent, type Version } from '../../src/assistant/engine'
 import { ProviderError } from '../../src/assistant/wire'
@@ -23,6 +24,7 @@ type Job = {
   before?: RenderCheck<Drawing>
   versions: Option[]
   items: Entry[]
+  images: Attachment[]
   only: string[]
   review: number
   reviews: number
@@ -67,6 +69,7 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
   const [confirm, ask] = useState(false)
   const textRef = useRef<HTMLTextAreaElement>(null)
   const busy = working(job)
+  const files = useImageInputs(busy)
   const current = job?.versions[index]
   const stale = !!job && (job.source.doc !== frame.doc || job.source.hidden !== frame.hidden)
   const selected = useMemo(() => {
@@ -79,6 +82,10 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
   const panel = open && active
   const query = prompt.trim()
   const activeDoc = current?.doc ?? frame.doc
+  const imageTask = activeDoc.marks?.length
+    ? '현재 도판의 요소를 첨부 이미지에 맞게 수정해 줘. 요청과 관련 없는 요소는 유지해 줘.'
+    : '첨부 이미지를 보고 도형, 글자, 배치가 잘 맞도록 편집 가능한 도판으로 재현해 줘.'
+  const request = query || (files.images.length ? imageTask : '')
   const amount = auto ? connection.examples : 0
   const items = useMemo(
     () => (panel && (query || pins.length) ? relevant(rows, query, activeDoc, amount, pins, excluded) : []),
@@ -114,6 +121,7 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
     stop()
     control.current = undefined
     if (restore && job) type(job.task)
+    if (!restore) files.clear()
     update(undefined)
     select(0)
     inspect(true)
@@ -128,9 +136,9 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
     pin(pins.filter((x) => x !== id))
     exclude([...excluded, id])
   }
-  function begin(text = query, retry = false) {
+  function begin(text = request, retry = false) {
     const task = text.trim()
-    if (!task || busy || settings || connection.loading || control.current || !present) return
+    if (!task || busy || files.pending || settings || connection.loading || control.current || !present) return
     if (!connection.configured || !modelName(connection)) {
       setup(true)
       return
@@ -152,6 +160,7 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
       source,
       task,
       items: examples,
+      images: files.images,
       versions: prior,
       only: scoped,
       channel: connection.channel,
@@ -187,6 +196,7 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
         source: input,
         before,
         scope: { selected: scoped, hidden: source.hidden },
+        attachments: files.images.map((f) => f.src),
         examples: refs.examples,
         editable: refs.editable,
         guidance: guidance(task, input, examples, before.drawing),
@@ -245,6 +255,9 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
   }
   return {
     open,
+    files,
+    request,
+    imageTask,
     launch,
     hide,
     prompt,

@@ -51,7 +51,9 @@ async function scenario(...answers: unknown[]) {
 }
 test("each visual review receives the last accepted render, editable JSON and local observations", async () => {
   const {run, requests, drafts, progress} = await scenario(rect, move(72), done);
+  run.attachments = ["data:image/png;base64,ZXhhbXBsZQ=="];
   const report = await generateFigure(run);
+  for (const r of requests) assert.deepEqual(r.attachments, run.attachments);
   assert.deepEqual(report, {attempt: 3, valid: 2, tokens: 33, report: done.summary});
   assert.deepEqual(
     requests.map((v) => v.stage),

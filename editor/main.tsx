@@ -585,6 +585,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     !!tab.starter &&
     !ai.job &&
     !ai.prompt &&
+    !ai.files.items.length &&
     state.doc === seed.frame.doc &&
     !reference &&
     file === seed.title &&
@@ -796,7 +797,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                 insert={insert}
                 more={() => showInsert(true)}
               />
-              {comparing && <ProofStage ai={ai} reopen={() => toggleRight(true)} />}
+              {comparing && <ProofStage key={ai.job?.started} ai={ai} reopen={() => toggleRight(true)} />}
             </CanvasSpace>
             {!preview && selectionTools.menu && (
               <SelectionMenu

@@ -13,7 +13,7 @@ async function payload(req: IncomingMessage) {
   let n = 0;
   for await (const chunk of req) {
     n += chunk.length;
-    if (n > 18_000_000) throw fail(413);
+    if (n > 28_000_000) throw fail(413);
     parts.push(chunk);
   }
   try {

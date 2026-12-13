@@ -17,6 +17,7 @@ type Engine<T> = {
   source: FigureSpec;
   before: RenderCheck<T>;
   scope: EditScope;
+  attachments?: string[];
   examples: ReferenceInput[];
   editable: Map<string, FigureSpec>;
   guidance: string;
@@ -119,6 +120,7 @@ export async function generateFigure<T>(run: Engine<T>) {
       guidance,
       current: describe(current, scope),
       image: check.image,
+      ...(run.attachments?.length ? {attachments: run.attachments} : {}),
       feedback: [report, check.notes.join("\n"), repair].filter(Boolean).join("\n").slice(0, 19800),
     };
     const raw = await run.generate(request, (characters) => {

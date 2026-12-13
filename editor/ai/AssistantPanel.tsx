@@ -35,6 +35,7 @@ import { modelName } from './connection'
 import { UsageLink } from './ConnectionDialog'
 import { searchReferences } from './sources'
 import type { Assistant, Status } from './useAssistant'
+import { AttachmentButton, Attachments } from './Attachments'
 import './assistant.css'
 
 const caption = (row: Entry) => examCaption(row) + ' · ' + (row.id.match(/F0*(\d+)$/)?.[1] ?? '1') + '번 그림'
@@ -458,7 +459,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
   }
   useEffect(resize, [ai.prompt, ai.again])
   const send = () => {
-    if (ai.prompt.trim() && !busy && !locked) ai.begin()
+    if (ai.request && !busy && !locked) ai.begin()
   }
   return (
     <div className="ai-compose">
@@ -472,6 +473,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
       )}
       <div className="ai-input" data-ongoing={busy}>
         <div className="ai-tags">
+          <AttachmentButton ai={ai} />
           <button
             disabled={busy}
             aria-label="참고 기출 선택"
@@ -493,6 +495,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
             </button>
           )}
         </div>
+        <Attachments ai={ai} />
         <textarea
           ref={ai.textRef}
           aria-label="도판 요청"
@@ -503,11 +506,14 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
           placeholder={
             busy
               ? '다음 요청을 미리 적어 두세요…'
-              : current
-                ? '이 변경안에서 더 바꿀 점은…'
-                : blank
-                  ? '그리고 싶은 도판을 설명하세요…'
-                  : '바꾸고 싶은 부분을 설명하세요…'
+              : ai.files.items.length
+                ? '설명을 적거나 바로 보내세요. ' +
+                  (blank && !current ? '첨부한 그림을 도판으로 재현합니다.' : '이미지에 맞춰 수정합니다.')
+                : current
+                  ? '이 변경안에서 더 바꿀 점은…'
+                  : blank
+                    ? '그리고 싶은 도판을 설명하세요…'
+                    : '바꾸고 싶은 부분을 설명하세요…'
           }
           onCompositionStart={() => (composing.current = true)}
           onCompositionEnd={() => (composing.current = false)}
@@ -541,8 +547,8 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
             <button
               className="ai-send"
               onClick={send}
-              disabled={!ai.prompt.trim() || locked || ai.settings || !!c.loading}
-              title="요청 보내기 ↵"
+              disabled={!ai.request || ai.files.pending || locked || ai.settings || !!c.loading}
+              title={!ai.prompt.trim() && ai.files.images.length ? ai.imageTask : '요청 보내기 ↵'}
               aria-label="AI 요청 보내기"
             >
               <ArrowUp />
@@ -587,7 +593,13 @@ export function AssistantPanel({ ai, blank, fold }: { ai: Assistant; blank: bool
     requestAnimationFrame(() => ai.textRef.current?.focus())
   }
   return (
-    <aside className="ai-panel" aria-label="도판 AI 패널">
+    <aside className="ai-panel" aria-label="도판 AI 패널" {...ai.files.handlers}>
+      {ai.files.over && (
+        <div className="ai-file-drop">
+          <Images />
+          이미지를 여기에 놓으세요<small>최대 4장 · 한 장당 20MB</small>
+        </div>
+      )}
       <div className="ai-heading">
         <Sparkles />
         <strong>도판 AI</strong>
@@ -657,51 +669,75 @@ export function ProofStage({ ai, reopen }: { ai: Assistant; reopen: () => void }
   const [mode, view] = useState<'after' | 'split' | 'side'>('after')
   const [percent, swipe] = useState(50)
   const [zoom, magnify] = useState(false)
-  const job = ai.job!,
-    after = ai.current?.image,
-    before = job.before?.image
+  const job = ai.job!
+  const [compare, choose] = useState(job.images.length && !job.source.doc.marks?.length ? 0 : -1)
+  const original = job.images[compare]
+  const after = ai.current?.image,
+    before = original?.src ?? job.before?.image
+  const comparison = original ? '첨부 ' + (compare + 1) : '수정 전'
+  const alt = original ? '첨부 이미지 ' + (compare + 1) : '수정 전 도판'
   const both = !!(after && before)
   const method = both ? mode : 'after'
   return (
     <section className="ai-proof" aria-label="AI 변경안 비교" data-active={ai.busy}>
-      <div className="ai-segment" aria-label="비교 방식" role="group">
-        <button aria-pressed={method === 'after'} onClick={() => view('after')}>
-          변경안
-        </button>
-        <button aria-pressed={method === 'split'} disabled={!both} onClick={() => view('split')}>
-          겹쳐 비교
-        </button>
-        <button aria-pressed={method === 'side'} disabled={!both} onClick={() => view('side')}>
-          나란히
-        </button>
+      <div className="ai-compare-bar">
+        <div className="ai-segment" aria-label="비교 방식" role="group">
+          <button aria-pressed={method === 'after'} onClick={() => view('after')}>
+            변경안
+          </button>
+          <button aria-pressed={method === 'split'} disabled={!both} onClick={() => view('split')}>
+            겹쳐 비교
+          </button>
+          <button aria-pressed={method === 'side'} disabled={!both} onClick={() => view('side')}>
+            나란히
+          </button>
+        </div>
+        {job.images.length > 0 && (
+          <label>
+            비교 기준
+            <select
+              aria-label="비교 기준"
+              value={original ? compare : -1}
+              onChange={(e) => {
+                choose(+e.target.value)
+                if (method === 'after') view('side')
+              }}
+            >
+              <option value="-1">수정 전</option>
+              {job.images.map((file, i) => (
+                <option value={i} key={file.id}>
+                  첨부 {i + 1}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
       <div className="ai-viewport" data-zoom={zoom}>
         <div className="ai-proof-sheets" data-mode={method} onDoubleClick={() => magnify(!zoom)}>
           {method === 'side' && (
             <div>
-              <span>수정 전</span>
-              <img src={before} alt="수정 전 도판" />
+              <span>{comparison}</span>
+              <img src={before} alt={alt} />
             </div>
           )}
           <div>
             {method === 'side' && <span>변경안</span>}
-            {(before || after) && (
-              <img src={after || before} draggable={false} alt={after ? 'AI 변경안' : '수정 전 도판'} />
-            )}
+            {(before || after) && <img src={after || before} draggable={false} alt={after ? 'AI 변경안' : alt} />}
             {method === 'split' && (
               <>
                 <div className="ai-curtain" style={{ clipPath: 'inset(0 ' + (100 - percent) + '% 0 0)' }}>
-                  <img draggable={false} src={before} alt="수정 전 도판" />
+                  <img draggable={false} src={before} alt={alt} />
                 </div>
                 <b style={{ left: percent + '%' }}>
                   <GalleryHorizontalEnd />
                 </b>
                 <div className="ai-legend">
-                  <span>수정 전</span>
+                  <span>{comparison}</span>
                   <span>변경안</span>
                 </div>
                 <input
-                  aria-label="수정 전 표시 비율"
+                  aria-label={comparison + ' 표시 비율'}
                   type="range"
                   min="0"
                   max="100"

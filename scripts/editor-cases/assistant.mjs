@@ -70,6 +70,92 @@ async function service(page, script) {
   return log;
 }
 export default {
+  async aiImages({page, wait, json, shot}) {
+    const log = await service(page, (i) => (i === 0 ? {patch: [add(element("그래프", 143))]} : done));
+    await start(page);
+    await configure(page, {reviews: 2, examples: 0});
+    const fieldFiles = field(page, "첨부할 이미지 파일");
+    const upload = async (file) => {
+      const picker = page.waitForEvent("filechooser");
+      await button(page, "이미지 첨부");
+      await (await picker).setFiles(file);
+    };
+    const url = "/library/2025-CSAT-earth1-Q16-F01.png";
+    const bytes = Buffer.from(
+      await page.evaluate(async (url) => Array.from(new Uint8Array(await (await fetch(url)).arrayBuffer())), url),
+    );
+    const file = {name: "개인자료.png", mimeType: "image/png", buffer: bytes};
+    await upload(file);
+    const first = connected(page, "첨부 이미지 1 확대");
+    await first.waitFor();
+    const source = await first.locator("img").getAttribute("src");
+    await first.click();
+    await page.locator(".ai-photo").waitFor();
+    await wait(250);
+    await shot("ai-enlarge");
+    await button(page, "첨부 이미지 확대 보기");
+    await page.keyboard.press("Escape");
+    await wait(270);
+    const send = async (method) =>
+      textArea(page).evaluate(async (input, method) => {
+        const data = new DataTransfer();
+        const blob = await (await fetch("/library/2025-CSAT-earth1-Q16-F02.png")).blob();
+        data.items.add(new File([blob], "개인사진.png", {type: blob.type}));
+        if (method === "paste")
+          input.dispatchEvent(new ClipboardEvent("paste", {clipboardData: data, bubbles: true, cancelable: true}));
+        else {
+          input.dispatchEvent(new DragEvent("dragover", {dataTransfer: data, bubbles: true, cancelable: true}));
+          input.dispatchEvent(new DragEvent("drop", {dataTransfer: data, bubbles: true, cancelable: true}));
+        }
+      }, method);
+    await send("paste");
+    await connected(page, "첨부 이미지 2 확대").waitFor();
+    await send("drop");
+    await connected(page, "첨부 이미지 3 확대").waitFor();
+    await shot("ai-attached");
+    await button(page, "첨부 이미지 2 삭제");
+    await page.keyboard.press("Control+Alt+t");
+    await page.locator(".ai-quick:visible").click();
+    assert.equal(await page.locator(".ai-attachments").count(), 0);
+    await page.keyboard.press("Alt+1");
+    await wait(230);
+    assert.equal(await page.locator(".ai-attachment").count(), 2);
+    await button(page, "AI 요청 보내기");
+    await received(page);
+    assert.equal(log.length, 2);
+    for (const call of log) {
+      assert.equal(call.images.length, 3);
+      assert.equal(call.images[1], source);
+      assert.ok(call.words.includes("첨부 이미지"));
+      assert.ok(call.words.includes("User attachment 2"));
+      assert.doesNotMatch(call.words, /개인자료|개인사진/);
+    }
+    assert.deepEqual(log[1].images.slice(1), log[0].images.slice(1));
+    assert.notEqual(log[1].images[0], log[0].images[0]);
+    await button(page, "나란히");
+    assert.equal(await field(page, "비교 기준").inputValue(), "0");
+    assert.equal(await page.locator(".ai-proof img").first().getAttribute("src"), source);
+    await field(page, "비교 기준").selectOption("1");
+    assert.equal(await page.locator(".ai-proof img").first().getAttribute("src"), log[1].images[2]);
+    await shot("ai-attached-after");
+    await button(page, "첨부 이미지 1 삭제");
+    await type(page, "이어서 다듬어 줘");
+    await received(page);
+    assert.equal(log[2].images.length, 2);
+    assert.equal(log[2].images[1], log[1].images[2]);
+    await button(page, "적용");
+    assert.equal(await page.locator(".ai-attachments").count(), 0);
+    await button(page, "도판 AI 닫기");
+    assert.doesNotMatch(JSON.stringify(await json()), /base64|개인자료|개인사진/);
+    await page.keyboard.press("Control+k");
+    await fieldFiles.setInputFiles({...file, buffer: Buffer.from("invalid")});
+    await page.locator(".ai-file-issue").waitFor();
+    assert.equal(await page.locator(".ai-attachment").count(), 0);
+    await fieldFiles.setInputFiles(Array.from({length: 5}, () => file));
+    await connected(page, "첨부 이미지 4 확대").waitFor();
+    assert.match(await page.locator(".ai-file-issue").innerText(), /최대 4장/);
+    assert.equal(await page.locator(".ai-attachment").count(), 4);
+  },
   async aiPhone({page, shot, wait}) {
     await page.setViewportSize({width: 390, height: 844});
     const log = await service(page, () => ({patch: [add(element("기체 A", 143)), add(element("기체 B", 143))]}));

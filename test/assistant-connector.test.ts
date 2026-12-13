@@ -33,6 +33,12 @@ test("the local connector only dispatches first-party drawing requests and retur
     assert(b.stream && !b.store);
     assert.match(b.instructions, /Figure Studio/);
     assert.equal(b.input[0].content[1].type, "input_image");
+    assert.deepEqual(
+      b.input[0].content
+        .filter((p: {type: string}) => p.type === "input_image")
+        .map((p: {image_url: string}) => p.image_url),
+      ["data:image/png;base64,YQ==", "data:image/png;base64,Yg=="],
+    );
     const s = [
       {type: "response.output_text.delta", delta: "완료"},
       {type: "response.completed", response: {usage: {output_tokens: 7}}},
@@ -81,6 +87,7 @@ test("the local connector only dispatches first-party drawing requests and retur
       scope: "전체",
       current: "{}",
       image: "data:image/png;base64,YQ==",
+      attachments: ["data:image/png;base64,Yg=="],
       examples: [],
       feedback: "",
       guidance: "",
