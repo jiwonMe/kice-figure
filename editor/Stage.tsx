@@ -1,3 +1,4 @@
+import { usePlotInk } from './usePlotInk'
 import { placeFlowNode } from '../src/flow-compose'
 import type { FlowDiagramMark } from '../src/flow-types'
 import { FlowChoice, type FlowOffer } from './FlowChoice'
@@ -229,6 +230,15 @@ export function Stage({
   }, [svg])
   useLayoutEffect(() => positionMaps(svg, drawing.positions), [svg, drawing.positions])
   const typing = editing?.source === svg && !preview ? editing : undefined
+  const plot = usePlotInk({
+    doc,
+    id,
+    svg,
+    z,
+    enabled: tool === 'select' && !typing && !preview && !bulk && !t.menu && !pendingFlow,
+    editPart,
+    warn,
+  })
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return
     cancelGesture()
@@ -238,6 +248,7 @@ export function Stage({
   function doubleClick(e: React.MouseEvent<HTMLDivElement>) {
     if (
       typing ||
+      plot.active ||
       tool !== 'select' ||
       space ||
       preview ||
@@ -290,6 +301,7 @@ export function Stage({
   }, [doc, id, drawing, svg, z, liveMap, mapDraft, bulk, t.bounds])
   useEffect(() => {
     const wheel = (e: WheelEvent) => {
+      if ((e.target as Element).closest('.plot-ink[data-paste]')) return
       e.preventDefault()
       if (gesture.current || wire.isOpen || typing) return
       const rect = host.current!.getBoundingClientRect()
@@ -503,6 +515,11 @@ export function Stage({
       e.preventDefault()
       return
     }
+    if (plot.active) {
+      e.preventDefault()
+      plot.finish()
+      return
+    }
     const key = el.closest('[data-handle]')?.getAttribute('data-handle')
     const h = key ? selection.handles[+key] : undefined
     const text = tool === 'select' ? textAt(svg, drawing.text, e.clientX, e.clientY) : undefined
@@ -572,6 +589,10 @@ export function Stage({
           move({ x: pan.x + dx * z, y: pan.y + dy * z })
         },
       }
+      return
+    }
+    if (plot.active) {
+      gesture.current = plot.start(e) ?? null
       return
     }
     if (tool === 'wire') {
@@ -858,6 +879,10 @@ export function Stage({
     const g = gesture.current
     if (!e.isPrimary) return
     if (!g) {
+      if (plot.active) {
+        if (!end && !space && board.current?.contains(e.target as Element)) plot.track(e)
+        return
+      }
       if (!end && !space && board.current?.contains(e.target as Element)) {
         if (tool === 'pen') {
           const b = svg.getBoundingClientRect()
@@ -885,7 +910,7 @@ export function Stage({
   const cursor =
     space || preview || tool === 'pan'
       ? 'grab'
-      : tool === 'select'
+      : tool === 'select' && !plot.active
         ? 'default'
         : tool === 'text'
           ? 'text'
@@ -934,6 +959,7 @@ export function Stage({
         onPointerLeave={() => {
           wire.leave()
           author.leave()
+          plot.leave()
         }}
         style={{ width: w, height: h, marginLeft: pan.x, marginTop: pan.y - 14 }}
       >
@@ -979,7 +1005,7 @@ export function Stage({
         {typing && <InlineText hit={typing} doc={doc} update={batchUpdate} close={() => write(undefined)} />}
         {!preview && !typing && (
           <svg ref={guides} className="gizmo" width={w} height={h}>
-            {tool === 'select' && (
+            {tool === 'select' && !plot.active && (
               <SelectionOverlay
                 bounds={t.bounds.current}
                 ids={t.ids}
@@ -991,6 +1017,7 @@ export function Stage({
               />
             )}
             {tool === 'select' &&
+              !plot.active &&
               !sweep &&
               selection.boxes.map(({ x, y, w, h }, i) => (
                 <rect
@@ -1004,7 +1031,7 @@ export function Stage({
                   strokeWidth={1}
                 />
               ))}
-            {tool === 'select' && !sweep && selection.frame && (
+            {tool === 'select' && !plot.active && !sweep && selection.frame && (
               <SelectionFrame
                 box={selection.frame}
                 handles={selection.handles}
@@ -1014,7 +1041,7 @@ export function Stage({
               />
             )}
             {readout && <GuideLines lines={readout.lines} z={z} />}
-            {tool === 'select' && !sweep && !focusWire && (
+            {tool === 'select' && !plot.active && !sweep && !focusWire && (
               <GizmoHandles
                 toggle={(h) => t.select(togglePart({ id, focusPart, parts: t.parts }, h))}
                 parts={t.parts}
@@ -1029,7 +1056,7 @@ export function Stage({
                 update={update}
               />
             )}
-            {!sweep && !space && tool === 'select' && !gesture.current && (t.hover || measure) && (
+            {!sweep && !space && tool === 'select' && !plot.active && !gesture.current && (t.hover || measure) && (
               <HoverOverlay
                 bounds={t.bounds.current}
                 ids={t.ids}
@@ -1039,7 +1066,7 @@ export function Stage({
                 z={z}
               />
             )}
-            {!sweep && !space && tool === 'select' && t.spacing && (
+            {!sweep && !space && tool === 'select' && !plot.active && t.spacing && (
               <SpacingOverlay
                 boxes={
                   t.inside
@@ -1053,6 +1080,7 @@ export function Stage({
             )}
             {wire.guides}
             {author.guides}
+            {plot.guides}
           </svg>
         )}
       </div>
@@ -1068,6 +1096,7 @@ export function Stage({
         />
       )}
       {!preview && author.bar}
+      {plot.bar}
       {wire.palette}
       {wire.selectionBar}
       {wire.drawing && !wire.isOpen && (

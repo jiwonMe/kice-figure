@@ -1,6 +1,96 @@
 import assert from "node:assert/strict";
 
 export default {
+  async plotInk({page, wait, shot, get, h, drag}) {
+    const b = await page.locator(".drawing>svg").boundingBox(),
+      key = (k) => page.keyboard.press(k);
+    const at = (x, y) => page.mouse.click(b.x + 80 + 40 * x, b.y + 305 - 24 * y);
+    const button = (name) => page.locator(".plot-ink").getByRole("button", {name, exact: true});
+    await key("g");
+    await page.getByRole("checkbox", {name: "격자선"}).click();
+    await page.mouse.move(b.x + 80, b.y + 65);
+    await page.mouse.down();
+    await page.mouse.move(b.x + 480, b.y + 305, {steps: 8});
+    await page.mouse.up();
+    await wait(225);
+    await shot("blank-graph");
+    const initial = await get();
+    assert.equal(initial.type, "signalPlot");
+    assert.equal(initial.series.length, 0);
+    assert.deepEqual(initial.grid.columns, [2, 4, 6, 8]);
+    await button("곡선 그리기").click();
+    await at(1, 1);
+    await at(4, 8);
+    await at(8, 5);
+    await key("Backspace");
+    await page.mouse.move(b.x + 400, b.y + 210);
+    await shot("plot-ink");
+    await at(8, 4);
+    await key("Enter");
+    await wait(200);
+    const m = await get();
+    assert.deepEqual(
+      m.series[0].knots.map((p) => [p.x, p.y]),
+      [
+        [1, 1],
+        [4, 8],
+        [8, 4],
+      ],
+    );
+    assert.equal(m.series[0].knots[1].out.y, 0);
+    await drag(h("S1 2번 점"), 12, 8);
+    assert((await get()).series[0].knots[1].y < 8);
+    await button("점 찍기").click();
+    await at(7, 7);
+    await button("그래프에 추가").click();
+    await wait(200);
+    const one = (await get()).series[1];
+    assert.equal(one.markersOnly, true);
+    assert.equal(one.knots.length, 1);
+    await button("좌표 붙여넣기").click();
+    const area = page.getByLabel("좌표 두 열");
+    await area.fill("X Y\n2 xx");
+    await button("그래프에 추가").click();
+    await page.getByRole("alert").filter({hasText: "2행"}).waitFor();
+    await area.fill("X\tY\n0\t7\n4\t3\n7\t5");
+    await button("점선으로 연결").click();
+    await shot("plot-paste");
+    await area.press("Control+Enter");
+    await wait(185);
+    const pasted = (await get()).series[2];
+    assert.deepEqual(
+      pasted.knots.map((p) => [p.x, p.y]),
+      [
+        [0, 7],
+        [4, 3],
+        [7, 5],
+      ],
+    );
+    assert.deepEqual(pasted.dash, [6, 4]);
+    await shot("plot-made");
+    await button("꺾은선 그리기").click();
+    await at(2, 6);
+    await key("Escape");
+    await wait();
+    assert.equal((await get()).series.length, 3);
+    await button("꺾은선 그리기").click();
+    await at(3, 2);
+    await page.keyboard.down("Shift");
+    await at(6, 3);
+    await page.keyboard.up("Shift");
+    await page.mouse.click(b.x + 410, b.y + 150, {button: "right"});
+    await wait(200);
+    assert.deepEqual(
+      (await get()).series[3].knots.map((p) => [p.x, p.y]),
+      [
+        [3, 2],
+        [6, 2],
+      ],
+    );
+    await key("Control+z");
+    await wait(160);
+    assert.equal((await get()).series.length, 3);
+  },
   async signal({page, wait, click, shot, get, last, insert, drag, h, pick}) {
     await insert("파형과 구간별 그래프");
     const s = async (i) => (await get()).series[i];
@@ -12,7 +102,7 @@ export default {
     assert((await s(0)).period > initial.period);
     await drag(h("S1 끝"), -17, 0);
     assert((await s(0)).end < initial.end);
-    await click("꺾은선");
+    await page.locator(".right").getByText("꺾은선", {exact: true}).first().click();
     await wait();
     const curve = await s(1);
     assert.equal(curve.kind, "curve");

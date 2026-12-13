@@ -95,7 +95,7 @@ export function removeSignalPart(m: SignalPlotMark, key: string) {
   } else if (kind === "probes") (next.series[i] as PeriodicTrace).probes!.splice(j, 1);
   else if (kind === "knots") {
     const s = next.series[i] as SampleTrace;
-    if (s.knots.length <= 2) return m;
+    if (s.knots.length <= (s.markersOnly ? 1 : 2)) return m;
     s.knots = withoutSample(s.knots, j);
   } else return m;
   return next;
@@ -106,7 +106,7 @@ export function splitTrace(s: SampleTrace, i: number, t = 0.5): SampleTrace {
 }
 export function appendSample(s: SampleTrace): SampleTrace {
   const end = s.knots.at(-1)!,
-    prev = s.knots.at(-2)!;
+    prev = s.knots.at(-2) ?? end;
   return {...s, knots: [...s.knots, {x: end.x + (end.x - prev.x || 1), y: end.y}]};
 }
 export function freezeWave(s: PeriodicTrace): SampleTrace {
@@ -221,7 +221,7 @@ export function sampleSheet(s: SampleTrace, path: Path): Sheet {
     rows,
     headers: ["점", "X", "Y", "표기", "반지름", "끊기"],
     append: () => [[path, appendSample(s).knots]],
-    removeRow: (i) => (s.knots.length <= 2 ? [] : [[path, withoutSample(s.knots, i)]]),
+    removeRow: (i) => (s.knots.length <= (s.markersOnly ? 1 : 2) ? [] : [[path, withoutSample(s.knots, i)]]),
     write({row, col}, matrix) {
       const next = structuredClone(s.knots);
       matrix.forEach((line, j) =>

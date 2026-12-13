@@ -249,7 +249,7 @@ function App() {
           ? 'shapes:' + mark.shapes[0].id
           : undefined
     void change({ ...state.doc, marks }, String(marks.length - 1), '', state.hidden, undefined, focus)
-    if (!drawn || !style.repeat || writingTool(tool)) setTool(mark.type === 'circuit' ? 'wire' : 'select')
+    if (!drawn || !style.repeat || mark.type==='signalPlot' || writingTool(tool)) setTool(mark.type === 'circuit' ? 'wire' : 'select')
     if (innerWidth < 760) {
       toggleLeft(false)
       toggleRight(false)

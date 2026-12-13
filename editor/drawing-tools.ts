@@ -1,5 +1,8 @@
 import {
   Circle,
+  ChartSpline,
+  SquareChartGantt,
+  Axis3D,
   Diamond,
   RectangleHorizontal,
   Workflow,
@@ -27,6 +30,7 @@ import {
   Minus,
   type LucideIcon,
 } from 'lucide-react'
+import { axesTool, axesDraft, chartDefaults } from '../src/plot-compose'
 import { flowDraft, flowTool } from '../src/flow-compose'
 import { drawGuide } from '../src/guide-edit'
 import { shapeOutline } from '../src/free-drawing'
@@ -55,6 +59,14 @@ export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
   formula: ['수식', Sigma, 'M', '수식을 놓을 곳을 클릭하고 기호를 입력하세요.'],
   textBox: ['텍스트 상자', RectangleEllipsis, '', '대각선으로 드래그해 상자를 그리고 내용을 입력하세요.'],
   callout: ['말풍선', MessageSquare, 'B', '상자 크기를 드래그해 정하고 꼬리 끝을 옮기세요.'],
+  plotAxes: [
+    '그래프 축',
+    ChartSpline,
+    'G',
+    '드래그해 빈 그래프를 놓으세요. 점·꺾은선·곡선을 선택해 직접 그릴 수 있습니다.',
+  ],
+  plotPlane: ['사분면', Axis3D, '', '중앙이 원점인 좌표평면을 그리세요. Shift 정사각형 · Alt 중심 기준'],
+  plotFrame: ['테두리 그래프', SquareChartGantt, '', '드래그해 영역을 정한 뒤 그래프 안에 점을 찍으세요.'],
   flowBox: ['과정 상자', Workflow, 'F', '드래그로 도형 크기 지정 · 연결점을 끌어 다음 도형 추가'],
   flowDecision: ['판단 마름모', Diamond, '⇧F', '도형을 그린 뒤 연결점을 끌어 조건에 따른 경로를 만드세요.'],
   flowOval: ['순서도 타원', Circle, '', '원하는 위치에 놓고 안쪽 글자를 입력하세요.'],
@@ -69,6 +81,7 @@ export const families: { name: string; tools: Tool[] }[] = [
   { name: '선과 측정', tools: ['rule', 'arrow', 'doubleArrow', 'dashedLine', 'dimension', 'angle', 'leader'] },
   { name: '경로', tools: ['pen', 'pencil'] },
   { name: '텍스트와 수식', tools: ['text', 'formula', 'textBox', 'callout'] },
+  { name: '그래프', tools: ['plotAxes', 'plotPlane', 'plotFrame'] },
   { name: '순서도', tools: ['flowBox', 'flowDecision', 'flowOval', 'flowStart', 'flowText'] },
   { name: '회로', tools: ['wire'] },
 ]
@@ -78,6 +91,7 @@ export const toolKey = (e: KeyboardEvent) => {
 }
 
 export const defaults = {
+  ...chartDefaults,
   stroke: '#222222',
   strokeWidth: 1.35,
   fill: '#d9d9d9',
@@ -133,6 +147,7 @@ export function makeDrawing(
   shift: boolean,
   alt: boolean,
 ): FigureMark {
+  if (axesTool(tool)) return axesDraft(tool, x, y, dx, dy, style.fontSize, style.strokeWidth, style, shift, alt)
   if (flowTool(tool)) {
     const mark = flowDraft(tool, x, y, dx, dy, style.fontSize, style.strokeWidth, shift)
     if (style.dashed) mark.nodes[0].dash = [5, 4]

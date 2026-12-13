@@ -546,7 +546,7 @@
   box-shadow: inset 0 0 0 1px var(--blue);
 }
 
-@container (width < 520px) {
+@container (width < 540px) {
   .studio-help {
     display: none;
   }
@@ -557,7 +557,7 @@
     bottom: 14px;
   }
   .tools button {
-    width: min(32px, calc((100cqw - 111px) / 9));
+    width: min(32px, calc((100cqw - 121px) / 10));
     height: 32px;
   }
   .tool-family:nth-child(2)::after,

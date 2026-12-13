@@ -205,7 +205,7 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
           </button>
           <button
             className="remove"
-            disabled={s.knots.length <= 2}
+            disabled={s.knots.length <= (s.markersOnly ? 1 : 2)}
             onClick={() => selectPart(key, removeSignalPart(m, 'knots:' + s.id + ':' + j))}
           >
             <Trash2 />점 삭제
@@ -293,11 +293,13 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
               />
             )
           })}
-          <Toggle
-            label="점만 표시"
-            checked={!!s.markersOnly}
-            onChange={(v) => set(p, { ...s, markersOnly: v, dot: v && !s.dot ? fs * 0.15 : s.dot })}
-          />
+          {s.knots.length > 1 && (
+            <Toggle
+              label="점만 표시"
+              checked={!!s.markersOnly}
+              onChange={(v) => set(p, { ...s, markersOnly: v, dot: v && !s.dot ? fs * 0.15 : s.dot })}
+            />
+          )}
           {num([...p, 'dot'], '점 반지름', 0, 0, 40)}
         </>
       )}

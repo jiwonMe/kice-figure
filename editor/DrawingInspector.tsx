@@ -1,3 +1,4 @@
+import { axesTool } from '../src/plot-compose'
 import { flowTool } from '../src/flow-compose'
 import { PaintField } from './PaintField'
 import { Numeric, Section } from './PropertyControls'
@@ -18,9 +19,10 @@ export function DrawingInspector({
 }) {
   const [name, Icon, key, tip] = definitions[tool]
   const set = (values: Partial<DrawingStyle>) => change({ ...style, ...values })
+  const axis = axesTool(tool)
   const free = tool === 'pen' || tool === 'pencil'
   const fills = shapeTool(tool) || tool === 'rect' || tool === 'circle'
-  const toggle = (field: 'dashed' | 'filled' | 'fillPaths' | 'repeat', label: string) => (
+  const toggle = (field: 'dashed' | 'filled' | 'fillPaths' | 'repeat' | 'grid' | 'ticks', label: string) => (
     <button
       className="draw-switch"
       role="checkbox"
@@ -59,11 +61,38 @@ export function DrawingInspector({
             </p>
           )}
         </Section>
+        {axis && (
+          <Section name="그래프 범위">
+            <Numeric
+              name="가로축 최대"
+              value={style.maxX}
+              bounds={[0.00001, 1e9, 0.1]}
+              change={(maxX) => set({ maxX })}
+            />
+            <Numeric
+              name="세로축 최대"
+              value={style.maxY}
+              bounds={[0.00001, 1e9, 0.1]}
+              change={(maxY) => set({ maxY })}
+            />
+            {toggle('ticks', '눈금과 숫자')}
+            {toggle('grid', '격자선')}
+            {(style.ticks || style.grid) && (
+              <Numeric
+                name="눈금 구간 수"
+                value={style.divisions}
+                bounds={[1, 24, 1]}
+                change={(divisions) => set({ divisions })}
+              />
+            )}
+            {tool === 'plotPlane' && <p>원점 양쪽으로 같은 범위를 표시합니다.</p>}
+          </Section>
+        )}
         <Section name="새 요소">
           {tool === 'polygon' && (
             <Numeric name="꼭짓점 수" value={style.sides} bounds={[3, 32, 1]} change={(sides) => set({ sides })} />
           )}
-          {(writingTool(tool) || tool === 'angle' || tool === 'dimension') && (
+          {(axis || writingTool(tool) || tool === 'angle' || tool === 'dimension') && (
             <Numeric
               name="글자 크기"
               value={style.fontSize}
@@ -96,7 +125,7 @@ export function DrawingInspector({
           {((fills && style.filled) || (free && style.fillPaths)) && (
             <PaintField name="채움 색" value={style.fill} change={(fill) => set({ fill })} />
           )}
-          {!writingTool(tool) && toggle('repeat', '이 도구로 계속 그리기')}
+          {!axis && !writingTool(tool) && toggle('repeat', '이 도구로 계속 그리기')}
           <button className="style-reset" onClick={() => change(defaults)}>
             <RotateCcw />
             기본값으로 재설정

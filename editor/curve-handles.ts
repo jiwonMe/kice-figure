@@ -24,7 +24,7 @@ export function curveHandles(
   const parent = options.parent ?? key
   const names = knots.map((_, i) => key + ':' + i)
   const linked = [parent, ...names]
-  const mid = cubicSegment(knots[0], knots[1]).at(0.5)
+  const mid = knots.length === 1 ? knots[0] : cubicSegment(knots[0], knots[1]).at(0.5)
   const trace: Handle = {
     ...mid,
     focus: parent,

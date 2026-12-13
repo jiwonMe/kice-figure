@@ -95,6 +95,18 @@ const series = {
       ["kind", "id", "start", "intervals"],
     ),
     object(
+      {
+        ...style,
+        kind: {const: "curve"},
+        xScale: id,
+        yScale: id,
+        markersOnly: {const: true},
+        knots: {...list(knot, 1), maxItems: 1},
+        dot: zero,
+      },
+      ["kind", "id", "markersOnly", "knots"],
+    ),
+    object(
       {...style, kind: {const: "curve"}, xScale: id, yScale: id, markersOnly: flag, knots: list(knot, 2), dot: zero},
       ["kind", "id", "knots"],
     ),
