@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom'
 import { useEffect, useState } from 'react'
-import { Plus, Minus, ChevronDown, Scan, Check, Grid2X2, Focus, Shapes } from 'lucide-react'
+import { Plus, Minus, ChevronDown, Scan, Check, Grid2X2, Focus, Ruler, Shapes } from 'lucide-react'
 import { definitions, families } from './drawing-tools'
 import {
   DropdownMenu,
@@ -115,6 +115,8 @@ export function ZoomMenu({
   focus,
   magnify,
   grid,
+  rulers,
+  toggleRulers,
   toggle,
   preview,
 }: {
@@ -124,6 +126,8 @@ export function ZoomMenu({
   focus?: () => void
   magnify: (ratio: number) => void
   grid: boolean
+  rulers: boolean
+  toggleRulers: () => void
   toggle: (yes: boolean) => void
   preview: boolean
 }) {
@@ -163,6 +167,9 @@ export function ZoomMenu({
           {!preview && (
             <>
               <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={toggleRulers}>
+                {rulers ? <Check /> : <Ruler />}눈금자와 안내선<DropdownMenuShortcut>⇧U</DropdownMenuShortcut>
+              </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => toggle(!grid)}>
                 {grid ? <Check /> : <Grid2X2 />}격자 표시<DropdownMenuShortcut>⇧G</DropdownMenuShortcut>
               </DropdownMenuItem>

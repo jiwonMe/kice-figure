@@ -1,5 +1,7 @@
 import { draggingElement, elementMime, type ElementInfo } from './saved-elements'
 import { ElementPreview } from './SavedElements'
+import { Rulers } from './Rulers'
+import { emptyRulers, type RulerState } from '../src/ruler-guides'
 import { ResizeFrame, resizeGesture } from './LayerResize'
 import { copyDrag } from './copy-drag'
 import { PathBar } from './PathTools'
@@ -65,6 +67,7 @@ export type StageMemory = {
   zoom?: number | null
   pan?: { x: number; y: number }
   grid?: boolean
+  rulers?: RulerState
   pen?: import('./useAuthoring').PenMemory
 }
 interface StageProps {
@@ -143,13 +146,16 @@ export function Stage({
     gesture = useRef<Gesture | null>(null)
   const [space, setSpace] = useState(false),
     [grid, toggle] = useState(memory.grid ?? false)
+  const [rulers, setRulers] = useState<RulerState>(() => memory.rulers ?? emptyRulers())
+  const snapLines = rulers.visible ? rulers.lines : []
+  const toggleRulers = () => setRulers((q) => ({ ...q, visible: !q.visible }))
   const [drop, outlineDrop] = useState<{ x: number; y: number; plan?: DropPlan; saved?: ElementInfo }>()
   const [viewport, resize] = useState({ w: 0, h: 0 }),
     [zoom, setZoom] = useState<number | null>(memory.zoom ?? null),
     [pan, move] = useState(memory.pan ?? { x: 0, y: 0 })
   useLayoutEffect(() => {
-    Object.assign(memory, { zoom, pan, grid })
-  }, [memory, zoom, pan, grid])
+    Object.assign(memory, { zoom, pan, grid, rulers })
+  }, [memory, zoom, pan, grid, rulers])
   const [resizeDraft, showResize] = useState<LayerBox>()
   const [measure, measureEdges] = useState(false)
   const [readout, setReadout] = useState<DragReadout>()
@@ -191,6 +197,7 @@ export function Stage({
       editPart(part, m, layer)
     },
     pins,
+    rulers: snapLines,
     tool,
     style,
     z,
@@ -440,6 +447,11 @@ export function Stage({
         !document.querySelector('[role=menu]:not([data-state=closed]),[role=dialog]:not([data-state=closed])')
       ) {
         const mod = e.metaKey || e.ctrlKey
+        if (!mod && e.shiftKey && e.code === 'KeyU' && !preview) {
+          e.preventDefault()
+          toggleRulers()
+          return
+        }
         const command =
           mod && (e.code === 'Digit0' || e.code === 'Numpad0')
             ? () => magnify(1 / z)
@@ -598,7 +610,7 @@ export function Stage({
       setReadout(undefined)
     }
     const motion = (dx: number, dy: number, e: PointerEvent<HTMLDivElement>) =>
-      snapLayerMotion(frame, peers, dx, dy, z, e.shiftKey, e.ctrlKey || e.metaKey)
+      snapLayerMotion(frame, peers, dx, dy, z, e.shiftKey, e.ctrlKey || e.metaKey, snapLines)
     gesture.current = {
       x,
       y,
@@ -801,7 +813,7 @@ export function Stage({
         warn('위치가 데이터에 연결된 레이어는 끌어 복제할 수 없습니다. 복제 메뉴를 사용하세요.')
         return
       }
-      gesture.current = { x, y, ...copyDrag(svg, t.bounds.current, ids, z, t, paintSweep, setReadout) }
+      gesture.current = { x, y, ...copyDrag(svg, t.bounds.current, ids, z, t, paintSweep, setReadout, snapLines) }
       return
     }
     if (inBatch && (!e.shiftKey || t.ids.includes(picked))) {
@@ -930,6 +942,10 @@ export function Stage({
           return
         }
       }
+      const whole =
+        !hit && !grip && (index === null || moveWhole) && key && t.bounds.current.has(key)
+          ? selectionTargets(t.bounds.current, [key])
+          : undefined
       const move = (dx: number, dy: number, e: PointerEvent<HTMLDivElement>, end = false) => {
         if (grip && index !== null) {
           const snap = alignDrag(
@@ -942,6 +958,7 @@ export function Stage({
             e.metaKey || e.ctrlKey,
             focusPart,
             subjects,
+            snapLines,
           )
           if (!end) setReadout({ x: e.clientX - rect.left, y: e.clientY - rect.top, lines: snap.lines })
           try {
@@ -950,7 +967,14 @@ export function Stage({
             warn((error as Error).message)
           }
         } else {
-          if (e.shiftKey && index === null && !hit) {
+          if (whole) {
+            const snap = snapLayerMotion(
+              whole.frame, whole.peers, dx, dy, z, e.shiftKey, e.ctrlKey || e.metaKey, snapLines,
+            )
+            if (!end) setReadout({ x: e.clientX - rect.left, y: e.clientY - rect.top, lines: snap.lines })
+            dx = snap.dx
+            dy = snap.dy
+          } else if (e.shiftKey && index === null && !hit) {
             if (Math.abs(dx) > Math.abs(dy)) dy = 0
             else dx = 0
           }
@@ -1347,7 +1371,21 @@ export function Stage({
           </button>
         </div>
       )}
+      {!preview && rulers.visible && (
+        <Rulers
+          state={rulers}
+          change={setRulers}
+          z={z}
+          {...viewport}
+          origin={{ x: (viewport.w - w) / 2 + pan.x, y: (viewport.h - h) / 2 + pan.y - 14 }}
+          art={{ x: 0, y: 0, w: width, h: height }}
+          bounds={t.bounds.current}
+          active={tool === 'select' && !space && !typing && !plot.active}
+        />
+      )}
       <ZoomMenu
+        rulers={rulers.visible}
+        toggleRulers={toggleRulers}
         host={zoomHost}
         {...{ z, reset, magnify, preview, grid, toggle }}
         focus={t.ids.length && !preview ? focusSelection : undefined}

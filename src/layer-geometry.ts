@@ -1,3 +1,4 @@
+import {closestRuler, type RulerGuide} from "./ruler-guides.js";
 import {markPath, node, type Change, type RecordNode, type Path} from "./figure-path.js";
 
 export type LayerBox = {x: number; y: number; w: number; h: number};
@@ -112,6 +113,7 @@ export function snapLayerMotion(
   z: number,
   lock = false,
   free = false,
+  guides: readonly RulerGuide[] = [],
 ) {
   const fixed = lock ? (Math.abs(dx) > Math.abs(dy) ? "y" : "x") : undefined;
   const motion = {x: fixed === "x" ? 0 : dx, y: fixed === "y" ? 0 : dy};
@@ -137,6 +139,23 @@ export function snapLayerMotion(
               other = b;
             }
           }
+      const line = closestRuler(
+        guides,
+        key,
+        [0, 0.5, 1].map((f) => frame[key] + motion[key] + frame[size] * f),
+        z,
+      );
+      if (line) {
+        motion[key] += line.delta;
+        const x = frame.x + motion.x,
+          y = frame.y + motion.y;
+        lines.push(
+          v
+            ? {x: x - 14 / z, y: line.at, x2: x + frame.w + 14 / z, y2: line.at}
+            : {x: line.at, y: y - 14 / z, x2: line.at, y2: y + frame.h + 14 / z},
+        );
+        continue;
+      }
       if (guide === undefined || !other) continue;
       motion[key] += adjust;
       const x = frame.x + motion.x,

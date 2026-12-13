@@ -534,11 +534,11 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       title: file,
       frame: state,
       reference,
-      view: { pan: memory.pan, zoom: memory.zoom, grid: memory.grid },
+      view: { pan: memory.pan, zoom: memory.zoom, grid: memory.grid, rulers: memory.rulers },
     }),
     persist: async () => {
       const id = await drafts.persist()
-      if (id) return { id, view: { pan: memory.pan, zoom: memory.zoom, grid: memory.grid } }
+      if (id) return { id, view: { pan: memory.pan, zoom: memory.zoom, grid: memory.grid, rulers: memory.rulers } }
     },
     canClose: () => drafts.status !== 'failure' && drafts.status !== 'writing',
     ready: async () => {

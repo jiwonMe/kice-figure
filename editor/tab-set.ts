@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
+import { readRulers } from '../src/ruler-guides'
 import type { StageMemory } from './Stage'
 
-export type ViewSettings = Pick<StageMemory, 'grid' | 'zoom' | 'pan'>
+export type ViewSettings = Pick<StageMemory, 'grid' | 'zoom' | 'pan' | 'rulers'>
 export type RememberedFile = { id: string; view: ViewSettings }
 export type SavedTabs = { files: RememberedFile[]; active: string }
 const key = 'kice-figure.tab-set.v1'
-// The tab set contains only local draft IDs and camera settings.
+// The tab set contains only local draft IDs and editor view settings.
 // Reopening reads current IndexedDB data, so it cannot overwrite a later edit.
 function read(): SavedTabs | undefined {
   try {
@@ -15,7 +16,7 @@ function read(): SavedTabs | undefined {
     for (const f of saved.files) {
       if (typeof f?.id !== 'string' || files.some((t) => t.id === f.id)) continue
       const { zoom, pan, grid } = f.view ?? {}
-      const view: ViewSettings = { grid: grid === true }
+      const view: ViewSettings = { grid: grid === true, rulers: readRulers(f.view?.rulers) }
       if (Number.isFinite(zoom) && zoom >= 0.05 && zoom <= 10) view.zoom = zoom
       if (Number.isFinite(pan?.x) && Number.isFinite(pan?.y)) view.pan = { x: pan.x, y: pan.y }
       files.push({ id: f.id, view })

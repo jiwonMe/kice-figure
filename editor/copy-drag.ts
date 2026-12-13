@@ -1,3 +1,4 @@
+import type { RulerGuide } from '../src/ruler-guides'
 import { snapLayerMotion, type LayerBounds } from '../src/layer-geometry'
 import { selectionTargets, type Marquee } from './SelectionOverlay'
 import type { DragReadout } from './gizmo-alignment'
@@ -15,11 +16,12 @@ export function copyDrag(
   tools: SelectionTools,
   show: (draft?: Marquee) => void,
   guides: (readout?: DragReadout) => void,
+  rulers: RulerGuide[],
 ) {
   const { frame, peers } = selectionTargets(bounds, ids)
   peers.push(frame)
   const motion = (dx: number, dy: number, e: Keys) =>
-    snapLayerMotion(frame, peers, dx, dy, z, e.shiftKey, e.ctrlKey || e.metaKey)
+    snapLayerMotion(frame, peers, dx, dy, z, e.shiftKey, e.ctrlKey || e.metaKey, rulers)
   const originals = Array.from(svg.querySelectorAll<SVGGElement>('[data-layer]')).filter((el) =>
     ids.includes(el.dataset.layer!),
   )

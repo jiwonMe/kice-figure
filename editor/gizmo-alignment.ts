@@ -1,3 +1,4 @@
+import { closestRuler, type RulerGuide } from '../src/ruler-guides'
 import type { Handle, LinkPreview } from './gizmo'
 import type { GizmoShape } from './gizmo-shapes'
 
@@ -91,6 +92,7 @@ export function alignDrag(
   free = false,
   focusPart?: string,
   exclude: Handle[] = [],
+  rulers: RulerGuide[] = [],
 ) {
   const current = handles[index],
     shape = current?.visual
@@ -151,5 +153,30 @@ export function alignDrag(
         )
       }
     }
+  if (!free && rulers.length) {
+    const ends = ['timeEnd', 'lineEnd', 'noteEnd', 'curveKnot'].includes(shape.kind)
+    const target: Axis[] =
+      shape.kind === 'resizeSide' && !shift
+        ? (['x', 'y'] as Axis[]).filter((axis) => (axis === 'x' ? shape.sx : shape.sy))
+        : ends && !shift
+          ? ['x', 'y']
+          : enabled
+    for (const axis of target) {
+      if (locked === axis) continue
+      const v = axis === 'x'
+      const start = current[axis] + (v ? dx : dy)
+      const m = closestRuler(
+        rulers,
+        axis,
+        edges(shape, axis).map((n) => start + n),
+        z,
+      )
+      if (!m) continue
+      delta[axis] = (v ? dx : dy) + m.delta
+      const k = v ? current.y + delta.y : current.x + delta.x
+      const s = 17 / z
+      lines.push(v ? { x: m.at, y: k - s, x2: m.at, y2: k + s } : { x: k - s, y: m.at, x2: k + s, y2: m.at })
+    }
+  }
   return { dx: delta.x, dy: delta.y, lines }
 }

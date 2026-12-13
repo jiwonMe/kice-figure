@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 
 import { PinHint, closestPin, type Pin, type PinPair } from './DrawingPins'
 import { Check, CornerDownLeft, Undo2, X } from 'lucide-react'
 import { curvePath, type CurveKnot } from '../src/cubic'
+import { closestRuler, type RulerGuide } from '../src/ruler-guides'
 import { pencilKnots, outlineMark } from '../src/free-drawing'
 import { constrainLine, shapeDraft } from '../src/shape-transform'
 import type { LayerBounds } from '../src/layer-geometry'
@@ -27,7 +28,15 @@ function constrain(p: Point, base: Point) {
   return { x: round(base.x + v.x), y: round(base.y + v.y) }
 }
 /** Object edges, centres and prior pen anchors are magnetic in screen pixels. */
-function snapToInk(p: Point, bounds: LayerBounds, points: Point[], z: number, keys: Keys, pins: Pin[]): Target {
+function snapToInk(
+  p: Point,
+  bounds: LayerBounds,
+  points: Point[],
+  z: number,
+  keys: Keys,
+  pins: Pin[],
+  guides: RulerGuide[],
+): Target {
   const q = { x: round(p.x), y: round(p.y), lines: [] as GuideLine[] }
   if (keys.metaKey || keys.ctrlKey) return q
   const pin = closestPin(pins, p, z)
@@ -50,6 +59,14 @@ function snapToInk(p: Point, bounds: LayerBounds, points: Point[], z: number, ke
       for (const f of [0, 0.5, 1]) visit(b[axis] + (vertical ? b.w : b.h) * f, cross)
     }
     for (const k of points) visit(k[axis], k[other])
+    const hit = closestRuler(guides, axis, [p[axis]], z)
+    if (hit) {
+      q[axis] = hit.at
+      const d = 16 / z
+      line = vertical
+        ? { x: hit.at, y: p.y - d, x2: hit.at, y2: p.y + d }
+        : { x: p.x - d, y: hit.at, x2: p.x + d, y2: hit.at }
+    }
     if (line) q.lines.push(line)
   }
   return q
@@ -116,6 +133,7 @@ export function useAuthoring({
   unit,
   bounds,
   pins,
+  rulers,
   add,
   cancel,
 }: {
@@ -130,6 +148,7 @@ export function useAuthoring({
   unit: number
   bounds: { current: LayerBounds }
   pins: { current: Pin[] }
+  rulers: RulerGuide[]
   add: (m: FigureMark, write: boolean, separate?: boolean, pair?: PinPair) => void
   cancel: () => void
 }) {
@@ -219,7 +238,7 @@ export function useAuthoring({
     if (total >= 3 && first && length(p, first) * z <= 8 && !keys.ctrlKey && !keys.metaKey)
       return { x: first.x, y: first.y, lines: [] }
     if (keys.shiftKey && anchor) return { ...constrain(p, anchor), lines: [] }
-    const q = snapToInk(p, bounds.current, points, z, keys, pins.current)
+    const q = snapToInk(p, bounds.current, points, z, keys, pins.current, rulers)
     if (!points.length && !keys.altKey && q.pin?.end && q.pin.layer === id)
       q.pin = { ...q.pin, name: q.pin.name + ' · 이어 그리기' }
     return q
@@ -286,12 +305,12 @@ export function useAuthoring({
         },
       }
     }
-    const origin = snapToInk(p, bounds.current, [], z, e, pins.current)
+    const origin = snapToInk(p, bounds.current, [], z, e, pins.current, rulers)
     const draw = (dx: number, dy: number, event: Press): Draft => {
       const click = Math.hypot(dx, dy) * z < 2
       const end = click
         ? origin
-        : snapToInk({ x: p.x + dx, y: p.y + dy }, bounds.current, [], z, event, pins.current)
+        : snapToInk({ x: p.x + dx, y: p.y + dy }, bounds.current, [], z, event, pins.current, rulers)
       const a = origin.x,
         b = origin.y
       const line =
