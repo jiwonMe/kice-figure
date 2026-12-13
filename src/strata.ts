@@ -25,8 +25,12 @@ export function strata(m: StrataMark) {
       const extra =
         fault && ((i === fault.first && offset > 0) || (i === fault.last && offset < 0)) ? Math.abs(offset) : 0;
       const dx = offset ? (fault?.dx ?? 0) : 0;
-      const source = offset ? {...section, origin: {x: section.origin.x + dx, y: section.origin.y + offset}} : section;
-      clipped(clip, (q) => face(q, d, source, section.radius + extra + Math.abs(dx)));
+      const continuous = offset && section.bed.continuousPattern;
+      const source =
+        offset && !continuous
+          ? {...section, origin: {x: section.origin.x + dx, y: section.origin.y + offset}}
+          : section;
+      clipped(clip, (q) => face(q, d, source, section.radius + (continuous ? Math.abs(offset) : extra) + Math.abs(dx)));
     }
   function line(i: number, target = p) {
     const {profile} = contacts[i];

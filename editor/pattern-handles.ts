@@ -1,3 +1,4 @@
+import { minTileStep } from '../src/pattern-tile'
 import type { DiagramPoint } from '../src/diagram-types'
 import { hasColumns, inkAngle, inkPitch, type InkPattern } from '../src/pattern-motifs'
 import { dragAngle } from './gizmo-alignment'
@@ -21,7 +22,7 @@ export function patternHandles(
     c = Math.cos(theta),
     s = Math.sin(theta)
   const u = columns ? (m.offset ?? 0) % pitch : 0,
-    v = (m.phase ?? 0) % (columns ? 2 * step : step)
+    v = (m.phase ?? 0) % (columns && m.kind !== 'tile' ? 2 * step : step)
   const at = (dx: number, dy: number) => ({ x: center.x + dx * c + dy * s, y: center.y - dx * s + dy * c })
   const origin = at(u, v)
   const common = { focus, showFor: [focus] }
@@ -58,7 +59,11 @@ export function patternHandles(
     const interval = horizontal ? pitch : step
     const count = Math.max(1, Math.min(10, Math.round(distance / interval)))
     const extent = interval * count
-    const value = (n: number) => put(key, Math.max(radius / (m.kind === 'hatch' ? 4090 : 177), 0.1, n))
+    const value = (n: number) =>
+      put(
+        key,
+        Math.max(m.kind === 'tile' ? minTileStep(m, radius) : radius / (m.kind === 'hatch' ? 4090 : 177), 0.1, n),
+      )
     const q = horizontal ? at(u - extent, v) : at(u, v + extent)
     handles.push({
       ...common,

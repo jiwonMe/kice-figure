@@ -1,3 +1,4 @@
+import {stampKinds,symbolLimit} from "../src/pattern-tile.js"
 import {inkKinds} from "../src/pattern-motifs.js";
 export const id = {type: "string", pattern: "\\S"};
 export const number = {type: "number"};
@@ -13,7 +14,7 @@ export const object = (properties: Record<string, unknown>, required: string[] =
 });
 export const position = {x: number, y: number};
 export const inkPattern = object(
-  {kind: {enum: [...inkKinds]}, pitch:positive,offset:number,angle: number, spacing: positive, size: positive, phase: number, color: id,seed:{type:"integer"},length:positive,opacity:fraction},
+  {kind: {enum: [...inkKinds]}, symbols:{type:"array",maxItems:symbolLimit,items:object({kind:{enum:[...stampKinds]},u:fraction,v:fraction,angle:number,scale:{...positive,maximum:8}},["kind","u","v"])}, pitch:positive,offset:number,angle: number, spacing: positive, size: positive, phase: number, color: id,seed:{type:"integer"},length:positive,opacity:fraction},
   ["kind", "spacing"],
 );
 export const label = {

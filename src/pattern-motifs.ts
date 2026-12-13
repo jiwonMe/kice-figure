@@ -1,8 +1,20 @@
+import type {PatternStamp} from "./pattern-tile.js";
 import {seeded} from "./seeded.js";
 import {rad} from "./orbit-geometry.js";
 import type {DiagramPoint} from "./diagram-types.js";
 
-export const inkKinds = ["hatch", "dots", "brick", "crosses", "chevron", "bars", "pebbles", "grain", "fibers"] as const;
+export const inkKinds = [
+  "hatch",
+  "dots",
+  "brick",
+  "crosses",
+  "chevron",
+  "bars",
+  "pebbles",
+  "grain",
+  "fibers",
+  "tile",
+] as const;
 export type InkKind = (typeof inkKinds)[number];
 
 export interface InkPattern {
@@ -19,6 +31,7 @@ export interface InkPattern {
   phase?: number;
   offset?: number;
   color?: string;
+  symbols?: PatternStamp[];
 }
 
 export function hasColumns(kind: InkKind) {
@@ -31,6 +44,7 @@ export function inkPitch(m: InkPattern) {
   return m.pitch ?? m.spacing * ({brick: 2, crosses: 2, chevron: 2, bars: 1.65, pebbles: 1.9}[m.kind as string] ?? 1);
 }
 export function inkLength(m: InkPattern) {
+  if (m.kind === "tile") return m.length ?? Math.min(m.spacing, inkPitch(m)) * 0.31;
   return m.length ?? (m.kind === "fibers" ? m.spacing * 2.5 : Math.min(m.spacing * 0.75, inkPitch(m) * 0.69));
 }
 

@@ -193,6 +193,6 @@ export function primitiveOutline(m: RecordNode): ContourDrawingMark | undefined 
 export function patternOutline(m: ContourDrawingMark, kind: InkKind) {
   const shape = m.shapes[0];
   const {width, height} = contourShape(shape);
-  const spacing = Math.max(7, Math.hypot(width, height) / 350);
+  const spacing = Math.max(kind === "tile" ? 24 : 7, Math.hypot(width, height) / (kind === "tile" ? 64 : 350));
   return {...m, shapes: [{...shape, pattern: {kind, spacing}}]};
 }

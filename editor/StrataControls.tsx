@@ -382,18 +382,25 @@ export function StrataControls(props: ScienceProps<StrataMark>) {
     p = ['beds', i],
     focus = bedOptions[i][0]
   const pattern = (
-    <PatternFields
-      fields={fields}
-      path={[...p, 'pattern']}
-      value={b.pattern}
-      radius={radius}
-      editing={kind === 'pattern'}
-      onEdit={() => select('pattern:' + b.id)}
-      onDone={() => select(focus)}
-      onPattern={(v) =>
-        v ? set([...p, 'pattern'], v) : b.pattern && selectPart(focus, removeStrataPart(m, 'pattern:' + b.id))
-      }
-    />
+    <>
+      {b.pattern &&
+        fault &&
+        i >= fault.first &&
+        i <= fault.last &&
+        toggle([...p, 'continuousPattern'], '단층 너머까지 무늬 잇기')}
+      <PatternFields
+        fields={fields}
+        path={[...p, 'pattern']}
+        value={b.pattern}
+        radius={radius}
+        editing={kind === 'pattern'}
+        onEdit={() => select('pattern:' + b.id)}
+        onDone={() => select(focus)}
+        onPattern={(v) =>
+          v ? set([...p, 'pattern'], v) : b.pattern && selectPart(focus, removeStrataPart(m, 'pattern:' + b.id))
+        }
+      />
+    </>
   )
   if (kind === 'pattern')
     return (

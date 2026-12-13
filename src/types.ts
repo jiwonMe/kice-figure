@@ -1,4 +1,6 @@
 import type {StrataMark} from "./strata-types.js";
+export type {InkKind, InkPattern} from "./pattern-motifs.js";
+export type {StampKind, PatternStamp} from "./pattern-tile.js";
 export type * from "./strata-types.js";
 import type {TrajectoryMark} from "./trajectory-types.js";
 export type * from "./trajectory-types.js";

@@ -1,3 +1,5 @@
+import { TileEditor } from './TileEditor'
+import { minTileStep } from '../src/pattern-tile'
 import { SlidersHorizontal, X } from 'lucide-react'
 import {
   hasColumns,
@@ -23,8 +25,15 @@ const names: Record<InkKind, string> = {
   chevron: 'V자',
   bars: '짧은 선',
   pebbles: '자갈',
+  tile: '기호 타일',
 }
 const swatches: Record<InkKind, React.ReactNode> = {
+  tile: (
+    <g>
+      <path d="M2 6h6m-3-3v6m12-3h6m-3-3v6m12-3h6m-3-3v6" />
+      <path d="M12 12l3.5 3.5L12 19l-3.5-3.5ZM27 12l3.5 3.5L27 19l-3.5-3.5Z" />
+    </g>
+  ),
   hatch: <path d="M-4 23L23-4M4 23L31-4M12 23L39-4M20 23L47-4M-12 23L15-4M-20 23L7-4" />,
   dots: <path strokeWidth={2.25} strokeDasharray=".1 6.9" d="M5 3H40M1.5 8H40M5 13H40M1.5 18H40" />,
   grain: (
@@ -96,9 +105,17 @@ export function PatternFields({
   onPattern?: (pattern?: InkPattern) => void
 }) {
   const { set, num, text, clear } = fields
-  const minimum = (kind: InkKind) => Math.max(0.1, r / (kind === 'hatch' ? 4090 : 177))
+  const minimum = (kind: InkKind) =>
+    kind === 'tile'
+      ? minTileStep(v ?? { kind, spacing: 24 }, r)
+      : Math.max(0.1, r / (kind === 'hatch' ? 4090 : 177))
   const assign = (kind?: InkKind) => {
     const next = kind ? { ...v, spacing: Math.max(v?.spacing ?? 7, minimum(kind)), kind } : undefined
+    if (next?.kind === 'tile' && v?.kind !== 'tile' && !v?.symbols) {
+      next.pitch = next.spacing = Math.max(24, minimum('tile'))
+      next.size = 1
+      delete next.length
+    }
     if (next?.pitch && hasColumns(next.kind)) next.pitch = Math.max(next.pitch, minimum(kind!))
     if (onPattern) return onPattern(next)
     if (next) set(q, next)
@@ -115,6 +132,16 @@ export function PatternFields({
       <PatternSwatches value={v?.kind} onPick={assign} />
       {v && (
         <>
+          {v.kind === 'tile' && (
+            <TileEditor
+              value={v}
+              radius={r}
+              save={(next) => {
+                if (onPattern) onPattern(next)
+                else set(q, next)
+              }}
+            />
+          )}
           {onEdit && (
             <div className="science-row">
               <button onClick={editing ? onDone : onEdit}>
@@ -152,13 +179,17 @@ export function PatternFields({
           {hasColumns(v.kind) && num([...q, 'offset'], '가로 시작 위치', 0, -200, 200)}
           {num(
             [...q, 'size'],
-            v.kind === 'dots' || v.kind === 'grain' ? '점 반지름' : '선 굵기',
+            v.kind === 'tile'
+              ? '점 반지름 · 선 굵기'
+              : v.kind === 'dots' || v.kind === 'grain'
+                ? '점 반지름'
+                : '선 굵기',
             1,
             0.01,
             16,
             0.05,
           )}
-          {['fibers', 'bars', 'crosses', 'pebbles', 'chevron'].includes(v.kind) &&
+          {['tile', 'fibers', 'bars', 'crosses', 'pebbles', 'chevron'].includes(v.kind) &&
             num([...q, 'length'], v.kind === 'fibers' ? '섬유 길이' : '기호 길이', inkLength(v), 0.1, 250)}
           {['grain', 'fibers', 'pebbles'].includes(v.kind) && (
             <div className="science-row">

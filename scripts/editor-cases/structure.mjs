@@ -1,6 +1,86 @@
 import assert from "node:assert/strict";
 
 export default {
+  async inkTile({page, wait, shot, h, get, drag}) {
+    const box = await page.locator(".drawing>svg").boundingBox();
+    const btn = (name) => page.getByRole("button", {name, exact: true});
+    const field = (name) => page.getByRole("spinbutton", {name, exact: true});
+    const button = (name) => btn(name).click();
+    const before = async () => (await get()).shapes[0].pattern;
+    await page.keyboard.press("r");
+    await page.mouse.move(box.x + 120, box.y + 93);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 435, box.y + 361, {steps: 6});
+    await page.mouse.up();
+    await wait();
+    await button("기호 타일 무늬");
+    await wait();
+    assert.equal((await before()).kind, "tile");
+    assert.equal((await before()).spacing, 24);
+    await button("반복 무늬 편집");
+    await page.locator(".tile-dialog").waitFor();
+    await wait(230);
+    const master = await page.locator(".tile-master").boundingBox();
+    const place = async (u, v) => page.mouse.click(master.x + master.width * u, master.y + master.height * v);
+    const symbol = (i) => page.locator('.tile-canvas [data-index="' + i + '"]');
+    await button("V자 놓기");
+    await place(0.67, 0.26);
+    await page.locator("[data-grip=angle]").first().waitFor();
+    await shot("tile-grips");
+    const rotate = page.locator(".tile-canvas circle[data-grip=angle]");
+    await page.keyboard.down("Shift");
+    await drag(rotate, 32, 25);
+    await page.keyboard.up("Shift");
+    const angle = Number(await field("기호 회전").inputValue());
+    assert.notEqual(angle, 0);
+    assert.equal(Math.abs(angle % 15), 0);
+    await drag(page.locator(".tile-canvas [data-grip=size]"), 18, 13);
+    assert.notEqual(await field("기호 배율").inputValue(), "1");
+    await button("삼각형 놓기");
+    await place(0.19, 0.75);
+    await page.keyboard.down("Control");
+    await symbol(0).click();
+    await page.keyboard.up("Control");
+    assert.ok((await page.locator(".tile-section h4").innerText()).includes("2개"));
+    await page.keyboard.down("Alt");
+    await drag(symbol(0), 52, -13);
+    await page.keyboard.up("Alt");
+    const symbols = page.locator(".tile-canvas [data-index]");
+    assert.equal(await symbols.count(), 6);
+    await symbol(4).click({button: "right"});
+    await page.getByRole("menuitem", {name: /기호 복제/}).waitFor();
+    await shot("tile-options");
+    await page.getByRole("menuitem", {name: /기호 복제/}).click();
+    await wait(150);
+    assert.equal(await symbols.count(), 8);
+    await page.keyboard.press("Control+z");
+    assert.equal(await symbols.count(), 6);
+    await page.keyboard.press("Control+Shift+z");
+    assert.equal(await symbols.count(), 8);
+    await button("무늬 실행 취소");
+    assert.equal(await symbols.count(), 6);
+    await button("무늬 적용");
+    await wait(300);
+    await shot("tile-applied");
+    assert.equal((await before()).symbols.length, 6);
+    assert.equal((await before()).symbols[2].angle, angle);
+    await drag(h("사각형 무늬 가로 간격"), -36, 0);
+    assert.ok((await before()).pitch > 24);
+    await button("반복 무늬 편집");
+    await wait(230);
+    await button("모두 지우기");
+    assert.ok(await btn("무늬 적용").isDisabled());
+    await page.locator(".tile-dialog footer").getByText("취소").click();
+    await wait(200);
+    assert.equal((await before()).symbols.length, 6);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await before()).pitch, 24);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await before()).symbols, undefined);
+  },
+
   async intrusion({page, wait, get, drag, h, shot, pick, open, fresh, tap}) {
     const box = await page.locator(".drawing>svg").boundingBox();
     const stroke = async (x, y, u = x, v = y) => {
@@ -897,7 +977,7 @@ export default {
     await shot("contour-grain");
     await pick("무늬", "fibers");
     assert.equal((await get()).shapes[0].pattern.kind, "fibers");
-    assert.equal(await page.locator(".page-overflow").count(),0);
+    assert.equal(await page.locator(".page-overflow").count(), 0);
     assert(await page.locator(".drawing g[clip-path] .mark-path path").count());
     await shot("contour-fibers");
     await click("그라데이션 편집");

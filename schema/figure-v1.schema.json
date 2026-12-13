@@ -19111,8 +19111,54 @@
                       "bars",
                       "pebbles",
                       "grain",
-                      "fibers"
+                      "fibers",
+                      "tile"
                     ]
+                  },
+                  "symbols": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "dot",
+                            "ring",
+                            "cross",
+                            "vee",
+                            "bar",
+                            "diamond",
+                            "triangle",
+                            "square"
+                          ]
+                        },
+                        "u": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "v": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "angle": {
+                          "type": "number"
+                        },
+                        "scale": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 8
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "u",
+                        "v"
+                      ]
+                    }
                   },
                   "pitch": {
                     "type": "number",
@@ -19377,8 +19423,54 @@
                             "bars",
                             "pebbles",
                             "grain",
-                            "fibers"
+                            "fibers",
+                            "tile"
                           ]
+                        },
+                        "symbols": {
+                          "type": "array",
+                          "maxItems": 64,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "dot",
+                                  "ring",
+                                  "cross",
+                                  "vee",
+                                  "bar",
+                                  "diamond",
+                                  "triangle",
+                                  "square"
+                                ]
+                              },
+                              "u": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "v": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "angle": {
+                                "type": "number"
+                              },
+                              "scale": {
+                                "type": "number",
+                                "exclusiveMinimum": 0,
+                                "maximum": 8
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "u",
+                              "v"
+                            ]
+                          }
                         },
                         "pitch": {
                           "type": "number",
@@ -21705,8 +21797,54 @@
                       "bars",
                       "pebbles",
                       "grain",
-                      "fibers"
+                      "fibers",
+                      "tile"
                     ]
+                  },
+                  "symbols": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "dot",
+                            "ring",
+                            "cross",
+                            "vee",
+                            "bar",
+                            "diamond",
+                            "triangle",
+                            "square"
+                          ]
+                        },
+                        "u": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "v": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "angle": {
+                          "type": "number"
+                        },
+                        "scale": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 8
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "u",
+                        "v"
+                      ]
+                    }
                   },
                   "pitch": {
                     "type": "number",
@@ -21750,6 +21888,9 @@
                   "kind",
                   "spacing"
                 ]
+              },
+              "continuousPattern": {
+                "type": "boolean"
               },
               "label": {
                 "type": "object",
@@ -21972,8 +22113,54 @@
                       "bars",
                       "pebbles",
                       "grain",
-                      "fibers"
+                      "fibers",
+                      "tile"
                     ]
+                  },
+                  "symbols": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "dot",
+                            "ring",
+                            "cross",
+                            "vee",
+                            "bar",
+                            "diamond",
+                            "triangle",
+                            "square"
+                          ]
+                        },
+                        "u": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "v": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "angle": {
+                          "type": "number"
+                        },
+                        "scale": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 8
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "u",
+                        "v"
+                      ]
+                    }
                   },
                   "pitch": {
                     "type": "number",
@@ -26201,8 +26388,54 @@
                                         "bars",
                                         "pebbles",
                                         "grain",
-                                        "fibers"
+                                        "fibers",
+                                        "tile"
                                       ]
+                                    },
+                                    "symbols": {
+                                      "type": "array",
+                                      "maxItems": 64,
+                                      "items": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                          "kind": {
+                                            "enum": [
+                                              "dot",
+                                              "ring",
+                                              "cross",
+                                              "vee",
+                                              "bar",
+                                              "diamond",
+                                              "triangle",
+                                              "square"
+                                            ]
+                                          },
+                                          "u": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1
+                                          },
+                                          "v": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1
+                                          },
+                                          "angle": {
+                                            "type": "number"
+                                          },
+                                          "scale": {
+                                            "type": "number",
+                                            "exclusiveMinimum": 0,
+                                            "maximum": 8
+                                          }
+                                        },
+                                        "required": [
+                                          "kind",
+                                          "u",
+                                          "v"
+                                        ]
+                                      }
                                     },
                                     "pitch": {
                                       "type": "number",
@@ -28345,8 +28578,54 @@
                       "bars",
                       "pebbles",
                       "grain",
-                      "fibers"
+                      "fibers",
+                      "tile"
                     ]
+                  },
+                  "symbols": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "dot",
+                            "ring",
+                            "cross",
+                            "vee",
+                            "bar",
+                            "diamond",
+                            "triangle",
+                            "square"
+                          ]
+                        },
+                        "u": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "v": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "angle": {
+                          "type": "number"
+                        },
+                        "scale": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 8
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "u",
+                        "v"
+                      ]
+                    }
                   },
                   "pitch": {
                     "type": "number",
@@ -28908,8 +29187,54 @@
                             "bars",
                             "pebbles",
                             "grain",
-                            "fibers"
+                            "fibers",
+                            "tile"
                           ]
+                        },
+                        "symbols": {
+                          "type": "array",
+                          "maxItems": 64,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "dot",
+                                  "ring",
+                                  "cross",
+                                  "vee",
+                                  "bar",
+                                  "diamond",
+                                  "triangle",
+                                  "square"
+                                ]
+                              },
+                              "u": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "v": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "angle": {
+                                "type": "number"
+                              },
+                              "scale": {
+                                "type": "number",
+                                "exclusiveMinimum": 0,
+                                "maximum": 8
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "u",
+                              "v"
+                            ]
+                          }
                         },
                         "pitch": {
                           "type": "number",
@@ -29183,8 +29508,54 @@
                     "bars",
                     "pebbles",
                     "grain",
-                    "fibers"
+                    "fibers",
+                    "tile"
                   ]
+                },
+                "symbols": {
+                  "type": "array",
+                  "maxItems": 64,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "dot",
+                          "ring",
+                          "cross",
+                          "vee",
+                          "bar",
+                          "diamond",
+                          "triangle",
+                          "square"
+                        ]
+                      },
+                      "u": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "v": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "angle": {
+                        "type": "number"
+                      },
+                      "scale": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 8
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "u",
+                      "v"
+                    ]
+                  }
                 },
                 "pitch": {
                   "type": "number",
@@ -31772,8 +32143,54 @@
                             "bars",
                             "pebbles",
                             "grain",
-                            "fibers"
+                            "fibers",
+                            "tile"
                           ]
+                        },
+                        "symbols": {
+                          "type": "array",
+                          "maxItems": 64,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "kind": {
+                                "enum": [
+                                  "dot",
+                                  "ring",
+                                  "cross",
+                                  "vee",
+                                  "bar",
+                                  "diamond",
+                                  "triangle",
+                                  "square"
+                                ]
+                              },
+                              "u": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "v": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "angle": {
+                                "type": "number"
+                              },
+                              "scale": {
+                                "type": "number",
+                                "exclusiveMinimum": 0,
+                                "maximum": 8
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "u",
+                              "v"
+                            ]
+                          }
                         },
                         "pitch": {
                           "type": "number",
@@ -48918,8 +49335,54 @@
                       "bars",
                       "pebbles",
                       "grain",
-                      "fibers"
+                      "fibers",
+                      "tile"
                     ]
+                  },
+                  "symbols": {
+                    "type": "array",
+                    "maxItems": 64,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "dot",
+                            "ring",
+                            "cross",
+                            "vee",
+                            "bar",
+                            "diamond",
+                            "triangle",
+                            "square"
+                          ]
+                        },
+                        "u": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "v": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "angle": {
+                          "type": "number"
+                        },
+                        "scale": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 8
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "u",
+                        "v"
+                      ]
+                    }
                   },
                   "pitch": {
                     "type": "number",

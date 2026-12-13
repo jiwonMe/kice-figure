@@ -1,0 +1,306 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 333, "height": 249},
+  "description": "2027-CSAT-earth1-Q17-F01 · 부정합과 두 화성암의 관입",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "strata",
+      "name": "관입 시기가 다른 화성암",
+      "x": 10.96,
+      "y": 20.97,
+      "width": 311.14,
+      "surface": {
+        "y": 0,
+        "endY": 1.99,
+        "points": [
+          {"x": 21.04, "y": -0.45},
+          {"x": 30.04, "y": 0.12},
+          {"x": 46.04, "y": -1.61},
+          {"x": 60.04, "y": -1.37},
+          {"x": 72.04, "y": -2.84},
+          {"x": 86.04, "y": -0.68},
+          {"x": 102.04, "y": -0.42},
+          {"x": 122.04, "y": 1.5},
+          {"x": 133.04, "y": 2.42},
+          {"x": 152.04, "y": -0.11},
+          {"x": 172.04, "y": 3.32},
+          {"x": 190.04, "y": 2.6},
+          {"x": 199.04, "y": 2.18},
+          {"x": 212.04, "y": 4.01},
+          {"x": 234.04, "y": 1.85},
+          {"x": 242.04, "y": 2.72},
+          {"x": 257.04, "y": 0.26},
+          {"x": 269.04, "y": 1.2},
+          {"x": 300.14, "y": 0.88}
+        ]
+      },
+      "beds": [
+        {
+          "title": "석회암 A",
+          "bottom": {
+            "y": 70.45,
+            "endY": 73.51,
+            "points": [
+              {"x": 29.04, "y": 70.76},
+              {"x": 61.04, "y": 71.57},
+              {"x": 92.04, "y": 74.87},
+              {"x": 130.04, "y": 72.15},
+              {"x": 172.04, "y": 75.22},
+              {"x": 200.04, "y": 73.43},
+              {"x": 239.04, "y": 75.01},
+              {"x": 266.04, "y": 73.13},
+              {"x": 287.04, "y": 75.65}
+            ],
+            "amplitude": 2.765,
+            "wavelength": 53.5284,
+            "phase": -8.7922,
+            "strokeWidth": 1.08
+          },
+          "fill": "#ffffff",
+          "pattern": {
+            "kind": "brick",
+            "spacing": 16.684,
+            "size": 0.71,
+            "angle": 0,
+            "pitch": 28.727,
+            "phase": -7.09,
+            "offset": 6.91,
+            "color": "#464646"
+          },
+          "label": {"text": "A", "dx": 6.57, "dy": -0.69, "fontSize": 28.18, "haloWidth": 6.22},
+          "id": "B1"
+        },
+        {
+          "title": "사암",
+          "bottom": {"y": 158.47},
+          "fill": "#ffffff",
+          "pattern": {
+            "kind": "tile",
+            "spacing": 19.0451,
+            "size": 1.111,
+            "pitch": 21.9349,
+            "color": "#2a2a2a",
+            "symbols": [
+              {"kind": "dot", "u": 0.4356, "v": 0.3333},
+              {"kind": "dot", "u": 0.9631, "v": 0.3493},
+              {"kind": "dot", "u": 0.6499, "v": 0.5793},
+              {"kind": "dot", "u": 0.2849, "v": 0.6183},
+              {"kind": "dot", "u": 0.9416, "v": 0.7883},
+              {"kind": "dot", "u": 0.5374, "v": 0.8415},
+              {"kind": "dot", "u": 0.2167, "v": 0.0362},
+              {"kind": "dot", "u": 0.7278, "v": 0.0785}
+            ]
+          },
+          "id": "B2"
+        },
+        {"title": "회색 암층", "bottom": {"y": 217.61}, "fill": "#e5e5e5", "id": "B3"}
+      ],
+      "strokeWidth": 1.25,
+      "fontSize": 26.65,
+      "intrusions": [
+        {
+          "id": "I1",
+          "first": "B2",
+          "last": "B3",
+          "fill": "#ffffff",
+          "strokeWidth": 1.07,
+          "pattern": {
+            "kind": "tile",
+            "spacing": 163,
+            "size": 1.02,
+            "pitch": 81,
+            "phase": -81.3,
+            "offset": -40.55,
+            "length": 5.1,
+            "color": "#020202",
+            "symbols": [
+              {"kind": "vee", "u": 0.5667, "v": 0.092},
+              {"kind": "vee", "u": 0.7481, "v": 0.1116},
+              {"kind": "vee", "u": 0.6753, "v": 0.1914},
+              {"kind": "vee", "u": 0.5222, "v": 0.2233},
+              {"kind": "vee", "u": 0.6432, "v": 0.3006},
+              {"kind": "vee", "u": 0.4914, "v": 0.3417},
+              {"kind": "vee", "u": 0.6062, "v": 0.403},
+              {"kind": "vee", "u": 0.4185, "v": 0.4294},
+              {"kind": "vee", "u": 0.5284, "v": 0.492},
+              {"kind": "vee", "u": 0.3543, "v": 0.5478},
+              {"kind": "vee", "u": 0.5914, "v": 0.573},
+              {"kind": "vee", "u": 0.313, "v": 0.6577},
+              {"kind": "vee", "u": 0.5914, "v": 0.7128},
+              {"kind": "vee", "u": 0.179, "v": 0.784},
+              {"kind": "vee", "u": 0.5519, "v": 0.8208},
+              {"kind": "vee", "u": 0.3247, "v": 0.8269},
+              {"kind": "vee", "u": 0.3864, "v": 0.8963},
+              {"kind": "vee", "u": 0.6346, "v": 0.8963},
+              {"kind": "vee", "u": 0.1222, "v": 0.9055}
+            ]
+          },
+          "label": {"text": "P", "dx": -4.36, "dy": 31.86, "fontSize": 27.92, "haloWidth": 5.26},
+          "sections": [
+            {"at": 0, "center": 79.04, "width": 28},
+            {"at": 0.15, "center": 74.54, "width": 25},
+            {"at": 0.32, "center": 71.34, "width": 24.6},
+            {"at": 0.5, "center": 66.24, "width": 27},
+            {"at": 0.7, "center": 60.69, "width": 35.3},
+            {"at": 0.88, "center": 55.99, "width": 47.9},
+            {"at": 1, "center": 53.325, "width": 58.81}
+          ]
+        },
+        {
+          "id": "I2",
+          "first": "B1",
+          "last": "B3",
+          "fill": "#ffffff",
+          "strokeWidth": 1.07,
+          "pattern": {
+            "kind": "tile",
+            "spacing": 244,
+            "size": 0.98,
+            "pitch": 139,
+            "phase": -122,
+            "offset": -69.5,
+            "length": 6.22,
+            "color": "#020202",
+            "symbols": [
+              {"kind": "cross", "u": 0.5195, "v": 0.098},
+              {"kind": "cross", "u": 0.4638, "v": 0.1402},
+              {"kind": "cross", "u": 0.524, "v": 0.1797},
+              {"kind": "cross", "u": 0.4857, "v": 0.2302},
+              {"kind": "cross", "u": 0.5406, "v": 0.2765},
+              {"kind": "cross", "u": 0.4858, "v": 0.3396},
+              {"kind": "cross", "u": 0.5365, "v": 0.3948},
+              {"kind": "cross", "u": 0.4686, "v": 0.4375},
+              {"kind": "cross", "u": 0.5574, "v": 0.4899},
+              {"kind": "cross", "u": 0.4378, "v": 0.5136},
+              {"kind": "cross", "u": 0.5369, "v": 0.5594},
+              {"kind": "cross", "u": 0.3914, "v": 0.5953},
+              {"kind": "cross", "u": 0.6097, "v": 0.619},
+              {"kind": "cross", "u": 0.5026, "v": 0.6543},
+              {"kind": "cross", "u": 0.2778, "v": 0.6682},
+              {"kind": "cross", "u": 0.41, "v": 0.6966},
+              {"kind": "cross", "u": 0.5926, "v": 0.7037},
+              {"kind": "cross", "u": 0.7056, "v": 0.7367},
+              {"kind": "cross", "u": 0.3051, "v": 0.7489},
+              {"kind": "cross", "u": 0.1803, "v": 0.7842},
+              {"kind": "cross", "u": 0.8299, "v": 0.8125},
+              {"kind": "cross", "u": 0.6891, "v": 0.816},
+              {"kind": "cross", "u": 0.3495, "v": 0.8289},
+              {"kind": "cross", "u": 0.2232, "v": 0.8438},
+              {"kind": "cross", "u": 0.5574, "v": 0.8838},
+              {"kind": "cross", "u": 0.1208, "v": 0.8963},
+              {"kind": "cross", "u": 0.2775, "v": 0.9039},
+              {"kind": "cross", "u": 0.6893, "v": 0.9043},
+              {"kind": "cross", "u": 0.4307, "v": 0.9045},
+              {"kind": "cross", "u": 0.8536, "v": 0.9085}
+            ]
+          },
+          "label": {"text": "Q", "dx": -0.73, "dy": 68.57, "fontSize": 27.29, "haloWidth": 5.5},
+          "sections": [
+            {"at": 0, "center": 230.91, "width": 21.74},
+            {"at": 0.122, "center": 232.595, "width": 21.11},
+            {"at": 0.27, "center": 234.87, "width": 20.84},
+            {"at": 0.39, "center": 234.62, "width": 23.96},
+            {"at": 0.56, "center": 232.04, "width": 44},
+            {"at": 0.73, "center": 228.31, "width": 76.54},
+            {"at": 0.9, "center": 229.41, "width": 115.26},
+            {"at": 1, "center": 229.57, "width": 124.14}
+          ]
+        }
+      ]
+    },
+    {
+      "type": "naturalSymbols",
+      "x": 0,
+      "y": 0,
+      "name": "지표의 나무",
+      "items": [
+        {
+          "id": "T1",
+          "kind": "conifer",
+          "x": 21,
+          "y": 12,
+          "height": 17,
+          "width": 10.71,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 41,
+          "variation": 0.52
+        },
+        {
+          "id": "T2",
+          "kind": "conifer",
+          "x": 107,
+          "y": 11.7,
+          "height": 16.6,
+          "width": 10.458,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 42,
+          "variation": 0.52
+        },
+        {
+          "id": "T3",
+          "kind": "conifer",
+          "x": 148.8,
+          "y": 16.55,
+          "height": 12.9,
+          "width": 8.127,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 43,
+          "variation": 0.52
+        },
+        {
+          "id": "T4",
+          "kind": "conifer",
+          "x": 199,
+          "y": 18.2,
+          "height": 11.6,
+          "width": 7.308,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 44,
+          "variation": 0.52
+        },
+        {
+          "id": "T5",
+          "kind": "conifer",
+          "x": 212,
+          "y": 15.5,
+          "height": 16.4,
+          "width": 10.332,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 45,
+          "variation": 0.52
+        },
+        {
+          "id": "T6",
+          "kind": "conifer",
+          "x": 269.4,
+          "y": 16.65,
+          "height": 11.7,
+          "width": 7.371,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 46,
+          "variation": 0.52
+        },
+        {
+          "id": "T7",
+          "kind": "conifer",
+          "x": 312.5,
+          "y": 13.4,
+          "height": 18.6,
+          "width": 11.718,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 47,
+          "variation": 0.52
+        }
+      ]
+    }
+  ]
+}

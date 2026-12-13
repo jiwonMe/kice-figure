@@ -1,3 +1,4 @@
+import {tilePaths} from "./pattern-tile.js";
 import {seeded} from "./seeded.js";
 import type {DiagramPainter} from "./diagram.js";
 import type {DiagramPoint} from "./diagram-types.js";
@@ -7,6 +8,12 @@ import {hasColumns, inkAngle, inkPitch, motifPath, type InkPattern} from "./patt
 export type {InkPattern} from "./pattern-motifs.js";
 /** One clipped print path for all lines or dots. No raster fill is involved. */
 export function inkPattern(p: DiagramPainter, d: string, m: InkPattern, center: DiagramPoint, radius: number) {
+  if (m.kind === "tile") {
+    const {lines, dots} = tilePaths(m, center, radius);
+    applyInk(p, d, m, dots, true);
+    applyInk(p, d, m, lines, false);
+    return;
+  }
   const step = m.spacing,
     n = Math.ceil(radius / step) + 1;
   if (!["hatch", "dots", "grain", "fibers"].includes(m.kind)) {

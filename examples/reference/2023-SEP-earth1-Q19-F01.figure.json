@@ -1,0 +1,353 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 315, "height": 279},
+  "description": "2023-SEP-earth1-Q19-F01 · 부정합과 두 화성암의 관입",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "strata",
+      "name": "단층과 관입암 A, B",
+      "x": 15.46,
+      "y": 29.24,
+      "width": 286.55,
+      "surface": {
+        "y": 0,
+        "endY": 1.22,
+        "points": [
+          {"x": 16.54, "y": -0.45},
+          {"x": 25.54, "y": 0.12},
+          {"x": 41.54, "y": -1.61},
+          {"x": 55.54, "y": -1.37},
+          {"x": 67.54, "y": -2.84},
+          {"x": 81.54, "y": -0.68},
+          {"x": 97.54, "y": -0.42},
+          {"x": 117.54, "y": 1.5},
+          {"x": 128.54, "y": 2.42},
+          {"x": 147.54, "y": -0.11},
+          {"x": 167.54, "y": 3.32},
+          {"x": 185.54, "y": 2.6},
+          {"x": 194.54, "y": 2.18},
+          {"x": 207.54, "y": 4.01},
+          {"x": 229.54, "y": 1.85},
+          {"x": 237.54, "y": 2.72},
+          {"x": 252.54, "y": 0.26},
+          {"x": 264.54, "y": 1.2},
+          {"x": 275.55, "y": 0.88}
+        ]
+      },
+      "beds": [
+        {
+          "title": "표층",
+          "bottom": {
+            "y": 60.35,
+            "endY": 64.35,
+            "points": [
+              {"x": 25.54, "y": 59.52},
+              {"x": 41.54, "y": 60.4},
+              {"x": 83.54, "y": 59.97},
+              {"x": 98.54, "y": 59.6},
+              {"x": 156.54, "y": 60.47},
+              {"x": 204.54, "y": 60.42}
+            ],
+            "strokeWidth": 1.02
+          },
+          "fill": "#ffffff",
+          "pattern": {
+            "kind": "tile",
+            "spacing": 25.2319,
+            "size": 0.566,
+            "pitch": 23.4665,
+            "color": "#2e2e2e",
+            "symbols": [
+              {"kind": "dot", "u": 0.3129, "v": 0.0108},
+              {"kind": "dot", "u": 0.8768, "v": 0.0392},
+              {"kind": "dot", "u": 0.6299, "v": 0.0402},
+              {"kind": "dot", "u": 0.168, "v": 0.1075},
+              {"kind": "dot", "u": 0.0599, "v": 0.2705},
+              {"kind": "dot", "u": 0.7072, "v": 0.272},
+              {"kind": "dot", "u": 0.2842, "v": 0.2936},
+              {"kind": "dot", "u": 0.863, "v": 0.3268},
+              {"kind": "dot", "u": 0.507, "v": 0.4405},
+              {"kind": "dot", "u": 0.1681, "v": 0.4805},
+              {"kind": "dot", "u": 0.8209, "v": 0.5191},
+              {"kind": "dot", "u": 0.6792, "v": 0.6099},
+              {"kind": "dot", "u": 0.3276, "v": 0.6407},
+              {"kind": "dot", "u": 0.0602, "v": 0.7033},
+              {"kind": "dot", "u": 0.4826, "v": 0.8159},
+              {"kind": "dot", "u": 0.7857, "v": 0.864},
+              {"kind": "dot", "u": 0.9814, "v": 0.8845}
+            ]
+          },
+          "id": "B1"
+        },
+        {
+          "title": "석회암",
+          "bottom": {
+            "y": 116.9,
+            "endY": 120.7,
+            "points": [
+              {"x": 31.54, "y": 117.47},
+              {"x": 64.54, "y": 118.8},
+              {"x": 122.54, "y": 118.23},
+              {"x": 185.54, "y": 120.56},
+              {"x": 229.54, "y": 118.99},
+              {"x": 266.54, "y": 120.61}
+            ],
+            "amplitude": 2.317,
+            "wavelength": 42.7,
+            "phase": 8.88,
+            "strokeWidth": 1.07
+          },
+          "fill": "#ffffff",
+          "pattern": {
+            "kind": "brick",
+            "spacing": 13.484,
+            "size": 0.68,
+            "angle": 0,
+            "pitch": 26.473,
+            "phase": -5.48,
+            "offset": 6.38,
+            "color": "#424242"
+          },
+          "id": "B2"
+        },
+        {
+          "title": "사암",
+          "bottom": {"y": 167.36},
+          "fill": "#ffffff",
+          "pattern": {
+            "kind": "tile",
+            "spacing": 15.3224,
+            "size": 0.999,
+            "pitch": 20.2195,
+            "color": "#3a3a3a",
+            "symbols": [
+              {"kind": "dot", "u": 0.4286, "v": 0.9853},
+              {"kind": "dot", "u": 0.9565, "v": 0.0017},
+              {"kind": "dot", "u": 0.6421, "v": 0.2362},
+              {"kind": "dot", "u": 0.2765, "v": 0.2709},
+              {"kind": "dot", "u": 0.9334, "v": 0.4443},
+              {"kind": "dot", "u": 0.5299, "v": 0.4952},
+              {"kind": "dot", "u": 0.2082, "v": 0.6999},
+              {"kind": "dot", "u": 0.7202, "v": 0.7357}
+            ],
+            "phase": -0.05
+          },
+          "id": "B3",
+          "continuousPattern": true
+        },
+        {"title": "회색 암층", "bottom": {"y": 234.65}, "fill": "#e5e5e5", "id": "B4"}
+      ],
+      "strokeWidth": 1.24,
+      "fontSize": 26.7,
+      "fault": {
+        "first": "B3",
+        "last": "B4",
+        "startX": 29.1,
+        "endX": 113.85,
+        "throw": 19.75,
+        "strokeWidth": 2.86,
+        "label": {"text": "*f*", "dx": 3.27, "dy": -16.85, "fontSize": 24.34, "haloWidth": 4.4},
+        "endLabel": {"text": "*f*′", "dx": 11.82, "dy": -17.87, "fontSize": 28.67, "haloWidth": 4.4}
+      },
+      "intrusions": [
+        {
+          "id": "I1",
+          "first": "B3",
+          "last": "B4",
+          "fill": "#ffffff",
+          "strokeWidth": 1.07,
+          "pattern": {
+            "kind": "tile",
+            "spacing": 128,
+            "size": 0.7,
+            "pitch": 73,
+            "phase": -63.8,
+            "offset": -36.3,
+            "length": 3.98,
+            "color": "#020202",
+            "symbols": [
+              {"kind": "vee", "u": 0.6986, "v": 0.1271},
+              {"kind": "vee", "u": 0.6781, "v": 0.2224},
+              {"kind": "vee", "u": 0.5945, "v": 0.3314},
+              {"kind": "vee", "u": 0.5986, "v": 0.4185},
+              {"kind": "vee", "u": 0.4863, "v": 0.4701},
+              {"kind": "vee", "u": 0.5685, "v": 0.5709},
+              {"kind": "vee", "u": 0.3548, "v": 0.6318},
+              {"kind": "vee", "u": 0.4644, "v": 0.6873},
+              {"kind": "vee", "u": 0.126, "v": 0.8045},
+              {"kind": "vee", "u": 0.4945, "v": 0.8256},
+              {"kind": "vee", "u": 0.0767, "v": 0.9232},
+              {"kind": "vee", "u": 0.3397, "v": 0.9248},
+              {"kind": "vee", "u": 0.6068, "v": 0.9217}
+            ]
+          },
+          "label": {"text": "A", "dx": -11.67, "dy": 41.31, "fontSize": 28.18, "haloWidth": 6.1},
+          "sections": [
+            {"at": 0, "center": 81.345, "width": 13.01},
+            {"at": 0.09, "center": 77.04, "width": 11},
+            {"at": 0.25, "center": 71.45, "width": 11.34},
+            {"at": 0.4, "center": 67.24, "width": 14.6},
+            {"at": 0.5, "center": 63.24, "width": 20.6},
+            {"at": 0.65, "center": 59.605, "width": 24.83},
+            {"at": 0.81, "center": 53.27, "width": 38.94},
+            {"at": 0.94, "center": 50.555, "width": 46.67},
+            {"at": 1, "center": 48.74, "width": 54.2}
+          ]
+        },
+        {
+          "id": "I2",
+          "first": "B1",
+          "last": "B4",
+          "fill": "#ffffff",
+          "strokeWidth": 1.07,
+          "pattern": {
+            "kind": "tile",
+            "spacing": 246,
+            "size": 0.92,
+            "pitch": 124,
+            "phase": -123,
+            "offset": -62,
+            "length": 4.4,
+            "color": "#020202",
+            "symbols": [
+              {"kind": "cross", "u": 0.5077, "v": 0.0565},
+              {"kind": "cross", "u": 0.536, "v": 0.1017},
+              {"kind": "cross", "u": 0.4873, "v": 0.1446},
+              {"kind": "cross", "u": 0.4702, "v": 0.2763},
+              {"kind": "cross", "u": 0.4903, "v": 0.3967},
+              {"kind": "cross", "u": 0.5163, "v": 0.5226},
+              {"kind": "cross", "u": 0.4775, "v": 0.5709},
+              {"kind": "cross", "u": 0.5607, "v": 0.612},
+              {"kind": "cross", "u": 0.4233, "v": 0.6309},
+              {"kind": "cross", "u": 0.5256, "v": 0.6676},
+              {"kind": "cross", "u": 0.375, "v": 0.6957},
+              {"kind": "cross", "u": 0.6006, "v": 0.7151},
+              {"kind": "cross", "u": 0.4945, "v": 0.744},
+              {"kind": "cross", "u": 0.2582, "v": 0.7538},
+              {"kind": "cross", "u": 0.3626, "v": 0.7899},
+              {"kind": "cross", "u": 0.6869, "v": 0.7939},
+              {"kind": "cross", "u": 0.2676, "v": 0.831},
+              {"kind": "cross", "u": 0.175, "v": 0.8421},
+              {"kind": "cross", "u": 0.8286, "v": 0.8681},
+              {"kind": "cross", "u": 0.683, "v": 0.871},
+              {"kind": "cross", "u": 0.3318, "v": 0.8808},
+              {"kind": "cross", "u": 0.5373, "v": 0.8979},
+              {"kind": "cross", "u": 0.1852, "v": 0.8987},
+              {"kind": "cross", "u": 0.0951, "v": 0.9346},
+              {"kind": "cross", "u": 0.2673, "v": 0.9402},
+              {"kind": "cross", "u": 0.6297, "v": 0.9408},
+              {"kind": "cross", "u": 0.4156, "v": 0.9408},
+              {"kind": "cross", "u": 0.7986, "v": 0.9444}
+            ]
+          },
+          "label": {"text": "B", "dx": 2.46, "dy": 78.62, "fontSize": 28.57, "haloWidth": 6},
+          "sections": [
+            {"at": 0, "center": 218.49, "width": 9.9},
+            {"at": 0.086, "center": 217.99, "width": 10.9},
+            {"at": 0.227, "center": 212.79, "width": 8.5},
+            {"at": 0.33, "center": 215.04, "width": 9.4},
+            {"at": 0.465, "center": 216.155, "width": 8.77},
+            {"at": 0.58, "center": 215.74, "width": 18.4},
+            {"at": 0.74, "center": 209.54, "width": 54},
+            {"at": 0.89, "center": 211.04, "width": 101},
+            {"at": 1, "center": 211.16, "width": 114.44}
+          ]
+        }
+      ]
+    },
+    {
+      "type": "naturalSymbols",
+      "x": 0,
+      "y": 0,
+      "name": "지표의 나무",
+      "items": [
+        {
+          "id": "T1",
+          "kind": "conifer",
+          "x": 25,
+          "y": 21,
+          "height": 16,
+          "width": 10.08,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 41,
+          "variation": 0.52
+        },
+        {
+          "id": "T2",
+          "kind": "conifer",
+          "x": 103,
+          "y": 20,
+          "height": 14,
+          "width": 8.82,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 42,
+          "variation": 0.52
+        },
+        {
+          "id": "T3",
+          "kind": "conifer",
+          "x": 142,
+          "y": 25,
+          "height": 12,
+          "width": 7.56,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 43,
+          "variation": 0.52
+        },
+        {
+          "id": "T4",
+          "kind": "conifer",
+          "x": 188,
+          "y": 27,
+          "height": 10,
+          "width": 6.3,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 44,
+          "variation": 0.52
+        },
+        {
+          "id": "T5",
+          "kind": "conifer",
+          "x": 200,
+          "y": 23.7,
+          "height": 15,
+          "width": 9.45,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 45,
+          "variation": 0.52
+        },
+        {
+          "id": "T6",
+          "kind": "conifer",
+          "x": 253,
+          "y": 25,
+          "height": 12,
+          "width": 7.56,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 46,
+          "variation": 0.52
+        },
+        {
+          "id": "T7",
+          "kind": "conifer",
+          "x": 292.4,
+          "y": 22.2,
+          "height": 17,
+          "width": 10.71,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 47,
+          "variation": 0.52
+        }
+      ]
+    }
+  ]
+}

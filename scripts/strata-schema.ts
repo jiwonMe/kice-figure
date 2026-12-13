@@ -46,10 +46,10 @@ const intrusion = object(
   },
   ["id", "first", "last", "sections"],
 );
-const bed = object({id, title: id, bottom: horizon, fill: id, pattern: inkPattern, label: offsetLabel}, [
-  "id",
-  "bottom",
-]);
+const bed = object(
+  {id, title: id, bottom: horizon, fill: id, pattern: inkPattern, continuousPattern: flag, label: offsetLabel},
+  ["id", "bottom"],
+);
 const fragment = object(
   {
     id,

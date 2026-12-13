@@ -22,6 +22,8 @@ export interface Stratum {
   bottom: Horizon;
   fill?: string;
   pattern?: InkPattern;
+  /** Match the printed texture across both faces instead of offsetting it by fault throw. */
+  continuousPattern?: boolean;
   label?: OffsetLabel;
 }
 /** A clast inherits the exact fill of another bed, including the phase of
