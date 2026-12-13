@@ -30,6 +30,13 @@ test("word gaps, answer padding and justified lines are measured before wrapping
   const [first, last] = lines.rows;
   assert.ok(first.runs[1].gap > 0 && first.runs[2].gap > 0);
   assert.equal(first.width, 140);
+  const margin = {...card, paddingX: 30, paddingRight: 7};
+  const inset = cardLayout(margin, "가", 16);
+  assert.equal(inset.rows[0].x, -48);
+  const far = cardLayout({...margin, align: "right"}, "가", 16).rows[0];
+  assert.equal(far.x + far.width, 71);
+  const mid = cardLayout({...margin, align: "center"}, "가", 16).rows[0];
+  assert.equal(mid.x + mid.width / 2, 11.5);
   assert.ok(last.width < 140);
   const natural = cardLayout({...card, width: 300}, "서쪽 동쪽", 16);
   const unspaced = cardLayout({...card, width: 300}, "서쪽동쪽", 16);

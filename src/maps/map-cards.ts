@@ -11,6 +11,7 @@ export function scaledCard(c: CardStyle, px: (n: number) => number) {
     "width",
     "height",
     "paddingX",
+    "paddingRight",
     "paddingY",
     "leading",
     "corner",

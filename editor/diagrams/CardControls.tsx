@@ -71,7 +71,13 @@ export function CardControls(props: ScienceProps<ExamCardMark>) {
             </button>
           </div>
         )}
-        {num(['paddingX'], '좌우 여백', px, 0, 300)}
+        <Toggle
+          label="좌우 여백 따로"
+          checked={m.paddingRight != null}
+          onChange={(v) => (v ? set(['paddingRight'], px) : clear(['paddingRight']))}
+        />
+        {num(['paddingX'], m.paddingRight == null ? '좌우 여백' : '왼쪽 여백', px, 0, 300)}
+        {m.paddingRight != null && num(['paddingRight'], '오른쪽 여백', px, 0, 300)}
         {num(['paddingY'], '상하 여백', py, 0, 300)}
         {num(['corner'], '모서리 반경', 0, 0, 500)}
         {num(['strokeWidth'], '선 굵기', 1, 0, 24)}

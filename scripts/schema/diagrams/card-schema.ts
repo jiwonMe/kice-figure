@@ -5,6 +5,7 @@ const fields = {
   width: positive,
   height: positive,
   paddingX: distance,
+  paddingRight: distance,
   paddingY: distance,
   leading: positive,
   wrap: flag,

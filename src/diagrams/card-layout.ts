@@ -75,17 +75,22 @@ function textLines(text: string, size: number, c: CardStyle, available: number) 
 }
 export function cardLayout(c: CardStyle, text: string, fs = 18) {
   const px = c.paddingX ?? fs * 0.58,
+    right = c.paddingRight ?? px,
     py = c.paddingY ?? fs * 0.42;
   const leading = c.leading ?? fs * 1.3;
-  const {lines, first} = textLines(text, fs, c, Math.max(fs, c.width - 2 * px));
+  const {lines, first} = textLines(text, fs, c, Math.max(fs, c.width - px - right));
   const needed = lines.reduce((v, l) => Math.max(v, l.width), fs);
-  const width = Math.max(c.width, 2 * px + needed);
+  const width = Math.max(c.width, px + right + needed);
   const lineHeights = lines.map((l) => (l.runs.some((v) => v.blank) ? fs * 1.31 : fs));
   const rows = lines.map((l, i) => ({
     ...l,
     x:
       (i === 0 ? first : 0) +
-      (c.align === "center" ? -l.width / 2 : c.align === "right" ? width / 2 - px - l.width : -width / 2 + px),
+      (c.align === "center"
+        ? (px - right - l.width) / 2
+        : c.align === "right"
+          ? width / 2 - right - l.width
+          : -width / 2 + px),
     y: (i - (lines.length - 1) / 2) * leading,
   }));
   const height = Math.max(
@@ -94,7 +99,7 @@ export function cardLayout(c: CardStyle, text: string, fs = 18) {
   );
   const r = c.badgeRadius ?? fs * 0.63;
   const badge = c.badge ? {x: -width / 2 + (c.badgeX ?? r * 0.27), y: -height / 2 + (c.badgeY ?? 0), r} : undefined;
-  return {rows, fs, leading, width, height, px, py, badge};
+  return {rows, fs, leading, width, height, px, right, py, badge};
 }
 
 /** Keep small badges usable when the radius has been customised. */

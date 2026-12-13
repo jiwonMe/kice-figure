@@ -7,6 +7,8 @@ export interface CardStyle {
   /** Minimum height. Extra lines grow the frame. */
   height?: number;
   paddingX?: number;
+  /** Overrides the right margin for hanging numbers and side markers. */
+  paddingRight?: number;
   paddingY?: number;
   leading?: number;
   wrap?: boolean;

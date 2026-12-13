@@ -45393,6 +45393,10 @@
           "type": "number",
           "minimum": 0
         },
+        "paddingRight": {
+          "type": "number",
+          "minimum": 0
+        },
         "paddingY": {
           "type": "number",
           "minimum": 0
@@ -75697,6 +75701,10 @@
                     "type": "number",
                     "minimum": 0
                   },
+                  "paddingRight": {
+                    "type": "number",
+                    "minimum": 0
+                  },
                   "paddingY": {
                     "type": "number",
                     "minimum": 0
@@ -76142,6 +76150,10 @@
                     "type": "number",
                     "minimum": 0
                   },
+                  "paddingRight": {
+                    "type": "number",
+                    "minimum": 0
+                  },
                   "paddingY": {
                     "type": "number",
                     "minimum": 0
@@ -76527,6 +76539,10 @@
                     "exclusiveMinimum": 0
                   },
                   "paddingX": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "paddingRight": {
                     "type": "number",
                     "minimum": 0
                   },

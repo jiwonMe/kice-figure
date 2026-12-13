@@ -68,6 +68,10 @@ export default {
     await wait(400);
     await input(page, "카드 지시선 모양").selectOption("wedge");
     await choose(page, "번호 안쪽에");
+    await studio(page).getByText("카드 안쪽 여백", {exact: true}).click();
+    await input(page, "좌우 여백 따로").check();
+    await input(page, "오른쪽 여백").fill("12");
+    await input(page, "오른쪽 여백").press("Enter");
     await wait(280);
     await studio(page).locator('[data-ms="cardBadge"][data-key="pin:0"]').dblclick();
     const badge = input(page, "지도 카드 번호 편집");
@@ -87,6 +91,7 @@ export default {
       ["가", "2"],
     );
     assert.equal(m.pins[0].label, "첫째 장소\n[[A]]");
+    assert.equal(m.pins[0].card.paddingRight, 12);
     assert.equal(m.pins[0].card.connector, "wedge");
     assert.equal(m.pins[0].card.attachment.side, "top");
     assert.ok(m.pins[0].card.badgeX > 10 && m.pins[0].card.badgeY > 10);

@@ -114,6 +114,48 @@ export function MapCardPanel({ s }: { s: Studio }) {
           />
         )}
       </div>
+      <details className="ms-detail">
+        <summary>카드 안쪽 여백</summary>
+        <div className="ms-row">
+          <Measure
+            name={card.paddingRight == null ? '좌우 여백' : '왼쪽 여백'}
+            value={card.paddingX ?? size * 0.58}
+            min={0}
+            max={300}
+            onChange={(paddingX, k) => patch({ paddingX }, k)}
+          />
+          <Measure
+            name="상하 여백"
+            value={card.paddingY ?? size * 0.42}
+            min={0}
+            max={300}
+            onChange={(paddingY, k) => patch({ paddingY }, k)}
+          />
+        </div>
+        <div className="ms-row">
+          <Toggle
+            checked={card.paddingRight != null}
+            change={(v) =>
+              s.change(
+                patchCards(m, items, ids, (c, i) => ({
+                  paddingRight: v ? (c.paddingX ?? linked[i].size * 0.58) : undefined,
+                })),
+              )
+            }
+          >
+            좌우 여백 따로
+          </Toggle>
+          {card.paddingRight != null && (
+            <Measure
+              name="오른쪽 여백"
+              value={card.paddingRight}
+              min={0}
+              max={300}
+              onChange={(paddingRight, k) => patch({ paddingRight }, k)}
+            />
+          )}
+        </div>
+      </details>
       {linked.some((q) => q.row.leader !== false) && (
         <div className="ms-row">
           <select
