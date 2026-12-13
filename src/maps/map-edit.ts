@@ -212,7 +212,7 @@ export function focusDivisions(m: WorldMapMark, country: string) {
   return fitBounds({...m, divisions}, divisionBounds(country)!);
 }
 export function frameCountries(m: WorldMapMark, ids: string[]): WorldMapMark {
-  const bounds = m.divisions ? divisionBounds(divisionKey(m.divisions), ids) : countryExtent(ids);
+  const bounds = m.divisions ? divisionBounds(divisionKey(m.divisions), ids) : countryExtent(ids, m.joins);
   if (!bounds) return m;
   return fitBounds(m, bounds);
 }

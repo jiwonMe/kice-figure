@@ -1,5 +1,12 @@
 import {cardStyle} from "../diagrams/card-schema.js";
-import {borderModes, divisionSchemes, worldProjections, mapGlyphs, areaEdges} from "../../../src/maps/world-types.js";
+import {
+  atlasAreas,
+  borderModes,
+  divisionSchemes,
+  worldProjections,
+  mapGlyphs,
+  areaEdges,
+} from "../../../src/maps/world-types.js";
 import {id as nonempty, inkPattern, positive, number, flag, object, fraction} from "../diagram-schema.js";
 const ref = (name: string) => ({$ref: "#/definitions/" + name});
 const nonnegative = {type: "number", minimum: 0};
@@ -202,6 +209,15 @@ export function mapDefinitions() {
       borders: {type: "boolean"},
       hideLakeBorders: flag,
       fillOnly: flag,
+      joins: {
+        type: "array",
+        uniqueItems: true,
+        maxItems: Object.keys(atlasAreas).length,
+        items: object({id: {type: "string", pattern: "^[0-9]{3}$"}, area: {enum: Object.keys(atlasAreas)}}, [
+          "id",
+          "area",
+        ]),
+      },
       include: {type: "array", minItems: 1, uniqueItems: true, items: {type: "string", pattern: "^[0-9]{3}$"}},
       borderScope: object(
         {

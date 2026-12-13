@@ -29,6 +29,7 @@ import { atCity } from '../../src/maps/world-cities'
 import { sequences, type Studio } from './useMapStudio'
 import { Toggle, Swatch, LabelField, Measure } from './MapInputs'
 import { MapClassesPanel } from './MapData'
+import { AreaJoins } from './AreaJoins'
 import { BorderControls } from './BorderControls'
 import { MapAppearance } from './MapAppearance'
 
@@ -218,6 +219,7 @@ function RegionStyle({ s }: { s: Studio }) {
             </button>
           )}
           <BorderControls s={s} m={s.m} />
+          <AreaJoins s={s} m={s.m} />
         </>
       )}
     </section>

@@ -2,7 +2,7 @@
 
 # 사회탐구 지도·공간 분포
 
-[과목 목록](../../README.md) · 137 / 371개 편집 가능
+[과목 목록](../../README.md) · 138 / 371개 편집 가능
 
 지도와 함께 쓰인 표와 그래프 등 보조 분류를 포함합니다. **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -105,6 +105,7 @@
 | 2025 9월 | 7번 F01 | 행정구역·국가 식별도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-segyeji-Q07-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-segyeji-Q07-F01) | [JSON](../../reference/2025-SEP-segyeji-Q07-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2025-SEP-segyeji-Q07-F01.png) |
 | 2025 9월 | 14번 F01 | 주제별 범주 분포도 | 세계 지도 · 기호와 범례 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-segyeji-Q14-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-segyeji-Q14-F01) | [JSON](../../reference/2025-SEP-segyeji-Q14-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/주제별%20범주%20분포도/대표_세계지리_2025-SEP-segyeji-Q14-F01.png) |
 | 2025 9월 | 18번 F01 | 행정구역·국가 식별도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-SEP-segyeji-Q18-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-SEP-segyeji-Q18-F01) | [JSON](../../reference/2025-SEP-segyeji-Q18-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2025-SEP-segyeji-Q18-F01.png) |
+| 2025 6월 | 3번 F01 | 행정구역·국가 식별도 | 자료지 · 표 · 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-JUN-segyeji-Q03-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-JUN-segyeji-Q03-F01) | [JSON](../../reference/2025-JUN-segyeji-Q03-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2025-JUN-segyeji-Q03-F01.png) |
 | 2025 6월 | 12번 F01 | 행정구역·국가 식별도 | 복합 그래프 · 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-JUN-segyeji-Q12-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-JUN-segyeji-Q12-F01) | [JSON](../../reference/2025-JUN-segyeji-Q12-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2025-JUN-segyeji-Q12-F01.png) |
 | 2025 6월 | 13번 F01 | 행정구역·국가 식별도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-JUN-segyeji-Q13-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-JUN-segyeji-Q13-F01) | [JSON](../../reference/2025-JUN-segyeji-Q13-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2025-JUN-segyeji-Q13-F01.png) |
 | 2025 6월 | 19번 F01 | 주제별 범주 분포도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-JUN-segyeji-Q19-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-JUN-segyeji-Q19-F01) | [JSON](../../reference/2025-JUN-segyeji-Q19-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/주제별%20범주%20분포도/대표_세계지리_2025-JUN-segyeji-Q19-F01.png) |

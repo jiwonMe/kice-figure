@@ -3,6 +3,7 @@ import { ChevronDown, MapPinned, RotateCcw, Ruler } from 'lucide-react'
 import { koreaLayout, type KoreaInset, type KoreaMapMark } from '../../src/maps/korea-map'
 import { type WorldMapMark } from '../../src/maps/world-map'
 import { RouteControls } from './RouteControls'
+import { AreaJoins } from './AreaJoins'
 import { BorderControls } from './BorderControls'
 import { KoreaRivers } from './KoreaRivers'
 import { DivisionStyle } from './DivisionControls'
@@ -237,6 +238,7 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
         )}
       </div>
       {!m.divisions && !s.regions.length && m.borders && <BorderControls s={s} m={m} />}
+      {!m.divisions && !s.regions.length && !!m.joins?.length && <AreaJoins s={s} m={m} />}
       <WorldLayers m={m} s={s} />
       <details className="ms-detail">
         <summary>

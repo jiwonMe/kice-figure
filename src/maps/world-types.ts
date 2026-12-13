@@ -1,6 +1,29 @@
 import type {CardStyle} from "../diagrams/card-types.js";
 import type {MapClasses, MapRegion} from "./map-regions.js";
 
+/** Names of polygons without a numeric country key in the bundled atlas.
+ * Grouping them for an exercise is a per-map drawing choice. */
+export const atlasAreas = {
+  Dhekelia: "데켈리아",
+  Somaliland: "소말릴란드",
+  Kosovo: "코소보",
+  "USNB Guantanamo Bay": "관타나모만 일대",
+  "N. Cyprus": "키프로스 북부",
+  "Cyprus U.N. Buffer Zone": "키프로스 완충 지대",
+  "Siachen Glacier": "시아첸 빙하",
+  Baikonur: "바이코누르",
+  Akrotiri: "아크로티리",
+  "Indian Ocean Ter.": "인도양 제도",
+  "Coral Sea Is.": "산호해 제도",
+  "Spratly Is.": "스프래틀리 군도",
+  "Clipperton I.": "클리퍼턴섬",
+  "Bajo Nuevo Bank": "바호누에보 뱅크",
+  "Serranilla Bank": "세라니야 뱅크",
+  "Scarborough Reef": "스카버러 암초",
+} as const;
+export type AtlasArea = keyof typeof atlasAreas;
+export type AtlasJoin = {id: string; area: AtlasArea};
+
 export const worldProjections = [
   "miller",
   "equirectangular",
@@ -121,6 +144,8 @@ export interface WorldMapMark {
   fillOnly?: boolean;
   /** A country subset for regional plates. Additional countries remain in the file. */
   include?: string[];
+  /** Display a separate atlas area with a chosen country on this map only. */
+  joins?: AtlasJoin[];
   /** A subset of the atlas' present-day borders. Does not infer historical boundaries. */
   borderScope?: BorderScope;
   /** No dash uses the atlas style, [] is a solid line. */

@@ -10,7 +10,7 @@ import {MapCards} from "./map-cards.js";
 import {MapPatterns} from "./map-patterns.js";
 import {mapLegend, regionFill, regionLabel, validateRegions} from "./map-regions.js";
 import {feature, mesh} from "topojson-client";
-import type {GeometryCollection, Topology} from "topojson-specification";
+import {adjacentAreas, joinedAtlas, type WorldTopology} from "./world-joins.js";
 import atlas from "world-atlas/countries-10m.json" with {type: "json"};
 import type {GroupMark, Mark} from "vega";
 
@@ -21,9 +21,9 @@ import {waterMarks} from "./world-water.js";
 export * from "./world-types.js";
 export {mapProjection} from "./world-projection.js";
 
-type WorldTopology = Topology<{countries: GeometryCollection; land: GeometryCollection}>;
 const topology = atlas as unknown as WorldTopology;
 const {countries} = topology.objects;
+export const borderingAreas = (id: string) => adjacentAreas(topology, id);
 export const countryIds = [...new Set(countries.geometries.flatMap((g) => (typeof g.id === "string" ? [g.id] : [])))];
 function shapes(source: WorldTopology) {
   const {countries, land} = source.objects;
@@ -54,9 +54,9 @@ function geography(source: WorldTopology) {
 // Frame the significant land masses of each country without allowing a
 // distant dependency to shrink its mainland to a dot. geoBounds handles
 // countries which straddle the antimeridian.
-export function countryExtent(ids: string[]) {
+export function countryExtent(ids: string[], joins?: WorldMapMark["joins"]) {
   const polygons: number[][][][] = [];
-  for (const f of geography(topology).countries) {
+  for (const f of geography(joinedAtlas(topology, joins)).countries) {
     if (typeof f.id !== "string" || !ids.includes(f.id)) continue;
     const shape = f.geometry;
     const parts =
@@ -99,6 +99,7 @@ function viewKey(m: WorldMapMark) {
     m.detail,
     m.islandMinArea,
     m.include,
+    m.joins,
   ]);
 }
 export type CountryPath = {id: string; x: number; y: number; d: string};
@@ -114,7 +115,7 @@ export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
   const path = mapPath(mapProjection(m), m.detail, m.islandMinArea);
   const byId = new Map<string, CountryPath>();
   const largest = new Map<string, number>();
-  for (const f of geography(topology).countries) {
+  for (const f of geography(joinedAtlas(topology, m.joins)).countries) {
     const id = f.id;
     if (typeof id !== "string" || (allow && !allow.includes(id)) || (ids && !ids.includes(id))) continue;
     const d = path(f);
@@ -139,9 +140,12 @@ export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
 }
 const val = <const T>(value: T) => ({value});
 export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested = false): GroupMark {
+  // The coarse atlas omits small areas and differs in how it assigns IDs.
+  if (m.joins?.length) previewAtlas = undefined;
+  const source = joinedAtlas(previewAtlas ?? topology, m.joins);
   const projection = mapProjection(m);
   const path = previewAtlas ? geoPath(projection).digits(2) : mapPath(projection, m.detail, m.islandMinArea);
-  const geo = geography(previewAtlas ?? topology);
+  const geo = geography(source);
   const {width, height, equator} = m;
   const key =
     viewKey(m) +
@@ -150,11 +154,11 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
   let cached = previewAtlas ? undefined : paths.get(key);
   const allow = visibleCountries(m);
   if (!cached) {
-    const scope = allow ? scopedBackground(previewAtlas ?? topology, m, allow, countryIds) : undefined;
+    const scope = allow ? scopedBackground(source, m, allow, countryIds) : undefined;
     const borders = scope
       ? scope.borders
       : m.borders && m.borderScope
-        ? scopedBorders(previewAtlas ?? topology, m.borderScope, countryIds)
+        ? scopedBorders(source, m.borderScope, countryIds)
         : geo.borders;
     cached = {land: path(scope?.land ?? geo.land) ?? "", borders: m.borders && borders ? (path(borders) ?? "") : ""};
     if (!previewAtlas) {

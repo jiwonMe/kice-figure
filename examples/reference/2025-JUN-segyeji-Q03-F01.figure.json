@@ -1,0 +1,338 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 1010},
+  "description": "2025-JUN-segyeji-Q03-F01 · 아프리카 다섯 국가의 필수 의료 보장·인구 구조·소득 자료와 조건 추론 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. ",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "조건과 국가별 정보",
+      "x": 6.55,
+      "y": 4.49,
+      "width": 764.95,
+      "height": 606.96,
+      "binding": "plain",
+      "pages": 1,
+      "offset": 0,
+      "strokeWidth": 1,
+      "stroke": "#111111"
+    },
+    {
+      "type": "text",
+      "name": "〈조  건〉",
+      "encode": {
+        "update": {
+          "x": {"value": 389},
+          "y": {"value": 38.1},
+          "text": {"value": "〈조  건〉"},
+          "fontSize": {"value": 23.57},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "examPaper",
+      "name": "국가 선택 조건",
+      "x": 27.44,
+      "y": 58.54,
+      "width": 723.06,
+      "height": 161.97,
+      "binding": "plain",
+      "pages": 1,
+      "offset": 0,
+      "strokeWidth": 0.99,
+      "stroke": "#111111"
+    },
+    {
+      "type": "text",
+      "name": "○ 필수 의료 보장 지수가 60 이하인 국가",
+      "encode": {
+        "update": {
+          "x": {"value": 50.1},
+          "y": {"value": 92.18},
+          "text": {"value": "○ 필수 의료 보장 지수가 60 이하인 국가"},
+          "fontSize": {"value": 23.85},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "○ 14세 이하 아동 인구 비율이 40% 이",
+      "encode": {
+        "update": {
+          "x": {"value": 50.1},
+          "y": {"value": 124.56},
+          "text": {"value": "○ 14세 이하 아동 인구 비율이 40% 이상인 국가"},
+          "fontSize": {"value": 23.61},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "○ 5세 미만 아동 사망률이 6% 이상인 국",
+      "encode": {
+        "update": {
+          "x": {"value": 50.1},
+          "y": {"value": 156.94},
+          "text": {"value": "○ 5세 미만 아동 사망률이 6% 이상인 국가"},
+          "fontSize": {"value": 23.79},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "○ 위 조건을 모두 만족하는 국가 중 1인당",
+      "encode": {
+        "update": {
+          "x": {"value": 50.1},
+          "y": {"value": 189.32000000000002},
+          "text": {"value": "○ 위 조건을 모두 만족하는 국가 중 1인당 국내 총생산이 더 적은 국가"},
+          "fontSize": {"value": 22.71},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "〈국가별 정보〉",
+      "encode": {
+        "update": {
+          "x": {"value": 389},
+          "y": {"value": 257.31},
+          "text": {"value": "〈국가별 정보〉"},
+          "fontSize": {"value": 23.51},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "table",
+      "name": "국가별 의료·인구·소득 통계",
+      "x": 27.5,
+      "y": 277.39,
+      "columns": [{"width": 319.02}, {"width": 81.87}, {"width": 81.21}, {"width": 81.87}, {"width": 80.96}, {"width": 81.2}],
+      "rows": [
+        {
+          "height": 72.12,
+          "cells": [
+            {"diagonal": {"top": "국가", "bottom": "항목", "bend": 0.0652, "strokeWidth": 1.01}, "fontSize": 23.6, "fill": "#e5e5e5"},
+            {"text": "A", "fontSize": 25.5, "fill": "#e5e5e5"},
+            {"text": "B", "fontSize": 25.5, "fill": "#e5e5e5"},
+            {"text": "C", "fontSize": 25.5, "fill": "#e5e5e5"},
+            {"text": "D", "fontSize": 25.5, "fill": "#e5e5e5"},
+            {"text": "E", "fontSize": 25.5, "fill": "#e5e5e5"}
+          ]
+        },
+        {
+          "height": 41.05,
+          "cells": [
+            {"text": "필수 의료 보장 지수", "fontSize": 23.7, "fill": "#e5e5e5"},
+            {"text": 27, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": 53, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": 43, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": 44, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": 71, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false}
+          ]
+        },
+        {
+          "height": 40.03,
+          "cells": [
+            {"text": "14세 이하 아동 인구 비율(%)", "fontSize": 23.7, "fill": "#e5e5e5"},
+            {"text": 47, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": 38, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": 44, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": 44, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": 29, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false}
+          ]
+        },
+        {
+          "height": 39.96,
+          "cells": [
+            {"text": "5세 미만 아동 사망률(%)", "fontSize": 23.7, "fill": "#e5e5e5"},
+            {"text": 11, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": 4, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": 5, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": 7, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": 3, "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false}
+          ]
+        },
+        {
+          "height": 40.95,
+          "cells": [
+            {"text": "1인당 국내 총생산(달러)", "fontSize": 23.7, "fill": "#e5e5e5"},
+            {"text": "447", "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": "2,082", "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": "1,136", "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": "492", "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false},
+            {"text": "7,055", "align": "right", "padding": 10.9, "fontSize": 26.62, "fit": false}
+          ]
+        }
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 1,
+      "fontSize": 23.75,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "text",
+      "name": "(2021)",
+      "encode": {
+        "update": {
+          "x": {"value": 750},
+          "y": {"value": 533},
+          "text": {"value": "(2021)"},
+          "fontSize": {"value": 18.7},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊ 필수 의료 보장 지수의 경우, 100에 ",
+      "encode": {
+        "update": {
+          "x": {"value": 23.75},
+          "y": {"value": 560.3},
+          "text": {"value": "＊ 필수 의료 보장 지수의 경우, 100에 가까울수록 예방, 치료, 건강 증진 등을 위한 광범위한 의료"},
+          "fontSize": {"value": 17.24},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "서비스가 제공된다는 것을 뜻함.",
+      "encode": {
+        "update": {
+          "x": {"value": 40},
+          "y": {"value": 584.8},
+          "text": {"value": "서비스가 제공된다는 것을 뜻함."},
+          "fontSize": {"value": 17.52},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "아프리카 다섯 국가의 위치",
+      "x": 10.4,
+      "y": 642.49,
+      "width": 319.3,
+      "height": 357.91,
+      "projection": "miller",
+      "centralMeridian": 18.03986,
+      "scale": 4.401125,
+      "equator": 181.0024,
+      "stretchY": 1.0045,
+      "fontSize": 21.6,
+      "strokeWidth": 0.86,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "countries": [
+        {
+          "id": "706",
+          "fill": "#b2b2b2",
+          "label": "A",
+          "dx": 16.74,
+          "dy": 32.16,
+          "haloWidth": 3.75,
+          "leader": true,
+          "leaderWidth": 1.23,
+          "leaderTips": [{"x": 0.249946, "y": 0.637069}]
+        },
+        {"id": "404", "fill": "#b2b2b2", "label": "B", "dx": -1.27, "dy": -0.45, "haloWidth": 3.75},
+        {"id": "834", "fill": "#b2b2b2", "label": "C", "dx": 0.51, "dy": 0.93, "haloWidth": 3.75},
+        {
+          "id": "508",
+          "fill": "#b2b2b2",
+          "label": "D",
+          "dx": 23.55,
+          "dy": 28.06,
+          "haloWidth": 3.75,
+          "leader": true,
+          "leaderWidth": 1.23,
+          "leaderTips": [{"x": 0.388248, "y": 0.554342}]
+        },
+        {"id": "710", "fill": "#b2b2b2", "label": "E", "dx": -4.18, "dy": 1.26, "haloWidth": 3.75}
+      ],
+      "borders": true,
+      "fillOnly": true,
+      "borderStyle": {"strokeWidth": 0.68, "dash": [2.3, 2.15], "stroke": "#232323"},
+      "detail": 0.47,
+      "islandMinArea": 1.45,
+      "joins": [{"id": "706", "area": "Somaliland"}]
+    },
+    {
+      "type": "table",
+      "name": "아프리카 국가 선택지",
+      "x": 397,
+      "y": 712,
+      "columns": [{"width": 34.0}, {"width": 327.0}],
+      "rows": [
+        {
+          "height": 43.0,
+          "cells": [
+            {"text": "①", "fontSize": 26.4, "font": "kice:serif"},
+            {"text": "남아프리카 공화국", "align": "left", "padding": 9.4, "font": "kice:serif", "fontSize": 27.55}
+          ]
+        },
+        {
+          "height": 43.0,
+          "cells": [
+            {"text": "②", "fontSize": 26.4, "font": "kice:serif"},
+            {"text": "모잠비크", "align": "left", "padding": 9.4, "font": "kice:serif", "fontSize": 27.55}
+          ]
+        },
+        {
+          "height": 43.0,
+          "cells": [
+            {"text": "③", "fontSize": 26.4, "font": "kice:serif"},
+            {"text": "소말리아", "align": "left", "padding": 9.4, "font": "kice:serif", "fontSize": 27.55}
+          ]
+        },
+        {
+          "height": 43.0,
+          "cells": [
+            {"text": "④", "fontSize": 26.4, "font": "kice:serif"},
+            {"text": "케냐", "align": "left", "padding": 9.4, "font": "kice:serif", "fontSize": 27.55}
+          ]
+        },
+        {
+          "height": 43.0,
+          "cells": [
+            {"text": "⑤", "fontSize": 26.4, "font": "kice:serif"},
+            {"text": "탄자니아", "align": "left", "padding": 9.4, "font": "kice:serif", "fontSize": 27.55}
+          ]
+        }
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0,
+      "fontSize": 27.09,
+      "padding": 3,
+      "fit": true
+    }
+  ]
+}

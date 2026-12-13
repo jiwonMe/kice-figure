@@ -43,6 +43,41 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapJoinedArea({page, get, wait, shot}) {
+    await startMap(page, "세계 지도");
+    await input(page, "세계 지도 범위").selectOption({label: "아프리카"});
+    await find(page, "소말리아");
+    await choose(page, "음영 2");
+    await choose(page, "기호 넣기");
+    const region = zone(page, "706");
+    await region.waitFor();
+    const d = await region.getAttribute("d");
+    await studio(page).locator(".ms-joins > summary").click();
+    const areas = input(page, "같이 칠할 별도 구역");
+    assert.equal(await areas.locator("optgroup").first().getAttribute("label"), "경계를 맞댄 구역");
+    assert.equal(await areas.locator("optgroup").first().locator("option").first().getAttribute("value"), "Somaliland");
+    await areas.selectOption("Somaliland");
+    const remove = button(studio(page), "소말릴란드 연결 해제");
+    await remove.waitFor();
+    await wait(180);
+    const after = await region.getAttribute("d");
+    assert.notEqual(after, d);
+    await remove.click();
+    assert.equal(await region.getAttribute("d"), d);
+    await choose(page, "지도 실행 취소");
+    await remove.waitFor();
+    await wait();
+    assert.equal(await region.getAttribute("d"), after);
+    await remove.scrollIntoViewIfNeeded();
+    await shot("map-joined-area");
+    await choose(page, "선택 국가만 표시");
+    await result(page);
+    const m = await get();
+    assert.deepEqual(m.joins, [{id: "706", area: "Somaliland"}]);
+    assert.deepEqual(m.include, ["706"]);
+    assert.equal(m.countries.length, 1);
+    assert.equal(m.countries[0].label, "A");
+  },
   async mapBackground({page, wait, get, shot}) {
     await startMap(page, "세계 지도");
     await input(page, "세계 지도 범위").selectOption({label: "유럽"});

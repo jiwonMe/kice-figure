@@ -94,6 +94,7 @@ function choiceMap(
     frame: true,
     borders: true,
     fillOnly: true,
+    joins: source.joins,
     borderStyle: source.borderStyle ?? {strokeWidth: round(sw * 0.78), dash: [2, 1.7]},
     waterFill: source.waterFill,
     islandMinArea: source.islandMinArea ?? 0.55,
