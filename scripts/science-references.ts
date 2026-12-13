@@ -85,6 +85,7 @@ function requiredType({code,sub,subject,id}:Entry,legacy:ReadonlySet<string>):Sc
   if(code==="apparatus"&&["2025-SEP-chem1-Q13-F01","2026-CSAT-chem2-Q01-F02","2027-JUN-earth2-Q04-F01","2023-SEP-earth1-Q04-F01","2023-JUN-earth1-Q04-F01","2023-JUN-earth1-Q04-F02","2024-CSAT-earth1-Q04-F01","2024-SEP-chem1-Q09-F01","2027-CSAT-chem1-Q17-F01","2023-CSAT-earth1-Q04-F01","2024-JUN-earth1-Q04-F01","2024-JUN-earth1-Q04-F02"].includes(id))return "glassware";
   if(code==="flow"&&id==="2025-SEP-chem1-Q06-F01")return "glassware";
   if(code==="chart"&&sub==="계단형 상태 변화"&&!legacy.has(id))return id==="2024-JUN-earth2-Q10-F01"?"windField":"signalPlot";
+  if(code==="mechanics"&&id==="2024-CSAT-physics2-Q19-F01")return "drawingGuide";
   if((code==="chart"&&sub==="상태 경로·순환선")||id==="2025-JUN-physics1-Q10-F01")
     return id==="2025-JUN-physics1-Q10-F02"?"table":
       ["2024-CSAT-earth1-Q14-F01","2026-CSAT-physics1-Q16-F01"].includes(id)?"plotSeries":"statePath";

@@ -2,6 +2,7 @@ import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import path from "node:path";
 import fs from "node:fs";
+import fromBlank from "./editor-cases/from-blank.mjs";
 import workspace from "./editor-cases/workspace.mjs";
 import selection from "./editor-cases/selection.mjs";
 import structure from "./editor-cases/structure.mjs";
@@ -13,6 +14,7 @@ import charts from "./editor-cases/charts.mjs";
 
 const tests = {
   ...workspace,
+  ...fromBlank,
   ...selection,
   ...charts,
   ...structure,

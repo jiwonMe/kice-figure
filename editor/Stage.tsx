@@ -464,8 +464,9 @@ export function Stage({
     if (preview || typing || (e.target as Element).closest('button,[data-slot]')) return
     const el = e.target as Element
     // Chromium on macOS also sends contextmenu for Control + primary press.
-    // The initiating pointerdown has already handled deep selection.
-    if (tool === 'select' && e.ctrlKey && e.button === 0) {
+    // The initiating pointerdown handles deep selection or disables snapping.
+    // Wire mode uses Control-click as a component palette shortcut.
+    if (tool !== 'wire' && e.ctrlKey && e.button === 0) {
       e.preventDefault()
       return
     }
@@ -486,7 +487,8 @@ export function Stage({
       return
     }
     if (!bulk && !h?.focus) wire.context(e)
-    if (e.defaultPrevented || tool !== 'select') return
+    if (tool !== 'select') e.preventDefault()
+    if (e.defaultPrevented) return
     const under = underPointer(svg, e.clientX, e.clientY)
     const picked = pickLayer(doc, under[0] ?? '', t.ids, e.ctrlKey || e.metaKey)
     if (h?.focus && scienceKind(node(doc, id)?.type)) {

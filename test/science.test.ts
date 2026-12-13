@@ -22,11 +22,11 @@ const close=(a:number,b:number)=>assert.ok(Math.abs(a-b)<1e-7,a+" ≠ "+b);
 test("each covered science family has native JSON at the original dimensions and a regression floor",async()=>{
   const inventory=scienceInventory(root);
   assert.equal(new Set(inventory.map(r=>r.id)).size,inventory.length);
-  assert.ok(inventory.length>=2467 && inventory.filter(r=>r.editable).length>=1336);
+  assert.ok(inventory.length>=2467 && inventory.filter(r=>r.editable).length>=1337);
   const items=scienceReferences(root);
   const floors=JSON.parse(readFileSync(join(fixtures,"science-baselines.json"),"utf8"));
   assert.deepEqual(Object.keys(floors).sort(),items.map(r=>r.id).sort());
-  for(const [type,count] of Object.entries({windField:1,glassware:13,naturalSymbols:6,periodChart:5,particleScene:11,orbitalBoxes:1,pointCloud:2,setDiagram:2,radialDiagram:12,tetrahedralNet:12,latticeNetwork:5,crystalCell:21,cladogram:4,flowDiagram:86,sarcomere:1,intervalStrip:28,contourDrawing:2,chromosomeSet:45,nerveDiagram:14,pendulum:9,railCircuit:3,inductionLoop:24,signalPlot:95,fieldLines:7,pedigree:15,vesselSystem:121,orbitSystem:42,energyLevels:19,spectrum:3,molecule:30,electronShell:20,fieldDiagram:102,motionTrack:48,rayDiagram:24,opticalBench:22,fringePattern:6,wavefronts:14,oceanWave:5,statePath:14,table:2,apparatusScene:42,manometer:11}))
+  for(const [type,count] of Object.entries({drawingGuide:1,windField:1,glassware:13,naturalSymbols:6,periodChart:5,particleScene:11,orbitalBoxes:1,pointCloud:2,setDiagram:2,radialDiagram:12,tetrahedralNet:12,latticeNetwork:5,crystalCell:21,cladogram:4,flowDiagram:86,sarcomere:1,intervalStrip:28,contourDrawing:2,chromosomeSet:45,nerveDiagram:14,pendulum:9,railCircuit:3,inductionLoop:24,signalPlot:95,fieldLines:7,pedigree:15,vesselSystem:121,orbitSystem:42,energyLevels:19,spectrum:3,molecule:30,electronShell:20,fieldDiagram:102,motionTrack:48,rayDiagram:24,opticalBench:22,fringePattern:6,wavefronts:14,oceanWave:5,statePath:14,table:2,apparatusScene:42,manometer:11}))
     assert.ok(items.filter(r=>r.type===type).length>=count,type);
   for(const {id,reference,type} of items) {
     const bytes=readFileSync(join(root,reference));

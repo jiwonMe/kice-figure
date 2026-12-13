@@ -1,0 +1,507 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 441,
+    "height": 378
+  },
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "x": 36.799,
+      "y": 296.795,
+      "fontSize": 18,
+      "strokeWidth": 1.45,
+      "shapes": [
+        {
+          "id": "S1",
+          "title": "펜 경로",
+          "knots": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -286.795
+            },
+            {
+              "x": 352.194,
+              "y": -286.795
+            },
+            {
+              "x": 352.194,
+              "y": 0
+            }
+          ],
+          "stroke": "#000000"
+        }
+      ]
+    },
+    {
+      "type": "contourDrawing",
+      "x": 48.599,
+      "y": 296.795,
+      "fontSize": 18,
+      "strokeWidth": 1.45,
+      "shapes": [
+        {
+          "id": "S1",
+          "title": "펜 경로",
+          "knots": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -274.595
+            },
+            {
+              "x": 328.394,
+              "y": -274.595
+            },
+            {
+              "x": 328.394,
+              "y": 0
+            }
+          ],
+          "stroke": "#000000"
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 144.497
+          },
+          "y": {
+            "value": 91.998
+          },
+          "width": {
+            "value": 135.198
+          },
+          "height": {
+            "value": 135.498
+          },
+          "fill": {
+            "value": "#e5e5e5"
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 11.5
+          },
+          "y": {
+            "value": 296.795
+          },
+          "x2": {
+            "value": 414.493
+          },
+          "y2": {
+            "value": 296.795
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 48.599
+          },
+          "y": {
+            "value": 91.998
+          },
+          "x2": {
+            "value": 144.49699999999999
+          },
+          "y2": {
+            "value": 91.998
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 178.797
+          },
+          "y": {
+            "value": 22.2
+          },
+          "x2": {
+            "value": 178.797
+          },
+          "y2": {
+            "value": 91.99900000000001
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1.3
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 279.695
+          },
+          "y": {
+            "value": 126.298
+          },
+          "x2": {
+            "value": 376.993
+          },
+          "y2": {
+            "value": 126.298
+          },
+          "stroke": {
+            "value": "#000000"
+          },
+          "strokeWidth": {
+            "value": 1.3
+          }
+        }
+      }
+    },
+    {
+      "type": "contourDrawing",
+      "x": 178.797,
+      "y": 83.498,
+      "fontSize": 18,
+      "strokeWidth": 0.95,
+      "shapes": [
+        {
+          "id": "S1",
+          "title": "펜 경로",
+          "knots": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 8.6,
+              "y": 0
+            },
+            {
+              "x": 8.6,
+              "y": 8.5
+            }
+          ],
+          "stroke": "#000000"
+        }
+      ]
+    },
+    {
+      "type": "contourDrawing",
+      "x": 135.898,
+      "y": 91.998,
+      "fontSize": 18,
+      "strokeWidth": 0.95,
+      "shapes": [
+        {
+          "id": "S1",
+          "title": "펜 경로",
+          "knots": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 8.8
+            },
+            {
+              "x": 8.599,
+              "y": 8.8
+            }
+          ],
+          "stroke": "#000000"
+        }
+      ]
+    },
+    {
+      "type": "contourDrawing",
+      "x": 279.695,
+      "y": 117.898,
+      "fontSize": 18,
+      "strokeWidth": 0.95,
+      "shapes": [
+        {
+          "id": "S1",
+          "title": "펜 경로",
+          "knots": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 8.4,
+              "y": 0
+            },
+            {
+              "x": 8.4,
+              "y": 8.4
+            }
+          ],
+          "stroke": "#000000"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 185.097
+          },
+          "y": {
+            "value": 60.199
+          },
+          "text": {
+            "value": "a"
+          },
+          "fontSize": {
+            "value": 28
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 89.998
+          },
+          "y": {
+            "value": 83.798
+          },
+          "text": {
+            "value": "b"
+          },
+          "fontSize": {
+            "value": 28
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 322.994
+          },
+          "y": {
+            "value": 119.398
+          },
+          "text": {
+            "value": "c"
+          },
+          "fontSize": {
+            "value": 28
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "drawingGuide",
+      "x": 144.497,
+      "y": 91.998,
+      "fontSize": 26,
+      "strokeWidth": 0.85,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 135.498
+          },
+          "strokeWidth": 0.85,
+          "kind": "dimension",
+          "axis": "y",
+          "baseline": -12.5,
+          "label": "4*l*",
+          "dx": -18,
+          "dy": 0,
+          "headSize": 10.8,
+          "extension": 4.5
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 279.695,
+      "y": 126.298,
+      "fontSize": 26,
+      "strokeWidth": 0.85,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 101.198
+          },
+          "strokeWidth": 0.85,
+          "kind": "dimension",
+          "axis": "y",
+          "baseline": 8.5,
+          "label": "3*l*",
+          "dx": 18,
+          "dy": -4,
+          "headSize": 10.8,
+          "extension": 4.5
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 144.497,
+      "y": 227.496,
+      "fontSize": 26,
+      "strokeWidth": 0.85,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 135.198,
+            "y": 0
+          },
+          "strokeWidth": 0.85,
+          "kind": "dimension",
+          "axis": "x",
+          "baseline": 8.1,
+          "label": "4*l*",
+          "dx": 0,
+          "dy": 16,
+          "headSize": 10.8,
+          "extension": 4.5
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 144.497,
+      "y": 91.998,
+      "fontSize": 26,
+      "strokeWidth": 0.85,
+      "guides": [
+        {
+          "from": {
+            "x": 0,
+            "y": 0
+          },
+          "to": {
+            "x": 34.299,
+            "y": 0
+          },
+          "strokeWidth": 0.85,
+          "kind": "dimension",
+          "axis": "x",
+          "baseline": -8.5,
+          "label": "*l*",
+          "dx": 0,
+          "dy": -20,
+          "headSize": 10.8,
+          "extension": 4.5
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 312.294
+          },
+          "y": {
+            "value": 322.194
+          },
+          "text": {
+            "value": "수평면"
+          },
+          "fontSize": {
+            "value": 24
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 187.297
+          },
+          "y": {
+            "value": 360.393
+          },
+          "text": {
+            "value": "(가)"
+          },
+          "fontSize": {
+            "value": 30
+          },
+          "fill": {
+            "value": "#000000"
+          }
+        }
+      }
+    }
+  ]
+}
