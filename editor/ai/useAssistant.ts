@@ -1,3 +1,4 @@
+import { useImageSearch } from './useImageSearch'
 import { useImageInputs, type Attachment } from './useImageInputs'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { generateFigure, type RenderCheck, type ProgressEvent, type Version } from '../../src/assistant/engine'
@@ -12,7 +13,7 @@ import { draw, type Drawing } from '../render'
 import { useConnection, modelName } from './connection'
 import { complete } from './transport'
 import { inspectRender, sampleSelection } from './proof'
-import { factory, guidance, prepareExamples, relevant } from './sources'
+import { factory, guidance, prepareExamples, relevant, type Source } from './sources'
 export type Option = Version<Drawing>
 export type Status = 'search' | 'snapshot' | ProgressEvent['stage'] | 'finished' | 'stopped' | 'error'
 type Job = {
@@ -24,7 +25,9 @@ type Job = {
   source: Frame
   before?: RenderCheck<Drawing>
   versions: Option[]
-  items: Entry[]
+  items: Source[]
+  queries: string[]
+  lookupIssue?: string
   images: Attachment[]
   context?: FocusContext
   subject?: string
@@ -49,10 +52,22 @@ type Props = {
   reference?: Reference
   reveal: () => void
   close: () => void
+  openExample: (id: string) => void
   commit: (version: Option, original: Frame) => void
   separate: (v: Option, source: Frame) => Promise<void>
 }
-export function useAssistant({ frame, rows, reference, active, present, reveal, close, commit, separate }: Props) {
+export function useAssistant({
+  frame,
+  rows,
+  reference,
+  active,
+  present,
+  reveal,
+  close,
+  openExample,
+  commit,
+  separate,
+}: Props) {
   const connection = useConnection()
   const [open, show] = useState(false)
   const [settings, setup] = useState(false)
@@ -107,7 +122,6 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
     omit(on ? '' : (context?.key ?? ''))
   }
   const picked = only ? selected : []
-  const tracking: 'ready' | 'running' | undefined = busy ? 'running' : current ? 'ready' : undefined
   const panel = open && active
   const query = prompt.trim()
   const activeDoc = current?.doc ?? frame.doc
@@ -116,9 +130,23 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
     : '첨부 이미지를 보고 도형, 글자, 배치가 잘 맞도록 편집 가능한 도판으로 재현해 줘.'
   const request = query || (files.images.length ? imageTask : '')
   const amount = auto ? connection.examples : 0
+  const look = useImageSearch({
+    active: panel && !settings,
+    enabled: amount > pins.length,
+    files: files.images,
+    pending: files.pending,
+    busy,
+    connection,
+    present,
+  })
+  const tracking: 'ready' | 'running' | undefined =
+    busy || look.running ? 'running' : current ? 'ready' : undefined
   const items = useMemo(
-    () => (panel && (query || pins.length) ? relevant(rows, query, activeDoc, amount, pins, excluded) : []),
-    [panel, query, rows, activeDoc, amount, pins, excluded],
+    () =>
+      panel && (query || pins.length || files.images.length)
+        ? relevant(rows, query, activeDoc, amount, pins, excluded, look.result)
+        : [],
+    [panel, query, rows, activeDoc, amount, pins, excluded, files.images, look.result],
   )
   const sendOriginal = !!reference && original
   useEffect(() => {
@@ -186,12 +214,12 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
     const source = start && job ? job.source : frame
     const input = start?.doc ?? source.doc
     const scoped = start && job ? job.only : picked
-    const examples = retry && job ? job.items : relevant(rows, task, input, amount, pins, excluded)
     const prior = job && start ? job.versions.slice(0, index + 1).slice(-7) : []
     const initial: Job = {
       source,
       task,
-      items: examples,
+      items: retry && job ? job.items : items,
+      queries: look.result.queries,
       images: files.images,
       subject: contextual ? context?.caption : undefined,
       versions: prior,
@@ -216,6 +244,13 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
       if (control.current === signalControl) update((j) => (j ? { ...j, ...value } : j))
     }
     const run = async () => {
+      const lookup = await look.ready(signal)
+      signal.throwIfAborted()
+      const examples =
+        retry && job
+          ? job.items
+          : relevant(rows, task === imageTask ? '' : task, input, amount, pins, excluded, lookup)
+      patch({ items: examples, queries: lookup.queries, lookupIssue: lookup.problem })
       const refs = await prepareExamples(examples, signal, sendOriginal ? reference : undefined)
       signal.throwIfAborted()
       patch({ step: 'snapshot', missing: refs.missing.length })
@@ -237,7 +272,7 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
         examples: refs.examples,
         editable: refs.editable,
         create: factory(before.drawing),
-        guidance: guidance(task, input, examples, before.drawing),
+        guidance: guidance([task, ...lookup.queries].join(' '), input, examples, before.drawing),
         reviews: connection.reviews,
         signal,
         generate: (request, progress) => complete(connection, request, progress, signal),
@@ -293,6 +328,8 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
   }
   return {
     open,
+    look,
+    openExample,
     files,
     context,
     sample,

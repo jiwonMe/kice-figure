@@ -198,6 +198,18 @@ export function ConnectionDialog({
   )
   const planPane = (
     <>
+      {info && !info.imageQuery && (
+        <div className="ai-local-info">
+          <p>
+            첨부 이미지로 기출을 검색하려면 연결 프로그램을 업데이트하세요. 기존 프로그램을 종료하고 새 파일을
+            실행해 주세요.
+          </p>
+          <a href={'/' + helper} download={helper}>
+            <Download />
+            최신 연결 프로그램 받기
+          </a>
+        </div>
+      )}
       {active?.welcome ? (
         <div className="ai-welcome">
           <img src={logo} alt="" />
@@ -520,6 +532,26 @@ export function ConnectionDialog({
                 </select>
               </label>
             </div>
+          )}
+          {form.examples > 0 && (
+            <label>
+              이미지에서 기출 검색어 추출
+              <select
+                aria-label="이미지 검색 시점"
+                value={form.lookup}
+                onChange={(e) => setForm({ lookup: e.target.value as Connection['lookup'] })}
+              >
+                <option value="attach">첨부 즉시 · 모델 추가 요청</option>
+                <option value="submit">생성 요청 시 · 모델 추가 요청</option>
+                <option value="off">사용 안 함 · 로컬 유사도 검색만</option>
+              </select>
+            </label>
+          )}
+          {form.examples > 0 && form.lookup !== 'off' && (
+            <p className="ai-note">
+              자동 참고가 켜져 있으면 {form.lookup === 'attach' ? '이미지를 첨부할 때' : '생성 요청을 보낼 때'} 새
+              사진을 연결한 모델에 보내 검색어를 한 번 추출합니다. 추가 사용량이 발생합니다.
+            </p>
           )}
           <div className="ai-config-privacy">
             <ShieldCheck />

@@ -35,7 +35,7 @@ import type { CircuitMark } from '../src/circuit-types'
 import { removeWireRange, type WireRange } from '../src/circuit-edit'
 import { CanvasSpace, initialReference, type Reference, type ReferenceImage } from './Reference'
 import type { FigureFormat } from './science-catalog'
-import { Library, type LibraryMode } from './Library'
+import { Library, readFigure, type LibraryMode } from './Library'
 import { Stage, type StageMemory } from './Stage'
 import { Inspector } from './Inspector'
 import { Layers } from './Layers'
@@ -410,6 +410,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     close: () => {
       if (innerWidth < 950) toggleRight(false)
     },
+    openExample: (id) => void open(id, readFigure(id)),
     commit: (v, original) => {
       if (state.doc !== original.doc || state.hidden !== original.hidden) return
       const first = v.changes[0]?.path.match(/^\/marks\/(\d+)/)?.[1]

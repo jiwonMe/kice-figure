@@ -226,3 +226,65 @@ export function referenceIndex<T extends ReferenceRecord>(rows: T[]) {
     return out.sort((a, b) => b.score - a.score || a.item.id.localeCompare(b.item.id)).slice(0, count);
   };
 }
+
+export type Lookup = {matches: {id: string; score: number; attachment: number}[]; queries: string[]};
+export type Example<T> = T & {via?: string; duplicateImage?: boolean};
+
+/** Keep directions and images independent. An explicit source wins over
+ * visual matches, then we reserve room for each distinct kind of evidence. */
+export function chooseReferences<T extends ReferenceRecord>(
+  rows: T[],
+  search: ReturnType<typeof referenceIndex<T>>,
+  task: string,
+  context: string[],
+  amount: number,
+  pins: string[],
+  exclude: string[],
+  lookup: Lookup = {matches: [], queries: []},
+) {
+  const chosen: Example<T>[] = [];
+  const used = new Set<string>();
+  const limit = Math.max(Math.min(3, pins.length), Math.max(0, Math.min(3, amount)));
+  function add(item: T | undefined, via: string, duplicateImage = false) {
+    if (!item || chosen.length >= limit || used.has(item.id)) return;
+    used.add(item.id);
+    chosen.push({...item, via, duplicateImage});
+  }
+  for (const id of pins)
+    add(
+      rows.find((v) => v.id === id),
+      "고정",
+    );
+  if (chosen.length >= limit) return chosen;
+  for (const id of exclude) used.add(id);
+  function good(query: string, kinds: string[] = []) {
+    if (!query && !kinds.length) return [];
+    const hits = search(query, 24, kinds).filter((h) => !used.has(h.item.id));
+    const exact = hits.some((h) => h.reason === "지정한 기출");
+    const threshold = Math.max(6, (hits[0]?.score ?? 0) * 0.29);
+    return hits.filter((h) => (exact ? h.reason === "지정한 기출" : h.score >= threshold));
+  }
+  const direct = good(task, context);
+  for (const h of direct) if (h.reason === "지정한 기출") add(h.item, h.reason);
+  const visual = lookup.matches.slice().sort((a, b) => b.score - a.score);
+  const includeImage = (match: Lookup["matches"][number]) =>
+    add(
+      rows.find((r) => r.id === match.id),
+      "사진 " + match.attachment + "과 유사",
+      match.score >= 0.985,
+    );
+  for (const m of visual) if (m.score >= 0.95) includeImage(m);
+  const groups = lookup.queries.map((q) => good(q)).filter((q) => q.length);
+  // A prompt naming a different type deserves a place even with several photos.
+  if (task && direct[0] && direct[0].reason !== "현재 도판과 유사") add(direct[0].item, direct[0].reason);
+  for (const group of groups) add(group[0].item, "이미지 검색");
+  for (const match of visual) includeImage(match);
+  const all = groups.concat([direct]);
+  for (let i = 0; i < 24 && chosen.length < limit; i++) {
+    for (const group of all) {
+      const h = group[i];
+      if (h) add(h.item, group === direct ? h.reason : "이미지 검색");
+    }
+  }
+  return chosen;
+}

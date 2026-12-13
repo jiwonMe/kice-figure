@@ -3,7 +3,13 @@ import type { PresetFactory } from '../../src/assistant/patch'
 import { devicePieces, glassPieces, isPiece, pieceTitle } from '../../src/piece-compose'
 import { describe } from '../../src/assistant/engine'
 import type { ReferenceInput } from '../../src/assistant/protocol'
-import { referenceIndex, requestedTypes } from '../../src/assistant/references'
+import {
+  chooseReferences,
+  referenceIndex,
+  requestedTypes,
+  type Lookup,
+  type Example,
+} from '../../src/assistant/references'
 import { assertFigureSchema } from '../../src/validate'
 import { caption, type Entry } from '../Library'
 import type { ReferenceImage } from '../Reference'
@@ -21,6 +27,7 @@ export function searchReferences(rows: Entry[]) {
   }
   return search
 }
+export type Source = Example<Entry>
 export function relevant(
   rows: Entry[],
   task: string,
@@ -28,21 +35,18 @@ export function relevant(
   amount: number,
   pins: string[],
   exclude: string[],
+  lookup?: Lookup,
 ) {
-  const direct = pins.flatMap((id) => rows.find((v) => v.id === id) ?? []).slice(0, 3)
-  if (!amount) return direct
-  const found = searchReferences(rows)(task, 20, figureFormats(doc.marks ?? []))
-  const hits = found.filter((q) => !exclude.includes(q.item.id) && !pins.includes(q.item.id))
-  const chosen = direct.slice()
-  const exact = hits.some((h) => h.reason === '지정한 기출')
-  const target = Math.max(direct.length, Math.min(3, amount))
-  for (const h of hits) {
-    if (chosen.length >= target) break
-    if (exact && h.reason !== '지정한 기출') continue
-    if (h.score < Math.max(6, (hits[0]?.score ?? 0) * 0.29)) continue
-    chosen.push(h.item)
-  }
-  return chosen
+  return chooseReferences(
+    rows,
+    searchReferences(rows),
+    task,
+    figureFormats(doc.marks ?? []),
+    amount,
+    pins,
+    exclude,
+    lookup,
+  )
 }
 const pieces = [...devicePieces, ...glassPieces]
 const kit =
@@ -77,7 +81,7 @@ export function guidance(task: string, doc: Document, rows: Entry[], size: { wid
   }
   return text
 }
-export async function prepareExamples(rows: Entry[], signal: AbortSignal, reference?: ReferenceImage) {
+export async function prepareExamples(rows: Source[], signal: AbortSignal, reference?: ReferenceImage) {
   const editable = new Map<string, Document>()
   const examples: ReferenceInput[] = []
   const missing: string[] = []
@@ -92,7 +96,14 @@ export async function prepareExamples(rows: Entry[], signal: AbortSignal, refere
       const filename = '/library/' + encodeURIComponent(item.id)
       const result: ReferenceInput = {
         id: item.id,
-        title: (caption(item) + ' · ' + item.sub + ' · ' + (item.evidence ?? '')).slice(0, 440),
+        title: (
+          (item.via ? item.via + ' · ' : '') +
+          caption(item) +
+          ' · ' +
+          item.sub +
+          ' · ' +
+          (item.evidence ?? '')
+        ).slice(0, 440),
       }
       if (item.editable) {
         try {
@@ -106,7 +117,7 @@ export async function prepareExamples(rows: Entry[], signal: AbortSignal, refere
         }
       }
       try {
-        result.image = await sampleImage(filename + '.png', signal)
+        if (!item.duplicateImage) result.image = await sampleImage(filename + '.png', signal)
       } catch {
         signal.throwIfAborted()
       }
@@ -114,7 +125,7 @@ export async function prepareExamples(rows: Entry[], signal: AbortSignal, refere
     }),
   )
   for (const item of data)
-    if (item.spec || item.image) examples.push(item)
+    if (item.spec || item.image || rows.some((v) => v.id === item.id && v.duplicateImage)) examples.push(item)
     else missing.push(item.id)
   return { examples, editable, missing }
 }

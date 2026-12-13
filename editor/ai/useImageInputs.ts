@@ -1,8 +1,16 @@
-import { useEffect, useRef, useState, type ClipboardEvent, type DragEvent } from 'react'
+import { imageDescriptor } from '../../src/assistant/visual'
+import { useEffect, useRef, useState, useMemo, type ClipboardEvent, type DragEvent } from 'react'
 import { attachmentLimit } from '../../src/assistant/protocol'
 import { unique } from '../local-figures'
 
-export type Attachment = { id: string; name: string; src: string; width: number; height: number }
+export type Attachment = {
+  signature?: Uint8Array
+  id: string
+  name: string
+  src: string
+  width: number
+  height: number
+}
 const types = ['png', 'jpeg', 'jpg', 'webp', 'avif', 'gif', 'heic', 'heif', 'bmp']
 export const supported = types.map((t) => 'image/' + t).join(',')
 const isImage = (file: File) =>
@@ -40,7 +48,13 @@ async function convert(file: File, pending: Pending): Promise<Attachment> {
       let src = canvas.toDataURL('image/png')
       if (src.length > 2400000) src = canvas.toDataURL('image/jpeg', 0.92 - i * 0.06)
       if (src.length < 2400000 && src.startsWith('data:image/'))
-        return { ...pending, src, width: canvas.width, height: canvas.height }
+        return {
+          ...pending,
+          signature: imageDescriptor(g.getImageData(0, 0, canvas.width, canvas.height)),
+          src,
+          width: canvas.width,
+          height: canvas.height,
+        }
       ratio *= 0.8
     }
     throw Error()
@@ -132,7 +146,7 @@ export function useImageInputs(busy: boolean) {
       add(Array.from(e.dataTransfer.files))
     },
   }
-  const images = items.filter(loaded)
+  const images = useMemo(() => items.filter(loaded), [items])
   return {
     images,
     items,

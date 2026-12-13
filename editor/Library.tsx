@@ -20,12 +20,12 @@ export type Entry = {
   format?: FigureFormat
   formats?: FigureFormat[]
   evidence: string
-  terms?:string
+  terms?: string
 }
 const formats = { geographic: '좌표 지도', circuit: '회로도', ...scienceFormats }
 export const exams: Record<string, string> = { CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가' }
 export const caption = (e: Entry) => `${e.year} ${exams[e.exam]} · ${e.subject} ${e.number}번`
-async function readFigure(id: string) {
+export async function readFigure(id: string) {
   const res = await fetch('/library/' + id + '.json')
   if (!res.ok) throw Error('도판을 찾을 수 없습니다.')
   return res.json()

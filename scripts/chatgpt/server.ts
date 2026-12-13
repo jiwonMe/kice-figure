@@ -1,6 +1,6 @@
 import {createServer, type IncomingMessage, type ServerResponse} from "node:http";
 import {randomBytes} from "node:crypto";
-import {localStudio, hostedStudio, requestBody, validModel, validRequest} from "../../src/assistant/protocol.js";
+import {localStudio, hostedStudio, requestBody, validModel, validModelRequest} from "../../src/assistant/protocol.js";
 import {checkResponse, parseModels, ProviderError, readCompletion} from "../../src/assistant/wire.js";
 import type {accountManager} from "./account.js";
 
@@ -89,7 +89,7 @@ export function companion(auth: Awaited<ReturnType<typeof accountManager>>, net:
       const signal = AbortSignal.any([abort.signal, AbortSignal.timeout(210000)]);
       switch (u.pathname) {
         case "/status":
-          send(auth.status(origin, attempt));
+          send({...auth.status(origin, attempt), imageQuery: true});
           return;
         case "/login":
           send(auth.start(origin, account));
@@ -115,7 +115,7 @@ export function companion(auth: Awaited<ReturnType<typeof accountManager>>, net:
           return;
         }
         case "/draw": {
-          if (!account || !validModel(model) || !validRequest(request)) throw fail();
+          if (!account || !validModel(model) || !validModelRequest(request)) throw fail();
           const body = JSON.stringify(requestBody(model, request, "responses", true));
           const result = await auth.authorized(origin, account, signal, (headers, signal) =>
             net(service + "/responses", {

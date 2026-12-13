@@ -1,0 +1,111 @@
+import { useState } from 'react'
+import { Check, FileSearch, LoaderCircle, Pencil, RefreshCw, RotateCcw, Square, X } from 'lucide-react'
+import type { Assistant } from './useAssistant'
+
+export function SearchTerms({ ai }: { ai: Assistant }) {
+  const { look, connection: c } = ai
+  const [draft, set] = useState<string>()
+  const value = look.result.queries.join(' · ')
+  function apply() {
+    if (draft !== undefined && draft.trim() !== value) look.edit(draft.trim())
+    set(undefined)
+  }
+  if (!ai.auto || c.examples <= ai.pins.length || ai.busy) return null
+  if (!look.on) {
+    if (c.lookup === 'off' || !c.configured) return null
+    return (
+      <button className="ai-lookup-hint" aria-label="이미지 검색 설정" onClick={() => ai.setup(true)}>
+        <FileSearch />
+        {c.lookup === 'attach' ? '첨부 시' : '보낼 때'} 모델로 기출 검색 · 1회 추가 <span>설정</span>
+      </button>
+    )
+  }
+  if (ai.files.pending) return null
+  if (look.running)
+    return (
+      <div role="status" className="ai-terms">
+        <LoaderCircle className="ai-spin" />
+        <span>이미지에서 기출 검색어 추출 중</span>
+        <button aria-label="이미지 검색 중지" title="검색 중지" onClick={look.stop}>
+          <Square />
+        </button>
+      </div>
+    )
+  if (draft !== undefined)
+    return (
+      <div className="ai-terms is-entry">
+        <FileSearch />
+        <input
+          autoFocus
+          aria-label="이미지 검색어"
+          placeholder="예) 빗면 도르래 연결"
+          maxLength={250}
+          value={draft}
+          onChange={(e) => set(e.target.value)}
+          onKeyDown={(e) => {
+            e.stopPropagation()
+            if (e.nativeEvent.isComposing) return
+            if (e.key === 'Enter') {
+              e.preventDefault()
+              apply()
+            }
+            if (e.key === 'Escape') set(undefined)
+          }}
+        />
+        <button aria-label="검색어 적용" title="검색어 적용" onClick={apply}>
+          <Check />
+        </button>
+        <button aria-label="검색어 수정 취소" title="취소" onClick={() => set(undefined)}>
+          <X />
+        </button>
+      </div>
+    )
+  const suggestion =
+    look.waiting && c.lookup === 'submit'
+      ? '요청할 때 검색어 추출'
+      : look.waiting
+        ? '이미지 검색 준비 중'
+        : look.done
+          ? '이미지 검색어 직접 입력'
+          : '기출 검색어 추가'
+  return (
+    <>
+      {look.problem && !look.custom && (
+        <p role="status" className="ai-note">
+          {look.problem}
+        </p>
+      )}
+      <div className="ai-terms">
+        <FileSearch />
+        <button
+          aria-label="이미지 검색어 수정"
+          className="ai-phrase"
+          title={
+            (value || suggestion) +
+            ' · 클릭해서 검색어 수정' +
+            (look.tokens ? ' · 검색어 추출 ' + look.tokens.toLocaleString() + ' 토큰' : '')
+          }
+          onClick={() => set(value)}
+        >
+          <span>{value || (look.custom ? '사진 유사도만 사용' : suggestion)}</span>
+          <Pencil />
+        </button>
+        {look.custom ? (
+          <button aria-label="자동 검색어 복원" title="자동 검색어 복원" onClick={look.reset}>
+            <RotateCcw />
+          </button>
+        ) : look.problem || (look.waiting && c.lookup === 'submit') ? (
+          <button
+            className="ai-lookup-run"
+            onClick={look.run}
+            aria-label="이미지 검색 실행"
+            title="모델에 검색어 추출을 한 번 요청합니다"
+          >
+            <RefreshCw />
+            {look.problem ? '다시 검색' : '지금 검색'}
+          </button>
+        ) : null}
+      </div>
+    </>
+  )
+}

@@ -1,3 +1,4 @@
+import { buildImageIndex } from './build-visual-index.ts'
 import { buildCompanion } from '../scripts/chatgpt/bundle.ts'
 import { figureTerms } from '../src/assistant/references.ts'
 import { assetPreviews } from './asset-previews.ts'
@@ -47,19 +48,22 @@ function library(): Plugin {
   })
   if ([...names].some((id) => !files.has(id + '.json'))) throw Error('Unindexed figure in examples/reference')
   const manifest = JSON.stringify(catalog)
+  let signatures: string | undefined
+  const visual = () => (signatures ??= buildImageIndex(files, repo))
   return {
     name: 'figure-library',
     configureServer(server) {
       server.middlewares.use('/library/', (req, res, next) => {
         const name = req.url!.slice(1).split('?')[0]
         const path = files.get(name)
-        if (!path && name !== 'index.json') return next()
+        if (!path && name !== 'index.json' && name !== 'images.json') return next()
         res.setHeader('Content-Type', name.endsWith('.png') ? 'image/png' : 'application/json')
-        res.end(path ? readFileSync(path) : manifest)
+        res.end(path ? readFileSync(path) : name === 'images.json' ? visual() : manifest)
       })
     },
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'library/index.json', source: manifest })
+      this.emitFile({ type: 'asset', fileName: 'library/images.json', source: visual() })
       for (const [name, path] of files)
         this.emitFile({ type: 'asset', fileName: 'library/' + name, source: readFileSync(path) })
     },

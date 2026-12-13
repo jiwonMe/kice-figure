@@ -31,6 +31,17 @@ test("the local connector only dispatches first-party drawing requests and retur
     assert.equal(u, "https://api.openai.com/v1/responses");
     const b = JSON.parse(String(init?.body));
     assert(b.stream && !b.store);
+    if (b.instructions.includes("extract short search terms")) {
+      assert.equal(b.input[0].content.length, 2);
+      assert.equal(b.input[0].content[1].image_url, "data:image/png;base64,Yg==");
+      const packet = {
+        type: "response.completed",
+        response: {
+          output: [{type: "message", content: [{type: "output_text", text: JSON.stringify({queries: ["포물선"]})}]}],
+        },
+      };
+      return new Response("data: " + JSON.stringify(packet) + "\n\n", {headers: {"content-type": "text/event-stream"}});
+    }
     assert.match(b.instructions, /Figure Studio/);
     assert.equal(b.input[0].content[1].type, "input_image");
     assert.deepEqual(
@@ -98,5 +109,16 @@ test("the local connector only dispatches first-party drawing requests and retur
   assert.match(result.body, /"characters":2/);
   assert.match(result.body, /"text":"완료"/);
   assert.doesNotMatch(result.body, /test-access/);
-  assert.deepEqual(calls, ["https://api.openai.com/v1/models", "https://api.openai.com/v1/responses"]);
+  const lookup = await post("/draw", {
+    account: "a",
+    model: "x",
+    request: {stage: "image-query", attachments: ["data:image/png;base64,Yg=="]},
+  });
+  assert.equal(lookup.status, 200);
+  assert.match(lookup.body, /포물선/);
+  assert.deepEqual(calls, [
+    "https://api.openai.com/v1/models",
+    "https://api.openai.com/v1/responses",
+    "https://api.openai.com/v1/responses",
+  ]);
 });

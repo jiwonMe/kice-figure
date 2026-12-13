@@ -12,6 +12,7 @@ export type Configuration = {
   planModel: string
   reviews: number
   examples: number
+  lookup: 'attach' | 'submit' | 'off'
 }
 type Handle = { id: string; address: string; remember: boolean }
 type Vault = { key: CryptoKey; iv: Uint8Array<ArrayBuffer>; cipher: ArrayBuffer }
@@ -32,6 +33,7 @@ const initial: Connection = {
   planModel: '',
   reviews: 2,
   examples: 3,
+  lookup: 'attach',
 }
 export function modelName(c: Configuration) {
   return c.channel === 'api' ? c.model : c.planModel
@@ -166,6 +168,7 @@ export async function saveConnection(c: Configuration, key?: string, remember = 
     account: c.account,
     reviews: c.reviews,
     examples: c.examples,
+    lookup: c.lookup,
   }
   const persisted =
     access && !access.remember ? { ...next, access: undefined, configured: c.channel !== 'api' } : next

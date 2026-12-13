@@ -2,14 +2,19 @@ import { apiKey, apiBase, type Configuration, type Connection } from './connecti
 import {
   localStudio,
   requestBody,
-  type FigureRequest,
+  type ModelRequest,
   type Account,
   type ModelChoice,
   type Completion,
 } from '../../src/assistant/protocol'
 import { checkResponse, parseModels, ProviderError, readCompletion } from '../../src/assistant/wire'
 
-type AccountStatus = { active?: Account; saved: Account[]; login?: 'pending' | 'complete' | 'failed' }
+type AccountStatus = {
+  imageQuery?: boolean
+  active?: Account
+  saved: Account[]
+  login?: 'pending' | 'complete' | 'failed'
+}
 type Progress = (characters: number) => void
 const offline = () =>
   new ProviderError('unavailable', '이 기기의 ChatGPT 연결 프로그램을 실행하고 로컬 네트워크 접근을 허용하세요.')
@@ -85,7 +90,7 @@ export async function connectAccount(id: string | undefined, signal: AbortSignal
     if (!attempt) popup.close()
   }
 }
-async function fromLocal(c: Configuration, request: FigureRequest, progress: Progress, signal: AbortSignal) {
+async function fromLocal(c: Configuration, request: ModelRequest, progress: Progress, signal: AbortSignal) {
   const res = await post('draw', { request, account: c.account, model: c.planModel }, signal)
   if (!res.body) throw offline()
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
@@ -146,7 +151,7 @@ export async function compatibleModels(c: Connection, key?: string, signal?: Abo
 }
 export async function complete(
   c: Connection,
-  request: FigureRequest,
+  request: ModelRequest,
   progress: Progress,
   cancel: AbortSignal,
 ): Promise<Completion> {

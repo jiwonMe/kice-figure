@@ -8,7 +8,7 @@ async function start(page) {
   await page.locator(".ai-quick").click();
   await page.locator(".ai-panel").waitFor();
 }
-async function configure(page, {reviews = 2, examples = 3, wire = "chat"} = {}) {
+async function configure(page, {reviews = 2, examples = 3, wire = "chat", lookup = "attach"} = {}) {
   await button(page, "AI 연결 설정");
   await field(page, "Base URL").fill(target + "/");
   await field(page, "API 키").fill("test-only-fixture");
@@ -16,6 +16,7 @@ async function configure(page, {reviews = 2, examples = 3, wire = "chat"} = {}) 
   await field(page, "API 방식").selectOption(wire);
   await field(page, "자동 이미지 검토").selectOption("" + reviews);
   await field(page, "자동 참고 기출").selectOption("" + examples);
+  if (examples) await field(page, "이미지 검색 시점").selectOption(lookup);
   await button(page, "연결 설정 저장");
   await page.locator(".ai-config").waitFor({state: "hidden"});
 }
@@ -69,7 +70,173 @@ async function service(page, script) {
   });
   return log;
 }
+async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
+  const files = await Promise.all(
+    ids.map(async (id) => ({
+      name: "비공개.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(
+        await page.evaluate(
+          async (url) => Array.from(new Uint8Array(await (await fetch(url)).arrayBuffer())),
+          "/library/" + id + ".png",
+        ),
+      ),
+    })),
+  );
+  await field(page, "첨부할 이미지 파일").setInputFiles(files);
+  await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
+}
 export default {
+  async aiLookupCancel({page, wait}) {
+    let cancel;
+    const hold = new Promise((resolve) => (cancel = resolve));
+    const log = await service(page, async (i, {words}) => {
+      if (!words.includes("Extract one query")) return done;
+      if (i === 0) {
+        await hold;
+        return null;
+      }
+      return {queries: ["지구과학Ⅰ 지층 단면"]};
+    });
+    await start(page);
+    await configure(page, {reviews: 0});
+    await attachExam(page);
+    await connected(page, "이미지 검색 중지").waitFor();
+    await wait(100);
+    await button(page, "이미지 검색 중지");
+    cancel();
+    await page.getByText("이미지 검색을 중지했습니다.").waitFor();
+    await wait(750);
+    assert.equal(log.length, 1);
+    await button(page, "AI 요청 보내기");
+    await received(page);
+    assert.equal(log.length, 2);
+    assert.ok(log[1].words.includes("2025-CSAT-earth1-Q16-F01"));
+    await button(page, "이미지 검색 실행");
+    await page.locator(".ai-phrase").getByText("지구과학Ⅰ 지층 단면").waitFor();
+    assert.equal(log.length, 3);
+  },
+  async aiLookupRace({page, wait}) {
+    let resume;
+    const held = new Promise((resolve) => (resume = resolve));
+    const log = await service(page, async (i, {words, images}) => {
+      if (!words.includes("Extract one query")) return done;
+      if (i === 0) await held;
+      return {queries: images.map(() => "물리학Ⅰ 빗면 운동")};
+    });
+    await start(page);
+    await configure(page, {reviews: 0});
+    await attachExam(page);
+    await button(page, "AI 요청 보내기");
+    await received(page, "search");
+    await wait(850);
+    assert.equal(log.length, 1);
+    resume();
+    await received(page);
+    assert.equal(log.length, 2);
+    assert.match(log[1].words, /inclineTrack →/);
+    await attachExam(page, ["2025-CSAT-earth1-Q16-F02"]);
+    await wait(1100);
+    assert.equal(log.length, 3);
+    assert.equal(log[2].images.length, 1);
+    assert.notEqual(log[0].images[0], log[2].images[0]);
+    await button(page, "첨부 이미지 1 삭제");
+    await wait(700);
+    assert.equal(log.length, 3);
+    await button(page, "AI 요청 보내기");
+    await received(page);
+    assert.equal(log.length, 4);
+    assert.ok(!log[3].words.includes("2025-CSAT-earth1-Q16-F01"));
+    assert.ok(log[3].words.includes("2025-CSAT-earth1-Q16-F02"));
+  },
+  async aiLookupFallback({page, wait, shot}) {
+    const log = await service(page, (i, {words}) =>
+      words.includes("Extract one query")
+        ? i === 0
+          ? '{"queries":"wrong shape"}'
+          : {queries: ["지구과학Ⅰ 지층 단면"]}
+        : done,
+    );
+    await start(page);
+    await configure(page, {reviews: 0, wire: "responses", lookup: "submit"});
+    await attachExam(page, ["2025-CSAT-earth1-Q16-F01", "2025-CSAT-earth1-Q16-F02"]);
+    await wait(800);
+    assert.equal(log.length, 0);
+    await button(page, "AI 요청 보내기");
+    await received(page);
+    assert.equal(log.length, 2);
+    assert.equal(log[0].images.length, 2);
+    assert.ok(log[1].words.includes("2025-CSAT-earth1-Q16-F01") && log[1].words.includes("2025-CSAT-earth1-Q16-F02"));
+    assert.ok(log[0].url.endsWith("/responses"));
+    assert.ok((await page.locator(".ai-panel").innerText()).includes("검색어를 가져오지 못했습니다"));
+    await shot("ai-image-fallback");
+    await button(page, "첨부 이미지 2 삭제");
+    await button(page, "이미지 검색 실행");
+    await page.locator(".ai-phrase").getByText("지구과학Ⅰ 지층 단면").waitFor();
+    assert.equal(log.length, 3);
+    assert.equal(log[2].images.length, 1);
+    await button(page, "AI 연결 설정");
+    await field(page, "이미지 검색 시점").selectOption("off");
+    await button(page, "연결 설정 저장");
+    await page.locator(".ai-config").waitFor({state: "hidden"});
+    await button(page, "첨부 이미지 1 삭제");
+    await attachExam(page);
+    await wait(820);
+    assert.equal(log.length, 3);
+    await button(page, "AI 요청 보내기");
+    await received(page);
+    assert.equal(log.length, 4);
+    assert.ok(!log[3].words.includes("Extract one query"));
+    assert.ok(log[3].words.includes("Source example 2025-CSAT-earth1-Q16-F01"));
+    await button(page, "기출 편집본 새 탭에서 열기");
+    await page.getByRole("tab", {name: /2025 수능.*16번/, selected: true}).waitFor();
+    assert.equal(await page.locator(".document-tabs .tab-trigger").count(), 2);
+  },
+
+  async aiLookup({page, wait, shot}) {
+    const hint = "물리학Ⅰ 포물선 운동 궤적";
+    const log = await service(page, (i, {words}) =>
+      words.includes("Extract one query")
+        ? {queries: [hint]}
+        : i === 1
+          ? {summary: "지층 단면", patch: [add({preset: "strata", at: {x: 310, y: 180}})]}
+          : done,
+    );
+    await start(page);
+    await configure(page, {reviews: 1});
+    await textArea(page).fill("나의 비공개 요청");
+    await attachExam(page);
+    await connected(page, "기출 편집본 새 탭에서 열기").waitFor();
+    await page.locator(".ai-phrase").getByText(hint).waitFor();
+    assert.equal(log.length, 1);
+    assert.equal(log[0].images.length, 1);
+    assert.ok(!log[0].words.includes("나의 비공개 요청") && !log[0].words.includes("비공개.png"));
+    assert.ok(!log[0].words.includes("Current figure"));
+    await page.locator(".ai-via").filter({hasText: "이미지 검색"}).first().waitFor();
+    assert.ok((await page.locator(".ai-source-list").innerText()).includes("물리"));
+    await wait(200);
+    await shot("ai-image-retrieval");
+    await button(page, "이미지 검색어 수정");
+    await field(page, "이미지 검색어").fill("화학Ⅰ 삼각 플라스크 기체");
+    await field(page, "이미지 검색어").press("Enter");
+    assert.ok((await page.locator(".ai-source-list").innerText()).includes("화학"));
+    await button(page, "자동 검색어 복원");
+    await textArea(page).fill("");
+    await button(page, "AI 요청 보내기");
+    await received(page);
+    assert.equal(log.length, 3);
+    assert.ok(log[1].words.includes("Source example 2025-CSAT-earth1-Q16-F01"));
+    assert.ok(log[1].words.includes("trajectory →"));
+    assert.ok(log[1].words.includes("이미지 검색"));
+    assert.equal(log[1].images.filter((v) => v === log[0].images[0]).length, 1);
+    assert.equal((log[1].words.match(/Source example /g) || []).length, 3);
+    await type(page, "라벨을 약간 왼쪽으로 옮겨 줘");
+    await received(page);
+    assert.equal(log.filter((l) => l.words.includes("Extract one query")).length, 1);
+    assert.equal(log.length, 4);
+    await wait(100);
+    await shot("ai-image-result");
+  },
   async aiSelectionContext({page, wait, shot, h, json, insert, tap}) {
     const replies = [
       {summary: "포물선 운동", patch: [add({preset: "trajectory", at: {x: 315, y: 174}, set: {name: "실험 경로"}})]},

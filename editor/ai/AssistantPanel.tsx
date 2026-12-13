@@ -33,7 +33,8 @@ import {
 import { caption as examCaption, type Entry } from '../Library'
 import { modelName } from './connection'
 import { UsageLink } from './ConnectionDialog'
-import { searchReferences } from './sources'
+import { SearchTerms } from './SearchTerms'
+import { searchReferences, type Source } from './sources'
 import type { Assistant, Status } from './useAssistant'
 import { SelectionReference, AttachmentButton, Attachments } from './Attachments'
 import './assistant.css'
@@ -156,8 +157,8 @@ function SourceList({ ai, close }: { ai: Assistant; close: () => void }) {
   const found = useMemo(
     () =>
       query.trim()
-        ? searchReferences(ai.rows)(query, 32).map((h) => h.item)
-        : [...ai.items, ...ai.rows.filter((r) => r.editable && !ai.items.includes(r)).slice(0, 18)],
+        ? Array.from(new Map(searchReferences(ai.rows)(query, 32).map((h) => [h.item.id, h.item])).values())
+        : [...ai.items, ...ai.rows.filter((r) => r.editable && !ai.items.some((v) => v.id === r.id)).slice(0, 18)],
     [query, ai.rows, ai.items],
   )
   return (
@@ -237,22 +238,34 @@ function SourceList({ ai, close }: { ai: Assistant; close: () => void }) {
     </div>
   )
 }
-function Sources({ items, ai, open }: { items: Entry[]; ai?: Assistant; open?: () => void }) {
+function Sources({ items, ai, open }: { items: Source[]; ai?: Assistant; open?: () => void }) {
   if (!items.length) return null
   return (
     <div className="ai-source-list">
       {items.map((row) => {
         const pinned = ai?.pins.includes(row.id)
-        const title = caption(row) + (row.sub ? ' · ' + row.sub : '')
+        const via = row.via?.startsWith('사진 ') || row.via === '이미지 검색' ? row.via : undefined
+        const title = (row.via ? row.via + ' · ' : '') + caption(row) + (row.sub ? ' · ' + row.sub : '')
         return (
           <div key={row.id} title={title}>
             <Thumb row={row} />
+            {via && <small className="ai-via">{via}</small>}
             {ai ? (
               <>
                 <button className="ai-source-info" aria-label={'참고 기출 보기 ' + caption(row)} onClick={open}>
                   {pinned && <Pin />}
                   <span>{caption(row)}</span>
                 </button>
+                {row.duplicateImage && row.editable && (
+                  <button
+                    className="ai-icon ai-open-source"
+                    title="편집 가능한 기출을 새 탭에서 열기"
+                    aria-label="기출 편집본 새 탭에서 열기"
+                    onClick={() => ai.openExample(row.id)}
+                  >
+                    <ArrowUpRight />
+                  </button>
+                )}
                 <Action name={'참고에서 제외 ' + caption(row)} onClick={() => ai.remove(row.id)}>
                   <X />
                 </Action>
@@ -322,6 +335,13 @@ function Result({ ai, job, fold }: { ai: Assistant; job: Run; fold: () => void }
         {job.only.length ? '선택 ' + job.only.length + '개만' : '전체 도판'}
         {job.items.length ? ' · 기출 ' + job.items.length + '개 참고' : ''}
       </div>
+      {!!job.queries.length && (
+        <div className="ai-job-words" title="이미지 검색어">
+          <Search />
+          {job.queries.join(' · ')}
+        </div>
+      )}
+      {job.lookupIssue && <p className="ai-note">{job.lookupIssue}</p>}
       <Sources items={job.items} />
       {!!job.missing && <p className="ai-note">참고 기출 {job.missing}개를 불러오지 못해 제외했습니다.</p>}
       <Progress job={job} busy={ai.busy} />
@@ -469,6 +489,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
   return (
     <div className="ai-compose">
       <Decision ai={ai} />
+      <SearchTerms key={ai.files.images.map((f) => f.id).join(':')} ai={ai} />
       {!busy && <Sources ai={ai} items={ai.items} open={choose} />}
       {ai.reference && !busy && (
         <label className="ai-origin">
