@@ -32,6 +32,8 @@ test("the local connector only dispatches first-party drawing requests and retur
     const b = JSON.parse(String(init?.body));
     assert(b.stream && !b.store);
     if (b.instructions.includes("extract short search terms")) {
+      assert.equal(b.text.format.name, "figure_search");
+      assert.equal(b.text.format.strict, true);
       assert.equal(b.input[0].content.length, 2);
       assert.equal(b.input[0].content[1].image_url, "data:image/png;base64,Yg==");
       const packet = {
@@ -43,6 +45,7 @@ test("the local connector only dispatches first-party drawing requests and retur
       return new Response("data: " + JSON.stringify(packet) + "\n\n", {headers: {"content-type": "text/event-stream"}});
     }
     assert.match(b.instructions, /Figure Studio/);
+    assert.equal(b.text.format.type, "json_object");
     assert.equal(b.input[0].content[1].type, "input_image");
     assert.deepEqual(
       b.input[0].content
@@ -89,7 +92,20 @@ test("the local connector only dispatches first-party drawing requests and retur
   assert.equal((await post("/status", {}, "https://example.org")).status, 403);
   assert.equal((await post("/draw", {account: "a", model: "x", request: {}})).status, 400);
   assert.equal((await post("/models", {account: "a"})).body.trim(), JSON.stringify({models: [{id: "x", label: "x"}]}));
+  assert.equal(JSON.parse((await post("/status", {})).body).structured, true);
+  assert.equal(
+    (
+      await post("/draw", {
+        account: "a",
+        model: "x",
+        output: {type: "foreign"},
+        request: {stage: "image-query", attachments: ["data:image/png;base64,Yg=="]},
+      })
+    ).status,
+    400,
+  );
   const result = await post("/draw", {
+    output: "json",
     account: "a",
     model: "x",
     request: {
@@ -110,6 +126,7 @@ test("the local connector only dispatches first-party drawing requests and retur
   assert.match(result.body, /"text":"완료"/);
   assert.doesNotMatch(result.body, /test-access/);
   const lookup = await post("/draw", {
+    output: "structured",
     account: "a",
     model: "x",
     request: {stage: "image-query", attachments: ["data:image/png;base64,Yg=="]},

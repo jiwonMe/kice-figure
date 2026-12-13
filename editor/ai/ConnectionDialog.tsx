@@ -198,11 +198,13 @@ export function ConnectionDialog({
   )
   const planPane = (
     <>
-      {info && !info.imageQuery && (
+      {info && !info.structured && (
         <div className="ai-local-info">
           <p>
-            첨부 이미지로 기출을 검색하려면 연결 프로그램을 업데이트하세요. 기존 프로그램을 종료하고 새 파일을
-            실행해 주세요.
+            {info.imageQuery
+              ? '새 형식 검사와 AI 지침을 적용하려면'
+              : '첨부 이미지 검색과 새 AI 지침을 사용하려면'}{' '}
+            연결 프로그램을 업데이트하세요. 기존 프로그램을 종료하고 새 파일을 실행하면 로그인은 유지됩니다.
           </p>
           <a href={'/' + helper} download={helper}>
             <Download />
@@ -500,6 +502,30 @@ export function ConnectionDialog({
             <p className="ai-note" role="status">
               {notice}
             </p>
+          )}
+          {!active?.welcome && (
+            <label>
+              응답 형식
+              <select
+                aria-label="응답 형식"
+                value={form.output}
+                onChange={(e) => setForm({ output: e.target.value as Connection['output'] })}
+              >
+                <option value="auto">자동 · OpenAI 모델에 맞춤</option>
+                <option value="structured">구조화 출력 + JSON</option>
+                <option value="json">JSON 객체</option>
+                <option value="text">프롬프트만 사용</option>
+              </select>
+              <span className="ai-note">
+                {form.output === 'auto'
+                  ? '지원하는 OpenAI 모델은 JSON 형식을 지정하고, 호환 서버는 기본적으로 프롬프트만 사용합니다.'
+                  : form.output === 'structured'
+                    ? '라벨 변경과 이미지 검색에 JSON 스키마를 사용하고, 나머지 요청은 JSON 객체로 받습니다.'
+                    : form.output === 'json'
+                      ? 'JSON 모드를 지원하는 서버에서 선택하세요. 도판의 필드와 값은 브라우저에서 따로 검사합니다.'
+                      : '응답 형식 옵션을 지원하지 않는 모델에 적합합니다.'}
+              </span>
+            </label>
           )}
           {!active?.welcome && (
             <div className="ai-config-row ai-defaults">

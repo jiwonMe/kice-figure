@@ -1,3 +1,4 @@
+import {validLabelPath} from "./output.js";
 import {definitions, resolve} from "./fields.js";
 import type {FigureSpec} from "../types.js";
 import {child, markPath, type RecordNode} from "../figure-path.js";
@@ -104,18 +105,23 @@ const labelPath = /\/(?:text|label|title|caption|numerator|denominator)(?:\/valu
 type Leaf = {path: string; value: string | number | boolean; weight: number};
 /** Print actual index paths, never invented object fields. Editing a locked
  * or unselected sibling must not reveal extra JSON as a side effect. */
-function currentPaths({doc, scope, task, focus}: GuideOptions) {
+function currentPaths({doc, scope, task, focus}: Pick<GuideOptions, "doc" | "scope" | "task" | "focus">) {
   const fixed = new Set([...layerLocks(doc), ...(scope.hidden ?? [])]);
   const focused = [...(focus ?? "").matchAll(/"path"\s*:\s*"(\/marks\/\d+(?:\/[\w.-]+)*)"/g)].map((m) => m[1] + "/");
   const priority = (path: string) =>
     focused.reduce((rank, prefix) => (path.startsWith(prefix) ? Math.max(rank, prefix.split("/").length) : rank), 0);
   const paths: Leaf[] = [];
+  const labels: string[] = [];
+  let incomplete = false;
   const themes = pathThemes.filter(([test]) => test.test(task)).map(([, target]) => target);
   const typeScores = new Map<string, number>();
 
   let walked = 0;
   function visit(node: unknown, path: string, depth: number, boost = 0) {
-    if (++walked > 10000 || depth > 12) return;
+    if (++walked > 10000 || depth > 12) {
+      incomplete = true;
+      return;
+    }
     if (node && typeof node === "object") {
       const entry = node as RecordNode;
       const match = [entry.name, entry.id, entry.text, entry.label?.text, entry.label, entry.text?.value].some(
@@ -155,8 +161,12 @@ function currentPaths({doc, scope, task, focus}: GuideOptions) {
       return;
     }
     if (typeof node !== "number" && typeof node !== "string" && typeof node !== "boolean") return;
-    if (typeof node === "string" && (!safe(node) || node.length > 65)) return;
     const label = labelPath.test(path);
+    if (typeof node === "string" && label) {
+      if (safe(node) && node.length <= 65) labels.push(path);
+      else incomplete = true;
+    }
+    if (typeof node === "string" && (!safe(node) || node.length > 65)) return;
     const component = priority(path);
     const weight =
       (label ? 8 : 0) +
@@ -193,7 +203,27 @@ function currentPaths({doc, scope, task, focus}: GuideOptions) {
     }
   }
   const types = [...typeScores.keys()].sort((a, b) => typeScores.get(b)! - typeScores.get(a)!);
-  return {types, paths: paths.sort((a, b) => b.weight - a.weight).slice(0, 22)};
+  return {types, labels: incomplete ? [] : labels, paths: paths.sort((a, b) => b.weight - a.weight).slice(0, 22)};
+}
+/** Only offer a closed list if all readable labels fit and the entire
+ * request is a rename. Ambiguous changes retain the regular patch language. */
+export function renamePaths(doc: FigureSpec, task: string, scope: EditScope) {
+  const text = task.trim();
+  if (
+    text.length > 105 ||
+    !/(?:라벨|레이블|문구|텍스트|글자|표기|제목|이름|문자|분모|분자|label|rename|text|["“'‘].+["”'’])/i.test(text)
+  )
+    return;
+  if (!/(?:바꾸|바꿔|고쳐|변경|수정|교체|rename|replace|change)/i.test(text)) return;
+  if (
+    /(?:하고|[,.]\s|또는|추가|삭제|지워|지우|만들|그려|복사|이동|옮|정렬|회전|위치|넓|간격|색|선\s*굵|크기|길이|높이|진하|굵|글꼴|폰트|서체|모양|기울|서식|크게|줄여|키워|확대|축소|간격|두께|스타일|글씨체|\b(?:and|add|delete|size|move|font|color|style|position)\b)/i.test(
+      text,
+    )
+  )
+    return;
+  const legal = currentPaths({doc, task, scope}).labels;
+  if (!legal.length || legal.length > 40 || !legal.every(validLabelPath)) return;
+  return legal;
 }
 function suggestedValue(p: Leaf) {
   if (typeof p.value === "number") return +(p.value + 1).toFixed(6);

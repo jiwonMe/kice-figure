@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { localFigures, unique } from '../local-figures'
+import type { OutputMode } from '../../src/assistant/output'
 import { validModel, type Wire } from '../../src/assistant/protocol'
 
 export type Configuration = {
@@ -8,6 +9,7 @@ export type Configuration = {
   model: string
   wire: Wire
   stream: boolean
+  output: OutputMode
   account?: string
   planModel: string
   reviews: number
@@ -30,6 +32,7 @@ const initial: Connection = {
   wire: 'chat',
   model: 'gpt-4.1-mini',
   stream: true,
+  output: 'auto',
   planModel: '',
   reviews: 1,
   examples: 3,
@@ -164,6 +167,7 @@ export async function saveConnection(c: Configuration, key?: string, remember = 
     planModel,
     wire: c.wire,
     stream: c.stream,
+    output: c.output,
     access,
     account: c.account,
     reviews: c.reviews,

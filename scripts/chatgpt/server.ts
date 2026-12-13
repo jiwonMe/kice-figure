@@ -1,5 +1,6 @@
 import {createServer, type IncomingMessage, type ServerResponse} from "node:http";
 import {randomBytes} from "node:crypto";
+import {outputMode, outputModes} from "../../src/assistant/output.js";
 import {localStudio, hostedStudio, requestBody, validModel, validModelRequest} from "../../src/assistant/protocol.js";
 import {checkResponse, parseModels, ProviderError, readCompletion} from "../../src/assistant/wire.js";
 import type {accountManager} from "./account.js";
@@ -80,7 +81,7 @@ export function companion(auth: Awaited<ReturnType<typeof accountManager>>, net:
         req.headers["content-type"]?.split(";")[0]?.trim() !== "application/json"
       )
         throw fail(403);
-      const {attempt, account, model, request} = await payload(req);
+      const {attempt, account, model, request, output = "auto"} = await payload(req);
       if (
         (account !== undefined && typeof account !== "string") ||
         (attempt !== undefined && typeof attempt !== "string")
@@ -89,7 +90,7 @@ export function companion(auth: Awaited<ReturnType<typeof accountManager>>, net:
       const signal = AbortSignal.any([abort.signal, AbortSignal.timeout(210000)]);
       switch (u.pathname) {
         case "/status":
-          send({...auth.status(origin, attempt), imageQuery: true});
+          send({...auth.status(origin, attempt), imageQuery: true, structured: true});
           return;
         case "/login":
           send(auth.start(origin, account));
@@ -115,8 +116,9 @@ export function companion(auth: Awaited<ReturnType<typeof accountManager>>, net:
           return;
         }
         case "/draw": {
-          if (!account || !validModel(model) || !validModelRequest(request)) throw fail();
-          const body = JSON.stringify(requestBody(model, request, "responses", true));
+          if (!account || !validModel(model) || !validModelRequest(request) || !outputModes.includes(output))
+            throw fail();
+          const body = JSON.stringify(requestBody(model, request, "responses", true, outputMode(model, output, true)));
           const result = await auth.authorized(origin, account, signal, (headers, signal) =>
             net(service + "/responses", {
               method: "POST",

@@ -1,3 +1,4 @@
+import { outputMode } from '../../src/assistant/output'
 import { apiKey, apiBase, type Configuration, type Connection } from './connection'
 import {
   localStudio,
@@ -11,6 +12,7 @@ import { checkResponse, parseModels, ProviderError, readCompletion } from '../..
 
 type AccountStatus = {
   imageQuery?: boolean
+  structured?: boolean
   active?: Account
   saved: Account[]
   login?: 'pending' | 'complete' | 'failed'
@@ -91,7 +93,7 @@ export async function connectAccount(id: string | undefined, signal: AbortSignal
   }
 }
 async function fromLocal(c: Configuration, request: ModelRequest, progress: Progress, signal: AbortSignal) {
-  const res = await post('draw', { request, account: c.account, model: c.planModel }, signal)
+  const res = await post('draw', { request, account: c.account, model: c.planModel, output: c.output }, signal)
   if (!res.body) throw offline()
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
   let buffer = ''
@@ -162,7 +164,8 @@ export async function complete(
     if (c.channel === 'chatgpt') return await fromLocal(c, request, progress, signal)
     const base = apiBase(c.base)
     const credential = await apiKey(c.access, base)
-    const body = requestBody(c.model, request, c.wire, c.stream)
+    const mode = outputMode(c.model, c.output, new URL(base).hostname === 'api.openai.com')
+    const body = requestBody(c.model, request, c.wire, c.stream, mode)
     const result = await direct(
       base + (c.wire === 'chat' ? '/chat/completions' : '/responses'),
       credential,

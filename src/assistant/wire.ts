@@ -28,6 +28,12 @@ export function providerProblem(status: number, code = "") {
       "입력이 너무 큽니다. 참고 도판 수를 줄이거나 레이어를 골라 다시 시도하세요.",
       status,
     );
+  if (/response_format|text\.format|json_schema|json_object|structured_outputs/i.test(code))
+    return new ProviderError(
+      "request",
+      "서버가 요청한 응답 형식을 거절했습니다. AI 연결 설정에서 응답 형식을 ‘프롬프트만 사용’으로 바꿔 주세요.",
+      status,
+    );
   if (/image|vision|modalit/i.test(code))
     return new ProviderError("image", "이미지를 입력받는 모델로 변경해 주세요.", status);
   if (status >= 500)
@@ -78,7 +84,7 @@ export async function checkResponse(response: Response) {
   let code = "";
   try {
     const body = (await response.json()) as Packet;
-    code = String(body?.error?.code ?? body?.error?.type ?? "");
+    code = String(body?.error?.code ?? body?.error?.type ?? "") + " " + String(body?.error?.param ?? "");
   } catch {}
   throw providerProblem(response.status, code);
 }

@@ -1,3 +1,4 @@
+import {renamePaths} from "./guide.js";
 import type {FigureSpec} from "../types.js";
 import {markPath} from "../figure-path.js";
 import {layerLocks, containsLayer} from "../layer-selection.js";
@@ -123,7 +124,12 @@ export async function generateFigure<T>(run: Engine<T>) {
     run.progress({...step, tokens});
     const blank = isEmpty(current) && !scope.selected?.length;
     const hints = typeof run.guidance === "function" ? run.guidance(current, stage) : run.guidance;
+    const labelPaths =
+      stage === "compose" && !blank && !run.attachments?.length && !examples.length
+        ? renamePaths(current, task, scope)
+        : undefined;
     const request: FigureRequest = {
+      ...(labelPaths ? {labelPaths} : {}),
       task,
       stage,
       review,

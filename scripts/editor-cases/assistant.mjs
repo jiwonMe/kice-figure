@@ -8,12 +8,13 @@ async function start(page) {
   await page.locator(".ai-quick").click();
   await page.locator(".ai-panel").waitFor();
 }
-async function configure(page, {reviews = 2, examples = 3, wire = "chat", lookup = "attach"} = {}) {
+async function configure(page, {reviews = 2, examples = 3, wire = "chat", lookup = "attach", output = "auto"} = {}) {
   await button(page, "AI 연결 설정");
   await field(page, "Base URL").fill(target + "/");
   await field(page, "API 키").fill("test-only-fixture");
   await field(page, "모델 이름").fill("vision-1");
   await field(page, "API 방식").selectOption(wire);
+  await field(page, "응답 형식").selectOption(output);
   await field(page, "자동 이미지 검토").selectOption("" + reviews);
   await field(page, "자동 참고 기출").selectOption("" + examples);
   if (examples) await field(page, "이미지 검색 시점").selectOption(lookup);
@@ -98,6 +99,7 @@ export default {
     await type(page, "포물선 운동과 최고점을 그려 줘");
     await received(page, "error");
     assert.equal(log.length, 1);
+    assert.ok(!Object.hasOwn(log[0].payload, "response_format"));
     assert.ok(log[0].words.includes('trajectory → {"patch"'));
     assert.ok(log[0].words.includes("Insert then customize"));
     assert.ok(log[0].words.includes("*arcs"));
@@ -244,7 +246,7 @@ export default {
           : done,
     );
     await start(page);
-    await configure(page, {reviews: 1});
+    await configure(page, {reviews: 1, output: "structured"});
     await textArea(page).fill("나의 비공개 요청");
     await attachExam(page);
     await connected(page, "기출 편집본 새 탭에서 열기").waitFor();
@@ -252,6 +254,7 @@ export default {
     assert.equal(log.length, 1);
     assert.equal(log[0].images.length, 1);
     assert.ok(!log[0].words.includes("나의 비공개 요청") && !log[0].words.includes("비공개.png"));
+    assert.equal(log[0].payload.response_format.json_schema.name, "figure_search");
     assert.ok(!log[0].words.includes("Current figure"));
     await page.locator(".ai-via").filter({hasText: "이미지 검색"}).first().waitFor();
     assert.ok((await page.locator(".ai-source-list").innerText()).includes("물리"));
@@ -541,7 +544,7 @@ export default {
   async aiSettings({page, wait}) {
     const log = await service(page, () => done);
     await start(page);
-    await configure(page, {reviews: 0, examples: 0});
+    await configure(page, {reviews: 0, examples: 0, output: "json"});
     const stored = () =>
       page.evaluate(async () => {
         const get = (req) =>
@@ -568,6 +571,8 @@ export default {
     await received(page);
     assert.equal(log[0].key, "Bearer test-only-fixture");
     await button(page, "AI 연결 설정");
+    assert.equal(log[0].payload.response_format.type, "json_object");
+    assert.equal(await field(page, "응답 형식").inputValue(), "json");
     assert.equal(await field(page, "API 키").inputValue(), "");
     assert.equal(await field(page, "Base URL").inputValue(), target);
     await button(page, "목록 불러오기");
@@ -607,7 +612,7 @@ export default {
     ];
     const log = await service(page, (i) => replies[i] ?? done);
     await start(page);
-    await configure(page, {reviews: 0, examples: 0, wire: "responses"});
+    await configure(page, {reviews: 0, examples: 0, wire: "responses", output: "structured"});
     await type(page, "두 라벨");
     await received(page);
     await button(page, "적용");
@@ -616,13 +621,18 @@ export default {
     await page.getByRole("menuitem", {name: /AI로 선택한 레이어 수정/}).click();
     await wait();
     await page.getByText("선택 1개만", {exact: true}).waitFor();
-    await type(page, "선택한 값만 수정해 줘");
+    await type(page, "선택한 라벨의 문구만 수정해 줘");
     await received(page, "error");
     assert.equal(log.length, 2);
     await button(page, "AI 재요청 1회");
     await received(page);
     assert.equal(log.length, 3);
     assert.ok(log.every((c) => c.url.endsWith("/responses") && c.payload.store === false));
+    assert.equal(log[0].payload.text.format.type, "json_object");
+    const format = log[1].payload.text.format;
+    assert.equal(format.name, "figure_labels");
+    assert.deepEqual(format.schema.properties.patch.items.properties.path.enum, [path]);
+    assert.equal(log[2].payload.text.format.type, "json_object");
     assert.ok(log[1].words.includes("Only edit within these layers: /marks/0"));
     assert.ok(!log[1].payload.instructions.includes("PRESET IDS"));
     assert.ok(!log[1].words.includes("바꾸지 마"));
