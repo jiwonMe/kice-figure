@@ -24,6 +24,7 @@ const tools: Tool[] = [
   'slope',
   'motionArc',
   'roundArc',
+  'strataBox',
   'swing',
   'ellipse',
   'triangle',

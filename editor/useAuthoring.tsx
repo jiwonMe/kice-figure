@@ -320,13 +320,13 @@ export function useAuthoring({
       const theta = (Math.round((Math.atan2(end.y - b, end.x - a) * 12) / Math.PI) * Math.PI) / 12
       const len = Math.hypot(end.x - a, end.y - b)
       const [x, y, u, v] = shapeDraft(
-        tool === 'rect' ? 'rect' : line ? 'rule' : 'text',
+        tool === 'rect' || tool === 'strataBox' ? 'rect' : line ? 'rule' : 'text',
         a,
         b,
         slope ? len * Math.cos(theta) : end.x - a,
         slope ? len * Math.sin(theta) : end.y - b,
         event.shiftKey && !slope,
-        (event.altKey && tool === 'rule') || (event.altKey && tool === 'rect'),
+        (event.altKey && tool === 'rule') || (event.altKey && (tool === 'rect'||tool==='strataBox')),
       )
       const mark = makeDrawing(tool, x, y, u, v, unit, style, event.shiftKey, event.altKey)
       const label =

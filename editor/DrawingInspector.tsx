@@ -254,6 +254,14 @@ export function DrawingInspector({
               />
             </>
           )}
+          {tool === 'strataBox' && (
+            <Numeric
+              name="처음 나눌 층 수"
+              value={style.strataCount}
+              bounds={[1, 32, 1]}
+              change={(strataCount) => set({ strataCount })}
+            />
+          )}
           {tool === 'swing' && (
             <Numeric
               name="추 반지름"
@@ -276,6 +284,7 @@ export function DrawingInspector({
           {(tool === 'tableGrid' ||
             tool === 'motionArc' ||
             tool === 'roundArc' ||
+            tool === 'strataBox' ||
             tool === 'swing' ||
             tool === 'slope' ||
             axis ||
@@ -320,6 +329,7 @@ export function DrawingInspector({
             !ruler &&
             tool !== 'tableGrid' &&
             tool !== 'motionArc' &&
+            tool !== 'strataBox' &&
             tool !== 'swing' &&
             tool !== 'roundArc' &&
             tool !== 'slope' &&

@@ -3,6 +3,22 @@ import type { ProfileShape } from './gizmo-shapes'
 
 export function ProfileGrip({ shape: s, z }: { shape: ProfileShape; z: number }) {
   switch (s.kind) {
+    case 'bedLine':
+      return <>
+        <g transform={'scale('+z+') translate('+-s.x+' '+-s.y+')'}>
+          <path d={s.d} className="part-hit" vectorEffect="non-scaling-stroke" style={{strokeWidth:8}}/>
+          <path d={s.d} className="part-line traced-path" vectorEffect="non-scaling-stroke"/>
+        </g>
+        <g className="part-detail" style={{pointerEvents:'none'}}>
+          <path d="M-4 -7L0 -11L4 -7M-4 7L0 11L4 7" className="part-line"/>
+        </g>
+      </>
+    case 'bedEnd':
+      return <g transform={s.right?'scale(-1 1)':undefined}>
+        <circle r={10} className="handle-target"/>
+        <path d="M0 0L-8 -4V4Z" className="control-surface"/>
+        <path d="M-9 -7L-6 -10L-3 -7M-9 7L-6 10L-3 7" className="part-line"/>
+      </g>
     case 'inkGrip': {
       const length = s.extent * z
       if (s.mode === 'origin')

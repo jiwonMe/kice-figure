@@ -1,6 +1,81 @@
 import assert from "node:assert/strict";
 
 export default {
+  async strata({page, get, wait, shot, click, h, drag, pick, insert, fresh}) {
+    const box = await page.locator(".drawing>svg").boundingBox();
+    const point = async (x, y, u = x, v = y) => {
+      await page.mouse.move(box.x + x, box.y + y);
+      await page.mouse.down();
+      if (u !== x || v !== y) await page.mouse.move(box.x + u, box.y + v, {steps: 6});
+      await page.mouse.up();
+      await wait(230);
+    };
+    const button = async (name) => {
+      await page.getByRole("button", {name, exact: true}).click();
+      await wait();
+    };
+    await page.keyboard.press("Shift+b");
+    await point(150, 62, 556, 332);
+    const m = await get();
+    assert.equal(m.type, "strata");
+    assert.equal(m.beds.length, 1);
+    await button("경계 넣기");
+    await page.keyboard.down("Alt");
+    await point(257, 123);
+    await point(211, 207, 476, 234);
+    await page.keyboard.up("Alt");
+    await page.mouse.click(box.x + 285, box.y + 119, {button: "right"});
+    await wait();
+    const n = await get();
+    assert.equal(n.beds.length, 3);
+    assert(n.beds[1].bottom.endY > n.beds[1].bottom.y);
+    await button("굴곡점 넣기");
+    await point(311, 214, 310, 186);
+    assert.equal((await get()).beds[1].bottom.points.length, 1);
+    await drag(h("2번 경계 오른쪽 높이"), 0, 21);
+    assert((await get()).beds[1].bottom.endY > n.beds[1].bottom.endY);
+    await shot("bed-contacts");
+    await point(284, 92);
+    await button("석회암");
+    await button("지층 이름 표시");
+    await point(297, 156);
+    await button("셰일");
+    await point(279, 272);
+    await button("화강암");
+    const a = await get();
+    assert.equal(a.beds[0].label.text, "석회암");
+    assert.deepEqual(
+      a.beds.map((b) => b.pattern.kind),
+      ["brick", "hatch", "crosses"],
+    );
+    await button("선택한 지층 무늬");
+    await drag(h("화강암 무늬 세로 간격"), 0, 14);
+    await button("무늬 편집 완료");
+    await button("암편 놓기");
+    await point(379, 144, 420, 173);
+    const f = (await get()).fragments[0];
+    assert.equal(f.source, a.beds[2].id);
+    await drag(h("1번 암편 너비"), 24, 0);
+    assert((await get()).fragments[0].width > f.width);
+    await drag(h("1번 암편 회전"), 19, 5);
+    assert(Math.abs((await get()).fragments[0].angle) > 5);
+    await pick("원래 지층", "beds:" + a.beds[0].id);
+    assert.equal((await get()).fragments[0].source, a.beds[0].id);
+    await shot("bed-fragment");
+    await pick("편집 대상", "contact:1");
+    await button("물결");
+    assert((await get()).beds[0].bottom.amplitude > 0);
+    await button("경계 삭제하고 합치기");
+    assert.equal((await get()).beds.length, 2);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await get()).beds.length, 3);
+    await fresh();
+    await insert("strata");
+    assert.equal((await get()).beds.length, 3);
+    await button("단면 아래 한 층 추가");
+    assert.equal((await get()).beds.length, 4);
+  },
   async inkPattern({page, get, wait, click, h, drag, shot, fresh}) {
     const swatch = (name) => page.getByRole("button", {name, exact: true}).click();
     const box = await page.locator(".drawing>svg").boundingBox();
@@ -147,7 +222,7 @@ export default {
       assert(unobstructed, "all placement buttons respond at width " + width);
       if (width === 390) await shot("swing-narrow");
     }
-    await press("역학 도구");
+    await press("과학 도판 도구");
     await page.getByRole("menuitem", {name: /진자/}).click();
     await wait();
     assert(await page.locator('.tools button[aria-label="진자 (Y)"]').isVisible());

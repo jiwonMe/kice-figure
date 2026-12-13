@@ -247,11 +247,13 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
           ? 'shapes:' + mark.shapes[0].id
           : drawn && mark.type === 'columnChart'
             ? 'paint'
-            : drawn && mark.type === 'trajectory'
-              ? 'arcs:' + mark.arcs[0].id
-              : drawn && mark.type === 'inclineTrack'
-                ? 'profile'
-                : undefined)
+            : drawn && mark.type === 'strata'
+              ? 'beds:' + mark.beds[0].id
+              : drawn && mark.type === 'trajectory'
+                ? 'arcs:' + mark.arcs[0].id
+                : drawn && mark.type === 'inclineTrack'
+                  ? 'profile'
+                  : undefined)
     void change({ ...state.doc, marks }, String(marks.length - 1), '', state.hidden, undefined, focus)
     if (
       !drawn ||
@@ -261,6 +263,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       mark.type === 'signalPlot' ||
       mark.type === 'trajectory' ||
       mark.type === 'pendulum' ||
+      mark.type === 'strata' ||
       mark.type === 'inclineTrack' ||
       mark.type === 'columnChart' ||
       writingTool(tool)

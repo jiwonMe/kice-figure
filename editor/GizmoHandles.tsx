@@ -329,6 +329,8 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'axisFoot':
     case 'axisOrigin':
     case 'axisBreak':return <StateGrip {...{shape,z}}/>
+    case 'bedLine':
+    case 'bedEnd':
     case 'inkGrip':
     case 'gradientStop':
     case 'contourPath':
@@ -787,6 +789,8 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'plotSide':return label+' · '+formatSize(shape.offset)
     case 'axisFoot':return label+'  '+formatSize(shape.value)
     case 'axisOrigin':return '원점을 끌어 그래프 이동'
+    case 'bedLine':return label+' · 위아래로 이동 · 선택해 굴곡과 경사 편집'
+    case 'bedEnd':return label+' · 세로로 끌어 경사 조절'
     case 'inkGrip':return label+(shape.mode==='angle'?' · Shift로 15°씩 회전':shape.mode==='origin'?' · 끌어 무늬 이동 · Shift로 한 방향만':' · 끌어 간격 조절 · Shift로 정수 맞춤')
     case 'gradientStop':return shape.radial?'방사형 그라데이션의 시작점':'그라데이션 회전 · Shift로 15°씩 조절'
     case 'contourPath':return label+(shape.group?' · '+shape.group+' 함께 이동':' · 끌어서 이동')
@@ -1053,6 +1057,8 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'pathArrow':return formatSize(s.at*100)+'%'
     case 'axisBreak':return formatSize(s.at)
     case 'signalProbe':return 'X '+formatSize(s.x)+'   Y '+formatSize(s.y)
+    case 'bedLine':return 'Y '+formatSize(s.y)
+    case 'bedEnd':return 'Y '+formatSize(s.value)
     case 'inkGrip':return s.mode==='origin'?'':formatSize(s.value)+(s.mode==='angle'?'°':' px')
     case 'gradientStop':return s.radial?formatSize(s.value*100)+'%':formatSize(s.value)+'°'
     case 'curveKnot':return s.data?'X '+formatSize(s.data.x)+'   Y '+formatSize(s.data.y):xy

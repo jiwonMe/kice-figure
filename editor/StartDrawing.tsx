@@ -24,6 +24,7 @@ const shortcuts: [Tool, string][] = [
   ['motionArc', '포물선'],
   ['roundArc', '원호'],
   ['swing', '진자'],
+  ['strataBox', '지층'],
   ['waveLine', '물결선'],
 ]
 

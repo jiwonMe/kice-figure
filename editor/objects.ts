@@ -1,3 +1,4 @@
+import {makeStrata} from '../src/strata-edit'
 import {makeTrajectory} from '../src/trajectory-edit'
 import {makeNumberLine} from '../src/number-line-edit'
 import {makeColumn} from '../src/column-edit'
@@ -379,6 +380,8 @@ export function createObject(
       return makeNumberLine(cx,cy,unit)
     case 'trajectory':
       return makeTrajectory(cx,cy,unit)
+    case 'strata':
+      return makeStrata(cx,cy,unit)
     case 'inclineTrack':
       return makeIncline(cx,cy,unit)
     case 'fieldDiagram':

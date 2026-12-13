@@ -17,6 +17,7 @@ const dashes = lengths("dash guideDash breakDash ropeDash");
 const units: Record<string, [number, number | undefined, Set<string>]> = {
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length dashOffset")],
+  strata: [20, 1.18, lengths("endY amplitude wavelength phase")],
   trajectory: [22, 1.15, lengths("rise sway center length dot")],
   pendulum: [26, 1.22, lengths("length dot offset extension outside ropeWidth square to")],
   inclineTrack: [22, 1.12, lengths(guides + " length offset normalOffset lift armWidth pinRadius thickness curl")],
@@ -121,12 +122,12 @@ function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
     const data = m.type === "signalPlot" && branch === "series";
     for (const [key, value] of Object.entries(object)) {
       if (key === "colorStops") continue;
-      if (key === "pattern" && value && typeof value==="object") {
-        const pattern=value as RecordNode;
+      if (key === "pattern" && value && typeof value === "object") {
+        const pattern = value as RecordNode;
         if (num(pattern.spacing)) {
           pattern.size ??= 1;
-          for(const dimension of ["size","spacing","pitch","length","offset","phase"])
-            if(num(pattern[dimension])) pattern[dimension]=round(s*pattern[dimension]);
+          for (const dimension of ["size", "spacing", "pitch", "length", "offset", "phase"])
+            if (num(pattern[dimension])) pattern[dimension] = round(s * pattern[dimension]);
           continue;
         }
       }

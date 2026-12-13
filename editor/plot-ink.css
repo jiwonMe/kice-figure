@@ -214,13 +214,15 @@
     top: 62px;
   }
 }
-.float.swing-ink, .float.trajectory-ink {
+.float.strata-ink, .float.swing-ink, .float.trajectory-ink {
   width: max-content;
 }
+.strata-ink .plot-ink-row,
 .swing-ink .plot-ink-row,
 .trajectory-ink .plot-ink-row {
   flex-wrap: wrap;
 }
+.strata-ink small,
 .swing-ink small,
 .trajectory-ink small {
   white-space: normal;

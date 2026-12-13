@@ -99,7 +99,12 @@ export class DiagramPainter {
     cap?: "round" | "butt" | "square",
     dash?: number[],
     opacity?: number,
-    style?: {dashOffset?:number;strokeJoin?:"round"|"miter"|"bevel";strokeOpacity?:number;fillOpacity?:number},
+    style?: {
+      dashOffset?: number;
+      strokeJoin?: "round" | "miter" | "bevel";
+      strokeOpacity?: number;
+      fillOpacity?: number;
+    },
   ) {
     this.marks.push({
       type: "path",
@@ -113,9 +118,9 @@ export class DiagramPainter {
           ...(opacity !== undefined && {opacity: value(opacity)}),
           ...(cap && {strokeCap: value(cap)}),
           strokeJoin: value(style?.strokeJoin ?? "round"),
-          ...(style?.dashOffset!==undefined && dash?.length && {strokeDashOffset:value(style.dashOffset)}),
-          ...(style?.strokeOpacity!==undefined && {strokeOpacity:value(style.strokeOpacity)}),
-          ...(style?.fillOpacity!==undefined && {fillOpacity:value(style.fillOpacity)}),
+          ...(style?.dashOffset !== undefined && dash?.length && {strokeDashOffset: value(style.dashOffset)}),
+          ...(style?.strokeOpacity !== undefined && {strokeOpacity: value(style.strokeOpacity)}),
+          ...(style?.fillOpacity !== undefined && {fillOpacity: value(style.fillOpacity)}),
         },
       },
     });

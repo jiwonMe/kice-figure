@@ -1,0 +1,62 @@
+import {
+  annotations,
+  base,
+  flag,
+  fraction,
+  id,
+  inkPattern,
+  layout,
+  list,
+  number,
+  object,
+  offsetLabel,
+  position,
+  positive,
+} from "./diagram-schema.js";
+const point = object(position, ["x", "y"]);
+const stroke = {stroke: id, strokeWidth: {...number, minimum: 0}};
+const horizon = object(
+  {
+    y: number,
+    endY: number,
+    points: list(point),
+    smooth: flag,
+    amplitude: {...number, minimum: 0},
+    wavelength: positive,
+    phase: number,
+    dash: list(positive, 1),
+    ...stroke,
+  },
+  ["y"],
+);
+const bed = object({id, title: id, bottom: horizon, fill: id, pattern: inkPattern, label: offsetLabel}, [
+  "id",
+  "bottom",
+]);
+const fragment = object(
+  {
+    id,
+    source: id,
+    ...position,
+    width: positive,
+    height: positive,
+    angle: number,
+    roughness: fraction,
+    seed: {type: "integer"},
+    ...stroke,
+  },
+  ["id", "source", "x", "y", "width", "height"],
+);
+export const strata = object(
+  {
+    type: {const: "strata"},
+    ...layout,
+    width: positive,
+    stroke: id,
+    surface: horizon,
+    beds: list(bed, 1),
+    fragments: list(fragment),
+    annotations,
+  },
+  [...base, "width", "beds"],
+);

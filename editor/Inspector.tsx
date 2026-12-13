@@ -1,3 +1,5 @@
+import { StrataControls } from './StrataControls'
+import type { StrataMark } from '../src/strata-types'
 import type { PanelMemory } from './panel-memory'
 import { TrajectoryControls } from './TrajectoryControls'
 import type { TrajectoryMark } from '../src/trajectory-types'
@@ -638,6 +640,8 @@ function Controls({
     return <NumberLineControls mark={m as NumberLineMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'trajectory')
     return <TrajectoryControls mark={m as TrajectoryMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'strata')
+    return <StrataControls mark={m as StrataMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'inclineTrack')
     return <InclineControls mark={m as InclineTrackMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'fieldDiagram')

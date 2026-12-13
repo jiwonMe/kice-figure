@@ -1,3 +1,4 @@
+import {strata} from "./strata-schema.js";
 import {trajectory} from "./trajectory-schema.js";
 import {numberLine} from "./number-line-schema.js";
 import {columnChart} from "./column-schema.js";
@@ -95,6 +96,7 @@ export const scienceDefinitions = {
   columnChart,
   numberLine,
   trajectory,
+  strata,
   inclineTrack,
   drawingGuide,
   windField,

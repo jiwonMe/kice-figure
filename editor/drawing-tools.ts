@@ -2,6 +2,7 @@ import { tableDefaults, draftTable } from '../src/table-compose'
 import { draftNumberLine, lineDefaults, scaleTool } from '../src/number-line-edit'
 import { columnDefaults, draftColumns } from '../src/column-edit'
 import { verticalDraft } from '../src/vertical-text'
+import { draftStrata } from '../src/strata-edit'
 import { draftPendulum } from '../src/pendulum-edit'
 import { draftCircular, draftTrajectory } from '../src/trajectory-edit'
 import { draftIncline } from '../src/incline-edit'
@@ -9,6 +10,7 @@ import {
   Table2,
   Spline,
   Mountain,
+  Layers3,
   createLucideIcon,
   Circle,
   ChartColumnIncreasing,
@@ -116,6 +118,12 @@ export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
   formula: ['수식', Sigma, 'M', '수식을 놓을 곳을 클릭하고 기호를 입력하세요.'],
   textBox: ['텍스트 상자', RectangleEllipsis, '', '대각선으로 드래그해 상자를 그리고 내용을 입력하세요.'],
   callout: ['말풍선', MessageSquare, 'B', '상자 크기를 드래그해 정하고 꼬리 끝을 옮기세요.'],
+  strataBox: [
+    '지층 단면',
+    Layers3,
+    '⇧B',
+    '드래그로 단면을 만든 뒤 경계를 넣고 면마다 무늬를 고르세요. Shift 정사각형 · Alt 중심 기준',
+  ],
   swing: ['진자', Bob, 'Y', '매단 곳부터 추 중심까지 드래그하세요. Shift 15° 단위 · Alt 점선 추'],
   roundArc: ['원호', CircleArc, '⇧Y', '두 끝점을 이으세요. 가운데를 당겨 원호 크기를 바꾸세요. Alt 반대쪽'],
   motionArc: [
@@ -189,7 +197,7 @@ export const families: { name: string; tools: Tool[] }[] = [
     name: '그래프',
     tools: ['plotAxes', 'plotColumns', 'tableGrid', 'plotPlane', 'plotFrame', 'ruler', 'powerRuler'],
   },
-  { name: '역학', tools: ['slope', 'motionArc', 'roundArc', 'swing'] },
+  { name: '과학 도판', tools: ['slope', 'motionArc', 'roundArc', 'swing', 'strataBox'] },
   { name: '순서도', tools: ['flowBox', 'flowDecision', 'flowOval', 'flowStart', 'flowText'] },
   { name: '회로', tools: ['wire'] },
 ]
@@ -204,6 +212,7 @@ export const defaults = {
   ...chartDefaults,
   ...columnDefaults,
   columnMaximum: 100,
+  strataCount: 1,
   swingRadius: 9,
   circleSweep: 90,
   verticalParens: false,
@@ -296,6 +305,7 @@ export function makeDrawing(
     }
   }
   if (tool === 'verticalText') return verticalDraft(x, y, style.fontSize, dy, style.verticalParens, style.stroke)
+  if (tool === 'strataBox') return draftStrata(x, y, dx, dy, style.fontSize, style.strokeWidth, style.strataCount)
   if (tool === 'swing')
     return draftPendulum(x, y, dx, dy, style.fontSize, style.strokeWidth, style.swingRadius, alt, shift)
   if (tool === 'roundArc')

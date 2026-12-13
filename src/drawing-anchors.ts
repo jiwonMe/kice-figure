@@ -1,3 +1,4 @@
+import {strataLayout} from "./strata-geometry.js";
 import {pendulumLayout} from "./pendulum-geometry.js";
 import {trajectoryLayout} from "./trajectory-geometry.js";
 import {numberLineLayout} from "./number-line-geometry.js";
@@ -49,6 +50,17 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       }
       if (vertical) point(vertical.tip, "수직선 끝");
       if (arc) point(arc.mid, "원호 중점");
+      break;
+    }
+    case "strata": {
+      const {contacts, sections, pieces} = strataLayout(m);
+      for (const [i, h] of contacts.entries()) {
+        for (const [j, q] of h.controls.entries())
+          point({x: q.x, y: h.at(q.x)}, i ? "지층 경계" : "지표면", "contact:" + i + ":" + j);
+        point({x: m.width / 2, y: h.at(m.width / 2)}, "경계 중점", "contact:" + i + ":middle");
+      }
+      for (const {bed, center} of sections) point(center, "지층 중심", "bed:" + bed.id);
+      for (const {f} of pieces) point(f, "암편 중심", "fragment:" + f.id);
       break;
     }
     case "trajectory": {

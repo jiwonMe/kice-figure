@@ -6,6 +6,7 @@ import { ResizeFrame, resizeGesture } from './LayerResize'
 import { copyDrag } from './copy-drag'
 import { PathBar } from './PathTools'
 import { planPiece, PieceDrop, type DropPlan } from './PieceDrop'
+import { useStrata } from './useStrata'
 import { usePendulum } from './usePendulum'
 import { useTrajectory } from './useTrajectory'
 import { useInclineTool } from './useInclineTool'
@@ -345,17 +346,20 @@ export function Stage({
   const columns = useColumnInk({ ...inkContext, focusPart, select })
   const motion = useTrajectory({ ...inkContext, focusPart })
   const swing = usePendulum({ ...inkContext, focusPart })
-  const plot = swing.bar
-    ? swing
-    : motion.bar
-      ? motion
-      : ruler.bar
-        ? ruler
-        : columns.bar
-          ? columns
-          : incline.bar
-            ? incline
-            : graph
+  const geology = useStrata({ ...inkContext, focusPart, select })
+  const plot = geology.bar
+    ? geology
+    : swing.bar
+      ? swing
+      : motion.bar
+        ? motion
+        : ruler.bar
+          ? ruler
+          : columns.bar
+            ? columns
+            : incline.bar
+              ? incline
+              : graph
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return
     cancelGesture()

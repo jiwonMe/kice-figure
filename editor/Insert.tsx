@@ -9,6 +9,7 @@ import {
   Beaker,
   Atom,
   ChartColumnIncreasing,
+  Layers3,
   ChartColumn,
   ChevronRight,
   ChartLine,
@@ -223,6 +224,7 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
     Spline,
     '운동 궤적 등가속도 시각 공 물체 속도 화살표 최고점 낙하 궤도 좌표 trajectory',
   ],
+  strata: ['지층 단면과 주상도', Layers3, '지질 경계 퇴적암 부정합 화강암 암편 지구과학 암석 층서 strata'],
   inclineTrack: [
     '빗면과 도르래',
     Mountain,

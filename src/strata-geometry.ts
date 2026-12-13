@@ -1,0 +1,207 @@
+import type {Horizon, RockFragment, StrataMark} from "./strata-types.js";
+import type {DiagramPoint as Point} from "./diagram-types.js";
+import {curvePath, type CurveKnot} from "./cubic.js";
+import {seeded} from "./seeded.js";
+
+const point = (x: number, y: number) => ({x, y});
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+const sort = (a: number, b: number) => a - b;
+function span(knots: Point[], x: number) {
+  let i = 0,
+    j = knots.length - 1;
+  while (j - i > 1) {
+    const k = (i + j) >> 1;
+    if (knots[k].x > x) j = k;
+    else i = k;
+  }
+  return i;
+}
+function cubic(a: number, b: number, u: number, v: number, t: number) {
+  const h = 1 - t;
+  return h * h * h * a + 3 * t * h * h * u + 3 * t * t * h * v + t * t * t * b;
+}
+function extrema(a: number, b: number, u: number, v: number) {
+  const A = -a + 3 * u - 3 * v + b,
+    B = 2 * (a - 2 * u + v),
+    C = u - a;
+  if (Math.abs(A) < 1e-10) return Math.abs(B) < 1e-10 ? [] : [-C / B];
+  const h = B * B - 4 * A * C;
+  return h < 0 ? [] : [(-B - Math.sqrt(h)) / (2 * A), (-B + Math.sqrt(h)) / (2 * A)];
+}
+
+/** Each contact is one monotone-in-x chain. Cubic x is linear in t, so
+ * inserts, intersection tests and snapped labels can use the same evaluator. */
+export function horizonLayout(profile: Horizon, width: number) {
+  const controls = [point(0, profile.y), ...(profile.points ?? []), point(width, profile.endY ?? profile.y)];
+  if (controls.length > 1026 || controls.some((p, i) => i && p.x - controls[i - 1].x < 1e-7))
+    throw Error("경계점은 왼쪽부터 단면 너비 안에 차례로 놓아 주세요.");
+  const slopes = controls.slice(1).map((q, i) => (q.y - controls[i].y) / (q.x - controls[i].x));
+  const tangents = controls.map((_, i) => {
+    const a = slopes[i - 1] ?? slopes[0],
+      b = slopes[i] ?? slopes[i - 1];
+    return a * b > 0 ? (2 * a * b) / (a + b) : 0;
+  });
+  const wave = profile.amplitude ?? 0,
+    period = profile.wavelength ?? width / 8,
+    freq = wave ? (2 * Math.PI) / period : 0,
+    phase = profile.phase ?? 0;
+  if (wave && width / period > 256) throw Error("굴곡 간격을 더 넓게 설정해 주세요.");
+  const smooth = profile.smooth !== false && controls.length > 2;
+  function evaluate(i: number, x: number) {
+    const a = controls[i],
+      b = controls[i + 1],
+      dx = b.x - a.x,
+      t = (x - a.x) / dx,
+      h = 1 - t;
+    const l = smooth ? tangents[i] : slopes[i],
+      r = smooth ? tangents[i + 1] : slopes[i];
+    const u = a.y + (dx * l) / 3,
+      v = b.y - (dx * r) / 3;
+    return {
+      y: cubic(a.y, b.y, u, v, t) + wave * Math.sin((x + phase) * freq),
+      slope: l * h * h + r * t * t + (6 * h * t * (v - u)) / dx + wave * freq * Math.cos((x + phase) * freq),
+    };
+  }
+  const knots: CurveKnot[] = [];
+  for (let i = 0; i < controls.length - 1; i++) {
+    const a = controls[i],
+      b = controls[i + 1];
+    const pieces = wave ? Math.max(1, Math.ceil((4 * (b.x - a.x)) / period)) : 1;
+    let p = evaluate(i, a.x);
+    if (!knots.length) knots.push(point(a.x, p.y));
+    for (let j = 1; j <= pieces; j++) {
+      const x = j === pieces ? b.x : a.x + ((b.x - a.x) * j) / pieces;
+      const q = evaluate(i, x),
+        next: CurveKnot = point(x, q.y),
+        last = knots.at(-1)!;
+      if (wave || smooth) {
+        const h = (x - last.x) / 3;
+        last.out = point(h, h * p.slope);
+        next.in = point(-h, -h * q.slope);
+      }
+      knots.push(next);
+      p = q;
+    }
+  }
+  function sample(x: number, left = false) {
+    const j = span(knots, x),
+      i = j > 0 && left && knots[j].x === x ? j - 1 : j;
+    const a = knots[i],
+      b = knots[i + 1],
+      dx = b.x - a.x,
+      t = clamp((x - a.x) / dx, 0, 1),
+      h = 1 - t;
+    if (!a.out || !b.in) return {y: a.y + (b.y - a.y) * t, slope: (b.y - a.y) / dx};
+    const u = a.y + a.out.y,
+      v = b.y + b.in.y;
+    return {y: cubic(a.y, b.y, u, v, t), slope: (3 * (h * h * a.out.y + 2 * h * t * (v - u) - t * t * b.in.y)) / dx};
+  }
+  const at = (x: number) => sample(x).y;
+  const baseline = (x: number) => at(x) - wave * Math.sin((x + phase) * freq);
+  const reverse = knots
+    .slice()
+    .reverse()
+    .map((q) => ({x: q.x, y: q.y, in: q.out, out: q.in}));
+  const range = knots.flatMap((k) => [k.y, k.y + (k.in?.y ?? 0), k.y + (k.out?.y ?? 0)]);
+  return {
+    profile,
+    controls,
+    knots,
+    d: curvePath(knots),
+    back: curvePath(reverse).slice(1),
+    at,
+    baseline,
+    sample,
+    lo: Math.min(...range),
+    hi: Math.max(...range),
+  };
+}
+
+export type HorizonLayout = ReturnType<typeof horizonLayout>;
+
+/** The difference on each common interval is itself a cubic. Check its
+ * stationary points too: checking only knots can miss narrow overlaps. */
+export function bedThickness(roof: HorizonLayout, floor: HorizonLayout) {
+  const xs = [...new Set([...roof.knots, ...floor.knots].map((q) => q.x))].sort(sort);
+  const diff = (x: number, left = false) => {
+    const a = roof.sample(x, left),
+      b = floor.sample(x, left);
+    return {y: b.y - a.y, slope: b.slope - a.slope};
+  };
+  let min = Infinity,
+    max = -Infinity;
+  for (let i = 1; i < xs.length; i++) {
+    const a = diff(xs[i - 1]),
+      b = diff(xs[i], true),
+      h = (xs[i] - xs[i - 1]) / 3;
+    const u = a.y + h * a.slope,
+      v = b.y - h * b.slope;
+    min = Math.min(min, a.y, b.y);
+    max = Math.max(max, a.y, b.y);
+    for (const t of extrema(a.y, b.y, u, v)) {
+      if (t <= 0 || t >= 1) continue;
+      const y = cubic(a.y, b.y, u, v, t);
+      min = Math.min(min, y);
+      max = Math.max(max, y);
+    }
+  }
+  return {min, max};
+}
+
+export function fragmentLayout(f: RockFragment) {
+  const rng = seeded(f.seed ?? 23),
+    jitter = f.roughness ?? 0.33,
+    rx = f.width / 2,
+    ry = f.height / 2,
+    theta = ((f.angle ?? 0) * Math.PI) / 180,
+    c = Math.cos(theta),
+    s = Math.sin(theta);
+  const local = (x: number, y: number) => point(f.x + c * x + s * y, f.y - s * x + c * y);
+  const nodes = Array.from({length: 12}, (_, i) => {
+    const t = (i * Math.PI) / 6,
+      r = 1 - jitter * rng() * 0.7;
+    return local(rx * r * Math.cos(t), ry * r * Math.sin(t));
+  });
+  const knots = nodes.map((p, i) => {
+    const a = nodes[(i + 11) % 12],
+      b = nodes[(i + 1) % 12];
+    const dx = (b.x - a.x) / 6,
+      dy = (b.y - a.y) / 6;
+    return {...p, in: point(-dx, -dy), out: point(dx, dy)};
+  });
+  return {f, local, rx, ry, d: curvePath([...knots, knots[0]]) + "Z"};
+}
+
+export function strataLayout(m: StrataMark) {
+  const {width, beds} = m,
+    fs = m.fontSize ?? 20,
+    sw = m.strokeWidth ?? 1.18;
+  if (!beds.length || new Set(beds.map((b) => b.id)).size !== beds.length)
+    throw Error("각 지층에 서로 다른 이름이 필요합니다.");
+  const contacts = [m.surface ?? {y: 0}, ...beds.map((b) => b.bottom)].map((h) => horizonLayout(h, width));
+  const sections = beds.map((bed, i) => {
+    const top = contacts[i],
+      bottom = contacts[i + 1];
+    const thickness = bedThickness(top, bottom);
+    if (thickness.min < -1e-6 || thickness.max < 1e-6)
+      throw Error((bed.title ?? bed.id) + "의 위아래 경계가 겹칩니다.");
+    const d = top.d + "L" + bottom.back + "Z";
+    const center = point(width / 2, (top.baseline(width / 2) + bottom.baseline(width / 2)) / 2);
+    const origin = point(width / 2, (top.profile.y + bottom.profile.y) / 2);
+    const radius = Math.hypot(width / 2, Math.max(origin.y - top.lo, bottom.hi - origin.y));
+    return {bed, top, bottom, thickness, d, center, origin, radius};
+  });
+  const fragments = m.fragments ?? [];
+  if (new Set(fragments.map((f) => f.id)).size !== fragments.length) throw Error("암편 이름이 중복됩니다.");
+  const pieces = fragments.map((f) => {
+    const source = sections.find((s) => s.bed.id === f.source);
+    if (!source) throw Error("암편의 원래 지층을 지정해 주세요.");
+    return {...fragmentLayout(f), source};
+  });
+  const first = contacts[0],
+    last = contacts.at(-1)!;
+  const outline = first.d + "L" + last.back + "Z";
+  const sides =
+    "M0," + first.at(0) + "L0," + last.at(0) + "M" + width + "," + first.at(width) + "L" + width + "," + last.at(width);
+  return {contacts, sections, pieces, outline, sides, fs, sw, width};
+}

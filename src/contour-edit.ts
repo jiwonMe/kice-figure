@@ -12,8 +12,8 @@ import {delta} from "./geometry-clip.js";
 export function contourPart(m: ContourDrawingMark, key: string) {
   if (key === "drawing") return {kind: "drawing", i: 0, j: 0} as const;
   if (key.startsWith("pattern:")) {
-    const i=m.shapes.findIndex(s=>s.id===key.slice(8) && s.pattern);
-    if(i>=0)return {kind:"pattern",i,j:0} as const;
+    const i = m.shapes.findIndex((s) => s.id === key.slice(8) && s.pattern);
+    if (i >= 0) return {kind: "pattern", i, j: 0} as const;
   }
   if (key.startsWith("gradient:")) {
     const i = m.shapes.findIndex((s) => s.id === key.slice(9) && s.fill && s.endFill);
@@ -33,7 +33,8 @@ export function removeContourPart(m: ContourDrawingMark, key: string) {
   const {i, j, kind} = part,
     next = structuredClone(m),
     s = next.shapes[i];
-  if(kind==="pattern")delete s.pattern;else if (kind === "gradient") {
+  if (kind === "pattern") delete s.pattern;
+  else if (kind === "gradient") {
     delete s.endFill;
     delete s.colorStops;
     delete s.radialStart;
@@ -75,7 +76,7 @@ export function transformContour(
   return {
     ...s,
     knots,
-    ...(rotation && s.pattern ? {pattern:{...s.pattern,angle:inkAngle(s.pattern)+rotation}}:{}),
+    ...(rotation && s.pattern ? {pattern: {...s.pattern, angle: inkAngle(s.pattern) + rotation}} : {}),
     ...(rotation && s.endFill && s.radialStart === undefined ? {angle: (s.angle ?? -90) + rotation} : {}),
   };
 }
