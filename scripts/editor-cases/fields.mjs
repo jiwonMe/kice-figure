@@ -24,6 +24,14 @@ export default {
     await wait(300);
     const card = await get();
     assert.equal(card.text, "항구가 있는 [[도시]]");
+    await area.focus();
+    await area.evaluate((el) => el.setSelectionRange(0, 2));
+    await area.press("Control+u");
+    await wait(180);
+    assert.equal((await get()).text, "__항구__가 있는 [[도시]]");
+    await click("밑줄");
+    await wait(200);
+    assert.equal((await get()).text, card.text);
     await drag(h("설명 상자 이동", ".part-outline"), 55, -26);
     const moved = await get();
     assert.notEqual(moved.x, card.x);

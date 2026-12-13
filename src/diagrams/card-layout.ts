@@ -1,9 +1,10 @@
+import {cardTokens} from "./card-text.js";
 import {printLabelWidth} from "../print/typography.js";
 import type {CardStyle} from "./card-types.js";
 
-type Run = {text: string; blank: boolean; width: number; gap: number};
+type Run = {text: string; blank: boolean; underline: boolean; width: number; gap: number};
 type Line = {runs: Run[]; width: number};
-const chunks = (s: string) => s.match(/\[\[[^\]\n]*\]\]|\s+|[^\s\[]+|\[/gu) ?? [];
+
 // Only explicit double brackets create an answer box. Ordinary parentheses,
 // single brackets, punctuation, and hard line breaks are kept as entered.
 function textLines(text: string, size: number, c: CardStyle, available: number) {
@@ -25,7 +26,7 @@ function textLines(text: string, size: number, c: CardStyle, available: number) 
       lines.push(row);
       row = {runs: [], width: 0};
     }
-    function add(t: string, w: number, blank: boolean, spaces: string) {
+    function add(t: string, w: number, blank: boolean, spaces: string, underline: boolean) {
       let prev = row.runs.at(-1);
       let gap = spaces.length * spaceWidth;
       if (!gap && prev && (prev.blank || blank)) gap = size * 0.135;
@@ -34,27 +35,25 @@ function textLines(text: string, size: number, c: CardStyle, available: number) 
         prev = undefined;
         gap = 0;
       }
-      if (!blank && prev && !prev.blank && (!spaces || c.align !== "justify")) {
+      if (!blank && prev && !prev.blank && prev.underline === underline && (!spaces || c.align !== "justify")) {
         prev.text += spaces + t;
         prev.width += gap + w;
-      } else row.runs.push({text: t, blank, width: w, gap});
+      } else row.runs.push({text: t, blank, underline, width: w, gap});
       row.width += w + gap;
     }
     let space = "";
-    for (const token of chunks(line)) {
-      if (!token.trim()) {
-        space += token;
+    for (const {text: t, blank, underline} of cardTokens(line)) {
+      if (!blank && !t.trim()) {
+        space += t;
         continue;
       }
-      const blank = token.startsWith("[[");
-      const t = blank ? token.slice(2, -2).trim() : token;
       const w = blank ? Math.max(measure(t) + size * 0.6, c.blankWidth ?? size * 3.25) : widthOf(t);
       if (c.wrap !== false && !blank && w > available) {
         for (const char of Array.from(t)) {
-          add(char, widthOf(char), false, space);
+          add(char, widthOf(char), false, space, underline);
           space = "";
         }
-      } else add(t, w, blank, space);
+      } else add(t, w, blank, space, underline);
       space = "";
     }
     finish();

@@ -1,0 +1,226 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 760, "height": 435},
+  "description": "2025-CSAT-segyesa-Q09-F01 · 공화주의자의 유럽 네 도시 행적 · 원본에서 지점과 도곽을 판독하여 경위도로 환산했다. Natural Earth의 현대 해안선을 사용한 개략도이다. 기재된 도시 일부는 지도 지명 사전에 맞춰 보정했다. 전투·활동 지점은 지명을 기준으로 한 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "공화주의자의 유럽 네 도시 행적",
+      "x": 187.6,
+      "y": 71.2,
+      "width": 359.9,
+      "height": 354.2,
+      "projection": "miller",
+      "centralMeridian": 3.95785,
+      "scale": 10.414761,
+      "equator": 736.3856,
+      "fontSize": 20,
+      "strokeWidth": 0.74,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {
+          "label": "망명 생활 중, 폭정에\n시달리는 인민의 해방\n과 통일을 목표로 ‘청년\n이탈리아당’을 조직함.",
+          "dx": -259.99,
+          "dy": -22.17,
+          "radius": 3.57,
+          "card": {
+            "width": 203.8,
+            "height": 112.5,
+            "wrap": false,
+            "paddingX": 11.6,
+            "paddingY": 5,
+            "leading": 24.62,
+            "corner": 10,
+            "strokeWidth": 1,
+            "connector": "dashed",
+            "badge": "1",
+            "badgeX": 1,
+            "badgeY": 0.38,
+            "badgeRadius": 12.42,
+            "badgeFill": "#626262",
+            "align": "justify",
+            "attachment": {"side": "right", "at": 0.5}
+          },
+          "leader": true,
+          "leaderWidth": 1.73,
+          "fontSize": 18.53,
+          "lon": 5.3731,
+          "lat": 43.2919
+        },
+        {
+          "label": "노동자 선거권 확대를 요구\n하는 차티스트에 영향을 받음.",
+          "dx": -180.14,
+          "dy": -125.41,
+          "radius": 3.57,
+          "card": {
+            "width": 249.3,
+            "height": 62.2,
+            "wrap": false,
+            "paddingX": 8.3,
+            "paddingY": 5,
+            "leading": 25.45,
+            "corner": 10,
+            "strokeWidth": 1,
+            "connector": "dashed",
+            "badge": "2",
+            "badgeX": 1,
+            "badgeY": 0.38,
+            "badgeRadius": 12.42,
+            "badgeFill": "#626262",
+            "align": "justify",
+            "attachment": {"side": "right", "at": 0.66}
+          },
+          "leader": true,
+          "leaderWidth": 1.73,
+          "fontSize": 18.62,
+          "lon": -0.1187,
+          "lat": 51.5019
+        },
+        {
+          "label": "중하층 시민 계급과 노동자가\n선거권 확대를 요구하며 일으켰던\n__㉠ 사건__으로 내각이 사임하고\n왕이 퇴위하는 것을 목격하면서\n자국에서의 공화주의적 이상을\n실현하기 위해 노력함.",
+          "dx": 252.31,
+          "dy": -112.12,
+          "radius": 3.57,
+          "card": {
+            "width": 293.9,
+            "height": 160.9,
+            "wrap": false,
+            "paddingX": 12.5,
+            "paddingY": 5,
+            "leading": 24.9,
+            "corner": 10,
+            "strokeWidth": 1,
+            "connector": "dashed",
+            "badge": "3",
+            "badgeX": 1,
+            "badgeY": 0.38,
+            "badgeRadius": 12.42,
+            "badgeFill": "#626262",
+            "align": "justify",
+            "attachment": {"side": "left", "at": 0.44}
+          },
+          "leader": true,
+          "leaderWidth": 1.73,
+          "fontSize": 19.17,
+          "lon": 2.353,
+          "lat": 48.8581
+        },
+        {
+          "label": "새로 생겨난 국가가 공화국이길\n원했으나 국왕 주도의 __㉡ 통일__을\n보고 실망함.",
+          "dx": 196.96,
+          "dy": 14.03,
+          "radius": 3.57,
+          "card": {
+            "width": 293.9,
+            "height": 85.4,
+            "wrap": false,
+            "paddingX": 10.9,
+            "paddingY": 5,
+            "leading": 25.18,
+            "corner": 10,
+            "strokeWidth": 1,
+            "connector": "dashed",
+            "badge": "4",
+            "badgeX": 1,
+            "badgeY": 0.38,
+            "badgeRadius": 12.42,
+            "badgeFill": "#626262",
+            "align": "justify",
+            "attachment": {"side": "left", "at": 0.4}
+          },
+          "leader": true,
+          "leaderWidth": 1.73,
+          "fontSize": 20.03,
+          "lon": 7.668,
+          "lat": 45.0723
+        },
+        {
+          "label": "런던",
+          "dx": 0.0,
+          "dy": 0.0,
+          "symbol": "none",
+          "fontSize": 16.8,
+          "labelAngle": 0,
+          "haloWidth": 2,
+          "lon": -2.50893,
+          "lat": 51.54607
+        },
+        {
+          "label": "파리",
+          "dx": 0.0,
+          "dy": 0.0,
+          "symbol": "none",
+          "fontSize": 16.8,
+          "labelAngle": 0,
+          "haloWidth": 2,
+          "lon": 0.00673,
+          "lat": 48.0704
+        },
+        {
+          "label": "마르세유",
+          "dx": 0.0,
+          "dy": 0.0,
+          "symbol": "none",
+          "fontSize": 16.8,
+          "labelAngle": 0,
+          "haloWidth": 2.4,
+          "lon": 2.39757,
+          "lat": 44.80599
+        },
+        {
+          "label": "토리노",
+          "dx": 0.0,
+          "dy": 0.0,
+          "symbol": "none",
+          "fontSize": 16.8,
+          "labelAngle": 0,
+          "haloWidth": 2.3,
+          "lon": 7.28486,
+          "lat": 46.40258
+        }
+      ],
+      "detail": 0.94,
+      "islandMinArea": 9.2
+    },
+    {
+      "type": "text",
+      "name": "〈어느 공화주의자의 주요 행적〉",
+      "encode": {
+        "update": {
+          "x": {"value": 368},
+          "y": {"value": 20.3},
+          "text": {"value": "〈어느 공화주의자의 주요 행적〉"},
+          "fontSize": {"value": 24.8},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "fontWeight": {"value": "bold"}
+        }
+      }
+    },
+    {
+      "type": "symbolLegend",
+      "name": "순서 범례",
+      "x": 227.88,
+      "y": 409.4,
+      "indent": 39.79,
+      "separator": "",
+      "fontSize": 17,
+      "frame": {"paddingX": 4.5, "paddingY": 3.8, "strokeWidth": 1},
+      "entries": [
+        {
+          "id": "order",
+          "symbol": "sequence",
+          "firstBadge": "1",
+          "lastBadge": "4",
+          "size": 71.76,
+          "fill": "#626262",
+          "text": "는 시간순"
+        }
+      ]
+    }
+  ]
+}

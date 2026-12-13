@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 763, "height": 378},
+  "description": "2027-CSAT-segyesa-Q12-F01 · 피레네산맥에서 신드까지의 주요 전적지 · 원본에서 지점과 도곽을 판독하여 경위도로 환산했다. Natural Earth의 현대 해안선을 사용한 개략도이다. 기재된 도시 일부는 지도 지명 사전에 맞춰 보정했다. 전투·활동 지점은 지명을 기준으로 한 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "피레네산맥에서 신드까지의 주요 전적지",
+      "x": 141.5,
+      "y": 54.5,
+      "width": 515.3,
+      "height": 300.9,
+      "projection": "miller",
+      "centralMeridian": 30.24606,
+      "scale": 5.983069,
+      "equator": 355.3471,
+      "stretchY": 0.986812,
+      "fontSize": 20,
+      "strokeWidth": 0.74,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {
+          "label": "피레네산맥을 넘어 툴루즈를\n공격하였으나 패배함.",
+          "dx": -90.1,
+          "dy": -55.28,
+          "radius": 3.57,
+          "card": {
+            "width": 250.3,
+            "height": 63.8,
+            "wrap": false,
+            "paddingX": 10.6,
+            "paddingY": 5.4,
+            "leading": 24.3,
+            "corner": 8.3,
+            "strokeWidth": 1,
+            "align": "justify",
+            "attachment": {"side": "bottom", "at": 0.58}
+          },
+          "leader": true,
+          "leaderWidth": 1.06,
+          "fontSize": 19.38,
+          "lon": 1.448,
+          "lat": 43.6219
+        },
+        {
+          "label": "아나톨리아의 앙카라를 공격하여\n함락 후 일시 점령함.",
+          "dx": -262.4,
+          "dy": 173.94,
+          "radius": 3.57,
+          "card": {
+            "width": 281.6,
+            "height": 63.2,
+            "wrap": false,
+            "paddingX": 9.4,
+            "paddingY": 5.4,
+            "leading": 24.3,
+            "corner": 8.3,
+            "strokeWidth": 1,
+            "align": "justify",
+            "attachment": {"side": "top", "at": 0.48}
+          },
+          "leader": true,
+          "leaderWidth": 1.06,
+          "fontSize": 19.3,
+          "lon": 32.8624,
+          "lat": 39.9292
+        },
+        {
+          "label": "아무다리야강을 건너\n사마르칸트를 점령함.",
+          "dx": 35.48,
+          "dy": -83.84,
+          "radius": 3.57,
+          "card": {
+            "width": 197.6,
+            "height": 63.9,
+            "wrap": false,
+            "paddingX": 10.9,
+            "paddingY": 5.4,
+            "leading": 23.7,
+            "corner": 8.3,
+            "strokeWidth": 1,
+            "align": "justify",
+            "attachment": {"side": "bottom", "at": 0.5}
+          },
+          "leader": true,
+          "leaderWidth": 1.06,
+          "fontSize": 19.5,
+          "lon": 66.945,
+          "lat": 39.67
+        },
+        {
+          "label": "다히르왕의 군대를 격파하고\n신드 지역의 일부를 장악함.",
+          "dx": 7.65,
+          "dy": 93.2,
+          "radius": 3.57,
+          "card": {
+            "width": 247.3,
+            "height": 63.4,
+            "wrap": false,
+            "paddingX": 10.2,
+            "paddingY": 5.4,
+            "leading": 24.55,
+            "corner": 8.3,
+            "strokeWidth": 1,
+            "align": "justify",
+            "attachment": {"side": "top", "at": 0.56}
+          },
+          "leader": true,
+          "leaderWidth": 1.06,
+          "fontSize": 19.25,
+          "lon": 67.44269,
+          "lat": 27.89854
+        }
+      ],
+      "detail": 0.94,
+      "islandMinArea": 9.2,
+      "millerFactor": 0.834532
+    },
+    {
+      "type": "examCard",
+      "name": "표제와 답란",
+      "x": 377.4,
+      "y": 28.7,
+      "width": 20,
+      "height": 10,
+      "strokeWidth": 0,
+      "paddingY": 0,
+      "paddingX": 0,
+      "wrap": false,
+      "align": "center",
+      "text": "〈[[(가)]]의 주요 전적지〉",
+      "fontSize": 21.7,
+      "fill": "transparent",
+      "blankWidth": 65.2
+    }
+  ]
+}

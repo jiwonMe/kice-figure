@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {formatCardText} from "../../src/diagrams/card-text.js";
 import {cardLayout, makeExamCard} from "../../src/diagrams/card-layout.js";
 import {compileFigureInput} from "../../src/compile.js";
 import {renderSVG} from "../../src/index.js";
@@ -23,6 +24,19 @@ test("card text reflows by width, preserves intentional breaks and keeps answer 
     literal.rows[0].runs.some((q) => q.blank),
     false,
   );
+});
+test("formatting a phrase toggles in place, wraps the underline, and preserves math subscripts", async () => {
+  const first = formatCardText("㉠ 사건 다음 x_1", 0, 4, "underline");
+  assert.equal(first.text, "__㉠ 사건__ 다음 x_1");
+  assert.equal(formatCardText(first.text, first.start, first.end, "underline").text, "㉠ 사건 다음 x_1");
+  assert.equal(formatCardText(first.text, first.start, first.end, "blank").text, "[[㉠ 사건]] 다음 x_1");
+  const small = cardLayout({width: 56}, "__나라의 수도__에 [[A]]", 16);
+  assert.ok(small.rows.filter((r) => r.runs.some((s) => s.underline)).length >= 2);
+  assert.equal(small.rows.flatMap((r) => r.runs.filter((s) => s.underline).map((s) => s.text)).join(""), "나라의수도");
+  const m = {...makeExamCard(150, 85), text: first.text};
+  const svg = await renderSVG(compileFigureInput({figureVersion: 1, page: {width: 350, height: 200}, marks: [m]}));
+  assert.match(svg, /사건/);
+  assert.doesNotMatch(svg, /__|NaN|Infinity/);
 });
 test("word gaps, answer padding and justified lines are measured before wrapping", () => {
   const card = {width: 156, paddingX: 8};

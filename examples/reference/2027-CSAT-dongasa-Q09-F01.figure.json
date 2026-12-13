@@ -1,0 +1,178 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 760, "height": 740},
+  "description": "2027-CSAT-dongasa-Q09-F01 · 료안 게이고의 주요 활동과 네 도시 · 원본에서 지점과 도곽을 판독하여 경위도로 환산했다. Natural Earth의 현대 해안선을 사용한 개략도이다. 기재된 도시 일부는 지도 지명 사전에 맞춰 보정했다. 전투·활동 지점은 지명을 기준으로 한 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "료안 게이고의 주요 활동과 네 도시",
+      "x": 8,
+      "y": 194.3,
+      "width": 743.9,
+      "height": 386.1,
+      "projection": "miller",
+      "centralMeridian": 128.08897,
+      "scale": 28.158919,
+      "equator": 1210.5711,
+      "stretchY": 1.056754,
+      "fontSize": 20,
+      "strokeWidth": 0.81,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {
+          "label": "[[(가)]] 3년 후에\n46세가 된 그는 기타바타케 가문의\n비호를 받던 안요사의 주지가 되었다.",
+          "dx": -45.25,
+          "dy": -237.15,
+          "radius": 3.57,
+          "card": {
+            "width": 360.3,
+            "height": 105.1,
+            "wrap": false,
+            "paddingX": 39.2,
+            "paddingY": 7.8,
+            "leading": 26.82,
+            "corner": 6.8,
+            "strokeWidth": 1,
+            "paddingRight": 12.2,
+            "blankWidth": 225.1,
+            "badge": "1",
+            "badgeX": 18.3,
+            "badgeY": 22.5,
+            "badgeRadius": 11.4,
+            "badgeFill": "#040404",
+            "align": "justify",
+            "attachment": {"side": "bottom", "at": 0.58}
+          },
+          "leader": true,
+          "leaderWidth": 1.26,
+          "fontSize": 19.78,
+          "lon": 136.51792,
+          "lat": 34.62439
+        },
+        {
+          "label": "슈고 다이묘의 후원을 받는 셋슈와 교류\n하였다. 당시 62세였던 그는 셋슈의 화실과\n자연 속 생활을 묘사한 「천개도화루기」를\n남겼다.",
+          "dx": -293.5,
+          "dy": -240.7,
+          "radius": 3.57,
+          "card": {
+            "width": 360.2,
+            "height": 131.0,
+            "wrap": false,
+            "paddingX": 37.8,
+            "paddingY": 7.8,
+            "leading": 29.02,
+            "corner": 6.8,
+            "strokeWidth": 1,
+            "paddingRight": 12.2,
+            "badge": "2",
+            "badgeX": 18.3,
+            "badgeY": 22.5,
+            "badgeRadius": 11.4,
+            "badgeFill": "#040404",
+            "align": "justify",
+            "attachment": {"side": "bottom", "at": 0.87}
+          },
+          "leader": true,
+          "leaderWidth": 1.26,
+          "fontSize": 17.42,
+          "lon": 131.67043,
+          "lat": 34.13555
+        },
+        {
+          "label": "조선에서 삼포(3포) 왜란이 일어났다.\n2년 후에 88세가 된 그는 감합 무역\n사절단의 대표로 이곳에 머무르며 현지\n사대부들과 교류하였다.",
+          "dx": 31.8,
+          "dy": 224.1,
+          "radius": 3.57,
+          "card": {
+            "width": 359.8,
+            "height": 130.4,
+            "wrap": false,
+            "paddingX": 36.4,
+            "paddingY": 7.8,
+            "leading": 27.9,
+            "corner": 6.8,
+            "strokeWidth": 1,
+            "paddingRight": 12.2,
+            "badge": "3",
+            "badgeX": 18.3,
+            "badgeY": 22.5,
+            "badgeRadius": 11.4,
+            "badgeFill": "#040404",
+            "align": "justify",
+            "attachment": {"side": "top", "at": 0.3}
+          },
+          "leader": true,
+          "leaderWidth": 1.26,
+          "fontSize": 18.28,
+          "lon": 120.11814,
+          "lat": 31.28561
+        },
+        {
+          "label": "중국에서 환관들이 득세하였다. 당시\n89세였던 그는 육왕사에 머물고\n있었는데, 이때 절강 시박사 관원이\n그의 행적을 기리는 글을 남겼다.",
+          "dx": 376.48,
+          "dy": 178.21,
+          "radius": 3.57,
+          "card": {
+            "width": 360.1,
+            "height": 130.4,
+            "wrap": false,
+            "paddingX": 36.4,
+            "paddingY": 7.8,
+            "leading": 28.42,
+            "corner": 6.8,
+            "strokeWidth": 1,
+            "paddingRight": 12.2,
+            "badge": "4",
+            "badgeX": 18.3,
+            "badgeY": 22.5,
+            "badgeRadius": 11.4,
+            "badgeFill": "#040404",
+            "align": "left",
+            "attachment": {"side": "top", "at": 0.38}
+          },
+          "leader": true,
+          "leaderWidth": 1.26,
+          "fontSize": 20.03,
+          "lon": 121.5481,
+          "lat": 29.8819
+        }
+      ],
+      "detail": 0.48,
+      "islandMinArea": 3.21
+    },
+    {
+      "type": "text",
+      "name": "〈료안 게이고의 주요 활동〉",
+      "encode": {
+        "update": {
+          "x": {"value": 379},
+          "y": {"value": 15.5},
+          "text": {"value": "〈료안 게이고의 주요 활동〉"},
+          "fontSize": {"value": 24.4},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "fontWeight": {"value": "bold"}
+        }
+      }
+    },
+    {
+      "type": "symbolLegend",
+      "name": "도시와 인물의 활동 순서",
+      "x": 557.1,
+      "y": 528.2,
+      "indent": 44,
+      "separator": "",
+      "fontSize": 19.35,
+      "spacing": 10.8,
+      "frame": {"paddingX": 10, "paddingY": 7.6, "strokeWidth": 1},
+      "entries": [
+        {"id": "city", "symbol": "dot", "size": 7.2, "text": "도시"},
+        {"id": "order", "symbol": "sequence", "firstBadge": "1", "lastBadge": "4", "size": 74, "text": "인물의 활동 순서"}
+      ]
+    }
+  ]
+}

@@ -204,7 +204,7 @@ export function mapGuidance(
     );
   if (/번호|단서|설명상자|설명카드|설명문|답란|빈칸|행적|연표|사건을/.test(query))
     notes.push(
-      '지도 설명은 지점 또는 지역 행에 label,dx,dy,leader:true,card:{"width":136,"corner":6,"badge":"1"}을 붙인다. dx,dy는 종이 위 카드 중심까지의 거리다. card.connector는 line, dashed, wedge(말풍선) 중 선택한다. label 안 [[(가)]]는 사각 답란이며 여러 줄도 된다.',
+      '지도 설명은 지점 또는 지역 행에 label,dx,dy,leader:true,card:{"width":136,"corner":6,"badge":"1"}을 붙인다. dx,dy는 종이 위 카드 중심까지의 거리다. card.connector는 line, dashed, wedge(말풍선) 중 선택한다. label 안 [[(가)]]는 사각 답란, __단서__는 밑줄이다. 여러 줄도 된다.',
     );
   if (/범례|견본/.test(query))
     notes.push(

@@ -24,13 +24,19 @@
 ## 역사 지도에 행적과 전투 설명 붙이기
 
 1. **세계 지도 → 도시**에서 도시를 찾거나 지도에 지점을 찍는다. 행정구역이나 국가에도 같은 방법을 쓸 수 있다. 시간순으로 여러 곳을 선택하고 우클릭해 **설명 카드 연결**을 누른다. 번호는 선택 순서대로 붙고 카드는 지점의 동서 위치에 맞춰 정렬된다.
-2. 카드 본문이나 번호를 더블클릭해 수정한다. Shift+Enter로 줄을 나누고 Enter로 확정한다. Esc는 편집을 취소한다. **답란 넣기**를 누르면 선택한 부분에 네모 테두리가 생긴다. 본문에서 `[[(가)]]`로 입력해도 된다.
+2. 카드 본문이나 번호를 더블클릭해 수정한다. Shift+Enter로 줄을 나누고 Enter로 확정한다. Esc는 편집을 취소한다. **답란 넣기**를 누르면 선택한 부분에 네모 테두리가 생긴다. **밑줄** 또는 Ctrl/⌘+U로 일부 단서만 강조한다. 같은 버튼을 다시 누르면 해제된다. 본문에서 `[[(가)]]`와 `__단서__`로 입력해도 된다.
 3. 설명 상자를 끌어 지도 밖 여백에 둔다. 지점의 경위도는 그대로 유지된다. 오른쪽 손잡이를 끌어 줄 바꿈을 조절한다. Alt를 누르면 양쪽으로 늘어난다. 번호를 끌 때 Shift를 누르면 가장 가까운 모서리에 붙는다. **번호 안쪽에**는 첫 줄의 시작을 번호 옆으로 옮긴다.
 4. **실선 지시선**, **점선 지시선**, **말풍선** 중 하나를 고른다. 선이 상자에 닿는 곳의 원을 끌어 연결할 위치를 정한다. Shift를 누르면 변을 4등분한 위치에 맞고 Alt를 누르면 자동으로 돌아간다. 여러 장을 선택해 모양을 일괄 변경하거나 **자동 배치**로 다시 정리한다. **상자 해제**는 기호와 지시선을 남긴다. 도곽 밖으로 뺀 설명이 아트보드 안에 들어오는지 **학생용** 화면과 인쇄 미리보기로 확인한다.
 
 1번부터 연속된 두 개 이상의 번호가 있으면 지도 적용 후 **범례 만들기**가 순서 번호 항목을 추가한다. 범례에서 시작·끝 번호와 설명을 바꿀 수 있다. 범례는 만든 시점에 독립된 레이어가 되므로 이후 카드 수가 달라지면 끝 번호를 수정한다.
 
 지도와 무관한 단서는 요소에서 **설명 카드**를 추가한다. 지시점은 고정한 채 상자만 옮기거나 끝점을 직접 끌 수 있다.
+
+### 원본 대조와 지점의 의미
+
+[2027학년도 수능 동아시아사 9번](../examples/reference/2027-CSAT-dongasa-Q09-F01.figure.json)은 카드 번호를 안쪽에 두고 왼쪽 여백을 넓게 설정한 예시다. [2025학년도 9월 세계사 19번](../examples/reference/2025-SEP-segyesa-Q19-F01.figure.json)에서 말풍선 꼬리를, [2025학년도 수능 세계사 9번](../examples/reference/2025-CSAT-segyesa-Q09-F01.figure.json)에서 점선과 단서 밑줄을 확인할 수 있다.
+
+지점은 종이 위 좌표를 역투영한 뒤, 이름이 확인된 도시는 [Natural Earth 지명 자료](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/)로 보정했다. [2026학년도 9월 세계사 14번](../examples/reference/2026-SEP-segyesa-Q14-F01.figure.json)의 퐁텐블로는 [현지 관광청](https://www.fontainebleau-tourisme.com/fr/preparer-son-sejour/infos-pratiques/questions-frequentes-2/), 바그람은 [왕실 소장 지도 목록](https://militarymaps.rct.uk/napoleonic-wars-1803-15/map-of-the-battle-of-deutsch-wagram-1809-deutsch-wagram-lower-austria-austria-48deg1759n-16deg3400e-0), 보로디노는 [게티 지명 사전](https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=Berdychiv&nation=&place=&subjectid=1137317)의 지명 좌표를 쓴다. 전투를 가리키는 점은 관련 장소의 대략적 위치다.
 
 ## 표에서 단계구분도 만들기
 

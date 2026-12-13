@@ -1,0 +1,162 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 773, "height": 395},
+  "description": "2026-SEP-segyesa-Q14-F01 · 유럽과 이집트의 전투 및 조약 · 원본에서 지점과 도곽을 판독하여 경위도로 환산했다. Natural Earth의 현대 해안선을 사용한 개략도이다. 기재된 도시 일부는 지도 지명 사전에 맞춰 보정했다. 전투·활동 지점은 지명을 기준으로 한 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "유럽과 이집트의 전투 및 조약",
+      "x": 82.2,
+      "y": 47.9,
+      "width": 560.3,
+      "height": 337.3,
+      "projection": "miller",
+      "centralMeridian": 14.85809,
+      "scale": 8.207011,
+      "equator": 577.752,
+      "fontSize": 20,
+      "strokeWidth": 0.74,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {
+          "label": "예나 전투에서\n프로이센군에 승리함.",
+          "dx": -227.5,
+          "dy": -69.24,
+          "radius": 3.57,
+          "card": {
+            "width": 199.5,
+            "height": 63.6,
+            "wrap": false,
+            "paddingX": 13.3,
+            "paddingY": 5.9,
+            "leading": 23.7,
+            "corner": 0,
+            "strokeWidth": 1,
+            "align": "left",
+            "attachment": {"side": "right", "at": 0.5}
+          },
+          "leader": true,
+          "leaderWidth": 0.85,
+          "fontSize": 19.23,
+          "lon": 11.58,
+          "lat": 50.9304
+        },
+        {
+          "label": "퐁텐블로 조약에 따라\n자신의 제국과 왕국에\n대한 실질적 지배권을\n상실함.",
+          "dx": -152.1,
+          "dy": 24.78,
+          "radius": 3.57,
+          "card": {
+            "width": 204.3,
+            "height": 109.4,
+            "wrap": false,
+            "paddingX": 12.4,
+            "paddingY": 5.9,
+            "leading": 24,
+            "corner": 0,
+            "strokeWidth": 1,
+            "align": "left",
+            "attachment": {"side": "right", "at": 0.5}
+          },
+          "leader": true,
+          "leaderWidth": 0.85,
+          "fontSize": 19.92,
+          "lon": 2.69717,
+          "lat": 48.402059
+        },
+        {
+          "label": "바그람 전투에서\n오스트리아군에 승리함.",
+          "dx": -258.97,
+          "dy": 143.05,
+          "radius": 3.57,
+          "card": {
+            "width": 218.2,
+            "height": 64.1,
+            "wrap": false,
+            "paddingX": 13.8,
+            "paddingY": 5.9,
+            "leading": 24.55,
+            "corner": 0,
+            "strokeWidth": 1,
+            "align": "left",
+            "attachment": {"side": "right", "at": 0.5}
+          },
+          "leader": true,
+          "leaderWidth": 0.85,
+          "fontSize": 18.07,
+          "lon": 16.56667,
+          "lat": 48.3
+        },
+        {
+          "label": "보로디노 전투에서\n러시아군에 승리함.",
+          "dx": 137.89,
+          "dy": 38.28,
+          "radius": 3.57,
+          "card": {
+            "width": 180.5,
+            "height": 63.3,
+            "wrap": false,
+            "paddingX": 11.9,
+            "paddingY": 5.9,
+            "leading": 24.82,
+            "corner": 0,
+            "strokeWidth": 1,
+            "align": "left",
+            "attachment": {"side": "left", "at": 0.5}
+          },
+          "leader": true,
+          "leaderWidth": 0.85,
+          "fontSize": 19.35,
+          "lon": 35.8167,
+          "lat": 55.5333
+        },
+        {
+          "label": "엠바베 전투에서\n맘루크 군대에 승리함.",
+          "dx": 173.41,
+          "dy": -60.03,
+          "radius": 3.57,
+          "card": {
+            "width": 191.2,
+            "height": 64.4,
+            "wrap": false,
+            "paddingX": 12.3,
+            "paddingY": 5.9,
+            "leading": 23.7,
+            "corner": 0,
+            "strokeWidth": 1,
+            "align": "justify",
+            "attachment": {"side": "left", "at": 0.5}
+          },
+          "leader": true,
+          "leaderWidth": 0.85,
+          "fontSize": 17.8,
+          "lon": 31.19,
+          "lat": 30.01
+        }
+      ],
+      "detail": 0.94,
+      "islandMinArea": 9.2,
+      "millerFactor": 0.809957
+    },
+    {
+      "type": "examCard",
+      "name": "표제와 답란",
+      "x": 362,
+      "y": 23,
+      "width": 20,
+      "height": 10,
+      "strokeWidth": 0,
+      "paddingY": 0,
+      "paddingX": 0,
+      "wrap": false,
+      "align": "center",
+      "text": "〈[[(가)]]의 주요 행적〉",
+      "fontSize": 20.7,
+      "fill": "transparent",
+      "blankWidth": 72
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Toggle } from 'dialkit'
-import { RectangleHorizontal, RotateCcw } from 'lucide-react'
+import { formatCardText } from '../../src/diagrams/card-text'
+import { RectangleHorizontal, RotateCcw, Underline } from 'lucide-react'
 import { cardLayout, placeCardBadge } from '../../src/diagrams/card-layout'
 import type { ExamCardMark } from '../../src/diagrams/card-types'
 import { controls, type ScienceProps } from '../properties/ScienceFields'
@@ -8,16 +9,14 @@ import { Section } from '../properties/PropertyControls'
 
 export function CardBody({ text, change }: { text: string; change: (v: string) => void }) {
   const ref = useRef<HTMLTextAreaElement>(null)
-  function blank() {
+  function format(kind: 'blank' | 'underline') {
     const t = ref.current
     if (!t) return
-    const a = t.selectionStart,
-      b = t.selectionEnd
-    const part = text.slice(a, b) || '(가)'
-    change(text.slice(0, a) + '[[' + part + ']]' + text.slice(b))
+    const next = formatCardText(text, t.selectionStart, t.selectionEnd, kind)
+    change(next.text)
     requestAnimationFrame(() => {
       t.focus()
-      t.setSelectionRange(a + 2, a + 2 + part.length)
+      t.setSelectionRange(next.start, next.end)
     })
   }
   return (
@@ -30,14 +29,25 @@ export function CardBody({ text, change }: { text: string; change: (v: string) =
         placeholder="설명을 입력하세요."
         className="w-full resize-y rounded-md bg-secondary px-2 py-2 text-xs leading-relaxed outline-none focus:ring-1 focus:ring-sky-500"
         onChange={(e) => change(e.target.value)}
+        onKeyDown={(e) => {
+          if ((e.metaKey || e.ctrlKey) && e.code === 'KeyU' && !e.nativeEvent.isComposing) {
+            e.preventDefault()
+            e.stopPropagation()
+            format('underline')
+          }
+        }}
       />
       <div className="science-row">
-        <button onClick={blank} title="선택한 글자를 답란으로 만들거나 현재 위치에 추가">
+        <button onClick={() => format('blank')} title="선택한 글자를 답란으로 만들거나 현재 위치에 추가">
           <RectangleHorizontal />
           답란 넣기
         </button>
+        <button onClick={() => format('underline')} title="선택한 글자에 밑줄 · Ctrl/⌘ U">
+          <Underline />
+          밑줄
+        </button>
       </div>
-      <p className="science-help">답란은 [[(가)]]처럼 표시합니다. 괄호 두 쌍을 지우면 일반 글자가 됩니다.</p>
+      <p className="science-help">글자를 선택해 답란이나 밑줄을 넣습니다. 한 번 더 누르면 해제됩니다.</p>
     </>
   )
 }

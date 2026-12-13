@@ -61,6 +61,7 @@ export function paintCard(
   for (const row of rows) {
     let u = x + row.x;
     const v = y + row.y;
+    let wasUnderlined = false;
     for (const run of row.runs) {
       u += run.gap;
       if (run.blank) p.rect(u, v - fs * 0.655, run.width, fs * 1.31, Math.max(sw, fs * 0.04), "white", ink);
@@ -70,6 +71,11 @@ export function paintCard(
         fill: label.color,
         align: run.blank ? "center" : "left",
       });
+      if (run.underline) {
+        const bottom = v + fs * 0.625;
+        p.line(u - (wasUnderlined ? run.gap : 0), bottom, u + run.width, bottom, fs * 0.054, label.color ?? ink);
+      }
+      wasUnderlined = run.underline;
       u += run.width;
     }
   }
