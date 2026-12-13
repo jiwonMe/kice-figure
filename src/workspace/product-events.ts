@@ -9,6 +9,7 @@ const medium = ["text", "image", "focus", "image-focus"] as const;
 const elapsed = ["under_10s", "10s_30s", "30s_2m", "2m_5m", "over_5m"] as const;
 const tool = [
   ...(Object.keys(scienceFormats) as (keyof typeof scienceFormats)[]),
+  "bitmapPlate",
   "koreaMap",
   "worldMap",
   "circuit",

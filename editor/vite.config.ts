@@ -1,3 +1,4 @@
+import { illustrationPreviews } from './illustration/sample-previews.ts'
 import { buildImageIndex } from './build-visual-index.ts'
 import { buildCompanion } from '../scripts/chatgpt/bundle.ts'
 import { mapTerms } from '../src/assistant/geography.ts'
@@ -42,6 +43,10 @@ function library(): Plugin {
     }
   })
   if ([...names].some((id) => !files.has(id + '.json'))) throw Error('Unindexed figure in examples/reference')
+  for (const name of ['coast', 'cart']) {
+    files.set(name + '.figure.json', resolve(repo, 'examples/illustrations', name + '.figure.json'))
+  }
+  const thumbs = illustrationPreviews(repo)
   const manifest = JSON.stringify(catalog)
   let signatures: string | undefined
   const visual = () => (signatures ??= buildImageIndex(files, repo))
@@ -50,6 +55,11 @@ function library(): Plugin {
     configureServer(server) {
       server.middlewares.use('/library/', (req, res, next) => {
         const name = req.url!.slice(1).split('?')[0]
+        if (thumbs.has(name)) {
+          res.setHeader('Content-Type', 'image/png')
+          res.end(thumbs.get(name))
+          return
+        }
         const path = files.get(name)
         if (!path && name !== 'index.json' && name !== 'images.json') return next()
         res.setHeader('Content-Type', name.endsWith('.png') ? 'image/png' : 'application/json')
@@ -59,6 +69,8 @@ function library(): Plugin {
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'library/index.json', source: manifest })
       this.emitFile({ type: 'asset', fileName: 'library/images.json', source: visual() })
+      for (const [name, source] of thumbs)
+        this.emitFile({ type: 'asset', fileName: 'library/' + name, source })
       for (const [name, path] of files)
         this.emitFile({ type: 'asset', fileName: 'library/' + name, source: readFileSync(path) })
     },

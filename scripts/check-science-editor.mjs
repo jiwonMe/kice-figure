@@ -2,6 +2,7 @@ import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import path from "node:path";
 import fs from "node:fs";
+import illustration from "./editor-cases/illustration.mjs";
 import library from "./editor-cases/library.mjs";
 import maps from "./editor-cases/maps.mjs";
 import autosave from "./editor-cases/autosave.mjs";
@@ -17,6 +18,7 @@ import chemistry from "./editor-cases/chemistry.mjs";
 import charts from "./editor-cases/charts.mjs";
 
 const tests = {
+  ...illustration,
   ...library,
   ...maps,
   ...workspace,

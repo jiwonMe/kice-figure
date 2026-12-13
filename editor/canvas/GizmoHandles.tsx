@@ -1,3 +1,4 @@
+import {BitmapGrip} from '../illustration/BitmapGrip'
 import {PaperGrip} from '../diagrams/PaperGrip'
 import {CardGrip} from '../diagrams/CardGrip'
 import {MapGrip} from '../maps/MapGrip'
@@ -62,6 +63,7 @@ function Chevron({x=0,y=0,angle=0}:{x?:number;y?:number;angle?:number}) {
 }
 function Shape({shape,z}:{shape:GizmoShape;z:number}) {
   switch(shape.kind){
+    case 'bitmapGrip':return <BitmapGrip shape={shape} z={z}/>
     case 'paperGrip':return <PaperGrip shape={shape} z={z}/>
     case 'cardGrip':return <CardGrip shape={shape} z={z}/>
     case 'mapGrip':return <MapGrip shape={shape} z={z}/>
@@ -613,6 +615,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
 
 function hint(shape:GizmoShape, label:string, focus?:string) {
   switch(shape.kind) {
+    case 'bitmapGrip':return shape.tip
     case 'paperGrip':return shape.tip
     case 'cardGrip':return shape.tip
     case 'mapGrip':return shape.tip
@@ -897,6 +900,7 @@ function valueOf(s:GizmoShape,h:Handle) {
   const xy='X '+formatSize(h.x)+'   Y '+formatSize(h.y)
   const degree=(a:number)=>formatSize(a)+'°'
   switch(s.kind){
+    case 'bitmapGrip':return s.value
     case 'paperGrip':return s.value
     case 'cardGrip':return s.value
     case 'mapGrip':return s.value

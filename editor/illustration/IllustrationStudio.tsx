@@ -1,0 +1,367 @@
+import { useRef, useState } from 'react'
+import {
+  Check,
+  Expand,
+  Shrink,
+  Layers,
+  ChevronLeft,
+  Undo2,
+  Redo2,
+  X,
+  Sparkles,
+  ImageUp,
+  SlidersHorizontal,
+  MousePointer2,
+  LoaderCircle,
+  Square,
+  AlertCircle,
+} from 'lucide-react'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
+import type { Session } from './IllustrationProvider'
+import type { BitmapPlateMark as Plate } from '../../src/types'
+import type { Size } from '../../src/illustration/bitmap-edit'
+import { assertFigureSchema } from '../../src/validate'
+import { useInk } from './useInk'
+import { useArtKeys } from './useArtKeys'
+import { useArtSource } from './useArtSource'
+import { InkCanvas } from './InkCanvas'
+import { InkList, InkToolbar } from './InkTools'
+import { InkInspector } from './InkInspector'
+import { ArtSettings } from './ArtSettings'
+import { EmptyArtwork, SourceForm } from './SourceForm'
+import { supported } from './media'
+import './illustration.css'
+import './ink-canvas.css'
+
+type Props = { session: Session; apply: (m: Plate) => void; page: Size; close: () => void }
+export default function IllustrationStudio({ session, apply, close, page }: Props) {
+  const root = useRef<HTMLDivElement>(null)
+  const s = useInk(session)
+  const a = useArtSource(s, page, session)
+  const { m } = s
+  const [roomy, resize] = useState(false)
+  const [confirm, ask] = useState(false)
+  function save() {
+    if (!m || a.progress || a.candidate) return
+    try {
+      assertFigureSchema({ figureVersion: 1, page: { width: page.width, height: page.height }, marks: [m] })
+      apply(m)
+      close()
+    } catch (e) {
+      a.warn(e instanceof Error ? e.message : '주석을 확인하세요.')
+    }
+  }
+  function leave() {
+    if (a.progress || a.candidate || s.dirty) {
+      ask(true)
+      return
+    }
+    close()
+  }
+  const keyboard = useArtKeys(s, a, save, confirm)
+  function escape() {
+    if (confirm) {
+      ask(false)
+      return
+    }
+    if (a.candidate) {
+      a.show(undefined)
+      return
+    }
+    if (a.progress) {
+      a.cancel()
+      return
+    }
+    if (s.inline !== undefined) {
+      s.edit(undefined)
+      return
+    }
+    if (s.side === 'settings') {
+      s.left('generate')
+      return
+    }
+    if (s.compact !== 'canvas' && m && innerWidth <= 895) {
+      s.section('canvas')
+      return
+    }
+    if (s.view !== 'edit') {
+      s.mode('edit')
+      return
+    }
+    if (s.tool !== 'select') {
+      s.activate('select')
+      return
+    }
+    if (s.ids.length) {
+      s.select([])
+      return
+    }
+    leave()
+  }
+  return (
+    <Dialog
+      open
+      onOpenChange={(v) => {
+        if (!v) leave()
+      }}
+    >
+      <DialogContent
+        ref={root}
+        showCloseButton={false}
+        className="art-studio"
+        data-has-art={!!m}
+        data-side={s.compact}
+        data-roomy={roomy}
+        onOpenAutoFocus={(e) => {
+          e.preventDefault()
+          root.current?.focus()
+        }}
+        onInteractOutside={(e) => e.preventDefault()}
+        onKeyDown={keyboard}
+        onEscapeKeyDown={(e) => {
+          e.preventDefault()
+          if (e.isComposing) return
+          if ((e.target as Element)?.closest('.ink-inline')) {
+            s.edit(undefined)
+            return
+          }
+          if ((e.target as Element)?.closest('textarea,input,select')) {
+            ;(e.target as HTMLElement).blur()
+            return
+          }
+          escape()
+        }}
+        onDragOver={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+        }}
+        onDrop={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
+          const f = e.dataTransfer.files[0]
+          if (f && !a.candidate && !a.progress)
+            void a.file(f, (e.target as Element).closest('.art-left') && s.side === 'generate' ? 'ref' : 'base')
+        }}
+        onPaste={(e) => {
+          const f = Array.from(e.clipboardData.files).find((v) => v.type.startsWith('image/'))
+          if (!f || a.candidate || a.progress) return
+          e.preventDefault()
+          e.stopPropagation()
+          void a.file(f, (e.target as Element).closest('.art-prompt') ? 'ref' : 'base')
+        }}
+      >
+        <DialogDescription className="sr-only">
+          새 삽화를 생성하거나 기존 비트맵에 편집 가능한 라벨, 눈금, 보조선을 올립니다.
+        </DialogDescription>
+        <input
+          hidden
+          ref={a.source}
+          type="file"
+          accept={supported}
+          aria-label="삽화 파일"
+          onChange={(e) => {
+            const f = e.target.files?.[0]
+            e.target.value = ''
+            if (f) void a.file(f)
+          }}
+        />
+        <header className="art-top">
+          <DialogTitle>
+            <ImageUp />
+            삽화·주석
+          </DialogTitle>
+          <div className="art-row">
+            <button
+              title="실행 취소"
+              aria-label="삽화 실행 취소"
+              disabled={!s.canUndo || !!a.progress}
+              onClick={() => s.step()}
+            >
+              <Undo2 />
+            </button>
+            <button
+              title="다시 실행"
+              aria-label="삽화 다시 실행"
+              disabled={!s.canRedo || !!a.progress}
+              onClick={() => s.step(false)}
+            >
+              <Redo2 />
+            </button>
+          </div>
+          {m && (
+            <nav className="art-segment" aria-label="삽화 보기">
+              {(
+                [
+                  ['edit', '편집'],
+                  ['print', '인쇄 미리보기'],
+                  ['original', '그림만'],
+                ] as const
+              ).map(([view, t]) => (
+                <button key={view} aria-pressed={s.view === view} onClick={() => s.mode(view)}>
+                  {t}
+                </button>
+              ))}
+            </nav>
+          )}
+          <div className="art-done">
+            <button
+              className="art-size-toggle"
+              title={roomy ? '기본 크기로' : '삽화 창 넓히기'}
+              aria-label={roomy ? '기본 크기로' : '삽화 창 넓히기'}
+              aria-pressed={roomy}
+              onClick={() => resize((v) => !v)}
+            >
+              {roomy ? <Shrink /> : <Expand />}
+            </button>
+            <button onClick={leave} title="닫기" aria-label="삽화 닫기">
+              <X />
+            </button>
+            <button className="art-primary" onClick={save} disabled={!m || !!a.progress || !!a.candidate}>
+              <Check />
+              {session.initial ? '변경 적용' : '삽화 넣기'}
+            </button>
+          </div>
+        </header>
+        <div className="art-body">
+          <aside className="art-left">
+            {s.side !== 'settings' && (
+              <div className="art-switcher art-segment">
+                <button aria-pressed={s.side === 'generate'} onClick={() => s.left('generate')}>
+                  <Sparkles />
+                  이미지 생성
+                </button>
+                <button aria-pressed={s.side === 'layers'} disabled={!m} onClick={() => s.left('layers')}>
+                  <Layers />
+                  레이어
+                </button>
+              </div>
+            )}
+            {s.side === 'settings' ? (
+              <ArtSettings connection={a.connection} close={() => s.left('generate')} />
+            ) : s.side === 'generate' || !m ? (
+              <SourceForm a={a} s={s} />
+            ) : (
+              <InkList s={s} />
+            )}
+          </aside>
+          <section className="art-main" aria-label="삽화 작업 공간">
+            {m ? <InkCanvas s={s} m={m} page={page} /> : <EmptyArtwork a={a} />}
+            {m && s.view === 'edit' && <InkToolbar s={s} />}
+          </section>
+          {m && (
+            <aside className="art-right">
+              <InkInspector a={a} s={s} />
+            </aside>
+          )}
+        </div>
+        <nav className="art-mobile">
+          <button aria-pressed={s.compact === 'left'} onClick={() => s.section('left')}>
+            <Layers />
+            이미지·레이어
+          </button>
+          <button aria-pressed={s.compact === 'canvas'} onClick={() => s.section('canvas')}>
+            <MousePointer2 />
+            {m ? '편집' : '예시·불러오기'}
+          </button>
+          {m && (
+            <button aria-pressed={s.compact === 'right'} onClick={() => s.section('right')}>
+              <SlidersHorizontal />
+              속성
+            </button>
+          )}
+        </nav>
+        {a.alert ? (
+          <div className="art-notice" role="alert">
+            <AlertCircle />
+            {a.alert}
+            <button title="오류 닫기" onClick={() => a.warn('')}>
+              <X />
+            </button>
+          </div>
+        ) : (
+          a.message && (
+            <div className="art-notice" role="status">
+              {a.message}
+            </div>
+          )
+        )}
+        {a.progress && (
+          <div className="art-screen">
+            <div className="art-card art-working" role="status">
+              <div className="art-orbit">
+                <Sparkles />
+                <LoaderCircle />
+              </div>
+              <b>{a.progress}</b>
+              <small>{a.elapsed}초 경과 · 완료되면 직접 검토하세요</small>
+              <div className="art-loading" />
+              <button onClick={() => a.cancel()}>
+                <Square />
+                중지
+              </button>
+            </div>
+          </div>
+        )}
+        {a.candidate && m && (
+          <div className="art-screen">
+            <div className="art-card art-stack">
+              <div className="art-heading">
+                <b>그림 교체</b>
+                <button title="교체 취소" onClick={() => a.show(undefined)}>
+                  <X />
+                </button>
+              </div>
+              <div className="art-row">
+                {[m.url, a.candidate.url].map((url, i) => (
+                  <figure key={i}>
+                    <img src={url} alt={i ? '새 그림' : '기존 그림'} />
+                    <figcaption>{i ? '새 그림' : '기존 그림'}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p>
+                주석을 유지하면 새 그림의 같은 비율 위치에 놓입니다. 물체가 이동했다면 지시선 끝을 옮겨 주세요.
+              </p>
+              <div className="art-row">
+                <button className="art-subtle" onClick={() => a.show(undefined)}>
+                  취소
+                </button>
+                {m.notes.length > 0 && (
+                  <button className="art-subtle" onClick={() => a.accept(false)}>
+                    주석 비우기
+                  </button>
+                )}
+                <button className="art-primary" onClick={() => a.accept(true)}>
+                  {m.notes.length ? '주석 유지하고 교체' : '그림 교체'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+        {confirm && (
+          <div className="art-screen">
+            <div className="art-card art-stack" role="alertdialog" aria-label="편집 종료">
+              <b>작업을 버리고 닫을까요?</b>
+              <p>적용하지 않은 삽화와 주석은 사라집니다. 진행 중인 요청은 중지되어도 요금이 발생할 수 있습니다.</p>
+              <div className="art-row">
+                <button autoFocus className="art-primary" onClick={() => ask(false)}>
+                  <ChevronLeft />
+                  계속 편집
+                </button>
+                <button
+                  className="art-danger"
+                  onClick={() => {
+                    a.cancel()
+                    close()
+                  }}
+                >
+                  버리고 닫기
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}

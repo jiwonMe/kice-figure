@@ -1,5 +1,5 @@
-import { scienceFormats } from '../src/science-formats'
-export { scienceFormats }
+import { scienceFormats as formats } from '../src/science-formats'
+export const scienceFormats = { ...formats, bitmapPlate: '삽화·주석' } as const
 export type ScienceKind = keyof typeof scienceFormats
 export function scienceKind(type: unknown): type is ScienceKind {
   return typeof type === 'string' && Object.hasOwn(scienceFormats, type)

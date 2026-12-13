@@ -1,3 +1,4 @@
+import { useIllustrations, asPlate } from '../illustration/IllustrationProvider'
 import { draggingElement, elementMime, type ElementInfo } from '../assets/saved-elements'
 import { ElementPreview } from '../assets/SavedElements'
 import { Rulers } from './Rulers'
@@ -191,6 +192,7 @@ export function Stage({
   const [pageDraft, outlinePage] = useState<LayerBox>()
   const nativePage = printPage(doc)
   const [sweep, paintSweep] = useState<Marquee>()
+  const illustrations = useIllustrations()
   const maps = useMaps()
   const bulk = t.ids.length > 1
   const { width, height } = drawing
@@ -401,6 +403,11 @@ export function Stage({
     const raw = underPointer(svg, e.clientX, e.clientY)[0]
     if (raw && raw === id && !bulk && !t.owner(id)) {
       const mark = node(doc, id)
+      if (asPlate(mark)) {
+        e.preventDefault()
+        illustrations.edit(mark, markPath(id), batchUpdate)
+        return
+      }
       if (mark.type === 'koreaMap' || mark.type === 'worldMap') {
         e.preventDefault()
         maps.edit(mark as MapMark, markPath(id), batchUpdate)

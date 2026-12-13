@@ -1,3 +1,6 @@
+import {bitmapHandles} from './illustration/bitmap-handles'
+import {noteIndex,removePlatePart} from '../src/illustration/bitmap-edit'
+import type {BitmapPlateMark} from '../src/illustration/bitmap-types'
 import {examPaperHandles} from './diagrams/exam-paper-handles'
 import type { ExamPaperMark } from '../src/diagrams/exam-paper-types'
 import {examPaperPart,removeExamPaperPart} from '../src/diagrams/exam-paper-edit'
@@ -198,6 +201,7 @@ export function hasSciencePart(mark: RecordNode, id: string) {
     case 'trajectory': return !!trajectoryPart(mark as TrajectoryMark,id)
     case 'strata': return !!strataPart(mark as StrataMark,id)
     case 'comboChart': return !!comboPart(mark as ComboChartMark,id)
+    case 'bitmapPlate': return noteIndex(mark as BitmapPlateMark,id)>=0
     case 'examPaper': return !!examPaperPart(mark as ExamPaperMark,id)
     case 'inclineTrack': return !!inclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return !!fieldPart(mark as FieldDiagramMark,id)
@@ -267,6 +271,7 @@ export function removeSciencePart(mark: RecordNode, id: string): FigureMark | un
     case 'trajectory': return removeTrajectoryPart(mark as TrajectoryMark,id)
     case 'strata': return removeStrataPart(mark as StrataMark,id)
     case 'comboChart': return removeComboPart(mark as ComboChartMark,id)
+    case 'bitmapPlate': return removePlatePart(mark as BitmapPlateMark,id)
     case 'examPaper': return removeExamPaperPart(mark as ExamPaperMark,id)
     case 'inclineTrack': return removeInclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return removeFieldPart(mark as FieldDiagramMark,id)
@@ -477,6 +482,7 @@ function objectHandles(mark:RecordNode, base:Path):Handle[]{
     case 'trajectory': return trajectoryHandles(mark as TrajectoryMark,base)
     case 'strata': return strataHandles(mark as StrataMark,base)
     case 'comboChart': return comboHandles(mark as ComboChartMark,base)
+    case 'bitmapPlate': return bitmapHandles(mark as BitmapPlateMark,base)
     case 'examPaper': return examPaperHandles(mark as ExamPaperMark,base)
     case 'inclineTrack': return inclineHandles(mark as InclineTrackMark,base)
     case 'fieldDiagram': return fieldHandles(mark as FieldDiagramMark,base)

@@ -1,3 +1,6 @@
+import { BitmapControls, OpenIllustration } from './illustration/BitmapControls'
+import { asPlate } from './illustration/IllustrationProvider'
+import type { BitmapPlateMark } from '../src/types'
 import { ExamPaperControls } from './diagrams/ExamPaperControls'
 import type { ExamPaperMark } from '../src/diagrams/exam-paper-types'
 import { ComboControls } from './charts/ComboControls'
@@ -565,6 +568,8 @@ function Controls({
   if (m.type==='fraction'&&!m.from&&typeof m.numerator==='string'&&typeof m.denominator==='string')
     return <FractionControls mark={m as FractionMark} {...{base,update,dataTab,focusPart,selectPart}}/>
   if (m.type==='verticalText')return <VerticalControls mark={m as VerticalTextMark} {...{base,update,dataTab,focusPart,selectPart}}/>
+  if (m.type === 'bitmapPlate')
+    return <BitmapControls mark={m as BitmapPlateMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'molecule')
     return <MoleculeControls mark={m as MoleculeMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'electronShell')
@@ -1195,6 +1200,7 @@ export function Inspector({
           )}
         </div>
         {sizing && !dataTab && <SelectionSize plan={sizing} update={update} />}
+        {m.type==='image' && asPlate(m) && <Section name="그림 위에 그리기"><OpenIllustration mark={m} base={markPath(id)} update={update}/></Section>}
         {science && !sizing?.single && <AnnotationControls mark={science} base={markPath(id)}
           center={{x:(doc.page?.width??(typeof doc.width==="number"?doc.width:660))/2,y:(doc.page?.height??(typeof doc.height==="number"?doc.height:353))/2}}
           {...{update,dataTab,focusPart,selectPart}}/>}

@@ -2,7 +2,7 @@ import {devicePieces,glassPieces} from '../../src/apparatus/piece-compose'
 import type { Insert } from '../objects'
 type Kind=Parameters<Insert>[0]
 export const sections: [string, Kind[]][] = [
-  ['기본 요소', ['examPaper', 'rect', 'circle', 'rule', 'text', 'examCard', 'drawingGuide', 'fraction', 'image']],
+  ['기본 요소', ['bitmapPlate', 'examPaper', 'rect', 'circle', 'rule', 'text', 'examCard', 'drawingGuide', 'fraction', 'image']],
   ['장치 부품', devicePieces],
   ['유리 용기', glassPieces],
   ['그래프와 표', ['comboChart', 'climateChart', 'demographicChart', 'compositionChart', 'numberLine', 'columnChart', 'bars', 'lineChart', 'scatter', 'stepPlot', 'signalPlot', 'table', 'crossTable', 'radialDiagram', 'symbolLegend']],
@@ -14,5 +14,5 @@ export const sections: [string, Kind[]][] = [
   ['지도', ['worldMap', 'koreaMap', 'mapLegend']],
 ]
 
-export const hasPreview = (kind:Kind) => kind !== 'image' && kind !== 'text' && kind !== 'circuit' && kind !== 'fraction'
+export const hasPreview = (kind:Kind) => kind !== 'bitmapPlate' && kind !== 'image' && kind !== 'text' && kind !== 'circuit' && kind !== 'fraction'
 export const previewPath = (kind:Kind) => '/objects/' + kind + '.svg'

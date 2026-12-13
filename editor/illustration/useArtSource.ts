@@ -1,0 +1,170 @@
+import { useEffect, useRef, useState } from 'react'
+import { fitPlate, replaceArt, type Size } from '../../src/illustration/bitmap-edit'
+import type { Tone } from '../../src/illustration/pixels'
+import type { Ratio, Resolution } from '../../src/illustration/image-api'
+import { illustrationPrompt, type ArtStyle } from '../../src/illustration/art-prompt'
+import { prepareImage, readSample, processArt, type Bitmap } from './media'
+import type { Session } from './IllustrationProvider'
+import { useArtConnection } from './art-connection'
+import type { Ink } from './useInk'
+
+export function useArtSource(s: Ink, page: Size, session: Session) {
+  const connection = useArtConnection()
+  const [prompt, type] = useState(session.prompt ?? '')
+  const [style, choose] = useState<ArtStyle>('exam')
+  const [ratio, aspect] = useState<Ratio>('3:2')
+  const [resolution, quality] = useState<Resolution>('1K')
+  const [arrows, keep] = useState(false)
+  const [reference, ref] = useState(session.reference)
+  const [candidate, show] = useState<Bitmap>()
+  const [progress, work] = useState<string>()
+  const [elapsed, duration] = useState(0)
+  const [alert, warn] = useState('')
+  const [message, notify] = useState('')
+  const control = useRef<AbortController | null>(null)
+  const source = useRef<HTMLInputElement>(null)
+  const target = useRef<'base' | 'ref'>('base')
+  const open = (what: 'base' | 'ref' = 'base') => {
+    target.current = what
+    source.current?.click()
+  }
+  const h = s.m
+  useEffect(() => () => control.current?.abort(), [])
+  useEffect(() => {
+    if (!message) return
+    const timer = window.setTimeout(() => notify(''), 4800)
+    return () => window.clearTimeout(timer)
+  }, [message])
+  useEffect(() => {
+    if (!progress) return
+    duration(0)
+    const start = Date.now()
+    const timer = window.setInterval(() => duration(Math.floor((Date.now() - start) / 1000)), 1000)
+    return () => window.clearInterval(timer)
+  }, [!!progress])
+  function cancel() {
+    control.current?.abort()
+    control.current = null
+    work(undefined)
+    notify('요청을 중지했습니다. 제공처에서 이미 처리 중이면 요금이 발생할 수 있습니다.')
+  }
+  async function run(label: string, fn: (signal: AbortSignal) => Promise<void>) {
+    if (control.current) return
+    const ctrl = (control.current = new AbortController())
+    work(label)
+    duration(0)
+    warn('')
+    notify('')
+    try {
+      await fn(ctrl.signal)
+    } catch (e) {
+      if (!ctrl.signal.aborted) warn(e instanceof Error ? e.message : '그림을 준비하지 못했습니다.')
+    } finally {
+      if (control.current === ctrl) {
+        control.current = null
+        work(undefined)
+      }
+    }
+  }
+  function offer(art: Bitmap, generated = false) {
+    if (h) {
+      show(art)
+      return
+    }
+    s.load(fitPlate(page, art, art.url, session.at))
+    notify(
+      generated
+        ? '흑백 삽화 완성 · 대상을 눌러 지시선을 그려 보세요.'
+        : '그림을 넣었습니다. 아래 도구로 주석을 추가하세요.',
+    )
+  }
+  function accept(preserve: boolean) {
+    if (!candidate || !h) return
+    const next = replaceArt(h, candidate, candidate.url)
+    if (!preserve) {
+      next.notes = []
+      delete next.annotations
+    }
+    s.load(next)
+    show(undefined)
+    notify(preserve ? '배경을 교체했습니다. 지시선의 접점을 확인하세요.' : '배경과 주석을 새로 시작합니다.')
+  }
+  function file(f: File, what = target.current) {
+    return run('이미지를 여는 중', async (signal) => {
+      const art = await prepareImage(f, false, what === 'ref' ? 1800 : 4096)
+      signal.throwIfAborted()
+      if (what === 'ref') {
+        ref(art.url)
+        s.left('generate')
+      } else offer(art)
+    })
+  }
+  function sample(i: number) {
+    return run('예시를 여는 중', async (signal) => {
+      const plate = await readSample(i, page, session.at)
+      signal.throwIfAborted()
+      s.load(plate)
+    })
+  }
+  function process(mode: Tone | 'trim') {
+    return run('그림을 정리하는 중', async (signal) => {
+      if (!h) return
+      const next = await processArt(h, mode)
+      signal.throwIfAborted()
+      s.change(next)
+      s.reset()
+      s.mode('edit')
+    })
+  }
+  function generate() {
+    if (!connection.active) {
+      s.left('settings')
+      return
+    }
+    return run('삽화 요청을 준비하는 중', async (signal) => {
+      const input = reference ? (await prepareImage(reference, false, 1800)).url : undefined
+      signal.throwIfAborted()
+      const job = illustrationPrompt(prompt, style, !!input, arrows)
+      work(input ? '참고 그림을 바탕으로 다시 그리는 중' : '평가원식 삽화를 그리는 중')
+      const raw = await connection.run({ prompt: job, reference: input, ratio, resolution }, signal)
+      signal.throwIfAborted()
+      work('인쇄용 흑백으로 정리하는 중')
+      const art = await prepareImage(raw, true)
+      signal.throwIfAborted()
+      offer(art, true)
+    })
+  }
+  return {
+    connection,
+    prompt,
+    type,
+    style,
+    choose,
+    ratio,
+    aspect,
+    resolution,
+    quality,
+    arrows,
+    keep,
+    reference,
+    ref,
+    candidate,
+    show,
+    accept,
+    progress,
+    elapsed,
+    alert,
+    warn,
+    message,
+    notify,
+    source,
+    open,
+    file,
+    cancel,
+    sample,
+    process,
+    generate,
+    run,
+  }
+}
+export type Art = ReturnType<typeof useArtSource>

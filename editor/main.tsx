@@ -30,6 +30,7 @@ import { MultiInspector, SelectionMenu } from './canvas/SelectionTools'
 import { type Selection } from './canvas/selection'
 import { useMapEdit } from './maps/useMapEdit'
 import { legendForMap } from '../src/maps/map-key'
+import { IllustrationProvider, useIllustrationDialog } from './illustration/IllustrationProvider'
 import { MapProvider } from './maps/MapProvider'
 import { createObject, type Insert } from './objects'
 import { InsertDialog } from './assets/Insert'
@@ -63,6 +64,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const [tool, setTool] = useState<Tool>('select'),
     [preview, view] = useState(false)
   const [style, setStyle] = useState(defaults)
+  const illustrations = useIllustrationDialog()
   const [inserting, showInsert] = useState(false)
   const [savingElement, askStore] = useState<SaveRequest>()
   const [savedElement, showSaved] = useState<string>()
@@ -309,7 +311,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const insert: Insert = (kind, at, separate) => {
     if (!state) return
     showInsert(false)
-    if (kind === 'image') imageInput.current?.click()
+    if (kind === 'bitmapPlate') illustrations.actions.start({ at })
+    else if (kind === 'image') imageInput.current?.click()
     else {
       if (
         isPiece(kind) &&
@@ -682,6 +685,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     </div>
   )
   return (
+    <IllustrationProvider dialog={illustrations} page={state.drawing} add={add}>
     <MapProvider
       page={state.drawing}
       legend={(map) => {
@@ -998,6 +1002,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         </div>
       )}
     </MapProvider>
+    </IllustrationProvider>
   )
 }
 function App() {

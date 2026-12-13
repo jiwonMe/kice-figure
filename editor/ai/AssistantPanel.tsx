@@ -1,3 +1,5 @@
+import { useIllustrations } from '../illustration/IllustrationProvider'
+import { ImageUp } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowUp,
@@ -622,6 +624,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
 }
 export function AssistantPanel({ ai, blank, fold }: { ai: Assistant; blank: boolean; fold: () => void }) {
   const [drawer, pick] = useState<'library' | 'history'>()
+  const illustrations = useIllustrations()
   const scroll = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (ai.again && !ai.busy && innerWidth >= 760) {
@@ -648,6 +651,9 @@ export function AssistantPanel({ ai, blank, fold }: { ai: Assistant; blank: bool
       <div className="ai-heading">
         <Sparkles />
         <strong>도판 AI</strong>
+        <Action name="평가원 삽화 생성·주석" disabled={ai.busy} onClick={() => illustrations.start({ prompt: ai.prompt, reference: ai.files.images[0]?.src })}>
+          <ImageUp />
+        </Action>
         <Action name="요청 기록" disabled={!ai.last.length} onClick={() => pick('history')}>
           <History />
         </Action>

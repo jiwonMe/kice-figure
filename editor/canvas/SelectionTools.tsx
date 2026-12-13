@@ -1,3 +1,5 @@
+import { useIllustrations, asPlate } from '../illustration/IllustrationProvider'
+import { ImageUp } from 'lucide-react'
 import { SelectionSize } from './LayerResize'
 import { PathMenu } from '../drawing/PathTools'
 import { printPage } from '../../src/workspace/artboard'
@@ -102,6 +104,7 @@ export function SelectionMenu({
   doc: Document
   hidden: Set<string>
 }) {
+  const illustrations = useIllustrations()
   const maps = useMaps()
   const site = t.menu
   if (!site) return null
@@ -164,6 +167,11 @@ export function SelectionMenu({
                   ? name(doc, id)
                   : '아트보드'}
         </DropdownMenuLabel>
+        {id && ids.length === 1 && !site.locked && asPlate(node(doc,id)) && (
+          <DropdownMenuItem onSelect={() => illustrations.edit(node(doc, id), markPath(id), update)}>
+            <ImageUp /> 삽화·주석 편집
+          </DropdownMenuItem>
+        )}
         {id && ids.length === 1 && !site.locked && ['koreaMap', 'worldMap'].includes(node(doc, id).type) && (
           <DropdownMenuItem onSelect={() => maps.edit(node(doc, id) as MapMark, markPath(id), update)}>
             <MapPinned />

@@ -38,7 +38,7 @@ import { primitive, round, type PrimitiveTool } from './model'
 
 export type ObjectKind =
   | Piece
-  | ScienceKind
+  | Exclude<ScienceKind, 'bitmapPlate'>
   | PrimitiveTool
   | 'worldMap'
   | 'koreaMap'
@@ -64,7 +64,7 @@ export type ObjectKind =
   | 'pulleyExperiment'
   | 'fraction'
   | 'circuit'
-export type Insert = (kind: ObjectKind | 'image', at?:{x:number;y:number},separate?:boolean) => void
+export type Insert = (kind: ObjectKind | 'image' | 'bitmapPlate', at?:{x:number;y:number},separate?:boolean) => void
 
 // Keep dataset and scale names local to each chart so copies remain independent.
 function chart(
