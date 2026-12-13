@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 660, "height": 327},
+  "description": "2024-SEP-hangukji-Q08-F01 · 세 지점의 기온 연교차와 최난월 평균 기온 및 연 강수량 · 지점과 수치는 인쇄본에서 읽은 근삿값이다 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "연교차와 최난월 평균 기온·연 강수량",
+      "x": 60.62,
+      "y": 219.18,
+      "width": 289.94,
+      "height": 182.65,
+      "fontSize": 21.5,
+      "strokeWidth": 0.98,
+      "categories": ["(가)", "(나)", "(다)"],
+      "series": [
+        {"name": "기온의 연교차", "kind": "point", "values": [26.1, 21.1, 22.5], "fill": "#000000", "radius": 4.26, "strokeWidth": 0},
+        {
+          "name": "최난월 평균 기온",
+          "kind": "point",
+          "values": [21.3, 27.2, 26.1],
+          "radius": 4.27,
+          "strokeWidth": 0.68,
+          "fill": "#ffffff"
+        },
+        {"name": "연 강수량", "kind": "bar", "values": [1310, 1500, 1574], "fill": "#b2b2b2", "strokeWidth": 0.8, "axis": "right"}
+      ],
+      "left": {"max": 30, "step": 10, "labelGap": 3.2, "title": {"text": "(℃)", "dx": 4.39, "dy": 7.87, "fontSize": 18.92}},
+      "barWidth": 28.9,
+      "categoryTicks": "between",
+      "tickSize": 21.82,
+      "categorySize": 24.85,
+      "categoryGap": 4.48,
+      "grid": "left",
+      "gridDash": [3.4, 2.25],
+      "gridWidth": 0.83,
+      "right": {
+        "max": 1800,
+        "step": 600,
+        "labelGap": 4.5,
+        "labels": {"1200": "1,200", "1800": "1,800"},
+        "title": {"text": "(mm)", "dx": 10.07, "dy": 7.87, "fontSize": 19.24}
+      },
+      "legend": {
+        "x": -34.86,
+        "y": 38.83,
+        "padding": 5.8,
+        "strokeWidth": 0.99,
+        "fontSize": 16.3,
+        "width": 359.92,
+        "swatchWidth": 17,
+        "swatchHeight": 16.81,
+        "rowHeight": 20.11,
+        "gap": 3.3,
+        "columns": 3
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "세 기후 관측 지점",
+      "x": 473.79,
+      "y": 14.72,
+      "width": 179.2,
+      "height": 293.92999999999995,
+      "level": "province",
+      "view": {"east": 1017908.59, "north": 1744594.04, "km": 399.67097, "rotation": 0.0908},
+      "strokeWidth": 0.73,
+      "stroke": "#000000",
+      "fontSize": 25.61,
+      "regions": [],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "insets": [
+        {"area": "ulleung", "x": 165.26, "y": 48.51, "width": 13.85, "height": 13.85, "padding": 3.74},
+        {"area": "dokdo", "x": 171.22, "y": 62.36, "width": 7.89, "height": 7.89, "padding": 3.25}
+      ],
+      "detail": 0.12,
+      "islandMinKm2": 1.75,
+      "frameWidth": 1.1,
+      "pins": [
+        {"lon": 128.971708, "lat": 37.177874, "radius": 3.78, "label": "A", "fill": "#000000", "dx": -3.54, "dy": -16.45},
+        {"lon": 129.025012, "lat": 35.09775, "radius": 3.78, "label": "B", "fill": "#000000", "dx": 13.31, "dy": 9.5},
+        {"lon": 126.532039, "lat": 33.499929, "radius": 3.78, "label": "C", "fill": "#000000", "dx": 3.59, "dy": -14.35}
+      ]
+    },
+    {
+      "type": "text",
+      "name": "＊ 1991~2020년의 평년값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 23.41},
+          "y": {"value": 308.61},
+          "text": {"value": "＊ 1991~2020년의 평년값임."},
+          "fontSize": {"value": 17.18},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(기상청)",
+      "encode": {
+        "update": {
+          "x": {"value": 400.54},
+          "y": {"value": 308.61},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 17.18},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

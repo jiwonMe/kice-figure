@@ -36,6 +36,8 @@ export interface KoreaMapMark {
   insets?: KoreaInset[];
   /** Enclose the whole map, including the scale and insets. */
   frameWidth?: number;
+  /** Hide interior boundaries without losing fills, hit targets or the shoreline. */
+  boundaries?: boolean;
   /** Seven-digit river codes from the national and local waterway atlas. */
   rivers?: {ids: string[]; stroke?: string; fill?: string; strokeWidth?: number; dash?: number[]};
   /** Projected line simplification in page pixels, island area in square km. */
@@ -97,27 +99,34 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
     m.classes,
   );
   const layout = koreaLayout(m);
-  const {paths, scale, division, outline} = layout;
+  const {paths, scale, division, outline, coast} = layout;
   const marks: Mark[] = [],
     labels: Mark[] = [];
   const patterns = new MapPatterns();
   const cards = new MapCards();
+  // A merged base layer prevents pale seams between un-stroked polygons.
+  if (coast)
+    marks.push({
+      type: "path",
+      encode: {update: {path: val(coast), fill: val(m.landFill ?? "#ffffff"), strokeWidth: val(0)}},
+    });
   for (const {id, name, x, y, d} of paths) {
     const row = rows.get(id);
     const fill = row && regionFill(row, m.classes);
-    marks.push({
-      type: "path",
-      encode: {
-        update: {
-          path: val(d),
-          description: val(name + " (" + id + ")"),
-          fill: val(fill ?? m.landFill ?? "#ffffff"),
-          stroke: val(m.stroke ?? "#222222"),
-          strokeWidth: val(m.strokeWidth ?? 0.7),
-          strokeJoin: val("round"),
+    if (!coast || fill)
+      marks.push({
+        type: "path",
+        encode: {
+          update: {
+            path: val(d),
+            description: val(name + " (" + id + ")"),
+            fill: val(fill ?? m.landFill ?? "#ffffff"),
+            stroke: val(m.stroke ?? "#222222"),
+            strokeWidth: val(coast ? 0 : (m.strokeWidth ?? 0.7)),
+            strokeJoin: val("round"),
+          },
         },
-      },
-    });
+      });
     patterns.add(d, row?.pattern);
     if (row && x >= 0 && y >= 0 && x <= m.width && y <= m.height) {
       labels.push(...regionLabel(row, x, y, m.fontSize ?? 18, d));
@@ -134,7 +143,8 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
   marks.push(...patterns.marks());
   for (const {pin, x, y} of pins) if (pin.area?.underlay) marks.push(...pinMarks(pin, x, y, size, ink, "area"));
   for (const [path, style] of [
-    [division, m.provinceLines],
+    [coast, {stroke: m.stroke ?? "#222222", strokeWidth: m.strokeWidth ?? 0.7, dash: undefined}],
+    [m.boundaries === false ? "" : division, m.provinceLines],
     [outline, m.outline],
   ] as const) {
     if (!path || !style) continue;

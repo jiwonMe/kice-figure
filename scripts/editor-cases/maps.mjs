@@ -557,6 +557,7 @@ export default {
     await startMap(page);
     const st = studio(page);
     const b = await st.locator(".ms-sheet").boundingBox();
+    await input(page, "행정구역 경계").uncheck();
     await choose(page, "지점 찍기");
     await page.mouse.click(b.x + b.width * 0.47, b.y + b.height * 0.27);
     await page.keyboard.press("Escape");
@@ -580,6 +581,7 @@ export default {
     const m = await get();
     assert.equal(m.type, "koreaMap");
     assert.equal(m.pins.length, 3);
+    assert.equal(m.boundaries, false);
     assert.deepEqual(
       m.pins.map((p) => p.label),
       ["A", "B", "C"],

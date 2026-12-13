@@ -128,6 +128,7 @@ export function mapDefinitions() {
       },
       view: object({east: number, north: number, km: positive, rotation: number}, ["east", "north", "km"]),
       frameWidth: nonnegative,
+      boundaries: flag,
       rivers: object(
         {
           ids: {

@@ -79392,6 +79392,9 @@
           "type": "number",
           "minimum": 0
         },
+        "boundaries": {
+          "type": "boolean"
+        },
         "rivers": {
           "type": "object",
           "additionalProperties": false,

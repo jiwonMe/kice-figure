@@ -4,7 +4,7 @@
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
-기출 3755개 중 1931개를 편집할 수 있습니다. [사회탐구 지도·공간 분포 140개](catalog/social/maps.md)를 한눈에 보거나 과목별로 찾아보세요.
+기출 3755개 중 1935개를 편집할 수 있습니다. [사회탐구 지도·공간 분포 144개](catalog/social/maps.md)를 한눈에 보거나 과목별로 찾아보세요.
 
 같은 도판이 여러 유형에 속해도 한 번만 셉니다. 학년도, 시험, 문항 번호, 문항 안의 자료 순서로 구분합니다. F는 그림, T는 표입니다.
 
@@ -26,7 +26,7 @@
 
 | 과목 | 편집 가능 / 전체 |
 | --- | ---: |
-| [한국지리](catalog/social/hangukji.md) | 78 / 276 |
+| [한국지리](catalog/social/hangukji.md) | 82 / 276 |
 | [세계지리](catalog/social/segyeji.md) | 107 / 272 |
 | [동아시아사](catalog/social/dongasa.md) | 18 / 124 |
 | [세계사](catalog/social/segyesa.md) | 13 / 117 |
@@ -35,7 +35,7 @@
 | [사회·문화](catalog/social/sahoe.md) | 42 / 97 |
 | [생활과윤리](catalog/social/saengwun.md) | 32 / 52 |
 | [윤리와사상](catalog/social/yulli.md) | 16 / 52 |
-| 합계 | 472 / 1288 |
+| 합계 | 476 / 1288 |
 
 ## 파일과 도구
 

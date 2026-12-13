@@ -1,0 +1,186 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 740, "height": 403},
+  "description": "2026-CSAT-hangukji-Q20-F01 · 세 시기의 인구 10대 도시 시청 위치 분포 · 각 지점의 경위도는 인쇄된 도판에서 읽은 근삿값이다 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "열 도시의 시청 위치 · (가)",
+      "x": 7.15,
+      "y": 8.21,
+      "width": 213.37,
+      "height": 332.33000000000004,
+      "level": "province",
+      "view": {"east": 1012634.4, "north": 1762012.23, "km": 394.32775, "rotation": 0.0189},
+      "strokeWidth": 0.81,
+      "stroke": "#080808",
+      "fontSize": 24,
+      "regions": [],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "insets": [
+        {"area": "ulleung", "x": 198.61, "y": 37.1, "width": 14.97, "height": 14.97, "padding": 4.04},
+        {"area": "dokdo", "x": 205.05, "y": 52.07, "width": 8.53, "height": 8.53, "padding": 3.52}
+      ],
+      "detail": 0.12,
+      "islandMinKm2": 2.5,
+      "frameWidth": 1.03,
+      "boundaries": false,
+      "pins": [
+        {"lon": 126.626855, "lat": 37.49066, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 126.814139, "lat": 37.517666, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 127.002537, "lat": 37.589189, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 127.162569, "lat": 37.461947, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 127.444626, "lat": 36.330808, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 128.605389, "lat": 35.877215, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 129.304375, "lat": 35.54268, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 129.032573, "lat": 35.096467, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 128.584268, "lat": 35.198243, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 126.952084, "lat": 35.156972, "radius": 3.53, "label": "", "fill": "#000000"}
+      ]
+    },
+    {
+      "type": "examCard",
+      "name": "시기 기호",
+      "text": "(가)",
+      "x": 39.1,
+      "y": 23.3,
+      "width": 64.1,
+      "height": 30.0,
+      "paddingX": 0,
+      "paddingY": 0,
+      "strokeWidth": 0.92,
+      "align": "center",
+      "fontSize": 25.38
+    },
+    {
+      "type": "koreaMap",
+      "name": "열 도시의 시청 위치 · (나)",
+      "x": 262.23,
+      "y": 8.21,
+      "width": 213.37,
+      "height": 332.33000000000004,
+      "level": "province",
+      "view": {"east": 1012634.4, "north": 1762012.23, "km": 394.32775, "rotation": 0.0189},
+      "strokeWidth": 0.81,
+      "stroke": "#080808",
+      "fontSize": 24,
+      "regions": [],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "insets": [
+        {"area": "ulleung", "x": 198.61, "y": 37.1, "width": 14.97, "height": 14.97, "padding": 4.04},
+        {"area": "dokdo", "x": 205.05, "y": 52.07, "width": 8.53, "height": 8.53, "padding": 3.52}
+      ],
+      "detail": 0.12,
+      "islandMinKm2": 2.5,
+      "frameWidth": 1.03,
+      "boundaries": false,
+      "pins": [
+        {"lon": 126.766863, "lat": 37.674973, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 126.987931, "lat": 37.581967, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 126.715721, "lat": 37.467939, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 127.042835, "lat": 37.275669, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 127.191764, "lat": 37.251623, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 127.397653, "lat": 36.357448, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 128.595769, "lat": 35.877306, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 129.302069, "lat": 35.539883, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 129.063759, "lat": 35.177707, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 126.88071, "lat": 35.149982, "radius": 3.53, "label": "", "fill": "#000000"}
+      ]
+    },
+    {
+      "type": "examCard",
+      "name": "시기 기호",
+      "text": "(나)",
+      "x": 294.18,
+      "y": 23.3,
+      "width": 64.1,
+      "height": 30.0,
+      "paddingX": 0,
+      "paddingY": 0,
+      "strokeWidth": 0.92,
+      "align": "center",
+      "fontSize": 25.38
+    },
+    {
+      "type": "koreaMap",
+      "name": "열 도시의 시청 위치 · (다)",
+      "x": 517.26,
+      "y": 8.21,
+      "width": 213.37,
+      "height": 332.33000000000004,
+      "level": "province",
+      "view": {"east": 1012634.4, "north": 1762012.23, "km": 394.32775, "rotation": 0.0189},
+      "strokeWidth": 0.81,
+      "stroke": "#080808",
+      "fontSize": 24,
+      "regions": [],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "insets": [
+        {"area": "ulleung", "x": 198.61, "y": 37.1, "width": 14.97, "height": 14.97, "padding": 4.04},
+        {"area": "dokdo", "x": 205.05, "y": 52.07, "width": 8.53, "height": 8.53, "padding": 3.52}
+      ],
+      "detail": 0.12,
+      "islandMinKm2": 2.5,
+      "frameWidth": 1.03,
+      "boundaries": false,
+      "pins": [
+        {"lon": 126.631686, "lat": 37.507351, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 126.978901, "lat": 37.586428, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 127.486503, "lat": 36.653031, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 127.425476, "lat": 36.330969, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 127.154261, "lat": 35.819875, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 128.581828, "lat": 35.875937, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 128.554015, "lat": 35.197852, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 129.019823, "lat": 35.09763, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 126.930396, "lat": 35.153378, "radius": 3.53, "label": "", "fill": "#000000"},
+        {"lon": 126.41061, "lat": 34.771852, "radius": 3.53, "label": "", "fill": "#000000"}
+      ]
+    },
+    {
+      "type": "examCard",
+      "name": "시기 기호",
+      "text": "(다)",
+      "x": 549.21,
+      "y": 23.3,
+      "width": 64.1,
+      "height": 30.0,
+      "paddingX": 0,
+      "paddingY": 0,
+      "strokeWidth": 0.92,
+      "align": "center",
+      "fontSize": 25.38
+    },
+    {
+      "type": "text",
+      "name": "＊ 10대 도시는 각 시기의 시(市)를 기준",
+      "encode": {
+        "update": {
+          "x": {"value": 9.27},
+          "y": {"value": 358.35},
+          "text": {"value": "＊ 10대 도시는 각 시기의 시(市)를 기준으로 선정한 후, 현재 지도에 해당 시기의 시청 위치를 표시함."},
+          "fontSize": {"value": 16.51},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 730.26},
+          "y": {"value": 383.71},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.48},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

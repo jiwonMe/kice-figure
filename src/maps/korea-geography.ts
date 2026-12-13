@@ -156,11 +156,11 @@ function outlineFor(
   main: ShapeFrame[],
   areas: Set<string>,
   transform: ReturnType<typeof geoIdentity>,
+  mainland = false,
 ) {
-  if (!m.outline) return "";
   const ids = main.flatMap((s) => regionMembers(m.level, s.id));
   const full = outlineSource(ids);
-  const largest = m.outline.mainland ? Math.max(...full.coordinates.map(islandArea)) : 0;
+  const largest = mainland ? Math.max(...full.coordinates.map(islandArea)) : 0;
   const coordinates = full.coordinates.filter((q) => {
     if (largest && islandArea(q) < largest) return false;
     if (islandArea(q) < (m.islandMinKm2 ?? 0)) return false;
@@ -223,6 +223,9 @@ function project(m: KoreaMapMark) {
     }
   }
   draw(transform, main);
+  const outline = m.outline ? outlineFor(m, main, areas, transform, m.outline.mainland) : "";
+  let coast =
+    m.boundaries === false ? (m.outline && !m.outline.mainland ? outline : outlineFor(m, main, areas, transform)) : "";
   for (const b of insets) {
     const selected = parts(b.area);
     const q =
@@ -247,6 +250,18 @@ function project(m: KoreaMapMark) {
       geoCollection(q),
     );
     insetViews.unshift({frame: b, project: inset});
+    if (m.boundaries === false) {
+      // Merge Jeju's two cities. The other inset geometries have already
+      // been separated from the Gyeongbuk mainland in cluster().
+      const geometry =
+        b.area === "jeju" && q.length > 1
+          ? simplifyIslands(
+              {...q[0], geometry: outlineSource(q.flatMap((r) => regionMembers(m.level, r.id)))},
+              b.mainIsland ? Infinity : 0,
+            ).geometry
+          : geoCollection(q);
+      coast += mapPath(inset, m.detail ?? 0.05)(geometry) ?? "";
+    }
     draw(inset, q);
   }
   let division = "";
@@ -278,7 +293,8 @@ function project(m: KoreaMapMark) {
     insetViews,
     scale,
     division,
-    outline: outlineFor(m, main, areas, transform),
+    outline,
+    coast,
     transform,
     footprint,
   };
@@ -294,6 +310,7 @@ export function koreaLayout(m: KoreaMapMark) {
     m.height,
     m.view,
     m.insets,
+    m.boundaries !== false,
     !!m.provinceLines,
     !!m.outline,
     m.outline?.mainland,

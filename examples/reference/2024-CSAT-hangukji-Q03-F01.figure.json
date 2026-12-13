@@ -1,0 +1,199 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 735, "height": 390},
+  "description": "2024-CSAT-hangukji-Q03-F01 · 지형 특징으로 네 지점을 구분하는 순서도 · 관측 지점은 인쇄된 도판에서 읽은 근삿값이다 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "name": "지형과 지질 특징을 따라 네 지점 찾기",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "q1",
+          "x": 140.175,
+          "y": 40.35,
+          "width": 263.99,
+          "height": 52.92,
+          "label": {"text": "해성층인 조선 누층군이\n넓게 분포한다.", "fontSize": 20.1, "leading": 22.71}
+        },
+        {
+          "id": "r1",
+          "x": 346.115,
+          "y": 40.35000000000001,
+          "width": 64.07,
+          "height": 64.34,
+          "label": {"text": "(가)", "fontSize": 25.06},
+          "shape": "ellipse",
+          "fill": "#e5e5e5"
+        },
+        {
+          "id": "q2",
+          "x": 140.175,
+          "y": 145.85,
+          "width": 263.99,
+          "height": 80.66000000000001,
+          "label": {"text": "유동성이 큰 용암으로 인해\n형성된 넓은 평지에서\n벼농사가 이루어지고 있다.", "fontSize": 20.1, "leading": 22.71}
+        },
+        {
+          "id": "r2",
+          "x": 346.115,
+          "y": 145.85,
+          "width": 64.07,
+          "height": 64.33999999999999,
+          "label": {"text": "(나)", "fontSize": 25.06},
+          "shape": "ellipse",
+          "fill": "#e5e5e5"
+        },
+        {
+          "id": "q3",
+          "x": 140.175,
+          "y": 250.92499999999998,
+          "width": 263.99,
+          "height": 51.94999999999999,
+          "label": {"text": "화구의 함몰로 형성된\n칼데라 분지가 있다.", "fontSize": 20.1, "leading": 22.71}
+        },
+        {
+          "id": "r3",
+          "x": 346.115,
+          "y": 250.92499999999998,
+          "width": 64.07,
+          "height": 64.33999999999997,
+          "label": {"text": "(다)", "fontSize": 25.06},
+          "shape": "ellipse",
+          "fill": "#e5e5e5"
+        },
+        {
+          "id": "r4",
+          "x": 140.23,
+          "y": 348.25,
+          "width": 64.11999999999999,
+          "height": 64.51999999999998,
+          "label": {"text": "(라)", "fontSize": 25.06},
+          "shape": "ellipse",
+          "fill": "#e5e5e5"
+        }
+      ],
+      "links": [
+        {
+          "id": "q1-r1",
+          "to": "r1",
+          "from": "q1",
+          "exit": "right",
+          "entry": "left",
+          "label": {"text": "예", "dx": -3.77, "dy": -15.31, "fontSize": 20.14},
+          "headSize": 10.52,
+          "headWidth": 7.88,
+          "headShape": "notched"
+        },
+        {
+          "id": "q1-q2",
+          "to": "q2",
+          "from": "q1",
+          "exit": "bottom",
+          "entry": "top",
+          "label": {"text": "아니요", "dx": 34.84, "dy": -0.51, "fontSize": 20.12},
+          "headSize": 10.36,
+          "headWidth": 7.88,
+          "headShape": "notched",
+          "dash": [4.5, 1.9]
+        },
+        {
+          "id": "q2-r2",
+          "to": "r2",
+          "from": "q2",
+          "exit": "right",
+          "entry": "left",
+          "label": {"text": "예", "dx": -3.77, "dy": -15.31, "fontSize": 20.14},
+          "headSize": 10.52,
+          "headWidth": 7.88,
+          "headShape": "notched"
+        },
+        {
+          "id": "q2-q3",
+          "to": "q3",
+          "from": "q2",
+          "exit": "bottom",
+          "entry": "top",
+          "label": {"text": "아니요", "dx": 34.84, "dy": -0.51, "fontSize": 20.12},
+          "headSize": 10.36,
+          "headWidth": 7.88,
+          "headShape": "notched",
+          "dash": [4.5, 1.9]
+        },
+        {
+          "id": "q3-r3",
+          "to": "r3",
+          "from": "q3",
+          "exit": "right",
+          "entry": "left",
+          "label": {"text": "예", "dx": -3.77, "dy": -15.31, "fontSize": 20.14},
+          "headSize": 10.52,
+          "headWidth": 7.88,
+          "headShape": "notched"
+        },
+        {
+          "id": "q3-r4",
+          "to": "r4",
+          "from": "q3",
+          "exit": "bottom",
+          "entry": "top",
+          "label": {"text": "아니요", "dx": 34.84, "dy": -0.51, "fontSize": 20.12},
+          "headSize": 10.36,
+          "headWidth": 7.88,
+          "headShape": "notched",
+          "dash": [4.5, 1.9]
+        }
+      ],
+      "fontSize": 20,
+      "strokeWidth": 0.99
+    },
+    {
+      "type": "koreaMap",
+      "name": "한반도의 네 지형 관측 지점",
+      "x": 399.56,
+      "y": 10.07,
+      "width": 327.28000000000003,
+      "height": 369.23,
+      "level": "province",
+      "view": {"east": 1095561.91, "north": 1758054.97, "km": 556.86305, "rotation": 0.0189},
+      "strokeWidth": 0.74,
+      "stroke": "#141414",
+      "fontSize": 23.6,
+      "regions": [],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "detail": 0.15,
+      "islandMinKm2": 2.54,
+      "frameWidth": 1.1,
+      "pins": [
+        {"lon": 127.39941, "lat": 38.228589, "radius": 3.78, "label": "A", "fill": "#000000", "dx": 15.47, "dy": 4.05},
+        {"lon": 128.37916, "lat": 37.024437, "radius": 3.78, "label": "B", "fill": "#000000", "dx": -12.81, "dy": 0.62},
+        {
+          "lon": 126.533908,
+          "lat": 33.35342,
+          "radius": 3.78,
+          "label": "C",
+          "fill": "#000000",
+          "dx": 15.3,
+          "dy": -29.79,
+          "leader": true,
+          "leaderWidth": 0.68,
+          "leaderGap": 1.51
+        },
+        {
+          "lon": 130.883506,
+          "lat": 37.510277,
+          "radius": 3.78,
+          "label": "D",
+          "fill": "#000000",
+          "dx": -16.42,
+          "dy": -20.16,
+          "leader": true,
+          "leaderWidth": 0.68
+        }
+      ]
+    }
+  ]
+}

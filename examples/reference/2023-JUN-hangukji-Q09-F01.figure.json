@@ -1,0 +1,96 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 760, "height": 310},
+  "description": "2023-JUN-hangukji-Q09-F01 · 네 지점의 최난월 평균 기온과 여름·겨울 강수 집중률 · 지점은 인쇄된 도판에서 읽은 근삿값이다 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "table",
+      "name": "네 지점의 최난월 평균 기온과 계절별 강수 집중률",
+      "x": 8.77,
+      "y": 7.1,
+      "columns": [{"width": 81.73}, {"width": 137.05}, {"width": 136.73}, {"width": 136.87}],
+      "rows": [
+        {
+          "height": 32.4,
+          "cells": [
+            {"text": "구분", "rowSpan": 2, "fontSize": 20.6},
+            {"text": "최난월\n평균 기온\n(℃)", "rowSpan": 2, "fontSize": 19.86, "lineHeight": 24.92},
+            {"text": "강수 집중률(%)", "colSpan": 2, "fontSize": 20.51}
+          ]
+        },
+        {
+          "height": 58.13,
+          "cells": [
+            {"text": "여름\n(6~8월)", "fontSize": 19.84, "lineHeight": 24.9},
+            {"text": "겨울\n(12~2월)", "fontSize": 19.84, "lineHeight": 24.9}
+          ]
+        },
+        {"height": 43.72, "cells": ["(가)", "19.7", "51.2", "8.1"]},
+        {"height": 43.57, "cells": ["(나)", "23.8", "31.6", "22.8"]},
+        {"height": 43.1, "cells": ["(다)", "25.6", "59.5", "5.2"]},
+        {"height": 43.86, "cells": ["(라)", "25.0", "45.8", "9.2"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0.89,
+      "fontSize": 24.12,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "koreaMap",
+      "name": "기후 관측 지점",
+      "x": 518.78,
+      "y": 8.52,
+      "width": 231.87,
+      "height": 263.53000000000003,
+      "level": "province",
+      "view": {"east": 1121298.19, "north": 1766425.91, "km": 550.58602, "rotation": 0.2698},
+      "strokeWidth": 0.68,
+      "stroke": "#101010",
+      "fontSize": 21,
+      "regions": [],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "detail": 0.12,
+      "islandMinKm2": 2.45,
+      "frameWidth": 1.1,
+      "pins": [
+        {"lon": 126.62491, "lat": 37.478049, "radius": 4.14, "label": "", "fill": "#000000"},
+        {"lon": 128.723, "lat": 37.673414, "radius": 4.14, "label": "", "fill": "#000000"},
+        {"lon": 128.941335, "lat": 37.767512, "radius": 4.14, "label": "", "fill": "#000000"},
+        {"lon": 130.876475, "lat": 37.443386, "radius": 4.14, "label": "", "fill": "#000000"}
+      ]
+    },
+    {
+      "type": "text",
+      "name": "＊ 1991~2020년의 평년값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 9.04},
+          "y": {"value": 290.69},
+          "text": {"value": "＊ 1991~2020년의 평년값임."},
+          "fontSize": {"value": 16.71},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(기상청)",
+      "encode": {
+        "update": {
+          "x": {"value": 500.64000000000004},
+          "y": {"value": 290.69},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 16.71},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

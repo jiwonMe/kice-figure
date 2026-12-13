@@ -47,6 +47,13 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
   const bar = m.scaleBar
   return (
     <>
+      <Toggle
+        checked={m.boundaries !== false}
+        change={(on) => change({ boundaries: on ? undefined : false })}
+        tip="끄면 해안선과 표시한 지점·음영은 남기고 내부 경계선을 숨깁니다"
+      >
+        행정구역 경계
+      </Toggle>
       <div className="ms-duo">
         <Toggle
           checked={!!m.outline}
@@ -58,7 +65,8 @@ function KoreaExtras({ s, m }: { s: Studio; m: KoreaMapMark }) {
         </Toggle>
         {m.level !== 'province' && (
           <Toggle
-            checked={!!m.provinceLines}
+            disabled={m.boundaries === false}
+            checked={m.boundaries !== false && !!m.provinceLines}
             change={(v) =>
               change({ provinceLines: v ? { strokeWidth: Math.max(1, (m.strokeWidth ?? 0.7) * 2) } : undefined })
             }

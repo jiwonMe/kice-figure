@@ -40,6 +40,21 @@ function chart(): Chart {
     ],
   };
 }
+test("hiding administrative boundaries retains the merged coastline, inset islands, data and region hit targets", () => {
+  const regions = [{id: "11", fill: "#999999", label: "서울"}];
+  const m: Chart = {...chart(), regions, boundaries: false, outline: {mainland: true}};
+  const hidden = koreaLayout(m);
+  assert(hidden.coast && hidden.outline && hidden.coast !== hidden.outline);
+  assert.deepEqual(hidden.paths, koreaLayout({...m, boundaries: true}).paths);
+  assert.equal(koreaLayout({...m, boundaries: true}).coast, "");
+  const marks = koreaMap(m).marks!;
+  const layer = marks.filter((q: any) => q.encode?.update?.path?.value === hidden.coast);
+  assert.equal(layer.length, 2);
+  assert(marks.some((q: any) => q.encode?.update?.fill?.value === regions[0].fill));
+  assert.equal(mapItems(m, hidden.paths).find((q) => q.id === "11")?.row.label, "서울");
+  const view = koreaLayout({...m, level: "city"});
+  assert(view.coast.length > view.outline.length);
+});
 test("the Korean metric transform agrees with six independent PROJ controls to the millimetre", () => {
   for (const [lon, lat, x, y] of control) {
     const [u, v] = koreaMetres(lon, lat);
