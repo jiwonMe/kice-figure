@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 285, "height": 276},
+  "description": "2023-SEP-physics1-Q14-F02 · 실·도르래 연결 · 경로와 물체 위치, 힘과 연결 관계",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "inclineTrack",
+      "x": 0,
+      "y": 0,
+      "knots": [{"x": 34.78, "y": 214.38}, {"x": 202.71, "y": 46.42}],
+      "bodies": [
+        {
+          "id": "C",
+          "at": 0.4678,
+          "width": 40.03,
+          "strokeWidth": 1,
+          "label": {"text": "4*m*", "dx": 2, "fontSize": 28.245},
+          "caption": {"text": "C", "dx": -25, "dy": -25.1, "fontSize": 28.245},
+          "arrow": {"length": 25, "gap": 7.43, "offset": 12, "headSize": 11.1, "strokeWidth": 1.54}
+        },
+        {
+          "id": "B",
+          "at": {"pulley": "P1", "side": "right", "length": 38.71},
+          "width": 39.74,
+          "strokeWidth": 1,
+          "label": {"text": "*m*", "dy": -3, "fontSize": 29.052},
+          "caption": {"text": "B", "dx": 34.1, "dy": 0.2, "fontSize": 28.245}
+        },
+        {
+          "id": "A",
+          "at": {"pulley": "P1", "side": "right", "length": 114.3},
+          "width": 39.74,
+          "strokeWidth": 1,
+          "label": {"text": "*M*", "dx": -1, "fontSize": 26.631},
+          "caption": {"text": "A", "dx": 34.1, "dy": -1.8, "fontSize": 29.052},
+          "arrow": {"length": 25.4, "gap": 3.8, "offset": 0, "headSize": 11.4, "strokeWidth": 1.66, "angle": -90}
+        }
+      ],
+      "wheels": [
+        {
+          "id": "P1",
+          "at": {"x": 196.89, "y": 60.7},
+          "dx": 15.64,
+          "dy": -30.05,
+          "radius": 16.03,
+          "armWidth": 7.35,
+          "strokeWidth": 0.97,
+          "pinRadius": 1.99
+        }
+      ],
+      "cords": [
+        {
+          "id": "R1",
+          "from": "C",
+          "to": "B",
+          "via": [{"wheel": "P1"}],
+          "label": {"text": "q", "dx": -13, "dy": -13.95, "fontSize": 25.92},
+          "strokeWidth": 0.91
+        },
+        {
+          "id": "R2",
+          "from": "B",
+          "to": "A",
+          "label": {"text": "p", "dx": 10.6, "dy": -4.6, "fontSize": 25.812},
+          "strokeWidth": 0.91
+        }
+      ],
+      "guides": [{"from": {"x": 202.71, "y": 46.42}, "to": {"x": 202.71, "y": 214.38}, "strokeWidth": 1.13}],
+      "strokeWidth": 1.05,
+      "fontSize": 26.9,
+      "annotations": [{"x": 153.9, "y": 243.63, "text": "(나)", "fontSize": 30.587}]
+    }
+  ]
+}

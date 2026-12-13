@@ -338,6 +338,7 @@ export function InclineControls(props: ScienceProps<InclineTrackMark>) {
             {num([...p, 'dy'], '축 이동 Y')}
             {num([...p, 'radius'], '반지름', w.radius, 0.1, 300)}
             {num([...p, 'armWidth'], '지지대 굵기', w.radius * 0.62, 0, 300)}
+            {num([...p, 'pinRadius'], '고정 핀 반지름', 0, 0, 180)}
             {num([...p, 'strokeWidth'], '선 굵기', l.sw * 0.78, 0.05, 20)}
             {text([...p, 'fill'], '바퀴 색상', '#cccccc')}
             <OffsetFields

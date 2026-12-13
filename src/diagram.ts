@@ -1,3 +1,4 @@
+import {diagramText} from "./diagram-text.js";
 import {bindText} from "./text-source.js";
 import type {Gradient, GroupMark, Mark, RadialGradient} from "vega";
 import {northPath} from "./diagram-vector.js";
@@ -37,7 +38,18 @@ export class DiagramPainter {
           leading = note.leading ?? (note.fontSize ?? 26) * 1.24;
         lines.forEach((line, i) => {
           const d = (i - (lines.length - 1) / 2) * leading;
-          this.text(note.x - d * Math.sin(angle), note.y + d * Math.cos(angle), line, note);
+          if (
+            !angle &&
+            !note.font &&
+            !note.italic &&
+            !note.fill &&
+            !note.stroke &&
+            !note.haloWidth &&
+            (!note.align || note.align === "center") &&
+            /\\(?:frac|vec)\{/.test(line)
+          ) {
+            diagramText(this, note.x, note.y + d, line, note.fontSize ?? 26);
+          } else this.text(note.x - d * Math.sin(angle), note.y + d * Math.cos(angle), line, note);
         });
         bindText(this.marks, start, note);
       } else if (note.kind === "north") this.path(northPath(note, {x: note.x2, y: note.y2}), note.strokeWidth ?? width);

@@ -10,7 +10,6 @@ export function inclineTrack(m: InclineTrackMark) {
   const p = new DiagramPainter(sw);
   for (const {d, band} of bands) if (d) p.path(d, 0, band.fill ?? "#aaa");
   p.path(profile.d, sw, undefined, "black", "butt", m.dash);
-  for (const {a, s} of stations) if (s.radius !== 0) p.circle(a.x, a.y, s.radius ?? fs * 0.13, 0, "black");
   for (const g of m.guides ?? []) diagramGuide(p, g, g.from, g.to, fs);
   for (const q of m.angles ?? []) diagramAngle(p, q, q.vertex, q.from, q.to, fs);
   for (const {c, d} of cords) if (d) p.path(d, c.strokeWidth ?? sw, undefined, "black", "butt", c.dash);
@@ -25,6 +24,7 @@ export function inclineTrack(m: InclineTrackMark) {
       p.path("M" + [base.x, base.y] + "L" + [q.x, q.y], arm + width * 2, undefined, "black", "round");
       p.path("M" + [base.x, base.y] + "L" + [q.x, q.y], arm, undefined, "white", "round");
     }
+    if (w.pinRadius) p.circle(base.x, base.y, w.pinRadius, width, "#fff");
     p.circle(q.x, q.y, w.radius * 0.18, width, "#ccc");
     offsetLabel(p, w.label, q, fs, 0, -w.radius - fs * 0.7);
   }
@@ -42,6 +42,7 @@ export function inclineTrack(m: InclineTrackMark) {
   }
   for (const {mid, c} of cords) offsetLabel(p, c.label, mid, fs, 0, -fs * 0.61);
   for (const {point, band, offset} of bands) offsetLabel(p, band.label, point, fs, offset.x, offset.y);
+  for (const {a, s} of stations) if (s.radius !== 0) p.circle(a.x, a.y, s.radius ?? fs * 0.13, 0, "black");
   for (const {a, s, offset} of stations) offsetLabel(p, s.label, a, fs, offset.x, offset.y);
   p.annotate(m.annotations);
   return p.group(m);

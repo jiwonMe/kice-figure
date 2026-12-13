@@ -19360,6 +19360,10 @@
                 "type": "number",
                 "minimum": 0
               },
+              "pinRadius": {
+                "type": "number",
+                "minimum": 0
+              },
               "strokeWidth": {
                 "type": "number",
                 "exclusiveMinimum": 0

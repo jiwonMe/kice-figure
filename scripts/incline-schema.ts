@@ -57,7 +57,18 @@ const body = object(
   ["id", "at", "width"],
 );
 const wheel = object(
-  {id, at, dx: number, dy: number, radius: positive, armWidth: zero, strokeWidth: positive, fill: text, ...label},
+  {
+    id,
+    at,
+    dx: number,
+    dy: number,
+    radius: positive,
+    armWidth: zero,
+    pinRadius: zero,
+    strokeWidth: positive,
+    fill: text,
+    ...label,
+  },
   ["id", "at", "dx", "dy", "radius"],
 );
 const end = {oneOf: [p, id]};

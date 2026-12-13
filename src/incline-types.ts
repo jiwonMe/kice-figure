@@ -45,6 +45,7 @@ export interface InclineWheel {
   dy: number;
   radius: number;
   armWidth?: number;
+  pinRadius?: number;
   strokeWidth?: number;
   fill?: string;
   label?: OffsetLabel;
