@@ -382,6 +382,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     } else if (next !== 'select' && state?.focusWire) {
       select(state.id)
     }
+    if (selectionTools.framing) selectionTools.toggleFrame()
     setTool(next)
   }
   function action(cmd: string) {
@@ -426,6 +427,10 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         }
         if (clean) {
           hidePanels(false)
+          return
+        }
+        if (selectionTools.framing) {
+          selectionTools.toggleFrame()
           return
         }
         if (tool === 'wire' || state.focusPart || state.focusWire) select(state.id)
@@ -748,6 +753,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
               {!isDrawTool(tool) && !selectionTools.multi && (
                 <Inspector
                   sizing={selectionTools.sizing}
+                  toggleFrame={selectionTools.canFrame ? selectionTools.toggleFrame : undefined}
                   memory={panels}
                   fitPage={fitContent}
                   {...state}

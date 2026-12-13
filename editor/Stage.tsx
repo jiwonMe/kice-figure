@@ -325,7 +325,14 @@ export function Stage({
     svg,
     z,
     enabled:
-      tool === 'select' && !typing && !preview && !bulk && !t.menu && !pendingFlow && !hiddenLayer(id, hidden),
+      tool === 'select' &&
+      !t.framing &&
+      !typing &&
+      !preview &&
+      !bulk &&
+      !t.menu &&
+      !pendingFlow &&
+      !hiddenLayer(id, hidden),
     editPart,
     warn,
   }
@@ -338,7 +345,17 @@ export function Stage({
   const columns = useColumnInk({ ...inkContext, focusPart, select })
   const motion = useTrajectory({ ...inkContext, focusPart })
   const swing = usePendulum({ ...inkContext, focusPart })
-  const plot = swing.bar ? swing : motion.bar ? motion : ruler.bar ? ruler : columns.bar ? columns : incline.bar ? incline : graph
+  const plot = swing.bar
+    ? swing
+    : motion.bar
+      ? motion
+      : ruler.bar
+        ? ruler
+        : columns.bar
+          ? columns
+          : incline.bar
+            ? incline
+            : graph
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return
     cancelGesture()
@@ -377,6 +394,10 @@ export function Stage({
       }
     }
     const raw = underPointer(svg, e.clientX, e.clientY)[0]
+    if (raw === id && t.framing) {
+      t.toggleFrame()
+      return
+    }
     if (raw === id && t.path && !t.path.points) {
       t.changePath('edit')
       return
@@ -410,7 +431,7 @@ export function Stage({
       measureClippedArt(svg, () => {
         if (!mapDraft) {
           t.bounds.current = layerBounds(doc, svg, z)
-          if (bulk || node(doc, id)?.type === 'group') t.readBounds(t.bounds.current)
+          if (id || bulk) t.readBounds(t.bounds.current)
         }
         show(
           bulk ? { handles: [], boxes: [] } : gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z, mapDraft?.source),
@@ -971,7 +992,14 @@ export function Stage({
         } else {
           if (whole) {
             const snap = snapLayerMotion(
-              whole.frame, whole.peers, dx, dy, z, e.shiftKey, e.ctrlKey || e.metaKey, snapLines,
+              whole.frame,
+              whole.peers,
+              dx,
+              dy,
+              z,
+              e.shiftKey,
+              e.ctrlKey || e.metaKey,
+              snapLines,
             )
             if (!end) setReadout({ x: e.clientX - rect.left, y: e.clientY - rect.top, lines: snap.lines })
             dx = snap.dx
@@ -1270,9 +1298,11 @@ export function Stage({
                 z={z}
                 limit={w}
                 draft={sweep}
-                resize={t.sizing && (
-                  <ResizeFrame plan={t.sizing} box={resizeDraft} z={z} limit={w} update={batchUpdate} />
-                )}
+                resize={
+                  t.sizing && (
+                    <ResizeFrame plan={t.sizing} box={resizeDraft} z={z} limit={w} update={batchUpdate} />
+                  )
+                }
               />
             )}
             {tool === 'select' &&
@@ -1304,7 +1334,7 @@ export function Stage({
               <PageHandles doc={doc} z={z} draft={pageDraft} />
             )}
             {readout && <GuideLines lines={readout.lines} z={z} />}
-            {tool === 'select' && !plot.active && !sweep && !focusWire && (
+            {tool === 'select' && !t.framing && !plot.active && !sweep && !focusWire && (
               <GizmoHandles
                 toggle={(h) => t.select(togglePart({ id, focusPart, parts: t.parts }, h))}
                 parts={t.parts}
@@ -1358,7 +1388,21 @@ export function Stage({
           }}
         />
       )}
-      {!preview && !typing && tool === 'select' && !plot.active && <PathBar tools={t} />}
+      {!preview &&
+        !typing &&
+        tool === 'select' &&
+        !plot.active &&
+        (t.framing ? (
+          <div className="float draw-hint layer-frame-hint" onPointerDown={(e) => e.stopPropagation()}>
+            <strong>크기 조절</strong>
+            <span>모서리 드래그 · Alt 중심 기준</span>
+            <button onClick={t.toggleFrame} title="레이어 편집으로 돌아가기 (Esc)">
+              완료
+            </button>
+          </div>
+        ) : (
+          <PathBar tools={t} />
+        ))}
       {!preview && author.bar}
       {plot.bar}
       {wire.palette}

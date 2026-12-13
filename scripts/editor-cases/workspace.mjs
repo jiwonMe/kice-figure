@@ -2,6 +2,96 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async singleFrame({page, wait, insert, get, json, shot, drag, h}) {
+    const key = async (k) => {
+      await page.keyboard.press(k);
+      await wait(200);
+    };
+    const button = (name) => page.getByRole("button", {name, exact: true});
+    const press = async (name) => {
+      await button(name).click();
+      await wait();
+    };
+    const row = page.locator('.layer[data-layer-id="0"] .name');
+    const frame = page.locator(".resize-frame");
+    const size = async () => frame.locator(".frame-stroke").boundingBox();
+    const corner = button("레이어 오른쪽 아래 크기").locator(".resize-target");
+    const visible = async () => {
+      await frame.waitFor();
+      assert.equal(await page.locator(".gizmo .diagram-grip").count(), 0);
+    };
+    await insert("trajectory");
+    const src = await get();
+    await key("Control+c");
+    await key("Control+Alt+t");
+    await key("Control+v");
+    await key("s");
+    await visible();
+    await shot("size-layer");
+    const before = await size();
+    await press("크기 기준 · 가운데");
+    await press("50%");
+    await visible();
+    const after = await size();
+    assert(Math.abs(after.width - before.width / 2) < 1, JSON.stringify({before, after}));
+    assert(Math.abs(after.x + after.width / 2 - before.x - before.width / 2) < 1);
+    const small = await get();
+    assert.equal(small.arcs[0].rise, src.arcs[0].rise / 2);
+    assert.deepEqual(
+      small.points.map((p) => p.at),
+      src.points.map((p) => p.at),
+    );
+    await key("Escape");
+    assert.equal(await frame.count(), 0);
+    await h("A 경로 높이").waitFor();
+    await row.click({button: "right"});
+    await page.getByRole("menuitem", {name: /레이어 크기 조절/}).click();
+    await visible();
+    await page.keyboard.down("Alt");
+    await drag(corner, 70, 21);
+    await page.keyboard.up("Alt");
+    assert((await get()).arcs[0].rise > small.arcs[0].rise);
+    await press("아트보드 안에 맞추기");
+    const fit = await size(),
+      board = await page.locator(".drawing>svg").boundingBox();
+    assert(
+      fit.x >= board.x &&
+        fit.y >= board.y &&
+        fit.x + fit.width <= board.x + board.width &&
+        fit.y + fit.height <= board.y + board.height,
+    );
+    await shot("size-fitted");
+    await press("완료");
+    await key("Control+z");
+    await key("Control+z");
+    assert.deepEqual(await get(), small);
+    await key("Alt+1");
+    assert.deepEqual(await get(), src);
+    await press("레이어 크기 조절");
+    await visible();
+    await key("Enter");
+    assert.equal(await frame.count(), 0);
+    await key("y");
+    const start = await page.locator(".drawing>svg").boundingBox();
+    await page.mouse.move(start.x + 230, start.y + 40);
+    await page.mouse.down();
+    await page.mouse.move(start.x + 295, start.y + 177, {steps: 6});
+    await page.mouse.up();
+    await wait();
+    await press("최저점에 추 놓기");
+    const p = (await json()).marks[1];
+    await key("s");
+    await visible();
+    await press("150%");
+    const next = (await json()).marks[1];
+    assert(Math.abs(p.length * 1.5 - next.length) < 0.00001);
+    assert.deepEqual(
+      next.positions.map((x) => x.angle),
+      p.positions.map((x) => x.angle),
+    );
+    await key("s");
+    await h("A 실 길이").waitFor();
+  },
   async rulerGuides({page, wait, json, shot, fresh}) {
     const key = async (k) => {
       await page.keyboard.press(k);

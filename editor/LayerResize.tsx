@@ -1,6 +1,7 @@
-import { Link2, Unlink2 } from 'lucide-react'
+import { useState } from 'react'
+import { Link2, Unlink2, Maximize } from 'lucide-react'
 import type { LayerBox } from '../src/layer-geometry'
-import { dragResize, resizeOffset, type LayerResize } from '../src/layer-resize'
+import { dragResize, resizeOffset, sizeAt, fitInside, type LayerResize } from '../src/layer-resize'
 import type { Update } from './model'
 import { Numeric } from './PropertyControls'
 import { Badge, formatSize } from './GripPrimitives'
@@ -17,7 +18,7 @@ const grips = [
   [0, -1, '위쪽'],
   [0, 1, '아래쪽'],
 ] as const
-const name = (plan: LayerResize) => (plan.items.length === 1 ? '그룹' : '선택 영역')
+const name = (plan: LayerResize) => (plan.single ? '레이어' : plan.items.length === 1 ? '그룹' : '선택 영역')
 
 export function ResizeFrame({
   plan,
@@ -160,16 +161,28 @@ export function SelectionSize({
   plan,
   update,
 }: {
-  plan: LayerResize & { link?: (next: boolean) => void }
+  plan: LayerResize & { page?: { width: number; height: number }; link?: (next: boolean) => void }
   update: Update
 }) {
+  const [anchor, setAnchor] = useState(0)
+  const names = [
+    '왼쪽 위',
+    '위 가운데',
+    '오른쪽 위',
+    '왼쪽 가운데',
+    '가운데',
+    '오른쪽 가운데',
+    '왼쪽 아래',
+    '아래 가운데',
+    '오른쪽 아래',
+  ]
   const fixed = plan.uniform,
     box = plan.frame
   const adjust = (key: keyof LayerBox) => (value: number, token?: string) => {
     const to = { ...box, [key]: value }
     if (fixed && key === 'h') to.w = (box.w * value) / box.h
     if (fixed && key === 'w') to.h = (box.h * value) / box.w
-    update(plan.apply(to), token)
+    update(plan.apply(key === 'w' || key === 'h' ? sizeAt(box, to.w, to.h, anchor) : to), token)
   }
   return (
     <section aria-label={name(plan) + ' 위치와 크기'} className="selection-size">
@@ -190,6 +203,39 @@ export function SelectionSize({
         <Numeric name="위치 Y" value={box.y} change={adjust('y')} bounds={[-100000, 100000, 0.5]} />
         <Numeric name="너비" value={box.w} change={adjust('w')} bounds={[1, 100000, 0.5]} />
         <Numeric name="높이" value={box.h} change={adjust('h')} bounds={[1, 100000, 0.5]} />
+      </div>
+      <div className="scale-presets">
+        <div className="scale-origin" role="group" aria-label="수치 변경 기준점">
+          {names.map((label, i) => (
+            <button
+              key={i}
+              title={'크기 기준 · ' + label}
+              aria-label={'크기 기준 · ' + label}
+              aria-pressed={i === anchor}
+              onClick={() => setAnchor(i)}
+            >
+              <i />
+            </button>
+          ))}
+        </div>
+        {[0.5, 1.5, 2].map((n) => (
+          <button
+            key={n}
+            title={names[anchor] + ' 기준으로 ' + n * 100 + '% 크기'}
+            onClick={() => update(plan.apply(sizeAt(box, box.w * n, box.h * n, anchor)))}
+          >
+            {n * 100}%
+          </button>
+        ))}
+        {plan.page && (
+          <button
+            aria-label="아트보드 안에 맞추기"
+            title="여백을 두고 아트보드 가운데에 맞추기"
+            onClick={() => update(plan.apply(fitInside(box, plan.page!)))}
+          >
+            <Maximize />
+          </button>
+        )}
       </div>
     </section>
   )

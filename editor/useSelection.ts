@@ -1,3 +1,4 @@
+import { printPage } from '../src/artboard'
 import { layerResize } from '../src/layer-resize'
 import type { PlaceSaved } from './saved-elements'
 import { strokeSelection, type StrokeAction } from '../src/path-edit'
@@ -15,7 +16,7 @@ import type { FlowDiagramMark } from '../src/flow-types'
 import { guideCount } from '../src/guide-edit'
 import type { DrawingGuideMark } from '../src/guide-types'
 import { scienceHandles as grips } from './science-handles'
-import { useMemo, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
 import {
   alignLayers,
   layerMotion,
@@ -66,6 +67,7 @@ export type Command =
   | 'clear'
   | 'copy'
   | 'store'
+  | 'resizeLayer'
   | 'cut'
   | 'paste'
   | 'hide'
@@ -115,6 +117,7 @@ export function useSelection({
   const bounds = useRef<LayerBounds>(new Map())
   const [measured, readBounds] = useState<LayerBounds>()
   const [linked, setLinked] = useState(false)
+  const [frameId, setFrameId] = useState('')
 
   const ids = layerIds(state),
     parts = partIds(state)
@@ -232,8 +235,33 @@ export function useSelection({
   const boxes = inside
     ? handles.map(gripBox)
     : ids.map((id) => bounds.current.get(id)).filter((b): b is LayerBox => !!b)
-  const size = measured && !inside && (ids.length > 1 || mark?.type === 'group') ? layerResize(doc, ids, measured) : undefined
-  const sizing = size && { ...size, uniform: size.uniform || linked, link: size.uniform ? undefined : setLinked }
+  const candidate =
+    measured && !multi && ids.length === 1 && !owner(state.id) && !hiddenLayer(state.id, hidden)
+      ? layerResize(doc, ids, measured)
+      : undefined
+  const canFrame = !!candidate?.single
+  const framing = canFrame && frameId === state.id && !parts.length
+  useEffect(() => {
+    if (frameId && (frameId !== state.id || !!parts.length || !canFrame)) setFrameId('')
+  }, [frameId, state.id, parts.length, canFrame])
+  const toggleFrame = () => {
+    if (!canFrame) return
+    if (!framing && parts.length) select({ id: state.id })
+    setFrameId(framing ? '' : state.id)
+  }
+  const size = framing
+    ? candidate
+    : measured && !inside && ids.length > 1
+      ? layerResize(doc, ids, measured)
+      : mark?.type === 'group'
+        ? candidate
+        : undefined
+  const sizing = size && {
+    ...size,
+    page: printPage(doc) ? doc.page : undefined,
+    uniform: size.uniform || linked,
+    link: size.uniform ? undefined : setLinked,
+  }
   const spacing = canAlign && boxes.length === count ? spacingLayout(boxes) : undefined
   function setGap(value: number, key?: string) {
     if (!spacing || value < 0 || !Number.isFinite(value)) return
@@ -301,6 +329,7 @@ export function useSelection({
     save(result.doc, layerSelection(result.doc, result.ids), result.hidden)
   }
   function perform(cmd: Command) {
+    if (cmd === 'resizeLayer') return toggleFrame()
     if (cmd === 'clear') return choose([])
     if (cmd === 'parent') return toParent()
     if (cmd === 'selectAll') {
@@ -434,6 +463,17 @@ export function useSelection({
   function shortcut(e: KeyboardEvent) {
     const key = e.key.toLowerCase(),
       mod = e.ctrlKey || e.metaKey
+    if (
+      !mod &&
+      !e.altKey &&
+      !e.shiftKey &&
+      canFrame &&
+      (e.code === 'KeyS' || (framing && key === 'enter' && !(e.target as Element).closest('button,[role=button]')))
+    ) {
+      e.preventDefault()
+      if (!e.repeat) toggleFrame()
+      return true
+    }
     if (mod && e.shiftKey && (key === 'l' || e.code === 'KeyL')) {
       e.preventDefault()
       if (!e.repeat) run(e.altKey ? 'unlockAll' : 'lock')
@@ -521,6 +561,9 @@ export function useSelection({
     bounds,
     readBounds,
     sizing,
+    canFrame,
+    framing,
+    toggleFrame,
     spacing,
     setGap,
     handles,

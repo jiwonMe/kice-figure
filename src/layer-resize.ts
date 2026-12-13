@@ -13,11 +13,12 @@ const common = lengths(
   "x y x2 y2 dx dy width height corner radius fontSize mathSize emptyLineHeight leading circle haloWidth strokeWidth headLength headWidth headSize bend gap",
 );
 const guides = "baseline extension lead";
-const dashes = lengths("dash guideDash breakDash");
+const dashes = lengths("dash guideDash breakDash ropeDash");
 const units: Record<string, [number, number | undefined, Set<string>]> = {
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length")],
   trajectory: [22, 1.15, lengths("rise sway center length dot")],
+  pendulum: [26, 1.22, lengths("length dot offset extension outside ropeWidth square to")],
   inclineTrack: [22, 1.12, lengths(guides + " length offset normalOffset lift armWidth pinRadius thickness curl")],
   numberLine: [22, 1.35, lengths("length size offset thickness cap")],
   flowDiagram: [
@@ -183,6 +184,7 @@ export type LayerResize = {
   frame: LayerBox;
   uniform: boolean;
   items: {id: string; origin: Point}[];
+  single?: boolean;
   apply: (to: LayerBox) => Change[];
 };
 export function layerResize(doc: unknown, ids: string[], bounds: LayerBounds): LayerResize | undefined {
@@ -215,7 +217,7 @@ export function layerResize(doc: unknown, ids: string[], bounds: LayerBounds): L
       return [markPath(id), next];
     });
   };
-  return {frame, uniform, items, apply};
+  return {frame, uniform, items, apply, single: ids.length === 1 && node(doc, ids[0]).type !== "group"};
 }
 export function resizeOffset(from: LayerBox, to: LayerBox, origin: Point) {
   return {
@@ -240,4 +242,16 @@ export function dragResize(
     if (sy && dy) dy = (sy * (Math.round(frame.h + n * sy * dy) - frame.h)) / n;
   }
   return resizeBounds(frame, sx, sy, dx, dy, plan.uniform || shift, alt);
+}
+
+/** Keep the chosen point fixed while changing numeric dimensions. */
+export function sizeAt(box: LayerBox, w: number, h: number, anchor = 0): LayerBox {
+  return {x: box.x + ((box.w - w) * (anchor % 3)) / 2, y: box.y + ((box.h - h) * Math.floor(anchor / 3)) / 2, w, h};
+}
+export function fitInside(box: LayerBox, page: {width: number; height: number}): LayerBox {
+  const pad = Math.min(12, Math.min(page.width, page.height) / 16);
+  const factor = Math.min((page.width - 2 * pad) / box.w, (page.height - 2 * pad) / box.h);
+  const w = box.w * factor,
+    h = box.h * factor;
+  return {x: (page.width - w) / 2, y: (page.height - h) / 2, w, h};
 }

@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {assertFigureSchema, compileFigure} from "../src/index.js";
 import {at, node, type Change} from "../src/figure-path.js";
-import {dragResize, layerResize} from "../src/layer-resize.js";
+import {makePendulum} from "../src/pendulum-edit.js";
+import {dragResize, layerResize, sizeAt, fitInside} from "../src/layer-resize.js";
 import {makeGlass} from "../src/glass-edit.js";
 import {shapeOutline} from "../src/free-drawing.js";
 
@@ -165,4 +166,37 @@ test("locked, bound and missing layers decline the entire resize", () => {
   }
   assert.equal(layerResize(doc(rect(), rect()), ["0", "1"], new Map([["1", frame]])), undefined);
   assert.equal(layerResize(doc(group([rect()])), ["0", "0.0"], boxes), undefined);
+});
+
+test("transform origin keeps each of the nine reference points fixed and page-fit respects the aspect ratio", () => {
+  for (let index = 0; index < 9; index++) {
+    const u = (index % 3) / 2,
+      v = Math.floor(index / 3) / 2;
+    const q = sizeAt(frame, 140, 70, index);
+    assert.equal(q.x + q.w * u, frame.x + frame.w * u);
+    assert.equal(q.y + q.h * v, frame.y + frame.h * v);
+  }
+  const target = fitInside(frame, {width: 180, height: 250});
+  assert.deepEqual(target, {x: 11.25, y: 85.625, w: 157.5, h: 78.75});
+  const tiny = fitInside(frame, {width: 10, height: 12});
+  assert(tiny.w > 0 && tiny.h > 0 && tiny.x > 0 && tiny.y > 0);
+});
+test("scale a pendulum, including its independent rope, height reference and dots, without changing swing angles", () => {
+  const m = makePendulum(125, 163);
+  m.positions[1].ropeDash = [6, 3];
+  m.positions[1].ropeWidth = 1.4;
+  m.heights![0].to = 108;
+  m.vertical = {square: 12};
+  const original = doc(m);
+  const plan = layerResize(original, ["0"], boxes)!;
+  assert(plan.single && plan.uniform);
+  const result = commit(original, plan.apply(sizeAt(frame, 80, 40, 4)));
+  const updated = node(result, "0");
+  assert.equal(updated.length, 392);
+  assert.equal(updated.positions[0].angle, -39);
+  assert.equal(updated.positions[1].dot, 7.2);
+  assert.equal(updated.positions[1].ropeWidth, 2.8);
+  assert.deepEqual(updated.positions[1].ropeDash, [12, 6]);
+  assert.equal(updated.heights[0].to, 216);
+  assert.equal(updated.vertical.square, 24);
 });

@@ -74,3 +74,58 @@
 .selection-size button:enabled:hover {
   background: #ffffff15;
 }
+
+.right .object .frame-toggle[aria-pressed='true'] {
+  color: #8bd1ff;
+  background: #0d99ff30;
+}
+.right .object:has(.frame-toggle) b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.object:has(.frame-toggle) small {
+  max-width: 30%;
+}
+.selection-size > .scale-presets {
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.right .scale-presets > button {
+  background: #ffffff09;
+  font-size: 11px;
+  color: #ddd;
+  width: auto;
+  padding: 0 5px;
+  flex: 1;
+  height: 28px;
+}
+.scale-origin {
+  display: grid;
+  grid-template-columns: repeat(3, 12px);
+  margin-right: 4px;
+}
+.right .scale-origin button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.right .scale-origin button i {
+  width: 5px;
+  height: 5px;
+  box-shadow: inset 0 0 0 1px #9e9e9e;
+  border-radius: 50%;
+}
+.right .scale-origin button[aria-pressed='true'] i,
+.right .scale-origin button:hover i {
+  width: 7px;
+  height: 7px;
+  background: #36afff;
+  box-shadow: none;
+}
+.layer-frame-hint button {
+  color: white;
+  background: #087fd5;
+}

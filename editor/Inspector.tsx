@@ -116,6 +116,7 @@ import {
   Ellipsis,
   Copy,
   Trash2,
+  Maximize2,
   SlidersHorizontal,
   Database,
   CodeXml,
@@ -1073,6 +1074,7 @@ function Controls({
   )
 }
 export function Inspector({
+  toggleFrame,
   sizing,
   memory,
   fitPage,
@@ -1085,6 +1087,7 @@ export function Inspector({
   drawWire,
   selectPart,
 }: PartActions & {
+  toggleFrame?: () => void
   sizing?: SelectionTools['sizing']
   memory: PanelMemory
   doc: Document
@@ -1100,6 +1103,9 @@ export function Inspector({
     if (focusPart && changed) set(false)
     memory.data = { id, focus: focusPart, active: dataTab }
   }, [id, focusPart, dataTab, memory])
+  useLayoutEffect(() => {
+    if (sizing?.single) set(false)
+  }, [sizing?.single])
   const m = node(doc, id)
   if(!focusPart&&m.type==='drawingGuide'&&m.annotations?.length===1&&!m.guides?.length&&!m.angles?.length&&!m.formula)focusPart='annotation:0'
   const science=scienceKind(m.type)&&!dataTab?m as ScienceMark:undefined
@@ -1130,6 +1136,17 @@ export function Inspector({
               : (names[m.type] ?? m.type ?? '아트보드')}
           </b>
           <small title={m.type ?? 'page'}>{m.type ?? 'page'}</small>
+          {toggleFrame && (
+            <button
+              aria-label="레이어 크기 조절"
+              aria-pressed={!!sizing?.single}
+              title="레이어 크기 조절 (S)"
+              className="frame-toggle"
+              onClick={toggleFrame}
+            >
+              <Maximize2 />
+            </button>
+          )}
           {id && (
             <DropdownMenu>
               <DropdownMenuTrigger aria-label="레이어 메뉴">
@@ -1157,7 +1174,7 @@ export function Inspector({
           )}
         </div>
         {sizing && !dataTab && <SelectionSize plan={sizing} update={update} />}
-        {science&&<AnnotationControls mark={science} base={markPath(id)}
+        {science && !sizing?.single && <AnnotationControls mark={science} base={markPath(id)}
           center={{x:(doc.page?.width??(typeof doc.width==="number"?doc.width:660))/2,y:(doc.page?.height??(typeof doc.height==="number"?doc.height:353))/2}}
           {...{update,dataTab,focusPart,selectPart}}/>}
         {!showNote&&(!sizing || dataTab)&&<Controls {...{ doc, id, update, fitPage, dataTab, focusPart, drawWire, selectPart }} />}
