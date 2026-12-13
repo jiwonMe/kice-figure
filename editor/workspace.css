@@ -888,8 +888,8 @@
   color: #a8a8ae;
   cursor: default;
 }
-.layer .visibility:focus-visible,
-.layer:focus-within .visibility {
+.layer :is(.visibility, .lock):focus-visible,
+.layer:focus-within :is(.visibility, .lock) {
   opacity: 1;
 }
 .layer .lock:hover {

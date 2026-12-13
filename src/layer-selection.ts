@@ -56,7 +56,7 @@ export function layerRange(a: string, b: string, visible: string[]) {
 
 type Item = RecordNode;
 const entries = (q: Item): Item[] => q.marks ?? [];
-const translatable = (marks: Item[]) =>
+export const translatable = (marks: Item[]) =>
   marks.every((m) => markTranslation(m, [], true) || (m.anchor?.mark && marks.some((q) => q.name === m.anchor.mark)));
 function visit(list: Item[], f: (m: Item, id: string) => void, path = "") {
   list.forEach((m, i) => {

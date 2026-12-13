@@ -1,7 +1,10 @@
+import type { AssetMemory } from './panel-memory'
+import { ElementShelf, ElementPreview } from './SavedElements'
+import { useElements, elementGroup, type PlaceSaved } from './saved-elements'
 import { devicePieces, glassPieces, pieceTitle, isPiece, isGlass, type Piece } from '../src/piece-compose'
 import './asset-picker.css'
 import { sections, hasPreview, previewPath } from './asset-groups'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   Beaker,
   Atom,
@@ -205,10 +208,26 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   ],
   windField: ['바람과 해류 관측', Wind, '풍향 풍속 일기도 운량 바람깃 화살표 해류장 벡터장 windField'],
   drawingGuide: ['화살표·치수와 각도', Ruler, '작도 보조선 화살촉 길이 표기 치수 각도 수식 벡터 drawingGuide'],
-  columnChart: ['비교·누적 막대그래프', ChartColumnIncreasing, '묶은 막대 비교 막대그래프 누적 가로 세로 범례 높이 축 생략 데이터 비교 값 columnChart'],
-  numberLine: ['수직선과 구간', Ruler, '숫자선 눈금자 구간 표시 범위 열린 점 닫힌 점 로그 파장 진동수 전자기파 numberLine'],
-  trajectory: ['포물선과 운동 경로', Spline, '운동 궤적 등가속도 시각 공 물체 속도 화살표 최고점 낙하 궤도 좌표 trajectory'],
-  inclineTrack: ['빗면과 도르래', Mountain, '빗면 경사면 궤도 곡선 수평면 운동 마찰 구간 물체 작용 힘 낙하 실 장력 속도 도르래 inclineTrack'],
+  columnChart: [
+    '비교·누적 막대그래프',
+    ChartColumnIncreasing,
+    '묶은 막대 비교 막대그래프 누적 가로 세로 범례 높이 축 생략 데이터 비교 값 columnChart',
+  ],
+  numberLine: [
+    '수직선과 구간',
+    Ruler,
+    '숫자선 눈금자 구간 표시 범위 열린 점 닫힌 점 로그 파장 진동수 전자기파 numberLine',
+  ],
+  trajectory: [
+    '포물선과 운동 경로',
+    Spline,
+    '운동 궤적 등가속도 시각 공 물체 속도 화살표 최고점 낙하 궤도 좌표 trajectory',
+  ],
+  inclineTrack: [
+    '빗면과 도르래',
+    Mountain,
+    '빗면 경사면 궤도 곡선 수평면 운동 마찰 구간 물체 작용 힘 낙하 실 장력 속도 도르래 inclineTrack',
+  ],
   fieldDiagram: [
     '전기장과 자기장',
     Magnet,
@@ -268,7 +287,7 @@ function Preview({ kind }: { kind: Kind }) {
 function Groups({ value, change }: { value: string; change: (s: string) => void }) {
   return (
     <div className="asset-groups" role="group" aria-label="에셋 분류">
-      {['', ...sections.map((s) => s[0])].map((group) => (
+      {['', elementGroup, ...sections.map((s) => s[0])].map((group) => (
         <button key={group} aria-pressed={group === value} onClick={() => change(group)}>
           {group || '전체'}
         </button>
@@ -276,11 +295,28 @@ function Groups({ value, change }: { value: string; change: (s: string) => void 
     </div>
   )
 }
-export function Assets({ insert }: { insert: Insert }) {
-  const [query, set] = useState('')
-  const [closed, fold] = useState<Set<string>>(new Set())
-  const [group, filter] = useState('')
+export function Assets({
+  insert,
+  place,
+  create,
+  memory,
+}: {
+  insert: Insert
+  place: PlaceSaved
+  create?: () => void
+  memory: AssetMemory
+}) {
+  const [query, set] = useState(memory.query ?? '')
+  const [group, filter] = useState(memory.group ?? '')
+  const [closed, fold] = useState<Set<string>>(memory.closed ?? new Set())
+  const list = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (query !== memory.query || group !== memory.group) memory.top = 0
+    Object.assign(memory, { query, group, closed })
+    if (list.current) list.current.scrollTop = memory.top ?? 0
+  }, [query, group, closed, memory])
   const results = matches(query, group)
+  const mine = useElements(query, group)
   return (
     <>
       <div className="asset-search search">
@@ -294,8 +330,10 @@ export function Assets({ insert }: { insert: Insert }) {
             filter('')
           }}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.nativeEvent.isComposing && results.length)
-              insert(results[0].kinds[0], undefined, e.altKey)
+            if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+              if (mine.results.length) place(mine.results[0])
+              else if (results.length) insert(results[0].kinds[0], undefined, e.altKey)
+            }
             if (e.key === 'Escape') set('')
           }}
         />
@@ -312,6 +350,7 @@ export function Assets({ insert }: { insert: Insert }) {
             }}
           >
             <option value="">전체</option>
+            <option value={elementGroup}>{elementGroup}</option>
             {sections.map(([title]) => (
               <option key={title}>{title}</option>
             ))}
@@ -323,7 +362,23 @@ export function Assets({ insert }: { insert: Insert }) {
             : '클릭해서 추가하거나 캔버스로 드래그하세요.'}
         </p>
       </div>
-      <div key={group + query} className="asset-list scroll">
+      <div
+        key={group + query}
+        ref={list}
+        className="asset-list scroll"
+        onScroll={(e) => {
+          memory.top = e.currentTarget.scrollTop
+        }}
+      >
+        {(mine.results.length > 0 || (group === elementGroup && !query)) && (
+          <ElementShelf
+            entries={mine.results}
+            place={place}
+            create={create}
+            error={mine.error}
+            empty={!mine.list.length}
+          />
+        )}
         {results.map(({ title, kinds }) => {
           const expanded = !!query || !closed.has(title)
           return (
@@ -369,7 +424,9 @@ export function Assets({ insert }: { insert: Insert }) {
             </section>
           )
         })}
-        {!results.length && <p>일치하는 에셋이 없습니다.</p>}
+        {!results.length && !mine.results.length && (query || group !== elementGroup) && (
+          <p>일치하는 에셋이 없습니다.</p>
+        )}
       </div>
     </>
   )
@@ -403,12 +460,13 @@ export function QuickInsert({
   )
 }
 
-export function InsertDialog({ insert, close }: { insert: Insert; close: () => void }) {
+export function InsertDialog({ insert, place, close }: { insert: Insert; place: PlaceSaved; close: () => void }) {
   const [query, setQuery] = useState('')
   const [group, filter] = useState('')
   const results = matches(query, group)
   const [active, pick] = useState(0)
-  const choices = results.flatMap((s) => s.kinds)
+  const mine = useElements(query, group)
+  const choices = [...mine.results, ...results.flatMap((s) => s.kinds)]
   const list = useRef<HTMLDivElement>(null)
   useEffect(() => {
     list.current?.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' })
@@ -434,7 +492,11 @@ export function InsertDialog({ insert, close }: { insert: Insert; close: () => v
             }}
             onKeyDown={(e) => {
               if (e.nativeEvent.isComposing || !choices.length) return
-              if (e.key === 'Enter') insert(choices[active], undefined, e.altKey)
+              if (e.key === 'Enter') {
+                const item = choices[active]
+                if (typeof item === 'string') insert(item, undefined, e.altKey)
+                else if (item) place(item)
+              }
               if (['ArrowUp', 'ArrowDown'].includes(e.key)) {
                 e.preventDefault()
                 pick((active + (e.key === 'ArrowUp' ? -1 : 1) + choices.length) % choices.length)
@@ -451,6 +513,27 @@ export function InsertDialog({ insert, close }: { insert: Insert; close: () => v
           }}
         />
         <div key={group} ref={list} className="insert-list scroll">
+          {!!mine.results.length && (
+            <section>
+              <h3>{elementGroup}</h3>
+              <div>
+                {mine.results.map((entry, i) => (
+                  <button
+                    key={entry.id}
+                    title={entry.title}
+                    aria-current={i === active}
+                    data-asset={'saved-' + entry.id}
+                    onClick={() => place(entry)}
+                  >
+                    <span className="asset-preview">
+                      <ElementPreview blob={entry.preview} />
+                    </span>
+                    <span>{entry.title}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
           {results.map(({ title, kinds }) => (
             <section key={title}>
               <h3>{title}</h3>
@@ -473,7 +556,13 @@ export function InsertDialog({ insert, close }: { insert: Insert; close: () => v
               </div>
             </section>
           ))}
-          {!results.length && <p>일치하는 오브젝트가 없습니다.</p>}
+          {!choices.length && (
+            <p>
+              {group === elementGroup
+                ? '레이어를 선택한 뒤 우클릭해 내 요소에 저장하세요.'
+                : '일치하는 오브젝트가 없습니다.'}
+            </p>
+          )}
         </div>
       </DialogContent>
     </Dialog>

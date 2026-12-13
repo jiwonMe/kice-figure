@@ -28,6 +28,7 @@ import {
   CodeXml,
   Copy,
   CopyPlus,
+  Component,
   TextCursorInput,
   ClipboardPaste,
   Scissors,
@@ -249,6 +250,7 @@ export function SelectionMenu({
             {item('cut', Scissors, '잘라내기', mod + 'X')}
           </>
         )}
+        {id && item('store', Component, inside ? '레이어 전체를 내 요소에 저장' : '내 요소에 저장', mod + '⌥K')}
         {(!inside || t.canPaste) && item('paste', ClipboardPaste, '붙여넣기', mod + 'V', !t.canPaste)}
         {id && !inside && (
           <>

@@ -1,3 +1,4 @@
+import type { PlaceSaved } from './saved-elements'
 import { strokeSelection, type StrokeAction } from '../src/path-edit'
 import { joinablePaths } from '../src/path-layers'
 import type { ContourDrawingMark } from '../src/contour-types'
@@ -63,6 +64,7 @@ export type Command =
   | 'selectAll'
   | 'clear'
   | 'copy'
+  | 'store'
   | 'cut'
   | 'paste'
   | 'hide'
@@ -78,6 +80,8 @@ export type Command =
 export type SelectionTools = ReturnType<typeof useSelection>
 export type EditorClipboard = { clip: ReturnType<typeof layerClipboard>; count: number; flow?: FlowDiagramMark }
 type Options = {
+  store: (ids: string[]) => void
+  place: PlaceSaved
   copied: { current: EditorClipboard | undefined }
   doc: Document
   state: Selection
@@ -92,6 +96,8 @@ type Options = {
 type MenuSite = { x: number; y: number; under: string[]; locked?: string; editText?: () => void }
 
 export function useSelection({
+  store,
+  place,
   copied,
   doc,
   state,
@@ -316,6 +322,7 @@ export function useSelection({
       return save(next.doc, layerSelection(next.doc, next.ids), new Set([...hidden, ...next.hidden]))
     }
     if (!ids.length) return
+    if (cmd === 'store') return store(ids)
     if (cmd === 'duplicate') return duplicate(ids)
     if (cmd === 'connect') {
       if (!flow || !canConnect) return
@@ -428,6 +435,11 @@ export function useSelection({
       if (!e.repeat) run(e.altKey ? 'unlockAll' : 'lock')
       return true
     }
+    if (mod && e.altKey && e.code === 'KeyK' && ids.length) {
+      e.preventDefault()
+      if (!e.repeat) run('store')
+      return true
+    }
     if (mod && e.altKey) return false
     let cmd: Command | undefined
     if (
@@ -511,6 +523,7 @@ export function useSelection({
     nudge,
     shortcut,
     run,
+    place,
     canPaste: !!copied.current,
   }
 }

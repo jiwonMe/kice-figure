@@ -28,6 +28,7 @@ import {
   unionBounds,
   markTranslation,
 } from "../src/layer-geometry.js";
+import {cropElement, elementDraft, placeElement} from "../src/layer-element.js";
 import {node, type RecordNode} from "../src/figure-path.js";
 
 const rect = (name: string, x = 0, y = 0, width = 8) => ({
@@ -295,7 +296,10 @@ test("spacing grips keep the first item fixed with mixed sizes and reversed pain
 
 test("locks travel with nested layers, preserve child locks and never reach the print renderer", () => {
   const original = figure(rect("back"), group([rect("child"), rect("sibling")]), {
-    type: "trajectory", x: 0, y: 0, arcs: [{id: "A", start: {x: 0, y: 0}, end: {x: 45, y: 0}, rise: 20}],
+    type: "trajectory",
+    x: 0,
+    y: 0,
+    arcs: [{id: "A", start: {x: 0, y: 0}, end: {x: 45, y: 0}, rise: 20}],
   });
   const frozen = setLayerLocks(original, ["1.0", "1", "2"], true);
   assert.deepEqual(compileFigure(frozen), compileFigure(original));
@@ -328,4 +332,40 @@ test("drag copies use a signed two-axis offset across groups and preserve siblin
   assert.equal(node(original, "0.0").encode.update.x.value, 42);
   assertFigureSchema(move.doc);
   assertFigureSchema(paste.doc);
+});
+
+test("a reusable element keeps selected branches, omits hidden siblings and positions real copies by their centre", () => {
+  const source = figure(group([rect("a", 10, 30), rect("b", 27, 30)], 101, 31), rect("other", 90, 0), rect("outside"));
+  const draft = elementDraft(source, ["0", "1"], new Set(["0.1"]));
+  assert.deepEqual(contents(draft, "0"), ["group", "other"]);
+  assert.deepEqual(contents(draft, "0.0"), ["a"]);
+  assert.throws(() => elementDraft(source, ["0.1"], new Set(["0"])));
+  const file = cropElement(draft, {x: 90, y: 0, w: 29, h: 70});
+  assert.deepEqual(file.page, {width: 41, height: 82});
+  assert.deepEqual(node(file, "0").encode.update.x, {value: 6});
+  assert.equal(node(file, "0.0").encode.update.x.value, 11);
+  const placed = placeElement(source, file, {x: 50, y: 70});
+  assert.deepEqual(placed.ids, ["3"]);
+  assert.equal(node(placed.doc, "3").encode.update.x.value, 35.5);
+  assert.equal(node(placed.doc, "3").encode.update.y.value, 35);
+  node(placed.doc, "3.0.0").name = "renamed";
+  assert.equal(node(source, "0.0").name, "a");
+  assert.equal(node(file, "0.0.0").name, "a");
+  assertFigureSchema(placed.doc);
+});
+
+test("a single science element keeps its native type even when selected deep in a group", () => {
+  const motion = {
+    type: "trajectory",
+    x: -3,
+    y: 48,
+    arcs: [{id: "A", start: {x: 0, y: 0}, end: {x: 50, y: 0}, rise: 25}],
+  };
+  const source = figure(group([motion], 100, 91));
+  const file = cropElement(elementDraft(source, ["0.0"], empty), {x: -3, y: 23, w: 50, h: 25});
+  assert.equal(node(file, "0").type, "trajectory");
+  const placed = placeElement(figure(), file, {x: 70, y: 50});
+  assert.equal(node(placed.doc, "0").x, 45);
+  assert.equal(node(placed.doc, "0").y, 62.5);
+  compileFigure(placed.doc);
 });

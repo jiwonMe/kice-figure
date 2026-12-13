@@ -1,3 +1,5 @@
+import { draggingElement, elementMime, type ElementInfo } from './saved-elements'
+import { ElementPreview } from './SavedElements'
 import { copyDrag } from './copy-drag'
 import { PathBar } from './PathTools'
 import { planPiece, PieceDrop, type DropPlan } from './PieceDrop'
@@ -140,7 +142,7 @@ export function Stage({
     gesture = useRef<Gesture | null>(null)
   const [space, setSpace] = useState(false),
     [grid, toggle] = useState(memory.grid ?? false)
-  const [drop, outlineDrop] = useState<{ x: number; y: number; plan?: DropPlan }>()
+  const [drop, outlineDrop] = useState<{ x: number; y: number; plan?: DropPlan; saved?: ElementInfo }>()
   const [viewport, resize] = useState({ w: 0, h: 0 }),
     [zoom, setZoom] = useState<number | null>(memory.zoom ?? null),
     [pan, move] = useState(memory.pan ?? { x: 0, y: 0 })
@@ -1113,10 +1115,12 @@ export function Stage({
         ref={board}
         className="board"
         onDragOver={(e) => {
-          if (preview || !e.dataTransfer.types.includes(assetMime)) return
+          if (preview) return
+          const saved = draggingElement(e.dataTransfer)
+          if (!saved && !e.dataTransfer.types.includes(assetMime)) return
           e.preventDefault()
           e.dataTransfer.dropEffect = 'copy'
-          outlineDrop(assetDrop(e))
+          outlineDrop({ ...assetDrop(e), saved })
         }}
         onDragLeave={(e) => {
           if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget))
@@ -1124,6 +1128,12 @@ export function Stage({
         }}
         onDrop={(e) => {
           outlineDrop(undefined)
+          const saved = draggingElement(e.dataTransfer)
+          if (!preview && saved && saved.id === e.dataTransfer.getData(elementMime)) {
+            e.preventDefault()
+            t.place(saved, assetDrop(e).at)
+            return
+          }
           const kind = assetKind(e.dataTransfer.getData(assetMime))
           if (!kind || kind === 'image' || preview) return
           e.preventDefault()
@@ -1161,7 +1171,14 @@ export function Stage({
         )}
         {drop && (
           <div className="asset-target">
-            {drop.plan ? (
+            {drop.saved ? (
+              <div
+                className="personal-preview"
+                style={{ left: drop.x, top: drop.y, width: drop.saved.width * z, height: drop.saved.height * z }}
+              >
+                <ElementPreview blob={drop.saved.preview} />
+              </div>
+            ) : drop.plan ? (
               <svg width={w} height={h} className="gizmo">
                 <PieceDrop plan={drop.plan} z={z} width={w} at={drop} />
               </svg>

@@ -1,3 +1,4 @@
+import type { PanelMemory } from './panel-memory'
 import { TrajectoryControls } from './TrajectoryControls'
 import type { TrajectoryMark } from '../src/trajectory-types'
 import { ArtboardOptions, type FitPage } from './Artboard'
@@ -1070,6 +1071,7 @@ function Controls({
   )
 }
 export function Inspector({
+  memory,
   fitPage,
   doc,
   id,
@@ -1080,15 +1082,20 @@ export function Inspector({
   drawWire,
   selectPart,
 }: PartActions & {
+  memory: PanelMemory
   doc: Document
   id: string
   update: Update
   action: (cmd: string) => void
 }) {
-  const [dataTab, set] = useState(false)
+  const [dataTab, set] = useState(() =>
+    !!memory.data?.active && memory.data.id === id && memory.data.focus === focusPart,
+  )
   useLayoutEffect(() => {
-    if (focusPart) set(false)
-  }, [id, focusPart])
+    const changed = memory.data?.id !== id || memory.data.focus !== focusPart
+    if (focusPart && changed) set(false)
+    memory.data = { id, focus: focusPart, active: dataTab }
+  }, [id, focusPart, dataTab, memory])
   const m = node(doc, id)
   if(!focusPart&&m.type==='drawingGuide'&&m.annotations?.length===1&&!m.guides?.length&&!m.angles?.length&&!m.formula)focusPart='annotation:0'
   const science=scienceKind(m.type)&&!dataTab?m as ScienceMark:undefined

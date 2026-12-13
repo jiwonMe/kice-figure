@@ -1,3 +1,4 @@
+import { localFigures, unique } from './local-figures'
 import { useEffect, useRef, useState } from 'react'
 import type { Document } from './model'
 import type { Reference } from './Reference'
@@ -18,44 +19,7 @@ type Entry = {
 export type Draft = Entry & { doc: Document; hidden: string[]; reference?: Reference }
 export type DraftInfo = Entry
 export type DraftStatus = 'empty' | 'writing' | 'saved' | 'failure' | 'fork' | 'downloaded'
-const unique = () => Array.from(crypto.getRandomValues(new Uint32Array(4)), (a) => a.toString(36)).join('-')
-const connect = () =>
-  new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open('kice-figure-drafts', 1)
-    request.onupgradeneeded = () => {
-      const db = request.result
-      db.createObjectStore('recents', { keyPath: 'id' })
-      db.createObjectStore('figures')
-    }
-    request.onerror = () => reject(request.error)
-    request.onblocked = () => reject(new Error('다른 탭에서 저장소를 사용 중입니다.'))
-    request.onsuccess = () => resolve(request.result)
-  })
-
-// A small index keeps the recent-files picker from reading whole figures.
-// Versions and the document always change together in one transaction.
-async function transaction<T>(
-  write: boolean,
-  run: (index: IDBObjectStore, figures: IDBObjectStore, done: (value: T) => void) => void,
-) {
-  const db = await connect()
-  try {
-    return await new Promise<T>((resolve, reject) => {
-      const tx = db.transaction(['recents', 'figures'], write ? 'readwrite' : 'readonly')
-      let result: T
-      tx.onabort = () => reject(tx.error ?? new Error('저장소에 접근할 수 없습니다.'))
-      tx.oncomplete = () => resolve(result)
-      try {
-        run(tx.objectStore('recents'), tx.objectStore('figures'), (value) => (result = value))
-      } catch (error) {
-        tx.abort()
-        reject(error)
-      }
-    })
-  } finally {
-    db.close()
-  }
-}
+const transaction = localFigures('kice-figure-drafts')
 export function recentFiles() {
   return transaction<Entry[]>(false, (index, _, done) => {
     const req = index.getAll()

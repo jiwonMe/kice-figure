@@ -2,6 +2,96 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async savedElements({page, json, wait, shot, insert, fresh}) {
+    const press = async (k) => {
+      await page.keyboard.press(k);
+      await wait(220);
+    };
+    const button = (name) => page.getByRole("button", {name, exact: true});
+    const field = page.getByRole("textbox", {name: "요소 이름"});
+    const art = () => page.locator(".board");
+    const row = (id) => page.locator('.layer[data-layer-id="' + id + '"] .name');
+    const mine = (name) => page.locator(".element-shelf [data-asset]").filter({hasText: name}).first();
+    const save = async (name) => {
+      await field.fill(name);
+      await page.locator(".element-image img").waitFor();
+      await wait(280);
+      await shot("store-" + (name === "마찰 모형" ? "group" : "science"));
+      await page.locator(".element-form").getByRole("button", {name: "저장", exact: true}).click();
+      await mine(name).waitFor();
+    };
+    await insert("rect");
+    await insert("text");
+    await press("Control+a");
+    await row(0).click({button: "right"});
+    await page.getByRole("menuitem", {name: /내 요소에 저장/}).click();
+    await save("마찰 모형");
+    assert.equal((await json()).marks.length, 2);
+    await page.locator(".asset-search input").fill("공의 궤적");
+    await page.keyboard.press("Tab");
+    await press("Control+Alt+t");
+    await button("에셋").click();
+    await mine("마찰 모형").dragTo(art(), {targetPosition: {x: 193, y: 125}});
+    await wait(420);
+    const result = await json();
+    assert.equal(result.marks.length, 1);
+    assert.equal(result.marks[0].type, "group");
+    assert.equal(result.marks[0].name, "마찰 모형");
+    const box = await page.locator(".drawing [data-layer='0']").first().boundingBox();
+    const board = await art().boundingBox();
+    assert(Math.abs(box.x + box.width / 2 - board.x - 193) < 2);
+    assert(Math.abs(box.y + box.height / 2 - board.y - 125) < 2);
+    assert.deepEqual(
+      result.marks[0].marks.map((m) => m.type),
+      ["rect", "text"],
+    );
+    await shot("element-placed");
+    await press("Control+Shift+g");
+    assert.equal((await json()).marks.length, 2);
+    await press("Control+z");
+    await press("Control+z");
+    assert(!(await json()).marks?.length);
+    await button("레이어").click();
+    await insert("trajectory");
+    await press("Control+Alt+k");
+    await save("공의 궤적");
+    await shot("element-shelf");
+    await press("Alt+1");
+    assert.equal(await page.locator(".asset-search input").inputValue(), "공의 궤적");
+    await mine("공의 궤적").click();
+    await wait(250);
+    const saved = (await json()).marks.at(-1);
+    assert.equal(saved.type, "trajectory");
+    assert.equal(saved.name, "공의 궤적");
+    assert.equal(saved.points.length, 3);
+    await fresh();
+    await press("i");
+    await page.locator(".insert-dialog input").fill("공의 궤적");
+    await page.locator(".insert-list button").filter({hasText: "공의 궤적"}).waitFor();
+    await press("Enter");
+    assert.equal((await json()).marks[0].type, "trajectory");
+    await button("에셋").click();
+    await mine("마찰 모형").click({button: "right"});
+    await field.fill("힘 모형");
+    await button("변경 저장").click();
+    await mine("힘 모형").waitFor();
+    await page.locator(".asset-search input").fill("힘 모형");
+    assert.equal(await page.locator(".asset-list [data-asset]").count(), 1);
+    await button("힘 모형 관리").click();
+    const event = page.waitForEvent("download");
+    await button("JSON 받기").click();
+    const dl = await event;
+    assert.equal(dl.suggestedFilename(), "힘 모형.figure.json");
+    const exported = JSON.parse(await readFile(await dl.path(), "utf8"));
+    assert.equal(exported.marks[0].marks.length, 2);
+    assert.equal(exported.marks[0].name, "힘 모형");
+    await button("요소 삭제").click();
+    await page.locator(".element-form").getByRole("button", {name: "삭제", exact: true}).click();
+    await page.locator(".element-form").waitFor({state: "hidden"});
+    await wait();
+    assert.equal(await mine("힘 모형").count(), 0);
+    assert.equal((await json()).marks.length, 1);
+  },
   async copyDrag({page, wait, json, shot}) {
     const b = await page.locator(".drawing>svg").boundingBox();
     const z = b.width / 660;

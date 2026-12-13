@@ -1,3 +1,7 @@
+import type { PanelMemory } from './panel-memory'
+import { ElementForm } from './SavedElements'
+import { loadElement, type PlaceSaved, type SaveRequest } from './saved-elements'
+import { placeElement } from '../src/layer-element'
 import { useDocuments, type DocumentWorkspace, type FileTab, type Frame, blank } from './useDocuments'
 import { DocumentTabs } from './DocumentTabs'
 import { useLocalDrafts, type Draft } from './local-drafts'
@@ -13,7 +17,7 @@ import { X } from 'lucide-react'
 import { FileBar, OutputBar, Rail, ShortcutDialog } from './Workspace'
 import { Button } from './components/ui/button'
 import { Dialog, DialogTitle, DialogDescription, DialogContent } from './components/ui/dialog'
-import { apply, download, markPath, node, parent, type Document, type Tool, type Update } from './model'
+import { apply, download, label, markPath, node, parent, type Document, type Tool, type Update } from './model'
 import { draw, exportSVG, imageMark, type Drawing } from './render'
 import { useSelection } from './useSelection'
 import { MultiInspector, SelectionMenu } from './SelectionTools'
@@ -39,12 +43,15 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const { rows } = desk
   const [file, name] = useState(seed.title),
     [state, set] = useState<Frame>(seed.frame)
+  const panels = useRef<PanelMemory>({ catalog: {} }).current
   const memory = useRef<StageMemory>({ ...seed.view }).current
   const loading = useRef<Promise<Drawing> | undefined>(undefined)
   const [tool, setTool] = useState<Tool>('select'),
     [preview, view] = useState(false)
   const [style, setStyle] = useState(defaults)
   const [inserting, showInsert] = useState(false)
+  const [savingElement, askStore] = useState<SaveRequest>()
+  const [savedElement, showSaved] = useState<string>()
   const [help, showHelp] = useState(false)
   const [clean, hidePanels] = useState(false)
   const [zoomHost, attachZoom] = useState<HTMLDivElement | null>(null)
@@ -308,7 +315,31 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     setTool('select')
     warn('')
   }
+  const placeSaved: PlaceSaved = async (entry, point) => {
+    showInsert(false)
+    if (innerWidth < 760) toggleLeft(false)
+    setTool('select')
+    const current = version.current
+    try {
+      const source = await loadElement(entry)
+      if (current !== version.current) return
+      const result = placeElement(
+        state.doc,
+        source,
+        point ?? { x: state.drawing.width / 2, y: state.drawing.height / 2 },
+      )
+      const id = result.ids[0]
+      void change(result.doc, id, '', state.hidden, undefined, '', { id })
+    } catch (e) {
+      warn(e instanceof Error ? e.message : '요소를 불러오지 못했습니다.')
+    }
+  }
   const selectionTools = useSelection({
+    place: placeSaved,
+    store: (ids) => {
+      const name = ids.length > 1 ? '새 그룹' : label(node(state.doc, ids[0]), Number(ids[0].split('.').at(-1)))
+      askStore({ doc: state.doc, ids, hidden: state.hidden, title: name })
+    },
     copied: desk.clipboard,
     doc: state?.doc ?? blank,
     state: state ?? { id: '' },
@@ -332,7 +363,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   }
   function chooseTool(next: Tool) {
     if (next === 'wire' && state) {
-      const visible = (id: string) => !selectionTools.owner(id) && ![...state.hidden].some((h) => id === h || id.startsWith(h + '.'))
+      const visible = (id: string) =>
+        !selectionTools.owner(id) && ![...state.hidden].some((h) => id === h || id.startsWith(h + '.'))
       if (node(state.doc, state.id)?.type !== 'circuit' || !visible(state.id)) {
         const marks = state.doc.marks ?? []
         const i = marks.findLastIndex((m, i) => m.type === 'circuit' && visible(String(i)))
@@ -520,6 +552,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       browse(false)
       showRecent(undefined)
       showInsert(false)
+      askStore(undefined)
       showHelp(false)
     }
   }, [active])
@@ -617,6 +650,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                   {...state}
                   select={select}
                   tools={selectionTools}
+                  key={savedElement}
+                  memory={panels}
                   tool={tool}
                   draw={(t) => {
                     chooseTool(t)
@@ -704,6 +739,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
               )}
               {!isDrawTool(tool) && !selectionTools.multi && (
                 <Inspector
+                  memory={panels}
                   fitPage={fitContent}
                   {...state}
                   doc={draft?.doc ?? state.doc}
@@ -738,7 +774,20 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         />
       )}
       {help && <ShortcutDialog close={() => showHelp(false)} />}
-      {inserting && <InsertDialog insert={insert} close={() => showInsert(false)} />}
+      {inserting && <InsertDialog insert={insert} place={placeSaved} close={() => showInsert(false)} />}
+      {savingElement && (
+        <ElementForm
+          request={savingElement}
+          close={() => askStore(undefined)}
+          saved={(info) => {
+            panels.assets = true
+            panels.catalog = {}
+            showSaved(info.id)
+            toggleLeft(true)
+            if (innerWidth < 760) toggleRight(false)
+          }}
+        />
+      )}
       {library && (
         <Library
           {...{ rows, open, upload }}

@@ -191,17 +191,17 @@ aside {
 .layer .expander svg {
   width: 13px;
 }
-.visibility {
+.layer :is(.visibility, .lock) {
   width: 21px;
   height: 24px;
   opacity: 0;
   color: #b8c4d1;
 }
-.visibility svg {
+.layer :is(.visibility, .lock) svg {
   width: 14px;
 }
-.layer:is(:hover, .picked) .visibility,
-.visibility.off {
+.layer:is(:hover, .picked) :is(.visibility, .lock),
+.layer :is(.visibility, .lock).off {
   opacity: 1;
 }
 .dim {

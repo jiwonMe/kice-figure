@@ -327,6 +327,7 @@ const shortcuts = [
     ['JSON 내보내기', mod + 'Shift S'],
     ['레이어 끌어 복제', 'Alt 드래그'],
     ['복제 · 직전 간격 반복', mod + 'D'],
+    ['내 요소에 저장', mod + 'Alt K'],
     ['레이어 잠금', mod + 'Shift L'],
     ['모든 잠금 해제', mod + 'Alt Shift L'],
     ['복사 · 붙여넣기', mod + 'C / V'],

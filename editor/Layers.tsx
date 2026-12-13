@@ -1,10 +1,11 @@
+import type { PanelMemory } from './panel-memory'
 import { StartDrawing } from './StartDrawing'
 import type { Tool } from './model'
 import { Assets } from './Insert'
 import type { Insert } from './objects'
 import { addLayer, layerRange, sameParent, type LayerDrop } from '../src/layer-selection'
 import type { SelectionTools } from './useSelection'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import {
   Atom,
   Waypoints,
@@ -169,6 +170,7 @@ export function Layers({
   id,
   select,
   tools,
+  memory,
   hidden,
   toggle,
   library,
@@ -180,6 +182,7 @@ export function Layers({
   doc: Document
   id: string
   tools: SelectionTools
+  memory: PanelMemory
   select: (id: string) => void
   hidden: Set<string>
   toggle: (id: string) => void
@@ -195,9 +198,12 @@ export function Layers({
     moving.current = []
     indicate(undefined)
   }
-  const [assets, switchTab] = useState(false)
-  const [closed, set] = useState(new Set<string>()),
-    [search, find] = useState<string | null>(null)
+  const [assets, switchTab] = useState(!!memory.assets)
+  const [closed, set] = useState(memory.closed ?? new Set<string>()),
+    [search, find] = useState<string | null>(memory.search ?? null)
+  useLayoutEffect(() => {
+    Object.assign(memory, { assets, closed, search })
+  }, [memory, assets, closed, search])
   useEffect(() => {
     set((old) => new Set([...old].filter((k) => k && !id.startsWith(k + '.'))))
   }, [id])
@@ -346,7 +352,7 @@ export function Layers({
           </button>
           {key && (
             <button
-              className={'visibility lock ' + (owner ? 'off' : '')}
+              className={'lock ' + (owner ? 'off' : '')}
               title={lockTitle}
               aria-label={lockTitle}
               onClick={() => tools.toggleLock(key)}
@@ -383,7 +389,12 @@ export function Layers({
         </button>
       </div>
       {assets ? (
-        <Assets insert={insert} />
+        <Assets
+          memory={memory.catalog}
+          insert={insert}
+          place={tools.place}
+          create={id ? () => tools.run('store') : undefined}
+        />
       ) : (
         <>
           <div className="launch">
@@ -395,6 +406,15 @@ export function Layers({
           </div>
           <div className="layer-title">
             레이어
+            {!!id && (
+              <button
+                title="내 요소에 저장 (Ctrl/⌘ Alt K)"
+                aria-label="내 요소에 저장"
+                onClick={() => tools.run('store')}
+              >
+                <Component />
+              </button>
+            )}
             <button title="레이어 검색" onClick={() => find(search === null ? '' : null)}>
               <Search />
             </button>
