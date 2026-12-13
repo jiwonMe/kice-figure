@@ -1,3 +1,5 @@
+import { colorGrips } from './gradient-handles'
+import { contourColors } from '../src/gradient'
 import type { ContourDrawingMark } from '../src/contour-types'
 import { contourLayout } from '../src/contour-geometry'
 import { insertContourPoint, moveContour, transformContour } from '../src/contour-edit'
@@ -73,6 +75,13 @@ export function contourHandles(m: ContourDrawingMark, base: Path) {
           ),
         nudge: (x, y) => patch(value + (x - y) * (radial ? 0.01 : 1)),
       })
+      if (s.colorStops?.length) {
+        const a = radial ? { x: center.x + dx, y: center.y } : { x: center.x - dx, y: center.y - dy }
+        const b = radial ? { x: center.x + rx, y: center.y } : { x: center.x + dx, y: center.y + dy }
+        edges.push(
+          ...colorGrips(contourColors(s), a, b, (stops) => [[[...p, 'colorStops'], stops.slice(1, -1)]], key),
+        )
+      }
     }
     const grips = curveHandles(s.knots, [...p, 'knots'], key, name, { parent: focus })
     nodes.push(...grips.knots)

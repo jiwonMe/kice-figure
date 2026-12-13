@@ -1,3 +1,5 @@
+import type {InkPattern} from "./diagram-pattern.js";
+import type {ColorStop} from "./gradient.js";
 import type {DiagramAnnotation, DiagramPoint} from "./diagram-types.js";
 import type {CurveKnot} from "./cubic.js";
 import type {OffsetLabel} from "./diagram-label.js";
@@ -15,6 +17,9 @@ export interface DrawingContour {
   fill?: string;
   /** Optional gradient from fill to endFill. Positive angles are counterclockwise. */
   endFill?: string;
+  /** Extra stops between fill and endFill, relative to the changing portion of a radial gradient. */
+  colorStops?: ColorStop[];
+  pattern?: InkPattern;
   /** When present, use an elliptical gradient starting at this fraction of the half axes. */
   radialStart?: number;
   /** Follow the outline when the centre can see every point of a closed contour. */

@@ -1,6 +1,91 @@
 import assert from "node:assert/strict";
 
 export default {
+  async surfacePaint({page, get, wait, click, h, drag, shot, pick, fresh}) {
+    const button = (name) => page.getByRole("button", {name, exact: true});
+    const box = await page.locator(".drawing>svg").boundingBox();
+    const point = (x, y) => page.mouse.click(box.x + x, box.y + y);
+    const fill = async () => (await get()).encode.update.fill.value;
+    await page.keyboard.press("r");
+    await page.mouse.move(box.x + 128, box.y + 104);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 464, box.y + 295, {steps: 4});
+    await page.mouse.up();
+    await wait();
+    await button("선형").click();
+    await wait();
+    assert.equal((await fill()).gradient, "linear");
+    await page.locator(".gradient-rail").click({position: {x: 90, y: 8}});
+    await wait();
+    assert.equal((await fill()).stops.length, 3);
+    const text = page.getByRole("textbox", {name: "선택한 색", exact: true});
+    await text.fill("AC7600");
+    await text.press("Enter");
+    await wait();
+    assert.equal((await fill()).stops[1].color, "#ac7600");
+    const stop = page.getByRole("slider", {name: "색상점 2", exact: true});
+    await page.keyboard.down("Shift");
+    await drag(stop, 58, 0);
+    await page.keyboard.up("Shift");
+    const off = (await fill()).stops[1].offset;
+    assert.equal(off * 10, Math.round(off * 10));
+    await drag(h("색상점 2 위치"), -51, 0);
+    assert((await fill()).stops[1].offset < off - 0.08);
+    await drag(h("그라데이션 끝"), -21, -67);
+    assert((await fill()).y2 < 0.3);
+    await stop.click({button: "right"});
+    await wait();
+    assert.equal((await fill()).stops.length, 2);
+    await button("금속 명암").click();
+    await wait();
+    const metal = await fill();
+    assert(metal.stops.length >= 6);
+    await button("색상 순서 뒤집기").click();
+    await wait();
+    assert.equal((await fill()).stops[0].color, metal.stops.at(-1).color);
+    await shot("metal-ramp");
+    await button("구형 명암").click();
+    await wait();
+    await drag(h("명암 반경"), -31, 0);
+    assert((await fill()).r2 < 0.51);
+    await fresh();
+    await page.keyboard.press("p");
+    for (const [x, y] of [
+      [105, 230],
+      [235, 75],
+      [402, 113],
+      [440, 217],
+      [281, 296],
+      [105, 230],
+    ])
+      await point(x, y);
+    await wait();
+    await button("그라데이션 추가").click();
+    await wait();
+    await button("유리 명암").click();
+    await wait();
+    assert.equal((await get()).shapes[0].colorStops.length, 4);
+    await drag(h("색상점 3 위치"), 36, 0);
+    assert((await get()).shapes[0].colorStops[1].offset > 0.28);
+    await shot("contour-glass");
+    await click("윤곽 편집");
+    await pick("무늬", "grain");
+    await click("무늬 새로 섞기");
+    await wait();
+    assert.equal((await get()).shapes[0].pattern.seed, 18);
+    await shot("contour-grain");
+    await pick("무늬", "fibers");
+    assert.equal((await get()).shapes[0].pattern.kind, "fibers");
+    assert.equal(await page.locator(".page-overflow").count(),0);
+    assert(await page.locator(".drawing g[clip-path] .mark-path path").count());
+    await shot("contour-fibers");
+    await click("그라데이션 편집");
+    await click("그라데이션 삭제");
+    await wait();
+    const final = (await get()).shapes[0];
+    assert.equal(final.colorStops, undefined);
+    assert.equal(final.pattern.kind, "fibers");
+  },
   async tree({page, wait, click, shot, attr, json, open, insert, handle, tap, drag}) {
     await insert("가계도");
     assert.equal((await json()).marks[0].members.length, 5);

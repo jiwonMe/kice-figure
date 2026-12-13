@@ -1,3 +1,7 @@
+import { GradientEditor } from './GradientEditor'
+import { PaintField } from './PaintField'
+import { PatternFields } from './PatternFields'
+import { contourColors, setContourColors } from '../src/gradient'
 import { Toggle } from 'dialkit'
 import { Copy, Plus, Trash2 } from 'lucide-react'
 import type { ContourDrawingMark } from '../src/contour-types'
@@ -112,7 +116,15 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
         label={name}
         value={value}
         options={options}
-        change={(v) => (v ? set([...p, field], v) : clear([...p, field]))}
+        change={(v) => {
+          if (v) return set([...p, field], v)
+          if ((field === 'fill' || field === 'endFill') && s.endFill) {
+            const next = removeContourPart(m, 'gradient:' + s.id)
+            if (field === 'fill') delete next.shapes[i].fill
+            return selectPart(focus, next)
+          }
+          clear([...p, field])
+        }}
       />
     )
   }
@@ -171,8 +183,10 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
               )}
             </>
           )}
-          {color('시작 색', 'fill')}
-          {color('끝 색', 'endFill')}
+          <GradientEditor
+            value={contourColors(s)}
+            change={(stops, merge) => update([[[...base, ...p], setContourColors(s, stops)]], merge)}
+          />
           {s.radialStart !== undefined
             ? num([...p, 'radialStart'], '가운데 색 범위', 0.5, 0, 1, 0.001)
             : num([...p, 'angle'], '그라데이션 각도 °', -90, -360, 360)}
@@ -272,7 +286,40 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
             onChange={(v) => (v ? set([...p, 'dash'], [5, 3]) : clear([...p, 'dash']))}
           />
           {color('채우기', 'fill')}
+          {s.fill && (
+            <PaintField
+              name="면 색상"
+              value={s.fill}
+              change={(fill, merge) => update([[[...base, ...p, 'fill'], fill]], merge)}
+            />
+          )}
           {s.fill && color('그라데이션 끝', 'endFill')}
+          {s.closed && (
+            <PatternFields
+              fields={fields}
+              path={[...p, 'pattern']}
+              value={s.pattern}
+              radius={Math.hypot(width, height) / 2}
+            />
+          )}
+          {s.closed && (!s.fill || !s.endFill) && (
+            <div className="science-row">
+              <button
+                onClick={() =>
+                  selectPart('gradient:' + s.id, {
+                    ...m,
+                    shapes: m.shapes.map((v, j) =>
+                      i === j
+                        ? { ...v, fill: v.fill ?? '#ffffff', endFill: v.endFill ?? '#777777', angle: v.angle ?? 0 }
+                        : v,
+                    ),
+                  })
+                }
+              >
+                그라데이션 추가
+              </button>
+            </div>
+          )}
           {s.fill && s.endFill && (
             <div className="science-row">
               <button onClick={() => selectPart('gradient:' + s.id)}>그라데이션 편집</button>

@@ -22,6 +22,7 @@ import { layerMotion, snapLayerMotion } from '../src/layer-geometry'
 import {
   HoverOverlay,
   layerBounds,
+  measureClippedArt,
   marquee,
   partMarquee,
   pickLayer,
@@ -351,13 +352,16 @@ export function Stage({
   useLayoutEffect(() => {
     if (mapDraft) liveMap?.show(node(mapDraft.doc, id) as MapMark, mapDraft.moveOnly)
     else liveMap?.clear()
-    const measure = () => {
-      if (!mapDraft) {
-        t.bounds.current = layerBounds(doc, svg, z)
-        if (bulk) t.readBounds(t.bounds.current)
-      }
-      show(bulk ? { handles: [], boxes: [] } : gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z, mapDraft?.source))
-    }
+    const measure = () =>
+      measureClippedArt(svg, () => {
+        if (!mapDraft) {
+          t.bounds.current = layerBounds(doc, svg, z)
+          if (bulk) t.readBounds(t.bounds.current)
+        }
+        show(
+          bulk ? { handles: [], boxes: [] } : gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z, mapDraft?.source),
+        )
+      })
     measure()
     document.fonts.addEventListener('loadingdone', measure)
     return () => document.fonts.removeEventListener('loadingdone', measure)

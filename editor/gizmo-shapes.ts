@@ -249,6 +249,7 @@ export type WindShape =
  | {kind:'windSite';radius:number;dx:number;dy:number}
  | {kind:'windScale';length:number;scale:number;tip:boolean}
 export type PrimitiveShape =
+ | {kind:'colorGrip';mode:'point'|'start'|'end'|'radius';value:number;dx:number;dy:number;rx?:number;ry?:number;color:string}
  | {kind:'resizeSide';sx:number;sy:number;w:number;h:number;page?:boolean}
  | {kind:'lineEnd';dx:number;dy:number;angle:number;length:number}
  | {kind:'fillet';radius:number;offset:number}

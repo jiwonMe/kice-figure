@@ -262,6 +262,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'lineEnd':
     case 'fillet':
     case 'fontScale':
+    case 'colorGrip':
     case 'lightSource':
     case 'dashPhase':
     case 'symbolRadius':return <PrimitiveGrip {...{shape,z}}/>
@@ -714,6 +715,7 @@ function hint(shape:GizmoShape, label:string) {
     case 'lineEnd':return label+' · Shift 45° 단위'
     case 'fillet':return label+' · 안쪽으로 드래그'
     case 'fontScale':return label+' · Shift 정수 단위'
+    case 'colorGrip':return label+(shape.mode==='point'||shape.mode==='radius'?' · Shift로 10%씩 조절':' · Shift로 15°씩 회전')
     case 'lightSource':return label+' · 밝은 부분을 드래그하세요'
     case 'dashPhase':return label+' · 선을 따라 패턴 이동'
     case 'symbolRadius':return label+' · 중심에서 크기 변경'
@@ -966,6 +968,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'lineEnd':return formatSize(s.length)+' · '+formatSize(s.angle)+'°'
     case 'fillet':return 'R '+formatSize(s.radius)
     case 'fontScale':return formatSize(s.size)
+    case 'colorGrip':return (s.mode==='point'||s.mode==='radius')?formatSize(s.value*100)+'%':formatSize(-s.value)+'°'
     case 'lightSource':return Math.round(s.px*100)+'% · '+Math.round(s.py*100)+'%'
     case 'dashPhase':return formatSize(s.phase)
     case 'symbolRadius':return formatSize(2*s.rx)+' × '+formatSize(2*s.ry)

@@ -30,6 +30,7 @@ export function removeContourPart(m: ContourDrawingMark, key: string) {
     s = next.shapes[i];
   if (kind === "gradient") {
     delete s.endFill;
+    delete s.colorStops;
     delete s.radialStart;
     delete s.followContour;
   } else if (kind === "shapes" && m.shapes.length > 1) next.shapes.splice(i, 1);

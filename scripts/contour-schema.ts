@@ -1,5 +1,6 @@
 import {
   annotations,
+  inkPattern,
   base,
   flag,
   fraction,
@@ -24,6 +25,8 @@ const shape = object(
     dash: list(positive, 1),
     fill: id,
     endFill: id,
+    colorStops: list(object({offset: fraction, color: id}, ["offset", "color"]), 1),
+    pattern: inkPattern,
     radialStart: fraction,
     followContour: flag,
     angle: number,

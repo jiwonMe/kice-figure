@@ -1,3 +1,5 @@
+import {contourColors, radialColors, sampleGradient, type ColorStop} from "./gradient.js";
+import {inkPattern} from "./diagram-pattern.js";
 import type {LinearGradient, RadialGradient} from "vega";
 import type {ContourDrawingMark} from "./contour-types.js";
 import {curvePath} from "./cubic.js";
@@ -5,7 +7,7 @@ import {contourLayout} from "./contour-geometry.js";
 import {DiagramPainter} from "./diagram.js";
 import {offsetLabel} from "./diagram-label.js";
 
-function gradient(fill: string, end: string, angle = -90, radialStart?: number): LinearGradient | RadialGradient {
+function gradient(stops: ColorStop[], angle = -90, radialStart?: number): LinearGradient | RadialGradient {
   if (radialStart !== undefined)
     return {
       gradient: "radial",
@@ -15,11 +17,7 @@ function gradient(fill: string, end: string, angle = -90, radialStart?: number):
       x2: 0.5,
       y2: 0.5,
       r2: 0.5,
-      stops: [
-        {offset: 0, color: fill},
-        {offset: radialStart, color: fill},
-        {offset: 1, color: end},
-      ],
+      stops: radialColors(stops, radialStart),
     };
   const a = (angle * Math.PI) / 180,
     dx = Math.cos(a) * 0.5,
@@ -30,16 +28,17 @@ function gradient(fill: string, end: string, angle = -90, radialStart?: number):
     y1: 0.5 - dy,
     x2: 0.5 + dx,
     y2: 0.5 + dy,
-    stops: [
-      {offset: 0, color: fill},
-      {offset: 1, color: end},
-    ],
+    stops,
   };
 }
 export function contourDrawing(m: ContourDrawingMark) {
   const {shapes, fs} = contourLayout(m),
     p = new DiagramPainter(m.strokeWidth ?? 1.1);
   for (const {shape: s, d, center, follows, width, height} of shapes) {
+    const stops = contourColors(s);
+    const pattern = (target: DiagramPainter) => {
+      if (s.pattern) inkPattern(target, d, s.pattern, center, Math.hypot(width, height) / 2);
+    };
     if (follows && s.fill && s.endFill && s.radialStart !== undefined) {
       const painter = new DiagramPainter(p.strokeWidth);
       painter.path(d, 0, s.endFill);
@@ -54,16 +53,27 @@ export function contourDrawing(m: ContourDrawingMark) {
           in: q.in && {x: q.in.x * k, y: q.in.y * k},
           out: q.out && {x: q.out.x * k, y: q.out.y * k},
         }));
-        painter.path(curvePath(loop) + "Z", 0, s.fill, "black", undefined, undefined, 1 / (steps - i + 1));
+        if (s.colorStops?.length) painter.path(curvePath(loop) + "Z", 0, sampleGradient(stops, 1 - i / steps));
+        else painter.path(curvePath(loop) + "Z", 0, s.fill, "black", undefined, undefined, 1 / (steps - i + 1));
       }
+      pattern(painter);
       painter.path(d, s.strokeWidth ?? p.strokeWidth, undefined, s.stroke ?? "black", "round", s.dash);
       const group = painter.group({x: 0, y: 0});
       if (s.opacity !== undefined) group.encode!.update!.opacity = {value: s.opacity};
       p.marks.push(group);
       continue;
     }
-    const fill = s.fill && s.endFill ? gradient(s.fill, s.endFill, s.angle, s.radialStart) : s.fill;
-    p.path(d, s.strokeWidth ?? p.strokeWidth, fill, s.stroke ?? "black", "round", s.dash, s.opacity);
+    const fill = s.fill && s.endFill ? gradient(stops, s.angle, s.radialStart) : s.fill;
+    if (s.pattern) {
+      const painter = new DiagramPainter(p.strokeWidth);
+      if (fill) painter.path(d, 0, fill);
+      pattern(painter);
+      if ((s.strokeWidth ?? p.strokeWidth) > 0)
+        painter.path(d, s.strokeWidth ?? p.strokeWidth, undefined, s.stroke ?? "black", "round", s.dash);
+      const group = painter.group({x: 0, y: 0});
+      if (s.opacity !== undefined) group.encode!.update!.opacity = {value: s.opacity};
+      p.marks.push(group);
+    } else p.path(d, s.strokeWidth ?? p.strokeWidth, fill, s.stroke ?? "black", "round", s.dash, s.opacity);
   }
   for (const {shape, center} of shapes) offsetLabel(p, shape.label, center, fs);
   p.annotate(m.annotations);

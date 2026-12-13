@@ -1,0 +1,118 @@
+.color-ramp {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 2px 0 4px;
+}
+.color-ramp .gradient-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.gradient-actions b {
+  margin-right: auto;
+  font-size: 11px;
+  color: #cfcfcf;
+  font-weight: 500;
+}
+.gradient-actions button {
+  width: 25px;
+  height: 25px;
+  border-radius: 5px;
+  color: #d7d7d7;
+}
+.gradient-actions button:disabled {
+  opacity: 0.35;
+}
+.gradient-actions svg {
+  width: 14px;
+  height: 14px;
+}
+.gradient-rail {
+  position: relative;
+  cursor: copy;
+  margin: 0 9px 15px;
+  height: 21px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #0002;
+}
+.color-ramp .stop-marker {
+  display: block;
+  position: absolute;
+  top: 100%;
+  transform: translate(-50%, -3px);
+  min-width: 0;
+  width: 13px;
+  height: 16px;
+  border: 2px solid #fff;
+  padding: 0;
+  cursor: ew-resize;
+  border-radius: 5px;
+  box-shadow:
+    0 0 0 1px #0006,
+    0 2px 4px #0003;
+  touch-action: none;
+}
+.color-ramp .stop-marker[aria-readonly='true'] {
+  cursor: pointer;
+}
+.color-ramp .stop-marker[data-picked='true'],
+.color-ramp .stop-marker:focus-visible {
+  box-shadow: 0 0 0 2px #0d99ff;
+  z-index: 2;
+  outline: none;
+}
+.color-ramp .stop-marker:hover {
+  z-index: 3;
+}
+.gradient-fields {
+  display: grid;
+  gap: 4px;
+}
+.finish-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+}
+.finish-presets button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  font-size: 10px;
+  color: #ddd;
+  background: #373737;
+  border-radius: 5px;
+}
+.finish-presets i {
+  height: 14px;
+  width: 100%;
+  border-radius: 2px;
+}
+.color-ramp :is(.finish-presets, .gradient-actions) button:hover {
+  background: #ffffff19;
+}
+.fill-sample.linear {
+  background: linear-gradient(90deg, #fff, #666);
+}
+.format-group.fill-kinds button {
+  padding: 0 4px;
+  gap: 4px;
+  font-size: 11px;
+}
+.gradient-direction {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+.gradient-direction button {
+  height: 27px;
+  border-radius: 5px;
+  font-size: 11px;
+  background: #383838;
+  padding: 0 3px;
+}
+.gradient-direction button:hover {
+  background: #474747;
+}

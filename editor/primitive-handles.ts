@@ -1,3 +1,4 @@
+import { paintGrips } from './gradient-handles'
 import { resizeBounds, constrainLine } from '../src/shape-transform'
 import type { Handle, Box, Drag } from './gizmo'
 import { round, type Change, type Path, type RecordNode } from './model'
@@ -57,6 +58,12 @@ export function primitiveHandles(m: RecordNode, p: Path, box: Box, ox: number, o
   const numeric = (...ks: string[]) => ks.every((k) => literal(enc, k))
   function appearance(handles: Handle[], b: Box, axis?: { dx: number; dy: number }) {
     const fill = enc.fill?.value
+    if (
+      (fill?.gradient === 'radial' || fill?.gradient === 'linear') &&
+      enc.fillOpacity?.value !== 0 &&
+      Math.max(b.w, b.h) * z >= 55
+    )
+      handles.push(...paintGrips(fill, b, channel('fill'), z))
     if (fill?.gradient === 'radial' && enc.fillOpacity?.value !== 0 && Math.min(b.w, b.h) * z >= 55) {
       const px = fill.x1 ?? 0.5,
         py = fill.y1 ?? 0.5

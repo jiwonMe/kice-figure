@@ -6,6 +6,36 @@ import type { Handle } from './gizmo'
 import { Badge, formatSize } from './GripPrimitives'
 import { gripBox, pickHandle, resolveParts, type PartPick } from './selection'
 
+// Browser getBBox() includes invisible texture strokes beyond a clip path.
+// Use the path used for clipping while measuring the scene, never in exports.
+export function measureClippedArt(svg: SVGSVGElement, measure: () => void) {
+  const restore: Array<() => void> = []
+  try {
+    for (const group of svg.querySelectorAll<SVGGElement>('g.mark-group[clip-path]')) {
+      const id = /^url\(#([^)]+)\)$/.exec(group.getAttribute('clip-path') ?? '')?.[1]
+      const clip = id && svg.getElementById(id)
+      if (
+        !clip ||
+        clip.localName !== 'clipPath' ||
+        clip.childElementCount !== 1 ||
+        group.hasAttribute('data-layer') ||
+        group.querySelector('[data-layer]')
+      )
+        continue
+      const shape = clip.firstElementChild
+      if (shape?.localName !== 'path' || !group.querySelector(':scope > g > g > g.mark-path')) continue
+      const copy = shape.cloneNode(false) as SVGPathElement
+      const transform = group.getAttribute('transform')
+      if (transform) copy.setAttribute('transform', transform)
+      group.replaceWith(copy)
+      restore.push(() => copy.replaceWith(group))
+    }
+    measure()
+  } finally {
+    for (const fn of restore.reverse()) fn()
+  }
+}
+
 /** Read each rendered layer once, even when it lowered to several Vega marks. */
 export function layerBounds(doc: Document, svg: SVGSVGElement, z: number): LayerBounds {
   const base = svg.getBoundingClientRect(),

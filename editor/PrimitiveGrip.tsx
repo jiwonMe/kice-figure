@@ -60,6 +60,25 @@ export function PrimitiveGrip({ shape: s, z }: { shape: PrimitiveShape; z: numbe
           <path className="part-line" d="M-3.5,-2V-4H3.5V-2M0,-4V4M-2.5,4H2.5" />
         </g>
       )
+    case 'colorGrip': {
+      const r = s.mode === 'point' ? 4 : 6
+      return (
+        <g>
+          {s.mode === 'radius' && (
+            <ellipse className="part-guide" cx={-(s.rx ?? 0) * z} rx={(s.rx ?? 0) * z} ry={(s.ry ?? 0) * z} />
+          )}
+          {(s.mode === 'start' || s.mode === 'radius') && (
+            <g pointerEvents="none">
+              <line x2={s.dx * z} y2={s.dy * z} stroke="white" strokeWidth={3} />
+              <line x2={s.dx * z} y2={s.dy * z} stroke="currentColor" />
+            </g>
+          )}
+          <circle className="handle-target" r={r + 4} />
+          <circle r={r + 1.5} fill="white" stroke="currentColor" strokeWidth={1.5} />
+          <circle r={r - 1} fill={s.color} stroke="#0002" />
+        </g>
+      )
+    }
     case 'lightSource':
       return (
         <g>

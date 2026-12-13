@@ -1,3 +1,4 @@
+import { GradientEditor } from './GradientEditor'
 import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, type LucideIcon } from 'lucide-react'
 import { type Path, type RecordNode, type Update, round } from './model'
 import { Numeric, Section, InspectorText } from './PropertyControls'
@@ -69,7 +70,7 @@ export function fixedPrimitive(m: RecordNode) {
   if (
     enc.fill &&
     typeof enc.fill.value !== 'string' &&
-    !(enc.fill.value?.gradient === 'radial' && enc.fill.value.stops?.length === 2)
+    !(['linear', 'radial'].includes(enc.fill.value?.gradient) && enc.fill.value.stops?.length >= 2)
   )
     return false
   return !enc.stroke || typeof enc.stroke.value === 'string'
@@ -127,27 +128,41 @@ export function PrimitiveControls({ mark: m, base, update }: { mark: RecordNode;
   const fill = v('fill', 'transparent')
   const radial = fill?.gradient === 'radial'
   const opacity = v('fillOpacity', 1)
-  const fillMode =
-    opacity === 0 || fill === 'transparent' || fill === 'none' ? 'none' : radial ? 'radial' : 'solid'
+  const fillMode = opacity === 0 || fill === 'transparent' || fill === 'none' ? 'none' : (fill.gradient ?? 'solid')
   const style = (mode: string) => {
+    if (mode === fillMode) return
+    const colors = fill.stops
     const color =
-      mode === 'radial'
-        ? highlight
-        : mode === 'solid' && (radial || fill === 'transparent' || fill === 'none')
-          ? '#d9d9d9'
-          : fill
+      mode === 'linear'
+        ? {
+            gradient: 'linear',
+            x1: 0,
+            y1: 0.5,
+            x2: 1,
+            y2: 0.5,
+            stops: colors ?? [
+              { offset: 0, color: '#ffffff' },
+              { offset: 1, color: fill === 'transparent' || fill === 'none' ? '#555555' : fill },
+            ],
+          }
+        : mode === 'radial'
+          ? { ...highlight, ...(colors && { stops: colors }) }
+          : mode === 'solid' && (colors || fill === 'transparent' || fill === 'none')
+            ? '#d9d9d9'
+            : fill
     update([
       [key('fill'), color],
       [key('fillOpacity'), mode === 'none' ? 0 : opacity || 1],
     ])
   }
-  const shade = (name: string, i: number) => (
-    <PaintField
-      name={name}
-      value={fill.stops[i].color}
-      change={(color, merge) => update([[[...key('fill'), 'stops', i, 'color'], color]], merge)}
-    />
-  )
+  const direction = (horizontal: boolean) =>
+    set('fill', {
+      ...fill,
+      x1: horizontal ? 0 : 0.5,
+      y1: horizontal ? 0.5 : 0,
+      x2: horizontal ? 1 : 0.5,
+      y2: horizontal ? 0.5 : 1,
+    })
   const face = v('font', 'kice:gothic')
   const align = v('align', 'left')
   const bold = [600, 700, 800, 900, 'bold', 'bolder'].includes(v('fontWeight', 'normal'))
@@ -250,6 +265,7 @@ export function PrimitiveControls({ mark: m, base, update }: { mark: RecordNode;
               [
                 ['none', '없음'],
                 ['solid', '단색'],
+                ['linear', '선형'],
                 ['radial', '구형 명암'],
               ] as const
             ).map(([mode, name]) => (
@@ -259,23 +275,35 @@ export function PrimitiveControls({ mark: m, base, update }: { mark: RecordNode;
               </button>
             ))}
           </div>
-          {radial && fillMode !== 'none' ? (
-            <>
-              {shade('밝은 쪽', 0)}
-              {shade('어두운 쪽', 1)}
-              {(['x1', 'y1'] as const).map((a) => (
-                <Numeric
-                  key={a}
-                  name={a === 'x1' ? '광원 X' : '광원 Y'}
-                  value={fill[a] ?? 0.5}
-                  bounds={unit}
-                  change={(val, merge) => update([[[...key('fill'), a], val]], merge)}
+          {fillMode !== 'none' &&
+            (fill.stops ? (
+              <>
+                <GradientEditor
+                  value={fill.stops}
+                  change={(stops, merge) => set('fill', { ...fill, stops }, merge)}
                 />
-              ))}
-            </>
-          ) : (
-            fillMode !== 'none' && !radial && paint('fill', '채우기', '#d9d9d9')
-          )}
+                {radial ? (
+                  <>
+                    {(['x1', 'y1', 'r2'] as const).map((a) => (
+                      <Numeric
+                        key={a}
+                        name={a === 'x1' ? '광원 X' : a === 'y1' ? '광원 Y' : '명암 반경'}
+                        value={fill[a] ?? 0.5}
+                        bounds={a === 'r2' ? [0.01, 2, 0.01] : unit}
+                        change={(val, merge) => update([[[...key('fill'), a], val]], merge)}
+                      />
+                    ))}
+                  </>
+                ) : (
+                  <div className="gradient-direction">
+                    <button onClick={() => direction(true)}>가로 방향</button>
+                    <button onClick={() => direction(false)}>세로 방향</button>
+                  </div>
+                )}
+              </>
+            ) : (
+              paint('fill', '채우기', '#d9d9d9')
+            ))}
           {fillMode !== 'none' && num('fillOpacity', '채움 불투명도', 1, unit)}
         </Section>
       )}

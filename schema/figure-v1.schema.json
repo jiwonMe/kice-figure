@@ -19058,7 +19058,9 @@
                   "kind": {
                     "enum": [
                       "hatch",
-                      "dots"
+                      "dots",
+                      "grain",
+                      "fibers"
                     ]
                   },
                   "angle": {
@@ -19078,6 +19080,18 @@
                   "color": {
                     "type": "string",
                     "pattern": "\\S"
+                  },
+                  "seed": {
+                    "type": "integer"
+                  },
+                  "length": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "opacity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
                   }
                 },
                 "required": [
@@ -19298,7 +19312,9 @@
                         "kind": {
                           "enum": [
                             "hatch",
-                            "dots"
+                            "dots",
+                            "grain",
+                            "fibers"
                           ]
                         },
                         "angle": {
@@ -19318,6 +19334,18 @@
                         "color": {
                           "type": "string",
                           "pattern": "\\S"
+                        },
+                        "seed": {
+                          "type": "integer"
+                        },
+                        "length": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "opacity": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
                         }
                       },
                       "required": [
@@ -24345,7 +24373,9 @@
                                     "kind": {
                                       "enum": [
                                         "hatch",
-                                        "dots"
+                                        "dots",
+                                        "grain",
+                                        "fibers"
                                       ]
                                     },
                                     "angle": {
@@ -24365,6 +24395,18 @@
                                     "color": {
                                       "type": "string",
                                       "pattern": "\\S"
+                                    },
+                                    "seed": {
+                                      "type": "integer"
+                                    },
+                                    "length": {
+                                      "type": "number",
+                                      "exclusiveMinimum": 0
+                                    },
+                                    "opacity": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
                                     }
                                   },
                                   "required": [
@@ -26451,7 +26493,9 @@
                   "kind": {
                     "enum": [
                       "hatch",
-                      "dots"
+                      "dots",
+                      "grain",
+                      "fibers"
                     ]
                   },
                   "angle": {
@@ -26471,6 +26515,18 @@
                   "color": {
                     "type": "string",
                     "pattern": "\\S"
+                  },
+                  "seed": {
+                    "type": "integer"
+                  },
+                  "length": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "opacity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
                   }
                 },
                 "required": [
@@ -26984,7 +27040,9 @@
                         "kind": {
                           "enum": [
                             "hatch",
-                            "dots"
+                            "dots",
+                            "grain",
+                            "fibers"
                           ]
                         },
                         "angle": {
@@ -27004,6 +27062,18 @@
                         "color": {
                           "type": "string",
                           "pattern": "\\S"
+                        },
+                        "seed": {
+                          "type": "integer"
+                        },
+                        "length": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "opacity": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
                         }
                       },
                       "required": [
@@ -27233,7 +27303,9 @@
                 "kind": {
                   "enum": [
                     "hatch",
-                    "dots"
+                    "dots",
+                    "grain",
+                    "fibers"
                   ]
                 },
                 "angle": {
@@ -27253,6 +27325,18 @@
                 "color": {
                   "type": "string",
                   "pattern": "\\S"
+                },
+                "seed": {
+                  "type": "integer"
+                },
+                "length": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
                 }
               },
               "required": [
@@ -29780,7 +29864,9 @@
                         "kind": {
                           "enum": [
                             "hatch",
-                            "dots"
+                            "dots",
+                            "grain",
+                            "fibers"
                           ]
                         },
                         "angle": {
@@ -29800,6 +29886,18 @@
                         "color": {
                           "type": "string",
                           "pattern": "\\S"
+                        },
+                        "seed": {
+                          "type": "integer"
+                        },
+                        "length": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "opacity": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
                         }
                       },
                       "required": [
@@ -46782,6 +46880,77 @@
               "endFill": {
                 "type": "string",
                 "pattern": "\\S"
+              },
+              "colorStops": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "offset": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "offset",
+                    "color"
+                  ]
+                },
+                "minItems": 1
+              },
+              "pattern": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "hatch",
+                      "dots",
+                      "grain",
+                      "fibers"
+                    ]
+                  },
+                  "angle": {
+                    "type": "number"
+                  },
+                  "spacing": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "size": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "phase": {
+                    "type": "number"
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "seed": {
+                    "type": "integer"
+                  },
+                  "length": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "opacity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "spacing"
+                ]
               },
               "radialStart": {
                 "type": "number",

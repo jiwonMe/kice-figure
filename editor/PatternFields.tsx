@@ -23,10 +23,12 @@ export function PatternFields({
           ['', '없음'],
           ['hatch', '평행선'],
           ['dots', '점'],
+          ['grain', '불규칙한 점'],
+          ['fibers', '섬유'],
         ]}
         change={(kind) =>
           kind
-            ? set(q, { ...v, spacing: Math.max(v?.spacing ?? 7, r / (kind === 'dots' ? 177 : 4090)), kind })
+            ? set(q, { ...v, spacing: Math.max(v?.spacing ?? 7, r / (kind !== 'hatch' ? 177 : 4090)), kind })
             : clear(q)
         }
       />
@@ -36,12 +38,26 @@ export function PatternFields({
             [...q, 'spacing'],
             '간격',
             7,
-            Math.max(0.1, r / (v.kind === 'dots' ? 177 : 4090)),
+            Math.max(0.1, r / (v.kind !== 'hatch' ? 177 : 4090)),
             Math.max(70, r / 177),
           )}
-          {num([...q, 'angle'], '기울기', v.kind === 'dots' ? 0 : 45, -180, 180)}
+          {num([...q, 'angle'], '기울기', v.kind === 'dots' || v.kind === 'grain' ? 0 : 45, -180, 180)}
           {num([...q, 'phase'], '시작 위치', 0, -20, 20)}
-          {num([...q, 'size'], v.kind === 'dots' ? '점 반지름' : '선 굵기', 1, 0.01, 16, 0.05)}
+          {num(
+            [...q, 'size'],
+            v.kind === 'dots' || v.kind === 'grain' ? '점 반지름' : '선 굵기',
+            1,
+            0.01,
+            16,
+            0.05,
+          )}
+          {v.kind === 'fibers' && num([...q, 'length'], '섬유 길이', v.spacing * 2.5, 0.1, 250)}
+          {(v.kind === 'grain' || v.kind === 'fibers') && (
+            <div className="science-row">
+              <button onClick={() => set([...q, 'seed'], (v.seed ?? 17) + 1)}>무늬 새로 섞기</button>
+            </div>
+          )}
+          {num([...q, 'opacity'], '무늬 불투명도', 1, 0, 1, 0.01)}
           {text([...q, 'color'], '무늬 색', 'black')}
         </>
       )}

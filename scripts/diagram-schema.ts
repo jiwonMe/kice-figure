@@ -12,7 +12,7 @@ export const object = (properties: Record<string, unknown>, required: string[] =
 });
 export const position = {x: number, y: number};
 export const inkPattern = object(
-  {kind: {enum: ["hatch", "dots"]}, angle: number, spacing: positive, size: positive, phase: number, color: id},
+  {kind: {enum: ["hatch", "dots","grain","fibers"]}, angle: number, spacing: positive, size: positive, phase: number, color: id,seed:{type:"integer"},length:positive,opacity:fraction},
   ["kind", "spacing"],
 );
 export const label = {
