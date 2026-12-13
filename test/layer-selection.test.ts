@@ -311,3 +311,21 @@ test("locks travel with nested layers, preserve child locks and never reach the 
   assert.equal(layerLocks(setLayerLocks(partial, [...layerLocks(partial)], false)).size, 0);
   assert.throws(() => figure({...rect("bad"), locked: "yes"}));
 });
+
+test("drag copies use a signed two-axis offset across groups and preserve sibling names and visibility", () => {
+  const original = figure(group([rect("body", 42, 12), rect("rim", 80, 31)]), rect("other", 58, 14));
+  const offset = {x: -26.25, y: 8};
+  const move = editLayers(original, ["0.1", "1"], new Set(["0.1"]), "duplicate", offset)!;
+  assert.deepEqual(move.ids, ["0.2", "2"]);
+  assert.deepEqual([...move.hidden], ["0.1", "0.2"]);
+  assert.equal(node(move.doc, "0.2").encode.update.x.value, 53.75);
+  assert.equal(node(move.doc, "0.2").encode.update.y.value, 39);
+  assert.equal(node(move.doc, "2").encode.update.x.value, 31.75);
+  const fragment = layerClipboard(original, ["0.0", "0.1"]);
+  const paste = pasteLayers(original, fragment, "0", offset);
+  assert.equal(node(paste.doc, "0.2").encode.update.x.value, 15.75);
+  assert.equal(node(paste.doc, "0.2").name, "body_2");
+  assert.equal(node(original, "0.0").encode.update.x.value, 42);
+  assertFigureSchema(move.doc);
+  assertFigureSchema(paste.doc);
+});

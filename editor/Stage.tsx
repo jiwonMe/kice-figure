@@ -1,3 +1,4 @@
+import { copyDrag } from './copy-drag'
 import { PathBar } from './PathTools'
 import { planPiece, PieceDrop, type DropPlan } from './PieceDrop'
 import { useTrajectory } from './useTrajectory'
@@ -782,7 +783,19 @@ export function Stage({
     const isPicked = partPress && t.parts.some((p) => p.focus === press?.focus)
     const stepPick = () =>
       partPress && press ? partSelection(id, [pickHandle(press)]) : { id, focusPart: press?.focus }
-    if (bulk && (t.ids.includes(picked) || (el.closest('.multi-active') && !deep && !e.shiftKey))) {
+    const inBatch = bulk && (t.ids.includes(picked) || (!!el.closest('.multi-active') && !deep))
+    // On handles Alt retains its object-specific meaning (symmetric resize,
+    // detach a tangent, move a complete science diagram by a part).
+    if (index === null && e.altKey && (picked || inBatch)) {
+      const ids = inBatch ? t.ids : [picked]
+      if (!layerMotion(doc, ids)) {
+        warn('위치가 데이터에 연결된 레이어는 끌어 복제할 수 없습니다. 복제 메뉴를 사용하세요.')
+        return
+      }
+      gesture.current = { x, y, ...copyDrag(svg, t.bounds.current, ids, z, t, paintSweep, setReadout) }
+      return
+    }
+    if (inBatch && (!e.shiftKey || t.ids.includes(picked))) {
       batchGesture(x, y)
       if ((e.shiftKey || deep) && picked && gesture.current) {
         const g = gesture.current as Gesture,

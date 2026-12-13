@@ -111,6 +111,7 @@ export function useSelection({
   const ids = layerIds(state),
     parts = partIds(state)
   const mark = node(doc, state.id)
+  const lastCopy = useRef<{ doc: Document; ids: string[]; delta: { x: number; y: number } } | undefined>(undefined)
   const penFrom = useRef<PenStart | undefined>(undefined)
   const path =
     ids.length === 1 && mark?.type === 'contourDrawing' && !hiddenLayer(state.id, hidden)
@@ -274,6 +275,21 @@ export function useSelection({
     }
     return true
   }
+  // Repeat a precise drag only on the copies in the same document revision.
+  function duplicate(keys: string[], delta?: { x: number; y: number }) {
+    const repeat = lastCopy.current
+    if (
+      !delta &&
+      repeat?.doc === doc &&
+      keys.length === repeat.ids.length &&
+      keys.every((k, i) => k === repeat.ids[i])
+    )
+      delta = repeat.delta
+    const result = editLayers(doc, keys, hidden, 'duplicate', delta)
+    if (!result) return
+    lastCopy.current = delta && { doc: result.doc, ids: result.ids, delta }
+    save(result.doc, layerSelection(result.doc, result.ids), result.hidden)
+  }
   function perform(cmd: Command) {
     if (cmd === 'clear') return choose([])
     if (cmd === 'parent') return toParent()
@@ -300,6 +316,7 @@ export function useSelection({
       return save(next.doc, layerSelection(next.doc, next.ids), new Set([...hidden, ...next.hidden]))
     }
     if (!ids.length) return
+    if (cmd === 'duplicate') return duplicate(ids)
     if (cmd === 'connect') {
       if (!flow || !canConnect) return
       const { key, next } = appendFlowLink(flow, selectedNodes[0], selectedNodes[1])
@@ -481,6 +498,7 @@ export function useSelection({
     locks,
     owner,
     toggleLock,
+    duplicate,
     menu,
     context,
     close: () => open(undefined),

@@ -2,6 +2,90 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async copyDrag({page, wait, json, shot}) {
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const z = b.width / 660;
+    const p = (x, y) => [b.x + x * z, b.y + y * z];
+    const key = async (k) => {
+      await page.keyboard.press(k);
+      await wait();
+    };
+    const begin = async (x, y, r, t) => {
+      await page.mouse.move(...p(x, y));
+      await page.mouse.down();
+      await page.mouse.move(...p(r, t), {steps: 7});
+      await wait();
+    };
+    const up = async () => {
+      await page.mouse.up();
+      await wait(200);
+    };
+    const down = (k) => page.keyboard.down(k);
+    const lift = (k) => page.keyboard.up(k);
+    const coords = async () =>
+      (await json()).marks.map((m) => ["x", "y"].map((k) => Math.round(m.encode.update[k].value)));
+    await key("r");
+    await begin(83, 54, 160, 133);
+    await up();
+    await down("Alt");
+    await down("Shift");
+    await begin(116, 103, 219, 115);
+    await shot("duplicate-drag");
+    assert.equal(await page.locator("[data-copy-preview]").count(), 1);
+    assert.equal(await page.locator(".drawing [data-layer]").count(), 1);
+    assert.match(await page.locator(".copy-preview text").textContent(), /복제.*103.*0/);
+    await up();
+    await lift("Shift");
+    await lift("Alt");
+    assert.equal(await page.locator("[data-copy-preview]").count(), 0);
+    assert.deepEqual(await coords(), [
+      [83, 54],
+      [186, 54],
+    ]);
+    await key("Control+d");
+    assert.deepEqual(await coords(), [
+      [83, 54],
+      [186, 54],
+      [289, 54],
+    ]);
+    await key("Control+a");
+    await down("Alt");
+    await begin(118, 106, 167, 237);
+    assert.equal(await page.locator("[data-copy-preview]").count(), 3);
+    await key("Escape");
+    await up();
+    assert.equal(await page.locator("[data-copy-preview]").count(), 0);
+    await begin(118, 106, 156, 235);
+    await up();
+    await lift("Alt");
+    assert.deepEqual(await coords(), [
+      [83, 54],
+      [186, 54],
+      [289, 54],
+      [121, 183],
+      [224, 183],
+      [327, 183],
+    ]);
+    assert.equal(await page.locator(".layer.picked").count(), 3);
+    await shot("duplicate-multiple");
+    await key("Control+z");
+    assert.equal((await coords()).length, 3);
+    await key("Control+z");
+    assert.equal((await coords()).length, 2);
+    await key("Escape");
+    await down("Alt");
+    await begin(102, 96, 262, 200);
+    await up();
+    await lift("Alt");
+    assert.deepEqual(await coords(), [
+      [83, 54],
+      [243, 158],
+      [186, 54],
+    ]);
+    await key("ArrowRight");
+    await key("Control+d");
+    assert.deepEqual((await coords())[2], [256, 170]);
+  },
   async lockLayers({page, wait, json, shot}) {
     const b = await page.locator(".drawing>svg").boundingBox();
     const pos = (x, y) => [b.x + x, b.y + y];

@@ -96,7 +96,13 @@ export function pickLayer(doc: Document, picked: string, selected: string[], dee
   return picked
 }
 
-export type Marquee = { rect: LayerBox; ids: string[]; parts?: PartPick[]; boxes?: LayerBox[] }
+export type Marquee = {
+  rect: LayerBox
+  ids: string[]
+  parts?: PartPick[]
+  boxes?: LayerBox[]
+  copy?: { dx: number; dy: number }
+}
 
 export function partMarquee(
   handles: Handle[],
@@ -174,6 +180,20 @@ export function SelectionOverlay({
   limit: number
   draft?: Marquee
 }) {
+  if (draft?.copy) {
+    const { rect, copy } = draft
+    return (
+      <g className="copy-preview">
+        {outline(rect, z, 1.5, 'multi-outline')}
+        <Badge
+          x={(rect.x + rect.w / 2) * z}
+          y={(rect.y + rect.h) * z + 20}
+          limit={limit}
+          text={'복제   X ' + formatSize(copy.dx) + '   Y ' + formatSize(copy.dy)}
+        />
+      </g>
+    )
+  }
   if (draft)
     return (
       <>

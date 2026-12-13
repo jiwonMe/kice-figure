@@ -147,6 +147,13 @@
 .common-field input:focus {
   box-shadow: 0 0 0 1px #0d99ff;
 }
+.drawing [data-copy-preview],
+.drawing [data-copy-preview] * {
+  pointer-events: none !important;
+}
+.stage:has(.copy-preview) {
+  cursor: copy;
+}
 .gizmo .marquee {
   stroke: var(--selection);
   fill: var(--selection);

@@ -95,7 +95,9 @@ function translate(m: Item, x: number, y: number) {
     target[path.at(-1)!] = value;
   }
 }
-function copies(input: Item[], siblings: Item[], offset: number) {
+type Offset = number | {x: number; y: number};
+function copies(input: Item[], siblings: Item[], offset: Offset) {
+  const delta = typeof offset === "number" ? {x: offset, y: offset} : offset;
   const taken = new Set(siblings.map((m) => m.name).filter(Boolean));
   const clones = structuredClone(input),
     renames = new Map<string, string>();
@@ -113,7 +115,7 @@ function copies(input: Item[], siblings: Item[], offset: number) {
     if (m.anchor && renames.has(m.anchor.mark)) m.anchor.mark = renames.get(m.anchor.mark);
     if (Array.isArray(m.targets)) m.targets = m.targets.map((v: string) => renames.get(v) ?? v);
     if (m.target && renames.has(m.target)) m.target = renames.get(m.target);
-    if (offset && canMove) translate(m, offset, offset);
+    if ((delta.x || delta.y) && canMove) translate(m, delta.x, delta.y);
   }
   return clones;
 }
@@ -130,7 +132,7 @@ export function layerClipboard(doc: FigureSpec, ids: string[], hidden: Set<strin
   return {marks, scope: sameParent(ids) ? parent(ids[0]) : "", visibility};
 }
 
-export function pasteLayers(doc: FigureSpec, clip: ReturnType<typeof layerClipboard>, scope: string, offset = 12) {
+export function pasteLayers(doc: FigureSpec, clip: ReturnType<typeof layerClipboard>, scope: string, offset: Offset = 12) {
   const next = structuredClone(doc);
   const root = node(next, scope);
   if (!root || (scope && root.type !== "group")) throw Error("붙여넣을 그룹을 선택하세요.");
@@ -145,7 +147,13 @@ export function pasteLayers(doc: FigureSpec, clip: ReturnType<typeof layerClipbo
 }
 
 /** Edit sibling runs in one pass. Re-index selected and hidden layers by identity after the edit. */
-export function editLayers(source: FigureSpec, ids: string[], hidden: Set<string>, cmd: LayerCommand | LayerDrop) {
+export function editLayers(
+  source: FigureSpec,
+  ids: string[],
+  hidden: Set<string>,
+  cmd: LayerCommand | LayerDrop,
+  offset: Offset = 12,
+) {
   ids = selectLayers(source, ids);
   if (!ids.length || (cmd === "group" && (ids.length < 2 || !sameParent(ids)))) return;
   // A drop changes paint order within one coordinate/data scope. Moving
@@ -174,7 +182,7 @@ export function editLayers(source: FigureSpec, ids: string[], hidden: Set<string
     if (cmd === "delete") {
       next = rest;
     } else if (cmd === "duplicate") {
-      const extra = copies(selected, list, 12);
+      const extra = copies(selected, list, offset);
       next = [...list.slice(0, index + 1), ...extra, ...list.slice(index + 1)];
       // Include invisible descendants as well as each directly hidden item.
       const copyVisibility = (original: Item, clone: Item) => {
