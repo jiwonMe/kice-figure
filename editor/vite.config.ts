@@ -1,5 +1,6 @@
 import { buildImageIndex } from './build-visual-index.ts'
 import { buildCompanion } from '../scripts/chatgpt/bundle.ts'
+import { mapTerms } from '../src/assistant/geography.ts'
 import { figureTerms } from '../src/assistant/references.ts'
 import { assetPreviews } from './assets/asset-previews.ts'
 import { figureFormats } from './science-catalog.ts'
@@ -31,7 +32,7 @@ function library(): Plugin {
   for (const id of names) {
     const doc = JSON.parse(readFileSync(resolve(examples, id + '.figure.json'), 'utf8'))
     const types = figureFormats(doc.marks ?? [])
-    terms.set(id, figureTerms(doc.marks ?? []))
+    terms.set(id, [figureTerms(doc.marks ?? []), mapTerms(doc.marks ?? [])].filter(Boolean).join(' '))
     if (types.length) formats.set(id, types)
   }
   const catalog = rows.map(({ id, file, ...row }: { id: string; file: string }) => {

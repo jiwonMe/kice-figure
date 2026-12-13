@@ -121,6 +121,7 @@ export function Library({
             r.mode,
             r.sub,
             r.evidence,
+            r.terms,
             ...available,
             ...available.map((type) => formats[type]),
           ].join(' '),

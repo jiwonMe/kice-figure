@@ -65,6 +65,7 @@ type GuideOptions = {
   doc: FigureSpec;
   scope: EditScope;
   presets: string[];
+  geography?: {type: string; hint: string; set?: Record<string, unknown>};
   create: PresetFactory;
   task: string;
   focus?: string;
@@ -260,6 +261,7 @@ export function operationGuide(o: GuideOptions) {
     if (line && line.length + size() + 1 < budget) lines.push(line);
   }
   const contract = new Set<string>();
+  if (o.geography) add(o.geography.hint);
   if (!blank) {
     const {types, paths} = currentPaths(o);
     if (paths.length) {
@@ -276,8 +278,13 @@ export function operationGuide(o: GuideOptions) {
     let count = 0;
     for (const key of keys) {
       if (count >= (blank ? 3 : 1)) break;
-      const start: StepChange[] = [{op: "add", path: "/marks/-", value: {preset: key}}];
-      const result = verified(o, start);
+      const set = key === o.geography?.type ? o.geography.set : undefined;
+      const start: StepChange[] = [{op: "add", path: "/marks/-", value: {preset: key, ...(set && {set})}}];
+      let result = verified(o, start);
+      if (!result && set) {
+        start[0] = {op: "add", path: "/marks/-", value: {preset: key}};
+        result = verified(o, start);
+      }
       if (!result) continue;
       const index = doc.marks?.length ?? 0;
       const mark = result.doc.marks?.[index] as RecordNode;

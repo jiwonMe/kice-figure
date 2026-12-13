@@ -1,3 +1,4 @@
+import { mapGuidance } from '../../src/assistant/geography'
 import { operationGuide } from '../../src/assistant/guide'
 import type { EditScope } from '../../src/assistant/patch'
 import type { StageName } from '../../src/assistant/protocol'
@@ -73,7 +74,10 @@ export function guidance(
 ) {
   const existing = !!doc.marks?.length
   const edit = stage === 'review' || !!scope.selected?.length || (existing && directEdit(task))
+  const create = factory(size)
+  const geography = mapGuidance(task, doc, scope, create, edit)
   const primary = [
+    ...(geography ? [geography.type] : []),
     ...relatedPresets(task),
     ...pieces.filter((k) => task.includes(pieceTitle(k)) || task.includes(k)),
     ...requestedTypes(task),
@@ -94,8 +98,9 @@ export function guidance(
     focus,
     bases,
     review: stage === 'review',
-    create: factory(size),
-    presets: candidates.map((kind) => (kind === 'geographic' ? 'worldMap' : kind)),
+    create,
+    geography,
+    presets: candidates.map((kind) => (kind === 'geographic' ? (geography?.type ?? 'worldMap') : kind)),
   })
   return current + (edit ? '' : '\n' + kit)
 }

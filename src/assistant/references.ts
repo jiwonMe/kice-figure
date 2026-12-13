@@ -62,7 +62,19 @@ const aliases = [
   ["pointCloud", "산점도", "산포도", "점분포", "전자구름", "scatter"],
   ["periodChart", "지질시대", "연대표", "시기별"],
   ["table", "표를그려", "표를만들", "표그려", "표만들", "행열", "도표", "비교표", "자료표"],
-  ["geographic", "지도", "행정구역", "세계지도", "한반도"],
+  [
+    "geographic",
+    "지도",
+    "행정구역",
+    "세계지도",
+    "한반도",
+    "시군구",
+    "단계구분도",
+    "위치점도",
+    "등치지역도",
+    "지리기출",
+    "국가별음영",
+  ],
   ["numberLine", "수직선", "구간표시"],
   ["setDiagram", "벤다이어그램", "집합관계"],
   ["drawingGuide", "치수선", "지시선", "용수철", "화살표", "각도표시", "물결선"],
@@ -137,9 +149,13 @@ function details(raw: string) {
         ? "CSAT"
         : undefined;
   const s = q.match(/(물리(?:학)?|화학|생명(?:과학)?|지구(?:과학)?|물|화|생|지)([12])(?=[^0-9]|$)/);
-  const subject = s
-    ? ({물: "물리학", 화: "화학", 생: "생명과학", 지: "지구과학"} as Record<string, string>)[s[1][0]] + s[2]
-    : undefined;
+  const subject =
+    ["한국지리", "세계지리", "동아시아사", "세계사", "정치와법", "사회문화", "윤리와사상", "생활과윤리", "경제"].find(
+      (t) => canon(q).includes(t),
+    ) ??
+    (s
+      ? ({물: "물리학", 화: "화학", 생: "생명과학", 지: "지구과학"} as Record<string, string>)[s[1][0]] + s[2]
+      : undefined);
   return {year, number, exam, subject};
 }
 

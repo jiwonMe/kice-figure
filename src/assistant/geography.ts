@@ -1,0 +1,217 @@
+import type {FigureMark, FigureSpec} from "../types.js";
+import {child, markPath} from "../workspace/figure-path.js";
+import {containsLayer, hiddenLayer} from "../workspace/layer-selection.js";
+import {
+  countries,
+  koreaPlaces,
+  mapPlaces,
+  placeName,
+  provinceNames,
+  type MapObject,
+  type Place,
+} from "../maps/map-places.js";
+import {koreaGroups, areaName} from "../maps/korea-edit.js";
+import {fitWorld, worldViews, rowsOf, formatSequence} from "../maps/map-edit.js";
+import type {KoreaMapMark} from "../maps/korea-map.js";
+import type {EditScope, PresetFactory} from "./patch.js";
+
+const compact = (text: string) => text.normalize("NFKC").replace(/\s+/g, "").toLowerCase();
+const areas = Object.keys(worldViews).sort((a, b) => b.length - a.length);
+type Level = KoreaMapMark["level"];
+type Match = {at: number; end: number; p: Place};
+function mentioned(places: Place[], query: string) {
+  const all: Match[] = [];
+  for (const p of places) {
+    const names = [p.name, ...(p.alias ?? [])];
+    if (p.group && p.name.length >= 3) {
+      names.push(p.name.slice(0, -1));
+      if (p.name.includes("시") && p.name.endsWith("구")) names.push(p.name.split("시").at(-1)!);
+    }
+    for (const term of new Set(names.map(compact))) {
+      if (term.length < 2 || /^[a-z]{2}$/.test(term)) continue;
+      const at = query.indexOf(term);
+      if (at < 0) continue;
+      if (term === "대전" && /^대전(된|체|하|시키)/.test(query.slice(at))) continue;
+      if (term === "한국" && /^한국(지리|지도)/.test(query.slice(at))) continue;
+      if (term === "한국" && query.includes("대한민국")) continue;
+      all.push({at, end: at + term.length, p});
+    }
+  }
+  // Keep the longest spelling first. "경기 광주시" should resolve to the
+  // Gyeonggi city alone. A bare "고성군" must keep both candidates.
+  all.sort((a, b) => b.end - b.at - (a.end - a.at) || a.at - b.at);
+  const results: Match[] = [];
+  for (const m of all) {
+    if (!results.some((p) => p.p.id === m.p.id || ((p.at !== m.at || p.end !== m.end) && p.at < m.end && p.end > m.at)))
+      results.push(m);
+  }
+  return results.sort((a, b) => a.at - b.at);
+}
+function maps(marks: FigureMark[], scope: EditScope = {}, parent = ""): Array<{m: MapObject; path: string}> {
+  return marks.flatMap((m, i) => {
+    const id = child(parent, i);
+    if (m.locked || hiddenLayer(id, scope.hidden ?? new Set())) return [];
+    if (m.type === "group") return maps(m.marks ?? [], scope, id);
+    if (
+      (m.type !== "koreaMap" && m.type !== "worldMap") ||
+      (scope.selected?.length && !scope.selected.some((s) => containsLayer(s, id)))
+    )
+      return [];
+    return [{m, path: "/" + markPath(id).join("/")}];
+  });
+}
+const units = {province: "시도", city: "시군", district: "시군구"};
+export function mapTerms(marks: FigureMark[]) {
+  const terms = new Set<string>();
+  for (const {m} of maps(marks)) {
+    const places = new Map(mapPlaces(m).map((p) => [p.id, p]));
+    if (m.type === "koreaMap") {
+      terms.add("한국지도 한국지리 행정구역");
+      terms.add(units[m.level]);
+      terms.add(areaName(m));
+      for (const code of m.provinces ?? (m.province ? [m.province] : [])) terms.add(provinceNames[code]);
+      if (m.scaleBar) terms.add("축척");
+      if (m.insets?.length) terms.add("삽도");
+    } else {
+      terms.add("세계지도 세계지리");
+      if (m.routes?.length) terms.add("경로");
+      if (m.pins?.length) terms.add("위치점도");
+      if (m.pins?.some((p) => p.area)) terms.add("범위 영역");
+    }
+    if (m.classes) terms.add("단계구분도 범례");
+    for (const r of rowsOf(m)) {
+      const p = places.get(r.id);
+      if (p) terms.add(placeName(p));
+    }
+  }
+  return [...terms].join(" ").slice(0, 270);
+}
+type Result = {type: MapObject["type"]; hint: string; set?: Record<string, unknown>};
+export function mapGuidance(
+  task: string,
+  doc: FigureSpec,
+  scope: EditScope,
+  create: PresetFactory,
+  edit = false,
+): Result | undefined {
+  const query = compact(task);
+  const current = maps(doc.marks ?? [], scope);
+  if (
+    !current.length &&
+    (scope.selected?.length ||
+      !/(지도|위치점도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|경위도|koreamap|worldmap)/.test(query))
+  )
+    return;
+  const selected = current[0]?.m;
+  const existing = edit || scope.selected?.length ? selected : undefined;
+  const view = areas.find((s) => query.includes(compact(s)));
+  const foreign = mentioned(countries, query);
+  const groups = koreaGroups.filter((g) => g.ids.length > 1 && query.includes(g.name));
+  const broad = mentioned(koreaPlaces("province"), query);
+  const local = mentioned(koreaPlaces("city"), query);
+  const ward = mentioned(koreaPlaces("district"), query);
+  const worldwide = !!view || /세계지도|세계지리|세계전도|worldmap|국가별|북한/.test(query);
+  const domestic =
+    !!groups.length ||
+    /한국지도|한국지리|우리나라|남한|시군|행정구역|koreamap/.test(query) ||
+    broad.length + local.length + ward.length > 0;
+  const type =
+    existing?.type ??
+    (worldwide ? "worldMap" : domestic ? "koreaMap" : foreign.length ? "worldMap" : (selected?.type ?? "worldMap"));
+  const level: Level =
+    existing?.type === "koreaMap"
+      ? existing.level
+      : /시군구|자치구|구별지도|일반구/.test(query) || ward.some((a) => a.p.name.endsWith("구"))
+        ? "district"
+        : /시군|시·군|시별|군별|도시별/.test(query) || local.some((a) => a.p.id.length === 5)
+          ? "city"
+          : "province";
+  const scopeIds = groups.length
+    ? [
+        ...new Set([
+          ...groups.flatMap((g) => g.ids),
+          ...broad.map((a) => a.p.id),
+          ...local.map((a) => a.p.id.slice(0, 2)),
+        ]),
+      ].sort()
+    : broad.length === 1 && level !== "province" && local.every((x) => x.p.id.slice(0, 2) === broad[0].p.id)
+      ? [broad[0].p.id]
+      : [];
+  const active = existing
+    ? mapPlaces(existing)
+    : type === "worldMap"
+      ? countries
+      : koreaPlaces(level).filter((p) => !scopeIds.length || scopeIds.includes(p.id.slice(0, 2)));
+  const hits = mentioned(active, query);
+  const unique = hits.filter((a) => !hits.some((b) => a !== b && a.at === b.at));
+  const notes = [
+    type === "koreaMap"
+      ? "한국 행정구역은 koreaMap을 사용한다. level=" +
+        level +
+        " (" +
+        units[level] +
+        "). regions[].id는 해당 단위의 문자열 코드. province와 provinces는 동시에 쓰지 않는다. view 생략 시 자동 맞춤. view는 EPSG:5179의 east,north와 가로 거리 km다. 지명을 픽셀로 그리지 않는다."
+      : "세계지도는 worldMap. countries[].id는 3자리 문자열. pins[]에는 lon,lat,label(빈 문자열 허용)이 필요하다. routes[].from,to는 0부터 세는 핀 인덱스. 경로는 좌표로 계산한다. 현대 경계이므로 과거 영토를 임의로 채우지 않는다.",
+  ];
+  if (hits.length !== unique.length) notes.push("동명 지역은 상위 지명이 확인될 때만 지정한다.");
+  const field = type === "koreaMap" ? "regions" : "countries";
+  const options = new Map(hits.map((q) => [q.p.id, q.p]));
+  for (const r of existing ? rowsOf(existing) : []) {
+    const p = active.find((z) => z.id === r.id);
+    if (p) options.set(p.id, p);
+  }
+  if (!hits.length || active.length <= 28)
+    for (const p of active.slice(0, active.length <= 32 ? 32 : 0)) options.set(p.id, p);
+  if (options.size)
+    notes.push(
+      "이 범위의 유효 코드 " +
+        [...options.values()]
+          .slice(0, 36)
+          .map((p) => JSON.stringify(p.id) + "=" + placeName(p))
+          .join(", "),
+    );
+  if (existing) {
+    const path = current[0].path + "/" + field;
+    const ids = rowsOf(existing).map((r, i) => [i, r.id]);
+    notes.push(
+      "현재 지도 " +
+        path +
+        " 배열의 [인덱스,코드] " +
+        JSON.stringify(ids.slice(0, 42)) +
+        ". 이미 있는 코드는 그 행에서 수정하고, 새 코드는 한 번만 추가한다. 배열이 없으면 배열 자체를 add한다.",
+    );
+  }
+  notes.push(
+    "행별 음영과 기호는 " +
+      field +
+      " 배열에서 fill, label, dx, dy, leader로 제어한다. value는 classes를 정의할 때만 쓴다. breaks는 오름차순이고 colors는 경계 수보다 하나 많다.",
+  );
+  const hint = notes.join("\n");
+  if (existing || edit) return {type, hint};
+  const set: Record<string, unknown> = {};
+  if (type === "koreaMap") {
+    set.level = level;
+    if (scopeIds.length === 1) set.province = scopeIds[0];
+    else if (scopeIds.length > 1) set.provinces = scopeIds;
+  } else if (view) {
+    const template = create("worldMap") as MapObject | undefined;
+    if (template?.type === "worldMap") {
+      const m = fitWorld(template, view);
+      Object.assign(set, {
+        scale: +m.scale.toFixed(5),
+        equator: +m.equator.toFixed(4),
+        centralMeridian: m.centralMeridian,
+      });
+    }
+  }
+  const sequence = /\(가\)|가나다/.test(query) ? "korean" : /㉠/.test(task) ? "jamo" : "latin";
+  if (unique.length && unique.length <= 24)
+    set[field] = unique.map(({p}, i) => ({
+      id: p.id,
+      ...(/음영|채색|색칠|회색|강조/.test(query) ? {fill: "#b3b3b3"} : {}),
+      ...(/기호|라벨|표시|지명|국가명|\(가\)|a[,·]?b/.test(query)
+        ? {label: /지명|국가명/.test(query) ? p.name : formatSequence(sequence, i)}
+        : {}),
+    }));
+  return {type, hint, ...(Object.keys(set).length ? {set} : {})};
+}
