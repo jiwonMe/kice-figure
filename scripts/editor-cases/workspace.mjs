@@ -2,6 +2,115 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async flowClipboard({page, insert, get, wait, h, tap, shot, json}) {
+    await insert("flowDiagram");
+    const body = (id) => h(id + " 도형 이동", ".part-outline");
+    const key = async (k) => {
+      await page.keyboard.press("Control+" + k);
+      await wait(240);
+    };
+    const select = async (a, b) => {
+      await tap(body(a));
+      await page.keyboard.down("Shift");
+      await tap(body(b));
+      await page.keyboard.up("Shift");
+    };
+    await select("N2", "N3");
+    const b = await body("N3").boundingBox();
+    await page.mouse.click(b.x + 9, b.y + b.height / 2, {button: "right"});
+    await page.getByRole("menuitem", {name: /도형 복제/}).waitFor();
+    await wait();
+    await shot("flow-multi-menu");
+    await page.getByRole("menuitem", {name: /도형 복제/}).click();
+    await wait(220);
+    const m = await get();
+    assert.equal(m.nodes.length, 6);
+    assert.equal(m.links.length, 4);
+    assert.deepEqual([m.links[3].from, m.links[3].to, m.links[3].label.text], ["N5", "N6", "예"]);
+    await key("x");
+    assert.equal((await get()).nodes.length, 4);
+    await key("v");
+    assert.deepEqual(await get(), m);
+    await key("z");
+    await select("N3", "N4");
+    await key("Enter");
+    const link = (await get()).links.at(-1);
+    assert.deepEqual([link.from, link.to], ["N3", "N4"]);
+    await key("z");
+    // Undo restores the pair selected just before connecting.
+    assert.equal(await page.locator(".selection-item").count(), 2);
+    await key("c");
+    await key("v");
+    assert.equal((await get()).nodes.length, 6);
+    await page.locator(".board-label").click();
+    await key("v");
+    const all = (await json()).marks;
+    assert.equal(all.length, 2);
+    assert.equal(all[1].nodes.length, 2);
+    assert.equal(all[1].links.length, 0);
+    await shot("flow-pasted");
+  },
+  async flowNew({page, wait, shot, h, get, drag, json, tap}) {
+    const b = await page.locator(".board").boundingBox();
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    const enter = async (s) => {
+      await edit.fill(s);
+      await edit.press("Enter");
+      await wait(210);
+    };
+    const at = async (x, y) => page.mouse.click(b.x + x, b.y + y);
+    const menu = page.getByRole("menu", {name: "이어서 그리기"});
+    await page.keyboard.press("f");
+    await page.mouse.move(b.x + 207, b.y + 224);
+    await page.mouse.down();
+    await page.mouse.move(b.x + 65, b.y + 160, {steps: 6});
+    await page.mouse.up();
+    await enter("해수 증발");
+    assert.equal((await get()).nodes[0].label.text, "해수 증발");
+    assert((await get()).nodes[0].width > 100);
+    await shot("first-node");
+    const start = h("N1 오른쪽 연결점");
+    await drag(start, 190, 0);
+    await menu.waitFor();
+    await shot("choose-node");
+    await page.keyboard.press("Escape");
+    assert.equal((await get()).nodes.length, 1);
+    await drag(start, 190, 0);
+    await menu.getByRole("menuitem", {name: "판단"}).click();
+    await enter("포화 상태?");
+    let m = await get();
+    assert.equal(m.nodes.length, 2);
+    assert.equal(m.nodes[1].shape, "diamond");
+    assert.equal(m.nodes[1].label.text, "포화 상태?");
+    assert.equal(m.links[0].to, m.nodes[1].id);
+    await tap(h("N2 오른쪽 연결점"));
+    await menu.waitFor();
+    await page.keyboard.press("4");
+    await enter("응결");
+    await shot("new-linked");
+    m = await get();
+    assert.equal(m.nodes.length, 3);
+    assert.equal(m.links.length, 2);
+    await page.keyboard.press("Shift+f");
+    await at(386, 330);
+    await enter("조건 2");
+    m = await get();
+    assert.equal(m.nodes.length, 4);
+    assert.equal(m.links.length, 2);
+    assert.equal(m.nodes[3].label.text, "조건 2");
+    assert(Math.abs(m.nodes[3].x + m.x - (386 * 660) / b.width) < 1);
+    await page.keyboard.press("f");
+    await page.keyboard.down("Alt");
+    await at(127, 60);
+    await page.keyboard.up("Alt");
+    await enter("별도 과정");
+    const marks = (await json()).marks;
+    assert.deepEqual(
+      marks.map((q) => q.nodes.length),
+      [4, 1],
+    );
+    await shot("new-linked-two");
+  },
   async paintHandles({page, get, h, shot, drag, wait}) {
     const board = await page.locator(".board").boundingBox();
     await page.keyboard.press("o");

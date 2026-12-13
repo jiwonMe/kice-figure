@@ -14,6 +14,8 @@ import {
   SendToBack,
   ArrowUp,
   ArrowDown,
+  ArrowRight,
+  ArrowLeftRight,
   CodeXml,
   Copy,
   CopyPlus,
@@ -144,7 +146,9 @@ export function SelectionMenu({
           <>
             {item('parent', ChevronLeft, '도판 전체 선택', 'Esc')}
             {parts.at(-1)?.kind && item('sameKind', ListPlus, '같은 종류의 요소 선택')}
-            {t.canCopyParts && item('partDuplicate', CopyPlus, '주석 복제', mod + 'D')}
+            {t.canConnect && item('connect', ArrowRight, '선택한 두 도형 연결', mod + 'Enter')}
+            {t.canReverse && item('reverse', ArrowLeftRight, '연결 방향 반전')}
+            {t.canCopyParts && item('partDuplicate', CopyPlus, t.flowNodes ? '도형 복제' : '주석 복제', mod + 'D')}
             {item('partDelete', Trash2, '선택 요소 삭제', '⌫')}
             <DropdownMenuSeparator />
           </>
@@ -165,13 +169,13 @@ export function SelectionMenu({
             </DropdownMenuSubContent>
           </DropdownMenuSub>
         )}
-        {!inside && id && (
+        {(!inside || t.flowNodes) && id && (
           <>
             {item('copy', Copy, '복사', mod + 'C')}
             {item('cut', Scissors, '잘라내기', mod + 'X')}
           </>
         )}
-        {!inside && item('paste', ClipboardPaste, '붙여넣기', mod + 'V', !t.canPaste)}
+        {(!inside || t.canPaste) && item('paste', ClipboardPaste, '붙여넣기', mod + 'V', !t.canPaste)}
         {id && !inside && (
           <>
             {item('duplicate', CopyPlus, '복제', mod + 'D')}
@@ -359,6 +363,12 @@ export function MultiInspector({
             <button onClick={() => t.run('ungroup')}>
               <Ungroup />
               그룹 해제
+            </button>
+          )}
+          {t.canConnect && (
+            <button title="선택한 순서로 연결" onClick={() => t.run('connect')}>
+              <ArrowRight />
+              연결
             </button>
           )}
           {(!inside || t.canCopyParts) && (

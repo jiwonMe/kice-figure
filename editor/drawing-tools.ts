@@ -1,5 +1,9 @@
 import {
   Circle,
+  Diamond,
+  RectangleHorizontal,
+  Workflow,
+  CaseSensitive,
   Hexagon,
   MoveRight,
   MoveHorizontal,
@@ -23,6 +27,7 @@ import {
   Minus,
   type LucideIcon,
 } from 'lucide-react'
+import { flowDraft, flowTool } from '../src/flow-compose'
 import { drawGuide } from '../src/guide-edit'
 import { shapeOutline } from '../src/free-drawing'
 import type { FigureMark } from '../src/types'
@@ -50,6 +55,11 @@ export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
   formula: ['수식', Sigma, 'M', '수식을 놓을 곳을 클릭하고 기호를 입력하세요.'],
   textBox: ['텍스트 상자', RectangleEllipsis, '', '대각선으로 드래그해 상자를 그리고 내용을 입력하세요.'],
   callout: ['말풍선', MessageSquare, 'B', '상자 크기를 드래그해 정하고 꼬리 끝을 옮기세요.'],
+  flowBox: ['과정 상자', Workflow, 'F', '드래그로 도형 크기 지정 · 연결점을 끌어 다음 도형 추가'],
+  flowDecision: ['판단 마름모', Diamond, '⇧F', '도형을 그린 뒤 연결점을 끌어 조건에 따른 경로를 만드세요.'],
+  flowOval: ['순서도 타원', Circle, '', '원하는 위치에 놓고 안쪽 글자를 입력하세요.'],
+  flowStart: ['시작과 끝', RectangleHorizontal, '', '도형을 그린 뒤 연결점을 끌어 다음 단계를 추가하세요.'],
+  flowText: ['글자 연결점', CaseSensitive, '', '테두리 없는 글자를 놓고 화살표로 연결하세요.'],
   wire: ['도선 그리기', Cable, 'W', '클릭으로 연결 · 우클릭으로 회로 소자 추가'],
 }
 export const families: { name: string; tools: Tool[] }[] = [
@@ -59,6 +69,7 @@ export const families: { name: string; tools: Tool[] }[] = [
   { name: '선과 측정', tools: ['rule', 'arrow', 'doubleArrow', 'dashedLine', 'dimension', 'angle', 'leader'] },
   { name: '경로', tools: ['pen', 'pencil'] },
   { name: '텍스트와 수식', tools: ['text', 'formula', 'textBox', 'callout'] },
+  { name: '순서도', tools: ['flowBox', 'flowDecision', 'flowOval', 'flowStart', 'flowText'] },
   { name: '회로', tools: ['wire'] },
 ]
 export const toolKey = (e: KeyboardEvent) => {
@@ -79,7 +90,8 @@ export const defaults = {
 }
 export type DrawingStyle = typeof defaults
 export const shapeTool = (s: string): s is ShapeTool => ['ellipse', 'triangle', 'polygon', 'star'].includes(s)
-export const writingTool = (t: string) => ['text', 'formula', 'textBox', 'callout', 'leader'].includes(t)
+export const writingTool = (t: string) =>
+  flowTool(t) || ['text', 'formula', 'textBox', 'callout', 'leader'].includes(t)
 export const painted = (t: string) => ['pen', 'pencil', 'rule', 'rect', 'circle'].includes(t) || shapeTool(t)
 export function decorate(mark: FigureMark, style: DrawingStyle, unit: number) {
   const m = mark as RecordNode
@@ -121,6 +133,11 @@ export function makeDrawing(
   shift: boolean,
   alt: boolean,
 ): FigureMark {
+  if (flowTool(tool)) {
+    const mark = flowDraft(tool, x, y, dx, dy, style.fontSize, style.strokeWidth, shift)
+    if (style.dashed) mark.nodes[0].dash = [5, 4]
+    return mark
+  }
   if (shapeTool(tool))
     return decorate(shapeOutline(tool, x, y, dx, dy, shift, alt, unit, style.sides), style, unit)
   if (tool === 'rect' || tool === 'circle' || tool === 'rule' || tool === 'text')

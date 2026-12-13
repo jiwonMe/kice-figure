@@ -158,7 +158,13 @@ export function label(m: RecordNode, i: number): string {
 export type PrimitiveTool = 'text' | 'rect' | 'rule' | 'circle'
 export type ShapeTool = import('../src/free-drawing').ShapeTool
 export type GuideTool = import('../src/guide-edit').GuideTool
-export type DrawTool = PrimitiveTool | ShapeTool | GuideTool | 'pen' | 'pencil'
+export type DrawTool =
+  | import('../src/flow-compose').FlowTool
+  | PrimitiveTool
+  | ShapeTool
+  | GuideTool
+  | 'pen'
+  | 'pencil'
 export type Tool = 'select' | 'pan' | 'wire' | DrawTool
 export const isDrawTool = (t: Tool): t is DrawTool => t !== 'select' && t !== 'pan' && t !== 'wire'
 export function primitive(tool: PrimitiveTool, x: number, y: number, dx: number, dy: number): FigureMark {

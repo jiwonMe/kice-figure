@@ -576,7 +576,7 @@ function hint(shape:GizmoShape, label:string) {
     case 'flowJunction':return label+' · 본선을 따라 분기점 이동 · Shift로 ¼씩'
     case 'flowNode':return shape.angle!==undefined?label+' · 원을 따라 이동 · Shift로 15°씩':label+' · Shift로 축 고정 · 선택하면 연결점 표시'
     case 'flowLine':return shape.pair?label+' · 나란한 선의 간격 조절':shape.radius?label+' · 순환 경로 반지름':label+' · 선택해 연결 변경 · 끌어 휘기'
-    case 'flowPort':return label+' · 다른 도형까지 끌어 연결 · Shift로 꺾기'
+    case 'flowPort':return label+' · 클릭해 추가 · 끌어 연결 · Shift로 꺾기'
     case 'flowDock':return label+' · 다른 도형이나 변으로 끌어 연결'
     case 'flowBend':return label+' · 선을 따라 꺾이는 위치 조절'
     case 'flowEdge':return label+' · Shift로 비율 고정'

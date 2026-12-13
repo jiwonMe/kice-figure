@@ -242,7 +242,12 @@ function App() {
   function add(mark: FigureMark, drawn = false) {
     if (!state) return
     const marks = [...(state.doc.marks ?? []), mark]
-    const focus = drawn && mark.type === 'contourDrawing' ? 'shapes:' + mark.shapes[0].id : undefined
+    const focus =
+      drawn && mark.type === 'flowDiagram'
+        ? 'nodes:' + mark.nodes[0].id
+        : drawn && mark.type === 'contourDrawing'
+          ? 'shapes:' + mark.shapes[0].id
+          : undefined
     void change({ ...state.doc, marks }, String(marks.length - 1), '', state.hidden, undefined, focus)
     if (!drawn || !style.repeat || writingTool(tool)) setTool(mark.type === 'circuit' ? 'wire' : 'select')
     if (innerWidth < 760) {

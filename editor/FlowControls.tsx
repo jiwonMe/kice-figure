@@ -180,8 +180,8 @@ export function FlowControls(props: ScienceProps<FlowDiagramMark>) {
           />
         )}
         <p className="science-help">
-          파란 +를 다른 도형으로 끌어 연결합니다. Shift를 누르면 직각으로 꺾입니다. 바깥쪽 흰 손잡이는 크기를
-          바꿉니다.
+          파란 +를 누르거나 빈 곳으로 끌어 새 도형을 만듭니다. 다른 도형에 놓으면 두 도형을 연결합니다. Shift를
+          누르면 직각으로 꺾입니다. 바깥쪽 흰 손잡이는 크기를 바꿉니다.
         </p>
         <Pick label="추가 방향" options={sides} value={dir} change={(v) => direction(v as FlowSide)} />
         {add}

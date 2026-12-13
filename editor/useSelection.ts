@@ -1,3 +1,7 @@
+import { flowFragment, pasteFlowFragment } from '../src/flow-compose'
+import { appendFlowLink, reverseFlowLink } from '../src/flow-edit'
+import { flowLayout } from '../src/flow-geometry'
+import type { FlowDiagramMark } from '../src/flow-types'
 import { guideCount } from '../src/guide-edit'
 import type { DrawingGuideMark } from '../src/guide-types'
 import { scienceHandles as grips } from './science-handles'
@@ -21,7 +25,7 @@ import {
   type LayerDrop,
   type LayerCommand,
 } from '../src/layer-selection'
-import { markPath, node, parent, type Document, type Update } from './model'
+import { apply, markPath, node, parent, type Document, type Update } from './model'
 import {
   alignParts,
   disjoint,
@@ -55,6 +59,8 @@ export type Command =
   | 'partDelete'
   | 'partDuplicate'
   | 'sameKind'
+  | 'connect'
+  | 'reverse'
 export type SelectionTools = ReturnType<typeof useSelection>
 type Options = {
   doc: Document
@@ -71,7 +77,9 @@ type MenuSite = { x: number; y: number; under: string[]; editText?: () => void }
 export function useSelection({ doc, state, hidden, select, save, update, warn, cutWire }: Options) {
   const [hover, highlight] = useState<string>()
   const [menu, open] = useState<MenuSite>()
-  const copied = useRef<{ clip: ReturnType<typeof layerClipboard>; count: number } | undefined>(undefined)
+  const copied = useRef<
+    { clip: ReturnType<typeof layerClipboard>; count: number; flow?: FlowDiagramMark } | undefined
+  >(undefined)
   const bounds = useRef<LayerBounds>(new Map())
   const [, readBounds] = useState<LayerBounds>()
 
@@ -93,8 +101,29 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
   const toParent = () => select({ id: inside || state.focusWire ? state.id : parent(state.id) })
   const canGroup = ids.length > 1 && sameParent(ids)
   const canRelease = ids.length > 0 && ids.every((id) => canUngroup(node(doc, id)))
+  const flow = inside && mark.type === 'flowDiagram' ? (mark as FlowDiagramMark) : undefined
+  const selectedNodes = flow
+    ? parts.map((p) => (p.focus.startsWith('nodes:') ? p.focus.slice(6) : '')).filter(Boolean)
+    : []
+  const flowNodes = !!flow && selectedNodes.length === parts.length
+  const canConnect = flowNodes && selectedNodes.length === 2
+  const linkIndex =
+    flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
   const canCopyParts =
-    inside && scienceKind(mark.type) && parts.every((q) => annotationIndex(mark as ScienceMark, q.focus) >= 0)
+    flowNodes ||
+    (inside && scienceKind(mark.type) && parts.every((q) => annotationIndex(mark as ScienceMark, q.focus) >= 0))
+  function pasteFlow(target: FlowDiagramMark, fragment: FlowDiagramMark, delta: number) {
+    const { roots, mark: next } = pasteFlowFragment(target, fragment, delta)
+    const nextDoc = apply(doc, [[markPath(state.id), next]])
+    save(
+      nextDoc,
+      partSelection(
+        state.id,
+        roots.map((k) => ({ focus: 'nodes:' + k, kind: 'flowNode', label: k + ' 도형 이동' })),
+      ),
+      hidden,
+    )
+  }
   const allHidden = ids.length > 0 && ids.every((id) => hidden.has(id))
   const canMove = inside ? handles.length === parts.length : !!layerMotion(doc, ids)
   const canAlign = inside ? canAlignParts(handles) : canMove && ids.length > 1 && !ids.some((id) => hidden.has(id))
@@ -162,18 +191,35 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
     if (cmd === 'showAll') return save(doc, state, new Set())
     if (cmd === 'paste') {
       if (!copied.current) return
-      const { clip, count } = copied.current
+      const { clip, count, flow: fragment } = copied.current
+      if (fragment && mark.type === 'flowDiagram' && ids.length === 1 && !hidden.has(state.id)) {
+        copied.current.count++
+        return pasteFlow(mark as FlowDiagramMark, fragment, 12 * (count + 1))
+      }
       const scope = sameParent(ids) ? parent(state.id) : ''
       const next = pasteLayers(doc, clip, scope, 12 * (count + 1))
       copied.current.count++
       return save(next.doc, layerSelection(next.doc, next.ids), new Set([...hidden, ...next.hidden]))
     }
     if (!ids.length) return
+    if (cmd === 'connect') {
+      if (!flow || !canConnect) return
+      const { key, next } = appendFlowLink(flow, selectedNodes[0], selectedNodes[1])
+      save(apply(doc, [[markPath(state.id), next]]), { id: state.id, focusPart: key }, hidden)
+      return
+    }
+    if (cmd === 'reverse') {
+      if (!flow || linkIndex < 0) return
+      const q = flowLayout(flow).edges[linkIndex]
+      return update([[[...markPath(state.id), 'links', linkIndex], reverseFlowLink(q.edge, q.bend)]])
+    }
     if (cmd === 'partDelete') {
       if (state.focusWire) return cutWire(state.id, state.focusWire)
       if (soleShape) return perform('delete')
       if (!inside) return
       if (mark.type === 'drawingGuide' && parts.length === guideCount(mark as DrawingGuideMark))
+        return perform('delete')
+      if (flow && flowNodes && selectedNodes.length === flow.nodes.length && !flow.annotations?.length)
         return perform('delete')
       const next = removeParts(doc, state)
       if (!next) {
@@ -183,6 +229,7 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
       return save(next, { id: state.id }, hidden)
     }
     if (cmd === 'partDuplicate') {
+      if (flow && flowNodes) return pasteFlow(flow, flowFragment(flow, selectedNodes), 12)
       const next = duplicateNotes(doc, state)
       if (next) return save(next.doc, next.pick, hidden)
       return warn('이 요소는 따로 복제할 수 없습니다. Esc로 도판 전체를 선택하세요.')
@@ -206,6 +253,31 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
       return save(doc, layerSelection(doc, ids), off)
     }
     if (cmd === 'copy' || cmd === 'cut') {
+      if (flow && flowNodes) {
+        const fragment = flowFragment(flow, selectedNodes)
+        const count = cmd === 'cut' ? -1 : 0
+        copied.current = {
+          flow: fragment,
+          count,
+          clip: { marks: [fragment], scope: parent(state.id), visibility: [] },
+        }
+        if (cmd === 'copy') return
+        if (fragment.nodes.length === flow.nodes.length) {
+          if (flow.annotations?.length)
+            return warn('주석이 있는 순서도를 통째로 잘라내려면 도판 전체를 선택하세요.')
+          return perform('delete')
+        }
+        const next = removeParts(
+          doc,
+          partSelection(
+            state.id,
+            fragment.nodes.map((n) => ({ focus: 'nodes:' + n.id })),
+          ),
+        )
+        if (next) return save(next, { id: state.id }, hidden)
+        return
+      }
+      if (inside) return
       copied.current = { clip: layerClipboard(doc, ids, hidden), count: cmd === 'cut' ? -1 : 0 }
       if (cmd === 'copy') return
       cmd = 'delete'
@@ -235,8 +307,9 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
       if (key === 'd') cmd = inside ? 'partDuplicate' : 'duplicate'
       if (key === 'g') cmd = e.shiftKey ? 'ungroup' : 'group'
       if (key === 'h' && e.shiftKey) cmd = 'hide'
-      if (key === 'c' && !inside && !window.getSelection()?.toString()) cmd = 'copy'
-      if (key === 'x' && !window.getSelection()?.toString() && !inside) cmd = 'cut'
+      if (key === 'enter' && canConnect) cmd = 'connect'
+      if (key === 'c' && (!inside || flowNodes) && !window.getSelection()?.toString()) cmd = 'copy'
+      if (key === 'x' && !window.getSelection()?.toString() && (!inside || flowNodes)) cmd = 'cut'
       if (key === 'v' && copied.current) cmd = 'paste'
     }
     if (!e.altKey && !inside && ids.length && (e.code === 'BracketLeft' || e.code === 'BracketRight')) {
@@ -264,6 +337,9 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
     canGroup,
     canRelease,
     canCopyParts,
+    flowNodes,
+    canConnect,
+    canReverse: linkIndex >= 0,
     allHidden,
     menu,
     context,

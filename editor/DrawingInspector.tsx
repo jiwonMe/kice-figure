@@ -1,3 +1,4 @@
+import { flowTool } from '../src/flow-compose'
 import { PaintField } from './PaintField'
 import { Numeric, Section } from './PropertyControls'
 import { defaults, definitions, painted, shapeTool, writingTool, type DrawingStyle } from './drawing-tools'
@@ -45,6 +46,12 @@ export function DrawingInspector({
       <div className="scroll">
         <Section name="그리는 방법">
           <p>{tip}</p>
+          {flowTool(tool) && (
+            <>
+              <p>선택한 순서도에 도형을 추가합니다. 별도 순서도는 Alt를 누르고 그리세요.</p>
+              <p>연결점을 눌러 옆에 추가하거나 빈 곳으로 드래그하세요. Shift를 누르면 직각으로 꺾입니다.</p>
+            </>
+          )}
           {tool === 'pen' && <p>마지막 점을 취소하려면 Backspace, 전체 경로를 취소하려면 Esc를 누르세요.</p>}
           {tool === 'formula' && (
             <p>
@@ -83,6 +90,7 @@ export function DrawingInspector({
           {tool === 'text' && (
             <PaintField name="글자 색상" value={style.stroke} change={(stroke) => set({ stroke })} />
           )}
+          {flowTool(tool) && toggle('dashed', '점선')}
           {fills && toggle('filled', '채우기')}
           {free && toggle('fillPaths', '닫힌 경로 채우기')}
           {((fills && style.filled) || (free && style.fillPaths)) && (

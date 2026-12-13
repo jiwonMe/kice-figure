@@ -1,3 +1,4 @@
+import { extendFlow, type NodeShape } from '../src/flow-compose'
 import { degrees } from '../src/orbit-geometry'
 import {
   circularLink,
@@ -34,9 +35,9 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
     fixed: FlowFrame,
     source: FlowSide | { index: number; end: 'from' | 'to' },
   ): LinkDrop {
-    return (dx, dy, z, shift) => {
+    return (dx, dy, z, shift, tap) => {
       const p = { x: origin.x + dx, y: origin.y + dy }
-      const target = flowTarget(frames, p, fixed.n.id, z)
+      const target = tap ? undefined : flowTarget(frames, p, fixed.n.id, z)
       const other = target?.frame ?? flowFrame({ id: '', x: p.x, y: p.y, width: 0.01, height: 0.01 })
       const create = typeof source === 'string',
         reverse = !create && source.end === 'from'
@@ -60,15 +61,23 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
       const route = flowRoute(e, reverse ? other : fixed, reverse ? fixed : other, headSize)
       const to = reverse ? route.a : route.b
       const angle = reverse ? -directionOf(route.at(0.05), to) : -directionOf(route.at(0.95), to)
+      const offer =
+        create && !target && (tap || !fixed.contains(p))
+          ? (shape: NodeShape) => extendFlow(m, fixed.n.id, source, shape, tap ? undefined : p, shift)
+          : undefined
       const preview = {
         origin,
         d: route.d,
         to,
         angle,
         outline: target?.frame.d,
-        text: target ? name(route.from) + ' → ' + name(route.to) : '다른 도형에 놓아 연결',
+        text: target
+          ? name(route.from) + ' → ' + name(route.to)
+          : offer
+            ? '놓아서 새 도형 선택'
+            : '다른 도형에 놓아 연결',
       }
-      return { preview, apply: target ? { part: key, mark: next } : undefined }
+      return { preview, offer, apply: target ? { part: key, mark: next } : undefined }
     }
   }
   const ring = m.ring

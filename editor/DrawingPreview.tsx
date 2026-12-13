@@ -1,3 +1,4 @@
+import { flowDiagram } from '../src/flow'
 import { contourLayout } from '../src/contour-geometry'
 import { drawingGuide } from '../src/guide'
 import type { FigureMark } from '../src/types'
@@ -44,7 +45,13 @@ function PreviewStroke({ mark }: { mark: RecordNode }) {
 export function DrawingPreview({ mark, z }: { mark: FigureMark; z: number }) {
   return (
     <g className="drawing-preview" transform={'scale(' + z + ')'} opacity={0.84}>
-      {mark.type === 'contourDrawing' ? (
+      {mark.type === 'flowDiagram' ? (
+        <g transform={'translate(' + mark.x + ' ' + mark.y + ')'}>
+          {flowDiagram(mark).marks?.map((m, i) => (
+            <PreviewStroke key={i} mark={m} />
+          ))}
+        </g>
+      ) : mark.type === 'contourDrawing' ? (
         <g transform={'translate(' + mark.x + ' ' + mark.y + ')'}>
           {contourLayout(mark).shapes.map(({ shape: s, d }) => (
             <path

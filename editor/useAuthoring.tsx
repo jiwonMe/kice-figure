@@ -115,7 +115,7 @@ export function useAuthoring({
   z: number
   unit: number
   bounds: { current: LayerBounds }
-  add: (m: FigureMark, write: boolean) => void
+  add: (m: FigureMark, write: boolean, separate?: boolean) => void
   cancel: () => void
 }) {
   const [points, place] = useState<CurveKnot[]>([])
@@ -259,7 +259,7 @@ export function useAuthoring({
       move: (dx: number, dy: number, event: Press) => preview(draw(dx, dy, event)),
       finish: (dx: number, dy: number, event: Press) => {
         preview(undefined)
-        add(draw(dx, dy, event).mark, writingTool(tool))
+        add(draw(dx, dy, event).mark, writingTool(tool), event.altKey)
       },
     }
   }

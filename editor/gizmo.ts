@@ -41,8 +41,10 @@ export type LinkDrop = (
   dy: number,
   z: number,
   shift: boolean,
+  tap?: boolean,
 ) => {
   preview: LinkPreview
+  offer?: import('./FlowChoice').CreateConnected
   apply?: { part: string; mark: import('../src/types').FigureMark }
 }
 export type Handle = {

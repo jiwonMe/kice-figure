@@ -1,3 +1,6 @@
+import { placeFlowNode } from '../src/flow-compose'
+import type { FlowDiagramMark } from '../src/flow-types'
+import { FlowChoice, type FlowOffer } from './FlowChoice'
 import { SpacingOverlay } from './SpacingOverlay'
 import { useAuthoring } from './useAuthoring'
 import type { DrawingStyle } from './drawing-tools'
@@ -119,7 +122,17 @@ export function Stage({
   const [activeHandle, setActiveHandle] = useState<number>()
   const [selection, show] = useState<ReturnType<typeof gizmo>>({ boxes: [], handles: [] })
   const [editing, write] = useState<TextHit>()
-  const newText = useRef<number | undefined>(undefined)
+  const newText = useRef<{ source: Document; layer: string; flowIndex?: number } | undefined>(undefined)
+  const [continuation, offerFlow] = useState<FlowOffer>()
+  const pendingFlow =
+    continuation && continuation.source === doc && continuation.id === id && tool === 'select' && !preview
+      ? continuation
+      : undefined
+  const commitFlow = (part: string, mark: FlowDiagramMark) => {
+    newText.current = { source: doc, layer: id, flowIndex: mark.nodes.length - 1 }
+    setTool('select')
+    editPart(part, mark)
+  }
   const [gap, showGap] = useState<number>()
   const [sweep, paintSweep] = useState<Marquee>()
   const bulk = t.ids.length > 1
@@ -136,8 +149,27 @@ export function Stage({
     unit: 1,
     bounds: t.bounds,
     cancel: () => setTool('select'),
-    add: (mark, writing) => {
-      if (writing) newText.current = doc.marks?.length ?? 0
+    add: (mark, writing, separate) => {
+      if (mark.type === 'flowDiagram' && !separate && id && !bulk && node(doc, id)?.type === 'flowDiagram') {
+        const m = node(doc, id) as FlowDiagramMark
+        const root = layer.current?.querySelector<SVGGElement>('[data-layer="' + id + '"]')
+        const canvas = board.current?.getBoundingClientRect()
+        const matrix = root?.getScreenCTM()
+        if (matrix && canvas && root?.getClientRects().length) {
+          const local = new DOMPoint(canvas.x + mark.x * z, canvas.y + mark.y * z).matrixTransform(
+            matrix.inverse(),
+          )
+          const { part, mark: next } = placeFlowNode(m, mark.nodes[0], { x: local.x - m.x, y: local.y - m.y })
+          commitFlow(part, next)
+          return
+        }
+      }
+      if (writing)
+        newText.current = {
+          source: doc,
+          layer: String(doc.marks?.length ?? 0),
+          flowIndex: mark.type === 'flowDiagram' ? 0 : undefined,
+        }
       add(mark)
     },
   })
@@ -230,12 +262,13 @@ export function Stage({
   }
   useLayoutEffect(() => {
     if (editing && editing.source !== svg) write(undefined)
-    if (newText.current === undefined || newText.current !== (doc.marks?.length ?? 0) - 1) return
-    const i = newText.current
+    const target = newText.current
+    if (!target || target.source === doc) return
     newText.current = undefined
-    const hit = textOfLayer(svg, drawing.text, String(i))
+    if (target.layer !== id) return
+    const hit = textOfLayer(svg, drawing.text, target.layer, target.flowIndex)
     if (hit) write(hit)
-  }, [doc, svg, drawing.text, editing])
+  }, [doc, svg, drawing.text, editing, id])
   const liveMap = useMemo(() => {
     const m = node(doc, id)
     if (m?.type === 'worldMap' || m?.type === 'koreaMap') return mapPreview(svg, id, m as MapMark)
@@ -676,12 +709,13 @@ export function Stage({
         const handle = selection.handles[+index],
           drop = handle.linkDrop
         if (drop && !join && !extend) {
-          const target = (event: PointerEvent<HTMLDivElement>) =>
+          const target = (event: PointerEvent<HTMLDivElement>, tap = false) =>
             drop(
               (event.clientX - rect.left) / z - handle.x,
               (event.clientY - rect.top) / z - handle.y,
               z,
               event.shiftKey,
+              tap,
             )
           gesture.current = {
             x,
@@ -698,12 +732,24 @@ export function Stage({
                 link: target(event).preview,
               }),
             finish: (dx, dy, event) => {
-              if (Math.hypot(dx, dy) * z < 3) {
+              const tap = Math.hypot(dx, dy) * z < 3
+              const { apply: result, offer } = target(event, tap)
+              if (offer && host.current) {
+                const r = host.current.getBoundingClientRect()
+                if (
+                  event.clientX >= rect.left &&
+                  event.clientX <= rect.right &&
+                  event.clientY >= rect.top &&
+                  event.clientY <= rect.bottom
+                )
+                  offerFlow({ source: doc, id, create: offer, x: event.clientX - r.x, y: event.clientY - r.y })
+                return
+              }
+              if (tap) {
                 if (handle.click)
                   commit.current(typeof handle.click === 'function' ? handle.click() : handle.click)
                 return
               }
-              const result = target(event).apply
               if (result) editPart(result.part, result.mark)
             },
           }
@@ -1010,6 +1056,17 @@ export function Stage({
           </svg>
         )}
       </div>
+      {pendingFlow && (
+        <FlowChoice
+          menu={pendingFlow}
+          close={() => offerFlow(undefined)}
+          choose={(s) => {
+            offerFlow(undefined)
+            const { part, mark } = pendingFlow.create(s)
+            commitFlow(part, mark)
+          }}
+        />
+      )}
       {!preview && author.bar}
       {wire.palette}
       {wire.selectionBar}

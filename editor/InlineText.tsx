@@ -54,9 +54,14 @@ export function textAt(
   }
 }
 
-export function textOfLayer(svg: SVGSVGElement, bindings: LabelMap | undefined, id: string) {
+export function textOfLayer(svg: SVGSVGElement, bindings: LabelMap | undefined, id: string, flowIndex?: number) {
   if (!bindings) return
-  const key = bindings.labels.findIndex((q) => q.id === id)
+  const key = bindings.labels.findIndex(
+    (q) =>
+      q.id === id &&
+      (flowIndex === undefined ||
+        (q.path.at(-4) === 'nodes' && q.path.at(-3) === flowIndex && q.path.at(-2) === 'label')),
+  )
   if (key < 0) return
   const target = svg.querySelector<SVGTextElement>('text[data-label-index="' + key + '"]')
   if (target && shown(target)) return { key, binding: bindings.labels[key], source: svg, target }
