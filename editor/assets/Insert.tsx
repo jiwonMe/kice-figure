@@ -34,6 +34,7 @@ import {
   FlaskConical,
   MoveRight,
   ListTree,
+  MessageSquareText,
   ChartSpline,
   TrainTrack,
   Timer,
@@ -147,6 +148,7 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
     MoveRight,
     '자기장 금속 고리 유도 전류 플럭스 부채꼴 속도 전자기 inductionLoop',
   ],
+  examCard: ['설명 카드', MessageSquareText, '번호 지시선 답란 빈칸 설명 상자 지도 자료 주석 텍스트 examCard'],
   symbolLegend: ['기호와 범례', ListTree, '점 십자 화살표 방향 표시 그래프 설명 symbolLegend'],
   stepPlot: ['계단형 그래프', ChartLine, '단계 계단형 상태 변화 구간 불연속 높이 힘 전류 steps'],
   signalPlot: [

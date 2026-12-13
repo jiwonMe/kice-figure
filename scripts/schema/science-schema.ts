@@ -22,6 +22,7 @@ import {nerveDiagram} from "./biology/nerve-schema.js";
 import {pendulum} from "./physics/mechanics/pendulum-schema.js";
 import {railCircuit} from "./physics/electricity/rail-schema.js";
 import {signalPlot} from "./charts/signal-schema.js";
+import {examCard} from "./diagrams/card-schema.js";
 import {symbolLegend} from "./diagrams/key-schema.js";
 import {inductionLoop} from "./physics/electricity/induction-schema.js";
 import {fieldLines} from "./physics/electricity/flux-schema.js";
@@ -117,6 +118,7 @@ export const scienceDefinitions = {
   pendulum,
   railCircuit,
   signalPlot,
+  examCard,
   symbolLegend,
   inductionLoop,
   fieldLines,

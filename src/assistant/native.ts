@@ -48,6 +48,7 @@ const templateTerms: [keyof typeof presets, RegExp][] = [
   ["stepPlot", /계단(?:형)?그래프|계단함수/],
   ["beakers", /(?:여러|두|세|네|[2-6]개(?:의)?)비커|비커(?:두|세|네|[2-6])개/],
   ["readingStrip", /판독띠|판독선/],
+  ["examCard", /설명카드|자료상자|빈칸상자|주석상자|설명상자|번호카드/],
   ["mapLegend", /지도범례|지도에범례|색상범례|무늬범례|범례상자/],
   ["eventTimeline", /사건연표|타임라인/],
   ["soundExperiment", /소리실험|음파실험/],

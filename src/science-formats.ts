@@ -27,6 +27,7 @@ export const scienceFormats = {
   pendulum: '진자와 원호 운동',
   railCircuit: '도체 막대와 레일',
   signalPlot: '파형과 구간별 그래프',
+  examCard: '설명 카드',
   symbolLegend: '기호와 범례',
   inductionLoop: '이동·회전하는 금속 고리',
   fieldLines: '자기력선과 전기력선',

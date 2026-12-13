@@ -1,3 +1,4 @@
+import {makeExamCard} from '../src/diagrams/card-layout'
 import {makeMapLegend} from '../src/maps/map-key'
 import {makeStrata} from '../src/earth/strata-edit'
 import {makeTrajectory} from '../src/physics/mechanics/trajectory-edit'
@@ -323,6 +324,7 @@ export function createObject(
       return makeFieldLines('opposite',cx,cy,1.45*unit)
     case 'inductionLoop':
       return makeInductionLoop(cx,cy,unit)
+    case 'examCard':return makeExamCard(cx,cy,unit)
     case 'symbolLegend':
       return {type:kind,x:cx-137*unit,y:cy-16*unit,fontSize:18*unit,indent:29*unit,spacing:10*unit,
         entries:[{id:'K1',symbol:'dot',text:'종이면에서 나오는 방향'},{id:'K2',symbol:'cross',text:'종이면으로 들어가는 방향'}]}

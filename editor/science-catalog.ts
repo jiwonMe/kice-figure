@@ -27,7 +27,7 @@ export function figureFormats(marks: Layer[]) {
   }
   collect(marks)
   const accessory = (f: FigureFormat) =>
-    f === 'drawingGuide' || f === 'symbolLegend'
+    f === 'drawingGuide' || f === 'symbolLegend' || f === 'examCard'
       ? 2
       : f === 'contourDrawing' || (f === 'signalPlot' && !hasSeries)
         ? 1

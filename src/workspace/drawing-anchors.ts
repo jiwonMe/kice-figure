@@ -1,3 +1,4 @@
+import {cardLayout} from "../diagrams/card-layout.js";
 import {strataLayout} from "../earth/strata-geometry.js";
 import {pendulumLayout} from "../physics/mechanics/pendulum-geometry.js";
 import {trajectoryLayout} from "../physics/mechanics/trajectory-geometry.js";
@@ -111,6 +112,13 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
           point(k, key ? (j ? "경로 끝점" : "경로 시작점") : "경로 점", key);
         }
       break;
+    case "examCard": {
+      const q=cardLayout(m,m.text,m.fontSize);
+      box({x:0,y:0},q.width/2,q.height/2,true);
+      if(m.pointer)point(m.pointer,"지시선 끝");
+      if(q.badge)point(q.badge,"번호");
+      break;
+    }
     case "drawingGuide":
       for (const g of m.guides ?? []) {
         line(g.from, g.to);

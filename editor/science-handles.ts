@@ -76,6 +76,8 @@ import {signalHandles} from './charts/signal-handles'
 import type { SignalPlotMark } from '../src/charts/signal-types'
 import {signalPart,removeSignalPart} from '../src/charts/signal-edit'
 import {keyHandles} from './diagrams/key-handles'
+import { cardHandles } from './diagrams/card-handles'
+import type { ExamCardMark } from '../src/diagrams/card-types'
 import type { SymbolLegendMark } from '../src/diagrams/key-types'
 import {keyPart,removeKeyPart} from '../src/diagrams/key-edit'
 import {inductionHandles} from './physics/electricity/induction-handles'
@@ -160,6 +162,7 @@ export function hasSciencePart(mark: RecordNode, id: string) {
     case 'manometer': return !!manometerPart(mark as ManometerMark,id)
     case 'fieldLines': return !!fluxPart(mark as FieldLinesMark,id)
     case 'inductionLoop': return !!inductionPart(mark as InductionLoopMark,id)
+    case 'examCard': return id==='body'||(id==='badge'||id==='pointer')&&!!mark[id]
     case 'symbolLegend': return !!keyPart(mark as SymbolLegendMark,id)
     case 'signalPlot': return !!signalPart(mark as SignalPlotMark,id)
     case 'railCircuit': return !!railPart(mark as RailCircuitMark,id)
@@ -219,6 +222,14 @@ export function removeSciencePart(mark: RecordNode, id: string): FigureMark | un
     case 'manometer': return removeManometerPart(mark as ManometerMark,id)
     case 'fieldLines': return removeFluxPart(mark as FieldLinesMark,id)
     case 'inductionLoop': return removeInductionPart(mark as InductionLoopMark,id)
+    case 'examCard': {
+      if(id==='badge'||id==='pointer'){
+        const next={...mark}
+        delete next[id]
+        return next as ExamCardMark
+      }
+      return undefined
+    }
     case 'symbolLegend': return removeKeyPart(mark as SymbolLegendMark,id)
     case 'signalPlot': return removeSignalPart(mark as SignalPlotMark,id)
     case 'railCircuit': return removeRailPart(mark as RailCircuitMark,id)
@@ -426,6 +437,7 @@ function objectHandles(mark:RecordNode, base:Path):Handle[]{
     case 'manometer': return manometerHandles(mark as ManometerMark,base)
     case 'fieldLines': return fluxHandles(mark as FieldLinesMark,base)
     case 'inductionLoop': return inductionHandles(mark as InductionLoopMark,base)
+    case 'examCard': return cardHandles(mark as ExamCardMark,base)
     case 'symbolLegend': return keyHandles(mark as SymbolLegendMark,base)
     case 'signalPlot': return signalHandles(mark as SignalPlotMark,base)
     case 'railCircuit': return railHandles(mark as RailCircuitMark,base)

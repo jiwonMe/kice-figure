@@ -1,0 +1,38 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {cardLayout, makeExamCard} from "../../src/diagrams/card-layout.js";
+import {compileFigureInput} from "../../src/compile.js";
+import {renderSVG} from "../../src/index.js";
+import {textAlignmentMode, type TextSources} from "../../src/print/text-source.js";
+test("card text reflows by width, preserves intentional breaks and keeps answer boxes atomic", () => {
+  const m = makeExamCard(120, 120);
+  const text = "이 사건은 [[(가)]]에서 일어났다.\n두 번째 단서";
+  const small = cardLayout({...m, width: 108}, text, 16);
+  const wide = cardLayout({...m, width: 500}, text, 16);
+  assert.equal(wide.rows.length, 2);
+  assert.ok(small.rows.length > 2 && small.height > wide.height);
+  assert.deepEqual(
+    small.rows.flatMap((l) => l.runs.filter((q) => q.blank).map((q) => q.text)),
+    ["(가)"],
+  );
+  const one = cardLayout({...m, width: 90, wrap: false}, "수도와 주변 지역의 관계");
+  assert.equal(one.rows.length, 1);
+  assert.ok(one.width > 90);
+  const literal = cardLayout(m, "보통 [괄호]와 (가)");
+  assert.equal(
+    literal.rows[0].runs.some((q) => q.blank),
+    false,
+  );
+});
+test("boxed fragments and badge resolve back to separate editable source fields", async () => {
+  const m = {...makeExamCard(260, 130), text: "[[A]]는 항구가 있다.\n[[B]]는 제철소가 있다."};
+  const doc = {figureVersion: 1, page: {width: 550, height: 340}, marks: [m]};
+  const labels: TextSources = new Map();
+  const spec = compileFigureInput(doc, undefined, labels);
+  const parts = [...labels.values()];
+  assert.ok(parts.some((q) => q.join("/") === "marks/0/badge"));
+  assert.ok(parts.filter((q) => q.join("/") === "marks/0/text" && textAlignmentMode(q) === "block").length >= 4);
+  const svg = await renderSVG(spec);
+  assert.doesNotMatch(svg, /NaN|Infinity|\[\[|<image/);
+  assert.match(svg, /항구/);
+});

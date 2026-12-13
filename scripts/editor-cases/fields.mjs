@@ -1,6 +1,42 @@
 import assert from "node:assert/strict";
 
 export default {
+  async examCard({page, wait, shot, drag, h, get, insert, click}) {
+    await insert("설명 카드");
+    const original = await get();
+    assert.equal(original.type, "examCard");
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    async function editAt(word, value) {
+      const b = await page.locator(".drawing text").filter({hasText: word}).first().boundingBox();
+      await page.mouse.dblclick(b.x + b.width / 2, b.y + b.height / 2);
+      await edit.fill(value);
+      await edit.press("Enter");
+      await edit.waitFor({state: "hidden"});
+      await wait();
+    }
+    await editAt("입력", "항구가 있는 도시");
+    await editAt(/^1$/, "3");
+    assert.equal((await get()).badge, "3");
+    const area = page.getByRole("textbox", {name: "설명 카드 본문"});
+    await area.focus();
+    await area.evaluate((el) => el.setSelectionRange(7, 9));
+    await click("답란 넣기");
+    await wait(300);
+    const card = await get();
+    assert.equal(card.text, "항구가 있는 [[도시]]");
+    await drag(h("설명 상자 이동", ".part-outline"), 55, -26);
+    const moved = await get();
+    assert.notEqual(moved.x, card.x);
+    assert.ok(Math.abs(moved.pointer.x + moved.x - card.pointer.x - card.x) < 0.02);
+    await drag(h("카드 오른쪽 너비"), 65, 0);
+    assert.ok((await get()).width > card.width);
+    await drag(h("순서 번호 이동"), 16, -8);
+    assert.notEqual((await get()).badgeX, undefined);
+    await shot("card-blank");
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await get()).badgeX, undefined);
+  },
   async field({page, wait, click, shot, attr, last, open, insert, handle, tap, drag}) {
     await insert("점전하");
     await shot("field-editor");
@@ -60,9 +96,7 @@ export default {
     await wait();
     await shot("field-ellipse");
     const beforeTilt = await last();
-    const knob = page
-      .getByRole("button", {name: "D 도선 기울기", exact: true})
-      .locator(".orbit-knob .handle-target");
+    const knob = page.getByRole("button", {name: "D 도선 기울기", exact: true}).locator(".orbit-knob .handle-target");
     await drag(knob, 15, 16);
     const tilted = await last();
     assert.notEqual(tilted.wires.at(-1).rotation, beforeTilt.wires.at(-1).rotation);

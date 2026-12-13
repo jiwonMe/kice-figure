@@ -10891,7 +10891,7 @@
                                                                                                                 "if": {
                                                                                                                   "properties": {
                                                                                                                     "type": {
-                                                                                                                      "const": "signalPlot"
+                                                                                                                      "const": "examCard"
                                                                                                                     }
                                                                                                                   },
                                                                                                                   "required": [
@@ -10899,13 +10899,13 @@
                                                                                                                   ]
                                                                                                                 },
                                                                                                                 "then": {
-                                                                                                                  "$ref": "#/definitions/signalPlot"
+                                                                                                                  "$ref": "#/definitions/examCard"
                                                                                                                 },
                                                                                                                 "else": {
                                                                                                                   "if": {
                                                                                                                     "properties": {
                                                                                                                       "type": {
-                                                                                                                        "const": "railCircuit"
+                                                                                                                        "const": "signalPlot"
                                                                                                                       }
                                                                                                                     },
                                                                                                                     "required": [
@@ -10913,13 +10913,13 @@
                                                                                                                     ]
                                                                                                                   },
                                                                                                                   "then": {
-                                                                                                                    "$ref": "#/definitions/railCircuit"
+                                                                                                                    "$ref": "#/definitions/signalPlot"
                                                                                                                   },
                                                                                                                   "else": {
                                                                                                                     "if": {
                                                                                                                       "properties": {
                                                                                                                         "type": {
-                                                                                                                          "const": "pendulum"
+                                                                                                                          "const": "railCircuit"
                                                                                                                         }
                                                                                                                       },
                                                                                                                       "required": [
@@ -10927,13 +10927,13 @@
                                                                                                                       ]
                                                                                                                     },
                                                                                                                     "then": {
-                                                                                                                      "$ref": "#/definitions/pendulum"
+                                                                                                                      "$ref": "#/definitions/railCircuit"
                                                                                                                     },
                                                                                                                     "else": {
                                                                                                                       "if": {
                                                                                                                         "properties": {
                                                                                                                           "type": {
-                                                                                                                            "const": "nerveDiagram"
+                                                                                                                            "const": "pendulum"
                                                                                                                           }
                                                                                                                         },
                                                                                                                         "required": [
@@ -10941,13 +10941,13 @@
                                                                                                                         ]
                                                                                                                       },
                                                                                                                       "then": {
-                                                                                                                        "$ref": "#/definitions/nerveDiagram"
+                                                                                                                        "$ref": "#/definitions/pendulum"
                                                                                                                       },
                                                                                                                       "else": {
                                                                                                                         "if": {
                                                                                                                           "properties": {
                                                                                                                             "type": {
-                                                                                                                              "const": "chromosomeSet"
+                                                                                                                              "const": "nerveDiagram"
                                                                                                                             }
                                                                                                                           },
                                                                                                                           "required": [
@@ -10955,13 +10955,13 @@
                                                                                                                           ]
                                                                                                                         },
                                                                                                                         "then": {
-                                                                                                                          "$ref": "#/definitions/chromosomeSet"
+                                                                                                                          "$ref": "#/definitions/nerveDiagram"
                                                                                                                         },
                                                                                                                         "else": {
                                                                                                                           "if": {
                                                                                                                             "properties": {
                                                                                                                               "type": {
-                                                                                                                                "const": "intervalStrip"
+                                                                                                                                "const": "chromosomeSet"
                                                                                                                               }
                                                                                                                             },
                                                                                                                             "required": [
@@ -10969,13 +10969,13 @@
                                                                                                                             ]
                                                                                                                           },
                                                                                                                           "then": {
-                                                                                                                            "$ref": "#/definitions/intervalStrip"
+                                                                                                                            "$ref": "#/definitions/chromosomeSet"
                                                                                                                           },
                                                                                                                           "else": {
                                                                                                                             "if": {
                                                                                                                               "properties": {
                                                                                                                                 "type": {
-                                                                                                                                  "const": "flowDiagram"
+                                                                                                                                  "const": "intervalStrip"
                                                                                                                                 }
                                                                                                                               },
                                                                                                                               "required": [
@@ -10983,13 +10983,13 @@
                                                                                                                               ]
                                                                                                                             },
                                                                                                                             "then": {
-                                                                                                                              "$ref": "#/definitions/flowDiagram"
+                                                                                                                              "$ref": "#/definitions/intervalStrip"
                                                                                                                             },
                                                                                                                             "else": {
                                                                                                                               "if": {
                                                                                                                                 "properties": {
                                                                                                                                   "type": {
-                                                                                                                                    "const": "crystalCell"
+                                                                                                                                    "const": "flowDiagram"
                                                                                                                                   }
                                                                                                                                 },
                                                                                                                                 "required": [
@@ -10997,13 +10997,13 @@
                                                                                                                                 ]
                                                                                                                               },
                                                                                                                               "then": {
-                                                                                                                                "$ref": "#/definitions/crystalCell"
+                                                                                                                                "$ref": "#/definitions/flowDiagram"
                                                                                                                               },
                                                                                                                               "else": {
                                                                                                                                 "if": {
                                                                                                                                   "properties": {
                                                                                                                                     "type": {
-                                                                                                                                      "const": "latticeNetwork"
+                                                                                                                                      "const": "crystalCell"
                                                                                                                                     }
                                                                                                                                   },
                                                                                                                                   "required": [
@@ -11011,13 +11011,13 @@
                                                                                                                                   ]
                                                                                                                                 },
                                                                                                                                 "then": {
-                                                                                                                                  "$ref": "#/definitions/latticeNetwork"
+                                                                                                                                  "$ref": "#/definitions/crystalCell"
                                                                                                                                 },
                                                                                                                                 "else": {
                                                                                                                                   "if": {
                                                                                                                                     "properties": {
                                                                                                                                       "type": {
-                                                                                                                                        "const": "tetrahedralNet"
+                                                                                                                                        "const": "latticeNetwork"
                                                                                                                                       }
                                                                                                                                     },
                                                                                                                                     "required": [
@@ -11025,13 +11025,13 @@
                                                                                                                                     ]
                                                                                                                                   },
                                                                                                                                   "then": {
-                                                                                                                                    "$ref": "#/definitions/tetrahedralNet"
+                                                                                                                                    "$ref": "#/definitions/latticeNetwork"
                                                                                                                                   },
                                                                                                                                   "else": {
                                                                                                                                     "if": {
                                                                                                                                       "properties": {
                                                                                                                                         "type": {
-                                                                                                                                          "const": "radialDiagram"
+                                                                                                                                          "const": "tetrahedralNet"
                                                                                                                                         }
                                                                                                                                       },
                                                                                                                                       "required": [
@@ -11039,13 +11039,13 @@
                                                                                                                                       ]
                                                                                                                                     },
                                                                                                                                     "then": {
-                                                                                                                                      "$ref": "#/definitions/radialDiagram"
+                                                                                                                                      "$ref": "#/definitions/tetrahedralNet"
                                                                                                                                     },
                                                                                                                                     "else": {
                                                                                                                                       "if": {
                                                                                                                                         "properties": {
                                                                                                                                           "type": {
-                                                                                                                                            "const": "pointCloud"
+                                                                                                                                            "const": "radialDiagram"
                                                                                                                                           }
                                                                                                                                         },
                                                                                                                                         "required": [
@@ -11053,13 +11053,13 @@
                                                                                                                                         ]
                                                                                                                                       },
                                                                                                                                       "then": {
-                                                                                                                                        "$ref": "#/definitions/pointCloud"
+                                                                                                                                        "$ref": "#/definitions/radialDiagram"
                                                                                                                                       },
                                                                                                                                       "else": {
                                                                                                                                         "if": {
                                                                                                                                           "properties": {
                                                                                                                                             "type": {
-                                                                                                                                              "const": "orbitalBoxes"
+                                                                                                                                              "const": "pointCloud"
                                                                                                                                             }
                                                                                                                                           },
                                                                                                                                           "required": [
@@ -11067,13 +11067,13 @@
                                                                                                                                           ]
                                                                                                                                         },
                                                                                                                                         "then": {
-                                                                                                                                          "$ref": "#/definitions/orbitalBoxes"
+                                                                                                                                          "$ref": "#/definitions/pointCloud"
                                                                                                                                         },
                                                                                                                                         "else": {
                                                                                                                                           "if": {
                                                                                                                                             "properties": {
                                                                                                                                               "type": {
-                                                                                                                                                "const": "particleScene"
+                                                                                                                                                "const": "orbitalBoxes"
                                                                                                                                               }
                                                                                                                                             },
                                                                                                                                             "required": [
@@ -11081,13 +11081,13 @@
                                                                                                                                             ]
                                                                                                                                           },
                                                                                                                                           "then": {
-                                                                                                                                            "$ref": "#/definitions/particleScene"
+                                                                                                                                            "$ref": "#/definitions/orbitalBoxes"
                                                                                                                                           },
                                                                                                                                           "else": {
                                                                                                                                             "if": {
                                                                                                                                               "properties": {
                                                                                                                                                 "type": {
-                                                                                                                                                  "const": "periodChart"
+                                                                                                                                                  "const": "particleScene"
                                                                                                                                                 }
                                                                                                                                               },
                                                                                                                                               "required": [
@@ -11095,13 +11095,13 @@
                                                                                                                                               ]
                                                                                                                                             },
                                                                                                                                             "then": {
-                                                                                                                                              "$ref": "#/definitions/periodChart"
+                                                                                                                                              "$ref": "#/definitions/particleScene"
                                                                                                                                             },
                                                                                                                                             "else": {
                                                                                                                                               "if": {
                                                                                                                                                 "properties": {
                                                                                                                                                   "type": {
-                                                                                                                                                    "const": "naturalSymbols"
+                                                                                                                                                    "const": "periodChart"
                                                                                                                                                   }
                                                                                                                                                 },
                                                                                                                                                 "required": [
@@ -11109,13 +11109,13 @@
                                                                                                                                                 ]
                                                                                                                                               },
                                                                                                                                               "then": {
-                                                                                                                                                "$ref": "#/definitions/naturalSymbols"
+                                                                                                                                                "$ref": "#/definitions/periodChart"
                                                                                                                                               },
                                                                                                                                               "else": {
                                                                                                                                                 "if": {
                                                                                                                                                   "properties": {
                                                                                                                                                     "type": {
-                                                                                                                                                      "const": "glassware"
+                                                                                                                                                      "const": "naturalSymbols"
                                                                                                                                                     }
                                                                                                                                                   },
                                                                                                                                                   "required": [
@@ -11123,13 +11123,13 @@
                                                                                                                                                   ]
                                                                                                                                                 },
                                                                                                                                                 "then": {
-                                                                                                                                                  "$ref": "#/definitions/glassware"
+                                                                                                                                                  "$ref": "#/definitions/naturalSymbols"
                                                                                                                                                 },
                                                                                                                                                 "else": {
                                                                                                                                                   "if": {
                                                                                                                                                     "properties": {
                                                                                                                                                       "type": {
-                                                                                                                                                        "const": "windField"
+                                                                                                                                                        "const": "glassware"
                                                                                                                                                       }
                                                                                                                                                     },
                                                                                                                                                     "required": [
@@ -11137,13 +11137,13 @@
                                                                                                                                                     ]
                                                                                                                                                   },
                                                                                                                                                   "then": {
-                                                                                                                                                    "$ref": "#/definitions/windField"
+                                                                                                                                                    "$ref": "#/definitions/glassware"
                                                                                                                                                   },
                                                                                                                                                   "else": {
                                                                                                                                                     "if": {
                                                                                                                                                       "properties": {
                                                                                                                                                         "type": {
-                                                                                                                                                          "const": "drawingGuide"
+                                                                                                                                                          "const": "windField"
                                                                                                                                                         }
                                                                                                                                                       },
                                                                                                                                                       "required": [
@@ -11151,13 +11151,13 @@
                                                                                                                                                       ]
                                                                                                                                                     },
                                                                                                                                                     "then": {
-                                                                                                                                                      "$ref": "#/definitions/drawingGuide"
+                                                                                                                                                      "$ref": "#/definitions/windField"
                                                                                                                                                     },
                                                                                                                                                     "else": {
                                                                                                                                                       "if": {
                                                                                                                                                         "properties": {
                                                                                                                                                           "type": {
-                                                                                                                                                            "const": "inclineTrack"
+                                                                                                                                                            "const": "drawingGuide"
                                                                                                                                                           }
                                                                                                                                                         },
                                                                                                                                                         "required": [
@@ -11165,13 +11165,13 @@
                                                                                                                                                         ]
                                                                                                                                                       },
                                                                                                                                                       "then": {
-                                                                                                                                                        "$ref": "#/definitions/inclineTrack"
+                                                                                                                                                        "$ref": "#/definitions/drawingGuide"
                                                                                                                                                       },
                                                                                                                                                       "else": {
                                                                                                                                                         "if": {
                                                                                                                                                           "properties": {
                                                                                                                                                             "type": {
-                                                                                                                                                              "const": "strata"
+                                                                                                                                                              "const": "inclineTrack"
                                                                                                                                                             }
                                                                                                                                                           },
                                                                                                                                                           "required": [
@@ -11179,13 +11179,13 @@
                                                                                                                                                           ]
                                                                                                                                                         },
                                                                                                                                                         "then": {
-                                                                                                                                                          "$ref": "#/definitions/strata"
+                                                                                                                                                          "$ref": "#/definitions/inclineTrack"
                                                                                                                                                         },
                                                                                                                                                         "else": {
                                                                                                                                                           "if": {
                                                                                                                                                             "properties": {
                                                                                                                                                               "type": {
-                                                                                                                                                                "const": "trajectory"
+                                                                                                                                                                "const": "strata"
                                                                                                                                                               }
                                                                                                                                                             },
                                                                                                                                                             "required": [
@@ -11193,13 +11193,13 @@
                                                                                                                                                             ]
                                                                                                                                                           },
                                                                                                                                                           "then": {
-                                                                                                                                                            "$ref": "#/definitions/trajectory"
+                                                                                                                                                            "$ref": "#/definitions/strata"
                                                                                                                                                           },
                                                                                                                                                           "else": {
                                                                                                                                                             "if": {
                                                                                                                                                               "properties": {
                                                                                                                                                                 "type": {
-                                                                                                                                                                  "const": "numberLine"
+                                                                                                                                                                  "const": "trajectory"
                                                                                                                                                                 }
                                                                                                                                                               },
                                                                                                                                                               "required": [
@@ -11207,13 +11207,13 @@
                                                                                                                                                               ]
                                                                                                                                                             },
                                                                                                                                                             "then": {
-                                                                                                                                                              "$ref": "#/definitions/numberLine"
+                                                                                                                                                              "$ref": "#/definitions/trajectory"
                                                                                                                                                             },
                                                                                                                                                             "else": {
                                                                                                                                                               "if": {
                                                                                                                                                                 "properties": {
                                                                                                                                                                   "type": {
-                                                                                                                                                                    "const": "columnChart"
+                                                                                                                                                                    "const": "numberLine"
                                                                                                                                                                   }
                                                                                                                                                                 },
                                                                                                                                                                 "required": [
@@ -11221,21 +11221,36 @@
                                                                                                                                                                 ]
                                                                                                                                                               },
                                                                                                                                                               "then": {
-                                                                                                                                                                "$ref": "#/definitions/columnChart"
+                                                                                                                                                                "$ref": "#/definitions/numberLine"
                                                                                                                                                               },
                                                                                                                                                               "else": {
                                                                                                                                                                 "if": {
                                                                                                                                                                   "properties": {
                                                                                                                                                                     "type": {
-                                                                                                                                                                      "const": "group"
+                                                                                                                                                                      "const": "columnChart"
                                                                                                                                                                     }
-                                                                                                                                                                  }
+                                                                                                                                                                  },
+                                                                                                                                                                  "required": [
+                                                                                                                                                                    "type"
+                                                                                                                                                                  ]
                                                                                                                                                                 },
                                                                                                                                                                 "then": {
-                                                                                                                                                                  "$ref": "#/definitions/markGroup"
+                                                                                                                                                                  "$ref": "#/definitions/columnChart"
                                                                                                                                                                 },
                                                                                                                                                                 "else": {
-                                                                                                                                                                  "$ref": "#/definitions/markVisual"
+                                                                                                                                                                  "if": {
+                                                                                                                                                                    "properties": {
+                                                                                                                                                                      "type": {
+                                                                                                                                                                        "const": "group"
+                                                                                                                                                                      }
+                                                                                                                                                                    }
+                                                                                                                                                                  },
+                                                                                                                                                                  "then": {
+                                                                                                                                                                    "$ref": "#/definitions/markGroup"
+                                                                                                                                                                  },
+                                                                                                                                                                  "else": {
+                                                                                                                                                                    "$ref": "#/definitions/markVisual"
+                                                                                                                                                                  }
                                                                                                                                                                 }
                                                                                                                                                               }
                                                                                                                                                             }
@@ -45339,6 +45354,375 @@
         "xAxis",
         "yAxis",
         "series"
+      ]
+    },
+    "examCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "strokeWidth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fontSize": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "type": {
+          "const": "examCard"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "paddingX": {
+          "type": "number",
+          "minimum": 0
+        },
+        "paddingY": {
+          "type": "number",
+          "minimum": 0
+        },
+        "leading": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "wrap": {
+          "type": "boolean"
+        },
+        "align": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "fill": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "stroke": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "corner": {
+          "type": "number",
+          "minimum": 0
+        },
+        "badge": {
+          "type": "string"
+        },
+        "badgeX": {
+          "type": "number"
+        },
+        "badgeY": {
+          "type": "number"
+        },
+        "badgeRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "badgeFill": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "badgeColor": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "blankWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "text": {
+          "type": "string"
+        },
+        "labelFill": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "pointer": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 0
+            },
+            "strokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ]
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "line"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "x2": {
+                    "type": "number"
+                  },
+                  "y2": {
+                    "type": "number"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "dash": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "x",
+                  "y",
+                  "x2",
+                  "y2"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "north"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "x2": {
+                    "type": "number"
+                  },
+                  "y2": {
+                    "type": "number"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "kind",
+                  "x",
+                  "y",
+                  "x2",
+                  "y2"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "font": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "italic": {
+                    "type": "boolean"
+                  },
+                  "angle": {
+                    "type": "number"
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "haloWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "box": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "height": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "corner": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "tail": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "at": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "width": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "bend": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "height"
+                    ]
+                  },
+                  "leading": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "text",
+                  "x",
+                  "y"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "arrow"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "x2": {
+                    "type": "number"
+                  },
+                  "y2": {
+                    "type": "number"
+                  },
+                  "headLength": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "headWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "double": {
+                    "type": "boolean"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "kind",
+                  "x",
+                  "y",
+                  "x2",
+                  "y2"
+                ]
+              }
+            ]
+          }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "text",
+        "width"
       ]
     },
     "symbolLegend": {
@@ -82130,7 +82514,7 @@
                                                                                                             "if": {
                                                                                                               "properties": {
                                                                                                                 "type": {
-                                                                                                                  "const": "signalPlot"
+                                                                                                                  "const": "examCard"
                                                                                                                 }
                                                                                                               },
                                                                                                               "required": [
@@ -82138,13 +82522,13 @@
                                                                                                               ]
                                                                                                             },
                                                                                                             "then": {
-                                                                                                              "$ref": "#/definitions/signalPlot"
+                                                                                                              "$ref": "#/definitions/examCard"
                                                                                                             },
                                                                                                             "else": {
                                                                                                               "if": {
                                                                                                                 "properties": {
                                                                                                                   "type": {
-                                                                                                                    "const": "railCircuit"
+                                                                                                                    "const": "signalPlot"
                                                                                                                   }
                                                                                                                 },
                                                                                                                 "required": [
@@ -82152,13 +82536,13 @@
                                                                                                                 ]
                                                                                                               },
                                                                                                               "then": {
-                                                                                                                "$ref": "#/definitions/railCircuit"
+                                                                                                                "$ref": "#/definitions/signalPlot"
                                                                                                               },
                                                                                                               "else": {
                                                                                                                 "if": {
                                                                                                                   "properties": {
                                                                                                                     "type": {
-                                                                                                                      "const": "pendulum"
+                                                                                                                      "const": "railCircuit"
                                                                                                                     }
                                                                                                                   },
                                                                                                                   "required": [
@@ -82166,13 +82550,13 @@
                                                                                                                   ]
                                                                                                                 },
                                                                                                                 "then": {
-                                                                                                                  "$ref": "#/definitions/pendulum"
+                                                                                                                  "$ref": "#/definitions/railCircuit"
                                                                                                                 },
                                                                                                                 "else": {
                                                                                                                   "if": {
                                                                                                                     "properties": {
                                                                                                                       "type": {
-                                                                                                                        "const": "nerveDiagram"
+                                                                                                                        "const": "pendulum"
                                                                                                                       }
                                                                                                                     },
                                                                                                                     "required": [
@@ -82180,13 +82564,13 @@
                                                                                                                     ]
                                                                                                                   },
                                                                                                                   "then": {
-                                                                                                                    "$ref": "#/definitions/nerveDiagram"
+                                                                                                                    "$ref": "#/definitions/pendulum"
                                                                                                                   },
                                                                                                                   "else": {
                                                                                                                     "if": {
                                                                                                                       "properties": {
                                                                                                                         "type": {
-                                                                                                                          "const": "chromosomeSet"
+                                                                                                                          "const": "nerveDiagram"
                                                                                                                         }
                                                                                                                       },
                                                                                                                       "required": [
@@ -82194,13 +82578,13 @@
                                                                                                                       ]
                                                                                                                     },
                                                                                                                     "then": {
-                                                                                                                      "$ref": "#/definitions/chromosomeSet"
+                                                                                                                      "$ref": "#/definitions/nerveDiagram"
                                                                                                                     },
                                                                                                                     "else": {
                                                                                                                       "if": {
                                                                                                                         "properties": {
                                                                                                                           "type": {
-                                                                                                                            "const": "intervalStrip"
+                                                                                                                            "const": "chromosomeSet"
                                                                                                                           }
                                                                                                                         },
                                                                                                                         "required": [
@@ -82208,13 +82592,13 @@
                                                                                                                         ]
                                                                                                                       },
                                                                                                                       "then": {
-                                                                                                                        "$ref": "#/definitions/intervalStrip"
+                                                                                                                        "$ref": "#/definitions/chromosomeSet"
                                                                                                                       },
                                                                                                                       "else": {
                                                                                                                         "if": {
                                                                                                                           "properties": {
                                                                                                                             "type": {
-                                                                                                                              "const": "flowDiagram"
+                                                                                                                              "const": "intervalStrip"
                                                                                                                             }
                                                                                                                           },
                                                                                                                           "required": [
@@ -82222,13 +82606,13 @@
                                                                                                                           ]
                                                                                                                         },
                                                                                                                         "then": {
-                                                                                                                          "$ref": "#/definitions/flowDiagram"
+                                                                                                                          "$ref": "#/definitions/intervalStrip"
                                                                                                                         },
                                                                                                                         "else": {
                                                                                                                           "if": {
                                                                                                                             "properties": {
                                                                                                                               "type": {
-                                                                                                                                "const": "crystalCell"
+                                                                                                                                "const": "flowDiagram"
                                                                                                                               }
                                                                                                                             },
                                                                                                                             "required": [
@@ -82236,13 +82620,13 @@
                                                                                                                             ]
                                                                                                                           },
                                                                                                                           "then": {
-                                                                                                                            "$ref": "#/definitions/crystalCell"
+                                                                                                                            "$ref": "#/definitions/flowDiagram"
                                                                                                                           },
                                                                                                                           "else": {
                                                                                                                             "if": {
                                                                                                                               "properties": {
                                                                                                                                 "type": {
-                                                                                                                                  "const": "latticeNetwork"
+                                                                                                                                  "const": "crystalCell"
                                                                                                                                 }
                                                                                                                               },
                                                                                                                               "required": [
@@ -82250,13 +82634,13 @@
                                                                                                                               ]
                                                                                                                             },
                                                                                                                             "then": {
-                                                                                                                              "$ref": "#/definitions/latticeNetwork"
+                                                                                                                              "$ref": "#/definitions/crystalCell"
                                                                                                                             },
                                                                                                                             "else": {
                                                                                                                               "if": {
                                                                                                                                 "properties": {
                                                                                                                                   "type": {
-                                                                                                                                    "const": "tetrahedralNet"
+                                                                                                                                    "const": "latticeNetwork"
                                                                                                                                   }
                                                                                                                                 },
                                                                                                                                 "required": [
@@ -82264,13 +82648,13 @@
                                                                                                                                 ]
                                                                                                                               },
                                                                                                                               "then": {
-                                                                                                                                "$ref": "#/definitions/tetrahedralNet"
+                                                                                                                                "$ref": "#/definitions/latticeNetwork"
                                                                                                                               },
                                                                                                                               "else": {
                                                                                                                                 "if": {
                                                                                                                                   "properties": {
                                                                                                                                     "type": {
-                                                                                                                                      "const": "radialDiagram"
+                                                                                                                                      "const": "tetrahedralNet"
                                                                                                                                     }
                                                                                                                                   },
                                                                                                                                   "required": [
@@ -82278,13 +82662,13 @@
                                                                                                                                   ]
                                                                                                                                 },
                                                                                                                                 "then": {
-                                                                                                                                  "$ref": "#/definitions/radialDiagram"
+                                                                                                                                  "$ref": "#/definitions/tetrahedralNet"
                                                                                                                                 },
                                                                                                                                 "else": {
                                                                                                                                   "if": {
                                                                                                                                     "properties": {
                                                                                                                                       "type": {
-                                                                                                                                        "const": "pointCloud"
+                                                                                                                                        "const": "radialDiagram"
                                                                                                                                       }
                                                                                                                                     },
                                                                                                                                     "required": [
@@ -82292,13 +82676,13 @@
                                                                                                                                     ]
                                                                                                                                   },
                                                                                                                                   "then": {
-                                                                                                                                    "$ref": "#/definitions/pointCloud"
+                                                                                                                                    "$ref": "#/definitions/radialDiagram"
                                                                                                                                   },
                                                                                                                                   "else": {
                                                                                                                                     "if": {
                                                                                                                                       "properties": {
                                                                                                                                         "type": {
-                                                                                                                                          "const": "orbitalBoxes"
+                                                                                                                                          "const": "pointCloud"
                                                                                                                                         }
                                                                                                                                       },
                                                                                                                                       "required": [
@@ -82306,13 +82690,13 @@
                                                                                                                                       ]
                                                                                                                                     },
                                                                                                                                     "then": {
-                                                                                                                                      "$ref": "#/definitions/orbitalBoxes"
+                                                                                                                                      "$ref": "#/definitions/pointCloud"
                                                                                                                                     },
                                                                                                                                     "else": {
                                                                                                                                       "if": {
                                                                                                                                         "properties": {
                                                                                                                                           "type": {
-                                                                                                                                            "const": "particleScene"
+                                                                                                                                            "const": "orbitalBoxes"
                                                                                                                                           }
                                                                                                                                         },
                                                                                                                                         "required": [
@@ -82320,13 +82704,13 @@
                                                                                                                                         ]
                                                                                                                                       },
                                                                                                                                       "then": {
-                                                                                                                                        "$ref": "#/definitions/particleScene"
+                                                                                                                                        "$ref": "#/definitions/orbitalBoxes"
                                                                                                                                       },
                                                                                                                                       "else": {
                                                                                                                                         "if": {
                                                                                                                                           "properties": {
                                                                                                                                             "type": {
-                                                                                                                                              "const": "periodChart"
+                                                                                                                                              "const": "particleScene"
                                                                                                                                             }
                                                                                                                                           },
                                                                                                                                           "required": [
@@ -82334,13 +82718,13 @@
                                                                                                                                           ]
                                                                                                                                         },
                                                                                                                                         "then": {
-                                                                                                                                          "$ref": "#/definitions/periodChart"
+                                                                                                                                          "$ref": "#/definitions/particleScene"
                                                                                                                                         },
                                                                                                                                         "else": {
                                                                                                                                           "if": {
                                                                                                                                             "properties": {
                                                                                                                                               "type": {
-                                                                                                                                                "const": "naturalSymbols"
+                                                                                                                                                "const": "periodChart"
                                                                                                                                               }
                                                                                                                                             },
                                                                                                                                             "required": [
@@ -82348,13 +82732,13 @@
                                                                                                                                             ]
                                                                                                                                           },
                                                                                                                                           "then": {
-                                                                                                                                            "$ref": "#/definitions/naturalSymbols"
+                                                                                                                                            "$ref": "#/definitions/periodChart"
                                                                                                                                           },
                                                                                                                                           "else": {
                                                                                                                                             "if": {
                                                                                                                                               "properties": {
                                                                                                                                                 "type": {
-                                                                                                                                                  "const": "glassware"
+                                                                                                                                                  "const": "naturalSymbols"
                                                                                                                                                 }
                                                                                                                                               },
                                                                                                                                               "required": [
@@ -82362,13 +82746,13 @@
                                                                                                                                               ]
                                                                                                                                             },
                                                                                                                                             "then": {
-                                                                                                                                              "$ref": "#/definitions/glassware"
+                                                                                                                                              "$ref": "#/definitions/naturalSymbols"
                                                                                                                                             },
                                                                                                                                             "else": {
                                                                                                                                               "if": {
                                                                                                                                                 "properties": {
                                                                                                                                                   "type": {
-                                                                                                                                                    "const": "windField"
+                                                                                                                                                    "const": "glassware"
                                                                                                                                                   }
                                                                                                                                                 },
                                                                                                                                                 "required": [
@@ -82376,13 +82760,13 @@
                                                                                                                                                 ]
                                                                                                                                               },
                                                                                                                                               "then": {
-                                                                                                                                                "$ref": "#/definitions/windField"
+                                                                                                                                                "$ref": "#/definitions/glassware"
                                                                                                                                               },
                                                                                                                                               "else": {
                                                                                                                                                 "if": {
                                                                                                                                                   "properties": {
                                                                                                                                                     "type": {
-                                                                                                                                                      "const": "drawingGuide"
+                                                                                                                                                      "const": "windField"
                                                                                                                                                     }
                                                                                                                                                   },
                                                                                                                                                   "required": [
@@ -82390,13 +82774,13 @@
                                                                                                                                                   ]
                                                                                                                                                 },
                                                                                                                                                 "then": {
-                                                                                                                                                  "$ref": "#/definitions/drawingGuide"
+                                                                                                                                                  "$ref": "#/definitions/windField"
                                                                                                                                                 },
                                                                                                                                                 "else": {
                                                                                                                                                   "if": {
                                                                                                                                                     "properties": {
                                                                                                                                                       "type": {
-                                                                                                                                                        "const": "inclineTrack"
+                                                                                                                                                        "const": "drawingGuide"
                                                                                                                                                       }
                                                                                                                                                     },
                                                                                                                                                     "required": [
@@ -82404,13 +82788,13 @@
                                                                                                                                                     ]
                                                                                                                                                   },
                                                                                                                                                   "then": {
-                                                                                                                                                    "$ref": "#/definitions/inclineTrack"
+                                                                                                                                                    "$ref": "#/definitions/drawingGuide"
                                                                                                                                                   },
                                                                                                                                                   "else": {
                                                                                                                                                     "if": {
                                                                                                                                                       "properties": {
                                                                                                                                                         "type": {
-                                                                                                                                                          "const": "strata"
+                                                                                                                                                          "const": "inclineTrack"
                                                                                                                                                         }
                                                                                                                                                       },
                                                                                                                                                       "required": [
@@ -82418,13 +82802,13 @@
                                                                                                                                                       ]
                                                                                                                                                     },
                                                                                                                                                     "then": {
-                                                                                                                                                      "$ref": "#/definitions/strata"
+                                                                                                                                                      "$ref": "#/definitions/inclineTrack"
                                                                                                                                                     },
                                                                                                                                                     "else": {
                                                                                                                                                       "if": {
                                                                                                                                                         "properties": {
                                                                                                                                                           "type": {
-                                                                                                                                                            "const": "trajectory"
+                                                                                                                                                            "const": "strata"
                                                                                                                                                           }
                                                                                                                                                         },
                                                                                                                                                         "required": [
@@ -82432,13 +82816,13 @@
                                                                                                                                                         ]
                                                                                                                                                       },
                                                                                                                                                       "then": {
-                                                                                                                                                        "$ref": "#/definitions/trajectory"
+                                                                                                                                                        "$ref": "#/definitions/strata"
                                                                                                                                                       },
                                                                                                                                                       "else": {
                                                                                                                                                         "if": {
                                                                                                                                                           "properties": {
                                                                                                                                                             "type": {
-                                                                                                                                                              "const": "numberLine"
+                                                                                                                                                              "const": "trajectory"
                                                                                                                                                             }
                                                                                                                                                           },
                                                                                                                                                           "required": [
@@ -82446,13 +82830,13 @@
                                                                                                                                                           ]
                                                                                                                                                         },
                                                                                                                                                         "then": {
-                                                                                                                                                          "$ref": "#/definitions/numberLine"
+                                                                                                                                                          "$ref": "#/definitions/trajectory"
                                                                                                                                                         },
                                                                                                                                                         "else": {
                                                                                                                                                           "if": {
                                                                                                                                                             "properties": {
                                                                                                                                                               "type": {
-                                                                                                                                                                "const": "columnChart"
+                                                                                                                                                                "const": "numberLine"
                                                                                                                                                               }
                                                                                                                                                             },
                                                                                                                                                             "required": [
@@ -82460,21 +82844,36 @@
                                                                                                                                                             ]
                                                                                                                                                           },
                                                                                                                                                           "then": {
-                                                                                                                                                            "$ref": "#/definitions/columnChart"
+                                                                                                                                                            "$ref": "#/definitions/numberLine"
                                                                                                                                                           },
                                                                                                                                                           "else": {
                                                                                                                                                             "if": {
                                                                                                                                                               "properties": {
                                                                                                                                                                 "type": {
-                                                                                                                                                                  "const": "group"
+                                                                                                                                                                  "const": "columnChart"
                                                                                                                                                                 }
-                                                                                                                                                              }
+                                                                                                                                                              },
+                                                                                                                                                              "required": [
+                                                                                                                                                                "type"
+                                                                                                                                                              ]
                                                                                                                                                             },
                                                                                                                                                             "then": {
-                                                                                                                                                              "$ref": "#/definitions/markGroup"
+                                                                                                                                                              "$ref": "#/definitions/columnChart"
                                                                                                                                                             },
                                                                                                                                                             "else": {
-                                                                                                                                                              "$ref": "#/definitions/markVisual"
+                                                                                                                                                              "if": {
+                                                                                                                                                                "properties": {
+                                                                                                                                                                  "type": {
+                                                                                                                                                                    "const": "group"
+                                                                                                                                                                  }
+                                                                                                                                                                }
+                                                                                                                                                              },
+                                                                                                                                                              "then": {
+                                                                                                                                                                "$ref": "#/definitions/markGroup"
+                                                                                                                                                              },
+                                                                                                                                                              "else": {
+                                                                                                                                                                "$ref": "#/definitions/markVisual"
+                                                                                                                                                              }
                                                                                                                                                             }
                                                                                                                                                           }
                                                                                                                                                         }

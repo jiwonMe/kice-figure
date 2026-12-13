@@ -101,6 +101,7 @@ const aliases = [
   ["chromosomeSet", "염색체", "핵형"],
   ["nerveDiagram", "신경섬유", "뉴런", "흥분전도", "신경세포"],
   ["railCircuit", "도체막대", "금속막대", "도체레일"],
+  ["examCard", "설명카드", "번호설명", "지시선", "답란", "빈칸"],
   ["symbolLegend", "범례", "기호설명"],
   ["inductionLoop", "도선고리", "금속고리", "전자기유도", "원형고리"],
   ["manometer", "압력계", "u자관", "마노미터", "수은주"],

@@ -67,6 +67,8 @@ import type { RailCircuitMark } from '../src/physics/electricity/rail-types'
 import { SignalControls } from './charts/SignalControls'
 import type { SignalPlotMark } from '../src/charts/signal-types'
 import { KeyControls } from './diagrams/KeyControls'
+import { CardControls } from './diagrams/CardControls'
+import type { ExamCardMark } from '../src/diagrams/card-types'
 import type { SymbolLegendMark } from '../src/diagrams/key-types'
 import { InductionControls } from './physics/electricity/InductionControls'
 import type { InductionLoopMark } from '../src/physics/electricity/induction-types'
@@ -590,6 +592,8 @@ function Controls({
     return <FluxControls mark={m as FieldLinesMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'inductionLoop')
     return <InductionControls mark={m as InductionLoopMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'examCard')
+    return <CardControls mark={m as ExamCardMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'symbolLegend')
     return <KeyControls mark={m as SymbolLegendMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'signalPlot')

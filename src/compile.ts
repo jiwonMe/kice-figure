@@ -24,6 +24,7 @@ import {nerveDiagram} from "./biology/nerve.js";
 import {pendulum} from "./physics/mechanics/pendulum.js";
 import {railCircuit} from "./physics/electricity/rail.js";
 import {signalPlot} from "./charts/signal.js";
+import {examCard} from "./diagrams/card.js";
 import {symbolLegend} from "./diagrams/key.js";
 import {inductionLoop} from "./physics/electricity/induction.js";
 import {fieldLines} from "./physics/electricity/flux.js";
@@ -307,6 +308,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(fieldLines(mark), mark);
     } else if (mark.type === "inductionLoop") {
       emit(inductionLoop(mark), mark);
+    } else if (mark.type === "examCard") {
+      emit(examCard(mark), mark);
     } else if (mark.type === "symbolLegend") {
       emit(symbolLegend(mark), mark);
     } else if (mark.type === "signalPlot") {

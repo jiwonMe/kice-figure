@@ -1,0 +1,35 @@
+import {annotations, base, flag, id, layout, number, object, positive, text} from "../diagram-schema.js";
+const distance = {...number, minimum: 0};
+const fields = {
+  width: positive,
+  height: positive,
+  paddingX: distance,
+  paddingY: distance,
+  leading: positive,
+  wrap: flag,
+  align: {enum: ["left", "center", "right"]},
+  fill: id,
+  stroke: id,
+  strokeWidth: distance,
+  corner: distance,
+  badge: text,
+  badgeX: number,
+  badgeY: number,
+  badgeRadius: positive,
+  badgeFill: id,
+  badgeColor: id,
+  blankWidth: positive,
+};
+export const cardStyle = object(fields, ["width"]);
+export const examCard = object(
+  {
+    ...layout,
+    type: {const: "examCard"},
+    ...fields,
+    text,
+    labelFill: id,
+    pointer: object({x: number, y: number, radius: distance, strokeWidth: positive}, ["x", "y"]),
+    annotations,
+  },
+  [...base, "text", "width"],
+);

@@ -2,7 +2,7 @@ import {devicePieces,glassPieces} from '../../src/apparatus/piece-compose'
 import type { Insert } from '../objects'
 type Kind=Parameters<Insert>[0]
 export const sections: [string, Kind[]][] = [
-  ['기본 요소', ['rect', 'circle', 'rule', 'text', 'drawingGuide', 'fraction', 'image']],
+  ['기본 요소', ['rect', 'circle', 'rule', 'text', 'examCard', 'drawingGuide', 'fraction', 'image']],
   ['장치 부품', devicePieces],
   ['유리 용기', glassPieces],
   ['그래프와 표', ['numberLine', 'columnChart', 'bars', 'lineChart', 'scatter', 'stepPlot', 'signalPlot', 'table', 'radialDiagram', 'symbolLegend']],

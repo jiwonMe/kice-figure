@@ -142,11 +142,11 @@ export class DiagramPainter {
     this.path(`M${x},${y}h${w}v${h}h${-w}Z`, width, fill, stroke);
   }
 
-  frame(x: number, y: number, box: DiagramBox) {
+  frame(x: number, y: number, box: DiagramBox, strokeWidth = 1.1, fill = "white", stroke?: string) {
     const {width: w, height: h, corner = 0} = box;
-    if (box.tail) return this.path(calloutGeometry({x, y}, box).d, 1.1, "white");
+    if (box.tail) return this.path(calloutGeometry({x, y}, box).d, strokeWidth, fill, stroke);
     const r = Math.max(0, Math.min(w / 2, h / 2, corner));
-    if (!r) this.rect(x - w / 2, y - h / 2, w, h, 1.1, "white");
+    if (!r) this.rect(x - w / 2, y - h / 2, w, h, strokeWidth, fill, stroke);
     else {
       const l = x - w / 2,
         t = y - h / 2,
@@ -154,8 +154,9 @@ export class DiagramPainter {
         bottom = t + h;
       this.path(
         `M${l + r},${t}H${right - r}q${r},0 ${r},${r}V${bottom - r}q0,${r} ${-r},${r}H${l + r}q${-r},0 ${-r},${-r}V${t + r}q0,${-r} ${r},${-r}Z`,
-        1.1,
-        "white",
+        strokeWidth,
+        fill,
+        stroke,
       );
     }
   }

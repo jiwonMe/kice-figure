@@ -1,0 +1,36 @@
+import type {DiagramPoint, DiagramAnnotation} from "../graphics/diagram-types.js";
+
+/** The same style can be attached to a geographic label or a free-standing note. */
+export interface CardStyle {
+  width: number;
+  /** Minimum height. Extra lines grow the frame. */
+  height?: number;
+  paddingX?: number;
+  paddingY?: number;
+  leading?: number;
+  wrap?: boolean;
+  align?: "left" | "center" | "right";
+  fill?: string;
+  stroke?: string;
+  strokeWidth?: number;
+  corner?: number;
+  /** A separate, editable numbered disc near the upper left corner. */
+  badge?: string;
+  badgeX?: number;
+  badgeY?: number;
+  badgeRadius?: number;
+  badgeFill?: string;
+  badgeColor?: string;
+  /** Minimum width of an inline [[answer]] box. */
+  blankWidth?: number;
+}
+export interface ExamCardMark extends CardStyle, DiagramPoint {
+  type: "examCard";
+  name?: string;
+  text: string;
+  fontSize?: number;
+  labelFill?: string;
+  /** Relative to the centre. No pointer creates a text-only card. */
+  pointer?: DiagramPoint & {radius?: number; strokeWidth?: number};
+  annotations?: DiagramAnnotation[];
+}

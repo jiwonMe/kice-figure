@@ -1,0 +1,89 @@
+import {printLabelWidth} from "../print/typography.js";
+import type {CardStyle} from "./card-types.js";
+
+type Run = {text: string; blank: boolean; width: number};
+type Line = {runs: Run[]; width: number};
+const chunks = (s: string) => s.match(/\[\[[^\]\n]*\]\]|\s+|[^\s\[]+|\[/gu) ?? [];
+// Only explicit double brackets create an answer box. Ordinary parentheses,
+// single brackets, punctuation, and hard line breaks are kept as entered.
+function textLines(text: string, size: number, c: CardStyle, available: number) {
+  const lines: Line[] = [];
+  const measure = (t: string) => printLabelWidth(t, size);
+  for (const line of text.split(/\r?\n/)) {
+    let row: Line = {runs: [], width: 0};
+    function finish() {
+      lines.push(row);
+      row = {runs: [], width: 0};
+    }
+    function add(t: string, w: number, blank = false) {
+      const last = row.runs.at(-1);
+      if (!blank && last && !last.blank) {
+        last.text += t;
+        last.width += w;
+      } else row.runs.push({text: t, width: w, blank});
+      row.width += w;
+    }
+    let space = "";
+    for (const token of chunks(line)) {
+      if (!token.trim()) {
+        space += token;
+        continue;
+      }
+      const blank = token.startsWith("[[");
+      const t = blank ? token.slice(2, -2).trim() : token;
+      const w = blank ? Math.max(measure(t) + size * 0.6, c.blankWidth ?? size * 3.25) : measure(t);
+      if (c.wrap !== false && row.runs.length && row.width + w + measure(space) > available) {
+        finish();
+        space = "";
+      }
+      if (space) add(space, measure(space));
+      space = "";
+      if (c.wrap !== false && !blank && w > available) {
+        for (const char of Array.from(t)) {
+          const width = measure(char);
+          if (row.runs.length && row.width + width > available) finish();
+          add(char, width);
+        }
+      } else add(t, w, blank);
+    }
+    finish();
+  }
+  return lines;
+}
+export function cardLayout(c: CardStyle, text: string, fs = 18) {
+  const px = c.paddingX ?? fs * 0.58,
+    py = c.paddingY ?? fs * 0.42;
+  const leading = c.leading ?? fs * 1.3;
+  const lines = textLines(text, fs, c, Math.max(fs, c.width - 2 * px));
+  const needed = lines.reduce((v, l) => Math.max(v, l.width), fs);
+  const width = Math.max(c.width, 2 * px + needed);
+  const lineHeights = lines.map((l) => (l.runs.some((v) => v.blank) ? fs * 1.31 : fs));
+  const rows = lines.map((l, i) => ({
+    ...l,
+    x: c.align === "center" ? -l.width / 2 : c.align === "right" ? width / 2 - px - l.width : -width / 2 + px,
+    y: (i - (lines.length - 1) / 2) * leading,
+  }));
+  const height = Math.max(
+    c.height ?? 0,
+    2 * py + (lines.length - 1) * leading + Math.max(lineHeights[0], lineHeights.at(-1)!),
+  );
+  const r = c.badgeRadius ?? fs * 0.63;
+  const badge = c.badge ? {x: -width / 2 + (c.badgeX ?? r * 0.27), y: -height / 2 + (c.badgeY ?? 0), r} : undefined;
+  return {rows, fs, leading, width, height, px, py, badge};
+}
+
+export function makeExamCard(x: number, y: number, unit = 1) {
+  return {
+    type: "examCard" as const,
+    x,
+    y,
+    name: "설명 카드",
+    text: "설명을 입력하세요.",
+    width: 184 * unit,
+    fontSize: 16 * unit,
+    corner: 8 * unit,
+    strokeWidth: unit,
+    badge: "1",
+    pointer: {x: -135 * unit, y: 70 * unit, radius: 3.5 * unit, strokeWidth: 1.2 * unit},
+  };
+}

@@ -1,0 +1,115 @@
+import { useRef } from 'react'
+import { Toggle } from 'dialkit'
+import { RectangleHorizontal, RotateCcw } from 'lucide-react'
+import { cardLayout } from '../../src/diagrams/card-layout'
+import type { ExamCardMark } from '../../src/diagrams/card-types'
+import { controls, type ScienceProps } from '../properties/ScienceFields'
+import { Section } from '../properties/PropertyControls'
+
+export function CardBody({ text, change }: { text: string; change: (v: string) => void }) {
+  const ref = useRef<HTMLTextAreaElement>(null)
+  function blank() {
+    const t = ref.current
+    if (!t) return
+    const a = t.selectionStart,
+      b = t.selectionEnd
+    const part = text.slice(a, b) || '(가)'
+    change(text.slice(0, a) + '[[' + part + ']]' + text.slice(b))
+    requestAnimationFrame(() => {
+      t.focus()
+      t.setSelectionRange(a + 2, a + 2 + part.length)
+    })
+  }
+  return (
+    <>
+      <textarea
+        ref={ref}
+        rows={Math.min(9, Math.max(3, text.split('\n').length + 1))}
+        value={text}
+        aria-label="설명 카드 본문"
+        placeholder="설명을 입력하세요."
+        className="w-full resize-y rounded-md bg-secondary px-2 py-2 text-xs leading-relaxed outline-none focus:ring-1 focus:ring-sky-500"
+        onChange={(e) => change(e.target.value)}
+      />
+      <div className="science-row">
+        <button onClick={blank} title="선택한 글자를 답란으로 만들거나 현재 위치에 추가">
+          <RectangleHorizontal />
+          답란 넣기
+        </button>
+      </div>
+      <p className="science-help">답란은 [[(가)]]처럼 표시합니다. 괄호 두 쌍을 지우면 일반 글자가 됩니다.</p>
+    </>
+  )
+}
+export function CardControls(props: ScienceProps<ExamCardMark>) {
+  const m = props.mark
+  const { text, set, clear, choose, num, toggle } = controls(props)
+  const { fs, leading, px, py, width, height, badge } = cardLayout(m, m.text, m.fontSize)
+  const content = (
+    <Section name="설명 카드">
+      <CardBody text={m.text} change={(v) => set(['text'], v, true)} />
+      {num(['fontSize'], '글자 크기', fs, 1, 240)}
+      {choose(['align'], '정렬', { left: '왼쪽', center: '가운데', right: '오른쪽' })}
+      {toggle(['wrap'], '자동 줄 바꿈', true)}
+      {num(['leading'], '줄 간격', leading, 1, 300)}
+      {m.text.includes('[[') && num(['blankWidth'], '답란 너비', fs * 3.25, 1, 600)}
+      {text(['labelFill'], '글자색', '#111111')}
+    </Section>
+  )
+  if (props.dataTab) return content
+  return (
+    <>
+      {content}
+      <Section name="테두리와 여백">
+        {num(['width'], '카드 너비', width, 1, 4000)}
+        {num(['height'], '최소 높이', height, 1, 4000)}
+        {m.height && (
+          <div className="science-row">
+            <button onClick={() => clear(['height'])}>
+              <RotateCcw />
+              내용 높이에 맞춤
+            </button>
+          </div>
+        )}
+        {num(['paddingX'], '좌우 여백', px, 0, 300)}
+        {num(['paddingY'], '상하 여백', py, 0, 300)}
+        {num(['corner'], '모서리 반경', 0, 0, 500)}
+        {num(['strokeWidth'], '선 굵기', 1, 0, 24)}
+        {text(['fill'], '배경색', '#ffffff')}
+        {text(['stroke'], '선 색', '#111111')}
+      </Section>
+      <Section name="순서와 지시선">
+        <Toggle
+          label="순서 번호"
+          checked={m.badge != null}
+          onChange={(v) => (v ? set(['badge'], '1') : clear(['badge']))}
+        />
+        {m.badge != null && (
+          <>
+            {text(['badge'], '번호')}
+            {num(['badgeRadius'], '번호 반경', badge?.r ?? fs * 0.63, 0.1, 140)}
+            {text(['badgeFill'], '번호 배경색', '#111111')}
+            {text(['badgeColor'], '번호 글자색', '#ffffff')}
+          </>
+        )}
+        <Toggle
+          label="지시선"
+          checked={!!m.pointer}
+          onChange={(v) => (v ? set(['pointer'], { x: -width * 0.75, y: height }) : clear(['pointer']))}
+        />
+        {m.pointer && (
+          <>
+            {num(['pointer', 'radius'], '지점 크기', 3.25, 0, 80)}
+            {num(['pointer', 'strokeWidth'], '지시선 굵기', 1.1, 0.1, 30)}
+            {num(['pointer', 'x'], '지시점 X', 0, -4000, 4000)}
+            {num(['pointer', 'y'], '지시점 Y', 0, -4000, 4000)}
+            <p className="science-help">
+              카드만 끌면 지시점이 고정됩니다. 번호는 Shift로 모서리에 맞추고 지시점은 Shift로 15°씩 움직일 수
+              있습니다.
+            </p>
+          </>
+        )}
+      </Section>
+    </>
+  )
+}
