@@ -1,3 +1,4 @@
+import { patternHandles } from './pattern-handles'
 import { colorGrips } from './gradient-handles'
 import { contourColors } from '../src/gradient'
 import type { ContourDrawingMark } from '../src/contour-types'
@@ -34,7 +35,7 @@ export function contourHandles(m: ContourDrawingMark, base: Path) {
       label: name,
       cursor: 'move',
       drag: move(false),
-      visual: { kind: 'contourPath', d, ...center, filled: !!s.fill, group: s.group },
+      visual: { kind: 'contourPath', d, ...center, filled: !!s.fill || !!s.pattern, group: s.group },
     })
     if (s.fill && s.endFill && w > 0 && h > 0) {
       const rx = w / 2,
@@ -83,6 +84,10 @@ export function contourHandles(m: ContourDrawingMark, base: Path) {
         )
       }
     }
+    if (s.pattern)
+      edges.push(
+        ...patternHandles(s.pattern, [...p, 'pattern'], center, Math.hypot(w, h) / 2, 'pattern:' + s.id, name),
+      )
     const grips = curveHandles(s.knots, [...p, 'knots'], key, name, { parent: focus })
     nodes.push(...grips.knots)
     tangents.push(...grips.tangents)

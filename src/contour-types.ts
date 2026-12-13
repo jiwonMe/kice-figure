@@ -14,6 +14,11 @@ export interface DrawingContour {
   strokeWidth?: number;
   stroke?: string;
   dash?: number[];
+  dashOffset?: number;
+  strokeCap?: "butt" | "round" | "square";
+  strokeJoin?: "round" | "miter" | "bevel";
+  strokeOpacity?: number;
+  fillOpacity?: number;
   fill?: string;
   /** Optional gradient from fill to endFill. Positive angles are counterclockwise. */
   endFill?: string;

@@ -19090,9 +19090,21 @@
                     "enum": [
                       "hatch",
                       "dots",
+                      "brick",
+                      "crosses",
+                      "chevron",
+                      "bars",
+                      "pebbles",
                       "grain",
                       "fibers"
                     ]
+                  },
+                  "pitch": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "offset": {
+                    "type": "number"
                   },
                   "angle": {
                     "type": "number"
@@ -19344,9 +19356,21 @@
                           "enum": [
                             "hatch",
                             "dots",
+                            "brick",
+                            "crosses",
+                            "chevron",
+                            "bars",
+                            "pebbles",
                             "grain",
                             "fibers"
                           ]
+                        },
+                        "pitch": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "offset": {
+                          "type": "number"
                         },
                         "angle": {
                           "type": "number"
@@ -25077,9 +25101,21 @@
                                       "enum": [
                                         "hatch",
                                         "dots",
+                                        "brick",
+                                        "crosses",
+                                        "chevron",
+                                        "bars",
+                                        "pebbles",
                                         "grain",
                                         "fibers"
                                       ]
+                                    },
+                                    "pitch": {
+                                      "type": "number",
+                                      "exclusiveMinimum": 0
+                                    },
+                                    "offset": {
+                                      "type": "number"
                                     },
                                     "angle": {
                                       "type": "number"
@@ -27209,9 +27245,21 @@
                     "enum": [
                       "hatch",
                       "dots",
+                      "brick",
+                      "crosses",
+                      "chevron",
+                      "bars",
+                      "pebbles",
                       "grain",
                       "fibers"
                     ]
+                  },
+                  "pitch": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "offset": {
+                    "type": "number"
                   },
                   "angle": {
                     "type": "number"
@@ -27760,9 +27808,21 @@
                           "enum": [
                             "hatch",
                             "dots",
+                            "brick",
+                            "crosses",
+                            "chevron",
+                            "bars",
+                            "pebbles",
                             "grain",
                             "fibers"
                           ]
+                        },
+                        "pitch": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "offset": {
+                          "type": "number"
                         },
                         "angle": {
                           "type": "number"
@@ -28023,9 +28083,21 @@
                   "enum": [
                     "hatch",
                     "dots",
+                    "brick",
+                    "crosses",
+                    "chevron",
+                    "bars",
+                    "pebbles",
                     "grain",
                     "fibers"
                   ]
+                },
+                "pitch": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "offset": {
+                  "type": "number"
                 },
                 "angle": {
                   "type": "number"
@@ -30600,9 +30672,21 @@
                           "enum": [
                             "hatch",
                             "dots",
+                            "brick",
+                            "crosses",
+                            "chevron",
+                            "bars",
+                            "pebbles",
                             "grain",
                             "fibers"
                           ]
+                        },
+                        "pitch": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "offset": {
+                          "type": "number"
                         },
                         "angle": {
                           "type": "number"
@@ -47668,6 +47752,33 @@
                 },
                 "minItems": 1
               },
+              "dashOffset": {
+                "type": "number"
+              },
+              "strokeCap": {
+                "enum": [
+                  "butt",
+                  "round",
+                  "square"
+                ]
+              },
+              "strokeJoin": {
+                "enum": [
+                  "round",
+                  "miter",
+                  "bevel"
+                ]
+              },
+              "strokeOpacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "fillOpacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
               "fill": {
                 "type": "string",
                 "pattern": "\\S"
@@ -47707,9 +47818,21 @@
                     "enum": [
                       "hatch",
                       "dots",
+                      "brick",
+                      "crosses",
+                      "chevron",
+                      "bars",
+                      "pebbles",
                       "grain",
                       "fibers"
                     ]
+                  },
+                  "pitch": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "offset": {
+                    "type": "number"
                   },
                   "angle": {
                     "type": "number"

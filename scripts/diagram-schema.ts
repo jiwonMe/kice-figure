@@ -1,3 +1,4 @@
+import {inkKinds} from "../src/pattern-motifs.js";
 export const id = {type: "string", pattern: "\\S"};
 export const number = {type: "number"};
 export const positive = {type: "number", exclusiveMinimum: 0};
@@ -12,7 +13,7 @@ export const object = (properties: Record<string, unknown>, required: string[] =
 });
 export const position = {x: number, y: number};
 export const inkPattern = object(
-  {kind: {enum: ["hatch", "dots","grain","fibers"]}, angle: number, spacing: positive, size: positive, phase: number, color: id,seed:{type:"integer"},length:positive,opacity:fraction},
+  {kind: {enum: [...inkKinds]}, pitch:positive,offset:number,angle: number, spacing: positive, size: positive, phase: number, color: id,seed:{type:"integer"},length:positive,opacity:fraction},
   ["kind", "spacing"],
 );
 export const label = {

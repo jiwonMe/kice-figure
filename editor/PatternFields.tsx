@@ -1,48 +1,155 @@
-import type { InkPattern } from '../src/diagram-pattern'
+import { SlidersHorizontal, X } from 'lucide-react'
+import {
+  hasColumns,
+  inkAngle,
+  inkPitch,
+  inkKinds,
+  inkLength,
+  motifPath,
+  type InkPattern,
+  type InkKind,
+} from '../src/pattern-motifs'
 import { Pick } from './ScienceFields'
 import type { CommonFields } from './OffsetFields'
 import type { Path } from './model'
+
+const names: Record<InkKind, string> = {
+  hatch: '평행선',
+  dots: '점',
+  grain: '불규칙한 점',
+  fibers: '섬유',
+  brick: '벽돌',
+  crosses: '십자',
+  chevron: 'V자',
+  bars: '짧은 선',
+  pebbles: '자갈',
+}
+const swatches: Record<InkKind, React.ReactNode> = {
+  hatch: <path d="M-4 23L23-4M4 23L31-4M12 23L39-4M20 23L47-4M-12 23L15-4M-20 23L7-4" />,
+  dots: <path strokeWidth={2.25} strokeDasharray=".1 6.9" d="M5 3H40M1.5 8H40M5 13H40M1.5 18H40" />,
+  grain: (
+    <path
+      strokeWidth={1.85}
+      strokeDasharray=".1 5 .1 3 .1 8 .1 6 .1 4"
+      d="M2 2L34 4M0 8L37 6M5 11L35 13M2 16L38 17M6 19L36 20"
+    />
+  ),
+  fibers: (
+    <path d="M3 4Q9 6 12-2M0 17Q3 10 10 9M4 18L18 13M15 4L23 2M22 14L33 6M21 16L17 20M30 16L35 15M26 20L40 13M16 7L10 19M27 0L20 10M27 5L33 1" />
+  ),
+  ...(Object.fromEntries(
+    (['brick', 'crosses', 'chevron', 'pebbles', 'bars'] as const).map((kind) => [
+      kind,
+      <path d={motifPath({ kind, spacing: kind === 'brick' ? 6 : 7 }, { x: 18, y: 10 }, 24)} />,
+    ]),
+  ) as Record<'brick' | 'crosses' | 'chevron' | 'pebbles' | 'bars', React.ReactNode>),
+}
+export function PatternSwatches({ value, onPick }: { value?: InkKind; onPick: (kind?: InkKind) => void }) {
+  return (
+    <div className="ink-swatches" role="group" aria-label="무늬 견본">
+      <button title="무늬 없음" aria-label="무늬 없음" aria-pressed={!value} onClick={() => onPick()}>
+        <svg viewBox="0 0 36 20">
+          <path d="M-4 22L40-2" stroke="#fa4545" strokeWidth="2" />
+        </svg>
+      </button>
+      {inkKinds.map((kind) => (
+        <button
+          key={kind}
+          title={names[kind]}
+          aria-label={names[kind] + ' 무늬'}
+          aria-pressed={value === kind}
+          onClick={() => onPick(kind)}
+        >
+          <svg
+            viewBox="0 0 36 20"
+            preserveAspectRatio="xMidYMid slice"
+            fill="none"
+            stroke="#37373a"
+            strokeWidth={1.25}
+            strokeLinecap="round"
+          >
+            {swatches[kind]}
+          </svg>
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export function PatternFields({
   fields,
   path: q,
   value: v,
   radius: r,
+  onEdit,
+  editing,
+  onDone,
+  onPattern,
 }: {
   fields: CommonFields
   path: Path
   value?: InkPattern
   radius: number
+  onEdit?: () => void
+  editing?: boolean
+  onDone?: () => void
+  onPattern?: (pattern?: InkPattern) => void
 }) {
   const { set, num, text, clear } = fields
+  const minimum = (kind: InkKind) => Math.max(0.1, r / (kind === 'hatch' ? 4090 : 177))
+  const assign = (kind?: InkKind) => {
+    const next = kind ? { ...v, spacing: Math.max(v?.spacing ?? 7, minimum(kind)), kind } : undefined
+    if (next?.pitch && hasColumns(next.kind)) next.pitch = Math.max(next.pitch, minimum(kind!))
+    if (onPattern) return onPattern(next)
+    if (next) set(q, next)
+    else if (v) clear(q)
+  }
   return (
     <>
       <Pick
         label="무늬"
         value={v?.kind ?? ''}
-        options={[
-          ['', '없음'],
-          ['hatch', '평행선'],
-          ['dots', '점'],
-          ['grain', '불규칙한 점'],
-          ['fibers', '섬유'],
-        ]}
-        change={(kind) =>
-          kind
-            ? set(q, { ...v, spacing: Math.max(v?.spacing ?? 7, r / (kind !== 'hatch' ? 177 : 4090)), kind })
-            : clear(q)
-        }
+        options={[['', '없음'], ...inkKinds.map((kind): [string, string] => [kind, names[kind]])]}
+        change={(kind) => assign(kind ? (kind as InkKind) : undefined)}
       />
+      <PatternSwatches value={v?.kind} onPick={assign} />
       {v && (
         <>
+          {onEdit && (
+            <div className="science-row">
+              <button onClick={editing ? onDone : onEdit}>
+                {editing ? (
+                  <>
+                    <X />
+                    무늬 편집 완료
+                  </>
+                ) : (
+                  <>
+                    <SlidersHorizontal />
+                    캔버스에서 무늬 조절
+                  </>
+                )}
+              </button>
+            </div>
+          )}
+          {editing && (
+            <p className="science-help">
+              가운데를 끌어 시작점을 옮기고 양쪽 화살표로 간격을 맞춥니다. 원을 돌리면 방향이 바뀝니다. Shift로
+              15°씩 회전합니다.
+            </p>
+          )}
           {num(
             [...q, 'spacing'],
-            '간격',
+            hasColumns(v.kind) ? '세로 간격' : '간격',
             7,
-            Math.max(0.1, r / (v.kind !== 'hatch' ? 177 : 4090)),
-            Math.max(70, r / 177),
+            minimum(v.kind),
+            Math.max(150, r / 177),
           )}
-          {num([...q, 'angle'], '기울기', v.kind === 'dots' || v.kind === 'grain' ? 0 : 45, -180, 180)}
-          {num([...q, 'phase'], '시작 위치', 0, -20, 20)}
+          {hasColumns(v.kind) &&
+            num([...q, 'pitch'], '가로 간격', inkPitch(v), minimum(v.kind), Math.max(300, r / 177))}
+          {num([...q, 'angle'], '기울기', inkAngle(v), -360, 360)}
+          {num([...q, 'phase'], hasColumns(v.kind) ? '세로 시작 위치' : '시작 위치', 0, -200, 200)}
+          {hasColumns(v.kind) && num([...q, 'offset'], '가로 시작 위치', 0, -200, 200)}
           {num(
             [...q, 'size'],
             v.kind === 'dots' || v.kind === 'grain' ? '점 반지름' : '선 굵기',
@@ -51,8 +158,9 @@ export function PatternFields({
             16,
             0.05,
           )}
-          {v.kind === 'fibers' && num([...q, 'length'], '섬유 길이', v.spacing * 2.5, 0.1, 250)}
-          {(v.kind === 'grain' || v.kind === 'fibers') && (
+          {['fibers', 'bars', 'crosses', 'pebbles', 'chevron'].includes(v.kind) &&
+            num([...q, 'length'], v.kind === 'fibers' ? '섬유 길이' : '기호 길이', inkLength(v), 0.1, 250)}
+          {['grain', 'fibers', 'pebbles'].includes(v.kind) && (
             <div className="science-row">
               <button onClick={() => set([...q, 'seed'], (v.seed ?? 17) + 1)}>무늬 새로 섞기</button>
             </div>

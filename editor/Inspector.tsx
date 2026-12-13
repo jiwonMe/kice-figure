@@ -1014,7 +1014,7 @@ function Controls({
       </>
     )
   }
-  if (fixedPrimitive(m)) return <PrimitiveControls mark={m} base={base} update={update}/>
+  if (fixedPrimitive(m)) return <PrimitiveControls mark={m} base={base} update={update} selectPart={selectPart}/>
   const phase = m.encode?.update ? 'update' : m.encode?.enter ? 'enter' : ''
   const enc = m.encode?.[phase]
   const native = ['text', 'rule', 'rect', 'symbol', 'line', 'arc', 'area'].includes(m.type)

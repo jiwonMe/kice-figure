@@ -41,7 +41,7 @@ export function contourDrawing(m: ContourDrawingMark) {
     };
     if (follows && s.fill && s.endFill && s.radialStart !== undefined) {
       const painter = new DiagramPainter(p.strokeWidth);
-      painter.path(d, 0, s.endFill);
+      painter.path(d, 0, s.endFill, undefined, undefined, undefined, s.fillOpacity);
       const steps = Math.min(32, Math.max(4, Math.ceil(Math.min(width, height) * 0.5 * (1 - s.radialStart))));
       // Overlay progressively smaller paths. In each ring the accumulated
       // coverage of the centre colour increases by exactly 1/steps.
@@ -57,7 +57,16 @@ export function contourDrawing(m: ContourDrawingMark) {
         else painter.path(curvePath(loop) + "Z", 0, s.fill, "black", undefined, undefined, 1 / (steps - i + 1));
       }
       pattern(painter);
-      painter.path(d, s.strokeWidth ?? p.strokeWidth, undefined, s.stroke ?? "black", "round", s.dash);
+      painter.path(
+        d,
+        s.strokeWidth ?? p.strokeWidth,
+        undefined,
+        s.stroke ?? "black",
+        s.strokeCap ?? "round",
+        s.dash,
+        undefined,
+        s,
+      );
       const group = painter.group({x: 0, y: 0});
       if (s.opacity !== undefined) group.encode!.update!.opacity = {value: s.opacity};
       p.marks.push(group);
@@ -66,14 +75,33 @@ export function contourDrawing(m: ContourDrawingMark) {
     const fill = s.fill && s.endFill ? gradient(stops, s.angle, s.radialStart) : s.fill;
     if (s.pattern) {
       const painter = new DiagramPainter(p.strokeWidth);
-      if (fill) painter.path(d, 0, fill);
+      if (fill) painter.path(d, 0, fill, undefined, undefined, undefined, s.fillOpacity);
       pattern(painter);
       if ((s.strokeWidth ?? p.strokeWidth) > 0)
-        painter.path(d, s.strokeWidth ?? p.strokeWidth, undefined, s.stroke ?? "black", "round", s.dash);
+        painter.path(
+          d,
+          s.strokeWidth ?? p.strokeWidth,
+          undefined,
+          s.stroke ?? "black",
+          s.strokeCap ?? "round",
+          s.dash,
+          undefined,
+          s,
+        );
       const group = painter.group({x: 0, y: 0});
       if (s.opacity !== undefined) group.encode!.update!.opacity = {value: s.opacity};
       p.marks.push(group);
-    } else p.path(d, s.strokeWidth ?? p.strokeWidth, fill, s.stroke ?? "black", "round", s.dash, s.opacity);
+    } else
+      p.path(
+        d,
+        s.strokeWidth ?? p.strokeWidth,
+        fill,
+        s.stroke ?? "black",
+        s.strokeCap ?? "round",
+        s.dash,
+        s.opacity,
+        s,
+      );
   }
   for (const {shape, center} of shapes) offsetLabel(p, shape.label, center, fs);
   p.annotate(m.annotations);

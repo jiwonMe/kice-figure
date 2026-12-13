@@ -3,6 +3,47 @@ import type { ProfileShape } from './gizmo-shapes'
 
 export function ProfileGrip({ shape: s, z }: { shape: ProfileShape; z: number }) {
   switch (s.kind) {
+    case 'inkGrip': {
+      const length = s.extent * z
+      if (s.mode === 'origin')
+        return (
+          <g transform={'rotate(' + -s.angle + ')'}>
+            <circle r={11} className="handle-target" />
+            <NodeGrip r={6} />
+            <path d="M-9 0H9M0-9V9" className="part-line" />
+            <circle className="glyph" r={1.85} />
+          </g>
+        )
+      if (s.mode === 'angle')
+        return (
+          <g transform={'rotate(' + -s.angle + ')'}>
+            <line x1={-length} className="part-guide" />
+            <circle className="handle-target" r={12} />
+            <NodeGrip r={4.7} />
+            <path d="M5 -11Q10 0 5 11M1 -10L5 -11L6 -7M1 10L5 11L6 7" className="part-line" />
+          </g>
+        )
+      return (
+        <g transform={'rotate(' + ((s.mode === 'pitch' ? 180 : 90) - s.angle) + ')'}>
+          <g style={{ pointerEvents: 'none' }}>
+            <line x1={-length} className="part-guide" />
+            {Array.from({ length: (s.count ?? 1) - 1 }, (_, i) => (
+              <line
+                key={i}
+                x1={-(i + 1) * s.value * z}
+                x2={-(i + 1) * s.value * z}
+                y1={-3}
+                y2={3}
+                className="part-line"
+              />
+            ))}
+          </g>
+          <circle r={12} className="handle-target" />
+          <path d="M0 -8V8M-8 0H8M-5 -3L-8 0L-5 3M5 -3L8 0L5 3" stroke="white" strokeWidth={4} fill="none" />
+          <path d="M0 -8V8M-8 0H8M-5 -3L-8 0L-5 3M5 -3L8 0L5 3" className="part-line" />
+        </g>
+      )
+    }
     case 'gradientStop': {
       const x = -s.dx * z,
         y = -s.dy * z

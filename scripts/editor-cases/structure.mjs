@@ -1,6 +1,59 @@
 import assert from "node:assert/strict";
 
 export default {
+  async inkPattern({page, get, wait, click, h, drag, shot, fresh}) {
+    const swatch = (name) => page.getByRole("button", {name, exact: true}).click();
+    const box = await page.locator(".drawing>svg").boundingBox();
+    const draw = async (k, x, y, u, v) => {
+      await page.keyboard.press(k);
+      await page.mouse.move(box.x + x, box.y + y);
+      await page.mouse.down();
+      await page.mouse.move(box.x + u, box.y + v, {steps: 4});
+      await page.mouse.up();
+      await wait();
+    };
+    await draw("r", 132, 104, 478, 348);
+    const before = await get();
+    await swatch("벽돌 무늬");
+    await wait();
+    const fill = async () => (await get()).shapes[0].pattern;
+    assert.equal((await fill()).kind, "brick");
+    await shot("brick-control");
+    await drag(h("사각형 무늬 가로 간격"), -58, 0);
+    assert((await fill()).pitch > 14);
+    await drag(h("사각형 무늬 세로 간격"), 0, 42);
+    assert((await fill()).spacing > 7);
+    await drag(h("사각형 무늬 시작점"), 6, 6);
+    assert((await fill()).offset > 0 && (await fill()).phase > 0);
+    await page.keyboard.down("Shift");
+    await drag(h("사각형 무늬 회전"), 1, -52);
+    await page.keyboard.up("Shift");
+    assert((await fill()).angle > 0);
+    assert.equal((await fill()).angle % 15, 0);
+    await swatch("십자 무늬");
+    await wait();
+    assert.equal((await fill()).kind, "crosses");
+    await shot("granite-control");
+    await click("무늬 편집 완료");
+    await click("캔버스에서 무늬 조절");
+    await swatch("무늬 없음");
+    await wait();
+    const after = await get();
+    assert.equal(after.shapes[0].pattern, undefined);
+    assert.equal(after.x, before.encode.update.x.value);
+    assert.equal(after.shapes[0].stroke, before.encode.update.stroke.value);
+    assert.equal(after.shapes[0].knots.length, 4);
+    await fresh();
+    await draw("l", 218, 190, 398, 284);
+    await click("윤곽선으로 변환");
+    await wait();
+    const line = (await get()).shapes[0];
+    assert.equal(line.closed, false);
+    assert.equal(line.knots.length, 2);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await get()).type, "rule");
+  },
   async swingInk({page, h, wait, get, shot, drag, json, click}) {
     const b = await page.locator(".drawing>svg").boundingBox();
     const z = Number(await page.locator(".gizmo").getAttribute("width")) / 660;

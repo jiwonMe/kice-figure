@@ -1,3 +1,6 @@
+import { primitiveOutline, patternOutline } from '../src/primitive-outline'
+import type { FigureMark } from '../src/types'
+import { PatternSwatches } from './PatternFields'
 import { GradientEditor } from './GradientEditor'
 import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, type LucideIcon } from 'lucide-react'
 import { type Path, type RecordNode, type Update, round } from './model'
@@ -99,7 +102,18 @@ const shapes: [string, string][] = [
   ['triangle-right', '삼각형 오른쪽'],
 ]
 
-export function PrimitiveControls({ mark: m, base, update }: { mark: RecordNode; base: Path; update: Update }) {
+export function PrimitiveControls({
+  mark: m,
+  base,
+  update,
+  selectPart,
+}: {
+  mark: RecordNode
+  base: Path
+  update: Update
+  selectPart: (key: string, next?: FigureMark) => void
+}) {
+  const outline = primitiveOutline(m)
   const enc = m.encode.update
   const v = (k: string, fallback: any = 0) => enc[k]?.value ?? fallback
   const key = (k: string) => [...base, 'encode', 'update', k, 'value']
@@ -305,10 +319,28 @@ export function PrimitiveControls({ mark: m, base, update }: { mark: RecordNode;
               paint('fill', '채우기', '#d9d9d9')
             ))}
           {fillMode !== 'none' && num('fillOpacity', '채움 불투명도', 1, unit)}
+          {outline?.shapes[0].closed && (
+            <>
+              <p className="science-help">무늬를 선택하면 윤곽선과 무늬를 따로 편집할 수 있습니다.</p>
+              <PatternSwatches
+                onPick={(kind) => kind && selectPart('pattern:S1', patternOutline(outline, kind))}
+              />
+            </>
+          )}
         </Section>
       )}
       {!text && (
         <Section name="선">
+          {outline && (
+            <div className="science-row">
+              <button
+                onClick={() => selectPart('shapes:S1', outline)}
+                title="점을 추가하거나 접선을 끌어 모양을 바꿉니다"
+              >
+                윤곽선으로 변환
+              </button>
+            </div>
+          )}
           {paint('stroke', '선 색상', '#000000')}
           {num('strokeWidth', '선 두께', 1, [0, 100, 0.05])}
           <div className="format-group strokes">

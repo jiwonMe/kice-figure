@@ -34,7 +34,7 @@ const palette: Record<string, string> = {
 export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
   const { mark: m, base, update, focusPart, selectPart, dataTab } = props
   const fields = controls(props),
-    { num, set, change, toggle, clear } = fields
+    { num, set, change, choose, toggle, clear } = fields
   const { shapes, fs } = contourLayout(m)
   const key = focusPart && contourPart(m, focusPart) ? focusPart : 'drawing'
   const { kind, i, j } = contourPart(m, key)!
@@ -52,6 +52,21 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
     const { next, key } = addContour(m, mode, i)
     selectPart(key, next)
   }
+  const pattern = s.closed && (
+    <PatternFields
+      fields={fields}
+      path={[...p, 'pattern']}
+      value={s.pattern}
+      radius={Math.hypot(width, height) / 2}
+      editing={kind === 'pattern'}
+      onEdit={() => selectPart('pattern:' + s.id)}
+      onDone={() => selectPart(focus)}
+      onPattern={(next) => {
+        if (!next) return s.pattern && selectPart(focus, removeContourPart(m, 'pattern:' + s.id))
+        set([...p, 'pattern'], next)
+      }}
+    />
+  )
   const picker = (
     <Pick
       label="윤곽"
@@ -158,6 +173,10 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
           {num(['y'], '기준 Y')}
           {num(['strokeWidth'], '기본 굵기', 1.1, 0, 20)}
           {num(['fontSize'], '기본 글자 크기', fs, 1, 100)}
+        </Section>
+      ) : kind === 'pattern' ? (
+        <Section name="무늬 편집" key={key}>
+          {pattern}
         </Section>
       ) : kind === 'gradient' ? (
         <Section name="그라데이션" key={key}>
@@ -285,7 +304,20 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
             checked={!!s.dash}
             onChange={(v) => (v ? set([...p, 'dash'], [5, 3]) : clear([...p, 'dash']))}
           />
+          {s.dash && (
+            <>
+              {num([...p, 'dash', 0], '점선 길이', 5, 0.05, 120)}
+              {s.dash.length > 1 && num([...p, 'dash', 1], '점선 간격', 3, 0.05, 120)}
+              {num([...p, 'dashOffset'], '점선 시작 위치', 0, -200, 200)}
+            </>
+          )}
+          {(!s.closed || s.dash) &&
+            choose([...p, 'strokeCap'], '선 끝 모양', { round: '둥글게', butt: '평평하게', square: '사각형' })}
+          {s.knots.length >= 3 &&
+            choose([...p, 'strokeJoin'], '모서리 모양', { round: '둥글게', miter: '각지게', bevel: '깎기' })}
+          {s.strokeOpacity !== undefined && num([...p, 'strokeOpacity'], '선 불투명도', 1, 0, 1, 0.01)}
           {color('채우기', 'fill')}
+          {s.fill && s.fillOpacity !== undefined && num([...p, 'fillOpacity'], '채움 불투명도', 1, 0, 1, 0.01)}
           {s.fill && (
             <PaintField
               name="면 색상"
@@ -294,14 +326,7 @@ export function ContourControls(props: ScienceProps<ContourDrawingMark>) {
             />
           )}
           {s.fill && color('그라데이션 끝', 'endFill')}
-          {s.closed && (
-            <PatternFields
-              fields={fields}
-              path={[...p, 'pattern']}
-              value={s.pattern}
-              radius={Math.hypot(width, height) / 2}
-            />
-          )}
+          {pattern}
           {s.closed && (!s.fill || !s.endFill) && (
             <div className="science-row">
               <button

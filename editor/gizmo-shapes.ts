@@ -84,6 +84,7 @@ export type WaveShape =
   | {kind:'waveEdge';length:number;angle:number;value:number}
   | {kind:'waveField';width:number;height:number}
 export type ProfileShape =
+ | {kind:'inkGrip';mode:'angle'|'spacing'|'pitch'|'origin';angle:number;extent:number;value:number;count?:number}
  | {kind:'gradientStop';outline?:{d:string;x:number;y:number};rx:number;ry:number;dx:number;dy:number;start:string;end:string;value:number;radial:boolean}
  | {kind:'contourPath';d:string;x:number;y:number;filled:boolean;group?:string}
  | {kind:'curveAdd';index:number}
