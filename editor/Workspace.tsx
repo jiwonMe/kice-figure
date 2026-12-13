@@ -6,6 +6,7 @@ import {
   FolderOpen,
   Frame,
   Keyboard,
+  Images,
   PanelLeft,
   PanelRight,
   Play,
@@ -121,12 +122,13 @@ type FileProps = {
   toggle: () => void
   create: () => void
   library: () => void
+  reference: () => void
   load: () => void
   help: () => void
   undo?: () => void
   redo?: () => void
 }
-export function FileBar({ name, open, toggle, create, library, load, help, undo, redo }: FileProps) {
+export function FileBar({ name, open, toggle, create, library, reference, load, help, undo, redo }: FileProps) {
   return (
     <>
       <div className="panel-bar file-bar">
@@ -145,6 +147,10 @@ export function FileBar({ name, open, toggle, create, library, load, help, undo,
             <DropdownMenuItem onSelect={library}>
               <FolderOpen />
               기출 라이브러리
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={reference}>
+              <Images />
+              원본 참조<DropdownMenuShortcut>⇧R</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={load}>
               <Upload />
@@ -246,7 +252,9 @@ const shortcuts = [
     ['선택', 'V'],
     ['손 도구', 'H'],
     ['사각형 / 원 / 선', 'R / O / L'],
-    ['텍스트', 'T'],
+    ['펜 / 연필', 'P / Shift P'],
+    ['화살표 / 치수선 / 각도', 'Shift L / D / A'],
+    ['텍스트 / 수식 / 말풍선', 'T / M / B'],
     ['도선', 'W'],
     ['에셋 검색', 'I'],
     ['라벨 편집', '더블클릭'],
@@ -261,6 +269,7 @@ const shortcuts = [
     ['확대 · 축소', '+ / −'],
     ['이동', 'Space 드래그'],
     ['격자 표시', 'Shift G'],
+    ['원본 참조 · 숨기기', 'Shift R'],
     ['뒤로 · 취소', 'Esc'],
   ],
   [

@@ -20,7 +20,8 @@ import { scienceKind } from './science-catalog'
 import { hasSciencePart } from './science-handles'
 import type { CircuitMark } from '../src/circuit-types'
 import { removeWireRange, type WireRange } from '../src/circuit-edit'
-import { caption, Library, type Entry } from './Library'
+import { CanvasSpace, initialReference, type Reference, type ReferenceImage } from './Reference'
+import { caption, Library, type LibraryMode, type Entry } from './Library'
 import { Stage } from './Stage'
 import { Inspector } from './Inspector'
 import { Layers } from './Layers'
@@ -46,7 +47,8 @@ function App() {
   const [clean, hidePanels] = useState(false)
   const [zoomHost, attachZoom] = useState<HTMLDivElement | null>(null)
   const imageInput = useRef<HTMLInputElement>(null)
-  const [library, browse] = useState(false),
+  const [reference, refer] = useState<Reference>()
+  const [library, browse] = useState<false | LibraryMode>(false),
     [code, edit] = useState<string>(),
     [error, warn] = useState('')
   const [left, toggleLeft] = useState(innerWidth >= 760),
@@ -79,7 +81,28 @@ function App() {
       .catch(() => warn('기출 목록을 불러올 수 없습니다.'))
     void open('새 아트보드', Promise.resolve(blank))
   }, [])
-  async function open(file: string, content: Promise<unknown>) {
+  useEffect(() => {
+    const src = reference?.src
+    return () => {
+      if (src?.startsWith('blob:')) URL.revokeObjectURL(src)
+    }
+  }, [reference?.src])
+  function showReference(image: ReferenceImage, fresh: boolean) {
+    const next = initialReference(image)
+    if (fresh) {
+      const page = { width: image.width, height: image.height }
+      void open(image.name + '-재현', Promise.resolve({ ...blank, page }), next)
+    } else {
+      refer(next)
+      browse(false)
+      warn('')
+      if (innerWidth < 760) {
+        toggleLeft(false)
+        toggleRight(false)
+      }
+    }
+  }
+  async function open(file: string, content: Promise<unknown>, source?: Reference) {
     const token = ++version.current
     try {
       const doc = assertFigureSchema(await content),
@@ -89,6 +112,7 @@ function App() {
       redo.current = []
       merge.current.key = ''
       session.current++
+      refer(source)
       name(file)
       set({
         doc,
@@ -323,6 +347,12 @@ function App() {
         return
       }
       if (preview) return
+      if (!mod && !e.altKey && e.shiftKey && e.code === 'KeyR') {
+        e.preventDefault()
+        if (reference) refer({ ...reference, hidden: !reference.hidden })
+        else browse('reference')
+        return
+      }
       if (
         !mod &&
         !e.altKey &&
@@ -447,7 +477,13 @@ function App() {
                 open={left}
                 bar={
                   <FileBar
-                    name={entry ? caption(entry) : file}
+                    name={
+                      entry
+                        ? caption(entry)
+                        : reference?.caption && file === reference.name + '-재현'
+                          ? reference.caption + ' · 재현'
+                          : file
+                    }
                     open={left}
                     toggle={() => {
                       toggleLeft(!left)
@@ -455,7 +491,8 @@ function App() {
                     }}
                     create={() => void open('새 아트보드', Promise.resolve(blank))}
                     load={upload}
-                    library={() => browse(true)}
+                    library={() => browse('open')}
+                    reference={() => browse('reference')}
                     help={() => showHelp(true)}
                     undo={undo.current.length ? () => step(true) : undefined}
                     redo={redo.current.length ? () => step(false) : undefined}
@@ -467,7 +504,7 @@ function App() {
                   select={select}
                   tools={selectionTools}
                   insert={insert}
-                  library={() => browse(true)}
+                  library={() => browse('open')}
                   more={() => showInsert(true)}
                   toggle={(id) => {
                     const s = new Set(state.hidden)
@@ -478,31 +515,39 @@ function App() {
                 />
               </Rail>
             )}
-            <Stage
-              {...state}
-              {...{ select, update, tool, preview, editCircuit, cutWire, warn }}
-              zoomHost={zoomHost}
-              help={() => showHelp(true)}
-              selectionTools={selectionTools}
-              batchUpdate={commit}
-              editPart={(part, next) =>
-                void change(
-                  apply(state.doc, [[markPath(state.id), next]]),
-                  state.id,
-                  '',
-                  state.hidden,
-                  undefined,
-                  part,
-                )
-              }
-              setTool={chooseTool}
-              mapDraft={draft}
-              placeMap={placeMap}
-              style={style}
-              add={(m) => add(m, true)}
-              insert={insert}
-              more={() => showInsert(true)}
-            />
+            <CanvasSpace
+              reference={preview ? undefined : reference}
+              change={refer}
+              replace={() => browse('reference')}
+            >
+              <Stage
+                reference={reference}
+                traceBlank={() => browse('blank')}
+                {...state}
+                {...{ select, update, tool, preview, editCircuit, cutWire, warn }}
+                zoomHost={zoomHost}
+                help={() => showHelp(true)}
+                selectionTools={selectionTools}
+                batchUpdate={commit}
+                editPart={(part, next) =>
+                  void change(
+                    apply(state.doc, [[markPath(state.id), next]]),
+                    state.id,
+                    '',
+                    state.hidden,
+                    undefined,
+                    part,
+                  )
+                }
+                setTool={chooseTool}
+                mapDraft={draft}
+                placeMap={placeMap}
+                style={style}
+                add={(m) => add(m, true)}
+                insert={insert}
+                more={() => showInsert(true)}
+              />
+            </CanvasSpace>
             {!preview && selectionTools.menu && (
               <SelectionMenu tools={selectionTools} doc={state.doc} hidden={state.hidden} />
             )}
@@ -565,7 +610,14 @@ function App() {
       </main>
       {help && <ShortcutDialog close={() => showHelp(false)} />}
       {inserting && <InsertDialog insert={insert} close={() => showInsert(false)} />}
-      {library && <Library {...{ rows, open, upload }} close={() => browse(false)} />}
+      {library && (
+        <Library
+          {...{ rows, open, upload }}
+          initialMode={library}
+          refer={showReference}
+          close={() => browse(false)}
+        />
+      )}
       {code !== undefined && (
         <Dialog
           open

@@ -1,0 +1,276 @@
+.canvas-space {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  container: workspace / inline-size;
+  background: #1e1e1e;
+}
+.canvas-pair {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.canvas-space .stage {
+  min-height: 0;
+}
+.trace-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.reference-pane:not([hidden]) {
+  position: relative;
+  width: 43%;
+  flex: none;
+  overflow: hidden;
+  background: #242424;
+  border-right: 1px solid #383838;
+}
+.reference-image {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  overflow: hidden;
+  padding: 54px 7% 82px;
+}
+.reference-image:active {
+  cursor: grabbing;
+}
+.reference-image img {
+  display: block;
+  position: absolute;
+  width: 86%;
+  height: calc(100% - 155px);
+  top: calc(50% - 14px);
+  left: 50%;
+  translate: -50% -50%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.reference-tools,
+.reference-info,
+.reference-modes,
+.reference-tools label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+  font-size: 12px;
+  color: #ccc;
+  white-space: nowrap;
+}
+.reference-tools {
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  margin: 10px auto 0;
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid #414141;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0003;
+  flex: none;
+  z-index: 1;
+}
+.canvas-space:has(.reference-pane:not([hidden])) .reference-tools {
+  margin-bottom: 10px;
+}
+.rail-left.folded + .canvas-space:has(.reference-tools),
+.canvas-space:has(+ .rail-right.folded):has(.reference-tools) {
+  padding-top: 52px;
+}
+.reference-info {
+  position: absolute;
+  padding: 5px 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 8px;
+  border-radius: 9px;
+  background: #292929f7;
+}
+.reference-info span {
+  margin-right: 5px;
+  font-size: 11px;
+  color: #999;
+}
+.reference-tools button,
+.reference-info button,
+.reference-picks button {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  color: #cfcfcf;
+  font-size: 12px;
+  gap: 6px;
+}
+.reference-tools .source-name {
+  min-width: 0;
+}
+.source-name span {
+  display: block;
+  max-width: min(195px, 24cqw);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.reference-tools svg,
+.reference-info svg,
+.reference-picks svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.7;
+}
+.reference-tools button:hover,
+.reference-info button:hover,
+.reference-picks button:hover {
+  background: #ffffff10;
+  color: white;
+}
+.reference-tools label {
+  font-variant-numeric: tabular-nums;
+  padding: 0 6px;
+  font-size: 11px;
+}
+.reference-tools input {
+  width: clamp(50px, 12cqw, 110px);
+  height: 14px;
+  cursor: ew-resize;
+  accent-color: var(--blue);
+}
+.reference-modes,
+.reference-picks {
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+  background: #1e1e1e;
+  flex: none;
+}
+.reference-modes button,
+.reference-picks button {
+  height: 26px;
+  padding: 0 8px;
+}
+.reference-modes [aria-pressed='true'],
+.reference-picks [aria-pressed='true'] {
+  background: #414141;
+  box-shadow: 0 1px 3px #0003;
+  color: white;
+}
+.reference-picks {
+  display: flex;
+  align-items: center;
+}
+.reference-picks button {
+  margin: 0 !important;
+}
+.library .browse nav {
+  overflow-y: auto;
+}
+.library .reference-action {
+  padding: 12px 21px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  border-bottom: 1px solid #404040;
+  font-size: 12px;
+  color: #bcbcbc;
+}
+.reference-action p {
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+}
+.reference-action .load-source {
+  font-size: 12px;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  margin-left: auto;
+}
+.reference-action .load-source svg {
+  width: 15px;
+  height: 15px;
+}
+@container workspace (width < 700px) {
+  .canvas-pair {
+    flex-direction: column;
+  }
+  .reference-pane:not([hidden]) {
+    width: 100%;
+    height: 38%;
+    border-right: none;
+    border-bottom: 1px solid #404040;
+  }
+  .reference-image img {
+    width: 90%;
+    height: calc(100% - 59px);
+    top: calc(50% + 17px);
+  }
+  .reference-info {
+    top: 4px;
+    padding: 2px 5px;
+  }
+  .reference-info button {
+    height: 25px;
+  }
+  .source-name span {
+    display: none;
+  }
+}
+@container workspace (width < 432px) {
+  .reference-modes span {
+    display: none;
+  }
+  .reference-tools,
+  .reference-tools label {
+    gap: 2px;
+  }
+  .reference-tools label {
+    padding: 0 1px;
+  }
+  .reference-tools input {
+    width: 53px;
+  }
+}
+@media (max-width: 759px) {
+  .library .reference-action {
+    padding: 7px 10px;
+  }
+  .reference-picks {
+    width: 100%;
+  }
+  .reference-picks button {
+    flex: 1;
+    padding: 0 5px;
+    gap: 5px;
+  }
+  .library .reference-action p {
+    font-size: 11px;
+    min-width: 140px;
+  }
+  .library .reference-action .load-source {
+    height: 28px;
+  }
+  .library .summary span {
+    display: none;
+  }
+  .browse nav {
+    flex: none;
+  }
+}
+@media (max-width: 440px) {
+  .reference-picks svg {
+    display: none;
+  }
+}

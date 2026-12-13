@@ -1,6 +1,99 @@
+import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async reference({page, wait, shot, click, json, attr, drag}) {
+    const id = "2024-CSAT-physics2-Q19-F01";
+    const btn = (name) => page.getByRole("button", {name, exact: true});
+    const image = page.locator(".reference-image img");
+    const trace = page.locator(".trace-image");
+    const select = async () => {
+      await page.locator(".library .search input").fill(id);
+      await page.locator(".results button").first().click();
+      await page.locator(".library").waitFor({state: "hidden"});
+      await wait();
+    };
+    await shot("first-open");
+    await click("기출 보며 그리기");
+    await wait(270);
+    await shot("source-picker");
+    await select();
+    assert.deepEqual((await json()).page, {width: 441, height: 378});
+    assert.deepEqual((await json()).marks, []);
+    assert(await image.isVisible());
+    await shot("beside");
+    await attr("원본 확대").click();
+    await drag(page.locator(".reference-image"), 20, 35);
+    assert.match(await image.getAttribute("style"), /scale\(1\.25\)/);
+    await page.locator(".reference-image").dblclick();
+    assert.match(await image.getAttribute("style"), /scale\(1\)/);
+    await btn("겹치기").click();
+    assert(await trace.isVisible());
+    await page.getByLabel("원본 불투명도").press("ArrowRight");
+    assert.equal(await trace.evaluate((e) => e.style.opacity), "0.31");
+    await trace.blur();
+    await page.locator(".board-label").click();
+    await page.keyboard.press("r");
+    const b = await page.locator(".board").boundingBox();
+    await page.mouse.move(b.x + b.width * 0.33, b.y + b.height * 0.24);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width * 0.63, b.y + b.height * 0.6, {steps: 10});
+    await page.mouse.up();
+    await wait();
+    await shot("source-trace");
+    await page.keyboard.press("Shift+r");
+    assert.equal(await trace.count(), 0);
+    await page.keyboard.press("Shift+r");
+    assert.equal(await trace.count(), 1);
+    await attr("미리보기").click();
+    assert.equal(await trace.count(), 0);
+    assert.equal(await page.locator(".reference-tools").count(), 0);
+    await attr("미리보기 닫기").click();
+    assert.equal(await trace.count(), 1);
+    for (const [label, ending] of [
+      [/^Figure JSON/, ".figure.json"],
+      [/^SVG/, ".svg"],
+    ]) {
+      await btn("내보내기").click();
+      const file = page.waitForEvent("download");
+      await page.getByRole("menuitem", {name: label}).click();
+      const result = await file;
+      assert(result.suggestedFilename().endsWith(ending));
+      const content = await readFile(await result.path(), "utf8");
+      assert(!content.includes(id) && !content.includes("/library/") && !content.includes("<image"));
+      if (ending === ".svg") assert(content.includes("<svg"));
+      else
+        assert.deepEqual(
+          JSON.parse(content).marks.map((m) => m.type),
+          ["rect"],
+        );
+    }
+    await btn("다른 원본 선택").click();
+    await select();
+    assert.equal((await json()).marks[0].type, "rect");
+    await page.setViewportSize({width: 390, height: 844});
+    await wait();
+    await shot("beside-mobile");
+    await btn("겹치기").click();
+    await shot("trace-mobile");
+    await btn("원본 닫기").click();
+    await page.keyboard.press("Shift+r");
+    await wait(270);
+    await shot("source-mobile");
+    await page.locator(".library input[type=file]").setInputFiles({
+      name: "custom.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+        "base64",
+      ),
+    });
+    await image.waitFor();
+    assert.match(await image.getAttribute("src"), /^blob:/);
+    assert.equal(await page.locator(".drawing [data-layer]").count(), 1);
+    await btn("원본 닫기").click();
+    assert.equal(await image.count(), 0);
+  },
   async authoring({page, wait, shot, json, h, drag}) {
     const b = await page.locator(".board").boundingBox();
     const stroke = async (x, y, s, t) => {

@@ -1,0 +1,190 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Columns2, Eye, EyeOff, Image, Images, Layers2, Maximize, Minus, Plus, X } from 'lucide-react'
+import './reference.css'
+
+export type ReferenceImage = {
+  caption?: string
+  name: string
+  src: string
+  width: number
+  height: number
+}
+export type Reference = ReferenceImage & {
+  mode: 'beside' | 'trace'
+  hidden: boolean
+  opacity: number
+}
+export const initialReference = (source: ReferenceImage): Reference => ({
+  ...source,
+  mode: 'beside',
+  hidden: false,
+  opacity: 0.3,
+})
+
+export async function readReference(file: File): Promise<ReferenceImage> {
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type))
+    throw new Error('PNG, JPEG 또는 WebP 파일을 선택하세요.')
+  const src = URL.createObjectURL(file)
+  try {
+    const image = new window.Image()
+    image.src = src
+    await image.decode()
+    return { name: file.name.replace(/\.[^.]+$/, ''), src, width: image.naturalWidth, height: image.naturalHeight }
+  } catch {
+    URL.revokeObjectURL(src)
+    throw new Error('이미지를 열 수 없습니다.')
+  }
+}
+
+/** The reference belongs to the workspace. Neither source pixels nor the viewport
+ * enter the figure tree, so a trace can never leak into JSON or SVG output. */
+export function CanvasSpace({
+  reference: r,
+  change,
+  replace,
+  children,
+}: {
+  reference?: Reference
+  change: (ref?: Reference) => void
+  replace: () => void
+  children: ReactNode
+}) {
+  const patch = (p: Partial<Reference>) => r && change({ ...r, ...p })
+  return (
+    <div className="canvas-space">
+      {r && (
+        <div className="reference-tools" role="toolbar" aria-label="참조 이미지">
+          <button
+            className="source-name"
+            onClick={replace}
+            title={r.name + ' · 다른 원본 선택'}
+            aria-label="다른 원본 선택"
+          >
+            <Images />
+            <span>{r.caption ?? r.name}</span>
+          </button>
+          <div className="reference-modes">
+            <button
+              aria-label="나란히"
+              title="원본과 작업물을 나란히 보기"
+              aria-pressed={!r.hidden && r.mode === 'beside'}
+              onClick={() => patch({ mode: 'beside', hidden: false })}
+            >
+              <Columns2 />
+              <span>나란히</span>
+            </button>
+            <button
+              aria-label="겹치기"
+              title="작업물 위에 원본 겹치기"
+              aria-pressed={!r.hidden && r.mode === 'trace'}
+              onClick={() => patch({ mode: 'trace', hidden: false })}
+            >
+              <Layers2 />
+              <span>겹치기</span>
+            </button>
+          </div>
+          {!r.hidden && r.mode === 'trace' && (
+            <label title="원본 불투명도">
+              <input
+                aria-label="원본 불투명도"
+                type="range"
+                min={0}
+                max={100}
+                step={1}
+                value={Math.round(100 * r.opacity)}
+                onChange={(e) => patch({ opacity: e.target.valueAsNumber / 100 })}
+                onPointerUp={(e) => e.currentTarget.blur()}
+              />
+              {Math.round(100 * r.opacity)}%
+            </label>
+          )}
+          <button
+            title={(r.hidden ? '원본 표시' : '원본 숨기기') + ' (Shift R)'}
+            aria-label={r.hidden ? '원본 표시' : '원본 숨기기'}
+            aria-pressed={r.hidden}
+            onClick={() => patch({ hidden: !r.hidden })}
+          >
+            {r.hidden ? <EyeOff /> : <Eye />}
+          </button>
+          <button title="원본 닫기" aria-label="원본 닫기" onClick={() => change()}>
+            <X />
+          </button>
+        </div>
+      )}
+      <div className="canvas-pair">
+        {r && <ReferencePane source={r} key={r.src} visible={!r.hidden && r.mode === 'beside'} />}
+        {children}
+      </div>
+    </div>
+  )
+}
+
+const home = { x: 0, y: 0, z: 1 }
+function ReferencePane({ source, visible }: { source: ReferenceImage; visible: boolean }) {
+  const [pose, set] = useState(home)
+  const area = useRef<HTMLDivElement>(null)
+  const drag = useRef<{ x: number; y: number; pointer: number } | null>(null)
+  function zoom(factor: number, x = 0, y = 0) {
+    set((p) => {
+      const z = Math.min(16, Math.max(0.5, p.z * factor))
+      return { z, x: x - ((x - p.x) * z) / p.z, y: y - ((y - p.y) * z) / p.z }
+    })
+  }
+  useEffect(() => {
+    const el = area.current!
+    const wheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const b = el.getBoundingClientRect()
+      zoom(
+        Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)),
+        e.clientX - b.x - b.width / 2,
+        e.clientY - b.y - b.height / 2,
+      )
+    }
+    el.addEventListener('wheel', wheel, { passive: false })
+    return () => el.removeEventListener('wheel', wheel)
+  }, [])
+  return (
+    <div className="reference-pane" hidden={!visible}>
+      <div
+        className="reference-image"
+        ref={area}
+        title="휠로 확대 · 드래그로 이동 · 더블클릭으로 맞추기"
+        onPointerDown={(e) => {
+          if (e.button !== 0 || !e.isPrimary) return
+          e.currentTarget.setPointerCapture(e.pointerId)
+          drag.current = { x: e.clientX - pose.x, y: e.clientY - pose.y, pointer: e.pointerId }
+        }}
+        onPointerMove={(e) => {
+          const d = drag.current
+          if (d && e.pointerId === d.pointer) set({ ...pose, x: e.clientX - d.x, y: e.clientY - d.y })
+        }}
+        onLostPointerCapture={() => (drag.current = null)}
+        onDoubleClick={() => set(home)}
+      >
+        <img
+          draggable={false}
+          src={source.src}
+          alt={source.name + ' 원본'}
+          style={{ transform: 'translate(' + pose.x + 'px,' + pose.y + 'px) scale(' + pose.z + ')' }}
+        />
+      </div>
+      <div className="reference-info">
+        <Image />
+        원본
+        <span>
+          {source.width} × {source.height}
+        </span>
+        <button title="원본 축소" onClick={() => zoom(0.8)}>
+          <Minus />
+        </button>
+        <button title="원본 맞추기" onClick={() => set(home)}>
+          <Maximize />
+        </button>
+        <button title="원본 확대" onClick={() => zoom(1.25)}>
+          <Plus />
+        </button>
+      </div>
+    </div>
+  )
+}

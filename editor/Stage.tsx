@@ -37,7 +37,10 @@ import { useWireTool } from './useWireTool'
 import type { CircuitMark } from '../src/circuit-types'
 import type { WireRange } from '../src/circuit-edit'
 
+import type { Reference } from './Reference'
 interface StageProps {
+  reference?: Reference
+  traceBlank: () => void
   zoomHost: HTMLDivElement | null
   help: () => void
   selectionTools: SelectionTools
@@ -72,6 +75,8 @@ type Gesture = {
   cancel?: () => void
 }
 export function Stage({
+  reference,
+  traceBlank,
   zoomHost,
   help,
   style,
@@ -119,6 +124,7 @@ export function Stage({
   const [sweep, paintSweep] = useState<Marquee>()
   const bulk = t.ids.length > 1
   const { width, height } = drawing
+  const blankCanvas = !preview && !reference && !doc.marks?.length
   const fit = Math.min((viewport.w * 0.86) / width, (viewport.h - 175) / height, 2.4)
   const z = Math.max(0.05, zoom ?? fit)
   const w = width * z,
@@ -127,7 +133,7 @@ export function Stage({
     tool,
     style,
     z,
-    unit: Math.max(0.05, Math.min(width / 660, height / 353)),
+    unit: 1,
     bounds: t.bounds,
     cancel: () => setTool('select'),
     add: (mark, writing) => {
@@ -893,14 +899,35 @@ export function Stage({
           </button>
         )}
         <div className="drawing" ref={layer} />
+        {!preview && reference && !reference.hidden && reference.mode === 'trace' && (
+          <img
+            className="trace-image"
+            src={reference.src}
+            alt=""
+            draggable={false}
+            style={{ opacity: reference.opacity }}
+          />
+        )}
         {drop && (
           <div className="asset-target">
             <i style={{ left: drop.x, top: drop.y }} />
           </div>
         )}
-        {!preview && tool === 'select' && !space && !doc.marks?.length && w >= 240 && h >= 128 && (
-          <QuickInsert insert={insert} more={more} />
-        )}
+        {blankCanvas &&
+          tool === 'select' &&
+          !space &&
+          zoom == null &&
+          !pan.x &&
+          !pan.y &&
+          viewport.w >= 285 &&
+          viewport.h >= 385 && (
+            <QuickInsert
+              above={h + 225 > viewport.h}
+              draw={() => setTool('pen')}
+              more={more}
+              reference={traceBlank}
+            />
+          )}
         {typing && <InlineText hit={typing} doc={doc} update={batchUpdate} close={() => write(undefined)} />}
         {!preview && !typing && (
           <svg ref={guides} className="gizmo" width={w} height={h}>

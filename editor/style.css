@@ -446,83 +446,32 @@ aside {
 }
 .stage { container-type: inline-size; }
 .quick-insert {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  color: #353940;
-  text-align: center;
-  white-space: nowrap;
-  background: #fff;
-  border-radius: 14px;
-  padding: 14px 16px 18px;
-  box-shadow:
-    0 0 0 1px #0000000c,
-    0 4px 20px #1f34500b;
+  position:absolute;
+  left:50%;
+  top:calc(100% + 13px);
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:3px;
+  white-space:nowrap;
 }
-.quick-insert strong {
-  display: block;
-  margin-bottom: 13px;
-  font-size: 14px;
-  font-weight: 650;
-}
-.quick-insert > div {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 7px;
-}
+.quick-insert[data-above] {top:auto; bottom:calc(100% + 38px)}
 .quick-insert button {
-  flex-direction: column;
-  background: #f5f7f9;
-  width: 72px;
-  height: 70px;
-  border: 1px solid #edf0f3;
-  border-radius: 9px;
-  color: #454952;
-  font-weight: 550;
-  font-size: 12px;
-  gap: 6px;
+  height:30px;
+  font-size:12px;
+  color:#b5b5b5;
+  padding:0 9px;
+  border-radius:7px;
+  gap:6px;
 }
-.quick-insert button svg {
-  color: #434f61;
-  width: 22px;
-  height: 22px;
-  stroke-width: 1.6;
+.quick-insert kbd { font-size:11px;color:#919191 }
+.quick-insert button:is(:hover,:focus-visible) { background:#ffffff10; color:white }
+.quick-insert button svg { width:15px;height:15px;stroke-width:1.6 }
+@container workspace (width < 400px){
+  .quick-insert kbd {display:none}
+  .quick-insert button {font-size:11px;padding:0 5px;gap:4px}
 }
-.quick-insert button:hover,
-.quick-insert button:focus-visible {
-  background: #ecf5ff;
-  border-color: #bddbff;
-  color: #1268c7;
-}
-.quick-insert button:hover svg {
-  color: inherit;
-}
-@container (width < 615px) {
-  .quick-insert {
-    padding: 8px;
-    box-shadow: none;
-    background: transparent;
-  }
-  .quick-insert strong {
-    margin-bottom: 7px;
-    font-size: 12px;
-  }
-  .quick-insert > div {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
-  }
-  .quick-insert button {
-    width: clamp(50px, 21cqw, 92px);
-    height: clamp(42px, 25cqh, 62px);
-    font-size: 11px;
-    gap: 2px;
-  }
-  .quick-insert button svg {
-    width: 17px;
-    height: 17px;
-  }
-}
+.hide-ui .quick-insert {display:none}
 .insert-dialog {
   display: flex;
   flex-direction: column;

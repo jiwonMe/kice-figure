@@ -51,7 +51,7 @@ import {
   Globe2,
   ImagePlus,
   MapPinned,
-  MoreHorizontal,
+  Images,
   Search,
   Shapes,
   Slash,
@@ -200,28 +200,12 @@ export function Assets({insert}:{insert:Insert}){
     </div>
   </>
 }
-const quick: Kind[] = ['bars', 'table', 'flowDiagram', 'circuit', 'molecule', 'worldMap']
-
-export function QuickInsert({ insert, more }: { insert: Insert; more: () => void }) {
-  return (
-    <div className="quick-insert">
-      <strong>오브젝트 추가</strong>
-      <div>
-        {quick.map((kind) => {
-          const [label, Icon] = items[kind]
-          return (
-            <button key={kind} onClick={() => insert(kind)}>
-              <Icon />
-              {label}
-            </button>
-          )
-        })}
-        <button onClick={more}>
-          <MoreHorizontal />더 보기
-        </button>
-      </div>
-    </div>
-  )
+export function QuickInsert({ draw, more, reference,above }: {above:boolean; draw:()=>void; more:()=>void; reference:()=>void }) {
+  return <div className="quick-insert" data-above={above||undefined}>
+    <button onClick={draw}><PenTool/>펜으로 그리기<kbd>P</kbd></button>
+    <button onClick={more}><Shapes/>에셋 삽입<kbd>I</kbd></button>
+    <button onClick={reference}><Images/>기출 보며 그리기</button>
+  </div>
 }
 
 export function InsertDialog({ insert, close }: { insert: Insert; close: () => void }) {

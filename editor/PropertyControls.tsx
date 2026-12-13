@@ -84,6 +84,7 @@ export function Numeric({
   change: (v: number, key?: string) => void
 }) {
   const [draft, setDraft] = useState<string>()
+  const [focused, focus] = useState(false)
   const [moving, drag] = useState(false)
   const input = useRef<HTMLInputElement>(null),
     scrub = useRef<Scrub | null>(null),
@@ -121,6 +122,7 @@ export function Numeric({
     }
   }, [moving])
   function finish() {
+    focus(false)
     const parsed = draft === undefined ? undefined : numericExpression(draft)
     if (!revert.current && parsed !== undefined && clamp(parsed) !== value) change(clamp(parsed))
     revert.current = false
@@ -193,9 +195,10 @@ export function Numeric({
         aria-valuemax={Math.max(value, hi)}
         title="수치나 계산식 입력"
         spellCheck={false}
-        value={draft ?? String(Number(value.toFixed(10)))}
+        value={draft ?? String(Number(value.toFixed(focused ? 10 : 4)))}
         onChange={(e) => setDraft(e.target.value)}
         onFocus={(e) => {
+          focus(true)
           revert.current = false
           e.target.select()
         }}
