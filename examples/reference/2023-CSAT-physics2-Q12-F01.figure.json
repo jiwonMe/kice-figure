@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 330, "height": 462},
+  "description": "2023-CSAT-physics2-Q12-F01 · 두 물체의 출발 각도와 공통 위치 p",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 51.16,
+      "y": 414.27,
+      "xAxis": {
+        "max": 1.31658,
+        "unit": 205.73,
+        "min": -0.1975891,
+        "ticks": [{"at": 1, "label": {"text": "√3*L*", "dx": -3, "dy": 25.3, "fontSize": 28.313}, "length": 0}],
+        "title": {"text": "*x*", "dx": -9, "dy": 12, "fontSize": 28.313},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.05
+      },
+      "yAxis": {
+        "max": 3.4056516,
+        "unit": 118.55,
+        "min": -0.311008,
+        "ticks": [
+          {"at": 1, "label": {"text": "*L*", "dx": -16.35, "dy": 1.14, "fontSize": 28.313}, "length": 0},
+          {"at": 3, "label": {"text": "3*L*", "dx": -25.25, "dy": 0.2, "fontSize": 27.778}, "length": 0}
+        ],
+        "title": {"text": "*y*", "dx": -13, "dy": 3, "fontSize": 28.313},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.05
+      },
+      "series": [],
+      "origin": {"text": "O", "dx": -14.9, "dy": 16.97, "fontSize": 27.778},
+      "fontSize": 26.71,
+      "strokeWidth": 1.05
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 51.16, "y": 58.53}, "to": {"x": 256.91, "y": 58.53}, "strokeWidth": 0.81, "dash": [4.5,3.08]},
+        {"from": {"x": 256.91, "y": 58.53}, "to": {"x": 256.91, "y": 414.27}, "strokeWidth": 0.91, "dash": [4.5,3.03]},
+        {"from": {"x": 51.16, "y": 295.67}, "to": {"x": 119.91, "y": 295.67}, "strokeWidth": 0.88, "dash": [4.5,3.03]}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 51.16, "y": 414.27},
+          "from": {"x": 91.1, "y": 414.27},
+          "to": {"x": 256.89, "y": 58.53},
+          "radius": 20.61,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 51.16, "y": 295.67},
+          "from": {"x": 92, "y": 295.67},
+          "to": {"x": 95, "y": 270.45},
+          "radius": 30.55,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "두 물체의 출발 각도와 공통 위치 p",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 51.16, "y": 295.67},
+          "end": {"x": 256.89, "y": 58.53},
+          "rise": -49.14,
+          "sway": -29.625,
+          "dash": [6.02,3.38],
+          "strokeWidth": 1.16
+        },
+        {
+          "id": "B",
+          "start": {"x": 51.16, "y": 414.27},
+          "end": {"x": 256.89, "y": 58.53},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [6.05,3.35],
+          "strokeWidth": 1.15
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "dot",
+          "radius": 4.42,
+          "vector": {
+            "length": 41.41,
+            "label": {"text": "*v*_0", "dx": -7.73, "dy": -25.64, "fontSize": 28.249},
+            "gap": 0.33,
+            "strokeWidth": 2.22,
+            "headLength": 12.53,
+            "headWidth": 9.87,
+            "angle": 30
+          }
+        },
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "dot",
+          "radius": 4.43,
+          "vector": {
+            "length": 42.28,
+            "label": {"text": "*v*_B", "dx": 1.98, "dy": -39.59, "fontSize": 25.85},
+            "gap": 1.15,
+            "strokeWidth": 2.28,
+            "headLength": 12.57,
+            "headWidth": 9.83,
+            "angle": 60
+          }
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "dot",
+          "radius": 4.3,
+          "label": {"text": "p", "dx": 12.59, "dy": -17.56, "fontSize": 27.716}
+        },
+        {
+          "arc": "A",
+          "at": 0.66748,
+          "kind": "ball",
+          "radius": 10.7,
+          "label": {"text": "A", "dx": -0.13, "dy": -28.82, "fontSize": 28.782},
+          "strokeWidth": 1.11
+        },
+        {
+          "arc": "B",
+          "at": 0.5398,
+          "kind": "ball",
+          "radius": 10.62,
+          "label": {"text": "B", "dx": 2.07, "dy": 29.12, "fontSize": 28.249},
+          "strokeWidth": 1.1
+        }
+      ],
+      "annotations": [
+        {"x": 107.91, "y": 283.73, "text": "30°", "fontSize": 29.268},
+        {"x": 91.73, "y": 396.33, "text": "60°", "fontSize": 29.268}
+      ]
+    }
+  ]
+}

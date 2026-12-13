@@ -1,0 +1,252 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 840, "height": 342},
+  "description": "2023-JUN-physics2-Q18-F01 · 수평 구간과 오르막에서 출발한 물체의 최고점과 낙하",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "name": "수평면과 마찰 구간",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "수평면",
+          "closed": true,
+          "knots": [{"x": 10.49, "y": 299.19}, {"x": 831.14, "y": 299.19}, {"x": 831.14, "y": 332.51}, {"x": 10.49, "y": 332.51}],
+          "fill": "#ebebeb",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        },
+        {
+          "id": "s2",
+          "title": "구간 S",
+          "closed": true,
+          "knots": [{"x": 131.26, "y": 165.75}, {"x": 250.05, "y": 165.75}, {"x": 250.05, "y": 189.72}, {"x": 131.26, "y": 189.72}],
+          "fill": "#b2b2b2",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 10.53, "y": 299.19}, "to": {"x": 831.21, "y": 299.19}, "strokeWidth": 1.13},
+        {"from": {"x": 419.89, "y": 100.03}, "to": {"x": 419.89, "y": 299.19}, "strokeWidth": 1.31},
+        {"from": {"x": 419.89, "y": 100.03}, "to": {"x": 467.99, "y": 100.03}, "strokeWidth": 0.94, "dash": [4.5,3.03]},
+        {
+          "from": {"x": 131.91, "y": 189.99},
+          "to": {"x": 249.45, "y": 189.99},
+          "label": "2 m",
+          "dx": 0,
+          "dy": -2,
+          "fontSize": 25.724,
+          "strokeWidth": 0.9,
+          "kind": "dimension",
+          "baseline": 205.82,
+          "axis": "x",
+          "extension": 11.61,
+          "headSize": 10.94
+        },
+        {
+          "from": {"x": 296, "y": 165.8},
+          "to": {"x": 296, "y": 299.19},
+          "label": "*h*",
+          "dx": 18.8,
+          "dy": 0,
+          "fontSize": 28.631,
+          "strokeWidth": 0.88,
+          "kind": "dimension",
+          "baseline": 296,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.86,
+          "gap": 60
+        },
+        {
+          "from": {"x": 448.7, "y": 100.04},
+          "to": {"x": 448.7, "y": 299.19},
+          "label": "*h*",
+          "dx": 18.4,
+          "dy": 0,
+          "fontSize": 27.305,
+          "strokeWidth": 0.88,
+          "kind": "dimension",
+          "baseline": 448.7,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.86,
+          "gap": 61
+        },
+        {
+          "from": {"x": 541, "y": 49.12},
+          "to": {"x": 541, "y": 299.19},
+          "label": "*h*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 27.889,
+          "strokeWidth": 0.91,
+          "kind": "dimension",
+          "baseline": 541,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.63,
+          "gap": 31.75
+        }
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 419.89, "y": 100.03},
+          "from": {"x": 455, "y": 100.03},
+          "to": {"x": 463, "y": 63.34},
+          "radius": 22.91,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "수평 구간과 오르막에서 출발한 물체의 최고점과 낙하",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "노면",
+          "start": {"x": 10.1, "y": 165.76},
+          "end": {"x": 312.42, "y": 165.76},
+          "rise": 0,
+          "mode": "straight",
+          "line": "solid",
+          "strokeWidth": 1.58
+        },
+        {
+          "id": "경사",
+          "start": {"x": 312.42, "y": 165.76},
+          "end": {"x": 354.62, "y": 154.26},
+          "rise": 0,
+          "sway": 6.11,
+          "mode": "levelStart",
+          "line": "solid",
+          "strokeWidth": 1.5
+        },
+        {
+          "id": "비탈",
+          "start": {"x": 354.62, "y": 154.26},
+          "end": {"x": 419.89, "y": 100.04},
+          "rise": 0,
+          "mode": "straight",
+          "line": "solid",
+          "strokeWidth": 1.57
+        },
+        {
+          "id": "B",
+          "start": {"x": 54.35, "y": 157.46},
+          "end": {"x": 54.35, "y": 157.46},
+          "rise": 0,
+          "mode": "straight",
+          "line": "hidden",
+          "strokeWidth": 1.05
+        },
+        {
+          "id": "A",
+          "start": {"x": 419.89, "y": 100.04},
+          "end": {"x": 796.92, "y": 299.19},
+          "rise": 137.1453,
+          "sway": 1.19,
+          "dash": [2.88,3.03],
+          "strokeWidth": 0.91
+        }
+      ],
+      "points": [
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 7.59,
+          "label": {"text": "2 kg", "dx": -0.53, "dy": 25.43, "fontSize": 27.982},
+          "strokeWidth": 0.97,
+          "vector": {
+            "length": 37.92,
+            "label": {"text": "10 m/s", "dx": -6.07, "dy": -22.95, "fontSize": 27.183},
+            "gap": 4.32,
+            "strokeWidth": 2.49,
+            "headLength": 12.23,
+            "headWidth": 10,
+            "angle": 0
+          }
+        },
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 7.67,
+          "label": {"text": "A", "dx": -19.66, "dy": -18.69, "fontSize": 28.782},
+          "strokeWidth": 0.94,
+          "vector": {"length": 35.89, "gap": 1.91, "strokeWidth": 2.53, "headLength": 12.06, "headWidth": 9.69, "angle": 40.29},
+          "dash": [3.29,1.95],
+          "contact": {"angle": 90, "dot": 4.41}
+        },
+        {
+          "arc": "A",
+          "at": "peak",
+          "kind": "dot",
+          "radius": 4.31,
+          "label": {"text": "B", "dx": 0, "dy": -19.67, "fontSize": 27.982}
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "outline",
+          "radius": 7.65,
+          "label": {"text": "C", "dx": -0.36, "dy": 26.99, "fontSize": 28.249},
+          "strokeWidth": 0.99,
+          "contact": {"angle": 90, "dot": 4.34}
+        }
+      ],
+      "annotations": [
+        {"x": 189.63, "y": 149.14, "text": "구간 S", "fontSize": 24.216},
+        {"x": 455.37, "y": 88.02, "text": "*θ*", "fontSize": 27.913},
+        {"x": 71.76, "y": 315.56, "text": "수평면", "fontSize": 24.707}
+      ]
+    },
+    {
+      "type": "fraction",
+      "align": "center",
+      "x": 296.33,
+      "y": 232.3,
+      "numerator": "1",
+      "denominator": "2",
+      "fontSize": 26.4,
+      "denominatorSize": 26.4,
+      "gap": 0.11,
+      "denominatorGap": 1.58,
+      "padding": 3.05,
+      "strokeWidth": 0.93
+    },
+    {
+      "type": "fraction",
+      "align": "center",
+      "x": 448.58,
+      "y": 198.4,
+      "numerator": "3",
+      "denominator": "4",
+      "fontSize": 26.44,
+      "denominatorSize": 26.44,
+      "gap": 0.09,
+      "denominatorGap": 1.6,
+      "padding": 2.94,
+      "strokeWidth": 0.93
+    }
+  ]
+}

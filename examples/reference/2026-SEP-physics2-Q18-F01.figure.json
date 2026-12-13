@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 315, "height": 372},
+  "description": "2026-SEP-physics2-Q18-F01 · 높이가 다른 두 물체 A와 B의 속도",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {
+          "from": {"x": 43.35, "y": 47.06},
+          "to": {"x": 43.35, "y": 240.55},
+          "label": "*L*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 26.51,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 43.35,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.86,
+          "gap": 29
+        },
+        {"from": {"x": 33.77, "y": 47.06}, "to": {"x": 53.15, "y": 47.06}, "strokeWidth": 0.8083999999999999},
+        {"from": {"x": 33.77, "y": 240.55}, "to": {"x": 53.15, "y": 240.55}, "strokeWidth": 0.8083999999999999},
+        {"from": {"x": 9.36, "y": 284.93}, "to": {"x": 207.55, "y": 284.93}, "strokeWidth": 1.17}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 68.32, "y": 47.06},
+          "from": {"x": 82.54, "y": 47.06},
+          "to": {"x": 68.32, "y": 61.28},
+          "radius": 14.22,
+          "square": true,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "높이가 다른 두 물체 A와 B의 속도",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 68.32, "y": 47.06},
+          "end": {"x": 68.32, "y": 240.55},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.5,3.03],
+          "strokeWidth": 0.96
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "outline",
+          "radius": 8.05,
+          "label": {"text": "A", "dx": -8.9, "dy": -23.7, "fontSize": 28.782},
+          "strokeWidth": 1.12,
+          "vector": {
+            "length": 40.2,
+            "label": {"text": "*v*_0", "dx": -4.27, "dy": -20.84, "fontSize": 28.249},
+            "gap": 3.1,
+            "strokeWidth": 2.4,
+            "headLength": 12.43,
+            "headWidth": 9.7,
+            "angle": 0
+          }
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "outline",
+          "radius": 8.16,
+          "label": {"text": "B", "dx": -8.82, "dy": 20.76, "fontSize": 28.782},
+          "strokeWidth": 1.13,
+          "vector": {
+            "length": 40.16,
+            "label": {"text": "*v*", "dx": 11.57, "dy": 1.6, "fontSize": 28.782},
+            "gap": 3.21,
+            "strokeWidth": 2.49,
+            "headLength": 12.44,
+            "headWidth": 9.67,
+            "angle": 90
+          }
+        }
+      ],
+      "annotations": [
+        {"x": 169.17, "y": 302.48, "text": "수평면", "fontSize": 24.679},
+        {"x": 108.48, "y": 342.4, "text": "(가)", "fontSize": 30.701}
+      ]
+    }
+  ]
+}

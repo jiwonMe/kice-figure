@@ -1,0 +1,211 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 588, "height": 468},
+  "description": "2023-SEP-physics2-Q20-F01 · 두 직선 구간과 휘어진 구간을 지나 p에서 만나는 물체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 76.69,
+      "y": 340.39,
+      "xAxis": {
+        "max": 3.6915131,
+        "unit": 134.56,
+        "min": -0.467821,
+        "ticks": [
+          {"at": 1, "label": {"text": "*L*", "dx": 1, "dy": 20.35, "fontSize": 25.909}},
+          {"at": 2, "label": {"text": "2*L*", "dx": 1, "dy": 20.31, "fontSize": 27.778}},
+          {"at": 3, "label": {"text": "3*L*", "dx": 1, "dy": 20.36, "fontSize": 28.313}}
+        ],
+        "title": {"text": "*x*", "dx": -8, "dy": 16, "fontSize": 27.511},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.16
+      },
+      "yAxis": {
+        "max": 1.6929944,
+        "unit": 191.56,
+        "min": -0.601848,
+        "ticks": [{"at": 1, "label": {"text": "*d*", "dx": -13.8, "dy": 0.42, "fontSize": 28.313}, "length": 0}],
+        "title": {"text": "*y*", "dx": -18, "dy": 3, "fontSize": 28.046},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.16
+      },
+      "series": [],
+      "origin": {"text": "0", "dx": -16.64, "dy": 17.61, "fontSize": 28.046},
+      "fontSize": 26.71,
+      "strokeWidth": 1.16
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 76.69, "y": 148.83}, "to": {"x": 480.56, "y": 148.83}, "strokeWidth": 0.99, "dash": [3.02,3.06]},
+        {"from": {"x": 480.56, "y": 148.83}, "to": {"x": 480.56, "y": 340.39}, "strokeWidth": 0.98, "dash": [3.02,3.05]}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 76.69, "y": 340.39},
+          "from": {"x": 104.66, "y": 340.39},
+          "to": {"x": 212.29, "y": 105.52391},
+          "radius": 32.72,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 76.69, "y": 340.39},
+          "from": {"x": 120.52, "y": 340.39},
+          "to": {"x": 219.156, "y": 422.642783},
+          "radius": 38.49,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 480.56, "y": 148.83},
+          "from": {"x": 501.53, "y": 112.46},
+          "to": {"x": 517.53, "y": 170.14},
+          "radius": 13.57,
+          "square": true,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "두 직선 구간과 휘어진 구간을 지나 p에서 만나는 물체",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 76.69, "y": 340.39},
+          "end": {"x": 212.29, "y": 105.52391},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.5,3.03],
+          "strokeWidth": 1.18
+        },
+        {
+          "id": "B",
+          "start": {"x": 212.29, "y": 105.52391},
+          "end": {"x": 344.68, "y": 70.379645},
+          "rise": 33.0563,
+          "sway": -8.9398,
+          "dash": [4.5,3.03],
+          "strokeWidth": 1.18
+        },
+        {
+          "id": "C",
+          "start": {"x": 344.68, "y": 70.379645},
+          "end": {"x": 480.56, "y": 148.83},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.5,3.03],
+          "strokeWidth": 1.18
+        },
+        {
+          "id": "D",
+          "start": {"x": 76.69, "y": 340.39},
+          "end": {"x": 219.156, "y": 422.642783},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.5,3.03],
+          "strokeWidth": 1.18
+        },
+        {
+          "id": "E",
+          "start": {"x": 219.156, "y": 422.642783},
+          "end": {"x": 350.087, "y": 374.815865},
+          "rise": -34.3258,
+          "sway": 6.0115,
+          "dash": [4.5,3.03],
+          "strokeWidth": 1.15
+        },
+        {
+          "id": "F",
+          "start": {"x": 350.087, "y": 374.815865},
+          "end": {"x": 480.56, "y": 148.83},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.5,3.03],
+          "strokeWidth": 1.18
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0.29677,
+          "kind": "outline",
+          "radius": 10.72,
+          "label": {"text": "A", "dx": -23.27, "dy": -20.95, "fontSize": 28.249},
+          "strokeWidth": 1.02,
+          "vector": {
+            "length": 46.88,
+            "label": {"text": "*v*", "dx": 10.42, "dy": 3.81, "fontSize": 28.249},
+            "gap": 3.94,
+            "strokeWidth": 2.34,
+            "headLength": 12.84,
+            "headWidth": 10.09
+          }
+        },
+        {
+          "arc": "D",
+          "at": 0.48695,
+          "kind": "ball",
+          "radius": 10.69,
+          "label": {"text": "B", "dx": -1.49, "dy": 28.49, "fontSize": 27.716},
+          "strokeWidth": 1.05,
+          "vector": {
+            "length": 48.28,
+            "label": {"text": "*v*", "dx": 0.49, "dy": -12.13},
+            "gap": 4.15,
+            "strokeWidth": 2.36,
+            "headLength": 12.82,
+            "headWidth": 9.79
+          }
+        },
+        {
+          "arc": "C",
+          "at": 1,
+          "kind": "dot",
+          "radius": 4.29,
+          "label": {"text": "p", "dx": -19.51, "dy": 9.13, "fontSize": 28.249},
+          "vector": {
+            "length": 51.21,
+            "label": {"text": "*v*", "dx": -9.33, "dy": 10.23, "fontSize": 28.782},
+            "gap": 1,
+            "strokeWidth": 2.35,
+            "headLength": 12.41,
+            "headWidth": 9.74
+          }
+        },
+        {
+          "arc": "F",
+          "at": 1,
+          "kind": "dot",
+          "radius": 4.29,
+          "vector": {
+            "length": 50.13,
+            "label": {"text": "*v*", "dx": -15.75, "dy": -7.16, "fontSize": 27.45},
+            "gap": 1.63,
+            "strokeWidth": 2.31,
+            "headLength": 12.52,
+            "headWidth": 9.57
+          }
+        }
+      ],
+      "annotations": [
+        {"x": 128.83, "y": 314.88, "text": "60°", "fontSize": 28.726},
+        {"x": 137.47, "y": 354.64, "text": "30°", "fontSize": 28.726}
+      ]
+    }
+  ]
+}

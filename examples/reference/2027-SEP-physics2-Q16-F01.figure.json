@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 312, "height": 387},
+  "description": "2027-SEP-physics2-Q16-F01 · 두 물체가 빗면의 점 r에 도달하는 경로",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 12.38, "y": 14.37}, "to": {"x": 90.79, "y": 53.77}, "strokeWidth": 0.96},
+        {"from": {"x": 12.36, "y": 53.77}, "to": {"x": 90.79, "y": 53.77}, "strokeWidth": 0.9},
+        {"from": {"x": 12.37, "y": 53.77}, "to": {"x": 12.37, "y": 212.5}, "strokeWidth": 1.17},
+        {"from": {"x": 12.37, "y": 212.5}, "to": {"x": 90.79, "y": 251.42}, "strokeWidth": 0.96},
+        {"from": {"x": 90.79, "y": 53.77}, "to": {"x": 90.79, "y": 251.42}, "strokeWidth": 0.93, "dash": [4.5,3.03]},
+        {"from": {"x": 167.83, "y": 290.31}, "to": {"x": 266.94, "y": 340.29}, "strokeWidth": 0.96},
+        {"from": {"x": 12.35, "y": 340.29}, "to": {"x": 302.1, "y": 340.29}, "strokeWidth": 0.91}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 90.79, "y": 53.77},
+          "from": {"x": 52, "y": 53.77},
+          "to": {"x": 12.38, "y": 14.37},
+          "radius": 45,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 266.94, "y": 340.29},
+          "from": {"x": 229.2, "y": 340.29},
+          "to": {"x": 167.83, "y": 290.31},
+          "radius": 46.24,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "두 물체가 빗면의 점 r에 도달하는 경로",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 90.79, "y": 53.77},
+          "end": {"x": 167.83, "y": 290.31},
+          "rise": 43.1,
+          "sway": 4.47,
+          "dash": [5.98,3.11],
+          "strokeWidth": 1.17
+        },
+        {
+          "id": "B",
+          "start": {"x": 90.79, "y": 251.42},
+          "end": {"x": 167.83, "y": 290.31},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [5.99,3.12],
+          "strokeWidth": 1.17
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ball",
+          "radius": 7.83,
+          "label": {"text": "A", "dx": 0.01, "dy": -23.83, "fontSize": 28.782},
+          "strokeWidth": 0.94,
+          "vector": {"length": 33.16, "gap": 3.37, "strokeWidth": 2.24, "headLength": 11.39, "headWidth": 9.31, "angle": -26.56},
+          "contact": {"angle": 63.42, "dot": 3.45}
+        },
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "ball",
+          "radius": 7.89,
+          "label": {"text": "B", "dx": -17.56, "dy": -19.18, "fontSize": 28.782},
+          "strokeWidth": 0.94,
+          "vector": {"length": 31.96, "gap": 3.47, "strokeWidth": 1.28, "headLength": 11.25, "headWidth": 9.19, "angle": -26.56},
+          "contact": {"angle": 63.42, "dot": 3.55}
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "ghost",
+          "radius": 7.83,
+          "label": {"text": "A, B", "dx": 39.25, "dy": -7.61, "fontSize": 28.782},
+          "strokeWidth": 0.98,
+          "contact": {"angle": 63.42, "dot": 3.54}
+        },
+        {"arc": "A", "at": 0.645, "kind": "direction", "radius": 5.91}
+      ],
+      "annotations": [
+        {"x": 34.48, "y": 41.36, "text": "*θ*", "fontSize": 27.913},
+        {"x": 209.98, "y": 328.36, "text": "*θ*", "fontSize": 27.913},
+        {"x": 80.31, "y": 62.37, "text": "p", "fontSize": 27.913},
+        {"x": 88.16, "y": 262.94, "text": "q", "fontSize": 27.642},
+        {"x": 167.44, "y": 300.37, "text": "r", "fontSize": 29.268},
+        {"x": 117.93, "y": 226.68, "text": "정지", "fontSize": 24.658},
+        {"x": 267.88, "y": 357.67, "text": "수평면", "fontSize": 24.205}
+      ]
+    }
+  ]
+}

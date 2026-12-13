@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 411, "height": 360},
+  "description": "2026-SEP-physics2-Q14-F01 · 점 p에서 수평으로 진행한 물체가 q를 지나는 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 54.24,
+      "y": 299.54,
+      "xAxis": {
+        "max": 1.4548021,
+        "unit": 237.29,
+        "min": -0.1889671,
+        "title": {"text": "*x*", "dx": -7, "dy": 10, "fontSize": 28.847},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.1
+      },
+      "yAxis": {
+        "max": 1.1711829,
+        "unit": 237.29,
+        "min": -0.217919,
+        "title": {"text": "*y*", "dx": -12, "dy": 3, "fontSize": 28.046},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.1
+      },
+      "series": [],
+      "origin": {"text": "O", "dx": -17, "dy": 21, "fontSize": 28.046},
+      "fontSize": 26.71,
+      "strokeWidth": 1.1
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [{"from": {"x": 291.58, "y": 61.69}, "to": {"x": 291.58, "y": 299.54}, "strokeWidth": 0.87, "dash": [3.95,2.23]}],
+      "angles": [
+        {
+          "vertex": {"x": 291.58, "y": 299.54},
+          "from": {"x": 240, "y": 299.54},
+          "to": {"x": 282, "y": 341},
+          "radius": 21.5,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 291.58, "y": 61.69},
+          "from": {"x": 303.99, "y": 61.69},
+          "to": {"x": 291.58, "y": 74.1},
+          "radius": 12.41,
+          "square": true,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "점 p에서 수평으로 진행한 물체가 q를 지나는 방향",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 54.24, "y": 299.54},
+          "end": {"x": 291.58, "y": 61.69},
+          "rise": 0,
+          "sway": 31.61,
+          "mode": "levelEnd",
+          "dash": [5.94,2.67],
+          "strokeWidth": 2.03
+        },
+        {
+          "id": "B",
+          "start": {"x": 291.58, "y": 61.69},
+          "end": {"x": 291.58, "y": 299.54},
+          "rise": 0,
+          "sway": 29.6,
+          "mode": "levelStart",
+          "dash": [5.94,2.67],
+          "strokeWidth": 2.03
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 8.34,
+          "strokeWidth": 1.04,
+          "vector": {"length": 30.45, "gap": 3.05, "strokeWidth": 2.29, "headLength": 11.86, "headWidth": 9.34, "angle": 51.55}
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "ghost",
+          "radius": 8.51,
+          "label": {"text": "p", "dx": 1.13, "dy": -29.78, "fontSize": 27.716},
+          "strokeWidth": 1.02,
+          "vector": {"length": 31.05, "gap": 3.2, "strokeWidth": 2.37, "headLength": 11.34, "headWidth": 9.45},
+          "center": 3.85
+        },
+        {
+          "arc": "B",
+          "at": 1,
+          "kind": "ball",
+          "radius": 8.56,
+          "label": {"text": "q", "dx": 15.56, "dy": -18.36, "fontSize": 27.982},
+          "strokeWidth": 0.98,
+          "vector": {"length": 30.98, "gap": 2.56, "strokeWidth": 2.32, "headLength": 11.74, "headWidth": 9.21},
+          "center": 3.73,
+          "fill": "#bfbfbf"
+        }
+      ],
+      "annotations": [{"x": 264.11, "y": 323.61, "text": "*θ*", "fontSize": 28.455}]
+    }
+  ]
+}

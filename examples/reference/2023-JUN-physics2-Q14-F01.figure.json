@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 342, "height": 342},
+  "description": "2023-JUN-physics2-Q14-F01 · 반지름이 다른 두 원 위의 물체와 회전 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 144.75,
+      "y": 163.44,
+      "xAxis": {
+        "max": 4.8434477,
+        "unit": 34.11,
+        "min": -3.9953093,
+        "title": {"text": "*x*(m)", "dx": -28.53, "dy": 22.16, "fontSize": 28.847},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.07
+      },
+      "yAxis": {
+        "max": 4.2245676,
+        "unit": 34.11,
+        "min": -3.448842,
+        "title": {"text": "*y*(m)", "dx": -41.11, "dy": 14.9, "fontSize": 24.039},
+        "tickLength": 13.4,
+        "headSize": 14.82,
+        "strokeWidth": 1.07
+      },
+      "series": [],
+      "origin": {"text": "O", "dx": -14.99, "dy": 15.54, "fontSize": 28.046},
+      "fontSize": 26.71,
+      "strokeWidth": 1.07
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "반지름이 다른 두 원 위의 물체와 회전 방향",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 42.98, "y": 163.44},
+          "end": {"x": 246.52, "y": 163.44},
+          "rise": 0,
+          "mode": "circular",
+          "dash": [6.24,2.82],
+          "strokeWidth": 0.94,
+          "sweep": 180
+        },
+        {
+          "id": "A2",
+          "start": {"x": 246.52, "y": 163.44},
+          "end": {"x": 42.98, "y": 163.44},
+          "rise": 0,
+          "mode": "circular",
+          "dash": [6.24,2.82],
+          "strokeWidth": 0.94,
+          "sweep": 180
+        },
+        {
+          "id": "B",
+          "start": {"x": 212.98, "y": 163.44},
+          "end": {"x": 76.52, "y": 163.44},
+          "rise": 0,
+          "mode": "circular",
+          "dash": [6.24,2.82],
+          "strokeWidth": 0.94,
+          "sweep": 180
+        },
+        {
+          "id": "B2",
+          "start": {"x": 76.52, "y": 163.44},
+          "end": {"x": 212.98, "y": 163.44},
+          "rise": 0,
+          "mode": "circular",
+          "dash": [6.24,2.82],
+          "strokeWidth": 0.94,
+          "sweep": 180
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ball",
+          "radius": 7.56,
+          "label": {"text": "A", "dx": -17.54, "dy": -21.48, "fontSize": 28.782},
+          "strokeWidth": 0.9
+        },
+        {"arc": "A", "at": 0.079, "kind": "direction", "radius": 4.79},
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "ball",
+          "radius": 7.56,
+          "label": {"text": "B", "dx": 15.54, "dy": -20.48, "fontSize": 28.249},
+          "strokeWidth": 0.9
+        },
+        {"arc": "B", "at": 0.108, "kind": "direction", "radius": 4.79}
+      ],
+      "annotations": [{"x": 144.55, "y": 314.74, "text": "(가)", "fontSize": 30.498}]
+    }
+  ]
+}
