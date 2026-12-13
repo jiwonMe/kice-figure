@@ -2,7 +2,7 @@ import {geoIdentity, geoPath, geoStream} from "d3-geo";
 import {feature, merge, mesh} from "topojson-client";
 import type {Topology, GeometryCollection, Polygon, MultiPolygon} from "topojson-specification";
 import type {Geometry, MultiPolygon as GeoMulti} from "geojson";
-import data from "./korea-20250101.json" with {type: "json"};
+import data from "./data/korea-20250101.json" with {type: "json"};
 import type {KoreaMapMark} from "./korea-map.js";
 import {mapPath} from "./map-path.js";
 

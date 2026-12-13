@@ -1,3 +1,4 @@
+import {locationAt, radial, clipRadius} from "./world-projection.js";
 import {koreaLayout, type KoreaMapMark} from "./korea-map.js";
 import {countryExtent, mapProjection, type WorldMapMark, type MapPin} from "./world-map.js";
 import {type MapRegion} from "./map-regions.js";
@@ -57,7 +58,7 @@ export function mapSymbols(m: MapObject, kind: string, n: number, exclude: strin
 export const mapRound = (n: number) => Math.round(n * 1000) / 1000;
 const wrap = (x: number) => ((((x + 180) % 360) + 360) % 360) - 180;
 export function groundPoint(m: WorldMapMark, p: MapPoint) {
-  const ll = mapProjection(m).invert!([p.x, p.y]);
+  const ll = locationAt(m, p.x, p.y);
   return ll && Number.isFinite(ll[0] + ll[1]) && Math.abs(ll[1]) <= 90
     ? {lon: mapRound(wrap(ll[0])), lat: mapRound(ll[1])}
     : undefined;
@@ -75,6 +76,10 @@ export function moveMap(m: MapObject, at: MapPoint, to: MapPoint, factor = 1): M
     return {...m, view: {...view, km, east, north}};
   }
   const k = Math.max((0.8 * m.width) / 360, Math.min(m.width * 2, m.scale * factor));
+  if (radial(m) || m.projection === "equalEarth") {
+    const offsetX = to.x - m.width / 2 + ((m.width / 2 + (m.offsetX ?? 0) - at.x) * k) / m.scale;
+    return {...m, scale: k, offsetX, equator: to.y + ((m.equator - at.y) * k) / m.scale};
+  }
   const ll = mapProjection(m).invert!([at.x, at.y]);
   if (!ll || !Number.isFinite(ll[0] + ll[1]) || Math.abs(ll[1]) >= 90) {
     return {
@@ -112,15 +117,80 @@ export const worldViews: Record<string, [number, number, number, number]> = {
   남아메리카: [-60, -21, 62, 81],
   오세아니아: [146, -22, 86, 58],
   한반도: [127.5, 38, 13, 13],
+  "북극 중심": [0, 90, 180, 180],
+  "남극 중심": [0, -90, 180, 180],
+  "지구본 · 동아시아": [126, 30, 180, 180],
 };
+export function changeProjection(m: WorldMapMark, projection: NonNullable<WorldMapMark["projection"]>): WorldMapMark {
+  if (projection === (m.projection ?? "miller")) return m;
+  if (projection === "azimuthal") return fitWorld(m, "북극 중심");
+  const center = locationAt(m, m.width / 2, m.height / 2);
+  if (projection === "orthographic")
+    return {
+      ...fitWorld(m, "지구본 · 동아시아"),
+      centerLatitude: center?.[1] ?? 0,
+      centralMeridian: center?.[0] ?? m.centralMeridian,
+    };
+  const next: WorldMapMark = {
+    ...m,
+    projection,
+    centerLatitude: undefined,
+    clipAngle: undefined,
+    offsetX: undefined,
+    equator: 0,
+  };
+  if (radial(m) || projection === "equalEarth")
+    return fitWorld(next, m.centralMeridian > 80 ? "세계 · 태평양 중심" : "세계 · 대서양 중심");
+  const projected = center && mapProjection(next)(center);
+  return {...next, equator: projected ? m.height / 2 - projected[1] : m.equator};
+}
+export function resetWorld(m: WorldMapMark): WorldMapMark {
+  if (!radial(m)) return fitWorld({...m, offsetX: undefined}, "세계 · 태평양 중심");
+  const factor =
+    m.projection === "orthographic" ? (Math.sin((clipRadius(m)! * Math.PI) / 180) * 180) / Math.PI : clipRadius(m)!;
+  return {
+    ...m,
+    scale: (Math.min(m.width, m.height / (m.stretchY ?? 1)) * 0.48) / factor,
+    offsetX: 0,
+    equator: m.height / 2,
+  };
+}
 export function fitWorld(m: WorldMapMark, name: string): WorldMapMark {
   const [centralMeridian, lat, span, high] = worldViews[name];
-  const probe = {...m, centralMeridian, equator: 0, scale: 1};
+  if (Math.abs(lat) === 90 || name.startsWith("지구본")) {
+    const globe = name.startsWith("지구본");
+    return {
+      ...m,
+      projection: globe ? "orthographic" : "azimuthal",
+      centerLatitude: lat,
+      centralMeridian,
+      stretchY: 1,
+      offsetX: 0,
+      equator: m.height / 2,
+      scale: (Math.min(m.width, m.height) * 0.48) / (globe ? 180 / Math.PI : 90),
+      clipAngle: 90,
+      equatorLabel: false,
+      grid: m.grid ?? {longitude: 30, latitude: 30},
+    };
+  }
+  const probe: WorldMapMark = {
+    ...m,
+    offsetX: undefined,
+    ...(radial(m) ? {projection: "miller", centerLatitude: undefined, offsetX: undefined, clipAngle: undefined} : {}),
+    centralMeridian,
+    equator: 0,
+    scale: 1,
+  };
   const p = mapProjection(probe);
   const top = p([centralMeridian, Math.min(88, lat + high / 2)])![1];
   const bottom = p([centralMeridian, Math.max(-88, lat - high / 2)])![1];
-  const scale = span === 360 ? m.width / 360 : Math.min(m.width / span, m.height / (bottom - top));
-  const mid = span === 360 ? p([centralMeridian, lat])![1] : (top + bottom) / 2;
+  const scale =
+    span === 360
+      ? probe.projection === "equalEarth"
+        ? Math.min(m.width / 310.15, m.height / (151.3 * (m.stretchY ?? 1)))
+        : m.width / 360
+      : Math.min(m.width / span, m.height / (bottom - top));
+  const mid = span === 360 ? p([centralMeridian, probe.projection === "equalEarth" ? 0 : lat])![1] : (top + bottom) / 2;
   return {...probe, scale, equator: m.height / 2 - mid * scale};
 }
 export function frameCountries(m: WorldMapMark, ids: string[]): WorldMapMark {
@@ -129,7 +199,16 @@ export function frameCountries(m: WorldMapMark, ids: string[]): WorldMapMark {
   const [[west, south], [east, north]] = bounds;
   const width = east < west ? east + 360 - west : east - west;
   const centralMeridian = wrap(west + width / 2);
-  const probe = {...m, centralMeridian, equator: 0, scale: 1};
+  const probe: WorldMapMark = {
+    ...m,
+    ...(radial(m) || m.projection === "equalEarth"
+      ? {projection: "miller", clipAngle: undefined, centerLatitude: undefined}
+      : {}),
+    offsetX: undefined,
+    centralMeridian,
+    equator: 0,
+    scale: 1,
+  };
   const project = mapProjection(probe);
   const top = project([centralMeridian, Math.min(89.9, north)])![1];
   const bottom = project([centralMeridian, Math.max(-89.9, south)])![1];

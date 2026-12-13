@@ -71,7 +71,9 @@
 **오브젝트 추가 → 세계지도** 또는 **기출 라이브러리 → 지도·공간 분포와 장 → 위치점도 → JSON**에서 시작한다. [점선 영역과 지시선](examples/reference/2023-JUN-segyeji-Q15-F01.figure.json), [원 기호](examples/reference/2026-CSAT-segyeji-Q11-F01.figure.json), [저위도 확대](examples/reference/2026-SEP-segyeji-Q14-F01.figure.json), [세계 전도](examples/reference/2027-JUN-segyeji-Q09-F01.figure.json)의 경위도는 원본에서 추정한 값이다.
 
 - `worldMap`은 Natural Earth 1:1,000만 경계(world-atlas 2.0.2)를 D3로 투영한 뒤 일반 Vega 경로와 텍스트로 컴파일한다. 원격 지도 타일은 필요 없다. 현대 국가 경계의 개략도이므로 역사 영토에는 별도 경계 데이터가 필요하다.
-- 도곽은 `x, y, width, height`로 정한다. `projection`은 밀러 원통(miller, 기본), 정거 원통(equirectangular), 정각 원뿔(conic, 표준 위선 `parallel`), `centralMeridian`은 가운데 경도, `scale`은 경도 1도당 px, `equator`는 도곽 위에서 적도까지의 px, `stretchY`는 세로 배율이다.
+- 도곽은 `x, y, width, height`로 정한다. [지도 편집](docs/maps.md)에서 밀러 원통(`miller`), 정거 원통(`equirectangular`), 정각 원뿔(`conic`, 표준 위선 `parallel`), 메르카토르(`mercator`), 이퀄 어스(`equalEarth`), 방위 정거(`azimuthal`), 정사(`orthographic`)를 선택한다.
+- `centralMeridian`은 중심 경도, `scale`은 투영 좌표 1°당 px, `equator`는 투영 원점의 Y, `offsetX`는 도곽 중앙 기준 원점의 X 보정, `stretchY`는 세로 배율이다. 방위 정거와 정사 지도는 `centerLatitude`로 중심 위도, `clipAngle`로 중심점에서 표시할 각거리를 정한다.
+- `grid`의 `latitude`, `longitude`는 위경선 간격(°), `labels`는 각도 표시 여부다. `rivers`와 `lakes`의 `rank`는 Natural Earth의 표시 등급 상한(0~10)이다. `frame: false`로 도곽선을 가린다. **도시** 탭은 한글과 영문 도시명으로 좌표를 찾는다.
 - `routes`의 `from`/`to`는 0부터 시작하는 `pins` 인덱스다. 경위도로 대권 경로를 계산하고 도곽과 중심 경도 반대편에서 자른다.
 - `pins`의 중심 핸들은 경위도(lon, lat), 라벨 핸들은 인쇄 좌표 오프셋(dx, dy)을 바꾼다. 지시선(leader), 점선 타원(area: rx, ry, angle), 국가별 음영(countries: ISO 3166-1 숫자 3자리 id와 fill)을 설정할 수 있다.
 

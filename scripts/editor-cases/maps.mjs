@@ -43,6 +43,46 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapGlobe({page, get, shot, wait}) {
+    await startMap(page, "세계 지도");
+    await input(page, "세계 지도 범위").selectOption({label: "북극 중심"});
+    assert.equal(await input(page, "투영법").inputValue(), "azimuthal");
+    await input(page, "각도 표시").check();
+    await input(page, "하천").check();
+    await input(page, "호수").check();
+    await input(page, "하천 표시 범위").selectOption("6");
+    await wait(360);
+    await shot("map-polar");
+    await input(page, "세계 지도 범위").selectOption({label: "동아시아"});
+    await choose(page, "도시");
+    await choose(page, "경로 그리기");
+    await find(page, "Seoul");
+    await input(page, "지명 검색").fill("도쿄");
+    await choose(page, "도쿄 기호로 추가");
+    await choose(page, "지명으로 찍기");
+    await find(page, "Osaka");
+    await wait(220);
+    assert.equal(await studio(page).getByText("글자 겹침", {exact: true}).count(), 0);
+    await shot("map-cities");
+    await page.keyboard.press("Escape");
+    await choose(page, "도시");
+    await find(page, "서울");
+    await result(page);
+    const m = await get();
+    assert.equal(m.grid.labels, true);
+    assert.equal(m.rivers.rank, 6);
+    assert.equal(m.lakes.rank, 3);
+    assert.deepEqual(
+      m.pins.map((p) => p.label),
+      ["A", "B", "오사카"],
+    );
+    assert.equal(m.pins[0].lon, 126.9978);
+    assert.deepEqual(m.routes, [
+      {from: 0, to: 1},
+      {from: 1, to: 2},
+    ]);
+    await shot("map-cities-canvas");
+  },
   async mapAxes({page, get, h, drag, shot, wait}) {
     await startMap(page, "세계 지도");
     await choose(page, "영역 표시");

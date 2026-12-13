@@ -2,7 +2,9 @@ import { composeKorea, recomposeKorea } from '../../src/maps/map-compose'
 import { ChevronDown, MapPinned, RotateCcw, Route, Ruler, X } from 'lucide-react'
 import { koreaLayout, type KoreaInset, type KoreaMapMark } from '../../src/maps/korea-map'
 import { type WorldMapMark } from '../../src/maps/world-map'
-import { defaultBar, fitWorld, fontOf, mapRound } from '../../src/maps/map-edit'
+import { WorldLayers } from './WorldLayers'
+import { radial } from '../../src/maps/world-projection'
+import { defaultBar, resetWorld, fontOf, mapRound } from '../../src/maps/map-edit'
 import { insetTitle } from '../../src/maps/korea-geography'
 import type { Studio } from './useMapStudio'
 import { Toggle, Swatch, Measure } from './MapInputs'
@@ -177,27 +179,30 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
         <Toggle checked={!!m.borders} change={(borders) => change({ borders })}>
           국경선
         </Toggle>
-        {m.projection !== 'conic' && (
+        {!radial(m) && m.projection !== 'conic' && (
           <Toggle checked={!!m.equatorLabel} change={(equatorLabel) => change({ equatorLabel })}>
             적도 0°
           </Toggle>
         )}
       </div>
+      <WorldLayers m={m} s={s} />
       <details className="ms-detail">
         <summary>
           <ChevronDown />
           투영 세부 조정
         </summary>
+        {!radial(m) && (
+          <Measure
+            name="중심 경도"
+            value={m.centralMeridian}
+            min={-180}
+            max={180}
+            unit="°"
+            onChange={(centralMeridian, k) => change({ centralMeridian }, k)}
+          />
+        )}
         <Measure
-          name="중심 경도"
-          value={m.centralMeridian}
-          min={-180}
-          max={180}
-          unit="°"
-          onChange={(centralMeridian, k) => change({ centralMeridian }, k)}
-        />
-        <Measure
-          name="적도 위치"
+          name={radial(m) ? '중심 Y' : '적도 위치'}
           value={m.equator}
           min={-5000}
           max={5000}
@@ -257,7 +262,7 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
   )
 }
 export function resetView(s: Studio) {
-  s.change(s.m.type === 'koreaMap' ? composeKorea(s.m) : fitWorld(s.m, '세계 · 태평양 중심'))
+  s.change(s.m.type === 'koreaMap' ? composeKorea(s.m) : resetWorld(s.m))
 }
 export function MapAppearance({ s }: { s: Studio }) {
   const { m } = s

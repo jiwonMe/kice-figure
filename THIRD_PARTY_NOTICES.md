@@ -5,7 +5,7 @@
 본 데이터는 통계청 통계지리정보서비스(SGIS, https://sgis.kostat.go.kr)에서 공공누리 제1유형으로 개방한 행정동 경계를 가공한 것이며(가공: vuski/admdongkor, https://github.com/vuski/admdongkor), CC BY 4.0으로 배포됩니다.
 
 - [공공누리 제1유형](https://www.kogl.or.kr/info/licenseType1.do) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [원자료 이용 조건](https://github.com/vuski/admdongkor/blob/078ef4ac13b8bfeb215d2eabace49f4fdea71d5e/LICENSE-DATA)
-- [sgg_20250101.parquet](https://github.com/vuski/admdongkor/blob/078ef4ac13b8bfeb215d2eabace49f4fdea71d5e/parquet/sgg_20250101.parquet) → src/maps/korea-20250101.json. EPSG:5179. Figure Studio computed interior label points (Shapely maximum inscribed circle), snapped boundaries within 1 m, converted to TopoJSON with Mapshaper 0.8.22 (no simplification, quantization 1000000), and derives provinces by merging shared TopoJSON arcs. Generalized for diagrams, not an authoritative boundary survey. Preserve attribution when redistributing.
+- [sgg_20250101.parquet](https://github.com/vuski/admdongkor/blob/078ef4ac13b8bfeb215d2eabace49f4fdea71d5e/parquet/sgg_20250101.parquet) → src/maps/data/korea-20250101.json. EPSG:5179. Figure Studio computed interior label points (Shapely maximum inscribed circle), snapped boundaries within 1 m, converted to TopoJSON with Mapshaper 0.8.22 (no simplification, quantization 1000000), and derives provinces by merging shared TopoJSON arcs. Generalized for diagrams, not an authoritative boundary survey. Preserve attribution when redistributing.
 
 ## World map
 
@@ -24,6 +24,13 @@ INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
 OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
+
+## World map context layers
+
+[Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)의 공개 도메인 데이터 [v5.1.2](https://github.com/nvkelso/natural-earth-vector/releases/tag/v5.1.2)를 사용한다. [도시](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/), [하천](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/), [호수](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/)는 1:1,000만 축척이다.
+
+- [prepare-atlas.mjs](scripts/maps/prepare-atlas.mjs)로 원본 GeoJSON의 SHA-256을 확인하고 [지도 데이터 폴더](src/maps/data)에 저장한다. `node scripts/maps/prepare-atlas.mjs` 또는 `node scripts/maps/prepare-atlas.mjs <GeoJSON 폴더>`로 다시 만들 수 있다.
+- 도시의 한글명·영문명과 좌표를 선별했다. 하천과 호수는 각각 0.016°, 0.012° 허용 오차로 단순화하고 좌표를 0.0001° 단위로 반올림해 차분 부호화했다. 이 자료는 개략도 용도다.
 
 ## Typography
 

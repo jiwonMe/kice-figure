@@ -1,7 +1,8 @@
 import { memo, useEffect, useRef, useLayoutEffect, useState, type PointerEvent, type MouseEvent } from 'react'
 import { ContextMenu } from 'radix-ui'
 import { koreaMap } from '../../src/maps/korea-map'
-import { mapProjection, worldMap } from '../../src/maps/world-map'
+import { locationAt } from '../../src/maps/world-projection'
+import { worldMap } from '../../src/maps/world-map'
 import { fontOf, mapRound, moveMap, type MapPoint } from '../../src/maps/map-edit'
 import { dragMap, inBox, marquee, type MapPart, type MapTarget } from '../../src/maps/map-drag'
 import { coarse, paint, type MapMark } from './map-preview'
@@ -61,7 +62,7 @@ export function MapCanvas({ s }: { s: Studio }) {
   const scope = !print && !fast && !preview
   const box = g && spot ? marquee(g.at, spot) : undefined
   const hover = s.hover && s.byId.get(s.hover)
-  const pos = m.type === 'worldMap' && pointer && over ? mapProjection(m).invert!([pointer.x, pointer.y]) : null
+  const pos = m.type === 'worldMap' && pointer && over ? locationAt(m, pointer.x, pointer.y) : null
   const hoverTip = hover ? s.title(hover.id, true) + (s.label(hover.id) ? ' · ' + s.label(hover.id) : '') : ''
   const coord =
     pos && Math.abs(pos[1]) <= 90

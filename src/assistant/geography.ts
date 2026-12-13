@@ -197,6 +197,13 @@ export function mapGuidance(
     const template = create("worldMap") as MapObject | undefined;
     if (template?.type === "worldMap") {
       const m = fitWorld(template, view);
+      if (m.projection && m.projection !== template.projection)
+        Object.assign(set, {
+          projection: m.projection,
+          centerLatitude: m.centerLatitude,
+          grid: m.grid,
+          clipAngle: m.clipAngle,
+        });
       Object.assign(set, {
         scale: +m.scale.toFixed(5),
         equator: +m.equator.toFixed(4),

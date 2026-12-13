@@ -1,3 +1,5 @@
+import { CityResults } from './CityResults'
+import { searchCities } from '../../src/maps/world-cities'
 import { composeKorea } from '../../src/maps/map-compose'
 import { useState, useMemo, useRef, useEffect, type MouseEvent } from 'react'
 import {
@@ -20,7 +22,8 @@ import { koreaScope } from '../../src/maps/korea-geography'
 import { mapPlaces, placeName, provinceNames, searchPlaces } from '../../src/maps/map-places'
 import { pinIndex } from '../../src/maps/map-labels'
 import { regionFill } from '../../src/maps/map-regions'
-import { fitWorld, frameCountries, worldViews } from '../../src/maps/map-edit'
+import { projectionNames } from '../../src/maps/world-projection'
+import { changeProjection, fitWorld, frameCountries, worldViews } from '../../src/maps/map-edit'
 import { modifier, toggle, type Studio, union } from './useMapStudio'
 
 const levels = [
@@ -140,13 +143,15 @@ function WorldScope({ s }: { s: Studio }) {
           aria-label="투영법"
           value={m.projection ?? 'miller'}
           onChange={(e) => {
-            const projection = e.target.value as typeof m.projection
-            s.change({ ...m, projection })
+            const projection = e.target.value as NonNullable<typeof m.projection>
+            s.change(changeProjection(m, projection))
           }}
         >
-          <option value="miller">밀러 원통 도법</option>
-          <option value="equirectangular">등거리 원통 도법</option>
-          <option value="conic">정각 원뿔 도법</option>
+          {Object.entries(projectionNames).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
         </select>
       </div>
     </>
@@ -155,7 +160,17 @@ function WorldScope({ s }: { s: Studio }) {
 export function MapSidebar({ s }: { s: Studio }) {
   const { m, ids, marked } = s
   const [query, filter] = useState('')
-  const [only, assigned] = useState(false)
+  const [tab, setTab] = useState<'all' | 'marked' | 'cities'>('all')
+  const [asName, useName] = useState(false)
+  const only = tab === 'marked'
+  const cities = tab === 'cities'
+  const results = useMemo(() => (cities ? searchCities(query) : []), [cities, query])
+  function switchTo(tab: 'all' | 'cities' | 'marked') {
+    setTab(tab)
+    s.highlight('')
+    filter('')
+    s.search.current?.focus()
+  }
   const anchor = useRef<string>('')
   const list = useRef<HTMLDivElement>(null)
   const korea = m.type === 'koreaMap'
@@ -185,7 +200,7 @@ export function MapSidebar({ s }: { s: Studio }) {
   useEffect(() => {
     list.current?.scrollTo({ top: 0 })
     anchor.current = ''
-  }, [query, only, s.places])
+  }, [query, tab, s.places])
   useEffect(() => {
     if (!query && ids.length && list.current && !list.current.matches(':hover')) {
       const id = ids.at(-1)
@@ -218,10 +233,15 @@ export function MapSidebar({ s }: { s: Studio }) {
       </section>
       <div className="ms-list-head">
         <div className="ms-tabs">
-          <button aria-pressed={!only} onClick={() => assigned(false)}>
+          <button aria-pressed={tab === 'all'} onClick={() => switchTo('all')}>
             {korea ? '지역' : '국가·지점'}
           </button>
-          <button aria-pressed={only} onClick={() => assigned(true)}>
+          {!korea && (
+            <button aria-pressed={cities} onClick={() => switchTo('cities')}>
+              도시
+            </button>
+          )}
+          <button aria-pressed={only} onClick={() => switchTo('marked')}>
             표시한 곳 <small>{marked.length}</small>
           </button>
           <button
@@ -239,11 +259,19 @@ export function MapSidebar({ s }: { s: Studio }) {
             ref={s.search}
             type="text"
             aria-label="지명 검색"
-            placeholder={korea ? '지명 또는 지역 코드' : '국가명 또는 코드'}
+            placeholder={korea ? '지명 또는 지역 코드' : cities ? '도시명 · 서울, Seoul' : '국가명 또는 코드'}
             value={query}
             onChange={(e) => filter(e.target.value)}
             onKeyDown={(e) => {
               if (e.nativeEvent.isComposing) return
+              if (cities) {
+                if (e.key === 'Enter' && results[0]) {
+                  e.preventDefault()
+                  s.addCity(results[0], asName, modifier(e))
+                  e.currentTarget.select()
+                }
+                return
+              }
               if (e.key === 'Enter' && choices.length) {
                 e.preventDefault()
                 if (query) s.feature('search')
@@ -266,84 +294,100 @@ export function MapSidebar({ s }: { s: Studio }) {
             <kbd>/</kbd>
           )}
         </div>
-        {query && !!choices.length && (
-          <div className="ms-row ms-result">
-            <small>{choices.length}곳</small>
-            <button
-              onClick={() => {
-                s.feature('search')
-                s.select(choices)
-              }}
-            >
-              결과 모두 선택
+        {cities ? (
+          <div className="ms-city-style ms-duo">
+            <button aria-pressed={!asName} onClick={() => useName(false)}>
+              기호로 찍기
+            </button>
+            <button aria-pressed={asName} onClick={() => useName(true)}>
+              지명으로 찍기
             </button>
           </div>
-        )}
-      </div>
-      <div className="ms-places" ref={list} onPointerLeave={() => s.highlight('')}>
-        {choices.map((id) => {
-          const place = s.names.get(id)
-          const row = s.rows.get(id)
-          const index = ids.indexOf(id)
-          const fill = row && regionFill(row, m.classes)
-          return (
-            <div
-              className="ms-place"
-              key={id}
-              data-place={id}
-              data-selected={index >= 0 || undefined}
-              data-hover={s.hover === id || undefined}
-              onPointerEnter={() => s.highlight(id)}
-            >
+        ) : (
+          query &&
+          !!choices.length && (
+            <div className="ms-row ms-result">
+              <small>{choices.length}곳</small>
               <button
-                aria-pressed={index >= 0}
-                aria-label={s.title(id, true)}
-                onClick={(e) => choose(id, e)}
-                onDoubleClick={() => {
-                  if (pinIndex(id) >= 0) {
-                    s.select([id])
-                    s.edit(id)
-                    return
-                  }
-                  if (!korea) s.change(frameCountries(m, [id]), [id])
+                onClick={() => {
+                  s.feature('search')
+                  s.select(choices)
                 }}
-                title={s.title(id, true) + (place ? ' · ' + id : '') + (!s.byId.has(id) ? ' · 도곽 밖' : '')}
               >
-                <span className="ms-order">
-                  {index >= 0 ? (
-                    ids.length > 1 ? (
-                      index + 1
-                    ) : (
-                      <Check />
-                    )
-                  ) : fill ? (
-                    <i style={{ background: fill }} />
-                  ) : null}
-                </span>
-                <span className="ms-name">
-                  {place?.name ?? s.title(id)}
-                  {place?.group && <small>{place.group}</small>}
-                </span>
-                {s.issues.has(id) && <AlertTriangle className="ms-alert-icon" />}
-                {!s.byId.has(id) && <LocateFixed />}
-                {s.label(id) ? (
-                  <strong>{s.label(id)}</strong>
-                ) : row?.value !== undefined ? (
-                  <small>{row.value}</small>
-                ) : null}
-              </button>
-              <button
-                className="ms-add"
-                aria-label={s.title(id, true) + (index >= 0 ? ' 선택 해제' : ' 선택에 추가')}
-                title={index >= 0 ? '선택 해제' : '선택에 추가'}
-                onClick={() => s.select(toggle(ids, id))}
-              >
-                {index >= 0 ? <X /> : <Plus />}
+                결과 모두 선택
               </button>
             </div>
           )
-        })}
-        {!choices.length && (
+        )}
+      </div>
+      <div className="ms-places" ref={list} onPointerLeave={() => s.highlight('')}>
+        {cities ? (
+          <CityResults s={s} cities={results} asName={asName} />
+        ) : (
+          choices.map((id) => {
+            const place = s.names.get(id)
+            const row = s.rows.get(id)
+            const index = ids.indexOf(id)
+            const fill = row && regionFill(row, m.classes)
+            return (
+              <div
+                className="ms-place"
+                key={id}
+                data-place={id}
+                data-selected={index >= 0 || undefined}
+                data-hover={s.hover === id || undefined}
+                onPointerEnter={() => s.highlight(id)}
+              >
+                <button
+                  aria-pressed={index >= 0}
+                  aria-label={s.title(id, true)}
+                  onClick={(e) => choose(id, e)}
+                  onDoubleClick={() => {
+                    if (pinIndex(id) >= 0) {
+                      s.select([id])
+                      s.edit(id)
+                      return
+                    }
+                    if (!korea) s.change(frameCountries(m, [id]), [id])
+                  }}
+                  title={s.title(id, true) + (place ? ' · ' + id : '') + (!s.byId.has(id) ? ' · 도곽 밖' : '')}
+                >
+                  <span className="ms-order">
+                    {index >= 0 ? (
+                      ids.length > 1 ? (
+                        index + 1
+                      ) : (
+                        <Check />
+                      )
+                    ) : fill ? (
+                      <i style={{ background: fill }} />
+                    ) : null}
+                  </span>
+                  <span className="ms-name">
+                    {place?.name ?? s.title(id)}
+                    {place?.group && <small>{place.group}</small>}
+                  </span>
+                  {s.issues.has(id) && <AlertTriangle className="ms-alert-icon" />}
+                  {!s.byId.has(id) && <LocateFixed />}
+                  {s.label(id) ? (
+                    <strong>{s.label(id)}</strong>
+                  ) : row?.value !== undefined ? (
+                    <small>{row.value}</small>
+                  ) : null}
+                </button>
+                <button
+                  className="ms-add"
+                  aria-label={s.title(id, true) + (index >= 0 ? ' 선택 해제' : ' 선택에 추가')}
+                  title={index >= 0 ? '선택 해제' : '선택에 추가'}
+                  onClick={() => s.select(toggle(ids, id))}
+                >
+                  {index >= 0 ? <X /> : <Plus />}
+                </button>
+              </div>
+            )
+          })
+        )}
+        {!cities && !choices.length && (
           <div className="ms-empty">
             <p>
               {only && !query ? '음영이나 기호를 지정하면 여기에 모입니다.' : '현재 범위에 검색 결과가 없습니다.'}
@@ -371,21 +415,27 @@ export function MapSidebar({ s }: { s: Studio }) {
         )}
       </div>
       <div className="ms-list-bottom">
-        <button
-          disabled={!s.regions.length}
-          onClick={() => {
-            s.frame()
-            s.side('canvas')
-          }}
-          title={korea ? '선택한 지역만 남기고 크기 맞추기' : '선택한 국가에 도곽 맞추기'}
-        >
-          <Scan />
-          {korea ? '선택 지역만 보기' : '선택 국가 확대'}
-        </button>
-        <button onClick={() => s.data(true)}>
-          <FileSpreadsheet />
-          자료 붙여넣기
-        </button>
+        {cities ? (
+          <small>클릭 또는 Enter로 추가 · Shift로 여러 곳 선택</small>
+        ) : (
+          <>
+            <button
+              disabled={!s.regions.length}
+              onClick={() => {
+                s.frame()
+                s.side('canvas')
+              }}
+              title={korea ? '선택한 지역만 남기고 크기 맞추기' : '선택한 국가에 도곽 맞추기'}
+            >
+              <Scan />
+              {korea ? '선택 지역만 보기' : '선택 국가 확대'}
+            </button>
+            <button onClick={() => s.data(true)}>
+              <FileSpreadsheet />
+              자료 붙여넣기
+            </button>
+          </>
+        )}
       </div>
     </aside>
   )

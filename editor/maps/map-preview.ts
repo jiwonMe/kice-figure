@@ -110,7 +110,11 @@ export function mapPreview(svg: SVGSVGElement, id: string, original: MapMark) {
       const reproject =
         m.type === 'worldMap' &&
         original.type === 'worldMap' &&
-        (m.parallel !== original.parallel ||
+        (m.projection !== original.projection ||
+          m.centerLatitude !== original.centerLatitude ||
+          m.offsetX !== original.offsetX ||
+          m.clipAngle !== original.clipAngle ||
+          m.parallel !== original.parallel ||
           m.centralMeridian !== original.centralMeridian ||
           m.scale !== original.scale ||
           m.stretchY !== original.stretchY ||

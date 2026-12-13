@@ -45,6 +45,16 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     }
   } else {
     m.equator = px(m.equator);
+    if (m.offsetX != null) m.offsetX = px(m.offsetX);
+    if (m.grid?.labels) m.grid.fontSize = px(m.grid.fontSize ?? Math.min((source.fontSize ?? 24) * 0.69, 15));
+    else if (m.grid?.fontSize != null) m.grid.fontSize = px(m.grid.fontSize);
+    for (const layer of [m.grid, m.rivers, m.lakes])
+      if (layer) {
+        layer.strokeWidth = px(
+          layer.strokeWidth ?? (layer === m.grid ? 0.55 : layer === m.lakes ? (source.strokeWidth ?? 0.65) : 0.65),
+        );
+        if (layer.dash) layer.dash = layer.dash.map(px);
+      }
     m.scale = px(m.scale);
     for (const pin of m.pins ?? []) {
       if (pin.dx != null) pin.dx = px(pin.dx);

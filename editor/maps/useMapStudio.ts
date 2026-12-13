@@ -3,7 +3,8 @@ import { metric } from '../workspace/analytics'
 import type { Dimensions } from '../../src/workspace/product-events'
 import { useMemo, useState, useRef } from 'react'
 import { koreaPaths } from '../../src/maps/korea-map'
-import { worldPaths } from '../../src/maps/world-map'
+import { type City, atCity, revealLocation } from '../../src/maps/world-cities'
+import { worldPaths, mapProjection } from '../../src/maps/world-map'
 import { mapPlaces, shortName, placeName } from '../../src/maps/map-places'
 import { type MapMark } from './map-preview'
 import {
@@ -83,6 +84,9 @@ export function useMapStudio(initial: MapMark) {
   const title = (id: string, full = false) => {
     const place = names.get(id)
     if (place) return full ? placeName(place) : shortName(place)
+    const pin = m.type === 'worldMap' ? m.pins?.[pinIndex(id)] : undefined
+    const city = pin && atCity(pin)
+    if (city) return full ? city.name + ' · ' + city.country : city.name
     return pinIndex(id) >= 0 ? '지점 ' + (pinIndex(id) + 1) : id
   }
   const label = (id: string) =>
@@ -249,6 +253,57 @@ export function useMapStudio(initial: MapMark) {
     change({ ...m, pins: [...pins, pin], routes }, ['pin:' + pins.length])
     if (tool === 'route') from(pins.length)
   }
+  function addCity(city: City, asName: boolean, multiple = false) {
+    if (m.type !== 'worldMap') return
+    feature('places')
+    if (mode === 'print') setMode('edit')
+    const { lon, lat, name } = city
+    const map = revealLocation(m, city)
+    const pins = m.pins ?? []
+    const old = pins.findIndex((p) => p.lon === lon && p.lat === lat)
+    const i = old < 0 ? pins.length : old
+    const id = 'pin:' + i
+    if (old >= 0 && map === m) {
+      pick(id, multiple)
+      if (tool !== 'route') notify(name + ' 지점이 이미 있습니다.')
+      return
+    }
+    const size = fontOf(m)
+    const [x, y] = mapProjection(map)([lon, lat])!
+    const label = asName ? name : next
+    const w = Math.min(map.width / 2, size * (label.length * 0.49 + 0.3))
+    const pin = {
+      lon,
+      lat,
+      label,
+      dx: mapRound(Math.min(map.width - w, Math.max(w, x)) - x),
+      dy: mapRound(y > size * 2 ? -1.1 * size : 1.1 * size),
+      radius: mapRound(Math.max(0.1, size * 0.21)),
+    }
+    const routes = m.routes ?? []
+    const connectFrom =
+      tool === 'route' &&
+      routeStart !== undefined &&
+      routeStart !== i &&
+      !routes.some((r) => (r.from === i && r.to === routeStart) || (r.to === i && r.from === routeStart))
+        ? routeStart
+        : undefined
+    const added = {
+      ...map,
+      pins: old >= 0 ? pins : [...pins, pin],
+      routes: connectFrom === undefined ? m.routes : [...routes, { from: connectFrom, to: i }],
+    }
+    const selection = multiple || additive ? union(ids, [id]) : [id]
+    if (old >= 0) change(added, selection)
+    else {
+      const countries = map === m ? paths : worldPaths(map, map.countries?.map((q) => q.id) ?? [])
+      const items = mapItems(added, countries)
+      const issues = labelIssues(added, items)
+      change(issues.has(id) ? arrangeLabels(added, items, [id]) : added, selection)
+    }
+    if (tool === 'route') from(i)
+    if (map !== m) notify(name + ' 지점이 보이도록 지도 중심을 옮겼습니다.')
+  }
   function zoom(factor: number) {
     const center = { x: m.width / 2, y: m.height / 2 }
     change(moveMap(m, center, center, factor), ids, 'zoom')
@@ -311,6 +366,7 @@ export function useMapStudio(initial: MapMark) {
     frame,
     connect,
     addPoint,
+    addCity,
     zoom,
     canUndo: !!stack.back.length,
     canRedo: !!stack.next.length,

@@ -1,4 +1,5 @@
 import {printLabelWidth} from "../print/typography.js";
+import {onGlobe} from "./world-projection.js";
 import {mapProjection, type MapPin} from "./world-map.js";
 import {koreaLayout} from "./korea-map.js";
 import {type MapObject} from "./map-places.js";
@@ -18,6 +19,7 @@ export function mapItems(m: MapObject, paths: (MapPoint & {id: string})[]) {
   if (m.type === "worldMap" && m.pins?.length) {
     const p = mapProjection(m);
     m.pins.forEach((pin, i) => {
+      if (!onGlobe(m, pin.lon, pin.lat)) return;
       const [x, y] = p([pin.lon, pin.lat])!;
       if (!visible({x, y})) return;
       const id = "pin:" + i;

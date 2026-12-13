@@ -74716,6 +74716,7 @@
     },
     "mapClasses": {
       "type": "object",
+      "additionalProperties": false,
       "properties": {
         "breaks": {
           "type": "array",
@@ -74734,6 +74735,7 @@
         },
         "legend": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "x": {
               "type": "number"
@@ -74756,18 +74758,17 @@
           "required": [
             "x",
             "y"
-          ],
-          "additionalProperties": false
+          ]
         }
       },
       "required": [
         "breaks",
         "colors"
-      ],
-      "additionalProperties": false
+      ]
     },
     "koreaMap": {
       "type": "object",
+      "additionalProperties": false,
       "properties": {
         "type": {
           "const": "koreaMap"
@@ -74822,6 +74823,7 @@
         },
         "view": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "east": {
               "type": "number"
@@ -74841,14 +74843,14 @@
             "east",
             "north",
             "km"
-          ],
-          "additionalProperties": false
+          ]
         },
         "insets": {
           "type": "array",
           "maxItems": 3,
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "area": {
                 "enum": [
@@ -74882,8 +74884,7 @@
               "y",
               "width",
               "height"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "detail": {
@@ -74897,6 +74898,7 @@
         },
         "outline": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "mainland": {
               "type": "boolean"
@@ -74917,11 +74919,11 @@
               },
               "minItems": 1
             }
-          },
-          "additionalProperties": false
+          }
         },
         "provinceLines": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "stroke": {
               "type": "string",
@@ -74939,11 +74941,11 @@
               },
               "minItems": 1
             }
-          },
-          "additionalProperties": false
+          }
         },
         "scaleBar": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "x": {
               "type": "number"
@@ -74968,8 +74970,7 @@
             "x",
             "y",
             "km"
-          ],
-          "additionalProperties": false
+          ]
         },
         "landFill": {
           "type": "string",
@@ -74991,6 +74992,7 @@
           "type": "array",
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "id": {
                 "type": "string",
@@ -75042,8 +75044,7 @@
             },
             "required": [
               "id"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "classes": {
@@ -75062,11 +75063,11 @@
         "height",
         "level"
       ],
-      "additionalProperties": false,
       "description": "대한민국 행정구역(2025-01-01). 시도 2자리, 시군구 5자리 코드로 표시한다."
     },
     "worldMap": {
       "type": "object",
+      "additionalProperties": false,
       "properties": {
         "type": {
           "const": "worldMap"
@@ -75093,8 +75094,148 @@
           "enum": [
             "miller",
             "equirectangular",
-            "conic"
+            "conic",
+            "mercator",
+            "azimuthal",
+            "orthographic",
+            "equalEarth"
           ]
+        },
+        "centerLatitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "offsetX": {
+          "type": "number"
+        },
+        "clipAngle": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 180
+        },
+        "frame": {
+          "type": "boolean"
+        },
+        "grid": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stroke": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "strokeWidth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 1,
+              "maxItems": 16
+            },
+            "longitude": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 180,
+              "anyOf": [
+                {
+                  "const": 0
+                },
+                {
+                  "minimum": 1
+                }
+              ]
+            },
+            "latitude": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 180,
+              "anyOf": [
+                {
+                  "const": 0
+                },
+                {
+                  "minimum": 1
+                }
+              ]
+            },
+            "labels": {
+              "type": "boolean"
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "rivers": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stroke": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "strokeWidth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 1,
+              "maxItems": 16
+            },
+            "rank": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "lakes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stroke": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "strokeWidth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 1,
+              "maxItems": 16
+            },
+            "rank": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
         },
         "parallel": {
           "type": "number",
@@ -75147,6 +75288,7 @@
           "type": "array",
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "lon": {
                 "type": "number",
@@ -75184,6 +75326,7 @@
               },
               "area": {
                 "type": "object",
+                "additionalProperties": false,
                 "properties": {
                   "rx": {
                     "type": "number",
@@ -75200,22 +75343,21 @@
                 "required": [
                   "rx",
                   "ry"
-                ],
-                "additionalProperties": false
+                ]
               }
             },
             "required": [
               "lon",
               "lat",
               "label"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "routes": {
           "type": "array",
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "from": {
                 "type": "integer",
@@ -75237,14 +75379,14 @@
             "required": [
               "from",
               "to"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "countries": {
           "type": "array",
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "id": {
                 "type": "string",
@@ -75296,8 +75438,7 @@
             },
             "required": [
               "id"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "classes": {
@@ -75318,8 +75459,7 @@
         "equator",
         "scale"
       ],
-      "additionalProperties": false,
-      "description": "세계지도. scale은 경도 1도당 px, equator는 도곽 위에서 적도까지의 px. 지점은 경위도, 라벨은 지점 기준 px."
+      "description": "세계지도. scale은 투영 중심에서 1도당 px, equator는 도곽 위에서 투영 원점까지의 px. 지점은 경위도, 라벨은 지점 기준 px."
     },
     "figurePlot": {
       "type": "object",

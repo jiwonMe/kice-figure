@@ -1,3 +1,6 @@
+import { projectionNames, radial, cameraLat } from '../src/maps/world-projection'
+import { changeProjection } from '../src/maps/map-edit'
+import type { WorldProjection } from '../src/maps/world-types'
 import { StrataControls } from './earth/StrataControls'
 import type { StrataMark } from '../src/earth/strata-types'
 import type { PanelMemory } from './panel-memory'
@@ -832,27 +835,14 @@ function Controls({
             <SelectControl
               label="도법"
               value={map.projection ?? 'miller'}
-              options={[
-                { value: 'miller', label: '밀러 원통' },
-                { value: 'equirectangular', label: '정거 원통' },
-                { value: 'conic', label: '정각 원뿔' },
-              ]}
-              onChange={(v) => {
-                const projection = v as WorldMapMark['projection']
-                const center = mapProjection(map).invert!([map.width / 2, map.height / 2])
-                const next = mapProjection({ ...map, projection, equator: 0 })
-                const projected = center && Math.abs(center[1]) <= 90 ? next(center) : null
-                const equator = projected ? map.height / 2 - projected[1] : map.equator
-                update([
-                  [[...base, 'projection'], projection],
-                  [[...base, 'equator'], equator],
-                ])
-              }}
+              options={Object.entries(projectionNames).map(([value, label]) => ({ value, label }))}
+              onChange={(v) => update([[base, changeProjection(map, v as WorldProjection)]])}
             />
             {slider(['centralMeridian'], '중심 경도', [-180, 180, 0.01])}
             {map.projection === 'conic' && slider(['parallel'], '표준 위선', [1, 85, 0.1], 45)}
             {slider(['scale'], '배율 (px/°)', [0.1, Math.max(6, map.scale * 2), 0.001])}
-            {slider(['equator'], '적도 Y', [-map.height, map.height * 2, 0.1])}
+            {radial(map) && slider(['centerLatitude'], '중심 위도', [-90, 90, 0.1], cameraLat(map))}
+            {slider(['equator'], radial(map) ? '중심 Y' : '적도 Y', [-map.height, map.height * 2, 0.1])}
             {slider(['stretchY'], '세로 배율', [0.5, 2, 0.001], 1)}
           </Section>
           <Section name="바탕 지도">
@@ -861,7 +851,7 @@ function Controls({
             {field(['stroke'], '#111111')}
             {field(['strokeWidth'], 0.65)}
             {field(['borders'], false)}
-            {map.projection !== 'conic' && field(['equatorLabel'], false)}
+            {map.projection !== 'conic' && !radial(map) && field(['equatorLabel'], false)}
             {field(['fontSize'], 24)}
           </Section>
         </>

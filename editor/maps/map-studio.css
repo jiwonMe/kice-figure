@@ -352,6 +352,43 @@
 .ms-tabs button:last-child {
   margin-left: auto;
 }
+.ms-left .ms-tabs:has(button:nth-child(4)) {
+  gap: 2px;
+}
+.map-studio .ms-left .ms-tabs:has(button:nth-child(4)) button {
+  padding: 0 5px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.ms-city-style {
+  margin-top: 7px;
+  gap: 3px;
+}
+.map-studio .ms-city-style button {
+  height: 26px;
+  font-size: 11px;
+}
+.map-studio .ms-city {
+  height: 44px;
+}
+.map-studio .ms-city .ms-name {
+  text-align: left;
+  line-height: 16px;
+}
+.ms-city .ms-name > span {
+  display: block;
+  font-size: 10px;
+  color: #bdbdbd;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-city .ms-name > small {
+  font-size: 10px;
+}
+.ms-city svg {
+  flex: none;
+  color: #81caff;
+}
 .ms-filter {
   background: #383838;
   height: 30px;
@@ -639,6 +676,15 @@
   align-items: center;
   gap: 7px;
   flex: 1;
+}
+.map-studio .ms-water-title {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex: none;
+}
+.ms-row.ms-water select {
+  flex: 0 0 64px;
 }
 .ms-toggle {
   cursor: pointer;

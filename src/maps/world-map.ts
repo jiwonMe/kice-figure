@@ -1,100 +1,38 @@
-import { geoArea, geoBounds, geoConicConformalRaw, geoPath, geoProjection, type GeoRawProjection } from "d3-geo";
-import { bindText } from "../print/text-source.js";
-import { mapPath } from "./map-path.js";
-import { mapLegend, regionFill, regionLabel, validateRegions, type MapClasses, type MapRegion } from "./map-regions.js";
-import { feature, mesh } from "topojson-client";
-import type { GeometryCollection, Topology } from "topojson-specification";
-import atlas from "world-atlas/countries-10m.json" with { type: "json" };
-import type { GroupMark, Mark } from "vega";
+import {geoArea, geoBounds, geoPath} from "d3-geo";
+import {bindText} from "../print/text-source.js";
+import {mapPath} from "./map-path.js";
+import {mapLegend, regionFill, regionLabel, validateRegions} from "./map-regions.js";
+import {feature, mesh} from "topojson-client";
+import type {GeometryCollection, Topology} from "topojson-specification";
+import atlas from "world-atlas/countries-10m.json" with {type: "json"};
+import type {GroupMark, Mark} from "vega";
 
-export interface MapPin {
-  lon: number;
-  lat: number;
-  label: string;
-  dx?: number;
-  dy?: number;
-  leader?: boolean;
-  radius?: number;
-  fill?: string;
-  strokeWidth?: number;
-  /** An oriented, dashed ellipse instead of a point, in print units. */
-  area?: { rx: number; ry: number; angle?: number };
-}
-export interface WorldMapMark {
-  type: "worldMap";
-  name?: string;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  projection?: "miller" | "equirectangular" | "conic";
-  parallel?: number;
-  routes?: { from: number; to: number; strokeWidth?: number; stroke?: string }[];
-  centralMeridian: number;
-  /** Local y of the equator; scale is pixels per degree of longitude. */
-  equator: number;
-  scale: number;
-  stretchY?: number;
-  waterFill?: string;
-  landFill?: string;
-  stroke?: string;
-  strokeWidth?: number;
-  borders?: boolean;
-  equatorLabel?: boolean;
-  fontSize?: number;
-  countries?: MapRegion[];
-  classes?: MapClasses;
-  pins?: MapPin[];
-}
+import type {WorldMapMark} from "./world-types.js";
+import {mapProjection, onGlobe, radial} from "./world-projection.js";
+import {worldGrid} from "./world-grid.js";
+import {waterMarks} from "./world-water.js";
+export * from "./world-types.js";
+export {mapProjection} from "./world-projection.js";
 
-// The editor uses this same inverse to turn a drag back into lon/lat.
-export function mapProjection(m: WorldMapMark) {
-  const k = m.stretchY ?? 1;
-  const miller = (m.projection ?? "miller") === "miller";
-  const raw: GeoRawProjection = (lon, lat) => [lon, k * (miller ? Math.asinh(Math.tan(0.8 * lat)) / 0.8 : lat)];
-  raw.invert = (x, y) => [x, miller ? Math.atan(Math.sinh((0.8 * y) / k)) / 0.8 : y / k];
-  if (m.projection === "conic") {
-    const parallel = ((m.parallel ?? 45) * Math.PI) / 180;
-    const conic = geoConicConformalRaw(parallel, parallel);
-    const stretched: GeoRawProjection = (lon, lat) => {
-      const [x, y] = conic(lon, lat);
-      return [x, y * k];
-    };
-    stretched.invert = (x, y) => conic.invert!(x, y / k);
-    return configure(stretched);
-  }
-  return configure(raw);
-  function configure(proj: GeoRawProjection) {
-    return geoProjection(proj)
-      .rotate([-m.centralMeridian, 0])
-      .scale((m.scale * 180) / Math.PI)
-      .translate([m.width / 2, m.equator])
-      .clipExtent([
-        [0, 0],
-        [m.width, m.height],
-      ]);
-  }
-}
-
-type WorldTopology = Topology<{ countries: GeometryCollection; land: GeometryCollection }>;
+type WorldTopology = Topology<{countries: GeometryCollection; land: GeometryCollection}>;
 const topology = atlas as unknown as WorldTopology;
-const { countries } = topology.objects;
+const {countries} = topology.objects;
 export const countryIds = [...new Set(countries.geometries.flatMap((g) => (typeof g.id === "string" ? [g.id] : [])))];
 function shapes(source: WorldTopology) {
-  const { countries, land } = source.objects;
+  const {countries, land} = source.objects;
   const continents = feature(source, land);
   const regions = feature(source, countries).features;
   // Quantization in world-atlas 10m reverses a few tiny Maldivian rings.
   // D3 would fill their spherical complements, including the entire ocean.
   // Normalize decoded coordinates, not shared arcs or the imported JSON.
-  for (const { geometry } of [...continents.features, ...regions]) {
+  for (const {geometry} of [...continents.features, ...regions]) {
     if (geometry.type !== "MultiPolygon") continue;
     for (const polygon of geometry.coordinates) {
       const ring = polygon[0];
-      if (geoArea({ type: "Polygon", coordinates: [ring] }) > 2 * Math.PI) ring.reverse();
+      if (geoArea({type: "Polygon", coordinates: [ring]}) > 2 * Math.PI) ring.reverse();
     }
   }
-  return { land: continents, borders: mesh(source, countries, (a, b) => a !== b), countries: regions };
+  return {land: continents, borders: mesh(source, countries, (a, b) => a !== b), countries: regions};
 }
 // Keep the interactive atlas separate so previews never evict or replace print data.
 const atlases = new WeakMap<WorldTopology, ReturnType<typeof shapes>>();
@@ -117,14 +55,14 @@ export function countryExtent(ids: string[]) {
     const parts =
       shape.type === "MultiPolygon" ? shape.coordinates : shape.type === "Polygon" ? [shape.coordinates] : [];
     const ranked = parts
-      .map((rings) => ({ rings, area: geoArea({ type: "Polygon", coordinates: rings }) }))
+      .map((rings) => ({rings, area: geoArea({type: "Polygon", coordinates: rings})}))
       .sort((a, b) => b.area - a.area);
     for (const part of ranked) if (part.area >= ranked[0].area * 0.028) polygons.push(part.rings);
   }
   if (!polygons.length) return;
-  return geoBounds({ type: "MultiPolygon", coordinates: polygons });
+  return geoBounds({type: "MultiPolygon", coordinates: polygons});
 }
-const paths = new Map<string, { land: string; borders: string }>();
+const paths = new Map<string, {land: string; borders: string}>();
 function viewKey(m: WorldMapMark) {
   return JSON.stringify([
     m.width,
@@ -134,10 +72,13 @@ function viewKey(m: WorldMapMark) {
     m.equator,
     m.stretchY,
     m.projection,
+    m.centerLatitude,
+    m.offsetX,
+    m.clipAngle,
     m.parallel,
   ]);
 }
-export type CountryPath = { id: string; x: number; y: number; d: string };
+export type CountryPath = {id: string; x: number; y: number; d: string};
 const countryPaths = new Map<string, CountryPath[]>();
 // Hit regions and printed labels use the same clipped geography and centroid.
 // Only build the full set in the map editor, never for a style-only edit.
@@ -162,7 +103,7 @@ export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
     const [x, y] = path.centroid(f);
     if (!Number.isFinite(x + y)) continue;
     largest.set(id, area);
-    byId.set(id, { id, x, y, d: (prev?.d ?? "") + d });
+    byId.set(id, {id, x, y, d: (prev?.d ?? "") + d});
   }
   const all = [...byId.values()];
   if (!ids) {
@@ -171,16 +112,16 @@ export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
   }
   return all;
 }
-const val = <const T>(value: T) => ({ value });
+const val = <const T>(value: T) => ({value});
 export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMark {
   const projection = mapProjection(m);
   const path = previewAtlas ? geoPath(projection).digits(2) : mapPath(projection);
   const geo = geography(previewAtlas ?? topology);
-  const { width, height, equator } = m;
+  const {width, height, equator} = m;
   const key = viewKey(m) + (m.borders ? "b" : "");
   let cached = previewAtlas ? undefined : paths.get(key);
   if (!cached) {
-    cached = { land: path(geo.land) ?? "", borders: m.borders ? (path(geo.borders) ?? "") : "" };
+    cached = {land: path(geo.land) ?? "", borders: m.borders ? (path(geo.borders) ?? "") : ""};
     if (!previewAtlas) {
       if (paths.size >= 6) paths.delete(paths.keys().next().value!);
       paths.set(key, cached);
@@ -192,9 +133,12 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
   const marks: Mark[] = [
     {
       type: "rect",
-      encode: { update: { width: val(width), height: val(height), fill: val(m.waterFill ?? "#e6e6e6") } },
+      encode: {update: {width: val(width), height: val(height), fill: val(m.waterFill ?? "#e6e6e6")}},
     },
   ];
+  const sphere = radial(m) || m.projection === "equalEarth" ? path({type: "Sphere"}) : undefined;
+  if (sphere === null) marks.length = 0;
+  if (sphere) marks[0] = {type: "path", encode: {update: {path: val(sphere), fill: val(m.waterFill ?? "#e6e6e6")}}};
   function outline(d: string, fill: string, dashed = false) {
     if (!d) return;
     marks.push({
@@ -206,7 +150,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
           stroke: val(ink),
           strokeWidth: val(weight),
           strokeJoin: val("round"),
-          ...(dashed && { strokeDash: { value: [2, 1.5] } }),
+          ...(dashed && {strokeDash: {value: [2, 1.5]}}),
         },
       },
     });
@@ -221,16 +165,18 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     if (row.label || row.radius) {
       const largest = matches.sort((a, b) => path.area(b) - path.area(a))[0];
       const [x, y] = path.centroid(largest);
-      labels.push(...regionLabel(row, x, y, size));
+      if (Number.isFinite(x + y)) labels.push(...regionLabel(row, x, y, size));
     }
   }
+  if (m.rivers || m.lakes) marks.push(...waterMarks(m, key, !!previewAtlas));
   outline(cached.borders, "transparent", true);
+  if (m.grid) marks.push(...worldGrid(m, key));
   marks.push(...labels);
   function line(x: number, y: number, x2: number, y2: number) {
     marks.push({
       type: "rule",
       encode: {
-        update: { x: val(x), y: val(y), x2: val(x2), y2: val(y2), stroke: val(ink), strokeWidth: val(0.85) },
+        update: {x: val(x), y: val(y), x2: val(x2), y2: val(y2), stroke: val(ink), strokeWidth: val(0.85)},
       },
     });
   }
@@ -251,7 +197,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
       },
     });
   }
-  if (m.equatorLabel && m.projection !== "conic" && equator >= 0 && equator <= height) {
+  if (m.equatorLabel && !radial(m) && m.projection !== "conic" && equator >= 0 && equator <= height) {
     line(0, equator, 7, equator);
     label(17, equator, "0°", size * 0.75);
   }
@@ -280,9 +226,10 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
       });
   }
   for (const pin of m.pins ?? []) {
+    if (!onGlobe(m, pin.lon, pin.lat)) continue;
     const [x, y] = projection([pin.lon, pin.lat])!;
     if (x < 0 || y < 0 || x > width || y > height) continue;
-    const { dx = 0, dy = -18, radius = 5, area } = pin;
+    const {dx = 0, dy = -18, radius = 5, area} = pin;
     const length = Math.hypot(dx, dy);
     if (pin.leader && length > size * 0.5) {
       const angle = ((area?.angle ?? 0) * Math.PI) / 180;
@@ -297,7 +244,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
       if (edge / length < end) line(x + (dx * edge) / length, y + (dy * edge) / length, x + dx * end, y + dy * end);
     }
     if (area) {
-      const { rx, ry, angle = 0 } = area;
+      const {rx, ry, angle = 0} = area;
       const arc = `a${rx},${ry} 0 1,0 `;
       marks.push({
         type: "path",
@@ -310,7 +257,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
             fill: val(pin.fill ?? "transparent"),
             stroke: val(ink),
             strokeWidth: val(pin.strokeWidth ?? 1.8),
-            strokeDash: { value: [5, 3] },
+            strokeDash: {value: [5, 3]},
           },
         },
       });
@@ -337,24 +284,26 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     }
   }
   marks.push(...mapLegend(m.classes));
-  marks.push({
-    type: "rect",
-    encode: {
-      update: {
-        width: val(width),
-        height: val(height),
-        stroke: val(ink),
-        strokeWidth: val(1),
-        fill: val("transparent"),
+  if (sphere && m.frame !== false) outline(sphere, "transparent");
+  else if (sphere === undefined && m.frame !== false)
+    marks.push({
+      type: "rect",
+      encode: {
+        update: {
+          width: val(width),
+          height: val(height),
+          stroke: val(ink),
+          strokeWidth: val(1),
+          fill: val("transparent"),
+        },
       },
-    },
-    interactive: false,
-  });
+      interactive: false,
+    });
   return {
     type: "group",
-    ...(m.name && { name: m.name }),
+    ...(m.name && {name: m.name}),
     clip: true,
-    encode: { update: { x: val(m.x), y: val(m.y), width: val(width), height: val(height) } },
+    encode: {update: {x: val(m.x), y: val(m.y), width: val(width), height: val(height)}},
     marks,
   };
 }

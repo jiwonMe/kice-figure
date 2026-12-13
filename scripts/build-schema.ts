@@ -1,3 +1,4 @@
+import {mapDefinitions} from "./schema/maps/map-schema.js";
 import {annotations,offsetLabel} from "./schema/diagram-schema.js";
 import {scienceDefinitions} from "./schema/science-schema.js";
 import {circuitSchema} from "./schema/circuits/circuit-schema.js";
@@ -65,36 +66,7 @@ export function buildFigureSchema() {
   Object.assign(defs, chemistryDefinitions());
   defs.nodeLink = nodeLinkSchema;
   defs.circuit = circuitSchema;
-  const longitude = {type:"number", minimum:-180, maximum:180};
-  const pin = object({lon:longitude, lat:{type:"number", minimum:-90, maximum:90}, label:{type:"string"},
-    dx:number, dy:number, leader:{type:"boolean"}, radius:positive, fill:nonempty, strokeWidth:nonnegative,
-    area:object({rx:positive, ry:positive, angle:number}, ["rx","ry"])}, ["lon","lat","label"]);
-  defs.mapClasses = object({breaks:{type:"array", items:number, minItems:1}, colors:{type:"array", items:nonempty, minItems:2},
-    legend:object({x:number,y:number,fontSize:positive,labels:{type:"array",items:nonempty}},["x","y"])},["breaks","colors"]);
-  const regions = (pattern:string)=>({type:"array",items:object({id:{type:"string",pattern},fill:nonempty,value:number,
-    label:{type:"string"},dx:number,dy:number,fontSize:positive,labelFill:nonempty,haloWidth:nonnegative,
-    leader:{type:"boolean"},leaderWidth:positive,radius:nonnegative,symbolFill:nonempty},["id"])});
-  defs.koreaMap = object({type:{const:"koreaMap"},name:nonempty,x:number,y:number,width:positive,height:positive,
-    level:{enum:["province","city","district"]},province:{type:"string",pattern:"^[0-9]{2}$"},
-    provinces:{type:"array",items:{type:"string",pattern:"^[0-9]{2}$"},minItems:1,maxItems:17,uniqueItems:true},
-    include:{type:"array",items:{type:"string",pattern:"^[0-9]{2}([0-9]{3})?$"},minItems:1,uniqueItems:true},
-    view:object({east:number,north:number,km:positive,rotation:number},["east","north","km"]),
-    insets:{type:"array",maxItems:3,items:object({area:{enum:["ulleung","dokdo","jeju"]},x:number,y:number,width:positive,height:positive,padding:nonnegative},["area","x","y","width","height"])},
-    detail:{type:"number",minimum:0,maximum:5},islandMinKm2:nonnegative,
-    outline:object({mainland:{type:"boolean"},stroke:nonempty,strokeWidth:positive,dash:{type:"array",items:positive,minItems:1}},[]),
-    provinceLines:object({stroke:nonempty,strokeWidth:positive,dash:{type:"array",items:positive,minItems:1}},[]),
-    scaleBar:object({x:number,y:number,km:positive,fontSize:positive,strokeWidth:positive},["x","y","km"]),
-    landFill:nonempty,stroke:nonempty,strokeWidth:nonnegative,fontSize:positive,
-    regions:regions("^[0-9]{2}([0-9]{3})?$"),classes:ref("mapClasses")},["type","x","y","width","height","level"]);
-  defs.koreaMap.description="대한민국 행정구역(2025-01-01). 시도 2자리, 시군구 5자리 코드로 표시한다.";
-  defs.worldMap = object({type:{const:"worldMap"}, name:nonempty, x:number, y:number, width:positive, height:positive,
-    projection:{enum:["miller","equirectangular","conic"]}, parallel:{type:"number",minimum:1,maximum:85}, centralMeridian:longitude, equator:number, scale:positive, stretchY:positive,
-    waterFill:nonempty, landFill:nonempty, stroke:nonempty, strokeWidth:nonnegative, borders:{type:"boolean"},
-    equatorLabel:{type:"boolean"}, fontSize:positive, pins:{type:"array",items:pin},
-    routes:{type:"array",items:object({from:{type:"integer",minimum:0},to:{type:"integer",minimum:0},strokeWidth:positive,stroke:nonempty},["from","to"])},
-    countries:regions("^[0-9]{3}$"),classes:ref("mapClasses")},
-    ["type","x","y","width","height","centralMeridian","equator","scale"]);
-  defs.worldMap.description = "세계지도. scale은 경도 1도당 px, equator는 도곽 위에서 적도까지의 px. 지점은 경위도, 라벨은 지점 기준 px.";
+  Object.assign(defs,mapDefinitions());
   const plotBound = {oneOf: [number, object({signal: nonempty}, ["signal"])]};
   const pagePosition = {oneOf: [...plotBound.oneOf, ref("plotPosition")]};
   defs.figurePlot = object({left: plotBound, top: plotBound, right: plotBound, bottom: plotBound});
