@@ -6,6 +6,7 @@ export const presets = {
   ...scienceFormats,
   circuit: "전기 회로와 도선·소자",
   table: "표, 병합 셀",
+  crossTable: "교차표, 대각선 머리글",
   fraction: "분수",
   worldMap: "세계 지도",
   koreaMap: "한국 지도",
@@ -41,6 +42,7 @@ The following keys are PRESET IDS, not arbitrary mark types or fields. Insert th
 const templateTerms: [keyof typeof presets, RegExp][] = [
   ["lineChart", /꺾은선(?:차트|그래프)|데이터그래프|자료기반그래프/],
   ["scatter", /산점도|산포도|산포그래프/],
+  ["crossTable", /교차표|분할표|이원표|(?:사선|대각선)(?:으로나눈|이있는|을넣은)?(?:셀|머리글|표|헤더)|표.*(?:사선|대각선)|대각선.*자료표/],
   ["table", /(?:^|자료|데이터|행|열)표(?:[를에로는가만도]?그려|으로|형식|정리|삽입)|^(?:표|테이블)$|셀병합|행과열/],
   ["fraction", /분자와분모|분수식/],
   ["divisionTree", /분류도|분류트리|이분법/],

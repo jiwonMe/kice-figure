@@ -1,3 +1,4 @@
+import { diagonalText, readDiagonal } from '../charts/table-diagonal.js'
 import { layoutColumns } from '../charts/table.js'
 import type { TableMark } from '../charts/table-types.js'
 import type { WorldMapMark, FigureSpec as Document } from '../types.js'
@@ -196,7 +197,8 @@ export function tableSheet(doc: Document, path: Path): Sheet | undefined {
       if (rowSpan > 1 || colSpan > 1) merged = true
       for (let j = y; j < y + rowSpan; j++) for (let k = x; k < x + colSpan; k++) indices[j][k] = -1
       indices[y][x] = i
-      rows[y][x] = { value: 'fraction' in obj ? obj.fraction.join('/') : obj.text, rowSpan, colSpan }
+      const value = 'diagonal' in obj ? diagonalText(obj.diagonal) : 'fraction' in obj ? obj.fraction.join('/') : obj.text
+      rows[y][x] = { value, rowSpan, colSpan }
       x += colSpan
     })
   })
@@ -243,7 +245,9 @@ export function tableSheet(doc: Document, path: Path): Sheet | undefined {
           }
           const cell = next[y].cells[i]
           if (text === display(rows[y]?.[x]?.value)) return
-          if (typeof cell === 'object' && 'fraction' in cell) {
+          if (typeof cell === 'object' && 'diagonal' in cell) {
+            cell.diagonal = readDiagonal(text,cell.diagonal)
+          } else if (typeof cell === 'object' && 'fraction' in cell) {
             const parts = text.split('/')
             if (parts.length !== 2) throw Error(`${address(y, x)}: 분자/분모 형식으로 입력하세요.`)
             cell.fraction = [parts[0], parts[1]]

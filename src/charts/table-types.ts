@@ -10,6 +10,17 @@ export interface TableStyle {
   dy?: number;
 }
 
+export type TableDiagonal = {
+  top: string | number;
+  bottom: string | number;
+  /** Down from top left, or up from bottom left. */
+  direction?: "down" | "up";
+  strokeWidth?: number;
+  insetY?: number;
+  /** Shrink both labels together so they stay clear of the divider. */
+  fit?: boolean;
+};
+
 export type TableCell =
   | string
   | number
@@ -18,6 +29,7 @@ export type TableCell =
       colSpan?: number;
     } & (
       | {text: string | number; justify?: boolean; answerLine?: true | {inset?: number; dy?: number; strokeWidth?: number}}
+      | {diagonal: TableDiagonal}
       | {fraction: [string | number, string | number]}
     ));
 export type TableRow = TableStyle & {height?: number; cells: TableCell[]};

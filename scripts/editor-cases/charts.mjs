@@ -1,6 +1,59 @@
 import assert from "node:assert/strict";
 
 export default {
+  async diagonalHeader({page, wait, shot, get, drag, h}) {
+    const box = await page.locator(".drawing>svg").boundingBox();
+    const btn = (name) => page.getByRole("button", {name, exact: true});
+    const cell = page.getByRole("gridcell", {name: "A1", exact: true});
+    const edit = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    await page.keyboard.press("q");
+    await btn("3행 3열").click();
+    await page.mouse.move(box.x + 66, box.y + 73);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 576, box.y + 289, {steps: 6});
+    await page.mouse.up();
+    await cell.click({button: "right"});
+    await page.getByRole("menuitem", {name: "대각선 머리글", exact: true}).click();
+    await cell.locator("[data-half=top]").waitFor();
+    await wait();
+    const pos = async (u, v) => {
+      const b = await cell.boundingBox();
+      await page.mouse.dblclick(b.x + b.width * u, b.y + b.height * v);
+      await edit.waitFor();
+    };
+    await pos(0.86, 0.24);
+    assert.equal(await edit.inputValue(), "열");
+    await edit.fill("교육 기관");
+    await edit.press("Tab");
+    await wait(260);
+    assert.equal(await edit.inputValue(), "행");
+    await edit.fill("지역");
+    await edit.press("Enter");
+    await wait();
+    const divider = async () => (await get()).rows[0].cells[0].diagonal;
+    assert.deepEqual(await divider(), {top: "교육 기관", bottom: "지역", direction: "down"});
+    await drag(h("열 너비"), 36, 0);
+    await cell.click();
+    await btn("대각선 방향 바꾸기").click();
+    await wait();
+    await shot("diagonal-up");
+    await pos(0.84, 0.65);
+    assert.equal(await edit.inputValue(), "지역");
+    await edit.press("Shift+Tab");
+    await wait();
+    assert.equal(await edit.inputValue(), "교육 기관");
+    await edit.press("Escape");
+    await wait();
+    await pos(0.16, 0.24);
+    await edit.fill("연도");
+    await edit.press("Enter");
+    await wait();
+    assert.deepEqual(await divider(), {top: "연도", bottom: "지역", direction: "up"});
+    await cell.click();
+    await btn("대각선 머리글").click();
+    await wait();
+    assert.equal((await get()).rows[0].cells[0].text, "연도\n지역");
+  },
   async tableInk({page, wait, shot, get, drag, h}) {
     const d = await page.locator(".drawing>svg").boundingBox();
     const press = (k) => page.keyboard.press(k);

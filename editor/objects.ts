@@ -40,6 +40,7 @@ export type ObjectKind =
   | 'worldMap'
   | 'koreaMap'
   | 'table'
+  | 'crossTable'
   | 'bars'
   | 'lineChart'
   | 'scatter'
@@ -459,6 +460,16 @@ export function createObject(
     }
     case 'koreaMap':
       return { type: kind, ...frame(250, 238), level: 'province', fontSize: size(15), regions: [] }
+    case 'crossTable':
+      return {
+        type:'table', name:'교차표', x:cx-size(168), y:cy-size(69),
+        columns:[{width:size(120)},{width:size(72)},{width:size(72)},{width:size(72)}],
+        rowHeight:size(32), fontSize:size(16),
+        rows:[
+          {height:size(42),fill:'#dddddd',cells:[{diagonal:{top:'항목',bottom:'지역'}},'A','B','C']},
+          {cells:['(가)',12,8,4]},{cells:['(나)',8,6,1]},{cells:['(다)',10,9,3]},
+        ],
+      }
     case 'table':
       return {
         type: kind,

@@ -93,6 +93,7 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   lineChart: ['꺾은선그래프', ChartLine, '차트 선 그래프 plotSeries'],
   scatter: ['산점도', ChartScatter, '차트 점 그래프 scatter'],
   table: ['자료표', Table2, '표 table'],
+  crossTable: ['교차표', Table2, '대각선 사선 머리글 분할 비교표 교차분석 table'],
   text: ['텍스트', Type, '글자 text'],
   image: ['이미지', ImagePlus, '사진 image png jpg webp'],
   rect: ['사각형', Square, '도형 rect'],

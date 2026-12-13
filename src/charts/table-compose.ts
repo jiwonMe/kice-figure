@@ -1,8 +1,9 @@
+import {diagonalText, readDiagonal} from "./table-diagonal.js";
 import {layoutColumns} from "./table.js";
 import type {TableMark, TableRow, TableCell, TableStyle} from "./table-types.js";
 import {address, clipboardField, parseClipboard} from "../workspace/sheet.js";
 
-export const tableDefaults = {tableRows: 3, tableColumns: 4, tableHeader: false};
+export const tableDefaults = {tableRows: 3, tableColumns: 4, tableHeader: false, tableDiagonal: false};
 export function draftTable(
   x: number,
   y: number,
@@ -33,7 +34,9 @@ export function draftTable(
     stroke,
     rows: Array.from({length: n}, (_, i) => ({
       ...(!i && style.tableHeader ? {fill} : {}),
-      cells: Array<string>(k).fill(""),
+      cells: Array.from({length: k}, (_, j) =>
+        !i && !j && style.tableDiagonal ? {diagonal: {top: "열", bottom: "행"}} : "",
+      ),
     })),
   };
 }
@@ -42,6 +45,7 @@ export type GridCell = TableSlot & {id: string; x: number; y: number; w: number;
 const objectCell = (cell: TableCell) => (typeof cell === "object" ? cell : {text: cell});
 export function cellValue(cell: TableCell) {
   const q = objectCell(cell);
+  if ("diagonal" in q) return diagonalText(q.diagonal);
   return "text" in q ? String(q.text) : q.fraction.join("/");
 }
 export function cellGrid(mark: TableMark) {
@@ -156,6 +160,7 @@ function pack(m: TableMark, rows: TableRow[], slots: TableSlot[]): TableMark {
 
 function replaceText(source: TableCell, text: string): TableCell {
   const prev = objectCell(source);
+  if ("diagonal" in prev) return {...prev, diagonal: readDiagonal(text, prev.diagonal)};
   if ("fraction" in prev) {
     const items = text.includes("\n") ? [] : text.split("/");
     if (items.length === 2) return {...prev, fraction: [items[0], items[1]]};
@@ -173,13 +178,25 @@ export function mergeCells(m: TableMark, cells: GridCell[]) {
     keys = new Set(cells.map((p) => p.id));
   const slots: TableSlot[] = grid.cells.filter((p) => !keys.has(p.id));
   const top = grid.view(row, col);
-  const filled = grid.cells.filter((p) => keys.has(p.id) && cellValue(p.cell) !== "");
+  const filled = grid.cells.filter((p) => {
+    if (!keys.has(p.id)) return false;
+    const value = objectCell(p.cell);
+    if ("diagonal" in value) return value.diagonal.top !== "" || value.diagonal.bottom !== "";
+    return cellValue(p.cell) !== "";
+  });
   let cell = top.cell;
   if (filled.length === 1 && filled[0].id !== top.id) {
     const value = objectCell(filled[0].cell);
-    if ("fraction" in value) cell = value;
-    else cell = {...objectCell(top.cell), text: value.text};
-  } else if (filled.length > 1) cell = replaceText(top.cell, filled.map((q) => cellValue(q.cell)).join("\n"));
+    const target = objectCell(top.cell);
+    cell = "text" in value && "text" in target ? {...target, text: value.text} : value;
+  } else if (filled.length > 1) {
+    const current = objectCell(top.cell);
+    const text = filled.map((q) => cellValue(q.cell)).join("\n");
+    if ("diagonal" in current) {
+      const {diagonal, ...style} = current;
+      cell = {...style, text};
+    } else cell = replaceText(top.cell, text);
+  }
   slots.push({...top, rowSpan, colSpan, cell});
   return pack(m, grid.rows, slots);
 }
@@ -192,6 +209,11 @@ export function splitCells(m: TableMark, selected: GridCell[]) {
       slots.push(q);
       continue;
     }
+    let blank = replaceText(q.cell, "");
+    if (typeof blank === "object" && "diagonal" in blank) {
+      const {diagonal, ...style} = blank;
+      blank = {...style, text: ""};
+    }
     for (let r = q.row; r < q.row + q.rowSpan; r++)
       for (let c = q.col; c < q.col + q.colSpan; c++)
         slots.push({
@@ -200,7 +222,7 @@ export function splitCells(m: TableMark, selected: GridCell[]) {
           index: 0,
           rowSpan: 1,
           colSpan: 1,
-          cell: r === q.row && c === q.col ? q.cell : replaceText(q.cell, ""),
+          cell: r === q.row && c === q.col ? q.cell : blank,
         });
   }
   return pack(m, g.rows, slots);
@@ -216,9 +238,44 @@ export function styleCells(m: TableMark, selection: GridCell[], style: TableStyl
 export function clearCells(m: TableMark, selection: GridCell[]) {
   return editCells(m, selection, (cell) => replaceText(cell, ""));
 }
+export function diagonalCells(m: TableMark, selection: GridCell[], direction: "down" | "up" | undefined) {
+  return editCells(m, selection, (cell) => {
+    const spec = objectCell(cell);
+    if ("diagonal" in spec) {
+      const {diagonal, ...style} = spec;
+      return direction
+        ? {...style, diagonal: {...diagonal, direction}}
+        : {...style, text: [diagonal.top, diagonal.bottom].filter((v) => v !== "").join("\n")};
+    }
+    if (!direction) return cell;
+    if ("fraction" in spec) {
+      const {fraction, ...style} = spec;
+      return {...style, diagonal: {top: fraction[0], bottom: fraction[1], direction}};
+    }
+    const {text, justify, answerLine, ...style} = spec;
+    const content = String(text);
+    const defaults = {top: "열", bottom: "행", direction};
+    if (!content) return {...style, diagonal: defaults};
+    if (content.includes(" \\ ")) return {...style, diagonal: readDiagonal(content, defaults)};
+    const index = content.indexOf("\n");
+    return {
+      ...style,
+      diagonal: {
+        top: index < 0 ? text : content.slice(0, index),
+        bottom: index < 0 ? "행" : content.slice(index + 1),
+        direction,
+      },
+    };
+  });
+}
+
 export function fractionCells(m: TableMark, selection: GridCell[], fraction: boolean) {
   return editCells(m, selection, (cell) => {
     const spec = objectCell(cell);
+    if ("diagonal" in spec) {
+      const {diagonal, ...style} = spec;
+      return fraction ? {...style, fraction: [diagonal.top, diagonal.bottom]} : cell;
+    }
     if (fraction && "text" in spec) {
       const {text, justify, answerLine, ...rest} = spec;
       const slash = String(text).indexOf("/");

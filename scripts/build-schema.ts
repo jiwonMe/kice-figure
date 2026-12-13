@@ -1,3 +1,4 @@
+import {tableSchema} from "./schema/charts/table-schema.js";
 import {mapDefinitions} from "./schema/maps/map-schema.js";
 import {annotations,offsetLabel} from "./schema/diagram-schema.js";
 import {scienceDefinitions} from "./schema/science-schema.js";
@@ -232,30 +233,7 @@ export function buildFigureSchema() {
   }, ["type", "from", "x", "y"]);
   defs.plotSeries.anyOf = ["projections", "line", "points", "labels"].map(key => ({required: [key]}));
   defs.plotSeries.description = "x·y의 문자열은 이름이 같은 척도와 필드를 참조한다. 같은 자료와 좌표를 투영선, 연결선, 점, 데이터 라벨이 공유한다. 각 층에 이름과 Vega 스타일을 지정할 수 있다.";
-  const cellStyle = {fit:{type:"boolean"},font:nonempty, fontSize:positive, lineHeight:positive, padding:nonnegative, dx:number, dy:number,
-    align:{enum:["left","center","right"]}, fill:nonempty};
-  const cellText = {anyOf:[{type:"string"}, number]}, span = {type:"integer", minimum:1};
-  const cellLayout = {...cellStyle, colSpan:span, rowSpan:span};
-  const tableCell = {oneOf:[cellText, object({...cellLayout, text:cellText, justify:{type:"boolean",description:"마지막 줄을 제외한 문단의 어절 사이 간격을 셀 폭에 맞춘다."},
-    answerLine:{oneOf:[{const:true},object({inset:nonnegative,dy:number,strokeWidth:nonnegative})]}}, ["text"]),
-    object({...cellLayout, fraction:{type:"array",minItems:2,maxItems:2,items:cellText}}, ["fraction"])]};
-  defs.table = object({type:{const:"table"},name:nonempty,x:number,y:number,
-    width:{...positive,description:"고정 열을 제외한 폭을 자동 열에 균등 배분한다. 정적 표는 첫 행의 병합을 포함한 열 수까지 생략된 뒷열을 자동으로 채운다."},
-    snap:{type:"boolean",description:"자동 분할한 열과 고정 행의 누적 경계를 표 원점 기준 정수로 맞춘다."},
-    caption:object({text:nonempty,align:cellStyle.align,fontSize:positive,font:nonempty,gap:nonnegative},["text"]),
-    doubleRules:{type:"array",minItems:1,items:{...object({afterRow:span,afterColumn:span,offset:{type:"number",not:{const:0}}}),
-      oneOf:[{required:["afterRow"]},{required:["afterColumn"]}]}},
-    columns:{type:"array",minItems:1,items:object({...cellStyle,width:positive,field:nonempty})},
-    rows:{type:"array",items:object({...cellStyle,height:positive,cells:{type:"array",items:tableCell}},["cells"])},
-    from:dataSource,rowHeight:positive,...cellStyle,
-    stroke:nonempty,strokeWidth:nonnegative,cornerRadius:nonnegative}, ["type","x","y"]);
-  defs.table.description = "표와 표제를 조판한다. 셀 서식은 표, 열, 행, 셀 순서로 덮어쓴다. from의 행은 고정 행 아래에 이어 붙인다.";
-  defs.table.allOf = [
-    {if:{required:["from"]},then:{required:["columns"],properties:{columns:{type:"array",items:{type:"object",required:["field"]}}}},
-      else:{required:["rows"]}},
-    {if:{required:["width"]},else:{required:["columns"],properties:{columns:{type:"array",items:{type:"object",required:["width"]}}}}},
-    {if:{required:["columns"]},else:{properties:{rows:{type:"array",minItems:1,items:[{type:"object",properties:{cells:{type:"array",minItems:1}}}]}}}}
-  ];
+  defs.table = tableSchema;
   defs.pointLinks = object({type:{const:"pointLinks"},target:nonempty,name:nonempty,stroke:nonempty,strokeWidth:nonnegative,
     startGap:nonnegative,endGap:nonnegative,head:object({width:positive,length:positive,shape:{enum:["curved","straight"]}})},["type","target"]);
   defs.timeline = object({type: {const: "timeline"}, name: nonempty, from: dataSource,

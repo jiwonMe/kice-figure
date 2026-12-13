@@ -76,7 +76,7 @@ function tableCells(scene: Scene, mark: RecordNode) {
   for (const [r, row] of (mark.rows ?? []).entries())
     for (const [c, cell] of row.cells.entries()) {
       const datum = boxes?.items[i++]?.datum
-      if (!datum || cell?.fraction || cell?.justify) continue
+      if (!datum || cell?.diagonal || cell?.fraction || cell?.justify) continue
       locations.set([datum.x, datum.y].join(), [
         'rows',
         r,

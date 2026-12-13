@@ -2,7 +2,7 @@
 
 # 한국지리
 
-[과목 목록](../../README.md) · 56 / 276개 편집 가능
+[과목 목록](../../README.md) · 57 / 276개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -63,6 +63,7 @@
 | 수능 | 4번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-hangukji-Q04-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-hangukji-Q04-F01) | [JSON](../../reference/2024-CSAT-hangukji-Q04-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2024-CSAT-hangukji-Q04-F01.png) |
 | 수능 | 5번 F01 | 행정구역·국가 식별도 | 표 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-hangukji-Q05-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-hangukji-Q05-F01) | [JSON](../../reference/2024-CSAT-hangukji-Q05-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2024-CSAT-hangukji-Q05-F01.png) |
 | 수능 | 10번 F01 | 시계열·계열 비교선 | 좌표 그래프 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-hangukji-Q10-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-hangukji-Q10-F01) | [JSON](../../reference/2024-CSAT-hangukji-Q10-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/시계열·계열%20비교선/대표_한국지리_2024-CSAT-hangukji-Q10-F01.png) · [SVG](../../reference/2024-CSAT-hangukji-Q10-F01.svg) |
+| 수능 | 17번 F01 | 행정구역·국가 식별도 | 표 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-hangukji-Q17-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-hangukji-Q17-F01) | [JSON](../../reference/2024-CSAT-hangukji-Q17-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2024-CSAT-hangukji-Q17-F01.png) |
 | 9월 | 4번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-hangukji-Q04-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-hangukji-Q04-F01) | [JSON](../../reference/2024-SEP-hangukji-Q04-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2024-SEP-hangukji-Q04-F01.png) |
 | 9월 | 14번 F01 | 산점도·좌표 표지 | 좌표 그래프 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-hangukji-Q14-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-hangukji-Q14-F01) | [JSON](../../reference/2024-SEP-hangukji-Q14-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/산점도·좌표%20표지/대표_한국지리_2024-SEP-hangukji-Q14-F01.png) · [SVG](../../reference/2024-SEP-hangukji-Q14-F01.svg) |
 | 9월 | 19번 F01 | 행정구역·국가 식별도 | 한국 지도 · 순서도와 분기 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-hangukji-Q19-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-hangukji-Q19-F01) | [JSON](../../reference/2024-SEP-hangukji-Q19-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2024-SEP-hangukji-Q19-F01.png) |

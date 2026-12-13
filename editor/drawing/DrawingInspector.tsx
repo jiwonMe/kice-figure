@@ -44,6 +44,7 @@ export function DrawingInspector({
       | 'grid'
       | 'ticks'
       | 'tableHeader'
+      | 'tableDiagonal'
       | 'lineTicks'
       | 'lineTitle'
       | 'lineOrigin'
@@ -122,6 +123,7 @@ export function DrawingInspector({
               bounds={[1, 100, 1]}
               change={(tableColumns) => set({ tableColumns })}
             />
+            {toggle('tableDiagonal', '첫 칸 대각선 머리글')}
             {toggle('tableHeader', '첫 행에 배경색')}
             {style.tableHeader && <PaintField name="첫 행" value={style.fill} change={(fill) => set({ fill })} />}
             <PaintField name="표 테두리" value={style.stroke} change={(stroke) => set({ stroke })} />

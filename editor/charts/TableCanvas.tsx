@@ -13,6 +13,7 @@ import {
   Trash2,
   TextCursorInput,
   Divide,
+  FlipHorizontal2,
   Eraser,
   Check,
 } from 'lucide-react'
@@ -36,6 +37,7 @@ import {
   styleCells,
   clearCells,
   fractionCells,
+  diagonalCells,
   editTableLine,
   copyTableRange,
   pasteTableRange,
@@ -44,6 +46,8 @@ import {
 import { markPath, node, type Document, type Update } from '../model'
 import { InlineText, textOfLayer, type TextHit } from '../print/InlineText'
 import type { LabelMap } from '../print/text-bindings'
+import { diagonalOf, diagonalHalf } from '../../src/charts/table-diagonal'
+import { DiagonalGlyph, DiagonalTargets, diagonalEditor } from './DiagonalCell'
 import './table-canvas.css'
 
 type Selection = { anchor: string; focus: string; ids: string[] }
@@ -64,6 +68,10 @@ function isFraction(c: GridCell) {
   return typeof c.cell === 'object' && 'fraction' in c.cell
 }
 
+function paired(cell: GridCell) {
+  return isFraction(cell) || !!diagonalOf(cell.cell)
+}
+
 function cellHit(p: Props, cell: GridCell, edit: Editing): TextHit | undefined {
   const { origin, id, bindings, svg, z } = p
   if (!origin || p.doc === edit.previous) return
@@ -74,6 +82,10 @@ function cellHit(p: Props, cell: GridCell, edit: Editing): TextHit | undefined {
     if ('fraction' in data) {
       path.push('fraction', edit.half)
       value = String(data.fraction[edit.half])
+    } else if ('diagonal' in data) {
+      const key = edit.half ? 'bottom' : 'top'
+      path.push('diagonal', key)
+      value = String(data.diagonal[key])
     } else path.push('text')
   }
   const actual = textOfLayer(svg, bindings, id, undefined, JSON.stringify(path))
@@ -91,7 +103,7 @@ function cellHit(p: Props, cell: GridCell, edit: Editing): TextHit | undefined {
     binding: { id, path, value },
     target,
     seed: edit.seed,
-    cell: {
+    cell: diagonalEditor(cell, edit.half, origin, z) ?? {
       x: (origin.x + cell.x + cell.w * ratio + (1 - 2 * ratio) * padding + (s.dx ?? 0)) * z,
       y: (origin.y + cell.y + cell.h / 2 + (s.dy ?? 0) + halfOffset) * z,
       ratio,
@@ -147,9 +159,9 @@ export function TableCanvas(props: Props) {
   }
   function advance(reverse: boolean, applying: boolean) {
     if (!editingCell || !editing) return
-    const same = isFraction(editingCell) && (reverse ? editing.half === 1 : editing.half === 0)
+    const same = paired(editingCell) && (reverse ? editing.half === 1 : editing.half === 0)
     const to = same ? editingCell : next(editingCell, reverse)
-    begin(to, isFraction(to) && (same ? !reverse : reverse) ? 1 : 0, undefined, applying ? doc : undefined)
+    begin(to, paired(to) && (same ? !reverse : reverse) ? 1 : 0, undefined, applying ? doc : undefined)
   }
   function change(action: () => TableMark, after?: (q: ReturnType<typeof cellGrid>) => void) {
     try {
@@ -276,6 +288,10 @@ export function TableCanvas(props: Props) {
   const cellStyle = (c: GridCell) => ({ left: c.x * z, top: c.y * z, width: c.w * z, height: c.h * z })
   const size = active?.style.fontSize ?? 18
   const align = active?.style.align ?? 'center'
+  const diagonal = active && diagonalOf(active.cell)
+  const up = diagonal?.direction === 'up'
+  const toggleDivider = () => change(() => diagonalCells(m, selected, diagonal ? undefined : 'down'))
+  const flipDivider = () => change(() => diagonalCells(m, selected, up ? 'down' : 'up'))
   const fraction = !!active && isFraction(active)
   const label = selected.length > 1 ? selected.length + '셀' : active?.id
   const cursor = site && active
@@ -324,8 +340,11 @@ export function TableCanvas(props: Props) {
           onDoubleClick={(e) => {
             if (e.ctrlKey || e.metaKey || e.shiftKey) return
             const q = point(e)
-            const y = (e.clientY - e.currentTarget.getBoundingClientRect().top) / z
-            begin(q, isFraction(q) && y > q.y + q.h / 2 ? 1 : 0)
+            const rect = e.currentTarget.getBoundingClientRect()
+            const v = ((e.clientY - rect.top) / z - q.y) / q.h
+            const d = diagonalOf(q.cell)
+            const u = ((e.clientX - rect.left) / z - q.x) / q.w
+            begin(q, d ? diagonalHalf(d, u, v) : isFraction(q) && v > 0.5 ? 1 : 0)
           }}
           onContextMenu={(e) => {
             e.preventDefault()
@@ -361,7 +380,9 @@ export function TableCanvas(props: Props) {
               aria-rowspan={c.rowSpan}
               style={cellStyle(c)}
               title={c.id + ' · 더블클릭하여 입력 · Shift 범위 선택 · Ctrl/⌘ 추가 선택 · 우클릭으로 표 편집'}
-            />
+            >
+              {typeof c.cell === 'object' && 'diagonal' in c.cell && <DiagonalTargets value={c.cell.diagonal} />}
+            </div>
           ))}
           {selected.map((q) => (
             <div className="table-pick" key={'pick-' + q.id} data-current={q === active} style={cellStyle(q)} />
@@ -441,23 +462,47 @@ export function TableCanvas(props: Props) {
                 <TableCellsSplit />
               </button>
               <i />
-              {(
-                [
-                  ['left', '왼쪽', AlignLeft],
-                  ['center', '가운데', AlignCenter],
-                  ['right', '오른쪽', AlignRight],
-                ] as const
-              ).map(([a, name, I]) => (
-                <button
-                  key={a}
-                  aria-label={'셀 ' + name + ' 정렬'}
-                  title={name + ' 정렬'}
-                  data-current={a === align}
-                  onClick={() => paint({ align: a })}
-                >
-                  <I />
-                </button>
-              ))}
+              {diagonal ? (
+                <>
+                  <button
+                    className="table-half"
+                    aria-label="대각선 윗칸 편집"
+                    title="윗칸 편집 · Tab으로 아랫칸으로 이동"
+                    onClick={() => begin(active, 0)}
+                  >
+                    윗칸
+                  </button>
+                  <button
+                    className="table-half"
+                    aria-label="대각선 아랫칸 편집"
+                    title="아랫칸 편집"
+                    onClick={() => begin(active, 1)}
+                  >
+                    아랫칸
+                  </button>
+                  <button aria-label="대각선 방향 바꾸기" title="대각선 방향 바꾸기" onClick={flipDivider}>
+                    <FlipHorizontal2 />
+                  </button>
+                </>
+              ) : (
+                (
+                  [
+                    ['left', '왼쪽', AlignLeft],
+                    ['center', '가운데', AlignCenter],
+                    ['right', '오른쪽', AlignRight],
+                  ] as const
+                ).map(([a, name, I]) => (
+                  <button
+                    key={a}
+                    aria-label={'셀 ' + name + ' 정렬'}
+                    title={name + ' 정렬'}
+                    data-current={a === align}
+                    onClick={() => paint({ align: a })}
+                  >
+                    <I />
+                  </button>
+                ))
+              )}
               <input
                 type="number"
                 aria-label="셀 글자 크기"
@@ -478,6 +523,16 @@ export function TableCanvas(props: Props) {
                   }
                 }}
               />
+              <button
+                aria-label="대각선 머리글"
+                aria-pressed={!!diagonal}
+                data-current={!!diagonal}
+                title="셀에 대각선 머리글 넣기 · 두 칸을 각각 더블클릭하여 편집"
+                onClick={toggleDivider}
+              >
+                <DiagonalGlyph up={up} />
+                <span>대각선</span>
+              </button>
               <button
                 aria-label="분수 셀"
                 title="분수와 일반 텍스트 전환"
@@ -553,6 +608,16 @@ export function TableCanvas(props: Props) {
               <DropdownMenuItem onSelect={() => begin(cursor)}>
                 <TextCursorInput />셀 입력<DropdownMenuShortcut>Enter</DropdownMenuShortcut>
               </DropdownMenuItem>
+              <DropdownMenuItem onSelect={toggleDivider}>
+                <DiagonalGlyph up={up} />
+                {diagonal ? '대각선 해제' : '대각선 머리글'}
+              </DropdownMenuItem>
+              {diagonal && (
+                <DropdownMenuItem onSelect={flipDivider}>
+                  <FlipHorizontal2 />
+                  대각선 방향 바꾸기
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem disabled={!canMerge} onSelect={merge}>
                 <TableCellsMerge />셀 병합
               </DropdownMenuItem>

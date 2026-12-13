@@ -1,3 +1,4 @@
+import {drawDiagonal} from "./table-diagonal.js";
 import {bindText} from "../print/text-source.js";
 import {splitAccessPath, type Data, type EncodeEntry, type GroupMark, type Mark, type TextMark} from "vega";
 import type {TableMark, TableStyle} from "./table-types.js";
@@ -111,6 +112,11 @@ export function table(mark: TableMark, allocate: Allocate, allocateMeasurement: 
           answers.push(paragraphLine(line, x+padding+dx, baseline, available, fontSize,
             i < lines.length-1, allocateMeasurement, font));
         }
+      }
+      if ("diagonal" in cell) {
+        const box = cells.at(-1)!;
+        box.fit = false;
+        drawDiagonal(answers, box, cell.diagonal, mark.stroke, mark.strokeWidth);
       }
       if ("fraction" in cell) {
         const {x,y,w,h,fontSize,font,dx,dy} = cells.at(-1)!;

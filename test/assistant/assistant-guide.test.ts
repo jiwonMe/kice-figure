@@ -13,6 +13,7 @@ const create = (kind: string) =>
       ? {type: kind, x: 5}
       : undefined;
 test("named templates distinguish equipment configurations and chart variants", () => {
+  assert.equal(relatedPresets("지역별 교육 기관 수를 대각선 머리글로 교차표에 정리")[0], "crossTable");
   assert.equal(relatedPresets("비커 세 개와 눈금")[0], "beakers");
   assert.equal(relatedPresets("수질 자료로 계단형 그래프를 그려줘")[0], "stepPlot");
   assert.equal(relatedPresets("가로형으로 기울어진 inclineTrack")[0], "inclineTrack");

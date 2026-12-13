@@ -168,3 +168,31 @@
   padding: 2px 3px;
   min-width: 20px;
 }
+
+.table-cell [data-half] {
+  display: block;
+  position: absolute;
+  inset: 0;
+  cursor: text;
+}
+.table-cell [data-half='top'][data-slope='down'] {
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.table-cell [data-half='bottom'][data-slope='down'] {
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+.table-cell [data-half='top'][data-slope='up'] {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.table-cell [data-half='bottom'][data-slope='up'] {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.table-cell [data-half]:hover {
+  background: #0d99ff23;
+}
+.table-tools .plot-ink-row .table-half {
+  display: inline-flex;
+  padding-inline: 7px;
+  font-size: 12px;
+  white-space: nowrap;
+}

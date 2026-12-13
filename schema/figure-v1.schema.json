@@ -78986,6 +78986,7 @@
     },
     "table": {
       "type": "object",
+      "additionalProperties": false,
       "properties": {
         "type": {
           "const": "table"
@@ -79011,6 +79012,7 @@
         },
         "caption": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "text": {
               "type": "string",
@@ -79038,14 +79040,14 @@
           },
           "required": [
             "text"
-          ],
-          "additionalProperties": false
+          ]
         },
         "doubleRules": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "afterRow": {
                 "type": "integer",
@@ -79062,7 +79064,6 @@
                 }
               }
             },
-            "additionalProperties": false,
             "oneOf": [
               {
                 "required": [
@@ -79082,6 +79083,7 @@
           "minItems": 1,
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "fit": {
                 "type": "boolean"
@@ -79127,14 +79129,14 @@
                 "type": "string",
                 "pattern": "\\S"
               }
-            },
-            "additionalProperties": false
+            }
           }
         },
         "rows": {
           "type": "array",
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "fit": {
                 "type": "boolean"
@@ -79192,6 +79194,7 @@
                     },
                     {
                       "type": "object",
+                      "additionalProperties": false,
                       "properties": {
                         "fit": {
                           "type": "boolean"
@@ -79258,6 +79261,7 @@
                             },
                             {
                               "type": "object",
+                              "additionalProperties": false,
                               "properties": {
                                 "inset": {
                                   "type": "number",
@@ -79270,19 +79274,118 @@
                                   "type": "number",
                                   "minimum": 0
                                 }
-                              },
-                              "additionalProperties": false
+                              }
                             }
                           ]
                         }
                       },
                       "required": [
                         "text"
-                      ],
-                      "additionalProperties": false
+                      ]
                     },
                     {
                       "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "fit": {
+                          "type": "boolean"
+                        },
+                        "font": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "fontSize": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "lineHeight": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "padding": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "dx": {
+                          "type": "number"
+                        },
+                        "dy": {
+                          "type": "number"
+                        },
+                        "align": {
+                          "enum": [
+                            "left",
+                            "center",
+                            "right"
+                          ]
+                        },
+                        "fill": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "colSpan": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "rowSpan": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "diagonal": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "top": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
+                            "bottom": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
+                            "direction": {
+                              "enum": [
+                                "down",
+                                "up"
+                              ]
+                            },
+                            "strokeWidth": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "insetY": {
+                              "type": "number",
+                              "minimum": 0
+                            },
+                            "fit": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "top",
+                            "bottom"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "diagonal"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
                       "properties": {
                         "fit": {
                           "type": "boolean"
@@ -79346,8 +79449,7 @@
                       },
                       "required": [
                         "fraction"
-                      ],
-                      "additionalProperties": false
+                      ]
                     }
                   ]
                 }
@@ -79355,12 +79457,12 @@
             },
             "required": [
               "cells"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "from": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "data": {
               "type": "string",
@@ -79369,8 +79471,7 @@
           },
           "required": [
             "data"
-          ],
-          "additionalProperties": false
+          ]
         },
         "rowHeight": {
           "type": "number",
@@ -79434,8 +79535,7 @@
         "x",
         "y"
       ],
-      "additionalProperties": false,
-      "description": "표와 표제를 조판한다. 셀 서식은 표, 열, 행, 셀 순서로 덮어쓴다. from의 행은 고정 행 아래에 이어 붙인다.",
+      "description": "표와 표제를 조판한다. 셀 서식은 표, 열, 행, 셀 순서로 덮어쓴다. from의 행은 고정 행 아래에 이어 붙인다. 대각선 머리글은 한 셀 안의 diagonal.top과 diagonal.bottom에 입력한다.",
       "allOf": [
         {
           "if": {
