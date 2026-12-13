@@ -14,6 +14,7 @@
 | 새 문법과 허용 필드 | [스키마 생성기](../scripts/build-schema.ts) | [주제별 정의](../scripts/schema), [생성된 JSON 스키마](../schema/figure-v1.schema.json) |
 | AI 검색·편집·검증 | [생성 루프](../src/assistant/engine.ts) | [브라우저 연결과 UI](../editor/ai), [로컬 ChatGPT 연결](../scripts/chatgpt), [사용법](assistant.md) |
 | 제품 지표와 통계 제외 | [전송 정책](../src/workspace/product-events.ts) | [브라우저 집계](../editor/workspace/analytics.ts), [지표 읽기](analytics.md) |
+| 기출 검색과 목차 | [과목별 기출](../examples/README.md) · [지도 모음](../examples/catalog/social/maps.md) | [원본 목록 읽기](../scripts/references/inventory.ts) · [목차 생성기](../scripts/references/catalog.ts) · [기출 열기](../editor/assets/library-data.ts) |
 | 원본 대조와 커버리지 | [기출 검사](../scripts/check-references.ts) | [과학탐구](../scripts/science-references.ts), [사회탐구](../scripts/social-references.ts), [회로](../scripts/circuit-references.ts) |
 
 ## 주제별로 찾기
@@ -41,6 +42,6 @@
 2. 주제 폴더에서 같은 이름을 쓴 파일을 따라간다. 예를 들어 [지층 구조](../src/earth/strata-types.ts), [기하](../src/earth/strata-geometry.ts), [편집 연산](../src/earth/strata-edit.ts), [출력](../src/earth/strata.ts)이 한 묶음이다. [스키마](../scripts/schema/earth/strata-schema.ts)를 고친 뒤 `npm run schema:build`로 생성한다.
 3. [지층 속성](../editor/earth/StrataControls.tsx), [조작점](../editor/earth/strata-handles.ts), [백지 도구](../editor/earth/useStrata.tsx)처럼 화면은 편집 연산을 호출한다. 선택 정보와 미리보기 상태는 도판에 넣지 않는다.
 4. `npm test`로 코어와 문법을 검사한다. `npm run editor:build` 후 `node scripts/check-science-editor.mjs picker`처럼 [브라우저 시나리오](../scripts/editor-cases)를 골라 실행한다. 전체 시나리오는 `npm run check:science-editor`로 실행한다.
-5. [원본](../reference)과 [편집 가능한 기출](../examples/reference)은 기출 ID로 연결한다. `npm run check:references -- --social --regression`처럼 영역을 지정하고 `test-results/reference`의 비교 렌더링을 확인한다. 기존 기준은 [회로](../examples/reference/circuit-baselines.json), [과탐](../examples/reference/science-baselines.json), [사탐](../examples/reference/social-baselines.json)에서 찾는다.
+5. [원본](../reference)과 [편집 가능한 기출](../examples/reference)은 기출 ID로 연결한다. 새 JSON을 추가하면 `npm run catalog:build`로 과목별 목차를 만든다. 파일을 이동하지 않고도 과목, 학년도, 시험별로 탐색할 수 있다. `npm run check:references -- --social --regression`처럼 영역을 지정하고 `test-results/reference`의 비교 렌더링을 확인한다. 기존 기준은 [회로](../examples/reference/circuit-baselines.json), [과탐](../examples/reference/science-baselines.json), [사탐](../examples/reference/social-baselines.json)에서 찾는다.
 
 빌드 결과는 `dist/`, 비교 이미지와 임시 작업은 `test-results/` 안에 둔다. 소스 저장소에는 재현에 필요한 코드와 원자료, 확인된 예제만 둔다.

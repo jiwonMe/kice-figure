@@ -1,0 +1,68 @@
+.library-item {
+  position: relative;
+  min-width: 0;
+  display: grid;
+}
+.library-item .library-card {
+  width: 100%;
+}
+.library-item .library-card strong,
+.library-item .library-card span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.library-item .library-more,
+.library-item .library-more:hover {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 26px;
+  color: white;
+  background: #28282d;
+  border: 1px solid #ffffff24;
+  box-shadow: 0 2px 5px #0002;
+  border-radius: 6px;
+}
+.library-item .library-more:is(:hover, :focus-visible, [data-state='open']) {
+  background: #0c78cf;
+}
+@media (hover: hover) and (pointer: fine) {
+  .library-item:not(:hover, :focus-within) .library-more:not([data-state='open']) {
+    opacity: 0;
+  }
+}
+.library-item-menu {
+  z-index: 105;
+  min-width: 206px;
+  padding: 5px;
+}
+.library-item-menu [role='menuitem'] {
+  font-size: 12px;
+  min-height: 31px;
+}
+.library-item-menu [role='menuitem'][data-highlighted] {
+  background: #0c78cf;
+  color: white;
+}
+.library-item-menu [role='menuitem'][data-highlighted] svg {
+  color: inherit;
+}
+.library .link-copied {
+  color: #83c7ff;
+}
+.library .summary input {
+  width: 100%;
+}
+.library .results .no-figures {
+  grid-column: 1 / -1;
+  padding: 42px 0;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  color: #b8b8c0;
+}

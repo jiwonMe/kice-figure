@@ -5,7 +5,7 @@ import { assertFigureSchema } from '../../src/validate'
 import type { Document } from '../model'
 import type { Selection } from '../canvas/selection'
 import type { EditorClipboard } from '../canvas/useSelection'
-import type { Reference } from '../assets/Reference'
+import { initialReference, type Reference } from '../assets/Reference'
 import { useTabSet, type ViewSettings, type RememberedFile } from './tab-set'
 import { useWorkspaceSave } from './workspace-save'
 import { selectLayers } from '../../src/workspace/layer-selection'
@@ -13,7 +13,16 @@ import { loadDraft } from './local-drafts'
 import type { Draft, DraftStatus } from './local-drafts'
 import { draw, type Drawing } from '../render'
 import { initialLayer, type FigureFormat } from '../science-catalog'
-import { caption, type Entry } from '../assets/Library'
+import {
+  caption,
+  clearExampleLink,
+  linkedExample,
+  loadLibrary,
+  readEntry,
+  readOriginal,
+  recordChoice,
+  type Entry,
+} from '../assets/library-data'
 
 export type Frame = Selection & { doc: Document; drawing: Drawing; hidden: Set<string> }
 export const blank: Document = { figureVersion: 1, page: { width: 660, height: 353 }, marks: [] }
@@ -182,6 +191,7 @@ const raf = () => new Promise<void>((resolve) => requestAnimationFrame(() => res
 export type DocumentWorkspace = ReturnType<typeof useDocuments>
 export function useDocuments() {
   const [deck, dispatch] = useReducer(reduce, { open: [], closed: [], active: '' })
+  const [link] = useState(linkedExample)
   const [rows, catalog] = useState<Entry[]>([])
   const [error, warn] = useState('')
   const [pending, work] = useState(0)
@@ -202,14 +212,35 @@ export function useDocuments() {
   const report = (id: string, info: FileInfo) => dispatch({ type: 'info', id, info })
   useEffect(() => {
     let live = true
-    fetch('/library/index.json')
-      .then((r) => r.json())
+    const entries = loadLibrary()
       .then((list) => {
         if (live) catalog(list)
+        return list
       })
       .catch(() => {
         if (live) warn('기출 목록을 불러올 수 없습니다.')
+        return undefined
       })
+    async function fromLink() {
+      if (!link) return
+      const list = await entries
+      if (!live || !list) return
+      // Only fetch assets whose IDs were published with this build.
+      const entry = list.find((row) => row.id === link.id)
+      if (!entry) {
+        warn('이 링크의 기출을 찾을 수 없습니다. 기출 라이브러리에서 다시 선택하세요.')
+        return
+      }
+      recordChoice(entry, link.mode)
+      if (link.mode === 'blank') {
+        const source = initialReference(await readOriginal(entry))
+        const page = { width: source.width, height: source.height }
+        return prepare(entry.id + '-재현', Promise.resolve({ ...blank, page }), source)
+      }
+      const next = await prepare(entry.id, readEntry(entry), undefined, undefined, entry.format)
+      next.seed.entry = entry.editable ? 'example' : 'image'
+      return next
+    }
     async function start() {
       const saved = autosave.saved
       const tabs: FileTab[] = []
@@ -241,6 +272,22 @@ export function useDocuments() {
         if (omitted)
           warn('이전 작업 중 ' + omitted + '개를 복원할 수 없습니다. 최근 문서에서 저장 상태를 확인하세요.')
         if (tabs.some((t) => t.current) || tabs.length > 1) autosave.announce(tabs.length)
+      }
+      if (link) {
+        try {
+          const next = await fromLink()
+          if (!live) return
+          if (next) {
+            if (tabs.length === 1 && tabs[0].starter) tabs.pop()
+            tabs.push(next)
+            active = next.id
+          }
+        } catch {
+          if (!live) return
+          editorError('library')
+          warn('연결된 도판을 열 수 없습니다. 기출 라이브러리에서 다시 선택하세요.')
+        }
+        if (live) clearExampleLink()
       }
       if (!tabs.length) tabs.push({ ...(await emptyTab()), starter: true })
       if (live) dispatch({ type: 'startup', tabs, active: active || tabs[0].id })

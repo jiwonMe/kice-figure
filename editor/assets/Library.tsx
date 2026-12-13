@@ -1,5 +1,5 @@
-import { subjectArea } from '../../src/workspace/product-events'
-import { metric, editorError } from '../workspace/analytics'
+import { LibraryItem } from './LibraryItem'
+import { editorError } from '../workspace/analytics'
 import { scienceFormats, type FigureFormat } from '../science-catalog'
 import { useEffect, useMemo, useState } from 'react'
 import { FolderOpen, LayoutGrid, Search, Upload, Layers2, PencilRuler, ImagePlus } from 'lucide-react'
@@ -7,34 +7,19 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../compon
 import { Input } from '../components/ui/input'
 import { Button } from '../components/ui/button'
 import { readReference, type ReferenceImage } from './Reference'
-import { imageDocument } from '../render'
+import {
+  caption,
+  exams,
+  readEntry,
+  readOriginal,
+  recordChoice,
+  type Entry,
+  type LibraryMode,
+} from './library-data'
 
-export type Entry = {
-  id: string
-  subject: string
-  year: number
-  exam: string
-  number: number
-  mode: string
-  sub: string
-  placement: string
-  editable: boolean
-  format?: FigureFormat
-  formats?: FigureFormat[]
-  evidence: string
-  terms?: string
-}
 const formats = { geographic: '좌표 지도', circuit: '회로도', ...scienceFormats }
-export const exams: Record<string, string> = { CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가' }
-export const caption = (e: Entry) => `${e.year} ${exams[e.exam]} · ${e.subject} ${e.number}번`
-export async function readFigure(id: string) {
-  const res = await fetch('/library/' + id + '.json')
-  if (!res.ok) throw Error('도판을 찾을 수 없습니다.')
-  return res.json()
-}
 const unique = <T,>(items: T[]) => Array.from(new Set(items))
 const norm = (s: string) => s.normalize('NFKC').replace(/\s/g, '').toLowerCase()
-export type LibraryMode = 'open' | 'blank' | 'reference'
 const modesOfUse = [
   ['open', '도판 열기', FolderOpen, '기존 도판을 열어 편집합니다. 이미지 도판은 한 장의 레이어로 열립니다.'],
   ['blank', '백지에서 그리기', PencilRuler, '원본 크기의 빈 아트보드를 만들고 원본을 옆에 띄웁니다.'],
@@ -57,29 +42,22 @@ export function Library({
 }) {
   const [intent, useAs] = useState(initialMode)
   const [error, warn] = useState('')
-  async function choose(r: Entry, thumbnail: HTMLImageElement) {
-    metric('Library Pick', {
-      use: intent === 'open' ? (r.editable ? 'editable' : 'image') : intent,
-      subject: subjectArea(r.subject),
-    })
-    if (intent === 'open') {
+  const [copied, announce] = useState<{ message: string; manual?: string }>()
+  useEffect(() => {
+    if (!copied || copied.manual) return
+    const timer = window.setTimeout(() => announce(undefined), 2800)
+    return () => window.clearTimeout(timer)
+  }, [copied])
+
+  async function choose(r: Entry, thumbnail: HTMLImageElement, mode: LibraryMode = intent) {
+    recordChoice(r, mode)
+    if (mode === 'open') {
       const preferred = r.formats?.find((f) => formats[f] === kind) ?? r.format
-      return open(r.id, r.editable ? readFigure(r.id) : imageDocument(r.id), preferred)
+      return open(r.id, readEntry(r), preferred)
     }
     try {
-      if (!thumbnail.complete) await thumbnail.decode()
-      if (!thumbnail.naturalWidth) throw Error()
-      if (thumbnail.isConnected)
-        refer(
-          {
-            name: r.id,
-            caption: caption(r),
-            src: thumbnail.getAttribute('src')!,
-            width: thumbnail.naturalWidth,
-            height: thumbnail.naturalHeight,
-          },
-          intent === 'blank',
-        )
+      const image = await readOriginal(r, thumbnail)
+      if (thumbnail.isConnected) refer(image, mode === 'blank')
     } catch {
       editorError('library')
       warn('원본을 불러올 수 없습니다. 다시 선택해 주세요.')
@@ -96,6 +74,7 @@ export function Library({
   const modes = unique(rows.map((r) => r.mode))
   const filtered = useMemo(() => {
     const seen = new Map<string, Entry>()
+    const keywords = search.trim().split(/\s+/).filter(Boolean).map(norm)
     for (const r of rows) {
       const available = r.formats ?? (r.format ? [r.format] : [])
       if (
@@ -112,9 +91,8 @@ export function Library({
               : !available.some((f) => formats[f] === kind)))
       )
         continue
-      if (
-        search &&
-        !norm(
+      if (keywords.length) {
+        const fields = norm(
           [
             r.id,
             caption(r),
@@ -125,9 +103,9 @@ export function Library({
             ...available,
             ...available.map((type) => formats[type]),
           ].join(' '),
-        ).includes(norm(search))
-      )
-        continue
+        )
+        if (!keywords.every((k) => (/^\d+번$/.test(k) ? k === r.number + '번' : fields.includes(k)))) continue
+      }
       if (!seen.has(r.id) || r.placement !== '부도구') seen.set(r.id, r)
     }
     return [...seen.values()].sort(
@@ -259,40 +237,70 @@ export function Library({
               <strong>
                 {mode || '전체 기출'} · {filtered.length.toLocaleString()}
               </strong>
-              <span>
-                {intent !== 'open'
-                  ? '참조 이미지는 내보내는 파일에 포함되지 않습니다.'
-                  : kind === formats.circuit || mode.includes('회로')
-                    ? '회로도는 접속점을 드래그하거나 데이터 탭에서 연결을 편집합니다.'
-                    : kind === formats.geographic || mode.includes('지도')
-                      ? '좌표 지도는 경위도 또는 행정구역 코드로 편집합니다.'
-                      : 'JSON 도판을 열면 속성과 데이터 탭에서 내용을 바꿀 수 있습니다.'}
-              </span>
+              {copied ? (
+                <>
+                  <span className="link-copied" role="status">
+                    {copied.message}
+                  </span>
+                  {copied.manual && (
+                    <input
+                      readOnly
+                      aria-label="기출 링크"
+                      value={copied.manual}
+                      onFocus={(e) => e.target.select()}
+                      onClick={(e) => e.currentTarget.select()}
+                    />
+                  )}
+                </>
+              ) : (
+                <span>
+                  {intent !== 'open'
+                    ? '참조 이미지는 내보내는 파일에 포함되지 않습니다.'
+                    : kind === formats.circuit || mode.includes('회로')
+                      ? '회로도는 접속점을 드래그하거나 데이터 탭에서 연결을 편집합니다.'
+                      : kind === formats.geographic || mode.includes('지도')
+                        ? '좌표 지도는 경위도 또는 행정구역 코드로 편집합니다.'
+                        : 'JSON 도판을 열면 속성과 데이터 탭에서 내용을 바꿀 수 있습니다.'}
+                </span>
+              )}
             </div>
             <div className="results" key={[mode, sub, subject, year, exam, kind, search].join('/')}>
               {filtered.slice(0, limit).map((r) => (
-                <button
+                <LibraryItem
                   key={r.id}
-                  title={r.id + ' · ' + r.evidence}
-                  onClick={(e) => void choose(r, e.currentTarget.querySelector('img')!)}
-                >
-                  <img loading="lazy" alt={r.id} src={'/library/' + r.id + '.png'} />
-                  <strong>{caption(r)}</strong>
-                  <span>
-                    <em className={r.editable ? 'blue' : ''}>
-                      {r.formats?.some((f) => formats[f] === kind)
-                        ? kind
-                        : r.format
-                          ? formats[r.format]
-                          : r.editable
-                            ? 'JSON'
-                            : '이미지'}
-                    </em>
-                    {r.sub} · {r.id.split('-').at(-1)}
-                  </span>
-                </button>
+                  row={r}
+                  choose={choose}
+                  copied={(message, manual) => announce({ message, manual })}
+                  badge={
+                    r.formats?.some((f) => formats[f] === kind)
+                      ? kind
+                      : r.format
+                        ? formats[r.format]
+                        : r.editable
+                          ? 'JSON'
+                          : '이미지'
+                  }
+                />
               ))}
-              {!filtered.length && <p>검색 결과가 없습니다.</p>}
+              {!filtered.length && (
+                <div className="no-figures">
+                  <p>검색 결과가 없습니다.</p>
+                  <Button
+                    variant="secondary"
+                    onClick={() => {
+                      setSearch('')
+                      setMode('')
+                      setSub('')
+                      setSubject('')
+                      setYear('')
+                      setExam('')
+                      setKind('')
+                    }}
+                  >
+                    검색과 필터 지우기
+                  </Button>
+                </div>
+              )}
               {limit < filtered.length && (
                 <Button className="col-span-full" variant="secondary" onClick={() => setLimit(limit + 48)}>
                   더 보기

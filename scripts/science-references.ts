@@ -1,27 +1,19 @@
-import {readdirSync, readFileSync} from "node:fs";
+import {referenceInventory, type SourceEntry as Entry} from "./references/inventory.js";
+import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
 import type {scienceDefinitions} from "./schema/science-schema.js";
 
 type ScienceMark = keyof typeof scienceDefinitions | "setDiagram" | "sarcomere" | "cladogram" | "electronShell" | "molecule" | "table" | "plotSeries";
-type Entry = {
-  id:string; code:string; mode:string; sub:string; subject:string;
-  scope:string; placement:string; file:string;
-};
 
 /** The same original may be cross-listed. Count its representative row exactly once. */
 export function scienceInventory(root:string) {
-  const folder=join(root,"reference");
-  const files=new Map(readdirSync(folder,{recursive:true,encoding:"utf8"}).map(p=>[p.normalize(),p]));
-  const index=readFileSync(join(folder,files.get("목록.js")!),"utf8");
-  const {rows}: {rows:Entry[]}=JSON.parse(index.replace(/^window\.REFS=/,"").replace(/;\s*$/,""));
+  const {rows,examples,original}=referenceInventory(root);
   const seen=new Set<string>();
-  const examples=new Set(readdirSync(join(root,"examples","reference")));
   return rows.filter(r=>r.scope==="과탐"&&r.placement==="대표").map(r=>{
-    const file=files.get(r.file.normalize());
-    if(!file || seen.has(r.id))throw Error("Missing or duplicate science reference: "+r.id);
+    if(seen.has(r.id))throw Error("Duplicate science reference: "+r.id);
     seen.add(r.id);
-    return {...r,reference:join("reference",file),editable:examples.has(r.id+".figure.json")};
+    return {...r,reference:original(r),editable:examples.has(r.id+".figure.json")};
   });
 }
 

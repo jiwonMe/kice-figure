@@ -1,0 +1,72 @@
+import type { FigureFormat } from '../science-catalog'
+import { imageDocument } from '../render'
+import type { ReferenceImage } from './Reference'
+import { subjectArea } from '../../src/workspace/product-events'
+import { metric } from '../workspace/analytics'
+
+export type Entry = {
+  id: string
+  subject: string
+  year: number
+  exam: string
+  number: number
+  mode: string
+  sub: string
+  placement: string
+  editable: boolean
+  format?: FigureFormat
+  formats?: FigureFormat[]
+  evidence: string
+  terms?: string
+}
+export const exams: Record<string, string> = { CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가' }
+export const caption = (e: Entry) => `${e.year} ${exams[e.exam]} · ${e.subject} ${e.number}번`
+export async function readFigure(id: string) {
+  const res = await fetch('/library/' + id + '.json')
+  if (!res.ok) throw Error('도판을 찾을 수 없습니다.')
+  return res.json()
+}
+
+export type LibraryMode = 'open' | 'blank' | 'reference'
+export type OpenMode = Exclude<LibraryMode, 'reference'>
+export function recordChoice(entry: Entry, mode: LibraryMode) {
+  metric('Library Pick', {
+    use: mode === 'open' ? (entry.editable ? 'editable' : 'image') : mode,
+    subject: subjectArea(entry.subject),
+  })
+}
+
+export const readEntry = (r: Entry) => (r.editable ? readFigure(r.id) : imageDocument(r.id))
+export async function readOriginal(r: Entry, thumbnail?: HTMLImageElement): Promise<ReferenceImage> {
+  const img = thumbnail ?? new Image()
+  const src = '/library/' + r.id + '.png'
+  if (!thumbnail) img.src = src
+  if (!img.complete) await img.decode()
+  if (!img.naturalWidth) throw Error('원본을 불러올 수 없습니다.')
+  return { name: r.id, caption: caption(r), src, width: img.naturalWidth, height: img.naturalHeight }
+}
+
+export function libraryLink(id: string, mode: OpenMode) {
+  const url = new URL('/', location.origin)
+  url.searchParams.set(mode === 'open' ? 'figure' : 'recreate', id)
+  return url.href
+}
+
+export function linkedExample() {
+  const params = new URL(location.href).searchParams
+  const mode: OpenMode = params.has('recreate') ? 'blank' : 'open'
+  const id = params.get(mode === 'open' ? 'figure' : 'recreate')
+  return id === null ? undefined : { mode, id }
+}
+export function clearExampleLink() {
+  const url = new URL(location.href)
+  url.searchParams.delete('figure')
+  url.searchParams.delete('recreate')
+  history.replaceState(history.state, '', url)
+}
+
+export async function loadLibrary(): Promise<Entry[]> {
+  const response = await fetch('/library/index.json')
+  if (!response.ok) throw Error('기출 목록을 불러올 수 없습니다.')
+  return response.json()
+}

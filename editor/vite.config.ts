@@ -7,7 +7,8 @@ import { figureFormats } from './science-catalog.ts'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { readFileSync, readdirSync } from 'node:fs'
+import { referenceInventory } from '../scripts/references/inventory.ts'
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const root = import.meta.dirname
@@ -16,17 +17,9 @@ const repo = resolve(root, '..')
 // The checkout may use NFC or NFD filenames. Keep static URLs independent
 // of local filenames, and only expose files named in the reference index.
 function library(): Plugin {
-  const ref = resolve(repo, 'reference')
-  const examples = resolve(repo, 'examples/reference')
+  const { rows, fixtures: examples, ids, original } = referenceInventory(repo)
   const files = new Map<string, string>()
-  const paths = new Map(readdirSync(ref, { recursive: true, encoding: 'utf8' }).map((p) => [p.normalize(), p]))
-  const index = readFileSync(resolve(ref, paths.get('목록.js')!), 'utf8')
-  const { rows } = JSON.parse(index.replace(/^window\.REFS=/, '').replace(/;\s*$/, ''))
-  const names = new Set(
-    readdirSync(examples)
-      .filter((n) => n.endsWith('.figure.json'))
-      .map((n) => n.split('.')[0]),
-  )
+  const names = new Set(ids)
   const formats = new Map<string, string[]>()
   const terms = new Map<string, string>()
   for (const id of names) {
@@ -35,8 +28,9 @@ function library(): Plugin {
     terms.set(id, [figureTerms(doc.marks ?? []), mapTerms(doc.marks ?? [])].filter(Boolean).join(' '))
     if (types.length) formats.set(id, types)
   }
-  const catalog = rows.map(({ id, file, ...row }: { id: string; file: string }) => {
-    files.set(id + '.png', resolve(ref, paths.get(file.normalize())!))
+  const catalog = rows.map((entry) => {
+    const { id, file: _file, ...row } = entry
+    files.set(id + '.png', resolve(repo, original(entry)))
     if (names.has(id)) files.set(id + '.json', resolve(examples, id + '.figure.json'))
     return {
       ...row,

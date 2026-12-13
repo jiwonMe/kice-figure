@@ -17,7 +17,7 @@ import {
   type Example,
 } from '../../src/assistant/references'
 import { assertFigureSchema } from '../../src/validate'
-import { caption, type Entry } from '../assets/Library'
+import { caption, type Entry } from '../assets/library-data'
 import type { ReferenceImage } from '../assets/Reference'
 import { createObject, type ObjectKind } from '../objects'
 import type { Document } from '../model'

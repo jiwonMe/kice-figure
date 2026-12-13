@@ -1,36 +1,22 @@
-import {readFileSync, readdirSync} from "node:fs";
+import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {fileURLToPath, pathToFileURL} from "node:url";
+import {primarySources, referenceInventory} from "./references/inventory.js";
 
-type Entry = {id: string; subject: string; sub: string; code: string; placement: string; scope: string; file: string};
 export function socialInventory(root: string) {
-  const ref = join(root, "reference");
-  const files = new Map(readdirSync(ref, {recursive: true, encoding: "utf8"}).map((file) => [file.normalize(), file]));
-  const db = JSON.parse(
-    readFileSync(join(ref, files.get("목록.js")!), "utf8")
-      .replace(/^window\.REFS=/, "")
-      .replace(/;\s*$/, ""),
-  );
-  const index = new Map<string, Entry>(),
-    maps = new Set<string>();
-  for (const row of db.rows as Entry[]) {
-    if (row.scope !== "사탐") continue;
-    if (row.file.startsWith("02_")) maps.add(row.id);
-    if (!index.has(row.id) || row.placement === "대표") index.set(row.id, row);
-  }
-  const fixtures = join(root, "examples", "reference");
+  const {rows, fixtures, examples, original} = referenceInventory(root);
+  const entries = rows.filter((r) => r.scope === "사탐");
+  const index = primarySources(entries);
+  const maps = new Set(entries.filter((r) => r.code === "map").map((r) => r.id));
   const legacy = new Set<string>(
-    JSON.parse(readFileSync(join(fixtures, "cases.json"), "utf8")).map((c: Entry) => c.id),
+    JSON.parse(readFileSync(join(fixtures, "cases.json"), "utf8")).map((c: {id: string}) => c.id),
   );
-  const examples = new Set(readdirSync(fixtures));
   return [...index.values()].map((r) => {
-    const file = files.get(r.file.normalize());
-    if (!file) throw Error("Missing social reference: " + r.id);
     return {
       ...r,
       map: maps.has(r.id),
       legacy: legacy.has(r.id),
-      reference: join("reference", file),
+      reference: original(r),
       editable: examples.has(r.id + ".figure.json"),
     };
   });

@@ -1,0 +1,92 @@
+import { useRef, useState } from 'react'
+import { Ellipsis, Layers2, FolderOpen, PencilRuler, Link, Copy } from 'lucide-react'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '../components/ui/dropdown-menu'
+import { caption, libraryLink, type Entry, type LibraryMode, type OpenMode } from './library-data'
+import './library-item.css'
+
+type Props = {
+  row: Entry
+  badge: string
+  choose: (row: Entry, img: HTMLImageElement, mode?: LibraryMode) => void
+  copied: (message: string, manual?: string) => void
+}
+export function LibraryItem({ row, badge, choose, copied }: Props) {
+  const [menu, showMenu] = useState(false)
+  const thumbnail = useRef<HTMLImageElement>(null)
+  function select(mode?: LibraryMode) {
+    if (thumbnail.current) choose(row, thumbnail.current, mode)
+  }
+  async function copy(mode: OpenMode) {
+    const href = libraryLink(row.id, mode)
+    try {
+      await navigator.clipboard.writeText(href)
+      copied(mode === 'blank' ? '원본과 백지를 여는 링크를 복사했습니다.' : '기출 도판 링크를 복사했습니다.')
+    } catch {
+      copied('아래 링크를 선택해 복사하세요.', href)
+    }
+  }
+  return (
+    <div
+      className="library-item"
+      onContextMenu={(e) => {
+        e.preventDefault()
+        showMenu(true)
+      }}
+    >
+      <button className="library-card" title={row.id + ' · ' + row.evidence} onClick={() => select()}>
+        <img ref={thumbnail} loading="lazy" alt={row.id} src={'/library/' + row.id + '.png'} />
+        <strong>{caption(row)}</strong>
+        <span>
+          <em className={row.editable ? 'blue' : ''}>{badge}</em>
+          {row.sub} · {row.id.split('-').at(-1)}
+        </span>
+      </button>
+      <DropdownMenu open={menu} onOpenChange={showMenu}>
+        <DropdownMenuTrigger
+          className="library-more"
+          aria-label={caption(row) + ' 작업'}
+          title="기출 작업 · 우클릭"
+        >
+          <Ellipsis size={17} />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          className="library-item-menu"
+          align="end"
+          onPointerUpCapture={(e) => {
+            // Right mouse down can open the menu directly under the pointer.
+            // Only an intentional primary-button release should select an item.
+            if (e.button !== 0 || e.ctrlKey) e.preventDefault()
+          }}
+        >
+          <DropdownMenuItem onSelect={() => select('open')}>
+            <FolderOpen />
+            {row.editable ? '도판 열기' : '이미지로 열기'}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => select('blank')}>
+            <PencilRuler />
+            백지에서 그리기
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => select('reference')}>
+            <Layers2 />
+            원본만 참조
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={() => void copy('open')}>
+            <Link />
+            기출 링크 복사
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => void copy('blank')}>
+            <Copy />
+            백지로 시작하는 링크 복사
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  )
+}
