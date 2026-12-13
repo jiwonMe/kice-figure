@@ -39,7 +39,7 @@ const axisStyle = {
 };
 const axis = object({...axisStyle, unit: positive, mirrorTicks: flag}, ["max", "unit"]);
 const aux = object({...axisStyle, id, axis: {enum: ["x", "y"]}, offset: number}, ["id", "axis", "max"]);
-const projection = object({to: number, label: offsetLabel, strokeWidth: positive, dash});
+const projection = object({to: number, label: offsetLabel, strokeWidth: positive, dash, fromAxis: flag});
 const pointStyle = {dot: zero, label: offsetLabel, xGuide: projection, yGuide: projection};
 const probe = object({at: fraction, ...pointStyle}, ["at"]);
 const knot = object(

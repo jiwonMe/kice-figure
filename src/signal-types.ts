@@ -40,6 +40,8 @@ export interface SignalAuxAxis extends Omit<SignalAxis, "unit" | "mirrorTicks"> 
 export interface SignalProjection {
   /** Axis coordinate where the projection ends. Defaults to the adjoining axis. */
   to?: number;
+  /** Start the dash pattern at the axis so adjacent projections line up. */
+  fromAxis?: boolean;
   label?: OffsetLabel;
   strokeWidth?: number;
   dash?: number[];

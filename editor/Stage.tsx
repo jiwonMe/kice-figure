@@ -280,7 +280,7 @@ export function Stage({
     editPart,
     warn,
   }
-  const graph = usePlotInk(inkContext)
+  const graph = usePlotInk({ ...inkContext, selected: t.plotPoints, format: t.formatPoints })
   const incline = useInclineTool({ ...inkContext, focusPart })
   const columns = useColumnInk({ ...inkContext, focusPart, select })
   const plot = columns.bar ? columns : incline.bar ? incline : graph

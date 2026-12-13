@@ -1,3 +1,4 @@
+import { pointProjection } from '../src/plot-points'
 import { Toggle } from 'dialkit'
 import { Plus, Trash2 } from 'lucide-react'
 import type { SignalPlotMark, SampleTrace, SignalPointStyle } from '../src/signal-types'
@@ -51,7 +52,11 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
             name = h ? '가로축' : '세로축'
           return (
             <div key={k}>
-              <Toggle label={name + ' 투영선'} checked={!!g} onChange={(on) => (on ? set(t, {}) : clear(t))} />
+              <Toggle
+                label={name + ' 투영선'}
+                checked={!!g}
+                onChange={(on) => (on ? set(t, pointProjection(fs)) : clear(t))}
+              />
               {g && (
                 <details className="science-detail">
                   <summary>{name} 투영선 설정</summary>
@@ -70,6 +75,7 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
                     onChange={(on) => (on ? clear([...t, 'to']) : set([...t, 'to'], 0))}
                   />
                   {g.to !== undefined && num([...t, 'to'], '끝 좌표', 0, -1000, 1000, 0.001)}
+                  {toggle([...t, 'fromAxis'], '축에서 점선 시작')}
                   {num([...t, 'strokeWidth'], '굵기', 0.91, 0.1, 16)}
                   <Numeric
                     name="점선 길이"
@@ -160,6 +166,7 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
           dy={-fs * 0.74}
           leader
         />
+        <p className="science-help">{'표기에 {x} 또는 {y}를 넣으면 좌표와 함께 값이 바뀝니다.'}</p>
         {j > 0 && toggle([...a, 'breakBefore'], '앞 구간과 분리')}
         {j > 0 && q.breakBefore && (
           <>

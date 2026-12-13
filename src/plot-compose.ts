@@ -1,3 +1,4 @@
+import {decorateKnots, type PointFormat} from "./plot-points.js";
 import type {SampleTrace, SignalKnot, SignalPlotMark, SignalAxis} from "./signal-types.js";
 import type {DiagramPoint as Point} from "./diagram-types.js";
 import {signalAxes} from "./signal-scales.js";
@@ -10,7 +11,15 @@ export type PlotMethod = "line" | "smooth" | "points";
 export function axesTool(t: string): t is AxesTool {
   return t === "plotAxes" || t === "plotPlane" || t === "plotFrame";
 }
-export const chartDefaults = {maxX: 10, maxY: 10, divisions: 5, ticks: true, grid: false};
+export const chartDefaults = {
+  maxX: 10,
+  maxY: 10,
+  divisions: 5,
+  ticks: true,
+  grid: false,
+  axisTitles: true,
+  showZero: true,
+};
 export type ChartOptions = typeof chartDefaults;
 const fix = (v: number) => Number(v.toPrecision(9));
 
@@ -59,11 +68,13 @@ export function axesDraft(
       strokeWidth: sw,
       headSize: fix(fs * 0.56),
       tickLength: fix(fs * 0.33),
-      title: {
-        text: h ? "*x*" : "*y*",
-        dx: fix(fs * (h ? (frame ? 0 : 1.06) : frame ? -1.5 : 0)),
-        dy: fix(fs * (h ? (frame ? 1.8 : 0) : -1.02)),
-      },
+      title: style.axisTitles
+        ? {
+            text: h ? "*x*" : "*y*",
+            dx: fix(fs * (h ? (frame ? 0 : 1.06) : frame ? -1.5 : 0)),
+            dy: fix(fs * (h ? (frame ? 1.8 : 0) : -1.02)),
+          }
+        : undefined,
       ticks: style.ticks
         ? values
             .filter(({at}) => at !== 0 && (frame || at < max))
@@ -91,7 +102,7 @@ export function axesDraft(
     frame,
     xAxis,
     yAxis,
-    origin: {text: centered ? "O" : "0", dx: fix(-fs * 0.7), dy: fix(fs * 0.83)},
+    origin: style.showZero ? {text: centered ? "O" : "0", dx: fix(-fs * 0.7), dy: fix(fs * 0.83)} : undefined,
     fontSize: fs,
     strokeWidth: fix(sw * 1.45),
     series: [],
@@ -147,14 +158,14 @@ export function plotKnots(points: Point[], kind: PlotMethod): SignalKnot[] {
   return knots;
 }
 
-export type InkStyle = {dot: boolean; dashed: boolean; stroke: string; width: number; radius: number};
+export type InkStyle = PointFormat & {dot: boolean; dashed: boolean; stroke: string; width: number; radius: number};
 export function addPlotSeries(m: SignalPlotMark, points: Point[], kind: PlotMethod, style: InkStyle) {
   if (points.length < (kind === "points" ? 1 : 2)) throw Error("점을 더 찍어 주세요.");
   const id = nextId(m.series, "S");
   const s: SampleTrace = {
     id,
     kind: "curve",
-    knots: plotKnots(points, kind),
+    knots: decorateKnots(m, plotKnots(points, kind), style),
     stroke: style.stroke,
     strokeWidth: style.width,
   };

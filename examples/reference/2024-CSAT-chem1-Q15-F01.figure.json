@@ -1,0 +1,186 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 555,
+    "height": 375
+  },
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 145.137,
+      "y": 284.175,
+      "frame": false,
+      "xAxis": {
+        "min": 0,
+        "max": 10,
+        "unit": 38.2753,
+        "strokeWidth": 1.08,
+        "headSize": 14.952,
+        "tickLength": 8.811,
+        "ticks": []
+      },
+      "yAxis": {
+        "min": 0,
+        "max": 10,
+        "unit": 25.6675,
+        "strokeWidth": 1.08,
+        "headSize": 14.952,
+        "tickLength": 8.811,
+        "ticks": []
+      },
+      "fontSize": 26.7,
+      "strokeWidth": 1.566,
+      "series": [
+        {
+          "id": "S1",
+          "kind": "curve",
+          "knots": [
+            {
+              "x": 8.77461318,
+              "y": 5.06780236,
+              "xGuide": {
+                "fromAxis": true,
+                "dash": [
+                  5.607,
+                  3.791
+                ],
+                "strokeWidth": 0.721
+              },
+              "yGuide": {
+                "fromAxis": true,
+                "dash": [
+                  5.607,
+                  3.791
+                ],
+                "strokeWidth": 0.721
+              },
+              "label": {
+                "text": "A",
+                "dx": 14.151,
+                "dy": -14.418
+              }
+            },
+            {
+              "x": 5.53498519,
+              "y": 8.15920413,
+              "xGuide": {
+                "fromAxis": true,
+                "dash": [
+                  5.607,
+                  3.791
+                ],
+                "strokeWidth": 0.721
+              },
+              "yGuide": {
+                "fromAxis": true,
+                "dash": [
+                  5.607,
+                  3.791
+                ],
+                "strokeWidth": 0.721
+              },
+              "label": {
+                "text": "B",
+                "dx": 15.851,
+                "dy": -14.868
+              }
+            },
+            {
+              "x": 5.37822858,
+              "y": 7.58650553,
+              "xGuide": {
+                "fromAxis": true,
+                "dash": [
+                  5.607,
+                  3.791
+                ],
+                "strokeWidth": 0.721
+              },
+              "yGuide": {
+                "fromAxis": true,
+                "dash": [
+                  5.607,
+                  3.791
+                ],
+                "strokeWidth": 0.721
+              },
+              "label": {
+                "text": "C",
+                "dx": -15.348,
+                "dy": 18.458
+              }
+            },
+            {
+              "x": 0.962930128,
+              "y": 1.1387819,
+              "xGuide": {
+                "fromAxis": true,
+                "dash": [
+                  5.607,
+                  3.791
+                ],
+                "strokeWidth": 0.721
+              },
+              "yGuide": {
+                "fromAxis": true,
+                "dash": [
+                  5.607,
+                  3.791
+                ],
+                "strokeWidth": 0.721
+              },
+              "label": {
+                "text": "D",
+                "dx": 14.151,
+                "dy": -14.418
+              }
+            }
+          ],
+          "stroke": "#111111",
+          "strokeWidth": 1.566,
+          "markersOnly": true,
+          "dot": 4.42
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 511.241,
+      "y": 303.944,
+      "fontSize": 29.1,
+      "strokeWidth": 1.08,
+      "formula": {
+        "text": "*E*_2"
+      }
+    },
+    {
+      "type": "drawingGuide",
+      "x": 335.994,
+      "y": 346.594,
+      "fontSize": 33.1,
+      "strokeWidth": 1.08,
+      "formula": {
+        "text": "(가)"
+      }
+    },
+    {
+      "type": "drawingGuide",
+      "x": 71.174,
+      "y": 51.099,
+      "fontSize": 29.6,
+      "strokeWidth": 0.85,
+      "annotations": [
+        {
+          "x": 0,
+          "y": 0,
+          "text": "㉠",
+          "fontSize": 29.6,
+          "box": {
+            "width": 124.748,
+            "height": 42.199
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { selectedPlotPoints, type PointFormat } from '../src/plot-points'
+import type { SignalPlotMark } from '../src/signal-types'
 import { flowFragment, pasteFlowFragment } from '../src/flow-compose'
 import { appendFlowLink, reverseFlowLink } from '../src/flow-edit'
 import { flowLayout } from '../src/flow-geometry'
@@ -106,6 +108,16 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
     ? parts.map((p) => (p.focus.startsWith('nodes:') ? p.focus.slice(6) : '')).filter(Boolean)
     : []
   const flowNodes = !!flow && selectedNodes.length === parts.length
+  const plotPoints =
+    inside && mark.type === 'signalPlot'
+      ? selectedPlotPoints(
+          mark as SignalPlotMark,
+          parts.map((p) => p.focus),
+        )
+      : undefined
+  const formatPoints = (format: PointFormat) => {
+    if (plotPoints) update([[markPath(state.id), plotPoints.apply(format)]])
+  }
   const canConnect = flowNodes && selectedNodes.length === 2
   const linkIndex =
     flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
@@ -339,6 +351,8 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
     canCopyParts,
     flowNodes,
     canConnect,
+    plotPoints,
+    formatPoints,
     canReverse: linkIndex >= 0,
     allHidden,
     menu,

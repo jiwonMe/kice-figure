@@ -28,7 +28,14 @@ export function signalPlot(m: SignalPlotMark) {
         [k.yGuide, footY, false],
       ] as const) {
         if (!q) continue;
-        p.path(polyline(point, foot), q.strokeWidth ?? 0.91, undefined, "black", undefined, q.dash ?? [4.5, 3]);
+        p.path(
+          q.fromAxis ? polyline(foot, point) : polyline(point, foot),
+          q.strokeWidth ?? 0.91,
+          undefined,
+          "black",
+          undefined,
+          q.dash ?? [4.5, 3],
+        );
         offsetLabel(p, q.label, foot, fs, h ? 0 : -fs * 0.74, h ? fs * 0.76 : 0);
       }
     }

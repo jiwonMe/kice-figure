@@ -1,6 +1,8 @@
 import { useLayerOrigin } from './useLayerOrigin'
 import { useState, useEffect, useRef, type PointerEvent } from 'react'
 import {
+  MoveDown,
+  MoveLeft,
   ChartLine,
   ChartSpline,
   ChartScatter,
@@ -11,6 +13,13 @@ import {
   CircleDot,
   Minus,
 } from 'lucide-react'
+import {
+  pointNames,
+  plotLabels,
+  type PointNames,
+  type PointFormat,
+  type selectedPlotPoints,
+} from '../src/plot-points'
 import { signalAxes } from '../src/signal-scales'
 import { curvePath } from '../src/cubic'
 import { addPlotSeries, plotKnots, readCoordinates, plotSnap, type PlotMethod } from '../src/plot-compose'
@@ -25,7 +34,7 @@ const methods = [
   ['smooth', ChartSpline, '곡선'],
   ['points', ChartScatter, '점 찍기'],
 ] as const
-type Draft = {
+type Draft = PointFormat & {
   method: PlotMethod
   source: SignalPlotMark
   points: Point[]
@@ -53,8 +62,9 @@ function PlotPreview({
   const { project, map, vector, x0, y0 } = signalAxes(m).view()
   const { method, dot, dashed, points } = draft
   const cursor = hover && map(hover)
-  const target = cursor && hover && { a: project(hover.x, y0), b: project(x0, hover.y) }
+  const fs = m.fontSize ?? 26
   const data = hover ? [...points, hover] : points
+  const labels = draft.names && draft.names !== 'none' ? plotLabels(data, map, fs, draft.names) : []
   const path = plotKnots(data, method).map((k) => ({
     ...map(k),
     in: k.in && vector(k.in),
@@ -62,32 +72,55 @@ function PlotPreview({
   }))
   const radius = Math.max(3, (m.fontSize ?? 22) * 0.15 * z) / z
   return (
-    <g className="plot-guide">
+    <g className="plot-ink-guide" pointerEvents="none">
       <g
         transform={'scale(' + z + ') translate(' + origin.x + ' ' + origin.y + ')'}
         stroke="currentColor"
         fill="none"
       >
-        {cursor && target && (
-          <path
-            d={
-              'M' +
-              target.a.x +
-              ',' +
-              target.a.y +
-              'L' +
-              cursor.x +
-              ',' +
-              cursor.y +
-              'L' +
-              target.b.x +
-              ',' +
-              target.b.y
-            }
-            strokeWidth={1 / z}
-            strokeDasharray={3 / z + ' ' + 3 / z}
-          />
-        )}
+        {path.map(({ x, y }, i) => {
+          const vertical = project(data[i].x, y0)
+          const horizontal = project(x0, data[i].y)
+          const preview = i === points.length
+          const name = labels[i]
+          return (
+            <g key={i} strokeWidth={1 / z} strokeDasharray={4 / z + ' ' + 3 / z}>
+              {(draft.xGuide || preview) && (
+                <line x1={x} x2={x} y1={y} y2={vertical.y} opacity={draft.xGuide ? 1 : 0.36} />
+              )}
+              {(draft.yGuide || preview) && (
+                <line x1={x} x2={horizontal.x} y1={y} y2={y} opacity={draft.yGuide ? 1 : 0.36} />
+              )}
+              {draft.axisValues && (
+                <g fill="currentColor" fontSize={fs} stroke="none" textAnchor="middle" dominantBaseline="central">
+                  {draft.xGuide && (
+                    <text x={x} y={vertical.y + fs * 0.76}>
+                      {display(data[i].x)}
+                    </text>
+                  )}
+                  {draft.yGuide && (
+                    <text y={y} x={horizontal.x - fs * 0.74}>
+                      {display(data[i].y)}
+                    </text>
+                  )}
+                </g>
+              )}
+              {name && (
+                <text
+                  x={x + name.dx}
+                  y={y + name.dy}
+                  fontSize={fs}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  stroke="none"
+                  fill="currentColor"
+                >
+                  {name.text}
+                </text>
+              )}
+            </g>
+          )
+        })}
         {method !== 'points' && path.length > 1 && (
           <path
             d={curvePath(path)}
@@ -110,7 +143,7 @@ function PlotPreview({
       {cursor && hover && (
         <Badge
           x={(cursor.x + origin.x) * z}
-          y={(cursor.y + origin.y) * z - 25}
+          y={(cursor.y + origin.y) * z - 22 - (labels.length ? fs * z : 0)}
           kind="readout"
           text={display(hover.x) + ' , ' + display(hover.y)}
         />
@@ -125,6 +158,8 @@ export function usePlotInk({
   svg,
   z,
   enabled,
+  selected,
+  format,
   editPart,
   warn,
 }: {
@@ -133,6 +168,8 @@ export function usePlotInk({
   svg: SVGSVGElement
   z: number
   enabled: boolean
+  selected: ReturnType<typeof selectedPlotPoints>
+  format: (f: PointFormat) => void
   editPart: (part: string, m: SignalPlotMark) => void
   warn: (message: string) => void
 }) {
@@ -176,6 +213,10 @@ export function usePlotInk({
       const { part, mark } = addPlotSeries(m, points, method, {
         dot,
         dashed,
+        names: draft.names,
+        axisValues: draft.axisValues,
+        xGuide: draft.xGuide,
+        yGuide: draft.yGuide,
         stroke: '#111111',
         width: m.strokeWidth ?? 2,
         radius: +((m.fontSize ?? 22) * 0.15).toFixed(3),
@@ -297,6 +338,75 @@ export function usePlotInk({
       <span>추가</span>
     </button>
   )
+  const onFormat = (f: PointFormat) => (draft ? write({ ...draft, ...f }) : format(f))
+  const formatting = (draft || selected) && (
+    <div className="plot-ink-row plot-style">
+      <b>{draft ? '점 설정' : selected?.count + '점 선택'}</b>
+      <select
+        aria-label="점 이름"
+        title="점에 이름을 차례로 붙이기"
+        value={draft ? (draft.names ?? 'none') : ''}
+        onChange={(e) => onFormat({ names: e.target.value as PointNames })}
+      >
+        {!draft && (
+          <option disabled value="">
+            점 이름
+          </option>
+        )}
+        {Object.entries(pointNames).map(([key, text]) => (
+          <option key={key} value={key}>
+            {text}
+          </option>
+        ))}
+      </select>
+      {(
+        [
+          ['xGuide', MoveDown, 'X축'],
+          ['yGuide', MoveLeft, 'Y축'],
+        ] as const
+      ).map(([key, Icon, text]) => {
+        const state = draft ? !!draft[key] : selected![key]
+        return (
+          <button
+            key={key}
+            aria-label={text + ' 투영선'}
+            aria-pressed={state}
+            title={text + '까지 점선 연결'}
+            onClick={() =>
+              onFormat({
+                [key]: state !== true,
+                ...(!draft && selected?.axisValues === true ? { axisValues: true } : {}),
+              })
+            }
+          >
+            <Icon strokeDasharray="3 1" />
+            {text} 점선
+          </button>
+        )
+      })}
+      {((draft ?? selected)?.xGuide || (draft ?? selected)?.yGuide) && (
+        <button
+          aria-label="축에 좌표 표시"
+          aria-pressed={draft ? !!draft.axisValues : selected!.axisValues}
+          title="점이 이동하면 눈금 값도 바뀝니다"
+          onClick={() => onFormat({ axisValues: (draft ?? selected)?.axisValues !== true })}
+        >
+          축 값
+        </button>
+      )}
+      {!draft && selected?.canHide && (
+        <button
+          aria-pressed={selected.dots}
+          title="선택한 점 표시"
+          aria-label="선택한 점 표시"
+          onClick={() => onFormat({ dots: selected.dots !== true })}
+        >
+          <CircleDot />
+          <span>점</span>
+        </button>
+      )}
+    </div>
+  )
   const bar = (
     <div
       className="float plot-ink"
@@ -308,15 +418,18 @@ export function usePlotInk({
       onWheel={(e) => e.stopPropagation()}
     >
       {!draft ? (
-        <div className="plot-ink-row">
-          <b>그래프에 추가</b>
-          {choices}
-          <i />
-          <button title="좌표 붙여넣기" aria-label="좌표 붙여넣기" onClick={() => begin('line', '')}>
-            <ClipboardPaste />
-            <span>좌표 붙여넣기</span>
-          </button>
-        </div>
+        <>
+          <div className="plot-ink-row">
+            <b>그래프에 추가</b>
+            {choices}
+            <i />
+            <button title="좌표 붙여넣기" aria-label="좌표 붙여넣기" onClick={() => begin('line', '')}>
+              <ClipboardPaste />
+              <span>좌표 붙여넣기</span>
+            </button>
+          </div>
+          {formatting}
+        </>
       ) : table !== undefined ? (
         <>
           <div className="plot-ink-row">
@@ -340,6 +453,7 @@ export function usePlotInk({
             {toggles}
             {done}
           </div>
+          {formatting}
         </>
       ) : (
         <>
@@ -359,6 +473,7 @@ export function usePlotInk({
             {cancel}
             {done}
           </div>
+          {formatting}
           <small>좌표를 클릭 · Shift 수평/수직 · Ctrl/⌘ 자유 배치 · 더블클릭 또는 Enter로 추가</small>
         </>
       )}

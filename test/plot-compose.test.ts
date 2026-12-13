@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {assertFigureSchema, compileFigure} from "../src/index.js";
 import {axesDraft, addPlotSeries, chartDefaults, plotKnots, plotSnap, readCoordinates} from "../src/plot-compose.js";
+import {selectedPlotPoints, pointName} from "../src/plot-points.js";
 import {signalAxes} from "../src/signal-scales.js";
 import {signalLayout} from "../src/signal-geometry.js";
 import {appendSample, removeSignalPart, sampleSheet} from "../src/signal-edit.js";
@@ -93,4 +94,74 @@ test("single plotted points can be rendered, extended in the sheet and removed a
   assert.deepEqual(removeSignalPart(mark, part), m);
   assert.equal(m.series.length, 0);
   assert.throws(() => validate({...mark, series: [{...s, markersOnly: false}]}));
+});
+
+test("live point and projection captions keep their templates when the coordinate changes", () => {
+  const m = axesDraft("plotAxes", 25, 25, 400, 180, 20, 1.08, {
+    ...chartDefaults,
+    axisTitles: false,
+    showZero: false,
+    ticks: false,
+  });
+  assert.equal(m.xAxis.title, undefined);
+  assert.equal(m.origin, undefined);
+  assert.deepEqual(m.yAxis.ticks, []);
+  const {mark} = addPlotSeries(
+    m,
+    [
+      {x: 8, y: 3},
+      {x: 5.2, y: 8},
+      {x: 5, y: 7.5},
+    ],
+    "points",
+    {...ink, names: "coords", xGuide: true, yGuide: true, axisValues: true},
+  );
+  validate(mark);
+  const [k] = (mark.series[0] as SampleTrace).knots;
+  k.y = 5;
+  const {point, knot, footX, footY} = signalLayout(mark).traces[0].points[0];
+  assert.equal(knot.label?.text, "(8, 5)");
+  assert.equal(knot.yGuide?.label?.text, "5");
+  assert.equal(k.label?.text, "({x}, {y})");
+  assert.equal(k.yGuide?.label?.text, "{y}");
+  assert.equal(point.y, footY.y);
+  assert.equal(point.x, footX.x);
+  assert.equal(pointName("letters", 26, k), "AA");
+  assert.equal(pointName("korean", 2, k), "(다)");
+});
+test("changing a point selection honors manual labels, guide offsets and unselected series", () => {
+  const m = axesDraft("plotAxes", 0, 0, 400, 210, 20, 1);
+  const {mark} = addPlotSeries(
+    m,
+    [
+      {x: 1, y: 4},
+      {x: 5, y: 9},
+      {x: 7, y: 3},
+    ],
+    "smooth",
+    {...ink, names: "letters", yGuide: true},
+  );
+  const [a, b, c] = (mark.series[0] as SampleTrace).knots;
+  a.label!.dx = 44;
+  b.xGuide = {label: {text: "*t*"}, dash: [9, 3], to: 4};
+  const selection = selectedPlotPoints(mark, ["knots:S1:1", "knots:S1:0"])!;
+  assert.equal(selection.count, 2);
+  assert.equal(selection.xGuide, "mixed");
+  const updated = selection.apply({xGuide: true, axisValues: true, names: "korean", dots: true});
+  const qs = (updated.series[0] as SampleTrace).knots;
+  assert.equal(qs[0].label?.dx, 44);
+  assert.equal(qs[1].label?.text, "(나)");
+  assert.deepEqual(qs[1].xGuide, b.xGuide);
+  assert.equal(qs[0].yGuide?.label?.text, "{y}");
+  assert.equal(qs[0].dot, 3);
+  assert.equal(qs[2], c);
+  assert.equal(a.xGuide, undefined);
+  assert.equal(a.label!.text, "A");
+  const group = selectedPlotPoints(updated, ["series:S1"])!;
+  assert.equal(group.dots, "mixed");
+  const result = group.apply({axisValues: false, names: "none"});
+  assert.equal((result.series[0] as SampleTrace).knots[0].xGuide?.label, undefined);
+  assert.equal((result.series[0] as SampleTrace).knots[1].xGuide?.label?.text, "*t*");
+  assert.equal(selectedPlotPoints(mark, ["knots:S1:2", "xAxis"]), undefined);
+  validate(result);
 });

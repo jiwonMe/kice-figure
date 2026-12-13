@@ -370,6 +370,61 @@ async function horizontalRig(ctx, second) {
   assert.equal(result[0].bodies.length, second ? 6 : 3);
 }
 export default {
+  async scatterFromBlank(ctx) {
+    const id = "2024-CSAT-chem1-Q15-F01";
+    const {tool, clickAt, button, point, numbers, stroke, finish} = await board(ctx, id, 555, 375);
+    const {page, wait, h, drag} = ctx;
+    await tool("g");
+    for (const name of ["눈금과 숫자", "축 제목", "원점 표기"]) await page.getByRole("checkbox", {name}).click();
+    await numbers("글자 크기", 26.7);
+    await numbers("선 굵기", 1.08);
+    await stroke(145.14, 27.5, 527.9, 284.18);
+    await button("점 찍기").click();
+    await page.locator(".plot-ink select").selectOption("letters");
+    await button("X축 투영선").click();
+    await button("Y축 투영선").click();
+    for (const p of [
+      [481, 154.1],
+      [357, 74.75],
+      [351, 89.45],
+      [182, 254.95],
+    ])
+      await clickAt(...p);
+    await tool("Enter");
+    await wait(180);
+    await numbers("점 반지름", 4.42);
+    const z = point(1, 1)[0] - point(0, 0)[0];
+    await drag(h("S1 3번 표기", ".part-outline"), -29.5 * z, 2.5 * z);
+    await drag(h("S1 2번 표기", ".part-outline"), 1.7 * z, -0.45 * z);
+    await drag(h("S1 4번 표기", ".part-outline"), 0.4 * z, -0.5 * z);
+    await ctx.shot("chem-scatter");
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    for (const [x, y, text, size] of [
+      [511.25, 303.95, "*E*_2", 29.1],
+      [336, 346.6, "(가)", 33.1],
+    ]) {
+      await tool("m");
+      await numbers("글자 크기", size);
+      await clickAt(x, y);
+      await edit.fill(text);
+      await edit.press("Enter");
+      await wait(160);
+    }
+    await button("텍스트와 수식 도구").click();
+    await page.getByRole("menuitem", {name: "텍스트 상자"}).click();
+    await numbers("글자 크기", 29.6);
+    await numbers("선 굵기", 0.85);
+    await stroke(8.8, 30, 133.55, 72.2);
+    await edit.fill("㉠");
+    await edit.press("Enter");
+    await wait(195);
+    const [m] = await finish();
+    assert.deepEqual(
+      m.series[0].knots.map((k) => k.label.text),
+      ["A", "B", "C", "D"],
+    );
+    assert(m.series[0].knots.every((k) => k.xGuide && k.yGuide));
+  },
   async pulleyA(ctx) {
     await horizontalRig(ctx, false);
   },

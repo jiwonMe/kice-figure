@@ -101,7 +101,7 @@
             {"at": 30, "label": {"text": "30", "dx": 0, "dy": -15.14, "fontSize": 28.933}, "length": 8.1, "side": "negative"},
             {"at": 40, "label": {"text": "40", "dx": 0, "dy": -15.14, "fontSize": 28.933}, "length": 0, "side": "negative"}
           ],
-          "title": {"text": "해안선으로부터의 거리(km)", "dx": -189.1, "dy": -45.59, "fontSize": 24.916, "mathSize": 26.75},
+          "title": {"text": "해안선으로부터의 거리(km)", "dx": -189.1, "dy": -45.59, "fontSize": 24.916},
           "tickWidth": 1.09,
           "farSide": true,
           "id": "거리",

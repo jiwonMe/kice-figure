@@ -14,7 +14,7 @@ export interface OffsetLabel {
   align?: "left" | "center" | "right";
   font?: string;
   fill?: string;
-  /** Size of a trailing formula or a number followed by a unit, e.g. 음원 A or 1800년. */
+  /** Size of a formula, parenthesized unit or quantity in a Korean label. */
   mathSize?: number;
   leading?: number;
   /** Optional height of empty lines, e.g. separation between vertical words. */
@@ -42,7 +42,24 @@ function parts(line: string, fs: number, mathSize?: number) {
       prefix: true,
     };
   }
-  const parenthetical = /^(\p{Script=Hangul}+)(\([^)]+\))$/u.exec(line);
+  // A single editable caption can have a formula and unit around the words.
+  const titled = /^([^\p{Script=Hangul}]+?)(\p{Script=Hangul}+(?:\s+\p{Script=Hangul}+)*)(\([^)]+\))$/u.exec(line);
+  if (titled) {
+    const left = printLabelWidth(titled[1], mathSize),
+      right = printLabelWidth(titled[2], fs),
+      close = printLabelWidth(titled[3], mathSize);
+    return {
+      body: titled[1],
+      symbol: titled[2],
+      left,
+      right,
+      close,
+      suffix: titled[3],
+      width: left + right + close,
+      prefix: true,
+    };
+  }
+  const parenthetical = /^(\p{Script=Hangul}+(?:\s+\p{Script=Hangul}+)*)(\([^)]+\))$/u.exec(line);
   if (parenthetical) {
     const left = printLabelWidth(parenthetical[1], fs),
       right = printLabelWidth(parenthetical[2], mathSize);
@@ -146,7 +163,7 @@ export function offsetLabel(
     if (!run) return draw(line, cx, cy, size);
     if (run.body) draw(run.body, cx - (run.width - run.left) / 2, cy, run.prefix ? text.mathSize! : size);
     draw(run.symbol, cx + (run.width - run.right) / 2 - (run.close ?? 0), cy, run.prefix ? size : text.mathSize!);
-    if (run.close) draw(")", cx + (run.width - run.close) / 2, cy, text.mathSize!);
+    if (run.close) draw(run.suffix ?? ")", cx + (run.width - run.close) / 2, cy, text.mathSize!);
   });
   bindText(p.marks, start, text, "text", "block");
 }

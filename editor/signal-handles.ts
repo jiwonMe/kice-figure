@@ -303,7 +303,10 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
           },
         })
         if (k.label)
-          labels.push(offsetGrip(k.label, point, fs, [...a, 'label'], id, name + '번 표기', 0, -fs * 0.74))
+          labels.push({
+            ...offsetGrip(k.label, point, fs, [...a, 'label'], id, name + '번 표기', 0, -fs * 0.74),
+            showFor: undefined,
+          })
         for (const key of ['xGuide', 'yGuide'] as const) {
           const g = k[key]
           if (!g) continue

@@ -1,7 +1,12 @@
+import { pointNames, type PointNames } from '../src/plot-points'
 import { Numeric } from './PropertyControls'
 import { PaintField } from './PaintField'
 import { useState } from 'react'
 import {
+  MoveDown,
+  MoveLeft,
+  Type,
+  CircleDot,
   AlignStartVertical,
   AlignCenterVertical,
   AlignEndVertical,
@@ -146,6 +151,36 @@ export function SelectionMenu({
           <>
             {item('parent', ChevronLeft, '도판 전체 선택', 'Esc')}
             {parts.at(-1)?.kind && item('sameKind', ListPlus, '같은 종류의 요소 선택')}
+            {t.plotPoints && (
+              <>
+                <DropdownMenuSub>
+                  <DropdownMenuSubTrigger>
+                    <Type />점 이름
+                  </DropdownMenuSubTrigger>
+                  <DropdownMenuSubContent className="selection-menu">
+                    {Object.entries(pointNames).map(([key, label]) => (
+                      <DropdownMenuItem key={key} onSelect={() => t.formatPoints({ names: key as PointNames })}>
+                        {label}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuSubContent>
+                </DropdownMenuSub>
+                {t.plotPoints.canHide && (
+                  <DropdownMenuItem onSelect={() => t.formatPoints({ dots: t.plotPoints?.dots !== true })}>
+                    <CircleDot />
+                    {t.plotPoints.dots === true ? '점 숨기기' : '점 표시'}
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuItem onSelect={() => t.formatPoints({ xGuide: t.plotPoints?.xGuide !== true })}>
+                  <MoveDown />
+                  {t.plotPoints.xGuide === true ? 'X축 투영선 제거' : 'X축 투영선 추가'}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => t.formatPoints({ yGuide: t.plotPoints?.yGuide !== true })}>
+                  <MoveLeft />
+                  {t.plotPoints.yGuide === true ? 'Y축 투영선 제거' : 'Y축 투영선 추가'}
+                </DropdownMenuItem>
+              </>
+            )}
             {t.canConnect && item('connect', ArrowRight, '선택한 두 도형 연결', mod + 'Enter')}
             {t.canReverse && item('reverse', ArrowLeftRight, '연결 방향 반전')}
             {t.canCopyParts && item('partDuplicate', CopyPlus, t.flowNodes ? '도형 복제' : '주석 복제', mod + 'D')}

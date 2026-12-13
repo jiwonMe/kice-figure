@@ -1,0 +1,78 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 408, "height": 357},
+  "description": "2026-CSAT-chem2-Q06-F02 · 산점도·좌표 표지 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 137.52,
+      "y": 246.83,
+      "xAxis": {
+        "max": 258.83,
+        "unit": 1,
+        "min": 0,
+        "strokeWidth": 1.08,
+        "ticks": [
+          {"at": 94.1, "label": {"text": "+15", "dx": -7.04, "dy": 17.44, "fontSize": 29.19}, "length": 8.7, "side": "positive"},
+          {
+            "at": 211.32,
+            "label": {"text": "+20", "dx": -7.04, "dy": 17.44, "fontSize": 30.024},
+            "length": 8.7,
+            "side": "positive"
+          }
+        ],
+        "title": {"text": "온도 변화(℃)", "dx": -73.55, "dy": 45.5, "fontSize": 24.892, "mathSize": 25.4}
+      },
+      "yAxis": {
+        "max": 236.49,
+        "unit": 1,
+        "min": 0,
+        "strokeWidth": 1.08,
+        "ticks": [
+          {"at": 39.23, "label": {"text": "+50", "dx": -27.8, "dy": 0.5, "fontSize": 29.468}, "length": 8.32, "side": "positive"},
+          {"at": 136.42, "label": {"text": "+100", "dx": -35, "dy": -0.5, "fontSize": 30.024}, "length": 8.32, "side": "positive"}
+        ],
+        "title": {"text": "증기 압력\n변화", "dx": -57.8, "dy": 26.17, "fontSize": 24.656, "leading": 28.44}
+      },
+      "series": [
+        {
+          "id": "물질",
+          "kind": "curve",
+          "knots": [
+            {
+              "x": 44.02,
+              "y": 163.71,
+              "label": {"text": "A", "dx": 15.71, "dy": -16.25, "fontSize": 28.76},
+              "xGuide": {"fromAxis": true, "dash": [4.42,3.13], "strokeWidth": 0.95}
+            },
+            {
+              "x": 211.32,
+              "y": 163.71,
+              "label": {"text": "B", "dx": 14.64, "dy": -16.43, "fontSize": 28.76},
+              "xGuide": {"fromAxis": true, "dash": [4.42,3.13], "strokeWidth": 0.95},
+              "yGuide": {"fromAxis": true, "dash": [4.42,3.13], "strokeWidth": 0.95}
+            },
+            {
+              "x": 211.32,
+              "y": 35.41,
+              "label": {"text": "C", "dx": 13.69, "dy": -16.36, "fontSize": 27.163},
+              "yGuide": {"fromAxis": true, "dash": [4.42,3.13], "strokeWidth": 0.95}
+            }
+          ],
+          "strokeWidth": 2.36,
+          "dot": 4.34,
+          "markersOnly": true
+        }
+      ],
+      "frame": false,
+      "annotations": [
+        {"x": -57.8, "y": -167.31, "text": "(mmHg)", "fontSize": 30.44},
+        {"x": 129.88, "y": 82.87, "text": "(나)", "fontSize": 31}
+      ],
+      "fontSize": 26.63,
+      "strokeWidth": 2.42
+    }
+  ]
+}

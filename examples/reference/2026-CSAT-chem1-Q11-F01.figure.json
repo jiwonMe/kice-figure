@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 444, "height": 330},
+  "description": "2026-CSAT-chem1-Q11-F01 · 두 변수의 함수·관계 곡선 · 그래프의 눈금이 없는 구간은 도판 위의 상대 위치로 표시",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "x": 115.9,
+      "y": 253.4,
+      "xAxis": {
+        "max": 315,
+        "unit": 1,
+        "min": 0,
+        "strokeWidth": 1.08,
+        "title": {"text": "A (*aq*)의 부피(mL)", "dx": -102.4, "dy": 51.3, "fontSize": 25.326, "mathSize": 29.5}
+      },
+      "yAxis": {
+        "max": 241.1,
+        "unit": 1,
+        "min": 0,
+        "strokeWidth": 1.08,
+        "title": {"text": "몰 농도", "dx": -71, "dy": 10, "fontSize": 22.455}
+      },
+      "series": [
+        {
+          "id": "혼합 용액",
+          "kind": "curve",
+          "knots": [
+            {
+              "x": 48.22,
+              "y": 41.89,
+              "out": {"x": 5.626667, "y": 13.700637},
+              "xGuide": {
+                "fromAxis": true,
+                "dash": [4.91,3.33],
+                "strokeWidth": 0.95,
+                "label": {"text": "20", "dx": 0, "dy": 17.25, "fontSize": 28.76}
+              },
+              "yGuide": {
+                "fromAxis": true,
+                "dash": [4.91,3.33],
+                "strokeWidth": 0.95,
+                "label": {"text": "0.1", "dx": -22.85, "dy": -1.35, "fontSize": 28.228}
+              }
+            },
+            {"x": 65.1, "y": 80.3, "in": {"x": -5.626667, "y": -10.71587}, "out": {"x": 6.666667, "y": 12.696528}, "smooth": true},
+            {"x": 85.1, "y": 113.05, "in": {"x": -6.666667, "y": -9.589421}, "out": {"x": 7.233333, "y": 10.404521}, "smooth": true},
+            {
+              "x": 106.8,
+              "y": 140.88,
+              "in": {"x": -7.233333, "y": -7.984572},
+              "out": {"x": 9.433333, "y": 10.413059},
+              "smooth": true,
+              "xGuide": {
+                "fromAxis": true,
+                "dash": [4.91,3.33],
+                "strokeWidth": 0.95,
+                "label": {"text": "30", "dx": 0, "dy": 17.25, "fontSize": 28.76}
+              }
+            },
+            {"x": 135.1, "y": 168.3, "in": {"x": -9.433333, "y": -7.82776}, "out": {"x": 10.083333, "y": 8.367128}, "smooth": true},
+            {
+              "x": 165.35,
+              "y": 190.25,
+              "in": {"x": -10.083333, "y": -4.989215},
+              "out": {"x": 9.25, "y": -4.530509},
+              "xGuide": {
+                "fromAxis": true,
+                "dash": [4.91,3.33],
+                "strokeWidth": 0.95,
+                "label": {"text": "40", "dx": 0, "dy": 17.25, "fontSize": 28.76}
+              },
+              "yGuide": {
+                "fromAxis": true,
+                "dash": [4.91,3.33],
+                "strokeWidth": 0.95,
+                "label": {"text": "5*a*", "dx": -18.16, "dy": -0.35, "fontSize": 28.76}
+              }
+            },
+            {"x": 193.1, "y": 174.8, "in": {"x": -9.25, "y": 4.576159}, "out": {"x": 13.666667, "y": -6.761172}, "smooth": true},
+            {
+              "x": 234.1,
+              "y": 156.55,
+              "in": {"x": -13.666667, "y": 5.124356},
+              "out": {"x": 16.126667, "y": -6.04674},
+              "smooth": true
+            },
+            {
+              "x": 282.48,
+              "y": 140.88,
+              "in": {"x": -16.126667, "y": 1.897605},
+              "xGuide": {
+                "fromAxis": true,
+                "dash": [4.91,3.33],
+                "strokeWidth": 0.95,
+                "label": {"text": "60", "dx": 0, "dy": 17.25, "fontSize": 28.76}
+              },
+              "yGuide": {
+                "fromAxis": true,
+                "dash": [4.91,3.33],
+                "strokeWidth": 0.95,
+                "label": {"text": "4*a*", "dx": -18.16, "dy": 0.65, "fontSize": 28.76}
+              }
+            }
+          ],
+          "strokeWidth": 2.49
+        }
+      ],
+      "frame": false,
+      "annotations": [{"x": -71.6, "y": -202.75, "text": "(M)", "fontSize": 29.88}],
+      "fontSize": 26.63,
+      "strokeWidth": 2.42
+    }
+  ]
+}

@@ -175,3 +175,32 @@
   .column-ink .plot-ink-row button span { display: none; }
   .column-ink .plot-ink-row { flex-wrap: wrap; }
 }
+
+.plot-ink[data-slot="plot-ink"] {
+  width: max-content;
+}
+.plot-ink[data-slot="plot-ink"][data-paste] {
+  width: 428px;
+}
+.plot-ink[data-slot="plot-ink"] .plot-ink-row {
+  flex-wrap: wrap;
+}
+.plot-style {
+  border-top: 1px solid #ffffff1f;
+  margin-top: 4px;
+  padding-top: 4px;
+  gap: 4px;
+}
+.plot-style select {
+  padding: 3px 5px;
+  border: 1px solid #ffffff20;
+  border-radius: 6px;
+  font: inherit;
+  color: #fff;
+  background-color: #444;
+  max-width: 116px;
+}
+.plot-style button[aria-pressed="mixed"] {
+  box-shadow: inset 0 0 0 1px #68c2ff90;
+  color: #68c2ff;
+}

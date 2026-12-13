@@ -1,3 +1,4 @@
+import {printSignalPoint} from "./signal-values.js";
 import {signalAxes} from "./signal-scales.js";
 import {cubicSegment, curvePath, type CurveKnot} from "./cubic.js";
 import {checkGrid} from "./diagram-grid.js";
@@ -53,7 +54,7 @@ export function signalLayout(m: SignalPlotMark) {
     }
     const branches = groups.map((points) => ({d: curvePath(points), points}));
     const points = (series.kind === "wave" ? wave!.probes : raw).map((k) => ({
-      knot: k,
+      knot: printSignalPoint(k),
       point: map(k),
       footX: project(k.x, k.xGuide?.to ?? y0),
       footY: project(k.yGuide?.to ?? x0, k.y),

@@ -39,6 +39,8 @@ export function DrawingInspector({
       | 'repeat'
       | 'grid'
       | 'ticks'
+      | 'axisTitles'
+      | 'showZero'
       | 'numbers'
       | 'columnsStack'
       | 'columnsHorizontal'
@@ -132,6 +134,8 @@ export function DrawingInspector({
             )}
             {toggle('ticks', '눈금과 숫자')}
             {toggle('grid', '격자선')}
+            {!columns && toggle('axisTitles', '축 제목')}
+            {!columns && toggle('showZero', '원점 표기')}
             {(style.ticks || style.grid) && (
               <Numeric
                 name="눈금 구간 수"

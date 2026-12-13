@@ -40301,6 +40301,9 @@
                                 "exclusiveMinimum": 0
                               },
                               "minItems": 1
+                            },
+                            "fromAxis": {
+                              "type": "boolean"
                             }
                           }
                         },
@@ -40404,6 +40407,9 @@
                                 "exclusiveMinimum": 0
                               },
                               "minItems": 1
+                            },
+                            "fromAxis": {
+                              "type": "boolean"
                             }
                           }
                         },
@@ -40808,6 +40814,9 @@
                                 "exclusiveMinimum": 0
                               },
                               "minItems": 1
+                            },
+                            "fromAxis": {
+                              "type": "boolean"
                             }
                           }
                         },
@@ -40911,6 +40920,9 @@
                                 "exclusiveMinimum": 0
                               },
                               "minItems": 1
+                            },
+                            "fromAxis": {
+                              "type": "boolean"
                             }
                           }
                         },
@@ -41308,6 +41320,9 @@
                                 "exclusiveMinimum": 0
                               },
                               "minItems": 1
+                            },
+                            "fromAxis": {
+                              "type": "boolean"
                             }
                           }
                         },
@@ -41411,6 +41426,9 @@
                                 "exclusiveMinimum": 0
                               },
                               "minItems": 1
+                            },
+                            "fromAxis": {
+                              "type": "boolean"
                             }
                           }
                         }

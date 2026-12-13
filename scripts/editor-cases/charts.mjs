@@ -1,6 +1,68 @@
 import assert from "node:assert/strict";
 
 export default {
+  async scatterInk({page, wait, shot, get, h, drag, tap}) {
+    const b = await page.locator(".drawing>svg").boundingBox(),
+      key = (k) => page.keyboard.press(k);
+    const at = (x, y, opts) => page.mouse.click(b.x + 80 + x * 40, b.y + 305 - y * 24, opts);
+    const button = (name) => page.locator(".plot-ink").getByRole("button", {name, exact: true});
+    await key("g");
+    for (const name of ["눈금과 숫자", "축 제목", "원점 표기"]) await page.getByRole("checkbox", {name}).click();
+    await page.mouse.move(b.x + 80, b.y + 65);
+    await page.mouse.down();
+    await page.mouse.move(b.x + 480, b.y + 305, {steps: 7});
+    await page.mouse.up();
+    await wait(200);
+    await button("점 찍기").click();
+    await page.locator(".plot-ink select").selectOption("letters");
+    await button("X축 투영선").click();
+    await button("Y축 투영선").click();
+    await at(2, 3);
+    await at(5, 7);
+    await at(8, 4);
+    await shot("series-names");
+    await key("Enter");
+    await wait(180);
+    const m = await get();
+    assert.equal(m.origin, undefined);
+    assert.equal(m.yAxis.title, undefined);
+    assert.deepEqual(
+      m.series[0].knots.map((k) => k.label.text),
+      ["A", "B", "C"],
+    );
+    await tap(h("S1 1번 점"));
+    await page.keyboard.down("Shift");
+    await tap(h("S1 2번 점"));
+    await page.keyboard.up("Shift");
+    await page.locator(".plot-ink").getByText("2점 선택").waitFor();
+    await shot("series-multi");
+    await at(2, 3, {button: "right"});
+    await page.getByRole("menuitem", {name: "X축 투영선 제거"}).click();
+    await wait(140);
+    const knots = async () => (await get()).series[0].knots;
+    assert.deepEqual(
+      (await knots()).map((p) => !!p.xGuide),
+      [false, false, true],
+    );
+    await button("축에 좌표 표시").click();
+    await page.locator(".plot-ink select").selectOption("coords");
+    await wait(200);
+    assert.deepEqual(
+      (await knots()).map((p) => p.yGuide.label?.text),
+      ["{y}", "{y}", undefined],
+    );
+    await tap(h("S1 1번 점"));
+    await drag(h("S1 1번 점"), 18, -24);
+    const [p] = await knots();
+    assert(p.y > 3);
+    const value = Number(p.y.toPrecision(5));
+    await page
+      .locator(".drawing text[data-label-index]")
+      .filter({hasText: new RegExp("^" + value + "$")})
+      .first()
+      .waitFor();
+    await shot("series-values");
+  },
   async columns({page, wait, shot, h, get, drag, pick, tap}) {
     const b = await page.locator(".drawing>svg").boundingBox(),
       key = (k) => page.keyboard.press(k);
