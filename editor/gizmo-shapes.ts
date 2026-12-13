@@ -248,6 +248,13 @@ export type WindShape =
  | {kind:'windSpeed';angle:number;count:number;value:number;divisions:number}
  | {kind:'windSite';radius:number;dx:number;dy:number}
  | {kind:'windScale';length:number;scale:number;tip:boolean}
+export type PrimitiveShape =
+ | {kind:'resizeSide';sx:number;sy:number;w:number;h:number;page?:boolean}
+ | {kind:'lineEnd';dx:number;dy:number;angle:number;length:number}
+ | {kind:'fillet';radius:number;offset:number}
+ | {kind:'fontScale';size:number}
+ | {kind:'symbolRadius';rx:number;ry:number;value:number;circle:boolean}
+
 export type ChromosomeShape =
  | {kind:'centromere';d:string;x:number;y:number;radius:number;half:number;angle:number}
  | {kind:'armTip';d:string;x:number;y:number;length:number;radius:number;angle:number}
@@ -297,6 +304,7 @@ export type GizmoShape =
   | GlassShape
   | StepShape
   | WindShape
+  | PrimitiveShape
   | ChromosomeShape
   | NerveShape
   | PendulumShape

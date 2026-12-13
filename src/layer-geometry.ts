@@ -179,3 +179,38 @@ export function edgeDistances(a: LayerBox, b: LayerBox): EdgeDistance[] {
   }
   return result;
 }
+
+/** Gaps are defined by neighbouring edges, independently of paint order and item size. */
+export function spacingLayout(boxes: LayerBox[]) {
+  if (boxes.length < 2) return;
+  for (const vertical of [false, true]) {
+    const key = vertical ? "y" : "x",
+      size = vertical ? "h" : "w";
+    const cross = vertical ? "x" : "y",
+      span = vertical ? "w" : "h";
+    const lo = Math.max(...boxes.map((b) => b[cross])),
+      hi = Math.min(...boxes.map((b) => b[cross] + b[span]));
+    if (hi < lo - 0.01) continue;
+    const order = boxes.map((_, i) => i).sort((i, j) => boxes[i][key] - boxes[j][key]);
+    const gaps = order.slice(1).map((index, i) => {
+      const prev = boxes[order[i]],
+        start = prev[key] + prev[size],
+        width = boxes[index][key] - start;
+      return {start, width: round(width), at: (lo + hi) / 2};
+    });
+    if (gaps.some((q) => q.width < -0.01) || (!gaps.some((q) => q.width > 0.01) && hi - lo < 0.01)) continue;
+    const gap = gaps[0].width;
+    const uniform = gaps.every((g) => Math.abs(g.width - gap) < 0.02);
+    function offsets(value: number) {
+      const deltas = boxes.map(() => ({x: 0, y: 0}));
+      let dx = 0;
+      gaps.forEach(({width}, i) => {
+        dx += value - width;
+        deltas[order[i + 1]][key] = round(dx);
+      });
+      return deltas;
+    }
+    return {vertical, order, gap, uniform, gaps, offsets};
+  }
+}
+export type SpacingLayout = NonNullable<ReturnType<typeof spacingLayout>>;

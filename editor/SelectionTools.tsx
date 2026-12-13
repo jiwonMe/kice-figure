@@ -1,3 +1,4 @@
+import { Numeric } from './PropertyControls'
 import { PaintField } from './PaintField'
 import { useState } from 'react'
 import {
@@ -312,6 +313,22 @@ export function MultiInspector({
               </button>
             ))}
           </div>
+          {t.spacing && (
+            <div className="gap-input">
+              {t.spacing.uniform ? (
+                <Numeric
+                  name={t.spacing.vertical ? '세로 간격' : '가로 간격'}
+                  value={t.spacing.gap}
+                  change={t.setGap}
+                  bounds={[0, 2000, 0.5]}
+                />
+              ) : (
+                <button onClick={() => t.align(t.spacing!.vertical ? 'distributeY' : 'distributeX')}>
+                  간격 균등하게 맞추기
+                </button>
+              )}
+            </div>
+          )}
           <p>{t.canMove ? '방향키로 이동 · Shift로 10씩 이동' : '위치가 데이터에 연결된 레이어가 있습니다.'}</p>
         </section>
         {!inside && (
@@ -380,7 +397,7 @@ export function MultiInspector({
             <br />
             레이어 목록에서 Shift로 범위 선택
             <br />
-            {mod}클릭으로 그룹 내부 선택
+            {t.inside ? mod + '드래그로 같은 종류의 요소 선택' : mod + '클릭으로 그룹 내부 선택'}
           </p>
         </section>
       </div>

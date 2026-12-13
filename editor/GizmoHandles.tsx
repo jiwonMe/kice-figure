@@ -16,6 +16,7 @@ import {NaturalGrip} from './NaturalGrip'
 import {GlassGrip} from './GlassGrip'
 import {StepGrip} from './StepGrip'
 import {WindGrip} from './WindGrip'
+import {PrimitiveGrip} from './PrimitiveGrip'
 import {ChromosomeGrip} from './ChromosomeGrip'
 import {NerveGrip} from './NerveGrip'
 import {PendulumGrip} from './PendulumGrip'
@@ -224,6 +225,11 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'windSpeed':
     case 'windSite':
     case 'windScale':return <WindGrip {...{shape,z}}/>
+    case 'resizeSide':
+    case 'lineEnd':
+    case 'fillet':
+    case 'fontScale':
+    case 'symbolRadius':return <PrimitiveGrip {...{shape,z}}/>
     case 'centromere':
     case 'armTip':
     case 'armBend':
@@ -644,6 +650,11 @@ function hint(shape:GizmoShape, label:string) {
     case 'windSpeed':return label+' · 긴 깃 '+Math.floor(shape.count/shape.divisions)+'개 · 짧은 깃 '+shape.count%shape.divisions+'개'
     case 'windSite':return label+' · 격자 기준 위치 보정'
     case 'windScale':return label+(shape.tip?' · 모든 화살표의 배율':' · 위치')
+    case 'resizeSide':return label+(shape.page?' · Shift 비율 고정':' · Shift 비율 고정 · Alt 중심 기준')
+    case 'lineEnd':return label+' · Shift 45° 단위'
+    case 'fillet':return label+' · 안쪽으로 드래그'
+    case 'fontScale':return label+' · Shift 정수 단위'
+    case 'symbolRadius':return label+' · 중심에서 크기 변경'
     case 'centromere':return label+' · 이동하거나 클릭해서 편집'
     case 'armTip':return label+' · Shift로 15°씩 조절'
     case 'armBend':return label+' · 양쪽으로 끌어서 휘기'
@@ -864,6 +875,11 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'windSpeed':return formatSize(s.value)
     case 'windSite':return 'X '+formatSize(s.dx)+'   Y '+formatSize(s.dy)
     case 'windScale':return s.tip?'× '+formatSize(s.scale):xy
+    case 'resizeSide':return formatSize(s.w)+' × '+formatSize(s.h)
+    case 'lineEnd':return formatSize(s.length)+' · '+formatSize(s.angle)+'°'
+    case 'fillet':return 'R '+formatSize(s.radius)
+    case 'fontScale':return formatSize(s.size)
+    case 'symbolRadius':return formatSize(2*s.rx)+' × '+formatSize(2*s.ry)
     case 'cellCorner':return formatSize(s.value*100)+'%'
     case 'spindlePole':
     case 'centromere':return 'X '+formatSize(h.x)+'  Y '+formatSize(h.y)

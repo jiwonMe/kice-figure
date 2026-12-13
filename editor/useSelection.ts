@@ -1,6 +1,14 @@
 import { scienceHandles as grips } from './science-handles'
 import { useRef, useState, type MouseEvent } from 'react'
-import { alignLayers, layerMotion, type Alignment, type LayerBounds } from '../src/layer-geometry'
+import {
+  alignLayers,
+  layerMotion,
+  markTranslation,
+  spacingLayout,
+  type Alignment,
+  type LayerBox,
+  type LayerBounds,
+} from '../src/layer-geometry'
 import {
   canUngroup,
   editLayers,
@@ -14,6 +22,8 @@ import {
 import { markPath, node, parent, type Document, type Update } from './model'
 import {
   alignParts,
+  disjoint,
+  gripBox,
   canAlignParts,
   duplicateNotes,
   layerIds,
@@ -61,6 +71,8 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
   const [menu, open] = useState<MenuSite>()
   const copied = useRef<{ clip: ReturnType<typeof layerClipboard>; count: number } | undefined>(undefined)
   const bounds = useRef<LayerBounds>(new Map())
+  const [, readBounds] = useState<LayerBounds>()
+
   const ids = layerIds(state),
     parts = partIds(state)
   const multi = ids.length > 1 || parts.length > 1,
@@ -78,6 +90,26 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
   const canMove = inside ? handles.length === parts.length : !!layerMotion(doc, ids)
   const canAlign = inside ? canAlignParts(handles) : canMove && ids.length > 1 && !ids.some((id) => hidden.has(id))
 
+  const boxes = inside
+    ? handles.map(gripBox)
+    : ids.map((id) => bounds.current.get(id)).filter((b): b is LayerBox => !!b)
+  const spacing = canAlign && boxes.length === count ? spacingLayout(boxes) : undefined
+  function setGap(value: number, key?: string) {
+    if (!spacing || value < 0 || !Number.isFinite(value)) return
+    const shifts = spacing.offsets(value)
+    if (!shifts.some((q) => q.x || q.y)) return
+    try {
+      const edits = inside
+        ? disjoint(
+            doc,
+            handles.map((h, i) => h.drag(shifts[i].x, shifts[i].y)),
+          )
+        : ids.flatMap((id, i) => markTranslation(node(doc, id), markPath(id), true)!(shifts[i].x, shifts[i].y))
+      update(edits, key)
+    } catch (e) {
+      warn((e as Error).message)
+    }
+  }
   function context(e: MouseEvent, pick: Selection | undefined, under: string[] = [], editText?: () => void) {
     if (e.defaultPrevented) return
     e.preventDefault()
@@ -225,6 +257,9 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
     context,
     close: () => open(undefined),
     bounds,
+    readBounds,
+    spacing,
+    setGap,
     handles,
     align,
     nudge,

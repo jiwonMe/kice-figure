@@ -15,6 +15,7 @@ import {
   hiddenLayer,
 } from "../src/layer-selection.js";
 import {
+  spacingLayout,
   edgeDistances,
   insideMarquee,
   snapLayerMotion,
@@ -263,4 +264,28 @@ test("Alt measurement uses edge gaps, projects diagonal separations and measures
     edgeDistances(a, {x: 42, y: 50, w: 10, h: 6}).map((d) => d.guide),
     [50, 42],
   );
+});
+
+test("spacing grips keep the first item fixed with mixed sizes and reversed paint order", () => {
+  const boxes = [
+    {x: 58, y: 5, w: 4, h: 7},
+    {x: 0, y: 0, w: 20, h: 12},
+    {x: 30, y: 2, w: 18, h: 9},
+  ];
+  const row = spacingLayout(boxes)!;
+  assert.equal(row.gap, 10);
+  assert.equal(row.uniform, true);
+  assert.deepEqual(row.offsets(13.5), [
+    {x: 7, y: 0},
+    {x: 0, y: 0},
+    {x: 3.5, y: 0},
+  ]);
+  const column = spacingLayout(boxes.map(({x, y, w, h}, i) => ({x: y, y: x + (i ? 0 : 1), w: h, h: w})))!;
+  assert(column.vertical && !column.uniform);
+  assert.deepEqual(
+    column.offsets(4).map((q) => q.y),
+    [-13, 0, -6],
+  );
+  assert.equal(spacingLayout([boxes[0], boxes[0]]), undefined);
+  assert.equal(spacingLayout([boxes[1], {...boxes[0], y: 37}]), undefined);
 });

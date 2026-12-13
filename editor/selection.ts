@@ -66,6 +66,12 @@ export function gripBox(h: Handle): LayerBox {
   const s = h.visual
   const size = (w: number, b: number) => ({ x: h.x - w / 2, y: h.y - b / 2, w, h: b })
   switch (s?.kind) {
+    case 'fringeStrip':
+    case 'sliderBody':
+    case 'motionInterval':
+    case 'vessel':
+    case 'band':
+    case 'spectrumBand':
     case 'flowNode':
     case 'annotation':
       return size(s.width, s.height)
@@ -92,7 +98,7 @@ export function gripBox(h: Handle): LayerBox {
 // Two handles may edit different fields in the same record. Work against a
 // single immutable snapshot and merge the changed leaves instead of replacing
 // the record twice. Never partially apply incompatible constraints.
-function disjoint(doc: Document, groups: Change[][]): Change[] {
+export function disjoint(doc: Document, groups: Change[][]): Change[] {
   const result = new Map<string, Change>()
   const walk = (p: Path, a: unknown, b: unknown) => {
     if (a === b) return

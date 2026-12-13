@@ -1,3 +1,4 @@
+import { primitiveHandles } from './primitive-handles'
 import { markTranslation, unionBounds as union } from '../src/layer-geometry'
 import {
   at,
@@ -47,6 +48,7 @@ export type LinkDrop = (
 export type Handle = {
   linkDrop?: LinkDrop
   grab?: (dx: number, dy: number) => Drag
+  centerDrag?: Drag
   showFor?: string[]
   nudge?: Drag
   visual?: GizmoShape
@@ -361,6 +363,16 @@ export function gizmo(
       y = m.nodes.y ?? 'y'
     rows.forEach((r: RecordNode, i: number) => direct(r[x], r[y], [...data, i, x], [...data, i, y]))
   }
+  const controls = primitiveHandles(m, p, box, ox, oy, z)
+  if (controls)
+    return {
+      boxes:
+        m.type === 'rule' ||
+        (m.type === 'symbol' && (!m.encode?.update?.shape || m.encode.update.shape.value === 'circle'))
+          ? []
+          : boxes,
+      handles: controls,
+    }
   const phase = m.encode?.update ? 'update' : 'enter',
     enc = m.encode?.[phase]
   const channel = (k: string) => [...p, 'encode', phase, k, 'value']

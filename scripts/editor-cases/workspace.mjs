@@ -1,6 +1,123 @@
 import assert from "node:assert/strict";
 
 export default {
+  async gaps({page, insert, wait, shot, get, json, drag, tap, h}) {
+    await insert("flowDiagram");
+    const left = h("N3 도형 이동", ".part-outline"),
+      right = h("N4 도형 이동", ".part-outline");
+    await tap(left);
+    const b = await left.boundingBox(),
+      c = await right.boundingBox();
+    await page.keyboard.down("Control");
+    await page.mouse.move(b.x - 9, b.y - 8);
+    await page.mouse.down();
+    await page.mouse.move(c.x + c.width + 14, c.y + c.height + 10, {steps: 5});
+    await shot("nested-select");
+    await page.mouse.up();
+    await page.keyboard.up("Control");
+    await wait();
+    assert.equal(await page.locator(".selection-item").count(), 2);
+    const gap = page.locator(".gap-hit").first();
+    const old = await get();
+    await drag(gap, -25, 1);
+    const after = await get();
+    assert(after.nodes[3].x < old.nodes[3].x - 25);
+    assert.equal(after.nodes[2].x, old.nodes[2].x);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.deepEqual((await get()).nodes, old.nodes);
+    await shot("nested-gap");
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Delete");
+    await wait();
+    const board = await page.locator(".board").boundingBox();
+    for (const x of [50, 225, 400]) {
+      await page.keyboard.press("r");
+      await page.mouse.click(board.x + (x * board.width) / 660, board.y + 120);
+      await wait();
+    }
+    await page.keyboard.press("Control+a");
+    await wait();
+    assert.equal(await page.locator(".gap-hit").count(), 2);
+    const size = page.getByRole("spinbutton", {name: "가로 간격", exact: true});
+    await size.fill("50/2");
+    await size.press("Enter");
+    await wait();
+    const values = async () => (await json()).marks.map((m) => m.encode.update.x.value);
+    const xs = await values();
+    assert.deepEqual(
+      xs.map((x) => Math.round(x)),
+      [50, 155, 260],
+    );
+    const pos = await gap.boundingBox();
+    await page.mouse.move(pos.x + pos.width / 2, pos.y + pos.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(pos.x + 35, pos.y + 10);
+    await shot("gap-drag");
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    await wait();
+    assert.deepEqual(await values(), xs);
+    await drag(gap, 12, 0);
+    const spread = await values();
+    assert(spread[1] > xs[1] + 10);
+    assert(Math.abs(2 * spread[1] - spread[0] - spread[2]) < 0.01);
+  },
+  async primitives({page, wait, insert, drag, shot, json, h}) {
+    const board = page.locator(".board");
+    const art = await board.boundingBox();
+    const shape = async () => (await json()).marks.at(-1).encode.update;
+    const px = art.width / 660;
+    await page.keyboard.press("r");
+    await page.keyboard.down("Shift");
+    await page.keyboard.down("Alt");
+    const x = art.x + 145 * px,
+      y = art.y + 154 * px;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 53 * px, y + 23 * px, {steps: 7});
+    await page.mouse.up();
+    await page.keyboard.up("Alt");
+    await page.keyboard.up("Shift");
+    await wait();
+    const rect = await shape();
+    assert.equal(rect.width.value, rect.height.value);
+    assert(Math.abs(rect.x.value + rect.width.value / 2 - 145) < 1);
+    assert.equal(await page.locator("[data-gizmo=resizeSide]").count(), 8);
+    await page.keyboard.down("Alt");
+    await drag(h("오른쪽 크기"), 16, 0);
+    await page.keyboard.up("Alt");
+    const wide = await shape();
+    assert(wide.width.value > rect.width.value);
+    assert(Math.abs(wide.x.value + wide.width.value / 2 - 145) < 1);
+    await page.keyboard.down("Shift");
+    await drag(h("왼쪽 위 크기"), -21, -5);
+    await page.keyboard.up("Shift");
+    const scaled = await shape();
+    assert(Math.abs(scaled.width.value / scaled.height.value - wide.width.value / wide.height.value) < 0.001);
+    await drag(h("모서리 반경"), 11, 14);
+    assert((await shape()).cornerRadius.value > 9);
+    await shot("rect-handles");
+    await insert("rule");
+    await page.keyboard.down("Shift");
+    await drag(h("선 끝점"), -58, 65);
+    await page.keyboard.up("Shift");
+    const line = await shape();
+    assert(Math.abs(line.y2.value - line.y.value - (line.x2.value - line.x.value)) < 0.01);
+    await insert("circle");
+    const n = await shape();
+    await drag(h("기호 반지름"), 23, 0);
+    assert((await shape()).size.value > n.size.value);
+    await insert("text");
+    await page.keyboard.down("Shift");
+    await drag(h("글자 회전"), 30, 12);
+    await page.keyboard.up("Shift");
+    const text = await shape();
+    assert(text.angle.value !== 0 && text.angle.value % 15 === 0);
+    await drag(h("글자 크기"), 24, 18);
+    assert((await shape()).fontSize.value > text.fontSize.value);
+    await shot("type-handles");
+  },
   async attributes({page, insert, wait, shot, json, drag}) {
     await insert("rect");
     const width = page.getByRole("spinbutton", {name: "너비", exact: true});

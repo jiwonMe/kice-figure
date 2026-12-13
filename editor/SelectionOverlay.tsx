@@ -4,7 +4,7 @@ import { canUngroup, containsLayer, addLayer } from '../src/layer-selection'
 import { edgeDistances, insideMarquee, unionBounds, type LayerBox, type LayerBounds } from '../src/layer-geometry'
 import type { Handle } from './gizmo'
 import { Badge, formatSize } from './GripPrimitives'
-import { gripBox, resolveParts, type PartPick } from './selection'
+import { gripBox, pickHandle, resolveParts, type PartPick } from './selection'
 
 /** Read each rendered layer once, even when it lowered to several Vega marks. */
 export function layerBounds(doc: Document, svg: SVGSVGElement, z: number): LayerBounds {
@@ -66,7 +66,30 @@ export function pickLayer(doc: Document, picked: string, selected: string[], dee
   return picked
 }
 
-export type Marquee = { rect: LayerBox; ids: string[] }
+export type Marquee = { rect: LayerBox; ids: string[]; parts?: PartPick[]; boxes?: LayerBox[] }
+
+export function partMarquee(
+  handles: Handle[],
+  selected: PartPick[],
+  add: boolean,
+  contain: boolean,
+  rect: LayerBox,
+): Marquee | undefined {
+  const kind = resolveParts(handles, selected).at(-1)?.visual?.kind
+  if (!kind) return
+  const next = new Map((add ? selected : []).map((p) => [p.focus, p]))
+  const seen = new Set<string>()
+  for (const h of handles) {
+    if (!h.focus || h.visual?.kind !== kind || h.linkDrop || seen.has(h.focus)) continue
+    if (h.showFor && !h.showFor.some((f) => selected.some((q) => q.focus === f))) continue
+    if (!insideMarquee(gripBox(h), rect, contain)) continue
+    seen.add(h.focus)
+    if (next.has(h.focus)) next.delete(h.focus)
+    else next.set(h.focus, pickHandle(h))
+  }
+  const parts = [...next.values()]
+  return { rect, ids: [], parts, boxes: resolveParts(handles, parts).map(gripBox) }
+}
 export function marquee(
   bounds: LayerBounds,
   x: number,
@@ -125,11 +148,20 @@ export function SelectionOverlay({
     return (
       <>
         {draft.ids.map((k) => bounds.has(k) && <g key={k}>{outline(bounds.get(k)!, z, 2, 'multi-outline')}</g>)}
+        {draft.boxes?.map((b, i) => (
+          <g key={i}>
+            {b.w || b.h ? (
+              outline(b, z, 2, 'multi-outline')
+            ) : (
+              <circle className="multi-node" cx={b.x * z} cy={b.y * z} r={4} />
+            )}
+          </g>
+        ))}
         {outline(draft.rect, z, 0, 'marquee')}
         <Badge
           x={(draft.rect.x + draft.rect.w) * z + 26}
           y={(draft.rect.y + draft.rect.h) * z + 16}
-          text={draft.ids.length + '개'}
+          text={(draft.parts?.length ?? draft.ids.length) + '개'}
           limit={limit}
         />
       </>

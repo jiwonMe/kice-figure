@@ -1,3 +1,5 @@
+import { SpacingOverlay } from './SpacingOverlay'
+import { shapeDraft } from '../src/shape-transform'
 import { flushSync } from 'react-dom'
 import { InlineText, textAt, textOfLayer, type TextHit } from './InlineText'
 import type { SelectionTools } from './useSelection'
@@ -6,13 +8,14 @@ import {
   HoverOverlay,
   layerBounds,
   marquee,
+  partMarquee,
   pickLayer,
   selectionTargets,
   underPointer,
   SelectionOverlay,
   type Marquee,
 } from './SelectionOverlay'
-import { manyParts, partSelection, pickHandle, resolveParts, togglePart } from './selection'
+import { gripBox, manyParts, partSelection, pickHandle, resolveParts, togglePart } from './selection'
 import { scienceKind } from './science-catalog'
 import { addLayer } from '../src/layer-selection'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
@@ -108,6 +111,7 @@ export function Stage({
   const [selection, show] = useState<ReturnType<typeof gizmo>>({ boxes: [], handles: [] })
   const [editing, write] = useState<TextHit>()
   const newText = useRef<number | undefined>(undefined)
+  const [gap, showGap] = useState<number>()
   const [sweep, paintSweep] = useState<Marquee>()
   const bulk = t.ids.length > 1
   const [draft, sketch] = useState<number[]>()
@@ -220,7 +224,10 @@ export function Stage({
     if (mapDraft) liveMap?.show(node(mapDraft.doc, id) as MapMark, mapDraft.moveOnly)
     else liveMap?.clear()
     const measure = () => {
-      if (!mapDraft) t.bounds.current = layerBounds(doc, svg, z)
+      if (!mapDraft) {
+        t.bounds.current = layerBounds(doc, svg, z)
+        if (bulk) t.readBounds(t.bounds.current)
+      }
       show(bulk ? { handles: [], boxes: [] } : gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z, mapDraft?.source))
     }
     measure()
@@ -367,8 +374,18 @@ export function Stage({
     const rect = svg.getBoundingClientRect(),
       a = (x - rect.x) / z,
       b = (y - rect.y) / z
-    const choose = (dx: number, dy: number) =>
-      marquee(t.bounds.current, a, b, dx, dy, add ? t.ids : [], deep, contain)
+    const choose = (dx: number, dy: number) => {
+      if (deep && t.inside) {
+        const draft = partMarquee(selection.handles, t.parts, add, contain, {
+          x: Math.min(a, a + dx),
+          y: Math.min(b, b + dy),
+          w: Math.abs(dx),
+          h: Math.abs(dy),
+        })
+        if (draft) return draft
+      }
+      return marquee(t.bounds.current, a, b, dx, dy, add ? t.ids : [], deep, contain)
+    }
     gesture.current = {
       x,
       y,
@@ -378,8 +395,11 @@ export function Stage({
       },
       finish: (dx, dy) => {
         paintSweep(undefined)
-        if (Math.hypot(dx, dy) * z >= 3) t.choose(choose(dx, dy).ids)
-        else if (!add) select('')
+        if (Math.hypot(dx, dy) * z >= 3) {
+          const draft = choose(dx, dy)
+          if (draft.parts) t.select(partSelection(id, draft.parts))
+          else t.choose(draft.ids)
+        } else if (!add) select(deep && t.inside ? id : '')
       },
     }
   }
@@ -512,11 +532,34 @@ export function Stage({
       gesture.current = {
         x,
         y,
-        move: (dx, dy) => sketch([a, b, dx, dy]),
-        finish: (dx, dy) => {
+        cancel: () => sketch(undefined),
+        move: (dx, dy, event) => sketch(shapeDraft(tool, a, b, dx, dy, event.shiftKey, event.altKey)),
+        finish: (dx, dy, event) => {
           sketch(undefined)
           if (tool === 'text') newText.current = doc.marks?.length ?? 0
-          add(primitive(tool, a, b, dx, dy))
+          add(primitive(tool, ...shapeDraft(tool, a, b, dx, dy, event.shiftKey, event.altKey)))
+        },
+      }
+      return
+    }
+    const gapHit = el.closest('[data-gap]')?.getAttribute('data-gap')
+    if (gapHit != null && t.spacing) {
+      const { gap, vertical } = t.spacing
+      const pitch = (dx: number, dy: number, shift: boolean, free: boolean) => {
+        const step = shift ? 10 : free ? 0.01 : 0.5
+        return Math.min(
+          2000,
+          Math.max(0, round(Math.round((gap + (vertical ? dy : dx) / (Number(gapHit) + 0.5)) / step) * step)),
+        )
+      }
+      gesture.current = {
+        x,
+        y,
+        cancel: () => showGap(undefined),
+        move: (dx, dy, p) => showGap(pitch(dx, dy, p.shiftKey, p.ctrlKey || p.metaKey)),
+        finish: (dx, dy, p) => {
+          showGap(undefined)
+          if (Math.hypot(dx, dy) * z > 1) t.setGap(pitch(dx, dy, p.shiftKey, p.ctrlKey || p.metaKey))
         },
       }
       return
@@ -556,8 +599,12 @@ export function Stage({
       gesture.current = { x, y, finish: () => t.choose(addLayer(t.ids, picked, true)) }
       return
     }
+    if (index === null && deep && t.inside && (!picked || picked === id)) {
+      boxGesture(x, y, e.shiftKey, true, e.altKey)
+      return
+    }
     const singleToggle = e.shiftKey && index === null && picked === id && !!id
-    const moveWhole = e.altKey && index !== null && !!selection.handles[+index]?.visual
+    const moveWhole = e.altKey && partPress
     const hit = index === null && !e.shiftKey ? wire.pick(e) : undefined
     if (index === null && !picked && !hit) {
       boxGesture(x, y, e.shiftKey, deep, e.altKey)
@@ -575,7 +622,8 @@ export function Stage({
       drag = movement(doc, id)
     } else if (index !== null) {
       const handle = selection.handles[+index]
-      if (join) drag = manyParts(doc, node(doc, id), subjects)
+      if (e.altKey && handle?.centerDrag) drag = handle.centerDrag
+      else if (join) drag = manyParts(doc, node(doc, id), subjects)
       else if (handle?.grab) {
         const bounds = guides.current!.getBoundingClientRect()
         drag = handle.grab((x - bounds.left) / z - handle.x, (y - bounds.top) / z - handle.y)
@@ -890,6 +938,18 @@ export function Stage({
                 measure={measure}
                 page={{ x: 0, y: 0, w: width, h: height }}
                 z={z}
+              />
+            )}
+            {!sweep && !space && tool === 'select' && t.spacing && (
+              <SpacingOverlay
+                boxes={
+                  t.inside
+                    ? resolveParts(selection.handles, t.parts).map(gripBox)
+                    : selectionTargets(t.bounds.current, t.ids).boxes
+                }
+                z={z}
+                value={gap}
+                edit={t.setGap}
               />
             )}
             {wire.guides}

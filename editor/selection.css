@@ -195,3 +195,56 @@
 .gizmo .diagram-grip.multi-chosen .part-hit {
   stroke: #0d99ff24;
 }
+
+.gap-input {
+  margin-top: 9px;
+}
+.gap-input > button {
+  background: #383838;
+  font-size: 12px;
+  width: 100%;
+  height: 28px;
+}
+.spacing-overlay {
+  pointer-events: none;
+  color: #f24e96;
+}
+.gap-control {
+  outline: none;
+}
+.gap-hit {
+  pointer-events: all;
+  fill: transparent;
+}
+.gap-zone {
+  fill: currentColor;
+  fill-opacity: 0.12;
+}
+.gap-knob {
+  fill: currentColor;
+  stroke: white;
+  stroke-width: 0.8;
+}
+.gap-label,
+.gap-zone,
+.gap-line {
+  visibility: hidden;
+}
+.spacing-overlay:is(:has(.gap-control:is(:hover, :focus-visible)), [data-dragging])
+  :is(.gap-zone, .gap-label, .gap-line) {
+  visibility: visible;
+}
+.spacing-overlay .grip-badge rect {
+  fill: currentColor;
+}
+.gap-preview,
+.gap-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+.gap-preview {
+  stroke-dasharray: 4 2;
+  fill: currentColor;
+  fill-opacity: 0.03;
+}
