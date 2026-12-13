@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 375, "height": 290},
+  "description": "2027-CSAT-hangukji-Q17-F01 · 무안·해남·보성·고흥의 위치 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "전라남도 서남부·남부 군 지역",
+      "x": 0,
+      "y": 0,
+      "width": 374,
+      "height": 257,
+      "level": "city",
+      "view": {"east": 959176.98, "north": 1643761.95, "km": 241.26818, "rotation": -0.0149},
+      "strokeWidth": 1.08,
+      "stroke": "#333333",
+      "fontSize": 24.3,
+      "regions": [
+        {"id": "46840", "fill": "#b2b2b2", "label": "A", "dx": 0.49, "dy": -8.12},
+        {"id": "46820", "fill": "#b2b2b2", "label": "B", "dx": -0.46, "dy": -1.94},
+        {"id": "46780", "fill": "#b2b2b2", "label": "C", "dx": 2.56, "dy": -6.4},
+        {"id": "46770", "fill": "#b2b2b2", "label": "D", "dx": -1.29, "dy": 0.29}
+      ],
+      "province": "46",
+      "scaleBar": {"x": 284, "y": 250, "km": 25, "fontSize": 20, "strokeWidth": 1.69},
+      "detail": 0.16,
+      "islandMinKm2": 0.22
+    },
+    {
+      "type": "text",
+      "name": "* 지도는 2026년 행정 구역 개편 이전을",
+      "encode": {
+        "update": {
+          "x": {"value": 12},
+          "y": {"value": 270.2},
+          "text": {"value": "* 지도는 2026년 행정 구역 개편 이전을 나타냄."},
+          "fontSize": {"value": 17.6},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

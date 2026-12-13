@@ -1,0 +1,285 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 520},
+  "description": "2025-CSAT-hangukji-Q19-F01 · 참외 재배와 카르스트 지형의 농업 특성 · 지역 소거 활동지 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 8.4},
+          "y": {"value": 9.6},
+          "width": {"value": 757.5},
+          "height": {"value": 502.69999999999993},
+          "stroke": {"value": "#0a0a0a"},
+          "strokeWidth": {"value": 1.12},
+          "fill": {"value": "transparent"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "※ (가), (나)에서 설명하는 지역을 지도",
+      "encode": {
+        "update": {
+          "x": {"value": 33},
+          "y": {"value": 33.6},
+          "text": {"value": "※ (가), (나)에서 설명하는 지역을 지도에서 찾아 하나씩 지운 후, 남은 지역 A를"},
+          "fontSize": {"value": 20.3},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "쓰시오. (단, (가), (나), A는 각각",
+      "encode": {
+        "update": {
+          "x": {"value": 53},
+          "y": {"value": 63.3},
+          "text": {"value": "쓰시오. (단, (가), (나), A는 각각 지도에 표시된 세 지역 중 하나임.)"},
+          "fontSize": {"value": 20.3},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(가)",
+      "encode": {
+        "update": {
+          "x": {"value": 32},
+          "y": {"value": 100.6},
+          "text": {"value": "(가)"},
+          "fontSize": {"value": 20.3},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "이 지역은 참외의 최대 재배 지역으로 전국 ",
+      "encode": {
+        "update": {
+          "x": {"value": 77},
+          "y": {"value": 100.6},
+          "text": {"value": "이 지역은 참외의 최대 재배 지역으로 전국 재배 면적의 70% 이상을 차지하고"},
+          "fontSize": {"value": 20.3},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "있다. 다른 지역에 비해 육질이 단단하고 단",
+      "encode": {
+        "update": {
+          "x": {"value": 77},
+          "y": {"value": 130.4},
+          "text": {"value": "있다. 다른 지역에 비해 육질이 단단하고 단맛이 강한 참외는 비닐하우스를 이용한"},
+          "fontSize": {"value": 19.1},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "상업적 농업에 성공하면서 이 지역의 대표 과",
+      "encode": {
+        "update": {
+          "x": {"value": 77},
+          "y": {"value": 160.2},
+          "text": {"value": "상업적 농업에 성공하면서 이 지역의 대표 과일로 자리를 잡았다."},
+          "fontSize": {"value": 20.3},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(나)",
+      "encode": {
+        "update": {
+          "x": {"value": 32},
+          "y": {"value": 195.8},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 20.3},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "이 지역은 카르스트 지형 분포 지역으로, 기",
+      "encode": {
+        "update": {
+          "x": {"value": 77},
+          "y": {"value": 195.8},
+          "text": {"value": "이 지역은 카르스트 지형 분포 지역으로, 기온의 일교차가 크고 배수가 양호한"},
+          "fontSize": {"value": 20.3},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "토질 특성을 활용하여 마늘 재배가 활발하다.",
+      "encode": {
+        "update": {
+          "x": {"value": 77},
+          "y": {"value": 225.60000000000002},
+          "text": {"value": "토질 특성을 활용하여 마늘 재배가 활발하다. 이 지역에서 생산된 육쪽마늘은"},
+          "fontSize": {"value": 20.3},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "대표적인 특산품으로 유명하다.",
+      "encode": {
+        "update": {
+          "x": {"value": 77},
+          "y": {"value": 255.4},
+          "text": {"value": "대표적인 특산품으로 유명하다."},
+          "fontSize": {"value": 20.3},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "단양·성주·김제의 지역 특색",
+      "x": 25,
+      "y": 270,
+      "width": 371,
+      "height": 236,
+      "level": "city",
+      "view": {"east": 1031850.5, "north": 1810354.5, "km": 388.77837, "rotation": 0.0328},
+      "strokeWidth": 0.79,
+      "stroke": "#333333",
+      "fontSize": 24,
+      "regions": [{"id": "43800", "fill": "#b2b2b2"}, {"id": "47840", "fill": "#b2b2b2"}, {"id": "52210", "fill": "#b2b2b2"}],
+      "provinces": ["30", "36", "43", "44", "52", "27", "47"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 245.5, "y": 231.60000000000002, "km": 50, "fontSize": 18, "strokeWidth": 1.69},
+      "insets": [
+        {"area": "ulleung", "x": 340.5, "y": 35.6, "width": 26, "height": 26, "padding": 7.02},
+        {"area": "dokdo", "x": 351.68, "y": 61.6, "width": 14.82, "height": 14.82, "padding": 6.11}
+      ],
+      "detail": 0.22,
+      "islandMinKm2": 2.31,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 399.5},
+          "y": {"value": 393.5},
+          "width": {"value": 335.6},
+          "height": {"value": 72.0},
+          "stroke": {"value": "#0a0a0a"},
+          "strokeWidth": {"value": 1.08},
+          "fill": {"value": "transparent"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "정답",
+      "encode": {
+        "update": {
+          "x": {"value": 407},
+          "y": {"value": 410.1},
+          "text": {"value": "정답"},
+          "fontSize": {"value": 20},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "fontWeight": {"value": "bold"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": ": (가), (나) 지역을 모두 지운 후",
+      "encode": {
+        "update": {
+          "x": {"value": 446},
+          "y": {"value": 410.1},
+          "text": {"value": ": (가), (나) 지역을 모두 지운 후"},
+          "fontSize": {"value": 20.2},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "남은 지역은",
+      "encode": {
+        "update": {
+          "x": {"value": 509.6},
+          "y": {"value": 442.5},
+          "text": {"value": "남은 지역은"},
+          "fontSize": {"value": 20.2},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "table",
+      "name": "정답란",
+      "x": 568.9,
+      "y": 425.9,
+      "columns": [{"width": 86.6}],
+      "rows": [{"height": 33.6, "cells": ["A"]}],
+      "stroke": "#151515",
+      "strokeWidth": 0.96,
+      "fontSize": 27.7,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "text",
+      "name": "이다.",
+      "encode": {
+        "update": {
+          "x": {"value": 686.5},
+          "y": {"value": 442.5},
+          "text": {"value": "이다."},
+          "fontSize": {"value": 20.2},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}
