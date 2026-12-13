@@ -1,0 +1,31 @@
+import { divisionZones, type Zone, type DivisionPack } from '../../src/maps/division-index'
+const zones = new Map<Zone, DivisionPack>()
+const pending = new Map<Zone, Promise<void>>()
+const chunks = {
+  'north-america': () => import('../../src/maps/data/divisions/north-america.json'),
+  'south-america': () => import('../../src/maps/data/divisions/south-america.json'),
+  europe: () => import('../../src/maps/data/divisions/europe.json'),
+  africa: () => import('../../src/maps/data/divisions/africa.json'),
+  asia: () => import('../../src/maps/data/divisions/asia.json'),
+  oceania: () => import('../../src/maps/data/divisions/oceania.json'),
+  islands: () => import('../../src/maps/data/divisions/islands.json'),
+}
+export const divisionData = (country: string) => zones.get(divisionZones(country))?.[country]
+
+export async function loadDivisions(country: string) {
+  const zone = divisionZones(country)
+  if (zones.has(zone)) return
+  let promise = pending.get(zone)
+  if (!promise) {
+    promise = chunks[zone]()
+      .then((data) => {
+        zones.set(zone, data.default as unknown as DivisionPack)
+      })
+      .catch(() => {
+        throw Error('주·도 경계를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.')
+      })
+      .finally(() => pending.delete(zone))
+    pending.set(zone, promise)
+  }
+  return promise
+}

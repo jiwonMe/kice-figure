@@ -1,4 +1,4 @@
-import { riversReady } from './river-store'
+import { atlasReady } from './atlas'
 import atlas from 'world-atlas/countries-110m.json' with { type: 'json' }
 import { worldMap, type WorldMapMark } from '../../src/maps/world-map'
 import { koreaMap, type KoreaMapMark } from '../../src/maps/korea-map'
@@ -191,7 +191,7 @@ export function mapPreview(svg: SVGSVGElement, id: string, original: MapMark) {
           m.equator !== original.equator ||
           m.width !== original.width ||
           m.height !== original.height)
-      if (m.type === 'koreaMap' && m.rivers && !riversReady()) return clear()
+      if (!atlasReady(m)) return clear()
       const lowered = m.type === 'worldMap' ? worldMap(m, reproject ? coarse : undefined) : koreaMap(m)
       for (const el of [overlay, ...copies]) {
         attr(el, 'x', m.x)

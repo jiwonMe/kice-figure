@@ -17,6 +17,7 @@ import {
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
 import type { MapMark } from './map-preview'
 import { metric } from '../workspace/analytics'
+import { countries } from '../../src/maps/map-places'
 import { areaName } from '../../src/maps/korea-edit'
 import { MapSidebar } from './MapSidebar'
 import { MapInspector } from './MapInspector'
@@ -186,7 +187,13 @@ export default function MapStudio({ initial, creating, apply, close }: Props) {
         <header className="ms-head">
           <DialogTitle>
             {m.type === 'koreaMap' ? <Map /> : <Globe2 />}지도 편집
-            <span>{m.type === 'koreaMap' ? areaName(m) : '세계 지도'}</span>
+            <span>
+              {m.type === 'koreaMap'
+                ? areaName(m)
+                : m.divisions
+                  ? countries.find((p) => p.id === m.divisions?.country)?.name + ' · 주·도'
+                  : '세계 지도'}
+            </span>
           </DialogTitle>
           <div className="ms-mode" role="group" aria-label="지도 보기">
             {modes.map(([id, name, Icon]) => (

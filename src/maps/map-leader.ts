@@ -52,7 +52,17 @@ function blockSide(row: MapRegion, base: Direction, size: number, label: string)
   return {horizontal, dir, edge, limit};
 }
 
+export function bareLeader(row: MapRegion) {
+  return !!row.leaderOnly && row.leader && row.leaderStyle === "fork" && !row.card;
+}
+
 export function leaderJoint(row: MapRegion, base: Direction, defaultSize: number) {
+  if (bareLeader(row)) {
+    const x = row.dx ?? 0,
+      y = row.dy ?? 0;
+    const elbow = {x: base.x + x, y: base.y + y};
+    return {horizontal: Math.abs(x) > Math.abs(y), dir: {x: -x, y: -y}, edge: elbow, elbow, run: 0, limit: 0};
+  }
   if (!row.leader || !row.label || row.card || !row.leaderStyle || row.leaderStyle === "straight") return;
   const size = row.fontSize ?? defaultSize;
   const {horizontal, dir, edge, limit} = sideLine(row, base, size) ?? blockSide(row, base, size, row.label);

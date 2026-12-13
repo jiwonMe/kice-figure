@@ -1,3 +1,4 @@
+import { divisionCountries } from '../../src/maps/division-index'
 import { branches, setLeader } from './RegionLeaders'
 import { setBorders } from '../../src/maps/world-borders'
 import { linkCards } from '../../src/maps/card-edit'
@@ -118,6 +119,12 @@ export function Context({ s }: { s: Studio }) {
             {item(ListOrdered, '선택 순서로 기호 넣기', () => s.mark())}
             {s.regions.length > 0 && !s.points.length && item(Type, '지명 넣기', () => s.mark(s.ids, 'name'))}
             {s.m.type === 'worldMap' &&
+              !s.m.divisions &&
+              id &&
+              divisionCountries.includes(id) &&
+              item(ScanLine, '주·도 단위로 보기', () => s.divisions(id))}
+            {s.m.type === 'worldMap' &&
+              !s.m.divisions &&
               s.regions.length > 1 &&
               item(ScanLine, '선택국 사이 국경선 숨기기', () => {
                 if (s.m.type === 'worldMap') s.change(setBorders(s.m, s.regions, 'hideWithin'))
@@ -126,7 +133,11 @@ export function Context({ s }: { s: Studio }) {
             {marked && item(WandSparkles, '기호 겹침 정리', () => s.arrange())}
             {s.points.length > 0 && s.regions.length === 0 && item(Scan, '선택 지점 맞춤', () => s.frame())}
             {s.regions.length > 0 &&
-              item(Scan, s.m.type === 'koreaMap' ? '선택 지역만 보기' : '선택 국가 확대', () => s.frame())}
+              item(
+                Scan,
+                s.m.type === 'koreaMap' ? '선택 지역만 보기' : s.m.divisions ? '선택 지역 확대' : '선택 국가 확대',
+                () => s.frame(),
+              )}
             <ContextMenu.Separator />
             {marked &&
               item(Eraser, '기호만 비우기', () => s.change(changeLabels(s.m, s.ids, () => ({ label: '' }))))}

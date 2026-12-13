@@ -1,3 +1,4 @@
+import {divisionRows} from "./division-index.js";
 import {countryIds, type WorldMapMark} from "./world-map.js";
 import {koreaRegions, type KoreaMapMark} from "./korea-map.js";
 import {allRegions} from "./korea-geography.js";
@@ -74,8 +75,43 @@ function regionPlace(r: {id: string; name: string; province?: string}): Place {
 export function koreaPlaces(level: KoreaMapMark["level"]): Place[] {
   return allRegions(level).map(regionPlace);
 }
+const byCountry = new Map<string, Place[]>();
+export function divisionPlaces(country: string) {
+  let places = byCountry.get(country);
+  if (!places) {
+    const group = countries.find((p) => p.id === country)?.name;
+    places = divisionRows(country)
+      .map(([id, name, english]) => {
+        const alias = [english, group + name];
+        if (id === "US-DC")
+          alias.splice(
+            0,
+            1,
+            "DC",
+            "Washington DC",
+            "컬럼비아 특별구",
+            "워싱턴 디시",
+            "워싱턴 DC",
+            "District of Columbia",
+          );
+        else if (country === "840") alias.push(id.slice(3), name + "주", english + " State");
+        if (["124", "036", "356", "076", "276"].includes(country)) alias.push(name + "주");
+        if ((country === "392" || country === "156") && /[현시성부도]$/.test(name)) alias.push(name.slice(0, -1));
+        if (id === "CN-SN") alias.push("섬서성", "산시성(陝西省)", "陕西省");
+        if (id === "CN-SX") alias.push("산서성", "산시성(山西省)", "山西省");
+        return {id, name, group, alias};
+      })
+      .sort((a, b) => a.name.localeCompare(b.name, "ko"));
+    byCountry.set(country, places);
+  }
+  return places;
+}
 export function mapPlaces(m: MapObject): Place[] {
-  return m.type === "worldMap" ? countries : koreaRegions(m).map(regionPlace);
+  return m.type === "koreaMap"
+    ? koreaRegions(m).map(regionPlace)
+    : m.divisions
+      ? divisionPlaces(m.divisions.country)
+      : countries;
 }
 const normalize = (s: string) =>
   s

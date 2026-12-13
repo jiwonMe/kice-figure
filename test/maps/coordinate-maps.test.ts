@@ -28,7 +28,7 @@ test("map references use geographic marks, never traced paths or embedded images
         assert.ok(map.regions?.length, name);
         continue;
       }
-      assert.ok(map.pins?.length || map.countries?.length, name);
+      assert.ok(map.pins?.length || map.countries?.length || map.divisions?.regions?.length, name);
       const project = mapProjection(map);
       for (const point of map.pins ?? []) {
         const [x, y] = project([point.lon, point.lat])!;

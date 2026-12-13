@@ -1,14 +1,6 @@
-import type { FigureMark } from '../../src/types'
-
 type Shapes = Record<string, string[][]>
 let cache: Shapes | undefined
 let request: Promise<void> | undefined
-
-export function hasRiverLayer(marks: FigureMark[]): boolean {
-  return marks.some((m) =>
-    m.type === 'koreaMap' ? !!m.rivers : m.type === 'group' && hasRiverLayer(m.marks ?? []),
-  )
-}
 
 export const riversReady = () => !!cache
 

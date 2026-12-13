@@ -1,4 +1,4 @@
-import { hasRiverLayer, loadRivers } from './maps/river-store'
+import { prepareAtlas } from './maps/atlas'
 import { labelRecorder, textElements, type LabelMap } from './print/text-bindings'
 import type { TextSources } from '../src/print/text-source'
 import type { FigureMark } from '../src/types'
@@ -53,7 +53,7 @@ function annotate(
 }
 
 export async function draw(doc: Document): Promise<Drawing> {
-  if (hasRiverLayer(doc.marks ?? [])) await loadRivers()
+  await prepareAtlas(doc.marks ?? [])
   const sources: MarkSources = new Map(),
     scales: Drawing['scales'] = new Map()
   const origins: TextSources = new Map()

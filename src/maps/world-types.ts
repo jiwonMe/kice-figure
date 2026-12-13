@@ -67,6 +67,14 @@ export interface MapPin {
   /** An oriented region in paper units, anchored at the same geographic location. */
   area?: {rx: number; ry: number; angle?: number; edge?: (typeof areaEdges)[number]};
 }
+/** One country's first-order administrative units, each grounded in a shared arc atlas. */
+export interface MapDivisions extends MapLineStyle {
+  country: string;
+  regions?: MapRegion[];
+  /** Merge adjacent fills or omit interior boundaries. */
+  boundaries?: "all" | "contrast" | "none";
+  isolate?: boolean;
+}
 export interface WorldMapMark {
   type: "worldMap";
   name?: string;
@@ -109,6 +117,7 @@ export interface WorldMapMark {
   equatorLabel?: boolean;
   fontSize?: number;
   countries?: MapRegion[];
+  divisions?: MapDivisions;
   classes?: MapClasses;
   pins?: MapPin[];
 }

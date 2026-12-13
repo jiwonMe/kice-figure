@@ -2,9 +2,16 @@ import { recomposeKorea } from '../../src/maps/map-compose'
 import { useMemo, useState } from 'react'
 import { Table2, Copy, Check, FileSpreadsheet, Plus, Trash2, ChevronDown, AlertTriangle, X } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
-import { readMapData, mapBreaks, mapDataText, grayClasses, defaultLegend } from '../../src/maps/map-data'
+import {
+  clearMapClasses,
+  readMapData,
+  mapBreaks,
+  mapDataText,
+  grayClasses,
+  defaultLegend,
+} from '../../src/maps/map-data'
 import { regionFill, binLabel, type MapClasses } from '../../src/maps/map-regions'
-import { rowsOf, withRows } from '../../src/maps/map-edit'
+import { rowsOf } from '../../src/maps/map-edit'
 import { LabelField, Swatch, Measure, Toggle } from './MapInputs'
 import type { Studio } from './useMapStudio'
 
@@ -146,12 +153,7 @@ export function MapClassesPanel({ s }: { s: Studio }) {
   }
   function clear() {
     if (!c) return
-    s.change(
-      withRows(
-        { ...m, classes: undefined },
-        rowsOf(m).map((r) => ({ ...r, fill: regionFill(r, c), value: undefined })),
-      ),
-    )
+    s.change(clearMapClasses(m))
   }
   if (!c)
     return (

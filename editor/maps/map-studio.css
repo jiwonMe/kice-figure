@@ -325,6 +325,7 @@
   max-height: 48%;
   overflow: auto;
 }
+.map-studio .ms-scope .ms-row > .ms-div-fit,
 .map-studio .ms-scope .ms-row > button[aria-label='시도 직접 조합'] {
   flex: none;
   width: 30px;
@@ -868,6 +869,9 @@
 .ms-detail summary {
   font-size: 11.5px;
   color: #c5c5c5;
+}
+.ms-detail > small {
+  display: block;
 }
 .ms-detail > :not(summary) {
   margin-top: 6px;

@@ -1,3 +1,4 @@
+import { DivisionScope } from './DivisionControls'
 import { CityResults } from './CityResults'
 import { searchCities } from '../../src/maps/world-cities'
 import { composeKorea } from '../../src/maps/map-compose'
@@ -124,6 +125,7 @@ function WorldScope({ s }: { s: Studio }) {
   if (m.type !== 'worldMap') return null
   return (
     <>
+      <DivisionScope s={s} m={m} />
       <select
         aria-label="세계 지도 범위"
         value=""
@@ -174,6 +176,11 @@ export function MapSidebar({ s }: { s: Studio }) {
   const anchor = useRef<string>('')
   const list = useRef<HTMLDivElement>(null)
   const korea = m.type === 'koreaMap'
+  const country = !korea ? m.divisions?.country : undefined
+  useEffect(() => {
+    filter('')
+    setTab('all')
+  }, [country])
   const matches = useMemo(() => searchPlaces(s.places, query), [s.places, query])
   const pins =
     m.type === 'worldMap'
@@ -234,7 +241,7 @@ export function MapSidebar({ s }: { s: Studio }) {
       <div className="ms-list-head">
         <div className="ms-tabs">
           <button aria-pressed={tab === 'all'} onClick={() => switchTo('all')}>
-            {korea ? '지역' : '국가·지점'}
+            {korea ? '지역' : country ? '주·도' : '국가·지점'}
           </button>
           {!korea && (
             <button aria-pressed={cities} onClick={() => switchTo('cities')}>
@@ -259,7 +266,15 @@ export function MapSidebar({ s }: { s: Studio }) {
             ref={s.search}
             type="text"
             aria-label="지명 검색"
-            placeholder={korea ? '지명 또는 지역 코드' : cities ? '도시명 · 서울, Seoul' : '국가명 또는 코드'}
+            placeholder={
+              korea
+                ? '지명 또는 지역 코드'
+                : cities
+                  ? '도시명 · 서울, Seoul'
+                  : country
+                    ? '주·도명 또는 코드'
+                    : '국가명 또는 코드'
+            }
             value={query}
             onChange={(e) => filter(e.target.value)}
             onKeyDown={(e) => {
@@ -444,7 +459,9 @@ export function MapSidebar({ s }: { s: Studio }) {
                 korea
                   ? '선택한 지역만 남기고 크기 맞추기'
                   : s.regions.length
-                    ? '선택한 국가에 도곽 맞추기'
+                    ? country
+                      ? '선택한 주·도에 도곽 맞추기'
+                      : '선택한 국가에 도곽 맞추기'
                     : '선택한 지점과 이동 경로가 보이도록 도곽 맞추기'
               }
             >
@@ -453,7 +470,9 @@ export function MapSidebar({ s }: { s: Studio }) {
                 ? '선택 지역만 보기'
                 : s.points.length && !s.regions.length
                   ? '선택 지점 맞춤'
-                  : '선택 국가 확대'}
+                  : country
+                    ? '선택 지역 확대'
+                    : '선택 국가 확대'}
             </button>
             <button onClick={() => s.data(true)}>
               <FileSpreadsheet />

@@ -1,4 +1,4 @@
-import { leaderJoint } from '../../src/maps/map-leader'
+import { bareLeader, leaderJoint } from '../../src/maps/map-leader'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { cardLayout } from '../../src/diagrams/card-layout'
 import { koreaPaths, koreaLayout } from '../../src/maps/korea-map'
@@ -182,6 +182,19 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       }
     }
   for (const entry of items) {
+    if (bareLeader(entry.row)) {
+      const joint = leaderJoint(entry.row, entry, entry.size)!
+      grip(
+        'leaderJoint',
+        entry.id,
+        joint.elbow,
+        '갈래 연결점',
+        '끌어서 이동 · Shift 축 고정',
+        location(joint.elbow),
+        { fork: true, angle: (Math.atan2(joint.dir.y, joint.dir.x) * 180) / Math.PI },
+      )
+      continue
+    }
     if (!entry.row.label && !entry.row.card) continue
     const text = entry.row.label ?? ''
     const b = labelBox(entry)

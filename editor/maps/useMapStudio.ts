@@ -1,3 +1,4 @@
+import { bareLeader } from '../../src/maps/map-leader'
 import { useMapAtlas } from './useMapAtlas'
 import { composeKorea } from '../../src/maps/map-compose'
 import { metric } from '../workspace/analytics'
@@ -10,6 +11,7 @@ import { mapPlaces, shortName, placeName } from '../../src/maps/map-places'
 import { type MapMark } from './map-preview'
 import {
   rowsOf,
+  focusDivisions,
   patchRows,
   mapSymbols,
   removeMapItems,
@@ -74,11 +76,17 @@ export function useMapStudio(initial: MapMark) {
   const [routeStart, from] = useState<number>()
   const search = useRef<HTMLInputElement>(null)
   const cancelDrag = useRef<(() => void) | null>(null)
-  const scope = m.type === 'koreaMap' ? JSON.stringify([m.level, m.province, m.provinces, m.include]) : 'world'
+  const scope =
+    m.type === 'koreaMap'
+      ? JSON.stringify([m.level, m.province, m.provinces, m.include])
+      : (m.divisions?.country ?? 'world')
   const places = useMemo(() => mapPlaces(m), [scope])
   const names = useMemo(() => new Map(places.map((p) => [p.id, p])), [places])
   const rows = useMemo(() => new Map(rowsOf(m).map((r) => [r.id, r])), [m])
-  const paths = useMemo(() => (m.type === 'koreaMap' ? koreaPaths(m) : zooming ? [] : worldPaths(m)), [m, zooming])
+  const paths = useMemo(
+    () => (m.type === 'koreaMap' ? koreaPaths(m) : zooming ? [] : worldPaths(m)),
+    [m, zooming, atlas.ready],
+  )
   const items = useMemo(() => mapItems(m, paths), [m, paths])
   const byId = useMemo(() => new Map(items.map((q) => [q.id, q])), [items])
   const issues = useMemo(() => labelIssues(m, items), [m, items])
@@ -92,8 +100,11 @@ export function useMapStudio(initial: MapMark) {
     if (city) return full ? city.name + ' · ' + city.country : city.name
     return pinIndex(id) >= 0 ? '지점 ' + (pinIndex(id) + 1) : id
   }
-  const label = (id: string) =>
-    m.type === 'worldMap' && pinIndex(id) >= 0 ? m.pins?.[pinIndex(id)]?.label : rows.get(id)?.label
+  const label = (id: string) => {
+    if (m.type === 'worldMap' && pinIndex(id) >= 0) return m.pins?.[pinIndex(id)]?.label
+    const row = rows.get(id)
+    return row && bareLeader(row) ? undefined : row?.label
+  }
   const marked = useMemo(
     () =>
       [...rows.keys()]
@@ -201,7 +212,7 @@ export function useMapStudio(initial: MapMark) {
     highlight('')
   }
   function move(x: number, y: number, key?: string) {
-    const labeled = ids.filter((id) => !!label(id))
+    const labeled = ids.filter((id) => !!label(id) || rows.get(id)?.leaderOnly)
     if (labeled.length) change(nudgeLabels(m, labeled, x, y), ids, key)
   }
   function arrange(all = false) {
@@ -305,13 +316,28 @@ export function useMapStudio(initial: MapMark) {
     const selection = multiple || additive ? union(ids, [id]) : [id]
     if (old >= 0) change(added, selection)
     else {
-      const countries = map === m ? paths : worldPaths(map, map.countries?.map((q) => q.id) ?? [])
+      const countries =
+        map === m
+          ? paths
+          : worldPaths(
+              map,
+              rowsOf(map).map((q) => q.id),
+            )
       const items = mapItems(added, countries)
       const issues = labelIssues(added, items)
       change(issues.has(id) ? arrangeLabels(added, items, [id]) : added, selection)
     }
     if (tool === 'route') from(i)
     if (map !== m) notify(name + ' 지점이 보이도록 지도 중심을 옮겼습니다.')
+  }
+  function divisions(country: string) {
+    if (m.type !== 'worldMap') return
+    if (country) feature('divisions')
+    const map = country ? focusDivisions(m, country) : { ...m, divisions: undefined }
+    change(map, [])
+    highlight('')
+    edit('')
+    setTool('select')
   }
   function zoom(factor: number) {
     const center = { x: m.width / 2, y: m.height / 2 }
@@ -367,6 +393,7 @@ export function useMapStudio(initial: MapMark) {
     change,
     select,
     step,
+    divisions,
     style,
     mark,
     pick,

@@ -22,6 +22,37 @@ function inserted(task: string) {
   const step = lines.find((l) => l.startsWith(geography.type + " → "))!;
   return applyResult(blank, parseResult(step.split(" → ")[1]), {}, new Map(), create).doc.marks![0];
 }
+test("US states are native regions, distinct from cities and country IDs in new and selected maps", () => {
+  const m = inserted(
+    "미국 주별 지도에 오대호를 넣고 캘리포니아, 텍사스, 미시간과 워싱턴주에 회색 음영과 기호 표시",
+  ) as WorldMapMark;
+  assert.equal(m.type, "worldMap");
+  assert.equal(m.divisions?.country, "840");
+  assert.ok(!m.countries?.length && !m.pins?.length);
+  assert.deepEqual(
+    m.divisions?.regions?.map((r) => [r.id, r.label]),
+    [
+      ["US-CA", "A"],
+      ["US-TX", "B"],
+      ["US-MI", "C"],
+      ["US-WA", "D"],
+    ],
+  );
+  assert.ok(m.lakes?.names?.includes("휴런호"));
+  assert.ok(m.scale > 4 && m.centralMeridian < 0);
+  assert.doesNotThrow(() => worldMap(m));
+  assert.match(mapTerms([m]), /미국 캘리포니아/);
+  const hint = mapGuidance("오하이오주 기호를 E로", {...blank, marks: [m]}, {selected: ["0"]}, create, true)!.hint;
+  assert.match(hint, /\/marks\/0\/divisions\/regions/);
+  assert.ok(hint.includes("US-OH") && hint.includes("US-MI") && !hint.includes("US-AK"));
+  const jp = inserted("일본 도도부현 지도에 홋카이도를 칠해") as WorldMapMark;
+  assert.equal(jp.divisions?.regions?.[0].id, "JP-01");
+  assert.ok(jp.divisions?.regions?.[0].fill);
+  const cn = mapGuidance("중국 행정구역 지도에서 산시성을 칠해", blank, {}, create)!;
+  assert.ok(cn.hint.includes("CN-SN") && cn.hint.includes("CN-SX"));
+  assert.ok(!(cn.set?.divisions as WorldMapMark["divisions"])?.regions?.length);
+  assert.ok(!(inserted("국가별 미국과 캐나다의 경계 지도") as WorldMapMark).divisions);
+});
 test("Korean river prompts provide scoped codes, joined sections and map-specific RAG terms", () => {
   const m = inserted("서울 구별 지도에 한강과 청계천, 중랑천 표시") as KoreaMapMark;
   assert.equal(m.type, "koreaMap");

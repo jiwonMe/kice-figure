@@ -49,7 +49,10 @@ function samples(m: MapObject, unit: number) {
     classes.colors.forEach((fill, i) =>
       add(patch(fill, unit), "지역", classes.legend?.labels?.[i] ?? binLabel(classes.breaks, i)),
     );
-  const regions = (m.type === "worldMap" ? m.countries : m.regions) ?? [];
+  const regions =
+    m.type === "worldMap"
+      ? [...(m.divisions?.isolate ? [] : (m.countries ?? [])), ...(m.divisions?.regions ?? [])]
+      : (m.regions ?? []);
   for (const r of regions) {
     if (r.pattern)
       add(

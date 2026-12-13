@@ -74,6 +74,8 @@
 
 ### 세계지도
 
+[미국 주별 지도 만들기](docs/maps.md#미국-주별-지도-만들기)에서는 백지에서 국가를 우클릭해 주·도 단위로 확대하고, 엑셀 값과 기호를 붙여 넣고, 떨어진 반도 두 곳을 지시선으로 연결한다. [기출로 시작](https://kice-figure.vercel.app/?figure=2027-JUN-segyeji-Q05-F02) · [원본 옆 백지](https://kice-figure.vercel.app/?recreate=2027-JUN-segyeji-Q05-F02)
+
 **오브젝트 추가 → 세계지도** 또는 **기출 라이브러리 → 지도·공간 분포와 장 → 위치점도 → JSON**에서 시작한다. [점선 영역과 지시선](examples/reference/2023-JUN-segyeji-Q15-F01.figure.json), [원 기호](examples/reference/2026-CSAT-segyeji-Q11-F01.figure.json), [저위도 확대](examples/reference/2026-SEP-segyeji-Q14-F01.figure.json), [세계 전도](examples/reference/2027-JUN-segyeji-Q09-F01.figure.json)의 경위도는 원본에서 추정한 값이다.
 
 - `worldMap`은 Natural Earth 1:1,000만 경계(world-atlas 2.0.2)를 D3로 투영한 뒤 일반 Vega 경로와 텍스트로 컴파일한다. 원격 지도 타일은 필요 없다. 현대 국가 경계의 개략도이므로 역사 영토에는 별도 경계 데이터가 필요하다.

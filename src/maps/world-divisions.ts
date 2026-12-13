@@ -1,0 +1,146 @@
+import {feature, mesh, merge} from "topojson-client";
+import {geoPath} from "d3-geo";
+import type {GeometryCollection, Topology, MultiPolygon} from "topojson-specification";
+import type {Mark} from "vega";
+import {mapPath} from "./map-path.js";
+import {decodeLine} from "./atlas-code.js";
+import {mapProjection} from "./world-projection.js";
+import {divisionData} from "./division-store.js";
+import {divisionRows} from "./division-index.js";
+import {regionLabel, regionFill, validateRegions} from "./map-regions.js";
+import {MapPatterns} from "./map-patterns.js";
+import type {MapCards} from "./map-cards.js";
+import type {WorldMapMark} from "./world-types.js";
+import type {CountryPath} from "./world-map.js";
+
+export const divisionAttribution = "Natural Earth 1:10m Admin 1, v5.1.2 · simplified first-order divisions";
+
+function unpack(country: string) {
+  const data = divisionData(country);
+  if (!data) throw Error("주·도 경계를 불러오는 중입니다.");
+  const [arcs, parts, cuts = []] = data;
+  const rows = divisionRows(country);
+  const units: GeometryCollection = {
+    type: "GeometryCollection",
+    geometries: parts.map((polygons, i) => ({type: "MultiPolygon", arcs: polygons, id: rows[i][0]})),
+  };
+  const topology: Topology<{units: GeometryCollection}> = {
+    type: "Topology",
+    objects: {units},
+    arcs: arcs.map((code) => decodeLine(code)),
+  };
+  const features = feature(topology, units).features;
+  const shores = new Map(
+    cuts.map(([i, lakes, arcs]) => [i, {lakes, land: feature(topology, {type: "MultiPolygon", arcs, id: rows[i][0]})}]),
+  );
+  const borders = mesh(topology, units, (a, b) => a !== b);
+  const land = merge(topology, units.geometries as MultiPolygon[]);
+  return {topology, features, units, borders, land, shores};
+}
+const atlas = new Map<string, ReturnType<typeof unpack>>();
+function source(country: string) {
+  let value = atlas.get(country);
+  if (!value) {
+    value = unpack(country);
+    if (atlas.size >= 8) atlas.delete(atlas.keys().next().value!);
+    atlas.set(country, value);
+  }
+  return value;
+}
+function project(m: WorldMapMark, country: string) {
+  const {features, borders, land, shores} = source(country);
+  const projection = mapProjection(m);
+  const path = mapPath(projection, m.detail, m.islandMinArea);
+  const measure = geoPath(projection);
+  const units: CountryPath[] = [];
+  const fills = new Map<string, string>();
+  for (const [i, raw] of features.entries()) {
+    const shore = m.lakes && shores.get(i);
+    // Keep the entire fill below the water layer to avoid a thin seam.
+    // Target the real peninsulas only if their separating lakes are visible.
+    const f = shore && (!m.lakes?.names || shore.lakes.every((n) => m.lakes!.names!.includes(n))) ? shore.land : raw;
+    if (f !== raw) fills.set(String(raw.id), path(raw) ?? "");
+    const d = path(f);
+    if (!d) continue;
+    const [x, y] = measure.centroid(f);
+    if (Number.isFinite(x + y)) units.push({id: String(f.id), x, y, d});
+  }
+  return {units, fills, land: path(land) ?? "", edges: path(borders) ?? "", path};
+}
+const cache = new Map<string, ReturnType<typeof project>>();
+export function divisionView(m: WorldMapMark, key: string) {
+  const country = m.divisions!.country;
+  const full = key + "#" + country + JSON.stringify(m.lakes ? (m.lakes.names ?? true) : false);
+  let value = cache.get(full);
+  if (!value) {
+    value = project(m, country);
+    if (cache.size >= 4) cache.delete(cache.keys().next().value!);
+    cache.set(full, value);
+  }
+  return value;
+}
+export function divisionPaths(m: WorldMapMark, key: string, ids?: string[]) {
+  if (!divisionData(m.divisions!.country)) return [];
+  const {units} = divisionView(m, key);
+  return ids ? units.filter((r) => ids.includes(r.id)) : units;
+}
+const val = <T>(value: T) => ({value});
+export function divisionLayer(m: WorldMapMark, key: string, cards: MapCards, labels: Mark[]) {
+  const opts = m.divisions!;
+  const {country, stroke = m.stroke ?? "#1a1a1a", strokeWidth = 0.55, boundaries = "all"} = opts;
+  const rows = validateRegions(
+    opts.regions ?? [],
+    divisionRows(country).map((q) => q[0]),
+    m.classes,
+  );
+  const {units, fills, edges, path, land} = divisionView(m, key);
+  const size = m.fontSize ?? 24,
+    ink = m.stroke ?? "#111111",
+    base = m.landFill ?? "#ffffff";
+  const patterns = new MapPatterns();
+  const marks: Mark[] = [];
+  const fillGroups = new Map<string, string[]>();
+  const styles = new Map<string, string>();
+  function paint(d: string, fill: string, line: string, width: number, dash?: number[]) {
+    if (d)
+      marks.push({
+        type: "path",
+        encode: {
+          update: {
+            path: val(d),
+            fill: val(fill),
+            stroke: val(line),
+            strokeWidth: val(width),
+            strokeJoin: val("round" as const),
+            ...(dash?.length && {strokeDash: val(dash)}),
+          },
+        },
+      });
+  }
+  if (opts.isolate) paint(land, base, ink, 0);
+  for (const {id, x, y, d} of units) {
+    const row = rows.get(id);
+    if (!row) continue;
+    const fill = regionFill(row, m.classes);
+    if (fill) {
+      const paths = fillGroups.get(fill) ?? [];
+      paths.push(fills.get(id) ?? d);
+      fillGroups.set(fill, paths);
+    }
+    patterns.add(fills.get(id) ?? d, row.pattern);
+    if (row.pattern || (fill && fill !== base)) styles.set(id, JSON.stringify([fill ?? base, row.pattern]));
+    labels.push(...regionLabel(row, x, y, size, d));
+    cards.add(row, x, y, size);
+  }
+  for (const [fill, paths] of fillGroups) paint(paths.join(""), fill, ink, 0);
+  marks.push(...patterns.marks());
+  let inside = edges;
+  if (boundaries === "contrast") {
+    const {topology, units} = source(country);
+    const lines = mesh(topology, units, (a, b) => a !== b && styles.get(String(a.id)) !== styles.get(String(b.id)));
+    inside = path(lines) ?? "";
+  }
+  if (boundaries !== "none" && strokeWidth) paint(inside, "transparent", stroke, strokeWidth, opts.dash);
+  if (opts.isolate) paint(land, "transparent", ink, m.strokeWidth ?? 0.65);
+  return marks;
+}

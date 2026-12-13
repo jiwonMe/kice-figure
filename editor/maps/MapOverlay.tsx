@@ -1,4 +1,4 @@
-import { leaderJoint } from '../../src/maps/map-leader'
+import { bareLeader, leaderJoint } from '../../src/maps/map-leader'
 import { LeaderGrip } from './RegionLeaders'
 import { memo, useEffect, useRef, useState } from 'react'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
@@ -59,7 +59,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
   const selected = new Set(s.ids)
   const attention = (q: MapItem) => selected.has(q.id) || hover === q.id
   const anchors = items.filter((q) => q.pin || (attention(q) && q.row.label))
-  const labels = items.filter((q) => q.row.label || q.row.card)
+  const labels = items.filter((q) => q.row.label || q.row.card || bareLeader(q.row))
   return (
     <g>
       {anchors.map((q) => {
@@ -106,6 +106,19 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
         )
       })}
       {labels.map((q) => {
+        if (bareLeader(q.row))
+          return (
+            <circle
+              key={q.id}
+              data-ms="leaderJoint"
+              data-key={q.id}
+              cx={q.x + q.dx}
+              cy={q.y + q.dy}
+              r={10 * u}
+              cursor="move"
+              fill="transparent"
+            />
+          )
         const b = labelBox(q)
         return (
           <rect
@@ -134,10 +147,12 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
                 key={'leader' + q.id}
                 data-ms="leaderJoint"
                 data-key={q.id}
-                cursor={joint.horizontal ? 'ew-resize' : 'ns-resize'}
+                cursor={bareLeader(q.row) ? 'move' : joint.horizontal ? 'ew-resize' : 'ns-resize'}
                 transform={'translate(' + elbow.x + ' ' + elbow.y + ') scale(' + u + ')'}
               >
-                <title>지시선 연결점 · Shift ¼씩 · Alt 자동</title>
+                <title>
+                  {bareLeader(q.row) ? '갈래 연결점 이동 · Shift 축 고정' : '지시선 연결점 · Shift ¼씩 · Alt 자동'}
+                </title>
                 <LeaderGrip
                   angle={(Math.atan2(dir.y, dir.x) * 180) / Math.PI}
                   fork={q.row.leaderStyle === 'fork'}
@@ -300,7 +315,7 @@ export function InlineLabel({ s, item, z, badge }: { s: Studio; item: MapItem; z
     if (done.current) return
     done.current = true
     const label = text
-    if (accept && label !== original)
+    if (accept && (label !== original || (label && bareLeader(item.row))))
       s.change(
         changeLabels(s.m, [item.id], () =>
           badge && card ? { card: { ...card, badge: label || undefined } } : { label },

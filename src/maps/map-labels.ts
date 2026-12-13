@@ -1,5 +1,5 @@
 import {cardLayout} from "../diagrams/card-layout.js";
-import {extent} from "./map-leader.js";
+import {bareLeader, extent} from "./map-leader.js";
 import {onGlobe} from "./world-projection.js";
 import {mapProjection, type MapPin} from "./world-map.js";
 import {koreaLayout} from "./korea-map.js";
@@ -61,6 +61,7 @@ export type LabelChange = Pick<
   | "leaderWidth"
   | "fontSize"
   | "leaderStyle"
+  | "leaderOnly"
   | "leaderRun"
   | "leaderLine"
   | "leaderCount"
@@ -70,13 +71,23 @@ export function changeLabels(m: MapObject, ids: string[], set: (id: string, i: n
   const result = patchRows(
     m,
     ids.filter((id) => pinIndex(id) < 0),
-    (r) => ({...r, ...changes.get(r.id)}),
+    (r) => {
+      const change = changes.get(r.id)!;
+      // Typing at the joint restores a visible caption. A style-only edit
+      // should retain the teacher's choice to hide it.
+      const reveal =
+        change.label !== undefined ||
+        change.card ||
+        change.leader === false ||
+        (change.leaderStyle && change.leaderStyle !== "fork");
+      return {...r, ...(r.leaderOnly && reveal && {leaderOnly: undefined}), ...change};
+    },
   );
   if (result.type !== "worldMap" || !result.pins || !ids.some((id) => pinIndex(id) >= 0)) return result;
   const pins = result.pins.map((pin, i) => {
     const change = changes.get("pin:" + i);
     if (!change) return pin;
-    const {leaderLine, leaderRun, leaderStyle, leaderCount, ...rest} = change;
+    const {leaderOnly, leaderLine, leaderRun, leaderStyle, leaderCount, ...rest} = change;
     return {...pin, ...rest, label: change.label ?? pin.label};
   });
   return {...result, pins};
@@ -142,7 +153,7 @@ function reserved(m: MapObject) {
   return [legendBox(m), scaleBox(m)].filter((b): b is MapBox => !!b);
 }
 export function labelIssues(m: MapObject, items: MapItem[]) {
-  const labels = items.filter((i) => i.row.label || i.row.card);
+  const labels = items.filter((i) => !bareLeader(i.row) && (i.row.label || i.row.card));
   const boxes = labels.map(labelBox);
   const legends = reserved(m);
   const issues = new Map<string, string[]>();
@@ -176,7 +187,7 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[]) {
   const fixed = reserved(m);
   const targets: MapItem[] = [];
   for (const q of items) {
-    if (q.row.label) {
+    if (q.row.label && !bareLeader(q.row)) {
       if (moving.has(q.id) && !q.row.card) targets.push(q);
       else fixed.push(labelBox(q));
     }

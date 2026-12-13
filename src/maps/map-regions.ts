@@ -1,4 +1,4 @@
-import {leaderSegments} from "./map-leader.js";
+import {bareLeader, leaderSegments} from "./map-leader.js";
 import type {CardStyle} from "../diagrams/card-types.js";
 import type {InkPattern} from "../drawing/pattern-motifs.js";
 import {bindText} from "../print/text-source.js";
@@ -22,6 +22,8 @@ export interface MapRegion {
   leaderStyle?: "straight" | "elbow" | "fork";
   leaderRun?: number;
   leaderCount?: number;
+  /** A fork whose joint, rather than a caption, is the common endpoint. */
+  leaderOnly?: boolean;
   /** Connect beside a specific line of a multiline label, counted from 1. */
   leaderLine?: number;
   radius?: number;
@@ -82,8 +84,8 @@ export function regionLabel(r: MapRegion, x: number, y: number, defaultSize: num
         },
       },
     });
-  if (!r.label || r.card) return out;
-  const lines = r.label.split("\n");
+  if ((!r.label && !bareLeader(r)) || r.card) return out;
+  const lines = (r.label ?? "").split("\n");
   const segments = leaderSegments(r, {x, y}, defaultSize, shape);
   if (segments) {
     for (const [a, b] of segments)
@@ -126,6 +128,7 @@ export function regionLabel(r: MapRegion, x: number, y: number, defaultSize: num
       });
     }
   }
+  if (bareLeader(r)) return out;
   const start = out.length;
   for (const [i, text] of lines.entries()) {
     const label = {

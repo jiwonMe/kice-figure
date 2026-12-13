@@ -43,6 +43,108 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapGreatLakes({page, wait, shot, drag, get, h}) {
+    await startMap(page, "세계 지도");
+    await input(page, "주·도 지도").selectOption({label: "미국"});
+    await zone(page, "US-MI").waitFor({state: "attached"});
+    await choose(page, "오대호 표시");
+    await wait(380);
+    await pickZone(page, "US-MI", undefined, "right");
+    await page.getByRole("menuitem", {name: "떨어진 구역 함께 가리키기"}).click();
+    await input(page, "글자 없이 갈래만").check();
+    await wait(200);
+    const grip = studio(page).locator('g[data-ms="leaderJoint"] circle').first();
+    const anchor = await grip.boundingBox();
+    await drag(grip, -14, -33);
+    const moved = await grip.boundingBox();
+    assert.ok(moved.y < anchor.y - 25 && moved.x < anchor.x - 9);
+    assert.equal(await label(page, "US-MI").count(), 0);
+    await shot("map-peninsulas");
+    await grip.dblclick();
+    await input(page, "지도 기호 편집").fill("㉠");
+    await input(page, "지도 기호 편집").press("Enter");
+    await label(page, "US-MI").waitFor({state: "attached"});
+    await input(page, "글자 없이 갈래만").check();
+    await result(page);
+    const before = await get();
+    assert.equal(before.divisions.regions[0].leaderOnly, true);
+    assert.ok(before.lakes.names.includes("미시간호"));
+    await drag(h("갈래 연결점"), -21, -12);
+    const after = await get();
+    assert.ok(after.divisions.regions[0].dx < before.divisions.regions[0].dx);
+    assert.ok(after.divisions.regions[0].dy < before.divisions.regions[0].dy);
+  },
+  async mapDivisionsFile({page, json, wait}) {
+    const requested = page.waitForRequest((req) => req.url().includes("north-america-"));
+    await page.goto("http://figure.test/?figure=2027-JUN-segyeji-Q05-F02");
+    await requested;
+    const map = page.locator('svg [data-layer="0"] path[fill="#adadad"]').first();
+    await map.waitFor({state: "attached"});
+    const saved = await json();
+    assert.ok(saved.marks[0].divisions.regions.find((r) => r.id === "US-MI").leaderOnly);
+    await wait(950);
+    await page.reload();
+    await map.waitFor({state: "attached"});
+    assert.deepEqual((await json()).marks, saved.marks);
+  },
+  async mapDivisions({page, wait, shot, get}) {
+    const loads = [];
+    page.on("request", (req) => {
+      if (/north-america-|south-america-|europe-|oceania-/.test(req.url())) loads.push(req.url());
+    });
+    await startMap(page, "세계 지도");
+    assert.equal(loads.length, 0);
+    await input(page, "세계 지도 범위").selectOption({label: "북아메리카"});
+    await find(page, "캐나다");
+    await choose(page, "음영 2");
+    await find(page, "미국");
+    await wait(330);
+    await pickZone(page, "840", undefined, "right");
+    await page.getByRole("menuitem", {name: "주·도 단위로 보기"}).click();
+    await zone(page, "US-CA").waitFor({state: "attached"});
+    assert.equal(loads.length, 1);
+    assert.equal(await input(page, "주·도 지도").inputValue(), "840");
+    await find(page, "캘리포니아");
+    await find(page, "텍사스", "Control");
+    await choose(page, "음영 2");
+    await choose(page, "기호 넣기");
+    await wait(240);
+    await label(page, "US-TX").dblclick();
+    await input(page, "지도 기호 편집").fill("나");
+    await input(page, "지도 기호 편집").press("Enter");
+    await choose(page, "지도 선택 해제");
+    await choose(page, "다른 색만");
+    await input(page, "주변 국가 숨기기").check();
+    await wait(380);
+    await shot("map-states");
+    await input(page, "주·도 지도").selectOption({label: "프랑스"});
+    await studio(page)
+      .getByRole("alert")
+      .filter({hasText: "주·도 표시 2개"})
+      .getByRole("button", {name: "취소"})
+      .click();
+    await find(page, "알래스카");
+    await choose(page, "선택 지역 확대");
+    await zone(page, "US-AK").waitFor({state: "attached"});
+    await wait(220);
+    await shot("map-alaska");
+    await choose(page, "주·도 전체 맞춤");
+    await zone(page, "US-CA").waitFor({state: "attached"});
+    await result(page);
+    const m = await get();
+    assert.equal(m.countries[0].id, "124");
+    assert.deepEqual(
+      m.divisions.regions.map((r) => [r.id, r.label]),
+      [
+        ["US-CA", "A"],
+        ["US-TX", "나"],
+      ],
+    );
+    assert.equal(m.divisions.boundaries, "contrast");
+    assert.equal(m.divisions.isolate, true);
+    assert.equal(loads.length, 1);
+    await shot("map-states-stage");
+  },
   async mapRiverFile({page, json, wait}) {
     const id = "2027-SEP-hangukji-Q10-F01";
     const ready = page.waitForRequest((req) => req.url().includes("korea-river-shapes"));

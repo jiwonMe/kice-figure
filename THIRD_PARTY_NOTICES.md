@@ -32,6 +32,12 @@ THIS SOFTWARE.
 - [prepare-atlas.mjs](scripts/maps/prepare-atlas.mjs)로 원본 GeoJSON의 SHA-256을 확인하고 [지도 데이터 폴더](src/maps/data)에 저장한다. `node scripts/maps/prepare-atlas.mjs` 또는 `node scripts/maps/prepare-atlas.mjs <GeoJSON 폴더>`로 다시 만들 수 있다.
 - 도시의 한글명·영문명과 좌표를 선별했다. 하천과 호수는 각각 0.016°, 0.012° 허용 오차로 단순화하고 좌표를 0.0001° 단위로 반올림해 차분 부호화했다. 이 자료는 개략도 용도다.
 
+- [행정구역](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), [호수를 제외한 행정구역](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_admin_1_states_provinces_lakes.geojson), [국가](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) 자료도 같은 판본이다. [prepare-divisions.mjs](scripts/maps/prepare-divisions.mjs)는 ISO 숫자 코드를 기존 지도와 대조하고 공유 경계를 구성한 뒤 0.0025° 이내에서 단순화한다. 0.0001° 단위의 압축 좌표를 풀어서 면적과 방향을 확인한다. 고유 ISO 3166-2 코드가 없으면 원본의 행정구역 코드를 쓴다. `node scripts/maps/prepare-divisions.mjs [GeoJSON 폴더]`로 다시 만든다.
+
+## South Korea river boundaries
+
+[기후에너지환경부 하천정보관리 하천 공간정보](https://www.data.go.kr/data/15165046/fileData.do) 2026-09-14 배포본을 사용했다. 공공데이터포털의 이용허락 범위는 제한 없음이다. [변환기](scripts/maps/prepare-korea-rivers.py)는 면 경계를 EPSG:5179로 변환하고 국가하천은 16m, 지방하천은 32m 허용 오차로 단순화한 뒤 2m 격자로 압축한다. 원본 ZIP과 재생성 절차는 [지도 편집 안내](docs/maps.md)에 있다.
+
 ## Typography
 
 The font stacks, script selection and optical adjustments in [src/print/typography.ts](src/print/typography.ts) are adapted from the kice-chart modules core/theme.ts and core/text.ts. The following notice applies to those portions.

@@ -5,6 +5,7 @@ import { type WorldMapMark } from '../../src/maps/world-map'
 import { RouteControls } from './RouteControls'
 import { BorderControls } from './BorderControls'
 import { KoreaRivers } from './KoreaRivers'
+import { DivisionStyle } from './DivisionControls'
 import { WorldLayers } from './WorldLayers'
 import { radial } from '../../src/maps/world-projection'
 import { defaultBar, resetWorld, fontOf, mapRound } from '../../src/maps/map-edit'
@@ -222,17 +223,20 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
   const change = (patch: Partial<WorldMapMark>, key?: string) => s.change({ ...m, ...patch }, s.ids, key)
   return (
     <>
+      <DivisionStyle s={s} m={m} />
       <div className="ms-duo">
-        <Toggle checked={!!m.borders} change={(borders) => change({ borders })}>
-          국경선
-        </Toggle>
+        {!m.divisions?.isolate && (
+          <Toggle checked={!!m.borders} change={(borders) => change({ borders })}>
+            국경선
+          </Toggle>
+        )}
         {!radial(m) && m.projection !== 'conic' && (
           <Toggle checked={!!m.equatorLabel} change={(equatorLabel) => change({ equatorLabel })}>
             적도 0°
           </Toggle>
         )}
       </div>
-      {!s.regions.length && m.borders && <BorderControls s={s} m={m} />}
+      {!m.divisions && !s.regions.length && m.borders && <BorderControls s={s} m={m} />}
       <WorldLayers m={m} s={s} />
       <details className="ms-detail">
         <summary>

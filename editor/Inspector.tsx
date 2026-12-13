@@ -156,6 +156,7 @@ import {
   type Update,
 } from './model'
 import { Button } from './components/ui/button'
+import { regionKey, worldRows } from '../src/maps/division-index'
 import { MapLaunch, MapRegions } from './maps/MapRegions'
 import type { KoreaMapMark } from '../src/maps/korea-map'
 import { mapProjection, type WorldMapMark } from '../src/maps/world-map'
@@ -766,7 +767,7 @@ function Controls({
     const pins = world ? recordSheet(doc, [...base, 'pins'], 'pins') : undefined
     const regions =
       world || m.type === 'koreaMap'
-        ? recordSheet(doc, [...base, world ? 'countries' : 'regions'], 'regions')
+        ? recordSheet(doc, [...base, ...(world ? regionKey(m as WorldMapMark) : ['regions'])], 'regions')
         : undefined
     return (
       <>
@@ -774,7 +775,7 @@ function Controls({
         {pins && <Spreadsheet sheet={pins} update={update} title="지점과 영역" />}
         {regions && (
           <>
-            <Spreadsheet sheet={regions} update={update} title={world ? '국가별 데이터' : '지역별 데이터'} />
+            <Spreadsheet sheet={regions} update={update} title={world ? (m as WorldMapMark).divisions ? '주·도별 데이터' : '국가별 데이터' : '지역별 데이터'} />
             <Section name="지역 추가 및 범례" open={!regions.rows.length && !pins?.rows.length}>
               <MapRegions map={m as KoreaMapMark | WorldMapMark} base={base} update={update} />
             </Section>
@@ -868,7 +869,7 @@ function Controls({
             {field(['fontSize'], 24)}
           </Section>
         </>
-        <Section name="국가별 색상" open={!!map.countries?.length}>
+        <Section name={map.divisions ? '주·도별 색상' : '국가별 색상'} open={!!worldRows(map).length}>
           <MapRegions map={map} base={base} update={update} launch={false} />
         </Section>
         {pins.length > 1 && (

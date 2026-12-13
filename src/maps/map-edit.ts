@@ -1,3 +1,5 @@
+import {bareLeader} from "./map-leader.js";
+import {divisionBounds, worldRows, updateWorldRows} from "./division-index.js";
 import {geoBounds} from "d3-geo";
 import {locationAt, radial, clipRadius} from "./world-projection.js";
 import {koreaLayout, type KoreaMapMark} from "./korea-map.js";
@@ -5,10 +7,10 @@ import {countryExtent, mapProjection, type WorldMapMark, type MapPin} from "./wo
 import {type MapRegion} from "./map-regions.js";
 import type {MapObject} from "./map-places.js";
 export type MapPoint = {x: number; y: number};
-export const rowsOf = (m: MapObject) => (m.type === "koreaMap" ? m.regions : m.countries) ?? [];
+export const rowsOf = (m: MapObject) => (m.type === "koreaMap" ? (m.regions ?? []) : worldRows(m));
 export const fontOf = (m: MapObject) => m.fontSize ?? (m.type === "koreaMap" ? 18 : 24);
 export const withRows = (m: MapObject, rows: MapRegion[]): MapObject =>
-  m.type === "koreaMap" ? {...m, regions: rows} : {...m, countries: rows};
+  m.type === "koreaMap" ? {...m, regions: rows} : updateWorldRows(m, rows);
 export function patchRows(m: MapObject, ids: string[], set: (r: MapRegion, index: number) => MapRegion) {
   const rows = new Map(rowsOf(m).map((r) => [r.id, r]));
   ids.forEach((id, i) => {
@@ -42,7 +44,7 @@ export function formatSequence(kind: string, i: number): string {
 export function mapSymbols(m: MapObject, kind: string, n: number, exclude: string[] = []) {
   const used = new Set(
     rowsOf(m)
-      .filter((r) => !exclude.includes(r.id))
+      .filter((r) => !exclude.includes(r.id) && !bareLeader(r))
       .map((r) => r.label),
   );
   if (m.type === "worldMap")
@@ -148,6 +150,7 @@ export function changeProjection(m: WorldMapMark, projection: NonNullable<WorldM
   return {...next, equator: projected ? m.height / 2 - projected[1] : m.equator};
 }
 export function resetWorld(m: WorldMapMark): WorldMapMark {
+  if (m.divisions) return focusDivisions(m, m.divisions.country);
   if (!radial(m)) return fitWorld({...m, offsetX: undefined}, "세계 · 태평양 중심");
   const factor =
     m.projection === "orthographic" ? (Math.sin((clipRadius(m)! * Math.PI) / 180) * 180) / Math.PI : clipRadius(m)!;
@@ -202,8 +205,13 @@ export function fitWorld(m: WorldMapMark, name: string): WorldMapMark {
     joined || span === 360 ? p([centralMeridian, probe.projection === "equalEarth" ? 0 : lat])![1] : (top + bottom) / 2;
   return {...probe, scale, equator: m.height / 2 - mid * scale};
 }
+export const greatLakes = ["슈피리어호", "미시간호", "휴런호", "이리호", "온타리오호", "세인트클레어호"];
+export function focusDivisions(m: WorldMapMark, country: string) {
+  const divisions = m.divisions?.country === country ? m.divisions : {country};
+  return fitBounds({...m, divisions}, divisionBounds(country)!);
+}
 export function frameCountries(m: WorldMapMark, ids: string[]): WorldMapMark {
-  const bounds = countryExtent(ids);
+  const bounds = m.divisions ? divisionBounds(m.divisions.country, ids) : countryExtent(ids);
   if (!bounds) return m;
   return fitBounds(m, bounds);
 }

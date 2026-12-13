@@ -1,3 +1,5 @@
+import {divisionCountries} from "../maps/division-index.js";
+import type {WorldMapMark} from "../maps/world-types.js";
 import {riverById} from "../maps/korea-river-index.js";
 import {riverIntent, riverHints} from "./korea-rivers.js";
 import type {FigureMark, FigureSpec} from "../types.js";
@@ -5,6 +7,7 @@ import {child, markPath} from "../workspace/figure-path.js";
 import {containsLayer, hiddenLayer} from "../workspace/layer-selection.js";
 import {
   countries,
+  divisionPlaces,
   koreaPlaces,
   mapPlaces,
   placeName,
@@ -14,7 +17,7 @@ import {
 } from "../maps/map-places.js";
 import {koreaGroups, areaName} from "../maps/korea-edit.js";
 import {worldTerms, worldContext, worldIntent} from "./world-context.js";
-import {worldViews, rowsOf, formatSequence} from "../maps/map-edit.js";
+import {focusDivisions, greatLakes, worldViews, rowsOf, formatSequence} from "../maps/map-edit.js";
 import type {KoreaMapMark} from "../maps/korea-map.js";
 import type {EditScope, PresetFactory} from "./patch.js";
 
@@ -25,8 +28,8 @@ type Match = {at: number; end: number; p: Place};
 function mentioned(places: Place[], query: string) {
   const all: Match[] = [];
   for (const p of places) {
-    const names = [p.name, ...(p.alias ?? [])];
-    if (p.group && p.name.length >= 3) {
+    const names = [p.name, ...(p.alias ?? []), ...(/^[A-Z]/.test(p.id) ? [p.id] : [])];
+    if (p.group && /^\d+$/.test(p.id) && p.name.length >= 3) {
       names.push(p.name.slice(0, -1));
       if (p.name.includes("시") && p.name.endsWith("구")) names.push(p.name.split("시").at(-1)!);
     }
@@ -83,6 +86,10 @@ export function mapTerms(marks: FigureMark[]) {
       if (m.scaleBar) terms.add("축척");
       if (m.insets?.length) terms.add("삽도");
     } else {
+      if (m.divisions) {
+        terms.add("주별 도별 행정구역");
+        terms.add(countries.find((p) => p.id === m.divisions?.country)?.name ?? "");
+      }
       terms.add(worldTerms(m));
     }
     if (m.classes) terms.add("단계구분도 범례");
@@ -92,6 +99,24 @@ export function mapTerms(marks: FigureMark[]) {
     }
   }
   return [...terms].join(" ").slice(0, 270);
+}
+const divisionRequest =
+  /주별|주경계|도도부현|성별지도|주단위|행정구역|주정부|주·도|주지도|각주에|연방주|주를(색칠|칠해|채색|음영|강조|표시)|주와.+주|states?map|provinces?map/;
+function divisionIntent(query: string, foreign: Match[], existing?: MapObject) {
+  if (existing?.type === "koreaMap") return;
+  if (existing?.divisions) return existing.divisions.country;
+  if (/국가별|국경선|대권|항로|경유|도시명|도시별|항공로|출발|->|→/.test(query)) return;
+  const selected = foreign.find(({p}) => divisionCountries.includes(p.id));
+  if (!selected) return;
+  const country = selected.p.id;
+  const hits = mentioned(divisionPlaces(country), query);
+  const explicit = divisionRequest.test(query);
+  if (
+    !explicit &&
+    (!hits.some(({at, end}) => /[주현성]$/.test(query.slice(at, end))) || !/지도|음영|채색|칠해|표시/.test(query))
+  )
+    return;
+  return country;
 }
 type Result = {type: MapObject["type"]; hint: string; set?: Record<string, unknown>};
 export function mapGuidance(
@@ -107,6 +132,7 @@ export function mapGuidance(
   const water = riverIntent(query);
   const geographic =
     water.domestic ||
+    divisionRequest.test(query) ||
     /(지도|세계전도|위치점도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|경위도|위경망|경위망|위경선|경위선|지구본|도법|koreamap|worldmap)/.test(
       query,
     );
@@ -125,11 +151,13 @@ export function mapGuidance(
           ? "지구본 · 동아시아"
           : undefined);
   const foreign = mentioned(countries, query);
+  const division = divisionIntent(query, foreign, existing);
   const groups = koreaGroups.filter((g) => g.ids.length > 1 && query.includes(g.name));
   const broad = mentioned(koreaPlaces("province"), water.places);
   const local = mentioned(koreaPlaces("city"), water.places);
   const ward = mentioned(koreaPlaces("district"), water.places);
   const worldwide =
+    !!division ||
     !!view ||
     (intent.international && !water.domestic && !/시군|행정구역|한국지도|시도별/.test(query)) ||
     /세계지도|세계지리|세계전도|worldmap|국가별|북한(?!강)/.test(query);
@@ -162,24 +190,30 @@ export function mapGuidance(
         local.every((x) => x.p.id.slice(0, 2) === broad[0].p.id)
       ? [broad[0].p.id]
       : [];
-  const active = existing
-    ? mapPlaces(existing)
-    : type === "worldMap"
-      ? countries
-      : koreaPlaces(level).filter((p) => !scopeIds.length || scopeIds.includes(p.id.slice(0, 2)));
+  const active = division
+    ? divisionPlaces(division)
+    : existing
+      ? mapPlaces(existing)
+      : type === "worldMap"
+        ? countries
+        : koreaPlaces(level).filter((p) => !scopeIds.length || scopeIds.includes(p.id.slice(0, 2)));
   const hits = mentioned(active, type === "koreaMap" ? water.places : query);
   const unique = hits.filter((a) => !hits.some((b) => a !== b && a.at === b.at));
   const notes = [
-    type === "koreaMap"
-      ? "한국 행정구역은 koreaMap을 사용한다. level=" +
-        level +
-        " (" +
-        units[level] +
-        "). regions[].id는 해당 단위의 문자열 코드. province와 provinces는 동시에 쓰지 않는다. view 생략 시 자동 맞춤. view는 EPSG:5179의 east,north와 가로 거리 km다. 지명을 픽셀로 그리지 않는다."
-      : "세계지도는 worldMap. countries[].id는 3자리 문자열. pins[]에는 lon,lat,label(빈 문자열 허용)이 필요하다. routes[].from,to는 0부터 세는 핀 인덱스. 경로는 좌표로 계산한다. 현대 경계이므로 과거 영토를 임의로 채우지 않는다. 일부 국경만 그리려면 borders:true, borderScope:{ids:[세 자리 문자열],mode:each(선택국에 닿은 경계) 또는 outline(선택국 외곽) 또는 hideWithin(선택국 사이 숨김)}.",
+    division
+      ? '주·도 지도는 worldMap.divisions={"country":"' +
+        division +
+        '","regions":[]}. 주·도는 divisions.regions에만 쓴다. countries는 국가 전용이다. divisions.boundaries는 all(전체),contrast(음영·무늬가 다른 경계),none(내부 경계 생략). divisions.isolate=true이면 주변 국가를 숨긴다. 현대 행정구역 기준. 지명과 일치하는 지역만 표시한다.'
+      : type === "koreaMap"
+        ? "한국 행정구역은 koreaMap을 사용한다. level=" +
+          level +
+          " (" +
+          units[level] +
+          "). regions[].id는 해당 단위의 문자열 코드. province와 provinces는 동시에 쓰지 않는다. view 생략 시 자동 맞춤. view는 EPSG:5179의 east,north와 가로 거리 km다. 지명을 픽셀로 그리지 않는다."
+        : "세계지도는 worldMap. countries[].id는 3자리 문자열. pins[]에는 lon,lat,label(빈 문자열 허용)이 필요하다. routes[].from,to는 0부터 세는 핀 인덱스. 경로는 좌표로 계산한다. 현대 경계이므로 과거 영토를 임의로 채우지 않는다. 일부 국경만 그리려면 borders:true, borderScope:{ids:[세 자리 문자열],mode:each(선택국에 닿은 경계) 또는 outline(선택국 외곽) 또는 hideWithin(선택국 사이 숨김)}.",
   ];
   if (hits.length !== unique.length) notes.push("동명 지역은 상위 지명이 확인될 때만 지정한다.");
-  const field = type === "koreaMap" ? "regions" : "countries";
+  const field = division ? "divisions/regions" : type === "koreaMap" ? "regions" : "countries";
   const options = new Map(hits.map((q) => [q.p.id, q.p]));
   for (const r of existing ? rowsOf(existing) : []) {
     const p = active.find((z) => z.id === r.id);
@@ -195,7 +229,15 @@ export function mapGuidance(
           .map((p) => JSON.stringify(p.id) + "=" + placeName(p))
           .join(", "),
     );
-  if (existing) {
+  if (existing?.type === "worldMap" && division && !existing.divisions) {
+    const {scale, equator, centralMeridian} = focusDivisions(existing, division);
+    notes.push(
+      "현재 지도 " +
+        current[0].path +
+        " 아래에 divisions 객체 전체를 add한다. 국가별 표시는 보존한다. 주·도에 맞추는 투영 값 " +
+        JSON.stringify({scale, equator, centralMeridian}),
+    );
+  } else if (existing) {
     const path = current[0].path + "/" + field;
     const ids = rowsOf(existing).map((r, i) => [i, r.id]);
     notes.push(
@@ -225,7 +267,7 @@ export function mapGuidance(
       '독립 범례는 mapLegend 프리셋의 entries에 {"id":"K1","symbol":"swatch","text":"설명","fill":"#ddd","size":24,"height":14}처럼 쓴다. 지도와 같은 pattern도 복사할 수 있다.',
     );
   const world =
-    type === "worldMap"
+    type === "worldMap" && !division
       ? worldContext(
           task,
           intent,
@@ -256,15 +298,35 @@ export function mapGuidance(
       set.rivers = {ids: rivers.ids, ...(!scopeIds.length && {fill: "#252525", strokeWidth: 0.5})};
     if (scopeIds.length === 1) set.province = scopeIds[0];
     else if (scopeIds.length > 1) set.provinces = scopeIds;
+  } else if (division) {
+    const template = create("worldMap") as WorldMapMark | undefined;
+    if (template?.type === "worldMap") {
+      const view = focusDivisions(template, division);
+      Object.assign(set, {
+        scale: +view.scale.toFixed(6),
+        equator: +view.equator.toFixed(5),
+        centralMeridian: +view.centralMeridian.toFixed(5),
+        equatorLabel: false,
+      });
+    }
+    if (["840", "124"].includes(division) && /오대호|미시간(주)?(의)?(두|상부|하부|반도)/.test(query))
+      set.lakes = {names: [...greatLakes]};
+    set.divisions = {
+      country: division,
+      ...(/주변국가없이|주변국가숨|본토만|영토만|국가만/.test(query) && {isolate: true}),
+      ...(/같은색|다른색만|다른색경계/.test(query) && {boundaries: "contrast"}),
+    };
   } else if (world) Object.assign(set, world.set);
   const sequence = /\(가\)|가나다/.test(query) ? "korean" : /㉠/.test(task) ? "jamo" : "latin";
   if (unique.length && unique.length <= 24)
-    set[field] = unique.map(({p}, i) => ({
-      id: p.id,
-      ...(/음영|채색|색칠|회색|강조/.test(query) ? {fill: "#b3b3b3"} : {}),
-      ...(/기호|라벨|표시|지명|국가명|\(가\)|a[,·]?b/.test(query)
-        ? {label: /지명|국가명/.test(query) ? p.name : formatSequence(sequence, i)}
-        : {}),
-    }));
+    (division ? (set.divisions as Record<string, unknown>) : set)[division ? "regions" : field] = unique.map(
+      ({p}, i) => ({
+        id: p.id,
+        ...(/음영|채색|색칠|칠해|회색|강조/.test(query) ? {fill: "#b3b3b3"} : {}),
+        ...(/기호|라벨|표시|지명|국가명|\(가\)|a[,·]?b/.test(query)
+          ? {label: /지명|국가명/.test(query) ? p.name : formatSequence(sequence, i)}
+          : {}),
+      }),
+    );
   return {type, hint, ...(Object.keys(set).length ? {set} : {})};
 }

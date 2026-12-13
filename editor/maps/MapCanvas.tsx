@@ -44,6 +44,7 @@ export function MapCanvas({ s }: { s: Studio }) {
   const host = useRef<HTMLDivElement>(null)
   const svg = useRef<SVGSVGElement>(null)
   const gesture = useRef<Gesture | undefined>(undefined)
+  const contextTarget = useRef<{ target: MapTarget; x: number; y: number; time: number } | undefined>(undefined)
   const next = useRef<Sample | undefined>(undefined)
   const frame = useRef(0)
   const state = useRef(s)
@@ -122,7 +123,13 @@ export function MapCanvas({ s }: { s: Studio }) {
     }
   }, [])
   function down(e: PointerEvent<SVGSVGElement>) {
-    if (print || s.zooming || !e.isPrimary || e.button > 1 || gesture.current) return
+    contextTarget.current = undefined
+    if (print || s.zooming || !e.isPrimary || gesture.current) return
+    // Browsers can round contextmenu coordinates to whole CSS pixels. Near a
+    // boundary that can put the menu in a different region than pointerdown.
+    if (e.button === 2)
+      contextTarget.current = { target: hit(e.target), x: e.clientX, y: e.clientY, time: e.timeStamp }
+    if (e.button > 1) return
     if (s.editId) {
       const focused = document.activeElement
       if (focused instanceof HTMLElement) focused.blur()
@@ -197,7 +204,8 @@ export function MapCanvas({ s }: { s: Studio }) {
     cancel()
     if (g.moved && g.action === 'move') {
       const map = dragMap(g.start, g.target, at, p, g.ids, e.shiftKey, e.altKey)
-      const selected = (part === 'point' || part === 'label') && !s.ids.includes(id) ? [id] : s.ids
+      const selected =
+        (part === 'point' || part === 'label' || part === 'leaderJoint') && !s.ids.includes(id) ? [id] : s.ids
       s.change(map, selected)
       s.feature('drag')
     } else if (g.moved && g.action === 'box') {
@@ -214,7 +222,8 @@ export function MapCanvas({ s }: { s: Studio }) {
         ry: mapRound(e.shiftKey ? rx : ry),
       })
     } else if (g.action === 'place') s.addPoint(at)
-    else if (part === 'region' || part === 'label' || part === 'point') s.pick(id, modifier(e))
+    else if (part === 'region' || part === 'label' || part === 'point' || part === 'leaderJoint')
+      s.pick(id, modifier(e))
     else if (part === 'bend' && m.type === 'worldMap') {
       const route = m.routes?.[Number(id)]
       if (route) s.select(['pin:' + route.from, 'pin:' + route.to])
@@ -225,8 +234,15 @@ export function MapCanvas({ s }: { s: Studio }) {
       e.preventDefault()
       return
     }
-    const { part, id } = hit(e.target)
-    if (part === 'point' || part === 'label' || part === 'region') {
+    const press = contextTarget.current
+    contextTarget.current = undefined
+    const same =
+      press &&
+      e.timeStamp - press.time < 1500 &&
+      Math.abs(press.x - e.clientX) < 1.1 &&
+      Math.abs(press.y - e.clientY) < 1.1
+    const { part, id } = same ? press.target : hit(e.target)
+    if (part === 'point' || part === 'label' || part === 'region' || part === 'leaderJoint') {
       if (!s.ids.includes(id)) s.select(modifier(e) ? union(s.ids, [id]) : [id])
     }
   }
@@ -270,7 +286,11 @@ export function MapCanvas({ s }: { s: Studio }) {
                   if (print || tool !== 'select') return
                   const { id, part } = hit(e.target)
                   if (
-                    (part === 'label' || part === 'region' || part === 'point' || part === 'cardBadge') &&
+                    (part === 'label' ||
+                      part === 'region' ||
+                      part === 'point' ||
+                      part === 'cardBadge' ||
+                      part === 'leaderJoint') &&
                     s.byId.has(id)
                   ) {
                     s.select([id])
@@ -279,7 +299,13 @@ export function MapCanvas({ s }: { s: Studio }) {
                 }}
               >
                 <Layer
-                  m={view.type === 'koreaMap' && !s.atlas.ready ? { ...view, rivers: undefined } : view}
+                  m={
+                    s.atlas.ready
+                      ? view
+                      : view.type === 'koreaMap'
+                        ? { ...view, rivers: undefined }
+                        : { ...view, divisions: undefined }
+                  }
                   quick={fast}
                 />
                 {scope && (

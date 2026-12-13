@@ -21,7 +21,9 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     place(legend);
     legend.fontSize = px(legend.fontSize ?? 13);
   }
-  for (const r of (m.type === "worldMap" ? m.countries : m.regions) ?? []) {
+  for (const r of m.type === "worldMap"
+    ? [...(m.countries ?? []), ...(m.divisions?.regions ?? [])]
+    : (m.regions ?? [])) {
     for (const key of ["dx", "dy", "radius", "fontSize", "haloWidth", "leaderWidth", "leaderRun"] as const)
       if (r[key] != null) r[key] = px(r[key]);
     if (r.card) r.card = scaledCard(r.card, px);
@@ -64,6 +66,10 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     if (m.offsetX != null) m.offsetX = px(m.offsetX);
     if (m.grid?.labels) m.grid.fontSize = px(m.grid.fontSize ?? Math.min((source.fontSize ?? 24) * 0.69, 15));
     else if (m.grid?.fontSize != null) m.grid.fontSize = px(m.grid.fontSize);
+    if (m.divisions) {
+      m.divisions.strokeWidth = px(m.divisions.strokeWidth ?? 0.55);
+      if (m.divisions.dash) m.divisions.dash = m.divisions.dash.map(px);
+    }
     if (m.borderStyle) {
       const s = m.borderStyle;
       s.strokeWidth = px(s.strokeWidth ?? source.strokeWidth ?? 0.65);

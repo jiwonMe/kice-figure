@@ -204,7 +204,7 @@ function RegionStyle({ s }: { s: Studio }) {
         )}
       </div>
       <RegionPattern s={s} />
-      {s.m.type === 'worldMap' && <BorderControls s={s} m={s.m} />}
+      {s.m.type === 'worldMap' && !s.m.divisions && <BorderControls s={s} m={s.m} />}
     </section>
   )
 }
@@ -212,7 +212,7 @@ function Labels({ s }: { s: Studio }) {
   const { m, ids } = s
   const tag = ids.length === 1 ? ids[0] : ''
   const size = fontOf(m)
-  const has = ids.some((id) => s.label(id))
+  const has = ids.some((id) => s.label(id) || s.byId.get(id)?.row.leaderOnly)
   const canName = s.points.every((id) => {
     const point = m.type === 'worldMap' ? m.pins?.[pinIndex(id)] : undefined
     return point && !!atCity(point)

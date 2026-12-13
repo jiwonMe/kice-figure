@@ -1,8 +1,25 @@
 import {parseClipboard, clipboardField} from "../workspace/sheet.js";
 import {type MapObject, placeName, searchPlaces, mapPlaces} from "./map-places.js";
 import {patchRows, rowsOf, fontOf} from "./map-edit.js";
-import {type MapClasses} from "./map-regions.js";
+import {regionFill, type MapClasses, type MapRegion} from "./map-regions.js";
 
+/** A numeric legend is shared across both administrative levels. Freeze all of its fills,
+ * including rows at the level that is currently hidden in the editor. */
+export function clearMapClasses(m: MapObject): MapObject {
+  if (!m.classes) return m;
+  const freeze = (rows?: MapRegion[]) =>
+    rows?.map((r) => {
+      const {value, ...rest} = r;
+      return value === undefined ? r : {...rest, fill: regionFill(r, m.classes)};
+    });
+  const {classes: unused, ...map} = m;
+  if (map.type === "koreaMap") return {...map, regions: freeze(map.regions)};
+  return {
+    ...map,
+    countries: freeze(map.countries),
+    ...(map.divisions && {divisions: {...map.divisions, regions: freeze(map.divisions.regions)}}),
+  };
+}
 export function defaultLegend(m: MapObject) {
   const s = Math.round(Math.min(fontOf(m) * 0.67, m.width / 23, m.height / 16) * 10) / 10;
   return {x: Math.max(1, s * 0.6), y: Math.max(1, s * 0.6), fontSize: Math.max(0.1, s)};
@@ -45,9 +62,10 @@ export function readMapData(m: MapObject, raw: string) {
   const errors: string[] = [];
   const entries = new Map<string, {value?: number; label?: string}>();
   const first = matrix[0]?.map((x) => x.trim().toLocaleLowerCase()) ?? [];
-  const header = /^(지역|시군구|시군|시도|국가|지명|지역명|국가명|코드|id|name|country|지역 코드|지역코드)$/.test(
-    first[0],
-  );
+  const header =
+    /^(지역|시군구|시군|시도|국가|주|주명|주·도|도도부현|성|state|province|지명|지역명|국가명|코드|id|name|country|지역 코드|지역코드)$/.test(
+      first[0],
+    );
   const labelFirst = header && /^(라벨|기호|이름|label)$/.test(first[1]);
   if (matrix.length > 1000) return {errors: ["한 번에 1,000행까지 붙여 넣을 수 있습니다."], entries, map: m};
   matrix.forEach((line, i) => {
@@ -61,7 +79,7 @@ export function readMapData(m: MapObject, raw: string) {
     }
     const found = searchPlaces(
       places,
-      m.type === "worldMap" && /^\d{1,2}$/.test(name) ? name.padStart(3, "0") : name,
+      m.type === "worldMap" && !m.divisions && /^\d{1,2}$/.test(name) ? name.padStart(3, "0") : name,
       true,
     );
     if (found.length !== 1) {

@@ -3,12 +3,15 @@ import { useState } from 'react'
 import { ColorControl, Slider, Toggle } from 'dialkit'
 import { MapPinned, Trash2, ListTree } from 'lucide-react'
 import { useMaps } from './MapProvider'
-import { countries } from '../../src/maps/map-places'
+import { mapPlaces, placeName } from '../../src/maps/map-places'
+import { regionKey } from '../../src/maps/division-index'
+import { rowsOf } from '../../src/maps/map-edit'
+import { clearMapClasses } from '../../src/maps/map-data'
 import { Button } from '../components/ui/button'
 import { Input } from '../components/ui/input'
 import { type Path, type Update } from '../model'
 import { type WorldMapMark } from '../../src/maps/world-map'
-import { provinces, koreaRegions, type KoreaMapMark } from '../../src/maps/korea-map'
+import { provinces, type KoreaMapMark } from '../../src/maps/korea-map'
 import { binLabel, regionFill, type MapClasses, type MapRegion } from '../../src/maps/map-regions'
 
 const selectClass = 'h-8 rounded bg-secondary px-2 w-full'
@@ -57,16 +60,17 @@ export function MapLaunch({ map, base, update }: Props) {
 }
 export function MapRegions({ map, base, update, launch = true }: Props & { launch?: boolean }) {
   const korea = map.type === 'koreaMap'
-  const regions = korea ? koreaRegions(map) : countries
-  const rows = (korea ? map.regions : map.countries) ?? []
-  const path = [...base, korea ? 'regions' : 'countries']
+  const regions = mapPlaces(map)
+  const rows = rowsOf(map)
+  const path = [...base, ...(korea ? ['regions'] : regionKey(map))]
+  const addLabel = korea ? '지역 추가' : map.divisions ? '주·도 추가' : '국가 추가'
   const classes = map.classes
   const [selected, select] = useState('')
   const visible = rows.filter((r) => regions.some((a) => a.id === r.id))
   const current = visible.find((r) => r.id === selected) ?? visible[0]
   const title = (id: string) => {
     const r = regions.find((r) => r.id === id)
-    return (r && 'province' in r ? `${r.province} ` : '') + (r?.name ?? '') + ` (${id})`
+    return (r ? placeName(r) : '') + ` (${id})`
   }
   const put = (row: MapRegion, key = '') =>
     update([[path, rows.map((r) => (r.id === row.id ? row : r))]], key ? `${path}.${row.id}.${key}` : '')
@@ -135,14 +139,9 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
           <small className="text-muted-foreground">2025. 1. 1. 기준 · 통계청 SGIS / admdongkor</small>
         </>
       )}
-      <select
-        value=""
-        className={selectClass}
-        aria-label={korea ? '지역 추가' : '국가 추가'}
-        onChange={(e) => add(e.target.value)}
-      >
+      <select value="" className={selectClass} aria-label={addLabel} onChange={(e) => add(e.target.value)}>
         <option value="" disabled>
-          {korea ? '지역 추가' : '국가 추가'}
+          {addLabel}
         </option>
         {regions
           .filter((r) => !rows.some((row) => row.id === r.id))
@@ -296,19 +295,7 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
             variant="secondary"
             size="xs"
             onClick={() => {
-              const { classes: _, ...rest } = map
-              update([
-                [
-                  base,
-                  {
-                    ...rest,
-                    [korea ? 'regions' : 'countries']: rows.map((r) => {
-                      const { value, ...rest } = r
-                      return { ...rest, fill: regionFill(r, classes) }
-                    }),
-                  },
-                ],
-              ])
+              update([[base, clearMapClasses(map)]])
             }}
           >
             색상만 남기고 구간 해제

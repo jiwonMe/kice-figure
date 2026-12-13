@@ -1,5 +1,6 @@
 import { GitFork, MoveUpRight, CornerUpRight } from 'lucide-react'
-import { extent, leaderJoint } from '../../src/maps/map-leader'
+import { Toggle } from './MapInputs'
+import { bareLeader, extent, leaderJoint } from '../../src/maps/map-leader'
 import { landings } from '../../src/maps/map-landings'
 import { changeLabels } from '../../src/maps/map-labels'
 import { mapRound } from '../../src/maps/map-edit'
@@ -15,7 +16,14 @@ export function setLeader(s: Studio, mode: Mode) {
       const q = s.byId.get(id)
       if (!q || q.row.card) return {}
       const label = q.row.label || s.title(id)
-      const row = { ...q.row, label, leader: true, leaderStyle: mode, leaderRun: undefined }
+      const row = {
+        ...q.row,
+        label,
+        leader: true,
+        leaderStyle: mode,
+        leaderRun: undefined,
+        leaderOnly: mode === 'fork' ? q.row.leaderOnly : undefined,
+      }
       if (mode === 'straight' || leaderJoint(row, q, q.size)) return row
       const { width } = extent(label, q.size)
       if (mode === 'fork') {
@@ -89,7 +97,30 @@ export function RegionLeaders({ s }: { s: Studio }) {
           </button>
         ))}
       </div>
-      {showLines && (
+      {mode === 'fork' && (
+        <Toggle
+          checked={!!bareLeader(row)}
+          change={(leaderOnly) =>
+            s.change(
+              changeLabels(m, ids, (id) => {
+                const q = s.byId.get(id)
+                if (!q) return {}
+                const joint = leaderJoint(q.row, q, q.size)
+                return leaderOnly
+                  ? {
+                      leaderOnly,
+                      leaderRun: undefined,
+                      ...(joint && { dx: mapRound(joint.elbow.x - q.x), dy: mapRound(joint.elbow.y - q.y) }),
+                    }
+                  : { leaderOnly: false, label: q.row.label || s.title(id) }
+              }),
+            )
+          }
+        >
+          글자 없이 갈래만
+        </Toggle>
+      )}
+      {showLines && !bareLeader(row) && (
         <label className="ms-row">
           <span>연결할 줄</span>
           <select
@@ -132,7 +163,11 @@ export function RegionLeaders({ s }: { s: Studio }) {
           <small>{count < 2 ? '도곽 안에 한 곳만 보입니다.' : '떨어진 구역을 함께 가리킵니다.'}</small>
         </div>
       )}
-      {(mode === 'fork' || mode === 'elbow') && <small>파란 연결점을 끌어 위치 조절 · Shift ¼씩 · Alt 자동</small>}
+      {bareLeader(row) ? (
+        <small>파란 연결점을 끌어 이동 · Shift 축 고정 · 더블클릭해 기호 추가</small>
+      ) : (
+        (mode === 'fork' || mode === 'elbow') && <small>파란 연결점을 끌어 위치 조절 · Shift ¼씩 · Alt 자동</small>
+      )}
     </>
   )
 }
