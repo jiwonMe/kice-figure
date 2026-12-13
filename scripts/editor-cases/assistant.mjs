@@ -70,6 +70,66 @@ async function service(page, script) {
   return log;
 }
 export default {
+  async aiSelectionContext({page, wait, shot, h, json, insert, tap}) {
+    const replies = [
+      {summary: "포물선 운동", patch: [add({preset: "trajectory", at: {x: 315, y: 174}, set: {name: "실험 경로"}})]},
+      {summary: "지점의 이름을 변경", patch: [replace("/marks/0/points/1/label/text", "최고점")]},
+      done,
+      done,
+    ];
+    const log = await service(page, (i) => replies[i] ?? done);
+    await start(page);
+    await configure(page, {reviews: 0, examples: 0});
+    await type(page, "포물선 운동 경로를 만들어 줘");
+    await received(page);
+    const policy = log[0].payload.messages[0].content;
+    assert.ok(policy.includes("기본 도형으로 그리는 것은 최후의 수단"));
+    assert.ok(policy.includes("trajectory") && policy.includes("strata") && policy.includes("flowDiagram"));
+    assert.ok(log[0].words.includes("trajectory →"));
+    await button(page, "적용");
+    await button(page, "도판 AI 닫기");
+    const marker = (await json()).marks[0];
+    assert.equal(marker.type, "trajectory");
+    assert.equal(marker.name, "실험 경로");
+    await tap(h("위치 2 시각"));
+    await page.keyboard.press("Control+k");
+    await page.locator(".ai-context-chip img").waitFor();
+    await wait(190);
+    await shot("ai-focus-chip");
+    await button(page, "선택 영역 미리보기");
+    await page.getByAltText("선택한 부분 확대").waitFor();
+    const crop = await page.getByAltText("선택한 부분 확대").getAttribute("src");
+    await wait(230);
+    await shot("ai-focus-preview");
+    await page.keyboard.press("Escape");
+    await type(page, "여기를 최고점으로 표기해 줘");
+    await received(page);
+    assert.equal(log[1].images.length, 2);
+    assert.equal(log[1].images[1], crop);
+    assert.notEqual(log[1].images[0], crop);
+    assert.match(log[1].words, /Original canvas selection/);
+    assert.ok(log[1].words.includes("/marks/0/points/1"));
+    assert.ok(log[1].words.includes("Entire artboard"));
+    await button(page, "적용");
+    await button(page, "도판 AI 닫기");
+    assert.equal((await json()).marks[0].points[1].label.text, "최고점");
+    await insert("수직선과 구간");
+    await page.keyboard.press("Control+a");
+    await wait();
+    await page.locator('.layer[data-layer-id="0"] .name').click({button: "right"});
+    await page.getByRole("menuitem", {name: "AI에 선택 영역 참조"}).click();
+    await page.locator(".ai-context-chip img").waitFor();
+    assert.match(await page.locator(".ai-context-chip").textContent(), /2개 레이어/);
+    await type(page, "선택한 둘을 참조");
+    await received(page);
+    assert.ok(log[2].words.includes('"selectedLayers":2'));
+    assert.ok(log[2].words.includes("/marks/0") && log[2].words.includes("/marks/1"));
+    await button(page, "선택 참조 지우기");
+    await type(page, "선택은 그대로");
+    await received(page);
+    assert.ok(!log[3].words.includes("Original canvas selection"));
+    assert.equal(log[3].images.length, 1);
+  },
   async aiImages({page, wait, json, shot}) {
     const log = await service(page, (i) => (i === 0 ? {patch: [add(element("그래프", 143))]} : done));
     await start(page);

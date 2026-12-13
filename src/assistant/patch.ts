@@ -100,10 +100,25 @@ export function parseResult(text: string): Result {
 }
 
 /** Emit ordinary editable marks for the short forms in the model contract. */
-export function expandMark(raw: unknown): unknown {
+export type PresetFactory = (key: string, at?: {x: number; y: number}, page?: FigureSpec["page"]) => unknown;
+export function expandMark(raw: unknown, create?: PresetFactory, page?: FigureSpec["page"]): unknown {
   if (!object(raw)) return raw;
+  if (Object.hasOwn(raw, "preset")) {
+    const {preset, at, set} = raw;
+    if (typeof preset !== "string" || !create) throw Error("사용 가능한 전용 요소 이름을 확인하세요.");
+    if (at !== undefined && (!object(at) || !Number.isFinite(at.x) || !Number.isFinite(at.y)))
+      throw Error("요소 삽입 위치의 x, y를 숫자로 지정하세요.");
+    if (set !== undefined && (!object(set) || Object.hasOwn(set, "type") || Object.hasOwn(set, "marks")))
+      throw Error("set에는 변경할 전용 요소의 속성만 지정하세요.");
+    if (Object.keys(raw).some((k) => !["preset", "at", "set"].includes(k)))
+      throw Error("preset, at, set만 쓸 수 있습니다. 덮어쓸 속성은 set에 넣으세요.");
+    const value = create(preset, at, page);
+    if (!object(value)) throw Error("에디터에 등록된 전용 요소를 선택하세요. " + preset);
+    return {...value, ...set};
+  }
   const {type, name, ...fields} = raw;
-  if (type === "group" && Array.isArray(fields.marks)) return {...raw, marks: fields.marks.map(expandMark)};
+  if (type === "group" && Array.isArray(fields.marks))
+    return {...raw, marks: fields.marks.map((v) => expandMark(v, create, page))};
   if (raw.encode || !["rect", "rule", "text", "circle", "symbol", "arrow"].includes(type)) return raw;
   if (type === "arrow") {
     const {x, y, x2, y2, ...rest} = fields;
@@ -131,7 +146,7 @@ export function expandMark(raw: unknown): unknown {
   const update = Object.fromEntries(Object.entries({...attrs, ...fields}).map(([key, value]) => [key, {value}]));
   return {type: kind, ...(name ? {name} : {}), encode: {update}};
 }
-function applyStep(doc: FigureSpec, change: StepChange, scope: EditScope) {
+function applyStep(doc: FigureSpec, change: StepChange, scope: EditScope, create?: PresetFactory) {
   const {path, op} = change;
   const parts = pointer(path);
   const add = op === "add";
@@ -154,8 +169,8 @@ function applyStep(doc: FigureSpec, change: StepChange, scope: EditScope) {
   let value = change.value;
   if (op !== "remove") {
     examine(value);
-    if (parts.at(-2) === "marks") value = expandMark(value);
-    if (key === "marks" && Array.isArray(value)) value = value.map(expandMark);
+    if (parts.at(-2) === "marks") value = expandMark(value, create, doc.page);
+    if (key === "marks" && Array.isArray(value)) value = value.map((v) => expandMark(v, create, doc.page));
     if (key === "type" && value === "image") throw Error("새 도판은 벡터 도형으로 작성하세요.");
   }
   if (Array.isArray(cur)) {
@@ -181,6 +196,7 @@ export function applyResult(
   reply: Result,
   scope: EditScope = {},
   refs = new Map<string, FigureSpec>(),
+  create?: PresetFactory,
 ): Proposal {
   const {patch: changes, base, summary} = reply;
   let next = structuredClone(doc);
@@ -198,12 +214,12 @@ export function applyResult(
         figureVersion: 1,
         ...(!f.page && !f.width ? {page: doc.page} : {}),
         ...f,
-        marks: f.marks.map(expandMark),
+        marks: f.marks.map((v) => expandMark(v, create, f.page ?? doc.page)),
       });
     }
   }
   next.marks ??= [];
-  for (const item of changes) applyStep(next, item, scope);
+  for (const item of changes) applyStep(next, item, scope, create);
   const out = assertFigureSchema(next);
   const page = out.page;
   if (page && [page.width, page.height].some((x) => x <= 0 || x > 8192))

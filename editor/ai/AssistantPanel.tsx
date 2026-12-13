@@ -35,7 +35,7 @@ import { modelName } from './connection'
 import { UsageLink } from './ConnectionDialog'
 import { searchReferences } from './sources'
 import type { Assistant, Status } from './useAssistant'
-import { AttachmentButton, Attachments } from './Attachments'
+import { SelectionReference, AttachmentButton, Attachments } from './Attachments'
 import './assistant.css'
 
 const caption = (row: Entry) => examCaption(row) + ' · ' + (row.id.match(/F0*(\d+)$/)?.[1] ?? '1') + '번 그림'
@@ -314,6 +314,11 @@ function Result({ ai, job, fold }: { ai: Assistant; job: Run; fold: () => void }
     <div className="ai-results">
       <div className="ai-said">{job.task}</div>
       <div className="ai-small">
+        {job.subject && (
+          <span className="ai-job-context" title={job.subject}>
+            선택 참조 · {job.subject}
+          </span>
+        )}
         {job.only.length ? '선택 ' + job.only.length + '개만' : '전체 도판'}
         {job.items.length ? ' · 기출 ' + job.items.length + '개 참고' : ''}
       </div>
@@ -495,6 +500,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
             </button>
           )}
         </div>
+        <SelectionReference ai={ai} />
         <Attachments ai={ai} />
         <textarea
           ref={ai.textRef}

@@ -2,7 +2,8 @@ import { useImageInputs, type Attachment } from './useImageInputs'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { generateFigure, type RenderCheck, type ProgressEvent, type Version } from '../../src/assistant/engine'
 import { ProviderError } from '../../src/assistant/wire'
-import { hiddenLayer, layerLocks, lockOwner } from '../../src/layer-selection'
+import { currentSelection } from './selectionContext'
+import type { FocusContext } from '../../src/assistant/protocol'
 import { layerIds } from '../selection'
 import type { Entry } from '../Library'
 import type { Frame } from '../useDocuments'
@@ -10,8 +11,8 @@ import type { Reference } from '../Reference'
 import { draw, type Drawing } from '../render'
 import { useConnection, modelName } from './connection'
 import { complete } from './transport'
-import { inspectRender } from './proof'
-import { guidance, prepareExamples, relevant } from './sources'
+import { inspectRender, sampleSelection } from './proof'
+import { factory, guidance, prepareExamples, relevant } from './sources'
 export type Option = Version<Drawing>
 export type Status = 'search' | 'snapshot' | ProgressEvent['stage'] | 'finished' | 'stopped' | 'error'
 type Job = {
@@ -25,6 +26,8 @@ type Job = {
   versions: Option[]
   items: Entry[]
   images: Attachment[]
+  context?: FocusContext
+  subject?: string
   only: string[]
   review: number
   reviews: number
@@ -72,11 +75,37 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
   const files = useImageInputs(busy)
   const current = job?.versions[index]
   const stale = !!job && (job.source.doc !== frame.doc || job.source.hidden !== frame.hidden)
-  const selected = useMemo(() => {
-    if (!active || !open) return []
-    const locks = layerLocks(frame.doc)
-    return layerIds(frame).filter((k) => !hiddenLayer(k, frame.hidden) && !lockOwner(k, locks))
-  }, [active, open, frame])
+  const [dismissed, omit] = useState('')
+  const [preview, picture] = useState<{ frame: Frame; value: FocusContext }>()
+  const basis = current && job ? job.source : frame
+  const context = useMemo(() => (active && open ? currentSelection(basis) : undefined), [active, open, basis])
+  const selected = context?.editable ?? []
+  const contextual = !!context && (only || context.key !== dismissed)
+  const sample = contextual && preview?.frame === basis ? preview.value : undefined
+  useEffect(() => {
+    if (!context || !contextual || sample || busy) return
+    const abort = new AbortController()
+    const timer = setTimeout(() => {
+      void sampleSelection(basis, context, abort.signal)
+        .then((value) => {
+          if (!abort.signal.aborted) picture({ frame: basis, value })
+        })
+        .catch(() => {
+          /* The submit path retries and reports failures. */
+        })
+    }, 130)
+    return () => {
+      clearTimeout(timer)
+      abort.abort()
+    }
+  }, [context, contextual, sample, busy, basis])
+  useEffect(() => {
+    if (context?.key && dismissed && context.key !== dismissed) omit('')
+  }, [context?.key, dismissed])
+  function referSelection(on: boolean) {
+    if (!on) limit(false)
+    omit(on ? '' : (context?.key ?? ''))
+  }
   const picked = only ? selected : []
   const tracking: 'ready' | 'running' | undefined = busy ? 'running' : current ? 'ready' : undefined
   const panel = open && active
@@ -103,7 +132,10 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
   }, [present])
   useEffect(() => () => control.current?.abort(), [])
   function launch(selectedOnly?: boolean) {
-    if (selectedOnly !== undefined) limit(selectedOnly && !!layerIds(frame).length)
+    if (selectedOnly !== undefined) {
+      omit('')
+      limit(selectedOnly && !!layerIds(frame).length)
+    }
     show(true)
     inspect(true)
     reveal()
@@ -161,6 +193,7 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
       task,
       items: examples,
       images: files.images,
+      subject: contextual ? context?.caption : undefined,
       versions: prior,
       only: scoped,
       channel: connection.channel,
@@ -188,7 +221,10 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
       patch({ step: 'snapshot', missing: refs.missing.length })
       const before = start ?? (await inspectRender(source.drawing, source.hidden, signal))
       signal.throwIfAborted()
-      patch({ before: initial.before ?? before })
+      const selectedArea =
+        context && contextual ? (sample ?? (await sampleSelection(source, context, signal))) : undefined
+      signal.throwIfAborted()
+      patch({ before: initial.before ?? before, context: selectedArea })
       let versions = prior
       let tick = 0
       const result = await generateFigure({
@@ -196,9 +232,11 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
         source: input,
         before,
         scope: { selected: scoped, hidden: source.hidden },
+        focus: selectedArea,
         attachments: files.images.map((f) => f.src),
         examples: refs.examples,
         editable: refs.editable,
+        create: factory(before.drawing),
         guidance: guidance(task, input, examples, before.drawing),
         reviews: connection.reviews,
         signal,
@@ -256,6 +294,10 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
   return {
     open,
     files,
+    context,
+    sample,
+    contextual,
+    referSelection,
     request,
     imageTask,
     launch,

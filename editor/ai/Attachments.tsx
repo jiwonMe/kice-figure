@@ -1,8 +1,73 @@
 import { useState } from 'react'
-import { LoaderCircle, ImagePlus, Paperclip, X, Maximize2 } from 'lucide-react'
+import { Plus, Scan, LoaderCircle, ImagePlus, Paperclip, X, Maximize2 } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
 import { supported } from './useImageInputs'
 import type { Assistant } from './useAssistant'
+
+export function SelectionReference({ ai }: { ai: Assistant }) {
+  const [show, view] = useState(false)
+  const { context, contextual, sample, referSelection, job } = ai
+  if (!context || ai.busy) return null
+  if (!contextual)
+    return (
+      <button className="ai-return-context" onClick={() => referSelection(true)} title={context.names.join(', ')}>
+        <Plus />
+        현재 선택 참조
+      </button>
+    )
+  const image = sample?.image ?? (ai.current ? job?.context?.image : undefined)
+  const caption = context.caption
+  const fixed = !!(ai.current && job?.only.length)
+  const readOnly = !context.editable.length
+  return (
+    <div className="ai-context" data-locked={readOnly}>
+      <button
+        aria-label="선택 영역 미리보기"
+        className="ai-context-chip"
+        onClick={() => view(true)}
+        title={context.names.join(', ')}
+      >
+        {image ? <img alt="" src={image} /> : <Scan />}
+        <span>
+          <small>{readOnly ? '잠긴 레이어 참조' : ai.current ? '요청 당시 선택 참조' : '현재 선택 참조'}</small>
+          <strong>{caption}</strong>
+        </span>
+      </button>
+      {!fixed && (
+        <button
+          className="ai-context-clear"
+          aria-label="선택 참조 지우기"
+          title="선택 정보와 확대 이미지 제외"
+          onClick={() => referSelection(false)}
+        >
+          <X />
+        </button>
+      )}
+      {show && (
+        <Dialog open onOpenChange={view}>
+          <DialogContent className="ai-photo ai-selection-photo" onOpenAutoFocus={(e) => e.preventDefault()}>
+            <DialogTitle>{caption}</DialogTitle>
+            <DialogDescription>
+              전체 도판과 함께 이 위치와 선택 정보를 참조합니다. 보라색 테두리는 선택을 알리는 표시입니다.
+            </DialogDescription>
+            <div className="ai-focus-view">
+              {image ? (
+                <img src={image} alt="선택한 부분 확대" />
+              ) : (
+                <p>{sample ? '선택한 레이어의 정보만 참조합니다.' : '이미지 준비 중…'}</p>
+              )}
+            </div>
+            <div className="ai-context-names">
+              {context.names.map((item, i) => (
+                <span key={context.ids[i]}>{item}</span>
+              ))}
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+    </div>
+  )
+}
 
 export function AttachmentButton({ ai }: { ai: Assistant }) {
   const { files } = ai

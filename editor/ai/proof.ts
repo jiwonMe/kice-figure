@@ -1,3 +1,6 @@
+import { locateSelection, focusCrop, type CurrentSelection } from './selectionContext'
+import type { Frame } from '../useDocuments'
+import type { FocusContext } from '../../src/assistant/protocol'
 import { drawingElement, positionMaps, type Drawing } from '../render'
 import type { RenderCheck } from '../../src/assistant/engine'
 
@@ -83,6 +86,46 @@ export async function sampleImage(src: string, signal: AbortSignal, side = 560) 
     throw Error('지원하지 않는 참조 이미지입니다.')
   return encode((await raster(src, side, signal)).canvas)
 }
+function paper(drawing: Drawing, hidden: Set<string>) {
+  const svg = drawingElement(drawing.svg, hidden, drawing.text)
+  positionMaps(svg, drawing.positions)
+  svg.querySelectorAll('[data-layer][display="none"]').forEach((el) => el.remove())
+  svg.setAttribute('width', String(drawing.width))
+  svg.setAttribute('height', String(drawing.height))
+  const holder = document.createElement('div')
+  holder.setAttribute('aria-hidden', 'true')
+  holder.style.cssText =
+    'position:fixed;pointer-events:none;left:-20000px;top:0;opacity:0;width:max-content;height:max-content;contain:layout style'
+  holder.append(svg)
+  document.body.append(holder)
+  return { svg, holder }
+}
+
+export async function sampleSelection(
+  frame: Frame,
+  selected: CurrentSelection,
+  signal: AbortSignal,
+): Promise<FocusContext> {
+  signal.throwIfAborted()
+  const { svg, holder } = paper(frame.drawing, frame.hidden)
+  try {
+    await document.fonts.ready
+    signal.throwIfAborted()
+    const area = locateSelection(svg, frame, selected)
+    const crop = focusCrop(svg, area, frame)
+    if (!crop) return { info: area.info }
+    const url = URL.createObjectURL(
+      new Blob([new XMLSerializer().serializeToString(crop)], { type: 'image/svg+xml' }),
+    )
+    try {
+      return { info: area.info, image: await sampleImage(url, signal, 820) }
+    } finally {
+      URL.revokeObjectURL(url)
+    }
+  } finally {
+    holder.remove()
+  }
+}
 /** Use the sanitized, evaluated scene at its print dimensions. The feedback
  * image excludes all handles, guides, selection boxes and hidden layers. */
 export async function inspectRender(
@@ -94,20 +137,10 @@ export async function inspectRender(
   const { width, height } = drawing
   if (!width || !height || width > 8192 || height > 8192)
     throw Error('AI 미리보기에서는 한 변이 8192 이하인 아트보드를 사용할 수 있습니다.')
-  const svg = drawingElement(drawing.svg, hidden, drawing.text)
-  positionMaps(svg, drawing.positions)
-  svg.querySelectorAll('[data-layer][display="none"]').forEach((el) => el.remove())
-  svg.setAttribute('width', String(width))
-  svg.setAttribute('height', String(height))
+  const { svg, holder } = paper(drawing, hidden)
   const source = URL.createObjectURL(
     new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }),
   )
-  const holder = document.createElement('div')
-  holder.setAttribute('aria-hidden', 'true')
-  holder.style.cssText =
-    'position:fixed;pointer-events:none;left:-20000px;top:0;opacity:0;width:max-content;height:max-content;contain:layout style'
-  holder.append(svg)
-  document.body.append(holder)
   try {
     await document.fonts.ready
     const notes = warnings(svg, width, height)

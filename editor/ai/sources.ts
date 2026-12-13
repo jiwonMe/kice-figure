@@ -1,3 +1,6 @@
+import { presets } from '../../src/assistant/native'
+import type { PresetFactory } from '../../src/assistant/patch'
+import { devicePieces, glassPieces, isPiece, pieceTitle } from '../../src/piece-compose'
 import { describe } from '../../src/assistant/engine'
 import type { ReferenceInput } from '../../src/assistant/protocol'
 import { referenceIndex, requestedTypes } from '../../src/assistant/references'
@@ -6,7 +9,7 @@ import { caption, type Entry } from '../Library'
 import type { ReferenceImage } from '../Reference'
 import { createObject, type ObjectKind } from '../objects'
 import type { Document } from '../model'
-import { figureFormats, scienceKind } from '../science-catalog'
+import { figureFormats } from '../science-catalog'
 import { sampleImage } from './proof'
 
 const catalog = new WeakMap<Entry[], ReturnType<typeof referenceIndex<Entry>>>()
@@ -41,23 +44,33 @@ export function relevant(
   }
   return chosen
 }
+const pieces = [...devicePieces, ...glassPieces]
+const kit =
+  'Additional preset keys (individual equipment): ' + pieces.map((k) => k + ' · ' + pieceTitle(k)).join(', ')
+export function factory(size: { width: number; height: number }): PresetFactory {
+  return (kind, at, page) => {
+    if (!Object.hasOwn(presets, kind) && !isPiece(kind)) return
+    return createObject(kind as ObjectKind, page ?? size, 0, at)
+  }
+}
 export function guidance(task: string, doc: Document, rows: Entry[], size: { width: number; height: number }) {
   const candidates = [
     ...new Set([
       ...requestedTypes(task),
+      ...pieces.filter((k) => task.includes(pieceTitle(k))),
       ...figureFormats(doc.marks ?? []),
       ...rows.flatMap((e) => e.formats ?? []),
     ]),
   ]
   const samples = new Set<string>()
-  let text = ''
+  let text = kit + '\n'
+  const build = factory(size)
   for (const kind of candidates) {
-    if (!scienceKind(kind) && !['circuit', 'table', 'geographic'].includes(kind)) continue
     if (samples.size >= 4) break
     const key = (kind === 'geographic' ? 'worldMap' : kind) as ObjectKind
-    const sample = createObject(key, size, 0)
+    const sample = build(key)
     if (!sample) continue
-    const data = JSON.stringify(sample)
+    const data = key + ' → ' + JSON.stringify(sample)
     if (data.length + text.length > 22000) continue
     text += data + '\n'
     samples.add(kind)

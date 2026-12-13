@@ -19,6 +19,9 @@ test("both provider formats get the current render first; ChatGPT receives only 
   const a = requestBody("vision", sample, "responses", true);
   assert.deepEqual(Object.keys(a).sort(), ["input", "instructions", "model", "store", "stream"]);
   assert.equal(a.store, false);
+  assert.match(a.instructions!, /기본 도형으로 그리는 것은 최후/);
+  assert.match(a.instructions!, /strata · 지층/);
+  assert.match(a.instructions!, /opticalBench/);
   assert.equal(a.stream, true);
   assert.deepEqual(a.input![0].content[1], {type: "input_image", image_url: image});
   const b = requestBody("vision", sample, "chat", false);
@@ -102,4 +105,14 @@ test("uploaded images remain ordered between the canvas and retrieved examples",
   );
   assert.ok(!validRequest({...sample, attachments: ["https://example.invalid/picture.png"]}));
   assert.ok(!validRequest({...sample, attachments: [a, b, a, b, a]}));
+});
+
+test("the selected region is marked as reference, not a replacement for edit scope or the clean artboard", () => {
+  const focus = {info: '{"path":"/marks/3"}', image: "data:image/png;base64,Yg=="};
+  const request = requestBody("vision", {...sample, focus}, "responses", true);
+  const parts = request.input![0].content;
+  assert.equal(parts[1].image_url, sample.image);
+  assert.match(JSON.stringify(parts[2]), /Original canvas selection/);
+  assert.ok(JSON.stringify(parts).includes(focus.image));
+  assert.equal(validRequest({...sample, focus: {...focus, image: "file://image"}}), false);
 });

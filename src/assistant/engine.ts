@@ -1,7 +1,7 @@
 import type {FigureSpec} from "../types.js";
 import {markPath} from "../figure-path.js";
 import {layerLocks, containsLayer} from "../layer-selection.js";
-import {applyResult, parseResult, type EditScope, type Proposal} from "./patch.js";
+import {applyResult, parseResult, type EditScope, type PresetFactory, type Proposal} from "./patch.js";
 import type {Completion, FigureRequest, ReferenceInput, StageName} from "./protocol.js";
 
 export type RenderCheck<T> = {drawing: T; image: string; notes: string[]};
@@ -17,9 +17,11 @@ type Engine<T> = {
   source: FigureSpec;
   before: RenderCheck<T>;
   scope: EditScope;
+  focus?: FigureRequest["focus"];
   attachments?: string[];
   examples: ReferenceInput[];
   editable: Map<string, FigureSpec>;
+  create?: PresetFactory;
   guidance: string;
   reviews: number;
   signal: AbortSignal;
@@ -120,6 +122,7 @@ export async function generateFigure<T>(run: Engine<T>) {
       guidance,
       current: describe(current, scope),
       image: check.image,
+      ...(run.focus ? {focus: run.focus} : {}),
       ...(run.attachments?.length ? {attachments: run.attachments} : {}),
       feedback: [report, check.notes.join("\n"), repair].filter(Boolean).join("\n").slice(0, 19800),
     };
@@ -132,7 +135,7 @@ export async function generateFigure<T>(run: Engine<T>) {
     try {
       const reply = parseResult(raw.text);
       if (!visibleChange(reply)) return {attempt, valid, tokens, report: reply.summary || "현재 구성을 유지합니다."};
-      const next = applyResult(current, reply, scope, editable);
+      const next = applyResult(current, reply, scope, editable, run.create);
       signal.throwIfAborted();
       run.progress({...step, stage: "render"});
       const rendered = await run.render(next.doc);

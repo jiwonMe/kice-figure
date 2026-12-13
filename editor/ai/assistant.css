@@ -1136,3 +1136,117 @@ main:has(.ai-proof) .canvas-space {
   padding: 6px;
   font-size: 12px;
 }
+
+.ai-context {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  background: #a978ff19;
+  border-radius: 8px;
+  margin-top: 8px;
+  padding: 5px;
+  border: 1px solid #bd91ff29;
+}
+.ai-panel .ai-context-chip {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 9px;
+  color: #eee;
+}
+.ai-context-chip img,
+.ai-context-chip > svg {
+  width: 43px;
+  height: 32px;
+  flex: none;
+  border-radius: 5px;
+  object-fit: contain;
+  background: white;
+}
+.ai-context-chip > svg {
+  background: none;
+  padding: 6px;
+  color: #d7bdff;
+}
+.ai-context-chip > span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ai-context-chip strong,
+.ai-job-context {
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: block;
+}
+.ai-context-chip small,
+.ai-panel .ai-job-context {
+  color: #d6b9ff;
+  font-size: 10.5px;
+}
+.ai-panel .ai-job-context {
+  margin-bottom: 3px;
+}
+.ai-panel .ai-context-clear {
+  width: 23px;
+  height: 23px;
+  color: #e1d4fa;
+}
+.ai-context-clear:hover {
+  background: #ffffff12;
+}
+.ai-context-clear svg {
+  width: 13px;
+  height: 13px;
+}
+.ai-panel .ai-return-context {
+  color: #dbc3ff;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 11px;
+  padding: 3px 4px;
+}
+.ai-return-context svg {
+  width: 12px;
+  height: 12px;
+}
+.ai-selection-photo {
+  max-width: min(620px, 94vw);
+}
+.ai-focus-view {
+  background: #242427;
+  display: flex;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  max-height: 60dvh;
+  min-height: 110px;
+  overflow: hidden;
+}
+.ai-focus-view img {
+  max-width: 100%;
+  max-height: 60dvh;
+  object-fit: contain;
+}
+.ai-context-names {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-height: 64px;
+  overflow: auto;
+}
+.ai-context-names span {
+  background: #3c3b40;
+  max-width: 100%;
+  font-size: 11px;
+  border-radius: 5px;
+  padding: 3px 7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}

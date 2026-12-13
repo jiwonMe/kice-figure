@@ -71,3 +71,22 @@ test("unknown operations and external content cannot become a proposed figure", 
   ])
     assert.throws(() => applyResult(blank, proposal([invalid])));
 });
+
+test("a registered preset inserts one native element and can be adjusted by following operations", () => {
+  const make = (key: string, at?: {x: number; y: number}) =>
+    key === "fraction" ? {type: "fraction", ...at, numerator: "가", denominator: "나"} : undefined;
+  const build = (preset: object) =>
+    applyResult(
+      blank,
+      proposal([change("/marks/-", preset, "add"), change("/marks/0/numerator", "물체의 질량")]),
+      {},
+      new Map(),
+      make,
+    );
+  assert.deepEqual(build({preset: "fraction", at: {x: 31, y: 72}, set: {denominator: "부피"}}).doc.marks, [
+    {type: "fraction", x: 31, y: 72, numerator: "물체의 질량", denominator: "부피"},
+  ]);
+  assert.throws(() => build({preset: "absent"}), /등록된/);
+  assert.throws(() => build({preset: "fraction", set: {type: "text"}}), /set/);
+  assert.throws(() => build({preset: "fraction", at: {x: "abc", y: 1}}), /위치/);
+});

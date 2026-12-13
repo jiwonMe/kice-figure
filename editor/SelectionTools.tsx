@@ -157,6 +157,12 @@ export function SelectionMenu({
                   ? name(doc, id)
                   : '아트보드'}
         </DropdownMenuLabel>
+        {id && !site.locked && (
+          <DropdownMenuItem onSelect={() => assist(false)}>
+            <Sparkles />
+            AI에 선택 영역 참조
+          </DropdownMenuItem>
+        )}
         {!site.locked && (
           <DropdownMenuItem onSelect={() => assist(!!id)}>
             <Sparkles />
