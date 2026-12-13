@@ -329,6 +329,9 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'axisFoot':
     case 'axisOrigin':
     case 'axisBreak':return <StateGrip {...{shape,z}}/>
+    case 'faultLine':
+    case 'faultPin':
+    case 'faultShift':
     case 'bedLine':
     case 'bedEnd':
     case 'inkGrip':
@@ -789,6 +792,9 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'plotSide':return label+' · '+formatSize(shape.offset)
     case 'axisFoot':return label+'  '+formatSize(shape.value)
     case 'axisOrigin':return '원점을 끌어 그래프 이동'
+    case 'faultLine':return '단층 · 좌우로 이동 · 선택하면 낙차와 양 끝을 바꿀 수 있습니다'
+    case 'faultPin':return label+' · 경계를 따라 이동 · Shift 수직'
+    case 'faultShift':return '오른쪽 지층을 위아래로 이동 · Shift로 5씩'
     case 'bedLine':return label+' · 위아래로 이동 · 선택해 굴곡과 경사 편집'
     case 'bedEnd':return label+' · 세로로 끌어 경사 조절'
     case 'inkGrip':return label+(shape.mode==='angle'?' · Shift로 15°씩 회전':shape.mode==='origin'?' · 끌어 무늬 이동 · Shift로 한 방향만':' · 끌어 간격 조절 · Shift로 정수 맞춤')
@@ -1057,6 +1063,9 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'pathArrow':return formatSize(s.at*100)+'%'
     case 'axisBreak':return formatSize(s.at)
     case 'signalProbe':return 'X '+formatSize(s.x)+'   Y '+formatSize(s.y)
+    case 'faultLine':return formatSize(s.angle)+'°'
+    case 'faultPin':return 'X '+formatSize(s.value)
+    case 'faultShift':return '낙차 '+formatSize(s.value)
     case 'bedLine':return 'Y '+formatSize(s.y)
     case 'bedEnd':return 'Y '+formatSize(s.value)
     case 'inkGrip':return s.mode==='origin'?'':formatSize(s.value)+(s.mode==='angle'?'°':' px')

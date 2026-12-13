@@ -1,3 +1,4 @@
+import {faultGeometry} from "./strata-fault.js";
 import type {Horizon, RockFragment, StrataMark} from "./strata-types.js";
 import type {DiagramPoint as Point} from "./diagram-types.js";
 import {curvePath, type CurveKnot} from "./cubic.js";
@@ -179,6 +180,7 @@ export function strataLayout(m: StrataMark) {
   if (!beds.length || new Set(beds.map((b) => b.id)).size !== beds.length)
     throw Error("각 지층에 서로 다른 이름이 필요합니다.");
   const contacts = [m.surface ?? {y: 0}, ...beds.map((b) => b.bottom)].map((h) => horizonLayout(h, width));
+  const fault = faultGeometry(m, contacts);
   const sections = beds.map((bed, i) => {
     const top = contacts[i],
       bottom = contacts[i + 1];
@@ -189,7 +191,12 @@ export function strataLayout(m: StrataMark) {
     const center = point(width / 2, (top.baseline(width / 2) + bottom.baseline(width / 2)) / 2);
     const origin = point(width / 2, (top.profile.y + bottom.profile.y) / 2);
     const radius = Math.hypot(width / 2, Math.max(origin.y - top.lo, bottom.hi - origin.y));
-    return {bed, top, bottom, thickness, d, center, origin, radius};
+    const faces = fault?.faces(i) ?? [{d, offset: 0, clip: undefined}];
+    if (fault && i >= fault.first && i <= fault.last && fault.rightOf(center)) {
+      const moved = center.y + fault.dy;
+      center.y = Math.max(fault.top.at(center.x), Math.min(fault.bottom.at(center.x), moved));
+    }
+    return {bed, top, bottom, thickness, d, center, origin, radius, faces};
   });
   const fragments = m.fragments ?? [];
   if (new Set(fragments.map((f) => f.id)).size !== fragments.length) throw Error("암편 이름이 중복됩니다.");
@@ -203,5 +210,6 @@ export function strataLayout(m: StrataMark) {
   const outline = first.d + "L" + last.back + "Z";
   const sides =
     "M0," + first.at(0) + "L0," + last.at(0) + "M" + width + "," + first.at(width) + "L" + width + "," + last.at(width);
-  return {contacts, sections, pieces, outline, sides, fs, sw, width};
+  const lines = contacts.map((c, i) => fault?.edges(i) ?? [{d: c.d, offset: 0, clip: undefined}]);
+  return {contacts, sections, pieces, outline, sides, fs, sw, width, fault, lines};
 }

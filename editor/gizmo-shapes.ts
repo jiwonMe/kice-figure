@@ -84,11 +84,14 @@ export type WaveShape =
   | {kind:'waveEdge';length:number;angle:number;value:number}
   | {kind:'waveField';width:number;height:number}
 export type ProfileShape =
- | {kind:'bedLine';d:string;x:number;y:number}
+ | {kind:'bedLine';d:string;x:number;y:number;clip?:string;gap:number}
+ | {kind:'faultLine';angle:number;length:number}
+ | {kind:'faultPin';top:boolean;value:number}
+ | {kind:'faultShift';dx:number;value:number}
  | {kind:'bedEnd';right:boolean;value:number}
  | {kind:'inkGrip';mode:'angle'|'spacing'|'pitch'|'origin';angle:number;extent:number;value:number;count?:number}
  | {kind:'gradientStop';outline?:{d:string;x:number;y:number};rx:number;ry:number;dx:number;dy:number;start:string;end:string;value:number;radial:boolean}
- | {kind:'contourPath';d:string;x:number;y:number;filled:boolean;group?:string}
+ | {kind:'contourPath';d:string;clip?:string;x:number;y:number;filled:boolean;group?:string}
  | {kind:'curveAdd';index:number}
  | {kind:'curveCenter'}
  | {kind:'curveKnot';dense?:boolean;data?:{x:number;y:number};smooth?:boolean;index:number}

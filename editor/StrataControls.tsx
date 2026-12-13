@@ -56,6 +56,7 @@ export function StrataControls(props: ScienceProps<StrataMark>) {
       options={[
         ...bedOptions,
         ...lines,
+        ...(m.fault ? [['fault', '단층'] as [string, string]] : []),
         ...pieces.map(({ f }, i): [string, string] => ['fragments:' + f.id, i + 1 + '번 암편']),
       ]}
       change={select}
@@ -117,6 +118,91 @@ export function StrataControls(props: ScienceProps<StrataMark>) {
       {num(['fontSize'], '기본 글자 크기', fs, 1, 150)}
     </Section>
   )
+  if (kind === 'fault' && m.fault) {
+    const f = m.fault,
+      p = ['fault']
+    return (
+      <>
+        {overview}
+        <Section name="단층">
+          <p className="science-help">
+            양 끝을 경계 위에서 움직입니다. 오른쪽 화살표를 아래로 끌면 오른쪽 지층이 내려갑니다.
+          </p>
+          <Pick
+            label="시작하는 층"
+            value={bedOptions[i][0]}
+            options={bedOptions.slice(0, j + 1)}
+            change={(v) => set([...p, 'first'], v.slice(5))}
+          />
+          <Pick
+            label="끝나는 층"
+            value={bedOptions[j][0]}
+            options={bedOptions.slice(i)}
+            change={(v) => set([...p, 'last'], v.slice(5))}
+          />
+          {num([...p, 'startX'], '위쪽 X', 0, 0, width)}
+          {num([...p, 'endX'], '아래쪽 X', 0, 0, width)}
+          {i !== j ? (
+            <>
+              {num([...p, 'throw'], '오른쪽 낙차', 0, -2500, 2500)}
+              <div className="science-row">
+                <button onClick={() => set([...p, 'throw'], -(f.throw ?? 0))} disabled={!f.throw}>
+                  낙차 반전
+                </button>
+                <button onClick={() => set([...p, 'throw'], 0)} disabled={!f.throw}>
+                  높이 맞추기
+                </button>
+              </div>
+              {toggle([...p, 'arrows'], '이동 방향 화살표')}
+            </>
+          ) : (
+            <p className="science-help">낙차를 표시하려면 두 층 이상을 가로지르세요.</p>
+          )}
+          {num([...p, 'strokeWidth'], '단층선 굵기', sw * 2, 0.05, 30, 0.05)}
+          {text([...p, 'stroke'], '단층선 색', m.stroke ?? 'black')}
+          {!f.label && !f.endLabel && (
+            <div className="science-row">
+              <button
+                onClick={() =>
+                  set(p, {
+                    ...f,
+                    label: { text: '*f*', haloWidth: fs * 0.15 },
+                    endLabel: { text: '*f*′', haloWidth: fs * 0.15 },
+                  })
+                }
+              >
+                양끝에 f 와 f′ 표시
+              </button>
+            </div>
+          )}
+          <OffsetFields
+            fields={fields}
+            p={[...p, 'label']}
+            value={f.label}
+            label="단층 위쪽 표기"
+            fs={fs}
+            dy={-fs * 0.66}
+          />
+          <OffsetFields
+            fields={fields}
+            p={[...p, 'endLabel']}
+            value={f.endLabel}
+            label="단층 아래쪽 표기"
+            fs={fs}
+            dx={fs * 0.45}
+            dy={fs * 0.62}
+          />
+          <div className="science-row">
+            <button className="remove" onClick={() => drop(bedOptions[i][0])}>
+              <Trash2 />
+              단층 제거
+            </button>
+          </div>
+        </Section>
+        {options}
+      </>
+    )
+  }
   if (kind === 'fragments') {
     const { f } = pieces[j],
       q = ['fragments', j]

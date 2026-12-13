@@ -53,11 +53,20 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       break;
     }
     case "strata": {
-      const {contacts, sections, pieces} = strataLayout(m);
+      const {contacts, sections, pieces, fault} = strataLayout(m);
+      if (fault) {
+        point(fault.start, "단층 위쪽", "fault:start");
+        point(fault.end, "단층 아래쪽", "fault:end");
+        point(fault.center, "단층 중심", "fault:mid");
+      }
       for (const [i, h] of contacts.entries()) {
-        for (const [j, q] of h.controls.entries())
-          point({x: q.x, y: h.at(q.x)}, i ? "지층 경계" : "지표면", "contact:" + i + ":" + j);
-        point({x: m.width / 2, y: h.at(m.width / 2)}, "경계 중점", "contact:" + i + ":middle");
+        const displayed = (x: number) => (fault ? fault.edgePoint(i, x) : {x, y: h.at(x)});
+        for (const [j, q] of h.controls.entries()) {
+          const at = displayed(q.x);
+          if (at) point(at, i ? "지층 경계" : "지표면", "contact:" + i + ":" + j);
+        }
+        const mid = displayed(m.width / 2);
+        if (mid) point(mid, "경계 중점", "contact:" + i + ":middle");
       }
       for (const {bed, center} of sections) point(center, "지층 중심", "bed:" + bed.id);
       for (const {f} of pieces) point(f, "암편 중심", "fragment:" + f.id);

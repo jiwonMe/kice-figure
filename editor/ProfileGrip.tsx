@@ -1,24 +1,82 @@
+import { useId, type ReactNode } from 'react'
 import { NodeGrip, TrackGrip } from './GripPrimitives'
 import type { ProfileShape } from './gizmo-shapes'
 
+export function ClippedGrip({ d, children }: { d?: string; children: ReactNode }) {
+  const id = 'bed-' + useId().replace(/:/g, '')
+  if (!d) return <>{children}</>
+  return (
+    <>
+      <defs>
+        <clipPath id={id}>
+          <path d={d} />
+        </clipPath>
+      </defs>
+      <g clipPath={'url(#' + id + ')'}>{children}</g>
+    </>
+  )
+}
+
 export function ProfileGrip({ shape: s, z }: { shape: ProfileShape; z: number }) {
   switch (s.kind) {
+    case 'faultLine': {
+      const h = s.length * z * 0.5
+      return (
+        <g transform={'rotate(' + s.angle + ')'}>
+          <path className="part-hit" d={'M' + -h + ',0H' + h} />
+          <path className="part-line traced-path" d={'M' + -h + ',0H' + h} />
+          <g className="part-detail">
+            <path d="M-10 -7H7L4 -10M10 7H-7L-4 10" stroke="white" strokeWidth={4} fill="none" />
+            <path d="M-10 -7H7L4 -10M10 7H-7L-4 10" className="part-line" />
+          </g>
+        </g>
+      )
+    }
+    case 'faultPin':
+      return (
+        <g transform={s.top ? undefined : 'rotate(180)'}>
+          <circle r={12} className="handle-target" />
+          <path className="control-surface" d="M-5 -7H5L5 -3L0 2L-5 -3Z" />
+          <path d="M-13 -3H-7M-9 -6L-13 -3L-9 0M7 -3H13M9 -6L13 -3L9 0" className="part-line" />
+        </g>
+      )
+    case 'faultShift':
+      return (
+        <>
+          <path className="part-guide" d={'M' + -s.dx * z + ',' + -s.value * z + 'H0V0'} />
+          <line x1={-8} x2={8} y1={-s.value * z} y2={-s.value * z} className="part-line" />
+          <rect x={-12} y={-18} width={24} height={36} rx={12} className="handle-target" />
+          <rect x={-7} y={-12.5} width={14} height={25} rx={7} className="control-surface" />
+          <path d="M0 -8V8 M-3.5 -4L0 -8L3.5 -4M-3.5 4L0 8L3.5 4" className="part-line" />
+        </>
+      )
     case 'bedLine':
-      return <>
-        <g transform={'scale('+z+') translate('+-s.x+' '+-s.y+')'}>
-          <path d={s.d} className="part-hit" vectorEffect="non-scaling-stroke" style={{strokeWidth:8}}/>
-          <path d={s.d} className="part-line traced-path" vectorEffect="non-scaling-stroke"/>
-        </g>
-        <g className="part-detail" style={{pointerEvents:'none'}}>
-          <path d="M-4 -7L0 -11L4 -7M-4 7L0 11L4 7" className="part-line"/>
-        </g>
-      </>
+      return (
+        <>
+          <g transform={'scale(' + z + ') translate(' + -s.x + ' ' + -s.y + ')'}>
+            <ClippedGrip d={s.clip}>
+              <path
+                d={s.d}
+                className="part-hit"
+                vectorEffect="non-scaling-stroke"
+                style={{ strokeWidth: Math.max(3, Math.min(9, s.gap * z * 0.55)) }}
+              />
+              <path d={s.d} className="part-line traced-path" vectorEffect="non-scaling-stroke" />
+            </ClippedGrip>
+          </g>
+          <g className="part-detail" style={{ pointerEvents: 'none' }}>
+            <path d="M-4 -7L0 -11L4 -7M-4 7L0 11L4 7" className="part-line" />
+          </g>
+        </>
+      )
     case 'bedEnd':
-      return <g transform={s.right?'scale(-1 1)':undefined}>
-        <circle r={10} className="handle-target"/>
-        <path d="M0 0L-8 -4V4Z" className="control-surface"/>
-        <path d="M-9 -7L-6 -10L-3 -7M-9 7L-6 10L-3 7" className="part-line"/>
-      </g>
+      return (
+        <g transform={s.right ? 'scale(-1 1)' : undefined}>
+          <circle r={10} className="handle-target" />
+          <path d="M0 0L-8 -4V4Z" className="control-surface" />
+          <path d="M-9 -7L-6 -10L-3 -7M-9 7L-6 10L-3 7" className="part-line" />
+        </g>
+      )
     case 'inkGrip': {
       const length = s.extent * z
       if (s.mode === 'origin')
@@ -101,12 +159,14 @@ export function ProfileGrip({ shape: s, z }: { shape: ProfileShape; z: number })
     case 'contourPath':
       return (
         <g transform={'scale(' + z + ') translate(' + -s.x + ' ' + -s.y + ')'}>
-          {!s.filled && <path d={s.d} className="part-hit" vectorEffect="non-scaling-stroke" />}
-          <path
-            d={s.d}
-            className={s.filled ? 'part-outline' : 'part-line traced-path'}
-            vectorEffect="non-scaling-stroke"
-          />
+          <ClippedGrip d={s.clip}>
+            {!s.filled && <path d={s.d} className="part-hit" vectorEffect="non-scaling-stroke" />}
+            <path
+              d={s.d}
+              className={s.filled ? 'part-outline' : 'part-line traced-path'}
+              vectorEffect="non-scaling-stroke"
+            />
+          </ClippedGrip>
         </g>
       )
     case 'signalProbe': {

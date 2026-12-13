@@ -1,7 +1,10 @@
 import type { PointerEvent } from 'react'
-import { Check, Plus, Split, Waves, Diamond, SwatchBook, Type } from 'lucide-react'
+import { ChartNoAxesColumn, Check, Plus, Split, Waves, Diamond, SwatchBook, Type } from 'lucide-react'
+import { ClippedGrip } from './ProfileGrip'
+import { bedAt } from '../src/strata-fault'
 import { strataLayout, fragmentLayout } from '../src/strata-geometry'
 import {
+  placeFault,
   addFragment,
   appendBed,
   splitBed,
@@ -17,8 +20,16 @@ import { usePlacement } from './usePlacement'
 import { node, round, type Document } from './model'
 
 type Press = PointerEvent<HTMLDivElement>
-type Mode = 'split' | 'fragment' | 'bend'
-type Ghost = { key: string; next: Mark; d: string; x: number; y: number; title: string }
+type Mode = 'fault' | 'split' | 'fragment' | 'bend'
+type Ghost = {
+  lines?: { d: string; clip?: string }[]
+  key: string
+  next: Mark
+  d: string
+  x: number
+  y: number
+  title: string
+}
 type Props = {
   doc: Document
   id: string
@@ -53,21 +64,46 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
       a = start ?? { x, y }
     const dragged = start && Math.hypot(start.x - x, start.y - y) * z > 4
     if (a.x < 0 || a.x > m.width) return
+    if (mode === 'fault') {
+      const r = placeFault(m, a, dragged ? { x, y } : undefined, e.shiftKey)
+      if (!r) return
+      const { start, end, angle } = r.fault
+      return {
+        key: r.key,
+        next: r.next,
+        x: end.x,
+        y: end.y,
+        d: 'M' + [start.x, start.y] + 'L' + [end.x, end.y],
+        title: round(angle) + '°',
+      }
+    }
     if (mode === 'bend') {
       const nearest = scene.contacts
-        .map((q, k) => ({ k, dist: Math.abs(q.at(a.x) - a.y) }))
+        .map((q, k) => {
+          const y = scene.fault ? scene.fault.edgePoint(k, a.x)?.y : q.at(a.x)
+          return { k, dist: y === undefined ? Infinity : Math.abs(y - a.y), value: y ?? 0 }
+        })
         .sort((a, b) => a.dist - b.dist)[0]
       const k = nearest.k
       if (nearest.dist * z > 40) return
       const result = splitContact(m, k, a.x)
       if (!result) return
       const j = Number(result.key.split(':')[2])
-      const next = moveBoundaryPoint(result.next, k, j, e.shiftKey ? 0 : x - a.x, y - scene.contacts[k].at(a.x))
-      const line = strataLayout(next).contacts[k]
+      const next = moveBoundaryPoint(result.next, k, j, e.shiftKey ? 0 : x - a.x, y - nearest.value)
+      const layout = strataLayout(next)
+      const line = layout.contacts[k]
       const p = line.controls[j + 1]
-      return { key: result.key, next, x: p.x, y: line.at(p.x), d: line.d, title: '굴곡점' }
+      return {
+        key: result.key,
+        next,
+        x: p.x,
+        y: layout.fault?.edgePoint(k, p.x)?.y ?? line.at(p.x),
+        d: line.d,
+        lines: layout.lines[k],
+        title: '굴곡점',
+      }
     }
-    const target = scene.sections.findIndex((b) => b.top.at(a.x) < a.y && b.bottom.at(a.x) > a.y)
+    const target = bedAt(scene.contacts, scene.fault, a)
     if (target === -1) return
     if (mode === 'fragment') {
       const w = dragged ? Math.max(2, Math.abs(x - a.x)) : fs * 1.12
@@ -79,22 +115,25 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
       const { d } = fragmentLayout(result.next.fragments.at(-1)!)
       return { ...result, ...center, d, title: round(w) + ' × ' + round(h) }
     }
-    const result = splitBed(m, target, a.x, a.y, e.shiftKey)
+    const localY = a.y - (scene.fault?.shift(a) ?? 0)
+    const result = splitBed(m, target, a.x, localY, e.shiftKey)
     if (!result) return
     const index = target + 1
     const slope = dragged && Math.abs(x - a.x) * z > 8 && !e.shiftKey ? (y - a.y) / (x - a.x) : 0
     const next = slope
       ? changeContact(result.next, index, (_, t) => ({
-          y: round(a.y - a.x * slope * t),
-          endY: round(a.y + (m.width - a.x) * slope * t),
+          y: round(localY - a.x * slope * t),
+          endY: round(localY + (m.width - a.x) * slope * t),
         }))
       : result.next
-    const contact = strataLayout(next).contacts[index]
+    const layout = strataLayout(next),
+      contact = layout.contacts[index]
     return {
       key: result.key,
       next,
       x: a.x,
-      y: contact.at(a.x),
+      y: layout.fault?.edgePoint(index, a.x)?.y ?? contact.at(a.x),
+      lines: layout.lines[index],
       d: contact.d,
       title: 'Y ' + round(contact.at(0)) + (slope ? ' → ' + round(contact.at(m.width)) : ''),
     }
@@ -116,7 +155,7 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
         leave()
         if (!result) return
         editPart(result.key, result.next)
-        if (!event.altKey) finish()
+        if (mode === 'fault' || !event.altKey) finish()
       },
     }
   }
@@ -132,6 +171,7 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
           [
             ['split', '경계 넣기', Split],
             ['bend', '굴곡점 넣기', Waves],
+            ['fault', m.fault ? '단층 다시 긋기' : '단층 긋기', ChartNoAxesColumn],
             ['fragment', '암편 놓기', Diamond],
           ] as const
         ).map(([key, title, Icon]) => (
@@ -196,12 +236,14 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
       {mode && (
         <div className="plot-ink-row plot-style">
           <small>
-            {mode === 'fragment'
-              ? i + 1 + '층에서 온 암편 · 클릭 또는 드래그'
-              : mode === 'split'
-                ? '클릭 수평 · 드래그 경사 · Shift 경계 따라 나누기'
-                : '경계에서 굴곡을 만들 곳을 끄세요'}{' '}
-            · Alt 연속 · 우클릭 완료
+            {mode === 'fault'
+              ? '위 경계에서 아래 경계까지 드래그 · Shift 수직'
+              : mode === 'fragment'
+                ? i + 1 + '층에서 온 암편 · 클릭 또는 드래그'
+                : mode === 'split'
+                  ? '클릭 수평 · 드래그 경사 · Shift 경계 따라 나누기'
+                  : '경계에서 굴곡을 만들 곳을 끄세요'}{' '}
+            {mode !== 'fault' && '· Alt 연속 '}· 우클릭 완료
           </small>
         </div>
       )}
@@ -215,13 +257,29 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
         strokeWidth={1.5 / z}
         fill="none"
       >
-        {mode === 'fragment' && (
-          <path d={scene.sections[i].d} strokeDasharray={3 / z + ' ' + 3 / z} fill="#0d99ff12" />
-        )}
-        {mode === 'bend' && scene.contacts.map((h, k) => <path key={k} d={h.d} opacity={0.45} />)}
+        {mode === 'fragment' &&
+          scene.sections[i].faces.map(({ d, clip }, k) => (
+            <ClippedGrip d={clip} key={k}>
+              <path d={d} strokeDasharray={3 / z + ' ' + 3 / z} fill="#0d99ff12" />
+            </ClippedGrip>
+          ))}
+        {(mode === 'bend' || mode === 'fault') &&
+          scene.lines.flat().map(({ d, clip }, k) => (
+            <ClippedGrip d={clip} key={k}>
+              <path d={d} opacity={0.45} />
+            </ClippedGrip>
+          ))}
         {ghost && (
           <>
-            <path d={ghost.d} fill={mode === 'fragment' ? '#0d99ff33' : 'none'} />
+            {ghost.lines ? (
+              ghost.lines.map(({ d, clip }, k) => (
+                <ClippedGrip d={clip} key={k}>
+                  <path d={d} />
+                </ClippedGrip>
+              ))
+            ) : (
+              <path d={ghost.d} fill={mode === 'fragment' ? '#0d99ff33' : 'none'} />
+            )}
             {mode !== 'fragment' && <circle cx={ghost.x} cy={ghost.y} r={3.5 / z} fill="white" />}
           </>
         )}

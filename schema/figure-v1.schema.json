@@ -21900,6 +21900,218 @@
           },
           "minItems": 0
         },
+        "fault": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "first": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "last": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "startX": {
+              "type": "number"
+            },
+            "endX": {
+              "type": "number"
+            },
+            "throw": {
+              "type": "number"
+            },
+            "strokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "stroke": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 1
+            },
+            "label": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "font": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "fill": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "dx": {
+                  "type": "number"
+                },
+                "dy": {
+                  "type": "number"
+                },
+                "fontSize": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "mathSize": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
+                "leading": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "emptyLineHeight": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "box": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "height": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "corner": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "width",
+                    "height"
+                  ]
+                },
+                "circle": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "leader": {
+                  "type": "boolean"
+                },
+                "haloWidth": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "text"
+              ]
+            },
+            "endLabel": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "font": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "fill": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "dx": {
+                  "type": "number"
+                },
+                "dy": {
+                  "type": "number"
+                },
+                "fontSize": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "mathSize": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
+                "leading": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "emptyLineHeight": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "box": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "height": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "corner": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "width",
+                    "height"
+                  ]
+                },
+                "circle": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "leader": {
+                  "type": "boolean"
+                },
+                "haloWidth": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "text"
+              ]
+            },
+            "arrows": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "first",
+            "last",
+            "startX",
+            "endX"
+          ]
+        },
         "annotations": {
           "type": "array",
           "items": {

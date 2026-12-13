@@ -46,6 +46,12 @@ export function makeStrata(x: number, y: number, unit = 1): Mark {
 export function strataPart(m: Mark, key: string) {
   const index = (prefix: string) =>
     key.startsWith(prefix + ":") ? m.beds.findIndex((b) => b.id === key.slice(prefix.length + 1)) : -1;
+  if (key === "fault" && m.fault)
+    return {
+      kind: "fault",
+      i: m.beds.findIndex((b) => b.id === m.fault!.first),
+      j: m.beds.findIndex((b) => b.id === m.fault!.last),
+    } as const;
   if (key === "strata") return {kind: "strata", i: 0, j: 0} as const;
   const i = index("beds");
   if (i >= 0) return {kind: "beds", i, j: 0} as const;
@@ -162,7 +168,7 @@ export function splitBed(m: Mark, i: number, x: number, y: number, shift = false
   for (const h of shift ? [follow()] : [{y: round(y)}, follow()]) {
     const beds = m.beds.slice();
     beds.splice(i, 1, {...bed, bottom: h}, {id, bottom: bed.bottom});
-    const next = {...m, beds};
+    const next = {...m, beds, ...(m.fault?.last === bed.id && {fault: {...m.fault, last: id}})};
     try {
       strataLayout(next);
       return {key: "contact:" + (i + 1), next};
@@ -185,6 +191,7 @@ export function resizeSection(m: Mark, width: number) {
     ...m,
     width,
     ...(m.surface && {surface: adjust(m.surface)}),
+    ...(m.fault && {fault: {...m.fault, startX: m.fault.startX * scale, endX: m.fault.endX * scale}}),
     beds: m.beds.map((b) => ({...b, bottom: adjust(b.bottom)})),
     ...(m.fragments && {fragments: m.fragments.map((f) => ({...f, x: f.x * scale}))}),
   };
@@ -208,7 +215,8 @@ export function removeStrataPart(m: Mark, key: string): Mark {
   if (!part) return m;
   const {i, j, kind} = part;
   let next = structuredClone(m);
-  if (kind === "pattern") delete next.beds[i].pattern;
+  if (kind === "fault") delete next.fault;
+  else if (kind === "pattern") delete next.beds[i].pattern;
   else if (kind === "fragments") next.fragments!.splice(j, 1);
   else if (kind === "point") contactAt(next, i).points!.splice(j, 1);
   else if (kind === "contact" && i > 0 && i < m.beds.length) {
@@ -220,6 +228,11 @@ export function removeStrataPart(m: Mark, key: string): Mark {
     const [removed] = next.beds.splice(i, 1);
     for (const f of next.fragments ?? []) if (f.source === removed.id) f.source = next.beds[Math.max(0, i - 1)].id;
   } else return m;
+  if (next.fault) {
+    const ref = next.beds[Math.max(0, i - 1)].id;
+    if (!next.beds.some((b) => b.id === next.fault!.first)) next.fault.first = ref;
+    if (!next.beds.some((b) => b.id === next.fault!.last)) next.fault.last = ref;
+  }
   try {
     strataLayout(next);
     return next;
@@ -298,4 +311,66 @@ export function strataSheet(m: Mark, base: import("./figure-path.js").Path): imp
       return [[base, next]];
     },
   };
+}
+
+/** Attach the drawn line to the nearest roof and floor. A click spans
+ * the stack. The same editor gesture can replace a fault without losing its style. */
+export function placeFault(m: Mark, a: Point, b?: Point, vertical = false) {
+  const {contacts} = strataLayout(m);
+  let start = a,
+    end = b ?? a;
+  if (end.y < start.y) [start, end] = [end, start];
+  const nearest = (p: Point) => {
+    let index = 0,
+      dist = Infinity;
+    contacts.forEach((h, i) => {
+      const d = Math.abs(h.at(p.x) - p.y);
+      if (d < dist) {
+        dist = d;
+        index = i;
+      }
+    });
+    return index;
+  };
+  const x = (v: number) => round(clamp(v, 0, m.width));
+  const first = b ? Math.min(m.beds.length - 1, nearest(start)) : 0;
+  const last = b ? Math.max(first, nearest(end) - 1) : m.beds.length - 1;
+  const next = {
+    ...m,
+    fault: {
+      ...m.fault,
+      startX: x(start.x),
+      endX: vertical ? x(start.x) : x(end.x),
+      first: m.beds[first].id,
+      last: m.beds[last].id,
+    },
+  };
+  try {
+    const {fault} = strataLayout(next);
+    if (!fault) return;
+    return {key: "fault", next, fault};
+  } catch {
+    return;
+  }
+}
+
+export function slideFault(m: Mark, dx: number, side?: "startX" | "endX", vertical = false) {
+  const f = m.fault!;
+  let left = f.startX,
+    right = f.endX;
+  if (side) {
+    if (side === "startX") left = vertical ? right : clamp(left + dx, 0, m.width);
+    else right = vertical ? left : clamp(right + dx, 0, m.width);
+  } else {
+    const step = clamp(dx, -Math.min(left, right), m.width - Math.max(left, right));
+    left += step;
+    right += step;
+  }
+  const next = {...m, fault: {...f, startX: round(left), endX: round(right)}};
+  try {
+    strataLayout(next);
+    return next;
+  } catch {
+    return m;
+  }
 }

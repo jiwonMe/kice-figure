@@ -37,6 +37,21 @@ export interface RockFragment extends DiagramPoint {
   strokeWidth?: number;
   stroke?: string;
 }
+/** Oblique break of a contiguous range of beds. Positive throw lowers the
+ * right-hand block. The two end elevations stay attached to bed boundaries. */
+export interface SectionFault {
+  first: string;
+  last: string;
+  startX: number;
+  endX: number;
+  throw?: number;
+  strokeWidth?: number;
+  stroke?: string;
+  dash?: number[];
+  arrows?: boolean;
+  label?: OffsetLabel;
+  endLabel?: OffsetLabel;
+}
 export interface StrataMark extends DiagramPoint {
   type: "strata";
   name?: string;
@@ -44,6 +59,7 @@ export interface StrataMark extends DiagramPoint {
   surface?: Horizon;
   beds: Stratum[];
   fragments?: RockFragment[];
+  fault?: SectionFault;
   stroke?: string;
   strokeWidth?: number;
   fontSize?: number;

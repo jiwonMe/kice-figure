@@ -1,6 +1,71 @@
 import assert from "node:assert/strict";
 
 export default {
+  async fault({page, wait, get, drag, h, shot, click, pick}) {
+    const box = await page.locator(".drawing>svg").boundingBox();
+    const stroke = async (x, y, u = x, v = y) => {
+      await page.mouse.move(box.x + x, box.y + y);
+      await page.mouse.down();
+      if (u !== x || v !== y) await page.mouse.move(box.x + u, box.y + v, {steps: 6});
+      await page.mouse.up();
+      await wait(250);
+    };
+    const button = async (name) => {
+      await page.getByRole("button", {name, exact: true}).click();
+      await wait();
+    };
+    const number = async (name, v) => {
+      const el = page.getByRole("spinbutton", {name, exact: true}).first();
+      await el.fill(String(v));
+      await el.press("Enter");
+      await wait();
+    };
+    await page.keyboard.press("Shift+b");
+    await number("처음 나눌 층 수", 4);
+    await stroke(160, 64, 562, 324);
+    for (const [i, name] of ["석회암", "셰일", "사암", "화강암"].entries()) {
+      await stroke(241, 95 + 65 * i);
+      await button(name);
+    }
+    await button("단층 긋기");
+    await stroke(280, 131, 401, 323);
+    const initial = (await get()).fault;
+    assert.equal(initial.first, "B2");
+    assert.equal(initial.last, "B4");
+    await drag(h("오른쪽 지층 낙차"), 0, 29);
+    const f = (await get()).fault;
+    assert(f.throw > 18);
+    assert(f.throw < 34);
+    await drag(h("단층 위쪽 끝"), -18, 0);
+    const moved = (await get()).fault;
+    assert(moved.startX < initial.startX);
+    await button("양끝에 f 와 f′ 표시");
+    await page.getByText("이동 방향 화살표", {exact: true}).locator("..").getByText("On", {exact: true}).click();
+    await wait();
+    await shot("fault-curve");
+    const chosen = () => page.locator('select[aria-label="편집 대상"]').inputValue();
+    await stroke(479, 208);
+    assert.equal(await chosen(), "beds:B2");
+    await stroke(198, 208);
+    assert.equal(await chosen(), "beds:B3");
+    await stroke(510, 94);
+    assert.equal(await chosen(), "beds:B1");
+    await pick("편집 대상", "fault");
+    await button("낙차 반전");
+    assert.equal((await get()).fault.throw, -moved.throw);
+    await shot("fault-up");
+    await stroke(499, 181);
+    assert.equal(await chosen(), "beds:B3");
+    await pick("편집 대상", "fault");
+    await button("단층 제거");
+    assert.equal((await get()).fault, undefined);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await get()).fault.throw, -moved.throw);
+    await click("아래에 한 층 추가");
+    await wait();
+    assert.equal((await get()).fault.last, "B4");
+  },
   async strataReload({page, open, pick, wait, shot, get, fresh}) {
     const button = async (name) => {
       await page.getByRole("button", {name, exact: true}).click();
