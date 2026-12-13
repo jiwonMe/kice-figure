@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 315, "height": 423},
+  "description": "2023-SEP-physics2-Q12-F01 · 진자에서 분리된 물체와 지면에서 출발한 공",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 18.27, "y": 43.29}, "to": {"x": 300.92, "y": 43.29}, "strokeWidth": 1.42},
+        {"from": {"x": 18.25, "y": 379.04}, "to": {"x": 300.84, "y": 379.04}, "strokeWidth": 1.03},
+        {"from": {"x": 130.82, "y": 125.12}, "to": {"x": 130.82, "y": 369.81}, "strokeWidth": 0.9, "dash": [3,3]},
+        {
+          "from": {"x": 142, "y": 125.15},
+          "to": {"x": 171.41, "y": 125.15},
+          "strokeWidth": 2.22,
+          "kind": "arrow",
+          "headSize": 12.47
+        }
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 130.82, "y": 43.29},
+          "from": {"x": 143.73, "y": 43.29},
+          "to": {"x": 130.82, "y": 56.2},
+          "radius": 12.91,
+          "square": true,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 130.82, "y": 379},
+          "from": {"x": 165.45, "y": 379},
+          "to": {"x": 153.92, "y": 339.19},
+          "radius": 26.12,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "진자에서 분리된 물체와 지면에서 출발한 공",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 130.82, "y": 125.12},
+          "end": {"x": 271.51, "y": 246.83},
+          "rise": 0,
+          "sway": 0.56,
+          "mode": "levelStart",
+          "dash": [4.66,2.78],
+          "strokeWidth": 1.25
+        },
+        {
+          "id": "B",
+          "start": {"x": 130.82, "y": 369.81},
+          "end": {"x": 271.51, "y": 246.83},
+          "rise": 0,
+          "sway": 0.84,
+          "mode": "levelEnd",
+          "dash": [4.63,2.85],
+          "strokeWidth": 1.27
+        }
+      ],
+      "points": [
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "outline",
+          "radius": 8.61,
+          "label": {"text": "B", "dx": -12.86, "dy": -22.89, "fontSize": 28.782},
+          "strokeWidth": 1.22,
+          "vector": {"length": 28.84, "gap": 2.37, "strokeWidth": 2.25, "headLength": 12.92, "headWidth": 9.87, "angle": 60},
+          "center": 2.72
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "dot",
+          "radius": 2.78,
+          "label": {"text": "s", "dx": 11.48, "dy": -2.01, "fontSize": 28.782}
+        }
+      ],
+      "annotations": [
+        {"x": 31.56, "y": 80.37, "text": "2*m*", "fontSize": 29.268},
+        {"x": 106.86, "y": 365.43, "text": "*m*", "fontSize": 29.268},
+        {"x": 130.49, "y": 387.96, "text": "r", "fontSize": 28.184},
+        {"x": 271.32, "y": 24.62, "text": "천장", "fontSize": 24.143},
+        {"x": 175.31, "y": 357.52, "text": "60°", "fontSize": 29.268},
+        {"x": 260.02, "y": 394.75, "text": "수평면", "fontSize": 24.44}
+      ]
+    },
+    {
+      "type": "pendulum",
+      "x": 130.82,
+      "y": 43.29,
+      "length": 81.83,
+      "radius": 8.67,
+      "positions": [
+        {
+          "id": "p",
+          "angle": -60,
+          "label": {"text": "p", "dx": -0.12, "dy": 18.37, "fontSize": 27.466},
+          "ghost": true,
+          "fill": "#cccccc",
+          "dot": 2.69,
+          "angleMark": {"radius": 24.29, "label": {"text": "60°", "dx": -11.51, "dy": 16.29, "fontSize": 28.523}},
+          "caption": {"text": "A", "dx": -8.25, "dy": -23.36, "fontSize": 28.523},
+          "strokeWidth": 1.24,
+          "ropeWidth": 1.29,
+          "dash": [3.32,2.53],
+          "ropeDash": [6.05,3.19]
+        },
+        {
+          "id": "q",
+          "angle": 0,
+          "label": {"text": "q", "dx": -10.03, "dy": 13.73, "fontSize": 27.202},
+          "fill": "#cccccc",
+          "dot": 2.67,
+          "measure": {"bend": 14.69, "label": {"text": "*l*", "dx": 0, "dy": -2.13}, "dash": [4.44,2.99], "strokeWidth": 0.91},
+          "strokeWidth": 1.11,
+          "ropeWidth": 1.32
+        }
+      ],
+      "arc": {"from": "p", "to": "q", "strokeWidth": 1.16, "dash": [4.51,2.89]},
+      "fontSize": 26.41,
+      "strokeWidth": 1.16
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 825, "height": 306},
+  "description": "2027-JUN-physics2-Q20-F01 · 원호를 따라간 물체와 평지에서 출발한 물체의 최고점",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "name": "원형 트랙의 음영",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "원형 트랙의 단면",
+          "closed": true,
+          "knots": [
+            {"x": 9.35, "y": 47.43},
+            {"x": 54.4, "y": 47.43, "out": {"x": 0, "y": 120.42}},
+            {"x": 272.22, "y": 265.44, "in": {"x": -120.31, "y": 0}, "out": {"x": 80.66, "y": 0}},
+            {"x": 461.07, "y": 156.79, "in": {"x": -36.95, "y": 64.76}},
+            {"x": 461.07, "y": 265.44},
+            {"x": 9.36, "y": 265.44}
+          ],
+          "fill": "#e4e4e4",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 9.36, "y": 47.43}, "to": {"x": 54.4, "y": 47.43}, "strokeWidth": 1.24},
+        {"from": {"x": 9.36, "y": 47.43}, "to": {"x": 9.36, "y": 265.44}, "strokeWidth": 0.98},
+        {"from": {"x": 9.36, "y": 265.44}, "to": {"x": 811.37, "y": 265.44}, "strokeWidth": 1.04},
+        {"from": {"x": 461.07, "y": 156.79}, "to": {"x": 461.07, "y": 265.44}, "strokeWidth": 1.31},
+        {"from": {"x": 54.4, "y": 47.43}, "to": {"x": 272.22, "y": 47.43}, "strokeWidth": 0.93, "dash": [4.57,3.04]},
+        {"from": {"x": 272.22, "y": 47.43}, "to": {"x": 272.22, "y": 265.44}, "strokeWidth": 0.93, "dash": [4.57,3.04]},
+        {"from": {"x": 272.22, "y": 47.43}, "to": {"x": 461.07, "y": 156.79}, "dash": [4.57,3.04], "strokeWidth": 0.91},
+        {
+          "from": {"x": 272.22, "y": 47.43},
+          "to": {"x": 272.22, "y": 265.44},
+          "dash": [4.57,3.04],
+          "strokeWidth": 0.92,
+          "bend": 25.21
+        }
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 272.22, "y": 47.43},
+          "from": {"x": 272.22, "y": 265.44},
+          "to": {"x": 461.07, "y": 156.79},
+          "radius": 29.47,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 272.22, "y": 47.49},
+          "from": {"x": 256.14, "y": 47.49},
+          "to": {"x": 272.22, "y": 63.57},
+          "radius": 16.08,
+          "square": true,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 695.46, "y": 265.44},
+          "from": {"x": 670.95, "y": 265.44},
+          "to": {"x": 667.82, "y": 217.91},
+          "radius": 24.35,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "원호를 따라간 물체와 평지에서 출발한 물체의 최고점",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 54.4, "y": 47.43},
+          "end": {"x": 272.22, "y": 265.44},
+          "rise": 0,
+          "mode": "circular",
+          "line": "solid",
+          "strokeWidth": 1.57,
+          "sweep": 90
+        },
+        {
+          "id": "B",
+          "start": {"x": 272.22, "y": 265.44},
+          "end": {"x": 461.07, "y": 156.79},
+          "rise": 0,
+          "mode": "circular",
+          "line": "solid",
+          "strokeWidth": 1.56,
+          "sweep": 60
+        },
+        {
+          "id": "C",
+          "start": {"x": 452.91, "y": 152.61},
+          "end": {"x": 541.3, "y": 74.89},
+          "rise": 0,
+          "sway": 2.81,
+          "mode": "levelEnd",
+          "dash": [4.57,3.04],
+          "strokeWidth": 0.91
+        },
+        {
+          "id": "D",
+          "start": {"x": 690.86, "y": 255.81},
+          "end": {"x": 541.3, "y": 74.89},
+          "rise": 22.97,
+          "sway": 1.07,
+          "dash": [4.57,3.04],
+          "strokeWidth": 0.91
+        },
+        {
+          "id": "E",
+          "start": {"x": 272.22, "y": 47.43},
+          "end": {"x": 272.22, "y": 47.43},
+          "rise": 0,
+          "mode": "straight",
+          "line": "hidden",
+          "strokeWidth": 1.05
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 9.18,
+          "label": {"text": "P", "dx": -14.41, "dy": -15.7, "fontSize": 27.982},
+          "strokeWidth": 1.11,
+          "dash": [4.57,3],
+          "contact": {"angle": 0, "dot": 4.39}
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "dot",
+          "radius": 4.22,
+          "label": {"text": "Q", "dx": -0.04, "dy": 19.52, "fontSize": 27.982}
+        },
+        {
+          "arc": "E",
+          "at": 0,
+          "kind": "dot",
+          "radius": 4.29,
+          "label": {"text": "O", "dx": 10.36, "dy": -15.71, "fontSize": 27.716}
+        },
+        {
+          "arc": "C",
+          "at": 0,
+          "kind": "outline",
+          "radius": 8.57,
+          "label": {"text": "A", "dx": -4.84, "dy": -24.32, "fontSize": 28.782},
+          "strokeWidth": 1.11,
+          "vector": {"length": 43.59, "gap": 2.87, "strokeWidth": 2.55, "headLength": 12.17, "headWidth": 9.81, "angle": 60},
+          "contact": {"angle": -29.46, "dot": 4.26, "rim": true}
+        },
+        {
+          "arc": "D",
+          "at": 0,
+          "kind": "outline",
+          "radius": 9.37,
+          "label": {"text": "B", "dx": 7.01, "dy": -23.64, "fontSize": 27.716},
+          "strokeWidth": 1.04,
+          "vector": {"length": 43.45, "gap": 1.48, "strokeWidth": 2.55, "headLength": 12.74, "headWidth": 10.32, "angle": 120},
+          "contact": {"angle": -90, "dot": 4.42, "rim": true}
+        },
+        {
+          "arc": "C",
+          "at": 1,
+          "kind": "dot",
+          "radius": 4.31,
+          "label": {"text": "T", "dx": 0.34, "dy": -18.74, "fontSize": 28.782}
+        }
+      ],
+      "annotations": [
+        {"x": 246.65, "y": 159.48, "text": "*l*", "fontSize": 25.745},
+        {"x": 298.24, "y": 90.25, "text": "60°", "fontSize": 29.268},
+        {"x": 430.27, "y": 150.25, "text": "*m*", "fontSize": 28.726},
+        {"x": 476.95, "y": 155.3, "text": "R", "fontSize": 27.1},
+        {"x": 652.4, "y": 249.08, "text": "60°", "fontSize": 29.268},
+        {"x": 691.31, "y": 285.25, "text": "S", "fontSize": 29.268},
+        {"x": 718.41, "y": 250.81, "text": "*m*", "fontSize": 28.726},
+        {"x": 780.45, "y": 281.31, "text": "수평면", "fontSize": 24.899}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 552, "height": 408},
+  "description": "2024-JUN-physics2-Q11-F01 · 진자 높이와 실을 끊은 뒤의 높이 비교",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "name": "천장의 음영",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "왼쪽 천장",
+          "closed": true,
+          "knots": [{"x": 12.62, "y": 12.04}, {"x": 268.17, "y": 12.04}, {"x": 268.17, "y": 29.33}, {"x": 12.62, "y": 29.33}],
+          "fill": "#ffffff",
+          "endFill": "#b7b7b7",
+          "stroke": "#181818",
+          "strokeWidth": 0,
+          "angle": -90
+        },
+        {
+          "id": "s2",
+          "title": "오른쪽 천장",
+          "closed": true,
+          "knots": [{"x": 286.26, "y": 12.04}, {"x": 542.12, "y": 12.04}, {"x": 542.12, "y": 29.33}, {"x": 286.26, "y": 29.33}],
+          "fill": "#ffffff",
+          "endFill": "#b9b9b9",
+          "stroke": "#181818",
+          "strokeWidth": 0,
+          "angle": -90
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 12.56, "y": 29.33}, "to": {"x": 268.21, "y": 29.33}, "strokeWidth": 0.98},
+        {"from": {"x": 286.11, "y": 29.33}, "to": {"x": 542.12, "y": 29.33}, "strokeWidth": 0.98},
+        {"from": {"x": 27.62, "y": 259.51}, "to": {"x": 268.17, "y": 259.51}, "strokeWidth": 0.9, "dash": [4.57,3.04]},
+        {"from": {"x": 27.64, "y": 245.68}, "to": {"x": 63.07, "y": 245.68}, "strokeWidth": 0.85},
+        {"from": {"x": 27.61, "y": 259.51}, "to": {"x": 141.24, "y": 259.51}, "strokeWidth": 0.83},
+        {
+          "from": {"x": 38.75, "y": 225.73},
+          "to": {"x": 38.75, "y": 245.68},
+          "strokeWidth": 0.93,
+          "kind": "arrow",
+          "headSize": 10.72
+        },
+        {
+          "from": {"x": 38.75, "y": 279.02},
+          "to": {"x": 38.75, "y": 259.51},
+          "strokeWidth": 0.94,
+          "kind": "arrow",
+          "headSize": 10.59
+        },
+        {"from": {"x": 285.99, "y": 259.51}, "to": {"x": 412.68, "y": 259.51}, "strokeWidth": 0.88, "dash": [4.57,3.04]},
+        {"from": {"x": 412.71, "y": 259.51}, "to": {"x": 500.44, "y": 259.51}, "strokeWidth": 0.95},
+        {"from": {"x": 462.12, "y": 273.62}, "to": {"x": 500.32, "y": 273.62}, "strokeWidth": 0.89},
+        {
+          "from": {"x": 489.27, "y": 240.06},
+          "to": {"x": 489.27, "y": 259.51},
+          "strokeWidth": 0.92,
+          "kind": "arrow",
+          "headSize": 10.79
+        },
+        {
+          "from": {"x": 489.27, "y": 293.12},
+          "to": {"x": 489.27, "y": 273.62},
+          "strokeWidth": 0.92,
+          "kind": "arrow",
+          "headSize": 10.76
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "진자 높이와 실을 끊은 뒤의 높이 비교",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 412.76, "y": 259.51},
+          "end": {"x": 506.84, "y": 325.97},
+          "rise": 0,
+          "sway": 5.34,
+          "mode": "levelStart",
+          "dash": [2.34,2.28],
+          "strokeWidth": 1
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 9.58,
+          "label": {"text": "p", "dx": -19.61, "dy": 11.64, "fontSize": 28.249},
+          "strokeWidth": 1.48,
+          "dash": [3,2.3],
+          "center": 4.31
+        },
+        {
+          "arc": "A",
+          "at": 0.46,
+          "kind": "dot",
+          "radius": 4.43,
+          "label": {"text": "q", "dx": -14.21, "dy": 6.58, "fontSize": 27.183}
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "outline",
+          "radius": 9.46,
+          "strokeWidth": 1.49,
+          "vector": {"length": 27.27, "gap": 3.16, "strokeWidth": 2.43, "headLength": 12.37, "headWidth": 10.04, "angle": -56.49}
+        }
+      ],
+      "annotations": [
+        {"x": 16.39, "y": 251.76, "text": "*d*", "fontSize": 27.913},
+        {"x": 512.36, "y": 266.19, "text": "*d*", "fontSize": 28.184},
+        {"x": 141.16, "y": 382.97, "text": "(가)", "fontSize": 30.555},
+        {"x": 414.08, "y": 383.97, "text": "(나)", "fontSize": 30.849}
+      ]
+    },
+    {
+      "type": "pendulum",
+      "x": 141.24,
+      "y": 29.33,
+      "length": 230.18,
+      "radius": 9.58,
+      "positions": [
+        {
+          "id": "A",
+          "angle": -19.79,
+          "label": {"text": "*m*", "dx": 24.35, "dy": -11.15, "fontSize": 28.523},
+          "strokeWidth": 1.49,
+          "ropeWidth": 1.24
+        },
+        {
+          "id": "p",
+          "angle": 0,
+          "label": {"text": "p", "dx": -17.52, "dy": 11.41, "fontSize": 27.202},
+          "ghost": true,
+          "dot": 4.22,
+          "strokeWidth": 1.48,
+          "ropeWidth": 1.28,
+          "dash": [3.01,2.29],
+          "ropeDash": [4.57,3.04]
+        },
+        {
+          "id": "B",
+          "angle": 19.72,
+          "ghost": true,
+          "strokeWidth": 1.48,
+          "ropeWidth": 1.18,
+          "dash": [3,2.36],
+          "ropeDash": [4.57,3.04]
+        }
+      ],
+      "arc": {"from": "A", "to": "B", "strokeWidth": 0.95, "dash": [2.33,2.31]},
+      "fontSize": 26.41,
+      "strokeWidth": 1.16
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 738, "height": 378},
+  "description": "2023-SEP-physics2-Q18-F01 · 수평면과 빗면의 경계를 지나는 두 물체의 경로",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "name": "두 면의 투영",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "수평면의 투영",
+          "closed": true,
+          "knots": [{"x": 15.02, "y": 228.96}, {"x": 154.81, "y": 163.24}, {"x": 622.12, "y": 270.16}, {"x": 484.95, "y": 365.13}],
+          "fill": "#cfcfcf",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 15.02, "y": 228.96}, "to": {"x": 154.81, "y": 163.24}, "strokeWidth": 1.13},
+        {"from": {"x": 154.81, "y": 163.24}, "to": {"x": 260.16, "y": 15.39}, "strokeWidth": 1.08},
+        {"from": {"x": 260.16, "y": 15.39}, "to": {"x": 720.7, "y": 98.45}, "strokeWidth": 1.08},
+        {"from": {"x": 720.7, "y": 98.45}, "to": {"x": 622.12, "y": 270.16}, "strokeWidth": 1.2},
+        {"from": {"x": 484.95, "y": 365.13}, "to": {"x": 720.7, "y": 203.13}, "strokeWidth": 1.11},
+        {"from": {"x": 720.65, "y": 98.46}, "to": {"x": 720.65, "y": 203.08}, "strokeWidth": 1.24},
+        {"from": {"x": 118.41, "y": 154.85}, "to": {"x": 653.99, "y": 277.85}, "dash": [3.12,2.98], "strokeWidth": 0.86},
+        {"from": {"x": 190.23, "y": 180.24}, "to": {"x": 200.41, "y": 175}, "strokeWidth": 0.94},
+        {"from": {"x": 190.23, "y": 180.24}, "to": {"x": 200.07, "y": 182.73}, "strokeWidth": 0.94},
+        {"from": {"x": 608.7, "y": 267.18}, "to": {"x": 614.29, "y": 257.7}, "strokeWidth": 0.96},
+        {"from": {"x": 614.29, "y": 257.7}, "to": {"x": 627.13, "y": 260.76}, "strokeWidth": 0.96},
+        {"from": {"x": 634.85, "y": 272.99}, "to": {"x": 645.42, "y": 265.83}, "strokeWidth": 0.96},
+        {"from": {"x": 645.42, "y": 265.83}, "to": {"x": 631.59, "y": 262.54}, "strokeWidth": 0.96},
+        {"from": {"x": 475.59, "y": 235.64}, "to": {"x": 467.56, "y": 233.71}, "strokeWidth": 0.96},
+        {
+          "from": {"x": 235.02, "y": 182.02},
+          "to": {"x": 321.68, "y": 58.42},
+          "label": "*L*_0",
+          "dx": -0.31,
+          "dy": -4.16,
+          "fontSize": 28.836,
+          "strokeWidth": 0.98,
+          "kind": "dimension",
+          "baseline": 0,
+          "axis": "aligned",
+          "extension": 7.23,
+          "headSize": 11.46
+        },
+        {"from": {"x": 299.8, "y": 54.56}, "to": {"x": 329.69, "y": 59.85}, "strokeWidth": 0.89},
+        {
+          "from": {"x": 481.47, "y": 209.79},
+          "to": {"x": 467.41, "y": 233.74},
+          "strokeWidth": 0.97,
+          "kind": "double",
+          "headSize": 8.58
+        },
+        {"from": {"x": 221.12, "y": 166.81}, "to": {"x": 230.45, "y": 169.62}, "strokeWidth": 0.9},
+        {"from": {"x": 230.45, "y": 169.62}, "to": {"x": 223.83, "y": 179.05}, "strokeWidth": 0.9},
+        {"from": {"x": 453.45, "y": 231.55}, "to": {"x": 459.58, "y": 222.88}, "strokeWidth": 0.9},
+        {"from": {"x": 459.58, "y": 222.88}, "to": {"x": 470.71, "y": 225.58}, "strokeWidth": 0.9}
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 129.23, "y": 217.58},
+          "from": {"x": 181.1, "y": 217.32},
+          "to": {"x": 214.01, "y": 177.09},
+          "radius": 52.34,
+          "square": false,
+          "rays": false
+        },
+        {
+          "vertex": {"x": 622.12, "y": 270.16},
+          "from": {"x": 656.33, "y": 247.36},
+          "to": {"x": 720.7, "y": 98.45},
+          "radius": 42.18,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "수평면과 빗면의 경계를 지나는 두 물체의 경로",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 129.23, "y": 217.58},
+          "end": {"x": 214.01, "y": 177.09},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.57,3.04],
+          "strokeWidth": 1.15
+        },
+        {
+          "id": "A2",
+          "start": {"x": 214.01, "y": 177.09},
+          "end": {"x": 299.8, "y": 54.56},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.57,3.04],
+          "strokeWidth": 1.18
+        },
+        {
+          "id": "B",
+          "start": {"x": 129.23, "y": 217.58},
+          "end": {"x": 376.64, "y": 213.99},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [4.57,3.04],
+          "strokeWidth": 1.23
+        },
+        {
+          "id": "B2",
+          "start": {"x": 376.64, "y": 213.99},
+          "end": {"x": 558.66, "y": 256.31},
+          "rise": 26.46,
+          "sway": 13.77,
+          "dash": [4.57,3.04],
+          "strokeWidth": 1.25
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "outline",
+          "radius": 8.42,
+          "label": {"text": "p", "dx": 0.01, "dy": 18.93, "fontSize": 27.716},
+          "strokeWidth": 1.14,
+          "vector": {
+            "length": 37.79,
+            "label": {"text": "*v*", "dx": -10.08, "dy": -8.93, "fontSize": 28.249},
+            "gap": 2.42,
+            "strokeWidth": 2.58,
+            "headLength": 12.69,
+            "headWidth": 10.11
+          },
+          "center": 3.35
+        },
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "none",
+          "vector": {
+            "length": 35.52,
+            "label": {"text": "*v*", "dx": -6.44, "dy": 9.24, "fontSize": 28.782},
+            "gap": 12.31,
+            "strokeWidth": 2.54,
+            "headLength": 12.31,
+            "headWidth": 9.84
+          }
+        },
+        {"arc": "A2", "at": 1, "kind": "dot", "radius": 3.04},
+        {
+          "arc": "B2",
+          "at": 0.499,
+          "kind": "dot",
+          "radius": 3.08,
+          "label": {"text": "*L*", "dx": 3.55, "dy": 16.89, "fontSize": 25.584}
+        }
+      ],
+      "annotations": [
+        {"x": 168.55, "y": 180.45, "text": "A", "fontSize": 27.1},
+        {"x": 181.43, "y": 232.81, "text": "B", "fontSize": 27.913},
+        {"x": 202.05, "y": 202.11, "text": "60°", "fontSize": 27.913},
+        {"x": 672.36, "y": 220.47, "text": "30°", "fontSize": 28.455},
+        {"x": 466.63, "y": 333.25, "text": "수평면", "fontSize": 24.277},
+        {"x": 691.73, "y": 284.48, "text": "경계선", "fontSize": 24.822}
+      ]
+    }
+  ]
+}
