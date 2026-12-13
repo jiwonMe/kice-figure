@@ -2,6 +2,78 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async lockLayers({page, wait, json, shot}) {
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const pos = (x, y) => [b.x + x, b.y + y];
+    const press = async (key) => {
+      await page.keyboard.press(key);
+      await wait();
+    };
+    const drag = async (x, y, r, t) => {
+      await page.mouse.move(...pos(x, y));
+      await page.mouse.down();
+      await page.mouse.move(...pos(r, t), {steps: 6});
+      await page.mouse.up();
+      await wait();
+    };
+    const row = (id) => page.locator('.layer[data-layer-id="' + id + '"]');
+    const drawing = page.locator(".drawing");
+    for (const [x, y, r, t] of [
+      [86, 76, 277, 296],
+      [218, 133, 403, 280],
+    ]) {
+      await press("r");
+      await drag(x, y, r, t);
+    }
+    await press("Control+Shift+l");
+    assert((await json()).marks[1].locked);
+    assert.equal(await drawing.locator("[data-locked]").count(), 1);
+    await page.mouse.click(...pos(242, 222));
+    await wait();
+    assert.equal(await row(0).locator(".name").getAttribute("aria-pressed"), "true");
+    await press("ArrowRight");
+    // Crossing a locked layer with the marquee still selects only the other layer.
+    await press("Escape");
+    await drag(55, 45, 436, 318);
+    assert.equal(await page.locator(".layer.picked").count(), 1);
+    await press("Control+a");
+    assert.equal(await page.locator(".layer.picked").count(), 1);
+    await press("t");
+    await page.mouse.click(...pos(336, 341));
+    const editor = page.getByRole("textbox", {name: "라벨 편집"});
+    await editor.fill("보호된 표기");
+    await editor.press("Enter");
+    await wait();
+    await row(2).locator(".name").click({button: "right"});
+    await page.getByRole("menuitem", {name: /레이어 잠금/}).click();
+    await wait();
+    const txt = await drawing.locator("text").last().boundingBox();
+    await page.mouse.dblclick(txt.x + txt.width / 2, txt.y + txt.height / 2);
+    await wait();
+    assert.equal(await editor.count(), 0);
+    await shot("locked-artwork");
+    await row(1).locator(".lock").click();
+    await wait();
+    await press("Control+a");
+    assert.equal(await page.locator(".layer.picked").count(), 2);
+    await press("Control+g");
+    assert.equal((await json()).marks[0].type, "group");
+    await press("Control+Shift+l");
+    await press("Control+a");
+    assert.equal(await page.locator('.layer.picked[data-layer-id]:not([data-layer-id=""])').count(), 0);
+    await press("Delete");
+    assert.equal((await json()).marks.length, 2);
+    await press("Control+Alt+Shift+l");
+    assert.equal(await drawing.locator("[data-locked]").count(), 0);
+    await press("Control+z");
+    assert.equal(await drawing.locator("[data-locked]").count(), 2);
+    await row(0).locator(".name").click({button: "right", force: true});
+    await page.getByRole("menuitem", {name: "잠금 해제", exact: true}).click();
+    await wait();
+    assert(!(await json()).marks[0].locked);
+    assert((await json()).marks[1].locked);
+    await shot("unlock-group");
+  },
   async tabSet({page, wait, insert, fresh, json, shot}) {
     const p = page;
     const current = () => p.locator(".document-tabs [role=tab][aria-selected=true]");

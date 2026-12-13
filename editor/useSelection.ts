@@ -13,7 +13,7 @@ import type { FlowDiagramMark } from '../src/flow-types'
 import { guideCount } from '../src/guide-edit'
 import type { DrawingGuideMark } from '../src/guide-types'
 import { scienceHandles as grips } from './science-handles'
-import { useRef, useState, type MouseEvent } from 'react'
+import { useMemo, useRef, useState, type MouseEvent } from 'react'
 import {
   alignLayers,
   layerMotion,
@@ -28,6 +28,9 @@ import {
   hiddenLayer,
   editLayers,
   layerClipboard,
+  layerLocks,
+  lockOwner,
+  setLayerLocks,
   layersIn,
   pasteLayers,
   sameParent,
@@ -64,6 +67,8 @@ export type Command =
   | 'paste'
   | 'hide'
   | 'showAll'
+  | 'lock'
+  | 'unlockAll'
   | 'parent'
   | 'partDelete'
   | 'partDuplicate'
@@ -84,7 +89,7 @@ type Options = {
   activatePen: () => void
   cutWire: (id: string, range: WireRange) => void
 }
-type MenuSite = { x: number; y: number; under: string[]; editText?: () => void }
+type MenuSite = { x: number; y: number; under: string[]; locked?: string; editText?: () => void }
 
 export function useSelection({
   copied,
@@ -148,7 +153,23 @@ export function useSelection({
     inside = parts.length > 0 && !soleShape
   const handles = parts.length > 1 ? partHandles(doc, state) : []
   const count = parts.length || ids.length
-  const choose = (values: string[]) => select(layerSelection(doc, values))
+  const locks = useMemo(() => layerLocks(doc), [doc])
+  const owner = (id: string) => lockOwner(id, locks)
+  const choose = (values: string[]) =>
+    select(
+      layerSelection(
+        doc,
+        values.filter((id) => !owner(id)),
+      ),
+    )
+  function toggleLock(key: string) {
+    const locked = owner(key)
+    const targets = locked ? [locked] : ids.includes(key) ? ids : [key]
+    if (!key) return
+    const next = setLayerLocks(doc, targets, !locked)
+    const pick = locked ? { id: locked } : ids.includes(key) ? { id: '' } : state
+    save(next, pick, hidden)
+  }
   const toParent = () => select({ id: inside || state.focusWire ? state.id : parent(state.id) })
   const canGroup = ids.length > 1 && sameParent(ids)
   const canRelease = ids.length > 0 && ids.every((id) => canUngroup(node(doc, id)))
@@ -222,11 +243,12 @@ export function useSelection({
   function context(e: MouseEvent, pick: Selection | undefined, under: string[] = [], editText?: () => void) {
     if (e.defaultPrevented) return
     e.preventDefault()
-    if (pick) select(pick)
+    const locked = pick && owner(pick.id)
+    if (pick) select(locked ? { id: '' } : pick)
     const box = (e.target as Element).getBoundingClientRect()
     const x = e.clientX || box.left + 10,
       y = e.clientY || box.bottom
-    open({ x, y, under, editText })
+    open({ x, y, under, locked, editText })
   }
   function align(mode: Alignment) {
     if (!canAlign) return
@@ -258,6 +280,11 @@ export function useSelection({
     if (cmd === 'selectAll') {
       const scope = sameParent(ids) ? parent(state.id) : ''
       return choose(layersIn(doc, scope, hidden))
+    }
+    if (cmd === 'lock') return toggleLock(state.id)
+    if (cmd === 'unlockAll') {
+      if (locks.size) save(setLayerLocks(doc, [...locks], false), state, hidden)
+      return
     }
     if (cmd === 'showAll') return save(doc, state, new Set())
     if (cmd === 'paste') {
@@ -379,6 +406,11 @@ export function useSelection({
   function shortcut(e: KeyboardEvent) {
     const key = e.key.toLowerCase(),
       mod = e.ctrlKey || e.metaKey
+    if (mod && e.shiftKey && (key === 'l' || e.code === 'KeyL')) {
+      e.preventDefault()
+      if (!e.repeat) run(e.altKey ? 'unlockAll' : 'lock')
+      return true
+    }
     if (mod && e.altKey) return false
     let cmd: Command | undefined
     if (
@@ -446,6 +478,9 @@ export function useSelection({
     formatPoints,
     canReverse: linkIndex >= 0,
     allHidden,
+    locks,
+    owner,
+    toggleLock,
     menu,
     context,
     close: () => open(undefined),

@@ -35,6 +35,8 @@ import {
   Ungroup,
   Eye,
   EyeOff,
+  Lock,
+  LockOpen,
   Trash2,
   MousePointer2,
   Layers3,
@@ -137,17 +139,25 @@ export function SelectionMenu({
         onCloseAutoFocus={(e) => e.preventDefault()}
       >
         <DropdownMenuLabel>
-          {inside
-            ? parts.length > 1
-              ? parts.length + '개 요소'
-              : (parts[0].label ?? parts[0].focus)
-            : ids.length > 1
-              ? ids.length + '개 레이어'
-              : id
-                ? name(doc, id)
-                : '아트보드'}
+          {site.locked
+            ? name(doc, site.locked)
+            : inside
+              ? parts.length > 1
+                ? parts.length + '개 요소'
+                : (parts[0].label ?? parts[0].focus)
+              : ids.length > 1
+                ? ids.length + '개 레이어'
+                : id
+                  ? name(doc, id)
+                  : '아트보드'}
         </DropdownMenuLabel>
-        {!id && !!doc.marks?.length && printPage(doc) && (
+        {site.locked && (
+          <DropdownMenuItem onSelect={() => t.toggleLock(site.locked!)}>
+            <LockOpen />
+            잠금 해제
+          </DropdownMenuItem>
+        )}
+        {!id && !site.locked && !!doc.marks?.length && printPage(doc) && (
           <DropdownMenuItem onSelect={() => fitPage(12)}>
             <Scan />
             아트보드를 내용에 맞추기
@@ -250,6 +260,7 @@ export function SelectionMenu({
             {item('up', ArrowUp, '앞으로', ']')}
             {item('down', ArrowDown, '뒤로', '[')}
             {item('back', SendToBack, '맨 뒤로', '⇧[')}
+            {item('lock', Lock, '레이어 잠금', mod + '⇧L')}
             {item('hide', t.allHidden ? Eye : EyeOff, t.allHidden ? '표시' : '숨기기', mod + '⇧H')}
             {item('delete', Trash2, '삭제', '⌫')}
             <DropdownMenuSeparator />
@@ -272,6 +283,9 @@ export function SelectionMenu({
           </DropdownMenuSub>
         )}
         {id && !inside && parent(id) && item('parent', ChevronLeft, '상위 그룹 선택', 'Esc')}
+        {!!t.locks.size &&
+          (!site.locked || t.locks.size > 1) &&
+          item('unlockAll', LockOpen, '모든 잠금 해제', mod + '⌥⇧L')}
         {!!hidden.size && item('showAll', Eye, '모두 표시')}
         {item('selectAll', Layers3, '전체 선택', mod + 'A')}
         {!!id && item('clear', X, '선택 해제', mod + '⇧A')}

@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {assertFigureSchema, type FigureSpec} from "../src/index.js";
+import {assertFigureSchema, compileFigure, type FigureSpec} from "../src/index.js";
 import {
   addLayer,
+  layerLocks,
+  setLayerLocks,
+  lockOwner,
   selectLayers,
   layerRange,
   canUngroup,
@@ -288,4 +291,23 @@ test("spacing grips keep the first item fixed with mixed sizes and reversed pain
   );
   assert.equal(spacingLayout([boxes[0], boxes[0]]), undefined);
   assert.equal(spacingLayout([boxes[1], {...boxes[0], y: 37}]), undefined);
+});
+
+test("locks travel with nested layers, preserve child locks and never reach the print renderer", () => {
+  const original = figure(rect("back"), group([rect("child"), rect("sibling")]), {
+    type: "trajectory", x: 0, y: 0, arcs: [{id: "A", start: {x: 0, y: 0}, end: {x: 45, y: 0}, rise: 20}],
+  });
+  const frozen = setLayerLocks(original, ["1.0", "1", "2"], true);
+  assert.deepEqual(compileFigure(frozen), compileFigure(original));
+  assert.equal(layerLocks(original).size, 0);
+  assert.equal(lockOwner("1.0", layerLocks(frozen)), "1");
+  assert.equal(lockOwner("1.1", layerLocks(frozen)), "1");
+  assert.equal(lockOwner("0", layerLocks(frozen)), "");
+  const moved = editLayers(frozen, ["0"], empty, "front")!.doc;
+  assert.deepEqual([...layerLocks(moved)], ["0", "0.0", "1"]);
+  const partial = setLayerLocks(moved, ["0"], false);
+  assert.equal(lockOwner("0.0", layerLocks(partial)), "0.0");
+  assert.equal(lockOwner("0.1", layerLocks(partial)), "");
+  assert.equal(layerLocks(setLayerLocks(partial, [...layerLocks(partial)], false)).size, 0);
+  assert.throws(() => figure({...rect("bad"), locked: "yes"}));
 });

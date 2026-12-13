@@ -140,7 +140,8 @@ async function prepare(title: string, content: Promise<unknown>, reference?: Ref
   const doc = assertFigureSchema(await content),
     drawing = await draw(doc)
   const type = doc.marks?.[0]?.type
-  const id = scienceKind(type) || ['worldMap', 'koreaMap', 'circuit'].includes(type ?? '') ? '0' : ''
+  const auto = scienceKind(type) || ['worldMap', 'koreaMap', 'circuit'].includes(type ?? '')
+  const id = auto && !doc.marks?.[0]?.locked ? '0' : ''
   return makeTab({ title, frame: { doc, drawing, id, hidden: new Set(resume?.hidden) }, reference, resume })
 }
 const emptyTab = () => prepare('새 아트보드', Promise.resolve(blank))

@@ -96,7 +96,7 @@ export async function draw(doc: Document): Promise<Drawing> {
   }
 }
 
-export function drawingElement(svg: string, hidden: Set<string>, text?: LabelMap) {
+export function drawingElement(svg: string, hidden: Set<string>, text?: LabelMap, locks?: Set<string>) {
   const wrapper = document.createElement('div')
   wrapper.innerHTML = svg
   textElements(wrapper, text)
@@ -107,6 +107,7 @@ export function drawingElement(svg: string, hidden: Set<string>, text?: LabelMap
     el.setAttribute('data-layer', id)
     el.classList.remove(tag)
     if (hidden.has(id)) el.setAttribute('display', 'none')
+    if (locks?.has(id)) el.setAttribute('data-locked', '')
   }
   return wrapper.firstElementChild as SVGSVGElement
 }

@@ -214,6 +214,7 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
   if (!scope.marks) return scope;
 
   for (const mark of scope.marks) {
+    delete mark.locked;
     if ("encode" in mark) resolvePlotPositions(mark.encode, plot);
     if (mark.type !== "interval") continue;
     mark.orient ??= "vertical";

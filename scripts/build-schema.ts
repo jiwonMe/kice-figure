@@ -419,8 +419,14 @@ export function buildFigureSchema() {
 
   // Vega accepts custom native mark types. Dispatch dialect types before the
   // Vega fallback so a malformed extension cannot validate as a native mark.
+  // Layer locks belong to the authoring document only. Some mark families
+  // use a closed oneOf for variants, so opt in on each closed object.
+  const lock = {type: "boolean", description: "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."};
+  defs.mark.properties.locked = lock;
   let items: SchemaNode = {if: {properties: {type: {const: "group"}}}, then: ref("markGroup"), else: ref("markVisual")};
   for (const type of [...Object.keys(scienceDefinitions), "circuit", "koreaMap", "worldMap", "barSeries", "sectorPattern", "sarcomere", "locusTrack", "cladogram", "plateauSeries", "molecule", "electronShell", "table", "nodeLink", "pointLinks", "ordinalCube", "setDiagram", "timeline", "arrowhead", "axisBreak", "footnotes", "fraction", "hatch", "interval", "intervalGuide", "plotAxis", "plotFrame", "plotGuide", "plotSeries", "stipple", "swatchLegend", "verticalText"]) {
+    const variants = (defs[type].oneOf ?? [defs[type]]) as {properties: Properties}[];
+    for (const variant of variants) variant.properties.locked = lock;
     items = {if: {properties: {type: {const: type}}, required: ["type"]}, then: ref(type), else: items};
   }
   // The root and group scopes point to this same mark array.

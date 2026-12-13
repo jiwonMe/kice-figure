@@ -23,7 +23,8 @@ export type TextHit = {
 
 function shown(element: SVGElement) {
   return (
-    !element.closest('[display="none"],[visibility="hidden"],[opacity="0"]') && element.getClientRects().length > 0
+    !element.closest('[display="none"],[visibility="hidden"],[opacity="0"],[data-locked]') &&
+    element.getClientRects().length > 0
   )
 }
 export function textAt(
@@ -36,7 +37,7 @@ export function textAt(
   // A selected object's handles sit above the original type. Test through
   // those handles, keeping the underlying text in SVG paint order.
   for (const el of document.elementsFromPoint(x, y)) {
-    if (!svg.contains(el)) continue
+    if (!svg.contains(el) || el.closest('[data-locked]')) continue
     const raw = el.closest('[data-label-index]')?.getAttribute('data-label-index')
     if (raw == null || !bindings.labels[+raw]) continue
     const t =

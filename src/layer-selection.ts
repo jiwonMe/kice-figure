@@ -7,6 +7,29 @@ export type LayerCommand = "delete" | "duplicate" | "up" | "down" | "front" | "b
 export const containsLayer = (id: string, child: string) => id === child || child.startsWith(id + ".");
 export const hiddenLayer = (id: string, hidden: Set<string>) => [...hidden].some((k) => containsLayer(k, id));
 export const sameParent = (ids: string[]) => !!ids.length && ids.every((id) => parent(id) === parent(ids[0]));
+/** Return the outermost lock so a single unlock never opens a nested lock as well. */
+export function layerLocks(doc: FigureSpec) {
+  const locks = new Set<string>();
+  visit(entries(doc), (m, id) => {
+    if (m.locked) locks.add(id);
+  });
+  return locks;
+}
+export function lockOwner(id: string, locks: Set<string>) {
+  let owner = "";
+  for (let k = id; k; k = parent(k)) if (locks.has(k)) owner = k;
+  return owner;
+}
+export function setLayerLocks(doc: FigureSpec, ids: string[], locked: boolean) {
+  const next = structuredClone(doc);
+  for (const id of ids) {
+    const layer = id && node(next, id);
+    if (!layer) continue;
+    if (locked) layer.locked = true;
+    else delete layer.locked;
+  }
+  return next;
+}
 export function layersIn(doc: FigureSpec, scope = "", hidden?: Set<string>) {
   return ((node(doc, scope)?.marks ?? []) as FigureMark[])
     .map((_, i) => child(scope, i))
@@ -50,7 +73,7 @@ export function canUngroup(m: Item) {
     !m ||
     m.type !== "group" ||
     !m.marks?.length ||
-    Object.keys(m).some((k) => !["type", "marks", "name", "encode"].includes(k))
+    Object.keys(m).some((k) => !["type", "marks", "name", "encode", "locked"].includes(k))
   )
     return false;
   if (Object.keys(m.encode ?? {}).some((k) => k !== "update")) return false;

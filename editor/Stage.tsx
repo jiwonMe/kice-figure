@@ -193,7 +193,7 @@ export function Stage({
     bounds: t.bounds,
     cancel: () => setTool('select'),
     add: (mark, writing, separate, pair) => {
-      if (pair && mark.type === 'drawingGuide' && mark.guides?.[0]) {
+      if (pair && !t.owner(pair.from.layer) && mark.type === 'drawingGuide' && mark.guides?.[0]) {
         const parent = node(doc, pair.from.layer)
         if (parent?.type === 'inclineTrack') {
           const { key, next } = measureIncline(
@@ -249,8 +249,8 @@ export function Stage({
   const circuitSelected = node(doc, id)?.type === 'circuit'
   const displayed = wire.sample ?? drawing.svg
   const svg = useMemo(
-    () => drawingElement(displayed, hidden, wire.sample ? undefined : drawing.text),
-    [displayed, hidden, wire.sample, drawing.text],
+    () => drawingElement(displayed, hidden, wire.sample ? undefined : drawing.text, t.locks),
+    [displayed, hidden, wire.sample, drawing.text, t.locks],
   )
   function reset() {
     setZoom(null)
@@ -556,7 +556,8 @@ export function Stage({
         })
         if (draft) return draft
       }
-      return marquee(t.bounds.current, a, b, dx, dy, add ? t.ids : [], deep, contain)
+      const draft = marquee(t.bounds.current, a, b, dx, dy, add ? t.ids : [], deep, contain)
+      return t.locks.size ? { ...draft, ids: draft.ids.filter((id) => !t.owner(id)) } : draft
     }
     gesture.current = {
       x,

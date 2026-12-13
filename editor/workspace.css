@@ -877,3 +877,25 @@
 .flow-offer [data-flow='pill'] rect {
   rx: 8;
 }
+
+/* Locked layers stay in the SVG for snapping, print bounds and export.
+   Hit testing must reach the artwork behind any of their Vega descendants. */
+.drawing [data-locked],
+.drawing [data-locked] * {
+  pointer-events: none !important;
+}
+.layer[data-locked] .name {
+  color: #a8a8ae;
+  cursor: default;
+}
+.layer .visibility:focus-visible,
+.layer:focus-within .visibility {
+  opacity: 1;
+}
+.layer .lock:hover {
+  background: #ffffff1c;
+  color: white;
+}
+.layer .lock svg {
+  width: 13px;
+}

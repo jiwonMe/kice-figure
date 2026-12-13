@@ -326,6 +326,8 @@ const shortcuts = [
     ['이 브라우저에 저장', mod + 'S'],
     ['JSON 내보내기', mod + 'Shift S'],
     ['복제', mod + 'D'],
+    ['레이어 잠금', mod + 'Shift L'],
+    ['모든 잠금 해제', mod + 'Alt Shift L'],
     ['복사 · 붙여넣기', mod + 'C / V'],
     ['실행 취소', mod + 'Z'],
     ['다시 실행', mod + 'Shift Z'],

@@ -6648,6 +6648,10 @@
         },
         "anchor": {
           "$ref": "#/definitions/figureAnchor"
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -18218,6 +18222,10 @@
         },
         "regionGap": {
           "type": "number"
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -18589,6 +18597,10 @@
             "end"
           ],
           "additionalProperties": false
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -18883,6 +18895,10 @@
         "strokeWidth": {
           "type": "number",
           "exclusiveMinimum": 0
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -20030,6 +20046,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -20785,6 +20805,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -21398,6 +21422,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -22979,6 +23007,10 @@
             "exclusiveMinimum": 0
           },
           "minItems": 1
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -23543,6 +23575,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -24052,6 +24088,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -25371,6 +25411,10 @@
                                 }
                               ]
                             }
+                          },
+                          "locked": {
+                            "type": "boolean",
+                            "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
                           }
                         },
                         "required": [
@@ -26265,6 +26309,10 @@
                                 }
                               ]
                             }
+                          },
+                          "locked": {
+                            "type": "boolean",
+                            "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
                           }
                         },
                         "required": [
@@ -26979,6 +27027,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -27491,6 +27543,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -28389,6 +28445,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -29285,6 +29345,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -29773,6 +29837,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -30409,6 +30477,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -31204,6 +31276,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -31694,6 +31770,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -32303,6 +32383,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -33075,6 +33159,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -34120,6 +34208,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -35475,6 +35567,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -36720,6 +36816,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -38142,6 +38242,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -39066,6 +39170,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -40291,6 +40399,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -43583,6 +43695,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -43943,6 +44059,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -45106,6 +45226,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -45815,6 +45939,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -47374,6 +47502,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -47917,6 +48049,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -49873,6 +50009,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -51133,6 +51273,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -52370,6 +52514,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -54164,6 +54312,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -54787,6 +54939,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -55961,6 +56117,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -57580,6 +57740,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -59375,6 +59539,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -60319,6 +60487,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -61665,6 +61837,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -63102,6 +63278,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -63532,6 +63712,10 @@
             "x",
             "y"
           ]
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -64312,6 +64496,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -65308,6 +65496,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -65421,6 +65613,10 @@
           },
           "required": [],
           "additionalProperties": false
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -65939,6 +66135,10 @@
                 "charge"
               ],
               "additionalProperties": false
+            },
+            "locked": {
+              "type": "boolean",
+              "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
             }
           },
           "required": [
@@ -66493,6 +66693,10 @@
                   "additionalProperties": false
                 }
               ]
+            },
+            "locked": {
+              "type": "boolean",
+              "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
             }
           },
           "required": [
@@ -66889,6 +67093,10 @@
                 "text"
               ],
               "additionalProperties": false
+            },
+            "locked": {
+              "type": "boolean",
+              "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
             }
           },
           "required": [
@@ -67428,6 +67636,10 @@
                 "charge"
               ],
               "additionalProperties": false
+            },
+            "locked": {
+              "type": "boolean",
+              "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
             }
           },
           "required": [
@@ -67624,6 +67836,10 @@
               "exclusiveMinimum": 0
             }
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       }
     },
@@ -72770,6 +72986,10 @@
               }
             ]
           }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -72914,6 +73134,10 @@
         },
         "classes": {
           "$ref": "#/definitions/mapClasses"
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -73137,6 +73361,10 @@
         },
         "classes": {
           "$ref": "#/definitions/mapClasses"
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -74142,6 +74370,10 @@
           ],
           "additionalProperties": false,
           "description": "값 척도와 막대 양 끝. from을 생략하면 0에서 시작한다. 로그 척도에서는 시작값을 지정한다."
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -74220,6 +74452,10 @@
             "size"
           ],
           "additionalProperties": false
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -74367,6 +74603,10 @@
         },
         "fill": {
           "type": "string"
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -74469,6 +74709,10 @@
         "strokeWidth": {
           "type": "number",
           "exclusiveMinimum": 0
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -74648,6 +74892,10 @@
         },
         "paper": {
           "type": "string"
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -74822,6 +75070,10 @@
         },
         "fill": {
           "type": "string"
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -75322,6 +75574,10 @@
             "text"
           ],
           "additionalProperties": false
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -75794,6 +76050,10 @@
         "cornerRadius": {
           "type": "number",
           "minimum": 0
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -75932,6 +76192,10 @@
             }
           },
           "additionalProperties": false
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -76062,6 +76326,10 @@
               "$ref": "#/definitions/radialGradient"
             }
           ]
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -76225,6 +76493,10 @@
             "criteria"
           ],
           "additionalProperties": false
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -76766,6 +77038,10 @@
         "labelPadding": {
           "type": "number",
           "minimum": 0
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -76790,6 +77066,10 @@
         },
         "encode": {
           "$ref": "#/definitions/encode"
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -76948,6 +77228,10 @@
         "strokeWidth": {
           "type": "number",
           "minimum": 0
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -77194,6 +77478,10 @@
         },
         "gap": {
           "type": "number"
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -77374,6 +77662,10 @@
             "text"
           ],
           "additionalProperties": false
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -77549,6 +77841,10 @@
             }
           },
           "additionalProperties": false
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -77719,6 +78015,10 @@
         "strokeWidth": {
           "type": "number",
           "minimum": 0
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -77873,6 +78173,10 @@
             }
           },
           "additionalProperties": false
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -78133,6 +78437,10 @@
               "additionalProperties": false
             }
           ]
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [
@@ -78513,6 +78821,10 @@
             "y"
           ],
           "additionalProperties": false
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
         }
       },
       "required": [

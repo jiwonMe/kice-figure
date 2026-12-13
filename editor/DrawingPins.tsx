@@ -48,7 +48,7 @@ export function collectPins(svg: SVGSVGElement, doc: Document, tool: Tool) {
       y = typeof m.y === 'number' ? m.y : 0
     for (const p of points) {
       const pt = new DOMPoint(x + p.x, y + p.y).matrixTransform(matrix)
-      const key = tool === 'pen' && p.key?.match(/^path:(\d+):(first|last)$/)
+      const key = tool === 'pen' && !el.closest('[data-locked]') && p.key?.match(/^path:(\d+):(first|last)$/)
       const end = key ? { layer, shape: Number(key[1]), start: key[2] === 'first' } : undefined
       pins.push({ ...p, x: pt.x, y: pt.y, layer, ...(end && { end, local: matrix.translate(x, y).inverse() }) })
     }

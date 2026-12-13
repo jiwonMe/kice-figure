@@ -300,7 +300,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     }
   }
   function pick({ id, layers, parts, focusPart, focusWire }: Selection) {
-    if (!state) return
+    if (!state || selectionTools.owner(id)) return
     merge.current.key = ''
     set((current) =>
       current?.doc === state.doc ? { ...current, id, layers, parts, focusPart, focusWire } : current,
@@ -332,7 +332,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   }
   function chooseTool(next: Tool) {
     if (next === 'wire' && state) {
-      const visible = (id: string) => ![...state.hidden].some((h) => id === h || id.startsWith(h + '.'))
+      const visible = (id: string) => !selectionTools.owner(id) && ![...state.hidden].some((h) => id === h || id.startsWith(h + '.'))
       if (node(state.doc, state.id)?.type !== 'circuit' || !visible(state.id)) {
         const marks = state.doc.marks ?? []
         const i = marks.findLastIndex((m, i) => m.type === 'circuit' && visible(String(i)))

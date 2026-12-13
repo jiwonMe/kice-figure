@@ -75,7 +75,7 @@ export function useWireTool({
   function targetFor(el: SVGGElement, rect: DOMRect): Target | undefined {
     const layer = el.getAttribute('data-layer')!
     const mark = node(doc, layer)
-    if (mark?.type !== 'circuit' || el.closest('[display="none"]')) return
+    if (mark?.type !== 'circuit' || el.closest('[display="none"],[data-locked]')) return
     const group = el.querySelector<SVGGElement>(':scope > g')
     const matrix = group?.getScreenCTM()
     if (!matrix) return

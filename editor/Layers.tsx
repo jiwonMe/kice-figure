@@ -18,6 +18,8 @@ import {
   Circle,
   Eye,
   EyeOff,
+  Lock,
+  LockOpen,
   Frame,
   Group,
   Image,
@@ -224,6 +226,8 @@ export function Layers({
     const kids = m.marks as RecordNode[] | undefined
     const expanded = !closed.has(key) || !!search
     const off = hidden.has(key)
+    const owner = tools.owner(key)
+    const lockTitle = !owner ? '레이어 잠금' : owner === key ? '잠금 해제' : '상위 그룹 잠금 해제'
     if (key) visible.push(key)
     const rows =
       expanded &&
@@ -241,6 +245,7 @@ export function Layers({
     return (
       <div key={key}>
         <div
+          data-locked={owner ? 'true' : undefined}
           data-primary={id === key ? 'true' : undefined}
           data-layer-id={key}
           data-hover={key && tools.hover === key ? 'true' : undefined}
@@ -299,11 +304,12 @@ export function Layers({
           )}
           <button
             className="name"
-            title={text}
-            draggable={!!key && !search}
+            title={owner ? text + ' · 잠김' : text}
+            aria-disabled={!!owner}
+            draggable={!!key && !search && !owner}
             onDragStart={(e) => {
               const ids = included ? tools.ids : [key]
-              if (!key || !sameParent(ids)) {
+              if (!key || owner || !sameParent(ids)) {
                 e.preventDefault()
                 return
               }
@@ -316,13 +322,13 @@ export function Layers({
             aria-pressed={included}
             onPointerDown={(e) => {
               // On macOS the browser replaces this click with contextmenu.
-              if (key && e.button === 0 && e.ctrlKey && !e.shiftKey) {
+              if (!owner && key && e.button === 0 && e.ctrlKey && !e.shiftKey) {
                 e.preventDefault()
                 tools.choose(addLayer(tools.ids, key, true))
               }
             }}
             onClick={(e) => {
-              if (e.ctrlKey && !e.shiftKey && e.detail) return
+              if (owner || (e.ctrlKey && !e.shiftKey && e.detail)) return
               if (key && e.shiftKey && id) {
                 const range = layerRange(tools.ids[0] ?? id, key, visible)
                 tools.choose(
@@ -338,6 +344,16 @@ export function Layers({
             <LayerIcon m={m} />
             <span>{text}</span>
           </button>
+          {key && (
+            <button
+              className={'visibility lock ' + (owner ? 'off' : '')}
+              title={lockTitle}
+              aria-label={lockTitle}
+              onClick={() => tools.toggleLock(key)}
+            >
+              {owner ? <Lock /> : <LockOpen />}
+            </button>
+          )}
           {key && (
             <button
               className={'visibility ' + (off ? 'off' : '')}
