@@ -2,6 +2,65 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async alignText({page, wait, shot, get, json}) {
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const label = page.getByRole("textbox", {name: "라벨 편집"});
+    const actions = page.getByRole("toolbar", {name: "라벨 서식"});
+    const align = (title) => actions.getByRole("button", {name: title + " 정렬", exact: true});
+    const text = (word) => page.locator(".drawing text[data-label-index]").filter({hasText: word}).first();
+    const edit = async (word) => {
+      const r = await text(word).boundingBox();
+      await page.mouse.dblclick(r.x + r.width / 2, r.y + r.height / 2);
+      await label.waitFor();
+    };
+    await page.keyboard.press("f");
+    await page.mouse.click(b.x + 182, b.y + 185);
+    await label.fill("마찰\n구간Ⅰ");
+    await align("왼쪽").click();
+    assert.equal(await align("왼쪽").getAttribute("aria-pressed"), "true");
+    await shot("inline-align-left");
+    await label.press("Enter");
+    await wait(280);
+    const first = (await get()).nodes[0];
+    assert.equal(first.label.align, "left");
+    const left = async (w) => (await text(w).boundingBox()).x;
+    assert(Math.abs((await left("마찰")) - (await left("구간"))) < 4);
+    await edit("구간");
+    await label.press("Control+Alt+r");
+    assert.equal(await align("오른쪽").getAttribute("aria-pressed"), "true");
+    await label.press("Escape");
+    await wait(200);
+    assert.deepEqual((await get()).nodes[0], first);
+    await edit("마찰");
+    await align("오른쪽").click();
+    await label.fill("높이\n비교하기");
+    await label.press("Enter");
+    await wait(250);
+    const updated = (await get()).nodes[0];
+    assert.equal(updated.label.align, "right");
+    assert.equal(updated.x, first.x);
+    assert.equal(updated.label.text, "높이\n비교하기");
+    await page.keyboard.press("Control+z");
+    await wait(240);
+    assert.deepEqual((await get()).nodes[0], first);
+    await page.keyboard.press("b");
+    await page.mouse.click(b.x + 365, b.y + 180);
+    await label.fill("한 줄\n두 번째");
+    await align("왼쪽").click();
+    await label.press("Enter");
+    await wait(240);
+    assert.equal((await json()).marks.at(-1).annotations[0].align, "left");
+    await page.keyboard.press("t");
+    await page.mouse.click(b.x + 458, b.y + 298);
+    await label.fill("파동\n진폭");
+    await align("오른쪽").click();
+    await label.press("Enter");
+    await wait(240);
+    const enc = (await json()).marks.at(-1).encode.update;
+    assert.equal(enc.align.value, "right");
+    assert.equal(enc.lineBreak.value, "\n");
+    await shot("inline-align-result");
+  },
   async contactSpring({page, h, get, drag, wait, shot}) {
     const b = await page.locator(".drawing>svg").boundingBox(),
       z = b.width / 660;

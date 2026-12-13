@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {compileFigureInput} from "../src/compile.js";
+import {textAlignmentMode} from "../src/text-source.js";
 import {makeFlow} from "../src/flow-edit.js";
 import {makeStepPlot} from "../src/signal-steps.js";
 import {makePeriod} from "../src/period-edit.js";
@@ -68,4 +69,20 @@ test("set titles and regions share a Vega layer while retaining independent targ
   assert(paths.includes("marks.0.sets.0.name"));
   assert(paths.includes("marks.0.sets.1.name"));
   assert(paths.includes("marks.0.regions.0.label"));
+});
+
+test("alignment affects individual lines without displacing their shared attachment or text source", () => {
+  const m = makeFlow(280, 137);
+  m.annotations = [{text: "구간\n속력 비교", x: 19, y: 45, align: "left"}];
+  for (const align of ["left", "center", "right"] as const) {
+    m.nodes[0].label = {text: "높이\n처음 높이", align};
+    const {sources, fragments} = trace(m);
+    const lines = fragments(["marks", 0, "nodes", 0, "label", "text"]);
+    assert.equal(lines.length, 2);
+    const x = lines.map((line) => Number(at(line, ["encode", "update", "x", "value"])));
+    assert.equal(Math.sign(x[0] - x[1]), align === "center" ? 0 : align === "left" ? -1 : 1);
+    const all = Array.from(sources.values());
+    assert.equal(textAlignmentMode(all.find((p) => p.includes("nodes") && p.at(-3) === 0)!), "block");
+    assert.equal(textAlignmentMode(all.find((p) => p.includes("annotations"))!), "anchor");
+  }
 });

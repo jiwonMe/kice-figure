@@ -1,3 +1,4 @@
+import {printLabelWidth} from "./typography.js";
 import {diagramText} from "./diagram-text.js";
 import {bindText} from "./text-source.js";
 import type {Gradient, GroupMark, Mark, RadialGradient} from "vega";
@@ -36,6 +37,9 @@ export class DiagramPainter {
         const lines = note.text.split("\n");
         const angle = ((note.angle ?? 0) * Math.PI) / 180,
           leading = note.leading ?? (note.fontSize ?? 26) * 1.24;
+        const side = note.align === "left" ? -1 : note.align === "right" ? 1 : 0;
+        const size = note.fontSize ?? 26;
+        const dx = note.box && side ? side * (note.box.width / 2 - Math.min(note.box.width * 0.12, size * 0.45)) : 0;
         lines.forEach((line, i) => {
           const d = (i - (lines.length - 1) / 2) * leading;
           if (
@@ -45,13 +49,20 @@ export class DiagramPainter {
             !note.fill &&
             !note.stroke &&
             !note.haloWidth &&
-            (!note.align || note.align === "center") &&
+            (note.box || !note.align || note.align === "center") &&
             /\\(?:frac|vec)\{/.test(line)
           ) {
-            diagramText(this, note.x, note.y + d, line, note.fontSize ?? 26);
-          } else this.text(note.x - d * Math.sin(angle), note.y + d * Math.cos(angle), line, note);
+            const cx = dx ? note.x + dx - (side * printLabelWidth(line, size)) / 2 : note.x;
+            diagramText(this, cx, note.y + d, line, size);
+          } else
+            this.text(
+              note.x + dx * Math.cos(angle) - d * Math.sin(angle),
+              note.y + dx * Math.sin(angle) + d * Math.cos(angle),
+              line,
+              note,
+            );
         });
-        bindText(this.marks, start, note);
+        bindText(this.marks, start, note, "text", note.box ? "block" : "anchor");
       } else if (note.kind === "north") this.path(northPath(note, {x: note.x2, y: note.y2}), note.strokeWidth ?? width);
       else if (note.kind === "arrow")
         this.arrow(
@@ -192,7 +203,15 @@ export class DiagramPainter {
     bindText(this.marks, start, owner, key);
   }
 
-  arrow(a: DiagramPoint, b: DiagramPoint, width = this.strokeWidth, length = 11, span = 7, double = false, color = "black") {
+  arrow(
+    a: DiagramPoint,
+    b: DiagramPoint,
+    width = this.strokeWidth,
+    length = 11,
+    span = 7,
+    double = false,
+    color = "black",
+  ) {
     const distance = Math.hypot(b.x - a.x, b.y - a.y);
     if (!distance) throw new RangeError("An arrow needs distinct endpoints");
     const ux = (b.x - a.x) / distance,

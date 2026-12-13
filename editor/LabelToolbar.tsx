@@ -1,3 +1,4 @@
+import { LabelAlignment, type Alignment } from './LabelAlignment'
 import { createPortal } from 'react-dom'
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { Check, Italic, Subscript, Superscript, X } from 'lucide-react'
@@ -65,11 +66,26 @@ type Props = {
   format: (k: LabelStyle) => void
   put: (s: string) => void
   finish: (save: boolean) => void
+  align?: Alignment
+  changeAlign: (a: Alignment) => void
   symbols: boolean
   toggle: (v: boolean) => void
 }
 
-export function LabelToolbar({ host, field, value, print, math, format, put, finish, symbols, toggle }: Props) {
+export function LabelToolbar({
+  host,
+  field,
+  value,
+  print,
+  math,
+  format,
+  put,
+  finish,
+  symbols,
+  toggle,
+  align,
+  changeAlign,
+}: Props) {
   const toolbar = useRef<HTMLDivElement>(null)
   const [position, set] = useState({ left: 0, top: 0 })
   const showSample = print && value.length <= 240 && value.trim() !== '' && (math || /[_^*]/.test(value))
@@ -122,6 +138,12 @@ export function LabelToolbar({ host, field, value, print, math, format, put, fin
       )}
       {showSample && !symbols && <Typeset value={value} math={math} />}
       <div className="format-actions">
+        {align && (
+          <>
+            <LabelAlignment value={align} change={changeAlign} inline />
+            <i />
+          </>
+        )}
         {print && (
           <>
             <button type="button" aria-label="기울임" title="기울임 (⌘ / Ctrl I)" onClick={() => format('italic')}>

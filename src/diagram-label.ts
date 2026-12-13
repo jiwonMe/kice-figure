@@ -9,6 +9,8 @@ export interface OffsetLabel {
   dx?: number;
   dy?: number;
   fontSize?: number;
+  /** Align the lines within the block while its centre follows the attachment. */
+  align?: "left" | "center" | "right";
   font?: string;
   fill?: string;
   /** Size of a trailing formula or a number followed by a unit, e.g. 음원 A or 1800년. */
@@ -134,13 +136,16 @@ export function offsetLabel(
       p.text(cx, cy, line, {fontSize, font: text.font, fill: text.fill, haloWidth: text.haloWidth});
     else diagramText(p, cx, cy, line, fontSize);
   };
+  const side = text.align === "left" ? -1 : text.align === "right" ? 1 : 0;
+  const space = text.box ? Math.max(0, w - Math.min(w * 0.24, size * 0.9)) : w - 4;
   lines.forEach((line, i) => {
     const cy = y + offsets[i];
     const run = parts(line, size, text.mathSize);
-    if (!run) return draw(line, x, cy, size);
-    if (run.body) draw(run.body, x - (run.width - run.left) / 2, cy, run.prefix ? text.mathSize! : size);
-    draw(run.symbol, x + (run.width - run.right) / 2 - (run.close ?? 0), cy, run.prefix ? size : text.mathSize!);
-    if (run.close) draw(")", x + (run.width - run.close) / 2, cy, text.mathSize!);
+    const cx = side ? x + (side * (space - (run?.width ?? printLabelWidth(line, size)))) / 2 : x;
+    if (!run) return draw(line, cx, cy, size);
+    if (run.body) draw(run.body, cx - (run.width - run.left) / 2, cy, run.prefix ? text.mathSize! : size);
+    draw(run.symbol, cx + (run.width - run.right) / 2 - (run.close ?? 0), cy, run.prefix ? size : text.mathSize!);
+    if (run.close) draw(")", cx + (run.width - run.close) / 2, cy, text.mathSize!);
   });
-  bindText(p.marks, start, text);
+  bindText(p.marks, start, text, "text", "block");
 }

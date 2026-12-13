@@ -19082,6 +19082,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -19156,6 +19163,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -19258,6 +19272,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -19411,6 +19432,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -19588,6 +19616,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -19742,6 +19777,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -19839,6 +19881,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -20668,6 +20717,13 @@
               "type": "number",
               "exclusiveMinimum": 0
             },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            },
             "leading": {
               "type": "number",
               "exclusiveMinimum": 0
@@ -21163,6 +21219,13 @@
                   "type": "number",
                   "exclusiveMinimum": 0
                 },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
                 "leading": {
                   "type": "number",
                   "exclusiveMinimum": 0
@@ -21633,6 +21696,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -21728,6 +21798,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -21864,6 +21941,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -21939,6 +22023,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -22013,6 +22104,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -22143,6 +22241,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -22413,6 +22518,13 @@
                                     "mathSize": {
                                       "type": "number",
                                       "exclusiveMinimum": 0
+                                    },
+                                    "align": {
+                                      "enum": [
+                                        "left",
+                                        "center",
+                                        "right"
+                                      ]
                                     },
                                     "leading": {
                                       "type": "number",
@@ -22816,6 +22928,13 @@
                                       "type": "number",
                                       "exclusiveMinimum": 0
                                     },
+                                    "align": {
+                                      "enum": [
+                                        "left",
+                                        "center",
+                                        "right"
+                                      ]
+                                    },
                                     "leading": {
                                       "type": "number",
                                       "exclusiveMinimum": 0
@@ -22890,6 +23009,13 @@
                                     "mathSize": {
                                       "type": "number",
                                       "exclusiveMinimum": 0
+                                    },
+                                    "align": {
+                                      "enum": [
+                                        "left",
+                                        "center",
+                                        "right"
+                                      ]
                                     },
                                     "leading": {
                                       "type": "number",
@@ -23090,6 +23216,13 @@
                                     "mathSize": {
                                       "type": "number",
                                       "exclusiveMinimum": 0
+                                    },
+                                    "align": {
+                                      "enum": [
+                                        "left",
+                                        "center",
+                                        "right"
+                                      ]
                                     },
                                     "leading": {
                                       "type": "number",
@@ -23624,6 +23757,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -23699,6 +23839,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -23773,6 +23920,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -23892,6 +24046,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -23966,6 +24127,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -24457,6 +24625,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -24837,6 +25012,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -24975,6 +25157,13 @@
                           "type": "number",
                           "exclusiveMinimum": 0
                         },
+                        "align": {
+                          "enum": [
+                            "left",
+                            "center",
+                            "right"
+                          ]
+                        },
                         "leading": {
                           "type": "number",
                           "exclusiveMinimum": 0
@@ -25082,6 +25271,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -25221,6 +25417,13 @@
                   "type": "number",
                   "exclusiveMinimum": 0
                 },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
                 "leading": {
                   "type": "number",
                   "exclusiveMinimum": 0
@@ -25303,6 +25506,13 @@
             "mathSize": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
             },
             "leading": {
               "type": "number",
@@ -25696,6 +25906,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -25770,6 +25987,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -25970,6 +26194,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -26551,6 +26782,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -26652,6 +26890,13 @@
             "mathSize": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
             },
             "leading": {
               "type": "number",
@@ -27049,6 +27294,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -27181,6 +27433,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -27263,6 +27522,13 @@
             "mathSize": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
             },
             "leading": {
               "type": "number",
@@ -27684,6 +27950,13 @@
                           "type": "number",
                           "exclusiveMinimum": 0
                         },
+                        "align": {
+                          "enum": [
+                            "left",
+                            "center",
+                            "right"
+                          ]
+                        },
                         "leading": {
                           "type": "number",
                           "exclusiveMinimum": 0
@@ -27862,6 +28135,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -27946,6 +28226,13 @@
               "type": "number",
               "exclusiveMinimum": 0
             },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            },
             "leading": {
               "type": "number",
               "exclusiveMinimum": 0
@@ -28020,6 +28307,13 @@
             "mathSize": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
             },
             "leading": {
               "type": "number",
@@ -28504,6 +28798,13 @@
               "type": "number",
               "exclusiveMinimum": 0
             },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            },
             "leading": {
               "type": "number",
               "exclusiveMinimum": 0
@@ -28914,6 +29215,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -29098,6 +29406,13 @@
             "mathSize": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
             },
             "leading": {
               "type": "number",
@@ -29760,6 +30075,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -29845,6 +30167,13 @@
               "mathSize": {
                 "type": "number",
                 "exclusiveMinimum": 0
+              },
+              "align": {
+                "enum": [
+                  "left",
+                  "center",
+                  "right"
+                ]
               },
               "leading": {
                 "type": "number",
@@ -30305,6 +30634,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -30379,6 +30715,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -30625,6 +30968,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -30710,6 +31060,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -30839,6 +31196,13 @@
                         "mathSize": {
                           "type": "number",
                           "exclusiveMinimum": 0
+                        },
+                        "align": {
+                          "enum": [
+                            "left",
+                            "center",
+                            "right"
+                          ]
                         },
                         "leading": {
                           "type": "number",
@@ -31244,6 +31608,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -31318,6 +31689,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -31466,6 +31844,13 @@
                         "mathSize": {
                           "type": "number",
                           "exclusiveMinimum": 0
+                        },
+                        "align": {
+                          "enum": [
+                            "left",
+                            "center",
+                            "right"
+                          ]
                         },
                         "leading": {
                           "type": "number",
@@ -31638,6 +32023,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -31801,6 +32193,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -31875,6 +32274,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -32059,6 +32465,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -32159,6 +32572,13 @@
                 "mathSize": {
                   "type": "number",
                   "exclusiveMinimum": 0
+                },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
                 },
                 "leading": {
                   "type": "number",
@@ -32739,6 +33159,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -32859,6 +33286,13 @@
                                 "mathSize": {
                                   "type": "number",
                                   "exclusiveMinimum": 0
+                                },
+                                "align": {
+                                  "enum": [
+                                    "left",
+                                    "center",
+                                    "right"
+                                  ]
                                 },
                                 "leading": {
                                   "type": "number",
@@ -33084,6 +33518,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -33192,6 +33633,13 @@
                               "type": "number",
                               "exclusiveMinimum": 0
                             },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
+                            },
                             "leading": {
                               "type": "number",
                               "exclusiveMinimum": 0
@@ -33266,6 +33714,13 @@
                             "mathSize": {
                               "type": "number",
                               "exclusiveMinimum": 0
+                            },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
                             },
                             "leading": {
                               "type": "number",
@@ -33368,6 +33823,13 @@
             "mathSize": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
             },
             "leading": {
               "type": "number",
@@ -33752,6 +34214,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -33883,6 +34352,13 @@
                               "type": "number",
                               "exclusiveMinimum": 0
                             },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
+                            },
                             "leading": {
                               "type": "number",
                               "exclusiveMinimum": 0
@@ -34009,6 +34485,13 @@
                               "type": "number",
                               "exclusiveMinimum": 0
                             },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
+                            },
                             "leading": {
                               "type": "number",
                               "exclusiveMinimum": 0
@@ -34091,6 +34574,13 @@
                             "mathSize": {
                               "type": "number",
                               "exclusiveMinimum": 0
+                            },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
                             },
                             "leading": {
                               "type": "number",
@@ -34292,6 +34782,13 @@
                               "type": "number",
                               "exclusiveMinimum": 0
                             },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
+                            },
                             "leading": {
                               "type": "number",
                               "exclusiveMinimum": 0
@@ -34418,6 +34915,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -34492,6 +34996,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -34604,6 +35115,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -34706,6 +35224,13 @@
                 "mathSize": {
                   "type": "number",
                   "exclusiveMinimum": 0
+                },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
                 },
                 "leading": {
                   "type": "number",
@@ -35136,6 +35661,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -35210,6 +35742,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -35293,6 +35832,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -35396,6 +35942,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -35583,6 +36136,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -36041,6 +36601,13 @@
                       "type": "number",
                       "exclusiveMinimum": 0
                     },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
                     "leading": {
                       "type": "number",
                       "exclusiveMinimum": 0
@@ -36158,6 +36725,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -36250,6 +36824,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -36361,6 +36942,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -36448,6 +37036,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -36560,6 +37155,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -36680,6 +37282,13 @@
                   "type": "number",
                   "exclusiveMinimum": 0
                 },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
                 "leading": {
                   "type": "number",
                   "exclusiveMinimum": 0
@@ -36778,6 +37387,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -37139,6 +37755,13 @@
                   "type": "number",
                   "exclusiveMinimum": 0
                 },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
                 "leading": {
                   "type": "number",
                   "exclusiveMinimum": 0
@@ -37222,6 +37845,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -37380,6 +38010,13 @@
                   "type": "number",
                   "exclusiveMinimum": 0
                 },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
                 "leading": {
                   "type": "number",
                   "exclusiveMinimum": 0
@@ -37463,6 +38100,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -37623,6 +38267,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -37706,6 +38357,13 @@
                         "mathSize": {
                           "type": "number",
                           "exclusiveMinimum": 0
+                        },
+                        "align": {
+                          "enum": [
+                            "left",
+                            "center",
+                            "right"
+                          ]
                         },
                         "leading": {
                           "type": "number",
@@ -37875,6 +38533,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -38013,6 +38678,13 @@
                               "type": "number",
                               "exclusiveMinimum": 0
                             },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
+                            },
                             "leading": {
                               "type": "number",
                               "exclusiveMinimum": 0
@@ -38087,6 +38759,13 @@
                             "mathSize": {
                               "type": "number",
                               "exclusiveMinimum": 0
+                            },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
                             },
                             "leading": {
                               "type": "number",
@@ -38209,6 +38888,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -38343,6 +39029,13 @@
                               "type": "number",
                               "exclusiveMinimum": 0
                             },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
+                            },
                             "leading": {
                               "type": "number",
                               "exclusiveMinimum": 0
@@ -38424,6 +39117,13 @@
                                 "mathSize": {
                                   "type": "number",
                                   "exclusiveMinimum": 0
+                                },
+                                "align": {
+                                  "enum": [
+                                    "left",
+                                    "center",
+                                    "right"
+                                  ]
                                 },
                                 "leading": {
                                   "type": "number",
@@ -38520,6 +39220,13 @@
                                 "mathSize": {
                                   "type": "number",
                                   "exclusiveMinimum": 0
+                                },
+                                "align": {
+                                  "enum": [
+                                    "left",
+                                    "center",
+                                    "right"
+                                  ]
                                 },
                                 "leading": {
                                   "type": "number",
@@ -38689,6 +39396,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -38822,6 +39536,13 @@
                               "type": "number",
                               "exclusiveMinimum": 0
                             },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
+                            },
                             "leading": {
                               "type": "number",
                               "exclusiveMinimum": 0
@@ -38903,6 +39624,13 @@
                                 "mathSize": {
                                   "type": "number",
                                   "exclusiveMinimum": 0
+                                },
+                                "align": {
+                                  "enum": [
+                                    "left",
+                                    "center",
+                                    "right"
+                                  ]
                                 },
                                 "leading": {
                                   "type": "number",
@@ -38999,6 +39727,13 @@
                                 "mathSize": {
                                   "type": "number",
                                   "exclusiveMinimum": 0
+                                },
+                                "align": {
+                                  "enum": [
+                                    "left",
+                                    "center",
+                                    "right"
+                                  ]
                                 },
                                 "leading": {
                                   "type": "number",
@@ -39166,6 +39901,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -39294,6 +40036,13 @@
                               "type": "number",
                               "exclusiveMinimum": 0
                             },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
+                            },
                             "leading": {
                               "type": "number",
                               "exclusiveMinimum": 0
@@ -39375,6 +40124,13 @@
                                 "mathSize": {
                                   "type": "number",
                                   "exclusiveMinimum": 0
+                                },
+                                "align": {
+                                  "enum": [
+                                    "left",
+                                    "center",
+                                    "right"
+                                  ]
                                 },
                                 "leading": {
                                   "type": "number",
@@ -39471,6 +40227,13 @@
                                 "mathSize": {
                                   "type": "number",
                                   "exclusiveMinimum": 0
+                                },
+                                "align": {
+                                  "enum": [
+                                    "left",
+                                    "center",
+                                    "right"
+                                  ]
                                 },
                                 "leading": {
                                   "type": "number",
@@ -39608,6 +40371,13 @@
             "mathSize": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
             },
             "leading": {
               "type": "number",
@@ -39764,6 +40534,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -40663,6 +41440,13 @@
                           "type": "number",
                           "exclusiveMinimum": 0
                         },
+                        "align": {
+                          "enum": [
+                            "left",
+                            "center",
+                            "right"
+                          ]
+                        },
                         "leading": {
                           "type": "number",
                           "exclusiveMinimum": 0
@@ -40854,6 +41638,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -40958,6 +41749,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -41133,6 +41931,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -41240,6 +42045,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -41354,6 +42166,13 @@
                         "mathSize": {
                           "type": "number",
                           "exclusiveMinimum": 0
+                        },
+                        "align": {
+                          "enum": [
+                            "left",
+                            "center",
+                            "right"
+                          ]
                         },
                         "leading": {
                           "type": "number",
@@ -41752,6 +42571,13 @@
                   "type": "number",
                   "exclusiveMinimum": 0
                 },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
                 "leading": {
                   "type": "number",
                   "exclusiveMinimum": 0
@@ -41836,6 +42662,13 @@
                 "mathSize": {
                   "type": "number",
                   "exclusiveMinimum": 0
+                },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
                 },
                 "leading": {
                   "type": "number",
@@ -42515,6 +43348,13 @@
                             "type": "number",
                             "exclusiveMinimum": 0
                           },
+                          "align": {
+                            "enum": [
+                              "left",
+                              "center",
+                              "right"
+                            ]
+                          },
                           "leading": {
                             "type": "number",
                             "exclusiveMinimum": 0
@@ -42594,6 +43434,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -42742,6 +43589,13 @@
                             "type": "number",
                             "exclusiveMinimum": 0
                           },
+                          "align": {
+                            "enum": [
+                              "left",
+                              "center",
+                              "right"
+                            ]
+                          },
                           "leading": {
                             "type": "number",
                             "exclusiveMinimum": 0
@@ -42821,6 +43675,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -42916,6 +43777,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -43060,6 +43928,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -43134,6 +44009,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -43221,6 +44103,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -43355,6 +44244,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -44028,6 +44924,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -44519,6 +45422,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -44643,6 +45553,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -44918,6 +45835,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -44992,6 +45916,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -46313,6 +47244,13 @@
                   "type": "number",
                   "exclusiveMinimum": 0
                 },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
                 "leading": {
                   "type": "number",
                   "exclusiveMinimum": 0
@@ -46417,6 +47355,13 @@
                   "type": "number",
                   "exclusiveMinimum": 0
                 },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
                 "leading": {
                   "type": "number",
                   "exclusiveMinimum": 0
@@ -46520,6 +47465,13 @@
             "mathSize": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
             },
             "leading": {
               "type": "number",
@@ -46636,6 +47588,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -46714,6 +47673,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -46807,6 +47773,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -46979,6 +47952,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -47734,6 +48714,13 @@
                   "type": "number",
                   "exclusiveMinimum": 0
                 },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
                 "leading": {
                   "type": "number",
                   "exclusiveMinimum": 0
@@ -47844,6 +48831,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -47918,6 +48912,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -48069,6 +49070,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -48151,6 +49159,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -48855,6 +49870,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -49011,6 +50033,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -49309,6 +50338,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -50553,6 +51589,13 @@
                   "type": "number",
                   "exclusiveMinimum": 0
                 },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
                 "leading": {
                   "type": "number",
                   "exclusiveMinimum": 0
@@ -50665,6 +51708,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -50751,6 +51801,13 @@
             "mathSize": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
             },
             "leading": {
               "type": "number",
@@ -51155,6 +52212,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -51229,6 +52293,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -51421,6 +52492,13 @@
                             "type": "number",
                             "exclusiveMinimum": 0
                           },
+                          "align": {
+                            "enum": [
+                              "left",
+                              "center",
+                              "right"
+                            ]
+                          },
                           "leading": {
                             "type": "number",
                             "exclusiveMinimum": 0
@@ -51535,6 +52613,13 @@
                 "mathSize": {
                   "type": "number",
                   "exclusiveMinimum": 0
+                },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
                 },
                 "leading": {
                   "type": "number",
@@ -51672,6 +52757,13 @@
                 "mathSize": {
                   "type": "number",
                   "exclusiveMinimum": 0
+                },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
                 },
                 "leading": {
                   "type": "number",
@@ -52245,6 +53337,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -52373,6 +53472,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -52688,6 +53794,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -52812,6 +53925,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -53836,6 +54956,13 @@
                   "type": "number",
                   "exclusiveMinimum": 0
                 },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                },
                 "leading": {
                   "type": "number",
                   "exclusiveMinimum": 0
@@ -53917,6 +55044,13 @@
               "type": "number",
               "exclusiveMinimum": 0
             },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            },
             "leading": {
               "type": "number",
               "exclusiveMinimum": 0
@@ -53991,6 +55125,13 @@
             "mathSize": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
             },
             "leading": {
               "type": "number",
@@ -54230,6 +55371,13 @@
                         "type": "number",
                         "exclusiveMinimum": 0
                       },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
+                      },
                       "leading": {
                         "type": "number",
                         "exclusiveMinimum": 0
@@ -54381,6 +55529,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -54455,6 +55610,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -54563,6 +55725,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -54679,6 +55848,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -54782,6 +55958,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -54887,6 +56070,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -55580,6 +56770,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -55701,6 +56898,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -55801,6 +57005,13 @@
                           "type": "number",
                           "exclusiveMinimum": 0
                         },
+                        "align": {
+                          "enum": [
+                            "left",
+                            "center",
+                            "right"
+                          ]
+                        },
                         "leading": {
                           "type": "number",
                           "exclusiveMinimum": 0
@@ -55886,6 +57097,13 @@
                             "mathSize": {
                               "type": "number",
                               "exclusiveMinimum": 0
+                            },
+                            "align": {
+                              "enum": [
+                                "left",
+                                "center",
+                                "right"
+                              ]
                             },
                             "leading": {
                               "type": "number",
@@ -55996,6 +57214,13 @@
                         "mathSize": {
                           "type": "number",
                           "exclusiveMinimum": 0
+                        },
+                        "align": {
+                          "enum": [
+                            "left",
+                            "center",
+                            "right"
+                          ]
                         },
                         "leading": {
                           "type": "number",
@@ -56108,6 +57333,13 @@
             "mathSize": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
             },
             "leading": {
               "type": "number",
@@ -56468,6 +57700,13 @@
               "type": "number",
               "exclusiveMinimum": 0
             },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            },
             "leading": {
               "type": "number",
               "exclusiveMinimum": 0
@@ -56542,6 +57781,13 @@
             "mathSize": {
               "type": "number",
               "exclusiveMinimum": 0
+            },
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
             },
             "leading": {
               "type": "number",
@@ -56633,6 +57879,13 @@
                 "mathSize": {
                   "type": "number",
                   "exclusiveMinimum": 0
+                },
+                "align": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
                 },
                 "leading": {
                   "type": "number",
@@ -56729,6 +57982,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -56803,6 +58063,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -57011,6 +58278,13 @@
                     "type": "number",
                     "exclusiveMinimum": 0
                   },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
                   "leading": {
                     "type": "number",
                     "exclusiveMinimum": 0
@@ -57085,6 +58359,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -57202,6 +58483,13 @@
                       "mathSize": {
                         "type": "number",
                         "exclusiveMinimum": 0
+                      },
+                      "align": {
+                        "enum": [
+                          "left",
+                          "center",
+                          "right"
+                        ]
                       },
                       "leading": {
                         "type": "number",
@@ -57341,6 +58629,13 @@
                   "mathSize": {
                     "type": "number",
                     "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
                   },
                   "leading": {
                     "type": "number",
@@ -59955,6 +61250,13 @@
                     "mathSize": {
                       "type": "number",
                       "exclusiveMinimum": 0
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
                     },
                     "leading": {
                       "type": "number",
@@ -72599,6 +73901,13 @@
                     "mathSize": {
                       "type": "number",
                       "exclusiveMinimum": 0
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
                     },
                     "leading": {
                       "type": "number",

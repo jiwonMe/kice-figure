@@ -99,14 +99,14 @@
           "from": 2.0273,
           "to": 2.2695,
           "thickness": 7.39,
-          "label": {"text": "마찰\n구간Ⅰ", "dx": -2.49, "dy": 32.51, "fontSize": 24.643, "leading": 27.93},
+          "label": {"text": "마찰\n구간Ⅰ", "dx": 8.79, "dy": 32.83, "fontSize": 24.717, "leading": 27.53, "align": "left"},
           "fill": "#b1b1b1"
         },
         {
           "from": 2.7595,
           "to": 3.0017,
           "thickness": 7.39,
-          "label": {"text": "마찰\n구간Ⅱ", "dx": -2.49, "dy": 32.51, "fontSize": 24.643, "leading": 27.93},
+          "label": {"text": "마찰\n구간Ⅱ", "dx": 8.79, "dy": 32.83, "fontSize": 24.952, "leading": 27.53, "align": "left"},
           "fill": "#b1b1b1"
         }
       ],

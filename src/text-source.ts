@@ -9,6 +9,11 @@ import type {Path} from "./figure-path.js";
  */
 export type TextSources = Map<string, Path>;
 const origins = new WeakMap<object, Path>();
+export type TextAlignmentMode = "block" | "anchor";
+const alignment = new WeakMap<Path, TextAlignmentMode>();
+export function textAlignmentMode(path: Path) {
+  return alignment.get(path);
+}
 const fragments = new WeakMap<object, Path>();
 const rows = new WeakMap<Mark, Map<number, Path>>();
 
@@ -44,10 +49,17 @@ export function withTextOrigin<T extends object>(owner: object, derived: T, ...t
 }
 
 /** Bind all fragments emitted since the given start index to one source field. */
-export function bindText(marks: Mark[], start: number, owner: object, key: string | number = "text") {
+export function bindText(
+  marks: Mark[],
+  start: number,
+  owner: object,
+  key: string | number = "text",
+  mode?: TextAlignmentMode,
+) {
   const parent = origins.get(owner);
   if (!parent) return;
   const source = [...parent, key];
+  if (mode) alignment.set(source, mode);
   for (let i = start; i < marks.length; i++) fragments.set(marks[i], source);
 }
 

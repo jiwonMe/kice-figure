@@ -1,3 +1,4 @@
+import { LabelAlignment } from './LabelAlignment'
 import { Toggle } from 'dialkit'
 import type { OffsetLabel } from '../src/diagram-label'
 import type { Path } from './model'
@@ -53,6 +54,9 @@ export function OffsetFields({
             change={(v) => (v.trim() ? set([...p, 'fill'], v, true) : clear([...p, 'fill']))}
           />
           {num([...p, 'fontSize'], '글자 크기', fs, 1, 100)}
+          {(value.text.includes('\n') || value.box) && (
+            <LabelAlignment value={value.align ?? 'center'} change={(a) => set([...p, 'align'], a)} />
+          )}
           {value.text.includes('\n') && num([...p, 'leading'], '줄 간격', (value.fontSize ?? fs) * 1.24, 1, 150)}
           {value.text.includes('\n\n') &&
             num([...p, 'emptyLineHeight'], '빈 줄 높이', value.leading ?? (value.fontSize ?? fs) * 1.24, 0, 150)}

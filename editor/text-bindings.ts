@@ -3,10 +3,10 @@ import { structureLayout } from '../src/chemistry-geometry'
 import { cladeLayout } from '../src/living-geometry'
 import type { CladogramMark } from '../src/living-types'
 import type { MoleculeMark } from '../src/chemistry-types'
-import type { TextSources } from '../src/text-source'
+import { textAlignmentMode, type TextAlignmentMode, type TextSources } from '../src/text-source'
 import { at, lookup, markPath, node, type Document, type Path, type RecordNode } from './model'
 
-export type LabelBinding = { path: Path; id: string; value: string }
+export type LabelBinding = { path: Path; id: string; value: string; alignment?: TextAlignmentMode }
 export type LabelMap = { labels: LabelBinding[]; groups: (number | undefined)[][] }
 type Scene = { name?: string; marktype?: string; items: RecordNode[] }
 
@@ -126,7 +126,7 @@ export function labelRecorder(doc: Document, origins: TextSources) {
     const known = keys.get(signature)
     if (known !== undefined) return known
     keys.set(signature, labels.length)
-    return labels.push({ id, path, value: text }) - 1
+    return labels.push({ id, path, value: text, alignment: textAlignmentMode(path) }) - 1
   }
 
   function attach(root: Scene, id: string, lowered: string) {

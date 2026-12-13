@@ -36,6 +36,7 @@ export const offsetLabel = object(
     dy: number,
     fontSize: positive,
     mathSize: positive,
+    align: label.align,
     leading: positive,
     emptyLineHeight: {...number, minimum: 0},
     box: labelFrame,

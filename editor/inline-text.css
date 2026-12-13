@@ -213,3 +213,33 @@
     width: 25px;
   }
 }
+
+.label-align {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+}
+.label-align button {
+  display: grid;
+  place-items: center;
+}
+.label-align button[aria-pressed="true"] {
+  color: #80caff;
+  background: #0d99ff2e;
+}
+.science-detail .label-align {
+  background: #383838;
+  border-radius: 6px;
+  padding: 2px;
+  width: 100%;
+}
+.science-detail .label-align button {
+  flex: 1;
+  height: 24px;
+  border-radius: 4px;
+}
+.science-detail .label-align svg {
+  width: 16px;
+  height: 16px;
+}
+.format-actions { flex-wrap: wrap; }

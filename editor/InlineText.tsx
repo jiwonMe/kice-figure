@@ -1,4 +1,5 @@
 import { formatSelection, nextOperand, type LabelStyle } from '../src/label-format'
+import type { Alignment } from './LabelAlignment'
 import { LabelToolbar } from './LabelToolbar'
 import { replaceSets } from '../src/venn-edit'
 import type { SetDiagramMark } from '../src/types'
@@ -99,13 +100,25 @@ function dimensions(hit: TextHit, doc: Document) {
         bottom = Math.max(bottom, dy)
       }
   }
-  const style = getComputedStyle(target),
-    anchor = text.length === 1 ? style.textAnchor : 'middle'
-  const ratio = anchor === 'start' ? 0 : anchor === 'end' ? 1 : 0.5
-  const cx = left + ratio * (right - left),
-    cy = (top + bottom) / 2
   const owner = at(doc, binding.path.slice(0, -1))
+  const style = getComputedStyle(target)
+  const block = binding.alignment === 'block'
+  const anchor = block
+    ? 'middle'
+    : text.length === 1 || binding.alignment === 'anchor' || binding.path.at(-1) === 'value'
+      ? style.textAnchor
+      : 'middle'
+  const ratio = anchor === 'start' ? 0 : anchor === 'end' ? 1 : 0.5
   const fs = Math.max(12, parseFloat(style.fontSize) * scale)
+  const w = block && owner?.box?.width ? owner.box.width * scale : 0
+  const inside = w - Math.min(w * 0.24, fs * 0.9)
+  const cx =
+      inside && owner?.align === 'left'
+        ? left + inside / 2
+        : inside && owner?.align === 'right'
+          ? right - inside / 2
+          : left + ratio * (right - left),
+    cy = (top + bottom) / 2
   const leading = Number(owner?.leading ?? owner?.lineHeight)
   return {
     fragments,
@@ -114,7 +127,7 @@ function dimensions(hit: TextHit, doc: Document) {
     angle,
     ratio,
     fs,
-    minWidth: right - left,
+    minWidth: Math.max(inside, right - left),
     family: style.fontFamily,
     fontWeight: style.fontWeight,
     fontStyle: style.fontStyle,
@@ -171,6 +184,18 @@ export function InlineText({
     !!(doc.page || doc.typography) &&
     /SM JGothic|SM JMyungJo|Latin Modern Math/.test(hit.target.getAttribute('font-family') ?? '')
   const [layout] = useState(() => dimensions(hit, doc))
+  const native = path.at(-1) === 'value' && path.at(-2) === 'text' && node(doc, id).type === 'text'
+  const block = hit.binding.alignment === 'block'
+  const initial: Alignment | undefined = native
+    ? layout.ratio === 0
+      ? 'left'
+      : layout.ratio === 1
+        ? 'right'
+        : 'center'
+    : hit.binding.alignment
+      ? (owner?.align ?? 'center')
+      : undefined
+  const [align, changeAlign] = useState<Alignment | undefined>(initial)
   const field = useRef<HTMLTextAreaElement>(null),
     composing = useRef(false),
     done = useRef(false)
@@ -193,10 +218,16 @@ export function InlineText({
   }, [value, layout])
   function finish(save: boolean) {
     if (done.current) return
-    if (save && value !== hit.binding.value) {
+    if (save && (value !== hit.binding.value || align !== initial)) {
       let changes: Change[]
       try {
-        changes = edits(doc, hit.binding, value)
+        changes = value !== hit.binding.value ? edits(doc, hit.binding, value) : []
+        if (align && align !== initial)
+          changes.push(
+            native
+              ? [[...path.slice(0, -2), 'align'], { value: align }]
+              : [[...path.slice(0, -1), 'align'], align],
+          )
         assertFigureSchema(apply(doc, changes))
       } catch (e) {
         warn(
@@ -241,6 +272,11 @@ export function InlineText({
       e.currentTarget.select()
       return
     }
+    if (align && (e.metaKey || e.ctrlKey) && e.altKey && ['KeyL', 'KeyT', 'KeyR'].includes(e.code)) {
+      e.preventDefault()
+      changeAlign(e.code === 'KeyL' ? 'left' : e.code === 'KeyR' ? 'right' : 'center')
+      return
+    }
     if (print && (e.metaKey || e.ctrlKey) && !e.altKey) {
       const action =
         e.code === 'KeyI' ? 'italic' : e.code === 'Comma' ? 'sub' : e.code === 'Period' ? 'sup' : undefined
@@ -276,6 +312,7 @@ export function InlineText({
     }
   }
   const q = layout
+  const ratio = align && !block ? (align === 'left' ? 0 : align === 'right' ? 1 : 0.5) : q.ratio
   return (
     <div
       className="inline-anchor"
@@ -287,14 +324,14 @@ export function InlineText({
       <div
         className="inline-field"
         style={{
-          transform: 'translate(' + -q.ratio * 100 + '%,-50%)',
+          transform: 'translate(' + -ratio * 100 + '%,-50%)',
           fontFamily: q.family,
           fontSize: q.fs,
           fontWeight: q.fontWeight,
           fontStyle: q.fontStyle,
           lineHeight: q.lineHeight + 'px',
           color: q.fill,
-          textAlign: q.ratio === 0 ? 'left' : q.ratio === 1 ? 'right' : 'center',
+          textAlign: align ?? (q.ratio === 0 ? 'left' : q.ratio === 1 ? 'right' : 'center'),
         }}
       >
         <span ref={measure} aria-hidden>
@@ -322,7 +359,9 @@ export function InlineText({
           }}
         />
       </div>
-      <LabelToolbar {...{ host, field, value, math, print, format, put, finish, symbols, toggle }} />
+      <LabelToolbar
+        {...{ host, field, value, math, print, format, put, finish, symbols, toggle, align, changeAlign }}
+      />
       <div
         id="inline-keys"
         className={error ? 'inline-tip invalid' : 'inline-tip'}
