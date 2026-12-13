@@ -1,6 +1,54 @@
 import assert from "node:assert/strict";
 
 export default {
+  async circularArc({page, drag, wait, shot, json, get, h, pick}) {
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const z = Number(await page.locator(".gizmo").getAttribute("width")) / 660;
+    const at = (x, y) => [b.x + x * z, b.y + y * z];
+    const click = async (name) => {
+      await page.getByRole("button", {name, exact: true}).click();
+      await wait(200);
+    };
+    await page.keyboard.press("Shift+k");
+    await page.mouse.move(...at(222, 178));
+    await page.mouse.down();
+    await page.mouse.move(...at(436, 178), {steps: 6});
+    await page.mouse.up();
+    await wait();
+    await pick("경로 모양", "circular");
+    await click("반원");
+    const semicircle = (await get()).arcs[0];
+    assert.equal(semicircle.mode, "circular");
+    assert.equal(semicircle.sweep, -180);
+    await click("5등분 위치 추가");
+    assert.equal((await get()).points.length, 6);
+    await shot("circular-segment");
+    await page.keyboard.down("Shift");
+    await drag(h("A 경로 중심각"), 0, 44 * z);
+    await page.keyboard.up("Shift");
+    const v = (await get()).arcs[0].sweep;
+    assert.equal(Math.abs(v % 15), 0);
+    assert(v > -180 && v < -90);
+    await click("방향 반전");
+    assert.equal((await get()).arcs[0].sweep, -v);
+    await click("¼원");
+    assert.equal((await get()).arcs[0].sweep, 90);
+    await click("나머지 원호 추가");
+    const m = await get();
+    assert.equal(m.arcs[1].sweep, 270);
+    assert.deepEqual(m.arcs[1].start, m.arcs[0].end);
+    await shot("circular-cropped");
+    await drag(h("A 경로 시작점"), 22 * z, 3);
+    const moved = await get();
+    assert.deepEqual(moved.arcs[0].start, moved.arcs[1].end);
+    assert(moved.arcs[0].start.x > m.arcs[0].start.x + 20);
+    await page.keyboard.press("Control+z");
+    await wait(180);
+    assert.deepEqual((await get()).arcs, m.arcs);
+    await click("잘린 부분까지 늘리기");
+    assert((await json()).page.height > 353);
+    await shot("circular-complete");
+  },
   async directionMarker({page, wait, shot, pick, h, drag, get}) {
     const b = await page.locator(".drawing>svg").boundingBox();
     const pos = (x, y) => [b.x + x, b.y + y];

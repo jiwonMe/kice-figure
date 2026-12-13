@@ -19,6 +19,7 @@ const arc = object(
     end: p,
     rise: number,
     sway: number,
+    sweep: {...number, minimum: -359, maximum: 359},
     mode: {
       enum: [
         "free",
@@ -28,6 +29,7 @@ const arc = object(
         "verticalEnd",
         "verticalToLevel",
         "levelToVertical",
+        "circular",
         "straight",
       ],
     },

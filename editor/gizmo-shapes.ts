@@ -309,6 +309,7 @@ export type RatioGrip={kind:'ratioGrip';mode:'ink'|'space'|'padding';value:numbe
 export type TrajectoryShape=
   | {kind:'timeArc';x:number;y:number;d:string}
   | {kind:'timeEnd';angle:number;first:boolean;radius:number}
+  | {kind:'timeBend';angle:number;value:number;bend:number;radius:number;arm:number}
   | {kind:'timeHeight';rise:number;sway:number;radius:number;axis:'x'|'y'|'xy'}
   | {kind:'timeSample';time:number;angle:number;radius:number;peak:boolean;heading:boolean}
   | {kind:'timeRadius';value:number}

@@ -1,5 +1,5 @@
 import type { TrajectoryMark } from '../src/trajectory-types'
-import { trajectoryLayout, timeValue, snapTime } from '../src/trajectory-geometry'
+import { trajectoryLayout, timeValue, snapTime, sweepFromBend } from '../src/trajectory-geometry'
 import { moveArcEndpoint } from '../src/trajectory-edit'
 import { directionOf } from '../src/diagram-vector'
 import type { Handle, Drag } from './gizmo'
@@ -80,6 +80,30 @@ export function trajectoryHandles(m: TrajectoryMark, base: Path) {
           return [[base, next]]
         },
       })
+    }
+    if (arc.mode === 'circular') {
+      const angle = directionOf(c.a, c.b)
+      const degree = arc.sweep ?? 180
+      const step = (dx: number, dy: number, shift?: boolean) => {
+        const bend = c.bend + project(angle - 90, dx, dy)
+        return sweepFromBend(c.a, c.b, bend, shift ? 15 : 0)
+      }
+      ends.push({
+        ...middle,
+        focus,
+        label: name + ' 중심각',
+        cursor: 'move',
+        visual: {
+          kind: 'timeBend',
+          value: degree,
+          bend: c.bend,
+          angle,
+          radius: c.circle?.radius ?? 0,
+          arm: radius(0.5),
+        },
+        drag: (x, y, shift) => [[[...p, 'sweep'], step(x, y, shift)]],
+      })
+      continue
     }
     const axis = c.fixedRise === undefined ? 'y' : c.fixedSway === undefined ? 'x' : 'xy'
     ends.push({

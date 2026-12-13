@@ -21,6 +21,7 @@ import { Spreadsheet } from './Spreadsheet'
 
 const modeLabels: [string, string][] = [
   ['free', '자유 곡선'],
+  ['circular', '원호 운동'],
   ['levelStart', '수평으로 출발'],
   ['levelEnd', '수평으로 도착'],
   ['verticalStart', '수직으로 출발'],
@@ -71,7 +72,11 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
     )
   const apply = ({ key, mark }: { key: string; mark: TrajectoryMark }) => selectPart(key, mark)
   const body = (at: 0 | 1 | 'peak') => apply(addTimePoint(m, arc.id, at, at === 'peak' ? 'dot' : 'ball'))
-  const duplicate = () => apply(addArc(m, { ...arc, mode: 'free', rise: rise ? rise * 0.55 : fs * 2, sway }))
+  const duplicate = () => apply(addArc(m, { ...setArcMode(arc, 'free'), rise: rise ? rise * 0.55 : fs * 2, sway }))
+  const sweep = arc.sweep ?? 180
+  const sign = sweep < 0 ? -1 : 1
+  const turn = (degrees: number) => set([...path, 'sweep'], degrees)
+  const complete = () => apply(addArc(m, { ...arc, start: arc.end, end: arc.start, sweep: sign * 360 - sweep }))
   const link = (end: 'start' | 'end', axis: 'x' | 'y', name: string) => (
     <Numeric
       name={name}
@@ -266,6 +271,22 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
           options={modeLabels}
           change={(v) => set(path, setArcMode(arc, v as NonNullable<TrajectoryArc['mode']>))}
         />
+        {arc.mode === 'circular' && (
+          <>
+            {num([...path, 'sweep'], '중심각 (°)', sweep, -359, 359)}
+            <div className="science-row">
+              <button onClick={() => turn(sign * 90)}>¼원</button>
+              <button onClick={() => turn(sign * 180)}>반원</button>
+              <button onClick={() => turn(-sweep)}>방향 반전</button>
+            </div>
+            <div className="science-row">
+              <button disabled={Math.abs(sweep) < 1 || !curves[i].circle} onClick={complete}>
+                <CircleDot />
+                나머지 원호 추가
+              </button>
+            </div>
+          </>
+        )}
         {fixedRise === undefined && num([...path, 'rise'], '중간 높이', rise, -8000, 8000)}
         {fixedSway === undefined && num([...path, 'sway'], '좌우 휨', sway, -8000, 8000)}
         <details className="science-detail">
@@ -306,11 +327,13 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
           )}
         </div>
         <p className="science-help">
-          {fixedRise !== undefined && fixedSway !== undefined
-            ? '끝점을 움직여도 경로의 모양이 유지됩니다. 가운데를 끌면 자유 곡선으로 바뀝니다.'
-            : fixedRise !== undefined
-              ? '가운데 화살표를 좌우로 끌어 휨을 조절하세요. Ctrl/⌘을 누르면 방향 고정이 풀립니다.'
-              : '가운데 화살표로 높이를 조절합니다. Ctrl/⌘과 함께 끌면 좌우로도 휘어집니다.'}
+          {arc.mode === 'circular'
+            ? '가운데 원호 손잡이를 끌면 중심각이 바뀝니다. Shift를 누르면 15°씩 움직입니다. 양수는 반시계 방향입니다.'
+            : fixedRise !== undefined && fixedSway !== undefined
+              ? '끝점을 움직여도 경로의 모양이 유지됩니다. 가운데를 끌면 자유 곡선으로 바뀝니다.'
+              : fixedRise !== undefined
+                ? '가운데 화살표를 좌우로 끌어 휨을 조절하세요. Ctrl/⌘을 누르면 방향 고정이 풀립니다.'
+                : '가운데 화살표로 높이를 조절합니다. Ctrl/⌘과 함께 끌면 좌우로도 휘어집니다.'}
         </p>
       </Section>
       <Section name="같은 시간 간격으로 표시">

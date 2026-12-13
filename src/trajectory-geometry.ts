@@ -1,3 +1,4 @@
+import {arcRoute} from "./routed-path.js";
 import {between, directionOf, offsetPoint} from "./diagram-vector.js";
 import type {DiagramPoint as Point} from "./diagram-types.js";
 import type {TrajectoryArc, TrajectoryMark, TrajectoryPoint, TrajectorySymbol} from "./trajectory-types.js";
@@ -5,22 +6,46 @@ import type {TrajectoryArc, TrajectoryMark, TrajectoryPoint, TrajectorySymbol} f
 export const toTime = (t: number) => Math.min(1, Math.max(0, t));
 export const timeValue = (t: number) => +toTime(t).toFixed(6);
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+/** Signed displacement of the midpoint along the normal to the chord. */
+export function circularBend(a: Point, b: Point, sweep: number) {
+  return (distance(a, b) * Math.tan((sweep * Math.PI) / 720)) / 2;
+}
+export function sweepFromBend(a: Point, b: Point, bend: number, step = 0) {
+  const length = distance(a, b);
+  if (length < 1e-7) return 0;
+  const degrees = (720 / Math.PI) * Math.atan2(2 * bend, length);
+  return Math.max(-359, Math.min(359, step ? Math.round(degrees / step) * step : +degrees.toFixed(4)));
+}
+function arcPeak(angle: number, sweep: number, a: Point, b: Point) {
+  const full = 2 * Math.PI;
+  const delta = ((((-Math.PI / 2 - angle) * Math.sign(sweep)) % full) + full) % full;
+  if (delta >= Math.abs(sweep)) return a.y <= b.y ? 0 : 1;
+  const t = delta / Math.abs(sweep);
+  return t < 1e-8 ? 0 : 1 - t < 1e-8 ? 1 : t;
+}
 export function trajectoryArc(arc: TrajectoryArc) {
   const {start: a, end: b, mode} = arc,
     dx = b.x - a.x,
     dy = b.y - a.y;
   // Each endpoint tangent is (dx ± 4*sway, dy ∓ 4*rise). Constrain just
   // the requested components, keeping the remaining curvature editable.
-  const fixedRise =
-    mode === "straight"
+  const half = between(a, b);
+  const bend = mode === "circular" ? circularBend(a, b, arc.sweep ?? 180) : 0;
+  const route = mode === "circular" ? arcRoute(a, b, bend) : undefined;
+  const circle = route?.circle;
+  const mid = route?.point(route.length / 2);
+  const fixedRise = mid
+    ? half.y - mid.y
+    : mode === "straight"
       ? 0
       : mode === "levelStart" || mode === "levelToVertical"
         ? dy / 4
         : mode === "levelEnd" || mode === "verticalToLevel"
           ? -dy / 4
           : undefined;
-  const fixedSway =
-    mode === "straight"
+  const fixedSway = mid
+    ? mid.x - half.x
+    : mode === "straight"
       ? 0
       : mode === "verticalStart" || mode === "verticalToLevel"
         ? -dx / 4
@@ -29,15 +54,19 @@ export function trajectoryArc(arc: TrajectoryArc) {
           : undefined;
   const rise = fixedRise ?? arc.rise;
   const sway = fixedSway ?? arc.sway ?? 0;
-  const half = between(a, b),
-    middle = {x: half.x + sway, y: half.y - rise};
+  const middle = {x: half.x + sway, y: half.y - rise};
   const control = {x: half.x + 2 * sway, y: half.y - 2 * rise};
-  const path = `M${a.x},${a.y}Q${control.x},${control.y} ${b.x},${b.y}`;
+  const path = route?.path(0, route.length) ?? `M${a.x},${a.y}Q${control.x},${control.y} ${b.x},${b.y}`;
   const at = (t: number) => {
+    if (route) return route.point(t * route.length);
     const v = 4 * t * (1 - t);
     return {x: a.x + dx * t + sway * v, y: a.y + dy * t - rise * v};
   };
   const tangent = (t: number) => {
+    if (circle) {
+      const p = at(t);
+      return {x: -(p.y - circle.center.y) * circle.sweep, y: (p.x - circle.center.x) * circle.sweep};
+    }
     const v = 4 - 8 * t;
     return {x: dx + sway * v, y: dy - rise * v};
   };
@@ -46,7 +75,13 @@ export function trajectoryArc(arc: TrajectoryArc) {
     if (Math.hypot(p.x, p.y) < 1e-8) p = tangent(t < 0.5 ? 1 : 0);
     return directionOf({x: 0, y: 0}, p);
   };
-  const peak = rise > 0 ? toTime(0.5 - dy / (8 * rise)) : a.y <= b.y ? 0 : 1;
+  const peak = circle
+    ? arcPeak(circle.angle, circle.sweep, a, b)
+    : rise > 0
+      ? toTime(0.5 - dy / (8 * rise))
+      : a.y <= b.y
+        ? 0
+        : 1;
   // A sideways arc can have several perpendicular feet. Bracket every local minimum
   // before refining, then choose the one nearest the pointer in the rendered plane.
   function closest(q: Point) {
@@ -71,7 +106,26 @@ export function trajectoryArc(arc: TrajectoryArc) {
     }
     return {t, point: at(t), distance: distance(q, at(t))};
   }
-  return {arc, a, b, middle, control, half, path, rise, sway, fixedRise, fixedSway, at, tangent, angle, peak, closest};
+  return {
+    arc,
+    a,
+    b,
+    middle,
+    bend,
+    circle,
+    control,
+    half,
+    path,
+    rise,
+    sway,
+    fixedRise,
+    fixedSway,
+    at,
+    tangent,
+    angle,
+    peak,
+    closest,
+  };
 }
 export type ArcLayout = ReturnType<typeof trajectoryArc>;
 

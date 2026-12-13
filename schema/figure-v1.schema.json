@@ -20892,6 +20892,11 @@
               "sway": {
                 "type": "number"
               },
+              "sweep": {
+                "type": "number",
+                "minimum": -359,
+                "maximum": 359
+              },
               "mode": {
                 "enum": [
                   "free",
@@ -20901,6 +20906,7 @@
                   "verticalEnd",
                   "verticalToLevel",
                   "levelToVertical",
+                  "circular",
                   "straight"
                 ]
               },

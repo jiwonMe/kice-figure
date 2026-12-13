@@ -1,6 +1,6 @@
 import type {DiagramPoint, DiagramAnnotation} from "./diagram-types.js";
 import type {OffsetLabel} from "./diagram-label.js";
-/** A constant-acceleration path over one normalized time interval. */
+/** A quadratic or uniform circular path over one normalized time interval. */
 export interface TrajectoryArc {
   id: string;
   start: DiagramPoint;
@@ -9,7 +9,10 @@ export interface TrajectoryArc {
   rise: number;
   /** Horizontal offset from the chord at half time, positive rightwards. */
   sway?: number;
-  /** A constraint recomputes the rise when an endpoint is moved. */
+  /** Signed central angle, counterclockwise in degrees. Circular paths use
+   * the endpoints and this angle instead of the quadratic offsets. */
+  sweep?: number;
+  /** A constraint recomputes the offsets when an endpoint is moved. */
   mode?:
     | "free"
     | "levelStart"
@@ -18,6 +21,7 @@ export interface TrajectoryArc {
     | "verticalEnd"
     | "verticalToLevel"
     | "levelToVertical"
+    | "circular"
     | "straight";
   line?: "dashed" | "solid" | "hidden";
   dash?: number[];

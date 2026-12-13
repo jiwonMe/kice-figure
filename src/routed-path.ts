@@ -7,6 +7,7 @@ const eps = 1e-7;
 export type RoutedPath = {
   length: number;
   stops: number[];
+  circle?: {center: Point; angle: number; sweep: number; radius: number};
   point: (along: number) => Point;
   path: (start: number, end: number) => string;
 };
@@ -130,7 +131,7 @@ export function arcRoute(a: Point, b: Point, bend: number): RoutedPath {
     const large = (Math.abs(sweep) * (b - a)) / length > Math.PI;
     return "M" + xy(point(a)) + "A" + [radius, radius, 0, +large, +(sweep > 0), xy(point(b))];
   };
-  return {length, stops: [0, length], point, path};
+  return {length, stops: [0, length], point, path, circle: {center, angle, sweep, radius}};
 }
 
 /** Clip at the first boundary crossing, even when the route turns back later. */

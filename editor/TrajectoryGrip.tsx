@@ -9,6 +9,28 @@ export function TrajectoryGrip({ shape: s, z }: { shape: TrajectoryShape; z: num
           <path className="part-line traced-path" vectorEffect="non-scaling-stroke" d={s.d} />
         </g>
       )
+    case 'timeBend': {
+      const sign = s.bend < 0 ? -1 : 1
+      const cy = -sign * s.radius * z,
+        grip = sign * (21 + s.arm * z)
+      return (
+        <g transform={'rotate(' + -s.angle + ')'}>
+          <line className="part-guide" y2={-s.bend * z} />
+          {s.radius > 0 && Math.abs(cy) < 450 && (
+            <g className="part-detail">
+              <line className="part-guide" y2={cy} />
+              <path d={'M-5,' + cy + 'h10m-5,-5v10'} className="part-line" />
+            </g>
+          )}
+          <line className="part-line" y2={grip} />
+          <g transform={'translate(0 ' + grip + ') scale(1 ' + -sign + ')'}>
+            <circle className="handle-target" r={13} />
+            <circle r={9.5} className="control-surface" />
+            <path d="M-6,4Q0,-7 6,4 M0,-1V-6 M-2,-4L0,-6L2,-4" className="glyph-line" />
+          </g>
+        </g>
+      )
+    }
     case 'timeHeight': {
       const dy = (s.rise < 0 ? 1 : -1) * (s.radius * z + 20)
       return (

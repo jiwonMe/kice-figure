@@ -86,6 +86,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'timeArc':
     case 'timeEnd':
     case 'timeHeight':
+    case 'timeBend':
     case 'timeSample':
     case 'timeRadius':
     case 'timeVector':return <TrajectoryGrip {...{shape,z}}/>
@@ -601,6 +602,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'typeSpacing':return label+' · 끌어서 조절 · Shift 기본 간격'
     case 'timeArc':return label+' · Alt 전체 이동'
     case 'timeEnd':return label+' · Ctrl/⌘ 연결 분리 · Shift 방향 고정'
+    case 'timeBend':return label+' · 드래그로 곡률 변경 · Shift 15°씩'
     case 'timeHeight':return label+(shape.axis==='xy'?' · 끌어 자유 곡선으로 변경':shape.axis==='x'?' · Ctrl/⌘ 방향 고정 해제':' · Ctrl/⌘ 좌우로 휘기')
     case 'timeSample':return label+' · 경로를 따라 이동 · Shift 10%씩'
     case 'timeVector':return label+' · 반대쪽으로 끌어 방향 반전 · Ctrl/⌘ 각도 변경'
@@ -872,6 +874,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'columnLegend':return xy
     case 'timeArc':
     case 'timeEnd':return xy
+    case 'timeBend':return formatSize(s.value)+'°'+(s.radius?' · R '+formatSize(s.radius):'')
     case 'timeHeight':return '높이 '+formatSize(s.rise)+' · 가로 '+formatSize(s.sway)
     case 'timeVector':return formatSize(Math.abs(s.length))+' · '+degree(s.angle)
     case 'timeSample':return (s.peak?'최고점 · ':'')+formatSize(s.time*100)+'%'

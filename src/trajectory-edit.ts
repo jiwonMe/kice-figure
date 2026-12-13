@@ -3,7 +3,7 @@ import type {DiagramPoint as Point} from "./diagram-types.js";
 import type {Path} from "./figure-path.js";
 import {address, type Sheet} from "./sheet.js";
 import {nextId} from "./science-edit.js";
-import {trajectoryArc, timeValue, trajectoryLayout} from "./trajectory-geometry.js";
+import {sweepFromBend, trajectoryArc, timeValue, trajectoryLayout} from "./trajectory-geometry.js";
 
 const round = (v: number) => +v.toFixed(4);
 export const symbolNames: Record<TrajectorySymbol, string> = {
@@ -92,8 +92,17 @@ export function removeTrajectoryPart(m: Motion, key: string): Motion {
 }
 export function setArcMode(a: TrajectoryArc, mode: NonNullable<TrajectoryArc["mode"]>): TrajectoryArc {
   const current = trajectoryArc(a);
-  const {rise, sway} = trajectoryArc({...a, mode, rise: current.rise, sway: current.sway});
-  return {...a, mode, rise, sway};
+  if (mode === "circular") {
+    if (a.mode === mode) return a;
+    const dx = a.end.x - a.start.x,
+      dy = a.end.y - a.start.y;
+    const bend = (-dy * current.sway - dx * current.rise) / (Math.hypot(dx, dy) || 1);
+    const sweep = sweepFromBend(a.start, a.end, bend);
+    return {...a, mode, sweep: Math.abs(sweep) < 1 ? -180 : sweep, rise: 0, sway: 0};
+  }
+  const {sweep: _, ...rest} = a;
+  const {rise, sway} = trajectoryArc({...rest, mode, rise: current.rise, sway: current.sway});
+  return {...rest, mode, rise, sway};
 }
 /** Coincident endpoints form a junction. Control-drag moves just this branch. */
 export function moveArcEndpoint(m: Motion, index: number, side: "start" | "end", p: Point, detach = false) {

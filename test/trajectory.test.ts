@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {compileFigure, renderSVG} from "../src/index.js";
-import {trajectoryArc, trajectoryLayout, snapTime} from "../src/trajectory-geometry.js";
+import {trajectoryArc, trajectoryLayout, snapTime, sweepFromBend} from "../src/trajectory-geometry.js";
 import {
   draftTrajectory,
   makeTrajectory,
@@ -111,4 +111,52 @@ test("tangent heads are centred on the path and do not replace a body at the sam
   assert.notEqual(changed.heading?.angle, heading.angle);
   const svg = await renderSVG(compileFigure({figureVersion: 1, page: {width: 500, height: 400}, marks: [mark]}));
   assert.doesNotMatch(svg, /NaN|Infinity/);
+});
+
+test("signed circular sweeps interpolate on the true circle and keep tangent speeds perpendicular", async () => {
+  const m = draftTrajectory(43, 196, 180, 102, 18, 1.1);
+  const arc = setArcMode(m.arcs[0], "circular");
+  for (const sweep of [30, -90, 180, -180, 305, -275, 359, -359]) {
+    const c = trajectoryArc({...arc, sweep});
+    const {center, radius} = c.circle!;
+    assert.match(c.path, /A/);
+    assert.deepEqual(c.at(0), arc.start);
+    assert.deepEqual(c.at(1), arc.end);
+    for (let i = 0; i <= 30; i++) {
+      const t = i / 30,
+        p = c.at(t),
+        v = c.tangent(t);
+      assert(Math.abs(Math.hypot(p.x - center.x, p.y - center.y) - radius) < 1e-7);
+      assert(Math.abs((p.x - center.x) * v.x + (p.y - center.y) * v.y) < 1e-5);
+      assert(p.y + 1e-7 >= c.at(c.peak).y);
+    }
+    assert(Math.abs(c.closest(c.at(0.447)).t - 0.447) < 1e-6);
+    assert.equal(sweepFromBend(c.a, c.b, c.bend), sweep);
+    const q = trajectoryArc(setArcMode(c.arc, "free"));
+    assert(Math.abs(c.middle.x - q.middle.x) < 1e-6 && Math.abs(c.middle.y - q.middle.y) < 1e-6);
+  }
+  m.arcs = [
+    {...arc, sweep: -180},
+    {...arc, id: "turn", sweep: -180, start: arc.end, end: arc.start},
+  ];
+  const [a, b] = trajectoryLayout(moveArcEndpoint(m, 0, "end", {x: 333, y: 111})).curves;
+  assert.deepEqual(a.a, b.b);
+  assert.deepEqual(a.b, b.a);
+  assert(Math.abs(a.circle!.center.y - b.circle!.center.y) < 1e-6);
+  const svg = await renderSVG(compileFigure({figureVersion: 1, page: {width: 520, height: 390}, marks: [m]}));
+  assert.doesNotMatch(svg, /NaN|Infinity/);
+});
+
+test("a circular arc may be pulled through zero or collapsed without producing invalid geometry", () => {
+  const arc = setArcMode(curve().arcs[0], "circular");
+  for (const q of [
+    {...arc, sweep: 0},
+    {...arc, start: arc.end},
+  ]) {
+    const c = trajectoryArc(q);
+    assert.equal(c.circle, undefined);
+    assert(Number.isFinite(c.angle(0)));
+    assert.equal(c.middle.x, (q.start.x + q.end.x) / 2);
+    assert.doesNotMatch(c.path, /NaN|Infinity/);
+  }
 });
