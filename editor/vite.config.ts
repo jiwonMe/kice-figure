@@ -1,4 +1,5 @@
-import {figureTerms} from '../src/assistant/references.ts'
+import { buildCompanion } from '../scripts/chatgpt/bundle.ts'
+import { figureTerms } from '../src/assistant/references.ts'
 import { assetPreviews } from './asset-previews.ts'
 import { figureFormats } from './science-catalog.ts'
 import { defineConfig, type Plugin } from 'vite'
@@ -16,9 +17,7 @@ function library(): Plugin {
   const ref = resolve(repo, 'reference')
   const examples = resolve(repo, 'examples/reference')
   const files = new Map<string, string>()
-  const paths = new Map(
-    readdirSync(ref, { recursive: true, encoding: 'utf8' }).map((p) => [p.normalize(), p]),
-  )
+  const paths = new Map(readdirSync(ref, { recursive: true, encoding: 'utf8' }).map((p) => [p.normalize(), p]))
   const index = readFileSync(resolve(ref, paths.get('목록.js')!), 'utf8')
   const { rows } = JSON.parse(index.replace(/^window\.REFS=/, '').replace(/;\s*$/, ''))
   const names = new Set(
@@ -27,17 +26,24 @@ function library(): Plugin {
       .map((n) => n.split('.')[0]),
   )
   const formats = new Map<string, string[]>()
-  const terms = new Map<string,string>()
+  const terms = new Map<string, string>()
   for (const id of names) {
     const doc = JSON.parse(readFileSync(resolve(examples, id + '.figure.json'), 'utf8'))
     const types = figureFormats(doc.marks ?? [])
-    terms.set(id,figureTerms(doc.marks??[]))
+    terms.set(id, figureTerms(doc.marks ?? []))
     if (types.length) formats.set(id, types)
   }
   const catalog = rows.map(({ id, file, ...row }: { id: string; file: string }) => {
     files.set(id + '.png', resolve(ref, paths.get(file.normalize())!))
     if (names.has(id)) files.set(id + '.json', resolve(examples, id + '.figure.json'))
-    return { ...row, id, editable: names.has(id), terms:terms.get(id), format: formats.get(id)?.[0], formats: formats.get(id) }
+    return {
+      ...row,
+      id,
+      editable: names.has(id),
+      terms: terms.get(id),
+      format: formats.get(id)?.[0],
+      formats: formats.get(id),
+    }
   })
   if ([...names].some((id) => !files.has(id + '.json'))) throw Error('Unindexed figure in examples/reference')
   const manifest = JSON.stringify(catalog)
@@ -61,7 +67,29 @@ function library(): Plugin {
 }
 export default defineConfig({
   root,
-  plugins: [react(), tailwindcss(), library(),assetPreviews()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    library(),
+    assetPreviews(),
+    {
+      name: 'local-chatgpt-download',
+      configureServer(server) {
+        server.middlewares.use('/kice-figure-chatgpt.mjs', async (_, res, next) => {
+          try {
+            const code = await buildCompanion(repo)
+            res.setHeader('Content-Type', 'text/javascript; charset=UTF-8')
+            res.end(code)
+          } catch (e) {
+            next(e)
+          }
+        })
+      },
+      async generateBundle() {
+        this.emitFile({ type: 'asset', fileName: 'kice-figure-chatgpt.mjs', source: await buildCompanion(repo) })
+      },
+    },
+  ],
   resolve: { alias: { '@': root } },
   server: { fs: { allow: [repo] } },
   build: { outDir: resolve(repo, 'dist/editor'), emptyOutDir: true },

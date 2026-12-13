@@ -52,3 +52,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 The [Figure v1 authoring schema](schema/figure-v1.schema.json) incorporates the Vega 6 JSON Schema. Its `$comment` includes the Vega copyright and BSD-3-Clause license notice copied from the installed Vega package.
+
+## ChatGPT sign-in
+
+[OpenAI’s sign-in button asset](https://developers.openai.com/assets/siwc/sign-in-buttons/chatgpt-logo-white.svg) is used for the [Continue with ChatGPT](https://developers.openai.com/siwc/website) control. ChatGPT and its logo are trademarks of OpenAI.
+
+The local connector includes [jose](https://github.com/panva/jose), copyright © 2018 Filip Skokan, under the MIT license. Its complete license is included in the distributed connector.
