@@ -1,3 +1,11 @@
+/** Fraction operands allow the same braced scripts as the label toolbar,
+ * e.g. \frac{v_{A}}{10^{−3}}. A bare brace cannot consume the next operand. */
+const term = String.raw`(?:[^{}\n]|[_^]\{[^{}\n]+\})`;
+export function fractionsInLabel(allowEmpty = false) {
+  const body = "(" + term + (allowEmpty ? "*" : "+") + ")";
+  return new RegExp("\\\\frac\\{" + body + "\\}\\{" + body + "\\}", "gu");
+}
+
 /** A replacement and the next selection, in UTF-16 like a textarea. */
 export type LabelStyle = "italic" | "sub" | "sup" | "fraction" | "vector";
 export type LabelSpan = {start: number; end: number};
@@ -27,7 +35,7 @@ export function formatSelection(value: string, {start, end}: LabelSpan, style: L
   }
   const content = selected || example;
   if (style === "fraction" && selected) {
-    const split = /^([^/{}]+)\/([^/{}]+)$/.exec(selected);
+    const split = /^((?:[^/{}\n]|[_^]\{[^/{}\n]+\})+)\/((?:[^/{}\n]|[_^]\{[^/{}\n]+\})+)$/u.exec(selected);
     if (split) {
       const text = open + split[1] + "}{" + split[2] + "}";
       return replace(start, end, text, text.length);
@@ -40,7 +48,7 @@ export function formatSelection(value: string, {start, end}: LabelSpan, style: L
 
 /** Tab through an existing fraction's operands without changing plain-text Tab. */
 export function nextOperand(value: string, {start, end}: LabelSpan, reverse = false): LabelSpan | undefined {
-  for (const m of value.matchAll(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g)) {
+  for (const m of value.matchAll(fractionsInLabel(true))) {
     const a = m.index! + 6,
       b = a + m[1].length,
       c = b + 2,

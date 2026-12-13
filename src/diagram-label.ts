@@ -1,3 +1,4 @@
+import {fractionsInLabel} from "./label-format.js";
 import {bindText} from "./text-source.js";
 import type {DiagramPainter} from "./diagram.js";
 import type {DiagramPoint} from "./diagram-types.js";
@@ -97,7 +98,7 @@ export function labelBox(label: OffsetLabel, at: DiagramPoint, fs: number, dx = 
       ...lines.map(
         (line) =>
           parts(line, size, label.mathSize)?.width ??
-          printLabelWidth(line.replace(/\\vec\{([^}]+)\}/g, "$1").replace(/\\frac\{([^}]+)\}\{[^}]+\}/g, "$1  "), size),
+          printLabelWidth(line.replace(/\\vec\{([^}]+)\}/g, "$1").replace(fractionsInLabel(), "$1  "), size),
       ),
     ) + 4;
   const height = label.box?.height ?? Math.max(size, label.mathSize ?? 0) * 1.19 + advance;

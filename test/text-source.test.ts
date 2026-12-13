@@ -86,3 +86,19 @@ test("alignment affects individual lines without displacing their shared attachm
     assert.equal(textAlignmentMode(all.find((p) => p.includes("annotations"))!), "anchor");
   }
 });
+
+test("a vertical body and a matching suffix have separate source ranges even on a shared text layer", () => {
+  for (const font of [undefined, "kice:math"]) {
+    const m = {
+      type: "verticalText",
+      text: "A A",
+      x: 20,
+      y: 18,
+      fill: "#535566",
+      suffix: {text: "A", ...(font ? {font} : {})},
+    };
+    const {sources} = trace(m);
+    const positions = [...sources.values()].map((p) => p.slice(2).join("."));
+    assert.deepEqual(positions, ["text", "text", "suffix.text"]);
+  }
+});

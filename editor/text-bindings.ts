@@ -140,8 +140,7 @@ export function labelRecorder(doc: Document, origins: TextSources) {
       if (m.type === 'plotGuide' || m.type === 'swatchLegend')
         return axisEntry(doc, id, m, i, m.type === 'plotGuide' ? datum?.value : item.text)
       let tail: Path | undefined
-      if (m.type === 'verticalText')
-        tail = m.suffix?.text && item.text === m.suffix.text ? ['suffix', 'text'] : ['text']
+      if (m.type === 'verticalText' && !item.angle) tail = ['text']
       if (m.type === 'table') {
         if (datum?.row != null && datum.column != null)
           return rowPath(doc, id, m, datum.row - 1, m.columns?.[datum.column]?.field)

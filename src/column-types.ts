@@ -42,6 +42,7 @@ export interface ColumnLegend extends DiagramPoint {
   rowHeight?: number;
   gap?: number;
   padding?: number;
+  paddingX?: number;
   width?: number;
   corner?: number;
   frame?: boolean;

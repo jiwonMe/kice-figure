@@ -630,7 +630,7 @@ export function Stage({
       return
     }
     if (tool !== 'select') {
-      if (tool === 'text') {
+      if (tool === 'text' || tool === 'verticalText') {
         const hit = textAt(svg, drawing.text, x, y)
         if (hit) {
           beginText(hit)
@@ -967,9 +967,11 @@ export function Stage({
       ? 'grab'
       : tool === 'select' && !plot.active
         ? 'default'
-        : tool === 'text'
-          ? 'text'
-          : 'crosshair'
+        : tool === 'verticalText'
+          ? 'vertical-text'
+          : tool === 'text'
+            ? 'text'
+            : 'crosshair'
   return (
     <div
       ref={host}

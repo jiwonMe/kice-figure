@@ -293,7 +293,9 @@ export type ColumnShape =
   | {kind:'columnWidth'|'columnGroup';horizontal:boolean;span:number;value:number}
   | {kind:'columnBreak';horizontal:boolean;value:number;d:string;x:number;y:number}
   | {kind:'columnLegend';width:number;height:number}
+export type TypeGrip={kind:'typeSpacing';mode:'size'|'word'|'leading'|'unit';value:number;stem:number;span?:number}
 export type GizmoShape =
+  | TypeGrip
   | ColumnShape
   | {kind:'bubbleTip';dx:number;dy:number;angle:number;active:boolean}
   | {kind:'bubbleBase';vertical:boolean;span:number;at:number}

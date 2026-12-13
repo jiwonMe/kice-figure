@@ -77,7 +77,8 @@ function columnLegend(m: Chart, fs: number, sw: number) {
     h = l.swatchHeight ?? fs * 0.68,
     space = l.rowHeight ?? fs * 1.42,
     gap = l.gap ?? fs * 0.36,
-    pad = l.padding ?? fs * 0.35;
+    pad = l.padding ?? fs * 0.35,
+    padX = l.paddingX ?? pad;
   const entries = m.series.map((s, j) => {
     const label = s.label ?? {text: s.id};
     const lw = labelBox(label, {x: 0, y: 0}, fs).width - 4;
@@ -87,15 +88,15 @@ function columnLegend(m: Chart, fs: number, sw: number) {
       label,
       j,
       y,
-      x: l.x + pad,
+      x: l.x + padX,
       style: swatch({value: 0}, s, j, sw),
-      anchor: {x: l.x + pad + w + gap + lw / 2, y},
+      anchor: {x: l.x + padX + w + gap + lw / 2, y},
       lw,
     };
   });
-  const width = l.width ?? pad * 2 + w + gap + Math.max(0, ...entries.map((e) => e.lw));
+  const width = l.width ?? padX * 2 + w + gap + Math.max(0, ...entries.map((e) => e.lw));
   const height = pad * 2 + space * entries.length;
-  return {x: l.x, y: l.y, width, height, entries, w, h, space, pad};
+  return {x: l.x, y: l.y, width, height, entries, w, h, space, pad, padX};
 }
 
 /** A pair of identical waves with a white knockout. Draw the marks only at

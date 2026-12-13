@@ -2,6 +2,64 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async verticalLabel({page, wait, shot, get, h, drag}) {
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const label = page.getByRole("textbox", {name: "라벨 편집"});
+    const text = (word) => page.locator(".drawing text[data-label-index]").filter({hasText: word}).first();
+    const edit = async (w) => {
+      const r = await text(w).boundingBox();
+      await page.mouse.dblclick(r.x + r.width / 2, r.y + r.height / 2);
+      await label.waitFor();
+    };
+    await page.keyboard.press("Shift+t");
+    await page.mouse.click(b.x + 136, b.y + 95);
+    await label.fill("평균 지각 열류량");
+    assert.equal(await label.evaluate((el) => getComputedStyle(el).writingMode), "vertical-rl");
+    await shot("vertical-label-input");
+    await label.press("Enter");
+    await wait(225);
+    const init = await get();
+    assert.equal(init.type, "verticalText");
+    assert.equal(init.text, "평균 지각 열류량");
+    await drag(h("세로 글자 간격"), 0, 35);
+    const m = await get();
+    assert(m.lineHeight > 21 && m.lineHeight < 25);
+    await drag(h("단어 사이 여백"), 0, 11);
+    assert((await get()).wordGap > 12);
+    await page
+      .locator(".right")
+      .getByText("단위 표시", {exact: true})
+      .locator("..")
+      .getByText("On", {exact: true})
+      .click();
+    await wait();
+    await edit("(m)");
+    await label.fill("(10^{−3} W/m^2)");
+    await label.press("Enter");
+    await wait(270);
+    const unit = await get();
+    assert.equal(unit.suffix.text, "(10^{−3} W/m^2)");
+    await drag(h("아래 단위 간격"), 0, 18);
+    assert((await get()).suffix.gap > m.lineHeight + 10);
+    await shot("vertical-label-unit");
+    await edit("류");
+    assert.equal(await label.inputValue(), "평균 지각 열류량");
+    await label.fill("TSH 농도");
+    await label.press("Enter");
+    await wait();
+    await page.locator(".right").getByRole("button", {name: "TSH", exact: true}).click();
+    await wait();
+    await text("TSH").waitFor();
+    assert.deepEqual((await get()).keepTogether, ["TSH"]);
+    await drag(h("세로 글자 크기"), 3, 0);
+    assert((await get()).fontSize > init.fontSize);
+    await edit("농");
+    await label.fill("되돌리기");
+    await label.press("Escape");
+    await wait();
+    assert.equal((await get()).text, "TSH 농도");
+    await shot("vertical-label-keep");
+  },
   async alignText({page, wait, shot, get, json}) {
     const b = await page.locator(".drawing>svg").boundingBox();
     const label = page.getByRole("textbox", {name: "라벨 편집"});

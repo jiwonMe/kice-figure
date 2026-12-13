@@ -104,6 +104,7 @@ function dimensions(hit: TextHit, doc: Document) {
       }
   }
   const owner = at(doc, binding.path.slice(0, -1))
+  const vertical = owner?.type === 'verticalText' && binding.path.at(-1) === 'text'
   const style = getComputedStyle(target)
   const block = binding.alignment === 'block'
   const anchor = block
@@ -125,8 +126,12 @@ function dimensions(hit: TextHit, doc: Document) {
   const leading = Number(owner?.leading ?? owner?.lineHeight)
   return {
     fragments,
-    x: cx * u - cy * v,
-    y: cx * v + cy * u,
+    x: cx * u - (vertical ? top : cy) * v,
+    y: cx * v + (vertical ? top : cy) * u,
+    vertical,
+    height: bottom - top,
+    spacing: vertical ? Math.max(-fs * 0.3, (owner?.lineHeight ?? owner?.fontSize ?? 16) * scale - fs) : 0,
+    wordGap: vertical ? (owner?.wordGap ?? (owner?.fontSize ?? 16) / 3) * scale : 0,
     angle,
     ratio,
     fs,
@@ -191,8 +196,13 @@ export function InlineText({
   const { id, path } = hit.binding
   const owner = at(doc, path.slice(0, -1))
   const math =
-    node(doc, id).type === 'drawingGuide' &&
-    (path.includes('formula') || path.at(-1) === 'label') &&
+    ((node(doc, id).type === 'drawingGuide' && (path.includes('formula') || path.at(-1) === 'label')) ||
+      (hit.binding.alignment === 'block' && path.at(-1) === 'text') ||
+      (hit.binding.alignment === 'anchor' &&
+        !owner?.angle &&
+        !owner?.italic &&
+        !owner?.stroke &&
+        !owner?.align)) &&
     !owner?.haloWidth &&
     !owner?.fill &&
     !owner?.font
@@ -229,6 +239,11 @@ export function InlineText({
   useLayoutEffect(() => {
     const input = field.current!,
       ruler = measure.current!
+    if (layout.vertical) {
+      input.style.height = Math.ceil(Math.max(ruler.offsetHeight + 6, layout.fs + 5)) + 'px'
+      input.style.width = Math.ceil(Math.max(layout.lineHeight, ruler.offsetWidth + 3)) + 'px'
+      return
+    }
     input.style.width = Math.ceil(Math.max(ruler.offsetWidth + 4, layout.minWidth + 3, layout.fs * 0.85)) + 'px'
     input.style.height = Math.ceil(layout.lineHeight * value.split('\n').length) + 'px'
   }, [value, layout])
@@ -237,6 +252,7 @@ export function InlineText({
     if (save && (value !== hit.binding.value || align !== initial)) {
       let changes: Change[]
       try {
+        if (layout.vertical && !value.trim()) throw Error('내용을 입력하세요.')
         changes = value !== hit.binding.value ? edits(doc, hit.binding, value) : []
         if (align && align !== initial)
           changes.push(
@@ -311,7 +327,7 @@ export function InlineText({
       e.preventDefault()
       finish(false)
     }
-    if (e.key === 'Enter' && (!e.shiftKey || e.metaKey || e.ctrlKey)) {
+    if (e.key === 'Enter' && (layout.vertical || !e.shiftKey || e.metaKey || e.ctrlKey)) {
       e.preventDefault()
       finish(true)
     }
@@ -340,14 +356,20 @@ export function InlineText({
       <div
         className="inline-field"
         style={{
-          transform: 'translate(' + -ratio * 100 + '%,-50%)',
+          transform: q.vertical ? 'translateX(-50%)' : 'translate(' + -ratio * 100 + '%,-50%)',
+          writingMode: q.vertical ? 'vertical-rl' : undefined,
+          textOrientation: q.vertical ? 'upright' : undefined,
+          wordSpacing: q.vertical ? q.wordGap - q.fs : undefined,
+          letterSpacing: q.vertical ? q.spacing : undefined,
           fontFamily: q.family,
           fontSize: q.fs,
           fontWeight: q.fontWeight,
           fontStyle: q.fontStyle,
           lineHeight: q.lineHeight + 'px',
           color: q.fill,
-          textAlign: align ?? (q.ratio === 0 ? 'left' : q.ratio === 1 ? 'right' : 'center'),
+          textAlign: q.vertical
+            ? 'start'
+            : (align ?? (q.ratio === 0 ? 'left' : q.ratio === 1 ? 'right' : 'center')),
         }}
       >
         <span ref={measure} aria-hidden>
@@ -356,6 +378,11 @@ export function InlineText({
         <textarea
           aria-label="라벨 편집"
           ref={field}
+          style={
+            q.vertical
+              ? { writingMode: 'vertical-rl', textOrientation: 'upright', wordSpacing: 'inherit' }
+              : undefined
+          }
           rows={1}
           wrap="off"
           spellCheck={false}
@@ -382,13 +409,21 @@ export function InlineText({
         id="inline-keys"
         className={error ? 'inline-tip invalid' : 'inline-tip'}
         role={error ? 'alert' : undefined}
-        style={{ top: (q.lineHeight * value.split('\n').length) / 2 + 11 }}
+        style={{
+          top: q.vertical
+            ? Math.max(q.fs * 1.1, q.height, (value.length + 1) * (q.fs + q.spacing)) + 9
+            : (q.lineHeight * value.split('\n').length) / 2 + 11,
+        }}
       >
         {error || (
           <>
             Enter 완료
             <span />
-            {math && value.includes('\\frac{') ? 'Tab 분자 · 분모' : 'Shift ↵ 줄바꿈'}
+            {q.vertical
+              ? '띄어쓰기로 단어 구분'
+              : math && value.includes('\\frac{')
+                ? 'Tab 분자 · 분모'
+                : 'Shift ↵ 줄바꿈'}
             <span />
             Esc 취소
           </>

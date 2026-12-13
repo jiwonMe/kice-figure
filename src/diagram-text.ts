@@ -1,3 +1,4 @@
+import {fractionsInLabel} from "./label-format.js";
 import type {DiagramPainter} from "./diagram.js";
 import {printLabelWidth} from "./typography.js";
 
@@ -62,7 +63,7 @@ export function diagramText(
       mathFragment(p, x, cy, vector[1], size);
       return;
     }
-    const fractions = [...line.matchAll(/\\frac\{([^{}]+)\}\{([^{}]+)\}/gu)];
+    const fractions = [...line.matchAll(fractionsInLabel())];
     if (fractions.length > 1) {
       const runs: {text: string; denom?: string; width: number}[] = [];
       let start = 0;

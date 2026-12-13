@@ -1,3 +1,5 @@
+import {verticalRows} from "./vertical-text.js";
+import {bindTextItem} from "./text-source.js";
 import {splitAccessPath} from "vega";
 import type {Config, Data, Encode, EncodeEntry, From, Mark, NumericValueRef, PointScale, SignalRef, Spec} from "vega";
 import type {FigureCoordinate, PlotBounds, PlotEdge, PlotFrameMark, PlotGuideMark, SinglePlotGuide, PlotPosition, SwatchLegendMark, VerticalTextMark} from "./types.js";
@@ -227,41 +229,31 @@ export function swatchLegend(mark: SwatchLegendMark, allocate: (purpose: string)
 }
 
 export function verticalText(mark: VerticalTextMark, name: string, plot: Required<PlotBounds>) {
-  const size = mark.fontSize ?? 16;
-  const leading = mark.lineHeight ?? size;
-  const wordGap = mark.wordGap ?? size / 3;
-  const letters = new Intl.Segmenter("ko", {granularity: "grapheme"});
-  const rows = [];
-  let offset = 0;
-  for (const word of mark.text.trim().split(/\s+/u)) {
-    if (rows.length) offset += wordGap;
-    const glyphs = mark.keepTogether?.includes(word) ? [{segment:word}] : letters.segment(word);
-    for (const {segment} of glyphs) {
-      rows.push({text: segment, offset, size});
-      offset += leading;
-    }
-  }
-  const suffix = mark.suffix && {
-    text: mark.suffix.text, offset: rows.length ? offset - leading + (mark.suffix.gap ?? leading) : 0,
-    size: mark.suffix.fontSize ?? size
-  };
+  const {size, rows, suffix} = verticalRows(mark);
+  const letters = rows.length;
+  const paint = mark.fill ? {fill: {value: mark.fill}} : {};
   if (suffix && !mark.suffix?.font) rows.push(suffix);
   const x = position(plotCoordinate(mark.x, plot));
   const y = position(plotCoordinate(mark.y, plot));
   const marks = [nativeMark("text", mark.name, null, {data: name}, {
     x, y: positioned(y, {field: "offset"}), text: {field: "text"},
-    align: {value: "center"}, fontSize: {field: "size"}, ...(mark.font && {font: {value: mark.font}})
+    ...paint, align: {value: "center"}, fontSize: {field: "size"}, ...(mark.font && {font: {value: mark.font}})
   })];
   if (suffix && mark.suffix?.font) marks.push(nativeMark("text", undefined, null, null, {
-    x, y: positioned(y, suffix.offset), text: {value: suffix.text}, align: {value: "center"},
+    x, y: positioned(y, suffix.offset), text: {value: suffix.text}, ...paint, align: {value: "center"},
     fontSize: {value: suffix.size}, font: {value: mark.suffix.font}
   }));
+  // Two identical letters may be independent editing targets if the second
+  // one is a unit. Never infer the source from the displayed string.
+  for (let i = 0; i < letters; i++) bindTextItem(marks[0], i, mark, "text");
+  if (mark.suffix && suffix)
+    bindTextItem(marks[mark.suffix.font ? 1 : 0], mark.suffix.font ? 0 : letters, mark.suffix, "text");
   const last = suffix ?? rows.at(-1);
   if (mark.parentheses && last) {
     for (const [text, displacement] of [["(", -0.78 * size], [")", last.offset + 0.28 * last.size]] as const) {
       marks.push(nativeMark("text", undefined, "kice:vertical-parenthesis", null, {
         x, y: positioned(y, displacement), text: {value: text}, angle: {value: 90},
-        align: {value: "center"}, baseline: {value: "middle"}, fontSize: {value: size}
+        ...paint, align: {value: "center"}, baseline: {value: "middle"}, fontSize: {value: size}
       }));
     }
   }

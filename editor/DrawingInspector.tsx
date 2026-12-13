@@ -41,7 +41,8 @@ export function DrawingInspector({
       | 'ticks'
       | 'numbers'
       | 'columnsStack'
-      | 'columnsHorizontal',
+      | 'columnsHorizontal'
+      | 'verticalParens',
     label: string,
   ) => (
     <button
@@ -185,7 +186,8 @@ export function DrawingInspector({
               change={(fontSize) => set({ fontSize })}
             />
           )}
-          {tool !== 'text' && tool !== 'formula' && (
+          {tool === 'verticalText' && toggle('verticalParens', '괄호로 감싸기')}
+          {tool !== 'text' && tool !== 'verticalText' && tool !== 'formula' && (
             <>
               <Numeric
                 name="선 굵기"
@@ -201,7 +203,7 @@ export function DrawingInspector({
               )}
             </>
           )}
-          {tool === 'text' && (
+          {(tool === 'text' || tool === 'verticalText') && (
             <PaintField name="글자 색상" value={style.stroke} change={(stroke) => set({ stroke })} />
           )}
           {flowTool(tool) && toggle('dashed', '점선')}

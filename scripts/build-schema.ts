@@ -338,7 +338,7 @@ export function buildFigureSchema() {
   defs.plotGuide.dependencies = {interior: ["step"], excludeEndpoint: ["step"]};
   defs.verticalText = object({
     type: {const: "verticalText"}, name: nonempty, text: nonempty, x: pagePosition, y: pagePosition,
-    font: nonempty, fontSize: positive, lineHeight: positive, wordGap: nonnegative,
+    font: nonempty, fill:nonempty, fontSize: positive, lineHeight: positive, wordGap: nonnegative,
     keepTogether: {type:"array",uniqueItems:true,items:{type:"string",pattern:"^\\S+$"}},
     parentheses: {type: "boolean", description: "첫 글자 위와 마지막 글자 아래에 세로쓰기용 괄호를 붙인다."},
     suffix: object({text: nonempty, font: nonempty, fontSize: positive, gap: nonnegative}, ["text"])

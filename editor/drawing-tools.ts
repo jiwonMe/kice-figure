@@ -1,4 +1,5 @@
 import { columnDefaults, draftColumns } from '../src/column-edit'
+import { verticalDraft } from '../src/vertical-text'
 import { draftIncline } from '../src/incline-edit'
 import {
   Mountain,
@@ -42,6 +43,9 @@ import { shapeOutline } from '../src/free-drawing'
 import type { FigureMark } from '../src/types'
 import { primitive, round, type Tool, type DrawTool, type ShapeTool, type RecordNode } from './model'
 
+const VerticalType = createLucideIcon('VerticalType', [
+  ['path', { key: 'a', d: 'M16 3v17m-3-3 3 3 3-3M4 5V3h7v2M7.5 3v7M6 10h3M5 20l2.5-7 2.5 7M6 18h3' }],
+])
 const Coil = createLucideIcon('Coil', [
   ['path', { key: 'a', d: 'M1 12h3c4 -21 8 21 4 0s0 -21 4 0 8 21 4 0 0 -21 4 0h3' }],
 ])
@@ -85,6 +89,12 @@ export const definitions: Record<Tool, [string, LucideIcon, string, string]> = {
   pen: ['펜', PenTool, 'P', '클릭은 직선 · 드래그는 곡선 · 시작점 클릭은 닫기 · Enter 완료'],
   pencil: ['연필', Pencil, '⇧P', '누른 채로 자유롭게 그리세요. 놓으면 편집할 수 있는 경로가 됩니다.'],
   text: ['텍스트', Type, 'T', '빈 곳을 클릭해 글자를 쓰거나 기존 글자를 클릭해 수정하세요.'],
+  verticalText: [
+    '세로쓰기',
+    VerticalType,
+    '⇧T',
+    '첫 글자가 놓일 곳을 누르세요. 위아래로 끌면 글자 간격을 정할 수 있습니다.',
+  ],
   formula: ['수식', Sigma, 'M', '수식을 놓을 곳을 클릭하고 기호를 입력하세요.'],
   textBox: ['텍스트 상자', RectangleEllipsis, '', '대각선으로 드래그해 상자를 그리고 내용을 입력하세요.'],
   callout: ['말풍선', MessageSquare, 'B', '상자 크기를 드래그해 정하고 꼬리 끝을 옮기세요.'],
@@ -135,7 +145,7 @@ export const families: { name: string; tools: Tool[] }[] = [
     ],
   },
   { name: '경로', tools: ['pen', 'pencil'] },
-  { name: '텍스트와 수식', tools: ['text', 'formula', 'textBox', 'callout'] },
+  { name: '텍스트와 수식', tools: ['text', 'verticalText', 'formula', 'textBox', 'callout'] },
   { name: '그래프', tools: ['plotAxes', 'plotColumns', 'plotPlane', 'plotFrame', 'slope'] },
   { name: '순서도', tools: ['flowBox', 'flowDecision', 'flowOval', 'flowStart', 'flowText'] },
   { name: '회로', tools: ['wire'] },
@@ -149,6 +159,7 @@ export const defaults = {
   ...chartDefaults,
   ...columnDefaults,
   columnMaximum: 100,
+  verticalParens: false,
   stroke: '#222222',
   strokeWidth: 1.35,
   fill: '#d9d9d9',
@@ -167,7 +178,7 @@ export const defaults = {
 export type DrawingStyle = typeof defaults
 export const shapeTool = (s: string): s is ShapeTool => ['ellipse', 'triangle', 'polygon', 'star'].includes(s)
 export const writingTool = (t: string) =>
-  flowTool(t) || ['text', 'formula', 'textBox', 'callout', 'leader'].includes(t)
+  flowTool(t) || ['text', 'verticalText', 'formula', 'textBox', 'callout', 'leader'].includes(t)
 export const connectorTool = (t: string) =>
   ['arrow', 'doubleArrow', 'curveArrow', 'dashedLine', 'spring', 'waveLine'].includes(t)
 export const painted = (t: string) =>
@@ -222,6 +233,7 @@ export function makeDrawing(
   shift: boolean,
   alt: boolean,
 ): FigureMark {
+  if (tool === 'verticalText') return verticalDraft(x, y, style.fontSize, dy, style.verticalParens, style.stroke)
   if (tool === 'slope') return draftIncline(x, y, dx, dy, style.fontSize, style.strokeWidth)
   if (tool === 'plotColumns')
     return draftColumns(

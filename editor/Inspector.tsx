@@ -1,3 +1,5 @@
+import { VerticalControls } from './VerticalControls'
+import type { VerticalTextMark } from '../src/types'
 import { ColumnControls } from './ColumnControls'
 import type { ColumnChartMark } from '../src/column-types'
 import { InclineControls } from './InclineControls'
@@ -533,6 +535,7 @@ function Controls({
     Object.keys(o)
       .filter((k) => !exclude.includes(k))
       .map((k) => field([...prefix, k]))
+  if (m.type==='verticalText')return <VerticalControls mark={m as VerticalTextMark} {...{base,update,dataTab,focusPart,selectPart}}/>
   if (m.type === 'molecule')
     return <MoleculeControls mark={m as MoleculeMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'electronShell')

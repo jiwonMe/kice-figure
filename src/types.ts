@@ -307,7 +307,7 @@ export interface VerticalTextMark extends NamedMark {
   text: string;
   x: PagePosition;
   y: PagePosition;
-  font?: string; fontSize?: number; lineHeight?: number; wordGap?: number;
+  font?: string; fill?: string; fontSize?: number; lineHeight?: number; wordGap?: number;
   /** Keep selected words horizontal within the vertical column. */
   keepTogether?: string[];
   /** Enclose the vertical column in rotated opening and closing parentheses. */

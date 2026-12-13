@@ -19668,6 +19668,10 @@
               "type": "number",
               "minimum": 0
             },
+            "paddingX": {
+              "type": "number",
+              "minimum": 0
+            },
             "width": {
               "type": "number",
               "exclusiveMinimum": 0
@@ -75734,6 +75738,10 @@
           ]
         },
         "font": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "fill": {
           "type": "string",
           "pattern": "\\S"
         },

@@ -1,3 +1,4 @@
+import { verticalRows } from '../src/vertical-text'
 import { columnChart } from '../src/column'
 import { inclineTrack } from '../src/incline'
 import { signalPlot } from '../src/signal'
@@ -53,7 +54,15 @@ function PreviewStroke({ mark }: { mark: RecordNode }) {
 export function DrawingPreview({ mark, z }: { mark: FigureMark; z: number }) {
   return (
     <g className="drawing-preview" transform={'scale(' + z + ')'} opacity={0.84}>
-      {mark.type === 'signalPlot' || mark.type === 'columnChart' || mark.type === 'inclineTrack' ? (
+      {mark.type === 'verticalText' ? (
+        <g transform={'translate(' + mark.x + ' ' + mark.y + ')'} fill={mark.fill ?? '#222'} textAnchor="middle">
+          {verticalRows(mark).rows.map((r, i) => (
+            <text key={i} fontSize={r.size} y={r.offset}>
+              {r.text}
+            </text>
+          ))}
+        </g>
+      ) : mark.type === 'signalPlot' || mark.type === 'columnChart' || mark.type === 'inclineTrack' ? (
         <g transform={'translate(' + mark.x + ' ' + mark.y + ')'}>
           {(mark.type === 'signalPlot'
             ? signalPlot(mark)

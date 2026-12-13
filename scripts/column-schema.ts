@@ -29,6 +29,7 @@ const legend = object(
     rowHeight: positive,
     gap: zero,
     padding: zero,
+    paddingX: zero,
     width: positive,
     corner: zero,
     frame: flag,

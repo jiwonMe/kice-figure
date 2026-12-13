@@ -288,7 +288,8 @@ export function ColumnControls(props: ScienceProps<Chart>) {
               {num(['legend', 'swatchWidth'], '표본 너비', legend.w, 0.1, 200)}
               {num(['legend', 'swatchHeight'], '표본 높이', legend.h, 0.1, 200)}
               {num(['legend', 'rowHeight'], '행 높이', legend.space, 0.1, 200)}
-              {num(['legend', 'padding'], '안쪽 여백', legend.pad, 0, 200)}
+              {num(['legend', 'padding'], '세로 여백', legend.pad, 0, 200)}
+              {num(['legend', 'paddingX'], '가로 여백', legend.padX, 0, 200)}
               {num(['legend', 'gap'], '글자 간격', fs * 0.36, 0, 200)}
               {toggle(['legend', 'frame'], '테두리 표시', true)}
               {m.legend?.frame !== false && (

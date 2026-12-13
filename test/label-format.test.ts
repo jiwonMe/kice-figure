@@ -21,3 +21,24 @@ test("fraction placeholders and a/b conversion use textarea offsets", () => {
   assert.equal(formatSelection("1/10", {start: 0, end: 4}, "fraction").value, "\\frac{1}{10}");
   assert.equal(nextOperand("hello", {start: 1, end: 3}), undefined);
 });
+
+test("a braced script can be pasted, edited and typeset inside either operand", async () => {
+  const raw = "v_{A}/10^{−3}";
+  const q = formatSelection(raw, {start: 0, end: raw.length}, "fraction");
+  assert.equal(q.value, "\\frac{v_{A}}{10^{−3}}");
+  const to = nextOperand(q.value, {start: 7, end: 11})!;
+  assert.equal(q.value.slice(to.start, to.end), "10^{−3}");
+  const back = nextOperand(q.value, to, true)!;
+  assert.equal(q.value.slice(back.start, back.end), "v_{A}");
+  const {DiagramPainter} = await import("../src/diagram.js");
+  const {diagramText} = await import("../src/diagram-text.js");
+  const p = new DiagramPainter(1);
+  diagramText(p, 72, 60, q.value, 18);
+  assert.equal(p.marks.filter((m) => m.type === "text").length, 2);
+  assert.equal(p.marks.filter((m) => m.type === "path").length, 1);
+  assert(!JSON.stringify(p.marks).includes("frac"));
+  const many = new DiagramPainter(1);
+  diagramText(many, 40, 50, q.value + " + \\frac{*E*_a}{*Z*^{∗}}", 18);
+  assert.equal(many.marks.filter((m) => m.type === "path").length, 2);
+  assert(!JSON.stringify(many.marks).includes("frac"));
+});
