@@ -74,6 +74,7 @@ export type StageMemory = {
 }
 interface StageProps {
   memory: StageMemory
+  saveView: () => void
   fitPage: FitPage
   reference?: Reference
   assistant: () => void
@@ -114,6 +115,7 @@ type Gesture = {
 }
 export function Stage({
   memory,
+  saveView,
   fitPage,
   reference,
   traceBlank,
@@ -161,7 +163,8 @@ export function Stage({
     [pan, move] = useState(memory.pan ?? { x: 0, y: 0 })
   useLayoutEffect(() => {
     Object.assign(memory, { zoom, pan, grid, rulers })
-  }, [memory, zoom, pan, grid, rulers])
+    saveView()
+  }, [memory, zoom, pan, grid, rulers, saveView])
   const [resizeDraft, showResize] = useState<LayerBox>()
   const [measure, measureEdges] = useState(false)
   const [readout, setReadout] = useState<DragReadout>()

@@ -6,6 +6,13 @@ export type ViewSettings = Pick<StageMemory, 'grid' | 'zoom' | 'pan' | 'rulers'>
 export type RememberedFile = { id: string; view: ViewSettings }
 export type SavedTabs = { files: RememberedFile[]; active: string }
 const key = 'kice-figure.tab-set.v1'
+export function readView(value: unknown): ViewSettings {
+  const { zoom, pan, grid, rulers } = (value ?? {}) as Partial<ViewSettings>
+  const view: ViewSettings = { grid: grid === true, rulers: readRulers(rulers) }
+  if (typeof zoom === 'number' && Number.isFinite(zoom) && zoom >= 0.05 && zoom <= 10) view.zoom = zoom
+  if (pan && Number.isFinite(pan.x) && Number.isFinite(pan.y)) view.pan = { x: pan.x, y: pan.y }
+  return view
+}
 // The tab set contains only local draft IDs and editor view settings.
 // Reopening reads current IndexedDB data, so it cannot overwrite a later edit.
 function read(): SavedTabs | undefined {
@@ -15,11 +22,7 @@ function read(): SavedTabs | undefined {
     const files: RememberedFile[] = []
     for (const f of saved.files) {
       if (typeof f?.id !== 'string' || files.some((t) => t.id === f.id)) continue
-      const { zoom, pan, grid } = f.view ?? {}
-      const view: ViewSettings = { grid: grid === true, rulers: readRulers(f.view?.rulers) }
-      if (Number.isFinite(zoom) && zoom >= 0.05 && zoom <= 10) view.zoom = zoom
-      if (Number.isFinite(pan?.x) && Number.isFinite(pan?.y)) view.pan = { x: pan.x, y: pan.y }
-      files.push({ id: f.id, view })
+      files.push({ id: f.id, view: readView(f.view) })
     }
     if (files.length) return { files, active: saved.active }
   } catch {

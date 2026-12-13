@@ -5,6 +5,8 @@ import type { Selection } from './selection'
 import type { EditorClipboard } from './useSelection'
 import type { Reference } from './Reference'
 import { useTabSet, type ViewSettings, type RememberedFile } from './tab-set'
+import { useWorkspaceSave } from './workspace-save'
+import { selectLayers } from '../src/layer-selection'
 import { loadDraft } from './local-drafts'
 import type { Draft, DraftStatus } from './local-drafts'
 import { draw, type Drawing } from './render'
@@ -13,7 +15,14 @@ import { caption, type Entry } from './Library'
 
 export type Frame = Selection & { doc: Document; drawing: Drawing; hidden: Set<string> }
 export const blank: Document = { figureVersion: 1, page: { width: 660, height: 353 }, marks: [] }
-type Seed = { title: string; frame: Frame; reference?: Reference; resume?: Draft; view?: ViewSettings }
+type Seed = {
+  empty?: boolean
+  title: string
+  frame: Frame
+  reference?: Reference
+  resume?: Draft
+  view?: ViewSettings
+}
 export type FileControl = {
   rename: (v: string) => void
   exportJSON: () => void
@@ -30,6 +39,7 @@ export type FileInfo = {
   title: string
   display: string
   current?: string
+  savedAt?: number
   status: DraftStatus
   pristine: boolean
   ai?: 'running' | 'ready'
@@ -43,6 +53,7 @@ export type FileTab = FileInfo & {
 type Deck = { open: FileTab[]; closed: FileTab[]; active: string }
 type Action =
   | { type: 'activate' | 'restore'; id: string }
+  | { type: 'startup'; tabs: FileTab[]; active: string }
   | { type: 'restoreSet'; tabs: FileTab[]; current: string }
   | { type: 'move'; id: string; to: number }
   | { type: 'close'; ids: string[]; fallback?: FileTab }
@@ -67,6 +78,8 @@ function reduce(deck: Deck, action: Action): Deck {
       if (!tab) return deck
       return { active: tab.id, open: [...open, tab], closed: closed.filter((t) => t !== tab) }
     }
+    case 'startup':
+      return open.length ? deck : { open: action.tabs, active: action.active, closed: [] }
     case 'restoreSet': {
       const restored = action.tabs.map((item) => open.find((t) => t.current === item.current) ?? item)
       const inSet = (t: FileTab) => restored.some((r) => r.current === t.current)
@@ -152,10 +165,16 @@ async function prepare(
 ) {
   const doc = assertFigureSchema(await content),
     drawing = await draw(doc)
+  if (reference?.keep && reference.local instanceof Blob && !reference.src)
+    reference = { ...reference, src: URL.createObjectURL(reference.local) }
   const id = initialLayer(doc.marks ?? [], preferred)
   return makeTab({ title, frame: { doc, drawing, id, hidden: new Set(resume?.hidden) }, reference, resume })
 }
-const emptyTab = () => prepare('새 아트보드', Promise.resolve(blank))
+async function emptyTab(name = '새 아트보드') {
+  const tab = await prepare(name, Promise.resolve(blank))
+  tab.seed.empty = true
+  return tab
+}
 const raf = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
 export type DocumentWorkspace = ReturnType<typeof useDocuments>
 export function useDocuments() {
@@ -164,6 +183,7 @@ export function useDocuments() {
   const [error, warn] = useState('')
   const [pending, work] = useState(0)
   const tabSet = useTabSet()
+  const autosave = useWorkspaceSave(deck)
   const clipboard = useRef<EditorClipboard | undefined>(undefined)
   const closing = useRef(false)
   const current = deck.open.find((t) => t.id === deck.active)
@@ -183,11 +203,42 @@ export function useDocuments() {
       .catch(() => {
         if (live) warn('기출 목록을 불러올 수 없습니다.')
       })
-    emptyTab()
-      .then((tab) => {
-        if (live) dispatch({ type: 'insert', tabs: [{ ...tab, starter: true }] })
-      })
-      .catch((e) => warn(String(e)))
+    async function start() {
+      const saved = autosave.saved
+      const tabs: FileTab[] = []
+      let active = ''
+      if (saved) {
+        for (const [i, item] of saved.files.entries()) {
+          if (!live) return
+          try {
+            const draft = item.draft ? await loadDraft(item.draft) : undefined
+            const tab = draft
+              ? await prepare(draft.title, Promise.resolve(draft.doc), draft.reference, draft)
+              : await emptyTab(item.blank)
+            tab.seed.view = item.view
+            const frame = tab.seed.frame
+            const ids = selectLayers(frame.doc, item.layers)
+            frame.id = ids.at(-1) ?? ''
+            if (ids.length > 1) frame.layers = ids
+            if (!draft && saved.files.length === 1) tab.starter = true
+            tabs.push(tab)
+            if (i === saved.active) active = tab.id
+          } catch {
+            /* Missing or outdated drafts need not block the other files. */
+          }
+        }
+        if (!live) return
+        const omitted = saved.files.length - tabs.length
+        if (omitted)
+          warn('이전 작업 중 ' + omitted + '개를 복원할 수 없습니다. 최근 문서에서 저장 상태를 확인하세요.')
+        if (tabs.some((t) => t.current) || tabs.length > 1) autosave.announce(tabs.length)
+      }
+      if (!tabs.length) tabs.push({ ...(await emptyTab()), starter: true })
+      if (live) dispatch({ type: 'startup', tabs, active: active || tabs[0].id })
+    }
+    void start().catch((e) => {
+      if (live) warn(String(e))
+    })
     return () => {
       live = false
     }
@@ -368,6 +419,7 @@ export function useDocuments() {
     forget,
     clipboard,
     tabSet,
+    autosave,
     saveSet,
     openSet,
     report,

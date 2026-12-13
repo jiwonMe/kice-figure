@@ -261,3 +261,55 @@
 .tab-saved svg {
   color: #74d19b;
 }
+
+.document-tabs .workspace-save {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 26px;
+  border-radius: 6px;
+  padding: 0 8px;
+  margin: 0 7px;
+  color: #b4b4b7;
+  font-size: 11px;
+}
+.document-tabs .workspace-save svg:last-child {
+  width: 11px;
+}
+.workspace-save[data-alert='true'] {
+  color: #ffb39b;
+}
+.workspace-save:is(:hover, [data-state='open']) {
+  background: #ffffff12;
+}
+.workspace-save-menu {
+  max-width: min(304px, 95vw);
+  min-width: 242px;
+}
+.workspace-save-menu p {
+  padding: 2px 10px 9px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #b5b5ba;
+  word-break: keep-all;
+}
+.workspace-save-menu [data-slot='dropdown-menu-label'] {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.workspace-save-menu [data-slot='dropdown-menu-checkbox-item'] {
+  font-size: 12px;
+  min-height: 32px;
+}
+@media (max-width: 759px) {
+  .document-tabs .workspace-save {
+    margin: 0 5px 0 0;
+    padding: 0 7px;
+  }
+  .workspace-save span,
+  .workspace-save svg:last-child {
+    display: none;
+  }
+}

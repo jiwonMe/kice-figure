@@ -301,7 +301,7 @@ export function RecentDocuments({
           ))}
         </div>
         <footer>
-          <Save /> 저장할 때 로컬 참조 이미지는 제외됩니다.
+          <Save /> 직접 올린 원본은 ‘원본도 저장’을 켠 도판에만 보관합니다.
         </footer>
       </DialogContent>
     </Dialog>

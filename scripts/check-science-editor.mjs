@@ -2,6 +2,7 @@ import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import path from "node:path";
 import fs from "node:fs";
+import autosave from "./editor-cases/autosave.mjs";
 import assistant from "./editor-cases/assistant.mjs";
 import fromBlank from "./editor-cases/from-blank.mjs";
 import workspace from "./editor-cases/workspace.mjs";
@@ -16,6 +17,7 @@ import charts from "./editor-cases/charts.mjs";
 const tests = {
   ...workspace,
   ...assistant,
+  ...autosave,
   ...fromBlank,
   ...selection,
   ...charts,
@@ -102,7 +104,8 @@ async function check(name) {
   };
 
   const fresh = async () => {
-    await page.reload();
+    // These independent drawing exercises start on a new artboard. Reload now restores the workspace.
+    await page.goto(new URL("/?new", page.url()).href);
     await page.locator(".insert-trigger").waitFor();
   };
   const get = async () => (await json()).marks[0];

@@ -65,6 +65,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const drafts = useLocalDrafts(state, file, reference)
   useLayoutEffect(() => {
     drafts.start(seed.frame, seed.title, seed.reference, seed.resume)
+    if (!seed.empty && !seed.resume) void drafts.save()
   }, [seed])
   const [recents, showRecent] = useState<Promise<void>>()
   const recent = () => showRecent(desk.ready())
@@ -596,11 +597,12 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       title: file,
       display,
       status: drafts.status,
+      savedAt: drafts.savedAt,
       current: drafts.current,
       pristine,
       ai: ai.tracking,
     })
-  }, [tab.id, file, display, drafts.status, drafts.current, pristine, ai.tracking])
+  }, [tab.id, file, display, drafts.status, drafts.savedAt, drafts.current, pristine, ai.tracking])
   useImperativeHandle(tab.control, () => ({
     rename: name,
     exportJSON: saveJSON,
@@ -625,6 +627,9 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     library: () => browse('open'),
     forget: drafts.forget,
   }))
+  useLayoutEffect(() => {
+    if (active) desk.autosave.changed()
+  }, [active, state.id, state.layers, desk.autosave.changed])
   useEffect(() => {
     if (!active) {
       merge.current.key = ''
@@ -758,6 +763,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
             >
               <Stage
                 memory={memory}
+                saveView={desk.autosave.changed}
                 fitPage={fitContent}
                 reference={reference}
                 traceBlank={() => browse('blank')}

@@ -60,8 +60,9 @@ type Session = {
   failed?: boolean
 }
 
-function librarySource(ref?: Reference) {
-  // A user-supplied tracing image is intentionally confined to this tab.
+function savedSource(ref?: Reference) {
+  // Local reference bytes stay transient until the owner explicitly opts in.
+  if (ref?.keep && ref.local) return ref
   return ref && /^\/library\/[\w.-]+\.png$/.test(ref.src) ? ref : undefined
 }
 function writeDraft(session: Session, content: Content, title: string, ref?: Reference) {
@@ -71,7 +72,8 @@ function writeDraft(session: Session, content: Content, title: string, ref?: Ref
     const src = hidden.size || drawing.positions?.size ? exportSVG(drawing, hidden) : drawing.svg
     thumbnail = new Blob([src], { type: 'image/svg+xml' })
   }
-  const body = { doc, hidden: Array.from(hidden), reference: librarySource(ref) }
+  const kept = savedSource(ref)
+  const body = { doc, hidden: Array.from(hidden), reference: kept?.local ? { ...kept, src: '' } : kept }
   return transaction<Entry>(true, (index, figures, done) => {
     const request = index.get(session.id)
     request.onsuccess = () => {
@@ -97,6 +99,7 @@ function writeDraft(session: Session, content: Content, title: string, ref?: Ref
 export function useLocalDrafts(content: Content | undefined, title: string, ref: Reference | undefined) {
   const session = useRef<Session | undefined>(undefined)
   const [status, show] = useState<DraftStatus>('empty')
+  const [savedAt, stamp] = useState<number>()
   const [current, identify] = useState<string>()
   function start(frame: Content, name: string, source?: Reference, resume?: Draft) {
     session.current = {
@@ -109,8 +112,9 @@ export function useLocalDrafts(content: Content | undefined, title: string, ref:
       pending: Promise.resolve(),
       sequence: 0,
     }
-    show(resume ? 'saved' : 'empty')
+    show(resume?.fork ? 'fork' : resume ? 'saved' : 'empty')
     identify(resume?.id)
+    stamp(resume?.timestamp)
   }
   function save() {
     const s = session.current
@@ -131,6 +135,7 @@ export function useLocalDrafts(content: Content | undefined, title: string, ref:
         s.failed = false
         if (session.current === s && s.sequence === n) {
           identify(meta.id)
+          stamp(meta.timestamp)
           show(meta.fork ? 'fork' : 'saved')
         }
       } catch {
@@ -149,7 +154,7 @@ export function useLocalDrafts(content: Content | undefined, title: string, ref:
       s.last.doc !== content.doc ||
       s.last.hidden !== content.hidden ||
       s.title !== title ||
-      ((s.revision || s.sequence) && librarySource(s.ref) !== librarySource(ref))
+      savedSource(s.ref) !== savedSource(ref)
     )
       void save()
   }, [content?.doc, content?.hidden, title, ref])
@@ -171,7 +176,7 @@ export function useLocalDrafts(content: Content | undefined, title: string, ref:
       s.last.doc !== content.doc ||
       s.last.hidden !== content.hidden ||
       s.title !== title ||
-      librarySource(s.ref) !== librarySource(ref)
+      savedSource(s.ref) !== savedSource(ref)
     )
       await save()
     await s.pending
@@ -186,6 +191,7 @@ export function useLocalDrafts(content: Content | undefined, title: string, ref:
   return {
     start,
     current,
+    savedAt,
     persist,
     status,
     save,

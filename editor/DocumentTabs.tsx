@@ -26,6 +26,8 @@ import {
   Plus,
   RotateCcw,
   SaveAll,
+  HardDrive,
+  Save,
   PanelsTopLeft,
   Upload,
   X,
@@ -34,6 +36,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuCheckboxItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuShortcut,
@@ -48,6 +51,113 @@ const mime = 'application/x-figure-tab'
 type Menu = { id: string; x: number; y: number }
 const label = (tab: FileTab, index: number) =>
   tab.display + (tab.display !== tab.title ? '\n' + tab.title : '') + (index < 9 ? '\nAlt+' + (index + 1) : '')
+function LocalStatus({ desk }: { desk: DocumentWorkspace }) {
+  const {
+    autosave,
+    current,
+    deck: { open },
+  } = desk
+  const failed = open.find((t) => t.status === 'failure'),
+    writing = open.some((t) => t.status === 'writing')
+  const fork = current?.status === 'fork'
+  const missing = autosave.problem
+  const recent = current?.savedAt
+    ? new Date(current.savedAt).toLocaleTimeString('ko-KR', {
+        hour: 'numeric',
+        minute: '2-digit',
+        second: '2-digit',
+      })
+    : ''
+  const Icon =
+    failed || missing
+      ? CircleAlert
+      : writing
+        ? LoaderCircle
+        : fork
+          ? CopyPlus
+          : current?.current
+            ? Check
+            : HardDrive
+  const text = failed
+    ? '저장 실패'
+    : missing
+      ? '탭 복원 확인'
+      : writing
+        ? '저장 중'
+        : fork
+          ? '사본 저장됨'
+          : autosave.restored
+            ? '탭 ' + autosave.restored + '개 복원됨'
+            : current?.current
+              ? '자동 저장됨'
+              : '자동 저장'
+  const caption = failed
+    ? '이 파일을 닫기 전에 저장을 다시 시도하거나 JSON을 내려받으세요.'
+    : missing
+      ? '도판과 별개로 열린 탭 구성을 기록할 수 없습니다. 브라우저의 사이트 저장소 설정을 확인하세요.'
+      : writing
+        ? '변경 사항을 이 브라우저에 저장하고 있습니다.'
+        : fork
+          ? '다른 창에서 먼저 편집해 별도의 사본으로 보관했습니다.'
+          : current?.current
+            ? '이 브라우저에 저장됨' + (recent ? ' · ' + recent : '')
+            : '도판을 수정하면 이 브라우저에 저장합니다.'
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        className="workspace-save"
+        aria-label="자동 저장 상태"
+        data-alert={!!failed || missing}
+        title={caption}
+      >
+        <Icon className={writing && !failed ? 'tab-spin' : ''} />
+        <span role="status">{text}</span>
+        <ChevronDown />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="studio-menu workspace-save-menu" aria-label="자동 저장">
+        <DropdownMenuLabel>
+          <HardDrive />
+          브라우저 자동 저장
+        </DropdownMenuLabel>
+        <p>{caption}</p>
+        {failed && (
+          <DropdownMenuItem onSelect={() => desk.activate(failed.id)}>
+            <CircleAlert />
+            저장 실패한 탭으로 이동
+          </DropdownMenuItem>
+        )}
+        <DropdownMenuItem
+          disabled={writing || !current}
+          onSelect={() => {
+            void current?.control.current?.persist().then(() => autosave.flush())
+          }}
+        >
+          <Save />
+          지금 저장
+          <DropdownMenuShortcut>
+            {/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘S' : 'Ctrl S'}
+          </DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => current?.control.current?.recent()}>
+          <History />
+          최근 문서 열기
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuCheckboxItem checked={autosave.reopen} onCheckedChange={(v) => autosave.toggle(v === true)}>
+          시작할 때 이전 탭 복원
+        </DropdownMenuCheckboxItem>
+        <p>
+          탭 순서와 확대 위치, 안내선도 함께 기억합니다. 브라우저 데이터를 지우면 사라지므로 중요한 도판은 파일로
+          보관하세요.
+        </p>
+        <DropdownMenuItem onSelect={() => current?.control.current?.exportJSON()}>
+          <FileDown />
+          JSON 파일로 내보내기
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
 export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
   const {
     deck: { open, active, closed },
@@ -390,6 +500,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
         }}
         onDrop={dropped}
       />
+      <LocalStatus desk={desk} />
       {!!desk.tabSet.success && (
         <div className="tab-saved" role="status" key={desk.tabSet.success}>
           <Check />이 브라우저에 탭 {desk.tabSet.saved?.files.length}개를 저장했습니다.

@@ -136,6 +136,11 @@
   background: #ffffff10;
   color: white;
 }
+.reference-tools .keep-original {white-space:nowrap;flex:none}
+.reference-tools .keep-original[aria-pressed=true]{color:#97d4ff;background:#0d99ff24}
+@container workspace (width < 590px) {
+ .reference-tools .keep-original span {display:none}
+}
 .reference-tools label {
   font-variant-numeric: tabular-nums;
   padding: 0 6px;

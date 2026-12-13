@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Columns2, Eye, EyeOff, Image, Images, Layers2, Maximize, Minus, Plus, X } from 'lucide-react'
+import { HardDrive, Columns2, Eye, EyeOff, Image, Images, Layers2, Maximize, Minus, Plus, X } from 'lucide-react'
 import './reference.css'
 
 export type ReferenceImage = {
+  local?: Blob
+  keep?: boolean
   caption?: string
   name: string
   src: string
@@ -29,7 +31,13 @@ export async function readReference(file: File): Promise<ReferenceImage> {
     const image = new window.Image()
     image.src = src
     await image.decode()
-    return { name: file.name.replace(/\.[^.]+$/, ''), src, width: image.naturalWidth, height: image.naturalHeight }
+    return {
+      local: file.slice(0, file.size, file.type),
+      name: file.name.replace(/\.[^.]+$/, ''),
+      src,
+      width: image.naturalWidth,
+      height: image.naturalHeight,
+    }
   } catch {
     URL.revokeObjectURL(src)
     throw new Error('이미지를 열 수 없습니다.')
@@ -106,6 +114,18 @@ export function CanvasSpace({
           >
             {r.hidden ? <EyeOff /> : <Eye />}
           </button>
+          {r.local && (
+            <button
+              className="keep-original"
+              aria-label="원본 이미지도 브라우저에 저장"
+              aria-pressed={!!r.keep}
+              title={r.keep ? '원본 이미지 자동 저장 끄기' : '이 원본 이미지도 브라우저에 자동 저장'}
+              onClick={() => patch({ keep: !r.keep })}
+            >
+              <HardDrive />
+              <span>{r.keep ? '원본 포함' : '원본도 저장'}</span>
+            </button>
+          )}
           <button title="원본 닫기" aria-label="원본 닫기" onClick={() => change()}>
             <X />
           </button>
