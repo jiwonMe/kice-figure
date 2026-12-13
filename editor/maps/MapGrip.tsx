@@ -1,4 +1,4 @@
-import { LeaderGrip } from './RegionLeaders'
+import { LeaderGrip, LeaderTip } from './RegionLeaders'
 import { ConnectionGrip } from '../diagrams/CardGrip'
 import type { MapGripShape } from './map-handles'
 import { NodeGrip, TrackGrip } from '../canvas/GripPrimitives'
@@ -46,6 +46,8 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
         </>
       )
     }
+    case 'leaderTip':
+      return <LeaderTip />
     case 'leaderJoint':
       return <LeaderGrip angle={s.angle} fork={s.fork} />
     case 'cardDock':

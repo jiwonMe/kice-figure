@@ -22,6 +22,8 @@ export interface MapRegion {
   leaderStyle?: "straight" | "elbow" | "fork";
   leaderRun?: number;
   leaderCount?: number;
+  /** Optional fractional coordinates in each visible part, largest first. Null selects the interior automatically. */
+  leaderTips?: ({x: number; y: number} | null)[];
   /** A fork whose joint, rather than a caption, is the common endpoint. */
   leaderOnly?: boolean;
   /** Connect beside a specific line of a multiline label, counted from 1. */

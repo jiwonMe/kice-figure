@@ -1,5 +1,5 @@
 import {bareLeader} from "./map-leader.js";
-import {divisionBounds, worldRows, updateWorldRows} from "./division-index.js";
+import {divisionKey, newDivisions, divisionBounds, worldRows, updateWorldRows} from "./division-index.js";
 import {geoBounds} from "d3-geo";
 import {locationAt, radial, clipRadius} from "./world-projection.js";
 import {koreaLayout, type KoreaMapMark} from "./korea-map.js";
@@ -150,7 +150,7 @@ export function changeProjection(m: WorldMapMark, projection: NonNullable<WorldM
   return {...next, equator: projected ? m.height / 2 - projected[1] : m.equator};
 }
 export function resetWorld(m: WorldMapMark): WorldMapMark {
-  if (m.divisions) return focusDivisions(m, m.divisions.country);
+  if (m.divisions) return focusDivisions(m, divisionKey(m.divisions));
   if (m.include?.length) return frameCountries(m, m.include);
   if (!radial(m)) return fitWorld({...m, offsetX: undefined}, "세계 · 태평양 중심");
   const factor =
@@ -208,11 +208,11 @@ export function fitWorld(m: WorldMapMark, name: string): WorldMapMark {
 }
 export const greatLakes = ["슈피리어호", "미시간호", "휴런호", "이리호", "온타리오호", "세인트클레어호"];
 export function focusDivisions(m: WorldMapMark, country: string) {
-  const divisions = m.divisions?.country === country ? m.divisions : {country};
+  const divisions = m.divisions && divisionKey(m.divisions) === country ? m.divisions : newDivisions(country);
   return fitBounds({...m, divisions}, divisionBounds(country)!);
 }
 export function frameCountries(m: WorldMapMark, ids: string[]): WorldMapMark {
-  const bounds = m.divisions ? divisionBounds(m.divisions.country, ids) : countryExtent(ids);
+  const bounds = m.divisions ? divisionBounds(divisionKey(m.divisions), ids) : countryExtent(ids);
   if (!bounds) return m;
   return fitBounds(m, bounds);
 }

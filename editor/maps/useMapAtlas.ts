@@ -1,3 +1,4 @@
+import { divisionKey } from '../../src/maps/division-index'
 import { useEffect, useState } from 'react'
 import type { MapMark } from './map-preview'
 import { atlasReady } from './atlas'
@@ -7,7 +8,7 @@ import { loadDivisions } from './division-store'
 // The map dialog can open before the stage finishes rendering an imported
 // file. Keep the land editable and block save until the preview is complete.
 export function useMapAtlas(m: MapMark) {
-  const country = m.type === 'worldMap' ? m.divisions?.country : undefined
+  const country = m.type === 'worldMap' && m.divisions ? divisionKey(m.divisions) : undefined
   const [message, setMessage] = useState('')
   const [attempt, retry] = useState(0)
   const [, refresh] = useState(0)
@@ -32,7 +33,7 @@ export function useMapAtlas(m: MapMark) {
   return {
     ready,
     error: !ready && !!message,
-    notice: ready ? '' : message || (country ? '주·도 경계를 불러오는 중…' : '하천 경계를 불러오는 중…'),
+    notice: ready ? '' : message || (country ? '지역 경계를 불러오는 중…' : '하천 경계를 불러오는 중…'),
     retry: () => retry((x) => x + 1),
   }
 }

@@ -30,7 +30,7 @@ export function worldTerms(m: WorldMapMark) {
   }
   return [...words].join(" ");
 }
-const trip = /(?:항로|항공로|여행|경유|이동경로|이동로|지나|거쳐|거치는|대권|최단항로|노선|경로|이어[주줘]|연결|→|->)/;
+const trip = /(?:항로|항공로|여행|경유|이동경로|이동로|지나|거쳐|거치는|대권(?!역)|최단항로|노선|경로|이어[주줘]|연결|→|->)/;
 export function worldIntent(text: string) {
   const compact = text.replace(/\s/g, "");
   const journey = trip.test(compact);

@@ -4,7 +4,19 @@ import type { ExamPaperMark as Paper } from '../../src/diagrams/exam-paper-types
 import { round, type Path } from '../model'
 import type { Handle } from '../canvas/gizmo'
 
-type Part = 'body' | 'edge' | 'fold' | 'clip' | 'pull' | 'rings' | 'space' | 'stack' | 'board' | 'title' | 'rules'
+type Part =
+  | 'body'
+  | 'edge'
+  | 'fold'
+  | 'clip'
+  | 'pull'
+  | 'rings'
+  | 'inset'
+  | 'space'
+  | 'stack'
+  | 'board'
+  | 'title'
+  | 'rules'
 export type PaperGripShape = {
   kind: 'paperGrip'
   part: Part
@@ -105,6 +117,28 @@ export function examPaperHandles(m: Paper, base: Path): Handle[] {
         angle,
       )
     } else {
+      if (q.rings > 2 && (q.rings > 3 || q.spacing > q.diameter))
+        add(
+          'inset',
+          xy(q.across - q.inset, q.diameter * 0.52),
+          '제본 양끝 여백',
+          q.vertical ? 'ns-resize' : 'ew-resize',
+          '마지막 고리를 끌어 양끝 여백 조절 · Alt 자동',
+          pixels(q.inset),
+          (dx, dy, _shift, _fine, alt) => [
+            [
+              base,
+              {
+                ...m,
+                ringInset: alt
+                  ? undefined
+                  : round(limit(q.inset - (q.vertical ? dy : dx), q.corner, q.across * 0.46)),
+              },
+            ],
+          ],
+          undefined,
+          angle,
+        )
       add(
         'space',
         xy(q.inset + q.spacing, q.diameter * 0.52),

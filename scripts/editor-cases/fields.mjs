@@ -24,6 +24,11 @@ export default {
     const wired = await get();
     assert.equal(wired.binding, "wire");
     assert.ok(wired.rings >= 2);
+    await drag(h("제본 양끝 여백"), -14, 0);
+    const inset = await get();
+    assert.ok(inset.ringInset > wired.size * 0.92);
+    assert.equal(inset.size, wired.size);
+    assert.equal(inset.rings, wired.rings);
     await button("종이 안쪽 격자").click();
     await drag(h("종이 줄 간격"), 0, 14);
     assert.ok((await get()).pitch > 24);

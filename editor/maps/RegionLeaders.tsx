@@ -29,7 +29,7 @@ export function setLeader(s: Studio, mode: Mode) {
       if (mode === 'fork') {
         const path = s.paths.find((p) => p.id === id)?.d
         if (path) {
-          const targets = landings(path).slice(0, row.leaderCount ?? 2)
+          const targets = landings(path, row.leaderTips).slice(0, row.leaderCount ?? 2)
           if (targets.length > 1) {
             const meanY = targets.reduce((total, c) => total + c.y, 0) / targets.length
             const a = Math.min(...targets.map((t) => t.x))
@@ -160,8 +160,16 @@ export function RegionLeaders({ s }: { s: Studio }) {
               </option>
             ))}
           </select>
-          <small>{count < 2 ? '도곽 안에 한 곳만 보입니다.' : '떨어진 구역을 함께 가리킵니다.'}</small>
+          <small>{count < 2 ? '도곽 안에 한 곳만 보입니다.' : '끝점을 끌어 구역 안에서 이동합니다.'}</small>
         </div>
+      )}
+      {mode === 'fork' && ids.some((id) => s.byId.get(id)?.row.leaderTips?.some(Boolean)) && (
+        <button
+          className="ms-field"
+          onClick={() => s.change(changeLabels(m, ids, () => ({ leaderTips: undefined })))}
+        >
+          끝점 자동 배치
+        </button>
       )}
       {bareLeader(row) ? (
         <small>파란 연결점을 끌어 이동 · Shift 축 고정 · 더블클릭해 기호 추가</small>
@@ -172,6 +180,18 @@ export function RegionLeaders({ s }: { s: Studio }) {
   )
 }
 
+export function LeaderTip({ studio = false }: { studio?: boolean }) {
+  return (
+    <>
+      <circle className={studio ? undefined : 'handle-target'} r={8.5} fill="transparent" pointerEvents="all" />
+      <g pointerEvents="none" stroke="#0d99ff" strokeWidth={1.4} fill="white">
+        <circle r={4.3} />
+        <circle r={1.4} fill="#0d99ff" stroke="none" />
+        <path d="M0 -6.7V-4.3M0 4.3V6.7M4.3 0H6.7M-4.3 0H-6.7" />
+      </g>
+    </>
+  )
+}
 export function LeaderGrip({
   angle = 0,
   studio = false,

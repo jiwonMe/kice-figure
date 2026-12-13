@@ -37,7 +37,11 @@ function local(el: SVGSVGElement, e: { clientX: number; clientY: number }) {
 }
 function hit(el: EventTarget | null): MapTarget {
   const item = el instanceof Element ? el.closest<SVGElement>('[data-ms]') : null
-  return { part: (item?.dataset.ms ?? 'background') as MapPart, id: item?.dataset.key ?? '' }
+  return {
+    part: (item?.dataset.ms ?? 'background') as MapPart,
+    id: item?.dataset.key ?? '',
+    tip: item?.dataset.tip === undefined ? undefined : Number(item.dataset.tip),
+  }
 }
 export function MapCanvas({ s }: { s: Studio }) {
   const { m, mode } = s
@@ -138,7 +142,8 @@ export function MapCanvas({ s }: { s: Studio }) {
     e.preventDefault()
     e.currentTarget.focus({ preventScroll: true })
     const at = local(e.currentTarget, e)
-    const target = tool === 'hand' || e.button === 1 ? { part: 'pan' as const, id: '' } : hit(e.target)
+    const target: MapTarget = tool === 'hand' || e.button === 1 ? { part: 'pan' as const, id: '' } : hit(e.target)
+    if (target.part === 'leaderTip') target.shape = s.paths.find((p) => p.id === target.id)?.d
     const draggable = target.part !== 'background' && target.part !== 'region'
     const action = draggable
       ? 'move'
@@ -205,7 +210,10 @@ export function MapCanvas({ s }: { s: Studio }) {
     if (g.moved && g.action === 'move') {
       const map = dragMap(g.start, g.target, at, p, g.ids, e.shiftKey, e.altKey)
       const selected =
-        (part === 'point' || part === 'label' || part === 'leaderJoint') && !s.ids.includes(id) ? [id] : s.ids
+        (part === 'point' || part === 'label' || part === 'leaderJoint' || part === 'leaderTip') &&
+        !s.ids.includes(id)
+          ? [id]
+          : s.ids
       s.change(map, selected)
       s.feature('drag')
     } else if (g.moved && g.action === 'box') {
@@ -222,7 +230,13 @@ export function MapCanvas({ s }: { s: Studio }) {
         ry: mapRound(e.shiftKey ? rx : ry),
       })
     } else if (g.action === 'place') s.addPoint(at)
-    else if (part === 'region' || part === 'label' || part === 'point' || part === 'leaderJoint')
+    else if (
+      part === 'region' ||
+      part === 'label' ||
+      part === 'point' ||
+      part === 'leaderJoint' ||
+      part === 'leaderTip'
+    )
       s.pick(id, modifier(e))
     else if (part === 'bend' && m.type === 'worldMap') {
       const route = m.routes?.[Number(id)]
@@ -242,7 +256,13 @@ export function MapCanvas({ s }: { s: Studio }) {
       Math.abs(press.x - e.clientX) < 1.1 &&
       Math.abs(press.y - e.clientY) < 1.1
     const { part, id } = same ? press.target : hit(e.target)
-    if (part === 'point' || part === 'label' || part === 'region' || part === 'leaderJoint') {
+    if (
+      part === 'point' ||
+      part === 'label' ||
+      part === 'region' ||
+      part === 'leaderJoint' ||
+      part === 'leaderTip'
+    ) {
       if (!s.ids.includes(id)) s.select(modifier(e) ? union(s.ids, [id]) : [id])
     }
   }

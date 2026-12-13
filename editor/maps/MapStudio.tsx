@@ -17,6 +17,7 @@ import {
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
 import type { MapMark } from './map-preview'
 import { metric } from '../workspace/analytics'
+import { divisionKey, schemeName } from '../../src/maps/division-index'
 import { countries } from '../../src/maps/map-places'
 import { areaName } from '../../src/maps/korea-edit'
 import { MapSidebar } from './MapSidebar'
@@ -191,7 +192,9 @@ export default function MapStudio({ initial, creating, apply, close }: Props) {
               {m.type === 'koreaMap'
                 ? areaName(m)
                 : m.divisions
-                  ? countries.find((p) => p.id === m.divisions?.country)?.name + ' · 주·도'
+                  ? countries.find((p) => p.id === m.divisions?.country)?.name +
+                    ' · ' +
+                    schemeName(divisionKey(m.divisions))
                   : '세계 지도'}
             </span>
           </DialogTitle>
@@ -273,7 +276,13 @@ export default function MapStudio({ initial, creating, apply, close }: Props) {
               기호 확인 {warning}
             </button>
           )}
-          <span className="ms-meta">{map === 'korea' ? 'SGIS · 2025. 1. 1.' : 'Natural Earth · 1:1,000만'}</span>
+          <span className="ms-meta">
+            {map === 'korea'
+              ? 'SGIS · 2025. 1. 1.'
+              : m.type === 'worldMap' && m.divisions?.scheme === 'language'
+                ? 'Natural Earth · SIG-GR 2026 · CC BY 4.0'
+                : 'Natural Earth · 1:1,000만'}
+          </span>
           <button
             className="ms-panel-toggle"
             aria-pressed={s.panel === 'options'}

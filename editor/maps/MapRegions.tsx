@@ -63,7 +63,13 @@ export function MapRegions({ map, base, update, launch = true }: Props & { launc
   const regions = mapPlaces(map)
   const rows = rowsOf(map)
   const path = [...base, ...(korea ? ['regions'] : regionKey(map))]
-  const addLabel = korea ? '지역 추가' : map.divisions ? '주·도 추가' : '국가 추가'
+  const addLabel = korea
+    ? '지역 추가'
+    : map.divisions?.scheme
+      ? '권역 추가'
+      : map.divisions
+        ? '주·도 추가'
+        : '국가 추가'
   const classes = map.classes
   const [selected, select] = useState('')
   const visible = rows.filter((r) => regions.some((a) => a.id === r.id))

@@ -15,7 +15,7 @@ export function paperLayout(m: ExamPaperMark) {
     across * (binding === "board" ? 0.45 : 0.78),
   );
   const corner = Math.min(w / 2, h / 2, m.corner ?? 0);
-  const inset = Math.min(across * 0.46, Math.max(corner, size * 0.92));
+  const inset = Math.min(across * 0.46, Math.max(corner, m.ringInset ?? size * 0.92));
   const span = across - 2 * inset;
   const rings = m.rings ?? limit(Math.round(1 + span / (size * 0.94)), 2, 96);
   const spacing = span / (rings - 1);

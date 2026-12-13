@@ -69,9 +69,12 @@ export interface MapPin {
   /** An oriented region in paper units, anchored at the same geographic location. */
   area?: {rx: number; ry: number; angle?: number; edge?: (typeof areaEdges)[number]; underlay?: boolean};
 }
+export const divisionSchemes = ["language", "nations", "regions", "divisions"] as const;
 /** One country's first-order administrative units, each grounded in a shared arc atlas. */
 export interface MapDivisions extends MapLineStyle {
   country: string;
+  /** Optional named classification for this country. Omit for the native administrative level. */
+  scheme?: (typeof divisionSchemes)[number];
   regions?: MapRegion[];
   /** Merge adjacent fills or omit interior boundaries. */
   boundaries?: "all" | "contrast" | "none";

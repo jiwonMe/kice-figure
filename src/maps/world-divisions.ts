@@ -6,14 +6,22 @@ import {mapPath} from "./map-path.js";
 import {decodeLine} from "./atlas-code.js";
 import {mapProjection} from "./world-projection.js";
 import {divisionData} from "./division-store.js";
-import {divisionRows} from "./division-index.js";
+import {divisionKey, divisionRows} from "./division-index.js";
 import {regionLabel, regionFill, validateRegions} from "./map-regions.js";
 import {MapPatterns} from "./map-patterns.js";
 import type {MapCards} from "./map-cards.js";
 import type {WorldMapMark} from "./world-types.js";
 import type {CountryPath} from "./world-map.js";
 
-export const divisionAttribution = "Natural Earth 1:10m Admin 1, v5.1.2 · simplified first-order divisions";
+export const belgiumSource = "https://data.public.lu/en/datasets/german-speaking-community-of-belgium-2026/";
+export const belgiumCredit =
+  "Source: SIG-GR / GIS-GR 2026, NGI-Belgium, Statbel. German-speaking community of Belgium. " +
+  belgiumSource +
+  " · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · simplified and combined with Natural Earth.";
+export function divisionAttribution(m: WorldMapMark) {
+  const note = "Natural Earth 1:10m Admin 1, v5.1.2 · simplified geographic divisions";
+  return m.divisions?.scheme === "language" ? note + " · " + belgiumCredit : note;
+}
 
 function unpack(country: string) {
   const data = divisionData(country);
@@ -69,7 +77,7 @@ function project(m: WorldMapMark, country: string) {
 }
 const cache = new Map<string, ReturnType<typeof project>>();
 export function divisionView(m: WorldMapMark, key: string) {
-  const country = m.divisions!.country;
+  const country = divisionKey(m.divisions!);
   const full = key + "#" + country + JSON.stringify(m.lakes ? (m.lakes.names ?? true) : false);
   let value = cache.get(full);
   if (!value) {
@@ -80,14 +88,15 @@ export function divisionView(m: WorldMapMark, key: string) {
   return value;
 }
 export function divisionPaths(m: WorldMapMark, key: string, ids?: string[]) {
-  if (!divisionData(m.divisions!.country)) return [];
+  if (!divisionData(divisionKey(m.divisions!))) return [];
   const {units} = divisionView(m, key);
   return ids ? units.filter((r) => ids.includes(r.id)) : units;
 }
 const val = <T>(value: T) => ({value});
 export function divisionLayer(m: WorldMapMark, key: string, cards: MapCards, labels: Mark[], underlays: Mark[] = []) {
   const opts = m.divisions!;
-  const {country, stroke = m.stroke ?? "#1a1a1a", strokeWidth = 0.55, boundaries = "all"} = opts;
+  const country = divisionKey(opts);
+  const {stroke = m.stroke ?? "#1a1a1a", strokeWidth = 0.55, boundaries = "all"} = opts;
   const rows = validateRegions(
     opts.regions ?? [],
     divisionRows(country).map((q) => q[0]),

@@ -300,7 +300,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
   return {
     type: "group",
     ...(m.name && {name: m.name}),
-    ...(m.divisions && {description: divisionAttribution}),
+    ...(m.divisions && {description: divisionAttribution(m)}),
     clip: !cards.active,
     encode: {update: {x: val(m.x), y: val(m.y), width: val(width), height: val(height)}},
     marks: cards.world(marks, width, height),

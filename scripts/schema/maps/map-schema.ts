@@ -1,6 +1,6 @@
 import {cardStyle} from "../diagrams/card-schema.js";
-import {borderModes, worldProjections, mapGlyphs, areaEdges} from "../../../src/maps/world-types.js";
-import {id as nonempty, inkPattern, positive, number, flag, object} from "../diagram-schema.js";
+import {borderModes, divisionSchemes, worldProjections, mapGlyphs, areaEdges} from "../../../src/maps/world-types.js";
+import {id as nonempty, inkPattern, positive, number, flag, object, fraction} from "../diagram-schema.js";
 const ref = (name: string) => ({$ref: "#/definitions/" + name});
 const nonnegative = {type: "number", minimum: 0};
 
@@ -57,6 +57,11 @@ export function mapDefinitions() {
         leaderWidth: positive,
         leaderStyle: {enum: ["straight", "elbow", "fork"]},
         leaderOnly: flag,
+        leaderTips: {
+          type: "array",
+          maxItems: 6,
+          items: {anyOf: [{type: "null"}, object({x: fraction, y: fraction}, ["x", "y"])]},
+        },
         leaderCount: {type: "integer", minimum: 2, maximum: 6},
         leaderRun: nonnegative,
         leaderLine: {type: "integer", minimum: 1},
@@ -230,6 +235,7 @@ export function mapDefinitions() {
           ...line,
           dash: {...line.dash, minItems: 0},
           country: {type: "string", pattern: "^[0-9]{3}$"},
+          scheme: {enum: divisionSchemes},
           boundaries: {enum: ["all", "contrast", "none"]},
           isolate: flag,
           regions: regions("^[A-Z]{2,3}-[0-9A-Z]{1,6}$"),

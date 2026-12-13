@@ -1,4 +1,4 @@
-import {divisionRows} from "./division-index.js";
+import {divisionKey, divisionRows} from "./division-index.js";
 import {countryIds, type WorldMapMark} from "./world-map.js";
 import {koreaRegions, type KoreaMapMark} from "./korea-map.js";
 import {allRegions} from "./korea-geography.js";
@@ -79,10 +79,22 @@ const byCountry = new Map<string, Place[]>();
 export function divisionPlaces(country: string) {
   let places = byCountry.get(country);
   if (!places) {
-    const group = countries.find((p) => p.id === country)?.name;
+    const group = countries.find((p) => p.id === country.slice(0, 3))?.name;
     places = divisionRows(country)
       .map(([id, name, english]) => {
         const alias = [english, group + name];
+        if (country === "056:language") {
+          if (id === "BE-BI") alias.push("브뤼셀", "수도 브뤼셀", "이중 언어권", "브뤼셀 수도권");
+          else alias.push(name.slice(0, -1));
+          if (id === "BE-NL") alias.push("플라망어권", "네덜란드어 사용 지역");
+        }
+        if (country === "392:regions") {
+          alias.push(name + "지방");
+          if (id === "JP-R8") alias.push("규슈", "오키나와", "규슈 지방");
+          if (id === "JP-R5") alias.push("간사이", "간사이 지방");
+        }
+        if (id === "US-R1") alias.push("동북부");
+        if (id === "GB-WLS") alias.push("웨일즈");
         if (id === "US-DC")
           alias.splice(
             0,
@@ -110,7 +122,7 @@ export function mapPlaces(m: MapObject): Place[] {
   return m.type === "koreaMap"
     ? koreaRegions(m).map(regionPlace)
     : m.divisions
-      ? divisionPlaces(m.divisions.country)
+      ? divisionPlaces(divisionKey(m.divisions))
       : m.include
         ? countries.filter((p) => m.include!.includes(p.id))
         : countries;

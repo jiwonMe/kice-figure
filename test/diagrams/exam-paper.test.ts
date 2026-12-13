@@ -25,6 +25,16 @@ const page = {width: 660, height: 353};
 const paper = makeExamPaper(330, 176);
 const doc = (marks: FigureMark[]): FigureSpec => ({figureVersion: 1, page, marks});
 
+test("last-ring margin is independent of wire size and bounded when paper is resized", () => {
+  const binding = {...paperBinding(paper, "ring"), rings: 12, ringInset: 42, size: 21};
+  const q = paperLayout(binding);
+  assert.equal(q.inset, 42);
+  assert.ok(Math.abs(q.inset + q.spacing * (q.rings - 1) - (q.w - 42)) < 0.001);
+  assert.equal(q.diameter, 21);
+  assert.equal(paperBinding(binding, "clip").ringInset, undefined);
+  const small = paperLayout({...binding, width: 28});
+  assert.ok(small.spacing > 0 && small.inset < 14);
+});
 test("page decorations are local editable vectors on each side of the page", async () => {
   const marks: ExamPaperMark[] = [];
   for (const mode of ["plain", "wire", "ring", "clip", "fold", "board"] as const) {

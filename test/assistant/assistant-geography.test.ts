@@ -22,6 +22,29 @@ function inserted(task: string) {
   const step = lines.find((l) => l.startsWith(geography.type + " → "))!;
   return applyResult(blank, parseResult(step.split(" → ")[1]), {}, new Map(), create).doc.marks![0];
 }
+test("regional map examples are runnable and never expose atlas lookup keys as country IDs", () => {
+  for (const [task, country, scheme, ids] of [
+    ["벨기에 언어권 지도에 독일어권, 수도 브뤼셀과 프랑스어권을 칠해", "056", "language", ["BE-DE", "BE-BI", "BE-FR"]],
+    ["영국 구성국 지도에 웨일스와 북아일랜드를 기호로 표시", "826", "nations", ["GB-WLS", "GB-NIR"]],
+    ["일본 8개 지방 지도에 간토와 간사이 지방을 칠해", "392", "regions", ["JP-R3", "JP-R5"]],
+    ["미국 인구조사 4대 권역 지도에서 중서부 음영", "840", "regions", ["US-R2"]],
+    ["미국 인구조사 9개 소권역 지도에서 뉴잉글랜드 색칠", "840", "divisions", ["US-D1"]],
+  ] as const) {
+    const m = inserted(task) as WorldMapMark;
+    assert.equal(m.divisions?.scheme, scheme, task);
+    assert.equal(m.divisions?.country, country);
+    assert.deepEqual(
+      m.divisions?.regions?.map((r) => r.id),
+      ids,
+    );
+    assert.doesNotThrow(() => worldMap(m));
+    const hint = mapGuidance("기호를 (가)로 고쳐", {...blank, marks: [m]}, {selected: ["0"]}, create, true)!.hint;
+    assert.ok(hint.includes('"scheme":"' + scheme + '"') && hint.includes(ids[0]));
+    assert.ok(!hint.includes(country + ":" + scheme));
+    assert.match(hint, /\/marks\/0\/divisions\/regions/);
+    if (country === "056") assert.match(mapTerms([m]), /벨기에.*독일어권|언어권.*벨기에/);
+  }
+});
 test("US states are native regions, distinct from cities and country IDs in new and selected maps", () => {
   const m = inserted(
     "미국 주별 지도에 오대호를 넣고 캘리포니아, 텍사스, 미시간과 워싱턴주에 회색 음영과 기호 표시",

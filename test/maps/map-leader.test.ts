@@ -68,6 +68,30 @@ test("one label connects the two detached parts of Dalseong, preserving ground c
   );
   assert(svg.includes("같은 지역") && !/NaN|Infinity/.test(svg));
 });
+test("independent fork tips stay inside their own polygon, support Shift and can be cleared with Alt", () => {
+  const shape = "M0,0L20,0L20,20L0,20ZM30,0L40,0L40,10L30,10Z";
+  const hit = {part: "leaderTip" as const, id: row.id, tip: 1, shape};
+  const a = {x: 35, y: 5};
+  const moved = dragMap(map, hit, a, {x: 38, y: 6}, [row.id], true) as KoreaMapMark;
+  const changed = moved.regions![0];
+  assert.deepEqual(changed.leaderTips, [null, {x: 0.8, y: 0.5}]);
+  assert.deepEqual(leaderSegments(changed, {x: 10, y: 10}, 13, shape)!.at(-1)![1], {x: 38, y: 5});
+  assert.deepEqual(scaleMap(moved, 1.5).regions![0].leaderTips, changed.leaderTips);
+  assert.equal(row.leaderTips, undefined);
+  assert.equal(changed.dx, row.dx);
+  const limited = (dragMap(moved, hit, a, {x: 0, y: 5}, [row.id]) as KoreaMapMark).regions![0];
+  const end = landings(shape, limited.leaderTips)[1];
+  assert.ok(end.x > 30 && end.x < 30.1);
+  const reset = dragMap(moved, hit, a, {x: 50, y: 40}, [row.id], false, true) as KoreaMapMark;
+  assert.equal(reset.regions![0].leaderTips, undefined);
+  const hole = "M0,0L20,0L20,20L0,20ZM3,3L17,3L17,17L3,17Z";
+  assert.deepEqual(landings(hole, [{x: 0.5, y: 0.5}]), landings(hole));
+  const doc = {figureVersion: 1, page: {width: 400, height: 380}, marks: [moved]};
+  assert.doesNotThrow(() => assertFigureSchema(doc));
+  assert.throws(() =>
+    assertFigureSchema({...doc, marks: [{...moved, regions: [{...changed, leaderTips: [{x: 2, y: 0.3}]}]}]}),
+  );
+});
 test("holes are never leader targets, and concave rings receive interior landings", () => {
   const hole = "M0,0L8,0L8,8L0,8ZM1,1L7,1L7,7L1,7Z";
   const c = landings(hole);

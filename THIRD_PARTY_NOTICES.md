@@ -34,6 +34,10 @@ THIS SOFTWARE.
 
 - [행정구역](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), [호수를 제외한 행정구역](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_10m_admin_1_states_provinces_lakes.geojson), [국가](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) 자료도 같은 판본이다. [prepare-divisions.mjs](scripts/maps/prepare-divisions.mjs)는 ISO 숫자 코드를 기존 지도와 대조하고 공유 경계를 구성한 뒤 0.0025° 이내에서 단순화한다. 0.0001° 단위의 압축 좌표를 풀어서 면적과 방향을 확인한다. 고유 ISO 3166-2 코드가 없으면 원본의 행정구역 코드를 쓴다. `node scripts/maps/prepare-divisions.mjs [GeoJSON 폴더]`로 다시 만든다.
 
+## Belgian language areas
+
+Source: SIG-GR / GIS-GR 2026, NGI-Belgium, Statbel. [German-speaking community of Belgium 2026](https://data.public.lu/en/datasets/german-speaking-community-of-belgium-2026/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The German-speaking area was combined with the Natural Earth v5.1.2 regional boundaries, subtracted from Wallonia and simplified. Small fragments caused by differing country borders were removed. [Preparation and attribution](docs/maps.md#자료-출처와-재생성).
+
 ## South Korea river boundaries
 
 [기후에너지환경부 하천정보관리 하천 공간정보](https://www.data.go.kr/data/15165046/fileData.do) 2026-09-14 배포본을 사용했다. 공공데이터포털의 이용허락 범위는 제한 없음이다. [변환기](scripts/maps/prepare-korea-rivers.py)는 면 경계를 EPSG:5179로 변환하고 국가하천은 16m, 지방하천은 32m 허용 오차로 단순화한 뒤 2m 격자로 압축한다. 원본 ZIP과 재생성 절차는 [지도 편집 안내](docs/maps.md)에 있다.

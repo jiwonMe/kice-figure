@@ -8,6 +8,7 @@ const chunks = {
   africa: () => import('../../src/maps/data/divisions/africa.json'),
   asia: () => import('../../src/maps/data/divisions/asia.json'),
   oceania: () => import('../../src/maps/data/divisions/oceania.json'),
+  themes: () => import('../../src/maps/data/divisions/themes.json'),
   islands: () => import('../../src/maps/data/divisions/islands.json'),
 }
 export const divisionData = (country: string) => zones.get(divisionZones(country))?.[country]

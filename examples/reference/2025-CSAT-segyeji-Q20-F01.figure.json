@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 478},
+  "description": "2025-CSAT-segyeji-Q20-F01 · 벨기에의 네 언어권 · Natural Earth 5.1.2 지역 경계와 SIG-GR / GIS-GR 2026 (NGI-Belgium, Statbel) 독일어권 자료를 결합·단순화한 개략도. https://data.public.lu/en/datasets/german-speaking-community-of-belgium-2026/ · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "유럽 언어권 탐구 수첩",
+      "x": 8.4,
+      "y": 17.6,
+      "width": 754.2,
+      "height": 446.3,
+      "binding": "ring",
+      "pages": 3,
+      "offset": 2.65,
+      "strokeWidth": 1.07,
+      "stroke": "#111111",
+      "rings": 25,
+      "corner": 17,
+      "size": 30.35,
+      "ringInset": 34.55
+    },
+    {
+      "type": "examCard",
+      "name": "헌법에 명시된 인접국 언어",
+      "x": 385.6,
+      "y": 112.4,
+      "width": 716.4,
+      "height": 106.2,
+      "text": "  유럽의 [[(가)]]은/는 여러 언어를 사용하는 국가이다. 이 국가의 헌법은 인접국인\n[[(나)]], [[(다)]], [[(라)]]의 언어로 작성되었다. 그리고 이들 언어의 주요 사용\n지역을 바탕으로 구분한 네 개 언어권을 헌법에 명시하고 있다.",
+      "fontSize": 19.44,
+      "blankWidth": 65,
+      "leading": 30.1,
+      "align": "justify",
+      "corner": 13,
+      "strokeWidth": 1.23,
+      "wrap": false,
+      "paddingX": 17.2,
+      "paddingY": 6
+    },
+    {
+      "type": "text",
+      "name": "〈 (가)의 언어권 구분 〉",
+      "encode": {
+        "update": {
+          "x": {"value": 385},
+          "y": {"value": 212.8},
+          "text": {"value": "〈 (가)의 언어권 구분 〉"},
+          "fontSize": {"value": 22},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "x": 28,
+      "y": 225,
+      "width": 715,
+      "height": 229,
+      "scale": 62.02,
+      "projection": "equirectangular",
+      "centralMeridian": 4.465,
+      "equator": 5145.7,
+      "stretchY": 1.6039,
+      "frame": false,
+      "waterFill": "#ffffff",
+      "stroke": "#171717",
+      "strokeWidth": 0.8,
+      "detail": 0.41,
+      "divisions": {
+        "country": "056",
+        "scheme": "language",
+        "isolate": true,
+        "strokeWidth": 0.79,
+        "regions": [
+          {
+            "id": "BE-NL",
+            "label": "(다) 언어권",
+            "fill": "#ffffff",
+            "dx": 241.93,
+            "dy": -20.98,
+            "leader": true,
+            "leaderStyle": "fork",
+            "leaderRun": 0,
+            "leaderWidth": 0.83,
+            "fontSize": 21.6,
+            "haloWidth": 0,
+            "leaderTips": [{"x": 0.858612, "y": 0.433586}, {"x": 0.442727, "y": 0.47182}]
+          },
+          {
+            "id": "BE-FR",
+            "label": "(나) 언어권",
+            "fill": "#242424",
+            "dx": -232.38,
+            "dy": -6.19,
+            "leader": true,
+            "leaderStyle": "fork",
+            "leaderRun": 0,
+            "leaderWidth": 0.83,
+            "fontSize": 21.6,
+            "haloWidth": 0,
+            "leaderTips": [{"x": 0.214617, "y": 0.294199}, {"x": 0.279503, "y": 0.675699}]
+          },
+          {
+            "id": "BE-DE",
+            "label": "(라) 언어권",
+            "fill": "#949494",
+            "dx": 120.97,
+            "dy": 4.48,
+            "leader": true,
+            "leaderStyle": "fork",
+            "leaderRun": 0,
+            "leaderWidth": 0.83,
+            "fontSize": 21.6,
+            "haloWidth": 0,
+            "leaderTips": [{"x": 0.664267, "y": 0.381552}, {"x": 0.415172, "y": 0.6353}]
+          },
+          {
+            "id": "BE-BI",
+            "label": "수도 브뤼셀 언어권\n(2개 언어를 사용)",
+            "fill": "#d3d3d3",
+            "dx": -198.63,
+            "dy": -42.78,
+            "leader": true,
+            "leaderStyle": "elbow",
+            "leaderRun": 0,
+            "leaderWidth": 0.83,
+            "fontSize": 19.9,
+            "haloWidth": 0
+          }
+        ]
+      },
+      "name": "벨기에의 네 언어권과 언어 사용 지역"
+    }
+  ]
+}

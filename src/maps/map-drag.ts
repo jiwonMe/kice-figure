@@ -1,5 +1,6 @@
 import {type MapObject} from "./map-places.js";
 import {groundPoint, mapRound, moveMap, roundDistance, type MapPoint} from "./map-edit.js";
+import {moveTip} from "./map-landings.js";
 import {bareLeader, leaderJoint} from "./map-leader.js";
 import {moveDock} from "../diagrams/card-dock.js";
 import {cardLayout} from "../diagrams/card-layout.js";
@@ -12,6 +13,7 @@ export type MapPart =
   | "region"
   | "pan"
   | "label"
+  | "leaderTip"
   | "leaderJoint"
   | "cardDock"
   | "cardWidth"
@@ -27,7 +29,7 @@ export type MapPart =
   | "km"
   | "legend"
   | "background";
-export type MapTarget = {part: MapPart; id: string};
+export type MapTarget = {part: MapPart; id: string; tip?: number; shape?: string};
 export function marquee(a: MapPoint, b: MapPoint): MapBox {
   return {x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y)};
 }
@@ -54,6 +56,12 @@ export function dragMap(
     else dx = 0;
   }
   if (part === "pan") return moveMap(m, a, {x: a.x + dx, y: a.y + dy});
+  if (part === "leaderTip") {
+    const row = rowsOf(m).find((q) => q.id === id);
+    if (row?.leaderStyle !== "fork" || !hit.shape || hit.tip === undefined) return m;
+    const leaderTips = moveTip(hit.shape, row.leaderTips, hit.tip, {x: dx, y: dy}, alt);
+    return changeLabels(m, [id], () => ({leaderTips}));
+  }
   if (part === "leaderJoint") {
     const row = rowsOf(m).find((q) => q.id === id);
     if (row && bareLeader(row)) {

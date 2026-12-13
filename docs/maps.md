@@ -60,6 +60,33 @@ Michigan	42	C
 
 주·도는 Natural Earth v5.1.2의 행정구역 4,498개를 사용한다. 209개 국가·지역의 경계가 있으며 실제 단위는 국가에 따라 주, 도, 현, 군 등으로 다르다. 한국은 **한국 지도**의 SGIS 자료를 쓴다. 명칭과 경계가 기출 당시 또는 최신 행정구역과 다를 수 있으니 출제 전에 확인한다. 좌표의 출처와 재생성 절차는 [자료 고지](../THIRD_PARTY_NOTICES.md)에 있다.
 
+## 벨기에의 네 언어권 그리기
+
+[완성 도판](https://kice-figure.vercel.app/?figure=2025-CSAT-segyeji-Q20-F01) · [원본 옆 백지에서 시작](https://kice-figure.vercel.app/?recreate=2025-CSAT-segyeji-Q20-F01)
+
+1. **세계 지도**에서 왼쪽 위 **국가 단위 → 벨기에**를 선택한다. 그 아래 **행정구역 · 주·도**를 **언어권**으로 바꾼다. 작은 지역은 검색창에서 `브뤼셀`이나 `독일어권`으로 찾는다.
+2. 프랑스어권은 진한 회색, 독일어권은 중간 회색, 브뤼셀은 연한 회색을 고른다. 지도에서 독일어권을 우클릭하고 **떨어진 구역 함께 가리키기**를 누른다. 글자를 더블클릭해 `(라) 언어권`으로 바꾼다.
+3. 파란 갈림점으로 선이 나뉘는 위치를 조절한다. 각각의 끝점은 십자 모양 손잡이로 같은 구역 안에서 옮긴다. Shift로 가로·세로를 고정하고 Alt를 누른 채 끌면 한 끝점만 원위치로 돌아간다. 오른쪽 **끝점 자동 배치**는 선택한 지역의 끝점을 모두 복원한다.
+4. 브뤼셀은 기호 입력 중 Shift+Enter로 줄을 나눈다. **학생용**으로 지명과 답이 남지 않았는지 확인한다. 지도 위 설명에는 **설명 카드**의 `[[(가)]]` 답란을 쓴다. 도판을 함께 선택하고 우클릭 → **자료지로 감싸기**에서 링 제본을 고른다. 두 번째 고리는 간격, 마지막 고리는 양끝 여백을 조절한다.
+
+| 국가 | 지역 구분 기준 | 파일의 `divisions.country` | `divisions.scheme` |
+| --- | --- | --- | --- |
+| 벨기에 | [헌법 제4조의 언어권](https://www.dekamer.be/kvvcr/pdf_sections/publications/constitution/2026-0485_-_sjd_constitution_fr_202607_webversie_drukversie.pdf#page=7) 4곳 | `056` | `language` |
+| 영국 | [구성국](https://service-manual.ons.gov.uk/content/language/countries-and-regions) 4곳 | `826` | `nations` |
+| 일본 | [8개 지방](https://www.studyinjapan.go.jp/ja/why/47prefectures/) | `392` | `regions` |
+| 미국 | [인구조사 4대 권역](https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf) | `840` | `regions` |
+| 미국 | [인구조사 9개 소권역](https://www2.census.gov/geo/pdfs/maps-data/maps/reference/us_regdiv.pdf) | `840` | `divisions` |
+
+`scheme`을 생략하면 기존 주·도 경계를 쓴다. 구분 기준이 바뀌면 지역 코드도 달라진다. 기존 표시가 있으면 전환 전에 지워질 개수를 안내한다. 권역 코드는 이 프로젝트에서 쓰는 값이다. 일본은 미에현을 긴키에, 오키나와현을 규슈·오키나와에 넣었다. 미국은 워싱턴 D.C.를 남부 대서양에 넣었다.
+
+`leaderTips`는 도곽에 보이는 큰 구역부터 각 구역을 감싸는 상자의 상대 위치(0–1)를 기록한다. `null`은 자동 배치다. 투영이나 도곽을 바꿔 찍은 위치가 바다에 놓이면 자동으로 육지에 붙인다. 화면을 크게 이동해 보이는 섬의 크기 순서가 달라지면 끝점을 다시 확인한다.
+
+### 자료 출처와 재생성
+
+벨기에 언어권은 Natural Earth 5.1.2의 플란데런·브뤼셀·왈롱 경계와 [독일어권 자료](https://data.public.lu/en/datasets/german-speaking-community-of-belgium-2026/)를 결합한 개략도다. Source: SIG-GR / GIS-GR 2026, NGI-Belgium, Statbel. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 왈롱에서 독일어권을 빼고 두 자료의 국경 차이로 생긴 작은 조각을 제거한 뒤 경계를 단순화했다. 배포할 때 자료 출처와 라이선스, 가공 내용을 함께 표시한다. PNG나 인쇄물에는 별도로 표기한다.
+
+[권역 생성기](../scripts/maps/prepare-region-sets.py)는 Shapely 2와 Node를 사용한다. 한 폴더에 Natural Earth 5.1.2의 `ne_10m_admin_1_states_provinces.geojson`, `ne_10m_admin_1_states_provinces_lakes.geojson`, [dg-belgien-2026.geojson](https://download.data.public.lu/resources/german-speaking-community-of-belgium-2026/20260121-020247/dg-belgien-2026.geojson)을 두고 `python3 scripts/maps/prepare-region-sets.py <폴더>`를 실행한다. 원본 검증 후 경계를 합치고 [공유 경계 압축기](../scripts/maps/pack-polygons.mjs)를 거쳐 [목록과 좌표](../src/maps/data/divisions)를 만든다.
+
 ## 원하는 국가만 남기고 분포 표시하기
 
 1. **세계 지도**에서 프랑스와 독일을 Shift 또는 Ctrl/⌘로 함께 선택한다. 우클릭 → **선택 국가만 표시**를 누르면 두 나라의 육지에 도곽을 맞춘다. **모든 국가 복원**으로 숨겨 둔 다른 국가의 음영과 기호도 다시 보인다. 파일에는 `include`에 보일 국가의 세 자리 코드만 저장한다. 국가별 색상은 `countries`에 남는다.

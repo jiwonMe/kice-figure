@@ -104,9 +104,10 @@ function interior(r: Ring) {
 }
 
 // A map drag redraws the same local paths many times. Cache only the small
-// array of anchors. Scale, clipping and simplification change the path key.
-const recent = new Map<string, Point[]>();
-export function landings(path: string) {
+// set of candidate rings. Never retain arbitrarily large coastlines.
+type Areas = {parts: Ring[]; points: Point[]};
+const recent = new Map<string, Areas>();
+function areas(path: string) {
   const known = recent.get(path);
   if (known) return known;
   const sorted = rings(path),
@@ -119,7 +120,60 @@ export function landings(path: string) {
     if (parts.length === 6) break;
   }
   const points = parts.map(interior);
-  if (recent.size >= 32) recent.delete(recent.keys().next().value!);
-  recent.set(path, points);
-  return points;
+  const result = {parts, points};
+  if (path.length <= 50000) {
+    if (recent.size >= 16) recent.delete(recent.keys().next().value!);
+    recent.set(path, result);
+  }
+  return result;
+}
+
+type Tips = (Point | null)[];
+function onLand(part: Ring, pt: Point) {
+  return inside(part, pt) && !part.holes.some((h) => inside(h, pt));
+}
+
+/** Tips use fractions of the printed island, so scaling the drawing preserves
+ * their positions. Never let a new projection move a tip out to sea. */
+export function landings(path: string, tips?: Tips) {
+  const {parts, points} = areas(path);
+  if (!tips?.length) return points;
+  return points.map((center, i) => {
+    const part = parts[i],
+      tip = tips[i];
+    if (!tip) return center;
+    const pt = {x: part.x + tip.x * (part.right - part.x), y: part.y + tip.y * (part.bottom - part.y)};
+    return onLand(part, pt) ? pt : center;
+  });
+}
+
+const fraction = (n: number) => Math.max(0, Math.min(1, Math.round(n * 1000000) / 1000000));
+export function moveTip(path: string, tips: Tips | undefined, index: number, delta: Point, reset = false) {
+  const part = areas(path).parts[index];
+  if (!part) return tips;
+  const result = [...(tips ?? [])];
+  while (result.length <= index) result.push(null);
+  if (reset) {
+    result[index] = null;
+    while (result.length && !result.at(-1)) result.pop();
+    return result.length ? result : undefined;
+  }
+  const p = landings(path, tips)[index];
+  const at = (k: number) => ({x: p.x + k * delta.x, y: p.y + k * delta.y});
+  let end = at(1);
+  if (!onLand(part, end)) {
+    let lo = 0,
+      hi = 1;
+    for (let j = 0; j < 17; j++) {
+      const mid = (lo + hi) / 2;
+      if (onLand(part, at(mid))) lo = mid;
+      else hi = mid;
+    }
+    end = at(lo * 0.999);
+  }
+  result[index] = {
+    x: fraction((end.x - part.x) / (part.right - part.x)),
+    y: fraction((end.y - part.y) / (part.bottom - part.y)),
+  };
+  return result;
 }

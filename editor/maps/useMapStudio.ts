@@ -1,3 +1,4 @@
+import { divisionKey } from '../../src/maps/division-index'
 import { bareLeader } from '../../src/maps/map-leader'
 import { useMapAtlas } from './useMapAtlas'
 import { composeKorea } from '../../src/maps/map-compose'
@@ -79,7 +80,9 @@ export function useMapStudio(initial: MapMark) {
   const scope =
     m.type === 'koreaMap'
       ? JSON.stringify([m.level, m.province, m.provinces, m.include])
-      : (m.divisions?.country ?? JSON.stringify(m.include ?? 'world'))
+      : m.divisions
+        ? divisionKey(m.divisions)
+        : JSON.stringify(m.include ?? 'world')
   const places = useMemo(() => mapPlaces(m), [scope])
   const names = useMemo(() => new Map(places.map((p) => [p.id, p])), [places])
   const rows = useMemo(() => new Map(rowsOf(m).map((r) => [r.id, r])), [m])

@@ -1,4 +1,5 @@
 import {divisionZones, type DivisionAtlas, type Zone, type DivisionPack} from "./division-index.js";
+import themes from "./data/divisions/themes.json" with {type: "json"};
 import north from "./data/divisions/north-america.json" with {type: "json"};
 import south from "./data/divisions/south-america.json" with {type: "json"};
 import africa from "./data/divisions/africa.json" with {type: "json"};
@@ -16,6 +17,7 @@ const zones = {
   europe,
   oceania,
   islands,
+  themes,
 } as unknown as Record<Zone, DivisionPack>;
 export function divisionData(country: string): DivisionAtlas | undefined {
   return zones[divisionZones(country)][country];

@@ -1,3 +1,4 @@
+import { landings } from '../../src/maps/map-landings'
 import { bareLeader, leaderJoint } from '../../src/maps/map-leader'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { cardLayout } from '../../src/diagrams/card-layout'
@@ -44,6 +45,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
     value: string,
     detail: Partial<MapGripShape> = {},
     cursor = 'move',
+    tipTarget?: { tip: number; shape: string },
   ) => {
     const drag: Handle['drag'] = (dx, dy, shift, precise, alt) => {
       if (part === 'frame') {
@@ -53,7 +55,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       }
       const next = dragMap(
         m,
-        { part, id },
+        { part, id, ...tipTarget },
         at,
         { x: at.x + dx, y: at.y + dy },
         [id],
@@ -133,7 +135,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
     }
   }
   const rows = rowsOf(m)
-    .filter((r) => r.label || r.card)
+    .filter((r) => r.label || r.card || bareLeader(r))
     .map((r) => r.id)
   const paths = !rows.length ? [] : m.type === 'koreaMap' ? koreaPaths(m) : worldPaths(m, rows)
   const items = mapItems(m, paths)
@@ -182,6 +184,25 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       }
     }
   for (const entry of items) {
+    if (entry.row.leaderStyle === 'fork' && leaderJoint(entry.row, entry, entry.size)) {
+      const shape = paths.find((p) => p.id === entry.id)?.d
+      if (shape)
+        landings(shape, entry.row.leaderTips)
+          .slice(0, entry.row.leaderCount ?? 2)
+          .forEach((p, tip) => {
+            grip(
+              'leaderTip',
+              entry.id,
+              p,
+              (entry.row.label ?? entry.id) + ' 지시선 끝점 ' + (tip + 1),
+              '구역 안에서 이동 · Shift 축 고정 · Alt 자동',
+              location(p),
+              {},
+              'crosshair',
+              { tip, shape },
+            )
+          })
+    }
     if (bareLeader(entry.row)) {
       const joint = leaderJoint(entry.row, entry, entry.size)!
       grip(

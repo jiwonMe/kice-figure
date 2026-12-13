@@ -1,4 +1,4 @@
-import {divisionCountries} from "../maps/division-index.js";
+import {divisionCountries, divisionKey, newDivisions, schemeName} from "../maps/division-index.js";
 import type {WorldMapMark} from "../maps/world-types.js";
 import {riverById} from "../maps/korea-river-index.js";
 import {riverIntent, riverHints} from "./korea-rivers.js";
@@ -87,7 +87,7 @@ export function mapTerms(marks: FigureMark[]) {
       if (m.insets?.length) terms.add("삽도");
     } else {
       if (m.divisions) {
-        terms.add("주별 도별 행정구역");
+        terms.add(m.divisions.scheme ? schemeName(divisionKey(m.divisions)) : "주별 도별 행정구역");
         terms.add(countries.find((p) => p.id === m.divisions?.country)?.name ?? "");
       }
       terms.add(worldTerms(m));
@@ -101,11 +101,29 @@ export function mapTerms(marks: FigureMark[]) {
   return [...terms].join(" ").slice(0, 270);
 }
 const divisionRequest =
-  /주별|주경계|도도부현|성별지도|주단위|행정구역|주정부|주·도|주지도|각주에|연방주|주를(색칠|칠해|채색|음영|강조|표시)|주와.+주|states?map|provinces?map/;
+  /언어권|언어지역|주별|주경계|구성국별|4대권역|8개지방|9개소권역|도도부현|성별지도|주단위|행정구역|주정부|주·도|주지도|각주에|연방주|주를(색칠|칠해|채색|음영|강조|표시)|주와.+주|states?map|provinces?map/;
 function divisionIntent(query: string, foreign: Match[], existing?: MapObject) {
   if (existing?.type === "koreaMap") return;
-  if (existing?.divisions) return existing.divisions.country;
-  if (/국가별|국경선|대권|항로|경유|도시명|도시별|항공로|출발|->|→/.test(query)) return;
+  if (existing?.divisions) return divisionKey(existing.divisions);
+  if (/국가별|국경선|대권(?!역)|항로|경유|도시명|도시별|항공로|출발|->|→/.test(query)) return;
+  const has = (id: string) => foreign.some(({p}) => p.id === id);
+  if (has("056") && /언어권|언어지역|이중언어|언어구분|언어별|언어사용/.test(query)) return "056:language";
+  if (
+    has("826") &&
+    /구성국|스코틀랜드|잉글랜드|웨일스|웨일즈|북아일랜드/.test(query) &&
+    !/주별|주경계|카운티/.test(query)
+  )
+    return "826:nations";
+  if (
+    has("392") &&
+    /8개?지방|지방별|여덟(개)?지방|긴키지방|간토지방|간사이지방/.test(query) &&
+    !/도도부현|현별/.test(query)
+  )
+    return "392:regions";
+  if (has("840") && !/연방주|주별|주경계|주지도/.test(query)) {
+    if (/소권역|9(개|대)?(지역|권역)|인구조사9/.test(query)) return "840:divisions";
+    if (/4(개|대)?(지역|권역)|중서부|인구조사권역/.test(query)) return "840:regions";
+  }
   const selected = foreign.find(({p}) => divisionCountries.includes(p.id));
   if (!selected) return;
   const country = selected.p.id;
@@ -136,7 +154,7 @@ export function mapGuidance(
     /(지도|세계전도|위치점도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|경위도|위경망|경위망|위경선|경위선|지구본|도법|koreamap|worldmap)/.test(
       query,
     );
-  if (!current.length && !geographic && !/(항로|경유|도시|거쳐|거치는|대권|항공로|연결|→|경로|->)/.test(query)) return;
+  if (!current.length && !geographic && !/(항로|경유|도시|거쳐|거치는|대권(?!역)|항공로|연결|→|경로|->)/.test(query)) return;
   const intent = worldIntent(task);
   if (!current.length && !geographic && !intent.travel) return;
   const selected = current[0]?.m;
@@ -201,9 +219,10 @@ export function mapGuidance(
   const unique = hits.filter((a) => !hits.some((b) => a !== b && a.at === b.at));
   const notes = [
     division
-      ? '주·도 지도는 worldMap.divisions={"country":"' +
-        division +
-        '","regions":[]}. 주·도는 divisions.regions에만 쓴다. countries는 국가 전용이다. divisions.boundaries는 all(전체),contrast(음영·무늬가 다른 경계),none(내부 경계 생략). divisions.isolate=true이면 주변 국가를 숨긴다. 현대 행정구역 기준. 지명과 일치하는 지역만 표시한다.'
+      ? schemeName(division) +
+        " 지도는 worldMap.divisions=" +
+        JSON.stringify({...newDivisions(division), regions: []}) +
+        ". 해당 지역은 divisions.regions에만 쓴다. countries는 국가 전용이다. divisions.boundaries는 all(전체),contrast(음영·무늬가 다른 경계),none(내부 경계 생략). divisions.isolate=true이면 주변 국가를 숨긴다. 현대 경계 기준. 지명과 일치하는 지역만 표시한다."
       : type === "koreaMap"
         ? "한국 행정구역은 koreaMap을 사용한다. level=" +
           level +
@@ -219,6 +238,10 @@ export function mapGuidance(
   if (type === "worldMap" && /산업지역|해안선|오대호|분포영역|공업지역/.test(query))
     notes.push(
       "분포 음영은 핀의 area.underlay=true로 해안선 아래에 둔다. 핀의 leaderGap=2로 지시선을 글자 직전에 자른다. 호수에서 국경을 숨길 때만 지도에 hideLakeBorders:true를 쓴다.",
+    );
+  if (division && /떨어진|갈래|월경지|언어권|미시간|두반도/.test(query))
+    notes.push(
+      '떨어진 같은 구역을 하나로 가리키려면 한 행에 label, dx, dy, leader:true, leaderStyle:"fork"를 넣고 글자를 구역 바깥으로 옮긴다. 끝점은 자동 계산된다.',
     );
   if (hits.length !== unique.length) notes.push("동명 지역은 상위 지명이 확인될 때만 지정한다.");
   const field = division ? "divisions/regions" : type === "koreaMap" ? "regions" : "countries";
@@ -242,7 +265,7 @@ export function mapGuidance(
     notes.push(
       "현재 지도 " +
         current[0].path +
-        " 아래에 divisions 객체 전체를 add한다. 국가별 표시는 보존한다. 주·도에 맞추는 투영 값 " +
+        " 아래에 divisions 객체 전체를 add한다. 국가별 표시는 보존한다. 선택한 지역에 맞추는 투영 값 " +
         JSON.stringify({scale, equator, centralMeridian}),
     );
   } else if (existing) {
@@ -317,10 +340,10 @@ export function mapGuidance(
         equatorLabel: false,
       });
     }
-    if (["840", "124"].includes(division) && /오대호|미시간(주)?(의)?(두|상부|하부|반도)/.test(query))
+    if (["840", "124"].includes(division.slice(0, 3)) && /오대호|미시간(주)?(의)?(두|상부|하부|반도)/.test(query))
       set.lakes = {names: [...greatLakes]};
     set.divisions = {
-      country: division,
+      ...newDivisions(division),
       ...(/주변국가없이|주변국가숨|본토만|영토만|국가만/.test(query) && {isolate: true}),
       ...(/같은색|다른색만|다른색경계/.test(query) && {boundaries: "contrast"}),
     };

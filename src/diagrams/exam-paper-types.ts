@@ -16,6 +16,8 @@ export interface ExamPaperMark {
   at?: number;
   size?: number;
   rings?: number;
+  /** Equal clearance before the first and after the last ring, in page units. */
+  ringInset?: number;
   pages?: number;
   offset?: number;
   corner?: number;

@@ -11,6 +11,7 @@ export const examPaper = object(
     edge: {enum: ["top", "left", "bottom", "right"]},
     at: fraction,
     size: positive,
+    ringInset: distance,
     rings: {type: "integer", minimum: 2, maximum: 96},
     pages: {type: "integer", minimum: 1, maximum: 8},
     offset: distance,

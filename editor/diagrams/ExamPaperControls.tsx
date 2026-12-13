@@ -100,6 +100,15 @@ export function ExamPaperControls(props: ScienceProps<ExamPaperMark>) {
           {q.bindingRow && (
             <>
               {num(['rings'], '고리 수', q.rings, 2, 96, 1)}
+              {num(['ringInset'], '양끝 여백', q.inset, q.corner, Math.max(q.corner, q.across * 0.46))}
+              {m.ringInset != null && (
+                <div className="science-row">
+                  <button onClick={() => clear(['ringInset'])}>
+                    <RotateCcw />
+                    고리 여백 자동
+                  </button>
+                </div>
+              )}
               {m.rings != null && (
                 <div className="science-row">
                   <button onClick={() => clear(['rings'])}>

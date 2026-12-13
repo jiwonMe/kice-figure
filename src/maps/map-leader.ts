@@ -85,7 +85,7 @@ export function leaderSegments(row: MapRegion, origin: Direction, fs: number, d:
     if (!at) return;
     return [[at.edge, toRim(at.edge, origin, row.radius ?? 0)]] as Segment[];
   }
-  const targets = row.leaderStyle === "fork" && d ? landings(d).slice(0, row.leaderCount ?? 2) : [];
+  const targets = row.leaderStyle === "fork" && d ? landings(d, row.leaderTips).slice(0, row.leaderCount ?? 2) : [];
   const segments: Segment[] = [];
   if (joint.run > 0) segments.push([joint.edge, joint.elbow]);
   if (targets.length) {

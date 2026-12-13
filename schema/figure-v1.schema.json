@@ -24234,6 +24234,10 @@
           "type": "number",
           "exclusiveMinimum": 0
         },
+        "ringInset": {
+          "type": "number",
+          "minimum": 0
+        },
         "rings": {
           "type": "integer",
           "minimum": 2,
@@ -77399,6 +77403,37 @@
               "leaderOnly": {
                 "type": "boolean"
               },
+              "leaderTips": {
+                "type": "array",
+                "maxItems": 6,
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "x": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "y": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ]
+                    }
+                  ]
+                }
+              },
               "leaderCount": {
                 "type": "integer",
                 "minimum": 2,
@@ -78331,6 +78366,37 @@
               "leaderOnly": {
                 "type": "boolean"
               },
+              "leaderTips": {
+                "type": "array",
+                "maxItems": 6,
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "x": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "y": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ]
+                    }
+                  ]
+                }
+              },
               "leaderCount": {
                 "type": "integer",
                 "minimum": 2,
@@ -78382,6 +78448,14 @@
             "country": {
               "type": "string",
               "pattern": "^[0-9]{3}$"
+            },
+            "scheme": {
+              "enum": [
+                "language",
+                "nations",
+                "regions",
+                "divisions"
+              ]
             },
             "boundaries": {
               "enum": [
@@ -78672,6 +78746,37 @@
                   },
                   "leaderOnly": {
                     "type": "boolean"
+                  },
+                  "leaderTips": {
+                    "type": "array",
+                    "maxItems": 6,
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y"
+                          ]
+                        }
+                      ]
+                    }
                   },
                   "leaderCount": {
                     "type": "integer",

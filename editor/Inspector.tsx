@@ -775,7 +775,7 @@ function Controls({
         {pins && <Spreadsheet sheet={pins} update={update} title="지점과 영역" />}
         {regions && (
           <>
-            <Spreadsheet sheet={regions} update={update} title={world ? (m as WorldMapMark).divisions ? '주·도별 데이터' : '국가별 데이터' : '지역별 데이터'} />
+            <Spreadsheet sheet={regions} update={update} title={world ? (m as WorldMapMark).divisions?.scheme ? '권역별 데이터' : (m as WorldMapMark).divisions ? '주·도별 데이터' : '국가별 데이터' : '지역별 데이터'} />
             <Section name="지역 추가 및 범례" open={!regions.rows.length && !pins?.rows.length}>
               <MapRegions map={m as KoreaMapMark | WorldMapMark} base={base} update={update} />
             </Section>
@@ -869,7 +869,7 @@ function Controls({
             {field(['fontSize'], 24)}
           </Section>
         </>
-        <Section name={map.divisions ? '주·도별 색상' : '국가별 색상'} open={!!worldRows(map).length}>
+        <Section name={map.divisions?.scheme ? '권역별 색상' : map.divisions ? '주·도별 색상' : '국가별 색상'} open={!!worldRows(map).length}>
           <MapRegions map={map} base={base} update={update} launch={false} />
         </Section>
         {pins.length > 1 && (

@@ -83,6 +83,43 @@ export default {
     assert.equal(m.pins[0].leaderGap, 2);
     assert.equal(m.hideLakeBorders, true);
   },
+  async mapLanguages({page, wait, get, shot, drag, h}) {
+    await startMap(page, "세계 지도");
+    await input(page, "주·도 지도").selectOption({label: "벨기에"});
+    await input(page, "지역 구분 기준").selectOption({label: "언어권"});
+    await zone(page, "BE-DE").waitFor({state: "attached"});
+    await wait(340);
+    assert.equal(await studio(page).locator("[data-region-id]").count(), 4);
+    await find(page, "독일어권");
+    await pickZone(page, "BE-DE", undefined, "right");
+    await page.getByRole("menuitem", {name: "떨어진 구역 함께 가리키기"}).click();
+    await input(page, "선택 기호").fill("(라) 언어권");
+    await input(page, "선택 기호").press("Enter");
+    await wait(230);
+    const tips = studio(page).locator('g[data-ms="leaderTip"]');
+    assert.equal(await tips.count(), 2);
+    const end = tips.first().locator("circle").first();
+    await drag(end, 6, 3);
+    await choose(page, "끝점 자동 배치");
+    await drag(end, -6, 4);
+    await wait(180);
+    await shot("map-languages");
+    await input(page, "지역 구분 기준").selectOption({value: "056"});
+    await button(studio(page), "표시 지우고 전환").waitFor();
+    await choose(page, "취소");
+    await result(page);
+    const start = (await get()).divisions;
+    assert.equal(start.scheme, "language");
+    assert.equal(start.country, "056");
+    assert.equal(start.regions[0].id, "BE-DE");
+    assert.ok(start.regions[0].leaderTips[0]);
+    await drag(h("(라) 언어권 지시선 끝점 2"), 8, 5);
+    await wait(200);
+    const after = (await get()).divisions.regions[0];
+    assert.ok(after.leaderTips[1]);
+    assert.deepEqual(after.leaderTips[0], start.regions[0].leaderTips[0]);
+    await shot("map-language-tips");
+  },
   async mapGreatLakes({page, wait, shot, drag, get, h}) {
     await startMap(page, "세계 지도");
     await input(page, "주·도 지도").selectOption({label: "미국"});

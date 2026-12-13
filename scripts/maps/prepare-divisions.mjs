@@ -1,12 +1,10 @@
 // Usage: node scripts/maps/prepare-divisions.mjs [directory with Natural Earth v5.1.2 GeoJSON]
-import {mkdirSync, writeFileSync} from "node:fs";
-import {geoArea, geoBounds} from "d3-geo";
-import {topology} from "topojson-server";
-import {feature} from "topojson-client";
+import {mkdirSync} from "node:fs";
+import {geoArea} from "d3-geo";
+import {dest, write, extent, toRegion, packPolygons} from "./pack-polygons.mjs";
 import atlas from "world-atlas/countries-10m.json" with {type: "json"};
-import {read, encode, simplify, fixed} from "./natural-earth.mjs";
+import {read, fixed} from "./natural-earth.mjs";
 
-const dest = new URL("../../src/maps/data/divisions/", import.meta.url);
 mkdirSync(dest, {recursive: true});
 const known = new Set(atlas.objects.countries.geometries.map((g) => g.id).filter(Boolean));
 const regions = await read("admin_1_states_provinces");
@@ -16,7 +14,6 @@ const names = new Set();
 const continents = {},
   index = {};
 let total = 0;
-const toRegion = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates);
 // Natural Earth also supplies a lake-cut edition, in which a state can be
 // split into several peninsulas. Match the lake layer by its shared vertices.
 const key = (p) => p.map(fixed).join(",");
@@ -29,19 +26,6 @@ const shoreNames = new Map(
         .map((p) => [key(p), f.properties.name_ko]),
     ),
 );
-const extent = (polys) => {
-  const parts = polys
-    .map((coordinates) => ({coordinates, area: geoArea({type: "Polygon", coordinates})}))
-    .sort((a, b) => b.area - a.area);
-  const major = parts.filter((p) => p.area >= parts[0].area * 0.024).map((p) => p.coordinates);
-  return geoBounds({type: "MultiPolygon", coordinates: major}).flat().map(fixed);
-};
-function write(name, data) {
-  const lines = Object.entries(data).map(([id, value]) => "  " + JSON.stringify(id) + ":" + JSON.stringify(value));
-  const json = "{\n" + lines.join(",\n") + "\n}\n";
-  writeFileSync(new URL(name + ".json", dest), json);
-  console.log(name, lines.length, Buffer.byteLength(json));
-}
 // Fit the mainland first. Remote territories remain editable and use their own
 // extent when selected. Never clip or delete features to change the camera.
 const remote = new Set([
@@ -112,41 +96,9 @@ for (const {properties: p} of countries) {
     entries.push([code, name, other, extent(polygons)]);
     if (!remote.has(code)) points.push(...polygons);
   }
-  // Share edges *before* simplification to avoid doubled lines and cracks
-  // between adjacent fills. Keep closed islands and short border fragments.
-  const top = topology({units: {type: "FeatureCollection", features: [...features, ...cuts.map((c) => c.feature)]}});
-  const arcs = top.arcs.map((line) => {
-    const a = line[0],
-      b = line.at(-1),
-      closed = a[0] === b[0] && a[1] === b[1];
-    const simplified = simplify(line, 0.0025);
-    return closed && simplified.length < 4 ? line : simplified;
-  });
-  // A narrow islet can flip winding when its peninsulas are simplified.
-  // Restore its shared source arcs before encoding, including the edges
-  // that are used by other regions. Verify the rounded coordinates too.
-  const rounded = (line) => line.map((p) => p.map(fixed));
-  const measured = arcs.map(rounded);
-  const surface = {...top, arcs: measured};
-  const items = top.objects.units.geometries.map((g) => (g.type === "Polygon" ? [g.arcs] : g.arcs));
-  for (const polygons of items)
-    for (const rings of polygons) {
-      const check = () => geoArea(feature(surface, {type: "Polygon", arcs: rings}));
-      if (check() < 2 * Math.PI) continue;
-      for (const ref of rings.flat()) {
-        const i = ref < 0 ? ~ref : ref;
-        measured[i] = rounded(top.arcs[i]);
-      }
-    }
-  const restored = feature(surface, top.objects.units).features;
-  for (const f of restored) {
-    const a = geoArea(f);
-    if (!(a > 0 && a < 6.28)) throw Error("Check geometry " + f.id);
-  }
   index[id] = [zone, extent(points), entries];
   const group = (continents[zone] ??= {});
-  group[id] = [measured.map(encode), items.slice(0, rows.length)];
-  if (cuts.length) group[id].push(cuts.map(({index, lakes}, i) => [index, lakes, items[rows.length + i]]));
+  group[id] = packPolygons(features, cuts);
   total += rows.length;
 }
 write("index", index);

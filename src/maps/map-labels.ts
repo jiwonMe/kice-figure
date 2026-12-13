@@ -64,6 +64,7 @@ export type LabelChange = Pick<
   | "leaderOnly"
   | "leaderRun"
   | "leaderLine"
+  | "leaderTips"
   | "leaderCount"
 >;
 export function changeLabels(m: MapObject, ids: string[], set: (id: string, i: number) => LabelChange): MapObject {
@@ -87,7 +88,7 @@ export function changeLabels(m: MapObject, ids: string[], set: (id: string, i: n
   const pins = result.pins.map((pin, i) => {
     const change = changes.get("pin:" + i);
     if (!change) return pin;
-    const {leaderOnly, leaderLine, leaderRun, leaderStyle, leaderCount, ...rest} = change;
+    const {leaderOnly, leaderLine, leaderRun, leaderStyle, leaderCount, leaderTips, ...rest} = change;
     return {...pin, ...rest, label: change.label ?? pin.label};
   });
   return {...result, pins};

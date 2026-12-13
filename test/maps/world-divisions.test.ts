@@ -5,6 +5,8 @@ import {feature} from "topojson-client";
 import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
 import {decodeLine} from "../../src/maps/atlas-code.js";
 import {
+  regionSets,
+  divisionKey,
   divisionCountries,
   divisionRows,
   divisionBounds,
@@ -29,7 +31,7 @@ const usa = focusDivisions(blank, "840");
 test("encoded administration and lakeshore polygons retain winding, fit and stable keys in all atlas chunks", () => {
   const ids = new Set<string>();
   let shores = 0;
-  assert.deepEqual(new Set(divisionCountries.map(divisionZones)), new Set(atlasZones));
+  assert.deepEqual(new Set([...divisionCountries, ...regionSets].map(divisionZones)), new Set(atlasZones));
   assert.equal(divisionCountries.length, 209);
   for (const country of divisionCountries) {
     assert.ok(countries.some((p) => p.id === country));
@@ -58,6 +60,42 @@ test("encoded administration and lakeshore polygons retain winding, fit and stab
   assert.equal(shores, 69);
   assert.throws(() => divisionRows("__proto__"), /주·도/);
   assert.throws(() => divisionData("410"), /주·도/);
+});
+test("themed divisions preserve the parent country and the four language areas remain selectable", async () => {
+  const counts = new Map([
+    ["056:language", 4],
+    ["826:nations", 4],
+    ["392:regions", 8],
+    ["840:regions", 4],
+    ["840:divisions", 9],
+  ]);
+  assert.deepEqual(new Set(regionSets), new Set(counts.keys()));
+  for (const [key, n] of counts) {
+    const m = focusDivisions(blank, key);
+    assert.equal(divisionKey(m.divisions!), key);
+    assert.equal(m.divisions!.country, key.slice(0, 3));
+    assert.equal(m.divisions!.isolate, true);
+    const paths = worldPaths(m);
+    assert.equal(paths.length, n);
+    assert.equal(mapPlaces(m).length, n);
+    assert.deepEqual(new Set(paths.map((p) => p.id)), new Set(divisionRows(key).map((r) => r[0])));
+    assert.ok(paths.every((p) => p.d && Number.isFinite(p.x + p.y)));
+    const doc = assertFigureSchema({figureVersion: 1, page, marks: [m]});
+    if (key === "056:language") {
+      for (const p of paths) assert.equal(landings(p.d).length, p.id === "BE-BI" ? 1 : 2);
+      const svg = await renderSVG(compileFigure(doc));
+      assert.ok(svg.includes("SIG-GR") && svg.includes("CC BY 4.0") && svg.includes("data.public.lu"));
+      const marked = readMapData(m, "지역\t기호\n브뤼셀\t가\n독일어권\t나");
+      assert.deepEqual(marked.errors, []);
+      assert.deepEqual(
+        rowsOf(marked.map)
+          .map((r) => r.id)
+          .sort(),
+        ["BE-BI", "BE-DE"],
+      );
+    }
+  }
+  assert.throws(() => worldMap({...blank, divisions: {country: "840", scheme: "language"}}), /주·도/);
 });
 test("mainland view keeps remote states searchable and different projection caches separate", () => {
   assert.equal(worldPaths(usa).length, 49);

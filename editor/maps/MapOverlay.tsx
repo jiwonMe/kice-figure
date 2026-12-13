@@ -1,5 +1,6 @@
 import { bareLeader, leaderJoint } from '../../src/maps/map-leader'
-import { LeaderGrip } from './RegionLeaders'
+import { landings } from '../../src/maps/map-landings'
+import { LeaderGrip, LeaderTip } from './RegionLeaders'
 import { memo, useEffect, useRef, useState } from 'react'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { ConnectionGrip } from '../diagrams/CardGrip'
@@ -135,6 +136,29 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
           />
         )
       })}
+      {tool === 'select' &&
+        labels.map((q) => {
+          if (!selected.has(q.id) || q.row.leaderStyle !== 'fork' || !leaderJoint(q.row, q, q.size)) return null
+          const d = s.paths.find((p) => p.id === q.id)?.d
+          return (
+            d &&
+            landings(d, q.row.leaderTips)
+              .slice(0, q.row.leaderCount ?? 2)
+              .map((p, i) => (
+                <g
+                  key={'tip-' + q.id + '-' + i}
+                  data-ms="leaderTip"
+                  data-key={q.id}
+                  data-tip={i}
+                  cursor="crosshair"
+                  transform={'translate(' + p.x + ' ' + p.y + ') scale(' + u + ')'}
+                >
+                  <title>{'지시선 끝점 ' + (i + 1) + ' · 구역 안에서 이동 · Shift 축 고정 · Alt 자동'}</title>
+                  <LeaderTip studio />
+                </g>
+              ))
+          )
+        })}
       {tool === 'select' &&
         labels.filter(attention).map((q) => {
           const c = q.row.card

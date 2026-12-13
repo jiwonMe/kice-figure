@@ -13,7 +13,7 @@ const presets: Record<Binding, [number, number, number]> = {
 export function paperBinding(m: Paper, binding: Binding): Paper {
   const [pages, corner, size] = presets[binding];
   const scale = (m.fontSize ?? 20) / 20;
-  const {size: _s, at, edge, rings, ...frame} = m;
+  const {size: _s, at, edge, rings, ringInset, ...frame} = m;
   return {
     ...frame,
     binding,
@@ -86,6 +86,7 @@ export function removeExamPaperPart(m: Paper, key: string): Paper {
       delete next.size;
       delete next.at;
       delete next.rings;
+      delete next.ringInset;
       delete next.edge;
       break;
     case "title":
