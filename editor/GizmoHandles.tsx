@@ -585,7 +585,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
   }
 }
 
-function hint(shape:GizmoShape, label:string) {
+function hint(shape:GizmoShape, label:string, focus?:string) {
   switch(shape.kind) {
     case 'bubbleTip':return shape.active?'말풍선 꼬리 끝 · 다른 변으로 끌어 방향 바꾸기':'상자 밖으로 끌어서 꼬리 표시'
     case 'bubbleBase':return '변을 따라 꼬리 시작 위치 조절'
@@ -773,8 +773,8 @@ function hint(shape:GizmoShape, label:string) {
     case 'contourPath':return label+(shape.group?' · '+shape.group+' 함께 이동':' · 끌어서 이동')
     case 'curveCenter':return label
     case 'curveAdd':return '점 추가 · 끌어서 새 점 이동'
-    case 'curveKnot':return shape.data?label+'   ('+formatSize(shape.data.x)+', '+formatSize(shape.data.y)+')':label+' · 끌어서 점 이동'
-    case 'curveTangent':return label+' · Shift로 15°씩 회전'
+    case 'curveKnot':return shape.data?label+'   ('+formatSize(shape.data.x)+', '+formatSize(shape.data.y)+')':label+(focus?.startsWith('knots:')?' · 더블클릭으로 모서리와 곡선 전환':' · 끌어서 점 이동')
+    case 'curveTangent':return label+' · Shift 15° 회전 · Alt 한쪽만 변경'
     case 'waveHeight':return shape.amplitude!==undefined?'진폭 '+formatSize(shape.amplitude):'진폭 '+formatSize(shape.height)+' · 파고 '+formatSize(shape.height*2)
     case 'wavePeriod':return shape.period!==undefined?'주기 '+formatSize(shape.period)+(shape.fraction&&shape.fraction<1?' · 1/'+Math.round(1/shape.fraction)+'주기 표시':''):'파장 '+formatSize(shape.length)
     case 'waterParticle':return label+' · Shift로 ¼ 주기씩 이동'
@@ -1158,7 +1158,7 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
          if(focus&&!multi&&focus!==focusPart)select(focus)
        }}}
        onBlur={()=>hoverAt(undefined)}
-       tabIndex={0} aria-pressed={focus?!!selected:undefined} aria-label={label} aria-description={hint(visual,label)} role="button"
+       tabIndex={0} aria-pressed={focus?!!selected:undefined} aria-label={label} aria-description={hint(visual,label,focus)} role="button"
        onKeyDown={e=>keydown(e,handle,i)} style={{cursor}}>
       <Shape shape={visual} z={z}/>
     </g>
@@ -1167,6 +1167,6 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
   {tip?.visual&&readout&&active!==undefined&&<Badge kind="readout" x={readout.x+48} y={readout.y+27} limit={width}
     text={readout.link?.text??valueOf(tip.visual,tip)}/>}
   {showHint&&<Badge key={hover.index} kind="hint" x={hover.x} y={hover.y-31} limit={width}
-    text={hint(showHint,tip.label.length>40?tip.label.slice(0,38)+'…':tip.label).replaceAll('\n',' ')}/>}
+    text={hint(showHint,tip.label.length>40?tip.label.slice(0,38)+'…':tip.label,tip.focus).replaceAll('\n',' ')}/>}
   </>
 }

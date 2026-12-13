@@ -75,13 +75,13 @@ export function curveHandles(
         cursor: 'crosshair',
         label: label + (side === 'out' ? '번 나가는 접선' : '번 들어오는 접선'),
         visual: { kind: 'curveTangent', dx: vec.x, dy: vec.y, angle: directionOf({ x: 0, y: 0 }, vec) },
-        drag: (u, v, shift) => {
+        drag: (u, v, shift, _, independent) => {
           let q = { x: round(vec.x + u), y: round(vec.y + v) }
           if (shift) {
             const o = { x: 0, y: 0 }
             q = offsetPoint(o, dragAngle(directionOf(o, q), true), Math.hypot(q.x, q.y))
           }
-          return write(changeTangent(k, side, q))
+          return write(changeTangent(k, side, q, independent))
         },
       })
     }

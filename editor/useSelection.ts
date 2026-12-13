@@ -1,3 +1,7 @@
+import { strokeSelection, type StrokeAction } from '../src/path-edit'
+import { joinablePaths } from '../src/path-layers'
+import type { ContourDrawingMark } from '../src/contour-types'
+import type { PenStart } from './DrawingPins'
 import { scaleSelection } from '../src/number-line-edit'
 import type { NumberLineMark } from '../src/number-line-types'
 import { selectedPlotPoints, type PointFormat } from '../src/plot-points'
@@ -21,6 +25,7 @@ import {
 } from '../src/layer-geometry'
 import {
   canUngroup,
+  hiddenLayer,
   editLayers,
   layerClipboard,
   layersIn,
@@ -74,11 +79,12 @@ type Options = {
   save: (doc: Document, pick: Selection, hidden: Set<string>) => void
   update: Update
   warn: (s: string) => void
+  activatePen: () => void
   cutWire: (id: string, range: WireRange) => void
 }
 type MenuSite = { x: number; y: number; under: string[]; editText?: () => void }
 
-export function useSelection({ doc, state, hidden, select, save, update, warn, cutWire }: Options) {
+export function useSelection({ doc, state, hidden, select, save, update, warn, cutWire, activatePen }: Options) {
   const [hover, highlight] = useState<string>()
   const [menu, open] = useState<MenuSite>()
   const copied = useRef<
@@ -90,6 +96,37 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
   const ids = layerIds(state),
     parts = partIds(state)
   const mark = node(doc, state.id)
+  const penFrom = useRef<PenStart | undefined>(undefined)
+  const path =
+    ids.length === 1 && mark?.type === 'contourDrawing' && !hiddenLayer(state.id, hidden)
+      ? strokeSelection(
+          mark as ContourDrawingMark,
+          parts.map((p) => p.focus),
+        )
+      : undefined
+  const joinPaths = joinablePaths(doc, ids, hidden)
+  function changePath(action: StrokeAction | 'continue') {
+    if (action === 'join' && joinPaths) {
+      const result = joinPaths()
+      save(result.doc, { id: result.id, focusPart: result.key }, result.hidden)
+      return
+    }
+    if (!path) return
+    if (action === 'continue') {
+      if (!path.canExtend) return
+      penFrom.current = { layer: state.id, shape: path.i, start: path.fromStart }
+      activatePen()
+      return
+    }
+    const result = path.edit(action)
+    if (!result) return
+    const picked = partSelection(
+      state.id,
+      result.keys.map((focus) => ({ focus, kind: focus.startsWith('knots:') ? 'curveKnot' : 'contourPath' })),
+    )
+    if (result.mark === mark) select(picked)
+    else save(apply(doc, [[markPath(state.id), result.mark]]), picked, hidden)
+  }
   const soleShape =
     parts.length === 1 &&
     ((mark.type === 'drawingGuide' && guideCount(mark as DrawingGuideMark) === 1) ||
@@ -240,6 +277,14 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
     if (cmd === 'partDelete') {
       if (state.focusWire) return cutWire(state.id, state.focusWire)
       if (soleShape) return perform('delete')
+      if (path?.points && path.same && parts.length >= path.s.knots.length - 1) {
+        const drawing = mark as ContourDrawingMark
+        if (drawing.shapes.length === 1 && !drawing.annotations?.length) return perform('delete')
+        if (drawing.shapes.length > 1) {
+          const shapes = drawing.shapes.filter((_, i) => i !== path.i)
+          return save(apply(doc, [[[...markPath(state.id), 'shapes'], shapes]]), { id: state.id }, hidden)
+        }
+      }
       if (!inside) return
       if (mark.type === 'drawingGuide' && parts.length === guideCount(mark as DrawingGuideMark))
         return perform('delete')
@@ -326,6 +371,24 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
       mod = e.ctrlKey || e.metaKey
     if (mod && e.altKey) return false
     let cmd: Command | undefined
+    if (
+      !mod &&
+      !e.altKey &&
+      !e.shiftKey &&
+      path &&
+      key === 'enter' &&
+      !(e.target as Element).closest('button,[role=button]')
+    ) {
+      e.preventDefault()
+      if (path.points || !parts.length) changePath('edit')
+      else select({ id: state.id })
+      return true
+    }
+    if (mod && !e.shiftKey && (key === 'j' || e.code === 'KeyJ') && (path?.join || joinPaths || path?.canClose)) {
+      e.preventDefault()
+      if (!e.repeat) changePath(path?.join || joinPaths ? 'join' : 'close')
+      return true
+    }
     if (mod) {
       if (key === 'a') cmd = e.shiftKey ? 'clear' : 'selectAll'
       if (key === 'd') cmd = inside ? 'partDuplicate' : 'duplicate'
@@ -365,6 +428,10 @@ export function useSelection({ doc, state, hidden, select, save, update, warn, c
     canConnect,
     scale,
     scaleAction,
+    penFrom,
+    path,
+    joinPaths,
+    changePath,
     plotPoints,
     formatPoints,
     canReverse: linkIndex >= 0,

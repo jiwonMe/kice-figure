@@ -48,7 +48,12 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       break;
     }
     case "contourDrawing":
-      for (const s of m.shapes) for (const k of s.knots) point(k, "경로 점");
+      for (const [i, s] of m.shapes.entries())
+        for (const [j, k] of s.knots.entries()) {
+          const key =
+            !s.closed && (j === 0 || j === s.knots.length - 1) ? "path:" + i + ":" + (j ? "last" : "first") : undefined;
+          point(k, key ? (j ? "경로 끝점" : "경로 시작점") : "경로 점", key);
+        }
       break;
     case "drawingGuide":
       for (const g of m.guides ?? []) {

@@ -1,3 +1,4 @@
+import { PathBar } from './PathTools'
 import { planPiece, PieceDrop, type DropPlan } from './PieceDrop'
 import { useInclineTool } from './useInclineTool'
 import { useColumnInk } from './useColumnInk'
@@ -164,6 +165,13 @@ export function Stage({
     h = height * z
   const pins = useRef<Pin[]>([])
   const author = useAuthoring({
+    doc,
+    id,
+    penFrom: t.penFrom,
+    extend: (part, m, layer) => {
+      setTool('select')
+      editPart(part, m, layer)
+    },
     pins,
     tool,
     style,
@@ -326,7 +334,25 @@ export function Stage({
       beginText(hit)
       return
     }
+    if (t.path && id) {
+      const r = guides.current!.getBoundingClientRect()
+      const nearest = selection.handles.find(
+        (h) =>
+          h.visual?.kind === 'curveKnot' &&
+          h.focus?.startsWith('knots:' + t.path!.i + ':') &&
+          Math.hypot(h.x * z + r.left - e.clientX, h.y * z + r.top - e.clientY) <= 7,
+      )
+      if (nearest && t.path.points && t.parts.some((p) => p.focus === nearest.focus)) {
+        e.preventDefault()
+        t.changePath(nearest.visual?.kind === 'curveKnot' && nearest.visual.smooth ? 'corner' : 'smooth')
+        return
+      }
+    }
     const raw = underPointer(svg, e.clientX, e.clientY)[0]
+    if (raw === id && t.path && !t.path.points) {
+      t.changePath('edit')
+      return
+    }
     if (raw && id && raw.startsWith(id + '.'))
       select(
         raw
@@ -764,7 +790,7 @@ export function Stage({
       return
     }
     const singleToggle = e.shiftKey && index === null && picked === id && !!id
-    const moveWhole = e.altKey && partPress
+    const moveWhole = e.altKey && partPress && press?.visual?.kind !== 'curveTangent'
     const hit = index === null && !e.shiftKey ? wire.pick(e) : undefined
     if (index === null && !picked && !hit) {
       boxGesture(x, y, e.shiftKey, deep, e.altKey)
@@ -882,7 +908,7 @@ export function Stage({
           )
           if (!end) setReadout({ x: e.clientX - rect.left, y: e.clientY - rect.top, lines: snap.lines })
           try {
-            commit.current(drag(snap.dx, snap.dy, e.shiftKey, e.metaKey || e.ctrlKey), token)
+            commit.current(drag(snap.dx, snap.dy, e.shiftKey, e.metaKey || e.ctrlKey, e.altKey), token)
           } catch (error) {
             warn((error as Error).message)
           }
@@ -954,6 +980,10 @@ export function Stage({
           }
           if (extend && !moved && press && Math.hypot(dx, dy) * z < 4) {
             t.select(togglePart({ id, focusPart, parts: t.parts }, press))
+            return
+          }
+          if (join && !extend && !moved && Math.hypot(dx, dy) * z < 4 && press?.visual?.kind === 'curveKnot') {
+            t.select(stepPick())
             return
           }
           if (handle?.click && !join && !moved && Math.hypot(dx, dy) * z < 4)
@@ -1246,6 +1276,7 @@ export function Stage({
           }}
         />
       )}
+      {!preview && !typing && tool === 'select' && !plot.active && <PathBar tools={t} />}
       {!preview && author.bar}
       {plot.bar}
       {wire.palette}

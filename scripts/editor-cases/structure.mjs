@@ -1,6 +1,96 @@
 import assert from "node:assert/strict";
 
 export default {
+  async pathTools({page, wait, json, h, drag, shot}) {
+    const b = await page.locator(".drawing>svg").boundingBox();
+    const click = (x, y) => page.mouse.click(b.x + x, b.y + y);
+    const button = (name) => page.locator(".path-tools").getByRole("button", {name, exact: true});
+    const node = async (i, opt = {}) => {
+      const r = await page.locator('[data-gizmo="curveKnot"] .handle-target').nth(i).boundingBox();
+      await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2, opt);
+      await wait();
+    };
+    const path = async () => (await json()).marks[0].shapes[0];
+    await page.keyboard.press("p");
+    for (const p of [
+      [100, 119],
+      [190, 230],
+      [310, 83],
+      [417, 167],
+    ])
+      await click(...p);
+    await page.keyboard.press("Enter");
+    await wait();
+    await node(1, {clickCount: 2});
+    const smooth = (await path()).knots[1];
+    assert(smooth.smooth && smooth.in && smooth.out);
+    await page.keyboard.down("Alt");
+    await drag(page.locator('[data-gizmo="curveTangent"] .handle-target').last(), 18, 20);
+    await page.keyboard.up("Alt");
+    const split = (await path()).knots[1];
+    assert.deepEqual(split.in, smooth.in);
+    assert(!split.smooth);
+    assert.notDeepEqual(split.out, smooth.out);
+    await page.keyboard.down("Shift");
+    await node(2);
+    await page.keyboard.up("Shift");
+    await button("부드러운 점으로").click();
+    await wait();
+    const knots = (await path()).knots;
+    assert(knots[1].smooth && knots[2].smooth);
+    await shot("path-handles");
+    await node(1);
+    await node(1, {button: "right"});
+    await page.getByRole("menuitem", {name: "이 점에서 자르기"}).click();
+    await wait();
+    assert.equal((await json()).marks[0].shapes.length, 2);
+    await page.keyboard.press("Control+j");
+    await wait();
+    const joined = await path();
+    assert.deepEqual(joined.knots, knots);
+    await node(0);
+    await button("이어 그리기").click();
+    await wait();
+    await click(45, 227);
+    await page.keyboard.press("Enter");
+    await wait();
+    const updated = await path();
+    assert.equal(updated.knots.length, 5);
+    assert(updated.knots[0].x < 0);
+    assert.deepEqual(updated.knots.slice(1), knots);
+    await page.keyboard.press("p");
+    await click(417, 167);
+    await click(548, 87);
+    await shot("extend-path");
+    await page.keyboard.press("Enter");
+    await wait();
+    const doc = await json();
+    assert.equal(doc.marks.length, 1);
+    assert.equal(doc.marks[0].shapes[0].knots.length, 6);
+    await button("이어 그리기").click();
+    await wait();
+    await click(626, 243);
+    await page.keyboard.press("Escape");
+    assert.deepEqual(await json(), doc);
+    await page.keyboard.press("p");
+    await click(599, 252);
+    await click(478, 317);
+    await page.keyboard.press("Enter");
+    await wait();
+    await page.keyboard.press("Control+a");
+    await wait();
+    await button("두 경로 잇기").click();
+    await wait();
+    const saved = await json();
+    assert.equal(saved.marks.length, 1);
+    assert.equal(saved.marks[0].shapes[0].knots.length, 8);
+    await page.keyboard.press("Control+j");
+    await wait();
+    assert((await path()).closed);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.deepEqual(await json(), saved);
+  },
   async illustrations({page, open, json, wait, shot, h, drag, pick}) {
     const fixture = async (year) => {
       await open("과학 삽화와 윤곽선", year + "-JUN-chem1-Q01-F01");

@@ -346,6 +346,7 @@ function App() {
       void change(next, selected.id, '', hidden, undefined, selected.focusPart ?? '', selected),
     update: commit,
     warn,
+    activatePen: () => setTool('pen'),
     cutWire,
   })
   function fitContent(margin: number, extend = false) {

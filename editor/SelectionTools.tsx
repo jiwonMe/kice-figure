@@ -1,3 +1,4 @@
+import { PathMenu } from './PathTools'
 import { printPage } from '../src/artboard'
 import type { FitPage } from './Artboard'
 import { pointNames, type PointNames } from '../src/plot-points'
@@ -158,6 +159,7 @@ export function SelectionMenu({
             텍스트 편집<DropdownMenuShortcut>더블클릭</DropdownMenuShortcut>
           </DropdownMenuItem>
         )}
+        <PathMenu tools={t} />
         {inside && (
           <>
             {item('parent', ChevronLeft, '도판 전체 선택', 'Esc')}

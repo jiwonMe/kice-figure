@@ -4,7 +4,8 @@ import type { FigureMark } from '../src/types'
 import { node, type Document, type Tool } from './model'
 import { Badge } from './GripPrimitives'
 
-export type Pin = DrawingAnchor & { layer: string }
+export type PenStart = { layer: string; shape: number; start: boolean }
+export type Pin = DrawingAnchor & { layer: string; end?: PenStart; local?: DOMMatrix }
 export type PinPair = { from: Pin; to: Pin }
 const tools: Tool[] = [
   'rule',
@@ -46,7 +47,9 @@ export function collectPins(svg: SVGSVGElement, doc: Document, tool: Tool) {
       y = typeof m.y === 'number' ? m.y : 0
     for (const p of points) {
       const pt = new DOMPoint(x + p.x, y + p.y).matrixTransform(matrix)
-      pins.push({ ...p, x: pt.x, y: pt.y, layer })
+      const key = tool === 'pen' && p.key?.match(/^path:(\d+):(first|last)$/)
+      const end = key ? { layer, shape: Number(key[1]), start: key[2] === 'first' } : undefined
+      pins.push({ ...p, x: pt.x, y: pt.y, layer, ...(end && { end, local: matrix.translate(x, y).inverse() }) })
     }
   }
   return pins

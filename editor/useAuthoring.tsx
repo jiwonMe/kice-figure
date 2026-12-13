@@ -1,3 +1,7 @@
+import { extension, type PenExtension } from './pen-extend'
+import type { PenStart } from './DrawingPins'
+import type { ContourDrawingMark } from '../src/contour-types'
+import type { Document } from './model'
 import { useEffect, useState, type PointerEvent } from 'react'
 import { PinHint, closestPin, type Pin, type PinPair } from './DrawingPins'
 import { Check, CornerDownLeft, Undo2, X } from 'lucide-react'
@@ -60,11 +64,11 @@ function PenPreview({
   points: CurveKnot[]
   tip?: CurveKnot
   hover?: Target
-  closing: boolean
+  closing?: Point
   z: number
 }) {
   const path = tip ? [...points, tip] : points
-  const d = curvePath(closing ? [...path, path[0]] : path)
+  const d = curvePath(closing ? [...path, closing] : path)
   const c = path.at(-1)
   return (
     <g className="pen-preview">
@@ -72,18 +76,13 @@ function PenPreview({
         <path d={d} />
         {!tip && !closing && hover && c && <path opacity={0.65} d={curvePath([c, hover])} />}
         {qControls(path, z)}
+        {closing && <circle cx={closing.x} cy={closing.y} r={6 / z} fill="currentColor" />}
         {path.map((k, i) => (
-          <circle
-            key={i}
-            cx={k.x}
-            cy={k.y}
-            r={(i === 0 && closing ? 6 : 3.75) / z}
-            fill={i === 0 && closing ? 'currentColor' : 'white'}
-          />
+          <circle key={i} cx={k.x} cy={k.y} r={3.75 / z} fill="white" />
         ))}
       </g>
       {hover && <GuideLines lines={hover.lines} z={z} />}
-      {closing && <Badge x={points[0].x * z} y={points[0].y * z - 24} text="경로 닫기" />}
+      {closing && <Badge x={closing.x * z} y={closing.y * z - 24} text="경로 닫기" />}
     </g>
   )
 }
@@ -105,6 +104,10 @@ function qControls(path: CurveKnot[], z: number) {
 }
 
 export function useAuthoring({
+  doc,
+  id,
+  extend,
+  penFrom,
   tool,
   style,
   z,
@@ -114,6 +117,10 @@ export function useAuthoring({
   add,
   cancel,
 }: {
+  doc: Document
+  id: string
+  penFrom: { current: PenStart | undefined }
+  extend: (key: string, m: ContourDrawingMark, layer: string) => void
   tool: Tool
   style: DrawingStyle
   z: number
@@ -123,25 +130,47 @@ export function useAuthoring({
   add: (m: FigureMark, write: boolean, separate?: boolean, pair?: PinPair) => void
   cancel: () => void
 }) {
+  const [resume, continuePen] = useState<PenExtension>()
   const [points, place] = useState<CurveKnot[]>([])
   const [hover, track] = useState<Target>()
   const [tip, sketch] = useState<CurveKnot>()
   const [draft, preview] = useState<Draft>()
   const [trace, sample] = useState<Point[]>([])
   function clear() {
+    continuePen(undefined)
     place([])
     sketch(undefined)
     track(undefined)
     preview(undefined)
     sample([])
   }
-  useEffect(clear, [tool])
+  useEffect(() => {
+    clear()
+    const request = penFrom.current
+    penFrom.current = undefined
+    if (tool === 'pen' && request && request.layer === id) {
+      const path = extension(pins.current, request, doc)
+      if (path) {
+        continuePen(path)
+        place([path.from])
+      }
+    }
+  }, [tool])
+  useEffect(() => {
+    if (resume && resume.doc !== doc) clear()
+  }, [doc, resume])
+  const total = points.length + (resume ? resume.stroke.knots.length - 1 : 0)
+  const first = resume?.to ?? points[0]
   function finish(closed = false) {
-    if (points.length < (closed ? 3 : 2)) return
-    add(decorate(outlineMark(points, closed, '펜 경로', unit), style, unit), false)
+    if (total < (closed ? 3 : 2)) return
+    if (resume) {
+      if (points.length > 1 || closed) extend(resume.focus, resume.change(points, closed), resume.layer)
+      else cancel()
+    } else add(decorate(outlineMark(points, closed, '펜 경로', unit), style, unit), false)
     clear()
   }
   const undo = () => {
+    if (points.length <= 1) continuePen(undefined)
     place(points.slice(0, -1))
     sketch(undefined)
     track(undefined)
@@ -176,10 +205,13 @@ export function useAuthoring({
   })
   function penTarget(p: Point, keys: Keys) {
     const anchor = points.at(-1)
-    if (points.length >= 3 && length(p, points[0]) * z <= 8 && !keys.ctrlKey && !keys.metaKey)
-      return { x: points[0].x, y: points[0].y, lines: [] }
+    if (total >= 3 && first && length(p, first) * z <= 8 && !keys.ctrlKey && !keys.metaKey)
+      return { x: first.x, y: first.y, lines: [] }
     if (keys.shiftKey && anchor) return { ...constrain(p, anchor), lines: [] }
-    return snapToInk(p, bounds.current, points, z, keys, pins.current)
+    const q = snapToInk(p, bounds.current, points, z, keys, pins.current)
+    if (!points.length && !keys.altKey && q.pin?.end && q.pin.layer === id)
+      q.pin = { ...q.pin, name: q.pin.name + ' · 이어 그리기' }
+    return q
   }
   function move(p: Point, keys: Keys) {
     if (tool === 'pen') track(penTarget(p, keys))
@@ -188,7 +220,7 @@ export function useAuthoring({
       if (pin !== hover?.pin) track(pin ? { ...pin, lines: [], pin } : undefined)
     }
   }
-  const nearStart = (q: Point) => points.length >= 3 && length(q, points[0]) * z < 0.1
+  const nearStart = (q: Point) => total >= 3 && first && length(q, first) * z < 0.1
   function start(p: Point, e: Press) {
     if (!isDrawTool(tool)) return null
     const base = { x: e.clientX, y: e.clientY }
@@ -196,6 +228,10 @@ export function useAuthoring({
       const next = penTarget(p, e)
       if (nearStart(next)) return { ...base, finish: () => finish(true) }
       if (points.length >= 2 && length(points.at(-1)!, next) * z <= 3) return { ...base, finish: () => finish() }
+      const join =
+        !points.length && !e.altKey && next.pin?.end && next.pin.layer === id
+          ? extension(pins.current, next.pin.end, doc)
+          : undefined
       const anchor = { x: next.x, y: next.y }
       function knot(dx: number, dy: number, event: Keys): CurveKnot {
         if (Math.hypot(dx, dy) * z < 2) return anchor
@@ -210,6 +246,7 @@ export function useAuthoring({
         cancel: () => sketch(undefined),
         move: (dx: number, dy: number, event: Press) => sketch(knot(dx, dy, event)),
         finish: (dx: number, dy: number, event: Press) => {
+          if (join) continuePen(join)
           place([...points, knot(dx, dy, event)])
           sketch(undefined)
         },
@@ -310,7 +347,42 @@ export function useAuthoring({
         </>
       )}
       {tool === 'pen' && (
-        <PenPreview points={points} tip={tip} hover={hover} closing={!!hover && nearStart(hover)} z={z} />
+        <>
+          {resume && (
+            <g
+              className="stroke-ends"
+              transform={'scale(' + z + ')'}
+              stroke="#0d99ff"
+              fill="white"
+              strokeWidth={1.5 / z}
+            >
+              <circle cx={resume.to.x} cy={resume.to.y} r={5 / z} />
+            </g>
+          )}
+          {!points.length && (
+            <g
+              className="stroke-ends"
+              transform={'scale(' + z + ')'}
+              stroke="#0d99ff"
+              fill="white"
+              strokeWidth={1.5 / z}
+            >
+              {pins.current
+                .filter((p) => p.layer === id && p.end)
+                .slice(0, 60)
+                .map((p, i) => (
+                  <circle key={i} cx={p.x} cy={p.y} r={4.5 / z} />
+                ))}
+            </g>
+          )}
+          <PenPreview
+            points={points}
+            tip={tip}
+            hover={hover}
+            closing={hover && nearStart(hover) ? first : undefined}
+            z={z}
+          />
+        </>
       )}
       {tool === 'pencil' && trace.length > 1 && (
         <path
@@ -330,14 +402,17 @@ export function useAuthoring({
       <strong>{name}</strong>
       {tool === 'pen' && points.length ? (
         <>
-          <span>{points.length}개 점</span>
+          <span>
+            {resume ? '이어 그리기 · ' : ''}
+            {total}개 점
+          </span>
           <button title="마지막 점 취소 (Backspace)" onClick={undo}>
             <Undo2 />
           </button>
-          <button disabled={points.length < 3} onClick={() => finish(true)}>
+          <button disabled={total < 3} onClick={() => finish(true)}>
             경로 닫기
           </button>
-          <button disabled={points.length < 2} onClick={() => finish()}>
+          <button disabled={total < 2} onClick={() => finish()}>
             <Check />
             완료
             <CornerDownLeft />

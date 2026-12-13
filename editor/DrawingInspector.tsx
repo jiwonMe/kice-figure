@@ -86,7 +86,12 @@ export function DrawingInspector({
               <p>연결점을 눌러 옆에 추가하거나 빈 곳으로 드래그하세요. Shift를 누르면 직각으로 꺾입니다.</p>
             </>
           )}
-          {tool === 'pen' && <p>마지막 점을 취소하려면 Backspace, 전체 경로를 취소하려면 Esc를 누르세요.</p>}
+          {tool === 'pen' && (
+            <p>
+              선택한 선의 양 끝에서 이어 그릴 수 있습니다. Alt를 누르고 클릭하면 새 선이 시작됩니다. Backspace로
+              마지막 점을 지우고 Esc로 취소하세요.
+            </p>
+          )}
           {(tool === 'dimension' || connectorTool(tool)) && (
             <p>
               빗면의 두 점에 맞추면 점을 옮길 때 선이 따라옵니다. Ctrl 또는 ⌘을 누르고 그리면 연결하지 않습니다.

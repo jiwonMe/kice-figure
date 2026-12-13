@@ -1,0 +1,38 @@
+.path-tools.draw-hint {
+  gap: 3px;
+  padding: 4px 5px;
+  max-width: calc(100% - 10px);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.path-tools.draw-hint strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+  max-width: 116px;
+  color: #ccc;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.path-tools.draw-hint button {
+  flex-shrink: 0;
+  min-width: 26px;
+  border-radius: 5px;
+}
+.path-tools.draw-hint button span {
+  white-space: nowrap;
+}
+.path-tools.draw-hint button:last-child:has(.lucide-check) {
+  margin-left: 3px;
+}
+@media (max-width: 1100px) {
+  .path-tools.draw-hint strong {
+    display: none;
+  }
+}
+@media (max-width: 950px) {
+  .path-tools.draw-hint button span {
+    display: none;
+  }
+}

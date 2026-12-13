@@ -31,7 +31,7 @@ import { partBounds } from '../src/circuit-palette'
 import { inlineRange } from '../src/circuit-sheet'
 
 export type Box = { x: number; y: number; w: number; h: number }
-export type Drag = (dx: number, dy: number, shift?: boolean, precise?: boolean) => Change[]
+export type Drag = (dx: number, dy: number, shift?: boolean, precise?: boolean, independent?: boolean) => Change[]
 export type LinkPreview = {
   bond?: boolean
   origin: { x: number; y: number }
