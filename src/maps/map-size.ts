@@ -59,6 +59,11 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     if (m.offsetX != null) m.offsetX = px(m.offsetX);
     if (m.grid?.labels) m.grid.fontSize = px(m.grid.fontSize ?? Math.min((source.fontSize ?? 24) * 0.69, 15));
     else if (m.grid?.fontSize != null) m.grid.fontSize = px(m.grid.fontSize);
+    if (m.borderStyle) {
+      const s = m.borderStyle;
+      s.strokeWidth = px(s.strokeWidth ?? source.strokeWidth ?? 0.65);
+      s.dash = (s.dash ?? [2, 1.5]).map(px);
+    }
     for (const layer of [m.grid, m.rivers, m.lakes])
       if (layer) {
         layer.strokeWidth = px(

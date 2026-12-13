@@ -16,6 +16,11 @@ export interface MapLineStyle {
   strokeWidth?: number;
   dash?: number[];
 }
+export const borderModes = ["each", "outline", "hideWithin"] as const;
+export interface BorderScope {
+  mode: (typeof borderModes)[number];
+  ids: string[];
+}
 export interface MapRoute extends MapLineStyle {
   from: number;
   to: number;
@@ -97,6 +102,10 @@ export interface WorldMapMark {
   stroke?: string;
   strokeWidth?: number;
   borders?: boolean;
+  /** A subset of the atlas' present-day borders. Does not infer historical boundaries. */
+  borderScope?: BorderScope;
+  /** No dash uses the atlas style, [] is a solid line. */
+  borderStyle?: MapLineStyle;
   equatorLabel?: boolean;
   fontSize?: number;
   countries?: MapRegion[];

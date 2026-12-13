@@ -76108,6 +76108,55 @@
         "borders": {
           "type": "boolean"
         },
+        "borderScope": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "enum": [
+                "each",
+                "outline",
+                "hideWithin"
+              ]
+            },
+            "ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[0-9]{3}$"
+              }
+            }
+          },
+          "required": [
+            "mode",
+            "ids"
+          ]
+        },
+        "borderStyle": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stroke": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "strokeWidth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "dash": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 0,
+              "maxItems": 16
+            }
+          }
+        },
         "equatorLabel": {
           "type": "boolean"
         },

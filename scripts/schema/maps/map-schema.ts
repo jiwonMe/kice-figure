@@ -1,5 +1,5 @@
 import {cardStyle} from "../diagrams/card-schema.js";
-import {worldProjections, mapGlyphs, areaEdges} from "../../../src/maps/world-types.js";
+import {borderModes, worldProjections, mapGlyphs, areaEdges} from "../../../src/maps/world-types.js";
 import {id as nonempty, inkPattern, positive, number, flag, object} from "../diagram-schema.js";
 const ref = (name: string) => ({$ref: "#/definitions/" + name});
 const nonnegative = {type: "number", minimum: 0};
@@ -171,6 +171,14 @@ export function mapDefinitions() {
       stroke: nonempty,
       strokeWidth: nonnegative,
       borders: {type: "boolean"},
+      borderScope: object(
+        {
+          mode: {enum: borderModes},
+          ids: {type: "array", uniqueItems: true, minItems: 1, items: {type: "string", pattern: "^[0-9]{3}$"}},
+        },
+        ["mode", "ids"],
+      ),
+      borderStyle: object({...line, dash: {...line.dash, minItems: 0}}),
       equatorLabel: {type: "boolean"},
       fontSize: positive,
       pins: {type: "array", items: pin},

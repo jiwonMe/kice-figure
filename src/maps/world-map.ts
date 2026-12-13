@@ -1,4 +1,5 @@
 import {geoArea, geoBounds, geoPath} from "d3-geo";
+import {scopedBorders} from "./world-borders.js";
 import {routeMarks} from "./world-routes.js";
 import {pinMarks} from "./world-symbols.js";
 import {mapPath} from "./map-path.js";
@@ -125,10 +126,12 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
   const path = previewAtlas ? geoPath(projection).digits(2) : mapPath(projection, m.detail, m.islandMinArea);
   const geo = geography(previewAtlas ?? topology);
   const {width, height, equator} = m;
-  const key = viewKey(m) + (m.borders ? "b" : "");
+  const key = viewKey(m) + (m.borders ? "b" + JSON.stringify(m.borderScope ?? null) : "");
   let cached = previewAtlas ? undefined : paths.get(key);
   if (!cached) {
-    cached = {land: path(geo.land) ?? "", borders: m.borders ? (path(geo.borders) ?? "") : ""};
+    const borders =
+      m.borders && m.borderScope ? scopedBorders(previewAtlas ?? topology, m.borderScope, countryIds) : geo.borders;
+    cached = {land: path(geo.land) ?? "", borders: m.borders ? (path(borders) ?? "") : ""};
     if (!previewAtlas) {
       if (paths.size >= 6) paths.delete(paths.keys().next().value!);
       paths.set(key, cached);
@@ -146,7 +149,9 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
   const sphere = radial(m) || m.projection === "equalEarth" ? path({type: "Sphere"}) : undefined;
   if (sphere === null) marks.length = 0;
   if (sphere) marks[0] = {type: "path", encode: {update: {path: val(sphere), fill: val(m.waterFill ?? "#e6e6e6")}}};
-  function outline(d: string, fill: string, dashed = false) {
+  function outline(d: string, fill: string, border = false, painted = false) {
+    const style = border ? m.borderStyle : undefined;
+    const dash = border ? (style?.dash ?? [2, 1.5]) : undefined;
     if (!d) return;
     marks.push({
       type: "path",
@@ -154,10 +159,10 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
         update: {
           path: val(d),
           fill: val(fill),
-          stroke: val(ink),
-          strokeWidth: val(weight),
+          stroke: val(style?.stroke ?? ink),
+          strokeWidth: val(painted && m.borderScope ? 0 : (style?.strokeWidth ?? weight)),
           strokeJoin: val("round"),
-          ...(dashed && {strokeDash: {value: [2, 1.5]}}),
+          ...(dash?.length && {strokeDash: {value: dash}}),
         },
       },
     });
@@ -173,7 +178,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     if (fill || row.pattern)
       for (const shape of matches) {
         const d = path(shape) ?? "";
-        outline(d, fill ?? m.landFill ?? "#ffffff");
+        outline(d, fill ?? m.landFill ?? "#ffffff", false, true);
         patterns.add(d, row.pattern);
       }
     if (row.label || row.radius || row.card) {
@@ -185,6 +190,8 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
   }
   marks.push(...patterns.marks());
   if (m.rivers || m.lakes) marks.push(...waterMarks(m, key, !!previewAtlas));
+  if (m.borderScope && m.countries?.some((r) => r.pattern || r.fill !== undefined || r.value !== undefined))
+    outline(cached.land, "transparent");
   outline(cached.borders, "transparent", true);
   if (m.grid) marks.push(...worldGrid(m, key));
   marks.push(...labels);

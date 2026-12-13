@@ -14,7 +14,7 @@ const item = (page, id) =>
     .locator('[data-place="' + id + '"] button')
     .first();
 const zone = (page, id) => studio(page).locator('[data-region-id="' + id + '"]');
-async function pickZone(page, id, key) {
+async function pickZone(page, id, key, button = "left") {
   const [x, y] = await zone(page, id).evaluate((el) => {
     const box = el.getBoundingClientRect();
     for (let j = 0; j < 13; j++)
@@ -26,7 +26,7 @@ async function pickZone(page, id, key) {
     throw Error("No selectable point in " + el.dataset.regionId);
   });
   if (key) await page.keyboard.down(key);
-  await page.mouse.click(x, y);
+  await page.mouse.click(x, y, {button});
   if (key) await page.keyboard.up(key);
 }
 const label = (page, id) => studio(page).locator('.ms-label-hit[data-key="' + id + '"]');
@@ -43,6 +43,26 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapBorders({page, wait, shot, get}) {
+    await startMap(page, "세계 지도");
+    await input(page, "세계 지도 범위").selectOption({label: "유럽"});
+    await find(page, "프랑스");
+    await find(page, "독일", "Control");
+    await wait(480);
+    await pickZone(page, "276", undefined, "right");
+    await page.getByRole("menuitem", {name: "선택국 사이 국경선 숨기기"}).click();
+    await wait(280);
+    await input(page, "선택한 국가의 국경선").selectOption("outline");
+    await input(page, "선 길이").fill("4");
+    await input(page, "선 길이").press("Enter");
+    await wait(250);
+    await shot("map-border-edit");
+    await result(page);
+    const m = await get();
+    assert.deepEqual(m.borderScope, {mode: "outline", ids: ["250", "276"]});
+    assert.equal(m.borderStyle.dash[0], 4);
+    await shot("map-border-stage");
+  },
   async mapCards({page, wait, get, last, shot, drag, h}) {
     await startMap(page, "세계 지도");
     await input(page, "세계 지도 범위").selectOption({label: "동아시아"});

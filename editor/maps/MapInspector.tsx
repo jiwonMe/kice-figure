@@ -27,6 +27,7 @@ import { atCity } from '../../src/maps/world-cities'
 import { sequences, type Studio } from './useMapStudio'
 import { Toggle, Swatch, LabelField, Measure } from './MapInputs'
 import { MapClassesPanel } from './MapData'
+import { BorderControls } from './BorderControls'
 import { MapAppearance } from './MapAppearance'
 
 export function SymbolChoice({ s }: { s: Studio }) {
@@ -202,6 +203,7 @@ function RegionStyle({ s }: { s: Studio }) {
         )}
       </div>
       <RegionPattern s={s} />
+      {s.m.type === 'worldMap' && <BorderControls s={s} m={s.m} />}
     </section>
   )
 }

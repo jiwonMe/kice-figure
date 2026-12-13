@@ -1,3 +1,4 @@
+import { setBorders } from '../../src/maps/world-borders'
 import { linkCards } from '../../src/maps/card-edit'
 import { ContextMenu } from 'radix-ui'
 import {
@@ -109,6 +110,11 @@ export function Context({ s }: { s: Studio }) {
               item(MessageSquareText, '설명 카드 연결', () => s.change(linkCards(s.m, s.items, s.ids)))}
             {item(ListOrdered, '선택 순서로 기호 넣기', () => s.mark())}
             {s.regions.length > 0 && !s.points.length && item(Type, '지명 넣기', () => s.mark(s.ids, 'name'))}
+            {s.m.type === 'worldMap' &&
+              s.regions.length > 1 &&
+              item(ScanLine, '선택국 사이 국경선 숨기기', () => {
+                if (s.m.type === 'worldMap') s.change(setBorders(s.m, s.regions, 'hideWithin'))
+              })}
             {s.regions.length > 0 && item(Pipette, '회색 음영', () => s.style({ fill: '#c4c4c4' }))}
             {marked && item(WandSparkles, '기호 겹침 정리', () => s.arrange())}
             {s.points.length > 0 && s.regions.length === 0 && item(Scan, '선택 지점 맞춤', () => s.frame())}
