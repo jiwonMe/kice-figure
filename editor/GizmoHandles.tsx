@@ -329,6 +329,8 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'axisFoot':
     case 'axisOrigin':
     case 'axisBreak':return <StateGrip {...{shape,z}}/>
+    case 'intrusionEdge':
+    case 'intrusionPin':
     case 'faultLine':
     case 'faultPin':
     case 'faultShift':
@@ -792,6 +794,8 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'plotSide':return label+' · '+formatSize(shape.offset)
     case 'axisFoot':return label+'  '+formatSize(shape.value)
     case 'axisOrigin':return '원점을 끌어 그래프 이동'
+    case 'intrusionEdge':return label+' · 당겨 한쪽만 조절 · Shift로 중심 유지'
+    case 'intrusionPin':return label+(shape.edge?' · 경계를 따라 이동':' · 휘기 · Shift 수평')
     case 'faultLine':return '단층 · 좌우로 이동 · 선택하면 낙차와 양 끝을 바꿀 수 있습니다'
     case 'faultPin':return label+' · 경계를 따라 이동 · Shift 수직'
     case 'faultShift':return '오른쪽 지층을 위아래로 이동 · Shift로 5씩'
@@ -1063,6 +1067,8 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'pathArrow':return formatSize(s.at*100)+'%'
     case 'axisBreak':return formatSize(s.at)
     case 'signalProbe':return 'X '+formatSize(s.x)+'   Y '+formatSize(s.y)
+    case 'intrusionEdge':return '너비 '+formatSize(s.width)
+    case 'intrusionPin':return xy
     case 'faultLine':return formatSize(s.angle)+'°'
     case 'faultPin':return 'X '+formatSize(s.value)
     case 'faultShift':return '낙차 '+formatSize(s.value)

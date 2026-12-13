@@ -45,12 +45,34 @@ export interface SectionFault {
   startX: number;
   endX: number;
   throw?: number;
+  /** Translate horizontally as well to keep slip parallel to the fault plane. */
+  along?: boolean;
   strokeWidth?: number;
   stroke?: string;
   dash?: number[];
   arrows?: boolean;
   label?: OffsetLabel;
   endLabel?: OffsetLabel;
+}
+export interface IntrusionWidth {
+  /** Normalized depth between the two contact heights, from zero to one. */
+  at: number;
+  center: number;
+  width: number;
+}
+export interface Intrusion {
+  id: string;
+  first: string;
+  last: string;
+  sections: IntrusionWidth[];
+  smooth?: boolean;
+  /** Older intrusions follow the faulted interval and its vertical throw. */
+  faulted?: boolean;
+  fill?: string;
+  pattern?: InkPattern;
+  stroke?: string;
+  strokeWidth?: number;
+  label?: OffsetLabel;
 }
 export interface StrataMark extends DiagramPoint {
   type: "strata";
@@ -60,6 +82,7 @@ export interface StrataMark extends DiagramPoint {
   beds: Stratum[];
   fragments?: RockFragment[];
   fault?: SectionFault;
+  intrusions?: Intrusion[];
   stroke?: string;
   strokeWidth?: number;
   fontSize?: number;

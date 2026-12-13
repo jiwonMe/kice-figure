@@ -18,7 +18,6 @@ function reverse(a: CurveKnot[]) {
 function path(a: CurveKnot[], b: CurveKnot[]) {
   return curvePath(a) + "L" + curvePath(reverse(b)).slice(1) + "Z";
 }
-const shifted = (line: HorizonLayout, dy: number) => line.knots.map((p) => ({...p, y: p.y + dy}));
 
 export function faultGeometry(m: StrataMark, contacts: HorizonLayout[]) {
   const f = m.fault;
@@ -37,6 +36,15 @@ export function faultGeometry(m: StrataMark, contacts: HorizonLayout[]) {
     h = end.y - start.y,
     len = Math.hypot(w, h);
   if (h < 0.001) throw Error("단층의 아래쪽 끝을 위쪽 끝보다 낮게 놓아 주세요.");
+  const dx = f.along ? (dy * w) / h : 0;
+  if (Math.abs(dx) > width * 4) throw Error("단층 기울기에 비해 낙차가 큽니다.");
+  const localX = (x: number) => Math.max(0, Math.min(width, x - dx));
+  function shifted(line: HorizonLayout, dy: number) {
+    const knots = line.knots.map((p) => ({...p, x: p.x + dx, y: p.y + dy}));
+    if (dx > 0) knots.unshift({x: 0, y: knots[0].y});
+    if (dx < 0) knots.push({x: width, y: knots.at(-1)!.y});
+    return knots;
+  }
   const center = {x: (end.x + start.x) / 2, y: (end.y + start.y) / 2};
   const leftEdge = cut(top, start.x),
     rightEdge = cut(bottom, end.x);
@@ -51,9 +59,24 @@ export function faultGeometry(m: StrataMark, contacts: HorizonLayout[]) {
     const y = contacts[i].at(x);
     if (!live(i) || !dy) return {x, y};
     if (!rightOf({x, y})) return {x, y};
-    const q = {x, y: y + dy};
+    const q = {x: x === width ? width : x + dx, y: (x === width ? contacts[i].at(localX(width)) : y) + dy};
+    if (q.x < 0 || q.x > width) return;
     return between(q) && rightOf(q) ? q : undefined;
   };
+  // A displaced contact can appear twice under the cursor, one on each side.
+  // Keep the original x as well as the visible point so edits land on the curve.
+  function contactAt(i: number, x: number, near?: number) {
+    const surface = contacts[i],
+      y = surface.at(x);
+    const plain = {x, y, original: x};
+    if (!live(i) || !dy) return plain;
+    const original = localX(x),
+      moved = {x, y: surface.at(original) + dy, original};
+    const a = !rightOf(plain),
+      b = between(moved) && rightOf(moved);
+    if (a && (!b || near === undefined || Math.abs(near - y) <= Math.abs(near - moved.y))) return plain;
+    if (b) return moved;
+  }
   function edges(i: number) {
     const h = contacts[i];
     if (!live(i) || !dy) return [{d: h.d, offset: 0, clip: undefined}];
@@ -62,9 +85,9 @@ export function faultGeometry(m: StrataMark, contacts: HorizonLayout[]) {
       {d: curvePath(shifted(h, dy)), offset: dy, clip: right},
     ];
   }
-  function faces(i: number) {
+  function faces(i: number, end = i) {
     const roof = contacts[i],
-      floor = contacts[i + 1],
+      floor = contacts[end + 1],
       d = roof.d + "L" + floor.back + "Z";
     if (!dy || i < first || i > last) return [{d, offset: 0, clip: undefined}];
     // Keep the envelope fixed. Where a block drops, expose the uppermost bed
@@ -74,10 +97,21 @@ export function faultGeometry(m: StrataMark, contacts: HorizonLayout[]) {
       {x: width, y},
     ];
     const a = i === first ? level(Math.min(top.lo, top.lo + dy)) : shifted(roof, dy);
-    const b = i === last ? level(Math.max(bottom.hi, bottom.hi + dy)) : shifted(floor, dy);
+    const b = end === last ? level(Math.max(bottom.hi, bottom.hi + dy)) : shifted(floor, dy);
     return [
       {d, offset: 0, clip: left},
       {d: path(a, b), offset: dy, clip: right},
+    ];
+  }
+  // Intersect an overlying body with a contiguous range of exposed beds.
+  // The outer mask only applies inside the fault's own span.
+  function bands(i: number, j: number) {
+    const full = (a: number, b: number) => ({d: path(contacts[a].knots, contacts[b + 1].knots), clip: undefined});
+    if (!dy || (!live(i) && !live(j + 1))) return [full(i, j)];
+    return [
+      ...(i < first ? [full(i, first - 1)] : []),
+      ...faces(Math.max(first, i), Math.min(last, j)),
+      ...(j > last ? [full(last + 1, j)] : []),
     ];
   }
   const angle = (Math.atan2(h, w) * 180) / Math.PI;
@@ -90,6 +124,8 @@ export function faultGeometry(m: StrataMark, contacts: HorizonLayout[]) {
     first,
     last,
     dy,
+    dx,
+    localX,
     top,
     bottom,
     start,
@@ -103,6 +139,8 @@ export function faultGeometry(m: StrataMark, contacts: HorizonLayout[]) {
     angle,
     between,
     rightOf,
+    contactAt,
+    bands,
     edgePoint,
     shift,
     faces,
@@ -115,7 +153,7 @@ export type FaultLayout = NonNullable<ReturnType<typeof faultGeometry>>;
 export function bedAt(contacts: HorizonLayout[], fault: FaultLayout | undefined, p: Point) {
   if (fault?.between(p) && fault.rightOf(p)) {
     const y = p.y - fault.dy;
-    for (let i = fault.first; i < fault.last; i++) if (y < contacts[i + 1].at(p.x)) return i;
+    for (let i = fault.first; i < fault.last; i++) if (y < contacts[i + 1].at(fault.localX(p.x))) return i;
     return fault.last;
   }
   return contacts.findIndex((a, i) => i < contacts.length - 1 && p.y >= a.at(p.x) && p.y <= contacts[i + 1].at(p.x));

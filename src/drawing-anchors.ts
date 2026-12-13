@@ -53,7 +53,7 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       break;
     }
     case "strata": {
-      const {contacts, sections, pieces, fault} = strataLayout(m);
+      const {contacts, sections, pieces, fault, bodies} = strataLayout(m);
       if (fault) {
         point(fault.start, "단층 위쪽", "fault:start");
         point(fault.end, "단층 아래쪽", "fault:end");
@@ -69,6 +69,14 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
         if (mid) point(mid, "경계 중점", "contact:" + i + ":middle");
       }
       for (const {bed, center} of sections) point(center, "지층 중심", "bed:" + bed.id);
+      for (const {spec, at, displayed} of bodies) {
+        for (const [i, s] of spec.sections.entries()) {
+          const p = at(s.at);
+          point(displayed(p.center, p.y), "암맥 중심", "intrusion:" + spec.id + ":" + i);
+          point(displayed(p.center - p.width / 2, p.y), "암맥 왼쪽");
+          point(displayed(p.center + p.width / 2, p.y), "암맥 오른쪽");
+        }
+      }
       for (const {f} of pieces) point(f, "암편 중심", "fragment:" + f.id);
       break;
     }

@@ -21900,6 +21900,221 @@
           },
           "minItems": 0
         },
+        "intrusions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "first": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "last": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "sections": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "center": {
+                      "type": "number"
+                    },
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "at",
+                    "center",
+                    "width"
+                  ]
+                },
+                "minItems": 2
+              },
+              "smooth": {
+                "type": "boolean"
+              },
+              "faulted": {
+                "type": "boolean"
+              },
+              "fill": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "pattern": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "hatch",
+                      "dots",
+                      "brick",
+                      "crosses",
+                      "chevron",
+                      "bars",
+                      "pebbles",
+                      "grain",
+                      "fibers"
+                    ]
+                  },
+                  "pitch": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "offset": {
+                    "type": "number"
+                  },
+                  "angle": {
+                    "type": "number"
+                  },
+                  "spacing": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "size": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "phase": {
+                    "type": "number"
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "seed": {
+                    "type": "integer"
+                  },
+                  "length": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "opacity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "spacing"
+                ]
+              },
+              "label": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "font": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "mathSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "leading": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "emptyLineHeight": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "box": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "height": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "corner": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "height"
+                    ]
+                  },
+                  "circle": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "leader": {
+                    "type": "boolean"
+                  },
+                  "haloWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "text"
+                ]
+              },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "strokeWidth": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "id",
+              "first",
+              "last",
+              "sections"
+            ]
+          },
+          "minItems": 0
+        },
         "fault": {
           "type": "object",
           "additionalProperties": false,
@@ -21920,6 +22135,9 @@
             },
             "throw": {
               "type": "number"
+            },
+            "along": {
+              "type": "boolean"
             },
             "strokeWidth": {
               "type": "number",

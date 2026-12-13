@@ -1,5 +1,5 @@
-import {faultGeometry} from "./strata-fault.js";
-import type {Horizon, RockFragment, StrataMark} from "./strata-types.js";
+import {faultGeometry, type FaultLayout} from "./strata-fault.js";
+import type {Horizon, Intrusion, RockFragment, StrataMark} from "./strata-types.js";
 import type {DiagramPoint as Point} from "./diagram-types.js";
 import {curvePath, type CurveKnot} from "./cubic.js";
 import {seeded} from "./seeded.js";
@@ -173,6 +173,101 @@ export function fragmentLayout(f: RockFragment) {
   return {f, local, rx, ry, d: curvePath([...knots, knots[0]]) + "Z"};
 }
 
+/** Use center and thickness as independent splines so positive thickness
+ * stays positive, even at a very narrow neck or along a sharp bend. */
+function intrusionLayout(m: StrataMark, spec: Intrusion, contacts: HorizonLayout[], fault?: FaultLayout) {
+  const cut = spec.faulted ? fault : undefined;
+  const first = cut?.first ?? m.beds.findIndex((v) => v.id === spec.first);
+  const last = cut?.last ?? m.beds.findIndex((v) => v.id === spec.last);
+  if (first < 0 || last < first) throw Error("관입한 지층의 순서를 확인해 주세요.");
+  const top = contacts[first],
+    bottom = contacts[last + 1],
+    samples = spec.sections;
+  if (
+    samples[0].at !== 0 ||
+    samples.at(-1)!.at !== 1 ||
+    samples.some((q) => q.width <= 0 || q.center < 0 || q.center > m.width)
+  )
+    throw Error("암맥 위쪽은 0%, 아래쪽은 100%이며 중심은 단면 안에 있어야 합니다.");
+  const level = (i: number, x: number) => (cut ? undefined : fault?.contactAt(i, x)?.y) ?? contacts[i].at(x);
+  const y = level(first, samples[0].center),
+    endY = level(last + 1, samples.at(-1)!.center),
+    height = endY - y;
+  if (height < 0.001) throw Error("암맥의 아래쪽을 시작점보다 낮게 놓아 주세요.");
+  const profile = (key: "center" | "width") =>
+    horizonLayout(
+      {
+        y: samples[0][key],
+        endY: samples.at(-1)![key],
+        smooth: spec.smooth,
+        points: samples.slice(1, -1).map((v) => point(v.at * height, v[key])),
+      },
+      height,
+    );
+  const axis = profile("center"),
+    span = profile("width");
+  const at = (u: number) => ({at: u, center: axis.at(u * height), width: span.at(u * height), y: y + u * height});
+  const center = point(axis.at(height / 2), y + height / 2);
+  const clip = top.d + "L" + bottom.back + "Z";
+  const margin = cut ? 0 : Math.abs(fault?.dy ?? 0);
+  function edge(side: number, offset: number): CurveKnot[] {
+    const list = axis.knots.map((k, index) => {
+      const w = span.knots[index];
+      const q: CurveKnot = point(k.y + (side * w.y) / 2, k.x + y + offset);
+      if (k.in && w.in) q.in = point(k.in.y + (side * w.in.y) / 2, k.in.x);
+      if (k.out && w.out) q.out = point(k.out.y + (side * w.out.y) / 2, k.out.x);
+      return q;
+    });
+    return [
+      point(list[0].x, Math.min(top.lo - margin, y + offset) - 1),
+      ...list,
+      point(list.at(-1)!.x, Math.max(bottom.hi + margin, endY + offset) + 1),
+    ];
+  }
+  function side(offset: number, mask: string, outer?: string) {
+    const run = offset && cut ? cut.dx : 0;
+    const translate = (q: CurveKnot) => ({...q, x: q.x + run});
+    const left = edge(-1, offset).map(translate),
+      right = edge(1, offset).map(translate);
+    const reverse = right
+      .slice()
+      .reverse()
+      .map((k) => ({...k, in: k.out, out: k.in}));
+    const d = curvePath(left) + "L" + curvePath(reverse).slice(1) + "Z";
+    return {d, clip: mask, outer, stroke: curvePath(left) + curvePath(right), offset, run};
+  }
+  const faces =
+    cut && cut.dy
+      ? [side(0, cut.left), side(cut.dy, cut.right)]
+      : fault
+        ? fault.bands(first, last).map(({d, clip}) => side(0, d, clip))
+        : [side(0, clip)];
+  const dx = Math.max(...samples.map((v) => Math.abs(v.center - center.x) + v.width / 2));
+  const radius = Math.hypot(dx, Math.max(center.y - top.lo, bottom.hi - center.y) + Math.abs(fault?.dy ?? 0));
+  const displayed = (x: number, y: number) => {
+    if (!cut?.dy || !cut.rightOf({x, y})) return point(x, y);
+    const moved = x + cut.dx;
+    return point(moved, clamp(y + cut.dy, top.at(moved), bottom.at(moved)));
+  };
+  return {
+    spec,
+    first,
+    last,
+    top,
+    bottom,
+    faces,
+    center,
+    radius,
+    at,
+    displayed,
+    anchor: displayed(center.x, center.y),
+    height,
+    y,
+    endY,
+    spine: curvePath(edge(0, 0).slice(1, -1)),
+  };
+}
+
 export function strataLayout(m: StrataMark) {
   const {width, beds} = m,
     fs = m.fontSize ?? 20,
@@ -211,5 +306,7 @@ export function strataLayout(m: StrataMark) {
   const sides =
     "M0," + first.at(0) + "L0," + last.at(0) + "M" + width + "," + first.at(width) + "L" + width + "," + last.at(width);
   const lines = contacts.map((c, i) => fault?.edges(i) ?? [{d: c.d, offset: 0, clip: undefined}]);
-  return {contacts, sections, pieces, outline, sides, fs, sw, width, fault, lines};
+  const bodies = (m.intrusions ?? []).map((spec) => intrusionLayout(m, spec, contacts, fault));
+  if (new Set(bodies.map((v) => v.spec.id)).size !== bodies.length) throw Error("암맥 이름이 중복됩니다.");
+  return {contacts, sections, pieces, bodies, outline, sides, fs, sw, width, fault, lines};
 }

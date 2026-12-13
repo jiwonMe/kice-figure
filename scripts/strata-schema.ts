@@ -29,6 +29,22 @@ const horizon = object(
   },
   ["y"],
 );
+const thickness = object({at: fraction, center: number, width: positive}, ["at", "center", "width"]);
+const intrusion = object(
+  {
+    id,
+    first: id,
+    last: id,
+    sections: list(thickness, 2),
+    smooth: flag,
+    faulted: flag,
+    fill: id,
+    pattern: inkPattern,
+    label: offsetLabel,
+    ...stroke,
+  },
+  ["id", "first", "last", "sections"],
+);
 const bed = object({id, title: id, bottom: horizon, fill: id, pattern: inkPattern, label: offsetLabel}, [
   "id",
   "bottom",
@@ -56,6 +72,7 @@ export const strata = object(
     surface: horizon,
     beds: list(bed, 1),
     fragments: list(fragment),
+    intrusions: list(intrusion),
     fault: object(
       {
         first: id,
@@ -63,6 +80,7 @@ export const strata = object(
         startX: number,
         endX: number,
         throw: number,
+        along: flag,
         strokeWidth: positive,
         stroke: id,
         dash: list(positive, 1),

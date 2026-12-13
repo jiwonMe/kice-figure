@@ -19,6 +19,28 @@ export function ClippedGrip({ d, children }: { d?: string; children: ReactNode }
 
 export function ProfileGrip({ shape: s, z }: { shape: ProfileShape; z: number }) {
   switch (s.kind) {
+    case 'intrusionEdge':
+      return (
+        <g transform={s.sign < 0 ? 'scale(-1 1)' : undefined}>
+          <rect x={-5} y={-10} width={17} height={20} rx={5} className="handle-target" />
+          <path d="M0 -6L7 0L0 6Z" className="control-surface" />
+          <path d="M9 -4L13 0L9 4" className="part-line part-detail" />
+        </g>
+      )
+    case 'intrusionPin':
+      return (
+        <>
+          <line
+            x1={-s.width * z * 0.5}
+            x2={s.width * z * 0.5}
+            className="part-guide"
+            style={{ pointerEvents: 'none' }}
+          />
+          <circle r={Math.min(10, Math.max(5, s.width * z * 0.36))} className="handle-target" />
+          <NodeGrip r={s.edge ? 4.2 : 5} />
+          {s.edge ? <path className="part-line" d="M-2 0H2" /> : <circle r={1.6} className="glyph" />}
+        </>
+      )
     case 'faultLine': {
       const h = s.length * z * 0.5
       return (
@@ -159,13 +181,15 @@ export function ProfileGrip({ shape: s, z }: { shape: ProfileShape; z: number })
     case 'contourPath':
       return (
         <g transform={'scale(' + z + ') translate(' + -s.x + ' ' + -s.y + ')'}>
-          <ClippedGrip d={s.clip}>
-            {!s.filled && <path d={s.d} className="part-hit" vectorEffect="non-scaling-stroke" />}
-            <path
-              d={s.d}
-              className={s.filled ? 'part-outline' : 'part-line traced-path'}
-              vectorEffect="non-scaling-stroke"
-            />
+          <ClippedGrip d={s.outer}>
+            <ClippedGrip d={s.clip}>
+              {!s.filled && <path d={s.d} className="part-hit" vectorEffect="non-scaling-stroke" />}
+              <path
+                d={s.d}
+                className={s.filled ? 'part-outline' : 'part-line traced-path'}
+                vectorEffect="non-scaling-stroke"
+              />
+            </ClippedGrip>
           </ClippedGrip>
         </g>
       )

@@ -1,6 +1,84 @@
 import assert from "node:assert/strict";
 
 export default {
+  async intrusion({page, wait, get, drag, h, shot, pick, open, fresh, tap}) {
+    const box = await page.locator(".drawing>svg").boundingBox();
+    const stroke = async (x, y, u = x, v = y) => {
+      await page.mouse.move(box.x + x, box.y + y);
+      await page.mouse.down();
+      if (u !== x || v !== y) await page.mouse.move(box.x + u, box.y + v, {steps: 7});
+      await page.mouse.up();
+      await wait(250);
+    };
+    const button = async (name) => {
+      await page.getByRole("button", {name, exact: true}).click();
+      await wait();
+    };
+    const edit = async (label, value) => {
+      const b = await page.locator(".drawing text[data-label-index]").filter({hasText: label}).first().boundingBox();
+      await page.mouse.dblclick(b.x + b.width / 2, b.y + b.height / 2);
+      const input = page.getByRole("textbox", {name: "라벨 편집"});
+      await input.fill(value);
+      await input.press("Enter");
+      await wait();
+    };
+    await page.keyboard.press("Shift+b");
+    const n = page.getByRole("spinbutton", {name: "처음 나눌 층 수", exact: true}).first();
+    await n.fill("4");
+    await n.press("Enter");
+    await wait();
+    await stroke(160, 64, 562, 324);
+    await button("암맥 그리기");
+    await stroke(380, 129, 254, 324);
+    const body = async () => (await get()).intrusions[0];
+    const a = await body();
+    assert.equal(a.first, "B2");
+    assert.equal(a.last, "B4");
+    assert.equal(a.sections.length, 3);
+    await shot("dyke-drawn");
+    await drag(h("1번 암맥 1번 단면 중심"), 35, 25);
+    const moved = (await body()).sections[1];
+    assert(moved.center > a.sections[1].center + 15);
+    assert(moved.at > 0.55);
+    await page.keyboard.down("Shift");
+    await drag(h("1번 암맥 1번 단면 오른쪽 너비"), 25, 0);
+    await page.keyboard.up("Shift");
+    const expanded = (await body()).sections[1];
+    assert.equal(expanded.center, moved.center);
+    assert(expanded.width > moved.width + 22);
+    await tap(h("1번 암맥 1구간 너비점 추가"));
+    assert.equal((await body()).sections.length, 4);
+    await button("선택한 암맥 무늬");
+    await drag(h("1번 암맥 무늬 가로 간격"), 18, 0);
+    assert.notEqual((await body()).pattern.pitch, a.pattern.pitch);
+    await button("무늬 편집 완료");
+    await button("암맥 이름 표시");
+    await edit("1번 암맥", "화강암");
+    assert.equal((await body()).label.text, "화강암");
+    await button("단층 긋기");
+    await stroke(260, 129, 424, 324);
+    await drag(h("오른쪽 지층 낙차"), 0, 32);
+    await page.getByText("단층면을 따라 이동", {exact: true}).locator("..").getByText("On", {exact: true}).click();
+    await wait();
+    assert.equal((await get()).fault.along, true);
+    await pick("편집 대상", "intrusions:I1");
+    await pick("관입 시점", "before");
+    assert.equal((await body()).faulted, true);
+    await shot("dyke-faulted");
+    await pick("관입 시점", "after");
+    assert.equal((await body()).faulted, false);
+    await button("암맥 삭제");
+    assert.equal((await get()).intrusions.length, 0);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await body()).sections.length, 4);
+    await fresh();
+    await open("지층 단면과 주상도", "2025-CSAT-earth1-Q16-F01");
+    assert.equal((await get()).intrusions.length, 2);
+    await edit("B", "암맥 B");
+    assert.equal((await get()).intrusions[1].label.text, "암맥 B");
+    await shot("dyke-reopened");
+  },
   async fault({page, wait, get, drag, h, shot, click, pick}) {
     const box = await page.locator(".drawing>svg").boundingBox();
     const stroke = async (x, y, u = x, v = y) => {

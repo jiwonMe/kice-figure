@@ -5,7 +5,7 @@ import {strataLayout} from "./strata-geometry.js";
 import type {StrataMark} from "./strata-types.js";
 
 export function strata(m: StrataMark) {
-  const {sections, contacts, pieces, outline, sides, fs, sw, fault, lines} = strataLayout(m);
+  const {sections, contacts, pieces, bodies, outline, sides, fs, sw, fault, lines} = strataLayout(m);
   const p = new DiagramPainter(sw),
     stroke = m.stroke ?? "black";
   function face(target: DiagramPainter, d: string, source: (typeof sections)[number], radius = source.radius) {
@@ -13,25 +13,27 @@ export function strata(m: StrataMark) {
     target.path(d, 0, bed.fill ?? "white");
     if (bed.pattern) inkPattern(target, d, bed.pattern, origin, radius);
   }
-  function clipped(clip: string | undefined, draw: (q: DiagramPainter) => void) {
-    if (!clip) return draw(p);
+  function clipped(clip: string | undefined, draw: (q: DiagramPainter) => void, target = p) {
+    if (!clip) return draw(target);
     const q = new DiagramPainter(sw);
     draw(q);
-    if (q.marks.length) p.marks.push({type: "group", clip: {path: {signal: JSON.stringify(clip)}}, marks: q.marks});
+    if (q.marks.length)
+      target.marks.push({type: "group", clip: {path: {signal: JSON.stringify(clip)}}, marks: q.marks});
   }
   for (const [i, section] of sections.entries())
     for (const {d, offset, clip} of section.faces) {
       const extra =
         fault && ((i === fault.first && offset > 0) || (i === fault.last && offset < 0)) ? Math.abs(offset) : 0;
-      const source = offset ? {...section, origin: {...section.origin, y: section.origin.y + offset}} : section;
-      clipped(clip, (q) => face(q, d, source, section.radius + extra));
+      const dx = offset ? (fault?.dx ?? 0) : 0;
+      const source = offset ? {...section, origin: {x: section.origin.x + dx, y: section.origin.y + offset}} : section;
+      clipped(clip, (q) => face(q, d, source, section.radius + extra + Math.abs(dx)));
     }
-  function line(i: number) {
+  function line(i: number, target = p) {
     const {profile} = contacts[i];
     const weight = profile.strokeWidth ?? sw;
     if (weight > 0)
       for (const {d, clip} of lines[i])
-        clipped(clip, (q) => q.path(d, weight, undefined, profile.stroke ?? stroke, "butt", profile.dash));
+        clipped(clip, (q) => q.path(d, weight, undefined, profile.stroke ?? stroke, "butt", profile.dash), target);
   }
   for (let i = 1; i < contacts.length - 1; i++) line(i);
   if (pieces.length) {
@@ -44,6 +46,36 @@ export function strata(m: StrataMark) {
     }
     p.marks.push({type: "group", clip: {path: {signal: JSON.stringify(outline)}}, marks: q.marks});
   }
+  function bodiesAt(before: boolean) {
+    for (const {spec, faces, center, radius, first, last} of bodies) {
+      if (!!spec.faulted !== before) continue;
+      for (const {clip, outer, d, stroke: edges, offset, run} of faces) {
+        clipped(outer, (target) =>
+          clipped(
+            clip,
+            (q) => {
+              q.path(d, 0, spec.fill ?? "white");
+              if (spec.pattern) inkPattern(q, d, spec.pattern, {x: center.x + run, y: center.y + offset}, radius);
+              if (spec.strokeWidth !== 0) q.path(edges, spec.strokeWidth ?? sw, undefined, spec.stroke ?? stroke);
+            },
+            target,
+          ),
+        );
+        // Restore only the two contact segments painted over by this body.
+        clipped(outer, (target) =>
+          clipped(
+            d,
+            (q) => {
+              if (first > 0) line(first, q);
+              if (last + 1 < contacts.length - 1) line(last + 1, q);
+            },
+            target,
+          ),
+        );
+      }
+    }
+  }
+  bodiesAt(true);
   if (fault) {
     const {f, start, end, arrow, dy, len} = fault;
     const color = f.stroke ?? stroke;
@@ -56,10 +88,12 @@ export function strata(m: StrataMark) {
       }
     }
   }
+  bodiesAt(false);
   p.path(sides, sw, undefined, stroke, "square");
   line(0);
   line(contacts.length - 1);
   for (const {bed, center} of sections) offsetLabel(p, bed.label, center, fs);
+  for (const {spec, anchor} of bodies) offsetLabel(p, spec.label, anchor, fs);
   if (fault) {
     offsetLabel(p, fault.f.label, fault.start, fs, 0, -fs * 0.66);
     offsetLabel(p, fault.f.endLabel, fault.end, fs, fs * 0.45, fs * 0.62);

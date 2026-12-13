@@ -1,3 +1,4 @@
+import { IntrusionControls } from './IntrusionControls'
 import { Plus, Trash2, Copy, Waves, Split } from 'lucide-react'
 import type { StrataMark } from '../src/strata-types'
 import { strataLayout } from '../src/strata-geometry'
@@ -33,7 +34,7 @@ export function StrataControls(props: ScienceProps<StrataMark>) {
       },
     }),
     { num, text, clear, change, set, toggle } = fields
-  const { sections, contacts, pieces, width, fs, sw } = strataLayout(m)
+  const { sections, contacts, pieces, width, fs, sw, fault } = strataLayout(m)
   const key = focusPart && strataPart(m, focusPart) ? focusPart : 'beds:' + m.beds[0].id
   const { i, j, kind } = strataPart(m, key)!
   const bedOptions = m.beds.map((b, k): [string, string] => [
@@ -45,7 +46,13 @@ export function StrataControls(props: ScienceProps<StrataMark>) {
     k === 0 ? '지표면' : k === m.beds.length ? '단면 바닥' : k + '번 경계',
   ])
   const chosen =
-    kind === 'point' ? 'contact:' + i : kind === 'pattern' || kind === 'strata' ? bedOptions[i][0] : key
+    kind === 'texture' || kind === 'station'
+      ? 'intrusions:' + m.intrusions![i].id
+      : kind === 'point'
+        ? 'contact:' + i
+        : kind === 'pattern' || kind === 'strata'
+          ? bedOptions[i][0]
+          : key
   const select = (v: string) => selectPart(v)
   const apply = ({ key, next }: { key: string; next: StrataMark }) => selectPart(key, next)
   const drop = (focus: string) => selectPart(focus, removeStrataPart(m, key))
@@ -55,6 +62,7 @@ export function StrataControls(props: ScienceProps<StrataMark>) {
       value={chosen}
       options={[
         ...bedOptions,
+        ...(m.intrusions ?? []).map((v, i): [string, string] => ['intrusions:' + v.id, i + 1 + '번 암맥']),
         ...lines,
         ...(m.fault ? [['fault', '단층'] as [string, string]] : []),
         ...pieces.map(({ f }, i): [string, string] => ['fragments:' + f.id, i + 1 + '번 암편']),
@@ -118,6 +126,14 @@ export function StrataControls(props: ScienceProps<StrataMark>) {
       {num(['fontSize'], '기본 글자 크기', fs, 1, 150)}
     </Section>
   )
+  if (kind === 'intrusions' || kind === 'texture' || kind === 'station')
+    return (
+      <>
+        {overview}
+        <IntrusionControls {...props} {...{ kind, i, j }} beds={bedOptions} />
+        {options}
+      </>
+    )
   if (kind === 'fault' && m.fault) {
     const f = m.fault,
       p = ['fault']
@@ -153,6 +169,12 @@ export function StrataControls(props: ScienceProps<StrataMark>) {
                   높이 맞추기
                 </button>
               </div>
+              {toggle([...p, 'along'], '단층면을 따라 이동')}
+              {f.along && (
+                <p className="science-help">
+                  가로 이동 {Number((fault?.dx ?? 0).toFixed(2))} px · 세로 이동 {f.throw ?? 0} px
+                </p>
+              )}
               {toggle([...p, 'arrows'], '이동 방향 화살표')}
             </>
           ) : (

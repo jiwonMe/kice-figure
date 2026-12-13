@@ -17,7 +17,7 @@ const dashes = lengths("dash guideDash breakDash ropeDash");
 const units: Record<string, [number, number | undefined, Set<string>]> = {
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length dashOffset")],
-  strata: [20, 1.18, lengths("endY amplitude wavelength phase startX endX throw")],
+  strata: [20, 1.18, lengths("endY amplitude wavelength phase startX endX throw center")],
   trajectory: [22, 1.15, lengths("rise sway center length dot")],
   pendulum: [26, 1.22, lengths("length dot offset extension outside ropeWidth square to")],
   inclineTrack: [22, 1.12, lengths(guides + " length offset normalOffset lift armWidth pinRadius thickness curl")],

@@ -46,6 +46,14 @@ export function makeStrata(x: number, y: number, unit = 1): Mark {
 export function strataPart(m: Mark, key: string) {
   const index = (prefix: string) =>
     key.startsWith(prefix + ":") ? m.beds.findIndex((b) => b.id === key.slice(prefix.length + 1)) : -1;
+  for (const kind of ["intrusions", "texture"] as const)
+    if (key.startsWith(kind + ":")) {
+      const i = m.intrusions?.findIndex((v) => v.id === key.slice(kind.length + 1)) ?? -1;
+      if (i >= 0 && (kind !== "texture" || m.intrusions![i].pattern)) return {kind, i, j: 0} as const;
+    }
+  const handle = /^station:(\d+):(\d+)$/.exec(key);
+  if (handle && m.intrusions?.[+handle[1]]?.sections[+handle[2]])
+    return {kind: "station", i: +handle[1], j: +handle[2]} as const;
   if (key === "fault" && m.fault)
     return {
       kind: "fault",
@@ -168,7 +176,12 @@ export function splitBed(m: Mark, i: number, x: number, y: number, shift = false
   for (const h of shift ? [follow()] : [{y: round(y)}, follow()]) {
     const beds = m.beds.slice();
     beds.splice(i, 1, {...bed, bottom: h}, {id, bottom: bed.bottom});
-    const next = {...m, beds, ...(m.fault?.last === bed.id && {fault: {...m.fault, last: id}})};
+    const next = {
+      ...m,
+      beds,
+      ...(m.fault?.last === bed.id && {fault: {...m.fault, last: id}}),
+      ...(m.intrusions && {intrusions: m.intrusions.map((b) => (b.last === bed.id ? {...b, last: id} : b))}),
+    };
     try {
       strataLayout(next);
       return {key: "contact:" + (i + 1), next};
@@ -192,6 +205,12 @@ export function resizeSection(m: Mark, width: number) {
     width,
     ...(m.surface && {surface: adjust(m.surface)}),
     ...(m.fault && {fault: {...m.fault, startX: m.fault.startX * scale, endX: m.fault.endX * scale}}),
+    ...(m.intrusions && {
+      intrusions: m.intrusions.map((b) => ({
+        ...b,
+        sections: b.sections.map((q) => ({...q, center: q.center * scale, width: q.width * scale})),
+      })),
+    }),
     beds: m.beds.map((b) => ({...b, bottom: adjust(b.bottom)})),
     ...(m.fragments && {fragments: m.fragments.map((f) => ({...f, x: f.x * scale}))}),
   };
@@ -215,8 +234,19 @@ export function removeStrataPart(m: Mark, key: string): Mark {
   if (!part) return m;
   const {i, j, kind} = part;
   let next = structuredClone(m);
-  if (kind === "fault") delete next.fault;
-  else if (kind === "pattern") delete next.beds[i].pattern;
+  if (kind === "intrusions") next.intrusions!.splice(i, 1);
+  else if (kind === "texture") delete next.intrusions![i].pattern;
+  else if (kind === "station" && j > 0 && j < next.intrusions![i].sections.length - 1)
+    next.intrusions![i].sections.splice(j, 1);
+  else if (kind === "fault") {
+    for (const b of next.intrusions ?? [])
+      if (b.faulted) {
+        b.first = next.fault!.first;
+        b.last = next.fault!.last;
+        delete b.faulted;
+      }
+    delete next.fault;
+  } else if (kind === "pattern") delete next.beds[i].pattern;
   else if (kind === "fragments") next.fragments!.splice(j, 1);
   else if (kind === "point") contactAt(next, i).points!.splice(j, 1);
   else if (kind === "contact" && i > 0 && i < m.beds.length) {
@@ -228,10 +258,12 @@ export function removeStrataPart(m: Mark, key: string): Mark {
     const [removed] = next.beds.splice(i, 1);
     for (const f of next.fragments ?? []) if (f.source === removed.id) f.source = next.beds[Math.max(0, i - 1)].id;
   } else return m;
-  if (next.fault) {
+  if (kind === "beds" || kind === "contact") {
     const ref = next.beds[Math.max(0, i - 1)].id;
-    if (!next.beds.some((b) => b.id === next.fault!.first)) next.fault.first = ref;
-    if (!next.beds.some((b) => b.id === next.fault!.last)) next.fault.last = ref;
+    for (const piece of [...(next.intrusions ?? []), ...(next.fault ? [next.fault] : [])]) {
+      if (!next.beds.some((b) => b.id === piece.first)) piece.first = ref;
+      if (!next.beds.some((b) => b.id === piece.last)) piece.last = ref;
+    }
   }
   try {
     strataLayout(next);
@@ -315,8 +347,8 @@ export function strataSheet(m: Mark, base: import("./figure-path.js").Path): imp
 
 /** Attach the drawn line to the nearest roof and floor. A click spans
  * the stack. The same editor gesture can replace a fault without losing its style. */
-export function placeFault(m: Mark, a: Point, b?: Point, vertical = false) {
-  const {contacts} = strataLayout(m);
+function attachedRange(m: Mark, a: Point, b?: Point, vertical = false, afterFault = false) {
+  const {contacts, fault} = strataLayout(m);
   let start = a,
     end = b ?? a;
   if (end.y < start.y) [start, end] = [end, start];
@@ -324,7 +356,9 @@ export function placeFault(m: Mark, a: Point, b?: Point, vertical = false) {
     let index = 0,
       dist = Infinity;
     contacts.forEach((h, i) => {
-      const d = Math.abs(h.at(p.x) - p.y);
+      const level = afterFault && fault ? fault.contactAt(i, p.x, p.y)?.y : h.at(p.x);
+      if (level === undefined) return;
+      const d = Math.abs(level - p.y);
       if (d < dist) {
         dist = d;
         index = i;
@@ -335,16 +369,10 @@ export function placeFault(m: Mark, a: Point, b?: Point, vertical = false) {
   const x = (v: number) => round(clamp(v, 0, m.width));
   const first = b ? Math.min(m.beds.length - 1, nearest(start)) : 0;
   const last = b ? Math.max(first, nearest(end) - 1) : m.beds.length - 1;
-  const next = {
-    ...m,
-    fault: {
-      ...m.fault,
-      startX: x(start.x),
-      endX: vertical ? x(start.x) : x(end.x),
-      first: m.beds[first].id,
-      last: m.beds[last].id,
-    },
-  };
+  return {startX: x(start.x), endX: vertical ? x(start.x) : x(end.x), first: m.beds[first].id, last: m.beds[last].id};
+}
+export function placeFault(m: Mark, a: Point, b?: Point, vertical = false) {
+  const next = {...m, fault: {...m.fault, ...attachedRange(m, a, b, vertical)}};
   try {
     const {fault} = strataLayout(next);
     if (!fault) return;
@@ -373,4 +401,89 @@ export function slideFault(m: Mark, dx: number, side?: "startX" | "endX", vertic
   } catch {
     return m;
   }
+}
+
+export function placeIntrusion(m: Mark, a: Point, b?: Point, vertical = false) {
+  const {first, last, startX, endX} = attachedRange(m, a, b, vertical, true);
+  const list = m.intrusions ?? [],
+    id = nextId(list, "I");
+  const size = m.fontSize ?? 20,
+    width = round(Math.min(size * 1.45, m.width * 0.28));
+  const sections = [
+    {at: 0, center: startX, width},
+    {at: 0.5, center: round((startX + endX) / 2), width},
+    {at: 1, center: endX, width},
+  ];
+  const next: Mark = {
+    ...m,
+    intrusions: [
+      ...list,
+      {
+        id,
+        first,
+        last,
+        sections,
+        fill: "#e5e5e5",
+        pattern: {kind: "chevron", spacing: round(size * 0.56), size: round((m.strokeWidth ?? 1.18) * 0.8)},
+      },
+    ],
+  };
+  try {
+    const body = strataLayout(next).bodies.at(-1)!;
+    return {key: "intrusions:" + id, next, body};
+  } catch {
+    return;
+  }
+}
+
+export function shapeIntrusion(
+  m: Mark,
+  i: number,
+  j: number,
+  dx: number,
+  dy: number,
+  side: -1 | 0 | 1 = 0,
+  shift = false,
+) {
+  const next = structuredClone(m);
+  const spec = next.intrusions![i],
+    parts = spec.sections,
+    q = parts[j];
+  const n = (x: number) => clamp(round(x), 0, m.width);
+  if (j < 0) {
+    const centers = parts.map((s) => s.center);
+    const d = clamp(dx, -Math.min(...centers), m.width - Math.max(...centers));
+    for (const p of parts) p.center = n(p.center + d);
+  } else if (side) {
+    const width = Math.max(0.25, round(q.width + (shift ? 2 : 1) * side * dx));
+    if (!shift) q.center = n(q.center + (side * (width - q.width)) / 2);
+    q.width = width;
+  } else {
+    q.center = n(q.center + dx);
+    if (!shift && j > 0 && j + 1 < parts.length) {
+      const {height} = strataLayout(m).bodies[i];
+      q.at = clamp(+(q.at + dy / height).toFixed(6), parts[j - 1].at + 0.000001, parts[j + 1].at - 0.000001);
+    }
+  }
+  try {
+    strataLayout(next);
+    return next;
+  } catch {
+    return m;
+  }
+}
+export function insertStation(m: Mark, i: number, j?: number) {
+  const {spec, at} = strataLayout(m).bodies[i];
+  const a = spec.sections;
+  const gaps = a.slice(1).map((v, k) => v.at - a[k].at);
+  const k = j ?? gaps.indexOf(Math.max(...gaps));
+  if (!(gaps[k] > 0.00001) || a.length >= 1026) return;
+  const p = at((a[k].at + a[k + 1].at) / 2);
+  const next = structuredClone(m);
+  next.intrusions![i].sections.splice(k + 1, 0, {
+    at: p.at,
+    center: round(p.center),
+    width: Math.max(0.0001, round(p.width)),
+  });
+  return {key: "station:" + i + ":" + (k + 1), next};
 }

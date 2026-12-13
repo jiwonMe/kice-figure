@@ -1,9 +1,10 @@
 import type { PointerEvent } from 'react'
-import { ChartNoAxesColumn, Check, Plus, Split, Waves, Diamond, SwatchBook, Type } from 'lucide-react'
+import { Spline, ChartNoAxesColumn, Check, Plus, Split, Waves, Diamond, SwatchBook, Type } from 'lucide-react'
 import { ClippedGrip } from './ProfileGrip'
 import { bedAt } from '../src/strata-fault'
 import { strataLayout, fragmentLayout } from '../src/strata-geometry'
 import {
+  placeIntrusion,
   placeFault,
   addFragment,
   appendBed,
@@ -20,9 +21,9 @@ import { usePlacement } from './usePlacement'
 import { node, round, type Document } from './model'
 
 type Press = PointerEvent<HTMLDivElement>
-type Mode = 'fault' | 'split' | 'fragment' | 'bend'
+type Mode = 'intrude' | 'fault' | 'split' | 'fragment' | 'bend'
 type Ghost = {
-  lines?: { d: string; clip?: string }[]
+  lines?: { d: string; clip?: string; outer?: string }[]
   key: string
   next: Mark
   d: string
@@ -47,6 +48,9 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
   const origin = useLayerOrigin(m, id, svg, z)
   const { mode, choose, ghost, preview, leave, finish, active } = usePlacement<Mode, Ghost>(id, !!m)
   const part = m && focusPart ? strataPart(m, focusPart) : undefined
+  const bodyPart =
+    part && (part.kind === 'intrusions' || part.kind === 'texture' || part.kind === 'station') ? part : undefined
+  const intrusion = bodyPart && m?.intrusions?.[bodyPart.i]
   const floor = !!part && (part.kind === 'point' || part.kind === 'contact')
   const i = Math.max(0, Math.min((m?.beds.length ?? 1) - 1, (part?.i ?? 0) - (floor ? 1 : 0)))
   const bed = m?.beds[i],
@@ -64,6 +68,19 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
       a = start ?? { x, y }
     const dragged = start && Math.hypot(start.x - x, start.y - y) * z > 4
     if (a.x < 0 || a.x > m.width) return
+    if (mode === 'intrude') {
+      const r = placeIntrusion(m, a, dragged ? { x, y } : undefined, e.shiftKey)
+      if (!r) return
+      return {
+        key: r.key,
+        next: r.next,
+        x: r.body.anchor.x,
+        y: r.body.anchor.y,
+        d: r.body.spine,
+        lines: r.body.faces,
+        title: '암맥 너비 ' + round(r.body.spec.sections[0].width),
+      }
+    }
     if (mode === 'fault') {
       const r = placeFault(m, a, dragged ? { x, y } : undefined, e.shiftKey)
       if (!r) return
@@ -80,24 +97,30 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
     if (mode === 'bend') {
       const nearest = scene.contacts
         .map((q, k) => {
-          const y = scene.fault ? scene.fault.edgePoint(k, a.x)?.y : q.at(a.x)
-          return { k, dist: y === undefined ? Infinity : Math.abs(y - a.y), value: y ?? 0 }
+          const hit = scene.fault ? scene.fault.contactAt(k, a.x, a.y) : { original: a.x, y: q.at(a.x) }
+          return {
+            k,
+            original: hit?.original ?? a.x,
+            dist: hit === undefined ? Infinity : Math.abs(hit.y - a.y),
+            value: hit?.y ?? 0,
+          }
         })
         .sort((a, b) => a.dist - b.dist)[0]
       const k = nearest.k
       if (nearest.dist * z > 40) return
-      const result = splitContact(m, k, a.x)
+      const result = splitContact(m, k, nearest.original)
       if (!result) return
       const j = Number(result.key.split(':')[2])
       const next = moveBoundaryPoint(result.next, k, j, e.shiftKey ? 0 : x - a.x, y - nearest.value)
       const layout = strataLayout(next)
       const line = layout.contacts[k]
       const p = line.controls[j + 1]
+      const visible = layout.fault?.edgePoint(k, p.x)
       return {
         key: result.key,
         next,
-        x: p.x,
-        y: layout.fault?.edgePoint(k, p.x)?.y ?? line.at(p.x),
+        x: visible?.x ?? p.x,
+        y: visible?.y ?? line.at(p.x),
         d: line.d,
         lines: layout.lines[k],
         title: '굴곡점',
@@ -116,14 +139,15 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
       return { ...result, ...center, d, title: round(w) + ' × ' + round(h) }
     }
     const localY = a.y - (scene.fault?.shift(a) ?? 0)
-    const result = splitBed(m, target, a.x, localY, e.shiftKey)
+    const origX = scene.fault?.shift(a) ? scene.fault.localX(a.x) : a.x
+    const result = splitBed(m, target, origX, localY, e.shiftKey)
     if (!result) return
     const index = target + 1
     const slope = dragged && Math.abs(x - a.x) * z > 8 && !e.shiftKey ? (y - a.y) / (x - a.x) : 0
     const next = slope
       ? changeContact(result.next, index, (_, t) => ({
-          y: round(localY - a.x * slope * t),
-          endY: round(localY + (m.width - a.x) * slope * t),
+          y: round(localY - origX * slope * t),
+          endY: round(localY + (m.width - origX) * slope * t),
         }))
       : result.next
     const layout = strataLayout(next),
@@ -132,7 +156,7 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
       key: result.key,
       next,
       x: a.x,
-      y: layout.fault?.edgePoint(index, a.x)?.y ?? contact.at(a.x),
+      y: layout.fault?.edgePoint(index, origX)?.y ?? contact.at(a.x),
       lines: layout.lines[index],
       d: contact.d,
       title: 'Y ' + round(contact.at(0)) + (slope ? ' → ' + round(contact.at(m.width)) : ''),
@@ -172,6 +196,7 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
             ['split', '경계 넣기', Split],
             ['bend', '굴곡점 넣기', Waves],
             ['fault', m.fault ? '단층 다시 긋기' : '단층 긋기', ChartNoAxesColumn],
+            ['intrude', '암맥 그리기', Spline],
             ['fragment', '암편 놓기', Diamond],
           ] as const
         ).map(([key, title, Icon]) => (
@@ -203,10 +228,11 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
           <span>한 층</span>
         </button>
         <button
-          title="선택한 지층 무늬"
-          aria-label="선택한 지층 무늬"
+          title={intrusion ? '선택한 암맥 무늬' : '선택한 지층 무늬'}
+          aria-label={intrusion ? '선택한 암맥 무늬' : '선택한 지층 무늬'}
           onClick={() => {
             finish()
+            if (intrusion) return select(id, (intrusion.pattern ? 'texture:' : 'intrusions:') + intrusion.id)
             select(id, (bed.pattern ? 'pattern:' : 'beds:') + bed.id)
           }}
         >
@@ -214,10 +240,20 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
           <span>무늬</span>
         </button>
         <button
-          aria-label="지층 이름 표시"
-          title="지층 이름 표시 후 더블클릭해 편집"
+          aria-label={intrusion ? '암맥 이름 표시' : '지층 이름 표시'}
+          title={(intrusion ? '암맥' : '지층') + ' 이름 표시 후 더블클릭해 편집'}
           onClick={() => {
             finish()
+            if (intrusion && bodyPart) {
+              const key = 'intrusions:' + intrusion.id
+              if (intrusion.label) return select(id, key)
+              const intrusions = m.intrusions!.slice()
+              intrusions[bodyPart.i] = {
+                ...intrusion,
+                label: { text: bodyPart.i + 1 + '번 암맥', haloWidth: round(fs * 0.12) },
+              }
+              return editPart(key, { ...m, intrusions })
+            }
             if (bed.label) return select(id, 'beds:' + bed.id)
             const beds = m.beds.slice()
             beds[i] = { ...bed, label: { text: bed.title ?? i + 1 + '층', haloWidth: round(fs * 0.12) } }
@@ -236,13 +272,15 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
       {mode && (
         <div className="plot-ink-row plot-style">
           <small>
-            {mode === 'fault'
-              ? '위 경계에서 아래 경계까지 드래그 · Shift 수직'
-              : mode === 'fragment'
-                ? i + 1 + '층에서 온 암편 · 클릭 또는 드래그'
-                : mode === 'split'
-                  ? '클릭 수평 · 드래그 경사 · Shift 경계 따라 나누기'
-                  : '경계에서 굴곡을 만들 곳을 끄세요'}{' '}
+            {mode === 'intrude'
+              ? '양 끝을 드래그 · Shift 수직 · 만든 뒤 각 높이에서 폭 조절'
+              : mode === 'fault'
+                ? '위 경계에서 아래 경계까지 드래그 · Shift 수직'
+                : mode === 'fragment'
+                  ? i + 1 + '층에서 온 암편 · 클릭 또는 드래그'
+                  : mode === 'split'
+                    ? '클릭 수평 · 드래그 경사 · Shift 경계 따라 나누기'
+                    : '경계에서 굴곡을 만들 곳을 끄세요'}{' '}
             {mode !== 'fault' && '· Alt 연속 '}· 우클릭 완료
           </small>
         </div>
@@ -263,7 +301,7 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
               <path d={d} strokeDasharray={3 / z + ' ' + 3 / z} fill="#0d99ff12" />
             </ClippedGrip>
           ))}
-        {(mode === 'bend' || mode === 'fault') &&
+        {(mode === 'bend' || mode === 'fault' || mode === 'intrude') &&
           scene.lines.flat().map(({ d, clip }, k) => (
             <ClippedGrip d={clip} key={k}>
               <path d={d} opacity={0.45} />
@@ -272,9 +310,11 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
         {ghost && (
           <>
             {ghost.lines ? (
-              ghost.lines.map(({ d, clip }, k) => (
-                <ClippedGrip d={clip} key={k}>
-                  <path d={d} />
+              ghost.lines.map(({ d, clip, outer }, k) => (
+                <ClippedGrip d={outer} key={k}>
+                  <ClippedGrip d={clip}>
+                    <path d={d} fill={mode === 'intrude' ? '#0d99ff24' : 'none'} />
+                  </ClippedGrip>
                 </ClippedGrip>
               ))
             ) : (

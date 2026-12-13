@@ -1,6 +1,8 @@
 import type { StrataMark } from '../src/strata-types'
 import { strataLayout } from '../src/strata-geometry'
 import {
+  shapeIntrusion,
+  insertStation,
   slideFault,
   moveBoundaryPoint,
   changeContact,
@@ -16,7 +18,7 @@ import { offsetGrip } from './label-handles'
 import { dragAngle } from './gizmo-alignment'
 
 export function strataHandles(m: StrataMark, base: Path) {
-  const { width, contacts, sections, pieces, fs, fault, lines } = strataLayout(m),
+  const { width, contacts, sections, pieces, fs, fault, lines, bodies } = strataLayout(m),
     cx = width / 2
   const faces: Handle[] = [],
     edges: Handle[] = [],
@@ -71,11 +73,12 @@ export function strataHandles(m: StrataMark, base: Path) {
     showFor.push(focus)
     for (const [j, q] of h.controls.entries()) {
       const end = j === 0 || j === h.controls.length - 1,
-        yy = fault ? fault.edgePoint(i, q.x)?.y : h.at(q.x)
+        pos = fault ? fault.edgePoint(i, q.x) : { x: q.x, y: h.at(q.x) },
+        yy = pos?.y
       const move: Drag = (x, y, shift) => [[base, moveBoundaryPoint(m, i, j - 1, shift ? 0 : x, y)]]
       if (yy !== undefined)
         points.push({
-          x: q.x,
+          x: pos!.x,
           y: yy,
           focus: end ? focus : focus + ':' + (j - 1),
           showFor,
@@ -92,10 +95,11 @@ export function strataHandles(m: StrataMark, base: Path) {
         const result = splitContact(m, i, mid)
         return result ? [[base, dx || dy ? moveBoundaryPoint(result.next, i, j - 1, dx, dy) : result.next]] : []
       }
-      const midY = fault ? fault.edgePoint(i, mid)?.y : h.at(mid)
+      const midPoint = fault ? fault.edgePoint(i, mid) : { x: mid, y: h.at(mid) },
+        midY = midPoint?.y
       if (midY !== undefined)
         detail.push({
-          x: mid,
+          x: midPoint!.x,
           y: midY,
           focus,
           showFor,
@@ -160,12 +164,88 @@ export function strataHandles(m: StrataMark, base: Path) {
       nudge: (x, y) => update({ angle: angle + x - y }),
     })
   }
+  const rockFaces: Handle[] = [],
+    bodyGrips: Handle[] = []
+  for (const [i, body] of bodies.entries()) {
+    const { spec, faces: plates, center, radius, anchor, at, displayed } = body
+    const p = [...base, 'intrusions', i],
+      focus = 'intrusions:' + spec.id,
+      name = i + 1 + '번 암맥'
+    const showFor = [focus, ...spec.sections.map((_, j) => 'station:' + i + ':' + j)]
+    const move: Drag = (dx) => [[base, shapeIntrusion(m, i, -1, dx, 0)]]
+    const plane = spec.faulted ? fragments : rockFaces
+    for (const { d, clip, outer } of plates)
+      plane.push({
+        ...anchor,
+        focus,
+        label: name,
+        cursor: 'ew-resize',
+        drag: move,
+        visual: { kind: 'contourPath', d, clip, outer, ...anchor, filled: true },
+      })
+    if (spec.label) labels.push(offsetGrip(spec.label, anchor, fs, [...p, 'label'], focus, name + ' 표기'))
+    if (spec.pattern)
+      paint.push(...patternHandles(spec.pattern, [...p, 'pattern'], center, radius, 'texture:' + spec.id, name))
+    for (const [j, q] of spec.sections.entries()) {
+      const local = at(q.at),
+        point = displayed(q.center, local.y),
+        part = 'station:' + i + ':' + j
+      const head = j === 0,
+        tail = j === spec.sections.length - 1
+      if (point.x < 0 || point.x > width) continue
+      const stationDrag =
+        (side: -1 | 0 | 1): Drag =>
+        (dx, dy, shift) => [[base, shapeIntrusion(m, i, j, dx, dy, side, shift)]]
+      const title = name + ' ' + (head ? '위쪽' : tail ? '아래쪽' : j + '번 단면')
+      for (const sign of [-1, 1] as const) {
+        const x = point.x + (q.width / 2) * sign
+        bodyGrips.push({
+          x,
+          y: point.y,
+          focus: part,
+          showFor,
+          cursor: 'ew-resize',
+          label: title + (sign < 0 ? ' 왼쪽 너비' : ' 오른쪽 너비'),
+          visual: { kind: 'intrusionEdge', sign, width: q.width },
+          drag: stationDrag(sign),
+        })
+      }
+      bodyGrips.push({
+        ...point,
+        focus: part,
+        showFor,
+        label: title + ' 중심',
+        cursor: head || tail ? 'ew-resize' : 'move',
+        visual: { kind: 'intrusionPin', width: q.width, edge: head || tail },
+        drag: stationDrag(0),
+      })
+      if (tail) continue
+      const mid = at((q.at + spec.sections[j + 1].at) * 0.5),
+        v = displayed(mid.center, mid.y)
+      if (v.x < 0 || v.x > width || Math.abs(v.y - point.y) < fs * 0.43) continue
+      const insert: Drag = (dx, dy) => {
+        const item = insertStation(m, i, j)
+        return item ? [[base, dx || dy ? shapeIntrusion(item.next, i, j + 1, dx, dy) : item.next]] : []
+      }
+      detail.push({
+        ...v,
+        focus,
+        showFor,
+        label: name + ' ' + (j + 1) + '구간 너비점 추가',
+        cursor: 'copy',
+        visual: { kind: 'curveAdd', index: j },
+        click: () => insert(0, 0),
+        drag: insert,
+      })
+    }
+  }
+  const breakHandles: Handle[] = []
   if (fault) {
     const { start, end, center, angle, len, dy, f, first, last } = fault
     const focus = 'fault',
       showFor = [focus],
       p = [...base, 'fault']
-    edges.push({
+    breakHandles.push({
       ...center,
       focus,
       label: '단층',
@@ -221,5 +301,16 @@ export function strataHandles(m: StrataMark, base: Path) {
     visual: { kind: 'deviceEdge', angle: 0, value: width },
     drag: (dx) => [[base, resizeSection(m, Math.max(1, round(width + dx)))]],
   })
-  return [...faces, ...edges, ...fragments, ...detail, ...labels, ...points, ...paint]
+  return [
+    ...faces,
+    ...edges,
+    ...fragments,
+    ...breakHandles,
+    ...rockFaces,
+    ...detail,
+    ...labels,
+    ...points,
+    ...bodyGrips,
+    ...paint,
+  ]
 }
