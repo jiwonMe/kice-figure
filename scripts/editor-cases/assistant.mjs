@@ -88,6 +88,44 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async aiCityRoute({page, json, shot}) {
+    const log = await service(page, (i, r) => {
+      if (i) return done;
+      const line = r.words.split("\n").find((s) => s.startsWith("worldMap → "));
+      if (!line) return {patch: [], summary: "no map"};
+      return {
+        ...JSON.parse(line.slice("worldMap → ".length)),
+        summary: "서울, 도쿄, 오사카의 위치와 이동 경로를 표시했습니다.",
+      };
+    });
+    await start(page);
+    await configure(page, {reviews: 1, examples: 2});
+    await type(
+      page,
+      "서울에서 도쿄를 거쳐 오사카로 가는 경로를 그려 줘. 기호를 (가)부터 붙이고 10° 간격의 위경선을 넣어 줘.",
+    );
+    await received(page);
+    assert.equal(log.length, 2);
+    assert.ok(log[0].words.includes("126.9978"));
+    assert.ok(!log[0].words.match(/Source example [^\s]+-(?:physics|mulli|saeng|hwahak|jigu)[^\s]+/));
+    assert.ok(log[0].words.match(/Source example [^\s]+-segyeji-/));
+    assert.ok(log[0].words.includes("Source example 2025-CSAT-segyeji-Q11-F01"));
+    assert.ok(log[1].words.includes("/marks/0/pins"));
+    await shot("ai-city-route");
+    await button(page, "적용");
+    await button(page, "도판 AI 닫기");
+    const m = (await json()).marks[0];
+    assert.equal(m.type, "worldMap");
+    assert.equal(m.grid.longitude, 10);
+    assert.deepEqual(
+      m.pins.map((r) => r.label),
+      ["(가)", "(나)", "(다)"],
+    );
+    assert.deepEqual(m.routes, [
+      {from: 0, to: 1},
+      {from: 1, to: 2},
+    ]);
+  },
   async aiMap({page, json, shot}) {
     const log = await service(page, (i, r) => {
       if (i) return done;

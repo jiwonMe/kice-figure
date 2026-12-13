@@ -107,6 +107,7 @@ export function Context({ s }: { s: Studio }) {
             {s.regions.length > 0 && !s.points.length && item(Type, '지명 넣기', () => s.mark(s.ids, 'name'))}
             {s.regions.length > 0 && item(Pipette, '회색 음영', () => s.style({ fill: '#c4c4c4' }))}
             {marked && item(WandSparkles, '기호 겹침 정리', () => s.arrange())}
+            {s.points.length > 0 && s.regions.length === 0 && item(Scan, '선택 지점 맞춤', () => s.frame())}
             {s.regions.length > 0 &&
               item(Scan, s.m.type === 'koreaMap' ? '선택 지역만 보기' : '선택 국가 확대', () => s.frame())}
             <ContextMenu.Separator />

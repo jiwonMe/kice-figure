@@ -11,7 +11,8 @@ import {
   type Place,
 } from "../maps/map-places.js";
 import {koreaGroups, areaName} from "../maps/korea-edit.js";
-import {fitWorld, worldViews, rowsOf, formatSequence} from "../maps/map-edit.js";
+import {worldTerms, worldContext, worldIntent} from "./world-context.js";
+import {worldViews, rowsOf, formatSequence} from "../maps/map-edit.js";
 import type {KoreaMapMark} from "../maps/korea-map.js";
 import type {EditScope, PresetFactory} from "./patch.js";
 
@@ -73,10 +74,7 @@ export function mapTerms(marks: FigureMark[]) {
       if (m.scaleBar) terms.add("축척");
       if (m.insets?.length) terms.add("삽도");
     } else {
-      terms.add("세계지도 세계지리");
-      if (m.routes?.length) terms.add("경로");
-      if (m.pins?.length) terms.add("위치점도");
-      if (m.pins?.some((p) => p.area)) terms.add("범위 영역");
+      terms.add(worldTerms(m));
     }
     if (m.classes) terms.add("단계구분도 범례");
     for (const r of rowsOf(m)) {
@@ -96,21 +94,34 @@ export function mapGuidance(
 ): Result | undefined {
   const query = compact(task);
   const current = maps(doc.marks ?? [], scope);
-  if (
-    !current.length &&
-    (scope.selected?.length ||
-      !/(지도|위치점도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|경위도|koreamap|worldmap)/.test(query))
-  )
-    return;
+  if (!current.length && scope.selected?.length) return;
+  const geographic =
+    /(지도|세계전도|위치점도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|경위도|위경망|경위망|위경선|경위선|지구본|도법|koreamap|worldmap)/.test(
+      query,
+    );
+  if (!current.length && !geographic && !/(항로|경유|도시|거쳐|거치는|대권|항공로|연결|→|경로|->)/.test(query)) return;
+  const intent = worldIntent(task);
+  if (!current.length && !geographic && !intent.travel) return;
   const selected = current[0]?.m;
   const existing = edit || scope.selected?.length ? selected : undefined;
-  const view = areas.find((s) => query.includes(compact(s)));
+  const view =
+    areas.find((s) => query.includes(compact(s))) ??
+    (/북극/.test(query)
+      ? "북극 중심"
+      : /남극/.test(query)
+        ? "남극 중심"
+        : /지구본/.test(query)
+          ? "지구본 · 동아시아"
+          : undefined);
   const foreign = mentioned(countries, query);
   const groups = koreaGroups.filter((g) => g.ids.length > 1 && query.includes(g.name));
   const broad = mentioned(koreaPlaces("province"), query);
   const local = mentioned(koreaPlaces("city"), query);
   const ward = mentioned(koreaPlaces("district"), query);
-  const worldwide = !!view || /세계지도|세계지리|세계전도|worldmap|국가별|북한/.test(query);
+  const worldwide =
+    !!view ||
+    (intent.international && !/시군|행정구역|한국지도|시도별/.test(query)) ||
+    /세계지도|세계지리|세계전도|worldmap|국가별|북한/.test(query);
   const domestic =
     !!groups.length ||
     /한국지도|한국지리|우리나라|남한|시군|행정구역|koreamap/.test(query) ||
@@ -186,6 +197,17 @@ export function mapGuidance(
       field +
       " 배열에서 fill, label, dx, dy, leader로 제어한다. value는 classes를 정의할 때만 쓴다. breaks는 오름차순이고 colors는 경계 수보다 하나 많다.",
   );
+  const world =
+    type === "worldMap"
+      ? worldContext(
+          task,
+          intent,
+          view,
+          create,
+          existing?.type === "worldMap" ? {m: existing, path: current[0].path} : undefined,
+        )
+      : undefined;
+  if (world) notes.push(...world.notes);
   const hint = notes.join("\n");
   if (existing || edit) return {type, hint};
   const set: Record<string, unknown> = {};
@@ -193,24 +215,7 @@ export function mapGuidance(
     set.level = level;
     if (scopeIds.length === 1) set.province = scopeIds[0];
     else if (scopeIds.length > 1) set.provinces = scopeIds;
-  } else if (view) {
-    const template = create("worldMap") as MapObject | undefined;
-    if (template?.type === "worldMap") {
-      const m = fitWorld(template, view);
-      if (m.projection && m.projection !== template.projection)
-        Object.assign(set, {
-          projection: m.projection,
-          centerLatitude: m.centerLatitude,
-          grid: m.grid,
-          clipAngle: m.clipAngle,
-        });
-      Object.assign(set, {
-        scale: +m.scale.toFixed(5),
-        equator: +m.equator.toFixed(4),
-        centralMeridian: m.centralMeridian,
-      });
-    }
-  }
+  } else if (world) Object.assign(set, world.set);
   const sequence = /\(가\)|가나다/.test(query) ? "korean" : /㉠/.test(task) ? "jamo" : "latin";
   if (unique.length && unique.length <= 24)
     set[field] = unique.map(({p}, i) => ({

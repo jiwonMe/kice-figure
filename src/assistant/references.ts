@@ -73,6 +73,16 @@ const aliases = [
     "위치점도",
     "등치지역도",
     "지리기출",
+    "위경선",
+    "경위선",
+    "경위망",
+    "세계전도",
+    "메르카토르",
+    "방위정거",
+    "정사도법",
+    "하천지도",
+    "대권항로",
+    "지구본",
     "국가별음영",
   ],
   ["numberLine", "수직선", "구간표시"],
@@ -183,6 +193,15 @@ export function figureTerms(marks: unknown[]) {
   visit(marks, 0);
   return [...out].join(" ").slice(0, 220);
 }
+// Match the reusable part of a plate, even when its question was
+// indexed under the more general heading of "location map".
+const mapFeatures: [RegExp, RegExp, number][] = [
+  [/항로|이동경로|대권|경유/, /항로/, 72],
+  [/위경선|위경망|경위망|위도|경도/, /위경선|경위망/, 24],
+  [/북극|남극|방위정거/, /방위 정거/, 35],
+  [/하천|강유역|황허|창장|랴오허|수계/, /하천/, 40],
+  [/단계구분도|통계지도/, /단계구분도/, 48],
+];
 export type Hit<T> = {item: T; score: number; reason: string};
 export function referenceIndex<T extends ReferenceRecord>(rows: T[]) {
   const postings = new Map<string, Array<[number, number]>>();
@@ -237,6 +256,10 @@ export function referenceIndex<T extends ReferenceRecord>(rows: T[]) {
         r.exam === want.exam &&
         subject === want.subject;
       let score = scores[i] + (kind ? 44 : 0) + (similar ? 9 : 0);
+      if (formats.has("geographic") && r.terms) {
+        for (const [intent, evidence, weight] of mapFeatures)
+          if (intent.test(s) && evidence.test(r.terms)) score += weight;
+      }
       if (want.year) score += want.year === r.year ? 23 : -9;
       if (want.exam) score += want.exam === r.exam ? 17 : -9;
       if (want.number) score += want.number === r.number ? 24 : -15;

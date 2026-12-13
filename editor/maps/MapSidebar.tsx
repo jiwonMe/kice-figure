@@ -416,19 +416,44 @@ export function MapSidebar({ s }: { s: Studio }) {
       </div>
       <div className="ms-list-bottom">
         {cities ? (
-          <small>클릭 또는 Enter로 추가 · Shift로 여러 곳 선택</small>
+          s.points.length && !s.regions.length ? (
+            <>
+              <button
+                onClick={() => {
+                  s.frame()
+                  s.side('canvas')
+                }}
+              >
+                <Scan />
+                선택 지점 맞춤
+              </button>
+              <small>Shift로 여러 곳 선택</small>
+            </>
+          ) : (
+            <small>클릭 또는 Enter로 추가 · Shift로 여러 곳 선택</small>
+          )
         ) : (
           <>
             <button
-              disabled={!s.regions.length}
+              disabled={!s.regions.length && !s.points.length}
               onClick={() => {
                 s.frame()
                 s.side('canvas')
               }}
-              title={korea ? '선택한 지역만 남기고 크기 맞추기' : '선택한 국가에 도곽 맞추기'}
+              title={
+                korea
+                  ? '선택한 지역만 남기고 크기 맞추기'
+                  : s.regions.length
+                    ? '선택한 국가에 도곽 맞추기'
+                    : '선택한 지점과 이동 경로가 보이도록 도곽 맞추기'
+              }
             >
               <Scan />
-              {korea ? '선택 지역만 보기' : '선택 국가 확대'}
+              {korea
+                ? '선택 지역만 보기'
+                : s.points.length && !s.regions.length
+                  ? '선택 지점 맞춤'
+                  : '선택 국가 확대'}
             </button>
             <button onClick={() => s.data(true)}>
               <FileSpreadsheet />

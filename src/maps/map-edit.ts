@@ -1,3 +1,4 @@
+import {geoBounds} from "d3-geo";
 import {locationAt, radial, clipRadius} from "./world-projection.js";
 import {koreaLayout, type KoreaMapMark} from "./korea-map.js";
 import {countryExtent, mapProjection, type WorldMapMark, type MapPin} from "./world-map.js";
@@ -76,7 +77,7 @@ export function moveMap(m: MapObject, at: MapPoint, to: MapPoint, factor = 1): M
     return {...m, view: {...view, km, east, north}};
   }
   const k = Math.max((0.8 * m.width) / 360, Math.min(m.width * 2, m.scale * factor));
-  if (radial(m) || m.projection === "equalEarth") {
+  if (radial(m) || m.projection === "equalEarth" || m.offsetX) {
     const offsetX = to.x - m.width / 2 + ((m.width / 2 + (m.offsetX ?? 0) - at.x) * k) / m.scale;
     return {...m, scale: k, offsetX, equator: to.y + ((m.equator - at.y) * k) / m.scale};
   }
@@ -196,6 +197,36 @@ export function fitWorld(m: WorldMapMark, name: string): WorldMapMark {
 export function frameCountries(m: WorldMapMark, ids: string[]): WorldMapMark {
   const bounds = countryExtent(ids);
   if (!bounds) return m;
+  return fitBounds(m, bounds);
+}
+/** Longitude intervals can cross 180°. Include the great-circle arcs as
+ * well as their endpoints when framing a journey. */
+export function framePins(m: WorldMapMark, indices?: number[]) {
+  const points = (m.pins ?? []).flatMap((p, i) => (!indices || indices.includes(i) ? [[p.lon, p.lat]] : []));
+  if (!points.length) return m;
+  const lines = (m.routes ?? []).flatMap(({from, to}) => {
+    const a = m.pins?.[from],
+      b = m.pins?.[to];
+    return !a || !b || (indices && (!indices.includes(from) || !indices.includes(to)))
+      ? []
+      : [
+          [
+            [a.lon, a.lat],
+            [b.lon, b.lat],
+          ],
+        ];
+  });
+  const bounds = geoBounds({
+    type: "GeometryCollection",
+    geometries: [
+      {type: "MultiPoint", coordinates: points},
+      {type: "MultiLineString", coordinates: lines},
+    ],
+  });
+  if (!Number.isFinite(bounds.flat().reduce((a, b) => a + b))) return m;
+  return fitBounds(m, bounds, Math.min(m.width / 26, m.height / 16), 1.48);
+}
+function fitBounds(m: WorldMapMark, bounds: [[number, number], [number, number]], limit = Infinity, padding = 1.3) {
   const [[west, south], [east, north]] = bounds;
   const width = east < west ? east + 360 - west : east - west;
   const centralMeridian = wrap(west + width / 2);
@@ -212,7 +243,11 @@ export function frameCountries(m: WorldMapMark, ids: string[]): WorldMapMark {
   const project = mapProjection(probe);
   const top = project([centralMeridian, Math.min(89.9, north)])![1];
   const bottom = project([centralMeridian, Math.max(-89.9, south)])![1];
-  const scale = Math.min(m.width / Math.max(0.5, width * 1.3), m.height / Math.max(0.5, (bottom - top) * 1.3));
+  const scale = Math.min(
+    limit,
+    m.width / Math.max(0.5, width * padding),
+    m.height / Math.max(0.5, (bottom - top) * padding),
+  );
   return {...probe, scale, equator: m.height / 2 - ((top + bottom) / 2) * scale};
 }
 export function frameKorea(m: KoreaMapMark, ids: string[]): KoreaMapMark {

@@ -1,3 +1,4 @@
+import { mapSearchQuery } from '../../src/assistant/world-context'
 import { mapGuidance } from '../../src/assistant/geography'
 import { operationGuide } from '../../src/assistant/guide'
 import type { EditScope } from '../../src/assistant/patch'
@@ -45,7 +46,7 @@ export function relevant(
   return chooseReferences(
     rows,
     searchReferences(rows),
-    task,
+    mapSearchQuery(task),
     figureFormats(doc.marks ?? []),
     amount,
     pins,

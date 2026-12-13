@@ -17,6 +17,7 @@ import {
   groundPoint,
   moveMap,
   frameCountries,
+  framePins,
   frameKorea,
 } from '../../src/maps/map-edit'
 import {
@@ -210,6 +211,12 @@ export function useMapStudio(initial: MapMark) {
     notify(count ? count + '개 기호의 위치를 정리했습니다.' : '도곽 안에 정리할 기호가 없습니다.')
   }
   function frame() {
+    if (m.type === 'worldMap' && !regions.length && points.length) {
+      feature('frame')
+      change(framePins(m, points.map(pinIndex)))
+      highlight('')
+      return
+    }
     if (!regions.length) return
     feature('frame')
     change(m.type === 'koreaMap' ? composeKorea(frameKorea(m, regions)) : frameCountries(m, regions))

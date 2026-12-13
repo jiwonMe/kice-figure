@@ -78,3 +78,30 @@ export function waterChoices(m: WorldMapMark, type: WaterType) {
     (a, b) => Number(b.visible) - Number(a.visible) || a.rank - b.rank || a.label.localeCompare(b.label, "ko"),
   );
 }
+
+// RAG uses only explicitly named water features, without building a viewport.
+export function waterMentions(text: string) {
+  const terms = normalize(text);
+  const names: string[] = [];
+  for (const [label, ids] of Object.entries(courses)) {
+    const words = [label, ...(aliases[label]?.split(" ") ?? [])];
+    if (
+      label.endsWith("강") &&
+      !label.includes("·") &&
+      (label.length >= 5 || ["황허강", "창장강", "랴오허강", "갠지스강", "나일강"].includes(label))
+    )
+      words.push(label.slice(0, -1));
+    if (words.some((word) => word && terms.includes(normalize(word)))) names.push(...ids);
+  }
+  const lakeNames = [
+    ...new Set(
+      (lakes as [number, string, string[]][]).flatMap(([, name]) =>
+        name && name.length >= 3 && name.endsWith("호") && terms.includes(normalize(name)) ? [name] : [],
+      ),
+    ),
+  ];
+  return {rivers: names, lakes: lakeNames};
+}
+export function waterTitle(name: string) {
+  return keys.get(name) ?? name;
+}

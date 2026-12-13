@@ -1,3 +1,5 @@
+import {mapProjection} from "../../src/maps/world-projection.js";
+import {mapSearchQuery} from "../../src/assistant/world-context.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {mapGuidance, mapTerms} from "../../src/assistant/geography.js";
@@ -97,4 +99,58 @@ test("an explicit social subject and number beat generic geography and distracto
   assert.equal(search("2027학년도 6월 세계지리 11번")[0].item.id, "b");
   assert.equal(search("2027학년도 6월 한국지리 11번")[0].reason, "지정한 기출");
   assert.equal(search("2027학년도 6월 동아시아사 11번")[0].item.id, "c");
+});
+
+test("city journeys use real coordinates and zero-based routes in executable preset examples", () => {
+  const task = "서울에서 도쿄를 거쳐 오사카로 가는 경로를 그려 줘. 기호를 (가)부터 붙이고 10° 간격의 위경선을 넣어 줘.";
+  const m = inserted(task) as WorldMapMark;
+  assert.deepEqual(
+    m.pins!.map((p) => [p.label, p.lon, p.lat]),
+    [
+      ["(가)", 126.9978, 37.5683],
+      ["(나)", 139.7495, 35.687],
+      ["(다)", 135.5038, 34.6911],
+    ],
+  );
+  assert.deepEqual(m.routes, [
+    {from: 0, to: 1},
+    {from: 1, to: 2},
+  ]);
+  assert.equal(m.grid!.longitude, 10);
+  assert.equal(m.grid!.latitude, 10);
+  assert.match(mapTerms([m]), /서울.*도쿄.*오사카/);
+  const hint = mapGuidance("두 번째 지점의 이름만 수정", {...blank, marks: [m]}, {selected: ["0"]}, create, true)!;
+  assert.match(hint.hint, /\/marks\/0\/pins.*도쿄/);
+  assert.ok(!hint.set);
+  const via = inserted("서울에서 베이징까지 인천을 거치는 항로에 도시 이름을 써 줘") as WorldMapMark;
+  assert.deepEqual(
+    via.pins?.map((p) => p.label),
+    ["서울", "인천", "베이징"],
+  );
+  assert.equal(mapGuidance("도시 인구 그래프와 이동 경로", blank, {}, create), undefined);
+});
+test("ambiguous cities stay candidates, and river and polar searches use valid built-in keys", () => {
+  const guess = mapGuidance("런던에서 파리까지 항로를 지도에 표시해 줘", blank, {}, create)!;
+  assert.equal(guess.set?.pins, undefined);
+  assert.match(guess.hint, /동일 지명/);
+  const named = inserted("영국 런던에서 프랑스 파리까지 항로를 지도에 표시") as WorldMapMark;
+  assert.equal(named.pins?.length, 2);
+  const m = inserted("동아시아 지도에 황하와 창장, 랴오허를 표시") as WorldMapMark;
+  assert.ok(["Yellow", "Huang", "Yangtze", "Liao", "Xiliao"].every((s) => m.rivers?.names?.includes(s)));
+  assert.ok(!m.rivers?.names?.includes("Amur"));
+  const polar = inserted("북극 중심 방위 정거 도법으로 위경선을 15도 간격으로") as WorldMapMark;
+  assert.equal(polar.centerLatitude, 90);
+  assert.equal(polar.grid?.latitude, 15);
+  assert.match(mapTerms([polar]), /경위망.*북극 중심/);
+});
+test("the short path across the antimeridian is framed on the Pacific and retrieved as a map", () => {
+  const m = inserted("시애틀에서 도쿄를 거쳐 서울로 가는 항로를 그려 줘") as WorldMapMark;
+  assert.ok(Math.abs(m.centralMeridian) > 150);
+  const p = mapProjection(m);
+  for (const {lon, lat} of m.pins!) {
+    const [x, y] = p([lon, lat])!;
+    assert.ok(x > 0 && x < frame.width && y > 0 && y < frame.height);
+  }
+  assert.ok(mapSearchQuery("Seoul → Tokyo").includes("세계지도"));
+  assert.equal(mapSearchQuery("용수철과 A를 연결"), "용수철과 A를 연결");
 });
