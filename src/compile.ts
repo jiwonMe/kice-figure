@@ -214,7 +214,17 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
   }
   if (!scope.marks) return scope;
 
+  // Vega gives every named mark a dataset in this scope. Reusing a
+  // human-readable layer caption (two legends, two tables, etc.) must not
+  // invalidate a plate. Keep the first binding and only rename collisions in
+  // the compiled clone. Sibling groups may still use the same local names.
+  const reserved = (scope.data ?? []).map(d => d.name);
+  const declarations = new Set(reserved);
   for (const mark of scope.marks) {
+    if (mark.name) {
+      if (declarations.has(mark.name)) mark.name = allocate("layer");
+      declarations.add(mark.name);
+    }
     delete mark.locked;
     if ("encode" in mark) resolvePlotPositions(mark.encode, plot);
     if (mark.type !== "interval") continue;
@@ -229,7 +239,13 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
   for (const mark of scope.marks) if (mark.name) targets.set(mark.name, mark);
   const previous = new Map<string, FigureMark>();
   const marks: Mark[] = [];
+  const emitted = new Set(reserved);
   function emit(mark: Mark, source: FigureMark = mark) {
+    // Composite marks may also generate named subparts in the parent scope.
+    if (mark.name) {
+      if (emitted.has(mark.name)) mark.name = allocate("part");
+      emitted.add(mark.name);
+    }
     for (const style of [mark.style].flat()) {
       if (typeof style === "string" && style.startsWith("kice:")) roles.add(style);
     }
