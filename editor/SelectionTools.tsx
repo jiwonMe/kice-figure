@@ -8,6 +8,7 @@ import { PaintField } from './PaintField'
 import { useState } from 'react'
 import {
   Maximize2,
+  Sparkles,
   MoveDown,
   MoveLeft,
   Scan,
@@ -83,11 +84,13 @@ function name(doc: Document, id: string) {
   return label(node(doc, id), Number(id.split('.').at(-1)))
 }
 export function SelectionMenu({
+  assist,
   fitPage,
   tools: t,
   doc,
   hidden,
 }: {
+  assist: (selected: boolean) => void
   fitPage: FitPage
   tools: SelectionTools
   doc: Document
@@ -154,6 +157,12 @@ export function SelectionMenu({
                   ? name(doc, id)
                   : '아트보드'}
         </DropdownMenuLabel>
+        {!site.locked && (
+          <DropdownMenuItem onSelect={() => assist(!!id)}>
+            <Sparkles />
+            {id ? 'AI로 선택한 레이어 수정' : 'AI로 도판 만들기'}
+          </DropdownMenuItem>
+        )}
         {site.locked && (
           <DropdownMenuItem onSelect={() => t.toggleLock(site.locked!)}>
             <LockOpen />

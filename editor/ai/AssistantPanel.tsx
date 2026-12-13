@@ -1,0 +1,745 @@
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  CircleAlert,
+  CopyPlus,
+  GalleryHorizontalEnd,
+  History,
+  Images,
+  Layers,
+  ListFilter,
+  LoaderCircle,
+  Maximize2,
+  Minimize2,
+  PanelRightClose,
+  Pin,
+  Plus,
+  RefreshCw,
+  Search,
+  SlidersHorizontal,
+  Sparkles,
+  Square,
+  Trash2,
+  X,
+  WandSparkles,
+  Mountain,
+  ChartSpline,
+  Orbit,
+} from 'lucide-react'
+import { caption as examCaption, type Entry } from '../Library'
+import { modelName } from './connection'
+import { UsageLink } from './ConnectionDialog'
+import { searchReferences } from './sources'
+import type { Assistant, Status } from './useAssistant'
+import './assistant.css'
+
+const caption = (row: Entry) => examCaption(row) + ' · ' + (row.id.match(/F0*(\d+)$/)?.[1] ?? '1') + '번 그림'
+type Run = NonNullable<Assistant['job']>
+const steps: Record<Status, string> = {
+  search: '관련 기출을 찾고 있어요',
+  snapshot: '도판을 이미지로 변환 중',
+  compose: '변경안을 그리고 있어요',
+  review: '이미지를 보고 다듬는 중',
+  repair: '오류를 고치는 중',
+  validate: '도형과 좌표를 검사하는 중',
+  render: '도판을 다시 그리는 중',
+  finished: '작업 완료',
+  stopped: '작업 중지',
+  error: '작업을 완료하지 못했습니다',
+}
+const label = (job: Run) => steps[job.step] + (job.step === 'review' ? ' · ' + job.review + '/' + job.reviews : '')
+function Action({
+  children,
+  onClick,
+  name,
+  disabled = false,
+}: {
+  children: ReactNode
+  onClick: () => void
+  name: string
+  disabled?: boolean
+}) {
+  return (
+    <button className="ai-icon" title={name} aria-label={name} onClick={onClick} disabled={disabled}>
+      {children}
+    </button>
+  )
+}
+function prompt(ai: Assistant, text: string) {
+  ai.type(text)
+  const el = ai.textRef.current
+  requestAnimationFrame(() => {
+    el?.focus()
+    el?.setSelectionRange(text.length, text.length)
+  })
+}
+const samples = [
+  {
+    Icon: Orbit,
+    topic: '포물선 운동',
+    text: '포물선 운동을 점선으로 그려 줘. 최고점과 착지점에 A, B를 쓰고, 처음 속도를 화살표로 표시해 줘.',
+  },
+  {
+    Icon: Mountain,
+    topic: '단층과 지층',
+    text: '지층 세 개를 서로 다른 무늬로 채우고 오른쪽 지괴가 아래로 어긋난 정단층을 표시해 줘.',
+  },
+  {
+    Icon: ChartSpline,
+    topic: '시간과 농도',
+    text: '시간에 따른 농도 그래프를 그려 줘. 반응물 A의 농도는 감소하고 생성물 B는 증가하다가 둘 다 일정해져.',
+  },
+]
+const edits = [
+  {
+    Icon: Layers,
+    topic: '간격 정리',
+    text: '내용은 유지하고 겹치는 글자를 옮겨 줘. 가장자리에 여백을 두고 간격을 정리해 줘.',
+  },
+  {
+    Icon: WandSparkles,
+    topic: '기출 스타일',
+    text: '수능 기출처럼 흑백으로 통일하고 주요 외곽선과 보조선의 두께를 구분해 줘.',
+  },
+  {
+    Icon: ChartSpline,
+    topic: '표시 추가',
+    text: '핵심 위치 두 곳에 각각 A, B 라벨을 추가하고 필요하면 지시선을 그려 줘.',
+  },
+]
+function Welcome({ ai, blank }: { ai: Assistant; blank: boolean }) {
+  return (
+    <div className="ai-intro">
+      <div className="ai-glyph">
+        <Sparkles />
+      </div>
+      <h3>{blank ? '어떤 도판을 그릴까요?' : '어디를 바꿔 볼까요?'}</h3>
+      <p>
+        {blank
+          ? '설명에 어울리는 기출을 찾아 편집 가능한 도판을 만듭니다.'
+          : '바꿀 내용을 적어 주세요. 레이어를 선택해 수정할 범위를 좁힐 수 있어요.'}
+      </p>
+      <div className="ai-examples">
+        {(blank ? samples : edits).map(({ Icon, topic, text }) => (
+          <button key={topic} onClick={() => prompt(ai, text)} title={text}>
+            <Icon />
+            <span>{topic}</span>
+            <ArrowUpRight />
+          </button>
+        ))}
+      </div>
+      {!ai.connection.configured && (
+        <button className="ai-link" onClick={() => ai.setup(true)}>
+          ChatGPT 또는 API 연결 <ChevronRight />
+        </button>
+      )}
+    </div>
+  )
+}
+function Thumb({ row }: { row: Entry }) {
+  return (
+    <img
+      alt={caption(row)}
+      loading="lazy"
+      draggable={false}
+      src={'/library/' + encodeURIComponent(row.id) + '.png'}
+    />
+  )
+}
+function SourceList({ ai, close }: { ai: Assistant; close: () => void }) {
+  const [query, input] = useState('')
+  const found = useMemo(
+    () =>
+      query.trim()
+        ? searchReferences(ai.rows)(query, 32).map((h) => h.item)
+        : [...ai.items, ...ai.rows.filter((r) => r.editable && !ai.items.includes(r)).slice(0, 18)],
+    [query, ai.rows, ai.items],
+  )
+  return (
+    <div
+      className="ai-drawer"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          e.stopPropagation()
+          close()
+        }
+      }}
+    >
+      <div className="ai-heading">
+        <Images />
+        <strong>참고할 기출</strong>
+        <span>{ai.pins.length} / 3</span>
+        <Action name="기출 선택 닫기" onClick={close}>
+          <X />
+        </Action>
+      </div>
+      <div className="ai-search">
+        <Search />
+        <input
+          autoFocus
+          aria-label="참고 기출 검색"
+          placeholder="과목, 개념, 연도, 문항 번호"
+          value={query}
+          onChange={(e) => input(e.target.value)}
+        />
+      </div>
+      <div className="ai-options">
+        <label>
+          <input
+            type="checkbox"
+            checked={ai.auto && ai.connection.examples > 0}
+            disabled={!ai.connection.examples}
+            onChange={(e) => ai.chooseAuto(e.target.checked)}
+          />
+          {ai.connection.examples ? '나머지는 자동으로 검색' : '설정에서 자동 검색 켜기'}
+        </label>
+        {!!ai.excluded.length && (
+          <button className="ai-link" onClick={ai.restore}>
+            제외 취소
+          </button>
+        )}
+      </div>
+      <div className="ai-found">
+        {found.map((row) => {
+          const pinned = ai.pins.includes(row.id)
+          return (
+            <button
+              key={row.id}
+              title={row.evidence || row.id}
+              disabled={!pinned && ai.pins.length >= 3}
+              aria-pressed={pinned}
+              onClick={() => (pinned ? ai.remove(row.id) : ai.addPin(row.id))}
+            >
+              <Thumb row={row} />
+              <span>
+                {caption(row)}
+                <small>
+                  {row.editable ? '편집 가능 · ' : ''}
+                  {row.sub || row.evidence || row.id}
+                </small>
+              </span>
+              {pinned ? <Check /> : <Plus />}
+            </button>
+          )
+        })}
+        {!found.length && <p className="ai-note">다른 키워드로 찾아보세요.</p>}
+      </div>
+      <div className="ai-drawer-footer">
+        <button className="ai-action" onClick={close}>
+          선택 완료
+        </button>
+      </div>
+    </div>
+  )
+}
+function Sources({ items, ai, open }: { items: Entry[]; ai?: Assistant; open?: () => void }) {
+  if (!items.length) return null
+  return (
+    <div className="ai-source-list">
+      {items.map((row) => {
+        const pinned = ai?.pins.includes(row.id)
+        const title = caption(row) + (row.sub ? ' · ' + row.sub : '')
+        return (
+          <div key={row.id} title={title}>
+            <Thumb row={row} />
+            {ai ? (
+              <>
+                <button className="ai-source-info" aria-label={'참고 기출 보기 ' + caption(row)} onClick={open}>
+                  {pinned && <Pin />}
+                  <span>{caption(row)}</span>
+                </button>
+                <Action name={'참고에서 제외 ' + caption(row)} onClick={() => ai.remove(row.id)}>
+                  <X />
+                </Action>
+              </>
+            ) : (
+              <span>{caption(row)}</span>
+            )}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+function Progress({ job, busy }: { job: Run; busy: boolean }) {
+  const Indicator = busy
+    ? LoaderCircle
+    : job.step === 'error'
+      ? CircleAlert
+      : job.step === 'stopped'
+        ? Square
+        : Check
+  return (
+    <div className="ai-progress" data-step={job.step}>
+      <div role="status">
+        <Indicator className={busy ? 'ai-spin' : ''} />
+        {label(job)}
+      </div>
+      <small>
+        {[
+          job.model,
+          job.attempt ? '요청 ' + job.attempt + '회' : '',
+          busy && job.characters
+            ? job.characters.toLocaleString() + '자 수신'
+            : job.tokens
+              ? job.tokens.toLocaleString() + ' 토큰'
+              : '',
+        ]
+          .filter(Boolean)
+          .join(' · ')}
+      </small>
+      {busy && <div className="ai-scan" />}
+    </div>
+  )
+}
+function Result({ ai, job, fold }: { ai: Assistant; job: Run; fold: () => void }) {
+  const selected = ai.current
+  const strip = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const target = strip.current?.querySelector<HTMLElement>('button[aria-pressed="true"]')
+    if (target && strip.current)
+      strip.current.scrollLeft = target.offsetLeft - strip.current.clientWidth + target.offsetWidth + 10
+  }, [ai.index])
+  function inspect(i: number) {
+    ai.select(i)
+    ai.inspect(true)
+    if (innerWidth < 760) fold()
+  }
+  return (
+    <div className="ai-results">
+      <div className="ai-said">{job.task}</div>
+      <div className="ai-small">
+        {job.only.length ? '선택 ' + job.only.length + '개만' : '전체 도판'}
+        {job.items.length ? ' · 기출 ' + job.items.length + '개 참고' : ''}
+      </div>
+      <Sources items={job.items} />
+      {!!job.missing && <p className="ai-note">참고 기출 {job.missing}개를 불러오지 못해 제외했습니다.</p>}
+      <Progress job={job} busy={ai.busy} />
+      {job.issue && (
+        <>
+          <div className="ai-problem" role="alert">
+            {job.issue}
+          </div>
+          <div className="ai-row">
+            {job.errorKind === 'limit' && job.channel === 'chatgpt' ? (
+              <UsageLink />
+            ) : (
+              <button className="ai-link" onClick={() => ai.setup(true)}>
+                연결 설정
+              </button>
+            )}
+            <button className="ai-secondary" onClick={() => ai.begin(job.task, true)}>
+              <RefreshCw />
+              다시 시도
+            </button>
+          </div>
+        </>
+      )}
+      {selected && (
+        <>
+          <div ref={strip} className="ai-versions" role="group" aria-label="단계별 변경안">
+            {job.versions.map((v, i) => (
+              <button
+                key={i}
+                aria-pressed={i === ai.index}
+                onClick={() => inspect(i)}
+                title={v.summary}
+                aria-label={'변경안 ' + (i + 1) + ' 미리보기'}
+              >
+                <img src={v.image} alt="" />
+                <span>
+                  {i + 1} · {v.review ? '검토 ' + v.review : '초안'}
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="ai-description">
+            <button className="ai-preview-link" onClick={() => inspect(ai.index)}>
+              <Maximize2 />
+              변경안 {ai.index + 1} 크게 보기
+            </button>
+            <p>{selected.summary || '도판을 수정했습니다.'}</p>
+            {selected.base && <small>바탕 기출 · {selected.base}</small>}
+            {!!selected.changes.length && (
+              <details>
+                <summary>
+                  수정 내역 {selected.changes.length}개<ChevronDown />
+                </summary>
+                {selected.changes.map(({ op, path }, i) => (
+                  <div className="ai-diff" key={i}>
+                    <b>{{ add: '추가', replace: '수정', remove: '삭제' }[op]}</b>
+                    <code>{path}</code>
+                  </div>
+                ))}
+              </details>
+            )}
+          </div>
+          {selected.notes.length > 0 && (
+            <details className="ai-warnings">
+              <summary>
+                <CircleAlert />
+                배치 확인 {selected.notes.length}건<ChevronDown />
+              </summary>
+              {selected.notes.map((note, i) => (
+                <p key={i}>{note}</p>
+              ))}
+            </details>
+          )}
+        </>
+      )}
+      {job.report && job.report !== selected?.summary && ai.index === Math.max(job.versions.length - 1, 0) && (
+        <p className="ai-note">{job.report}</p>
+      )}
+      {!ai.busy && !selected && (
+        <div className="ai-row">
+          <button className="ai-link" onClick={() => ai.reset()}>
+            처음으로
+          </button>
+          <button className="ai-secondary" onClick={() => ai.reset(true)}>
+            요청 수정
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+function Decision({ ai }: { ai: Assistant }) {
+  if (!ai.current || ai.busy) return null
+  if (ai.confirm)
+    return (
+      <div className="ai-decision">
+        <p>적용하지 않은 변경안 {ai.job?.versions.length}개를 버릴까요?</p>
+        <div className="ai-row">
+          <button className="ai-link" onClick={() => ai.ask(false)}>
+            취소
+          </button>
+          <button className="ai-secondary" onClick={() => ai.reset()}>
+            모두 버리기
+          </button>
+        </div>
+      </div>
+    )
+  return (
+    <div className="ai-decision">
+      {ai.stale && <p role="status">원본이 바뀌었습니다. 변경안은 새 탭으로 열어 비교하세요.</p>}
+      <div className="ai-row">
+        <Action name="변경안 버리기" onClick={() => ai.ask(true)}>
+          <Trash2 />
+        </Action>
+        <span className="spacer" />
+        <button className="ai-secondary" onClick={() => void ai.toTab()}>
+          <CopyPlus />새 탭으로
+        </button>
+        <button className="ai-action" disabled={ai.stale} onClick={ai.apply}>
+          <Check />
+          적용
+        </button>
+      </div>
+    </div>
+  )
+}
+function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose: () => void }) {
+  const { connection: c, busy, job, current } = ai
+  const name = c.configured ? modelName(c) : 'AI 연결하기'
+  const scope = current || busy ? job?.only.length : ai.only
+  const count = current || busy ? job?.only.length : ai.selected.length
+  const locked = !!scope && !count
+  const composing = useRef(false)
+  const resize = () => {
+    const input = ai.textRef.current
+    if (input) {
+      input.style.height = 'auto'
+      input.style.height = input.scrollHeight + 'px'
+    }
+  }
+  useEffect(resize, [ai.prompt, ai.again])
+  const send = () => {
+    if (ai.prompt.trim() && !busy && !locked) ai.begin()
+  }
+  return (
+    <div className="ai-compose">
+      <Decision ai={ai} />
+      {!busy && <Sources ai={ai} items={ai.items} open={choose} />}
+      {ai.reference && !busy && (
+        <label className="ai-origin">
+          <input type="checkbox" checked={ai.original} onChange={(e) => ai.include(e.target.checked)} /> 띄워 둔
+          원본 이미지도 보내기
+        </label>
+      )}
+      <div className="ai-input" data-ongoing={busy}>
+        <div className="ai-tags">
+          <button
+            disabled={busy}
+            aria-label="참고 기출 선택"
+            title="참고 기출을 직접 선택하거나 자동 검색을 끕니다"
+            onClick={choose}
+          >
+            <Images />
+            {ai.pins.length ? '고정 ' + ai.pins.length : ai.auto && c.examples ? '기출 자동' : '기출 추가'}
+          </button>
+          {(!blank || !!scope) && (
+            <button
+              title={scope ? '수정 범위를 전체 도판으로 변경' : '선택한 레이어만 수정하도록 제한'}
+              disabled={!!current || busy || (!scope && !count)}
+              aria-pressed={!!scope}
+              onClick={() => ai.limit(!scope)}
+            >
+              <ListFilter />
+              {scope ? '선택 ' + count + '개만' : '전체 도판'}
+            </button>
+          )}
+        </div>
+        <textarea
+          ref={ai.textRef}
+          aria-label="도판 요청"
+          maxLength={10000}
+          rows={3}
+          value={ai.prompt}
+          onChange={(e) => ai.type(e.target.value)}
+          placeholder={
+            busy
+              ? '다음 요청을 미리 적어 두세요…'
+              : current
+                ? '이 변경안에서 더 바꿀 점은…'
+                : blank
+                  ? '그리고 싶은 도판을 설명하세요…'
+                  : '바꾸고 싶은 부분을 설명하세요…'
+          }
+          onCompositionStart={() => (composing.current = true)}
+          onCompositionEnd={() => (composing.current = false)}
+          onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing || composing.current || e.keyCode === 229) return
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault()
+              if (!e.repeat) send()
+            }
+            if (e.key === 'Escape') {
+              e.preventDefault()
+              e.currentTarget.blur()
+            }
+            if (e.code === 'KeyK' && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) {
+              e.preventDefault()
+              ai.hide()
+            }
+          }}
+        />
+        <div className="ai-row">
+          <button className="ai-choose-model" title={name + ' · 연결 및 검토 설정'} onClick={() => ai.setup(true)}>
+            <Sparkles />
+            <span>{name}</span>
+            <ChevronDown />
+          </button>
+          {busy ? (
+            <button className="ai-send" onClick={ai.stop} aria-label="AI 생성 중지" title="중지">
+              <Square fill="currentColor" />
+            </button>
+          ) : (
+            <button
+              className="ai-send"
+              onClick={send}
+              disabled={!ai.prompt.trim() || locked}
+              title="요청 보내기 ↵"
+              aria-label="AI 요청 보내기"
+            >
+              <ArrowUp />
+            </button>
+          )}
+        </div>
+      </div>
+      {c.channel === 'chatgpt' && c.configured && (
+        <div className="ai-row ai-usage">
+          ChatGPT 플랜 사용 중<UsageLink />
+        </div>
+      )}
+      {locked ? (
+        <p className="ai-hint">레이어를 선택하거나 전체 도판으로 바꾸세요.</p>
+      ) : (
+        <div
+          className="ai-hint"
+          title="현재 이미지, 도판 JSON, 선택한 참고 자료가 연결한 모델로 전송됩니다. 오류가 있으면 한 번 더 요청합니다."
+        >
+          <span>{c.configured ? '이미지 검토 최대 ' + c.reviews + '회' : '이미지와 도판 정보를 전송합니다'}</span>
+          <span>Shift ↵ 줄바꿈</span>
+        </div>
+      )}
+    </div>
+  )
+}
+export function AssistantPanel({ ai, blank, fold }: { ai: Assistant; blank: boolean; fold: () => void }) {
+  const [drawer, pick] = useState<'library' | 'history'>()
+  const scroll = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (ai.again && !ai.busy && innerWidth >= 760) {
+      const id = requestAnimationFrame(() => ai.textRef.current?.focus())
+      return () => cancelAnimationFrame(id)
+    }
+  }, [ai.again])
+  useEffect(() => {
+    const el = scroll.current
+    if (el && ai.job) el.scrollTop = el.scrollHeight
+  }, [ai.job?.started, ai.job?.step, ai.job?.versions.length, ai.job?.issue])
+  function close() {
+    pick(undefined)
+    requestAnimationFrame(() => ai.textRef.current?.focus())
+  }
+  return (
+    <aside className="ai-panel" aria-label="도판 AI 패널">
+      <div className="ai-heading">
+        <Sparkles />
+        <strong>도판 AI</strong>
+        <Action name="요청 기록" disabled={!ai.last.length} onClick={() => pick('history')}>
+          <History />
+        </Action>
+        <Action name="AI 연결 설정" onClick={() => ai.setup(true)}>
+          <SlidersHorizontal />
+        </Action>
+        <Action name="도판 AI 닫기" onClick={ai.hide}>
+          <X />
+        </Action>
+      </div>
+      <div className="ai-scroll" ref={scroll}>
+        {ai.receipt && (
+          <div className="ai-receipt" role="status">
+            {ai.receipt}
+          </div>
+        )}
+        {ai.job ? <Result ai={ai} job={ai.job} fold={fold} /> : <Welcome ai={ai} blank={blank} />}
+      </div>
+      <Composer ai={ai} blank={blank} choose={() => pick('library')} />
+      {drawer === 'library' && <SourceList ai={ai} close={close} />}
+      {drawer === 'history' && (
+        <div
+          className="ai-drawer"
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              e.stopPropagation()
+              close()
+            }
+          }}
+        >
+          <div className="ai-heading">
+            <History />
+            <strong>이 탭의 최근 요청</strong>
+            <Action name="요청 기록 닫기" onClick={close}>
+              <X />
+            </Action>
+          </div>
+          <div className="ai-found">
+            {ai.last.map((text) => (
+              <button
+                key={text}
+                onClick={() => {
+                  close()
+                  prompt(ai, text)
+                }}
+              >
+                <span>{text}</span>
+                <ArrowUpRight />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </aside>
+  )
+}
+
+export function ProofStage({ ai, reopen }: { ai: Assistant; reopen: () => void }) {
+  const [mode, view] = useState<'after' | 'split' | 'side'>('after')
+  const [percent, swipe] = useState(50)
+  const [zoom, magnify] = useState(false)
+  const job = ai.job!,
+    after = ai.current?.image,
+    before = job.before?.image
+  const both = !!(after && before)
+  const method = both ? mode : 'after'
+  return (
+    <section className="ai-proof" aria-label="AI 변경안 비교" data-active={ai.busy}>
+      <div className="ai-segment" aria-label="비교 방식" role="group">
+        <button aria-pressed={method === 'after'} onClick={() => view('after')}>
+          변경안
+        </button>
+        <button aria-pressed={method === 'split'} disabled={!both} onClick={() => view('split')}>
+          겹쳐 비교
+        </button>
+        <button aria-pressed={method === 'side'} disabled={!both} onClick={() => view('side')}>
+          나란히
+        </button>
+      </div>
+      <div className="ai-viewport" data-zoom={zoom}>
+        <div className="ai-proof-sheets" data-mode={method} onDoubleClick={() => magnify(!zoom)}>
+          {method === 'side' && (
+            <div>
+              <span>수정 전</span>
+              <img src={before} alt="수정 전 도판" />
+            </div>
+          )}
+          <div>
+            {method === 'side' && <span>변경안</span>}
+            {(before || after) && (
+              <img src={after || before} draggable={false} alt={after ? 'AI 변경안' : '수정 전 도판'} />
+            )}
+            {method === 'split' && (
+              <>
+                <div className="ai-curtain" style={{ clipPath: 'inset(0 ' + (100 - percent) + '% 0 0)' }}>
+                  <img draggable={false} src={before} alt="수정 전 도판" />
+                </div>
+                <b style={{ left: percent + '%' }}>
+                  <GalleryHorizontalEnd />
+                </b>
+                <div className="ai-legend">
+                  <span>수정 전</span>
+                  <span>변경안</span>
+                </div>
+                <input
+                  aria-label="수정 전 표시 비율"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={percent}
+                  onChange={(e) => swipe(+e.target.value)}
+                />
+              </>
+            )}
+            {ai.busy && <div aria-hidden="true" className="ai-sweep" />}
+          </div>
+        </div>
+      </div>
+      <div className="ai-live">
+        {ai.busy ? (
+          <>
+            <Sparkles />
+            {label(job)}
+          </>
+        ) : (
+          <>
+            <Check />
+            변경안 {ai.index + 1} / {job.versions.length}
+          </>
+        )}
+      </div>
+      <div className="ai-stage-controls">
+        <button onClick={() => ai.inspect(false)}>
+          <PanelRightClose />
+          원본 편집
+        </button>
+        <Action name={zoom ? '화면에 맞추기' : '변경안 확대'} onClick={() => magnify(!zoom)}>
+          {zoom ? <Minimize2 /> : <Maximize2 />}
+        </Action>
+        {ai.busy && (
+          <Action name="생성 중지" onClick={ai.stop}>
+            <Square fill="currentColor" />
+          </Action>
+        )}
+        <button className="ai-open-panel" onClick={reopen}>
+          <Sparkles />
+          AI 패널 열기
+        </button>
+      </div>
+    </section>
+  )
+}

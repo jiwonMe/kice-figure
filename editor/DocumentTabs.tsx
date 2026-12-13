@@ -13,6 +13,7 @@ import {
   Check,
   ChevronDown,
   CircleAlert,
+  Sparkles,
   CopyPlus,
   FileDown,
   FilePlus2,
@@ -100,7 +101,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
       const mod = e.metaKey || e.ctrlKey
       const chord = mod && e.altKey
       const onInput = (e.target as Element).closest('textarea,input,select,[contenteditable=true],[role=slider]')
-      if (onInput && !onInput.closest('.left .search, .asset-category')) return
+      if (onInput && !onInput.closest('.left .search, .asset-category, .ai-input')) return
       let command: (() => void) | undefined
       if (chord && e.code === 'KeyT') command = e.shiftKey ? () => desk.restore() : desk.create
       if (chord && !e.shiftKey) {
@@ -282,6 +283,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
               }
               key={tab.id}
               data-status={tab.status}
+              data-ai={tab.ai}
               data-insert={
                 over === index ? 'before' : over === open.length && index === open.length - 1 ? 'after' : undefined
               }
@@ -342,7 +344,14 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
                   onDoubleClick={() => changeTitle(tab.id)}
                   onKeyDown={(e) => key(e, tab)}
                 >
-                  <Icon className={tab.status === 'writing' ? 'tab-spin' : undefined} />
+                  {tab.ai && tab.status !== 'failure' ? (
+                    <Sparkles
+                      className="tab-ai"
+                      aria-label={tab.ai === 'running' ? 'AI 작업 중' : 'AI 변경안 있음'}
+                    />
+                  ) : (
+                    <Icon className={tab.status === 'writing' ? 'tab-spin' : undefined} />
+                  )}
                   <span>{tab.display}</span>
                 </button>
               )}

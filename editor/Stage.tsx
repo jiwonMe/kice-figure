@@ -76,6 +76,8 @@ interface StageProps {
   memory: StageMemory
   fitPage: FitPage
   reference?: Reference
+  assistant: () => void
+  aiState?: 'running' | 'ready'
   traceBlank: () => void
   zoomHost: HTMLDivElement | null
   help: () => void
@@ -115,6 +117,8 @@ export function Stage({
   fitPage,
   reference,
   traceBlank,
+  assistant,
+  aiState,
   zoomHost,
   help,
   style,
@@ -1265,6 +1269,7 @@ export function Stage({
               draw={() => setTool('pen')}
               more={more}
               reference={traceBlank}
+              assistant={assistant}
             />
           )}
         {editableTable && (
@@ -1440,7 +1445,7 @@ export function Stage({
         {...{ z, reset, magnify, preview, grid, toggle }}
         focus={t.ids.length && !preview ? focusSelection : undefined}
       />
-      {!preview && <Toolbar {...{ tool, setTool, more, help }} />}
+      {!preview && <Toolbar {...{ tool, setTool, more, help, assistant, aiState }} />}
     </div>
   )
 }

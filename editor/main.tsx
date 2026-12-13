@@ -1,3 +1,7 @@
+import { useAssistant } from './ai/useAssistant'
+import { AssistantPanel, ProofStage } from './ai/AssistantPanel'
+import { ConnectionDialog } from './ai/ConnectionDialog'
+import { initialLayer } from './science-catalog'
 import type { PanelMemory } from './panel-memory'
 import { ElementForm } from './SavedElements'
 import { loadElement, type PlaceSaved, type SaveRequest } from './saved-elements'
@@ -388,6 +392,46 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     if (selectionTools.framing) selectionTools.toggleFrame()
     setTool(next)
   }
+  const ai = useAssistant({
+    active,
+    present: desk.deck.open.some((v) => v.id === tab.id),
+    frame: state,
+    rows,
+    reference,
+    reveal: () => {
+      chooseTool('select')
+      selectionTools.close()
+      hidePanels(false)
+      view(false)
+      toggleRight(true)
+      if (innerWidth < 760) toggleLeft(false)
+    },
+    close: () => {
+      if (innerWidth < 950) toggleRight(false)
+    },
+    commit: (v, original) => {
+      if (state.doc !== original.doc || state.hidden !== original.hidden) return
+      const first = v.changes[0]?.path.match(/^\/marks\/(\d+)/)?.[1]
+      const id =
+        first && v.doc.marks?.[Number(first)]
+          ? first
+          : initialLayer(v.doc.marks ?? []) || (v.doc.marks?.length ? '0' : '')
+      void change(v.doc, id, '', original.hidden, v.drawing, undefined, { id })
+      setTool('select')
+    },
+    separate: async (v, source) =>
+      desk.addProposal(tab, {
+        doc: v.doc,
+        drawing: v.drawing,
+        id: initialLayer(v.doc.marks ?? []),
+        hidden: new Set(source.hidden),
+      }),
+  })
+  const assistant = () => {
+    if (ai.open && right) ai.hide()
+    else ai.launch()
+  }
+  const comparing = ai.open && ai.focus && !!ai.job && !!(ai.busy || ai.current) && !preview && !clean
   function action(cmd: string) {
     if (!state) return
     if (cmd === 'json') {
@@ -423,6 +467,18 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         return
       const k = e.key.toLowerCase(),
         mod = e.metaKey || e.ctrlKey
+      if (mod && e.code === 'KeyK' && !e.altKey && !e.shiftKey) {
+        e.preventDefault()
+        if (!e.repeat) assistant()
+        return
+      }
+      if (comparing) {
+        if (k === 'escape') {
+          e.preventDefault()
+          ai.inspect(false)
+        }
+        return
+      }
       if (k === 'escape') {
         if (preview) {
           view(false)
@@ -526,6 +582,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const upload = () => input.current?.click()
   const pristine =
     !!tab.starter &&
+    !ai.job &&
+    !ai.prompt &&
     state.doc === seed.frame.doc &&
     !reference &&
     file === seed.title &&
@@ -534,8 +592,15 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     !undo.current.length &&
     !redo.current.length
   useLayoutEffect(() => {
-    desk.report(tab.id, { title: file, display, status: drafts.status, current: drafts.current, pristine })
-  }, [tab.id, file, display, drafts.status, drafts.current, pristine])
+    desk.report(tab.id, {
+      title: file,
+      display,
+      status: drafts.status,
+      current: drafts.current,
+      pristine,
+      ai: ai.tracking,
+    })
+  }, [tab.id, file, display, drafts.status, drafts.current, pristine, ai.tracking])
   useImperativeHandle(tab.control, () => ({
     rename: name,
     exportJSON: saveJSON,
@@ -639,6 +704,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                 open={left}
                 bar={
                   <FileBar
+                    assistant={() => ai.launch()}
                     local={{
                       title: file,
                       rename: name,
@@ -695,6 +761,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                 fitPage={fitContent}
                 reference={reference}
                 traceBlank={() => browse('blank')}
+                assistant={assistant}
+                aiState={ai.tracking}
                 {...state}
                 {...{ select, update, tool, preview, editCircuit, cutWire, warn }}
                 zoomHost={zoomHost}
@@ -719,9 +787,16 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                 insert={insert}
                 more={() => showInsert(true)}
               />
+              {comparing && <ProofStage ai={ai} reopen={() => toggleRight(true)} />}
             </CanvasSpace>
             {!preview && selectionTools.menu && (
-              <SelectionMenu fitPage={fitContent} tools={selectionTools} doc={state.doc} hidden={state.hidden} />
+              <SelectionMenu
+                assist={(v) => ai.launch(v)}
+                fitPage={fitContent}
+                tools={selectionTools}
+                doc={state.doc}
+                hidden={state.hidden}
+              />
             )}
             <Rail
               side="right"
@@ -742,10 +817,13 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                 />
               }
             >
-              {isDrawTool(tool) && (
+              {ai.open && (
+                <AssistantPanel ai={ai} blank={!state.doc.marks?.length} fold={() => toggleRight(false)} />
+              )}
+              {!ai.open && isDrawTool(tool) && (
                 <DrawingInspector {...{ tool, style }} change={setStyle} cancel={() => chooseTool('select')} />
               )}
-              {!isDrawTool(tool) && selectionTools.multi && (
+              {!ai.open && !isDrawTool(tool) && selectionTools.multi && (
                 <MultiInspector
                   tools={selectionTools}
                   doc={state.doc}
@@ -753,7 +831,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                   json={() => action('json')}
                 />
               )}
-              {!isDrawTool(tool) && !selectionTools.multi && (
+              {!ai.open && !isDrawTool(tool) && !selectionTools.multi && (
                 <Inspector
                   sizing={selectionTools.sizing}
                   toggleFrame={selectionTools.canFrame ? selectionTools.toggleFrame : undefined}
@@ -792,6 +870,16 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         />
       )}
       {help && <ShortcutDialog close={() => showHelp(false)} />}
+      {ai.settings && (
+        <ConnectionDialog
+          value={ai.connection}
+          close={() => ai.setup(false)}
+          saved={() => {
+            ai.setup(false)
+            requestAnimationFrame(() => ai.textRef.current?.focus())
+          }}
+        />
+      )}
       {inserting && <InsertDialog insert={insert} place={placeSaved} close={() => showInsert(false)} />}
       {savingElement && (
         <ElementForm

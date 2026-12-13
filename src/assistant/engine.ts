@@ -1,0 +1,157 @@
+import type {FigureSpec} from "../types.js";
+import {markPath} from "../figure-path.js";
+import {layerLocks, containsLayer} from "../layer-selection.js";
+import {applyResult, parseResult, type EditScope, type Proposal} from "./patch.js";
+import type {Completion, FigureRequest, ReferenceInput, StageName} from "./protocol.js";
+
+export type RenderCheck<T> = {drawing: T; image: string; notes: string[]};
+export type Version<T> = Proposal & RenderCheck<T> & {review: number};
+export type ProgressEvent = {
+  stage: StageName | "validate" | "render";
+  review: number;
+  attempt: number;
+  characters?: number;
+};
+type Engine<T> = {
+  task: string;
+  source: FigureSpec;
+  before: RenderCheck<T>;
+  scope: EditScope;
+  examples: ReferenceInput[];
+  editable: Map<string, FigureSpec>;
+  guidance: string;
+  reviews: number;
+  signal: AbortSignal;
+  progress: (value: ProgressEvent) => void;
+  generate: (request: FigureRequest, characters: (count: number) => void) => Promise<Completion>;
+  render: (data: FigureSpec) => Promise<RenderCheck<T>>;
+  propose: (v: Version<T>) => void;
+};
+
+const pathOf = (id: string) => "/" + markPath(id).join("/");
+export function scopeText(doc: FigureSpec, scope: EditScope) {
+  const fixed = new Set([...layerLocks(doc), ...(scope.hidden ?? [])]);
+  const only = scope.selected?.length
+    ? "Only edit within these layers: " + scope.selected.map(pathOf).join(", ")
+    : "Entire artboard";
+  return (
+    only + (fixed.size ? ". Do not change, move or remove these layers: " + [...fixed].map(pathOf).join(", ") : "")
+  ).slice(0, 4400);
+}
+function scrub(key: string, value: unknown) {
+  if (["usermeta", "url", "href", "$schema"].includes(key)) return undefined;
+  if (typeof value === "string" && /data:[^,]*;base64,/i.test(value)) return "[embedded content]";
+  return value;
+}
+/** Preserve original layer indices. A selected-scope request deliberately
+ * omits other layers' JSON even though the render shows their visual context. */
+export function describe(doc: FigureSpec, scope: EditScope = {}, budget = 100000) {
+  function visible(marks: unknown[], prefix = ""): unknown[] {
+    return marks.map((v, i) => {
+      const id = prefix + i,
+        m = v as Record<string, unknown>;
+      if (scope.hidden?.has(id)) return "[hidden]";
+      if (scope.selected?.length && !scope.selected.some((k) => containsLayer(k, id) || containsLayer(id, k)))
+        return "[other layer]";
+      if (m.type === "image") return "[embedded layer]";
+      if (m.type === "group" && Array.isArray(m.marks)) return {...m, marks: visible(m.marks, id + ".")};
+      return m;
+    });
+  }
+  const data = {...doc, marks: visible(doc.marks ?? [])};
+  let text = JSON.stringify(data, scrub);
+  if (text.length <= budget) return text;
+  // Show representative entries for long series rather than sending a broken JSON prefix.
+  for (const n of [40, 12, 4, 1]) {
+    text = JSON.stringify(data, (key, v) => {
+      if (Array.isArray(v) && v.length > n && key !== "marks")
+        return [...v.slice(0, n), "[…" + (v.length - n) + " entries omitted]"];
+      return scrub(key, v);
+    });
+    if (text.length <= budget) return text;
+  }
+  const page = doc.page ?? {width: doc.width, height: doc.height};
+  const entries: unknown[] = [];
+  let length = 200;
+  for (const [i, m] of data.marks.entries()) {
+    if (typeof m === "string") continue;
+    const v = m as Record<string, unknown>;
+    const item = {index: i, type: v.type, name: v.name, x: v.x, y: v.y};
+    const size = JSON.stringify(item, scrub).length + 2;
+    if (length + size > budget) break;
+    entries.push(item);
+    length += size;
+  }
+  return JSON.stringify({page, totalLayers: data.marks.length, layerSummary: entries}, scrub);
+}
+function message(e: unknown) {
+  return (e instanceof Error ? e.message : "변경안을 도판으로 만들지 못했습니다.").slice(0, 650);
+}
+export function visibleChange(reply: ReturnType<typeof parseResult>) {
+  return !!(reply.base || reply.figure || reply.patch.length);
+}
+/** One initial proposal followed by at most N visual reviews. The optional
+ * repair request is shared across the run. Never execute any text from the model. */
+export async function generateFigure<T>(run: Engine<T>) {
+  const {task, source, before, scope, examples, editable, guidance, signal} = run;
+  let current = source,
+    check = before,
+    report = "",
+    repair = "",
+    attempt = 0,
+    valid = 0,
+    tokens = 0;
+  const maximum = Math.max(0, Math.min(4, Math.floor(run.reviews)));
+  let review = 0,
+    retries = 1;
+  while (review <= maximum) {
+    signal.throwIfAborted();
+    const stage: StageName = repair ? "repair" : review ? "review" : "compose";
+    attempt++;
+    const step = {stage, review, attempt};
+    run.progress(step);
+    const request: FigureRequest = {
+      task,
+      stage,
+      review,
+      scope: scopeText(current, scope),
+      examples,
+      guidance,
+      current: describe(current, scope),
+      image: check.image,
+      feedback: [report, check.notes.join("\n"), repair].filter(Boolean).join("\n").slice(0, 19800),
+    };
+    const raw = await run.generate(request, (characters) => {
+      if (!signal.aborted) run.progress({...step, characters});
+    });
+    signal.throwIfAborted();
+    tokens += (raw.input ?? 0) + (raw.output ?? 0);
+    run.progress({...step, stage: "validate"});
+    try {
+      const reply = parseResult(raw.text);
+      if (!visibleChange(reply)) return {attempt, valid, tokens, report: reply.summary || "현재 구성을 유지합니다."};
+      const next = applyResult(current, reply, scope, editable);
+      signal.throwIfAborted();
+      run.progress({...step, stage: "render"});
+      const rendered = await run.render(next.doc);
+      signal.throwIfAborted();
+      current = next.doc;
+      check = rendered;
+      valid++;
+      run.propose({...next, ...rendered, review});
+      report = next.summary;
+      repair = "";
+      review++;
+    } catch (e) {
+      signal.throwIfAborted();
+      if (!retries) throw Error("변경안을 검증하지 못했습니다. " + message(e));
+      retries--;
+      repair =
+        "The previous answer was rejected: " +
+        message(e) +
+        "\nInvalid answer for correction only: " +
+        JSON.stringify(raw.text.slice(0, 12000));
+    }
+  }
+  return {attempt, valid, tokens, report};
+}

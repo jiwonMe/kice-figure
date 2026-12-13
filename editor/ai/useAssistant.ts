@@ -1,0 +1,291 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { generateFigure, type RenderCheck, type ProgressEvent, type Version } from '../../src/assistant/engine'
+import { ProviderError } from '../../src/assistant/wire'
+import { hiddenLayer, layerLocks, lockOwner } from '../../src/layer-selection'
+import { layerIds } from '../selection'
+import type { Entry } from '../Library'
+import type { Frame } from '../useDocuments'
+import type { Reference } from '../Reference'
+import { draw, type Drawing } from '../render'
+import { useConnection, modelName } from './connection'
+import { complete } from './transport'
+import { inspectRender } from './proof'
+import { guidance, prepareExamples, relevant } from './sources'
+export type Option = Version<Drawing>
+export type Status = 'search' | 'snapshot' | ProgressEvent['stage'] | 'finished' | 'stopped' | 'error'
+type Job = {
+  step: Status
+  task: string
+  model: string
+  channel: 'api' | 'chatgpt'
+  started: number
+  source: Frame
+  before?: RenderCheck<Drawing>
+  versions: Option[]
+  items: Entry[]
+  only: string[]
+  review: number
+  reviews: number
+  attempt: number
+  characters?: number
+  tokens?: number
+  report?: string
+  issue?: string
+  missing?: number
+  errorKind?: ProviderError['kind']
+}
+const working = (job?: Job) => !!job && !['error', 'finished', 'stopped'].includes(job.step)
+export type Assistant = ReturnType<typeof useAssistant>
+type Props = {
+  active: boolean
+  present: boolean
+  frame: Frame
+  rows: Entry[]
+  reference?: Reference
+  reveal: () => void
+  close: () => void
+  commit: (version: Option, original: Frame) => void
+  separate: (v: Option, source: Frame) => Promise<void>
+}
+export function useAssistant({ frame, rows, reference, active, present, reveal, close, commit, separate }: Props) {
+  const connection = useConnection()
+  const [open, show] = useState(false)
+  const [settings, setup] = useState(false)
+  const [prompt, type] = useState('')
+  const [only, limit] = useState(false)
+  const [original, include] = useState(false)
+  const [pins, pin] = useState<string[]>([])
+  const [excluded, exclude] = useState<string[]>([])
+  const [auto, chooseAuto] = useState(true)
+  const [job, update] = useState<Job>()
+  const [index, select] = useState(0)
+  const [focus, inspect] = useState(true)
+  const [receipt, message] = useState('')
+  const [last, remember] = useState<string[]>([])
+  const [again, restart] = useState(0)
+  const control = useRef<AbortController | undefined>(undefined)
+  const [confirm, ask] = useState(false)
+  const textRef = useRef<HTMLTextAreaElement>(null)
+  const busy = working(job)
+  const current = job?.versions[index]
+  const stale = !!job && (job.source.doc !== frame.doc || job.source.hidden !== frame.hidden)
+  const selected = useMemo(() => {
+    if (!active || !open) return []
+    const locks = layerLocks(frame.doc)
+    return layerIds(frame).filter((k) => !hiddenLayer(k, frame.hidden) && !lockOwner(k, locks))
+  }, [active, open, frame])
+  const picked = only ? selected : []
+  const tracking: 'ready' | 'running' | undefined = busy ? 'running' : current ? 'ready' : undefined
+  const panel = open && active
+  const query = prompt.trim()
+  const activeDoc = current?.doc ?? frame.doc
+  const amount = auto ? connection.examples : 0
+  const items = useMemo(
+    () => (panel && (query || pins.length) ? relevant(rows, query, activeDoc, amount, pins, excluded) : []),
+    [panel, query, rows, activeDoc, amount, pins, excluded],
+  )
+  const sendOriginal = !!reference && original
+  useEffect(() => {
+    include(false)
+  }, [reference?.src])
+  useEffect(() => {
+    if (!active) setup(false)
+  }, [active])
+  useEffect(() => {
+    if (!present) control.current?.abort()
+  }, [present])
+  useEffect(() => () => control.current?.abort(), [])
+  function launch(selectedOnly?: boolean) {
+    if (selectedOnly !== undefined) limit(selectedOnly && !!layerIds(frame).length)
+    show(true)
+    inspect(true)
+    reveal()
+    restart((n) => n + 1)
+  }
+  function hide() {
+    show(false)
+    setup(false)
+    close()
+  }
+  function stop() {
+    control.current?.abort()
+  }
+  function reset(restore = false) {
+    stop()
+    control.current = undefined
+    if (restore && job) type(job.task)
+    update(undefined)
+    select(0)
+    inspect(true)
+    message('')
+    ask(false)
+  }
+  const addPin = (id: string) => {
+    if (pins.length < 3 && !pins.includes(id)) pin([...pins, id])
+    exclude(excluded.filter((x) => x !== id))
+  }
+  const remove = (id: string) => {
+    pin(pins.filter((x) => x !== id))
+    exclude([...excluded, id])
+  }
+  function begin(text = query, retry = false) {
+    const task = text.trim()
+    if (!task || busy || control.current || !present) return
+    if (!connection.configured || !modelName(connection)) {
+      setup(true)
+      return
+    }
+    if (!current && only && !selected.length) {
+      message('수정할 레이어를 선택하거나 전체 도판으로 바꿔 주세요.')
+      return
+    }
+    const signalControl = new AbortController()
+    control.current = signalControl
+    const signal = signalControl.signal
+    const start = current ?? undefined
+    const source = start && job ? job.source : frame
+    const input = start?.doc ?? source.doc
+    const scoped = start && job ? job.only : picked
+    const examples = retry && job ? job.items : relevant(rows, task, input, amount, pins, excluded)
+    const prior = job && start ? job.versions.slice(0, index + 1).slice(-7) : []
+    const initial: Job = {
+      source,
+      task,
+      items: examples,
+      versions: prior,
+      only: scoped,
+      channel: connection.channel,
+      model: modelName(connection),
+      started: Date.now(),
+      step: 'search',
+      reviews: connection.reviews,
+      review: 0,
+      attempt: 0,
+      before: start ? job?.before : undefined,
+    }
+    select(Math.max(0, prior.length - 1))
+    update(initial)
+    type('')
+    inspect(true)
+    message('')
+    ask(false)
+    remember((items) => [task, ...items.filter((s) => s !== task)].slice(0, 8))
+    const patch = (value: Partial<Job>) => {
+      if (control.current === signalControl) update((j) => (j ? { ...j, ...value } : j))
+    }
+    const run = async () => {
+      const refs = await prepareExamples(examples, signal, sendOriginal ? reference : undefined)
+      signal.throwIfAborted()
+      patch({ step: 'snapshot', missing: refs.missing.length })
+      const before = start ?? (await inspectRender(source.drawing, source.hidden, signal))
+      signal.throwIfAborted()
+      patch({ before: initial.before ?? before })
+      let versions = prior
+      let tick = 0
+      const result = await generateFigure({
+        task,
+        source: input,
+        before,
+        scope: { selected: scoped, hidden: source.hidden },
+        examples: refs.examples,
+        editable: refs.editable,
+        guidance: guidance(task, input, examples, before.drawing),
+        reviews: connection.reviews,
+        signal,
+        generate: (request, progress) => complete(connection, request, progress, signal),
+        progress: ({ stage, characters, review, attempt }) => {
+          if (characters !== undefined && Date.now() - tick < 90) return
+          tick = Date.now()
+          patch({ step: stage, characters, review, attempt })
+        },
+        render: async (doc) => {
+          const drawing = await draw(doc)
+          signal.throwIfAborted()
+          const proof = await inspectRender(drawing, source.hidden, signal)
+          if (doc.marks?.length && proof.notes.includes('표시되는 요소가 없습니다.'))
+            throw Error('아트보드 안에 보이는 도형이 없습니다. 좌표와 크기를 확인해 주세요.')
+          return proof
+        },
+        propose: (v) => {
+          versions = [...versions, v]
+          patch({ versions })
+          select(versions.length - 1)
+        },
+      })
+      patch({ step: 'finished', characters: undefined, ...result })
+    }
+    void run()
+      .catch((e) => {
+        if (signal.aborted) patch({ step: 'stopped' })
+        else
+          patch({
+            step: 'error',
+            issue: e instanceof Error ? e.message.slice(0, 360) : '작업이 중단되었습니다.',
+            errorKind: e instanceof ProviderError ? e.kind : undefined,
+          })
+      })
+      .finally(() => {
+        if (control.current === signalControl) control.current = undefined
+      })
+  }
+  function apply() {
+    if (!job || !current || stale || busy) return
+    commit(current, job.source)
+    reset()
+    message('변경안을 적용했습니다. 실행 취소로 되돌릴 수 있습니다.')
+  }
+  async function toTab() {
+    if (current && job && !busy) {
+      try {
+        await separate(current, job.source)
+      } catch (e) {
+        message(e instanceof Error ? e.message : '새 탭을 열 수 없습니다.')
+      }
+    }
+  }
+  return {
+    open,
+    launch,
+    hide,
+    prompt,
+    type,
+    connection,
+    settings,
+    setup,
+    job,
+    busy,
+    current,
+    stale,
+    index,
+    select,
+    apply,
+    toTab,
+    tracking,
+    begin,
+    reset,
+    stop,
+    receipt,
+    only,
+    limit,
+    selected,
+    pins,
+    addPin,
+    remove,
+    excluded,
+    restore: () => exclude([]),
+    auto,
+    chooseAuto,
+    items,
+    original: sendOriginal,
+    include,
+    reference,
+    rows,
+    focus,
+    inspect,
+    last,
+    again,
+    confirm,
+    ask,
+    textRef,
+  }
+}

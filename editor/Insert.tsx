@@ -7,6 +7,7 @@ import { sections, hasPreview, previewPath } from './asset-groups'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   Beaker,
+  Sparkles,
   Atom,
   ChartColumnIncreasing,
   Layers3,
@@ -434,18 +435,24 @@ export function Assets({
   )
 }
 export function QuickInsert({
+  assistant,
   draw,
   more,
   reference,
   above,
 }: {
   above: boolean
+  assistant: () => void
   draw: () => void
   more: () => void
   reference: () => void
 }) {
   return (
     <div className="quick-insert" data-above={above || undefined}>
+      <button className="ai-quick" onClick={assistant}>
+        <Sparkles />
+        AI로 그리기
+      </button>
       <button onClick={draw}>
         <PenTool />
         펜으로 그리기<kbd>P</kbd>

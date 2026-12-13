@@ -2,6 +2,7 @@ import { DocumentName, type DocumentActions } from './RecentDocuments'
 import { useState, type ReactNode } from 'react'
 import {
   ChevronDown,
+  Sparkles,
   FileImage,
   History,
   Save,
@@ -120,6 +121,7 @@ export function Rail({
   )
 }
 type FileProps = {
+  assistant: () => void
   local: DocumentActions
   name: string
   open: boolean
@@ -133,6 +135,7 @@ type FileProps = {
   redo?: () => void
 }
 export function FileBar({
+  assistant,
   name,
   local,
   open,
@@ -166,6 +169,10 @@ export function FileBar({
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={local.save}>
               <Save />이 브라우저에 저장<DropdownMenuShortcut>{mod}S</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={assistant}>
+              <Sparkles />
+              도판 AI<DropdownMenuShortcut>{mod}K</DropdownMenuShortcut>
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={library}>
               <FolderOpen />
@@ -269,6 +276,7 @@ const shortcuts = [
     '도구',
     ['선택', 'V'],
     ['손 도구', 'H'],
+    ['도판 AI 열기', mod + 'K'],
     ['사각형 / 원 / 선', 'R / O / L'],
     ['펜 / 연필', 'P / Shift P'],
     ['화살표 / 치수선 / 각도', 'Shift L / D / A'],

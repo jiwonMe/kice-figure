@@ -26,7 +26,14 @@ export type FileControl = {
   recent: () => void
   library: () => void
 }
-export type FileInfo = { title: string; display: string; current?: string; status: DraftStatus; pristine: boolean }
+export type FileInfo = {
+  title: string
+  display: string
+  current?: string
+  status: DraftStatus
+  pristine: boolean
+  ai?: 'running' | 'ready'
+}
 export type FileTab = FileInfo & {
   id: string
   seed: Seed
@@ -235,6 +242,9 @@ export function useDocuments() {
       work((n) => n - 1)
     }
   }
+  function addProposal(tab: FileTab, frame: Frame) {
+    dispatch({ type: 'insert', nextTo: tab.id, tabs: [makeTab({ title: tab.title + ' · AI', frame })] })
+  }
   async function duplicate(tab: FileTab) {
     try {
       await tab.control.current?.ready()
@@ -351,6 +361,7 @@ export function useDocuments() {
     open,
     create,
     duplicate,
+    addProposal,
     close,
     ready,
     upload,

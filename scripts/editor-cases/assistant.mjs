@@ -1,0 +1,393 @@
+import assert from "node:assert/strict";
+const target = "https://vision.test/v1";
+const connected = (page, name) => page.getByRole("button", {name, exact: true});
+const button = (page, name) => connected(page, name).click();
+const field = (page, name) => page.getByLabel(name, {exact: true});
+async function start(page) {
+  await page.goto("https://figure.test/");
+  await page.locator(".ai-quick").click();
+  await page.locator(".ai-panel").waitFor();
+}
+async function configure(page, {reviews = 2, examples = 3, wire = "chat"} = {}) {
+  await button(page, "AI 연결 설정");
+  await field(page, "Base URL").fill(target + "/");
+  await field(page, "API 키").fill("test-only-fixture");
+  await field(page, "모델 이름").fill("vision-1");
+  await field(page, "API 방식").selectOption(wire);
+  await field(page, "자동 이미지 검토").selectOption("" + reviews);
+  await field(page, "자동 참고 기출").selectOption("" + examples);
+  await button(page, "연결 설정 저장");
+  await page.locator(".ai-config").waitFor({state: "hidden"});
+}
+const textArea = (page) => field(page, "도판 요청");
+async function type(page, value) {
+  await textArea(page).fill(value);
+  await textArea(page).press("Enter");
+}
+function received(page, step = "finished") {
+  return page.locator(`.ai-progress[data-step="${step}"]`).waitFor({timeout: 15000});
+}
+const add = (value) => ({op: "add", path: "/marks/-", value});
+const replace = (path, value) => ({op: "replace", path, value});
+const element = (text, x = 70) => ({type: "text", x, y: 70, text});
+const done = {summary: "이미지를 검토했습니다.", done: true, patch: []};
+const attributes = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-headers": "authorization,content-type,x-figure-studio",
+  "access-control-allow-methods": "GET,POST,OPTIONS",
+  "access-control-allow-private-network": "true",
+};
+async function service(page, script) {
+  const log = [];
+  await page.route("https://vision.test/**", async (route) => {
+    const req = route.request();
+    const reply = (data) => route.fulfill({headers: attributes, ...data});
+    if (req.method() === "OPTIONS") return reply({status: 204});
+    if (req.method() === "GET") return reply({json: {data: [{id: "vision-1"}, {id: "vision-2"}]}});
+    const payload = req.postDataJSON();
+    const input = payload.input?.[0].content ?? payload.messages[1].content;
+    const record = {
+      url: req.url(),
+      key: req.headers().authorization,
+      payload,
+      images: input.filter((c) => c.image_url).map((c) => c.image_url.url ?? c.image_url),
+      words: input.map((c) => c.text || "").join("\n"),
+    };
+    log.push(record);
+    const value = await script(log.length - 1, record);
+    if (!value) return route.abort().catch(() => {});
+    const text = typeof value === "string" ? value : JSON.stringify(value);
+    if (payload.input) return reply({json: {output: [{type: "message", content: [{type: "output_text", text}]}]}});
+    const frame = (content) => "data: " + JSON.stringify({choices: [{delta: {content}}]}) + "\n\n";
+    return reply({
+      contentType: "text/event-stream",
+      body: frame(text.slice(0, 10)) + frame(text.slice(10)) + "data: [DONE]\n\n",
+    });
+  });
+  return log;
+}
+export default {
+  async aiRecovery({page, shot, wait, json}) {
+    let release;
+    const pending = new Promise((r) => (release = r));
+    const log = await service(page, async (i) => {
+      if (!i) await pending;
+      return i < 3 ? "not a JSON result" : {summary: "완료", patch: [add(element("완료"))]};
+    });
+    await start(page);
+    await configure(page, {reviews: 0, examples: 0});
+    const name = "2025-CSAT-earth1-Q16-F01";
+    await button(page, "참고 기출 선택");
+    await field(page, "참고 기출 검색").fill(name);
+    await wait(220);
+    await page.locator(".ai-found button").first().click();
+    await shot("ai-pin");
+    await button(page, "선택 완료");
+    await type(page, "가져온 예시를 참고해서 단층을 그려 줘.");
+    await received(page, "compose");
+    await wait(140);
+    await button(page, "AI 생성 중지");
+    release();
+    await received(page, "stopped");
+    assert.equal(log.length, 1);
+    assert.ok(log[0].words.includes(name));
+    assert.equal(log[0].images.length, 2);
+    await button(page, "요청 수정");
+    assert.ok((await textArea(page).inputValue()).includes("단층"));
+    await textArea(page).press("Enter");
+    await received(page, "error");
+    assert.equal(log.length, 3);
+    await shot("ai-invalid");
+    await button(page, "다시 시도");
+    await received(page);
+    assert.equal(log.length, 4);
+    await button(page, "적용");
+    await button(page, "도판 AI 닫기");
+    assert.equal((await json()).marks.length, 1);
+  },
+  async aiTabs({page, shot, insert, json, wait}) {
+    let resolve;
+    const hold = new Promise((r) => (resolve = r));
+    const data = await service(page, async (i) => {
+      if (!i) await hold;
+      return {summary: "작업 완료", patch: [add(element(i ? "다른 탭" : "첫 번째 탭"))]};
+    });
+    await start(page);
+    await configure(page, {reviews: 0, examples: 0});
+    await type(page, "첫 도판");
+    await received(page, "compose");
+    await page.locator(".tab-ai").waitFor();
+    await shot("ai-working");
+    await page.keyboard.press("Control+Alt+t");
+    const tabs = page.getByRole("tablist", {name: "작업 파일"}).getByRole("tab");
+    await tabs.nth(1).waitFor();
+    await page.locator(".ai-quick:visible").click();
+    await textArea(page).fill("두 번째 도판");
+    assert.equal(await page.locator(".ai-progress:visible").count(), 0);
+    await tabs.first().click();
+    await button(page, "원본 편집");
+    await insert("포물선과 운동 경로");
+    await tabs.nth(1).click();
+    resolve();
+    await page.locator('.tab-ai[aria-label="AI 변경안 있음"]').waitFor();
+    assert.equal(await textArea(page).inputValue(), "두 번째 도판");
+    await textArea(page).press("Enter");
+    await received(page);
+    assert.equal(data.length, 2);
+    await button(page, "적용");
+    await button(page, "도판 AI 닫기");
+    assert.equal((await json()).marks[0].encode.update.text.value, "다른 탭");
+    await tabs.nth(0).click();
+    await page.getByText(/원본이 바뀌었습니다/).waitFor();
+    assert.ok(!(await connected(page, "적용").isEnabled()));
+    await shot("ai-conflict");
+    await button(page, "새 탭으로");
+    await tabs.nth(2).waitFor();
+    await wait(250);
+    assert.equal((await json()).marks[0].encode.update.text.value, "첫 번째 탭");
+    await tabs.first().click();
+    await button(page, "변경안 버리기");
+    await button(page, "모두 버리기");
+    await button(page, "도판 AI 닫기");
+    assert.equal((await json()).marks[0].type, "trajectory");
+  },
+  async aiSettings({page, wait}) {
+    const log = await service(page, () => done);
+    await start(page);
+    await configure(page, {reviews: 0, examples: 0});
+    const stored = () =>
+      page.evaluate(async () => {
+        const get = (req) =>
+          new Promise((resolve) => {
+            req.onsuccess = () => resolve(req.result);
+          });
+        const db = await get(indexedDB.open("figure-studio-connections"));
+        const tx = db.transaction(["recents", "figures"]);
+        const [configs, keys] = await Promise.all([
+          get(tx.objectStore("recents").getAll()),
+          get(tx.objectStore("figures").getAll()),
+        ]);
+        db.close();
+        return {
+          plain: JSON.stringify([configs, keys, localStorage]).includes("test-only-fixture"),
+          keys: keys.map((t) => [t.key.extractable, t.cipher instanceof ArrayBuffer]),
+        };
+      });
+    assert.deepEqual(await stored(), {plain: false, keys: [[false, true]]});
+    await page.reload();
+    await page.locator(".ai-quick").click();
+    await page.getByText("vision-1", {exact: true}).waitFor();
+    await type(page, "새로 열기");
+    await received(page);
+    assert.equal(log[0].key, "Bearer test-only-fixture");
+    await button(page, "AI 연결 설정");
+    assert.equal(await field(page, "API 키").inputValue(), "");
+    assert.equal(await field(page, "Base URL").inputValue(), target);
+    await button(page, "목록 불러오기");
+    await field(page, "사용 가능한 모델").selectOption("vision-2");
+    await field(page, "Base URL").fill("http://vision.test/api");
+    await button(page, "연결 설정 저장");
+    await page.locator(".ai-config .ai-problem").waitFor();
+    await field(page, "Base URL").fill("https://vision.test/other/v1/chat/completions");
+    await button(page, "연결 설정 저장");
+    await type(page, "다른 주소");
+    await received(page);
+    assert.equal(log[1].url, "https://vision.test/other/v1/chat/completions");
+    assert.equal(log[1].key, undefined);
+    assert.deepEqual(await stored(), {plain: false, keys: []});
+    await button(page, "AI 연결 설정");
+    await field(page, "API 키").fill("test-only-fixture");
+    await page.getByRole("checkbox", {name: "브라우저에 키 저장"}).uncheck();
+    await button(page, "연결 설정 저장");
+    await type(page, "기억하지 않기");
+    await received(page);
+    assert.equal(log[2].key, "Bearer test-only-fixture");
+    assert.deepEqual(await stored(), {plain: false, keys: []});
+    await page.reload();
+    await page.locator(".ai-quick").click();
+    await wait(250);
+    await type(page, "키 없이");
+    await page.locator(".ai-config").waitFor();
+    assert.equal(log.length, 3);
+  },
+  async aiSelected({page, wait, shot, json}) {
+    const path = "/marks/0/encode/update/text/value";
+    const replies = [
+      {summary: "문자 두 개", patch: [add(element("원본")), add(element("바꾸지 마", 200))]},
+      {patch: [replace(path.replace("/0/", "/1/"), "범위 밖")]},
+      {summary: "선택한 문자만 수정", patch: [replace(path, "고친 값")]},
+      {summary: "검토 후 다시 수정", patch: [replace(path, "최종 값")]},
+    ];
+    const log = await service(page, (i) => replies[i] ?? done);
+    await start(page);
+    await configure(page, {reviews: 0, examples: 0, wire: "responses"});
+    await type(page, "두 라벨");
+    await received(page);
+    await button(page, "적용");
+    await button(page, "도판 AI 닫기");
+    await page.locator('.layer[data-layer-id="0"] .name').click({button: "right"});
+    await page.getByRole("menuitem", {name: /AI로 선택한 레이어 수정/}).click();
+    await wait();
+    await page.getByText("선택 1개만", {exact: true}).waitFor();
+    await type(page, "선택한 값만 수정해 줘");
+    await received(page);
+    assert.equal(log.length, 3);
+    assert.ok(log.every((c) => c.url.endsWith("/responses") && c.payload.store === false));
+    assert.ok(log[1].words.includes("Only edit within these layers: /marks/0"));
+    assert.ok(!log[1].words.includes("바꾸지 마"));
+    assert.ok(log[2].words.includes("선택한 레이어 내부만"));
+    assert.equal(log[1].images[0], log[2].images[0]);
+    await type(page, "다시 고쳐 줘");
+    await received(page);
+    assert.equal(log.length, 4);
+    assert.ok(log[3].words.includes("고친 값"));
+    assert.notEqual(log[3].images[0], log[2].images[0]);
+    await shot("ai-selected");
+    await button(page, "적용");
+    await button(page, "도판 AI 닫기");
+    const read = async () => (await json()).marks.map((m) => m.encode.update.text.value);
+    assert.deepEqual(await read(), ["최종 값", "바꾸지 마"]);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.deepEqual(await read(), ["원본", "바꾸지 마"]);
+  },
+  async aiPlan({page, wait, shot, json}) {
+    const calls = [];
+    let loggedIn = false;
+    const active = {id: "local-profile", welcome: true, name: "개인 계정"};
+    let popup = false;
+    await page.context().route("http://127.0.0.1:47291/**", async (route) => {
+      const req = route.request(),
+        path = new URL(req.url()).pathname;
+      const reply = (data) => route.fulfill({headers: attributes, ...data});
+      if (req.method() === "OPTIONS") return reply({status: 204});
+      if (path === "/start/temporary") {
+        popup = true;
+        return reply({contentType: "text/html", body: "<title>Connected</title>"});
+      }
+      const body = req.postDataJSON();
+      calls.push({path, body, headers: req.headers()});
+      if (path === "/login") return reply({json: {attempt: "temporary"}});
+      if (path === "/welcome") {
+        active.welcome = false;
+        return reply({json: {ok: true}});
+      }
+      if (path === "/logout") {
+        loggedIn = false;
+        return reply({json: {revoked: true}});
+      }
+      if (path === "/models")
+        return reply({
+          json: {
+            models: [
+              {id: "vision-test", label: "이미지 모델"},
+              {id: "test-2", label: "다른 모델"},
+            ],
+          },
+        });
+      if (path === "/status") {
+        if (body.attempt === "temporary") loggedIn = true;
+        return reply({
+          json: {login: loggedIn ? "complete" : undefined, saved: [], active: loggedIn ? active : undefined},
+        });
+      }
+      if (path === "/draw") {
+        const data = {text: JSON.stringify({summary: "라벨을 추가했습니다.", patch: [add(element("플랜 테스트"))]})};
+        return reply({
+          contentType: "application/x-ndjson",
+          body: JSON.stringify({characters: 5}) + "\n" + JSON.stringify({data}) + "\n",
+        });
+      }
+      return reply({status: 400});
+    });
+    await start(page);
+    await button(page, "AI 연결 설정");
+    await button(page, "ChatGPT 계정");
+    await wait(380);
+    await shot("ai-login");
+    const link = page.locator("a[download]").first();
+    assert.match(await link.getAttribute("href"), /kice-figure-chatgpt.mjs/);
+    await button(page, "Continue with ChatGPT");
+    await page.locator(".ai-welcome").waitFor();
+    await shot("ai-welcome");
+    assert.ok(popup);
+    assert.equal(await connected(page, "연결 설정 저장").isEnabled(), false);
+    await button(page, "확인");
+    await field(page, "ChatGPT 모델").selectOption("test-2");
+    await field(page, "자동 이미지 검토").selectOption("0");
+    await field(page, "자동 참고 기출").selectOption("0");
+    await shot("ai-connected");
+    await button(page, "연결 설정 저장");
+    await page.locator(".ai-usage").waitFor();
+    await type(page, "플랜 테스트 라벨을 달아 줘.");
+    await received(page);
+    assert.deepEqual(
+      calls.map((v) => v.path),
+      ["/status", "/login", "/status", "/models", "/welcome", "/draw"],
+    );
+    assert.equal(calls.at(-1).body.account, "local-profile");
+    assert.equal(calls.at(-1).body.model, "test-2");
+    assert.ok(calls.at(-1).body.request.image.startsWith("data:image/png"));
+    assert.ok(calls.every((v) => v.headers["x-figure-studio"] === "1" && !v.headers.authorization));
+    await shot("ai-plan");
+    await button(page, "적용");
+    await button(page, "AI 연결 설정");
+    await button(page, "로그아웃");
+    await connected(page, "로그아웃").waitFor({state: "hidden"});
+    await connected(page, "Continue with ChatGPT").waitFor();
+    await page.keyboard.press("Escape");
+    await wait(280);
+    assert.equal(await page.locator(".ai-usage").count(), 0);
+    await button(page, "도판 AI 닫기");
+    assert.equal((await json()).marks[0].encode.update.text.value, "플랜 테스트");
+  },
+  async aiBlank({page, shot, wait, json}) {
+    const exam = "2025-CSAT-earth1-Q16-F01";
+    const path = "/marks/0/intrusions/1/label/text";
+    const examples = [
+      {base: exam, patch: [replace(path, "P")], summary: "기출을 바탕으로 P로 변경했습니다."},
+      {patch: [replace(path, "Q")], summary: "위치를 확인하고 Q로 고쳤습니다."},
+      done,
+    ];
+    const log = await service(page, (i) => examples[i] ?? done);
+    await page.locator(".ai-quick").waitFor();
+    await shot("ai-stage");
+    await start(page);
+    await wait(320);
+    await shot("ai-empty");
+    await button(page, "AI 연결 설정");
+    await wait(315);
+    await shot("ai-settings");
+    await page.keyboard.press("Escape");
+    await configure(page);
+    await textArea(page).fill("2025 수능 지구과학Ⅰ 16번 도판을 바탕으로 관입암의 이름을 Q로 바꿔 줘.");
+    await page.locator(".ai-source-list img").first().waitFor();
+    await shot("ai-retrieve");
+    await button(page, "AI 요청 보내기");
+    await received(page);
+    assert.equal(log.length, 3);
+    assert.ok(log.every((c) => c.url === target + "/chat/completions" && c.key === "Bearer test-only-fixture"));
+    assert.ok(log[0].words.includes("Source example " + exam));
+    assert.ok(log[0].words.includes("Editable JSON"));
+    assert.ok(log[0].images.length >= 2);
+    assert.ok(log[0].images.every((s) => /^data:image\/(png|jpeg);base64,/.test(s)));
+    assert.notEqual(log[1].images[0], log[0].images[0]);
+    assert.notEqual(log[2].images[0], log[1].images[0]);
+    assert.ok(log[2].words.includes('"Q"'));
+    await shot("ai-after");
+    await button(page, "겹쳐 비교");
+    await field(page, "수정 전 표시 비율").press("ArrowLeft");
+    assert.equal(await field(page, "수정 전 표시 비율").inputValue(), "49");
+    await button(page, "나란히");
+    await shot("ai-side");
+    await button(page, "변경안 1 미리보기");
+    await button(page, "적용");
+    await button(page, "도판 AI 닫기");
+    const doc = await json();
+    assert.equal(doc.marks[0].intrusions[1].label.text, "P");
+    assert.ok(!JSON.stringify(doc).includes("test-only-fixture"));
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await json()).marks.length, 0);
+  },
+};

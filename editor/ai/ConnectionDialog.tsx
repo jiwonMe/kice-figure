@@ -1,0 +1,569 @@
+import { useEffect, useRef, useState } from 'react'
+import {
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Copy,
+  Download,
+  Eye,
+  EyeOff,
+  KeyRound,
+  LoaderCircle,
+  LogOut,
+  RefreshCw,
+  ShieldCheck,
+  SlidersHorizontal,
+  UserRound,
+  X,
+} from 'lucide-react'
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
+import { apiBase, saveConnection, clearConnection, disconnectPlan, matches, type Connection } from './connection'
+import { accountStatus, compatibleModels, connectAccount, localAction, planModels } from './transport'
+import { type ModelChoice } from '../../src/assistant/protocol'
+import logo from './chatgpt-logo-white.svg'
+import './settings.css'
+
+export const usageUrl = 'https://chatgpt.com/settings/usage'
+export function UsageLink() {
+  return (
+    <a className="ai-usage-link" href={usageUrl} rel="noreferrer" target="_blank">
+      사용량 관리 <ArrowUpRight />
+    </a>
+  )
+}
+const helper = 'kice-figure-chatgpt.mjs'
+const command = 'node ' + helper
+
+export function ConnectionDialog({
+  value,
+  close,
+  saved,
+}: {
+  value: Connection
+  close: () => void
+  saved: () => void
+}) {
+  const [form, set] = useState(value)
+  const [key, enter] = useState<string>()
+  const [reveal, see] = useState(false)
+  const [remember, persist] = useState(value.access?.remember ?? true)
+  const [choices, list] = useState<ModelChoice[]>([])
+  const [info, show] = useState<Awaited<ReturnType<typeof accountStatus>>>()
+  const [issue, fail] = useState('')
+  const [notice, notify] = useState('')
+  const [busy, work] = useState('')
+  const [confirm, reset] = useState(false)
+  const [copied, copy] = useState(false)
+  const [offline, setOffline] = useState(false)
+  const controller = useRef<AbortController | undefined>(undefined)
+  const writing = busy === 'logout' || busy === 'save' || busy === 'remove'
+  const active = info?.active
+  const chat = form.channel === 'chatgpt'
+  const keep = key === undefined && matches(value.access, form.base)
+  const setForm = (change: Partial<Connection>) => set((prev) => ({ ...prev, ...change }))
+  function stop() {
+    controller.current?.abort()
+    controller.current = undefined
+    work('')
+  }
+  function clearMessages() {
+    fail('')
+    notify('')
+    reset(false)
+  }
+  async function run(name: string, fn: (signal: AbortSignal) => Promise<void>) {
+    controller.current?.abort()
+    const op = new AbortController()
+    controller.current = op
+    work(name)
+    clearMessages()
+    try {
+      await fn(op.signal)
+    } catch (e) {
+      if (!op.signal.aborted)
+        fail(
+          e instanceof Error && e.name !== 'TimeoutError'
+            ? e.message
+            : '연결을 확인할 수 없습니다. 잠시 후 다시 시도하세요.',
+        )
+    } finally {
+      if (controller.current === op) {
+        work('')
+        controller.current = undefined
+      }
+    }
+  }
+  async function showStatus(next: NonNullable<typeof info>, signal: AbortSignal) {
+    if (signal.aborted) return
+    show(next)
+    setOffline(false)
+    if (!next.active) {
+      list([])
+      return
+    }
+    const { id } = next.active
+    const models = await planModels(id, signal)
+    if (signal.aborted) return
+    list(models)
+    if (!models.length) throw Error('선택한 계정에 사용할 수 있는 모델이 없습니다.')
+    set((prev) => ({
+      ...prev,
+      account: id,
+      planModel: models.some((m) => m.id === prev.planModel) ? prev.planModel : models[0].id,
+    }))
+  }
+  function checkPlan() {
+    return run('status', async (signal) => {
+      let next
+      try {
+        next = await accountStatus(undefined, signal)
+      } catch (e) {
+        if (!signal.aborted) {
+          setOffline(true)
+          show(undefined)
+        }
+        throw e
+      }
+      await showStatus(next, signal)
+    })
+  }
+  useEffect(() => {
+    list([])
+    clearMessages()
+    if (chat) void checkPlan()
+    return () => controller.current?.abort()
+  }, [chat])
+  const login = (id?: string) =>
+    run('login', async (signal) => showStatus(await connectAccount(id, signal), signal))
+  function loadModels() {
+    void run('models', async (signal) => {
+      const models = await compatibleModels(form, key, signal)
+      if (signal.aborted) return
+      if (!models.length) throw Error('목록이 비어 있습니다. 모델 이름을 직접 입력할 수 있습니다.')
+      list(models)
+      if (!models.some((m) => m.id === form.model)) setForm({ model: models[0].id })
+      notify(models.length + '개 모델을 찾았습니다. 이미지 입력이 가능한 모델을 선택하세요.')
+    })
+  }
+  function apply() {
+    void run('save', async () => {
+      const next = chat
+        ? {
+            ...form,
+            access: value.access,
+            base: value.base,
+            model: value.model,
+            wire: value.wire,
+            stream: value.stream,
+          }
+        : form
+      if (!chat && !key?.trim() && !keep && new URL(apiBase(form.base)).hostname === 'api.openai.com')
+        throw Error('OpenAI API 키를 입력하거나 ChatGPT 계정을 선택하세요.')
+      await saveConnection(next, chat ? undefined : key, remember)
+      saved()
+    })
+  }
+  const spinner = <LoaderCircle className="ai-spin" />
+  const commandBox = (
+    <div className="ai-local-info">
+      <p>ChatGPT 플랜을 쓰려면 이 기기에서 연결 프로그램을 실행하세요. 로그인 정보는 이 기기에만 저장됩니다.</p>
+      <a href={'/' + helper} download={helper}>
+        <Download />
+        연결 프로그램 받기 <span>Node.js 22 이상</span>
+      </a>
+      <p>
+        다운로드한 폴더에서 아래 명령을 실행하고 터미널을 열어 두세요. 저장소에서는 <code>npm run chatgpt</code>를
+        사용할 수 있습니다.
+      </p>
+      <button
+        className="ai-command"
+        title="실행 명령 복사"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(command)
+            copy(true)
+          } catch {
+            fail('명령을 선택해 복사하세요.')
+          }
+        }}
+      >
+        <code>{command}</code>
+        {copied ? <Check /> : <Copy />}
+      </button>
+      <button className="ai-secondary" onClick={() => void checkPlan()} disabled={!!busy}>
+        <RefreshCw />
+        연결 프로그램 확인
+      </button>
+    </div>
+  )
+  const planPane = (
+    <>
+      {active?.welcome ? (
+        <div className="ai-welcome">
+          <img src={logo} alt="" />
+          <h3>ChatGPT 플랜을 사용합니다</h3>
+          <p>
+            도판을 만들고 이미지를 검토할 때마다 플랜의 사용량 또는 크레딧이 차감될 수 있습니다. 설정에서 언제든지
+            사용량을 확인하고 연결을 해제할 수 있습니다.
+          </p>
+          <UsageLink />
+          <button
+            className="ai-action"
+            onClick={() =>
+              void run('welcome', async (signal) => {
+                await localAction('welcome', { account: active.id }, signal)
+                show({ ...info!, active: { ...active, welcome: false } })
+              })
+            }
+          >
+            확인
+          </button>
+        </div>
+      ) : (
+        <>
+          {active ? (
+            <div className="ai-identity">
+              <img src={logo} alt="" />
+              <div>
+                <b>{active.name}</b>
+                <UsageLink />
+              </div>
+              <button
+                className="ai-secondary"
+                disabled={!!busy}
+                onClick={() =>
+                  void run('logout', async (signal) => {
+                    const { revoked } = await localAction<{ revoked: boolean }>(
+                      'logout',
+                      { account: active.id },
+                      signal,
+                    )
+                    await disconnectPlan(active.id)
+                    setForm({ account: undefined, planModel: '' })
+                    await showStatus(await accountStatus(undefined, signal), signal)
+                    if (!revoked)
+                      notify('이 기기에서 로그아웃했습니다. 원격 연결 해제는 ChatGPT 설정에서 확인하세요.')
+                  })
+                }
+              >
+                <LogOut />
+                로그아웃
+              </button>
+            </div>
+          ) : (
+            <p className="ai-note">
+              API 키 없이 사용 가능한 ChatGPT 플랜으로 연결합니다. 계정과 워크스페이스의 사용 한도가 적용됩니다.
+            </p>
+          )}
+          {active && (
+            <label>
+              모델
+              <select
+                aria-label="ChatGPT 모델"
+                value={form.planModel}
+                onChange={(e) => setForm({ planModel: e.target.value })}
+              >
+                {choices.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          {!offline &&
+            info?.saved
+              .filter((s) => s.id !== active?.id)
+              .map((a, i) => (
+                <button className="ai-secondary" key={a.id} onClick={() => void login(a.id)} disabled={!!busy}>
+                  <UserRound />
+                  {a.name} · 계정 {i + 1}로 계속
+                </button>
+              ))}
+          {busy === 'login' ? (
+            <button className="ai-secondary" onClick={stop}>
+              {spinner}로그인 기다리는 중 · 취소
+            </button>
+          ) : (
+            <>
+              {offline && commandBox}
+              {!offline && (
+                <button
+                  className="ai-chatgpt"
+                  data-oai-siwc-button=""
+                  onClick={() => void login()}
+                  disabled={!!busy}
+                >
+                  {busy === 'status' ? spinner : <img alt="" src={logo} />}Continue with ChatGPT
+                </button>
+              )}
+              {!offline && (
+                <details>
+                  <summary>
+                    <ChevronDown />
+                    연결 프로그램 안내
+                  </summary>
+                  {commandBox}
+                </details>
+              )}
+            </>
+          )}
+          {active && <p className="ai-note">다른 계정을 새로 연결하려면 Continue with ChatGPT를 선택하세요.</p>}
+        </>
+      )}
+    </>
+  )
+  return (
+    <Dialog
+      open
+      onOpenChange={(v) => {
+        if (!v && !writing) close()
+      }}
+    >
+      <DialogContent className="ai-config" onOpenAutoFocus={(e) => e.preventDefault()}>
+        <DialogTitle>
+          <SlidersHorizontal />
+          AI 연결 설정
+        </DialogTitle>
+        <DialogDescription className="sr-only">
+          이 브라우저에 사용할 계정이나 호환 서버, 이미지 모델을 지정합니다.
+        </DialogDescription>
+        <div className="ai-config-scroll">
+          <div className="ai-segment" role="group" aria-label="연결 방식">
+            {(['api', 'chatgpt'] as const).map((c) => (
+              <button
+                key={c}
+                disabled={writing}
+                aria-pressed={form.channel === c}
+                onClick={() => {
+                  if (c !== form.channel) {
+                    stop()
+                    setForm({ channel: c })
+                  }
+                }}
+              >
+                {c === 'api' ? (
+                  <>
+                    <KeyRound />
+                    OpenAI 호환 API
+                  </>
+                ) : (
+                  <>
+                    <UserRound />
+                    ChatGPT 계정
+                  </>
+                )}
+              </button>
+            ))}
+          </div>
+          {chat ? (
+            planPane
+          ) : (
+            <>
+              <label>
+                Base URL
+                <input
+                  aria-label="Base URL"
+                  spellCheck={false}
+                  autoComplete="off"
+                  value={form.base}
+                  placeholder="https://api.openai.com/v1"
+                  onChange={(e) => {
+                    setForm({ base: e.target.value })
+                    list([])
+                    clearMessages()
+                  }}
+                />
+              </label>
+              <label>
+                API 키
+                <span className="ai-key">
+                  <input
+                    aria-label="API 키"
+                    autoComplete="new-password"
+                    spellCheck={false}
+                    type={reveal ? 'text' : 'password'}
+                    value={key ?? ''}
+                    placeholder={keep ? '저장된 키 사용 · 새 키로 바꾸려면 입력' : '서버에서 요구하는 경우 입력'}
+                    onChange={(e) => enter(e.target.value || undefined)}
+                  />
+                  {keep ? (
+                    <button title="저장한 키 지우기" aria-label="저장한 키 지우기" onClick={() => enter('')}>
+                      <X />
+                    </button>
+                  ) : (
+                    <button title={reveal ? '키 숨기기' : '입력한 키 보기'} onClick={() => see(!reveal)}>
+                      {reveal ? <EyeOff /> : <Eye />}
+                    </button>
+                  )}
+                </span>
+              </label>
+              {value.access && !matches(value.access, form.base) && (
+                <p className="ai-note">
+                  서버가 바뀌어 이전 키는 전송하지 않습니다. 이대로 저장하면 이전 키가 삭제됩니다.
+                </p>
+              )}
+              {key === '' && value.access && (
+                <p className="ai-note">
+                  저장할 때 기존 키를 지웁니다.{' '}
+                  <button className="ai-link" onClick={() => enter(undefined)}>
+                    유지
+                  </button>
+                </p>
+              )}
+              {!keep && (
+                <label className="ai-check">
+                  <input type="checkbox" checked={remember} onChange={(e) => persist(e.target.checked)} />이
+                  브라우저에 키 저장
+                </label>
+              )}
+              <div className="ai-config-row">
+                <label>
+                  API 방식
+                  <select
+                    aria-label="API 방식"
+                    value={form.wire}
+                    onChange={(e) => setForm({ wire: e.target.value as Connection['wire'] })}
+                  >
+                    <option value="chat">Chat Completions</option>
+                    <option value="responses">Responses</option>
+                  </select>
+                </label>
+                <label className="ai-check">
+                  <input
+                    type="checkbox"
+                    checked={form.stream}
+                    onChange={(e) => setForm({ stream: e.target.checked })}
+                  />
+                  스트리밍
+                </label>
+              </div>
+              <label>
+                이미지 입력 모델
+                <span className="ai-model">
+                  <input
+                    aria-label="모델 이름"
+                    value={form.model}
+                    onChange={(e) => setForm({ model: e.target.value })}
+                    spellCheck={false}
+                    placeholder="모델 ID"
+                    list="ai-api-models"
+                  />
+                  <button className="ai-secondary" disabled={!!busy} onClick={loadModels}>
+                    {busy === 'models' ? spinner : <RefreshCw />}목록 불러오기
+                  </button>
+                </span>
+              </label>
+              {choices.length > 0 && (
+                <select
+                  aria-label="사용 가능한 모델"
+                  value={form.model}
+                  onChange={(e) => setForm({ model: e.target.value })}
+                >
+                  {choices.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.label}
+                    </option>
+                  ))}
+                </select>
+              )}
+              <datalist id="ai-api-models">
+                {choices.map((m) => (
+                  <option key={m.id} value={m.id} />
+                ))}
+              </datalist>
+              <p className="ai-note">
+                키는 지정한 주소로만 전송됩니다. 저장한 키는 브라우저에서 암호화하지만 이 사이트는 사용할 때
+                복호화할 수 있습니다. 공용 기기에서는 저장하지 마세요. 브라우저 요청(CORS)을 허용하는 서버가
+                필요합니다.
+              </p>
+            </>
+          )}
+          {issue && (
+            <p className="ai-problem" role="alert">
+              {issue}
+            </p>
+          )}
+          {notice && (
+            <p className="ai-note" role="status">
+              {notice}
+            </p>
+          )}
+          {!active?.welcome && (
+            <div className="ai-config-row ai-defaults">
+              <label>
+                자동 이미지 검토
+                <select
+                  aria-label="자동 이미지 검토"
+                  value={form.reviews}
+                  onChange={(e) => setForm({ reviews: +e.target.value })}
+                >
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <option key={i} value={i}>
+                      {i ? '최대 ' + i + '회' : '생성만'}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                자동 참고 기출
+                <select
+                  aria-label="자동 참고 기출"
+                  value={form.examples}
+                  onChange={(e) => setForm({ examples: +e.target.value })}
+                >
+                  {[0, 1, 2, 3].map((i) => (
+                    <option key={i} value={i}>
+                      {i ? '최대 ' + i + '장' : '사용 안 함'}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
+          <div className="ai-config-privacy">
+            <ShieldCheck />
+            <p>
+              요청하면 입력 문장, 현재 도판의 표시 이미지와 편집 데이터, 선택한 참고 자료가{' '}
+              {chat ? 'OpenAI' : '지정한 서버'}로 전송됩니다. 도판과 설정은 별도로 보관하며, 이미지 검토와 오류
+              수정은 추가 요청입니다. {chat && <>브라우저 설정을 지워도 기기의 계정은 유지됩니다. </>}
+              {chat && (
+                <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noreferrer">
+                  OpenAI 개인정보 처리방침
+                </a>
+              )}
+            </p>
+          </div>
+        </div>
+        <div className="ai-config-bottom">
+          {(value.configured || value.access) && (
+            <button
+              className="ai-link"
+              disabled={!!busy}
+              onClick={() => {
+                if (!confirm) return reset(true)
+                void run('remove', async () => {
+                  await clearConnection()
+                  close()
+                })
+              }}
+            >
+              {confirm ? '한 번 더 눌러 초기화' : '브라우저 설정 초기화'}
+            </button>
+          )}
+          <span className="spacer" />
+          <button className="ai-secondary" disabled={writing} onClick={close}>
+            취소
+          </button>
+          <button
+            className="ai-action"
+            onClick={apply}
+            disabled={!!busy || (chat && (!active || !!active.welcome || !form.planModel || !choices.length))}
+          >
+            {busy === 'save' ? spinner : <Check />}연결 설정 저장
+          </button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+}

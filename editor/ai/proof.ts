@@ -1,0 +1,139 @@
+import { drawingElement, positionMaps, type Drawing } from '../render'
+import type { RenderCheck } from '../../src/assistant/engine'
+
+type Box = { x: number; y: number; w: number; h: number; label: string; index: string }
+function warnings(root: SVGSVGElement, width: number, height: number) {
+  const notes: string[] = []
+  const outlines: Box[] = []
+  const frame = root.getBoundingClientRect()
+  if (!frame.width || !frame.height) return []
+  const rx = width / frame.width,
+    ry = height / frame.height
+  const labels = new Map<string, Box>()
+  for (const el of root.querySelectorAll('text')) {
+    const label = el.textContent?.trim()
+    if (!label || el.closest('defs,[display="none"]') || labels.size > 700) continue
+    const bounds = el.getBoundingClientRect()
+    if (!bounds.width || !bounds.height) continue
+    const index = el.getAttribute('data-label-index') ?? ''
+    const x = (bounds.left - frame.left) * rx,
+      y = (bounds.top - frame.top) * ry
+    const end = x + bounds.width * rx,
+      bottom = y + bounds.height * ry
+    const key = index || [Math.round(x), Math.round(y), label].join(':')
+    const prev = labels.get(key)
+    const a = Math.min(x, prev?.x ?? x),
+      b = Math.min(y, prev?.y ?? y)
+    labels.set(key, {
+      x: a,
+      y: b,
+      w: Math.max(prev ? prev.x + prev.w : 0, end) - a,
+      h: Math.max(prev ? prev.y + prev.h : 0, bottom) - b,
+      label: (prev?.label === label ? label : (prev?.label ?? '') + label).slice(0, 40),
+      index,
+    })
+  }
+  for (const box of labels.values()) {
+    const { x, y, w, h, label } = box
+    if (x < -0.75 || y < -1.4 || x + w > width + 0.75 || y + h > height + 1.4)
+      notes.push('글자가 도판 바깥으로 나갈 수 있음 · ' + label)
+    for (const q of outlines) {
+      const cross = Math.min(x + w, q.x + q.w) - Math.max(x, q.x)
+      const overlap = Math.min(y + h, q.y + q.h) - Math.max(y, q.y)
+      if (cross <= 1 || overlap <= 1 || q.label === label) continue
+      if (cross * overlap > 0.28 * Math.min(w * h, q.w * q.h))
+        notes.push('글자가 겹칠 수 있음 · ' + label + ' / ' + q.label)
+      if (notes.length >= 7) break
+    }
+    outlines.push(box)
+    if (notes.length >= 7) break
+  }
+  return [...new Set(notes)]
+}
+async function raster(source: string, limit: number, signal: AbortSignal) {
+  signal.throwIfAborted()
+  const img = new Image()
+  img.src = source
+  try {
+    await img.decode()
+  } catch {
+    throw Error('도판 이미지를 준비하지 못했습니다.')
+  }
+  signal.throwIfAborted()
+  const w = img.naturalWidth,
+    h = img.naturalHeight
+  if (!w || !h) throw Error('도판 크기를 측정할 수 없습니다.')
+  const scale = Math.min(2.5, limit / Math.max(w, h))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.max(1, Math.round(w * scale))
+  canvas.height = Math.max(1, Math.round(h * scale))
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw Error('브라우저에서 이미지를 만들 수 없습니다.')
+  ctx.fillStyle = '#fff'
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+  return { canvas, ctx }
+}
+const encode = (canvas: HTMLCanvasElement) => {
+  const png = canvas.toDataURL('image/png')
+  return png.length > 3200000 ? canvas.toDataURL('image/jpeg', 0.92) : png
+}
+export async function sampleImage(src: string, signal: AbortSignal, side = 560) {
+  if (!src.startsWith('blob:') && !src.startsWith('/library/') && !src.startsWith('data:image/'))
+    throw Error('지원하지 않는 참조 이미지입니다.')
+  return encode((await raster(src, side, signal)).canvas)
+}
+/** Use the sanitized, evaluated scene at its print dimensions. The feedback
+ * image excludes all handles, guides, selection boxes and hidden layers. */
+export async function inspectRender(
+  drawing: Drawing,
+  hidden: Set<string>,
+  signal: AbortSignal,
+): Promise<RenderCheck<Drawing>> {
+  signal.throwIfAborted()
+  const { width, height } = drawing
+  if (!width || !height || width > 8192 || height > 8192)
+    throw Error('AI 미리보기에서는 한 변이 8192 이하인 아트보드를 사용할 수 있습니다.')
+  const svg = drawingElement(drawing.svg, hidden, drawing.text)
+  positionMaps(svg, drawing.positions)
+  svg.querySelectorAll('[data-layer][display="none"]').forEach((el) => el.remove())
+  svg.setAttribute('width', String(width))
+  svg.setAttribute('height', String(height))
+  const source = URL.createObjectURL(
+    new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }),
+  )
+  const holder = document.createElement('div')
+  holder.setAttribute('aria-hidden', 'true')
+  holder.style.cssText =
+    'position:fixed;pointer-events:none;left:-20000px;top:0;opacity:0;width:max-content;height:max-content;contain:layout style'
+  holder.append(svg)
+  document.body.append(holder)
+  try {
+    await document.fonts.ready
+    const notes = warnings(svg, width, height)
+    const { canvas, ctx } = await raster(source, 1180, signal)
+    const w = canvas.width,
+      h = canvas.height
+    const pixels = ctx.getImageData(0, 0, w, h).data
+    let left = w,
+      right = -1,
+      top = h,
+      bottom = -1
+    for (let j = 0; j < h; j++)
+      for (let i = 0; i < w; i++) {
+        const at = (j * w + i) * 4
+        if ((pixels[at] + pixels[at + 1] + pixels[at + 2]) / 3 > 237) continue
+        if (i < left) left = i
+        if (i > right) right = i
+        if (j < top) top = j
+        if (j > bottom) bottom = j
+      }
+    if (right < 0) notes.push('표시되는 요소가 없습니다.')
+    else if (left === 0 || right === w - 1 || top === 0 || bottom === h - 1)
+      notes.push('도형이 도판 끝에 닿습니다. 의도한 여백인지 확인')
+    return { drawing, image: encode(canvas), notes }
+  } finally {
+    holder.remove()
+    URL.revokeObjectURL(source)
+  }
+}

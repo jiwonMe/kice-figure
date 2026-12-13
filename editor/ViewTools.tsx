@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom'
 import { useEffect, useState } from 'react'
-import { Plus, Minus, ChevronDown, Scan, Check, Grid2X2, Focus, Ruler, Shapes } from 'lucide-react'
+import { Plus, Minus, ChevronDown, Scan, Check, Grid2X2, Focus, Ruler, Shapes, Sparkles } from 'lucide-react'
 import { definitions, families } from './drawing-tools'
 import {
   DropdownMenu,
@@ -78,6 +78,8 @@ function ToolFamily({
   )
 }
 export function Toolbar({
+  assistant,
+  aiState,
   tool,
   setTool,
   more,
@@ -86,6 +88,8 @@ export function Toolbar({
   tool: Tool
   setTool: (tool: Tool) => void
   more: () => void
+  assistant: () => void
+  aiState?: 'running' | 'ready'
   help: () => void
 }) {
   return (
@@ -99,6 +103,19 @@ export function Toolbar({
           <Shapes />
           <span className="tool-tip" aria-hidden="true">
             에셋 검색<kbd>I</kbd>
+          </span>
+        </button>
+        <button
+          className="ai-launch"
+          data-ai={aiState}
+          aria-label="도판 AI"
+          aria-keyshortcuts="Control+K Meta+K"
+          onClick={assistant}
+        >
+          <Sparkles />
+          <span className="tool-tip" aria-hidden="true">
+            {aiState === 'running' ? 'AI 작업 중' : aiState === 'ready' ? 'AI 변경안 보기' : '도판 AI'}
+            <kbd>⌘ / Ctrl K</kbd>
           </span>
         </button>
       </div>
