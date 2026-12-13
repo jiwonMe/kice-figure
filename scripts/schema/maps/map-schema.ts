@@ -1,5 +1,5 @@
 import {worldProjections, mapGlyphs, areaEdges} from "../../../src/maps/world-types.js";
-import {id as nonempty, positive, number, flag, object} from "../diagram-schema.js";
+import {id as nonempty, inkPattern, positive, number, flag, object} from "../diagram-schema.js";
 const ref = (name: string) => ({$ref: "#/definitions/" + name});
 const nonnegative = {type: "number", minimum: 0};
 
@@ -41,6 +41,7 @@ export function mapDefinitions() {
       {
         id: {type: "string", pattern},
         fill: nonempty,
+        pattern: inkPattern,
         value: number,
         label: {type: "string"},
         dx: number,

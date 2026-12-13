@@ -23,6 +23,13 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
   for (const r of (m.type === "worldMap" ? m.countries : m.regions) ?? []) {
     for (const key of ["dx", "dy", "radius", "fontSize", "haloWidth", "leaderWidth"] as const)
       if (r[key] != null) r[key] = px(r[key]);
+    if (r.pattern) {
+      const pat = {...r.pattern};
+      pat.size ??= 1;
+      for (const prop of ["spacing", "pitch", "size", "length", "phase", "offset"] as const)
+        if (pat[prop] != null) pat[prop] = px(pat[prop]);
+      r.pattern = pat;
+    }
     if (r.leader && r.leaderWidth === undefined) r.leaderWidth = px(0.85);
   }
   if (m.type === "koreaMap") {

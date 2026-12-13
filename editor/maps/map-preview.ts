@@ -31,17 +31,45 @@ export function paint(parent: SVGElement, marks: Mark[]) {
     gradients.append(gradient)
     return 'url(#' + gradient.id + ')'
   }
+  function element(tag: keyof SVGElementTagNameMap) {
+    const el = parent.children[i++]
+    if (el?.localName === tag) return el as SVGElement
+    const next = document.createElementNS(ns, tag)
+    if (el) el.replaceWith(next)
+    else parent.append(next)
+    return next
+  }
   for (const mark of marks) {
+    if (mark.type === 'group') {
+      // DiagramPainter encodes a projected polygon as one JSON string.
+      // Accept that literal only, never arbitrary Vega expressions.
+      const clip = mark.clip as { path?: { signal?: unknown } } | undefined
+      const signal = clip?.path?.signal
+      if (typeof signal !== 'string' || signal[0] !== '"') continue
+      let d: unknown
+      try {
+        d = JSON.parse(signal)
+      } catch {
+        continue
+      }
+      if (typeof d !== 'string' || !/^M[MLZ0-9., +e-]+$/i.test(d)) continue
+      gradients ??= document.createElementNS(ns, 'defs')
+      const path = document.createElementNS(ns, 'path')
+      attr(path, 'd', d)
+      const mask = document.createElementNS(ns, 'clipPath')
+      mask.id = 'ms-region-' + ++nextPaint
+      mask.append(path)
+      gradients.append(mask)
+      const group = element('g')
+      attr(group, 'clip-path', 'url(#' + mask.id + ')')
+      paint(group, mark.marks ?? [])
+      continue
+    }
     const tag = mark.type === 'symbol' ? 'circle' : mark.type === 'rule' ? 'line' : mark.type
     if (tag !== 'path' && tag !== 'line' && tag !== 'text' && tag !== 'rect' && tag !== 'circle') continue
     const enc = mark.encode?.update as Record<string, { value: string | number }>
-    let el = parent.children[i++]
-    if (!el || el.localName !== tag) {
-      const next = document.createElementNS(ns, tag)
-      if (el) el.replaceWith(next)
-      else parent.append(next)
-      el = next
-    }
+    const el = element(tag)
+    attr(el, 'opacity', enc.opacity?.value ?? 1)
     const x = Number(enc.x?.value ?? 0),
       y = Number(enc.y?.value ?? 0)
     const color = (key: string) => {

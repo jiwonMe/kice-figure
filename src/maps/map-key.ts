@@ -1,7 +1,7 @@
 import {keyLayout} from "../diagrams/key-geometry.js";
 import type {SymbolEntry, SymbolLegendMark} from "../diagrams/key-types.js";
 import type {MapObject} from "./map-places.js";
-import {binLabel} from "./map-regions.js";
+import {binLabel, regionFill} from "./map-regions.js";
 
 type Sample = Omit<SymbolEntry, "id" | "text">;
 function patch(fill: string, unit: number): Sample {
@@ -51,7 +51,12 @@ function samples(m: MapObject, unit: number) {
     );
   const regions = (m.type === "worldMap" ? m.countries : m.regions) ?? [];
   for (const r of regions) {
-    if (r.fill) add(patch(r.fill, unit), "지역");
+    if (r.pattern)
+      add(
+        {...patch(regionFill(r, m.classes) ?? m.landFill ?? "#ffffff", unit), pattern: structuredClone(r.pattern)},
+        "지역",
+      );
+    else if (r.fill) add(patch(r.fill, unit), "지역");
     if (r.radius) add({symbol: "dot", size: r.radius * 2, fill: r.symbolFill ?? "#111111"}, "지점");
   }
   if (m.type === "worldMap") {
@@ -98,7 +103,7 @@ function samples(m: MapObject, unit: number) {
 type Page = {width: number; height: number};
 export function legendForMap(m: MapObject, page: Page) {
   const unit = Math.min(page.width / 660, page.height / 353);
-  let legend = makeMapLegend(0, 0, unit, samples(m, unit));
+  const legend = makeMapLegend(0, 0, unit, samples(m, unit));
   const gap = 8 * unit;
   // If the map spans the page, try a single line below it before
   // falling back to the lower right inside the frame.

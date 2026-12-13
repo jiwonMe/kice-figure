@@ -197,6 +197,15 @@ export function mapGuidance(
       field +
       " 배열에서 fill, label, dx, dy, leader로 제어한다. value는 classes를 정의할 때만 쓴다. breaks는 오름차순이고 colors는 경계 수보다 하나 많다.",
   );
+  if (/빗금|사선|점무늬|평행선|무늬|패턴|해칭|hatch/.test(query))
+    notes.push(
+      field +
+        ' 각 행에 pattern:{"kind":"hatch","spacing":6,"angle":45,"size":1}을 넣으면 실제 영역 내부만 빗금 처리된다. 점 무늬는 kind="dots", size는 점 반지름이다. 무늬마다 선·점을 낱개로 추가하지 않는다.',
+    );
+  if (/범례|견본/.test(query))
+    notes.push(
+      '독립 범례는 mapLegend 프리셋의 entries에 {"id":"K1","symbol":"swatch","text":"설명","fill":"#ddd","size":24,"height":14}처럼 쓴다. 지도와 같은 pattern도 복사할 수 있다.',
+    );
   const world =
     type === "worldMap"
       ? worldContext(

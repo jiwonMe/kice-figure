@@ -159,6 +159,13 @@
   background: #0d99ff32;
   color: #94d4ff;
 }
+.map-studio .ink-swatches button:is([aria-pressed='true'], :hover, :focus-visible) {
+  background: #e7f4ff;
+  outline-color: var(--ms-blue);
+}
+.map-studio .ink-swatches button {
+  padding: 0;
+}
 .map-studio :is(.ms-minor, .ms-panel-toggle, .ms-cancel svg) {
   display: none;
 }

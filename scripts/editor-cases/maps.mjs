@@ -43,6 +43,44 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapPattern({page, wait, shot, get, last}) {
+    await startMap(page);
+    await input(page, "지도 범위").selectOption({label: "충청권"});
+    await choose(page, "시군");
+    await find(page, "청주시");
+    await find(page, "충주시", "Control");
+    await choose(page, "평행선 무늬");
+    await studio(page).locator('button[aria-label="평행선 무늬"][aria-pressed="true"]').waitFor();
+    await wait(250);
+    const shade = await button(studio(page), "평행선 무늬").evaluate((el) => getComputedStyle(el).backgroundColor);
+    assert.ok(shade.startsWith("rgb(") && Number(shade.slice(4).split(",")[0]) > 210, "pattern should stay visible when selected");
+    const mask = studio(page).locator("[data-map-layer] clipPath");
+    await mask.first().waitFor({state: "attached"});
+    assert.equal(await mask.count(), 1);
+    await input(page, "무늬 각도").fill("60");
+    await input(page, "무늬 각도").press("Enter");
+    await wait();
+    await shot("map-patterns");
+    await find(page, "대전");
+    await choose(page, "점 무늬");
+    await choose(page, "학생용");
+    await wait(300);
+    assert.equal(await mask.count(), 2);
+    await shot("map-pattern-print");
+    await result(page);
+    const m = await get();
+    assert.equal(m.regions.find((r) => r.id === "43110").pattern.angle, 60);
+    assert.equal(m.regions.filter((r) => r.pattern.kind === "hatch").length, 2);
+    await button(page, "범례 만들기").first().click();
+    await wait(430);
+    const key = await last();
+    assert.equal(key.entries.length, 2);
+    assert.deepEqual(
+      key.entries.map((e) => e.pattern.kind),
+      ["hatch", "dots"],
+    );
+    await shot("map-pattern-key");
+  },
   async mapKey({page, wait, insert, drag, get, h, shot, fresh, last}) {
     await insert("지도 범례");
     const key = await get();

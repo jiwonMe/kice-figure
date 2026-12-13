@@ -1,6 +1,7 @@
 import {geoArea, geoBounds, geoPath} from "d3-geo";
 import {pinMarks} from "./world-symbols.js";
 import {mapPath} from "./map-path.js";
+import {MapPatterns} from "./map-patterns.js";
 import {mapLegend, regionFill, regionLabel, validateRegions} from "./map-regions.js";
 import {feature, mesh} from "topojson-client";
 import type {GeometryCollection, Topology} from "topojson-specification";
@@ -159,17 +160,24 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
   }
   outline(cached.land, m.landFill ?? "#ffffff");
   const labels: Mark[] = [];
+  const patterns = new MapPatterns();
   for (const [id, row] of validateRegions(m.countries ?? [], countryIds, m.classes)) {
     let matches = geo.countries.filter((f) => f.id === id);
     if (!matches.length && previewAtlas) matches = geography(topology).countries.filter((f) => f.id === id);
     const fill = regionFill(row, m.classes);
-    if (fill) for (const shape of matches) outline(path(shape) ?? "", fill);
+    if (fill || row.pattern)
+      for (const shape of matches) {
+        const d = path(shape) ?? "";
+        outline(d, fill ?? m.landFill ?? "#ffffff");
+        patterns.add(d, row.pattern);
+      }
     if (row.label || row.radius) {
       const largest = matches.sort((a, b) => path.area(b) - path.area(a))[0];
       const [x, y] = path.centroid(largest);
       if (Number.isFinite(x + y)) labels.push(...regionLabel(row, x, y, size));
     }
   }
+  marks.push(...patterns.marks());
   if (m.rivers || m.lakes) marks.push(...waterMarks(m, key, !!previewAtlas));
   outline(cached.borders, "transparent", true);
   if (m.grid) marks.push(...worldGrid(m, key));

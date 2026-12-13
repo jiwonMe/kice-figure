@@ -149,7 +149,7 @@ export function useMapStudio(initial: MapMark) {
     notify('')
   }
   function style(patch: Partial<MapRegion>, key?: string) {
-    if (patch.fill) feature('shade')
+    if (patch.fill || patch.pattern) feature('shade')
     change(
       patchRows(m, regions, (r) => ({ ...r, ...patch })),
       ids,

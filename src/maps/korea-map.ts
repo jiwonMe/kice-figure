@@ -1,5 +1,6 @@
 import type {GroupMark, Mark} from "vega";
 import {koreaLayout, koreaAttribution, allRegions, type KoreaInset, type KoreaView} from "./korea-geography.js";
+import {MapPatterns} from "./map-patterns.js";
 import {mapLegend, regionFill, regionLabel, validateRegions, type MapRegion, type MapClasses} from "./map-regions.js";
 export {koreaAttribution, provinces, districts, koreaRegions, koreaPaths, koreaLayout} from "./korea-geography.js";
 export type {KoreaInset, KoreaView} from "./korea-geography.js";
@@ -85,6 +86,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
   const {paths, scale, division, outline} = koreaLayout(m);
   const marks: Mark[] = [],
     labels: Mark[] = [];
+  const patterns = new MapPatterns();
   for (const {id, name, x, y, d} of paths) {
     const row = rows.get(id);
     const fill = row && regionFill(row, m.classes);
@@ -101,9 +103,11 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
         },
       },
     });
+    patterns.add(d, row?.pattern);
     if (row && x >= 0 && y >= 0 && x <= m.width && y <= m.height)
       labels.push(...regionLabel(row, x, y, m.fontSize ?? 18));
   }
+  marks.push(...patterns.marks());
   for (const [path, style] of [
     [division, m.provinceLines],
     [outline, m.outline],

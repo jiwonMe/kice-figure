@@ -20,6 +20,7 @@ import {
 import { rowsOf, fontOf, patchRows, mapRound } from '../../src/maps/map-edit'
 import { pinIndex, changeLabels } from '../../src/maps/map-labels'
 import type { MapRegion } from '../../src/maps/map-regions'
+import { RegionPattern } from './RegionPattern'
 import { PointStyle } from './WorldPointStyle'
 import { atCity } from '../../src/maps/world-cities'
 import { sequences, type Studio } from './useMapStudio'
@@ -199,6 +200,7 @@ function RegionStyle({ s }: { s: Studio }) {
           />
         )}
       </div>
+      <RegionPattern s={s} />
     </section>
   )
 }

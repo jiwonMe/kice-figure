@@ -1,9 +1,11 @@
+import type {InkPattern} from "../drawing/pattern-motifs.js";
 import {bindText} from "../print/text-source.js";
 import type {Mark} from "vega";
 
 export interface MapRegion {
   id: string;
   fill?: string;
+  pattern?: InkPattern;
   value?: number;
   label?: string;
   dx?: number;
