@@ -79987,6 +79987,7 @@
     },
     "setDiagram": {
       "type": "object",
+      "additionalProperties": false,
       "properties": {
         "type": {
           "const": "setDiagram"
@@ -80239,6 +80240,7 @@
           "minItems": 1,
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "name": {
                 "type": "string",
@@ -80278,18 +80280,17 @@
               "y",
               "rx",
               "ry"
-            ],
-            "additionalProperties": false
+            ]
           }
         },
         "regions": {
           "type": "array",
           "items": {
             "type": "object",
+            "additionalProperties": false,
             "properties": {
               "members": {
                 "type": "array",
-                "minItems": 1,
                 "uniqueItems": true,
                 "items": {
                   "type": "string",
@@ -80404,12 +80405,42 @@
             },
             "required": [
               "members"
-            ],
-            "additionalProperties": false
+            ]
           }
+        },
+        "universe": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "cornerRadius": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "width",
+            "height"
+          ]
         },
         "titles": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "fontSize": {
               "type": "number",
@@ -80422,11 +80453,11 @@
             "dy": {
               "type": "number"
             }
-          },
-          "additionalProperties": false
+          }
         },
         "legend": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
             "x": {
               "type": "number"
@@ -80441,6 +80472,9 @@
             "title": {
               "type": "string",
               "pattern": "\\S"
+            },
+            "hideTitle": {
+              "type": "boolean"
             },
             "fontSize": {
               "type": "number",
@@ -80472,6 +80506,7 @@
             },
             "columns": {
               "type": "object",
+              "additionalProperties": false,
               "properties": {
                 "separator": {
                   "type": "number",
@@ -80481,16 +80516,14 @@
                   "type": "number",
                   "minimum": 0
                 }
-              },
-              "additionalProperties": false
+              }
             }
           },
           "required": [
             "x",
             "y",
             "width"
-          ],
-          "additionalProperties": false
+          ]
         },
         "hatchStep": {
           "type": "number",
@@ -80522,7 +80555,30 @@
         "sets",
         "regions"
       ],
-      "additionalProperties": false
+      "description": "겹침 영역에는 그 영역이 속한 집합 이름만 쓴다. 전체집합 테두리 안에서 어느 집합에도 속하지 않는 영역은 members를 빈 배열로 둔다.",
+      "anyOf": [
+        {
+          "required": [
+            "universe"
+          ]
+        },
+        {
+          "properties": {
+            "regions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "members": {
+                    "type": "array",
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "plotFrame": {
       "type": "object",

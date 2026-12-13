@@ -1,0 +1,96 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 720, "height": 400},
+  "description": "2024-JUN-hangukji-Q17-F01 · 전북 군산과 전주, 두 집합과 바깥 영역의 특징 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 181},
+          "y": {"value": 7.5},
+          "width": {"value": 359.5},
+          "height": {"value": 184.0},
+          "stroke": {"value": "#0a0a0a"},
+          "strokeWidth": {"value": 1.2},
+          "fill": {"value": "transparent"}
+        }
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "군산과 전주",
+      "x": 182,
+      "y": 9,
+      "width": 357,
+      "height": 181,
+      "level": "city",
+      "view": {"east": 984292.79, "north": 1754772.01, "km": 242.66777, "rotation": 0.3703},
+      "strokeWidth": 0.87,
+      "stroke": "#222222",
+      "fontSize": 24,
+      "regions": [
+        {
+          "id": "52130",
+          "fill": "#b2b2b2",
+          "label": "(가)",
+          "dx": -47.9,
+          "dy": -23.23,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        },
+        {
+          "id": "52110",
+          "fill": "#b2b2b2",
+          "label": "(나)",
+          "dx": 67.46,
+          "dy": -61.25,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        }
+      ],
+      "province": "52",
+      "scaleBar": {"x": 242, "y": 168, "km": 50, "fontSize": 18, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.97
+    },
+    {
+      "type": "setDiagram",
+      "name": "두 지역의 특징과 어느 쪽에도 속하지 않는 경우",
+      "sets": [
+        {"name": "(가)", "x": 105.8, "y": 307.2, "rx": 53.36, "ry": 53.36, "titleAngle": 0},
+        {"name": "(나)", "x": 173.2, "y": 307.2, "rx": 53.36, "ry": 53.36, "titleAngle": 0}
+      ],
+      "regions": [
+        {"label": "A", "members": ["(가)"], "angles": [45], "description": "(가)에만 해당되는 특징임.", "dx": 0, "dy": 0},
+        {"label": "B", "members": ["(나)"], "angles": [-45], "description": "(나)에만 해당되는 특징임.", "dx": 0, "dy": 0},
+        {"label": "C", "members": ["(가)", "(나)"], "angles": [45, -45], "description": "(가)와 (나) 모두 해당되는 특징임."},
+        {"label": "D", "members": [], "angles": [], "description": "(가)와 (나) 모두 해당되지 않는 특징임.", "dx": 0.5, "dy": 0}
+      ],
+      "universe": {"x": 9.4, "y": 223, "width": 260.4, "height": 168.8, "cornerRadius": 25},
+      "legend": {
+        "x": 296.3,
+        "y": 223,
+        "width": 416.0,
+        "fontSize": 20.05,
+        "rowHeight": 33.8,
+        "inset": 18,
+        "columns": {"separator": 20.9, "description": 39},
+        "firstBaseline": 44.6,
+        "bottomPadding": 22.6,
+        "hideTitle": false,
+        "title": "〈범례〉",
+        "titlePadding": -4.7
+      },
+      "fontSize": 24.8,
+      "labelPadding": 2,
+      "hatchStep": 5.22,
+      "hatchWidth": 1.03,
+      "strokeWidth": 1.36
+    }
+  ]
+}

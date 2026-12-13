@@ -1,0 +1,71 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 398},
+  "description": "2024-CSAT-hangukji-Q13-F01 · 대구·경북 세 시군의 입지 특징 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "문경과 김천·대구",
+      "x": 5,
+      "y": 30,
+      "width": 323,
+      "height": 340,
+      "level": "city",
+      "view": {"east": 1116079.3, "north": 1809285.79, "km": 198.5886, "rotation": 0.3084},
+      "strokeWidth": 0.58,
+      "stroke": "#333333",
+      "fontSize": 21.5,
+      "regions": [
+        {"id": "47280", "fill": "#b2b2b2", "label": "(가)", "dx": -0.05, "dy": 0.49, "haloWidth": 0},
+        {"id": "47150", "fill": "#b2b2b2", "label": "(나)", "dx": -2.94, "dy": 1.15, "haloWidth": 0},
+        {"id": "27", "fill": "#b2b2b2", "label": "(다)", "dx": -3.42, "dy": 4.92, "haloWidth": 0}
+      ],
+      "provinces": ["27", "47"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 196, "y": 331, "km": 25, "fontSize": 18, "strokeWidth": 1.69},
+      "insets": [
+        {"area": "ulleung", "x": 269.0, "y": 21.0, "width": 47, "height": 47, "padding": 12.69},
+        {"area": "dokdo", "x": 289.21, "y": 68.0, "width": 26.79, "height": 26.79, "padding": 11.04}
+      ],
+      "detail": 0.22,
+      "islandMinKm2": 0.79,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    },
+    {
+      "type": "setDiagram",
+      "name": "경북·대구 세 지역의 특징",
+      "sets": [
+        {"name": "(가)", "x": 558.2, "y": 104.6, "rx": 74.65, "ry": 74.65, "titleAngle": 0},
+        {"name": "(나)", "x": 512.5, "y": 188.1, "rx": 74.65, "ry": 74.65, "titleAngle": -125},
+        {"name": "(다)", "x": 603.8, "y": 188.1, "rx": 74.65, "ry": 74.65, "titleAngle": 125}
+      ],
+      "regions": [
+        {"label": "A", "members": ["(나)"], "angles": [-45], "description": "(나)에만 해당되는 특징임."},
+        {"label": "B", "members": ["(다)"], "angles": [45], "description": "(다)에만 해당되는 특징임."},
+        {"label": "C", "members": ["(가)", "(다)"], "angles": [0, 45], "description": "(가)와 (다)만의 공통 특징임.", "dx": 0, "dy": 3},
+        {"label": "D", "members": ["(나)", "(다)"], "angles": [-45, 45], "description": "(나)와 (다)의 공통 특징임."}
+      ],
+      "universe": {"x": 336.1, "y": 9.5, "width": 430.8, "height": 266.5, "cornerRadius": 0},
+      "legend": {
+        "x": 336.1,
+        "y": 276,
+        "width": 430.8,
+        "fontSize": 18.75,
+        "rowHeight": 25,
+        "inset": 16,
+        "columns": {"separator": 20, "description": 34.4},
+        "firstBaseline": 25.7,
+        "bottomPadding": 12.1,
+        "hideTitle": true
+      },
+      "fontSize": 25,
+      "labelPadding": 2,
+      "hatchStep": 6.7,
+      "hatchWidth": 1.38,
+      "strokeWidth": 1.26,
+      "titles": {"fontSize": 21, "padding": 2, "dy": 2.8}
+    }
+  ]
+}

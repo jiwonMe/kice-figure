@@ -1,3 +1,4 @@
+import {universeSpan, corner, outsidePosition, type Universe} from "./venn-universe.js";
 import {bindTextItem} from "../print/text-source.js";
 import {DiagramPainter} from "../graphics/diagram.js";
 import {offsetLabel} from "../graphics/diagram-label.js";
@@ -8,12 +9,25 @@ type Span = [number, number];
 interface Point {x: number; y: number}
 
 // Intersect p + t*d with each ellipse. Between adjacent crossings the set membership is constant.
-function section(sets: DiagramSet[], members: Set<string>, p: Point, d: Point): Span[] {
+function section(sets: DiagramSet[], members: Set<string>, p: Point, d: Point, frame?: Universe): Span[] {
   const spans = sets.map(s => {
     const u = (p.x - s.x) / s.rx, v = (p.y - s.y) / s.ry, dx = d.x / s.rx, dy = d.y / s.ry;
     const a = dx * dx + dy * dy, b = u * dx + v * dy, disc = b * b - a * (u * u + v * v - 1);
     return disc <= 0 ? undefined : [(-b - Math.sqrt(disc)) / a, (-b + Math.sqrt(disc)) / a];
   });
+  if (frame) {
+    const outer=universeSpan(frame,p,d);
+    if (!outer) return [];
+    const output: Span[]=[];
+    let x=outer[0];
+    for(const [lo,hi] of spans.filter((span):span is Span=>!!span).sort((a,b)=>a[0]-b[0])) {
+      if(lo>=outer[1])break;
+      if(lo>x)output.push([x,lo]);
+      x=Math.max(x,hi);
+    }
+    if(x<outer[1])output.push([x,outer[1]]);
+    return output;
+  }
   const cuts = spans.flatMap(span => span ?? []).sort((a, b) => a - b);
   const output: Span[] = [];
   for (let i = 1; i < cuts.length; i++) {
@@ -26,10 +40,14 @@ function section(sets: DiagramSet[], members: Set<string>, p: Point, d: Point): 
   return output;
 }
 
-function hatching(sets: DiagramSet[], members: Set<string>, angle: number, step: number, phase: number) {
+function hatching(sets: DiagramSet[], members: Set<string>, angle: number, step: number, phase: number, frame?:Universe) {
   const radians = angle * Math.PI / 180;
   const d = {x: Math.cos(radians), y: -Math.sin(radians)}, normal = {x: -d.y, y: d.x};
-  const extents = sets.map(s => {
+  const extents = frame ? [frame.x,frame.x+frame.width].flatMap(x=>
+    [frame.y,frame.y+frame.height].map(y=>{
+      const v=x*normal.x+y*normal.y;
+      return [v,v];
+    })) : sets.map(s => {
     const center = s.x * normal.x + s.y * normal.y;
     const radius = Math.hypot(s.rx * normal.x, s.ry * normal.y);
     return [center-radius, center+radius];
@@ -42,7 +60,7 @@ function hatching(sets: DiagramSet[], members: Set<string>, angle: number, step:
   const point = (value: number) => Number(value.toFixed(4));
   for (let i = start; i <= end; i++) {
     const p = {x: (i*step+phase)*normal.x, y: (i*step+phase)*normal.y};
-    for (const [lo, hi] of section(sets, members, p, d)) {
+    for (const [lo, hi] of section(sets, members, p, d,frame)) {
       paths.push(`M${point(p.x+lo*d.x)},${point(p.y+lo*d.y)}L${point(p.x+hi*d.x)},${point(p.y+hi*d.y)}`);
     }
   }
@@ -72,8 +90,8 @@ function labelCenter(sets: DiagramSet[], members: Set<string>): Point | undefine
   return samples.reduce((best, p) => distance(p) < distance(best) ? p : best);
 }
 
-export function regionAnchor(sets: DiagramSet[], region: DiagramRegion) {
-  const p = labelCenter(sets, new Set(region.members));
+export function regionAnchor(sets: DiagramSet[], region: DiagramRegion,frame?:Universe) {
+  const p = region.members.length ? labelCenter(sets, new Set(region.members)) : frame && outsidePosition(sets,frame);
   if (p) return {x:p.x+(region.dx ?? 0), y:p.y+(region.dy ?? 0)};
 }
 
@@ -84,6 +102,7 @@ export function setTitlePosition(s: DiagramSet, dy=0) {
 
 // The conjunctive particle is 과 after a final consonant, 와 after a vowel.
 function membershipDescription(members: string[], setCount: number) {
+  if (!members.length) return "어느 집합에도 속하지 않음";
   const phrase = members.map((s,i) => {
     if (i === members.length - 1) return s;
     const syllable = s.charCodeAt(s.length - 1) - 0xAC00;
@@ -104,6 +123,8 @@ export function setDiagram(mark: SetDiagramMark, allocate: (purpose: string) => 
   }}});
   function draw(region: DiagramRegion) {
     const members = new Set(region.members);
+    const outside = !members.size;
+    if(outside&&!mark.universe) throw Error("setDiagram requires a universe for empty members");
     if (region.members.some(n => !names.has(n))) throw new TypeError("setDiagram region contains an unknown set");
     const patterns = region.angles?.map(angle => ({angle, step:hatchStep, phase:0})) ??
       sets.filter(s => members.has(s.name)).map(s => ({angle:s.angle ?? 45, step:s.step ?? hatchStep, phase:s.phase ?? 0}));
@@ -112,15 +133,22 @@ export function setDiagram(mark: SetDiagramMark, allocate: (purpose: string) => 
       const key = JSON.stringify([angle,step,phase]);
       if (seen.has(key)) continue;
       seen.add(key);
-      const d = hatching(sets, members, angle, step, phase);
+      const d = hatching(sets, members, angle, step, phase, outside?mark.universe:undefined);
       if (d) marks.push(path(d, mark.hatchWidth ?? 1));
     }
     if (region.label || region.notes?.length) {
-      const p = regionAnchor(sets, region);
+      const p = regionAnchor(sets, region,mark.universe);
       if (!p) return;
       if (region.label) { printed.push(region); labels.push({...p, text:region.label}); }
       for (const note of region.notes ?? []) offsetLabel(details,note,p,fontSize);
     }
+  }
+  if (mark.universe) {
+    const b=mark.universe;
+    marks.push({type:"rect",encode:{update:{
+      x:{value:b.x},y:{value:b.y},width:{value:b.width},height:{value:b.height},
+      cornerRadius:{value:corner(b)},fill:{value:null},stroke:{value:"black"},strokeWidth:{value:mark.strokeWidth??1.2}
+    }}});
   }
   regions.forEach(draw);
   for (const {x,y,rx,ry} of sets) {
@@ -163,7 +191,7 @@ export function setDiagram(mark: SetDiagramMark, allocate: (purpose: string) => 
     // The CJK angle brackets on the standard header have wide side bearings.
     // Bring the knockout inside their advance so the box meets the printed glyphs.
     const titlePadding = mark.legend.titlePadding ?? (title === "〈범 례〉" ? -0.38 * titleSize : 2);
-    centeredLabels([{x:x+width/2,y,text:title}],[mark.legend],"title",titleSize,2,titlePadding);
+    if(!mark.legend.hideTitle)centeredLabels([{x:x+width/2,y,text:title}],[mark.legend],"title",titleSize,2,titlePadding);
     // A narrow printed column is a minimum offset. Leave room for the widest
     // actual label in this font, including when an author changes the labels.
     let previousColumn: string | undefined;

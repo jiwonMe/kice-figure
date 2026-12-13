@@ -6,6 +6,7 @@ import { ResizeFrame, resizeGesture } from './LayerResize'
 import { copyDrag } from './copy-drag'
 import { PathBar } from '../drawing/PathTools'
 import { planPiece, PieceDrop, type DropPlan } from '../assets/PieceDrop'
+import { useVennInk } from '../diagrams/useVennInk'
 import { useStrata } from '../earth/useStrata'
 import { usePendulum } from '../physics/mechanics/usePendulum'
 import { useTrajectory } from '../physics/mechanics/useTrajectory'
@@ -356,19 +357,8 @@ export function Stage({
   const motion = useTrajectory({ ...inkContext, focusPart })
   const swing = usePendulum({ ...inkContext, focusPart })
   const geology = useStrata({ ...inkContext, focusPart, select })
-  const plot = geology.bar
-    ? geology
-    : swing.bar
-      ? swing
-      : motion.bar
-        ? motion
-        : ruler.bar
-          ? ruler
-          : columns.bar
-            ? columns
-            : incline.bar
-              ? incline
-              : graph
+  const venn = useVennInk({ ...inkContext, select })
+  const plot = [venn, geology, swing, motion, ruler, columns, incline].find((tool) => tool.bar) ?? graph
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return
     cancelGesture()
@@ -454,9 +444,7 @@ export function Stage({
           t.bounds.current = layerBounds(doc, svg, z)
           if (id || bulk) t.readBounds(t.bounds.current)
         }
-        show(
-          bulk ? { handles: [], boxes: [] } : gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z),
-        )
+        show(bulk ? { handles: [], boxes: [] } : gizmo(mapDraft?.doc ?? doc, id, drawing, svg, z))
       })
     measure()
     document.fonts.addEventListener('loadingdone', measure)

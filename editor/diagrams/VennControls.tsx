@@ -1,6 +1,7 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { Toggle } from 'dialkit'
 import type { SetDiagramMark } from '../../src/types'
+import { encloseSets } from '../../src/diagrams/venn-universe'
 import { regionAnchor } from '../../src/diagrams/set-diagram'
 import { addRegion, addSet, removeVennPart, replaceSets, vennPart, vennSheet } from '../../src/diagrams/venn-edit'
 import { Section, InspectorText } from '../properties/PropertyControls'
@@ -18,11 +19,12 @@ export function VennControls(props: ScienceProps<SetDiagramMark>) {
   const options: [string, string][] = [['diagram', '전체 배치']]
   m.sets.forEach((s, k) => options.push(['set:' + k, s.name + ' 집합']))
   m.regions.forEach((r, k) => {
-    options.push(['region:' + k, r.members.join(' ∩ ') + ' 영역'])
+    options.push(['region:' + k, (r.members.join(' ∩ ') || '바깥') + ' 영역'])
     r.notes?.forEach((n, h) =>
       options.push(['note:' + k + ':' + h, '　' + (n.text.replaceAll('\n', ' ') || '빈 표기')]),
     )
   })
+  if (m.universe) options.push(['universe', '전체집합 테두리'])
   if (m.legend) options.push(['legend', '범례'])
   const apply = ({ key, next }: { key: string; next: SetDiagramMark }) => selectPart(key, next)
   const remove = (label: string, disabled = false) => (
@@ -133,7 +135,7 @@ export function VennControls(props: ScienceProps<SetDiagramMark>) {
   function region() {
     const r = m.regions[i],
       p = ['regions', i],
-      inside = regionAnchor(m.sets, r)
+      inside = regionAnchor(m.sets, r, m.universe)
     return (
       <>
         <div className="science-row">
@@ -143,7 +145,7 @@ export function VennControls(props: ScienceProps<SetDiagramMark>) {
               <button
                 key={s.name}
                 aria-pressed={active}
-                disabled={active && r.members.length === 1}
+                disabled={active && r.members.length === 1 && !m.universe}
                 onClick={() =>
                   set([...p, 'members'], active ? r.members.filter((t) => t !== s.name) : [...r.members, s.name])
                 }
@@ -154,9 +156,11 @@ export function VennControls(props: ScienceProps<SetDiagramMark>) {
           })}
         </div>
         <p className="science-help">
-          {inside
-            ? '선택한 집합에만 속하는 영역입니다.'
-            : '선택한 집합에만 속하는 영역이 없습니다. 타원을 옮기면 표기가 다시 나타납니다.'}
+          {!r.members.length
+            ? '어느 집합에도 속하지 않는 영역입니다.'
+            : inside
+              ? '선택한 집합에만 속하는 영역입니다.'
+              : '선택한 집합에만 속하는 영역이 없습니다. 타원을 옮기면 표기가 다시 나타납니다.'}
         </p>
         <InspectorText
           name="대표 기호"
@@ -219,10 +223,32 @@ export function VennControls(props: ScienceProps<SetDiagramMark>) {
     return (
       <>
         <div className="science-row">
-          <button onClick={() => selectPart('region:' + i)}>{r.members.join(' ∩ ')} 영역</button>
+          <button onClick={() => selectPart('region:' + i)}>{r.members.join(' ∩ ') || '바깥'} 영역</button>
         </div>
         <OffsetFields label="영역 안 글자" fields={fields} p={p} value={n} fs={fs} circle leader />
         {remove('표기 삭제')}
+      </>
+    )
+  }
+  function frame() {
+    const b = m.universe!
+    const outside = m.regions.findIndex((r) => !r.members.length)
+    return (
+      <>
+        <p className="science-help">바깥을 클릭해 기호나 빗금을 넣습니다. 테두리를 끌면 위치가 바뀝니다.</p>
+        <div className="science-row">
+          <button onClick={() => change({ ...m, universe: { ...encloseSets(m), cornerRadius: b.cornerRadius } })}>
+            집합에 맞추기
+          </button>
+          {outside >= 0 && <button onClick={() => selectPart('region:' + outside)}>바깥 영역 보기</button>}
+        </div>
+        {num(['universe', 'x'], '왼쪽 X')}
+        {num(['universe', 'y'], '위쪽 Y')}
+        {num(['universe', 'width'], '너비', b.width, 1, 5000)}
+        {num(['universe', 'height'], '높이', b.height, 1, 5000)}
+        {num(['universe', 'cornerRadius'], '모서리 반경', 0, 0, Math.min(b.width, b.height) / 2)}
+        {outside >= 0 && <p className="science-help">테두리를 없애려면 바깥 영역을 먼저 삭제하세요.</p>}
+        {remove('테두리 삭제', outside >= 0)}
       </>
     )
   }
@@ -230,7 +256,8 @@ export function VennControls(props: ScienceProps<SetDiagramMark>) {
     const size = m.legend?.fontSize ?? fs
     return (
       <>
-        {text(['legend', 'title'], '제목', '〈범 례〉')}
+        {toggle(['legend', 'hideTitle'], '제목 숨기기')}
+        {!m.legend?.hideTitle && text(['legend', 'title'], '제목', '〈범 례〉')}
         {toggle(['legend', 'membershipLabels'], '집합 이름으로 설명 생성')}
         {num(['legend', 'x'], '왼쪽 X')}
         {num(['legend', 'y'], '위쪽 Y')}
@@ -260,9 +287,11 @@ export function VennControls(props: ScienceProps<SetDiagramMark>) {
           ? region()
           : kind === 'note'
             ? note()
-            : kind === 'legend'
-              ? legend()
-              : layout()}
+            : kind === 'universe'
+              ? frame()
+              : kind === 'legend'
+                ? legend()
+                : layout()}
     </Section>
   )
 }

@@ -1,0 +1,94 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 745, "height": 330},
+  "description": "2025-JUN-hangukji-Q05-F01 · 충청권 세 시군의 공통 특징 분류 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "홍성과 진천·청주",
+      "x": 4,
+      "y": 43,
+      "width": 367,
+      "height": 241,
+      "level": "city",
+      "view": {"east": 990207.45, "north": 1844396.13, "km": 235.21316, "rotation": 0.3181},
+      "strokeWidth": 0.58,
+      "stroke": "#333333",
+      "fontSize": 24,
+      "regions": [
+        {
+          "id": "44800",
+          "fill": "#b2b2b2",
+          "label": "(가)",
+          "dx": -50.6,
+          "dy": 62.92,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        },
+        {
+          "id": "43750",
+          "fill": "#b2b2b2",
+          "label": "(나)",
+          "dx": -33.37,
+          "dy": -51.77,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        },
+        {
+          "id": "43110",
+          "fill": "#b2b2b2",
+          "label": "(다)",
+          "dx": 94.42,
+          "dy": 9.76,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        }
+      ],
+      "provinces": ["30", "36", "43", "44"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 280, "y": 237, "km": 25, "fontSize": 18, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.86,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    },
+    {
+      "type": "setDiagram",
+      "name": "세 지역의 공통 특징",
+      "sets": [
+        {"name": "(가)", "x": 560.6, "y": 81, "rx": 59.6, "ry": 59.6, "titleAngle": 0},
+        {"name": "(나)", "x": 524.3, "y": 148.6, "rx": 59.6, "ry": 59.6, "titleAngle": -126},
+        {"name": "(다)", "x": 597.3, "y": 148.6, "rx": 59.6, "ry": 59.6, "titleAngle": 126}
+      ],
+      "regions": [
+        {"label": "A", "members": ["(가)"], "angles": [-45], "description": "(가)에만 해당되는 특징임.", "dx": 0, "dy": 4},
+        {"label": "B", "members": ["(다)"], "angles": [45], "description": "(다)에만 해당되는 특징임.", "dx": -4, "dy": -3},
+        {"label": "C", "members": ["(가)", "(다)"], "angles": [-45, 45], "description": "(가)와 (다)만의 공통 특징임.", "dx": 0, "dy": 2},
+        {"label": "D", "members": ["(가)", "(나)", "(다)"], "angles": [-45, 45], "description": "(가), (나), (다) 모두의 공통 특징임."}
+      ],
+      "universe": {"x": 392, "y": 7.3, "width": 344.0, "height": 206.3, "cornerRadius": 0},
+      "legend": {
+        "x": 392,
+        "y": 213.6,
+        "width": 344.0,
+        "fontSize": 19.05,
+        "rowHeight": 25.2,
+        "inset": 8,
+        "columns": {"separator": 20, "description": 35},
+        "firstBaseline": 23.2,
+        "bottomPadding": 9.0,
+        "hideTitle": true
+      },
+      "fontSize": 23.5,
+      "labelPadding": 2,
+      "hatchStep": 7.1,
+      "hatchWidth": 1.6,
+      "strokeWidth": 1.16,
+      "titles": {"fontSize": 21.3, "padding": 2, "dy": 1.7}
+    }
+  ]
+}

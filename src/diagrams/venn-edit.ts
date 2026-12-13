@@ -1,10 +1,12 @@
+import {encloseSets} from "./venn-universe.js";
 import type {SetDiagramMark, DiagramSet, DiagramRegion} from "../types.js";
 import {regionAnchor} from "./set-diagram.js";
 import {address, type Sheet} from "../workspace/sheet.js";
 import type {Path} from "../workspace/figure-path.js";
 
 export function vennPart(m: SetDiagramMark, key: string) {
-  if (key === "diagram" || (key === "legend" && m.legend)) return {kind: key, i: 0, j: 0} as const;
+  if (key === "diagram" || (key === "legend" && m.legend) || (key === "universe" && m.universe))
+    return {kind: key, i: 0, j: 0} as const;
   const [kind, a, b] = key.split(":"),
     i = +a,
     j = +b;
@@ -23,7 +25,10 @@ export function removeVennPart(m: SetDiagramMark, key: string) {
     next.regions = next.regions.filter((r) => !r.members.includes(m.sets[i].name));
   } else if (kind === "region") next.regions.splice(i, 1);
   else if (kind === "note") next.regions[i].notes!.splice(j, 1);
-  else delete next.legend;
+  else if (kind === "universe") {
+    if (m.regions.some((r) => !r.members.length)) return m;
+    delete next.universe;
+  } else delete next.legend;
   return next;
 }
 /** Resolve names by index, once, so swapping names during a paste does not merge regions. */
@@ -98,4 +103,63 @@ export function vennSheet(m: SetDiagramMark, base: Path): Sheet {
     append: () => [[base, addSet(m).next]],
     removeRow: m.sets.length > 1 ? (i) => [[base, removeVennPart(m, "set:" + i)]] : undefined,
   };
+}
+
+export type VennInk = "right" | "left" | "cross" | "label" | "erase";
+
+export function paintRegion(m: SetDiagramMark, members: string[], ink: VennInk) {
+  if (!members.length && !m.universe) return;
+  const present = m.regions.findIndex(
+    (r) => r.members.length === members.length && r.members.every((n) => members.includes(n)),
+  );
+  if (present < 0 && ink === "erase") return;
+  const regions = m.regions.slice();
+  const i = present < 0 ? regions.length : present;
+  const region: DiagramRegion = present < 0 ? {members, angles: []} : {...regions[i]};
+  if (ink === "label") {
+    if (!region.label) {
+      const used = new Set([...m.sets.map((s) => s.name), ...regions.map((r) => r.label)]);
+      const latin = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const korean = "㉠㉡㉢㉣㉤㉥㉦㉧㉨㉩㉪㉫㉬㉭";
+      const order = m.sets.some((s) => /^[A-Z]$/.test(s.name)) ? korean + latin : latin + korean;
+      let n = 1;
+      while (used.has(String(n))) n++;
+      region.label = Array.from(order).find((v) => !used.has(v)) ?? String(n);
+    }
+  } else {
+    region.angles = ink === "cross" ? [45, -45] : ink === "left" ? [-45] : ink === "right" ? [45] : [];
+    if (ink === "erase" && !region.label && !region.description && !region.notes?.length) {
+      regions.splice(i, 1);
+      return {key: "diagram", next: {...m, regions}};
+    }
+  }
+  regions[i] = region;
+  return {key: "region:" + i, next: {...m, regions}};
+}
+
+/** Reposition circles without dropping the names and membership data. */
+export function arrangeSets(m: SetDiagramMark) {
+  const {sets} = m,
+    n = sets.length;
+  if (n < 2) return m;
+  const center = (axis: "x" | "y") => sets.reduce((sum, s) => sum + s[axis], 0) / n;
+  const x = center("x"),
+    y = center("y");
+  const r = sets.reduce((sum, s) => sum + (s.rx + s.ry) / 2, 0) / n;
+  const d = r * (n === 2 ? 0.61 : n === 3 ? 0.72 : 0.64);
+  const turn = n === 2 ? -Math.PI / 2 : n === 4 ? -Math.PI / 4 : 0;
+  const circles = sets.map((s, i) => {
+    const a = (2 * Math.PI * i) / n + turn;
+    return {
+      ...s,
+      x: x + Math.sin(a) * d,
+      y: y - Math.cos(a) * d,
+      rx: r,
+      ry: r,
+      titleAngle: Math.round((a * 180) / Math.PI),
+    };
+  });
+  const next = {...m, sets: circles};
+  if (m.universe) next.universe = {...encloseSets(next), cornerRadius: m.universe.cornerRadius};
+  return next;
 }

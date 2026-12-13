@@ -1,6 +1,6 @@
+import {vennSchema} from "./schema/diagrams/venn-schema.js";
 import {tableSchema} from "./schema/charts/table-schema.js";
 import {mapDefinitions} from "./schema/maps/map-schema.js";
-import {annotations,offsetLabel} from "./schema/diagram-schema.js";
 import {scienceDefinitions} from "./schema/science-schema.js";
 import {circuitSchema} from "./schema/circuits/circuit-schema.js";
 import {livingDefinitions} from "./schema/biology/living-schema.js";
@@ -251,16 +251,7 @@ export function buildFigureSchema() {
       fontSize:positive,lineHeight:positive,indent:nonnegative,padding:nonnegative,paddingY:nonnegative,
       rowGap:nonnegative,justify:{type:"boolean"}},["x","y","width","criteria"])
   },["type","x","y","size","from","xField","yField","zField","labelField"]);
-  defs.setDiagram = object({type:{const:"setDiagram"}, name: nonempty, x:number,y:number,annotations,
-    sets:{type:"array",minItems:1,items:object({name:nonempty,x:number,y:number,rx:positive,ry:positive,angle:number,step:positive,phase:number,titleAngle:number}, ["name","x","y","rx","ry"])},
-    regions:{type:"array",items:object({members:{type:"array",minItems:1,uniqueItems:true,items:nonempty}, label:nonempty,description:nonempty,
-      angles:{type:"array",items:number},dx:number,dy:number,notes:{type:"array",items:offsetLabel}},["members"])},
-    titles:object({fontSize:positive,padding:nonnegative,dy:number}),
-    legend:object({x:number,y:number,width:positive,title:nonempty,fontSize:positive,titleSize:positive,
-      rowHeight:positive,firstBaseline:number,inset:number,bottomPadding:nonnegative,titlePadding:number,membershipLabels:{type:"boolean"},
-      columns:object({separator:nonnegative,description:nonnegative})},["x","y","width"]),
-    hatchStep:positive,hatchWidth:nonnegative,strokeWidth:nonnegative,fontSize:positive,labelPadding:nonnegative
-  },["type","sets","regions"]);
+  defs.setDiagram = vennSchema;
   defs.plotFrame = object({type: {const: "plotFrame"}, ...styling}, ["type"]);
   defs.plotAxis = object({
     type: {const: "plotAxis"}, name: nonempty, orient: {enum: ["left", "right", "top", "bottom"]},

@@ -196,6 +196,7 @@ export type RadialShape =
   | {kind:'ringGuide';x:number;y:number;d:string;radius:number}
   | {kind:'ringGuideTip';angle:number;value:number;start:boolean}
 export type VennShape =
+ | {kind:'vennFrame';width:number;height:number;corner:number}
  | {kind:'vennSet';rx:number;ry:number;x:number;y:number}
  | {kind:'vennRadius';angle:number;value:number;clear:number}
  | {kind:'vennTitle';x:number;y:number;rx:number;ry:number;value:number;w:number;h:number}

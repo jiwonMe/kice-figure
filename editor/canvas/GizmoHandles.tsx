@@ -221,6 +221,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'ringThickness':
     case 'ringGuide':
     case 'ringGuideTip':return <RadialGrip {...{shape,z}}/>
+    case 'vennFrame':
     case 'vennSet':
     case 'vennRadius':
     case 'vennTitle':

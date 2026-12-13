@@ -278,9 +278,11 @@ export interface DiagramRegion {
 }
 export interface SetDiagramMark extends NamedMark {
   type: "setDiagram"; sets: DiagramSet[]; regions: DiagramRegion[];
+  /** Empty membership means the complement of the union in this frame. */
+  universe?: import("./diagrams/venn-universe.js").Universe;
   x?: number; y?: number; annotations?: import("./graphics/diagram-types.js").DiagramAnnotation[];
   titles?: {fontSize?: number; padding?: number; dy?: number};
-  legend?: {x: number; y: number; width: number; title?: string; fontSize?: number; titleSize?: number;
+  legend?: {x: number; y: number; width: number; title?: string; fontSize?: number; titleSize?: number; hideTitle?: boolean;
     rowHeight?: number; firstBaseline?: number; inset?: number; bottomPadding?: number;
     columns?: {separator?: number; description?: number}; membershipLabels?: boolean; titlePadding?: number};
   hatchStep?: number; hatchWidth?: number; strokeWidth?: number;

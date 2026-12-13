@@ -1,3 +1,4 @@
+import { areaPaths } from './venn-paths'
 import type { SetDiagramMark } from '../../src/types'
 import { regionAnchor, setTitlePosition } from '../../src/diagrams/set-diagram'
 import { radialAngle, signedTurn } from '../../src/charts/radial-geometry'
@@ -89,27 +90,12 @@ export function vennHandles(m: SetDiagramMark, base: Path): Handle[] {
     }
   }
   for (const [i, r] of m.regions.entries()) {
-    const anchor = regionAnchor(m.sets, r)
+    const anchor = regionAnchor(m.sets, r, m.universe)
     if (!anchor) continue
     const focus = 'region:' + i,
       p = [...base, 'regions', i],
-      name = r.members.join(' ∩ ')
-    const s = m.sets.find((q) => q.name === r.members[0])!
-    const bounds =
-      'M' +
-      [s.x - s.rx - anchor.x, s.y - s.ry - anchor.y] +
-      'h' +
-      2 * s.rx +
-      'v' +
-      2 * s.ry +
-      'h' +
-      -2 * s.rx +
-      'Z'
-    const clips = m.sets.map((t) => {
-      const arc = 'a' + [t.rx, t.ry, 0, 1, 0] + ','
-      const d = 'M' + [t.x - anchor.x - t.rx, t.y - anchor.y] + arc + [2 * t.rx, 0] + arc + [-2 * t.rx, 0] + 'Z'
-      return r.members.includes(t.name) ? d : bounds + d
-    })
+      name = r.members.join(' ∩ ') || '바깥'
+    const { bounds, clips } = areaPaths(m, r.members, anchor)
     const drag: Drag = (dx, dy) => [
       [[...p, 'dx'], round((r.dx ?? 0) + dx)],
       [[...p, 'dy'], round((r.dy ?? 0) + dy)],
@@ -136,6 +122,60 @@ export function vennHandles(m: SetDiagramMark, base: Path): Handle[] {
       })
     })
   }
+  if (m.universe) {
+    const b = m.universe
+    const key = [...base, 'universe']
+    const focus = 'universe'
+    areas.unshift({
+      x: b.x + b.width / 2,
+      y: b.y + b.height / 2,
+      focus,
+      label: '전체집합 테두리',
+      cursor: 'move',
+      visual: { kind: 'vennFrame', width: b.width, height: b.height, corner: b.cornerRadius ?? 0 },
+      drag: (dx, dy) => [
+        [[...key, 'x'], round(b.x + dx)],
+        [[...key, 'y'], round(b.y + dy)],
+      ],
+    })
+    for (const right of [false, true])
+      for (const bottom of [false, true]) {
+        points.push({
+          x: b.x + (right ? b.width : 0),
+          y: b.y + (bottom ? b.height : 0),
+          focus,
+          showFor: [focus],
+          label: '전체집합 ' + (right ? '오른쪽' : '왼쪽') + ' ' + (bottom ? '아래' : '위') + ' 크기',
+          cursor: right === bottom ? 'nwse-resize' : 'nesw-resize',
+          visual: { kind: 'frameCorner', left: !right, top: !bottom, w: b.width, h: b.height },
+          drag: (dx, dy, shift) => {
+            let w = Math.max(1, b.width + (right ? dx : -dx)),
+              h = Math.max(1, b.height + (bottom ? dy : -dy))
+            if (shift) {
+              const factor = Math.max(
+                1 / b.width,
+                1 / b.height,
+                Math.abs(dx) > Math.abs(dy) ? w / b.width : h / b.height,
+              )
+              w = b.width * factor
+              h = b.height * factor
+            }
+            return [
+              [
+                key,
+                {
+                  ...b,
+                  x: round(b.x + (right ? 0 : b.width - w)),
+                  y: round(b.y + (bottom ? 0 : b.height - h)),
+                  width: round(w),
+                  height: round(h),
+                },
+              ],
+            ]
+          },
+        })
+      }
+  }
   if (m.legend) {
     const l = m.legend,
       p = [...base, 'legend'],
@@ -159,7 +199,7 @@ export function vennHandles(m: SetDiagramMark, base: Path): Handle[] {
     })
     points.push({
       x: l.x + l.width,
-      y: l.y + height / 2,
+      y: l.y,
       focus: 'legend',
       showFor: ['legend'],
       label: '범례 너비',

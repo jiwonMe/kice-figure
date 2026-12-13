@@ -320,6 +320,56 @@ export default {
     await shot("radial-pie");
     assert.equal((await get()).bands[0].slices[1].pattern.kind, "hatch");
   },
+  async vennInk({page, wait, shot, get, insert, drag, h}) {
+    await insert("벤 다이어그램");
+    const btn = (name) => page.getByRole("button", {name, exact: true});
+    const click = async (name) => {
+      await btn(name).click();
+      await wait();
+    };
+    const d = await page.locator(".drawing>svg").boundingBox();
+    const point = (x, y) => [d.x + d.width * (0.5 + x / 660), d.y + d.height * (0.5 + y / 353)];
+    const stamp = async (x, y, mod) => {
+      if (mod) await page.keyboard.down(mod);
+      await page.mouse.click(...point(x, y));
+      if (mod) await page.keyboard.up(mod);
+      await wait(230);
+    };
+    await click("전체집합 테두리 설정");
+    const before = await get();
+    assert.ok(before.universe);
+    await drag(h("전체집합 오른쪽 아래 크기"), 18, 10);
+    assert.ok((await get()).universe.width > before.universe.width);
+    await click("교차 빗금");
+    await stamp(0, 0);
+    await stamp(-74, 0, "Shift");
+    await stamp(0, 0, "Control");
+    await stamp(108, -68, "Control");
+    await page.mouse.move(...point(82, 0));
+    await wait();
+    await shot("venn-brush");
+    await page.keyboard.press("Escape");
+    await wait();
+    const m = await get();
+    assert.equal(m.regions.length, 3);
+    assert.deepEqual(m.regions[0].angles, [45, -45]);
+    assert.equal(m.regions[0].label, "㉠");
+    assert.deepEqual(m.regions[1].members, ["A"]);
+    assert.deepEqual(m.regions[1].angles, [-45]);
+    assert.deepEqual(m.regions[2].members, []);
+    assert.equal(m.regions[2].label, "㉡");
+    await click("오른쪽 빗금");
+    await stamp(106, -65);
+    await stamp(0, 0, "Alt");
+    await click("영역 편집 완료");
+    const after = await get();
+    assert.deepEqual(after.regions[0].angles, []);
+    assert.equal(after.regions[0].label, "㉠");
+    assert.deepEqual(after.regions[2].angles, [45]);
+    await click("집합 고르게 배치");
+    assert.deepEqual((await get()).regions, after.regions);
+    await shot("venn-universe");
+  },
   async venn({wait, click, shot, get, open, insert, drag, h, pick}) {
     await insert("벤 다이어그램");
     assert.equal((await get()).sets.length, 2);

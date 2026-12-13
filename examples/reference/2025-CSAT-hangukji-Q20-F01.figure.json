@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 770, "height": 503},
+  "description": "2025-CSAT-hangukji-Q20-F01 · 충청·전북 지역의 지명 유래와 네 범주의 교집합 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "진천·청주·천안·전주",
+      "x": 4,
+      "y": 5,
+      "width": 391,
+      "height": 349,
+      "level": "city",
+      "view": {"east": 984790.34, "north": 1807661.83, "km": 252.33534, "rotation": 0.0184},
+      "strokeWidth": 0.58,
+      "stroke": "#333333",
+      "fontSize": 24,
+      "regions": [
+        {"id": "43750", "fill": "#b2b2b2"},
+        {"id": "43110", "fill": "#b2b2b2"},
+        {"id": "44130", "fill": "#b2b2b2"},
+        {"id": "52110", "fill": "#b2b2b2"}
+      ],
+      "provinces": ["30", "36", "43", "44", "52"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 298, "y": 326, "km": 25, "fontSize": 20, "strokeWidth": 1.69},
+      "detail": 0.22,
+      "islandMinKm2": 0.87,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    },
+    {
+      "type": "setDiagram",
+      "name": "네 지역의 혁신도시와 명칭",
+      "sets": [
+        {"name": "(가)", "x": 558.4, "y": 136.7, "rx": 95.8, "ry": 95.8, "titleAngle": -45},
+        {"name": "(나)", "x": 643.9, "y": 136.7, "rx": 95.8, "ry": 95.8, "titleAngle": 45},
+        {"name": "(다)", "x": 558.4, "y": 222, "rx": 95.8, "ry": 95.8, "titleAngle": -134},
+        {"name": "(라)", "x": 643.9, "y": 222, "rx": 95.8, "ry": 95.8, "titleAngle": 134}
+      ],
+      "regions": [
+        {
+          "label": "A",
+          "members": ["(가)", "(나)"],
+          "angles": [45, -45],
+          "description": "(가)와 (나)만의 공통 특징으로 ‘혁신도시가 조성되어 있음.’에 해당함.",
+          "dx": 0,
+          "dy": -3
+        },
+        {
+          "label": "B",
+          "members": ["(가)", "(다)"],
+          "angles": [0, 45],
+          "description": "(가)와 (다)만의 공통 특징으로 ‘지명의 첫 글자가 도 명칭의 유래가 됨.’에 해당함.",
+          "dx": -2,
+          "dy": 0
+        },
+        {"label": "C", "members": ["(다)", "(라)"], "angles": [90, 0], "description": "(다)와 (라)만의 공통 특징임.", "dx": 0, "dy": 5},
+        {
+          "label": "D",
+          "members": ["(가)", "(다)", "(라)"],
+          "angles": [0, 45, 90],
+          "description": "(가)와 (다)와 (라)만의 공통 특징임.",
+          "dx": 0,
+          "dy": 2
+        }
+      ],
+      "universe": {"x": 441.6, "y": 19.2, "width": 319.2, "height": 320.7, "cornerRadius": 0},
+      "legend": {
+        "x": 8.4,
+        "y": 362.1,
+        "width": 752.4,
+        "fontSize": 20,
+        "rowHeight": 30.2,
+        "inset": 8.4,
+        "columns": {"separator": 19, "description": 31},
+        "firstBaseline": 27.5,
+        "bottomPadding": 13.1,
+        "hideTitle": true
+      },
+      "fontSize": 22.6,
+      "labelPadding": 1.7,
+      "hatchStep": 7.17,
+      "hatchWidth": 0.78,
+      "strokeWidth": 1.73,
+      "titles": {"fontSize": 23, "padding": 2, "dy": -1}
+    }
+  ]
+}

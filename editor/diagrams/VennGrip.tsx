@@ -5,6 +5,17 @@ import { TrackGrip } from '../canvas/GripPrimitives'
 export function VennGrip({ shape: s, z }: { shape: VennShape; z: number }) {
   const id = useId()
   switch (s.kind) {
+    case 'vennFrame': {
+      const w = s.width * z,
+        h = s.height * z
+      const b = { x: -w / 2, y: -h / 2, width: w, height: h, rx: s.corner * z }
+      return (
+        <>
+          <rect {...b} className="part-hit" style={{ strokeWidth: 13, pointerEvents: 'stroke' }} />
+          <rect {...b} className="part-line traced-path" />
+        </>
+      )
+    }
     case 'vennSet':
       return (
         <>
