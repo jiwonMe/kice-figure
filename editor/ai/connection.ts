@@ -15,7 +15,12 @@ export type Configuration = {
 }
 type Handle = { id: string; address: string; remember: boolean }
 type Vault = { key: CryptoKey; iv: Uint8Array<ArrayBuffer>; cipher: ArrayBuffer }
-export type Connection = Configuration & { access?: Handle; configured: boolean; volatile?: boolean }
+export type Connection = Configuration & {
+  access?: Handle
+  configured: boolean
+  volatile?: boolean
+  loading?: boolean
+}
 const db = localFigures('figure-studio-connections')
 const initial: Connection = {
   configured: false,
@@ -98,7 +103,7 @@ export async function apiKey(h: Handle | undefined, address: string) {
   throw Error('저장한 키를 열 수 없습니다. 연결 설정에서 다시 입력해 주세요.')
 }
 
-let config = initial,
+let config: Connection = { ...initial, loading: true },
   loading: Promise<void> | undefined
 const listeners = new Set<() => void>()
 function publish(next: Connection) {
@@ -117,7 +122,7 @@ export function loadConnection() {
     read.onsuccess = () => done(read.result?.config)
   })
     .then((c) => {
-      if (c && config === initial) publish({ ...initial, ...c })
+      if (config.loading) publish({ ...initial, ...c, loading: false })
     })
     .catch(() => {
       publish({ ...initial, volatile: true })

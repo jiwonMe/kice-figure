@@ -904,3 +904,12 @@ main:has(.rail-right:not(.folded)) .ai-open-panel {
     display: none;
   }
 }
+
+/* A detached toolbar must not cover the compare switch when the inspector
+   folds on compact screens. The proof has its own reopen and zoom controls. */
+main:has(.ai-proof) .rail.folded {
+  display: none;
+}
+main:has(.ai-proof) .canvas-space {
+  padding-top: 0;
+}

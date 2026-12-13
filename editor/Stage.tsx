@@ -470,7 +470,12 @@ export function Stage({
     }
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Alt') measureEdges(e.type === 'keydown' && !gesture.current)
-      if (typing || (e.target as Element).closest('[data-table-selection]')) return
+      if (
+        typing ||
+        (e.target as Element).closest('[data-table-selection]') ||
+        host.current?.parentElement?.querySelector('.ai-proof')
+      )
+        return
       if (
         e.type === 'keydown' &&
         !gesture.current &&

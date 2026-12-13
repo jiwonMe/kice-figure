@@ -541,7 +541,7 @@ function Composer({ ai, blank, choose }: { ai: Assistant; blank: boolean; choose
             <button
               className="ai-send"
               onClick={send}
-              disabled={!ai.prompt.trim() || locked}
+              disabled={!ai.prompt.trim() || locked || ai.settings || !!c.loading}
               title="요청 보내기 ↵"
               aria-label="AI 요청 보내기"
             >
@@ -602,6 +602,11 @@ export function AssistantPanel({ ai, blank, fold }: { ai: Assistant; blank: bool
         </Action>
       </div>
       <div className="ai-scroll" ref={scroll}>
+        {ai.connection.volatile && (
+          <div className="ai-receipt" role="status">
+            이 브라우저의 설정 저장소에 접근할 수 없습니다. 이번 창에서만 연결됩니다.
+          </div>
+        )}
         {ai.receipt && (
           <div className="ai-receipt" role="status">
             {ai.receipt}

@@ -130,7 +130,7 @@ export function useAssistant({ frame, rows, reference, active, present, reveal, 
   }
   function begin(text = query, retry = false) {
     const task = text.trim()
-    if (!task || busy || control.current || !present) return
+    if (!task || busy || settings || connection.loading || control.current || !present) return
     if (!connection.configured || !modelName(connection)) {
       setup(true)
       return

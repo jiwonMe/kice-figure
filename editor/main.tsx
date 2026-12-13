@@ -691,6 +691,9 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         id={'panel-' + tab.id}
         aria-labelledby={'tab-' + tab.id}
         className={clean && !preview ? 'hide-ui' : ''}
+        onPointerDownCapture={(e) => {
+          if (comparing && (e.target as Element).closest('.rail-left')) ai.inspect(false)
+        }}
       >
         {state && (
           <>
@@ -876,7 +879,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         />
       )}
       {help && <ShortcutDialog close={() => showHelp(false)} />}
-      {ai.settings && (
+      {ai.settings && !ai.connection.loading && (
         <ConnectionDialog
           value={ai.connection}
           close={() => ai.setup(false)}

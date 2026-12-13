@@ -21,6 +21,9 @@ async function configure(page, {reviews = 2, examples = 3, wire = "chat"} = {}) 
 }
 const textArea = (page) => field(page, "도판 요청");
 async function type(page, value) {
+  // The backdrop and focus trap leave only after storage commits. Playwright's
+  // programmatic fill can otherwise reach the composer behind the dialog.
+  await page.locator(".ai-config").waitFor({state: "hidden"});
   await textArea(page).fill(value);
   await textArea(page).press("Enter");
 }
@@ -67,6 +70,35 @@ async function service(page, script) {
   return log;
 }
 export default {
+  async aiPhone({page, shot, wait}) {
+    await page.setViewportSize({width: 390, height: 844});
+    const log = await service(page, () => ({patch: [add(element("기체 A", 143)), add(element("기체 B", 143))]}));
+    await start(page);
+    await wait(270);
+    await shot("ai-phone");
+    await configure(page, {examples: 0, reviews: 0});
+    const input = textArea(page);
+    await input.fill("라벨을 그려 줘.");
+    await input.press("Shift+Enter");
+    assert.equal(log.length, 0);
+    assert.equal(await input.inputValue(), "라벨을 그려 줘.\n");
+    await button(page, "AI 요청 보내기");
+    await received(page);
+    await page.locator(".ai-warnings").waitFor();
+    await page.locator(".ai-warnings summary").click();
+    await shot("ai-phone-result");
+    await button(page, "변경안 1 크게 보기");
+    await button(page, "겹쳐 비교");
+    await shot("ai-phone-proof");
+    await button(page, "AI 패널 열기");
+    await button(page, "적용");
+    await page.locator(".file-tab.active[data-status=saved]").waitFor();
+    await page.reload();
+    await page.locator(".drawing >svg").waitFor();
+    assert.equal(log.length, 1);
+    assert.equal(await page.locator(".ai-proof").count(), 0);
+    assert.match(await page.locator(".drawing>svg").textContent(), /기체 A/);
+  },
   async aiRecovery({page, shot, wait, json}) {
     let release;
     const pending = new Promise((r) => (release = r));
