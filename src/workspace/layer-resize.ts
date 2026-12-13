@@ -20,6 +20,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
   examPaper: [20,1,lengths("pitch margin offset size")],
   examCard: [18, 1, lengths("paddingX paddingRight paddingY badgeRadius badgeX badgeY blankWidth tailWidth")],
   symbolLegend: [21, undefined, lengths("size spacing indent separatorAt paddingX paddingY")],
+  bitmapPlate: [18, 1.2, lengths("size offset halo")],
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length dashOffset")],
   strata: [20, 1.18, lengths("endY amplitude wavelength phase startX endX throw center")],
@@ -132,7 +133,7 @@ function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
     }
   }
   function visit(object: RecordNode, branch: string) {
-    const data = m.type === "signalPlot" && branch === "series";
+    const data = (m.type === "signalPlot" && branch === "series") || (m.type === "bitmapPlate" && branch === "notes");
     for (const [key, value] of Object.entries(object)) {
       if (key === "colorStops") continue;
       if (key === "pattern" && value && typeof value === "object") {

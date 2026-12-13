@@ -1,3 +1,4 @@
+import {bitmapPlate} from "./illustration/bitmap-schema.js";
 import {examPaper} from "./diagrams/exam-paper-schema.js";
 import {comboChart} from "./charts/combo-schema.js";
 import {strata} from "./earth/strata-schema.js";
@@ -101,6 +102,7 @@ export const scienceDefinitions = {
   trajectory,
   strata,
   comboChart,
+  bitmapPlate,
   examPaper,
   inclineTrack,
   drawingGuide,

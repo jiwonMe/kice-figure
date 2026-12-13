@@ -11199,7 +11199,7 @@
                                                                                                                                                             "if": {
                                                                                                                                                               "properties": {
                                                                                                                                                                 "type": {
-                                                                                                                                                                  "const": "comboChart"
+                                                                                                                                                                  "const": "bitmapPlate"
                                                                                                                                                                 }
                                                                                                                                                               },
                                                                                                                                                               "required": [
@@ -11207,13 +11207,13 @@
                                                                                                                                                               ]
                                                                                                                                                             },
                                                                                                                                                             "then": {
-                                                                                                                                                              "$ref": "#/definitions/comboChart"
+                                                                                                                                                              "$ref": "#/definitions/bitmapPlate"
                                                                                                                                                             },
                                                                                                                                                             "else": {
                                                                                                                                                               "if": {
                                                                                                                                                                 "properties": {
                                                                                                                                                                   "type": {
-                                                                                                                                                                    "const": "strata"
+                                                                                                                                                                    "const": "comboChart"
                                                                                                                                                                   }
                                                                                                                                                                 },
                                                                                                                                                                 "required": [
@@ -11221,13 +11221,13 @@
                                                                                                                                                                 ]
                                                                                                                                                               },
                                                                                                                                                               "then": {
-                                                                                                                                                                "$ref": "#/definitions/strata"
+                                                                                                                                                                "$ref": "#/definitions/comboChart"
                                                                                                                                                               },
                                                                                                                                                               "else": {
                                                                                                                                                                 "if": {
                                                                                                                                                                   "properties": {
                                                                                                                                                                     "type": {
-                                                                                                                                                                      "const": "trajectory"
+                                                                                                                                                                      "const": "strata"
                                                                                                                                                                     }
                                                                                                                                                                   },
                                                                                                                                                                   "required": [
@@ -11235,13 +11235,13 @@
                                                                                                                                                                   ]
                                                                                                                                                                 },
                                                                                                                                                                 "then": {
-                                                                                                                                                                  "$ref": "#/definitions/trajectory"
+                                                                                                                                                                  "$ref": "#/definitions/strata"
                                                                                                                                                                 },
                                                                                                                                                                 "else": {
                                                                                                                                                                   "if": {
                                                                                                                                                                     "properties": {
                                                                                                                                                                       "type": {
-                                                                                                                                                                        "const": "numberLine"
+                                                                                                                                                                        "const": "trajectory"
                                                                                                                                                                       }
                                                                                                                                                                     },
                                                                                                                                                                     "required": [
@@ -11249,13 +11249,13 @@
                                                                                                                                                                     ]
                                                                                                                                                                   },
                                                                                                                                                                   "then": {
-                                                                                                                                                                    "$ref": "#/definitions/numberLine"
+                                                                                                                                                                    "$ref": "#/definitions/trajectory"
                                                                                                                                                                   },
                                                                                                                                                                   "else": {
                                                                                                                                                                     "if": {
                                                                                                                                                                       "properties": {
                                                                                                                                                                         "type": {
-                                                                                                                                                                          "const": "columnChart"
+                                                                                                                                                                          "const": "numberLine"
                                                                                                                                                                         }
                                                                                                                                                                       },
                                                                                                                                                                       "required": [
@@ -11263,21 +11263,36 @@
                                                                                                                                                                       ]
                                                                                                                                                                     },
                                                                                                                                                                     "then": {
-                                                                                                                                                                      "$ref": "#/definitions/columnChart"
+                                                                                                                                                                      "$ref": "#/definitions/numberLine"
                                                                                                                                                                     },
                                                                                                                                                                     "else": {
                                                                                                                                                                       "if": {
                                                                                                                                                                         "properties": {
                                                                                                                                                                           "type": {
-                                                                                                                                                                            "const": "group"
+                                                                                                                                                                            "const": "columnChart"
                                                                                                                                                                           }
-                                                                                                                                                                        }
+                                                                                                                                                                        },
+                                                                                                                                                                        "required": [
+                                                                                                                                                                          "type"
+                                                                                                                                                                        ]
                                                                                                                                                                       },
                                                                                                                                                                       "then": {
-                                                                                                                                                                        "$ref": "#/definitions/markGroup"
+                                                                                                                                                                        "$ref": "#/definitions/columnChart"
                                                                                                                                                                       },
                                                                                                                                                                       "else": {
-                                                                                                                                                                        "$ref": "#/definitions/markVisual"
+                                                                                                                                                                        "if": {
+                                                                                                                                                                          "properties": {
+                                                                                                                                                                            "type": {
+                                                                                                                                                                              "const": "group"
+                                                                                                                                                                            }
+                                                                                                                                                                          }
+                                                                                                                                                                        },
+                                                                                                                                                                        "then": {
+                                                                                                                                                                          "$ref": "#/definitions/markGroup"
+                                                                                                                                                                        },
+                                                                                                                                                                        "else": {
+                                                                                                                                                                          "$ref": "#/definitions/markVisual"
+                                                                                                                                                                        }
                                                                                                                                                                       }
                                                                                                                                                                     }
                                                                                                                                                                   }
@@ -23940,6 +23955,871 @@
         "categories"
       ],
       "description": "공통 범주를 따라 막대·선·점을 표시한다. 각 계열의 values 개수를 categories와 맞추고, 오른쪽 축에 놓는 계열에는 axis를 right로 지정하고 right.max를 제공한다. 결측은 null이다."
+    },
+    "bitmapPlate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "strokeWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fontSize": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "line"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "x2": {
+                    "type": "number"
+                  },
+                  "y2": {
+                    "type": "number"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "dash": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "kind",
+                  "x",
+                  "y",
+                  "x2",
+                  "y2"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "north"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "x2": {
+                    "type": "number"
+                  },
+                  "y2": {
+                    "type": "number"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "kind",
+                  "x",
+                  "y",
+                  "x2",
+                  "y2"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "font": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "italic": {
+                    "type": "boolean"
+                  },
+                  "angle": {
+                    "type": "number"
+                  },
+                  "align": {
+                    "enum": [
+                      "left",
+                      "center",
+                      "right"
+                    ]
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "haloWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "box": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "height": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "corner": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "tail": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "at": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "width": {
+                            "type": "number",
+                            "exclusiveMinimum": 0
+                          },
+                          "bend": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "height"
+                    ]
+                  },
+                  "leading": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "text",
+                  "x",
+                  "y"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "arrow"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "x2": {
+                    "type": "number"
+                  },
+                  "y2": {
+                    "type": "number"
+                  },
+                  "headLength": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "headWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "double": {
+                    "type": "boolean"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "kind",
+                  "x",
+                  "y",
+                  "x2",
+                  "y2"
+                ]
+              }
+            ]
+          }
+        },
+        "type": {
+          "const": "bitmapPlate"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 16000000,
+          "pattern": "^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$"
+        },
+        "notes": {
+          "type": "array",
+          "maxItems": 512,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "label"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "italic": {
+                    "type": "boolean"
+                  },
+                  "frame": {
+                    "enum": [
+                      "none",
+                      "rect",
+                      "circle",
+                      "round"
+                    ]
+                  },
+                  "font": {
+                    "enum": [
+                      "kice:gothic",
+                      "kice:serif",
+                      "kice:math"
+                    ]
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "size": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "halo": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "dash": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 12,
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "hidden": {
+                    "type": "boolean"
+                  },
+                  "locked": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "x",
+                  "y",
+                  "text"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "point"
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "hollow": {
+                    "type": "boolean"
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "size": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "halo": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "dash": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 12,
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "hidden": {
+                    "type": "boolean"
+                  },
+                  "locked": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "x",
+                  "y"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "leader"
+                  },
+                  "a": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  "b": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  "via": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  "curve": {
+                    "type": "boolean"
+                  },
+                  "tip": {
+                    "enum": [
+                      "none",
+                      "dot",
+                      "ring",
+                      "open",
+                      "filled"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "italic": {
+                    "type": "boolean"
+                  },
+                  "frame": {
+                    "enum": [
+                      "none",
+                      "rect",
+                      "circle",
+                      "round"
+                    ]
+                  },
+                  "font": {
+                    "enum": [
+                      "kice:gothic",
+                      "kice:serif",
+                      "kice:math"
+                    ]
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "size": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "halo": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "dash": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 12,
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "hidden": {
+                    "type": "boolean"
+                  },
+                  "locked": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "a",
+                  "b",
+                  "text"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "dimension"
+                  },
+                  "a": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  "b": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  "offset": {
+                    "type": "number"
+                  },
+                  "text": {
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "italic": {
+                    "type": "boolean"
+                  },
+                  "frame": {
+                    "enum": [
+                      "none",
+                      "rect",
+                      "circle",
+                      "round"
+                    ]
+                  },
+                  "font": {
+                    "enum": [
+                      "kice:gothic",
+                      "kice:serif",
+                      "kice:math"
+                    ]
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "size": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "halo": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "dash": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 12,
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "hidden": {
+                    "type": "boolean"
+                  },
+                  "locked": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "a",
+                  "b",
+                  "text"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "line",
+                      "arrow"
+                    ]
+                  },
+                  "a": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  "b": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  "via": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  "curve": {
+                    "type": "boolean"
+                  },
+                  "tip": {
+                    "enum": [
+                      "none",
+                      "dot",
+                      "ring",
+                      "open",
+                      "filled"
+                    ]
+                  },
+                  "double": {
+                    "type": "boolean"
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "size": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "halo": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "dash": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 12,
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "hidden": {
+                    "type": "boolean"
+                  },
+                  "locked": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "a",
+                  "b"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "box",
+                      "ellipse"
+                    ]
+                  },
+                  "a": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  "b": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ]
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "size": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "halo": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "dash": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 12,
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "hidden": {
+                    "type": "boolean"
+                  },
+                  "locked": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "a",
+                  "b"
+                ]
+              }
+            ]
+          }
+        },
+        "locked": {
+          "type": "boolean",
+          "description": "보이는 레이어와 하위 요소를 캔버스 편집에서 잠근다."
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "width",
+        "height",
+        "url",
+        "notes"
+      ]
     },
     "examPaper": {
       "type": "object",
@@ -85515,7 +86395,7 @@
                                                                                                                                                         "if": {
                                                                                                                                                           "properties": {
                                                                                                                                                             "type": {
-                                                                                                                                                              "const": "comboChart"
+                                                                                                                                                              "const": "bitmapPlate"
                                                                                                                                                             }
                                                                                                                                                           },
                                                                                                                                                           "required": [
@@ -85523,13 +86403,13 @@
                                                                                                                                                           ]
                                                                                                                                                         },
                                                                                                                                                         "then": {
-                                                                                                                                                          "$ref": "#/definitions/comboChart"
+                                                                                                                                                          "$ref": "#/definitions/bitmapPlate"
                                                                                                                                                         },
                                                                                                                                                         "else": {
                                                                                                                                                           "if": {
                                                                                                                                                             "properties": {
                                                                                                                                                               "type": {
-                                                                                                                                                                "const": "strata"
+                                                                                                                                                                "const": "comboChart"
                                                                                                                                                               }
                                                                                                                                                             },
                                                                                                                                                             "required": [
@@ -85537,13 +86417,13 @@
                                                                                                                                                             ]
                                                                                                                                                           },
                                                                                                                                                           "then": {
-                                                                                                                                                            "$ref": "#/definitions/strata"
+                                                                                                                                                            "$ref": "#/definitions/comboChart"
                                                                                                                                                           },
                                                                                                                                                           "else": {
                                                                                                                                                             "if": {
                                                                                                                                                               "properties": {
                                                                                                                                                                 "type": {
-                                                                                                                                                                  "const": "trajectory"
+                                                                                                                                                                  "const": "strata"
                                                                                                                                                                 }
                                                                                                                                                               },
                                                                                                                                                               "required": [
@@ -85551,13 +86431,13 @@
                                                                                                                                                               ]
                                                                                                                                                             },
                                                                                                                                                             "then": {
-                                                                                                                                                              "$ref": "#/definitions/trajectory"
+                                                                                                                                                              "$ref": "#/definitions/strata"
                                                                                                                                                             },
                                                                                                                                                             "else": {
                                                                                                                                                               "if": {
                                                                                                                                                                 "properties": {
                                                                                                                                                                   "type": {
-                                                                                                                                                                    "const": "numberLine"
+                                                                                                                                                                    "const": "trajectory"
                                                                                                                                                                   }
                                                                                                                                                                 },
                                                                                                                                                                 "required": [
@@ -85565,13 +86445,13 @@
                                                                                                                                                                 ]
                                                                                                                                                               },
                                                                                                                                                               "then": {
-                                                                                                                                                                "$ref": "#/definitions/numberLine"
+                                                                                                                                                                "$ref": "#/definitions/trajectory"
                                                                                                                                                               },
                                                                                                                                                               "else": {
                                                                                                                                                                 "if": {
                                                                                                                                                                   "properties": {
                                                                                                                                                                     "type": {
-                                                                                                                                                                      "const": "columnChart"
+                                                                                                                                                                      "const": "numberLine"
                                                                                                                                                                     }
                                                                                                                                                                   },
                                                                                                                                                                   "required": [
@@ -85579,21 +86459,36 @@
                                                                                                                                                                   ]
                                                                                                                                                                 },
                                                                                                                                                                 "then": {
-                                                                                                                                                                  "$ref": "#/definitions/columnChart"
+                                                                                                                                                                  "$ref": "#/definitions/numberLine"
                                                                                                                                                                 },
                                                                                                                                                                 "else": {
                                                                                                                                                                   "if": {
                                                                                                                                                                     "properties": {
                                                                                                                                                                       "type": {
-                                                                                                                                                                        "const": "group"
+                                                                                                                                                                        "const": "columnChart"
                                                                                                                                                                       }
-                                                                                                                                                                    }
+                                                                                                                                                                    },
+                                                                                                                                                                    "required": [
+                                                                                                                                                                      "type"
+                                                                                                                                                                    ]
                                                                                                                                                                   },
                                                                                                                                                                   "then": {
-                                                                                                                                                                    "$ref": "#/definitions/markGroup"
+                                                                                                                                                                    "$ref": "#/definitions/columnChart"
                                                                                                                                                                   },
                                                                                                                                                                   "else": {
-                                                                                                                                                                    "$ref": "#/definitions/markVisual"
+                                                                                                                                                                    "if": {
+                                                                                                                                                                      "properties": {
+                                                                                                                                                                        "type": {
+                                                                                                                                                                          "const": "group"
+                                                                                                                                                                        }
+                                                                                                                                                                      }
+                                                                                                                                                                    },
+                                                                                                                                                                    "then": {
+                                                                                                                                                                      "$ref": "#/definitions/markGroup"
+                                                                                                                                                                    },
+                                                                                                                                                                    "else": {
+                                                                                                                                                                      "$ref": "#/definitions/markVisual"
+                                                                                                                                                                    }
                                                                                                                                                                   }
                                                                                                                                                                 }
                                                                                                                                                               }

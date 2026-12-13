@@ -1,3 +1,4 @@
+import {bitmapPlate} from "./illustration/bitmap.js";
 import {examPaper} from "./diagrams/exam-paper.js";
 import {comboChart} from "./charts/combo.js";
 import {strata} from "./earth/strata.js";
@@ -362,6 +363,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(strata(mark), mark);
     } else if (mark.type === "comboChart") {
       emit(comboChart(mark), mark);
+    } else if (mark.type === "bitmapPlate") {
+      emit(bitmapPlate(mark), mark);
     } else if (mark.type === "examPaper") {
       emit(examPaper(mark), mark);
     } else if (mark.type === "inclineTrack") {

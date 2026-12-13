@@ -1,3 +1,4 @@
+import {noteGrips} from "../illustration/bitmap-edit.js";
 import {cardLayout} from "../diagrams/card-layout.js";
 import {strataLayout} from "../earth/strata-geometry.js";
 import {pendulumLayout} from "../physics/mechanics/pendulum-geometry.js";
@@ -123,6 +124,10 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       if (q.badge) point(q.badge, "번호");
       break;
     }
+    case "bitmapPlate":
+      box({x: m.width / 2, y: m.height / 2}, m.width / 2, m.height / 2, true);
+      for (const n of m.notes) if (!n.hidden) for (const q of noteGrips(m, n)) point(q.pt, q.name);
+      break;
     case "drawingGuide":
       for (const g of m.guides ?? []) {
         line(g.from, g.to);
