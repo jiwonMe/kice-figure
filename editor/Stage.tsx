@@ -14,6 +14,8 @@ import { useAuthoring } from './useAuthoring'
 import type { DrawingStyle } from './drawing-tools'
 import type { FigureMark } from '../src/types'
 import { flushSync } from 'react-dom'
+import { useLayerOrigin } from './useLayerOrigin'
+import { TableCanvas } from './TableCanvas'
 import { InlineText, textAt, textOfLayer, type TextHit } from './InlineText'
 import type { SelectionTools } from './useSelection'
 import { layerMotion, snapLayerMotion } from '../src/layer-geometry'
@@ -284,6 +286,9 @@ export function Stage({
     editPart,
     warn,
   }
+  const table = node(doc, id)
+  const editableTable = inkContext.enabled && table?.type === 'table' && !table.from && table.rows?.length > 0
+  const tableOrigin = useLayerOrigin(editableTable ? (table as { x: number; y: number }) : undefined, id, svg, z)
   const ruler = useNumberLine(inkContext)
   const graph = usePlotInk({ ...inkContext, selected: t.plotPoints, format: t.formatPoints })
   const incline = useInclineTool({ ...inkContext, focusPart })
@@ -367,7 +372,7 @@ export function Stage({
     }
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Alt') measureEdges(e.type === 'keydown' && !gesture.current)
-      if (typing) return
+      if (typing || (e.target as Element).closest('[data-table-selection]')) return
       if (
         e.type === 'keydown' &&
         !gesture.current &&
@@ -1087,6 +1092,20 @@ export function Stage({
               reference={traceBlank}
             />
           )}
+        {editableTable && (
+          <TableCanvas
+            origin={tableOrigin}
+            key={id}
+            doc={doc}
+            id={id}
+            z={z}
+            svg={svg}
+            bindings={drawing.text}
+            update={batchUpdate}
+            warn={warn}
+            pan={space}
+          />
+        )}
         {typing && (
           <InlineText
             key={typing.key}

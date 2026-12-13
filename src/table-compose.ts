@@ -1,0 +1,342 @@
+import {layoutColumns} from "./table.js";
+import type {TableMark, TableRow, TableCell, TableStyle} from "./table-types.js";
+import {address, clipboardField, parseClipboard} from "./sheet.js";
+
+export const tableDefaults = {tableRows: 3, tableColumns: 4, tableHeader: false};
+export function draftTable(
+  x: number,
+  y: number,
+  dx: number,
+  dy: number,
+  style: typeof tableDefaults & {fontSize: number; strokeWidth: number; stroke: string; fill: string},
+  square = false,
+  center = false,
+): TableMark {
+  const {tableRows: n, tableColumns: k, fontSize: fs, strokeWidth, stroke, fill} = style;
+  const click = Math.hypot(dx, dy) < 3;
+  const factor = center && !click ? 2 : 1;
+  let w = click ? fs * 4.9 * k : Math.max(Math.abs(dx) * factor, 4 * k),
+    h = click ? fs * 1.95 * n : Math.max(Math.abs(dy) * factor, 4 * n);
+  if (square) {
+    const u = Math.max(w / k, h / n);
+    w = u * k;
+    h = u * n;
+  }
+  return {
+    type: "table",
+    x: x - (click || center ? w / 2 : dx < 0 ? w : 0),
+    y: y - (click || center ? h / 2 : dy < 0 ? h : 0),
+    width: w,
+    rowHeight: h / n,
+    fontSize: fs,
+    strokeWidth,
+    stroke,
+    rows: Array.from({length: n}, (_, i) => ({
+      ...(!i && style.tableHeader ? {fill} : {}),
+      cells: Array<string>(k).fill(""),
+    })),
+  };
+}
+export type TableSlot = {row: number; col: number; rowSpan: number; colSpan: number; cell: TableCell; index: number};
+export type GridCell = TableSlot & {id: string; x: number; y: number; w: number; h: number; style: TableStyle};
+const objectCell = (cell: TableCell) => (typeof cell === "object" ? cell : {text: cell});
+export function cellValue(cell: TableCell) {
+  const q = objectCell(cell);
+  return "text" in q ? String(q.text) : q.fraction.join("/");
+}
+export function cellGrid(mark: TableMark) {
+  if (!mark.rows?.length || mark.from) throw Error("고정된 표에서 셀을 편집할 수 있습니다.");
+  const columns = layoutColumns(mark),
+    rows = mark.rows;
+  const xs = [0],
+    ys = [0],
+    step = mark.rowHeight ?? (mark.fontSize ?? 18) * 1.6;
+  for (const column of columns) xs.push(xs.at(-1)! + column.width);
+  for (const row of rows) ys.push(ys.at(-1)! + (row.height ?? step));
+  if (mark.snap && step >= 1 && rows.every((q) => (q.height ?? step) >= 1))
+    for (let i = 1; i < ys.length; i++) ys[i] = Math.round(ys[i]);
+  const map = rows.map(() => Array<GridCell>(columns.length));
+  const cells: GridCell[] = [];
+  const defaults = {
+    align: mark.align,
+    fontSize: mark.fontSize,
+    font: mark.font,
+    fill: mark.fill,
+    lineHeight: mark.lineHeight,
+    padding: mark.padding,
+    dx: mark.dx,
+    dy: mark.dy,
+    fit: mark.fit,
+  };
+  for (const [row, {cells: content, ...style}] of rows.entries()) {
+    let col = 0;
+    for (const [index, cell] of content.entries()) {
+      while (map[row][col]) col++;
+      const spec = objectCell(cell),
+        rowSpan = spec.rowSpan ?? 1,
+        colSpan = spec.colSpan ?? 1;
+      const x = xs[col],
+        y = ys[row];
+      const info: GridCell = {
+        id: address(row, col),
+        row,
+        col,
+        index,
+        rowSpan,
+        colSpan,
+        x,
+        y,
+        w: xs[col + colSpan] - x,
+        h: ys[row + rowSpan] - y,
+        cell,
+        style: {...defaults, ...columns[col], ...style, ...spec},
+      };
+      cells.push(info);
+      for (let i = row; i < row + rowSpan; i++) for (let j = col; j < col + colSpan; j++) map[i][j] = info;
+      col += colSpan;
+    }
+  }
+  const view = (r: number, c: number) =>
+    map[Math.max(0, Math.min(map.length - 1, r))][Math.max(0, Math.min(columns.length - 1, c))];
+  function range(a: GridCell, b: GridCell) {
+    const group = new Set<GridCell>();
+    let top = Math.min(a.row, b.row),
+      bottom = Math.max(a.row, b.row),
+      left = Math.min(a.col, b.col),
+      right = Math.max(a.col, b.col);
+    do {
+      const t = top,
+        l = left;
+      for (let i = top; i <= bottom; i++)
+        for (let j = left; j <= right; j++) {
+          const q = map[i][j];
+          if (group.has(q)) continue;
+          group.add(q);
+          top = Math.min(top, q.row);
+          left = Math.min(left, q.col);
+          bottom = Math.max(bottom, q.row + q.rowSpan - 1);
+          right = Math.max(right, q.col + q.colSpan - 1);
+        }
+      if (
+        t === top &&
+        l === left &&
+        group.size &&
+        Array.from(group).reduce((s, p) => s + p.colSpan * p.rowSpan, 0) === (bottom - top + 1) * (right - left + 1)
+      )
+        break;
+    } while (true);
+    return cells.filter((c) => group.has(c));
+  }
+  return {cells, rows, columns, xs, ys, map, view, range, width: xs.at(-1)!, height: ys.at(-1)!};
+}
+export type CellGrid = ReturnType<typeof cellGrid>;
+export function selectionRect(cells: GridCell[]) {
+  const row = Math.min(...cells.map((p) => p.row)),
+    col = Math.min(...cells.map((p) => p.col)),
+    rowSpan = Math.max(...cells.map((p) => p.row + p.rowSpan)) - row,
+    colSpan = Math.max(...cells.map((p) => p.col + p.colSpan)) - col;
+  const full = cells.reduce((n, q) => n + q.colSpan * q.rowSpan, 0) === rowSpan * colSpan;
+  return {row, col, rowSpan, colSpan, full};
+}
+
+function formatCell(cell: TableCell, rowSpan: number, colSpan: number): TableCell {
+  const value = {...objectCell(cell)};
+  if (rowSpan > 1) value.rowSpan = rowSpan;
+  else delete value.rowSpan;
+  if (colSpan > 1) value.colSpan = colSpan;
+  else delete value.colSpan;
+  return Object.keys(value).length === 1 && "text" in value ? value.text : value;
+}
+function pack(m: TableMark, rows: TableRow[], slots: TableSlot[]): TableMark {
+  const result = rows.map((r) => ({...r, cells: [] as TableCell[]}));
+  for (const q of slots.slice().sort((a, b) => a.row - b.row || a.col - b.col))
+    result[q.row].cells.push(formatCell(q.cell, q.rowSpan, q.colSpan));
+  return {...m, rows: result};
+}
+
+function replaceText(source: TableCell, text: string): TableCell {
+  const prev = objectCell(source);
+  if ("fraction" in prev) {
+    const items = text.includes("\n") ? [] : text.split("/");
+    if (items.length === 2) return {...prev, fraction: [items[0], items[1]]};
+    const {fraction, ...style} = prev;
+    return {...style, text};
+  }
+  const value = typeof prev.text === "number" && text.trim() && Number.isFinite(Number(text)) ? Number(text) : text;
+  return typeof source === "object" ? {...prev, text: value} : value;
+}
+export function mergeCells(m: TableMark, cells: GridCell[]) {
+  if (cells.length < 2) return m;
+  const {row, col, rowSpan, colSpan, full} = selectionRect(cells);
+  if (!full) throw Error("하나의 직사각형 범위를 선택하세요.");
+  const grid = cellGrid(m),
+    keys = new Set(cells.map((p) => p.id));
+  const slots: TableSlot[] = grid.cells.filter((p) => !keys.has(p.id));
+  const top = grid.view(row, col);
+  const filled = grid.cells.filter((p) => keys.has(p.id) && cellValue(p.cell) !== "");
+  let cell = top.cell;
+  if (filled.length === 1 && filled[0].id !== top.id) {
+    const value = objectCell(filled[0].cell);
+    if ("fraction" in value) cell = value;
+    else cell = {...objectCell(top.cell), text: value.text};
+  } else if (filled.length > 1) cell = replaceText(top.cell, filled.map((q) => cellValue(q.cell)).join("\n"));
+  slots.push({...top, rowSpan, colSpan, cell});
+  return pack(m, grid.rows, slots);
+}
+export function splitCells(m: TableMark, selected: GridCell[]) {
+  const keys = new Set(selected.map((q) => q.id)),
+    g = cellGrid(m);
+  const slots: TableSlot[] = [];
+  for (const q of g.cells) {
+    if (!keys.has(q.id) || q.rowSpan * q.colSpan === 1) {
+      slots.push(q);
+      continue;
+    }
+    for (let r = q.row; r < q.row + q.rowSpan; r++)
+      for (let c = q.col; c < q.col + q.colSpan; c++)
+        slots.push({
+          row: r,
+          col: c,
+          index: 0,
+          rowSpan: 1,
+          colSpan: 1,
+          cell: r === q.row && c === q.col ? q.cell : replaceText(q.cell, ""),
+        });
+  }
+  return pack(m, g.rows, slots);
+}
+export function editCells(m: TableMark, selected: GridCell[], edit: (cell: TableCell, c: GridCell) => TableCell) {
+  const rows = m.rows!.map((r) => ({...r, cells: [...r.cells]}));
+  for (const q of selected) rows[q.row].cells[q.index] = edit(q.cell, q);
+  return {...m, rows};
+}
+export function styleCells(m: TableMark, selection: GridCell[], style: TableStyle) {
+  return editCells(m, selection, (cell) => ({...objectCell(cell), ...style}));
+}
+export function clearCells(m: TableMark, selection: GridCell[]) {
+  return editCells(m, selection, (cell) => replaceText(cell, ""));
+}
+export function fractionCells(m: TableMark, selection: GridCell[], fraction: boolean) {
+  return editCells(m, selection, (cell) => {
+    const spec = objectCell(cell);
+    if (fraction && "text" in spec) {
+      const {text, justify, answerLine, ...rest} = spec;
+      const slash = String(text).indexOf("/");
+      return {
+        ...rest,
+        fraction:
+          slash < 0
+            ? [text === "" ? "분자" : text, "분모"]
+            : [String(text).slice(0, slash), String(text).slice(slash + 1)],
+      };
+    }
+    if (fraction || "text" in spec) return cell;
+    const {fraction: values, ...style} = spec;
+    return {...style, text: values.join("/")};
+  });
+}
+
+/** A boundary inside a merged cell grows or shortens the span. Preserve the
+ * upper left cell if a row or column containing its anchor is removed. */
+export function editTableLine(m: TableMark, axis: "row" | "col", index: number, remove = false) {
+  const g = cellGrid(m);
+  const row = axis === "row",
+    other = row ? "col" : "row",
+    span = row ? "rowSpan" : "colSpan",
+    cross = row ? "colSpan" : "rowSpan";
+  const n = row ? g.rows.length : g.columns.length;
+  const delta = remove ? -1 : 1;
+  if (index < 0 || index > n || !Number.isInteger(index) || (remove && (n <= 1 || index === n)))
+    throw Error("마지막 행이나 열은 삭제할 수 없습니다.");
+  const rows = g.rows.slice(),
+    columns = g.columns.slice(),
+    lineCount = n + delta;
+  if (row) {
+    if (remove) rows.splice(index, 1);
+    else rows.splice(index, 0, {cells: []});
+  } else {
+    if (remove) columns.splice(index, 1);
+    else columns.splice(index, 0, {width: columns[Math.min(index, n - 1)].width});
+  }
+  const occupied = new Set<number>(),
+    slots: TableSlot[] = [];
+  for (const p of g.cells) {
+    const q = {...p};
+    if (remove) {
+      if (q[axis] > index) q[axis]--;
+      else if (q[axis] + q[span] > index) q[span]--;
+    } else if (q[axis] >= index) q[axis]++;
+    else if (q[axis] + q[span] > index) {
+      q[span]++;
+      for (let i = q[other]; i < q[other] + q[cross]; i++) occupied.add(i);
+    }
+    if (q[span]) slots.push(q);
+  }
+  if (!remove)
+    for (let j = 0; j < (row ? columns.length : rows.length); j++) {
+      if (!occupied.has(j))
+        slots.push({row: row ? index : j, col: row ? j : index, cell: "", rowSpan: 1, colSpan: 1, index: 0});
+    }
+  const fixed = pack(m, rows, slots);
+  if (!row) {
+    if (m.width !== undefined) fixed.width = columns.reduce((n, c) => n + c.width, 0);
+    if (m.columns?.length || m.width === undefined) fixed.columns = columns;
+  }
+  const rules: NonNullable<TableMark["doubleRules"]> = [];
+  const seen = new Set<string>();
+  for (const rule of m.doubleRules ?? []) {
+    const horizontal = rule.afterRow !== undefined;
+    const k = horizontal ? rule.afterRow! : rule.afterColumn!;
+    const next = horizontal === row && k > index ? k + delta : k;
+    const key = String(horizontal) + next;
+    if ((horizontal === row && (next <= 0 || next >= lineCount)) || seen.has(key)) continue;
+    seen.add(key);
+    rules.push(horizontal ? {afterRow: next, offset: rule.offset} : {afterColumn: next, offset: rule.offset});
+  }
+  if (rules.length) fixed.doubleRules = rules;
+  else delete fixed.doubleRules;
+  return fixed;
+}
+
+export function copyTableRange(g: CellGrid, selected: GridCell[]) {
+  const {row, col, rowSpan, colSpan} = selectionRect(selected);
+  const ids = new Set(selected.map((p) => p.id));
+  return Array.from({length: rowSpan}, (_, i) =>
+    Array.from({length: colSpan}, (_, j) => {
+      const p = g.map[row + i][col + j];
+      return ids.has(p.id) && p.row === row + i && p.col === col + j ? clipboardField(cellValue(p.cell)) : "";
+    }).join("\t"),
+  ).join("\n");
+}
+export function pasteTableRange(m: TableMark, start: GridCell, raw: string) {
+  const values = parseClipboard(raw);
+  const r = start.row + values.length,
+    c = start.col + values.reduce((n, q) => Math.max(n, q.length), 0);
+  if (r * c > 65536) throw Error("붙여넣을 표 범위가 너무 큽니다.");
+  let next = m;
+  let g = cellGrid(next);
+  if (c > g.columns.length || r > g.rows.length) {
+    const cols = Math.max(c, g.columns.length),
+      rows = Math.max(r, g.rows.length);
+    if (cols * rows > 65536) throw Error("붙여넣을 표 범위가 너무 큽니다.");
+    const data = g.rows.map((v) => ({...v, cells: [...v.cells, ...Array(cols - g.columns.length).fill("")]}));
+    while (data.length < rows) data.push({cells: Array(cols).fill("")});
+    const columns = [...g.columns];
+    while (columns.length < cols) columns.push({width: columns.at(-1)!.width});
+    next = {...m, rows: data};
+    if (m.width !== undefined) next.width = columns.reduce((w, q) => w + q.width, 0);
+    if (m.columns?.length || m.width === undefined) next.columns = columns;
+    g = cellGrid(next);
+  }
+  const rows = g.rows.map((row) => ({...row, cells: [...row.cells]}));
+  for (const [i, line] of values.entries())
+    for (const [j, text] of line.entries()) {
+      const y = start.row + i,
+        x = start.col + j,
+        q = g.map[y][x];
+      if (q.row !== y || q.col !== x) {
+        if (text) throw Error(address(y, x) + "은 병합된 셀입니다. 병합을 해제한 뒤 다시 붙여넣으세요.");
+      } else rows[y].cells[q.index] = replaceText(q.cell, text);
+    }
+  return {...next, rows};
+}

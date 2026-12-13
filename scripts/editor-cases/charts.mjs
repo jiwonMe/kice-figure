@@ -1,6 +1,118 @@
 import assert from "node:assert/strict";
 
 export default {
+  async tableInk({page, wait, shot, get, drag, h}) {
+    const d = await page.locator(".drawing>svg").boundingBox();
+    const press = (k) => page.keyboard.press(k);
+    const button = (name) => page.getByRole("button", {name, exact: true});
+    const cell = (name) => page.getByRole("gridcell", {name, exact: true});
+    const menu = (name) => page.getByRole("menuitem", {name, exact: true});
+    const count = () => page.locator('.table-cell[aria-selected="true"]').count();
+    const edit = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    await press("q");
+    await button("3행 3열").click();
+    await shot("table-size");
+    await page.mouse.move(d.x + 98, d.y + 121);
+    await page.mouse.down();
+    await page.mouse.move(d.x + 512, d.y + 319, {steps: 6});
+    await page.mouse.up();
+    await cell("A1").waitFor();
+    await wait();
+    await shot("table-new");
+    await cell("A1").dblclick();
+    await edit.fill("시료");
+    await edit.press("Tab");
+    await wait(240);
+    assert.equal(await edit.inputValue(), "");
+    await edit.fill("농도");
+    await edit.press("Tab");
+    await wait(210);
+    await edit.fill("부피");
+    await edit.press("Enter");
+    await wait();
+    assert.deepEqual((await get()).rows[0].cells, ["시료", "농도", "부피"]);
+    await cell("A2").click();
+    await cell("C2").click({modifiers: ["Control"]});
+    assert.equal(await count(), 2);
+    await button("연회색 셀 배경").click();
+    await wait();
+    await cell("A2").click();
+    await cell("B3").click({modifiers: ["Shift"]});
+    assert.equal(await count(), 4);
+    await cell("B3").click({button: "right"});
+    await wait(180);
+    await shot("table-range");
+    await menu("셀 병합").click();
+    await wait(200);
+    const m = await get();
+    assert.deepEqual(m.rows[1].cells[0], {text: "", fill: "#e6e6e6", rowSpan: 2, colSpan: 2});
+    assert.equal(m.rows[1].cells[1].fill, "#e6e6e6");
+    assert.equal(m.rows[2].cells.length, 1);
+    await button("병합 해제").click();
+    await wait(220);
+    assert.equal(await count(), 4);
+    await cell("B2").click({button: "right"});
+    await menu("위에 행 삽입").click();
+    await wait();
+    await button("오른쪽에 열 추가").click();
+    await wait();
+    assert.equal(await cell("D4").count(), 1);
+    await cell("C2").click();
+    await press("4");
+    await edit.waitFor();
+    assert.equal(await edit.inputValue(), "4");
+    await press("2");
+    await press("Enter");
+    await wait();
+    await press("ArrowRight");
+    await press("Shift+ArrowDown");
+    assert.equal(await count(), 2);
+    await cell("A2").click();
+    const clip = (type, text) =>
+      page.evaluate(
+        ({type, text}) => {
+          const clipboardData = new DataTransfer();
+          if (text) clipboardData.setData("text/plain", text);
+          document.activeElement.dispatchEvent(
+            new ClipboardEvent(type, {bubbles: true, cancelable: true, clipboardData}),
+          );
+          return clipboardData.getData("text/plain");
+        },
+        {type, text},
+      );
+    await clip("paste", "A\t1/3\nB\t2/3");
+    await wait(200);
+    const pasted = await get();
+    assert.equal(pasted.rows[1].cells[2], "42");
+    assert.equal(pasted.rows[2].cells[0].text, "B");
+    assert.equal(pasted.rows[1].cells[1], "1/3");
+    await cell("B2").click();
+    await button("분수 셀").click();
+    await wait();
+    await cell("B2").dblclick({position: {x: 24, y: 15}});
+    assert.equal(await edit.inputValue(), "1");
+    await edit.fill("2");
+    await press("Tab");
+    await wait(240);
+    assert.equal(await edit.inputValue(), "3");
+    await press("Escape");
+    await wait();
+    assert.deepEqual((await get()).rows[1].cells[1].fraction, ["2", "3"]);
+    await button("1행 선택").click();
+    assert.equal(await count(), 4);
+    await button("하늘색 셀 배경").click();
+    await wait();
+    await button("B열 선택").click();
+    assert.equal(await count(), 4);
+    assert.equal(await clip("copy"), "농도\n2/3\n2/3\n");
+    await shot("table-edit");
+    await press("Escape");
+    await drag(h("열 너비"), -10, 0);
+    const resized = await get();
+    assert(resized.columns[0].width < resized.columns[1].width);
+    await drag(page.locator(".table-grab"), 21, 5);
+    assert((await get()).x > resized.x);
+  },
   async rulerInk({page, key, wait, shot, h, get, drag, tap}) {
     const b = await page.locator(".drawing>svg").boundingBox();
     const press = (k) => page.keyboard.press(k);

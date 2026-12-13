@@ -171,6 +171,7 @@ export type DrawTool =
   | import('../src/number-line-edit').ScaleTool
   | import('../src/column-edit').ColumnTool
   | 'slope'
+  | 'tableGrid'
   | 'verticalText'
   | 'fraction'
   | import('../src/plot-compose').AxesTool

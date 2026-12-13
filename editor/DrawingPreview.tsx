@@ -1,5 +1,6 @@
 import { fractionSpacing } from '../src/fraction'
 import { verticalRows } from '../src/vertical-text'
+import { cellGrid } from '../src/table-compose'
 import { numberLine } from '../src/number-line'
 import { columnChart } from '../src/column'
 import { inclineTrack } from '../src/incline'
@@ -67,6 +68,25 @@ function PreviewStroke({ mark }: { mark: RecordNode }) {
 }
 /** Reuse the same curves and print primitives as the renderer during placement. */
 export function DrawingPreview({ mark, z }: { mark: FigureMark; z: number }) {
+  if (mark.type === 'table' && mark.rows && !mark.from) {
+    const { width, height, xs, ys } = cellGrid(mark)
+    return (
+      <g
+        className="drawing-preview"
+        transform={'scale(' + z + ') translate(' + mark.x + ' ' + mark.y + ')'}
+        opacity={0.82}
+      >
+        <rect width={width} height={height} fill="white" />
+        {mark.rows[0].fill && <rect width={width} height={ys[1]} fill={mark.rows[0].fill} />}
+        <path
+          d={xs.map((x) => 'M' + x + ',0V' + height).join('') + ys.map((y) => 'M0,' + y + 'H' + width).join('')}
+          stroke={mark.stroke}
+          strokeWidth={mark.strokeWidth}
+          fill="none"
+        />
+      </g>
+    )
+  }
   if (mark.type === 'fraction') {
     const f = fractionSpacing(mark),
       r = f.padding + f.fontSize

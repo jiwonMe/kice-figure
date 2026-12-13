@@ -12,7 +12,14 @@ import { apply, at, markPath, node, type Change, type Document, type Update } fr
 import type { LabelBinding, LabelMap } from './text-bindings'
 import './inline-text.css'
 
-export type TextHit = { key: number; binding: LabelBinding; source: SVGSVGElement; target: SVGTextElement }
+export type TextHit = {
+  key: number
+  binding: LabelBinding
+  source: SVGSVGElement
+  target: SVGGraphicsElement
+  cell?: { x: number; y: number; fs: number; lineHeight: number; width: number; ratio: number }
+  seed?: string
+}
 
 function shown(element: SVGElement) {
   return (
@@ -85,6 +92,28 @@ function dimensions(hit: TextHit, doc: Document) {
   ).filter(shown)
   const svg = source.getBoundingClientRect(),
     t = target.getScreenCTM()!
+  if (hit.cell) {
+    const c = hit.cell
+    const style = getComputedStyle(target)
+    return {
+      fragments,
+      x: c.x,
+      y: c.y,
+      fs: c.fs,
+      ratio: c.ratio,
+      angle: 0,
+      lineHeight: c.lineHeight,
+      minWidth: c.width,
+      vertical: false,
+      height: c.lineHeight,
+      spacing: 0,
+      wordGap: 0,
+      family: style.fontFamily,
+      fontWeight: style.fontWeight,
+      fontStyle: style.fontStyle,
+      fill: '#111',
+    }
+  }
   const angle = Math.atan2(t.b, t.a),
     scale = Math.hypot(t.a, t.b)
   const u = Math.cos(angle),
@@ -198,7 +227,7 @@ export function InlineText({
   close: () => void
   advance?: (reverse: boolean, applying: boolean) => void
 }) {
-  const [value, change] = useState(hit.binding.value)
+  const [value, change] = useState(hit.seed ?? hit.binding.value)
   const [error, warn] = useState('')
   const [symbols, toggle] = useState(false)
   const host = hit.source.closest<HTMLElement>('.stage')!
@@ -217,7 +246,8 @@ export function InlineText({
     !owner?.font
   const print =
     !!(doc.page || doc.typography) &&
-    /SM JGothic|SM JMyungJo|Latin Modern Math/.test(hit.target.getAttribute('font-family') ?? '')
+    (hit.cell !== undefined ||
+      /SM JGothic|SM JMyungJo|Latin Modern Math/.test(hit.target.getAttribute('font-family') ?? ''))
   const [layout] = useState(() => dimensions(hit, doc))
   const native = path.at(-1) === 'value' && path.at(-2) === 'text' && node(doc, id).type === 'text'
   const block = hit.binding.alignment === 'block'
@@ -240,7 +270,8 @@ export function InlineText({
     for (const q of layout.fragments) q.style.visibility = 'hidden'
     const input = field.current!
     input.focus({ preventScroll: true })
-    input.select()
+    if (hit.seed !== undefined) input.setSelectionRange(hit.seed.length, hit.seed.length)
+    else input.select()
     return () => {
       layout.fragments.forEach((q, i) => (q.style.visibility = restore[i]))
     }

@@ -1,3 +1,4 @@
+import { TableSizePicker } from './TableSizePicker'
 import { scaleTool } from '../src/number-line-edit'
 import { axesTool } from '../src/plot-compose'
 import { flowTool } from '../src/flow-compose'
@@ -42,6 +43,7 @@ export function DrawingInspector({
       | 'repeat'
       | 'grid'
       | 'ticks'
+      | 'tableHeader'
       | 'lineTicks'
       | 'lineTitle'
       | 'lineOrigin'
@@ -96,6 +98,31 @@ export function DrawingInspector({
             </p>
           )}
         </Section>
+        {tool === 'tableGrid' && (
+          <Section name="표 크기">
+            <TableSizePicker
+              rows={style.tableRows}
+              columns={style.tableColumns}
+              onPick={(tableRows, tableColumns) => set({ tableRows, tableColumns })}
+            />
+            <Numeric
+              name="행 수"
+              value={style.tableRows}
+              bounds={[1, 100, 1]}
+              change={(tableRows) => set({ tableRows })}
+            />
+            <Numeric
+              name="열 수"
+              value={style.tableColumns}
+              bounds={[1, 100, 1]}
+              change={(tableColumns) => set({ tableColumns })}
+            />
+            {toggle('tableHeader', '첫 행에 배경색')}
+            {style.tableHeader && <PaintField name="첫 행" value={style.fill} change={(fill) => set({ fill })} />}
+            <PaintField name="표 테두리" value={style.stroke} change={(stroke) => set({ stroke })} />
+            <p>Shift 정사각형 셀 · Alt 중심 기준</p>
+          </Section>
+        )}
         {ruler && (
           <Section name="수직선 설정">
             <Numeric
@@ -225,7 +252,8 @@ export function DrawingInspector({
           {tool === 'polygon' && (
             <Numeric name="꼭짓점 수" value={style.sides} bounds={[3, 32, 1]} change={(sides) => set({ sides })} />
           )}
-          {(tool === 'slope' ||
+          {(tool === 'tableGrid' ||
+            tool === 'slope' ||
             axis ||
             ruler ||
             writingTool(tool) ||
@@ -264,7 +292,12 @@ export function DrawingInspector({
           {((fills && style.filled) || (free && style.fillPaths)) && (
             <PaintField name="채움 색" value={style.fill} change={(fill) => set({ fill })} />
           )}
-          {!axis && tool !== 'slope' && !writingTool(tool) && toggle('repeat', '이 도구로 계속 그리기')}
+          {!axis &&
+            !ruler &&
+            tool !== 'tableGrid' &&
+            tool !== 'slope' &&
+            !writingTool(tool) &&
+            toggle('repeat', '이 도구로 계속 그리기')}
           <button className="style-reset" onClick={() => change(defaults)}>
             <RotateCcw />
             기본값으로 재설정

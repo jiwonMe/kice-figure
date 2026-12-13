@@ -258,6 +258,7 @@ function App() {
     if (
       !drawn ||
       !style.repeat ||
+      mark.type === 'table' ||
       mark.type === 'numberLine' ||
       mark.type === 'signalPlot' ||
       mark.type === 'inclineTrack' ||
