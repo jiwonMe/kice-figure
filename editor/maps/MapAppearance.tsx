@@ -233,6 +233,30 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
           step={0.01}
           onChange={(stretchY, k) => change({ stretchY }, k)}
         />
+        {(m.projection ?? 'miller') === 'miller' && (
+          <Measure
+            name="고위도 확대"
+            value={m.millerFactor ?? 0.8}
+            min={0.01}
+            max={0.99}
+            step={0.01}
+            onChange={(millerFactor, k) => change({ millerFactor }, k)}
+          />
+        )}
+        {['miller', 'equirectangular', 'mercator'].includes(m.projection ?? 'miller') && (
+          <Toggle
+            checked={m.seam === 'atlantic'}
+            change={(v) =>
+              change(
+                v
+                  ? { seam: 'atlantic', centralMeridian: 160, offsetX: 0, scale: Math.min(m.width / 380, m.scale) }
+                  : { seam: undefined },
+              )
+            }
+          >
+            대서양에서 대륙 분할 방지
+          </Toggle>
+        )}
         {m.projection === 'conic' && (
           <Measure
             name="표준 위선"

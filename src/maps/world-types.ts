@@ -58,6 +58,10 @@ export interface WorldMapMark {
   width: number;
   height: number;
   projection?: WorldProjection;
+  /** Pacific-centred cylindrical maps can split the ocean between Greenland and Iceland. */
+  seam?: "atlantic";
+  /** Coefficient of the Miller cylindrical formula. Defaults to 0.8. */
+  millerFactor?: number;
   /** Spherical centre and camera offset for azimuthal views. */
   centerLatitude?: number;
   offsetX?: number;

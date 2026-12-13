@@ -8,6 +8,7 @@ import {
   geoMercatorRaw,
   geoDistance,
 } from "d3-geo";
+import {atlantic, atlanticClip, atlanticLongitude, meridianOffset} from "./atlantic-seam.js";
 import type {WorldMapMark, WorldProjection} from "./world-types.js";
 
 export const projectionNames: Record<WorldProjection, string> = {
@@ -45,26 +46,29 @@ function raw(m: WorldMapMark): GeoRawProjection {
     }
   }
   const miller = (m.projection ?? "miller") === "miller";
-  const f: GeoRawProjection = (lon, lat) => [lon, miller ? Math.asinh(Math.tan(0.8 * lat)) / 0.8 : lat];
-  f.invert = (x, y) => [x, miller ? Math.atan(Math.sinh(0.8 * y)) / 0.8 : y];
+  const a = m.millerFactor ?? 0.8;
+  const f: GeoRawProjection = (lon, lat) => [lon, miller ? Math.asinh(Math.tan(a * lat)) / a : lat];
+  f.invert = (x, y) => [x, miller ? Math.atan(Math.sinh(a * y)) / a : y];
   return f;
 }
 export function mapProjection(m: WorldMapMark) {
+  const seam = atlantic(m);
   const k = m.stretchY ?? 1,
     base = raw(m);
   const stretch: GeoRawProjection = (lon, lat) => {
-    const [x, y] = base(lon, lat);
+    const [x, y] = base(seam ? atlanticLongitude(lon, lat) : lon, lat);
     return [x, y * k];
   };
   stretch.invert = (x, y) => base.invert!(x, y / k);
   const p = geoProjection(stretch)
-    .rotate([-m.centralMeridian, -cameraLat(m)])
+    .rotate([seam ? -160 : -m.centralMeridian, -cameraLat(m)])
     .scale((m.scale * 180) / Math.PI)
-    .translate([m.width / 2 + (m.offsetX ?? 0), m.equator])
+    .translate([m.width / 2 + (m.offsetX ?? 0) + (seam ? meridianOffset(m.centralMeridian) * m.scale : 0), m.equator])
     .clipExtent([
       [0, 0],
       [m.width, m.height],
     ]);
+  if (seam) p.preclip(atlanticClip);
   const limit = clipRadius(m);
   if (limit !== undefined) p.clipAngle(limit);
   return p;

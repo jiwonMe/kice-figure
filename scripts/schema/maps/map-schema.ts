@@ -147,6 +147,8 @@ export function mapDefinitions() {
       width: positive,
       height: positive,
       projection: {enum: worldProjections},
+      seam: {const: "atlantic"},
+      millerFactor: {...positive, maximum: 0.99},
       centerLatitude: {type: "number", minimum: -90, maximum: 90},
       offsetX: number,
       clipAngle: {type: "number", minimum: 1, maximum: 180},

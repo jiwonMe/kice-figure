@@ -65,7 +65,7 @@ export function searchCities(query: string, limit = 50): City[] {
 export function revealLocation(m: WorldMapMark, {lon, lat}: Pick<City, "lon" | "lat">): WorldMapMark {
   const xy = mapProjection(m)([lon, lat]);
   if (xy && onGlobe(m, lon, lat) && xy[0] >= 0 && xy[0] <= m.width && xy[1] >= 0 && xy[1] <= m.height) return m;
-  const centered = {...m, centralMeridian: lon, offsetX: 0, equator: m.height / 2};
+  const centered = {...m, seam: undefined, centralMeridian: lon, offsetX: 0, equator: m.height / 2};
   if (radial(m)) return {...centered, centerLatitude: lat};
   const y = mapProjection(centered)([lon, lat])?.[1];
   return y != null && Number.isFinite(y) ? {...centered, equator: m.height - y} : m;

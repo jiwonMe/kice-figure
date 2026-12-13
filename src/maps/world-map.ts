@@ -73,6 +73,8 @@ function viewKey(m: WorldMapMark) {
     m.equator,
     m.stretchY,
     m.projection,
+    m.millerFactor,
+    m.seam,
     m.centerLatitude,
     m.offsetX,
     m.clipAngle,

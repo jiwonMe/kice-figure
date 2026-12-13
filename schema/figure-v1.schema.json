@@ -75348,6 +75348,14 @@
             "equalEarth"
           ]
         },
+        "seam": {
+          "const": "atlantic"
+        },
+        "millerFactor": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.99
+        },
         "centerLatitude": {
           "type": "number",
           "minimum": -90,

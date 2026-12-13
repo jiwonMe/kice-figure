@@ -43,6 +43,24 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapAtlantic({page, wait, get, shot}) {
+    await startMap(page, "세계 지도");
+    await input(page, "세계 지도 범위").selectOption({label: "세계 · 대륙 이어 보기"});
+    await studio(page).getByText("투영 세부 조정", {exact: true}).click();
+    await input(page, "고위도 확대").fill("0.69");
+    await input(page, "고위도 확대").press("Enter");
+    await wait(550);
+    const left = await zone(page, "352").boundingBox();
+    const right = await zone(page, "304").boundingBox();
+    const sheet = await studio(page).locator(".ms-sheet").boundingBox();
+    assert.ok(left.x + left.width < sheet.x + sheet.width * 0.15);
+    assert.ok(right.x > sheet.x + sheet.width * 0.7);
+    await shot("map-atlantic");
+    await result(page);
+    const m = await get();
+    assert.equal(m.seam, "atlantic");
+    assert.equal(m.millerFactor, 0.69);
+  },
   async mapPattern({page, wait, shot, get, last}) {
     await startMap(page);
     await input(page, "지도 범위").selectOption({label: "충청권"});
@@ -53,7 +71,10 @@ export default {
     await studio(page).locator('button[aria-label="평행선 무늬"][aria-pressed="true"]').waitFor();
     await wait(250);
     const shade = await button(studio(page), "평행선 무늬").evaluate((el) => getComputedStyle(el).backgroundColor);
-    assert.ok(shade.startsWith("rgb(") && Number(shade.slice(4).split(",")[0]) > 210, "pattern should stay visible when selected");
+    assert.ok(
+      shade.startsWith("rgb(") && Number(shade.slice(4).split(",")[0]) > 210,
+      "pattern should stay visible when selected",
+    );
     const mask = studio(page).locator("[data-map-layer] clipPath");
     await mask.first().waitFor({state: "attached"});
     assert.equal(await mask.count(), 1);

@@ -1,0 +1,202 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 418},
+  "description": "2025-SEP-segyeji-Q14-F01 · 발전 방식에 따른 주요 시설의 입지 · 원본에서 지점과 도곽을 판독하여 경위도로 환산했다. Natural Earth의 현대 해안선을 사용한 개략도이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "발전 방식에 따른 주요 시설의 입지",
+      "x": 8.5,
+      "y": 8.5,
+      "width": 759.4,
+      "height": 373.2,
+      "projection": "miller",
+      "centralMeridian": 160.12,
+      "scale": 1.99739,
+      "equator": 234.1059,
+      "stretchY": 1.001217,
+      "fontSize": 24,
+      "strokeWidth": 0,
+      "stroke": "#080808",
+      "waterFill": "#b2b2b2",
+      "pins": [
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.38, "symbol": "dot", "lon": -21.96789, "lat": 64.22605},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.38, "symbol": "dot", "lon": 10.37432, "lat": 43.42274},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.38, "symbol": "dot", "lon": 35.70739, "lat": -1.14712},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.38, "symbol": "dot", "lon": 98.33913, "lat": 1.90288},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.38, "symbol": "dot", "lon": 106.24945, "lat": -6.7875},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.38, "symbol": "dot", "lon": 121.0688, "lat": 14.112},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.38, "symbol": "dot", "lon": 175.94041, "lat": -37.76773},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.38, "symbol": "dot", "lon": -123.13006, "lat": 38.89109},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.38, "symbol": "dot", "lon": -116.5715, "lat": 33.55633},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.38, "symbol": "dot", "lon": -114.91935, "lat": 31.17228},
+        {
+          "label": "",
+          "dx": 0.0,
+          "dy": 0.0,
+          "radius": 4.43,
+          "symbol": "ring",
+          "strokeWidth": 0.88,
+          "lon": 102.29429,
+          "lat": 28.88878
+        },
+        {
+          "label": "",
+          "dx": 0.0,
+          "dy": 0.0,
+          "radius": 4.43,
+          "symbol": "ring",
+          "strokeWidth": 0.88,
+          "lon": 104.49717,
+          "lat": 29.53142
+        },
+        {
+          "label": "",
+          "dx": 0.0,
+          "dy": 0.0,
+          "radius": 4.43,
+          "symbol": "ring",
+          "strokeWidth": 0.88,
+          "lon": 101.89377,
+          "lat": 26.38728
+        },
+        {
+          "label": "",
+          "dx": 0.0,
+          "dy": 0.0,
+          "radius": 4.43,
+          "symbol": "ring",
+          "strokeWidth": 0.88,
+          "lon": 110.55507,
+          "lat": 30.85455
+        },
+        {
+          "label": "",
+          "dx": 0.0,
+          "dy": 0.0,
+          "radius": 4.43,
+          "symbol": "ring",
+          "strokeWidth": 0.88,
+          "lon": -119.52536,
+          "lat": 48.0386
+        },
+        {
+          "label": "",
+          "dx": 0.0,
+          "dy": 0.0,
+          "radius": 4.43,
+          "symbol": "ring",
+          "strokeWidth": 0.88,
+          "lon": -63.80263,
+          "lat": 7.6391
+        },
+        {
+          "label": "",
+          "dx": 0.0,
+          "dy": 0.0,
+          "radius": 4.43,
+          "symbol": "ring",
+          "strokeWidth": 0.88,
+          "lon": -52.13741,
+          "lat": -3.19629
+        },
+        {
+          "label": "",
+          "dx": 0.0,
+          "dy": 0.0,
+          "radius": 4.43,
+          "symbol": "ring",
+          "strokeWidth": 0.88,
+          "lon": -50.23492,
+          "lat": -4.04528
+        },
+        {
+          "label": "",
+          "dx": 0.0,
+          "dy": 0.0,
+          "radius": 4.43,
+          "symbol": "ring",
+          "strokeWidth": 0.88,
+          "lon": -55.34159,
+          "lat": -25.49336
+        },
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.86, "symbol": "triangle", "lon": 33.15405, "lat": 37.42664},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.86, "symbol": "triangle", "lon": 32.30294, "lat": 24.51213},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.86, "symbol": "triangle", "lon": 44.96947, "lat": 25.54572},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.86, "symbol": "triangle", "lon": 53.78097, "lat": 24.18213},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.86, "symbol": "triangle", "lon": 55.88372, "lat": 24.79455},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.86, "symbol": "triangle", "lon": 71.40398, "lat": 27.54979},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.86, "symbol": "triangle", "lon": 76.66084, "lat": 13.6704},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.86, "symbol": "triangle", "lon": 79.11404, "lat": 14.112},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.86, "symbol": "triangle", "lon": 100.34174, "lat": 36.33868},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.86, "symbol": "triangle", "lon": 104.49717, "lat": 36.90558}
+      ],
+      "seam": "atlantic",
+      "millerFactor": 0.803,
+      "equatorLabel": true,
+      "detail": 0.26,
+      "islandMinArea": 0.5
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 481},
+          "y": {"value": 257.5},
+          "width": {"value": 95.39999999999998},
+          "height": {"value": 124.19999999999999},
+          "stroke": {"value": "#191919"},
+          "strokeWidth": {"value": 0.85},
+          "fill": {"value": "#ffffff"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "〈발전 시설〉",
+      "encode": {
+        "update": {
+          "x": {"value": 528.6},
+          "y": {"value": 273},
+          "text": {"value": "〈발전 시설〉"},
+          "fontSize": {"value": 17.2},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "symbolLegend",
+      "name": "발전 시설 범례",
+      "entries": [
+        {"id": "K1", "text": "(가)", "symbol": "dot", "size": 8.8, "fill": "#010101", "strokeWidth": 0.1},
+        {"id": "K2", "text": "(나)", "symbol": "circle", "size": 8.85, "fill": "#ffffff", "strokeWidth": 0.89},
+        {"id": "K3", "text": "(다)", "symbol": "triangle", "size": 10, "fill": "#010101", "strokeWidth": 0.1}
+      ],
+      "x": 505.1,
+      "y": 302.1,
+      "fontSize": 22.7,
+      "indent": 8.5,
+      "separator": "",
+      "spacing": 8.3
+    },
+    {
+      "type": "text",
+      "name": "(2023)",
+      "encode": {
+        "update": {
+          "x": {"value": 767},
+          "y": {"value": 398.2},
+          "text": {"value": "(2023)"},
+          "fontSize": {"value": 18.1},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}
