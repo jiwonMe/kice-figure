@@ -30,8 +30,12 @@ export function faultGeometry(m: StrataMark, contacts: HorizonLayout[]) {
     bottom = contacts[last + 1],
     dy = f.throw ?? 0;
   if ([f.startX, f.endX].some((v) => v < 0 || v > width)) throw Error("단층의 양끝은 단면의 너비 안에 있어야 합니다.");
-  const start = {x: f.startX, y: top.at(f.startX)},
-    end = {x: f.endX, y: bottom.at(f.endX)};
+  function exit(x: number, i: number, t: number | undefined, normal: number) {
+    const u = x === 0 || x === width ? (t ?? normal) : normal;
+    return {x, y: contacts[i].at(x) * (1 - u) + contacts[i + 1].at(x) * u};
+  }
+  const start = exit(f.startX, first, f.startAt, 0),
+    end = exit(f.endX, last, f.endAt, 1);
   const w = end.x - start.x,
     h = end.y - start.y,
     len = Math.hypot(w, h);
@@ -48,8 +52,10 @@ export function faultGeometry(m: StrataMark, contacts: HorizonLayout[]) {
   const center = {x: (end.x + start.x) / 2, y: (end.y + start.y) / 2};
   const leftEdge = cut(top, start.x),
     rightEdge = cut(bottom, end.x);
-  const left = path(leftEdge[0], rightEdge[0]),
-    right = path(leftEdge[1], rightEdge[1]);
+  // Include the short vertical segment to the edge for a partial endpoint.
+  const through = "L" + [start.x, start.y] + "L" + [end.x, end.y];
+  const left = curvePath(leftEdge[0]) + through + "L" + curvePath(reverse(rightEdge[0])).slice(1) + "Z",
+    right = path(leftEdge[1], rightEdge[1]).slice(0, -1) + "L" + [end.x, end.y] + "L" + [start.x, start.y] + "Z";
   const xAt = (y: number) => start.x + ((y - start.y) * w) / h;
   const between = (p: Point) => p.y >= top.at(p.x) && p.y <= bottom.at(p.x);
   const rightOf = (p: Point) => p.x > xAt(p.y);

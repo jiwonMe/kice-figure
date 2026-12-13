@@ -18,7 +18,7 @@ export function IntrusionControls(props: Props) {
   const fields = controls(props),
     { set, num, text, toggle } = fields
   const { bodies, sw, fs } = strataLayout(m)
-  const { spec, first, last, radius } = bodies[i]
+  const { spec, first, last, radius, source } = bodies[i]
   const q = ['intrusions', i],
     focus = 'intrusions:' + spec.id,
     key = 'texture:' + spec.id
@@ -45,7 +45,8 @@ export function IntrusionControls(props: Props) {
     <>
       <Section name={i + 1 + '번 암맥'}>
         <p className="science-help">
-          원을 끌어 중심을 옮기고 양쪽 삼각형으로 폭을 바꿉니다. Shift를 누르면 중심을 유지합니다.
+          원을 끌어 휘고 양쪽 삼각형으로 폭을 바꿉니다. Shift로 중심을 고정합니다.{' '}
+          {(!spec.faulted || !m.fault) && '양 끝은 다른 지층 경계로 옮길 수 있습니다.'}
         </p>
         {m.fault && (
           <>
@@ -86,7 +87,19 @@ export function IntrusionControls(props: Props) {
           </>
         )}
         <OffsetFields fields={fields} value={spec.label} label="암맥 표기" p={[...q, 'label']} fs={fs} leader />
-        {text([...q, 'fill'], '암맥 색', 'white')}
+        {first > 0 && toggle([...q, 'joinTop'], '윗층과 연결')}
+        {source ? (
+          <>
+            <p className="science-help">
+              이어지는 경계를 열고 {source.bed.title ?? first + '층'}의 색과 무늬를 함께 사용합니다.
+            </p>
+            <div className="science-row">
+              <button onClick={() => selectPart('beds:' + source.bed.id)}>윗층 색과 무늬 편집</button>
+            </div>
+          </>
+        ) : (
+          text([...q, 'fill'], '암맥 색', 'white')
+        )}
         {num([...q, 'strokeWidth'], '윤곽선 굵기', sw, 0, 30, 0.05)}
         {toggle([...q, 'smooth'], '부드럽게 잇기', true)}
       </Section>
@@ -145,7 +158,7 @@ export function IntrusionControls(props: Props) {
           )}
         </div>
       </Section>
-      <Section name="암맥 무늬">{pattern}</Section>
+      {!source && <Section name="암맥 무늬">{pattern}</Section>}
       <div className="science-row">
         <button className="remove" onClick={() => selectPart(beds[first][0], removeStrataPart(m, focus))}>
           <Trash2 />

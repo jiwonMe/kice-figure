@@ -1,0 +1,188 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 306, "height": 330},
+  "description": "2026-CSAT-earth1-Q20-F01 · 화산암과 부정합 경계",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "strata",
+      "name": "화성암과 부정합",
+      "x": 10.47,
+      "y": 26.2,
+      "width": 285.36,
+      "beds": [
+        {
+          "title": "석회암",
+          "bottom": {"y": 41.23, "amplitude": 1.66, "wavelength": 24.72, "phase": -3.68, "strokeWidth": 0.97},
+          "fill": "#ffffff",
+          "pattern": {"kind": "brick", "spacing": 9.46, "size": 1.33, "angle": 0, "pitch": 19.56, "phase": -2.99, "offset": 8.04},
+          "id": "B1"
+        },
+        {
+          "title": "화산암",
+          "bottom": {
+            "y": 59.45,
+            "endY": 59.48,
+            "points": [
+              {"x": 25.53, "y": 59.77},
+              {"x": 51.53, "y": 59.44},
+              {"x": 80.53, "y": 58.82},
+              {"x": 110.53, "y": 62.7},
+              {"x": 147.53, "y": 60.09},
+              {"x": 198.53, "y": 59.35},
+              {"x": 232.53, "y": 58.98},
+              {"x": 253.53, "y": 59.32},
+              {"x": 270.53, "y": 60.34}
+            ],
+            "strokeWidth": 1.03
+          },
+          "fill": "#e5e5e5",
+          "pattern": {
+            "kind": "chevron",
+            "spacing": 10.2,
+            "size": 0.98,
+            "angle": 0,
+            "pitch": 22.52,
+            "phase": -2.66,
+            "offset": 6.95,
+            "length": 7.21
+          },
+          "id": "B2"
+        },
+        {
+          "title": "회색 퇴적층",
+          "bottom": {"y": 85.64, "amplitude": 1.55, "wavelength": 24.41, "phase": -6, "strokeWidth": 1.09},
+          "fill": "#989898",
+          "id": "B3"
+        },
+        {
+          "title": "셰일",
+          "bottom": {"y": 119.05, "amplitude": 1.66, "wavelength": 22.96, "phase": -4.59, "strokeWidth": 1},
+          "fill": "#ffffff",
+          "pattern": {"kind": "hatch", "spacing": 8.2, "size": 1.08, "angle": 0, "phase": -3.93},
+          "id": "B4"
+        },
+        {
+          "title": "사암",
+          "bottom": {
+            "y": 155.47,
+            "endY": 181.21,
+            "points": [
+              {"x": 36.53, "y": 151.74},
+              {"x": 65.53, "y": 143.2},
+              {"x": 95.53, "y": 137.28},
+              {"x": 125.53, "y": 138.06},
+              {"x": 166.53, "y": 148.65},
+              {"x": 211.53, "y": 163.48},
+              {"x": 245.53, "y": 165.39},
+              {"x": 270.53, "y": 170.28}
+            ],
+            "strokeWidth": 1.04
+          },
+          "fill": "#ffffff",
+          "pattern": {"kind": "dots", "spacing": 6.39, "size": 0.78, "angle": 0, "pitch": 12.53, "phase": 0.6, "offset": 0.81},
+          "id": "B5"
+        },
+        {
+          "title": "기반암",
+          "bottom": {"y": 232.24},
+          "fill": "#b1b1b1",
+          "pattern": {
+            "kind": "crosses",
+            "spacing": 13.38,
+            "size": 1.19,
+            "angle": 0,
+            "pitch": 19.35,
+            "phase": 2.9,
+            "offset": -1.91,
+            "length": 7.95
+          },
+          "label": {"text": "C", "dx": 78.74, "dy": 11, "fontSize": 27.8, "haloWidth": 5.74},
+          "id": "B6"
+        }
+      ],
+      "strokeWidth": 1.28,
+      "fontSize": 26.7,
+      "fault": {"first": "B5", "last": "B6", "startX": 223.53, "endX": 285.36, "throw": -22, "strokeWidth": 2.53, "endAt": 0.715},
+      "intrusions": [
+        {
+          "id": "I1",
+          "first": "B4",
+          "last": "B6",
+          "fill": "#ffffff",
+          "strokeWidth": 1.07,
+          "pattern": {
+            "kind": "crosses",
+            "spacing": 16.2,
+            "size": 1.21,
+            "angle": 0,
+            "pitch": 20.36,
+            "phase": -3.16,
+            "offset": -7.21,
+            "length": 7.98
+          },
+          "label": {"text": "A", "dx": 1.57, "dy": 11.32, "fontSize": 26.7, "haloWidth": 5.84},
+          "sections": [
+            {"at": 0, "center": 80.315, "width": 42.53},
+            {"at": 0.062, "center": 78.32, "width": 37.28},
+            {"at": 0.22, "center": 73.975, "width": 51.89},
+            {"at": 0.42, "center": 70.41, "width": 63.76},
+            {"at": 0.58, "center": 66.2, "width": 80.3},
+            {"at": 0.73, "center": 69.39, "width": 88.68},
+            {"at": 0.91, "center": 62.585, "width": 89.17},
+            {"at": 1, "center": 61.47, "width": 89.56}
+          ]
+        },
+        {
+          "id": "I2",
+          "first": "B3",
+          "last": "B6",
+          "fill": "#ffffff",
+          "strokeWidth": 1.07,
+          "label": {"text": "B", "dx": 1.9, "dy": 22.67, "fontSize": 26.7, "haloWidth": 6.72},
+          "sections": [
+            {"at": 0, "center": 146.68, "width": 44.0},
+            {"at": 0.123, "center": 148.7, "width": 25.28},
+            {"at": 0.279, "center": 146.845, "width": 31.81},
+            {"at": 0.466, "center": 139.155, "width": 37.55},
+            {"at": 0.663, "center": 139.365, "width": 50.45},
+            {"at": 0.857, "center": 135.27, "width": 56.52},
+            {"at": 1, "center": 138.28, "width": 63.06}
+          ],
+          "joinTop": true
+        }
+      ]
+    },
+    {
+      "type": "contourDrawing",
+      "name": "부정합 범례",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "부정합 기호",
+          "knots": [
+            {"x": 10.7, "y": 276.26, "out": {"x": 5.94, "y": 0.0}},
+            {"x": 22.64, "y": 279.68, "in": {"x": -5.74, "y": 0.0}, "out": {"x": 5.67, "y": 0.0}},
+            {"x": 34.46, "y": 276.26, "in": {"x": -5.55, "y": 0.0}, "out": {"x": 5.54, "y": 0.0}},
+            {"x": 46.12, "y": 279.68, "in": {"x": -5.6, "y": 0.0}, "out": {"x": 5.88, "y": 0.0}},
+            {"x": 58.6, "y": 276.26, "in": {"x": -5.96, "y": 0.0}}
+          ],
+          "stroke": "#181818",
+          "strokeWidth": 1.05
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "표기와 보조선",
+      "strokeWidth": 0.95,
+      "fontSize": 26.7,
+      "annotations": [{"x": 104.43, "y": 278.81, "text": "부정합면", "fontSize": 20.9}]
+    }
+  ]
+}

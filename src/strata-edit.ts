@@ -345,34 +345,60 @@ export function strataSheet(m: Mark, base: import("./figure-path.js").Path): imp
   };
 }
 
+type Stack = ReturnType<typeof strataLayout>;
+function nearestContact(scene: Stack, p: Point, shifted: boolean, min = 0, max = scene.contacts.length - 1) {
+  let index = min,
+    dist = Infinity;
+  scene.contacts.forEach((h, i) => {
+    if (i < min || i > max) return;
+    const level = shifted && scene.fault ? scene.fault.contactAt(i, p.x, p.y)?.y : h.at(p.x);
+    if (level === undefined) return;
+    const d = Math.abs(level - p.y);
+    if (d < dist) {
+      dist = d;
+      index = i;
+    }
+  });
+  return index;
+}
+function attachSide(m: Mark, scene: Stack, p: Point, head: boolean, limit: number) {
+  const {contacts} = scene;
+  const i = contacts.findIndex((h, k) => k > 0 && h.at(p.x) >= p.y);
+  const b = clamp(i < 0 ? m.beds.length - 1 : i - 1, head ? 0 : limit, head ? limit : m.beds.length - 1);
+  const y = contacts[b].at(p.x),
+    h = contacts[b + 1].at(p.x) - y;
+  const t = h < 0.001 ? Number(!head) : clamp(round((p.y - y) / h), 0, 1);
+  if (head && t === 1 && b < limit) return {first: m.beds[b + 1].id};
+  return head ? {first: m.beds[b].id, startAt: t} : {last: m.beds[b].id, endAt: t};
+}
+
 /** Attach the drawn line to the nearest roof and floor. A click spans
  * the stack. The same editor gesture can replace a fault without losing its style. */
 function attachedRange(m: Mark, a: Point, b?: Point, vertical = false, afterFault = false) {
-  const {contacts, fault} = strataLayout(m);
+  const scene = strataLayout(m);
   let start = a,
     end = b ?? a;
   if (end.y < start.y) [start, end] = [end, start];
-  const nearest = (p: Point) => {
-    let index = 0,
-      dist = Infinity;
-    contacts.forEach((h, i) => {
-      const level = afterFault && fault ? fault.contactAt(i, p.x, p.y)?.y : h.at(p.x);
-      if (level === undefined) return;
-      const d = Math.abs(level - p.y);
-      if (d < dist) {
-        dist = d;
-        index = i;
-      }
-    });
-    return index;
-  };
+  const nearest = (p: Point) => nearestContact(scene, p, afterFault);
   const x = (v: number) => round(clamp(v, 0, m.width));
   const first = b ? Math.min(m.beds.length - 1, nearest(start)) : 0;
   const last = b ? Math.max(first, nearest(end) - 1) : m.beds.length - 1;
-  return {startX: x(start.x), endX: vertical ? x(start.x) : x(end.x), first: m.beds[first].id, last: m.beds[last].id};
+  const startX = x(start.x),
+    endX = vertical ? startX : x(end.x);
+  const outside = (x: number) => b && !vertical && !afterFault && (x === 0 || x === m.width);
+  return {
+    startX,
+    endX,
+    first: m.beds[first].id,
+    last: m.beds[last].id,
+    ...(outside(startX) ? attachSide(m, scene, {x: startX, y: start.y}, true, last) : {}),
+    ...(outside(endX) ? attachSide(m, scene, {x: endX, y: end.y}, false, first) : {}),
+  };
 }
 export function placeFault(m: Mark, a: Point, b?: Point, vertical = false) {
-  const next = {...m, fault: {...m.fault, ...attachedRange(m, a, b, vertical)}};
+  const {startAt: _, endAt: __, ...style} = m.fault ?? {};
+  const faultSpec: NonNullable<Mark["fault"]> = {...style, ...attachedRange(m, a, b, vertical)};
+  const next = {...m, fault: faultSpec};
   try {
     const {fault} = strataLayout(next);
     if (!fault) return;
@@ -382,7 +408,7 @@ export function placeFault(m: Mark, a: Point, b?: Point, vertical = false) {
   }
 }
 
-export function slideFault(m: Mark, dx: number, side?: "startX" | "endX", vertical = false) {
+export function slideFault(m: Mark, dx: number, side?: "startX" | "endX", vertical = false, dy = 0) {
   const f = m.fault!;
   let left = f.startX,
     right = f.endX;
@@ -395,6 +421,19 @@ export function slideFault(m: Mark, dx: number, side?: "startX" | "endX", vertic
     right += step;
   }
   const next = {...m, fault: {...f, startX: round(left), endX: round(right)}};
+  if (left !== 0 && left !== m.width) delete next.fault.startAt;
+  if (right !== 0 && right !== m.width) delete next.fault.endAt;
+  if (side && !vertical) {
+    const scene = strataLayout(m),
+      {start, end, first, last} = scene.fault!;
+    const head = side === "startX",
+      p = point(head ? left : right, (head ? start : end).y + dy);
+    if (p.x === 0 || p.x === m.width) Object.assign(next.fault, attachSide(m, scene, p, head, head ? last : first));
+    else if (Math.abs(dy) > 2) {
+      if (head) next.fault.first = m.beds[nearestContact(scene, p, false, 0, last)].id;
+      else next.fault.last = m.beds[nearestContact(scene, p, false, first + 1) - 1].id;
+    }
+  }
   try {
     strataLayout(next);
     return next;
@@ -460,6 +499,13 @@ export function shapeIntrusion(
     q.width = width;
   } else {
     q.center = n(q.center + dx);
+    if (!shift && Math.abs(dy) > 2 && (!spec.faulted || !m.fault) && (j === 0 || j === parts.length - 1)) {
+      const scene = strataLayout(m),
+        {first, last, y, endY} = scene.bodies[i];
+      const p = point(q.center, (j ? endY : y) + dy);
+      if (j === 0) spec.first = m.beds[nearestContact(scene, p, true, 0, last)].id;
+      else spec.last = m.beds[nearestContact(scene, p, true, first + 1) - 1].id;
+    }
     if (!shift && j > 0 && j + 1 < parts.length) {
       const {height} = strataLayout(m).bodies[i];
       q.at = clamp(+(q.at + dy / height).toFixed(6), parts[j - 1].at + 0.000001, parts[j + 1].at - 0.000001);

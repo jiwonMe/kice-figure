@@ -141,9 +141,7 @@ export function StrataControls(props: ScienceProps<StrataMark>) {
       <>
         {overview}
         <Section name="단층">
-          <p className="science-help">
-            양 끝을 경계 위에서 움직입니다. 오른쪽 화살표를 아래로 끌면 오른쪽 지층이 내려갑니다.
-          </p>
+          <p className="science-help">끝을 다른 경계나 좌우 가장자리로 끕니다. 오른쪽 화살표로 낙차를 바꿉니다.</p>
           <Pick
             label="시작하는 층"
             value={bedOptions[i][0]}
@@ -157,7 +155,9 @@ export function StrataControls(props: ScienceProps<StrataMark>) {
             change={(v) => set([...p, 'last'], v.slice(5))}
           />
           {num([...p, 'startX'], '위쪽 X', 0, 0, width)}
+          {(f.startX === 0 || f.startX === width) && num([...p, 'startAt'], '첫 층 안의 깊이', 0, 0, 1, 0.01)}
           {num([...p, 'endX'], '아래쪽 X', 0, 0, width)}
+          {(f.endX === 0 || f.endX === width) && num([...p, 'endAt'], '끝 층 안의 깊이', 1, 0, 1, 0.01)}
           {i !== j ? (
             <>
               {num([...p, 'throw'], '오른쪽 낙차', 0, -2500, 2500)}

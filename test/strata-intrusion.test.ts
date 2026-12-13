@@ -119,3 +119,23 @@ test("the two outer edges of the section stay fixed for clipped dikes and invali
   m.intrusions![0].sections[1].at = 1;
   assert.throws(() => strataLayout(m));
 });
+
+test("dragging to an adjacent bed extends a conduit, and joining its roof preserves the detached style", async () => {
+  const {next} = placeIntrusion(section(), {x: 50, y: 80}, {x: 50, y: 160})!;
+  const m = shapeIntrusion(next, 0, 0, 3, -42);
+  assert.equal(m.intrusions![0].first, "B2");
+  assert.equal(shapeIntrusion(m, 0, 0, 3, 46, 0, true).intrusions![0].first, "B2");
+  const q = shapeIntrusion(m, 0, 2, 0, -37);
+  assert.equal(q.intrusions![0].last, "B3");
+  const b = q.intrusions![0];
+  delete b.pattern;
+  b.joinTop = true;
+  const linked = await ink(q);
+  assert.equal(linked(50, 58), q.beds[0].fill);
+  assert.equal(linked(50, 39), q.beds[0].fill);
+  assert.equal(linked(50, 128), q.beds[3].fill);
+  q.beds[0].fill = "#777777";
+  assert.equal((await ink(q))(50, 58), "#777777");
+  b.joinTop = false;
+  assert.equal((await ink(q))(50, 58), b.fill);
+});

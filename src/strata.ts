@@ -47,15 +47,42 @@ export function strata(m: StrataMark) {
     p.marks.push({type: "group", clip: {path: {signal: JSON.stringify(outline)}}, marks: q.marks});
   }
   function bodiesAt(before: boolean) {
-    for (const {spec, faces, center, radius, first, last} of bodies) {
+    for (const {spec, faces, center, radius, first, last, source} of bodies) {
       if (!!spec.faulted !== before) continue;
       for (const {clip, outer, d, stroke: edges, offset, run} of faces) {
+        // Joined conduits share the pattern coordinate system of the overlying
+        // bed. Erase the contact underneath the neck, including its upper half.
+        const origin = {x: center.x + run, y: center.y + offset};
+        const linkedRadius = source
+          ? radius + Math.hypot(origin.x - source.origin.x, origin.y - source.origin.y)
+          : radius;
+        if (source)
+          clipped(outer, (target) =>
+            clipped(
+              d,
+              (q) => {
+                for (const edge of lines[first]) {
+                  const width = contacts[first].profile.strokeWidth ?? sw;
+                  if (width > 0)
+                    clipped(
+                      edge.clip,
+                      (k) => k.path(edge.d, width + 1, undefined, source.bed.fill ?? "white", "butt"),
+                      q,
+                    );
+                }
+              },
+              target,
+            ),
+          );
         clipped(outer, (target) =>
           clipped(
             clip,
             (q) => {
-              q.path(d, 0, spec.fill ?? "white");
-              if (spec.pattern) inkPattern(q, d, spec.pattern, {x: center.x + run, y: center.y + offset}, radius);
+              if (source) face(q, d, source, linkedRadius);
+              else {
+                q.path(d, 0, spec.fill ?? "white");
+                if (spec.pattern) inkPattern(q, d, spec.pattern, origin, radius);
+              }
               if (spec.strokeWidth !== 0) q.path(edges, spec.strokeWidth ?? sw, undefined, spec.stroke ?? stroke);
             },
             target,
@@ -66,7 +93,7 @@ export function strata(m: StrataMark) {
           clipped(
             d,
             (q) => {
-              if (first > 0) line(first, q);
+              if (first > 0 && !source) line(first, q);
               if (last + 1 < contacts.length - 1) line(last + 1, q);
             },
             target,

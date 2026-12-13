@@ -21951,6 +21951,9 @@
               "faulted": {
                 "type": "boolean"
               },
+              "joinTop": {
+                "type": "boolean"
+              },
               "fill": {
                 "type": "string",
                 "pattern": "\\S"
@@ -22132,6 +22135,16 @@
             },
             "endX": {
               "type": "number"
+            },
+            "startAt": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "endAt": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
             },
             "throw": {
               "type": "number"

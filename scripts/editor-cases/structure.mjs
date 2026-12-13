@@ -36,6 +36,22 @@ export default {
     assert.equal(a.last, "B4");
     assert.equal(a.sections.length, 3);
     await shot("dyke-drawn");
+    await drag(h("1번 암맥 위쪽 중심"), -5, -61);
+    assert.equal((await body()).first, "B1");
+    await drag(h("1번 암맥 위쪽 중심"), 5, 61);
+    assert.equal((await body()).first, "B2");
+    const join = async (v) => {
+      await page.getByText("윗층과 연결", {exact: true}).locator("..").getByText(v, {exact: true}).click();
+      await wait();
+    };
+    await join("On");
+    assert.equal((await body()).joinTop, true);
+    await button("윗층 색과 무늬 편집");
+    await button("화산암");
+    await shot("dyke-connected");
+    await pick("편집 대상", "intrusions:I1");
+    await join("Off");
+    assert.equal((await body()).pattern.kind, "chevron");
     await drag(h("1번 암맥 1번 단면 중심"), 35, 25);
     const moved = (await body()).sections[1];
     assert(moved.center > a.sections[1].center + 15);
@@ -78,6 +94,15 @@ export default {
     await edit("B", "암맥 B");
     assert.equal((await get()).intrusions[1].label.text, "암맥 B");
     await shot("dyke-reopened");
+    await fresh();
+    await open("지층 단면과 주상도", "2026-CSAT-earth1-Q20-F01");
+    await pick("편집 대상", "fault");
+    assert((await get()).fault.endAt < 1);
+    await drag(h("단층 아래쪽 끝"), -45, 0);
+    assert.equal((await get()).fault.endAt, undefined);
+    await drag(h("단층 아래쪽 끝"), 70, -31);
+    assert((await get()).fault.endAt < 1);
+    await shot("fault-edge");
   },
   async fault({page, wait, get, drag, h, shot, click, pick}) {
     const box = await page.locator(".drawing>svg").boundingBox();

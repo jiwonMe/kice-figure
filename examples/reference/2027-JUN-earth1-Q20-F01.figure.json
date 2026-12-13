@@ -1,0 +1,289 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 330, "height": 261},
+  "description": "2027-JUN-earth1-Q20-F01 · 두 부정합과 지층을 뚫고 이어진 화산암",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "strata",
+      "name": "단층과 화산암층, 관입암",
+      "x": 10.36,
+      "y": 34.24,
+      "width": 307.71,
+      "surface": {
+        "y": 0.0,
+        "endY": 1.69,
+        "points": [
+          {"x": 20.64, "y": 1.22},
+          {"x": 45.64, "y": 0.48},
+          {"x": 68.64, "y": 1.38},
+          {"x": 127.64, "y": 0.78},
+          {"x": 148.64, "y": 1.44},
+          {"x": 173.64, "y": 0.55},
+          {"x": 205.64, "y": 1.84},
+          {"x": 232.64, "y": 0.52},
+          {"x": 254.64, "y": 1.55},
+          {"x": 278.64, "y": 0.44}
+        ]
+      },
+      "beds": [
+        {
+          "title": "표층",
+          "bottom": {"y": 26.25, "amplitude": 1.75, "wavelength": 27.59, "phase": -6.04, "strokeWidth": 1.02},
+          "fill": "#ffffff",
+          "pattern": {"kind": "hatch", "spacing": 7.58, "size": 1.03, "angle": 0, "phase": 0.85},
+          "id": "B1"
+        },
+        {
+          "title": "화산암",
+          "bottom": {
+            "y": 52.02,
+            "endY": 52.64,
+            "points": [
+              {"x": 22.64, "y": 51.76},
+              {"x": 47.64, "y": 52.34},
+              {"x": 88.64, "y": 51.39},
+              {"x": 108.64, "y": 52.48},
+              {"x": 128.64, "y": 51.13},
+              {"x": 168.64, "y": 52.35},
+              {"x": 192.64, "y": 51.9},
+              {"x": 223.64, "y": 52.53},
+              {"x": 264.64, "y": 56.47},
+              {"x": 297.64, "y": 52.69}
+            ],
+            "strokeWidth": 0.97
+          },
+          "fill": "#e5e5e5",
+          "pattern": {
+            "kind": "chevron",
+            "spacing": 9.56,
+            "size": 1.04,
+            "angle": 0,
+            "pitch": 22.69,
+            "phase": 5.47,
+            "offset": 9.38,
+            "length": 7.73
+          },
+          "id": "B2"
+        },
+        {
+          "title": "회색 퇴적층",
+          "bottom": {"y": 78.88, "amplitude": 2.02, "wavelength": 28.12, "phase": -1.65, "strokeWidth": 1.05},
+          "fill": "#bebebe",
+          "id": "B3"
+        },
+        {
+          "title": "석회암",
+          "bottom": {"y": 111.2, "endY": 111.01, "amplitude": 2.23, "wavelength": 25.49, "phase": 0.37, "strokeWidth": 1.04},
+          "fill": "#ffffff",
+          "pattern": {"kind": "brick", "spacing": 10.43, "size": 1.04, "angle": 0, "pitch": 21.54, "phase": 1.72, "offset": -6.77},
+          "id": "B4"
+        },
+        {
+          "title": "사암",
+          "bottom": {
+            "y": 147.81,
+            "endY": 142.12,
+            "points": [
+              {"x": 37.64, "y": 144.56},
+              {"x": 88.64, "y": 137.9},
+              {"x": 134.64, "y": 131.74},
+              {"x": 181.64, "y": 125.52},
+              {"x": 231.64, "y": 124.06},
+              {"x": 270.64, "y": 131.06}
+            ],
+            "strokeWidth": 1.05
+          },
+          "fill": "#ffffff",
+          "pattern": {"kind": "dots", "spacing": 6.42, "size": 0.76, "angle": 0, "pitch": 12.62, "phase": 0.38, "offset": 1.82},
+          "id": "B5"
+        },
+        {
+          "title": "기반암",
+          "bottom": {"y": 214.88},
+          "fill": "#b1b1b1",
+          "pattern": {
+            "kind": "crosses",
+            "spacing": 10.36,
+            "size": 1.18,
+            "angle": 0,
+            "pitch": 21.64,
+            "phase": 3.15,
+            "offset": -4.84,
+            "length": 9.34
+          },
+          "label": {"text": "B", "dx": 12.5, "dy": -0.8, "fontSize": 26.8, "haloWidth": 5.2},
+          "id": "B6"
+        }
+      ],
+      "strokeWidth": 1.21,
+      "fontSize": 26.65,
+      "fault": {"first": "B5", "last": "B6", "startX": 172.64, "endX": 91.64, "throw": 11.2, "strokeWidth": 2.63},
+      "intrusions": [
+        {
+          "id": "I1",
+          "first": "B4",
+          "last": "B6",
+          "fill": "#ffffff",
+          "strokeWidth": 1.07,
+          "pattern": {
+            "kind": "crosses",
+            "spacing": 17.24,
+            "size": 1.19,
+            "angle": 0,
+            "pitch": 22.12,
+            "phase": 6.26,
+            "offset": -4.04,
+            "length": 10.65
+          },
+          "label": {"text": "A", "dx": -0.87, "dy": 12.3, "fontSize": 26.7, "haloWidth": 6.2},
+          "sections": [
+            {"at": 0, "center": 87.14, "width": 47},
+            {"at": 0.149, "center": 85.14, "width": 51},
+            {"at": 0.28, "center": 82.855, "width": 64.43},
+            {"at": 0.47, "center": 79.64, "width": 76},
+            {"at": 0.68, "center": 75.275, "width": 97.47},
+            {"at": 0.87, "center": 72.44, "width": 100.4},
+            {"at": 1, "center": 69.74, "width": 111.8}
+          ]
+        },
+        {
+          "id": "I2",
+          "first": "B3",
+          "last": "B6",
+          "fill": "#ffffff",
+          "strokeWidth": 1.07,
+          "label": {"text": "C", "dx": -0.06, "dy": 7.73, "fontSize": 26.7, "haloWidth": 5.7},
+          "sections": [
+            {"at": 0, "center": 228.695, "width": 45.89},
+            {"at": 0.077, "center": 228.985, "width": 29.43},
+            {"at": 0.267, "center": 230.49, "width": 34.3},
+            {"at": 0.466, "center": 239.655, "width": 42.43},
+            {"at": 0.61, "center": 238.21, "width": 45.54},
+            {"at": 0.747, "center": 237.565, "width": 55.03},
+            {"at": 0.901, "center": 243.465, "width": 62.99},
+            {"at": 1, "center": 241.785, "width": 69.85}
+          ],
+          "joinTop": true
+        }
+      ]
+    },
+    {
+      "type": "naturalSymbols",
+      "x": 0,
+      "y": 0,
+      "name": "지표의 나무",
+      "items": [
+        {
+          "id": "T1",
+          "kind": "broadleaf",
+          "x": 31,
+          "y": 25.5,
+          "height": 19,
+          "width": 15.39,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 41,
+          "variation": 0.52
+        },
+        {
+          "id": "T2",
+          "kind": "broadleaf",
+          "x": 56,
+          "y": 26.5,
+          "height": 15,
+          "width": 12.15,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 42,
+          "variation": 0.52
+        },
+        {
+          "id": "T3",
+          "kind": "shrub",
+          "x": 98,
+          "y": 31.5,
+          "height": 7,
+          "width": 5.67,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 43,
+          "variation": 0.52
+        },
+        {
+          "id": "T4",
+          "kind": "shrub",
+          "x": 119,
+          "y": 33.0,
+          "height": 4,
+          "width": 3.24,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 44,
+          "variation": 0.52
+        },
+        {
+          "id": "T5",
+          "kind": "broadleaf",
+          "x": 137,
+          "y": 28.0,
+          "height": 14,
+          "width": 11.34,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 45,
+          "variation": 0.52
+        },
+        {
+          "id": "T6",
+          "kind": "broadleaf",
+          "x": 158,
+          "y": 25.0,
+          "height": 20,
+          "width": 16.2,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 46,
+          "variation": 0.52
+        },
+        {
+          "id": "T7",
+          "kind": "broadleaf",
+          "x": 194,
+          "y": 22.0,
+          "height": 26,
+          "width": 21.06,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 47,
+          "variation": 0.52
+        },
+        {
+          "id": "T8",
+          "kind": "broadleaf",
+          "x": 262,
+          "y": 27.5,
+          "height": 15,
+          "width": 12.15,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 48,
+          "variation": 0.52
+        },
+        {
+          "id": "T9",
+          "kind": "broadleaf",
+          "x": 291.5,
+          "y": 23.5,
+          "height": 23,
+          "width": 18.63,
+          "fill": "#aeaeae",
+          "stroke": "#727272",
+          "seed": 49,
+          "variation": 0.52
+        }
+      ]
+    }
+  ]
+}

@@ -306,7 +306,11 @@ export function strataLayout(m: StrataMark) {
   const sides =
     "M0," + first.at(0) + "L0," + last.at(0) + "M" + width + "," + first.at(width) + "L" + width + "," + last.at(width);
   const lines = contacts.map((c, i) => fault?.edges(i) ?? [{d: c.d, offset: 0, clip: undefined}]);
-  const bodies = (m.intrusions ?? []).map((spec) => intrusionLayout(m, spec, contacts, fault));
+  const bodies = (m.intrusions ?? []).map((spec) => {
+    const body = intrusionLayout(m, spec, contacts, fault);
+    const source = spec.joinTop ? sections[body.first - 1] : undefined;
+    return {...body, source};
+  });
   if (new Set(bodies.map((v) => v.spec.id)).size !== bodies.length) throw Error("암맥 이름이 중복됩니다.");
   return {contacts, sections, pieces, bodies, outline, sides, fs, sw, width, fault, lines};
 }

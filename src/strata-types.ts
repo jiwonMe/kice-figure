@@ -44,6 +44,10 @@ export interface SectionFault {
   last: string;
   startX: number;
   endX: number;
+  /** At the left or right edge an endpoint may exit partway through its bed.
+   * Depths are measured from the roof of that first or last bed. */
+  startAt?: number;
+  endAt?: number;
   throw?: number;
   /** Translate horizontally as well to keep slip parallel to the fault plane. */
   along?: boolean;
@@ -68,6 +72,8 @@ export interface Intrusion {
   smooth?: boolean;
   /** Older intrusions follow the faulted interval and its vertical throw. */
   faulted?: boolean;
+  /** Continue the overlying unit down the conduit, with a single continuous fill. */
+  joinTop?: boolean;
   fill?: string;
   pattern?: InkPattern;
   stroke?: string;

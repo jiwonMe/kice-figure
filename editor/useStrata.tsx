@@ -232,6 +232,8 @@ export function useStrata({ doc, id, z, svg, enabled, focusPart, editPart, selec
           aria-label={intrusion ? '선택한 암맥 무늬' : '선택한 지층 무늬'}
           onClick={() => {
             finish()
+            const shared = bodyPart && scene?.bodies[bodyPart.i]?.source?.bed
+            if (shared) return select(id, (shared.pattern ? 'pattern:' : 'beds:') + shared.id)
             if (intrusion) return select(id, (intrusion.pattern ? 'texture:' : 'intrusions:') + intrusion.id)
             select(id, (bed.pattern ? 'pattern:' : 'beds:') + bed.id)
           }}

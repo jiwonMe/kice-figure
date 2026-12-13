@@ -795,9 +795,9 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'axisFoot':return label+'  '+formatSize(shape.value)
     case 'axisOrigin':return '원점을 끌어 그래프 이동'
     case 'intrusionEdge':return label+' · 당겨 한쪽만 조절 · Shift로 중심 유지'
-    case 'intrusionPin':return label+(shape.edge?' · 경계를 따라 이동':' · 휘기 · Shift 수평')
+    case 'intrusionPin':return label+(shape.edge?' · 다른 경계로 끌기 · Shift 높이 고정':' · 휘기 · Shift 수평')
     case 'faultLine':return '단층 · 좌우로 이동 · 선택하면 낙차와 양 끝을 바꿀 수 있습니다'
-    case 'faultPin':return label+' · 경계를 따라 이동 · Shift 수직'
+    case 'faultPin':return label+' · 경계나 측면으로 끌기 · Shift 수직'
     case 'faultShift':return '오른쪽 지층을 위아래로 이동 · Shift로 5씩'
     case 'bedLine':return label+' · 위아래로 이동 · 선택해 굴곡과 경사 편집'
     case 'bedEnd':return label+' · 세로로 끌어 경사 조절'

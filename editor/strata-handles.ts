@@ -184,7 +184,7 @@ export function strataHandles(m: StrataMark, base: Path) {
         visual: { kind: 'contourPath', d, clip, outer, ...anchor, filled: true },
       })
     if (spec.label) labels.push(offsetGrip(spec.label, anchor, fs, [...p, 'label'], focus, name + ' 표기'))
-    if (spec.pattern)
+    if (spec.pattern && !body.source)
       paint.push(...patternHandles(spec.pattern, [...p, 'pattern'], center, radius, 'texture:' + spec.id, name))
     for (const [j, q] of spec.sections.entries()) {
       const local = at(q.at),
@@ -215,7 +215,7 @@ export function strataHandles(m: StrataMark, base: Path) {
         focus: part,
         showFor,
         label: title + ' 중심',
-        cursor: head || tail ? 'ew-resize' : 'move',
+        cursor: (head || tail) && spec.faulted ? 'ew-resize' : 'move',
         visual: { kind: 'intrusionPin', width: q.width, edge: head || tail },
         drag: stationDrag(0),
       })
@@ -263,9 +263,9 @@ export function strataHandles(m: StrataMark, base: Path) {
         focus,
         showFor,
         label: top ? '단층 위쪽 끝' : '단층 아래쪽 끝',
-        cursor: 'ew-resize',
+        cursor: 'move',
         visual: { kind: 'faultPin', top, value: anchor.x },
-        drag: (x, _, shift) => [[base, slideFault(m, x, side, shift)]],
+        drag: (x, y, shift) => [[base, slideFault(m, x, side, shift, y)]],
       })
     }
     const dx = Math.max(4, Math.min(width - center.x - fs * 0.3, fs * 1.9)),

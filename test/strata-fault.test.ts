@@ -64,3 +64,32 @@ test("the range survives splits, merges and deleting a host bed", () => {
   assert.equal(trimmed.fault!.first, "B1");
   assert.throws(() => strataLayout({...merged, fault: {...merged.fault!, last: "B1"}}), /순서/);
 });
+
+test("fault handles switch beds and can leave through either side inside a bed", async () => {
+  for (const x of [0, 200]) {
+    const placed = placeFault(section(), {x: 135, y: 42}, {x, y: 146})!;
+    assert.equal(placed.fault.end.y, 146);
+    assert.equal(placed.next.fault.last, "B4");
+    assert.equal(placed.next.fault.endAt, 0.65);
+    const clipped = slideFault(placed.next, 0, "endX", false, -45);
+    assert.equal(clipped.fault!.last, "B3");
+    assert.equal(strataLayout(clipped).fault!.end.y, 101);
+    const reattached = slideFault(clipped, 80 - x, "endX", false, -20);
+    assert.equal(reattached.fault!.last, "B2");
+    assert.equal(reattached.fault!.endAt, undefined);
+    const m = {...clipped, fault: {...clipped.fault!, throw: 13}};
+    const svg = await renderSVG(compileFigure({figureVersion: 1, page: {width: 204, height: 164}, marks: [m]}));
+    const pixels = new Resvg(svg).render().pixels;
+    // Sample the fills away from the painted fault itself, which passes through (183, 85).
+    for (const u of [17, 194])
+      for (const v of [17, 54, 69, 85, 102, 114, 137]) {
+        const scene = strataLayout(m),
+          index = bedAt(scene.contacts, scene.fault, {x: u, y: v});
+        const k = (204 * (v + 2) + u + 2) * 4;
+        assert.equal("#" + pixels.subarray(k, k + 3).toString("hex"), m.beds[index].fill);
+      }
+    const top = placeFault(placed.next, {x, y: 26}, {x: 100, y: 120})!;
+    assert.equal(top.fault.start.y, 26);
+    assert.equal(top.next.fault.endAt, undefined);
+  }
+});
