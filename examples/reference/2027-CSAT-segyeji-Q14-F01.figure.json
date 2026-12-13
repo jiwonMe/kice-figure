@@ -1,0 +1,165 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 527},
+  "description": "2027-CSAT-segyeji-Q14-F01 · 곡물 순 수출국과 순 수입국의 수도 연결 · 원본에서 지점과 도곽을 판독하여 경위도로 환산했다. Natural Earth의 현대 해안선을 사용한 개략도이다. 수도는 Natural Earth 도시 좌표로 표시했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 6.5},
+          "y": {"value": 5.5},
+          "width": {"value": 765.0},
+          "height": {"value": 515.0},
+          "stroke": {"value": "#0a0a0a"},
+          "strokeWidth": {"value": 0.99},
+          "fill": {"value": "transparent"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "○ (가)~(다) 모두 출발 국가는 곡물 순",
+      "encode": {
+        "update": {
+          "x": {"value": 31.8},
+          "y": {"value": 32.0},
+          "text": {"value": "○ (가)~(다) 모두 출발 국가는 곡물 순 수출국, 도착 국가는 곡물 순 수입국이다."},
+          "fontSize": {"value": 20.9},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "○ 출발 국가 중 쌀 수출량이 가장 많은 국",
+      "encode": {
+        "update": {
+          "x": {"value": 31.8},
+          "y": {"value": 63.4},
+          "text": {"value": "○ 출발 국가 중 쌀 수출량이 가장 많은 국가는 (나)의 출발 국가이다."},
+          "fontSize": {"value": 22},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "○ 도착 국가 중 양 사육 두수가 돼지 사육",
+      "encode": {
+        "update": {
+          "x": {"value": 31.8},
+          "y": {"value": 94.8},
+          "text": {"value": "○ 도착 국가 중 양 사육 두수가 돼지 사육 두수보다 많은 국가는 (나)의 도착"},
+          "fontSize": {"value": 22.15},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "국가이다.",
+      "encode": {
+        "update": {
+          "x": {"value": 53.4},
+          "y": {"value": 124.4},
+          "text": {"value": "국가이다."},
+          "fontSize": {"value": 21.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "국가별 곡물 교역과 수도 위치",
+      "x": 40,
+      "y": 147.9,
+      "width": 698.6,
+      "height": 355.3,
+      "projection": "miller",
+      "centralMeridian": 149.29567,
+      "scale": 1.963155,
+      "equator": 218.5833,
+      "stretchY": 1.06526,
+      "fontSize": 24,
+      "strokeWidth": 0.87,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {"lon": 2.353, "lat": 48.8581, "label": "", "radius": 4.23},
+        {"lon": 31.248, "lat": 30.0519, "label": "", "radius": 4.23},
+        {"lon": 116.3942, "lat": 39.9017, "label": "", "radius": 4.23},
+        {"lon": 149.129, "lat": -35.283, "label": "", "radius": 4.23},
+        {"lon": -99.1329, "lat": 19.4444, "label": "", "radius": 4.23},
+        {"lon": -77.0114, "lat": 38.9015, "label": "", "radius": 4.23}
+      ],
+      "millerFactor": 0.80394,
+      "routes": [
+        {"from": 0, "to": 1, "mode": "straight", "strokeWidth": 1.0},
+        {"from": 2, "to": 3, "mode": "straight", "strokeWidth": 1.0},
+        {"from": 4, "to": 5, "mode": "straight", "strokeWidth": 1.0}
+      ],
+      "seam": "atlantic",
+      "equatorLabel": true,
+      "detail": 0.28,
+      "islandMinArea": 0.45
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 450.4},
+          "y": {"value": 419.5},
+          "width": {"value": 288.1},
+          "height": {"value": 83.80000000000001},
+          "stroke": {"value": "#121212"},
+          "strokeWidth": {"value": 0.92},
+          "fill": {"value": "#ffffff"}
+        }
+      }
+    },
+    {
+      "type": "flowDiagram",
+      "name": "범례 · 출발과 도착",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "out",
+          "x": 520.9,
+          "y": 430.6,
+          "width": 8.26,
+          "height": 8.26,
+          "shape": "ellipse",
+          "fill": "black",
+          "strokeWidth": 0.45,
+          "caption": {"text": "출발 국가의 수도\n또는\n도착 국가의 수도", "dy": 38.5}
+        },
+        {
+          "id": "in",
+          "x": 668.6,
+          "y": 430.6,
+          "width": 8.26,
+          "height": 8.26,
+          "shape": "ellipse",
+          "fill": "black",
+          "strokeWidth": 0.45,
+          "caption": {"text": "출발 국가의 수도\n또는\n도착 국가의 수도", "dy": 38.5}
+        }
+      ],
+      "links": [{"id": "out-in", "to": "in", "from": "out", "strokeWidth": 1.13, "arrow": "none"}],
+      "fontSize": 17.6,
+      "strokeWidth": 1.02
+    }
+  ]
+}

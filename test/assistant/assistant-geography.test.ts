@@ -22,6 +22,13 @@ function inserted(task: string) {
   const step = lines.find((l) => l.startsWith(geography.type + " → "))!;
   return applyResult(blank, parseResult(step.split(" → ")[1]), {}, new Map(), create).doc.marks![0];
 }
+test("the ready-to-apply route suggestion uses native line style and direction", () => {
+  const m = inserted(
+    "서울에서 도쿄를 거쳐 오사카로 가는 경로를 점선 직선으로 잇고 도착 화살표를 넣어 줘",
+  ) as WorldMapMark;
+  assert.deepEqual(m.routes?.[1], {from: 1, to: 2, mode: "straight", dash: [5, 3], arrow: "end"});
+  assert.doesNotThrow(() => worldMap(m));
+});
 test("geography suggestions compile in the same order as the prompt and respect the chosen administrative level", () => {
   const m = inserted("충청권 시군 지도에 청주시, 대전, 충주를 (가)부터 표시해 줘") as KoreaMapMark;
   assert.equal(m.type, "koreaMap");

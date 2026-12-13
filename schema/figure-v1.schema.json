@@ -75687,13 +75687,43 @@
                 "type": "integer",
                 "minimum": 0
               },
+              "stroke": {
+                "type": "string",
+                "pattern": "\\S"
+              },
               "strokeWidth": {
                 "type": "number",
                 "exclusiveMinimum": 0
               },
-              "stroke": {
-                "type": "string",
-                "pattern": "\\S"
+              "dash": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "minItems": 1,
+                "maxItems": 16
+              },
+              "mode": {
+                "enum": [
+                  "greatCircle",
+                  "straight",
+                  "curve"
+                ]
+              },
+              "bend": {
+                "type": "number"
+              },
+              "arrow": {
+                "enum": [
+                  "start",
+                  "end",
+                  "both"
+                ]
+              },
+              "headSize": {
+                "type": "number",
+                "exclusiveMinimum": 0
               }
             },
             "required": [

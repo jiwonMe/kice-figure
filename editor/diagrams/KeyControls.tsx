@@ -80,12 +80,12 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
               0,
               20,
             )}
-          {['line', 'swatch', 'square', 'star', 'triangle', 'circle', 'diamond'].includes(e.symbol) &&
+          {['line', 'arrow', 'swatch', 'square', 'star', 'triangle', 'circle', 'diamond'].includes(e.symbol) &&
             text([...p, 'stroke'], '선 색', 'black')}
           {['dot', 'swatch', 'star', 'triangle', 'square', 'diamond', 'circle', 'into', 'out'].includes(
             e.symbol,
           ) && text([...p, 'fill'], '채움색', e.symbol === 'dot' ? 'black' : 'white')}
-          {['line', 'swatch', 'star', 'circle', 'triangle', 'square', 'diamond'].includes(e.symbol) && (
+          {['line', 'arrow', 'swatch', 'star', 'circle', 'triangle', 'square', 'diamond'].includes(e.symbol) && (
             <Toggle
               label="점선"
               checked={!!e.dash}

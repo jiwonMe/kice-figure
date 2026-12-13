@@ -1,12 +1,14 @@
 import {type MapObject} from "./map-places.js";
 import {groundPoint, mapRound, moveMap, roundDistance, type MapPoint} from "./map-edit.js";
 import {nudgeLabels, pinIndex, type MapBox} from "./map-labels.js";
+import {routeGrip} from "./world-routes.js";
 import {mapProjection} from "./world-map.js";
 import {koreaLayout} from "./korea-map.js";
 export type MapPart =
   | "region"
   | "pan"
   | "label"
+  | "bend"
   | "point"
   | "rx"
   | "ry"
@@ -39,7 +41,7 @@ export function dragMap(
   const {id, part} = hit;
   let dx = b.x - a.x,
     dy = b.y - a.y;
-  if (shift && !["corner", "rotate", "rx", "ry"].includes(part)) {
+  if (shift && !["corner", "rotate", "rx", "ry", "bend"].includes(part)) {
     if (Math.abs(dx) > Math.abs(dy)) dy = 0;
     else dx = 0;
   }
@@ -67,6 +69,23 @@ export function dragMap(
     return m;
   }
   if (!m.pins) return m;
+  if (part === "bend" && m.routes) {
+    const index = Number(id),
+      route = m.routes[index];
+    const grip = route && routeGrip(m, route);
+    if (!grip) return m;
+    const delta = grip.bend + dx * grip.normal.x + dy * grip.normal.y;
+    const bend = shift ? Math.round(delta / 5) * 5 : mapRound(delta);
+    const straight = alt || Math.abs(bend) < 0.35;
+    return {
+      ...m,
+      routes: m.routes.with(index, {
+        ...route,
+        mode: straight ? "straight" : "curve",
+        bend: straight ? undefined : bend,
+      }),
+    };
+  }
   const old = m.pins[pinIndex(id)];
   if (!old) return m;
   const project = mapProjection(m);

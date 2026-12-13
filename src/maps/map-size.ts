@@ -80,7 +80,12 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
         if (pin.strokeWidth != null) pin.strokeWidth = px(pin.strokeWidth);
       }
     }
-    for (const line of m.routes ?? []) line.strokeWidth = px(line.strokeWidth ?? 1.5);
+    for (const line of m.routes ?? []) {
+      line.strokeWidth = px(line.strokeWidth ?? 1.5);
+      if (line.dash) line.dash = line.dash.map(px);
+      if (line.bend != null) line.bend = px(line.bend);
+      if (line.headSize != null || line.arrow) line.headSize = px(line.headSize ?? 8);
+    }
   }
   return m;
 }

@@ -6,6 +6,7 @@ import { worldMap } from '../../src/maps/world-map'
 import { fontOf, mapRound, moveMap, type MapPoint } from '../../src/maps/map-edit'
 import { dragMap, inBox, marquee, type MapPart, type MapTarget } from '../../src/maps/map-drag'
 import { coarse, paint, type MapMark } from './map-preview'
+import { RouteGrips } from './RouteControls'
 import { Areas, Markers, MapFurniture, InlineLabel } from './MapOverlay'
 import { Context, Tools, ZoomTools } from './MapTools'
 import { modifier, union, type Studio } from './useMapStudio'
@@ -211,7 +212,10 @@ export function MapCanvas({ s }: { s: Studio }) {
       })
     } else if (g.action === 'place') s.addPoint(at)
     else if (part === 'region' || part === 'label' || part === 'point') s.pick(id, modifier(e))
-    else if (part === 'background' && !g.add) s.select([])
+    else if (part === 'bend' && m.type === 'worldMap') {
+      const route = m.routes?.[Number(id)]
+      if (route) s.select(['pin:' + route.from, 'pin:' + route.to])
+    } else if (part === 'background' && !g.add) s.select([])
   }
   function context(e: MouseEvent) {
     if (print || (e.ctrlKey && e.button === 0)) {
@@ -270,6 +274,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 {scope && (
                   <>
                     <Areas s={s} />
+                    {m.type === 'worldMap' && tool === 'select' && <RouteGrips m={m} u={1 / zf} />}
                     <Markers s={s} items={s.items} u={1 / zf} />
                     <MapFurniture m={m} u={1 / zf} />
                   </>

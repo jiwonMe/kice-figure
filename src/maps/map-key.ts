@@ -95,7 +95,16 @@ function samples(m: MapObject, unit: number) {
       }
     }
     for (const row of m.routes ?? [])
-      add({symbol: "line", size: 24 * unit, strokeWidth: row.strokeWidth ?? 1.5, stroke: row.stroke ?? ink}, "경로");
+      add(
+        {
+          symbol: row.arrow ? "arrow" : "line",
+          size: 24 * unit,
+          strokeWidth: row.strokeWidth ?? 1.5,
+          stroke: row.stroke ?? ink,
+          ...(row.dash && {dash: [...row.dash]}),
+        },
+        "경로",
+      );
   }
   return rows;
 }

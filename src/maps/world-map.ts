@@ -1,4 +1,5 @@
 import {geoArea, geoBounds, geoPath} from "d3-geo";
+import {routeMarks} from "./world-routes.js";
 import {pinMarks} from "./world-symbols.js";
 import {mapPath} from "./map-path.js";
 import {MapPatterns} from "./map-patterns.js";
@@ -213,30 +214,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology): GroupMa
     line(0, equator, 7, equator);
     label(17, equator, "0°", size * 0.75);
   }
-  for (const route of m.routes ?? []) {
-    const a = m.pins?.[route.from],
-      b = m.pins?.[route.to];
-    if (!a || !b || route.from === route.to) throw new TypeError("worldMap.routes needs two distinct pin indices");
-    const d = geoPath(projection.precision(0.1)).digits(2)({
-      type: "LineString",
-      coordinates: [
-        [a.lon, a.lat],
-        [b.lon, b.lat],
-      ],
-    });
-    if (d)
-      marks.push({
-        type: "path",
-        encode: {
-          update: {
-            path: val(d),
-            fill: val("transparent"),
-            stroke: val(route.stroke ?? ink),
-            strokeWidth: val(route.strokeWidth ?? 1.5),
-          },
-        },
-      });
-  }
+  for (const route of m.routes ?? []) marks.push(...routeMarks(m, projection, route));
   for (const pin of m.pins ?? []) {
     if (!onGlobe(m, pin.lon, pin.lat)) continue;
     const [x, y] = projection([pin.lon, pin.lat])!;

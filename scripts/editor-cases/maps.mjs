@@ -43,6 +43,35 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
+  async mapRoute({page, wait, drag, h, shot, get}) {
+    await startMap(page, "세계 지도");
+    await choose(page, "경로 그리기");
+    const b = await studio(page).locator(".ms-sheet").boundingBox();
+    for (const x of [0.35, 0.71]) await page.mouse.click(b.x + b.width * x, b.y + b.height * 0.53);
+    await page.keyboard.press("Escape");
+    await wait(380);
+    const handle = studio(page).locator('[data-ms="bend"] circle').first();
+    await drag(handle, 0, -45);
+    await wait();
+    assert.equal(await input(page, "경로 1 모양").inputValue(), "curve");
+    await input(page, "경로 1 화살표").selectOption("end");
+    await input(page, "경로 1 점선").check();
+    await studio(page).locator('button[title="경로 1 방향 바꾸기"]').click();
+    await wait(350);
+    await shot("map-route-bend");
+    await result(page);
+    const r = (await get()).routes[0];
+    assert.equal(r.from, 1);
+    assert.equal(r.arrow, "end");
+    assert.equal(r.mode, "curve");
+    assert.ok(r.bend > 0);
+    assert.deepEqual(r.dash, [5, 3]);
+    await page.keyboard.down("Alt");
+    await drag(h("경로 1 휨"), 0, 17);
+    await page.keyboard.up("Alt");
+    assert.equal((await get()).routes[0].mode, "straight");
+    await shot("map-route-grip");
+  },
   async mapAtlantic({page, wait, get, shot}) {
     await startMap(page, "세계 지도");
     await input(page, "세계 지도 범위").selectOption({label: "세계 · 대륙 이어 보기"});

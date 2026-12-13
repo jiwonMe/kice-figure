@@ -1,7 +1,8 @@
 import { composeKorea, recomposeKorea } from '../../src/maps/map-compose'
-import { ChevronDown, MapPinned, RotateCcw, Route, Ruler, X } from 'lucide-react'
+import { ChevronDown, MapPinned, RotateCcw, Ruler } from 'lucide-react'
 import { koreaLayout, type KoreaInset, type KoreaMapMark } from '../../src/maps/korea-map'
 import { type WorldMapMark } from '../../src/maps/world-map'
+import { RouteControls } from './RouteControls'
 import { WorldLayers } from './WorldLayers'
 import { radial } from '../../src/maps/world-projection'
 import { defaultBar, resetWorld, fontOf, mapRound } from '../../src/maps/map-edit'
@@ -268,37 +269,7 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
           />
         )}
       </details>
-      {!!m.routes?.length && (
-        <details className="ms-detail" open>
-          <summary>
-            <Route />
-            경로 {m.routes.length}개
-          </summary>
-          {m.routes.map((route, i) => (
-            <div key={i} className="ms-row">
-              <Swatch
-                label={'경로 ' + (i + 1) + ' 색'}
-                color={route.stroke ?? m.stroke ?? '#111111'}
-                change={(stroke) => change({ routes: m.routes!.with(i, { ...route, stroke }) }, 'line' + i)}
-              />
-              <span>
-                {m.pins?.[route.from]?.label || route.from + 1} → {m.pins?.[route.to]?.label || route.to + 1}
-              </span>
-              <Measure
-                name="굵기"
-                value={route.strokeWidth ?? 1.5}
-                onChange={(strokeWidth, k) => change({ routes: m.routes!.with(i, { ...route, strokeWidth }) }, k)}
-              />
-              <button
-                title={'경로 ' + (i + 1) + ' 삭제'}
-                onClick={() => change({ routes: m.routes!.filter((_, j) => j !== i) })}
-              >
-                <X />
-              </button>
-            </div>
-          ))}
-        </details>
-      )}
+      <RouteControls s={s} m={m} />
     </>
   )
 }

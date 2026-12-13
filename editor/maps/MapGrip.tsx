@@ -44,6 +44,15 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
         </>
       )
     }
+    case 'bend':
+      return (
+        <g transform={turn}>
+          <circle className="handle-target" r={11} />
+          <path className="part-line" d="M-11 5Q0 -5 11 5" />
+          <path className="part-line part-detail" d="M-3 -7L0 -10L3 -7 M-3 7L0 10L3 7" />
+          <NodeGrip r={3.5} />
+        </g>
+      )
     case 'point': {
       const d = h ? 5 : Math.max(4, w + 2)
       return (

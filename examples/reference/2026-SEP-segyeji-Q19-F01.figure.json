@@ -1,0 +1,350 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 703},
+  "description": "2026-SEP-segyeji-Q19-F01 · 북반구·남반구의 겨울과 출발지·도착지 기후 비교 · 원본에서 지점과 도곽을 판독하여 경위도로 환산했다. Natural Earth의 현대 해안선을 사용한 개략도이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 6.4},
+          "y": {"value": 5.4},
+          "width": {"value": 765.1},
+          "height": {"value": 693.0},
+          "stroke": {"value": "#0a0a0a"},
+          "strokeWidth": {"value": 1.1},
+          "fill": {"value": "transparent"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "교사 :",
+      "encode": {
+        "update": {
+          "x": {"value": 28},
+          "y": {"value": 42.5},
+          "text": {"value": "교사 :"},
+          "fontSize": {"value": 23.8},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "지도에 표시된 네 경로에 대해 설명해 볼까요",
+      "encode": {
+        "update": {
+          "x": {"value": 95},
+          "y": {"value": 42.5},
+          "text": {"value": "지도에 표시된 네 경로에 대해 설명해 볼까요? 단, 북반구 겨울은"},
+          "fontSize": {"value": 23.7},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "12~2월, 남반구 겨울은 6~8월로 고려하",
+      "encode": {
+        "update": {
+          "x": {"value": 95},
+          "y": {"value": 74.8},
+          "text": {"value": "12~2월, 남반구 겨울은 6~8월로 고려하여 설명하면 됩니다."},
+          "fontSize": {"value": 23.7},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "네 경로의 출발지와 도착지",
+      "x": 35.1,
+      "y": 106.3,
+      "width": 709.3,
+      "height": 362.1,
+      "projection": "miller",
+      "centralMeridian": 153.04473,
+      "scale": 1.950122,
+      "equator": 219.1941,
+      "stretchY": 1.065661,
+      "fontSize": 24.3,
+      "strokeWidth": 0.94,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {
+          "label": "",
+          "dx": 0.0,
+          "dy": 0.0,
+          "radius": 4.83,
+          "symbol": "ring",
+          "strokeWidth": 1.87,
+          "lon": 30.51396,
+          "lat": 50.53069
+        },
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.4, "lon": 103.74013, "lat": 52.27056},
+        {
+          "label": "",
+          "dx": 0.0,
+          "dy": 0.0,
+          "radius": 4.83,
+          "symbol": "ring",
+          "strokeWidth": 1.87,
+          "lon": -84.16811,
+          "lat": 33.49503
+        },
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.4, "lon": -156.47126, "lat": 71.35647},
+        {
+          "label": "",
+          "dx": 0.0,
+          "dy": 0.0,
+          "radius": 4.83,
+          "symbol": "ring",
+          "strokeWidth": 1.87,
+          "lon": 115.84194,
+          "lat": -32.16248
+        },
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.4, "lon": 18.05321, "lat": -22.43521},
+        {
+          "label": "",
+          "dx": 0.0,
+          "dy": 0.0,
+          "radius": 4.83,
+          "symbol": "ring",
+          "strokeWidth": 1.87,
+          "lon": -67.91272,
+          "lat": -54.91908
+        },
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.4, "lon": -56.16986, "lat": -34.91035}
+      ],
+      "millerFactor": 0.80064,
+      "routes": [
+        {"mode": "straight", "arrow": "end", "to": 1, "strokeWidth": 1.09, "headSize": 10.5, "from": 0},
+        {"mode": "straight", "arrow": "end", "to": 3, "strokeWidth": 1.09, "headSize": 10.5, "from": 2},
+        {"mode": "straight", "arrow": "end", "to": 5, "strokeWidth": 1.09, "headSize": 10.5, "from": 4},
+        {"mode": "straight", "arrow": "end", "to": 7, "strokeWidth": 1.09, "headSize": 10.5, "from": 6}
+      ],
+      "seam": "atlantic",
+      "detail": 0.45,
+      "islandMinArea": 0.88,
+      "equatorLabel": true
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 470},
+          "y": {"value": 414.6},
+          "width": {"value": 127.79999999999995},
+          "height": {"value": 43.099999999999966},
+          "stroke": {"value": "#181818"},
+          "strokeWidth": {"value": 0.91},
+          "fill": {"value": "#ffffff"}
+        }
+      }
+    },
+    {
+      "type": "flowDiagram",
+      "name": "범례 · 출발과 도착",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "id": "out",
+          "x": 500.2,
+          "y": 426,
+          "width": 9.8,
+          "height": 9.8,
+          "shape": "ellipse",
+          "fill": "white",
+          "strokeWidth": 1.9,
+          "caption": {"text": "출발지", "dy": 18.4}
+        },
+        {
+          "id": "in",
+          "x": 567.5,
+          "y": 426,
+          "width": 9.8,
+          "height": 9.8,
+          "shape": "ellipse",
+          "fill": "black",
+          "strokeWidth": 0.45,
+          "caption": {"text": "도착지", "dy": 18.4}
+        }
+      ],
+      "links": [
+        {
+          "id": "out-in",
+          "to": "in",
+          "from": "out",
+          "strokeWidth": 1.13,
+          "headSize": 11.2,
+          "headWidth": 6.6,
+          "headShape": "notched",
+          "endGap": 1
+        }
+      ],
+      "fontSize": 17.7,
+      "strokeWidth": 1.02
+    },
+    {
+      "type": "text",
+      "name": "갑 :",
+      "encode": {
+        "update": {
+          "x": {"value": 28},
+          "y": {"value": 499.3},
+          "text": {"value": "갑 :"},
+          "fontSize": {"value": 23.4},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(가)~(라) 경로 중 출발지에 비해 도착지",
+      "encode": {
+        "update": {
+          "x": {"value": 74},
+          "y": {"value": 499.3},
+          "text": {"value": "(가)~(라) 경로 중 출발지에 비해 도착지의 7월 평균 밤 길이가 가장"},
+          "fontSize": {"value": 23.4},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "많이 짧아지는 경로는 (나)입니다.",
+      "encode": {
+        "update": {
+          "x": {"value": 74},
+          "y": {"value": 533.0},
+          "text": {"value": "많이 짧아지는 경로는 (나)입니다."},
+          "fontSize": {"value": 23.4},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "을 :",
+      "encode": {
+        "update": {
+          "x": {"value": 28},
+          "y": {"value": 566.4},
+          "text": {"value": "을 :"},
+          "fontSize": {"value": 23.4},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(가), (나), (다) 경로의 출발지는 도",
+      "encode": {
+        "update": {
+          "x": {"value": 74},
+          "y": {"value": 566.4},
+          "text": {"value": "(가), (나), (다) 경로의 출발지는 도착지보다 겨울 강수량이 많습니다."},
+          "fontSize": {"value": 22.8},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "병 :",
+      "encode": {
+        "update": {
+          "x": {"value": 28},
+          "y": {"value": 601.8},
+          "text": {"value": "병 :"},
+          "fontSize": {"value": 23.4},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(나), (다), (라) 경로의 출발지 또는",
+      "encode": {
+        "update": {
+          "x": {"value": 74},
+          "y": {"value": 601.8},
+          "text": {"value": "(나), (다), (라) 경로의 출발지 또는 도착지는 쾨펜의 기후 구분을"},
+          "fontSize": {"value": 23.9},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "기준으로 연중 습윤한 기후(f) 특성이 나타",
+      "encode": {
+        "update": {
+          "x": {"value": 74},
+          "y": {"value": 635.5},
+          "text": {"value": "기준으로 연중 습윤한 기후(f) 특성이 나타납니다."},
+          "fontSize": {"value": 23.9},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "교사 :",
+      "encode": {
+        "update": {
+          "x": {"value": 28},
+          "y": {"value": 667.9},
+          "text": {"value": "교사 :"},
+          "fontSize": {"value": 23.4},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "모두 옳게 설명했습니다.",
+      "encode": {
+        "update": {
+          "x": {"value": 95},
+          "y": {"value": 667.9},
+          "text": {"value": "모두 옳게 설명했습니다."},
+          "fontSize": {"value": 23.7},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

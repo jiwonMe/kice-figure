@@ -57,7 +57,7 @@ export function symbolLegend(m: SymbolLegendMark) {
         path(polyline(at(-1, 0), at(1, 0)));
         break;
       case "arrow":
-        p.arrow(at(-1, 0), at(1, 0), sw, r * 0.76, r * 0.55);
+        p.arrow(at(-1, 0), at(1, 0), sw, r * 0.76, r * 0.55, false, e.stroke, e.dash);
         break;
       case "clockwise":
       case "counterclockwise": {

@@ -15,6 +15,16 @@ export interface MapLineStyle {
   strokeWidth?: number;
   dash?: number[];
 }
+export interface MapRoute extends MapLineStyle {
+  from: number;
+  to: number;
+  /** Geodesic by default. Straight and quadratic curves are drawn on the projected sheet. */
+  mode?: "greatCircle" | "straight" | "curve";
+  /** Signed displacement of the curve midpoint normal to the chord, in paper units. */
+  bend?: number;
+  arrow?: "start" | "end" | "both";
+  headSize?: number;
+}
 export interface MapGrid extends MapLineStyle {
   /** Intervals in degrees. Zero hides the respective family. */
   longitude?: number;
@@ -74,7 +84,7 @@ export interface WorldMapMark {
   detail?: number;
   islandMinArea?: number;
   parallel?: number;
-  routes?: {from: number; to: number; strokeWidth?: number; stroke?: string}[];
+  routes?: MapRoute[];
   centralMeridian: number;
   /** Local y of the equator; scale is pixels per degree of longitude. */
   equator: number;

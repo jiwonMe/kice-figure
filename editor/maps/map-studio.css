@@ -642,6 +642,33 @@
   padding-right: 7px;
   font-size: 12px;
 }
+.ms-route {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid #ffffff1c;
+}
+.map-studio .ms-route-title {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.map-studio .ms-route select {
+  min-width: 0;
+  flex: 1;
+}
+.ms-bend {
+  cursor: move;
+}
+.ms-bend:hover > g circle {
+  fill: var(--ms-blue);
+  stroke: white;
+}
 .ms-palette {
   display: flex;
   align-items: center;

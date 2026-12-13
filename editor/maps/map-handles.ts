@@ -1,6 +1,7 @@
 import { koreaPaths, koreaLayout } from '../../src/maps/korea-map'
 import { insetTitle } from '../../src/maps/korea-geography'
-import { worldPaths } from '../../src/maps/world-map'
+import { routeGrip } from '../../src/maps/world-routes'
+import { mapProjection, worldPaths } from '../../src/maps/world-map'
 import { labelBox, scaleBox, legendBox, mapItems, pinIndex, type MapBox } from '../../src/maps/map-labels'
 import { rowsOf, type MapPoint } from '../../src/maps/map-edit'
 import { dragMap, type MapPart } from '../../src/maps/map-drag'
@@ -109,6 +110,22 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         {},
         'nwse-resize',
       )
+    }
+  }
+  if (m.type === 'worldMap' && m.routes?.length) {
+    const project = mapProjection(m)
+    for (const [i, r] of m.routes.entries()) {
+      const g = routeGrip(m, r, project)
+      if (g && g.length * z >= 28)
+        grip(
+          'bend',
+          String(i),
+          g.mid,
+          '경로 ' + (i + 1) + ' 휨',
+          '경로 가운데를 끌어 휘기 · Shift 5씩 · Alt 직선',
+          r.mode === 'curve' ? f(g.bend) : r.mode === 'straight' ? '직선' : '대권 경로',
+          { angle: g.angle },
+        )
     }
   }
   const rows = rowsOf(m)

@@ -1,0 +1,215 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 358},
+  "description": "2025-JUN-segyeji-Q19-F01 · 아프리카 네 국가와 수도·생산물에 관한 설명 · 원본에서 지점과 도곽을 판독하여 경위도로 환산했다. Natural Earth의 현대 해안선을 사용한 개략도이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {"value": 6.3},
+          "y": {"value": 5.6},
+          "width": {"value": 765.2},
+          "height": {"value": 347.79999999999995},
+          "stroke": {"value": "#0a0a0a"},
+          "strokeWidth": {"value": 1.04},
+          "fill": {"value": "transparent"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "에티오피아·나이지리아와 주변국",
+      "x": 492.5,
+      "y": 33.3,
+      "width": 254.7,
+      "height": 285.6,
+      "projection": "miller",
+      "centralMeridian": 18.06913,
+      "scale": 3.50654,
+      "equator": 144.7044,
+      "stretchY": 1.006355,
+      "fontSize": 20,
+      "strokeWidth": 0.78,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "countries": [
+        {"id": "231", "fill": "#b2b2b2"},
+        {"id": "566", "fill": "#b2b2b2"},
+        {"id": "728", "fill": "#b2b2b2"},
+        {"id": "710", "fill": "#b2b2b2"}
+      ],
+      "millerFactor": 0.7989,
+      "detail": 0.24,
+      "islandMinArea": 0.36,
+      "borders": true
+    },
+    {
+      "type": "text",
+      "name": "(가)",
+      "encode": {
+        "update": {
+          "x": {"value": 29},
+          "y": {"value": 41.3},
+          "text": {"value": "(가)"},
+          "fontSize": {"value": 23.3},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "아프리카의 산악 지역인 아비시니아",
+      "encode": {
+        "update": {
+          "x": {"value": 80.5},
+          "y": {"value": 40.5},
+          "text": {"value": "아프리카의 산악 지역인 아비시니아"},
+          "fontSize": {"value": 23.8},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "고원에 수도 아디스아바바가 있다.",
+      "encode": {
+        "update": {
+          "x": {"value": 80.5},
+          "y": {"value": 73.1},
+          "text": {"value": "고원에 수도 아디스아바바가 있다."},
+          "fontSize": {"value": 23.8},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "이 국가에서 생산된 커피는 세계적",
+      "encode": {
+        "update": {
+          "x": {"value": 80.5},
+          "y": {"value": 105.7},
+          "text": {"value": "이 국가에서 생산된 커피는 세계적"},
+          "fontSize": {"value": 23.8},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "으로 높은 평가를 받고 있다.",
+      "encode": {
+        "update": {
+          "x": {"value": 80.5},
+          "y": {"value": 138.3},
+          "text": {"value": "으로 높은 평가를 받고 있다."},
+          "fontSize": {"value": 23.8},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(나)",
+      "encode": {
+        "update": {
+          "x": {"value": 29},
+          "y": {"value": 189.5},
+          "text": {"value": "(나)"},
+          "fontSize": {"value": 23.3},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "사하라 이남 아프리카의 최대 산유국",
+      "encode": {
+        "update": {
+          "x": {"value": 81.9},
+          "y": {"value": 189.0},
+          "text": {"value": "사하라 이남 아프리카의 최대 산유국"},
+          "fontSize": {"value": 23.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "으로 석유 수출국 기구(OPEC)에 가입",
+      "encode": {
+        "update": {
+          "x": {"value": 81.9},
+          "y": {"value": 221.9},
+          "text": {"value": "으로 석유 수출국 기구(OPEC)에 가입"},
+          "fontSize": {"value": 23.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "되어 있다. 과거에 수도는 기니만과",
+      "encode": {
+        "update": {
+          "x": {"value": 81.9},
+          "y": {"value": 254.8},
+          "text": {"value": "되어 있다. 과거에 수도는 기니만과"},
+          "fontSize": {"value": 23.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "접한 라고스였지만, 현재는 내륙에",
+      "encode": {
+        "update": {
+          "x": {"value": 81.9},
+          "y": {"value": 287.7},
+          "text": {"value": "접한 라고스였지만, 현재는 내륙에"},
+          "fontSize": {"value": 23.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "위치한 아부자이다.",
+      "encode": {
+        "update": {
+          "x": {"value": 81.9},
+          "y": {"value": 320.6},
+          "text": {"value": "위치한 아부자이다."},
+          "fontSize": {"value": 23.5},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

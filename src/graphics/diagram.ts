@@ -126,8 +126,8 @@ export class DiagramPainter {
     });
   }
 
-  line(x1: number, y1: number, x2: number, y2: number, width = this.strokeWidth, color = "black") {
-    this.path(`M${x1},${y1}L${x2},${y2}`, width, undefined, color);
+  line(x1: number, y1: number, x2: number, y2: number, width = this.strokeWidth, color = "black", dash?: number[]) {
+    this.path(`M${x1},${y1}L${x2},${y2}`, width, undefined, color, undefined, dash);
   }
 
   rect(
@@ -220,6 +220,7 @@ export class DiagramPainter {
     span = 7,
     double = false,
     color = "black",
+    dash?: number[],
   ) {
     const distance = Math.hypot(b.x - a.x, b.y - a.y);
     if (!distance) throw new RangeError("An arrow needs distinct endpoints");
@@ -242,6 +243,7 @@ export class DiagramPainter {
       b.y - (uy * h) / 2,
       width,
       color,
+      dash,
     );
     head(b, 1);
     if (double) head(a, -1);

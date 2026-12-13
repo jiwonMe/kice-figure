@@ -8,7 +8,13 @@ import type {PresetFactory} from "./patch.js";
 
 export function worldTerms(m: WorldMapMark) {
   const words = new Set(["세계지도 세계지리", projectionNames[m.projection ?? "miller"]]);
-  if (m.routes?.length) words.add("경로 이동 항로");
+  if (m.routes?.length) {
+    words.add("경로 이동 항로");
+    for (const r of m.routes) {
+      words.add(r.mode === "straight" ? "직선 연결" : r.mode === "curve" ? "곡선 경로" : "대권");
+      if (r.arrow) words.add("화살표 이동 방향 출발지 도착지");
+    }
+  }
   if (m.pins?.length) words.add("위치점도");
   if (m.pins?.some((p) => p.area)) words.add("범위 영역");
   if (m.pins?.some((p) => p.area?.edge === "soft")) words.add("음영 부드러운");
@@ -94,6 +100,10 @@ export function worldContext(
     if (!unique)
       notes.push("동일 지명의 도시는 국가가 분명한 경우만 사용한다. 경로를 닫을 때 같은 지점을 중복 추가하지 않는다.");
   }
+  if (route || /경로|항로|화살표|직선/.test(query))
+    notes.push(
+      '지점 연결은 routes[].from, to 핀 인덱스. 기본은 대권 경로다. 종이 위 직선은 mode="straight", 곡선은 mode="curve"와 bend(가운데 휨), 점선은 dash:[5,3], 도착 화살표는 arrow="end"를 쓴다.',
+    );
   if (current) {
     const pins = current.m.pins ?? [];
     const rows = pins.slice(0, 25).map((p, i) => [i, p.label, atCity(p)?.name ?? null, p.lon, p.lat]);
@@ -147,7 +157,18 @@ export function worldContext(
       haloWidth: +(0.19 * size).toFixed(2),
       dy: +(-1.1 * size).toFixed(2),
     }));
-    const routes = route ? pins.slice(1).map((_, from) => ({from, to: from + 1})) : undefined;
+    const routes: WorldMapMark["routes"] = route
+      ? pins.slice(1).map((_, from) => ({
+          from,
+          to: from + 1,
+          ...(/직선/.test(query) && {mode: "straight" as const}),
+          ...(/점선/.test(query) && {dash: [5, 3]}),
+          ...(/화살표|화살촉/.test(query) &&
+            !/화살(?:표|촉)(?:없이|제거|빼)/.test(query) && {
+              arrow: /양쪽|양방향/.test(query) ? ("both" as const) : ("end" as const),
+            }),
+        }))
+      : undefined;
     let map: WorldMapMark = {...m, pins, routes};
     if (!view && !proj && !/세계전도|세계전체/.test(query)) map = framePins(map);
     const arranged = arrangeLabels(map, mapItems(map, [])) as WorldMapMark;

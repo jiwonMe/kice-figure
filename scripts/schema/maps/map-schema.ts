@@ -177,8 +177,12 @@ export function mapDefinitions() {
           {
             from: {type: "integer", minimum: 0},
             to: {type: "integer", minimum: 0},
+            ...line,
             strokeWidth: positive,
-            stroke: nonempty,
+            mode: {enum: ["greatCircle", "straight", "curve"]},
+            bend: number,
+            arrow: {enum: ["start", "end", "both"]},
+            headSize: positive,
           },
           ["from", "to"],
         ),
