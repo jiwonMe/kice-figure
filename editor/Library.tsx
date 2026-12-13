@@ -20,6 +20,7 @@ export type Entry = {
   format?: FigureFormat
   formats?: FigureFormat[]
   evidence: string
+  terms?:string
 }
 const formats = { geographic: '좌표 지도', circuit: '회로도', ...scienceFormats }
 export const exams: Record<string, string> = { CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가' }

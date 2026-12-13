@@ -1,0 +1,202 @@
+/** Local, field-weighted full-text retrieval. The exam library stays on this
+ * device; only the chosen results are placed in the generation request. */
+export type ReferenceRecord = {
+  id: string;
+  subject: string;
+  year: number;
+  exam: string;
+  number: number;
+  mode: string;
+  sub: string;
+  editable: boolean;
+  evidence: string;
+  format?: string;
+  formats?: string[];
+  terms?: string;
+};
+
+const aliases = [
+  ["trajectory", "포물선", "포물체", "궤적", "수평투사", "물체던지기", "발사각", "projectile"],
+  ["inclineTrack", "빗면", "경사면", "도르래", "줄로연결된물체", "마찰구간", "pulley"],
+  ["strata", "지층", "주상도", "단층", "암맥", "암상", "층서", "부정합", "관입", "습곡", "지질단면", "fault"],
+  [
+    "signalPlot",
+    "함수그래프",
+    "시간그래프",
+    "꺾은선",
+    "속력시간",
+    "속도시간",
+    "농도그래프",
+    "진동그래프",
+    "시계열",
+    "linegraph",
+  ],
+  ["columnChart", "막대", "누적막대", "세로막대", "barchart"],
+  ["circuit", "전기회로", "회로도", "전구", "저항", "축전기", "전압계", "전류계", "병렬연결", "직렬연결"],
+  ["pendulum", "진자", "단진동", "실에매달린", "그네"],
+  ["molecule", "분자구조", "구조식", "화학결합", "탄화수소", "전자쌍", "공유결합", "molecular"],
+  ["electronShell", "전자껍질", "원자모형", "전자가배치", "보어모형"],
+  ["orbitalBoxes", "전자배치", "오비탈", "스핀"],
+  ["flowDiagram", "순서도", "흐름도", "알고리즘", "분기도", "판별과정", "flowchart"],
+  ["pedigree", "가계도", "가족관계"],
+  ["particleScene", "입자모형", "용액속", "이온모형", "기체분자"],
+  ["vesselSystem", "기체용기", "피스톤", "콕", "실린더", "기체압력"],
+  ["glassware", "비커", "수조", "눈금실린더", "플라스크", "시험관"],
+  ["wavefront", "파면", "보강간섭", "두파원", "평면파", "구면파"],
+  ["opticalBench", "볼록렌즈", "오목렌즈", "광축", "렌즈의상"],
+  ["rayDiagram", "굴절", "전반사", "입사각", "광선", "스넬"],
+  ["fieldLines", "자기력선", "전기력선", "자기장", "전기장"],
+  ["orbitSystem", "공전", "케플러", "행성궤도", "타원궤도", "위성의운동"],
+  ["pointCloud", "산점도", "산포도", "점분포", "전자구름", "scatter"],
+  ["periodChart", "지질시대", "연대표", "시기별"],
+  ["table", "도표", "비교표", "자료표"],
+  ["geographic", "지도", "행정구역", "세계지도", "한반도"],
+  ["numberLine", "수직선", "구간표시"],
+  ["setDiagram", "벤다이어그램", "집합관계"],
+  ["contourDrawing", "모식도", "일러스트", "스케치", "윤곽선"],
+];
+const canon = (s: string) =>
+  s
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/(물리(?:학)?|화학|생명(?:과학)?|지구(?:과학)?)\s*(ii|i)\b/g, (_, s, n) => s + (n === "ii" ? "2" : "1"))
+    .replace(/[\s·,.:;/_\-–→()[\]]+/g, "");
+const common =
+  /그려주세요|만들어주세요|그려줘|만들어줘|그리기|그림으로|도판을|기출처럼|표시해줘|만들고|보여줘|수정해줘|추가해줘|그려|바꿔줘|참고해서|넣어줘|도판|그림|기출/g;
+function tokens(text: string) {
+  const out = new Set<string>();
+  for (const word of canon(text)
+    .replace(common, " ")
+    .match(/[가-힣]+|[a-z]+/gu) ?? []) {
+    if (word.length < 2) continue;
+    if (/^[a-z]/.test(word)) {
+      out.add(word);
+      continue;
+    }
+    for (let n = 2; n <= 3; n++) for (let i = 0; i <= word.length - n; i++) out.add(word.slice(i, i + n));
+  }
+  return out;
+}
+export function requestedTypes(prompt: string) {
+  const s = canon(prompt);
+  return aliases.filter((row) => row.some((name) => s.includes(canon(name)))).map(([type]) => type);
+}
+function details(raw: string) {
+  const q = raw
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(
+      /(물리(?:학)?|화학|생명(?:과학)?|지구(?:과학)?|물|화|생|지)\s*(ii|i|[12])(?![a-z0-9])/g,
+      (_, s, n) => s + (({i: 1, ii: 2} as Record<string, number>)[n] ?? n),
+    );
+  const year = Number(/20(?:1|2|3)\d/.exec(q)?.[0]);
+  const number = Number(/(?:q|문항)?(\d{1,2})\s*(?:번|문항)|q(\d{2})/i.exec(q)?.slice(1).find(Boolean));
+  const exam = /6\s*(?:월|평|모)|jun/.test(q)
+    ? "JUN"
+    : /9\s*(?:월|평|모)|sep/.test(q)
+      ? "SEP"
+      : /수능|csat/.test(q)
+        ? "CSAT"
+        : undefined;
+  const s = q.match(/(물리(?:학)?|화학|생명(?:과학)?|지구(?:과학)?|물|화|생|지)([12])(?=[^0-9]|$)/);
+  const subject = s
+    ? ({물: "물리학", 화: "화학", 생: "생명과학", 지: "지구과학"} as Record<string, string>)[s[1][0]] + s[2]
+    : undefined;
+  return {year, number, exam, subject};
+}
+
+/** Extract short author-supplied terms at build time. Never index the complete
+ * scene graph, encoded images, equations or long data columns. */
+export function figureTerms(marks: unknown[]) {
+  const out = new Set<string>();
+  function visit(x: unknown, depth: number) {
+    if (!x || typeof x !== "object" || depth > 7 || out.size >= 25) return;
+    if (Array.isArray(x)) {
+      for (const child of x.slice(0, 28)) visit(child, depth + 1);
+      return;
+    }
+    for (const [key, v] of Object.entries(x)) {
+      if (
+        typeof v === "string" &&
+        ["type", "name", "title", "text", "label", "kind"].includes(key) &&
+        v.length <= 42 &&
+        /[가-힣a-zA-Z]{2}/u.test(v)
+      )
+        out.add(v.trim());
+      else if (!["encode", "data", "knots", "path", "points", "url"].includes(key)) visit(v, depth + 1);
+    }
+  }
+  visit(marks, 0);
+  return [...out].join(" ").slice(0, 220);
+}
+export type Hit<T> = {item: T; score: number; reason: string};
+export function referenceIndex<T extends ReferenceRecord>(rows: T[]) {
+  const postings = new Map<string, Array<[number, number]>>();
+  const docs = rows.map((r, i) => {
+    const weights = new Map<string, number>();
+    const index = (v: string, n: number) => {
+      for (const t of tokens(v)) weights.set(t, Math.max(n, weights.get(t) ?? 0));
+    };
+    index(r.evidence ?? "", 2.8);
+    index(r.sub, 3.8);
+    index(r.terms ?? "", 2.65);
+    index(r.mode, 0.95);
+    index(r.subject, 0.4);
+    const length = weights.size;
+    for (const [t, w] of weights) {
+      let list = postings.get(t);
+      if (!list) postings.set(t, (list = []));
+      list.push([i, w]);
+    }
+    return {
+      item: r,
+      length,
+      subject: canon(r.subject),
+      formats: new Set(r.formats ?? (r.format ? [r.format] : [])),
+      key: canon(r.id),
+    };
+  });
+  const average = docs.reduce((sum, q) => sum + q.length, 0) / (docs.length || 1) || 1;
+  return function search(text: string, count = 6, context: string[] = []): Hit<T>[] {
+    const s = canon(text),
+      want = details(text),
+      types = requestedTypes(s);
+    const scores = new Float64Array(rows.length);
+    for (const t of tokens(text.slice(0, 1500))) {
+      const list = postings.get(t);
+      if (!list) continue;
+      const idf = Math.log(1 + (docs.length - list.length + 0.5) / (list.length + 0.5));
+      for (const [i, w] of list) {
+        const norm = 1.3 * (0.5 + (0.5 * docs[i].length) / average);
+        scores[i] += ((t.length > 2 ? 1.2 : 1) * idf * 2.3 * w) / (norm + w);
+      }
+    }
+    const out: Hit<T>[] = [];
+    docs.forEach(({item: r, subject, formats, key}, i) => {
+      const match = s.includes(key);
+      const kind = types.find((k) => formats.has(k));
+      const similar = context.some((k) => formats.has(k));
+      const exact =
+        !!(want.year && want.number && want.exam && want.subject) &&
+        r.year === want.year &&
+        r.number === want.number &&
+        r.exam === want.exam &&
+        subject === want.subject;
+      let score = scores[i] + (kind ? 44 : 0) + (similar ? 9 : 0);
+      if (want.year) score += want.year === r.year ? 23 : -9;
+      if (want.exam) score += want.exam === r.exam ? 17 : -9;
+      if (want.number) score += want.number === r.number ? 24 : -15;
+      if (want.subject) score += want.subject === subject ? 36 : -22;
+      if (exact) score += 240;
+      if (match) score += 900;
+      if (score < 5) return;
+      if (r.editable) score = score * 1.1 + 6;
+      out.push({
+        item: r,
+        score,
+        reason: match || exact ? "지정한 기출" : kind ? "같은 유형" : similar ? "현재 도판과 유사" : "설명과 일치",
+      });
+    });
+    return out.sort((a, b) => b.score - a.score || a.item.id.localeCompare(b.item.id)).slice(0, count);
+  };
+}

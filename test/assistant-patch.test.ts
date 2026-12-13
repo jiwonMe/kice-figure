@@ -1,0 +1,73 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {applyResult, parseResult} from "../src/assistant/patch.js";
+import {compileFigure, renderSVG, type FigureSpec} from "../src/index.js";
+
+const blank: FigureSpec = {figureVersion: 1, page: {width: 420, height: 235}, marks: []};
+const proposal = (data: unknown) => parseResult(JSON.stringify(data));
+const change = (path: string, value: unknown, op = "replace") => ({op, path, value});
+const simple = {
+  marks: [
+    {type: "rule", x: 22, y: 166, x2: 387, y2: 166},
+    {type: "rect", x: 60, y: 100, width: 48, height: 66, fill: "#e5e5e5"},
+    {type: "text", x: 84, y: 126, text: "A"},
+    {type: "circle", x: 242, y: 143, radius: 23},
+    {type: "arrow", x: 268, y: 139, x2: 355, y2: 139, label: "v"},
+  ],
+};
+test("AI drafts expand to ordinary editable text, vectors and arrows", async () => {
+  const first = applyResult(blank, proposal({figure: simple}));
+  assert.deepEqual(
+    first.doc.marks?.map((m) => m.type),
+    ["rule", "rect", "text", "symbol", "drawingGuide"],
+  );
+  const svg = await renderSVG(compileFigure(first.doc));
+  assert.doesNotMatch(svg, /NaN|undefined|<image/);
+  assert.match(svg, />A</);
+  const next = applyResult(first.doc, proposal([change("/marks/2/encode/update/text/value", "B")]), {selected: ["2"]});
+  assert.match(await renderSVG(compileFigure(next.doc)), />B</);
+  assert.notDeepEqual(next.doc, first.doc);
+  assert.equal(blank.marks?.length, 0);
+});
+test("the engine reuses a retrieved example without asking the model to repeat its full geometry", async () => {
+  const id = "2025-CSAT-earth1-Q16-F01";
+  const saved = JSON.parse(readFileSync("examples/reference/" + id + ".figure.json", "utf8"));
+  const p = proposal({base: id, patch: [change("/marks/0/intrusions/1/label/text", "새 암맥")]});
+  const next = applyResult(blank, p, {}, new Map([[id, saved]]));
+  assert.equal(saved.marks[0].intrusions[1].label.text, "B");
+  assert.match(await renderSVG(compileFigure(next.doc)), /새 암맥/);
+  assert.throws(() => applyResult(blank, p), /참고 목록/);
+  assert.throws(() => applyResult(saved, p), /기존 도판/);
+});
+test("a rejected operation cannot leave a partial edit, replace the current file, or change protected layers", () => {
+  const d = applyResult(blank, proposal({figure: simple})).doc;
+  d.marks![0].locked = true;
+  const prior = structuredClone(d);
+  const edits = (p: string, v: unknown) => proposal([change("/marks/1/encode/update/x/value", 23), change(p, v)]);
+  assert.throws(() => applyResult(d, edits("/marks/0/encode/update/x/value", 10)), /잠겼/);
+  assert.throws(
+    () => applyResult(d, edits("/marks/3/encode/update/size/value", 1), {hidden: new Set(["3"])}),
+    /숨겨진/,
+  );
+  assert.throws(() => applyResult(d, edits("/marks/2/encode/update/x/value", 100), {selected: ["1"]}), /선택/);
+  assert.throws(() => applyResult(d, proposal({figure: simple})), /patch/);
+  assert.throws(() => applyResult(d, edits("/marks/999/encode", {})), /항목/);
+  assert.throws(() => applyResult(d, proposal([change("/marks/-", {type: "strata"}, "add")])));
+  assert.throws(() => applyResult(d, edits("/marks/2/encode/update/text", {signal: "x"})), /변경/);
+  assert.deepEqual(d, prior);
+});
+test("unknown operations and external content cannot become a proposed figure", () => {
+  assert.equal(parseResult('```json\n{"done":true,"patch":[]}\n```').done, true);
+  for (const bad of ["not json", '{"done":false}', "[]", '[{"op":"publish","path":"/marks/0"}]'])
+    assert.throws(() => parseResult(bad));
+  for (const invalid of [
+    change("/marks/-", {type: "image"}, "add"),
+    change("/marks/-", {type: "text", text: "data:image/png;base64,abcd"}, "add"),
+    change("/marks/-", {type: "rect", encode: {update: {width: {signal: "abc"}}}}, "add"),
+    change("/marks/-", {type: "text", href: "https://example.org"}, "add"),
+    change("/page/__proto__", "x", "add"),
+    change("/page/width", 1e10),
+  ])
+    assert.throws(() => applyResult(blank, proposal([invalid])));
+});
