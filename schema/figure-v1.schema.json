@@ -45774,6 +45774,7 @@
               "symbol": {
                 "enum": [
                   "dot",
+                  "sequence",
                   "cross",
                   "plus",
                   "circle",
@@ -45792,6 +45793,12 @@
                 ]
               },
               "text": {
+                "type": "string"
+              },
+              "firstBadge": {
+                "type": "string"
+              },
+              "lastBadge": {
                 "type": "string"
               },
               "size": {

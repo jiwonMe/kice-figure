@@ -18,6 +18,8 @@ const entry = object(
     id,
     symbol: {enum: Object.keys(legendSymbols)},
     text,
+    firstBadge: text,
+    lastBadge: text,
     size: positive,
     height: positive,
     pattern: inkPattern,

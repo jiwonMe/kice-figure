@@ -82,3 +82,34 @@ test("explicit statistical classes retain order, unused ranges and custom labels
     classes.colors,
   );
 });
+
+test("only a complete card sequence produces a student-facing order key", async () => {
+  function sample(...codes: string[]) {
+    return legendForMap(
+      {
+        type: "worldMap",
+        ...frame,
+        equator: 175,
+        centralMeridian: 110,
+        scale: 2,
+        pins: codes.map((badge, i) => ({lon: i + 110, lat: 35, label: "출제자 메모", card: {badge, width: 124}})),
+      },
+      page,
+    );
+  }
+  const map = sample("3", "1", "2");
+  const seq = map.entries.find((e) => e.symbol === "sequence");
+  assert.ok(seq);
+  assert.equal(seq.firstBadge, "1");
+  assert.equal(seq.lastBadge, "3");
+  const {indent, rows} = keyLayout(map);
+  const row = rows.find((r) => r.entry === seq)!;
+  assert.ok(indent > row.symbol / 2);
+  assert.ok(row.symbolHeight < row.symbol / 2);
+  assert.equal(rows[0].entry.symbol, "dot");
+  const svg = await renderSVG(compileFigure(assertFigureSchema({figureVersion: 1, page, marks: [map]})));
+  assert.doesNotMatch(svg, /출제자|NaN|Infinity/);
+  assert.match(svg, /순서/);
+  for (const list of [["1"], ["1", "3"], ["1", "1"], ["1", "안내"]])
+    assert.ok(!sample(...list).entries.some((e) => e.symbol === "sequence"));
+});

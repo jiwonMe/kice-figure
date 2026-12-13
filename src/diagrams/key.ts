@@ -18,6 +18,25 @@ export function symbolLegend(m: SymbolLegendMark) {
     const at = (u: number, v: number) => ({x: x + u * r, y: y + v * r});
     const path = (d: string) => p.path(d, sw, e.fill, e.stroke ?? "black", undefined, e.dash);
     switch (e.symbol) {
+      case "sequence": {
+        const radius = symbolHeight / 2;
+        for (const k of ["firstBadge", "lastBadge"] as const) {
+          const first = k === "firstBadge";
+          const u = x + (first ? -1 : 1) * (r - radius);
+          const label = e[k] ?? (first ? "1" : "4");
+          p.circle(u, y, radius, 0, e.fill ?? "#111111");
+          p.text(
+            u,
+            y,
+            label,
+            {fontSize: radius * (label.length > 1 ? 1.16 : 1.53), font: "kice:gothic", fill: e.stroke ?? "white"},
+            e,
+            k,
+          );
+        }
+        p.text(x, y, "∼", {fontSize: radius * 1.54, font: "kice:math"});
+        break;
+      }
       case "dot":
         p.circle(x, y, r, 0, e.fill ?? "black");
         break;

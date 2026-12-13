@@ -3,6 +3,7 @@ import {printLabelWidth} from "../print/typography.js";
 
 export const legendSymbols: Record<LegendSymbol, string> = {
   dot: "점",
+  sequence: "순서 번호",
   cross: "십자",
   plus: "더하기",
   circle: "원",
@@ -20,6 +21,7 @@ export const legendSymbols: Record<LegendSymbol, string> = {
   counterclockwise: "반시계 방향",
 };
 export function symbolSize(t: LegendSymbol, fs: number) {
+  if (t === "sequence") return fs * 3.67;
   if (t === "swatch") return fs * 1.32;
   if (t === "dot") return fs * 0.434;
   if (t === "plus" || t === "cross") return fs * 0.56;
@@ -31,11 +33,18 @@ export function keyLayout(m: SymbolLegendMark) {
     entries,
     fontSize: fs = 21,
     spacing = fs * 0.35,
-    indent = fs * 1.47,
+    indent: requested = fs * 1.47,
     separator = ":",
-    separatorAt = indent * 0.5,
     leading = fs * 1.27,
   } = m;
+  // Sequence samples occupy more horizontal space than a single dot.
+  // Align descriptions in mixed keys and leave a space for the separator.
+  const span = entries.reduce(
+    (max, e) => (e.symbol === "sequence" ? Math.max(max, e.size ?? symbolSize("sequence", e.fontSize ?? fs)) : max),
+    0,
+  );
+  const indent = span ? Math.max(requested, span / 2 + fs * (separator ? 0.85 : 0.19)) : requested;
+  const separatorAt = m.separatorAt ?? (indent + span / 2) * 0.5;
   if (new Set(entries.map((v) => v.id)).size !== entries.length) throw Error("Duplicate legend entry ID");
   let x = 0,
     y = 0,
@@ -49,13 +58,15 @@ export function keyLayout(m: SymbolLegendMark) {
     // A line sample's length is horizontal. Increasing it must not push
     // neighbouring legend rows apart.
     const symbolHeight =
-      e.symbol === "swatch"
-        ? (e.height ?? symbol * 0.68)
-        : e.symbol === "line"
-          ? (e.strokeWidth ?? m.strokeWidth ?? 1.1)
-          : e.symbol === "arrow" || e.symbol === "wave"
-            ? symbol * 0.275
-            : symbol;
+      e.symbol === "sequence"
+        ? symbol * 0.34
+        : e.symbol === "swatch"
+          ? (e.height ?? symbol * 0.68)
+          : e.symbol === "line"
+            ? (e.strokeWidth ?? m.strokeWidth ?? 1.1)
+            : e.symbol === "arrow" || e.symbol === "wave"
+              ? symbol * 0.275
+              : symbol;
     const half = Math.max(symbolHeight, size, mathSize) / 2;
     const w = Math.max(symbol / 2, indent + textWidth),
       h = 2 * half + leading * (lines.length - 1);

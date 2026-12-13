@@ -1,6 +1,7 @@
 import type {InkPattern} from "../drawing/pattern-motifs.js";
 import type {DiagramAnnotation, DiagramPoint} from "../graphics/diagram-types.js";
 export type LegendSymbol =
+  | "sequence"
   | "dot"
   | "cross"
   | "plus"
@@ -21,6 +22,9 @@ export interface SymbolEntry {
   id: string;
   symbol: LegendSymbol;
   text: string;
+  /** Two numbered discs and a range sign, used in annotated journeys. */
+  firstBadge?: string;
+  lastBadge?: string;
   size?: number;
   height?: number;
   pattern?: InkPattern;

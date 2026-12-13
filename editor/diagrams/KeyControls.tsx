@@ -1,7 +1,7 @@
 import { PatternFields } from '../drawing/PatternFields'
 import { Plus, ArrowUp, ArrowDown, Trash2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
-import type { SymbolLegendMark } from '../../src/diagrams/key-types'
+import { SelectControl, Toggle } from 'dialkit'
+import type { LegendSymbol, SymbolLegendMark } from '../../src/diagrams/key-types'
 import { keyLayout, legendSymbols } from '../../src/diagrams/key-geometry'
 import { addKeyEntry, keyPart, keySheet, moveKeyEntry, removeKeyPart } from '../../src/diagrams/key-edit'
 import { controls, Pick, type ScienceProps } from '../properties/ScienceFields'
@@ -11,7 +11,7 @@ import { Section } from '../properties/PropertyControls'
 export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
   const { mark: m, base, update, focusPart, selectPart, dataTab } = props
   const fields = controls(props)
-  const { num, text, toggle, set, choose, clear } = fields
+  const { num, text, toggle, set, clear } = fields
   const { fs, rows, spacing, indent, separatorAt, leading } = keyLayout(m)
   const key = focusPart && keyPart(m, focusPart) ? focusPart : 'legend'
   const { i, kind } = keyPart(m, key)!
@@ -55,10 +55,41 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
       </Section>
       {kind === 'entries' && (
         <Section key={key} name={e.id + ' · ' + legendSymbols[e.symbol]}>
-          {choose([...p, 'symbol'], '기호', legendSymbols)}
+          <SelectControl
+            label="기호"
+            value={e.symbol}
+            options={Object.entries(legendSymbols).map(([value, label]) => ({ value, label }))}
+            onChange={(next) => {
+              const symbol = next as LegendSymbol
+              if (e.symbol === 'sequence' || symbol === 'sequence') {
+                const { size, stroke, fill, ...rest } = e
+                set(p, {
+                  ...rest,
+                  symbol,
+                  ...(symbol === 'sequence'
+                    ? { firstBadge: e.firstBadge ?? '1', lastBadge: e.lastBadge ?? '4' }
+                    : {}),
+                })
+              } else set([...p, 'symbol'], symbol)
+            }}
+          />
+          {e.symbol === 'sequence' && (
+            <>
+              {text([...p, 'firstBadge'], '시작 번호', '1')}
+              {text([...p, 'lastBadge'], '마지막 번호', '4')}
+              {text([...p, 'fill'], '번호 바탕색', '#111111')}
+              {text([...p, 'stroke'], '번호 글자색', '#ffffff')}
+            </>
+          )}
           {text([...p, 'prefix'], '앞쪽 수식')}
           {text([...p, 'text'], '설명')}
-          {num([...p, 'size'], e.symbol === 'swatch' ? '견본 너비' : '기호 크기', symbol, 0.1, 150)}
+          {num(
+            [...p, 'size'],
+            e.symbol === 'swatch' ? '견본 너비' : e.symbol === 'sequence' ? '번호 범위 너비' : '기호 크기',
+            symbol,
+            0.1,
+            150,
+          )}
           {e.symbol === 'swatch' && (
             <>
               {num([...p, 'height'], '견본 높이', rows[i].symbolHeight, 0.1, 160)}

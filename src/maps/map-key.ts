@@ -106,6 +106,20 @@ function samples(m: MapObject, unit: number) {
         "경로",
       );
   }
+  // Include only a complete, unambiguous numeric series. Never copy arbitrary
+  // labels from a map to a student-facing legend.
+  const labels = [...regions, ...(m.type === "worldMap" ? (m.pins ?? []) : [])].flatMap((q) =>
+    q.card?.badge ? [q.card.badge] : [],
+  );
+  if (
+    labels.length >= 2 &&
+    labels.length <= 99 &&
+    labels
+      .slice()
+      .sort((a, b) => Number(a) - Number(b))
+      .every((v, i) => v === String(i + 1))
+  )
+    add({symbol: "sequence", firstBadge: "1", lastBadge: String(labels.length), fill: "#111111"}, "순서", "순서");
   return rows;
 }
 

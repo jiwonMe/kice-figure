@@ -34,6 +34,8 @@ export function keySheet(m: SymbolLegendMark, base: Path) {
       {key: "prefix", name: "수식", optional: true},
       {key: "text", name: "설명"},
       {key: "size", numeric: true, name: "크기", optional: true},
+      {key: "firstBadge", name: "시작 번호", optional: true},
+      {key: "lastBadge", name: "마지막 번호", optional: true},
     ],
     (items) => {
       for (const e of items) {

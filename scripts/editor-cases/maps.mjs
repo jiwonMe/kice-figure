@@ -43,7 +43,7 @@ const result = async (page, name = "지도 추가") => {
   await page.waitForTimeout(450);
 };
 export default {
-  async mapCards({page, wait, get, shot, drag, h}) {
+  async mapCards({page, wait, get, last, shot, drag, h}) {
     await startMap(page, "세계 지도");
     await input(page, "세계 지도 범위").selectOption({label: "동아시아"});
     await choose(page, "도시");
@@ -91,6 +91,17 @@ export default {
     await drag(h("가 카드 너비"), 30, 0);
     assert.ok((await get()).pins[0].card.width > m.pins[0].card.width);
     await shot("map-cards-stage");
+    await h("가 카드 번호").dblclick();
+    const inline = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    await inline.fill("1");
+    await inline.press("Enter");
+    await wait(300);
+    assert.equal((await get()).pins[0].card.badge, "1");
+    await button(page, "범례 만들기").first().click();
+    await wait(380);
+    const seq = (await last()).entries.find((e) => e.symbol === "sequence");
+    assert.equal(seq.lastBadge, "2");
+    await shot("map-cards-sequence");
   },
   async mapRoute({page, wait, drag, h, shot, get}) {
     await startMap(page, "세계 지도");
