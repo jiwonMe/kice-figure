@@ -1,7 +1,7 @@
 import { operationGuide } from '../../src/assistant/guide'
 import type { EditScope } from '../../src/assistant/patch'
 import type { StageName } from '../../src/assistant/protocol'
-import { presets } from '../../src/assistant/native'
+import { presets, relatedPresets } from '../../src/assistant/native'
 import type { PresetFactory } from '../../src/assistant/patch'
 import { devicePieces, glassPieces, isPiece, pieceTitle } from '../../src/piece-compose'
 import { describe } from '../../src/assistant/engine'
@@ -69,10 +69,15 @@ export function guidance(
   scope: EditScope,
   stage: StageName,
   focus?: string,
+  bases?: Map<string, Document>,
 ) {
   const existing = !!doc.marks?.length
   const edit = stage === 'review' || !!scope.selected?.length || (existing && directEdit(task))
-  const primary = [...requestedTypes(task), ...pieces.filter((k) => task.includes(pieceTitle(k)))]
+  const primary = [
+    ...relatedPresets(task),
+    ...pieces.filter((k) => task.includes(pieceTitle(k)) || task.includes(k)),
+    ...requestedTypes(task),
+  ]
   const candidates = edit
     ? []
     : [
@@ -87,6 +92,7 @@ export function guidance(
     scope,
     task,
     focus,
+    bases,
     review: stage === 'review',
     create: factory(size),
     presets: candidates.map((kind) => (kind === 'geographic' ? 'worldMap' : kind)),

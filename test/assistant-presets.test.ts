@@ -52,6 +52,14 @@ test("all registered AI insertion recipes expand like the editor and produce pri
         assert.ok(command, "No valid example");
         const result = applyResult(doc, parseResult(command.split(" → ")[1]), {}, new Map(), create);
         assert.deepEqual(result.doc.marks, [create(key)]);
+        const next = guide.split("\n").find((s) => s.startsWith("Insert then customize"));
+        if (next) {
+          const patch = parseResult(next.slice(next.indexOf("{")));
+          const customized = applyResult(doc, patch, {}, new Map(), create);
+          assert.equal(patch.patch.length, 2);
+          assert.notDeepEqual(customized.doc, result.doc);
+          compileFigure(customized.doc);
+        }
         const spec = compileFigure(result.doc);
         if (page.width === 660) {
           const svg = await renderSVG(spec);

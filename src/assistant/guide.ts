@@ -1,9 +1,8 @@
 import {definitions, resolve} from "./fields.js";
 import type {FigureSpec} from "../types.js";
-import {assertFigureSchema} from "../validate.js";
 import {child, markPath, type RecordNode} from "../figure-path.js";
 import {layerLocks, containsLayer, hiddenLayer} from "../layer-selection.js";
-import {applyResult, isEmpty, type EditScope, type PresetFactory} from "./patch.js";
+import {applyResult, isEmpty, type EditScope, type PresetFactory, type StepChange} from "./patch.js";
 
 function hint(raw: RecordNode): string {
   const d = resolve(raw);
@@ -69,6 +68,7 @@ type GuideOptions = {
   task: string;
   focus?: string;
   review?: boolean;
+  bases?: Map<string, FigureSpec>;
 };
 const safe = (v: string) => !/(?:data:|https?:|<svg)/i.test(v);
 const show = (v: unknown) =>
@@ -79,6 +79,29 @@ const show = (v: unknown) =>
         ? "[omitted]"
         : a,
   );
+// Match intent to real editors' names. Scores only change the order of
+// hints. They never change the execution scope or infer a new figure value.
+const pathThemes: [RegExp, RegExp][] = [
+  [
+    /(?:글자|글씨|텍스트|문자|표기|이름|라벨|레이블|caption|label|rename|text)/i,
+    /\/(?:text|label|caption|title|numerator|denominator)(?:\/value)?$/i,
+  ],
+  [/(?:글자|글씨|글꼴|크기|font|두껍|굵게)/i, /\/(?:font(Size|Weight|Style)?|size)(?:\/value)?$/i],
+  [/(?:가로|넓히|폭|너비|width)/i, /\/(?:width|x2|right|w)(?:\/value)?$/i],
+  [/(?:세로|높이|height)/i, /\/(?:height|y2|top|h)(?:\/value)?$/i],
+  [/(?:왼쪽|오른쪽|수평|좌우|왼편|오른편|가로로|left|right)/i, /\/(?:dx|x|x2|cx|offsetX)(?:\/value)?$/i],
+  [/(?:위로|아래로|세로로|위쪽|아래쪽|상하|수직으로|down|up\b)/i, /\/(?:dy|y|y2|cy|offsetY)(?:\/value)?$/i],
+  [/(?:각도|기울|회전|돌려|angle|rotat)/i, /\/(?:angle|rotation|slope|tilt)(?:\/value)?$/i],
+  [/(?:선|테두리|윤곽|굵|두께|stroke)/i, /\/(?:stroke(?:Width|Dash)?|lineWidth|thickness)(?:\/value)?$/i],
+  [/(?:색|칠하|채우|명도|투명|color|fill|opacity)/i, /\/(?:fill|color|stroke|opacity|fillOpacity)(?:\/value)?$/i],
+  [/(?:무늬|패턴|해칭|줄무늬|빗금|점묘|pattern)/i, /\/pattern\//i],
+  [/(?:눈금|좌표축|축의|tick|axis)/i, /\/(?:scales|axes|tick\w*|[xy]Axis)\//i],
+  [/(?:수치|수량|데이터|값|평균|데이타|그래프|data|value)/i, /\/(?:data|values|series|rows|columns)\//i],
+  [/(?:반지름|지름|크기|원의|radius)/i, /\/(?:radius|r|rx|ry|size)(?:\/value)?$/i],
+  [/(?:간격|사이|띄워|거리|space|gap)/i, /\/(?:distance|step|pitch|spacing|gap|interval)(?:\/value)?$/i],
+];
+const labelPath = /\/(?:text|label|title|caption|numerator|denominator)(?:\/value)?$/;
+type Leaf = {path: string; value: string | number | boolean; weight: number};
 /** Print actual index paths, never invented object fields. Editing a locked
  * or unselected sibling must not reveal extra JSON as a side effect. */
 function currentPaths({doc, scope, task, focus}: GuideOptions) {
@@ -86,12 +109,19 @@ function currentPaths({doc, scope, task, focus}: GuideOptions) {
   const focused = [...(focus ?? "").matchAll(/"path"\s*:\s*"(\/marks\/\d+(?:\/[\w.-]+)*)"/g)].map((m) => m[1] + "/");
   const priority = (path: string) =>
     focused.reduce((rank, prefix) => (path.startsWith(prefix) ? Math.max(rank, prefix.split("/").length) : rank), 0);
-  const paths: {path: string; value: string | boolean | number; weight: number}[] = [];
-  const types = new Set<string>();
+  const paths: Leaf[] = [];
+  const themes = pathThemes.filter(([test]) => test.test(task)).map(([, target]) => target);
+  const typeScores = new Map<string, number>();
+
   let walked = 0;
-  function visit(node: unknown, path: string, depth: number) {
+  function visit(node: unknown, path: string, depth: number, boost = 0) {
     if (++walked > 10000 || depth > 12) return;
     if (node && typeof node === "object") {
+      const entry = node as RecordNode;
+      const match = [entry.name, entry.id, entry.text, entry.label?.text, entry.label, entry.text?.value].some(
+        (s) => typeof s === "string" && s.length > 0 && s.length <= 65 && task.includes(s),
+      );
+      const rank = match ? Math.max(boost, 14) : boost;
       for (const [k, v] of Object.entries(node)) {
         if (
           [
@@ -104,6 +134,12 @@ function currentPaths({doc, scope, task, focus}: GuideOptions) {
             "signals",
             "signal",
             "events",
+            "test",
+            "init",
+            "handler",
+            "constructor",
+            "__proto__",
+            "prototype",
             "expr",
             "on",
             "transform",
@@ -114,17 +150,19 @@ function currentPaths({doc, scope, task, focus}: GuideOptions) {
           !/^[\w.-]+$/.test(k)
         )
           continue;
-        visit(v, path + "/" + k, depth + 1);
+        visit(v, path + "/" + k, depth + 1, rank);
       }
       return;
     }
     if (typeof node !== "number" && typeof node !== "string" && typeof node !== "boolean") return;
     if (typeof node === "string" && (!safe(node) || node.length > 65)) return;
-    const label = /(?:text|label|title|numerator|denominator)(?:\/value)?$/.test(path);
+    const label = labelPath.test(path);
     const component = priority(path);
     const weight =
       (label ? 8 : 0) +
-      component * 4 +
+      component * 6 +
+      boost +
+      (themes.some((t) => t.test(path)) ? 21 : 0) +
       (label && typeof node === "string" && node && task.includes(node) ? 16 : 0) +
       (/\/(?:x|y|width|height|at|fontSize)(?:\/value)?$/.test(path) ? 4 : 0) -
       depth * 0.35;
@@ -138,13 +176,50 @@ function currentPaths({doc, scope, task, focus}: GuideOptions) {
       if (mark.type === "image") continue;
       if (mark.type === "group" && Array.isArray(mark.marks)) layers(mark.marks, id);
       if (scope.selected?.length && !scope.selected.some((k) => containsLayer(k, id))) continue;
-      if (mark.type) types.add(mark.type);
+      const start = paths.length;
       visit(mark, "/" + markPath(id).join("/"), 0);
+      if (mark.type) {
+        let score = typeScores.get(mark.type) ?? 0;
+        for (let p = start; p < paths.length; p++) score = Math.max(paths[p].weight, score);
+        typeScores.set(mark.type, score);
+      }
     }
   }
   layers(doc.marks ?? []);
-  return {types: [...types], paths: paths.sort((a, b) => b.weight - a.weight).slice(0, 22)};
+  if (!scope.selected?.length && themes.length) {
+    for (const key of ["data", "axes", "scales", "page", "legends", "title"]) {
+      const value = (doc as RecordNode)[key];
+      if (value != null) visit(value, "/" + key, 0);
+    }
+  }
+  const types = [...typeScores.keys()].sort((a, b) => typeScores.get(b)! - typeScores.get(a)!);
+  return {types, paths: paths.sort((a, b) => b.weight - a.weight).slice(0, 22)};
 }
+function suggestedValue(p: Leaf) {
+  if (typeof p.value === "number") return +(p.value + 1).toFixed(6);
+  if (typeof p.value === "boolean") return !p.value;
+  if (!labelPath.test(p.path)) return;
+  return p.value === "P" ? "Q" : "P";
+}
+// Every demonstrated patch must run against the document it describes,
+// including the insertion, current array index and actual layer locks.
+function verified(o: GuideOptions, patch: StepChange[], base?: string) {
+  try {
+    const {doc} = applyResult(o.doc, {summary: "", patch, done: false, base}, o.scope, o.bases, o.create);
+    return {doc, example: JSON.stringify({base, patch})};
+  } catch {
+    return;
+  }
+}
+function example(o: GuideOptions, leaves: Leaf[], first: StepChange[] = [], base?: string) {
+  for (const p of leaves.slice(0, 8)) {
+    const value = suggestedValue(p);
+    if (value === undefined) continue;
+    const ok = verified(o, [...first, {op: "replace", path: p.path, value}], base);
+    if (ok) return ok.example;
+  }
+}
+const leafList = (paths: Leaf[]) => paths.map((p) => p.path + " = " + show(p.value)).join("\n");
 export function operationGuide(o: GuideOptions) {
   const {doc, scope, review} = o;
   const blank = isEmpty(doc) && !scope.selected?.length;
@@ -158,30 +233,11 @@ export function operationGuide(o: GuideOptions) {
   if (!blank) {
     const {types, paths} = currentPaths(o);
     if (paths.length) {
-      for (const p of paths.slice(0, 4)) {
-        const value =
-          typeof p.value === "number"
-            ? p.value + 1
-            : typeof p.value === "boolean"
-              ? !p.value
-              : p.value === "P"
-                ? "Q"
-                : "P";
-        const patch = [{op: "replace" as const, path: p.path, value}];
-        try {
-          applyResult(doc, {summary: "", patch, done: false}, scope);
-        } catch {
-          continue;
-        }
-        add(
-          "EXISTING FIGURE. Syntax example with a verified CURRENT path (change the value as requested): " +
-            JSON.stringify({patch}),
-        );
-        break;
-      }
-      add(
-        "Current editable paths and values (subset):\n" + paths.map((p) => p.path + " = " + show(p.value)).join("\n"),
-      );
+      const command = example(o, paths);
+      if (command)
+        add("EXISTING FIGURE. Syntax example with a verified CURRENT path (change the value as requested): " + command);
+      add("Current editable paths and values (subset):");
+      for (const path of paths.slice(0, review ? 12 : 22)) add(leafList([path]));
     }
     for (const t of types.slice(0, 2)) contract.add(t);
   }
@@ -190,25 +246,39 @@ export function operationGuide(o: GuideOptions) {
     let count = 0;
     for (const key of keys) {
       if (count >= (blank ? 3 : 1)) break;
-      try {
-        const mark = o.create(key, undefined, doc.page) as RecordNode;
-        if (!mark?.type) continue;
-        assertFigureSchema({figureVersion: 1, page: doc.page ?? {width: 660, height: 353}, marks: [mark]});
-        const operation = JSON.stringify({patch: [{op: "add", path: "/marks/-", value: {preset: key}}]});
-        add(key + " → " + operation);
-        const sample = show(mark);
-        if (sample.length <= 1950 && size() + sample.length < budget - 1650)
-          add(
-            "Expanded at /marks/" +
-              (doc.marks?.length ?? 0) +
-              " if appended first. Inspect only; do not repeat this object: " +
-              sample,
-          );
-        contract.add(mark.type);
-        count++;
-      } catch {
-        /* A non-insertable template is not a suggested operation. */
+      const start: StepChange[] = [{op: "add", path: "/marks/-", value: {preset: key}}];
+      const result = verified(o, start);
+      if (!result) continue;
+      const index = doc.marks?.length ?? 0;
+      const mark = result.doc.marks?.[index] as RecordNode;
+      if (!mark?.type) continue;
+      add(key + " → " + result.example);
+      contract.add(mark.type);
+      const {paths} = currentPaths({...o, doc: result.doc, scope: {selected: [String(index)]}, focus: undefined});
+      const syntax = example(o, paths, start);
+      if (syntax && count === 0) add("Insert then customize (syntax only, replace the example value): " + syntax);
+      const sample = show(mark);
+      if (sample.length <= 1650 && size() + sample.length < budget - 2800) {
+        add("Expanded at /marks/" + index + " if appended first. Inspect only; do not repeat this object: " + sample);
+      } else if (paths.length) {
+        add("First insertion would create these editable paths (subset):\n" + leafList(paths.slice(0, count ? 5 : 12)));
       }
+      count++;
+    }
+  }
+  if (blank && o.bases?.size) {
+    for (const [id, source] of o.bases) {
+      if (!/^[\w.-]{1,140}$/.test(id)) continue;
+      const base = verified(o, [], id);
+      if (!base) continue;
+      const {paths} = currentPaths({...o, doc: source, scope: {}, focus: undefined});
+      const syntax = example(o, paths, [], id);
+      add(
+        "Optional alternative for a close match only. base copies the entire editable source. Paths refer to that source: " +
+          (syntax ?? base.example),
+      );
+      if (paths.length) add("Only with base=" + id + ":\n" + leafList(paths.slice(0, 6)));
+      break;
     }
   }
   if (!lines.length && blank)

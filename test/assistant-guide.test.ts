@@ -3,6 +3,7 @@ import test from "node:test";
 import {operationGuide, signature} from "../src/assistant/guide.js";
 import {applyResult, parseResult} from "../src/assistant/patch.js";
 import {requestBody} from "../src/assistant/protocol.js";
+import {relatedPresets} from "../src/assistant/native.js";
 import type {FigureSpec} from "../src/types.js";
 const blank: FigureSpec = {figureVersion: 1, page: {width: 660, height: 353}, marks: []};
 const create = (kind: string) =>
@@ -11,6 +12,13 @@ const create = (kind: string) =>
     : kind === "trajectory"
       ? {type: kind, x: 5}
       : undefined;
+test("named templates distinguish equipment configurations and chart variants", () => {
+  assert.equal(relatedPresets("비커 세 개와 눈금")[0], "beakers");
+  assert.equal(relatedPresets("수질 자료로 계단형 그래프를 그려줘")[0], "stepPlot");
+  assert.equal(relatedPresets("가로형으로 기울어진 inclineTrack")[0], "inclineTrack");
+  assert.deepEqual(relatedPresets("화살표를 그려줘"), []);
+  assert.equal(relatedPresets("우리나라 지도 위에 표시해 줘")[0], "koreaMap");
+});
 const input = {doc: blank, scope: {}, presets: ["trajectory", "fraction"], create, task: "분수"};
 test("suggestions revalidate presets with the project's real figure schema", () => {
   const guide = operationGuide(input);
@@ -64,4 +72,50 @@ test("system contract switches from creation to edit and contains only complete 
   assert.match(prompt(false), /current figure using patch only/);
   assert.match(prompt(false, "Only edit within these layers: /marks/1"), /ONLY paths/);
   assert.doesNotMatch(prompt(false), /\{\.\.\.\}|\[\.\.\.\]/);
+});
+
+test("a proposed insertion uses the next mark index and verifies a second edit against that exact result", () => {
+  const doc = applyResult(blank, parseResult('{"preset":"fraction"}'), {}, new Map(), create).doc;
+  const guide = operationGuide({...input, doc, task: "분모 변경"});
+  const command = guide.split("\n").find((s) => s.startsWith("Insert then customize"))!;
+  const edits = parseResult(command.slice(command.indexOf("{")));
+  assert.equal(edits.patch.length, 2);
+  assert.match(edits.patch[1].path, /^\/marks\/1\//);
+  const result = applyResult(doc, edits, {}, new Map(), create);
+  assert.deepEqual(result.doc.marks![0], doc.marks![0]);
+  assert.notDeepEqual(result.doc.marks![1], doc.marks![0]);
+});
+test("source-specific commands exist only on empty artboards and use the exact registered base", () => {
+  const doc = applyResult(blank, parseResult('{"preset":"fraction"}'), {}, new Map(), create).doc;
+  const bases = new Map([["2023-SEP-earth1-Q19-F01", doc]]);
+  const guide = operationGuide({...input, bases});
+  const command = guide.split("\n").find((s) => s.startsWith("Optional alternative"))!;
+  const edits = parseResult(command.slice(command.indexOf("{")));
+  assert.equal(edits.base, [...bases.keys()][0]);
+  assert.equal(edits.patch.length, 1);
+  const next = applyResult(blank, edits, {}, bases, create);
+  assert.notDeepEqual(next.doc.marks, doc.marks);
+  assert.ok(!operationGuide({...input, doc, bases}).includes("2023-SEP"));
+});
+test("task mentions lift actual label and position paths above the first layers", () => {
+  const marks = Array.from({length: 45}, (_, i) => ({
+    type: "text",
+    x: 10,
+    y: 16 + i * 5,
+    text: i === 42 ? "밀도" : "기호 " + i,
+  }));
+  const doc = applyResult(blank, parseResult(JSON.stringify({marks}))).doc;
+  const guide = operationGuide({...input, doc, task: "밀도를 오른쪽으로 조금 이동", review: true});
+  assert.match(guide.split("\n")[0], /\/marks\/42\/encode\/update\/x\/value/);
+  assert.ok(guide.length <= 3600);
+  assert.ok(!guide.includes("/marks/44/"));
+  const scoped = operationGuide({...input, doc, task: "밀도 글씨를 오른쪽으로", scope: {selected: ["35"]}});
+  assert.ok(!scoped.includes("/marks/42/"));
+});
+test("large preset bodies supply valid leaf pointers instead of a truncated specimen", () => {
+  const create = (key: string) =>
+    key === "fraction" ? {...input.create(key), numerator: "매우 길게".repeat(720)} : undefined;
+  const guide = operationGuide({...input, create});
+  assert.ok(guide.includes("/marks/0/denominator"));
+  assert.ok(!guide.includes("매우 길게"));
 });

@@ -99,6 +99,7 @@ export default {
     await received(page, "error");
     assert.equal(log.length, 1);
     assert.ok(log[0].words.includes('trajectory → {"patch"'));
+    assert.ok(log[0].words.includes("Insert then customize"));
     assert.ok(log[0].words.includes("*arcs"));
     await button(page, "직접 수정");
     await field(page, "AI 변경안 JSON").fill('[{"op":"remove","path":"/marks/4"}]');
@@ -623,6 +624,7 @@ export default {
     assert.equal(log.length, 3);
     assert.ok(log.every((c) => c.url.endsWith("/responses") && c.payload.store === false));
     assert.ok(log[1].words.includes("Only edit within these layers: /marks/0"));
+    assert.ok(!log[1].payload.instructions.includes("PRESET IDS"));
     assert.ok(!log[1].words.includes("바꾸지 마"));
     assert.ok(log[2].words.includes("선택한 레이어 내부만"));
     assert.equal(log[1].images[0], log[2].images[0]);

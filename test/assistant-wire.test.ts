@@ -5,8 +5,8 @@ import {readCompletion, parseModels} from "../src/assistant/wire.js";
 
 const image = "data:image/png;base64,YQ==";
 const sample: FigureRequest = {
-  stage: "review",
-  task: "표기 위치 수정",
+  stage: "compose",
+  task: "지층 단면을 그려줘",
   image,
   current: "{}",
   scope: "전체",
@@ -115,4 +115,22 @@ test("the selected region is marked as reference, not a replacement for edit sco
   assert.match(JSON.stringify(parts[2]), /Original canvas selection/);
   assert.ok(JSON.stringify(parts).includes(focus.image));
   assert.equal(validRequest({...sample, focus: {...focus, image: "file://image"}}), false);
+});
+
+test("simple edits and reviews omit the insertion catalog, preserve the native policy, and keep guidance last", () => {
+  const commands = "Use /marks/5/label/text";
+  const normal = requestBody("vision", {...sample, blank: true}, "responses", true);
+  for (const opts of [
+    {stage: "review" as const},
+    {task: "제목만 고쳐줘"},
+    {scope: "Only edit within these layers: /marks/5"},
+  ]) {
+    const body = requestBody("vision", {...sample, blank: false, guidance: commands, ...opts}, "responses", true);
+    assert.ok(body.instructions!.includes("기본 도형으로 그리는 것은 최후"));
+    assert.ok(!body.instructions!.includes("PRESET IDS"));
+    assert.ok(!body.instructions!.includes("opticalBench"));
+    assert.ok(body.instructions!.length + 700 < normal.instructions!.length);
+    const parts = body.input![0].content;
+    assert.ok(JSON.stringify(parts.at(-2)).includes(commands));
+  }
 });

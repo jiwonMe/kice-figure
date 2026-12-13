@@ -309,6 +309,7 @@ export function useAssistant({
             scope,
             stage,
             selectedArea?.info,
+            refs.editable,
           )),
         reviews,
         correction,

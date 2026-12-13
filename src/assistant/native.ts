@@ -24,11 +24,43 @@ export const presets = {
   magneticMoments: "자기 모멘트",
   pulleyExperiment: "도르래 실험",
 } as const;
+export const nativePreference = `기존에 등록된 전용 요소를 최우선으로 사용한다. 기본 도형으로 그리는 것은 최후의 수단이다.
+Preserve native editable elements. Use connected components and built-in labels, guides and dimensions. Never imitate a graph, circuit, geologic section or apparatus by tracing it with primitives.`;
 export const nativePolicy =
-  `기존에 등록된 전용 요소를 최우선으로 사용한다. 기본 도형으로 그리는 것은 최후의 수단이다.
-Preserve native editable elements. Use connected components and built-in labels, guides and dimensions. Never imitate a graph, circuit, geologic section or apparatus by tracing it with primitives.
+  nativePreference +
+  `
 The following keys are PRESET IDS, not arbitrary mark types or fields. Insert the exact id in value.preset. The editor supplies valid nested data. Optional at={"x":330,"y":176} positions it; optional set overrides only known top-level properties. Prefer leaf patches after insertion.
 ` +
   Object.entries(presets)
     .map(([kind, meaning]) => kind + " · " + meaning)
     .join("\n");
+
+/** Extra keys whose underlying mark differs from the tool name or whose
+ * short Korean title alone does not describe the result. */
+const templateTerms: [keyof typeof presets, RegExp][] = [
+  ["lineChart", /꺾은선(?:차트|그래프)|데이터그래프|자료기반그래프/],
+  ["scatter", /산점도|산포도|산포그래프/],
+  ["table", /(?:^|자료|데이터|행|열)표(?:[를에로는가만도]?그려|으로|형식|정리|삽입)|^(?:표|테이블)$|셀병합|행과열/],
+  ["fraction", /분자와분모|분수식/],
+  ["divisionTree", /분류도|분류트리|이분법/],
+  ["flowCycle", /순환과정|순환도|순환모형/],
+  ["stepPlot", /계단(?:형)?그래프|계단함수/],
+  ["beakers", /(?:여러|두|세|네|[2-6]개(?:의)?)비커|비커(?:두|세|네|[2-6])개/],
+  ["readingStrip", /판독띠|판독선/],
+  ["eventTimeline", /사건연표|타임라인/],
+  ["soundExperiment", /소리실험|음파실험/],
+  ["scaleExperiment", /저울실험/],
+  ["chargedBodies", /대전된물체|대전체/],
+  ["magneticMoments", /자기모멘트/],
+  ["pulleyExperiment", /도르래실험/],
+  ["worldMap", /세계지도|세계전도/],
+  ["koreaMap", /한국지도|한반도|우리나라지도|남한지도/],
+];
+export function relatedPresets(task: string) {
+  const query = task
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\s·,.-]/g, "");
+  const exact = Object.keys(presets).filter((key) => new RegExp("\\b" + key + "\\b", "i").test(task));
+  return [...new Set([...exact, ...templateTerms.filter(([, re]) => re.test(query)).map(([key]) => key)])];
+}
