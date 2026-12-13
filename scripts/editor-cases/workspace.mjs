@@ -2,6 +2,55 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async typeset({page, shot, json, wait}) {
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    const tool = (name) => page.locator(".text-tools").getByRole("button", {name, exact: true});
+    const b = await page.locator(".board").boundingBox();
+    await page.keyboard.press("t");
+    await page.mouse.click(b.x + 100, b.y + 90);
+    await edit.fill("H2O");
+    await edit.press("ArrowLeft");
+    await edit.press("Shift+ArrowLeft");
+    await tool("아래 첨자").click();
+    assert.equal(await edit.inputValue(), "H_{2}O");
+    await edit.press("End");
+    await edit.press("Space");
+    await tool("기호 삽입").click();
+    await shot("text-symbols");
+    await tool("→").click();
+    await page.keyboard.insertText(" O");
+    await edit.press("Control+Period");
+    await page.keyboard.insertText("2−");
+    assert.equal(await edit.inputValue(), "H_{2}O → O^{2−}");
+    await wait(165);
+    await shot("text-scripts");
+    await tool("라벨 수정 완료").click();
+    await wait();
+    assert.equal((await json()).marks[0].encode.update.text.value, "H_{2}O → O^{2−}");
+    await page.keyboard.press("m");
+    await page.mouse.click(b.x + 420, b.y + 202);
+    await edit.fill("1/10");
+    await edit.press("Control+a");
+    await tool("분수 삽입").click();
+    assert.equal(await edit.inputValue(), "\\frac{1}{10}");
+    await edit.press("Shift+Tab");
+    await page.keyboard.insertText("3");
+    await edit.press("Tab");
+    await page.keyboard.insertText("7");
+    await edit.press("Tab");
+    await page.keyboard.insertText("v");
+    await edit.press("Shift+ArrowLeft");
+    await edit.press("Control+i");
+    await edit.press("End");
+    await wait(170);
+    await shot("text-fraction");
+    assert.equal(await edit.inputValue(), "\\frac{3}{7}*v*");
+    assert((await page.locator(".math-sample svg").count()) === 1);
+    await edit.press("Enter");
+    await wait();
+    assert.equal((await json()).marks[1].formula.text, "\\frac{3}{7}*v*");
+    await shot("text-after-format");
+  },
   async reference({page, wait, shot, click, json, attr, drag}) {
     const id = "2024-CSAT-physics2-Q19-F01";
     const btn = (name) => page.getByRole("button", {name, exact: true});

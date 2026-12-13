@@ -1,3 +1,5 @@
+import { formatSelection, nextOperand, type LabelStyle } from '../src/label-format'
+import { LabelToolbar } from './LabelToolbar'
 import { replaceSets } from '../src/venn-edit'
 import type { SetDiagramMark } from '../src/types'
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
@@ -150,6 +152,19 @@ export function InlineText({
 }) {
   const [value, change] = useState(hit.binding.value)
   const [error, warn] = useState('')
+  const [symbols, toggle] = useState(false)
+  const host = hit.source.closest<HTMLElement>('.stage')!
+  const { id, path } = hit.binding
+  const owner = at(doc, path.slice(0, -1))
+  const math =
+    node(doc, id).type === 'drawingGuide' &&
+    (path.includes('formula') || path.at(-1) === 'label') &&
+    !owner?.haloWidth &&
+    !owner?.fill &&
+    !owner?.font
+  const print =
+    !!(doc.page || doc.typography) &&
+    /SM JGothic|SM JMyungJo|Latin Modern Math/.test(hit.target.getAttribute('font-family') ?? '')
   const [layout] = useState(() => dimensions(hit, doc))
   const field = useRef<HTMLTextAreaElement>(null),
     composing = useRef(false),
@@ -194,9 +209,47 @@ export function InlineText({
     done.current = true
     close()
   }
+  const range = (input: HTMLTextAreaElement) => ({ start: input.selectionStart, end: input.selectionEnd })
+  function format(k: LabelStyle) {
+    if (composing.current || !field.current) return
+    const input = field.current
+    const result = formatSelection(input.value, range(input), k)
+    input.value = result.value
+    change(result.value)
+    input.setSelectionRange(result.start, result.end)
+    warn('')
+    toggle(false)
+  }
+  function put(s: string) {
+    if (composing.current || !field.current) return
+    const input = field.current
+    input.setRangeText(s, input.selectionStart, input.selectionEnd, 'end')
+    change(input.value)
+    warn('')
+    toggle(false)
+  }
   function keyboard(e: KeyboardEvent<HTMLTextAreaElement>) {
     e.stopPropagation()
     if (composing.current || e.nativeEvent.isComposing || e.keyCode === 229) return
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && e.code === 'KeyA') {
+      e.preventDefault()
+      e.currentTarget.select()
+      return
+    }
+    if (print && (e.metaKey || e.ctrlKey) && !e.altKey) {
+      const action =
+        e.code === 'KeyI' ? 'italic' : e.code === 'Comma' ? 'sub' : e.code === 'Period' ? 'sup' : undefined
+      if (action) {
+        e.preventDefault()
+        format(action)
+        return
+      }
+    }
+    if (symbols && e.key === 'Escape') {
+      e.preventDefault()
+      toggle(false)
+      return
+    }
     if (e.key === 'Escape') {
       e.preventDefault()
       finish(false)
@@ -208,6 +261,11 @@ export function InlineText({
     if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault()
       const input = e.currentTarget
+      const dest = math && nextOperand(input.value, range(input), e.shiftKey)
+      if (dest) {
+        input.setSelectionRange(dest.start, dest.end)
+        return
+      }
       input.setRangeText('\t', input.selectionStart, input.selectionEnd, 'end')
       change(input.value)
     }
@@ -259,6 +317,7 @@ export function InlineText({
           }}
         />
       </div>
+      <LabelToolbar {...{ host, field, value, math, print, format, put, finish, symbols, toggle }} />
       <div
         id="inline-keys"
         className={error ? 'inline-tip invalid' : 'inline-tip'}
@@ -269,7 +328,7 @@ export function InlineText({
           <>
             Enter 완료
             <span />
-            Shift ↵ 줄바꿈
+            {math && value.includes('\\frac{') ? 'Tab 분자 · 분모' : 'Shift ↵ 줄바꿈'}
             <span />
             Esc 취소
           </>
