@@ -1,5 +1,5 @@
 import {koreaLayout, type KoreaMapMark} from "./korea-map.js";
-import {mapProjection, type WorldMapMark, type MapPin} from "./world-map.js";
+import {countryExtent, mapProjection, type WorldMapMark, type MapPin} from "./world-map.js";
 import {type MapRegion} from "./map-regions.js";
 import type {MapObject} from "./map-places.js";
 export type MapPoint = {x: number; y: number};
@@ -122,6 +122,19 @@ export function fitWorld(m: WorldMapMark, name: string): WorldMapMark {
   const scale = span === 360 ? m.width / 360 : Math.min(m.width / span, m.height / (bottom - top));
   const mid = span === 360 ? p([centralMeridian, lat])![1] : (top + bottom) / 2;
   return {...probe, scale, equator: m.height / 2 - mid * scale};
+}
+export function frameCountries(m: WorldMapMark, ids: string[]): WorldMapMark {
+  const bounds = countryExtent(ids);
+  if (!bounds) return m;
+  const [[west, south], [east, north]] = bounds;
+  const width = east < west ? east + 360 - west : east - west;
+  const centralMeridian = wrap(west + width / 2);
+  const probe = {...m, centralMeridian, equator: 0, scale: 1};
+  const project = mapProjection(probe);
+  const top = project([centralMeridian, Math.min(89.9, north)])![1];
+  const bottom = project([centralMeridian, Math.max(-89.9, south)])![1];
+  const scale = Math.min(m.width / Math.max(0.5, width * 1.3), m.height / Math.max(0.5, (bottom - top) * 1.3));
+  return {...probe, scale, equator: m.height / 2 - ((top + bottom) / 2) * scale};
 }
 export function frameKorea(m: KoreaMapMark, ids: string[]): KoreaMapMark {
   const insets = m.insets?.filter((q) =>

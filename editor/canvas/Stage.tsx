@@ -59,7 +59,8 @@ import { gizmo, movement, type Drag } from './gizmo'
 import { drawingElement, positionMaps, type Drawing } from '../render'
 import { mapPreview, type MapMark } from '../maps/map-preview'
 import type { MapDraft } from '../maps/useMapEdit'
-import { node, round, type Document, type Tool, type Update } from '../model'
+import { useMaps } from '../maps/MapProvider'
+import { markPath, node, round, type Document, type Tool, type Update } from '../model'
 import { useWireTool } from '../circuits/useWireTool'
 import type { CircuitMark } from '../../src/circuits/circuit-types'
 import type { WireRange } from '../../src/circuits/circuit-edit'
@@ -188,6 +189,7 @@ export function Stage({
   const [pageDraft, outlinePage] = useState<LayerBox>()
   const nativePage = printPage(doc)
   const [sweep, paintSweep] = useState<Marquee>()
+  const maps = useMaps()
   const bulk = t.ids.length > 1
   const { width, height } = drawing
   const blankCanvas = !preview && !reference && !doc.marks?.length
@@ -405,6 +407,14 @@ export function Stage({
       }
     }
     const raw = underPointer(svg, e.clientX, e.clientY)[0]
+    if (raw && raw === id && !bulk && !t.owner(id)) {
+      const mark = node(doc, id)
+      if (mark.type === 'koreaMap' || mark.type === 'worldMap') {
+        e.preventDefault()
+        maps.edit(mark as MapMark, markPath(id), batchUpdate)
+        return
+      }
+    }
     if (raw === id && t.framing) {
       t.toggleFrame()
       return

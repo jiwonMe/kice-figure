@@ -15,6 +15,9 @@ import {
 import {readMapData, mapDataText, mapBreaks} from "../../src/maps/map-data.js";
 import {mapPlaces, searchPlaces} from "../../src/maps/map-places.js";
 import {labelIssues, mapItems, arrangeLabels, changeLabels, nudgeLabels} from "../../src/maps/map-labels.js";
+import {composeKorea, recomposeKorea} from "../../src/maps/map-compose.js";
+import {inBox, dragMap} from "../../src/maps/map-drag.js";
+import {legendBox, scaleBox} from "../../src/maps/map-labels.js";
 import {regionFill} from "../../src/maps/map-regions.js";
 const korea: KoreaMapMark = {type: "koreaMap", x: 0, y: 0, width: 340, height: 300, level: "city", fontSize: 14};
 const world: WorldMapMark = {
@@ -134,4 +137,63 @@ test("world editor and renderer use identical geographic points, including symbo
   const enc = mark.encode?.update as Record<string, {value: number}>;
   assert.equal(pos.x, enc.x.value);
   assert.equal(pos.y, enc.y.value);
+});
+
+test("automatic fitting clears legends, scale and island insets without moving a hand-framed view", () => {
+  const m: KoreaMapMark = {
+    ...korea,
+    width: 250,
+    height: 238,
+    insets: [
+      {area: "ulleung", x: 208, y: 8, width: 33, height: 33},
+      {area: "dokdo", x: 208, y: 46, width: 33, height: 33},
+      {area: "jeju", x: 181, y: 193, width: 61, height: 37},
+    ],
+    scaleBar: {x: 10, y: 226, km: 100, fontSize: 12},
+    classes: {breaks: [10, 20, 30], colors: ["#fff", "#ddd", "#aaa", "#888"], legend: {x: 6, y: 6, fontSize: 10}},
+  };
+  const f = composeKorea(m);
+  assert.ok(f.view);
+  const fixtures = [...f.insets!, scaleBox(f)!, legendBox(f)!];
+  let points = 0;
+  koreaLayout(f).footprint((x, y) => {
+    ++points;
+    assert.ok(x >= 5.9 && y >= 5.9 && x <= 244.1 && y <= 232.1);
+    assert.ok(!fixtures.some((b) => inBox({x, y}, b)));
+  });
+  assert.ok(points > 500);
+  assert.deepEqual(composeKorea(f), f);
+  const adjusted = {...f, view: {...f.view, km: f.view.km * 1.8}};
+  assert.equal(recomposeKorea(adjusted, {...adjusted, classes: undefined}).view, adjusted.view);
+  assert.deepEqual(recomposeKorea(f, {...f, classes: undefined}), composeKorea({...f, classes: undefined}));
+});
+test("map grips keep labels, positions, scale units and ellipse axes independently editable", () => {
+  const a = {x: 0, y: 0},
+    b = {x: 18, y: -5};
+  const base = {
+    ...korea,
+    regions: [
+      {id: "11", label: "A"},
+      {id: "26", label: "B"},
+    ],
+    insets: [{area: "jeju" as const, x: 220, y: 231, width: 82, height: 54}],
+    scaleBar: defaultBar(korea),
+  };
+  const drag = (part: Parameters<typeof dragMap>[1]["part"], id = "", shift = false, alt = false) =>
+    dragMap(base, {part, id}, a, b, ["11", "26"], shift, alt) as KoreaMapMark;
+  assert.ok(drag("label", "11", true).regions!.every((r) => r.dx === 18 && r.dy === 0 && r.leader));
+  assert.ok(!drag("label", "11", false, true).regions![0].leader);
+  const box = drag("corner", "jeju").insets![0];
+  assert.ok(Math.abs(box.width / box.height - 82 / 54) < 0.001);
+  assert.equal(drag("corner", "jeju", true).insets![0].height, 49);
+  assert.equal(drag("scale").scaleBar!.km, base.scaleBar.km);
+  assert.ok(drag("km", "", false, true).scaleBar!.km > base.scaleBar.km);
+  const p = {lon: 132, lat: 0, label: "P", area: {rx: 6, ry: 9, angle: 90}};
+  const m = {...world, pins: [p]};
+  const after = dragMap(m, {part: "rx", id: "pin:0"}, a, b, []) as WorldMapMark;
+  assert.deepEqual(after.pins![0].area, {...p.area, rx: 1});
+  const moved = dragMap(m, {part: "point", id: "pin:0"}, a, b, [], true) as WorldMapMark;
+  assert.equal(moved.pins![0].lat, 0);
+  assert.ok(moved.pins![0].lon > p.lon);
+  assert.deepEqual(moved.pins![0].area, p.area);
 });

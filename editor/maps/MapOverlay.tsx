@@ -1,0 +1,264 @@
+import { memo, useEffect, useRef, useState } from 'react'
+import { changeLabels, labelBox, legendBox, scaleBox, type MapItem } from '../../src/maps/map-labels'
+import { koreaLayout } from '../../src/maps/korea-map'
+import { insetTitle } from '../../src/maps/korea-geography'
+import type { MapMark } from './map-preview'
+import type { Studio } from './useMapStudio'
+
+type Path = { id: string; x: number; y: number; d: string }
+const Area = memo(function Area({ r, active, hover }: { r: Path; active: boolean; hover: boolean }) {
+  return (
+    <path
+      data-ms="region"
+      data-key={r.id}
+      data-region-id={r.id}
+      d={r.d}
+      data-active={active || undefined}
+      data-highlight={hover || undefined}
+      vectorEffect="non-scaling-stroke"
+      className="ms-zone"
+    />
+  )
+})
+export function Areas({ s }: { s: Studio }) {
+  const selected = new Set(s.ids)
+  return (
+    <g>
+      {s.paths.map((p) => (
+        <Area key={p.id} r={p} active={selected.has(p.id)} hover={s.hover === p.id} />
+      ))}
+    </g>
+  )
+}
+function AreaGrips({ q, u }: { q: MapItem; u: number }) {
+  if (!q.pin?.area) return null
+  const { rx, ry, angle = 0 } = q.pin.area
+  return (
+    <g transform={'translate(' + q.x + ' ' + q.y + ') rotate(' + angle + ')'} className="ms-grips" data-key={q.id}>
+      <ellipse rx={rx} ry={ry} fill="none" />
+      <path d={'M0,' + -ry + 'v' + -18 * u} fill="none" />
+      <circle data-ms="rx" data-key={q.id} cx={rx} r={4 * u} cursor="ew-resize">
+        <title>가로 반경</title>
+      </circle>
+      <circle data-ms="ry" data-key={q.id} cy={ry} r={4 * u} cursor="ns-resize">
+        <title>세로 반경</title>
+      </circle>
+      <circle data-ms="rotate" data-key={q.id} cy={-ry - 18 * u} r={5 * u} cursor="grab">
+        <title>영역 회전 · Shift 15°</title>
+      </circle>
+    </g>
+  )
+}
+export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: number }) {
+  const { tool, mode, hover } = s
+  const selected = new Set(s.ids)
+  const attention = (q: MapItem) => selected.has(q.id) || hover === q.id
+  const anchors = items.filter((q) => q.pin || (attention(q) && q.row.label))
+  const labels = items.filter((q) => q.row.label)
+  return (
+    <g>
+      {anchors.map((q) => {
+        const pin = q.pin
+        const x = q.x + q.dx,
+          y = q.y + q.dy
+        const r = pin?.area ? 6 * u : Math.max(6 * u, (q.row.radius ?? 0) + 3 * u)
+        const active = attention(q) || (s.routeStart !== undefined && q.id === 'pin:' + s.routeStart)
+        return (
+          <g key={q.id}>
+            {active && q.row.label && (
+              <g className="ms-origin" pointerEvents="none">
+                <line x1={q.x} y1={q.y} x2={x} y2={y} vectorEffect="non-scaling-stroke" />
+                <circle cx={q.x} cy={q.y} r={2.8 * u} vectorEffect="non-scaling-stroke" />
+              </g>
+            )}
+            {pin?.area && (
+              <ellipse
+                data-ms="point"
+                data-key={q.id}
+                cx={q.x}
+                cy={q.y}
+                rx={pin.area.rx}
+                ry={pin.area.ry}
+                transform={'rotate(' + (pin.area.angle ?? 0) + ' ' + q.x + ' ' + q.y + ')'}
+                className="ms-area"
+                data-active={active || undefined}
+                vectorEffect="non-scaling-stroke"
+              />
+            )}
+            {pin && (
+              <circle
+                data-ms="point"
+                data-key={q.id}
+                cx={q.x}
+                cy={q.y}
+                r={r}
+                className="ms-point"
+                data-active={active || undefined}
+                vectorEffect="non-scaling-stroke"
+              />
+            )}
+          </g>
+        )
+      })}
+      {labels.map((q) => {
+        const b = labelBox(q)
+        return (
+          <rect
+            key={q.id}
+            data-ms="label"
+            data-key={q.id}
+            aria-label={s.title(q.id) + ' 기호'}
+            {...b}
+            rx={1.4 * u}
+            className="ms-label-hit"
+            data-active={attention(q) || undefined}
+            data-issue={s.issues.has(q.id) || undefined}
+            vectorEffect="non-scaling-stroke"
+          />
+        )
+      })}
+      {tool !== 'route' && anchors.filter(attention).map((q) => <AreaGrips key={q.id} q={q} u={u} />)}
+      {mode === 'proof' &&
+        labels
+          .filter((q) => !q.pin)
+          .map((q) => {
+            const name = s.title(q.id)
+            const h = 18 * u,
+              w = (name.length * 10.5 + 13) * u
+            const b = labelBox(q)
+            const x = Math.max(0, Math.min(s.m.width - w, b.x + b.width / 2 - w / 2)),
+              y = b.y > h + 3 * u ? b.y - h - 2 * u : b.y + b.height + 2 * u
+            return (
+              <g
+                pointerEvents="none"
+                key={q.id}
+                className="ms-proof-tag"
+                transform={'translate(' + x + ' ' + y + ')'}
+              >
+                <rect width={w} height={h} rx={4 * u} />
+                <text x={w / 2} y={h / 2} textAnchor="middle" dominantBaseline="central" fontSize={11 * u}>
+                  {name}
+                </text>
+              </g>
+            )
+          })}
+    </g>
+  )
+}
+export function MapFurniture({ m, u }: { m: MapMark; u: number }) {
+  const legend = legendBox(m),
+    bar = scaleBox(m)
+  const x = m.type === 'koreaMap' && m.scaleBar ? m.scaleBar.x + m.scaleBar.km * koreaLayout(m).scale : undefined
+  return (
+    <g className="ms-furniture">
+      {m.type === 'koreaMap' &&
+        m.insets?.map((q) => (
+          <g key={q.area} className="ms-inset">
+            <rect
+              data-ms="inset"
+              data-key={q.area}
+              x={q.x}
+              y={q.y}
+              width={q.width}
+              height={q.height}
+              className="ms-edge"
+              vectorEffect="non-scaling-stroke"
+            >
+              <title>{insetTitle[q.area]} 삽도 이동</title>
+            </rect>
+            <rect
+              x={q.x}
+              y={q.y}
+              width={q.width}
+              height={q.height}
+              pointerEvents="none"
+              className="ms-ring"
+              vectorEffect="non-scaling-stroke"
+            />
+            <circle
+              data-ms="corner"
+              data-key={q.area}
+              cx={q.x + q.width}
+              cy={q.y + q.height}
+              r={4.4 * u}
+              vectorEffect="non-scaling-stroke"
+            >
+              <title>삽도 크기 · Shift 자유 비율</title>
+            </circle>
+          </g>
+        ))}
+      {legend && (
+        <rect data-ms="legend" {...legend} className="ms-drag-box" vectorEffect="non-scaling-stroke">
+          <title>범례 이동</title>
+        </rect>
+      )}
+      {bar && m.type === 'koreaMap' && (
+        <g className="ms-bar">
+          <rect data-ms="scale" {...bar} className="ms-drag-box" vectorEffect="non-scaling-stroke">
+            <title>축척 이동</title>
+          </rect>
+          <circle data-ms="km" cx={x} cy={m.scaleBar!.y} r={4.2 * u} vectorEffect="non-scaling-stroke">
+            <title>축척 거리 · Alt 미세 조정</title>
+          </circle>
+        </g>
+      )}
+    </g>
+  )
+}
+export function InlineLabel({ s, item, z }: { s: Studio; item: MapItem; z: number }) {
+  const original = item.row.label ?? ''
+  const [text, draft] = useState(original)
+  const input = useRef<HTMLTextAreaElement>(null)
+  const done = useRef(false)
+  useEffect(() => {
+    input.current?.focus()
+    input.current?.select()
+  }, [])
+  function finish(accept: boolean) {
+    if (done.current) return
+    done.current = true
+    const label = item.pin ? text.replace(/\n/g, ' ') : text
+    if (accept && label !== original)
+      s.change(
+        changeLabels(s.m, [item.id], () => ({ label })),
+        [item.id],
+      )
+    s.edit('')
+  }
+  const w = Math.max(
+    64,
+    Math.min(
+      (Math.max(...text.split('\n').map((v) => v.length)) + 1.5) * item.size * z,
+      Math.max(100, s.m.width * z),
+    ),
+  )
+  return (
+    <textarea
+      aria-label="지도 기호 편집"
+      className="ms-label-editor"
+      ref={input}
+      value={text}
+      rows={Math.max(1, text.split('\n').length)}
+      style={{
+        left: (item.x + item.dx) * z,
+        top: (item.y + item.dy) * z,
+        width: w,
+        fontSize: Math.max(13, item.size * z),
+        lineHeight: 1.12,
+      }}
+      onChange={(e) => draft(e.currentTarget.value)}
+      onBlur={() => finish(true)}
+      onKeyDown={(e) => {
+        e.stopPropagation()
+        if (e.nativeEvent.isComposing) return
+        if (e.key === 'Escape') {
+          e.preventDefault()
+          finish(false)
+        } else if (e.key === 'Enter' && (!e.shiftKey || item.pin)) {
+          e.preventDefault()
+          finish(true)
+        }
+      }}
+    />
+  )
+}

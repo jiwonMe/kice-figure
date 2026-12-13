@@ -1,0 +1,97 @@
+import {type MapObject} from "./map-places.js";
+import {groundPoint, mapRound, moveMap, roundDistance, type MapPoint} from "./map-edit.js";
+import {nudgeLabels, pinIndex, type MapBox} from "./map-labels.js";
+import {mapProjection} from "./world-map.js";
+import {koreaLayout} from "./korea-map.js";
+export type MapPart =
+  | "region"
+  | "pan"
+  | "label"
+  | "point"
+  | "rx"
+  | "ry"
+  | "rotate"
+  | "inset"
+  | "corner"
+  | "scale"
+  | "km"
+  | "legend"
+  | "background";
+export type MapTarget = {part: MapPart; id: string};
+export function marquee(a: MapPoint, b: MapPoint): MapBox {
+  return {x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y)};
+}
+export function inBox(p: MapPoint, b: MapBox) {
+  return p.x >= b.x && p.y >= b.y && p.x <= b.x + b.width && p.y <= b.y + b.height;
+}
+const clamp = (value: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, value));
+// Always derive a sample from the drag origin. Projection rounding therefore
+// cannot accumulate over the many pointer events of one gesture.
+export function dragMap(
+  m: MapObject,
+  hit: MapTarget,
+  a: MapPoint,
+  b: MapPoint,
+  ids: string[],
+  shift = false,
+  alt = false,
+): MapObject {
+  const {id, part} = hit;
+  let dx = b.x - a.x,
+    dy = b.y - a.y;
+  if (shift && !["corner", "rotate", "rx", "ry"].includes(part)) {
+    if (Math.abs(dx) > Math.abs(dy)) dy = 0;
+    else dx = 0;
+  }
+  if (part === "pan") return moveMap(m, a, {x: a.x + dx, y: a.y + dy});
+  if (part === "label") return nudgeLabels(m, ids.includes(id) ? ids : [id], dx, dy, !alt);
+  const move = (p: MapPoint) => ({x: mapRound(p.x + dx), y: mapRound(p.y + dy)});
+  if (part === "legend" && m.classes?.legend) {
+    const l = m.classes.legend;
+    return {...m, classes: {...m.classes, legend: {...l, ...move(l)}}};
+  }
+  if (m.type === "koreaMap") {
+    if (part === "scale" && m.scaleBar) return {...m, scaleBar: {...m.scaleBar, ...move(m.scaleBar)}};
+    if (part === "km" && m.scaleBar) {
+      const km = Math.max(0.001, m.scaleBar.km + dx / koreaLayout(m).scale);
+      return {...m, scaleBar: {...m.scaleBar, km: alt ? mapRound(km) : roundDistance(km)}};
+    }
+    const index = m.insets?.findIndex((q) => q.area === id) ?? -1;
+    if (!m.insets || index < 0) return m;
+    const item = m.insets[index];
+    const scale = Math.max(0.1, 1 + (dx * item.width + dy * item.height) / (item.width ** 2 + item.height ** 2));
+    const width = Math.max(1, mapRound(shift ? item.width + dx : item.width * scale));
+    const height = Math.max(1, mapRound(shift ? item.height + dy : item.height * scale));
+    if (part === "corner" || part === "inset")
+      return {...m, insets: m.insets.with(index, {...item, ...(part === "inset" ? move(item) : {width, height})})};
+    return m;
+  }
+  if (!m.pins) return m;
+  const old = m.pins[pinIndex(id)];
+  if (!old) return m;
+  const project = mapProjection(m);
+  if (part === "point") {
+    const pins = m.pins.map((pin, i) => {
+      if (pin !== old && (!ids.includes(id) || !ids.includes("pin:" + i))) return pin;
+      const [x, y] = project([pin.lon, pin.lat])!;
+      const ll = groundPoint(m, {x: clamp(x + dx, 0, m.width), y: clamp(y + dy, 0, m.height)});
+      return ll ? {...pin, ...ll} : pin;
+    });
+    return {...m, pins};
+  }
+  if (old.area && ["rotate", "rx", "ry"].includes(part)) {
+    const [x, y] = project([old.lon, old.lat])!;
+    const deg = (old.area.angle ?? 0) + (part === "ry" ? 90 : 0);
+    const angle = (deg * Math.PI) / 180;
+    const delta = dx * Math.cos(angle) + dy * Math.sin(angle);
+    const next =
+      (old.area.angle ?? 0) + ((Math.atan2(b.y - y, b.x - x) - Math.atan2(a.y - y, a.x - x)) * 180) / Math.PI;
+    const rotation = (((((shift ? Math.round(next / 15) * 15 : next) + 540) % 360) + 360) % 360) - 180;
+    const area =
+      part === "rotate"
+        ? {...old.area, angle: mapRound(rotation)}
+        : {...old.area, [part]: mapRound(Math.max(0.1, old.area[part === "rx" ? "rx" : "ry"] + delta))};
+    return {...m, pins: m.pins.with(pinIndex(id), {...old, area})};
+  }
+  return m;
+}

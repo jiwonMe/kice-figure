@@ -4,7 +4,7 @@ import { koreaMap, type KoreaMapMark } from '../../src/maps/korea-map'
 import type { Mark } from 'vega'
 
 export type MapMark = WorldMapMark | KoreaMapMark
-const coarse = atlas as unknown as Parameters<typeof worldMap>[1]
+export const coarse = atlas as unknown as Parameters<typeof worldMap>[1]
 const ns = 'http://www.w3.org/2000/svg'
 
 // Only the literal encodings emitted by the two map compilers are drawn here.
@@ -14,7 +14,7 @@ function attr(el: Element, key: string, value: string | number) {
   const next = String(value)
   if (el.getAttribute(key) !== next) el.setAttribute(key, next)
 }
-function paint(parent: SVGElement, marks: Mark[]) {
+export function paint(parent: SVGElement, marks: Mark[]) {
   let i = 0
   for (const mark of marks) {
     const tag = mark.type === 'symbol' ? 'circle' : mark.type === 'rule' ? 'line' : mark.type
@@ -33,7 +33,7 @@ function paint(parent: SVGElement, marks: Mark[]) {
       const v = String(enc[key]?.value ?? 'none')
       return CSS.supports('color', v) ? v : 'none'
     }
-    attr(el, 'fill', color('fill'))
+    attr(el, 'fill', tag === 'text' && !enc.fill ? '#111111' : color('fill'))
     attr(el, 'stroke', color('stroke'))
     attr(el, 'stroke-width', enc.strokeWidth?.value ?? 1)
     attr(el, 'stroke-dasharray', enc.strokeDash?.value ?? 'none')

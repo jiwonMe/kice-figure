@@ -1,0 +1,235 @@
+import assert from "node:assert/strict";
+
+const button = (page, name) => page.getByRole("button", {name, exact: true});
+const studio = (page) => page.locator(".map-studio");
+const input = (page, name) => studio(page).getByLabel(name, {exact: true});
+const startMap = async (page, kind = "한국 지도") => {
+  await button(page, kind).first().click();
+  await studio(page).locator(".ms-sheet").waitFor();
+  await page.waitForTimeout(360);
+};
+const choose = (page, name, opts) => button(studio(page), name).first().click(opts);
+const item = (page, id) =>
+  studio(page)
+    .locator('[data-place="' + id + '"] button')
+    .first();
+const zone = (page, id) => studio(page).locator('[data-region-id="' + id + '"]');
+async function pickZone(page, id, key) {
+  const [x, y] = await zone(page, id).evaluate((el) => {
+    const box = el.getBoundingClientRect();
+    for (let j = 0; j < 13; j++)
+      for (let i = 0; i < 13; i++) {
+        const u = box.left + box.width * (0.5 + Math.cos(i * 0.48) * j * 0.038);
+        const v = box.top + box.height * (0.5 + Math.sin(i * 0.48) * j * 0.038);
+        if (document.elementFromPoint(u, v) === el) return [u, v];
+      }
+    throw Error("No selectable point in " + el.dataset.regionId);
+  });
+  if (key) await page.keyboard.down(key);
+  await page.mouse.click(x, y);
+  if (key) await page.keyboard.up(key);
+}
+const label = (page, id) => studio(page).locator('.ms-label-hit[data-key="' + id + '"]');
+const find = async (page, query, modifier) => {
+  const field = input(page, "지명 검색");
+  await field.fill(query);
+  await field.press(modifier ? modifier + "+Enter" : "Enter");
+  await field.fill("");
+  await field.blur();
+};
+const result = async (page, name = "지도 추가") => {
+  await choose(page, name);
+  await studio(page).waitFor({state: "hidden"});
+  await page.waitForTimeout(450);
+};
+export default {
+  async mapMobile({page, shot, get, wait}) {
+    await startMap(page);
+    await page.setViewportSize({width: 390, height: 802});
+    await wait(300);
+    await shot("map-small");
+    const bounds = async () => assert.ok(await studio(page).evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+    await bounds();
+    await choose(page, "지역");
+    await input(page, "지도 범위").selectOption({label: "수도권"});
+    await choose(page, "시군구");
+    await find(page, "용인시 수지구");
+    await shot("map-small-search");
+    await choose(page, "속성");
+    await shot("map-small-options");
+    await choose(page, "기호 넣기");
+    await choose(page, "속성 패널 닫기");
+    await choose(page, "학생용");
+    await shot("map-small-final");
+    await result(page);
+    await page.setViewportSize({width: 1390, height: 935});
+    await wait(250);
+    const m = await get();
+    assert.equal(m.regions[0].label, "A");
+    assert.equal(m.regions[0].id, "41465");
+  },
+  async mapGestures({page, shot, get, wait, drag}) {
+    await startMap(page);
+    await pickZone(page, "51");
+    await pickZone(page, "43", "Control");
+    await pickZone(page, "47", "Shift");
+    await choose(page, "기호 넣기");
+    assert.equal(await studio(page).locator(".ms-label-hit").count(), 3);
+    await page.keyboard.press("Control+z");
+    assert.equal(await studio(page).locator(".ms-label-hit").count(), 0);
+    await page.keyboard.press("Control+Shift+z");
+    assert.equal(await studio(page).locator(".ms-label-hit").count(), 3);
+    await choose(page, "지도 선택 해제");
+    await choose(page, "지도 이동");
+    await drag(studio(page).locator(".ms-sheet"), 18, -17);
+    await choose(page, "지도 확대");
+    await wait();
+    await shot("map-view");
+    await result(page);
+    const m = await get();
+    assert.ok(m.view?.km > 0);
+    assert.deepEqual(
+      m.regions.map((r) => r.id),
+      ["51", "43", "47"],
+    );
+    assert.deepEqual(
+      m.regions.map((r) => r.label),
+      ["A", "B", "C"],
+    );
+  },
+  async mapData({page, shot, get, wait, drag}) {
+    await startMap(page);
+    await choose(page, "시군");
+    await choose(page, "자료 붙여넣기");
+    const field = page.getByLabel("지도 자료", {exact: true});
+    await field.fill("고성군,10,A\n수원시,20,B");
+    await page.locator(".ms-data-preview [role=alert]").waitFor();
+    assert.ok(await button(page, "자료 적용").isDisabled());
+    await field.fill("지역\t값\t기호\n강원 고성군\t0\tA\n경남 고성군\t30\tB\n수원시\t55\tC\n제주시\t22\tD");
+    await wait(240);
+    await shot("map-data");
+    await button(page, "자료 적용").click();
+    await page.locator(".ms-data-preview").waitFor({state: "hidden"});
+    await wait();
+    await choose(page, "지도 선택 해제");
+    await input(page, "울릉도 · 독도").check();
+    await input(page, "제주도").check();
+    await input(page, "축척").check();
+    await wait();
+    await drag(studio(page).locator("[data-ms=corner][data-key=jeju]"), -21, -13);
+    await drag(studio(page).locator("[data-ms=legend]"), 15, 40);
+    await drag(studio(page).locator("[data-ms=km]"), -45, 0);
+    await shot("map-choropleth");
+    await result(page);
+    const m = await get();
+    assert.equal(m.regions.length, 4);
+    assert.deepEqual(
+      m.regions.map((r) => r.value),
+      [0, 30, 55, 22],
+    );
+    assert.equal(m.insets.length, 3);
+    assert.ok(m.insets[2].width < 0.255 * m.height - 3);
+    assert.ok(m.classes.legend.y > 14);
+    assert.ok(m.scaleBar.km > 0);
+    assert.equal(m.classes.colors.length, 4);
+    assert.ok(m.regions.every((r) => !r.fill));
+  },
+  async mapKorea({page, shot, get, wait, drag}) {
+    await startMap(page);
+    await shot("map-korea-start");
+    await input(page, "지도 범위").selectOption({label: "충청권"});
+    await choose(page, "시군");
+    assert.equal(await studio(page).locator("[data-region-id]").count(), 28);
+    await find(page, "청주시");
+    await find(page, "대전", "Control");
+    await find(page, "충주시", "Control");
+    assert.equal(await studio(page).locator(".ms-order-list>.ms-row").count(), 3);
+    await choose(page, "음영 2");
+    await input(page, "기호 형식").selectOption("korean");
+    await choose(page, "기호 넣기");
+    await choose(page, "겹침 정리");
+    await input(page, "축척").check();
+    await input(page, "시도 경계").check();
+    await wait();
+    await shot("map-korea-selected");
+    await choose(page, "지명 대조");
+    await wait();
+    await shot("map-korea-proof");
+    assert.equal(await studio(page).locator(".ms-proof-tag").count(), 3);
+    await choose(page, "학생용");
+    assert.equal(await studio(page).locator(".ms-proof-tag,.ms-zone,.ms-label-hit").count(), 0);
+    await shot("map-korea-print");
+    await choose(page, "편집");
+    await choose(page, "지도 선택 해제");
+    await drag(label(page, "43110"), 55, -61);
+    await label(page, "43110").dblclick();
+    await input(page, "지도 기호 편집").fill("A");
+    await input(page, "지도 기호 편집").press("Enter");
+    await wait();
+    await shot("map-korea-labeled");
+    await result(page);
+    let m = await get();
+    assert.equal(m.type, "koreaMap");
+    assert.deepEqual(m.provinces, ["30", "36", "43", "44"]);
+    assert.equal(m.level, "city");
+    assert.ok(m.scaleBar.km > 0);
+    assert.ok(m.provinceLines);
+    assert.deepEqual(
+      m.regions.map((r) => r.id),
+      ["43110", "30", "43130"],
+    );
+    assert.deepEqual(
+      m.regions.map((r) => r.label),
+      ["A", "(나)", "(다)"],
+    );
+    assert.ok(m.regions[0].dx > 0 && m.regions[0].dy < 0 && m.regions[0].leader);
+    assert.ok(m.regions.every((r) => r.fill === "#c4c4c4"));
+    await button(page, "지도 편집").first().click();
+    await wait(350);
+    await label(page, "43130").click({button: "right"});
+    await page.getByRole("menuitem", {name: "지명 넣기", exact: true}).click();
+    await wait();
+    await result(page, "적용");
+    m = await get();
+    assert.equal(m.regions[2].label, "충주시");
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await get()).regions[2].label, "(다)");
+  },
+  async mapWorld({page, shot, get, wait}) {
+    await startMap(page, "세계 지도");
+    await shot("map-world-start");
+    await input(page, "세계 지도 범위").selectOption({label: "동아시아"});
+    await wait(500);
+    await choose(page, "기호 찍기");
+    for (const id of ["410", "156", "392"]) await item(page, id).click();
+    await choose(page, "기호 찍기 완료");
+    await choose(page, "경로 그리기");
+    const sheet = await studio(page).locator(".ms-sheet").boundingBox();
+    for (const [x, y] of [
+      [0.25, 0.48],
+      [0.64, 0.78],
+      [0.82, 0.46],
+    ]) {
+      await page.mouse.click(sheet.x + sheet.width * x, sheet.y + sheet.height * y);
+      await wait();
+    }
+    await shot("map-world-routes");
+    await page.keyboard.press("Escape");
+    await result(page);
+    const m = await get();
+    assert.equal(m.type, "worldMap");
+    assert.deepEqual(
+      m.countries.map((q) => q.label),
+      ["A", "B", "C"],
+    );
+    assert.deepEqual(
+      m.pins.map((p) => p.label),
+      ["D", "E", "F"],
+    );
+    assert.deepEqual(m.routes, [
+      {from: 0, to: 1},
+      {from: 1, to: 2},
+    ]);
+  },
+};

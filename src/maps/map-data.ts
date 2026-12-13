@@ -4,7 +4,7 @@ import {patchRows, rowsOf, fontOf} from "./map-edit.js";
 import {type MapClasses} from "./map-regions.js";
 
 export function defaultLegend(m: MapObject) {
-  const s = Math.round(Math.min(fontOf(m) * 0.78, m.width / 19, m.height / 14) * 10) / 10;
+  const s = Math.round(Math.min(fontOf(m) * 0.67, m.width / 23, m.height / 16) * 10) / 10;
   return {x: Math.max(1, s * 0.6), y: Math.max(1, s * 0.6), fontSize: Math.max(0.1, s)};
 }
 export function mapBreaks(data: number[], count: number, method: "quantile" | "equal" = "equal") {
@@ -94,7 +94,8 @@ export function readMapData(m: MapObject, raw: string) {
     const entry = entries.get(r.id)!;
     return {...r, ...entry, ...(entry.value !== undefined && {fill: undefined})};
   });
-  if (values.length && !m.classes) map = {...map, classes: grayClasses(mapBreaks(values, 4), defaultLegend(m))};
+  if (values.length && !m.classes)
+    map = {...map, classes: grayClasses(mapBreaks(values, 4, "quantile"), defaultLegend(m))};
   return {map, entries, errors};
 }
 export function mapDataText(m: MapObject, ids?: string[]) {

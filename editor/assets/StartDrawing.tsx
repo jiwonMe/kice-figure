@@ -1,4 +1,5 @@
-import { ArrowRight, Component } from 'lucide-react'
+import { useMaps } from '../maps/MapProvider'
+import { ArrowRight, Component, Map, Globe2 } from 'lucide-react'
 import type { Tool } from '../model'
 import { definitions } from '../drawing/drawing-tools'
 
@@ -37,10 +38,17 @@ export function StartDrawing({
   choose: (t: Tool) => void
   assets: () => void
 }) {
+  const maps = useMaps()
   return (
     <section className="start-drawing" aria-label="그리기 시작">
       <h3>바로 그리기</h3>
       <div>
+        <button onClick={() => maps.start('koreaMap')} title="시도와 시군구를 선택해 기호와 음영 넣기">
+          <Map />한국 지도
+        </button>
+        <button onClick={() => maps.start('worldMap')} title="국가와 지점을 검색하고 경로 그리기">
+          <Globe2 />세계 지도
+        </button>
         {shortcuts.map(([key, label]) => {
           const [name, Icon, shortcut, tip] = definitions[key]
           return (
@@ -60,7 +68,7 @@ export function StartDrawing({
       </div>
       <button className="start-assets" onClick={assets}>
         <Component />
-        과학 요소 찾아보기
+        전체 요소 찾아보기
         <ArrowRight />
       </button>
       <p aria-live="polite">

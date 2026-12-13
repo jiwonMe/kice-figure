@@ -1,0 +1,392 @@
+import { composeKorea } from '../../src/maps/map-compose'
+import { useState, useMemo, useRef, useEffect, type MouseEvent } from 'react'
+import {
+  Check,
+  ChevronDown,
+  MapPinned,
+  FileSpreadsheet,
+  Search,
+  Plus,
+  X,
+  ListFilter,
+  Scan,
+  AlertTriangle,
+  LocateFixed,
+  CheckCheck,
+} from 'lucide-react'
+import { changeLevel, changeScope, areaName, koreaGroups } from '../../src/maps/korea-edit'
+import { type KoreaMapMark, provinces } from '../../src/maps/korea-map'
+import { koreaScope } from '../../src/maps/korea-geography'
+import { mapPlaces, placeName, provinceNames, searchPlaces } from '../../src/maps/map-places'
+import { pinIndex } from '../../src/maps/map-labels'
+import { regionFill } from '../../src/maps/map-regions'
+import { fitWorld, frameCountries, worldViews } from '../../src/maps/map-edit'
+import { modifier, toggle, type Studio, union } from './useMapStudio'
+
+const levels = [
+  ['province', '시도'],
+  ['city', '시군'],
+  ['district', '시군구'],
+] as const
+function KoreaScope({ s, m }: { s: Studio; m: KoreaMapMark }) {
+  const [manual, customize] = useState(false)
+  const [pending, offer] = useState<ReturnType<typeof changeLevel>>()
+  useEffect(() => offer(undefined), [m])
+  const scope = koreaScope(m)
+  const current = m.include ? 'current' : scope.length === provinces.length ? '' : scope.join(' ')
+  const options = [
+    ...koreaGroups.filter((g) => g.ids.length !== 1),
+    ...provinces.map((p) => ({ ids: [p.id], name: p.name })),
+  ]
+  const commit = (value: KoreaMapMark) => {
+    s.change(value.view && (!m.include || value.include) ? value : composeKorea(value), [])
+    offer(undefined)
+    s.highlight('')
+    s.setTool('select')
+  }
+  function level(next: KoreaMapMark['level']) {
+    const result = changeLevel(m, next)
+    if (result.conflicts.length) offer(result)
+    else commit(result.map)
+  }
+  return (
+    <>
+      <div className="ms-row">
+        <select
+          aria-label="지도 범위"
+          value={current}
+          onChange={(e) => {
+            const ids = e.target.value
+            if (ids !== 'current') commit(changeScope(m, ids ? ids.split(' ') : []))
+          }}
+        >
+          {!options.some((g) => g.ids.join(' ') === current) && <option value={current}>{areaName(m)}</option>}
+          {options.map((g) => (
+            <option key={g.name} value={g.ids.join(' ')}>
+              {g.name}
+            </option>
+          ))}
+        </select>
+        <button
+          className="ms-field"
+          title="여러 시도를 조합해 표시"
+          aria-label="시도 직접 조합"
+          aria-pressed={manual}
+          onClick={() => customize(!manual)}
+        >
+          <ListFilter />
+        </button>
+      </div>
+      {manual && (
+        <div className="ms-provinces">
+          {provinces.map((p) => (
+            <button
+              key={p.id}
+              aria-pressed={scope.includes(p.id)}
+              onClick={() => {
+                const next = scope.length === provinces.length ? [p.id] : toggle(scope, p.id)
+                commit(changeScope(m, next.sort()))
+              }}
+            >
+              {provinceNames[p.id]}
+            </button>
+          ))}
+          <button onClick={() => commit(changeScope(m, []))}>전국</button>
+        </div>
+      )}
+      <div className="ms-segments" role="group" aria-label="행정구역 단위">
+        {levels.map(([key, name]) => (
+          <button key={key} aria-pressed={m.level === key} onClick={() => level(key)}>
+            {name}
+          </button>
+        ))}
+      </div>
+      {pending && (
+        <div className="ms-note" role="alert">
+          <p>단위가 바뀌면 {pending.conflicts.length}곳의 값이나 기호를 그대로 옮길 수 없습니다.</p>
+          <div className="ms-row">
+            <button onClick={() => offer(undefined)}>취소</button>
+            <button className="ms-primary" onClick={() => commit(pending.map)}>
+              제외하고 변경
+            </button>
+          </div>
+        </div>
+      )}
+      {m.level === 'city' && <small>특별시·광역시와 일반구가 있는 시는 하나로 표시합니다.</small>}
+    </>
+  )
+}
+function WorldScope({ s }: { s: Studio }) {
+  const { m } = s
+  if (m.type !== 'worldMap') return null
+  return (
+    <>
+      <select
+        aria-label="세계 지도 범위"
+        value=""
+        onChange={(e) => {
+          if (e.target.value) s.change(fitWorld(m, e.target.value), [])
+        }}
+      >
+        <option value="" disabled>
+          대륙·권역으로 이동
+        </option>
+        {Object.keys(worldViews).map((name) => (
+          <option key={name}>{name}</option>
+        ))}
+      </select>
+      <div className="ms-row">
+        <select
+          aria-label="투영법"
+          value={m.projection ?? 'miller'}
+          onChange={(e) => {
+            const projection = e.target.value as typeof m.projection
+            s.change({ ...m, projection })
+          }}
+        >
+          <option value="miller">밀러 원통 도법</option>
+          <option value="equirectangular">등거리 원통 도법</option>
+          <option value="conic">정각 원뿔 도법</option>
+        </select>
+      </div>
+    </>
+  )
+}
+export function MapSidebar({ s }: { s: Studio }) {
+  const { m, ids, marked } = s
+  const [query, filter] = useState('')
+  const [only, assigned] = useState(false)
+  const anchor = useRef<string>('')
+  const list = useRef<HTMLDivElement>(null)
+  const korea = m.type === 'koreaMap'
+  const matches = useMemo(() => searchPlaces(s.places, query), [s.places, query])
+  const pins =
+    m.type === 'worldMap'
+      ? (m.pins ?? [])
+          .map((_, i) => 'pin:' + i)
+          .filter((id) =>
+            [s.title(id), s.label(id) ?? ''].some((t) => t.toLowerCase().includes(query.toLowerCase())),
+          )
+      : []
+  const choices = only
+    ? marked.filter((id) => matches.some((p) => p.id === id) || pins.includes(id))
+    : [...pins, ...matches.map((p) => p.id)]
+  const fallback = useMemo(() => {
+    if (!korea || !query.trim() || matches.length || only) return []
+    return levels
+      .flatMap(([level, name]) => {
+        const candidates = { ...m, level, include: undefined }
+        return searchPlaces(mapPlaces(candidates), query)
+          .slice(0, 4)
+          .map((p) => ({ p, level, name }))
+      })
+      .slice(0, 5)
+  }, [s.places, query, only])
+  useEffect(() => {
+    list.current?.scrollTo({ top: 0 })
+    anchor.current = ''
+  }, [query, only, s.places])
+  useEffect(() => {
+    if (!query && ids.length && list.current && !list.current.matches(':hover')) {
+      const id = ids.at(-1)
+      list.current.querySelector('[data-place="' + id + '"]')?.scrollIntoView({ block: 'nearest' })
+    }
+  }, [ids])
+  function choose(id: string, e: MouseEvent) {
+    if (query) s.feature('search')
+    if (e.shiftKey && anchor.current && choices.includes(anchor.current)) {
+      const a = choices.indexOf(anchor.current),
+        b = choices.indexOf(id)
+      const range = choices.slice(Math.min(a, b), Math.max(a, b) + 1)
+      s.select(union(ids, a > b ? range.reverse() : range))
+    } else {
+      s.pick(id, modifier(e), true)
+      anchor.current = id
+    }
+  }
+  return (
+    <aside className="ms-left">
+      <section className="ms-section ms-scope">
+        <h3>
+          <MapPinned />
+          지도 범위
+          <button className="ms-minor" title="지역 패널 닫기" onClick={() => s.side('canvas')}>
+            <X />
+          </button>
+        </h3>
+        {korea ? <KoreaScope key={m.level} s={s} m={m} /> : <WorldScope s={s} />}
+      </section>
+      <div className="ms-list-head">
+        <div className="ms-tabs">
+          <button aria-pressed={!only} onClick={() => assigned(false)}>
+            {korea ? '지역' : '국가·지점'}
+          </button>
+          <button aria-pressed={only} onClick={() => assigned(true)}>
+            표시한 곳 <small>{marked.length}</small>
+          </button>
+          <button
+            aria-label="목록에서 여러 지역 선택"
+            title="클릭할 때마다 선택 추가·해제"
+            aria-pressed={s.additive}
+            onClick={() => s.multi(!s.additive)}
+          >
+            <CheckCheck />
+          </button>
+        </div>
+        <div className="ms-filter">
+          <Search />
+          <input
+            ref={s.search}
+            type="text"
+            aria-label="지명 검색"
+            placeholder={korea ? '지명 또는 지역 코드' : '국가명 또는 코드'}
+            value={query}
+            onChange={(e) => filter(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.nativeEvent.isComposing) return
+              if (e.key === 'Enter' && choices.length) {
+                e.preventDefault()
+                if (query) s.feature('search')
+                s.pick(choices[0], modifier(e), true)
+                e.currentTarget.select()
+              }
+            }}
+          />
+          {query ? (
+            <button
+              aria-label="지명 검색 지우기"
+              onClick={() => {
+                filter('')
+                s.search.current?.focus()
+              }}
+            >
+              <X />
+            </button>
+          ) : (
+            <kbd>/</kbd>
+          )}
+        </div>
+        {query && !!choices.length && (
+          <div className="ms-row ms-result">
+            <small>{choices.length}곳</small>
+            <button
+              onClick={() => {
+                s.feature('search')
+                s.select(choices)
+              }}
+            >
+              결과 모두 선택
+            </button>
+          </div>
+        )}
+      </div>
+      <div className="ms-places" ref={list} onPointerLeave={() => s.highlight('')}>
+        {choices.map((id) => {
+          const place = s.names.get(id)
+          const row = s.rows.get(id)
+          const index = ids.indexOf(id)
+          const fill = row && regionFill(row, m.classes)
+          return (
+            <div
+              className="ms-place"
+              key={id}
+              data-place={id}
+              data-selected={index >= 0 || undefined}
+              data-hover={s.hover === id || undefined}
+              onPointerEnter={() => s.highlight(id)}
+            >
+              <button
+                aria-pressed={index >= 0}
+                aria-label={s.title(id, true)}
+                onClick={(e) => choose(id, e)}
+                onDoubleClick={() => {
+                  if (pinIndex(id) >= 0) {
+                    s.select([id])
+                    s.edit(id)
+                    return
+                  }
+                  if (!korea) s.change(frameCountries(m, [id]), [id])
+                }}
+                title={s.title(id, true) + (place ? ' · ' + id : '') + (!s.byId.has(id) ? ' · 도곽 밖' : '')}
+              >
+                <span className="ms-order">
+                  {index >= 0 ? (
+                    ids.length > 1 ? (
+                      index + 1
+                    ) : (
+                      <Check />
+                    )
+                  ) : fill ? (
+                    <i style={{ background: fill }} />
+                  ) : null}
+                </span>
+                <span className="ms-name">
+                  {place?.name ?? s.title(id)}
+                  {place?.group && <small>{place.group}</small>}
+                </span>
+                {s.issues.has(id) && <AlertTriangle className="ms-alert-icon" />}
+                {!s.byId.has(id) && <LocateFixed />}
+                {s.label(id) ? (
+                  <strong>{s.label(id)}</strong>
+                ) : row?.value !== undefined ? (
+                  <small>{row.value}</small>
+                ) : null}
+              </button>
+              <button
+                className="ms-add"
+                aria-label={s.title(id, true) + (index >= 0 ? ' 선택 해제' : ' 선택에 추가')}
+                title={index >= 0 ? '선택 해제' : '선택에 추가'}
+                onClick={() => s.select(toggle(ids, id))}
+              >
+                {index >= 0 ? <X /> : <Plus />}
+              </button>
+            </div>
+          )
+        })}
+        {!choices.length && (
+          <div className="ms-empty">
+            <p>
+              {only && !query ? '음영이나 기호를 지정하면 여기에 모입니다.' : '현재 범위에 검색 결과가 없습니다.'}
+            </p>
+            {fallback.map(({ p, level, name }) => (
+              <button
+                key={level + p.id}
+                className="ms-field"
+                onClick={() => {
+                  if (!korea) return
+                  const result = changeLevel({ ...m, include: undefined }, level)
+                  if (result.conflicts.length) {
+                    s.notify('값이 있는 지도입니다. 왼쪽 위에서 단위를 먼저 변경하세요.')
+                    return
+                  }
+                  s.feature('search')
+                  s.change(result.map, [p.id])
+                }}
+              >
+                {placeName(p)} <small>{name}</small>
+                <ChevronDown />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="ms-list-bottom">
+        <button
+          disabled={!s.regions.length}
+          onClick={() => {
+            s.frame()
+            s.side('canvas')
+          }}
+          title={korea ? '선택한 지역만 남기고 크기 맞추기' : '선택한 국가에 도곽 맞추기'}
+        >
+          <Scan />
+          {korea ? '선택 지역만 보기' : '선택 국가 확대'}
+        </button>
+        <button onClick={() => s.data(true)}>
+          <FileSpreadsheet />
+          자료 붙여넣기
+        </button>
+      </div>
+    </aside>
+  )
+}

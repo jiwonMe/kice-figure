@@ -1,4 +1,4 @@
-import { geoArea, geoConicConformalRaw, geoPath, geoProjection, type GeoRawProjection } from "d3-geo";
+import { geoArea, geoBounds, geoConicConformalRaw, geoPath, geoProjection, type GeoRawProjection } from "d3-geo";
 import { bindText } from "../print/text-source.js";
 import { mapPath } from "./map-path.js";
 import { mapLegend, regionFill, regionLabel, validateRegions, type MapClasses, type MapRegion } from "./map-regions.js";
@@ -105,6 +105,24 @@ function geography(source: WorldTopology) {
     atlases.set(source, geo);
   }
   return geo;
+}
+// Frame the significant land masses of each country without allowing a
+// distant dependency to shrink its mainland to a dot. geoBounds handles
+// countries which straddle the antimeridian.
+export function countryExtent(ids: string[]) {
+  const polygons: number[][][][] = [];
+  for (const f of geography(topology).countries) {
+    if (typeof f.id !== "string" || !ids.includes(f.id)) continue;
+    const shape = f.geometry;
+    const parts =
+      shape.type === "MultiPolygon" ? shape.coordinates : shape.type === "Polygon" ? [shape.coordinates] : [];
+    const ranked = parts
+      .map((rings) => ({ rings, area: geoArea({ type: "Polygon", coordinates: rings }) }))
+      .sort((a, b) => b.area - a.area);
+    for (const part of ranked) if (part.area >= ranked[0].area * 0.028) polygons.push(part.rings);
+  }
+  if (!polygons.length) return;
+  return geoBounds({ type: "MultiPolygon", coordinates: polygons });
 }
 const paths = new Map<string, { land: string; borders: string }>();
 function viewKey(m: WorldMapMark) {

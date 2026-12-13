@@ -1,0 +1,309 @@
+import { memo, useEffect, useRef, useLayoutEffect, useState, type PointerEvent, type MouseEvent } from 'react'
+import { ContextMenu } from 'radix-ui'
+import { koreaMap } from '../../src/maps/korea-map'
+import { mapProjection, worldMap } from '../../src/maps/world-map'
+import { fontOf, mapRound, moveMap, type MapPoint } from '../../src/maps/map-edit'
+import { dragMap, inBox, marquee, type MapPart, type MapTarget } from '../../src/maps/map-drag'
+import { coarse, paint, type MapMark } from './map-preview'
+import { Areas, Markers, MapFurniture, InlineLabel } from './MapOverlay'
+import { Context, Tools, ZoomTools } from './MapTools'
+import { modifier, union, type Studio } from './useMapStudio'
+
+type Gesture = {
+  pointer: number
+  at: MapPoint
+  target: MapTarget
+  start: MapMark
+  ids: string[]
+  add: boolean
+  moved: boolean
+  action: 'move' | 'box' | 'area' | 'place'
+}
+type Sample = { p: MapPoint; shift: boolean; alt: boolean }
+const Layer = memo(function Layer({ m, quick }: { m: MapMark; quick: boolean }) {
+  const g = useRef<SVGGElement>(null)
+  useLayoutEffect(() => {
+    const layer = m.type === 'worldMap' ? worldMap(m, quick ? coarse : undefined) : koreaMap(m)
+    paint(g.current!, layer.marks ?? [])
+  }, [m, quick])
+  return <g ref={g} pointerEvents="none" data-map-layer="true" />
+})
+function local(el: SVGSVGElement, e: { clientX: number; clientY: number }) {
+  const pos = new DOMPoint(e.clientX, e.clientY).matrixTransform(el.getScreenCTM()!.inverse())
+  return { x: pos.x, y: pos.y }
+}
+function hit(el: EventTarget | null): MapTarget {
+  const item = el instanceof Element ? el.closest<SVGElement>('[data-ms]') : null
+  return { part: (item?.dataset.ms ?? 'background') as MapPart, id: item?.dataset.key ?? '' }
+}
+export function MapCanvas({ s }: { s: Studio }) {
+  const { m, mode } = s
+  const host = useRef<HTMLDivElement>(null)
+  const svg = useRef<SVGSVGElement>(null)
+  const gesture = useRef<Gesture | undefined>(undefined)
+  const next = useRef<Sample | undefined>(undefined)
+  const frame = useRef(0)
+  const state = useRef(s)
+  state.current = s
+  const [preview, show] = useState<MapMark>()
+  const [spot, point] = useState<MapPoint>()
+  const [z, fit] = useState(1)
+  const [dragging, drag] = useState(false)
+  const [pointer, cursor] = useState<MapPoint>()
+  const [over, inside] = useState(false)
+  const print = mode === 'print',
+    tool = s.space ? 'hand' : s.tool
+  const g = gesture.current
+  const view = preview ?? m
+  const fast = s.zooming || !!(preview && g?.target.part === 'pan')
+  const multiple = (e: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }) => modifier(e) || s.additive
+  const edit = s.byId.get(s.editId)
+  const scope = !print && !fast && !preview
+  const box = g && spot ? marquee(g.at, spot) : undefined
+  const hover = s.hover && s.byId.get(s.hover)
+  const pos = m.type === 'worldMap' && pointer && over ? mapProjection(m).invert!([pointer.x, pointer.y]) : null
+  const hoverTip = hover ? s.title(hover.id, true) + (s.label(hover.id) ? ' · ' + s.label(hover.id) : '') : ''
+  const coord =
+    pos && Math.abs(pos[1]) <= 90
+      ? [
+          Math.abs(pos[0]).toFixed(1) + '°' + (pos[0] >= 0 ? 'E' : 'W'),
+          Math.abs(pos[1]).toFixed(1) + '°' + (pos[1] >= 0 ? 'N' : 'S'),
+        ].join('  ')
+      : ''
+  function cancel() {
+    if (frame.current) cancelAnimationFrame(frame.current)
+    frame.current = 0
+    next.current = undefined
+    const g = gesture.current
+    gesture.current = undefined
+    if (g && svg.current?.hasPointerCapture(g.pointer)) svg.current.releasePointerCapture(g.pointer)
+    s.cancelDrag.current = null
+    drag(false)
+    show(undefined)
+    point(undefined)
+  }
+  useLayoutEffect(() => {
+    const target = host.current!
+    const observer = new ResizeObserver(() => {
+      const scale = Math.min(target.clientWidth / m.width, target.clientHeight / m.height)
+      if (scale > 0 && Number.isFinite(scale)) fit(scale)
+    })
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [m.width, m.height])
+  useEffect(() => {
+    let timer = 0
+    const el = svg.current!
+    function wheel(e: WheelEvent) {
+      const studio = state.current
+      if (studio.mode === 'print' || studio.editId || gesture.current) return
+      e.preventDefault()
+      const p = local(el, e)
+      const pixels = e.deltaY * (e.deltaMode ? 16 : 1)
+      const factor = Math.exp(Math.max(-0.55, Math.min(0.55, -pixels * 0.002)))
+      if (factor === 1) return
+      studio.spin(true)
+      studio.change(moveMap(studio.m, p, p, factor), studio.ids, 'wheel')
+      studio.highlight('')
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => state.current.spin(false), 140)
+    }
+    el.addEventListener('wheel', wheel, { passive: false })
+    return () => {
+      el.removeEventListener('wheel', wheel)
+      window.clearTimeout(timer)
+      cancelAnimationFrame(frame.current)
+      state.current.cancelDrag.current = null
+    }
+  }, [])
+  function down(e: PointerEvent<SVGSVGElement>) {
+    if (print || s.zooming || !e.isPrimary || e.button > 1 || gesture.current) return
+    if (s.editId) {
+      const focused = document.activeElement
+      if (focused instanceof HTMLElement) focused.blur()
+      return
+    }
+    e.preventDefault()
+    e.currentTarget.focus({ preventScroll: true })
+    const at = local(e.currentTarget, e)
+    const target = tool === 'hand' || e.button === 1 ? { part: 'pan' as const, id: '' } : hit(e.target)
+    const draggable = target.part !== 'background' && target.part !== 'region'
+    const action = draggable
+      ? 'move'
+      : tool === 'area'
+        ? 'area'
+        : tool === 'point' || tool === 'route'
+          ? 'place'
+          : 'box'
+    const start = {
+      pointer: e.pointerId,
+      at,
+      target,
+      start: m,
+      ids: s.ids,
+      add: multiple(e),
+      moved: false,
+      action,
+    } as Gesture
+    gesture.current = start
+    s.cancelDrag.current = cancel
+    // Keep the original target for native double clicks. Capture only once
+    // movement becomes a drag, so click and double-click remain distinct.
+    const node = e.target as SVGElement
+    if (node.setPointerCapture) node.setPointerCapture(e.pointerId)
+  }
+  function update(g: Gesture, { p, shift, alt }: Sample) {
+    if (g.action === 'move') {
+      const draft = dragMap(g.start, g.target, g.at, p, g.ids, shift, alt)
+      show(draft)
+    } else point(p)
+  }
+  function move(e: PointerEvent<SVGSVGElement>) {
+    if (print || s.zooming) return
+    const g = gesture.current,
+      p = local(e.currentTarget, e)
+    if (!g) {
+      const target = hit(e.target)
+      if (m.type === 'worldMap') cursor(p)
+      if (s.hover !== target.id) s.highlight(target.id)
+      return
+    }
+    if (g.pointer !== e.pointerId || g.action === 'place') return
+    if (!g.moved && Math.hypot(p.x - g.at.x, p.y - g.at.y) * z < 3) return
+    if (!g.moved) {
+      g.moved = true
+      e.currentTarget.setPointerCapture(e.pointerId)
+      drag(true)
+      s.highlight('')
+    }
+    next.current = { p, shift: e.shiftKey, alt: e.altKey }
+    if (!frame.current)
+      frame.current = requestAnimationFrame(() => {
+        frame.current = 0
+        if (gesture.current === g && next.current) update(g, next.current)
+      })
+  }
+  function finish(e: PointerEvent<SVGSVGElement>) {
+    const g = gesture.current
+    if (!g || g.pointer !== e.pointerId) return
+    const at = g.at,
+      p = local(e.currentTarget, e)
+    const { part, id } = g.target
+    cancel()
+    if (g.moved && g.action === 'move') {
+      const map = dragMap(g.start, g.target, at, p, g.ids, e.shiftKey, e.altKey)
+      const selected = (part === 'point' || part === 'label') && !s.ids.includes(id) ? [id] : s.ids
+      s.change(map, selected)
+      s.feature('drag')
+    } else if (g.moved && g.action === 'box') {
+      const b = marquee(at, p)
+      const selected = s.items.filter((q) => inBox(q, b)).map((q) => q.id)
+      s.select(g.add ? union(s.ids, selected) : selected)
+    } else if (g.action === 'area') {
+      const b = marquee(at, p)
+      const seed = fontOf(m)
+      const ry = g.moved ? Math.max(0.5, b.height / 2) : seed * 0.58
+      const rx = g.moved ? Math.max(0.5, b.width / 2) : seed
+      s.addPoint(g.moved ? { x: b.x + b.width / 2, y: b.y + b.height / 2 } : at, {
+        rx: mapRound(rx),
+        ry: mapRound(e.shiftKey ? rx : ry),
+      })
+    } else if (g.action === 'place') s.addPoint(at)
+    else if (part === 'region' || part === 'label' || part === 'point') s.pick(id, modifier(e))
+    else if (part === 'background' && !g.add) s.select([])
+  }
+  function context(e: MouseEvent) {
+    if (print || (e.ctrlKey && e.button === 0)) {
+      e.preventDefault()
+      return
+    }
+    const { part, id } = hit(e.target)
+    if (part === 'point' || part === 'label' || part === 'region') {
+      if (!s.ids.includes(id)) s.select(modifier(e) ? union(s.ids, [id]) : [id])
+    }
+  }
+  const zf = Math.max(0.00001, z)
+  return (
+    <div className="ms-canvas" data-mode={mode} data-tool={tool} data-moving={dragging || undefined}>
+      {!print && (
+        <div className="ms-hud">
+          <span>{hoverTip || coord || m.width.toFixed(0) + ' × ' + m.height.toFixed(0)}</span>
+          <ZoomTools s={s} />
+        </div>
+      )}
+      <div className="ms-fit" ref={host}>
+        <ContextMenu.Root>
+          <ContextMenu.Trigger asChild disabled={print}>
+            <div
+              className="ms-paper"
+              onContextMenu={context}
+              style={{ width: m.width * zf, height: m.height * zf }}
+            >
+              <svg
+                ref={svg}
+                className="ms-sheet"
+                role="application"
+                aria-label="지도 캔버스"
+                tabIndex={0}
+                style={{ overflow: m.type === 'koreaMap' ? 'visible' : 'hidden' }}
+                viewBox={'0 0 ' + m.width + ' ' + m.height}
+                onPointerDown={down}
+                onPointerMove={move}
+                onPointerUp={finish}
+                onPointerCancel={cancel}
+                onPointerEnter={() => inside(true)}
+                onPointerLeave={() => {
+                  inside(false)
+                  if (!gesture.current) s.highlight('')
+                }}
+                onDoubleClick={(e) => {
+                  if (print || tool !== 'select') return
+                  const { id, part } = hit(e.target)
+                  if ((part === 'label' || part === 'region' || part === 'point') && s.byId.has(id)) {
+                    s.select([id])
+                    s.edit(id)
+                  }
+                }}
+              >
+                <Layer m={view} quick={fast} />
+                {scope && (
+                  <>
+                    <Areas s={s} />
+                    <Markers s={s} items={s.items} u={1 / zf} />
+                    <MapFurniture m={m} u={1 / zf} />
+                  </>
+                )}
+                {box && g?.action === 'box' && (
+                  <rect {...box} className="ms-marquee" vectorEffect="non-scaling-stroke" />
+                )}
+                {box && g?.action === 'area' && (
+                  <ellipse
+                    cx={box.x + box.width / 2}
+                    cy={box.y + box.height / 2}
+                    rx={box.width / 2}
+                    ry={box.height / 2}
+                    className="ms-marquee"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                )}
+                {s.routeStart !== undefined && pointer && over && s.byId.has('pin:' + s.routeStart) && (
+                  <line
+                    x1={s.byId.get('pin:' + s.routeStart)!.x}
+                    y1={s.byId.get('pin:' + s.routeStart)!.y}
+                    x2={pointer.x}
+                    y2={pointer.y}
+                    className="ms-rubber"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                )}
+              </svg>
+              {edit && <InlineLabel key={edit.id} s={s} item={edit} z={zf} />}
+            </div>
+          </ContextMenu.Trigger>
+          {!print && <Context s={s} />}
+        </ContextMenu.Root>
+      </div>
+      {!print && <Tools s={s} />}
+    </div>
+  )
+}

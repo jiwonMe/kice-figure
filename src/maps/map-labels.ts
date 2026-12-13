@@ -190,7 +190,7 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[]) {
     fixed.push(candidate);
     const dx = mapRound(candidate.x + width / 2 - x),
       dy = mapRound(candidate.y + height / 2 - y);
-    assigned.set(q.id, {dx, dy, leader: Math.hypot(dx, dy) > s * 1.02});
+    assigned.set(q.id, {dx, dy, leader: Math.hypot(dx, dy) > s * 1.02 ? true : undefined});
   }
   return changeLabels(m, [...assigned.keys()], (id) => assigned.get(id)!);
 }

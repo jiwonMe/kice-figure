@@ -1,0 +1,125 @@
+import { ContextMenu } from 'radix-ui'
+import {
+  Eraser,
+  Grab,
+  ListOrdered,
+  MapPinPlus,
+  Minus,
+  MousePointer2,
+  Plus,
+  Route,
+  Scan,
+  ScanLine,
+  CheckCheck,
+  RotateCcw,
+  PenLine,
+  Pipette,
+  Type,
+  Trash2,
+  CircleDashed,
+  WandSparkles,
+  Check,
+  type LucideIcon,
+} from 'lucide-react'
+import { changeLabels } from '../../src/maps/map-labels'
+import { resetView } from './MapAppearance'
+import type { Studio, Tool } from './useMapStudio'
+
+const tools: [Tool, string, string, LucideIcon][] = [
+  ['select', '선택', 'V', MousePointer2],
+  ['stamp', '기호 찍기', 'M', ListOrdered],
+  ['hand', '지도 이동', 'H · Space', Grab],
+  ['point', '지점 찍기', 'P', MapPinPlus],
+  ['area', '영역 표시', 'O', CircleDashed],
+  ['route', '경로 그리기', 'R', Route],
+]
+export function Tools({ s }: { s: Studio }) {
+  const korea = s.m.type === 'koreaMap'
+  const tool = s.space ? 'hand' : s.tool
+  return (
+    <div className="ms-tools" role="toolbar" aria-label="지도 도구">
+      {tools.slice(0, korea ? 3 : 6).map(([id, name, key, Icon]) => (
+        <button
+          key={id}
+          data-tool={id}
+          onClick={() => s.setTool(id)}
+          aria-pressed={tool === id}
+          aria-label={name}
+          title={name + ' · ' + key}
+        >
+          <Icon />
+          {id === 'stamp' && <span>{tool === 'stamp' ? s.next : '기호 찍기'}</span>}
+        </button>
+      ))}
+      <i />
+      <button
+        title="클릭으로 다중 선택"
+        aria-label="다중 선택"
+        aria-pressed={s.additive}
+        onClick={() => {
+          s.setTool('select')
+          s.multi(!s.additive)
+        }}
+      >
+        <CheckCheck />
+      </button>
+    </div>
+  )
+}
+export function ZoomTools({ s }: { s: Studio }) {
+  return (
+    <div className="ms-zoom">
+      <button aria-label="지도 축소" title="지도 축소 · −" onClick={() => s.zoom(1 / 1.23)}>
+        <Minus />
+      </button>
+      <button title="도곽에 맞추기" onClick={() => resetView(s)}>
+        <Scan />
+        맞춤
+      </button>
+      <button aria-label="지도 확대" title="지도 확대 · +" onClick={() => s.zoom(1.23)}>
+        <Plus />
+      </button>
+    </div>
+  )
+}
+export function Context({ s }: { s: Studio }) {
+  const id = s.ids.length === 1 ? s.ids[0] : undefined
+  const marked = s.ids.some((x) => s.label(x))
+  function item(Icon: LucideIcon, title: string, fn: () => void, key?: string) {
+    return (
+      <ContextMenu.Item onSelect={fn}>
+        <Icon />
+        {title}
+        {key && <kbd>{key}</kbd>}
+      </ContextMenu.Item>
+    )
+  }
+  return (
+    <ContextMenu.Portal>
+      <ContextMenu.Content className="ms-menu" collisionPadding={8} onCloseAutoFocus={(e) => e.preventDefault()}>
+        <ContextMenu.Label>
+          {id ? s.title(id, true) : s.ids.length ? s.ids.length + '곳 선택' : '지도'}
+        </ContextMenu.Label>
+        {s.ids.length > 0 && (
+          <>
+            {id && s.byId.has(id) && item(PenLine, '기호 편집', () => s.edit(id), 'Enter')}
+            {item(ListOrdered, '선택 순서로 기호 넣기', () => s.mark())}
+            {s.regions.length > 0 && !s.points.length && item(Type, '지명 넣기', () => s.mark(s.ids, 'name'))}
+            {s.regions.length > 0 && item(Pipette, '회색 음영', () => s.style({ fill: '#c4c4c4' }))}
+            {marked && item(WandSparkles, '기호 겹침 정리', () => s.arrange())}
+            {s.regions.length > 0 &&
+              item(Scan, s.m.type === 'koreaMap' ? '선택 지역만 보기' : '선택 국가 확대', () => s.frame())}
+            <ContextMenu.Separator />
+            {marked &&
+              item(Eraser, '기호만 비우기', () => s.change(changeLabels(s.m, s.ids, () => ({ label: '' }))))}
+            {item(Trash2, '선택한 표시 지우기', () => s.remove(), 'Del')}
+            <ContextMenu.Separator />
+          </>
+        )}
+        {item(Check, '보이는 지역 모두 선택', () => s.select(s.items.map((q) => q.id)), 'Ctrl/⌘ A')}
+        {item(ScanLine, '지명 대조', () => s.setMode('proof'), 'I')}
+        {item(RotateCcw, '도곽에 맞추기', () => resetView(s))}
+      </ContextMenu.Content>
+    </ContextMenu.Portal>
+  )
+}

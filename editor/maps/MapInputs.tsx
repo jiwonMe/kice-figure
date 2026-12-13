@@ -1,0 +1,106 @@
+import { Numeric } from '../properties/PropertyControls'
+import type { ReactNode } from 'react'
+
+export function Measure({
+  value,
+  name,
+  onChange,
+  min = 0.1,
+  max = 120,
+  step = 0.1,
+  unit,
+}: {
+  value: number
+  name: string
+  onChange: (n: number, key?: string) => void
+  min?: number
+  max?: number
+  step?: number
+  unit?: string
+}) {
+  return (
+    <label className="ms-measure">
+      <span>{name}</span>
+      <Numeric value={value} name={name} bounds={[min, max, step]} change={onChange} />
+      {unit && <small>{unit}</small>}
+    </label>
+  )
+}
+export function Toggle({
+  children,
+  checked,
+  change,
+  disabled,
+  tip,
+}: {
+  children: ReactNode
+  checked: boolean
+  change: (next: boolean) => void
+  disabled?: boolean
+  tip?: string
+}) {
+  return (
+    <label className="ms-toggle" title={tip}>
+      <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => change(e.target.checked)} />
+      <span>{children}</span>
+    </label>
+  )
+}
+export function Swatch({
+  color,
+  label,
+  change,
+}: {
+  color: string
+  label: string
+  change: (color: string) => void
+}) {
+  const plain = color.match(/^#([\da-f])([\da-f])([\da-f])$/i)
+  const hex = plain
+    ? '#' +
+      plain
+        .slice(1)
+        .map((v) => v + v)
+        .join('')
+    : /^#[\da-f]{6}$/i.test(color)
+      ? color
+      : '#808080'
+  return (
+    <label className="ms-color" style={{ backgroundColor: color }} title={label + ' · ' + color}>
+      <input type="color" aria-label={label} value={hex} onChange={(e) => change(e.target.value)} />
+    </label>
+  )
+}
+export function LabelField({
+  label,
+  value,
+  placeholder,
+  change,
+}: {
+  label: string
+  value: string
+  placeholder?: string
+  change: (value: string) => void
+}) {
+  return (
+    <input
+      className="ms-input"
+      type="text"
+      aria-label={label}
+      placeholder={placeholder}
+      defaultValue={value}
+      key={value}
+      onBlur={(e) => {
+        if (e.target.value !== value) change(e.target.value)
+      }}
+      onKeyDown={(e) => {
+        if (e.nativeEvent.isComposing) return
+        if (e.key === 'Escape') {
+          e.currentTarget.value = value
+          e.currentTarget.blur()
+        }
+        if (e.key === 'Enter') e.currentTarget.blur()
+      }}
+    />
+  )
+}

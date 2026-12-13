@@ -1,4 +1,4 @@
-import {geoIdentity, geoPath} from "d3-geo";
+import {geoIdentity, geoPath, geoStream} from "d3-geo";
 import {feature, merge, mesh} from "topojson-client";
 import type {Topology, GeometryCollection, Polygon, MultiPolygon} from "topojson-specification";
 import type {Geometry, MultiPolygon as GeoMulti} from "geojson";
@@ -231,7 +231,23 @@ function project(m: KoreaMapMark) {
     );
     division = mapPath(transform, m.detail ?? 0.05)(lines) ?? "";
   }
-  return {paths: [...paths.values()], view, scale, division, outline: outlineFor(m, main, areas, transform), transform};
+  // Measure the main land only. Inset outlines have their own scale.
+  const footprint = (point: (x: number, y: number) => void) => {
+    const noop = () => {};
+    geoStream(
+      geoCollection(main),
+      transform.stream({point, lineStart: noop, lineEnd: noop, polygonStart: noop, polygonEnd: noop, sphere: noop}),
+    );
+  };
+  return {
+    paths: [...paths.values()],
+    view,
+    scale,
+    division,
+    outline: outlineFor(m, main, areas, transform),
+    transform,
+    footprint,
+  };
 }
 const views = new Map<string, ReturnType<typeof project>>();
 export function koreaLayout(m: KoreaMapMark) {

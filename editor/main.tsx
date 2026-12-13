@@ -28,6 +28,7 @@ import { useSelection } from './canvas/useSelection'
 import { MultiInspector, SelectionMenu } from './canvas/SelectionTools'
 import { type Selection } from './canvas/selection'
 import { useMapEdit } from './maps/useMapEdit'
+import { MapProvider } from './maps/MapProvider'
 import { createObject, type Insert } from './objects'
 import { InsertDialog } from './assets/Insert'
 import type { FigureMark } from '../src/types'
@@ -675,7 +676,14 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     </div>
   )
   return (
-    <>
+    <MapProvider
+      create={(kind) => {
+        if (!state) return
+        const mark = createObject(kind, state.drawing, state.doc.marks?.length ?? 0)
+        return mark.type === 'worldMap' || mark.type === 'koreaMap' ? mark : undefined
+      }}
+      add={add}
+    >
       <input
         hidden
         ref={input}
@@ -823,6 +831,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
             </CanvasSpace>
             {!preview && selectionTools.menu && (
               <SelectionMenu
+                update={commit}
                 assist={(v) => ai.launch(v)}
                 fitPage={fitContent}
                 tools={selectionTools}
@@ -978,7 +987,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
           <button onClick={() => void drafts.save()}>다시 저장</button>
         </div>
       )}
-    </>
+    </MapProvider>
   )
 }
 function App() {

@@ -1,18 +1,16 @@
 import { changeLevel, changeScope, koreaGroups, areaName } from '../../src/maps/korea-edit'
 import { useState } from 'react'
 import { ColorControl, Slider, Toggle } from 'dialkit'
-import { Trash2 } from 'lucide-react'
+import { MapPinned, Trash2 } from 'lucide-react'
+import { useMaps } from './MapProvider'
+import { countries } from '../../src/maps/map-places'
 import { Button } from '../components/ui/button'
 import { Input } from '../components/ui/input'
 import { type Path, type Update } from '../model'
-import { countryIds, type WorldMapMark } from '../../src/maps/world-map'
+import { type WorldMapMark } from '../../src/maps/world-map'
 import { provinces, koreaRegions, type KoreaMapMark } from '../../src/maps/korea-map'
 import { binLabel, regionFill, type MapClasses, type MapRegion } from '../../src/maps/map-regions'
 
-const countryNames = new Intl.DisplayNames(['ko'], { type: 'region' })
-const countries = countryIds
-  .map((id) => ({ id, name: countryNames.of(new Intl.Locale('und-' + id).region ?? id) ?? id }))
-  .sort((a, b) => a.name.localeCompare(b.name, 'ko'))
 const selectClass = 'h-8 rounded bg-secondary px-2 w-full'
 type Props = { map: KoreaMapMark | WorldMapMark; base: Path; update: Update }
 
@@ -40,6 +38,7 @@ function NumberField({ label, value, change }: { label: string; value: number; c
   )
 }
 export function MapRegions({ map, base, update }: Props) {
+  const maps = useMaps()
   const korea = map.type === 'koreaMap'
   const regions = korea ? koreaRegions(map) : countries
   const rows = (korea ? map.regions : map.countries) ?? []
@@ -68,6 +67,11 @@ export function MapRegions({ map, base, update }: Props) {
   }
   return (
     <>
+      <Button size="sm" className="w-full" onClick={() => maps.edit(map, base, update)}>
+        <MapPinned />
+        지도 편집
+      </Button>
+      <small className="text-muted-foreground">지도를 더블클릭해 지역 선택 · 기호 배치 · 음영 지정</small>
       {korea && (
         <>
           <select

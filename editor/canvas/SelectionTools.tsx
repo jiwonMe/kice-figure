@@ -7,6 +7,7 @@ import { Numeric } from '../properties/PropertyControls'
 import { PaintField } from '../properties/PaintField'
 import { useState } from 'react'
 import {
+  MapPinned,
   Maximize2,
   Sparkles,
   MoveDown,
@@ -62,7 +63,9 @@ import {
   DropdownMenuShortcut,
   DropdownMenuSeparator,
 } from '../components/ui/dropdown-menu'
-import { node, label, parent, type Document, type Update } from '../model'
+import { useMaps } from '../maps/MapProvider'
+import type { MapMark } from '../maps/map-preview'
+import { markPath, node, label, parent, type Document, type Update } from '../model'
 import type { SelectionTools, Command } from './useSelection'
 import { partSelection } from './selection'
 import type { Alignment } from '../../src/workspace/layer-geometry'
@@ -84,18 +87,21 @@ function name(doc: Document, id: string) {
   return label(node(doc, id), Number(id.split('.').at(-1)))
 }
 export function SelectionMenu({
+  update,
   assist,
   fitPage,
   tools: t,
   doc,
   hidden,
 }: {
+  update: Update
   assist: (selected: boolean) => void
   fitPage: FitPage
   tools: SelectionTools
   doc: Document
   hidden: Set<string>
 }) {
+  const maps = useMaps()
   const site = t.menu
   if (!site) return null
   const { ids, parts, inside } = t,
@@ -157,6 +163,12 @@ export function SelectionMenu({
                   ? name(doc, id)
                   : '아트보드'}
         </DropdownMenuLabel>
+        {id && ids.length === 1 && !site.locked && ['koreaMap', 'worldMap'].includes(node(doc, id).type) && (
+          <DropdownMenuItem onSelect={() => maps.edit(node(doc, id) as MapMark, markPath(id), update)}>
+            <MapPinned />
+            지도 편집
+          </DropdownMenuItem>
+        )}
         {id && !site.locked && (
           <DropdownMenuItem onSelect={() => assist(false)}>
             <Sparkles />

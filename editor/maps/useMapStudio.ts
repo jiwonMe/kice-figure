@@ -1,0 +1,319 @@
+import { composeKorea } from '../../src/maps/map-compose'
+import { metric } from '../workspace/analytics'
+import type { Dimensions } from '../../src/workspace/product-events'
+import { useMemo, useState, useRef } from 'react'
+import { koreaPaths } from '../../src/maps/korea-map'
+import { worldPaths } from '../../src/maps/world-map'
+import { mapPlaces, shortName, placeName } from '../../src/maps/map-places'
+import { type MapMark } from './map-preview'
+import {
+  rowsOf,
+  patchRows,
+  mapSymbols,
+  removeMapItems,
+  fontOf,
+  mapRound,
+  groundPoint,
+  moveMap,
+  frameCountries,
+  frameKorea,
+} from '../../src/maps/map-edit'
+import {
+  arrangeLabels,
+  labelIssues,
+  mapItems,
+  changeLabels,
+  pinIndex,
+  nudgeLabels,
+} from '../../src/maps/map-labels'
+import type { MapRegion } from '../../src/maps/map-regions'
+
+export const sequences = [
+  ['latin', 'A · B · C'],
+  ['korean', '(가) · (나) · (다)'],
+  ['jamo', '㉠ · ㉡ · ㉢'],
+  ['circle', '① · ② · ③'],
+  ['number', '1 · 2 · 3'],
+]
+export type Mode = 'edit' | 'proof' | 'print'
+export type Tool = 'select' | 'stamp' | 'hand' | 'point' | 'area' | 'route'
+type Entry = { map: MapMark; ids: string[] }
+type Timeline = { back: Entry[]; now: Entry; next: Entry[]; key?: string; time?: number }
+export const union = (a: string[], b: string[]) => [...new Set([...a, ...b])]
+export const toggle = (a: string[], id: string) => (a.includes(id) ? a.filter((k) => k !== id) : [...a, id])
+export const modifier = (e: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }) =>
+  e.shiftKey || e.ctrlKey || e.metaKey
+
+export type Studio = ReturnType<typeof useMapStudio>
+export function useMapStudio(initial: MapMark) {
+  const seen = useRef(new Set<string>())
+  const map = initial.type === 'koreaMap' ? 'korea' : 'world'
+  function feature(feature: Dimensions<'Map Feature'>['feature']) {
+    if (seen.current.has(feature)) return
+    seen.current.add(feature)
+    metric('Map Feature', { feature, map })
+  }
+  const [stack, history] = useState<Timeline>({ back: [], now: { map: initial, ids: [] }, next: [] })
+  const { map: m, ids } = stack.now
+  const [hover, highlight] = useState('')
+  const [tool, switchTool] = useState<Tool>('select')
+  const [mode, view] = useState<Mode>('edit')
+  const [additive, multi] = useState(false)
+  const [kind, sequence] = useState('latin')
+  const [paintOnStamp, stampFill] = useState(true)
+  const [editId, edit] = useState('')
+  const [notice, notify] = useState('')
+  const [dataOpen, data] = useState(false)
+  const [panel, side] = useState<'regions' | 'options' | 'canvas'>('canvas')
+  const [space, hold] = useState(false)
+  const [zooming, spin] = useState(false)
+  const [routeStart, from] = useState<number>()
+  const search = useRef<HTMLInputElement>(null)
+  const cancelDrag = useRef<(() => void) | null>(null)
+  const scope = m.type === 'koreaMap' ? JSON.stringify([m.level, m.province, m.provinces, m.include]) : 'world'
+  const places = useMemo(() => mapPlaces(m), [scope])
+  const names = useMemo(() => new Map(places.map((p) => [p.id, p])), [places])
+  const rows = useMemo(() => new Map(rowsOf(m).map((r) => [r.id, r])), [m])
+  const paths = useMemo(() => (m.type === 'koreaMap' ? koreaPaths(m) : zooming ? [] : worldPaths(m)), [m, zooming])
+  const items = useMemo(() => mapItems(m, paths), [m, paths])
+  const byId = useMemo(() => new Map(items.map((q) => [q.id, q])), [items])
+  const issues = useMemo(() => labelIssues(m, items), [m, items])
+  const regions = ids.filter((id) => pinIndex(id) < 0)
+  const points = ids.filter((id) => pinIndex(id) >= 0)
+  const title = (id: string, full = false) => {
+    const place = names.get(id)
+    if (place) return full ? placeName(place) : shortName(place)
+    return pinIndex(id) >= 0 ? '지점 ' + (pinIndex(id) + 1) : id
+  }
+  const label = (id: string) =>
+    m.type === 'worldMap' && pinIndex(id) >= 0 ? m.pins?.[pinIndex(id)]?.label : rows.get(id)?.label
+  const marked = useMemo(
+    () =>
+      [...rows.keys()]
+        .filter((id) => names.has(id))
+        .concat(m.type === 'worldMap' ? (m.pins ?? []).map((_, i) => 'pin:' + i) : []),
+    [m, rows, names],
+  )
+  const symbols = marked.filter((id) => !!label(id))
+  const next = mapSymbols(m, kind, 1)[0]
+  function change(map: MapMark, selection = ids, key?: string) {
+    const time = performance.now()
+    history((old) => {
+      const same = key && key === old.key && time - (old.time ?? 0) < 900
+      const now = { map, ids: selection }
+      if (JSON.stringify(map) === JSON.stringify(old.now.map))
+        return { ...old, now: { ...old.now, ids: selection } }
+      return { back: same ? old.back : [...old.back.slice(-79), old.now], now, next: [], time, key }
+    })
+    notify('')
+  }
+  function select(selected: string[]) {
+    if (selected.length > 1) feature('multiple')
+    history((old) => ({ ...old, now: { ...old.now, ids: selected }, key: undefined }))
+    notify('')
+  }
+  function step(redo = false) {
+    cancelDrag.current?.()
+    history((old) => {
+      const entries = redo ? old.next : old.back
+      if (!entries.length) return old
+      return {
+        now: entries.at(-1)!,
+        back: redo ? [...old.back, old.now] : old.back.slice(0, -1),
+        next: redo ? old.next.slice(0, -1) : [...old.next, old.now],
+      }
+    })
+    edit('')
+    highlight('')
+    from(undefined)
+    notify('')
+  }
+  function setTool(t: Tool) {
+    switchTool(t)
+    view('edit')
+    from(undefined)
+    edit('')
+    notify('')
+  }
+  function setMode(mode: Mode) {
+    if (mode === 'proof' || mode === 'print') feature(mode)
+    view(mode)
+    hold(false)
+    highlight('')
+    edit('')
+    notify('')
+  }
+  function style(patch: Partial<MapRegion>, key?: string) {
+    if (patch.fill) feature('shade')
+    change(
+      patchRows(m, regions, (r) => ({ ...r, ...patch })),
+      ids,
+      key,
+    )
+  }
+  function mark(which = ids, seq = kind, fill = false) {
+    if (!which.length) return
+    feature(seq === 'name' ? 'names' : 'stamp')
+    const values = mapSymbols(m, seq, which.length, which)
+    const changed = changeLabels(m, which, (id, i) => ({ label: seq === 'name' ? title(id) : values[i] }))
+    const colored = fill
+      ? patchRows(
+          changed,
+          which.filter((id) => pinIndex(id) < 0),
+          (r) => (r.fill || r.value !== undefined ? r : { ...r, fill: '#c4c4c4' }),
+        )
+      : changed
+    change(colored, which)
+    setMode('edit')
+  }
+  function pick(id: string, mod = false, fromList = false) {
+    if (mode === 'print') setMode('edit')
+    if (tool === 'route' && pinIndex(id) >= 0) return connect(pinIndex(id))
+    if (tool === 'stamp' && pinIndex(id) < 0 && !mod) {
+      if (label(id)) {
+        select([id])
+        notify('이미 기호가 있습니다. 더블클릭해 수정하세요.')
+        return
+      }
+      feature('stamp')
+      const map = changeLabels(m, [id], () => ({ label: next }))
+      const filled = paintOnStamp
+        ? patchRows(map, [id], (r) => (r.fill || r.value !== undefined ? r : { ...r, fill: '#c4c4c4' }))
+        : map
+      const result = arrangeLabels(filled, mapItems(filled, paths), [id])
+      change(result, union(ids, [id]))
+      return
+    }
+    select(mod || additive ? toggle(ids, id) : [id])
+    if (fromList && !byId.has(id)) notify('도곽 밖의 지역입니다. 범위를 넓혀 확인하세요.')
+  }
+  function remove() {
+    change(removeMapItems(m, ids), [])
+    from(undefined)
+    edit('')
+    highlight('')
+  }
+  function move(x: number, y: number, key?: string) {
+    const labeled = ids.filter((id) => !!label(id))
+    if (labeled.length) change(nudgeLabels(m, labeled, x, y), ids, key)
+  }
+  function arrange(all = false) {
+    const chosen = ids.filter((id) => !!label(id))
+    const targets = all || !chosen.length ? symbols : chosen
+    feature('arrange')
+    change(arrangeLabels(m, items, targets))
+    const count = targets.filter((id) => byId.has(id)).length
+    notify(count ? count + '개 기호의 위치를 정리했습니다.' : '도곽 안에 정리할 기호가 없습니다.')
+  }
+  function frame() {
+    if (!regions.length) return
+    feature('frame')
+    change(m.type === 'koreaMap' ? composeKorea(frameKorea(m, regions)) : frameCountries(m, regions))
+    highlight('')
+  }
+  function connect(i: number) {
+    if (m.type !== 'worldMap' || !m.pins?.[i]) return
+    if (routeStart === undefined || routeStart === i) {
+      from(routeStart === i ? undefined : i)
+      select(['pin:' + i])
+      return
+    }
+    feature('route')
+    const routes = m.routes ?? []
+    if (routes.some((r) => (r.from === routeStart && r.to === i) || (r.from === i && r.to === routeStart)))
+      notify('두 지점 사이에 이미 경로가 있습니다.')
+    else change({ ...m, routes: [...routes, { from: routeStart, to: i }] }, ['pin:' + routeStart, 'pin:' + i])
+    from(i)
+  }
+  function addPoint(pos: { x: number; y: number }, area?: { rx: number; ry: number }) {
+    if (m.type !== 'worldMap') return
+    const ll = groundPoint(m, pos)
+    if (!ll) {
+      notify('유효한 경위도 안에 지점을 찍어 주세요.')
+      return
+    }
+    feature(tool === 'route' ? 'route' : 'point')
+    const size = fontOf(m),
+      pins = m.pins ?? []
+    const pin = {
+      ...ll,
+      label: next,
+      dx: 0,
+      dy: area ? 0 : mapRound(pos.y > 2 * size ? -1.1 * size : 1.1 * size),
+      ...(area ? { area } : { radius: mapRound(Math.max(0.1, size * 0.21)) }),
+    }
+    const routes =
+      tool === 'route' && routeStart !== undefined
+        ? [...(m.routes ?? []), { from: routeStart, to: pins.length }]
+        : m.routes
+    change({ ...m, pins: [...pins, pin], routes }, ['pin:' + pins.length])
+    if (tool === 'route') from(pins.length)
+  }
+  function zoom(factor: number) {
+    const center = { x: m.width / 2, y: m.height / 2 }
+    change(moveMap(m, center, center, factor), ids, 'zoom')
+  }
+  return {
+    m,
+    feature,
+    zooming,
+    spin,
+    ids,
+    hover,
+    highlight,
+    tool,
+    setTool,
+    mode,
+    setMode,
+    additive,
+    multi,
+    kind,
+    sequence,
+    paintOnStamp,
+    stampFill,
+    editId,
+    edit,
+    notice,
+    notify,
+    dataOpen,
+    data,
+    panel,
+    side,
+    space,
+    hold,
+    routeStart,
+    from,
+    search,
+    cancelDrag,
+    places,
+    names,
+    rows,
+    paths,
+    items,
+    byId,
+    issues,
+    regions,
+    points,
+    title,
+    label,
+    marked,
+    symbols,
+    next,
+    change,
+    select,
+    step,
+    style,
+    mark,
+    pick,
+    remove,
+    move,
+    arrange,
+    frame,
+    connect,
+    addPoint,
+    zoom,
+    canUndo: !!stack.back.length,
+    canRedo: !!stack.next.length,
+    dirty: m !== initial,
+  }
+}

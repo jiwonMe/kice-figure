@@ -1,0 +1,299 @@
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import {
+  Undo2,
+  Redo2,
+  Check,
+  Map,
+  Globe2,
+  PanelsLeftBottom,
+  SlidersHorizontal,
+  Eye,
+  ScanSearch,
+  Pencil,
+  AlertTriangle,
+  X,
+  CornerDownLeft,
+} from 'lucide-react'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
+import type { MapMark } from './map-preview'
+import { metric } from '../workspace/analytics'
+import { areaName } from '../../src/maps/korea-edit'
+import { MapSidebar } from './MapSidebar'
+import { MapInspector } from './MapInspector'
+import { MapCanvas } from './MapCanvas'
+import { useMapStudio, type Mode, type Tool } from './useMapStudio'
+import { DataImport } from './MapData'
+import './map-studio.css'
+import './map-canvas.css'
+
+type Props = { initial: MapMark; creating?: boolean; apply: (map: MapMark) => void; close: () => void }
+const modes = [
+  ['edit', '편집', Pencil],
+  ['proof', '지명 대조', ScanSearch],
+  ['print', '학생용', Eye],
+] as const
+const shortcuts: Record<string, Tool> = { v: 'select', m: 'stamp', h: 'hand', p: 'point', o: 'area', r: 'route' }
+export default function MapStudio({ initial, creating, apply, close }: Props) {
+  const s = useMapStudio(initial)
+  const { m } = s
+  const map = m.type === 'koreaMap' ? 'korea' : 'world'
+  const [confirm, ask] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const opened = useRef(false)
+  useEffect(() => {
+    if (!opened.current) metric('Map Studio', { map, action: creating ? 'create' : 'edit' })
+    opened.current = true
+    const release = () => {
+      s.hold(false)
+      s.cancelDrag.current?.()
+    }
+    window.addEventListener('blur', release)
+    return () => window.removeEventListener('blur', release)
+  }, [])
+  function save() {
+    if (s.dataOpen || confirm) return
+    if (s.dirty || creating) apply(JSON.parse(JSON.stringify(m)))
+    metric('Map Studio', { map, action: 'apply' })
+    close()
+  }
+  function leave(discard = false) {
+    if (!discard && s.dirty) {
+      ask(true)
+      return
+    }
+    metric('Map Studio', { map, action: 'cancel' })
+    close()
+  }
+  function escape() {
+    if (s.cancelDrag.current) s.cancelDrag.current()
+    else if (confirm) ask(false)
+    else if (s.dataOpen) s.data(false)
+    else if (s.editId) s.edit('')
+    else if (s.mode !== 'edit') s.setMode('edit')
+    else if (s.panel !== 'canvas') s.side('canvas')
+    else if (s.tool !== 'select') s.setTool('select')
+    else if (s.ids.length) s.select([])
+    else leave()
+  }
+  function key(e: KeyboardEvent) {
+    e.stopPropagation()
+    if (
+      e.nativeEvent.isComposing ||
+      e.defaultPrevented ||
+      (e.target instanceof Element && e.target.closest('input,textarea,select,[role="menu"],[contenteditable]')) ||
+      confirm ||
+      s.dataOpen
+    )
+      return
+    const k = e.key.toLowerCase(),
+      mod = e.metaKey || e.ctrlKey
+    if (mod && k === 'z') s.step(e.shiftKey)
+    else if (mod && k === 'y') s.step(true)
+    else if (mod && k === 'enter') save()
+    else if (mod && k === 'a') s.select(s.items.map((q) => q.id))
+    else if (k === '/' || (mod && k === 'f')) {
+      s.side('regions')
+      requestAnimationFrame(() => s.search.current?.focus())
+    } else if (mod || e.altKey) return
+    else if (k === ' ' && !(e.target instanceof HTMLButtonElement)) s.hold(true)
+    else if (k === 'backspace' || k === 'delete') {
+      if (s.mode === 'edit' && s.ids.length) s.remove()
+    } else if (k === 'enter' && s.ids.length === 1 && !(e.target instanceof HTMLButtonElement)) {
+      s.setMode('edit')
+      s.edit(s.ids[0])
+    } else if (k === 'i') s.setMode(s.mode === 'proof' ? 'edit' : 'proof')
+    else if (k === 'w') s.setMode(s.mode === 'print' ? 'edit' : 'print')
+    else if (k === '+' || k === '=') s.zoom(1.24)
+    else if (k === '-') s.zoom(1 / 1.24)
+    else if (k.startsWith('arrow') && s.ids.length && s.mode === 'edit') {
+      const step = e.shiftKey ? 10 : 1
+      s.move(
+        k === 'arrowleft' ? -step : k === 'arrowright' ? step : 0,
+        k === 'arrowup' ? -step : k === 'arrowdown' ? step : 0,
+        'nudge',
+      )
+    } else if (shortcuts[k] && (map === 'world' || 'vmh'.includes(k))) s.setTool(shortcuts[k])
+    else return
+    e.preventDefault()
+  }
+  const warning = s.issues.size
+  function changeMode(mode: Mode) {
+    s.setMode(mode)
+    s.side('canvas')
+  }
+  const tools = s.tool
+  const hint =
+    s.mode === 'print'
+      ? '학생용 도판에는 편집 표시와 대조용 지명이 나오지 않습니다.'
+      : s.mode === 'proof'
+        ? '파란 지명과 기호를 대조하세요. 지명 표시는 저장되지 않습니다.'
+        : tools === 'stamp'
+          ? '원하는 순서로 지역을 누르세요. 이미 있는 기호는 그대로 유지됩니다.'
+          : tools === 'hand' || s.space
+            ? '드래그해 지도 범위를 옮기세요. 휠로 커서 위치를 확대합니다.'
+            : tools === 'point'
+              ? '지도에 지점을 찍으세요. 점을 끌면 경위도가 함께 바뀝니다.'
+              : tools === 'area'
+                ? '드래그로 타원 범위를 지정하세요. 클릭하면 기본 크기로 들어갑니다.'
+                : tools === 'route'
+                  ? s.routeStart === undefined
+                    ? '출발 지점을 선택하거나 지도를 눌러 새 지점을 만드세요.'
+                    : '다음 지점을 누르세요. Esc로 경로를 끝냅니다.'
+                  : s.ids.length
+                    ? '기호를 드래그해 위치 조정 · 더블클릭해 수정 · 방향키로 미세 이동'
+                    : '클릭해 지역 선택 · Shift 또는 Ctrl/⌘로 추가 · 드래그로 여러 지역 선택'
+  return (
+    <Dialog
+      open
+      onOpenChange={(v) => {
+        if (!v && !s.dataOpen) leave()
+      }}
+    >
+      <DialogContent
+        ref={root}
+        className="map-studio"
+        data-panel={s.panel}
+        showCloseButton={false}
+        onOpenAutoFocus={(e) => {
+          e.preventDefault()
+          root.current?.focus()
+        }}
+        onEscapeKeyDown={(e) => {
+          if (e.isComposing) return e.preventDefault()
+          if (e.target instanceof Element && e.target.closest('[role="menu"]')) return
+          e.preventDefault()
+          if (e.target instanceof HTMLInputElement && e.target === s.search.current) {
+            e.target.blur()
+            return
+          }
+          escape()
+        }}
+        onPointerDownOutside={(e) => {
+          if (s.dirty || s.dataOpen) {
+            e.preventDefault()
+            if (!s.dataOpen) ask(true)
+          }
+        }}
+        onKeyDown={key}
+        onKeyUp={(e) => {
+          e.stopPropagation()
+          if (e.code === 'Space') s.hold(false)
+        }}
+      >
+        <DialogDescription className="sr-only">
+          범위를 정하고 지역과 지점을 선택해 기호를 배치합니다. 적용하면 한 번의 실행 취소로 되돌릴 수 있습니다.
+        </DialogDescription>
+        <header className="ms-head">
+          <DialogTitle>
+            {m.type === 'koreaMap' ? <Map /> : <Globe2 />}지도 편집
+            <span>{m.type === 'koreaMap' ? areaName(m) : '세계 지도'}</span>
+          </DialogTitle>
+          <div className="ms-mode" role="group" aria-label="지도 보기">
+            {modes.map(([id, name, Icon]) => (
+              <button
+                key={id}
+                aria-pressed={s.mode === id}
+                onClick={() => changeMode(id)}
+                title={name + (id === 'proof' ? ' (I)' : id === 'print' ? ' (W)' : '')}
+              >
+                <Icon />
+                {name}
+              </button>
+            ))}
+          </div>
+          <div className="ms-actions">
+            <button
+              aria-label="지도 실행 취소"
+              title="실행 취소 · Ctrl/⌘ Z"
+              disabled={!s.canUndo}
+              onClick={() => s.step()}
+            >
+              <Undo2 />
+            </button>
+            <button
+              aria-label="지도 다시 실행"
+              title="다시 실행 · Ctrl/⌘ Shift Z"
+              disabled={!s.canRedo}
+              onClick={() => s.step(true)}
+            >
+              <Redo2 />
+            </button>
+            <i />
+            <button className="ms-cancel" onClick={() => leave()} aria-label="지도 취소">
+              <X />
+              <span>취소</span>
+            </button>
+            <button className="ms-primary" title="도판에 적용 · Ctrl/⌘ Enter" onClick={save}>
+              <Check />
+              {creating ? '지도 추가' : '적용'}
+            </button>
+          </div>
+        </header>
+        <div className="ms-body">
+          <MapSidebar s={s} />
+          <MapCanvas s={s} />
+          <MapInspector s={s} />
+        </div>
+        <footer className="ms-foot">
+          <button
+            className="ms-panel-toggle"
+            aria-pressed={s.panel === 'regions'}
+            onClick={() => s.side(s.panel === 'regions' ? 'canvas' : 'regions')}
+          >
+            <PanelsLeftBottom />
+            지역
+          </button>
+          <span className="ms-hint" role="status">
+            {s.notice || hint}
+          </span>
+          {warning > 0 && (
+            <button
+              className="ms-warning"
+              title="문제가 있는 기호를 선택합니다"
+              onClick={() => {
+                s.setMode('proof')
+                s.select([...s.issues.keys()])
+                s.side('options')
+              }}
+            >
+              <AlertTriangle />
+              기호 확인 {warning}
+            </button>
+          )}
+          <span className="ms-meta">{map === 'korea' ? 'SGIS · 2025. 1. 1.' : 'Natural Earth · 1:1,000만'}</span>
+          <button
+            className="ms-panel-toggle"
+            aria-pressed={s.panel === 'options'}
+            onClick={() => s.side(s.panel === 'options' ? 'canvas' : 'options')}
+          >
+            <SlidersHorizontal />
+            속성
+          </button>
+        </footer>
+        {s.dataOpen && <DataImport s={s} />}
+        {confirm && (
+          <div
+            className="ms-veil"
+            onPointerDown={(e) => {
+              if (e.target === e.currentTarget) ask(false)
+            }}
+          >
+            <div className="ms-pop" role="alertdialog" aria-label="지도 변경 취소">
+              <h3>지도 편집을 그만둘까요?</h3>
+              <p>아직 적용하지 않은 변경 사항이 사라집니다.</p>
+              <div className="ms-row">
+                <button className="ms-danger" onClick={() => leave(true)}>
+                  변경 사항 버리기
+                </button>
+                <button autoFocus className="ms-primary" onClick={() => ask(false)}>
+                  <CornerDownLeft />
+                  계속 편집
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
+}

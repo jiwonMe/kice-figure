@@ -1483,7 +1483,7 @@ export default {
     await button("그래프 도구 선택").click();
     await page.getByRole("spinbutton", {name: "가로축 최대"}).waitFor();
     await page.keyboard.press("Escape");
-    await button("과학 요소 찾아보기").click();
+    await button("전체 요소 찾아보기").click();
     const select = page.getByRole("combobox", {name: "에셋 분류"});
     await select.selectOption({label: "화학"});
     await page

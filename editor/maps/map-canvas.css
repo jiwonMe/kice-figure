@@ -1,0 +1,428 @@
+.ms-canvas {
+  position: relative;
+  background: #1e1e1e;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  isolation: isolate;
+  display: flex;
+  padding: 57px 34px 86px;
+}
+.ms-canvas[data-mode='print'] {
+  padding-block: 40px;
+}
+.ms-fit {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.ms-paper {
+  position: relative;
+  background: white;
+  box-shadow: 0 3px 12px #0003;
+}
+.ms-sheet {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+  display: block;
+  cursor: default;
+}
+.ms-zone {
+  fill: transparent;
+  stroke: transparent;
+  stroke-linejoin: round;
+  pointer-events: fill;
+  cursor: pointer;
+}
+.ms-zone[data-active] {
+  fill: #0d99ff26;
+  stroke: #0d99ff;
+  stroke-width: 1.65px;
+}
+.ms-zone[data-highlight] {
+  fill: #0d99ff35;
+  stroke: #0885ee;
+  stroke-width: 1.7px;
+}
+.ms-zone[data-highlight][data-active] {
+  fill: #0d99ff50;
+}
+.ms-area,
+.ms-point,
+.ms-label-hit,
+.ms-drag-box {
+  fill: transparent;
+  stroke: none;
+  cursor: move;
+}
+.ms-point[data-active],
+.ms-area[data-active],
+.ms-point:hover,
+.ms-label-hit[data-active],
+.ms-label-hit:hover,
+.ms-drag-box:hover,
+.ms-area:hover {
+  stroke: #0d99ff;
+  stroke-width: 1.5px;
+}
+.ms-label-hit[data-issue] {
+  stroke: #ef920f;
+  stroke-dasharray: 3 2;
+}
+.ms-point,
+.ms-area,
+.ms-label-hit,
+.ms-drag-box,
+.ms-edge {
+  pointer-events: all;
+}
+.ms-origin line,
+.ms-rubber {
+  stroke: #0d99ff;
+  stroke-width: 1px;
+  stroke-dasharray: 4 3;
+  pointer-events: none;
+}
+.ms-origin circle,
+.ms-grips > circle,
+.ms-furniture circle {
+  stroke: #0d99ff;
+  stroke-width: 1.5px;
+  fill: #fff;
+  pointer-events: all;
+}
+.ms-origin circle {
+  pointer-events: none;
+  fill: #0997ff;
+  stroke: #fff;
+}
+.ms-grips > path,
+.ms-grips > ellipse,
+.ms-ring {
+  stroke: #0d99ff;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1px;
+  pointer-events: none;
+}
+.ms-grips > circle:hover,
+.ms-inset circle:hover,
+.ms-bar circle:hover {
+  stroke-width: 2.5px;
+  fill: #ccedff;
+}
+.ms-edge {
+  stroke: transparent;
+  stroke-width: 10px;
+  pointer-events: stroke;
+  cursor: move;
+  fill: none;
+}
+.ms-inset circle {
+  cursor: nwse-resize;
+}
+.ms-bar circle {
+  cursor: ew-resize;
+}
+.ms-inset .ms-ring {
+  opacity: 0;
+}
+.ms-inset:hover .ms-ring {
+  opacity: 1;
+}
+.ms-proof-tag rect {
+  fill: #086ec7;
+}
+.ms-proof-tag text {
+  fill: white;
+  font-family: var(--font);
+  font-weight: 540;
+}
+.ms-marquee {
+  fill: #0d99ff20;
+  stroke: #0d99ff;
+  stroke-width: 1;
+  pointer-events: none;
+}
+.ms-canvas:is([data-tool='area'], [data-tool='point'], [data-tool='stamp'], [data-tool='route'])
+  :is(.ms-sheet, .ms-zone) {
+  cursor: crosshair;
+}
+.ms-canvas[data-tool='hand'] :is(.ms-sheet, .ms-sheet *) {
+  cursor: grab;
+}
+.ms-canvas[data-moving][data-tool='hand'] :is(.ms-sheet, .ms-sheet *) {
+  cursor: grabbing;
+}
+.ms-label-editor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: none;
+  padding: 2px;
+  min-width: 56px;
+  background: #fff;
+  color: #151515;
+  font-family: 'Times New Roman', 'Pretendard Variable', serif;
+  text-align: center;
+  resize: none;
+  overflow: hidden;
+  outline: 1.5px solid #0d99ff;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px white;
+  white-space: pre;
+  z-index: 1;
+}
+.ms-label-editor::selection {
+  background: #b0dcff;
+}
+.ms-hud,
+.ms-tools,
+.ms-zoom {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ms-hud {
+  position: absolute;
+  top: 11px;
+  inset-inline: 14px;
+  justify-content: space-between;
+  pointer-events: none;
+  font-size: 11.5px;
+  color: #bebebe;
+}
+.ms-hud > span {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ms-zoom {
+  pointer-events: auto;
+  gap: 1px;
+  border: 1px solid #ffffff0e;
+  border-radius: 8px;
+  padding: 1px;
+  background: #2c2c2c;
+}
+.ms-zoom button {
+  height: 25px;
+  color: #dbdbdb;
+  font-size: 11.5px;
+}
+.ms-tools {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 13px;
+  box-shadow:
+    0 4px 14px #0005,
+    0 0 0 1px #0003;
+  border: 1px solid #ffffff14;
+  padding: 6px;
+  gap: 3px;
+  background: #2c2c2c;
+  z-index: 2;
+  white-space: nowrap;
+}
+.map-studio .ms-tools button {
+  height: 33px;
+  min-width: 34px;
+  border-radius: 7px;
+  gap: 6px;
+  padding: 0 8px;
+}
+.map-studio .ms-tools button[aria-pressed='true'] {
+  background: #0c8cea;
+  color: white;
+}
+.map-studio .ms-tools button svg {
+  width: 18px;
+  height: 18px;
+}
+.ms-menu {
+  z-index: 90;
+  padding: 5px;
+  min-width: 207px;
+  max-height: var(--radix-context-menu-content-available-height);
+  overflow: auto;
+  border-radius: 9px;
+}
+.ms-menu [role='menuitem'] {
+  height: 29px;
+  gap: 9px;
+  padding: 0 9px;
+  outline: 0;
+  border-radius: 5px;
+}
+.ms-menu [role='menuitem'][data-highlighted] {
+  background: #0c8cea;
+}
+.ms-menu [role='separator'] {
+  height: 1px;
+  margin: 4px -5px;
+  background: var(--ms-line);
+}
+.ms-menu > div:first-child {
+  color: #adadad;
+  font-size: 11px;
+  padding: 7px 9px;
+}
+.ms-menu kbd {
+  font: 11px var(--font);
+  margin-left: auto;
+  color: #ddd;
+}
+
+@media (max-width: 1170px) {
+  .map-studio .ms-body {
+    grid-template-columns: 215px minmax(0, 1fr) 252px;
+  }
+  .ms-canvas {
+    padding-inline: 20px;
+  }
+}
+@media (max-width: 980px), (max-height: 610px) {
+  .map-studio.map-studio {
+    height: 100dvh;
+    width: 100vw;
+    max-width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .map-studio .ms-body {
+    grid-template-columns: 203px minmax(0, 1fr) 244px;
+  }
+  .map-studio .ms-section {
+    padding-inline: 12px;
+  }
+  .map-studio .ms-head {
+    gap: 6px;
+  }
+  .map-studio .ms-head h2 span,
+  .map-studio .ms-meta {
+    display: none;
+  }
+  .map-studio .ms-palette > button,
+  .map-studio .ms-color {
+    width: 22px;
+    height: 22px;
+  }
+  .map-studio .ms-tools button {
+    height: 30px;
+    min-width: 27px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 840px) {
+  .map-studio .ms-body {
+    display: flex;
+  }
+  .map-studio .ms-left,
+  .map-studio .ms-right {
+    width: min(288px, 90vw);
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 5;
+    box-shadow: 0 4px 22px #0007;
+    display: none;
+  }
+  .map-studio .ms-left {
+    left: 0;
+  }
+  .map-studio .ms-right {
+    right: 0;
+  }
+  .map-studio[data-panel='regions'] .ms-left {
+    display: flex;
+  }
+  .map-studio[data-panel='options'] .ms-right {
+    display: block;
+  }
+  .map-studio .ms-canvas {
+    flex: 1;
+  }
+  .map-studio .ms-foot .ms-panel-toggle,
+  .map-studio .ms-body .ms-minor {
+    display: inline-flex;
+    background: var(--ms-control);
+  }
+  .map-studio .ms-right > .ms-minor {
+    margin: 7px 12px 0 auto;
+    display: flex;
+  }
+  .map-studio .ms-foot {
+    height: 46px;
+    gap: 5px;
+    padding: 0 9px;
+  }
+  .map-studio .ms-mode button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 670px) {
+  .map-studio .ms-head {
+    padding: 7px 9px 8px 14px;
+    height: auto;
+    grid-template-columns: 1fr auto;
+  }
+  .map-studio .ms-head h2 span {
+    display: inline;
+  }
+  .map-studio .ms-mode {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .map-studio .ms-mode button {
+    flex: 1;
+  }
+  .map-studio .ms-actions .ms-cancel svg {
+    display: inline-block;
+  }
+  .map-studio .ms-cancel span {
+    display: none;
+  }
+  .map-studio .ms-actions i {
+    display: none;
+  }
+  .map-studio .ms-tools {
+    bottom: 12px;
+  }
+  .map-studio .ms-canvas {
+    padding: 54px 16px 74px;
+  }
+  .map-data-dialog .ms-data-grid {
+    grid-template-columns: 1fr;
+  }
+  .map-data-dialog textarea,
+  .map-data-dialog .ms-data-preview {
+    height: 24dvh;
+  }
+  .map-studio .ms-foot .ms-hint {
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 400px) {
+  .map-studio .ms-tools button {
+    min-width: 25px;
+    padding-inline: 5px;
+  }
+  .map-studio .ms-tools button span {
+    display: none;
+  }
+  .map-studio .ms-head h2 span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-studio button {
+    transition: none;
+  }
+}
