@@ -3,6 +3,7 @@ import { dimensionBaseline, reprojectDimension, type DimensionAxis } from '../sr
 import type { DiagramPoint as Point, DiagramGuide, DiagramAngleGuide } from '../src/diagram-types'
 import type { CommonFields } from './OffsetFields'
 import { Toggle } from 'dialkit'
+import { ArrowLeftRight, AlignHorizontalJustifyCenter } from 'lucide-react'
 import type { Path } from './model'
 import { periodicGuide } from '../src/guide-geometry'
 import { Pick } from './ScienceFields'
@@ -117,6 +118,32 @@ export function MeasurementFields<T>({
           {g.kind === 'dimension' ? (
             <>
               <DimensionProjection {...{ fields, fs, p, g, a, b }} />
+              <div className="science-row">
+                <button
+                  title="치수선을 두 점 사이에 놓고 연장선 없애기"
+                  onClick={() => {
+                    const axis = a.x === b.x ? 'y' : a.y === b.y ? 'x' : 'aligned'
+                    set(p, {
+                      ...g,
+                      axis,
+                      baseline: axis === 'y' ? a.x : axis === 'x' ? a.y : 0,
+                      extension: 0,
+                    })
+                  }}
+                >
+                  <ArrowLeftRight />
+                  두 점 사이
+                </button>
+                {g.label && (
+                  <button
+                    title="표기를 치수선의 가운데로 옮기고 글자 뒤를 비우기"
+                    onClick={() => set(p, { ...g, dx: 0, dy: 0, gap: g.gap ?? g.fontSize ?? fs })}
+                  >
+                    <AlignHorizontalJustifyCenter />
+                    표기 가운데
+                  </button>
+                )}
+              </div>
               {num([...p, 'extension'], '연장 길이', fs * 0.25, 0, 300)}
               {g.label && (
                 <Toggle

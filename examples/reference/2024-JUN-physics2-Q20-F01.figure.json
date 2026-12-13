@@ -1,0 +1,156 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 648, "height": 246},
+  "description": "2024-JUN-physics2-Q20-F01 · 빗면 위의 공과 도착 지점",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "contourDrawing",
+      "name": "경사면",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "빗면",
+          "closed": true,
+          "knots": [{"x": 69.27, "y": 196.88}, {"x": 183.08, "y": 82.87}, {"x": 183.08, "y": 196.88}],
+          "fill": "#c9c9c9",
+          "stroke": "#181818",
+          "strokeWidth": 0.84
+        }
+      ]
+    },
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 10.25, "y": 196.88}, "to": {"x": 641.28, "y": 196.88}, "strokeWidth": 0.86},
+        {"from": {"x": 183.08, "y": 83.42}, "to": {"x": 222, "y": 83.42}, "strokeWidth": 0.89},
+        {
+          "from": {"x": 202.41, "y": 83.24},
+          "to": {"x": 202.41, "y": 196.88},
+          "label": "*h*",
+          "dx": 0,
+          "dy": 1,
+          "fontSize": 28.458,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 202.41,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.74,
+          "gap": 28.7
+        },
+        {
+          "from": {"x": 183.08, "y": 196.88},
+          "to": {"x": 522.18, "y": 196.88},
+          "label": "3*h*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 26.75,
+          "strokeWidth": 0.89,
+          "kind": "dimension",
+          "baseline": 216.31,
+          "axis": "x",
+          "extension": 17.6,
+          "headSize": 10.74
+        }
+      ],
+      "angles": [
+        {
+          "vertex": {"x": 69.27, "y": 196.88},
+          "from": {"x": 183.08, "y": 83},
+          "to": {"x": 183.08, "y": 196.88},
+          "radius": 37.41,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "빗면 위의 공과 도착 지점",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 64.51, "y": 185.62},
+          "end": {"x": 175.68, "y": 74.43},
+          "rise": 0,
+          "mode": "straight",
+          "dash": [5,3.08],
+          "strokeWidth": 1.53
+        },
+        {
+          "id": "B",
+          "start": {"x": 175.68, "y": 74.43},
+          "end": {"x": 522.65, "y": 196.88},
+          "rise": 117.38,
+          "dash": [5,3.08],
+          "strokeWidth": 1.53
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ball",
+          "radius": 11.09,
+          "strokeWidth": 1.54,
+          "vector": {"length": 37.84, "gap": 2.3, "strokeWidth": 2.34, "headLength": 12.55, "headWidth": 9.4, "angle": 45}
+        }
+      ],
+      "annotations": [
+        {"x": 69.42, "y": 207.55, "text": "p", "fontSize": 26.829},
+        {"x": 196.56, "y": 67.95, "text": "q", "fontSize": 28.184},
+        {"x": 125.79, "y": 174.42, "text": "45°", "fontSize": 28.184},
+        {"x": 606.68, "y": 214.15, "text": "수평면", "fontSize": 24.57}
+      ]
+    },
+    {
+      "type": "contourDrawing",
+      "name": "바닥과 만나는 점",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "접점",
+          "closed": true,
+          "knots": [
+            {"x": 65.05, "y": 196.88, "out": {"x": 0, "y": -2.330642}, "in": {"x": 0, "y": 2.330642}},
+            {"x": 69.27, "y": 192.66, "in": {"x": -2.330642, "y": 0}, "out": {"x": 2.330642, "y": 0}},
+            {"x": 73.49, "y": 196.88, "in": {"x": 0, "y": -2.330642}, "out": {"x": 0, "y": 2.330642}},
+            {"x": 69.27, "y": 201.1, "in": {"x": 2.330642, "y": 0}, "out": {"x": -2.330642, "y": 0}}
+          ],
+          "fill": "#000000",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        },
+        {
+          "id": "s2",
+          "title": "접점",
+          "closed": true,
+          "knots": [
+            {"x": 178.78, "y": 82.87, "out": {"x": 0, "y": -2.374824}, "in": {"x": 0, "y": 2.374824}},
+            {"x": 183.08, "y": 78.57, "in": {"x": -2.374824, "y": 0}, "out": {"x": 2.374824, "y": 0}},
+            {"x": 187.38, "y": 82.87, "in": {"x": 0, "y": -2.374824}, "out": {"x": 0, "y": 2.374824}},
+            {"x": 183.08, "y": 87.17, "in": {"x": 2.374824, "y": 0}, "out": {"x": -2.374824, "y": 0}}
+          ],
+          "fill": "#000000",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        }
+      ]
+    }
+  ]
+}

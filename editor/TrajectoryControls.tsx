@@ -76,6 +76,31 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
       change={(v, k) => update([[base, moveArcEndpoint(m, i, end, { ...arc[end], [axis]: v })]], k)}
     />
   )
+  const dashFields = (onPoint: boolean) => {
+    const target = onPoint ? p : arc
+    const fallback = onPoint ? [fs * 0.13, fs * 0.105] : [fs * 0.18, fs * 0.14]
+    const dash = target.dash ?? fallback
+    const names = onPoint ? ['윤곽선 길이', '윤곽선 공백'] : ['선 길이', '간격']
+    const pathKey = [...base, ...(onPoint ? q : path), 'dash']
+    return (
+      <details className="science-detail">
+        <summary>{onPoint ? '윤곽선 점선 간격' : '점선 간격'}</summary>
+        {dash.map((n, k) => (
+          <Numeric
+            key={k}
+            name={names[k] ?? '길이 ' + (k + 1)}
+            value={n}
+            bounds={[0.1, 160, 0.1]}
+            change={(v, key) => {
+              const next = dash.slice()
+              next[k] = v
+              update([[pathKey, next]], key)
+            }}
+          />
+        ))}
+      </details>
+    )
+  }
   const vector = pos?.arrow
   return (
     <>
@@ -114,11 +139,21 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
                 change={(v, k) => update([[[...base, ...q, 'at'], v / 100]], k)}
               />
             )}
-            {choose([...q, 'kind'], '물체 모양', symbolNames, 'dot')}
+            <Pick
+              label="물체 모양"
+              value={pos.kind}
+              options={Object.entries(symbolNames)}
+              change={(value) => {
+                const next = { ...p, kind: value as TrajectorySymbol }
+                if (next.kind !== 'ghost') delete next.dash
+                set(q, next)
+              }}
+            />
             {pos.kind !== 'none' && (
               <>
                 {num([...q, 'radius'], '반지름', defaultRadius(pos.kind), 0.2, 180)}
                 {num([...q, 'strokeWidth'], '윤곽선 굵기', pos.kind === 'dot' ? 0 : sw, 0, 18)}
+                {(pos.kind === 'ghost' || p.dash) && dashFields(true)}
                 {text(
                   [...q, 'fill'],
                   '면 색상',
@@ -219,24 +254,7 @@ export function TrajectoryControls(props: ScienceProps<TrajectoryMark>) {
           <>
             {num([...path, 'strokeWidth'], '경로 굵기', sw, 0.05, 20)}
             {text([...path, 'stroke'], '경로 색상', '#000000')}
-            {(!arc.line || arc.line === 'dashed') && (
-              <details className="science-detail">
-                <summary>점선 간격</summary>
-                {[0, 1].map((k) => (
-                  <Numeric
-                    key={k}
-                    name={k ? '간격' : '선 길이'}
-                    value={arc.dash?.[k] ?? fs * (k ? 0.14 : 0.18)}
-                    bounds={[0.1, 160, 0.1]}
-                    change={(v, key) => {
-                      const dash = arc.dash?.slice() ?? [fs * 0.18, fs * 0.14]
-                      dash[k] = v
-                      update([[[...base, ...path, 'dash'], dash]], key)
-                    }}
-                  />
-                ))}
-              </details>
-            )}
+            {(!arc.line || arc.line === 'dashed') && dashFields(false)}
           </>
         )}
         <div className="science-row">

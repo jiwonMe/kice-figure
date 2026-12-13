@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 537, "height": 231},
+  "description": "2026-CSAT-physics2-Q20-F01 · 두 물체의 공통 출발점과 최고점 높이 비교",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 8.3, "y": 193.14}, "to": {"x": 527.24, "y": 193.14}, "strokeWidth": 0.96},
+        {
+          "from": {"x": 30.74, "y": 193.14},
+          "to": {"x": 429.79, "y": 193.14},
+          "label": "15*R*",
+          "dx": 1,
+          "dy": 0,
+          "fontSize": 28.89,
+          "strokeWidth": 0.96,
+          "kind": "dimension",
+          "baseline": 212.67,
+          "axis": "x",
+          "extension": 10.75,
+          "headSize": 10.74
+        },
+        {
+          "from": {"x": 249.07, "y": 18.75},
+          "to": {"x": 249.07, "y": 124.85},
+          "label": "4*R*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 28.366,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 249.07,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.74,
+          "gap": 27.7
+        },
+        {"from": {"x": 229.58, "y": 18.83}, "to": {"x": 260.93, "y": 18.83}, "strokeWidth": 0.86},
+        {"from": {"x": 229.57, "y": 124.79}, "to": {"x": 260.81, "y": 124.79}, "strokeWidth": 0.86}
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "두 물체의 공통 출발점과 최고점 높이 비교",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 30.74, "y": 185.77},
+          "end": {"x": 429.79, "y": 185.77},
+          "rise": 166.95,
+          "dash": [5.87,3.22],
+          "strokeWidth": 0.97
+        },
+        {
+          "id": "B",
+          "start": {"x": 30.74, "y": 185.77},
+          "end": {"x": 429.79, "y": 185.77},
+          "rise": 61.04,
+          "dash": [5.87,3.22],
+          "strokeWidth": 0.96
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 7.04,
+          "strokeWidth": 1.03,
+          "vector": {
+            "length": 35.38,
+            "label": {"text": "*v*", "dx": -14.71, "dy": -4.39, "fontSize": 28.782},
+            "gap": 2.44,
+            "strokeWidth": 2.42,
+            "headLength": 12.72,
+            "headWidth": 9.56
+          }
+        },
+        {
+          "arc": "A",
+          "at": "peak",
+          "kind": "ghost",
+          "radius": 6.82,
+          "label": {"text": "A", "dx": -11.35, "dy": 19.69, "fontSize": 28.782},
+          "strokeWidth": 1.04,
+          "dash": [4.46,2.64]
+        },
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "none",
+          "vector": {
+            "length": 35.08,
+            "label": {"text": "*v*", "dx": 1.4, "dy": 9.27, "fontSize": 27.45},
+            "gap": 9.89,
+            "strokeWidth": 2.42,
+            "headLength": 12.72,
+            "headWidth": 9.56
+          }
+        },
+        {
+          "arc": "B",
+          "at": "peak",
+          "kind": "ghost",
+          "radius": 6.93,
+          "label": {"text": "B", "dx": -11.45, "dy": 21.91, "fontSize": 28.249},
+          "strokeWidth": 1.02,
+          "dash": [4.46,2.64]
+        },
+        {"arc": "A", "at": 1, "kind": "outline", "radius": 6.85, "strokeWidth": 1.07}
+      ],
+      "annotations": [
+        {"x": 19.94, "y": 201.88, "text": "p", "fontSize": 27.913},
+        {"x": 440.49, "y": 200.88, "text": "q", "fontSize": 27.371},
+        {"x": 490.34, "y": 208.9, "text": "수평면", "fontSize": 25.027}
+      ]
+    },
+    {
+      "type": "contourDrawing",
+      "name": "바닥과 만나는 점",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "접점",
+          "closed": true,
+          "knots": [
+            {"x": 26.43, "y": 193.14, "out": {"x": 0, "y": -2.380347}, "in": {"x": 0, "y": 2.380347}},
+            {"x": 30.74, "y": 188.83, "in": {"x": -2.380347, "y": 0}, "out": {"x": 2.380347, "y": 0}},
+            {"x": 35.05, "y": 193.14, "in": {"x": 0, "y": -2.380347}, "out": {"x": 0, "y": 2.380347}},
+            {"x": 30.74, "y": 197.45, "in": {"x": 2.380347, "y": 0}, "out": {"x": -2.380347, "y": 0}}
+          ],
+          "fill": "#000000",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        },
+        {
+          "id": "s2",
+          "title": "접점",
+          "closed": true,
+          "knots": [
+            {"x": 425.48, "y": 193.14, "out": {"x": 0, "y": -2.380347}, "in": {"x": 0, "y": 2.380347}},
+            {"x": 429.79, "y": 188.83, "in": {"x": -2.380347, "y": 0}, "out": {"x": 2.380347, "y": 0}},
+            {"x": 434.1, "y": 193.14, "in": {"x": 0, "y": -2.380347}, "out": {"x": 0, "y": 2.380347}},
+            {"x": 429.79, "y": 197.45, "in": {"x": 2.380347, "y": 0}, "out": {"x": -2.380347, "y": 0}}
+          ],
+          "fill": "#000000",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        }
+      ]
+    }
+  ]
+}

@@ -370,6 +370,86 @@ async function horizontalRig(ctx, second) {
   assert.equal(result[0].bodies.length, second ? 6 : 3);
 }
 export default {
+  async trajectoryFromBlank(ctx) {
+    const {page, wait} = ctx;
+    const {tool, numbers, color, stroke, point, button, label, write, finish} = await board(
+      ctx,
+      "2023-SEP-physics2-Q05-F01",
+      375,
+      240,
+    );
+    for (const [x, y, r, b, w] of [
+      [14.73, 115.73, 94.25, 115.73, 1.67],
+      [93.43, 115.68, 93.43, 194.15, 1.63],
+      [92.58, 194.15, 362.03, 194.15, 1.8],
+      [14.73, 194.15, 92.58, 194.15, 0.95],
+    ]) {
+      await tool("l");
+      await color("선 색상", "000000");
+      await numbers("선 굵기", w);
+      await stroke(x, y, r, b);
+    }
+    await button("점선").click();
+    await wait();
+    await numbers("선 길이", 3.5);
+    await numbers("공백", 3.2);
+    await tool("d");
+    await numbers("선 굵기", 0.94);
+    await numbers("글자 크기", 28.447);
+    await stroke(53.92, 115.83, 53.92, 194.15);
+    await button("두 점 사이").click();
+    await numbers("화살촉 크기", 10.74);
+
+    const text = page.getByRole("textbox", {name: "표기", exact: true}).first();
+    await text.fill("*h*");
+    await text.press("Tab");
+    await wait();
+    await button("표기 가운데").click();
+    await numbers("비울 길이", 25.3);
+    await tool("Shift+k");
+    await numbers("선 굵기", 1.14);
+    await numbers("글자 크기", 26.65);
+    await stroke(88.22, 106.23, 333.55, 184.86);
+    await numbers("중간 높이", 82.53);
+    const detail = async (name) => page.getByText(name, {exact: true}).last().click();
+    await detail("점선 간격");
+    await numbers("선 길이", 3.83);
+    await numbers("간격", 3.15);
+    for (const [i, x, y, len, off, weight, tx, ty, fs] of [
+      [1, 88.22, 106.23, 34.36, 3.46, 2.47, -11.3, -18.6, 28.782],
+      [2, 182.11, 58.39, 34.22, 4, 2.28, 2.35, -21.6, 28.249],
+      [3, 333.55, 184.86, 33.92, 4.64, 2.46, -13.93, -6.74, 26.383],
+    ]) {
+      await button(i === 3 ? "빈 원 놓기" : "점선 원 놓기").click();
+      await page.mouse.move(...point(x, y));
+      await page.mouse.click(...point(x, y));
+      await wait();
+      await numbers("반지름", i === 3 ? 8.61 : 8.77);
+      await numbers("윤곽선 굵기", i === 3 ? 1.08 : 0.92);
+      if (i !== 3) {
+        await detail("윤곽선 점선 간격");
+        await numbers("윤곽선 길이", 3.24);
+        await numbers("윤곽선 공백", 2.78);
+      }
+      await button("속도 추가").click();
+      await wait();
+      await numbers("화살표 길이", len);
+      await numbers("물체와 간격", off);
+      await numbers("화살표 굵기", weight);
+      await detail("화살촉");
+      await numbers("화살촉 길이", 12.7);
+      await numbers("화살촉 너비", 9.33);
+      await label("속도 표기", "*v*_" + i, tx, ty, fs);
+    }
+    await write(92.72, 216.46, "수평면", 24.686);
+    const result = await finish();
+    const arc = result.find((m) => m.type === "trajectory");
+    assert.deepEqual(
+      arc.points.map((p) => p.at),
+      [0, "peak", 1],
+    );
+    assert(arc.points.every((p) => p.vector?.label?.text));
+  },
   async rulerFromBlank(ctx) {
     const {page, wait, shot} = ctx;
     const {tool, numbers, clickAt, button, stroke, finish, label} = await board(

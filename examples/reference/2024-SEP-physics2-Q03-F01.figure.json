@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 378, "height": 162},
+  "description": "2024-SEP-physics2-Q03-F01 · 최고점을 지나는 공의 운동",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [{"from": {"x": 10.05, "y": 120.85}, "to": {"x": 370.05, "y": 120.85}, "strokeWidth": 1.08}],
+      "angles": [
+        {
+          "vertex": {"x": 38.3, "y": 120.85},
+          "from": {"x": 90.8, "y": 120.85},
+          "to": {"x": 80.1, "y": 79.42},
+          "radius": 27.12,
+          "square": false,
+          "rays": false
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "최고점을 지나는 공의 운동",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 38.27, "y": 112.77},
+          "end": {"x": 340.86, "y": 112.77},
+          "rise": 71.54,
+          "dash": [4.18,2.86],
+          "strokeWidth": 0.86
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ghost",
+          "radius": 7.79,
+          "strokeWidth": 1.04,
+          "vector": {"length": 38.08, "gap": 2.34, "strokeWidth": 2.44, "headLength": 12.9, "headWidth": 9.53, "angle": 45}
+        },
+        {
+          "arc": "A",
+          "at": "peak",
+          "kind": "dot",
+          "radius": 4.31,
+          "label": {"text": "q", "dx": 0, "dy": 13.51, "fontSize": 28.249}
+        },
+        {"arc": "A", "at": 1, "kind": "outline", "radius": 7.83, "strokeWidth": 1.12}
+      ],
+      "annotations": [
+        {"x": 188.98, "y": 23.57, "text": "최고점", "fontSize": 24.721},
+        {"x": 85.95, "y": 104.33, "text": "45°", "fontSize": 28.455},
+        {"x": 37.63, "y": 133.2, "text": "p", "fontSize": 26.829},
+        {"x": 332.68, "y": 140.05, "text": "수평면", "fontSize": 24.793}
+      ]
+    },
+    {
+      "type": "contourDrawing",
+      "name": "바닥과 만나는 점",
+      "x": 0,
+      "y": 0,
+      "shapes": [
+        {
+          "id": "s1",
+          "title": "접점",
+          "closed": true,
+          "knots": [
+            {"x": 33.98, "y": 120.85, "out": {"x": 0, "y": -2.38587}, "in": {"x": 0, "y": 2.38587}},
+            {"x": 38.3, "y": 116.53, "in": {"x": -2.38587, "y": 0}, "out": {"x": 2.38587, "y": 0}},
+            {"x": 42.62, "y": 120.85, "in": {"x": 0, "y": -2.38587}, "out": {"x": 0, "y": 2.38587}},
+            {"x": 38.3, "y": 125.17, "in": {"x": 2.38587, "y": 0}, "out": {"x": -2.38587, "y": 0}}
+          ],
+          "fill": "#000000",
+          "stroke": "#181818",
+          "strokeWidth": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 624, "height": 243},
+  "description": "2024-JUN-physics2-Q18-F01 · 양쪽에서 같은 점에 이르는 두 물체",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "drawingGuide",
+      "x": 0,
+      "y": 0,
+      "name": "기준선과 거리 표시",
+      "strokeWidth": 0.95,
+      "fontSize": 26.65,
+      "guides": [
+        {"from": {"x": 13.66, "y": 193.87}, "to": {"x": 609.83, "y": 193.87}, "strokeWidth": 0.89},
+        {
+          "from": {"x": 80.57, "y": 193.87},
+          "to": {"x": 361.08, "y": 193.87},
+          "label": "2*d*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 28.89,
+          "strokeWidth": 0.93,
+          "kind": "dimension",
+          "baseline": 214.36,
+          "axis": "x",
+          "extension": 11.49,
+          "headSize": 11.12
+        },
+        {
+          "from": {"x": 361.08, "y": 193.87},
+          "to": {"x": 501.32, "y": 193.87},
+          "label": "*d*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 28.355,
+          "strokeWidth": 0.93,
+          "kind": "dimension",
+          "baseline": 214.36,
+          "axis": "x",
+          "extension": 11.49,
+          "headSize": 11.12
+        },
+        {
+          "from": {"x": 361.08, "y": 54.1},
+          "to": {"x": 361.08, "y": 193.87},
+          "label": "*d*",
+          "dx": 0,
+          "dy": 0,
+          "fontSize": 26.59,
+          "strokeWidth": 0.94,
+          "kind": "dimension",
+          "baseline": 361.08,
+          "axis": "y",
+          "extension": 0,
+          "headSize": 10.74,
+          "gap": 31.1
+        }
+      ]
+    },
+    {
+      "type": "trajectory",
+      "x": 0,
+      "y": 0,
+      "name": "양쪽에서 같은 점에 이르는 두 물체",
+      "fontSize": 26.65,
+      "strokeWidth": 1.06,
+      "arcs": [
+        {
+          "id": "A",
+          "start": {"x": 80.57, "y": 184.34},
+          "end": {"x": 361.08, "y": 53.99},
+          "rise": 0,
+          "mode": "levelEnd",
+          "dash": [4.45,3.02],
+          "strokeWidth": 1.55
+        },
+        {
+          "id": "B",
+          "start": {"x": 501.32, "y": 184.38},
+          "end": {"x": 361.08, "y": 53.99},
+          "rise": 0,
+          "mode": "levelEnd",
+          "dash": [4.45,3.02],
+          "strokeWidth": 1.55
+        }
+      ],
+      "points": [
+        {
+          "arc": "A",
+          "at": 0,
+          "kind": "ball",
+          "radius": 9.38,
+          "label": {"text": "A", "dx": -24.05, "dy": -5.63, "fontSize": 28.249},
+          "strokeWidth": 1.48,
+          "vector": {
+            "length": 39.99,
+            "label": {"text": "*v*_A", "dx": -17.8, "dy": -20.6, "fontSize": 27.183},
+            "gap": 3.11,
+            "strokeWidth": 2.48,
+            "headLength": 12.85,
+            "headWidth": 9.5
+          }
+        },
+        {
+          "arc": "B",
+          "at": 0,
+          "kind": "ball",
+          "radius": 9.43,
+          "label": {"text": "B", "dx": 23.93, "dy": -5.26, "fontSize": 27.982},
+          "strokeWidth": 1.48,
+          "vector": {
+            "length": 40.13,
+            "label": {"text": "*v*_B", "dx": 18.2, "dy": -13.43, "fontSize": 27.183},
+            "gap": 3.11,
+            "strokeWidth": 2.5,
+            "headLength": 12.95,
+            "headWidth": 9.57
+          }
+        },
+        {
+          "arc": "A",
+          "at": 1,
+          "kind": "dot",
+          "radius": 4.28,
+          "label": {"text": "p", "dx": -0.77, "dy": -23.6, "fontSize": 26.383}
+        }
+      ],
+      "annotations": [{"x": 574.98, "y": 211.5, "text": "수평면", "fontSize": 24.78}]
+    }
+  ]
+}
