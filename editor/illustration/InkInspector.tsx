@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { bendNote, plateLabels } from '../../src/illustration/bitmap-edit'
 import { plateTips, type PlateNote } from '../../src/illustration/bitmap-types'
+import { Numeric } from '../properties/PropertyControls'
 import { InkOptions } from './InkTools'
 import { ImageActions } from './SourceForm'
 import type { Ink } from './useInk'
@@ -53,24 +54,9 @@ function NumberField({
   min?: number
   max?: number
   step?: number
-  change: (v: number) => void
+  change: (v: number, key?: string) => void
 }) {
-  return (
-    <label>
-      {label}
-      <input
-        type="number"
-        step={step}
-        min={min}
-        max={max}
-        value={Number(v.toFixed(3))}
-        onChange={(e) => {
-          const value = e.target.valueAsNumber
-          if (Number.isFinite(value)) change(Math.min(max, Math.max(min, value)))
-        }}
-      />
-    </label>
-  )
+  return <Numeric name={label} value={v} bounds={[min, max, step]} change={change} />
 }
 export function InkInspector({ s, a }: { s: Ink; a: Art }) {
   const m = s.m!,
@@ -81,6 +67,7 @@ export function InkInspector({ s, a }: { s: Ink; a: Art }) {
   const styles = (props: Partial<PlateNote>, merge?: string) =>
     s.apply((q) => ({ ...q, ...props }) as PlateNote, s.free, merge)
   const fs = m.fontSize ?? 18
+  const selectionText = s.free.map((i) => m.notes[i]).find((q) => 'text' in q)
   const exposed = n?.kind === 'point' || (canBend && canBend.kind !== 'line')
   const issues = n?.hidden
     ? '이 주석은 출력에 표시되지 않습니다.'
@@ -146,7 +133,7 @@ export function InkInspector({ s, a }: { s: Ink; a: Art }) {
                   min={1}
                   step={1}
                   v={letter.fontSize ?? fs}
-                  change={(fontSize) => styles({ fontSize }, 'fontSize')}
+                  change={(fontSize, key) => styles({ fontSize }, key)}
                 />
               </div>
               <Segments
@@ -170,13 +157,13 @@ export function InkInspector({ s, a }: { s: Ink; a: Art }) {
               </label>
             </>
           )}
-          {s.free.length > 1 && s.free.some((i) => 'text' in m.notes[i]) && (
+          {s.free.length > 1 && selectionText && (
             <NumberField
               label="선택 글자 크기"
-              v={fs}
+              v={selectionText.fontSize ?? fs}
               min={1}
               step={1}
-              change={(fontSize) => s.apply((q) => ('text' in q ? { ...q, fontSize } : q), s.free, 'fs')}
+              change={(fontSize, key) => s.apply((q) => ('text' in q ? { ...q, fontSize } : q), s.free, key)}
             />
           )}
           {canBend && (
@@ -238,7 +225,7 @@ export function InkInspector({ s, a }: { s: Ink; a: Art }) {
               max={500}
               step={1}
               v={n.offset ?? (n.fontSize ?? fs) * 1.24}
-              change={(offset) => styles({ offset }, 'offset')}
+              change={(offset, key) => styles({ offset }, key)}
             />
           )}
           {n?.kind === 'point' && (
@@ -274,21 +261,21 @@ export function InkInspector({ s, a }: { s: Ink; a: Art }) {
               label="선 굵기"
               v={first.strokeWidth ?? m.strokeWidth ?? 1.2}
               max={30}
-              change={(strokeWidth) => styles({ strokeWidth }, 'sw')}
+              change={(strokeWidth, key) => styles({ strokeWidth }, key)}
             />
             <NumberField
               label="흰 여백"
               min={0}
               v={first.halo ?? 0}
               max={24}
-              change={(halo) => styles({ halo }, 'halo')}
+              change={(halo, key) => styles({ halo }, key)}
             />
           </div>
           {exposed && (
             <NumberField
               label="끝 크기"
               v={first.size ?? (n?.kind === 'point' ? fs * 0.19 : n?.kind === 'arrow' ? fs * 0.42 : fs * 0.14)}
-              change={(size) => styles({ size }, 'tip')}
+              change={(size, key) => styles({ size }, key)}
             />
           )}
           <div className="art-pills">
@@ -318,13 +305,13 @@ export function InkInspector({ s, a }: { s: Ink; a: Art }) {
               min={1}
               step={1}
               v={fs}
-              change={(fontSize) => s.change({ ...m, fontSize }, [], 'default-fs')}
+              change={(fontSize, key) => s.change({ ...m, fontSize }, [], key)}
             />
             <NumberField
               label="선 굵기"
               max={30}
               v={m.strokeWidth ?? 1.2}
-              change={(strokeWidth) => s.change({ ...m, strokeWidth }, [], 'default-sw')}
+              change={(strokeWidth, key) => s.change({ ...m, strokeWidth }, [], key)}
             />
           </div>
           <label>

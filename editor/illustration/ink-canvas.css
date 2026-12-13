@@ -1,3 +1,43 @@
+.art-studio .art-right .numeric-field {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  height: auto;
+  background: transparent;
+  box-shadow: none;
+}
+.art-right .numeric-field .num-handle {
+  padding: 0;
+  line-height: 1.45;
+  flex: none;
+  height: auto;
+  color: #ddd;
+  font-weight: 500;
+  justify-content: space-between;
+}
+.art-right .numeric-field .num-handle span {
+  display: inline;
+  font-size: 11.5px;
+}
+.art-right .numeric-field .num-handle b {
+  display: none;
+}
+.art-right .numeric-field .num-handle::after {
+  content: '↔';
+  font-size: 13px;
+  line-height: 1;
+  color: #979797;
+}
+.art-studio .art-right .numeric-field input {
+  width: 100%;
+  height: 32px;
+}
+.art-studio .art-right .numeric-field[data-scrub] input {
+  border-color: var(--art-accent);
+}
+.art-studio .art-right .numeric-field[data-invalid] input {
+  border-color: #ff7066;
+}
 .ink-viewport {
   position: absolute;
   inset: 0 0 28px;

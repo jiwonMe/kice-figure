@@ -4,23 +4,13 @@ import type { BitmapPlateMark } from '../../src/types'
 import { controls, type ScienceProps } from '../properties/ScienceFields'
 import { Section } from '../properties/PropertyControls'
 import { useIllustrations } from './IllustrationProvider'
-import type { Path, RecordNode, Update } from '../model'
+import type { Path, RecordNode } from '../model'
 
-export function OpenIllustration({
-  mark,
-  base,
-  update,
-  index,
-}: {
-  mark: RecordNode
-  base: Path
-  update: Update
-  index?: number
-}) {
+export function OpenIllustration({ mark, base, index }: { mark: RecordNode; base: Path; index?: number }) {
   const actions = useIllustrations()
   return (
     <div className="science-row">
-      <button className="illustration-edit" onClick={() => actions.edit(mark, base, update, index)}>
+      <button className="illustration-edit" onClick={() => actions.edit(mark, base, index)}>
         <ImagePlus size={15} />
         삽화·주석 편집
         <ChevronRight size={13} />
@@ -29,14 +19,14 @@ export function OpenIllustration({
   )
 }
 export function BitmapControls(props: ScienceProps<BitmapPlateMark>) {
-  const { mark: m, base, update, focusPart, selectPart } = props
+  const { mark: m, base, focusPart, selectPart } = props
   const { num, text, set } = controls(props)
   const i = noteIndex(m, focusPart ?? '')
   const note = m.notes[i]
   return (
     <>
       <Section name="삽화">
-        <OpenIllustration mark={m} base={base} update={update} index={i} />
+        <OpenIllustration mark={m} base={base} index={i} />
         <p className="science-help">
           그림을 더블클릭해 주석을 그립니다. 글자를 더블클릭하면 바로 수정할 수 있습니다.
         </p>

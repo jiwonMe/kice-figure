@@ -287,10 +287,10 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                 : drawn && mark.type === 'inclineTrack'
                   ? 'profile'
                   : undefined)
-    if (mark.type === 'examPaper') {
-      const result=insertPaper(state.doc,mark,state.hidden)
-      void change(result.doc,'0','',result.hidden)
-    } else void change({ ...state.doc, marks }, String(marks.length - 1), '', state.hidden, undefined, focus)
+    const paper = mark.type === 'examPaper' && insertPaper(state.doc, mark, state.hidden)
+    const committed = paper
+      ? change(paper.doc, '0', '', paper.hidden)
+      : change({ ...state.doc, marks }, String(marks.length - 1), '', state.hidden, undefined, focus)
     if (
       !drawn ||
       !style.repeat ||
@@ -309,6 +309,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       toggleLeft(false)
       toggleRight(false)
     }
+    return committed
   }
   const insert: Insert = (kind, at, separate) => {
     if (!state) return
@@ -687,7 +688,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     </div>
   )
   return (
-    <IllustrationProvider dialog={illustrations} page={state.drawing} add={add}>
+    <IllustrationProvider dialog={illustrations} page={state.drawing} add={add} commit={commit}>
     <MapProvider
       page={state.drawing}
       legend={(map) => {

@@ -125,8 +125,9 @@ export function useInk(session: Session) {
     slide({ x: 0, y: 0 })
     magnify(1)
   }
-  function load(plate: Plate) {
-    change(plate, [])
+  function load(plate: Plate, resumed = false) {
+    if (resumed) set({ past: [], now: { m: plate, ids: [] }, future: [] })
+    else change(plate, [])
     reset()
     choose('select')
     changeView('edit')

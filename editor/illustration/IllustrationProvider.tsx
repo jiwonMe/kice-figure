@@ -2,7 +2,8 @@ import { createContext, lazy, Suspense, useContext, useState, type ReactNode } f
 import type { BitmapPlateMark as Plate, DiagramPoint } from '../../src/types'
 import type { Size } from '../../src/illustration/bitmap-edit'
 import type { Frame } from '../workspace/useDocuments'
-import type { Path, Update, RecordNode } from '../model'
+import type { CommitChanges, CommitResult } from '../canvas/useDropPreview'
+import type { Path, RecordNode } from '../model'
 
 const Studio = lazy(() => import('./IllustrationStudio'))
 export type Start = {
@@ -12,10 +13,10 @@ export type Start = {
   selection?: Frame | null
   useSelection?: boolean
 }
-export type Session = Start & { initial?: Plate; selected?: number; apply?: (next: Plate) => void }
+export type Session = Start & { initial?: Plate; selected?: number; path?: Path }
 type Actions = {
   start: (options?: Start) => void
-  edit: (m: RecordNode, base: Path, update: Update, selected?: number) => void
+  edit: (m: RecordNode, base: Path, selected?: number) => void
 }
 const Context = createContext<Actions | null>(null)
 export function useIllustrations() {
@@ -66,9 +67,9 @@ export function useIllustrationDialog(frame: Frame) {
   const [session, set] = useState<Session>()
   const actions: Actions = {
     start: (options) => set({ selection: frame.id ? frame : undefined, ...options }),
-    edit: (m, path, update, selected) => {
+    edit: (m, path, selected) => {
       const initial = asPlate(m)
-      if (initial) set({ initial, selected, apply: (next) => update([[path, next]]) })
+      if (initial) set({ initial, selected, path })
     },
   }
   return { session, actions, close: () => set(undefined) }
@@ -76,11 +77,13 @@ export function useIllustrationDialog(frame: Frame) {
 export function IllustrationProvider({
   dialog,
   add,
+  commit,
   page,
   children,
 }: {
   dialog: ReturnType<typeof useIllustrationDialog>
-  add: (m: Plate) => void
+  add: (m: Plate) => CommitResult
+  commit: CommitChanges
   page: Size
   children: ReactNode
 }) {
@@ -96,7 +99,12 @@ export function IllustrationProvider({
             </div>
           }
         >
-          <Studio session={session} page={page} apply={session.apply ?? add} close={close} />
+          <Studio
+            session={session}
+            page={page}
+            apply={(m) => (session.path ? commit([[session.path, m]]) : add(m))}
+            close={close}
+          />
         </Suspense>
       )}
     </Context.Provider>

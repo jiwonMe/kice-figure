@@ -407,7 +407,7 @@ export function Stage({
       const mark = node(doc, id)
       if (asPlate(mark)) {
         e.preventDefault()
-        illustrations.edit(mark, markPath(id), batchUpdate)
+        illustrations.edit(mark, markPath(id))
         return
       }
       if (mark.type === 'koreaMap' || mark.type === 'worldMap') {

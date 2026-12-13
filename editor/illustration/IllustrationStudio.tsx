@@ -18,11 +18,14 @@ import {
   AlertCircle,
 } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
+import type { CommitResult } from '../canvas/useDropPreview'
 import type { Session } from './IllustrationProvider'
 import type { BitmapPlateMark as Plate } from '../../src/types'
 import type { Size } from '../../src/illustration/bitmap-edit'
 import { assertFigureSchema } from '../../src/validate'
 import { useInk } from './useInk'
+import { useArtDraft } from './useArtDraft'
+import { DraftList, DraftState } from './ArtDrafts'
 import { useArtKeys } from './useArtKeys'
 import { useArtSource } from './useArtSource'
 import { NotePlanner, useNotePlanner } from './NotePlanner'
@@ -35,12 +38,13 @@ import { supported } from './media'
 import './illustration.css'
 import './ink-canvas.css'
 
-type Props = { session: Session; apply: (m: Plate) => void; page: Size; close: () => void }
+type Props = { session: Session; apply: (m: Plate) => CommitResult; page: Size; close: () => void }
 export default function IllustrationStudio({ session, apply, close, page }: Props) {
   const root = useRef<HTMLDivElement>(null)
   const s = useInk(session)
   const a = useArtSource(s, page, session)
   const { m } = s
+  const backup = useArtDraft(s, a, page)
   const plan = useNotePlanner(s, a, page)
   const planning = !!m && s.side === 'notes'
   const reviewing = planning && !!plan.proposal
@@ -48,25 +52,46 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
   const view = planning ? { ...s, view: 'print' as const, draft: undefined, inline: undefined } : s
   const [roomy, resize] = useState(false)
   const [confirm, ask] = useState(false)
-  function save() {
-    if (!m || a.progress || a.candidate || reviewing) return
+  const [placing, place] = useState(false)
+  async function save() {
+    if (!m || placing || a.progress || a.candidate || reviewing) return
+    place(true)
     try {
       assertFigureSchema({ figureVersion: 1, page: { width: page.width, height: page.height }, marks: [m] })
-      apply(m)
+      if (!(await apply(m))) throw Error('도판에 반영하지 못했습니다. 삽화는 이 창에 남아 있습니다.')
+      await backup.finish().catch(() => {})
       close()
     } catch (e) {
+      place(false)
       a.warn(e instanceof Error ? e.message : '주석을 확인하세요.')
     }
   }
+  async function exit(keep: boolean) {
+    if (placing) return
+    if (a.progress) a.cancel()
+    place(true)
+    try {
+      await backup.finish(keep)
+      close()
+    } catch (e) {
+      place(false)
+      ask(false)
+      a.warn(
+        keep && e instanceof Error ? e.message : '저장된 초안을 삭제하지 못했습니다. 잠시 후 다시 시도하세요.',
+      )
+    }
+  }
   function leave() {
+    if (placing) return
     if (a.progress || a.candidate || s.dirty || reviewing) {
       ask(true)
       return
     }
     close()
   }
-  const keyboard = useArtKeys(s, a, save, confirm || planning)
+  const keyboard = useArtKeys(s, a, save, confirm || planning || placing)
   function escape() {
+    if (placing) return
     if (confirm) {
       ask(false)
       return
@@ -129,10 +154,22 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
           root.current?.focus()
         }}
         onInteractOutside={(e) => e.preventDefault()}
+        onBlurCapture={(e) => {
+          if (e.relatedTarget) return
+          // Committing a numeric expression can leave focus on <body>. Keep
+          // undo, duplicate and arrow keys scoped to this modal after blur.
+          queueMicrotask(() => {
+            if (document.activeElement === document.body) root.current?.focus({ preventScroll: true })
+          })
+        }}
+        onPointerDownCapture={() => {
+          if (document.activeElement === document.body) root.current?.focus({ preventScroll: true })
+        }}
         onKeyDown={keyboard}
         onEscapeKeyDown={(e) => {
           e.preventDefault()
           if (e.isComposing) return
+          if ((e.target as Element)?.closest('.numeric-field')) return
           if ((e.target as Element)?.closest('.ink-inline')) {
             s.edit(undefined)
             return
@@ -216,6 +253,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
             </nav>
           )}
           <div className="art-done">
+            <DraftState backup={backup} />
             <button
               className="art-size-toggle"
               title={roomy ? '기본 크기로' : '삽화 창 넓히기'}
@@ -231,7 +269,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
             <button
               className="art-primary"
               onClick={save}
-              disabled={!m || !!a.progress || !!a.candidate || reviewing}
+              disabled={!m || placing || !!a.progress || !!a.candidate || reviewing}
             >
               <Check />
               {session.initial ? '변경 적용' : '삽화 넣기'}
@@ -252,6 +290,7 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
                 </button>
               </div>
             )}
+            {!m && !session.initial && s.side === 'generate' && <DraftList backup={backup} />}
             {planning ? (
               <NotePlanner a={a} p={plan} />
             ) : s.side === 'settings' ? (
@@ -323,6 +362,13 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
             </div>
           )
         )}
+        {placing && (
+          <div className="art-screen" role="status">
+            <div className="art-card">
+              <LoaderCircle className="animate-spin" /> 도판에 반영하는 중…
+            </div>
+          </div>
+        )}
         {a.progress && (
           <div className="art-screen">
             <div className="art-card art-working" role="status">
@@ -379,20 +425,23 @@ export default function IllustrationStudio({ session, apply, close, page }: Prop
         {confirm && (
           <div className="art-screen">
             <div className="art-card art-stack" role="alertdialog" aria-label="편집 종료">
-              <b>작업을 버리고 닫을까요?</b>
-              <p>적용하지 않은 삽화와 주석은 사라집니다. 진행 중인 요청은 중지되어도 요금이 발생할 수 있습니다.</p>
+              <b>삽화 편집을 마칠까요?</b>
+              <p>
+                버리면 이 창에서 편집한 삽화와 임시 저장한 초안이 삭제됩니다.
+                {a.progress && ' 실행 중인 요청은 중지해도 요금이 발생할 수 있습니다.'}
+              </p>
+              {backup.dirty && !a.progress && (
+                <button className="art-subtle" disabled={placing} onClick={() => void exit(true)}>
+                  초안으로 남기고 닫기
+                </button>
+              )}
+              {reviewing && <small>아직 넣지 않은 AI 주석 제안은 초안에 포함되지 않습니다.</small>}
               <div className="art-row">
                 <button autoFocus className="art-primary" onClick={() => ask(false)}>
                   <ChevronLeft />
                   계속 편집
                 </button>
-                <button
-                  className="art-danger"
-                  onClick={() => {
-                    a.cancel()
-                    close()
-                  }}
-                >
+                <button className="art-danger" disabled={placing} onClick={() => void exit(false)}>
                   버리고 닫기
                 </button>
               </div>

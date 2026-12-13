@@ -78,6 +78,9 @@ export function useInkGestures(s: Ink, m: Plate, z: number, origin: Point) {
     s.show(undefined)
     mark(undefined)
   }
+  function lose(e: ReactPointerEvent<SVGSVGElement>) {
+    if (stroke.current?.pointer === e.pointerId) reset()
+  }
   useEffect(() => {
     const stop = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && (menu || stroke.current)) {
@@ -87,8 +90,15 @@ export function useInkGestures(s: Ink, m: Plate, z: number, origin: Point) {
         reset()
       }
     }
+    const blur = () => {
+      if (stroke.current) reset()
+    }
     window.addEventListener('keydown', stop, true)
-    return () => window.removeEventListener('keydown', stop, true)
+    window.addEventListener('blur', blur)
+    return () => {
+      window.removeEventListener('keydown', stop, true)
+      window.removeEventListener('blur', blur)
+    }
   })
   function start(e: ReactPointerEvent<SVGSVGElement>) {
     if (e.button > 1 || stroke.current) return
@@ -243,7 +253,8 @@ export function useInkGestures(s: Ink, m: Plate, z: number, origin: Point) {
       onPointerDown: start,
       onPointerMove: (e: ReactPointerEvent<SVGSVGElement>) => move(e),
       onPointerUp: (e: ReactPointerEvent<SVGSVGElement>) => move(e, true),
-      onPointerCancel: reset,
+      onPointerCancel: lose,
+      onLostPointerCapture: lose,
       onPointerLeave: () => {
         if (!stroke.current) mark(undefined)
       },

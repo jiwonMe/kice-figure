@@ -168,7 +168,7 @@ export function SelectionMenu({
                   : '아트보드'}
         </DropdownMenuLabel>
         {id && ids.length === 1 && !site.locked && asPlate(node(doc,id)) && (
-          <DropdownMenuItem onSelect={() => illustrations.edit(node(doc, id), markPath(id), update)}>
+          <DropdownMenuItem onSelect={() => illustrations.edit(node(doc, id), markPath(id))}>
             <ImageUp /> 삽화·주석 편집
           </DropdownMenuItem>
         )}

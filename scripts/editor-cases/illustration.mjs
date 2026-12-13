@@ -161,6 +161,176 @@ export default {
     await studio(page).getByText("선택한 모델을 목록에서 확인했습니다.").waitFor();
     assert.equal(await field("이미지 모델 ID").inputValue(), "gpt-image-1");
   },
+  async illustrationDraft({page, shot, wait, json}) {
+    const ready = (p) => studio(p).locator('.art-backup[aria-label="임시 저장됨"]').waitFor({state: "attached"});
+    const label = (p) => studio(p).locator('[data-note="0"] [data-type="caption"] text').first();
+    const rename = async (p, word) => {
+      await label(p).dblclick();
+      const field = studio(p).getByLabel("주석 글자 편집");
+      await field.fill(word);
+      await field.press("Enter");
+      await label(p).filter({hasText: word}).waitFor();
+      await ready(p);
+    };
+    const resume = async (p, word) => {
+      await enter(p);
+      await studio(p).locator(".art-saved-toggle").click();
+      await button(p, "삽화 초안 1 열기").click();
+      await label(p).filter({hasText: word}).waitFor();
+      await ready(p);
+    };
+    const records = async (p) =>
+      p.evaluate(
+        () =>
+          new Promise((resolve, reject) => {
+            const req = indexedDB.open("kice-figure-illustrations");
+            req.onerror = () => reject(req.error);
+            req.onsuccess = () => {
+              const db = req.result;
+              const tx = db.transaction(["recents", "figures"]);
+              const recents = tx.objectStore("recents").getAll();
+              const data = tx.objectStore("figures").getAll();
+              tx.oncomplete = () => {
+                const serialized = JSON.stringify([recents.result, data.result]);
+                resolve({
+                  count: recents.result.length,
+                  total: data.result.length,
+                  leaked: /sensitive-fixture|data:image.*apiKey|authToken|schemaPrompt/.test(serialized),
+                });
+                db.close();
+              };
+            };
+          }),
+      );
+    await enter(page);
+    await studio(page).getByLabel("그림 설명").fill("sensitive-fixture");
+    await button(page, "해안 침식 지형").click();
+    await rename(page, "해안 1");
+    assert.deepEqual(await records(page), {count: 1, total: 2, leaked: false});
+    await page.reload();
+    await resume(page, "해안 1");
+    const second = await page.context().newPage();
+    try {
+      await second.goto("http://figure.test/?new");
+      await resume(second, "해안 1");
+      await rename(page, "해안 2");
+      await rename(second, "다른 창");
+      assert.equal((await records(page)).count, 2);
+      await button(second, "삽화 닫기").click();
+      await button(second, "초안으로 남기고 닫기").click();
+      await studio(second).waitFor({state: "hidden"});
+    } finally {
+      await second.close();
+    }
+    await button(page, "삽화 넣기").click();
+    await page.locator(".drawing image").waitFor();
+    await studio(page).waitFor({state: "hidden"});
+    assert.deepEqual(await records(page), {count: 1, total: 2, leaked: false});
+    const plate = (await json()).marks[0];
+    assert.equal(plate.notes[0].text, "해안 2");
+    await page
+      .locator(".drawing image")
+      .first()
+      .dblclick({position: {x: 80, y: 75}});
+    await rename(page, "해안 3");
+    await button(page, "변경 적용").click();
+    await studio(page).waitFor({state: "hidden"});
+    assert.equal((await json()).marks[0].notes[0].text, "해안 3");
+    await page.goto("http://figure.test/?new");
+    await enter(page);
+    await studio(page).locator(".art-saved-toggle").click();
+    await button(page, "삽화 초안 1 열기").waitFor();
+    await wait(120);
+    await shot("illustration-drafts");
+    await button(page, "삽화 초안 1 열기").click();
+    await label(page).filter({hasText: "다른 창"}).waitFor();
+    await button(page, "삽화 닫기").click();
+    await button(page, "버리고 닫기").click();
+    await studio(page).waitFor({state: "hidden"});
+    assert.equal((await records(page)).total, 0);
+    await sample(page);
+    await ready(page);
+    await button(page, "삽화 닫기").click();
+    await button(page, "초안으로 남기고 닫기").click();
+    await studio(page).waitFor({state: "hidden"});
+    await enter(page);
+    await studio(page).locator(".art-saved-toggle").click();
+    await button(page, "삽화 초안 1 삭제").click();
+    await button(page, "초안 삭제").click();
+    await studio(page).locator(".art-saved-toggle").waitFor({state: "hidden"});
+    assert.equal((await records(page)).total, 0);
+  },
+  async illustrationInkBatch({page, shot, wait, json}) {
+    await sample(page);
+    const dlg = studio(page);
+    const label = (i) => dlg.locator('[data-note="' + i + '"] [data-type="caption"] text').first();
+    await label(0).click();
+    await label(1).click({modifiers: ["Control"]});
+    const active = dlg.locator(".art-note[data-active=true]");
+    assert.equal(await active.count(), 2);
+    const field = dlg.getByRole("spinbutton", {name: "선택 글자 크기"});
+    await field.fill("12+5");
+    await field.press("Enter");
+    assert.equal(await field.inputValue(), "17");
+    const pen = dlg.getByRole("spinbutton", {name: "선 굵기"});
+    await pen.fill("1.25");
+    await pen.press("Enter");
+    const handle = dlg.locator(".num-handle").filter({hasText: "선 굵기"});
+    const r = await handle.boundingBox();
+    await page.mouse.move(r.x + 4, r.y + r.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(r.x + 10, r.y + r.height / 2, {steps: 4});
+    await page.mouse.up();
+    assert.equal(await pen.inputValue(), "1.85");
+    assert.ok(await dlg.evaluate((root) => root.contains(document.activeElement)));
+    await page.keyboard.press("Control+z");
+    assert.equal(await pen.inputValue(), "1.25");
+    await shot("ink-batch");
+    const start = await label(0).boundingBox();
+    const other = await label(1).boundingBox();
+    const gesture = async () => {
+      const x = start.x + start.width / 2,
+        y = start.y + start.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 22, y - 26, {steps: 5});
+      await wait(90);
+    };
+    await gesture();
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    assert.deepEqual(await label(0).boundingBox(), start);
+    await gesture();
+    const moved = await label(0).boundingBox();
+    const right = await label(1).boundingBox();
+    assert.ok(Math.abs(moved.x - start.x - 22) < 1 && Math.abs(right.y - other.y + 26) < 1);
+    await page.evaluate(() => {
+      window.inkFrames = new Promise((resolve) => {
+        const read = () =>
+          [0, 1].flatMap((i) => {
+            const b = document
+              .querySelector('[data-note="' + i + '"] [data-type="caption"] text')
+              .getBoundingClientRect();
+            return [b.x, b.y];
+          });
+        const frames = [read()];
+        const next = () => {
+          frames.push(read());
+          if (frames.length === 9) resolve(frames);
+          else requestAnimationFrame(next);
+        };
+        window.addEventListener("pointerup", () => requestAnimationFrame(next), {once: true, capture: true});
+      });
+    });
+    await page.mouse.up();
+    const frames = await page.evaluate(() => window.inkFrames);
+    for (const f of frames) assert.deepEqual(f, frames[0]);
+    assert.equal(await active.count(), 2);
+    await button(page, "삽화 넣기").click();
+    await dlg.waitFor({state: "hidden"});
+    const m = (await json()).marks[0];
+    assert.ok(m.notes.slice(0, 2).every((q) => q.fontSize === 17 && q.strokeWidth === 1.25));
+  },
   async illustrationTools({page, shot, wait, json}) {
     await sample(page);
     const dlg = studio(page);
@@ -285,6 +455,15 @@ export default {
     assert.match(reqs[1].input_references[0].image_url.url, /^data:image\//);
     await wait(200);
     await shot("ink-candidate");
+    await dialog.locator('.art-backup[aria-label="임시 저장됨"]').waitFor({state: "attached"});
+    const newImage = await dialog.getByAltText("새 그림").getAttribute("src");
+    await page.reload();
+    await enter(page);
+    await dialog.locator(".art-saved-toggle").click();
+    await button(page, "삽화 초안 1 열기").click();
+    await dialog.getByAltText("새 그림").waitFor();
+    assert.equal(await dialog.getByAltText("새 그림").getAttribute("src"), newImage);
+    assert.equal(reqs.length, 2);
     await dialog.locator(".art-screen .art-primary").click();
     await button(page, "삽화 넣기").click();
     await page.locator("svg [data-layer] image").first().waitFor();

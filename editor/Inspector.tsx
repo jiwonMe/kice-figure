@@ -1200,7 +1200,7 @@ export function Inspector({
           )}
         </div>
         {sizing && !dataTab && <SelectionSize plan={sizing} update={update} />}
-        {m.type==='image' && asPlate(m) && <Section name="그림 위에 그리기"><OpenIllustration mark={m} base={markPath(id)} update={update}/></Section>}
+        {m.type==='image' && asPlate(m) && <Section name="그림 위에 그리기"><OpenIllustration mark={m} base={markPath(id)}/></Section>}
         {science && !sizing?.single && <AnnotationControls mark={science} base={markPath(id)}
           center={{x:(doc.page?.width??(typeof doc.width==="number"?doc.width:660))/2,y:(doc.page?.height??(typeof doc.height==="number"?doc.height:353))/2}}
           {...{update,dataTab,focusPart,selectPart}}/>}
