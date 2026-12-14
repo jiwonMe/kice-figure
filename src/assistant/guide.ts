@@ -352,6 +352,8 @@ export function operationGuide(o: GuideOptions) {
       break;
     }
   }
+  if (contract.has("sectionSolid"))
+    add('Use sectionSolid for solids with perpendicular slices. section: square, equilateral or semicircle. Use expression e.g. "sqrt(x+1)" without y=, LaTeX or JavaScript. Use explicit multiplication * and ^, pi, e, k. Require finite nonnegative values throughout the displayed interval (including curveMin/curveMax outside start<end). New curve? Set curveMin=start and curveMax=end. slice is a fraction 0..1. Labels update automatically unless customized.');
   if (contract.has("probabilityKit"))
     add(
       'Use probabilityKit for an entire arrangement. Set items to an array of objects, e.g. [{"text":"1"},{"text":"2","shade":"pale"},{"text":"$a^2$"}]. Do not use one mark per item. Use the native table presets for distributions.',

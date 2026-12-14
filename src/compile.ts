@@ -1,3 +1,4 @@
+import {sectionSolid} from "./math/sections/render.js";
 import {mathDiagram} from "./math/compile.js";
 import {mathKey, preparedFormula, prepareMath, type MathScenes} from "./math/prepare.js";
 import {sedimentSurface} from "./earth/sediment-surface.js";
@@ -320,6 +321,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(fieldLines(mark), mark);
     } else if (mark.type === "inductionLoop") {
       emit(inductionLoop(mark), mark);
+    } else if (mark.type === "sectionSolid") {
+      emit(sectionSolid(mark,preparedFormula(context.math)), mark);
     } else if (mark.type === "probabilityKit") {
       emit(probabilityKit(mark,preparedFormula(context.math)), mark);
     } else if (mark.type === "examCard") {

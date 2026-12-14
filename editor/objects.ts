@@ -1,4 +1,5 @@
 import {probabilityTable} from '../src/probability/distribution'
+import {isSectionPreset,makeSection,type SectionPreset} from '../src/math/sections/presets'
 import {isKitPreset,makeKit,type KitPreset} from '../src/probability/presets'
 import {isMathPreset,mathMark,mathPresets,type MathPreset} from '../src/math/presets'
 import {switchGrid} from '../src/maps/coordinate-grid'
@@ -53,6 +54,7 @@ import { primitive, round, type PrimitiveTool } from './model'
 
 export type ObjectKind =
   | MathPreset
+  | SectionPreset
   | KitPreset
   | Piece
   | Exclude<ScienceKind, 'bitmapPlate'>
@@ -204,6 +206,7 @@ export function createObject(
     width: size(w),
     height: size(h),
   })
+  if(isSectionPreset(kind))return makeSection(kind,cx,cy,unit)
   if(isKitPreset(kind))return makeKit(kind,cx,cy,unit)
   if(isMathPreset(kind))return mathMark(mathPresets[kind].dsl,cx,cy,unit)
   if(isPiece(kind))return makePiece(kind,cx,cy,unit)

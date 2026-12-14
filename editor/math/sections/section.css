@@ -1,0 +1,165 @@
+.solid-choices,
+.solid-metrics,
+.solid-form,
+.solid-interval {
+  display: grid;
+  gap: 6px;
+}
+.solid-choices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--ui-input, #292929);
+  border-radius: 7px;
+  padding: 3px;
+}
+.solid-choices button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 0;
+  font-size: 11px;
+  background: transparent;
+  min-width: 0;
+  color: var(--sub);
+  border-radius: 5px;
+}
+.solid-choices button:is(:hover, [aria-pressed='true']) {
+  color: white;
+  background: #444;
+}
+.solid-choices button[aria-pressed='true'] {
+  box-shadow: 0 1px 3px #0004;
+}
+.solid-choices svg {
+  height: 16px;
+  width: 16px;
+}
+.solid-choices [aria-pressed='true'] svg {
+  color: #76c5ff;
+  fill: #0d99ff25;
+}
+.solid-form {
+  padding: 4px 0;
+}
+.solid-interval {
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  color: var(--sub);
+  font-family: serif;
+}
+.solid-fn,
+.solid-form input {
+  border-radius: 5px;
+  background: #383838;
+  font-size: 12px;
+  min-width: 0;
+  line-height: 28px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  color: inherit;
+}
+.solid-form input:focus {
+  border-color: #0d99ff;
+  outline: none;
+}
+.solid-fn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.solid-fn:focus-within {
+  border-color: #0d99ff;
+}
+.solid-fn i {
+  font: italic 14px serif;
+  color: var(--sub);
+}
+.solid-form .solid-fn input {
+  flex: 1;
+  border: none;
+  padding: 0;
+  background: none;
+}
+.solid-form .science-row {
+  justify-content: flex-end;
+}
+.solid-form .apply-solid {
+  background: #087ad1;
+  color: #fff;
+}
+.solid-form [role='alert'] {
+  font-size: 12px;
+  color: #ff9e95;
+  line-height: 1.45;
+}
+.solid-metrics {
+  grid-template-columns: repeat(3, auto);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sub);
+  padding: 0 0 7px;
+}
+.solid-metrics span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.solid-metrics b {
+  color: #eee;
+  font-weight: 500;
+  display: block;
+  margin-top: 2px;
+}
+.solid-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.solid-label > div {
+  flex: 1;
+  min-width: 0;
+}
+.solid-label > button {
+  height: 24px;
+  width: 24px;
+  color: var(--sub);
+  display: grid;
+  place-items: center;
+}
+.solid-label > button svg {
+  width: 13px;
+  height: 13px;
+}
+.diagram-grip [data-solid] :is(.action-knob, .control-surface, .part-guide, .part-outline) {
+  pointer-events: none;
+}
+.diagram-grip .solid-glyph {
+  pointer-events: none;
+  fill: none;
+  stroke: var(--node-stroke);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.4;
+}
+.diagram-grip .solid-face {
+  pointer-events: none;
+}
+.diagram-grip:not(:hover, :focus-visible, .is-active) .solid-face:not(.moving),
+.diagram-grip:not(:hover, :focus-visible, .is-active, .is-selected) [data-solid='label'] .part-outline {
+  stroke-opacity: 0;
+}
+.diagram-grip:not(:hover, :focus-visible, .is-active) .solid-face.moving {
+  stroke-opacity: 0.65;
+}
+.diagram-grip:is(:hover, :focus-visible, .is-active) .solid-face {
+  fill: currentColor;
+  fill-opacity: 0.06;
+}
+.diagram-grip [data-solid='slice'] .part-guide {
+  color: var(--alignment);
+  stroke-dasharray: none;
+}
+.diagram-grip [data-solid='guide'] .control-surface {
+  transform: scale(0.82);
+}

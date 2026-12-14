@@ -1,6 +1,7 @@
 import type {FigureMark} from "../types.js";
 import type {MathDiagramMark, MathScene} from "./types.js";
 import {isInlineFormula, formulaMark} from "./inline.js";
+import {sectionText, visibleRoles} from "./sections/labels.js";
 import {loadMathScene} from "./math-runtime.js";
 
 export const mathKey = ({width, dsl}: MathDiagramMark) => width + "\n" + dsl;
@@ -16,7 +17,9 @@ export async function prepareMath(marks: FigureMark[]): Promise<MathScenes> {
   function visit(rows: FigureMark[]) {
     for (const m of rows) {
       if (m.type === "mathDiagram") needed.set(mathKey(m), m);
-      else if (m.type === "table") {
+      else if (m.type === "sectionSolid") {
+        for (const role of visibleRoles(m)) formula(sectionText(m, role));
+      } else if (m.type === "table") {
         for (const row of m.rows ?? [])
           for (const cell of row.cells) formula(typeof cell === "object" && "text" in cell ? cell.text : cell);
       } else if (m.type === "probabilityKit" && ["card", "tile", "ball", "seat"].includes(m.kind)) {

@@ -1,3 +1,4 @@
+import {sectionPresetIds} from '../../src/math/sections/presets'
 import {kitPresetIds} from '../../src/probability/presets'
 import {mathPresetIds} from '../../src/math/presets'
 import {devicePieces,glassPieces} from '../../src/apparatus/piece-compose'
@@ -6,6 +7,7 @@ type Kind=Parameters<Insert>[0]
 export const sections: [string, Kind[]][] = [
   ['기본 요소', ['examDialogue', 'readingPassage', 'bitmapPlate', 'examPaper', 'rect', 'circle', 'rule', 'text', 'examCard', 'drawingGuide', 'fraction', 'image']],
   ['수학 작도', mathPresetIds],
+  ['미적분 입체도형', sectionPresetIds],
   ['확률과 통계', [...kitPresetIds,'normalTable','distributionTable']],
   ['장치 부품', devicePieces],
   ['유리 용기', glassPieces],

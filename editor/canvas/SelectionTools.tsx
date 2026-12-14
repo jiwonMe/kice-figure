@@ -1,6 +1,8 @@
 import { useIllustrations, asPlate } from '../illustration/IllustrationProvider'
 import { ImageUp } from 'lucide-react'
 import { SelectionSize } from './LayerResize'
+import { SectionMenu } from '../math/sections/SectionControls'
+import type { Solid } from '../../src/math/sections/types'
 import { KitMenu } from '../probability/KitMenu'
 import { PathMenu } from '../drawing/PathTools'
 import { printPage } from '../../src/workspace/artboard'
@@ -220,6 +222,7 @@ export function SelectionMenu({
           </DropdownMenuItem>
         )}
         <PathMenu tools={t} />
+        {id&&ids.length===1&&!site.locked&&node(doc,id).type==='sectionSolid'&&<SectionMenu m={node(doc,id) as Solid} change={next=>update([[markPath(id),next]])}/>}
         {t.kit&&id&&(!inside||t.cells.length>0)&&<KitMenu m={t.kit} ids={t.cells} change={next=>update([[markPath(id),next]])}/>}
         {inside && (
           <>

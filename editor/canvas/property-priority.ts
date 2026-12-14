@@ -4,6 +4,7 @@ import type { LayerBox } from '../../src/workspace/layer-geometry'
 /** Names here are the labels shown by the actual inspector, in authoring order.
  * Only properties mounted by that object's panel are offered. */
 const priority: Record<string, string> = {
+  sectionSolid: '단면 위치 %|시작 x|끝 x|단면 모양|입체 농도 %|높이 배율|밑면 기울기|깊이 각도',
   probabilityKit: '선택 크기|회전|선택 글자|반지름|전체 개수|한 줄에|가로 간격|공 크기|주사위 크기',
   mathDiagram: '너비|높이|X|Y',
   worldMap: '중심 경도|배율 (px/°)|세로 배율|위선 간격 (°)|경선 간격 (°)|글자 크기',

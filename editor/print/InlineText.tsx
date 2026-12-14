@@ -33,6 +33,23 @@ function shown(element: SVGElement) {
     element.getClientRects().length > 0
   )
 }
+// TeX is outlined into several paths for print. Measure the run once on
+// double-click so even the gaps under a radical are editable.
+function outlinedText(svg: SVGSVGElement, bindings: LabelMap, key: number): TextHit | undefined {
+  const binding = bindings.labels[key]
+  if (!binding?.outlined) return
+  const elements = Array.from(svg.querySelectorAll<SVGGraphicsElement>('path[data-label-index="' + key + '"]')).filter(shown)
+  if (!elements.length) return
+  const boxes = elements.map(e => e.getBoundingClientRect())
+  const left = Math.min(...boxes.map(b => b.left)), right = Math.max(...boxes.map(b => b.right))
+  const top = Math.min(...boxes.map(b => b.top)), bottom = Math.max(...boxes.map(b => b.bottom))
+  const frame = svg.getBoundingClientRect()
+  const fs = Math.max(12, Math.min(26, (bottom - top) * .8))
+  return {key, binding, source: svg, target: elements[0], cell:{
+    x: (left+right)/2-frame.left, y: (top+bottom)/2-frame.top, fs, ratio: .5,
+    width: right-left, lineHeight: Math.max(fs*1.2,bottom-top),
+  }}
+}
 export function textAt(
   svg: SVGSVGElement,
   bindings: LabelMap | undefined,
@@ -49,6 +66,12 @@ export function textAt(
     const t =
       el.closest('text') ?? svg.querySelector<SVGTextElement>('text[data-label-index="' + Number(raw) + '"]')
     if (t) return { key: +raw, binding: bindings.labels[+raw], source: svg, target: t }
+  }
+  const frame = svg.getBoundingClientRect()
+  for (let i=bindings.labels.length-1; i>=0; i--) {
+    const hit = outlinedText(svg,bindings,i)
+    const c = hit?.cell
+    if (c && Math.abs(x-frame.left-c.x)<=c.width/2+3 && Math.abs(y-frame.top-c.y)<=c.lineHeight/2+3) return hit
   }
   // Vega may disable pointer events for a non-interactive print group.
   const texts = svg.querySelectorAll<SVGTextElement>('text[data-label-index]')
@@ -90,6 +113,7 @@ export function textOfLayer(
   if (key < 0) return
   const target = svg.querySelector<SVGTextElement>('text[data-label-index="' + key + '"]')
   if (target && shown(target)) return { key, binding: bindings.labels[key], source: svg, target }
+  return outlinedText(svg,bindings,key)
 }
 
 function dimensions(hit: TextHit, doc: Document) {

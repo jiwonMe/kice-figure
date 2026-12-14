@@ -100,6 +100,8 @@ import {signalHandles} from './charts/signal-handles'
 import type { SignalPlotMark } from '../src/charts/signal-types'
 import {signalPart,removeSignalPart} from '../src/charts/signal-edit'
 import {keyHandles} from './diagrams/key-handles'
+import {sectionHandles} from './math/sections/section-handles'
+import type {Solid} from '../src/math/sections/types'
 import {kitHandles} from './probability/kit-handles'
 import {itemIndex,deleteItem} from '../src/probability/edit'
 import type {Kit} from '../src/probability/types'
@@ -482,6 +484,7 @@ function objectHandles(mark:RecordNode, base:Path):Handle[]{
     case 'manometer': return manometerHandles(mark as ManometerMark,base)
     case 'fieldLines': return fluxHandles(mark as FieldLinesMark,base)
     case 'inductionLoop': return inductionHandles(mark as InductionLoopMark,base)
+    case 'sectionSolid': return sectionHandles(mark as Solid,base)
     case 'probabilityKit': return kitHandles(mark as Kit,base)
     case 'examCard': return cardHandles(mark as ExamCardMark,base)
     case 'symbolLegend': return keyHandles(mark as SymbolLegendMark,base)

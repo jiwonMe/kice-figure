@@ -14,6 +14,11 @@ const alignment = new WeakMap<Path, TextAlignmentMode>();
 export function textAlignmentMode(path: Path) {
   return alignment.get(path);
 }
+// Generated labels need an initial value when their SVG consists only of outlines.
+const derivedText = new WeakMap<Path, string>();
+export function defaultLabelText(path: Path) {
+  return derivedText.get(path);
+}
 const fragments = new WeakMap<object, Path>();
 const rows = new WeakMap<Mark, Map<number, Path>>();
 
@@ -55,11 +60,13 @@ export function bindText(
   owner: object,
   key: string | number = "text",
   mode?: TextAlignmentMode,
+  fallback?: string,
 ) {
   const parent = origins.get(owner);
   if (!parent) return;
   const source = [...parent, key];
   if (mode) alignment.set(source, mode);
+  if (fallback !== undefined) derivedText.set(source, fallback);
   for (let i = start; i < marks.length; i++) fragments.set(marks[i], source);
 }
 

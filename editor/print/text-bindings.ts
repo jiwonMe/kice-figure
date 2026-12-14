@@ -3,10 +3,10 @@ import { structureLayout } from '../../src/chemistry/chemistry-geometry'
 import { cladeLayout } from '../../src/biology/living-geometry'
 import type { CladogramMark } from '../../src/biology/living-types'
 import type { MoleculeMark } from '../../src/chemistry/chemistry-types'
-import { textAlignmentMode, type TextAlignmentMode, type TextSources } from '../../src/print/text-source'
+import { defaultLabelText, textAlignmentMode, type TextAlignmentMode, type TextSources } from '../../src/print/text-source'
 import { at, lookup, markPath, node, type Document, type Path, type RecordNode } from '../model'
 
-export type LabelBinding = { path: Path; id: string; value: string; alignment?: TextAlignmentMode }
+export type LabelBinding = { path: Path; id: string; value: string; outlined?: boolean; alignment?: TextAlignmentMode }
 export type LabelMap = { labels: LabelBinding[]; groups: (number | undefined)[][] }
 type Scene = { name?: string; marktype?: string; items: RecordNode[] }
 
@@ -115,7 +115,7 @@ export function labelRecorder(doc: Document, origins: TextSources) {
     const raw: unknown = at(doc, path)
     const text =
       raw === undefined
-        ? fallback
+        ? (defaultLabelText(path) ?? fallback)
         : Array.isArray(raw)
           ? raw.join('\n')
           : typeof raw === 'string' || typeof raw === 'number'
@@ -126,7 +126,7 @@ export function labelRecorder(doc: Document, origins: TextSources) {
     const known = keys.get(signature)
     if (known !== undefined) return known
     keys.set(signature, labels.length)
-    return labels.push({ id, path, value: text, alignment: textAlignmentMode(path) }) - 1
+    return labels.push({ id, path, value: text, ...(defaultLabelText(path) !== undefined && { outlined: true }), alignment: textAlignmentMode(path) }) - 1
   }
 
   function attach(root: Scene, id: string, lowered: string) {

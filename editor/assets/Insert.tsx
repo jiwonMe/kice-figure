@@ -87,6 +87,7 @@ import {
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
 import { Input } from '../components/ui/input'
 import type { Insert } from '../objects'
+import { sectionNames,sectionPresetIds,sectionPresets,type SectionPreset } from '../../src/math/sections/presets'
 import { kitPresets,kitPresetIds,type KitPreset } from '../../src/probability/presets'
 import { mathPresets, mathPresetIds, type MathPreset } from '../../src/math/presets'
 
@@ -99,6 +100,10 @@ const pieces = Object.fromEntries(
 ) as Record<Piece, [string, LucideIcon, string]>
 const items: Record<Kind, [string, LucideIcon, string]> = {
   ...pieces,
+  ...Object.fromEntries(sectionPresetIds.map(k => {
+    const title=sectionNames[sectionPresets[k]]+' 단면'
+    return [k,[title,Box,'수학 미적분 부피 입체도형 절단면 함수 그래프 '+title+' sectionSolid '+k]]
+  })) as Record<SectionPreset,[string,LucideIcon,string]>,
   ...Object.fromEntries(kitPresetIds.map(k => {
     const [title,topics] = kitPresets[k]
     const icon = ({probabilityKit:Grid3X3, tileGrid:LayoutGrid, numberCards:Layers3, ballBag:ShoppingBag,

@@ -116,6 +116,7 @@ const icons: Record<string, LucideIcon> = {
   manometer: FlaskConical,
   fieldLines: Spline,
   inductionLoop: MoveRight,
+  sectionSolid: Box,
   probabilityKit: Dices,
   examCard: MessageSquareText,
   symbolLegend: ListTree,

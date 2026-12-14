@@ -16,6 +16,9 @@ export const presets = {
   mathVector: "벡터와 평행사변형",
   mathEllipse: "타원과 두 초점",
   mathSpace: "공간도형과 구의 단면",
+  sectionSolid: "함수 입체의 정사각형 단면. expression은 x를 쓰는 식, start와 end는 x 구간, slice는 0~1",
+  sectionTriangle: "함수 입체의 정삼각형 단면, 예시 expression은 sqrt(x+x*ln(x))",
+  sectionSemicircle: "함수 입체의 반원 단면",
   probabilityKit: "행·열 이름이 붙은 카드 배열. items는 {text,shade?,back?}[], columns는 열 수",
   numberCards: "숫자·문자 카드 나열, 분수는 text에 1/2 형식",
   tileGrid: "정사각형 타일 배치와 색칠",
@@ -86,6 +89,9 @@ The following keys are PRESET IDS, not arbitrary mark types or fields. Insert th
 /** Extra keys whose underlying mark differs from the tool name or whose
  * short Korean title alone does not describe the result. */
 const templateTerms: [keyof typeof presets, RegExp][] = [
+  ["sectionSemicircle", /반원.*(?:단면|입체|부피)|(?:단면|입체).*반원/],
+  ["sectionTriangle", /(?:정삼각형|삼각형).*(?:단면|입체|부피)|(?:단면|입체).*정삼각형/],
+  ["sectionSolid", /단면.*정사각형|정사각형.*(?:단면|입체|부피)|함수입체|적분.*(?:입체도형|부피)|(?:수직인|연속)단면/],
   [
     "mathLimits",
     /편측극한|좌극한|우극한|연속함수|함수.*연속|불연속|열린(?:점|끝점)|닫힌(?:점|끝점)|구간별함수|조각함수/,

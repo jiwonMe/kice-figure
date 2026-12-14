@@ -1,3 +1,4 @@
+import {sectionSolid} from "./math/section-schema.js";
 import {probabilityKit} from "./math/probability-schema.js";
 import {mathDiagram} from "./math/math-schema.js";
 import {sedimentSurface} from "./earth/sediment-surface-schema.js";
@@ -110,6 +111,7 @@ export const scienceDefinitions = {
   strata,
   comboChart,
   mathDiagram,
+  sectionSolid,
   probabilityKit,
   bitmapPlate,
   examPaper,

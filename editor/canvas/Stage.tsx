@@ -336,7 +336,7 @@ export function Stage({
   const kitTyping=typing&&node(doc,typing.binding.id)?.type==='probabilityKit'&&typing.binding.path.at(-3)==='items'&&typing.binding.path.at(-1)==='text'?node(doc,typing.binding.id):undefined
   const editableLabels =
     typing &&
-    ['verticalText', 'fraction', 'columnChart', 'comboChart', 'bubbleChart', 'radarChart', 'table', 'numberLine', 'signalPlot'].includes(
+    ['sectionSolid', 'verticalText', 'fraction', 'columnChart', 'comboChart', 'bubbleChart', 'radarChart', 'table', 'numberLine', 'signalPlot'].includes(
       node(doc, typing.binding.id)?.type,
     )
       ? (drawing.text?.labels.filter((q) => q.id === typing.binding.id) ?? [])
@@ -969,7 +969,7 @@ export function Stage({
       return
     }
     const join = !!isPicked && t.parts.length > 1 && !moveWhole
-    const extend = (e.shiftKey || (deep && press?.visual?.kind === 'kitGrip')) && partPress && !moveWhole && !press?.keepSelection
+    const extend = (e.shiftKey || (deep && (press?.visual?.kind === 'kitGrip'||press?.visual?.kind==='sectionGrip'))) && partPress && !moveWhole && !press?.keepSelection
     let delayed = extend && !join
     const subjects = join ? resolveParts(selection.handles, t.parts) : []
     let drag: Drag | undefined

@@ -1,0 +1,110 @@
+import assert from "node:assert/strict";
+const grip = (page, label) =>
+  page.locator('[data-gizmo="sectionGrip"][aria-label="' + label + '"] .handle-target').first();
+const field = (page) => page.getByRole("textbox", {name: "라벨 편집"});
+export default {
+  async solidSlice({page, insert, shot, wait, last, drag}) {
+    await insert("정사각형 단면");
+    const grab = (label) => grip(page, label);
+    await grab("단면 이동").waitFor({timeout: 18000});
+    await shot("solid-blank");
+    const m = await last();
+    assert.equal(m.type, "sectionSolid");
+    assert.equal(m.section, "square");
+    await page.keyboard.down("Shift");
+    await drag(grab("단면 이동"), 37, 3);
+    await page.keyboard.up("Shift");
+    const v = (await last()).slice;
+    assert(v > m.slice && Number.isInteger(v * 10));
+    await drag(grab("높이 배율"), 0, -27);
+    assert((await last()).zScale > m.zScale);
+    await grab("단면 모양").click();
+    await wait();
+    assert.equal((await last()).section, "equilateral");
+    await grab("단면 이동").click({button: "right"});
+    await page.getByRole("menuitem", {name: "단면 모양"}).hover();
+    await page.getByRole("menuitem", {name: "반원", exact: true}).click();
+    await wait();
+    await shot("solid-semicircle");
+    assert.equal((await last()).section, "semicircle");
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await last()).section, "equilateral");
+  },
+  async solidLabels({page, insert, shot, wait, last, drag}) {
+    await insert("정삼각형 단면");
+    const label = grip(page, "함수식 라벨");
+    await label.waitFor({timeout: 16000});
+    await label.dblclick();
+    const target = field(page);
+    assert.match(await target.inputValue(), /sqrt/);
+    await target.fill("$y=g(x)$");
+    await target.press("Enter");
+    await wait(560);
+    const mark = await last();
+    assert.equal(mark.formulaLabel, "$y=g(x)$");
+    await drag(label, 26, -9);
+    const out = await last();
+    assert(out.offsets.formulaLabel.dx > mark.offsets.formulaLabel.dx);
+    await label.dblclick();
+    assert.equal(await target.inputValue(), "$y=g(x)$");
+    await page.keyboard.press("Escape");
+    await shot("solid-labels");
+  },
+  async solidBounds({page, insert, wait, last, drag}) {
+    await insert("정사각형 단면");
+    const cut = grip(page, "단면 이동");
+    await cut.waitFor({timeout: 18000});
+    await drag(cut, 255, 0);
+    assert.equal((await last()).slice, 1);
+    await drag(cut, -48, 0);
+    assert((await last()).slice < 1);
+    const m = await last();
+    await page.keyboard.down("Alt");
+    await drag(cut, 0, -28);
+    await page.keyboard.up("Alt");
+    const tone = await last();
+    assert(tone.sliceTone > m.sliceTone);
+    assert.equal(tone.tone, m.tone);
+    assert.equal(tone.slice, m.slice);
+    const start = grip(page, "구간 시작");
+    await drag(start, -204, -29);
+    await wait(330);
+    assert((await last()).start >= -1);
+    await drag(start, 33, 0);
+    await wait(330);
+    assert((await last()).start > -1);
+    await cut.waitFor();
+  },
+  async solidFormula({page, insert, shot, wait, last, drag}) {
+    await insert("반원 단면");
+    const key = grip(page, "구간 끝");
+    await key.waitFor({timeout: 16000});
+    const f = page.getByLabel("밑면 함수식", {exact: true});
+    await f.fill("sqrt(-2)");
+    await f.press("Enter");
+    await page.locator('.solid-form [role="alert"]').waitFor();
+    await f.fill("sqrt(1+sin(x))");
+    await page.getByLabel("구간 시작 식").fill("pi/4");
+    const end = page.getByLabel("구간 끝 식");
+    await end.fill("pi/2");
+    await end.press("Enter");
+    await wait(660);
+    const m = await last();
+    assert.equal(m.expression, "sqrt(1+sin(x))");
+    assert.equal(m.end, Math.PI / 2);
+    assert.equal(m.curveMin, undefined);
+    await shot("solid-formula");
+    await page.keyboard.down("Alt");
+    await drag(key, 26, 5);
+    await page.keyboard.up("Alt");
+    const next = await last();
+    assert(next.end > m.end && Math.abs(next.end - next.start - Math.PI / 4) < 1e-5);
+    await page.keyboard.down("Control");
+    await drag(grip(page, "가로축 투영"), -15, 37);
+    await page.keyboard.up("Control");
+    const rotated = await last();
+    assert(rotated.xAngle > m.xAngle);
+    assert.equal(rotated.xScale, m.xScale);
+  },
+};

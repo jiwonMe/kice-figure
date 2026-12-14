@@ -34,6 +34,7 @@ export const scienceFormats = {
   pendulum: '진자와 원호 운동',
   railCircuit: '도체 막대와 레일',
   signalPlot: '파형과 구간별 그래프',
+  sectionSolid: '함수 입체·단면',
   probabilityKit: '확률 실험·타일 배치',
   examCard: '설명 카드',
   symbolLegend: '기호와 범례',

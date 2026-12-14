@@ -91,6 +91,8 @@ import type { SignalPlotMark } from '../src/charts/signal-types'
 import { KeyControls } from './diagrams/KeyControls'
 import {NormalTableControls} from './probability/NormalTableControls'
 import type {TableMark} from '../src/charts/table-types'
+import {SectionControls} from './math/sections/SectionControls'
+import type {Solid} from '../src/math/sections/types'
 import {KitControls} from './probability/KitControls'
 import type {Kit} from '../src/probability/types'
 import { CardControls } from './diagrams/CardControls'
@@ -629,6 +631,8 @@ function Controls({
     return <FluxControls mark={m as FieldLinesMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'inductionLoop')
     return <InductionControls mark={m as InductionLoopMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'sectionSolid')
+    return <SectionControls mark={m as Solid} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'probabilityKit')
     return <KitControls mark={m as Kit} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'examCard')
