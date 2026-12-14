@@ -1,0 +1,168 @@
+.mc-paper .mc-motion-bar button.mc-branch-button {
+  width: 54px;
+  padding: 0 3px;
+  box-shadow: inset 1px 0 #ffffff18;
+  font-variant-numeric: tabular-nums;
+  color: #bce1ff;
+  border-radius: 0 7px 7px 0;
+  gap: 4px;
+}
+.mc-motion-bar button.mc-branch-button svg {
+  width: 14px;
+  height: 14px;
+}
+.mc-paper .mc-motion-bar:has(.mc-branch-button) button.mc-position-button,
+.mc-paper .mc-motion-bar button.mc-branch-button:not(:last-child) {
+  border-radius: 0;
+}
+.mc-paper .mc-motion-bar button.mc-branch-button[aria-expanded='true'] {
+  background: #1169ab;
+}
+.mc-paper .mc-motion-bar button.mc-branch-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  outline: none;
+  touch-action: none;
+  --marker: #0d99ff;
+}
+.mc-paper .mc-branch-marker::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--marker);
+  border-radius: 50%;
+  background: #fff9;
+  box-shadow:
+    0 0 0 1px white,
+    inset 0 0 0 1px white;
+  transition: box-shadow 100ms;
+}
+.mc-paper .mc-motion-bar .mc-branch-marker[data-current] {
+  --marker: #7853e8;
+}
+.mc-paper .mc-motion-bar button.mc-branch-marker:is([aria-pressed='true'], [data-hover], :hover)::after {
+  background: transparent;
+  box-shadow:
+    0 0 0 1px white,
+    0 0 0 5px color-mix(in srgb, var(--marker) 22%, transparent),
+    inset 0 0 0 1px white;
+}
+.mc-paper .mc-branch-marker b,
+.mc-branch-options b {
+  display: grid;
+  place-items: center;
+  background: var(--marker, #0d99ff);
+  color: white;
+  font: 600 11px/1.2 var(--font);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 3px;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+.mc-paper .mc-branch-marker b {
+  position: absolute;
+  box-shadow:
+    0 0 0 1.5px white,
+    0 1px 5px #0004;
+}
+.mc-branch-panel header {
+  margin-bottom: 9px;
+}
+.mc-branch-options {
+  display: grid;
+  gap: 3px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: min(192px, 32vh);
+}
+.mc-branch-options button {
+  height: 34px;
+  min-width: 0;
+  color: #eee;
+  padding: 0 8px;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.mc-branch-options button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mc-branch-options button b {
+  background: #545454;
+}
+.mc-branch-options button small {
+  margin-left: auto;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #ccc;
+}
+.mc-branch-options button small svg {
+  width: 12px;
+  height: 12px;
+}
+.mc-branch-options button[data-hover] {
+  background: #3a3a3a;
+}
+.mc-branch-options button[aria-pressed='true'] {
+  background: #0d99ff2c;
+  box-shadow: inset 0 0 0 1px #0d99ff8a;
+}
+.mc-branch-options button[aria-pressed='true'] b {
+  background: #0d99ff;
+}
+.mc-branch-panel .mc-position-info {
+  margin: 9px 0 8px;
+  padding-top: 9px;
+  border-top: 1px solid #ffffff17;
+}
+@media (pointer: coarse) {
+  .mc-branch-options button {
+    height: 38px;
+  }
+  .mc-paper .mc-motion-bar button.mc-branch-marker {
+    width: 38px;
+    height: 38px;
+  }
+}
+:is(.ms-dialog, .mc-inspector) button.mc-branch-field {
+  background: #383838;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  height: 30px;
+  padding: 0 6px 0 8px;
+  width: 100%;
+  font: 450 12px/1 var(--font);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #ddd;
+}
+:is(.ms-dialog, .mc-inspector) button.mc-branch-field:is(:hover, :focus-visible) {
+  background: #404040;
+  color: white;
+}
+.mc-branch-field svg {
+  width: 14px;
+  height: 14px;
+}
+.mc-branch-field svg:first-child {
+  color: #77c6ff;
+}
+.mc-branch-field b {
+  margin-left: auto;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}

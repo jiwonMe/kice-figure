@@ -95,16 +95,18 @@ export function MathProvider({
             </div>
           }
         >
-          <Studio
-            session={session}
-            page={page}
-            assistant={(ids) => {
-              dialog.actions.select(ids ?? [])
-              assistant(ids !== undefined)
-            }}
-            close={() => open(undefined)}
-            apply={(mark) => (session.path ? commit([[session.path, mark]]) : add(mark))}
-          />
+          <PointViewProvider>
+            <Studio
+              session={session}
+              page={page}
+              assistant={(ids) => {
+                dialog.actions.select(ids ?? [])
+                assistant(ids !== undefined)
+              }}
+              close={() => open(undefined)}
+              apply={(mark) => (session.path ? commit([[session.path, mark]]) : add(mark))}
+            />
+          </PointViewProvider>
         </Suspense>
       )}
     </Context.Provider>

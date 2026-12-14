@@ -1,3 +1,4 @@
+import {locateBranches} from "../branches/probe.js";
 import {computedReferences} from "../relations/geometry.js";
 import {solvedSource} from "../relations/solve.js";
 import {traceLocus, type TraceRequest} from "./locus.js";
@@ -78,13 +79,23 @@ export function effectiveDrives(s: Source, m: MathDiagramMark, motion: Motion): 
 
 export type StudyRequest = TraceRequest & {inspectConstants?: boolean};
 
-export function studyPoint(m: MathDiagramMark, id: string, frame: Frame, trace?: StudyRequest): Motion | undefined {
+export function studyPoint(
+  m: MathDiagramMark,
+  id: string,
+  frame: Frame,
+  trace?: StudyRequest,
+  alternatives = false,
+): Motion | undefined {
   const dsl = solvedSource(m.dsl);
   const src = readSource(dsl);
   const s = src.frame ? src : readSource(setFrame(dsl, frame));
   const raw = pointMotions(s, computedReferences(s)).get(id);
   if (!raw) return;
   const motion = effectiveDrives(s, m, raw);
+  if (alternatives) {
+    const branches = locateBranches(s, id);
+    if (branches) motion.branches = branches;
+  }
   if (!motion.fixed) {
     // A single measured degree of freedom may describe a curved locus.
     // Keep native rings, tracks and analytic local grips when available.

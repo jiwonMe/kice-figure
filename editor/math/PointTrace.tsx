@@ -65,6 +65,11 @@ export function motionHint(motion: Motion, q: Declaration, name?: string) {
     const item = motion.constants[0]
     return ['함수와 함께 이동', '끌어서 ' + item.curve + '의 ' + item.text + ' 조절 · 우클릭으로 먼저 연결']
   }
+  if (!drive && motion.branches)
+    return [
+      motion.branches.label + ' 위치 선택',
+      '점 옆 번호나 우클릭으로 후보 ' + motion.branches.options.length + '곳 확인',
+    ]
   if (!drive)
     return [
       kindTitle(q),

@@ -45,6 +45,7 @@ export type Motion = {
   primary?: boolean;
   constants?: Constant[];
   prospective?: Drive;
+  branches?: import("../branches/edit.js").Branches;
 };
 export type Motions = Map<string, Motion>;
 export const canChooseDrive = (m: Motion) => !m.local || m.fixed || m.drives.some((d) => d.support);

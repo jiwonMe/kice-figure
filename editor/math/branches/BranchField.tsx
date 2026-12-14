@@ -1,0 +1,26 @@
+import { GitFork, ChevronRight } from 'lucide-react'
+import { usePointView } from '../PointView'
+import './branches.css'
+
+export function BranchField({ ids }: { ids: string[] }) {
+  const { branch } = usePointView()
+  if (!branch || ids.length !== 1 || branch.id !== ids[0]) return null
+  const { label, current, options } = branch.choices
+  const order = options.findIndex((q) => q.index === current) + 1
+  return (
+    <button
+      type="button"
+      className="mc-branch-field"
+      aria-label={branch.id + ' ' + label + ' 위치 · ' + order + ' / ' + options.length}
+      title="도판에서 위치 후보 선택"
+      onClick={branch.open}
+    >
+      <GitFork aria-hidden />
+      <span>{label} 위치</span>
+      <b>
+        {order} / {options.length}
+      </b>
+      <ChevronRight aria-hidden />
+    </button>
+  )
+}

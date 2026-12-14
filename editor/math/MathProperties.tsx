@@ -1,3 +1,4 @@
+import { BranchField } from './branches/BranchField'
 import { ParameterRange } from './ParameterRange'
 import { referencePoints } from './usePointMotions'
 import { describeRelation, hasRelations, relations } from '../../src/math/relations/spec'
@@ -199,7 +200,6 @@ type Actions = {
 const props: Record<string, string> = {
   angle: '회전각 °',
   t: '경로 위치',
-  index: '교점 순서',
   radius: '반지름',
   azimuth: '방위각 °',
   elevation: '고도 °',
@@ -270,6 +270,7 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
         </>
       ) : (
         <>
+          <BranchField ids={ids} />
           {parents.length > 0 && (
             <div className="ms-quick">
               <span>연결</span>
@@ -389,7 +390,7 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
                 key={k}
                 name={angle && k === 'radius' ? '각 표시 크기' : props[k]}
                 value={kind === 'ArcEnd' && k === 'angle' ? tidy((+v * 180) / Math.PI) : +v}
-                step={['index', 'azimuth', 'elevation', 'angle'].includes(k) ? 1 : 0.1}
+                step={['azimuth', 'elevation', 'angle'].includes(k) ? 1 : 0.1}
                 save={(n) => field(k, kind === 'ArcEnd' && k === 'angle' ? tidy((+n * Math.PI) / 180) : +n)}
               />
             ))}

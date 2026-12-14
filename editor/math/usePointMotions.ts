@@ -46,7 +46,7 @@ export function usePointMotions(
     let cancel: (() => void) | undefined
     const timer = setTimeout(() => {
       const trace = zoom ? { zoom, drive, inspectConstants } : undefined
-      cancel = studyMath(mark, { frame, id: item.id, trace }, (result) => {
+      cancel = studyMath(mark, { frame, id: item.id, trace, alternatives: !!zoom }, (result) => {
         if (!result) return
         // Probing coefficients is independent of which guide is previewed.
         const next = known?.constants && !result.constants ? { ...result, constants: known.constants } : result

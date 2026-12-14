@@ -25,7 +25,6 @@ const positive: Bounds = [0.0001, 1e5, 0.05];
 const degrees: Bounds = [-360, 360, 1];
 const variables: Record<string, [string, Bounds]> = {
   t: ["경로 위치", [-1000, 1000, 0.005]],
-  index: ["교점 순서", [0, 50, 1]],
   xMin: ["x 시작", both],
   xMax: ["x 끝", both],
   radius: ["반지름", positive],

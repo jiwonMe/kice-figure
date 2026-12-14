@@ -9,6 +9,7 @@ import seismic from "./editor-cases/seismic.mjs";
 import gridMap from "./editor-cases/grid-map.mjs";
 import probability from "./editor-cases/probability.mjs";
 import pointSelection from "./editor-cases/math/point-selection.mjs";
+import mathBranches from "./editor-cases/math/branches.mjs";
 import mathRelations from "./editor-cases/math/relations.mjs";
 import pointScrub from "./editor-cases/math/point-scrub.mjs";
 import pointControls from "./editor-cases/math/point-controls.mjs";
@@ -41,6 +42,7 @@ const tests = {
   ...pointControls,
   ...pointScrub,
   ...mathRelations,
+  ...mathBranches,
   ...motion,
   ...mathAssets,
   ...pointBrowser,
@@ -82,7 +84,7 @@ async function check(name) {
   const context = await browser.newContext({
     viewport: {width: 1390, height: 935},
     acceptDownloads: true,
-    hasTouch: ["mathGroupPhone", "mathRulePhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
+    hasTouch: ["mathGroupPhone", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
   });
   const page = await context.newPage();
   const errors = [];

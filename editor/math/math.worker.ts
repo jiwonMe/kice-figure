@@ -20,7 +20,7 @@ export type Request = {
   arrange?: boolean | string[]
   motion?: MotionRequest
   nearby?: PointAttempt
-  study?: { id: string; frame: MotionRequest['frame']; trace?: StudyRequest }
+  study?: { id: string; frame: MotionRequest['frame']; trace?: StudyRequest; alternatives?: boolean }
 }
 export type Reply =
   | { id: number; studied: ReturnType<typeof studyPoint> }
@@ -33,7 +33,10 @@ self.onmessage = async ({
   let reply: Reply
   try {
     if (study) {
-      self.postMessage({ id, studied: studyPoint(mark, study.id, study.frame, study.trace) } satisfies Reply)
+      self.postMessage({
+        id,
+        studied: studyPoint(mark, study.id, study.frame, study.trace, study.alternatives),
+      } satisfies Reply)
       return
     }
     if (nearby) {

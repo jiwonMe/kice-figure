@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import {
   Check,
+  GitFork,
   ChevronDown,
   Link2,
   Layers2,
@@ -27,6 +28,7 @@ import { dragInputs, hasDragSetting } from '../../src/math/motion/drag-settings'
 import { DriveOptions, Direction, dimension, type InspectDrive } from './DriveOptions'
 import { readSource, type Declaration, type Source } from '../../src/math/source'
 import type { MathDiagramMark } from '../../src/math/types'
+import { BranchPicker } from './branches/BranchPicker'
 import { useMotionPosition } from './motion-position'
 import { controlValues } from '../../src/math/motion/control-values'
 import { RelationAction, RelationIcon, useRelations } from './relations/RelationAction'
@@ -94,6 +96,9 @@ export function MotionPicker({
   direct,
 }: Props) {
   const rules = useRelations(source, [m.id])
+  const [branching, showBranches] = useState(false)
+  const branches = m.branches
+  const branchWidth = branches ? 54 : 0
   const [mode, setMode] = useState<InputMode>()
   const [fieldIndex, setIndex] = useState(0)
   const position = (next?: InputMode, index = 0) => {
@@ -119,7 +124,9 @@ export function MotionPicker({
       ? '고정 · 기준 변경'
       : local
         ? local.join(' ')
-        : (current?.caption ?? current?.name ?? (constants.length ? '상수 연결' : '위치 고정'))
+        : (current?.caption ??
+          current?.name ??
+          (constants.length ? '상수 연결' : branches ? branches.label + ' 선택' : '위치 고정'))
   const links = useMemo(
     () =>
       coordinateLinks(source)
@@ -153,19 +160,20 @@ export function MotionPicker({
   const width = scrubWidth(fields.length)
   const caption = width && local ? local[0] : (readout ?? compact)
   const nameWidth = Math.min(
-    258 - width - rules.width,
+    258 - width - rules.width - branchWidth,
     (current || instant ? Math.min(195, Math.max(96, (width && local ? 53 : 84) + caption.length * 10)) : 106) +
       (stacked ? 25 : 0),
   )
-  const span = nameWidth + width + rules.width + (editable ? 28 : 0)
+  const span = nameWidth + width + rules.width + branchWidth + (editable ? 28 : 0)
   const { bar, placement } = useMotionPosition(
     p,
     source,
     output,
     z,
     span,
-    rules.opened ? 'relation' : 'values',
-    rules.opened ? 0 : rules.width,
+    rules.opened ? 'relation' : branching ? 'branches' : 'values',
+    rules.opened ? 0 : rules.width + (branching ? 0 : branchWidth),
+    branches?.options,
   )
   if (!p || !placement) return null
   const { left, top } = placement
@@ -206,7 +214,9 @@ export function MotionPicker({
                       ? '점을 끌면 ' + instant.curve + '의 ' + instant.text + '을 함께 바꿉니다'
                       : constants.length
                         ? '함수식의 숫자를 골라 끌어서 조절합니다'
-                        : '작도 관계로 위치가 정해진 점입니다'
+                        : branches
+                          ? '후보를 골라 ' + branches.label + '의 위치를 바꿉니다'
+                          : '작도 관계로 위치가 정해진 점입니다'
             }
           >
             {stacked ? (
@@ -230,6 +240,8 @@ export function MotionPicker({
               )
             ) : constants.length ? (
               <Variable aria-hidden />
+            ) : branches ? (
+              <GitFork aria-hidden />
             ) : (
               <LockKeyhole aria-hidden />
             )}
@@ -293,7 +305,9 @@ export function MotionPicker({
                   ? '점을 끌면 이 값이 함께 바뀝니다. 먼저 연결해 수치를 입력할 수도 있어요.'
                   : constants.length
                     ? '상수를 선택하면 점을 끌어 그 값을 조절할 수 있어요.'
-                    : '연결된 식과 작도 조건에 따라 위치가 정해져요.'}
+                    : branches
+                      ? '도판 위의 번호를 눌러 다른 위치를 고를 수 있어요.'
+                      : '연결된 식과 작도 조건에 따라 위치가 정해져요.'}
             </div>
           )}
           <DriveOptions inspect={inspect} m={m} row={row} drive={drive} ins={ins} choose={choose} />
@@ -322,6 +336,13 @@ export function MotionPicker({
             </DropdownMenuItem>
           ))}
           <DropdownMenuSeparator />
+          {branches && (
+            <DropdownMenuItem onSelect={() => showBranches(true)}>
+              <GitFork />
+              {branches.label} 위치 선택
+              <small className="mc-variable">{branches.options.length}곳</small>
+            </DropdownMenuItem>
+          )}
           {canPosition && (
             <DropdownMenuItem onSelect={() => position('coordinates')}>
               <LocateFixed />
@@ -410,6 +431,22 @@ export function MotionPicker({
           side={placement.side}
           align={placement.align}
           offset={placement.offset}
+          preview={preview}
+          apply={apply}
+        />
+      )}
+      {branches && (
+        <BranchPicker
+          id={m.id}
+          choices={branches}
+          source={source}
+          mark={mark}
+          output={output}
+          bar={bar}
+          place={placement}
+          z={z}
+          opened={branching && !open}
+          set={showBranches}
           preview={preview}
           apply={apply}
         />

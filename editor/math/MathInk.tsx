@@ -383,7 +383,16 @@ export function MathGizmos({
             key={id}
             data-mid={id}
             data-part="point"
-            data-motion={motion.local ?? (motion.prospective ? 'coefficient' : motion.fixed ? 'fixed' : 'linked')}
+            data-motion={
+              motion.local ??
+              (motion.prospective
+                ? 'coefficient'
+                : motion.fixed
+                  ? motion.branches
+                    ? 'branch'
+                    : 'fixed'
+                  : 'linked')
+            }
             role="button"
             tabIndex={tool === 'select' ? 0 : undefined}
             aria-pressed={active.has(id)}

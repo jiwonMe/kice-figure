@@ -29,7 +29,7 @@ function pathSamples(ins: MathInspection, z: number) {
   return points
 }
 
-type Panel = 'values' | 'construct' | 'compact' | 'relation' | 'relations'
+type Panel = 'values' | 'construct' | 'compact' | 'relation' | 'relations' | 'branches'
 type View = {
   w: number
   h: number
@@ -51,6 +51,7 @@ export function useMotionPosition(
   span: number,
   panel: Panel = 'values',
   trailing = 0,
+  alternatives?: Vec[],
 ) {
   const bar = useRef<HTMLDivElement>(null)
   const [view, setView] = useState<View>()
@@ -106,8 +107,8 @@ export function useMotionPosition(
     () =>
       x == null || y == null
         ? undefined
-        : motionPosition({ x, y }, source, output, z, span, view, panel, trailing),
-    [x, y, source, output, z, span, view, panel, trailing],
+        : motionPosition({ x, y }, source, output, z, span, view, panel, trailing, alternatives),
+    [x, y, source, output, z, span, view, panel, trailing, alternatives],
   )
   return { bar, placement }
 }
@@ -124,6 +125,7 @@ function motionPosition(
   view: View | undefined,
   panel: Panel,
   trailing: number,
+  alternatives?: Vec[],
 ) {
   const span = view?.w || preferredSpan
   const ins = output.inspection
@@ -133,6 +135,13 @@ function motionPosition(
     y = p.y * z,
     h = view?.h || 26
   const points = Object.values(ins.points).map((q) => ({ x: q.x * z - 16, y: q.y * z - 16, w: 32, h: 32 }))
+  if (alternatives?.length && ins.frame) {
+    const chart = coordinates(ins.frame, output.scene)
+    for (const p of alternatives) {
+      const q = chart.canvas(p)
+      points.push({ x: q.x * z - 27, y: q.y * z - 27, w: 54, h: 54 })
+    }
+  }
   const labels = Object.values(ins.labels).map((q) => ({
     x: q.x * z - 7,
     y: q.y * z - 7,
@@ -215,27 +224,30 @@ function motionPosition(
   // the side with room to see both the original and the proposed geometry.
   const preferred = best.top + h / 2 < y ? 'top' : 'bottom'
   const main = panel === 'construct'
-  const relations = panel === 'relation' || panel === 'relations'
+  const relations = panel === 'relation' || panel === 'relations' || panel === 'branches'
   const accessory = relations ? (panel === 'relation' ? 28 : 56) : h > 30 ? 36 : 28
   const buttonWidth = main ? span - accessory - trailing : accessory
   const trigger = best.left + (main ? 0 : span - accessory - trailing)
   const pw = panel === 'values' ? 258 : 268
   const narrow = view && view.right - view.left < 500
-  const ph = relations
-    ? narrow
-      ? 301
-      : h > 30
-        ? 354
-        : 304
-    : panel === 'values'
-      ? h > 30
-        ? 259
-        : 210
-      : narrow
-        ? 352
-        : h > 30
-          ? 426
-          : 372
+  const ph =
+    panel === 'branches'
+      ? (h > 30 ? 158 : 132) + Math.min(192, (h > 30 ? 41 : 37) * (alternatives?.length ?? 2))
+      : relations
+        ? narrow
+          ? 301
+          : h > 30
+            ? 354
+            : 304
+        : panel === 'values'
+          ? h > 30
+            ? 259
+            : 210
+          : narrow
+            ? 352
+            : h > 30
+              ? 426
+              : 372
   // Conditions are edited in a portal. It can extend over a sidebar to
   // keep the opposite endpoint and the proposed drawing in view.
   const bounds = view && (relations ? { ...view, ...view.window } : view)

@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Scan,
 } from 'lucide-react'
+import { BranchField } from './branches/BranchField'
 import { expandFrame } from '../../src/math/edit'
 import { marginHint } from './frame-recovery'
 import { useEffect, useState } from 'react'
@@ -95,6 +96,7 @@ export function MathControls(props: ScienceProps<Sheet>) {
       </Section>
       {!dataTab && (numbers.length > 0 || switches.length > 0) && (
         <Section name={count ? '작도 선택' : '작도 설정'}>
+          <BranchField ids={math.selected} />
           {numbers.map((d) => (
             <Numeric
               key={d.name}
