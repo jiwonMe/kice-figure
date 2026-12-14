@@ -9,6 +9,31 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathSecondary({page, get, wait}) {
+    await page.goto("http://figure.test/?math=mathCylinder");
+    const direct = page.locator(".mc-direct");
+    const b = handles(direct)("B");
+    await b.waitFor();
+    const initial = await get();
+    const [x, y] = await position(b);
+    await page.mouse.move(x, y);
+    await page.mouse.down({button: "right"});
+    const rename = page.getByRole("menuitem", {name: "라벨 편집", exact: true});
+    await rename.waitFor();
+    await wait(180);
+    // The menu can open above the point, under the held mouse button.
+    // Releasing that same button must never invoke a command.
+    await page.mouse.move(...(await position(rename)));
+    await page.mouse.up({button: "right"});
+    await wait(140);
+    assert.equal(await direct.locator(".mc-inline").count(), 0);
+    assert(await rename.isVisible());
+    await rename.click();
+    await direct.locator(".mc-inline").waitFor();
+    await page.keyboard.press("Escape");
+    await wait(210);
+    assert.deepEqual(await get(), initial);
+  },
   async mathLink({page, get, drag, wait, shot}) {
     await page.goto("http://figure.test/?math=TRI-05");
     const direct = page.locator(".mc-direct"),
