@@ -135,7 +135,7 @@ export async function sampleSelection(
     const focus: FocusContext = { info: area.info }
     if (measurement && mark) {
       const path = '/' + markPath(selected.editable[0]).join('/') + '/dsl'
-      bindChoices(focus, mark as MathDiagramMark, path, measurement.choices)
+      bindChoices(focus, mark as MathDiagramMark, path, measurement.choices, selected.drives)
     }
     const crop = focusCrop(svg, area, frame, purpose === 'artwork' ? selected.ids : undefined)
     if (!crop) return focus

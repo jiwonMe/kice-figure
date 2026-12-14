@@ -28,6 +28,17 @@ export function targetForPoint(
     goal[key] = value;
   }
   if (goal.x === undefined && goal.y === undefined) return;
+  return targetForWorld(id, from, frame, view, goal, drive);
+}
+
+export function targetForWorld(
+  id: string,
+  from: Vec,
+  frame: Frame,
+  view: View,
+  goal: Partial<Vec>,
+  drive?: string,
+): Target {
   const end = coordinates(frame, view).canvas({x: goal.x ?? 0, y: goal.y ?? 0});
   const delta = {x: goal.x == null ? 0 : end.x - from.x, y: goal.y == null ? 0 : end.y - from.y};
   if (!Number.isFinite(Math.hypot(delta.x, delta.y))) throw Error("좌표가 너무 큽니다.");

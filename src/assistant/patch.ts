@@ -9,6 +9,7 @@ import type {IsolineMapMark} from "../earth/isoline/types.js";
 import type {Locations} from "./math-branches.js";
 import type {Positions} from "../math/relations/locus.js";
 import type {MathDiagramMark} from "../math/types.js";
+import {movement, type MathOperation} from "./math-movement.js";
 import {editMath} from "./math.js";
 import {normalizeNative} from "./fields.js";
 import {canonicalPath, decodeAnswer} from "./decode.js";
@@ -20,6 +21,7 @@ import type {FigureSpec} from "../types.js";
 export type EditScope = {
   selected?: string[];
   hidden?: Set<string>;
+  mathMotion?: (mark: MathDiagramMark, operation: MathOperation, path?: string) => Promise<string>;
   mathBranches?: (mark: MathDiagramMark, path: string) => Locations | undefined;
   mathPositions?: (mark: MathDiagramMark) => Positions | undefined;
 };
@@ -128,7 +130,12 @@ export function parseResult(text: string): Result {
 
 /** Emit ordinary editable marks for the short forms in the model contract. */
 export type PresetFactory = (key: string, at?: {x: number; y: number}, page?: FigureSpec["page"]) => unknown;
-export function expandMark(raw: unknown, create?: PresetFactory, page?: FigureSpec["page"]): unknown {
+type MathTask = {mark: MathDiagramMark; operation: MathOperation; path?: string};
+type StageMath = (mark: MathDiagramMark, recipe: RecordNode, path?: string) => void;
+const inlineMath: StageMath = (mark, recipe) => {
+  mark.dsl = editMath(mark.dsl, recipe);
+};
+export function expandMark(raw: unknown, create?: PresetFactory, page?: FigureSpec["page"], stage = inlineMath): unknown {
   if (!object(raw)) return raw;
   if (Object.hasOwn(raw, "preset")) {
     const {preset, at, set} = raw;
@@ -153,12 +160,15 @@ export function expandMark(raw: unknown, create?: PresetFactory, page?: FigureSp
       const {source,...shape}=mark;
       return shiftSource(shape,source);
     }
-    if (value.type === "mathDiagram" && object(set?.dsl)) mark.dsl = editMath(value.dsl, set.dsl);
+    if (value.type === "mathDiagram" && object(set?.dsl)) {
+      mark.dsl = value.dsl;
+      stage(mark, set.dsl);
+    }
     return mark;
   }
   const {type, name, ...fields} = raw;
   if (type === "group" && Array.isArray(fields.marks))
-    return {...raw, marks: fields.marks.map((v) => expandMark(v, create, page))};
+    return {...raw, marks: fields.marks.map((v) => expandMark(v, create, page, stage))};
   if (raw.encode || !["rect", "rule", "text", "circle", "symbol", "arrow"].includes(type)) return raw;
   if (type === "arrow") {
     const {x, y, x2, y2, ...rest} = fields;
@@ -191,6 +201,7 @@ function applyStep(
   change: StepChange,
   scope: EditScope,
   sheets: Set<RecordNode>,
+  stage: StageMath,
   create?: PresetFactory,
 ) {
   const {path, op} = change;
@@ -264,9 +275,9 @@ function applyStep(
   if (op !== "remove") {
     examine(value);
     if (key === "dsl" && cur.type === "mathDiagram" && typeof cur.dsl === "string" && object(value))
-      value = editMath(cur.dsl, value, scope.mathPositions?.(cur as MathDiagramMark), scope.mathBranches?.(cur as MathDiagramMark, path));
-    if (parts.at(-2) === "marks") value = expandMark(value, create, doc.page);
-    if (key === "marks" && Array.isArray(value)) value = value.map((v) => expandMark(v, create, doc.page));
+      return stage(cur as MathDiagramMark, value, path);
+    if (parts.at(-2) === "marks") value = expandMark(value, create, doc.page, stage);
+    if (key === "marks" && Array.isArray(value)) value = value.map((v) => expandMark(v, create, doc.page, stage));
     if (key === "type" && value === "image") throw Error("새 도판은 벡터 도형으로 작성하세요.");
   }
   if (Array.isArray(cur)) {
@@ -312,6 +323,8 @@ function protectedNotes(doc: FigureSpec) {
   visit(doc.marks ?? []);
   return states;
 }
+// The same checked steps are used for synchronous examples and live edits.
+// Pause only for a geometric solve. A later step must see the solved source.
 export function applyResult(
   doc: FigureSpec,
   reply: Result,
@@ -319,6 +332,55 @@ export function applyResult(
   refs = new Map<string, FigureSpec>(),
   create?: PresetFactory,
 ): Proposal {
+  const result = draft(doc, reply, scope, refs, create, false).next();
+  if (!result.done) throw Error("점 이동에는 작도 엔진이 필요합니다.");
+  return result.value;
+}
+export async function applyResolvedResult(...args: Parameters<typeof applyResult>): Promise<Proposal> {
+  const [doc, reply, scope = {}, refs = new Map<string, FigureSpec>(), create] = args;
+  const solve = scope.mathMotion;
+  if (!solve) return applyResult(...args);
+  const steps = draft(doc, reply, scope, refs, create, true);
+  let step = steps.next();
+  while (!step.done) {
+    const {mark, operation, path} = step.value;
+    let dsl: string;
+    try {
+      dsl = await solve({...mark}, operation, path);
+    } catch (error) {
+      step = steps.throw(error);
+      continue;
+    }
+    step = steps.next(dsl);
+  }
+  return step.value;
+}
+
+function* draft(
+  doc: FigureSpec,
+  reply: Result,
+  scope: EditScope,
+  refs: Map<string, FigureSpec>,
+  create: PresetFactory | undefined,
+  resolve: boolean,
+): Generator<MathTask, Proposal, string> {
+  const tasks: MathTask[] = [];
+  const stage: StageMath = (mark, raw, path) => {
+    const {move, ...recipe} = raw;
+    const operation = movement(recipe.hold, move);
+    if (move !== undefined && !resolve) throw Error("점 이동에는 작도 엔진이 필요합니다.");
+    mark.dsl = editMath(
+      mark.dsl, recipe, path ? scope.mathPositions?.(mark) : undefined, path ? scope.mathBranches?.(mark, path) : undefined,
+    );
+    if (operation && resolve) tasks.push({mark, operation, path});
+  };
+  function* flush(): Generator<MathTask, void, string> {
+    for (const task of tasks) {
+      assertFigureSchema({figureVersion: 1, marks: [task.mark]});
+      task.mark.dsl = yield task;
+    }
+    tasks.length = 0;
+  }
   const {base, summary} = reply;
   const changes = structuredClone(reply.patch);
   let next = structuredClone(doc);
@@ -336,16 +398,18 @@ export function applyResult(
         figureVersion: 1,
         ...(!f.page && !f.width ? {page: doc.page} : {}),
         ...f,
-        marks: f.marks.map((v) => expandMark(v, create, f.page ?? doc.page)),
+        marks: f.marks.map((v) => expandMark(v, create, f.page ?? doc.page, stage)),
       });
     }
   }
+  yield* flush();
   next.marks ??= [];
   const fixed = protectedNotes(next);
   const sheets = new Set<RecordNode>();
   for (const [index, item] of changes.entries()) {
     try {
-      applyStep(next, item, scope, sheets, create);
+      applyStep(next, item, scope, sheets, stage, create);
+      yield* flush();
     } catch (e) {
       const message = e instanceof Error ? e.message : "변경할 수 없습니다.";
       throw Error(

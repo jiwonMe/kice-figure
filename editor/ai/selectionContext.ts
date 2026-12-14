@@ -223,7 +223,9 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
         const targets = new Set([...selected.math, ...(mathControls ?? []).flatMap((m) => m.endpoints ?? [])])
         // A ratio cannot be judged from one magnified endpoint. Keep the
         // comparison geometry in view without marking it as selected.
-        const anchors = new Set((mathControls ?? []).flatMap((m) => m.relations?.flatMap((r) => r.points) ?? []))
+        const anchors = new Set(
+          (mathControls ?? []).flatMap((m) => [...(m.held ?? []), ...(m.relations?.flatMap((r) => r.points) ?? [])]),
+        )
         for (const key of new Set([...targets, ...anchors])) {
           const target = targets.has(key) ? focusBoxes : references
           const point = inspection.points[key] ?? inspection.seeds?.[key],

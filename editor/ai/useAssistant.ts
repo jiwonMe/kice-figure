@@ -1,6 +1,6 @@
 import { metric } from '../workspace/analytics'
 import { aiMedium, usageGroup, type Dimensions } from '../../src/workspace/product-events'
-import { parseResult, applyResult, type EditScope } from '../../src/assistant/patch'
+import { parseResult, applyResolvedResult, type EditScope } from '../../src/assistant/patch'
 import { useImageSearch } from './useImageSearch'
 import { useImageInputs, type Attachment } from './useImageInputs'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -21,7 +21,7 @@ import type { Reference } from '../assets/Reference'
 import { draw, type Drawing } from '../render'
 import { useConnection, modelName } from './connection'
 import { complete } from './transport'
-import { mathPositions, mathBranches } from './mathFocus'
+import { mathPositions, mathBranches, motionSolver } from './mathFocus'
 import { inspectRender, mathWarnings, resolveProposedMath, sampleSelection } from './proof'
 import { factory, guidance, prepareExamples, relevant, type Source } from './sources'
 export type Option = Version<Drawing>
@@ -317,6 +317,7 @@ export function useAssistant({
         selected: scoped,
         hidden: source.hidden,
         mathPositions,
+        mathMotion: motionSolver(() => selectedArea, signal),
         mathBranches: (mark, path) => mathBranches(selectedArea, mark, path),
       }
       const before = start ?? (await inspectRender(source.drawing, source.hidden, signal))
@@ -395,7 +396,10 @@ export function useAssistant({
               hints,
               run: async (value, signal) => {
                 signal.throwIfAborted()
-                const next = applyResult(base, parseResult(value), scope, refs.editable, create)
+                const next = await applyResolvedResult(
+                  base, parseResult(value), { ...scope, mathMotion: motionSolver(() => selectedArea, signal) },
+                  refs.editable, create,
+                )
                 const proof = await render(next.doc, signal)
                 return {
                   ...next,

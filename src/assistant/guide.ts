@@ -314,6 +314,9 @@ export function operationGuide(o: GuideOptions) {
   }
   function showSheet({path, dsl, mark}: {path: string; dsl: string; mark?: MathDiagramMark}, first: StepChange[] = [], base?: string) {
     showMath(dsl.includes("---constraints---"));
+    if (dsl.includes("# hold") || /고정|제자리|그대로|움직|옮|이동|왼쪽|오른쪽|위로|아래로|좌표|hold|move|position|stationary/i.test(o.task)) {
+      add('On '+path+' use "move":{"M":{"dx":0.2}} for a displacement, or "move":{"M":{"x":0.6,"y":0}} for a target. One point per step, world units y up. Omit a free axis. The editor solves the selected drive. Keep held points fixed. For a new hold use {"hold":{"M":["G"]},"move":{"M":{"x":0.6}}} to move M and keep G stationary. hold persists for future drags of M, up to 5 other plane points. Omit move to set it only. "hold":{"M":null} releases. Use actual IDs. Avoid mixing move and input edits for the same point.');
+    }
     const locations = mark && !base && !first.length ? scope.mathBranches?.(mark,path) : undefined;
     if (locations?.size) add(locationGuide);
     const value = mathExample(dsl, o.task, base || first.length ? undefined : o.focus, path, mark && scope.mathPositions?.(mark), locations);

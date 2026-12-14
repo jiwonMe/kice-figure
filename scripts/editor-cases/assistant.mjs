@@ -390,6 +390,44 @@ export default {
     await wait(300);
     assert.equal((await json()).marks[0].dsl,changed);
   },
+  async aiMathHold({page, shot, json, wait}) {
+    await page.goto("https://figure.test/?math=mathCentroid");
+    await page.locator('.mc-direct [data-mid="M"][data-part="point"]').click();
+    const before = (await json()).marks[0].dsl;
+    const recipe = {hold:{M:["G"]}, move:{M:{dx:0.2}}};
+    const log = await service(page, i => i ? done : {
+      summary:"중점 M을 오른쪽으로 0.2 옮기고 무게중심 G의 위치를 유지했습니다.",
+      patch:[replace("/marks/0/dsl",recipe)],
+    });
+    await page.keyboard.press("Control+k");
+    await page.locator(".ai-context-chip img").waitFor();
+    await configure(page,{reviews:1,examples:0});
+    await type(page,"무게중심 G는 제자리에 고정하고 중점 M을 오른쪽으로 0.2 옮겨 줘");
+    await received(page);
+    assert.equal(log.length,2);
+    const [m] = mathGrips(log[0].words), [after] = mathGrips(log[1].words);
+    assert.equal(m.id, "M");
+    assert.deepEqual(m.world,[0.4,0]);
+    assert(log[0].words.includes('"hold":{"M":["G"]}'));
+    assert(log[0].words.includes('"move":{"M":{"dx":0.2}}'));
+    assert.deepEqual(after.held,["G"]);
+    assert.equal(after.degrees,2);
+    assert.deepEqual(after.world,[0.6,0]);
+    assert.equal(after.inputs,undefined);
+    assert.notEqual(log[0].images[1],log[1].images[1]);
+    await shot("ai-math-hold");
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    await wait(300);
+    const next = (await json()).marks[0].dsl;
+    assert.match(next, /# hold M: G\nM: MidPoint\(B, C\)/);
+    assert.match(next, /A: FreePoint\(-1\.3, 4\.3\)/);
+    assert.match(next, /B: FreePoint\(-3\.4, 0\)/);
+    assert.match(next, /C: FreePoint\(4\.6, 0\)/);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(350);
+    assert.equal((await json()).marks[0].dsl,before);
+  },
   async aiMathBranch({page, shot, json, wait}) {
     await page.goto("https://figure.test/?figure=2024-JUN-math_common-Q10-F01");
     await page.locator('.mc-direct [data-mid="P"][data-part="point"]').click();

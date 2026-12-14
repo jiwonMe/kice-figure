@@ -7,6 +7,7 @@ import type { Assistant } from './useAssistant'
 
 const concise = (n: number) => String(+n.toPrecision(6))
 function gripSummary(g: MathGrip) {
+  if (g.held) return g.held.join(' · ') + ' 고정'
   if (g.fixed) return '위치 고정'
   const place = g.location ? g.location.label + ' ' + g.location.current + '번' : ''
   const fields = Object.values(g.inputs ?? {})
@@ -49,7 +50,13 @@ function GripDetails({ items }: { items: MathGrip[] }) {
             <span key={'blocked' + n}>{n}번 · 연결된 작도 불가</span>
           ))}
           {g.fixed && !g.location && <span>위치 고정</span>}
-          {g.saved && <span>저장한 드래그 설정</span>}
+          {g.held && (
+            <span>
+              <b>{gripSummary(g)}</b>
+              <small>{g.degrees === 1 ? '한 방향으로 이동' : g.degrees === 2 ? '두 방향으로 이동' : '이동 불가'}</small>
+            </span>
+          )}
+          {g.saved && !g.held && <span>저장한 드래그 설정</span>}
           {Object.entries(g.linkedAxes ?? {}).map(([key, l]) => (
             <span key={key}>
               {l.points.join(' · ')} <b>{l.axis.toUpperCase()} 연결</b>

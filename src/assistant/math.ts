@@ -1,3 +1,5 @@
+import {heldPoints} from "../math/motion/hold.js";
+import {editHolds} from "./math-movement.js";
 import {locationExample, editLocations, type Locations} from "./math-branches.js";
 import {branchSpec} from "../math/branches/edit.js";
 import {relationExample, editRelations, releaseRelations} from "./math-relations.js";
@@ -92,7 +94,7 @@ function styleOf(raw: unknown) {
 export const mathInstructions = `KICEDraw. Use one native mathDiagram via a math preset. The stored dsl is text. To EDIT use op "replace" at its exact /dsl path with a compact JSON OBJECT value containing only changes. At insertion the same object goes in set.dsl. Never rewrite the whole source, type or IDs. World coordinates inside dsl are x right, y UP in frame [left,bottom,width,height]. Keep points and text inside that frame. No executable code. Preserve constraints. Use plain uppercase point labels, $...$ for formulas, escape each backslash twice in JSON.
 Optional recipe keys:
 For a selected point in mathControls, controls maps its ID to an object of numbers keyed exactly as in its inputs. Use only that drive and respect min/max. Values are absolute except unit delta. Angles use degrees. Do not write world.
-points maps new or unconstrained numeric FreePoint IDs to [x,y]. Never override a dependent point. For other linked geometry, parameters maps existing numeric @let names to numbers. # drag names the preferred inputs. # slider gives min,max,step. Retain formulas, branches and @solve. functions maps IDs to formula strings (existing) or {"formula":"x^2/3","xMin":-3,"xMax":3}. Use x, *, ^, pi, sin, cos, exp, log, sqrt. No JS or TeX inside functions.
+points maps new or unconstrained numeric FreePoint IDs to [x,y]. Never override a dependent point. Use move for a target or displacement of an existing plane point, e.g. "move":{"H":{"x":1}}. For other linked geometry, parameters maps existing numeric @let names to numbers. # drag names the preferred inputs. # slider gives min,max,step. Retain formulas, branches and @solve. functions maps IDs to formula strings (existing) or {"formula":"x^2/3","xMin":-3,"xMax":3}. Use x, *, ^, pi, sin, cos, exp, log, sqrt. No JS or TeX inside functions.
 rows is an array of ONE declaration per string, new unique ASCII IDs or same-kind updates. Examples "M: MidPoint(B, C)", "AM: Segment(A -> M)", "H: Projection(A onto B -> C)", "P: PointOnPath(f, t=0.6)" (t from 0 to 1), "J: Intersect(f, g, index=0)". Follow the supplied examples for other kinds. No section markers or directives in rows.
 labels maps point, angle and Text IDs to new display strings. style maps object IDs to any of {pointSize,lineWidth,lineDash,labelPosition,labelSize,labelDistance,visible}. Use "bottom-left", "top", "right" etc, lineDash [4,3] for a guide or [] for solid. axes takes true, false or {xMin,xMax,yMin,yMax}. frame takes four numbers in an array. remove is an array of IDs including dependents. Never remove an unrelated object.`;
 /** Compact JSON inside a /dsl replacement is an edit recipe. Resolve it
@@ -108,6 +110,7 @@ export function editMath(dsl: string, raw: unknown, positions?: Positions, locat
       "relations",
       "releaseRelations",
       "drag",
+      "hold",
       "parameters",
       "controls",
       "locations",
@@ -194,6 +197,7 @@ export function editMath(dsl: string, raw: unknown, positions?: Positions, locat
   if (raw.links !== undefined) dsl = linkPoints(dsl, raw.links);
   if (raw.relations !== undefined) dsl = editRelations(dsl, raw.relations);
   if (raw.drag !== undefined) dsl = editDefaults(dsl, raw.drag);
+  if (raw.hold !== undefined) dsl = editHolds(dsl, raw.hold, positions);
   if (dsl.length > maxSourceLength) throw Error("수학 도면의 원문은 60,000자까지 지원합니다.");
   return dsl;
 }
@@ -225,6 +229,21 @@ export function mathExample(
     return {labels: {[caption.id]: caption.id === "P" ? "Q" : "P"}};
   const location = locationExample(task, ids, locations);
   if (location !== undefined) return location;
+  const active = grips.find((g) => g.held && s.byId.has(g.id));
+  const hold = /고정|제자리|그대로|움직이지 않|잠금|hold|stationary|keep .{1,14}fixed/i.test(task);
+  if (hold) {
+    const points = [...new Set([...ids, ...tokens])].filter((id) => pointKinds.has(s.byId.get(id)?.kind ?? ""));
+    if (/해제|풀어|풀고|초기화|release|unlock/i.test(task)) {
+      const current = points.find((id) => heldPoints(s, id));
+      if (current) return {hold: {[current]: null}};
+    }
+    const named = (pattern: RegExp) => points.find((id) => pattern.test(task.split(id).slice(1).join(" ").trimStart()));
+    const fixed = named(/^(?:은|는|을|를|이|가)?\s*(?:그대로|제자리|고정|잠금|움직이지 않)/);
+    const moving = named(/^(?:은|는|을|를|이|가)?\s*(?:움직|이동|옮|끌|드래그)/) ?? points.find((id) => id !== fixed);
+    const rest = points.filter((id) => id !== moving);
+    if (moving && rest.length && rest.length <= 5 && !heldPoints(s, moving)) return {hold: {[moving]: rest}};
+  }
+  if (active && /이동|옮|끌|움직|좌표|왼쪽|오른쪽|위로|아래로|move|shift/i.test(task)) return;
   const condition = relationExample(s, task, ids);
   if (condition) return condition;
   const edit = constructionExample(

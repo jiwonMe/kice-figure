@@ -27,6 +27,8 @@ export type MathGrip = {
   location?: ReturnType<typeof describeLocation>;
   fixed?: true;
   saved?: true;
+  held?: string[];
+  degrees?: 0 | 1 | 2;
   linkedAxes?: Record<string, {axis: string; points: string[]}>;
   via?: string;
   inputs?: Record<string, Hint>;
@@ -57,6 +59,13 @@ export function describeMathGrip(
   if (motion.fixed) return stopped();
   const drive = choice(motion, preferred);
   if (!drive) return info;
+  if (drive.held) {
+    info.saved = true;
+    info.via = drive.name;
+    info.held = drive.held;
+    info.degrees = drive.inactive ? 0 : drive.axis ? 1 : 2;
+    return drive.inactive ? stopped() : info;
+  }
   if (drive.saved) info.saved = true;
   if (drive.inactive) return stopped();
   const links = coordinateLinks(source).filter((l) => l.offsets.has(id));

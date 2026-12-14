@@ -5,7 +5,7 @@ import {renamePaths} from "./guide.js";
 import type {FigureSpec} from "../types.js";
 import {markPath} from "../workspace/figure-path.js";
 import {layerLocks, containsLayer} from "../workspace/layer-selection.js";
-import {applyResult, isEmpty, parseResult, type EditScope, type PresetFactory, type Proposal} from "./patch.js";
+import {applyResolvedResult, isEmpty, parseResult, type EditScope, type PresetFactory, type Proposal} from "./patch.js";
 import type {Completion, FigureRequest, ReferenceInput, StageName} from "./protocol.js";
 
 export type RenderCheck<T> = {drawing: T; image: string; notes: string[]};
@@ -165,7 +165,7 @@ export async function generateFigure<T>(run: Engine<T>) {
       const reply = parseResult(raw.text);
       category = "patch";
       if (!visibleChange(reply)) return {attempt, valid, tokens, report: reply.summary || "현재 구성을 유지합니다."};
-      const next = applyResult(current, reply, scope, editable, run.create);
+      const next = await applyResolvedResult(current, reply, scope, editable, run.create);
       signal.throwIfAborted();
       run.progress({...step, stage: "render", tokens});
       category = "render";
