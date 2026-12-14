@@ -1,6 +1,7 @@
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { onGlobe } from '../../src/maps/world-projection'
-import { visibleSource, type DetailBox } from '../../src/maps/world-enlargement'
+import { ScaleOverlay } from './ScaleOverlay'
+import { detailMap, visibleSource, type DetailBox } from '../../src/maps/world-enlargement'
 import { labelBox } from '../../src/maps/map-labels'
 import type { Studio } from './useMapStudio'
 import { detailItems } from './detail-items'
@@ -100,6 +101,7 @@ export function DetailOverlay({ s, u }: { s: Studio; u: number }) {
                 </g>
               )
             })}
+            {q.scaleBar && <ScaleOverlay m={detailMap(m, q)} u={u} x={x} y={y} />}
             <Edges index={i} box={q} u={u} />
           </g>
         )

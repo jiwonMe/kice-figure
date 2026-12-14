@@ -146,9 +146,9 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
     case 'km':
       return (
         <>
-          <rect x={-9} y={-6} width={18} height={18} className="handle-target" />
+          <rect x={-9} y={-1} width={18} height={15} className="handle-target" />
           <path className="part-detail part-line" d={`M${-w},5v3H0V5`} />
-          <path className="control-surface" d="M0,-3L5,4L0,9L-5,4Z" />
+          <path className="control-surface" d="M0,-1L5,5L0,11L-5,5Z" />
         </>
       )
     case 'frame':

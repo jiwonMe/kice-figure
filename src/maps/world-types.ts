@@ -164,6 +164,16 @@ export interface MapDivisions extends MapLineStyle {
   boundaries?: "all" | "contrast" | "none";
   isolate?: boolean;
 }
+/** Local position of the left tick. Omit km to choose a round distance at this latitude. */
+export interface WorldScaleBar {
+  x: number;
+  y: number;
+  km?: number;
+  fontSize?: number;
+  strokeWidth?: number;
+  /** Opaque white key with a thin outline. */
+  framed?: boolean;
+}
 /** A projected crop of the parent map. Coordinates belong to the map,
  * while the inset's dimensions and position belong to the printed page. */
 export interface MapEnlargement {
@@ -177,6 +187,8 @@ export interface MapEnlargement {
   links?: "dash" | "line" | "none";
   labels?: "detail" | "both" | "overview";
   sourceFrame?: boolean;
+  scaleBar?: WorldScaleBar;
+  overviewPins?: boolean;
   overviewRadius?: number;
   strokeWidth?: number;
   dash?: number[];
@@ -201,6 +213,7 @@ export interface WorldMapMark {
   graticules?: Graticule[];
   coordinateGrid?: CoordinateGrid;
   enlargements?: MapEnlargement[];
+  scaleBar?: WorldScaleBar;
   rivers?: MapWater;
   lakes?: MapWater;
   frame?: boolean;

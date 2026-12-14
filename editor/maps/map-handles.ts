@@ -1,5 +1,5 @@
 import { detailItems, overviewItems } from './detail-items'
-import { visibleSource } from '../../src/maps/world-enlargement'
+import { detailMap, visibleSource } from '../../src/maps/world-enlargement'
 import { onGlobe } from '../../src/maps/world-projection'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { readoutBox, readoutText } from '../../src/maps/pin-readout'
@@ -9,11 +9,11 @@ import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
 import { hubCaption, bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { mapCardLayout } from '../../src/maps/coordinate-label'
-import { koreaPaths, koreaLayout } from '../../src/maps/korea-map'
+import { koreaPaths } from '../../src/maps/korea-map'
 import { insetTitle } from '../../src/maps/korea-geography'
 import { routeGrip } from '../../src/maps/map-routes'
 import { mapProjection, worldPaths } from '../../src/maps/world-map'
-import { labelBox, scaleBox, legendBox, mapItems, pinIndex, type MapBox } from '../../src/maps/map-labels'
+import { labelBox, mapBarLayout, legendBox, mapItems, pinIndex, type MapBox } from '../../src/maps/map-labels'
 import { rowsOf, type MapPoint } from '../../src/maps/map-edit'
 import { dragMap, type MapPart } from '../../src/maps/map-drag'
 import { scaleMap } from '../../src/maps/map-size'
@@ -78,7 +78,10 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       label,
       cursor,
       drag,
-      ...(part === 'km' && { nudge: (dx: number, dy: number) => drag(dx || -dy, 0, false, true) }),
+      ...(part === 'km' && {
+        handlesAlt: true,
+        nudge: (dx: number, dy: number) => drag(dx || -dy, 0, false, true),
+      }),
       visual: { kind: 'mapGrip', part, width: 0, height: 0, angle: 0, dx: 0, dy: 0, tip, value, ...detail },
     })
   }
@@ -119,26 +122,37 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       width: legend.width,
       height: legend.height,
     })
+  function scaleHandles(view: MapMark, offset = { x: 0, y: 0 }, detail?: number) {
+    const info = mapBarLayout(view)
+    if (!info) return
+    const { bar, width, rect } = info
+    const tag = detail == null ? '' : '확대도 ' + (detail + 1) + ' · '
+    const c = center(rect)
+    grip(
+      'scale',
+      '',
+      { x: c.x + offset.x, y: c.y + offset.y },
+      tag + '축척 위치',
+      '축척과 숫자를 함께 이동',
+      location(bar),
+      { width: rect.width, height: rect.height },
+      'move',
+      { detail },
+    )
+    grip(
+      'km',
+      '',
+      { x: offset.x + bar.x + width, y: offset.y + bar.y },
+      tag + '축척 거리',
+      '축척 거리 지정 · Alt로 세밀하게 조절',
+      bar.km + ' km',
+      { width },
+      'ew-resize',
+      { detail },
+    )
+  }
+  scaleHandles(m)
   if (m.type === 'koreaMap') {
-    const bar = m.scaleBar,
-      rect = scaleBox(m)
-    if (rect && bar) {
-      const w = koreaLayout(m).scale * bar.km
-      grip('scale', '', center(rect), '축척 위치', '축척과 숫자를 함께 이동', location(bar), {
-        width: rect.width,
-        height: rect.height,
-      })
-      grip(
-        'km',
-        '',
-        { x: bar.x + w, y: bar.y },
-        '축척 거리',
-        '축척 거리 · Alt로 세밀하게 조절',
-        f(bar.km) + ' km',
-        { width: w },
-        'ew-resize',
-      )
-    }
     for (const box of m.insets ?? []) {
       const name = insetTitle[box.area] + ' 삽도'
       grip('inset', box.area, center(box), name + ' 위치', '테두리를 끌어서 ' + name + ' 이동', location(box), {
@@ -383,6 +397,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       }
       if (source) frame(source, true)
       frame(b, false)
+      if (b.scaleBar) scaleHandles(detailMap(m, b), b, i)
       for (const item of detailItems(m, i)) {
         const text = item.row.label || '지점 ' + (pinIndex(item.id) + 1)
         grip(

@@ -7,7 +7,12 @@ import type { MapMark } from './map-preview'
 
 export function overviewItems(m: MapMark, original: MapItem[]) {
   if (m.type !== 'worldMap' || !m.enlargements?.length || coordinateGrid(m)) return original
-  return [...original.filter((q) => !q.pin), ...mapItems(overviewMap(m), [])]
+  return [
+    ...original.filter((q) => !q.pin),
+    ...mapItems(overviewMap(m), []).filter(
+      ({ pin }) => pin?.symbol !== 'none' || pin.area || pin.label || pin.card || pin.readout,
+    ),
+  ]
 }
 export function detailItems(m: WorldMapMark, i: number) {
   const q = m.enlargements?.[i]

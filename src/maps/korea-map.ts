@@ -14,13 +14,8 @@ import {mapLegend, regionFill, regionLabel, validateRegions, type MapRegion, typ
 export {koreaAttribution, provinces, districts, koreaRegions, koreaPaths, koreaLayout} from "./korea-geography.js";
 export type {KoreaInset, KoreaView} from "./korea-geography.js";
 
-export interface KoreaScaleBar {
-  x: number;
-  y: number;
-  km: number;
-  fontSize?: number;
-  strokeWidth?: number;
-}
+import {scaleMarks, type MapScaleBar} from "./map-scale.js";
+export type KoreaScaleBar = MapScaleBar;
 export interface KoreaMapMark {
   type: "koreaMap";
   name?: string;
@@ -68,41 +63,6 @@ export interface KoreaMapMark {
   classes?: MapClasses;
 }
 const val = <const T>(value: T) => ({value});
-function scaleMarks({x, y, km, fontSize: s = 15, strokeWidth: sw = 1.15}: KoreaScaleBar, pixelsPerKm: number): Mark[] {
-  const x2 = x + km * pixelsPerKm;
-  const tick = s * 0.36;
-  const text = (x: number, label: string, align: "center" | "left" = "center"): Mark => ({
-    type: "text",
-    encode: {
-      update: {
-        x: val(x),
-        y: val(y - s * 0.72),
-        fontSize: val(s),
-        text: val(label),
-        align: val(align),
-        baseline: val("middle"),
-        fill: val("#111111"),
-        font: val("kice:math"),
-      },
-    },
-  });
-  return [
-    {
-      type: "path",
-      encode: {
-        update: {
-          path: val("M" + x + "," + (y - tick) + "V" + y + "H" + x2 + "V" + (y - tick)),
-          fill: val("transparent"),
-          stroke: val("#111111"),
-          strokeWidth: val(sw),
-        },
-      },
-    },
-    text(x, "0"),
-    text(x2, String(km)),
-    text(x2 + s * (String(km).length * 0.25 + 0.13), "km", "left"),
-  ];
-}
 export function koreaMap(m: KoreaMapMark): GroupMark {
   validatePinScale(m);
   const rows = validateRegions(
@@ -226,7 +186,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
         },
       },
     });
-  if (m.scaleBar) labels.push(...scaleMarks(m.scaleBar, scale));
+  if (m.scaleBar) labels.push(...scaleMarks(m.scaleBar, m.scaleBar.km * scale));
   return {
     type: "group",
     ...(m.name && {name: m.name}),

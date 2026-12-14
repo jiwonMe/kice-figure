@@ -266,6 +266,10 @@ export function mapDefinitions() {
     fill: nonempty,
   });
   const interval = {type: "number", minimum: 0, maximum: 180, anyOf: [{const: 0}, {minimum: 1}]};
+  const worldScaleBar = object(
+    {x: number, y: number, km: positive, fontSize: positive, strokeWidth: positive, framed: flag},
+    ["x", "y"],
+  );
   defs.worldMap = object(
     {
       type: {const: "worldMap"},
@@ -284,6 +288,7 @@ export function mapDefinitions() {
       detail: {type: "number", minimum: 0, maximum: 5},
       islandMinArea: nonnegative,
       graticules,
+      scaleBar: worldScaleBar,
       enlargements: {
         type: "array",
         maxItems: 8,
@@ -299,6 +304,8 @@ export function mapDefinitions() {
             links: {enum: ["dash", "line", "none"]},
             labels: {enum: ["detail", "both", "overview"]},
             sourceFrame: flag,
+            overviewPins: flag,
+            scaleBar: worldScaleBar,
             overviewRadius: positive,
             strokeWidth: positive,
             dash: {type: "array", items: nonnegative, maxItems: 16},

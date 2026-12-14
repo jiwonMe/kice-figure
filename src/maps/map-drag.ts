@@ -1,4 +1,5 @@
-import {dragDetail, type InsetHandle} from "./world-enlargement.js";
+import {dragWorldBar} from "./world-distance.js";
+import {detailMap, changeDetail, dragDetail, type InsetHandle} from "./world-enlargement.js";
 import {moveReadout} from "./pin-readout.js";
 import {shiftGraticule} from "./graticule-edit.js";
 import {pinLegendLayout} from "./pin-legend.js";
@@ -172,6 +173,15 @@ export function dragMap(
   if (part === "legend" && m.classes?.legend) {
     const l = m.classes.legend;
     return {...m, classes: {...m.classes, legend: {...l, ...move(l)}}};
+  }
+  if (m.type === "worldMap" && (part === "scale" || part === "km")) {
+    const i = hit.detail;
+    const q = i == null ? undefined : m.enlargements?.[i];
+    if (i != null && !q) return m;
+    const view = q ? detailMap(m, q) : m;
+    const scaleBar = dragWorldBar(view, part, dx, dy, alt);
+    if (!scaleBar || scaleBar === view.scaleBar) return m;
+    return i == null ? {...m, scaleBar} : changeDetail(m, i, {scaleBar});
   }
   if (m.type === "koreaMap" && ["scale", "km", "corner", "inset"].includes(part)) {
     if (part === "scale" && m.scaleBar) return {...m, scaleBar: {...m.scaleBar, ...move(m.scaleBar)}};

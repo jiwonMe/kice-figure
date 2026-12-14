@@ -20,6 +20,7 @@ export function worldTerms(m: WorldMapMark) {
     }
   }
   if (m.enlargements?.length) words.add("확대도 확대 지도 삽도 전도 위치도 연결선");
+  if (m.scaleBar || m.enlargements?.some((q) => q.scaleBar)) words.add("축척 거리 km 확대 비율");
   if (m.pins?.length) words.add("위치점도");
   if (m.pins?.some((p) => p.area)) words.add("범위 영역");
   if (m.pins?.some((p) => p.area?.edge === "soft")) words.add("음영 부드러운");
@@ -121,6 +122,15 @@ export function worldContext(
   if (!plane && (/확대도|확대지도|확대삽도|부분확대|삽입지도|삽도/.test(query) || current?.m.enlargements?.length))
     notes.push(
       '확대도는 worldMap.enlargements:[{"lon":127,"lat":37,"zoom":4,"x":10,"y":10,"width":110,"height":80}]을 쓴다. 위치 x,y는 전도 왼쪽 위 기준이고 범위 테두리와 연결선은 자동으로 그린다. 전도와 확대도는 같은 pins, routes를 사용한다. 기호는 기본으로 확대도에만 표시하며 labels:"both"로 양쪽에 쓸 수 있다. 별도 지도를 복제하지 않는다.',
+    );
+  if (
+    !plane &&
+    (/축척|거리표시|거리눈금|거리자/i.test(query) ||
+      current?.m.scaleBar ||
+      current?.m.enlargements?.some((q) => q.scaleBar))
+  )
+    notes.push(
+      '세계 지도와 확대도 거리 표시는 해당 worldMap 또는 해당 enlargements 원소의 scaleBar로 지정한다. 예시 {"x":12,"y":92,"km":50,"fontSize":12}. x,y는 각 창 안의 왼쪽 눈금 위치이고 km가 없으면 자동 거리다. 두 끝점은 그 지도 안에 둔다. 확대도에서만 영역을 강조하면 overviewPins:false를 그 창에 둔다.',
     );
   const named = guideRequest.test(query);
   if (!plane && (named || (/위경선|경위선|위경망|경위망/.test(query) && current?.m.graticules?.length))) {

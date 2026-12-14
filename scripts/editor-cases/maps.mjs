@@ -905,6 +905,76 @@ export default {
     assert.equal((await last()).entries[0].symbol, "star");
     await shot("map-key-auto");
   },
+  async mapScaleBars({page, wait, get, drag, h, shot}) {
+    await startMap(page, "세계 지도");
+    const host = studio(page);
+    await input(page, "전도 축척").check();
+    const endpoint = host.locator('[data-ms="km"]').first();
+    await endpoint.waitFor();
+    assert.equal(await input(page, "전도 축척 방식").inputValue(), "auto");
+    await page.keyboard.down("Alt");
+    await drag(endpoint, 26, 0);
+    await page.keyboard.up("Alt");
+    await wait(180);
+    assert.equal(await input(page, "전도 축척 방식").inputValue(), "fixed");
+    const mainKm = Number(await input(page, "전도 거리").inputValue());
+    assert(mainKm > 0);
+    await choose(page, "확대도 만들기");
+    const r = await host.locator(".ms-sheet").boundingBox();
+    await page.mouse.move(r.x + r.width * 0.59, r.y + r.height * 0.4);
+    await page.mouse.down();
+    await page.mouse.move(r.x + r.width * 0.71, r.y + r.height * 0.55, {steps: 4});
+    await page.mouse.up();
+    await input(page, "확대도 축척").check();
+    await input(page, "확대도 축척 흰 상자").check();
+    const side = host.locator('[data-detail="0"]');
+    const thumb = side.locator('[data-ms="km"]');
+    await thumb.waitFor();
+    const handle = side.locator('[data-ms="scale"]');
+    // Compare the tick coordinates without the hover stroke.
+    const origin = () =>
+      handle.evaluate((el) => {
+        const b = el.getBBox(),
+          p = new DOMPoint(b.x, b.y).matrixTransform(el.getScreenCTM());
+        return {x: p.x, y: p.y};
+      });
+    const before = await origin();
+    await page.keyboard.down("Shift");
+    await drag(handle, 13, -26);
+    await page.keyboard.up("Shift");
+    await wait(200);
+    const after = await origin();
+    assert(Math.abs(before.x - after.x) < 0.2 && after.y < before.y - 20, JSON.stringify({before, after}));
+    await input(page, "확대도 축척 방식").selectOption("fixed");
+    await wait();
+    const size = Number(await input(page, "확대도 거리").inputValue());
+    assert(size > 0);
+    assert.equal(Number(await input(page, "전도 거리").inputValue()), mainKm);
+    const a = await thumb.boundingBox();
+    await page.mouse.move(r.x + r.width * 0.5, r.y + r.height * 0.5);
+    await shot("map-scale-bars");
+    await choose(page, "학생용");
+    await wait();
+    assert.equal(await host.locator(".ms-bar").count(), 0);
+    await shot("map-scale-print");
+    await result(page);
+    const m = await get();
+    assert.equal(m.scaleBar.km, mainKm);
+    assert.equal(m.enlargements[0].scaleBar.km, size);
+    assert(m.enlargements[0].scaleBar.framed);
+    await drag(h("확대도 1 · 축척 위치"), 5, -6);
+    const t = await get();
+    assert.deepEqual(t.scaleBar, m.scaleBar);
+    assert(t.enlargements[0].scaleBar.x > m.enlargements[0].scaleBar.x);
+    assert(t.enlargements[0].scaleBar.y < m.enlargements[0].scaleBar.y);
+    assert(a.width > 8);
+    await page.keyboard.down("Alt");
+    await drag(h("확대도 1 · 축척 거리"), -10, 0);
+    await page.keyboard.up("Alt");
+    const n = await get();
+    assert(n.enlargements[0].scaleBar.km < size);
+    assert.equal(n.scaleBar.km, mainKm);
+  },
   async mapEnlargementMenu({page, wait, get}) {
     await startMap(page, "세계 지도");
     await choose(page, "자료 붙여넣기");

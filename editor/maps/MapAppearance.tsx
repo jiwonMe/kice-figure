@@ -11,6 +11,7 @@ import { KoreaRivers } from './KoreaRivers'
 import { DivisionStyle } from './DivisionControls'
 import { WorldLayers } from './WorldLayers'
 import { radial } from '../../src/maps/world-projection'
+import { WorldScaleControls } from './WorldScaleControls'
 import { defaultBar, resetWorld, fontOf, mapRound } from '../../src/maps/map-edit'
 import { insetTitle } from '../../src/maps/korea-geography'
 import type { Studio } from './useMapStudio'
@@ -308,6 +309,7 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
       )}
       {!m.divisions && !s.regions.length && m.borders && <BorderControls s={s} m={m} />}
       {!m.divisions && !s.regions.length && !!m.joins?.length && <AreaJoins s={s} m={m} />}
+      <WorldScaleControls s={s} view={m} update={(scaleBar, k) => change({ scaleBar }, k)} />
       <WorldLayers m={m} s={s} />
       <details className="ms-detail">
         <summary>

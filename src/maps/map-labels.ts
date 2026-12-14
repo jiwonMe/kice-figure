@@ -1,3 +1,5 @@
+import {scaleRect} from "./map-scale.js";
+import {worldBarLayout} from "./world-distance.js";
 import {readoutBox} from "./pin-readout.js";
 import {scaledPin} from "./pin-scale.js";
 import {mapCardLayout} from "./coordinate-label.js";
@@ -173,15 +175,15 @@ export function legendBox(m: MapObject): MapBox | undefined {
     Math.max(...m.classes.colors.map((_, i) => extent(l.labels?.[i] ?? binLabel(m.classes!.breaks, i), s).width));
   return {x: l.x, y: l.y, width, height: s * (1.55 * m.classes.colors.length - 0.55)};
 }
+export function mapBarLayout(m: MapObject) {
+  if (m.type === "worldMap") return worldBarLayout(m);
+  const bar = m.scaleBar;
+  if (!bar) return;
+  const width = bar.km * koreaLayout(m).scale;
+  return {bar, width, rect: scaleRect(bar, width)};
+}
 export function scaleBox(m: MapObject): MapBox | undefined {
-  if (m.type !== "koreaMap" || !m.scaleBar) return;
-  const {x, y, km, fontSize: s = 15} = m.scaleBar;
-  return {
-    x: x - 0.36 * s,
-    y: y - 1.27 * s,
-    width: km * koreaLayout(m).scale + s * (2.05 + 0.25 * String(km).length),
-    height: 1.4 * s,
-  };
+  return mapBarLayout(m)?.rect;
 }
 const overlap = (a: MapBox, b: MapBox) =>
   Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x)) *

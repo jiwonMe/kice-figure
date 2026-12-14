@@ -1,6 +1,7 @@
 import type {WorldMapMark, MapEnlargement, MapPin} from "./world-types.js";
 import {mapProjection, locationAt, onGlobe} from "./world-projection.js";
 import {coordinateGrid} from "./coordinate-grid.js";
+import {worldBarLayout} from "./world-distance.js";
 import {withTextOrigin} from "../print/text-source.js";
 
 export type DetailBox = {x: number; y: number; width: number; height: number};
@@ -60,6 +61,9 @@ export function overviewMap(m: WorldMapMark): WorldMapMark {
     const part = parts.find(({b}) => inside(b, {x, y}));
     if (!part) return p;
     const q = part.q;
+    // Retain the original index, since routes reference pins by index.
+    if (q.overviewPins === false)
+      return withTextOrigin(p, {lon: p.lon, lat: p.lat, label: "", symbol: "none" as const});
     if ((q.labels ?? "detail") === "detail") return dot(p, q.overviewRadius);
     return q.overviewRadius != null && !p.area ? withTextOrigin(p, {...p, radius: q.overviewRadius}) : p;
   });
@@ -84,6 +88,7 @@ export function detailMap(m: WorldMapMark, q: MapEnlargement): WorldMapMark {
     graticules: undefined,
     grid: undefined,
     equatorLabel: false,
+    scaleBar: q.scaleBar,
     frame: false,
     classes: m.classes ? {...m.classes, legend: undefined} : undefined,
     pinScale: m.pinScale ? {...m.pinScale, legend: undefined} : undefined,
@@ -131,7 +136,15 @@ export function detailLinks(source: DetailBox, rect: DetailBox) {
 export function changeDetail(m: WorldMapMark, index: number, patch: Partial<MapEnlargement>): WorldMapMark {
   const q = m.enlargements?.[index];
   if (!q) return m;
-  return {...m, enlargements: m.enlargements!.with(index, {...q, ...patch})};
+  const next = {...q, ...patch};
+  if (q.scaleBar && !("scaleBar" in patch) && (q.width !== next.width || q.height !== next.height)) {
+    next.scaleBar = {
+      ...q.scaleBar,
+      x: round((q.scaleBar.x * next.width) / q.width),
+      y: round((q.scaleBar.y * next.height) / q.height),
+    };
+  }
+  return {...m, enlargements: m.enlargements!.with(index, next)};
 }
 export function removeDetail(m: WorldMapMark, index: number): WorldMapMark {
   const rest = m.enlargements?.filter((_, i) => i !== index);
@@ -167,11 +180,14 @@ export function detailPlacement(m: WorldMapMark, q: DetailBox, place: "right" | 
     {x: gap, y: m.height - q.height - gap},
     {x: m.width - q.width - gap, y: m.height - q.height - gap},
   ];
+  const reserved: DetailBox[] = [...others];
+  const bar = worldBarLayout(m)?.rect;
+  if (bar) reserved.push(bar);
   const score = (p: DetailPoint) => {
     const panel = {...q, ...p},
       other = middle(panel);
     const d = Math.hypot(other.x - anchor.x, other.y - anchor.y);
-    return d - others.filter((u) => overlap(u, panel, gap / 2)).length * (m.width + m.height);
+    return d - reserved.filter((u) => overlap(u, panel, gap / 2)).length * (m.width + m.height);
   };
   const p = corners.sort((a, b) => score(b) - score(a))[0];
   return {x: round(p.x), y: round(p.y)};
@@ -191,8 +207,9 @@ export function addDetail(m: WorldMapMark, b: DetailBox): WorldMapMark {
   const inside = detailPlacement(m, rect, "inside", n);
   const panel = {...rect, ...inside};
   const source = {x: center.x - w / 2, y: center.y - h / 2, width: w, height: h};
+  const bar = worldBarLayout(m)?.rect;
   const place =
-    overlap(panel, source) || m.enlargements?.some((other) => overlap(panel, other))
+    overlap(panel, source) || (bar && overlap(panel, bar)) || m.enlargements?.some((other) => overlap(panel, other))
       ? detailPlacement(m, rect, "right", n)
       : inside;
   const q: MapEnlargement = {...place, width, height, lon: round(ll[0]), lat: round(ll[1]), zoom: round(zoom)};

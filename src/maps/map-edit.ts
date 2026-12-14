@@ -1,3 +1,5 @@
+import {roundDistance} from "./map-scale.js";
+export {roundDistance} from "./map-scale.js";
 import {koreaMetres} from "./korea-tm.js";
 import {pinLocation} from "./pin-coordinates.js";
 import {bareLeader} from "./map-leader.js";
@@ -317,10 +319,6 @@ export function frameKorea(m: KoreaMapMark, ids: string[]): KoreaMapMark {
   delete frame.peninsula;
   if (ids.every((id) => id === "47940" || id.startsWith("50"))) frame.insets = undefined;
   return frame;
-}
-export function roundDistance(km: number) {
-  const power = Math.pow(10, Math.floor(Math.log10(Math.max(0.001, km))));
-  return mapRound([1, 2, 2.5, 5, 10].map((x) => power * x).sort((a, b) => Math.abs(km - a) - Math.abs(km - b))[0]);
 }
 export function defaultBar(m: KoreaMapMark) {
   const {scale} = koreaLayout(m);

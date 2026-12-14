@@ -42,6 +42,14 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     }
     if ((r.leader || r.card) && r.leaderWidth === undefined) r.leaderWidth = px(0.85);
   }
+  function scaleBar(bar: MapObject["scaleBar"]) {
+    if (bar) {
+      place(bar);
+      bar.fontSize = px(bar.fontSize ?? 15);
+      bar.strokeWidth = px(bar.strokeWidth ?? 1.15);
+    }
+  }
+  scaleBar(m.scaleBar);
   if (m.type === "koreaMap") {
     if (m.rivers) {
       m.rivers.strokeWidth = px(m.rivers.strokeWidth ?? 0.72);
@@ -60,12 +68,6 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
         if (line.dash) line.dash = line.dash.map(px);
       }
     if (m.peninsula?.strokeWidth != null) m.peninsula.strokeWidth = px(m.peninsula.strokeWidth);
-    const bar = m.scaleBar;
-    if (bar) {
-      place(bar);
-      bar.fontSize = px(bar.fontSize ?? 15);
-      bar.strokeWidth = px(bar.strokeWidth ?? 1.15);
-    }
   } else {
     m.equator = px(m.equator);
     if (m.detail != null) m.detail = Math.min(5, px(m.detail));
@@ -73,6 +75,7 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     if (m.offsetX != null) m.offsetX = px(m.offsetX);
     for (const q of m.enlargements ?? []) {
       place(q);
+      scaleBar(q.scaleBar);
       q.width = px(q.width);
       q.height = px(q.height);
       if (q.overviewRadius !== undefined) q.overviewRadius = px(q.overviewRadius);

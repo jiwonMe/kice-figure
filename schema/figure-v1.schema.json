@@ -85177,6 +85177,37 @@
             }
           }
         },
+        "scaleBar": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "km": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "strokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "framed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ]
+        },
         "enlargements": {
           "type": "array",
           "maxItems": 8,
@@ -85229,6 +85260,40 @@
               },
               "sourceFrame": {
                 "type": "boolean"
+              },
+              "overviewPins": {
+                "type": "boolean"
+              },
+              "scaleBar": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "km": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "framed": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ]
               },
               "overviewRadius": {
                 "type": "number",

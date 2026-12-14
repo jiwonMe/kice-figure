@@ -1,3 +1,4 @@
+import {worldBarMarks} from "./world-distance.js";
 import {overviewMap} from "./world-enlargement.js";
 import {enlargementMarks} from "./enlargement-marks.js";
 import {rejoinDateLine} from "./date-line.js";
@@ -318,7 +319,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
     marks.push(...pinMarks(pin, x, y, size, ink, pin.area?.underlay ? "caption" : "all"));
     cards.add(pin, x, y, size);
   }
-  marks.push(...mapLegend(m.classes), ...pinLegendMarks(m));
+  marks.push(...mapLegend(m.classes), ...pinLegendMarks(m), ...worldBarMarks(m));
   if (sphere && m.frame !== false) outline(sphere, "transparent");
   else if (sphere === undefined && m.frame !== false)
     marks.push({

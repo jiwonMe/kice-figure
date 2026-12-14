@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 717, "height": 382},
+  "description": "2026-SEP-segyeji-Q07-F01 · 북대서양의 빙하 지형과 두 지역의 거리 축척 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 확대도는 전도와 같은 투영에서 펼쳤다. 범위와 기호의 중심은 원본에 가까운 위치를 추정했고 호수와 피오르의 세부 형상은 원본과 다를 수 있다. 두 축척은 각 막대 위치에서 구면 거리 50 km를 표시한다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "북대서양과 두 빙하 지형 확대도",
+      "x": 68.89,
+      "y": 7.25,
+      "width": 639.19,
+      "height": 240.97,
+      "projection": "miller",
+      "centralMeridian": -63.44392,
+      "scale": 3.066384,
+      "equator": 315.137,
+      "stretchY": 0.982988,
+      "fontSize": 25.69,
+      "strokeWidth": 0.89,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "borders": false,
+      "detail": 0.89,
+      "islandMinArea": 1.48,
+      "equatorLabel": false,
+      "lakes": {
+        "names": [
+          "슈피리어호",
+          "미시간호",
+          "휴런호",
+          "이리호",
+          "온타리오호",
+          "세인트클레어호",
+          "오네이다 레이크",
+          "크카 레이크",
+          "세네카 레이크",
+          "카유가 레이크",
+          "캐난다이과 레이크",
+          "오와스코 레이크",
+          "스캐니텔레스 레이크"
+        ],
+        "strokeWidth": 0.83
+      },
+      "hideLakeBorders": true,
+      "pins": [
+        {
+          "lon": -76.814321,
+          "lat": 42.692371,
+          "label": "A",
+          "dx": 30.29,
+          "dy": -69.77,
+          "symbol": "none",
+          "area": {"rx": 60.04, "ry": 40.72, "angle": -11.8, "edge": "dashed"},
+          "fill": "transparent",
+          "strokeWidth": 0.86,
+          "leader": true,
+          "leaderWidth": 0.84,
+          "haloWidth": 2.11,
+          "leaderGap": 0.1
+        },
+        {
+          "lon": -50.772593,
+          "lat": 63.869626,
+          "label": "B",
+          "dx": -75.97,
+          "dy": 36.26,
+          "symbol": "none",
+          "area": {"rx": 46.73, "ry": 71.65, "angle": -26.02, "edge": "dashed"},
+          "fill": "transparent",
+          "strokeWidth": 0.86,
+          "leader": true,
+          "leaderWidth": 0.84,
+          "haloWidth": 2.11,
+          "leaderGap": 0.1
+        },
+        {
+          "lon": -20.137208,
+          "lat": 65.71167,
+          "label": "C",
+          "dx": 52.87,
+          "dy": -27.16,
+          "symbol": "none",
+          "area": {"rx": 18.94, "ry": 10.82, "angle": -2.6, "edge": "dashed"},
+          "fill": "transparent",
+          "strokeWidth": 0.86,
+          "leader": true,
+          "leaderWidth": 0.84,
+          "haloWidth": 2.11,
+          "leaderGap": 0.1
+        }
+      ],
+      "enlargements": [
+        {
+          "x": -60.58,
+          "y": 187.99,
+          "width": 202.44,
+          "height": 176.77,
+          "lon": -76.378,
+          "lat": 42.965,
+          "zoom": 29.03,
+          "overviewPins": false,
+          "links": "line",
+          "strokeWidth": 0.97,
+          "scaleBar": {"x": 108.72, "y": 168.16, "km": 50, "fontSize": 18.55, "strokeWidth": 1.5}
+        },
+        {
+          "x": 305.95,
+          "y": 188.01,
+          "width": 202.4,
+          "height": 176.82,
+          "lon": -51.295,
+          "lat": 63.602,
+          "zoom": 11.58,
+          "overviewPins": false,
+          "links": "line",
+          "strokeWidth": 0.97,
+          "scaleBar": {"x": 12.11, "y": 168.16, "km": 50, "fontSize": 18.55, "strokeWidth": 1.5}
+        }
+      ]
+    }
+  ]
+}

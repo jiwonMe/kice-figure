@@ -112,7 +112,7 @@
 }
 .ms-grips > circle:hover,
 .ms-inset circle:hover,
-.ms-bar circle:hover {
+.ms-bar [data-ms="km"]:hover path {
   stroke-width: 2.5px;
   fill: #ccedff;
 }
@@ -125,9 +125,6 @@
 }
 .ms-inset circle {
   cursor: nwse-resize;
-}
-.ms-bar circle {
-  cursor: ew-resize;
 }
 .ms-inset .ms-ring {
   opacity: 0;

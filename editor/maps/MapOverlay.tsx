@@ -10,8 +10,8 @@ import { GraticuleOverlay } from './GraticuleOverlay'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { ConnectionGrip } from '../diagrams/CardGrip'
 import { mapCardLayout } from '../../src/maps/coordinate-label'
-import { changeLabels, labelBox, legendBox, scaleBox, type MapItem } from '../../src/maps/map-labels'
-import { koreaLayout } from '../../src/maps/korea-map'
+import { changeLabels, labelBox, legendBox, type MapItem } from '../../src/maps/map-labels'
+import { ScaleOverlay } from './ScaleOverlay'
 import { insetTitle } from '../../src/maps/korea-geography'
 import type { MapMark } from './map-preview'
 import type { Studio } from './useMapStudio'
@@ -343,9 +343,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
 }
 export function MapFurniture({ m, u }: { m: MapMark; u: number }) {
   const key = pinLegendLayout(m)
-  const legend = legendBox(m),
-    bar = scaleBox(m)
-  const x = m.type === 'koreaMap' && m.scaleBar ? m.scaleBar.x + m.scaleBar.km * koreaLayout(m).scale : undefined
+  const legend = legendBox(m)
   return (
     <g className="ms-furniture">
       {m.type === 'worldMap' && <GraticuleOverlay m={m} u={u} />}
@@ -403,16 +401,7 @@ export function MapFurniture({ m, u }: { m: MapMark; u: number }) {
           <title>지점 범례 이동 · Shift 방향 고정</title>
         </rect>
       )}
-      {bar && m.type === 'koreaMap' && (
-        <g className="ms-bar">
-          <rect data-ms="scale" {...bar} className="ms-drag-box" vectorEffect="non-scaling-stroke">
-            <title>축척 이동</title>
-          </rect>
-          <circle data-ms="km" cx={x} cy={m.scaleBar!.y} r={4.2 * u} vectorEffect="non-scaling-stroke">
-            <title>축척 거리 · Alt 미세 조정</title>
-          </circle>
-        </g>
-      )}
+      <ScaleOverlay m={m} u={u} />
     </g>
   )
 }

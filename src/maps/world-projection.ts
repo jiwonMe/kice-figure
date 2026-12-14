@@ -97,8 +97,7 @@ export function onGlobe(m: WorldMapMark, lon: number, lat: number) {
     limit === undefined || (geoDistance([m.centralMeridian, cameraLat(m)], [lon, lat]) * 180) / Math.PI <= limit + 1e-7
   );
 }
-export function locationAt(m: WorldMapMark, x: number, y: number) {
-  const p = mapProjection(m);
+export function locationAt(m: WorldMapMark, x: number, y: number, p = mapProjection(m)) {
   const ll = p.invert!([x, y]);
   if (!ll || !Number.isFinite(ll[0] + ll[1]) || Math.abs(ll[1]) > 90 || !onGlobe(m, ...ll)) return;
   const xy = p(ll);

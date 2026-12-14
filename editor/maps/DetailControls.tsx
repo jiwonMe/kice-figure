@@ -1,6 +1,7 @@
 import { fitMapWindows } from '../../src/maps/map-envelope'
 import { ZoomIn, Trash2, Scan, MoveRight, MoveDown, ScanSearch } from 'lucide-react'
 import {
+  detailMap,
   changeDetail,
   detailPlacement,
   removeDetail,
@@ -9,6 +10,7 @@ import {
 } from '../../src/maps/world-enlargement'
 import { locationAt } from '../../src/maps/world-projection'
 import type { WorldMapMark, MapEnlargement } from '../../src/maps/world-types'
+import { WorldScaleControls } from './WorldScaleControls'
 import { Measure, Toggle } from './MapInputs'
 import type { Studio } from './useMapStudio'
 
@@ -114,19 +116,38 @@ export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
               onChange={(height, k) => change({ height }, k)}
             />
           </div>
+          <WorldScaleControls
+            s={s}
+            view={detailMap(m, q)}
+            detail
+            update={(scaleBar, k) => change({ scaleBar }, k)}
+          />
           <label className="ms-row">
             지점 기호
             <select
               aria-label="확대도 지점 기호"
               value={q.labels ?? 'detail'}
-              onChange={(e) => change({ labels: e.target.value as MapEnlargement['labels'] })}
+              onChange={(e) =>
+                change({
+                  labels: e.target.value as MapEnlargement['labels'],
+                  ...(e.target.value !== 'detail' && { overviewPins: undefined }),
+                })
+              }
             >
               <option value="detail">확대도에만</option>
               <option value="both">양쪽 모두</option>
               <option value="overview">전도에만</option>
             </select>
           </label>
-          {!m.pinScale && !!m.pins?.length && (
+          {!!m.pins?.length && (
+            <Toggle
+              checked={q.overviewPins === false}
+              change={(v) => change({ overviewPins: v ? false : undefined, ...(v && { labels: 'detail' }) })}
+            >
+              전도에서 범위 안의 점·영역 숨기기
+            </Toggle>
+          )}
+          {q.overviewPins !== false && !m.pinScale && !!m.pins?.length && (
             <>
               <Toggle
                 checked={q.overviewRadius != null}
