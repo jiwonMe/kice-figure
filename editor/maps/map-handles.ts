@@ -68,9 +68,18 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
   ) => {
     const drag: Handle['drag'] = (dx, dy, shift, precise, alt) => {
       if (part === 'frame') {
-        if (shift) return [[base, { ...m, width: Math.max(1, m.width + dx), height: Math.max(1, m.height + dy) }]]
-        const factor = Math.max(0.01, 1 + (dx * m.width + dy * m.height) / (m.width ** 2 + m.height ** 2))
-        return [[base, scaleMap(m, factor)]]
+        const wx = at.x ? 1 : -1,
+          hy = at.y ? 1 : -1
+        const amount = alt ? 2 : 1
+        const w = amount * dx * wx,
+          h = amount * dy * hy
+        const factor = Math.max(0.01, 1 + (w * m.width + h * m.height) / (m.width ** 2 + m.height ** 2))
+        const next = shift
+          ? { ...m, width: Math.max(1, m.width + w), height: Math.max(1, m.height + h) }
+          : scaleMap(m, factor)
+        next.x += (m.width - next.width) * (alt ? 0.5 : at.x ? 0 : 1)
+        next.y += (m.height - next.height) * (alt ? 0.5 : at.y ? 0 : 1)
+        return [[base, next]]
       }
       const next = dragMap(
         m,
@@ -89,6 +98,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       label,
       cursor,
       drag,
+      ...(part === 'frame' && { handlesAlt: true }),
       ...(part === 'km' && {
         handlesAlt: true,
         nudge: (dx: number, dy: number) => drag(dx || -dy, 0, false, true),
@@ -435,15 +445,22 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       if (b.scaleBar) scaleHandles(detailMap(m, b), b, i)
       itemHandles(detailItems(m, i), i)
     })
-  grip(
-    'frame',
-    '',
-    { x: m.width, y: m.height },
-    '도곽 크기',
-    '지도 전체 크기 · Shift로 도곽만 조절',
-    size(m),
-    {},
-    'nwse-resize',
-  )
+  // Keep a stable order across live previews, including the original SE grip.
+  for (const [u, v, side] of [
+    [0, 0, '왼쪽 위 '],
+    [1, 0, '오른쪽 위 '],
+    [0, 1, '왼쪽 아래 '],
+    [1, 1, ''],
+  ] as const)
+    grip(
+      'frame',
+      '',
+      { x: u * m.width, y: v * m.height },
+      side + '도곽 크기',
+      '지도 크기 · Shift 도곽만 · Alt 중심 기준',
+      size(m),
+      {},
+      u === v ? 'nwse-resize' : 'nesw-resize',
+    )
   return { handles, boxes }
 }

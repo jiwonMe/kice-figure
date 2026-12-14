@@ -648,6 +648,7 @@ export function useSelection({
     bounds,
     readBounds,
     sizing,
+    directSize: canFrame && !framing && !parts.length ? candidate : undefined,
     canFrame,
     framing,
     toggleFrame,

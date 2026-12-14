@@ -308,7 +308,7 @@ button.quick-flag {
   padding: 0 7px;
 }
 .canvas-properties[data-dragging],
-.stage:has(.is-active, .copy-preview, .inline-label, .asset-target, .resize-frame[data-preview])
+.stage:has(.is-active, .copy-preview, .inline-label, .asset-target, .resize-frame[data-preview], .direct-frame[data-preview])
   .canvas-properties {
   visibility: hidden;
 }

@@ -214,7 +214,7 @@
 }
 .spacing-overlay {
   pointer-events: none;
-  color: #f24e96;
+  color: var(--alignment);
 }
 .gap-control {
   outline: none;

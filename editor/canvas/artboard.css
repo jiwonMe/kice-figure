@@ -57,8 +57,12 @@
   fill: transparent;
   stroke: none;
 }
-.paper-edge:hover .paper-rim {
-  stroke-width: 3;
+.paper-edge .paper-grip {
+  opacity: 0;
+}
+.paper-edge:hover .paper-grip,
+.paper-edge:focus-visible .paper-grip {
+  opacity: 1;
 }
 .paper-edge:hover .paper-grip {
   fill: currentColor;

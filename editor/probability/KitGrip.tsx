@@ -26,7 +26,7 @@ export function KitGrip({ shape: s, z }: { shape: KitGripShape; z: number }) {
       </g>
     )
   }
-  const icon = <circle r={9} className="control-surface" />
+  const icon = <circle r={8} className="control-surface" />
   const hit = <circle r={11} className="handle-target" />
   if (s.part === 'rotation') {
     const a = s.arc ?? 0
@@ -37,8 +37,10 @@ export function KitGrip({ shape: s, z }: { shape: KitGripShape; z: number }) {
         )}
         {hit}
         <g transform={'rotate(' + (angle + 90) + ')'}>
-          {icon}
-          <path className="kit-icon" d="M-5 1a5 5 0 1 1 8.5 2.5M3.5 0v4h4" />
+          <g className="action-knob">
+            {icon}
+            <path className="kit-icon" d="M-4.25 1a4.5 4.5 0 1 1 7.3 2.45M3 0v3.5h3.5" />
+          </g>
         </g>
       </>
     )
@@ -96,23 +98,25 @@ export function KitGrip({ shape: s, z }: { shape: KitGripShape; z: number }) {
       ) : s.part === 'scale' ? (
         <>
           {hit}
-          <NodeGrip r={6} />
-          <path className="kit-icon" d="M-3 0h6M0 -3l3 3-3 3" />
+          <NodeGrip r={4} />
+          <path className="kit-icon part-detail" d="M-2 0h4M0 -2l2 2-2 2" />
         </>
       ) : (
         <>
           {hit}
-          {icon}
-          <path
-            className="kit-icon"
-            d={
-              s.part === 'flip'
-                ? 'M-5 1C-6 -4 1 -4 4 -2L2 -5M4 -2H1M5 -1C6 4 -1 4 -4 2L-2 5M-4 2H-1'
-                : s.part === 'font'
-                  ? 'M-4 -2v-2h8v2M0 -4v8M-2 4h4'
-                  : 'M-5 0h10M0 -5v10M-3 -2l-2 2 2 2M3 -2l2 2-2 2M-2 -3l2 -2 2 2M-2 3l2 2 2-2'
-            }
-          />
+          <g className="action-knob">
+            {icon}
+            <path
+              className="kit-icon"
+              d={
+                s.part === 'flip'
+                  ? 'M-5 1C-6 -4 1 -4 4 -2L2 -5M4 -2H1M5 -1C6 4 -1 4 -4 2L-2 5M-4 2H-1'
+                  : s.part === 'font'
+                    ? 'M-4 -2v-2h8v2M0 -4v8M-2 4h4'
+                    : 'M-5 0h10M0 -5v10M-3 -2l-2 2 2 2M3 -2l2 2-2 2M-2 -3l2 -2 2 2M-2 3l2 2 2-2'
+              }
+            />
+          </g>
         </>
       )}
     </g>

@@ -16,22 +16,61 @@ function props(page) {
   return {bar, ctrl, change, numeric};
 }
 export default {
+  async directCorners({page, insert, last, wait, shot}) {
+    await insert("진자와 원호 운동");
+    const frame = page.locator(".gizmo .direct-frame");
+    const grip = frame.locator("[data-resize-selection='3'] .resize-target");
+    await grip.waitFor();
+    assert.equal(await frame.locator(".frame-corner").count(), 4);
+    const glyph = frame.locator(".frame-corner").first();
+    assert.equal((await glyph.boundingBox()).width, 8); // 7px fill plus 1px outline
+    assert((await grip.boundingBox()).width >= 16);
+    assert.equal(await glyph.evaluate((e) => getComputedStyle(e).stroke), "rgb(13, 153, 255)");
+    const q = await grip.boundingBox();
+    const start = await last(),
+      measure = () => frame.locator(".frame-stroke").boundingBox();
+    const a = await measure();
+    await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2);
+    await page.keyboard.down("Alt");
+    await page.mouse.down();
+    await page.mouse.move(q.x + 36, q.y + 32, {steps: 5});
+    await frame.locator(".grip-badge").getByText(/%/).waitFor();
+    const draft = await measure();
+    assert(draft.width > a.width + 35);
+    assert(Math.abs(a.x + a.width / 2 - draft.x - draft.width / 2) < 0.5);
+    assert(Math.abs(a.y + a.height / 2 - draft.y - draft.height / 2) < 0.5);
+    await shot("figma-direct-resize");
+    await page.mouse.up();
+    await page.keyboard.up("Alt");
+    await wait(310);
+    const end = await last();
+    assert(end.length > start.length);
+    assert.equal(await frame.getAttribute("data-preview"), null);
+    assert((await page.locator(".gizmo .diagram-grip").count()) >= 3);
+    await page.keyboard.press("Control+z");
+    await wait(250);
+    assert.deepEqual(await last(), start);
+    await frame.locator("[data-resize-selection='3']").focus();
+    await page.keyboard.press("Shift+ArrowRight");
+    await wait(300);
+    assert((await last()).length > start.length);
+  },
   async canvasQuick({page, insert, shot, wait, last, drag}) {
     const {bar, ctrl, change, numeric} = props(page);
     await insert("진자와 원호 운동");
     await numeric("실 길이").waitFor();
     const before = await last();
     await shot("canvas-quick");
-    const grip=ctrl("바로 조절 막대 이동");
-    const initial=await bar.boundingBox();
-    await drag(grip,-63,47);
+    const grip = ctrl("바로 조절 막대 이동");
+    const initial = await bar.boundingBox();
+    await drag(grip, -63, 47);
     await wait();
-    const moved=await bar.boundingBox();
-    assert(Math.hypot(moved.x-initial.x,moved.y-initial.y)>40);
+    const moved = await bar.boundingBox();
+    assert(Math.hypot(moved.x - initial.x, moved.y - initial.y) > 40);
     await grip.dblclick();
     await wait();
-    const reset=await bar.boundingBox();
-    assert(Math.hypot(reset.x-initial.x,reset.y-initial.y)<2);
+    const reset = await bar.boundingBox();
+    assert(Math.hypot(reset.x - initial.x, reset.y - initial.y) < 2);
     await change("실 길이", "60+43");
     assert.equal((await last()).length, 103);
     assert.equal(

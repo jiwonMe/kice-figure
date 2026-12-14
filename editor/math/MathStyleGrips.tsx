@@ -102,21 +102,17 @@ export function MathStyleGrips({ s, v, z, id }: { s: Source; v: Output; z: numbe
             >
               <title>{icon.title}</title>
               <circle r={11} fill="transparent" />
-              <circle
-                className="mc-tip"
-                r={8}
-                fill={part === 'labelSize' ? '#0d99ff' : 'white'}
-                stroke="#0d99ff"
-                strokeWidth={1.4}
-              />
-              <path
-                d={icon.d}
-                strokeWidth="1.4"
-                stroke={part === 'labelSize' ? 'white' : '#0d99ff'}
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+              <g className="action-knob">
+                <circle className="mc-tip" r={8} fill="white" stroke="#0d99ff" strokeWidth={1.25} />
+                <path
+                  d={icon.d}
+                  strokeWidth="1.4"
+                  stroke="#0d99ff"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </g>
             </g>
           </g>
         )

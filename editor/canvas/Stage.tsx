@@ -372,9 +372,15 @@ export function Stage({
     warn,
   }
   const table = node(doc, id)
+  // Ordinary selection exposes the outer corners alongside the native
+  // controls. S still isolates the whole layer for precision scaling.
+  const canScaleDirect = !focusPart && !focusWire && activeHandle === undefined &&
+    !mapDraft && (selection.frame || table?.type === 'mathDiagram' || table?.type === 'image')
+  const directSize = canScaleDirect ? t.directSize : undefined
+  const scalePlan = t.sizing ?? directSize
   const editableTable = inkContext.enabled && table?.type === 'table' && !table.from && table.rows?.length > 0
   const tableOrigin = useLayerOrigin(editableTable ? (table as { x: number; y: number }) : undefined, id, svg, z)
-  const editableMath = inkContext.enabled && table?.type === 'mathDiagram' && !table.locked && !space
+  const editableMath = inkContext.enabled && !resizeDraft && table?.type === 'mathDiagram' && !table.locked && !space
   const mathOrigin = useLayerOrigin(editableMath ? (table as MathDiagramMark) : undefined, id, svg, z)
   const ruler = useNumberLine(inkContext)
   const graph = usePlotInk({ ...inkContext, selected: t.plotPoints, format: t.formatPoints })
@@ -831,11 +837,11 @@ export function Stage({
       return
     }
     const resizeHit = el.closest<SVGGElement>('[data-resize-selection]')?.dataset.resizeSelection
-    if (resizeHit != null && t.sizing) {
+    if (resizeHit != null && scalePlan) {
       gesture.current = {
         x,
         y,
-        ...resizeGesture(t.sizing, +resizeHit, svg, z, showResize, batchUpdate, dropPreview.drop),
+        ...resizeGesture(scalePlan, +resizeHit, svg, z, showResize, batchUpdate, dropPreview.drop),
       }
       return
     }
@@ -1399,8 +1405,10 @@ export function Stage({
                 limit={w}
                 draft={sweep}
                 resize={
-                  t.sizing && (
-                    <ResizeFrame plan={t.sizing} box={resizeDraft} z={z} limit={w} update={batchUpdate} />
+                  scalePlan && (
+                    <ResizeFrame plan={scalePlan} box={resizeDraft} z={z} limit={w} update={batchUpdate}
+                      direct={directSize ? {handles: selection.frame ? selection.handles : [], pad: selection.frame ? 4 : 0} : undefined}
+                    />
                   )
                 }
               />
@@ -1408,7 +1416,7 @@ export function Stage({
             {tool === 'select' &&
               !plot.active &&
               !sweep &&
-              !t.sizing &&
+              !scalePlan &&
               selection.boxes.map(({ x, y, w, h }, i) => (
                 <rect
                   key={i}
@@ -1421,7 +1429,7 @@ export function Stage({
                   strokeWidth={1}
                 />
               ))}
-            {tool === 'select' && !plot.active && !sweep && !t.sizing && selection.frame && (
+            {tool === 'select' && !plot.active && !sweep && !scalePlan && selection.frame && (
               <SelectionFrame
                 box={selection.frame}
                 handles={selection.handles}
@@ -1434,7 +1442,7 @@ export function Stage({
               <PageHandles doc={doc} z={z} draft={pageDraft} />
             )}
             {readout && <GuideLines lines={readout.lines} z={z} />}
-            {tool === 'select' && !t.framing && !plot.active && !sweep && !focusWire && (
+            {tool === 'select' && !t.framing && !resizeDraft && !plot.active && !sweep && !focusWire && !(directSize && !selection.frame) && (
               <g className="object-grips">
                 <GizmoHandles
                   toggle={(h) => t.select(togglePart({ id, focusPart, parts: t.parts }, h))}

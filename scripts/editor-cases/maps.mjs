@@ -1438,6 +1438,19 @@ export default {
     await page.keyboard.press("Control+z");
     await wait(250);
     assert.deepEqual(await get(), m);
+    await drag(h("왼쪽 위 도곽 크기"), 26, 12);
+    const first=await get();
+    assert(first.width<m.width);
+    assert(Math.abs(m.x+m.width-first.x-first.width)<.01);
+    assert(Math.abs(m.y+m.height-first.y-first.height)<.01);
+    await page.keyboard.down("Alt");
+    await drag(h("오른쪽 위 도곽 크기"), 30,-18);
+    await page.keyboard.up("Alt");
+    const center=await get();
+    assert(center.width>first.width);
+    assert(Math.abs(first.x+first.width/2-center.x-center.width/2)<.01);
+    assert(Math.abs(first.y+first.height/2-center.y-center.height/2)<.01);
+    assert.equal(center.scaleBar.km,m.scaleBar.km);
   },
   async mapMobile({page, shot, get, wait}) {
     await startMap(page);

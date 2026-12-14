@@ -45,7 +45,7 @@ export const MathInk = memo(({ scene }: { scene: MathScene }) => (
 ))
 
 export const blue = '#0d99ff',
-  violet = '#9756f8'
+  violet = '#9747ff'
 export function Sketch({
   tool,
   hits,
@@ -177,7 +177,15 @@ export function MathGizmos({
         const enabled = (!direct || drill || active.has(id)) && allow(id)
         return (
           <g key={id}>
-            {on(id) && <path d={d} stroke={blue} strokeWidth={2.4 / z} opacity={0.8} fill="none" />}
+            {on(id) && (
+              <path
+                d={d}
+                stroke={blue}
+                strokeWidth={(active.has(id) ? 1.75 : 1.35) / z}
+                opacity={0.98}
+                fill="none"
+              />
+            )}
             {enabled && (
               <path
                 data-mid={id}
@@ -251,25 +259,27 @@ export function MathGizmos({
               >
                 <title>{title}</title>
                 <circle r={12} fill="transparent" />
-                <circle r={part === 'seed' ? 7 : 8.8} fill="white" stroke={ink} strokeWidth={1.35} />
-                <path
-                  stroke={ink}
-                  fill="none"
-                  strokeWidth={1.45}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d={
-                    part === 'seed'
-                      ? 'M0 -4L4 0 0 4 -4 0Z'
-                      : part === 'height'
-                        ? 'M0 -5V5M-2 -3L0 -5 2 -3M-2 3L0 5 2 3'
-                        : part === 'azimuth'
-                          ? 'M-5 0A5 5 0 1 1 0 5M-5 -3V1H-2'
-                          : part === 'angle'
-                            ? 'M-4 4H5M-4 4L1 -4M2 4Q2 0 -1 -1'
-                            : 'M-5 0H5M-3 -2L-5 0 -3 2M3 -2L5 0 3 2'
-                  }
-                />
+                <g className="action-knob" style={{ color: ink }}>
+                  <circle r={part === 'seed' ? 6 : 8} fill="white" stroke={ink} strokeWidth={1.25} />
+                  <path
+                    stroke={ink}
+                    fill="none"
+                    strokeWidth={1.45}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d={
+                      part === 'seed'
+                        ? 'M0 -4L4 0 0 4 -4 0Z'
+                        : part === 'height'
+                          ? 'M0 -5V5M-2 -3L0 -5 2 -3M-2 3L0 5 2 3'
+                          : part === 'azimuth'
+                            ? 'M-5 0A5 5 0 1 1 0 5M-5 -3V1H-2'
+                            : part === 'angle'
+                              ? 'M-4 4H5M-4 4L1 -4M2 4Q2 0 -1 -1'
+                              : 'M-5 0H5M-3 -2L-5 0 -3 2M3 -2L5 0 3 2'
+                    }
+                  />
+                </g>
               </g>
             </g>
           )
@@ -306,14 +316,14 @@ export function MathGizmos({
               {id} · {name}
             </title>
             <circle r={10} fill="transparent" />
-            {(picked || related.has(id)) && <circle r={8.6} fill={ink} opacity={0.16} />}
+            {(picked || related.has(id)) && <circle r={8} fill={ink} opacity={0.13} />}
             {drag ? (
               <>
-                <circle r={free ? 4.3 : 5.4} fill={picked ? ink : 'white'} stroke={ink} strokeWidth={1.6} />
-                {!free && <circle r={2.1} fill={picked ? 'white' : ink} />}
+                <circle r={free ? 4 : 4.75} fill={picked ? ink : 'white'} stroke={ink} strokeWidth={1.25} />
+                {!free && <circle r={1.85} fill={picked ? 'white' : ink} />}
               </>
             ) : (
-              <path d="M0 -4.2L4.2 0 0 4.2 -4.2 0Z" fill={picked ? ink : 'white'} stroke={ink} strokeWidth={1.5} />
+              <path d="M0 -4L4 0 0 4 -4 0Z" fill={picked ? ink : 'white'} stroke={ink} strokeWidth={1.2} />
             )}
           </g>
         )

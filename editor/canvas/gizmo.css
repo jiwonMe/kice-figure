@@ -1,8 +1,26 @@
 /* All lengths are pixels in the unscaled overlay. Keep the artwork untouched. */
-svg.gizmo {
+.stage,
+.mc-paper {
   --selection: #0d99ff;
-  --alignment: #f24e96;
+  --alignment: #ff24bd;
+  --constraint: #9747ff;
+  --hint-surface: #2c2c2c;
+  --gizmo-stroke: 1px;
+}
+svg.gizmo {
   color: var(--selection);
+}
+.frame-corner {
+  fill: #fff;
+  stroke: var(--selection);
+  stroke-width: var(--gizmo-stroke);
+  stroke-linejoin: miter;
+  pointer-events: none;
+}
+:is(.resize-grip, .diagram-grip, .paper-edge):is(:hover, :focus-visible, .is-active) .frame-corner {
+  fill: var(--selection);
+  stroke: white;
+  outline: 1px solid var(--selection);
 }
 .selection-frame,
 .grip-badge,
@@ -16,14 +34,14 @@ svg.gizmo {
   stroke-width: 1;
 }
 .selection-frame.nested > rect {
-  stroke-opacity: 0.24;
-  stroke-dasharray: 4 4;
+  stroke-opacity: 0.34;
+  stroke-dasharray: 3 3;
 }
 .grip-badge,
 .generation-tab {
-  font: 500 11px var(--font);
+  font: 500 11.5px var(--font);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
 }
 .grip-badge rect {
   fill: var(--selection);
@@ -32,10 +50,10 @@ svg.gizmo {
   fill: white;
 }
 .grip-badge.hint {
-  animation: reveal-grip-tip 0.1s ease 0.4s both;
+  animation: reveal-grip-tip 0.09s ease 0.34s both;
 }
 .grip-badge.hint rect {
-  fill: #2c2c2c;
+  fill: var(--hint-surface);
 }
 @keyframes reveal-grip-tip {
   from {
@@ -51,7 +69,7 @@ svg.gizmo {
   stroke-width: 1;
 }
 .smart-guides line {
-  stroke-dasharray: 3 2;
+  stroke-linecap: square;
 }
 .diagram-grip {
   --node-fill: white;
@@ -84,12 +102,11 @@ svg.gizmo {
 .diagram-grip .part-outline {
   fill: currentColor;
   fill-opacity: 0;
-  stroke-opacity: 0.42;
+  stroke-opacity: 0.28;
 }
 .diagram-grip .part-line {
-  stroke-opacity: 0.64;
+  stroke-opacity: 0.62;
   stroke-linecap: round;
-  stroke-width: 1.25;
 }
 .diagram-grip .part-guide {
   stroke-dasharray: 3 3;
@@ -109,7 +126,7 @@ svg.gizmo {
   opacity: 1;
 }
 .diagram-grip:is(:hover, :focus-visible, .is-active, .is-selected) :is(.part-line, .part-outline) {
-  stroke-width: 1.5;
+  stroke-width: 1.25;
   stroke-opacity: 1;
 }
 .diagram-grip:is(:hover, :focus-visible, .is-active, .is-selected) .part-outline {
@@ -123,7 +140,7 @@ svg.gizmo {
 .diagram-grip .orbit-head {
   fill: var(--node-fill);
   stroke: var(--node-stroke);
-  stroke-width: 1.5;
+  stroke-width: 1.25;
   stroke-linejoin: round;
 }
 .diagram-grip .glyph,
@@ -134,7 +151,7 @@ svg.gizmo {
   stroke: var(--node-stroke);
 }
 .diagram-grip:is(:hover, :focus-visible, .is-active) {
-  --node-fill: var(--selection);
+  --node-fill: currentColor;
   --node-stroke: white;
 }
 .diagram-grip:is(:hover, :focus-visible, .is-active) :is(.control-surface, .orbit-head) {
@@ -167,7 +184,7 @@ svg.gizmo {
   color: #9747ff;
 }
 .gizmo:has(.is-active) .diagram-grip:not(.is-active) {
-  opacity: 0.46;
+  opacity: 0.24;
 }
 .gizmo:has(.is-active) .diagram-grip:not(.is-active) .part-detail {
   opacity: 0;
@@ -403,10 +420,11 @@ svg.gizmo {
 .diagram-grip[data-gizmo='kitGrip'] .kit-outline:not(.kit-face) {
   stroke-opacity: 0;
 }
-.diagram-grip[data-gizmo='kitGrip']:is(:hover,:focus-visible,.is-active,.is-selected) .kit-outline {
+.diagram-grip[data-gizmo='kitGrip']:is(:hover, :focus-visible, .is-active, .is-selected) .kit-outline {
   stroke-opacity: 1;
 }
-.diagram-grip .kit-icon, .diagram-grip .kit-gap {
+.diagram-grip .kit-icon,
+.diagram-grip .kit-gap {
   fill: none;
   stroke: var(--node-stroke);
   stroke-linecap: round;
@@ -414,7 +432,43 @@ svg.gizmo {
   stroke-width: 1.5;
   pointer-events: none;
 }
-.diagram-grip .kit-gap { stroke: var(--alignment); }
+.diagram-grip .kit-gap {
+  stroke: var(--alignment);
+}
+/* The outer group owns a constant 22–24px hit target. Zoom the glyph
+   only, without moving a neighboring point or shifting the stroke. */
+.action-knob {
+  transform: scale(0.75);
+  pointer-events: none;
+}
+:is(.diagram-grip, .mc-gizmos [data-mid]):is(:hover, :focus-visible, .is-active) > .action-knob,
+.diagram-grip:is(:hover, :focus-visible, .is-active) .action-knob {
+  transform: scale(1.08);
+}
+.mc-gizmos [data-mid]:hover .action-knob circle {
+  fill: currentColor;
+  stroke: white;
+}
+.mc-gizmos .mc-style-grips {
+  color: var(--selection);
+}
+.mc-gizmos [data-mid]:hover .action-knob path {
+  stroke: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .action-knob {
+    transition: transform 0.09s ease-out;
+  }
+  .diagram-grip .part-detail,
+  .frame-side .frame-handle {
+    transition: opacity 0.09s ease-out;
+  }
+}
+@media (pointer: coarse) {
+  .action-knob {
+    transform: none;
+  }
+}
 .diagram-grip .kit-rib {
   fill: var(--alignment);
   stroke: white;

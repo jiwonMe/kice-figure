@@ -5,7 +5,8 @@ import type { LayerBox } from '../../src/workspace/layer-geometry'
 import { dragResize, resizeOffset, sizeAt, fitInside, type LayerResize } from '../../src/workspace/layer-resize'
 import type { Update } from '../model'
 import { Numeric } from '../properties/PropertyControls'
-import { Badge, formatSize } from './GripPrimitives'
+import { Badge, formatSize, FrameCorner, SelectionFrame, sizeLabel } from './GripPrimitives'
+import type { Handle } from './gizmo'
 import './layer-resize.css'
 
 type Keys = Pick<MouseEvent, 'shiftKey' | 'altKey' | 'ctrlKey' | 'metaKey'>
@@ -27,8 +28,10 @@ export function ResizeFrame({
   z,
   limit,
   update,
+  direct,
 }: {
   plan: LayerResize
+  direct?: { handles: Handle[]; pad: number }
   box?: LayerBox
   z: number
   limit: number
@@ -36,7 +39,7 @@ export function ResizeFrame({
 }) {
   const b = box ?? plan.frame
   const sub = plan.uniform ? '비율 고정' : 'Shift 비율 고정'
-  const size = formatSize(b.w) + ' × ' + formatSize(b.h)
+  const size = sizeLabel(b.w, b.h, !!box)
   const text = box
     ? size +
       '   ' +
@@ -46,16 +49,31 @@ export function ResizeFrame({
         ? ' × ' + formatSize((100 * b.h) / plan.frame.h) + '%'
         : '')
     : (plan.items.length > 1 ? plan.items.length + '개   ' : '') + size
-  const tiny = Math.min(b.w, b.h) * z < 20
+  const pad = direct?.pad ?? 0
+  const tiny = Math.min(b.w, b.h) * z + 2 * pad < 20
   return (
-    <g className="resize-frame" data-preview={box ? true : undefined}>
-      <rect x={b.x * z} y={b.y * z} width={b.w * z} height={b.h * z} className="frame-stroke" />
+    <g className={direct ? 'direct-frame' : 'resize-frame'} data-preview={box ? true : undefined}>
+      <rect
+        x={b.x * z - pad}
+        y={b.y * z - pad}
+        width={b.w * z + 2 * pad}
+        height={b.h * z + 2 * pad}
+        className="frame-stroke"
+      />
       {!box &&
         grips.map(([sx, sy, title], i) => {
           const side = !sx || !sy
-          if (side && (plan.uniform || tiny || (!sx ? b.w : b.h) * z < 36)) return null
-          const x = (b.x + ((sx + 1) * b.w) / 2) * z + (tiny ? sx * 7 : 0),
-            y = (b.y + ((sy + 1) * b.h) / 2) * z + (tiny ? sy * 7 : 0)
+          if (side && (direct || plan.uniform || tiny || (!sx ? b.w : b.h) * z < 36)) return null
+          const x = (b.x + ((sx + 1) * b.w) / 2) * z + sx * (pad + (tiny ? 7 : 0)),
+            y = (b.y + ((sy + 1) * b.h) / 2) * z + sy * (pad + (tiny ? 7 : 0))
+          // A domain handle at the corner keeps priority (e.g. a vertex).
+          // The isolated scale mode still offers all four corners.
+          if (
+            direct?.handles.some(
+              (q) => (!q.showFor || q.showFor.includes('')) && Math.hypot(q.x * z - x, q.y * z - y) < 12,
+            )
+          )
+            return null
           const label = name(plan) + ' ' + title + ' 크기'
           const cursor = sx === 0 ? 'ns' : sy === 0 ? 'ew' : sx === sy ? 'nwse' : 'nesw'
           const a = !sx ? Math.max(7, (b.w * z) / 2 - 10) : side ? 5 : 8
@@ -67,7 +85,8 @@ export function ResizeFrame({
               aria-label={label}
               tabIndex={0}
               data-resize-selection={i}
-              className="resize-grip"
+              className={side ? 'resize-grip frame-side' : 'resize-grip'}
+              aria-description={sub + ' · Alt 중심 기준 · Ctrl/⌘ 미세 조정'}
               transform={'translate(' + x + ' ' + y + ')'}
               style={{ cursor: cursor + '-resize' }}
               onKeyDown={(e) => {
@@ -87,16 +106,16 @@ export function ResizeFrame({
                   <rect className="frame-handle" x={-2.25} y={-7} rx={2.25} width={4.5} height={14} />
                 </g>
               ) : (
-                <path
-                  className="frame-handle"
-                  transform={'scale(' + sx + ' ' + sy + ')'}
-                  d="M-7 -1.7 H-1.7 V-7 H2.5 V2.5 H-7 Z"
-                />
+                <FrameCorner />
               )}
             </g>
           )
         })}
-      <Badge x={(b.x + b.w / 2) * z} y={(b.y + b.h) * z + 23} limit={limit} text={text} />
+      {direct && !box ? (
+        <SelectionFrame box={b} detail={false} badgeOnly handles={direct.handles} z={z} limit={limit} />
+      ) : (
+        <Badge x={(b.x + b.w / 2) * z} y={(b.y + b.h) * z + 19 + pad} limit={limit} text={text} />
+      )}
     </g>
   )
 }

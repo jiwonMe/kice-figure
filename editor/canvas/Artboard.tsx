@@ -4,7 +4,7 @@ import { pageMotion, edges, contentBox, type PageEdge } from '../../src/workspac
 import type { LayerBox, LayerBounds } from '../../src/workspace/layer-geometry'
 import type { Document, Update } from '../model'
 import { Numeric } from '../properties/PropertyControls'
-import { Badge, formatSize } from './GripPrimitives'
+import { Badge, formatSize, FrameCorner } from './GripPrimitives'
 import './artboard.css'
 
 export type FitPage = (margin: number, extend?: boolean) => void
@@ -139,8 +139,7 @@ export function PageHandles({ doc, z, draft }: { doc: Document; z: number; draft
             {corner ? (
               <>
                 <rect className="handle-target" x={-7} y={-7} width={18} height={18} />
-                <path d="M0,10 V0 H10" stroke="white" strokeWidth={5} fill="none" />
-                <path d="M0,10 V0 H10" className="paper-rim" stroke="currentColor" strokeWidth={2} fill="none" />
+                <FrameCorner />
               </>
             ) : (
               <>

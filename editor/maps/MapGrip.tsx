@@ -1,7 +1,7 @@
 import { LeaderGrip, LeaderTip } from './RegionLeaders'
 import { ConnectionGrip } from '../diagrams/CardGrip'
 import type { MapGripShape } from './map-handles'
-import { NodeGrip, TrackGrip } from '../canvas/GripPrimitives'
+import { FrameCorner, NodeGrip, TrackGrip } from '../canvas/GripPrimitives'
 
 export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
   const w = s.width * z,
@@ -160,6 +160,12 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
         </>
       )
     case 'frame':
+      return (
+        <>
+          <circle r={11} className="handle-target" />
+          <FrameCorner />
+        </>
+      )
     case 'detailZoom':
       return (
         <>

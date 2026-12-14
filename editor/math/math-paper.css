@@ -36,10 +36,10 @@
   position: absolute;
   border-radius: 4px;
   white-space: nowrap;
-  background: #0867b5;
+  background: var(--selection);
   color: white;
   padding: 3px 6px;
-  font: 11px/1.4 var(--font);
+  font: 500 11.5px/1.35 var(--font);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
   z-index: 2;

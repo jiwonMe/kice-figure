@@ -1,4 +1,4 @@
-import { NodeGrip } from '../canvas/GripPrimitives'
+import { FrameCorner, NodeGrip } from '../canvas/GripPrimitives'
 import type { PrimitiveShape } from '../canvas/gizmo-shapes'
 
 export function PrimitiveGrip({ shape: s, z }: { shape: PrimitiveShape; z: number }) {
@@ -8,9 +8,7 @@ export function PrimitiveGrip({ shape: s, z }: { shape: PrimitiveShape; z: numbe
         return (
           <g transform={'scale(' + s.sx + ' ' + s.sy + ')'}>
             <circle r={9} className="handle-target" />
-            <path d="M-11,0H0V-11" className="part-line" />
-            <NodeGrip r={3.9} />
-            <path className="part-line part-detail" d="M-1,8H8V-1M4,4L8,8" />
+            <FrameCorner />
           </g>
         )
       const span = ((s.sx ? s.h : s.w) * z) / 2
@@ -23,7 +21,7 @@ export function PrimitiveGrip({ shape: s, z }: { shape: PrimitiveShape; z: numbe
             className="part-line part-detail"
             d={'M0,' + -span + 'V' + span + ' M-5,-3L-8,0L-5,3M5,-3L8,0L5,3'}
           />
-          <rect className="control-surface" width="4" height="11" x="-2" y="-5.5" rx="2" />
+          <rect className="control-surface part-detail" width="4" height="11" x="-2" y="-5.5" rx="2" />
         </g>
       )
     }
