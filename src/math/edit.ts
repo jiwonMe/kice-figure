@@ -1,0 +1,259 @@
+import {
+  appendDeclarations,
+  formatFields,
+  formatRow,
+  freeId,
+  isFree,
+  pointKinds,
+  pointLabel,
+  quote,
+  readSource,
+  setAnnotation,
+  setDirective,
+  setFields,
+  splitArguments,
+  tidy,
+  unquote,
+  type Declaration,
+  type Source,
+  type Fields,
+} from "./source.js";
+import type {Frame, Vec} from "./types.js";
+
+export type Edit = {dsl: string; ids: string[]; rename?: string};
+export const objectNames: Record<string, string> = {
+  FreePoint: "자유점",
+  MidPoint: "중점",
+  Division: "내분·외분점",
+  Intersect: "교점",
+  Projection: "수선의 발",
+  ReflectPoint: "대칭점",
+  PointOnPath: "경로 위의 점",
+  Centroid: "무게중심",
+  Orthocenter: "수심",
+  RotatePoint: "회전한 점",
+  DilatePoint: "확대·축소한 점",
+  TranslatePoint: "평행이동한 점",
+  Point3D: "공간의 점",
+  Tangent: "원의 접점",
+  ConicTangent: "이차곡선의 접점",
+  FuncTangent: "함수의 접점",
+  Line: "직선",
+  Segment: "선분",
+  Ray: "반직선",
+  Vector: "벡터",
+  Circle: "원",
+  Arc: "호",
+  Polygon: "다각형",
+  Circumcircle: "외접원",
+  Incircle: "내접원",
+  AngleBisector: "각의 이등분선",
+  PerpendicularLine: "수직선",
+  ParallelLine: "평행선",
+  Ellipse: "타원",
+  Hyperbola: "쌍곡선",
+  QuadraticFD: "포물선",
+  Function: "함수",
+  ParametricCurve: "매개변수 곡선",
+  AngleAnnotation: "각 표시",
+  Text: "글자·수식",
+  FillRegion: "음영",
+  Annotation: "표시",
+  Scene3D: "시점",
+  Plane: "평면",
+  Sphere: "구",
+  Cylinder: "원기둥",
+  Box: "직육면체",
+  Line3D: "공간 직선",
+  SpherePlane: "구의 단면",
+};
+export function kindTitle(q: Declaration) {
+  if (q.kind === "FreePoint" && !isFree(q)) return "수식으로 정한 점";
+  if (q.kind === "AngleAnnotation" && unquote(q.fields.markKind) === "right") return "직각 표시";
+  return Object.hasOwn(objectNames, q.kind) ? objectNames[q.kind] : q.kind;
+}
+export function rowLabel(s: Source, q: Declaration) {
+  return unquote(
+    q.kind === "Text" ? q.fields.text : q.kind === "AngleAnnotation" ? q.fields.label : s.notes.get(q.id)?.fields.label,
+  );
+}
+export const displayLabel = (v: string) => v.replace(/^\$\\mathrm\{([A-Za-z0-9]+)\}\$$/u, "$1");
+export function updateLabel(dsl: string, id: string, raw: string) {
+  const s = readSource(dsl),
+    q = s.byId.get(id);
+  if (!q) throw Error(id + " 객체를 찾을 수 없습니다.");
+  const text = raw.trim();
+  const math = text.startsWith("$") && text.endsWith("$") && text.length > 2;
+  const value = quote(text);
+  if (q.kind === "Text") {
+    if (!text) return removeRows(dsl, [id]).dsl;
+    return setFields(dsl, id, {text: value, isLatex: math, visible: true});
+  }
+  if (q.kind === "AngleAnnotation")
+    return setFields(dsl, id, {label: text ? value : undefined, isLatex: math || undefined});
+  const point = pointKinds.has(q.kind);
+  const upright = point && /^[A-Z](?:[A-Z]|\d)*$/.test(text);
+  const note = s.notes.get(id)?.fields;
+  return setAnnotation(dsl, id, {
+    visible: true,
+    label: text ? (upright ? quote(pointLabel(text)) : value) : undefined,
+    ...(point && {labelPosition: note?.labelPosition ?? '"top"', pointSize: note?.pointSize ?? 0}),
+  });
+}
+
+// Visit only reference positions. A quoted function, a formula containing A,
+// a named argument and a trailing comment are never dependencies on point A.
+const nonRefs = new Set([
+  "x",
+  "y",
+  "z",
+  "offset",
+  "ux",
+  "uy",
+  "n",
+  "m",
+  "color",
+  "lineColor",
+  "pointShape",
+  "direction",
+  "kind",
+  "view",
+  "index",
+  "t",
+  "pattern",
+  "label",
+  "text",
+  "labelPosition",
+  "isLatex",
+  "visible",
+  "markKind",
+  "opacity",
+  "pointSize",
+  "lineWidth",
+  "pointColor",
+  "labelColor",
+  "isGuide",
+  "fillColor",
+  "fillOpacity",
+  "lineDash",
+]);
+export function parentsOf(s: Source, q: Declaration) {
+  const refs = new Set<string>();
+  function collect(text: string) {
+    for (const id of text.replace(/"(?:\\.|[^"\\])*"|\$\{[^}]*\}/g, " ").match(/\b[A-Za-z_]\w*\b(?!\s*[=(])/g) ?? []) {
+      if (s.byId.has(id) && id !== q.id) refs.add(id);
+    }
+  }
+  for (const a of q.positional) collect(a);
+  for (const [key, v] of Object.entries(q.fields)) {
+    if (key === "boundaries") collect(unquote(v));
+    else if (!nonRefs.has(key)) collect(v);
+  }
+  return [...refs];
+}
+export function linkedPoints(s: Source, ids: string[]) {
+  const linked = new Set<string>();
+  function visit(id: string) {
+    if (linked.has(id)) return;
+    linked.add(id);
+    const q = s.byId.get(id);
+    if (q) for (const n of parentsOf(s, q)) visit(n);
+  }
+  for (const id of ids) visit(id);
+  return [...linked].filter((k) => pointKinds.has(s.byId.get(k)?.kind ?? ""));
+}
+export function removeRows(dsl: string, ids: string[]) {
+  const s = readSource(dsl);
+  const gone = new Set(ids.filter((q) => s.byId.has(q)));
+  const children = new Map<string, string[]>();
+  for (const q of s.rows)
+    for (const parent of parentsOf(s, q)) {
+      const list = children.get(parent) ?? [];
+      list.push(q.id);
+      children.set(parent, list);
+    }
+  for (const id of gone) for (const child of children.get(id) ?? []) gone.add(child);
+  const indexes = new Set([...gone].map((id) => s.byId.get(id)!.index));
+  const affected = s.rows
+    .filter((q) => gone.has(q.id) && !ids.includes(q.id) && q.kind !== "Annotation")
+    .map((q) => q.id);
+  return {
+    dsl: s.lines
+      .filter((_, i) => !indexes.has(i))
+      .join("\n")
+      .trimEnd(),
+    affected,
+    ids: [],
+  };
+}
+
+// Translate only independent coordinates. The solver updates connected points.
+export function translate(dsl: string, ids: string[], delta: Vec) {
+  const s = readSource(dsl);
+  for (const id of new Set(ids)) {
+    const q = s.byId.get(id);
+    if (!q) continue;
+    const offset = (a: string, b: string) => [tidy(+a + delta.x), tidy(+b + delta.y)];
+    if (isFree(q)) s.lines[q.index] = formatRow(q, {}, offset(q.positional[0], q.positional[1]).map(String));
+    else if (q.kind === "Text" || q.kind === "FillRegion") {
+      const [kx, ky] = q.kind === "Text" ? ["x", "y"] : ["seedX", "seedY"];
+      const [x, y] = offset(q.fields[kx], q.fields[ky]);
+      if (Number.isFinite(x + y)) s.lines[q.index] = formatRow(q, {[kx]: x, [ky]: y});
+    }
+  }
+  return s.lines.join("\n");
+}
+export function moveable(q: Declaration) {
+  return isFree(q) || q.kind === "Text" || q.kind === "FillRegion";
+}
+
+export function setFrame(dsl: string, frame: Frame) {
+  const {x, y, width, height} = frame;
+  if (![x, y, width, height].every(Number.isFinite) || width <= 0 || height <= 0)
+    throw Error("프레임 크기를 확인하세요.");
+  return setDirective(dsl, "frame", formatFields({x: tidy(x), y: tidy(y), width: tidy(width), height: tidy(height)}));
+}
+export function setAxes(dsl: string, enabled: boolean, update: Fields = {}) {
+  if (!enabled) return setDirective(dsl, "axes");
+  const s = readSource(dsl),
+    f = s.frame ?? {x: -5, y: -3.5, width: 10, height: 7};
+  const current = splitArguments(s.meta.get("axes")?.value ?? "").fields;
+  const fields = {
+    xMin: tidy(f.x + f.width * 0.07),
+    xMax: tidy(f.x + f.width * 0.9),
+    yMin: tidy(f.y + f.height * 0.08),
+    yMax: tidy(f.y + f.height * 0.88),
+    ...current,
+    ...update,
+  };
+  return setDirective(dsl, "axes", formatFields(fields));
+}
+export function makeFunction(
+  dsl: string,
+  expr: string,
+  range: [number, number],
+  id?: string,
+  extra: Fields = {},
+): Edit {
+  const s = readSource(dsl);
+  const fn = id ?? freeId(s, "f");
+  const [xMin, xMax] = range;
+  const formula = expr
+    .trim()
+    .replace(/^(?:[yf]|[a-zA-Z_]\w*\(x\))\s*=\s*/, "")
+    .replaceAll("−", "-")
+    .replaceAll("²", "^2")
+    .replaceAll("³", "^3")
+    .replaceAll("π", "pi")
+    .replaceAll("×", "*")
+    .replaceAll("÷", "/");
+  if (!formula || !Number.isFinite(xMin + xMax) || xMax <= xMin) throw Error("함수식과 정의역의 시작·끝을 확인하세요.");
+  const args = [quote(formula)],
+    fields = {xMin: tidy(xMin), xMax: tidy(xMax), ...extra};
+  if (id) {
+    if (s.byId.get(id)?.kind !== "Function") throw Error("함수를 선택하세요.");
+    return {dsl: setFields(dsl, id, fields, args), ids: [id]};
+  }
+  const obj = fn + ": Function(" + formatFields(fields, args) + ")";
+  return {dsl: appendDeclarations(dsl, [obj]), ids: [fn]};
+}

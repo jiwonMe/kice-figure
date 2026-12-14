@@ -1,0 +1,363 @@
+import {
+  appendDeclarations,
+  formatFields,
+  formatRow,
+  pointKinds,
+  pointLabel,
+  pathKinds,
+  quote,
+  readSource,
+  tidy,
+  type Fields,
+  type Source,
+} from "./source.js";
+import type {Edit} from "./edit.js";
+import {length} from "./coordinates.js";
+import type {Vec} from "./types.js";
+
+export const tools = {
+  select: "선택",
+  point: "점",
+  pointOn: "경로 위의 점",
+  midpoint: "중점",
+  division: "내분점",
+  intersect: "교점",
+  foot: "수선의 발",
+  centroid: "무게중심",
+  orthocenter: "수심",
+  reflect: "대칭점",
+  rotate: "회전한 점",
+  segment: "선분",
+  line: "직선",
+  ray: "반직선",
+  vector: "벡터",
+  dashed: "점선",
+  parallel: "평행선",
+  perpendicular: "수직선",
+  bisector: "각의 이등분선",
+  tangent: "접선",
+  triangle: "삼각형",
+  polygon: "다각형",
+  circle: "원",
+  arc: "호",
+  circumcircle: "외접원",
+  incircle: "내접원",
+  ellipse: "타원",
+  hyperbola: "쌍곡선",
+  parabola: "포물선",
+  angle: "각",
+  right: "직각",
+  projectX: "x축으로 투영",
+  projectY: "y축으로 투영",
+  fill: "회색 음영",
+  hatch: "빗금",
+  text: "글자",
+  formula: "수식",
+} as const;
+export type Tool = keyof typeof tools;
+export type Hit = Vec & {id?: string; t?: number};
+export type Slot = "point" | "base" | "path" | "seed";
+export function nextSlot(tool: Tool, count: number): Slot {
+  if (["fill", "hatch", "text", "formula"].includes(tool)) return "seed";
+  if (tool === "pointOn" || tool === "intersect" || (tool === "tangent" && count === 1)) return "path";
+  if (count === 1 && ["foot", "parallel", "perpendicular", "reflect", "parabola"].includes(tool)) return "base";
+  return "point";
+}
+export function ready(tool: Tool, hits: Hit[], source?: Source) {
+  switch (tool) {
+    case "select":
+    case "polygon":
+      return false;
+    case "point":
+    case "pointOn":
+    case "fill":
+    case "hatch":
+    case "text":
+    case "formula":
+    case "projectX":
+    case "projectY":
+      return hits.length === 1;
+    case "angle":
+    case "right":
+    case "triangle":
+    case "bisector":
+    case "centroid":
+    case "orthocenter":
+    case "circumcircle":
+    case "incircle":
+    case "ellipse":
+    case "hyperbola":
+      return hits.length === 3;
+    case "foot":
+    case "perpendicular":
+    case "parallel":
+    case "reflect":
+    case "parabola":
+      return (
+        hits.length === 3 ||
+        (hits.length === 2 && !!hits[1].id && (source ? isBase(source, hits[1].id) : hits[1].t !== undefined))
+      );
+    default:
+      return hits.length === 2;
+  }
+}
+export function instruction(tool: Tool, n: number) {
+  if (tool === "select") return "점을 드래그해 이동 · 라벨은 더블클릭 · Shift로 여러 개 선택";
+  if (tool === "point") return "작도판을 클릭해 점 놓기 · 곡선을 클릭하면 경로에 연결";
+  if (tool === "pointOn") return "점이 놓일 경로나 곡선을 클릭하세요";
+  if (tool === "polygon") return n > 2 ? "첫 점을 누르거나 Enter로 다각형 닫기" : "꼭짓점을 순서대로 선택하세요";
+  if (tool === "intersect") return n ? "교차하는 다른 경로 선택" : "교점이 생기는 첫 번째 경로 선택";
+  if (tool === "tangent") return n ? "원을 선택하거나 함수 또는 이차곡선 선택" : "접선을 그을 바깥 점 선택";
+  if (["projectX", "projectY"].includes(tool)) return "투영할 점 선택 · 점선과 발을 함께 그립니다";
+  if (["text", "formula"].includes(tool)) return "작도판에서 입력할 위치를 클릭하세요";
+  if (["fill", "hatch"].includes(tool)) return "색칠할 닫힌 영역의 안쪽을 클릭하세요";
+  if (["circle", "arc"].includes(tool)) return n ? "원이 지날 점 선택" : "중심을 클릭하세요";
+  if (["ellipse", "hyperbola"].includes(tool)) return ["한 초점 선택", "다른 초점 선택", "곡선이 지날 점 선택"][n];
+  if (["angle", "right", "bisector"].includes(tool))
+    return ["각의 한 변 위의 점 선택", "각의 꼭짓점 선택", "나머지 변 위의 점 선택"][n];
+  if (["foot", "parallel", "perpendicular", "reflect", "parabola"].includes(tool))
+    return [
+      tool === "parabola" ? "초점을 선택하세요" : "기준이 될 점 선택",
+      "기준 선을 클릭하거나 두 점 중 첫 점 선택",
+      "기준 선의 두 번째 점 선택",
+    ][n];
+  if (tool === "rotate") return n ? "회전 중심 선택" : "회전할 점 선택";
+  return n + 1 + "번째 점을 놓거나 기존 점 선택 · Shift로 방향 고정";
+}
+
+const baseKinds = new Set(["Line", "Segment", "Vector", "Ray"]);
+export function isBase(s: Source, id: string) {
+  return baseKinds.has(s.byId.get(id)?.kind ?? "");
+}
+export function canPick(s: Source, tool: Tool, prior: Hit[], id: string) {
+  const q = s.byId.get(id);
+  if (!q) return false;
+  const slot = nextSlot(tool, prior.length);
+  if (slot === "seed") return false;
+  if (slot === "point") return pointKinds.has(q.kind) || (tool === "point" && pathKinds.has(q.kind));
+  if (slot === "path") return pathKinds.has(q.kind);
+  return pointKinds.has(q.kind) || isBase(s, id);
+}
+export function pointName(used: Set<string>, preferred?: string) {
+  if (preferred && !used.has(preferred)) return preferred;
+  for (const c of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") if (!used.has(c)) return c;
+  let i = 1;
+  while (used.has("P" + i)) i++;
+  return "P" + i;
+}
+type Options = {label?: boolean; index?: number; angle?: number; text?: string; ratio?: [number, number]; t?: number};
+export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options = {}): Edit {
+  const source = readSource(dsl);
+  if (tool === "point" && hits[0]?.id && pathKinds.has(source.byId.get(hits[0].id)?.kind ?? "")) tool = "pointOn";
+  if (tool === "select" || (tool === "polygon" ? hits.length < 3 : !ready(tool, hits, source)))
+    throw Error("필요한 점이나 경로를 먼저 선택하세요.");
+  const objects: string[] = [],
+    notes: string[] = [];
+  const ids = new Set(source.byId.keys());
+  function unique(base: string) {
+    let name = base,
+      i = 2;
+    while (ids.has(name)) name = base + i++;
+    ids.add(name);
+    return name;
+  }
+  function note(name: string, kind: string, args: string[], fields: Fields) {
+    const id = unique(name);
+    notes.push(id + ": " + kind + "(" + formatFields({visible: true, ...fields}, args) + ")");
+    return id;
+  }
+  function annotate(id: string, f: Fields) {
+    return note("ann_" + id, "Annotation", [id], f);
+  }
+  function add(base: string, kind: string, args: string[], fields: Fields = {}, bracket = false) {
+    const id = unique(base);
+    objects.push(id + ": " + kind + (bracket ? "[" : "(") + formatFields(fields, args) + (bracket ? "]" : ")"));
+    return id;
+  }
+  function point(kind: string, args: string[], fields: Fields = {}, letter?: string, direction?: string, show = true) {
+    const id = add(pointName(ids, letter), kind, args, fields);
+    const position = direction ?? "top";
+    const alone = tool === "point" || tool === "pointOn";
+    annotate(id, {
+      pointSize: alone ? 2 : 0,
+      ...(show &&
+        options.label !== false && {label: quote(pointLabel(id)), labelPosition: quote(position), labelDistance: 12}),
+    });
+    return id;
+  }
+  function connect(a: string, b: string, kind = "Segment", dashed = false) {
+    if (a === b) throw Error("서로 다른 두 점을 선택하세요.");
+    const id = add(a + b, kind, [a + " -> " + b]);
+    if (dashed) annotate(id, {lineDash: "[4,3]"});
+    return id;
+  }
+  function done(...selection: string[]): Edit {
+    return {dsl: appendDeclarations(dsl, objects, notes), ids: selection};
+  }
+  const seed = hits[0];
+  if (tool === "text" || tool === "formula") {
+    const name = note("text", "Text", [], {
+      x: tidy(seed.x),
+      y: tidy(seed.y),
+      text: quote(options.text ?? (tool === "text" ? "텍스트" : "$x$")),
+      isLatex: tool === "formula",
+    });
+    return {...done(name), rename: name};
+  }
+  if (tool === "fill" || tool === "hatch") {
+    return done(
+      note("shade", "FillRegion", [], {
+        seedX: tidy(seed.x),
+        seedY: tidy(seed.y),
+        fillColor: 0,
+        fillOpacity: tool === "fill" ? 0.16 : 1,
+        ...(tool === "hatch" && {pattern: '"hatch"'}),
+      }),
+    );
+  }
+  const center = hits.reduce((p, h) => ({x: p.x + h.x / hits.length, y: p.y + h.y / hits.length}), {x: 0, y: 0});
+  const pts = hits.map(({x, y, id}, i) => {
+    if (id) {
+      if (!canPick(source, tool, hits.slice(0, i), id)) throw Error(instruction(tool, i));
+      return id;
+    }
+    if (nextSlot(tool, i) === "path") throw Error(instruction(tool, i));
+    const direction = Math.atan2(y - center.y, x - center.x);
+    const side =
+      hits.length > 1
+        ? ["right", "top-right", "top", "top-left", "left", "bottom-left", "bottom", "bottom-right"][
+            (Math.round((direction * 4) / Math.PI) + 8) % 8
+          ]
+        : "top";
+    const pole = i === 0 && ["circle", "arc"].includes(tool);
+    return point(
+      "FreePoint",
+      [String(tidy(x)), String(tidy(y))],
+      {},
+      pole ? "O" : undefined,
+      pole ? "bottom-left" : side,
+    );
+  });
+  if (new Set(pts).size !== pts.length) throw Error("서로 다른 점이나 경로를 선택하세요.");
+  const [a, b, c] = pts,
+    ba = source.byId.get(b);
+  const base = ba && baseKinds.has(ba.kind) ? ba.positional[0] : b + " -> " + c;
+  const index = options.index ?? 0;
+  switch (tool) {
+    case "point":
+      return done(a);
+    case "pointOn":
+      return done(point("PointOnPath", [a], {t: tidy(options.t ?? seed.t ?? 0.5)}, "P", "top-right"));
+    case "line":
+    case "ray":
+    case "vector":
+    case "segment":
+    case "dashed":
+      return done(
+        connect(
+          a,
+          b,
+          tool === "line" ? "Line" : tool === "ray" ? "Ray" : tool === "vector" ? "Vector" : "Segment",
+          tool === "dashed",
+        ),
+      );
+    case "triangle":
+    case "polygon":
+      return done(...pts.map((p, i) => connect(p, pts[(i + 1) % pts.length])));
+    case "circle":
+      return done(add("c", "Circle", [], {center: a, through: b}));
+    case "arc": {
+      const end = point("RotatePoint", [b + " about " + a], {angle: options.angle ?? 90}, undefined, "top");
+      return done(add("arc", "Arc", [], {center: a, start: b, end, direction: "ccw"}));
+    }
+    case "circumcircle":
+      return done(add("c", "Circumcircle", pts, {}, true));
+    case "incircle":
+      return done(add("c", "Incircle", [a + " -> " + b, b + " -> " + c, c + " -> " + a], {}, true));
+    case "ellipse":
+    case "hyperbola":
+      return done(add("curve", tool === "ellipse" ? "Ellipse" : "Hyperbola", [], {focus1: a, focus2: b, through: c}));
+    case "parabola":
+      return done(add("curve", "QuadraticFD", [], {focus: a, directrix: base}));
+    case "rotate":
+      return done(point("RotatePoint", [a + " about " + b], {angle: options.angle ?? 60}, "P"));
+    case "reflect":
+      return done(point("ReflectPoint", [a + " across " + base], {}, "P"));
+    case "parallel":
+    case "perpendicular":
+      return done(add("l", tool === "parallel" ? "ParallelLine" : "PerpendicularLine", [a, base]));
+    case "bisector":
+      return done(add("l", "AngleBisector", pts, {kind: "internal"}));
+    case "centroid":
+    case "orthocenter":
+      return done(
+        point(
+          tool === "centroid" ? "Centroid" : "Orthocenter",
+          pts,
+          {},
+          tool === "centroid" ? "G" : "H",
+          "bottom-right",
+        ),
+      );
+    case "midpoint":
+      return done(point("MidPoint", pts, {}, "M", "bottom"));
+    case "division":
+      return done(
+        point(
+          "Division",
+          pts,
+          {m: options.ratio?.[0] ?? 2, n: options.ratio?.[1] ?? 1, kind: "internal"},
+          "M",
+          "bottom",
+        ),
+      );
+    case "intersect":
+      return done(point("Intersect", pts, {index}, "P", "top-right"));
+    case "projectX":
+    case "projectY":
+    case "foot": {
+      const axis = tool === "foot" ? null : tool === "projectX" ? "x" : "y";
+      if (axis && !source.meta.has("axes")) throw Error("먼저 좌표축을 켜세요.");
+      const anchor = axis ? "Axis(" + axis + ")" : base;
+      const h = point("Projection", [a + " onto " + anchor], {}, "H", axis === "y" ? "left" : "bottom");
+      connect(a, h, "Segment", true);
+      if (!axis)
+        note("right", "AngleAnnotation", [a, h, base.split("->")[1].trim()], {markKind: '"right"', radius: 17});
+      return done(h);
+    }
+    case "tangent": {
+      const type = ba?.kind;
+      if (!ba || !type) throw Error("접선을 그을 경로를 선택하세요.");
+      let kind: string,
+        arg: string = b;
+      if (type === "Circle" || type === "QuadraticFD") {
+        kind = type === "Circle" ? "Tangent" : "QuadFDTangent";
+        arg = formatRow({...ba, comment: ""}).split(": ")[1];
+      } else if (["Function", "FunctionGraph"].includes(type)) kind = "FuncTangent";
+      else if (["Ellipse", "Hyperbola", "Conic5"].includes(type)) kind = "ConicTangent";
+      else if (type === "Quadratic") kind = "QuadTangent";
+      else throw Error("원, 함수 그래프 또는 이차곡선을 선택하세요.");
+      const t = point(kind, [a, arg], {index}, "T", "top-right");
+      connect(a, t);
+      return done(t);
+    }
+    case "right":
+    case "angle": {
+      const [p, v, q] = hits;
+      const span = length(p, v) * length(v, q);
+      if (span < 1e-8) throw Error("각을 이루는 세 점을 확인하세요.");
+      if (tool === "right" && Math.abs((p.x - v.x) * (q.x - v.x) + (p.y - v.y) * (q.y - v.y)) / span > 1e-4)
+        throw Error("직각이 아닙니다. 수선의 발을 작도하거나 각 도구를 사용하세요.");
+      return done(
+        note(
+          "angle",
+          "AngleAnnotation",
+          pts,
+          tool === "right"
+            ? {markKind: '"right"', radius: 18}
+            : {radius: 34, label: quote(options.text ?? "$\\theta$"), isLatex: true},
+        ),
+      );
+    }
+  }
+}

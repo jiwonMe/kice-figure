@@ -15,13 +15,12 @@ let serial = 0
 const cache = new Map<string, Output>()
 const requests = new Map<string, Promise<Output>>()
 type Job = {
-  key: string
   timer: ReturnType<typeof setTimeout>
   reject: (e: Error) => void
   resolve: (data: Output) => void
 }
 const pending = new Map<number, Job>()
-const signature = ({ width, dsl }: MathDiagramMark) => width + '\n' + dsl
+const signature = ({ width, dsl }: Pick<MathDiagramMark, 'width' | 'dsl'>) => width + '\n' + dsl
 
 function reset(message: string) {
   worker?.terminate()
@@ -43,14 +42,15 @@ function build() {
     if ('error' in data) job.reject(new DiagramError(data.error, data.issues))
     else {
       const value = data.value
-      cache.delete(job.key)
-      cache.set(job.key, value)
+      const signatureKey = signature({ width: value.scene.width, dsl: value.dsl })
+      cache.delete(signatureKey)
+      cache.set(signatureKey, value)
       // Keep simple drags fast without keeping dozens of intricate solid views.
       let bytes = 0,
         kept = 0
       for (const [key, item] of [...cache].reverse()) {
         bytes += item.svg.length
-        if (key !== job.key && (++kept >= 36 || bytes > 5_000_000)) cache.delete(key)
+        if (key !== signatureKey && (++kept >= 36 || bytes > 5_000_000)) cache.delete(key)
       }
       job.resolve(value)
     }
@@ -63,8 +63,8 @@ function build() {
 export function peekMath(m: MathDiagramMark) {
   return cache.get(signature(m))
 }
-export function loadMath(m: MathDiagramMark, refresh = false) {
-  const key = signature(m)
+export function loadMath(m: MathDiagramMark, refresh = false, arrange = false) {
+  const key = (arrange ? 'fit:' : '') + signature(m)
   const loaded = cache.get(key)
   if (loaded && !refresh) {
     cache.delete(key)
@@ -76,9 +76,8 @@ export function loadMath(m: MathDiagramMark, refresh = false) {
   const task = new Promise<Output>((resolve, reject) => {
     worker ??= build()
     const id = ++serial
-    const send = (local: boolean) => worker?.postMessage({ id, mark: m, local } satisfies Request)
+    const send = (local: boolean) => worker?.postMessage({ id, mark: m, local, arrange } satisfies Request)
     const job: Job = {
-      key,
       resolve,
       reject,
       timer: setTimeout(() => {
