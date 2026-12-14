@@ -35,6 +35,11 @@ function received(page, step = "finished") {
 const add = (value) => ({op: "add", path: "/marks/-", value});
 const replace = (path, value) => ({op: "replace", path, value});
 const element = (text, x = 70) => ({type: "text", x, y: 70, text});
+const mathGrips = (request) => {
+  const info = request.split("\n").find((row) => row.startsWith('{"artboard":') && row.includes('"mathControls":'));
+  assert(info, request.slice(-390));
+  return JSON.parse(info).layers[0].mathControls;
+};
 const done = {summary: "이미지를 검토했습니다.", done: true, patch: []};
 const attributes = {
   "access-control-allow-origin": "*",
@@ -306,6 +311,47 @@ export default {
     await wait(300);
     assert.equal((await json()).marks[0].dsl,changed);
   },
+  async aiMathBranch({page, shot, json, wait}) {
+    await page.goto("https://figure.test/?figure=2024-JUN-math_common-Q10-F01");
+    await page.locator('.mc-direct [data-mid="P"][data-part="point"]').click();
+    const before=(await json()).marks[0].dsl;
+    const result={locations:{P:{number:3,swap:"Q"}}};
+    const log=await service(page,i=>i?done:{summary:"P와 Q의 위치를 맞바꿨습니다.",patch:[replace("/marks/0/dsl",result)]});
+    await page.keyboard.press("Control+k");
+    await page.locator(".ai-context-chip img").waitFor();
+    await button(page,"선택 영역 미리보기");
+    const details=page.locator(".ai-grip-details");
+    await details.getByText("Q와 맞바꿈").waitFor();
+    assert.match(await details.locator('[data-current="true"]').innerText(),/교점 2번/);
+    await wait(300);
+    await shot("ai-math-locations");
+    await page.keyboard.press("Escape");
+    await details.waitFor({state:"hidden"});
+    await configure(page,{reviews:1,examples:0});
+    await type(page,"P를 세 번째 교점으로 옮기고 Q와 맞바꿔 줘");
+    await received(page);
+    assert.equal(log.length,2);
+    const [p]=mathGrips(log[0].words), [after]=mathGrips(log[1].words);
+    assert.equal(p.id,"P");
+    assert.equal(p.location.current,2);
+    assert.equal(p.location.options[2].swap,"Q");
+    assert.deepEqual(p.location.options[2].world,[3,0]);
+    assert(log[0].words.includes(JSON.stringify(result)));
+    assert.equal(after.location.current,3);
+    assert.equal(after.location.options[1].swap,"Q");
+    assert.deepEqual(after.world,[3,0]);
+    assert(!log[1].words.includes(JSON.stringify(result)));
+    assert.notEqual(log[0].images[1],log[1].images[1]);
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    await wait(350);
+    const changed=(await json()).marks[0].dsl;
+    assert.match(changed,/P: Intersect\(.+index=2\)/);
+    assert.match(changed,/Q: Intersect\(.+index=1\)/);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(320);
+    assert.equal((await json()).marks[0].dsl,before);
+  },
   async aiMathControls({page, shot, json, wait}) {
     await page.goto("https://figure.test/?math=mathArea");
     await page.locator(".mc-direct").waitFor();
@@ -334,9 +380,7 @@ export default {
     await received(page);
     assert.equal(log.length,1);
     const request=log[0].words;
-    const match=request.match(/"mathControls":(\[\{"id":"Q".*?\}\])/);
-    assert(match,request.slice(-390));
-    const [q]=JSON.parse(match[1]);
+    const [q]=mathGrips(request);
     assert.equal(q.kind,"Intersect");
     assert.deepEqual(q.world,[3.5,1.75]);
     assert.deepEqual(Object.keys(q.inputs),["slope"]);

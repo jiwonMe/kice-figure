@@ -1,6 +1,6 @@
 import { metric } from '../workspace/analytics'
 import { aiMedium, usageGroup, type Dimensions } from '../../src/workspace/product-events'
-import { parseResult, applyResult } from '../../src/assistant/patch'
+import { parseResult, applyResult, type EditScope } from '../../src/assistant/patch'
 import { useImageSearch } from './useImageSearch'
 import { useImageInputs, type Attachment } from './useImageInputs'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -21,7 +21,7 @@ import type { Reference } from '../assets/Reference'
 import { draw, type Drawing } from '../render'
 import { useConnection, modelName } from './connection'
 import { complete } from './transport'
-import { mathPositions } from './mathFocus'
+import { mathPositions, mathBranches } from './mathFocus'
 import { inspectRender, mathWarnings, resolveProposedMath, sampleSelection } from './proof'
 import { factory, guidance, prepareExamples, relevant, type Source } from './sources'
 export type Option = Version<Drawing>
@@ -110,7 +110,10 @@ export function useAssistant({
   const stale = !!job && (job.source.doc !== frame.doc || job.source.hidden !== frame.hidden)
   const [dismissed, omit] = useState('')
   const [preview, picture] = useState<{ frame: Frame; key: string; value: FocusContext }>()
-  const basis = current && job ? job.source : frame
+  const basis = useMemo(() => {
+    if (!current || !job) return frame
+    return mathIds.length ? { ...job.source, doc: current.doc, drawing: current.drawing } : job.source
+  }, [current, job?.source, frame, mathIds.length])
   const context = useMemo(
     () => (active && open ? currentSelection(basis, mathIds, mathDrives) : undefined),
     [active, open, basis, mathIds, mathDrives],
@@ -309,12 +312,18 @@ export function useAssistant({
       signal.throwIfAborted()
       stageOfFailure = 'snapshot'
       patch({ step: 'snapshot', missing: refs.missing.length })
-      const scope = { selected: scoped, hidden: source.hidden, mathPositions }
+      let selectedArea: FocusContext | undefined
+      const scope: EditScope = {
+        selected: scoped,
+        hidden: source.hidden,
+        mathPositions,
+        mathBranches: (mark, path) => mathBranches(selectedArea, mark, path),
+      }
       const before = start ?? (await inspectRender(source.drawing, source.hidden, signal))
       if (!start) before.notes.push(...mathWarnings(input, scope))
       signal.throwIfAborted()
-      const selectedArea =
-        context && contextual ? (sample ?? (await sampleSelection(source, context, signal))) : undefined
+      selectedArea =
+        context && contextual ? (sample ?? (await sampleSelection(basis, context, signal))) : undefined
       signal.throwIfAborted()
       patch({ before: initial.before ?? before, context: selectedArea })
       let versions = prior
@@ -337,7 +346,14 @@ export function useAssistant({
         source: input,
         before,
         scope,
-        focus: selectedArea,
+        focus: async (doc, proof) => {
+          if (context && contextual && context.math.length && doc !== input) {
+            const scene = { ...source, doc, drawing: proof.drawing }
+            const next = currentSelection(scene, context.math, context.drives)
+            selectedArea = next?.math.length ? await sampleSelection(scene, next, signal) : undefined
+          }
+          return selectedArea
+        },
         attachments: files.images.map((f) => f.src),
         examples: refs.examples,
         editable: refs.editable,

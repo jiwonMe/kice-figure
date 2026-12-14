@@ -1,3 +1,6 @@
+import type { FocusContext } from '../../src/assistant/protocol'
+import type { Locations } from '../../src/assistant/math-branches'
+import type { Branches } from '../../src/math/branches/edit'
 import { describeMathGrip, type MathGrip } from '../../src/assistant/math-controls'
 import { referencePoints } from '../math/usePointMotions'
 import { coordinates } from '../../src/math/coordinates'
@@ -5,6 +8,17 @@ import { readSource } from '../../src/math/source'
 import type { Frame, MathDiagramMark } from '../../src/math/types'
 import type { Motion } from '../../src/math/motion/inputs'
 import { peekMath, studyMath } from '../math/math-runtime'
+
+// Never send engine indices, stale candidates or a second copy of the DSL.
+// The model only sees human-facing numbers for the selected points.
+const verified = new WeakMap<FocusContext, { dsl: string; width: number; path: string; choices: Locations }>()
+export function bindChoices(focus: FocusContext, mark: MathDiagramMark, path: string, choices: Locations) {
+  if (choices.size) verified.set(focus, { dsl: mark.dsl, width: mark.width, path, choices })
+}
+export function mathBranches(focus: FocusContext | undefined, mark: MathDiagramMark, path: string) {
+  const data = focus && verified.get(focus)
+  if (data?.path === path && mark.dsl === data.dsl && mark.width === data.width) return data.choices
+}
 
 /** Only use geometry from an exact cached revision. A model cannot
  * supply reference coordinates or inject the track for a drag input. */
@@ -29,7 +43,7 @@ function measure(mark: MathDiagramMark, frame: Frame, id: string, signal: AbortS
     }
     signal.addEventListener('abort', stop, { once: true })
     try {
-      cancel = studyMath(mark, { frame, id }, finish)
+      cancel = studyMath(mark, { frame, id, alternatives: 'verified' }, finish)
     } catch {
       finish()
     }
@@ -48,11 +62,13 @@ export async function mathFocus(
   signal.throwIfAborted()
   const view = coordinates(frame, out.scene)
   const source = readSource(out.dsl)
+  const locations = new Map<string, Branches>()
   const grips = await Promise.all(
     ids.slice(0, 8).map(async (id) => {
       const p = out.inspection.points[id]
       const anchor = p ?? out.inspection.seeds?.[id]
       const motion = p ? await measure(mark, frame, id, signal) : undefined
+      if (motion?.branches) locations.set(id, motion.branches)
       return describeMathGrip(source, id, anchor && view.world(anchor), motion, drives.get(id))
     }),
   )
@@ -65,5 +81,11 @@ export async function mathFocus(
     if (size > 3600) break
     visible.push(g)
   }
-  return visible.length ? visible : undefined
+  if (!visible.length) return
+  const choices = new Map<string, Branches>()
+  for (const g of visible) {
+    const verified = locations.get(g.id)
+    if (verified) choices.set(g.id, verified)
+  }
+  return { grips: visible, choices }
 }

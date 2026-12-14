@@ -8,10 +8,12 @@ import type { Assistant } from './useAssistant'
 const concise = (n: number) => String(+n.toPrecision(6))
 function gripSummary(g: MathGrip) {
   if (g.fixed) return '위치 고정'
+  const place = g.location ? g.location.label + ' ' + g.location.current + '번' : ''
   const fields = Object.values(g.inputs ?? {})
   const [one] = fields
-  if (fields.length === 1) return one.label + ' ' + concise(one.value) + (one.unit === '°' ? '°' : '')
-  return g.via ?? g.relations?.[0]?.formula ?? ''
+  if (fields.length === 1)
+    return one.label + ' ' + concise(one.value) + (one.unit === '°' ? '°' : '') + (place ? ' · ' + place : '')
+  return place || (g.via ?? g.relations?.[0]?.formula ?? '')
 }
 function GripDetails({ items }: { items: MathGrip[] }) {
   return (
@@ -33,7 +35,20 @@ function GripDetails({ items }: { items: MathGrip[] }) {
               {r.target && <small>{r.target} 조절</small>}
             </span>
           ))}
-          {g.fixed && <span>위치 고정</span>}
+          {g.location?.options.map((site) => (
+            <span key={'location' + site.number} data-current={site.number === g.location!.current}>
+              {g.location!.label} {site.number}번<b>({site.world.map(concise).join(', ')})</b>
+              {site.number === g.location!.current ? (
+                <small>현재</small>
+              ) : site.swap ? (
+                <small>{site.swap}와 맞바꿈</small>
+              ) : null}
+            </span>
+          ))}
+          {g.location?.unavailable?.map((n) => (
+            <span key={'blocked' + n}>{n}번 · 연결된 작도 불가</span>
+          ))}
+          {g.fixed && !g.location && <span>위치 고정</span>}
           {g.saved && <span>저장한 드래그 설정</span>}
           {Object.entries(g.linkedAxes ?? {}).map(([key, l]) => (
             <span key={key}>
@@ -87,7 +102,15 @@ export function SelectionReference({ ai }: { ai: Assistant }) {
       >
         {image ? <img alt="" src={image} /> : <Scan />}
         <span>
-          <small>{readOnly ? '잠긴 레이어 참조' : ai.current ? '요청 당시 선택 참조' : '현재 선택 참조'}</small>
+          <small>
+            {readOnly
+              ? '잠긴 레이어 참조'
+              : ai.current
+                ? context.math.length && sample
+                  ? '현재 시안 선택 참조'
+                  : '요청 당시 선택 참조'
+                : '현재 선택 참조'}
+          </small>
           <strong>
             {selected && gripSummary(selected) ? selected.id + ' · ' + gripSummary(selected) : caption}
           </strong>

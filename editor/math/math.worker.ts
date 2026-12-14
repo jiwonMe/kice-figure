@@ -1,3 +1,4 @@
+import { verifyBranches } from '../../src/math/branches/verify'
 import { nearbyPointEdit, type PointAttempt } from '../../src/math/motion/nearby'
 import { studyPoint, type StudyRequest } from '../../src/math/motion/study'
 import { solveMotion, type MotionRequest } from '../../src/math/motion/solve'
@@ -20,7 +21,7 @@ export type Request = {
   arrange?: boolean | string[]
   motion?: MotionRequest
   nearby?: PointAttempt
-  study?: { id: string; frame: MotionRequest['frame']; trace?: StudyRequest; alternatives?: boolean }
+  study?: { id: string; frame: MotionRequest['frame']; trace?: StudyRequest; alternatives?: boolean | 'verified' }
 }
 export type Reply =
   | { id: number; studied: ReturnType<typeof studyPoint> }
@@ -33,10 +34,11 @@ self.onmessage = async ({
   let reply: Reply
   try {
     if (study) {
-      self.postMessage({
-        id,
-        studied: studyPoint(mark, study.id, study.frame, study.trace, study.alternatives),
-      } satisfies Reply)
+      const studied = studyPoint(mark, study.id, study.frame, study.trace, !!study.alternatives)
+      if (studied?.branches && study.alternatives === 'verified') {
+        studied.branches = verifyBranches(mark, study.id, studied.branches)
+      }
+      self.postMessage({ id, studied } satisfies Reply)
       return
     }
     if (nearby) {

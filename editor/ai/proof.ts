@@ -1,6 +1,6 @@
 import type { MathDiagramMark } from '../../src/math/types'
 import { peekMath } from '../math/math-runtime'
-import { mathFocus } from './mathFocus'
+import { mathFocus, bindChoices } from './mathFocus'
 import { node, markPath, child, type Document } from '../model'
 import { containsLayer, hiddenLayer, layerLocks } from '../../src/workspace/layer-selection'
 import type { EditScope } from '../../src/assistant/patch'
@@ -123,7 +123,7 @@ export async function sampleSelection(
     purpose === 'context' && selected.math.length && selected.editable.length === 1
       ? node(frame.doc, selected.editable[0])
       : undefined
-  const mathControls =
+  const measurement =
     mark?.type === 'mathDiagram'
       ? await mathFocus(mark as MathDiagramMark, selected.math, selected.drives, signal)
       : undefined
@@ -131,14 +131,20 @@ export async function sampleSelection(
   try {
     await document.fonts.ready
     signal.throwIfAborted()
-    const area = locateSelection(svg, frame, selected, mathControls)
+    const area = locateSelection(svg, frame, selected, measurement?.grips)
+    const focus: FocusContext = { info: area.info }
+    if (measurement && mark) {
+      const path = '/' + markPath(selected.editable[0]).join('/') + '/dsl'
+      bindChoices(focus, mark as MathDiagramMark, path, measurement.choices)
+    }
     const crop = focusCrop(svg, area, frame, purpose === 'artwork' ? selected.ids : undefined)
-    if (!crop) return { info: area.info }
+    if (!crop) return focus
     const url = URL.createObjectURL(
       new Blob([new XMLSerializer().serializeToString(crop)], { type: 'image/svg+xml' }),
     )
     try {
-      return { info: area.info, image: await sampleImage(url, signal, purpose === 'artwork' ? 1200 : 820) }
+      focus.image = await sampleImage(url, signal, purpose === 'artwork' ? 1200 : 820)
+      return focus
     } finally {
       URL.revokeObjectURL(url)
     }

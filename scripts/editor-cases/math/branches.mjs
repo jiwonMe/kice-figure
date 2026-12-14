@@ -51,7 +51,7 @@ export default {
     await wait(340);
     assert.equal((await get()).dsl, before);
   },
-  async mathBranchExam({page, get, wait, shot}) {
+  async mathBranchExam({page, get, wait, shot, drag}) {
     await page.goto("http://figure.test/?figure=2024-JUN-math_common-Q10-F01");
     const {direct, h, button, form, item, marker} = branchUI(page, "P");
     await h("P").waitFor();
@@ -61,6 +61,11 @@ export default {
     await h("P").click();
     await button.waitFor();
     assert.equal((await button.innerText()).trim(), "2/3");
+    const variable = page.locator(".mc-inspector").getByText("변수 가운데 교점 X", {exact: true});
+    await variable.waitFor();
+    const handle = page.locator(".canvas-properties .num-handle > span").filter({hasText: /^가운데 X$/});
+    await handle.waitFor();
+    assert((await handle.boundingBox()).height <= 25);
     await button.click();
     await marker(1).waitFor();
     await wait(250);
@@ -98,6 +103,15 @@ export default {
     assert.match(swapped, /ann_Q: Annotation\(Q, .*labelPosition="bottom-left"/);
     const rest = (source) => source.split("\n").filter((l) => !/^(?:P|Q|ann_P|ann_Q):/.test(l));
     assert.deepEqual(rest(swapped), rest(before));
+    await drag(h("P"), 10, 0);
+    await wait(430);
+    await moved(h("P"), q, 10, 0);
+    await moved(h("Q"), p, 0, 0, 0.4);
+    const shifted = (await get()).dsl;
+    assert.equal(shifted.replace(/^@let: right = .+$/m, "@let: right = 3"), swapped);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(330);
+    assert.equal((await get()).dsl, swapped);
     await page.keyboard.press("ControlOrMeta+z");
     await wait(340);
     assert.equal((await get()).dsl, before);

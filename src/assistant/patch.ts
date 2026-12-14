@@ -4,6 +4,7 @@ import {writeGridSlot} from "./grid-cell.js";
 import type {GridMapMark} from "../maps/grid/types.js";
 import {applyGrid} from "../earth/isoline/grid.js";
 import type {IsolineMapMark} from "../earth/isoline/types.js";
+import type {Locations} from "./math-branches.js";
 import type {Positions} from "../math/relations/locus.js";
 import type {MathDiagramMark} from "../math/types.js";
 import {editMath} from "./math.js";
@@ -17,6 +18,7 @@ import type {FigureSpec} from "../types.js";
 export type EditScope = {
   selected?: string[];
   hidden?: Set<string>;
+  mathBranches?: (mark: MathDiagramMark, path: string) => Locations | undefined;
   mathPositions?: (mark: MathDiagramMark) => Positions | undefined;
 };
 export type StepChange = {op: "add" | "replace" | "remove"; path: string; value?: unknown};
@@ -259,7 +261,7 @@ function applyStep(
   if (op !== "remove") {
     examine(value);
     if (key === "dsl" && cur.type === "mathDiagram" && typeof cur.dsl === "string" && object(value))
-      value = editMath(cur.dsl, value, scope.mathPositions?.(cur as MathDiagramMark));
+      value = editMath(cur.dsl, value, scope.mathPositions?.(cur as MathDiagramMark), scope.mathBranches?.(cur as MathDiagramMark, path));
     if (parts.at(-2) === "marks") value = expandMark(value, create, doc.page);
     if (key === "marks" && Array.isArray(value)) value = value.map((v) => expandMark(v, create, doc.page));
     if (key === "type" && value === "image") throw Error("새 도판은 벡터 도형으로 작성하세요.");

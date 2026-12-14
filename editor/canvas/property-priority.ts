@@ -98,7 +98,12 @@ const short: Record<string, string> = {
   '기본 선 굵기': '선 굵기',
 }
 export function shortTitle(name: string) {
-  const t = short[name] ?? name.replace(/^(기본|변수) /, '').replace(/\s*\(°\)|\s*°$/, '')
+  const t =
+    short[name] ??
+    name
+      .replace(/^(기본|변수) /, '')
+      .replace(/\s*\(°\)|\s*°$/, '')
+      .replace(/ 교점 ([XY])$/, ' $1')
   return t.length > 6 ? t.slice(0, 5) + '…' : t
 }
 export function primaryFields(all: SourceField[], type: string, inside: boolean, pins: string[]) {

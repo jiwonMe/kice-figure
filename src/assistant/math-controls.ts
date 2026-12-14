@@ -1,3 +1,4 @@
+import {describeLocation} from "./math-branches.js";
 import {describeConditions} from "./math-relations.js";
 import type {Positions} from "../math/relations/locus.js";
 import {parentsOf} from "../math/dependencies.js";
@@ -23,6 +24,7 @@ export type MathGrip = {
   world?: [number, number];
   endpoints?: string[];
   relations?: ReturnType<typeof describeConditions>;
+  location?: ReturnType<typeof describeLocation>;
   fixed?: true;
   saved?: true;
   linkedAxes?: Record<string, {axis: string; points: string[]}>;
@@ -50,11 +52,13 @@ export function describeMathGrip(
   if (related.length) info.relations = related.slice(0, 6);
   if (point) info.world = [point.x, point.y];
   if (!motion || motion.id !== id) return info;
-  if (motion.fixed) return {...info, fixed: true};
+  if (motion.branches) info.location = describeLocation(motion.branches);
+  const stopped = (): MathGrip => ((info.location?.options.length ?? 0) > 1 ? info : {...info, fixed: true});
+  if (motion.fixed) return stopped();
   const drive = choice(motion, preferred);
   if (!drive) return info;
   if (drive.saved) info.saved = true;
-  if (drive.inactive) return {...info, fixed: true};
+  if (drive.inactive) return stopped();
   const links = coordinateLinks(source).filter((l) => l.offsets.has(id));
   if (links.length)
     info.linkedAxes = Object.fromEntries(links.map((l) => [l.name, {axis: l.axis, points: [...l.offsets.keys()]}]));

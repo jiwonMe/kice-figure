@@ -146,7 +146,7 @@ export function Numeric({
   return (
     <div
       className="numeric-field"
-      data-pair={compact}
+      data-pair={chip || name.startsWith('변수 ') ? undefined : compact}
       data-chip={chip}
       title={chip ? name + ' · 드래그해 조절 · 클릭해 입력 · Shift 10배 · Alt 정밀' : undefined}
       data-scrub={moving || undefined}

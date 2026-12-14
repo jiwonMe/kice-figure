@@ -5,6 +5,7 @@ import type { GridMapMark } from '../../src/maps/grid/types'
 import { isolinePart } from '../../src/earth/isoline/edit'
 import type { IsolineMapMark } from '../../src/earth/isoline/types'
 import type { MathGrip } from '../../src/assistant/math-controls'
+import { coordinates } from '../../src/math/coordinates'
 import { peekMath } from '../math/math-runtime'
 import { readSource } from '../../src/math/source'
 import type { MathDiagramMark } from '../../src/math/types'
@@ -188,9 +189,19 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
       }
     }
     if (selected.math.length && m.type === 'mathDiagram') {
-      const inspection = peekMath(m as MathDiagramMark)?.inspection
+      const out = peekMath(m as MathDiagramMark)
+      const inspection = out?.inspection
       const b = boxes.get(id)
       if (inspection && b) {
+        if (inspection.frame && out) {
+          const view = coordinates(inspection.frame, out.scene)
+          for (const grip of mathControls ?? []) {
+            for (const site of grip.location?.options ?? []) {
+              const p = view.canvas({ x: site.world[0], y: site.world[1] })
+              references.push({ x: b.x + p.x - 6, y: b.y + p.y - 6, w: 12, h: 12 })
+            }
+          }
+        }
         const targets = new Set([...selected.math, ...(mathControls ?? []).flatMap((m) => m.endpoints ?? [])])
         // A ratio cannot be judged from one magnified endpoint. Keep the
         // comparison geometry in view without marking it as selected.

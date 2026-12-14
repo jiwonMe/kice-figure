@@ -14,7 +14,7 @@ export function useMathProposal(
   edit: Edit | undefined,
   preview: (value?: Output) => void,
   message: string | ((error: unknown) => string),
-  arrange = false,
+  arrange: boolean | 'local' = false,
   allowMargin = false,
 ) {
   const [trial, record] = useState<Trial>()
@@ -26,8 +26,12 @@ export function useMathProposal(
     same ? undefined : edit,
     preview,
     (edit) => ({
-      // Only a new annotation is eligible for automatic collision adjustment.
-      start: () => (arrange ? loadMath({ ...mark, dsl: edit.dsl }, false, edit.ids) : previewMath(mark, edit.dsl)),
+      // Reposition only the requested labels. A branch preview uses cached
+      // glyphs without fetching new formulas or replacing the print cache.
+      start: () =>
+        arrange
+          ? loadMath({ ...mark, dsl: edit.dsl }, false, edit.ids, undefined, arrange === 'local')
+          : previewMath(mark, edit.dsl),
       finish: (result) => {
         record({ edit, draft: { dsl: result.dsl, ids: edit.ids } })
         preview(result)
@@ -45,7 +49,7 @@ export function useMathProposal(
         })
       },
     }),
-    arrange ? 100 : 0,
+    arrange === true ? 100 : 0,
   )
 
   return { same, next, pending, error: trialNow?.problem, clipped: trialNow?.clipped }

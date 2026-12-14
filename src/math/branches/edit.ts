@@ -1,7 +1,12 @@
 import {setFields, type Declaration, type Source} from "../source.js";
 import type {Vec} from "../types.js";
 
-export type Branch = Vec & {index: number; peer?: string};
+export type Branch = Vec & {
+  index: number;
+  peer?: string;
+  blocked?: true;
+  placement?: {labelPosition: string; labelDistance?: string};
+};
 export type Branches = {label: string; current: number; options: Branch[]};
 
 const count = {
@@ -66,14 +71,25 @@ export function chooseBranch(s: Source, id: string, next: number, peer?: string)
     );
   let dsl = setFields(before, id, {index: next});
   if (!peer) return dsl;
-  dsl=setFields(dsl,peer,{index:spec.current});
+  dsl = setFields(dsl, peer, {index: spec.current});
   // When two named points trade locations, the text follows its point.
   // Retain the two clear spaces the author chose around the geometry.
-  const a=s.notes.get(id),b=s.notes.get(peer);
-  if(a?.fields.label&&b?.fields.label && a.fields.labelPosition && b.fields.labelPosition && !a.fields.labelOffset&&!b.fields.labelOffset){
-    const placement=(q:Declaration)=>({labelPosition:q.fields.labelPosition,labelDistance:q.fields.labelDistance});
-    dsl=setFields(dsl,a.id,placement(b));
-    dsl=setFields(dsl,b.id,placement(a));
+  const a = s.notes.get(id),
+    b = s.notes.get(peer);
+  if (
+    a?.fields.label &&
+    b?.fields.label &&
+    a.fields.labelPosition &&
+    b.fields.labelPosition &&
+    !a.fields.labelOffset &&
+    !b.fields.labelOffset
+  ) {
+    const placement = (q: Declaration) => ({
+      labelPosition: q.fields.labelPosition,
+      labelDistance: q.fields.labelDistance,
+    });
+    dsl = setFields(dsl, a.id, placement(b));
+    dsl = setFields(dsl, b.id, placement(a));
   }
   return dsl;
 }

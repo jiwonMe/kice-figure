@@ -1,3 +1,5 @@
+import {locationExample, editLocations, type Locations} from "./math-branches.js";
+import {branchSpec} from "../math/branches/edit.js";
 import {relationExample, editRelations, releaseRelations} from "./math-relations.js";
 import {relations, titles} from "../math/relations/spec.js";
 import type {Positions} from "../math/relations/locus.js";
@@ -47,6 +49,8 @@ function applyRows(dsl: string, rows: string[]) {
     const prev = s.byId.get(q.id);
     if (prev) {
       if (q.kind !== prev.kind) throw Error(q.id + "의 기존 작도 관계를 유지하거나 새 ID를 사용하세요.");
+      if (branchSpec(prev) && (prev.fields.index ?? "0") !== (q.fields.index ?? "0"))
+        throw Error(q.id + "의 위치는 도판에서 해당 점을 선택하고 locations로 바꾸세요.");
       s.lines[prev.index] = row + (q.comment ? "" : prev.comment);
     } else if (
       ["Annotation", "Text", "AngleAnnotation", "FillRegion", "LengthAnnotation", "TickAnnotation"].includes(q.kind)
@@ -93,7 +97,7 @@ rows is an array of ONE declaration per string, new unique ASCII IDs or same-kin
 labels maps point, angle and Text IDs to new display strings. style maps object IDs to any of {pointSize,lineWidth,lineDash,labelPosition,labelSize,labelDistance,visible}. Use "bottom-left", "top", "right" etc, lineDash [4,3] for a guide or [] for solid. axes takes true, false or {xMin,xMax,yMin,yMax}. frame takes four numbers in an array. remove is an array of IDs including dependents. Never remove an unrelated object.`;
 /** Compact JSON inside a /dsl replacement is an edit recipe. Resolve it
  * against the current source and store only the resulting KICEDraw string. */
-export function editMath(dsl: string, raw: unknown, positions?: Positions) {
+export function editMath(dsl: string, raw: unknown, positions?: Positions, locations?: Locations) {
   check(
     raw,
     [
@@ -106,6 +110,7 @@ export function editMath(dsl: string, raw: unknown, positions?: Positions) {
       "drag",
       "parameters",
       "controls",
+      "locations",
       "points",
       "functions",
       "labels",
@@ -116,6 +121,7 @@ export function editMath(dsl: string, raw: unknown, positions?: Positions) {
     ],
     "작도 수정",
   );
+  if (raw.locations !== undefined) dsl = editLocations(dsl, raw.locations, locations);
   if (raw.frame !== undefined) {
     const {frame} = raw;
     if (!Array.isArray(frame) || frame.length !== 4) throw Error("작도 범위는 [x,y,너비,높이]로 입력하세요.");
@@ -197,7 +203,14 @@ function sampleValue(v: number, min?: number, max?: number, step?: number) {
   const next = Math.max(min ?? -Infinity, Math.min(max ?? Infinity, v + sign * by));
   return +next.toPrecision(12);
 }
-export function mathExample(dsl: string, task: string, focus?: string, path?: string, positions?: Positions) {
+export function mathExample(
+  dsl: string,
+  task: string,
+  focus?: string,
+  path?: string,
+  positions?: Positions,
+  locations?: Locations,
+) {
   const s = readSource(dsl);
   const {ids, grips} = path ? mathSelection(focus, path) : mathSelection();
   // A one-letter ID like 'a' must not match 'label' or 'math.CAL-07'.
@@ -210,6 +223,8 @@ export function mathExample(dsl: string, task: string, focus?: string, path?: st
   );
   if (caption && /이름|라벨|문자|표기|label/i.test(task))
     return {labels: {[caption.id]: caption.id === "P" ? "Q" : "P"}};
+  const location = locationExample(task, ids, locations);
+  if (location !== undefined) return location;
   const condition = relationExample(s, task, ids);
   if (condition) return condition;
   const edit = constructionExample(

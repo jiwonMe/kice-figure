@@ -1,6 +1,7 @@
 import {availableTerrain,denseField,surveyTargets} from "./terrain.js";
 import type {IsolineMapMark} from "../earth/isoline/types.js";
 import type {MathDiagramMark} from "../math/types.js";
+import {locationGuide} from "./math-branches.js";
 import {relationGuide} from "./math-relations.js";
 import {constructionTips} from "./math-authoring.js";
 import {mathExample, mathInstructions} from "./math.js";
@@ -313,7 +314,10 @@ export function operationGuide(o: GuideOptions) {
   }
   function showSheet({path, dsl, mark}: {path: string; dsl: string; mark?: MathDiagramMark}, first: StepChange[] = [], base?: string) {
     showMath(dsl.includes("---constraints---"));
-    const value = mathExample(dsl, o.task, base || first.length ? undefined : o.focus, path, mark && scope.mathPositions?.(mark));
+    const locations = mark && !base && !first.length ? scope.mathBranches?.(mark,path) : undefined;
+    if (locations?.size) add(locationGuide);
+    const value = mathExample(dsl, o.task, base || first.length ? undefined : o.focus, path, mark && scope.mathPositions?.(mark), locations);
+    if (!value) return;
     return verified(o, [...first, {op: "replace", path, value}], base)?.example;
   }
   const terrain = !scope.selected?.length && !review ? availableTerrain(o.task, o.bases).filter(t=>o.presets.includes(t.key)) : [];

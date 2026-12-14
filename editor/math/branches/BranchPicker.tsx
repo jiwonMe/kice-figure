@@ -107,7 +107,9 @@ function BranchOptions({ id, source, choices, output, z, bar, place, mark, set, 
     () => (selected ? { dsl: chooseBranch(source, id, index, chosen.peer), ids: [id] } : undefined),
     [source, id, index, chosen.peer, selected],
   )
-  const { pending, next, error, clipped } = useMathProposal(mark, edit, preview, problem, false, true)
+  const labelNote = source.notes.get(id)
+  const adjust = !chosen.peer && labelNote?.fields.label && !labelNote.fields.labelOffset ? 'local' : false
+  const { pending, next, error, clipped } = useMathProposal(mark, edit, preview, problem, adjust, true)
   const frame = output.inspection.frame!
   const project = coordinates(frame, output.scene).canvas
   const save = () => {

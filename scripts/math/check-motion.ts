@@ -10,13 +10,20 @@ import {studyPoint} from "../../src/math/motion/study.js";
 import {renderMathSync} from "../../src/math/render.js";
 import {readSource} from "../../src/math/source.js";
 import type {MathDiagramMark} from "../../src/math/types.js";
+import {branches, checkBranches} from "./check-branches.js";
 import {checkControls, controls} from "./check-controls.js";
 import {checkCoverage, coverage, independentInputs} from "./check-coverage.js";
 import {checkGuides, guides} from "./check-guides.js";
 import {mathInventory} from "../math-references.js";
 
 const {values} = parseArgs({
-  options: {only: {type: "string"}, all: {type: "boolean"}, guides: {type: "boolean"}, controls: {type: "boolean"}},
+  options: {
+    only: {type: "string"},
+    all: {type: "boolean"},
+    guides: {type: "boolean"},
+    branches: {type: "boolean"},
+    controls: {type: "boolean"},
+  },
 });
 const examples = [
   ...mathLibrary.map((q) => ({...q, width: 709})),
@@ -93,6 +100,7 @@ for (const {code, dsl, width} of examples) {
   const inputs = values.all && values.controls ? independentInputs(view.source, view.motions) : undefined;
   const printed = values.guides ? open(dsl, width) : undefined;
   const {points, frame} = view.origin.inspection;
+  if (values.branches && frame) checkBranches(code, {...view.mark, width}, frame);
   for (const id of view.motions.keys()) {
     if (!frame || !points[id]) throw Error(code + " · " + id + "의 위치가 누락되었습니다.");
     const menu =
@@ -165,4 +173,19 @@ if (values.guides)
   );
 if (values.controls)
   console.log("연결값 · 이동", controls.moved, "중복 제외", controls.repeated, "실패", controls.failed);
-if (counts.failed || guides.failed || controls.failed || coverage.missing) process.exitCode = 1;
+if (values.branches)
+  console.log(
+    "교점·접점 후보 · 검사",
+    branches.indexed,
+    "여러 위치",
+    branches.points,
+    "이동",
+    branches.moves,
+    "그중 맞바꾸기",
+    branches.paired,
+    "연결 불가",
+    branches.guarded,
+    "실패",
+    branches.failed,
+  );
+if (branches.failed || counts.failed || guides.failed || controls.failed || coverage.missing) process.exitCode = 1;

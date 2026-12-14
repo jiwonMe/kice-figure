@@ -22,7 +22,7 @@ type Engine<T> = {
   source: FigureSpec;
   before: RenderCheck<T>;
   scope: EditScope;
-  focus?: FigureRequest["focus"];
+  focus?: FigureRequest["focus"] | ((current: FigureSpec, proof: RenderCheck<T>) => Promise<FigureRequest["focus"]>);
   attachments?: string[];
   examples: ReferenceInput[];
   editable: Map<string, FigureSpec>;
@@ -130,6 +130,8 @@ export async function generateFigure<T>(run: Engine<T>) {
     const step = {stage, review, attempt: ++attempt};
     run.progress({...step, tokens});
     const blank = isEmpty(current) && !scope.selected?.length;
+    const focus = typeof run.focus === "function" ? await run.focus(current, check) : run.focus;
+    signal.throwIfAborted();
     const hints = typeof run.guidance === "function" ? run.guidance(current, stage) : run.guidance;
     const labelPaths =
       stage === "compose" && !blank && !run.attachments?.length && !examples.length
@@ -148,7 +150,7 @@ export async function generateFigure<T>(run: Engine<T>) {
       guidance: hints,
       current: describe(current, scope, review ? 27000 : 44000),
       image: check.image,
-      ...(run.focus ? {focus: run.focus} : {}),
+      ...(focus ? {focus} : {}),
       ...(run.attachments?.length ? {attachments: run.attachments} : {}),
       feedback: [run.correction, report, check.notes.join("\n")].filter(Boolean).join("\n").slice(0, 10000),
     };

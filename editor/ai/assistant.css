@@ -1277,6 +1277,9 @@ main:has(.ai-proof) .canvas-space {
   border-radius: 5px;
   background: #924cff24;
 }
+.ai-grip-details span[data-current='true'] {
+  box-shadow: inset 0 0 0 1px #b692f899;
+}
 .ai-grip-details b {
   margin-left: 3px;
   color: #dac1ff;
