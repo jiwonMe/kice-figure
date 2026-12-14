@@ -194,9 +194,9 @@ export function removeRows(dsl: string, ids: string[]) {
   };
 }
 
-// Keep a symbolic label attached to its geometric anchor. Subsequent
+// Keep a symbolic label or fill attached to its geometric anchor. Subsequent
 // moves accumulate one additive offset, without growing the expression.
-function translatedLabel(raw: string, d: number) {
+function translatedCoordinate(raw: string, d: number) {
   if (!d) return raw;
   if (Number.isFinite(+raw)) return String(tidy(+raw + d));
   const expr = raw.match(/^\$\{([^{}]+)\}$/)?.[1];
@@ -218,14 +218,14 @@ export function translate(dsl: string, ids: string[], delta: Vec) {
     if (isFree(q)) s.lines[q.index] = formatRow(q, {}, offset(q.positional[0], q.positional[1]).map(String));
     else if (q.kind === "Text" && q.fields.x && q.fields.y)
       s.lines[q.index] = formatRow(q, {
-        x: translatedLabel(q.fields.x, delta.x),
-        y: translatedLabel(q.fields.y, delta.y),
+        x: translatedCoordinate(q.fields.x, delta.x),
+        y: translatedCoordinate(q.fields.y, delta.y),
       });
-    else if (q.kind === "FillRegion") {
-      const [kx, ky] = ["seedX", "seedY"];
-      const [x, y] = offset(q.fields[kx], q.fields[ky]);
-      if (Number.isFinite(x + y)) s.lines[q.index] = formatRow(q, {[kx]: x, [ky]: y});
-    }
+    else if (q.kind === "FillRegion" && q.fields.seedX && q.fields.seedY)
+      s.lines[q.index] = formatRow(q, {
+        seedX: translatedCoordinate(q.fields.seedX, delta.x),
+        seedY: translatedCoordinate(q.fields.seedY, delta.y),
+      });
   }
   return s.lines.join("\n");
 }

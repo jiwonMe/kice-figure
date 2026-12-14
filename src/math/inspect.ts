@@ -1,3 +1,4 @@
+import {coordinates} from "./coordinates.js";
 import {setFrame} from "./edit.js";
 import {exportSvgFromString} from "#kicedraw-engine";
 import {appendDeclarations, engineInput, formatRow, pointKinds, pathKinds, readSource} from "./source.js";
@@ -69,6 +70,29 @@ export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true
   }
   const samples: string[] = [];
   const parameters: Record<string, Vec[]> = Object.create(null);
+  const seeds: Record<string, Vec> = Object.create(null);
+  const seedTags: [string, string][] = [];
+  const coord = source.frame && coordinates(source.frame, print.scene);
+  if (coord)
+    for (const q of source.rows) {
+      if (q.kind !== "FillRegion" || q.fields.visible === "false") continue;
+      const {seedX, seedY} = q.fields;
+      if (!seedX || !seedY) continue;
+      if (Number.isFinite(+seedX + +seedY)) {
+        seeds[q.id] = coord.canvas({x: +seedX, y: +seedY});
+        continue;
+      }
+      if (!sample) continue;
+      // Resolve linked fill handles in the non-printing probe, alongside
+      // the graph and the same @solve roots. Never freeze a model value.
+      const color = 0x216800 + keys.size;
+      let id = "_pick_seed_" + q.index;
+      while (source.byId.has(id) || source.byId.has(id + "_dot")) id += "_";
+      samples.push(id + ": FreePoint(" + seedX + ", " + seedY + ")");
+      extra.push(id + "_dot: Annotation(" + id + ", visible=true, pointSize=2, pointColor=" + color + ")");
+      keys.set("#" + color.toString(16), id);
+      seedTags.push([id, q.id]);
+    }
   const tags: [string, string, number][] = [];
   // Use the engine's own t parameter. Arc length is not t for an ellipse,
   // a parametric curve or an oblique projection. No sampled coordinates
@@ -104,6 +128,10 @@ export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true
       if (points[id]) parameters[name][i] = points[id];
       delete paths[id];
     }
+    for (const [id, name] of seedTags) {
+      if (points[id]) seeds[name] = points[id];
+      delete paths[id];
+    }
     // A closed endpoint symbol on a graph is also drawn as a circle.
     for (const key of Object.keys(points)) if (!pointKinds.has(source.byId.get(key)?.kind ?? "")) delete points[key];
     if (labelColors.length === print.labels.length)
@@ -122,5 +150,13 @@ export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true
       guides[id] = paths[id];
       delete paths[id];
     }
-  return {points, paths, labels, frame, parameters, ...(guideIds.size && {guides})};
+  return {
+    points,
+    paths,
+    labels,
+    frame,
+    parameters,
+    ...(Object.keys(seeds).length && {seeds}),
+    ...(guideIds.size && {guides}),
+  };
 }

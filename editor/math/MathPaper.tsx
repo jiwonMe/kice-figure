@@ -1,4 +1,4 @@
-import { radialControl, circleFill, readLights } from '../../src/math/lighting'
+import { gripReadout, seedReadout } from './grip-readout'
 import type { DriveChoices } from './MathProvider'
 import { EditProposal } from './EditProposal'
 import { useRef, useEffect, useState, useMemo, type PointerEvent as Pointer, type MouseEvent } from 'react'
@@ -6,10 +6,10 @@ import { type Vec, type MathDiagramMark as Sheet, type Frame } from '../../src/m
 import { useGripHint } from '../canvas/GripHint'
 import { AxisGrips } from './MathAxes'
 import { axesInfo, editAxisLabel, stretchAxis, type Endpoint } from '../../src/math/axes'
-import { labelPt, lineWidth, pointSize } from '../../src/math/dials'
+import { pointSize } from '../../src/math/dials'
 import { readSource, pointKinds, pathKinds, setFields, setAnnotation, unquote, quote } from '../../src/math/source'
 import { coordinates, length } from '../../src/math/coordinates'
-import { rowLabel, displayLabel, updateLabel, type Edit } from '../../src/math/edit'
+import { rowLabel, translate, displayLabel, updateLabel, type Edit } from '../../src/math/edit'
 import { pointT } from '../../src/math/motion/path'
 import { toggleIds, constrained, centerOf, type Handle } from '../../src/math/manipulate'
 import { canPick, type Tool, type Hit } from '../../src/math/construction'
@@ -20,6 +20,7 @@ import { choice } from '../../src/math/motion/inputs'
 import type { MotionRequest } from '../../src/math/motion/solve'
 import { usePointKeys } from './usePointKeys'
 import { pointIntent } from '../../src/math/motion/intent'
+import { FillPicker } from './FillPicker'
 import { PointSelection } from './PointSelection'
 import { GroupMotionPicker } from './GroupMotionPicker'
 import { MotionPicker } from './MotionPicker'
@@ -106,11 +107,12 @@ export function MathPaper(props: Props) {
     done()
   }
   const selectedPoint = selected.length === 1 ? motions.get(selected[0]) : undefined
+  const fills = !!ins.frame && selected.length > 0 && selected.every((id) => ins.seeds?.[id])
   const group = selected.length > 1 && selected.every((id) => ins.points[id] && motions.has(id)) && !!ins.frame
   const drive = selectedPoint ? choice(selectedPoint, drivers.get(selectedPoint.id))?.name : undefined
   useEffect(() => {
-    if (!selectedPoint && !group) expand(false)
-  }, [selectedPoint, group])
+    if (!selectedPoint && !group && !fills) expand(false)
+  }, [selectedPoint, group, fills])
   const [draft, show] = useState<Output>()
   const [positionPreview, previewPosition] = useState<Output>()
   const [drill, dive] = useState(false)
@@ -185,6 +187,10 @@ export function MathPaper(props: Props) {
         (r) => {
           if (seq === version.current) {
             show(r)
+            const handle = action.current?.handle,
+              { frame, seeds } = r.inspection
+            if (handle?.part === 'seed' && frame && seeds?.[handle.id])
+              measure(seedReadout(coordinates(frame, r.scene).world(seeds[handle.id])))
             if (typeof dsl !== 'string' && r.motion)
               measure(r.motion.distance < 0.001 ? '이 방향으로는 이동할 수 없어요' : r.motion.detail)
             alert('')
@@ -256,8 +262,14 @@ export function MathPaper(props: Props) {
     select,
     open: () => expand(true),
     group,
+    fills,
     rename,
     move: (ids, delta) => {
+      if (c && ids.length && ids.every((id) => ins.seeds?.[id])) {
+        const dsl = translate(mark.dsl, ids, { x: delta.x / c.scale, y: -delta.y / c.scale })
+        if (dsl !== mark.dsl) void submitEdit(dsl, ids)
+        return
+      }
       const id = ids[0],
         from = ins.points[id]
       if (!from || (motions.get(id)?.fixed && ids.length === 1)) return
@@ -477,54 +489,7 @@ export function MathPaper(props: Props) {
       else preview(dsl)
       return
     }
-    if (q) {
-      const s = readSource(dsl),
-        row = s.byId.get(q.id)!
-      const f = row.fields
-      const format = (n: number) => String(+n.toFixed(3))
-      const size =
-        h.part === 'direction'
-          ? format((Math.atan2(+f.uy, +f.ux) * 180) / Math.PI) + '°'
-          : h.part === 'depth'
-            ? '깊이 Y ' + format(+f.y)
-            : h.part === 'point' && q.kind === 'Point3D'
-              ? 'X ' + format(+f.x) + ' · Z ' + format(+f.z)
-              : h.part === 'point' && f.offset != null && Number.isFinite(+f.offset)
-                ? '거리 ' + format(+f.offset)
-                : h.part === 'point' && q.kind === 'PointOnPath'
-                  ? 't = ' + format(+f.t)
-                  : h.part === 'point' && q.kind === 'ArcEnd'
-                    ? format((+f.angle * 180) / Math.PI) + '°'
-                    : h.part === 'labelSize'
-                      ? format(labelPt(s, row)) + ' pt'
-                      : h.part === 'pointSize'
-                        ? '점 크기 ' + format(pointSize(s, row))
-                        : h.part === 'lineWidth'
-                          ? '선 굵기 ' + format(lineWidth(s, row))
-                          : h.part === 'radius'
-                            ? 'r ' + format(radialControl(s, row)?.value ?? +f.radius)
-                            : h.part === 'angle'
-                              ? '각 표시 ' + format(+f.radius)
-                              : h.part === 'azimuth'
-                                ? format(+f.azimuth) + '° · ' + format(+f.elevation) + '°'
-                                : h.part === 'point' && q.kind === 'Division'
-                                  ? format(+f.m) + ' ∶ ' + format(+f.n)
-                                  : h.part === 'point' && q.kind === 'RotatePoint'
-                                    ? format(+f.angle) + '°'
-                                    : h.part === 'point' && q.kind === 'DilatePoint'
-                                      ? '× ' + format(+f.factor)
-                                      : ''
-      if (h.part === 'lightFocus' || h.part === 'lightRadius') {
-        const fill = circleFill(s, row.id)
-        const light = fill && readLights(s).get(fill.id)
-        if (light)
-          measure(
-            h.part === 'lightFocus'
-              ? '명암 위치 ' + format(light.x * 100) + '% · ' + format(light.y * 100) + '%'
-              : '명암 반경 ' + format(light.radius * 100) + '%',
-          )
-      } else measure(size)
-    }
+    if (q && h.part !== 'seed') measure(gripReadout(readSource(dsl), h))
     point(p)
     if (finish) {
       action.current = undefined
@@ -550,6 +515,10 @@ export function MathPaper(props: Props) {
     e.stopPropagation()
     const ids = h && !selected.includes(h.id) ? [h.id] : selected
     if (h) select(ids)
+    if (h?.part === 'seed' && ids.every((id) => ins.seeds?.[id])) {
+      expand(true)
+      return
+    }
     if (direct && group && ids.length > 1 && h?.part === 'point') {
       expand(true)
       return
@@ -680,6 +649,7 @@ export function MathPaper(props: Props) {
         <MathGizmos
           source={src}
           output={visible}
+          basis={output}
           z={z}
           selected={[...selected, ...hits.flatMap((h) => (h.id ? [h.id] : []))]}
           hover={hover}
@@ -706,6 +676,20 @@ export function MathPaper(props: Props) {
           z={z}
           done={done}
           cancel={cancelPick}
+        />
+      )}
+      {!initial && !skip && !cursor && !alternative && tool === 'select' && fills && (
+        <FillPicker
+          live={positionPreview}
+          ids={selected}
+          mark={mark}
+          source={src}
+          output={output}
+          z={z}
+          open={expanded}
+          expand={expand}
+          preview={previewPosition}
+          apply={apply}
         />
       )}
       {!initial && !skip && !cursor && !alternative && tool === 'select' && group && (

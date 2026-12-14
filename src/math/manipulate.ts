@@ -237,7 +237,11 @@ export function moveHandle(
   }
   const start = c.world(from),
     end = c.world(to),
-    base = p ? c.world(p) : start;
+    anchor =
+      part === "seed"
+        ? (ins.seeds?.[id] ?? (Number.isFinite(+f.seedX + +f.seedY) ? c.canvas({x: +f.seedX, y: +f.seedY}) : undefined))
+        : p,
+    base = anchor ? c.world(anchor) : start;
   const target = constrained({x: base.x + end.x - start.x, y: base.y + end.y - start.y}, base, shift, step);
   return translate(dsl, liveIds(s, ids), {x: target.x - base.x, y: target.y - base.y});
 }

@@ -18,6 +18,7 @@ type Commands = {
   move: (ids: string[], delta: Vec) => void
   select: (ids: string[]) => void
   group: boolean
+  fills: boolean
   open: () => void
   rename: (id: string) => void
 }
@@ -36,6 +37,7 @@ export function usePointKeys({
   move,
   select,
   group,
+  fills,
   open,
   rename,
 }: Commands) {
@@ -58,9 +60,8 @@ export function usePointKeys({
         e.preventDefault()
         e.stopPropagation()
       }
-      const focus = paper.current.contains(target)
-        ? target.closest('[data-part=point]')?.getAttribute('data-mid')
-        : null
+      const handle = paper.current.contains(target) ? target.closest('[data-part=point],[data-part=seed]') : null
+      const focus = handle?.getAttribute('data-mid')
       if (picking && e.key === ' ' && focus) {
         take()
         if (!busy) select(toggleIds(selected, focus, true))
@@ -82,17 +83,18 @@ export function usePointKeys({
         return
       }
       const ids = focus && !selected.includes(focus) ? [focus] : selected
-      if (!ids.length || ids.some((id) => !motions.has(id))) return
-      if (e.altKey && !busy && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      const shade = ids === selected ? fills : handle?.getAttribute('data-part') === 'seed'
+      if (!ids.length || (!shade && ids.some((id) => !motions.has(id)))) return
+      if (!shade && e.altKey && !busy && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
         if (cycle(ids.at(-1)!, e.key === 'ArrowUp' ? -1 : 1, e.shiftKey || e.ctrlKey || e.metaKey)) take()
         return
       }
-      if (e.key === 'F2' && ids.length === 1) {
+      if (!shade && e.key === 'F2' && ids.length === 1) {
         take()
         if (!busy) rename(ids[0])
         return
       }
-      if (e.key === 'F10' && e.shiftKey && (ids.length === 1 || group)) {
+      if (e.key === 'F10' && e.shiftKey && (ids.length === 1 || group || shade)) {
         take()
         select(ids)
         open()

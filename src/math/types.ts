@@ -56,6 +56,8 @@ export type MathInspection = {
   paths: Record<string, string>;
   /** Hidden supports revealed only while interacting with a dependent point. */
   guides?: Record<string, string>;
+  /** Resolved fill seed positions, independent of the visible handle offset. */
+  seeds?: Record<string, Vec>;
   parameters?: Record<string, Vec[]>;
   labels: Record<string, Frame>;
   frame?: Frame;

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { PointPanelHeader } from './PointPanelHeader'
 import { Popover } from 'radix-ui'
 import { ArrowRightLeft, Check, ChevronDown, DraftingCompass, X } from 'lucide-react'
@@ -8,8 +8,8 @@ import type { Source } from '../../src/math/source'
 import { buildWithPoints, pointTools, rolesOf } from '../../src/math/selection'
 import type { MathDiagramMark } from '../../src/math/types'
 import { Glyph } from './MathTools'
-import { loadMath, type Output } from './math-runtime'
-import { possiblyClipped } from './frame-recovery'
+import type { Output } from './math-runtime'
+import { useMathProposal } from './useMathProposal'
 import './point-construction.css'
 
 export type ConstructionProps = {
@@ -77,7 +77,6 @@ export function PointConstruction(props: Props) {
   )
 }
 
-type Trial = { edit: Edit; draft?: Edit; problem?: string; clipped?: boolean }
 function ConstructionForm({ selected, source, mark, output, labels, apply, preview, expand }: Props) {
   const [ids, reorder] = useState(selected)
   const options = pointTools(ids.length)
@@ -88,7 +87,6 @@ function ConstructionForm({ selected, source, mark, output, labels, apply, previ
   const [label, names] = useState(labels ?? true)
   const [dots, toggle] = useState<boolean>()
   const marker = dots ?? tool !== 'foot'
-  const [trial, record] = useState<Trial>()
   const ratio = tool === 'division' || tool === 'externalDivision'
   const addPoint = ratio || ['midpoint', 'centroid', 'foot', 'orthocenter', 'reflect', 'rotate'].includes(tool)
   const { edit, problem } = useMemo(() => {
@@ -98,41 +96,20 @@ function ConstructionForm({ selected, source, mark, output, labels, apply, previ
       return { problem: (e as Error).message }
     }
   }, [mark.dsl, source, output, ids, tool, m, n, angle, label, marker])
-  const same = edit?.dsl === mark.dsl
-  const trialNow = trial?.edit === edit ? trial : undefined
-  const pending = !!edit && !same && !trialNow
-  const next = same || trialNow?.clipped ? edit : trialNow?.draft
-  const error = problem || trialNow?.problem
-  useEffect(() => {
-    if (!edit || same) return
-    let disposed = false
-    const timer = setTimeout(() => {
-      // Keep existing exam labels exactly in place. Only the new point's
-      // annotation is eligible for automatic collision adjustment.
-      loadMath({ ...mark, dsl: edit.dsl }, false, addPoint && label ? edit.ids : false)
-        .then((result) => {
-          if (disposed) return
-          record({ edit, draft: { dsl: result.dsl, ids: edit.ids } })
-          preview(result)
-        })
-        .catch((err) => {
-          if (disposed) return
-          const clipped = possiblyClipped(err)
-          record({
-            edit,
-            clipped,
-            problem: clipped
-              ? '도판 여백을 늘려 작도를 확인할 수 있습니다.'
-              : '이 점들로 작도할 수 없습니다. 순서나 값을 확인하세요.',
-          })
-        })
-    }, 100)
-    return () => {
-      disposed = true
-      clearTimeout(timer)
-      preview()
-    }
-  }, [edit, mark.width, addPoint, label, preview, same])
+  const {
+    same,
+    next,
+    pending,
+    error: failed,
+    clipped,
+  } = useMathProposal(
+    mark,
+    edit,
+    preview,
+    '이 점들로 작도할 수 없습니다. 순서나 값을 확인하세요.',
+    addPoint && label,
+  )
+  const error = problem || failed
   const close = () => expand(false)
   return (
     <form
@@ -256,7 +233,7 @@ function ConstructionForm({ selected, source, mark, output, labels, apply, previ
           취소
         </button>
         <button type="submit" className="mc-position-apply" disabled={!next}>
-          {same ? '기존 요소 선택' : trialNow?.clipped ? '여백 확인' : '만들기'}
+          {same ? '기존 요소 선택' : clipped ? '여백 확인' : '만들기'}
         </button>
       </footer>
     </form>

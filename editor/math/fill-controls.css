@@ -1,0 +1,44 @@
+.mc-paper .mc-fill-bar button.mc-motion {
+  width: 100%;
+  border-radius: 7px;
+}
+.mc-fill-panel .mc-entry-mode i {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: #c9c9c9;
+  border: 1px solid #ffffff3b;
+}
+.mc-fill-panel .mc-entry-mode i[data-hatch='true'] {
+  background: repeating-linear-gradient(-45deg, #dfdfdf 0 1px, transparent 1px 4px);
+}
+.mc-fill-percent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+.mc-fill-percent > input[type='range'] {
+  flex: 1;
+  accent-color: #0d99ff;
+  cursor: ew-resize;
+  height: 18px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, white, #111);
+}
+.mc-fill-percent > label {
+  flex: 0 0 75px;
+}
+.mc-fill-percent > label input {
+  text-align: right;
+}
+.mc-fill-panel .mc-position-pair label {
+  height: 32px;
+}
+.mc-paper [data-part='seed']:focus-visible {
+  outline: none;
+}
+.mc-paper [data-part='seed']:focus-visible > circle {
+  stroke: #0d99ff;
+  stroke-width: 2;
+}

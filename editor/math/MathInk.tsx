@@ -1,8 +1,9 @@
+import { fillOffsets } from '../../src/math/fill-handles'
 import { pointStack } from '../../src/math/motion/stack'
 import { visibleCorners } from '../../src/math/motion/corners'
 import { radialControl } from '../../src/math/lighting'
 import { MathStyleGrips } from './MathStyleGrips'
-import { memo, useId, Fragment } from 'react'
+import { memo, useId, useMemo, Fragment } from 'react'
 import { type Source } from '../../src/math/source'
 import { linkedPoints, kindTitle } from '../../src/math/edit'
 import { motionHint, PointTrace, PointGlyph } from './PointTrace'
@@ -107,7 +108,13 @@ export function Sketch({
   )
 }
 
-function specialHandles(s: Source, result: Output, active: Set<string>, direct: boolean) {
+function specialHandles(
+  s: Source,
+  result: Output,
+  active: Set<string>,
+  direct: boolean,
+  shifts: Map<string, Vec>,
+) {
   const { inspection: ins, scene } = result,
     { frame, points: pts } = ins
   const marks: (Handle & Vec & { title: string; link?: Vec })[] = []
@@ -118,8 +125,19 @@ function specialHandles(s: Source, result: Output, active: Set<string>, direct: 
     const push = (part: Handle['part'], p: Vec, title: string, link?: Vec) => {
       if (Number.isFinite(p.x + p.y)) marks.push({ ...p, id, part, title, link })
     }
-    if (q.kind === 'FillRegion' && Number.isFinite(+f.seedX + +f.seedY))
-      push('seed', c.canvas({ x: +f.seedX, y: +f.seedY }), '채울 영역 이동')
+    const seed = ins.seeds?.[id]
+    if (q.kind === 'FillRegion' && seed) {
+      const v = shifts.get(id)
+      const linked = !Number.isFinite(+f.seedX + +f.seedY)
+      push(
+        'seed',
+        v ? { x: seed.x + v.x, y: seed.y + v.y } : seed,
+        linked
+          ? '음영 기준점 · 수식 유지 · 우클릭으로 채움 조절'
+          : '음영 기준점 · 끌어 이동 · 우클릭으로 채움 조절',
+        v ? seed : undefined,
+      )
+    }
     if (q.kind === 'Scene3D' && Number.isFinite(+f.azimuth + +f.elevation))
       push('azimuth', { x: scene.width * 0.91, y: scene.height * 0.11 }, '시점 회전 · 좌우 방위각, 위아래 고도')
     if (q.kind === 'Plane' && f.at?.startsWith('[')) {
@@ -161,6 +179,7 @@ function specialHandles(s: Source, result: Output, active: Set<string>, direct: 
 export function MathGizmos({
   source: s,
   output: o,
+  basis,
   z,
   selected,
   hover,
@@ -174,6 +193,7 @@ export function MathGizmos({
 }: {
   source: Source
   output: Output
+  basis: Output
   z: number
   selected: string[]
   hover?: string
@@ -186,6 +206,7 @@ export function MathGizmos({
   tool: Tool
 }) {
   const { points, paths, labels } = o.inspection
+  const shifts = useMemo(() => fillOffsets(basis.inspection, basis.scene, z), [basis, z])
   const corners = direct && !drill ? visibleCorners(s, points, z) : undefined
   const active = new Set(selected),
     related = new Set(linkedPoints(s, selected))
@@ -267,12 +288,13 @@ export function MathGizmos({
         ))}
       {!picking &&
         tool === 'select' &&
-        specialHandles(s, o, active, direct).map(({ x, y, part, id, title, link }) => {
+        specialHandles(s, o, active, direct, shifts).map(({ x, y, part, id, title, link }) => {
           const ink = part === 'seed' || part === 'azimuth' || part === 'height' ? violet : blue
           return (
             <g key={id + ':' + part}>
-              {link && on(id) && (
+              {link && (on(id) || part === 'seed') && (
                 <line
+                  opacity={on(id) ? 1 : 0.55}
                   x1={x}
                   y1={y}
                   x2={link.x}
@@ -285,6 +307,7 @@ export function MathGizmos({
               <g
                 data-mid={id}
                 data-part={part}
+                className={active.has(id) ? 'is-active' : undefined}
                 transform={'translate(' + x + ' ' + y + ') scale(' + 1 / z + ')'}
                 style={{
                   cursor:
@@ -297,7 +320,10 @@ export function MathGizmos({
                           : 'ew-resize',
                 }}
                 pointerEvents="all"
-                aria-label={title.split(' · ')[0]}
+                tabIndex={part === 'seed' ? 0 : undefined}
+                role={part === 'seed' ? 'button' : undefined}
+                aria-pressed={part === 'seed' ? active.has(id) : undefined}
+                aria-label={part === 'seed' ? '음영 기준점 ' + id : title.split(' · ')[0]}
                 aria-description={title}
               >
                 <circle r={12} fill="transparent" />
