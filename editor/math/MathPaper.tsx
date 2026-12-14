@@ -1,5 +1,7 @@
 import { useRef, useEffect, useState, useMemo, type PointerEvent as Pointer, type MouseEvent } from 'react'
 import { type Vec, type MathDiagramMark as Sheet, type Frame } from '../../src/math/types'
+import { AxisGrips } from './MathAxes'
+import { axesInfo, editAxisLabel, stretchAxis, type Endpoint } from '../../src/math/axes'
 import { labelPt, lineWidth, pointSize } from '../../src/math/dials'
 import { readSource, pointKinds, pathKinds, setFields, setAnnotation, unquote, quote } from '../../src/math/source'
 import { coordinates, length } from '../../src/math/coordinates'
@@ -188,6 +190,12 @@ export function MathPaper(props: Props) {
       pick(worldPoint(e, p, h))
       return
     }
+    if (h && (h.part === 'axisEnd' || h.part === 'axisLabel')) {
+      select([])
+      action.current = { from: p, handle: h, ids: [], prev: selected, multi: false, origin: output }
+      e.currentTarget.setPointerCapture(e.pointerId)
+      return
+    }
     const multi = mod(e) || e.shiftKey
     const ids = h ? (selected.includes(h.id) ? selected : toggleIds(selected, h.id, multi)) : multi ? selected : []
     if (h && !selected.includes(h.id)) select(ids)
@@ -208,7 +216,11 @@ export function MathPaper(props: Props) {
     if (!a.moved && length(p, a.from) * z < 3) {
       if (finish) {
         const id = a.handle?.id
-        if (id && !['labelSize', 'pointSize', 'lineWidth'].includes(a.handle!.part))
+        if (
+          id &&
+          a.handle &&
+          !['labelSize', 'pointSize', 'lineWidth', 'axisEnd', 'axisLabel'].includes(a.handle.part)
+        )
           select(toggleIds(a.prev, id, a.multi))
         stop()
       }
@@ -242,6 +254,38 @@ export function MathPaper(props: Props) {
         props.warn('기준점이 없는 도면입니다. 먼저 작도 영역을 지정하세요.')
         stop()
       }
+      return
+    }
+    if (h.part === 'axisEnd' || h.part === 'axisLabel') {
+      const axes = axesInfo(src, output.labels)
+      if (!frame || !axes) {
+        stop()
+        return
+      }
+      const delta = { x: p.x - a.from.x, y: p.y - a.from.y }
+      let edit: Edit
+      if (h.part === 'axisEnd') {
+        const key = h.id as Endpoint
+        const v = axes.bounds[key] + (key[0] === 'x' ? delta.x : -delta.y) / c.scale
+        const dsl = stretchAxis(mark.dsl, key, v, e.shiftKey ? 0.5 : tick(e))
+        edit = { dsl, ids: [] }
+        measure(key[0] + ' = ' + Number(axesInfo(readSource(dsl), [])!.bounds[key].toFixed(4)))
+      } else {
+        const caption = axes.labels.find((q) => q.key === h.id)
+        if (!caption) {
+          stop()
+          return
+        }
+        edit = editAxisLabel(mark.dsl, caption, frame, scene, caption.value, delta)
+      }
+      point(p)
+      if (finish) {
+        action.current = undefined
+        version.current++
+        queue.next = undefined
+        if (edit.dsl !== mark.dsl) void apply(edit)
+        else stop()
+      } else preview(edit.dsl)
       return
     }
     const samples = q && ins.parameters?.[q.positional[0]]
@@ -298,6 +342,11 @@ export function MathPaper(props: Props) {
     if (tool !== 'select' || !h || skip) return
     e.stopPropagation()
     e.preventDefault()
+    if (h.part === 'axisLabel') {
+      rename('@axis:' + h.id)
+      return
+    }
+    if (h.part === 'axisEnd') return
     const q = src.byId.get(h.id)
     if (q && (h.part === 'lineWidth' || h.part === 'pointSize')) {
       const n = src.notes.get(q.id)?.fields
@@ -329,6 +378,9 @@ export function MathPaper(props: Props) {
   }
   const visible = draft ?? output
   const name = renaming ? src.byId.get(renaming) : undefined
+  const axis = renaming?.startsWith('@axis:')
+    ? axesInfo(src, output.labels)?.labels.find((q) => '@axis:' + q.key === renaming)
+    : undefined
   const target = (name && ins.labels[name.id] && centerOf(ins.labels[name.id])) ||
     (name && ins.points[name.id]) || { x: scene.width / 2, y: scene.height / 2 }
   const spacing = (c?.scale ?? 1) * (step || 1)
@@ -382,6 +434,14 @@ export function MathPaper(props: Props) {
           <rect width={scene.width} height={scene.height} fill="white" fillOpacity={0.94} pointerEvents="none" />
         )}
         {(!direct || draft) && <MathInk scene={visible.scene} />}
+        {tool === 'select' && src.meta.has('axes') && (
+          <AxisGrips
+            source={draft ? readSource(visible.dsl) : src}
+            output={visible}
+            z={z}
+            show={drill || (!direct && !selected.length)}
+          />
+        )}
         <MathGizmos
           source={src}
           output={visible}
@@ -405,6 +465,19 @@ export function MathPaper(props: Props) {
             ? '이 위치에서는 작도할 수 없어요'
             : readout || [c.world(cursor).x, c.world(cursor).y].map((a) => +a.toFixed(2)).join(', ')}
         </small>
+      )}
+      {axis && frame && (
+        <LabelInput
+          key={renaming}
+          left={centerOf(axis.box).x * z}
+          top={centerOf(axis.box).y * z}
+          width={scene.width * z}
+          value={axis.value}
+          done={(v) => {
+            rename()
+            if (v !== undefined && v !== axis.value) void apply(editAxisLabel(mark.dsl, axis, frame, scene, v))
+          }}
+        />
       )}
       {name && (
         <LabelInput

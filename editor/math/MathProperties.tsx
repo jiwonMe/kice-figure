@@ -123,11 +123,19 @@ export function FunctionForm({ draft: d, close, q }: { draft: MathDraft; close: 
         e.preventDefault()
         if (!expr.trim()) return
         void d
-          .edit(() => {
-            const dsl = d.mark.dsl
-            if (symbolic) return { dsl: setFields(dsl, q.id, {}, [quote(expr)]), ids: [q.id] }
-            return makeFunction(q || d.source.meta.has('axes') ? dsl : setAxes(dsl, true), expr, [+lo, +hi], q?.id)
-          })
+          .edit(
+            () => {
+              const dsl = d.mark.dsl
+              if (symbolic) return { dsl: setFields(dsl, q.id, {}, [quote(expr)]), ids: [q.id] }
+              return makeFunction(
+                q || d.source.meta.has('axes') ? dsl : setAxes(dsl, true),
+                expr,
+                [+lo, +hi],
+                q?.id,
+              )
+            },
+            { origin: true },
+          )
           .then((r) => {
             if (r) close()
           })

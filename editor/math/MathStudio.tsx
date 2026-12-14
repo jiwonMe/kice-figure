@@ -74,7 +74,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
   function axes() {
     s.discard(() => {
       s.reset()
-      void d.edit(() => ({ dsl: setAxes(mark.dsl, !hasAxes), ids }))
+      void d.edit(() => ({ dsl: setAxes(mark.dsl, !hasAxes), ids }), { origin: true })
     })
   }
   async function commit(ai = false) {

@@ -214,11 +214,16 @@ export function setFrame(dsl: string, frame: Frame) {
   return setDirective(dsl, "frame", formatFields({x: tidy(x), y: tidy(y), width: tidy(width), height: tidy(height)}));
 }
 export function setAxes(dsl: string, enabled: boolean, update: Fields = {}) {
-  if (!enabled) return setDirective(dsl, "axes");
   const s = readSource(dsl),
     f = s.frame ?? {x: -5, y: -3.5, width: 10, height: 7};
-  const current = splitArguments(s.meta.get("axes")?.value ?? "").fields;
-  const fields = {
+  // Keep the previous bounds and captions when toggling the axes off.
+  // A comment also works on an otherwise empty sheet, which ClassGeo can't
+  // export when the sole object is an invisible axis.
+  const saved = s.lines.findIndex((line) => line.startsWith("# kice axes: "));
+  const axes = s.meta.get("axes");
+  if (!enabled && !axes) return dsl;
+  const current = splitArguments(axes?.value ?? (saved >= 0 ? s.lines[saved].slice(13) : "")).fields;
+  const fields: Fields = {
     xMin: tidy(f.x + f.width * 0.07),
     xMax: tidy(f.x + f.width * 0.9),
     yMin: tidy(f.y + f.height * 0.08),
@@ -226,7 +231,20 @@ export function setAxes(dsl: string, enabled: boolean, update: Fields = {}) {
     ...current,
     ...update,
   };
-  return setDirective(dsl, "axes", formatFields(fields));
+  if (!enabled && axes) s.lines[axes.index] = "# kice axes: " + axes.value;
+  else if (saved >= 0 && !axes) s.lines[saved] = "@axes: " + formatFields(fields);
+  const visible = enabled && String(fields.showLabels) !== "false";
+  for (const name of ["xLabel", "yLabel", "originLabel"]) {
+    const q = s.byId.get("axis_" + name);
+    if (
+      q?.kind === "Text" &&
+      fields[name] === '""' &&
+      (!enabled || saved >= 0 || Object.hasOwn(update, "showLabels"))
+    ) {
+      s.lines[q.index] = formatRow(q, {visible});
+    }
+  }
+  return enabled ? setDirective(s.lines.join("\n"), "axes", formatFields(fields)) : s.lines.join("\n");
 }
 export function normalizeFormula(expr: string) {
   return expr

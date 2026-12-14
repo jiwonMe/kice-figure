@@ -109,7 +109,9 @@ export type Handle = {
     | "body"
     | "pointSize"
     | "labelSize"
-    | "lineWidth";
+    | "lineWidth"
+    | "axisEnd"
+    | "axisLabel";
 };
 export function liveIds(s: Source, ids: string[]) {
   const expand = ids.flatMap((id) => {

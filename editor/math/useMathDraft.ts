@@ -1,11 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { MathDiagramMark as Sheet } from '../../src/math/types'
+import { clearOrigin } from '../../src/math/origin'
 import { readSource } from '../../src/math/source'
 import type { Edit } from '../../src/math/edit'
 import { DiagramError, loadMath, peekMath, type Output } from './math-runtime'
 
 type Step = { dsl: string; ids: string[] }
-type Pending = { arrange?: boolean; refresh?: boolean; restore?: 'undo' | 'redo'; merge?: string }
+type Pending = {
+  origin?: boolean
+  arrange?: boolean
+  refresh?: boolean
+  restore?: 'undo' | 'redo'
+  merge?: string
+}
 export const message = (e: unknown) => (e instanceof Error ? e.message : String(e))
 export function useMathDraft(initial: Sheet, focus?: string) {
   const [snapshot, set] = useState<Step>({ dsl: initial.dsl, ids: focus ? [focus] : [] })
@@ -38,7 +45,12 @@ export function useMathDraft(initial: Sheet, focus?: string) {
     warn(undefined)
     try {
       const proposed = typeof next === 'function' ? next() : next
-      const ready = await loadMath({ ...initial, dsl: proposed.dsl }, options.refresh, options.arrange)
+      let ready = await loadMath({ ...initial, dsl: proposed.dsl }, options.refresh, options.arrange)
+      if (id !== seq.current) return
+      if (options.arrange || options.origin) {
+        const clean = clearOrigin(ready)
+        if (clean) ready = await loadMath({ ...initial, dsl: clean })
+      }
       if (id !== seq.current) return
       if (options.restore === 'undo') {
         history.forward.push(snapshot)

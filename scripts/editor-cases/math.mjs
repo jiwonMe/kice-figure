@@ -2,6 +2,66 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async mathAxes({page, wait, drag, get, shot}) {
+    await page.goto("http://figure.test/?math=mathAxes");
+    const part = (id, k) => page.locator('.mc-direct [data-part="' + k + '"][data-mid="' + id + '"]');
+    const sheet = async () => (await get()).dsl;
+    await part("xLabel", "axisLabel").dblclick();
+    const input = page.locator(".mc-inline");
+    await input.fill("t");
+    await input.press("Enter");
+    await wait(250);
+    assert((await sheet()).includes('xLabel="t"'));
+    const end = part("xMax", "axisEnd");
+    const x = async () => (await end.boundingBox()).x;
+    const before = await x();
+    await drag(end, -50, 0);
+    assert(Math.abs((await x()) - before + 50) < 1);
+    const y = part("yLabel", "axisLabel");
+    await drag(y, 14, 17);
+    assert((await sheet()).includes('yLabel=""'));
+    await part("axis_yLabel", "label").waitFor();
+    await part("originLabel", "axisLabel").dblclick();
+    await input.fill("Q");
+    await input.press("Escape");
+    await wait();
+    assert(!(await sheet()).includes('originLabel="Q"'));
+    await shot("math-axis-controls");
+    await page.locator(".mc-inspector .mc-primary").click();
+    const modal = page.locator(".ms-dialog");
+    const label = modal.locator('[data-part="axisLabel"][data-mid="xLabel"]');
+    await label.dblclick();
+    await modal.locator(".mc-inline").fill("$t_1$");
+    await page.keyboard.press("Enter");
+    await modal.locator('[data-mid="axis_xLabel"][data-part="label"]').waitFor();
+    await modal.getByRole("button", {name: "적용", exact: true}).click();
+    await modal.waitFor({state: "hidden"});
+    assert((await sheet()).includes('text="$t_1$"'));
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert((await sheet()).includes('xLabel="t"'));
+  },
+  async mathPhone({page, wait, shot}) {
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto("http://figure.test/?figure=2028-SAMPLE-math_sample-Q17-F01");
+    const shell = page.locator(".ms-dialog");
+    const primary = page.locator(".mc-inspector .mc-primary");
+    if (!(await primary.isVisible())) await page.getByRole("button", {name: "속성 패널", exact: true}).click();
+    await primary.click();
+    await shell.waitFor();
+    const quick = shell.getByRole("toolbar", {name: "작도 바로 조절"});
+    await quick.waitFor();
+    await wait(420);
+    const b = await shell.boundingBox(),
+      bar = await quick.boundingBox(),
+      paper = await shell.locator(".mc-surface").boundingBox();
+    assert(bar.x >= b.x - 1 && bar.x + bar.width <= b.x + b.width + 1 && bar.y + bar.height < b.y + b.height);
+    assert(paper.y + paper.height < bar.y);
+    await shot("math-quick-phone");
+    await shell.getByRole("button", {name: "뒤 속성", exact: true}).click();
+    await wait(380);
+    assert(await shell.locator(".ms-dials-track").evaluate((el) => el.scrollLeft > 0));
+  },
   async mathHandles({page, wait, drag, shot, get}) {
     await page.goto("http://figure.test/?math=mathTriangle");
     const direct = page.locator(".mc-direct");
@@ -155,6 +215,7 @@ export default {
     await modal.locator("form button[type=submit]").click();
     await modal.locator("[data-mid=f][data-part=body]").waitFor();
     await wait();
+    await modal.locator('[data-mid="axis_originLabel"][data-part="label"]').waitFor();
     await shot("math-function");
     await btn("예제").click();
     await modal.getByLabel("작도 예제 검색").fill("2028 19번");
