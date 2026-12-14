@@ -12,7 +12,21 @@ export type Session = {
   panel?: 'source' | 'examples' | 'design'
   at?: Vec
 }
+// The canvas overlay is replaced on a committed render. Hold the chosen
+// controls with the active sheet, alongside its point selection.
+export function useDriveChoices(layer?: string) {
+  const [drivers, remember] = useState(() => new Map<string, string>())
+  useLayoutEffect(() => {
+    remember((previous) => (previous.size ? new Map() : previous))
+  }, [layer])
+  function prefer(id: string, name: string) {
+    remember((previous) => new Map(previous).set(id, name))
+  }
+  return { drivers, prefer }
+}
+export type DriveChoices = ReturnType<typeof useDriveChoices>
 type MathActions = {
+  choices: DriveChoices
   selected: string[]
   select: (ids: string[]) => void
   start: (where?: Vec, content?: string) => void
@@ -27,11 +41,13 @@ export function useMathActions() {
 type Page = { width: number; height: number }
 export function useMathDialog(page: Page, layer: string) {
   const [selected, select] = useState<string[]>([])
+  const choices = useDriveChoices(layer)
   useLayoutEffect(() => {
     select((ids) => (ids.length ? [] : ids))
   }, [layer])
   const [session, open] = useState<Session>()
   const actions: MathActions = {
+    choices,
     selected,
     select,
     start: (where, content = mathPresets.mathBlank.dsl) => {

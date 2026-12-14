@@ -479,3 +479,59 @@ test("a lone center on an unframed sheet leaves its slider and projections edita
   near(b.world("P").x, b.world("H").x);
   near(Math.hypot(b.world("P").x - 4, b.world("P").y + 3), 3);
 });
+
+test("multi-selection honours independent driver choices instead of restoring both default midpoints", () => {
+  const a = view(mathPresets.mathCentroid.dsl);
+  const change = solveMotion(a.m, {
+    ids: ["M", "N"],
+    frame: a.inspection.frame!,
+    delta: {x: 14, y: 6},
+    drives: {M: "B", N: "A"},
+  });
+  const b = view(change.dsl);
+  for (const id of ["M", "N"]) delta(a.points[id], b.points[id], 14, 6);
+  for (const id of ["A", "B"]) delta(a.points[id], b.points[id], 28, 12);
+  delta(a.points.C, b.points.C, 0, 0);
+});
+
+test("a projection with an inert slider keeps a reachable group drive even alongside an unrelated free point", () => {
+  const dsl = readFileSync("test/math/fixtures/projected-slider.kicedraw", "utf8").replace(
+    "---annotations---",
+    "C: FreePoint(3, 1)\n---annotations---",
+  );
+  const a = view(dsl),
+    b = view(a.solve(["T", "C"], {x: 10, y: -11}).dsl);
+  for (const id of ["T", "P", "A", "B"]) delta(a.points[id], b.points[id], 0, -11);
+  delta(a.points.C, b.points.C, 10, -11);
+  assert.match(b.dsl, /P: PointOnPath\(AB,t=0\.25\)/);
+});
+
+test("overlapping segment translations share one displacement, independent of selection order", () => {
+  const a = view(
+    source(`
+A: FreePoint(-3, 0)
+B: FreePoint(0, 2)
+C: FreePoint(3, 0)
+ab: Segment(A -> B)
+bc: Segment(B -> C)
+P: PointOnPath(ab, t=0.3)
+Q: PointOnPath(bc, t=0.75)
+`),
+  );
+  for (const ids of [
+    ["P", "B", "Q"],
+    ["Q", "P", "B"],
+    ["B", "Q", "P"],
+  ]) {
+    const change = solveMotion(a.m, {
+      ids,
+      frame: a.inspection.frame!,
+      delta: {x: -11, y: 14},
+      drives: {P: "A · B", Q: "B · C"},
+    });
+    const b = view(change.dsl);
+    for (const id of ["A", "B", "C", "P", "Q"]) delta(a.points[id], b.points[id], -11, 14);
+    assert.equal(readSource(b.dsl).byId.get("P")!.fields.t, "0.3");
+    assert.equal(readSource(b.dsl).byId.get("Q")!.fields.t, "0.75");
+  }
+});

@@ -168,7 +168,7 @@ export function MathGizmos({
   direct,
   drill,
   motions,
-  drive,
+  drivers,
   tool,
 }: {
   source: Source
@@ -180,7 +180,7 @@ export function MathGizmos({
   direct: boolean
   drill: boolean
   motions: Motions
-  drive?: string
+  drivers: ReadonlyMap<string, string>
   tool: Tool
 }) {
   const { points, paths, labels } = o.inspection
@@ -239,7 +239,7 @@ export function MathGizmos({
           interactive={!drill && selected.length === 1 && selected[0] === trace.id}
           ins={o.inspection}
           z={z}
-          drive={highlight === selected[0] ? drive : undefined}
+          drive={drivers.get(trace.id)}
         />
       )}
       {tool === 'select' &&
@@ -341,7 +341,7 @@ export function MathGizmos({
           )
             return null
         }
-        const [name, tip] = motionHint(motion, q, selected[0] === id ? drive : undefined)
+        const [name, tip] = motionHint(motion, q, drivers.get(id))
         const stacked = (picked || related.has(id)) && pointStack(points, p, z).length > 1
         return (
           <g

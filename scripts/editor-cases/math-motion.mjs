@@ -9,6 +9,45 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathChosenDrivers({page, get, wait, shot, drag}) {
+    await page.goto("http://figure.test/?math=mathCentroid");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const pick = async (id, name) => {
+      await h(id).click({button: "right"});
+      await page.getByRole("menuitem", {name, exact: true}).click();
+      await wait(170);
+    };
+    await pick("M", "B만");
+    await pick("N", "A만");
+    const initial = (await get()).dsl;
+    await h("M").click({modifiers: ["Shift"]});
+    const points = ["A", "B", "C", "M", "N"];
+    const [a, b, c, m, n] = await Promise.all(points.map((id) => position(h(id))));
+    await h("M").hover();
+    await direct.locator('[data-motion-guide="M"] [data-drives="B"]').waitFor();
+    assert.equal(await direct.locator('[data-motion-guide="M"] [data-drives="C"]').count(), 0);
+    await shot("math-paired-drivers");
+    await drag(h("M"), 9, 7);
+    await wait(480);
+    await moved(h("M"), m, 9, 7);
+    await moved(h("N"), n, 9, 7);
+    await moved(h("A"), a, 18, 14);
+    await moved(h("B"), b, 18, 14);
+    await moved(h("C"), c, 0, 0, 0.15);
+    const next = (await get()).dsl;
+    const rest = (t) => t.replace(/^[AB]: FreePoint.*$/gm, "");
+    assert.equal(rest(initial), rest(next));
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(420);
+    assert.equal((await get()).dsl, initial);
+    await h("M").click();
+    await direct.locator('[data-motion-guide="M"] [data-drives="B"]').waitFor();
+    await page.keyboard.press("ArrowRight");
+    await wait(370);
+    await moved(h("B"), b, 2, 0, 0.5);
+    await moved(h("C"), c, 0, 0, 0.15);
+  },
   async mathNearPair({page, get, wait, shot}) {
     await page.goto("http://figure.test/?figure=2023-SEP-math_calc-Q27-F01");
     const direct = page.locator(".mc-direct"),

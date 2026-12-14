@@ -29,6 +29,7 @@ export function MathLayer({
   return (
     <div className="mc-board-overlay" data-slot="math-layer" style={{ left: origin.x * z, top: origin.y * z }}>
       <MathPaper
+        choices={math.choices}
         direct
         mark={mark}
         output={output}

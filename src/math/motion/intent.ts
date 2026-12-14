@@ -22,6 +22,7 @@ export function pointIntent(
   shift: boolean,
   step: number,
   zoom: number,
+  preferences?: ReadonlyMap<string, string>,
 ): string | MotionRequest {
   const {points, frame, parameters} = origin.inspection;
   const q = src.byId.get(hit.id);
@@ -53,6 +54,10 @@ export function pointIntent(
       return {
         ids: multiple ? selected : [hit.id],
         drive: multiple ? undefined : drive,
+        ...(multiple &&
+          preferences?.size && {
+            drives: Object.fromEntries(selected.filter((k) => preferences.has(k)).map((k) => [k, preferences.get(k)!])),
+          }),
         frame,
         delta,
         ...(group && seed !== undefined && {seed: {key: keyOf(group.inputs[0]), value: seed}}),

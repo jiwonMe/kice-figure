@@ -34,7 +34,7 @@ import { setAxes, expandFrame } from '../../src/math/edit'
 import { marginHint } from './frame-recovery'
 import { tools, instruction, type Tool } from '../../src/math/construction'
 import { construct } from '../../src/math/construction'
-import type { Session } from './MathProvider'
+import { useMathActions, useDriveChoices, type Session } from './MathProvider'
 import { useMathDraft } from './useMathDraft'
 import { useStudio, usePaperView } from './useStudio'
 import { readMathFile, exportSource, exportPng, exportSvg } from './files'
@@ -57,6 +57,8 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
     v = usePaperView()
   const { result: o, source, mark, busy, selected: ids } = d
   const stage = v.ref
+  const { choices } = useMathActions()
+  const fresh = useDriveChoices()
   const [saving, wait] = useState(false)
   const [roomy, expand] = useState(false)
   const [grid, display] = useState(false)
@@ -354,6 +356,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                     {source.mm} × {Number(o.scene.heightMm.toFixed(1))} mm
                   </small>
                   <MathPaper
+                    choices={session.path ? choices : fresh}
                     mark={mark}
                     output={o}
                     z={z}

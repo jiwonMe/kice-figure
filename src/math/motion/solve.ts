@@ -2,6 +2,7 @@ import {readSource} from "../source.js";
 import {setFrame} from "../edit.js";
 import type {Frame, MathDiagramMark, Vec} from "../types.js";
 import {choice, inputWriter, keyOf, normalized, pointMotions} from "./inputs.js";
+import {coupledInputs} from "./coupled.js";
 import {circularTarget} from "./circular-target.js";
 import {measure} from "./measure.js";
 import {effectiveDrives} from "./study.js";
@@ -12,6 +13,8 @@ export type MotionRequest = {
   delta: Vec;
   frame: Frame;
   drive?: string;
+  /** Explicit choices in a multi-point gesture, scoped to each point ID. */
+  drives?: Record<string, string>;
   /** A nearby point on the selected guide. No effect outside its input. */
   seed?: {key: string; value: number};
   /** For numeric entry, an omitted coordinate is allowed to follow the construction. */
@@ -25,29 +28,31 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
   const s = original.frame ? original : readSource(setFrame(m.dsl, frame));
   const map = pointMotions(s);
   const list = ids.flatMap((id) => {
-    const motion = map.get(id);
-    const group = motion && choice(motion, drive);
+    let motion = map.get(id);
+    if (!motion) return [];
+    const preferred = ids.length === 1 ? drive : request.drives?.[id];
+    // The default of an unprobed projection may have zero mobility. A
+    // multi-point solve cannot detect that from the aggregate distance.
+    if (ids.length > 1 && motion.drives.length > 1 && (!motion.local || preferred))
+      motion = effectiveDrives(s, m, motion);
+    const group = choice(motion, preferred);
     return group ? [{id, group}] : [];
   });
-  const inputs = [...new Map(list.flatMap((q) => q.group.inputs).map((v) => [keyOf(v), v])).values()];
+  const {inputs, fields, expand} = coupledInputs(
+    s,
+    list.flatMap((q) => q.group.inputs),
+  );
   if (!inputs.length) throw Error("이 점에는 조절할 수 있는 입력값이 없습니다.");
   if (inputs.length > 24) throw Error("연동되는 값이 많습니다. 움직일 점을 나누어 선택하세요.");
-  let probe = measure(
-    s,
-    m.width,
-    list.map((q) => q.id),
-    inputs,
-  );
+  const targets = list.map((q) => q.id);
+  let evaluate = measure(s, m.width, targets, fields);
+  const probe = (values: number[]) => evaluate(expand(values));
   const initial = inputs.map((v) => v.value);
-  const at = probe(initial);
-  if (!at)
-    probe = measure(
-      s,
-      m.width,
-      list.map((q) => q.id),
-      inputs,
-      true,
-    );
+  let at = probe(initial);
+  if (!at) {
+    evaluate = measure(s, m.width, targets, fields, true);
+    at = probe(initial);
+  }
   const select = (v: number[]) => {
     if (request.coordinates === "x") return v.filter((_, i) => i % 2 === 0);
     if (request.coordinates === "y") return v.filter((_, i) => i % 2 === 1);
@@ -96,7 +101,7 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
     const key = q.owner === "@" ? (q.title ?? q.field) : q.owner + "." + q.field;
     return [key + " " + Number(normalized(q, values[i]).toFixed(4))];
   });
-  const dsl = distance < (request.coordinates ? 1e-7 : 0.001) ? m.dsl : inputWriter(s, inputs)(values);
+  const dsl = distance < (request.coordinates ? 1e-7 : 0.001) ? m.dsl : inputWriter(s, fields)(expand(values));
   return {
     dsl,
     distance,

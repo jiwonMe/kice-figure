@@ -1,4 +1,5 @@
 import { radialControl, circleFill, readLights } from '../../src/math/lighting'
+import type { DriveChoices } from './MathProvider'
 import { EditProposal } from './EditProposal'
 import { useRef, useEffect, useState, useMemo, type PointerEvent as Pointer, type MouseEvent } from 'react'
 import { type Vec, type MathDiagramMark as Sheet, type Frame } from '../../src/math/types'
@@ -28,6 +29,7 @@ import './math-paper.css'
 export type MathMenu = { x: number; y: number; hit: Hit; ids: string[] }
 type Props = {
   mark: Sheet
+  choices: DriveChoices
   output: Output
   z: number
   tool: Tool
@@ -80,20 +82,18 @@ export function MathPaper(props: Props) {
   const { inspection: ins, scene } = output
   const src = useMemo(() => readSource(output.dsl), [output])
   const [hover, aim] = useState<string>()
-  const [driver, setDriver] = useState<{ id: string; name: string }>()
+  const { drivers, prefer } = props.choices
   const motions = usePointMotions(
     mark,
     output,
     src,
     tool === 'select' ? (selected.length === 1 ? selected[0] : hover) : undefined,
     selected.length === 1 ? z : undefined,
-    driver && driver.id === selected[0] ? driver.name : undefined,
+    drivers.get(selected[0]),
   )
   const [expanded, expand] = useState(false)
   const selectedPoint = selected.length === 1 ? motions.get(selected[0]) : undefined
-  const drive = selectedPoint
-    ? choice(selectedPoint, driver?.id === selectedPoint.id ? driver.name : undefined)?.name
-    : undefined
+  const drive = selectedPoint ? choice(selectedPoint, drivers.get(selectedPoint.id))?.name : undefined
   useEffect(() => {
     if (!selectedPoint) expand(false)
   }, [selectedPoint])
@@ -247,12 +247,13 @@ export function MathPaper(props: Props) {
         output,
         { id, part: 'point' },
         ids,
-        id === selectedPoint?.id ? drive : undefined,
+        id === selectedPoint?.id ? drive : drivers.get(id),
         from,
         { x: from.x + delta.x, y: from.y + delta.y },
         false,
         0,
         z,
+        drivers,
       )
       if (next !== mark.dsl) void submitEdit(next, ids, id)
     },
@@ -438,12 +439,13 @@ export function MathPaper(props: Props) {
       a.origin,
       h,
       a.ids,
-      h.id === selectedPoint?.id ? drive : undefined,
+      h.id === selectedPoint?.id ? drive : drivers.get(h.id),
       a.from,
       p,
       e.shiftKey,
       tick(e),
       z,
+      drivers,
     )
     if (typeof dsl !== 'string') {
       point(p)
@@ -651,7 +653,7 @@ export function MathPaper(props: Props) {
           direct={!!direct}
           drill={drill}
           motions={motions}
-          drive={drive}
+          drivers={drivers}
           tool={tool}
         />
         {box && <rect {...box} fill="#0d99ff18" stroke="#0d99ff" strokeWidth={1 / z} pointerEvents="none" />}
@@ -677,9 +679,9 @@ export function MathPaper(props: Props) {
           open={expanded}
           expand={expand}
           direct={!!direct}
-          choose={(name) => setDriver({ id: selectedPoint.id, name })}
+          choose={(name) => prefer(selectedPoint.id, name)}
           connect={(item) => {
-            setDriver({ id: selectedPoint.id, name: '변수 ' + item.variable })
+            prefer(selectedPoint.id, '변수 ' + item.variable)
             void submitEdit(connectConstant(output.dsl, item), [selectedPoint.id])
           }}
           rename={() => rename(selectedPoint.id)}
