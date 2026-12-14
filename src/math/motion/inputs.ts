@@ -186,11 +186,15 @@ function groupInputs(raw: Input[]): Drive[] {
 }
 
 function lineTranslation(s: Source, path: Declaration, inputs: Input[]): Drive | undefined {
-  if (!["Line", "Segment", "Ray"].includes(path.kind) || inputs.length !== 4) return;
+  if (!["Line", "Segment", "Ray"].includes(path.kind)) return;
   const [a, b] = parentsOf(s, path);
-  if (!a || !b || ![a, b].every((id) => localPoint(s.byId.get(id)!) === "free")) return;
-  const controls = inputs.filter((v) => v.owner === a).map((v) => ({...v, peer: b}));
-  if (controls.length === 2) return {name: a + " · " + b, inputs: controls};
+  if (!a || !b || ![a, b].every((id) => s.byId.get(id)?.kind === "FreePoint")) return;
+  // Linking the two X coordinates leaves their numeric Y pair available
+  // to an existing translation grip, and conversely.
+  const controls = inputs
+    .filter((v) => v.owner === a && inputs.some((w) => w.owner === b && v.field === w.field))
+    .map((v) => ({...v, peer: b}));
+  if (controls.length) return {name: a + " · " + b, inputs: controls};
 }
 
 /** Stop traversal at the closest independent controls. The default

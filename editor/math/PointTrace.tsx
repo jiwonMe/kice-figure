@@ -1,6 +1,7 @@
 import { kindTitle } from '../../src/math/edit'
 import { length } from '../../src/math/coordinates'
-import { isFree, type Declaration } from '../../src/math/source'
+import { coordinateLinks } from '../../src/math/coordinate-links'
+import { isFree, type Declaration, type Source } from '../../src/math/source'
 import type { TraceArm } from '../../src/math/motion/locus'
 import { choice, type Motion } from '../../src/math/motion/inputs'
 import { centerId, external, pointAxis, shiftBy, toward } from '../../src/math/motion/local'
@@ -12,6 +13,9 @@ export function motionHint(motion: Motion, q: Declaration, name?: string) {
   const mode = choice(motion, name)
   const drive = mode?.caption ?? mode?.name
   const menu = motion.drives.length > 1 ? ' · 우클릭으로 이동 기준 선택' : ' · 우클릭으로 좌표 입력'
+  if (mode?.inactive) return ['현재 위치 고정', '다른 이동 기준을 선택하세요' + menu]
+  if (mode?.custom && motion.local === 'free' && mode.inputs.length === 1)
+    return [mode.inputs[0].field === 'x' ? '가로 이동' : '세로 이동', '선택한 축만 이동' + menu]
   switch (mode?.support ? undefined : motion.local) {
     case 'free':
       return ['점 이동', 'Shift 방향 고정 · Ctrl/⌘ 맞춤 해제 · 과녁 버튼으로 좌표 입력']
@@ -105,6 +109,7 @@ function straightArms(
 }
 
 type Props = {
+  source: Source
   q: Declaration
   motion: Motion
   ins: MathInspection
@@ -115,12 +120,13 @@ type Props = {
 
 /** Visualize the locus, not the bounding rectangle of the mark. Render
  * behind hit targets. Never include controls in the print scene. */
-export function PointTrace({ q, motion, ins, z, drive, interactive }: Props) {
+export function PointTrace({ source, q, motion, ins, z, drive, interactive }: Props) {
   const p = ins.points[q.id]
-  if (!p || isFree(q) || motion.fixed) return null
+  if (!p || motion.fixed) return null
   const hit = interactive ? q.id : undefined
   const { points, paths } = ins
   const group = choice(motion, drive)
+  if (group?.inactive || (isFree(q) && !group?.support)) return null
   const direction = group?.axis === undefined && !group?.support ? pointAxis(q, points) : group?.axis
   const track =
     q.kind === 'PointOnPath'
@@ -138,6 +144,17 @@ export function PointTrace({ q, motion, ins, z, drive, interactive }: Props) {
       ? (locus?.arms ?? straightArms(q, ins, p, direction, z, group?.support))
       : undefined
   const parentIds = new Set(group?.inputs.flatMap((v) => (v.peer ? [v.owner, v.peer] : [v.owner])))
+  const linked = new Map<string, Set<string>>()
+  for (const link of coordinateLinks(source)) {
+    if (!group?.inputs.some((v) => v.owner === '@' && v.field === link.name)) continue
+    for (const key of link.offsets.keys()) {
+      if (key === q.id || !points[key]) continue
+      parentIds.add(key)
+      const axes = linked.get(key) ?? new Set<string>()
+      axes.add(link.axis)
+      linked.set(key, axes)
+    }
+  }
   if (parentIds.has('@')) for (const id of motion.sources) if (points[id]) parentIds.add(id)
   return (
     <g
@@ -177,6 +194,24 @@ export function PointTrace({ q, motion, ins, z, drive, interactive }: Props) {
             <g key={id} stroke={violet} data-drives={id}>
               <line x1={other.x} y1={other.y} x2={p.x} y2={p.y} strokeDasharray={3 / z + ' ' + 3 / z} />
               <circle cx={other.x} cy={other.y} r={7.5 / z} fill={violet} fillOpacity={0.1} />
+              {linked.has(id) && (
+                <g
+                  transform={'translate(' + other.x + ' ' + other.y + ') scale(' + 1 / z + ')'}
+                  data-coordinate-link={id}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {[...linked.get(id)!].map((axis) => (
+                    <path
+                      key={axis}
+                      data-linked-axis={axis}
+                      transform={axis === 'y' ? 'rotate(90)' : undefined}
+                      d="M-10 -2.2 -12.2 0 -10 2.2 M10 -2.2 12.2 0 10 2.2"
+                      strokeWidth={1.5}
+                    />
+                  ))}
+                </g>
+              )}
             </g>
           )
         })}

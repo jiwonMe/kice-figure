@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { PointPanelHeader } from './PointPanelHeader'
 import { Popover } from 'radix-ui'
-import { ArrowRightLeft, Check, ChevronDown, DraftingCompass, X } from 'lucide-react'
+import { CoordinateLinker } from './CoordinateLinker'
+import { ArrowRightLeft, Check, ChevronDown, DraftingCompass, Link2, X } from 'lucide-react'
 import { type Tool, tools } from '../../src/math/construction'
 import type { Edit } from '../../src/math/edit'
 import type { Source } from '../../src/math/source'
@@ -26,6 +27,8 @@ type Props = ConstructionProps & {
   offset: number
   align: 'start' | 'end' | 'center'
   compact: boolean
+  startLink?: () => void
+  linking: boolean
   open: boolean
   expand: (value: boolean) => void
 }
@@ -33,6 +36,7 @@ type Props = ConstructionProps & {
 export function PointConstruction(props: Props) {
   const { open, expand, side, compact, selected } = props
   const name = '점 ' + selected.length + '개로 작도'
+  const caption = '점 ' + selected.length + '개 좌표 연결'
   return (
     <Popover.Root open={open} onOpenChange={expand}>
       <Popover.Trigger asChild>
@@ -52,10 +56,24 @@ export function PointConstruction(props: Props) {
           )}
         </button>
       </Popover.Trigger>
+      {props.startLink && (
+        <button
+          type="button"
+          title={caption}
+          aria-label={caption}
+          className="mc-position-button mc-link-points"
+          aria-haspopup="dialog"
+          aria-expanded={open && props.linking}
+          data-slot="point-link"
+          onClick={props.startLink}
+        >
+          <Link2 aria-hidden />
+        </button>
+      )}
       <Popover.Portal>
         <Popover.Content
           className="mc-position-panel mc-construct-panel"
-          aria-label={name}
+          aria-label={props.linking ? caption : name}
           side={side}
           sideOffset={props.offset}
           collisionPadding={10}
@@ -70,14 +88,18 @@ export function PointConstruction(props: Props) {
             expand(false)
           }}
         >
-          <ConstructionForm key={selected.join('/')} {...props} />
+          {props.linking ? (
+            <CoordinateLinker key={selected.join('/')} {...props} close={() => expand(false)} />
+          ) : (
+            <ConstructionForm key={selected.join('/')} {...props} />
+          )}
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
   )
 }
 
-function ConstructionForm({ selected, source, mark, output, labels, apply, preview, expand }: Props) {
+function ConstructionForm({ selected, source, mark, output, labels, apply, preview, expand, startLink }: Props) {
   const [ids, reorder] = useState(selected)
   const options = pointTools(ids.length)
   const [tool, choose] = useState<Tool>(options[0])
@@ -123,6 +145,12 @@ function ConstructionForm({ selected, source, mark, output, labels, apply, previ
     >
       <PointPanelHeader>
         <strong>선택한 점으로 작도</strong>
+        {startLink && (
+          <button type="button" className="mc-link-switch" onClick={startLink}>
+            <Link2 aria-hidden />
+            좌표 연결
+          </button>
+        )}
         <button type="button" title="닫기 (Esc)" aria-label="작도 취소" onClick={close}>
           <X />
         </button>

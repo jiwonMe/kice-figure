@@ -2,6 +2,97 @@ import assert from "node:assert/strict";
 import {handles, position, moved} from "./points.mjs";
 
 export default {
+  async mathBindAxes({page, wait, get, drag, shot}) {
+    await page.goto("http://figure.test/?math=mathCentroid");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("B").waitFor();
+    const before = (await get()).dsl;
+    await h("B").click();
+    await h("C").click({modifiers: ["Shift"]});
+    const btn = direct.getByRole("button", {name: "점 2개 좌표 연결", exact: true});
+    const panel = page.getByRole("dialog", {name: "점 2개 좌표 연결"});
+    const press = (name) => panel.getByRole("button", {name, exact: true}).click();
+    await btn.click();
+    await press("같은 X로 정렬");
+    await panel.getByText(/두 점이 겹칩니다/).waitFor();
+    assert(await panel.getByRole("button", {name: "연결하기"}).isDisabled());
+    await press("간격 유지");
+    await panel.getByText(/가로로 함께/).waitFor();
+    await wait(190);
+    await shot("math-link-horizontal");
+    await page.keyboard.press("Escape");
+    await panel.waitFor({state: "hidden"});
+    assert.equal((await get()).dsl, before);
+    await btn.click();
+    await press("연결하기");
+    await panel.waitFor({state: "hidden"});
+    await wait(440);
+    const linked = (await get()).dsl;
+    assert.match(linked, /# link X: shiftX/);
+    assert.match(linked, /B: FreePoint\(\$\{shiftX-3.6\}, 0\)/);
+    await h("B").click();
+    await direct.locator('[data-coordinate-link="C"] [data-linked-axis="x"]').waitFor();
+    await shot("math-link-guide");
+    const [a, b, c, m] = await Promise.all(["A", "B", "C", "M"].map((id) => position(h(id))));
+    await drag(h("B"), 23, -15);
+    await wait(520);
+    await moved(h("B"), b, 23, -15);
+    await moved(h("C"), c, 23, 0);
+    await moved(h("M"), m, 23, -7.5);
+    await moved(h("A"), a, 0, 0);
+    const updated = (await get()).dsl;
+    assert.notEqual(updated, linked);
+    await h("B").click({button: "right"});
+    const release = page.getByRole("menuitem", {name: "B · C X 연결 해제", exact: true});
+    await release.waitFor();
+    await wait(180);
+    await shot("math-linked-pair");
+    await release.click();
+    await wait(420);
+    const result = (await get()).dsl;
+    assert.doesNotMatch(result, /shiftX/);
+    await moved(h("C"), c, 23, 0);
+    await drag(h("B"), 13, 3);
+    await wait(410);
+    await moved(h("C"), c, 23, 0);
+    for (const target of [result, updated, linked, before]) {
+      await page.keyboard.press("ControlOrMeta+z");
+      await wait(270);
+      assert.equal((await get()).dsl, target);
+    }
+  },
+  async mathBindPhone({page, wait, shot}) {
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto("http://figure.test/?math=mathCentroid");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("A").tap();
+    await direct.locator('[data-slot="point-motion"]').tap();
+    await page.getByRole("menuitem", {name: "여러 점 선택", exact: true}).tap();
+    await h("B").tap();
+    await direct.locator('[data-slot="pick-points"]').getByRole("button", {name: "완료"}).tap();
+    const start = await position(h("B"));
+    await direct.getByRole("button", {name: "점 2개로 작도", exact: true}).tap();
+    await page.getByRole("dialog", {name: "점 2개로 작도"}).getByRole("button", {name: "좌표 연결", exact: true}).tap();
+    const panel = page.getByRole("dialog", {name: "점 2개 좌표 연결"});
+    const press = (name) => panel.getByRole("button", {name, exact: true}).tap();
+    await press("같은 X로 정렬");
+    await press("B");
+    await panel.getByText(/가로로 함께/).waitFor();
+    await wait(270);
+    await shot("math-link-phone");
+    const rect = await panel.boundingBox();
+    assert(
+      rect.x >= 0 && rect.y >= 0 && rect.x + rect.width <= 390 && rect.y + rect.height <= 844,
+      JSON.stringify(rect),
+    );
+    await press("연결하기");
+    await panel.waitFor({state: "hidden"});
+    await wait(440);
+    await moved(h("B"), start, 0, 0);
+    assert(Math.abs((await position(h("A")))[0] - start[0]) < 0.6);
+  },
   async mathBuildBlank({page, wait, shot, get, drag}) {
     const studio = page.locator(".ms-dialog");
     const h = handles(studio);

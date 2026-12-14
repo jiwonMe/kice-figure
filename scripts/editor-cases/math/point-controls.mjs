@@ -117,6 +117,7 @@ export default {
     const after = (await get()).dsl;
     assert.match(after, /# drag A: \[A.y\]/);
     await h("A").click();
+    await page.locator('[data-motion-guide="A"] [data-motion-locus]').waitFor();
     await drag(h("A"), 29, 17);
     await wait(400);
     await moved(h("A"), p, 0, 17);

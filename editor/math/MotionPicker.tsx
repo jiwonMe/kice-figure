@@ -20,6 +20,8 @@ import type { Constant } from '../../src/math/motion/constants'
 import { kindTitle } from '../../src/math/edit'
 import { pointStack } from '../../src/math/motion/stack'
 import { choice, type Motion } from '../../src/math/motion/inputs'
+import { coordinateLinks } from '../../src/math/coordinate-links'
+import { ReleaseLinks } from './CoordinateLinker'
 import { DragSettings } from './DragSettings'
 import { dragInputs, hasDragSetting } from '../../src/math/motion/drag-settings'
 import { DriveOptions, dimension } from './DriveOptions'
@@ -55,7 +57,7 @@ type Props = {
   pick: (id: string, multi?: boolean) => void
   choose: (name: string) => void
   highlight: (id?: string) => void
-  reset: () => void
+  reset: (ids?: string[]) => void
   connect: (item: Constant) => void
   edit: () => void
   rename: () => void
@@ -102,10 +104,24 @@ export function MotionPicker({
     : local
       ? local.join(' ')
       : (current?.caption ?? current?.name ?? (constants.length ? '상수 연결' : '위치 고정'))
+  const links = useMemo(
+    () =>
+      coordinateLinks(source)
+        .filter((l) => l.offsets.has(m.id) && current?.inputs.some((p) => p.owner === '@' && p.field === l.name))
+        .map((link) => {
+          const others = [...link.offsets.keys()].filter((k) => k !== m.id)
+          const peers = others.length <= 2 ? others.join('·') : others.length + '개 점'
+          return peers + ' ' + link.axis.toUpperCase()
+        })
+        .join(' · '),
+    [source, m.id, current],
+  )
   const compact =
-    current && !local && value.length > 11 && current.inputs.length > 1
-      ? new Set(current.inputs.map((q) => (q.owner === '@' ? q.field : q.owner))).size + '개 값'
-      : value
+    links && !current?.inactive
+      ? links
+      : current && !local && value.length > 11 && current.inputs.length > 1
+        ? new Set(current.inputs.map((q) => (q.owner === '@' ? q.field : q.owner))).size + '개 값'
+        : value
   // Keep the trigger anchored to the original point while typing. The
   // displayed angle, ratio or t must follow the proposed construction.
   const readout = useMemo(() => {
@@ -178,7 +194,7 @@ export function MotionPicker({
               {stacked && m.local !== 'free' && m.id + ' · '}
               {readout ?? compact}
             </span>
-            {!local && current && '연동'}
+            {!local && current && !current.inactive && '연동'}
             <ChevronDown aria-hidden />
           </button>
         </DropdownMenuTrigger>
@@ -271,6 +287,14 @@ export function MotionPicker({
               드래그 설정
             </DropdownMenuItem>
           )}
+          <ReleaseLinks
+            selected={[m.id]}
+            source={source}
+            apply={(dsl, ids) => {
+              reset(ids)
+              apply(dsl)
+            }}
+          />
           <DropdownMenuItem onSelect={more}>
             <ListPlus />
             여러 점 선택

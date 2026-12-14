@@ -263,6 +263,7 @@ export function MathGizmos({
       })}
       {!picking && trace && tool === 'select' && (
         <PointTrace
+          source={s}
           q={s.byId.get(trace.id)!}
           motion={trace}
           interactive={!drill && selected.length === 1 && selected[0] === trace.id}

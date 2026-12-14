@@ -38,6 +38,17 @@ function selection(s: Source, id: string) {
   }
 }
 
+/** Retarget saved field choices when a coordinate is linked or released.
+ * Another point's unrelated settings should remain byte-for-byte intact. */
+export function remapDragSetting(line: string, map: (id: string, key: string) => string[]) {
+  const m = line.match(spec);
+  if (!m) return line;
+  const old = m[2].split(",").map((s) => s.trim());
+  const fields = [...new Set(old.flatMap((key) => map(m[1], key)))];
+  if (fields.join(",") === old.join(",")) return line;
+  return fields.length ? "# drag " + m[1] + ": [" + fields.join(", ") + "]" : "";
+}
+
 export function isDeletedDragSetting(line: string, deleted: ReadonlySet<string>) {
   const id = line.match(spec)?.[1];
   return !!id && deleted.has(id);

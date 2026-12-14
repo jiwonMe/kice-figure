@@ -18,8 +18,12 @@ import {
   type Source,
   type Fields,
 } from "./source.js";
+import {parentsOf} from "./dependencies.js";
+import {pruneCoordinateLinks} from "./coordinate-links.js";
 import {isDeletedDragSetting} from "./motion/drag-settings.js";
 import type {Frame, Vec} from "./types.js";
+
+export {parentsOf, linkedPoints} from "./dependencies.js";
 
 export type Edit = {dsl: string; ids: string[]; rename?: string};
 export const objectNames: Record<string, string> = {
@@ -109,67 +113,6 @@ export function updateLabel(dsl: string, id: string, raw: string) {
   });
 }
 
-// Visit only reference positions. A quoted function, a formula containing A,
-// a named argument and a trailing comment are never dependencies on point A.
-const nonRefs = new Set([
-  "x",
-  "y",
-  "z",
-  "offset",
-  "ux",
-  "uy",
-  "n",
-  "m",
-  "color",
-  "lineColor",
-  "pointShape",
-  "direction",
-  "kind",
-  "view",
-  "index",
-  "t",
-  "pattern",
-  "label",
-  "text",
-  "labelPosition",
-  "isLatex",
-  "visible",
-  "markKind",
-  "opacity",
-  "pointSize",
-  "lineWidth",
-  "pointColor",
-  "labelColor",
-  "isGuide",
-  "fillColor",
-  "fillOpacity",
-  "lineDash",
-]);
-export function parentsOf(s: Source, q: Declaration) {
-  const refs = new Set<string>();
-  function collect(text: string) {
-    for (const id of text.replace(/"(?:\\.|[^"\\])*"|\$\{[^}]*\}/g, " ").match(/\b[A-Za-z_]\w*\b(?!\s*[=(])/g) ?? []) {
-      if (s.byId.has(id) && id !== q.id) refs.add(id);
-    }
-  }
-  for (const a of q.positional) collect(a);
-  for (const [key, v] of Object.entries(q.fields)) {
-    if (key === "boundaries") collect(unquote(v));
-    else if (!nonRefs.has(key)) collect(v);
-  }
-  return [...refs];
-}
-export function linkedPoints(s: Source, ids: string[]) {
-  const linked = new Set<string>();
-  function visit(id: string) {
-    if (linked.has(id)) return;
-    linked.add(id);
-    const q = s.byId.get(id);
-    if (q) for (const n of parentsOf(s, q)) visit(n);
-  }
-  for (const id of ids) visit(id);
-  return [...linked].filter((k) => pointKinds.has(s.byId.get(k)?.kind ?? ""));
-}
 export function removeRows(dsl: string, ids: string[]) {
   const s = readSource(dsl);
   const gone = new Set(ids.filter((q) => s.byId.has(q)));
@@ -186,10 +129,12 @@ export function removeRows(dsl: string, ids: string[]) {
     .filter((q) => gone.has(q.id) && !ids.includes(q.id) && q.kind !== "Annotation")
     .map((q) => q.id);
   return {
-    dsl: s.lines
-      .filter((line, i) => !indexes.has(i) && !isDeletedDragSetting(line, gone))
-      .join("\n")
-      .trimEnd(),
+    dsl: pruneCoordinateLinks(
+      s.lines
+        .filter((line, i) => !indexes.has(i) && !isDeletedDragSetting(line, gone))
+        .join("\n")
+        .trimEnd(),
+    ),
     affected,
     ids: [],
   };

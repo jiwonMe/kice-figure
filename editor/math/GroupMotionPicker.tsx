@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ChevronDown, Link2, RotateCcw, ListPlus } from 'lucide-react'
+import { linkableAxes } from '../../src/math/coordinate-links'
+import { ReleaseLinks } from './CoordinateLinker'
 import { kindTitle } from '../../src/math/edit'
 import { choice, type Motions } from '../../src/math/motion/inputs'
 import type { Source } from '../../src/math/source'
@@ -51,7 +53,18 @@ export function GroupMotionPicker({
   const ins = output.inspection
   const [drawing, create] = useState(false)
   const adjustable = selected.some((id) => motions.get(id)!.drives.length > 1 || drivers.has(id))
-  const span = adjustable ? 178 : 158
+  const canLink = linkableAxes(source, selected).length > 0
+  const [linking, connect] = useState(false)
+  const span = (adjustable ? 178 : 158) + (canLink ? 32 : 0)
+  const showPanel = (value: boolean) => {
+    if (!value) connect(false)
+    if (adjustable) create(value)
+    else expand(value)
+  }
+  function startLink() {
+    connect(true)
+    showPanel(true)
+  }
   const anchor = useMemo(() => {
     const locations = selected.map((id) => ins.points[id])
     const xs = locations.map((p) => p.x),
@@ -157,6 +170,20 @@ export function GroupMotionPicker({
               )
             })}
             <DropdownMenuSeparator />
+            {canLink && (
+              <DropdownMenuItem onSelect={startLink}>
+                <Link2 aria-hidden />
+                좌표 연결
+              </DropdownMenuItem>
+            )}
+            <ReleaseLinks
+              source={source}
+              selected={selected}
+              apply={(dsl, ids) => {
+                reset(ids)
+                construction.apply({ dsl, ids: selected })
+              }}
+            />
             <DropdownMenuItem onSelect={more}>
               <ListPlus />
               여러 점 선택
@@ -177,7 +204,13 @@ export function GroupMotionPicker({
         compact={adjustable}
         selected={selected}
         open={adjustable ? drawing : open}
-        expand={adjustable ? create : expand}
+        expand={showPanel}
+        startLink={canLink ? startLink : undefined}
+        linking={canLink && linking}
+        apply={(edit) => {
+          if (linking) reset(selected)
+          construction.apply(edit)
+        }}
       />
       {!adjustable && (
         <button

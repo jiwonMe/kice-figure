@@ -1,0 +1,47 @@
+.mc-link-axes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.mc-link-axes button {
+  height: 34px;
+  padding: 0 5px;
+  background: #ffffff0c;
+  border: 1px solid #ffffff08;
+}
+.mc-link-form button[aria-pressed='true'] {
+  color: #9bd5ff;
+  background: #0d99ff2b;
+  box-shadow: inset 0 0 0 1px #3caaff88;
+}
+.mc-link-form .mc-point-order {
+  margin-top: 8px;
+  gap: 10px;
+  font-size: 11px;
+  color: #e2e2e2;
+}
+.mc-link-form .mc-position-info {
+  min-height: 32px;
+}
+.mc-paper .mc-motion-bar button.mc-link-points {
+  border-radius: 0;
+  color: #95d2ff;
+}
+.mc-paper .mc-motion-bar button.mc-link-points:last-child {
+  border-radius: 0 7px 7px 0;
+}
+.mc-construct-panel header button.mc-link-switch {
+  width: auto;
+  color: #8dcfff;
+  padding-inline: 4px;
+  font-size: 11px;
+}
+.mc-construct-panel header button.mc-link-switch + button {
+  margin-left: 0;
+}
+@media (pointer: coarse) {
+  .mc-link-form button:not(header button) {
+    height: 36px;
+  }
+}

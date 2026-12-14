@@ -745,7 +745,7 @@ export function MathPaper(props: Props) {
           direct={!!direct}
           choose={(name) => prefer(selectedPoint.id, name)}
           highlight={spotlight}
-          reset={() => props.choices.reset([selectedPoint.id])}
+          reset={(ids) => props.choices.reset(ids ?? [selectedPoint.id])}
           connect={(item) => {
             prefer(selectedPoint.id, '변수 ' + item.variable)
             void submitEdit(connectConstant(output.dsl, item), [selectedPoint.id])
