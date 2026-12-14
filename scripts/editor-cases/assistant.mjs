@@ -168,6 +168,52 @@ export default {
     await wait();
     assert.equal((await json()).marks[0].dsl,first.dsl.replace("FreePoint(-0.5, 4)","FreePoint(0.5, 4)"));
   },
+  async aiMathControls({page, shot, json, wait}) {
+    await page.goto("https://figure.test/?math=mathArea");
+    await page.locator(".mc-direct").waitFor();
+    const prior=(await json()).marks[0].dsl;
+    const result={controls:{Q:{slope:0.75}}};
+    const log=await service(page,()=>({summary:"직선의 기울기를 바꿨습니다.",patch:[replace("/marks/0/dsl",result)],done:true}));
+    const direct=page.locator(".mc-direct");
+    await direct.locator('[data-mid="Q"][data-part="point"]').click({button:"right"});
+    await page.getByRole("menuitem",{name:"직선의 기울기만",exact:true}).click();
+    await direct.locator('[data-motion-locus="sampled"]').first().waitFor();
+    await page.keyboard.press("Control+k");
+    await page.locator(".ai-context-chip img").waitFor();
+    assert.match(await page.locator(".ai-context-chip").innerText(),/Q · 직선의 기울기 0\.5/);
+    await button(page,"선택 영역 미리보기");
+    const details=page.locator(".ai-grip-details");
+    await details.waitFor();
+    assert.match(await details.innerText(),/Q \(3\.5, 1\.75\)/);
+    assert(!(await details.innerText()).includes("포물선"));
+    await wait(310);
+    await shot("ai-math-grip");
+    await page.keyboard.press("Escape");
+    await details.waitFor({state:"hidden"});
+    await configure(page,{reviews:1,examples:0});
+    await page.getByTitle("선택한 레이어만 수정하도록 제한").click();
+    await type(page,"선택한 교점을 직선의 기울기만 0.75로 바꿔 옮겨 줘");
+    await received(page);
+    assert.equal(log.length,1);
+    const request=log[0].words;
+    const match=request.match(/"mathControls":(\[\{"id":"Q".*?\}\])/);
+    assert(match,request.slice(-390));
+    const [q]=JSON.parse(match[1]);
+    assert.equal(q.kind,"Intersect");
+    assert.deepEqual(q.world,[3.5,1.75]);
+    assert.deepEqual(Object.keys(q.inputs),["slope"]);
+    assert.equal(q.inputs.slope.value,0.5);
+    assert(request.includes('"controls":{"Q":{"slope":'));
+    assert(request.includes("Only edit within these layers: /marks/0"));
+    await shot("ai-math-grip-proposal");
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    await wait(300);
+    assert.equal((await json()).marks[0].dsl,prior.replace("@let: slope = 0.5","@let: slope = 0.75"));
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(280);
+    assert.equal((await json()).marks[0].dsl,prior);
+  },
   async aiMathExam({page, json, shot}){
     const id="2028-SAMPLE-math_sample-Q17-F01";
     const log=await service(page,()=>({base:id,patch:[replace("/marks/0/dsl",{parameters:{a:1.9}})],done:true}));

@@ -440,6 +440,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   }
   const ai = useAssistant({
     mathIds: math.actions.selected,
+    mathDrives: math.actions.choices.drivers,
     active,
     present: desk.deck.open.some((v) => v.id === tab.id),
     frame: state,

@@ -1252,6 +1252,49 @@ main:has(.ai-proof) .canvas-space {
   max-height: 60dvh;
   object-fit: contain;
 }
+.ai-grip-details {
+  flex: none;
+  max-height: 19dvh;
+  overflow: auto;
+  color: #dddce0;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.ai-grip-details > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 0;
+}
+.ai-grip-details strong {
+  font-weight: 550;
+  margin-right: 4px;
+  overflow-wrap: anywhere;
+}
+.ai-grip-details span {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #924cff24;
+}
+.ai-grip-details b {
+  margin-left: 3px;
+  color: #dac1ff;
+  font-weight: 550;
+}
+.ai-grip-details small {
+  color: #b9b7bd;
+  font-size: 10px;
+  margin-left: 8px;
+}
+.ai-selection-photo:has(.ai-grip-details) {
+  overflow-y: auto;
+}
+.ai-selection-photo:has(.ai-grip-details) .ai-focus-view img {
+  min-height: 0;
+  max-height: 42dvh;
+  height: 100%;
+}
 .ai-context-names {
   display: flex;
   gap: 6px;

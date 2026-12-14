@@ -1,5 +1,7 @@
+import type { MathDiagramMark } from '../../src/math/types'
 import { peekMath } from '../math/math-runtime'
-import { markPath, child, type Document } from '../model'
+import { mathFocus } from './mathFocus'
+import { node, markPath, child, type Document } from '../model'
 import { containsLayer, hiddenLayer, layerLocks } from '../../src/workspace/layer-selection'
 import type { EditScope } from '../../src/assistant/patch'
 import { currentSelection, locateSelection, focusCrop, type CurrentSelection } from './selectionContext'
@@ -117,11 +119,19 @@ export async function sampleSelection(
   purpose: 'context' | 'artwork' = 'context',
 ): Promise<FocusContext> {
   signal.throwIfAborted()
+  const mark =
+    purpose === 'context' && selected.math.length && selected.editable.length === 1
+      ? node(frame.doc, selected.editable[0])
+      : undefined
+  const mathControls =
+    mark?.type === 'mathDiagram'
+      ? await mathFocus(mark as MathDiagramMark, selected.math, selected.drives, signal)
+      : undefined
   const { svg, holder } = paper(frame.drawing, frame.hidden)
   try {
     await document.fonts.ready
     signal.throwIfAborted()
-    const area = locateSelection(svg, frame, selected)
+    const area = locateSelection(svg, frame, selected, mathControls)
     const crop = focusCrop(svg, area, frame, purpose === 'artwork' ? selected.ids : undefined)
     if (!crop) return { info: area.info }
     const url = URL.createObjectURL(

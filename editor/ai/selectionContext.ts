@@ -1,5 +1,6 @@
 import { isolinePart } from '../../src/earth/isoline/edit'
 import type { IsolineMapMark } from '../../src/earth/isoline/types'
+import type { MathGrip } from '../../src/assistant/math-controls'
 import { peekMath } from '../math/math-runtime'
 import { readSource } from '../../src/math/source'
 import type { MathDiagramMark } from '../../src/math/types'
@@ -21,7 +22,7 @@ const readable = (s: string) =>
 function layerName(frame: Frame, id: string) {
   return readable(label(node(frame.doc, id), Number(id.split('.').at(-1))))
 }
-export function currentSelection(frame: Frame, mathIds: string[] = []) {
+export function currentSelection(frame: Frame, mathIds: string[] = [], preferred?: ReadonlyMap<string, string>) {
   const ids = layerIds(frame).filter((id) => node(frame.doc, id) && !hiddenLayer(id, frame.hidden))
   if (!ids.length) return
   const locks = layerLocks(frame.doc)
@@ -40,7 +41,20 @@ export function currentSelection(frame: Frame, mathIds: string[] = []) {
         : parts[0]?.label || parts[0]?.focus
   const caption =
     ids.length > 1 ? ids.length + '개 레이어' : single ? names[0] + ' · ' + readable(single) : names[0]
-  return { ids, editable, names, caption, math, key: JSON.stringify([ids, parts, frame.focusWire, math]) }
+  const drives = new Map<string, string>()
+  for (const id of math) {
+    const name = preferred?.get(id)
+    if (name) drives.set(id, name)
+  }
+  return {
+    ids,
+    editable,
+    names,
+    caption,
+    math,
+    drives,
+    key: JSON.stringify([ids, parts, frame.focusWire, math, [...drives]]),
+  }
 }
 export type CurrentSelection = NonNullable<ReturnType<typeof currentSelection>>
 function component(m: RecordNode, key: string) {
@@ -106,7 +120,7 @@ function outline(h: Handle): LayerBox {
   const b = gripBox(h)
   return { x: b.w ? b.x : h.x - 5, y: b.h ? b.y : h.y - 5, w: b.w || 10, h: b.h || 10 }
 }
-function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection) {
+function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, mathControls?: MathGrip[]) {
   const { doc, drawing } = frame
   const boxes = layerBounds(doc, svg, 1)
   const regions: LayerBox[] = []
@@ -128,7 +142,14 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection) {
       try {
         if (m.type === 'circuit') focusBoxes = fromWire(svg, frame, picks)
         else {
-          const all = gizmo(doc, id, drawing, svg, 1, picks.map(p => p.focus)).handles
+          const all = gizmo(
+            doc,
+            id,
+            drawing,
+            svg,
+            1,
+            picks.map((p) => p.focus),
+          ).handles
           handles = resolveParts(all, picks)
           focusBoxes = handles.map((h) => {
             const group = all.filter((s) => s.focus === h.focus)
@@ -146,7 +167,7 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection) {
       const b = boxes.get(id)
       if (inspection && b) {
         for (const key of selected.math) {
-          const point = inspection.points[key],
+          const point = inspection.points[key] ?? inspection.seeds?.[key],
             label = inspection.labels[key]
           if (point) focusBoxes.push({ x: b.x + point.x - 6, y: b.y + point.y - 6, w: 12, h: 12 })
           if (label) focusBoxes.push({ x: b.x + label.x, y: b.y + label.y, w: label.width, h: label.height })
@@ -169,7 +190,7 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection) {
     })
     return {
       ...details,
-      ...(selected.math.length ? { mathObjectIds: selected.math, editPath: path + '/dsl' } : {}),
+      ...(selected.math.length ? { mathObjectIds: selected.math, editPath: path + '/dsl', mathControls } : {}),
       ...(parts.length ? { parts } : {}),
       wire,
     }
@@ -195,10 +216,15 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection) {
     info = JSON.stringify({ ...summary, layers: layers.slice(0, 32).map((l) => l.path), partial: true })
   return { info, boxes: boxesOnPaper, all }
 }
-export function locateSelection(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection) {
+export function locateSelection(
+  svg: SVGSVGElement,
+  frame: Frame,
+  selected: CurrentSelection,
+  mathControls?: MathGrip[],
+) {
   let region: ReturnType<typeof inspect> | undefined
   measureClippedArt(svg, () => {
-    region = inspect(svg, frame, selected)
+    region = inspect(svg, frame, selected, mathControls)
   })
   return region!
 }

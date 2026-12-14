@@ -1,9 +1,47 @@
+import { mathSelection, type MathGrip } from '../../src/assistant/math-controls'
 import { useState } from 'react'
 import { Plus, Scan, LoaderCircle, ImagePlus, Paperclip, X, Maximize2 } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
 import { supported } from './useImageInputs'
 import type { Assistant } from './useAssistant'
 
+const concise = (n: number) => String(+n.toPrecision(6))
+function gripSummary(g: MathGrip) {
+  if (g.fixed) return '위치 고정'
+  const fields = Object.values(g.inputs ?? {})
+  const [one] = fields
+  if (fields.length === 1) return one.label + ' ' + concise(one.value) + (one.unit === '°' ? '°' : '')
+  return g.via ?? ''
+}
+function GripDetails({ items }: { items: MathGrip[] }) {
+  return (
+    <div className="ai-grip-details" aria-label="선택한 작도점과 연결값">
+      {items.map((g) => (
+        <div key={g.id}>
+          <strong>
+            {g.id}
+            {g.world ? ' (' + g.world.map(concise).join(', ') + ')' : ''}
+          </strong>
+          {g.fixed && <span>위치 고정</span>}
+          {Object.entries(g.inputs ?? {}).map(([key, h]) => (
+            <span key={key}>
+              {h.label}{' '}
+              <b>
+                {concise(h.value)}
+                {h.unit === '°' ? '°' : ''}
+              </b>
+              {h.min != null && h.max != null && (
+                <small>
+                  {concise(h.min)} ~ {concise(h.max)}
+                </small>
+              )}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
 export function SelectionReference({ ai }: { ai: Assistant }) {
   const [show, view] = useState(false)
   const { context, contextual, sample, referSelection, job } = ai
@@ -15,7 +53,10 @@ export function SelectionReference({ ai }: { ai: Assistant }) {
         현재 선택 참조
       </button>
     )
-  const image = sample?.image ?? (ai.current ? job?.context?.image : undefined)
+  const snap = sample ?? (ai.current ? job?.context : undefined)
+  const image = snap?.image
+  const { grips } = mathSelection(snap?.info)
+  const selected = grips.length === 1 ? grips[0] : undefined
   const caption = context.caption
   const fixed = !!(ai.current && job?.only.length)
   const readOnly = !context.editable.length
@@ -30,7 +71,9 @@ export function SelectionReference({ ai }: { ai: Assistant }) {
         {image ? <img alt="" src={image} /> : <Scan />}
         <span>
           <small>{readOnly ? '잠긴 레이어 참조' : ai.current ? '요청 당시 선택 참조' : '현재 선택 참조'}</small>
-          <strong>{caption}</strong>
+          <strong>
+            {selected && gripSummary(selected) ? selected.id + ' · ' + gripSummary(selected) : caption}
+          </strong>
         </span>
       </button>
       {!fixed && (
@@ -57,6 +100,7 @@ export function SelectionReference({ ai }: { ai: Assistant }) {
                 <p>{sample ? '선택한 레이어의 정보만 참조합니다.' : '이미지 준비 중…'}</p>
               )}
             </div>
+            {!!grips.length && <GripDetails items={grips} />}
             <div className="ai-context-names">
               {context.names.map((item, i) => (
                 <span key={context.ids[i]}>{item}</span>

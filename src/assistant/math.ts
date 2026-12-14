@@ -1,9 +1,13 @@
+import {controlKey, editMathGrips, mathSelection} from "./math-controls.js";
+import {controlValues, type ControlValue} from "../math/motion/control-values.js";
+import {pointMotions} from "../math/motion/inputs.js";
 import {
   appendDeclarations,
   declaration,
   directions,
   isFree,
   maxSourceLength,
+  pointKinds,
   quote,
   readSource,
   setAnnotation,
@@ -97,14 +101,19 @@ function styleOf(raw: unknown) {
   return fields;
 }
 export const mathInstructions = `KICEDraw. Use one native mathDiagram via a math preset. The stored dsl is text. To EDIT use op "replace" at its exact /dsl path with a compact JSON OBJECT value containing only changes. At insertion the same object goes in set.dsl. Never rewrite the whole source, type or IDs. World coordinates inside dsl are x right, y UP in frame [left,bottom,width,height]. Keep points and text inside that frame. No executable code. Preserve constraints. Use plain uppercase point labels, $...$ for formulas, escape each backslash twice in JSON.
-Allowed recipe keys (all optional):
-points maps new or numeric FreePoint IDs to [x,y]. Never override a dependent point. parameters maps existing numeric @let names to numbers, never edit @solve. functions maps IDs to formula strings (existing) or {"formula":"x^2/3","xMin":-3,"xMax":3}. Use x, *, ^, pi, sin, cos, exp, log, sqrt. No JS or TeX inside functions.
+Optional recipe keys:
+For a selected point in mathControls, controls maps its ID to an object of numbers keyed exactly as in its inputs. Use only that drive and respect min/max. Values are absolute except unit delta. Angles use degrees. Do not write world.
+points maps new or numeric FreePoint IDs to [x,y]. Never override a dependent point. For other linked geometry, parameters maps existing numeric @let names to numbers. # drag names the preferred inputs. # slider gives min,max,step. Retain formulas, branches and @solve. functions maps IDs to formula strings (existing) or {"formula":"x^2/3","xMin":-3,"xMax":3}. Use x, *, ^, pi, sin, cos, exp, log, sqrt. No JS or TeX inside functions.
 rows is an array of ONE declaration per string, new unique ASCII IDs or same-kind updates. Examples "M: MidPoint(B, C)", "AM: Segment(A -> M)", "H: Projection(A onto B -> C)", "P: PointOnPath(f, t=0.6)" (t from 0 to 1), "J: Intersect(f, g, index=0)". Follow the supplied examples for other kinds. No section markers or directives in rows.
 labels maps point, angle and Text IDs to new display strings. style maps object IDs to any of {pointSize,lineWidth,lineDash,labelPosition,labelSize,labelDistance,visible}. Use "bottom-left", "top", "right" etc, lineDash [4,3] for a guide or [] for solid. axes takes true, false or {xMin,xMax,yMin,yMax}. frame takes four numbers in an array. remove is an array of IDs including dependents. Never remove an unrelated object.`;
 /** Compact JSON inside a /dsl replacement is an edit recipe. Resolve it
  * against the current source and store only the resulting KICEDraw string. */
 export function editMath(dsl: string, raw: unknown) {
-  check(raw, ["rows", "parameters", "points", "functions", "labels", "style", "frame", "axes", "remove"], "작도 수정");
+  check(
+    raw,
+    ["rows", "parameters", "controls", "points", "functions", "labels", "style", "frame", "axes", "remove"],
+    "작도 수정",
+  );
   if (raw.frame !== undefined) {
     const {frame} = raw;
     if (!Array.isArray(frame) || frame.length !== 4) throw Error("작도 범위는 [x,y,너비,높이]로 입력하세요.");
@@ -120,6 +129,7 @@ export function editMath(dsl: string, raw: unknown) {
   }
   if (raw.parameters !== undefined)
     dsl = setInputs(dsl, Object.fromEntries(entries(raw.parameters).map(([id, v]) => [id, number(v)])));
+  if (raw.controls !== undefined) dsl = editMathGrips(dsl, entries(raw.controls));
   if (raw.rows !== undefined) dsl = applyRows(dsl, list(raw.rows));
   for (const [id, v] of entries(raw.points)) {
     if (!/^[a-zA-Z_]\w*$/.test(id) || !Array.isArray(v) || v.length !== 2) throw Error("점은 ID와 [x,y]로 지정하세요.");
@@ -171,19 +181,74 @@ export function editMath(dsl: string, raw: unknown) {
   if (dsl.length > maxSourceLength) throw Error("수학 도면의 원문은 60,000자까지 지원합니다.");
   return dsl;
 }
-export function mathExample(dsl: string, task: string) {
+function sampleValue(v: number, min?: number, max?: number, step?: number) {
+  const by = step ?? 0.1;
+  const sign = max != null && v + by > max ? -1 : 1;
+  const next = Math.max(min ?? -Infinity, Math.min(max ?? Infinity, v + sign * by));
+  return +next.toPrecision(12);
+}
+export function mathExample(dsl: string, task: string, focus?: string, path?: string) {
   const s = readSource(dsl);
-  const rows = s.rows
-    .filter((q) => q.section === "objects")
-    .sort((a, b) => Number(task.includes(b.id)) - Number(task.includes(a.id)));
-  const point = rows.find(isFree);
-  const fn = rows.find((q) => q.kind === "Function");
-  const label = rows.find((q) => s.notes.get(q.id)?.fields.label);
-  if (label && /이름|라벨|문자|표기|label/i.test(task)) return {labels: {[label.id]: label.id === "P" ? "Q" : "P"}};
+  const {ids, grips} = path ? mathSelection(focus, path) : mathSelection();
+  // A one-letter ID like 'a' must not match 'label' or 'math.CAL-07'.
+  const tokens = new Set(task.match(/[A-Za-z_]\w*/g));
+  const priority = (id: string) => Number(ids.includes(id)) * 4 + Number(tokens.has(id));
+  const rows = s.rows.slice().sort((a, b) => priority(b.id) - priority(a.id));
+  const objects = rows.filter((q) => q.section === "objects");
+  const caption = rows.find(
+    (q) => q.kind === "Text" || s.notes.get(q.id)?.fields.label || (priority(q.id) > 0 && pointKinds.has(q.kind)),
+  );
+  if (caption && /이름|라벨|문자|표기|label/i.test(task))
+    return {labels: {[caption.id]: caption.id === "P" ? "Q" : "P"}};
   const inputs = inputsOf(s);
-  for (const [id, q] of inputs) if (task.includes(id)) return {parameters: {[id]: +(q.value + 0.1).toFixed(5)}};
-  if (fn) return {functions: {[fn.id]: unquote(fn.positional[0]) + "+0.2"}};
-  if (point) return {points: {[point.id]: [+(Number(point.positional[0]) + 0.2).toFixed(5), +point.positional[1]]}};
-  if (!rows.length) return {functions: {f: {formula: "x^2/3-1", xMin: -3, xMax: 3}}};
-  return {labels: {[rows[0].id]: "P"}};
+  const preference = (id: string, label: string) => {
+    const vertical = /위로|아래로|높이|세로|y좌표/.test(task);
+    const horizontal = /오른쪽|왼쪽|너비|가로|x좌표/.test(task);
+    const angle = /회전|각도/.test(task);
+    return (
+      Number(tokens.has(id)) * 4 +
+      Number(label.length > 1 && task.includes(label)) * 3 +
+      Number(
+        (vertical && /(?:Y$|높이|세로)/.test(label)) ||
+          (horizontal && /(?:X$|가로|너비)/.test(label)) ||
+          (angle && /회전각/.test(label)),
+      )
+    );
+  };
+  if (grips.length) {
+    const motions = pointMotions(s);
+    for (const g of grips.sort((a, b) => priority(b.id) - priority(a.id))) {
+      if (!g.inputs) continue;
+      const keys = Object.keys(g.inputs);
+      const group = motions
+        .get(g.id)
+        ?.drives.map((d) => controlValues(s, g.id, d))
+        .find((cs) => keys.length && keys.every((k) => cs.some((c) => controlKey(c.input) === k)));
+      const active = group?.filter((c) => keys.includes(controlKey(c.input)));
+      if (!active?.length) continue;
+      const score = (c: ControlValue) => preference(controlKey(c.input), c.name);
+      const item = active.sort((a, b) => score(b) - score(a))[0];
+      const {lo, hi} = item.input;
+      return {controls: {[g.id]: {[controlKey(item.input)]: sampleValue(item.value, lo, hi, item.step)}}};
+    }
+  }
+  const fixed = grips.find((g) => g.fixed && s.byId.has(g.id));
+  if (fixed) return {style: {[fixed.id]: {labelDistance: 18}}};
+  const candidates = [...inputs];
+  const selected = objects.find((q) => priority(q.id) > 0);
+  const drive = selected && pointMotions(s).get(selected.id)?.drives[0];
+  const rank = (id: string) =>
+    preference(id, inputs.get(id)!.title) + Number(!!drive?.inputs.some((q) => q.owner === "@" && q.field === id)) * 2;
+  const param = candidates.sort(([a], [b]) => rank(b) - rank(a))[0];
+  if (param && (!selected || rank(param[0]) > 0 || (!isFree(selected) && selected.kind !== "Function"))) {
+    const [id, {value, slider}] = param;
+    return {parameters: {[id]: sampleValue(value, slider?.lo, slider?.hi, slider?.step)}};
+  }
+  const point = objects.find(isFree);
+  const fn = objects.find((q) => q.kind === "Function");
+  if (point && (priority(point.id) || !fn))
+    return {points: {[point.id]: [+(Number(point.positional[0]) + 0.2).toFixed(5), +point.positional[1]]}};
+  if (fn && !fn.positional[0].includes("${")) return {functions: {[fn.id]: unquote(fn.positional[0]) + "+0.2"}};
+  if (!objects.length) return {functions: {f: {formula: "x^2/3-1", xMin: -3, xMax: 3}}};
+  return {labels: {[objects[0].id]: "P"}};
 }

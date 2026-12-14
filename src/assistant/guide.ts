@@ -196,7 +196,9 @@ function currentPaths({doc, scope, task, focus}: Pick<GuideOptions, "doc" | "sco
       const path = "/" + markPath(id).join("/");
       if (mark.type === "mathDiagram") {
         incomplete = true;
-        sheets.push({path: path + "/dsl", dsl: mark.dsl});
+        const sheet = {path: path + "/dsl", dsl: mark.dsl};
+        if (priority(sheet.path)) sheets.unshift(sheet);
+        else sheets.push(sheet);
       }
       if (mark.type === "isolineMap" && denseField(mark as IsolineMapMark)) {
         // Avoid exhausting the path walk on one large grid. A requested
@@ -304,7 +306,7 @@ export function operationGuide(o: GuideOptions) {
   }
   function showSheet({path, dsl}: {path: string; dsl: string}, first: StepChange[] = [], base?: string) {
     showMath();
-    const value = mathExample(dsl, o.task);
+    const value = mathExample(dsl, o.task, base || first.length ? undefined : o.focus, path);
     return verified(o, [...first, {op: "replace", path, value}], base)?.example;
   }
   const terrain = !scope.selected?.length && !review ? availableTerrain(o.task, o.bases).filter(t=>o.presets.includes(t.key)) : [];

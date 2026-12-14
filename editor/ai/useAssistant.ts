@@ -57,6 +57,7 @@ const working = (job?: Job) => !!job && !['error', 'finished', 'stopped'].includ
 export type Assistant = ReturnType<typeof useAssistant>
 type Props = {
   mathIds: string[]
+  mathDrives: ReadonlyMap<string, string>
   active: boolean
   present: boolean
   frame: Frame
@@ -70,6 +71,7 @@ type Props = {
 }
 export function useAssistant({
   mathIds,
+  mathDrives,
   frame,
   rows,
   reference,
@@ -109,8 +111,8 @@ export function useAssistant({
   const [preview, picture] = useState<{ frame: Frame; key: string; value: FocusContext }>()
   const basis = current && job ? job.source : frame
   const context = useMemo(
-    () => (active && open ? currentSelection(basis, mathIds) : undefined),
-    [active, open, basis, mathIds],
+    () => (active && open ? currentSelection(basis, mathIds, mathDrives) : undefined),
+    [active, open, basis, mathIds, mathDrives],
   )
   const mathMode = mathIntent || context?.ids.some((id) => node(basis.doc, id)?.type === 'mathDiagram')
   const selected = context?.editable ?? []
