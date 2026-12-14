@@ -5,7 +5,7 @@ import {scienceFormats} from "../../src/science-formats.js";
 import {primarySources, referenceInventory, type SourceEntry} from "./inventory.js";
 
 const groups = [
-  {label: "수학", path: "math", subjects: ["math_common","math_prob","math_calc","math_geo"]},
+  {label: "수학", path: "math", subjects: ["math_common","math_prob","math_calc","math_geo","math_sample"]},
   {
     label: "과학탐구",
     path: "science",
@@ -17,7 +17,7 @@ const groups = [
     subjects: ["hangukji", "segyeji", "dongasa", "segyesa", "kyungje", "jungchi", "sahoe", "saengwun", "yulli"],
   },
 ];
-const exams = {JUN: "6월", SEP: "9월", CSAT: "수능"};
+const exams = {JUN: "6월", SEP: "9월", CSAT: "수능", SAMPLE: "예시문항"};
 const names: Record<string, string> = {
   ...scienceFormats,
   mathDiagram: "수학 작도",
@@ -57,7 +57,7 @@ function formats(marks: Item[]) {
 const subject = (r: SourceEntry) => r.id.split("-")[2];
 const byDate = (a: SourceEntry, b: SourceEntry) =>
   b.year - a.year ||
-  ["CSAT", "SEP", "JUN"].indexOf(a.exam) - ["CSAT", "SEP", "JUN"].indexOf(b.exam) ||
+  ["CSAT", "SEP", "JUN", "SAMPLE"].indexOf(a.exam) - ["CSAT", "SEP", "JUN", "SAMPLE"].indexOf(b.exam) ||
   a.number - b.number ||
   (a.id < b.id ? -1 : Number(a.id > b.id));
 const escape = (s: string) => s.replaceAll("|", "\\|").replaceAll("<", "&lt;").replaceAll(">", "&gt;");

@@ -21,10 +21,11 @@ MONTHS = ['JUN', 'SEP', 'CSAT']
 
 
 def pages(out, download=False):
-    for year in range(2023, 2028):
-        for month in MONTHS:
+    for year in range(2023, 2029):
+        for month in (['SAMPLE'] if year == 2028 else MONTHS):
+            sample = month == 'SAMPLE'
             key = f'{year}-{month}'
-            parts = [('', 0, 20, 0)] if key in BOOKS else [
+            parts = [('', 0, 12 if sample else 20, 0)] if key in BOOKS else [
                 ('-B', 0, 8, 0), ('-A', 8, 12, 0),
                 ('-B', 8, 12, 4), ('-C', 8, 12, 8),
             ]
@@ -39,10 +40,12 @@ def pages(out, download=False):
                 if hashlib.sha256(path.read_bytes()).hexdigest() != spec['sha256']:
                     sys.exit('Check source revision for ' + name)
                 with fitz.open(path) as document:
-                    assert len(document) == (20 if not suffix else 12)
+                    assert len(document) == (12 if suffix or sample else 20)
                     first = document[0].get_text()
                     assert str(year) + '학년도' in first
-                    if month != 'CSAT':
+                    if sample:
+                        assert '예시문항' in first and '수학영역' in first
+                    elif month != 'CSAT':
                         assert ('6' if month == 'JUN' else '9') + '월 모의평가' in first
                     for i in range(start, end):
                         yield key, name, i + shift + 1, document[i]
@@ -97,14 +100,14 @@ def main():
     visited = 0
     for key, name, number, page in pages(out, args.download):
         visited += 1
-        part = PARTS[max(0, (number - 5)//4)]
+        part = 'sample' if key == '2028-SAMPLE' else PARTS[max(0, (number - 5)//4)]
         q = [(int(x > 415), y, int(t[:-1])) for x, y, _, _, t, *_ in page.get_text('words')
              if re.fullmatch(r'[1-9]\d?\.', t) and y > 145 and (x <= 105 or 415 < x < 462)]
         if args.review:
             pix = page.get_pixmap(matrix=fitz.Matrix(.235, .235), colorspace=fitz.csGRAY)
             thumb = Image.frombytes('L', (pix.width, pix.height), pix.samples)
             thumb.save(page_dir / f'{key}-p{number:02d}.png')
-        grid = list(tables(page)) if part == 'prob' else []
+        grid = list(tables(page)) if part in ('prob', 'sample') else []
         for box in pictures(page) + grid:
             side = int((box.x0 + box.x1) / 2 > 420)
             prior = [n for right, y, n in q if right == side and y < box.y0 + 12]
@@ -123,8 +126,10 @@ def main():
                          'kind':'table' if box in grid else 'diagram',
                          'rect':[round(x,3) for x in box], 'w':pix.width, 'h':pix.height,
                          'widthMm':round(box.width*25.4/72,2)})
-    rows.sort(key=lambda r: r['kind'] == 'table')
-    assert visited == 300 and len(rows) == 133 and len({row['id'] for row in rows}) == 133
+    rows.sort(key=lambda r: (r['part'] == 'sample', r['kind'] == 'table'))
+    assert visited == 312 and len(rows) == 139 and len({row['id'] for row in rows}) == 139
+    assert sum(r['kind'] == 'table' for r in rows) == 7
+    assert [r['number'] for r in rows if r['part'] == 'sample'] == [12, 17, 19, 21, 27, 29]
     (out/'math-source.json').write_text(json.dumps(rows, indent=2)+'\n')
     if args.check:
         base = HERE.parents[2] / 'reference' / 'math'

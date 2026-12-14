@@ -15,7 +15,7 @@ export type SourceEntry = {
   file: string;
   placement: "대표" | "부도구" | "보류";
   year: number;
-  exam: "CSAT" | "JUN" | "SEP";
+  exam: "CSAT" | "JUN" | "SEP" | "SAMPLE";
   number: number;
   evidence: string;
 };

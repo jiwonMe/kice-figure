@@ -8,6 +8,7 @@ const subjects: Record<string, string> = {
   math_prob: "확률과 통계",
   math_calc: "미적분",
   math_geo: "기하",
+  math_sample: "수학 예시문항",
 };
 export function mathSources(root: string): SourceEntry[] {
   const crops: Crop[] = JSON.parse(readFileSync(join(root, "reference/math/index.json"), "utf8"));
@@ -19,7 +20,7 @@ export function mathSources(root: string): SourceEntry[] {
     const year = Number(yr),
       subject = subjects[part],
       number = Number(q.slice(1));
-    if (!subject || !Number.isInteger(number) || !papers[source] || !["JUN", "SEP", "CSAT"].includes(term))
+    if (!subject || !Number.isInteger(number) || !papers[source] || !["JUN", "SEP", "CSAT", "SAMPLE"].includes(term))
       throw Error("Invalid math reference " + id);
     return {
       id,

@@ -22,8 +22,8 @@ export type Entry = {
   evidence: string
   terms?: string
 }
-export const exams: Record<string, string> = { CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가' }
-export const caption = (e: Entry) => `${e.year} ${exams[e.exam]} · ${e.subject} ${e.number}번`
+export const exams: Record<string, string> = { CSAT: '수능', JUN: '6월 모의평가', SEP: '9월 모의평가', SAMPLE: '예시문항' }
+export const caption = (e: Entry) => `${e.year} ${exams[e.exam]} · ${e.exam === 'SAMPLE' ? '수학' : e.subject} ${e.number}번`
 export async function readFigure(id: string) {
   const res = await fetch('/library/' + id + '.json')
   if (!res.ok) throw Error('도판을 찾을 수 없습니다.')

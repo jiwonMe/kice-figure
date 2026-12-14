@@ -96,6 +96,7 @@ export function Library({
           [
             r.id,
             caption(r),
+            r.exam === 'SAMPLE' ? '수능 예비문항 예시문항' : '',
             r.mode,
             r.sub,
             r.evidence,

@@ -111,7 +111,7 @@ export function elementType(value: unknown): ElementType {
   return (tool as readonly string[]).includes(value) ? (value as ElementType) : "other";
 }
 export function subjectArea(subject: string): Dimensions<"Library Pick">["subject"] {
-  if (["수학 공통", "확률과 통계", "미적분", "기하"].includes(subject)) return "math";
+  if (["수학 예시문항", "수학 공통", "확률과 통계", "미적분", "기하"].includes(subject)) return "math";
   return /한국지리/.test(subject)
     ? "korean-geo"
     : /세계지리/.test(subject)
