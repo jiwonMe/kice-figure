@@ -33,16 +33,35 @@ async function download(name, retry = true) {
     return download(name, false);
   }
 }
+// Evaluate each shared sample at exactly the same abscissa from
+// either side. (min + i * step) + step and min + (i+1) * step can
+// straddle a root and put it in neither interval. The second variant is
+// used in both the function/circle and function/function scans.
+const scans = [
+  ["u<a;u++){let h=e.min+u*Q,f=h+Q,p=T(h)", "u<a;u++){let h=e.min+u*Q,f=u+1===a?e.max:e.min+(u+1)*Q,p=T(h)", 1],
+  ["Q<i;Q++){let T=e.min+Q*s,l=T+s,u=a(T)", "Q<i;Q++){let T=e.min+Q*s,l=Q+1===i?e.max:e.min+(Q+1)*s,u=a(T)", 2],
+];
+function tuneGrid(source) {
+  for (const [old, replacement, count] of scans) {
+    if (source.split(old).length !== count + 1) throw Error("Review KICEDraw intersection grid for " + revision);
+    source = source.replaceAll(old, replacement);
+  }
+  return source;
+}
+
 // The public exporter computes the final viewport, then drops it from
 // its return value. Keep that same transform for editor hit testing. The
-// original print paths and DSL stay untouched. Pin BOTH sides of the
+// original DSL stays untouched. Pin BOTH sides of the
 // change so an upstream update cannot silently break coordinate mapping.
-const adaptedHash = "4abafc3666f84c99252d8a2371aab58204cc287726856c75fb256e3dfdce7a55";
-function withViewport(bytes) {
+const adaptedHash = "5bad44cc82b0beabb2e009257ef73a9de561304db62b73027cca39e2b99862e4";
+const viewportHash = "4abafc3666f84c99252d8a2371aab58204cc287726856c75fb256e3dfdce7a55";
+function adaptEngine(bytes) {
   const before = "return{svg:V,width:x.outWidth";
   const after = "return{svg:V,viewport:x.exportViewport,width:x.outWidth";
-  const patched = Buffer.from(Buffer.from(bytes).toString("utf8").replace(before, after));
-  if (hash(patched) !== adaptedHash) throw Error("Review KICEDraw viewport adapter for " + revision);
+  const viewport = Buffer.from(bytes).toString("utf8").replace(before, after);
+  if (hash(viewport) !== viewportHash) throw Error("Review KICEDraw viewport adapter for " + revision);
+  const patched = Buffer.from(tuneGrid(viewport));
+  if (hash(patched) !== adaptedHash) throw Error("Review KICEDraw intersection adapter for " + revision);
   return patched;
 }
 async function prepare([name, expected]) {
@@ -50,14 +69,16 @@ async function prepare([name, expected]) {
   const engine = name === "classgeo.mjs";
   if (await local(path, engine ? adaptedHash : expected)) return;
   // Also accept a previously cached, verified upstream build offline.
-  let bytes = (engine && (await local(path, expected))) || (await local(resolve(sibling, name), expected));
+  let bytes =
+    (engine && ((await local(path, viewportHash)) || (await local(path, expected)))) ||
+    (await local(resolve(sibling, name), expected));
   if (!bytes) {
     bytes = await download(name);
     if (hash(bytes) !== expected) throw Error("KICEDraw engine digest mismatch for " + name);
   }
   const temp = path + "." + randomUUID();
   try {
-    await writeFile(temp, engine ? withViewport(bytes) : bytes, {flag: "wx"});
+    await writeFile(temp, engine ? adaptEngine(bytes) : bytes, {flag: "wx"});
     await rename(temp, path);
   } finally {
     await rm(temp, {force: true});
