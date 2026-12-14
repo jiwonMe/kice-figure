@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1186,
+    "height": 514
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1186,
+      "dsl": "# 마름모에서 두 대각선이 서로 수직이므로 변의 길이와 OB의 길이로 나머지 두 꼭짓점을 정한다. OC는 AB와 동일한 벡터이다.\n@version: \"1.1.0\"\n@printWidthMm: 100.33\n@frame: x=-6.10451919, y=-4.65280644, width=12.23689641, height=5.30334296\n@let: side = 6\n@let: diagonal = 4\n@let: half = diagonal/2\n@let: run = sqrt(side^2-half^2)\nO: FreePoint(0, 0)\nB: VectorOffset(O, ux=0, uy=-1, offset=${diagonal})\nA: VectorOffset(O, ux=${-run}, uy=${-half}, offset=${side})\nC: TranslatePoint(O by A -> B)\nOA: Vector(O -> A)\nMA: MidPoint(O, A)\nOB: Vector(O -> B)\nMB: MidPoint(O, B)\nOC: Vector(O -> C)\nMC: MidPoint(O, C)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=0, label=\"$\\mathrm{O}$\", labelPosition=\"top\", labelDistance=9.4, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"bottom\", labelDistance=10.8, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"left\", labelDistance=5.3, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"right\", labelDistance=6.8, labelSize=34)\nann_MA: Annotation(MA, visible=true, pointSize=0, label=\"$\\vec{a}$\", labelPosition=\"top\", labelDistance=19, labelSize=34)\nann_MB: Annotation(MB, visible=true, pointSize=0, label=\"$\\vec{b}$\", labelPosition=\"right\", labelDistance=14.7, labelSize=34)\nann_MC: Annotation(MC, visible=true, pointSize=0, label=\"$\\vec{c}$\", labelPosition=\"top\", labelDistance=19, labelSize=34)\nann_OA: Annotation(OA, visible=true, lineWidth=2.08)\nann_OB: Annotation(OB, visible=true, lineWidth=2.08)\nann_OC: Annotation(OC, visible=true, lineWidth=2.08)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

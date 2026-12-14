@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 938,
+    "height": 486
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 938,
+      "dsl": "# 두 내적 조건에서 A의 높이를 h라 하면 BC의 반은 √5 h이다. AB의 중점 M을 중심으로 A를 지나는 원을 그린다.\n@version: \"1.1.0\"\n@printWidthMm: 79.38\n@frame: x=-0.16879469, y=-0.62546816, width=3.99216888, height=2.06843718\n@let: side = 2\n@let: rise = side/sqrt(6)\n@let: run = sqrt(5)*rise\nB: FreePoint(0, 0)\nC: VectorOffset(B, ux=1, uy=0, offset=${2*run})\nA: VectorOffset(B, ux=${run}, uy=${rise}, offset=${side})\nM: MidPoint(A, B)\nrim: Circle(center=M, through=A)\nBA: Segment(B -> A)\nAC: Segment(A -> C)\nCB: Segment(C -> B)\n---annotations---\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-left\", labelDistance=5.1, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-right\", labelDistance=5.3, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top-right\", labelDistance=7.7, labelSize=34)\nann_M: Annotation(M, visible=true, pointSize=0)\nann_rim: Annotation(rim, visible=true, lineWidth=2.08)\nann_BA: Annotation(BA, visible=true, lineWidth=2.08)\nann_AC: Annotation(AC, visible=true, lineWidth=2.08)\nann_CB: Annotation(CB, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}
