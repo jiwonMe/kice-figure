@@ -92,6 +92,12 @@ export function KeyControls(props: ScienceProps<SymbolLegendMark>) {
           )}
           {['swatch', 'diamond', 'choiceArrows', 'document'].includes(e.symbol) &&
             num([...p, 'height'], '견본 높이', rows[i].symbolHeight, 0.1, 160)}
+          {e.symbol === 'arrow' && (
+            <>
+              {num([...p, 'headSize'], '화살촉 길이', symbol * 0.38, 0.1, 120)}
+              {num([...p, 'headWidth'], '화살촉 폭', symbol * 0.275, 0.1, 120)}
+            </>
+          )}
           {e.symbol === 'letters' && (
             <>
               {text([...p, 'letters'], '문자 범위', 'A∼F')}

@@ -296,7 +296,10 @@ export function reverseFlowLink(e: FlowLink, bend: number) {
     if (e[b] != null) Object.assign(v, {[a]: e[b]});
     if (e[a] != null) Object.assign(v, {[b]: e[a]});
   }
-  if (route === "pair") v.swap = !e.swap;
+  if (route === "pair") {
+    v.swap = !e.swap;
+    if (e.pairOffset) v.pairOffset = -e.pairOffset;
+  }
   if (circularLink(route)) v.route = route === "clockwise" ? "counterclockwise" : "clockwise";
   if (route === "stepX" || route === "stepY") {
     v.route = route === "stepX" ? "stepY" : "stepX";

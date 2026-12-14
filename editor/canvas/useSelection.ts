@@ -11,6 +11,7 @@ import { scaleSelection } from '../../src/charts/number-line-edit'
 import type { NumberLineMark } from '../../src/charts/number-line-types'
 import { selectedPlotPoints, type PointFormat } from '../../src/charts/plot-points'
 import type { SignalPlotMark } from '../../src/charts/signal-types'
+import { connectPairs, missingPairs } from '../../src/diagrams/critique'
 import { addDecision, missingChoices } from '../../src/diagrams/decision'
 import { flowFragment, pasteFlowFragment } from '../../src/diagrams/flow-compose'
 import { appendFlowLink, reverseFlowLink } from '../../src/diagrams/flow-edit'
@@ -84,6 +85,7 @@ export type Command =
   | 'partDelete'
   | 'partDuplicate'
   | 'sameKind'
+  | 'pairConnect'
   | 'branchTest'
   | 'branchResult'
   | 'connect'
@@ -225,6 +227,7 @@ export function useSelection({
     ? flow.nodes.findIndex((n) => n.id === selectedNodes[0] && n.shape === 'diamond')
     : -1
   const choices = flow && decision >= 0 ? missingChoices(flow, decision) : []
+  const canConnectPairs = flow && flowNodes && missingPairs(flow, selectedNodes).length > 0
   const canConnect = flowNodes && selectedNodes.length === 2
   const linkIndex =
     flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
@@ -382,6 +385,10 @@ export function useSelection({
     if (!ids.length) return
     if (cmd === 'store') return store(ids)
     if (cmd === 'duplicate') return duplicate(ids)
+    if (cmd === 'pairConnect') {
+      if (!flow || !canConnectPairs) return
+      return update([[markPath(state.id), connectPairs(flow, selectedNodes)]])
+    }
     if (cmd === 'branchTest' || cmd === 'branchResult') {
       if (!flow || !choices.length) return
       return update([[markPath(state.id), addDecision(flow, decision, cmd === 'branchTest' ? 'diamond' : 'document')]])
@@ -573,6 +580,7 @@ export function useSelection({
     canCopyParts,
     flowNodes,
     choices,
+    canConnectPairs,
     canConnect,
     scale,
     scaleAction,

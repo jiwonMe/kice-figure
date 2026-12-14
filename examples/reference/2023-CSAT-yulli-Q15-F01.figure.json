@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 595, "height": 280},
+  "description": "2023-CSAT-yulli-Q15-F01 · 사상가 갑·을·병의 상호 비판과 비판의 방향",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "flowDiagram",
+      "name": "사상가 갑·을·병의 상호 비판과 비판의 방향",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {"x": 170.12, "y": 63.27, "width": 109.14, "height": 109.64, "shape": "ellipse", "id": "N1", "label": {"text": "갑"}},
+        {"x": 64.15, "y": 217.91, "width": 109.1, "height": 109.65, "shape": "ellipse", "id": "N2", "label": {"text": "을"}},
+        {"x": 276.15, "y": 217.91, "width": 109.18, "height": 109.62, "shape": "ellipse", "id": "N3", "label": {"text": "병"}}
+      ],
+      "links": [
+        {
+          "id": "N1-N2",
+          "to": "N2",
+          "from": "N1",
+          "route": "pair",
+          "pairLabels": true,
+          "separation": 17.67,
+          "labelGap": 15.42,
+          "headSize": 10.66,
+          "headWidth": 8.66,
+          "startGap": 12.96,
+          "endGap": 12.96,
+          "label": {"text": "A", "fontSize": 22.38},
+          "caption": {"text": "B", "fontSize": 22.38},
+          "pairOffset": 9.11
+        },
+        {
+          "id": "N3-N2",
+          "to": "N2",
+          "from": "N3",
+          "route": "pair",
+          "pairLabels": true,
+          "separation": 17.5,
+          "labelGap": 15.42,
+          "headSize": 10.66,
+          "headWidth": 8.66,
+          "startGap": 19.64,
+          "endGap": 19.64,
+          "label": {"text": "C", "fontSize": 22.38},
+          "caption": {"text": "D", "fontSize": 22.38},
+          "exit": "left",
+          "entry": "right",
+          "exitOffset": 3.34,
+          "entryOffset": 3.34
+        },
+        {
+          "id": "N3-N1",
+          "to": "N1",
+          "from": "N3",
+          "route": "pair",
+          "pairLabels": true,
+          "separation": 17.67,
+          "labelGap": 15.42,
+          "headSize": 10.66,
+          "headWidth": 8.66,
+          "startGap": 12.96,
+          "endGap": 12.96,
+          "label": {"text": "E", "fontSize": 22.38},
+          "caption": {"text": "F", "fontSize": 22.38},
+          "pairOffset": 9.11
+        }
+      ],
+      "fontSize": 20.73,
+      "strokeWidth": 1.26
+    },
+    {
+      "type": "symbolLegend",
+      "x": 427.4,
+      "y": 56.69,
+      "name": "비판의 방향과 내용",
+      "fontSize": 18.27,
+      "spacing": 9.82,
+      "title": "〈범   례〉",
+      "indent": 38.02,
+      "separatorAt": 28.54,
+      "frame": {"titleOnBorder": true, "strokeWidth": 0.93, "paddingX": 30.94, "paddingY": 11.26},
+      "entries": [
+        {
+          "id": "direction",
+          "symbol": "arrow",
+          "text": "비판의 방향",
+          "size": 41.92,
+          "strokeWidth": 1.22,
+          "headSize": 10.58,
+          "headWidth": 8.63
+        },
+        {"id": "content", "symbol": "letters", "letters": "A∼F", "mathSize": 20.0, "size": 41.92, "text": "비판의 내용"}
+      ]
+    },
+    {
+      "type": "examPaper",
+      "name": "비판 예시",
+      "x": 375.5,
+      "y": 137.31,
+      "width": 211.61,
+      "height": 120.92,
+      "title": "〈예 시〉",
+      "fontSize": 18.27,
+      "strokeWidth": 0.93
+    },
+    {
+      "type": "flowDiagram",
+      "name": "문자 A의 뜻",
+      "x": 0,
+      "y": 0,
+      "nodes": [
+        {
+          "x": 431.0,
+          "y": 178.0,
+          "width": 29.83,
+          "height": 30.07,
+          "shape": "ellipse",
+          "id": "S1",
+          "label": {"text": "갑", "fontSize": 18.87}
+        },
+        {
+          "x": 532.29,
+          "y": 178.0,
+          "width": 29.82,
+          "height": 30.06,
+          "shape": "ellipse",
+          "id": "S2",
+          "label": {"text": "을", "fontSize": 18.87}
+        },
+        {
+          "id": "meaning",
+          "x": 481.31,
+          "y": 223.57,
+          "width": 203.61,
+          "height": 44.94,
+          "shape": "text",
+          "label": {"text": "A 는 갑이 을에게 제기할\n수 있는 비판임.", "fontSize": 18.27, "align": "left", "leading": 22.47}
+        }
+      ],
+      "links": [
+        {
+          "id": "S1-S2",
+          "to": "S2",
+          "from": "S1",
+          "startGap": 8.23,
+          "endGap": 8.23,
+          "headSize": 10.58,
+          "headWidth": 8.63,
+          "label": {"text": "A", "dy": -12.68, "fontSize": 20.61}
+        }
+      ],
+      "fontSize": 18.27,
+      "strokeWidth": 1.22
+    }
+  ]
+}

@@ -140,8 +140,13 @@ function pairedArrows(e: FlowLink, start: Point, end: Point, headSize: number) {
 export function flowRoute(edge: FlowLink, from: FlowFrame, to: FlowFrame, defaultHead: number) {
   const {route = "straight", exit, entry, exitOffset, entryOffset} = edge;
   const cycle = circularLink(route) ? cyclePath(from, to, route === "clockwise", edge.radiusScale) : undefined;
-  const a = cycle?.a ?? from.port(exit, exitOffset),
+  let a = cycle?.a ?? from.port(exit, exitOffset),
     b = cycle?.b ?? to.port(entry, entryOffset);
+  if (route === "pair" && edge.pairOffset) {
+    const normal = directionOf(a, b) - 90;
+    a = offsetPoint(a, normal, edge.pairOffset);
+    b = offsetPoint(b, normal, edge.pairOffset);
+  }
   const mid = between(a, b),
     len = distance(a, b);
   const bend = cycle?.bend ?? edge.bend ?? (route === "arc" ? len * 0.25 : route === "wave" ? defaultHead * 0.25 : 0);
@@ -168,8 +173,12 @@ export function flowRoute(edge: FlowLink, from: FlowFrame, to: FlowFrame, defaul
                       : [a, b],
           edge.rounding,
         );
-  const start = (exit && !cycle ? 0 : leaveShape(raw, from.contains)) + (edge.startGap ?? 0);
-  const end = raw.length - (entry && !cycle ? 0 : leaveShape(raw, to.contains, true)) - (edge.endGap ?? 0);
+  const first = exit && !cycle ? 0 : leaveShape(raw, from.contains);
+  const last = raw.length - (entry && !cycle ? 0 : leaveShape(raw, to.contains, true));
+  // Keep a pair legible when moving the people closer together.
+  const maxGap = route === "pair" && edge.pairLabels ? Math.max(0, (last - first) * 0.28) : Infinity;
+  const start = first + Math.min(maxGap, edge.startGap ?? 0);
+  const end = last - Math.min(maxGap, edge.endGap ?? 0);
   let crop = visibleRoute(raw, start, end);
   const normal =
     route === "viaY" || stepY
@@ -226,6 +235,18 @@ export function flowRoute(edge: FlowLink, from: FlowFrame, to: FlowFrame, defaul
     const side = (q.dx ?? 0) * pair.normal.x + (q.dy ?? -1) * pair.normal.y;
     return pair.at(c, Math.sign(side) * pair.h);
   };
+  function captionPosition(key: "label" | "caption", fs: number) {
+    const t = edge[key] ?? {text: ""};
+    if (!pair || !edge.pairLabels) return {origin: anchor(t), dx: 0, dy: fs * (key === "label" ? -0.72 : 0.72)};
+    const side = (key === "label" ? 1 : -1) * (edge.swap ? -1 : 1);
+    const at = crop.at(t.at ?? 0.5, t.segment);
+    const offset = side * (edge.labelGap ?? (t.fontSize ?? fs) * 0.7);
+    const origin = pair.at(at, side * pair.h);
+    // An explicit leader starts on its own arrow. Ordinary offsets are
+    // fine adjustments in page units, added after the link rotates.
+    if (t.leader) return {origin, dx: offset * pair.normal.x, dy: offset * pair.normal.y};
+    return {origin: pair.at(origin, offset), dx: 0, dy: 0};
+  }
   const elbow = stepX ? {x: (x + b.x) / 2, y} : stepY ? {x, y: (y + b.y) / 2} : undefined;
   return {
     ...crop,
@@ -241,6 +262,7 @@ export function flowRoute(edge: FlowLink, from: FlowFrame, to: FlowFrame, defaul
     route,
     bend,
     anchor,
+    captionPosition,
     headSize,
     front,
     rear,

@@ -690,7 +690,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'flowSpacing':return label+' · 양방향 화살표를 대칭으로 조절'
     case 'flowJunction':return label+' · 본선을 따라 분기점 이동 · Shift로 ¼씩'
     case 'flowNode':return shape.angle!==undefined?label+' · 원을 따라 이동 · Shift로 15°씩':label+' · Shift로 축 고정 · 선택하면 연결점 표시'
-    case 'flowLine':return shape.pair?label+' · 나란한 선의 간격 조절':shape.radius?label+' · 순환 경로 반지름':label+' · 선택해 연결 변경 · 끌어 휘기'
+    case 'flowLine':return shape.pair?label+' · 두 선 함께 이동 · Shift로 5씩 · 삼각형으로 간격 조절':shape.radius?label+' · 순환 경로 반지름':label+' · 선택해 연결 변경 · 끌어 휘기'
     case 'flowPort':return label+' · 클릭해 추가 · 끌어 연결 · Shift로 꺾기'
     case 'flowDock':return label+' · 다른 도형이나 변으로 끌어 연결'
     case 'flowWave':return label+' · 위아래로 조절 · Shift로 5%씩'
@@ -973,7 +973,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'flowSpacing':return '간격 '+formatSize(s.separation)
     case 'flowJunction':return formatSize(s.value*100)+'%'
     case 'flowNode':return s.angle===undefined?xy:degree(s.angle)
-    case 'flowLine':return s.pair?'간격 '+formatSize(s.pair):s.radius?'R '+formatSize(s.radius):'길이 '+formatSize(s.length)
+    case 'flowLine':return s.pair?'이동 '+formatSize(s.offset??0)+' · 간격 '+formatSize(s.pair):s.radius?'R '+formatSize(s.radius):'길이 '+formatSize(s.length)
     case 'flowPort':return '놓을 도형을 선택하세요'
     case 'flowDock':return s.name
     case 'flowWave':return Math.round(s.depth*1000)/10+'%'

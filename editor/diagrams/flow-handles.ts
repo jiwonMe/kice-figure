@@ -359,6 +359,10 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
       ]
     }
     const pair = q.pair
+    const movePair: Drag = (x, y, lock) => {
+      const offset = (e.pairOffset ?? 0) + normal.x * x + normal.y * y
+      return [[[...p, 'pairOffset'], lock ? Math.round(offset / 5) * 5 : round(offset)]]
+    }
     const spacing =
       (sign: number): Drag =>
       (x, y) => [
@@ -404,6 +408,7 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
         kind: 'flowLine',
         d: pair?.d ?? q.d,
         pair: pair?.separation,
+        offset: e.pairOffset,
         x: mid.x,
         y: mid.y,
         length: q.length,
@@ -415,25 +420,24 @@ export function flowHandles(m: FlowDiagramMark, base: Path) {
             Math.hypot(mid.x + x - pin.x, mid.y + y - pin.y)
               ? secondary
               : curve
-        : pair
-          ? (x, y) => spacing(x * normal.x + y * normal.y > 0 ? 1 : -1)
-          : q.cycle
-            ? (x, y) => radial({ x: mid.x + x, y: mid.y + y })
-            : undefined,
-      drag: pair ? spacing(1) : q.cycle ? radial(mid) : curve,
+        : q.cycle
+          ? (x, y) => radial({ x: mid.x + x, y: mid.y + y })
+          : undefined,
+      drag: pair ? movePair : q.cycle ? radial(mid) : curve,
     })
     for (const k of ['label', 'caption'] as const) {
       const t = e[k]
       if (!t) continue
+      const { origin, dx, dy } = q.captionPosition(k, fs)
       const note = offsetGrip(
         t,
-        q.anchor(t),
+        origin,
         fs,
         [...p, k],
         focus,
         title + (k === 'label' ? ' 표기' : ' 보조 표기'),
-        0,
-        (k === 'label' ? -1 : 1) * fs * 0.72,
+        dx,
+        dy,
       )
       // A label stays visible and editable even if its link has zero length.
       notes.push({ ...note, showFor: undefined })

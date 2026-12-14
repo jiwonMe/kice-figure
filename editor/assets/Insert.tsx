@@ -186,6 +186,8 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   cladogram: ['계통수', GitFork, '분지 분류 생명과학 cladogram'],
   divisionTree: ['세포 분열도', GitFork, '자손 분열 가지 분기 세포 flowDiagram'],
   decisionFlow: ['판단 순서도', GitFork, '윤리 사상가 입장 분기 질문 판단 예 아니요 마름모 문서 결론 decisionFlow flowDiagram'],
+  critiqueFlow: ['상호 비판 관계도', GitFork, '갑 을 병 두 방향 왕복 화살표 쌍 윤리 사상가 대립 주장 논쟁 critiqueFlow flowDiagram'],
+  critiqueKey: ['비판 관계 범례', ListTree, '상호 비판 내용 방향 문자 범위 A B A∼F 설명 critiqueKey symbolLegend'],
   decisionKey: ['판단 범례', ListTree, '윤리 순서도 범례 설명 조건 예 아니요 결론 사상가의 입장 decisionKey symbolLegend'],
   flowCycle: ['순환 경로', RefreshCw, '원형 반응 순환 과정 고리 cycle flowDiagram'],
   flowDiagram: ['순서도와 분기', Workflow, '화살표 연결망 분류 판별 예 아니요 마름모 순환 전환 flowDiagram'],

@@ -31,6 +31,8 @@ export interface SymbolEntry {
   lastBadge?: string;
   size?: number;
   height?: number;
+  headSize?: number;
+  headWidth?: number;
   pattern?: InkPattern;
   strokeWidth?: number;
   fill?: string;

@@ -60,10 +60,13 @@ export function flowDiagram(m: FlowDiagramMark) {
         }
     }
   leaves.forEach(node);
-  for (const {edge: e, anchor} of paths) {
-    if (e.label) offsetLabel(p, e.label, anchor(e.label), fs, 0, -fs * 0.72);
-    if (e.caption) offsetLabel(p, e.caption, anchor(e.caption), fs, 0, fs * 0.72);
-  }
+  for (const path of paths)
+    for (const key of ["label", "caption"] as const) {
+      const t = path.edge[key];
+      if (!t) continue;
+      const {origin, dx, dy} = path.captionPosition(key, fs);
+      offsetLabel(p, t, origin, fs, dx, dy);
+    }
   p.annotate(m.annotations);
   return p.group(m);
 }

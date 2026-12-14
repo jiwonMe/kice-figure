@@ -165,7 +165,7 @@ export type FlowShape =
  | {kind:'flowJunction';value:number;angle:number}
  | {kind:'flowNode';angle?:number;center?:{x:number;y:number};d:string;x:number;y:number;width:number;height:number;parent?:string;container:boolean;label:string}
  | {kind:'flowPort';angle:number;radius?:number}
- | {kind:'flowLine';pair?:number;radius?:number;d:string;x:number;y:number;length:number}
+ | {kind:'flowLine';pair?:number;offset?:number;radius?:number;d:string;x:number;y:number;length:number}
  | {kind:'flowDock';angle:number;start:boolean;name:string}
  | {kind:'flowWave';depth:number}
  | {kind:'flowBend';angle:number;value:number;corner:boolean;axis?:'x'|'y'}

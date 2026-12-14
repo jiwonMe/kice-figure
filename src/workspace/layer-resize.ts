@@ -32,7 +32,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
   flowDiagram: [
     22,
     1.32,
-    lengths("exitOffset entryOffset separation margin padding secondBend rounding startGap endGap"),
+    lengths("exitOffset entryOffset separation pairOffset labelGap margin padding secondBend rounding startGap endGap"),
   ],
   radarChart: [17,1,lengths("extend tickLength labelGap minLabelInset tickHalo tickSize gridWidth padding swatchWidth swatchHeight rowHeight")],
   bubbleChart: [17,1,lengths("referenceRadius circleWidth tickLength labelGap minLabelInset tickSize gridWidth breakSize padding guideLength labelSpacing lineWidth center")],

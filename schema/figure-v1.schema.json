@@ -40284,6 +40284,16 @@
                 "type": "number",
                 "exclusiveMinimum": 0
               },
+              "pairLabels": {
+                "type": "boolean"
+              },
+              "pairOffset": {
+                "type": "number"
+              },
+              "labelGap": {
+                "type": "number",
+                "minimum": 0
+              },
               "swap": {
                 "type": "boolean"
               },
@@ -50906,6 +50916,14 @@
                 "exclusiveMinimum": 0
               },
               "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "headSize": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "headWidth": {
                 "type": "number",
                 "exclusiveMinimum": 0
               },

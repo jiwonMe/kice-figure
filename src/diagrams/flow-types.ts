@@ -71,6 +71,11 @@ export interface FlowLink {
   cycles?: number;
   /** Two parallel arrows in opposite directions. The optional dashed frame moves with them. */
   separation?: number;
+  /** Keep the first and second captions on the outside of their respective arrows. */
+  pairLabels?: boolean;
+  /** Signed offset of both arrows normal to their common direction. */
+  pairOffset?: number;
+  labelGap?: number;
   swap?: boolean;
   frame?: {margin: number; padding: number; strokeWidth?: number; dash?: number[]};
   /** Radius of a parallel track as a multiple of the common radius. */

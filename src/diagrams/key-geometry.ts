@@ -80,9 +80,11 @@ export function keyLayout(m: SymbolLegendMark) {
                 ? (e.height ?? symbol * 0.68)
                 : e.symbol === "line"
                   ? (e.strokeWidth ?? m.strokeWidth ?? 1.1)
-                  : e.symbol === "arrow" || e.symbol === "wave"
-                    ? symbol * 0.275
-                    : symbol;
+                  : e.symbol === "arrow" && e.headWidth
+                    ? e.headWidth
+                    : e.symbol === "arrow" || e.symbol === "wave"
+                      ? symbol * 0.275
+                      : symbol;
     const half = Math.max(symbolHeight, size, mathSize) / 2;
     const w = Math.max(symbol / 2, indent + textWidth),
       h = 2 * half + leading * (lines.length - 1);

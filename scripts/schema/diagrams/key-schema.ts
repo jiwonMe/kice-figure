@@ -23,6 +23,8 @@ const entry = object(
     lastBadge: text,
     size: positive,
     height: positive,
+    headSize: positive,
+    headWidth: positive,
     pattern: inkPattern,
     strokeWidth: {...number, minimum: 0},
     stroke: id,

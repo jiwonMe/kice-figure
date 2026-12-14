@@ -272,6 +272,7 @@ export function SelectionMenu({
               {item('branchTest', Diamond, '다음 판단 연결', t.choices.map(v => v ? '예' : '아니요').join(' · '))}
               {item('branchResult', ScrollText, '결론 연결', t.choices.map(v => v ? '예' : '아니요').join(' · '))}
             </>}
+            {t.canConnectPairs && item('pairConnect', ArrowLeftRight, '상호 비판 연결')}
             {t.canConnect && item('connect', ArrowRight, '선택한 두 도형 연결', mod + 'Enter')}
             {t.canReverse && item('reverse', ArrowLeftRight, '연결 방향 반전')}
             {t.canCopyParts && item('partDuplicate', CopyPlus, t.flowNodes ? '도형 복제' : '주석 복제', mod + 'D')}

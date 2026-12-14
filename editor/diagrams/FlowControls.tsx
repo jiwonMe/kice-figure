@@ -338,19 +338,18 @@ export function FlowControls(props: ScienceProps<FlowDiagramMark>) {
     const caption = (k: 'label' | 'caption') => {
       const v = e[k],
         path = [...p, k],
-        title = k === 'label' ? '표기' : '보조 표기'
+        title =
+          q.pair && e.pairLabels
+            ? k === 'label'
+              ? e.from + ' → ' + e.to + ' 표기'
+              : e.to + ' → ' + e.from + ' 표기'
+            : k === 'label'
+              ? '표기'
+              : '보조 표기'
+      const { dx, dy } = q.captionPosition(k, fs)
       return (
         <>
-          <OffsetFields
-            fields={fields}
-            label={title}
-            p={path}
-            value={v}
-            fs={fs}
-            dy={(k === 'label' ? -1 : 1) * fs * 0.72}
-            circle
-            leader
-          />
+          <OffsetFields fields={fields} label={title} p={path} value={v} fs={fs} dx={dx} dy={dy} circle leader />
           {v && (
             <>
               {fields.optional(
@@ -405,6 +404,36 @@ export function FlowControls(props: ScienceProps<FlowDiagramMark>) {
         {route === 'pair' ? (
           <>
             {num([...p, 'separation'], '두 선의 간격', q.headSize, 0.1, 150)}
+            {num([...p, 'pairOffset'], '두 선 함께 이동', 0, -500, 500)}
+            <p className="science-help">
+              선을 끌면 두 화살표가 함께 움직입니다. 바깥쪽 삼각형으로 간격을 조절하세요.
+            </p>
+            <Toggle
+              label="표기가 화살표를 따라 이동"
+              checked={!!e.pairLabels}
+              onChange={(v) => set([...p, 'pairLabels'], v)}
+            />
+            {e.pairLabels && (
+              <>
+                {num([...p, 'labelGap'], '화살표와 글자 간격', (e.label?.fontSize ?? fs) * 0.7, 0, 200)}
+                <button
+                  onClick={() => {
+                    const next = { ...e }
+                    for (const key of ['label', 'caption'] as const)
+                      if (next[key]) {
+                        const label = { ...next[key]! }
+                        delete label.dx
+                        delete label.dy
+                        next[key] = label
+                      }
+                    delete next.labelGap
+                    set(p, next)
+                  }}
+                >
+                  두 표기 위치 초기화
+                </button>
+              </>
+            )}
             <Toggle
               label="점선 테두리"
               checked={!!e.frame}

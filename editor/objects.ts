@@ -11,6 +11,7 @@ import {makeTrajectory} from '../src/physics/mechanics/trajectory-edit'
 import {makeNumberLine} from '../src/charts/number-line-edit'
 import {makeColumn} from '../src/charts/column-edit'
 import {isPiece,makePiece,type Piece} from '../src/apparatus/piece-compose'
+import {critiqueFlow,critiqueKey} from '../src/diagrams/critique'
 import {decisionFlow,decisionKey} from '../src/diagrams/decision'
 import {makeFlow,makeFlowCycle,makeDivision} from '../src/diagrams/flow-edit'
 import {makeLattice} from '../src/chemistry/lattice-presets'
@@ -61,6 +62,8 @@ export type ObjectKind =
   | 'mapLegend'
   | 'decisionFlow'
   | 'decisionKey'
+  | 'critiqueFlow'
+  | 'critiqueKey'
   | 'flowCycle'
   | 'quadrantPlot'
   | 'stepPlot'
@@ -371,6 +374,8 @@ export function createObject(
     case 'divisionTree':return makeDivision(cx,cy,unit)
     case 'mapLegend':return makeMapLegend(cx,cy,unit)
     case 'decisionFlow':return decisionFlow(cx,cy,unit)
+    case 'critiqueFlow':return critiqueFlow(cx,cy,unit)
+    case 'critiqueKey':return critiqueKey(cx,cy,unit)
     case 'decisionKey':return decisionKey(cx,cy,unit)
     case 'flowCycle':return makeFlowCycle(cx,cy,unit)
     case 'flowDiagram':

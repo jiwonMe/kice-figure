@@ -1392,6 +1392,57 @@ export default {
     await drag(h("F1 꼬리 끝"), 13, 8);
     assert((await get()).nodes.find((n) => n.id === "F1").tail.x > old);
   },
+  async critique({page, insert, get, drag, tap, h, pick, click, shot, wait}) {
+    await insert("critiqueFlow");
+    let m = await get();
+    assert.equal(m.links.length, 3);
+    assert.deepEqual(
+      m.links.flatMap((e) => [e.label.text, e.caption.text]),
+      [..."ABCDEF"],
+    );
+    const body = (id) => h(id + " 도형 이동", ".part-outline");
+    await drag(body("N1"), 27, 5);
+    assert((await get()).nodes[0].x > m.nodes[0].x);
+    await pick("편집 대상", "links:E2");
+    const line = h("N3 → N2 연결선", ".part-hit");
+    // boundingBox includes the wide, transparent stroke used for hit testing.
+    const box = await line.evaluate((el) => el.getBoundingClientRect().toJSON());
+    const pt = [box.x + box.width * 0.25, box.y + 0.5];
+    await page.keyboard.down("Shift");
+    await page.mouse.move(...pt);
+    await page.mouse.down();
+    await page.mouse.move(pt[0], pt[1] - 10, {steps: 6});
+    await page.mouse.up();
+    await page.keyboard.up("Shift");
+    await wait(200);
+    const link = (await get()).links[1];
+    assert(link.pairOffset > 0 && link.pairOffset % 5 === 0, JSON.stringify(link));
+    assert.equal(link.separation, m.links[1].separation);
+    await drag(h("N3 → N2 두 선 간격"), 0, 6);
+    const moved = (await get()).links[1];
+    assert(moved.separation > link.separation);
+    assert.equal(moved.pairOffset, link.pairOffset);
+    await click("방향 반전");
+    await wait(180);
+    assert.equal((await get()).links[1].pairOffset, -link.pairOffset);
+    await shot("pair-direction");
+    await page.keyboard.press("Delete");
+    await wait(200);
+    assert.equal((await get()).links.length, 2);
+    await tap(body("N3"));
+    await page.keyboard.down("Shift");
+    await tap(body("N2"));
+    await page.keyboard.up("Shift");
+    const b = await body("N3").boundingBox();
+    await page.mouse.click(b.x + b.width * 0.32, b.y + b.height * 0.5, {button: "right"});
+    await page.getByRole("menuitem", {name: "상호 비판 연결"}).click();
+    await wait(210);
+    m = await get();
+    assert.equal(m.links.length, 3);
+    assert.equal(m.links[2].label.text, "C");
+    assert.equal(m.links[2].caption.text, "D");
+    await shot("pair-critique");
+  },
   async pair({wait, click, shot, get, open, drag, h, pick}) {
     await open("순서도와 분기", "2023-SEP-biology1-Q03-F01");
     const m = await get();
