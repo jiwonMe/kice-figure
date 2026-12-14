@@ -88,6 +88,68 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async aiMath({page, wait, shot, json}){
+    await page.goto("https://figure.test/");
+    const replaceSheet = value=>replace("/marks/0/dsl",value);
+    const log=await service(page,i=>[
+      {summary:"수선이 있는 삼각형을 그렸습니다.",patch:[add({preset:"mathTriangle",set:{dsl:{points:{A:[-0.5,4]},labels:{H:"D"}}}})]},
+      {summary:"수선의 발을 조금 더 띄웠습니다.",patch:[replaceSheet({style:{H:{labelDistance:20}}})],done:true},
+      {summary:"A를 오른쪽으로 옮겼습니다.",patch:[replaceSheet({points:{A:[0.5,4]}})],done:true}
+    ][i]??done);
+    await page.getByRole("button",{name:"수학 작도",exact:true}).click();
+    const modal=page.locator(".ms-dialog");
+    await modal.locator(".ms-ai").click();
+    await page.locator(".ai-panel").waitFor();
+    await page.getByRole("button",{name:"삼각형과 수선",exact:true}).waitFor();
+    await configure(page,{reviews:1,examples:0});
+    await type(page,"삼각형 ABC를 그리고 수선의 발 D를 표시해 줘.");
+    await received(page);
+    assert.equal(log.length,2);
+    assert(log[0].words.includes("mathTriangle →"));
+    assert(log[0].words.includes("KICEDraw."));
+    assert(log[1].words.includes("/marks/0/dsl"));
+    assert(log[1].words.includes("Projection(A onto B -> C)"));
+    assert.notEqual(log[1].images[0],log[0].images[0]);
+    await shot("ai-math-review");
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    const first=(await json()).marks[0];
+    assert.equal(first.type,"mathDiagram");
+    assert.match(first.dsl,/labelDistance=20/);
+    await page.locator(".mc-inspector .mc-primary").click();
+    await modal.locator('[data-mid="A"][data-part="point"]').click();
+    await modal.locator(".ms-ai").click();
+    await page.locator(".ai-context-chip img").waitFor();
+    await shot("ai-math-selected");
+    await type(page,"이 점을 오른쪽으로 1만큼 옮겨 줘");
+    await received(page);
+    assert.equal(log.length,3);
+    assert(log[2].words.includes('"mathObjectIds":["A"]'));
+    assert(log[2].words.includes("Only edit within these layers: /marks/0"));
+    assert(log[2].images.length===2);
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    await wait();
+    assert.equal((await json()).marks[0].dsl,first.dsl.replace("FreePoint(-0.5, 4)","FreePoint(0.5, 4)"));
+  },
+  async aiMathExam({page, json, shot}){
+    const id="2028-SAMPLE-math_sample-Q17-F01";
+    const log=await service(page,()=>({base:id,patch:[replace("/marks/0/dsl",{parameters:{a:1.9}})],done:true}));
+    await start(page);
+    await configure(page,{reviews:1,examples:2});
+    await type(page,"2028학년도 수능 예비문항 수학 17번과 같은 작도에서 a만 1.9로 변경해 줘.");
+    await received(page);
+    assert.equal(log.length,1);
+    assert(log[0].words.includes("Source example "+id));
+    assert(log[0].words.includes("KICEDraw."));
+    assert(log[0].words.includes('"base":"'+id+'"'));
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    const m=(await json()).marks[0];
+    assert.match(m.dsl,/@let: a = 1\.9/);
+    assert(m.dsl.includes("PointOnPath(f"));
+    await shot("ai-math-exam");
+  },
   async illustrationSelection({page, attr, click, wait, shot, json}) {
     const rect = (x, fill) => ({
       type: "rect",

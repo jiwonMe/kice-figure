@@ -1,3 +1,4 @@
+import { createConstruction, relatedConstruction } from '../../src/assistant/constructions'
 import { mapSearchQuery } from '../../src/assistant/world-context'
 import { mapGuidance } from '../../src/assistant/geography'
 import { operationGuide } from '../../src/assistant/guide'
@@ -59,6 +60,7 @@ const kit =
   'Additional preset keys (individual equipment): ' + pieces.map((k) => k + ' · ' + pieceTitle(k)).join(', ')
 export function factory(size: { width: number; height: number }): PresetFactory {
   return (kind, at, page) => {
+    if (kind.startsWith('math.')) return createConstruction(kind, at, page ?? size)
     if (!Object.hasOwn(presets, kind) && !isPiece(kind)) return
     return createObject(kind as ObjectKind, page ?? size, 0, at)
   }
@@ -77,7 +79,9 @@ export function guidance(
   const edit = stage === 'review' || !!scope.selected?.length || (existing && directEdit(task))
   const create = factory(size)
   const geography = mapGuidance(task, doc, scope, create, edit)
+  const construction = relatedConstruction(task)
   const primary = [
+    ...(construction ? [construction] : []),
     ...(geography ? [geography.type] : []),
     ...relatedPresets(task),
     ...pieces.filter((k) => task.includes(pieceTitle(k)) || task.includes(k)),
@@ -101,9 +105,11 @@ export function guidance(
     review: stage === 'review',
     create,
     geography,
-    presets: candidates.map((kind) => (kind === 'geographic' ? (geography?.type ?? 'worldMap') : kind)),
+    presets: candidates.map((kind) =>
+      kind === 'mathDiagram' ? 'mathAxes' : kind === 'geographic' ? (geography?.type ?? 'worldMap') : kind,
+    ),
   })
-  return current + (edit ? '' : '\n' + kit)
+  return current + (edit || current.includes('KICEDraw.') || current.includes('probabilityKit') ? '' : '\n' + kit)
 }
 export async function prepareExamples(rows: Source[], signal: AbortSignal, reference?: ReferenceImage) {
   const editable = new Map<string, Document>()

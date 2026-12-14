@@ -69,7 +69,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     [preview, view] = useState(false)
   const [style, setStyle] = useState(defaults)
   const illustrations = useIllustrationDialog(state)
-  const math = useMathDialog(state.drawing)
+  const math = useMathDialog(state.drawing, state.id)
   const [inserting, showInsert] = useState(false)
   const [savingElement, askStore] = useState<SaveRequest>()
   const [savedElement, showSaved] = useState<string>()
@@ -433,6 +433,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     setTool(next)
   }
   const ai = useAssistant({
+    mathIds: math.actions.selected,
     active,
     present: desk.deck.open.some((v) => v.id === tab.id),
     frame: state,
@@ -693,7 +694,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     </div>
   )
   return (
-    <MathProvider dialog={math} page={state.drawing} add={add} commit={commit} assistant={() => ai.launch()}>
+    <MathProvider dialog={math} page={state.drawing} add={add} commit={commit} assistant={(hasSheet) => ai.launch(hasSheet, true)}>
     <IllustrationProvider dialog={illustrations} page={state.drawing} add={add} commit={commit}>
     <MapProvider
       page={state.drawing}

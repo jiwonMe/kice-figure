@@ -46,7 +46,7 @@ type Props = {
   page: { width: number; height: number }
   apply: (m: Sheet) => CommitResult
   close: () => void
-  assistant: () => void
+  assistant: (ids?: string[]) => void
 }
 export default function MathStudio({ session, page, apply, close, assistant }: Props) {
   const d = useMathDraft(session.initial, session.target),
@@ -98,7 +98,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
       }
       if ((session.path && next.dsl === session.initial.dsl) || (await apply(next))) {
         close()
-        if (ai) requestAnimationFrame(assistant)
+        if (ai) requestAnimationFrame(() => assistant(ids))
       } else d.report('도판에 적용하지 못했습니다. 작도와 배치를 확인하세요.')
     } catch (e) {
       d.report(e)

@@ -34,7 +34,7 @@ function inferFrame(source: Source, points: Record<string, Vec>, w: number, h: n
  * attributes as an ID buffer. Let ClassGeo resolve the same intersections,
  * tangencies, constraints and projections as in the actual print. No
  * approximate reimplementation of those constructions in the UI. */
-export function inspectMath(m: MathDiagramMark, print: MathResult): MathInspection {
+export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true): MathInspection {
   const source = readSource(m.dsl),
     {width, height, renderer, widthMm} = print.scene;
   const lines = source.lines.slice(),
@@ -85,7 +85,7 @@ export function inspectMath(m: MathDiagramMark, print: MathResult): MathInspecti
   // a parametric curve or an oblique projection. No sampled coordinates
   // are stored in the document or the print. Bound work on complex plates.
   for (const q of source.rows) {
-    if (!source.frame || samples.length >= 400 || !pathKinds.has(q.kind)) continue;
+    if (!sample || !source.frame || samples.length >= 400 || !pathKinds.has(q.kind)) continue;
     if (["Segment", "Line", "Vector", "Ray", "Circle"].includes(q.kind)) continue;
     if (q.kind === "Function" && +q.fields.xMax > +q.fields.xMin) continue;
     const count = 48;
@@ -122,6 +122,7 @@ export function inspectMath(m: MathDiagramMark, print: MathResult): MathInspecti
         if (id) labels[id] = print.labels[i];
       });
   } catch {
+    if (sample && samples.length) return inspectMath(m, print, false);
     // A valid advanced construction should stay viewable and editable in
     // source form even if it does not support color annotations.
   }

@@ -1,3 +1,4 @@
+import {editMath} from "./math.js";
 import {normalizeNative} from "./fields.js";
 import {canonicalPath, decodeAnswer} from "./decode.js";
 import {assertFigureSchema} from "../validate.js";
@@ -124,7 +125,9 @@ export function expandMark(raw: unknown, create?: PresetFactory, page?: FigureSp
       throw Error("preset, at, set만 쓸 수 있습니다. 덮어쓸 속성은 set에 넣으세요.");
     const value = create(preset, at, page);
     if (!object(value)) throw Error("에디터에 등록된 전용 요소를 선택하세요. " + preset);
-    return {...structuredClone(value), ...set};
+    const mark = {...structuredClone(value), ...set};
+    if (value.type === "mathDiagram" && object(set?.dsl)) mark.dsl = editMath(value.dsl, set.dsl);
+    return mark;
   }
   const {type, name, ...fields} = raw;
   if (type === "group" && Array.isArray(fields.marks))
@@ -214,6 +217,8 @@ function applyStep(doc: FigureSpec, change: StepChange, scope: EditScope, create
   let value = change.value;
   if (op !== "remove") {
     examine(value);
+    if (key === "dsl" && cur.type === "mathDiagram" && typeof cur.dsl === "string" && object(value))
+      value = editMath(cur.dsl, value);
     if (parts.at(-2) === "marks") value = expandMark(value, create, doc.page);
     if (key === "marks" && Array.isArray(value)) value = value.map((v) => expandMark(v, create, doc.page));
     if (key === "type" && value === "image") throw Error("새 도판은 벡터 도형으로 작성하세요.");

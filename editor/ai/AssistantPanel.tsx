@@ -1,5 +1,5 @@
 import { useIllustrations } from '../illustration/IllustrationProvider'
-import { ImageUp } from 'lucide-react'
+import { ImageUp, Triangle, Sigma, MoveUpRight } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowUp,
@@ -116,26 +116,58 @@ const edits = [
     text: '핵심 위치 두 곳에 각각 A, B 라벨을 추가하고 필요하면 지시선을 그려 줘.',
   },
 ]
+const mathSamples = [
+  {
+    Icon: Triangle,
+    topic: '삼각형과 수선',
+    text: '삼각형 ABC에서 A에서 BC에 내린 수선의 발 H를 표시하고 AH는 점선으로 그려 줘.',
+  },
+  {
+    Icon: ChartSpline,
+    topic: '함수와 넓이',
+    text: '좌표평면에 y=4x−x²과 y=x/2를 그리고 두 곡선 사이의 영역을 연한 회색으로 칠해 줘.',
+  },
+  {
+    Icon: MoveUpRight,
+    topic: '벡터의 합',
+    text: '두 벡터 OA와 OB의 합 OC를 나타내고 평행사변형의 보조선을 점선으로 그려 줘.',
+  },
+]
+const mathEdits = [
+  { Icon: MoveUpRight, topic: '라벨 정리', text: '작도 관계는 유지하고 겹치는 라벨을 빈 곳으로 옮겨 줘.' },
+  { Icon: Sigma, topic: '기호 바꾸기', text: '선택한 지점의 라벨을 P로 바꿔 줘. 다른 기호와 겹치지 않게 해 줘.' },
+  { Icon: Triangle, topic: '보조선 추가', text: '선택한 두 점 사이에 중점 M을 만들고 이름을 표시해 줘.' },
+]
 function Welcome({ ai, blank }: { ai: Assistant; blank: boolean }) {
   return (
     <div className="ai-intro">
       <div className="ai-glyph">
         <Sparkles />
       </div>
-      <h3>{blank ? '어떤 도판을 그릴까요?' : '어디를 바꿔 볼까요?'}</h3>
+      <h3>
+        {ai.mathMode
+          ? blank
+            ? '어떤 작도를 할까요?'
+            : '작도에서 어디를 바꿀까요?'
+          : blank
+            ? '어떤 도판을 그릴까요?'
+            : '어디를 바꿔 볼까요?'}
+      </h3>
       <p>
         {blank
           ? '설명에 어울리는 기출을 찾아 편집 가능한 도판을 만듭니다.'
           : '바꿀 내용을 적어 주세요. 레이어를 선택해 수정할 범위를 좁힐 수 있어요.'}
       </p>
       <div className="ai-examples">
-        {(blank ? samples : edits).map(({ Icon, topic, text }) => (
-          <button key={topic} onClick={() => prompt(ai, text)} title={text}>
-            <Icon />
-            <span>{topic}</span>
-            <ArrowUpRight />
-          </button>
-        ))}
+        {(ai.mathMode ? (blank ? mathSamples : mathEdits) : blank ? samples : edits).map(
+          ({ Icon, topic, text }) => (
+            <button key={topic} onClick={() => prompt(ai, text)} title={text}>
+              <Icon />
+              <span>{topic}</span>
+              <ArrowUpRight />
+            </button>
+          ),
+        )}
       </div>
       {!ai.connection.configured && (
         <button className="ai-link" onClick={() => ai.setup(true)}>

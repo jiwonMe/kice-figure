@@ -1,3 +1,7 @@
+import { peekMath } from '../math/math-runtime'
+import { markPath, child, type Document } from '../model'
+import { containsLayer, hiddenLayer, layerLocks } from '../../src/workspace/layer-selection'
+import type { EditScope } from '../../src/assistant/patch'
 import { currentSelection, locateSelection, focusCrop, type CurrentSelection } from './selectionContext'
 import type { Frame } from '../workspace/useDocuments'
 import type { FocusContext } from '../../src/assistant/protocol'
@@ -131,6 +135,32 @@ export async function sampleSelection(
   } finally {
     holder.remove()
   }
+}
+// Typeset labels are paths in the SVG. The construction engine also sees
+// their boxes and can identify an overlapping label by its source ID.
+export function mathWarnings(doc: Document, scope: EditScope) {
+  const notes: string[] = []
+  const fixed = new Set([...(scope.hidden ?? []), ...layerLocks(doc)])
+  function visit(marks: NonNullable<Document['marks']>, prefix = '') {
+    for (const [i, m] of marks.entries()) {
+      const id = child(prefix, i)
+      if (hiddenLayer(id, fixed)) continue
+      if (m.type === 'group') visit(m.marks ?? [], id)
+      if (
+        m.type !== 'mathDiagram' ||
+        (scope.selected?.length && !scope.selected.some((k) => containsLayer(k, id)))
+      )
+        continue
+      const result = peekMath(m)
+      const path = '/' + markPath(id).join('/') + '/dsl'
+      for (const w of result?.scene.warnings ?? []) {
+        if (notes.length >= 6) break
+        notes.push([path, w.code, w.objectId, w.message.slice(0, 150)].filter(Boolean).join(' '))
+      }
+    }
+  }
+  visit(doc.marks ?? [])
+  return notes
 }
 /** Use the sanitized, evaluated scene at its print dimensions. The feedback
  * image excludes all handles, guides, selection boxes and hidden layers. */

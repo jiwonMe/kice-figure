@@ -228,17 +228,8 @@ export function setAxes(dsl: string, enabled: boolean, update: Fields = {}) {
   };
   return setDirective(dsl, "axes", formatFields(fields));
 }
-export function makeFunction(
-  dsl: string,
-  expr: string,
-  range: [number, number],
-  id?: string,
-  extra: Fields = {},
-): Edit {
-  const s = readSource(dsl);
-  const fn = id ?? freeId(s, "f");
-  const [xMin, xMax] = range;
-  const formula = expr
+export function normalizeFormula(expr: string) {
+  return expr
     .trim()
     .replace(/^(?:[yf]|[a-zA-Z_]\w*\(x\))\s*=\s*/, "")
     .replaceAll("−", "-")
@@ -247,6 +238,19 @@ export function makeFunction(
     .replaceAll("π", "pi")
     .replaceAll("×", "*")
     .replaceAll("÷", "/");
+}
+export function makeFunction(
+  dsl: string,
+  expr: string,
+  range: [number, number],
+  id?: string,
+  extra: Fields = {},
+  preferredId = "f",
+): Edit {
+  const s = readSource(dsl);
+  const fn = id ?? freeId(s, preferredId);
+  const [xMin, xMax] = range;
+  const formula = normalizeFormula(expr);
   if (!formula || !Number.isFinite(xMin + xMax) || xMax <= xMin) throw Error("함수식과 정의역의 시작·끝을 확인하세요.");
   const args = [quote(formula)],
     fields = {xMin: tidy(xMin), xMax: tidy(xMax), ...extra};

@@ -22,9 +22,9 @@ export function MathLayer({
   warn: (s: string) => void
 }) {
   const output = peekMath(mark)
-  const [selected, select] = useState<string[]>([])
   const [renaming, rename] = useState<string>()
   const math = useMathActions()
+  const { selected, select } = math
   if (!output) return null
   return (
     <div className="mc-board-overlay" data-slot="math-layer" style={{ left: origin.x * z, top: origin.y * z }}>

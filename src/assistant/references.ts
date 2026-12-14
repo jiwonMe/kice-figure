@@ -30,7 +30,17 @@ const aliases = [
     "projectile",
   ],
   ["inclineTrack", "빗면", "비탈면", "경사면", "도르래", "줄로연결된물체", "마찰구간", "pulley"],
-  ["sedimentSurface", "퇴적 지표", "원형 용기", "점토", "건열 시료", "연흔 사진", "건열 사진", "갈라진 지표", "퇴적물 관찰"],
+  [
+    "sedimentSurface",
+    "퇴적 지표",
+    "원형 용기",
+    "점토",
+    "건열 시료",
+    "연흔 사진",
+    "건열 사진",
+    "갈라진 지표",
+    "퇴적물 관찰",
+  ],
   ["sedimentBlock", "퇴적 구조", "퇴적층", "점이 층리", "사층리", "연흔", "건열", "점이층리", "물결 자국", "퇴적물"],
   ["strata", "지층", "주상도", "단층", "암맥", "암상", "층서", "부정합", "관입", "습곡", "지질단면", "fault"],
   [
@@ -48,16 +58,63 @@ const aliases = [
     "시계열",
     "linegraph",
   ],
-  ["radarChart","방사형그래프","레이더차트","거미줄그래프","마름모그래프","삼각형그래프","지표별비교"],
-  ["bubbleChart","거품그래프","버블차트","원의크기","원의면적","원의넓이","수치와원","비례원","원크기","원그래프산점도"],
-  ["comboChart","월평균기온","월별기온비교","강수량차이","기온차이","시계열","연도별추이","연도간격","묶음누적막대","기후그래프","기온과강수량","기온의연교차","연강수량","두축생략","월강수량","성비","이중축","복합그래프","연령별인구","연령층별인구비율","누적막대와점"],
+  ["radarChart", "방사형그래프", "레이더차트", "거미줄그래프", "마름모그래프", "삼각형그래프", "지표별비교"],
+  [
+    "bubbleChart",
+    "거품그래프",
+    "버블차트",
+    "원의크기",
+    "원의면적",
+    "원의넓이",
+    "수치와원",
+    "비례원",
+    "원크기",
+    "원그래프산점도",
+  ],
+  [
+    "comboChart",
+    "월평균기온",
+    "월별기온비교",
+    "강수량차이",
+    "기온차이",
+    "시계열",
+    "연도별추이",
+    "연도간격",
+    "묶음누적막대",
+    "기후그래프",
+    "기온과강수량",
+    "기온의연교차",
+    "연강수량",
+    "두축생략",
+    "월강수량",
+    "성비",
+    "이중축",
+    "복합그래프",
+    "연령별인구",
+    "연령층별인구비율",
+    "누적막대와점",
+  ],
   ["columnChart", "막대그래프", "가로막대", "묶은막대", "누적막대", "세로막대", "구성비막대", "띠그래프", "barchart"],
   ["circuit", "회로", "전기회로", "회로도", "전구", "저항", "축전기", "전압계", "전류계", "병렬연결", "직렬연결"],
   ["pendulum", "진자", "단진동", "실에매달린", "그네"],
   ["molecule", "분자구조", "구조식", "화학결합", "탄화수소", "전자쌍", "공유결합", "molecular"],
   ["electronShell", "전자껍질", "원자모형", "전자가배치", "보어모형"],
   ["orbitalBoxes", "전자배치", "오비탈", "스핀"],
-  ["flowDiagram", "순서도", "흐름도", "알고리즘", "분기도", "판별과정", "비판의방향","상호비판","판단방향", "사상가의입장", "출발조건","예아니요","flowchart"],
+  [
+    "flowDiagram",
+    "순서도",
+    "흐름도",
+    "알고리즘",
+    "분기도",
+    "판별과정",
+    "비판의방향",
+    "상호비판",
+    "판단방향",
+    "사상가의입장",
+    "출발조건",
+    "예아니요",
+    "flowchart",
+  ],
   ["pedigree", "가계도", "가족관계"],
   ["particleScene", "입자모형", "용액속", "이온모형", "기체분자"],
   ["vesselSystem", "기체용기", "피스톤", "콕", "실린더", "기체압력"],
@@ -69,7 +126,25 @@ const aliases = [
   ["orbitSystem", "공전", "케플러", "행성궤도", "타원궤도", "위성의운동"],
   ["pointCloud", "산점도", "산포도", "점분포", "전자구름", "scatter"],
   ["periodChart", "지질시대", "연대표", "시기별"],
-  ["table", "정규분포표","확률분포표","표를그려", "표를만들", "표그려", "표만들", "행열", "도표", "비교표", "자료표", "교차표", "대각선머리글", "사선셀", "답란표", "답란이있는표", "빈칸이있는표"],
+  [
+    "table",
+    "정규분포표",
+    "확률분포표",
+    "표를그려",
+    "표를만들",
+    "표그려",
+    "표만들",
+    "행열",
+    "도표",
+    "비교표",
+    "자료표",
+    "교차표",
+    "대각선머리글",
+    "사선셀",
+    "답란표",
+    "답란이있는표",
+    "빈칸이있는표",
+  ],
   [
     "geographic",
     "지도",
@@ -111,7 +186,28 @@ const aliases = [
   ["railCircuit", "도체막대", "금속막대", "도체레일"],
   ["examDialogue", "대화문", "갑을병", "토론", "문답", "화자", "지문", "발언", "설명문", "제시문", "문단"],
   ["examPaper", "자료지", "종이클립", "제본", "수첩", "게시판", "보기상자"],
-  ["probabilityKit","카드","타일","공주머니","좌석","의자","동전","주사위","구슬","확률과통계","원순열"],
+  [
+    "mathDiagram",
+    "함수그래프",
+    "함수의그래프",
+    "도함수",
+    "이차함수",
+    "정적분",
+    "삼각형",
+    "극한과연속",
+    "좌표평면",
+    "수학작도",
+    "평면벡터",
+    "기하작도",
+    "수선의발",
+    "공간도형",
+    "이차곡선",
+    "타원의",
+    "쌍곡선",
+    "kicedraw",
+    "classgeo",
+  ],
+  ["probabilityKit", "카드", "타일", "공주머니", "좌석", "의자", "동전", "주사위", "구슬", "확률과통계", "원순열"],
   ["examCard", "설명카드", "번호설명", "지시선", "답란", "빈칸"],
   ["symbolLegend", "범례", "기호설명"],
   ["inductionLoop", "도선고리", "금속고리", "전자기유도", "원형고리"],
@@ -163,24 +259,59 @@ function details(raw: string) {
     );
   const year = Number(/20(?:1|2|3)\d/.exec(q)?.[0]);
   const number = Number(/(?:q|문항)?(\d{1,2})\s*(?:번|문항)|q(\d{2})/i.exec(q)?.slice(1).find(Boolean));
-  const exam = /6\s*(?:월|평|모)|jun/.test(q)
-    ? "JUN"
-    : /9\s*(?:월|평|모)|sep/.test(q)
-      ? "SEP"
-      : /수능|csat/.test(q)
-        ? "CSAT"
-        : undefined;
+  const sample = /예시\s*문항|예비\s*문항|예비\s*평가|sample|2028.*(?:수학|수능)/.test(q);
+  const exam = sample
+    ? "SAMPLE"
+    : /6\s*(?:월|평|모)|jun/.test(q)
+      ? "JUN"
+      : /9\s*(?:월|평|모)|sep/.test(q)
+        ? "SEP"
+        : /수능|csat/.test(q)
+          ? "CSAT"
+          : undefined;
   const s = q.match(/(물리(?:학)?|화학|생명(?:과학)?|지구(?:과학)?|물|화|생|지)([12])(?=[^0-9]|$)/);
+  const math = sample
+    ? "수학예시문항"
+    : /확률과통계|확통|mathprob/.test(canon(q))
+      ? "확률과통계"
+      : /미적분|미적(?:\s|\d|$)|mathcalc/.test(q)
+        ? "미적분"
+        : /기하(?!급수)|mathgeo/.test(q)
+          ? "기하"
+          : /수학|수능공통|mathcommon/.test(canon(q)) && (!number || number <= 22)
+            ? "수학공통"
+            : undefined;
   const subject =
     ["한국지리", "세계지리", "동아시아사", "세계사", "정치와법", "사회문화", "윤리와사상", "생활과윤리", "경제"].find(
       (t) => canon(q).includes(t),
     ) ??
+    math ??
     (s
       ? ({물: "물리학", 화: "화학", 생: "생명과학", 지: "지구과학"} as Record<string, string>)[s[1][0]] + s[2]
       : undefined);
   return {year, number, exam, subject};
 }
 
+const mathTerms = new Map(
+  Object.entries({
+    Projection: "수선의 발 정사영",
+    Intersect: "교점",
+    MidPoint: "중점",
+    Circle: "원 반지름",
+    Arc: "원호",
+    Tangent: "접점",
+    Function: "함수 그래프",
+    FuncTangent: "접선",
+    FillRegion: "음영 영역",
+    Vector: "벡터",
+    Hyperbola: "쌍곡선",
+    Ellipse: "타원",
+    QuadraticFD: "포물선",
+    ParametricCurve: "매개변수 곡선",
+    Scene3D: "공간도형",
+    Centroid: "무게중심",
+  }),
+);
 /** Extract short author-supplied terms at build time. Never index the complete
  * scene graph, encoded images, equations or long data columns. */
 export function figureTerms(marks: unknown[]) {
@@ -190,6 +321,12 @@ export function figureTerms(marks: unknown[]) {
     if (Array.isArray(x)) {
       for (const child of x.slice(0, 28)) visit(child, depth + 1);
       return;
+    }
+    if ("type" in x && x.type === "mathDiagram" && "dsl" in x && typeof x.dsl === "string") {
+      for (const [, kind] of x.dsl.matchAll(/^\s*\w+\s*:\s*(\w+)\s*\(/gm)) {
+        const term = mathTerms.get(kind);
+        if (term) out.add(term);
+      }
     }
     for (const [key, v] of Object.entries(x)) {
       if (

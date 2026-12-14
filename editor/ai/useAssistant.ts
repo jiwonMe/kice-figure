@@ -14,14 +14,14 @@ import {
 import { ProviderError } from '../../src/assistant/wire'
 import { currentSelection } from './selectionContext'
 import type { FocusContext } from '../../src/assistant/protocol'
-import { layerIds } from '../canvas/selection'
+import { node } from '../model'
 import type { Entry } from '../assets/library-data'
 import type { Frame } from '../workspace/useDocuments'
 import type { Reference } from '../assets/Reference'
 import { draw, type Drawing } from '../render'
 import { useConnection, modelName } from './connection'
 import { complete } from './transport'
-import { inspectRender, sampleSelection } from './proof'
+import { inspectRender, mathWarnings, sampleSelection } from './proof'
 import { factory, guidance, prepareExamples, relevant, type Source } from './sources'
 export type Option = Version<Drawing>
 export type Status = 'search' | 'snapshot' | ProgressEvent['stage'] | 'finished' | 'stopped' | 'error'
@@ -56,6 +56,7 @@ type Job = {
 const working = (job?: Job) => !!job && !['error', 'finished', 'stopped'].includes(job.step)
 export type Assistant = ReturnType<typeof useAssistant>
 type Props = {
+  mathIds: string[]
   active: boolean
   present: boolean
   frame: Frame
@@ -68,6 +69,7 @@ type Props = {
   separate: (v: Option, source: Frame) => Promise<void>
 }
 export function useAssistant({
+  mathIds,
   frame,
   rows,
   reference,
@@ -81,6 +83,7 @@ export function useAssistant({
 }: Props) {
   const connection = useConnection()
   const [open, show] = useState(false)
+  const [mathIntent, setMathIntent] = useState(false)
   const [settings, setup] = useState(false)
   const [prompt, type] = useState('')
   const [only, limit] = useState(false)
@@ -103,19 +106,23 @@ export function useAssistant({
   const current = job?.versions[index]
   const stale = !!job && (job.source.doc !== frame.doc || job.source.hidden !== frame.hidden)
   const [dismissed, omit] = useState('')
-  const [preview, picture] = useState<{ frame: Frame; value: FocusContext }>()
+  const [preview, picture] = useState<{ frame: Frame; key: string; value: FocusContext }>()
   const basis = current && job ? job.source : frame
-  const context = useMemo(() => (active && open ? currentSelection(basis) : undefined), [active, open, basis])
+  const context = useMemo(
+    () => (active && open ? currentSelection(basis, mathIds) : undefined),
+    [active, open, basis, mathIds],
+  )
+  const mathMode = mathIntent || context?.ids.some((id) => node(basis.doc, id)?.type === 'mathDiagram')
   const selected = context?.editable ?? []
   const contextual = !!context && (only || context.key !== dismissed)
-  const sample = contextual && preview?.frame === basis ? preview.value : undefined
+  const sample = contextual && preview?.frame === basis && preview.key === context?.key ? preview.value : undefined
   useEffect(() => {
     if (!context || !contextual || sample || busy) return
     const abort = new AbortController()
     const timer = setTimeout(() => {
       void sampleSelection(basis, context, abort.signal)
         .then((value) => {
-          if (!abort.signal.aborted) picture({ frame: basis, value })
+          if (!abort.signal.aborted) picture({ frame: basis, key: context.key, value })
         })
         .catch(() => {
           /* The submit path retries and reports failures. */
@@ -171,10 +178,11 @@ export function useAssistant({
     if (!present) control.current?.abort()
   }, [present])
   useEffect(() => () => control.current?.abort(), [])
-  function launch(selectedOnly?: boolean) {
+  function launch(selectedOnly?: boolean, math = false) {
+    setMathIntent(math)
     if (selectedOnly !== undefined) {
       omit('')
-      limit(selectedOnly && !!layerIds(frame).length)
+      limit(selectedOnly)
     }
     show(true)
     inspect(true)
@@ -298,7 +306,9 @@ export function useAssistant({
       signal.throwIfAborted()
       stageOfFailure = 'snapshot'
       patch({ step: 'snapshot', missing: refs.missing.length })
+      const scope = { selected: scoped, hidden: source.hidden }
       const before = start ?? (await inspectRender(source.drawing, source.hidden, signal))
+      if (!start) before.notes.push(...mathWarnings(input, scope))
       signal.throwIfAborted()
       const selectedArea =
         context && contextual ? (sample ?? (await sampleSelection(source, context, signal))) : undefined
@@ -306,7 +316,6 @@ export function useAssistant({
       patch({ before: initial.before ?? before, context: selectedArea })
       let versions = prior
       let tick = 0
-      const scope = { selected: scoped, hidden: source.hidden }
       const create = factory(before.drawing)
       const render = async (doc: Frame['doc'], signal: AbortSignal) => {
         const drawing = await draw(doc)
@@ -314,6 +323,7 @@ export function useAssistant({
         const proof = await inspectRender(drawing, source.hidden, signal)
         if (doc.marks?.length && proof.notes.includes('표시되는 요소가 없습니다.'))
           throw Error('아트보드 안에 보이는 도형이 없습니다. 좌표와 크기를 확인해 주세요.')
+        proof.notes.push(...mathWarnings(doc, scope))
         return proof
       }
       let hints = ''
@@ -330,7 +340,7 @@ export function useAssistant({
         create,
         guidance: (doc, stage) =>
           (hints = guidance(
-            [task, ...lookup.queries].join(' '),
+            [task, ...lookup.queries, ...(mathMode ? ['수학 작도'] : [])].join(' '),
             doc,
             examples,
             before.drawing,
@@ -454,6 +464,7 @@ export function useAssistant({
     launch,
     hide,
     prompt,
+    mathMode,
     type,
     connection,
     settings,

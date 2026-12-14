@@ -1,3 +1,6 @@
+import { peekMath } from '../math/math-runtime'
+import { readSource } from '../../src/math/source'
+import type { MathDiagramMark } from '../../src/math/types'
 import { containsLayer, layerLocks, lockOwner, hiddenLayer } from '../../src/workspace/layer-selection'
 import { unionBounds, type LayerBox } from '../../src/workspace/layer-geometry'
 import { partBounds } from '../../src/circuits/circuit-palette'
@@ -16,21 +19,26 @@ const readable = (s: string) =>
 function layerName(frame: Frame, id: string) {
   return readable(label(node(frame.doc, id), Number(id.split('.').at(-1))))
 }
-export function currentSelection(frame: Frame) {
+export function currentSelection(frame: Frame, mathIds: string[] = []) {
   const ids = layerIds(frame).filter((id) => node(frame.doc, id) && !hiddenLayer(id, frame.hidden))
   if (!ids.length) return
   const locks = layerLocks(frame.doc)
   const editable = ids.filter((id) => !lockOwner(id, locks))
   const parts = partIds(frame)
   const names = ids.map((id) => layerName(frame, id))
-  const single = frame.focusWire
-    ? '도선 구간'
-    : parts.length > 1
-      ? parts.length + '개 요소'
-      : parts[0]?.label || parts[0]?.focus
+  const mark = ids.length === 1 && node(frame.doc, ids[0])
+  const sheet = mark && mark.type === 'mathDiagram' && mathIds.length ? readSource(mark.dsl) : undefined
+  const math = sheet ? mathIds.filter((id) => sheet.byId.has(id)).slice(0, 32) : []
+  const single = math.length
+    ? math.join(', ')
+    : frame.focusWire
+      ? '도선 구간'
+      : parts.length > 1
+        ? parts.length + '개 요소'
+        : parts[0]?.label || parts[0]?.focus
   const caption =
     ids.length > 1 ? ids.length + '개 레이어' : single ? names[0] + ' · ' + readable(single) : names[0]
-  return { ids, editable, names, caption, key: JSON.stringify([ids, parts, frame.focusWire]) }
+  return { ids, editable, names, caption, math, key: JSON.stringify([ids, parts, frame.focusWire, math]) }
 }
 export type CurrentSelection = NonNullable<ReturnType<typeof currentSelection>>
 function component(m: RecordNode, key: string) {
@@ -120,6 +128,18 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection) {
         /* The layer box remains available for specialized, non-geometric handles. */
       }
     }
+    if (selected.math.length && m.type === 'mathDiagram') {
+      const inspection = peekMath(m as MathDiagramMark)?.inspection
+      const b = boxes.get(id)
+      if (inspection && b) {
+        for (const key of selected.math) {
+          const point = inspection.points[key],
+            label = inspection.labels[key]
+          if (point) focusBoxes.push({ x: b.x + point.x - 6, y: b.y + point.y - 6, w: 12, h: 12 })
+          if (label) focusBoxes.push({ x: b.x + label.x, y: b.y + label.y, w: label.width, h: label.height })
+        }
+      }
+    }
     const area = focusBoxes.filter(finite)
     if (area.length) regions.push(...area)
     else if (boxes.has(id)) regions.push(boxes.get(id)!)
@@ -134,7 +154,12 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection) {
         point: handle ? [round(handle.x), round(handle.y)] : undefined,
       }
     })
-    return { ...details, ...(parts.length ? { parts } : {}), wire }
+    return {
+      ...details,
+      ...(selected.math.length ? { mathObjectIds: selected.math, editPath: path + '/dsl' } : {}),
+      ...(parts.length ? { parts } : {}),
+      wire,
+    }
   })
   const boxesOnPaper = regions.filter(
     (b) => finite(b) && b.x < drawing.width && b.y < drawing.height && b.x + b.w >= 0 && b.y + b.h >= 0,

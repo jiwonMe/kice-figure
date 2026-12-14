@@ -1,3 +1,4 @@
+import {mathExample, mathInstructions} from "./math.js";
 import {validLabelPath} from "./output.js";
 import {definitions, resolve} from "./fields.js";
 import type {FigureSpec} from "../types.js";
@@ -115,6 +116,7 @@ function currentPaths({doc, scope, task, focus}: Pick<GuideOptions, "doc" | "sco
   const labels: string[] = [];
   let incomplete = false;
   const themes = pathThemes.filter(([test]) => test.test(task)).map(([, target]) => target);
+  const sheets: {path: string; dsl: string}[] = [];
   const typeScores = new Map<string, number>();
 
   let walked = 0;
@@ -189,7 +191,12 @@ function currentPaths({doc, scope, task, focus}: Pick<GuideOptions, "doc" | "sco
       if (mark.type === "group" && Array.isArray(mark.marks)) layers(mark.marks, id);
       if (scope.selected?.length && !scope.selected.some((k) => containsLayer(k, id))) continue;
       const start = paths.length;
-      visit(mark, "/" + markPath(id).join("/"), 0);
+      const path = "/" + markPath(id).join("/");
+      if (mark.type === "mathDiagram") {
+        incomplete = true;
+        sheets.push({path: path + "/dsl", dsl: mark.dsl});
+      }
+      visit(mark, path, 0);
       if (mark.type) {
         let score = typeScores.get(mark.type) ?? 0;
         for (let p = start; p < paths.length; p++) score = Math.max(paths[p].weight, score);
@@ -205,7 +212,12 @@ function currentPaths({doc, scope, task, focus}: Pick<GuideOptions, "doc" | "sco
     }
   }
   const types = [...typeScores.keys()].sort((a, b) => typeScores.get(b)! - typeScores.get(a)!);
-  return {types, labels: incomplete ? [] : labels, paths: paths.sort((a, b) => b.weight - a.weight).slice(0, 22)};
+  return {
+    types,
+    sheets,
+    labels: incomplete ? [] : labels,
+    paths: paths.sort((a, b) => b.weight - a.weight).slice(0, 22),
+  };
 }
 /** Only offer a closed list if all readable labels fit and the entire
  * request is a rename. Ambiguous changes retain the regular patch language. */
@@ -262,15 +274,29 @@ export function operationGuide(o: GuideOptions) {
     if (line && line.length + size() + 1 < budget) lines.push(line);
   }
   const contract = new Set<string>();
+  let math = false;
+  function showMath() {
+    if (!math) add(mathInstructions);
+    math = true;
+  }
+  function showSheet({path, dsl}: {path: string; dsl: string}, first: StepChange[] = [], base?: string) {
+    showMath();
+    const value = mathExample(dsl, o.task);
+    return verified(o, [...first, {op: "replace", path, value}], base)?.example;
+  }
   if (o.geography) add(o.geography.hint);
   if (!blank) {
-    const {types, paths} = currentPaths(o);
+    const {types, paths, sheets} = currentPaths(o);
+    for (const sheet of sheets.slice(0, 3)) {
+      const command = showSheet(sheet);
+      if (command) add("Verified math edit example (change only requested IDs): " + command);
+    }
     if (types.includes("bitmapPlate"))
       add(
         "bitmapPlate is an existing illustration. Keep the raster, URL, hidden and locked notes intact. Edit visible notes by index. For new notes add to /notes/- inside that plate. Only note coordinates are normalized to the image (x,y 0..1). A label needs kind=label, text, x, y. A leader needs kind=leader, text, a={x,y}, b={x,y} with a at the target and b at the caption center.",
       );
     if (paths.length) {
-      const command = example(o, paths);
+      const command = sheets.length ? undefined : example(o, paths);
       if (command)
         add("EXISTING FIGURE. Syntax example with a verified CURRENT path (change the value as requested): " + command);
       add("Current editable paths and values (subset):");
@@ -297,7 +323,10 @@ export function operationGuide(o: GuideOptions) {
       add(key + " → " + result.example);
       contract.add(mark.type);
       const {paths} = currentPaths({...o, doc: result.doc, scope: {selected: [String(index)]}, focus: undefined});
-      const syntax = example(o, paths, start);
+      const syntax =
+        mark.type === "mathDiagram"
+          ? showSheet({path: "/marks/" + index + "/dsl", dsl: mark.dsl}, start)
+          : example(o, paths, start);
       if (syntax && count === 0) add("Insert then customize (syntax only, replace the example value): " + syntax);
       const sample = show(mark);
       if (sample.length <= 1650 && size() + sample.length < budget - 2800) {
@@ -313,8 +342,8 @@ export function operationGuide(o: GuideOptions) {
       if (!/^[\w.-]{1,140}$/.test(id)) continue;
       const base = verified(o, [], id);
       if (!base) continue;
-      const {paths} = currentPaths({...o, doc: source, scope: {}, focus: undefined});
-      const syntax = example(o, paths, [], id);
+      const {paths, sheets} = currentPaths({...o, doc: source, scope: {}, focus: undefined});
+      const syntax = sheets.length ? showSheet(sheets[0], [], id) : example(o, paths, [], id);
       add(
         "Optional alternative for a close match only. base copies the entire editable source. Paths refer to that source: " +
           (syntax ?? base.example),
@@ -323,6 +352,10 @@ export function operationGuide(o: GuideOptions) {
       break;
     }
   }
+  if (contract.has("probabilityKit"))
+    add(
+      'Use probabilityKit for an entire arrangement. Set items to an array of objects, e.g. [{"text":"1"},{"text":"2","shade":"pale"},{"text":"$a^2$"}]. Do not use one mark per item. Use the native table presets for distributions.',
+    );
   if (!lines.length && blank)
     add("Choose the relevant preset key and insert it with the add operation at /marks/-. Use a short complete patch.");
   const rules = [...contract].map((t) => signature(t, review ? 850 : 1450)).filter(Boolean);

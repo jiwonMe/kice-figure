@@ -1,4 +1,4 @@
-import { createContext, lazy, Suspense, useContext, useState, type ReactNode } from 'react'
+import { createContext, lazy, Suspense, useContext, useState, useLayoutEffect, type ReactNode } from 'react'
 import type { MathDiagramMark as Sheet, Vec } from '../../src/math/types'
 import type { Path } from '../model'
 import type { CommitChanges, CommitResult } from '../canvas/useDropPreview'
@@ -13,6 +13,8 @@ export type Session = {
   at?: Vec
 }
 type MathActions = {
+  selected: string[]
+  select: (ids: string[]) => void
   start: (where?: Vec, content?: string) => void
   edit: (mark: Sheet, path: Path, target?: string, panel?: Session['panel']) => void
 }
@@ -23,9 +25,15 @@ export function useMathActions() {
   return value
 }
 type Page = { width: number; height: number }
-export function useMathDialog(page: Page) {
+export function useMathDialog(page: Page, layer: string) {
+  const [selected, select] = useState<string[]>([])
+  useLayoutEffect(() => {
+    select((ids) => (ids.length ? [] : ids))
+  }, [layer])
   const [session, open] = useState<Session>()
   const actions: MathActions = {
+    selected,
+    select,
     start: (where, content = mathPresets.mathBlank.dsl) => {
       const at = where ?? { x: page.width / 2, y: page.height / 2 }
       const unit = Math.min(page.width / 660, page.height / 353)
@@ -49,7 +57,7 @@ export function MathProvider({
   page: Page
   commit: CommitChanges
   add: (mark: Sheet) => CommitResult
-  assistant: () => void
+  assistant: (hasSheet: boolean) => void
 }) {
   const { session, open, actions } = dialog
   return (
@@ -66,7 +74,10 @@ export function MathProvider({
           <Studio
             session={session}
             page={page}
-            assistant={assistant}
+            assistant={(ids) => {
+              dialog.actions.select(ids ?? [])
+              assistant(ids !== undefined)
+            }}
             close={() => open(undefined)}
             apply={(mark) => (session.path ? commit([[session.path, mark]]) : add(mark))}
           />
