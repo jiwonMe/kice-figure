@@ -228,7 +228,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
   if (!isolate) outline(cached.land, m.landFill ?? "#ffffff", false, !!underlays.length);
   const labels: Mark[] = [];
   const patterns = new MapPatterns();
-  const cards = new MapCards();
+  const cards = new MapCards(m);
   for (const [id, row] of validateRegions(m.countries ?? [], countryIds, m.classes)) {
     if (isolate || (allow && !allow.includes(id))) continue;
     let matches = geo.countries.filter((f) => f.id === id);

@@ -127,6 +127,7 @@ export interface PinReadout {
   strokeWidth?: number;
 }
 export interface MapPin {
+  pie?: import("./pin-pie.js").PinPie;
   readout?: PinReadout;
   /** Magnitude used by a map's area or interval symbols. */
   value?: number;
@@ -257,5 +258,6 @@ export interface WorldMapMark {
   divisions?: MapDivisions;
   classes?: MapClasses;
   pinScale?: import("./pin-scale.js").PinScale;
+  pieStyle?: import("./pin-pie.js").PieStyle;
   pins?: MapPin[];
 }

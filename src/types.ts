@@ -117,6 +117,7 @@ export type {KoreaMapMark,KoreaView,KoreaInset,KoreaScaleBar} from "./maps/korea
 export type {MapRegion, MapClasses} from "./maps/map-regions.js";
 import type {WorldMapMark} from "./maps/world-map.js";
 export type {WorldMapMark, MapPin, MapEnlargement, WorldScaleBar} from "./maps/world-map.js";
+export type {PinPie, PinSlice, PieStyle, PieSeries} from "./maps/pin-pie.js";
 import type {BarSeriesMark} from "./charts/bar-series.js";
 import type {SarcomereMark, LocusTrackMark, CladogramMark} from "./biology/living-types.js";
 import type {MoleculeMark, ElectronShellMark, PlateauSeriesMark} from "./chemistry/chemistry-types.js";

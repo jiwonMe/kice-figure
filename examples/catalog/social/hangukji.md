@@ -2,7 +2,7 @@
 
 # 한국지리
 
-[과목 목록](../../README.md) · 109 / 276개 편집 가능
+[과목 목록](../../README.md) · 110 / 276개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -10,6 +10,7 @@
 
 | 시험 | 문항 | 유형 | 주요 요소 | 에디터 | 파일 |
 | --- | --- | --- | --- | --- | --- |
+| 수능 | 9번 F01 | 위치점도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-CSAT-hangukji-Q09-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-hangukji-Q09-F01) | [JSON](../../reference/2027-CSAT-hangukji-Q09-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_한국지리_2027-CSAT-hangukji-Q09-F01.png) |
 | 수능 | 11번 F01 | 행정구역·국가 식별도 | 한국 지도 · 순서도와 분기 | [편집](https://kice-figure.vercel.app/?figure=2027-CSAT-hangukji-Q11-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-hangukji-Q11-F01) | [JSON](../../reference/2027-CSAT-hangukji-Q11-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-CSAT-hangukji-Q11-F01.png) |
 | 수능 | 12번 F01 | 행정구역·국가 식별도 | 표 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-CSAT-hangukji-Q12-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-hangukji-Q12-F01) | [JSON](../../reference/2027-CSAT-hangukji-Q12-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2027-CSAT-hangukji-Q12-F01.png) |
 | 수능 | 17번 F01 | 주제별 범주 분포도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-CSAT-hangukji-Q17-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-hangukji-Q17-F01) | [JSON](../../reference/2027-CSAT-hangukji-Q17-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/주제별%20범주%20분포도/대표_한국지리_2027-CSAT-hangukji-Q17-F01.png) |

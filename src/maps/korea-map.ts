@@ -57,6 +57,7 @@ export interface KoreaMapMark {
   fontSize?: number;
   /** Longitude / latitude in degrees. Independent of the administrative level. */
   pinScale?: import("./pin-scale.js").PinScale;
+  pieStyle?: import("./pin-pie.js").PieStyle;
   pins?: MapPin[];
   routes?: MapRoute[];
   regions?: MapRegion[];
@@ -75,7 +76,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
   const marks: Mark[] = [],
     labels: Mark[] = [];
   const patterns = new MapPatterns();
-  const cards = new MapCards();
+  const cards = new MapCards(m);
   // A merged base layer prevents pale seams between un-stroked polygons.
   if (coast)
     marks.push({

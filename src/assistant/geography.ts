@@ -75,6 +75,7 @@ export function mapTerms(marks: FigureMark[]) {
     if (m.pinScale)
       terms.add(m.pinScale.mode === "area" ? "비례원 지도 원의 넓이" : "도형표현도 구간별 원의 크기 명암 계급 원 기호");
     if (m.pins?.some((p) => p.readout)) terms.add("지점 수치 상자 관측값 규모");
+    if (m.pieStyle) terms.add("지점별 원그래프 도넛그래프 구성비 " + m.pieStyle.series.map((q) => q.text).join(" "));
     if (m.pins?.some((p) => p.card?.coordinates)) terms.add("위도 경도 도분초 좌표 카드");
     if (m.type === "koreaMap") {
       terms.add("한국지도 한국지리 행정구역");
@@ -158,7 +159,9 @@ export function mapGuidance(
   const current = maps(doc.marks ?? [], scope);
   if (!current.length && scope.selected?.length) return;
   const water = riverIntent(query);
+  const pie = /원그래프|도넛차트|도넛그래프|구성비|항만별|품목별비중|piechart/.test(query);
   const geographic =
+    (pie && /항만별|지점별|항구별|도시별/.test(query)) ||
     coordinateRequest.test(query) ||
     guideRequest.test(query) ||
     water.domestic ||
@@ -323,6 +326,10 @@ export function mapGuidance(
   )
     notes.push(
       '원 기호는 지도 자체의 pinScale과 pins를 쓴다. 각 핀의 lon,lat,label은 필수다. 수치가 있으면 value(0 이상), 구간만 알려지면 band(1부터 순서대로) 중 하나만 넣는다. 수치를 지어내지 않는다. 넓이 비례는 pinScale:{"mode":"area","referenceValue":400,"referenceRadius":12,"legend":{"title":"인구","unit":"(만 명)"}}. 구간별 크기와 명암은 pinScale:{"mode":"bands","bands":[{"min":0,"radius":3,"fill":"#fff"},{"min":200,"radius":7,"fill":"#999"}],"legend":{}}. min은 오름차순, 시작값 포함. band는 bands 모드에서만 허용한다. 범례는 자동이다.',
+    );
+  if (selected?.pieStyle || pie)
+    notes.push(
+      '지점에 연결된 구성비는 지도에 pieStyle을 한 번 넣고 pins의 각 행에 pie를 추가한다. 예시 {"pieStyle":{"radius":54,"hole":0.38,"series":[{"text":"A","fill":"white"},{"text":"B","fill":"#aaaaaa"}],"legend":{"x":33,"y":35}}}. 지점에는 lon,lat,label과 "pie":{"dx":75,"dy":0,"center":{"text":"총량"},"slices":[{"value":40},{"value":60}]}. 각 지점의 항목 수와 순서는 series와 같다. 실제 값은 제공된 자료만 쓴다. 관측값 0도 유지하고, 자료가 없는 지점은 pie를 생략한다. 비율과 연결선은 자동으로 그린다. dx,dy는 지점에서 그래프 중심까지 종이 위 거리다.',
     );
   if (/수치상자|지진규모|진앙지|관측값|지점.{0,9}(?:숫자|수치)/.test(query))
     notes.push(

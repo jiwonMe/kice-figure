@@ -17,6 +17,14 @@ const create = (type: string) =>
   type === "koreaMap"
     ? {...frame, type, level: "province", regions: []}
     : {...frame, type, centralMeridian: 150, scale: 1.12, equator: 136, pins: []};
+test("port composition is a geographic observation with a shared key", () => {
+  const g = mapGuidance("한국 지도에 항만별 품목 구성비를 원그래프로", blank, {}, create)!;
+  assert.equal(g.type, "koreaMap");
+  assert.match(g.hint, /pieStyle/);
+  assert.match(g.hint, /slices/);
+  assert(!mapGuidance("원의 넓이와 원그래프", blank, {}, create));
+  assert(!mapGuidance("한국 지도에 경주시 표시", blank, {}, create)!.hint.includes("pieStyle"));
+});
 test("a proportional point map gets map-specific data and symbol guidance", () => {
   const task = "남미 지도에 도시 인구 규모를 원의 크기로 나타내 줘";
   const g = mapGuidance(task, blank, {}, create)!;

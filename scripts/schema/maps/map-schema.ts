@@ -1,4 +1,5 @@
 import {pinScale} from "./pin-scale.js";
+import {pinPie, pieStyle} from "./pin-pie.js";
 import {cardStyle} from "../diagrams/card-schema.js";
 import {
   atlasAreas,
@@ -20,6 +21,7 @@ export function mapDefinitions() {
       lon: longitude,
       lat: {type: "number", minimum: -90, maximum: 90},
       label: {type: "string"},
+      pie: pinPie,
       value: nonnegative,
       readout: object({
         above: flag,
@@ -142,6 +144,7 @@ export function mapDefinitions() {
   };
   const pointLayers = {
     pinScale,
+    pieStyle,
     pins: {type: "array", items: pin},
     routes: {
       type: "array",

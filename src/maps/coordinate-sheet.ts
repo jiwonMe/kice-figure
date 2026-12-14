@@ -14,7 +14,7 @@ const val = <const T>(value: T) => ({value});
 export function coordinateSheet(m: WorldMapMark, c: CoordinateGrid): GroupMark {
   const {width, height} = m;
   const projection = mapProjection(m);
-  const cards = new MapCards();
+  const cards = new MapCards(m);
   const ink = m.stroke ?? "#111111",
     fs = m.fontSize ?? 24;
   const grid = graticuleMarks(m);
