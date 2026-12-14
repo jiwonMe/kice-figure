@@ -14,7 +14,8 @@ import { toggleIds, constrained, centerOf, type Handle } from '../../src/math/ma
 import { canPick, type Tool, type Hit } from '../../src/math/construction'
 import { usePointMotions } from './usePointMotions'
 import { connectConstant } from '../../src/math/motion/constants'
-import { hasPointMenu, choice } from '../../src/math/motion/inputs'
+import { cyclePoint, nearestPoint, pointStack } from '../../src/math/motion/stack'
+import { choice } from '../../src/math/motion/inputs'
 import type { MotionRequest } from '../../src/math/motion/solve'
 import { usePointKeys } from './usePointKeys'
 import { pointIntent } from '../../src/math/motion/intent'
@@ -94,7 +95,7 @@ export function MathPaper(props: Props) {
     ? choice(selectedPoint, driver?.id === selectedPoint.id ? driver.name : undefined)?.name
     : undefined
   useEffect(() => {
-    if (!selectedPoint || !hasPointMenu(selectedPoint)) expand(false)
+    if (!selectedPoint) expand(false)
   }, [selectedPoint])
   const [draft, show] = useState<Output>()
   const [positionPreview, previewPosition] = useState<Output>()
@@ -224,6 +225,7 @@ export function MathPaper(props: Props) {
   const accept = alternative ? () => void submitEdit(alternative.result.dsl, alternative.ids) : undefined
   usePointKeys({
     accept,
+    cycle,
     paper,
     motions,
     selected,
@@ -271,9 +273,35 @@ export function MathPaper(props: Props) {
       e.metaKey || e.ctrlKey ? 0 : step,
     )
   }
+  function handleAt(e: MouseEvent<SVGSVGElement>, target = e.target) {
+    const hit = byEvent(target)
+    if (hit?.part !== 'point' || hit.locus || !ins.points[hit.id]) return hit
+    const p = pos(e.currentTarget, e)
+    const id = nearestPoint(
+      ins.points,
+      p,
+      z,
+      hit.id,
+      selected,
+      (key) => !!e.currentTarget.querySelector('[data-part="point"][data-mid="' + CSS.escape(key) + '"]'),
+    )
+    return { ...hit, id }
+  }
+  function selectPoint(id: string, multi = false) {
+    aim(undefined)
+    select(toggleIds(selected, id, multi))
+  }
+  function cycle(id: string, direction: number, multi = false) {
+    if (!ins.points[id]) return false
+    const stack = pointStack(ins.points, ins.points[id], z)
+    if (stack.length <= 1) return false
+    const current = selected.length === 1 && stack.includes(selected[0]) ? selected[0] : id
+    selectPoint(cyclePoint(stack, current, direction), multi)
+    return true
+  }
   function down(e: Pointer<SVGSVGElement>) {
     if (skip || e.button !== 0) return
-    const h = byEvent(e.target)
+    const h = handleAt(e)
     if (direct && !h) return
     if (alternative) stop()
     e.preventDefault()
@@ -294,6 +322,7 @@ export function MathPaper(props: Props) {
       return
     }
     const multi = mod(e) || e.shiftKey
+    if (h?.part === 'point' && !h.locus && e.altKey && cycle(h.id, 1, multi)) return
     const ids = h ? (selected.includes(h.id) ? selected : toggleIds(selected, h.id, multi)) : multi ? selected : []
     if (h && !selected.includes(h.id)) select(ids)
     else if (!h && !multi) select([])
@@ -307,7 +336,7 @@ export function MathPaper(props: Props) {
     const a = action.current,
       p = pos(e.currentTarget, e)
     if (!a) {
-      const h = byEvent(e.target)
+      const h = handleAt(e)
       aim(h?.id)
       if (c && !skip && tool !== 'select') point(c.canvas(worldPoint(e, p, h)))
       return
@@ -482,7 +511,7 @@ export function MathPaper(props: Props) {
   function menu(e: MouseEvent<SVGSVGElement>) {
     if (skip) return
     if (alternative) stop()
-    const h = byEvent(e.target),
+    const h = handleAt(e),
       p = pos(e.currentTarget, e)
     if (direct && !h) return
     e.preventDefault()
@@ -490,15 +519,23 @@ export function MathPaper(props: Props) {
     const ids = h && !selected.includes(h.id) ? [h.id] : selected
     if (h) select(ids)
     const motion = h && motions.get(h.id)
-    if (h && h.part === 'point' && ids.length === 1 && motion && hasPointMenu(motion)) {
+    if (
+      h &&
+      h.part === 'point' &&
+      ids.length === 1 &&
+      motion &&
+      (direct ||
+        (motion.local !== 'free' && motion.local !== 'space') ||
+        pointStack(ins.points, ins.points[h.id], z).length > 1)
+    ) {
       expand(true)
       return
     }
     props.context({ x: e.clientX, y: e.clientY, hit: worldPoint(e, p, h), ids })
   }
   function startLabel(e: MouseEvent<SVGSVGElement>) {
-    const h = byEvent(document.elementFromPoint(e.clientX, e.clientY) ?? e.target)
-    if (tool !== 'select' || !h || h.locus || skip) return
+    const h = handleAt(e, document.elementFromPoint(e.clientX, e.clientY) ?? e.target)
+    if (tool !== 'select' || !h || e.altKey || h.locus || skip) return
     e.stopPropagation()
     e.preventDefault()
     if (h.part === 'axisLabel') {
@@ -626,6 +663,7 @@ export function MathPaper(props: Props) {
       {!skip && !cursor && !alternative && tool === 'select' && selectedPoint && (
         <MotionPicker
           m={selectedPoint}
+          pick={selectPoint}
           row={src.byId.get(selectedPoint.id)!}
           key={selectedPoint.id}
           source={src}

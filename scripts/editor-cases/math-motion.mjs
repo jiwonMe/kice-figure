@@ -9,6 +9,84 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathNearPair({page, get, wait, shot}) {
+    await page.goto("http://figure.test/?figure=2023-SEP-math_calc-Q27-F01");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("calloutTip").waitFor();
+    const original = (await get()).dsl;
+    const a = await position(h("two2E")),
+      b = await position(h("calloutTip"));
+    const span = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    assert(span > 1 && span < 11, "centres: " + span);
+    const active = async (id) => assert.equal(await h(id).getAttribute("aria-pressed"), "true", id);
+    await page.mouse.click(...a);
+    await active("two2E");
+    await wait(200);
+    await page.mouse.click(...b);
+    await active("calloutTip");
+    await wait(185);
+    await page.keyboard.down("Alt");
+    await page.mouse.click(...b);
+    await active("two2E");
+    await page.mouse.click(...b);
+    await page.keyboard.up("Alt");
+    await active("calloutTip");
+    assert.equal((await get()).dsl, original);
+    assert.equal(await direct.locator(".mc-inline").count(), 0);
+    await shot("math-near-pair");
+  },
+  async mathStack({page, get, wait, shot, drag}) {
+    await page.goto("http://figure.test/?math=CAL-09");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const mode = direct.locator('[data-slot="point-motion"]');
+    await h("K").waitFor();
+    const original = (await get()).dsl;
+    const k = await position(h("K"));
+    await page.mouse.click(...k, {button: "right"});
+    const item = page.getByRole("menuitem", {name: "V · 자유점 선택", exact: true});
+    await item.waitFor();
+    await wait(270);
+    await shot("math-stack-menu");
+    await item.click();
+    await wait(250);
+    const active = async (id) => assert.equal(await h(id).getAttribute("aria-pressed"), "true", id);
+    await active("V");
+    assert.match(await mode.innerText(), /자유점 V/);
+    await shot("math-stack-selected");
+    await page.keyboard.press("Alt+ArrowDown");
+    await active("K");
+    await page.keyboard.down("Alt");
+    await page.mouse.click(...k);
+    await page.keyboard.up("Alt");
+    await active("V");
+    assert.equal((await get()).dsl, original);
+    await drag(h("V"), -18, -28);
+    await wait(450);
+    await moved(h("V"), k, -18, -28);
+    const next = (await get()).dsl,
+      fixed = (t) => t.replace(/^V: FreePoint.*$/m, "");
+    assert.equal(fixed(next), fixed(original));
+    assert.notEqual(next, original);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(420);
+    assert.equal((await get()).dsl, original);
+    await page.locator(".mc-inspector .mc-primary").click();
+    const studio = page.locator(".ms-dialog"),
+      dots = handles(studio);
+    await dots("K").waitFor();
+    const stack = await position(dots("K"));
+    await page.mouse.click(...stack, {button: "right"});
+    await page.getByRole("menuitem", {name: "K · 수선의 발 선택", exact: true}).click();
+    await wait(180);
+    assert.equal(await dots("K").getAttribute("aria-pressed"), "true");
+    await page.keyboard.press("Shift+F10");
+    await item.waitFor();
+    await item.click({modifiers: ["Shift"]});
+    assert.equal(await dots("K").getAttribute("aria-pressed"), "true");
+    assert.equal(await dots("V").getAttribute("aria-pressed"), "true");
+  },
   async mathNearby({page, get, shot, wait, drag}) {
     await page.getByLabel("JSON 파일 열기").setInputFiles("test/math/fixtures/chord.kicedraw");
     const direct = page.locator(".mc-direct"),

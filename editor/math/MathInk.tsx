@@ -1,3 +1,4 @@
+import { pointStack } from '../../src/math/motion/stack'
 import { visibleCorners } from '../../src/math/motion/corners'
 import { radialControl } from '../../src/math/lighting'
 import { MathStyleGrips } from './MathStyleGrips'
@@ -194,6 +195,9 @@ export function MathGizmos({
   ])
   const highlight = hover && points[hover] ? hover : selected.length === 1 ? selected[0] : undefined
   const trace = highlight && motions.get(highlight)
+  // Keep a chosen hidden construction point above a coincident visible one.
+  const rank = (id: string) => (active.has(id) ? 2 : id === hover ? 1 : 0)
+  const ordered = Object.entries(points).sort(([a], [b]) => rank(a) - rank(b))
   return (
     <g className="mc-gizmos" pointerEvents="none">
       {Object.entries(paths).map(([id, d]) => {
@@ -318,7 +322,7 @@ export function MathGizmos({
             </g>
           )
         })}
-      {Object.entries(points).map(([id, p]) => {
+      {ordered.map(([id, p]) => {
         const q = s.byId.get(id)
         if (!q || !allow(id)) return null
         const motion = motions.get(id)
@@ -338,6 +342,7 @@ export function MathGizmos({
             return null
         }
         const [name, tip] = motionHint(motion, q, selected[0] === id ? drive : undefined)
+        const stacked = (picked || related.has(id)) && pointStack(points, p, z).length > 1
         return (
           <g
             key={id}
@@ -351,7 +356,7 @@ export function MathGizmos({
             pointerEvents="all"
             style={{ cursor: tool !== 'select' ? 'crosshair' : drag ? 'move' : 'pointer' }}
             aria-label={id + ' · ' + name}
-            aria-description={tip}
+            aria-description={tip + (stacked ? ' · Alt 클릭으로 겹친 점 전환' : '')}
           >
             <circle r={10} fill="transparent" />
             {(picked || related.has(id)) && <circle r={8} fill={ink} opacity={0.13} />}

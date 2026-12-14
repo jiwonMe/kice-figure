@@ -3,6 +3,8 @@ import {
   Check,
   ChevronDown,
   Link2,
+  Layers2,
+  EyeOff,
   LockKeyhole,
   PanelRight,
   TextCursorInput,
@@ -12,7 +14,9 @@ import {
   LocateFixed,
 } from 'lucide-react'
 import type { Constant } from '../../src/math/motion/constants'
-import { hasPointMenu, choice, type Motion } from '../../src/math/motion/inputs'
+import { kindTitle } from '../../src/math/edit'
+import { pointStack } from '../../src/math/motion/stack'
+import { choice, type Motion } from '../../src/math/motion/inputs'
 import { external } from '../../src/math/motion/local'
 import { readSource, type Declaration, type Source } from '../../src/math/source'
 import type { MathDiagramMark } from '../../src/math/types'
@@ -33,6 +37,8 @@ function dimension(m: Motion, q: Declaration) {
   const f = q.fields
   const number = (n: number) => String(+n.toFixed(3))
   switch (m.local) {
+    case 'free':
+      return ['자유점', q.id]
     case 'turn':
       return ['회전각', number(q.kind === 'ArcEnd' ? (+f.angle * 180) / Math.PI : +f.angle) + '°']
     case 'division':
@@ -61,6 +67,7 @@ type Props = {
   z: number
   open: boolean
   expand: (on: boolean) => void
+  pick: (id: string, multi?: boolean) => void
   choose: (name: string) => void
   connect: (item: Constant) => void
   edit: () => void
@@ -81,6 +88,7 @@ export function MotionPicker({
   open,
   expand,
   choose,
+  pick,
   connect,
   edit,
   rename,
@@ -93,8 +101,9 @@ export function MotionPicker({
   const placing = canPosition && positioning
   const directValue = current && dimension(m, row)
   const local = current && !current.support && directValue
-  const show = hasPointMenu(m)
   const p = ins.points[m.id]
+  const stack = useMemo(() => (p ? pointStack(ins.points, p, z) : []), [ins, p, z])
+  const stacked = stack.length > 1
   const constants = m.constants ?? []
   const value = local
     ? local.join(' ')
@@ -110,11 +119,11 @@ export function MotionPicker({
     const q = readSource(proposal.dsl).byId.get(m.id)
     return q && dimension(m, q)?.join(' ')
   }, [proposal, !!local, m])
-  const nameWidth = current ? Math.min(195, Math.max(96, 84 + compact.length * 10)) : 106
+  const nameWidth = (current ? Math.min(195, Math.max(96, 84 + compact.length * 10)) : 106) + (stacked ? 25 : 0)
   const span = nameWidth + (canPosition ? 28 : 0)
   const placement = useMemo(
-    () => (p && show ? motionPosition(p, source, output, z, span) : undefined),
-    [p, source, output, z, span, show],
+    () => (p ? motionPosition(p, source, output, z, span) : undefined),
+    [p, source, output, z, span],
   )
   if (!p || !placement) return null
   const { left, top } = placement
@@ -133,7 +142,9 @@ export function MotionPicker({
             className="mc-motion"
             data-slot="point-motion"
             style={{ width: nameWidth }}
-            aria-label={m.id + ' 이동 기준 · ' + (readout ?? value)}
+            aria-label={
+              m.id + ' 이동 기준 · ' + (readout ?? value) + (stacked ? ' · 겹친 점 ' + stack.length + '개' : '')
+            }
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => e.stopPropagation()}
             onContextMenu={(e) => {
@@ -142,16 +153,23 @@ export function MotionPicker({
               expand(true)
             }}
             title={
-              local
-                ? '이동 기준 선택 · ' + value
-                : current
-                  ? m.id + ' 이동 · ' + value + ' 연동'
-                  : constants.length
-                    ? '함수식의 숫자를 골라 끌어서 조절합니다'
-                    : '작도 관계로 위치가 정해진 점입니다'
+              stacked
+                ? '겹친 점 선택 · Alt 클릭으로 전환'
+                : local
+                  ? '이동 기준 선택 · ' + value
+                  : current
+                    ? m.id + ' 이동 · ' + value + ' 연동'
+                    : constants.length
+                      ? '함수식의 숫자를 골라 끌어서 조절합니다'
+                      : '작도 관계로 위치가 정해진 점입니다'
             }
           >
-            {local ? (
+            {stacked ? (
+              <span className="mc-stack-badge" aria-hidden>
+                <Layers2 />
+                {stack.length}
+              </span>
+            ) : local ? (
               m.local === 'turn' ? (
                 <RotateCw aria-hidden />
               ) : (
@@ -164,7 +182,10 @@ export function MotionPicker({
             ) : (
               <LockKeyhole aria-hidden />
             )}
-            <span>{readout ?? compact}</span>
+            <span>
+              {stacked && m.local !== 'free' && m.id + ' · '}
+              {readout ?? compact}
+            </span>
             {!local && current && '연동'}
             <ChevronDown aria-hidden />
           </button>
@@ -178,7 +199,36 @@ export function MotionPicker({
           onKeyDown={(e) => e.stopPropagation()}
           onCloseAutoFocus={(e) => e.preventDefault()}
         >
-          <DropdownMenuLabel>{m.id} 이동 기준</DropdownMenuLabel>
+          {stacked && (
+            <>
+              <DropdownMenuLabel>
+                겹친 점 {stack.length}개 <small className="mc-variable">Alt 클릭</small>
+              </DropdownMenuLabel>
+              {stack.map((id) => {
+                const row = source.byId.get(id)
+                if (!row) return null
+                const note = source.notes.get(id)?.fields
+                const hidden = note?.visible === 'false' || note?.isGuide === 'true'
+                return (
+                  <DropdownMenuItem
+                    key={id}
+                    aria-label={id + ' · ' + kindTitle(row) + ' 선택'}
+                    className="mc-stack-row"
+                    onClick={(e) => pick(id, e.shiftKey || e.ctrlKey || e.metaKey)}
+                  >
+                    <Check style={{ visibility: id === m.id ? 'visible' : 'hidden' }} />
+                    <span>{id}</span>
+                    {hidden && <EyeOff aria-label="인쇄에서 숨김" />}
+                    <small className="mc-variable">{kindTitle(row)}</small>
+                  </DropdownMenuItem>
+                )
+              })}
+              <DropdownMenuSeparator />
+            </>
+          )}
+          <DropdownMenuLabel>
+            {m.id} {m.local === 'free' ? '자유점' : '이동 기준'}
+          </DropdownMenuLabel>
           {!current && (
             <div className="mc-constant-hint">
               {constants.length
@@ -205,6 +255,7 @@ export function MotionPicker({
             </DropdownMenuItem>
           ))}
           {directValue &&
+            m.local !== 'free' &&
             m.drives
               .filter((g) => !g.support)
               .map((g) => (

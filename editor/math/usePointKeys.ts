@@ -1,6 +1,6 @@
 import { useEffect, type RefObject } from 'react'
 import type { Vec } from '../../src/math/types'
-import { hasPointMenu, type Motions } from '../../src/math/motion/inputs'
+import type { Motions } from '../../src/math/motion/inputs'
 
 type Commands = {
   paper: RefObject<SVGSVGElement | null>
@@ -10,6 +10,7 @@ type Commands = {
   scale: number
   active: boolean
   busy: boolean
+  cycle: (id: string, direction: number, multi?: boolean) => boolean
   accept?: () => void
   cancel?: () => void
   move: (ids: string[], delta: Vec) => void
@@ -25,6 +26,7 @@ export function usePointKeys({
   scale,
   active,
   busy,
+  cycle,
   accept,
   cancel,
   move,
@@ -71,18 +73,19 @@ export function usePointKeys({
       }
       const ids = focus && !selected.includes(focus) ? [focus] : selected
       if (!ids.length || ids.some((id) => !motions.has(id))) return
+      if (e.altKey && !busy && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        if (cycle(ids.at(-1)!, e.key === 'ArrowUp' ? -1 : 1, e.shiftKey || e.ctrlKey || e.metaKey)) take()
+        return
+      }
       if (e.key === 'F2' && ids.length === 1) {
         take()
         if (!busy) rename(ids[0])
         return
       }
       if (e.key === 'F10' && e.shiftKey && ids.length === 1) {
-        const m = motions.get(ids[0])
-        if (m && hasPointMenu(m)) {
-          take()
-          select(ids)
-          open()
-        }
+        take()
+        select(ids)
+        open()
         return
       }
       if (!['ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp'].includes(e.key) || e.altKey) return

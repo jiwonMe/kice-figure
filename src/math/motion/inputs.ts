@@ -39,7 +39,6 @@ export type Motion = {
 };
 export type Motions = Map<string, Motion>;
 export const canChooseDrive = (m: Motion) => !m.local || m.fixed || m.drives.some((d) => d.support);
-export const hasPointMenu = (m: Motion) => canChooseDrive(m) || (m.local !== "free" && m.local !== "space");
 export const choice = (m: Motion, name?: string) => m.drives.find((d) => d.name === name) ?? m.drives[0];
 export const keyOf = (v: Input) => (v.peer ? v.owner + "+" + v.peer : v.owner) + "." + v.field;
 export const normalized = (input: Input, value: number) =>

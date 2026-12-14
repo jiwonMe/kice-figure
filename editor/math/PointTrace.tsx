@@ -14,7 +14,7 @@ export function motionHint(motion: Motion, q: Declaration, name?: string) {
   const menu = motion.drives.length > 1 ? ' · 우클릭으로 이동 기준 선택' : ' · 우클릭으로 좌표 입력'
   switch (mode?.support ? undefined : motion.local) {
     case 'free':
-      return ['점 이동', 'Shift 방향 고정 · Ctrl/⌘ 맞춤 해제']
+      return ['점 이동', 'Shift 방향 고정 · Ctrl/⌘ 맞춤 해제 · 과녁 버튼으로 좌표 입력']
     case 'path':
       return ['경로를 따라 이동', 'Shift 간격 맞춤 · 경로 유지' + menu]
     case 'turn':

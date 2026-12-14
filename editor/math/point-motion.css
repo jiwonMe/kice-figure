@@ -99,3 +99,18 @@
   border-radius: 3px;
   font-weight: 600;
 }
+.mc-paper button.mc-motion .mc-stack-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 4px;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  background: #0d99ff26;
+  color: #b8ddff;
+  border-radius: 4px;
+}
+.mc-paper button.mc-motion .mc-stack-badge svg:first-child { color: inherit; }
+.mc-motion-menu .mc-stack-row .mc-variable { white-space: nowrap; }
+.mc-motion-menu .mc-stack-row svg[aria-label] { opacity: .6; }
