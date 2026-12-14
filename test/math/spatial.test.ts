@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import test from "node:test";
 import {visibleCorners} from "../../src/math/motion/corners.js";
 import {readSource} from "../../src/math/source.js";
@@ -182,4 +183,53 @@ test("regular tetrahedron handles rotate the equator and retain exact intersecti
     assert(c.study(v).primary);
     near(diff(c.points[v], c.points.A), scale(diff(c.points[u], c.points.A), 1 / 3));
   }
+});
+
+function geometry(exam: string, question = 28): string {
+  const file = `examples/reference/${exam}-math_geo-Q${question}-F01.figure.json`;
+  return JSON.parse(readFileSync(file, "utf8")).marks[0].dsl;
+}
+
+test("moving B on the upper half of the common circle leaves the spheres and chord in place", () => {
+  const a = view(geometry("2024-SEP"));
+  const b = a.drag("B", 30, 0);
+  for (const id of ["A", "M", "P", "Q"]) near(b.points[id], a.points[id]);
+  near(diff(b.points.M, b.points.P), diff(b.points.Q, b.points.M));
+  assert(b.points.B.x - a.points.B.x > 20);
+  assert(b.points.B.y < b.points.M.y);
+});
+
+test("moving the ellipse intersection controls the angle, keeps H on FQ and drops P onto H", () => {
+  const a = view(geometry("2024-CSAT"));
+  const b = a.drag("Q", 0, 10);
+  const {A, B, F, G, H, K, P, Q} = b.points;
+  near(A, a.points.A);
+  near(B, a.points.B);
+  near(diff(G, K), diff(K, F));
+  assert(Q.y > a.points.Q.y + 6);
+  assert(Math.abs(H.x - P.x) < 0.01 && P.y < H.y);
+  assert(F.x < H.x && H.x < Q.x);
+  near(diff(H, F), scale(diff(Q, F), (H.x - F.x) / (Q.x - F.x)));
+});
+
+test("rotating the projected diameter preserves a right angle and the 8 to 6 ratio across visibility changes", () => {
+  const dsl = geometry("2025-CSAT");
+  const length = (p: Vec) => Math.hypot(p.x, p.y / 0.4196);
+  for (const turn of [-30, 0, 65, 90, 150, 180, 225, 270, 315]) {
+    const {A, B, C, K} = view(setInputs(dsl, {turn})).points;
+    near(diff(A, K), diff(K, C));
+    const r = length(diff(A, K));
+    assert(Math.abs(length(diff(A, B)) / r - 1.6) < 0.001);
+    assert(Math.abs(length(diff(B, C)) / r - 1.2) < 0.001);
+  }
+});
+
+test("moving the foot of the normal changes the section without shifting the sphere", () => {
+  const a = view(geometry("2027-CSAT", 30));
+  const {A, B, C, D, H, O} = a.drag("H", 0, -12).points;
+  near(O, a.points.O);
+  near(diff(H, a.points.H), {x: 0, y: -12});
+  near(diff(A, H), diff(H, B));
+  near(diff(C, D), scale(diff(H, O), 2));
+  assert(Math.abs(B.x - H.x) > Math.abs(a.points.B.x - a.points.H.x));
 });
