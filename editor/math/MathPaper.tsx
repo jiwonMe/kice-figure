@@ -13,7 +13,7 @@ import { toggleIds, pointT, constrained, centerOf, type Handle } from '../../src
 import { canPick, type Tool, type Hit } from '../../src/math/construction'
 import { usePointMotions } from './usePointMotions'
 import { connectConstant } from '../../src/math/motion/constants'
-import { choice } from './PointTrace'
+import { canChooseDrive, choice } from '../../src/math/motion/inputs'
 import type { MotionRequest } from '../../src/math/motion/solve'
 import { usePointKeys } from './usePointKeys'
 import { pointIntent } from './point-intent'
@@ -88,7 +88,7 @@ export function MathPaper(props: Props) {
     ? choice(selectedPoint, driver?.id === selectedPoint.id ? driver.name : undefined)?.name
     : undefined
   useEffect(() => {
-    if (!selectedPoint || selectedPoint.local) expand(false)
+    if (!selectedPoint || !canChooseDrive(selectedPoint)) expand(false)
   }, [selectedPoint])
   const [draft, show] = useState<Output>()
   const [drill, dive] = useState(false)
@@ -232,7 +232,7 @@ export function MathPaper(props: Props) {
         output,
         { id, part: 'point' },
         ids,
-        drive,
+        id === selectedPoint?.id ? drive : undefined,
         from,
         { x: from.x + delta.x, y: from.y + delta.y },
         false,
@@ -387,7 +387,19 @@ export function MathPaper(props: Props) {
       } else preview(edit.dsl)
       return
     }
-    const dsl = pointIntent(src, motions, a.origin, h, a.ids, drive, a.from, p, e.shiftKey, tick(e), z)
+    const dsl = pointIntent(
+      src,
+      motions,
+      a.origin,
+      h,
+      a.ids,
+      h.id === selectedPoint?.id ? drive : undefined,
+      a.from,
+      p,
+      e.shiftKey,
+      tick(e),
+      z,
+    )
     if (typeof dsl !== 'string') {
       point(p)
       if (finish) void submitEdit(dsl, a.ids)
@@ -462,7 +474,7 @@ export function MathPaper(props: Props) {
     const ids = h && !selected.includes(h.id) ? [h.id] : selected
     if (h) select(ids)
     const motion = h && motions.get(h.id)
-    if (h && h.part === 'point' && ids.length === 1 && motion && !motion.local) {
+    if (h && h.part === 'point' && ids.length === 1 && motion && canChooseDrive(motion)) {
       expand(true)
       return
     }
@@ -621,6 +633,7 @@ export function MathPaper(props: Props) {
       {!skip && !cursor && !margin && tool === 'select' && selectedPoint && (
         <MotionPicker
           m={selectedPoint}
+          row={src.byId.get(selectedPoint.id)!}
           ins={ins}
           z={z}
           width={scene.width * z}

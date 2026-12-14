@@ -106,6 +106,71 @@ test("midpoint and centroid can use shared or pinned parents without moving a co
   assert.match(both.dsl, /G: Centroid\(A, B, C\)/);
 });
 
+test("a held local parameter can drive its support without changing the default for descendants", () => {
+  const a = view(
+    source(`
+A: FreePoint(0, 0)
+B: FreePoint(3, 0)
+C: Circle(center=A, radius=2)
+Q: PointOnPath(C, t=0.125)
+P: Division(A, B, m=2, n=1, kind=internal)
+D: Division(A, B, m=2, n=1, kind=external)
+T: DilatePoint(B about A, factor=0.75)
+V: VectorOffset(A, ux=0, uy=1, offset=1.5)
+M: MidPoint(P, Q)
+`),
+  );
+  const study = (id: string) => studyPoint(a.m, id, a.inspection.frame!)!;
+  assert.deepEqual(
+    study("Q").drives.map((d) => d.name),
+    ["Q", "C", "A"],
+  );
+  assert.deepEqual(
+    study("M").drives[0].inputs.map((i) => i.owner),
+    ["P", "Q"],
+  );
+  for (const [id, support, factor] of [
+    ["P", "B", 1.5],
+    ["D", "A", -1],
+    ["T", "B", 4 / 3],
+    ["V", "A", 1],
+    ["Q", "A", 1],
+  ] as const) {
+    const motion = study(id);
+    assert.equal(motion.drives[0].name, id);
+    assert(motion.drives.some((d) => d.support && d.name === support));
+    const b = view(a.solve([id], {x: 14, y: -8}, support).dsl);
+    delta(a.points[id], b.points[id], 14, -8);
+    delta(a.points[support], b.points[support], 14 * factor, -8 * factor);
+    const baseline = (s: string) => s.split("\n").filter((line) => !line.startsWith(support + ":"));
+    assert.deepEqual(baseline(a.dsl), baseline(b.dsl));
+  }
+  const b = view(a.solve(["Q"], {x: 7, y: -7}, "C").dsl);
+  delta(a.points.Q, b.points.Q, 7, -7);
+  assert.equal(b.dsl.replace(/radius=[0-9.]+/, "radius=2"), a.dsl);
+  const d = a.solve(["P"], {x: 9, y: -11});
+  assert.equal(d.dsl.replace(/m=[0-9.]+, n=1, kind=internal/, "m=2, n=1, kind=internal"), a.dsl);
+});
+
+test("the angular control keeps its geometric locus and rejects an ineffective centre", () => {
+  const a = view(mathPresets.mathSemicircle.dsl);
+  for (const anchor of ["A", "O"]) {
+    const next = view(a.solve(["P"], {x: -13, y: 7}, anchor).dsl);
+    delta(a.points.P, next.points.P, -13, 7);
+    assert.equal(
+      next.dsl.replace(
+        new RegExp("^" + anchor + ": .*$", "m"),
+        a.dsl.split("\n").find((s) => s.startsWith(anchor + ":"))!,
+      ),
+      a.dsl,
+    );
+  }
+  const b = view(a.dsl.replace("angle=114", "angle=0"));
+  const point = studyPoint(b.m, "P", b.inspection.frame!)!;
+  assert(point.drives.some((g) => g.name === "A"));
+  assert(!point.drives.some((g) => g.name === "O"));
+});
+
 test("dragging a translated exam corner resizes both adjacent sides while holding the opposite vertex still", () => {
   const a = view(exam("2026-JUN-math_geo-Q30"));
   const studied = studyPoint(a.m, "D", a.inspection.frame!)!;

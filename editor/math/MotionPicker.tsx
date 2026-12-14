@@ -1,7 +1,19 @@
 import { useMemo } from 'react'
-import { Check, ChevronDown, Link2, LockKeyhole, PanelRight, TextCursorInput, Variable } from 'lucide-react'
+import {
+  Check,
+  ChevronDown,
+  Link2,
+  LockKeyhole,
+  PanelRight,
+  TextCursorInput,
+  Variable,
+  Move,
+  RotateCw,
+} from 'lucide-react'
 import type { Constant } from '../../src/math/motion/constants'
-import type { Motion } from '../../src/math/motion/inputs'
+import { canChooseDrive, choice, type Motion } from '../../src/math/motion/inputs'
+import { external } from '../../src/math/motion/local'
+import type { Declaration } from '../../src/math/source'
 import type { MathInspection, Vec } from '../../src/math/types'
 import {
   DropdownMenu,
@@ -11,25 +23,49 @@ import {
   DropdownMenuContent,
   DropdownMenuSeparator,
 } from '../components/ui/dropdown-menu'
-import { choice } from './PointTrace'
 import './point-motion.css'
 
 // Sample the actual curves once per selection. Keep the floating control
 // clear of the drawing even when there is no label near an inclined edge.
+type Sample = { x: number; y: number; w: number; h: number }
+const pathCache = new WeakMap<MathInspection, { z: number; samples: Sample[] }>()
 function pathSamples(ins: MathInspection, z: number) {
-  const points = []
+  const cached = pathCache.get(ins)
+  if (cached?.z === z) return cached.samples
+  const points: Sample[] = []
   const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
   for (const d of Object.values(ins.paths)) {
-    if (!d || points.length > 960) continue
+    if (points.length >= 960) break
+    if (!d) continue
     path.setAttribute('d', d)
     const length = path.getTotalLength()
-    const count = Math.min(60, Math.ceil((length * z) / 12))
+    const count = Math.min(60, 960 - points.length, Math.ceil((length * z) / 12))
     for (let i = 0; i < count; i++) {
       const p = path.getPointAtLength(((i + 0.5) * length) / count)
       points.push({ x: p.x * z - 6, y: p.y * z - 6, w: 12, h: 12 })
     }
   }
+  pathCache.set(ins, { z, samples: points })
   return points
+}
+
+function dimension(m: Motion, q: Declaration) {
+  const f = q.fields
+  const number = (n: number) => String(+n.toFixed(3))
+  switch (m.local) {
+    case 'turn':
+      return ['회전각', number(q.kind === 'ArcEnd' ? (+f.angle * 180) / Math.PI : +f.angle) + '°']
+    case 'division':
+      return [external(q) ? '외분비' : '내분비', number(+f.m) + ' ∶ ' + number(+f.n)]
+    case 'path':
+      return ['경로 위치', 't = ' + number(+f.t)]
+    case 'dilate':
+      return ['배율', number(+f.factor) + '×']
+    case 'offset':
+      return ['거리', number(+f.offset)]
+    case 'space':
+      return ['공간 좌표', 'X · Z']
+  }
 }
 
 // Score the surrounding spaces in screen pixels, independent of print scale.
@@ -81,6 +117,7 @@ function location(p: Vec, ins: MathInspection, z: number, width: number, height:
 }
 type Props = {
   m: Motion
+  row: Declaration
   drive?: string
   ins: MathInspection
   z: number
@@ -96,6 +133,7 @@ type Props = {
 }
 export function MotionPicker({
   m,
+  row,
   drive,
   ins,
   z,
@@ -110,17 +148,22 @@ export function MotionPicker({
   direct,
 }: Props) {
   const current = choice(m, drive)
+  const directValue = current && dimension(m, row)
+  const local = current && !current.support && directValue
+  const show = canChooseDrive(m)
   const p = ins.points[m.id]
   const constants = m.constants ?? []
-  const value = current?.caption ?? current?.name ?? (constants.length ? '상수 연결' : '위치 고정')
+  const value = local
+    ? local.join(' ')
+    : (current?.caption ?? current?.name ?? (constants.length ? '상수 연결' : '위치 고정'))
   const compact =
-    current && value.length > 11 && current.inputs.length > 1
+    current && !local && value.length > 11 && current.inputs.length > 1
       ? new Set(current.inputs.map((q) => (q.owner === '@' ? q.field : q.owner))).size + '개 값'
       : value
   const span = current ? Math.min(195, Math.max(96, 84 + compact.length * 10)) : 106
   const placement = useMemo(
-    () => (p && !m.local ? location(p, ins, z, width, height, span) : undefined),
-    [p, ins, z, width, height, span, m.local],
+    () => (p && show ? location(p, ins, z, width, height, span) : undefined),
+    [p, ins, z, width, height, span, show],
   )
   if (!p || !placement) return null
   const { left, top } = placement
@@ -141,14 +184,22 @@ export function MotionPicker({
             expand(true)
           }}
           title={
-            current
-              ? m.id + ' 이동 · ' + value + ' 연동'
-              : constants.length
-                ? '함수식의 숫자를 골라 끌어서 조절합니다'
-                : '작도 관계로 위치가 정해진 점입니다'
+            local
+              ? '이동 기준 선택 · ' + value
+              : current
+                ? m.id + ' 이동 · ' + value + ' 연동'
+                : constants.length
+                  ? '함수식의 숫자를 골라 끌어서 조절합니다'
+                  : '작도 관계로 위치가 정해진 점입니다'
           }
         >
-          {current ? (
+          {local ? (
+            m.local === 'turn' ? (
+              <RotateCw aria-hidden />
+            ) : (
+              <Move aria-hidden />
+            )
+          ) : current ? (
             <Link2 aria-hidden />
           ) : constants.length ? (
             <Variable aria-hidden />
@@ -156,7 +207,7 @@ export function MotionPicker({
             <LockKeyhole aria-hidden />
           )}
           <span>{compact}</span>
-          {current && '연동'}
+          {!local && current && '연동'}
           <ChevronDown aria-hidden />
         </button>
       </DropdownMenuTrigger>
@@ -195,26 +246,50 @@ export function MotionPicker({
             </code>
           </DropdownMenuItem>
         ))}
-        {m.drives.map((g) => (
-          <DropdownMenuItem key={g.name} onSelect={() => choose(g.name)}>
-            <Check aria-hidden style={{ visibility: g.name === current?.name ? 'visible' : 'hidden' }} />
-            <span>
-              {g.caption ?? g.name}
-              {m.drives.length > 1
-                ? g.inputs.some(
-                    (q) => q.owner !== g.inputs[0].owner || (q.owner === '@' && q.field !== g.inputs[0].field),
-                  )
-                  ? ' 함께'
-                  : '만'
-                : ''}
-            </span>
-            {g.inputs.length === 1 && g.inputs[0].owner === '@' && (
-              <small className="mc-variable" aria-hidden>
-                {+g.inputs[0].value.toPrecision(5)}
-              </small>
-            )}
-          </DropdownMenuItem>
-        ))}
+        {directValue &&
+          m.drives
+            .filter((g) => !g.support)
+            .map((g) => (
+              <DropdownMenuItem key={g.name} onSelect={() => choose(g.name)}>
+                <Check aria-hidden style={{ visibility: g.name === current?.name ? 'visible' : 'hidden' }} />
+                <span>{directValue[0]} 조절</span>
+                <small className="mc-variable" aria-hidden>
+                  {directValue[1]}
+                </small>
+              </DropdownMenuItem>
+            ))}
+        {directValue && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel>{directValue.join(' ')} 유지</DropdownMenuLabel>
+          </>
+        )}
+        {m.drives
+          .filter((g) => !directValue || g.support)
+          .map((g) => (
+            <DropdownMenuItem key={g.name} onSelect={() => choose(g.name)}>
+              <Check aria-hidden style={{ visibility: g.name === current?.name ? 'visible' : 'hidden' }} />
+              <span>
+                {g.caption ?? g.name}
+                {g.support
+                  ? ins.points[g.inputs[0].owner]
+                    ? ' 이동'
+                    : ' 조절'
+                  : m.drives.length > 1
+                    ? g.inputs.some(
+                        (q) => q.owner !== g.inputs[0].owner || (q.owner === '@' && q.field !== g.inputs[0].field),
+                      )
+                      ? ' 함께'
+                      : '만'
+                    : ''}
+              </span>
+              {g.inputs.length === 1 && g.inputs[0].owner === '@' && (
+                <small className="mc-variable" aria-hidden>
+                  {+g.inputs[0].value.toPrecision(5)}
+                </small>
+              )}
+            </DropdownMenuItem>
+          ))}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={rename}>
           <TextCursorInput />

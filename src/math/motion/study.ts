@@ -1,6 +1,6 @@
 import {measure} from "./solve.js";
 import {connectConstant, functionConstants} from "./constants.js";
-import {driveCaption, keyOf, pointMotions, type Drive, type Motion} from "./inputs.js";
+import {canChooseDrive, driveCaption, keyOf, pointMotions, type Drive, type Motion} from "./inputs.js";
 import {unit} from "./local.js";
 import {readSource, type Source} from "../source.js";
 import {setFrame} from "../edit.js";
@@ -12,7 +12,7 @@ import type {Frame, MathDiagramMark, Vec} from "../types.js";
  * Test the actual selected point on demand, off the UI thread. */
 function sensitivity(s: Source, m: MathDiagramMark, id: string): Motion | undefined {
   const motion = pointMotions(s).get(id);
-  if (!motion || motion.local || motion.fixed) return motion;
+  if (!motion || !canChooseDrive(motion) || motion.fixed) return motion;
   const inputs = [...new Map(motion.drives.flatMap((g) => g.inputs).map((q) => [keyOf(q), q])).values()];
   if (inputs.length > 20) return motion;
   const at = measure(s, m.width, [id], inputs);

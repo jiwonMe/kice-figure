@@ -1,33 +1,31 @@
 import { kindTitle } from '../../src/math/edit'
 import { length } from '../../src/math/coordinates'
 import { isFree, type Declaration } from '../../src/math/source'
-import type { Motion } from '../../src/math/motion/inputs'
+import { choice, type Motion } from '../../src/math/motion/inputs'
 import { centerId, external, pointAxis, shiftBy, toward } from '../../src/math/motion/local'
 import type { MathInspection, Vec } from '../../src/math/types'
 const blue = '#0d99ff',
   violet = '#9747ff'
 
-export const choice = (motion: Motion, name?: string) =>
-  motion.drives.find((v) => v.name === name) ?? motion.drives[0]
-
 export function motionHint(motion: Motion, q: Declaration, name?: string) {
   const mode = choice(motion, name)
   const drive = mode?.caption ?? mode?.name
-  switch (motion.local) {
+  const menu = motion.drives.length > 1 ? ' · 우클릭으로 이동 기준 선택' : ''
+  switch (mode?.support ? undefined : motion.local) {
     case 'free':
       return ['점 이동', 'Shift 방향 고정 · Ctrl/⌘ 맞춤 해제']
     case 'path':
-      return ['경로를 따라 이동', 'Shift 간격 맞춤 · 경로 유지']
+      return ['경로를 따라 이동', 'Shift 간격 맞춤 · 경로 유지' + menu]
     case 'turn':
-      return ['회전', 'Shift 15°씩 · 중심과 반지름 유지']
+      return ['회전', 'Shift 15°씩 · 중심과 반지름 유지' + menu]
     case 'division':
-      return [external(q) ? '외분비 조절' : '내분비 조절', 'Shift 10%씩 · 양 끝점 유지']
+      return [external(q) ? '외분비 조절' : '내분비 조절', 'Shift 10%씩 · 양 끝점 유지' + menu]
     case 'dilate':
-      return ['배율 조절', 'Shift 0.1씩 · 중심 유지']
+      return ['배율 조절', 'Shift 0.1씩 · 중심 유지' + menu]
     case 'offset':
-      return [kindTitle(q), '방향을 따라 거리 조절 · Shift 0.5씩']
+      return [kindTitle(q), '방향을 따라 거리 조절 · Shift 0.5씩' + menu]
     case 'space':
-      return ['공간의 점', '끌어서 X와 Z 조절 · 대각선 손잡이로 깊이 Y 조절']
+      return ['공간의 점', '끌어서 X와 Z 조절 · 대각선 손잡이로 깊이 Y 조절' + menu]
   }
   if (!drive)
     return [
@@ -36,10 +34,7 @@ export function motionHint(motion: Motion, q: Declaration, name?: string) {
         ? '우클릭으로 함수의 상수를 연결하면 점을 끌 수 있어요'
         : '고정된 작도 관계 · 두 번 클릭해 라벨 편집',
     ]
-  return [
-    kindTitle(q) + ' 이동',
-    drive + ' 연동' + (motion.drives.length > 1 ? ' · 우클릭으로 이동 기준 선택' : '') + ' · Shift 방향 고정',
-  ]
+  return [kindTitle(q) + ' 이동', drive + ' 연동' + menu + ' · Shift 방향 고정']
 }
 type Props = { q: Declaration; motion: Motion; ins: MathInspection; z: number; drive?: string }
 
@@ -50,7 +45,7 @@ export function PointTrace({ q, motion, ins, z, drive }: Props) {
   if (!p || isFree(q) || motion.fixed) return null
   const { points, paths } = ins
   const group = choice(motion, drive)
-  const direction = group?.axis === undefined ? pointAxis(q, points) : group.axis
+  const direction = group?.axis === undefined && !group?.support ? pointAxis(q, points) : group?.axis
   const track =
     q.kind === 'PointOnPath'
       ? q.positional[0]
@@ -58,8 +53,9 @@ export function PointTrace({ q, motion, ins, z, drive }: Props) {
         ? q.positional[0].split(/\s+on\s+/)[1]
         : undefined
   const curve = (id: string) => paths[id] || ins.guides?.[id]
-  const tracks = (track ? [track] : (group?.tracks ?? [])).filter(curve)
-  const ring = q.kind === 'RotatePoint' || q.kind === 'ArcEnd' ? points[centerId(q)] : undefined
+  const tracks = (track && !group?.support ? [track] : (group?.tracks ?? [])).filter(curve)
+  const ring =
+    !group?.support && (q.kind === 'RotatePoint' || q.kind === 'ArcEnd') ? points[centerId(q)] : undefined
   const ticks = (p: Vec, d: Vec) => [shiftBy(p, d, -65 / z), shiftBy(p, d, 65 / z)]
   const line = direction && !tracks.length && !ring ? ticks(p, direction) : undefined
   const parentIds = new Set(group?.inputs.map((v) => v.owner))
@@ -113,7 +109,7 @@ export function PointTrace({ q, motion, ins, z, drive }: Props) {
           })}
         </g>
       )}
-      {!motion.local &&
+      {(!motion.local || group?.support) &&
         [...parentIds].map((id) => {
           const other = points[id]
           if (!other || other === p) return null

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { pointMotions, type Motion } from '../../src/math/motion/inputs'
+import { canChooseDrive, pointMotions, type Motion } from '../../src/math/motion/inputs'
 import type { MathDiagramMark } from '../../src/math/types'
 import type { Source } from '../../src/math/source'
 import { studyMath, type Output } from './math-runtime'
@@ -11,7 +11,7 @@ export function usePointMotions(mark: MathDiagramMark, output: Output, src: Sour
   useEffect(() => {
     const frame = output.inspection.frame
     const item = focus && raw.get(focus)
-    if (!frame || !item || item.local || motions.get(item.id) !== item) return
+    if (!frame || !item || !canChooseDrive(item) || motions.get(item.id) !== item) return
     let cancel: (() => void) | undefined
     const timer = setTimeout(() => {
       cancel = studyMath(mark, { frame, id: item.id }, (result) => {

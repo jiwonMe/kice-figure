@@ -9,6 +9,51 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathSupport({page, get, drag, wait, shot}) {
+    await page.goto("http://figure.test/?math=mathSemicircle");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const menu = (name) => page.getByRole("menuitem", {name, exact: true});
+    await h("P").waitFor();
+    const before = (await get()).dsl;
+    const [p, o, a] = await Promise.all(["P", "O", "A"].map((k) => position(h(k))));
+    await h("P").click({button: "right"});
+    await menu("A 이동").waitFor();
+    await wait(180);
+    await shot("math-angle-modes");
+    await menu("A 이동").click();
+    await direct.locator('[data-motion-guide="P"] [data-drives="A"]').waitFor();
+    assert.equal(await direct.locator('[data-motion-guide="P"] circle[stroke-dasharray]').count(), 0);
+    await shot("math-angle-locked");
+    await drag(h("P"), 18, 12);
+    await wait(450);
+    await moved(h("P"), p, 18, 12);
+    await moved(h("O"), o, 0, 0);
+    const changed = (await get()).dsl;
+    assert.notEqual(changed, before);
+    assert.equal(changed.replace(/^A: FreePoint.*$/m, before.match(/^A: FreePoint.*$/m)[0]), before);
+    const shifted = await position(h("A"));
+    assert(Math.hypot(shifted[0] - a[0], shifted[1] - a[1]) > 18);
+    await h("P").focus();
+    await page.keyboard.press("Shift+F10");
+    await menu("회전각 조절").click();
+    await direct.locator('[data-motion-guide="P"] circle[stroke-dasharray]').waitFor();
+    await page.keyboard.down("Shift");
+    await drag(h("P"), 23, -4);
+    await page.keyboard.up("Shift");
+    await wait(300);
+    const turned = (await get()).dsl;
+    assert.notEqual(turned, changed);
+    assert.equal(turned.replace(/^P: RotatePoint.*$/m, changed.match(/^P: RotatePoint.*$/m)[0]), changed);
+    assert.equal(+turned.match(/P: RotatePoint\(.*angle=([-\d.]+)/)[1] % 15, 0);
+    await moved(h("A"), shifted, 0, 0);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(300);
+    assert.equal((await get()).dsl, changed);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(350);
+    assert.equal((await get()).dsl, before);
+  },
   async mathSecondary({page, get, wait}) {
     await page.goto("http://figure.test/?math=mathCylinder");
     const direct = page.locator(".mc-direct");

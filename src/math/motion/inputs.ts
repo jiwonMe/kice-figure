@@ -17,6 +17,8 @@ export type Input = {
 export type Drive = {
   name: string;
   inputs: Input[];
+  /** Adjust a support while holding the point's own angle, ratio, t, etc. */
+  support?: boolean;
   axis?: import("../types.js").Vec | null;
   caption?: string;
   tracks?: string[];
@@ -31,6 +33,8 @@ export type Motion = {
   constants?: Constant[];
 };
 export type Motions = Map<string, Motion>;
+export const canChooseDrive = (m: Motion) => !m.local || m.fixed || m.drives.some((d) => d.support);
+export const choice = (m: Motion, name?: string) => m.drives.find((d) => d.name === name) ?? m.drives[0];
 export const keyOf = (v: Input) => v.owner + "." + v.field;
 const unique = (values: Input[]) => [...new Map(values.map((v) => [keyOf(v), v])).values()];
 const tokenNames = (v: string) => v.match(/\b[A-Za-z_]\w*\b(?!\s*\()/g) ?? [];
@@ -136,6 +140,9 @@ function ownFields(s: Source, q: Declaration, variables: ReturnType<typeof param
 }
 
 export function driveCaption(d: Drive) {
+  const first = d.inputs[0];
+  if (d.support && d.inputs.length === 1 && first.owner !== "@" && first.field === "radius")
+    return first.owner + " 반지름";
   const linked = [...new Set(d.inputs.map((q) => (q.owner === "@" ? (q.title ?? q.field) : q.owner)))];
   return linked.length > 1 ? linked.join(" · ") : (d.inputs[0]?.title ?? d.name);
 }
@@ -234,6 +241,24 @@ export function pointMotions(s: Source): Motions {
     return values;
   }
   for (const q of s.rows) if (pointKinds.has(q.kind)) visit(q.id);
+  // These are explicit alternatives for a single selected point. Add them
+  // after traversal: the default drag of this point or any descendant must
+  // still change just the local parameter, never its supporting geometry.
+  for (const m of result.values()) {
+    if (!m.local || m.local === "free") continue;
+    const supports = m.sources.flatMap((id) => {
+      const q = s.byId.get(id)!;
+      const inputs = visit(id);
+      // A circle defined by a radius has two separate controls: resize
+      // it, or keep the radius and translate the centre.
+      return q.kind === "Circle" && q.fields.center ? [...inputs, ...visit(q.fields.center)] : inputs;
+    });
+    for (const drive of groupInputs(supports)) {
+      if (m.drives.some((d) => d.name === drive.name)) continue;
+      const option = {...drive, support: true};
+      m.drives.push({...option, caption: driveCaption(option)});
+    }
+  }
   // Optional author hint for a projected construction. Select an existing
   // input only AFTER traversal so dependent points retain all their drives.
   // A stale comment can neither unlock a fixed point nor create a variable.

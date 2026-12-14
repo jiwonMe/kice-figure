@@ -4,7 +4,7 @@ import { coordinates } from '../../src/math/coordinates'
 import type { Source } from '../../src/math/source'
 import type { Vec } from '../../src/math/types'
 import type { MotionRequest } from '../../src/math/motion/solve'
-import type { Motions } from '../../src/math/motion/inputs'
+import { choice, type Motions } from '../../src/math/motion/inputs'
 import { offsetAxis } from '../../src/math/motion/local'
 import type { Output } from './math-runtime'
 
@@ -38,7 +38,7 @@ export function pointIntent(
         (!['Line', 'Segment', 'Ray', 'Vector', 'Circle'].includes(path.kind) &&
           !(['Function', 'FunctionGraph'].includes(path.kind) && +path.fields.xMax > +path.fields.xMin) &&
           !samples?.some(Boolean)))
-    if (multiple || !m.local || missingAxis || missingCurve) {
+    if (multiple || !m.local || choice(m, drive)?.support || missingAxis || missingCurve) {
       const c = coordinates(frame, origin.scene)
       const start = c.world(points[hit.id])
       const target = constrained(

@@ -3,7 +3,7 @@ import {readSource, engineInput, pathKinds, type Source} from "../source.js";
 import {setFrame, parentsOf} from "../edit.js";
 import type {Frame, MathDiagramMark, Vec} from "../types.js";
 import {vectors} from "../vectors.js";
-import {inputWriter, keyOf, pointMotions, type Input} from "./inputs.js";
+import {choice, inputWriter, keyOf, pointMotions, type Input} from "./inputs.js";
 import {closestMotion} from "./least-squares.js";
 
 export type MotionRequest = {ids: string[]; delta: Vec; frame: Frame; drive?: string};
@@ -77,7 +77,7 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
   const map = pointMotions(s);
   const list = ids.flatMap((id) => {
     const motion = map.get(id);
-    const group = motion?.drives.find((d) => d.name === drive) ?? motion?.drives[0];
+    const group = motion && choice(motion, drive);
     return group ? [{id, group}] : [];
   });
   const inputs = [...new Map(list.flatMap((q) => q.group.inputs).map((v) => [keyOf(v), v])).values()];
