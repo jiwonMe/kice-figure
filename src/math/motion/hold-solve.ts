@@ -122,7 +122,21 @@ function heldStep(
     if (!accepted) break;
   }
   if (gap(current) > tolerance || error(current) >= error(start)) return idle();
-  const clean = values.map((n, i) => (Math.abs(n - original[i]) < 1e-10 ? original[i] : Number(n.toPrecision(13))));
+  // Prefer short literals for exact entry (e.g. 1/5). A fresh probe
+  // below rejects rounding that would displace either construction.
+  const clean = values.map((n, i) => {
+    if (Math.abs(n - original[i]) < 1e-10) return original[i];
+    for (let digits = 0; digits <= 8; digits++) {
+      const rounded = Number(n.toFixed(digits));
+      if (
+        Math.abs(rounded - n) < 1e-10 &&
+        rounded >= (inputs[i].lo ?? -Infinity) &&
+        rounded <= (inputs[i].hi ?? Infinity)
+      )
+        return rounded;
+    }
+    return Number(n.toPrecision(13));
+  });
   const measured = sample(clean);
   if (measured && gap(measured) <= tolerance && error(measured) <= error(current) + 1e-7) {
     current = measured;

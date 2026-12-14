@@ -36,6 +36,7 @@ type Props = {
   canPosition: boolean
   values: ControlValue[]
   canSetDrag: boolean
+  changeHolds?: () => void
   menu: () => void
   position: (mode: InputMode, index?: number) => void
   preview: (draft?: Output) => void
@@ -60,6 +61,7 @@ export function PointInspector({
   canPosition,
   values,
   canSetDrag,
+  changeHolds,
   menu,
   position,
   preview,
@@ -77,7 +79,12 @@ export function PointInspector({
     exposeInputs({ id, variables: vars ? vars.split(',') : [] })
     return () => exposeInputs()
   }, [id, vars, exposeInputs])
-  if (!inspector || inspector.dataset.pointSlot !== id || (m.local === 'free' && !current?.saved)) return null
+  if (
+    !inspector ||
+    inspector.dataset.pointSlot !== id ||
+    (m.local === 'free' && !current?.saved && !current?.held)
+  )
+    return null
   const scene = proposal ?? output
   const { points, frame } = scene.inspection
   const xy = frame && points[id] && coordinates(frame, scene.scene).world(points[id])
@@ -88,7 +95,13 @@ export function PointInspector({
   const coordinatesText = xy ? '(' + display(xy.x) + ', ' + display(xy.y) + ')' : undefined
   const label = id + ' · ' + kindTitle(row)
   const caption =
-    !derived || !current || current.inactive || current.custom || vars || current.inputs[0]?.relation
+    !derived ||
+    !current ||
+    current.held ||
+    current.inactive ||
+    current.custom ||
+    vars ||
+    current.inputs[0]?.relation
       ? value
       : value +
         (new Set(current.inputs.map((q) => q.owner)).size > 1 || current.inputs[0]?.peer ? ' 함께 이동' : ' 이동')
@@ -156,6 +169,24 @@ export function PointInspector({
           </button>
         )}
       </div>
+      {current?.held && changeHolds && (
+        <button
+          type="button"
+          className="mc-held-summary"
+          onClick={changeHolds}
+          title={current.held.join(', ') + ' 위치 유지 · 고정할 점 변경'}
+        >
+          <LockKeyhole />
+          {current.inactive
+            ? '이 조합에서는 이동 불가'
+            : current.axis
+              ? '한 방향으로 이동'
+              : current.axis === null
+                ? '두 방향으로 이동'
+                : '이동 방향 확인 중'}
+          <Settings2 />
+        </button>
+      )}
       {fields.length > 0 && (
         <PointScrub
           key={fields.map((q) => keyOf(q.input)).join(',')}

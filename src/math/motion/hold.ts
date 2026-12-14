@@ -18,6 +18,9 @@ export function heldPoints(source: Source, id: string) {
     if (saved?.id === id) return saved.held;
   }
 }
+export function isHoldFor(line: string, id: string) {
+  return parse(line)?.id === id;
+}
 export function removesHold(line: string, gone: ReadonlySet<string>) {
   const saved = parse(line);
   return !!saved && [saved.id, ...saved.held].some((id) => gone.has(id));
@@ -63,7 +66,7 @@ export function setHold(s: Source, motions: Motions, id: string, held?: string[]
     throw Error("옮길 점에 쓸 수 있는 연결값이 없습니다. 고정할 점을 줄이거나 옮길 점을 바꿔 주세요.");
   return s.lines
     .flatMap((line, index) => {
-      if (parse(line)?.id === id) return [];
+      if (isHoldFor(line, id)) return [];
       if (held && index === at) return ["# hold " + id + ": " + held.join(", "), line];
       return [line];
     })

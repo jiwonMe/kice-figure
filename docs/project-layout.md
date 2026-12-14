@@ -12,7 +12,7 @@
 | 검색 순서와 자료지 | [에셋 검색](../src/workspace/asset-search.ts) · [선택한 요소 감싸기](../src/workspace/paper-group.ts) | [자료지 그리기](../src/diagrams/exam-paper.ts) · [자료지 속성](../editor/diagrams/ExamPaperControls.tsx) |
 | 대화문과 그림 자리 | [문단과 여백 계산](../src/diagrams/exam-dialogue-layout.ts) · [선택한 그림 감싸기](../src/workspace/dialogue-group.ts) | [화자와 답란](../editor/diagrams/ExamDialogueControls.tsx) · [손잡이](../editor/diagrams/exam-dialogue-handles.ts) · [편집 방법](maps.md#그림을-끼워-넣은-대화문) |
 | 선택, 드래그, 단축키 | [Stage.tsx](../editor/canvas/Stage.tsx) | [선택 상태](../editor/canvas/useSelection.ts), [조작점](../editor/canvas/gizmo.ts), [과학 조작점 연결](../editor/science-handles.ts) |
-| 수학 작도와 연동점 | [작도식 처리](../src/math) · [이동할 입력과 해 찾기](../src/math/motion) | [작도판](../editor/math/MathPaper.tsx) · [손잡이](../editor/math/PointTrace.tsx) · [사용법](math.md) |
+| 수학 작도와 연동점 | [작도식 처리](../src/math) · [이동할 입력과 해 찾기](../src/math/motion) | [작도판](../editor/math/MathPaper.tsx) · [손잡이](../editor/math/PointTrace.tsx) · [다른 점 고정](../editor/math/holds) · [사용법](math.md) |
 | 단면과 확률 교구 | [단면과 투영](../src/math/sections) · [교구](../src/probability) | [단면 편집](../editor/math/sections) · [카드·공·타일](../editor/probability) |
 | 우측 속성과 데이터 입력 | [Inspector.tsx](../editor/Inspector.tsx) | [공통 입력](../editor/properties), [시트](../editor/charts/Spreadsheet.tsx) |
 | 도판 구조와 출력 | [types.ts](../src/types.ts), [compile.ts](../src/compile.ts) | [공개 API](../src/index.ts), [문서 검증](../src/validate.ts), [CLI](../cli/figure.ts) |

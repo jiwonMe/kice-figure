@@ -50,6 +50,10 @@ test("a hold is scoped to the inverse of one point. The saved input selection an
   assert.equal(m.hold("M").m.dsl, dsl);
   assert.deepEqual(heldPoints(m.s, "M"), ["G"]);
   assert.equal(m.study("M").name, holdName);
+  const changed = setDragSetting(m.s, m.motions.get("M")!, ["B.x"]);
+  assert.doesNotMatch(changed, /# hold |C\.x/);
+  assert.equal(draw(changed).study("M").inputs[0].owner, "B");
+  assert.deepEqual(heldPoints(readSource(setDragSetting(m.s, m.motions.get("M")!)), "M"), ["G"]);
   assert.equal(m.study("G").held, undefined);
   assert.deepEqual(controlValues(m.s, "M", m.study("M")), []);
   assert.deepEqual([...dragInputs(m.motions.get("M")!).keys()].sort(), ["B.x", "B.y", "C.x", "C.y"]);

@@ -33,6 +33,11 @@ export function motionHint(motion: Motion, q: Declaration, name?: string) {
   const drive = mode?.caption ?? mode?.name
   const menu = motion.drives.length > 1 ? ' · 우클릭으로 이동 기준 선택' : ' · 우클릭으로 좌표 입력'
   const grip = mode?.inputs[0]
+  if (mode?.held)
+    return [
+      mode.caption!,
+      mode.inactive ? '고정할 점을 줄이거나 이동 기준을 바꾸세요' : q.id + '을 옮길 때만 적용' + menu,
+    ]
   if (grip?.owner === q.id && grip.relation)
     return [
       grip.title!,
@@ -174,7 +179,7 @@ export function PointTrace({ source, q, motion, ins, z, drive, interactive }: Pr
   const curve = (id: string) => paths[id] || ins.guides?.[id]
   const tracks = group?.locus ? [] : (track && !group?.support ? [track] : (group?.tracks ?? [])).filter(curve)
   const input = group?.inputs[0]
-  const constrained = input?.owner === q.id ? input.relation : undefined
+  const constrained = !group?.held && input?.owner === q.id ? input.relation : undefined
   const ring =
     constrained && 'radius' in constrained.track
       ? points[constrained.origin]
@@ -184,7 +189,7 @@ export function PointTrace({ source, q, motion, ins, z, drive, interactive }: Pr
   const locus = group?.locus
   const arms =
     direction && !tracks.length && !ring
-      ? (locus?.arms ?? straightArms(q, ins, p, direction, z, group?.support))
+      ? (group?.trajectory ?? locus?.arms ?? straightArms(q, ins, p, direction, z, group?.support))
       : undefined
   const parentIds = new Set(group?.inputs.flatMap((v) => (v.peer ? [v.owner, v.peer] : [v.owner])))
   const linked = new Map<string, Set<string>>()
@@ -199,6 +204,10 @@ export function PointTrace({ source, q, motion, ins, z, drive, interactive }: Pr
     }
   }
   if (parentIds.has('@')) for (const id of motion.sources) if (points[id]) parentIds.add(id)
+  if (group?.held) {
+    for (const id of parentIds)
+      if (group.held.includes(id) || (group.contributors && !group.contributors.includes(id))) parentIds.delete(id)
+  }
   return (
     <g
       className="mc-locus"
@@ -224,7 +233,7 @@ export function PointTrace({ source, q, motion, ins, z, drive, interactive }: Pr
         </>
       )}
       {arms && (
-        <g data-motion-locus={locus ? 'sampled' : 'line'}>
+        <g data-motion-locus={group?.trajectory ? 'held' : locus ? 'sampled' : 'line'}>
           {arms.map((arm, i) => (
             <Arm key={i} arm={arm} z={z} id={hit} />
           ))}

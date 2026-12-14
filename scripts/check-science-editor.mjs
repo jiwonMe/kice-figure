@@ -12,6 +12,7 @@ import probability from "./editor-cases/probability.mjs";
 import pointSelection from "./editor-cases/math/point-selection.mjs";
 import mathBranches from "./editor-cases/math/branches.mjs";
 import mathRelations from "./editor-cases/math/relations.mjs";
+import heldMotion from "./editor-cases/math/holds.mjs";
 import pointInspector from "./editor-cases/math/point-inspector.mjs";
 import pointScrub from "./editor-cases/math/point-scrub.mjs";
 import pointControls from "./editor-cases/math/point-controls.mjs";
@@ -45,6 +46,7 @@ const tests = {
   ...pointControls,
   ...pointScrub,
   ...pointInspector,
+  ...heldMotion,
   ...mathRelations,
   ...mathBranches,
   ...motion,
@@ -90,7 +92,7 @@ async function check(name) {
   const context = await browser.newContext({
     viewport: {width: 1390, height: 935},
     acceptDownloads: true,
-    hasTouch: ["mathGroupPhone", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
+    hasTouch: ["mathHoldPhone", "mathGroupPhone", "mathRulePhone", "mathBranchPhone", "mathBuildPhone", "mathBindPhone", "mathScrubRatio"].includes(name),
   });
   const page = await context.newPage();
   const errors = [];

@@ -113,7 +113,9 @@ function CoordinateEntry({
   const caption =
     drive.name === id
       ? kindTitle(row)
-      : (drive.caption ?? drive.name) + (drive.inputs[0].peer ? ' 평행이동' : ' 연동')
+      : drive.held
+        ? drive.caption
+        : (drive.caption ?? drive.name) + (drive.inputs[0].peer ? ' 평행이동' : ' 연동')
   const { target, problem } = useMemo((): { target?: Goal; problem?: string } => {
     try {
       if (adjusting) {

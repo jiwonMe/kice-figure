@@ -48,7 +48,7 @@ self.onmessage = async ({
     }
     const moved = motion && solveMotion(mark, motion)
     if (moved) mark = { ...mark, dsl: moved.dsl }
-    const draft = local || transient ? renderMathSync(mark, !!local) : await renderMath(mark)
+    const draft = local || transient || moved?.choose ? renderMathSync(mark, !!local) : await renderMath(mark)
     if (draft.solvedDsl) mark = { ...mark, dsl: draft.solvedDsl }
     const { result, dsl } = arrange
       ? arrangeLabels(mark, draft, Array.isArray(arrange) ? arrange : undefined)

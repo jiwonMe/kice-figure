@@ -57,7 +57,7 @@ export function DriveOptions({ m, row, drive, ins, choose, inspect }: Props) {
   return (
     <>
       {directValue &&
-        (m.local !== 'free' || m.drives.some((d) => d.saved)) &&
+        (m.local !== 'free' || m.drives.some((d) => d.saved || d.held)) &&
         m.drives
           .filter((g) => !g.support)
           .map((g) => (
@@ -69,7 +69,7 @@ export function DriveOptions({ m, row, drive, ins, choose, inspect }: Props) {
               </small>
             </DropdownMenuItem>
           ))}
-      {directValue && !m.drives.some((d) => d.custom) && m.drives.some((d) => d.support) && (
+      {directValue && !m.drives.some((d) => d.custom || d.held) && m.drives.some((d) => d.support) && (
         <>
           <DropdownMenuSeparator />
           <DropdownMenuLabel>{directValue.join(' ')} 유지</DropdownMenuLabel>
@@ -82,26 +82,28 @@ export function DriveOptions({ m, row, drive, ins, choose, inspect }: Props) {
             <Check aria-hidden style={{ visibility: g.name === current?.name ? 'visible' : 'hidden' }} />
             <span>
               {g.caption ?? g.name}
-              {g.custom
-                ? '만'
-                : g.inputs[0].peer
-                  ? ' 평행이동'
-                  : g.support
-                    ? ins.points[g.inputs[0].owner]
-                      ? ' 이동'
-                      : ' 조절'
-                    : m.drives.length > 1
-                      ? g.inputs.some(
-                          (q) =>
-                            q.owner !== g.inputs[0].owner || (q.owner === '@' && q.field !== g.inputs[0].field),
-                        )
-                        ? ' 함께'
-                        : '만'
-                      : ''}
+              {g.held
+                ? ''
+                : g.custom
+                  ? '만'
+                  : g.inputs[0].peer
+                    ? ' 평행이동'
+                    : g.support
+                      ? ins.points[g.inputs[0].owner]
+                        ? ' 이동'
+                        : ' 조절'
+                      : m.drives.length > 1
+                        ? g.inputs.some(
+                            (q) =>
+                              q.owner !== g.inputs[0].owner || (q.owner === '@' && q.field !== g.inputs[0].field),
+                          )
+                          ? ' 함께'
+                          : '만'
+                        : ''}
             </span>
             {m.drives.length > 1 && <Direction drive={g} />}
             {g.inactive && <small className="mc-variable">현재 고정</small>}
-            {!g.inactive && g.inputs.length === 1 && g.inputs[0].owner === '@' && (
+            {!g.inactive && !g.held && g.inputs.length === 1 && g.inputs[0].owner === '@' && (
               <small className="mc-variable" aria-hidden>
                 {+g.inputs[0].value.toPrecision(5)}
               </small>

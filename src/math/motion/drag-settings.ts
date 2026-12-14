@@ -1,4 +1,4 @@
-import {removesHold} from "./hold.js";
+import {isHoldFor, removesHold} from "./hold.js";
 import type {Source} from "../source.js";
 import type {Drive, Input, Motion, Motions} from "./inputs.js";
 
@@ -66,7 +66,8 @@ export function setDragSetting(s: Source, motion: Motion, keys?: string[]) {
   if (keys && !resolve(motion, keys)) throw Error("겹치지 않는 입력값을 1개에서 24개까지 선택하세요.");
   return s.lines
     .flatMap((line, index) => {
-      if (line.match(spec)?.[1] === id) return [];
+      // An explicit replacement takes precedence over the old inverse.
+      if (line.match(spec)?.[1] === id || (keys && isHoldFor(line, id))) return [];
       if (index === row.index && keys) return ["# drag " + id + ": [" + keys.join(", ") + "]", line];
       return [line];
     })

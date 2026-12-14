@@ -1,3 +1,5 @@
+import { HoldAction, type HoldTools } from './holds/HoldAction'
+import { LockKeyholeOpen } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import {
   Check,
@@ -48,6 +50,7 @@ import './point-motion.css'
 
 type Props = {
   m: Motion
+  hold: HoldTools
   row: Declaration
   drive?: string
   source: Source
@@ -73,6 +76,7 @@ type Props = {
 }
 export function MotionPicker({
   m,
+  hold,
   row,
   drive,
   source,
@@ -109,9 +113,13 @@ export function MotionPicker({
   const ins = output.inspection
   const current = choice(m, drive)
   const canPosition = !!(current && ins.frame && row.kind !== 'Point3D')
-  const canAdjust = !!(current && ins.frame && m.local !== 'free')
+  const canAdjust = !!(current && ins.frame && m.local !== 'free' && !current.held)
+  const [holding, setHold] = useState(false)
+  const canHold =
+    canPosition && Object.keys(ins.points).some((k) => k !== m.id && source.byId.get(k)?.kind !== 'Point3D')
+  const holdWidth = canHold ? 28 : 0
   const editable = canPosition || canAdjust
-  const canSetDrag = editable && (dragInputs(m).size > 1 || hasDragSetting(source, m.id))
+  const canSetDrag = editable && !current?.held && (dragInputs(m).size > 1 || hasDragSetting(source, m.id))
   const directValue = current && dimension(m, row)
   const local = current && !current.support && directValue
   const p = ins.points[m.id]
@@ -140,8 +148,9 @@ export function MotionPicker({
         .join(' · '),
     [source, m.id, current],
   )
-  const compact =
-    links && !current?.inactive
+  const compact = current?.held
+    ? value
+    : links && !current?.inactive
       ? links
       : current && !local && value.length > 11 && current.inputs.length > 1
         ? new Set(current.inputs.map((q) => (q.owner === '@' ? q.field : q.owner))).size + '개 값'
@@ -163,11 +172,11 @@ export function MotionPicker({
   const width = grouped ? 44 : scrubWidth(fields.length)
   const caption = width && local ? local[0] : (readout ?? compact)
   const nameWidth = Math.min(
-    258 - width - rules.width - branchWidth,
+    258 - width - rules.width - branchWidth - holdWidth,
     (current || instant ? Math.min(195, Math.max(96, (width && local ? 53 : 84) + caption.length * 10)) : 106) +
       (stacked ? 25 : 0),
   )
-  const span = nameWidth + width + rules.width + branchWidth + (editable ? 28 : 0)
+  const span = holdWidth + nameWidth + width + rules.width + branchWidth + (editable ? 28 : 0)
   const { bar, placement } = useMotionPosition(
     p,
     source,
@@ -175,7 +184,7 @@ export function MotionPicker({
     z,
     span,
     rules.opened ? 'relation' : branching ? 'branches' : 'values',
-    rules.opened ? 0 : rules.width + (branching ? 0 : branchWidth),
+    rules.opened ? 0 : rules.width + (branching ? 0 : branchWidth + holdWidth),
     branches?.options,
   )
   if (!p || !placement) return null
@@ -200,6 +209,7 @@ export function MotionPicker({
         canPosition={canPosition}
         values={values}
         canSetDrag={canSetDrag}
+        changeHolds={canHold ? () => setHold(true) : undefined}
         value={readout ?? value}
         menu={() => expand(true)}
         position={position}
@@ -231,7 +241,7 @@ export function MotionPicker({
                 : local
                   ? '이동 기준 선택 · ' + value
                   : current
-                    ? m.id + ' 이동 · ' + value + ' 연동'
+                    ? m.id + ' 이동 · ' + value + (current.held ? '' : ' 연동')
                     : instant
                       ? '점을 끌면 ' + instant.curve + '의 ' + instant.text + '을 함께 바꿉니다'
                       : constants.length
@@ -271,7 +281,7 @@ export function MotionPicker({
               {stacked && m.local !== 'free' && m.id + ' · '}
               {caption}
             </span>
-            {!local && current && !current.inactive && '연동'}
+            {!local && current && !current.inactive && !current.held && '연동'}
             <ChevronDown aria-hidden />
           </button>
         </DropdownMenuTrigger>
@@ -377,6 +387,12 @@ export function MotionPicker({
               연결값 조절
             </DropdownMenuItem>
           )}
+          {canHold && (
+            <DropdownMenuItem onSelect={() => setHold(true)}>
+              <LockKeyholeOpen />
+              {current?.held ? '고정할 점 변경' : '다른 점 고정'}
+            </DropdownMenuItem>
+          )}
           {canSetDrag && (
             <DropdownMenuItem onSelect={() => position('drag')}>
               <ListChecks />
@@ -435,6 +451,21 @@ export function MotionPicker({
           preview={preview}
           apply={apply}
           edit={(index) => position('values', index)}
+        />
+      )}
+      {canHold && (
+        <HoldAction
+          {...hold}
+          active={!!current?.held}
+          selected={[m.id]}
+          output={output}
+          source={source}
+          mark={mark}
+          side={placement.side}
+          align={placement.align}
+          offset={placement.offset}
+          open={holding}
+          set={setHold}
         />
       )}
       {editable && current && (

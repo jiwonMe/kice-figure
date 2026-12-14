@@ -1,3 +1,6 @@
+import { HoldAction, type HoldTools } from './holds/HoldAction'
+import { maxHeld, withoutHold } from '../../src/math/motion/hold'
+import { LockKeyhole, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { ChevronDown, Link2, RotateCcw, ListPlus } from 'lucide-react'
 import { linkableAxes } from '../../src/math/coordinate-links'
@@ -26,6 +29,7 @@ import {
 
 type Props = ConstructionProps & {
   selected: string[]
+  hold: HoldTools
   choices: DriveChoices
   motions: Motions
   source: Source
@@ -40,6 +44,7 @@ type Props = ConstructionProps & {
 
 export function GroupMotionPicker({
   selected,
+  hold,
   choices,
   motions,
   source,
@@ -54,8 +59,14 @@ export function GroupMotionPicker({
 }: Props) {
   const { prefer, drivers, reset } = choices
   const ins = output.inspection
+  // Keep the second level inside the same menu when two columns do
+  // not fit beside the trigger. Include keyboard navigation on narrow screens.
+  const [detail, drill] = useState<string>()
   const [drawing, create] = useState(false)
-  const adjustable = selected.some((id) => motions.get(id)!.drives.length > 1 || drivers.has(id))
+  const adjustable = selected.some((id) => withoutHold(motions.get(id)!).drives.length > 1 || drivers.has(id))
+  const [holding, setHold] = useState(false)
+  const canHold = selected.length <= maxHeld + 1 && selected.every((k) => motions.get(k)?.local !== 'space')
+  const lockWidth = canHold ? 28 : 0
   const canLink = linkableAxes(source, selected).length > 0
   const [linking, connect] = useState(false)
   const rules = useRelations(source, selected)
@@ -64,7 +75,7 @@ export function GroupMotionPicker({
     expand(false)
     rules.set(true)
   }
-  const span = rules.width + (adjustable ? 178 : 158) + (canLink ? 32 : 0)
+  const span = lockWidth + rules.width + (adjustable ? 178 : 158) + (canLink ? 32 : 0)
   const showPanel = (value: boolean) => {
     if (!value) connect(false)
     if (adjustable) create(value)
@@ -87,10 +98,17 @@ export function GroupMotionPicker({
     z,
     span,
     rules.opened ? 'relations' : adjustable ? 'compact' : 'construct',
-    rules.opened ? 0 : rules.width + (canLink ? 32 : 0),
+    rules.opened ? 0 : rules.width + (canLink ? 32 : 0) + lockWidth,
   )
   if (!place) return null
   const { left, top } = place
+  const narrow = window.innerWidth < 590
+  const chosen = detail && narrow && selected.includes(detail) ? motions.get(detail) : undefined
+  const back = () => {
+    drill(undefined)
+    focus()
+    inspect()
+  }
   const name = '점 ' + selected.length + '개 이동 기준'
   return (
     <div
@@ -107,7 +125,7 @@ export function GroupMotionPicker({
           open={open}
           onOpenChange={(value) => {
             expand(value)
-            if (!value) focus()
+            if (!value) back()
           }}
         >
           <DropdownMenuTrigger asChild>
@@ -130,84 +148,147 @@ export function GroupMotionPicker({
             collisionPadding={9}
             className="selection-menu mc-motion-menu"
             onPointerDown={(e) => e.stopPropagation()}
-            onKeyDown={(e) => e.stopPropagation()}
+            onKeyDown={(e) => {
+              e.stopPropagation()
+              if (chosen && e.key === 'ArrowLeft') {
+                e.preventDefault()
+                back()
+              }
+            }}
             onCloseAutoFocus={(e) => e.preventDefault()}
           >
-            <DropdownMenuLabel>{name}</DropdownMenuLabel>
-            {selected.map((id) => {
-              const m = motions.get(id)!,
-                row = source.byId.get(id)!
-              const group = choice(m, drivers.get(id))
-              const local = group && !group.support && dimension(m, row)
-              const caption = local ? local[0] : (group?.caption ?? group?.name ?? '고정')
-              const label = (
-                <>
-                  <span>{id}</span>
-                  <small className="mc-variable">{caption}</small>
-                </>
-              )
-              if (m.drives.length < 2)
-                return (
-                  <DropdownMenuItem key={id} disabled>
-                    {label}
-                  </DropdownMenuItem>
-                )
-              return (
-                <DropdownMenuSub
-                  key={id}
-                  onOpenChange={(on) => {
-                    if (on) focus(id)
+            {chosen ? (
+              <>
+                <DropdownMenuItem
+                  aria-label="점 목록으로 돌아가기"
+                  onSelect={(e) => {
+                    e.preventDefault()
+                    back()
                   }}
                 >
-                  <DropdownMenuSubTrigger aria-label={id + ' 이동 기준 · ' + caption}>
-                    {label}
-                  </DropdownMenuSubTrigger>
-                  <DropdownMenuPortal>
-                    <DropdownMenuSubContent className="selection-menu mc-motion-menu" collisionPadding={8}>
-                      <DropdownMenuLabel>
-                        {id} · {kindTitle(row)}
-                      </DropdownMenuLabel>
-                      <DriveOptions
-                        inspect={inspect}
-                        m={m}
-                        row={row}
-                        drive={group?.name}
-                        ins={ins}
-                        choose={(value) => prefer(id, value)}
-                      />
-                    </DropdownMenuSubContent>
-                  </DropdownMenuPortal>
-                </DropdownMenuSub>
-              )
-            })}
-            <DropdownMenuSeparator />
-            {rules.visible && (
-              <DropdownMenuItem onSelect={editRules}>
-                <RelationIcon />
-                작도 조건
-              </DropdownMenuItem>
+                  <ChevronLeft />
+                  {chosen.id} · {kindTitle(source.byId.get(chosen.id)!)}
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DriveOptions
+                  m={withoutHold(chosen)}
+                  row={source.byId.get(chosen.id)!}
+                  ins={ins}
+                  drive={drivers.get(chosen.id)}
+                  inspect={inspect}
+                  choose={(value) => prefer(chosen.id, value)}
+                />
+              </>
+            ) : (
+              <>
+                <DropdownMenuLabel>{name}</DropdownMenuLabel>
+                {selected.map((id) => {
+                  const m = withoutHold(motions.get(id)!),
+                    row = source.byId.get(id)!
+                  const group = choice(m, drivers.get(id))
+                  const local = group && !group.support && dimension(m, row)
+                  const caption = local ? local[0] : (group?.caption ?? group?.name ?? '고정')
+                  const label = (
+                    <>
+                      <span>{id}</span>
+                      <small className="mc-variable">{caption}</small>
+                    </>
+                  )
+                  if (m.drives.length < 2)
+                    return (
+                      <DropdownMenuItem key={id} disabled>
+                        {label}
+                      </DropdownMenuItem>
+                    )
+                  if (narrow)
+                    return (
+                      <DropdownMenuItem
+                        key={id}
+                        aria-label={id + ' 이동 기준 · ' + caption}
+                        onSelect={(e) => {
+                          e.preventDefault()
+                          focus(id)
+                          drill(id)
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'ArrowRight') {
+                            e.preventDefault()
+                            focus(id)
+                            drill(id)
+                          }
+                        }}
+                      >
+                        {label}
+                        <ChevronRight />
+                      </DropdownMenuItem>
+                    )
+                  return (
+                    <DropdownMenuSub
+                      key={id}
+                      onOpenChange={(on) => {
+                        if (on) focus(id)
+                      }}
+                    >
+                      <DropdownMenuSubTrigger aria-label={id + ' 이동 기준 · ' + caption}>
+                        {label}
+                      </DropdownMenuSubTrigger>
+                      <DropdownMenuPortal>
+                        <DropdownMenuSubContent className="selection-menu mc-motion-menu" collisionPadding={8}>
+                          <DropdownMenuLabel>
+                            {id} · {kindTitle(row)}
+                          </DropdownMenuLabel>
+                          <DriveOptions
+                            inspect={inspect}
+                            m={m}
+                            row={row}
+                            drive={group?.name}
+                            ins={ins}
+                            choose={(value) => prefer(id, value)}
+                          />
+                        </DropdownMenuSubContent>
+                      </DropdownMenuPortal>
+                    </DropdownMenuSub>
+                  )
+                })}
+                <DropdownMenuSeparator />
+                {canHold && (
+                  <DropdownMenuItem onSelect={() => setHold(true)}>
+                    <LockKeyhole />
+                    다른 점 고정
+                  </DropdownMenuItem>
+                )}
+                {rules.visible && (
+                  <DropdownMenuItem onSelect={editRules}>
+                    <RelationIcon />
+                    작도 조건
+                  </DropdownMenuItem>
+                )}
+                {canLink && (
+                  <DropdownMenuItem onSelect={startLink}>
+                    <Link2 aria-hidden />
+                    좌표 연결
+                  </DropdownMenuItem>
+                )}
+                <ReleaseLinks
+                  source={source}
+                  selected={selected}
+                  apply={(dsl, ids) => {
+                    reset(ids)
+                    construction.apply({ dsl, ids: selected })
+                  }}
+                />
+                <DropdownMenuItem onSelect={more}>
+                  <ListPlus />
+                  여러 점 선택
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  disabled={!selected.some((id) => drivers.has(id))}
+                  onSelect={() => reset(selected)}
+                >
+                  <RotateCcw aria-hidden /> 기본 이동 기준으로
+                </DropdownMenuItem>
+              </>
             )}
-            {canLink && (
-              <DropdownMenuItem onSelect={startLink}>
-                <Link2 aria-hidden />
-                좌표 연결
-              </DropdownMenuItem>
-            )}
-            <ReleaseLinks
-              source={source}
-              selected={selected}
-              apply={(dsl, ids) => {
-                reset(ids)
-                construction.apply({ dsl, ids: selected })
-              }}
-            />
-            <DropdownMenuItem onSelect={more}>
-              <ListPlus />
-              여러 점 선택
-            </DropdownMenuItem>
-            <DropdownMenuItem disabled={!selected.some((id) => drivers.has(id))} onSelect={() => reset(selected)}>
-              <RotateCcw aria-hidden /> 기본 이동 기준으로
-            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       )}
@@ -240,6 +321,20 @@ export function GroupMotionPicker({
         >
           <ListPlus />
         </button>
+      )}
+      {canHold && (
+        <HoldAction
+          {...hold}
+          selected={selected}
+          output={output}
+          source={source}
+          mark={construction.mark}
+          side={place.side}
+          align={place.align}
+          offset={place.offset}
+          open={holding}
+          set={setHold}
+        />
       )}
       <RelationAction
         offset={place.offset}

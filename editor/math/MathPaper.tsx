@@ -1,3 +1,5 @@
+import { HoldOverlay, type HoldPreview } from './holds/HoldOverlay'
+import type { HoldTools } from './holds/HoldAction'
 import { gripReadout, seedReadout } from './grip-readout'
 import type { PointView } from './PointView'
 import type { DriveChoices } from './MathProvider'
@@ -109,6 +111,7 @@ export function MathPaper(props: Props) {
     study ? guides.get(study) : undefined,
     expanded && selected.length === 1,
   )
+  const [holdPreview, showHold] = useState<HoldPreview>()
   const [waitingForConstant, deferGesture] = useState<MotionRequest>()
   useEffect(() => {
     if (!expanded) {
@@ -271,6 +274,14 @@ export function MathPaper(props: Props) {
         }
       }
     }
+  }
+  const hold: HoldTools = {
+    show: showHold,
+    apply: (dsl, id) => {
+      props.choices.reset([id])
+      select([id])
+      if (dsl !== mark.dsl) void submitEdit(dsl, [id])
+    },
   }
   function apply(edit: Edit) {
     return submitEdit(edit.dsl, edit.ids)
@@ -565,6 +576,7 @@ export function MathPaper(props: Props) {
       motion &&
       (direct ||
         src.rows.some((r) => isRelation(r) && r.positional.includes(h.id)) ||
+        motion.drives.some((d) => d.held) ||
         (motion.local !== 'free' && motion.local !== 'space') ||
         pointStack(ins.points, ins.points[h.id], z).length > 1)
     ) {
@@ -615,6 +627,12 @@ export function MathPaper(props: Props) {
   const highlight = focus && ins.points[focus]
   const displayed = draft ?? positionPreview
   const visible = displayed ?? output
+  const activeDrive = selectedPoint && choice(selectedPoint, guides.get(selectedPoint.id))
+  const locks =
+    holdPreview ??
+    (activeDrive?.held && selectedPoint
+      ? { id: selectedPoint.id, held: activeDrive.held, drive: activeDrive }
+      : undefined)
   const name = renaming ? src.byId.get(renaming) : undefined
   const axis = renaming?.startsWith('@axis:')
     ? axesInfo(src, output.labels)?.labels.find((q) => '@axis:' + q.key === renaming)
@@ -695,9 +713,12 @@ export function MathPaper(props: Props) {
           drill={drill}
           motions={motions}
           drivers={guides}
-          picking={!!initial}
+          picking={!!initial || !!holdPreview}
           tool={tool}
         />
+        {locks && tool === 'select' && !initial && (
+          <HoldOverlay output={visible} z={z} preview={!!holdPreview} view={locks} />
+        )}
         {box && <rect {...box} fill="#0d99ff18" stroke="#0d99ff" strokeWidth={1 / z} pointerEvents="none" />}
         <Sketch tool={tool} hits={hits} cursor={cursor} output={output} z={z} />
       </svg>
@@ -759,6 +780,7 @@ export function MathPaper(props: Props) {
       )}
       {!initial && !skip && !cursor && !alternative && tool === 'select' && group && (
         <GroupMotionPicker
+          hold={hold}
           mark={mark}
           labels={props.labels}
           apply={(value) => (value.dsl === mark.dsl ? select(value.ids) : void apply(value))}
@@ -778,6 +800,7 @@ export function MathPaper(props: Props) {
       )}
       {!initial && !skip && !cursor && !alternative && tool === 'select' && selectedPoint && (
         <MotionPicker
+          hold={hold}
           m={selectedPoint}
           pick={selectPoint}
           more={addPoints}

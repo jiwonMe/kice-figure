@@ -69,7 +69,9 @@ function build() {
       const value = data.value
       // A transient drawing may have used a local substitute for one
       // dynamic label. The print cache must only contain committed loads.
-      if (job.transient) {
+      // A pending coefficient choice has the original DSL. Replacing its
+      // scene would reset the active gesture and close the choice menu.
+      if (job.transient || value.motion?.choose) {
         job.resolve(value)
         return
       }
