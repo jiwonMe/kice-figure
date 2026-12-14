@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1186,
+    "height": 684
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1186,
+      "dsl": "# tan f(t)를 q로 두고 사인 법칙으로 ∠BOP를 결정한다. AB, AP 및 Q를 포함하지 않는 호 BP로 둘러싸인 부분을 채운다.\n@version: \"1.1.0\"\n@printWidthMm: 100.33\n@frame: x=-2.05453329, y=-2.0540649, width=7.93576447, height=4.57678153\n@let: r = 2\n@let: d = 5\n@let: q = 3/2\n@let: v = atan(q)-asin(r*sin(atan(q))/d)\nO: FreePoint(0, 0)\nA: VectorOffset(O, ux=1, uy=0, offset=${d})\nrim: Circle(center=O, radius=${r})\nOA: Segment(O -> A)\nB: Intersect(rim, OA, index=0)\nP: ArcEnd(center=O, radiusPoint=B, angle=${v})\nOP: Segment(O -> P)\nsecant: Line(A -> P)\nQ: Intersect(rim, secant, index=0)\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=0, label=\"$\\mathrm{O}$\", labelPosition=\"bottom\", labelDistance=8, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"bottom\", labelDistance=9, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", labelDistance=9, labelSize=34)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"top-right\", labelDistance=6, labelSize=34)\nann_secant: Annotation(secant, visible=true, useGraphRange=true, graphXMin=-2.01104048, graphXMax=5.83439277, graphYMin=-2.0273001, graphYMax=2.49595182, lineWidth=2.08)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{Q}$\", labelPosition=\"top\", labelDistance=11, labelSize=34)\natP: AngleAnnotation(O, P, Q, visible=true, radius=28, lineWidth=1.23)\nregion: FillRegion(seedX=${(d+r)/2}, seedY=${r*sin(v)/4}, boundaries=\"rim OA secant\", visible=true, fillColor=0, fillOpacity=0.15)\narea: Text(x=3.07761793, y=0.33469388, text=\"$t$\", isLatex=true, fontSize=16)\nf: Text(x=0.9698896, y=1.1175644, text=\"$f(t)$\", isLatex=true, fontSize=16)\nname: Text(x=-1.53931081, y=-1.69943125, text=\"$C$\", isLatex=true, fontSize=16)\nann_rim: Annotation(rim, visible=true, lineWidth=2.08)\nann_OA: Annotation(OA, visible=true, lineWidth=2.08)\nann_OP: Annotation(OP, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 768,
+    "height": 806
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 768,
+      "dsl": "# P와 같은 각만큼 회전해 C를 얻고, P 중심이며 A를 지나는 원과 OA의 나머지 교점을 D로 둔다. DE는 OP와 평행하다.\n@version: \"1.1.0\"\n@printWidthMm: 64.98\n@frame: x=-0.07073235, y=-0.09008118, width=1.11728593, height=1.1725683\n@let: t = 39.55\n@let: u = t*pi/180\n@let: x = cos(u)\n@let: y = sin(u)\n@let: d = 2*x-1\n@let: v = (1-d)/(2-x)\nO: FreePoint(0, 0)\nA: FreePoint(1, 0)\nB: FreePoint(0, 1)\nrim: Arc(center=O, start=A, end=B, direction=ccw)\nP: RotatePoint(A about O, angle=${t})\nC: RotatePoint(P about O, angle=${t})\nBO: Segment(B -> O)\nOA: Segment(O -> A)\nOP: Segment(O -> P)\nPA: Segment(P -> A)\nD: Intersect(OA, Circle(center=P, through=A), index=0)\nE: Intersect(PA, ParallelLine(D, O -> P), index=0)\nCP: Segment(C -> P)\nPD: Segment(P -> D)\nDC: Segment(D -> C)\nDE: Segment(D -> E)\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=0, label=\"$\\mathrm{O}$\", labelPosition=\"bottom-left\", labelDistance=5.5, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"bottom\", labelDistance=6.5, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"top-left\", labelDistance=5.4, labelSize=34)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"top-right\", labelDistance=6, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"top\", labelDistance=5.3, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"bottom\", labelDistance=6.8, labelSize=34)\nann_E: Annotation(E, visible=true, pointSize=0, label=\"$\\mathrm{E}$\", labelPosition=\"top-left\", labelDistance=12, labelSize=34)\natO: AngleAnnotation(A, O, P, visible=true, radius=37, lineWidth=1.08)\nareaA: FillRegion(seedX=${(cos(2*u)+x+d)/3}, seedY=${(sin(2*u)+y)/3}, boundaries=\"CP PD DC\", visible=true, fillColor=0, fillOpacity=0.15)\nareaB: FillRegion(seedX=${(1+2*d+x*v)/3}, seedY=${v*y/3}, boundaries=\"OA PA DE\", visible=true, fillColor=0, fillOpacity=0.15)\nf: Text(x=0.5330094, y=0.53984696, text=\"$f(\\theta)$\", isLatex=true, fontSize=16)\ng: Text(x=0.83124327, y=0.09176875, text=\"$g(\\theta)$\", isLatex=true, fontSize=16)\ntheta: Text(x=0.11693677, y=0.04230557, text=\"$\\theta$\", isLatex=true, fontSize=16)\nann_rim: Annotation(rim, visible=true, lineWidth=2.08)\nann_BO: Annotation(BO, visible=true, lineWidth=2.08)\nann_OA: Annotation(OA, visible=true, lineWidth=2.08)\nann_OP: Annotation(OP, visible=true, lineWidth=2.08)\nann_PA: Annotation(PA, visible=true, lineWidth=2.08)\nann_CP: Annotation(CP, visible=true, lineWidth=2.08)\nann_PD: Annotation(PD, visible=true, lineWidth=2.08)\nann_DC: Annotation(DC, visible=true, lineWidth=2.08)\nann_DE: Annotation(DE, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

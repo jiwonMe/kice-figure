@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 826,
+    "height": 746
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 826,
+      "dsl": "# 원문의 개략도보다 C를 오른쪽에 두어 조건 AC=4를 정확하게 유지한다. θ에 따라 P를 구하고 지름에 대해 대칭인 Q와 연결한다.\n@version: \"1.1.0\"\n@printWidthMm: 69.85\n@frame: x=-5.6623252, y=-5.11187277, width=11.3243762, height=10.22758432\n@let: d = 10\n@let: a = 4\n@let: t = 42.81\n@let: v = t*pi/180\n@let: u = a-d/2\n@let: w = -u*cos(v)+sqrt(d^2/4-u^2*sin(v)^2)\nA: FreePoint(${-d/2}, 0)\nB: VectorOffset(A, ux=1, uy=0, offset=${d})\nO: MidPoint(A, B)\nrim: Circle(center=O, through=A)\nAB: Segment(A -> B)\nC: DirectionalOffset(A, A -> B, offset=${a})\nI: VectorOffset(C, ux=${cos(v)}, uy=${sin(v)}, offset=1)\nP: Intersect(rim, Line(C -> I), index=1)\nQ: ReflectPoint(P across A -> B)\nH: Projection(P onto A -> B)\nCP: Segment(C -> P)\nPQ: Segment(P -> Q)\nQC: Segment(Q -> C)\n---annotations---\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"left\", labelDistance=6, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"right\", labelDistance=8, labelSize=34)\nann_O: Annotation(O, visible=true, pointSize=0)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-left\", labelDistance=7, labelSize=34)\nann_I: Annotation(I, visible=true, pointSize=0)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"top-right\", labelDistance=6, labelSize=34)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{Q}$\", labelPosition=\"bottom-right\", labelDistance=5, labelSize=34)\nann_H: Annotation(H, visible=true, pointSize=0)\nsquare: AngleAnnotation(P, H, C, visible=true, markKind=\"right\", radius=32, lineWidth=1.25)\nangle: AngleAnnotation(B, C, P, visible=true, radius=36, lineWidth=1.22)\ntriangle: FillRegion(seedX=${u+2*w*cos(v)/3}, seedY=0, boundaries=\"CP PQ QC\", visible=true, fillColor=0, fillOpacity=0.1)\ntheta: Text(x=-0.06868659, y=0.39950644, text=\"$\\theta$\", isLatex=true, fontSize=16)\nann_rim: Annotation(rim, visible=true, lineWidth=2.08)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_CP: Annotation(CP, visible=true, lineWidth=2.08)\nann_PQ: Annotation(PQ, visible=true, lineWidth=2.08)\nann_QC: Annotation(QC, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}
