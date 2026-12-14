@@ -13,6 +13,7 @@ import {
   Move,
   RotateCw,
   LocateFixed,
+  SlidersHorizontal,
 } from 'lucide-react'
 import type { Constant } from '../../src/math/motion/constants'
 import { kindTitle } from '../../src/math/edit'
@@ -22,7 +23,7 @@ import { DriveOptions, dimension } from './DriveOptions'
 import { readSource, type Declaration, type Source } from '../../src/math/source'
 import type { MathDiagramMark } from '../../src/math/types'
 import { useMotionPosition } from './motion-position'
-import { PointCoordinates } from './PointCoordinates'
+import { PointCoordinates, type InputMode } from './PointCoordinates'
 import type { Output } from './math-runtime'
 import {
   DropdownMenu,
@@ -76,11 +77,12 @@ export function MotionPicker({
   rename,
   direct,
 }: Props) {
-  const [positioning, position] = useState(false)
+  const [mode, position] = useState<InputMode>()
   const ins = output.inspection
   const current = choice(m, drive)
   const canPosition = !!(current && ins.frame && row.kind !== 'Point3D')
-  const placing = canPosition && positioning
+  const canAdjust = !!(current && ins.frame && m.local !== 'free')
+  const editable = canPosition || canAdjust
   const directValue = current && dimension(m, row)
   const local = current && !current.support && directValue
   const p = ins.points[m.id]
@@ -102,7 +104,7 @@ export function MotionPicker({
     return q && dimension(m, q)?.join(' ')
   }, [proposal, !!local, m])
   const nameWidth = (current ? Math.min(195, Math.max(96, 84 + compact.length * 10)) : 106) + (stacked ? 25 : 0)
-  const span = nameWidth + (canPosition ? 28 : 0)
+  const span = nameWidth + (editable ? 28 : 0)
   const { bar, placement } = useMotionPosition(p, source, output, z, span)
   if (!p || !placement) return null
   const { left, top } = placement
@@ -237,9 +239,15 @@ export function MotionPicker({
           <DriveOptions m={m} row={row} drive={drive} ins={ins} choose={choose} />
           <DropdownMenuSeparator />
           {canPosition && (
-            <DropdownMenuItem onSelect={() => position(true)}>
+            <DropdownMenuItem onSelect={() => position('coordinates')}>
               <LocateFixed />
               좌표로 이동
+            </DropdownMenuItem>
+          )}
+          {canAdjust && (
+            <DropdownMenuItem onSelect={() => position('values')}>
+              <SlidersHorizontal />
+              연결값 조절
             </DropdownMenuItem>
           )}
           <DropdownMenuItem onSelect={more}>
@@ -256,14 +264,17 @@ export function MotionPicker({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      {canPosition && (
+      {editable && current && (
         <PointCoordinates
           id={m.id}
           row={row}
           mark={mark}
           output={output}
           drive={current}
-          open={placing && !open}
+          source={source}
+          canPosition={canPosition}
+          canAdjust={canAdjust}
+          mode={open ? undefined : mode}
           set={position}
           side={placement.side}
           align={placement.align}

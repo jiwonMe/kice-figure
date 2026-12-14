@@ -54,6 +54,16 @@
 
 축에 내린 발의 고정 좌표는 잠금으로 표시한다. [반원 위의 회전점](https://kice-figure.vercel.app/?math=mathSemicircle)에 X만 주면 같은 X를 갖는 두 위치 중 현재 점과 가까운 쪽을 찾는다. [중점 M](https://kice-figure.vercel.app/?math=mathCentroid)의 좌표를 바꾸면서 C를 고정하려면 먼저 M의 이동 기준을 **B만**으로 바꾼다. 공간점은 **공간 X**, **깊이 Y**, **높이 Z**로 조절한다.
 
+### 각도와 비율을 직접 정하기
+
+점 옆 과녁 버튼의 **연결값**을 누른다. **우클릭 → 연결값 조절**로도 열 수 있다. 이동 기준에 따라 관련 값만 보인다. 항목 이름을 좌우로 끌거나 숫자를 입력하고 **↑ / ↓**로 미세 조정한다. **Shift**는 10배, **Alt**는 0.1배 간격이다. 여러 값을 바꿔도 **적용**할 때 하나의 편집으로 기록된다. **Esc**로 취소한다.
+
+- [반원 위의 P](https://kice-figure.vercel.app/?math=mathSemicircle)에서 회전각에 `180/2`를 입력하면 P가 맨 위로 간다. 원호의 끝점도 도 단위로 입력한다.
+- [벡터의 내분점 M](https://kice-figure.vercel.app/?math=VEC-01)에서 비율 m과 n을 각각 2와 3으로 바꾼다. 외분점은 두 값을 같게 둘 수 없다.
+- [넓이와 교점 Q](https://kice-figure.vercel.app/?math=mathArea)에서 **직선의 기울기만**을 고르고 연결값에 `2/5`를 입력한다. 포물선은 그대로 유지된다.
+- [공간도형의 B](https://kice-figure.vercel.app/?math=SPC-01)는 점 옆 조절 버튼으로 X·깊이 Y·높이 Z를 바꾼다. 평면으로 투영된 위치를 미리 확인한다.
+- [선분 위의 점에서 내린 수선](../test/math/fixtures/projected-slider.kicedraw)의 T는 **A · B 평행이동**을 골라 ΔY에 `-1/2`을 입력한다. 양 끝점이 함께 내려가고 P는 같은 비율을 유지한다.
+
 ### 식의 상수를 점에 연결하기
 
 1. [사인함수와 수평선](https://kice-figure.vercel.app/?math=TRI-05)에서 교점 A를 우클릭한다. 선택 후 **Shift+F10**을 눌러도 된다.

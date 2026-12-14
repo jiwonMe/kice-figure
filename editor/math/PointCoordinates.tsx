@@ -1,23 +1,30 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, LocateFixed, LockKeyhole, X } from 'lucide-react'
+import { Check, LocateFixed, LockKeyhole, SlidersHorizontal, X } from 'lucide-react'
 import { Popover } from 'radix-ui'
 import { coordinates } from '../../src/math/coordinates'
 import { kindTitle } from '../../src/math/edit'
 import { reachedTarget, targetForPoint, type Target } from '../../src/math/motion/target'
-import type { Drive } from '../../src/math/motion/inputs'
+import { keyOf, type Drive } from '../../src/math/motion/inputs'
+import { controlValues, writeControlValues } from '../../src/math/motion/control-values'
 import type { MathDiagramMark, Vec } from '../../src/math/types'
-import type { Declaration } from '../../src/math/source'
+import type { Declaration, Source } from '../../src/math/source'
+import { ControlField } from './ControlField'
 import { loadMath, type Output } from './math-runtime'
+import { possiblyClipped } from './frame-recovery'
 import './point-coordinates.css'
 
+export type InputMode = 'coordinates' | 'values'
 type Props = {
   id: string
   row: Declaration
+  source: Source
   drive: Drive
   output: Output
   mark: MathDiagramMark
-  open: boolean
-  set: (value: boolean) => void
+  mode?: InputMode
+  canPosition: boolean
+  canAdjust: boolean
+  set: (value?: InputMode) => void
   side: 'top' | 'bottom'
   align: 'start' | 'center' | 'end'
   preview: (draft?: Output) => void
@@ -25,12 +32,16 @@ type Props = {
 }
 
 export function PointCoordinates(props: Props) {
-  const { open, set, id, side } = props
+  const { mode, canPosition, set, id, side } = props
+  const label = canPosition ? '좌표로 이동' : '연결값 조절'
   return (
-    <Popover.Root open={open} onOpenChange={set}>
+    <Popover.Root
+      open={!!mode}
+      onOpenChange={(on) => set(on ? (canPosition ? 'coordinates' : 'values') : undefined)}
+    >
       <Popover.Trigger asChild>
-        <button type="button" className="mc-position-button" aria-label={id + ' 좌표로 이동'} title="좌표로 이동">
-          <LocateFixed aria-hidden />
+        <button type="button" className="mc-position-button" aria-label={id + ' ' + label} title={label}>
+          {canPosition ? <LocateFixed aria-hidden /> : <SlidersHorizontal aria-hidden />}
         </button>
       </Popover.Trigger>
       <Popover.Portal>
@@ -53,35 +64,62 @@ export function PointCoordinates(props: Props) {
           onCloseAutoFocus={(e) => e.preventDefault()}
           onEscapeKeyDown={(e) => {
             e.preventDefault()
-            set(false)
+            set()
           }}
         >
-          <CoordinateEntry {...props} />
+          <CoordinateEntry key={props.drive.name} {...props} />
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
   )
 }
 
-type Trial = { target: Target; error: string } | { target: Target; output: Output; point: Vec; exact: boolean }
-function CoordinateEntry({ id, row, drive, output, mark, set, preview, apply }: Props) {
+type Goal = Target | { dsl: string }
+type Trial =
+  | { target: Goal; error: string; clipped?: boolean }
+  | { target: Goal; output: Output; point: Vec; exact: boolean }
+function CoordinateEntry({
+  id,
+  row,
+  drive,
+  output,
+  mark,
+  source,
+  mode,
+  canAdjust,
+  canPosition,
+  set,
+  preview,
+  apply,
+}: Props) {
   const [raw, change] = useState({ x: '', y: '' })
+  const [values, edit] = useState<Record<string, string | undefined>>({})
+  const controls = useMemo(() => controlValues(source, id, drive), [source, id, drive])
   const [trial, record] = useState<Trial>()
-  const enter = useRef<Target | undefined>(undefined)
+  const enter = useRef<Goal | undefined>(undefined)
   const frame = output.inspection.frame!
   const from = output.inspection.points[id]
   const current = coordinates(frame, output.scene).world(from)
+  const adjusting = mode === 'values'
   const caption =
     drive.name === id
       ? kindTitle(row)
       : (drive.caption ?? drive.name) + (drive.inputs[0].peer ? ' 평행이동' : ' 연동')
-  const { target, problem } = useMemo(() => {
+  const { target, problem } = useMemo((): { target?: Goal; problem?: string } => {
     try {
+      if (adjusting) {
+        const dsl = writeControlValues(
+          source,
+          controls,
+          controls.map((c) => values[keyOf(c.input)]),
+        )
+        return dsl ? { target: { dsl } } : {}
+      }
       return { target: targetForPoint(id, from, frame, output.scene, raw, drive.name) }
     } catch (e) {
       return { problem: (e as Error).message }
     }
-  }, [id, from, frame, output.scene, raw, drive.name])
+  }, [id, from, frame, output.scene, raw, drive.name, adjusting, source, controls, values])
   const status = trial?.target === target ? trial : undefined
   const result = status && 'output' in status ? status : undefined
   const changed = result && result.output.dsl !== mark.dsl
@@ -92,29 +130,44 @@ function CoordinateEntry({ id, row, drive, output, mark, set, preview, apply }: 
   const axis = row.kind === 'Projection' && row.positional[0]?.match(/onto\s+Axis\(\s*([xy])\s*\)/)?.[1]
   function accept(dsl: string) {
     enter.current = undefined
-    set(false)
+    set()
     apply(dsl)
   }
   useEffect(() => {
     if (!target) return
     let cancelled = false
-    const timer = setTimeout(() => {
-      loadMath(mark, false, false, target.request)
-        .then((next) => {
-          if (cancelled) return
-          const at = next.inspection.points[id]
-          if (!at || !next.inspection.frame) throw Error()
-          const point = coordinates(next.inspection.frame, next.scene).world(at)
-          const exact = reachedTarget(target.goal, point)
-          record({ target, output: next, point, exact })
-          if (next.dsl === mark.dsl) return
-          if (enter.current === target && exact) accept(next.dsl)
-          else preview(next)
-        })
-        .catch(() => {
-          if (!cancelled) record({ target, error: '이 위치에서는 작도할 수 없습니다. 다른 좌표를 입력하세요.' })
-        })
-    }, 160)
+    const timer = setTimeout(
+      () => {
+        const task =
+          'dsl' in target ? loadMath({ ...mark, dsl: target.dsl }) : loadMath(mark, false, false, target.request)
+        task
+          .then((next) => {
+            if (cancelled) return
+            const at = next.inspection.points[id]
+            if (!at || !next.inspection.frame) throw Error()
+            const point = coordinates(next.inspection.frame, next.scene).world(at)
+            const exact = 'dsl' in target || reachedTarget(target.goal, point)
+            record({ target, output: next, point, exact })
+            if (next.dsl === mark.dsl) return
+            if (enter.current === target && exact) accept(next.dsl)
+            else preview(next)
+          })
+          .catch((e) => {
+            if (cancelled) return
+            const clipped = 'dsl' in target && possiblyClipped(e)
+            record({
+              target,
+              clipped,
+              error: clipped
+                ? '영역이 닫히는지 확인하거나 여백을 늘려 보세요.'
+                : adjusting
+                  ? '이 값으로는 작도할 수 없습니다. 값을 다시 확인하세요.'
+                  : '이 위치에서는 작도할 수 없습니다. 다른 좌표를 입력하세요.',
+            })
+          })
+      },
+      adjusting ? 100 : 160,
+    )
     return () => {
       cancelled = true
       clearTimeout(timer)
@@ -133,41 +186,74 @@ function CoordinateEntry({ id, row, drive, output, mark, set, preview, apply }: 
       }}
     >
       <header>
-        <strong>{id} 좌표로 이동</strong>
+        <strong>
+          {id} {adjusting ? '연결값 조절' : '좌표로 이동'}
+        </strong>
         <small title={caption}>{caption}</small>
-        <button type="button" title="닫기 (Esc)" aria-label="좌표 입력 닫기" onClick={() => set(false)}>
+        <button type="button" title="닫기 (Esc)" aria-label="좌표 입력 닫기" onClick={() => set()}>
           <X />
         </button>
       </header>
-      <div className="mc-position-pair">
-        {(['x', 'y'] as const).map((key) => {
-          const fixed = !!axis && axis !== key
-          const name = key.toUpperCase()
-          return (
-            <label
-              key={key}
-              title={fixed ? name + ' 좌표는 고정되어 있습니다' : '숫자나 계산식 입력 · 비워 두면 자동 계산'}
-            >
-              <span>{name}</span>
-              <input
-                type="text"
-                aria-label={id + ' 목표 ' + name}
-                autoComplete="off"
-                spellCheck={false}
-                disabled={fixed}
-                value={raw[key]}
-                maxLength={128}
-                placeholder={String(result?.point[key] ?? current[key])}
-                onChange={(e) => {
+      {canPosition && canAdjust && (
+        <div role="group" className="mc-entry-mode" aria-label="점 조절 방법">
+          <button type="button" aria-pressed={!adjusting} onClick={() => set('coordinates')}>
+            <LocateFixed />
+            좌표
+          </button>
+          <button type="button" aria-pressed={adjusting} onClick={() => set('values')}>
+            <SlidersHorizontal />
+            연결값
+          </button>
+        </div>
+      )}
+      {adjusting ? (
+        <div className="mc-parameter-fields">
+          {controls.map((field) => {
+            const key = keyOf(field.input)
+            return (
+              <ControlField
+                key={key}
+                field={field}
+                raw={values[key]}
+                change={(v) => {
                   enter.current = undefined
-                  change({ ...raw, [key]: e.currentTarget.value })
+                  edit((prev) => (prev[key] === v ? prev : { ...prev, [key]: v }))
                 }}
               />
-              {fixed && <LockKeyhole aria-hidden />}
-            </label>
-          )
-        })}
-      </div>
+            )
+          })}
+        </div>
+      ) : (
+        <div className="mc-position-pair">
+          {(['x', 'y'] as const).map((key) => {
+            const fixed = !!axis && axis !== key
+            const name = key.toUpperCase()
+            return (
+              <label
+                key={key}
+                title={fixed ? name + ' 좌표는 고정되어 있습니다' : '숫자나 계산식 입력 · 비워 두면 자동 계산'}
+              >
+                <span>{name}</span>
+                <input
+                  type="text"
+                  aria-label={id + ' 목표 ' + name}
+                  autoComplete="off"
+                  spellCheck={false}
+                  disabled={fixed}
+                  value={raw[key]}
+                  maxLength={128}
+                  placeholder={String(result?.point[key] ?? current[key])}
+                  onChange={(e) => {
+                    enter.current = undefined
+                    change({ ...raw, [key]: e.currentTarget.value })
+                  }}
+                />
+                {fixed && <LockKeyhole aria-hidden />}
+              </label>
+            )
+          })}
+        </div>
+      )}
       <div
         className="mc-position-info"
         aria-live="polite"
@@ -183,6 +269,8 @@ function CoordinateEntry({ id, row, drive, output, mark, set, preview, apply }: 
                 ({result.point.x}, {result.point.y})
               </b>
             </>
+          ) : adjusting ? (
+            '이름을 좌우로 끌거나 값을 직접 입력하세요.'
           ) : axis ? (
             '잠긴 좌표는 축 위에 고정됩니다.'
           ) : (
@@ -190,10 +278,20 @@ function CoordinateEntry({ id, row, drive, output, mark, set, preview, apply }: 
           ))}
       </div>
       <footer>
-        <button type="button" onClick={() => set(false)}>
+        <button type="button" onClick={() => set()}>
           취소
         </button>
-        {result && !result.exact && changed ? (
+        {status && 'clipped' in status && status.clipped && 'dsl' in status.target ? (
+          <button
+            type="button"
+            className="mc-position-apply"
+            onClick={() => {
+              if ('dsl' in status.target) accept(status.target.dsl)
+            }}
+          >
+            여백 확인
+          </button>
+        ) : result && !result.exact && changed ? (
           <button type="button" className="mc-position-apply" onClick={() => accept(result.output.dsl)}>
             가까운 위치 적용
           </button>

@@ -435,6 +435,140 @@ export default {
     assert(Math.abs(px - ox) < 0.2 && oy > py + 20);
     assert.match(await mode.innerText(), /90°/);
   },
+  async mathControlRatio({page, get, wait, shot}) {
+    await page.goto("http://figure.test/?math=VEC-01");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const dialog = page.getByRole("dialog", {name: "M 위치 입력"});
+    const start = (await get()).dsl;
+    await h("M").click({button: "right"});
+    await page.getByRole("menuitem", {name: "연결값 조절", exact: true}).click();
+    const m = dialog.getByRole("textbox", {name: "비율 m"});
+    const n = dialog.getByRole("textbox", {name: "비율 n"});
+    assert.equal(await m.inputValue(), "2");
+    assert.equal(await n.inputValue(), "1");
+    await n.fill("3");
+    await dialog.getByText(/이동할 위치/).waitFor();
+    await shot("math-ratio-input");
+    await dialog.getByRole("button", {name: "적용", exact: true}).click();
+    await dialog.waitFor({state: "hidden"});
+    await wait(320);
+    const next = (await get()).dsl;
+    assert.notEqual(next, start);
+    assert.match(next, /M: Division\(.+m=2, n=3/);
+    assert.deepEqual(
+      next.split("\n").filter((l) => !l.startsWith("M:")),
+      start.split("\n").filter((l) => !l.startsWith("M:")),
+    );
+  },
+  async mathControlSpace({page, get, wait, shot}) {
+    await page.goto("http://figure.test/?math=SPC-01");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const dialog = page.getByRole("dialog", {name: "B 위치 입력"});
+    const start = (await get()).dsl;
+    await h("B").click();
+    await direct.getByRole("button", {name: "B 연결값 조절"}).click();
+    const depth = dialog.getByRole("textbox", {name: "깊이 Y"});
+    await depth.fill("1/4");
+    await dialog.getByText(/이동할 위치/).waitFor();
+    await shot("math-space-depth");
+    await dialog.getByRole("button", {name: "적용", exact: true}).click();
+    await dialog.waitFor({state: "hidden"});
+    await wait(320);
+    const next = (await get()).dsl;
+    assert.notEqual(next, start);
+    assert.match(next, /B: Point3D\(.+x=4, y=0.25, z=0/);
+  },
+  async mathControlDelta({page, get, wait, shot}) {
+    await page.getByLabel("JSON 파일 열기").setInputFiles("test/math/fixtures/projected-slider.kicedraw");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const dialog = page.getByRole("dialog", {name: "T 위치 입력"});
+    await h("T").click({button: "right"});
+    await page.getByRole("menuitem", {name: "A · B 평행이동", exact: true}).click();
+    await wait(300);
+    await h("T").click({button: "right"});
+    await page.getByRole("menuitem", {name: "연결값 조절", exact: true}).click();
+    const delta = dialog.getByRole("textbox", {name: "이동량 ΔY"});
+    assert.equal(await delta.inputValue(), "0");
+    assert.equal(await dialog.getByRole("textbox").count(), 1);
+    await delta.fill("-1/2");
+    await dialog.getByText("(0, 1.5)").waitFor();
+    await shot("math-delta-input");
+    await delta.press("Enter");
+    await dialog.waitFor({state: "hidden"});
+    await wait(240);
+    assert.match((await get()).dsl, /A: FreePoint\(1, 1\.5\)\nB: FreePoint\(5, 1\.5\)/);
+  },
+  async mathControlValues({page, get, wait, shot, drag}) {
+    await page.goto("http://figure.test/?math=mathSemicircle");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const open = async (id) => {
+      await h(id).click({button: "right"});
+      await page.getByRole("menuitem", {name: "연결값 조절", exact: true}).click();
+      await dialog.waitFor();
+    };
+    const dialog = page.getByRole("dialog", {name: "P 위치 입력"});
+    const button = (name) => dialog.getByRole("button", {name, exact: true});
+    const angle = dialog.getByRole("textbox", {name: "회전각", exact: true});
+    const before = (await get()).dsl;
+    const p = await position(h("P"));
+    await open("P");
+    assert.equal(await angle.inputValue(), "114");
+    await angle.fill("180/2");
+    await dialog.getByText("(0, 3)").waitFor();
+    await shot("math-angle-field");
+    await button("좌표").click();
+    await dialog.getByLabel("P 목표 X").waitFor();
+    await button("연결값").click();
+    assert.equal(await angle.inputValue(), "180/2");
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({state: "hidden"});
+    await moved(h("P"), p, 0, 0, 0.2);
+    assert.equal((await get()).dsl, before);
+    await open("P");
+    await drag(dialog.locator(".mc-parameter-grip"), -48, 0);
+    assert.equal(await angle.inputValue(), "90");
+    await dialog.getByText("(0, 3)").waitFor();
+    await angle.press("ArrowUp");
+    assert.equal(await angle.inputValue(), "91");
+    await angle.fill("1/0");
+    await dialog.getByText(/숫자나 계산식/).waitFor();
+    assert(await button("적용").isDisabled());
+    await angle.fill("45*2");
+    await angle.press("Enter");
+    await dialog.waitFor({state: "hidden"});
+    await wait(240);
+    const after = (await get()).dsl;
+    assert.equal(after, before.replace("angle=114", "angle=90"));
+    await page.keyboard.press("Control+z");
+    await wait(330);
+    assert.equal((await get()).dsl, before);
+  },
+  async mathControlDrivers({page, wait, get, shot}) {
+    await page.goto("http://figure.test/?math=mathArea");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const menu = (name) => page.getByRole("menuitem", {name, exact: true});
+    const dialog = page.getByRole("dialog", {name: "Q 위치 입력"});
+    const before = (await get()).dsl;
+    await h("Q").click({button: "right"});
+    await menu("직선의 기울기만").click();
+    await wait(210);
+    await direct.getByRole("button", {name: "Q 좌표로 이동"}).click();
+    await dialog.getByRole("button", {name: "연결값", exact: true}).click();
+    const input = dialog.getByRole("textbox", {name: "직선의 기울기"});
+    await input.fill("2/5");
+    assert.equal(await dialog.getByRole("textbox").count(), 1);
+    await dialog.getByText(/이동할 위치/).waitFor();
+    await shot("math-slope-input");
+    await dialog.getByRole("button", {name: "적용", exact: true}).click();
+    await dialog.waitFor({state: "hidden"});
+    await wait(310);
+    assert.equal((await get()).dsl, before.replace("@let: slope = 0.5", "@let: slope = 0.4"));
+  },
   async mathTargets({page, get, wait, shot}) {
     await page.goto("http://figure.test/?math=mathFunction");
     const direct = page.locator(".mc-direct"),

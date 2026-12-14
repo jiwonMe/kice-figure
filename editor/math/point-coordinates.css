@@ -136,3 +136,53 @@
   opacity: 0.47;
   pointer-events: none;
 }
+.mc-entry-mode {
+  display: flex;
+  gap: 2px;
+  border-radius: 7px;
+  background: #212121;
+  padding: 2px;
+  margin-bottom: 9px;
+}
+.mc-entry-mode button {
+  flex: 1;
+  color: #c3c3c3;
+}
+.mc-entry-mode button[aria-pressed="true"] {
+  color: white;
+  background: #424242;
+  box-shadow: 0 1px 2px #0003;
+}
+.mc-parameter-fields {
+  display: grid;
+  gap: 5px;
+  max-height: min(245px, 32vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.mc-parameter-fields .mc-parameter-input {
+  flex: none;
+  justify-content: space-between;
+}
+.mc-parameter-grip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  color: #d7c5ff;
+  max-width: 60%;
+  flex-shrink: 0;
+}
+.mc-parameter-grip > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mc-parameter-grip:hover { color: #eaddff; }
+.mc-parameter-input input { text-align: right; }
+@media (pointer: coarse) {
+  .mc-position-panel label, .mc-position-panel button { height: 36px; }
+  .mc-parameter-grip { height: 100%; }
+}
