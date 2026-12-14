@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 806,
+    "height": 776
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 806,
+      "dsl": "# BC의 길이는 코사인 법칙으로 구한다. CB를 주어진 예각만큼 회전한 직선과 외접원의 교점 중 A가 없는 호에 속하는 D를 택한다.\n@version: \"1.1.0\"\n@printWidthMm: 68.16\n@frame: x=-0.40972516, y=-2.76414376, width=6.81606765, height=6.56236786\n@let: m = 4\n@let: n = 5\n@let: c = 1/8\n@let: u = sqrt(14)/4\n@let: b = sqrt(m^2+n^2-2*m*n*c)\n@let: x = (m^2+b^2-n^2)/(2*b)\nB: FreePoint(0, 0)\nC: VectorOffset(B, ux=1, uy=0, offset=${b})\nA: VectorOffset(B, ux=${x}, uy=${sqrt(m^2-x^2)}, offset=${m})\nrim: Circumcircle[A, B, C]\nU: DirectionalOffset(C, C -> B, offset=1)\nK: RotatePoint(U about C, angle=${asin(u)*180/pi})\nD: Intersect(rim, Line(C -> K), index=0)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCA: Segment(C -> A)\nBD: Segment(B -> D)\nDC: Segment(D -> C)\n---annotations---\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"left\", labelDistance=10, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"right\", labelDistance=9, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", labelDistance=6, labelSize=34)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_K: Annotation(K, visible=true, pointSize=0)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"bottom-right\", labelDistance=7, labelSize=34)\nann_rim: Annotation(rim, visible=true, lineWidth=2.08)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_CA: Annotation(CA, visible=true, lineWidth=2.08)\nann_BD: Annotation(BD, visible=true, lineWidth=2.08)\nann_DC: Annotation(DC, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

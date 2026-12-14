@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 931,
+    "height": 673
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 931,
+      "dsl": "# 삼각형 APQ에 사인 법칙을 적용해 PQ를 구한다. BC의 중점 P와 5 대 1 내분점 Q를 밑변에 연결한다.\n@version: \"1.1.0\"\n@printWidthMm: 78.74\n@frame: x=-0.37254618, y=-0.46584571, width=6.74393336, height=4.87504527\n@let: m = 2*sqrt(7)\n@let: n = 3*sqrt(2)\n@let: k = 5/6\n@let: d = n*sqrt(2)/3\n@let: b = d/(k-1/2)\n@let: u = k*b\n@let: x = (m^2+u^2-n^2)/(2*u)\nB: FreePoint(0, 0)\nC: VectorOffset(B, ux=1, uy=0, offset=${b})\nA: VectorOffset(B, ux=${x}, uy=${sqrt(m^2-x^2)}, offset=${m})\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCA: Segment(C -> A)\nP: MidPoint(B, C)\nQ: PointOnPath(BC, t=${k})\nAP: Segment(A -> P)\nAQ: Segment(A -> Q)\n---annotations---\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"left\", labelDistance=11, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"right\", labelDistance=12, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top\", labelDistance=11, labelSize=34)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"bottom\", labelDistance=11, labelSize=34)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{Q}$\", labelPosition=\"bottom\", labelDistance=11, labelSize=34)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_CA: Annotation(CA, visible=true, lineWidth=2.08)\nann_AP: Annotation(AP, visible=true, lineWidth=2.08)\nann_AQ: Annotation(AQ, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

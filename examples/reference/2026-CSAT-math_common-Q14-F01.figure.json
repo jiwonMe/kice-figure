@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 668,
+    "height": 963
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 668,
+      "dsl": "# G를 두 원의 교점으로 정한다. CG를 ∠BAC만큼 회전한 직선과 CEG의 외접원이 C 이외에 만나는 점이 H이다.\n@version: \"1.1.0\"\n@printWidthMm: 56.52\n@frame: x=-3.22763819, y=-2.07266332, width=6.71356784, height=9.67839196\n@let: m = 3\n@let: n = 4\n@let: t = 2/3\n@let: d = 2*sqrt(6)\n@let: v = atan(n/m)*180/pi\nA: FreePoint(0, 0)\nB: VectorOffset(A, ux=1, uy=0, offset=${m})\nC: VectorOffset(B, ux=0, uy=1, offset=${n})\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCA: Segment(C -> A)\nD: PointOnPath(AB, t=${t})\nlower: Circle(center=A, through=D)\nE: Intersect(lower, CA, index=0)\nF: ReflectPoint(D about A)\nAF: Segment(A -> F)\nG: Intersect(lower, Circle(center=C, radius=${d}), index=0)\nupper: Circumcircle[C, E, G]\nK: RotatePoint(G about C, angle=${-v})\nH: Intersect(upper, Line(C -> K), index=0)\nCG: Segment(C -> G)\nGH: Segment(G -> H)\nHC: Segment(H -> C)\n---annotations---\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"bottom\", labelDistance=7, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"right\", labelDistance=8, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"right\", labelDistance=8, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"bottom-right\", labelDistance=6, labelSize=34)\nann_E: Annotation(E, visible=true, pointSize=0, label=\"$\\mathrm{E}$\", labelPosition=\"bottom\", labelDistance=16, labelSize=34)\nann_F: Annotation(F, visible=true, pointSize=0, label=\"$\\mathrm{F}$\", labelPosition=\"left\", labelDistance=6, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=0, label=\"$\\mathrm{G}$\", labelPosition=\"bottom\", labelDistance=17, labelSize=34)\nann_K: Annotation(K, visible=true, pointSize=0)\nann_H: Annotation(H, visible=true, pointSize=0, label=\"$\\mathrm{H}$\", labelPosition=\"top-left\", labelDistance=6, labelSize=34)\nsquare: AngleAnnotation(A, B, C, visible=true, markKind=\"right\", radius=29, lineWidth=1.25)\natA: AngleAnnotation(B, A, C, visible=true, radius=25.5, lineWidth=1.14)\natC: AngleAnnotation(H, C, G, visible=true, radius=25.5, lineWidth=1.14)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_CA: Annotation(CA, visible=true, lineWidth=2.08)\nann_lower: Annotation(lower, visible=true, lineWidth=2.08)\nann_AF: Annotation(AF, visible=true, lineWidth=2.08)\nann_upper: Annotation(upper, visible=true, lineWidth=2.08)\nann_CG: Annotation(CG, visible=true, lineWidth=2.08)\nann_GH: Annotation(GH, visible=true, lineWidth=2.08)\nann_HC: Annotation(HC, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 956,
+    "height": 623
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 956,
+      "dsl": "# PB와 PC의 비와 끼인각, PA·PB=PC·PD인 조건으로 두 할선을 작도한다. AD 길이에 맞춰 공통 단위를 정한다.\n@version: \"1.1.0\"\n@printWidthMm: 80.86\n@frame: x=-1.40606896, y=-7.63786678, width=29.93768202, height=19.50959822\n@let: b = 7\n@let: c = 5\n@let: d = sqrt(14)\n@let: r = 3\n@let: v = (b^2+c^2-d^2)/(2*b*c)\n@let: s = sqrt(1-v^2)\n@let: u = (b^2-c^2)/(c*r-b)\n@let: w = b+u\n@let: z = c+r*u\n@let: m = 4*sqrt(13)\n@let: k = m/sqrt(w^2+z^2-2*w*z*v)\nP: FreePoint(0, 0)\nB: VectorOffset(P, ux=${v}, uy=${s}, offset=${b*k})\nA: VectorOffset(P, ux=${v}, uy=${s}, offset=${w*k})\nC: VectorOffset(P, ux=1, uy=0, offset=${c*k})\nD: VectorOffset(P, ux=1, uy=0, offset=${z*k})\nrim: Circumcircle[A, B, C]\nPA: Segment(P -> A)\nPD: Segment(P -> D)\nBC: Segment(B -> C)\nAD: Segment(A -> D)\n---annotations---\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"left\", labelDistance=8, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"top-left\", labelDistance=7, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top\", labelDistance=10, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-left\", labelDistance=9, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"right\", labelDistance=9, labelSize=34)\nann_rim: Annotation(rim, visible=true, lineWidth=2.08)\nann_PA: Annotation(PA, visible=true, lineWidth=2.08)\nann_PD: Annotation(PD, visible=true, lineWidth=2.08)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_AD: Annotation(AD, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

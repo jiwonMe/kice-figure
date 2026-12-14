@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 773,
+    "height": 661
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 773,
+      "dsl": "# 사인 법칙과 두 삼각형의 넓이 비로 변의 비를 5, 7, 8로 정하고 외접반지름으로 배율을 구한다. 원 O는 A를 중심으로 D를 지난다.\n@version: \"1.1.0\"\n@printWidthMm: 65.4\n@frame: x=-1.0254894, y=-0.63376835, width=15.76264274, height=13.47879282\n@let: R = 7\n@let: k = 3/5\n@let: s = 9/35\n@let: a = 8\n@let: b = 5*k^2/s\n@let: c = 5\n@let: x = (c^2+a^2-b^2)/(2*a)\n@let: y = sqrt(c^2-x^2)\n@let: r = b*c/(2*y)\n@let: t = R/r\nB: FreePoint(0, 0)\nC: VectorOffset(B, ux=1, uy=0, offset=${a*t})\nA: VectorOffset(B, ux=${x}, uy=${y}, offset=${c*t})\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCA: Segment(C -> A)\nD: PointOnPath(AB, t=${k})\nrim: Circle(center=A, through=D)\nE: Intersect(rim, CA, index=0)\nDE: Segment(D -> E)\n---annotations---\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"left\", labelDistance=8, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"right\", labelDistance=7, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top\", labelDistance=8, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"left\", labelDistance=26, labelSize=34)\nann_E: Annotation(E, visible=true, pointSize=0, label=\"$\\mathrm{E}$\", labelPosition=\"right\", labelDistance=18, labelSize=34)\nlabelCircle: Text(x=9.43535889, y=10.41843393, text=\"$O$\", isLatex=true, fontSize=16)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_CA: Annotation(CA, visible=true, lineWidth=2.08)\nann_rim: Annotation(rim, visible=true, lineWidth=2.08)\nann_DE: Annotation(DE, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}
