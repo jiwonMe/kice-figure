@@ -1,5 +1,5 @@
 import { usePreviewQueue } from './usePreviewQueue'
-import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import { Check, LocateFixed, LockKeyhole, SlidersHorizontal, X } from 'lucide-react'
 import { PointPanelHeader } from './PointPanelHeader'
 import { Popover } from 'radix-ui'
@@ -102,7 +102,7 @@ function CoordinateEntry({
   const [values, edit] = useState<Record<string, string | undefined>>({})
   const controls = useMemo(() => controlValues(source, id, drive), [source, id, drive])
   const [trial, record] = useState<Trial>()
-  const enter = useRef<Goal | undefined>(undefined)
+  const [requested, request] = useState<Goal>()
   const frame = output.inspection.frame!
   const from = output.inspection.points[id]
   const current = coordinates(frame, output.scene).world(from)
@@ -135,10 +135,15 @@ function CoordinateEntry({
   // Only lock a coordinate when the construction explicitly fixes its axis.
   const axis = row.kind === 'Projection' && row.positional[0]?.match(/onto\s+Axis\(\s*([xy])\s*\)/)?.[1]
   function accept(dsl: string) {
-    enter.current = undefined
+    request(undefined)
     set()
     apply(dsl)
   }
+  // A worker reply and Enter can arrive in either order before React
+  // paints. Resolve them together, and only for this exact input.
+  useLayoutEffect(() => {
+    if (requested && requested === target && changed && result.exact) accept(result.output.dsl)
+  }, [requested, target, changed, result])
   usePreviewQueue(
     target,
     preview,
@@ -154,8 +159,7 @@ function CoordinateEntry({
           preview()
           return
         }
-        if (enter.current === target && exact) accept(next.dsl)
-        else preview(next)
+        preview(next)
       },
       fail: (e) => {
         const clipped = 'dsl' in target && possiblyClipped(e)
@@ -179,8 +183,7 @@ function CoordinateEntry({
         e.preventDefault()
         // Enter can arrive during the debounce. Never commit a projection
         // implicitly if the requested coordinates cannot both be met.
-        if (busy) enter.current = target
-        if (changed && result.exact) accept(result.output.dsl)
+        if (busy || (changed && result.exact)) request(target)
       }}
     >
       <PointPanelHeader>
@@ -214,7 +217,7 @@ function CoordinateEntry({
                 field={field}
                 raw={values[key]}
                 change={(v) => {
-                  enter.current = undefined
+                  request(undefined)
                   edit((prev) => (prev[key] === v ? prev : { ...prev, [key]: v }))
                 }}
               />
@@ -242,7 +245,7 @@ function CoordinateEntry({
                   maxLength={128}
                   placeholder={String(result?.point[key] ?? current[key])}
                   onChange={(e) => {
-                    enter.current = undefined
+                    request(undefined)
                     change({ ...raw, [key]: e.currentTarget.value })
                   }}
                 />

@@ -293,6 +293,31 @@ export default {
     await wait(310);
     assert.equal((await get()).dsl, before.replace("@let: slope = 0.5", "@let: slope = 0.4"));
   },
+  async mathSupersededEnter({page, wait, get}) {
+    await page.goto("http://figure.test/?math=mathFunction");
+    const direct = page.locator(".mc-direct");
+    const h = handles(direct);
+    const prior = await get();
+    await h("P").click();
+    await direct.getByRole("button", {name: "P 좌표로 이동"}).click();
+    const panel = page.getByRole("dialog", {name: "P 위치 입력"});
+    const x = panel.getByLabel("P 목표 X");
+    await x.fill("2");
+    // Keep the second keystroke on the same event loop turn as the submit.
+    // A late response to either calculation must not commit the new text.
+    await x.evaluate((input) => {
+      input.form.requestSubmit();
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+      setter.call(input, "1.5");
+      input.dispatchEvent(new InputEvent("input", {bubbles: true}));
+    });
+    await panel.getByText("(1.5, 1.75)").waitFor();
+    await wait(200);
+    assert(await panel.isVisible());
+    await x.press("Escape");
+    await panel.waitFor({state: "hidden"});
+    assert.equal((await get()).dsl, prior.dsl);
+  },
   async mathTargets({page, get, wait, shot}) {
     await page.goto("http://figure.test/?math=mathFunction");
     const direct = page.locator(".mc-direct"),
