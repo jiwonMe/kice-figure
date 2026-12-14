@@ -150,6 +150,7 @@ export function selectedPlotPoints(m: SignalPlotMark, keys: string[]) {
   const fs = m.fontSize ?? 26;
   return {
     count: points.length,
+    positions,
     xGuide: state(points.map((k) => !!k.xGuide)),
     yGuide: state(points.map((k) => !!k.yGuide)),
     dots: state(dots),

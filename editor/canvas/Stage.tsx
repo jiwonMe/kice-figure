@@ -392,7 +392,7 @@ export function Stage({
   const editableMath = inkContext.enabled && !resizeDraft && table?.type === 'mathDiagram' && !table.locked && !space
   const mathOrigin = useLayerOrigin(editableMath ? (table as MathDiagramMark) : undefined, id, svg, z)
   const ruler = useNumberLine(inkContext)
-  const graph = usePlotInk({ ...inkContext, selected: t.plotPoints, format: t.formatPoints })
+  const graph = usePlotInk({ ...inkContext, selected: t.plotPoints, format: t.formatPoints, enlarge: t.enlargePoints })
   const incline = useInclineTool({ ...inkContext, focusPart })
   const columns = useColumnInk({ ...inkContext, focusPart, select })
   const motion = useTrajectory({ ...inkContext, focusPart })
@@ -969,7 +969,7 @@ export function Stage({
       return
     }
     const join = !!isPicked && t.parts.length > 1 && !moveWhole
-    const extend = (e.shiftKey || (deep && (press?.visual?.kind === 'kitGrip'||press?.visual?.kind==='sectionGrip'))) && partPress && !moveWhole && !press?.keepSelection
+    const extend = (e.shiftKey || (deep && (press?.visual?.kind === 'kitGrip'||press?.visual?.kind==='sectionGrip'||press?.visual?.kind==='curveKnot'||press?.visual?.kind==='plotInsetGrip'))) && partPress && !moveWhole && !press?.keepSelection
     let delayed = extend && !join
     const subjects = join ? resolveParts(selection.handles, t.parts) : []
     let drag: Drag | undefined

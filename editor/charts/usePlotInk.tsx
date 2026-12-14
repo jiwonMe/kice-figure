@@ -7,6 +7,7 @@ import {
   ChartSpline,
   ChartScatter,
   ClipboardPaste,
+  ScanSearch,
   Check,
   X,
   Undo2,
@@ -162,6 +163,7 @@ export function usePlotInk({
   z,
   enabled,
   selected,
+  enlarge,
   format,
   editPart,
   warn,
@@ -172,6 +174,7 @@ export function usePlotInk({
   z: number
   enabled: boolean
   selected: ReturnType<typeof selectedPlotPoints>
+  enlarge?: () => void
   format: (f: PointFormat) => void
   editPart: (part: string, m: SignalPlotMark) => void
   warn: (message: string) => void
@@ -356,6 +359,12 @@ export function usePlotInk({
   const formatting = (draft || selected) && (
     <div className="plot-ink-row plot-style">
       <b>{draft ? '점 설정' : selected?.count + '점 선택'}</b>
+      {!draft && enlarge && (
+        <button title="선택한 점을 새 창에 확대해 표시" aria-label="선택한 점 확대" onClick={enlarge}>
+          <ScanSearch />
+          <span>확대</span>
+        </button>
+      )}
       <select
         aria-label="점 이름"
         title="점에 이름을 차례로 붙이기"

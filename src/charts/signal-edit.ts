@@ -25,7 +25,7 @@ export function signalPart(m: SignalPlotMark, key: string) {
       i = +tick[2];
     if (m[axis].ticks?.[i]) return {kind: "ticks", axis, i, j: 0} as const;
   }
-  for (const kind of ["bands", "guides"] as const) {
+  for (const kind of ["bands", "guides", "insets"] as const) {
     if (!key.startsWith(kind + ":")) continue;
     const i = Number(key.slice(kind.length + 1));
     if (m[kind]?.[i]) return {kind, i, j: 0} as const;
@@ -85,7 +85,7 @@ export function removeSignalPart(m: SignalPlotMark, key: string) {
     next.aux!.splice(i, 1);
   } else if (kind === "auxTick") next.aux![i].ticks!.splice(j, 1);
   else if (kind === "grid") delete next.grid;
-  else if (kind === "bands" || kind === "guides") next[kind]?.splice(i, 1);
+  else if (kind === "bands" || kind === "guides" || kind === "insets") next[kind]?.splice(i, 1);
   else if (kind === "ticks") next[part.axis].ticks!.splice(i, 1);
   else if (kind === "series") next.series.splice(i, 1);
   else if (kind === "steps") {

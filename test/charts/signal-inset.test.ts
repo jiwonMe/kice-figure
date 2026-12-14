@@ -5,6 +5,9 @@ import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
 import type {SignalPlotMark} from "../../src/charts/signal-types.js";
 import {signalLayout} from "../../src/charts/signal-geometry.js";
 import {insideWindow} from "../../src/charts/signal-window.js";
+import {addSignalInset, dragWindow} from "../../src/charts/signal-window-edit.js";
+import {signalPart, removeSignalPart} from "../../src/charts/signal-edit.js";
+import {selectedPlotPoints} from "../../src/charts/plot-points.js";
 import {layerResize} from "../../src/workspace/layer-resize.js";
 
 const plot = (): SignalPlotMark =>
@@ -95,4 +98,34 @@ test("reject out-of-order or empty plot windows and unknown symbols before expor
   v.height = 5;
   Object.assign(m.series[0], {marker: "imaginary"});
   assert.throws(() => assertFigureSchema(figure(m)));
+});
+
+test("author a window for the current selection and edit its two rectangles independently", () => {
+  const m = plot();
+  delete m.insets;
+  const picked = selectedPlotPoints(m, ["knots:라:0", "knots:가:0", "knots:나:0"])!;
+  const next = addSignalInset(m, picked.positions),
+    layout = signalLayout(next),
+    w = layout.insets[0];
+  assert.equal(next.series, m.series);
+  assert(picked.positions.every((q) => insideWindow(q, w.source)));
+  assert.equal(signalPart(next, "insets:0")?.kind, "insets");
+  const scale = dragWindow(layout, w, {source: false, horizontal: -1, vertical: -1}, -14, -2, true);
+  near(scale.x + scale.width, w.v.x + w.v.width);
+  near(scale.y + scale.height, w.v.y + w.v.height);
+  near(scale.width / scale.height, w.v.width / w.v.height);
+  assert.equal(scale.xMin, w.v.xMin);
+  const crop = dragWindow(layout, w, {source: true, horizontal: 0, vertical: 0}, -2, 12, true);
+  near(crop.xMin, w.v.xMin);
+  near(crop.yMax, w.v.yMax + 12 / layout.uy);
+  assert.equal(crop.width, w.v.width);
+  const dropped = removeSignalPart(next, "insets:0");
+  assert.equal(dropped.insets?.length, 0);
+  assert.deepEqual(dropped.series, m.series);
+  const auto = addSignalInset(m),
+    a = signalLayout(auto).insets[0];
+  assert(picked.positions.every((q) => insideWindow(q, a.source)));
+  let many = m;
+  for (let i = 0; i < 9; i++) many = addSignalInset(many);
+  assert.equal(many.insets?.length, 8);
 });

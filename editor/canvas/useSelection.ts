@@ -14,6 +14,7 @@ import type { PenStart } from '../drawing/DrawingPins'
 import { scaleSelection } from '../../src/charts/number-line-edit'
 import type { NumberLineMark } from '../../src/charts/number-line-types'
 import { selectedPlotPoints, type PointFormat } from '../../src/charts/plot-points'
+import { addSignalInset } from '../../src/charts/signal-window-edit'
 import type { SignalPlotMark } from '../../src/charts/signal-types'
 import { connectPairs, missingPairs } from '../../src/diagrams/critique'
 import { addDecision, missingChoices } from '../../src/diagrams/decision'
@@ -232,6 +233,10 @@ export function useSelection({
   const formatPoints = (format: PointFormat) => {
     if (plotPoints) update([[markPath(state.id), plotPoints.apply(format)]])
   }
+  const enlargePoints = plotPoints && (mark.insets?.length ?? 0) < 8 ? () => {
+    const next = addSignalInset(mark as SignalPlotMark, plotPoints.positions)
+    save(apply(doc, [[markPath(state.id), next]]), { id: state.id, focusPart: 'insets:' + (next.insets!.length - 1) }, hidden)
+  } : undefined
   const comboAction = inside && mark.type === 'comboChart'
     ? comboSelection(mark as ComboChartMark,parts.map(p => p.focus))
     : undefined
@@ -635,6 +640,7 @@ export function useSelection({
     joinPaths,
     changePath,
     plotPoints,
+    enlargePoints,
     formatPoints,
     canReverse: linkIndex >= 0,
     allHidden,

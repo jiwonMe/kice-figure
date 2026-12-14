@@ -12,6 +12,7 @@ import {VerticalGrip} from '../print/VerticalGrip'
 import {TrajectoryGrip} from '../physics/mechanics/TrajectoryGrip'
 import {NumberLineGrip} from '../charts/NumberLineGrip'
 import {RadarGrip} from '../charts/RadarGrip'
+import {InsetGrip} from '../charts/InsetGrip'
 import {BubbleGrip} from '../charts/BubbleGrip'
 import { comboPointAt } from '../charts/combo-point-at'
 import {ColumnGrip} from '../charts/ColumnGrip'
@@ -72,6 +73,7 @@ function Chevron({x=0,y=0,angle=0}:{x?:number;y?:number;angle?:number}) {
 }
 function Shape({shape,z}:{shape:GizmoShape;z:number}) {
   switch(shape.kind){
+    case 'plotInsetGrip':return <InsetGrip shape={shape} z={z}/>
     case 'bitmapGrip':return <BitmapGrip shape={shape} z={z}/>
     case 'dialogueGrip':return <DialogueGrip shape={shape} z={z}/>
     case 'paperGrip':return <PaperGrip shape={shape} z={z}/>
@@ -641,6 +643,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
 
 function hint(shape:GizmoShape, label:string, focus?:string) {
   switch(shape.kind) {
+    case 'plotInsetGrip':return shape.tip
     case 'bitmapGrip':return shape.tip
     case 'dialogueGrip':return shape.tip
     case 'paperGrip':return shape.tip
@@ -948,6 +951,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'kitGrip':
     case 'cardGrip':return s.value
     case 'mapGrip':return s.value
+    case 'plotInsetGrip':return s.value
     case 'bubbleTip':return '↔ '+formatSize(-s.dx)+'  ↕ '+formatSize(-s.dy)
     case 'bubbleBase':return formatSize(s.at*100)+'%'
     case 'boxRound':return 'R '+formatSize(s.radius)

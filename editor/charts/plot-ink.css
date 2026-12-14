@@ -1,3 +1,9 @@
+.diagram-grip .plot-inset-move {
+  opacity: .5;
+}
+.diagram-grip:is(:hover,:focus-visible,.is-selected,.is-active) .plot-inset-move {
+  opacity: 1;
+}
 .float.plot-ink {
   display: block;
   top: 12px;

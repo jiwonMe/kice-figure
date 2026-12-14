@@ -316,6 +316,31 @@ export function SignalTraceFields(props: ScienceProps<SignalPlotMark> & { i: num
             />
           )}
           {num([...p, 'dot'], '점 반지름', 0, 0, 40)}
+          <Pick
+            label="점 모양"
+            value={s.marker ?? 'circle'}
+            options={[
+              ['circle', '● 원'],
+              ['square', '■ 사각형'],
+              ['triangle', '▲ 삼각형'],
+              ['diamond', '◆ 마름모'],
+            ]}
+            change={(marker) => set(p, { ...s, marker, dot: s.dot || fs * 0.17 })}
+          />
+          {s.dot || s.knots.some((q) => q.dot) ? (
+            <>
+              {text([...p, 'markerFill'], '기호 채움색', s.stroke ?? 'black')}
+              {text([...p, 'markerStroke'], '기호 윤곽색', s.stroke ?? 'black')}
+              {num(
+                [...p, 'markerWidth'],
+                '기호 윤곽선',
+                s.markerFill || s.markerStroke ? Math.min(1, (s.dot ?? 4) * 0.22) : 0,
+                0,
+                20,
+                0.05,
+              )}
+            </>
+          ) : null}
         </>
       )}
       {!markers && stroke(p, m.strokeWidth ?? 2.55, s.dash)}

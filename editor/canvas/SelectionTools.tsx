@@ -246,6 +246,12 @@ export function SelectionMenu({
             )}
             {t.plotPoints && (
               <>
+                {t.enlargePoints && (
+                  <DropdownMenuItem onSelect={t.enlargePoints}>
+                    <Maximize2 />
+                    선택한 점 확대도 만들기
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuSub>
                   <DropdownMenuSubTrigger>
                     <Type />점 이름

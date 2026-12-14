@@ -1,6 +1,91 @@
 import assert from "node:assert/strict";
 
 export default {
+  async plotWindow({page, wait, shot, get, drag, h, pick, tap}) {
+    await page.goto("http://figure.test/?figure=2027-CSAT-hangukji-Q15-F01");
+    const black = h("확대도 1 라 1번 점"),
+      white = h("확대도 1 나 2번 점"),
+      box = h("확대도 1 이동");
+    await black.waitFor();
+    await wait(430);
+    const before = await get();
+    const zoom = await box.boundingBox(),
+      top = await black.boundingBox();
+    await shot("plot-window");
+    await page.keyboard.down("Shift");
+    await drag(black, 12, 2);
+    await page.keyboard.up("Shift");
+    const moved = await get(),
+      from = before.series[0].knots[0],
+      now = moved.series[0].knots[0];
+    assert.equal(now.y, from.y);
+    assert(Math.abs(now.x - from.x - (12 / zoom.width) * 150) < 1);
+    assert.deepEqual(moved.insets, before.insets);
+    assert.deepEqual(moved.series.slice(1), before.series.slice(1));
+    assert(Math.abs((await black.boundingBox()).x - top.x - 12) < 1);
+    await page.keyboard.press("Control+z");
+    await wait(330);
+    assert.deepEqual(await get(), before);
+    const frame = async (dx = 0, dy = 0) => {
+      const r = await box.boundingBox(),
+        x = r.x + r.width - 6,
+        y = r.y + r.height * 0.72;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      if (dx || dy) await page.mouse.move(x + dx, y + dy, {steps: 7});
+      await page.mouse.up();
+      await wait(300);
+    };
+    await frame();
+    const corner = h("확대도 1 창 오른쪽 아래");
+    await corner.waitFor();
+    await drag(corner, 9, 15);
+    const bigger = await get();
+    const a = bigger.insets[0],
+      b = before.insets[0];
+    assert(a.width > b.width && a.height > b.height);
+    assert.equal(a.xMin, b.xMin);
+    assert.deepEqual(bigger.series, before.series);
+    await drag(h("확대도 1 범위 오른쪽 위"), 6, -11);
+    const range = (await get()).insets[0];
+    assert(range.xMax > a.xMax && range.yMax > a.yMax);
+    assert.equal(range.width, a.width);
+    assert.equal(range.yMin, a.yMin);
+    await drag(h("확대도 1 연결선 굽힘"), 2, 11);
+    assert.notEqual((await get()).insets[0].bend, a.bend);
+    await drag(h("확대도 1 이동", ".plot-inset-move .handle-target"), 41, -33);
+    const offset = await get();
+    assert(offset.insets[0].x > a.x && offset.insets[0].y < a.y);
+    assert.deepEqual(offset.series, before.series);
+    await shot("plot-window-sized");
+    await tap(black);
+    await page.keyboard.down("Control");
+    await tap(white);
+    await page.keyboard.up("Control");
+    await shot("plot-window-points");
+    await drag(black, 6, 3);
+    const multi = await get();
+    assert(multi.series[0].knots[0].x > from.x);
+    assert(multi.series[2].knots[1].x > offset.series[2].knots[1].x);
+    const here = await black.boundingBox();
+    await page.mouse.click(here.x + here.width / 2, here.y + here.height / 2, {button: "right"});
+    await page.getByRole("menuitem", {name: "선택한 점 확대도 만들기"}).click();
+    await wait(330);
+    const extra = await get();
+    assert.equal(extra.insets.length, 2);
+    assert.deepEqual(extra.series, multi.series);
+    for (const q of [extra.series[0].knots[0], extra.series[2].knots[1]]) {
+      const v = extra.insets[1];
+      assert(v.xMin < q.x && q.x < v.xMax && v.yMin < q.y && q.y < v.yMax);
+    }
+    await shot("plot-window-group");
+    await page.locator(".right").getByText("확대도 삭제", {exact: true}).click();
+    await wait(300);
+    assert.deepEqual((await get()).insets, multi.insets);
+    await pick("편집할 부분", "series:나");
+    await pick("점 모양", "diamond");
+    assert.equal((await get()).series[2].marker, "diamond");
+  },
   async radarChart({page, wait, shot, h, get, drag, pick, insert}) {
     await insert("방사형 그래프");
     const bar = page.getByRole("group", {name: "방사형 그래프 편집"});

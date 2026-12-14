@@ -1,6 +1,7 @@
 import type { SignalPlotMark } from '../../src/charts/signal-types'
 import { crossingStops, dragCrossing } from '../../src/charts/signal-crossing'
 import { signalLayout } from '../../src/charts/signal-geometry'
+import { insetHandles } from './signal-inset-handles'
 import { directionOf } from '../../src/graphics/diagram-vector'
 import { offsetGrip } from '../properties/label-handles'
 import { curveHandles } from '../drawing/curve-handles'
@@ -385,16 +386,19 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
       if (!s.markersOnly) tips.push(...c.tangents)
     }
   }
+  const { regions, views } = insetHandles(m, layout, base)
   return [
     ...bg,
     ...measure.paths,
     ...paths,
     ...axesUI,
+    ...regions,
     root,
     ...ticks,
     ...labels,
     ...measure.ends,
     ...nodes,
     ...tips,
+    ...views,
   ]
 }

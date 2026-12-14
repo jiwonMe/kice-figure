@@ -1,7 +1,9 @@
 import { crossingValue } from '../../src/charts/signal-scales'
 import { fitPlane, symmetricPlane } from '../../src/charts/plot-table'
 import { Toggle } from '../properties/DialFields'
-import { Plus, Trash2 } from 'lucide-react'
+import { Plus, Trash2, ScanSearch } from 'lucide-react'
+import { addSignalInset } from '../../src/charts/signal-window-edit'
+import { selectedPlotPoints } from '../../src/charts/plot-points'
 import type { SignalPlotMark, SignalTrace } from '../../src/charts/signal-types'
 import {
   addSignalAxis,
@@ -75,6 +77,7 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
   if (m.grid) options.push(['grid', '격자선'])
   m.bands?.forEach((_, j) => options.push(['bands:' + j, '강조 구간 ' + (j + 1)]))
   m.guides?.forEach((_, j) => options.push(['guides:' + j, '보조선 ' + (j + 1)]))
+  m.insets?.forEach((_, j) => options.push(['insets:' + j, '확대도 ' + (j + 1)]))
   const title = options.find((v) => v[0] === key)![1]
   const add = (kind: SignalTrace['kind']) => {
     const { next, key } = addTrace(m, kind)
@@ -105,6 +108,20 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
         <button onClick={() => add('steps')}>
           <Plus />
           계단
+        </button>
+      </div>
+      <div className="science-row">
+        <button
+          disabled={(m.insets?.length ?? 0) >= 8}
+          title="선택한 점 또는 점이 가장 많은 구간을 확대합니다"
+          onClick={() =>
+            selectPart(
+              'insets:' + (m.insets?.length ?? 0),
+              addSignalInset(m, kind === 'knots' ? selectedPlotPoints(m, [key])?.positions : undefined),
+            )
+          }
+        >
+          <ScanSearch /> 확대도 추가
         </button>
       </div>
     </>
@@ -269,8 +286,8 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
               dx={h ? -fs * 0.62 : -sign * fs * 0.87}
               dy={h ? sign * fs * 0.82 : fs * 0.43}
             />
-            {num([...path, 'min'], '최솟값', 0, -1500, a.max - 0.0001, 0.0001)}
-            {num([...path, 'max'], '최댓값', a.max, min + 0.0001, 1500, 0.0001)}
+            {num([...path, 'min'], '최솟값', 0, -1e6, a.max - 0.0001, 0.0001)}
+            {num([...path, 'max'], '최댓값', a.max, min + 0.0001, 1e6, 0.0001)}
             {'unit' in a ? (
               num([...path, 'unit'], '한 단위 길이', a.unit, 0.0001, 500, 0.0001)
             ) : (
@@ -391,6 +408,34 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
         if (m.series[i].kind === 'steps')
           return <StepFields {...props} i={i} j={kind === 'series' ? undefined : j} />
         return <SignalTraceFields {...props} i={i} j={kind === 'series' ? undefined : j} />
+      case 'insets': {
+        const q = m.insets![i],
+          p = ['insets', i]
+        return (
+          <>
+            <p className="science-help">
+              점선 테두리로 원본 범위를, 실선 테두리로 확대창을 조절합니다. 점을 끌면 두 그래프가 함께 바뀝니다.
+            </p>
+            {num([...p, 'xMin'], 'X 시작', q.xMin, -1e6, q.xMax - 0.000001, 0.000001)}
+            {num([...p, 'xMax'], 'X 끝', q.xMax, q.xMin + 0.000001, 1e6, 0.000001)}
+            {num([...p, 'yMin'], 'Y 시작', q.yMin, -1e6, q.yMax - 0.000001, 0.000001)}
+            {num([...p, 'yMax'], 'Y 끝', q.yMax, q.yMin + 0.000001, 1e6, 0.000001)}
+            {num([...p, 'width'], '창 너비', q.width, 1, 5000)}
+            {num([...p, 'height'], '창 높이', q.height, 1, 5000)}
+            {choose(
+              [...p, 'connector'],
+              '확대 표시',
+              { arrow: '화살표', line: '연결선', none: '연결 없음' },
+              'arrow',
+            )}
+            {q.connector !== 'none' && num([...p, 'bend'], '굽힘', 0, -1000, 1000)}
+            {num([...p, 'strokeWidth'], '테두리 굵기', fs * 0.061, 0.05, 20, 0.05)}
+            {toggle([...p, 'hideSource'], '원본 테두리 숨김')}
+            {toggle([...p, 'hideAxes'], '확대창 축 숨김')}
+            {drop('확대도')}
+          </>
+        )
+      }
       case 'guides':
         return (
           <>
