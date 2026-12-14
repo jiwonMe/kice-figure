@@ -11,7 +11,14 @@ import {controlValues, writeControlValues} from "../../src/math/motion/control-v
 import {studyPoint} from "../../src/math/motion/study.js";
 import {solveMotion} from "../../src/math/motion/solve.js";
 import {solvedSource} from "../../src/math/relations/solve.js";
-import {addRelation, availableRelations, expandSelection, removeRelation} from "../../src/math/relations/edit.js";
+import {
+  addRelation,
+  availableRelations,
+  editableOrder,
+  expandSelection,
+  relationPick,
+  removeRelation,
+} from "../../src/math/relations/edit.js";
 import {relations, describeRelation} from "../../src/math/relations/spec.js";
 import type {MathDiagramMark, Vec} from "../../src/math/types.js";
 
@@ -211,4 +218,26 @@ test("reject duplicates, invalid point ids and degenerate selections before prod
   assert.throws(() => addRelation(s, {kind: "EqualLength", ids: ["A", "B", "C", "D)\nE: FreePoint(3,2"]}), /선언/);
   assert.throws(() => addRelation(s, {kind: "FixedAngle", ids: ["A", "B", "B"], degrees: 90}), /서로 다른 세 점/);
   assert.equal(s.lines.join("\n"), input);
+});
+
+test("pick segment endpoints, infer a shared vertex in any direction and select a stored rule", () => {
+  const source = readSource(
+    input.replace(
+      "---constraints---",
+      "AC: Line(A -> C)\nCA: Ray(C -> A)\nCB: Vector(C -> B)\nBA: Segment(B -> A)\n---constraints---",
+    ),
+  );
+  assert.deepEqual(relationPick(source, ["AB", "CD"]), {ids: ["A", "B", "C", "D"], label: "AB · CD"});
+  for (const edge of ["AC", "CA"])
+    for (const first of ["AB", "BA"]) assert.deepEqual(relationPick(source, [first, edge])?.ids, ["B", "A", "C"]);
+  assert.deepEqual(relationPick(source, ["AB", "CB"])?.ids, ["A", "B", "C"]);
+  assert.equal(relationPick(source, ["AB", "BA"]), undefined);
+  assert.equal(relationPick(source, ["AB", "B"]), undefined);
+  assert.deepEqual(relationPick(source, ["eq"]), {rule: "eq", label: "AB = CD", ids: ["A", "B", "C", "D"]});
+  for (const ids of [
+    ["A", "B", "A", "C"],
+    ["B", "A", "C", "D"],
+  ]) {
+    assert.deepEqual(expandSelection("EqualLength", editableOrder(ids)), ids);
+  }
 });

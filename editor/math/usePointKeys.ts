@@ -18,6 +18,7 @@ type Commands = {
   move: (ids: string[], delta: Vec) => void
   select: (ids: string[]) => void
   group: boolean
+  edges: boolean
   fills: boolean
   open: () => void
   rename: (id: string) => void
@@ -37,6 +38,7 @@ export function usePointKeys({
   move,
   select,
   group,
+  edges,
   fills,
   open,
   rename,
@@ -83,6 +85,11 @@ export function usePointKeys({
         return
       }
       const ids = focus && !selected.includes(focus) ? [focus] : selected
+      if (edges && ids === selected && e.key === 'F10' && e.shiftKey) {
+        take()
+        if (!busy) open()
+        return
+      }
       const shade = ids === selected ? fills : handle?.getAttribute('data-part') === 'seed'
       if (!ids.length || (!shade && ids.some((id) => !motions.has(id)))) return
       if (!shade && e.altKey && !busy && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {

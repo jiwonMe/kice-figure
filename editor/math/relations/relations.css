@@ -16,6 +16,18 @@
   background: #624290;
   outline: none;
 }
+.mc-paper .mc-motion-bar.mc-edge-relations button.mc-rel-trigger {
+  border-radius: 7px;
+  gap: 5px;
+  padding-inline: 8px;
+}
+.mc-edge-relations .mc-rel-trigger span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #f5f5f5;
+  margin-right: 2px;
+}
 .mc-rel-panel header button:last-child:not(:nth-child(3)) {
   margin-left: 0;
 }

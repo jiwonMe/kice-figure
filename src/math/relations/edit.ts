@@ -1,5 +1,6 @@
+import {parentsOf} from "../dependencies.js";
 import {formatRow, freeId, pointKinds, readSource, type Source, type Declaration} from "../source.js";
-import {isRelation, relations, slots, titles, type RelationKind} from "./spec.js";
+import {describeRelation, isRelation, relations, slots, titles, type RelationKind} from "./spec.js";
 
 export type Condition = {
   kind: RelationKind;
@@ -21,6 +22,40 @@ export function expandSelection(kind: RelationKind, ids: string[]) {
   const [a, v, b] = ids;
   if (ids.length === 3 && slots(kind) === 4 && kind !== "ParallelConstraint") return [v, a, v, b];
   return ids;
+}
+
+export function editableOrder(ids: string[]) {
+  return ids.length === 4 && ids[0] === ids[2] ? [ids[1], ids[0], ids[3]] : ids;
+}
+
+export type RelationPick = {ids: string[]; label: string; rule?: string};
+
+/** A selection in the element list and a pair of edges can use the very
+ * same point editor. Recover the vertex even when the paths run backwards. */
+export function relationPick(s: Source, selected: string[]): RelationPick | undefined {
+  if (selected.length === 1) {
+    const row = s.byId.get(selected[0]);
+    if (!row || !isRelation(row)) return;
+    const r = relations(s).find((q) => q.row.id === row.id);
+    if (r) return {rule: row.id, ids: editableOrder(r.ids), label: describeRelation(r)};
+    return;
+  }
+  if (selected.length !== 2) return;
+  const edges: string[][] = [];
+  for (const id of selected) {
+    const q = s.byId.get(id);
+    if (!q || !["Segment", "Line", "Ray", "Vector"].includes(q.kind)) return;
+    const ends = parentsOf(s, q);
+    if (ends.length !== 2 || !ends.every((k) => pointKinds.has(s.byId.get(k)!.kind))) return;
+    edges.push(ends);
+  }
+  const [first, second] = edges;
+  const pivot = first.find((k) => second.includes(k));
+  const ids = pivot
+    ? [first.find((k) => k !== pivot)!, pivot, second.find((k) => k !== pivot)!]
+    : [...first, ...second];
+  if (new Set(ids).size !== ids.length) return;
+  return {ids, label: first.join("") + " · " + second.join("")};
 }
 
 export function addRelation(s: Source, data: Condition, replace?: string) {

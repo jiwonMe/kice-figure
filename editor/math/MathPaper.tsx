@@ -23,6 +23,9 @@ import { usePointKeys } from './usePointKeys'
 import { pointIntent } from '../../src/math/motion/intent'
 import { FillPicker } from './FillPicker'
 import { PointSelection } from './PointSelection'
+import { relationPick } from '../../src/math/relations/edit'
+import { isRelation } from '../../src/math/relations/spec'
+import { EdgeRelations } from './relations/EdgeRelations'
 import { GroupMotionPicker } from './GroupMotionPicker'
 import { MotionPicker } from './MotionPicker'
 import type { DrivePreview } from './DriveOptions'
@@ -123,13 +126,14 @@ export function MathPaper(props: Props) {
     if (initial) select(initial)
     done()
   }
+  const edges = useMemo(() => (ins.frame ? relationPick(src, selected) : undefined), [src, ins.frame, selected])
   const selectedPoint = selected.length === 1 ? motions.get(selected[0]) : undefined
   const fills = !!ins.frame && selected.length > 0 && selected.every((id) => ins.seeds?.[id])
   const group = selected.length > 1 && selected.every((id) => ins.points[id] && motions.has(id)) && !!ins.frame
   const drive = selectedPoint ? choice(selectedPoint, drivers.get(selectedPoint.id))?.name : undefined
   useEffect(() => {
-    if (!selectedPoint && !group && !fills) expand(false)
-  }, [selectedPoint, group, fills])
+    if (!selectedPoint && !group && !fills && !edges) expand(false)
+  }, [selectedPoint, group, fills, edges])
   const [draft, show] = useState<Output>()
   const [positionPreview, previewPosition] = useState<Output>()
   const [drill, dive] = useState(false)
@@ -287,6 +291,7 @@ export function MathPaper(props: Props) {
     select,
     open: () => expand(true),
     group,
+    edges: !!edges,
     fills,
     rename,
     move: (ids, delta) => {
@@ -544,6 +549,10 @@ export function MathPaper(props: Props) {
       expand(true)
       return
     }
+    if (edges && ids === selected && h?.part === 'body') {
+      expand(true)
+      return
+    }
     if (direct && group && ids.length > 1 && h?.part === 'point') {
       expand(true)
       return
@@ -555,6 +564,7 @@ export function MathPaper(props: Props) {
       ids.length === 1 &&
       motion &&
       (direct ||
+        src.rows.some((r) => isRelation(r) && r.positional.includes(h.id)) ||
         (motion.local !== 'free' && motion.local !== 'space') ||
         pointStack(ins.points, ins.points[h.id], z).length > 1)
     ) {
@@ -726,6 +736,25 @@ export function MathPaper(props: Props) {
           expand={expand}
           preview={previewPosition}
           apply={apply}
+        />
+      )}
+      {!initial && !skip && !cursor && !alternative && tool === 'select' && edges && (
+        <EdgeRelations
+          key={selected.join(',')}
+          parts={edges}
+          z={z}
+          opened={expanded}
+          set={expand}
+          source={src}
+          mark={mark}
+          output={output}
+          preview={previewPosition}
+          apply={(dsl, ids) => {
+            props.choices.reset(ids)
+            const retained =
+              edges.rule && !readSource(dsl).byId.has(edges.rule) ? [...new Set(edges.ids)] : selected
+            void submitEdit(dsl, retained)
+          }}
         />
       )}
       {!initial && !skip && !cursor && !alternative && tool === 'select' && group && (

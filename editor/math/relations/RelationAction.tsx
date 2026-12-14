@@ -13,20 +13,20 @@ import './relations.css'
 
 export { RelationIcon }
 
-export function useRelations(source: Source, ids: string[]) {
+export function useRelations(source: Source, ids: string[], rule?: string) {
   const [opened, set] = useState(false)
   const existing = useMemo(
-    () => relations(source).filter((r) => ids.every((k) => r.ids.includes(k))),
-    [source, ids.join(',')],
+    () => relations(source).filter((r) => (rule ? r.row.id === rule : ids.every((k) => r.ids.includes(k)))),
+    [source, ids.join(','), rule],
   )
-  const allow = availableRelations(ids.length).length > 0
+  const allow = !rule && availableRelations(ids.length).length > 0
   const visible = !!existing.length || allow
   return {
     visible,
     allow,
     existing,
     opened: visible && opened,
-    set,
+    set: (v: boolean) => set(v),
     width: !visible ? 0 : ids.length === 1 ? 28 : 56,
   }
 }
@@ -34,6 +34,7 @@ export function useRelations(source: Source, ids: string[]) {
 export type RelationProps = {
   state: ReturnType<typeof useRelations>
   ids: string[]
+  summary?: string
   source: Source
   output: Output
   mark: MathDiagramMark
@@ -46,7 +47,11 @@ export type RelationProps = {
 
 export function RelationAction(props: RelationProps) {
   const { state, ids } = props
-  const caption = ids.length === 1 ? ids[0] + ' 작도 조건' : '점 ' + ids.length + '개 작도 조건'
+  const caption = props.summary
+    ? props.summary + ' 작도 조건'
+    : ids.length === 1
+      ? ids[0] + ' 작도 조건'
+      : '점 ' + ids.length + '개 작도 조건'
   if (!state.visible) return null
   return (
     <Popover.Root open={state.opened} onOpenChange={state.set}>
@@ -63,6 +68,7 @@ export function RelationAction(props: RelationProps) {
               : '작도 조건 · 길이와 각도 유지'
           }
         >
+          {props.summary && <span>{props.summary}</span>}
           <RelationIcon kind={state.existing[0]?.kind} />
           {ids.length > 1 && '조건'}
         </button>

@@ -4,6 +4,76 @@ import {handles, position, moved} from "./points.mjs";
 const dist = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1]);
 
 export default {
+  async mathRuleEdges({page, get, wait, shot}) {
+    await page.getByLabel("JSON 파일 열기").setInputFiles("test/math/fixtures/relations.kicedraw");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("D").waitFor();
+    const along = async (a, b, button = "left") => {
+      const p = await position(h(a)),
+        q = await position(h(b));
+      await page.mouse.click(p[0] * 0.75 + q[0] * 0.25, p[1] * 0.75 + q[1] * 0.25, {button});
+    };
+    await page.keyboard.down("Control");
+    await direct.locator('[data-mid="AB"][data-part="body"]').waitFor({state: "attached"});
+    await along("A", "B");
+    await along("C", "D");
+    await page.keyboard.up("Control");
+    const button = direct.getByRole("button", {name: "AB · CD 작도 조건", exact: true});
+    await button.waitFor();
+    await wait(200);
+    await shot("math-rule-edges");
+    await along("C", "D", "right");
+    const panel = page.getByRole("dialog", {name: "AB · CD 작도 조건", exact: true});
+    await panel.waitFor();
+    await page.keyboard.press("Escape");
+    await panel.waitFor({state: "hidden"});
+    await page.keyboard.press("Shift+F10");
+    await panel.getByRole("button", {name: "평행", exact: true}).click();
+    await direct.locator('[data-relation="ParallelConstraint"]').waitFor();
+    await wait(180);
+    await shot("math-rule-edge-preview");
+    await panel.getByRole("button", {name: "변경", exact: true}).click();
+    await panel.waitFor({state: "hidden"});
+    await wait(380);
+    await button.waitFor();
+    const dsl = (await get()).dsl;
+    assert.match(dsl, /eq: ParallelConstraint\(A, B, C, D\)/);
+    assert.doesNotMatch(dsl, /EqualLength/);
+    const [c, d] = await Promise.all(["C", "D"].map((k) => position(h(k))));
+    assert(Math.abs(c[1] - d[1]) < 0.1);
+  },
+  async mathRuleList({page, get, wait, shot}) {
+    await page.goto("http://figure.test/?math=mathTriangle");
+    const before = (await get()).dsl;
+    await page.locator(".mc-inspector .mc-primary").click();
+    const studio = page.locator(".ms-dialog"),
+      list = studio.locator(".ms-elements");
+    await list.getByText("AB", {exact: true}).click();
+    await list.getByText("CA", {exact: true}).click({modifiers: ["Shift"]});
+    await studio.getByRole("button", {name: "AB · CA 작도 조건"}).click();
+    const panel = page.getByRole("dialog", {name: "AB · CA 작도 조건"});
+    await panel.getByRole("button", {name: "90°", exact: true}).click();
+    await panel.getByText("∠BAC = 90°").waitFor();
+    await panel.getByRole("button", {name: "적용", exact: true}).click();
+    await panel.waitFor({state: "hidden"});
+    const row = list.getByText("∠BAC = 90°", {exact: true});
+    await row.click();
+    await wait(230);
+    await shot("math-rule-list");
+    await studio.getByRole("button", {name: "∠BAC = 90° 작도 조건"}).click();
+    const one = page.getByRole("dialog", {name: "∠BAC = 90° 작도 조건"});
+    await one.getByRole("button", {name: "조건 해제"}).click();
+    await one.waitFor({state: "hidden"});
+    await row.waitFor({state: "hidden"});
+    await wait(310);
+    await studio.getByRole("button", {name: "적용", exact: true}).click();
+    await studio.waitFor({state: "hidden"});
+    await wait(300);
+    const dsl = (await get()).dsl;
+    assert.doesNotMatch(dsl, /FixedAngle|---constraints---/);
+    assert.notEqual(dsl, before);
+  },
   async mathRuleBlank({page, wait, shot, get, drag}) {
     const studio = page.locator(".ms-dialog"),
       h = handles(studio);

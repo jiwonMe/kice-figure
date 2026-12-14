@@ -1,6 +1,6 @@
 import { ParameterRange } from './ParameterRange'
 import { referencePoints } from './usePointMotions'
-import { hasRelations, relations } from '../../src/math/relations/spec'
+import { describeRelation, hasRelations, relations } from '../../src/math/relations/spec'
 import { labelPt, resizeLabel, relationDial } from '../../src/math/dials'
 import { inputsOf, setInputs, setSlider } from '../../src/math/parameters'
 import { useRef, useEffect, useState, type ChangeEvent } from 'react'
@@ -461,7 +461,9 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
 }
 export function ElementList({ draft: d, choose, source }: Omit<Actions, 'remove'>) {
   const ref = useRef<HTMLDivElement>(null)
-  const linked = new Set(hasRelations(d.source) ? relations(d.source).map((r) => r.target) : [])
+  const conditions = hasRelations(d.source) ? relations(d.source) : []
+  const linked = new Set(conditions.map((r) => r.target))
+  const labels = new Map(conditions.map((r) => [r.row.id, describeRelation(r)]))
   const rows = d.source.rows.filter((q) => q.kind !== 'Annotation')
   useEffect(() => {
     ref.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' })
@@ -496,7 +498,7 @@ export function ElementList({ draft: d, choose, source }: Omit<Actions, 'remove'
                   isFree(q) && !linked.has(q.id) ? 'ms-dot' : pointKinds.has(q.kind) ? 'ms-link' : 'ms-dash'
                 }
               />
-              <b>{q.id}</b>
+              <b>{labels.get(q.id) ?? q.id}</b>
               <span>{isFree(q) && linked.has(q.id) ? '조건이 있는 점' : kindTitle(q)}</span>
             </button>
           ))}

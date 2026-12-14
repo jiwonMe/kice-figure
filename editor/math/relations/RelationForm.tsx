@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Trash2, Check, ArrowRightLeft } from 'lucide-react'
-import { availableRelations, addRelation, removeRelation } from '../../../src/math/relations/edit'
+import { availableRelations, editableOrder, addRelation, removeRelation } from '../../../src/math/relations/edit'
 import { describeRelation, titles, type Relation, type RelationKind } from '../../../src/math/relations/spec'
 import { numericExpression } from '../../../src/workspace/numeric-expression'
 import { useMathProposal } from '../useMathProposal'
@@ -25,14 +25,14 @@ export function RelationForm({
   apply,
   current,
 }: RelationProps & { current?: Relation }) {
-  const [order, reorder] = useState(current?.ids ?? ids)
+  const [order, reorder] = useState(() => (current ? editableOrder(current.ids) : ids))
   const [slot, pick] = useState<number>()
   const types = availableRelations(order.length)
   const [kind, choose] = useState<RelationKind>(current?.kind ?? types[0])
   const [degree, angle] = useState(() =>
     current?.kind === 'FixedAngle'
       ? String(+((current.value * 180) / Math.PI).toFixed(7))
-      : initialAngle(output, ids),
+      : initialAngle(output, order),
   )
   const f = current?.row.fields
   const [n, first] = useState(f?.n ?? f?.r ?? '2')
