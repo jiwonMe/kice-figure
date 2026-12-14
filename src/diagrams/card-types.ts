@@ -11,6 +11,7 @@ export interface CardStyle {
   paddingRight?: number;
   paddingY?: number;
   leading?: number;
+  font?: "kice:gothic" | "kice:serif";
   wrap?: boolean;
   align?: "left" | "center" | "right" | "justify";
   fill?: string;

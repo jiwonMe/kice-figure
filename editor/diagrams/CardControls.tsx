@@ -7,7 +7,15 @@ import type { ExamCardMark } from '../../src/diagrams/card-types'
 import { controls, type ScienceProps } from '../properties/ScienceFields'
 import { Section } from '../properties/PropertyControls'
 
-export function CardBody({ text, change }: { text: string; change: (v: string) => void }) {
+export function CardBody({
+  text,
+  change,
+  label = '설명 카드 본문',
+}: {
+  text: string
+  change: (v: string) => void
+  label?: string
+}) {
   const ref = useRef<HTMLTextAreaElement>(null)
   function format(kind: 'blank' | 'underline') {
     const t = ref.current
@@ -25,7 +33,7 @@ export function CardBody({ text, change }: { text: string; change: (v: string) =
         ref={ref}
         rows={Math.min(9, Math.max(3, text.split('\n').length + 1))}
         value={text}
-        aria-label="설명 카드 본문"
+        aria-label={label}
         placeholder="설명을 입력하세요."
         className="w-full resize-y rounded-md bg-secondary px-2 py-2 text-xs leading-relaxed outline-none focus:ring-1 focus:ring-sky-500"
         onChange={(e) => change(e.target.value)}
@@ -59,6 +67,7 @@ export function CardControls(props: ScienceProps<ExamCardMark>) {
     <Section name="설명 카드">
       <CardBody text={m.text} change={(v) => set(['text'], v, true)} />
       {num(['fontSize'], '글자 크기', fs, 1, 240)}
+      {choose(['font'], '글꼴', { 'kice:gothic': '고딕', 'kice:serif': '명조' })}
       {choose(['align'], '정렬', { left: '왼쪽', center: '가운데', right: '오른쪽', justify: '양쪽 맞춤' })}
       {toggle(['wrap'], '자동 줄 바꿈', true)}
       {num(['leading'], '줄 간격', leading, 1, 300)}

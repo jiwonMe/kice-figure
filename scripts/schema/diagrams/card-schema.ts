@@ -8,6 +8,7 @@ const fields = {
   paddingRight: distance,
   paddingY: distance,
   leading: positive,
+  font: {enum: ["kice:gothic", "kice:serif"]},
   wrap: flag,
   align: {enum: ["left", "center", "right", "justify"]},
   fill: id,

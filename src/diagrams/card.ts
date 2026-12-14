@@ -4,7 +4,7 @@ import {bindText} from "../print/text-source.js";
 import type {CardStyle, ExamCardMark} from "./card-types.js";
 import {cardDock, cardSides, elbowLeader} from "./card-dock.js";
 import {calloutGeometry} from "../graphics/callout.js";
-import {cardLayout, type CardFooter} from "./card-layout.js";
+import {cardLayout, type CardFooter, type CardLine} from "./card-layout.js";
 
 type Label = {owner: object; key: "label" | "text"; text: string; fontSize: number; color?: string};
 function cardPointer(
@@ -44,6 +44,38 @@ function cardPointer(
     ink,
     c.connector === "dashed" ? [2.4 * sw, 1.5 * sw] : undefined,
   );
+}
+
+/** Shared rich line for standalone cards, map labels and dialogue turns. */
+export function paintCardLine(
+  p: DiagramPainter,
+  row: CardLine,
+  x: number,
+  v: number,
+  fs: number,
+  sw: number,
+  ink: string,
+  color?: string,
+  font: CardStyle["font"] = "kice:gothic",
+) {
+  let u = x;
+  let wasUnderlined = false;
+  for (const run of row.runs) {
+    u += run.gap;
+    if (run.blank) p.rect(u, v - fs * 0.655, run.width, fs * 1.31, Math.max(sw, fs * 0.04), "white", ink);
+    p.text(u + (run.blank ? run.width / 2 : 0), v, run.text, {
+      fontSize: fs,
+      font,
+      fill: color,
+      align: run.blank ? "center" : "left",
+    });
+    if (run.underline) {
+      const bottom = v + fs * 0.625;
+      p.line(u - (wasUnderlined ? run.gap : 0), bottom, u + run.width, bottom, fs * 0.054, color ?? ink);
+    }
+    wasUnderlined = run.underline;
+    u += run.width;
+  }
 }
 
 export function paintCard(
@@ -94,25 +126,7 @@ export function paintCard(
   }
   const start = p.marks.length;
   for (const row of rows) {
-    let u = x + row.x;
-    const v = y + row.y;
-    let wasUnderlined = false;
-    for (const run of row.runs) {
-      u += run.gap;
-      if (run.blank) p.rect(u, v - fs * 0.655, run.width, fs * 1.31, Math.max(sw, fs * 0.04), "white", ink);
-      p.text(u + (run.blank ? run.width / 2 : 0), v, run.text, {
-        fontSize: fs,
-        font: "kice:gothic",
-        fill: label.color,
-        align: run.blank ? "center" : "left",
-      });
-      if (run.underline) {
-        const bottom = v + fs * 0.625;
-        p.line(u - (wasUnderlined ? run.gap : 0), bottom, u + run.width, bottom, fs * 0.054, label.color ?? ink);
-      }
-      wasUnderlined = run.underline;
-      u += run.width;
-    }
+    paintCardLine(p, row, x + row.x, y + row.y, fs, sw, ink, label.color, c.font);
   }
   bindText(p.marks, start, label.owner, label.key, "block");
   if (badge && c.badge) {

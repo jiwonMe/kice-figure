@@ -15,6 +15,7 @@ import {
   ChartNoAxesCombined,
   NotebookPen,
   Bubbles,
+  MessagesSquare,
   ChartColumn,
   ChevronRight,
   ChartLine,
@@ -243,6 +244,7 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   demographicChart: ['인구와 성비', ChartNoAxesCombined, '연령별 연령대 인구와 성비 인구 구조 고령화 demographicChart'],
   examPaper: ['자료지', NotebookPen, '보기 자료지 노트 수첩 철사 링 제본 종이 클립 말린 모서리 게시판 칠판 examPaper'],
   bubbleChart: ['거품 그래프', Bubbles, '버블 차트 비례 원 크기 면적 좌표 산점도 강수량 GDP 비교 bubble bubbleChart'],
+  examDialogue: ['대화문', MessagesSquare, '대화 글상자 토론 발언 갑 을 병 교사 학생 말풍선 보기 지문 수험 자료 지도 감싸기 examDialogue'],
   inclineTrack: [
     '빗면과 도르래',
     Mountain,

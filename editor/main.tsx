@@ -899,6 +899,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
               )}
               {!ai.open && !isDrawTool(tool) && !selectionTools.multi && (
                 <Inspector
+                  fitDialogue={selectionTools.canFitDialogue ? () => selectionTools.run('fitDialogue') : undefined}
                   sizing={selectionTools.sizing}
                   toggleFrame={selectionTools.canFrame ? selectionTools.toggleFrame : undefined}
                   memory={panels}

@@ -1,3 +1,6 @@
+import {examDialogueHandles} from './diagrams/exam-dialogue-handles'
+import type { ExamDialogueMark } from '../src/diagrams/exam-dialogue-types'
+import {examDialoguePart,removeExamDialoguePart} from '../src/diagrams/exam-dialogue-edit'
 import {bubbleHandles} from './charts/bubble-handles'
 import type { BubbleChartMark } from '../src/charts/bubble-types'
 import {bubblePart,removeBubblePart} from '../src/charts/bubble-edit'
@@ -207,6 +210,7 @@ export function hasSciencePart(mark: RecordNode, id: string) {
     case 'bitmapPlate': return noteIndex(mark as BitmapPlateMark,id)>=0
     case 'examPaper': return !!examPaperPart(mark as ExamPaperMark,id)
     case 'bubbleChart': return !!bubblePart(mark as BubbleChartMark,id)
+    case 'examDialogue': return !!examDialoguePart(mark as ExamDialogueMark,id)
     case 'inclineTrack': return !!inclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return !!fieldPart(mark as FieldDiagramMark,id)
     case 'orbitSystem': return !!orbitPart(mark as OrbitSystemMark,id)
@@ -278,6 +282,7 @@ export function removeSciencePart(mark: RecordNode, id: string): FigureMark | un
     case 'bitmapPlate': return removePlatePart(mark as BitmapPlateMark,id)
     case 'examPaper': return removeExamPaperPart(mark as ExamPaperMark,id)
     case 'bubbleChart': return removeBubblePart(mark as BubbleChartMark,id)
+    case 'examDialogue': return removeExamDialoguePart(mark as ExamDialogueMark,id)
     case 'inclineTrack': return removeInclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return removeFieldPart(mark as FieldDiagramMark,id)
     case 'orbitSystem': return removeOrbitPart(mark as OrbitSystemMark,id)
@@ -490,6 +495,7 @@ function objectHandles(mark:RecordNode, base:Path):Handle[]{
     case 'bitmapPlate': return bitmapHandles(mark as BitmapPlateMark,base)
     case 'examPaper': return examPaperHandles(mark as ExamPaperMark,base)
     case 'bubbleChart': return bubbleHandles(mark as BubbleChartMark,base)
+    case 'examDialogue': return examDialogueHandles(mark as ExamDialogueMark,base)
     case 'inclineTrack': return inclineHandles(mark as InclineTrackMark,base)
     case 'fieldDiagram': return fieldHandles(mark as FieldDiagramMark,base)
     case 'orbitSystem': return orbitHandles(mark as OrbitSystemMark,base)

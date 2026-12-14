@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 562},
+  "description": "2024-SEP-hangukji-Q10-F01 · 북한 도시와 철도 노선에 관한 대화 · 남쪽은 2025년 1월 SGIS 행정 경계, 북쪽과 주변국은 Natural Earth 1:10m를 사용한 개략도. 지점과 그래프 수치는 인쇄본에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examDialogue",
+      "name": "북한 철도 노선과 지역 변화",
+      "x": 6.46,
+      "y": 5.42,
+      "width": 765.07,
+      "height": 552.23,
+      "paddingX": 21.56,
+      "paddingY": 22.98,
+      "indent": 53.4,
+      "leading": 41.68,
+      "turnGap": 0.28,
+      "blankGap": 5.13,
+      "wrap": false,
+      "blankWidth": 106.11,
+      "strokeWidth": 1.02,
+      "fontSize": 27.37,
+      "align": "justify",
+      "slot": {"width": 253.78, "height": 242.09, "gap": 15.7},
+      "turns": [
+        {
+          "speaker": "갑",
+          "text": "북한 최대 도시인 [[(가)]]에서\n항구 도시인[[(나)]](으)로 이어진\n평남선을 이와 유사한 서울−인천 간\n경인선과 비교하며 철도가 도시\n발달에 미친 영향을 조사했습니다."
+        },
+        {
+          "speaker": "을",
+          "text": "중국 단둥과 마주하고 있는 국경\n도시 [[(다)]]은/는 현재 평의선의 종점으로, 베를린\n올림픽에 참가한 손기정 선수가 경유하며 이곳에 남긴\n흔적을 조사했습니다."
+        },
+        {"speaker": "병", "text": "항구 도시 [[(라)]]은/는 러시아와 국제 철도로 연결되는\n평라선의 종점으로, 항만과 철도가 이 지역의 변화에 끼친\n영향을 조사했습니다."}
+      ]
+    },
+    {
+      "type": "koreaMap",
+      "name": "철도와 항구에 관한 북부 네 지점",
+      "x": 496.41,
+      "y": 36.2,
+      "width": 248.69,
+      "height": 232.98000000000002,
+      "level": "province",
+      "view": {"east": 992322.89, "north": 2263855.19, "km": 648.64338, "rotation": 0.2279},
+      "strokeWidth": 0.82,
+      "stroke": "#111111",
+      "fontSize": 22,
+      "detail": 0.15,
+      "islandMinKm2": 2.38,
+      "frameWidth": 0.92,
+      "peninsula": {"border": "dashed", "neighbors": "adjacent"},
+      "boundaries": false,
+      "pins": [
+        {"lon": 124.452422, "lat": 40.077479, "label": "", "fill": "#000000", "radius": 3.8},
+        {"lon": 130.345972, "lat": 42.306428, "label": "", "fill": "#000000", "radius": 3.8},
+        {"lon": 125.754293, "lat": 38.997463, "label": "", "fill": "#000000", "radius": 3.8},
+        {"lon": 125.352439, "lat": 38.79861, "label": "", "fill": "#000000", "radius": 3.8}
+      ]
+    }
+  ]
+}

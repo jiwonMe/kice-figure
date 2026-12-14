@@ -49,6 +49,107 @@ export default {
     assert.ok((await get()).size > 36);
     await shot("paper-title");
   },
+  async dialogueMap({page,json,wait,shot}) {
+    await page.goto("http://figure.test/?figure=2024-SEP-hangukji-Q10-F01");
+    await page.locator(".insert-trigger").waitFor();
+    await wait(500);
+    const doc=await json();
+    const [d,m]=doc.marks;
+    assert.equal(d.type,"examDialogue");
+    assert.equal(m.type,"koreaMap");
+    assert.equal(d.turns.length,3);
+    await shot("dialogue-map");
+    const box=await page.locator('.drawing [data-layer="1"]').first().boundingBox();
+    const text=await page.locator('.drawing [data-layer="0"] text').evaluateAll(items=>items.map(t=>t.getBoundingClientRect().toJSON()));
+    assert(text.length>10);
+    assert(!text.some(r=>r.bottom>box.y+2&&r.y<box.y+box.height-3&&r.right>box.x+1),"dialogue overlaps the map");
+    const pageBox=await page.locator(".drawing").first().boundingBox();
+    assert(Math.max(...text.map(r=>r.bottom))<pageBox.y+pageBox.height+2,"text clipped at page edge");
+  },
+  async dialogue({page, insert, get, wait, h, drag, shot}) {
+    await insert("대화문");
+    const before = await get();
+    const button = name => page.locator(".right").getByRole("button", {name,exact:true}).first();
+    assert.equal(before.type,"examDialogue");
+    const typeAt = async (word,value)=>{
+      const b=await page.locator(".drawing text").filter({hasText:word}).first().boundingBox();
+      await page.mouse.dblclick(b.x+b.width/2,b.y+b.height/2);
+      const editor=page.getByRole("textbox",{name:"라벨 편집"});
+      await editor.fill(value);
+      await editor.press("Enter");
+      await editor.waitFor({state:"hidden"});
+      await wait();
+    };
+    await typeAt(/^갑$/,"교사");
+    await typeAt(/자료에서/,"이 그림에서 [[(나)]]의 지형을 살펴봅시다.");
+    assert.deepEqual((await get()).turns[0],{speaker:"교사",text:"이 그림에서 [[(나)]]의 지형을 살펴봅시다."});
+    await button("그림 자리").click();
+    await wait();
+    const slot=(await get()).slot;
+    await drag(h("그림 자리 크기",".handle-target"),-21,9);
+    const changed=await get();
+    assert(changed.slot.width>slot.width && changed.slot.height>slot.height);
+    await shot("dialogue-slot");
+    await button("자리 해제").click();
+    await wait();
+    await drag(h("대화문 줄 간격",".handle-target"),0,21);
+    assert((await get()).leading>before.fontSize*1.54);
+    await drag(h("1번 발언 순서",".handle-target"),0,102);
+    assert.equal((await get()).turns[1].speaker,"교사");
+    await button("발언 추가").click();
+    await wait();
+    assert.equal((await get()).turns.length,3);
+    const area=page.getByLabel("발언 내용");
+    await area.fill("바람의 방향은 서쪽입니다.");
+    await area.selectText();
+    await area.press("ControlOrMeta+u");
+    await wait();
+    assert((await get()).turns.some(t=>t.text.startsWith("__바람")));
+    await shot("dialogue-turns");
+    await button("발언 삭제").click();
+    await wait();
+    assert.equal((await get()).turns.length,2);
+    await page.locator(".tabs").getByText("데이터").click();
+    await wait();
+    await page.getByLabel("A1 화자",{exact:true}).dblclick();
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.type("B");
+    await page.keyboard.press("Enter");
+    await wait(250);
+    assert.equal((await get()).turns[0].speaker,"B");
+  },
+  async dialogueGroup({page, insert, json, wait, shot}) {
+    await insert("표");
+    await insert("설명 카드");
+    const before=await json();
+    await page.keyboard.press("Control+a");
+    await wait();
+    await page.getByRole("button",{name:"대화문으로 감싸기",exact:true}).first().click();
+    await wait(350);
+    const group=(await json()).marks[0];
+    assert.equal(group.type,"group");
+    assert.equal(group.marks[0].type,"examDialogue");
+    assert(group.marks[0].slot.width>0);
+    assert.deepEqual(group.marks.slice(1),before.marks);
+    await shot("dialogue-group");
+    await page.getByRole("button",{name:"그림 자리 설정"}).first().click();
+    await wait();
+    await page.getByRole("button",{name:"자리 해제"}).first().click();
+    await wait();
+    assert(!(await json()).marks[0].marks[0].slot);
+    await page.getByRole("button",{name:"그림에 대화문 다시 맞춤",exact:true}).first().click();
+    await wait();
+    const reset=(await json()).marks[0];
+    assert(Math.abs(reset.marks[0].slot.width-group.marks[0].slot.width)<0.01);
+    assert.deepEqual(reset.marks.slice(1),before.marks);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(250);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(250);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(210);
+    assert.deepEqual((await json()).marks,before.marks);
+  },
   async paperGroup({page, insert, wait, json, shot}) {
     await insert("설명 카드");
     await insert("표");

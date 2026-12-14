@@ -508,6 +508,8 @@ export default {
     const grip = studio(page).locator('[data-ms="cardWidth"][data-key="pin:0"]');
     await drag(grip, 40, 0);
     await wait(400);
+    await input(page, "카드 글꼴").selectOption("kice:serif");
+    await wait(220);
     await input(page, "카드 지시선 모양").selectOption("wedge");
     await choose(page, "번호 안쪽에");
     await studio(page).getByText("카드 안쪽 여백", {exact: true}).click();
@@ -534,6 +536,7 @@ export default {
     );
     assert.equal(m.pins[0].label, "첫째 장소\n[[A]]");
     assert.equal(m.pins[0].card.paddingRight, 12);
+    assert.equal(m.pins[0].card.font, "kice:serif");
     assert.equal(m.pins[0].card.connector, "wedge");
     assert.equal(m.pins[0].card.attachment.side, "top");
     assert.ok(m.pins[0].card.badgeX > 10 && m.pins[0].card.badgeY > 10);

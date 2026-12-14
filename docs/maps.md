@@ -190,6 +190,16 @@ Michigan	42	C
 
 지점은 종이 위 좌표를 역투영한 뒤, 이름이 확인된 도시는 [Natural Earth 지명 자료](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/)로 보정했다. [2026학년도 9월 세계사 14번](../examples/reference/2026-SEP-segyesa-Q14-F01.figure.json)의 퐁텐블로는 [현지 관광청](https://www.fontainebleau-tourisme.com/fr/preparer-son-sejour/infos-pratiques/questions-frequentes-2/), 바그람은 [왕실 소장 지도 목록](https://militarymaps.rct.uk/napoleonic-wars-1803-15/map-of-the-battle-of-deutsch-wagram-1809-deutsch-wagram-lower-austria-austria-48deg1759n-16deg3400e-0), 보로디노는 [게티 지명 사전](https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=Berdychiv&nation=&place=&subjectid=1137317)의 지명 좌표를 쓴다. 전투를 가리키는 점은 관련 장소의 대략적 위치다.
 
+## 그림을 끼워 넣은 대화문
+
+[북한 도시와 철도 노선에 관한 대화](https://kice-figure.vercel.app/?figure=2024-SEP-hangukji-Q10-F01) · [백지에서 재현](https://kice-figure.vercel.app/?recreate=2024-SEP-hangukji-Q10-F01)
+
+1. 지도·그래프를 먼저 놓는다. 관련 표와 단위가 별도 레이어라면 Shift로 함께 선택한다. 우클릭해서 **대화문으로 감싸기**를 누른다. 지문과 그림이 한 그룹이 되고, 본문은 그림 아래에서 원래 너비로 이어진다. 좌우에 글을 넣을 폭이 부족하면 그림을 줄인다.
+2. 화자와 발언은 각각 더블클릭한다. 화자 이름을 지우면 내어쓰기 없는 지문이 된다. **데이터** 탭은 화자와 발언 두 열을 받아 여러 줄을 한 번에 채운다.
+3. 화자 옆에 점 여섯 개가 있는 손잡이를 위아래로 끌어 순서를 바꾼다. 위쪽 눈금으로 발언의 시작 위치를, 아래쪽 손잡이로 줄 간격을 조절한다. 발언 안에서 문구를 선택해 **답란 넣기** 또는 **밑줄**을 누른다. 답란과 위 줄이 가까우면 **답란 위 여백**을 늘린다.
+4. 본문부터 그리려면 **I → 대화문 → 그림 자리**를 누른다. 파란 점선은 인쇄되지 않는다. 손잡이를 끌어 빈 영역을 지정한다. 그림은 별도 레이어에서 움직인다. 그림을 이동하거나 크기를 바꾼 다음에는 두 요소를 같은 그룹에 두고 **그림에 대화문 다시 맞춤**을 누른다. 이때 같은 그룹의 보이는 그림과 표만 측정한다.
+5. 기출의 줄바꿈을 그대로 유지하려면 **자동 줄 바꿈**을 끄고 발언에 직접 줄바꿈을 넣는다. 문장을 바꾸고 너비에 맞춰 다시 배치할 때는 켠다. **명조**와 **고딕**은 독립된 설명 카드, 지도 설명 카드에서도 고를 수 있다.
+
 ## 표에서 단계구분도 만들기
 
 **한국 지도 → 시군 → 자료 붙여넣기**에서 아래 표를 복사해 넣는다. 값은 예시다.

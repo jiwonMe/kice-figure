@@ -1,3 +1,4 @@
+import {examDialogue} from "./diagrams/exam-dialogue-schema.js";
 import {bubbleChart} from "./charts/bubble-schema.js";
 import {bitmapPlate} from "./illustration/bitmap-schema.js";
 import {examPaper} from "./diagrams/exam-paper-schema.js";
@@ -106,6 +107,7 @@ export const scienceDefinitions = {
   bitmapPlate,
   examPaper,
   bubbleChart,
+  examDialogue,
   inclineTrack,
   drawingGuide,
   windField,

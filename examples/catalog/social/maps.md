@@ -2,7 +2,7 @@
 
 # 사회탐구 지도·공간 분포
 
-[과목 목록](../../README.md) · 151 / 371개 편집 가능
+[과목 목록](../../README.md) · 152 / 371개 편집 가능
 
 지도와 함께 쓰인 표와 그래프 등 보조 분류를 포함합니다. **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -49,6 +49,7 @@
 | 2024 9월 | 4번 F01 | 행정구역·국가 식별도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-hangukji-Q04-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-hangukji-Q04-F01) | [JSON](../../reference/2024-SEP-hangukji-Q04-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2024-SEP-hangukji-Q04-F01.png) |
 | 2024 9월 | 5번 F01 | 행정구역·국가 식별도 | 파형과 구간별 그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-hangukji-Q05-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-hangukji-Q05-F01) | [JSON](../../reference/2024-SEP-hangukji-Q05-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2024-SEP-hangukji-Q05-F01.png) |
 | 2024 9월 | 8번 F01 | 위치점도 | 복합 그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-hangukji-Q08-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-hangukji-Q08-F01) | [JSON](../../reference/2024-SEP-hangukji-Q08-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_한국지리_2024-SEP-hangukji-Q08-F01.png) |
+| 2024 9월 | 10번 F01 | 위치점도 | 대화문 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-hangukji-Q10-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-hangukji-Q10-F01) | [JSON](../../reference/2024-SEP-hangukji-Q10-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_한국지리_2024-SEP-hangukji-Q10-F01.png) |
 | 2024 9월 | 15번 F01 | 위치점도 | 파형과 구간별 그래프 · 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-hangukji-Q15-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-hangukji-Q15-F01) | [JSON](../../reference/2024-SEP-hangukji-Q15-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_한국지리_2024-SEP-hangukji-Q15-F01.png) |
 | 2024 9월 | 19번 F01 | 행정구역·국가 식별도 | 한국 지도 · 순서도와 분기 | [편집](https://kice-figure.vercel.app/?figure=2024-SEP-hangukji-Q19-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-SEP-hangukji-Q19-F01) | [JSON](../../reference/2024-SEP-hangukji-Q19-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_한국지리_2024-SEP-hangukji-Q19-F01.png) |
 | 2024 6월 | 1번 F01 | 위치점도 | 한국 지도 | [편집](https://kice-figure.vercel.app/?figure=2024-JUN-hangukji-Q01-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-JUN-hangukji-Q01-F01) | [JSON](../../reference/2024-JUN-hangukji-Q01-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_한국지리_2024-JUN-hangukji-Q01-F01.png) |

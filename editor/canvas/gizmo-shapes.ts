@@ -329,6 +329,7 @@ export type TrajectoryShape=
 export type GizmoShape =
   | import('../charts/bubble-handles').BubbleShape
   | import('../illustration/bitmap-handles').BitmapGripShape
+  | import('../diagrams/exam-dialogue-handles').DialogueGripShape
   | import('../diagrams/exam-paper-handles').PaperGripShape
   | import('../diagrams/card-handles').CardGripShape
   | import('../maps/map-handles').MapGripShape

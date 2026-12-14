@@ -1,4 +1,5 @@
 import {noteGrips} from "../illustration/bitmap-edit.js";
+import {dialogueLayout} from "../diagrams/exam-dialogue-layout.js";
 import {cardLayout} from "../diagrams/card-layout.js";
 import {strataLayout} from "../earth/strata-geometry.js";
 import {pendulumLayout} from "../physics/mechanics/pendulum-geometry.js";
@@ -115,6 +116,12 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
           point(k, key ? (j ? "경로 끝점" : "경로 시작점") : "경로 점", key);
         }
       break;
+    case "examDialogue": {
+      const q=dialogueLayout(m);
+      box({x:q.width/2,y:q.height/2},q.width/2,q.height/2,true);
+      if(q.slot)box({x:q.slot.x+q.slot.width/2,y:q.slot.y+q.slot.height/2},q.slot.width/2,q.slot.height/2,true);
+      break;
+    }
     case "examPaper":
       box({x:m.width/2,y:m.height/2},m.width/2,m.height/2,true);
       break;

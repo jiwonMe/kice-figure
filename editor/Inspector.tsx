@@ -1,3 +1,5 @@
+import { ExamDialogueControls } from './diagrams/ExamDialogueControls'
+import type { ExamDialogueMark } from '../src/diagrams/exam-dialogue-types'
 import { BubbleControls } from './charts/BubbleControls'
 import type { BubbleChartMark } from '../src/charts/bubble-types'
 import { BitmapControls, OpenIllustration } from './illustration/BitmapControls'
@@ -527,6 +529,7 @@ function WireList({ mark, base, update }: { mark: CircuitMark; base: Path; updat
 }
 
 type PartActions = {
+  fitDialogue?: () => void
   fitPage: FitPage
   focusPart?: string
   focusWire?: WireRange
@@ -535,6 +538,7 @@ type PartActions = {
 }
 
 function Controls({
+  fitDialogue,
   fitPage,
   doc,
   id,
@@ -669,6 +673,8 @@ function Controls({
     return <ExamPaperControls mark={m as ExamPaperMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'bubbleChart')
     return <BubbleControls mark={m as BubbleChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'examDialogue')
+    return <ExamDialogueControls mark={m as ExamDialogueMark} {...{base,update,dataTab,focusPart,selectPart,fitDialogue}} />
   if (m.type === 'inclineTrack')
     return <InclineControls mark={m as InclineTrackMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'fieldDiagram')
@@ -1109,6 +1115,7 @@ function Controls({
   )
 }
 export function Inspector({
+  fitDialogue,
   toggleFrame,
   sizing,
   memory,
@@ -1214,7 +1221,7 @@ export function Inspector({
         {science && !sizing?.single && <AnnotationControls mark={science} base={markPath(id)}
           center={{x:(doc.page?.width??(typeof doc.width==="number"?doc.width:660))/2,y:(doc.page?.height??(typeof doc.height==="number"?doc.height:353))/2}}
           {...{update,dataTab,focusPart,selectPart}}/>}
-        {!showNote&&(!sizing || dataTab)&&<Controls {...{ doc, id, update, fitPage, dataTab, focusPart, drawWire, selectPart }} />}
+        {!showNote&&(!sizing || dataTab)&&<Controls {...{ doc, id, update, fitPage, dataTab, focusPart, drawWire, selectPart, fitDialogue }} />}
       </div>
     </aside>
   )

@@ -1,3 +1,4 @@
+import { dialogueAround, refitDialogue } from '../../src/workspace/dialogue-group'
 import { paperAround } from '../../src/workspace/paper-group'
 import { printPage } from '../../src/workspace/artboard'
 import { layerResize } from '../../src/workspace/layer-resize'
@@ -65,6 +66,8 @@ import { scienceKind } from '../science-catalog'
 export type Command =
   | LayerCommand
   | 'paper'
+  | 'dialogue'
+  | 'fitDialogue'
   | 'selectAll'
   | 'clear'
   | 'copy'
@@ -185,6 +188,8 @@ export function useSelection({
     save(next, pick, hidden)
   }
   const toParent = () => select({ id: inside || state.focusWire ? state.id : parent(state.id) })
+  const fitDialogue = measured && ids.length === 1 ? refitDialogue(doc,ids[0],hidden,measured) : undefined
+  const wrapDialogue = !inside && measured ? dialogueAround(doc,ids,hidden,measured) : undefined
   const wrapPaper = !inside && measured ? paperAround(doc,ids,hidden,measured) : undefined
   const canGroup = ids.length > 1 && sameParent(ids)
   const canRelease = ids.length > 0 && ids.every((id) => canUngroup(node(doc, id)))
@@ -332,8 +337,13 @@ export function useSelection({
     return save(result.doc, layerSelection(result.doc, result.ids), result.hidden)
   }
   function perform(cmd: Command) {
-    if (cmd === 'paper') {
-      const result = wrapPaper?.()
+    if (cmd === 'fitDialogue') {
+      const fit = fitDialogue?.()
+      if (fit) save(apply(doc, [[markPath(fit.id), fit.mark]]), {id:fit.id,focusPart:'slot'}, hidden)
+      return
+    }
+    if (cmd === 'paper' || cmd === 'dialogue') {
+      const result = cmd === 'dialogue' ? wrapDialogue?.() : wrapPaper?.()
       if (result) save(result.doc, layerSelection(result.doc,result.ids), result.hidden)
       return
     }
@@ -546,6 +556,8 @@ export function useSelection({
     canAlign,
     canGroup,
     canWrapPaper: !!wrapPaper,
+    canWrapDialogue: !!wrapDialogue,
+    canFitDialogue: !!fitDialogue,
     canRelease,
     canCopyParts,
     flowNodes,

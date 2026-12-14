@@ -353,9 +353,9 @@ function printAdvance(item: TextMeasurementItem, line: string, {subscript, faces
 }
 
 /** Print advance for locally composed labels before Vega layout. */
-export function printLabelWidth(text: string, fontSize: number): number {
+export function printLabelWidth(text: string, fontSize: number, font: "kice:gothic" | "kice:serif" = "kice:gothic"): number {
   const faces = printFaces();
-  return printAdvance({font: faces.body, fontSize}, text, {faces, subscript: defaultSubscript}, textMetrics.width);
+  return printAdvance({font: faces.roles[font] ?? faces.body, fontSize}, text, {faces, subscript: defaultSubscript}, textMetrics.width);
 }
 
 let measurementScope: Promise<AsyncLocalStorage<PrintSettings>> | undefined;

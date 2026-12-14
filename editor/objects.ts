@@ -1,3 +1,4 @@
+import {makeExamDialogue} from '../src/diagrams/exam-dialogue-edit'
 import {makeBubble} from '../src/charts/bubble-edit'
 import {makeExamPaper} from '../src/diagrams/exam-paper-edit'
 import {makeClimate,makeDemographic,makeComposition} from '../src/charts/combo-presets'
@@ -407,6 +408,8 @@ export function createObject(
       return makeExamPaper(cx,cy,unit)
     case 'bubbleChart':
       return makeBubble(cx,cy,unit)
+    case 'examDialogue':
+      return makeExamDialogue(cx,cy,unit)
     case 'inclineTrack':
       return makeIncline(cx,cy,unit)
     case 'fieldDiagram':

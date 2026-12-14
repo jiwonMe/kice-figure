@@ -95,6 +95,14 @@ export function MapCardPanel({ s }: { s: Studio }) {
       </div>
       <div className="ms-row">
         <select
+          aria-label="카드 글꼴"
+          value={card.font ?? 'kice:gothic'}
+          onChange={(e) => patch({ font: e.target.value as CardStyle['font'] })}
+        >
+          <option value="kice:gothic">고딕</option>
+          <option value="kice:serif">명조</option>
+        </select>
+        <select
           aria-label="카드 정렬"
           value={card.align ?? 'left'}
           onChange={(e) => patch({ align: e.target.value as CardStyle['align'] })}
