@@ -356,6 +356,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'cablePlug':return <ApparatusGrip {...{shape,z}}/>
     case 'stateNode':
     case 'pathArrow':
+    case 'axisCross':
     case 'plotSide':
     case 'axisFoot':
     case 'axisOrigin':
@@ -840,6 +841,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'cablePlug':return label+' · 장치 단자로 끌어서 연결'
     case 'stateNode':return label+'  ('+formatSize(shape.x)+', '+formatSize(shape.y)+')'+(shape.linked.length?' · 연결된 축 함께 이동':'')
     case 'pathArrow':return '클릭해서 방향 전환 · 끌어서 화살촉 이동'
+    case 'axisCross':return label+' · '+formatSize(shape.value)+' · Shift 눈금 맞춤 · Ctrl/⌘ 자유 이동'
     case 'plotSide':return label+' · '+formatSize(shape.offset)
     case 'axisFoot':return label+'  '+formatSize(shape.value)
     case 'axisOrigin':return '원점을 끌어 그래프 이동'
@@ -1127,6 +1129,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'deviceDepth':return formatSize(s.dx)+' × '+formatSize(-s.dy)
     case 'cablePlug':return s.name??'연결 해제'
     case 'stateNode':return 'X '+formatSize(s.x)+'   Y '+formatSize(s.y)
+    case 'axisCross':return formatSize(s.value)
     case 'plotSide':return formatSize(s.offset)
     case 'axisFoot':return formatSize(s.value)
     case 'pathArrow':return formatSize(s.at*100)+'%'

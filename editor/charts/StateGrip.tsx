@@ -16,6 +16,24 @@ export function StateGrip({ shape: s, z }: { shape: StateShape; z: number }) {
         </>
       )
     }
+    case 'axisCross': {
+      const half = (s.length * z) / 2
+      const x = s.offset * z
+      const y = s.side * 17
+      return (
+        <g transform={s.horizontal ? undefined : 'rotate(-90)'}>
+          <path className="part-hit" d={'M' + -half + ',0H' + half} style={{ strokeWidth: 9 }} />
+          <path className="part-line" d={'M' + -half + ',0H' + half + 'M' + x + ',0V' + y} />
+          {s.stops.map((stop, i) => (
+            <path key={i} className="part-guide part-detail" d={'M' + (x - 7) + ',' + stop * z + 'h14'} />
+          ))}
+          <g transform={'translate(' + x + ' ' + y + ')'}>
+            <TrackGrip angle={90} />
+            <path className="part-line" d="M-3,6L0,9L3,6M-3,-6L0,-9L3,-6" />
+          </g>
+        </g>
+      )
+    }
     case 'plotSide': {
       const half = (s.length * z) / 2,
         sign = s.sign

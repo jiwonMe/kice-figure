@@ -34,6 +34,7 @@ export const presets = {
   decisionFlow: "사상가의 입장, 판단 마름모와 예·아니요 분기, 물결 결론 상자",
   decisionKey: "판단 순서도용 범례",
   flowCycle: "순환 과정",
+  deviationPlot: "편차와 비율 산점도, 세로축 최솟값에서 가로축 교차와 물결 생략",
   quadrantPlot: "사분면 산점도, 원점 양쪽의 차이와 음수",
   stepPlot: "계단 그래프",
   beakers: "여러 비커",
@@ -60,6 +61,7 @@ The following keys are PRESET IDS, not arbitrary mark types or fields. Insert th
 /** Extra keys whose underlying mark differs from the tool name or whose
  * short Korean title alone does not describe the result. */
 const templateTerms: [keyof typeof presets, RegExp][] = [
+  ["deviationPlot", /강수집중률|강수집중도|편차와비율|(?:산점도|기온편차).*교차위치|기온편차.*강수/],
   [
     "quadrantPlot",
     /사분면|원점중심|중앙원점|음수.*산점도|산점도.*음수|(?:기온|강수량).*산점도|산점도.*(?:기온|강수량)/,

@@ -1,4 +1,5 @@
 import type { SignalPlotMark } from '../../src/charts/signal-types'
+import { crossingStops, dragCrossing } from '../../src/charts/signal-crossing'
 import { signalLayout } from '../../src/charts/signal-geometry'
 import { directionOf } from '../../src/graphics/diagram-vector'
 import { offsetGrip } from '../properties/label-handles'
@@ -57,6 +58,44 @@ export function signalHandles(m: SignalPlotMark, base: Path) {
       max = axis.max,
       length = (max - min) * Math.abs(unit)
     const delta = (x: number, y: number) => (h ? x : y) / unit
+    if (!m.frame && 'unit' in axis) {
+      const other = h ? m.yAxis : m.xAxis
+      const cross = h ? layout.y0 : layout.x0
+      const units = h ? layout.uy : layout.ux
+      const stops = crossingStops(other)
+      const x = (tip.x + source.x) / 2,
+        y = (tip.y + source.y) / 2
+      // Keep the handle across from the printed tick labels.
+      const side = marks.reduce((sum, { tick }) => {
+        if (!tick.label) return sum
+        const offset = h ? (tick.label.dy ?? fs * 0.71) : (tick.label.dx ?? -fs * 0.77)
+        return sum + Math.sign(offset)
+      }, 0)
+      // Use the longer portion of the axis on either side of the intersection.
+      const center = h ? x : -y,
+        elbow = h ? origin.x : -origin.y
+      const sign = elbow <= center ? 1 : -1
+      axesUI.push({
+        x,
+        y,
+        focus,
+        showFor: [focus],
+        label: name + ' 교차 위치',
+        cursor: h ? 'ns-resize' : 'ew-resize',
+        visual: {
+          kind: 'axisCross',
+          horizontal: h,
+          side: side ? -Math.sign(side) : h ? -1 : 1,
+          length,
+          offset: sign * length * 0.27,
+          value: cross,
+          stops: stops.length <= 40 ? stops.map((v) => (v - cross) * units) : [],
+        },
+        drag: (dx, dy, shift, free) => [
+          [[...p, 'crossAt'], dragCrossing(axis, other, (h ? dy : dx) / units, shift, free)],
+        ],
+      })
+    }
     if (aux && 'id' in axis) {
       const offset = axis.offset ?? 0
       axesUI.push({

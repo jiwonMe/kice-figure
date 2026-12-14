@@ -1,3 +1,4 @@
+import { crossingValue } from '../../src/charts/signal-scales'
 import { fitPlane, symmetricPlane } from '../../src/charts/plot-table'
 import { Toggle } from 'dialkit'
 import { Plus, Trash2 } from 'lucide-react'
@@ -256,6 +257,7 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
           h = 'axis' in a ? a.axis === 'x' : k === 'xAxis',
           min = a.min ?? 0
         const sign = (m.frame || aux) && a.farSide ? -1 : 1
+        const other = h ? Y : X
         return (
           <>
             <OffsetFields
@@ -277,6 +279,31 @@ export function SignalControls(props: ScienceProps<SignalPlotMark>) {
                   보조축은 그래프 크기에 맞춰집니다. 곡선의 눈금 기준을 선택하면 좌표가 해당 단위로 변환됩니다.
                 </p>
                 {num([...path, 'offset'], '테두리와 간격', 0, -1200, 1200)}
+              </>
+            )}
+            {'unit' in a && !m.frame && (
+              <>
+                <Pick
+                  label="교차 위치"
+                  value={a.crossAt === undefined ? 'zero' : typeof a.crossAt === 'number' ? 'value' : a.crossAt}
+                  options={[
+                    ['zero', '0 기준'],
+                    ['min', '최솟값 (' + (other.min ?? 0) + ')'],
+                    ['max', '최댓값 (' + other.max + ')'],
+                    ['value', '직접 입력'],
+                  ]}
+                  change={(v) => {
+                    if (v === 'zero') clear([...path, 'crossAt'])
+                    else if (v === 'value') set([...path, 'crossAt'], crossingValue(a, other))
+                    else set([...path, 'crossAt'], v)
+                  }}
+                />
+                {typeof a.crossAt === 'number' &&
+                  num([...path, 'crossAt'], h ? '세로축에서의 값' : '가로축에서의 값', 0, -1e9, 1e9, 0.001)}
+                <p className="science-help">
+                  {h ? '세로축' : '가로축'}의 어느 값에서 만날지 정합니다. 파란 손잡이를 끌어 옮기세요. Shift로
+                  눈금에 맞추고 Ctrl/⌘로 자유롭게 옮깁니다.
+                </p>
               </>
             )}
             {(aux || m.frame) && (

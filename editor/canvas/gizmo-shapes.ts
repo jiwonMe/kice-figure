@@ -108,6 +108,7 @@ export type ProfileShape =
 export type StateShape =
   | {kind:'stateNode';x:number;y:number;radius:number;linked:{x:number;y:number}[]}
   | {kind:'axisOrigin'}
+  | {kind:'axisCross';horizontal:boolean;side:number;value:number;length:number;offset:number;stops:number[]}
   | {kind:'axisFoot';horizontal:boolean;value:number;span:number}
   | {kind:'plotSide';horizontal:boolean;sign:number;length:number;offset:number}
   | {kind:'axisBreak';horizontal:boolean;at:number;slashes?:boolean}

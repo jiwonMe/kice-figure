@@ -37,7 +37,19 @@ const axisStyle = {
   hidden: flag,
   reverse: flag,
 };
-const axis = object({...axisStyle, unit: positive, mirrorTicks: flag}, ["max", "unit"]);
+const axis = object(
+  {
+    ...axisStyle,
+    unit: positive,
+    mirrorTicks: flag,
+    crossAt: {
+      description:
+        "Open plots only. Position this axis on the other scale at a number or follow its minimum or maximum. Defaults to zero.",
+      anyOf: [number, {enum: ["min", "max"]}],
+    },
+  },
+  ["max", "unit"],
+);
 const aux = object({...axisStyle, id, axis: {enum: ["x", "y"]}, offset: number}, ["id", "axis", "max"]);
 const projection = object({to: number, label: offsetLabel, strokeWidth: positive, dash, fromAxis: flag});
 const pointStyle = {dot: zero, label: offsetLabel, xGuide: projection, yGuide: projection};

@@ -169,6 +169,43 @@ export default {
     await wait(300);
     assert.equal((await get()).points.length, 3);
   },
+  async crossAxes({page, wait, shot, get, insert, pick, h, drag}) {
+    await insert("편차와 비율 산점도");
+    const m = await get();
+    assert.equal(m.type, "signalPlot");
+    assert.equal(m.xAxis.crossAt, "min");
+    assert.equal(m.yAxis.min, 20);
+    const x = h("가로축 교차 위치"),
+      y = h("세로축 교차 위치");
+    await pick("편집할 부분", "xAxis");
+    await x.waitFor();
+    await shot("axis-crossing");
+    await page.keyboard.down("Shift");
+    await drag(x, 0, -51);
+    await page.keyboard.up("Shift");
+    const snapped = await get();
+    assert([30, 40, 50].includes(snapped.xAxis.crossAt), JSON.stringify(snapped.xAxis));
+    assert.deepEqual(snapped.series, m.series);
+    assert.equal(snapped.x, m.x);
+    assert.equal(snapped.y, m.y);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(270);
+    assert.deepEqual(await get(), m);
+    await pick("편집할 부분", "yAxis");
+    await pick("교차 위치", "max");
+    assert.equal((await get()).yAxis.crossAt, "max");
+    await y.waitFor();
+    await page.keyboard.down("Control");
+    await drag(y, -42, 0);
+    await page.keyboard.up("Control");
+    const free = await get();
+    assert.equal(typeof free.yAxis.crossAt, "number");
+    assert(free.yAxis.crossAt > 0 && free.yAxis.crossAt < 4 && free.yAxis.crossAt % 1 !== 0);
+    assert.deepEqual(m.series, free.series);
+    await shot("axis-crossing-free");
+    await pick("교차 위치", "zero");
+    assert.deepEqual(await get(), m);
+  },
   async quadrantPlot({page, wait, shot, get, insert, pick}) {
     await insert("사분면 산점도");
     const initial = await get();

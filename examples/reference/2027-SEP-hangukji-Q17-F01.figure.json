@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 720, "height": 430},
+  "description": "2027-SEP-hangukji-Q17-F01 · 네 지점의 여름 강수 집중률과 최한월 평균 기온 편차 · 남쪽은 2025년 1월 SGIS 행정 경계, 북쪽과 주변국은 Natural Earth 1:10m를 사용한 개략도. 지점과 그래프 수치는 인쇄본에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "name": "네 지역의 기온 편차와 강수 집중률",
+      "x": 182.26,
+      "y": 447.345,
+      "xAxis": {
+        "min": -4,
+        "max": 4,
+        "unit": 34.1825,
+        "strokeWidth": 0.88,
+        "tickLength": 6.7,
+        "ticks": [
+          {"at": -4, "label": {"text": "−4", "dx": -6.41, "dy": 14.8}},
+          {"at": -3, "label": {"text": "−3", "dx": -6.56, "dy": 14.8}},
+          {"at": -2, "label": {"text": "−2", "dx": -6.8, "dy": 14.8}},
+          {"at": -1, "label": {"text": "−1", "dx": -6.45, "dy": 14.8}},
+          {"at": 0, "label": {"text": "0", "dx": 0.08, "dy": 14.8}, "length": 0},
+          {"at": 1, "label": {"text": "1", "dx": -0.22, "dy": 14.8}},
+          {"at": 2, "label": {"text": "2", "dx": -2.84, "dy": 14.8}},
+          {"at": 3, "label": {"text": "3", "dx": 0.19, "dy": 14.8}},
+          {"at": 4, "label": {"text": "4", "dx": -0.37, "dy": 14.8}}
+        ],
+        "arrow": false,
+        "crossAt": "min",
+        "tickWidth": 0.78,
+        "title": {"text": "(℃)", "dx": 21.46, "dy": 15.37}
+      },
+      "yAxis": {
+        "min": 20,
+        "max": 60,
+        "unit": 6.24975,
+        "strokeWidth": 0.88,
+        "tickLength": 6.7,
+        "ticks": [
+          {"at": 30, "label": {"text": "30", "dx": 14.95, "dy": 0}},
+          {"at": 40, "label": {"text": "40", "dx": 14.95, "dy": 0}},
+          {"at": 50, "label": {"text": "50", "dx": 14.95, "dy": 0}},
+          {"at": 60, "label": {"text": "60", "dx": 14.95, "dy": 0}}
+        ],
+        "arrow": false,
+        "breakAt": 24.28,
+        "breakStyle": "wave",
+        "breakSize": 11.54,
+        "tickWidth": 0.78,
+        "title": {"text": "(%)", "dx": 15.45, "dy": -20.51}
+      },
+      "fontSize": 19.54,
+      "strokeWidth": 0.88,
+      "series": [
+        {
+          "kind": "curve",
+          "id": "관측값",
+          "markersOnly": true,
+          "knots": [
+            {"x": -3.88, "y": 53.18, "label": {"text": "(가)", "dx": -0.01, "dy": -21.36, "fontSize": 25.07}},
+            {"x": -0.88, "y": 53.87, "label": {"text": "(나)", "dx": -0.17, "dy": -21.08, "fontSize": 25.07}},
+            {"x": 2.23, "y": 43.96, "label": {"text": "(다)", "dx": -0.16, "dy": -21.39, "fontSize": 25.07}},
+            {"x": 2.52, "y": 31.54, "label": {"text": "(라)", "dx": -0.06, "dy": -20.84, "fontSize": 25.07}}
+          ],
+          "dot": 4.23
+        }
+      ]
+    },
+    {
+      "type": "koreaMap",
+      "name": "여름 강수량과 최한월 기온 비교 지점",
+      "x": 505.13,
+      "y": 18.37,
+      "width": 207.72000000000003,
+      "height": 338.87,
+      "level": "province",
+      "view": {"east": 1045775.8, "north": 1998485.95, "km": 704.92106, "rotation": 0.131},
+      "strokeWidth": 0.82,
+      "stroke": "#111111",
+      "fontSize": 21.88,
+      "detail": 0.136,
+      "islandMinKm2": 10.77,
+      "frameWidth": 1.05,
+      "peninsula": {"border": "none", "neighbors": "adjacent"},
+      "boundaries": false,
+      "pins": [
+        {"lon": 129.794585, "lat": 41.787233, "label": "", "fill": "#000000", "radius": 4.55},
+        {"lon": 127.450418, "lat": 39.181194, "label": "", "fill": "#000000", "radius": 4.55},
+        {"lon": 129.370021, "lat": 37.007876, "label": "", "fill": "#000000", "radius": 4.55},
+        {"lon": 131.016887, "lat": 37.460977, "label": "", "fill": "#000000", "radius": 4.55}
+      ]
+    },
+    {
+      "type": "examCard",
+      "text": "여름(6~8월) 강수 집중률",
+      "x": 182.16,
+      "y": 23.31,
+      "width": 215.36,
+      "height": 30.07,
+      "paddingX": 0,
+      "paddingY": 0,
+      "align": "center",
+      "fontSize": 17.42,
+      "strokeWidth": 0.95,
+      "wrap": false
+    },
+    {
+      "type": "examCard",
+      "text": "최한월 평균\n기온 편차",
+      "x": 418.11,
+      "y": 322.78,
+      "width": 107.34,
+      "height": 48.98,
+      "paddingX": 0,
+      "paddingY": 0,
+      "align": "center",
+      "fontSize": 17.28,
+      "strokeWidth": 0.95,
+      "leading": 21.84
+    },
+    {
+      "type": "text",
+      "name": "＊최한월 평균 기온 편차＝해당 지역의 최한월",
+      "encode": {
+        "update": {
+          "x": {"value": 43.24},
+          "y": {"value": 386.64},
+          "text": {"value": "＊최한월 평균 기온 편차＝해당 지역의 최한월 평균 기온－네 지역 최한월 평균 기온의 평균"},
+          "fontSize": {"value": 17.37},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊＊1991~2020년의 평년값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 27.42},
+          "y": {"value": 410.21},
+          "text": {"value": "＊＊1991~2020년의 평년값임."},
+          "fontSize": {"value": 17.85},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(기상청)",
+      "encode": {
+        "update": {
+          "x": {"value": 712.99},
+          "y": {"value": 410.21},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 17.85},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

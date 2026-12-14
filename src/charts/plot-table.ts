@@ -70,7 +70,7 @@ export const symmetricPlane = (m: Plot) =>
   !m.aux?.length &&
   !m.bands?.length &&
   !m.guides?.length &&
-  [m.xAxis, m.yAxis].every((a) => a.max > 0 && a.min === -a.max && a.breakAt === undefined) &&
+  [m.xAxis, m.yAxis].every((a) => a.max > 0 && a.min === -a.max && !a.crossAt && a.breakAt === undefined) &&
   m.series.every((s) => s.kind === "curve" && s.markersOnly);
 
 /** Keep the print bounds and the zero crossing fixed. Both sides have the

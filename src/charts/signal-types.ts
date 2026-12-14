@@ -24,6 +24,8 @@ export interface SignalAxis {
   breakAt?: number;
   breakSize?: number;
   breakStyle?: "wave" | "slashes";
+  /** Where to cross the perpendicular scale on an open plot. min/max follow changes to its domain. */
+  crossAt?: "min" | "max" | number;
   /** In a boxed plot, place this axis on the top or right edge. */
   farSide?: boolean;
   mirrorTicks?: boolean;
@@ -31,7 +33,7 @@ export interface SignalAxis {
   reverse?: boolean;
 }
 /** An independently labelled scale fitted to the same plot rectangle. */
-export interface SignalAuxAxis extends Omit<SignalAxis, "unit" | "mirrorTicks"> {
+export interface SignalAuxAxis extends Omit<SignalAxis, "unit" | "mirrorTicks" | "crossAt"> {
   id: string;
   axis: "x" | "y";
   /** Distance outside the rectangle. */
