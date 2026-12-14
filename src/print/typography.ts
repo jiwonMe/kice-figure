@@ -36,7 +36,11 @@ function printFaces(font?: string) {
   if (font !== undefined && (typeof font !== "string" || !font.trim())) throw new TypeError("typography.gothicFont needs a font family");
   const body = font ? [...new Set([font.trim(), ...gothicFamilies])].join(", ") : gothic;
   const automatic = math.replace(/, serif$/, ", ") + body;
-  return {body, automatic, roles: {...families, "kice:gothic": body} as Record<string, string>,
+  // Explicit full-width labels use the document's Hangul face but skip
+  // print compression, baseline shifts and math substitution. Like the
+  // number marker below, this survives nested Vega scopes until SVG export.
+  const native = "KICE Figure Gothic, " + body;
+  return {body, native, automatic, roles: {...families, "kice:gothic": body, "kice:gothic-native": native} as Record<string, string>,
     printFamilies: new Set([body, automatic, math, serif])};
 }
 type PrintFaces = ReturnType<typeof printFaces>;
@@ -83,7 +87,7 @@ function numberFace(input: NumberFont, faces: PrintFaces): NumericFace {
     throw new TypeError('typography.numberFont needs a font family or {font, metrics: "native" | "print"}');
   }
   const name = option.font.trim();
-  const font = Object.hasOwn(faces.roles, name) ? faces.roles[name] : name;
+  const font = name === "kice:gothic-native" ? faces.body : Object.hasOwn(faces.roles, name) ? faces.roles[name] : name;
   // The headless scene carries this marker until serialization. The SVG pass
   // restores the selected CSS family even when it equals an explicit mark's.
   return {font, marker: "KICE Figure Number, " + font, optical: option.metrics === "print"};
@@ -353,8 +357,9 @@ function printAdvance(item: TextMeasurementItem, line: string, {subscript, faces
 }
 
 /** Print advance for locally composed labels before Vega layout. */
-export function printLabelWidth(text: string, fontSize: number, font: "kice:gothic" | "kice:serif" | "kice:math" = "kice:gothic"): number {
+export function printLabelWidth(text: string, fontSize: number, font: "kice:gothic" | "kice:gothic-native" | "kice:serif" | "kice:math" = "kice:gothic"): number {
   const faces = printFaces();
+  if (font === "kice:gothic-native") return glyphAdvance({font: faces.body, fontSize}, text, 0);
   return printAdvance({font: faces.roles[font] ?? faces.body, fontSize}, text, {faces, subscript: defaultSubscript}, textMetrics.width);
 }
 
@@ -372,6 +377,9 @@ async function installMeasurementScope(): Promise<AsyncLocalStorage<PrintSetting
     if (settings && number && (item.font === number.marker || usesNumberFont(item, settings.faces.automatic, text))) {
       return number.optical ? printAdvance(item, text, settings, delegate, number.font)
         : measureRun(delegate, {...item, font: number.font, limit: 0}, text);
+    }
+    if (settings && item.font === settings.faces.native) {
+      return measureRun(delegate, {...item, font: settings.faces.body, limit: 0}, text);
     }
     if (settings && item.font && settings.faces.printFamilies.has(item.font)) return printAdvance(item, text, settings, delegate);
     // A custom width callback is also called by Vega *during* truncation.
@@ -399,6 +407,10 @@ export async function withTypographyMeasurement<T>(vegaSpec: Spec, render: () =>
 
 function typeset(text: Element, settings: PrintSettings): void {
   const face = text.getAttribute("font-family");
+  if (face === settings.faces.native) {
+    text.setAttribute("font-family", settings.faces.body);
+    return;
+  }
   const number = settings.number && face === settings.number.marker ? settings.number : undefined;
   if (number) {
     text.setAttribute("font-family", number.font);

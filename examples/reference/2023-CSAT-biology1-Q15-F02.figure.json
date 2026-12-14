@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 270, "height": 252},
   "description": "2023-CSAT-biology1-Q15-F02. 생명과학Ⅰ. 자극 이후 시간(ms)에 따른 막전위(mV). 원도의 눈금과 점선 교차값을 기준으로 읽은 근삿값을 단조 보간했다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "plot": {"left": 109.6, "right": 239.5, "top": 35, "bottom": 165.5},
   "config": {
     "axis": {"domainWidth": 1.2},

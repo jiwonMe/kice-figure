@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "description": "2026-CSAT-kyungje-Q15-T01. 세 기업의 생산량과 이윤. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
   "page": {"width": 735, "height": 130},
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:serif", "metrics": "print"}},
   "marks": [
     {
       "type": "table",

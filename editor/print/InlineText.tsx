@@ -276,7 +276,10 @@ export function InlineText({
     !owner?.haloWidth &&
     !owner?.fill &&
     !owner?.font
+  const mark = node(doc, id)
+  const nativeFace = mark.font === 'kice:gothic-native' || mark.encode?.update?.font?.value === 'kice:gothic-native'
   const print =
+    !nativeFace &&
     !!(doc.page || doc.typography) &&
     (hit.cell !== undefined ||
       /SM JGothic|SM JMyungJo|Latin Modern Math/.test(hit.target.getAttribute('font-family') ?? ''))
@@ -481,6 +484,7 @@ export function InlineText({
         />
       </div>
       <LabelToolbar
+        typography={doc.typography}
         {...{ host, field, value, math, print, format, put, finish, symbols, toggle, align, changeAlign }}
       />
       <div

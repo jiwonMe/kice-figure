@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "page": {"width": 343, "height": 383},
   "description": "2026-SEP-segyeji-Q15-F01 · 네 국가의 1960~1965년과 2015~2020년 자연 증가율을 비교한다. 눈금에서 읽은 두 시점 값을 연결했다.",
   "data": [

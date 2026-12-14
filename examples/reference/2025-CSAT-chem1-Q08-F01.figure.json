@@ -186,10 +186,10 @@
           "y": {"value": 303.1},
           "fontSize": {"value": 23.5},
           "align": {"value": "center"},
-          "font": {"value": "kice:gothic"}
+          "font": {"value": "kice:gothic-native"}
         }
       }
     }
   ],
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"}
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"}
 }

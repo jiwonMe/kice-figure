@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "config": {"axis": {"domainWidth": 1.15}},
   "page": {"width": 444, "height": 195},
   "description": "2024학년도 수능 생명과학Ⅰ 15번. 세포 ㉠·㉡·㉢에서 ⓐ~ⓓ의 세포 1개당 DNA 상대량을 비교한다. 각 세포의 네 자리를 묶음선으로 표시하며 ⓑ는 사선 무늬이다.",

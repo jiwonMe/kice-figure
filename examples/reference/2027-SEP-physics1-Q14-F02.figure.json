@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 453, "height": 327},
   "description": "2027-SEP-physics1-Q14-F02 · A와 C 사이의 거리는 4d에서 2d까지 감소하고 일정하게 유지된 뒤 7t₀에서 3d가 된다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "plot": {"left": 153.04, "right": 383.1, "top": 97.5, "bottom": 232.04},
   "config": {
     "axis": {"domainWidth": 1.1},
@@ -11,7 +11,7 @@
       "number": {"fontSize": 27},
       "math": {"font": "kice:math", "fontSize": 30.5},
       "variable": {"font": "Latin Modern Math", "fontSize": 28},
-      "quantity": {"font": "kice:gothic", "fontSize": 25},
+      "quantity": {"font": "kice:gothic-native", "fontSize": 25},
       "panel": {"font": "kice:serif", "fontSize": 31},
       "projection": {"stroke": "black", "strokeWidth": 0.94, "strokeDash": [4.7, 2.8]},
       "curve": {"stroke": "black", "strokeWidth": 2.5}

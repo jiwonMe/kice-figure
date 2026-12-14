@@ -4,7 +4,7 @@
   "description": "2023학년도 수능 경제 15번. 가격과 수량의 축에서 직선 수요·공급 곡선을 비교한다. 선분은 도판에 표시된 절편을 잇는다.",
   "page": {"width": 490, "height": 355},
   "plot": {"left": 106.2, "right": 347.14, "top": 76.56, "bottom": 318.02},
-  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "kice:math"},
   "data": [
     {
       "name": "market",

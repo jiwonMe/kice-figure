@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 519, "height": 303},
   "description": "2025-SEP-physics2-Q05-F02 · 운동 에너지는 짝수 배의 t₀에서 0, 홀수 배의 t₀에서 E₀가 된다. 오른쪽 끝 시각은 원본에서 읽었다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "data": [
     {
       "name": "trace",

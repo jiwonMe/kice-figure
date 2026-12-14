@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 456, "height": 402},
   "description": "2025-CSAT-chem1-Q15-F02 · X·Y·Z의 이온 반지름을 이온 전하의 절댓값으로 나눈 값. 원본에 수치가 생략된 높이는 가장 높은 막대를 1로 놓고 상대값으로 판독했다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "data": [
     {
       "name": "measurements",

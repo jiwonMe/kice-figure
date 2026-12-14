@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 345, "height": 156},
   "description": "2023-SEP-physics1-Q17-F02 · 전압은 시각 0과 t, 2t에서 0이며 t의 앞뒤에서 부호가 바뀐다. 눈금 없는 진폭은 1로 놓았다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "data": [
     {
       "name": "trace",

@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "description": "2026학년도 6월 지구과학Ⅱ 7번. 모스 굳기와 O·Si 원자 수의 비. A와 B는 굳기 구간이며 C는 한 점이다.",
   "page": {"width": 639, "height": 288},
   "plot": {"left": 146.8, "right": 616.1, "top": 34.05, "bottom": 221.5},

@@ -3,13 +3,13 @@
   "figureVersion": 1,
   "page": {"width": 297, "height": 270},
   "description": "2025학년도 9월 물리학Ⅰ 2번. 속도가 0초의 8 m/s에서 4초의 0 m/s까지 일정하게 줄고, 점선이 2초의 4 m/s를 가리킨다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "plot": {"left": 83.86, "right": 178.02, "top": 86.24, "bottom": 227.79},
   "config": {
     "axis": {"domainWidth": 1.3},
     "style": {
       "numbers": {"fontSize": 27},
-      "quantity": {"fontSize": 23, "font": "kice:gothic"},
+      "quantity": {"fontSize": 23, "font": "kice:gothic-native"},
       "unit": {"font": "SM JMyungJo Std", "fontSize": 24},
       "guides": {"stroke": "black", "strokeWidth": 1.05, "strokeDash": [4.5, 3]}
     }

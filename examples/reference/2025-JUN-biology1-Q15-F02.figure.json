@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 366, "height": 294},
   "description": "2025-JUN-biology1-Q15-F02. 생명과학Ⅰ. 자극 이후 시간(ms)에 따른 막전위(mV). 원도의 눈금과 점선 교차값을 기준으로 읽은 근삿값을 단조 보간했다. 세로축의 표시되지 않은 하한은 인쇄 눈금 간격에서 추정했다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "plot": {"left": 119.8, "right": 307.1, "top": 34, "bottom": 192.2},
   "config": {
     "axis": {"domainWidth": 1.2},

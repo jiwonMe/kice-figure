@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "description": "2026학년도 9월 동아시아사 6번. 여섯 사건 사이에 (가)~(마)의 다섯 후보 구간을 둔 연표다.",
   "page": {"width": 782, "height": 115},
   "plot": {"left": 8, "right": 772, "top": 7.5, "bottom": 55.5},

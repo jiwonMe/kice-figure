@@ -3,14 +3,14 @@
   "figureVersion": 1,
   "page": {"width": 396, "height": 294},
   "description": "2026-CSAT-physics1-Q16-F01 · 상태 A→B→C→D→A의 순환. 원본 축에 수치가 없어 두 절대 온도와 두 부피는 도판 내 상대 좌표로 나타냈다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "plot": {"left": 62.08, "right": 287.02, "top": 81.64, "bottom": 249.75},
   "config": {
     "axis": {"domainWidth": 1.2},
     "style": {
       "number": {"fontSize": 27},
       "variable": {"font": "Latin Modern Math", "fontSize": 27.5},
-      "quantity": {"font": "kice:gothic", "fontSize": 22},
+      "quantity": {"font": "kice:gothic-native", "fontSize": 22},
       "projection": {"stroke": "black", "strokeWidth": 0.77, "strokeDash": [4.7, 2.8]},
       "curve": {"stroke": "black", "strokeWidth": 2.15}
     }

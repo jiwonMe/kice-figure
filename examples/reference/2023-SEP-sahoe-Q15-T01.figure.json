@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "description": "2023-SEP-sahoe-Q15-T01. A 지역, B 지역, 전체 지역의 (가)와 (나) 수급자 및 중복 수급자 비율. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
   "page": {"width": 735, "height": 210},
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:serif", "metrics": "print"}},
   "marks": [
     {
       "type": "table",

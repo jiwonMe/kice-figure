@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "description": "2026-JUN-kyungje-Q14-T01. 갑국의 A·B 기업과 을국의 C 기업이 기록한 판매 수입, 임금, 이윤. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
   "page": {"width": 735, "height": 222},
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:serif", "metrics": "print"}},
   "marks": [
     {
       "type": "table",

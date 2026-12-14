@@ -4,7 +4,7 @@
   "description": "2025학년도 수능 경제 7번. 실측 눈금과 각 점에서 내린 보조선을 표시한다.",
   "page": {"width": 593, "height": 218},
   "plot": {"left": 162, "right": 373.417, "top": 50.5, "bottom": 181},
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:math", "metrics": "print"}},
   "config": {
     "style": {"kice:projection": {"stroke": "#222", "strokeWidth": 0.88, "strokeDash": [3.9, 2.6]}},
     "axis": {"domainWidth": 1.05}

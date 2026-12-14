@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 441, "height": 408},
   "description": "2024-SEP-chem2-Q12-F01 · H₂O(g)·H(g)·O(g)의 생성 엔탈피. 원본에 수치가 생략된 높이는 가장 높은 막대를 1로 놓고 상대값으로 판독했다. 원본의 보조선은 각 막대의 끝에서 값 축까지 이어진다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "data": [
     {
       "name": "measurements",

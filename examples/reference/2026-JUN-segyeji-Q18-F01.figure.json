@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "page": {"width": 457, "height": 315},
   "description": "2026학년도 6월 세계지리 18번. 두 시기의 (가)·(나)·(다) 연평균 도시 인구 증가율(%). 원본에 개별 수치가 없어 막대 끝을 축에 투영해 근삿값을 읽었다.",
   "plot": {"left": 50.75, "top": 39.45, "right": 448.8, "bottom": 279.95},

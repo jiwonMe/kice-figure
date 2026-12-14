@@ -27,6 +27,7 @@ import type { PanelMemory } from './panel-memory'
 import { TrajectoryControls } from './physics/mechanics/TrajectoryControls'
 import type { TrajectoryMark } from '../src/physics/mechanics/trajectory-types'
 import { ArtboardOptions, type FitPage } from './canvas/Artboard'
+import { PageTypography } from './print/PageTypography'
 import { printPage } from '../src/workspace/artboard'
 import { NumberLineControls } from './charts/NumberLineControls'
 import type { NumberLineMark } from '../src/charts/number-line-types'
@@ -1051,6 +1052,7 @@ function Controls({
           {field(['background'], '#fefefe')}
           {printPage(doc) && <ArtboardOptions doc={doc} update={update} fit={fitPage} />}
         </Section>
+        {(doc.page || doc.typography) && <PageTypography typography={doc.typography} update={update} />}
         {m.plot && <Section name="그래프 영역">{fields(m.plot, [], ['plot'])}</Section>}
         {m.scales && field(['scales'], undefined, '척도')}
       </>

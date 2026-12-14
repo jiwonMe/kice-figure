@@ -3,14 +3,14 @@
   "figureVersion": 1,
   "page": {"width": 354, "height": 159},
   "description": "2023-JUN-physics1-Q10-F06 · 주기 3초의 변위 선택지. 세로축 값이 인쇄되지 않아 진폭을 1로 두었고 마지막 시각을 그림에서 읽었다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "plot": {"left": 61.5, "right": 255.8, "top": 37.8, "bottom": 87.17},
   "config": {
     "axis": {"domainWidth": 1.04},
     "style": {
       "number": {"fontSize": 27.5},
       "variable": {"font": "Latin Modern Math", "fontSize": 27},
-      "quantity": {"font": "kice:gothic", "fontSize": 23},
+      "quantity": {"font": "kice:gothic-native", "fontSize": 23},
       "unit": {"font": "SM JMyungJo Std", "fontSize": 26},
       "curve": {"stroke": "black", "strokeWidth": 2.7}
     }

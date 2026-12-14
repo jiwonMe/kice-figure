@@ -1,9 +1,10 @@
 import { LabelAlignment, type Alignment } from './LabelAlignment'
 import { createPortal } from 'react-dom'
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import { useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { Check, Italic, Subscript, Superscript, X } from 'lucide-react'
 import type { LabelStyle } from '../../src/print/label-format'
-import { draw, drawingElement } from '../render'
+import type { TypographyPreset } from '../../src/types'
+import { PrintSample } from './PrintSample'
 
 const rows = [
   ['그리스 문자', 'α β γ δ ε θ λ μ ν ρ σ τ φ ω'],
@@ -12,55 +13,11 @@ const rows = [
   ['화살표', '← → ↔ ↑ ↓ ⇒ ⇌ ⟶'],
   ['도판 표기', '㉠ ㉡ ㉢ ㉣ ㉤ Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ ⓐ ⓑ ⓒ'],
 ]
-function Typeset({ value, math }: { value: string; math: boolean }) {
-  const holder = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    let disposed = false
-    // Render only the edited line. Debounce keystrokes and never mutate the
-    // original figure or its undo history to show the formatted result.
-    const timer = setTimeout(async () => {
-      const text = value.split('\n')[0]
-      if (!text || text.length > 240) return
-      const w = 260,
-        h = math ? 55 : 36
-      try {
-        const result = await draw({
-          figureVersion: 1,
-          page: { width: w, height: h },
-          marks: [
-            math
-              ? { type: 'drawingGuide', x: w / 2, y: h / 2, fontSize: 20, formula: { text } }
-              : {
-                  type: 'text',
-                  encode: {
-                    update: {
-                      x: { value: w / 2 },
-                      y: { value: h / 2 },
-                      text: { value: text },
-                      fontSize: { value: 20 },
-                      align: { value: 'center' },
-                      baseline: { value: 'middle' },
-                    },
-                  },
-                },
-          ],
-        })
-        if (!disposed && holder.current) holder.current.replaceChildren(drawingElement(result.svg, new Set()))
-      } catch {
-        if (!disposed) holder.current?.replaceChildren()
-      }
-    }, 60)
-    return () => {
-      disposed = true
-      clearTimeout(timer)
-    }
-  }, [value, math])
-  return <div ref={holder} className="math-sample" aria-label="수식 미리보기" style={{ height: math ? 55 : 36 }} />
-}
 type Props = {
   host: HTMLElement
   field: RefObject<HTMLTextAreaElement | null>
   value: string
+  typography?: TypographyPreset
   print: boolean
   math: boolean
   format: (k: LabelStyle) => void
@@ -76,6 +33,7 @@ export function LabelToolbar({
   host,
   field,
   value,
+  typography,
   print,
   math,
   format,
@@ -136,7 +94,7 @@ export function LabelToolbar({
           ))}
         </div>
       )}
-      {showSample && !symbols && <Typeset value={value} math={math} />}
+      {showSample && !symbols && <PrintSample value={value} math={math} typography={typography} />}
       <div className="format-actions">
         {align && (
           <>

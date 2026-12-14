@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 445, "height": 323},
   "description": "2026학년도 6월 세계지리 14번. 노년 부양비와 총부양비의 관계. 좌표는 원본 눈금에서 읽은 근삿값이다.",
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:serif", "metrics": "print"}},
   "plot": {"left": 68.96, "right": 425.11, "top": 18.07, "bottom": 246.08},
   "data": [
     {

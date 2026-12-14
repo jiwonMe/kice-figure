@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 351, "height": 294},
   "description": "2026-JUN-physics1-Q12-F02 · x₁과 x₂ 부근 소리 세기의 극솟값과 극댓값. 가로축은 원본의 두 눈금 간격, 세로축은 첫 높이로 정규화한 근삿값이다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "data": [
     {
       "name": "trace",

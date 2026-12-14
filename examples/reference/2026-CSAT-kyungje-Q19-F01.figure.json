@@ -4,7 +4,7 @@
   "description": "2026학년도 수능 경제 19번. 가격과 수량의 관계를 표시한다. 수요·공급선은 인쇄된 양 끝의 값을 연결한다.",
   "page": {"width": 510, "height": 352},
   "plot": {"left": 106.7, "right": 375.5, "top": 47.55, "bottom": 316.4},
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:math", "metrics": "print"}},
   "data": [
     {
       "name": "market",

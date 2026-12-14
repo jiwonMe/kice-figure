@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "config": {"axis": {"domainWidth": 1.3}},
   "page": {"width": 414, "height": 297},
-  "typography": {"preset": "kice-print", "subscript": {"size": 0.64, "dropEm": 0.20}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "subscript": {"size": 0.64, "dropEm": 0.20}},
   "description": "2027학년도 6월 모의평가 화학Ⅰ 7번. 세 물질을 구성하는 원소의 전기 음성도 차를 비교한다. relativeHeight는 원본에 표시된 막대 높이의 비율이다.",
   "background": "white",
   "data": [

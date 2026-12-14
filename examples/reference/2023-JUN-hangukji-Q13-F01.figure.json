@@ -82,7 +82,7 @@
       "orient": "left",
       "values": "domain",
       "parts": {
-        "labels": {"gap": 5.5, "encode": {"fontSize": {"value": 23.25}, "dy": {"value": 0.5}}},
+        "labels": {"gap": 5.5, "encode": {"fontSize": {"value": 23.25}, "dx": {"value": -0.25}, "dy": {"value": 0.75}}},
         "dividers": {"size": 7, "encode": {"strokeWidth": {"value": 0.75}}}
       }
     },

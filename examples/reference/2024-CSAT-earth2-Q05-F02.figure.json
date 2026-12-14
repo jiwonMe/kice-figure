@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "description": "2024학년도 수능 지구과학Ⅱ 5번. 방출 열량 비교. 세로축의 눈금에서 값을 읽었다.",
   "page": {"width": 426, "height": 516},
   "plot": {"left": 194.5, "right": 413.5, "top": 23, "bottom": 463},

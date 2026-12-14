@@ -132,6 +132,25 @@ test("gothicFont selects the document's Hangul face without changing math, numbe
   assert.throws(() => compileFigure({figureVersion: 1, typography: {preset: "kice-print", gothicFont: " "}}), TypeError);
 });
 
+test("native-width text follows the document face without altering regular labels or exposing Vega markers", async () => {
+  const spec = compileFigure({figureVersion: 1, page: {width: 400, height: 100},
+    typography: {preset: "kice-print", gothicFont: "AppleGothic", numberFont: "Georgia"},
+    marks: [textMark("축 12", {font: {value: "kice:gothic-native"}}), textMark("축 12"),
+      {type: "group", marks: [textMark("열 1\n열 2", {font: {value: "kice:gothic-native"}, lineBreak: {value: "\n"}})]},
+      textMark("23")]});
+  const svg = await renderSVG(JSON.parse(JSON.stringify(spec)));
+  assert.doesNotMatch(svg, /KICE Figure Gothic|kice:gothic-native/);
+  const [native, regular, row1, row2, digits] = elements(documentOf(svg), "text");
+  for (const label of [native, row1, row2]) {
+    assert.match(attribute(label, "font-family"), /^AppleGothic, SM JGothic10 Std,/);
+    assert.doesNotMatch(label.getAttribute("transform") ?? "", /scale/);
+    assert.equal(elements(label, "tspan").length, 0);
+  }
+  assert.equal(native.textContent, "축 12");
+  assert.match(attribute(regular, "transform"), /scale\(0\.92,1\)/);
+  assert.equal(attribute(digits, "font-family"), "Georgia");
+});
+
 test("Gothic Hangul, serif identifiers and math numerals use their own runs in SVG", async () => {
   const spec = configureTypography({width: 140, height: 50,
     marks: [textMark("(가) 농도 34.8% ㉠Ⅰ"), textMark("㉠"),

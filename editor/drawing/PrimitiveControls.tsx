@@ -235,10 +235,11 @@ export function PrimitiveControls({
             label="글꼴"
             value={face}
             options={[
-              ...(!['kice:gothic', 'kice:serif', 'kice:math'].includes(face)
+              ...(!['kice:gothic', 'kice:gothic-native', 'kice:serif', 'kice:math'].includes(face)
                 ? [[face, face] as [string, string]]
                 : []),
               ['kice:gothic', '고딕'],
+              ['kice:gothic-native', '고딕 · 원폭'],
               ['kice:serif', '명조'],
               ['kice:math', '수식'],
             ]}
@@ -269,7 +270,11 @@ export function PrimitiveControls({
             change={(s) => set('baseline', s)}
           />
           {paint('fill', '글자 색상', '#222222')}
-          <p className="science-help">글자를 더블클릭해 기호와 첨자를 넣을 수 있습니다.</p>
+          <p className="science-help">
+            {face === 'kice:gothic-native'
+              ? '원폭은 입력한 글자를 그대로 표시합니다. 첨자를 넣으려면 고딕을 선택하세요.'
+              : '글자를 더블클릭해 기호와 첨자를 넣을 수 있습니다.'}
+          </p>
         </Section>
       )}
       {(box || symbol) && (

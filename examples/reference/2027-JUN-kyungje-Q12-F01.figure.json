@@ -4,7 +4,7 @@
   "description": "2027학년도 6월 경제 12번. 가격과 수량의 관계를 표시한다. 수요·공급선은 인쇄된 양 끝의 값을 연결한다.",
   "page": {"width": 510, "height": 388},
   "plot": {"left": 110.45, "right": 356.4, "top": 66.7, "bottom": 348.52},
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:math", "metrics": "print"}},
   "data": [
     {
       "name": "market",

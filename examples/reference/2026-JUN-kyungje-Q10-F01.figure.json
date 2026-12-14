@@ -4,7 +4,7 @@
   "description": "2026학년도 6월 경제 10번. 가격과 수량의 축에서 직선 수요·공급 곡선을 비교한다. 선분은 도판에 표시된 절편을 잇는다.",
   "page": {"width": 515, "height": 365},
   "plot": {"left": 110.07, "right": 378.42, "top": 57.61, "bottom": 325.68},
-  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "kice:math"},
   "data": [
     {
       "name": "market",

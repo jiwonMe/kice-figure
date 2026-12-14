@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "description": "2024학년도 9월 지구과학Ⅰ 17번. X~Y 사이의 연령 변화 선택지. 각 구간의 가로 길이와 연령을 눈금 없는 그림에 대한 비율로 나타냈다.",
   "page": {"width": 285, "height": 273},
   "plot": {"left": 40.7, "right": 267, "top": 44.8, "bottom": 264},

@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 735, "height": 232},
   "description": "2023학년도 9월 사회·문화 18번. 세 국가의 A·B·C 구성비와 작은 부채꼴의 외부 표기.",
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:serif", "metrics": "print"}},
   "signals": [
     {"name": "pieY", "value": 132.48},
     {"name": "pieRadius", "value": 86.93},

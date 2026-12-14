@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 351, "height": 300},
   "description": "2023-SEP-physics1-Q10-F02 · 변위와 시간의 한 주기를 나타낸다. 숫자 눈금이 없어 진폭과 주기를 각각 1로 정규화했다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "data": [
     {
       "name": "trace",

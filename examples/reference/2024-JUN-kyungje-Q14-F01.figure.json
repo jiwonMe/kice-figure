@@ -4,7 +4,7 @@
   "description": "2024학년도 6월 경제 14번. 기호로 표시한 지점의 상대 위치를 옮겼다. 숫자 눈금은 인쇄되어 있지 않다.",
   "page": {"width": 330, "height": 280},
   "plot": {"left": 52, "right": 213.295, "top": 87.93, "bottom": 241.83},
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:math", "metrics": "print"}},
   "config": {
     "style": {"kice:projection": {"stroke": "#222", "strokeWidth": 0.88, "strokeDash": [3.9, 2.6]}},
     "axis": {"domainWidth": 1.05}

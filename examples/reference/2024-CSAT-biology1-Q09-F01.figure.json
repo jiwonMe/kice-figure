@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "page": {"width": 363, "height": 216},
   "description": "2024학년도 수능 생명과학Ⅰ 9번. ⓐ의 변화량과 갈증 정도. 직선의 끝과 p₁의 위치는 그림의 눈금에서 읽은 근삿값이다.",
   "plot": {"left": 95.88, "right": 255.11, "top": 23.9, "bottom": 139.77},

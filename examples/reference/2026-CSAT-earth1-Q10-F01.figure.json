@@ -4,7 +4,7 @@
   "description": "2026학년도 수능 지구과학Ⅰ 10번. A와 B의 평균 나이와 평균 광도를 비교한다. 나이는 50·100 눈금에서 읽은 근삿값이고, 눈금이 없는 광도는 상대 위치다.",
   "page": {"width": 363, "height": 279},
   "plot": {"left": 125.85, "right": 352.55, "top": 9.07, "bottom": 236.77},
-  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "kice:math"},
   "data": [
     {
       "name": "samples",

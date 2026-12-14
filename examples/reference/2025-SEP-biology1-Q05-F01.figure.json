@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "page": {"width": 264, "height": 165},
   "description": "2025학년도 9월 생명과학Ⅰ 5번. 두 패널에 ㉠과 ㉡의 개체 수를 비교해 표시한다. 눈금값이 없어 가장 높은 막대를 1로 놓고 인쇄 길이로 상대 높이를 읽었다. 오른쪽 ㉡에는 막대가 표시되지 않는다.",
   "data": [

@@ -4,7 +4,7 @@
   "description": "2025학년도 수능 경제 15번. 가격과 수량의 관계를 표시한다. 수요·공급선은 인쇄된 양 끝의 값을 연결한다.",
   "page": {"width": 510, "height": 360},
   "plot": {"left": 106.94, "right": 375.62, "top": 55.2, "bottom": 324.2},
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:math", "metrics": "print"}},
   "data": [
     {
       "name": "market",

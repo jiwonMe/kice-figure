@@ -3,14 +3,14 @@
   "figureVersion": 1,
   "page": {"width": 414, "height": 294},
   "description": "2026-SEP-physics1-Q16-F02 · 변위는 0초부터 감소해 2초마다 반복된다. 세로축 값이 없어 진폭을 1로 두었고 마지막 시각은 그림에서 읽었다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "plot": {"left": 80.65, "right": 332.8, "top": 48.95, "bottom": 105.98},
   "config": {
     "axis": {"domainWidth": 1.2},
     "style": {
       "number": {"fontSize": 28},
       "variable": {"font": "Latin Modern Math", "fontSize": 27},
-      "quantity": {"font": "kice:gothic", "fontSize": 22.5},
+      "quantity": {"font": "kice:gothic-native", "fontSize": 22.5},
       "unit": {"font": "SM JMyungJo Std", "fontSize": 23.5},
       "panel": {"font": "kice:serif", "fontSize": 31},
       "curve": {"stroke": "black", "strokeWidth": 2.9}

@@ -46,5 +46,5 @@
       }
     }
   ],
-  "typography": {"preset": "kice-print", "numberFont": "Times New Roman"}
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Times New Roman"}
 }

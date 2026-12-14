@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "page": {"width": 665, "height": 328},
   "description": "2026학년도 수능 세계지리 9번. 중·남부 아메리카와 아프리카에서 광물별 생산량 상위 세 국가가 세계 생산량에서 차지하는 비율. 인쇄되지 않은 비율은 5% 눈금과 구간 경계에서 읽은 근삿값이다.",
   "plot": {"left": 112.48, "right": 603.9, "bottom": 219.85, "top": 36.5},
@@ -137,7 +137,7 @@
           "text": {"field": "country"},
           "fontSize": {"signal": "datum.leader === 'left' ? 23.5 : 19.5"},
           "align": {"signal": "datum.direction === 1 ? 'left' : 'right'"},
-          "font": [{"test": "datum.leader === 'left'", "value": "SM JMyungJo Std, SM중명조 Std, serif"}, {"value": "kice:gothic"}]
+          "font": [{"test": "datum.leader === 'left'", "value": "SM JMyungJo Std, SM중명조 Std, serif"}, {"value": "kice:gothic-native"}]
         }
       }
     },
@@ -186,7 +186,7 @@
       "name": "notes",
       "x": 42,
       "y": 267.14,
-      "font": "kice:gothic",
+      "font": "kice:gothic-native",
       "fontSize": 16.9,
       "lineHeight": 24.13,
       "marker": {"gap": 10, "fontSize": 27.5, "dy": 7.65},

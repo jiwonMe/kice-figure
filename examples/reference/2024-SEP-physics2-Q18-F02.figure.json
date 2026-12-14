@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 378, "height": 369},
   "description": "2024-SEP-physics2-Q18-F02 · 전류는 T/4까지 3I₀, T/2까지 −I₀이며 이어서 0이 된다. 축의 시간을 주기 T의 비율로 표시했다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "plot": {"left": 154.83, "right": 306.5, "top": 77.5, "bottom": 228.5},
   "config": {
     "axis": {"domainWidth": 1.04},
@@ -11,7 +11,7 @@
       "number": {"fontSize": 27},
       "math": {"font": "kice:math", "fontSize": 30.5},
       "variable": {"font": "Latin Modern Math", "fontSize": 27.5},
-      "quantity": {"font": "kice:gothic", "fontSize": 23},
+      "quantity": {"font": "kice:gothic-native", "fontSize": 23},
       "panel": {"font": "kice:serif", "fontSize": 30.5},
       "projection": {"stroke": "black", "strokeWidth": 0.67, "strokeDash": [4.7, 2.8]},
       "curve": {"stroke": "black", "strokeWidth": 3.65}

@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 357, "height": 267},
   "description": "2027-CSAT-physics1-Q07-F01 · 입자 A·B·C의 물질파 파장과 운동 에너지. 축은 λ₀와 E₀의 배수로 정규화했다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "plot": {"left": 86.81, "right": 243.4, "top": 80, "bottom": 205.81},
   "config": {
     "axis": {"domainWidth": 1.15},
@@ -11,7 +11,7 @@
       "number": {"fontSize": 27},
       "math": {"font": "kice:math", "fontSize": 29.5},
       "variable": {"font": "Latin Modern Math", "fontSize": 28},
-      "quantity": {"font": "kice:gothic", "fontSize": 23},
+      "quantity": {"font": "kice:gothic-native", "fontSize": 23},
       "projection": {"stroke": "black", "strokeWidth": 1.0, "strokeDash": [4.7, 2.8]}
     }
   },

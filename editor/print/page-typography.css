@@ -1,0 +1,19 @@
+.page-font-sample {
+  overflow: hidden;
+  border-radius: 6px;
+  background: #fefefe;
+  user-select: none;
+  pointer-events: none;
+}
+.page-font-sample svg {
+  width: 100%;
+  height: 100%;
+}
+.right .font-name {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font: 12px/1.4 var(--font);
+  background: #383838;
+  outline: 1px solid #0d99ff;
+}

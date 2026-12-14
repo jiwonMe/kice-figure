@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 453, "height": 393},
   "description": "2027학년도 6월 지구과학Ⅱ 5번 (두 번째 도판). 광물별 매장량 비율과 총매장량. 막대 숫자는 인쇄값이며 20%와 80% 사이 생략선의 높이는 원본 눈금 간격에서 읽었다.",
-  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "kice:math"},
   "plot": {"left": 93.2, "right": 440.95, "top": 22.77, "bottom": 312.12},
   "signals": [{"name": "omitted", "value": 50}, {"name": "breakAt", "value": 22.4}],
   "data": [

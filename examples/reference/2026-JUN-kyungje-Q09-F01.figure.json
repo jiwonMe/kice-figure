@@ -81,5 +81,5 @@
       "head": {"width": 10, "length": 13, "shape": "curved"}
     }
   ],
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}}
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:math", "metrics": "print"}}
 }

@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "page": {"width": 321, "height": 291},
   "description": "2026학년도 수능 화학Ⅱ 16번. A의 질량 a, 2a, 3a에 따라 각 수용액의 퍼센트 농도를 x, 2x, 3x로 표시한다.",
   "plot": {"left": 140.33, "top": 12.0, "right": 310.3, "bottom": 222.75},
@@ -102,7 +103,7 @@
           "y": {"value": 277.2},
           "fontSize": {"value": 24.1},
           "align": {"value": "right"},
-          "font": {"value": "kice:gothic"}
+          "font": {"value": "kice:gothic-native"}
         }
       }
     },
@@ -156,7 +157,7 @@
           "text": {"value": "의"},
           "fontSize": {"value": 23.9},
           "align": {"value": "left"},
-          "font": {"value": "kice:gothic"}
+          "font": {"value": "kice:gothic-native"}
         }
       }
     },

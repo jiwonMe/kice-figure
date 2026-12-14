@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 745, "height": 365},
   "description": "2023학년도 9월 세계지리 16번. 세 지역의 산업별 구성비. 2018년 자료.",
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:serif", "metrics": "print"}},
   "signals": [
     {"name": "pieY", "value": 176.35},
     {"name": "pieRadius", "value": 106.4},

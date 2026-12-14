@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "description": "2026-CSAT-segyeji-Q17-T01. 내륙국 여부, 옥수수 수출입량, 수도 해발 고도에 관한 교사의 질문과 학생 다섯 명의 응답.",
   "page": {"width": 777, "height": 293},
   "marks": [

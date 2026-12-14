@@ -3,14 +3,14 @@
   "figureVersion": 1,
   "page": {"width": 429, "height": 336},
   "description": "2026-JUN-physics2-Q03-F02 · y 방향 속도 성분은 원점에서 선형 증가하며 2초에 v₀에 도달한다. 선의 오른쪽 끝은 원본에서 측정했다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "plot": {"left": 132.65, "right": 314.3, "top": 100.1, "bottom": 241.12},
   "config": {
     "axis": {"domainWidth": 1.12},
     "style": {
       "number": {"fontSize": 27.5},
       "math": {"font": "kice:math", "fontSize": 29.5},
-      "quantity": {"font": "kice:gothic", "fontSize": 23},
+      "quantity": {"font": "kice:gothic-native", "fontSize": 23},
       "unit": {"font": "SM JMyungJo Std", "fontSize": 24},
       "panel": {"font": "kice:serif", "fontSize": 31},
       "projection": {"stroke": "black", "strokeWidth": 0.92, "strokeDash": [4.7, 2.8]},

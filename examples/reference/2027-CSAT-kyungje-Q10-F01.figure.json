@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 735, "height": 295},
   "description": "2027학년도 수능 경제 10번. 네 소비자의 최대 지불 용의 금액과 네 생산자의 최소 요구 금액을 원 단위로 비교한다. 소비자 막대의 미세한 점무늬는 점의 평균 밀도를 기준으로 재현했다.",
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:serif", "metrics": "print"}},
   "data": [
     {
       "name": "quotes",
@@ -146,7 +146,7 @@
               "y": {"value": 29.5},
               "fontSize": {"value": 21.5},
               "align": {"value": "center"},
-              "font": {"value": "kice:gothic"}
+              "font": {"value": "kice:gothic-native"}
             }
           }
         },

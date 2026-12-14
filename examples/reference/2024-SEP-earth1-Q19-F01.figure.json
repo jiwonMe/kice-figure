@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "description": "2024학년도 9월 지구과학Ⅰ 19번. 은하 A를 기준으로 한 거리와 후퇴 속도. A와 B의 좌표는 각 축에서 각각 1과 3이다.",
   "page": {"width": 405, "height": 357},
   "plot": {"left": 112, "right": 393, "top": 10, "bottom": 286.25},

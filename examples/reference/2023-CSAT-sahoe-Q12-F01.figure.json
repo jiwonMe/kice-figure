@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 332, "height": 230},
   "description": "2023학년도 수능 사회·문화 12번. A·B·C의 비율. B의 막대에는 점무늬를 사용한다.",
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:serif", "metrics": "print"}},
   "plot": {"left": 70.35, "right": 276.86, "top": 50.65, "bottom": 220.6},
   "data": [
     {

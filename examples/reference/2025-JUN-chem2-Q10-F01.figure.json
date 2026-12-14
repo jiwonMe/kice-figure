@@ -198,5 +198,5 @@
       "shape": "curved"
     }
   ],
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"}
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"}
 }

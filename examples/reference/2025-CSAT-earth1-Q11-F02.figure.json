@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "description": "2025학년도 수능 지구과학Ⅰ 11번. 거리와 연령, 네 지점의 상대 위치. ㉠·㉡의 지시선은 같은 점에서 만난다. 숫자 눈금 사이의 관측값은 근사값이다.",
   "page": {"width": 402, "height": 252},
   "plot": {"left": 149.8, "right": 391, "top": 12.5, "bottom": 186.75},

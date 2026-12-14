@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 414, "height": 243},
   "description": "2023-CSAT-physics1-Q08-F02 · 변위가 시간에 따라 주기 2초로 진동한다. 세로 눈금이 없어 진폭을 1로 두었다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "signals": [{"name": "period", "value": 2}],
   "data": [
     {

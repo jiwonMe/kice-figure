@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "page": {"width": 663, "height": 273},
   "description": "2023학년도 수능 경제 19번 <자료 1>. 두 기간의 균형 거래량(막대)과 균형 환율(점선)을 나타낸다. 두 세로축에는 0만 적혀 있어 volumeHeight와 rateHeight는 원본 도판에서 읽은 상대 높이이다.",
   "data": [

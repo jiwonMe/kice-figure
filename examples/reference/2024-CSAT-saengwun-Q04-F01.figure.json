@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "description": "2024학년도 수능 생활과 윤리 4번. 대전제와 소전제를 결합해 결론을 도출하는 구조다. 빈 소전제를 ㉠으로 표시한다.",
   "page": {"width": 665, "height": 183},
   "marks": [

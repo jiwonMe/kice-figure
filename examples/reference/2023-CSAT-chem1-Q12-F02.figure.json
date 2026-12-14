@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "page": {"width": 405, "height": 360},
   "description": "2023학년도 수능 화학Ⅰ 12번. 눈금이 생략된 원자 반지름. X를 1로 놓고 막대 높이에서 상대값을 추정했다.",
   "plot": {"left": 142.55, "right": 395.8, "top": 10.4, "bottom": 268.95},

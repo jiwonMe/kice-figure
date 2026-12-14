@@ -4,7 +4,7 @@
   "description": "2026학년도 9월 경제 10번. 가격과 수량의 관계를 표시한다. 수요·공급선은 인쇄된 양 끝의 값을 연결한다.",
   "page": {"width": 480, "height": 350},
   "plot": {"left": 107.55, "right": 375.92, "top": 44.8, "bottom": 313.5},
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:math", "metrics": "print"}},
   "data": [
     {
       "name": "market",

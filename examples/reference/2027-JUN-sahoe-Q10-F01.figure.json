@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 657, "height": 335},
   "description": "2027학년도 6월 사회·문화 10번. 부모 세대와 자녀 세대의 A·B·C 값을 비교한다. B는 사선으로 구분한다.",
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:serif", "metrics": "print"}},
   "plot": {"left": 9.75, "right": 648.4, "top": 33.65, "bottom": 300.58},
   "data": [
     {

@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 552, "height": 261},
   "description": "2025학년도 6월 지구과학Ⅱ 9번 (세 번째 도판). 0~16분의 온도를 A와 B의 채운 원·빈 원으로 구분한다. 온도는 인쇄된 점의 중심을 세로축에서 읽은 근삿값이다.",
-  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "kice:math"},
   "plot": {"left": 108.1, "right": 458.05, "top": 23.15, "bottom": 189.65},
   "data": [
     {
@@ -107,7 +107,7 @@
       "type": "verticalText",
       "name": "temperatureTitle",
       "text": "온도",
-      "font": "kice:gothic",
+      "font": "kice:gothic-native",
       "x": 38.45,
       "y": 88.15,
       "fontSize": 23.5,

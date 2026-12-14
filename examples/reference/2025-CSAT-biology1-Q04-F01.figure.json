@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "description": "2025학년도 수능 생명과학Ⅰ 4번. 곤충 개체 수 비교. 세로축에 숫자 눈금이 없어 가장 높은 막대를 1로 두고 원본의 높이 비율을 읽었다.",
   "page": {"width": 162, "height": 195},
   "plot": {"left": 40, "right": 152.5, "top": 7.5, "bottom": 157},

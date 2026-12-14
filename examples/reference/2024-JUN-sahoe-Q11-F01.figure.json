@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 727, "height": 227},
   "description": "2024학년도 6월 사회·문화 11번. 조부모·부모·자녀 세대의 A·B·C 비율.",
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:serif", "metrics": "print"}},
   "signals": [{"name": "pieY", "value": 129.96}, {"name": "pieRadius", "value": 86.1}],
   "data": [
     {

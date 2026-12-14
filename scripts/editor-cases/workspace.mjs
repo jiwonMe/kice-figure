@@ -1708,6 +1708,68 @@ export default {
     await wait();
     assert.equal((await mark()).fillOpacity.value, 1);
   },
+  async pageFonts({page, wait, pick, shot, json}) {
+    const sample = page.getByLabel("도판 글꼴 미리보기");
+    const family = (el) => el.getAttribute("font-family");
+    await sample.locator("text").last().waitFor();
+    assert.equal(await page.locator(".drawing [data-layer]").count(), 0);
+    await pick("한글 고딕", "Pretendard Variable");
+    await pick("숫자", "kice:serif");
+    await pick("숫자 장평", "print");
+    const labels = sample.locator("text");
+    assert.match(await family(labels.nth(0)), /^Pretendard Variable,/);
+    assert.match(await family(labels.nth(1)), /^SM JMyungJo Std,/);
+    assert.match(await labels.nth(1).getAttribute("transform"), /scale\(0\.92,1\)/);
+    assert.match(await family(labels.nth(2)), /^SM JMyungJo Std,/);
+    const doc = await json();
+    assert.deepEqual(doc.typography, {
+      preset: "kice-print",
+      gothicFont: "Pretendard Variable",
+      numberFont: {font: "kice:serif", metrics: "print"},
+    });
+    await shot("page-fonts");
+    await pick("한글 고딕", "custom");
+    const input = page.getByLabel("한글 고딕 글꼴 이름");
+    await input.fill("새 글꼴");
+    await input.press("Escape");
+    assert.deepEqual((await json()).typography, doc.typography);
+    await pick("한글 고딕", "custom");
+    await input.fill("My Local Gothic");
+    await input.press("Enter");
+    await wait(250);
+    assert.match(await family(labels.nth(0)), /^My Local Gothic,/);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.deepEqual((await json()).typography, doc.typography);
+    await pick("숫자 장평", "native");
+    assert.doesNotMatch(await labels.nth(1).getAttribute("transform"), /scale/);
+    await page.locator(".right").click({position: {x: 14, y: 8}});
+    const b = await page.locator(".board").boundingBox();
+    await page.keyboard.press("t");
+    await page.mouse.click(b.x + 112, b.y + 105);
+    const edit = page.getByRole("textbox", {name: "라벨 편집"});
+    await edit.fill("변위");
+    await edit.press("Enter");
+    await wait(250);
+    const label = page.locator(".drawing text").first();
+    assert.match(await family(label), /^Pretendard Variable,/);
+    const width = (await label.boundingBox()).width;
+    await pick("글꼴", "kice:gothic-native");
+    assert.match(await family(label), /^Pretendard Variable,/);
+    assert.doesNotMatch(await label.getAttribute("transform"), /scale/);
+    assert((await label.boundingBox()).width > width * 1.065);
+    const rect = await label.boundingBox();
+    await page.mouse.dblclick(rect.x + rect.width / 2, rect.y + rect.height / 2);
+    await edit.fill("시간 간격");
+    assert.equal(await page.locator(".text-tools").getByRole("button", {name: "아래 첨자"}).count(), 0);
+    await edit.press("Enter");
+    await wait(230);
+    const after = await json();
+    assert.equal(after.marks[0].encode.update.font.value, "kice:gothic-native");
+    assert.equal(after.marks[0].encode.update.text.value, "시간 간격");
+    assert.equal(after.typography.numberFont, "kice:serif");
+    await shot("label-native");
+  },
   async typeset({page, shot, json, wait}) {
     const edit = page.getByRole("textbox", {name: "라벨 편집"});
     const tool = (name) => page.locator(".text-tools").getByRole("button", {name, exact: true});

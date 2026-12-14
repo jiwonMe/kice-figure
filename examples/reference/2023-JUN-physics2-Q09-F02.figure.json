@@ -3,13 +3,13 @@
   "figureVersion": 1,
   "page": {"width": 408, "height": 324},
   "description": "2023-JUN-physics2-Q09-F02 · 속도–시간 그래프. 3~5초에는 3 m/s가 유지된다. 마지막 시각과 속도는 인쇄 그림에서 읽은 근사값이다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "plot": {"left": 110.17, "right": 292, "top": 89.22, "bottom": 227.83},
   "config": {
     "axis": {"domainWidth": 1.02},
     "style": {
       "number": {"fontSize": 27.5},
-      "quantity": {"font": "kice:gothic", "fontSize": 23},
+      "quantity": {"font": "kice:gothic-native", "fontSize": 23},
       "unit": {"font": "SM JMyungJo Std", "fontSize": 24.5},
       "panel": {"font": "kice:serif", "fontSize": 30.5},
       "projection": {"stroke": "black", "strokeWidth": 0.67, "strokeDash": [4.7, 2.8]},

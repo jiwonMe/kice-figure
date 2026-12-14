@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "page": {"width": 339, "height": 267},
   "description": "2024학년도 9월 생명과학Ⅰ 3번. DNA 상대량은 2에서 4로 증가하고 다시 2로 떨어진다. Ⅰ·Ⅱ는 원본에 표시된 두 기간이다. 가로축은 단위가 없어 각 경계의 도판상 위치를 0~1로 정규화했다.",
   "plot": {"left": 60.95, "right": 316, "top": 60.92, "bottom": 223.8},

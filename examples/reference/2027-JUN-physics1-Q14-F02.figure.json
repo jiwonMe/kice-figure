@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 354, "height": 276},
   "description": "2027-JUN-physics1-Q14-F02 · A의 속도는 3t₀ 직전까지 v이고 이후에는 −v/3이다. 원본의 비선형 세로 간격을 보존해 두 속도와 0에 각각 대응시켰다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math", "subscript": {"size": 0.64, "dropEm": 0.23}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math", "subscript": {"size": 0.64, "dropEm": 0.23}},
   "plot": {"left": 131.61, "right": 275.6, "top": 50.47, "bottom": 144.58},
   "config": {
     "axis": {"domainWidth": 1.1},
@@ -11,7 +11,7 @@
       "number": {"fontSize": 27},
       "math": {"font": "kice:math", "fontSize": 30},
       "variable": {"font": "Latin Modern Math", "fontSize": 27},
-      "quantity": {"font": "kice:gothic", "fontSize": 24},
+      "quantity": {"font": "kice:gothic-native", "fontSize": 24},
       "panel": {"font": "kice:serif", "fontSize": 30.5},
       "projection": {"stroke": "black", "strokeWidth": 0.83, "strokeDash": [4.7, 2.8]},
       "curve": {"stroke": "black", "strokeWidth": 2.6}

@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 384, "height": 276},
   "description": "2023-JUN-physics1-Q08-F02 · 속력 v₀에서 출발한 A·B·C가 각각 t₀, 2t₀, 3t₀에 정지한다.",
-  "typography": {"preset": "kice-print", "numberFont": "Latin Modern Math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "Latin Modern Math"},
   "plot": {"left": 128.75, "right": 295.08, "top": 57.1, "bottom": 180.75},
   "config": {
     "axis": {"domainWidth": 1.27},
@@ -11,7 +11,7 @@
       "number": {"fontSize": 27},
       "math": {"font": "kice:math", "fontSize": 28.5},
       "variable": {"font": "Latin Modern Math", "fontSize": 27},
-      "quantity": {"font": "kice:gothic", "fontSize": 24},
+      "quantity": {"font": "kice:gothic-native", "fontSize": 24},
       "panel": {"font": "kice:serif", "fontSize": 30.5},
       "curve": {"stroke": "black", "strokeWidth": 2.6}
     }

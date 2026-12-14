@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "description": "2023학년도 9월 지구과학Ⅰ 6번. 세 별의 표면 온도와 광도. 가로축의 10000·5000·3000 K 사이 인쇄 위치를 등간격으로 정규화했다. 광도는 지수 눈금에서 읽었다.",
   "page": {"width": 402, "height": 306},
   "plot": {"left": 159.8, "right": 388, "top": 16.5, "bottom": 223.5},

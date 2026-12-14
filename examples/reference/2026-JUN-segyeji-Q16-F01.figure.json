@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "page": {"width": 657, "height": 373},
   "description": "2026학년도 6월 세계지리 16번. (가)~(다)의 2021년 품목별 구성비. 수치가 인쇄되지 않은 구간은 원본의 경계 높이에서 읽은 근사 비율이다.",
   "plot": {"left": 46.35, "top": 40.8, "right": 648.25, "bottom": 302.25},

@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "page": {"width": 715, "height": 218},
   "description": "2027학년도 6월 정치와 법 5번. 두 조사에서 1지역 희망, 2지역 희망, 무응답의 비율을 비교한다.",
   "plot": {"left": 142.65, "top": 10.4, "right": 705.3, "bottom": 162.6},

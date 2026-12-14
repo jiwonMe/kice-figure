@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "description": "2025-SEP-kyungje-Q12-T01. A 지역과 B 지역의 경제 활동 참가율과 고용률. 원본의 글꼴과 자간은 인쇄용 서체로 근사했다.",
   "page": {"width": 737, "height": 137},
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:serif", "metrics": "print"}},
   "marks": [
     {
       "type": "table",

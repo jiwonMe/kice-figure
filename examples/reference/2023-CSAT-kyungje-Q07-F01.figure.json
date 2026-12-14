@@ -4,7 +4,7 @@
   "description": "2023학년도 수능 경제 7번. 수요선의 가격 절편과 수량 절편을 연결한다.",
   "page": {"width": 443, "height": 358},
   "plot": {"left": 86.9, "right": 327.82, "top": 77.8, "bottom": 318.95},
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:math", "metrics": "print"}},
   "data": [{"name": "market", "values": [{"quantity": 0, "demand": 100}, {"quantity": 100, "demand": 0}]}],
   "scales": [
     {"name": "quantity", "type": "linear", "domain": {"data": "market", "field": "quantity"}, "range": "plotX"},

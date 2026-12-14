@@ -4,7 +4,7 @@
   "description": "2025학년도 9월 경제 8번. 가격과 수량의 관계를 표시한다. 수요·공급선은 인쇄된 양 끝의 값을 연결한다.",
   "page": {"width": 438, "height": 307},
   "plot": {"left": 107.68, "right": 301.23, "top": 48.95, "bottom": 269.5},
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:math", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:math", "metrics": "print"}},
   "data": [
     {
       "name": "market",

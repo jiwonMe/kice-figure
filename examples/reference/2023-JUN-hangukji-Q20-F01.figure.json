@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 775, "height": 417},
   "description": "2023-JUN-hangukji-Q20-F01. 외국인 주민 수·성비와 유형별 구성. 표는 인쇄값이며 비율은 60~100% 사이를 축약한 세로축에서 읽은 근삿값이다.",
-  "typography": "kice-print",
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "background": "white",
   "plot": {"left": 391.7, "right": 765.5, "top": 62.5, "bottom": 300},
   "data": [

@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "page": {"width": 740, "height": 318},
   "description": "2023학년도 6월 사회·문화 12번. 갑국과 을국의 계층별 비율을 두 시점에서 비교한다.",
-  "typography": {"preset": "kice-print", "numberFont": {"font": "kice:serif", "metrics": "print"}},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": {"font": "kice:serif", "metrics": "print"}},
   "data": [
     {
       "name": "observations",

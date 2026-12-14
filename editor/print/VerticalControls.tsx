@@ -16,7 +16,12 @@ export function VerticalControls(props: ScienceProps<VerticalTextMark>) {
         .filter((w) => w.length > 1),
     ),
   )
-  const fonts = { 'kice:gothic': '고딕', 'kice:serif': '명조', 'kice:math': '수식' }
+  const fonts = {
+    'kice:gothic': '고딕',
+    'kice:gothic-native': '고딕 · 원폭',
+    'kice:serif': '명조',
+    'kice:math': '수식',
+  }
   return (
     <>
       <Section name="세로쓰기">

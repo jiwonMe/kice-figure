@@ -3,7 +3,7 @@
   "figureVersion": 1,
   "description": "2027-CSAT-kyungje-Q18-T01. 세 가지 상황에 따른 A, B, C의 백분율을 행과 열로 정리한 표.",
   "page": {"width": 735, "height": 197},
-  "typography": {"preset": "kice-print", "numberFont": "kice:serif"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "kice:serif"},
   "marks": [
     {
       "type": "table",

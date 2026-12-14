@@ -1,6 +1,7 @@
 {
   "$schema": "../../schema/figure-v1.schema.json",
   "figureVersion": 1,
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic"},
   "description": "2023학년도 6월 지구과학Ⅰ 20번. 시간과 시선 속도의 주기 곡선. ±60 m/s 눈금을 진폭으로 사용하고 수치 없는 가로축은 주기로 정규화했다.",
   "page": {"width": 348, "height": 321},
   "plot": {"left": 124.9, "right": 336, "top": 10.9, "bottom": 278},

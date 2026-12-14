@@ -4,7 +4,7 @@
   "description": "2025학년도 9월 지구과학Ⅰ 9번. A~D의 광도 L과 S를 인쇄된 두 눈금에서 비교한다. 각 축의 두 눈금은 같은 간격으로 표시된다.",
   "page": {"width": 405, "height": 330},
   "plot": {"left": 145.55, "right": 394.04, "top": 10.94, "bottom": 260.1},
-  "typography": {"preset": "kice-print", "numberFont": "kice:math"},
+  "typography": {"preset": "kice-print", "gothicFont": "AppleGothic", "numberFont": "kice:math"},
   "data": [
     {
       "name": "stars",
