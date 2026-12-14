@@ -6,6 +6,7 @@ export const contourPresets = {
   terrainMap: "능선과 함몰지",
   pressureMap: "저기압 등압선",
   emptyField: "빈 지도",
+  studyAreas: "비교 구역과 지시선",
 };
 export type ContourPreset = keyof typeof contourPresets;
 const fix = (x: number) => Math.round(x * 1e5) / 1e5;
@@ -34,6 +35,22 @@ export function makeIsoline(cx: number, cy: number, k = 1, kind: ContourPreset =
     interval: 2,
   };
   if (kind === "emptyField") return m;
+  if (kind === "studyAreas")
+    return {
+      ...m,
+      frameWidth: 0,
+      areas: [
+        {id: "A", ...pt(105, 147), rx: size(55), ry: size(62), angle: 17, label: {text: "A"}},
+        {
+          id: "B",
+          ...pt(277, 141),
+          rx: size(60),
+          ry: size(29),
+          angle: -19,
+          label: {text: "B", dx: size(72), dy: size(-74)},
+        },
+      ],
+    };
   const add = (value: number, knots: Point[], at: number, extra: Partial<ContourLine> = {}) => {
     const id = "L" + (m.lines.length + 1);
     m.lines.push({id, knots, value: String(value), labels: [at], ...extra});

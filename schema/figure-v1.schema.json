@@ -33272,6 +33272,119 @@
           },
           "minItems": 0
         },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "rx": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "ry": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "angle": {
+                "type": "number"
+              },
+              "strokeWidth": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "haloWidth": {
+                "type": "number",
+                "minimum": 0
+              },
+              "solid": {
+                "type": "boolean"
+              },
+              "dash": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "minItems": 1
+              },
+              "port": {
+                "type": "number"
+              },
+              "share": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "label": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "haloWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "leader": {
+                    "type": "boolean"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "joint": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "dx": {
+                        "type": "number"
+                      },
+                      "dy": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "dx",
+                      "dy"
+                    ]
+                  }
+                },
+                "required": [
+                  "text"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "x",
+              "y",
+              "rx",
+              "ry"
+            ]
+          },
+          "minItems": 0
+        },
         "north": {
           "type": "object",
           "additionalProperties": false,

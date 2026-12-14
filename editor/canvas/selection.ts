@@ -33,7 +33,8 @@ export const pickHandle = (h: Handle): PartPick => ({ focus: h.focus!, kind: h.v
 export function togglePart(state: Selection, h: Handle) {
   const active = partIds(state)
   // The shape itself is the editing scope, not an extra anchor in the Shift selection.
-  const parts = h.focus?.startsWith('isoNode:') ? active.filter(p=>p.focus.startsWith('isoNode:')) :
+  const parts = h.focus?.startsWith('isoArea:') ? active.filter(p=>p.focus.startsWith('isoArea:')) :
+    h.focus?.startsWith('isoNode:') ? active.filter(p=>p.focus.startsWith('isoNode:')) :
     h.focus?.startsWith('iso:') ? active.filter(p=>p.focus.startsWith('iso:')) :
     h.focus?.startsWith('isoSite:') ? active.filter(p=>p.focus.startsWith('isoSite:')) :
     h.focus?.startsWith('isoLabel:') ? active.filter(p=>p.focus.startsWith('isoLabel:')) :
@@ -72,6 +73,7 @@ export function gripBox(h: Handle): LayerBox {
   const s = h.visual
   const size = (w: number, b: number) => ({ x: h.x - w / 2, y: h.y - b / 2, w, h: b })
   switch (s?.kind) {
+    case 'isoArea': return size(s.width,s.height)
     case 'isoSite': return size(s.radius*2,s.radius*2)
     case 'isoLabel': return size(s.width,s.height)
     case 'plotInsetGrip': return size(s.width ?? 0, s.height ?? 0)

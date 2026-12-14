@@ -1,3 +1,5 @@
+import {removeStudyArea} from "./areas.js";
+import type {StudyArea} from "../../graphics/study-area.js";
 import type {IsolineMapMark as Field, ContourLine, ContourSite, SiteLocation} from "./types.js";
 import {fieldLayout, fieldLine, labelsOf, type FieldLayout} from "./layout.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
@@ -17,6 +19,7 @@ export type FieldEdit = {next: Field; key: string};
 export type IsolinePart =
   | {kind: "iso" | "isoNode" | "isoLabel"; i: number; j: number; q: ContourLine}
   | {kind: "isoSite"; i: number; s: ContourSite}
+  | {kind: "isoArea"; i: number; area: StudyArea}
   | {kind: "isoNorth"}
   | {kind: "isoScale"};
 export function isolinePart(m: Field, key?: string): IsolinePart | undefined {
@@ -28,6 +31,7 @@ export function isolinePart(m: Field, key?: string): IsolinePart | undefined {
   if (kind === "isoNode" && q?.knots[j]) return {kind, i, j, q} as const;
   if (kind === "isoLabel" && q?.value && labelsOf(q)[j] != null) return {kind, i, j, q} as const;
   if (kind === "isoSite" && m.stations?.[i]) return {kind, i, s: m.stations[i]} as const;
+  if (kind === "isoArea" && m.areas?.[i]) return {kind, i, area: m.areas[i]};
   if (kind === "isoNorth" && m.north) return {kind} as const;
   if (kind === "isoScale" && m.scaleBar) return {kind} as const;
 }
@@ -48,6 +52,7 @@ export function removeIsolinePart(m: Field, key: string): Field | undefined {
     delete next[p.kind === "isoNorth" ? "north" : "scaleBar"];
     return next;
   }
+  if (p.kind === "isoArea") return {...m, areas: removeStudyArea(m.areas!, p.i)};
   if (p.kind === "isoSite") return {...m, stations: m.stations!.filter((_, i) => i !== p.i)};
   const {q, i, j} = p;
   if (p.kind === "isoLabel") return replaceLine(m, i, {...q, labels: labelsOf(q).filter((_, k) => k !== j)});
@@ -200,7 +205,7 @@ export function siteLocation(g: FieldLayout, p: Point, tolerance: number, curren
 }
 export function addContourSite(m: Field, position: SiteLocation): FieldEdit {
   const sites = m.stations ?? [],
-    id = unused(sites, true);
+    id = unused([...sites, ...(m.areas ?? [])], true);
   const s = {id, position, label: {text: id, dx: 0, dy: -fix((m.fontSize ?? 20) * 0.88)}};
   return {key: isoSite(sites.length), next: {...m, stations: [...sites, s]}};
 }

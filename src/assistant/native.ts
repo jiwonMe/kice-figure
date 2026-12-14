@@ -45,6 +45,7 @@ export const presets = {
   dishPair: "같은 건열 시료를 위와 옆에서 본 두 원형 용기",
   terrainMap: "등고선 지형도, 함몰지와 축척",
   pressureMap: "저기압 일기도와 등압선",
+  studyAreas: "지도 위에 얹는 투명한 비교 구역, 점선 타원과 지시선 이름표",
   emptyField: "등치선이 없는 지도 틀. lines를 넣어 사용",
   crackSample: "건열 관찰용 흑백 지표 모식도",
   rippleSample: "연흔 관찰용 흑백 지표 모식도",
@@ -143,6 +144,7 @@ const templateTerms: [keyof typeof presets, RegExp][] = [
   ["dice", /주사위/],
   ["roundSeats", /원탁|원순열/],
   ["foldingChairs", /의자/],
+  ["studyAreas", /비교\s*구역|점선.{0,7}(?:타원|구역)|구역.*지시선/],
   ["emptyField", /(?:관측값|관측표|격자|행렬|측정값).*(?:등[온고치압]선|지형도)|(?:등[온고치압]선|지형도).*(?:관측값|관측표|격자|행렬|측정값)/],
   ["terrainMap", /등고선|지형도|봉우리|능선|함몰지/],
   ["pressureMap", /등압선|저기압|기압배치/],
@@ -216,6 +218,8 @@ export function relatedPresets(task: string) {
     .toLowerCase()
     .replace(/[\s·,.-]/g, "");
   const exact = Object.keys(presets).filter((key) => new RegExp("\\b" + key + "\\b", "i").test(task));
+  const onMap = /지도|지리|비교구역|지역|지형도|등[치온고압]선/.test(query);
+  const conic = /이차곡선|초점|쌍곡선|벡터|방정식/.test(query);
   return [
     ...new Set([
       ...exact,
@@ -223,6 +227,8 @@ export function relatedPresets(task: string) {
         .filter(
           ([key, re]) =>
             re.test(query) &&
+            !(key === "mathEllipse" && onMap && !conic) &&
+            !(key === "studyAreas" && conic && !onMap) &&
             !(
               key === "bubbleChart" &&
               /지도|도형표현도|비례기호도/.test(query) &&

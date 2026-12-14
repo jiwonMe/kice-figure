@@ -1,5 +1,6 @@
 import {
   Circle,
+  CircleDashed,
   CopyPlus,
   Link2,
   Link2Off,
@@ -16,6 +17,7 @@ import { contourActions } from '../../../src/earth/isoline/actions'
 
 const icons = {
   copy: CopyPlus,
+  area: CircleDashed,
   site: MapPin,
   node: Plus,
   label: Type,

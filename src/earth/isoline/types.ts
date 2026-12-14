@@ -1,3 +1,4 @@
+import type {StudyArea} from "../../graphics/study-area.js";
 import type {CurveKnot} from "../../graphics/cubic.js";
 import type {DiagramPoint as Point, DiagramAnnotation} from "../../graphics/diagram-types.js";
 import type {OffsetLabel} from "../../graphics/diagram-label.js";
@@ -82,6 +83,7 @@ export interface IsolineMapMark extends Point {
   grid?: ObservationGrid;
   lines: ContourLine[];
   stations?: ContourSite[];
+  areas?: StudyArea[];
   north?: FieldNorth;
   scaleBar?: FieldScale;
   annotations?: DiagramAnnotation[];

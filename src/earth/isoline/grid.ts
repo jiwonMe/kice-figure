@@ -135,6 +135,7 @@ type Area = Point & {w: number; h: number};
 function placeNumbers(m: Field, lines: ContourLine[], fs: number, majorOnly: boolean) {
   const g = fieldLayout(m);
   const occupied: Area[] = g.sites.map(({x, y, radius}) => ({x, y, w: radius + fs, h: radius + fs}));
+  for (const b of g.study.labels) occupied.push({x: b.x, y: b.y, w: b.width * 0.65, h: b.height * 0.8});
   for (const site of g.sites)
     if (site.s.label) {
       const b = labelBox(site.s.label, site, fs, 0, -fs * 0.9);

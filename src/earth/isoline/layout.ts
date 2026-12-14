@@ -1,3 +1,4 @@
+import {studyLayout} from "../../graphics/study-area.js";
 import {curveRuler, roundedPath} from "../../graphics/curve-ruler.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 import {printLabelWidth} from "../../print/typography.js";
@@ -39,7 +40,7 @@ export function fieldLayout(m: Field) {
   });
   if (new Set(sites.map(({s}) => s.id)).size !== sites.length) throw Error("관측 지점 이름이 중복됩니다.");
   const north = m.north && northLayout(m.north, m);
-  return {fs, sw, lines, sites, north, bar: m.scaleBar};
+  return {fs, sw, lines, sites, north, bar: m.scaleBar, study: studyLayout(m.areas ?? [], fs)};
 }
 export type FieldLayout = ReturnType<typeof fieldLayout>;
 

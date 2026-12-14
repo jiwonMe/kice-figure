@@ -1,3 +1,4 @@
+import {drawStudyAreas} from "../../graphics/study-area.js";
 import {DiagramPainter} from "../../graphics/diagram.js";
 import {barLayout} from "./keys.js";
 import {northPath} from "../../graphics/diagram-vector.js";
@@ -21,7 +22,7 @@ function scaleBar(p: DiagramPainter, b: FieldScale, m: Field) {
   p.text(tx, baseline, b.text, {fontSize: fs}, b, "text");
 }
 export function isolineMap(m: Field) {
-  const {lines, fs, sw, sites, north, bar} = fieldLayout(m);
+  const {lines, fs, sw, sites, north, bar, study} = fieldLayout(m);
   const p = new DiagramPainter(sw),
     ink = new DiagramPainter(sw);
   const w = m.width,
@@ -48,6 +49,7 @@ export function isolineMap(m: Field) {
     if (r > 0) p.circle(site.x, site.y, r, 0, "black");
     offsetLabel(p, s.label, site, fs, 0, -fs * 0.9, r);
   }
+  drawStudyAreas(p, study);
   if (north && m.north) {
     const line = m.north.strokeWidth ?? sw,
       {box, base, tip, arm, scale} = north;

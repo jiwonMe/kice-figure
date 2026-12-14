@@ -27,6 +27,85 @@ async function setup(a, kind = "emptyField") {
   return {m, zoom, xy, tap, move, btn};
 }
 export default {
+  async isoAreas(a) {
+    const {page, wait, last, h, drag, shot} = a;
+    const {btn, move, zoom} = await setup(a);
+    await btn("비교 구역").click();
+    await move([0.33, 0.52], [0.435, 0.675]);
+    const t = (await last()).areas[0];
+    assert.equal(t.label.text, "A");
+    assert(t.rx > 0 && t.ry > 0);
+    await shot("iso-area-created");
+    await drag(h("A 비교 구역 이름표"), 85 * zoom, -76 * zoom);
+    const q = (await last()).areas[0];
+    assert(Math.abs(q.label.dx - 85) < 2 && Math.abs(q.label.dy + 76) < 2);
+    await shot("iso-area-leader");
+    await h("A 비교 구역 이름표").dblclick();
+    const text = page.getByRole("textbox", {name: "라벨 편집"});
+    await text.fill("㉠");
+    await text.press("Enter");
+    await wait();
+    assert.equal((await last()).areas[0].label.text, "㉠");
+    await drag(h("A 비교 구역 가로 +"), 12 * zoom, 0);
+    assert(Math.abs((await last()).areas[0].rx - t.rx - 12) < 1.5);
+    await page.keyboard.down("Shift");
+    await drag(h("A 비교 구역 회전"), 25 * zoom, 42 * zoom);
+    await page.keyboard.up("Shift");
+    const r = (await last()).areas[0];
+    assert(r.angle && r.angle % 15 === 0);
+    await drag(h("A 비교 구역 지시선 연결점"), -26 * zoom, 11 * zoom);
+    assert(Number.isFinite((await last()).areas[0].port));
+    await shot("iso-area-rotated");
+    await page.getByRole("button", {name: "연결점 자동 배치"}).click();
+    await wait();
+    assert.equal((await last()).areas[0].port, undefined);
+    await page.keyboard.press("Control+d");
+    await wait();
+    assert.equal((await last()).areas[1].label.text, "B");
+  },
+  async isoShared(a) {
+    const {page, shot, wait, h, drag, last} = a;
+    const {tap, move, zoom} = await setup(a, "studyAreas");
+    const rim = (q) => [
+      (q.x +
+        q.rx * 0.70710678 * Math.cos((q.angle * Math.PI) / 180) -
+        q.ry * 0.70710678 * Math.sin((q.angle * Math.PI) / 180)) /
+        432,
+      (q.y +
+        q.rx * 0.70710678 * Math.sin((q.angle * Math.PI) / 180) +
+        q.ry * 0.70710678 * Math.cos((q.angle * Math.PI) / 180)) /
+        266,
+    ];
+    const m = await last();
+    const x = rim(m.areas[0]),
+      y = rim(m.areas[1]);
+    await tap(...x);
+    await page.keyboard.down("Shift");
+    await tap(...y);
+    await page.keyboard.up("Shift");
+    await shot("iso-two-areas");
+    await tap(...y, {button: "right"});
+    await page.getByRole("menuitem", {name: "이름표 하나로 연결"}).click();
+    await wait(240);
+    await shot("iso-common-label");
+    let f = await last();
+    assert.equal(f.areas[1].share, "A");
+    assert.equal(await page.locator('[data-gizmo="isoLabel"]').count(), 1);
+    await drag(h("A 비교 구역 지시선 분기점"), 12 * zoom, 5 * zoom);
+    f = await last();
+    assert(f.areas[0].label.joint);
+    await shot("iso-area-joint");
+    await move(x, [x[0] + 0.025, x[1] - 0.066], "Alt");
+    const r = await last();
+    const after = r.areas[0],
+      before = f.areas[0];
+    assert(Math.abs(after.x - before.x) > 7);
+    assert(Math.abs(after.x + after.label.dx - before.x - before.label.dx) < 0.08);
+    await page.getByRole("button", {name: "구역 이름표 분리"}).click();
+    await wait();
+    assert.equal((await last()).areas[1].share, undefined);
+    assert.equal(await page.locator('[data-gizmo="isoLabel"]').count(), 2);
+  },
   async isoGrid(a) {
     const {page, wait, shot, last} = a;
     const {btn} = await setup(a);

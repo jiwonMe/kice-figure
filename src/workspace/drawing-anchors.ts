@@ -63,7 +63,8 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       break;
     }
     case "isolineMap": {
-      const {sites}=fieldLayout(m);
+      const {sites,study}=fieldLayout(m);
+      for(const r of study.rings)point(r,r.area.id+" 구역 중심","area:"+r.area.id);
       box({x:m.width/2,y:m.height/2},m.width/2,m.height/2,true);
       for(const site of sites)point(site,site.s.id+" 관측점","site:"+site.s.id);
       break;

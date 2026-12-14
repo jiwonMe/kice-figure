@@ -1,5 +1,6 @@
 import type { IsolineMapMark as Field } from '../../../src/earth/isoline/types'
 import { fieldLayout, labelsOf } from '../../../src/earth/isoline/layout'
+import { areaHandles } from './area-handles'
 import { barLayout } from '../../../src/earth/isoline/keys'
 import {
   isoLine,
@@ -431,5 +432,5 @@ export function isolineHandles(m: Field, base: Path, z = 1): Handle[] {
       ),
     )
   }
-  return [...traces, ...labels, ...nodes, ...dots, ...keyGrips, ...extras]
+  return [...traces, ...labels, ...nodes, ...dots, ...areaHandles(g.study, base, z), ...keyGrips, ...extras]
 }

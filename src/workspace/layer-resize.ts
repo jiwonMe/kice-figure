@@ -26,7 +26,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
   bitmapPlate: [18, 1.2, lengths("size offset halo")],
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length dashOffset")],
-  isolineMap: [20, 1.25, lengths("frameWidth spacing length paddingX")],
+  isolineMap: [20, 1.25, lengths("frameWidth spacing length paddingX rx ry")],
   sedimentSurface: [20, 1.15, lengths("size spacing phase rim")],
   sedimentBlock: [21, 1.28, lengths("depth rise spacing offset run relief rowGap size")],
   strata: [20, 1.18, lengths("endY amplitude wavelength phase startX endX throw center")],

@@ -6,23 +6,27 @@ import './isoline.css'
 type PathGrip = Point & { d: string }
 type Symbol =
   | (PathGrip & { kind: 'isoTrace'; ink: string; nearest: CurveRuler['nearest'] })
+  | (PathGrip & { kind: 'isoArea'; width: number; height: number; stroke: number })
   | { kind: 'isoSite'; radius: number; attached: boolean }
   | { kind: 'isoLabel'; width: number; height: number; angle: number; from?: Point }
   | (PathGrip & { kind: 'isoKey' })
-  | (PathGrip & { kind: 'isoDial'; part: 'rotate' | 'stretch' | 'width' | 'spacing'; angle: number })
+  | (PathGrip & { kind: 'isoDial'; part: 'rotate' | 'stretch' | 'width' | 'spacing' | 'attach'; angle: number })
 export type FieldGripShape = Symbol & { tip: string; value: string }
 
 export function IsolineGrip({ shape: s, z }: { shape: FieldGripShape; z: number }) {
   const map = (v: Point) => 'scale(' + z + ') translate(' + -v.x + ' ' + -v.y + ')'
   switch (s.kind) {
     case 'isoTrace':
+    case 'isoArea':
     case 'isoKey':
       return (
         <g transform={map(s)}>
           <path
             d={s.d}
             className="part-hit"
-            style={{ strokeWidth: s.kind === 'isoTrace' ? 11 : 18 }}
+            style={{
+              strokeWidth: s.kind === 'isoTrace' ? 11 : s.kind === 'isoArea' ? Math.max(13, s.stroke * z + 6) : 18,
+            }}
             vectorEffect="non-scaling-stroke"
           />
           <path
@@ -87,6 +91,12 @@ export function IsolineGrip({ shape: s, z }: { shape: FieldGripShape; z: number 
                 <circle r={12} className="handle-target" />
                 <NodeGrip r={4.5} />
                 <path d="M3,-8A9,9 0 0 1 3,8M7,8H3V4" className="part-line part-detail" />
+              </>
+            ) : s.part === 'attach' ? (
+              <>
+                <circle r={11} className="handle-target" />
+                <circle r={4.8} className="control-surface" />
+                <circle r={2} fill="currentColor" pointerEvents="none" />
               </>
             ) : s.part === 'stretch' ? (
               <>

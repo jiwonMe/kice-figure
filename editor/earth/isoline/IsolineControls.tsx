@@ -12,6 +12,7 @@ import {
   Type,
   Undo2,
 } from 'lucide-react'
+import { AreaList, StudyAreaControls } from './StudyAreaControls'
 import { ObservationButton } from './ObservationDialog'
 import { controls, Pick, type ScienceProps } from '../../properties/ScienceFields'
 import { Numeric, Section } from '../../properties/PropertyControls'
@@ -139,6 +140,7 @@ export function IsolineControls(props: ScienceProps<Field>) {
   }
   const partFields = () => {
     if (!part) return null
+    if (part.kind === 'isoArea') return <StudyAreaControls {...props} />
     if (part.kind === 'isoNorth' && m.north) {
       const n = m.north
       return (
@@ -353,6 +355,7 @@ export function IsolineControls(props: ScienceProps<Field>) {
     <>
       {partFields()}
       {list}
+      <AreaList {...props} />
       {m.stations?.length ? (
         <Section name="관측 지점">
           <div className="iso-sites">

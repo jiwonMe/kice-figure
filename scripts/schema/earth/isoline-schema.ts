@@ -40,6 +40,35 @@ const line = object(
   },
   ["id", "knots"],
 );
+const area = object(
+  {
+    id,
+    ...position,
+    rx: positive,
+    ry: positive,
+    angle: number,
+    strokeWidth: positive,
+    haloWidth: nonnegative,
+    solid: flag,
+    dash: list(positive, 1),
+    port: number,
+    share: id,
+    label: object(
+      {
+        text,
+        dx: number,
+        dy: number,
+        fontSize: positive,
+        haloWidth: nonnegative,
+        leader: flag,
+        strokeWidth: positive,
+        joint: object({dx: number, dy: number}, ["dx", "dy"]),
+      },
+      ["text"],
+    ),
+  },
+  ["id", "x", "y", "rx", "ry"],
+);
 const station = object(
   {
     id,
@@ -101,6 +130,7 @@ export const isolineMap = object(
     ),
     lines: list(line),
     stations: list(station),
+    areas: list(area),
     north,
     scaleBar,
     annotations,

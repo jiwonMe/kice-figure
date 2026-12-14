@@ -1,3 +1,11 @@
+import {
+  addStudyArea,
+  combineStudyLabels,
+  duplicateStudyAreas,
+  externalLabel,
+  isoArea,
+  splitStudyLabels,
+} from "./areas.js";
 import {fieldLayout, fieldLine} from "./layout.js";
 import {
   isoLine,
@@ -57,7 +65,7 @@ export function bindContourSite(m: Field, i: number, id?: string): Field {
 export function contourActions(m: Field, keys: string[], at?: Point) {
   const cmds: {
     text: string;
-    icon: "copy" | "site" | "node" | "label" | "dash" | "release" | "bind" | "close" | "smooth" | "hatch";
+    icon: "copy" | "site" | "node" | "label" | "dash" | "release" | "bind" | "close" | "smooth" | "hatch" | "area";
     run: () => FieldEdit;
   }[] = [];
   const add = (icon: (typeof cmds)[number]["icon"], text: string, run: () => FieldEdit) => cmds.push({icon, text, run});
@@ -65,7 +73,40 @@ export function contourActions(m: Field, keys: string[], at?: Point) {
   const first = selected[0],
     key = keys.at(-1) ?? "";
   if (!first) {
+    if (at) add("area", "여기에 비교 구역 추가", () => addStudyArea(m, at));
     if (at) add("site", "여기에 관측점 추가", () => addContourSite(m, at));
+    return cmds;
+  }
+  if (selected.every((p) => p.kind === "isoArea")) {
+    const areas = m.areas!,
+      indices = selected.map((p) => p.i);
+    const owners = new Set(selected.map((p) => p.area.share ?? p.area.id));
+    const joined = areas.some((a) => a.share && owners.has(a.share));
+    if (owners.size > 1) add("bind", "이름표 하나로 연결", () => combineStudyLabels(m, indices));
+    if (joined)
+      add("release", "구역 이름표 분리", () => ({next: {...m, areas: splitStudyLabels(areas, indices)}, key}));
+    if (owners.size === 1) {
+      const i = areas.findIndex((a) => owners.has(a.id)),
+        a = areas[i];
+      const ring = fieldLayout(m).study.rings[i];
+      const out = ring.dock({x: a.x + (a.label?.dx ?? 0), y: a.y + (a.label?.dy ?? 0)});
+      add("label", out ? "이름표를 가운데로" : "바깥에 지시선 달기", () => {
+        const label = {
+          ...a.label,
+          text: a.label?.text || a.id,
+          ...(out ? {dx: 0, dy: 0} : externalLabel(m, a)),
+          leader: true,
+        };
+        delete label.joint;
+        return {next: {...m, areas: areas.map((v, k) => (i === k ? {...a, label} : v))}, key: isoArea(i)};
+      });
+    }
+    add("copy", "비교 구역 복제", () => duplicateStudyAreas(m, indices));
+    const solid = !selected.every((p) => p.area.solid);
+    add("dash", solid ? "구역을 실선으로" : "구역을 점선으로", () => ({
+      next: {...m, areas: areas.map((a, i) => (indices.includes(i) ? {...a, solid} : a))},
+      key,
+    }));
     return cmds;
   }
   if (selected.every((p) => p.kind === "isoSite")) {

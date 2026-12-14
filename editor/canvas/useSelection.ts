@@ -1,3 +1,4 @@
+import {duplicateStudyAreas} from '../../src/earth/isoline/areas'
 import {duplicateContours, type FieldEdit} from '../../src/earth/isoline/edit'
 import type {IsolineMapMark} from '../../src/earth/isoline/types'
 import { comboSelection } from '../../src/charts/combo-selection'
@@ -260,15 +261,16 @@ export function useSelection({
   const kit = ids.length===1&&mark?.type==='probabilityKit' ? mark as Kit : undefined
   const cells = kit?parts.map(q=>itemIndex(q.focus)).filter(i=>i>=0):[]
   const field=ids.length===1&&mark?.type==='isolineMap'?mark as IsolineMapMark:undefined
+  const areaIds=field&&parts.every(p=>p.focus.startsWith('isoArea:'))?parts.map(p=>Number(p.focus.slice(8))):[]
   const isoIds=field&&parts.every(p=>p.focus.startsWith('iso:'))?parts.map(p=>Number(p.focus.slice(4))):[]
   const editField=({next,key,keys}:FieldEdit&{keys?:string[]})=>{
     if(!field)return
-    const pick=keys?.length?partSelection(state.id,keys.map(focus=>({focus,kind:'isoTrace'}))):{id:state.id,focusPart:key}
+    const pick=keys?.length?partSelection(state.id,keys.map(focus=>({focus,kind:focus.startsWith('isoArea:')?'isoArea':'isoTrace'}))):{id:state.id,focusPart:key}
     if(next===field)select(pick)
     else save(apply(doc,[[markPath(state.id),next]]),pick,hidden)
   }
   const canCopyParts =
-    isoIds.length>0 ||
+    isoIds.length>0 || areaIds.length>0 ||
     (kit&&cells.length>0&&cells.length===parts.length&&cells.length+kit.items.length<=100) ||
     flowNodes ||
     (inside && scienceKind(mark.type) && parts.every((q) => annotationIndex(mark as ScienceMark, q.focus) >= 0))
@@ -480,6 +482,7 @@ export function useSelection({
       return save(next, { id: state.id }, hidden)
     }
     if (cmd === 'partDuplicate') {
+      if(field&&areaIds.length)return editField(duplicateStudyAreas(field,areaIds))
       if(field&&isoIds.length)return editField(duplicateContours(field,isoIds,false))
       if(kit&&cells.length===parts.length){
         const next=duplicateItems(kit,cells)

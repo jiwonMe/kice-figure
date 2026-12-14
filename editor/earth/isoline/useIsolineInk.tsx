@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState, type PointerEvent, type MouseEvent } from 'react'
-import { Check, Circle, CopyPlus, MapPin, Plus, Spline, Type, Undo2, X } from 'lucide-react'
+import { Check, CircleDashed, Circle, CopyPlus, MapPin, Plus, Spline, Type, Undo2, X } from 'lucide-react'
 import type { DiagramPoint as Point } from '../../../src/graphics/diagram-types'
 import { simplifyStroke } from '../../../src/drawing/free-drawing'
 import type { IsolineMapMark as Field } from '../../../src/earth/isoline/types'
 import { fieldLayout, fieldLine } from '../../../src/earth/isoline/layout'
+import { addStudyArea } from '../../../src/earth/isoline/areas'
 import { contourRing } from '../../../src/earth/isoline/presets'
 import {
   nextContour,
@@ -36,6 +37,12 @@ type Props = {
 const tools = [
   ['draw', '선 그리기', Spline, '클릭으로 점을 잇거나 드래그로 그리세요. 첫 점을 누르면 고리가 됩니다.'],
   ['ring', '고리', Circle, '중심에서 바깥으로 드래그하세요. Shift를 누르면 원이 됩니다.'],
+  [
+    'area',
+    '비교 구역',
+    CircleDashed,
+    '가운데에서 끌어 점선으로 둘러싸세요. 글자를 밖으로 옮기면 지시선이 이어집니다.',
+  ],
   ['node', '제어점', Plus, '곡선을 눌러 모양을 유지한 채 점을 추가하세요.'],
   ['site', '관측점', MapPin, '선을 누르면 연결되고 빈 곳을 누르면 자유 지점이 됩니다. Alt로 연결을 끕니다.'],
   ['label', '수치', Type, '수치를 표시할 곳을 누르세요. 값을 바꾸려면 숫자를 더블클릭하세요.'],
@@ -135,7 +142,7 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
       )
     p.x = snap(p.x, w)
     p.y = snap(p.y, h)
-    if (mode === 'ring') {
+    if (mode === 'ring' || mode === 'area') {
       const c = start ?? p
       const small = dist(c, p) * z < 4
       const rx = small ? w * 0.16 : Math.max(3 / z, Math.abs(p.x - c.x))
@@ -146,7 +153,7 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
         knots,
         closed: true,
         text: round(rx * 2) + ' × ' + round(ry * 2),
-        edit: () => nextContour(m, knots, true),
+        edit: () => (mode === 'area' ? addStudyArea(m, c, rx, ry) : nextContour(m, knots, true)),
       }
     }
     if (mode === 'draw') {
@@ -306,6 +313,7 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
         {ghost?.linked != null && <path d={g.lines[ghost.linked].ruler.d} />}
         {knots.length > 1 && (
           <path
+            strokeDasharray={mode === 'area' ? 5 / z + ' ' + 3 / z : undefined}
             d={fieldLine(m!, { id: 'ink', knots, closed: ghost?.closed }).ruler.d}
             fill={ghost?.closed ? '#0d99ff16' : 'none'}
           />

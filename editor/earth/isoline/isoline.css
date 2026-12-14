@@ -1,8 +1,8 @@
-.diagram-grip:is([data-gizmo='isoTrace'], [data-gizmo='isoKey']) .traced-path,
+.diagram-grip:is([data-gizmo='isoTrace'], [data-gizmo='isoKey'], [data-gizmo='isoArea']) .traced-path,
 .diagram-grip[data-gizmo='isoLabel'] :is(.iso-baseline, .iso-text-outline) {
   stroke-opacity: 0;
 }
-.diagram-grip:is([data-gizmo='isoTrace'], [data-gizmo='isoKey']):is(
+.diagram-grip:is([data-gizmo='isoTrace'], [data-gizmo='isoKey'], [data-gizmo='isoArea']):is(
     :hover,
     :focus-visible,
     .is-selected,

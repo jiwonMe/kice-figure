@@ -70,6 +70,7 @@ export type ObjectKind =
   | 'distributionTable'
   | 'terrainMap'
   | 'pressureMap'
+  | 'studyAreas'
   | 'emptyField'
   | 'crackSample'
   | 'rippleSample'
@@ -470,7 +471,7 @@ export function createObject(
       return makeExamDialogue(cx,cy,unit)
     case 'radarChart':
       return makeRadar(cx,cy,unit)
-    case 'emptyField': case 'terrainMap': case 'pressureMap': case 'isolineMap':
+    case 'studyAreas': case 'emptyField': case 'terrainMap': case 'pressureMap': case 'isolineMap':
       return makeIsoline(cx,cy,unit,kind)
     case 'sedimentBlock':
       return makeSedimentBlock(cx,cy,unit)
