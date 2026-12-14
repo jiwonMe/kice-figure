@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 528
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "mathFunction",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4.5, y=-1.4, width=9.8, height=7.3\n@axes: xMin=-4, xMax=4.6, yMin=-1, yMax=5.2\nf: Function(\"x^2/3+1\", xMin=-3.3, xMax=3.5)\nP: PointOnPath(f, t=0.84)\nH: Projection(P onto Axis(x))\nK: Projection(P onto Axis(y))\nPH: Segment(P -> H)\nPK: Segment(P -> K)\n---annotations---\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"right\", pointSize=0)\nann_PH: Annotation(PH, visible=true, lineDash=[4,3])\nann_PK: Annotation(PK, visible=true, lineDash=[4,3])\nann_H: Annotation(H, visible=true, pointSize=0, label=\"$a$\", labelPosition=\"bottom\")\nann_K: Annotation(K, visible=true, pointSize=0, label=\"$f(a)$\", labelPosition=\"left\")\nformula: Text(x=-2.8, y=5.25, text=\"$y=f(x)$\", visible=true, isLatex=true)"
+    }
+  ]
+}

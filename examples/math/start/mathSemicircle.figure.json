@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 452
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "mathSemicircle",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4, y=-1.05, width=8, height=5.1\nO: FreePoint(0, 0)\nA: FreePoint(3, 0)\nB: RotatePoint(A about O, angle=180)\nP: RotatePoint(A about O, angle=114)\narc: Arc(center=O, start=A, end=B, direction=ccw)\nAB: Segment(A -> B)\nAP: Segment(A -> P)\nBP: Segment(B -> P)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"bottom-right\", pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-left\", pointSize=0)\nann_O: Annotation(O, visible=true, label=\"$\\mathrm{O}$\", labelPosition=\"bottom\", pointSize=2)\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"top\", pointSize=0)\nright: AngleAnnotation(A, P, B, visible=true, markKind=\"right\", radius=19)"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-1.9, y=-2.35, width=6.5, height=7.45
+@axes: xMin=-1.5, xMax=3.9, yMin=-2, yMax=4.4
+f: Function("x^2/2", xMin=-1.3, xMax=2.9)
+P: FreePoint(0, -1.25)
+T: FuncTangent(P, f, index=0)
+U: DilatePoint(T about P, factor=2.12)
+V: DilatePoint(T about P, factor=-0.28)
+l: Segment(V -> U)
+---annotations---
+ann_P: Annotation(P, visible=true, label="$\mathrm{P}$", labelPosition="bottom-right", pointSize=0, labelDistance=12)
+ann_T: Annotation(T, visible=true, label="$\mathrm{T}$", labelPosition="top-left", pointSize=0, labelDistance=14)
+lf: Text(x=1.36, y=3.9, text="$y=f(x)$", visible=true, isLatex=true)

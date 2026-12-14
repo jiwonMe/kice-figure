@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 489
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "mathCircle",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3, y=-3, width=8.7, height=6\nO: FreePoint(0, 0)\nR: FreePoint(0, 2.1)\nP: FreePoint(4.7, 0)\nc: Circle(center=O, through=R)\nT: Tangent(P, Circle(center=O, through=R), index=0)\nS: Tangent(P, Circle(center=O, through=R), index=1)\nOT: Segment(O -> T)\nOS: Segment(O -> S)\nPT: Segment(P -> T)\nPS: Segment(P -> S)\n---annotations---\nann_O: Annotation(O, visible=true, label=\"$\\mathrm{O}$\", labelPosition=\"left\", pointSize=0)\nann_R: Annotation(R, visible=true, pointSize=0)\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"right\", pointSize=0)\nann_T: Annotation(T, visible=true, label=\"$\\mathrm{T}$\", labelPosition=\"bottom-right\", pointSize=0, labelDistance=17)\nann_S: Annotation(S, visible=true, label=\"$\\mathrm{S}$\", labelPosition=\"top-right\", pointSize=0, labelDistance=17)\nangleT: AngleAnnotation(O, T, P, visible=true, markKind=\"right\", radius=18)\nangleS: AngleAnnotation(P, S, O, visible=true, markKind=\"right\", radius=18)"
+    }
+  ]
+}

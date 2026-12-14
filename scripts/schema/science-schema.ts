@@ -1,3 +1,4 @@
+import {mathDiagram} from "./math/math-schema.js";
 import {sedimentSurface} from "./earth/sediment-surface-schema.js";
 import {sedimentBlock} from "./earth/sediment-block-schema.js";
 import {radarChart} from "./charts/radar-schema.js";
@@ -107,6 +108,7 @@ export const scienceDefinitions = {
   trajectory,
   strata,
   comboChart,
+  mathDiagram,
   bitmapPlate,
   examPaper,
   bubbleChart,

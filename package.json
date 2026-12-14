@@ -2,6 +2,7 @@
   "name": "kice-figure",
   "version": "0.1.0",
   "type": "module",
+  "imports": {"#kicedraw-engine": "./vendor/kicedraw/classgeo.mjs"},
   "exports": {
     ".": {
       "types": "./dist/src/index.d.ts",
@@ -10,6 +11,12 @@
     "./schema/figure-v1.schema.json": "./schema/figure-v1.schema.json"
   },
   "scripts": {
+    "math:examples": "npm run --silent build && node dist/scripts/math/examples.js",
+    "math:prepare": "node scripts/math/prepare-engine.mjs",
+    "prebuild": "npm run --silent math:prepare",
+    "predev": "npm run --silent math:prepare",
+    "preeditor:check": "npm run --silent math:prepare",
+    "pretypecheck": "npm run --silent math:prepare",
     "chatgpt": "npm run --silent build && node dist/scripts/chatgpt/main.js",
     "dev": "vite --config editor/vite.config.ts",
     "editor:check": "tsc -p editor",
@@ -44,6 +51,7 @@
     "ajv": "8.20.0",
     "d3-contour": "4.0.3",
     "d3-geo": "3.1.2",
+    "svgpath": "2.7.2",
     "topojson-client": "3.1.0",
     "vega": "6.4.0",
     "world-atlas": "2.0.2"
@@ -88,6 +96,7 @@
   "files": [
     "dist/src",
     "dist/cli",
+    "vendor/kicedraw",
     "schema",
     "examples",
     "THIRD_PARTY_NOTICES.md"

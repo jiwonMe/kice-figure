@@ -1,0 +1,15 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-5, y=-3.5, width=10, height=7
+F: FreePoint(-3, 0)
+G: FreePoint(3, 0)
+P: FreePoint(1.4, 2.15)
+e: Ellipse(focus1=F, focus2=G, through=P)
+PF: Segment(P -> F)
+PG: Segment(P -> G)
+FG: Segment(F -> G)
+---annotations---
+ann_F: Annotation(F, visible=true, label="$\mathrm{F}$", labelPosition="bottom", pointSize=2)
+ann_G: Annotation(G, visible=true, label="$\mathrm{G}$", labelPosition="bottom", pointSize=2)
+ann_P: Annotation(P, visible=true, label="$\mathrm{P}$", labelPosition="top", pointSize=0)
+ann_FG: Annotation(FG, visible=true, lineDash=[4,3])

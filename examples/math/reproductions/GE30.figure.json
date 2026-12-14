@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1382,
+    "height": 893
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "GE30",
+      "x": 0,
+      "y": 0,
+      "width": 1382,
+      "dsl": "# 구의 평면 단면: 투영 타원과 구면 외곽은 별개이며 가려지는 구간은 점선이다.\n@version: \"1.1.0\"\n@printWidthMm: 117\n@frame: x=-6.5, y=-4.55, width=13, height=8.4\nO: FreePoint(0, 0)\nH: VectorOffset(O, ux=0, uy=-2.065, offset=2.065)\nOH: Segment(O -> H)\nrim: ParametricCurve(\"2.4573227*cos(t)\", \"-2.065+0.855*sin(t)\", tMin=-0.3391252, tMax=3.4807179)\nlip: ParametricCurve(\"2.4573227*cos(t)\", \"-2.065+0.855*sin(t)\", tMin=3.4807179, tMax=5.944060107179586)\nsil: ParametricCurve(\"3.3*cos(t)\", \"3.3*sin(t)\", tMin=-0.7922674, tMax=3.9338601)\nocc: ParametricCurve(\"3.3*cos(t)\", \"3.3*sin(t)\", tMin=3.9338601, tMax=5.4909179)\nA: PointOnPath(lip, t=0.2874438)\nB: PointOnPath(rim, t=0.3629266)\nC: PointOnPath(rim, t=0)\nD: VectorOffset(C, ux=0, uy=4.14, offset=4.14)\nU: VectorOffset(D, ux=0, uy=1.1, offset=1.1)\nV: VectorOffset(C, ux=0, uy=-0.72, offset=0.72)\nCD: Segment(C -> D)\nDU: Segment(D -> U)\nVC: Segment(V -> C)\nP: FreePoint(-6.08, -2.62)\nQ: FreePoint(-1.68, 0)\nS: FreePoint(1.68, -4.13)\nT: FreePoint(6.08, -1.51)\nI: Division(P, Q, m=0.6597088, n=0.3402912, kind=internal)\nPI: Segment(P -> I)\nIQ: Segment(I -> Q)\nJ: Division(T, Q, m=0.3759534, n=0.6240466, kind=internal)\nTJ: Segment(T -> J)\nJQ: Segment(J -> Q)\nPS: Segment(P -> S)\nST: Segment(S -> T)\n---annotations---\nann_O: Annotation(O, visible=true, label=\"$\\mathrm{O}$\", labelPosition=\"top\", labelDistance=13, pointSize=4)\nann_H: Annotation(H, visible=true, label=\"$\\mathrm{H}$\", labelPosition=\"left\", labelDistance=13, pointSize=4)\nann_rim: Annotation(rim, visible=true, lineDash=[4,3], lineWidth=1.2)\nann_occ: Annotation(occ, visible=true, lineDash=[4,3], lineWidth=1.2)\nann_sil: Annotation(sil, visible=true, lineWidth=2.8)\nann_CD: Annotation(CD, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_DU: Annotation(DU, visible=true, lineWidth=2.6)\nann_VC: Annotation(VC, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", labelDistance=13, pointSize=4)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"top-left\", labelDistance=13, pointSize=4)\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-right\", labelDistance=13, pointSize=4)\nann_D: Annotation(D, visible=true, label=\"$\\mathrm{D}$\", labelPosition=\"left\", labelDistance=13, pointSize=4)\nann_PI: Annotation(PI, visible=true, lineWidth=2.6)\nann_IQ: Annotation(IQ, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_TJ: Annotation(TJ, visible=true, lineWidth=2.6)\nann_JQ: Annotation(JQ, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_PS: Annotation(PS, visible=true, lineWidth=2.6)\nann_ST: Annotation(ST, visible=true, lineWidth=2.6)\nt_alpha: Text(x=-5.22, y=-2.47, text=\"$\\alpha$\", isLatex=true)\nt_s: Text(x=-3.06, y=2.18, text=\"$S_1$\", isLatex=true)\nt_c: Text(x=-2.15, y=-1.17, text=\"$C_1$\", isLatex=true)\ndisc: FillRegion(seedX=0.4, seedY=-2.1, boundaries=\"rim lip\", fillColor=0, fillOpacity=0.16)"
+    }
+  ]
+}

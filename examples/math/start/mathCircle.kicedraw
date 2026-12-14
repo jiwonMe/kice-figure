@@ -1,0 +1,21 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-3, y=-3, width=8.7, height=6
+O: FreePoint(0, 0)
+R: FreePoint(0, 2.1)
+P: FreePoint(4.7, 0)
+c: Circle(center=O, through=R)
+T: Tangent(P, Circle(center=O, through=R), index=0)
+S: Tangent(P, Circle(center=O, through=R), index=1)
+OT: Segment(O -> T)
+OS: Segment(O -> S)
+PT: Segment(P -> T)
+PS: Segment(P -> S)
+---annotations---
+ann_O: Annotation(O, visible=true, label="$\mathrm{O}$", labelPosition="left", pointSize=0)
+ann_R: Annotation(R, visible=true, pointSize=0)
+ann_P: Annotation(P, visible=true, label="$\mathrm{P}$", labelPosition="right", pointSize=0)
+ann_T: Annotation(T, visible=true, label="$\mathrm{T}$", labelPosition="bottom-right", pointSize=0, labelDistance=17)
+ann_S: Annotation(S, visible=true, label="$\mathrm{S}$", labelPosition="top-right", pointSize=0, labelDistance=17)
+angleT: AngleAnnotation(O, T, P, visible=true, markKind="right", radius=18)
+angleS: AngleAnnotation(P, S, O, visible=true, markKind="right", radius=18)

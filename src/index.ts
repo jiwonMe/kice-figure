@@ -2,7 +2,7 @@ import {parse, View, type Spec} from "vega";
 import {applyTypography, renderPrintView, withTypographyMeasurement} from "./print/typography.js";
 
 export {assertFigureSchema} from "./validate.js";
-export {compileFigure} from "./compile.js";
+export {compileFigure, compileFigureAsync} from "./compile.js";
 export type * from "./types.js";
 export type {Spec as VegaSpec} from "vega";
 

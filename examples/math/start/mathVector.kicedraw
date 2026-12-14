@@ -1,0 +1,19 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-1, y=-1, width=8.9, height=5.8
+O: FreePoint(0, 0)
+A: FreePoint(5.2, 0)
+B: FreePoint(1.65, 3.75)
+C: TranslatePoint(A by O -> B)
+OA: Vector(O -> A)
+OB: Vector(O -> B)
+OC: Vector(O -> C)
+AC: Segment(A -> C)
+BC: Segment(B -> C)
+---annotations---
+ann_O: Annotation(O, visible=true, label="$\mathrm{O}$", labelPosition="bottom-left", pointSize=0)
+ann_A: Annotation(A, visible=true, label="$\mathrm{A}$", labelPosition="bottom-right", pointSize=0)
+ann_B: Annotation(B, visible=true, label="$\mathrm{B}$", labelPosition="top-left", pointSize=0)
+ann_C: Annotation(C, visible=true, label="$\mathrm{C}$", labelPosition="top-right", pointSize=0)
+ann_AC: Annotation(AC, visible=true, lineDash=[4,3])
+ann_BC: Annotation(BC, visible=true, lineDash=[4,3])

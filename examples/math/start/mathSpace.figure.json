@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 513
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "mathSpace",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-6.5, y=-4.9, width=13, height=9.4\nO: FreePoint(0, 0)\nview: Scene3D(origin=O, view=\"orthographic\", azimuth=-66, elevation=24)\nball: Sphere(view, at=[0,0,0], radius=3.2)\nplane: Plane(view, at=[0,0,-1.5], normal=[0,0,1], width=9.2, height=7.8)\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=0)"
+    }
+  ]
+}

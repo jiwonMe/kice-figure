@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 478
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "mathTriangle",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4.3, y=-1, width=9.5, height=6.4\nA: FreePoint(-0.8, 4.3)\nB: FreePoint(-3.3, 0)\nC: FreePoint(4.2, 0)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCA: Segment(C -> A)\nH: Projection(A onto B -> C)\nAH: Segment(A -> H)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top\", pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-left\", pointSize=0)\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-right\", pointSize=0)\nann_H: Annotation(H, visible=true, label=\"$\\mathrm{H}$\", labelPosition=\"bottom\", pointSize=0)\nann_AH: Annotation(AH, visible=true, lineDash=[4,3])\nright: AngleAnnotation(A, H, C, visible=true, markKind=\"right\", radius=20)\nangleB: AngleAnnotation(C, B, A, visible=true, label=\"$\\theta$\", isLatex=true, radius=35)"
+    }
+  ]
+}

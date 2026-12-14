@@ -1,0 +1,19 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-4.3, y=-1, width=9.5, height=6.4
+A: FreePoint(-0.8, 4.3)
+B: FreePoint(-3.3, 0)
+C: FreePoint(4.2, 0)
+AB: Segment(A -> B)
+BC: Segment(B -> C)
+CA: Segment(C -> A)
+H: Projection(A onto B -> C)
+AH: Segment(A -> H)
+---annotations---
+ann_A: Annotation(A, visible=true, label="$\mathrm{A}$", labelPosition="top", pointSize=0)
+ann_B: Annotation(B, visible=true, label="$\mathrm{B}$", labelPosition="bottom-left", pointSize=0)
+ann_C: Annotation(C, visible=true, label="$\mathrm{C}$", labelPosition="bottom-right", pointSize=0)
+ann_H: Annotation(H, visible=true, label="$\mathrm{H}$", labelPosition="bottom", pointSize=0)
+ann_AH: Annotation(AH, visible=true, lineDash=[4,3])
+right: AngleAnnotation(A, H, C, visible=true, markKind="right", radius=20)
+angleB: AngleAnnotation(C, B, A, visible=true, label="$\theta$", isLatex=true, radius=35)

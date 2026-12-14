@@ -2,3 +2,5 @@ node_modules/
 test-results/
 dist/
 .DS_Store
+/vendor/kicedraw/classgeo.mjs
+/vendor/kicedraw/NOTICE.txt

@@ -1,3 +1,5 @@
+import {mathDiagram} from "./math/compile.js";
+import {mathKey, prepareMath, type MathScenes} from "./math/prepare.js";
 import {sedimentSurface} from "./earth/sediment-surface.js";
 import {sedimentBlock} from "./earth/sediment-block.js";
 import {radarChart} from "./charts/radar.js";
@@ -178,6 +180,7 @@ export type MarkSources = Map<string, number[]>;
 
 interface CompileContext {
   sources?: MarkSources;
+  math?: MathScenes;
   allocate: (purpose: string) => string;
   allocateMeasurement: (purpose: string) => string;
   roles: Set<string>;
@@ -368,6 +371,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(strata(mark), mark);
     } else if (mark.type === "comboChart") {
       emit(comboChart(mark), mark);
+    } else if (mark.type === "mathDiagram") {
+      emit(mathDiagram(mark, context.math?.get(mathKey(mark))), mark);
     } else if (mark.type === "bitmapPlate") {
       emit(bitmapPlate(mark), mark);
     } else if (mark.type === "examPaper") {
@@ -475,9 +480,17 @@ export function compileFigure(figure: FigureSpec): Spec {
   return compileFigureInput(figure);
 }
 
+/** Resolve uncached Upmath formulas before lowering to self-contained Vega.
+ * The synchronous path still accepts baked formulas and works offline. */
+export async function compileFigureAsync(input: unknown): Promise<Spec> {
+  const figure = assertFigureSchema(input);
+  const math = await prepareMath(figure.marks ?? []);
+  return compileFigureInput(figure, undefined, undefined, math);
+}
+
 // JSON file readers have an unknown input. Share one validation pass with the
 // typed authoring API before either path enters the compiler.
-export function compileFigureInput(input: unknown, sources?: MarkSources, labels?: TextSources): Spec {
+export function compileFigureInput(input: unknown, sources?: MarkSources, labels?: TextSources, math?: MathScenes): Spec {
   const figure = assertFigureSchema(input);
   const {figureVersion, typography, page, ...spec} = structuredClone(figure);
   spec.$schema = vegaSchema;
@@ -495,7 +508,7 @@ export function compileFigureInput(input: unknown, sources?: MarkSources, labels
     measurementMarks.push(name);
     return name;
   };
-  const context = {sources, allocate, allocateMeasurement, roles: new Set<string>(), config: spec.config, background: spec.background};
+  const context = {sources, math, allocate, allocateMeasurement, roles: new Set<string>(), config: spec.config, background: spec.background};
   if (labels && spec.marks) indexTextOwners(spec.marks);
   compileScope(spec, new Map(), "marks", context);
   if (labels) {

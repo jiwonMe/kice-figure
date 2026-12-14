@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1465,
+    "height": 1051
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "CA26",
+      "x": 0,
+      "y": 0,
+      "width": 1465,
+      "dsl": "# 기저함수와 삼각 단면: 0≤x≤2에서 중점 위에 높이가 밑변에 비례하는 꼭짓점을 올린 사투영.\n@version: \"1.1.0\"\n@printWidthMm: 124\n@frame: x=-0.85, y=-1.1, width=12.55, height=9\nfloorCurve: ParametricCurve(\"1.23*t+0.44*sqrt((2*t+1)*exp(t)+sin(pi*t))\", \"-0.15*t+0.39*sqrt((2*t+1)*exp(t)+sin(pi*t))\", tMin=0, tMax=3)\nridge: ParametricCurve(\"1.23*t+0.22*sqrt((2*t+1)*exp(t)+sin(pi*t))\", \"-0.15*t+1.26*sqrt((2*t+1)*exp(t)+sin(pi*t))\", tMin=0, tMax=2)\nx0: FreePoint(-0.5904, 0.072)\nx1: FreePoint(3.813, -0.465)\nxaxis: Vector(x0 -> x1)\ny0: FreePoint(-0.506, -0.4485)\ny1: FreePoint(5.676, 5.031)\nyaxis: Vector(y0 -> y1)\nA: Intersect(Line(x0 -> x1), Line(y0 -> y1), index=0)\nAF: PointOnPath(floorCurve, t=0)\nAT: PointOnPath(ridge, t=0)\nAAT: Segment(A -> AT)\nATAF: Segment(AT -> AF)\nAAF: Segment(A -> AF)\nB: FreePoint(1.1562, -0.141)\nBF: PointOnPath(floorCurve, t=0.3133333)\nBT: PointOnPath(ridge, t=0.47)\nBBT: Segment(B -> BT)\nBTBF: Segment(BT -> BF)\nBBF: Segment(B -> BF)\nC: FreePoint(2.46, -0.3)\nCF: PointOnPath(floorCurve, t=0.6666667)\nCT: PointOnPath(ridge, t=1)\nCCT: Segment(C -> CT)\nCTCF: Segment(CT -> CF)\nCCF: Segment(C -> CF)\nN: VectorOffset(C, ux=-0.38, uy=-0.3368, offset=0.5077738)\nZ: VectorOffset(CF, ux=3.05, uy=2.7, offset=4.0733893)\nNC: Segment(N -> C)\nCFZ: Segment(CF -> Z)\n---annotations---\nann_AAT: Annotation(AAT, visible=true, lineWidth=2.6)\nann_ATAF: Annotation(ATAF, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_AAF: Annotation(AAF, visible=true, lineWidth=2.6)\nann_BBT: Annotation(BBT, visible=true, lineWidth=2.6)\nann_BTBF: Annotation(BTBF, visible=true, lineWidth=2.6)\nann_BBF: Annotation(BBF, visible=true, lineWidth=2.6)\nann_CCT: Annotation(CCT, visible=true, lineWidth=2.6)\nann_CTCF: Annotation(CTCF, visible=true, lineWidth=2.6)\nann_CCF: Annotation(CCF, visible=true, lineWidth=2.6)\nann_xaxis: Annotation(xaxis, visible=true, lineWidth=1.2)\nann_yaxis: Annotation(yaxis, visible=true, lineWidth=1.2)\nt_eq: Text(x=8.7, y=2.35, fontSize=19, text=\"$y=\\sqrt{(2x+1)e^x+\\sin{\\pi x}}$\", isLatex=true)\nt_x: Text(x=3.65, y=-0.68, text=\"$x$\", isLatex=true)\nt_y: Text(x=5.38, y=5.22, text=\"$y$\", isLatex=true)\nt_o: Text(x=0.05, y=-0.28, text=\"$\\mathrm{O}$\", isLatex=true)\nt_cut: Text(x=2.1, y=-0.87, text=\"$x=2$\", isLatex=true)\nsurface: FillRegion(seedX=2.7, seedY=1, boundaries=\"AAT ridge CTCF CCF xaxis\", fillColor=0, fillOpacity=0.16)\nsection: FillRegion(seedX=1.6, seedY=1, boundaries=\"BBT BTBF BBF\", fillColor=0, fillOpacity=0.3)"
+    }
+  ]
+}

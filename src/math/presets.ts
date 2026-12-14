@@ -1,0 +1,289 @@
+import {pointLabel, readSource, tidy, type directions} from "./source.js";
+import type {MathDiagramMark} from "./types.js";
+
+function sheet(frame: [number, number, number, number], content = "", mm = 60) {
+  const [x, y, width, height] = frame;
+  return [
+    '@version: "1.1.0"',
+    "@printWidthMm: " + mm,
+    "@frame: x=" + x + ", y=" + y + ", width=" + width + ", height=" + height,
+    content.trim(),
+  ]
+    .join("\n")
+    .trimEnd();
+}
+function label(id: string, position: (typeof directions)[number], size = 0, gap?: number) {
+  return (
+    "ann_" +
+    id +
+    ": Annotation(" +
+    id +
+    ', visible=true, label="' +
+    pointLabel(id) +
+    '", labelPosition="' +
+    position +
+    '", pointSize=' +
+    size +
+    (gap ? ", labelDistance=" + gap : "") +
+    ")"
+  );
+}
+function dash(id: string) {
+  return "ann_" + id + ": Annotation(" + id + ", visible=true, lineDash=[4,3])";
+}
+
+/** Executable, small examples shared between insertion, AI grounding and
+ * exported files. Every dependent point stays bound to its construction. */
+export const mathPresets = {
+  mathBlank: {
+    title: "빈 작도판",
+    keywords: "빈 도면 백지 자유 작도 점 선 도형 kicedraw classgeo",
+    dsl: sheet([-5, -3.5, 10, 7]),
+  },
+  mathAxes: {
+    title: "좌표평면",
+    keywords: "원점 좌표축 x축 y축 좌표평면 함수 그래프",
+    dsl: sheet([-5, -3.5, 10, 7], "@axes: xMin=-4.5, xMax=4.3, yMin=-3, yMax=2.8"),
+  },
+  mathTriangle: {
+    title: "삼각형과 수선",
+    keywords: "삼각비 사인 코사인 정사영 직각 수선의 발 각도 높이 빗변 projection",
+    dsl: sheet(
+      [-4.3, -1, 9.5, 6.4],
+      `
+A: FreePoint(-0.8, 4.3)
+B: FreePoint(-3.3, 0)
+C: FreePoint(4.2, 0)
+AB: Segment(A -> B)
+BC: Segment(B -> C)
+CA: Segment(C -> A)
+H: Projection(A onto B -> C)
+AH: Segment(A -> H)
+---annotations---
+${label("A", "top")}
+${label("B", "bottom-left")}
+${label("C", "bottom-right")}
+${label("H", "bottom")}
+${dash("AH")}
+right: AngleAnnotation(A, H, C, visible=true, markKind="right", radius=20)
+angleB: AngleAnnotation(C, B, A, visible=true, label="$\\theta$", isLatex=true, radius=35)`,
+    ),
+  },
+  mathCentroid: {
+    title: "중선과 무게중심",
+    keywords: "삼각형 넓이 무게중심 비율 중점 이등분선 중선 교점 centroid midpoint",
+    dsl: sheet(
+      [-4.6, -1.3, 10, 6.6],
+      `
+A: FreePoint(-0.9, 4.3)
+B: FreePoint(-3.6, 0)
+C: FreePoint(4.4, 0)
+AB: Segment(A -> B)
+BC: Segment(B -> C)
+CA: Segment(C -> A)
+M: MidPoint(B, C)
+N: MidPoint(A, C)
+G: Centroid(A, B, C)
+AM: Segment(A -> M)
+BN: Segment(B -> N)
+---annotations---
+${label("A", "top")}
+${label("B", "bottom-left")}
+${label("C", "bottom-right")}
+${label("M", "bottom")}
+${label("N", "top-right")}
+${label("G", "bottom-left", 0, 33)}`,
+    ),
+  },
+  mathCircle: {
+    title: "원과 두 접선",
+    keywords: "외부점 원의 접선 접점 반지름 직각 원주각 중심각 현 tangent circle",
+    dsl: sheet(
+      [-3, -3, 8.7, 6],
+      `
+O: FreePoint(0, 0)
+R: FreePoint(0, 2.1)
+P: FreePoint(4.7, 0)
+c: Circle(center=O, through=R)
+T: Tangent(P, Circle(center=O, through=R), index=0)
+S: Tangent(P, Circle(center=O, through=R), index=1)
+OT: Segment(O -> T)
+OS: Segment(O -> S)
+PT: Segment(P -> T)
+PS: Segment(P -> S)
+---annotations---
+${label("O", "left")}
+ann_R: Annotation(R, visible=true, pointSize=0)
+${label("P", "right")}
+${label("T", "bottom-right", 0, 17)}
+${label("S", "top-right", 0, 17)}
+angleT: AngleAnnotation(O, T, P, visible=true, markKind="right", radius=18)
+angleS: AngleAnnotation(P, S, O, visible=true, markKind="right", radius=18)`,
+    ),
+  },
+  mathSemicircle: {
+    title: "반원의 원주각",
+    keywords: "호 지름 직각삼각형 닮음 회전 원주각 삼각함수 부채꼴 arc",
+    dsl: sheet(
+      [-4, -1.05, 8, 5.1],
+      `
+O: FreePoint(0, 0)
+A: FreePoint(3, 0)
+B: RotatePoint(A about O, angle=180)
+P: RotatePoint(A about O, angle=114)
+arc: Arc(center=O, start=A, end=B, direction=ccw)
+AB: Segment(A -> B)
+AP: Segment(A -> P)
+BP: Segment(B -> P)
+---annotations---
+${label("A", "bottom-right")}
+${label("B", "bottom-left")}
+${label("O", "bottom", 2)}
+${label("P", "top")}
+right: AngleAnnotation(A, P, B, visible=true, markKind="right", radius=19)`,
+    ),
+  },
+  mathFunction: {
+    title: "함수와 점선 투영",
+    keywords: "이차함수 포물선 점선 보조선 그래프 좌표 이동 점 축 투영 함수 위의 점 pointonpath",
+    dsl: sheet(
+      [-4.5, -1.4, 9.8, 7.3],
+      `
+@axes: xMin=-4, xMax=4.6, yMin=-1, yMax=5.2
+f: Function("x^2/3+1", xMin=-3.3, xMax=3.5)
+P: PointOnPath(f, t=0.84)
+H: Projection(P onto Axis(x))
+K: Projection(P onto Axis(y))
+PH: Segment(P -> H)
+PK: Segment(P -> K)
+---annotations---
+${label("P", "right")}
+${dash("PH")}
+${dash("PK")}
+ann_H: Annotation(H, visible=true, pointSize=0, label="$a$", labelPosition="bottom")
+ann_K: Annotation(K, visible=true, pointSize=0, label="$f(a)$", labelPosition="left")
+formula: Text(x=-2.8, y=5.25, text="$y=f(x)$", visible=true, isLatex=true)`,
+    ),
+  },
+  mathLimits: {
+    title: "구간별 함수",
+    keywords: "열린 점 닫힌 점 끝점 극한 불연속 좌극한 우극한 연속 조각 함수 open closed",
+    dsl: sheet(
+      [-4.3, -2.7, 9, 6.8],
+      `
+@axes: xMin=-3.8, xMax=4, yMin=-2.3, yMax=3.4
+f: Function("x/2+2", xMin=-3.4, xMax=1.5, endMark="open")
+g: Function("x-3", xMin=1.5, xMax=3.6, startMark="closed")
+P: PointOnPath(f, t=1)
+Q: PointOnPath(g, t=0)
+PQ: Segment(P -> Q)
+---annotations---
+ann_P: Annotation(P, visible=true, pointSize=0)
+ann_Q: Annotation(Q, visible=true, pointSize=0)
+${dash("PQ")}`,
+    ),
+  },
+  mathArea: {
+    title: "두 곡선 사이의 넓이",
+    keywords: "미적분 정적분 적분 이차함수 일차함수 넓이 음영 빗금 교점 영역 채우기 fillregion",
+    dsl: sheet(
+      [-1.5, -1.1, 7.7, 6.2],
+      `
+@axes: xMin=-1, xMax=5.5, yMin=-0.8, yMax=4.4
+f: Function("-x^2+4*x", xMin=0, xMax=4.16)
+g: Function("x/2", xMin=0, xMax=5)
+Q: Intersect(f, g, index=1)
+---annotations---
+shade: FillRegion(seedX=2, seedY=2.5, visible=true, fillColor=0, fillOpacity=0.16)
+${label("Q", "top-right", 0, 39)}
+lf: Text(x=3.85, y=3.87, text="$y=f(x)$", visible=true, isLatex=true)
+lg: Text(x=4.96, y=1.61, text="$y=g(x)$", visible=true, isLatex=true)`,
+    ),
+  },
+  mathTangent: {
+    title: "함수의 접선",
+    keywords: "도함수 미분계수 기울기 접점 외부 한 점 포물선 접선 미적분 tangent",
+    dsl: sheet(
+      [-1.9, -2.35, 6.5, 7.45],
+      `
+@axes: xMin=-1.5, xMax=3.9, yMin=-2, yMax=4.4
+f: Function("x^2/2", xMin=-1.3, xMax=2.9)
+P: FreePoint(0, -1.25)
+T: FuncTangent(P, f, index=0)
+U: DilatePoint(T about P, factor=2.12)
+V: DilatePoint(T about P, factor=-0.28)
+l: Segment(V -> U)
+---annotations---
+${label("P", "bottom-right", 0, 12)}
+${label("T", "top-left", 0, 14)}
+lf: Text(x=1.36, y=3.9, text="$y=f(x)$", visible=true, isLatex=true)`,
+    ),
+  },
+  mathVector: {
+    title: "평행사변형의 벡터",
+    keywords: "기하 평면벡터 합 벡터 덧셈 평행이동 대각선 화살표 평행사변형 vector",
+    dsl: sheet(
+      [-1, -1, 8.9, 5.8],
+      `
+O: FreePoint(0, 0)
+A: FreePoint(5.2, 0)
+B: FreePoint(1.65, 3.75)
+C: TranslatePoint(A by O -> B)
+OA: Vector(O -> A)
+OB: Vector(O -> B)
+OC: Vector(O -> C)
+AC: Segment(A -> C)
+BC: Segment(B -> C)
+---annotations---
+${label("O", "bottom-left")}
+${label("A", "bottom-right")}
+${label("B", "top-left")}
+${label("C", "top-right")}
+${dash("AC")}
+${dash("BC")}`,
+    ),
+  },
+  mathEllipse: {
+    title: "타원과 두 초점",
+    keywords: "기하 이차곡선 타원 장축 단축 초점 거리 ellipse",
+    dsl: sheet(
+      [-5, -3.5, 10, 7],
+      `
+F: FreePoint(-3, 0)
+G: FreePoint(3, 0)
+P: FreePoint(1.4, 2.15)
+e: Ellipse(focus1=F, focus2=G, through=P)
+PF: Segment(P -> F)
+PG: Segment(P -> G)
+FG: Segment(F -> G)
+---annotations---
+${label("F", "bottom", 2)}
+${label("G", "bottom", 2)}
+${label("P", "top")}
+${dash("FG")}`,
+    ),
+  },
+  mathSpace: {
+    title: "구의 평면 단면",
+    keywords: "기하 입체도형 공간도형 구 단면 평면 정사영 투영 입체 숨은선 은선 3d sphere plane",
+    dsl: sheet(
+      [-6.5, -4.9, 13, 9.4],
+      `
+O: FreePoint(0, 0)
+view: Scene3D(origin=O, view="orthographic", azimuth=-66, elevation=24)
+ball: Sphere(view, at=[0,0,0], radius=3.2)
+plane: Plane(view, at=[0,0,-1.5], normal=[0,0,1], width=9.2, height=7.8)
+---annotations---
+ann_O: Annotation(O, visible=true, pointSize=0)`,
+    ),
+  },
+} as const;
+export type MathPreset = keyof typeof mathPresets;
+export const mathPresetIds = Object.keys(mathPresets) as MathPreset[];
+export const isMathPreset = (value: string): value is MathPreset => Object.hasOwn(mathPresets, value);
+export function mathMark(dsl: string, cx: number, cy: number, unit = 1): MathDiagramMark {
+  const {frame} = readSource(dsl);
+  const ratio = frame ? frame.height / frame.width : 0.7;
+  const width = tidy(Math.min(378, 278 / ratio) * unit);
+  return {type: "mathDiagram", x: tidy(cx - width / 2), y: tidy(cy - (width * ratio) / 2), width, dsl};
+}

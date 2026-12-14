@@ -2,13 +2,17 @@ import {readFile, writeFile} from "node:fs/promises";
 import {resolve} from "node:path";
 import {parseArgs} from "node:util";
 import {Marks, parse, type Spec} from "vega";
-import {compileFigureInput} from "../src/compile.js";
+import {setDefaultAutoSelectFamilyAttemptTimeout} from "node:net";
+import {compileFigureAsync} from "../src/compile.js";
 import {renderSVG} from "../src/index.js";
+
+// Allow the first family time to reach the formula service on high-latency links.
+setDefaultAutoSelectFamilyAttemptTimeout(3500);
 
 async function compileInput(input: string) {
   try {
     const figure: unknown = JSON.parse(await readFile(input, "utf8"));
-    return compileFigureInput(figure);
+    return await compileFigureAsync(figure);
   } catch (error) {
     throw new Error(input + ": " + (error instanceof Error ? error.message : String(error)), {cause: error});
   }

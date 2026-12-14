@@ -1,0 +1,295 @@
+{
+  "version": "b9f289156a3168ddbeeb92b528ed1d9475275011",
+  "reproductions": [
+    {
+      "code": "C04",
+      "title": "구간별 함수와 편측극한",
+      "summary": "편측극한: 열린 점과 닫힌 점의 높이를 구분한다.",
+      "dsl": "# 편측극한: 열린 점과 닫힌 점의 높이를 구분한다.\n@version: \"1.1.0\"\n@printWidthMm: 84\n@frame: x=-4.8, y=-1.05, width=9.6, height=6.2\n@axes: xMin=-4.5, xMax=4.5, yMin=-0.9, yMax=4.65, showLabels=false\nleft: Function(\"-x\", xMin=-4, xMax=-1, endMark=\"open\")\narc: Function(\"2+sqrt(1-x^2)\", xMin=-1, xMax=0, startMark=\"closed\", endMark=\"open\")\nrise: Function(\"2*x\", xMin=0, xMax=1, startMark=\"closed\", endMark=\"open\")\nright: Function(\"x\", xMin=1, xMax=4, startMark=\"closed\")\nA: PointOnPath(left, t=1)\nB: PointOnPath(arc, t=0)\nC: PointOnPath(rise, t=1)\nD: PointOnPath(right, t=0)\nU: FreePoint(-1, 0)\nV: FreePoint(1, 0)\nUB: Segment(U -> B)\nVC: Segment(V -> C)\nAD: Segment(A -> D)\nBC: Segment(B -> C)\n---annotations---\nt_x: Text(x=4.4, y=-0.25, text=\"$x$\", isLatex=true)\nt_y: Text(x=-0.23, y=4.5, text=\"$y$\", isLatex=true)\nt_o: Text(x=-0.23, y=-0.25, text=\"$\\mathrm{O}$\", isLatex=true)\nann_A: Annotation(A, visible=true, pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=0)\nann_C: Annotation(C, visible=true, pointSize=0)\nann_D: Annotation(D, visible=true, pointSize=0)\nann_UB: Annotation(UB, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_VC: Annotation(VC, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_AD: Annotation(AD, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_BC: Annotation(BC, visible=true, lineDash=[4,3], lineWidth=1.4)\nt_u: Text(x=-1, y=-0.28, text=\"$-1$\", isLatex=true)\nt_v: Text(x=1, y=-0.28, text=\"$1$\", isLatex=true)\nt_one: Text(x=-0.22, y=1.23, text=\"$1$\", isLatex=true)\nt_two: Text(x=-0.22, y=2.24, text=\"$2$\", isLatex=true)\nt_three: Text(x=-0.22, y=3.24, text=\"$3$\", isLatex=true)\nt_f: Text(x=3.65, y=4.4, text=\"$y=f(x)$\", isLatex=true)"
+    },
+    {
+      "code": "C14",
+      "title": "평행이동한 함수와 두 직선",
+      "summary": "그림에 함수식은 제시되지 않아 평행이동한 로그함수 한 쌍으로 재현한다.",
+      "dsl": "# 그림에 함수식은 제시되지 않아 평행이동한 로그함수 한 쌍으로 재현한다.\n@version: \"1.1.0\"\n@printWidthMm: 92\n@frame: x=-1.6, y=-1.8, width=9.25, height=8.25\n@axes: xMin=-1.3, xMax=7.2, yMin=-1.6, yMax=5.95, showLabels=false\nf: Function(\"1.5*log(x-(1.23))+2.8\", xMin=1.284, xMax=7)\ng: Function(\"1.5*log(x-(-0.64))+2.8\", xMin=-0.586, xMax=7)\nP: PointOnPath(f, t=0.0246676)\nU: VectorOffset(P, ux=1, uy=-2, offset=2.236068)\nV: VectorOffset(P, ux=1, uy=-0.1667, offset=1.0137992)\nsteep: Line(P -> U)\nshallow: Line(P -> V)\nR: Intersect(steep, g, index=0)\nQ: Intersect(shallow, g, index=0)\n---annotations---\nt_x: Text(x=7.15, y=-0.25, text=\"$x$\", isLatex=true)\nt_y: Text(x=-0.23, y=5.75, text=\"$y$\", isLatex=true)\nt_o: Text(x=-0.23, y=-0.25, text=\"$\\mathrm{O}$\", isLatex=true)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_steep: Annotation(steep, visible=true, useGraphRange=true, graphXMin=-1.2, graphXMax=7, graphYMin=-1.6, graphYMax=5.8)\nann_V: Annotation(V, visible=true, pointSize=0)\nann_shallow: Annotation(shallow, visible=true, useGraphRange=true, graphXMin=-1.2, graphXMax=7, graphYMin=-1.6, graphYMax=5.8)\nann_R: Annotation(R, visible=true, label=\"$\\mathrm{R}$\", labelPosition=\"right\", labelDistance=13, pointSize=0)\nann_Q: Annotation(Q, visible=true, label=\"$\\mathrm{Q}$\", labelPosition=\"top-left\", labelDistance=13, pointSize=0)\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"top-right\", labelDistance=13, pointSize=0)\nt_g: Text(x=4.4, y=5.8, text=\"$y=g(x)$\", isLatex=true)\nt_f: Text(x=5.7, y=3.72, text=\"$y=f(x)$\", isLatex=true)"
+    },
+    {
+      "code": "CA26",
+      "title": "삼각형 단면의 입체",
+      "summary": "기저함수와 삼각 단면: 0≤x≤2에서 중점 위에 높이가 밑변에 비례하는 꼭짓점을 올린 사투영.",
+      "dsl": "# 기저함수와 삼각 단면: 0≤x≤2에서 중점 위에 높이가 밑변에 비례하는 꼭짓점을 올린 사투영.\n@version: \"1.1.0\"\n@printWidthMm: 124\n@frame: x=-0.85, y=-1.1, width=12.55, height=9\nfloorCurve: ParametricCurve(\"1.23*t+0.44*sqrt((2*t+1)*exp(t)+sin(pi*t))\", \"-0.15*t+0.39*sqrt((2*t+1)*exp(t)+sin(pi*t))\", tMin=0, tMax=3)\nridge: ParametricCurve(\"1.23*t+0.22*sqrt((2*t+1)*exp(t)+sin(pi*t))\", \"-0.15*t+1.26*sqrt((2*t+1)*exp(t)+sin(pi*t))\", tMin=0, tMax=2)\nx0: FreePoint(-0.5904, 0.072)\nx1: FreePoint(3.813, -0.465)\nxaxis: Vector(x0 -> x1)\ny0: FreePoint(-0.506, -0.4485)\ny1: FreePoint(5.676, 5.031)\nyaxis: Vector(y0 -> y1)\nA: Intersect(Line(x0 -> x1), Line(y0 -> y1), index=0)\nAF: PointOnPath(floorCurve, t=0)\nAT: PointOnPath(ridge, t=0)\nAAT: Segment(A -> AT)\nATAF: Segment(AT -> AF)\nAAF: Segment(A -> AF)\nB: FreePoint(1.1562, -0.141)\nBF: PointOnPath(floorCurve, t=0.3133333)\nBT: PointOnPath(ridge, t=0.47)\nBBT: Segment(B -> BT)\nBTBF: Segment(BT -> BF)\nBBF: Segment(B -> BF)\nC: FreePoint(2.46, -0.3)\nCF: PointOnPath(floorCurve, t=0.6666667)\nCT: PointOnPath(ridge, t=1)\nCCT: Segment(C -> CT)\nCTCF: Segment(CT -> CF)\nCCF: Segment(C -> CF)\nN: VectorOffset(C, ux=-0.38, uy=-0.3368, offset=0.5077738)\nZ: VectorOffset(CF, ux=3.05, uy=2.7, offset=4.0733893)\nNC: Segment(N -> C)\nCFZ: Segment(CF -> Z)\n---annotations---\nann_AAT: Annotation(AAT, visible=true, lineWidth=2.6)\nann_ATAF: Annotation(ATAF, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_AAF: Annotation(AAF, visible=true, lineWidth=2.6)\nann_BBT: Annotation(BBT, visible=true, lineWidth=2.6)\nann_BTBF: Annotation(BTBF, visible=true, lineWidth=2.6)\nann_BBF: Annotation(BBF, visible=true, lineWidth=2.6)\nann_CCT: Annotation(CCT, visible=true, lineWidth=2.6)\nann_CTCF: Annotation(CTCF, visible=true, lineWidth=2.6)\nann_CCF: Annotation(CCF, visible=true, lineWidth=2.6)\nann_xaxis: Annotation(xaxis, visible=true, lineWidth=1.2)\nann_yaxis: Annotation(yaxis, visible=true, lineWidth=1.2)\nt_eq: Text(x=8.7, y=2.35, fontSize=19, text=\"$y=\\sqrt{(2x+1)e^x+\\sin{\\pi x}}$\", isLatex=true)\nt_x: Text(x=3.65, y=-0.68, text=\"$x$\", isLatex=true)\nt_y: Text(x=5.38, y=5.22, text=\"$y$\", isLatex=true)\nt_o: Text(x=0.05, y=-0.28, text=\"$\\mathrm{O}$\", isLatex=true)\nt_cut: Text(x=2.1, y=-0.87, text=\"$x=2$\", isLatex=true)\nsurface: FillRegion(seedX=2.7, seedY=1, boundaries=\"AAT ridge CTCF CCF xaxis\", fillColor=0, fillOpacity=0.16)\nsection: FillRegion(seedX=1.6, seedY=1, boundaries=\"BBT BTBF BBF\", fillColor=0, fillOpacity=0.3)"
+    },
+    {
+      "code": "GE27",
+      "title": "육각기둥의 단면",
+      "summary": "육각기둥의 투영: 위아래 꼭짓점의 대응과 FE의 중점 M에서 자른 삼각 단면.",
+      "dsl": "# 육각기둥의 투영: 위아래 꼭짓점의 대응과 FE의 중점 M에서 자른 삼각 단면.\n@version: \"1.1.0\"\n@printWidthMm: 100\n@frame: x=-1.05, y=-0.65, width=9.15, height=8.55\nH: FreePoint(0, 1.07)\nB: VectorOffset(H, ux=0, uy=4.05, offset=4.05)\nA: VectorOffset(B, ux=0.99, uy=1.4, offset=1.714672)\nF: VectorOffset(A, ux=3.49, uy=0.37, offset=3.5095584)\nC: VectorOffset(B, ux=2.49, uy=-1.06, offset=2.7062335)\nD: TranslatePoint(C by A -> F)\nE: TranslatePoint(F by B -> C)\nG: TranslatePoint(A by B -> H)\nI: TranslatePoint(C by B -> H)\nJ: TranslatePoint(D by B -> H)\nK: TranslatePoint(E by B -> H)\nL: TranslatePoint(F by B -> H)\nM: MidPoint(F, E)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCD: Segment(C -> D)\nDE: Segment(D -> E)\nEF: Segment(E -> F)\nFA: Segment(F -> A)\nHI: Segment(H -> I)\nIJ: Segment(I -> J)\nJK: Segment(J -> K)\nGI: Segment(G -> I)\nIM: Segment(I -> M)\nMG: Segment(M -> G)\nBH: Segment(B -> H)\nCI: Segment(C -> I)\nDJ: Segment(D -> J)\nEK: Segment(E -> K)\nAG: Segment(A -> G)\nFL: Segment(F -> L)\nHG: Segment(H -> G)\nGL: Segment(G -> L)\nLK: Segment(L -> K)\nu: Division(L, G, m=1, n=13, kind=internal)\nv: Division(L, K, m=1, n=13, kind=internal)\nw: Division(L, F, m=1, n=12, kind=internal)\nwu: TranslatePoint(u by L -> w)\nuwu: Segment(u -> wu)\nwuw: Segment(wu -> w)\nwv: TranslatePoint(v by L -> w)\nvwv: Segment(v -> wv)\nwvw: Segment(wv -> w)\n---annotations---\nann_AB: Annotation(AB, visible=true, lineWidth=2.6)\nann_BC: Annotation(BC, visible=true, lineWidth=2.6)\nann_CD: Annotation(CD, visible=true, lineWidth=2.6)\nann_DE: Annotation(DE, visible=true, lineWidth=2.6)\nann_EF: Annotation(EF, visible=true, lineWidth=2.6)\nann_FA: Annotation(FA, visible=true, lineWidth=2.6)\nann_HI: Annotation(HI, visible=true, lineWidth=2.6)\nann_IJ: Annotation(IJ, visible=true, lineWidth=2.6)\nann_JK: Annotation(JK, visible=true, lineWidth=2.6)\nann_GI: Annotation(GI, visible=true, lineWidth=2.6)\nann_IM: Annotation(IM, visible=true, lineWidth=2.6)\nann_MG: Annotation(MG, visible=true, lineWidth=2.6)\nann_BH: Annotation(BH, visible=true, lineWidth=2.6)\nann_CI: Annotation(CI, visible=true, lineWidth=2.6)\nann_DJ: Annotation(DJ, visible=true, lineWidth=2.6)\nann_EK: Annotation(EK, visible=true, lineWidth=2.6)\nann_AG: Annotation(AG, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_FL: Annotation(FL, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_HG: Annotation(HG, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_GL: Annotation(GL, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_LK: Annotation(LK, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top\", labelDistance=13, pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"left\", labelDistance=13, pointSize=0)\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"top\", labelDistance=13, pointSize=0)\nann_D: Annotation(D, visible=true, label=\"$\\mathrm{D}$\", labelPosition=\"top-left\", labelDistance=13, pointSize=0)\nann_E: Annotation(E, visible=true, label=\"$\\mathrm{E}$\", labelPosition=\"right\", labelDistance=13, pointSize=0)\nann_F: Annotation(F, visible=true, label=\"$\\mathrm{F}$\", labelPosition=\"top\", labelDistance=13, pointSize=0)\nann_G: Annotation(G, visible=true, label=\"$\\mathrm{G}$\", labelPosition=\"left\", labelDistance=13, pointSize=0)\nann_H: Annotation(H, visible=true, label=\"$\\mathrm{H}$\", labelPosition=\"left\", labelDistance=13, pointSize=0)\nann_I: Annotation(I, visible=true, label=\"$\\mathrm{I}$\", labelPosition=\"bottom\", labelDistance=13, pointSize=0)\nann_J: Annotation(J, visible=true, label=\"$\\mathrm{J}$\", labelPosition=\"bottom\", labelDistance=13, pointSize=0)\nann_K: Annotation(K, visible=true, label=\"$\\mathrm{K}$\", labelPosition=\"right\", labelDistance=13, pointSize=0)\nann_L: Annotation(L, visible=true, label=\"$\\mathrm{L}$\", labelPosition=\"bottom\", labelDistance=13, pointSize=0)\nann_M: Annotation(M, visible=true, label=\"$\\mathrm{M}$\", labelPosition=\"top\", labelDistance=13, pointSize=0)\nsection: FillRegion(seedX=3.1, seedY=2.8, boundaries=\"GI IM MG\", fillColor=0, fillOpacity=0.16)"
+    },
+    {
+      "code": "GE29",
+      "title": "포물선과 쌍곡선의 교점",
+      "summary": "공통 수평선과 쌍곡선의 두 가지, 우개 포물선 및 준선. 초점거리 p=1로 정규화한다.",
+      "dsl": "# 공통 수평선과 쌍곡선의 두 가지, 우개 포물선 및 준선. 초점거리 p=1로 정규화한다.\n@version: \"1.1.0\"\n@printWidthMm: 100\n@frame: x=-2.5, y=-0.87, width=5.12, height=4.13\n@axes: xMin=-2.3, xMax=2.2, yMin=-0.75, yMax=3.06, showLabels=false\nparab: ParametricCurve(\"t^2/4\", \"t\", tMin=-0.75, tMax=2.96)\nleft: ParametricCurve(\"-0.22-0.47*sqrt(1+((t-1.5)/0.58)^2)\", \"t\", tMin=-0.75, tMax=3)\nright: ParametricCurve(\"-0.22+0.47*sqrt(1+((t-1.5)/0.58)^2)\", \"t\", tMin=-0.75, tMax=3)\nU: FreePoint(-1, -0.75)\nV: VectorOffset(U, ux=0, uy=3.75, offset=3.75)\nUV: Segment(U -> V)\nA: PointOnPath(parab, t=0.606469)\nB: Projection(A onto U -> V)\nAB: Segment(A -> B)\nC: Intersect(AB, left, index=0)\n---annotations---\nt_x: Text(x=2.18, y=-0.25, text=\"$x$\", isLatex=true)\nt_y: Text(x=-0.23, y=3.02, text=\"$y$\", isLatex=true)\nt_o: Text(x=-0.23, y=-0.25, text=\"$\\mathrm{O}$\", isLatex=true)\nann_UV: Annotation(UV, visible=true, lineWidth=2.6)\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"right\", labelDistance=13, pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"left\", labelDistance=13, pointSize=0)\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-right\", labelDistance=13, pointSize=0)\nt_F: Text(x=0.94, y=-0.15, text=\"$\\mathrm{F}$\", isLatex=true)\nt_eq: Text(x=2.03, y=2.57, text=\"$y^2=4px$\", isLatex=true)\nsquare: AngleAnnotation(V, B, A, visible=true, markKind=\"right\", radius=16)"
+    },
+    {
+      "code": "GE30",
+      "title": "구와 절단 평면",
+      "summary": "구의 평면 단면: 투영 타원과 구면 외곽은 별개이며 가려지는 구간은 점선이다.",
+      "dsl": "# 구의 평면 단면: 투영 타원과 구면 외곽은 별개이며 가려지는 구간은 점선이다.\n@version: \"1.1.0\"\n@printWidthMm: 117\n@frame: x=-6.5, y=-4.55, width=13, height=8.4\nO: FreePoint(0, 0)\nH: VectorOffset(O, ux=0, uy=-2.065, offset=2.065)\nOH: Segment(O -> H)\nrim: ParametricCurve(\"2.4573227*cos(t)\", \"-2.065+0.855*sin(t)\", tMin=-0.3391252, tMax=3.4807179)\nlip: ParametricCurve(\"2.4573227*cos(t)\", \"-2.065+0.855*sin(t)\", tMin=3.4807179, tMax=5.944060107179586)\nsil: ParametricCurve(\"3.3*cos(t)\", \"3.3*sin(t)\", tMin=-0.7922674, tMax=3.9338601)\nocc: ParametricCurve(\"3.3*cos(t)\", \"3.3*sin(t)\", tMin=3.9338601, tMax=5.4909179)\nA: PointOnPath(lip, t=0.2874438)\nB: PointOnPath(rim, t=0.3629266)\nC: PointOnPath(rim, t=0)\nD: VectorOffset(C, ux=0, uy=4.14, offset=4.14)\nU: VectorOffset(D, ux=0, uy=1.1, offset=1.1)\nV: VectorOffset(C, ux=0, uy=-0.72, offset=0.72)\nCD: Segment(C -> D)\nDU: Segment(D -> U)\nVC: Segment(V -> C)\nP: FreePoint(-6.08, -2.62)\nQ: FreePoint(-1.68, 0)\nS: FreePoint(1.68, -4.13)\nT: FreePoint(6.08, -1.51)\nI: Division(P, Q, m=0.6597088, n=0.3402912, kind=internal)\nPI: Segment(P -> I)\nIQ: Segment(I -> Q)\nJ: Division(T, Q, m=0.3759534, n=0.6240466, kind=internal)\nTJ: Segment(T -> J)\nJQ: Segment(J -> Q)\nPS: Segment(P -> S)\nST: Segment(S -> T)\n---annotations---\nann_O: Annotation(O, visible=true, label=\"$\\mathrm{O}$\", labelPosition=\"top\", labelDistance=13, pointSize=4)\nann_H: Annotation(H, visible=true, label=\"$\\mathrm{H}$\", labelPosition=\"left\", labelDistance=13, pointSize=4)\nann_rim: Annotation(rim, visible=true, lineDash=[4,3], lineWidth=1.2)\nann_occ: Annotation(occ, visible=true, lineDash=[4,3], lineWidth=1.2)\nann_sil: Annotation(sil, visible=true, lineWidth=2.8)\nann_CD: Annotation(CD, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_DU: Annotation(DU, visible=true, lineWidth=2.6)\nann_VC: Annotation(VC, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", labelDistance=13, pointSize=4)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"top-left\", labelDistance=13, pointSize=4)\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-right\", labelDistance=13, pointSize=4)\nann_D: Annotation(D, visible=true, label=\"$\\mathrm{D}$\", labelPosition=\"left\", labelDistance=13, pointSize=4)\nann_PI: Annotation(PI, visible=true, lineWidth=2.6)\nann_IQ: Annotation(IQ, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_TJ: Annotation(TJ, visible=true, lineWidth=2.6)\nann_JQ: Annotation(JQ, visible=true, lineDash=[4,3], lineWidth=1.4)\nann_PS: Annotation(PS, visible=true, lineWidth=2.6)\nann_ST: Annotation(ST, visible=true, lineWidth=2.6)\nt_alpha: Text(x=-5.22, y=-2.47, text=\"$\\alpha$\", isLatex=true)\nt_s: Text(x=-3.06, y=2.18, text=\"$S_1$\", isLatex=true)\nt_c: Text(x=-2.15, y=-1.17, text=\"$C_1$\", isLatex=true)\ndisc: FillRegion(seedX=0.4, seedY=-2.1, boundaries=\"rim lip\", fillColor=0, fillOpacity=0.16)"
+    }
+  ],
+  "catalogue": [
+    {
+      "code": "CAL-01",
+      "title": "포물선과 x축 사이 넓이 (정적분 빗금)",
+      "summary": "포물선과 축을 경계로 잡고 수직선까지의 정적분을 표시한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=4, yMin=-1, yMax=5\nf: Function(\"x^2\", xMin=-1, xMax=2.2)\nA: FreePoint(2, 0)\nB: FreePoint(2, 4.5)\ns: Segment(A -> B)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$2$\", labelPosition=\"bottom\", pointSize=0)\nfr: FillRegion(seedX=1.5, seedY=0.5, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\")\nt1: Text(x=1, y=4, text=\"$y=x^2$\", isLatex=true, visible=true)"
+    },
+    {
+      "code": "CAL-02",
+      "title": "구간별 함수: 열린 점과 닫힌 점",
+      "summary": "구간 경계에서 같은 x에 열린 점과 닫힌 점을 구분한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-2, xMax=4, yMin=-2, yMax=4\nf1: Function(\"x+1\", xMin=-2, xMax=1)\nf2: Function(\"2-x\", xMin=1, xMax=4)\nP: FreePoint(1, 2)\nQ: FreePoint(1, 1)\n---annotations---\nann_P: Annotation(P, visible=true, pointShape=\"hollow\", pointSize=4)\nann_Q: Annotation(Q, visible=true, pointSize=4)\nt1: Text(x=3.2, y=1.3, text=\"$y=f(x)$\", isLatex=true)"
+    },
+    {
+      "code": "CAL-03",
+      "title": "이차함수와 x축의 교점",
+      "summary": "좌표축을 교점 소스로 사용해 이차함수의 절편을 표시한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-3, xMax=4, yMin=-5, yMax=4\nf: Function(\"x^2-x-2\", xMin=-2.5, xMax=3.5)\nA: Intersect(Axis(x), f, index=0)\nB: Intersect(Axis(x), f, index=1)\nC: Intersect(Axis(y), f, index=0)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", pointSize=3)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"top-right\", pointSize=3)\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"left\", pointSize=3)"
+    },
+    {
+      "code": "CAL-04",
+      "title": "두 곡선 사이 넓이",
+      "summary": "두 그래프 사이 닫힌 면에 시드를 두어 적분 구간을 구분한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=3, yMin=-1, yMax=5\nf: Function(\"x^2\", xMin=-0.5, xMax=2.3)\ng: Function(\"2*x\", xMin=-0.5, xMax=2.3)\n---annotations---\nfr: FillRegion(seedX=1, seedY=1.5, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternAngle=135, patternSpacing=5)\nt1: Text(x=1.05, y=4.4, text=\"$y=x^2$\", isLatex=true)\nt2: Text(x=2.7, y=3.4, text=\"$y=2x$\", isLatex=true)"
+    },
+    {
+      "code": "CAL-05",
+      "title": "외부점에서 삼차함수에 그은 접선",
+      "summary": "외부점과 곡선에서 접점을 구한 뒤 두 점을 잇는다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-2, xMax=4, yMin=-3, yMax=5\nf: Function(\"x^3-3*x\", xMin=-2.1, xMax=2.3)\nP: FreePoint(3, -2)\nT: FuncTangent(P, f, index=0)\ntl: Line(P -> T)\n---annotations---\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"bottom-left\", labelDistance=30, pointSize=0)\nann_T: Annotation(T, visible=true, label=\"$\\mathrm{T}$\", labelPosition=\"bottom-left\", labelDistance=30, pointSize=0)\nt1: Text(x=0.9, y=4.1, text=\"$y=f(x)$\", isLatex=true)"
+    },
+    {
+      "code": "CAL-06",
+      "title": "절댓값 함수와 축 라벨 변경",
+      "summary": "절댓값으로 접어 올린 그래프의 뾰족점을 확인한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-3, xMax=3, yMin=-1, yMax=3, xLabel=\"t\", yLabel=\"s\"\nf: Function(\"abs(x)-1\", xMin=-3, xMax=3)\nA: Intersect(Axis(x), f, index=0)\nB: Intersect(Axis(x), f, index=1)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$-1$\", labelPosition=\"bottom-left\", pointSize=3)\nann_B: Annotation(B, visible=true, label=\"$1$\", labelPosition=\"bottom-right\", pointSize=3)\nfr: FillRegion(seedX=0.4, seedY=-0.2, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternSpacing=4)"
+    },
+    {
+      "code": "CAL-07",
+      "title": "삼차함수의 극점과 변곡점",
+      "summary": "두 수평 접점의 중점이 변곡점에 해당하는 대칭 구조를 읽는다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3, y=-3.4, width=6, height=7\n@axes: xMin=-2.6, xMax=2.6, yMin=-2.8, yMax=2.8\nf: Function(\"x^3-3*x\", xMin=-2.1, xMax=2.1)\nU: FreePoint(-2, 0)\nV: FreePoint(2, 0)\nA: FuncParallelTangent(U -> V, f, index=0)\nB: FuncParallelTangent(U -> V, f, index=1)\nI: MidPoint(A, B)\nAB: Segment(A -> B)\n---annotations---\nann_U: Annotation(U, visible=false)\nann_V: Annotation(V, visible=false)\nann_AB: Annotation(AB, visible=true, lineDash=[4,4])\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", pointSize=0)"
+    },
+    {
+      "code": "CAL-08",
+      "title": "움직이는 수평선과 삼차함수",
+      "summary": "수평선 높이에 따라 실근이 한 개 또는 세 개가 되는 두 경우를 비교한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3, y=-3.2, width=6.5, height=7.4\n@axes: xMin=-2.5, xMax=2.7, yMin=-2.7, yMax=3.6\nf: Function(\"x^3-3*x\", xMin=-2.1, xMax=2.2)\ng: Function(\"1\", xMin=-2.4, xMax=2.4)\nh: Function(\"3\", xMin=-2.4, xMax=2.4)\nP0: Intersect(f, g, index=0)\nP1: Intersect(f, g, index=1)\nP2: Intersect(f, g, index=2)\nQ: Intersect(f, h, index=0)\n---annotations---\nann_h: Annotation(h, visible=true, lineDash=[4,4])\nann_P0: Annotation(P0, visible=true, pointSize=3)\nann_P1: Annotation(P1, visible=true, pointSize=3)\nann_P2: Annotation(P2, visible=true, pointSize=3)\nann_Q: Annotation(Q, visible=true, pointSize=3)"
+    },
+    {
+      "code": "CAL-09",
+      "title": "도함수의 부호와 극값의 위치",
+      "summary": "도함수의 두 영점을 지나며 원함수의 극점으로 이어지는 수선을 그린다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3.3, y=-3.8, width=6.8, height=8.2\n@axes: xMin=-3, xMax=3, yMin=-3.3, yMax=3.8\nf: Function(\"x^3/3-x\", xMin=-2.4, xMax=2.4)\nd: Function(\"x^2-1\", xMin=-2.1, xMax=2.1)\nU: FreePoint(0, 0)\nV: FreePoint(1, 0)\nA: FuncParallelTangent(U -> V, f, index=0)\nB: FuncParallelTangent(U -> V, f, index=1)\nH: Projection(A onto U -> V)\nK: Projection(B onto U -> V)\nAH: Segment(A -> H)\nBK: Segment(B -> K)\n---annotations---\nann_U: Annotation(U, visible=false)\nann_V: Annotation(V, visible=false)\nann_AH: Annotation(AH, visible=true, lineDash=[4,4])\nann_BK: Annotation(BK, visible=true, lineDash=[4,4])\nt: Text(x=-1, y=3.3, text=\"$y=f'(x)$\", isLatex=true)\nl: Text(x=1.8, y=-2, text=\"$y=f(x)$\", isLatex=true)"
+    },
+    {
+      "code": "CAL-10",
+      "title": "역함수 정적분의 넓이 분할",
+      "summary": "단조함수와 역함수 사이 영역을 y=x로 나누어 대칭인 두 부분을 비교한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-0.8, y=-0.8, width=3.3, height=3.3\n@axes: xMin=-0.3, xMax=2.1, yMin=-0.3, yMax=2.1\nf: Function(\"x^2\", xMin=0, xMax=1.4)\ng: Function(\"sqrt(x)\", xMin=0, xMax=1.95)\nh: Function(\"x\", xMin=0, xMax=1.85)\n---annotations---\nann_h: Annotation(h, visible=true, lineDash=[4,4])\nfr: FillRegion(seedX=0.45, seedY=0.57, visible=true, fillColor=0, fillOpacity=0.18)"
+    },
+    {
+      "code": "EXP-01",
+      "title": "지수·로그함수 그래프와 y=x 대칭",
+      "summary": "역함수 쌍을 점선 y=x 양쪽에 배치한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-2, xMax=5, yMin=-2, yMax=5\ne: Function(\"2^x\", xMin=-2, xMax=2.2)\nl: Function(\"log(x)/log(2)\", xMin=0.25, xMax=4.6)\nO: FreePoint(0, 0)\nU: FreePoint(1, 1)\ndiag: Line(O -> U)\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=0)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_diag: Annotation(diag, visible=true, lineDash=[4,4])\nt1: Text(x=0.6, y=4.3, text=\"$y=2^x$\", isLatex=true)\nt2: Text(x=4.3, y=1.6, text=\"$y=\\log_2 x$\", isLatex=true)"
+    },
+    {
+      "code": "EXP-02",
+      "title": "유리함수와 점근선 (점선)",
+      "summary": "정의역을 두 갈래로 나누고 수평·수직 점근선을 점선으로 표시한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-4, xMax=6, yMin=-4, yMax=6\nf1: Function(\"1/(x-1)+2\", xMin=-4, xMax=0.8)\nf2: Function(\"1/(x-1)+2\", xMin=1.2, xMax=6)\nV1: FreePoint(1, -4)\nV2: FreePoint(1, 6)\nH1: FreePoint(-4, 2)\nH2: FreePoint(6, 2)\nva: Segment(V1 -> V2)\nha: Segment(H1 -> H2)\n---annotations---\nann_V1: Annotation(V1, visible=true, pointSize=0)\nann_V2: Annotation(V2, visible=true, pointSize=0)\nann_H1: Annotation(H1, visible=true, pointSize=0)\nann_H2: Annotation(H2, visible=true, pointSize=0)\nann_va: Annotation(va, visible=true, lineDash=[4,4])\nann_ha: Annotation(ha, visible=true, lineDash=[4,4])\nt1: Text(x=2.3, y=-0.7, text=\"$x=1$\", isLatex=true)\nt2: Text(x=4.8, y=1.3, text=\"$y=2$\", isLatex=true)"
+    },
+    {
+      "code": "EXP-03",
+      "title": "무리함수와 직선 사이 넓이 (세로 빗금)",
+      "summary": "제곱근 그래프와 축 사이의 넓이를 수직 경계까지 표시한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=5, yMin=-1, yMax=3\nf: Function(\"sqrt(x)\", xMin=0, xMax=4.5)\nA: FreePoint(4, 0)\nB: FreePoint(4, 2.6)\ns: Segment(A -> B)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$4$\", labelPosition=\"bottom\", pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=0)\nfr: FillRegion(seedX=3, seedY=0.5, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternAngle=90, patternSpacing=4)\nt1: Text(x=2.2, y=2.2, text=\"$y=\\sqrt{x}$\", isLatex=true)"
+    },
+    {
+      "code": "EXP-04",
+      "title": "지수·로그 역함수와 직각삼각형",
+      "summary": "기울기 −1인 선 위의 두 교점은 y=x에 대칭이다. 중점에서 직각이 생긴다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1, y=-1, width=5, height=5\n@axes: xMin=-0.5, xMax=3.4, yMin=-0.5, yMax=3.4\nf: Function(\"2^x\", xMin=-0.6, xMax=1.8)\ng: Function(\"log(x)/log(2)\", xMin=0.7, xMax=3.4)\ns: Function(\"3-x\", xMin=0, xMax=3)\nO: FreePoint(0, 0)\nA: Intersect(s, f, index=0)\nB: Intersect(s, g, index=0)\nM: MidPoint(A, B)\nOM: Segment(O -> M)\nOA: Segment(O -> A)\n---annotations---\nann_OM: Annotation(OM, visible=true, lineDash=[4,4])\nr: AngleAnnotation(O, M, A, visible=true, markKind=\"right\", radius=16)"
+    },
+    {
+      "code": "EXP-05",
+      "title": "이동한 지수함수의 세로 절편",
+      "summary": "두 함수에 같은 수직선을 그어 교점 사이의 선분과 둘러싸인 넓이를 연결한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1.2, y=-0.8, width=4.4, height=6.6\n@axes: xMin=-0.7, xMax=2.7, yMin=-0.3, yMax=5.3\nf: Function(\"2^x\", xMin=0, xMax=2.2)\ng: Function(\"2^(x-1)\", xMin=0, xMax=2.2)\nA: FreePoint(2, 0)\nB: FreePoint(2, 5)\ns: Line(A -> B)\nP: Intersect(s, f, index=0)\nQ: Intersect(s, g, index=0)\nPQ: Segment(P -> Q)\n---annotations---\nann_s: Annotation(s, visible=false)\nann_A: Annotation(A, visible=false)\nann_B: Annotation(B, visible=false)\nfr: FillRegion(seedX=1, seedY=1.5, visible=true, fillColor=0, fillOpacity=0.18)\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"top-left\", pointSize=0)\nann_Q: Annotation(Q, visible=true, label=\"$\\mathrm{Q}$\", labelPosition=\"bottom-right\", pointSize=0)"
+    },
+    {
+      "code": "EXP-06",
+      "title": "절댓값 로그함수의 두 교점",
+      "summary": "같은 양의 함수값을 갖는 두 x좌표의 곱이 1인 구조를 읽는다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-0.9, y=-0.8, width=5.8, height=4.6\n@axes: xMin=-0.4, xMax=4.4, yMin=-0.3, yMax=3.1\nf: Function(\"abs(log(x)/log(2))\", xMin=0.12, xMax=4.2)\ng: Function(\"1.5\", xMin=0.1, xMax=4.2)\nA: Intersect(f, g, index=0)\nB: Intersect(f, g, index=1)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"bottom-left\", pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", pointSize=0)"
+    },
+    {
+      "code": "TRI-01",
+      "title": "삼각형과 각 표시, 독립 텍스트",
+      "summary": "삼각형에서 내린 수선에 직각 표식을, 밑각에는 호를 쓴다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4, y=-1.8, width=9, height=7\nA: FreePoint(0, 4)\nB: FreePoint(-3, 0)\nC: FreePoint(4, 0)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCA: Segment(C -> A)\nH: Projection(A onto B -> C)\nAH: Segment(A -> H)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top\")\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-left\")\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-right\")\nann_H: Annotation(H, visible=true, label=\"$\\mathrm{H}$\", labelPosition=\"bottom\")\nann_AH: Annotation(AH, visible=true, lineDash=[4,4])\nang_H: AngleAnnotation(A, H, C, visible=true, markKind=\"right\", radius=14)\nang_B: AngleAnnotation(C, B, A, visible=true, label=\"$\\theta$\", isLatex=true, radius=28)\nt1: Text(x=0.5, y=-1.2, text=\"$7$\", isLatex=true)"
+    },
+    {
+      "code": "TRI-02",
+      "title": "원과 현으로 둘러싸인 활꼴 (회색 음영)",
+      "summary": "원 위 두 점을 잇는 현 위쪽의 활꼴만 채운다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\nO: FreePoint(0, 0)\nR: FreePoint(3, 0)\nc: Circle(center=O, through=R)\nP: ArcEnd(center=O, radiusPoint=R, angle=1.0471975512)\nQ: ArcEnd(center=O, radiusPoint=R, angle=2.0943951024)\nPQ: Segment(P -> Q)\n---annotations---\nann_O: Annotation(O, visible=true, label=\"$\\mathrm{O}$\", labelPosition=\"bottom\", pointSize=2)\nann_R: Annotation(R, visible=true, pointSize=0)\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"top-right\", pointSize=2)\nann_Q: Annotation(Q, visible=true, label=\"$\\mathrm{Q}$\", labelPosition=\"top-left\", pointSize=2)\nfr: FillRegion(seedX=0, seedY=2.8, visible=true, fillColor=0, fillOpacity=0.25)"
+    },
+    {
+      "code": "TRI-03",
+      "title": "원에 내접하는 사각형",
+      "summary": "내접 사각형의 대각선을 그어 같은 현을 바라보는 원주각을 비교한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4.2, y=-4.1, width=8.4, height=8.2\nO: FreePoint(0, 0)\nA: FreePoint(3, 0)\nc: Circle(center=O, through=A)\nB: RotatePoint(A about O, angle=68)\nC: RotatePoint(A about O, angle=153)\nD: RotatePoint(A about O, angle=246)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCD: Segment(C -> D)\nDA: Segment(D -> A)\nAC: Segment(A -> C)\n---annotations---\nann_O: Annotation(O, visible=false)\nann_AC: Annotation(AC, visible=true, lineDash=[4,4])\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"top\", pointSize=0)\nann_D: Annotation(D, visible=true, label=\"$\\mathrm{D}$\", labelPosition=\"bottom\", pointSize=0)"
+    },
+    {
+      "code": "TRI-04",
+      "title": "지름을 빗변으로 하는 삼각형",
+      "summary": "반원 위의 점을 옮겨도 지름을 바라보는 각이 직각임을 보인다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4, y=-1.2, width=8, height=5.4\nO: FreePoint(0, 0)\nA: FreePoint(3, 0)\nB: RotatePoint(A about O, angle=180)\nP: RotatePoint(A about O, angle=64)\narc: Arc(center=O, start=A, end=B, direction=ccw)\nAP: Segment(A -> P)\nPB: Segment(P -> B)\nBA: Segment(B -> A)\n---annotations---\nann_O: Annotation(O, visible=false)\nr: AngleAnnotation(A, P, B, visible=true, markKind=\"right\", radius=20)"
+    },
+    {
+      "code": "TRI-05",
+      "title": "사인함수와 수평선",
+      "summary": "한 주기의 두 교점이 극대점의 수직선을 기준으로 대칭임을 표시한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 80\n@frame: x=-0.9, y=-1.9, width=8.4, height=4\n@axes: xMin=-0.5, xMax=6.8, yMin=-1.5, yMax=1.65\nf: Function(\"sin(x)\", xMin=0, xMax=6.28)\ng: Function(\"0.55\", xMin=0, xMax=6.28)\nA: Intersect(f, g, index=0)\nB: Intersect(f, g, index=1)\nM: MidPoint(A, B)\nU: FreePoint(0, 0)\nV: FreePoint(1, 0)\nH: Projection(M onto U -> V)\nMH: Segment(M -> H)\n---annotations---\nann_U: Annotation(U, visible=false)\nann_V: Annotation(V, visible=false)\nann_MH: Annotation(MH, visible=true, lineDash=[4,4])\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"top-right\", pointSize=0)"
+    },
+    {
+      "code": "TRI-06",
+      "title": "삼각형의 내접원과 외접원",
+      "summary": "세 꼭짓점을 지나는 원과 세 변에 접하는 원을 한 도형에서 구분한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1.5, y=-2.4, width=8.5, height=8.5\nA: FreePoint(0, 0)\nB: FreePoint(5, 0)\nC: FreePoint(1.8, 3.1)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCA: Segment(C -> A)\nout: Circumcircle[A, B, C]\nins: Incircle[A -> B, B -> C, C -> A]\n---annotations---\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"top\", pointSize=0)"
+    },
+    {
+      "code": "TRI-07",
+      "title": "각의 이등분선으로 나눈 두 삼각형",
+      "summary": "각의 이등분선과 맞은편 변의 교점을 잡아 두 삼각형의 공통변을 표시한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1, y=-1.2, width=7, height=6\nA: FreePoint(0, 0)\nB: FreePoint(5, 0)\nC: FreePoint(1.8, 3.1)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCA: Segment(C -> A)\nbis: AngleBisector(B, A, C, kind=internal)\nD: Intersect(bis, BC, index=0)\nAD: Segment(A -> D)\n---annotations---\nann_bis: Annotation(bis, visible=false)\nann_D: Annotation(D, visible=true, label=\"$\\mathrm{D}$\", labelPosition=\"top-right\", labelDistance=25, pointSize=0)\na: AngleAnnotation(B, A, D, visible=true, radius=27)\nb: AngleAnnotation(D, A, C, visible=true, radius=27)"
+    },
+    {
+      "code": "SEQ-01",
+      "title": "자연수 정의역의 수열",
+      "summary": "함수 위의 자연수 입력만 점으로 남겨 연속 그래프와 수열을 구분한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1, y=-1, width=7, height=6\n@axes: xMin=-0.5, xMax=5.6, yMin=-0.5, yMax=4.5\nf: Function(\"1+x/2\", xMin=0, xMax=6)\nP1: PointOnPath(f, t=0.16666667)\nP2: PointOnPath(f, t=0.33333333)\nP3: PointOnPath(f, t=0.5)\nP4: PointOnPath(f, t=0.66666667)\nP5: PointOnPath(f, t=0.83333333)\n---annotations---\nann_f: Annotation(f, visible=false)\nann_P1: Annotation(P1, visible=true, pointSize=4)\nann_P2: Annotation(P2, visible=true, pointSize=4)\nann_P3: Annotation(P3, visible=true, pointSize=4)\nann_P4: Annotation(P4, visible=true, pointSize=4)\nann_P5: Annotation(P5, visible=true, pointSize=4)"
+    },
+    {
+      "code": "SEQ-02",
+      "title": "포물선 위의 점열과 투영",
+      "summary": "서로 다른 매개변수에서 잡은 점들을 x축에 투영해 좌표열을 읽는다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1, y=-1, width=5.6, height=5.2\n@axes: xMin=-0.5, xMax=4.1, yMin=-0.5, yMax=3.7\nf: Function(\"x^2/4\", xMin=0, xMax=3.7)\nO: FreePoint(0, 0)\nU: FreePoint(1, 0)\nA: PointOnPath(f, t=0.25)\nB: PointOnPath(f, t=0.57)\nC: PointOnPath(f, t=0.88)\nH: Projection(A onto O -> U)\nK: Projection(B onto O -> U)\nL: Projection(C onto O -> U)\nAH: Segment(A -> H)\nBK: Segment(B -> K)\nCL: Segment(C -> L)\n---annotations---\nann_O: Annotation(O, visible=false)\nann_U: Annotation(U, visible=false)\nann_AH: Annotation(AH, visible=true, lineDash=[4,4])\nann_BK: Annotation(BK, visible=true, lineDash=[4,4])\nann_CL: Annotation(CL, visible=true, lineDash=[4,4])\nann_A: Annotation(A, visible=true, pointSize=3)\nann_B: Annotation(B, visible=true, pointSize=3)\nann_C: Annotation(C, visible=true, pointSize=3)"
+    },
+    {
+      "code": "SEQ-03",
+      "title": "정삼각형의 반복 내접",
+      "summary": "무게중심을 중심으로 −1/2배 축소를 두 번 적용해 내접 닮음비를 보인다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1, y=-0.9, width=7.5, height=6.3\nA: FreePoint(0, 0)\nB: FreePoint(5, 0)\nC: RotatePoint(B about A, angle=60)\nG: Centroid(A, B, C)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCA: Segment(C -> A)\nD: DilatePoint(A about G, factor=-0.5)\nE: DilatePoint(B about G, factor=-0.5)\nF: DilatePoint(C about G, factor=-0.5)\nH: DilatePoint(D about G, factor=-0.5)\nI: DilatePoint(E about G, factor=-0.5)\nJ: DilatePoint(F about G, factor=-0.5)\nDE: Segment(D -> E)\nEF: Segment(E -> F)\nFD: Segment(F -> D)\nHI: Segment(H -> I)\nIJ: Segment(I -> J)\nJH: Segment(J -> H)\n---annotations---\nann_G: Annotation(G, visible=false)"
+    },
+    {
+      "code": "SEQ-04",
+      "title": "사분원과 내접 정사각형의 반복",
+      "summary": "반지름의 45도 방향 점을 축에 투영해 정사각형을 만들고 더 작은 사분원에서 반복한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-0.8, y=-0.8, width=5, height=5\nO: FreePoint(0, 0)\nA: FreePoint(3, 0)\nB: RotatePoint(A about O, angle=90)\narc: Arc(center=O, start=A, end=B, direction=ccw)\nAO: Segment(A -> O)\nOB: Segment(O -> B)\nP: RotatePoint(A about O, angle=45)\nH: Projection(P onto O -> A)\nK: Projection(P onto O -> B)\nHP: Segment(H -> P)\nPK: Segment(P -> K)\narc2: Arc(center=O, start=H, end=K, direction=ccw)\nQ: RotatePoint(H about O, angle=45)\nU: Projection(Q onto O -> A)\nV: Projection(Q onto O -> B)\nUQ: Segment(U -> Q)\nQV: Segment(Q -> V)\n---annotations---"
+    },
+    {
+      "code": "SEQ-05",
+      "title": "동심원에 포함되는 격자점 수열",
+      "summary": "반지름 1, 2인 두 원판 안의 정수 좌표를 표시하고 누적 개수를 비교한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3, y=-3, width=6, height=6\n@axes: xMin=-2.5, xMax=2.5, yMin=-2.5, yMax=2.5\nO: FreePoint(0, 0)\nc: Circle(center=O, radius=1)\nd: Circle(center=O, radius=2)\nP0: FreePoint(-2, 0)\nP1: FreePoint(-1, -1)\nP2: FreePoint(-1, 0)\nP3: FreePoint(-1, 1)\nP4: FreePoint(0, -2)\nP5: FreePoint(0, -1)\nP6: FreePoint(0, 1)\nP7: FreePoint(0, 2)\nP8: FreePoint(1, -1)\nP9: FreePoint(1, 0)\nP10: FreePoint(1, 1)\nP11: FreePoint(2, 0)\n---annotations---"
+    },
+    {
+      "code": "CON-01",
+      "title": "포물선의 초점과 준선",
+      "summary": "포물선 위 점에서 초점과 준선까지의 같은 거리를 두 선분으로 비교한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4, y=-2.5, width=8, height=7\nF: FreePoint(0, 1)\nA: FreePoint(-3, -1)\nB: FreePoint(3, -1)\nd: Line(A -> B)\nf: QuadraticFD(focus=F, directrix=A -> B)\nU: FreePoint(2, 0)\nV: FreePoint(2, 2)\nv: Line(U -> V)\nP: Intersect(f, v, index=0)\nH: Projection(P onto A -> B)\nPH: Segment(P -> H)\nPF: Segment(P -> F)\n---annotations---\nann_U: Annotation(U, visible=false)\nann_V: Annotation(V, visible=false)\nann_v: Annotation(v, visible=false)\nann_A: Annotation(A, visible=false)\nann_B: Annotation(B, visible=false)\nann_d: Annotation(d, visible=true, lineDash=[4,4])\nann_F: Annotation(F, visible=true, label=\"$\\mathrm{F}$\", labelPosition=\"top-left\", pointSize=0)\nann_H: Annotation(H, visible=true, label=\"$\\mathrm{H}$\", labelPosition=\"bottom-right\", pointSize=0)"
+    },
+    {
+      "code": "CON-02",
+      "title": "두 초점과 타원 위의 삼각형",
+      "summary": "타원 위의 점이 움직여도 두 초점까지 거리의 합이 일정하다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4, y=-3, width=8, height=6\nF: FreePoint(-2, 0)\nG: FreePoint(2, 0)\nP: FreePoint(0.6, 2)\ne: Ellipse(focus1=F, focus2=G, through=P)\nFP: Segment(F -> P)\nPG: Segment(P -> G)\nGF: Segment(G -> F)\n---annotations---\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"top\", pointSize=0)\nann_F: Annotation(F, visible=true, label=\"$\\mathrm{F}$\", labelPosition=\"bottom\", pointSize=0)\nann_G: Annotation(G, visible=true, label=\"$\\mathrm{G}$\", labelPosition=\"bottom\", pointSize=0)"
+    },
+    {
+      "code": "CON-03",
+      "title": "쌍곡선의 점근선과 두 접선",
+      "summary": "보조 직사각형 꼭짓점으로 점근선을 정하고 외부점에서 두 접점을 구한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 80\n@frame: x=-8, y=-6, width=16, height=12\nF1:FreePoint(-5, 0)\nF2: FreePoint(5, 0)\nV: FreePoint(3, 0)\nh: Hyperbola(focus1=F1, focus2=F2, through=V)\na0: AsymptotePoint(h, index=0)\na1: AsymptotePoint(h, index=1)\na2: AsymptotePoint(h, index=2)\na3: AsymptotePoint(h, index=3)\nasym1: Line(a0 -> a2)\nasym2: Line(a1 -> a3)\nP: FreePoint(2, 0.5)\nT1: ConicTangent(P, h, index=0)\nT2: ConicTangent(P, h, index=1)\nPT1: Segment(P -> T1)\nPT2: Segment(P -> T2)\n---annotations---\nann_asym1: Annotation(asym1, visible=true, lineDash=[4,4])\nann_asym2: Annotation(asym2, visible=true, lineDash=[4,4])\nann_a0: Annotation(a0, visible=false)\nann_a1: Annotation(a1, visible=false)\nann_a2: Annotation(a2, visible=false)\nann_a3: Annotation(a3, visible=false)\nann_F1: Annotation(F1, visible=false)\nann_F2: Annotation(F2, visible=false)\nann_V: Annotation(V, visible=false)\nann_P: Annotation(P, visible=true, pointSize=3)"
+    },
+    {
+      "code": "CON-04",
+      "title": "초점을 중심으로 하는 원과 타원",
+      "summary": "한 초점에서 거리가 주어진 점을 원과 타원의 두 교점으로 해석한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-6, y=-4, width=10, height=8\nF: FreePoint(-2, 0)\nG: FreePoint(2, 0)\nP: FreePoint(0.6, 2)\ne: Ellipse(focus1=F, focus2=G, through=P)\nc: Circle(center=F, through=P)\nQ: ReflectPoint(P across F -> G)\nPF: Segment(P -> F)\nFQ: Segment(F -> Q)\nQG: Segment(Q -> G)\n---annotations---\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"top-right\", labelDistance=32, pointSize=0)\nann_Q: Annotation(Q, visible=true, label=\"$\\mathrm{Q}$\", labelPosition=\"bottom-right\", labelDistance=32, pointSize=0)"
+    },
+    {
+      "code": "CON-05",
+      "title": "포물선의 접선과 축 절편",
+      "summary": "곡선 밖의 점에서 그은 접선과 y축의 교점을 함께 표시한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-2, y=-3.5, width=6.5, height=9\n@axes: xMin=-1.5, xMax=4, yMin=-3, yMax=5\nf: Function(\"(x-1)^2\", xMin=-0.7, xMax=3.2)\nP: FreePoint(2, -2)\nT: FuncTangent(P, f, index=0)\nl: Line(P -> T)\nB: Intersect(l, Axis(y), index=0)\n---annotations---\nann_T: Annotation(T, visible=true, label=\"$\\mathrm{T}$\", labelPosition=\"top-right\", pointSize=0)\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"bottom-left\", labelDistance=28, pointSize=0)"
+    },
+    {
+      "code": "VEC-01",
+      "title": "내분점과 외분점의 위치벡터",
+      "summary": "같은 두 끝점과 비에서 얻은 내분점과 외분점으로 위치벡터를 그린다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1, y=-1.6, width=9, height=6\nO: FreePoint(1, 3)\nA: FreePoint(0, 0)\nB: FreePoint(3, 0)\nM: Division(A, B, m=2, n=1, kind=internal)\nN: Division(A, B, m=2, n=1, kind=external)\nAN: Segment(A -> N)\nOM: Vector(O -> M)\nON: Vector(O -> N)\n---annotations---\nann_M: Annotation(M, visible=true, label=\"$\\mathrm{M}$\", labelPosition=\"bottom\", pointSize=0)\nann_N: Annotation(N, visible=true, label=\"$\\mathrm{N}$\", labelPosition=\"bottom\", pointSize=0)\nann_O: Annotation(O, visible=true, label=\"$\\mathrm{O}$\", labelPosition=\"top\", pointSize=0)"
+    },
+    {
+      "code": "VEC-02",
+      "title": "원 위 점의 벡터합",
+      "summary": "두 위치벡터를 변으로 하는 평행사변형과 대각선의 합벡터를 구성한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4.2, y=-4.1, width=10, height=9\nO: FreePoint(0, 0)\nA: FreePoint(3, 0)\nc: Circle(center=O, through=A)\nP: RotatePoint(A about O, angle=65)\nQ: TranslatePoint(P by O -> A)\nOA: Vector(O -> A)\nOP: Vector(O -> P)\nOQ: Vector(O -> Q)\nPQ: Segment(P -> Q)\nAQ: Segment(A -> Q)\n---annotations---\nann_PQ: Annotation(PQ, visible=true, lineDash=[4,4])\nann_AQ: Annotation(AQ, visible=true, lineDash=[4,4])\nann_Q: Annotation(Q, visible=true, label=\"$\\mathrm{Q}$\", labelPosition=\"right\", pointSize=0)"
+    },
+    {
+      "code": "VEC-03",
+      "title": "정육각형에서의 벡터 분해",
+      "summary": "같은 중심 주위로 회전한 꼭짓점을 이어 두 변 벡터와 합벡터를 비교한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4.2, y=-4.1, width=8.4, height=8.2\nO: FreePoint(0, 0)\nA: FreePoint(3, 0)\nB: RotatePoint(A about O, angle=60)\nC: RotatePoint(A about O, angle=120)\nD: RotatePoint(A about O, angle=180)\nE: RotatePoint(A about O, angle=240)\nF: RotatePoint(A about O, angle=300)\nCD: Segment(C -> D)\nDE: Segment(D -> E)\nEF: Segment(E -> F)\nFA: Segment(F -> A)\nAB: Vector(A -> B)\nBC: Vector(B -> C)\nAC: Vector(A -> C)\n---annotations---\nann_O: Annotation(O, visible=false)\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"top\", pointSize=0)\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"right\", pointSize=0)"
+    },
+    {
+      "code": "VEC-04",
+      "title": "단위벡터 끝점의 평행이동 자취",
+      "summary": "단위원과 기준벡터로 이동한 원에서 대응하는 끝점의 위치를 비교한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-2, y=-2, width=8, height=5\nO: FreePoint(0, 0)\nU: FreePoint(1, 0)\nB: FreePoint(3, 1)\nc: Circle(center=O, through=U)\nP: RotatePoint(U about O, angle=65)\nQ: TranslatePoint(P by O -> B)\nd: Circle(center=B, through=Q)\nOB: Vector(O -> B)\nOP: Vector(O -> P)\nBQ: Vector(B -> Q)\nPQ: Segment(P -> Q)\n---annotations---\nann_PQ: Annotation(PQ, visible=true, lineDash=[4,4])\nann_U: Annotation(U, visible=false)"
+    },
+    {
+      "code": "SPC-01",
+      "title": "정육면체의 보이는 모서리와 숨은 모서리",
+      "summary": "기존 공간도형 픽스처의 정육면체를 분리해 뒤쪽 세 모서리만 점선으로 둔다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1, y=-1, width=7.5, height=7.5\nA: FreePoint(0, 0)\nB: Point3D(A, x=4, y=0, z=0)\nC: Point3D(A, x=4, y=4, z=0)\nD: Point3D(A, x=0, y=4, z=0)\nE: Point3D(A, x=0, y=0, z=4)\nF: Point3D(A, x=4, y=0, z=4)\nG: Point3D(A, x=4, y=4, z=4)\nH: Point3D(A, x=0, y=4, z=4)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCD: Segment(C -> D)\nDA: Segment(D -> A)\nEF: Segment(E -> F)\nFG: Segment(F -> G)\nGH: Segment(G -> H)\nHE: Segment(H -> E)\nAE: Segment(A -> E)\nBF: Segment(B -> F)\nCG: Segment(C -> G)\nDH: Segment(D -> H)\n---annotations---\nann_CD: Annotation(CD, visible=true, lineDash=[4,4])\nann_DA: Annotation(DA, visible=true, lineDash=[4,4])\nann_DH: Annotation(DH, visible=true, lineDash=[4,4])"
+    },
+    {
+      "code": "SPC-02",
+      "title": "정육면체의 대각 단면과 이면각",
+      "summary": "앞 모서리 AB와 뒤 윗모서리 GH를 지나는 단면에서 단면과 밑면의 기울기를 비교한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1, y=-1, width=7.5, height=7.5\nA: FreePoint(0, 0)\nB: Point3D(A, x=4, y=0, z=0)\nC: Point3D(A, x=4, y=4, z=0)\nD: Point3D(A, x=0, y=4, z=0)\nE: Point3D(A, x=0, y=0, z=4)\nF: Point3D(A, x=4, y=0, z=4)\nG: Point3D(A, x=4, y=4, z=4)\nH: Point3D(A, x=0, y=4, z=4)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCD: Segment(C -> D)\nDA: Segment(D -> A)\nEF: Segment(E -> F)\nFG: Segment(F -> G)\nGH: Segment(G -> H)\nHE: Segment(H -> E)\nAE: Segment(A -> E)\nBF: Segment(B -> F)\nCG: Segment(C -> G)\nDH: Segment(D -> H)\nAH: Segment(A -> H)\nBG: Segment(B -> G)\n---annotations---\nann_CD: Annotation(CD, visible=true, lineDash=[4,4])\nann_DA: Annotation(DA, visible=true, lineDash=[4,4])\nann_DH: Annotation(DH, visible=true, lineDash=[4,4])\nann_AH: Annotation(AH, visible=true, lineDash=[4,4])\nang: AngleAnnotation(C, B, G, visible=true, autoRightAngle=false, label=\"$\\theta$\", radius=24)"
+    },
+    {
+      "code": "SPC-03",
+      "title": "삼수선과 두 수선의 발",
+      "summary": "공간점 P의 평면 위 발 H와 H에서 밑변에 내린 발 K를 같은 투영도에 표시한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1, y=-1, width=9, height=7\nA: FreePoint(0, 0)\nB: Point3D(A, x=6, y=0, z=0)\nC: Point3D(A, x=6, y=4, z=0)\nD: Point3D(A, x=0, y=4, z=0)\nH: Point3D(A, x=2, y=3, z=0)\nK: Point3D(A, x=2, y=0, z=0)\nP: Point3D(A, x=2, y=3, z=3)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCD: Segment(C -> D)\nDA: Segment(D -> A)\nPH: Segment(P -> H)\nHK: Segment(H -> K)\nKP: Segment(K -> P)\n---annotations---\nann_HK: Annotation(HK, visible=true, lineDash=[4,4])\nann_PH: Annotation(PH, visible=true, lineDash=[4,4])\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"top\", pointSize=0)\nann_H: Annotation(H, visible=true, label=\"$\\mathrm{H}$\", labelPosition=\"right\", pointSize=0)\nann_K: Annotation(K, visible=true, label=\"$\\mathrm{K}$\", labelPosition=\"bottom\", pointSize=0)"
+    },
+    {
+      "code": "SPC-04",
+      "title": "원기둥 윗면의 정사영",
+      "summary": "수평면에 평행한 두 원의 투영은 같은 타원이며 대응점을 수직 모선으로 잇는다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4, y=-1.8, width=8, height=8\nO: FreePoint(0, 0)\nA: FreePoint(3, 0)\nB: FreePoint(0, 0.8)\nC: FreePoint(-3, 0)\nU: FreePoint(0, 4)\ne: Ellipse(center=O, major=A, minor=B)\nD: TranslatePoint(A by O -> U)\nE: TranslatePoint(B by O -> U)\nF: TranslatePoint(C by O -> U)\nf: Ellipse(center=U, major=D, minor=E)\nAD: Segment(A -> D)\nCF: Segment(C -> F)\nOU: Segment(O -> U)\n---annotations---\nann_OU: Annotation(OU, visible=true, lineDash=[4,4])\nann_A: Annotation(A, visible=false)\nann_B: Annotation(B, visible=false)\nann_C: Annotation(C, visible=false)\nann_D: Annotation(D, visible=false)\nann_E: Annotation(E, visible=false)\nann_F: Annotation(F, visible=false)\nann_O: Annotation(O, visible=false)\nann_U: Annotation(U, visible=false)"
+    },
+    {
+      "code": "SPC-05",
+      "title": "구의 평면 단면과 단면의 중심",
+      "summary": "중심 O에서 평면으로 내린 수선과 단면 반지름, 구의 반지름을 직각삼각형으로 연결한다.",
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4.2, y=-4.1, width=8.4, height=8.2\nO: FreePoint(0, 0)\nsphere: Circle(center=O, radius=3)\nH: FreePoint(0, 1.8)\nX: VectorOffset(H, ux=1, uy=0, offset=1)\ncut: Line(H -> X)\nR: Intersect(sphere, cut, index=1)\nS: VectorOffset(H, ux=0, uy=1, offset=0.48)\ne: Ellipse(center=H, major=R, minor=S)\nOH: Segment(O -> H)\nHR: Segment(H -> R)\nRO: Segment(R -> O)\n---annotations---\nann_X: Annotation(X, visible=false)\nann_cut: Annotation(cut, visible=false)\nann_S: Annotation(S, visible=false)\nann_OH: Annotation(OH, visible=true, lineDash=[4,4])\nann_HR: Annotation(HR, visible=true, lineDash=[4,4])\nann_O: Annotation(O, visible=true, label=\"$\\mathrm{O}$\", labelPosition=\"bottom\", pointSize=0)\nann_R: Annotation(R, visible=true, label=\"$\\mathrm{R}$\", labelPosition=\"top-right\", labelDistance=30, pointSize=0)\nang: AngleAnnotation(O, H, R, visible=true, markKind=\"right\", radius=15)"
+    }
+  ]
+}

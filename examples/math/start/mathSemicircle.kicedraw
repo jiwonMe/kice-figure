@@ -1,0 +1,17 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-4, y=-1.05, width=8, height=5.1
+O: FreePoint(0, 0)
+A: FreePoint(3, 0)
+B: RotatePoint(A about O, angle=180)
+P: RotatePoint(A about O, angle=114)
+arc: Arc(center=O, start=A, end=B, direction=ccw)
+AB: Segment(A -> B)
+AP: Segment(A -> P)
+BP: Segment(B -> P)
+---annotations---
+ann_A: Annotation(A, visible=true, label="$\mathrm{A}$", labelPosition="bottom-right", pointSize=0)
+ann_B: Annotation(B, visible=true, label="$\mathrm{B}$", labelPosition="bottom-left", pointSize=0)
+ann_O: Annotation(O, visible=true, label="$\mathrm{O}$", labelPosition="bottom", pointSize=2)
+ann_P: Annotation(P, visible=true, label="$\mathrm{P}$", labelPosition="top", pointSize=0)
+right: AngleAnnotation(A, P, B, visible=true, markKind="right", radius=19)

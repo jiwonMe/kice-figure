@@ -67,6 +67,7 @@ function library(): Plugin {
       })
     },
     generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'kicedraw/NOTICE.txt', source: readFileSync(resolve(repo, 'vendor/kicedraw/NOTICE.txt')) })
       this.emitFile({ type: 'asset', fileName: 'library/index.json', source: manifest })
       this.emitFile({ type: 'asset', fileName: 'library/images.json', source: visual() })
       for (const [name, source] of thumbs)
@@ -106,10 +107,12 @@ export default defineConfig({
     // that actually draws rivers needs the detailed geometry chunk.
     alias: {
       '@': root,
+      './math-runtime.js': resolve(root, 'math/math-runtime.ts'),
       './division-store.js': resolve(root, 'maps/division-store.ts'),
       './korea-river-store.js': resolve(root, 'maps/river-store.ts'),
     },
   },
+  worker: { format: 'es' },
   server: { fs: { allow: [repo] } },
   build: { outDir: resolve(repo, 'dist/editor'), emptyOutDir: true },
 })

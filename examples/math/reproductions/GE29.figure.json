@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1181,
+    "height": 953
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "GE29",
+      "x": 0,
+      "y": 0,
+      "width": 1181,
+      "dsl": "# 공통 수평선과 쌍곡선의 두 가지, 우개 포물선 및 준선. 초점거리 p=1로 정규화한다.\n@version: \"1.1.0\"\n@printWidthMm: 100\n@frame: x=-2.5, y=-0.87, width=5.12, height=4.13\n@axes: xMin=-2.3, xMax=2.2, yMin=-0.75, yMax=3.06, showLabels=false\nparab: ParametricCurve(\"t^2/4\", \"t\", tMin=-0.75, tMax=2.96)\nleft: ParametricCurve(\"-0.22-0.47*sqrt(1+((t-1.5)/0.58)^2)\", \"t\", tMin=-0.75, tMax=3)\nright: ParametricCurve(\"-0.22+0.47*sqrt(1+((t-1.5)/0.58)^2)\", \"t\", tMin=-0.75, tMax=3)\nU: FreePoint(-1, -0.75)\nV: VectorOffset(U, ux=0, uy=3.75, offset=3.75)\nUV: Segment(U -> V)\nA: PointOnPath(parab, t=0.606469)\nB: Projection(A onto U -> V)\nAB: Segment(A -> B)\nC: Intersect(AB, left, index=0)\n---annotations---\nt_x: Text(x=2.18, y=-0.25, text=\"$x$\", isLatex=true)\nt_y: Text(x=-0.23, y=3.02, text=\"$y$\", isLatex=true)\nt_o: Text(x=-0.23, y=-0.25, text=\"$\\mathrm{O}$\", isLatex=true)\nann_UV: Annotation(UV, visible=true, lineWidth=2.6)\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"right\", labelDistance=13, pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"left\", labelDistance=13, pointSize=0)\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-right\", labelDistance=13, pointSize=0)\nt_F: Text(x=0.94, y=-0.15, text=\"$\\mathrm{F}$\", isLatex=true)\nt_eq: Text(x=2.03, y=2.57, text=\"$y^2=4px$\", isLatex=true)\nsquare: AngleAnnotation(V, B, A, visible=true, markKind=\"right\", radius=16)"
+    }
+  ]
+}

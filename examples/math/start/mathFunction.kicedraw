@@ -1,0 +1,17 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-4.5, y=-1.4, width=9.8, height=7.3
+@axes: xMin=-4, xMax=4.6, yMin=-1, yMax=5.2
+f: Function("x^2/3+1", xMin=-3.3, xMax=3.5)
+P: PointOnPath(f, t=0.84)
+H: Projection(P onto Axis(x))
+K: Projection(P onto Axis(y))
+PH: Segment(P -> H)
+PK: Segment(P -> K)
+---annotations---
+ann_P: Annotation(P, visible=true, label="$\mathrm{P}$", labelPosition="right", pointSize=0)
+ann_PH: Annotation(PH, visible=true, lineDash=[4,3])
+ann_PK: Annotation(PK, visible=true, lineDash=[4,3])
+ann_H: Annotation(H, visible=true, pointSize=0, label="$a$", labelPosition="bottom")
+ann_K: Annotation(K, visible=true, pointSize=0, label="$f(a)$", labelPosition="left")
+formula: Text(x=-2.8, y=5.25, text="$y=f(x)$", visible=true, isLatex=true)

@@ -1,0 +1,9 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-6.5, y=-4.9, width=13, height=9.4
+O: FreePoint(0, 0)
+view: Scene3D(origin=O, view="orthographic", azimuth=-66, elevation=24)
+ball: Sphere(view, at=[0,0,0], radius=3.2)
+plane: Plane(view, at=[0,0,-1.5], normal=[0,0,1], width=9.2, height=7.8)
+---annotations---
+ann_O: Annotation(O, visible=true, pointSize=0)
