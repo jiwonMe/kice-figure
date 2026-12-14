@@ -7,7 +7,8 @@ import {pinLegendMarks} from "./pin-legend.js";
 import {scaledPin, validatePinScale} from "./pin-scale.js";
 import {pinMarks} from "./map-symbols.js";
 import {routeMarks} from "./map-routes.js";
-import type {MapPin, MapRoute} from "./world-types.js";
+import {zoneMarks} from "./zones/paint.js";
+import type {MapPin, MapRoute, MapZone} from "./world-types.js";
 import {MapCards} from "./map-cards.js";
 import {MapPatterns} from "./map-patterns.js";
 import {mapLegend, regionFill, regionLabel, validateRegions, type MapRegion, type MapClasses} from "./map-regions.js";
@@ -61,6 +62,7 @@ export interface KoreaMapMark {
   pieStyle?: import("./pin-pie.js").PieStyle;
   pins?: MapPin[];
   routes?: MapRoute[];
+  zones?: MapZone[];
   regions?: MapRegion[];
   classes?: MapClasses;
 }
@@ -99,7 +101,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
             description: val(name + " (" + id + ")"),
             fill: val(fill ?? m.landFill ?? "#ffffff"),
             stroke: val(m.stroke ?? "#222222"),
-            strokeWidth: val(coast ? 0 : (m.strokeWidth ?? 0.7)),
+            strokeWidth: val(coast || m.zones?.length ? 0 : (m.strokeWidth ?? 0.7)),
             strokeJoin: val("round"),
           },
         },
@@ -118,6 +120,8 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
     return x >= 0 && y >= 0 && x <= m.width && y <= m.height ? [{pin: scaledPin(m, pin), x, y}] : [];
   });
   marks.push(...patterns.marks());
+  const edges = m.zones?.length && !coast ? paths.map((p) => p.d).join("") : "";
+  if (m.zones?.length) marks.push(...zoneMarks(m, coast || edges));
   for (const {pin, x, y} of pins) if (pin.area?.underlay) marks.push(...pinMarks(pin, x, y, size, ink, "area"));
   const thin = {stroke: m.stroke ?? "#222222", strokeWidth: m.strokeWidth ?? 0.7, dash: undefined};
   for (const [path, style] of [
@@ -131,7 +135,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
         dash: pen?.border === "dashed" ? [4, 2.5] : undefined,
       },
     ],
-    [coast, thin],
+    [coast || edges, thin],
     [m.boundaries === false ? "" : division, m.provinceLines],
     [outline, m.outline],
   ] as const) {

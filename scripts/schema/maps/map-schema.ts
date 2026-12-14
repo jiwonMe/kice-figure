@@ -19,6 +19,10 @@ const nonnegative = {type: "number", minimum: 0};
 export function mapDefinitions() {
   const defs: Record<string, {description?: string; properties: Record<string, unknown>}> = {};
   const longitude = {type: "number", minimum: -180, maximum: 180};
+  const waypoint = object({lon: longitude, lat: {type: "number", minimum: -90, maximum: 90}, corner: flag}, [
+    "lon",
+    "lat",
+  ]);
   const pin = object(
     {
       lon: longitude,
@@ -152,6 +156,22 @@ export function mapDefinitions() {
     windStyle,
     pieStyle,
     pins: {type: "array", items: pin},
+    zones: {
+      type: "array",
+      items: object(
+        {
+          ...line,
+          name: nonempty,
+          vertices: {type: "array", minItems: 3, maxItems: maxWaypoints, items: waypoint},
+          mode: {enum: ["curve", "straight"]},
+          clip: {enum: ["land", "none"]},
+          feather: nonnegative,
+          fill: nonempty,
+          pattern: inkPattern,
+        },
+        ["vertices"],
+      ),
+    },
     routes: {
       type: "array",
       items: object(
@@ -160,10 +180,7 @@ export function mapDefinitions() {
           via: {
             type: "array",
             maxItems: maxWaypoints,
-            items: object({lon: longitude, lat: {type: "number", minimum: -90, maximum: 90}, corner: flag}, [
-              "lon",
-              "lat",
-            ]),
+            items: waypoint,
           },
           from: {type: "integer", minimum: 0},
           to: {type: "integer", minimum: 0},

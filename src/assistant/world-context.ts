@@ -89,6 +89,7 @@ function projectionOf(query: string): WorldProjection | undefined {
   if (/방위정거|방위등거리/.test(query)) return "azimuthal";
   if (/정사도법|지구본/.test(query)) return "orthographic";
   if (/메르카토르/.test(query)) return "mercator";
+  if (/내추럴어스도법|naturalearth(?:1|projection)/.test(query)) return "naturalEarth";
   if (/이퀄어스|equalearth/.test(query)) return "equalEarth";
   if (/정거원통/.test(query)) return "equirectangular";
   if (/정각원뿔/.test(query)) return "conic";

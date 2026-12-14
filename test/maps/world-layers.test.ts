@@ -20,7 +20,7 @@ const box: WorldMapMark = {
 };
 const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-5, a + " ≠ " + b);
 
-test("the seven projections invert the same point and keep it under the pointer on zoom", () => {
+test("all projections invert the same point and keep it under the pointer on zoom", () => {
   for (const name of worldProjections) {
     const map = changeProjection(box, name);
     const ll: [number, number] = [10, 31];

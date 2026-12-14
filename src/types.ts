@@ -121,7 +121,7 @@ import type {KoreaMapMark} from "./maps/korea-map.js";
 export type {KoreaMapMark,KoreaView,KoreaInset,KoreaScaleBar} from "./maps/korea-map.js";
 export type {MapRegion, MapClasses} from "./maps/map-regions.js";
 import type {WorldMapMark} from "./maps/world-map.js";
-export type {WorldMapMark, MapPin, MapRoute, RouteWaypoint, MapEnlargement, WorldScaleBar} from "./maps/world-map.js";
+export type {WorldMapMark, MapPin, MapRoute, MapZone, RouteWaypoint, MapEnlargement, WorldScaleBar} from "./maps/world-map.js";
 export type {WindRose, WindLegend, WindStyle} from "./maps/wind/model.js";
 export type {PinPie, PinSlice, PieStyle, PieSeries} from "./maps/pin-pie.js";
 import type {BarSeriesMark} from "./charts/bar-series.js";

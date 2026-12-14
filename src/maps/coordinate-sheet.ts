@@ -5,6 +5,7 @@ import {scaledPin} from "./pin-scale.js";
 import {pinMarks} from "./map-symbols.js";
 import {MapCards} from "./map-cards.js";
 import {mapProjection} from "./world-projection.js";
+import {zoneMarks} from "./zones/paint.js";
 import {routeMarks} from "./map-routes.js";
 import {graticuleMarks} from "./graticules.js";
 const val = <const T>(value: T) => ({value});
@@ -31,6 +32,9 @@ export function coordinateSheet(m: WorldMapMark, c: CoordinateGrid): GroupMark {
         },
       },
     },
+    ...(m.zones?.length
+      ? [{type: "group" as const, clip: true, encode: {update: frame}, marks: zoneMarks(m, undefined, projection)}]
+      : []),
     ...grid.lines,
     ...grid.labels,
   ];

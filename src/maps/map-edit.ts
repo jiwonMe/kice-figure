@@ -6,7 +6,7 @@ import {bareLeader} from "./map-leader.js";
 import {divisionKey, newDivisions, divisionBounds, worldRows, updateWorldRows} from "./division-index.js";
 import {geoBounds} from "d3-geo";
 import {coordinateGrid, fitCoordinates, panCoordinateGrid, gridCamera} from "./coordinate-grid.js";
-import {locationAt, radial, clipRadius} from "./world-projection.js";
+import {locationAt, radial, clipRadius, ovalProjection} from "./world-projection.js";
 import {koreaLayout, type KoreaMapMark} from "./korea-map.js";
 import {countryExtent, mapProjection, type WorldMapMark, type MapPin} from "./world-map.js";
 import {type MapRegion} from "./map-regions.js";
@@ -87,7 +87,7 @@ export function moveMap(m: MapObject, at: MapPoint, to: MapPoint, factor = 1): M
   }
   if (coordinateGrid(m)) return panCoordinateGrid(m, at, to, factor);
   const k = Math.max((0.8 * m.width) / 360, Math.min(m.width * 2, m.scale * factor));
-  if (radial(m) || m.projection === "equalEarth" || m.offsetX || m.seam) {
+  if (radial(m) || ovalProjection(m) || m.offsetX || m.seam) {
     const offsetX = to.x - m.width / 2 + ((m.width / 2 + (m.offsetX ?? 0) - at.x) * k) / m.scale;
     return {...m, scale: k, offsetX, equator: to.y + ((m.equator - at.y) * k) / m.scale};
   }
@@ -152,7 +152,7 @@ export function changeProjection(m: WorldMapMark, projection: NonNullable<WorldM
     offsetX: undefined,
     equator: 0,
   };
-  if (radial(m) || projection === "equalEarth")
+  if (radial(m) || ovalProjection(next))
     return fitWorld(next, m.centralMeridian > 80 ? "세계 · 태평양 중심" : "세계 · 대서양 중심");
   const projected = center && mapProjection(next)(center);
   return {...next, equator: projected ? m.height / 2 - projected[1] : m.equator};
@@ -204,15 +204,17 @@ export function fitWorld(m: WorldMapMark, name: string): WorldMapMark {
   const p = mapProjection(probe);
   const top = p([centralMeridian, Math.min(88, lat + high / 2)])![1];
   const bottom = p([centralMeridian, Math.max(-88, lat - high / 2)])![1];
+  if (span === 360 && ovalProjection(probe)) {
+    const w = 2 * Math.abs(p([wrap(centralMeridian + 180), 0])![0] - m.width / 2);
+    const h = 2 * Math.abs(p([centralMeridian, 90])![1]);
+    return {...probe, scale: Math.min(m.width / w, m.height / h), equator: m.height / 2};
+  }
   const scale = joined
     ? m.width / span
     : span === 360
-      ? probe.projection === "equalEarth"
-        ? Math.min(m.width / 310.15, m.height / (151.3 * (m.stretchY ?? 1)))
-        : m.width / 360
+      ? m.width / 360
       : Math.min(m.width / span, m.height / (bottom - top));
-  const mid =
-    joined || span === 360 ? p([centralMeridian, probe.projection === "equalEarth" ? 0 : lat])![1] : (top + bottom) / 2;
+  const mid = joined || span === 360 ? p([centralMeridian, lat])![1] : (top + bottom) / 2;
   return {...probe, scale, equator: m.height / 2 - mid * scale};
 }
 export const greatLakes = ["슈피리어호", "미시간호", "휴런호", "이리호", "온타리오호", "세인트클레어호"];
@@ -289,9 +291,7 @@ function fitBounds(m: WorldMapMark, bounds: [[number, number], [number, number]]
   const centralMeridian = wrap(west + width / 2);
   const probe: WorldMapMark = {
     ...m,
-    ...(radial(m) || m.projection === "equalEarth"
-      ? {projection: "miller", clipAngle: undefined, centerLatitude: undefined}
-      : {}),
+    ...(radial(m) || ovalProjection(m) ? {projection: "miller", clipAngle: undefined, centerLatitude: undefined} : {}),
     offsetX: undefined,
     seam: undefined,
     centralMeridian,

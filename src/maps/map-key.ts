@@ -1,3 +1,4 @@
+import {zoneFill} from "./zones/path.js";
 import {trackWidth} from "../graphics/route-stroke.js";
 import {coordinateGrid} from "./coordinate-grid.js";
 import {pinCircle, pinScaleEntries} from "./pin-scale.js";
@@ -69,6 +70,14 @@ function samples(m: MapObject, unit: number) {
       );
     else if (r.fill) add(patch(r.fill, unit), "지역");
     if (r.radius) add({symbol: "dot", size: r.radius * 2, fill: r.symbolFill ?? "#111111"}, "지점");
+  }
+  for (const z of m.zones ?? []) {
+    const swatch = patch(zoneFill(z), unit);
+    // The local registration offset differs between disconnected pieces of
+    // the same hatch. It is not a separate class in the examiner's key.
+    const pattern = z.pattern && structuredClone(z.pattern);
+    if (pattern) delete pattern.phase;
+    add(pattern ? {...swatch, pattern} : swatch, "영역");
   }
   if (m.pins?.length || m.routes?.length) {
     const ink = m.stroke ?? "#111111";

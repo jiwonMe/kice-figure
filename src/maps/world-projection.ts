@@ -5,6 +5,7 @@ import {
   geoAzimuthalEquidistantRaw,
   geoOrthographicRaw,
   geoEqualEarthRaw,
+  geoNaturalEarth1Raw,
   geoMercatorRaw,
   geoDistance,
 } from "d3-geo";
@@ -20,7 +21,9 @@ export const projectionNames: Record<WorldProjection, string> = {
   azimuthal: "방위 정거 도법",
   orthographic: "정사 도법",
   equalEarth: "이퀄 어스 도법",
+  naturalEarth: "내추럴 어스 도법",
 };
+export const ovalProjection = (m: WorldMapMark) => m.projection === "equalEarth" || m.projection === "naturalEarth";
 export const radial = (m: WorldMapMark) =>
   !coordinateGrid(m) && (m.projection === "azimuthal" || m.projection === "orthographic");
 export const cameraLat = (m: WorldMapMark) =>
@@ -40,6 +43,8 @@ function raw(m: WorldMapMark): GeoRawProjection {
       return geoAzimuthalEquidistantRaw;
     case "orthographic":
       return geoOrthographicRaw;
+    case "naturalEarth":
+      return geoNaturalEarth1Raw;
     case "equalEarth":
       return geoEqualEarthRaw;
     case "mercator":

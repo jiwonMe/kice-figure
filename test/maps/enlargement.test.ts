@@ -48,7 +48,15 @@ const point = (p: {x: number; y: number}, q: {x: number; y: number}) => {
 const q = m.enlargements![0];
 const doc = (w: WorldMapMark) => ({figureVersion: 1 as const, page: {width: 615, height: 298}, marks: [w]});
 test("inset coordinates share one geographic source across projections, pan and pointer-based zoom", () => {
-  for (const projection of ["miller", "conic", "equirectangular", "orthographic", "equalEarth", "azimuthal"] as const) {
+  for (const projection of [
+    "miller",
+    "conic",
+    "equirectangular",
+    "orthographic",
+    "equalEarth",
+    "naturalEarth",
+    "azimuthal",
+  ] as const) {
     const map = {...m, projection, centerLatitude: 35};
     const panel = detailMap(map, q);
     const ll: [number, number] = [132, 33];

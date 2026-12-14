@@ -74,7 +74,7 @@ export function paint(parent: SVGElement, marks: Mark[]) {
           continue
         }
       }
-      if (typeof d !== 'string' || !/^M[MLZAHV0-9., +e-]+$/i.test(d)) continue
+      if (typeof d !== 'string' || !/^M[MLCZAHV0-9., +e-]+$/i.test(d)) continue
       gradients ??= document.createElementNS(ns, 'defs')
       const path = document.createElementNS(ns, 'path')
       attr(path, 'd', d)
@@ -93,6 +93,7 @@ export function paint(parent: SVGElement, marks: Mark[]) {
     const enc = mark.encode?.update as Record<string, { value: string | number }>
     const el = element(tag)
     attr(el, 'opacity', enc.opacity?.value ?? 1)
+    attr(el, 'stroke-opacity', enc.strokeOpacity?.value ?? 1)
     const x = Number(enc.x?.value ?? 0),
       y = Number(enc.y?.value ?? 0)
     const color = (key: string) => {

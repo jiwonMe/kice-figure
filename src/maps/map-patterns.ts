@@ -10,7 +10,7 @@ export function minimumMapPitch(kind: InkKind, radius: number, p?: InkPattern) {
 
 // Matching regions share one clipped vector layer. This keeps hatching
 // continuous across district borders, and avoids repeating a full dot cloud for
-// every small island. Bounds come only from d3's projected polygon vertices.
+// every small island. Include cubic control points for custom regions.
 export class MapPatterns {
   private groups = new Map<string, {style: InkPattern; paths: string[]}>();
   add(d: string, style?: InkPattern) {
@@ -31,7 +31,7 @@ export class MapPatterns {
         x1 = -Infinity,
         y0 = Infinity,
         y1 = -Infinity;
-      for (const match of d.matchAll(/[ML](-?[\d.]+),(-?[\d.]+)/g)) {
+      for (const match of d.matchAll(/[MLC ](-?[\d.]+(?:e[+-]?\d+)?),(-?[\d.]+(?:e[+-]?\d+)?)/gi)) {
         const x = Number(match[1]),
           y = Number(match[2]);
         x0 = Math.min(x0, x);

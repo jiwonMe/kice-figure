@@ -33,6 +33,7 @@ export const worldProjections = [
   "azimuthal",
   "orthographic",
   "equalEarth",
+  "naturalEarth",
 ] as const;
 export type WorldProjection = (typeof worldProjections)[number];
 export interface MapLineStyle {
@@ -52,6 +53,19 @@ export type RouteWaypoint = {
   /** Hold a corner even on a smooth route. */
   corner?: boolean;
 };
+/** A closed thematic area. Vertices live in degrees, independently of pins
+ * and administrative boundaries. The first vertex is not repeated. */
+export interface MapZone extends MapLineStyle {
+  name?: string;
+  vertices: RouteWaypoint[];
+  mode?: "curve" | "straight";
+  /** Fill only visible land by default. A plain coordinate sheet has no land mask. */
+  clip?: "land" | "none";
+  /** Distance on paper over which a soft wash fades outward. */
+  feather?: number;
+  fill?: string;
+  pattern?: import("../graphics/diagram-pattern.js").InkPattern;
+}
 export interface MapRoute extends MapLineStyle, RouteStroke {
   /** A route's own vertices in degrees. The endpoints remain pins. */
   via?: RouteWaypoint[];
@@ -243,6 +257,7 @@ export interface WorldMapMark {
   islandMinArea?: number;
   parallel?: number;
   routes?: MapRoute[];
+  zones?: MapZone[];
   centralMeridian: number;
   /** Local y of the equator; scale is pixels per degree of longitude. */
   equator: number;

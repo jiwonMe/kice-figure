@@ -7,6 +7,7 @@ import {divisionPaths, divisionView, divisionLayer, divisionAttribution} from ".
 import {geoArea, geoBounds, geoPath, geoCentroid} from "d3-geo";
 import {visibleCountries, scopedBackground} from "./world-scope.js";
 import {scopedBorders} from "./world-borders.js";
+import {zoneMarks} from "./zones/paint.js";
 import {routeMarks} from "./map-routes.js";
 import {pinLegendMarks} from "./pin-legend.js";
 import {scaledPin, validatePinScale} from "./pin-scale.js";
@@ -21,7 +22,7 @@ import atlas from "world-atlas/countries-10m.json" with {type: "json"};
 import type {GroupMark, Mark} from "vega";
 
 import type {WorldMapMark} from "./world-types.js";
-import {mapProjection, onGlobe, radial} from "./world-projection.js";
+import {mapProjection, onGlobe, ovalProjection, radial} from "./world-projection.js";
 import {coordinateGrid} from "./coordinate-grid.js";
 import {coordinateSheet} from "./coordinate-sheet.js";
 import {graticuleMarks} from "./graticules.js";
@@ -194,7 +195,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
       encode: {update: {width: val(width), height: val(height), fill: val(m.waterFill ?? "#e6e6e6")}},
     },
   ];
-  const sphere = radial(m) || m.projection === "equalEarth" ? path({type: "Sphere"}) : undefined;
+  const sphere = radial(m) || ovalProjection(m) ? path({type: "Sphere"}) : undefined;
   if (sphere === null) marks.length = 0;
   if (sphere) marks[0] = {type: "path", encode: {update: {path: val(sphere), fill: val(m.waterFill ?? "#e6e6e6")}}};
   const visiblePins = (m.pins ?? []).flatMap((pin) => {
@@ -205,6 +206,11 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
   const underlays = visiblePins.flatMap(({pin, x, y}) =>
     pin.area?.underlay ? pinMarks(pin, x, y, size, ink, "area") : [],
   );
+  const isolate = !!m.divisions?.isolate;
+  if (m.zones?.length) {
+    const land = isolate ? divisionView(m, viewKey(m)).land : cached.land;
+    underlays.unshift(...zoneMarks(m, land, projection));
+  }
   function outline(d: string, fill: string, border = false, fillOnly = false) {
     const style = border ? m.borderStyle : undefined;
     const dash = border ? (style?.dash ?? [2, 1.5]) : undefined;
@@ -223,7 +229,6 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
       },
     });
   }
-  const isolate = !!m.divisions?.isolate;
   const fillOnly = !!(m.borderScope || m.fillOnly);
   if (!isolate) outline(cached.land, m.landFill ?? "#ffffff", false, !!underlays.length);
   const labels: Mark[] = [];

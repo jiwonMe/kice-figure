@@ -28,6 +28,18 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     place(legend);
     legend.fontSize = px(legend.fontSize ?? 13);
   }
+  function scalePattern(pat: import("../graphics/diagram-pattern.js").InkPattern) {
+    pat.size ??= 1;
+    for (const prop of ["spacing", "pitch", "size", "length", "phase", "offset"] as const)
+      if (pat[prop] != null) pat[prop] = px(pat[prop]);
+    return pat;
+  }
+  for (const z of m.zones ?? []) {
+    if (z.stroke || z.strokeWidth != null) z.strokeWidth = px(z.strokeWidth ?? 1);
+    if (z.feather) z.feather = px(z.feather);
+    if (z.dash) z.dash = z.dash.map(px);
+    if (z.pattern) z.pattern = scalePattern({...z.pattern});
+  }
   for (const r of m.type === "worldMap"
     ? [...(m.countries ?? []), ...(m.divisions?.regions ?? [])]
     : (m.regions ?? [])) {
@@ -38,13 +50,7 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
       for (const key of ["dx", "dy"] as const) if (r.leaderHub[key] != null) r.leaderHub[key] = px(r.leaderHub[key]);
     }
     if (r.card) r.card = scaledCard(r.card, px);
-    if (r.pattern) {
-      const pat = {...r.pattern};
-      pat.size ??= 1;
-      for (const prop of ["spacing", "pitch", "size", "length", "phase", "offset"] as const)
-        if (pat[prop] != null) pat[prop] = px(pat[prop]);
-      r.pattern = pat;
-    }
+    if (r.pattern) r.pattern = scalePattern({...r.pattern});
     if ((r.leader || r.card) && r.leaderWidth === undefined) r.leaderWidth = px(0.85);
   }
   function scaleBar(bar: MapObject["scaleBar"]) {
