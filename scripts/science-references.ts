@@ -20,6 +20,17 @@ export function scienceInventory(root:string) {
 // Select entire families from the source inventory. Deleting a fixture cannot
 // remove it from the regression run.
 function requiredType({code,sub,subject,id}:Entry,legacy:ReadonlySet<string>):ScienceMark | undefined {
+  if(code==="map"&&sub==="등치선·공간 편차"&&[
+    "2023-CSAT-earth2-Q13-F01",
+    "2024-CSAT-earth2-Q17-F01",
+    "2024-SEP-earth1-Q09-F01",
+    "2024-SEP-earth1-Q09-F02",
+    "2024-SEP-earth2-Q06-F01",
+    "2025-JUN-earth2-Q16-F01",
+    "2026-JUN-earth2-Q09-F01",
+    "2026-SEP-earth1-Q09-F01",
+    "2027-JUN-earth1-Q06-F01"
+  ].includes(id))return "isolineMap";
   if(code==="apparatus"&&sub==="측정기·받침·시료")return "apparatusScene";
   if(code==="mechanics"&&["2024-CSAT-physics1-Q09-F01","2024-CSAT-physics1-Q09-F02","2025-CSAT-physics1-Q05-F01",
     "2027-JUN-physics1-Q10-F01","2027-JUN-physics1-Q07-F02","2027-JUN-physics1-Q10-F02"].includes(id))return "apparatusScene";

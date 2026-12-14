@@ -16,6 +16,7 @@ import {columnChart} from "./charts/column.js";
 import {inclineTrack} from "./physics/mechanics/incline.js";
 import {drawingGuide} from "./drawing/guide.js";
 import {indexTextOwners, collectTextSources, type TextSources} from "./print/text-source.js";
+import {isolineMap} from "./earth/isoline/render.js";
 import {windField} from "./earth/wind.js";
 import {glassware} from "./apparatus/glass.js";
 import {naturalSymbols} from "./earth/natural.js";
@@ -363,6 +364,8 @@ function compileScope(scope: FigureScope & Pick<FigureSpec, "encode">, inherited
       emit(naturalSymbols(mark), mark);
     } else if (mark.type === "glassware") {
       emit(glassware(mark), mark);
+    } else if (mark.type === "isolineMap") {
+      emit(isolineMap(mark), mark);
     } else if (mark.type === "windField") {
       emit(windField(mark), mark);
     } else if (mark.type === "drawingGuide") {

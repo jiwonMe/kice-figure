@@ -3,6 +3,7 @@ import {isSectionPreset,makeSection,type SectionPreset} from '../src/math/sectio
 import {isKitPreset,makeKit,type KitPreset} from '../src/probability/presets'
 import {isMathPreset,mathMark,mathPresets,type MathPreset} from '../src/math/presets'
 import {switchGrid} from '../src/maps/coordinate-grid'
+import {makeIsoline} from '../src/earth/isoline/presets'
 import {makeSedimentSurface} from '../src/earth/sediment-surface-edit'
 import {makeSedimentBlock} from '../src/earth/sediment-block-edit'
 import {makeShareColumn} from '../src/charts/column-share'
@@ -67,6 +68,9 @@ export type ObjectKind =
   | 'crossTable'
   | 'normalTable'
   | 'distributionTable'
+  | 'terrainMap'
+  | 'pressureMap'
+  | 'emptyField'
   | 'crackSample'
   | 'rippleSample'
   | 'dishPair'
@@ -466,6 +470,8 @@ export function createObject(
       return makeExamDialogue(cx,cy,unit)
     case 'radarChart':
       return makeRadar(cx,cy,unit)
+    case 'emptyField': case 'terrainMap': case 'pressureMap': case 'isolineMap':
+      return makeIsoline(cx,cy,unit,kind)
     case 'sedimentBlock':
       return makeSedimentBlock(cx,cy,unit)
     case 'crackSample': return makeSedimentSurface(cx,cy,unit,'cracks')

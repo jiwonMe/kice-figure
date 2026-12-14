@@ -1,3 +1,4 @@
+import {fieldLayout} from "../earth/isoline/layout.js";
 import {kitLayout} from "../probability/layout.js";
 import {noteGrips} from "../illustration/bitmap-edit.js";
 import {dialogueLayout} from "../diagrams/exam-dialogue-layout.js";
@@ -59,6 +60,12 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       }
       if (vertical) point(vertical.tip, "수직선 끝");
       if (arc) point(arc.mid, "원호 중점");
+      break;
+    }
+    case "isolineMap": {
+      const {sites}=fieldLayout(m);
+      box({x:m.width/2,y:m.height/2},m.width/2,m.height/2,true);
+      for(const site of sites)point(site,site.s.id+" 관측점","site:"+site.s.id);
       break;
     }
     case "sedimentSurface": {

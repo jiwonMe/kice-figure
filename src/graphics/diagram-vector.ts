@@ -11,9 +11,9 @@ export const between = (a: DiagramPoint, b: DiagramPoint, t = 0.5) => ({
 });
 
 /** The north sign is drawn in the local frame of the upright. */
-export function northPath(a: DiagramPoint, b: DiagramPoint) {
+export function northPath(a: DiagramPoint, b: DiagramPoint, widthScale = 1, armAt = 0.3) {
   const x = b.x - a.x,
     y = b.y - a.y;
-  const v = (d: number) => [a.x + x * 0.3 + y * d, a.y + y * 0.3 - x * d].join(",");
+  const v = (d: number) => [a.x + x * armAt + y * d * widthScale, a.y + y * armAt - x * d * widthScale].join(",");
   return "M" + a.x + "," + a.y + "L" + b.x + "," + b.y + "L" + v(0.334) + "L" + v(-0.127);
 }

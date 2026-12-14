@@ -285,6 +285,8 @@ export function operationGuide(o: GuideOptions) {
     return verified(o, [...first, {op: "replace", path, value}], base)?.example;
   }
   if (o.geography) add(o.geography.hint);
+  if(o.presets.some(k=>["isolineMap","terrainMap","pressureMap","emptyField"].includes(k)) || /등(치|고|압|온)선|중력\s*이상|함몰지/.test(o.task))
+    add('Use native isolineMap for contours. Local x,y from frame top left. lines need unique id and ≥2 knots {x,y}, value is a STRING including sign/unit, labels are arc fractions 0..1 ([] hides). Use closed:true for rings, hachures:{length:5,spacing:10} for depressions. stations need id, position:{line:"L1",at:0.4} (existing id) or {x,y}, label:{text:"A",dx:0,dy:-16}. Keep stations attached when reshaping. If replacing all lines also replace or clear stale stations.');
   if(o.presets.includes("rainPlot") || /누적\s*강[수우]|강수량.*누적/.test(o.task))
     add("rainPlot creates an editable signalPlot (dataView monthlyRain). One kind=curve series per station, unique id and exactly 12 knots in calendar order. x is cumulative rainfall in mm through that month, nondecreasing. Sum monthly increments once. y is mean temperature in °C. Never infer precise observations from a schematic.");
   if(/확대도|부분\s*확대|점.*확대|확대.*그래프/.test(o.task) && (!o.geography || /그래프|꺾은선|산점도/.test(o.task)))
