@@ -177,8 +177,12 @@ formula: Text(x=-2.8, y=5.25, text="$y=f(x)$", visible=true, isLatex=true)`,
       [-4.3, -2.7, 9, 6.8],
       `
 @axes: xMin=-3.8, xMax=4, yMin=-2.3, yMax=3.4
-f: Function("x/2+2", xMin=-3.4, xMax=1.5, endMark="open")
-g: Function("x-3", xMin=1.5, xMax=3.6, startMark="closed")
+# drag P Q: split
+# slider split: 0.75, 2.6, 0.01
+# split: 구간의 경계
+@let: split = 1.5
+f: Function("x/2+2", xMin=-3.4, xMax=\${split}, endMark="open")
+g: Function("x-3", xMin=\${split}, xMax=3.6, startMark="closed")
 P: PointOnPath(f, t=1)
 Q: PointOnPath(g, t=0)
 PQ: Segment(P -> Q)

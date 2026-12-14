@@ -73,7 +73,8 @@ export function studyPoint(m: MathDiagramMark, id: string, frame: Frame, trace?:
     // Keep native rings, tracks and analytic local grips when available.
     const d = choice(motion, trace?.drive);
     const row = s.byId.get(id)!;
-    const native = motion.local || row.kind === "PointOnPath" || row.kind === "ClosestPointOnPath";
+    const bounded = !!d?.inputs[0]?.step;
+    const native = motion.local || (!bounded && (row.kind === "PointOnPath" || row.kind === "ClosestPointOnPath"));
     if (trace && d?.axis && d.inputs.length === 1 && !d.tracks?.length && (!native || d.support)) {
       const run = measure(s, m.width, [id], d.inputs);
       d.locus = traceLocus(d.inputs[0], trace.zoom, (v) => {

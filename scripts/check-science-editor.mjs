@@ -10,6 +10,7 @@ import pointSelection from "./editor-cases/math/point-selection.mjs";
 import pointControls from "./editor-cases/math/point-controls.mjs";
 import motion from "./editor-cases/math/point-motion.mjs";
 import pointBrowser from "./editor-cases/math/point-browser.mjs";
+import linkedSheets from "./editor-cases/math/linked-sheets.mjs";
 import sliders from "./editor-cases/math/sliders.mjs";
 import fills from "./editor-cases/math/fills.mjs";
 import construction from "./editor-cases/math/construction.mjs";
@@ -35,6 +36,7 @@ const tests = {
   ...pointControls,
   ...motion,
   ...pointBrowser,
+  ...linkedSheets,
   ...sliders,
   ...fills,
   ...construction,

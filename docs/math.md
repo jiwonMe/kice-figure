@@ -95,6 +95,14 @@
 
 범위는 작도 파일에 `# slider R: 1.25, 3.5, 0.01`이라는 주석으로 저장한다. 독립 변수에만 적용한다. 범위가 잘못됐거나 현재 값을 포함하지 않으면 편집기가 해당 주석을 건너뛴다.
 
+### 끝점과 경계선을 함께 옮기기
+
+- [구간별 함수](https://kice-figure.vercel.app/?math=mathLimits)에서 열린 점 P나 닫힌 점 Q를 끈다. 두 점은 각자의 함수 위에서 같은 x좌표를 사용한다. 점선의 길이도 달라진다.
+- [2025학년도 6월 공통 13번](https://kice-figure.vercel.app/?figure=2025-JUN-math_common-Q13-F01)에서 세로선 위아래를 끈다. 두 넓이의 차가 2/3이 되도록 직선의 기울기가 달라진다. 왼쪽으로 많이 움직이면 두 함수에 같은 세로 배율이 적용된다.
+- [2026학년도 수능 공통 7번](https://kice-figure.vercel.app/?figure=2026-CSAT-math_common-Q07-F01)에서는 V로 두 포물선의 꼭짓점 높이를 바꾸고 A 또는 B로 오른쪽 수직선을 옮긴다. 식에 적힌 수와 음영 위치도 따라간다.
+- [2027학년도 9월 미적분 26번](https://kice-figure.vercel.app/?figure=2027-SEP-math_calc-Q26-F01)에서는 P 또는 접선 위의 Q를 끌어 접점을 바꾼다. 접점을 그대로 두고 Q만 움직일 때는 Q를 우클릭해 거리 조절을 고른다.
+- [2024학년도 6월 기하 30번](https://kice-figure.vercel.app/?figure=2024-JUN-math_geo-Q30-F01)에서는 V로 두 반축을 같은 비율로 키운다. 가로 길이만 바꾸려면 H를 끌고, 직선의 기울기는 R로 정한다.
+
 ### 식의 상수를 점에 연결하기
 
 1. [사인함수와 수평선](https://kice-figure.vercel.app/?math=TRI-05)에서 교점 A를 우클릭한다. 선택 후 **Shift+F10**을 눌러도 된다.

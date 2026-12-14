@@ -310,8 +310,11 @@ export function pointMotions(s: Source): Motions {
       .filter((k) => s.byId.has(k));
     for (const id of hint[1].trim().split(/\s+/)) {
       const m = result.get(id);
-      if (!m || m.local) continue;
-      const index = m.drives.findIndex((d) => d.name === "변수 " + hint[2]);
+      if (!m) continue;
+      // Some points have their own spacing grip as well as an editable
+      // parent. Authors may put the parent first, retaining the local grip
+      // as an explicit choice (for example, a tangent construction).
+      const index = m.drives.findIndex((d) => (!m.local || d.support) && d.name === "변수 " + hint[2]);
       if (index < 0) continue;
       const [drive] = m.drives.splice(index, 1);
       if (tracks?.length) drive.tracks = tracks;

@@ -129,7 +129,7 @@ export function PointTrace({ q, motion, ins, z, drive, interactive }: Props) {
         ? q.positional[0].split(/\s+on\s+/)[1]
         : undefined
   const curve = (id: string) => paths[id] || ins.guides?.[id]
-  const tracks = (track && !group?.support ? [track] : (group?.tracks ?? [])).filter(curve)
+  const tracks = group?.locus ? [] : (track && !group?.support ? [track] : (group?.tracks ?? [])).filter(curve)
   const ring =
     !group?.support && (q.kind === 'RotatePoint' || q.kind === 'ArcEnd') ? points[centerId(q)] : undefined
   const locus = group?.locus
