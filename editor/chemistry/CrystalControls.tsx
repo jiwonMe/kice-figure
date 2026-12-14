@@ -1,5 +1,5 @@
 import { Plus, Trash2, Copy } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { CellPoint, CrystalCellMark, CrystalSection, CellFamily, CrystalSite } from '../../src/chemistry/crystal-types'
 import { cellAxes, cellPoints, crystalLayout, siteVector } from '../../src/chemistry/crystal-geometry'
 import {

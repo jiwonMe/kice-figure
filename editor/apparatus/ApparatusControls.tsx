@@ -1,4 +1,4 @@
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { Cable, Plus, Trash2 } from 'lucide-react'
 import type { ApparatusAnchor, ApparatusKind, ApparatusSceneMark, Hanger } from '../../src/apparatus/apparatus-types'
 import { apparatusLayout } from '../../src/apparatus/apparatus-geometry'

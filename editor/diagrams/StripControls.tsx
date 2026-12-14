@@ -1,5 +1,5 @@
 import { Plus, Copy, Trash2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { IntervalStripMark, StripRow, StripAnchor, StripSpan } from '../../src/diagrams/strip-types'
 import type { OffsetLabel } from '../../src/graphics/diagram-label'
 import { stripLayout } from '../../src/diagrams/strip-geometry'

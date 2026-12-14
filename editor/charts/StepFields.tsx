@@ -1,4 +1,4 @@
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { Plus, Trash2 } from 'lucide-react'
 import type { SignalPlotMark } from '../../src/charts/signal-types'
 import { splitStep, removeStep, stepGeometry } from '../../src/charts/signal-steps'

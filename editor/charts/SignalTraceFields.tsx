@@ -1,5 +1,5 @@
 import { pointProjection } from '../../src/charts/plot-points'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { Plus, Trash2 } from 'lucide-react'
 import type { SignalPlotMark, SampleTrace, SignalPointStyle } from '../../src/charts/signal-types'
 import {

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { WindFieldMark } from '../../src/earth/wind-types'
 import { windLayout } from '../../src/earth/wind-geometry'
 import { editWindCell, removeWindPart, resizeWind, windMode, windPart, windSheet } from '../../src/earth/wind-edit'

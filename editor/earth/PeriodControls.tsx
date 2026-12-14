@@ -1,5 +1,5 @@
 import { Plus, Trash2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { PeriodChartMark } from '../../src/earth/period-types'
 import { periodLayout } from '../../src/earth/period-geometry'
 import {

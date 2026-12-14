@@ -1,6 +1,7 @@
 import { changeLevel, changeScope, showPeninsula, koreaGroups, areaName } from '../../src/maps/korea-edit'
 import { useState } from 'react'
-import { ColorControl, Slider, Toggle } from 'dialkit'
+import { ColorControl, Slider } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { MapPinned, Trash2, ListTree } from 'lucide-react'
 import { useMaps } from './MapProvider'
 import { mapPlaces, placeName } from '../../src/maps/map-places'

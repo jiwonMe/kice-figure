@@ -1,5 +1,5 @@
 import { Plus, Trash2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { SetDiagramMark } from '../../src/types'
 import { encloseSets } from '../../src/diagrams/venn-universe'
 import { regionAnchor } from '../../src/diagrams/set-diagram'

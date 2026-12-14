@@ -1,5 +1,5 @@
 import { Plus, Trash2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { useState } from 'react'
 import { numberLineLayout, valueText } from '../../src/charts/number-line-geometry'
 import {

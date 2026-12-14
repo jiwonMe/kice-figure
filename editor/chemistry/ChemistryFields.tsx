@@ -1,4 +1,4 @@
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { BondOrder, IonFrame } from '../../src/chemistry/chemistry-types'
 import type { Path } from '../model'
 import { controls } from '../properties/ScienceFields'

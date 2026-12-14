@@ -65,6 +65,9 @@
 .rail-left.folded {
   left: 12px;
 }
+.rail-right.folded > .right {
+  display: none;
+}
 .rail-right.folded {
   right: 12px;
 }

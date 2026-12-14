@@ -1,6 +1,6 @@
 import { DimensionProjection } from '../../properties/MeasurementFields'
 import { Plus, Trash2, Copy, ArrowLeftRight, Unlink, Link2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../../properties/DialFields'
 import type { MotionAnchor, MotionTrackMark } from '../../../src/physics/mechanics/motion-types'
 import { SoundFields } from '../waves/SoundFields'
 import { motionLayout } from '../../../src/physics/mechanics/motion-geometry'

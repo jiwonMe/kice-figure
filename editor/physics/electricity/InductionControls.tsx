@@ -1,4 +1,4 @@
-import { Toggle } from 'dialkit'
+import { Toggle } from '../../properties/DialFields'
 import { ArrowLeftRight, CopyPlus, Plus, Trash2 } from 'lucide-react'
 import type { InductionLoopMark, LoopSite } from '../../../src/physics/electricity/induction-types'
 import { inductionLayout, frameSides } from '../../../src/physics/electricity/induction-geometry'

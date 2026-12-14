@@ -1,6 +1,6 @@
 import { PatternFields } from '../drawing/PatternFields'
 import { Plus, ArrowUp, ArrowDown, Trash2 } from 'lucide-react'
-import { SelectControl, Toggle } from 'dialkit'
+import { SelectControl, Toggle } from '../properties/DialFields'
 import type { LegendSymbol, SymbolLegendMark } from '../../src/diagrams/key-types'
 import { keyLayout, legendSymbols } from '../../src/diagrams/key-geometry'
 import { addKeyEntry, keyPart, keySheet, moveKeyEntry, removeKeyPart } from '../../src/diagrams/key-edit'

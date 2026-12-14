@@ -1,5 +1,5 @@
 import { Copy, Plus, Trash2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { ChromosomeSetMark } from '../../src/biology/chromosome-types'
 import type { OffsetLabel } from '../../src/graphics/diagram-label'
 import { chromosomeLayout } from '../../src/biology/chromosome-geometry'

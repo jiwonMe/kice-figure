@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { pedigreeLayout, type PedigreeMark, type PedigreeMember, type PedigreeSymbol } from '../../src/biology/pedigree'
 import { addMember, nextId, removeMember, scienceSheet } from '../../src/science-edit'
 import { Pick, controls, type ScienceProps } from '../properties/ScienceFields'

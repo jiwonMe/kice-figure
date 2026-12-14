@@ -1,4 +1,4 @@
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { Plus, Trash2 } from 'lucide-react'
 import type { BondOrder, MoleculeMark } from '../../src/chemistry/chemistry-types'
 import { asAtom, asBranch, moleculePanels, pairSides, structureLayout } from '../../src/chemistry/chemistry-geometry'

@@ -1,5 +1,5 @@
 import { Plus, Trash2, RotateCcw, RotateCw, Scaling } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { RadarChartMark as Chart } from '../../src/charts/radar-types'
 import { radarPart, removeRadarPart } from '../../src/charts/radar-edit'
 import { radarDashes, radarLayout } from '../../src/charts/radar-geometry'

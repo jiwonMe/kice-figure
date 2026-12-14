@@ -1,5 +1,5 @@
 import { Plus, Trash2, Unlink, ArrowLeftRight } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../../properties/DialFields'
 import { waveLayout, frontMeeting } from '../../../src/physics/waves/wave-geometry'
 import {
   wavePart,

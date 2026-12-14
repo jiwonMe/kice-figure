@@ -1,6 +1,6 @@
 import { DimensionProjection } from '../../properties/MeasurementFields'
 import { ArrowLeftRight, Plus, Trash2, Unlink } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../../properties/DialFields'
 import type { RayDiagramMark, RayHeading, RayGuideAnchor } from '../../../src/physics/waves/ray-types'
 import { rayLayout } from '../../../src/physics/waves/ray-geometry'
 import {

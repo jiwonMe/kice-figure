@@ -1,6 +1,6 @@
 import { crossingValue } from '../../src/charts/signal-scales'
 import { fitPlane, symmetricPlane } from '../../src/charts/plot-table'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { Plus, Trash2 } from 'lucide-react'
 import type { SignalPlotMark, SignalTrace } from '../../src/charts/signal-types'
 import {

@@ -1,5 +1,5 @@
 import { Copy, Plus, Trash2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { NaturalKind, NaturalSymbolsMark } from '../../src/earth/natural-types'
 import { naturalLayout, naturalNames, naturalFill } from '../../src/earth/natural-geometry'
 import {

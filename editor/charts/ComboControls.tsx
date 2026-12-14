@@ -1,5 +1,5 @@
 import { Plus, Trash2, Scaling, Waves } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { controls, Pick, type ScienceProps } from '../properties/ScienceFields'
 import { Numeric, Section } from '../properties/PropertyControls'
 import { OffsetFields } from '../properties/OffsetFields'

@@ -1,7 +1,7 @@
 import { addDecision, missingChoices } from '../../src/diagrams/decision'
 import { useState } from 'react'
 import { Plus, Copy, Trash2, Maximize2, ArrowLeftRight } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { FlowShape, FlowSide, FlowDiagramMark, FlowRoute } from '../../src/diagrams/flow-types'
 import { circularLink, flowLayout, sideAxis } from '../../src/diagrams/flow-geometry'
 import {

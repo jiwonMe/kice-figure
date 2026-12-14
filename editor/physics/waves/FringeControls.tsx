@@ -1,5 +1,5 @@
 import { Plus, Trash2, RotateCw } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../../properties/DialFields'
 import type { FringePatternMark, FringeStrip } from '../../../src/physics/waves/fringe-types'
 import { fringeLayout } from '../../../src/physics/waves/fringe-geometry'
 import {

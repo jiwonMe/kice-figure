@@ -1,5 +1,5 @@
 import { LabelAlignment } from '../print/LabelAlignment'
-import { Toggle } from 'dialkit'
+import { Toggle } from './DialFields'
 import { labelBox, type OffsetLabel } from '../../src/graphics/diagram-label'
 import type { Path } from '../model'
 import { InspectorText } from './PropertyControls'

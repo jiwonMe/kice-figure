@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import {useProperty} from './property-store'
 import { Popover } from 'radix-ui'
 import { Check, X } from 'lucide-react'
 
@@ -180,6 +181,7 @@ export function PaintField({
   change: (text: string, key?: string) => void
   mixed?: boolean
 }) {
+  useProperty({kind:'paint',name,value,change,mixed})
   const hex = parsePaint(value)
   const [draft, edit] = useState<string>()
   const cancel = useRef(false)

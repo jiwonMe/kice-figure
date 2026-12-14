@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { formatCardText } from '../../src/diagrams/card-text'
 import { RectangleHorizontal, RotateCcw, Underline } from 'lucide-react'
 import { cardLayout, placeCardBadge } from '../../src/diagrams/card-layout'

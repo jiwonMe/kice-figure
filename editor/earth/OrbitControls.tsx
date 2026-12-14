@@ -1,6 +1,6 @@
 import { DimensionProjection } from '../properties/MeasurementFields'
 import { Plus, Trash2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { Orbit, OrbitAnchor, OrbitBody, OrbitPosition, OrbitSystemMark } from '../../src/earth/orbit-types'
 import { appendBody, appendOrbit, attachBody, moveBody, orbitPart, removeOrbitPart } from '../../src/earth/orbit-edit'
 import { bodyOffset, bodyRadius, orbitLayout } from '../../src/earth/orbit-geometry'

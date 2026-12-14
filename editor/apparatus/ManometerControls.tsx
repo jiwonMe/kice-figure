@@ -1,4 +1,4 @@
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { Plus, Trash2 } from 'lucide-react'
 import type { ManometerMark, TubeAnchor, TubeSide, PressureFlask } from '../../src/apparatus/manometer-types'
 import { manometerLayout } from '../../src/apparatus/manometer-geometry'

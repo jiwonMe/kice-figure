@@ -1,6 +1,6 @@
 import { OffsetFields } from '../properties/OffsetFields'
 import { Plus, Trash2, Copy, Link2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { Vessel, VesselDivider, VesselLink, VesselSystemMark } from '../../src/apparatus/vessel-types'
 import {
   across,

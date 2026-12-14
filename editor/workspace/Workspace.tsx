@@ -47,11 +47,13 @@ function initialWidth(side: Side) {
 }
 /** Keep the stage mounted while folding either rail so pan, zoom and tool state survive. */
 export function Rail({
+  keep,
   side,
   open,
   bar,
   children,
 }: {
+  keep?: boolean
   side: Side
   open: boolean
   bar: ReactNode
@@ -76,9 +78,9 @@ export function Rail({
       style={{ width: open ? width : undefined }}
     >
       {bar}
+      {(open || keep) && children}
       {open && (
         <>
-          {children}
           <div
             className="rail-resize"
             role="separator"
@@ -385,6 +387,9 @@ const shortcuts = [
     ['그룹으로 묶기', mod + 'G'],
     ['그룹 풀기', mod + 'Shift G'],
     ['레이어 크기 조절', 'S'],
+    ['도판 옆에 속성 고정', '속성 이름 우클릭'],
+    ['값 조절 · 직접 입력', '이름 드래그 · 클릭'],
+    ['정밀 조절 · 빠르게 조절', 'Alt · Shift'],
     ['선택 영역 크기 조절', '모서리 드래그'],
     ['비율 유지', 'Shift + 모서리'],
     ['중심 기준으로 크기 조절', 'Alt + 모서리'],

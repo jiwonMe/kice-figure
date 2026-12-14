@@ -1,4 +1,5 @@
 import { useRef, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
+import { PropertyGroup, useProperty } from './property-store'
 import { TextControl } from 'dialkit'
 import { numericExpression } from '../../src/workspace/numeric-expression'
 import './property.css'
@@ -12,7 +13,11 @@ export function Section({ name, children, open = true }: { name: string; childre
         {name}
         <ChevronDown />
       </button>
-      {expand && <div className="fields">{children}</div>}
+      {expand && (
+        <div className="fields">
+          <PropertyGroup.Provider value={name}>{children}</PropertyGroup.Provider>
+        </div>
+      )}
     </section>
   )
 }
@@ -27,6 +32,7 @@ export function InspectorText({
   value: string
   change: (v: string) => void
 }) {
+  useProperty({ kind: 'text', name, value, change })
   const [draft, setDraft] = useState<string>()
   const composing = useRef(false)
   return (
@@ -73,6 +79,7 @@ type Scrub = {
 }
 
 export function Numeric({
+  chip,
   value,
   name,
   bounds,
@@ -80,9 +87,11 @@ export function Numeric({
 }: {
   value: number
   name: string
+  chip?: string
   bounds: [number, number, number]
   change: (v: number, key?: string) => void
 }) {
+  const reveal = useProperty({ kind: 'number', name, value, bounds, change })
   const [draft, setDraft] = useState<string>()
   const [focused, focus] = useState(false)
   const [moving, drag] = useState(false)
@@ -138,12 +147,25 @@ export function Numeric({
     <div
       className="numeric-field"
       data-pair={compact}
+      data-chip={chip}
+      title={chip ? name + ' · 드래그해 조절 · 클릭해 입력 · Shift 10배 · Alt 정밀' : undefined}
       data-scrub={moving || undefined}
       data-invalid={invalid || undefined}
     >
       <span
         className="num-handle"
-        title={name + ' · 좌우로 드래그 · Shift 10배 · Alt 미세 조정'}
+        title={
+          name + ' · 좌우로 드래그 · Shift 10배 · Alt 미세 조정' + (reveal ? ' · 우클릭으로 도판 옆에 고정' : '')
+        }
+        onContextMenu={
+          reveal
+            ? (e) => {
+                e.stopPropagation()
+                e.preventDefault()
+                reveal()
+              }
+            : undefined
+        }
         onPointerDown={(e) => {
           if (e.button !== 0 || !e.isPrimary) return
           e.preventDefault()
@@ -186,21 +208,21 @@ export function Numeric({
           }
         }}
       >
-        <span>{name}</span>
-        <b aria-hidden="true">{compact}</b>
+        <span>{chip ?? name}</span>
+        <b aria-hidden="true">{chip ?? compact}</b>
       </span>
       <input
         ref={input}
         inputMode="decimal"
         role="spinbutton"
-        aria-label={name}
+        aria-label={chip ? '캔버스 ' + name : name}
         aria-invalid={invalid || undefined}
         aria-valuenow={value}
         aria-valuemin={Math.min(value, lo)}
         aria-valuemax={Math.max(value, hi)}
         title="수치나 계산식 입력"
         spellCheck={false}
-        value={draft ?? String(Number(value.toFixed(focused ? 10 : 4)))}
+        value={draft ?? String(Number(value.toFixed(focused ? 10 : chip ? 2 : 4)))}
         onChange={(e) => setDraft(e.target.value)}
         onFocus={() => {
           focus(true)

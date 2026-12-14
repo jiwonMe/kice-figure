@@ -1,5 +1,5 @@
 import { ArrowLeftRight } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../../properties/DialFields'
 import type { MotionBody } from '../../../src/physics/mechanics/motion-types'
 import type { MotionBox } from '../../../src/physics/mechanics/motion-geometry'
 import { cycleMouth, soundLayout } from '../../../src/physics/waves/sound'

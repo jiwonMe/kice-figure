@@ -1,5 +1,5 @@
 import { Plus, Trash2, Copy } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { ParticleSceneMark } from '../../src/chemistry/particle-types'
 import { particleLayout } from '../../src/chemistry/particle-geometry'
 import { nextId } from '../../src/science-edit'

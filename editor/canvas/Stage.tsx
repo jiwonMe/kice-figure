@@ -65,6 +65,7 @@ import type { Insert } from '../objects'
 import { alignDrag, type DragReadout } from './gizmo-alignment'
 import { GuideLines, SelectionFrame } from './GripPrimitives'
 import {kitAt,kitCellText} from '../probability/kit-text'
+import {CanvasProperties} from './CanvasProperties'
 import { GizmoHandles } from './GizmoHandles'
 import { gizmo, movement, type Drag } from './gizmo'
 import { drawingElement, positionMaps, type Drawing } from '../render'
@@ -85,6 +86,7 @@ export type StageMemory = {
   pen?: import('./useAuthoring').PenMemory
 }
 interface StageProps {
+  propertyStore?: import('../properties/property-store').PropertyStore
   memory: StageMemory
   saveView: () => void
   fitPage: FitPage
@@ -126,6 +128,7 @@ type Gesture = {
   cancel?: () => void
 }
 export function Stage({
+  propertyStore,
   memory,
   saveView,
   fitPage,
@@ -1474,6 +1477,10 @@ export function Stage({
           </svg>
         )}
       </div>
+      {propertyStore && !preview && !typing && tool==='select' && !plot.active && !bulk && id &&
+        !focusWire && !t.owner(id) && !hiddenLayer(id,hidden) && t.bounds.current.has(id) &&
+        <CanvasProperties store={propertyStore} tools={t} type={node(doc,id).type} frame={t.bounds.current.get(id)!}
+          z={z} pan={pan} view={viewport} page={drawing} update={batchUpdate}/>}
       {pendingFlow && (
         <FlowChoice
           menu={pendingFlow}

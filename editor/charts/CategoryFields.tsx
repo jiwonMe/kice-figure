@@ -1,4 +1,4 @@
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { groupCategories, type CategoryAxis } from '../../src/charts/category-axis'
 import type { ComboChartMark as Chart } from '../../src/charts/combo-types'
 import type { comboLayout } from '../../src/charts/combo-geometry'

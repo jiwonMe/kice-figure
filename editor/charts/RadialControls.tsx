@@ -1,7 +1,7 @@
 import { PatternFields } from '../drawing/PatternFields'
 import { useState } from 'react'
 import { Plus, Trash2, ArrowLeftRight } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { RadialDiagramMark } from '../../src/charts/radial-types'
 import { radialLayout } from '../../src/charts/radial-geometry'
 import {

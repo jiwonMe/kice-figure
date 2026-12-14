@@ -1,5 +1,5 @@
 import { Numeric } from '../properties/PropertyControls'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { ApparatusFrame } from '../../src/apparatus/apparatus-geometry'
 import type { CommonFields } from '../properties/OffsetFields'
 import { OffsetFields } from '../properties/OffsetFields'

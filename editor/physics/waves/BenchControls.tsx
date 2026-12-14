@@ -1,6 +1,6 @@
 import { DimensionProjection } from '../../properties/MeasurementFields'
 import { Plus, Copy, Trash2, ArrowUpDown } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../../properties/DialFields'
 import type { BenchAnchor, BenchKind, OpticalBenchMark } from '../../../src/physics/waves/bench-types'
 import { benchLayout } from '../../../src/physics/waves/bench-geometry'
 import { addBenchPart, benchPart, benchSheet, removeBenchPart } from '../../../src/physics/waves/bench-edit'

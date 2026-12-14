@@ -1,4 +1,4 @@
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { ArrowLeftRight, Plus, Trash2 } from 'lucide-react'
 import type { StateAnchor, StatePathMark } from '../../src/charts/state-types'
 import { stateLayout } from '../../src/charts/state-geometry'

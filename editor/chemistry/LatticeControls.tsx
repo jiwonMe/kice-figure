@@ -1,5 +1,5 @@
 import { Plus, Trash2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { latticeLayout, latticeVisible } from '../../src/chemistry/lattice-geometry'
 import { makeLattice, type LatticePreset } from '../../src/chemistry/lattice-presets'
 import type { LatticeNetworkMark } from '../../src/chemistry/lattice-types'

@@ -1,4 +1,4 @@
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { RotateCcw, Trash2 } from 'lucide-react'
 import type { TetrahedralNetMark } from '../../src/earth/tetra-types'
 import { tetraLayout } from '../../src/earth/tetra-geometry'

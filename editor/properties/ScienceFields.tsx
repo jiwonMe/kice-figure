@@ -1,5 +1,6 @@
 import { PaintField } from './PaintField'
-import { SelectControl, Toggle } from 'dialkit'
+import { SelectControl, Toggle } from './DialFields'
+import {useProperty} from './property-store'
 import { at, type Path, type Update } from '../model'
 import { Numeric, InspectorText } from './PropertyControls'
 import '../science.css'
@@ -88,6 +89,7 @@ export function Pick({
   options: [string, string][]
   change: (value: string) => void
 }) {
+  useProperty({kind:'choice',name:label,value,choices:options,change})
   return (
     <label className="science-select">
       <span>{label}</span>

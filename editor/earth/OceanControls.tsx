@@ -1,4 +1,4 @@
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { Plus, Trash2, ArrowLeftRight } from 'lucide-react'
 import type { OceanWaveMark, OceanAnchor } from '../../src/earth/ocean-types'
 import { oceanLayout } from '../../src/earth/ocean-geometry'

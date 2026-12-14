@@ -1,5 +1,5 @@
 import { Copy, Plus, Trash2 } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { GlasswareMark, GlassKind } from '../../src/apparatus/glass-types'
 import { glassNames, glassTextures, glassLayout } from '../../src/apparatus/glass-geometry'
 import { NaturalControls } from '../earth/NaturalControls'

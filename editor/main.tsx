@@ -44,6 +44,7 @@ import { CanvasSpace, initialReference, type Reference, type ReferenceImage } fr
 import type { FigureFormat } from './science-catalog'
 import { Library } from './assets/Library'
 import { readFigure, type LibraryMode } from './assets/library-data'
+import {PropertySource, createPropertyStore} from './properties/property-store'
 import { Stage, type StageMemory } from './canvas/Stage'
 import { Inspector } from './Inspector'
 import { Layers } from './canvas/Layers'
@@ -57,6 +58,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     seed.entry ?? (seed.empty ? 'blank' : seed.resume ? 'restore' : seed.reference ? 'reference' : 'file'),
     active,
   )
+  const [propertyStore] = useState(createPropertyStore)
   const { rows } = desk
   const [file, name] = useState(seed.title),
     [state, set] = useState<Frame>(seed.frame)
@@ -817,6 +819,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
               replace={() => browse('reference')}
             >
               <Stage
+                propertyStore={clean||ai.open?undefined:propertyStore}
                 memory={memory}
                 saveView={desk.autosave.changed}
                 fitPage={fitContent}
@@ -862,6 +865,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
             )}
             <Rail
               side="right"
+              keep={!!state.id&&!preview&&!clean&&!ai.open&&tool==='select'}
               open={right && !preview}
               bar={
                 <OutputBar
@@ -893,6 +897,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
               {!ai.open && isDrawTool(tool) && (
                 <DrawingInspector {...{ tool, style }} change={setStyle} cancel={() => chooseTool('select')} />
               )}
+              <PropertySource.Provider value={propertyStore}>
               {!ai.open && !isDrawTool(tool) && selectionTools.multi && (
                 <MultiInspector
                   tools={selectionTools}
@@ -927,6 +932,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
                   drawWire={() => chooseTool('wire')}
                 />
               )}
+              </PropertySource.Provider>
             </Rail>
           </>
         )}

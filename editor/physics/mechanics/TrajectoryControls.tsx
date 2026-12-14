@@ -1,6 +1,6 @@
 import { round } from '../../model'
 import { useState } from 'react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../../properties/DialFields'
 import { ArrowUpRight, CircleDot, CopyPlus, Trash2, Waypoints } from 'lucide-react'
 import { trajectoryLayout } from '../../../src/physics/mechanics/trajectory-geometry'
 import {

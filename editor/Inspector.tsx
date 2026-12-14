@@ -141,7 +141,8 @@ import { PedigreeControls } from './biology/PedigreeControls'
 import type { FigureMark } from '../src/types'
 import type { PedigreeMark } from '../src/biology/pedigree'
 import { useLayoutEffect, useState } from 'react'
-import { SelectControl, Slider, Toggle } from 'dialkit'
+import { Slider } from 'dialkit'
+import { SelectControl, Toggle } from './properties/DialFields'
 import {PaintField} from './properties/PaintField'
 import {
   Cable,

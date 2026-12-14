@@ -1,4 +1,4 @@
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import { Plus, Trash2 } from 'lucide-react'
 import type { ElectronShellMark, ElectronRing } from '../../src/chemistry/chemistry-types'
 import { ringSlots, shellLayout } from '../../src/chemistry/chemistry-geometry'

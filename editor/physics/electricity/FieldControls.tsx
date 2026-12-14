@@ -1,5 +1,5 @@
 import { DimensionProjection } from '../../properties/MeasurementFields'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../../properties/DialFields'
 import { Plus, Trash2 } from 'lucide-react'
 import {
   resizeSymbolGrid,

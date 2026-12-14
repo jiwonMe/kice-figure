@@ -1,4 +1,4 @@
-import { Toggle } from 'dialkit'
+import { Toggle } from '../../properties/DialFields'
 import { Plus, ArrowLeftRight, Trash2 } from 'lucide-react'
 import type { PendulumMark } from '../../../src/physics/mechanics/pendulum-types'
 import { pendulumLayout } from '../../../src/physics/mechanics/pendulum-geometry'

@@ -1,5 +1,5 @@
 import { Plus, ChevronLeft, Copy, Trash2, ArrowLeftRight } from 'lucide-react'
-import { Toggle } from 'dialkit'
+import { Toggle } from './DialFields'
 import type { DiagramAnnotation, DiagramPoint } from '../../src/graphics/diagram-types'
 import { labelBox } from '../../src/graphics/diagram-label'
 import { annotationIndex, annotationKey, annotationName, type ScienceMark } from './annotation-handles'

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import {
   ArrowLeftRight,
   RotateCcw,

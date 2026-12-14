@@ -1,0 +1,117 @@
+import assert from "node:assert/strict";
+function props(page) {
+  const bar = page.locator(".canvas-properties");
+  const numeric = (name) => bar.getByRole("spinbutton", {name: "캔버스 " + name, exact: true});
+  const ctrl = (name) => bar.getByRole("button", {name, exact: true});
+  const change = async (name, value) => {
+    const input = numeric(name);
+    const b = await input.boundingBox();
+    assert(b, name);
+    await page.mouse.click(b.x + 9, b.y + 10);
+    assert(await input.evaluate((el) => document.activeElement === el), name);
+    await page.keyboard.insertText(value);
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(250);
+  };
+  return {bar, ctrl, change, numeric};
+}
+export default {
+  async canvasQuick({page, insert, shot, wait, last, drag}) {
+    const {bar, ctrl, change, numeric} = props(page);
+    await insert("진자와 원호 운동");
+    await numeric("실 길이").waitFor();
+    const before = await last();
+    await shot("canvas-quick");
+    await change("실 길이", "60+43");
+    assert.equal((await last()).length, 103);
+    assert.equal(
+      await page.locator(".right").getByRole("spinbutton", {name: "실 길이", exact: true}).inputValue(),
+      "103",
+    );
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await last()).length, before.length);
+    await drag(bar.locator('.numeric-field[data-chip="추 반지름"] .num-handle'), 30, 0);
+    const after = await last();
+    assert(Math.abs(after.radius - before.radius - 3) < 0.01);
+    await ctrl("캔버스 속성 더 보기").click();
+    const panel = page.locator(".canvas-property-panel");
+    await panel.getByLabel("캔버스 속성 검색").fill("글자");
+    await panel.getByRole("button", {name: "글자 크기 고정", exact: true}).first().click();
+    await shot("canvas-quick-pin");
+    await page.keyboard.press("Escape");
+    await wait();
+    await change("글자 크기", "18");
+    assert.equal((await last()).fontSize, 18);
+    await page.getByRole("button", {name: "속성 패널", exact: true}).click();
+    await wait();
+    assert.equal(await page.locator(".right").isVisible(), false);
+    await change("실 길이", "126");
+    await page.getByRole("button", {name: "속성 패널", exact: true}).click();
+    await wait();
+    assert.equal((await last()).length, 126);
+    const line = page
+      .locator(".right .num-handle")
+      .filter({hasText: /^선 굵기/})
+      .first();
+    await line.click({button: "right"});
+    await wait();
+    assert(await numeric("선 굵기").isVisible());
+    await change("선 굵기", "1.55");
+    assert.equal((await last()).strokeWidth, 1.55);
+    await ctrl("바로 조절 접기").click();
+    assert.equal(await bar.getByRole("spinbutton").count(), 0);
+    await ctrl("바로 조절 펼치기").click();
+    assert(await numeric("실 길이").isVisible());
+  },
+  async canvasTileQuick({page, insert, shot, wait, last}) {
+    await insert("타일 배치");
+    const part = (n) => page.locator('[data-gizmo=kitGrip][aria-label="타일 ' + n + '"]');
+    await part(2).click();
+    await part(3).click({modifiers: ["Shift"]});
+    const {ctrl} = props(page);
+    await ctrl("선택 채우기 검정").click();
+    await wait();
+    const q = await last();
+    assert.equal(q.items[1].shade, "ink");
+    assert.equal(q.items[2].shade, "ink");
+    assert.equal(q.items[3].shade, "pale");
+    await shot("canvas-tile-quick");
+  },
+  async canvasMapQuick({page, insert, shot, last, wait}) {
+    const {change, ctrl, bar, numeric} = props(page);
+    await insert("worldMap");
+    await bar.waitFor();
+    await shot("canvas-map");
+    await change("중심 경도", "-60");
+    assert.equal((await last()).centralMeridian, -60);
+    await ctrl("캔버스 속성 더 보기").click();
+    const panel = page.locator(".canvas-property-panel");
+    await panel.getByRole("button", {name: "도법 고정", exact: true}).click();
+    await page.keyboard.press("Escape");
+    await wait();
+    const pick = bar.getByLabel("캔버스 도법", {exact: true});
+    const second = await pick.locator("option").nth(1).getAttribute("value");
+    await pick.selectOption(second);
+    await wait(280);
+    assert.equal(await pick.inputValue(), second);
+    await shot("canvas-map-projection");
+    assert(await numeric("중심 경도").isVisible());
+  },
+  async canvasQuickPhone({page, insert, shot, last, wait}) {
+    await page.setViewportSize({width: 390, height: 844});
+    await insert("공 주머니");
+    const {bar, ctrl, change, numeric} = props(page);
+    await ctrl("바로 조절 펼치기").click();
+    await wait(200);
+    const b = await bar.boundingBox();
+    assert(b.x >= 0 && b.x + b.width <= 390);
+    await shot("canvas-quick-phone");
+    assert(await numeric("전체 개수").isVisible());
+    await change("전체 개수", "6");
+    assert.equal(await page.locator('[data-gizmo="kitGrip"][aria-label^="공 "] .kit-outline').count(), 6);
+    await page.getByRole("button", {name: "속성 패널", exact: true}).click();
+    await wait();
+    assert.equal((await last()).items.length, 6);
+  },
+};

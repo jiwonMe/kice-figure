@@ -1,4 +1,4 @@
-import { Toggle } from 'dialkit'
+import { Toggle } from '../properties/DialFields'
 import type { VerticalTextMark } from '../../src/types'
 import { verticalRows } from '../../src/print/vertical-text'
 import { Section, InspectorText } from '../properties/PropertyControls'
