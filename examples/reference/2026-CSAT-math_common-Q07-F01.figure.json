@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1016,
+    "height": 993
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1016,
+      "dsl": "# 꼭짓점을 공유하는 두 포물선과 오른쪽 수직선 사이의 영역을 채운다.\n@version: \"1.1.0\"\n@printWidthMm: 85.94\n@frame: x=-6.07763158, y=-1.57607656, width=12.15311005, height=11.87799043\n@axes: xMin=-6.00586124, xMax=6.00370813, yMin=-1.16339713, yMax=9.99090909, lineWidth=1.1, showLabels=false\n@let: h = 3\n@let: R = 2\n@let: T = 9.77320574\n@let: L = -0.94210526\n@let: u = sqrt(T-h)\n@let: v = sqrt(5*(h-L))\nf: Function(\"x^2+${h}\", xMin=${-u}, xMax=${u})\ng: Function(\"${h}-x^2/5\", xMin=${-v}, xMax=${v})\nA: FreePoint(${R}, ${T})\nB: FreePoint(${R}, ${L})\nwall: Segment(A -> B)\n---annotations---\nlx: Text(x=5.86016746, y=-0.33205742, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.22834928, y=9.78755981, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.27619617, y=-0.32009569, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_A: Annotation(A, visible=true, pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=0)\narea: FillRegion(seedX=1.52, seedY=4, boundaries=\"f g wall\", visible=true, fillColor=0, fillOpacity=0.15)\nlf: Text(x=-3.93648325, y=9.33301435, text=\"$y=x^2{+}3$\", isLatex=true, fontSize=16)\nlg: Text(x=-3.9604067, y=2.29952153, text=\"$y=-\\dfrac15 x^2{+}3$\", isLatex=true, fontSize=16)\ncut: Text(x=2.00849282, y=-1.21722488, text=\"$x=2$\", isLatex=true, fontSize=16)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\nann_g: Annotation(g, visible=true, lineWidth=2.08)\nann_wall: Annotation(wall, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

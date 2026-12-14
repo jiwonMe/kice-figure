@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 953,
+    "height": 933
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 953,
+      "dsl": "# 비 AB/CD가 q이면 2^a=q+1이다. A에서 수직선과 수평선을 그어 B, C를 정하고 C에서 내린 수직선으로 D를 구한다.\n@version: \"1.1.0\"\n@printWidthMm: 80.65\n@frame: x=-1.87032824, y=-1.23269418, width=5.16195428, height=5.05362366\n@axes: xMin=-1.84324559, xMax=3.26454339, yMin=-1.200195, yMax=3.69093273, lineWidth=1.1, showLabels=false\n@let: q = 2\n@let: t = q+1\n@let: a = log(t)/log(2)\n@let: T = 3.62837179\n@let: L = -1.1839454\n@let: U = -log(1-L)/log(2)\n@let: V = 3.17002492\nf: Function(\"1-2^(-x)\", xMin=${U}, xMax=${V})\ng: Function(\"2^x\", xMin=-1.82537103, xMax=${log(T)/log(2)})\nA: PointOnPath(f, t=${(a-U)/(V-U)})\nI: VectorOffset(A, ux=0, uy=1, offset=1)\nJ: VectorOffset(A, ux=-1, uy=0, offset=1)\nAB: Line(A -> I)\nAC: Line(A -> J)\nB: Intersect(AB, g, index=0)\nC: Intersect(AC, g, index=0)\nK: VectorOffset(C, ux=0, uy=-1, offset=1)\nCD: Line(C -> K)\nD: Intersect(CD, f, index=0)\nBC: Segment(B -> C)\nDA: Segment(D -> A)\n---annotations---\nlx: Text(x=3.19412848, y=-0.12772181, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.10995558, y=3.60968476, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.13162171, y=0.13768822, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"bottom-right\", labelDistance=14, labelSize=34)\nann_I: Annotation(I, visible=true, pointSize=0)\nann_J: Annotation(J, visible=true, pointSize=0)\nann_AB: Annotation(AB, visible=true, useGraphRange=true, graphXMin=-1.83241252, graphXMax=3.17462897, graphYMin=-1.1839454, graphYMax=3.62864262, lineWidth=2.08)\nann_AC: Annotation(AC, visible=true, useGraphRange=true, graphXMin=-1.83241252, graphXMax=3.17462897, graphYMin=-1.1839454, graphYMax=3.62864262, lineWidth=2.08)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", labelDistance=12, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"top-left\", labelDistance=13, labelSize=34)\nann_K: Annotation(K, visible=true, pointSize=0)\nann_CD: Annotation(CD, visible=true, useGraphRange=true, graphXMin=-1.83241252, graphXMax=3.17462897, graphYMin=-1.1839454, graphYMax=3.62864262, lineWidth=2.08)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"top-left\", labelDistance=10, labelSize=34)\nquad: FillRegion(seedX=0.73, seedY=0.74, boundaries=\"AB BC CD DA\", visible=true, fillColor=0, fillOpacity=0.1)\nlg: Text(x=2.16498754, y=3.43635576, text=\"$y{=}\\,2^x$\", isLatex=true, fontSize=16)\nlf: Text(x=2.55497779, y=1.03141588, text=\"$y{=}\\,1-2^{-x}$\", isLatex=true, fontSize=16)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\nann_g: Annotation(g, visible=true, lineWidth=2.08)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_DA: Annotation(DA, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

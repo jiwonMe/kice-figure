@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1068,
+    "height": 774
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1068,
+      "dsl": "# 접선의 기울기가 2t인 포물선 위의 점 P를 잡는다. t는 0과 1 사이의 예시 값이다. OP를 연장해 주어진 직선과 만나는 Q를 구한다.\n@version: \"1.1.0\"\n@printWidthMm: 90.38\n@frame: x=-2.68599727, y=-1.35129781, width=7.29508197, height=5.28688525\n@axes: xMin=-2.64501366, xMax=4.15826503, yMin=-1.31304645, yMax=3.7648224, lineWidth=1.1, showLabels=false\n@let: t = 0.7\n@let: H = 3.63162568\n@let: L = -1.31236339\n@let: U = sqrt(H)\nf: Function(\"x^2\", xMin=${-U}, xMax=${U})\ng: Function(\"2*${t}*x-1\", xMin=${(L+1)/(2*t)}, xMax=${(H+1)/(2*t)})\nP: PointOnPath(f, t=${(t+U)/(2*U)})\nO: FreePoint(0, 0)\nOP: Line(O -> P)\nQ: Intersect(OP, g, index=0)\n---annotations---\nlx: Text(x=4.07629781, y=-0.18326503, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.13818306, y=3.63504098, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=0.17602459, y=-0.16277322, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"top-left\", labelDistance=8, labelSize=34)\nann_O: Annotation(O, visible=true, pointSize=0)\nann_OP: Annotation(OP, visible=true, useGraphRange=true, graphXMin=-1.90047814, graphXMax=4.0079918, graphYMin=-1.31236339, graphYMax=4, lineWidth=2.08)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{Q}$\", labelPosition=\"bottom-right\", labelDistance=8, labelSize=34)\nlf: Text(x=2.27984973, y=3.45061475, text=\"$y{=}\\,x^2$\", isLatex=true, fontSize=16)\nlg: Text(x=3.89187158, y=3.41646175, text=\"$y{=}\\,2tx-1$\", isLatex=true, fontSize=16)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\nann_g: Annotation(g, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

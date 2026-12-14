@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1020,
+    "height": 934
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1020,
+      "dsl": "# 0부터 2까지 두 함수의 차를 적분하면 B−A=−2−2m이다. 두 번째 영역은 x축을 지나므로 두 함수와 수직선만으로 경계를 정한다.\n@version: \"1.1.0\"\n@printWidthMm: 86.36\n@frame: x=-2.32864675, y=-1.48882752, width=6.40220939, height=5.86241526\n@axes: xMin=-2.29726337, xMax=4.03590259, yMin=-1.37584735, yMax=4.2292242, lineWidth=1.1, showLabels=false\n@let: gap = 2/3\n@let: m = -1-gap/2\n@let: R = 2\n@let: T = 4.07356264\n@let: L = -1.15490836\n@solve: u = root(1,3; u^3/4+u/2-T)\nf: Function(\"x^3/4+x/2\", xMin=-1.28671855, xMax=${u})\ng: Function(\"${m}*x+2\", xMin=${(T-2)/m}, xMax=2.3663068)\nA: FreePoint(${R}, ${T})\nB: FreePoint(${R}, ${L})\nwall: Segment(A -> B)\n---annotations---\nlx: Text(x=3.9543058, y=-0.14561888, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.13181019, y=4.12252071, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=0.1569169, y=-0.16444891, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_A: Annotation(A, visible=true, pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=0)\nleft: FillRegion(seedX=0.37, seedY=0.85, visible=true, fillColor=0, fillOpacity=0.1)\nright: FillRegion(seedX=1.62, seedY=0.84, boundaries=\"f g wall\", visible=true, fillColor=0, fillOpacity=0.1)\nlf: Text(x=3.13833794, y=3.75219684, text=\"$y{=}\\,\\dfrac14 x^3+\\dfrac12 x$\", isLatex=true, fontSize=15)\nlg: Text(x=-1.43735877, y=2.86718554, text=\"$y{=}\\,mx+2$\", isLatex=true, fontSize=16)\nrightEdge: Text(x=1.9771529, y=-1.30052724, text=\"$x{=}\\,2$\", isLatex=true, fontSize=16)\ntextA: Text(x=0.41426061, y=0.8209892, text=\"$A$\", isLatex=true, fontSize=16)\ntextB: Text(x=1.62565905, y=0.81471253, text=\"$B$\", isLatex=true, fontSize=16)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\nann_g: Annotation(g, visible=true, lineWidth=2.08)\nann_wall: Annotation(wall, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

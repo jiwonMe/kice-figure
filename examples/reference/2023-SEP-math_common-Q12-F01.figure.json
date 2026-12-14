@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 998,
+    "height": 833
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 998,
+      "dsl": "# t는 작도에 쓴 양의 예시 값이다. 양의 교점 A에서 수평선을 그어 C를 정하고 음의 교점 B에서 내린 수선의 발을 H로 둔다.\n@version: \"1.1.0\"\n@printWidthMm: 84.45\n@frame: x=-2.48486579, y=-0.60171331, width=5.69960023, height=4.75728155\n@axes: xMin=-2.41633352, xMax=2.4094803, yMin=-0.52975443, yMax=3.98423758, lineWidth=1.1, showLabels=false\n@let: t = 1.085\n@let: U = sqrt(3.65299829)\nf: Function(\"x^2\", xMin=${-U}, xMax=${U})\ng: Function(\"x+${t}\", xMin=${-0.52918332-t}, xMax=2.16504854)\nA: Intersect(f, g, index=1)\nB: Intersect(f, g, index=0)\nD: VectorOffset(A, ux=-1, uy=0, offset=1)\nAC: Line(A -> D)\nC: Intersect(AC, f, index=0)\nH: Projection(B onto A -> C)\nBH: Segment(B -> H)\n---annotations---\nlx: Text(x=2.34665905, y=-0.15625357, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.11479155, y=3.87572816, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.13192461, y=-0.15625357, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"bottom-right\", labelDistance=9, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"left\", labelDistance=15, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0)\nann_AC: Annotation(AC, visible=true, useGraphRange=true, graphXMin=-2.41633352, graphXMax=2.28954883, graphYMin=0, graphYMax=4, lineWidth=2.08)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-left\", labelDistance=9, labelSize=34)\nann_H: Annotation(H, visible=true, pointSize=0, label=\"$\\mathrm{H}$\", labelPosition=\"top\", labelDistance=8, labelSize=34)\nsquare: AngleAnnotation(C, H, B, visible=true, markKind=\"right\", radius=30, lineWidth=1.25)\nlf: Text(x=1.99828669, y=3.83346659, text=\"$y=x^2$\", isLatex=true, fontSize=16)\nlg: Text(x=2.67789834, y=3.39029126, text=\"$y=x+t$\", isLatex=true, fontSize=16)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\nann_g: Annotation(g, visible=true, lineWidth=2.08)\nann_BH: Annotation(BH, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}
