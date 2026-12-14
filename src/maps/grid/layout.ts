@@ -97,6 +97,12 @@ export function gridLayout(m: Grid) {
       keyY = height + (panel.keyGap ?? keySize * 1.04);
     return {panel, x, before, field, keyX, keyY};
   });
+  const keyBottom = panels.reduce((bottom, {panel, keyY}) => {
+    const count = panel.key?.length ?? 0;
+    return count ? Math.max(bottom, keyY + ((count - 1) * 1.25 + 0.5) * keySize) : bottom;
+  }, height);
+  const legendGap = m.legendGap ?? keySize * 0.9,
+    legendY = keyBottom + legendGap;
   const scale =
     m.scale &&
     (() => {
@@ -140,6 +146,8 @@ export function gridLayout(m: Grid) {
     read,
     cell,
     panels,
+    legendY,
+    legendGap,
     scale,
     roadWidth,
   };

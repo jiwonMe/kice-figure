@@ -1,3 +1,5 @@
+import {gridCells,paintCells} from '../../src/maps/grid/edit'
+import type {GridMapMark} from '../../src/maps/grid/types'
 import type { WireRange } from '../../src/circuits/circuit-edit'
 import type { FigureMark } from '../../src/types'
 import { alignOffsets, type Alignment, type LayerBox } from '../../src/workspace/layer-geometry'
@@ -33,7 +35,8 @@ export const pickHandle = (h: Handle): PartPick => ({ focus: h.focus!, kind: h.v
 export function togglePart(state: Selection, h: Handle) {
   const active = partIds(state)
   // The shape itself is the editing scope, not an extra anchor in the Shift selection.
-  const parts = h.focus?.startsWith('isoArea:') ? active.filter(p=>p.focus.startsWith('isoArea:')) :
+  const parts = h.visual?.kind==='gridGrip' ? active.filter(p=>p.focus.split(':')[0]===h.focus?.split(':')[0]) :
+    h.focus?.startsWith('isoArea:') ? active.filter(p=>p.focus.startsWith('isoArea:')) :
     h.focus?.startsWith('isoNode:') ? active.filter(p=>p.focus.startsWith('isoNode:')) :
     h.focus?.startsWith('iso:') ? active.filter(p=>p.focus.startsWith('iso:')) :
     h.focus?.startsWith('isoSite:') ? active.filter(p=>p.focus.startsWith('isoSite:')) :
@@ -77,6 +80,7 @@ export function gripBox(h: Handle): LayerBox {
     case 'isoSite': return size(s.radius*2,s.radius*2)
     case 'isoLabel': return size(s.width,s.height)
     case 'plotInsetGrip': return size(s.width ?? 0, s.height ?? 0)
+    case 'gridGrip':return size(s.width??(s.radius??0)*2,s.height??(s.radius??0)*2)
     case 'kitGrip': {
       const a=(s.angle??0)*Math.PI/180, co=Math.abs(Math.cos(a)),si=Math.abs(Math.sin(a))
       const w=s.width??0,b=s.height??0
@@ -213,6 +217,10 @@ export function alignParts(doc: Document, handles: Handle[], mode: Alignment) {
 export function removeParts(doc: Document, state: Selection) {
   const origin = node(doc, state.id)
   const keys = partIds(state).map((p) => p.focus)
+  if(origin.type==='gridMap'&&keys.length&&keys.every(k=>k.startsWith('gCell:'))){
+    const m=origin as GridMapMark
+    return apply(doc,[[markPath(state.id),paintCells(m,gridCells(m,keys),{value:'',fill:''})]])
+  }
   if (origin.type === 'circuit') {
     return apply(doc, [
       [[...markPath(state.id), 'components'], origin.components.filter((c: RecordNode) => !keys.includes(c.id))],

@@ -1,4 +1,6 @@
 import {developSurveys} from "../earth/isoline/open.js";
+import {writeGridSlot} from "./grid-cell.js";
+import type {GridMapMark} from "../maps/grid/types.js";
 import {applyGrid} from "../earth/isoline/grid.js";
 import type {IsolineMapMark} from "../earth/isoline/types.js";
 import {editMath} from "./math.js";
@@ -188,7 +190,12 @@ function applyStep(
   )
     throw Error("선택한 레이어 내부만 변경할 수 있습니다. " + path);
   let cur: RecordNode = doc;
-  for (const key of parts.slice(0, -1)) {
+  for (const [i,key] of parts.slice(0, -1).entries()) {
+    if (cur?.type === "gridMap" && key === "panels" && parts.length-i===5) {
+      const value = op==="remove" ? "" : change.value;
+      examine(value);
+      if(writeGridSlot(cur as GridMapMark,parts.slice(i),value))return;
+    }
     if (!cur || typeof cur !== "object" || !Object.hasOwn(cur, key)) throw Error("상위 항목이 없습니다. " + path);
     if (key === "grid" && cur.type === "isolineMap") sheets.add(cur);
     cur = cur[key];

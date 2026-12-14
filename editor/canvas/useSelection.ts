@@ -1,5 +1,6 @@
 import {duplicateStudyAreas} from '../../src/earth/isoline/areas'
 import {duplicateContours, type FieldEdit} from '../../src/earth/isoline/edit'
+import type {GridMapMark} from '../../src/maps/grid/types'
 import type {IsolineMapMark} from '../../src/earth/isoline/types'
 import { comboSelection } from '../../src/charts/combo-selection'
 import type { ComboChartMark } from '../../src/charts/combo-types'
@@ -258,6 +259,10 @@ export function useSelection({
   const canConnect = flowNodes && selectedNodes.length === 2
   const linkIndex =
     flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
+  const grid = ids.length===1&&mark?.type==='gridMap'?mark as GridMapMark:undefined
+  const editGrid=(next:GridMapMark,key:string)=>{
+    if(grid)save(apply(doc,[[markPath(state.id),next]]),partSelection(state.id,[{focus:key,kind:'gridGrip'}]),hidden)
+  }
   const kit = ids.length===1&&mark?.type==='probabilityKit' ? mark as Kit : undefined
   const cells = kit?parts.map(q=>itemIndex(q.focus)).filter(i=>i>=0):[]
   const field=ids.length===1&&mark?.type==='isolineMap'?mark as IsolineMapMark:undefined
@@ -502,6 +507,7 @@ export function useSelection({
       const chosen = new Map<string, typeof ref>()
       for (const grip of allHandles(doc, state.id)) {
         if (!grip.focus || grip.visual?.kind !== ref.kind || chosen.has(grip.focus)) continue
+        if (ref.kind==='gridGrip' && grip.focus.split(':')[0]!==ref.focus.split(':')[0]) continue
         chosen.set(grip.focus, { kind: ref.kind, focus: grip.focus, label: grip.label })
       }
       if (chosen.size) select(partSelection(state.id, [...chosen.values()]))
@@ -641,7 +647,7 @@ export function useSelection({
     canFitDialogue: !!fitDialogue,
     canRelease,
     canCopyParts,
-    kit,cells,
+    grid,editGrid,kit,cells,
     field,editField,
     flowNodes,
     choices,

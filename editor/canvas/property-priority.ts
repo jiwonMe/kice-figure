@@ -58,6 +58,7 @@ const priority: Record<string, string> = {
   nerveDiagram: '단위 길이|섬유 굵기|기호 크기 배율',
   pedigree: '행 간격|분기 위치|분할 수',
   sedimentBlock: '앞면 너비|뒤쪽 모서리 높이|테두리 굵기',
+  gridMap: '칸 값|선택 칸 채우기|열 위치|행 위치|점 반지름|숫자 위치 %|등고선 굵기|도로 너비|축척 간격|칸 너비|칸 높이|지도 간격|행 수|열 수|글자 크기',
   isolineMap: '표시 위치 %|수치 크기|선 굵기|선 위 위치 %|점 반지름|방위각 (°)|방위표 높이|막대 길이|수치 간격|기본 선 굵기|기본 수치 크기',
   sedimentSurface: '가로 크기|세로 크기|퇴적물 높이',
   tetrahedralNet: '사면체 크기|회전|산소 반지름',

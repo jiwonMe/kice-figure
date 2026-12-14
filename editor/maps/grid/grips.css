@@ -1,0 +1,65 @@
+.diagram-grip[data-gizmo='gridGrip'] {
+  .grid-select,
+  .grid-cross {
+    fill: currentColor;
+    fill-opacity: 0.09;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .grid-line-hit {
+    stroke-width: 10;
+  }
+  .grid-line,
+  .grid-cross {
+    fill: none;
+    stroke-width: 1.8;
+  }
+  .grid-site {
+    fill: none;
+    stroke-width: 1.2;
+  }
+  .grid-tool {
+    --rim: var(--selection);
+    color: var(--rim);
+  }
+  .grid-tool.grid-spacing {
+    --rim: var(--alignment);
+  }
+  .grid-shell,
+  .grid-knot {
+    fill: white;
+    stroke: var(--rim, var(--selection));
+    stroke-width: 1.2;
+  }
+  .grid-knot {
+    pointer-events: none;
+  }
+  &:is(:focus-visible, :hover, .is-selected, .is-active, .multi-chosen) {
+    .grid-select,
+    .grid-cross {
+      opacity: 1;
+    }
+    .grid-knot {
+      fill: var(--selection);
+      stroke: white;
+    }
+    .grid-tool {
+      color: white;
+    }
+    .grid-shell {
+      fill: var(--rim);
+      stroke: white;
+    }
+    .grid-tool .grid-select {
+      fill: var(--rim);
+      stroke: var(--rim);
+      stroke-width: 1;
+    }
+  }
+  &:is(.is-selected, .multi-chosen) .grid-select {
+    fill-opacity: 0.14;
+    stroke-width: 1.7;
+  }
+}

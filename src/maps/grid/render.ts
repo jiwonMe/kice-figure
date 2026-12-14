@@ -56,20 +56,18 @@ function entry(p: DiagramPainter, g: GridLayout, k: GridKey, x: number, y: numbe
   return offset + printLabelWidth(k.text, fs);
 }
 function legend(p: DiagramPainter, g: GridLayout, m: Grid) {
-  const {width, height, keySize: fs, panels} = g;
-  let bottom = height;
+  const {width, keySize: fs, panels} = g;
   for (const {panel, keyX, keyY} of panels) {
     const keys = panel.key ?? [];
     for (const [i, k] of keys.entries()) {
       const y = keyY + i * fs * 1.25;
       entry(p, g, k, keyX, y, false);
-      bottom = Math.max(bottom, y + fs * 0.5);
     }
   }
   if (!m.legend?.length) return;
   const key = new DiagramPainter(g.sw),
     pad = fs * 0.76,
-    y = bottom + (m.legendGap ?? fs * 0.9);
+    y = g.legendY;
   let x = pad;
   for (const [i, k] of m.legend.entries()) {
     if (i) x += fs;

@@ -4,6 +4,7 @@ import {PaperGrip} from '../diagrams/PaperGrip'
 import {IsolineGrip} from '../earth/isoline/IsolineGrip'
 import {pickContour} from '../earth/isoline/pick'
 import {SectionGrip} from '../math/sections/SectionGrip'
+import {GridGrip} from '../maps/grid/GridGrip'
 import {KitGrip} from '../probability/KitGrip'
 import {CardGrip} from '../diagrams/CardGrip'
 import {MapGrip} from '../maps/MapGrip'
@@ -81,6 +82,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'paperGrip':return <PaperGrip shape={shape} z={z}/>
     case 'isoArea':case 'isoTrace':case 'isoSite':case 'isoLabel':case 'isoKey':case 'isoDial':return <IsolineGrip shape={shape} z={z}/>
     case 'sectionGrip':return <SectionGrip shape={shape} z={z}/>
+    case 'gridGrip':return <GridGrip shape={shape} z={z}/>
     case 'kitGrip':return <KitGrip shape={shape} z={z}/>
     case 'cardGrip':return <CardGrip shape={shape} z={z}/>
     case 'mapGrip':return <MapGrip shape={shape} z={z}/>
@@ -651,6 +653,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'dialogueGrip':return shape.tip
     case 'paperGrip':return shape.tip
     case 'isoArea':case 'isoTrace':case 'isoSite':case 'isoLabel':case 'isoKey':case 'isoDial':return shape.tip
+    case 'gridGrip':return shape.tip
     case 'sectionGrip':return shape.tip
     case 'kitGrip':
     case 'cardGrip':return shape.tip
@@ -952,6 +955,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'dialogueGrip':return s.value
     case 'paperGrip':return s.value
     case 'isoArea':case 'isoTrace':case 'isoSite':case 'isoLabel':case 'isoKey':case 'isoDial':return s.value
+    case 'gridGrip':return s.value
     case 'sectionGrip':return s.value
     case 'kitGrip':
     case 'cardGrip':return s.value
@@ -1269,8 +1273,8 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
   // Empty slots have their own hit area. Paint them below the spacing,
   // repeat and resize controls without changing handle identities mid-drag.
   const order = handles.map((_,i)=>i)
-  if(handles.some(h=>h.visual?.kind==='kitGrip')){
-    const cell=(i:number)=>{const v=handles[i].visual;return v?.kind==='kitGrip'&&v.part==='cell'?0:1}
+  if(handles.some(h=>h.visual?.kind==='kitGrip'||h.visual?.kind==='gridGrip')){
+    const cell=(i:number)=>{const v=handles[i].visual;return (v?.kind==='kitGrip'||v?.kind==='gridGrip')&&v.part==='cell'?0:1}
     order.sort((a,b)=>cell(a)-cell(b))
   }
   return <>{order.map(i=>{

@@ -334,6 +334,8 @@ export function operationGuide(o: GuideOptions) {
     add('For signalPlot detail use insets, not duplicate series. Example {"x":60,"y":-110,"width":92,"height":80,"xMin":0,"xMax":10,"yMin":-2,"yMax":5,"connector":"arrow"}. x,y are the local top left in drawing units. Min/Max are increasing primary-axis DATA coordinates. Curve symbols: dot is radius, marker is circle/square/triangle/diamond, markerFill and markerStroke are colors.');
   if (!blank) {
     const {types, paths, sheets} = currentPaths(o);
+    if (types.includes("gridMap"))
+      add('For each selected gridMap cell use the supplied zero-based panel, row and column. Replace /marks/0/panels/1/values/2/0 (a string or number) or /marks/0/panels/1/fills/2/0 ("", "gray", "light", "black", "hatch", "lines", "cross"). These slots exist even if empty and omitted in JSON. Preserve the rest of the matrix. targets are shared across panels, dots belong to one panel, continuous c,r start at 0,0 on the upper left.');
     if (types.includes("isolineMap"))
       add('On an isolineMap use real areas, stations, lines and scaleBar paths. Local x,y increase right and down. Bracketed grid.values and lines summaries omit data retained locally. Never echo them. Patch grid.step or the exact requested grid/values/ROW/COL only for explicit measurement edits. That recalculates all generated contours. Retain geographic bounds, credit and notice. Point on a line: {"line":"L1","at":0.5} with an existing line ID. Unbound point: {"x":40,"y":60}. A summit station uses symbol="summit".');
     for (const sheet of sheets.slice(0, 3)) {

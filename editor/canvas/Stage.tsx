@@ -10,6 +10,7 @@ import { copyDrag } from './copy-drag'
 import { PathBar } from '../drawing/PathTools'
 import { planPiece, PieceDrop, type DropPlan } from '../assets/PieceDrop'
 import { useVennInk } from '../diagrams/useVennInk'
+import { useGridInk } from '../maps/grid/useGridInk'
 import { useIsolineInk } from '../earth/isoline/useIsolineInk'
 import { useStrata } from '../earth/useStrata'
 import { usePendulum } from '../physics/mechanics/usePendulum'
@@ -69,6 +70,9 @@ import type { Insert } from '../objects'
 import { alignDrag, type DragReadout } from './gizmo-alignment'
 import { useGripHint } from './GripHint'
 import { GuideLines, SelectionFrame } from './GripPrimitives'
+import {gridCellText,gridTextPath,nextCell} from '../maps/grid/grid-text'
+import {useGridKeys,rangeGesture,cellPick} from '../maps/grid/cell-selection'
+import {gridPart,type Cell} from '../../src/maps/grid/edit'
 import {kitAt,kitCellText} from '../probability/kit-text'
 import {CanvasProperties} from './CanvasProperties'
 import { GizmoHandles } from './GizmoHandles'
@@ -193,7 +197,7 @@ export function Stage({
   const [activeHandle, setActiveHandle] = useState<number>()
   const [selection, show] = useState<ReturnType<typeof gizmo>>({ boxes: [], handles: [] })
   const [editing, write] = useState<TextHit>()
-  const newText = useRef<{ source: Document; layer: string; flowIndex?: number; address?: string; kitIndex?: number } | undefined>(
+  const newText = useRef<{ source: Document; layer: string; flowIndex?: number; address?: string; grid?:Cell; kitIndex?: number } | undefined>(
     undefined,
   )
   const [continuation, offerFlow] = useState<FlowOffer>()
@@ -336,6 +340,7 @@ export function Stage({
     pins.current = collectPins(svg, doc, tool)
   }, [svg, doc, tool])
   const typing = editing?.source === svg && !preview ? editing : undefined
+  const gridTyping=typing&&t.grid?gridTextPath(typing.binding.path):undefined
   const kitTyping=typing&&node(doc,typing.binding.id)?.type==='probabilityKit'&&typing.binding.path.at(-3)==='items'&&typing.binding.path.at(-1)==='text'?node(doc,typing.binding.id):undefined
   const editableLabels =
     typing &&
@@ -345,6 +350,13 @@ export function Stage({
       ? (drawing.text?.labels.filter((q) => q.id === typing.binding.id) ?? [])
       : []
   function advanceText(reverse: boolean, applying: boolean) {
+    if(typing&&gridTyping&&t.grid){
+      const cell=nextCell(t.grid,gridTyping,reverse)
+      t.select(partSelection(id,[cellPick(cell)]))
+      if(applying)newText.current={source:doc,layer:id,grid:cell}
+      else write(gridCellText(svg,doc,drawing.text,id,cell,z))
+      return
+    }
     if(typing&&kitTyping){
       const n=kitTyping.items.length
       const row=(Number(typing.binding.path.at(-2))+(reverse?-1:1)+n)%n
@@ -406,12 +418,22 @@ export function Stage({
   const combo = useComboInk({ ...inkContext, focusPart, select })
   const bubbles = useBubbleInk(inkContext)
   const radar = useRadarInk({ ...inkContext, focusPart, select })
-  const plot = [contour, radar, bubbles, combo, venn, geology, swing, motion, ruler, columns, incline].find((tool) => tool.bar) ?? graph
+  const gridInk = useGridInk({...inkContext,m:inkContext.enabled&&!t.owner(id)?t.grid:undefined})
+  const plot = [gridInk,contour, radar, bubbles, combo, venn, geology, swing, motion, ruler, columns, incline].find((tool) => tool.bar) ?? graph
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return
     cancelGesture()
     if (id !== hit.binding.id || t.multi || focusWire || tool !== 'select') select(hit.binding.id)
     write(hit)
+  }
+  useGridKeys(inkContext.enabled&&!plot.active&&!space?t.grid:undefined,id,t,update,(cell,seed)=>{
+    const hit=gridCellText(svg,doc,drawing.text,id,cell,z)
+    if(hit)beginText({...hit,seed})
+  },warn)
+  function gridHitAt(key:string|null){
+    if(!t.grid||key===null)return
+    const cell=gridPart(t.grid,selection.handles[+key]?.focus)
+    if(cell?.kind==='cell')return gridCellText(svg,doc,drawing.text,id,cell,z)
   }
   function doubleClick(e: React.MouseEvent<HTMLDivElement>) {
     if (
@@ -425,6 +447,7 @@ export function Stage({
     )
       return
     const hit = textAt(svg, drawing.text, e.clientX, e.clientY) ??
+      gridHitAt(handleAt(e,document.elementFromPoint(e.clientX,e.clientY))) ??
       kitAt(svg,doc,drawing.text,id,z,handleAt(e),selection.handles,e.clientX,e.clientY)
     if (hit) {
       e.preventDefault()
@@ -492,7 +515,7 @@ export function Stage({
     if (!target || target.source === doc) return
     newText.current = undefined
     if (target.layer !== id) return
-    const hit = target.kitIndex!=null?kitCellText(svg,doc,drawing.text,id,target.kitIndex,z):textOfLayer(svg, drawing.text, target.layer, target.flowIndex, target.address)
+    const hit = target.grid?gridCellText(svg,doc,drawing.text,id,target.grid,z):target.kitIndex!=null?kitCellText(svg,doc,drawing.text,id,target.kitIndex,z):textOfLayer(svg, drawing.text, target.layer, target.flowIndex, target.address)
     if (hit) write(hit)
   }, [doc, svg, drawing.text, editing, id])
   const liveMap = useMemo(() => {
@@ -502,7 +525,9 @@ export function Stage({
   useLayoutEffect(() => () => liveMap?.clear(), [liveMap])
   // Large elevation sheets can have thousands of knots. Only materialize
   // tangent controls for the curve(s) with an active sub-selection.
-  const contourKeys = node(doc, id)?.type === 'isolineMap'
+  const contourKeys = t.grid
+    ? t.parts.map(p=>p.focus).filter(k=>/^g(Line|Knot|Label):/.test(k)).join('|')
+    : table?.type === 'isolineMap'
     ? (t.parts.length ? t.parts.map(p => p.focus) : [focusPart ?? '']).join('|')
     : undefined
   useLayoutEffect(() => {
@@ -779,6 +804,11 @@ export function Stage({
         return
       }
     }
+    if(tool==='select'&&h?.visual?.kind==='gridGrip'&&h.focus){
+      const cell=text??gridHitAt(key)
+      t.context(e,t.parts.some(p=>p.focus===h.focus)?undefined:partSelection(id,[pickHandle(h)]),underPointer(svg,e.clientX,e.clientY),cell?()=>beginText(cell):undefined)
+      return
+    }
     if(tool==='select'&&h?.visual?.kind==='kitGrip'&&h.focus&&h.visual.part==='cell'){
       const cell=text??kitAt(svg,doc,drawing.text,id,z,key,selection.handles,e.clientX,e.clientY)
       t.context(e,t.parts.some(p=>p.focus===h.focus)?undefined:partSelection(id,[pickHandle(h)]),underPointer(svg,e.clientX,e.clientY),cell?()=>beginText(cell):undefined)
@@ -941,6 +971,10 @@ export function Stage({
       ''
     const picked = pickLayer(doc, raw, t.ids, deep)
     const press = index === null ? undefined : selection.handles[+index]
+    if(!e.altKey&&t.grid&&press?.visual?.kind==='gridGrip'&&press.visual.part==='cell'){
+      gesture.current=rangeGesture(e,t.grid,press,t,svg,z)??null
+      return
+    }
     const partPress = !!press?.focus && !!press.visual && scienceKind(node(doc, id)?.type)
     const isPicked = partPress && t.parts.some((p) => p.focus === press?.focus)
     const stepPick = () =>
@@ -998,7 +1032,7 @@ export function Stage({
       return
     }
     const join = !!isPicked && t.parts.length > 1 && !moveWhole
-    const extend = (e.shiftKey || (deep && (press?.visual?.kind === 'kitGrip'||press?.visual?.kind==='sectionGrip'||press?.visual?.kind==='curveKnot'||press?.visual?.kind==='plotInsetGrip'||press?.visual?.kind.startsWith('iso')))) && partPress && !moveWhole && !press?.keepSelection
+    const extend = (e.shiftKey || (deep && (press?.visual?.kind === 'kitGrip'||press?.visual?.kind==='gridGrip'||press?.visual?.kind==='sectionGrip'||press?.visual?.kind==='curveKnot'||press?.visual?.kind==='plotInsetGrip'||press?.visual?.kind.startsWith('iso')))) && partPress && !moveWhole && !press?.keepSelection
     let delayed = extend && !join
     const subjects = join ? resolveParts(selection.handles, t.parts) : []
     let drag: Drag | undefined
@@ -1428,7 +1462,7 @@ export function Stage({
             doc={doc}
             update={batchUpdate}
             close={() => write(undefined)}
-            advance={editableLabels.length > 1 || kitTyping?.items.length>1 ? advanceText : undefined}
+            advance={gridTyping || editableLabels.length > 1 || kitTyping?.items.length>1 ? advanceText : undefined}
           />
         )}
         {!preview && !typing && (

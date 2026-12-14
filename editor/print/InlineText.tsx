@@ -1,3 +1,6 @@
+import { gridTextPath } from '../maps/grid/grid-text'
+import type {GridMapMark} from '../../src/maps/grid/types'
+import {paintCells,pasteCells} from '../../src/maps/grid/edit'
 import { formatCardText } from '../../src/diagrams/card-text'
 import { renameSeries } from '../../src/maps/pie-edit'
 import type { MapObject } from '../../src/maps/map-places'
@@ -222,6 +225,14 @@ function edits(doc: Document, { id, path }: LabelBinding, raw: string) {
       : raw
   const changes: Change[] = [[path, value]]
   const m = node(doc, id)
+  if (m.type==='gridMap') {
+    const cell=gridTextPath(path)
+    if(cell){
+      const grid=m as GridMapMark
+      const next=/[\n\t]/.test(raw)?pasteCells(grid,cell,raw):paintCells(grid,[cell],{value: typeof value==='number'?value:raw})
+      return [[markPath(id),next]] as Change[]
+    }
+  }
   if ((m.type === 'koreaMap' || m.type === 'worldMap') && path.at(-4) === 'pieStyle' && path.at(-3) === 'series') {
     return [[markPath(id), renameSeries(m as MapObject, Number(path.at(-2)), raw)]] as Change[]
   }
@@ -374,7 +385,7 @@ export function InlineText({
         assertFigureSchema(apply(doc, changes))
       } catch (e) {
         warn(
-          e instanceof Error && /^(집합|막대 값)/.test(e.message)
+          e instanceof Error && /^(집합|막대 값|자료가)/.test(e.message)
             ? e.message
             : value.trim()
               ? '이 라벨의 입력 형식을 확인하세요.'

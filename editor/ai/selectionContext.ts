@@ -1,3 +1,5 @@
+import { gridPart } from '../../src/maps/grid/edit'
+import type { GridMapMark } from '../../src/maps/grid/types'
 import { isolinePart } from '../../src/earth/isoline/edit'
 import type { IsolineMapMark } from '../../src/earth/isoline/types'
 import type { MathGrip } from '../../src/assistant/math-controls'
@@ -59,6 +61,22 @@ export function currentSelection(frame: Frame, mathIds: string[] = [], preferred
 export type CurrentSelection = NonNullable<ReturnType<typeof currentSelection>>
 function component(m: RecordNode, key: string) {
   const [field, value, child] = key.replace(/^:+/, '').split(':')
+  if (m.type==='gridMap') {
+    const q=gridPart(m as GridMapMark,key)
+    if(q){
+      const path='/panels/'+q.i
+      switch(q.kind){
+        case 'scale': return '/scale'
+        case 'road': return '/road'
+        case 'target': return '/targets/'+q.j
+        case 'cell': return path
+        case 'dot': return path+'/dots/'+q.j
+        case 'panel': return path
+        case 'knot': return path+'/contours/'+q.j+'/knots/'+q.k
+        case 'label': case 'line': return path+'/contours/'+q.j
+      }
+    }
+  }
   if (m.type === 'isolineMap') {
     const part = isolinePart(m as IsolineMapMark, key)
     if (part?.kind === 'isoArea') return '/areas/' + part.i
@@ -180,7 +198,13 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
     const parts = picks.map((q) => {
       const handle = handles.find((h) => h.focus === q.focus)
       const ref = component(m, q.focus)
+      const grid = m.type==='gridMap'?gridPart(m as GridMapMark,q.focus):undefined
       return {
+        ...(grid?.kind==='cell'?{cell:{
+          panel:grid.i,row:grid.r,column:grid.c,
+          value:m.panels[grid.i].values?.[grid.r]?.[grid.c]??'',
+          fill:m.panels[grid.i].fills?.[grid.r]?.[grid.c]??'',
+        }}:{}),
         focus: readable(q.focus),
         label: readable(q.label ?? handle?.label ?? ''),
         kind: q.kind ?? handle?.visual?.kind,

@@ -4,6 +4,7 @@ import { SelectionSize } from './LayerResize'
 import { SectionMenu } from '../math/sections/SectionControls'
 import type { Solid } from '../../src/math/sections/types'
 import { IsolineMenu } from '../earth/isoline/IsolineMenu'
+import { GridMenu, GridBatch } from '../maps/grid/GridPalette'
 import { KitMenu } from '../probability/KitMenu'
 import { PathMenu } from '../drawing/PathTools'
 import { printPage } from '../../src/workspace/artboard'
@@ -225,6 +226,7 @@ export function SelectionMenu({
         <PathMenu tools={t} />
         {t.field&&!site.locked&&<IsolineMenu tools={t}/>}
         {id&&ids.length===1&&!site.locked&&node(doc,id).type==='sectionSolid'&&<SectionMenu m={node(doc,id) as Solid} change={next=>update([[markPath(id),next]])}/>}
+        {t.grid&&!site.locked&&<GridMenu tools={t} update={update}/>}
         {t.kit&&id&&(!inside||t.cells.length>0)&&<KitMenu m={t.kit} ids={t.cells} change={next=>update([[markPath(id),next]])}/>}
         {inside && (
           <>
@@ -463,7 +465,7 @@ export function MultiInspector({
       </div>
       <div className="scroll">
         {t.sizing && <SelectionSize plan={t.sizing} update={update} />}
-        <section>
+        {t.grid&&parts.length>0&&parts.every(p=>p.focus.startsWith('gCell:')) ? <GridBatch tools={t} update={update}/> : <section>
           <h3>정렬 및 간격</h3>
           <div className="multi-align">
             {alignments.map(([key, title, Icon], i) => (
@@ -495,7 +497,7 @@ export function MultiInspector({
             </div>
           )}
           <p>{t.canMove ? '방향키로 이동 · Shift로 10씩 이동' : '위치가 데이터에 연결된 레이어가 있습니다.'}</p>
-        </section>
+        </section>}
         {!inside && (
           <section className="shared-style">
             {(
