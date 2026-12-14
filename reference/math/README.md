@@ -28,3 +28,25 @@ python3 scripts/math/references/extract.py --download --check
 ```
 
 원문은 `test-results/science-work/exam-pdf/`에 내려받는다. 다음 실행부터는 해시를 검증하고 기존 파일을 사용한다. `--check`는 색인, 크기, 원문 좌표, 이미지 픽셀의 일치 여부를 검사한다.
+
+## 편집본과 원문 대조
+
+과목별 링크에서 **편집**으로 완성본을 열거나 **백지**로 원문을 보며 다시 그릴 수 있다.
+
+| 과목 | 편집본 |
+|---|---:|
+| [수학 공통](../../examples/catalog/math/math_common.md) | 33 |
+| [확률과 통계](../../examples/catalog/math/math_prob.md) | 34 |
+| [미적분](../../examples/catalog/math/math_calc.md) | 20 |
+| [기하](../../examples/catalog/math/math_geo.md) | 46 |
+| [2028 예시문항](../../examples/catalog/math/math_sample.md) | 6 |
+
+```sh
+npm run coverage:math
+npm run check:references -- --math --regression
+npm run check:references -- --math --regression --upmath
+```
+
+검사 후 `test-results/reference/math.html`에서 원본, 재현, 겹쳐 보기를 바꾸며 살펴본다. 좌우 방향키로 문항을 넘긴다. 한 문항만 검사할 때는 `--only 2028-SAMPLE-math_sample-Q17-F01`을 붙인다. 기본 검사는 저장된 수식과 로컬 조판을 사용한다. `--upmath`를 붙이면 편집기와 같이 캐시에 없는 수식을 Upmath로 요청하고, 연결이 어려울 때 MathJax를 사용한다.
+
+[대조 기준](../../examples/reference/math-baselines.json)은 두 조판 경로 중 낮은 잉크 IoU의 97%를 소수 둘째 자리까지 내린 값이다. 원본에서 길이와 각도를 보기 좋게 생략한 경우에는 문제의 수학적 조건을 우선했다. 픽셀 대조와 별도로 [점 이동](../../test/math/motion.test.ts)과 [공간도형](../../test/math/spatial.test.ts)에서 작도 관계를 검사한다.

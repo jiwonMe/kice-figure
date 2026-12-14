@@ -5,8 +5,35 @@ import {dirname, join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {buildCatalog} from "../../scripts/references/catalog.js";
 import {referenceInventory} from "../../scripts/references/inventory.js";
+import {mathReferences} from "../../scripts/math-references.js";
 
 const root = fileURLToPath(new URL("../", import.meta.resolve("kice-figure/schema/figure-v1.schema.json")));
+
+test("each math crop has its PDF location, an editable construction and a regression floor", () => {
+  const cases = mathReferences(root);
+  const floors = JSON.parse(readFileSync(join(root, "examples/reference/math-baselines.json"), "utf8"));
+  assert.deepEqual(Object.keys(floors).sort(), cases.map((r) => r.id).sort());
+  const count = (year: number) => cases.filter((r) => r.year === year);
+  for (let year = 2023; year <= 2027; year++) {
+    assert.deepEqual(new Set(count(year).map((r) => r.exam)), new Set(["JUN", "SEP", "CSAT"]));
+  }
+  assert.deepEqual(
+    count(2028)
+      .filter((r) => r.exam === "SAMPLE")
+      .map((r) => r.number),
+    [12, 17, 19, 21, 27, 29],
+  );
+  for (const r of cases) {
+    assert(r.editable && r.widthMm && r.paperPage && r.paper?.endsWith("#page=" + r.paperPage), r.id);
+    assert(floors[r.id] > 0 && floors[r.id] <= 1, r.id);
+    const {marks} = JSON.parse(readFileSync(join(root, "examples/reference/" + r.id + ".figure.json"), "utf8"));
+    assert(
+      marks.length > 0 &&
+        marks.every((m: {type: string}) => ["mathDiagram", "probabilityKit", "sectionSolid", "table"].includes(m.type)),
+      r.id,
+    );
+  }
+});
 
 test("the subject pages list each published example once and link to existing original and drawing files", () => {
   const {ids, rows} = referenceInventory(root);

@@ -38,6 +38,8 @@
     "catalog:check": "npm run --silent build && node dist/scripts/references/catalog.js --check",
     "precoverage:science": "npm run --silent build",
     "coverage:social": "node dist/scripts/social-references.js",
+    "precoverage:math": "npm run --silent build",
+    "coverage:math": "node dist/scripts/math-references.js",
     "coverage:science": "node dist/scripts/science-references.js",
     "precheck:references": "npm run --silent build",
     "check:references": "node dist/scripts/check-references.js",

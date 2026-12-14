@@ -1,4 +1,5 @@
 import {socialReferences} from "./social-references.js";
+import {mathReferences} from "./math-references.js";
 import {scienceReferences} from "./science-references.js";
 import {circuitReferences} from "./circuit-references.js";
 import {spawnSync} from "node:child_process";
@@ -6,7 +7,7 @@ import {mkdir, readFile, writeFile} from "node:fs/promises";
 import {basename, join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {parseArgs} from "node:util";
-import {compileFigureInput} from "../src/compile.js";
+import {compileFigureAsync, compileFigureInput} from "../src/compile.js";
 import {renderSVG} from "../src/index.js";
 import type {ComparisonMetrics} from "./compare-reference.js";
 import {writeReferenceGallery, type GalleryCase} from "./reference-gallery.js";
@@ -24,16 +25,17 @@ const compare = fileURLToPath(new URL("./compare-reference.js", import.meta.url)
 async function readJSON<T = unknown>(file: string): Promise<T> {
   return JSON.parse(await readFile(file, "utf8"));
 }
-const usage = "Usage: node dist/scripts/check-references.js [--circuits | --science | --social] [--only <case-id>] [--fonts <directory-or-file> ...] [--regression]";
+const usage = "Usage: node dist/scripts/check-references.js [--circuits | --science | --social | --math] [--only <case-id>] [--fonts <directory-or-file> ...] [--regression] [--upmath]";
 
 function scores(region: ComparisonMetrics["global"]) {
   const iou = region.inkIoU === null ? "n/a" : region.inkIoU.toFixed(3);
   return `ink IoU ${iou}  gray MAE ${region.meanAbsoluteGrayError.toFixed(2)}`;
 }
 
-async function checkCase({id, reference, regions, minimumInkIoU}: ReferenceCase, fonts: string[], regression = false): Promise<GalleryCase> {
+async function checkCase({id, reference, regions, minimumInkIoU}: ReferenceCase, fonts: string[], regression = false, upmath = false): Promise<GalleryCase> {
   if (!id || id === "." || id === ".." || basename(id) !== id) throw new Error("Invalid case id");
-  const spec = compileFigureInput(await readJSON(join(fixtures, id + ".figure.json")));
+  const input = await readJSON(join(fixtures, id + ".figure.json"));
+  const spec = upmath ? await compileFigureAsync(input) : compileFigureInput(input);
   const svg = await renderSVG(spec);
   const directory = join(root, "test-results", "reference", id);
   await mkdir(directory, {recursive: true});
@@ -65,16 +67,19 @@ async function checkCase({id, reference, regions, minimumInkIoU}: ReferenceCase,
 async function main() {
   const {values} = parseArgs({options: {
     circuits: {type: "boolean"}, science: {type: "boolean"}, social: {type: "boolean"}, only: {type: "string"}, fonts: {type: "string", multiple: true, default: []},
-    regression: {type: "boolean"},
+    math: {type: "boolean"}, upmath: {type: "boolean"}, regression: {type: "boolean"},
     help: {type: "boolean", short: "h"}
   }});
   if (values.help) return console.log(usage);
-  if ([values.science,values.social,values.circuits].filter(Boolean).length>1) throw Error(usage);
-  const suite = values.social ? "social" : values.science ? "science" : values.circuits ? "circuit" : undefined;
-  const title = values.social ? "사탐" : values.science ? "과탐" : "회로";
-  const manifest: ReferenceCase[] = values.social ? socialReferences(root) : values.science ? scienceReferences(root) : values.circuits
-    ? circuitReferences(root)
-    : await readJSON<ReferenceCase[]>(join(fixtures, "cases.json"));
+  const suites = [
+    {on: values.math, id: "math", title: "수학", list: mathReferences},
+    {on: values.social, id: "social", title: "사탐", list: socialReferences},
+    {on: values.science, id: "science", title: "과탐", list: scienceReferences},
+    {on: values.circuits, id: "circuit", title: "회로", list: circuitReferences},
+  ].filter((s) => s.on);
+  if (suites.length > 1) throw Error(usage);
+  const group = suites[0], suite = group?.id, title = group?.title;
+  const manifest: ReferenceCase[] = group ? group.list(root) : await readJSON<ReferenceCase[]>(join(fixtures, "cases.json"));
   if (suite && values.regression) {
     const floors = await readJSON<Record<string, number>>(join(fixtures,suite+"-baselines.json"));
     for (const item of manifest) {
@@ -86,7 +91,7 @@ async function main() {
   const results: GalleryCase[] = [];
   for (const entry of cases) {
     try {
-      results.push(await checkCase(entry, values.fonts, values.regression));
+      results.push(await checkCase(entry, values.fonts, values.regression, values.upmath));
     } catch (error) {
       console.error(`${entry.id}: ${error instanceof Error ? error.message : String(error)}`);
       process.exitCode = 1;
@@ -101,7 +106,7 @@ async function main() {
         `1px 정밀도 ${average(r => r.global.ink.precisionAt1Px ?? 0)}  재현율 ${average(r => r.global.ink.recallAt1Px ?? 0)}  ` +
         `회색조 MAE ${average(r => r.global.meanAbsoluteGrayError)}`);
     }
-    const gallery = await writeReferenceGallery(root, results, values.social ? "social.html" : values.science ? "science.html" : values.circuits ? "circuits.html" : "index.html");
+    const gallery = await writeReferenceGallery(root, results, (values.circuits ? "circuits" : suite ?? "index") + ".html");
     console.log(`비교 갤러리  ${gallery}`);
   }
 }

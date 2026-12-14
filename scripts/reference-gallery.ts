@@ -20,7 +20,7 @@ const initialMode = "render";
 
 export async function writeReferenceGallery(root: string, cases: GalleryCase[], filename = "index.html") {
   const directory = join(root, "test-results", "reference");
-  const subject = filename === "circuits.html" ? "회로" : filename === "science.html" ? "과탐" : "";
+  const subject = ({"circuits.html":"회로", "science.html":"과탐", "social.html":"사탐", "math.html":"수학"})[filename] ?? "";
   const heading = subject ? subject + " 기출 " + cases.length + "건 원본 대조" : "기출 도판 원본 대조";
   const percent = (v: number | null) => v === null ? "계산 불가" : (v*100).toFixed(2) + "%";
   const url = (file: string) => relative(directory, file).split(sep).map(encodeURIComponent).join("/");
