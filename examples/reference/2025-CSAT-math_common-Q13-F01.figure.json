@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 516,
+    "height": 981
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 516,
+      "dsl": "# P는 함수 위의 점이고 Q는 선분 OP와 곡선의 나머지 교점이다. P의 좌표를 두 축에 투영하고 x축을 가로지르는 B의 경계는 OP와 곡선으로 한정한다.\n@version: \"1.1.0\"\n@printWidthMm: 43.6\n@frame: x=-2.56992305, y=-1.78571429, width=8.63164938, height=16.41017063\n@axes: xMin=-2.46955504, xMax=5.94463031, yMin=-1.68534627, yMax=14.23971228, lineWidth=1.1, showLabels=false\n@let: a = 3\n@let: L = -1.98778856\n@let: T = 14.23971228\n@solve: U = root(3,4; U^3-7*U+6-T)\nf: Function(\"x^3-7*x+6\", xMin=${L}, xMax=${U})\nO: FreePoint(0, 0)\nP: PointOnPath(f, t=${(a-L)/(U-L)})\nOP: Segment(O -> P)\nH: Projection(P onto Axis(x))\nK: Projection(P onto Axis(y))\nPH: Segment(P -> H)\nPK: Segment(P -> K)\nQ: Intersect(f, OP, index=0)\ncallout: ParametricCurve(\"-0.29491469+(0.90331216)*t+(-0.41820008)*t^2\", \"1.12495818+(0.23419204)*t+(0.45165607)*t^2\", tMin=0, tMax=1)\ncalloutTip: PointOnPath(callout, t=1)\n---annotations---\nlx: Text(x=5.74389428, y=-0.39729006, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.3450987, y=13.95533623, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.3952827, y=-0.44747407, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_O: Annotation(O, visible=true, pointSize=0)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"right\", labelDistance=10, labelSize=34)\nann_H: Annotation(H, visible=true, pointSize=0, label=\"$3$\", labelPosition=\"bottom\", labelDistance=10, labelSize=34)\nann_K: Annotation(K, visible=true, pointSize=0)\nann_PH: Annotation(PH, visible=true, lineDash=[4,3], lineWidth=1.05)\nann_PK: Annotation(PK, visible=true, lineDash=[4,3], lineWidth=1.05)\nann_Q: Annotation(Q, visible=true, pointSize=0)\nleft: FillRegion(seedX=0.19, seedY=1.89, visible=true, fillColor=0, fillOpacity=0.15)\nright: FillRegion(seedX=1.65, seedY=2, boundaries=\"f OP\", visible=true, fillColor=0, fillOpacity=0.15)\nlf: Text(x=4.69003011, y=13.1523921, text=\"$y{=}\\,f(x)$\", isLatex=true, fontSize=16)\nlQ: Text(x=0.62512546, y=4.10254266, text=\"$\\mathrm{Q}$\", isLatex=true, fontSize=14.8)\ntextA: Text(x=-0.67965875, y=1.12495818, text=\"$A$\", isLatex=true, fontSize=16)\ntextB: Text(x=1.61207762, y=2.66393443, text=\"$B$\", isLatex=true, fontSize=16)\nann_callout: Annotation(callout, visible=true, lineWidth=1.06)\nann_calloutTip: Annotation(calloutTip, visible=true, pointShape=\"arrow\", pointSize=3.55, pointAngle=0)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\nann_OP: Annotation(OP, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

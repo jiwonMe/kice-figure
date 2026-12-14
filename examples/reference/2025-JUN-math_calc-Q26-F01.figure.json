@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 918,
+    "height": 929
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 918,
+      "dsl": "# t를 바꾸면 두 수평선과 곡선의 교점 A, B, 수선의 발 C와 삼각형이 함께 움직인다.\n@version: \"1.1.0\"\n@printWidthMm: 77.68\n@frame: x=-0.2051429, y=-0.21628069, width=1.42204322, height=1.43908295\n@axes: xMin=-0.19739757, xMax=1.20760592, yMin=-0.20698629, yMax=1.18562466, lineWidth=1.1, showLabels=false\n@let: t = 0.18893\n@let: T = 1.13760359\n@let: L = -0.19275037\n@let: U = 1.16887925\nf: Function(\"e^(x^2)-1\", xMin=0, xMax=${sqrt(log(T+1))})\nlower: Function(\"${t}\", xMin=${L}, xMax=${U})\nupper: Function(\"5*${t}\", xMin=${L}, xMax=${U})\nA: Intersect(f, lower, index=0)\nB: Intersect(f, upper, index=0)\nC: Projection(B onto Axis(x))\nD: VectorOffset(C, ux=1, uy=0, offset=0.05)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCA: Segment(C -> A)\n---annotations---\nlx: Text(x=1.18746805, y=-0.03813802, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.03009837, y=1.16083959, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.03629463, y=-0.04278522, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", labelDistance=6, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"top-right\", labelDistance=16, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"bottom\", labelDistance=11, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0)\natC: AngleAnnotation(B, C, D, visible=true, markKind=\"right\", radius=33, lineWidth=1.25)\ntriangle: FillRegion(seedX=${(sqrt(log(t+1))+2*sqrt(log(5*t+1)))/3}, seedY=${2*t}, boundaries=\"AB BC CA\", visible=true, fillColor=0, fillOpacity=0.1)\nlf: Text(x=0.68247231, y=1.06634653, text=\"$y{=}\\,e^{x^2}{-}1$\", isLatex=true, fontSize=16)\nloBand: Text(x=1.10226938, y=0.13690651, text=\"$y{=}\\,t$\", isLatex=true, fontSize=16)\nhiBand: Text(x=1.08368058, y=0.89440012, text=\"$y{=}\\,5t$\", isLatex=true, fontSize=16)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\nann_lower: Annotation(lower, visible=true, lineWidth=2.08)\nann_upper: Annotation(upper, visible=true, lineWidth=2.08)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_CA: Annotation(CA, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

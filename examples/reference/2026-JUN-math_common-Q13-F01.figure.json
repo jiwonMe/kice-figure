@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 956,
+    "height": 1138
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 956,
+      "dsl": "# 0부터 k까지 두 함수의 차를 적분한 값이 0인 해 중 2보다 큰 것을 택한다. 두 교점을 기준으로 A, B, C를 나눈다.\n@version: \"1.1.0\"\n@printWidthMm: 80.86\n@frame: x=-2.30786314, y=-2.65718046, width=7.86313538, height=9.36009212\n@axes: xMin=-2.25851291, xMax=5.49769699, yMin=-2.27882875, yMax=6.50551077, lineWidth=1.1, showLabels=false\n@let: T = 6.33607501\n@let: L = -2.27060372\n@let: u = sqrt(25+12*T)\n@solve: k = root(2.01,3; k^3-11*k^2/3+8*k/3)\nf: Function(\"3*x^2-7*x+2\", xMin=${(7-u)/6}, xMax=${(7+u)/6})\ng: Function(\"(x-2)/3\", xMin=-2.25851291, xMax=5.31674618)\nS: FreePoint(${k}, ${T})\nE: FreePoint(${k}, ${L})\nwall: Segment(S -> E)\ncallout: ParametricCurve(\"-0.27627899+(0.55930252)*t+(-0.18095082)*t^2\", \"0.71919724+(-0.07402534)*t+(-0.18506333)*t^2\", tMin=0, tMax=1)\ncalloutTip: PointOnPath(callout, t=1)\n---annotations---\nlx: Text(x=5.40722158, y=-0.2225695, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.16112848, y=6.34923507, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.18580359, y=-0.2225695, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_S: Annotation(S, visible=true, pointSize=0)\nann_E: Annotation(E, visible=true, pointSize=0)\nleft: FillRegion(seedX=0.15, seedY=0.24, visible=true, fillColor=0, fillOpacity=0.15)\nleftBase: FillRegion(seedX=0.15, seedY=-0.31, visible=true, fillColor=0, fillOpacity=0.15)\nmid: FillRegion(seedX=1.22, seedY=-1.12, boundaries=\"f g\", visible=true, fillColor=0, fillOpacity=0.15)\nright: FillRegion(seedX=2.42, seedY=0.94, boundaries=\"f g wall\", visible=true, fillColor=0, fillOpacity=0.15)\nlf: Text(x=-1.19748314, y=4.96742885, text=\"$y{=}\\,f(x)$\", isLatex=true, fontSize=16)\nlg: Text(x=4.34619181, y=1.57048857, text=\"$y{=}\\,\\dfrac{1}{3}x{-}\\dfrac{2}{3}$\", isLatex=true, fontSize=16)\nrightEdge: Text(x=2.66828426, y=-2.45977957, text=\"$x=k$\", isLatex=true, fontSize=16)\ntextA: Text(x=-0.45722981, y=0.74798487, text=\"$A$\", isLatex=true, fontSize=16)\ntextB: Text(x=1.21245271, y=-1.09442342, text=\"$B$\", isLatex=true, fontSize=16)\ntextC: Text(x=2.41330811, y=0.92893568, text=\"$C$\", isLatex=true, fontSize=16)\nann_callout: Annotation(callout, visible=true, lineWidth=1.06)\nann_calloutTip: Annotation(calloutTip, visible=true, pointShape=\"arrow\", pointSize=3.55, pointAngle=0)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\nann_g: Annotation(g, visible=true, lineWidth=2.08)\nann_wall: Annotation(wall, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 838,
+    "height": 1063
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 838,
+      "dsl": "# 두 넓이가 같으므로 0부터 R까지 x³+2x²의 평균이 k이다. 세로축의 표시 배율을 uScale로 맞춰 수직선과 두 함수의 교점까지 표시한다.\n@version: \"1.1.0\"\n@printWidthMm: 70.91\n@frame: x=-4.85674236, y=-2.7221755, width=11.74656574, height=14.90047659\n@axes: xMin=-4.77263807, xMax=6.80571909, yMin=-2.24558452, yMax=11.84188394, lineWidth=1.1, showLabels=false\n@let: R = 2\n@let: k = R^3/4+2*R^2/3\n@let: uScale = 0.965\n@let: T = 11.81384917\n@let: L = -2.02130642\n@let: s = sqrt(k-L/uScale)\n@solve: u = root(-3,-1; u^3+u^2-L/uScale)\n@solve: v = root(1,3; v^3+v^2-T/uScale)\nf: Function(\"${uScale}*(x^3+x^2)\", xMin=${u}, xMax=${v})\ng: Function(\"${uScale}*(${k}-x^2)\", xMin=${-s}, xMax=${s})\nS: FreePoint(${R}, ${T})\nE: FreePoint(${R}, ${L})\nwall: Segment(S -> E)\n---annotations---\nlx: Text(x=6.62349313, y=-0.32520325, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.28707597, y=11.61760583, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.31511074, y=-0.38127278, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_S: Annotation(S, visible=true, pointSize=0)\nann_E: Annotation(E, visible=true, pointSize=0)\nleft: FillRegion(seedX=0.54, seedY=2.81, visible=true, fillColor=0, fillOpacity=0.15)\nright: FillRegion(seedX=1.72, seedY=2.84, boundaries=\"f g wall\", visible=true, fillColor=0, fillOpacity=0.15)\nlf: Text(x=3.67984301, y=10.60835436, text=\"$y{=}\\,x^3{+}x^2$\", isLatex=true, fontSize=16)\nlg: Text(x=-2.95037847, y=2.81469022, text=\"$y{=}\\,{-}x^2{+}k$\", isLatex=true, fontSize=16)\nrightEdge: Text(x=1.96972246, y=-2.3437062, text=\"$x{=}\\,2$\", isLatex=true, fontSize=16)\ntextA: Text(x=0.53994954, y=2.63246426, text=\"$A$\", isLatex=true, fontSize=16)\ntextB: Text(x=1.67535744, y=2.89879451, text=\"$B$\", isLatex=true, fontSize=16)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\nann_g: Annotation(g, visible=true, lineWidth=2.08)\nann_wall: Annotation(wall, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

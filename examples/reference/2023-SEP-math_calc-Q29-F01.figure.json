@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 738,
+    "height": 753
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 738,
+      "dsl": "# 함수의 식과 위·아래 표시 한계로 정의역을 구하며, 1은 y축과 곡선의 교점에 연결한다.\n@version: \"1.1.0\"\n@printWidthMm: 62.44\n@frame: x=-2.81872465, y=-2.00540784, width=8.31455611, height=8.48355115\n@axes: xMin=-2.68352862, xMax=5.33810275, yMin=-1.87021181, yMax=6.12888689, lineWidth=1.1, showLabels=false\n@let: T = 5.90356016\n@let: L = -1.87021181\n@solve: s = root(-3,0; exp(s)+s-L)\n@solve: u = root(0,2; exp(u)+u-T)\nf: Function(\"e^x+x\", xMin=${s}, xMax=${u})\nI: Intersect(f, Axis(y), index=0)\n---annotations---\nlx: Text(x=5.22543939, y=-0.31545741, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.21620099, y=5.92609283, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.25, y=-0.2816584, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_I: Annotation(I, visible=true, pointSize=0, label=\"$1$\", labelPosition=\"left\", labelDistance=7.5, labelSize=34)\nlf: Text(x=2.58911672, y=4.0784137, text=\"$f(x)=e^x{+}x$\", isLatex=true, fontSize=16)\nann_f: Annotation(f, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}
