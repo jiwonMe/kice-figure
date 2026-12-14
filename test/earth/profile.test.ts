@@ -5,6 +5,11 @@ import {assertFigureSchema, compileFigure, renderSVG} from "../../src/index.js";
 import {operationGuide} from "../../src/assistant/guide.js";
 import {relatedPresets} from "../../src/assistant/native.js";
 import {applyResult, parseResult} from "../../src/assistant/patch.js";
+import {profileSheet} from "../../src/earth/profile/sheet.js";
+import {paintWind} from "../../src/earth/profile/wind-edit.js";
+import {selectedSites, matchHeights, spaceSites, cutAt, profileActions} from "../../src/earth/profile/actions.js";
+import {labelHeight, dragHeight} from "../../src/earth/profile/geometry.js";
+import {profilePart, textKey, siteKey, windKey, removeProfilePart} from "../../src/earth/profile/parts.js";
 import {makeProfile} from "../../src/earth/profile/presets.js";
 import {
   profileGeometry,
@@ -216,4 +221,127 @@ test("the assistant can make and edit an altitude without redrawing the ridge or
   near(n.points[1].elevation, 1350);
   assert.equal(profileLabels(n).find((p) => p.path[2] === "measure")!.label.text, "1350 m");
   assert.doesNotMatch(await render(n), /<image/);
+});
+test("new station rows extend the profile atomically and preserve source IDs through a full paste", () => {
+  const m = addLevel(hill(), "B");
+  const sheet = profileSheet(m, []);
+  const next = sheet.write({row: 0, col: 0}, [
+    ["가", "0%", "0m", "34℃"],
+    ["나", "36%", "1000"],
+    ["다", "72%", "400"],
+    ["라", "100%", "1500", "12℃"],
+  ])[0][1] as Profile;
+  checkProfile(next);
+  assert.equal(next.points[1].label!.text, "나");
+  assert.equal(next.points[1].id, "B");
+  near(profileGeometry(next).levels[0].value, 1000);
+  near(next.points[2].at, 0.72);
+  assert.throws(() => sheet.write({row: 1, col: 1}, [["95%"]]), /B2.*B3/);
+  assert.throws(() => sheet.write({row: 0, col: 2}, [["2001"]]), /C1/);
+  assert.throws(() => sheet.write({row: 0, col: 1}, [["101%"]]), /B1/);
+  const extra = profileSheet(next, []).append!()[0][1] as Profile;
+  checkProfile(extra);
+  near(extra.points[4].at, 1);
+  const fewer = profileSheet(extra, []).removeRow!(1)[0][1] as Profile;
+  near(fewer.levels![0].elevation!, 1000);
+  assert.equal(m.points.length, 3);
+  assert.equal(m.points[1].label!.text, "B");
+});
+test("the wind brush spans several slopes, replaces only overlapping arrows and addresses the new grip", () => {
+  const m = sample(),
+    g = profileGeometry(m),
+    tr = profileTrack(g);
+  const before = arrows(m);
+  const {next, index, flow} = paintWind(m, tr.at(before[4].to), tr.at(before[2].from))!;
+  checkProfile(next);
+  assert.equal(next.wind!.direction, "left");
+  assert.equal(flow.i, 0);
+  assert.equal(flow.last, 1);
+  near(flow.from, before[2].from, 0.06);
+  near(flow.to, before[4].to, 0.06);
+  const part = profilePart(next, windKey(index))!;
+  assert.equal(part.kind, "wind");
+  assert.deepEqual(next.points[3].arrows, m.points[3].arrows);
+  assert.deepEqual(next.points[0].arrows![0], m.points[0].arrows![0]);
+  const after = removeProfilePart(next, windKey(index))!;
+  assert.equal(arrows(after).length, arrows(next).length - 1);
+  const full = paintWind({...hill(), wind: undefined}, {x: 365, y: 177}, {x: 34, y: 176})!;
+  assert.equal(full.next.wind!.direction, "left");
+  assert.equal(arrows(full.next).length, 1);
+});
+test("one selection can align heights, distribute stations and add or remove linked guide labels", () => {
+  const m = levels();
+  const keys = [siteKey(1), siteKey(2), siteKey(3)];
+  const indices = selectedSites(m, keys);
+  assert.deepEqual(indices, [1, 2, 3]);
+  const next = spaceSites(matchHeights(m, indices), indices);
+  const [, a, b, c] = next.points;
+  near(a.elevation, c.elevation);
+  near(b.elevation, c.elevation);
+  near(a.at + c.at, 2 * b.at);
+  const actions = profileActions(next, keys);
+  const linked = actions.find((a) => a.icon === "level")!.run().next;
+  assert.deepEqual(
+    linked.levels!.slice(-3).map((l) => l.site),
+    ["D", "B", "E"],
+  );
+  const key = textKey(["levels", 3, "label"]);
+  assert.deepEqual(profilePart(linked, key)?.path, ["levels", 3, "label"]);
+  const noLabel = removeProfilePart(linked, key)!;
+  assert.equal(noLabel.levels![3].label, undefined);
+  checkProfile(noLabel);
+  const cut = cutAt(m, 1)!;
+  assert.equal(cut.next.points.length, m.points.length + 1);
+  assert.equal(cut.key, siteKey(2));
+});
+test("the scale sets drag increments, while decimal places change only the printed quantity", () => {
+  const m = hill();
+  near(dragHeight(m, 1238.87432488), 1239);
+  near(dragHeight(levels(), 1.347592), 1.348);
+  near(moveSites(m, ["B"], 0, 3.2, {snap: 4}).points[1].elevation, 1564);
+  assert.equal(labelHeight(m, 1219.96590909), "1219.966");
+  assert.equal(labelHeight({...m, labelDigits: 1}, 1219.96590909), "1220");
+  assert.equal(labelHeight({...m, labelDigits: 0}, -0.04), "0");
+  const n = {...m, datum: -205.6, labelDigits: 1};
+  n.points[1] = {
+    ...n.points[1],
+    elevation: 1000.044327,
+    measure: {kind: "dimension", label: {text: "{고도} ({높이})"}},
+  };
+  assert.equal(profileLabels(n).find((c) => c.path[2] === "measure")?.label.text, "1000 (1205.6)");
+  near(n.points[1].elevation, 1000.044327);
+});
+
+test("an AI edit materializes just one slope and retains all unselected automatic spans", () => {
+  const m = levels(),
+    before = arrows(m),
+    scope = {selected: ["0"]};
+  assert.ok(before.length > 4);
+  const item = profilePart(m, windKey(1))!;
+  assert.equal(item.kind, "wind");
+  assert.deepEqual(item.path, ["points", 0, "arrows", 1]);
+  const update = applyResult(
+    doc(m),
+    parseResult(JSON.stringify({patch: [{op: "replace", path: "/marks/0/points/0/arrows/1/gap", value: 17}]})),
+    scope,
+    new Map(),
+    hill,
+  ).doc;
+  const next = update.marks![0] as Profile;
+  assert.equal(m.points[0].arrows, undefined);
+  assert.equal(next.points[1].arrows, undefined);
+  assert.equal(arrows(next).length, before.length);
+  arrows(next).forEach((a, i) => {
+    if (i === 1) near(a.gap, 17);
+    else assert.deepEqual(a, before[i]);
+  });
+  assert.throws(() =>
+    applyResult(
+      doc(m),
+      parseResult('{"patch":[{"op":"replace","path":"/marks/0/points/1/arrows/28/gap","value":1}]}'),
+      scope,
+      new Map(),
+      hill,
+    ),
+  );
 });

@@ -3,6 +3,7 @@ import { ImageUp } from 'lucide-react'
 import { SelectionSize } from './LayerResize'
 import { SectionMenu } from '../math/sections/SectionControls'
 import type { Solid } from '../../src/math/sections/types'
+import { ProfileMenu } from '../earth/profile/ProfileMenu'
 import { SeismicMenu } from '../earth/seismic/SeismicMenu'
 import { IsolineMenu } from '../earth/isoline/IsolineMenu'
 import { GridMenu, GridBatch } from '../maps/grid/GridPalette'
@@ -225,6 +226,7 @@ export function SelectionMenu({
           </DropdownMenuItem>
         )}
         <PathMenu tools={t} />
+        {t.profile&&!site.locked&&<ProfileMenu tools={t}/>}
         {t.quake&&!site.locked&&<SeismicMenu tools={t}/>}
         {t.field&&!site.locked&&<IsolineMenu tools={t}/>}
         {id&&ids.length===1&&!site.locked&&node(doc,id).type==='sectionSolid'&&<SectionMenu m={node(doc,id) as Solid} change={next=>update([[markPath(id),next]])}/>}

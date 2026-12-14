@@ -1,4 +1,14 @@
-import {clamp, controlRatio, elevation, elevationAt, levelY, profileKnots, round, validHeight} from "./geometry.js";
+import {
+  clamp,
+  dragHeight,
+  controlRatio,
+  elevation,
+  elevationAt,
+  levelY,
+  profileKnots,
+  round,
+  validHeight,
+} from "./geometry.js";
 import {maxLevels, type TerrainProfileMark as Profile, type ProfileSite, type ElevationLevel} from "./types.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 
@@ -74,7 +84,7 @@ export function moveSites(
   let u = dx / m.width,
     v = (-dy / m.height) * (m.ceiling - datum);
   const first = m.points.find((p) => p.id === ids[0]);
-  if (first && dy && opts.snap) v = snapHeight(m, ids, first.elevation + v, opts.snap) - first.elevation;
+  if (first && dy && opts.snap) v = snapHeight(m, ids, dragHeight(m, first.elevation + v), opts.snap) - first.elevation;
   for (const [i, p] of m.points.entries()) {
     if (!chosen.has(p.id)) continue;
     const left = m.points[i - 1],

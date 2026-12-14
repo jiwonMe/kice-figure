@@ -81,3 +81,39 @@ export function editWind(m: Profile, f: Flow, kind: WindGrip, q: Point): Profile
   current.splice(f.j, 1);
   return patchSite(patchSite(m, f.i, {arrows: current}), i, {arrows: [...dest, span]});
 }
+
+/** Replace only spans touched by the brush. Retrieve both endpoints
+ * on one shared ruler so the gesture may cross any number of crests. */
+export function paintWind(m: Profile, a: Point, b: Point) {
+  const g = profileGeometry(m),
+    track = profileTrack(g);
+  const start = track.nearest(a),
+    end = track.nearest(b);
+  const lo = Math.min(start, end),
+    hi = Math.max(start, end);
+  const fs = m.fontSize ?? 21;
+  if (hi - lo < fs * 0.38) return;
+  const address = describeWind(m.points, track.locate(lo), track.locate(hi));
+  if (!address) return;
+  const wind = m.wind ?? {direction: start < end ? "right" : "left"};
+  const {i, span} = address;
+  const drop = new Map<number, Set<number>>();
+  for (const flow of flowGeometry({...m, wind}, g)) {
+    if (Math.min(flow.to, hi) - Math.max(flow.from, lo) <= 0) continue;
+    if (!drop.has(flow.i)) drop.set(flow.i, new Set());
+    drop.get(flow.i)!.add(flow.j);
+  }
+  const points = m.points.map((p, j) => {
+    if (j === m.points.length - 1) return p;
+    if (m.wind && j !== i && !drop.has(j) && !(lo < track.along(j, 1) && track.along(j, 0) < hi)) return p;
+    const previous = m.wind ? windSpans(m, g, j) : (p.arrows ?? []);
+    const arrows = previous.filter((_, k) => !drop.get(j)?.has(k));
+    if (j === i) arrows.push(span);
+    return {...p, arrows};
+  });
+  if (points[i].arrows!.length > maxArrows) return;
+  const next = {...m, wind, points};
+  const arrow = flowGeometry(next, g).sort((a, b) => a.from - b.from);
+  const index = arrow.findIndex((f) => f.i === i && f.j === points[i].arrows!.length - 1);
+  return {next, index, flow: arrow[index]};
+}

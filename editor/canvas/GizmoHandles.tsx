@@ -1,6 +1,7 @@
 import {BitmapGrip} from '../illustration/BitmapGrip'
 import {DialogueGrip} from '../diagrams/DialogueGrip'
 import {PaperGrip} from '../diagrams/PaperGrip'
+import {TerrainGrip} from '../earth/profile/TerrainGrip'
 import {SeismicGrip} from '../earth/seismic/SeismicGrip'
 import {IsolineGrip} from '../earth/isoline/IsolineGrip'
 import {pickContour} from '../earth/isoline/pick'
@@ -83,6 +84,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'paperGrip':return <PaperGrip shape={shape} z={z}/>
     case 'isoArea':case 'isoTrace':case 'isoSite':case 'isoLabel':case 'isoKey':case 'isoDial':return <IsolineGrip shape={shape} z={z}/>
     case 'sectionGrip':return <SectionGrip shape={shape} z={z}/>
+    case 'profileGrip':return <TerrainGrip shape={shape} z={z}/>
     case 'seismicGrip':return <SeismicGrip shape={shape} z={z}/>
     case 'gridGrip':return <GridGrip shape={shape} z={z}/>
     case 'kitGrip':return <KitGrip shape={shape} z={z}/>
@@ -655,6 +657,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'dialogueGrip':return shape.tip
     case 'paperGrip':return shape.tip
     case 'isoArea':case 'isoTrace':case 'isoSite':case 'isoLabel':case 'isoKey':case 'isoDial':return shape.tip
+    case 'profileGrip':
     case 'seismicGrip':
     case 'gridGrip':return shape.tip
     case 'sectionGrip':return shape.tip
@@ -958,6 +961,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'dialogueGrip':return s.value
     case 'paperGrip':return s.value
     case 'isoArea':case 'isoTrace':case 'isoSite':case 'isoLabel':case 'isoKey':case 'isoDial':return s.value
+    case 'profileGrip':
     case 'seismicGrip':
     case 'gridGrip':return s.value
     case 'sectionGrip':return s.value

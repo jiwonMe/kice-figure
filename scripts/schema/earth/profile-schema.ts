@@ -49,6 +49,7 @@ export const terrainProfile = object(
     width: positive,
     height: positive,
     ceiling: number,
+    labelDigits: {type: "integer", minimum: 0, maximum: 6},
     datum: number,
     strokeWidth: nonnegative,
     guideWidth: positive,

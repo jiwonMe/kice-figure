@@ -1,0 +1,82 @@
+.diagram-grip[data-gizmo='profileGrip'] {
+  .pf-hit {
+    stroke-width: 9;
+    fill: none;
+    pointer-events: stroke;
+  }
+  .pf-hit.pf-wind {
+    stroke-width: 10;
+  }
+  .pf-guide,
+  .pf-arm,
+  .pf-fill,
+  .pf-ring,
+  .pf-ink,
+  .pf-chip,
+  .pf-chip * {
+    pointer-events: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .pf-ink,
+  .pf-guide {
+    opacity: 0;
+  }
+  .pf-ink {
+    stroke-width: 1.6;
+  }
+  .pf-guide {
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+  &:has(.pf-arm) .pf-guide {
+    opacity: 0.84;
+    stroke-dasharray: none;
+  }
+  .pf-bound {
+    color: #9650ef;
+  }
+  .pf-chip,
+  .pf-arm,
+  .pf-fill,
+  .pf-ring {
+    filter: drop-shadow(0 0 0.9px #fff);
+  }
+  .pf-ring {
+    stroke-width: 1.6;
+  }
+  .pf-fill,
+  .pf-arm,
+  .pf-chip > circle:first-child {
+    fill: white;
+  }
+  .pf-chip {
+    filter: drop-shadow(0 1px 1.5px #142b5020);
+  }
+  &:is(:hover, :focus-visible, .is-active, .is-selected, .multi-chosen) {
+    .pf-ink,
+    .pf-guide {
+      opacity: 1;
+    }
+    .pf-ring {
+      stroke-width: 2;
+      fill: currentColor;
+      fill-opacity: 0.16;
+    }
+    .pf-fill,
+    .pf-arm,
+    .pf-chip > circle:first-child {
+      fill: currentColor;
+      stroke: white;
+    }
+    .pf-chip > *:not(:first-child) {
+      stroke: white;
+    }
+    .pf-arm {
+      stroke: currentColor;
+    }
+  }
+}

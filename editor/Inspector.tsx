@@ -1,5 +1,7 @@
 import { chartPanels } from '../src/charts/comparison-sheet'
 import { ComparisonControls, RepeatChart } from './charts/ComparisonControls'
+import { ProfileControls } from './earth/profile/ProfileControls'
+import type {TerrainProfileMark} from '../src/earth/profile/types'
 import { SeismicControls } from './earth/seismic/SeismicControls'
 import { SectionControls as SeismicSectionControls } from './earth/seismic/SectionControls'
 import type {SeismicMapMark, SeismicSectionMark} from '../src/earth/seismic/types'
@@ -715,6 +717,8 @@ function Controls({
     return <ExamDialogueControls mark={m as ExamDialogueMark} {...{base,update,dataTab,focusPart,selectPart,fitDialogue}} />
   if (m.type === 'radarChart')
     return <RadarControls mark={m as RadarChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'terrainProfile')
+    return <ProfileControls mark={m as TerrainProfileMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'seismicMap')
     return <SeismicControls mark={m as SeismicMapMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'seismicSection')

@@ -1,3 +1,6 @@
+import {profileSelection} from '../../src/assistant/profile'
+import {profilePart} from '../../src/earth/profile/parts'
+import type {TerrainProfileMark} from '../../src/earth/profile/types'
 import {sourceState} from '../../src/assistant/seismic'
 import { seismicPath, type Plate as SeismicPlate } from '../../src/earth/seismic/parts'
 import { gridPart } from '../../src/maps/grid/edit'
@@ -64,6 +67,10 @@ export function currentSelection(frame: Frame, mathIds: string[] = [], preferred
 export type CurrentSelection = NonNullable<ReturnType<typeof currentSelection>>
 function component(m: RecordNode, key: string) {
   const [field, value, child] = key.replace(/^:+/, '').split(':')
+  if(m.type==='terrainProfile'){
+    const part=profilePart(m as TerrainProfileMark,key)
+    if(part)return '/'+part.path.join('/')
+  }
   if (m.type==='seismicMap'||m.type==='seismicSection') {
     const path=seismicPath(m as SeismicPlate,key)
     if(path)return '/'+path.join('/')
@@ -223,6 +230,7 @@ function inspect(svg: SVGSVGElement, frame: Frame, selected: CurrentSelection, m
       const ref = component(m, q.focus)
       const grid = m.type==='gridMap'?gridPart(m as GridMapMark,q.focus):undefined
       return {
+        ...(m.type==='terrainProfile'?{profile:profileSelection(m as TerrainProfileMark,q.focus)}:{}),
         ...(grid?.kind==='cell'?{cell:{
           panel:grid.i,row:grid.r,column:grid.c,
           value:m.panels[grid.i].values?.[grid.r]?.[grid.c]??'',

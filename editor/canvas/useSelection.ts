@@ -1,3 +1,5 @@
+import type {TerrainProfileMark} from '../../src/earth/profile/types'
+import type {ProfileEdit} from '../../src/earth/profile/parts'
 import {copyStations,stationOf,type SelectionEdit as QuakeEdit,type Plate as SeismicPlate} from '../../src/earth/seismic/parts'
 import {stationLimit} from '../../src/earth/seismic/types'
 import {duplicateStudyAreas} from '../../src/earth/isoline/areas'
@@ -261,6 +263,13 @@ export function useSelection({
   const canConnect = flowNodes && selectedNodes.length === 2
   const linkIndex =
     flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
+  const profile=ids.length===1&&mark?.type==='terrainProfile'?mark as TerrainProfileMark:undefined
+  const editProfile=({next,key,keys}:ProfileEdit)=>{
+    if(!profile)return
+    const pick=keys?.length?partSelection(state.id,keys.map(focus=>({focus,kind:'profileGrip'}))):{id:state.id,focusPart:key}
+    if(next===profile)select(pick)
+    else save(apply(doc,[[markPath(state.id),next]]),pick,hidden)
+  }
   const quake = ids.length===1&&(mark?.type==='seismicMap'||mark?.type==='seismicSection')?mark as SeismicPlate:undefined
   const quakeIds=quake?.type==='seismicMap'&&parts.every(q=>q.focus.startsWith('quakeSite:'))?parts.map(q=>stationOf(quake,q.focus)):[]
   const copyQuake=quake?.type==='seismicMap'&&quakeIds.length>0&&quakeIds.length+quake.stations.length<=stationLimit
@@ -523,7 +532,7 @@ export function useSelection({
       const chosen = new Map<string, typeof ref>()
       for (const grip of allHandles(doc, state.id)) {
         if (!grip.focus || grip.visual?.kind !== ref.kind || chosen.has(grip.focus)) continue
-        if ((ref.kind==='gridGrip'||ref.kind==='seismicGrip'||ref.focus.startsWith('quake')) && grip.focus.split(':')[0]!==ref.focus.split(':')[0]) continue
+        if ((ref.kind==='gridGrip'||ref.focus.startsWith('pf')||ref.kind==='seismicGrip'||ref.focus.startsWith('quake')) && grip.focus.split(':')[0]!==ref.focus.split(':')[0]) continue
         chosen.set(grip.focus, { kind: ref.kind, focus: grip.focus, label: grip.label })
       }
       if (chosen.size) select(partSelection(state.id, [...chosen.values()]))
@@ -663,7 +672,7 @@ export function useSelection({
     canFitDialogue: !!fitDialogue,
     canRelease,
     canCopyParts,
-    quake,editQuake,copyQuake,grid,editGrid,kit,cells,
+    profile,editProfile,quake,editQuake,copyQuake,grid,editGrid,kit,cells,
     field,editField,
     flowNodes,
     choices,

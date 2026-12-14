@@ -1,3 +1,5 @@
+import {resolveProfileWind} from "./profile.js";
+import type {TerrainProfileMark} from "../earth/profile/types.js";
 import {shiftSource} from "./seismic.js";
 import {developSurveys} from "../earth/isoline/open.js";
 import {writeGridSlot} from "./grid-cell.js";
@@ -204,6 +206,7 @@ function applyStep(
     throw Error("선택한 레이어 내부만 변경할 수 있습니다. " + path);
   let cur: RecordNode = doc;
   for (const [i,key] of parts.slice(0, -1).entries()) {
+    if(cur?.type==="terrainProfile"&&key==="points")resolveProfileWind(cur as TerrainProfileMark,parts.slice(i),op);
     if (cur?.type === "gridMap" && key === "panels" && parts.length-i===5) {
       const value = op==="remove" ? "" : change.value;
       examine(value);

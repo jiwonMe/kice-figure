@@ -14,6 +14,12 @@ export const smooth: SlopeControl = {run: 0.42, rise: 0};
 export const linear: SlopeControl = {run: 1 / 3, rise: 1 / 3};
 export const clamp = (n: number, min = 0, max = 1) => Math.max(min, Math.min(max, n));
 export const round = (n: number) => +n.toPrecision(12);
+/** Roughly a thousand vertical stops across the profile. Ctrl-drag and
+ * typed measurements retain full precision, independently of printing. */
+export const dragHeightDigits = (m: Profile) => clamp(Math.ceil(Math.log10(500 / (m.ceiling - (m.datum ?? 0)))), 0, 6);
+export const dragHeight = (m: Profile, v: number) => clamp(+v.toFixed(dragHeightDigits(m)), m.datum ?? 0, m.ceiling);
+export const labelHeight = (m: Profile, v: number) =>
+  String(+v.toFixed(m.labelDigits ?? Math.max(3, dragHeightDigits(m))));
 export const levelY = (m: Profile, value: number) => (m.height * (m.ceiling - value)) / (m.ceiling - (m.datum ?? 0));
 export const elevationAt = (m: Profile, y: number) => round(m.ceiling - (y / m.height) * (m.ceiling - (m.datum ?? 0)));
 export const validHeight = (m: Profile, value: number) =>

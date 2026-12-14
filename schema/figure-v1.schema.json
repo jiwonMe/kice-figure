@@ -19233,6 +19233,11 @@
         "ceiling": {
           "type": "number"
         },
+        "labelDigits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
         "datum": {
           "type": "number"
         },

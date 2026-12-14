@@ -15,6 +15,7 @@ export function dragAngle(deg: number, shift = false) {
 function axes(s?: GizmoShape): Axis[] {
   switch (s?.kind) {
     case 'sectionGrip':return s.part==='label'?['x','y']:[]
+    case 'profileGrip':return s.part==='site'?['y']:[]
     case 'seismicGrip':return ['station','epicentre','card'].includes(s.part)?['x','y']:[]
     case 'gridGrip':return ['dot','target','knot'].includes(s.part)?['x','y']:[]
     case 'kitGrip':

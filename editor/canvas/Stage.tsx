@@ -10,6 +10,8 @@ import { copyDrag } from './copy-drag'
 import { PathBar } from '../drawing/PathTools'
 import { planPiece, PieceDrop, type DropPlan } from '../assets/PieceDrop'
 import { useVennInk } from '../diagrams/useVennInk'
+import { profilePart } from '../../src/earth/profile/parts'
+import { useProfileInk } from '../earth/profile/useProfileInk'
 import { seismicPath } from '../../src/earth/seismic/parts'
 import { useSeismicInk } from '../earth/seismic/useSeismicInk'
 import { useGridInk } from '../maps/grid/useGridInk'
@@ -422,7 +424,8 @@ export function Stage({
   const radar = useRadarInk({ ...inkContext, focusPart, select })
   const gridInk = useGridInk({...inkContext,m:inkContext.enabled&&!t.owner(id)?t.grid:undefined})
   const quakeInk=useSeismicInk({...inkContext,keys:t.parts.map(q=>q.focus),m:inkContext.enabled&&!t.owner(id)&&t.quake?.type==='seismicMap'?t.quake:undefined})
-  const plot = [quakeInk,gridInk,contour, radar, bubbles, combo, venn, geology, swing, motion, ruler, columns, incline].find((tool) => tool.bar) ?? graph
+  const profileInk=useProfileInk({...inkContext,edit:t.editProfile,keys:t.parts.map(p=>p.focus),m:inkContext.enabled&&!t.owner(id)?t.profile:undefined})
+  const plot = [profileInk,quakeInk,gridInk,contour, radar, bubbles, combo, venn, geology, swing, motion, ruler, columns, incline].find((tool) => tool.bar) ?? graph
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return
     cancelGesture()
@@ -438,11 +441,11 @@ export function Stage({
     const cell=gridPart(t.grid,selection.handles[+key]?.focus)
     if(cell?.kind==='cell')return gridCellText(svg,doc,drawing.text,id,cell,z)
   }
-  function seismicHitAt(key:string|null) {
-    if(!t.quake||key===null)return
+  function captionHitAt(key:string|null) {
+    if(key===null)return
     const focus=selection.handles[+key]?.focus
-    if(!focus?.startsWith('quakeText:')&&!focus?.startsWith('quakeCard:'))return
-    const path=seismicPath(t.quake,focus)
+    const path=t.profile&&focus?.startsWith('pfText:') ? profilePart(t.profile,focus)?.path :
+      t.quake&&(focus?.startsWith('quakeText:')||focus?.startsWith('quakeCard:')) ? seismicPath(t.quake,focus):undefined
     if(path)return textOfLayer(svg,drawing.text,id,undefined,JSON.stringify([...markPath(id),...path,'text']))
   }
   function doubleClick(e: React.MouseEvent<HTMLDivElement>) {
@@ -457,7 +460,7 @@ export function Stage({
     )
       return
     const target=handleAt(e,document.elementFromPoint(e.clientX,e.clientY))
-    const hit = seismicHitAt(target) ?? textAt(svg, drawing.text, e.clientX, e.clientY) ??
+    const hit = captionHitAt(target) ?? textAt(svg, drawing.text, e.clientX, e.clientY) ??
       gridHitAt(target) ??
       kitAt(svg,doc,drawing.text,id,z,handleAt(e),selection.handles,e.clientX,e.clientY)
     if (hit) {
@@ -467,6 +470,10 @@ export function Stage({
     }
     // setPointerCapture on the stage can retarget dblclick to the container.
     const grip=handleAt(e,document.elementFromPoint(e.clientX,e.clientY))
+    if(grip!==null&&profileInk.split(e,selection.handles[+grip])){
+      e.preventDefault()
+      return
+    }
     if(grip!==null&&contour.edit(e,selection.handles[+grip])){
       e.preventDefault()
       return
@@ -806,10 +813,11 @@ export function Stage({
     }
     const key = handleAt(e)
     const h = key ? selection.handles[+key] : undefined
-    const text = tool === 'select' ? seismicHitAt(key) ?? textAt(svg, drawing.text, e.clientX, e.clientY) : undefined
-    if(tool==='select'&&table?.type==='seismicMap'){
-      const p=quakeInk.at(e),under=underPointer(svg,e.clientX,e.clientY)
-      if(p&&(h?.focus?.startsWith('quake')||(!h&&!text&&(!under.length||under[0]===id)&&p.x>=0&&p.y>=0&&p.x<=table.width&&p.y<=table.height))){
+    const text = tool === 'select' ? captionHitAt(key) ?? textAt(svg, drawing.text, e.clientX, e.clientY) : undefined
+    if(tool==='select'&&(table?.type==='seismicMap'||table?.type==='terrainProfile')){
+      const profile=table.type==='terrainProfile'
+      const p=profile?profileInk.at(e):quakeInk.at(e),under=underPointer(svg,e.clientX,e.clientY)
+      if(p&&(h?.focus?.startsWith(profile?'pf':'quake')||(!h&&!text&&(!under.length||under[0]===id)&&p.x>=0&&p.y>=0&&p.x<=table.width&&p.y<=table.height))){
         const pick=h?.focus?t.parts.some(v=>v.focus===h.focus)?undefined:partSelection(id,[pickHandle(h)]):{id}
         t.context(e,pick,under,text?()=>beginText(text):undefined,p)
         return
@@ -1051,7 +1059,7 @@ export function Stage({
       return
     }
     const join = !!isPicked && t.parts.length > 1 && !moveWhole
-    const extend = (e.shiftKey || (deep && (press?.visual?.kind === 'kitGrip'||press?.visual?.kind==='gridGrip'||press?.focus?.startsWith('quake')||press?.visual?.kind==='sectionGrip'||press?.visual?.kind==='curveKnot'||press?.visual?.kind==='plotInsetGrip'||press?.visual?.kind.startsWith('iso')))) && partPress && !moveWhole && !press?.keepSelection
+    const extend = (e.shiftKey || (deep && (press?.visual?.kind === 'kitGrip'||press?.visual?.kind==='gridGrip'||press?.focus?.startsWith('quake')||press?.focus?.startsWith('pf')||press?.visual?.kind==='sectionGrip'||press?.visual?.kind==='curveKnot'||press?.visual?.kind==='plotInsetGrip'||press?.visual?.kind.startsWith('iso')))) && partPress && !moveWhole && !press?.keepSelection
     let delayed = extend && !join
     const subjects = join ? resolveParts(selection.handles, t.parts) : []
     let drag: Drag | undefined

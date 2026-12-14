@@ -93,6 +93,45 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async aiProfile({page, wait, shot, json}) {
+    const log = await service(page, i => [
+      {summary:"두 산을 넘는 바람을 그렸습니다.",patch:[add({preset:"profileLevels"})]},
+      {summary:"선택한 바람의 간격을 넓혔습니다.",patch:[replace("/marks/0/points/0/arrows/1/gap",18)],done:true}
+    ][i] ?? done);
+    await start(page);
+    await configure(page,{reviews:0,examples:2});
+    await type(page,"산을 넘는 바람과 골짜기가 있는 지형 단면에 고도선 h, 2h, 3h를 그려 줘");
+    await received(page);
+    assert(log[0].words.includes("profileLevels →"));
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    await wait(280);
+    const wind=page.locator(".pf-hit.pf-wind");
+    await wind.nth(1).waitFor();
+    const n=await wind.count();
+    const q=await wind.nth(1).evaluate(el=>{
+      const p=el.getPointAtLength(el.getTotalLength()*.5).matrixTransform(el.getScreenCTM());
+      return [p.x,p.y];
+    });
+    await page.mouse.click(...q);
+    await wait();
+    await page.keyboard.press("Control+k");
+    await page.locator(".ai-context-chip img").waitFor();
+    await type(page,"선택한 바람만 지표와의 간격을 18로 넓혀 줘");
+    await received(page);
+    assert.equal(log.length,2);
+    assert(log[1].words.includes('"path":"/marks/0/points/0/arrows/1"'));
+    assert(log[1].words.includes('"automatic":true'));
+    assert.equal(log[1].images.length,2);
+    await shot("profile-ai");
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    const [m]=(await json()).marks;
+    assert.equal(m.points[0].arrows[1].gap,18);
+    assert.equal(m.points[0].arrows[0].gap,undefined);
+    assert.equal(m.points[1].arrows,undefined);
+    assert.equal(await wind.count(),n);
+  },
   async aiTerrain({page, shot, json, h, tap}) {
     const area={id:"A",x:91,y:149,rx:18,ry:30,label:{text:"A",dx:40,dy:-33}};
     const log=await service(page,i=>[

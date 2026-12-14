@@ -20,6 +20,8 @@
 | 삽화 생성과 보조선 | [모델 목록](../src/illustration/model-catalog.ts) · [이미지 요청](../src/illustration/image-api.ts) | [모달](../editor/illustration/IllustrationStudio.tsx), [주석 문법](../scripts/schema/illustration/bitmap-schema.ts), [예제](../examples/illustrations), [사용법](illustrations.md) |
 | AI 검색·편집·검증 | [생성 루프](../src/assistant/engine.ts) | [브라우저 연결과 UI](../editor/ai), [로컬 ChatGPT 연결](../scripts/chatgpt), [사용법](assistant.md) |
 | 제품 지표와 통계 제외 | [전송 정책](../src/workspace/product-events.ts) | [브라우저 집계](../editor/workspace/analytics.ts), [지표 읽기](analytics.md) |
+| 지형 단면과 바람 | [지점·고도선·공기의 이동](../src/earth/profile) · [AI 선택 경로](../src/assistant/profile.ts) | [단면 도구와 속성](../editor/earth/profile) · [기출과 지점표](terrain-profile.md) |
+| 지진 관측과 진원 단면 | [거리와 공통현](../src/earth/seismic) | [지진 도구와 속성](../editor/earth/seismic) · [관측표](seismic.md) |
 | 등치선·지형도 | [선·지점·빗금·축척](../src/earth/isoline) · [곡선 길이와 수치 배치](../src/graphics/curve-ruler.ts) | [캔버스 조작과 속성](../editor/earth/isoline) · [그리기 예시](isolines.md) |
 | 격자 지도와 분포점 | [격자·도로 좌표와 인쇄](../src/maps/grid) · [편집 방법](grid-maps.md) | [칸 선택과 지도별 조작](../editor/maps/grid) · [백지에서 검증](../scripts/editor-cases/grid-map.mjs) |
 | 한국지리 표고 | [원자료·추출·재생성](../scripts/maps/terrain/README.md) · [관측표 좌표 변환](../src/earth/isoline/survey.ts) | [지역 선택](../editor/earth/isoline/ReliefLibrary.tsx) · [축척과 위치 검사](../test/earth/isoline-survey.test.ts) |

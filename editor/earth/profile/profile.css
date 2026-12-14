@@ -1,0 +1,49 @@
+.profile-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 0;
+  max-height: 146px;
+  overflow: auto;
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 28px;
+    border-radius: 5px;
+    min-height: 26px;
+    background: color-mix(in srgb, currentColor 5%, transparent);
+    padding: 4px 8px;
+    font-weight: 500;
+    color: inherit;
+    font-size: 11px;
+    &:hover {
+      background: color-mix(in srgb, currentColor 9%, transparent);
+    }
+    &[aria-pressed='true'] {
+      background: #0d99ff27;
+      color: var(--profile-selected, #159ffa);
+    }
+    &:focus-visible {
+      outline: 1px solid #0d99ff;
+      outline-offset: -1px;
+    }
+    small {
+      font-size: 10px;
+      color: inherit;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+    }
+    span {
+      max-width: 72px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}

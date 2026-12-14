@@ -49,6 +49,8 @@ export interface TerrainProfileMark extends DiagramPoint {
   /** Numeric limits. A symbolic diagram can use 0…3 with h, 2h, 3h. */
   datum?: number;
   ceiling: number;
+  /** Maximum decimal places printed for height tokens. */
+  labelDigits?: number;
   points: ProfileSite[];
   axis?: {title?: OffsetLabel; zero?: OffsetLabel};
   ground?: boolean;

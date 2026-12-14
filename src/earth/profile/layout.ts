@@ -3,7 +3,7 @@ import {labelBox} from "../../graphics/diagram-label.js";
 import type {DiagramPoint as Point} from "../../graphics/diagram-types.js";
 import {withTextOrigin} from "../../print/text-source.js";
 import type {TerrainProfileMark as Profile} from "./types.js";
-import {profileGeometry, round} from "./geometry.js";
+import {profileGeometry, labelHeight} from "./geometry.js";
 
 export type ProfileCaption = {
   path: (string | number)[];
@@ -35,8 +35,8 @@ export function profileLabels(m: Profile, g = profileGeometry(m)) {
       elevation == null
         ? value.text
         : value.text
-            .replaceAll("{고도}", String(round(elevation)))
-            .replaceAll("{높이}", String(round(elevation - (m.datum ?? 0))));
+            .replaceAll("{고도}", labelHeight(m, elevation))
+            .replaceAll("{높이}", labelHeight(m, elevation - (m.datum ?? 0)));
     const label = text === value.text ? value : withTextOrigin(value, {...value, text});
     if (typeof dx !== "number") {
       const width = labelBox(label, anchor, fs).width;
