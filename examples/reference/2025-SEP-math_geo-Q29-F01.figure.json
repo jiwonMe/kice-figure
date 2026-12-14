@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1250,
+    "height": 798
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1250,
+      "dsl": "# PH/HF의 값으로 포물선 위 P를 정한다. P를 지나는 쌍곡선의 오른쪽 초점 F와 수선의 발 H를 잇는다.\n@version: \"1.1.0\"\n@printWidthMm: 105.83\n@frame: x=-9.02336085, y=-2.45724965, width=19.46737268, height=12.42797072\n@axes: xMin=-8.91434356, xMax=10.28827285, yMin=-2.36380626, yMax=9.58137362, lineWidth=1.1, showLabels=false\n@let: c = 4\n@let: ratio = 3\n@let: px = c*ratio^2/4\n@let: py = sqrt(2*c*px-c^2)\n@let: lo = -2.31708457\n@let: hi = 8.05824638\nF: FreePoint(${c}, ${0})\nG: FreePoint(${-c}, ${0})\nparab: ParametricCurve(\"${c}/2+t^2/(2*${c})\", \"t\", tMin=${lo}, tMax=${hi})\nP: PointOnPath(parab, t=${(py-lo)/(hi-lo)})\nhyper: Hyperbola(focus1=G, focus2=F, through=P)\nH: Projection(P onto Axis(y))\nU: VectorOffset(H, ux=0, uy=1, offset=${1})\nHP: Segment(H -> P)\nHF: Segment(H -> F)\n---annotations---\nlx: Text(x=10.13253387, y=-0.42485594, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.30976483, y=9.31661735, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.36427348, y=-0.40149509, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_F: Annotation(F, visible=true, pointSize=3.45, label=\"$\\mathrm{F}$\", labelPosition=\"bottom\", labelDistance=11.5, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=3.45, label=\"$\\mathrm{F}'$\", labelPosition=\"bottom\", labelDistance=11.8, labelSize=34)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"bottom-right\", labelDistance=8.8, labelSize=34)\nann_hyper: Annotation(hyper, visible=true, useGraphRange=true, graphXMin=-8.40040492, graphXMax=9.66531693, graphYMin=-2.31708457, graphYMax=8.06136116, lineWidth=2.08)\nann_H: Annotation(H, visible=true, pointSize=0, label=\"$\\mathrm{H}$\", labelPosition=\"left\", labelDistance=8.5, labelSize=34)\nann_U: Annotation(U, visible=true, pointSize=0)\nrh: AngleAnnotation(U, H, P, visible=true, markKind=\"right\", radius=29.6, lineWidth=1.25)\nlab: Text(x=-7.93318798, y=7.16741941, text=\"$C$\", isLatex=true, fontSize=16)\nann_parab: Annotation(parab, visible=true, lineWidth=2.08)\nann_HP: Annotation(HP, visible=true, lineWidth=2.08)\nann_HF: Annotation(HF, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 883,
+    "height": 1054
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 883,
+      "dsl": "# 포물선의 정의로 둘레는 4(P의 x좌표+2)이다. P를 꼭짓점, 준선에 내린 수선의 발을 초점으로 하는 포물선과의 두 교점을 표시했다.\n@version: \"1.1.0\"\n@printWidthMm: 74.72\n@frame: x=-2.88383094, y=-2.91624661, width=6.84761535, height=8.17371074\n@axes: xMin=-2.83730128, xMax=3.90949981, yMin=-2.861962, yMax=5.06359054, lineWidth=1.1, showLabels=false\n@let: focus = 2\n@let: perimeter = 12\n@let: u = perimeter/4-focus\n@let: h = sqrt(4*focus*u)\nF: FreePoint(${focus}, ${0})\nfirst: ParametricCurve(\"t^2/(4*${focus})\", \"t\", tMin=-2.80767739, tMax=4.90771617)\nsecond: ParametricCurve(\"${u}-(t-${h})^2/(4*(${focus}+${u}))\", \"t\", tMin=-2.77665762, tMax=4.90771617)\nguideU: FreePoint(${-focus}, ${4.90849166})\nguideV: FreePoint(${-focus}, ${-2.80767739})\nguide: Segment(guideU -> guideV)\nP: Intersect(first, second, index=1)\nG: Projection(P onto guideV -> guideU)\nQ: Intersect(first, second, index=0)\nGP: Segment(G -> P)\nGQ: Segment(G -> Q)\nPQ: Segment(P -> Q)\nQF: Segment(Q -> F)\nPF: Segment(P -> F)\n---annotations---\nlx: Text(x=3.81644048, y=-0.1865064, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.15409073, y=4.95502133, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.19286545, y=0.21675068, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_F: Annotation(F, visible=true, pointSize=0, label=\"$\\mathrm{F}$\", labelPosition=\"bottom\", labelDistance=10, labelSize=34)\nann_guideU: Annotation(guideU, visible=true, pointSize=0)\nann_guideV: Annotation(guideV, visible=true, pointSize=0)\nann_guide: Annotation(guide, visible=true, lineWidth=1.54)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"right\", labelDistance=9, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=0, label=\"$\\mathrm{F}'$\", labelPosition=\"left\", labelDistance=6.7, labelSize=34)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{Q}$\", labelPosition=\"bottom-right\", labelDistance=8, labelSize=34)\ninside: FillRegion(seedX=${u/3-focus/3}, seedY=${h*0.7}, boundaries=\"GP GQ PQ\", visible=true, fillColor=0, fillOpacity=0.15)\nexpr: Text(x=2.80829779, y=4.0476929, text=\"$y^2=8x$\", isLatex=true, fontSize=16)\nann_first: Annotation(first, visible=true, lineWidth=2.08)\nann_second: Annotation(second, visible=true, lineWidth=2.08)\nann_GP: Annotation(GP, visible=true, lineWidth=2.08)\nann_GQ: Annotation(GQ, visible=true, lineWidth=2.08)\nann_PQ: Annotation(PQ, visible=true, lineWidth=2.08)\nann_QF: Annotation(QF, visible=true, lineWidth=2.08)\nann_PF: Annotation(PF, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

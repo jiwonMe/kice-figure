@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 868,
+    "height": 939
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 868,
+      "dsl": "# 제1사분면의 교점과 준선 위 점의 높이를 같게 하면 5a²=c²이다. 포물선의 초점은 F, 꼭짓점은 A이고 준선은 x=−c−2a이다.\n@version: \"1.1.0\"\n@printWidthMm: 73.45\n@frame: x=-7.21935429, y=-2.43547151, width=14.78831246, height=15.99795553\n@axes: xMin=-7.1000937, xMax=7.41562314, yMin=-2.31621092, yMax=13.13655337, lineWidth=1.1, showLabels=false\n@let: c = 3\n@let: a = c/sqrt(5)\nF: FreePoint(${c}, ${0})\nG: FreePoint(${-c}, ${0})\nA: FreePoint(${-a}, ${0})\nhyper: Hyperbola(focus1=G, focus2=F, through=A)\nparab: ParametricCurve(\"t^2/(4*(${c}+${a}))-${a}\", \"t\", tMin=-2.31621092, tMax=12.46528665)\nguideU: FreePoint(${-c-2*a}, ${12.88780986})\nguideV: FreePoint(${-c-2*a}, ${-2.30769231})\nguide: Segment(guideU -> guideV)\n---annotations---\nlx: Text(x=7.22821365, y=-0.41656018, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.35335207, y=12.8980322, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.41298237, y=-0.45063464, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_F: Annotation(F, visible=true, pointSize=2.17, label=\"$\\mathrm{F}$\", labelPosition=\"bottom\", labelDistance=9, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=2.17, label=\"$\\mathrm{F}'$\", labelPosition=\"bottom\", labelDistance=8.3, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"bottom-left\", labelDistance=10, labelSize=34)\nann_hyper: Annotation(hyper, visible=true, useGraphRange=true, graphXMin=-7.08305648, graphXMax=7.41562314, graphYMin=-2.31621092, graphYMax=12.88780986, lineWidth=2.08)\nann_guideU: Annotation(guideU, visible=true, pointSize=0)\nann_guideV: Annotation(guideV, visible=true, pointSize=0)\nlab: Text(x=-6.04378567, y=8.7579862, text=\"$l$\", isLatex=true, fontSize=16)\nch: Text(x=5.28596984, y=8.65576284, text=\"$C_1$\", isLatex=true, fontSize=16)\ncp: Text(x=2.06593407, y=8.65576284, text=\"$C_2$\", isLatex=true, fontSize=16)\nann_parab: Annotation(parab, visible=true, lineWidth=2.08)\nann_guide: Annotation(guide, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 656,
+    "height": 1046
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 656,
+      "dsl": "# 두 초점까지의 거리가 같으면 준선이 일치한다. (p+a)²=p−1의 중근 p=5/4에서 두 포물선의 교점 A를 구한다.\n@version: \"1.1.0\"\n@printWidthMm: 55.46\n@frame: x=-1.41418135, y=-2.26171036, width=5.63816072, height=8.99011603\n@axes: xMin=-1.31963902, xMax=4.08646326, yMin=-2.15857327, yMax=6.49634723, lineWidth=1.1, showLabels=false\n@let: a = -0.75\n@let: p = (1-2*a)/2\n@let: d = (p+a)^2\n@let: h = 3\nfirst: ParametricCurve(\"t^2/4\", \"t\", tMin=-2.16716803, tMax=3.98667813)\nsecond: ParametricCurve(\"${d}+(t-${h})^2/(4*${p})\", \"t\", tMin=-1.33347658, tMax=6.3416416)\nF: FreePoint(${1}, ${0})\nG: FreePoint(${d+p}, ${h})\nA: Intersect(first, second, index=0)\n---annotations---\nlx: Text(x=4.02629996, y=-0.2247529, text=\"$x$\", isLatex=true, fontSize=16)\nly: Text(x=-0.17223893, y=6.31155995, text=\"$y$\", isLatex=true, fontSize=16)\nlo: Text(x=-0.21091534, y=-0.22045552, text=\"$\\mathrm{O}$\", isLatex=true, fontSize=16)\nann_F: Annotation(F, visible=true, pointSize=3.45, label=\"$\\mathrm{F}_1$\", labelPosition=\"bottom\", labelDistance=8.5, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=3.45, label=\"$\\mathrm{F}_2$\", labelPosition=\"top\", labelDistance=8.4, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"right\", labelDistance=12.2, labelSize=34)\nc1: Text(x=3.55358831, y=4.09840997, text=\"$C_1$\", isLatex=true, fontSize=16)\nc2: Text(x=1.8690159, y=6.29866781, text=\"$C_2$\", isLatex=true, fontSize=16)\nann_first: Annotation(first, visible=true, lineWidth=2.08)\nann_second: Annotation(second, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 618,
+    "height": 941
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 618,
+      "dsl": "# F′가 포물선의 꼭짓점이므로 타원의 장반경은 초점거리 c의 3배이다. 직사각형 넓이는 24√2 c²이며 네 변의 중점은 타원의 꼭짓점이다.\n@version: \"1.1.0\"\n@printWidthMm: 52.28\n@frame: x=-4.12798294, y=-6.26809759, width=8.23890148, height=12.544994\n@let: area = 32\n@let: c = sqrt(area/24)\n@let: a = 3*c\n@let: b = sqrt(a^2-c^2)\nB: FreePoint(${-a}, ${-b})\nC: VectorOffset(B, ux=1, uy=0, offset=${2*a})\nA: VectorOffset(B, ux=0, uy=1, offset=${2*b})\nD: TranslatePoint(A by B -> C)\nP: MidPoint(A, B)\nR: MidPoint(C, D)\nS: MidPoint(A, D)\nQ: MidPoint(B, C)\nF: VectorOffset(R, ux=-1, uy=0, offset=${a-c})\nG: VectorOffset(P, ux=1, uy=0, offset=${a-c})\noval: Ellipse(focus1=G, focus2=F, through=S)\nparab: ParametricCurve(\"-${c}+t^2/(8*${c})\", \"t\", tMin=-6.18144247, tMax=6.19157446)\nAD: Segment(A -> D)\nDC: Segment(D -> C)\nCB: Segment(C -> B)\nBA: Segment(B -> A)\nTop: VectorOffset(A, ux=0, uy=1, offset=${6.19690708-b})\nATop: Segment(A -> Top)\nFoot: VectorOffset(B, ux=0, uy=-1, offset=${6.18810825-b})\nBFoot: Segment(B -> Foot)\n---annotations---\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-left\", labelDistance=8.4, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-right\", labelDistance=8.3, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", labelDistance=8.4, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"top-right\", labelDistance=8.4, labelSize=34)\nann_P: Annotation(P, visible=true, pointSize=0, label=\"$\\mathrm{P}$\", labelPosition=\"left\", labelDistance=6.7, labelSize=34)\nann_R: Annotation(R, visible=true, pointSize=0, label=\"$\\mathrm{R}$\", labelPosition=\"right\", labelDistance=6.9, labelSize=34)\nann_S: Annotation(S, visible=true, pointSize=0, label=\"$\\mathrm{S}$\", labelPosition=\"top-left\", labelDistance=7.1, labelSize=34)\nann_Q: Annotation(Q, visible=true, pointSize=0, label=\"$\\mathrm{Q}$\", labelPosition=\"bottom-left\", labelDistance=6.3, labelSize=34)\nann_F: Annotation(F, visible=true, pointSize=3.48, label=\"$\\mathrm{F}$\", labelPosition=\"bottom\", labelDistance=11.2, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=3.48, label=\"$\\mathrm{F}'$\", labelPosition=\"bottom-left\", labelDistance=10.6, labelSize=34)\nann_Top: Annotation(Top, visible=true, pointSize=0)\nann_Foot: Annotation(Foot, visible=true, pointSize=0)\nann_oval: Annotation(oval, visible=true, lineWidth=2.08)\nann_parab: Annotation(parab, visible=true, lineWidth=2.08)\nann_AD: Annotation(AD, visible=true, lineWidth=2.08)\nann_DC: Annotation(DC, visible=true, lineWidth=2.08)\nann_CB: Annotation(CB, visible=true, lineWidth=2.08)\nann_BA: Annotation(BA, visible=true, lineWidth=2.08)\nann_ATop: Annotation(ATop, visible=true, lineWidth=2.08)\nann_BFoot: Annotation(BFoot, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}
