@@ -36,6 +36,7 @@ export function closestMotion(
   move: number[],
   probe: (values: number[]) => number[] | undefined,
   precise = false,
+  seed?: number[],
 ) {
   const start = inputs.map((v) => v.value);
   let values = start;
@@ -44,6 +45,16 @@ export function closestMotion(
   let current = initial;
   const target = move.map((v, i) => initial[i] + v);
   let error = norm2(move);
+  if (seed && seed.length === inputs.length && seed.every(Number.isFinite)) {
+    const trial = seed.map((v, i) => bounded(v, inputs[i]));
+    const p = probe(trial);
+    const loss = p ? norm2(subtract(target, p)) : Infinity;
+    if (p && loss < error) {
+      current = p;
+      error = loss;
+      values = trial;
+    }
+  }
   const inactive = new Set<number>();
   const n = precise
     ? Math.min(16, Math.max(5, Math.floor(90 / (inputs.length + 2))))

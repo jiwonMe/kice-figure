@@ -4,7 +4,8 @@ import {coordinates} from "../coordinates.js";
 import type {Source} from "../source.js";
 import type {Vec} from "../types.js";
 import type {MotionRequest} from "./solve.js";
-import {choice, type Motions} from "./inputs.js";
+import {alongLocus} from "./locus.js";
+import {choice, keyOf, type Motions} from "./inputs.js";
 import {offsetAxis} from "./local.js";
 
 /** Cheap exact inverses stay local. For linked inputs, an entire gesture
@@ -46,11 +47,15 @@ export function pointIntent(
         shift,
         step,
       );
+      const delta = {x: (target.x - start.x) * c.scale, y: (start.y - target.y) * c.scale};
+      const group = !multiple && choice(m, drive);
+      const seed = group && group.locus ? alongLocus(group.locus, c.canvas(target)) : undefined;
       return {
         ids: multiple ? selected : [hit.id],
         drive: multiple ? undefined : drive,
         frame,
-        delta: {x: (target.x - start.x) * c.scale, y: (start.y - target.y) * c.scale},
+        delta,
+        ...(group && seed !== undefined && {seed: {key: keyOf(group.inputs[0]), value: seed}}),
       };
     }
   }

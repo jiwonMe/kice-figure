@@ -12,6 +12,8 @@ export type MotionRequest = {
   delta: Vec;
   frame: Frame;
   drive?: string;
+  /** A nearby point on the selected guide. No effect outside its input. */
+  seed?: {key: string; value: number};
   /** For numeric entry, an omitted coordinate is allowed to follow the construction. */
   coordinates?: "x" | "y" | "xy";
 };
@@ -72,6 +74,9 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
             return point && select(point);
           },
           !!request.coordinates,
+          request.seed && ids.length === 1
+            ? inputs.map((v) => (keyOf(v) === request.seed!.key ? request.seed!.value : v.value))
+            : undefined,
         );
   const {values, error, distance} = result;
   // A drag may start before the hover probe returns. Only try a different

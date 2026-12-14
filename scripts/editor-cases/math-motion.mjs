@@ -9,6 +9,61 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathTrace({page, wait, get, shot}) {
+    await page.goto("http://figure.test/?math=mathArea");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("Q").click({button: "right"});
+    await page.getByRole("menuitem", {name: "직선의 기울기만", exact: true}).click();
+    const tracks = direct.locator('[data-motion-locus="sampled"] [data-part="locus"]');
+    await tracks.first().waitFor();
+    await wait(230);
+    const start = await position(h("Q"));
+    const before = (await get()).dsl;
+    const points = await tracks.evaluateAll((arr) =>
+      arr.map((el) => {
+        const v = el.getPointAtLength(el.getTotalLength() * 0.66).matrixTransform(el.getScreenCTM());
+        const hit = document.elementFromPoint(v.x, v.y);
+        return [v.x, v.y, hit?.getAttribute("data-part")];
+      }),
+    );
+    const [x, y, part] = points.sort((a, b) => b[1] - a[1])[0];
+    assert.equal(part, "locus", JSON.stringify(points));
+    assert(y > start[1] + 25 && x > start[0]);
+    await page.mouse.move(x, y);
+    await wait(180);
+    await shot("math-trace-curve");
+    await page.mouse.click(x, y);
+    await wait(500);
+    await moved(h("Q"), [x, y], 0, 0, 1);
+    const after = (await get()).dsl;
+    const fixed = (s) => s.replace(/^@let: slope = .*$/m, "");
+    assert.notEqual(before, after);
+    assert.equal(fixed(before), fixed(after));
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(440);
+    await moved(h("Q"), start, 0, 0);
+    assert.equal((await get()).dsl, before);
+    await page.goto("http://figure.test/?math=mathFunction");
+    await h("P").click();
+    const graph = direct.locator("[data-motion-track=f] [data-part=locus]");
+    await graph.waitFor();
+    const [x1, y1] = await graph.evaluate((el) => {
+      const p = el.getPointAtLength(el.getTotalLength() * 0.28).matrixTransform(el.getScreenCTM());
+      return [p.x, p.y];
+    });
+    await page.mouse.click(x1, y1);
+    await wait(490);
+    await moved(h("P"), [x1, y1], 0, 0, 1);
+    await page.keyboard.down("Control");
+    await graph.waitFor({state: "hidden"});
+    assert.equal(
+      (await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.getAttribute("data-part"), [x1, y1 + 14])) ===
+        "locus",
+      false,
+    );
+    await page.keyboard.up("Control");
+  },
   async mathGraphDrag({page, get, wait, drag, shot}) {
     await page.goto("http://figure.test/?math=mathFunction");
     const direct = page.locator(".mc-direct"),

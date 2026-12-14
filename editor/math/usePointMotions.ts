@@ -4,24 +4,39 @@ import type { MathDiagramMark } from '../../src/math/types'
 import type { Source } from '../../src/math/source'
 import { studyMath, type Output } from './math-runtime'
 
-export function usePointMotions(mark: MathDiagramMark, output: Output, src: Source, focus?: string) {
+type Studies = { output: Output; motions: Map<string, Motion>; traced?: string }
+
+export function usePointMotions(
+  mark: MathDiagramMark,
+  output: Output,
+  src: Source,
+  focus?: string,
+  zoom?: number,
+  drive?: string,
+) {
   const raw = useMemo(() => pointMotions(src), [src])
-  const [measured, record] = useState<{ output: Output; motions: Map<string, Motion> }>()
+  const [measured, record] = useState<Studies>()
   const motions = measured?.output === output ? measured.motions : raw
   useEffect(() => {
     const frame = output.inspection.frame
     const item = focus && raw.get(focus)
-    if (!frame || !item || !canChooseDrive(item) || motions.get(item.id) !== item) return
+    if (!frame || !item || !canChooseDrive(item)) return
+    // Hover only tests mobility. Trace the selected drive after the
+    // pointer settles. A zoom or a different drive changes that trace.
+    const key = zoom ? JSON.stringify([focus, drive, zoom]) : undefined
+    if (motions.get(item.id) !== item && (!key || measured?.traced === key)) return
     let cancel: (() => void) | undefined
     const timer = setTimeout(() => {
-      cancel = studyMath(mark, { frame, id: item.id }, (result) => {
-        if (result) record({ output, motions: new Map(motions).set(item.id, result) })
+      const trace = zoom ? { zoom, drive } : undefined
+      cancel = studyMath(mark, { frame, id: item.id, trace }, (result) => {
+        if (result)
+          record({ output, motions: new Map(motions).set(item.id, result), traced: key ?? measured?.traced })
       })
     }, 85)
     return () => {
       clearTimeout(timer)
       cancel?.()
     }
-  }, [mark.dsl, mark.width, focus, raw, output, motions])
+  }, [mark.dsl, mark.width, focus, raw, output, motions, measured, zoom, drive])
   return motions
 }

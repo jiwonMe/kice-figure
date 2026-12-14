@@ -196,15 +196,6 @@ export function MathGizmos({
   const trace = highlight && motions.get(highlight)
   return (
     <g className="mc-gizmos" pointerEvents="none">
-      {trace && tool === 'select' && (
-        <PointTrace
-          q={s.byId.get(trace.id)!}
-          motion={trace}
-          ins={o.inspection}
-          z={z}
-          drive={highlight === selected[0] ? drive : undefined}
-        />
-      )}
       {Object.entries(paths).map(([id, d]) => {
         const row = s.byId.get(id)
         if (!row) return null
@@ -237,6 +228,16 @@ export function MathGizmos({
           </g>
         )
       })}
+      {trace && tool === 'select' && (
+        <PointTrace
+          q={s.byId.get(trace.id)!}
+          motion={trace}
+          interactive={!drill && selected.length === 1 && selected[0] === trace.id}
+          ins={o.inspection}
+          z={z}
+          drive={highlight === selected[0] ? drive : undefined}
+        />
+      )}
       {tool === 'select' &&
         Object.entries(labels).map(([id, b]) => (
           <rect

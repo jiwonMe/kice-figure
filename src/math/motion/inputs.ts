@@ -26,6 +26,7 @@ export type Drive = {
   axis?: import("../types.js").Vec | null;
   caption?: string;
   tracks?: string[];
+  locus?: import("./locus.js").Locus;
 };
 export type Motion = {
   id: string;

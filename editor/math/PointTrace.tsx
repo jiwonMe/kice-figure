@@ -1,6 +1,7 @@
 import { kindTitle } from '../../src/math/edit'
 import { length } from '../../src/math/coordinates'
 import { isFree, type Declaration } from '../../src/math/source'
+import type { TraceArm } from '../../src/math/motion/locus'
 import { choice, type Motion } from '../../src/math/motion/inputs'
 import { centerId, external, pointAxis, shiftBy, toward } from '../../src/math/motion/local'
 import type { MathInspection, Vec } from '../../src/math/types'
@@ -40,13 +41,84 @@ export function motionHint(motion: Motion, q: Declaration, name?: string) {
     ]
   return [kindTitle(q) + ' 이동', drive + ' 연동' + menu + ' · Shift 방향 고정']
 }
-type Props = { q: Declaration; motion: Motion; ins: MathInspection; z: number; drive?: string }
+function grip(id: string | undefined, z: number) {
+  if (!id) return
+  return {
+    'data-mid': id,
+    'data-part': 'locus',
+    'aria-label': id + ' 이동 경로',
+    'aria-description': '누른 위치로 이동 · 끌어서 조절 · Ctrl/⌘ 아래 경로 선택',
+    className: 'mc-trace-hit',
+    strokeWidth: 12 / z,
+    pointerEvents: 'stroke' as const,
+  }
+}
+
+function Arm({ arm, z, id }: { arm: TraceArm; z: number; id?: string }) {
+  const { points, end } = arm
+  const at = points.at(-1)!
+  const inward = toward(at, points.at(-2))
+  const d = 'M' + points.map((p) => p.x + ' ' + p.y).join('L')
+  const angle = inward && (Math.atan2(inward.y, inward.x) * 180) / Math.PI
+  return (
+    <g data-motion-end={end} strokeLinejoin="round" strokeLinecap="round">
+      <path d={d} strokeWidth={5 / z} opacity={0.15} />
+      <path d={d} strokeWidth={1.35 / z} />
+      {id && <path d={d} {...grip(id, z)} />}
+      {inward && end !== 'unknown' && length(at, points[0]) * z > 9 && (
+        <path
+          d={end === 'limit' ? 'M0 -4V4' : 'M5 -3L0 0 5 3'}
+          transform={`translate(${at.x} ${at.y}) rotate(${angle}) scale(${1 / z})`}
+          strokeWidth={1.5}
+        />
+      )}
+    </g>
+  )
+}
+
+function straightArms(
+  q: Declaration,
+  ins: MathInspection,
+  p: Vec,
+  direction: Vec,
+  z: number,
+  support?: boolean,
+): TraceArm[] {
+  const span = 72 / z
+  if (!support && q.kind === 'Division') {
+    const [a, b] = q.positional.map((k) => ins.points[k])
+    const axis = toward(a, b)
+    if (axis) {
+      const ends: (Vec | undefined)[] = !external(q)
+        ? [a, b]
+        : +q.fields.m > +q.fields.n
+          ? [b, undefined]
+          : [undefined, a]
+      return ends.map((at, i) =>
+        at && length(p, at) <= span
+          ? { points: [p, at], end: 'limit' }
+          : { points: [p, shiftBy(p, axis, i ? span : -span)], end: 'more' },
+      )
+    }
+  }
+  return [-span, span].map((n) => ({ points: [p, shiftBy(p, direction, n)], end: 'more' }))
+}
+
+type Props = {
+  q: Declaration
+  motion: Motion
+  ins: MathInspection
+  z: number
+  drive?: string
+  interactive: boolean
+}
 
 /** Visualize the locus, not the bounding rectangle of the mark. Render
  * behind hit targets. Never include controls in the print scene. */
-export function PointTrace({ q, motion, ins, z, drive }: Props) {
+export function PointTrace({ q, motion, ins, z, drive, interactive }: Props) {
   const p = ins.points[q.id]
   if (!p || isFree(q) || motion.fixed) return null
+  const hit = interactive ? q.id : undefined
   const { points, paths } = ins
   const group = choice(motion, drive)
   const direction = group?.axis === undefined && !group?.support ? pointAxis(q, points) : group?.axis
@@ -60,8 +132,11 @@ export function PointTrace({ q, motion, ins, z, drive }: Props) {
   const tracks = (track && !group?.support ? [track] : (group?.tracks ?? [])).filter(curve)
   const ring =
     !group?.support && (q.kind === 'RotatePoint' || q.kind === 'ArcEnd') ? points[centerId(q)] : undefined
-  const ticks = (p: Vec, d: Vec) => [shiftBy(p, d, -65 / z), shiftBy(p, d, 65 / z)]
-  const line = direction && !tracks.length && !ring ? ticks(p, direction) : undefined
+  const locus = group?.locus
+  const arms =
+    direction && !tracks.length && !ring
+      ? (locus?.arms ?? straightArms(q, ins, p, direction, z, group?.support))
+      : undefined
   const parentIds = new Set(group?.inputs.flatMap((v) => (v.peer ? [v.owner, v.peer] : [v.owner])))
   if (parentIds.has('@')) for (const id of motion.sources) if (points[id]) parentIds.add(id)
   return (
@@ -77,40 +152,21 @@ export function PointTrace({ q, motion, ins, z, drive }: Props) {
         <g key={k} data-motion-track={k}>
           <path d={curve(k)} strokeWidth={5 / z} opacity={0.14} />
           <path d={curve(k)} opacity={0.84} />
+          {hit && <path d={curve(k)} {...grip(hit, z)} />}
         </g>
       ))}
       {ring && (
         <>
           <circle cx={ring.x} cy={ring.y} r={length(ring, p)} strokeDasharray={3 / z + ' ' + 3 / z} />
+          {hit && <circle cx={ring.x} cy={ring.y} r={length(ring, p)} {...grip(hit, z)} />}
           <line x1={ring.x} y1={ring.y} x2={p.x} y2={p.y} opacity={0.85} />
         </>
       )}
-      {line && (
-        <g strokeLinecap="round">
-          <line x1={line[0].x} y1={line[0].y} x2={line[1].x} y2={line[1].y} opacity={0.8} />
-          {line.map((at, i) => {
-            const d = toward(at, p)!
-            const inner = shiftBy(at, d, 5 / z)
-            return (
-              <path
-                key={i}
-                d={
-                  'M' +
-                  (inner.x - (3 * d.y) / z) +
-                  ' ' +
-                  (inner.y + (3 * d.x) / z) +
-                  'L' +
-                  at.x +
-                  ' ' +
-                  at.y +
-                  'L' +
-                  (inner.x + (3 * d.y) / z) +
-                  ' ' +
-                  (inner.y - (3 * d.x) / z)
-                }
-              />
-            )
-          })}
+      {arms && (
+        <g data-motion-locus={locus ? 'sampled' : 'line'}>
+          {arms.map((arm, i) => (
+            <Arm key={i} arm={arm} z={z} id={hit} />
+          ))}
         </g>
       )}
       {(!motion.local || group?.support) &&

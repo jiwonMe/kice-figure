@@ -2,6 +2,15 @@
 .mc-axis-grips[data-show] .mc-axis-handle { opacity: .68; }
 .mc-axis-grips .mc-axis-end:hover .mc-axis-handle { opacity: 1; }
 .mc-axis-text:hover { stroke: #0d99ff; fill:#0d99ff0d; }
+.mc-trace-hit {
+  cursor: crosshair;
+  stroke: #0d99ff;
+  stroke-opacity: 0;
+  transition: stroke-opacity 90ms ease-out;
+}
+.mc-trace-hit:hover {
+  stroke-opacity: .13;
+}
 .mc-paper {
   position: relative;
   flex-shrink: 0;

@@ -1,3 +1,4 @@
+import type { TraceRequest } from '../../src/math/motion/locus'
 import { studyPoint } from '../../src/math/motion/study'
 import { solveMotion, type MotionRequest } from '../../src/math/motion/solve'
 import { arrangeLabels } from '../../src/math/arrange'
@@ -17,7 +18,7 @@ export type Request = {
   local?: boolean
   arrange?: boolean
   motion?: MotionRequest
-  study?: { id: string; frame: MotionRequest['frame'] }
+  study?: { id: string; frame: MotionRequest['frame']; trace?: TraceRequest }
 }
 export type Reply =
   | { id: number; studied: ReturnType<typeof studyPoint> }
@@ -28,7 +29,7 @@ self.onmessage = async ({ data: { id, mark, local, arrange, motion, study } }: M
   let reply: Reply
   try {
     if (study) {
-      self.postMessage({ id, studied: studyPoint(mark, study.id, study.frame) } satisfies Reply)
+      self.postMessage({ id, studied: studyPoint(mark, study.id, study.frame, study.trace) } satisfies Reply)
       return
     }
     const moved = motion && solveMotion(mark, motion)

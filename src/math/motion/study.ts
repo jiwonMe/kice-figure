@@ -1,6 +1,7 @@
+import {traceLocus, type TraceRequest} from "./locus.js";
 import {measure} from "./measure.js";
 import {connectConstant, functionConstants} from "./constants.js";
-import {canChooseDrive, driveCaption, keyOf, pointMotions, type Drive, type Motion} from "./inputs.js";
+import {canChooseDrive, choice, driveCaption, keyOf, pointMotions, type Drive, type Motion} from "./inputs.js";
 import {unit} from "./local.js";
 import {readSource, type Source} from "../source.js";
 import {setFrame} from "../edit.js";
@@ -61,13 +62,27 @@ export function effectiveDrives(s: Source, m: MathDiagramMark, motion: Motion): 
   return {...motion, drives, fixed: !drives.length};
 }
 
-export function studyPoint(m: MathDiagramMark, id: string, frame: Frame): Motion | undefined {
+export function studyPoint(m: MathDiagramMark, id: string, frame: Frame, trace?: TraceRequest): Motion | undefined {
   const src = readSource(m.dsl);
   const s = src.frame ? src : readSource(setFrame(m.dsl, frame));
   const raw = pointMotions(s).get(id);
   if (!raw) return;
   const motion = effectiveDrives(s, m, raw);
-  if (!motion.fixed) return motion;
+  if (!motion.fixed) {
+    // A single measured degree of freedom may describe a curved locus.
+    // Keep native rings, tracks and analytic local grips when available.
+    const d = choice(motion, trace?.drive);
+    const row = s.byId.get(id)!;
+    const native = motion.local || row.kind === "PointOnPath" || row.kind === "ClosestPointOnPath";
+    if (trace && d?.axis && d.inputs.length === 1 && !d.tracks?.length && (!native || d.support)) {
+      const run = measure(s, m.width, [id], d.inputs);
+      d.locus = traceLocus(d.inputs[0], trace.zoom, (v) => {
+        const at = run([v]);
+        return at && {x: at[0], y: at[1]};
+      });
+    }
+    return motion;
+  }
 
   // An intersection of two literal functions has no inputs yet. Probe each
   // candidate in a private copy. A coefficient that only changes the other

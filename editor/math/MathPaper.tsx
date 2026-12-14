@@ -45,11 +45,14 @@ type Props = {
   disabled?: boolean
   escape?: number
 }
-const byEvent = (target: EventTarget | null): Handle | undefined => {
+const byEvent = (target: EventTarget | null): (Handle & { locus?: boolean }) | undefined => {
   if (!(target instanceof Element)) return
   const el = target.closest('[data-mid]')
   if (!el) return
-  return { id: el.getAttribute('data-mid')!, part: el.getAttribute('data-part') as Handle['part'] }
+  const id = el.getAttribute('data-mid')!
+  const part = el.getAttribute('data-part')
+  if (part === 'locus') return { id, part: 'point', locus: true }
+  return { id, part: part as Handle['part'] }
 }
 type Action = {
   from: Vec
@@ -76,13 +79,15 @@ export function MathPaper(props: Props) {
   const { inspection: ins, scene } = output
   const src = useMemo(() => readSource(output.dsl), [output])
   const [hover, aim] = useState<string>()
+  const [driver, setDriver] = useState<{ id: string; name: string }>()
   const motions = usePointMotions(
     mark,
     output,
     src,
     tool === 'select' ? (selected.length === 1 ? selected[0] : hover) : undefined,
+    selected.length === 1 ? z : undefined,
+    driver && driver.id === selected[0] ? driver.name : undefined,
   )
-  const [driver, setDriver] = useState<{ id: string; name: string }>()
   const [expanded, expand] = useState(false)
   const selectedPoint = selected.length === 1 ? motions.get(selected[0]) : undefined
   const drive = selectedPoint
@@ -95,7 +100,6 @@ export function MathPaper(props: Props) {
   const [positionPreview, previewPosition] = useState<Output>()
   const [drill, dive] = useState(false)
   useEffect(() => {
-    if (!direct) return
     const key = (e: KeyboardEvent) => dive(e.ctrlKey || e.metaKey)
     const reset = () => dive(false)
     window.addEventListener('keydown', key)
@@ -287,7 +291,10 @@ export function MathPaper(props: Props) {
     const ids = h ? (selected.includes(h.id) ? selected : toggleIds(selected, h.id, multi)) : multi ? selected : []
     if (h && !selected.includes(h.id)) select(ids)
     else if (!h && !multi) select([])
-    action.current = { from: p, handle: h, ids, prev: selected, multi, origin: output }
+    // A click on a selected point's guide aims at that location. Picking
+    // up the point itself still preserves its original cursor offset.
+    const from = h?.locus ? ins.points[h.id] : p
+    action.current = { from, handle: h, ids, prev: selected, multi, origin: output }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
   function update(e: Pointer<SVGSVGElement>, finish = false) {
@@ -485,7 +492,7 @@ export function MathPaper(props: Props) {
   }
   function startLabel(e: MouseEvent<SVGSVGElement>) {
     const h = byEvent(document.elementFromPoint(e.clientX, e.clientY) ?? e.target)
-    if (tool !== 'select' || !h || skip) return
+    if (tool !== 'select' || !h || h.locus || skip) return
     e.stopPropagation()
     e.preventDefault()
     if (h.part === 'axisLabel') {
