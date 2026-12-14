@@ -1,0 +1,218 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 753, "height": 645},
+  "description": "2023-CSAT-segyeji-Q18-F01 · 두 대륙의 지하자원 수출 비중과 세 국가 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "group",
+      "name": "국가별 수출 비중",
+      "encode": {"update": {"x": {"value": 62.51}, "y": {"value": 52.52}}},
+      "marks": [
+        {
+          "type": "comboChart",
+          "name": "상위 세 광물 자원의 수출 비율 (가)",
+          "x": 0.0,
+          "y": 204.96,
+          "width": 297.92,
+          "height": 204.96,
+          "fontSize": 21.03,
+          "strokeWidth": 0.97,
+          "categories": ["구리", "코발트", "다이아몬드"],
+          "series": [{"name": "수출액 비율", "kind": "bar", "values": [64, 29.4, 1.3], "fill": "#999999", "strokeWidth": 0.98}],
+          "left": {
+            "max": 80,
+            "step": 20,
+            "labelGap": 5.7,
+            "tickLength": 0,
+            "title": {"text": "(%)", "dx": 2.04, "dy": 7.05, "fontSize": 20.93}
+          },
+          "grid": "left",
+          "gridDash": [3.88, 2.14],
+          "gridWidth": 0.78,
+          "barWidth": 36.52,
+          "categorySize": 20.69,
+          "categoryGap": 5.3,
+          "title": {"text": "(가)", "dx": 0.04, "dy": 1.47, "fontSize": 23.3}
+        },
+        {
+          "type": "comboChart",
+          "name": "상위 세 광물 자원의 수출 비율 (나)",
+          "x": 382.33,
+          "y": 204.96,
+          "width": 297.92,
+          "height": 204.96,
+          "fontSize": 21.03,
+          "strokeWidth": 0.97,
+          "categories": ["천연가스", "금", "아연"],
+          "series": [{"name": "수출액 비율", "kind": "bar", "values": [30.8, 19.4, 14.8], "fill": "#999999", "strokeWidth": 0.98}],
+          "left": {
+            "max": 80,
+            "step": 20,
+            "labelGap": 5.7,
+            "tickLength": 0,
+            "title": {"text": "(%)", "dx": 2.04, "dy": 7.05, "fontSize": 20.93}
+          },
+          "grid": "left",
+          "gridDash": [3.88, 2.14],
+          "gridWidth": 0.78,
+          "barWidth": 36.52,
+          "categorySize": 20.69,
+          "categoryGap": 5.3,
+          "title": {"text": "(나)", "dx": 0.04, "dy": 1.47, "fontSize": 23.3}
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "* 국가별 총상품 수출액 중 상위 3개 지하",
+      "encode": {
+        "update": {
+          "x": {"value": 323.17},
+          "y": {"value": 304.71},
+          "text": {"value": "* 국가별 총상품 수출액 중 상위 3개 지하자원이 차지하는 비율을 나타냄."},
+          "fontSize": {"value": 17.65},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "** 지하자원 수출액 비율은 해당 자원 및 ",
+      "encode": {
+        "update": {
+          "x": {"value": 323.17},
+          "y": {"value": 326.72},
+          "text": {"value": "** 지하자원 수출액 비율은 해당 자원 및 해당 자원의 가공품을 포함한 것임."},
+          "fontSize": {"value": 17.93},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2019)",
+      "encode": {
+        "update": {
+          "x": {"value": 743.53},
+          "y": {"value": 326.66},
+          "text": {"value": "(2019)"},
+          "fontSize": {"value": 18.74},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "지하자원 수출 지역 남아메리카",
+      "x": 9.15,
+      "y": 371.55,
+      "width": 248.85,
+      "height": 263.32,
+      "projection": "miller",
+      "centralMeridian": -59.35161,
+      "scale": 3.258333,
+      "equator": 55.8135,
+      "stretchY": 1.001995,
+      "fontSize": 23.59,
+      "strokeWidth": 0.82,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "countries": [{"id": "068", "fill": "#b2b2b2", "label": "A", "dx": -1.12, "dy": -1.54, "haloWidth": 3.64, "fontSize": 24.11}],
+      "borders": true,
+      "detail": 0.48,
+      "islandMinArea": 4.25,
+      "equatorLabel": true,
+      "borderStyle": {"stroke": "#151515", "strokeWidth": 0.68, "dash": [2.26, 1.74]},
+      "equatorSide": "left",
+      "frame": false,
+      "fillOnly": true
+    },
+    {
+      "type": "worldMap",
+      "name": "지하자원 수출 지역 아프리카",
+      "x": 258,
+      "y": 371.55,
+      "width": 262.66,
+      "height": 263.32,
+      "projection": "miller",
+      "centralMeridian": 13.60597,
+      "scale": 3.243579,
+      "equator": 68.2124,
+      "fontSize": 23.59,
+      "strokeWidth": 0.82,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "countries": [
+        {"id": "180", "fill": "#b2b2b2", "label": "B", "dx": -0.53, "dy": -1.41, "haloWidth": 3.64, "fontSize": 24.11},
+        {
+          "id": "404",
+          "fill": "#b2b2b2",
+          "label": "C",
+          "dx": 29.62,
+          "dy": 21.75,
+          "haloWidth": 3.64,
+          "leader": true,
+          "leaderWidth": 0.77,
+          "fontSize": 24.11
+        }
+      ],
+      "borders": true,
+      "detail": 0.48,
+      "islandMinArea": 4.25,
+      "equatorLabel": false,
+      "borderStyle": {"stroke": "#151515", "strokeWidth": 0.68, "dash": [2.26, 1.74]},
+      "frame": false,
+      "fillOnly": true
+    },
+    {
+      "type": "examPaper",
+      "name": "두 대륙의 공통 도곽",
+      "x": 9.17,
+      "y": 371.53,
+      "width": 511.53,
+      "height": 263.3,
+      "binding": "plain",
+      "pages": 1,
+      "offset": 0,
+      "strokeWidth": 1.15,
+      "stroke": "#111111",
+      "corner": 0,
+      "fill": "transparent"
+    },
+    {
+      "type": "table",
+      "name": "수출 통계와 지역 연결",
+      "x": 558.1,
+      "y": 361,
+      "columns": [{"width": 38.74}, {"width": 88.29}, {"width": 87.08}],
+      "rows": [
+        {
+          "height": 53.89,
+          "cells": [
+            "",
+            {"text": "(가)", "answerLine": {"inset": 14.56, "dy": 17.86, "strokeWidth": 1}},
+            {"text": "(나)", "answerLine": {"inset": 14.56, "dy": 17.86, "strokeWidth": 1}}
+          ]
+        },
+        {"height": 44.64, "cells": [{"text": "①", "fontSize": 25.83}, "A", "B"]},
+        {"height": 43.23, "cells": [{"text": "②", "fontSize": 25.83}, "A", "C"]},
+        {"height": 43.04, "cells": [{"text": "③", "fontSize": 25.83}, "B", "A"]},
+        {"height": 43.17, "cells": [{"text": "④", "fontSize": 25.83}, "B", "C"]},
+        {"height": 43.31, "cells": [{"text": "⑤", "fontSize": 25.83}, "C", "A"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0,
+      "fontSize": 27.8,
+      "padding": 1,
+      "fit": true
+    }
+  ]
+}

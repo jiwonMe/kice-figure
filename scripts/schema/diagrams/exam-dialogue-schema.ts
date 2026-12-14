@@ -12,6 +12,7 @@ export const examDialogue = object(
     font: {enum: ["kice:serif", "kice:gothic"]},
     leading: positive,
     turnGap: distance,
+    firstIndent: distance,
     indent: distance,
     blankWidth: positive,
     blankGap: distance,

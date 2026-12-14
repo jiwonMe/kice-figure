@@ -94,6 +94,30 @@ export default {
     const pageBox=await page.locator(".drawing").first().boundingBox();
     assert(Math.max(...text.map(r=>r.bottom))<pageBox.y+pageBox.height+2,"text clipped at page edge");
   },
+  async readingPassage({page, insert, get, wait, h, drag, shot}) {
+    await insert("설명문");
+    const before = await get();
+    assert.equal(before.type, "examDialogue");
+    assert.equal(before.firstIndent, before.fontSize);
+    await page.keyboard.down("Shift");
+    await drag(h("첫 줄 들여쓰기", ".handle-target"), 28, 0);
+    await page.keyboard.up("Shift");
+    const m = await get();
+    assert(m.firstIndent > before.firstIndent);
+    assert(Math.abs(m.firstIndent / m.fontSize - Math.round(m.firstIndent / m.fontSize)) < 0.01);
+    await page.locator(".right").getByRole("button", {name: "문단 추가", exact: true}).click();
+    await wait();
+    assert.equal((await get()).turns.length, 3);
+    assert(!(await get()).turns.some((t) => t.speaker));
+    const b = await page.locator(".drawing text").filter({hasText: "태양"}).first().boundingBox();
+    await page.mouse.dblclick(b.x + b.width / 2, b.y + b.height / 2);
+    const text = page.getByRole("textbox", {name: "라벨 편집"});
+    await text.fill("첫 문단은 지도에 대한 설명이다.\n두 번째 줄에 밑줄을 넣는다.");
+    await text.press("Control+Enter");
+    await wait();
+    assert.equal((await get()).turns[0].text, "첫 문단은 지도에 대한 설명이다.\n두 번째 줄에 밑줄을 넣는다.");
+    await shot("reading-passage");
+  },
   async dialogue({page, insert, get, wait, h, drag, shot}) {
     await insert("대화문");
     const before = await get();

@@ -27278,6 +27278,10 @@
           "type": "number",
           "minimum": 0
         },
+        "firstIndent": {
+          "type": "number",
+          "minimum": 0
+        },
         "indent": {
           "type": "number",
           "minimum": 0

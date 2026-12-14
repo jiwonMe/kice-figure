@@ -17,6 +17,8 @@ export interface ExamDialogueMark extends DiagramPoint {
   leading?: number;
   turnGap?: number;
   indent?: number;
+  /** Offset only the first line of a paragraph with no speaker. */
+  firstIndent?: number;
   blankWidth?: number;
   blankGap?: number;
   wrap?: boolean;

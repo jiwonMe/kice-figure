@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp, Copy, Plus, Trash2, PanelTopClose, PanelTopOpen } f
 import type { ExamDialogueMark } from '../../src/diagrams/exam-dialogue-types'
 import {
   addTurn,
+  isPassage,
   dialogueSheet,
   examDialoguePart,
   makeSlot,
@@ -17,12 +18,21 @@ import './dialogue.css'
 
 export function ExamDialogueControls(props: ScienceProps<ExamDialogueMark> & { fitDialogue?: () => void }) {
   const { mark: m, base, focusPart, selectPart, update, dataTab } = props
+  const passage = isPassage(m)
+  const unit = passage ? '문단' : '발언'
+  const kindName = passage ? '설명문' : '대화문'
   if (dataTab)
     return (
       <>
-        <Spreadsheet title="화자와 발언" sheet={dialogueSheet(m, base)} update={update} />
+        <Spreadsheet
+          title={passage ? '문단 목록' : '화자와 발언'}
+          sheet={dialogueSheet(m, base)}
+          update={update}
+        />
         <p className="science-help">
-          첫 열에는 화자를, 둘째 열에는 발언을 붙여넣으세요. 화자 칸을 비우면 지문으로 표시됩니다.
+          {passage
+            ? '한 열에 한 문단씩 붙여넣으세요. 각 문단의 첫 줄만 들여씁니다.'
+            : '첫 열에는 화자를, 둘째 열에는 발언을 붙여넣으세요. 화자 칸을 비우면 지문으로 표시됩니다.'}
         </p>
       </>
     )
@@ -33,7 +43,7 @@ export function ExamDialogueControls(props: ScienceProps<ExamDialogueMark> & { f
   const t = m.turns[i],
     active = kind === 'turn'
   const rows: [string, string][] = [
-    ['body', '대화문 전체'],
+    ['body', kindName + ' 전체'],
     ...m.turns.map((item, n): [string, string] => ['turn:' + n, n + 1 + ' · ' + (item.speaker || '지문')]),
   ]
   if (slot) rows.push(['slot', '그림 자리'])
@@ -45,12 +55,12 @@ export function ExamDialogueControls(props: ScienceProps<ExamDialogueMark> & { f
   const remove = () => selectPart('body', removeExamDialoguePart(m, key))
   return (
     <>
-      <Section name="대화문">
+      <Section name={kindName}>
         <Pick label="편집 대상" value={key} options={rows} change={selectPart} />
         <div className="science-row">
           <button onClick={() => add()}>
             <Plus />
-            발언 추가
+            {unit} 추가
           </button>
           <button onClick={() => selectPart('slot', m.slot ? undefined : { ...m, slot: makeSlot(m) })}>
             {m.slot ? <PanelTopClose /> : <PanelTopOpen />}
@@ -74,35 +84,40 @@ export function ExamDialogueControls(props: ScienceProps<ExamDialogueMark> & { f
                 <button
                   type="button"
                   key={n}
-                  aria-label={n + 1 + '번 발언 편집'}
+                  aria-label={n + 1 + '번 ' + unit + ' 편집'}
                   onClick={() => selectPart('turn:' + n)}
                 >
                   <b>{item.speaker || '지문'}</b>
-                  <span>{item.text || '발언 입력'}</span>
+                  <span>{item.text || unit + ' 입력'}</span>
                 </button>
               ))}
             </div>
             <p className="science-help">
-              글자를 더블클릭해 고치고 점 여섯 개를 끌어 순서를 바꿉니다. 데이터 탭에서 여러 발언을 한 번에
+              글자를 더블클릭해 고치고 점 여섯 개를 끌어 순서를 바꿉니다. 데이터 탭에서 여러 {unit}을 한 번에
               붙여넣을 수 있습니다.
             </p>
           </>
         )}
       </Section>
       {active && (
-        <Section name={i + 1 + '번 발언'}>
+        <Section name={i + 1 + '번 ' + unit}>
           {text(['turns', i, 'speaker'], '화자')}
-          <CardBody key={i} text={t.text} label="발언 내용" change={(v) => set(['turns', i, 'text'], v, true)} />
+          <CardBody
+            key={i}
+            text={t.text}
+            label={unit + ' 내용'}
+            change={(v) => set(['turns', i, 'text'], v, true)}
+          />
           <div className="science-row">
-            <button disabled={!i} onClick={() => move(i - 1)} aria-label="발언 위로">
+            <button disabled={!i} onClick={() => move(i - 1)} aria-label={unit + ' 위로'}>
               <ArrowUp />
               위로
             </button>
-            <button disabled={i === m.turns.length - 1} onClick={() => move(i + 1)} aria-label="발언 아래로">
+            <button disabled={i === m.turns.length - 1} onClick={() => move(i + 1)} aria-label={unit + ' 아래로'}>
               <ArrowDown />
               아래로
             </button>
-            <button onClick={() => add(true)} aria-label="발언 복제">
+            <button onClick={() => add(true)} aria-label={unit + ' 복제'}>
               <Copy />
               복제
             </button>
@@ -111,7 +126,7 @@ export function ExamDialogueControls(props: ScienceProps<ExamDialogueMark> & { f
             <button onClick={() => selectPart('body')}>전체 보기</button>
             <button className="remove" onClick={remove} disabled={m.turns.length === 1}>
               <Trash2 />
-              발언 삭제
+              {unit} 삭제
             </button>
           </div>
         </Section>
@@ -141,15 +156,20 @@ export function ExamDialogueControls(props: ScienceProps<ExamDialogueMark> & { f
         {toggle(['wrap'], '자동 줄 바꿈', true)}
         {num(['fontSize'], '글자 크기', fs, 1, 180)}
         {num(['leading'], '줄 간격', leading, 1, 500)}
-        {num(['turnGap'], '발언 사이 여백', gap, 0, 500)}
-        {choose(['separator'], '화자 구분', { colon: '쌍점', none: '없음' })}
-        {num(['indent'], '발언 시작 위치', indent, 0, 3000)}
+        {num(['turnGap'], unit + ' 사이 여백', gap, 0, 500)}
+        {!passage && (
+          <>
+            {choose(['separator'], '화자 구분', { colon: '쌍점', none: '없음' })}
+            {num(['indent'], '발언 시작 위치', indent, 0, 3000)}
+          </>
+        )}
+        {m.turns.some((t) => !t.speaker?.trim()) && num(['firstIndent'], '첫 줄 들여쓰기', 0, 0, 3000)}
         {num(['blankWidth'], '답란 너비', fs * 3.25, 1, 3000)}
         {num(['blankGap'], '답란 위 여백', 0, 0, 500)}
         {text(['labelFill'], '글자 색', '#111111')}
       </Section>
       <Section name="크기와 테두리">
-        {num(['width'], '대화문 너비', width, 1, 6000)}
+        {num(['width'], kindName + ' 너비', width, 1, 6000)}
         {num(['height'], '최소 높이', height, 1, 6000)}
         {m.height !== undefined && (
           <div className="science-row">

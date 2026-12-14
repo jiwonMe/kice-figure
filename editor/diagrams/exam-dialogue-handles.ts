@@ -1,6 +1,6 @@
 import type { ExamDialogueMark } from '../../src/diagrams/exam-dialogue-types'
 import { dialogueLayout } from '../../src/diagrams/exam-dialogue-layout'
-import { moveTurn } from '../../src/diagrams/exam-dialogue-edit'
+import { moveTurn, isPassage } from '../../src/diagrams/exam-dialogue-edit'
 import { round, type Path } from '../model'
 import type { Handle } from '../canvas/gizmo'
 
@@ -14,7 +14,10 @@ export type DialogueGripShape = {
 }
 
 export function examDialogueHandles(m: ExamDialogueMark, base: Path): Handle[] {
-  const { width, height, blocks, slot, fs, leading, minWidth, speakerWidth, indent, hasColon } = dialogueLayout(m)
+  const passage = isPassage(m)
+  const noun = passage ? '설명문' : '대화문'
+  const { width, height, blocks, slot, fs, leading, minWidth, speakerWidth, indent, firstIndent, hasColon } =
+    dialogueLayout(m)
   const list: Handle[] = []
   const text = (n: number) => round(n) + ' px'
   const move = (dx: number, dy: number, shift = false): ReturnType<Handle['drag']> => {
@@ -30,7 +33,7 @@ export function examDialogueHandles(m: ExamDialogueMark, base: Path): Handle[] {
   list.push({
     x: width / 2,
     y: height / 2,
-    label: '대화문 테두리 이동',
+    label: noun + ' 테두리 이동',
     focus: 'body',
     cursor: 'move',
     visual: {
@@ -39,7 +42,7 @@ export function examDialogueHandles(m: ExamDialogueMark, base: Path): Handle[] {
       w: width,
       h: height,
       value: text(width) + ' × ' + text(height),
-      tip: '테두리를 끌어 대화문 이동',
+      tip: '테두리를 끌어 ' + noun + ' 이동',
     },
     drag: move,
   })
@@ -49,7 +52,7 @@ export function examDialogueHandles(m: ExamDialogueMark, base: Path): Handle[] {
       x: right ? width : 0,
       y: height / 2,
       focus: 'body',
-      label: '대화문 ' + (right ? '오른쪽' : '왼쪽') + ' 너비',
+      label: noun + ' ' + (right ? '오른쪽' : '왼쪽') + ' 너비',
       cursor: 'ew-resize',
       visual: { kind: 'deviceEdge', angle: right ? 0 : 180, value: width },
       drag: (dx, _, shift, _free, alt) => {
@@ -59,6 +62,29 @@ export function examDialogueHandles(m: ExamDialogueMark, base: Path): Handle[] {
         return [[base, { ...m, x: round(x), width: round(w) }]]
       },
     })
+  }
+  if (passage) {
+    const marker = blocks[0]?.rows[0]
+    if (marker)
+      list.push({
+        x: marker.x,
+        y: 0,
+        focus: 'body',
+        label: '첫 줄 들여쓰기',
+        cursor: 'ew-resize',
+        visual: {
+          kind: 'dialogueGrip',
+          part: 'indent',
+          w: firstIndent,
+          h: height,
+          value: text(firstIndent),
+          tip: '각 문단 첫 줄만 이동 · Shift 한 글자씩',
+        },
+        drag: (dx, _dy, shift) => {
+          const next = shift ? fs * Math.round((firstIndent + dx) / fs) : firstIndent + dx
+          return [[[...base, 'firstIndent'], round(Math.max(0, Math.min(width - minWidth + firstIndent, next)))]]
+        },
+      })
   }
   if (indent > 0) {
     const x = blocks.find((q) => q.speaker)!.x + indent
@@ -95,7 +121,7 @@ export function examDialogueHandles(m: ExamDialogueMark, base: Path): Handle[] {
       x: width * 0.5,
       y: height,
       focus: 'body',
-      label: '대화문 줄 간격',
+      label: noun + ' 줄 간격',
       cursor: 'ns-resize',
       visual: {
         kind: 'dialogueGrip',
@@ -118,7 +144,7 @@ export function examDialogueHandles(m: ExamDialogueMark, base: Path): Handle[] {
       x: side ? width : 0,
       y,
       focus: 'turn:' + i,
-      label: i + 1 + '번 발언 순서',
+      label: i + 1 + (passage ? '번 문단 순서' : '번 발언 순서'),
       cursor: 'ns-resize',
       visual: {
         kind: 'dialogueGrip',
@@ -126,7 +152,7 @@ export function examDialogueHandles(m: ExamDialogueMark, base: Path): Handle[] {
         w: side ? -width : width,
         h: bottom - y + fs * 0.5,
         value: i + 1 + ' · ' + (speaker || '본문'),
-        tip: '화자와 발언을 함께 이동 · 클릭해서 편집',
+        tip: passage ? '문단 이동 · 클릭해서 편집' : '화자와 발언을 함께 이동 · 클릭해서 편집',
       },
       drag: (_, dy) => {
         const target = blocks.reduce(

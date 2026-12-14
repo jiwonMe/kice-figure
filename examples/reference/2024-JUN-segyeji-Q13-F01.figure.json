@@ -1,0 +1,222 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 757, "height": 400},
+  "description": "2024-JUN-segyeji-Q13-F01 · 발트해 연안의 첨단 산업 지역과 유럽 다섯 지점 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 시스타 사이언스 시티 표장은 수정할 수 있는 일반 영문 활자로 바꿨다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "유럽의 첨단 산업 클러스터",
+      "x": 8.2,
+      "y": 9.29,
+      "width": 458.99,
+      "height": 380.39,
+      "binding": "plain",
+      "pages": 2,
+      "offset": 3.36,
+      "strokeWidth": 1,
+      "stroke": "#111111",
+      "corner": 0,
+      "pageFill": "#c9c9c9"
+    },
+    {
+      "type": "text",
+      "name": "기업-정부-대학이 협력하는 유럽의 첨단 산업",
+      "encode": {
+        "update": {
+          "x": {"value": 243.29},
+          "y": {"value": 35.49},
+          "text": {"value": "기업-정부-대학이 협력하는 유럽의 첨단 산업 클러스터 사례"},
+          "fontSize": {"value": 16.42},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "fontWeight": {"value": "bold"}
+        }
+      }
+    },
+    {
+      "type": "table",
+      "name": "첨단 기술 산업 클러스터의 특징",
+      "x": 31.59,
+      "y": 56.82,
+      "columns": [{"width": 53.9}, {"width": 206.38}, {"width": 164.09}],
+      "rows": [
+        {
+          "height": 64.71,
+          "cells": [
+            {"text": "명칭", "fill": "#e5e5e5"},
+            {"text": "㉠ 시스타 사이언스 시티", "fontSize": 18.87, "answerLine": {"inset": 21, "dy": 13.48, "strokeWidth": 0.88}},
+            ""
+          ]
+        },
+        {
+          "height": 36.88,
+          "cells": [
+            {"text": "분야", "fill": "#e5e5e5"},
+            {"text": "• 모바일 기술 등 첨단 정보 통신 산업에 특화됨.", "align": "left", "padding": 4.53, "colSpan": 2, "lineHeight": 27.67}
+          ]
+        },
+        {
+          "height": 36.63,
+          "cells": [
+            {"text": "위치", "fill": "#e5e5e5"},
+            {"text": "• 발트해 연안 국가의 수도에 위치함.", "align": "left", "padding": 4.53, "colSpan": 2, "lineHeight": 27.67}
+          ]
+        },
+        {
+          "height": 118.3,
+          "cells": [
+            {"text": "특징", "fill": "#e5e5e5"},
+            {
+              "text": "• 다국적 기업의 본사, 지사, 연구 조직이 입지함.\n• 대기업과 중소기업 간 협력과 상생을 추구함.\n• 왕립 대학 등 교육·연구 기관에서 인재를 양성함.\n• 중앙 및 지방 정부가 적극 지원함.",
+              "align": "left",
+              "padding": 4.53,
+              "colSpan": 2,
+              "lineHeight": 27.67
+            }
+          ]
+        },
+        {
+          "height": 66.55,
+          "cells": [
+            {"text": "현황", "fill": "#e5e5e5"},
+            {
+              "text": "• 900개 이상의 기업을 유치함.\n• 30,000명 이상의 고용을 창출함.",
+              "align": "left",
+              "padding": 4.53,
+              "colSpan": 2,
+              "lineHeight": 27.67
+            }
+          ]
+        }
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 1,
+      "fontSize": 19.77,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "text",
+      "name": "Kista",
+      "encode": {
+        "update": {
+          "x": {"value": 373.14},
+          "y": {"value": 81.22},
+          "text": {"value": "Kista"},
+          "fontSize": {"value": 38.15},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#6d6d6d"},
+          "fontStyle": {"value": "italic"},
+          "fontWeight": {"value": "bold"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "S C I E N C E   C I T Y",
+      "encode": {
+        "update": {
+          "x": {"value": 369.16},
+          "y": {"value": 107.25},
+          "text": {"value": "S C I E N C E   C I T Y"},
+          "fontSize": {"value": 12.66},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "fontWeight": {"value": "bold"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "유럽 다섯 산업 도시",
+      "x": 491.94,
+      "y": 64.9,
+      "width": 256.46,
+      "height": 271.22,
+      "projection": "conic",
+      "centralMeridian": 11.08236,
+      "scale": 7.852806,
+      "equator": 587.2006,
+      "stretchY": 0.935652,
+      "offsetX": 10.4298,
+      "parallel": 52.5965,
+      "fontSize": 22.56,
+      "strokeWidth": 0.88,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {
+          "label": "A",
+          "dx": -39.36,
+          "dy": -55.65,
+          "radius": 3.28,
+          "leader": true,
+          "leaderGap": 1.94,
+          "leaderWidth": 0.82,
+          "haloWidth": 4.84,
+          "lon": 17.91613,
+          "lat": 59.46833
+        },
+        {
+          "label": "B",
+          "dx": -28.19,
+          "dy": -34.37,
+          "radius": 3.28,
+          "leader": true,
+          "leaderGap": 1.94,
+          "leaderWidth": 0.82,
+          "haloWidth": 4.84,
+          "lon": 10.74787,
+          "lat": 59.87251
+        },
+        {
+          "label": "C",
+          "dx": -22.31,
+          "dy": -37.71,
+          "radius": 3.28,
+          "leader": true,
+          "leaderGap": 1.94,
+          "leaderWidth": 0.82,
+          "haloWidth": 4.84,
+          "lon": -6.45258,
+          "lat": 52.951
+        },
+        {
+          "label": "D",
+          "dx": 19.13,
+          "dy": -29.68,
+          "radius": 3.28,
+          "leader": true,
+          "leaderGap": 1.94,
+          "leaderWidth": 0.82,
+          "haloWidth": 4.84,
+          "lon": -0.16402,
+          "lat": 51.7422
+        },
+        {
+          "label": "E",
+          "dx": 0.44,
+          "dy": 26.94,
+          "radius": 3.28,
+          "leader": true,
+          "leaderGap": 1.94,
+          "leaderWidth": 0.82,
+          "haloWidth": 4.84,
+          "lon": 6.22836,
+          "lat": 43.34899
+        }
+      ],
+      "borders": true,
+      "detail": 0.61,
+      "islandMinArea": 3.76,
+      "equatorLabel": false,
+      "borderStyle": {"strokeWidth": 0.83, "dash": [2.78, 1.79], "stroke": "#1c1c1c"}
+    }
+  ]
+}

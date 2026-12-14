@@ -5,6 +5,7 @@ import {renderSVG, type FigureSpec} from "../../src/index.js";
 import {textAlignmentMode, type TextSources} from "../../src/print/text-source.js";
 import {
   makeExamDialogue,
+  makeReadingPassage,
   dialogueSheet,
   addTurn,
   moveTurn,
@@ -17,6 +18,30 @@ import {node} from "../../src/workspace/figure-path.js";
 import {editLayers} from "../../src/workspace/layer-selection.js";
 import type {ExamDialogueMark} from "../../src/diagrams/exam-dialogue-types.js";
 
+test("reading paragraphs keep the first indent outside the text and use one editable column", () => {
+  const m = makeReadingPassage(320, 180);
+  const sheet = dialogueSheet(m, ["marks", 0]);
+  assert.deepEqual(sheet.headers, ["문단"]);
+  const edited = sheet.write({row: 0, col: 0}, [
+    ["첫 문단\n이어서 쓰는 줄"],
+    ["둘째 문단"],
+    ["셋째 문단"],
+  ])[0][1] as ExamDialogueMark;
+  assert.deepEqual(edited.turns[2], {text: "셋째 문단"});
+  assert.throws(() => sheet.write({row: 1, col: 0}, [["단서", "남는 열"]]), /한 열/);
+  assert(!addTurn(edited).turns.at(-1)!.speaker);
+  for (const side of ["left", "right"] as const) {
+    const {blocks, px, slot} = dialogueLayout({...edited, slot: makeSlot(edited, side)});
+    const [line, next] = blocks[0].rows;
+    assert.equal(line.x - next.x, edited.firstIndent);
+    assert.equal(line.available + edited.firstIndent!, next.available);
+    assert.equal(line.x, px + edited.firstIndent! + (side === "left" ? slot!.width + slot!.gap : 0));
+  }
+  const mixed = {...edited, turns: [{speaker: "교사", text: "질문"}, ...edited.turns]};
+  const {blocks, px, indent} = dialogueLayout(mixed);
+  assert.equal(blocks[0].rows[0].x, px + indent);
+  assert.equal(blocks[1].rows[0].x, px + edited.firstIndent!);
+});
 test("a speaker occupies one hanging column and each line uses the space remaining beside the illustration", () => {
   const m = makeExamDialogue(320, 180);
   m.turns = [

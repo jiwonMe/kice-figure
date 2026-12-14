@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 663, "height": 795},
+  "description": "2025-SEP-segyeji-Q19-F01 · 네 지점의 평균 기온 및 강수량 편차 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "네 지점의 강수량과 기온 편차",
+      "x": 9.12,
+      "y": 388.36,
+      "width": 645.79,
+      "height": 398.54,
+      "projection": "miller",
+      "centralMeridian": 81.72035,
+      "scale": 2.999815,
+      "equator": 243.4177,
+      "stretchY": 0.998738,
+      "fontSize": 23.69,
+      "strokeWidth": 0,
+      "stroke": "#151515",
+      "waterFill": "#b2b2b2",
+      "pins": [
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.28, "lon": 15.85796, "lat": 38.50483},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.28, "lon": 115.88079, "lat": 40.02025},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.28, "lon": 115.56744, "lat": -31.29715},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.28, "lon": 150.6996, "lat": -33.41109}
+      ],
+      "borders": false,
+      "detail": 0.42,
+      "islandMinArea": 1.43,
+      "equatorLabel": true,
+      "equatorSide": "left"
+    },
+    {
+      "type": "signalPlot",
+      "name": "기온 차이와 강수량 차이",
+      "x": 225.9843,
+      "y": 192.2511,
+      "xAxis": {
+        "min": -60,
+        "max": 80,
+        "unit": 3.1640714,
+        "strokeWidth": 0.81,
+        "tickLength": 7.15,
+        "ticks": [
+          {"at": -60, "label": {"text": "−60", "dx": -0.43, "dy": 18.83}},
+          {"at": -50},
+          {"at": -40, "label": {"text": "−40", "dx": -0.43, "dy": 18.83}},
+          {"at": -30},
+          {"at": -20, "label": {"text": "−20", "dx": -0.43, "dy": 18.83}},
+          {"at": -10},
+          {"at": 10},
+          {"at": 20, "label": {"text": "20", "dx": 0, "dy": 18.83}},
+          {"at": 30},
+          {"at": 40, "label": {"text": "40", "dx": 0, "dy": 18.83}},
+          {"at": 50},
+          {"at": 60, "label": {"text": "60", "dx": 0, "dy": 18.83}},
+          {"at": 70},
+          {"at": 80, "label": {"text": "80", "dx": 0, "dy": 18.83}}
+        ],
+        "arrow": false,
+        "tickWidth": 0.86,
+        "title": {"text": "(나) 시기 강수량\n차이(mm)", "dx": 87.66, "dy": 1.15, "fontSize": 20.08, "leading": 26.47}
+      },
+      "yAxis": {
+        "min": -8,
+        "max": 10,
+        "unit": 13.7711111,
+        "strokeWidth": 0.81,
+        "tickLength": 5.43,
+        "ticks": [
+          {"at": -8, "label": {"text": "−8", "dx": -18.560000000000002, "dy": 0}},
+          {"at": -6, "label": {"text": "−6", "dx": -18.560000000000002, "dy": 0}},
+          {"at": -4, "label": {"text": "−4", "dx": -18.560000000000002, "dy": 0}},
+          {"at": -2, "label": {"text": "−2", "dx": -18.560000000000002, "dy": 0}},
+          {"at": 2, "label": {"text": "2", "dx": -10.15, "dy": 0}},
+          {"at": 4, "label": {"text": "4", "dx": -10.15, "dy": 0}},
+          {"at": 6, "label": {"text": "6", "dx": -10.15, "dy": 0}},
+          {"at": 8, "label": {"text": "8", "dx": -10.15, "dy": 0}},
+          {"at": 10, "label": {"text": "10", "dx": -14.06, "dy": 0}}
+        ],
+        "arrow": false,
+        "tickWidth": 0.86,
+        "title": {"text": "(가) 시기 평균 기온 차이(℃)", "dx": -2.07, "dy": -35.29, "fontSize": 20.4}
+      },
+      "fontSize": 18.56,
+      "strokeWidth": 0.81,
+      "series": [
+        {
+          "kind": "curve",
+          "id": "관측값",
+          "markersOnly": true,
+          "knots": [
+            {"x": -51, "y": 7.1, "label": {"text": "A", "dx": 0.0, "dy": -15.02, "fontSize": 22.17}},
+            {"x": 63, "y": 7, "label": {"text": "B", "dx": 0.0, "dy": -14.44, "fontSize": 22.17}},
+            {"x": -38, "y": -7.1, "label": {"text": "C", "dx": 0.0, "dy": -15.0, "fontSize": 22.17}},
+            {"x": 26, "y": -7, "label": {"text": "D", "dx": 0.0, "dy": -15.16, "fontSize": 22.17}}
+          ],
+          "dot": 3.53
+        }
+      ],
+      "origin": {"text": "0", "dx": -7.19, "dy": 10.7}
+    },
+    {
+      "type": "text",
+      "name": "* 강수량 차이 = 해당 지역 강수량 − (",
+      "encode": {
+        "update": {
+          "x": {"value": 271.47},
+          "y": {"value": 339.46},
+          "text": {"value": "* 강수량 차이 = 해당 지역 강수량 − (네 지역 강수량의 합 ÷ 4)"},
+          "fontSize": {"value": 17.31},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "** 평균 기온 차이 = 해당 지역 평균 기",
+      "encode": {
+        "update": {
+          "x": {"value": 293.47},
+          "y": {"value": 364.59999999999997},
+          "text": {"value": "** 평균 기온 차이 = 해당 지역 평균 기온 − (네 지역 평균 기온의 합 ÷ 4)"},
+          "fontSize": {"value": 17.31},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

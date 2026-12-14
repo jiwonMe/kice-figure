@@ -227,6 +227,12 @@ Michigan	42	C
 
 지점은 종이 위 좌표를 역투영한 뒤, 이름이 확인된 도시는 [Natural Earth 지명 자료](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/)로 보정했다. [2026학년도 9월 세계사 14번](../examples/reference/2026-SEP-segyesa-Q14-F01.figure.json)의 퐁텐블로는 [현지 관광청](https://www.fontainebleau-tourisme.com/fr/preparer-son-sejour/infos-pratiques/questions-frequentes-2/), 바그람은 [왕실 소장 지도 목록](https://militarymaps.rct.uk/napoleonic-wars-1803-15/map-of-the-battle-of-deutsch-wagram-1809-deutsch-wagram-lower-austria-austria-48deg1759n-16deg3400e-0), 보로디노는 [게티 지명 사전](https://www.getty.edu/vow/TGNFullDisplay?english=Y&find=Berdychiv&nation=&place=&subjectid=1137317)의 지명 좌표를 쓴다. 전투를 가리키는 점은 관련 장소의 대략적 위치다.
 
+## 지도 옆에 여러 문단 놓기
+
+**요소(I) → 설명문**을 선택하면 화자 없이 문단 두 개가 들어간다. 글자를 더블클릭해 바꾸고, 위쪽 들여쓰기 손잡이를 Shift와 함께 끌어 한 글자씩 맞춘다. **문단 추가**는 첫 줄을 새로 들여쓴다. 문단 안에서 줄만 나누면 아래 줄은 왼쪽에 맞춘다. **데이터 → 문단 목록**에는 한 열에 한 문단씩 붙여넣는다.
+
+[아프리카 대기 대순환](../examples/reference/2023-SEP-segyeji-Q02-F01.figure.json)의 밑줄은 본문에서 `__열대 수렴대__`처럼 지정한다. 오른쪽 **그림 자리**를 켜면 그 자리를 피해 본문이 흐른다. [미국 도시 인구 순위](../examples/reference/2025-SEP-segyeji-Q15-F01.figure.json)처럼 화자가 있는 지문은 **대화문**을 고른다. 두 종류는 같은 `examDialogue`를 사용한다. 화자가 없는 문단의 `firstIndent`와 화자가 있는 발언의 `indent`는 독립적이다.
+
 ## 그림을 끼워 넣은 대화문
 
 [북한 도시와 철도 노선에 관한 대화](https://kice-figure.vercel.app/?figure=2024-SEP-hangukji-Q10-F01) · [백지에서 재현](https://kice-figure.vercel.app/?recreate=2024-SEP-hangukji-Q10-F01)

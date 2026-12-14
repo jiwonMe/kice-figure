@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 862},
+  "description": "2025-SEP-segyeji-Q15-F01 · 미국 도시 인구 순위의 변화 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. ",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "자료 테두리",
+      "x": 6.47,
+      "y": 5.51,
+      "width": 765.01,
+      "height": 849.99,
+      "binding": "plain",
+      "pages": 1,
+      "offset": 0,
+      "strokeWidth": 1,
+      "stroke": "#111111",
+      "corner": 0
+    },
+    {
+      "type": "examDialogue",
+      "name": "주요 공업 지역과 인구 변화",
+      "x": 28.2,
+      "y": 22.14,
+      "width": 722.33,
+      "paddingX": 0,
+      "paddingY": 0,
+      "fontSize": 24.25,
+      "indent": 67.1,
+      "leading": 36.99,
+      "turnGap": 0,
+      "wrap": false,
+      "align": "justify",
+      "frame": false,
+      "turns": [
+        {
+          "speaker": "교사",
+          "text": "지난 시간에 러스트벨트에서 선벨트 지역으로 미국의 주요 공업\n지역이 변화하는 것을 배웠지요? 오늘은 이와 관련하여 미국의\n주요 도시의 인구 변화에 대해 알아봅시다. 표는 시기별 도시 인구\n순위를 나타낸 것이고, (가)∼(라)는 각각 지도에 표시된 도시 중\n하나입니다. (가)∼(라) 도시의 특징에 대해 발표해 볼까요?"
+        }
+      ],
+      "font": "kice:gothic"
+    },
+    {
+      "type": "table",
+      "name": "1950년 도시 인구",
+      "x": 27.47,
+      "y": 264.51,
+      "columns": [{"width": 53.92}, {"width": 164.11}, {"width": 135.27}],
+      "rows": [
+        {
+          "height": 45.04,
+          "cells": [{"text": "순위", "fill": "#e5e5e5"}, {"text": "도시", "fill": "#e5e5e5"}, {"text": "인구(만 명)", "fill": "#e5e5e5"}]
+        },
+        {"height": 47.95, "cells": ["1", "(가)", {"text": "1,234", "align": "right", "padding": 43.92}]},
+        {"height": 45.04, "cells": ["2", "시카고", {"text": "500", "align": "right", "padding": 43.92}]},
+        {"height": 46.98, "cells": ["3", "(나)", {"text": "405", "align": "right", "padding": 43.92}]},
+        {"height": 44.93, "cells": ["4", "필라델피아", {"text": "313", "align": "right", "padding": 43.92}]},
+        {"height": 48.02, "cells": ["5", "(다)", {"text": "277", "align": "right", "padding": 43.92}]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 1,
+      "fontSize": 23.94,
+      "padding": 3,
+      "fit": true,
+      "caption": {"align": "center", "text": "〈1950년 도시 인구〉", "fontSize": 23.86, "gap": 10.58}
+    },
+    {
+      "type": "table",
+      "name": "2020년 도시 인구",
+      "x": 397.47,
+      "y": 264.51,
+      "columns": [{"width": 53.92}, {"width": 164.11}, {"width": 135.17}],
+      "rows": [
+        {
+          "height": 45.03,
+          "cells": [{"text": "순위", "fill": "#e5e5e5"}, {"text": "도시", "fill": "#e5e5e5"}, {"text": "인구(만 명)", "fill": "#e5e5e5"}]
+        },
+        {"height": 47.97, "cells": ["1", "(가)", {"text": "1,880", "align": "right", "padding": 43.92}]},
+        {"height": 46.98, "cells": ["2", "(나)", {"text": "1,245", "align": "right", "padding": 43.92}]},
+        {"height": 44.96, "cells": ["3", "시카고", {"text": "887", "align": "right", "padding": 43.92}]},
+        {"height": 48.06, "cells": ["4", "(라)", {"text": "637", "align": "right", "padding": 43.92}]},
+        {"height": 44.9, "cells": ["5", "댈러스", {"text": "630", "align": "right", "padding": 43.92}]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 1,
+      "fontSize": 23.94,
+      "padding": 3,
+      "fit": true,
+      "caption": {"align": "center", "text": "〈2020년 도시 인구〉", "fontSize": 23.86, "gap": 10.58}
+    },
+    {
+      "type": "text",
+      "name": "* 도시 인구는 국제 연합(UN) 기준 대도",
+      "encode": {
+        "update": {
+          "x": {"value": 29.41},
+          "y": {"value": 558.57},
+          "text": {"value": "* 도시 인구는 국제 연합(UN) 기준 대도시권 인구임."},
+          "fontSize": {"value": 16.47},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "미국 본토 네 도시",
+      "x": 123.21,
+      "y": 591.28,
+      "width": 532.74,
+      "height": 242.91,
+      "projection": "miller",
+      "centralMeridian": -96.81857,
+      "scale": 7.808666,
+      "equator": 427.08,
+      "stretchY": 1.005298,
+      "fontSize": 22.5,
+      "strokeWidth": 0.95,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.47, "lon": -117.74788, "lat": 33.72014},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.47, "lon": -83.33996, "lat": 42.17051},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.47, "lon": -74.29616, "lat": 40.40551},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 5.47, "lon": -95.2895, "lat": 29.75423}
+      ],
+      "borders": true,
+      "detail": 0.53,
+      "islandMinArea": 2.9,
+      "equatorLabel": false,
+      "borderStyle": {"stroke": "#121212", "strokeWidth": 0.7, "dash": [2.32, 1.96]},
+      "millerFactor": 0.68762,
+      "hideLakeBorders": true,
+      "lakes": {"names": ["슈피리어호", "미시간호", "휴런호", "이리호", "온타리오호", "세인트클레어호"], "strokeWidth": 0.81}
+    }
+  ]
+}
