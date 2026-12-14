@@ -52076,6 +52076,30 @@
                     "type": "string",
                     "pattern": "\\S"
                   },
+                  "dot": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "marker": {
+                    "enum": [
+                      "circle",
+                      "square",
+                      "triangle",
+                      "diamond"
+                    ]
+                  },
+                  "markerWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "markerFill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "markerStroke": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
                   "markersOnly": {
                     "const": true
                   },
@@ -52474,10 +52498,6 @@
                     },
                     "minItems": 1,
                     "maxItems": 1
-                  },
-                  "dot": {
-                    "type": "number",
-                    "minimum": 0
                   }
                 },
                 "required": [
@@ -52622,6 +52642,30 @@
                     "pattern": "\\S"
                   },
                   "yScale": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "dot": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "marker": {
+                    "enum": [
+                      "circle",
+                      "square",
+                      "triangle",
+                      "diamond"
+                    ]
+                  },
+                  "markerWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "markerFill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "markerStroke": {
                     "type": "string",
                     "pattern": "\\S"
                   },
@@ -53022,10 +53066,6 @@
                       ]
                     },
                     "minItems": 2
-                  },
-                  "dot": {
-                    "type": "number",
-                    "minimum": 0
                   }
                 },
                 "required": [
@@ -53826,6 +53866,73 @@
             ]
           },
           "minItems": 0
+        },
+        "insets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "xMin": {
+                "type": "number"
+              },
+              "xMax": {
+                "type": "number"
+              },
+              "yMin": {
+                "type": "number"
+              },
+              "yMax": {
+                "type": "number"
+              },
+              "connector": {
+                "enum": [
+                  "arrow",
+                  "line",
+                  "none"
+                ]
+              },
+              "bend": {
+                "type": "number"
+              },
+              "strokeWidth": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "hideSource": {
+                "type": "boolean"
+              },
+              "hideAxes": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "width",
+              "height",
+              "xMin",
+              "xMax",
+              "yMin",
+              "yMax"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 8
         },
         "guides": {
           "type": "array",

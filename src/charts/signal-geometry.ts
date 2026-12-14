@@ -1,5 +1,6 @@
 import {printSignalPoint} from "./signal-values.js";
 import {signalAxes} from "./signal-scales.js";
+import {signalWindow} from "./signal-window.js";
 import {cubicSegment, curvePath, type CurveKnot} from "../graphics/cubic.js";
 import {checkGrid} from "../graphics/diagram-grid.js";
 import {between} from "../graphics/diagram-vector.js";
@@ -85,5 +86,6 @@ export function signalLayout(m: SignalPlotMark) {
     };
   });
   const guides = (m.guides ?? []).map((guide) => ({guide, a: guide.from, b: guide.to}));
-  return {fs, axes, bands, traces, guides, origin, rect, x0, y0, ux, uy, project, map, invert};
+  const insets = (m.insets ?? []).map((q) => signalWindow(q, project));
+  return {fs, axes, bands, traces, guides, insets, origin, rect, x0, y0, ux, uy, project, map, invert};
 }

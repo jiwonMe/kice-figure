@@ -1,0 +1,248 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 760, "height": 538},
+  "description": "2027-CSAT-hangukji-Q15-F01 · 네 지역의 월별 누적 강수량과 평균 기온 · 1991~2020년 평년값의 월별 점과 지점은 인쇄본에서 판독한 근삿값. 확대 그래프는 원자료와 연결되며 지도는 2025년 1월 SGIS 시도 경계와 Natural Earth 북부 해안선로 다시 그렸다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "name": "네 지역의 월별 누적 강수량과 평균 기온",
+      "x": 42.91,
+      "y": 406.03,
+      "fontSize": 22.11,
+      "strokeWidth": 2.4,
+      "xAxis": {
+        "max": 2000,
+        "unit": 0.22125,
+        "ticks": [
+          {"at": 400, "label": {"text": "400", "dx": 0.0, "dy": 14.79}, "side": "positive"},
+          {"at": 800, "label": {"text": "800", "dx": 0.0, "dy": 14.79}, "side": "positive"},
+          {"at": 1200, "label": {"text": "1,200", "dx": 0.0, "dy": 14.79}, "side": "positive"},
+          {"at": 1600, "label": {"text": "1,600", "dx": 0.0, "dy": 14.79}, "side": "positive"},
+          {"at": 2000, "label": {"text": "2,000", "dx": 0.0, "dy": 14.79}, "side": "positive"}
+        ],
+        "title": {"text": "(mm)", "dx": -2.49, "dy": 36.37, "fontSize": 23.1},
+        "strokeWidth": 1.06,
+        "arrow": false,
+        "tickLength": 7,
+        "tickWidth": 0.78
+      },
+      "yAxis": {
+        "min": -5,
+        "max": 30,
+        "unit": 12.094,
+        "ticks": [
+          {"at": -5, "label": {"text": "−5", "dx": -16.7, "dy": -0.87}, "side": "positive"},
+          {"at": 0, "label": {"text": "0", "dx": -9.65, "dy": -0.87}, "side": "positive"},
+          {"at": 5, "label": {"text": "5", "dx": -9.65, "dy": -0.87}, "side": "positive"},
+          {"at": 10, "label": {"text": "10", "dx": -14.6, "dy": -0.87}, "side": "positive"},
+          {"at": 15, "label": {"text": "15", "dx": -14.6, "dy": -0.87}, "side": "positive"},
+          {"at": 20, "label": {"text": "20", "dx": -14.6, "dy": -0.87}, "side": "positive"},
+          {"at": 25, "label": {"text": "25", "dx": -14.6, "dy": -0.87}, "side": "positive"},
+          {"at": 30, "label": {"text": "30", "dx": -14.6, "dy": -0.87}, "side": "positive"}
+        ],
+        "title": {"text": "(℃)", "dx": -14.32, "dy": -23.95, "fontSize": 22.12},
+        "strokeWidth": 1.06,
+        "arrow": false,
+        "tickLength": 7,
+        "tickWidth": 0.78
+      },
+      "series": [
+        {
+          "id": "라",
+          "kind": "curve",
+          "knots": [
+            {"x": 47, "y": 2.8, "label": {"text": "1월", "dx": 3.8, "dy": -65.41, "fontSize": 21.6, "leader": true}},
+            {"x": 102, "y": 4.4},
+            {"x": 214, "y": 8.4},
+            {"x": 390, "y": 13.4},
+            {"x": 592, "y": 17.9},
+            {"x": 830, "y": 21.2},
+            {"x": 1198, "y": 24.8},
+            {"x": 1529, "y": 26.0},
+            {"x": 1738, "y": 22.0},
+            {"x": 1835, "y": 16.7},
+            {"x": 1895, "y": 10.6},
+            {"x": 1932, "y": 4.7, "label": {"text": "12월", "dx": 0.2, "dy": 22.0, "fontSize": 21.6}}
+          ],
+          "stroke": "#000000",
+          "dot": 5.57,
+          "strokeWidth": 2.44,
+          "label": {"text": "(라)", "dx": 45.68, "dy": -16.47, "fontSize": 25.33, "leader": true},
+          "labelAt": 0.770909
+        },
+        {
+          "id": "가",
+          "kind": "curve",
+          "knots": [
+            {"x": 36, "y": 1.9, "label": {"text": "1월", "dx": -28.26, "dy": -5.78, "fontSize": 21.6, "leader": true}},
+            {"x": 77, "y": 3.2},
+            {"x": 139, "y": 6.9},
+            {"x": 215, "y": 12.6},
+            {"x": 320, "y": 17.8},
+            {"x": 468, "y": 21.5},
+            {"x": 676, "y": 24.9},
+            {"x": 886, "y": 26.3},
+            {"x": 1025, "y": 22.3},
+            {"x": 1083, "y": 16.6},
+            {"x": 1129, "y": 10.3},
+            {"x": 1169, "y": 4.2, "label": {"text": "12월", "dx": -11.91, "dy": 19.55, "fontSize": 21.6}}
+          ],
+          "stroke": "#7d7d7d",
+          "dot": 5.56,
+          "strokeWidth": 2.44,
+          "label": {"text": "(가)", "dx": -48.73, "dy": -7.63, "fontSize": 25.33, "leader": true},
+          "labelAt": 0.792727,
+          "marker": "triangle",
+          "markerFill": "#c8c8c8",
+          "markerStroke": "#0f0f0f",
+          "markerWidth": 0.92
+        },
+        {
+          "id": "나",
+          "kind": "curve",
+          "knots": [
+            {"x": 32, "y": -0.1, "label": {"text": "1월", "dx": 9.86, "dy": 40.95, "fontSize": 21.6, "leader": true}},
+            {"x": 74, "y": 1.7},
+            {"x": 108, "y": 5.8},
+            {"x": 190, "y": 11.5},
+            {"x": 277, "y": 17.1},
+            {"x": 418, "y": 21.6},
+            {"x": 694, "y": 25.1},
+            {"x": 964, "y": 25.9},
+            {"x": 1101, "y": 21.5},
+            {"x": 1155, "y": 15.3},
+            {"x": 1209, "y": 8.7},
+            {"x": 1247, "y": 2.2, "label": {"text": "12월", "dx": 16.0, "dy": 15.25, "fontSize": 21.6}}
+          ],
+          "stroke": "#000000",
+          "dot": 5.61,
+          "strokeWidth": 2.44,
+          "label": {"text": "(나)", "dx": 74.81, "dy": -25.49, "fontSize": 25.33, "leader": true},
+          "labelAt": 0.872273,
+          "marker": "circle",
+          "markerFill": "#ffffff",
+          "markerStroke": "#0f0f0f",
+          "markerWidth": 0.92,
+          "dash": [4.73, 2.58]
+        },
+        {
+          "id": "다",
+          "kind": "curve",
+          "knots": [
+            {"x": 49, "y": 0.1, "label": {"text": "1월", "dx": 33.16, "dy": 23.2, "fontSize": 21.6, "leader": true}},
+            {"x": 102, "y": 2.0},
+            {"x": 140, "y": 6.3},
+            {"x": 215, "y": 11.9},
+            {"x": 303, "y": 16.3},
+            {"x": 424, "y": 19.8},
+            {"x": 687, "y": 23.4},
+            {"x": 984, "y": 24.1},
+            {"x": 1188, "y": 20.1},
+            {"x": 1275, "y": 15.1},
+            {"x": 1369, "y": 8.8},
+            {"x": 1408, "y": 2.5, "label": {"text": "12월", "dx": 25.05, "dy": -0.72, "fontSize": 21.6}}
+          ],
+          "stroke": "#7e7e7e",
+          "dot": 5.54,
+          "strokeWidth": 2.44,
+          "label": {"text": "(다)", "dx": 46.34, "dy": -14.18, "fontSize": 25.33, "leader": true},
+          "labelAt": 0.949091,
+          "marker": "square",
+          "markerFill": "#676767",
+          "markerStroke": "#0f0f0f",
+          "markerWidth": 0.92,
+          "dash": [12.1, 5.25]
+        }
+      ],
+      "insets": [
+        {
+          "x": 92.08,
+          "y": -152.68,
+          "width": 90.31,
+          "height": 136.43,
+          "xMin": 0,
+          "xMax": 150,
+          "yMin": -0.465,
+          "yMax": 3.54,
+          "strokeWidth": 1.63,
+          "bend": -13.4
+        }
+      ]
+    },
+    {
+      "type": "koreaMap",
+      "name": "네 지역의 기후 관측 지점",
+      "x": 509.75,
+      "y": 20.48,
+      "width": 240.87,
+      "height": 385.56,
+      "level": "province",
+      "view": {"east": 1012355.19, "north": 1752526.26, "km": 395.04382},
+      "strokeWidth": 0.91,
+      "stroke": "#111111",
+      "fontSize": 18,
+      "insets": [
+        {"area": "ulleung", "x": 224.32, "y": 41.9, "width": 16.55, "height": 16.55, "padding": 4.47},
+        {"area": "dokdo", "x": 231.44, "y": 58.45, "width": 9.43, "height": 9.43, "padding": 3.89}
+      ],
+      "detail": 0.15,
+      "islandMinKm2": 0.86,
+      "frameWidth": 1.04,
+      "boundaries": false,
+      "peninsula": {"border": "none"},
+      "pins": [
+        {"lon": 128.547477, "lat": 38.247984, "radius": 4.67, "label": "", "fill": "#000000"},
+        {"lon": 126.750835, "lat": 35.999162, "radius": 4.67, "label": "", "fill": "#000000"},
+        {"lon": 126.36819, "lat": 34.811289, "radius": 4.67, "label": "", "fill": "#000000"},
+        {"lon": 128.5937, "lat": 34.880069, "radius": 4.67, "label": "", "fill": "#000000"}
+      ]
+    },
+    {
+      "type": "text",
+      "name": "* 누적 강수량은 1월부터 해당 월까지의 강",
+      "encode": {
+        "update": {
+          "x": {"value": 26},
+          "y": {"value": 496.38},
+          "text": {"value": "* 누적 강수량은 1월부터 해당 월까지의 강수량을 합한 값임."},
+          "fontSize": {"value": 17.32},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "⁎⁎ 1991~2020년의 평년값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 8.6},
+          "y": {"value": 518.01},
+          "text": {"value": "⁎⁎ 1991~2020년의 평년값임."},
+          "fontSize": {"value": 17.45},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(기상청)",
+      "encode": {
+        "update": {
+          "x": {"value": 751},
+          "y": {"value": 517.9},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 17.4},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

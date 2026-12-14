@@ -91,6 +91,15 @@ const step = object(
   },
   ["end", "value"],
 );
+const sampleStyle = {
+  xScale: id,
+  yScale: id,
+  dot: zero,
+  marker: {enum: ["circle", "square", "triangle", "diamond"]},
+  markerWidth: zero,
+  markerFill: id,
+  markerStroke: id,
+};
 const series = {
   oneOf: [
     object(
@@ -110,18 +119,17 @@ const series = {
       {
         ...style,
         kind: {const: "curve"},
-        xScale: id,
-        yScale: id,
+        ...sampleStyle,
         markersOnly: {const: true},
         knots: {...list(knot, 1), maxItems: 1},
-        dot: zero,
       },
       ["kind", "id", "markersOnly", "knots"],
     ),
-    object(
-      {...style, kind: {const: "curve"}, xScale: id, yScale: id, markersOnly: flag, knots: list(knot, 2), dot: zero},
-      ["kind", "id", "knots"],
-    ),
+    object({...style, kind: {const: "curve"}, ...sampleStyle, markersOnly: flag, knots: list(knot, 2)}, [
+      "kind",
+      "id",
+      "knots",
+    ]),
     object(
       {
         ...style,
@@ -146,6 +154,23 @@ const band = object(
   ["axis", "start", "end"],
 );
 const {guide} = measurementSchema(point);
+const inset = object(
+  {
+    ...position,
+    width: positive,
+    height: positive,
+    xMin: number,
+    xMax: number,
+    yMin: number,
+    yMax: number,
+    connector: {enum: ["arrow", "line", "none"]},
+    bend: number,
+    strokeWidth: positive,
+    hideSource: flag,
+    hideAxes: flag,
+  },
+  ["x", "y", "width", "height", "xMin", "xMax", "yMin", "yMax"],
+);
 export const signalPlot = object(
   {
     type: {const: "signalPlot"},
@@ -158,6 +183,7 @@ export const signalPlot = object(
     frame: flag,
     grid,
     bands: list(band),
+    insets: {...list(inset), maxItems: 8},
     guides: list(guide),
     annotations,
   },

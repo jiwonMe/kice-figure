@@ -1,5 +1,6 @@
 import {axisBreak} from "./state.js";
 import {signalLayout} from "./signal-geometry.js";
+import {paintInset, tracePoint} from "./signal-inset.js";
 import type {SignalPlotMark} from "./signal-types.js";
 import {DiagramPainter} from "../graphics/diagram.js";
 import {drawGrid} from "../graphics/diagram-grid.js";
@@ -8,7 +9,8 @@ import {offsetLabel} from "../graphics/diagram-label.js";
 import {polyline} from "../graphics/projected.js";
 
 export function signalPlot(m: SignalPlotMark) {
-  const {fs, axes, rect, bands, traces, project, origin, y0, guides} = signalLayout(m);
+  const layout = signalLayout(m);
+  const {fs, axes, rect, bands, traces, project, origin, y0, guides} = layout;
   const p = new DiagramPainter(m.strokeWidth ?? 2.55);
   for (const {band, x, y, width, height} of bands) p.rect(x, y, width, height, 0, band.fill ?? "#dadada");
   for (const {series: s, branches, transform} of traces)
@@ -66,8 +68,7 @@ export function signalPlot(m: SignalPlotMark) {
     if (s.kind !== "curve" || !s.markersOnly)
       p.path(d, s.strokeWidth ?? p.strokeWidth, undefined, s.stroke ?? "black", "butt", s.dash);
     for (const {point: q, knot: k} of points) {
-      const radius = k.dot ?? (s.kind === "curve" ? s.dot : 0) ?? 0;
-      if (radius) p.circle(q.x, q.y, radius, 0, s.stroke ?? "black");
+      tracePoint(p, q, s, k.dot);
       offsetLabel(p, k.label, q, fs, 0, -fs * 0.74);
     }
     if (steps)
@@ -78,6 +79,7 @@ export function signalPlot(m: SignalPlotMark) {
     offsetLabel(p, s.label, label, fs, fs * 0.6, 0);
   }
   for (const {band, center} of bands) offsetLabel(p, band.label, center, fs);
+  for (const window of layout.insets) paintInset(p, layout, window);
   p.annotate(m.annotations, 1);
   return p.group(m);
 }

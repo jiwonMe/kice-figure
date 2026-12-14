@@ -2,6 +2,7 @@ import type {DiagramAnnotation, DiagramGuide, DiagramPoint} from "../graphics/di
 import type {OffsetLabel} from "../graphics/diagram-label.js";
 import type {CurveKnot} from "../graphics/cubic.js";
 import type {FieldGrid} from "../physics/electricity/field-types.js";
+import type {ComboMarker} from "./combo-types.js";
 
 export interface SignalTick {
   at: number;
@@ -84,6 +85,10 @@ export interface SampleTrace extends SeriesStyle {
   /** Coordinates and both tangent vectors are expressed in data units. */
   knots: SignalKnot[];
   dot?: number;
+  marker?: ComboMarker;
+  markerFill?: string;
+  markerStroke?: string;
+  markerWidth?: number;
 }
 export interface PeriodicTrace extends SeriesStyle {
   kind: "wave";
@@ -125,6 +130,21 @@ export interface StepTrace extends SeriesStyle {
   guideDash?: number[];
 }
 export type SignalTrace = SampleTrace | PeriodicTrace | StepTrace;
+/** Data window on the primary scales and a print-space destination.
+ * The clipped plot shares all observations, tangents and marker styles. */
+export interface SignalInset extends DiagramPoint {
+  width: number;
+  height: number;
+  xMin: number;
+  xMax: number;
+  yMin: number;
+  yMax: number;
+  connector?: "arrow" | "line" | "none";
+  bend?: number;
+  strokeWidth?: number;
+  hideSource?: boolean;
+  hideAxes?: boolean;
+}
 export interface SignalBand {
   axis: "x" | "y";
   start: number;
@@ -146,6 +166,7 @@ export interface SignalPlotMark extends DiagramPoint {
   origin?: OffsetLabel;
   series: SignalTrace[];
   bands?: SignalBand[];
+  insets?: SignalInset[];
   /** Measurement coordinates are local drawing units, as in a statePath. */
   guides?: DiagramGuide<DiagramPoint>[];
   fontSize?: number;
