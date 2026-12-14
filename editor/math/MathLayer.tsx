@@ -1,3 +1,4 @@
+import type { Boundary } from '../../src/graphics/snap/pick'
 import { useState } from 'react'
 import type { MathDiagramMark as Sheet, Vec } from '../../src/math/types'
 import { markPath } from '../model'
@@ -10,6 +11,7 @@ import { MathPaper } from './MathPaper'
 export function MathLayer({
   mark,
   origin,
+  external,
   z,
   id,
   update,
@@ -17,6 +19,7 @@ export function MathLayer({
 }: {
   mark: Sheet
   origin: Vec
+  external: () => Boundary[]
   z: number
   id: string
   update: CommitChanges
@@ -34,6 +37,7 @@ export function MathLayer({
         choices={math.choices}
         pointView={view}
         direct
+        external={external}
         mark={mark}
         output={output}
         z={z}

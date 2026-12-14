@@ -1,3 +1,4 @@
+import { layerOrigin } from './useLayerOrigin'
 import { printPage } from '../../src/workspace/artboard'
 import { fractionHandles } from '../print/fraction-handles'
 import type { FractionMark } from '../../src/types'
@@ -141,9 +142,9 @@ export function gizmo(
         )
       : { x: 0, y: 0, w: drawing.width, h: drawing.height }
   const origin = mapLayer ? elements[0]?.parentNode : elements[0]
-  const matrix = origin instanceof SVGGraphicsElement ? origin.getScreenCTM() : null
-  const ox = matrix ? (matrix.e - base.left) / z : 0,
-    oy = matrix ? (matrix.f - base.top) / z : 0
+  const offset = origin instanceof SVGGraphicsElement ? layerOrigin(svg, origin) : undefined
+  const ox = offset?.x ?? 0,
+    oy = offset?.y ?? 0
   if (id && m.type === 'fraction' && !m.from) {
     const rule = elements[0]?.querySelector('.mark-rule line')
     if (rule)

@@ -5,7 +5,9 @@ const accent = '#f24822'
 export function snapCaption(s: Snap) {
   const [a, b] = s.contacts.map((c) => c.target)
   if (s.kind === 'intersection')
-    return '교점 · ' + [...new Set([a, b].map((t) => (t.id.startsWith('@') ? t.label : t.id)))].join(' × ')
+    return (
+      '교점 · ' + (a.id === b.id ? [a] : [a, b]).map((t) => (t.id.startsWith('@') ? t.label : t.id)).join(' × ')
+    )
   if (s.kind === 'vertex') return '꼭짓점 · ' + a.label
   return a.label
 }

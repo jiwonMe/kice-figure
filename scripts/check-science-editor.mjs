@@ -32,6 +32,7 @@ import maps from "./editor-cases/maps.mjs";
 import autosave from "./editor-cases/autosave.mjs";
 import assistant from "./editor-cases/assistant.mjs";
 import fromBlank from "./editor-cases/from-blank.mjs";
+import boardSnapping from "./editor-cases/point-snapping.mjs";
 import workspace from "./editor-cases/workspace.mjs";
 import selection from "./editor-cases/selection.mjs";
 import structure from "./editor-cases/structure.mjs";
@@ -70,6 +71,7 @@ const tests = {
   ...maps,
   ...mapRoutes,
   ...workspace,
+  ...boardSnapping,
   ...assistant,
   ...autosave,
   ...fromBlank,

@@ -1,10 +1,11 @@
+import type { Snap } from '../../src/graphics/snap/pick'
 import { closestRuler, type RulerGuide } from '../../src/drawing/ruler-guides'
 import type { Handle, LinkPreview } from './gizmo'
 import type { GizmoShape } from './gizmo-shapes'
 
 type Axis = 'x' | 'y'
 export type GuideLine = { x: number; y: number; x2: number; y2: number }
-export type DragReadout = { x: number; y: number; lines: GuideLine[]; link?: LinkPreview }
+export type DragReadout = { x: number; y: number; lines: GuideLine[]; link?: LinkPreview; snap?: Snap }
 
 export function dragAngle(deg: number, shift = false) {
   return shift ? Math.round(deg / 15) * 15 : deg

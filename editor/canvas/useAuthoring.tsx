@@ -1,8 +1,13 @@
+import { outlineEdges } from '../../src/graphics/snap/outline'
+import type { Boundary, Snap } from '../../src/graphics/snap/pick'
+import { pointMagnet, type PointKeys as Keys } from './snapping/point'
+import { PointSnapSwitch } from './snapping/PointSnapSwitch'
+import { SnapOverlay, snapCaption } from './snapping/SnapOverlay'
 import { extension, type PenExtension } from '../drawing/pen-extend'
 import type { PenStart } from '../drawing/DrawingPins'
 import type { ContourDrawingMark } from '../../src/drawing/contour-types'
 import type { Document } from '../model'
-import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { PinHint, closestPin, type Pin, type PinPair } from '../drawing/DrawingPins'
 import { Check, CornerDownLeft, Undo2, X } from 'lucide-react'
 import { curvePath, type CurveKnot } from '../../src/graphics/cubic'
@@ -12,15 +17,21 @@ import { constrainLine, shapeDraft } from '../../src/drawing/shape-transform'
 import type { LayerBounds } from '../../src/workspace/layer-geometry'
 import type { DiagramPoint as Point } from '../../src/graphics/diagram-types'
 import type { FigureMark } from '../../src/types'
-import { connectorTool, decorate, definitions, makeDrawing, writingTool, type DrawingStyle } from '../drawing/drawing-tools'
+import {
+  connectorTool,
+  decorate,
+  definitions,
+  makeDrawing,
+  writingTool,
+  type DrawingStyle,
+} from '../drawing/drawing-tools'
 import { isDrawTool, round, type Tool } from '../model'
 import { Badge, formatSize, GuideLines } from './GripPrimitives'
 import { DrawingPreview } from '../drawing/DrawingPreview'
 import type { GuideLine } from './gizmo-alignment'
 
-type Keys = { shiftKey: boolean; altKey: boolean; ctrlKey: boolean; metaKey: boolean }
 type Press = PointerEvent<HTMLDivElement>
-type Target = Point & { lines: GuideLine[]; pin?: Pin }
+type Target = Point & { lines: GuideLine[]; pin?: Pin; snap?: Snap }
 type Draft = { mark: FigureMark; lines: GuideLine[]; to: Target; label: string; start?: Pin; pair?: PinPair }
 const length = (p: Point, q: Point) => Math.hypot(p.x - q.x, p.y - q.y)
 function constrain(p: Point, base: Point) {
@@ -36,11 +47,15 @@ function snapToInk(
   keys: Keys,
   pins: Pin[],
   guides: RulerGuide[],
+  snap?: Snap,
+  pair = false,
 ): Target {
   const q = { x: round(p.x), y: round(p.y), lines: [] as GuideLine[] }
   if (keys.metaKey || keys.ctrlKey) return q
   const pin = closestPin(pins, p, z)
-  if (pin) return { x: pin.x, y: pin.y, lines: [], pin }
+  if (pin && (snap?.kind !== 'intersection' || pin.end || (pair && pin.key)))
+    return { x: pin.x, y: pin.y, lines: [], pin }
+  if (snap) return { x: round(snap.at.x), y: round(snap.at.y), lines: [], snap }
   for (const axis of ['x', 'y'] as const) {
     const vertical = axis === 'x'
     const other = vertical ? 'y' : 'x'
@@ -133,6 +148,8 @@ export function useAuthoring({
   unit,
   bounds,
   pins,
+  surfaces,
+  magnetic,
   rulers,
   add,
   cancel,
@@ -148,6 +165,8 @@ export function useAuthoring({
   unit: number
   bounds: { current: LayerBounds }
   pins: { current: Pin[] }
+  surfaces: { current: () => Boundary[] }
+  magnetic: boolean
   rulers: RulerGuide[]
   add: (m: FigureMark, write: boolean, separate?: boolean, pair?: PinPair) => void
   cancel: () => void
@@ -162,11 +181,46 @@ export function useAuthoring({
   const [tip, sketch] = useState<CurveKnot>()
   const [draft, preview] = useState<Draft>()
   const [trace, sample] = useState<Point[]>([])
+  const usesPoints =
+    tool === 'pen' ||
+    connectorTool(tool) ||
+    ['rule', 'circle', 'rect', 'ellipse', 'polygon', 'star', 'triangle', 'dimension', 'angle', 'leader'].includes(
+      tool,
+    )
+  const enabled = magnetic && usesPoints
+  const connecting = connectorTool(tool) || tool === 'dimension'
+  const lastHover = useRef<{ p: Point; pointerType?: string } | undefined>(undefined)
+  const lastSnap = useRef<Snap | undefined>(undefined)
+  const drawn = useMemo<Boundary | undefined>(() => {
+    if (tool !== 'pen' || points.length < 2 || !enabled) return
+    const path = curvePath(points)
+    return {
+      id: '@pen',
+      label: '펜 경로',
+      kind: 'line',
+      path,
+      edges: outlineEdges(path, 0.012 / z),
+      vertices: points,
+    }
+  }, [tool, points, enabled, z])
+  function magneticTarget(p: Point, keys: Keys, anchor?: Point) {
+    if (!enabled || keys.metaKey || keys.ctrlKey) {
+      lastSnap.current = undefined
+      return
+    }
+    const all = surfaces.current()
+    return (lastSnap.current = pointMagnet(drawn ? [...all, drawn] : all, p, z, keys, lastSnap.current, anchor))
+  }
+  function leave() {
+    lastHover.current = undefined
+    lastSnap.current = undefined
+    track(undefined)
+  }
   function clear() {
     continuePen(undefined)
     place([])
     sketch(undefined)
-    track(undefined)
+    leave()
     preview(undefined)
     sample([])
   }
@@ -233,26 +287,53 @@ export function useAuthoring({
     window.addEventListener('keydown', key, true)
     return () => window.removeEventListener('keydown', key, true)
   })
-  function penTarget(p: Point, keys: Keys) {
+  function penTarget(p: Point, keys: Keys): Target {
     const anchor = points.at(-1)
     if (total >= 3 && first && length(p, first) * z <= 8 && !keys.ctrlKey && !keys.metaKey)
       return { x: first.x, y: first.y, lines: [] }
-    if (keys.shiftKey && anchor) return { ...constrain(p, anchor), lines: [] }
-    const q = snapToInk(p, bounds.current, points, z, keys, pins.current, rulers)
+    const snap = magneticTarget(p, keys, anchor)
+    if (keys.shiftKey && anchor) return { ...(snap ? snap.at : constrain(p, anchor)), lines: [], snap }
+    const q = snapToInk(p, bounds.current, points, z, keys, pins.current, rulers, snap)
     if (!points.length && !keys.altKey && q.pin?.end && q.pin.layer === id)
       q.pin = { ...q.pin, name: q.pin.name + ' · 이어 그리기' }
     return q
   }
   function move(p: Point, keys: Keys) {
+    lastHover.current = { p, pointerType: keys.pointerType }
     if (tool === 'pen') track(penTarget(p, keys))
-    else if (pins.current.length) {
+    else if (enabled) {
+      const q = snapToInk(
+        p,
+        bounds.current,
+        [],
+        z,
+        keys,
+        pins.current,
+        rulers,
+        magneticTarget(p, keys),
+        connecting,
+      )
+      if (q.snap || hover?.snap || q.pin !== hover?.pin) track(q.snap || q.pin ? q : undefined)
+    } else if (pins.current.length) {
       const pin = keys.ctrlKey || keys.metaKey ? undefined : closestPin(pins.current, p, z)
       if (pin !== hover?.pin) track(pin ? { ...pin, lines: [], pin } : undefined)
     }
   }
+  function modifiers(e: KeyboardEvent) {
+    const last = lastHover.current
+    if (last && usesPoints)
+      move(last.p, {
+        ctrlKey: e.ctrlKey,
+        metaKey: e.metaKey,
+        shiftKey: e.shiftKey,
+        altKey: e.altKey,
+        pointerType: last.pointerType,
+      })
+  }
   const nearStart = (q: Point) => total >= 3 && first && length(q, first) * z < 0.1
   function start(p: Point, e: Press) {
     if (!isDrawTool(tool)) return null
+    lastHover.current = undefined
     const base = { x: e.clientX, y: e.clientY }
     if (tool === 'pen') {
       const next = penTarget(p, e)
@@ -305,17 +386,19 @@ export function useAuthoring({
         },
       }
     }
-    const origin = snapToInk(p, bounds.current, [], z, e, pins.current, rulers)
-    const draw = (dx: number, dy: number, event: Press): Draft => {
+    const origin = snapToInk(p, bounds.current, [], z, e, pins.current, rulers, magneticTarget(p, e), connecting)
+    const line =
+      connectorTool(tool) ||
+      ['slope', 'motionArc', 'roundArc', 'swing', 'rule', 'dimension', 'angle', 'leader'].includes(tool)
+    const draw = (dx: number, dy: number, event: Keys): Draft => {
       const click = Math.hypot(dx, dy) * z < 2
+      const cursor = { x: p.x + dx, y: p.y + dy }
+      const snap = click || (event.shiftKey && !line) ? undefined : magneticTarget(cursor, event, origin)
       const end = click
         ? origin
-        : snapToInk({ x: p.x + dx, y: p.y + dy }, bounds.current, [], z, event, pins.current, rulers)
+        : snapToInk(cursor, bounds.current, [], z, event, pins.current, rulers, snap, connecting)
       const a = origin.x,
         b = origin.y
-      const line =
-        connectorTool(tool) ||
-        ['slope', 'motionArc', 'roundArc', 'swing', 'rule', 'dimension', 'angle', 'leader'].includes(tool)
       const slope = (tool === 'slope' || tool === 'swing') && event.shiftKey
       const theta = (Math.round((Math.atan2(end.y - b, end.x - a) * 12) / Math.PI) * Math.PI) / 12
       const len = Math.hypot(end.x - a, end.y - b)
@@ -326,7 +409,7 @@ export function useAuthoring({
         slope ? len * Math.cos(theta) : end.x - a,
         slope ? len * Math.sin(theta) : end.y - b,
         event.shiftKey && !slope,
-        (event.altKey && tool === 'rule') || (event.altKey && (tool === 'rect'||tool==='strataBox')),
+        (event.altKey && tool === 'rule') || (event.altKey && (tool === 'rect' || tool === 'strataBox')),
       )
       const mark = makeDrawing(tool, x, y, u, v, unit, style, event.shiftKey, event.altKey)
       const label =
@@ -357,18 +440,38 @@ export function useAuthoring({
         lines: event.shiftKey ? origin.lines : [...origin.lines, ...end.lines],
       }
     }
+    let last: { dx: number; dy: number; pointerType: string } | undefined
     return {
       ...base,
-      cancel: () => preview(undefined),
-      move: (dx: number, dy: number, event: Press) => preview(draw(dx, dy, event)),
+      cancel: () => {
+        preview(undefined)
+        leave()
+      },
+      modifiers: (e: KeyboardEvent) => {
+        if (last && usesPoints)
+          preview(
+            draw(last.dx, last.dy, {
+              ctrlKey: e.ctrlKey,
+              metaKey: e.metaKey,
+              shiftKey: e.shiftKey,
+              altKey: e.altKey,
+              pointerType: last.pointerType,
+            }),
+          )
+      },
+      move: (dx: number, dy: number, event: Press) => {
+        last = { dx, dy, pointerType: event.pointerType }
+        preview(draw(dx, dy, event))
+      },
       finish: (dx: number, dy: number, event: Press) => {
         preview(undefined)
         const result = draw(dx, dy, event)
-        track(undefined)
+        leave()
         add(result.mark, writingTool(tool), event.altKey, result.pair)
       },
     }
   }
+  const snap = enabled && !tip ? (draft ? draft.to.snap : hover?.snap) : undefined
   const guides = (
     <>
       {!draft && !tip && <PinHint pin={hover?.pin} z={z} />}
@@ -419,6 +522,14 @@ export function useAuthoring({
           />
         </>
       )}
+      {snap && (
+        <>
+          <g transform={'scale(' + z + ')'}>
+            <SnapOverlay snap={snap} z={z} />
+          </g>
+          <Badge kind="readout" x={snap.at.x * z} y={snap.at.y * z - 25} text={snapCaption(snap)} />
+        </>
+      )}
       {tool === 'pencil' && trace.length > 1 && (
         <path
           transform={'scale(' + z + ')'}
@@ -456,10 +567,11 @@ export function useAuthoring({
       ) : (
         <span>{hint}</span>
       )}
+      {usesPoints && <PointSnapSwitch />}
       <button title="그리기 취소 (Esc)" onClick={close}>
         <X />
       </button>
     </div>
   )
-  return { start, move, bar, guides, leave: () => track(undefined), finish, close, points }
+  return { start, move, bar, guides, leave, modifiers, magnetic: enabled, finish, close, points }
 }

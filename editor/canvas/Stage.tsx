@@ -41,7 +41,11 @@ import type { FigureMark } from '../../src/types'
 import { flushSync } from 'react-dom'
 import { useLayerOrigin } from './useLayerOrigin'
 import { MathLayer } from '../math/MathLayer'
-import { PointSnapSwitch } from './snapping/PointSnapSwitch'
+import { PointSnapSwitch, usePointSnapping } from './snapping/PointSnapSwitch'
+import { boardBoundaries } from './snapping/boundaries'
+import { pointHandle, gripMagnet, drawingPoints, type PointKeys } from './snapping/point'
+import { SnapOverlay } from './snapping/SnapOverlay'
+import type { Boundary } from '../../src/graphics/snap/pick'
 import { PointBrowser } from '../math/PointBrowser'
 import { useMathActions } from '../math/MathProvider'
 import type { MathDiagramMark } from '../../src/math/types'
@@ -135,6 +139,7 @@ interface StageProps {
   insert: Insert
 }
 type Gesture = {
+  modifiers?: (e: KeyboardEvent) => void
   x: number
   y: number
   move?: (dx: number, dy: number, e: PointerEvent<HTMLDivElement>) => void
@@ -229,6 +234,8 @@ export function Stage({
   const z = Math.max(0.05, zoom ?? fit)
   const w = width * z,
     h = height * z
+  const magnetic = usePointSnapping()
+  const surfaces = useRef<() => Boundary[]>(() => [])
   const pins = useRef<Pin[]>([])
   const author = useAuthoring({
     memory,
@@ -240,6 +247,8 @@ export function Stage({
       editPart(part, m, layer)
     },
     pins,
+    surfaces,
+    magnetic,
     rulers: snapLines,
     tool,
     style,
@@ -343,7 +352,9 @@ export function Stage({
   useLayoutEffect(() => positionMaps(svg, drawing.positions), [svg, drawing.positions])
   useLayoutEffect(() => {
     pins.current = collectPins(svg, doc, tool)
-  }, [svg, doc, tool])
+    let ink: Boundary[] | undefined
+    surfaces.current = () => (ink ??= boardBoundaries(svg, doc, z, { width, height, rulers: snapLines }))
+  }, [svg, doc, tool, z, width, height, rulers])
   const typing = editing?.source === svg && !preview ? editing : undefined
   const gridTyping=typing&&t.grid?gridTextPath(typing.binding.path):undefined
   const kitTyping=typing&&node(doc,typing.binding.id)?.type==='probabilityKit'&&typing.binding.path.at(-3)==='items'&&typing.binding.path.at(-1)==='text'?node(doc,typing.binding.id):undefined
@@ -588,6 +599,10 @@ export function Stage({
       )
     }
     const key = (e: KeyboardEvent) => {
+      if (!e.repeat && ['Control', 'Meta', 'Shift'].includes(e.key)) {
+        if (gesture.current) gesture.current.modifiers?.(e)
+        else author.modifiers(e)
+      }
       if (e.key === 'Alt') measureEdges(e.type === 'keydown' && !gesture.current)
       if (
         typing ||
@@ -1172,9 +1187,19 @@ export function Stage({
         !hit && !grip && (index === null || moveWhole) && key && t.bounds.current.has(key)
           ? selectionTargets(t.bounds.current, [key])
           : undefined
-      const move = (dx: number, dy: number, e: PointerEvent<HTMLDivElement>, end = false) => {
+      const anchor = grip && index !== null ? selection.handles[+index] : undefined
+      const kind = node(doc, key)?.type
+      const magnet = magnetic && anchor && pointHandle(anchor, kind) && subjects.every((h) => pointHandle(h, kind))
+        ? gripMagnet(anchor, subjects, z, (moving) =>
+            boardBoundaries(svg, doc, z, { width, height, rulers: snapLines, skip: key, moving }))
+        : undefined
+      type Sample = PointKeys & { clientX: number; clientY: number }
+      let latest: { dx: number; dy: number; event: Sample } | undefined
+      const move = (dx: number, dy: number, e: Sample, end = false) => {
         if (grip && index !== null) {
-          const snap = alignDrag(
+          if (magnet && !end) latest = { dx, dy, event: e }
+          const hit = magnet?.(dx, dy, e)
+          const snap = hit ? { dx: hit.dx, dy: hit.dy, lines: [] } : alignDrag(
             selection.handles,
             +index,
             dx,
@@ -1186,9 +1211,9 @@ export function Stage({
             subjects,
             snapLines,
           )
-          if (!end) setReadout({ x: e.clientX - rect.left, y: e.clientY - rect.top, lines: snap.lines })
+          if (!end) setReadout({ x: e.clientX - rect.left, y: e.clientY - rect.top, lines: snap.lines, snap: hit?.snap })
           try {
-            commit.current(drag(snap.dx, snap.dy, e.shiftKey, e.metaKey || e.ctrlKey, e.altKey), token)
+            commit.current(drag(snap.dx, snap.dy, !hit && e.shiftKey, e.metaKey || e.ctrlKey, e.altKey), token)
           } catch (error) {
             warn((error as Error).message)
           }
@@ -1248,6 +1273,14 @@ export function Stage({
       gesture.current = {
         x,
         y,
+        modifiers: (e) => {
+          if (!latest) return
+          const {dx, dy, event} = latest
+          move(dx, dy, {
+            clientX: event.clientX, clientY: event.clientY, pointerType: event.pointerType, altKey: event.altKey,
+            ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey,
+          })
+        },
         move: (dx, dy, e) => {
           // Keep a group drag together, but let a click drill into a single handle.
           if ((extend || join) && !moved && Math.hypot(dx, dy) * z < 4) return
@@ -1299,7 +1332,7 @@ export function Stage({
         return
       }
       if (!end && !space && board.current?.contains(e.target as Element)) {
-        if (tool === 'pen' || pins.current.length) {
+        if (author.magnetic || tool === 'pen' || pins.current.length) {
           const b = svg.getBoundingClientRect()
           author.move({ x: (e.clientX - b.x) / z, y: (e.clientY - b.y) / z }, e)
         }
@@ -1474,6 +1507,7 @@ export function Stage({
             mark={table as MathDiagramMark}
             key={id}
             origin={mathOrigin}
+            external={() => boardBoundaries(svg, doc, z, { width, height, rulers: snapLines, skip: id, origin: mathOrigin })}
             id={id}
             z={z}
             update={batchUpdate}
@@ -1574,6 +1608,11 @@ export function Stage({
                 />
               </g>
             )}
+            {readout?.snap && (
+              <g transform={'scale(' + z + ')'}>
+                <SnapOverlay snap={readout.snap} z={z} />
+              </g>
+            )}
             {!sweep && !space && tool === 'select' && !plot.active && !gesture.current && (t.hover || measure) && (
               <HoverOverlay
                 bounds={t.bounds.current}
@@ -1606,7 +1645,8 @@ export function Stage({
         !focusWire && !t.owner(id) && !hiddenLayer(id,hidden) && t.bounds.current.has(id) &&
         <CanvasProperties store={propertyStore} tools={t} type={node(doc,id).type} frame={t.bounds.current.get(id)!}
           z={z} pan={pan} view={viewport} page={drawing} update={batchUpdate}>
-          {editableMath && <><PointBrowser key={id} mark={table as MathDiagramMark} z={z} /><PointSnapSwitch /></>}
+          {editableMath && <PointBrowser key={id} mark={table as MathDiagramMark} z={z} />}
+          {(editableMath || drawingPoints(node(doc, id).type)) && <PointSnapSwitch />}
         </CanvasProperties>}
       {pendingFlow && (
         <FlowChoice

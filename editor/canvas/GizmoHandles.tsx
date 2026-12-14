@@ -1,3 +1,4 @@
+import { snapCaption } from './snapping/SnapOverlay'
 import {BitmapGrip} from '../illustration/BitmapGrip'
 import {DialogueGrip} from '../diagrams/DialogueGrip'
 import {PaperGrip} from '../diagrams/PaperGrip'
@@ -1271,7 +1272,7 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
   }
   const tip=active!==undefined?handles[active]:hover?handles[hover.index]:undefined
   const showHint=active===undefined&&hover&&tip?.label===hover.label&&tip.visual
-  const live=tip?.visual&&readout&&active!==undefined ? readout.link?.text??valueOf(tip.visual,tip) : undefined
+  const live=tip?.visual&&readout&&active!==undefined ? readout.snap?snapCaption(readout.snap):readout.link?.text??valueOf(tip.visual,tip) : undefined
   const multi=parts.length>1
   const selectedParts=new Set(parts.map(q=>q.focus))
   const manyContours=multi&&parts.every(p=>p.focus.startsWith('iso:'))

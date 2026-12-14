@@ -46,7 +46,14 @@ export function useMathSnapping(
       return
     }
     if (moving.current?.from !== from || moving.current.motions !== motions) {
-      const extra = moving.current?.from === from ? moving.current.extra : (external?.() ?? [])
+      const extra =
+        moving.current?.from === from
+          ? moving.current.extra
+          : (external?.() ?? []).filter((q) => {
+              if (q.id !== '@board' || !q.vertices) return true
+              const [a, , b] = q.vertices
+              return Math.hypot(a.x, a.y, b.x - output.scene.width, b.y - output.scene.height) * z > 0.1
+            })
       const inspect = dragSnaps(s, output, z, [...targets(), ...extra], motions, ids, drivers, id)
       moving.current = { from, motions, extra, inspect }
     }

@@ -153,6 +153,7 @@
   text-overflow: ellipsis;
   overflow: hidden;
 }
+.draw-hint button.point-snap-switch[aria-pressed='true'],
 .canvas-properties button.point-snap-switch[aria-pressed='true'] {
   background: #0d99ff25;
   color: #86cfff;
