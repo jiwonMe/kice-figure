@@ -705,7 +705,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
         hidden
         ref={input}
         type="file"
-        accept=".json"
+        accept=".json,.kicedraw,.dsl"
         multiple
         aria-label="JSON 파일 열기"
         onChange={(e) => {

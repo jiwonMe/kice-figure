@@ -17,7 +17,7 @@ import {
   type LibraryMode,
 } from './library-data'
 
-const formats = { geographic: '좌표 지도', circuit: '회로도', ...scienceFormats }
+const formats = { geographic: '좌표 지도', circuit: '회로도', mathDiagram: '수학 작도', ...scienceFormats }
 const unique = <T,>(items: T[]) => Array.from(new Set(items))
 const norm = (s: string) => s.normalize('NFKC').replace(/\s/g, '').toLowerCase()
 const modesOfUse = [

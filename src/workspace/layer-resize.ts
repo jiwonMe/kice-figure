@@ -111,7 +111,7 @@ function mode(m: RecordNode): SizeMode | undefined {
     return result;
   }
   if (primitive.has(m.type)) return primitiveMode(m);
-  if (m.type === "koreaMap" || m.type === "worldMap") return "uniform";
+  if (m.type === "koreaMap" || m.type === "worldMap" || m.type === "mathDiagram") return "uniform";
   if (!Object.hasOwn(units, m.type) || !num(m.x) || !num(m.y)) return;
   if (m.type === "glassware" && m.vessels.some((v: RecordNode) => v.contents)) return;
   if (
@@ -192,6 +192,7 @@ function changeMark(m: RecordNode, sx: number, sy: number, offset: Point) {
     const x = tx(m.x),
       y = ty(m.y);
     if (m.type === "koreaMap" || m.type === "worldMap") Object.assign(m, scaleMap(m as MapObject, s));
+    else if (m.type === "mathDiagram") m.width = round(m.width * s);
     else scaleNative(m, sx, sy, s);
     m.x = x;
     m.y = y;

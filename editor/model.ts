@@ -87,6 +87,7 @@ export function orientBars(doc: Document, id: string, orient: string): Change[] 
 }
 export const names: Record<string, string> = {
   ...scienceFormats,
+  mathDiagram: '수학 작도',
   group: '그룹',
   rect: '사각형',
   symbol: '기호',

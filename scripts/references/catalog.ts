@@ -5,6 +5,7 @@ import {scienceFormats} from "../../src/science-formats.js";
 import {primarySources, referenceInventory, type SourceEntry} from "./inventory.js";
 
 const groups = [
+  {label: "수학", path: "math", subjects: ["math_common","math_prob","math_calc","math_geo"]},
   {
     label: "과학탐구",
     path: "science",
@@ -19,6 +20,7 @@ const groups = [
 const exams = {JUN: "6월", SEP: "9월", CSAT: "수능"};
 const names: Record<string, string> = {
   ...scienceFormats,
+  mathDiagram: "수학 작도",
   circuit: "회로도",
   koreaMap: "한국 지도",
   worldMap: "세계 지도",

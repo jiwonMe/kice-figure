@@ -223,6 +223,13 @@ export function useDocuments() {
       })
     async function fromLink() {
       if (!link) return
+      if (link.math) {
+        const { mathExample } = await import('../math/files')
+        const { title, figure } = await mathExample(link.id)
+        const tab = await prepare(title, Promise.resolve(figure))
+        tab.seed.entry = 'example'
+        return tab
+      }
       const list = await entries
       if (!live || !list) return
       // Only fetch assets whose IDs were published with this build.
@@ -340,7 +347,12 @@ export function useDocuments() {
         failures: string[] = []
       for (const f of files) {
         try {
-          tabs.push(await prepare(f.name.replace(/(\.figure)?\.json$/i, ''), f.text().then(JSON.parse)))
+          if (/\.(kicedraw|dsl)$/i.test(f.name)) {
+            const { readMathFile, mathDocument } = await import('../math/files')
+            tabs.push(await prepare(f.name.replace(/\.(kicedraw|dsl)$/i, ''), readMathFile(f).then(mathDocument)))
+          } else {
+            tabs.push(await prepare(f.name.replace(/(\.figure)?\.json$/i, ''), f.text().then(JSON.parse)))
+          }
         } catch (e) {
           failures.push(f.name + ' · ' + String(e))
         }

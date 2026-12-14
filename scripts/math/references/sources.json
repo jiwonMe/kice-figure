@@ -1,0 +1,78 @@
+{
+  "2023-CSAT-A": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20221117/go3/mathA_mun_JXE21Q5B.pdf",
+    "sha256": "aa9e21521ed729a9e3f2a0fdee21ce2513541b047f8819fad376378cbc52dc1a"
+  },
+  "2023-CSAT-B": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20221117/go3/mathB_mun_4AO46P13.pdf",
+    "sha256": "708ca7fff8563b64d1cc58cd5d961acc862e6202b239a072d25cbbefcc819e8a"
+  },
+  "2023-CSAT-C": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20221117/go3/mathC_mun_F255ZF4A.pdf",
+    "sha256": "09a8a0958e2e23c56ac2f92a8ddb45560a1b93b843bcb17467b5eca55b5f80e8"
+  },
+  "2023-JUN": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20220609/go3/math_main_mun_F4E5W449.pdf",
+    "sha256": "aa82f35e8f31049dbc75279de253ae9c3aeceb09d0a85bf53ba1ce2f882ce452"
+  },
+  "2023-SEP": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20220901/go3/math_main_mun_M85U3M61.pdf",
+    "sha256": "2053cc454daa5fbcef7f3a5de1bbb07b55f814894f4ea0b78026c27d27f025fe"
+  },
+  "2024-CSAT-A": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20231116/go3/mathA_1_mun_Y38J49IY.pdf",
+    "sha256": "aba9cdccba213f2899828774ed16b21b0e1ee271366c4c3d580754c67729f3fe"
+  },
+  "2024-CSAT-B": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20231116/go3/mathB_1_mun_13GC1N8A.pdf",
+    "sha256": "3d8941fd98f54509561117c6cad71498db50e4a88ad31004799be83d08e1a0cd"
+  },
+  "2024-CSAT-C": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20231116/go3/mathC_1_mun_82OX9UN1.pdf",
+    "sha256": "8bb385d8eaeef4856f0640251c7fff2166e7b9854709ae72274ec627328f2a5b"
+  },
+  "2024-JUN": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20230601/go3/math_main_mun_4276DL9B.pdf",
+    "sha256": "b66547e1edfb4e53380e8e30ffa087eb1c72ef9a5d03dfa491d33bd6b9c56a98"
+  },
+  "2024-SEP": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20230906/go3/math_main_mun_5L13USVD.pdf",
+    "sha256": "5b2e01cfa31c7932b58afc19d5bebd388292c8382c5013e7c857caf24a6f006a"
+  },
+  "2025-CSAT": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20241114/go3/live_main_paper_1_math_2L9PZW2I.pdf",
+    "sha256": "af22e5796d578da3a4f11c355d942ddf0b0a6e5be62272145ec8b4777aee1023"
+  },
+  "2025-JUN": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20240604/go3/math_main_mun_83T1UW89_1.pdf",
+    "sha256": "ea1db4dcf34481c3adcfdd58524701924dd7ac988708adbf16a8e942ee283cd4"
+  },
+  "2025-SEP": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20240904/go3/math_main_mun_DY1DTNDD_2.pdf",
+    "sha256": "10872f1ff40923c9e92705b49d60043ac9e4ddc58db744865b4188d075eef28c"
+  },
+  "2026-CSAT": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20251113/go3/live_main_paper_1_math_9Q5HR738.pdf",
+    "sha256": "f54547426a6a08d8cd6d4e4da1ff41a186cb4a7d274190e1ce3afe8f84eafed0"
+  },
+  "2026-JUN": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20250604/go3/math_main_mun_T5AWI9DB_2.pdf",
+    "sha256": "923a16e63f28fe1f26d478c6f6bb03306a16072c937671f3b06ca42857a78274"
+  },
+  "2026-SEP": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20250903/go3/math_main_mun_9A36W91J_1.pdf",
+    "sha256": "ba40b16aebd2b922d2f9816977038c6d94e9db8534d4c833d1d7a3a599384902"
+  },
+  "2027-CSAT": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20261119/go3/live_main_paper_1_math_K63RYJL3.pdf",
+    "sha256": "b5787b27c7bd5232a5e263ed3564303d01829ef4c828578352fbbcdd0c636232"
+  },
+  "2027-JUN": {
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20260604/go3/math_main_mun_KKD67VZI.pdf",
+    "sha256": "6812412952c426b2cd43b8a9a0eef92cb707811bd9264b525f583c7fc27d160a"
+  },
+  "2027-SEP": {
+    "url": "https://cdn.kice.re.kr/09mo-27suneung/09mo-27suneung_2.pdf",
+    "sha256": "4ecfeb0cad6e52397d20818710e3c6ac58aceb45da9adea00573aa868107354b"
+  }
+}

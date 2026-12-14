@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Ellipsis, Layers2, FolderOpen, PencilRuler, Link, Copy } from 'lucide-react'
+import { Ellipsis, Layers2, FolderOpen, ExternalLink, PencilRuler, Link, Copy } from 'lucide-react'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -76,6 +76,14 @@ export function LibraryItem({ row, badge, choose, copied }: Props) {
             <Layers2 />
             원본만 참조
           </DropdownMenuItem>
+          {row.paper && (
+            <DropdownMenuItem asChild>
+              <a href={row.paper} rel="noreferrer" target="_blank">
+                <ExternalLink />
+                원문 PDF · {row.paperPage}쪽
+              </a>
+            </DropdownMenuItem>
+          )}
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => void copy('open')}>
             <Link />

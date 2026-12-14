@@ -187,7 +187,7 @@ export function FileBar({
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={load}>
               <Upload />
-              JSON 열기
+              JSON 열기 · 수학 원본
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem disabled={!undo} onSelect={undo}>
@@ -358,7 +358,7 @@ const shortcuts = [
     ['새 탭 / 탭 닫기', mod + 'Alt T / W'],
     ['이전 · 다음 탭', mod + 'Alt ← / →'],
     ['닫은 탭 다시 열기', mod + 'Alt Shift T'],
-    ['여러 JSON 파일 열기', mod + 'Alt O'],
+    ['JSON · KICEDraw 파일 열기', mod + 'Alt O'],
     ['화면에 맞추기', 'Shift 1'],
     ['선택 영역에 맞추기', 'Shift 2'],
     ['실제 크기', mod + '0'],

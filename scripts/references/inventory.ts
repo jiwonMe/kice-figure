@@ -1,3 +1,4 @@
+import {mathSources} from "./math.js";
 import {readdirSync, readFileSync} from "node:fs";
 import {join} from "node:path";
 
@@ -6,7 +7,10 @@ export type SourceEntry = {
   code: string;
   mode: string;
   sub: string;
-  scope: "과탐" | "사탐";
+  scope: "과탐" | "사탐" | "수학";
+  paper?: string;
+  paperPage?: number;
+  widthMm?: number;
   subject: string;
   file: string;
   placement: "대표" | "부도구" | "보류";
@@ -25,6 +29,7 @@ export function referenceInventory(root: string) {
   if (!index) throw Error("Missing reference/목록.js");
   const source = readFileSync(join(ref, index), "utf8");
   const {rows}: {rows: SourceEntry[]} = JSON.parse(source.replace(/^window\.REFS=/, "").replace(/;\s*$/, ""));
+  rows.push(...mathSources(root));
   const fixtures = join(root, "examples", "reference");
   const examples = new Set(readdirSync(fixtures));
   const ids = [...examples]

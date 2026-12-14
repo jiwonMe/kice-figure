@@ -7,6 +7,9 @@ import { metric } from '../workspace/analytics'
 export type Entry = {
   id: string
   subject: string
+  paper?: string
+  paperPage?: number
+  widthMm?: number
   year: number
   exam: string
   number: number
@@ -54,12 +57,14 @@ export function libraryLink(id: string, mode: OpenMode) {
 
 export function linkedExample() {
   const params = new URL(location.href).searchParams
+  if (params.has('math')) return { mode: 'open' as const, id: params.get('math')!, math: true }
   const mode: OpenMode = params.has('recreate') ? 'blank' : 'open'
   const id = params.get(mode === 'open' ? 'figure' : 'recreate')
   return id === null ? undefined : { mode, id }
 }
 export function clearExampleLink() {
   const url = new URL(location.href)
+  url.searchParams.delete('math')
   url.searchParams.delete('figure')
   url.searchParams.delete('recreate')
   history.replaceState(history.state, '', url)

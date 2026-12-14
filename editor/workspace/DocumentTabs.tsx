@@ -297,7 +297,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
       const i = open.findIndex((t) => t.id === id)
       desk.move(id, over - Number(i < over))
     } else if (e.dataTransfer.files.length) {
-      void desk.upload(Array.from(e.dataTransfer.files).filter((f) => /\.json$/i.test(f.name)))
+      void desk.upload(Array.from(e.dataTransfer.files).filter((f) => /\.(json|kicedraw|dsl)$/i.test(f.name)))
     }
     cancelDrag()
   }
@@ -314,7 +314,7 @@ export function DocumentTabs({ desk }: { desk: DocumentWorkspace }) {
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => current?.control.current?.openJSON()}>
             <Upload />
-            JSON 파일 열기<DropdownMenuShortcut>{mod}O</DropdownMenuShortcut>
+            JSON 파일 열기 · 수학 원본<DropdownMenuShortcut>{mod}O</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => current?.control.current?.library()}>
             <FolderOpen />

@@ -10,6 +10,7 @@ const elapsed = ["under_10s", "10s_30s", "30s_2m", "2m_5m", "over_5m"] as const;
 const tool = [
   ...(Object.keys(scienceFormats) as (keyof typeof scienceFormats)[]),
   "bitmapPlate",
+  "mathDiagram",
   "koreaMap",
   "worldMap",
   "circuit",
@@ -30,7 +31,7 @@ export const products = {
   "Export Edited": {source, format: ["json", "svg"]},
   "Library Pick": {
     use: ["editable", "image", "reference", "blank"],
-    subject: ["korean-geo", "world-geo", "history", "society", "science", "other"],
+    subject: ["korean-geo", "world-geo", "history", "society", "science", "math", "other"],
   },
   Workspace: {action: ["tabs", "restore", "save-set", "open-set", "reference", "reuse", "preview", "library"]},
   "Editor Error": {area: ["open", "render", "autosave", "restore", "export", "save-set", "library", "upload"]},
@@ -110,6 +111,7 @@ export function elementType(value: unknown): ElementType {
   return (tool as readonly string[]).includes(value) ? (value as ElementType) : "other";
 }
 export function subjectArea(subject: string): Dimensions<"Library Pick">["subject"] {
+  if (["수학 공통", "확률과 통계", "미적분", "기하"].includes(subject)) return "math";
   return /한국지리/.test(subject)
     ? "korean-geo"
     : /세계지리/.test(subject)

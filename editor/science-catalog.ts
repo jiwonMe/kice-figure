@@ -5,11 +5,11 @@ export function scienceKind(type: unknown): type is ScienceKind {
   return typeof type === 'string' && Object.hasOwn(scienceFormats, type)
 }
 
-export type FigureFormat = ScienceKind | 'circuit' | 'geographic'
+export type FigureFormat = ScienceKind | 'circuit' | 'geographic' | 'mathDiagram'
 type Layer = { type: string; locked?: boolean; marks?: Layer[]; series?: unknown }
 function category(type: string): FigureFormat | undefined {
   if (type === 'worldMap' || type === 'koreaMap') return 'geographic'
-  if (type === 'circuit' || scienceKind(type)) return type
+  if (type === 'circuit' || type === 'mathDiagram' || scienceKind(type)) return type
 }
 
 // A ground line, background or key can be painted before the actual diagram.
