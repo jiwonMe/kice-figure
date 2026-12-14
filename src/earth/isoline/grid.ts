@@ -1,3 +1,4 @@
+import {surveyProjection, retainPath, placeSurveyTags} from "./survey.js";
 import {labelBox} from "../../graphics/diagram-label.js";
 import {levelPaths} from "./march.js";
 import {fieldLine, fieldLayout} from "./layout.js";
@@ -81,6 +82,8 @@ function thresholds(grid: ObservationGrid) {
 function observationLines(m: Field, grid: ObservationGrid) {
   const {values, smooth = false, unit = "", hollows} = grid;
   const levels = thresholds(grid);
+  const cell = Math.sqrt(((m.width / (values[0].length - 1)) * m.height) / (values.length - 1));
+  if (grid.geo) surveyProjection(m, grid.geo);
   const lines: ContourLine[] = [];
   const sw = m.strokeWidth ?? 1.25;
   let count = 0;
@@ -89,7 +92,9 @@ function observationLines(m: Field, grid: ObservationGrid) {
   for (const {v, major} of levels) {
     const value = String(v).replace(/^-/, "−") + unit;
     for (const p of levelPaths(values, v, m.width, m.height)) {
-      count += p.points.length;
+      const knots = retainPath(p.points, p.closed, cell, grid);
+      if (!knots) continue;
+      count += knots.length;
       if (count > 12000 || lines.length >= 500)
         throw Error("선이 너무 촘촘합니다. 간격을 넓히거나 범위를 줄여 주세요.");
       do {
@@ -99,11 +104,11 @@ function observationLines(m: Field, grid: ObservationGrid) {
         id: "G" + k,
         value,
         gridLevel: v,
-        knots: p.points,
+        knots,
         closed: p.closed,
         smooth,
         labels: [],
-        ...(major && {strokeWidth: +(sw * 1.65).toFixed(3)}),
+        ...(major && {strokeWidth: +(sw * (grid.majorWeight ?? 1.65)).toFixed(4)}),
       };
       if (hollows && p.depression) {
         // Keep ticks inside small or narrow rings. Twice the area over
@@ -119,8 +124,8 @@ function observationLines(m: Field, grid: ObservationGrid) {
           radius = Math.abs(twiceArea) / perimeter;
         if (radius > sw)
           q.hachures = {
-            length: Math.min(suggested.length, radius * 0.42),
-            spacing: Math.min(suggested.spacing, Math.max(sw * 3, perimeter / 5)),
+            length: Math.min(grid.hatchLength ?? suggested.length, radius * 0.42),
+            spacing: Math.min(grid.hatchSpacing ?? suggested.spacing, Math.max(sw * 3, perimeter / 5)),
           };
       }
       lines.push(q);
@@ -255,6 +260,7 @@ export function applyGrid(m: Field, grid: ObservationGrid, mode: GridMode = "rev
     lines: keep,
     ...(m.stations && {stations: saved}),
   };
+  delete draft.grid!.generate;
   const curves = observationLines(draft, grid);
   draft.lines = keep.concat(curves);
   if (m.stations?.length) {
@@ -276,7 +282,8 @@ export function applyGrid(m: Field, grid: ObservationGrid, mode: GridMode = "rev
       return {...s, position};
     });
   }
-  if (grid.labels !== "none") {
+  if (grid.labels === "tags" && grid.geo) placeSurveyTags(draft, curves, grid.geo);
+  else if (grid.labels !== "none" && grid.labels !== "tags") {
     // Reserve the final positions of sites before choosing value locations.
     const pos = fieldLayout(draft).sites.map(({s, x, y}) => ({...s, position: {x, y}}));
     placeNumbers({...draft, lines: keep, stations: pos}, curves, draft.fontSize ?? 20, grid.labels === "major");

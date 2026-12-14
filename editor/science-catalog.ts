@@ -6,7 +6,8 @@ export function scienceKind(type: unknown): type is ScienceKind {
 }
 
 export type FigureFormat = ScienceKind | 'circuit' | 'geographic' | 'mathDiagram'
-type Layer = { type: string; locked?: boolean; marks?: Layer[]; series?: unknown }
+type Layer = { type: string; grid?: unknown; locked?: boolean; marks?: Layer[]; series?: unknown }
+const survey = (m: Layer) => m.type === 'isolineMap' && !!(m.grid as {geo?: unknown}|undefined)?.geo
 function category(type: string): FigureFormat | undefined {
   if (type === 'worldMap' || type === 'koreaMap') return 'geographic'
   if (type === 'circuit' || type === 'mathDiagram' || scienceKind(type)) return type
@@ -21,6 +22,7 @@ export function figureFormats(marks: Layer[]) {
     for (const m of list) {
       const f = category(m.type)
       if (f) all.add(f)
+      if (survey(m)) all.add('geographic')
       if (m.type === 'signalPlot' && Array.isArray(m.series) && m.series.length) hasSeries = true
       if (m.type === 'group') collect(m.marks ?? [])
     }
@@ -40,7 +42,7 @@ export function initialLayer(marks: Layer[], requested?: FigureFormat) {
     for (const [i, m] of list.entries()) {
       if (m.locked) continue
       const key = prefix + i
-      if (category(m.type) === requested) return key
+      if (category(m.type) === requested || (requested === 'geographic' && survey(m))) return key
       if (m.type === 'group') {
         const nested = find(m.marks ?? [], key + '.')
         if (nested) return nested

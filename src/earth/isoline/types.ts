@@ -3,9 +3,31 @@ import type {CurveKnot} from "../../graphics/cubic.js";
 import type {DiagramPoint as Point, DiagramAnnotation} from "../../graphics/diagram-types.js";
 import type {OffsetLabel} from "../../graphics/diagram-label.js";
 
+export interface SurveyBounds {
+  /** Limits of a regularly spaced grid of geographic samples, WGS84. */
+  west: number;
+  south: number;
+  east: number;
+  north: number;
+  source?: string;
+  credit?: string;
+  notice?: string;
+  /** Editorial label positions, snapped to an existing contour of the cited level. */
+  tags?: {lon: number; lat: number; value: number; angle?: number; haloWidth?: number}[];
+}
+
 /** Retained source sheet. Generated contours become ordinary editable curves.
- * Regeneration is explicit and never happens while opening a file. */
+ * Expanded sheets only regenerate when the author requests it. */
 export interface ObservationGrid {
+  geo?: SurveyBounds;
+  /** Generate once when opening an unexpanded source sheet. */
+  generate?: boolean;
+  /** Optional generalisation for dense terrain surveys. Distances in sample cells. */
+  tolerance?: number;
+  minSpan?: number;
+  majorWeight?: number;
+  hatchLength?: number;
+  hatchSpacing?: number;
   values: number[][];
   step: number;
   start?: number;
@@ -13,7 +35,7 @@ export interface ObservationGrid {
   smooth?: boolean;
   hollows?: boolean;
   unit?: string;
-  labels?: "auto" | "major" | "none";
+  labels?: "auto" | "major" | "none" | "tags";
 }
 export interface ContourLine {
   /** Present while this curve belongs to the retained grid. */
@@ -36,6 +58,7 @@ export interface ContourLine {
   smooth?: boolean;
   strokeWidth?: number;
   stroke?: string;
+  haloWidth?: number;
   fill?: string;
   dash?: number[];
   /** Short fall lines point inward on a closed depression. */
@@ -46,6 +69,7 @@ export type SiteLocation = Point | {line: string; at: number};
 export interface ContourSite {
   id: string;
   position: SiteLocation;
+  symbol?: "dot" | "summit";
   radius?: number;
   label?: OffsetLabel;
 }

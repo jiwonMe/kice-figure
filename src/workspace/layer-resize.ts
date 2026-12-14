@@ -26,7 +26,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
   bitmapPlate: [18, 1.2, lengths("size offset halo")],
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length dashOffset")],
-  isolineMap: [20, 1.25, lengths("frameWidth spacing length paddingX rx ry")],
+  isolineMap: [20, 1.25, lengths("frameWidth spacing length paddingX rx ry hatchLength hatchSpacing")],
   sedimentSurface: [20, 1.15, lengths("size spacing phase rim")],
   sedimentBlock: [21, 1.28, lengths("depth rise spacing offset run relief rowGap size")],
   strata: [20, 1.18, lengths("endY amplitude wavelength phase startX endX throw center")],
@@ -143,6 +143,7 @@ function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
   function visit(object: RecordNode, branch: string) {
     const data = (m.type === "bubbleChart" && branch === "points") || (m.type === "signalPlot" && branch === "series") || (m.type === "bitmapPlate" && branch === "notes");
     for (const [key, value] of Object.entries(object)) {
+      if (m.type === "isolineMap" && branch === "grid" && key === "values") continue;
       if (key === "colorStops" || (m.type==="sedimentSurface" && key==="sites")) continue;
       if (key === "pattern" && value && typeof value === "object") {
         const pattern = value as RecordNode;
@@ -203,7 +204,7 @@ function changeMark(m: RecordNode, sx: number, sy: number, offset: Point) {
 }
 
 /** Apply the same scale as a uniform resize when arranging native chart panels. */
-export function scaleChart<T extends import("../charts/column-types.js").ColumnChartMark | import("../charts/combo-types.js").ComboChartMark>(m:T,s:number):T{
+export function scaleChart<T extends import("../charts/column-types.js").ColumnChartMark | import("../charts/combo-types.js").ComboChartMark | import("../earth/isoline/types.js").IsolineMapMark>(m:T,s:number):T{
  const copy=structuredClone(m);
  if(s!==1)changeMark(copy,s,s,zero);
  return copy;

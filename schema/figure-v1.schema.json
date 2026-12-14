@@ -32956,7 +32956,95 @@
               "enum": [
                 "auto",
                 "major",
-                "none"
+                "none",
+                "tags"
+              ]
+            },
+            "generate": {
+              "type": "boolean"
+            },
+            "tolerance": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minSpan": {
+              "type": "number",
+              "minimum": 0
+            },
+            "majorWeight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "hatchLength": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "hatchSpacing": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "geo": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "west": {
+                  "type": "number"
+                },
+                "south": {
+                  "type": "number"
+                },
+                "east": {
+                  "type": "number"
+                },
+                "north": {
+                  "type": "number"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "credit": {
+                  "type": "string"
+                },
+                "notice": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "lon": {
+                        "type": "number"
+                      },
+                      "lat": {
+                        "type": "number"
+                      },
+                      "value": {
+                        "type": "number"
+                      },
+                      "angle": {
+                        "type": "number"
+                      },
+                      "haloWidth": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "lon",
+                      "lat",
+                      "value"
+                    ]
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "west",
+                "south",
+                "east",
+                "north"
               ]
             }
           },
@@ -32989,6 +33077,10 @@
               },
               "gridLevel": {
                 "type": "number"
+              },
+              "haloWidth": {
+                "type": "number",
+                "minimum": 0
               },
               "follow": {
                 "type": "boolean"
@@ -33172,6 +33264,12 @@
               "radius": {
                 "type": "number",
                 "minimum": 0
+              },
+              "symbol": {
+                "enum": [
+                  "dot",
+                  "summit"
+                ]
               },
               "label": {
                 "type": "object",

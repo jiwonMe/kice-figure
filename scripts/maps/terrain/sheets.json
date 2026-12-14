@@ -1,0 +1,889 @@
+{
+  "2023-JUN-hangukji-Q10-F01": {
+    "page": {
+      "width": 735,
+      "height": 363
+    },
+    "maps": [
+      {
+        "name": "양구군 · 해안분지",
+        "frame": [
+          8.5,
+          10.5,
+          342.5,
+          343
+        ],
+        "center": {
+          "lon": 128.1227528,
+          "lat": 38.2852589
+        },
+        "span": 9841.954023,
+        "smoothing": 0.82,
+        "sample": 2.2,
+        "strokeWidth": 0.7,
+        "fontSize": 16,
+        "grid": {
+          "step": 50,
+          "majorEvery": 4,
+          "tolerance": 0.18,
+          "minSpan": 1.55,
+          "majorWeight": 1.78
+        },
+        "tags": [
+          {
+            "lon": 128.0886772,
+            "lat": 38.2883654,
+            "value": 1000,
+            "angle": 89,
+            "haloWidth": 4.32
+          },
+          {
+            "lon": 128.0959029,
+            "lat": 38.2764571,
+            "value": 800,
+            "angle": 84,
+            "haloWidth": 4.32
+          },
+          {
+            "lon": 128.1047707,
+            "lat": 38.2764571,
+            "value": 600,
+            "angle": 90,
+            "haloWidth": 4.32
+          },
+          {
+            "lon": 128.0748828,
+            "lat": 38.2839645,
+            "value": 1000,
+            "angle": 45,
+            "haloWidth": 4.32
+          },
+          {
+            "lon": 128.0709415,
+            "lat": 38.272574,
+            "value": 800,
+            "angle": 0,
+            "haloWidth": 4.32
+          }
+        ],
+        "rings": [
+          {
+            "id": "A",
+            "lon": 128.0801378,
+            "lat": 38.3142529,
+            "rx": 21.2,
+            "ry": 41.9,
+            "angle": 24,
+            "label": {
+              "text": "A",
+              "dx": 0,
+              "dy": -3,
+              "fontSize": 26
+            }
+          },
+          {
+            "id": "B",
+            "lon": 128.1389284,
+            "lat": 38.2847411,
+            "rx": 36.5,
+            "ry": 40,
+            "angle": 0,
+            "label": {
+              "text": "B",
+              "dx": 0,
+              "dy": -2,
+              "fontSize": 26
+            }
+          }
+        ],
+        "captions": [
+          {
+            "x": 205.5,
+            "y": 250.5,
+            "text": "해안면",
+            "fontSize": 18.8
+          }
+        ],
+        "scaleBar": {
+          "x": 270.5,
+          "y": 334.5,
+          "metres": 1000,
+          "text": "1 km",
+          "fontSize": 17
+        }
+      },
+      {
+        "name": "태백시 · 매봉산",
+        "frame": [
+          386,
+          10.5,
+          341,
+          343
+        ],
+        "center": {
+          "lon": 128.9672815,
+          "lat": 37.2162302
+        },
+        "span": 2270.3062583,
+        "smoothing": 0.46,
+        "sample": 1.2,
+        "strokeWidth": 0.72,
+        "fontSize": 16,
+        "grid": {
+          "step": 10,
+          "majorEvery": 10,
+          "tolerance": 0.147,
+          "minSpan": 1.42,
+          "majorWeight": 1.62
+        },
+        "tags": [
+          {
+            "lon": 128.9614686,
+            "lat": 37.2190497,
+            "value": 1200,
+            "angle": -41,
+            "haloWidth": 4.32
+          },
+          {
+            "lon": 128.9565183,
+            "lat": 37.2140106,
+            "value": 1100,
+            "angle": -65,
+            "haloWidth": 4.32
+          },
+          {
+            "lon": 128.9563683,
+            "lat": 37.211251,
+            "value": 1000,
+            "angle": -49,
+            "haloWidth": 4.32
+          },
+          {
+            "lon": 128.9556182,
+            "lat": 37.2085515,
+            "value": 900,
+            "angle": -44,
+            "haloWidth": 4.32
+          }
+        ],
+        "rings": [
+          {
+            "id": "C",
+            "lon": 128.9677841,
+            "lat": 37.2163982,
+            "rx": 24.5,
+            "ry": 42.7,
+            "angle": -41,
+            "label": {
+              "text": "C",
+              "dx": 0.8,
+              "dy": -0.2,
+              "fontSize": 26
+            }
+          }
+        ],
+        "summit": {
+          "lon": 128.966944,
+          "lat": 37.211371,
+          "radius": 7.5,
+          "label": {
+            "text": "매봉산",
+            "dx": 0,
+            "dy": 27
+          }
+        },
+        "scaleBar": {
+          "x": 264,
+          "y": 334.5,
+          "metres": 250,
+          "text": "250 m",
+          "fontSize": 17.5
+        }
+      }
+    ]
+  },
+  "2023-JUN-hangukji-Q16-F01": {
+    "page": {
+      "width": 733,
+      "height": 313
+    },
+    "maps": [
+      {
+        "name": "정선군 · 민둥산",
+        "frame": [
+          9.5,
+          8.5,
+          325,
+          296.5
+        ],
+        "center": {
+          "lon": 128.7806979,
+          "lat": 37.2709115
+        },
+        "span": 1625,
+        "smoothing": 0.38,
+        "sample": 1,
+        "strokeWidth": 0.68,
+        "fontSize": 16,
+        "grid": {
+          "step": 10,
+          "majorEvery": 10,
+          "tolerance": 0.14,
+          "minSpan": 1.15,
+          "majorWeight": 1.55,
+          "hatchLength": 3.1,
+          "hatchSpacing": 5.6,
+          "hollows": true
+        },
+        "tags": [
+          {
+            "lon": 128.7744965,
+            "lat": 37.2703146,
+            "value": 1100,
+            "angle": 0,
+            "haloWidth": 4.32
+          },
+          {
+            "lon": 128.7750603,
+            "lat": 37.2670708,
+            "value": 1000,
+            "angle": -68,
+            "haloWidth": 4.32
+          },
+          {
+            "lon": 128.7775408,
+            "lat": 37.2681971,
+            "value": 900,
+            "angle": -66,
+            "haloWidth": 4.32
+          }
+        ],
+        "rings": [
+          {
+            "id": "A",
+            "lon": 128.7744232,
+            "lat": 37.2738962,
+            "rx": 30.8,
+            "ry": 57.5,
+            "angle": 3,
+            "label": {
+              "text": "A",
+              "dx": -2.2,
+              "dy": -1.5,
+              "fontSize": 26
+            }
+          },
+          {
+            "id": "B",
+            "lon": 128.782096,
+            "lat": 37.2706975,
+            "rx": 29,
+            "ry": 40.4,
+            "angle": 3,
+            "label": {
+              "text": "B",
+              "dx": -41.8,
+              "dy": 79.5,
+              "fontSize": 26,
+              "joint": {
+                "dx": 12,
+                "dy": -6.3
+              }
+            }
+          },
+          {
+            "id": "B2",
+            "lon": 128.7863355,
+            "lat": 37.2677466,
+            "rx": 39,
+            "ry": 45.7,
+            "angle": -9,
+            "share": "B"
+          }
+        ],
+        "captions": [
+          {
+            "x": 281.5,
+            "y": 18,
+            "text": "정선군",
+            "fontSize": 19
+          }
+        ],
+        "scaleBar": {
+          "x": 13.5,
+          "y": 288.5,
+          "metres": 250,
+          "text": "250 m",
+          "fontSize": 18
+        }
+      },
+      {
+        "name": "제주시 · 산굼부리",
+        "frame": [
+          380,
+          8.5,
+          344.5,
+          296.5
+        ],
+        "center": {
+          "lon": 126.6957156,
+          "lat": 33.4318485
+        },
+        "span": 1757.6530612,
+        "smoothing": 1.08,
+        "sample": 1,
+        "strokeWidth": 0.8,
+        "fontSize": 16,
+        "grid": {
+          "step": 10,
+          "majorEvery": 10,
+          "tolerance": 0.14,
+          "minSpan": 2.7,
+          "majorWeight": 1.54,
+          "hatchLength": 3.05,
+          "hatchSpacing": 5.6,
+          "hollows": true
+        },
+        "tags": [
+          {
+            "lon": 126.6943851,
+            "lat": 33.4377711,
+            "value": 400,
+            "angle": 0,
+            "haloWidth": 4.32
+          }
+        ],
+        "rings": [
+          {
+            "id": "C",
+            "lon": 126.6888658,
+            "lat": 33.4278625,
+            "rx": 31.2,
+            "ry": 54.7,
+            "angle": -29,
+            "label": {
+              "text": "C",
+              "dx": 0.6,
+              "dy": -1.4,
+              "fontSize": 26
+            }
+          },
+          {
+            "id": "D",
+            "lon": 126.6943632,
+            "lat": 33.4327294,
+            "rx": 60.4,
+            "ry": 58.7,
+            "angle": 0,
+            "label": {
+              "text": "D",
+              "dx": 106.4,
+              "dy": 82.4,
+              "fontSize": 26
+            },
+            "port": 39
+          }
+        ],
+        "captions": [
+          {
+            "x": 305.3,
+            "y": 18,
+            "text": "제주시",
+            "fontSize": 19
+          }
+        ],
+        "scaleBar": {
+          "x": 260,
+          "y": 288.5,
+          "metres": 250,
+          "text": "250 m",
+          "fontSize": 18
+        }
+      }
+    ]
+  },
+  "2026-JUN-hangukji-Q09-F01": {
+    "page": {
+      "width": 760,
+      "height": 330
+    },
+    "maps": [
+      {
+        "name": "울릉도 · 알봉과 나리분지",
+        "frame": [
+          8.5,
+          8.5,
+          366,
+          311
+        ],
+        "center": {
+          "lon": 130.8641576,
+          "lat": 37.5152211
+        },
+        "span": 3273.7030411,
+        "smoothing": 0.56,
+        "sample": 1.1,
+        "strokeWidth": 0.64,
+        "fontSize": 15.5,
+        "grid": {
+          "step": 20,
+          "majorEvery": 5,
+          "tolerance": 0.18,
+          "minSpan": 1.3,
+          "majorWeight": 1.47
+        },
+        "tags": [
+          {
+            "lon": 130.851156,
+            "lat": 37.52054,
+            "value": 400,
+            "haloWidth": 4.185
+          },
+          {
+            "lon": 130.8510548,
+            "lat": 37.5148987,
+            "value": 500,
+            "angle": -89,
+            "haloWidth": 4.185
+          },
+          {
+            "lon": 130.8493348,
+            "lat": 37.5148181,
+            "value": 600,
+            "angle": -83,
+            "haloWidth": 4.185
+          },
+          {
+            "lon": 130.84721,
+            "lat": 37.5147375,
+            "value": 700,
+            "angle": -77,
+            "haloWidth": 4.185
+          },
+          {
+            "lon": 130.860161,
+            "lat": 37.51917,
+            "value": 500,
+            "angle": -79,
+            "haloWidth": 4.185
+          },
+          {
+            "lon": 130.8705825,
+            "lat": 37.5152211,
+            "value": 400,
+            "haloWidth": 4.185
+          },
+          {
+            "lon": 130.873112,
+            "lat": 37.5118362,
+            "value": 500,
+            "angle": -31,
+            "haloWidth": 4.185
+          },
+          {
+            "lon": 130.8750345,
+            "lat": 37.510305,
+            "value": 600,
+            "angle": -25,
+            "haloWidth": 4.185
+          },
+          {
+            "lon": 130.8759451,
+            "lat": 37.5090156,
+            "value": 700,
+            "angle": -29,
+            "haloWidth": 4.185
+          },
+          {
+            "lon": 130.8754392,
+            "lat": 37.5091768,
+            "value": 800,
+            "angle": -18,
+            "haloWidth": 4.185
+          },
+          {
+            "lon": 130.8769569,
+            "lat": 37.5076455,
+            "value": 900,
+            "angle": 0,
+            "haloWidth": 4.185
+          }
+        ],
+        "rings": [
+          {
+            "id": "A",
+            "lon": 130.8482623,
+            "lat": 37.5102486,
+            "rx": 20.5,
+            "ry": 36.6,
+            "angle": -5,
+            "label": {
+              "text": "A",
+              "dx": 75.8,
+              "dy": -7.7,
+              "fontSize": 25
+            }
+          },
+          {
+            "id": "B",
+            "lon": 130.8578642,
+            "lat": 37.5192828,
+            "rx": 39.7,
+            "ry": 33.6,
+            "angle": 22,
+            "label": {
+              "text": "B",
+              "dx": -0.5,
+              "dy": 71.5,
+              "fontSize": 25
+            }
+          },
+          {
+            "id": "C",
+            "lon": 130.8700159,
+            "lat": 37.5187993,
+            "rx": 53.4,
+            "ry": 85,
+            "angle": 11,
+            "label": {
+              "text": "C",
+              "dx": -75.4,
+              "dy": 102.8,
+              "fontSize": 25
+            }
+          }
+        ],
+        "captions": [
+          {
+            "x": 136.5,
+            "y": 59.5,
+            "text": "알봉",
+            "fontSize": 16.5
+          }
+        ],
+        "scaleBar": {
+          "x": 222.5,
+          "y": 302.5,
+          "metres": 1000,
+          "text": "1 km",
+          "fontSize": 17
+        }
+      },
+      {
+        "name": "양구군 · 해안분지",
+        "frame": [
+          387.5,
+          8.5,
+          364,
+          311
+        ],
+        "center": {
+          "lon": 128.1307836,
+          "lat": 38.284535
+        },
+        "span": 9393.5483871,
+        "smoothing": 1.02,
+        "sample": 2.22,
+        "strokeWidth": 0.69,
+        "fontSize": 15.4,
+        "grid": {
+          "step": 50,
+          "majorEvery": 4,
+          "tolerance": 0.19,
+          "minSpan": 1.64,
+          "majorWeight": 1.62
+        },
+        "tags": [
+          {
+            "lon": 128.087277,
+            "lat": 38.3049939,
+            "value": 1000,
+            "angle": -71,
+            "haloWidth": 4.158
+          },
+          {
+            "lon": 128.0928812,
+            "lat": 38.3012741,
+            "value": 800,
+            "angle": -61,
+            "haloWidth": 4.158
+          },
+          {
+            "lon": 128.1037947,
+            "lat": 38.2973218,
+            "value": 600,
+            "angle": -69,
+            "haloWidth": 4.158
+          },
+          {
+            "lon": 128.1795994,
+            "lat": 38.2987167,
+            "value": 600,
+            "angle": -82,
+            "haloWidth": 4.158
+          },
+          {
+            "lon": 128.1795994,
+            "lat": 38.2870924,
+            "value": 400,
+            "angle": -90,
+            "haloWidth": 4.158
+          },
+          {
+            "lon": 128.1692758,
+            "lat": 38.2652386,
+            "value": 600,
+            "angle": -43,
+            "haloWidth": 4.158
+          }
+        ],
+        "rings": [
+          {
+            "id": "D",
+            "lon": 128.0856547,
+            "lat": 38.2879526,
+            "rx": 21.3,
+            "ry": 46.6,
+            "angle": -13,
+            "label": {
+              "text": "D",
+              "dx": 64.5,
+              "dy": 0.9,
+              "fontSize": 25
+            }
+          },
+          {
+            "id": "E",
+            "lon": 128.1350605,
+            "lat": 38.2856975,
+            "rx": 74,
+            "ry": 91.8,
+            "angle": 6,
+            "label": {
+              "text": "E",
+              "dx": -79,
+              "dy": 84,
+              "fontSize": 25
+            }
+          }
+        ],
+        "captions": [
+          {
+            "x": 286.5,
+            "y": 64.5,
+            "text": "해안면",
+            "fontSize": 16.3
+          }
+        ],
+        "scaleBar": {
+          "x": 256.5,
+          "y": 302.5,
+          "metres": 2000,
+          "text": "2 km",
+          "fontSize": 17
+        }
+      }
+    ]
+  },
+  "2027-SEP-hangukji-Q12-F01": {
+    "page": {
+      "width": 767,
+      "height": 360
+    },
+    "maps": [
+      {
+        "name": "제주시 · 아부오름",
+        "frame": [
+          8.5,
+          5.5,
+          352.5,
+          349.5
+        ],
+        "center": {
+          "lon": 126.7858204,
+          "lat": 33.4515227
+        },
+        "span": 2500,
+        "smoothing": 0.53,
+        "sample": 1,
+        "strokeWidth": 0.73,
+        "fontSize": 16.5,
+        "grid": {
+          "step": 10,
+          "majorEvery": 5,
+          "tolerance": 0.15,
+          "minSpan": 1.4,
+          "majorWeight": 1.62,
+          "hatchLength": 3.05,
+          "hatchSpacing": 5.7,
+          "hollows": true
+        },
+        "tags": [
+          {
+            "lon": 126.7890432,
+            "lat": 33.4597874,
+            "value": 250,
+            "angle": 0,
+            "haloWidth": 4.455
+          },
+          {
+            "lon": 126.7895772,
+            "lat": 33.4489169,
+            "value": 250,
+            "angle": 0,
+            "haloWidth": 4.455
+          }
+        ],
+        "rings": [
+          {
+            "id": "A",
+            "lon": 126.777342,
+            "lat": 33.4486484,
+            "rx": 51.8,
+            "ry": 51,
+            "angle": 0,
+            "label": {
+              "text": "A",
+              "dx": 0.3,
+              "dy": -117.3,
+              "fontSize": 30
+            }
+          },
+          {
+            "id": "B",
+            "lon": 126.7843063,
+            "lat": 33.4524722,
+            "rx": 54.9,
+            "ry": 18.5,
+            "angle": 16,
+            "label": {
+              "text": "B",
+              "dx": -16.9,
+              "dy": -79.8,
+              "fontSize": 30
+            },
+            "port": 246
+          }
+        ],
+        "captions": [
+          {
+            "x": 130.5,
+            "y": 226.5,
+            "text": "아부오름",
+            "fontSize": 18.5
+          }
+        ],
+        "scaleBar": {
+          "x": 244.5,
+          "y": 341.5,
+          "metres": 500,
+          "text": "500 m",
+          "fontSize": 18
+        }
+      },
+      {
+        "name": "울릉도 · 성인봉과 나리분지",
+        "frame": [
+          405.5,
+          5.5,
+          352.5,
+          349.5
+        ],
+        "center": {
+          "lon": 130.8629778,
+          "lat": 37.5131604
+        },
+        "span": 3814.9350649,
+        "smoothing": 0.66,
+        "sample": 1.34,
+        "strokeWidth": 0.64,
+        "fontSize": 16,
+        "grid": {
+          "step": 20,
+          "majorEvery": 5,
+          "tolerance": 0.14,
+          "minSpan": 1.6,
+          "majorWeight": 1.5
+        },
+        "tags": [
+          {
+            "lon": 130.8743904,
+            "lat": 37.527714,
+            "value": 300,
+            "angle": 0,
+            "haloWidth": 4.32
+          },
+          {
+            "lon": 130.8807546,
+            "lat": 37.5258613,
+            "value": 600,
+            "angle": 0,
+            "haloWidth": 4.32
+          },
+          {
+            "lon": 130.872677,
+            "lat": 37.5077242,
+            "value": 800,
+            "angle": 0,
+            "haloWidth": 4.32
+          },
+          {
+            "lon": 130.8721875,
+            "lat": 37.5042138,
+            "value": 900,
+            "angle": 0,
+            "haloWidth": 4.32
+          }
+        ],
+        "rings": [
+          {
+            "id": "C",
+            "lon": 130.8491541,
+            "lat": 37.5170658,
+            "rx": 20.8,
+            "ry": 81.5,
+            "angle": 8.7,
+            "label": {
+              "text": "C",
+              "dx": 89.1,
+              "dy": 34,
+              "fontSize": 30
+            },
+            "port": 18
+          },
+          {
+            "id": "D",
+            "lon": 130.858272,
+            "lat": 37.5192208,
+            "rx": 30.1,
+            "ry": 30.1,
+            "angle": 0,
+            "label": {
+              "text": "D",
+              "dx": 98.7,
+              "dy": -25.9,
+              "fontSize": 30
+            }
+          }
+        ],
+        "summit": {
+          "lon": 130.8675367,
+          "lat": 37.497778,
+          "radius": 9,
+          "label": {
+            "text": "성인봉",
+            "dx": 0,
+            "dy": -23
+          }
+        },
+        "scaleBar": {
+          "x": 259.5,
+          "y": 341.5,
+          "metres": 500,
+          "text": "500 m",
+          "fontSize": 18
+        }
+      }
+    ]
+  }
+}

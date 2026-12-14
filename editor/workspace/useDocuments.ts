@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef, useState, type RefObject } from 'react'
 import type { EntryPoint } from '../../src/workspace/product-events'
 import { workspaceEvent, editorError } from './analytics'
+import { developSurveys } from '../../src/earth/isoline/open'
 import { assertFigureSchema } from '../../src/validate'
 import type { Document } from '../model'
 import type { Selection } from '../canvas/selection'
@@ -175,7 +176,7 @@ async function prepare(
   resume?: Draft,
   preferred?: FigureFormat,
 ) {
-  const doc = assertFigureSchema(await content),
+  const doc = developSurveys(assertFigureSchema(await content)),
     drawing = await draw(doc)
   if (reference?.keep && reference.local instanceof Blob && !reference.src)
     reference = { ...reference, src: URL.createObjectURL(reference.local) }

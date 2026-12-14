@@ -6,6 +6,7 @@ import {
   isoArea,
   splitStudyLabels,
 } from "./areas.js";
+import {mapDistance} from "./survey.js";
 import {fieldLayout, fieldLine} from "./layout.js";
 import {
   isoLine,
@@ -52,6 +53,7 @@ export function setScale(m: Field, on: boolean): FieldEdit {
     boxed: true,
     strokeWidth: fs * 0.12,
   };
+  if (m.grid?.geo) Object.assign(next.scaleBar, mapDistance(m, next.scaleBar.width, true));
   return {next, key: "isoScale"};
 }
 export function bindContourSite(m: Field, i: number, id?: string): Field {

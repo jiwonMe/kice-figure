@@ -48,6 +48,7 @@ import {PropertySource, createPropertyStore} from './properties/property-store'
 import { Stage, type StageMemory } from './canvas/Stage'
 import { Inspector } from './Inspector'
 import { Layers } from './canvas/Layers'
+import { developSurveys } from '../src/earth/isoline/open'
 import { assertFigureSchema } from '../src/validate'
 import './style.css'
 import './workspace/workspace.css'
@@ -186,6 +187,11 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     if (!state) return false
     const token = ++version.current
     try {
+      const prepared = developSurveys(doc)
+      if (prepared !== doc) {
+        doc = prepared
+        placed = undefined
+      }
       const drawing = placed ?? (doc === state.doc ? state.drawing : await (loading.current = draw(doc)))
       if (token !== version.current) return false
       if (
