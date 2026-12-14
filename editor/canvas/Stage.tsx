@@ -63,6 +63,7 @@ import { Toolbar, ZoomMenu } from './ViewTools'
 import { QuickInsert, assetKind, assetMime, draggedPiece } from '../assets/Insert'
 import type { Insert } from '../objects'
 import { alignDrag, type DragReadout } from './gizmo-alignment'
+import { useGripHint } from './GripHint'
 import { GuideLines, SelectionFrame } from './GripPrimitives'
 import {kitAt,kitCellText} from '../probability/kit-text'
 import {CanvasProperties} from './CanvasProperties'
@@ -183,6 +184,7 @@ export function Stage({
   }, [memory, zoom, pan, grid, rulers, saveView])
   const [resizeDraft, showResize] = useState<LayerBox>()
   const [measure, measureEdges] = useState(false)
+  const gripHint = useGripHint()
   const [readout, setReadout] = useState<DragReadout>()
   const [activeHandle, setActiveHandle] = useState<number>()
   const [selection, show] = useState<ReturnType<typeof gizmo>>({ boxes: [], handles: [] })
@@ -1394,7 +1396,8 @@ export function Stage({
           />
         )}
         {!preview && !typing && (
-          <svg ref={guides} className="gizmo" width={w} height={h}>
+          <svg ref={guides} className="gizmo" width={w} height={h} {...gripHint.events}>
+            {!resizeDraft && !sweep && !space && !readout && tool === 'select' && gripHint.hint}
             {tool === 'select' && !plot.active && (
               <SelectionOverlay
                 bounds={t.bounds.current}

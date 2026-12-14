@@ -85,6 +85,7 @@ export function ResizeFrame({
               aria-label={label}
               tabIndex={0}
               data-resize-selection={i}
+              data-value={sizeLabel(b.w, b.h, true)}
               className={side ? 'resize-grip frame-side' : 'resize-grip'}
               aria-description={sub + ' · Alt 중심 기준 · Ctrl/⌘ 미세 조정'}
               transform={'translate(' + x + ' ' + y + ')'}
@@ -99,7 +100,6 @@ export function ResizeFrame({
                 update(plan.apply(dragResize(plan, sx, sy, dx, dy, false, e.altKey, true)))
               }}
             >
-              <title>{label + ' · ' + sub + ' · Alt 중심 기준 · Ctrl/⌘ 미세 조정'}</title>
               <rect className="resize-target" x={-a} y={-c} width={2 * a} height={2 * c} rx={side ? 2 : 6} />
               {side ? (
                 <g transform={'rotate(' + (sx ? 0 : 90) + ')'}>

@@ -4,7 +4,6 @@
   --selection: #0d99ff;
   --alignment: #ff24bd;
   --constraint: #9747ff;
-  --hint-surface: #2c2c2c;
   --gizmo-stroke: 1px;
 }
 svg.gizmo {
@@ -48,20 +47,6 @@ svg.gizmo {
 }
 .grip-badge text {
   fill: white;
-}
-.grip-badge.hint {
-  animation: reveal-grip-tip 0.09s ease 0.34s both;
-}
-.grip-badge.hint rect {
-  fill: var(--hint-surface);
-}
-@keyframes reveal-grip-tip {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 .smart-guides {
   fill: none;
@@ -188,11 +173,6 @@ svg.gizmo {
 }
 .gizmo:has(.is-active) .diagram-grip:not(.is-active) .part-detail {
   opacity: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .grip-badge.hint {
-    animation: none;
-  }
 }
 .diagram-grip .traced-path {
   stroke-width: 1;

@@ -196,11 +196,9 @@ export function MathGizmos({
                 fill="none"
                 pointerEvents="stroke"
                 style={{ cursor: tool === 'select' ? 'move' : 'crosshair' }}
-              >
-                <title>
-                  {id} · {kindTitle(row)}
-                </title>
-              </path>
+                aria-label={id + ' · ' + kindTitle(row)}
+                aria-description="끌어서 이동 · Shift 방향 고정"
+              />
             )}
           </g>
         )
@@ -221,9 +219,9 @@ export function MathGizmos({
             stroke={on(id) ? blue : 'none'}
             strokeWidth={1 / z}
             style={{ cursor: 'text' }}
-          >
-            <title>{id} · 두 번 클릭해 편집</title>
-          </rect>
+            aria-label={id + ' 라벨'}
+            aria-description="끌어서 이동 · 두 번 클릭해 편집"
+          />
         ))}
       {tool === 'select' &&
         specialHandles(s, o, active, direct).map(({ x, y, part, id, title, link }) => {
@@ -256,8 +254,9 @@ export function MathGizmos({
                           : 'ew-resize',
                 }}
                 pointerEvents="all"
+                aria-label={title.split(' · ')[0]}
+                aria-description={title}
               >
-                <title>{title}</title>
                 <circle r={12} fill="transparent" />
                 <g className="action-knob" style={{ color: ink }}>
                   <circle r={part === 'seed' ? 6 : 8} fill="white" stroke={ink} strokeWidth={1.25} />
@@ -311,10 +310,9 @@ export function MathGizmos({
             transform={'translate(' + p.x + ' ' + p.y + ') scale(' + 1 / z + ')'}
             pointerEvents="all"
             style={{ cursor: tool !== 'select' ? 'crosshair' : drag ? 'move' : 'pointer' }}
+            aria-label={id + ' · ' + name.split(' · ')[0]}
+            aria-description={free ? 'Shift 방향 고정 · Ctrl/⌘ 맞춤 해제' : name.split(' · ').slice(1).join(' · ')}
           >
-            <title>
-              {id} · {name}
-            </title>
             <circle r={10} fill="transparent" />
             {(picked || related.has(id)) && <circle r={8} fill={ink} opacity={0.13} />}
             {drag ? (

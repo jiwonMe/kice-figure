@@ -16,6 +16,40 @@ function props(page) {
   return {bar, ctrl, change, numeric};
 }
 export default {
+  async gripHelp({page, insert, wait, shot}) {
+    const help = page.locator(".grip-hint");
+    const over = async (target, match) => {
+      await target.hover();
+      await wait(575);
+      await help.waitFor();
+      assert.match(await help.innerText(), match);
+      const rect = await help.boundingBox(),
+        viewport = page.viewportSize();
+      assert(
+        rect.x >= 0 && rect.y >= 0 && rect.x + rect.width <= viewport.width && rect.y + rect.height <= viewport.height,
+      );
+      assert.equal(await help.evaluate((e) => getComputedStyle(e).pointerEvents), "none");
+      assert.equal(await help.evaluate((e) => getComputedStyle(e).opacity), "1");
+    };
+    await insert("진자와 원호 운동");
+    const se = page.locator("[data-resize-selection='3'] .resize-target");
+    await over(se, /레이어 오른쪽 아래 크기/);
+    assert((await help.locator("kbd").count()) >= 2);
+    await shot("figma-corner-help");
+    await page.mouse.down();
+    assert.equal(await help.count(), 0);
+    await page.mouse.up();
+    await over(page.locator(".object-grips .track-grip .handle-target").first(), /\d/);
+    await shot("figma-handle-help");
+    await page.mouse.move(1, 1);
+    await help.waitFor({state: "hidden"});
+    await page.goto("http://figure.test/?math=mathTriangle");
+    await over(page.locator(".mc-direct [data-mid=A][data-part=point]"), /점 이동/);
+    await page.mouse.click(2, 2);
+    await page.locator(".mc-direct [data-mid=A][data-part=point]").click();
+    await over(page.locator(".mc-direct [data-part=labelSize]").first(), /글자 크기/);
+    await shot("figma-label-help");
+  },
   async directCorners({page, insert, last, wait, shot}) {
     await insert("진자와 원호 운동");
     const frame = page.locator(".gizmo .direct-frame");

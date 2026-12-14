@@ -106,7 +106,7 @@ export function PageHandles({ doc, z, draft }: { doc: Document; z: number; draft
   const page = doc.page!
   const { x, y, w, h } = draft ?? { x: 0, y: 0, w: page.width, h: page.height }
   const canMove = !!pageMotion(doc)
-  const hint = ' · Shift 비율 유지 · Alt 중심 기준 · Ctrl/⌘ 소수 단위'
+  const hint = 'Shift 비율 유지 · Alt 중심 기준 · Ctrl/⌘ 소수 단위'
   return (
     <g className="paper-handles" transform={'translate(' + x * z + ' ' + y * z + ')'}>
       {draft && (
@@ -130,12 +130,13 @@ export function PageHandles({ doc, z, draft }: { doc: Document; z: number; draft
             aria-label={name}
             className="paper-edge"
             data-page-edge={side}
+            aria-description={hint}
+            data-value={formatSize(w) + ' × ' + formatSize(h)}
             transform={
               'translate(' + w * z * u + ' ' + h * z * v + ')' + (corner ? scale : u === 0.5 ? '' : ' rotate(90)')
             }
             style={{ cursor: side + '-resize' }}
           >
-            <title>{name + hint}</title>
             {corner ? (
               <>
                 <rect className="handle-target" x={-7} y={-7} width={18} height={18} />

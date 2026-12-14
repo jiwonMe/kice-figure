@@ -99,8 +99,9 @@ export function MathStyleGrips({ s, v, z, id }: { s: Source; v: Output; z: numbe
               pointerEvents="all"
               style={{ cursor: icon.cursor }}
               transform={'translate(' + to.x + ' ' + to.y + ') scale(' + 1 / z + ')'}
+              aria-label={icon.title.split(' · ')[0]}
+              aria-description={icon.title}
             >
-              <title>{icon.title}</title>
               <circle r={11} fill="transparent" />
               <g className="action-knob">
                 <circle className="mc-tip" r={8} fill="white" stroke="#0d99ff" strokeWidth={1.25} />

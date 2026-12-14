@@ -35,8 +35,10 @@ export function AxisGrips({
             }
             style={{ cursor: isX ? 'ew-resize' : 'ns-resize' }}
             pointerEvents="all"
+            aria-label={['x축 시작', 'x축 끝', 'y축 시작', 'y축 끝'][i]}
+            aria-description="끌어서 범위 조절 · Shift 0.5씩"
+            data-value={value}
           >
-            <title>{['x축 시작', 'x축 끝', 'y축 시작', 'y축 끝'][i]} · 끌어서 범위 조절</title>
             <rect x={-9} y={-10} width={16} height={20} fill="transparent" />
             <g className="mc-axis-handle">
               <path
@@ -73,9 +75,9 @@ export function AxisGrips({
           width={b.width + 4 / z}
           height={b.height + 4 / z}
           strokeWidth={1 / z}
-        >
-          <title>{value} · 두 번 클릭해 수정 · 드래그해 독립 라벨로 이동</title>
-        </rect>
+          aria-label={value + ' 축 라벨'}
+          aria-description="두 번 클릭해 수정 · 드래그해 독립 라벨로 이동"
+        />
       ))}
     </g>
   )

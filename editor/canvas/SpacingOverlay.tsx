@@ -44,6 +44,8 @@ export function SpacingOverlay({
             tabIndex={0}
             role="slider"
             data-gap={i}
+            aria-description="드래그해 간격 조절 · Shift 10씩 · Ctrl/⌘ 미세 조정"
+            data-value={formatSize(pitch)}
             aria-valuenow={pitch}
             aria-valuemin={0}
             aria-valuemax={2000}

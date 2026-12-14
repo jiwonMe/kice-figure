@@ -1,5 +1,6 @@
 import { useRef, useEffect, useState, useMemo, type PointerEvent as Pointer, type MouseEvent } from 'react'
 import { type Vec, type MathDiagramMark as Sheet, type Frame } from '../../src/math/types'
+import { useGripHint } from '../canvas/GripHint'
 import { AxisGrips } from './MathAxes'
 import { axesInfo, editAxisLabel, stretchAxis, type Endpoint } from '../../src/math/axes'
 import { labelPt, lineWidth, pointSize } from '../../src/math/dials'
@@ -86,6 +87,7 @@ export function MathPaper(props: Props) {
       window.removeEventListener('blur', reset)
     }
   }, [direct])
+  const gripHint = useGripHint()
   const [hover, aim] = useState<string>()
   const [cursor, point] = useState<Vec>()
   const [readout, measure] = useState('')
@@ -102,6 +104,7 @@ export function MathPaper(props: Props) {
   const skip = disabled || pending || !!renaming
   const queue = useRef<{ busy: boolean; next?: string }>({ busy: false }).current
   function stop() {
+    gripHint.clear()
     action.current = undefined
     version.current++
     queue.next = undefined
@@ -395,6 +398,7 @@ export function MathPaper(props: Props) {
       data-wait={skip || undefined}
     >
       <svg
+        {...gripHint.events}
         className="mc-surface"
         aria-label={direct ? '도판 수학 손잡이' : '수학 작도판'}
         viewBox={'0 0 ' + scene.width + ' ' + scene.height}
@@ -456,6 +460,7 @@ export function MathPaper(props: Props) {
         {box && <rect {...box} fill="#0d99ff18" stroke="#0d99ff" strokeWidth={1 / z} pointerEvents="none" />}
         <Sketch tool={tool} hits={hits} cursor={cursor} output={output} z={z} />
       </svg>
+      {!skip && !cursor && tool === 'select' && gripHint.hint}
       {cursor && c && (
         <small
           className={'mc-coord' + (invalid ? ' mc-invalid' : '')}

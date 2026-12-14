@@ -80,7 +80,7 @@ export function Badge({
   x: number
   y: number
   text: string
-  kind?: 'measurement' | 'hint' | 'readout'
+  kind?: 'measurement' | 'readout'
   limit?: number
 }) {
   const width = badgeWidth(text)

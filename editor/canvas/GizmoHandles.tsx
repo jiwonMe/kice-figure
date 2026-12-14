@@ -55,7 +55,8 @@ import {SpectrumGrip} from '../chemistry/SpectrumGrip'
 import {EnergyGrip} from '../chemistry/EnergyGrip'
 import {FieldGrip} from '../physics/electricity/FieldGrip'
 import {useState,type KeyboardEvent} from 'react'
-import { Badge, TrackGrip, NodeGrip, RotationGrip, formatSize } from './GripPrimitives'
+import { GripHint } from './GripHint'
+import { Badge, badgeWidth, TrackGrip, NodeGrip, RotationGrip, formatSize } from './GripPrimitives'
 import type { DragReadout } from './gizmo-alignment'
 import type { Handle } from './gizmo'
 import type { GizmoShape } from './gizmo-shapes'
@@ -1245,6 +1246,7 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
   }
   const tip=active!==undefined?handles[active]:hover?handles[hover.index]:undefined
   const showHint=active===undefined&&hover&&tip?.label===hover.label&&tip.visual
+  const live=tip?.visual&&readout&&active!==undefined ? readout.link?.text??valueOf(tip.visual,tip) : undefined
   const multi=parts.length>1
   const selectedParts=new Set(parts.map(q=>q.focus))
   const chosen=multi?new Set(resolveParts(handles,parts)):undefined
@@ -1281,21 +1283,22 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
     return <g key={i} {...transform} data-handle={i} data-gizmo={visual.kind} data-note={visual.kind==='annotation'&&visual.note?'true':undefined}
        className={'diagram-grip'+(chosen?.has(handle)?' multi-chosen':'')+(selected?' is-selected':'')+(active===i?' is-active':'')}
        onPointerEnter={e=>{
-         if(e.buttons)return
+         if(e.buttons||e.pointerType==='touch')return
          const b=e.currentTarget.ownerSVGElement!.getBoundingClientRect()
          const x=e.clientX-b.left,y=e.clientY-b.top
          const index=comboPointAt(handles,i,focusPart,z,x,y)
-         hoverAt({index,x,y,label:handles[index].label})
+         hoverAt({index,x:e.clientX,y:e.clientY,label:handles[index].label})
        }}
        onPointerMove={visual.kind==='comboNode'?e=>{
-         if(e.buttons)return
+         if(e.buttons||e.pointerType==='touch')return
          const b=e.currentTarget.ownerSVGElement!.getBoundingClientRect()
          const x=e.clientX-b.left,y=e.clientY-b.top,index=comboPointAt(handles,i,focusPart,z,x,y)
-         if(index!==hover?.index)hoverAt({index,x,y,label:handles[index].label})
+         if(index!==hover?.index)hoverAt({index,x:e.clientX,y:e.clientY,label:handles[index].label})
        }:undefined}
        onPointerLeave={()=>hoverAt(undefined)}
        onFocus={e=>{if(e.currentTarget.matches(':focus-visible')){
-         hoverAt({index:i,x:x*z,y:y*z,label})
+         const r=e.currentTarget.getBoundingClientRect()
+         hoverAt({index:i,x:r.left+r.width/2,y:r.top+r.height/2,label})
          if(focus&&!multi&&focus!==focusPart)select(focus)
        }}}
        onBlur={()=>hoverAt(undefined)}
@@ -1305,9 +1308,9 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
     </g>
   })}
   {tip&&readout?.link&&<LinkTrace link={readout.link} x={tip.x} y={tip.y} z={z}/>}
-  {tip?.visual&&readout&&active!==undefined&&<Badge kind="readout" x={readout.x+48} y={readout.y+27} limit={width}
-    text={readout.link?.text??valueOf(tip.visual,tip)}/>}
-  {showHint&&<Badge key={hover.index} kind="hint" x={hover.x} y={hover.y-31} limit={width}
-    text={hint(showHint,tip.label.length>40?tip.label.slice(0,38)+'…':tip.label,tip.focus).replaceAll('\n',' ')}/>}
+  {live&&readout&&<Badge kind="readout" x={readout.x+(readout.x+badgeWidth(live)+14<width ? 1 : -1)*(14+badgeWidth(live)/2)}
+    y={readout.y+25} limit={width} text={live}/>}
+  {showHint&&<GripHint key={hover.index} x={hover.x} y={hover.y} name={tip.label}
+    details={hint(showHint,tip.label,tip.focus)} value={valueOf(showHint,tip)}/>}
   </>
 }
