@@ -5,6 +5,7 @@ import { Numeric, Section } from '../properties/PropertyControls'
 import { OffsetFields } from '../properties/OffsetFields'
 import { PatternFields } from '../drawing/PatternFields'
 import { comboBreak, keepComboBreak } from '../../src/charts/combo-break'
+import { CategoryFields } from './CategoryFields'
 import { AxisBreakFields } from './AxisBreakFields'
 import { SeriesLegendFields } from './SeriesLegendFields'
 import { Spreadsheet } from './Spreadsheet'
@@ -48,6 +49,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
   const options: [string, string][] = [
     ['chart', '그래프 전체'],
     ['left', '왼쪽 축'],
+    ['categories', '가로축·묶음'],
   ]
   if (m.right) options.push(['right', '오른쪽 축'])
   if (m.cut) options.push(['cut', '축 생략선'])
@@ -147,11 +149,35 @@ export function ComboControls(props: ScienceProps<Chart>) {
         {s.kind === 'line' && (
           <>
             {choose([...p, 'interpolation'], '연결', { linear: '직선', smooth: '곡선', step: '계단' })}
-            <Toggle
-              label="점선"
-              checked={!!s.dash?.length}
-              onChange={(v) => (v ? set([...p, 'dash'], [5, 3]) : clear([...p, 'dash']))}
+            <Pick
+              label="선 종류"
+              value={
+                !s.dash?.length ? 'solid' : s.dash.length >= 4 ? 'chain' : s.dash[0] <= s.dash[1] ? 'dots' : 'dash'
+              }
+              options={[
+                ['solid', '실선'],
+                ['dash', '파선'],
+                ['dots', '점선'],
+                ['chain', '일점쇄선'],
+              ]}
+              change={(v) => {
+                if (v === 'solid') return clear([...p, 'dash'])
+                const w = Math.max(0.5, style.strokeWidth)
+                const ratio = v === 'chain' ? [7, 2, 1, 2] : v === 'dots' ? [1, 1.2] : [4, 2]
+                set(
+                  [...p, 'dash'],
+                  ratio.map((n) => Number((n * w).toFixed(2))),
+                )
+              }}
             />
+            {!!s.dash?.length && (
+              <>
+                {num([...p, 'dash', 0], '선 길이', 4, 0.05, 300, 0.1)}
+                {s.dash.length > 1 && num([...p, 'dash', 1], '빈 간격', 2, 0.05, 300, 0.1)}
+                {s.dash.length > 2 && num([...p, 'dash', 2], '짧은 선 길이', 1, 0.05, 300, 0.1)}
+                {s.dash.length > 3 && num([...p, 'dash', 3], '다음 간격', 2, 0.05, 300, 0.1)}
+              </>
+            )}
           </>
         )}
         {s.kind !== 'bar' && (
@@ -215,6 +241,7 @@ export function ComboControls(props: ScienceProps<Chart>) {
           </button>
         </div>
         <div className="science-row">
+          <button onClick={() => selectPart('categories')}>가로축·묶음</button>
           <button
             onClick={() => selectPart('cut', m.cut ? undefined : { ...m, cut: comboBreak(m) })}
             title="자료가 없는 구간을 찾아 축을 줄입니다"
@@ -356,17 +383,19 @@ export function ComboControls(props: ScienceProps<Chart>) {
           {remove('범주', m.categories.length === 1)}
         </>
       )}
-      {kind === 'chart'
-        ? layout()
-        : kind === 'left' || kind === 'right'
-          ? axisFields(kind)
-          : kind === 'legend'
-            ? legend()
-            : kind === 'cut'
-              ? cutFields()
-              : kind === 'group'
-                ? null
-                : seriesFields()}
+      {kind === 'chart' ? (
+        layout()
+      ) : kind === 'categories' ? (
+        <CategoryFields {...props} layout={l} />
+      ) : kind === 'left' || kind === 'right' ? (
+        axisFields(kind)
+      ) : kind === 'legend' ? (
+        legend()
+      ) : kind === 'cut' ? (
+        cutFields()
+      ) : kind === 'group' ? null : (
+        seriesFields()
+      )}
       <div className="science-row">
         <button
           onClick={() => {

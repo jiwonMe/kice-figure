@@ -1,3 +1,4 @@
+import {categoryLayout} from "./category-axis.js";
 import type {ComboChartMark as Chart, ComboAxis, ComboSeries, ComboSide} from "./combo-types.js";
 import {AxisBreakError, cutBand, type AxisCut} from "./axis-break.js";
 import {numericScale} from "./numeric-axis.js";
@@ -36,12 +37,11 @@ export type ComboSample = DiagramPoint & {
 /** One slot per category. Bars stacked on opposite scales never share a sum. */
 export function comboLayout(m: Chart) {
   const {width, height, categories, series, fontSize: fs = 17, strokeWidth: sw = 1} = m;
-  const n = categories.length,
-    inset = m.inset ?? 0.5;
+  const n = categories.length;
   if (!n || !series.length || n * series.length > 65536)
     throw Error("범주와 계열을 넣고 전체 자료를 65,536칸 이내로 맞추세요.");
-  const step = width / (n === 1 ? 1 : n - 1 + 2 * inset);
-  const center = (k: number) => (n === 1 ? width / 2 : step * (k + inset));
+  const horizontal = categoryLayout(m);
+  const {step, center} = horizontal;
   const {cut} = m;
   if (cut && !!m.right !== !!cut.right)
     throw new AxisBreakError("오른쪽 축이 있을 때만 그 축의 생략 구간도 함께 지정하세요.");
@@ -108,7 +108,10 @@ export function comboLayout(m: Chart) {
   const titles = {
     left: {x: -fs * 0.82, y: -height - fs * 1.35},
     right: {x: width + fs * 0.82, y: -height - fs * 1.35},
-    title: {x: width / 2, y: -height - fs * 1.55},
+    title: {
+      x: width / 2,
+      y: -height - fs * 1.55 - (horizontal.headers.length ? horizontal.groupGap + horizontal.groupSize : 0),
+    },
     categoryTitle: {x: width + fs * 0.9, y: categoryY},
   };
   return {
@@ -121,8 +124,7 @@ export function comboLayout(m: Chart) {
     sw,
     bar,
     gap,
-    step,
-    center,
+    ...horizontal,
     keys,
     categorySize,
     leading,
@@ -131,11 +133,11 @@ export function comboLayout(m: Chart) {
   };
 }
 
-/** Hermite interpolation with sign-limited slopes for evenly spaced categories.
+/** Hermite interpolation with sign-limited slopes in the actual x units.
  * A monthly maximum stays at its measured value. Nulls split the curve. */
 export function comboCurve(samples: (DiagramPoint | undefined)[], method: ComboSeries["interpolation"]) {
   let path = "";
-  const slope = (i: number) => {
+  const slope = (i: number, dx: number) => {
     const p = samples[i - 1],
       q = samples[i]!,
       r = samples[i + 1];
@@ -143,7 +145,12 @@ export function comboCurve(samples: (DiagramPoint | undefined)[], method: ComboS
     if (!r) return q.y - p.y;
     const a = q.y - p.y,
       b = r.y - q.y;
-    return a * b <= 0 ? 0 : (2 * a * b) / (a + b);
+    if (a * b <= 0) return 0;
+    const left = q.x - p.x,
+      right = r.x - q.x;
+    if (Math.abs(left - right) < 1e-8) return (2 * a * b) / (a + b);
+    // The weighted harmonic mean limits both adjoining segments on irregular time axes.
+    return (dx * 3 * (left + right)) / (((2 * right + left) * left) / a + ((2 * left + right) * right) / b);
   };
   for (const [i, p] of samples.entries()) {
     if (!p) continue;
@@ -155,7 +162,7 @@ export function comboCurve(samples: (DiagramPoint | undefined)[], method: ComboS
     if (method === "step") path += "H" + p.x + "V" + p.y;
     else if (method === "smooth") {
       const u = (p.x - a.x) / 3;
-      path += "C" + [a.x + u, a.y + slope(i - 1) / 3, p.x - u, p.y - slope(i) / 3, p.x, p.y];
+      path += "C" + [a.x + u, a.y + slope(i - 1, p.x - a.x) / 3, p.x - u, p.y - slope(i, p.x - a.x) / 3, p.x, p.y];
     } else path += "L" + [p.x, p.y];
   }
   return path;

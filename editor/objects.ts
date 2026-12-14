@@ -2,7 +2,7 @@ import {makeRadar} from '../src/charts/radar-edit'
 import {makeExamDialogue} from '../src/diagrams/exam-dialogue-edit'
 import {makeBubble} from '../src/charts/bubble-edit'
 import {makeExamPaper} from '../src/diagrams/exam-paper-edit'
-import {makeClimate,makeDemographic,makeComposition} from '../src/charts/combo-presets'
+import {makeAnnual,makeGrouped,makeClimate,makeDemographic,makeComposition} from '../src/charts/combo-presets'
 import {makeCombo} from '../src/charts/combo-edit'
 import {makeExamCard} from '../src/diagrams/card-layout'
 import {makeMapLegend} from '../src/maps/map-key'
@@ -48,6 +48,8 @@ export type ObjectKind =
   | 'koreaMap'
   | 'table'
   | 'crossTable'
+  | 'annualChart'
+  | 'groupedChart'
   | 'climateChart'
   | 'demographicChart'
   | 'compositionChart'
@@ -400,6 +402,8 @@ export function createObject(
       return makeTrajectory(cx,cy,unit)
     case 'strata':
       return makeStrata(cx,cy,unit)
+    case 'annualChart': return makeAnnual(cx,cy,unit)
+    case 'groupedChart': return makeGrouped(cx,cy,unit)
     case 'climateChart': return makeClimate(cx,cy,unit)
     case 'compositionChart': return makeComposition(cx,cy,unit)
     case 'demographicChart': return makeDemographic(cx,cy,unit)

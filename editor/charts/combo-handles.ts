@@ -167,6 +167,23 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
       ],
     })
   }
+  for (const q of l.headers) {
+    if (!q.text) continue
+    labels.push({
+      x: q.x,
+      y: q.y - l.groupSize * 0.85,
+      label: q.text + ' 묶음 제목 간격',
+      focus: 'categories',
+      cursor: 'ns-resize',
+      visual: { kind: 'comboHeading', width: q.right - q.left },
+      drag: (_dx, dy, shift) => [
+        [
+          [...base, 'categoryAxis', 'groups', 'gap'],
+          shift ? round(fs * 0.45) : Math.max(0, round(l.groupGap - dy)),
+        ],
+      ],
+    })
+  }
   if (l.keys) labels.push(seriesLegendHandle(l.keys, base, '복합 그래프 범례'))
   corners.push({
     x: width,

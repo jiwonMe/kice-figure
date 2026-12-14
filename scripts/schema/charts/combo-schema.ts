@@ -16,6 +16,27 @@ import {
 } from "../diagram-schema.js";
 const zero = {...number, minimum: 0};
 const dash = {...list(zero), maxItems: 16};
+const categoryAxis = object(
+  {
+    spacing: {enum: ["even", "numeric"]},
+    every: {type: "integer", minimum: 1},
+    grid: {enum: ["center", "between"]},
+    gridDash: dash,
+    gridWidth: zero,
+    groups: object(
+      {
+        span: {type: "integer", minimum: 1},
+        spread: {...positive, maximum: 1},
+        labels: list({type: "string"}),
+        gap: zero,
+        fontSize: positive,
+        divider: flag,
+      },
+      ["span", "labels"],
+    ),
+  },
+  [],
+);
 const series = object(
   {
     name: id,
@@ -57,6 +78,7 @@ export const comboChart = {
       gridDash: dash,
       gridWidth: zero,
       categoryTicks: {enum: ["center", "between"]},
+      categoryAxis,
       categoryGap: number,
       categorySize: positive,
       categoryLeading: positive,
@@ -69,5 +91,5 @@ export const comboChart = {
     [...base, "width", "height", "left", "series", "categories"],
   ),
   description:
-    "공통 범주를 따라 막대·선·점을 표시한다. 각 계열의 values 개수를 categories와 맞추고, 오른쪽 축에 놓는 계열에는 axis를 right로 지정하고 right.max를 제공한다. 결측은 null이다. 축 생략선 cut의 low,high는 왼쪽 축에서 비는 구간이고 at은 아래부터의 비율(0~1 사이), cut.right는 오른쪽 축의 low,high다. 값을 가릴 수 없다.",
+    "공통 범주를 따라 막대·선·점을 표시한다. 각 계열의 values 개수를 categories와 맞추고, 오른쪽 축에 놓는 계열에는 axis를 right로 지정하고 right.max를 제공한다. 결측은 null이다. 연도는 categories에 숫자 문자열로 넣고 categoryAxis.spacing을 numeric으로 정하면 연도차에 비례한다. categoryAxis.every는 표시할 간격, grid는 center 또는 between이다. 여러 범주를 묶을 때 categoryAxis.groups에 span과 labels를 넣는다. 축 생략선 cut의 low,high는 왼쪽 축에서 비는 구간이고 at은 아래부터의 비율(0~1 사이), cut.right는 오른쪽 축의 low,high다. 값을 가릴 수 없다.",
 };

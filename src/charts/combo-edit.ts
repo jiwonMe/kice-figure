@@ -1,3 +1,4 @@
+import {groupCategories, nextCategory} from "./category-axis.js";
 import {keepComboBreak} from "./combo-break.js";
 import {niceStep} from "./numeric-axis.js";
 import {readChartNumber as read, readSeriesTable} from "./chart-cells.js";
@@ -15,6 +16,7 @@ export function comboPart(m: Chart, key: string) {
   if (
     (kind === "cut" && m.cut) ||
     kind === "chart" ||
+    kind === "categories" ||
     kind === "left" ||
     (kind === "right" && m.right) ||
     (kind === "legend" && m.legend)
@@ -34,10 +36,12 @@ export function removeComboPart(m: Chart, key: string): Chart {
     next.categories.splice(i, 1);
     for (const s of next.series) s.values.splice(i, 1);
   } else if (kind === "series" && m.series.length > 1) next.series.splice(j, 1);
+  else if (kind === "categories") delete next.categoryAxis;
   else if (kind === "legend") delete next.legend;
   else if (kind === "cut") delete next.cut;
   else return m;
-  return keepComboBreak(next);
+  const groups = next.categoryAxis?.groups;
+  return keepComboBreak(groups && kind === "group" ? groupCategories(next, groups.span) : next);
 }
 
 function domain(m: Chart, side: ComboSide, fit: boolean): ComboAxis | undefined {
@@ -69,6 +73,9 @@ function domain(m: Chart, side: ComboSide, fit: boolean): ComboAxis | undefined 
 }
 
 export function fitCombo(m: Chart, fit = false): Chart {
+  const groups = m.categoryAxis?.groups;
+  if (groups && groups.labels.length !== Math.ceil(m.categories.length / groups.span))
+    m = groupCategories(m, groups.span);
   const next = {...m, left: domain(m, "left", fit) ?? m.left};
   const right = domain(m, "right", fit);
   if (right) next.right = right;
@@ -170,7 +177,7 @@ export function comboSheet(m: Chart, path: Path): Sheet {
   const sheet: Sheet = {
     headers: ["범주", ...m.series.map((s) => s.name)],
     rows: m.categories.map((v, i) => [{value: v}, ...m.series.map((s) => ({value: s.values[i]}))]),
-    append: () => sheet.write({row: m.categories.length, col: 0}, [[String(m.categories.length + 1)]]),
+    append: () => sheet.write({row: m.categories.length, col: 0}, [[nextCategory(m)]]),
     removeRow: (i) => write(removeComboPart(m, "group:" + i)),
     resizeColumns: (j) =>
       write(j === undefined ? addComboSeries(m) : j > 0 ? removeComboPart(m, "series:" + (j - 1)) : m),
@@ -180,7 +187,7 @@ export function comboSheet(m: Chart, path: Path): Sheet {
       limit(n, count);
       const next = structuredClone(m);
       while (next.categories.length < n) {
-        next.categories.push(String(next.categories.length + 1));
+        next.categories.push(col === 0 ? String(next.categories.length + 1) : nextCategory(next));
         for (const s of next.series) s.values.push(null);
       }
       while (next.series.length < count)
@@ -200,7 +207,13 @@ export function comboSheet(m: Chart, path: Path): Sheet {
 
 export function readComboTable(m: Chart, raw: string, transpose = false) {
   const {categories, data} = readSeriesTable(m.series, raw, limit, transpose);
-  const series = data.map(({old, name, values}) => ({...old, kind: old?.kind ?? "line", name, values}));
+  const series = data.map(({old, name, values}) => ({
+    ...old,
+    kind: old?.kind ?? "line",
+    name,
+    values,
+    ...(old?.label?.text && old.label.text === old.name && {label: {...old.label, text: name}}),
+  }));
   const next = {...m, categories, series};
   if (next.categories.length !== m.categories.length) {
     delete next.barWidth;

@@ -1,6 +1,24 @@
 import type { ColumnShape } from '../canvas/gizmo-shapes'
 import { TrackGrip } from '../canvas/GripPrimitives'
 export function ColumnGrip({ shape: s, z }: { shape: ColumnShape; z: number }) {
+  if (s.kind === 'comboHeading') {
+    const w = Math.max(6, s.width * z * 0.5 - 5)
+    return (
+      <g>
+        <path d={'M' + -w + ' 5V0H' + w + 'V5'} className="part-line" pointerEvents="none" />
+        <rect className="handle-target" width={2 * w} height={15} x={-w} y={-8} />
+        <rect
+          className="control-surface"
+          x={-Math.min(w, 11)}
+          y={-3}
+          width={2 * Math.min(w, 11)}
+          height={6}
+          rx={3}
+        />
+        <path d="M-3 -6L0 -9 3 -6" className="part-line part-detail" />
+      </g>
+    )
+  }
   if (s.kind === 'comboNode') {
     const r = Math.max(s.dense ? 3 : 4, Math.min(8, s.radius * z + 1.3))
     return (

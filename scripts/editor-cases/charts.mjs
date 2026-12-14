@@ -197,6 +197,73 @@ export default {
     await wait(260);
     assert.deepEqual(await get(),initial);
   },
+  async annualChart({page, insert, wait, shot, get, pick}) {
+    await insert("연도별 추이");
+    const tools = page.locator(".column-ink");
+    const button = (name) => page.getByRole("button", {name, exact: true}).first();
+    const m = await get();
+    const labels = page.locator(".drawing text[data-label-index]");
+    assert.equal(m.categoryAxis.spacing, "numeric");
+    assert.equal(await labels.filter({hasText: /^2020$/}).count(), 0);
+    await labels
+      .filter({hasText: /^2023$/})
+      .first()
+      .waitFor();
+    await shot("annual-chart");
+    await pick("편집 대상", "series:0");
+    await pick("선 종류", "chain");
+    assert.equal((await get()).series[0].dash.length,4);
+    await pick("편집 대상","chart");
+    await button("가로축·묶음").click();
+    await button("같은 간격").click();
+    await wait();
+    assert.equal((await get()).categoryAxis.spacing, "even");
+    await button("연도·수치 간격").click();
+    await wait();
+    await button("전체 보기").click();
+    await tools.getByRole("button", {name: "표 붙여넣기", exact: true}).click();
+    const paste = page.getByRole("textbox", {name: "복합 그래프 표 붙여넣기"});
+    await paste.fill("연도\t가구\t인구\n1980\t25\t40\n2000\t100\t100\n2023\t146\t138");
+    await paste.press("Control+Enter");
+    await wait(360);
+    const x = await get();
+    assert.deepEqual(x.categories, ["1980", "2000", "2023"]);
+    assert.equal(x.series[0].label.text,"가구");
+    const d = await page.locator(".drawing>svg").boundingBox();
+    const z = d.width / 660;
+    await pick("편집 계열", "0");
+    await tools.getByRole("button", {name: "값 찍기", exact: true}).click();
+    await page.keyboard.down("Alt");
+    await page.mouse.click(d.x + (x.x + x.width * 0.738) * z, d.y + (x.y - x.height * 0.33) * z);
+    await page.keyboard.up("Alt");
+    await page.keyboard.press("Escape");
+    await wait(250);
+    assert.deepEqual((await get()).series[0].values, [25, 100, null]);
+  },
+  async groupedChart({page, insert, wait, get, drag, h, shot}) {
+    await insert("묶음 누적 막대");
+    const initial = await get();
+    assert.equal(initial.categoryAxis.groups.span, 2);
+    await drag(h("(가) 묶음 제목 간격"), 0, -16);
+    const q = await get();
+    assert(q.categoryAxis.groups.gap > initial.categoryAxis.groups.gap);
+    assert.deepEqual(q.series, initial.series);
+    const box = await page.locator(".drawing text[data-label-index]").filter({hasText: "(나)"}).first().boundingBox();
+    await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2);
+    const edit = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    await edit.fill("충청");
+    await edit.press("Enter");
+    await wait(300);
+    assert.deepEqual((await get()).categoryAxis.groups.labels, ["(가)", "충청", "(다)"]);
+    await page.getByRole("button", {name: "가로축·묶음", exact: true}).click();
+    await shot("grouped-chart");
+    await page.getByRole("button", {name: "묶음 해제", exact: true}).click();
+    await wait();
+    assert.equal((await get()).categoryAxis.groups, undefined);
+    await page.keyboard.press("Control+z");
+    await wait(300);
+    assert.equal((await get()).categoryAxis.groups.labels[1], "충청");
+  },
   async comboBreak({page, wait, shot, h, get, drag, insert}) {
     await insert("기후 그래프");
     const before = await get();

@@ -28,7 +28,7 @@ export function readSeriesTable<T extends {name: string}>(
   const cols = input[0].length - 1;
   const header =
     input.length > 1 &&
-    (/^(항목|범주|지표|축|구분|변수|지역|지점|계열)$/u.test(input[0][0].trim()) ||
+    (/^(항목|범주|지표|축|구분|변수|지역|지점|계열|연도|년도|시기|연월|월|날짜|년|year)$/u.test(input[0][0].trim()) ||
       input[0].slice(1).every((item) => {
         try {
           read(item, 0, 0);

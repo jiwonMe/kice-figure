@@ -240,6 +240,8 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   ],
   strata: ['지층 단면과 주상도', Layers3, '지질 경계 퇴적암 부정합 화강암 암편 지구과학 암석 층서 strata'],
   comboChart: ['복합 그래프', ChartNoAxesCombined, '이중축 혼합 차트 선 막대 점 두 축 복합 그래프 comboChart'],
+  annualChart: ['연도별 추이', ChartLine, '시계열 연도 간격 시간 변화 선그래프 가구 수 인구 지수 꺾은선 annualChart'],
+  groupedChart: ['묶음 누적 막대', ChartColumn, '지역별 남녀 성별 묶음 구분선 누적막대 비교 그래프 groupedChart'],
   climateChart: ['기후 그래프', ChartNoAxesCombined, '기온 강수량 월별 기후 그래프 이중축 기온과 강수량 climateChart'],
   compositionChart: ['누적 막대와 점', ChartNoAxesCombined, '구성비 연령층별 인구 비율 구성 비중 누적 막대와 점 아파트 비율 백분율 compositionChart'],
   demographicChart: ['인구와 성비', ChartNoAxesCombined, '연령별 연령대 인구와 성비 인구 구조 고령화 demographicChart'],

@@ -1,5 +1,57 @@
 import type {ComboChartMark as Chart} from "./combo-types.js";
 
+export function makeAnnual(cx: number, cy: number, k = 1): Chart {
+  return {
+    type: "comboChart",
+    x: cx - 144 * k,
+    y: cy + 80 * k,
+    width: 274 * k,
+    height: 185 * k,
+    fontSize: 15 * k,
+    strokeWidth: k,
+    categories: ["1990", "1995", "2000", "2005", "2010", "2015", "2020", "2023"],
+    categoryAxis: {spacing: "numeric", every: 2, grid: "center"},
+    inset: 0,
+    grid: "left",
+    categoryTicks: "center",
+    categoryTitle: {text: "(년)", dx: 24 * k},
+    left: {max: 200, step: 50},
+    series: [
+      {name: "(가)", kind: "line", values: [42, 73, 100, 140, 158, 175, 185, 190], label: {text: "(가)", dx: 18 * k}},
+      {
+        name: "(나)",
+        kind: "line",
+        values: [130, 117, 100, 89, 85, 71, 68, 62],
+        dash: [5 * k, 2 * k],
+        label: {text: "(나)", dx: 18 * k},
+      },
+    ],
+  };
+}
+export function makeGrouped(cx: number, cy: number, k = 1): Chart {
+  return {
+    type: "comboChart",
+    x: cx - 148 * k,
+    y: cy + 58 * k,
+    width: 296 * k,
+    height: 162 * k,
+    fontSize: 15 * k,
+    strokeWidth: k,
+    categories: ["남", "여", "남", "여", "남", "여"],
+    categoryAxis: {groups: {span: 2, spread: 0.76, labels: ["(가)", "(나)", "(다)"], gap: 9 * k}},
+    left: {max: 100, step: 20, title: {text: "(%)", dx: -5 * k}},
+    stacked: true,
+    grid: "left",
+    barWidth: 24 * k,
+    series: [
+      {name: "A", kind: "bar", values: [30, 26, 16, 15, 45, 31], fill: "#777777"},
+      {name: "B", kind: "bar", values: [15, 19, 24, 36, 6, 12], fill: "#cfcfcf"},
+      {name: "C", kind: "bar", values: [20, 7, 18, 11, 32, 24], fill: "#ffffff"},
+    ],
+    legend: {x: 53 * k, y: 39 * k, width: 190 * k, columns: 3, swatchWidth: 17 * k, padding: 5 * k},
+  };
+}
+
 export function makeCombo(cx: number, cy: number, k = 1): Chart {
   return {
     type: "comboChart",

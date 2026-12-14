@@ -1,0 +1,231 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 750, "height": 407},
+  "description": "2024-CSAT-hangukji-Q14-F01 · 네 지역의 시기별 사업체 종사자 수와 위치 · 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "시기별 사업체 종사자 수 비교",
+      "x": 51.44,
+      "y": 329.63,
+      "width": 286.11,
+      "height": 290.08,
+      "fontSize": 20.68,
+      "strokeWidth": 0.92,
+      "categories": ["1981", "1991", "2001", "2011", "2021"],
+      "series": [
+        {
+          "name": "(가)",
+          "kind": "line",
+          "values": [36, 80.7, 123.8, 232.8, 353.2],
+          "stroke": "#050505",
+          "strokeWidth": 1.92,
+          "marker": "square",
+          "radius": 3.51,
+          "fill": "#ffffff",
+          "label": {"text": "(가)", "fontSize": 24.72, "dx": 29.73, "dy": -2.21}
+        },
+        {
+          "name": "(나)",
+          "kind": "line",
+          "values": [112.7, 188.8, 177.2, 197.1, 219.6],
+          "stroke": "#050505",
+          "strokeWidth": 1.89,
+          "marker": "circle",
+          "radius": 3.51,
+          "fill": "#000000",
+          "label": {"text": "(나)", "fontSize": 24.72, "dx": 29.73, "dy": -4.55}
+        },
+        {
+          "name": "(다)",
+          "kind": "line",
+          "values": [17.2, 43.4, 81.5, 151.4, 189.9],
+          "stroke": "#050505",
+          "strokeWidth": 1.83,
+          "marker": "square",
+          "radius": 3.51,
+          "fill": "#000000",
+          "label": {"text": "(다)", "fontSize": 24.72, "dx": 29.73, "dy": -0.53}
+        },
+        {
+          "name": "(라)",
+          "kind": "line",
+          "values": [8.3, 6.2, 14.27, 34.48, 58.22],
+          "stroke": "#050505",
+          "strokeWidth": 1.89,
+          "marker": "circle",
+          "radius": 3.51,
+          "fill": "#ffffff",
+          "label": {"text": "(라)", "fontSize": 24.72, "dx": 29.73, "dy": -0.68}
+        }
+      ],
+      "left": {
+        "max": 400,
+        "step": 100,
+        "labelGap": 4.73,
+        "tickLength": 6.38,
+        "minLabelInset": 3.02,
+        "title": {"text": "(천 명)", "dx": 2.42, "dy": 6.97, "fontSize": 19.91}
+      },
+      "categoryAxis": {"spacing": "numeric"},
+      "categoryTicks": "center",
+      "categoryGap": 4.11,
+      "inset": 0,
+      "grid": "left",
+      "gridDash": [4.03, 2.07],
+      "gridWidth": 0.94,
+      "categoryTitle": {"text": "(년)", "dx": 15.64, "dy": 0.29, "fontSize": 19.09}
+    },
+    {
+      "type": "koreaMap",
+      "name": "수도권과 충청·영남의 네 지역",
+      "x": 398,
+      "y": 17,
+      "width": 349,
+      "height": 386,
+      "level": "city",
+      "view": {"east": 1035704.64, "north": 1885145.68, "km": 336.25675, "rotation": 0.1323},
+      "strokeWidth": 0.6,
+      "stroke": "#333333",
+      "fontSize": 24,
+      "regions": [
+        {
+          "id": "41590",
+          "fill": "#4b4b4b",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 1.94,
+          "leaderHub": {"x": 118.2, "y": 153.63}
+        },
+        {
+          "id": "41220",
+          "fill": "#4b4b4b",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 1.94,
+          "leaderHub": {"x": 118.2, "y": 153.63}
+        },
+        {
+          "id": "44200",
+          "fill": "#cacaca",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 1.94,
+          "leaderHub": {"x": 99.25, "y": 255.46}
+        },
+        {
+          "id": "44130",
+          "fill": "#cacaca",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 1.94,
+          "leaderHub": {"x": 99.25, "y": 255.46}
+        },
+        {
+          "id": "44210",
+          "fill": "#7e7e7e",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 1.94,
+          "leaderHub": {"x": 33.32, "y": 166.16}
+        },
+        {
+          "id": "44270",
+          "fill": "#7e7e7e",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 1.94,
+          "leaderHub": {"x": 33.32, "y": 166.16}
+        },
+        {
+          "id": "47110",
+          "fill": "#989898",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 1.94,
+          "leaderHub": {"x": 342.59, "y": 337.91}
+        },
+        {
+          "id": "31",
+          "fill": "#989898",
+          "leader": true,
+          "leaderStyle": "fork",
+          "leaderOnly": true,
+          "leaderCount": 1,
+          "leaderWidth": 1.94,
+          "leaderHub": {"x": 342.59, "y": 337.91}
+        }
+      ],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "27", "31", "47"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "insets": [
+        {"area": "ulleung", "x": 311.77, "y": 67.91, "width": 30.5, "height": 30.5, "padding": 8.24},
+        {"area": "dokdo", "x": 324.88, "y": 98.41, "width": 17.38, "height": 17.38, "padding": 7.17}
+      ],
+      "detail": 0.2,
+      "islandMinKm2": 0.92,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    },
+    {
+      "type": "text",
+      "name": "＊전 사업체를 대상으로 함.",
+      "encode": {
+        "update": {
+          "x": {"value": 26.32},
+          "y": {"value": 368.41},
+          "text": {"value": "＊전 사업체를 대상으로 함."},
+          "fontSize": {"value": 16.76},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊＊2021년 행정 구역을 기준으로 함.",
+      "encode": {
+        "update": {
+          "x": {"value": 10.13},
+          "y": {"value": 391.19},
+          "text": {"value": "＊＊2021년 행정 구역을 기준으로 함."},
+          "fontSize": {"value": 17.04},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 388.64},
+          "y": {"value": 391.19},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 17.04},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

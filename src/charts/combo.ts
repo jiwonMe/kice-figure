@@ -32,6 +32,23 @@ export function comboChart(m: Chart) {
         p.line(0, t.y, w, t.y, m.gridWidth ?? sw * 0.7, "#555555", m.gridDash ?? [4, 3]);
       }
   }
+  const horizontal = m.categoryAxis,
+    groups = horizontal?.groups;
+  for (const x of l.grid)
+    p.line(
+      x,
+      0,
+      x,
+      -h,
+      horizontal?.gridWidth ?? m.gridWidth ?? sw * 0.7,
+      "#555555",
+      horizontal?.gridDash ?? m.gridDash ?? [4, 3],
+    );
+  if (groups)
+    for (const q of l.headers) {
+      if (q.i && groups.divider !== false) p.line(q.left, 0, q.left, -h, sw * 0.92);
+      if (q.text) p.text(q.x, q.y, q.text, {fontSize: l.groupSize}, groups.labels, q.i);
+    }
   for (const {s, samples, style} of traces)
     if (s.kind === "bar")
       for (const q of samples)
@@ -69,10 +86,14 @@ export function comboChart(m: Chart) {
     offsetLabel(p, axis.title, titles[side], fs);
   }
   for (const q of spots) {
-    if (m.categoryTicks === "center" || (m.categoryTicks === "between" && q.i + 1 < spots.length)) {
-      const x = q.x + (m.categoryTicks === "between" ? l.step / 2 : 0);
+    if (
+      (m.categoryTicks === "center" && l.show[q.i]) ||
+      (m.categoryTicks === "between" && q.i + 1 < spots.length && (q.i + 1) % (horizontal?.every ?? 1) === 0)
+    ) {
+      const x = m.categoryTicks === "between" ? l.between(q.i) : q.x;
       p.line(x, 0, x, -fs * 0.35, sw * 0.83);
     }
+    if (!l.show[q.i]) continue;
     q.lines.forEach((line, j) => p.text(q.x, q.y + j * l.leading, line, {fontSize: l.categorySize}, m.categories, q.i));
   }
   offsetLabel(p, m.title, titles.title, fs);
@@ -80,7 +101,7 @@ export function comboChart(m: Chart) {
   for (const {s, samples, style} of traces)
     if (s.kind === "line") {
       const d = comboCurve(samples, s.interpolation);
-      if (d) p.path(d, style.strokeWidth, undefined, style.stroke, "round", s.dash);
+      if (d) p.path(d, style.strokeWidth, undefined, style.stroke, s.dash?.length ? "butt" : "round", s.dash);
     }
   if (l.band) {
     p.path(l.band.mask, 0, "white");

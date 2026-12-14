@@ -52,6 +52,7 @@ export interface ComboChartMark extends DiagramPoint {
   grid?: "left" | "right";
   gridDash?: number[];
   gridWidth?: number;
+  categoryAxis?: import("./category-axis.js").CategoryAxis;
   categoryTicks?: "center" | "between";
   categoryGap?: number;
   categorySize?: number;

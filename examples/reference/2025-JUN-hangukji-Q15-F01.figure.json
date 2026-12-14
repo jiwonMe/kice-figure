@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 370},
+  "description": "2025-JUN-hangukji-Q15-F01 · 인구 지수와 강원·수도권 네 지역 · 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다. · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "2000년 대비 인구 지수",
+      "x": 46.42,
+      "y": 282.49,
+      "width": 317.02,
+      "height": 263.31,
+      "fontSize": 21.73,
+      "strokeWidth": 1,
+      "categories": ["1990", "1995", "2000", "2005", "2010", "2015", "2020"],
+      "series": [
+        {
+          "kind": "line",
+          "name": "(가)",
+          "values": [50, 64, 100, 179, 222, 252, 277],
+          "stroke": "#2c2c2c",
+          "strokeWidth": 2.1,
+          "label": {"text": "(가)", "dx": 25.33, "dy": 0.78, "fontSize": 24.337600000000002},
+          "dash": [2.79, 1.59]
+        },
+        {
+          "kind": "line",
+          "name": "(다)",
+          "values": [129, 111, 100, 94, 92, 99, 97],
+          "stroke": "#000000",
+          "strokeWidth": 2.08,
+          "label": {"text": "(다)", "dx": 25.33, "dy": -1.91, "fontSize": 24.337600000000002}
+        },
+        {
+          "kind": "line",
+          "name": "(나)",
+          "values": [102, 94, 100, 100, 111, 136, 151],
+          "stroke": "#000000",
+          "strokeWidth": 2.13,
+          "label": {"text": "(나)", "dx": 25.33, "dy": -0.85, "fontSize": 24.337600000000002},
+          "dash": [21.11, 2, 2.01, 2.2]
+        },
+        {
+          "kind": "line",
+          "name": "(라)",
+          "values": [166, 111, 100, 103, 96, 87, 77],
+          "stroke": "#000000",
+          "strokeWidth": 2.2,
+          "label": {"text": "(라)", "dx": 25.33, "dy": 10.4, "fontSize": 24.337600000000002},
+          "dash": [10.37, 3.31]
+        }
+      ],
+      "left": {"max": 300, "step": 50, "labelGap": 4.26, "tickLength": 6.63},
+      "categoryAxis": {"spacing": "numeric", "every": 1, "grid": "center"},
+      "categoryTicks": "center",
+      "categorySize": 21.73,
+      "categoryGap": 8.93,
+      "inset": 0,
+      "grid": "left",
+      "gridDash": [4.03, 2.11],
+      "gridWidth": 0.92,
+      "categoryTitle": {"text": "(년)", "dx": 17.51, "dy": 4.39, "fontSize": 18.78}
+    },
+    {
+      "type": "koreaMap",
+      "name": "수도권과 강원 네 지역의 인구 변화",
+      "x": 415,
+      "y": 21,
+      "width": 355,
+      "height": 268,
+      "level": "city",
+      "view": {"east": 1022690.76, "north": 1966602.33, "km": 294.30408, "rotation": 0.2624},
+      "strokeWidth": 0.61,
+      "stroke": "#333333",
+      "fontSize": 24,
+      "regions": [
+        {"id": "41830", "fill": "#b2b2b2"},
+        {"id": "51190", "fill": "#b2b2b2"},
+        {"id": "51760", "fill": "#b2b2b2"},
+        {"id": "41460", "fill": "#b2b2b2"}
+      ],
+      "provinces": ["11", "28", "41", "51"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.16, "dash": [4, 1, 1, 1]},
+      "scaleBar": {"x": 270.82000000000005, "y": 256.98, "km": 25, "fontSize": 18.4, "strokeWidth": 1.69},
+      "detail": 0.18,
+      "islandMinKm2": 1.44,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.15, "dash": [5, 1.4, 1, 1.4], "mainland": true}
+    },
+    {
+      "type": "text",
+      "name": "＊각 지역의 2000년 인구를 100으로 했",
+      "encode": {
+        "update": {
+          "x": {"value": 26.63},
+          "y": {"value": 329.74},
+          "text": {"value": "＊각 지역의 2000년 인구를 100으로 했을 때의 상댓값임."},
+          "fontSize": {"value": 16.35},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊＊2020년 행정 구역을 기준으로 함.",
+      "encode": {
+        "update": {
+          "x": {"value": 10.74},
+          "y": {"value": 352.96},
+          "text": {"value": "＊＊2020년 행정 구역을 기준으로 함."},
+          "fontSize": {"value": 15.91},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(통계청)",
+      "encode": {
+        "update": {
+          "x": {"value": 416.1},
+          "y": {"value": 352.96},
+          "text": {"value": "(통계청)"},
+          "fontSize": {"value": 15.91},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}
