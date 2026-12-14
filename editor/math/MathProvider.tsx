@@ -1,3 +1,4 @@
+import { PointViewProvider } from './PointView'
 import { createContext, lazy, Suspense, useContext, useState, useLayoutEffect, type ReactNode } from 'react'
 import type { MathDiagramMark as Sheet, Vec } from '../../src/math/types'
 import type { Path } from '../model'
@@ -65,7 +66,7 @@ export function useMathDialog(page: Page, layer: string) {
     edit: (initial, path, target, panel) => open({ initial, path, target, panel }),
   }
 
-  return { session, open, actions }
+  return { session, open, actions, layer }
 }
 export function MathProvider({
   children,
@@ -85,7 +86,7 @@ export function MathProvider({
   const { session, open, actions } = dialog
   return (
     <Context.Provider value={actions}>
-      {children}
+      <PointViewProvider layer={dialog.layer}>{children}</PointViewProvider>
       {session && (
         <Suspense
           fallback={

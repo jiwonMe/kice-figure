@@ -1,0 +1,122 @@
+.canvas-properties button.mc-point-list-trigger {
+  width: auto;
+  gap: 4px;
+  font-size: 11.5px;
+  padding: 0 6px;
+}
+.canvas-properties .mc-point-list-trigger:not([data-mode='auto']) {
+  color: #80ccff;
+  background: #0d99ff21;
+}
+.mc-position-panel.mc-point-list {
+  width: min(290px, calc(100vw - 20px));
+  padding-bottom: 9px;
+}
+.mc-point-list .mc-show-guides {
+  color: #ccc;
+  font-size: 11px;
+  margin: 5px 0 0;
+  height: 24px;
+}
+.mc-point-list .mc-show-guides[aria-pressed='true'] {
+  color: #8cd2ff;
+  background: #0d99ff24;
+}
+.mc-point-list .mc-point-rows {
+  max-height: min(261px, 34vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #666 transparent;
+  padding: 3px;
+  margin: 4px -3px;
+}
+.mc-point-rows > div {
+  display: flex;
+  border-radius: 5px;
+  color: #f3f3f3;
+}
+.mc-point-rows > div[data-selected='true'] {
+  background: #0d99ff29;
+  color: #8eceff;
+}
+.mc-point-rows > div[data-highlight='true'] {
+  outline: 1px solid #0d99ff;
+  outline-offset: -1px;
+}
+.mc-point-rows button:first-child {
+  flex: 1;
+  min-width: 0;
+  justify-content: start;
+  text-align: left;
+  gap: 8px;
+}
+.mc-point-rows button:last-child {
+  width: 27px;
+  color: #aaa;
+}
+.mc-point-rows button svg {
+  color: #a9d8ff;
+  width: 13px;
+  height: 13px;
+}
+.mc-point-rows strong,
+.mc-point-rows span {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.mc-point-rows strong {
+  font-size: 12px;
+  max-width: 42%;
+  flex-shrink: 0;
+  font-weight: 550;
+}
+.mc-point-rows span {
+  font-size: 11px;
+  color: #c3c3c3;
+}
+.mc-point-rows p {
+  margin: 10px 0;
+  color: #bfbfbf;
+  text-align: center;
+}
+.mc-point-list footer {
+  border-top: 1px solid #ffffff13;
+  padding-top: 8px;
+  margin-top: 6px;
+}
+.mc-point-list footer span {
+  font-size: 11px;
+  color: #ccc;
+  margin-right: auto;
+}
+@media (pointer: coarse) {
+  .mc-point-rows button:last-child {
+    width: 36px;
+  }
+  .mc-point-list .mc-show-guides {
+    height: 33px;
+  }
+}
+.mc-point-tag {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #087ad1;
+  color: #fff;
+  box-shadow: 0 1px 4px #0003;
+  border-radius: 4px;
+  font: 600 11.5px/1.45 var(--font);
+  padding: 2px 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 4;
+}
+@media (max-width: 620px) {
+  .mc-point-list .mc-point-rows {
+    max-height: min(155px, 22vh);
+  }
+}

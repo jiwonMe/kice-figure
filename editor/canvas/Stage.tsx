@@ -36,6 +36,7 @@ import type { FigureMark } from '../../src/types'
 import { flushSync } from 'react-dom'
 import { useLayerOrigin } from './useLayerOrigin'
 import { MathLayer } from '../math/MathLayer'
+import { PointBrowser } from '../math/PointBrowser'
 import { useMathActions } from '../math/MathProvider'
 import type { MathDiagramMark } from '../../src/math/types'
 import { TableCanvas } from '../charts/TableCanvas'
@@ -1531,7 +1532,9 @@ export function Stage({
       {propertyStore && !preview && !typing && tool==='select' && !plot.active && !bulk && id &&
         !focusWire && !t.owner(id) && !hiddenLayer(id,hidden) && t.bounds.current.has(id) &&
         <CanvasProperties store={propertyStore} tools={t} type={node(doc,id).type} frame={t.bounds.current.get(id)!}
-          z={z} pan={pan} view={viewport} page={drawing} update={batchUpdate}/>}
+          z={z} pan={pan} view={viewport} page={drawing} update={batchUpdate}>
+          {editableMath && <PointBrowser key={id} mark={table as MathDiagramMark} z={z} />}
+        </CanvasProperties>}
       {pendingFlow && (
         <FlowChoice
           menu={pendingFlow}

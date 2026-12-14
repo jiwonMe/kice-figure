@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Popover } from 'radix-ui'
 import {
   ArrowLeftRight,
@@ -218,6 +218,7 @@ function KitButtons({ tools: t, update, small }: { tools: SelectionTools; update
 
 type Props = {
   store: PropertyStore
+  children?: ReactNode
   type: string
   frame: LayerBox
   z: number
@@ -227,7 +228,7 @@ type Props = {
   view: { w: number; h: number }
   page: { width: number; height: number }
 }
-export function CanvasProperties({ store, type, frame, z, tools: t, update, pan, view, page }: Props) {
+export function CanvasProperties({ children, store, type, frame, z, tools: t, update, pan, view, page }: Props) {
   const fields = useActiveProperties(store)
   const [open, expand] = useState(false)
   const compact = store.compact(),
@@ -350,9 +351,12 @@ export function CanvasProperties({ store, type, frame, z, tools: t, update, pan,
       }}
     >
       {collapsed ? (
-        <button onClick={() => toggle(false)} title="바로 조절 펼치기" aria-label="바로 조절 펼치기">
-          <SlidersHorizontal />
-        </button>
+        <>
+          {children}
+          <button onClick={() => toggle(false)} title="바로 조절 펼치기" aria-label="바로 조절 펼치기">
+            <SlidersHorizontal />
+          </button>
+        </>
       ) : (
         <>
           <button
@@ -404,6 +408,7 @@ export function CanvasProperties({ store, type, frame, z, tools: t, update, pan,
           >
             <ChevronsLeft />
           </button>
+          {children}
           {visible.map((q) => (
             <Input key={q.id} field={q} chip />
           ))}

@@ -4,6 +4,7 @@ import { markPath } from '../model'
 import type { CommitChanges } from '../canvas/useDropPreview'
 import { peekMath, loadMath } from './math-runtime'
 import { useMathActions } from './MathProvider'
+import { usePointView } from './PointView'
 import { MathPaper } from './MathPaper'
 
 export function MathLayer({
@@ -24,12 +25,14 @@ export function MathLayer({
   const output = peekMath(mark)
   const [renaming, rename] = useState<string>()
   const math = useMathActions()
+  const view = usePointView()
   const { selected, select } = math
   if (!output) return null
   return (
     <div className="mc-board-overlay" data-slot="math-layer" style={{ left: origin.x * z, top: origin.y * z }}>
       <MathPaper
         choices={math.choices}
+        pointView={view}
         direct
         mark={mark}
         output={output}

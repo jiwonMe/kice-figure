@@ -1,6 +1,6 @@
 import { fillOffsets } from '../../src/math/fill-handles'
 import { pointStack } from '../../src/math/motion/stack'
-import { visibleCorners } from '../../src/math/motion/corners'
+import { automaticPoints, type ControlDisplay } from '../../src/math/motion/visibility'
 import { radialControl } from '../../src/math/lighting'
 import { MathStyleGrips } from './MathStyleGrips'
 import { memo, useId, useMemo, Fragment } from 'react'
@@ -186,6 +186,7 @@ export function MathGizmos({
   allow,
   direct,
   drill,
+  mode = 'auto',
   motions,
   drivers,
   picking,
@@ -200,6 +201,7 @@ export function MathGizmos({
   allow: (id: string) => boolean
   direct: boolean
   drill: boolean
+  mode?: ControlDisplay
   motions: Motions
   picking: boolean
   drivers: ReadonlyMap<string, string>
@@ -207,7 +209,11 @@ export function MathGizmos({
 }) {
   const { points, paths, labels } = o.inspection
   const shifts = useMemo(() => fillOffsets(basis.inspection, basis.scene, z), [basis, z])
-  const corners = direct && !drill ? visibleCorners(s, points, z) : undefined
+  const automatic = useMemo(
+    () => (direct && mode === 'auto' ? automaticPoints(s, basis.inspection, motions, z) : undefined),
+    [s, basis, motions, z, direct, mode],
+  )
+  const isolate = direct && mode === 'selection' && !drill && !picking
   const active = new Set(selected),
     related = new Set(linkedPoints(s, selected))
   const on = (id: string) => active.has(id) || id === hover
@@ -289,6 +295,7 @@ export function MathGizmos({
       {!picking &&
         tool === 'select' &&
         specialHandles(s, o, active, direct, shifts).map(({ x, y, part, id, title, link }) => {
+          if (isolate && !on(id)) return null
           const ink = part === 'seed' || part === 'azimuth' || part === 'height' ? violet : blue
           return (
             <g key={id + ':' + part}>
@@ -360,17 +367,9 @@ export function MathGizmos({
         const drag = !motion.fixed,
           picked = picking ? active.has(id) : on(id),
           ink = drag ? blue : violet
-        const note = s.notes.get(id)?.fields
-        if (direct && !drill && !picked && !related.has(id)) {
-          if (note?.visible === 'false' || note?.isGuide === 'true') return null
-          if (
-            !labels[id] &&
-            !note?.label &&
-            !(Number(note?.pointSize) > 0) &&
-            (motion.fixed || (note?.pointSize === '0' && !motion.primary && !corners?.has(id)))
-          )
-            return null
-        }
+        if (isolate && !picked) return null
+        if (direct && !drill && !picking && !picked && !related.has(id) && automatic && !automatic.has(id))
+          return null
         const [name, tip] = motionHint(motion, q, drivers.get(id))
         const stacked = (picked || related.has(id)) && pointStack(points, p, z).length > 1
         return (

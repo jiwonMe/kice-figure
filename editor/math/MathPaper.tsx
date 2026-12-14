@@ -1,4 +1,5 @@
 import { gripReadout, seedReadout } from './grip-readout'
+import type { PointView } from './PointView'
 import type { DriveChoices } from './MathProvider'
 import { EditProposal } from './EditProposal'
 import { useRef, useEffect, useState, useMemo, type PointerEvent as Pointer, type MouseEvent } from 'react'
@@ -48,6 +49,7 @@ type Props = {
   rename: (id?: string) => void
   renaming?: string
   direct?: boolean
+  pointView?: PointView
   labels?: boolean
   disabled?: boolean
   escape?: number
@@ -87,13 +89,14 @@ export function MathPaper(props: Props) {
   const src = useMemo(() => readSource(output.dsl), [output])
   const [hover, aim] = useState<string>()
   const { drivers, prefer } = props.choices
+  const focus = props.pointView?.highlighted
   const motions = usePointMotions(
     mark,
     output,
     src,
-    tool === 'select' ? (selected.length === 1 ? selected[0] : hover) : undefined,
-    selected.length === 1 ? z : undefined,
-    drivers.get(selected[0]),
+    tool === 'select' ? (focus ?? (selected.length === 1 ? selected[0] : hover)) : undefined,
+    !focus && selected.length === 1 ? z : undefined,
+    drivers.get(focus ?? selected[0]),
   )
   const [expanded, expand] = useState(false)
   const [initial, picking] = useState<string[]>()
@@ -577,6 +580,7 @@ export function MathPaper(props: Props) {
     } else
       props.context({ x: e.clientX, y: e.clientY, hit: worldPoint(e, pos(e.currentTarget, e), h), ids: [h.id] })
   }
+  const highlight = focus && ins.points[focus]
   const displayed = draft ?? positionPreview
   const visible = displayed ?? output
   const name = renaming ? src.byId.get(renaming) : undefined
@@ -652,7 +656,8 @@ export function MathPaper(props: Props) {
           basis={output}
           z={z}
           selected={[...selected, ...hits.flatMap((h) => (h.id ? [h.id] : []))]}
-          hover={hover}
+          hover={focus ?? hover}
+          mode={props.pointView?.mode}
           allow={allow}
           direct={!!direct}
           drill={drill}
@@ -664,6 +669,15 @@ export function MathPaper(props: Props) {
         {box && <rect {...box} fill="#0d99ff18" stroke="#0d99ff" strokeWidth={1 / z} pointerEvents="none" />}
         <Sketch tool={tool} hits={hits} cursor={cursor} output={output} z={z} />
       </svg>
+      {highlight && (
+        <span
+          className="mc-point-tag"
+          data-slot="point-spotlight"
+          style={{ left: highlight.x * z, top: highlight.y * z + (highlight.y * z < 35 ? 24 : -24) }}
+        >
+          {focus}
+        </span>
+      )}
       {!skip && alternative && accept && (
         <EditProposal option={alternative} show={show} apply={accept} dismiss={stop} />
       )}
