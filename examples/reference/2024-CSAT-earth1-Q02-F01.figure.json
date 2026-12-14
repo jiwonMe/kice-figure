@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 255, "height": 180},
+  "description": "2024-CSAT-earth1-Q02-F01 · 두 차례의 점이 층리 · 각 층 아래쪽에 굵은 입자",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "sedimentBlock",
+      "x": 10.86,
+      "y": 65.23,
+      "width": 179.83,
+      "beds": [
+        {
+          "kind": "graded",
+          "height": 52.08,
+          "spacing": 12.1166,
+          "rows": 6,
+          "jitter": 0.81,
+          "size": 14.8235,
+          "strokeWidth": 0.76,
+          "seed": 1212,
+          "fill": "#dedede",
+          "sideFill": "#cbcbcb",
+          "featureFill": "#b8b8b8",
+          "id": "A"
+        },
+        {
+          "kind": "graded",
+          "height": 50.52,
+          "spacing": 11.8722,
+          "rows": 6,
+          "jitter": 0.81,
+          "size": 14.5245,
+          "strokeWidth": 0.76,
+          "seed": 44,
+          "fill": "#dedede",
+          "sideFill": "#cbcbcb",
+          "featureFill": "#b8b8b8",
+          "id": "B"
+        }
+      ],
+      "strokeWidth": 1.4,
+      "fontSize": 24,
+      "stroke": "#000000",
+      "topFill": "#e4e4e4",
+      "depth": 53.19,
+      "rise": 54.34,
+      "taper": 0.0538
+    }
+  ]
+}

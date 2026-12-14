@@ -1,0 +1,57 @@
+.bed-stack,
+.bed-presets {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0;
+}
+.bed-stack {
+  max-height: 186px;
+  overflow: auto;
+}
+.bed-presets {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.bed-stack button,
+.bed-presets button {
+  background: #343437;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 7px 8px;
+  color: #ddd;
+  min-width: 0;
+}
+.bed-presets button {
+  flex-direction: column;
+  padding: 8px 2px;
+}
+.bed-stack button span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bed-stack button span:last-child {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  max-width: 38%;
+  opacity: 0.8;
+}
+.bed-stack button:hover,
+.bed-presets button:hover {
+  background: #454549;
+}
+.bed-stack button[aria-pressed='true'],
+.bed-presets button[aria-pressed='true'] {
+  background: #204464;
+  box-shadow: inset 0 0 0 1px #338ce6;
+  color: #b9ddff;
+}
+.bed-stack svg,
+.bed-presets svg {
+  flex: none;
+  height: 18px;
+  width: 36px;
+  overflow: hidden;
+}

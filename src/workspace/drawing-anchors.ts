@@ -1,6 +1,7 @@
 import {noteGrips} from "../illustration/bitmap-edit.js";
 import {dialogueLayout} from "../diagrams/exam-dialogue-layout.js";
 import {cardLayout} from "../diagrams/card-layout.js";
+import {blockGeometry} from "../earth/sediment-block-geometry.js";
 import {strataLayout} from "../earth/strata-geometry.js";
 import {pendulumLayout} from "../physics/mechanics/pendulum-geometry.js";
 import {trajectoryLayout} from "../physics/mechanics/trajectory-geometry.js";
@@ -56,6 +57,22 @@ export function drawingAnchors(m: FigureMark): DrawingAnchor[] {
       }
       if (vertical) point(vertical.tip, "수직선 끝");
       if (arc) point(arc.mid, "원호 중점");
+      break;
+    }
+    case "sedimentBlock": {
+      const {layers,span,top,width,side}=blockGeometry(m);
+      point({x:0,y:0},"앞면 왼쪽 위","top:left");
+      point({x:width,y:0},"앞면 오른쪽 위","top:right");
+      if(span){
+        point(top(0,span),"윗면 왼쪽 뒤","cap:left");
+        point(top(width,span),"윗면 오른쪽 뒤","cap:right");
+      }
+      for(const {center,bed,y2,edge} of layers){
+        point(center,bed.id+"층 중심","bed:"+bed.id);
+        point({x:0,y:y2},"왼쪽 경계","left:"+bed.id);
+        point(edge,"오른쪽 경계","right:"+bed.id);
+        if(span)point(side(span,y2),"뒷면 경계","back:"+bed.id);
+      }
       break;
     }
     case "strata": {

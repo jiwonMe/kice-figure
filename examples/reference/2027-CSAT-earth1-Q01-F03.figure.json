@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 234, "height": 198},
+  "description": "2027-CSAT-earth1-Q01-F03 · (다) 건열의 표면과 뾰족한 단면",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "sedimentBlock",
+      "x": 13.39,
+      "y": 59.87,
+      "width": 160.78,
+      "beds": [
+        {
+          "kind": "cracks",
+          "height": 52.36,
+          "fill": "#cdcdcd",
+          "sideFill": "#b5b5b5",
+          "featureFill": "#4c4c4c",
+          "relief": 29.38,
+          "spacing": 24.95,
+          "offset": 7.1,
+          "size": 6.74,
+          "jitter": 0.87,
+          "seed": 453,
+          "strokeWidth": 1.06,
+          "id": "A"
+        },
+        {
+          "kind": "cracks",
+          "height": 38.52,
+          "fill": "#cdcdcd",
+          "sideFill": "#b5b5b5",
+          "featureFill": "#e4e4e4",
+          "relief": 29.38,
+          "spacing": 28.4,
+          "offset": 2.5,
+          "size": 6.74,
+          "jitter": 0.87,
+          "seed": 110,
+          "strokeWidth": 1.06,
+          "starts": [26, 61, 90, 111, 151],
+          "id": "B"
+        }
+      ],
+      "strokeWidth": 1.2,
+      "fontSize": 24,
+      "stroke": "#000000",
+      "topFill": "#e6e6e6",
+      "depth": 46.89,
+      "rise": 48.54,
+      "taper": 0.066,
+      "caption": {"text": "(다)", "dy": 3.68, "fontSize": 26.28}
+    }
+  ]
+}

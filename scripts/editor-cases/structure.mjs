@@ -1,6 +1,71 @@
 import assert from "node:assert/strict";
 
 export default {
+  async sediment({page, wait, insert, drag, h, tap, get, shot}) {
+    const b = (name) => page.getByRole("button", {name, exact: true}).first();
+    const click = async (name) => {
+      await b(name).click();
+      await wait(200);
+    };
+    const menu = async (target, cmd) => {
+      const box = await target.boundingBox();
+      // The outline includes the receding side wall. Aim inside the front face.
+      await page.mouse.click(box.x + box.width * 0.24, box.y + box.height * 0.76, {button: "right"});
+      await page.getByRole("menuitem", {name: cmd}).click();
+      await wait(220);
+    };
+    await insert("퇴적 구조 블록");
+    const m = await get();
+    assert.equal(m.type, "sedimentBlock");
+    const a = h("1층 아래 경계"),
+      c = h("2층 아래 경계");
+    await tap(a);
+    await page.keyboard.down("Shift");
+    await tap(c);
+    await page.keyboard.up("Shift");
+    await drag(c, 0, 9);
+    const after = await get();
+    assert.ok(after.beds[0].height > m.beds[0].height);
+    assert.equal(after.beds[1].height, m.beds[1].height);
+    assert.ok(after.beds[2].height < m.beds[2].height);
+    await page.keyboard.press("Control+z");
+    await wait();
+    await tap(a);
+    await click("2층 · 사층리");
+    await drag(h("2층 사층리 휘어짐"), 0, -7);
+    assert.ok((await get()).beds[1].curvature < 0.8);
+    await shot("sediment-arc");
+    await click("시작점 개별 조절");
+    const starts = (await get()).beds[1].starts;
+    const one = starts.findIndex((x) => x > m.width * 0.25 && x < m.width * 0.72);
+    await drag(h("2층 사층리 " + (one + 1) + "번 시작점"), 7, 0);
+    const shifted = (await get()).beds[1].starts;
+    assert.ok(shifted[one] > starts[one]);
+    assert.equal(shifted[one + 1], starts[one + 1]);
+    await click("일정한 간격으로");
+    await menu(h("2층 사층리 면", ".part-outline"), "사층리 방향 뒤집기");
+    assert.ok((await get()).beds[1].run < 0);
+    await click("3층 · 점이 층리");
+    await drag(h("3층 점이 층리 아래 입자 크기"), 6, 0);
+    assert.ok((await get()).beds[2].size > 0);
+    await click("1층 · 연흔");
+    await click("건열");
+    await drag(h("1층 건열 갈라진 깊이"), 0, -6);
+    assert.ok((await get()).beds[0].relief > 0);
+    await shot("sediment-block");
+    await drag(h("퇴적층 입체 모서리"), 21, -12);
+    assert.ok((await get()).depth > m.depth);
+    await click("평면 단면");
+    assert.equal((await get()).depth, undefined);
+    await click("입체 블록");
+    await menu(h("1층 건열 면", ".part-outline"), "이 층을 둘로 나누기");
+    const q = await get();
+    assert.equal(q.beds.length, 4);
+    assert.equal(q.beds[0].height + q.beds[1].height, m.beds[0].height);
+    await shot("sediment-split");
+    await click("이 층 삭제");
+    assert.equal((await get()).beds.length, 3);
+  },
   async inkTile({page, wait, shot, h, get, drag}) {
     const box = await page.locator(".drawing>svg").boundingBox();
     const btn = (name) => page.getByRole("button", {name, exact: true});

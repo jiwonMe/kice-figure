@@ -8,6 +8,7 @@ export const scienceFormats = {
   bubbleChart: '거품 그래프',
   examDialogue: '대화문',
   radarChart: '방사형 그래프',
+  sedimentBlock: '퇴적 구조 블록',
   inclineTrack: '빗면과 도르래',
   drawingGuide: '화살표·치수와 각도',
   windField: '바람과 해류 관측',

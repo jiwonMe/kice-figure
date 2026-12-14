@@ -24,6 +24,7 @@ import {VennGrip} from '../diagrams/VennGrip'
 import {CloudGrip} from '../chemistry/CloudGrip'
 import {SpinGrip} from '../chemistry/SpinGrip'
 import {ParticleGrip} from '../chemistry/ParticleGrip'
+import {SedimentGrip} from '../earth/SedimentGrip'
 import {PeriodGrip} from '../earth/PeriodGrip'
 import {NaturalGrip} from '../earth/NaturalGrip'
 import {GlassGrip} from '../apparatus/GlassGrip'
@@ -260,6 +261,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'sampleRadius':
     case 'sampleSolo':
     case 'sampleOrbit':return <ParticleGrip {...{shape,z}}/>
+    case 'bedEdge':case 'blockFace':case 'bedControl':return <SedimentGrip {...{shape,z}}/>
     case 'periodCell':
     case 'periodBreak':
     case 'periodSize':
@@ -741,6 +743,9 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'sampleRadius':return label+(shape.shared?' · 같은 종류에 적용':' · 개별 크기')
     case 'sampleSolo':return label+' · 이 입자만 이동'
     case 'sampleOrbit':return label+' · 방향과 길이 조절'
+    case 'bedControl':return label+' · '+shape.hint
+    case 'bedEdge':return label+(shape.last?' · 블록 아래쪽 크기':' · 드래그로 위아래 두께 조절 · Alt로 아래층 밀기')
+    case 'blockFace':return label+' · 클릭해 구조 조절 · 우클릭으로 분할'
     case 'periodCell':return label+' · 선택 후 경계를 드래그'
     case 'periodBreak':return label+(shape.shared?' · Shift로 분리':' · 주변 경계에 맞춤')
     case 'periodSize':return label+' 조절'
@@ -1023,6 +1028,9 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'sampleRadius':return 'R '+formatSize(s.r)
     case 'sampleSolo':return xy
     case 'sampleOrbit':return degree(s.angle)+'   '+formatSize(s.r)
+    case 'bedControl':return formatSize(s.value)+(s.aux!==undefined?' × '+formatSize(s.aux):s.part==='curve'?'%':'')
+    case 'bedEdge':return '두께 '+formatSize(s.thickness)
+    case 'blockFace':return s.name
     case 'periodCell':return formatSize(s.from)+' – '+formatSize(s.to)
     case 'periodBreak':return (s.shared?'공유 경계 ':'경계 ')+formatSize(s.value)
     case 'periodSize':case 'timeTick':return formatSize(s.value)

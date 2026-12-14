@@ -75,6 +75,7 @@ export function gripBox(h: Handle): LayerBox {
         : { x: h.x + Math.min(0, v), y: h.y - s.span / 2, w: Math.abs(v), h: s.span }
     }
     case 'rangeBand':
+    case 'blockFace':
     case 'columnBody':
     case 'fringeStrip':
     case 'sliderBody':
@@ -171,10 +172,10 @@ export function manyParts(doc: Document, mark: RecordNode, handles: Handle[], ke
       drags.push(move(list))
     }
   }
-  return (x, y, shift, precise) =>
+  return (x, y, shift, precise, independent) =>
     disjoint(
       doc,
-      drags.map((drag) => drag(x, y, shift, precise)),
+      drags.map((drag) => drag(x, y, shift, precise, independent)),
     )
 }
 export function canAlignParts(handles: Handle[]) {

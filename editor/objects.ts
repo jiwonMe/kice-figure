@@ -1,3 +1,4 @@
+import {makeSedimentBlock} from '../src/earth/sediment-block-edit'
 import {makeShareColumn} from '../src/charts/column-share'
 import {makeRadar} from '../src/charts/radar-edit'
 import {makeExamDialogue} from '../src/diagrams/exam-dialogue-edit'
@@ -430,6 +431,8 @@ export function createObject(
       return makeExamDialogue(cx,cy,unit)
     case 'radarChart':
       return makeRadar(cx,cy,unit)
+    case 'sedimentBlock':
+      return makeSedimentBlock(cx,cy,unit)
     case 'inclineTrack':
       return makeIncline(cx,cy,unit)
     case 'fieldDiagram':

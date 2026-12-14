@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 234, "height": 198},
+  "description": "2027-CSAT-earth1-Q01-F02 · (나) 사층리의 내부 곡면",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "sedimentBlock",
+      "x": 12.44,
+      "y": 59.84,
+      "width": 160.76,
+      "beds": [
+        {
+          "kind": "cross",
+          "height": 44.75,
+          "starts": [-71.61, -38.97, -7.46, 21, 52.89, 80.67, 108.08, 134.28, 150.98],
+          "run": 79.33,
+          "curvature": 0.393,
+          "strokeWidth": 1.1,
+          "fill": "#d8d8d8",
+          "sideFill": "#c1c1c1",
+          "id": "A"
+        },
+        {
+          "kind": "cross",
+          "height": 45.69,
+          "starts": [-71.61, -38.97, -7.46, 21, 52.89, 80.67, 108.08, 134.28, 150.98],
+          "run": 79.33,
+          "curvature": 0.393,
+          "strokeWidth": 1.1,
+          "fill": "#d8d8d8",
+          "sideFill": "#c1c1c1",
+          "id": "B"
+        }
+      ],
+      "strokeWidth": 1.2,
+      "fontSize": 24,
+      "stroke": "#000000",
+      "topFill": "#e4e4e4",
+      "depth": 47.85,
+      "rise": 47.79,
+      "taper": 0,
+      "caption": {"text": "(나)", "dy": 3.68, "fontSize": 26.28}
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+import {
+  annotations,
+  base,
+  flag,
+  fraction,
+  id,
+  inkPattern,
+  layout,
+  list,
+  number,
+  object,
+  offsetLabel,
+  positive,
+} from "../diagram-schema.js";
+import {structures} from "../../../src/earth/sediment-block-types.js";
+
+const nonnegative = {...number, minimum: 0};
+const bed = object(
+  {
+    id,
+    kind: {enum: structures},
+    height: positive,
+    spacing: positive,
+    offset: number,
+    starts: {...list(number, 1), maxItems: 256},
+    run: number,
+    curvature: fraction,
+    relief: nonnegative,
+    level: fraction,
+    sideRate: fraction,
+    rowGap: positive,
+    rows: {type: "integer", minimum: 1, maximum: 48},
+    size: positive,
+    jitter: fraction,
+    seed: {type: "integer"},
+    fill: id,
+    sideFill: id,
+    featureFill: id,
+    pattern: inkPattern,
+    stroke: id,
+    strokeWidth: positive,
+    label: offsetLabel,
+  },
+  ["id", "kind", "height"],
+);
+export const sedimentBlock = object(
+  {
+    type: {const: "sedimentBlock"},
+    ...layout,
+    width: positive,
+    depth: nonnegative,
+    rise: nonnegative,
+    taper: {...fraction, maximum: 0.95},
+    topFill: id,
+    surfacePattern: flag,
+    beds: {...list(bed, 1), maxItems: 32},
+    stroke: id,
+    caption: offsetLabel,
+    annotations,
+  },
+  [...base, "width", "beds"],
+);

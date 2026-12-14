@@ -254,6 +254,7 @@ const items: Record<Kind, [string, LucideIcon, string]> = {
   bubbleChart: ['거품 그래프', Bubbles, '버블 차트 비례 원 크기 면적 좌표 산점도 강수량 GDP 비교 bubble bubbleChart'],
   examDialogue: ['대화문', MessagesSquare, '대화 글상자 토론 발언 갑 을 병 교사 학생 말풍선 보기 지문 수험 자료 지도 감싸기 examDialogue'],
   radarChart: ['방사형 그래프', Radar, '레이더 그래프 삼각형 그래프 마름모 다각형 거미줄 기온 강수량 구성 지표 비교 radar radarChart'],
+  sedimentBlock: ['퇴적 구조 블록', Layers3, '지구과학 지층 평면 단면 입체 기둥 점이 층리 사층리 건열 연흔 이암 자갈 모래 sedimentBlock'],
   inclineTrack: [
     '빗면과 도르래',
     Mountain,

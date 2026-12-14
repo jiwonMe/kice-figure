@@ -24,6 +24,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
   bitmapPlate: [18, 1.2, lengths("size offset halo")],
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length dashOffset")],
+  sedimentBlock: [21, 1.28, lengths("depth rise spacing offset run relief rowGap size")],
   strata: [20, 1.18, lengths("endY amplitude wavelength phase startX endX throw center")],
   trajectory: [22, 1.15, lengths("rise sway center length dot")],
   pendulum: [26, 1.22, lengths("length dot offset extension outside ropeWidth square to")],
@@ -149,7 +150,7 @@ function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
         }
       }
       if (Array.isArray(value)) {
-        if (dashes.has(key)) object[key] = value.map((v) => round(s * v));
+        if (dashes.has(key) || (m.type === "sedimentBlock" && key === "starts")) object[key] = value.map((v) => round(s * v));
         else for (const item of value) if (item && typeof item === "object") visit(item, branch || key);
       } else if (value && typeof value === "object") visit(value, branch || key);
       else if (num(value)) {

@@ -1,3 +1,5 @@
+import { insertBed, sedimentBlockPart, formatBeds } from '../../src/earth/sediment-block-edit'
+import type { SedimentBlockMark } from '../../src/earth/sediment-block-types'
 import { dialogueAround, refitDialogue } from '../../src/workspace/dialogue-group'
 import { paperAround } from '../../src/workspace/paper-group'
 import { printPage } from '../../src/workspace/artboard'
@@ -85,6 +87,7 @@ export type Command =
   | 'partDelete'
   | 'partDuplicate'
   | 'sameKind'
+  | 'splitBed' | 'copyBed' | 'evenBeds' | 'reverseBeds'
   | 'pairConnect'
   | 'branchTest'
   | 'branchResult'
@@ -223,6 +226,13 @@ export function useSelection({
   const formatPoints = (format: PointFormat) => {
     if (plotPoints) update([[markPath(state.id), plotPoints.apply(format)]])
   }
+  const block = inside && mark.type === 'sedimentBlock' ? mark as SedimentBlockMark : undefined
+  const beds = block ? [...new Set(parts.flatMap(p => {
+    const b = sedimentBlockPart(block,p.focus)
+    return b?.kind === 'bed' || b?.kind === 'seam' ? [b.i] : []
+  }))] : []
+  const singleBed = beds.length===1 && block && block.beds.length<32
+  const reverseBeds = block && beds.length>0 && beds.every(i=>block.beds[i].kind==='cross')
   const decision = flow && selectedNodes.length === 1 && parts.length === 1
     ? flow.nodes.findIndex((n) => n.id === selectedNodes[0] && n.shape === 'diamond')
     : -1
@@ -385,6 +395,16 @@ export function useSelection({
     if (!ids.length) return
     if (cmd === 'store') return store(ids)
     if (cmd === 'duplicate') return duplicate(ids)
+    if (cmd === 'splitBed' || cmd === 'copyBed') {
+      if (!block || !singleBed) return
+      const { key, next } = insertBed(block,beds[0],cmd==='splitBed'?'split':'copy')
+      save(apply(doc, [[markPath(state.id), next]]), { id: state.id, focusPart: key }, hidden)
+      return
+    }
+    if(cmd==='reverseBeds' || cmd==='evenBeds'){
+      if(!block || !beds.length) return
+      return update([[markPath(state.id),formatBeds(block,beds,cmd==='evenBeds'?'equal':'reverse')]])
+    }
     if (cmd === 'pairConnect') {
       if (!flow || !canConnectPairs) return
       return update([[markPath(state.id), connectPairs(flow, selectedNodes)]])
@@ -580,6 +600,7 @@ export function useSelection({
     canCopyParts,
     flowNodes,
     choices,
+    singleBed, evenBeds: beds.length > 1, reverseBeds,
     canConnectPairs,
     canConnect,
     scale,

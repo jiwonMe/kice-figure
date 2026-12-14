@@ -1,3 +1,4 @@
+import {sedimentBlock} from "./earth/sediment-block-schema.js";
 import {radarChart} from "./charts/radar-schema.js";
 import {examDialogue} from "./diagrams/exam-dialogue-schema.js";
 import {bubbleChart} from "./charts/bubble-schema.js";
@@ -110,6 +111,7 @@ export const scienceDefinitions = {
   bubbleChart,
   examDialogue,
   radarChart,
+  sedimentBlock,
   inclineTrack,
   drawingGuide,
   windField,

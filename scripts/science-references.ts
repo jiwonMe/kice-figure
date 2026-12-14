@@ -100,6 +100,7 @@ function requiredType({code,sub,subject,id}:Entry,legacy:ReadonlySet<string>):Sc
   if(code==="geo"&&["2024-SEP-earth1-Q17-F01","2025-CSAT-earth1-Q16-F01","2027-SEP-earth1-Q20-F01"].includes(id))return "strata";
   if(code==="geo"&&["2026-CSAT-earth1-Q20-F01","2027-JUN-earth1-Q20-F01"].includes(id))return "strata";
   if(code==="geo"&&["2023-SEP-earth1-Q19-F01","2027-CSAT-earth1-Q17-F01"].includes(id))return "strata";
+  if(code==="geo"&&["2024-CSAT-earth1-Q02-F01","2024-CSAT-earth1-Q02-F02","2024-CSAT-earth1-Q02-F03","2025-CSAT-earth1-Q01-F01","2027-CSAT-earth1-Q01-F01","2027-CSAT-earth1-Q01-F02","2027-CSAT-earth1-Q01-F03"].includes(id))return "sedimentBlock";
   if((code==="chart"&&sub==="상태 경로·순환선")||id==="2025-JUN-physics1-Q10-F01")
     return id==="2025-JUN-physics1-Q10-F02"?"table":
       ["2024-CSAT-earth1-Q14-F01","2026-CSAT-physics1-Q16-F01"].includes(id)?"plotSeries":"statePath";

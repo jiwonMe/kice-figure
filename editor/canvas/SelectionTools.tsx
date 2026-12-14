@@ -41,6 +41,7 @@ import {
   Component,
   TextCursorInput,
   ClipboardPaste,
+  Equal,
   Scissors,
   Group,
   Ungroup,
@@ -268,6 +269,12 @@ export function SelectionMenu({
                 </DropdownMenuItem>
               </>
             )}
+            {t.singleBed && <>
+              {item('splitBed', Scissors, '이 층을 둘로 나누기')}
+              {item('copyBed', CopyPlus, '아래에 같은 층 복제')}
+            </>}
+            {t.evenBeds && item('evenBeds', Equal, '선택한 층 두께 맞추기')}
+            {t.reverseBeds && item('reverseBeds', ArrowLeftRight, '사층리 방향 뒤집기')}
             {t.choices.length > 0 && <>
               {item('branchTest', Diamond, '다음 판단 연결', t.choices.map(v => v ? '예' : '아니요').join(' · '))}
               {item('branchResult', ScrollText, '결론 연결', t.choices.map(v => v ? '예' : '아니요').join(' · '))}

@@ -2,7 +2,7 @@
 
 # 지구과학Ⅰ
 
-[과목 목록](../../README.md) · 110 / 369개 편집 가능
+[과목 목록](../../README.md) · 117 / 369개 편집 가능
 
 **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -10,6 +10,9 @@
 
 | 시험 | 문항 | 유형 | 주요 요소 | 에디터 | 파일 |
 | --- | --- | --- | --- | --- | --- |
+| 수능 | 1번 F01 | 퇴적 구조 블록 | 퇴적 구조 블록 | [편집](https://kice-figure.vercel.app/?figure=2027-CSAT-earth1-Q01-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-earth1-Q01-F01) | [JSON](../../reference/2027-CSAT-earth1-Q01-F01.figure.json) · [원본](../../../reference/12_지질·지층%20단면/퇴적%20구조%20블록/대표_지구과학Ⅰ_2027-CSAT-earth1-Q01-F01.png) |
+| 수능 | 1번 F02 | 퇴적 구조 블록 | 퇴적 구조 블록 | [편집](https://kice-figure.vercel.app/?figure=2027-CSAT-earth1-Q01-F02) · [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-earth1-Q01-F02) | [JSON](../../reference/2027-CSAT-earth1-Q01-F02.figure.json) · [원본](../../../reference/12_지질·지층%20단면/퇴적%20구조%20블록/대표_지구과학Ⅰ_2027-CSAT-earth1-Q01-F02.png) |
+| 수능 | 1번 F03 | 퇴적 구조 블록 | 퇴적 구조 블록 | [편집](https://kice-figure.vercel.app/?figure=2027-CSAT-earth1-Q01-F03) · [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-earth1-Q01-F03) | [JSON](../../reference/2027-CSAT-earth1-Q01-F03.figure.json) · [원본](../../../reference/12_지질·지층%20단면/퇴적%20구조%20블록/대표_지구과학Ⅰ_2027-CSAT-earth1-Q01-F03.png) |
 | 수능 | 4번 F01 | 관측소·영역 위치도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-CSAT-earth1-Q04-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-earth1-Q04-F01) | [JSON](../../reference/2027-CSAT-earth1-Q04-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/관측소·영역%20위치도/대표_지구과학Ⅰ_2027-CSAT-earth1-Q04-F01.png) |
 | 수능 | 5번 F01 | 산점도·좌표 표지 | 좌표 그래프 | [편집](https://kice-figure.vercel.app/?figure=2027-CSAT-earth1-Q05-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-earth1-Q05-F01) | [JSON](../../reference/2027-CSAT-earth1-Q05-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/산점도·좌표%20표지/대표_지구과학Ⅰ_2027-CSAT-earth1-Q05-F01.png) · [SVG](../../reference/2027-CSAT-earth1-Q05-F01.svg) |
 | 수능 | 6번 F01 | 구간별 직선·운동 그래프 | 파형과 구간별 그래프 | [편집](https://kice-figure.vercel.app/?figure=2027-CSAT-earth1-Q06-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-CSAT-earth1-Q06-F01) | [JSON](../../reference/2027-CSAT-earth1-Q06-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/구간별%20직선·운동%20그래프/대표_지구과학Ⅰ_2027-CSAT-earth1-Q06-F01.png) |
@@ -58,6 +61,7 @@
 
 | 시험 | 문항 | 유형 | 주요 요소 | 에디터 | 파일 |
 | --- | --- | --- | --- | --- | --- |
+| 수능 | 1번 F01 | 퇴적 구조 블록 | 퇴적 구조 블록 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-earth1-Q01-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-earth1-Q01-F01) | [JSON](../../reference/2025-CSAT-earth1-Q01-F01.figure.json) · [원본](../../../reference/12_지질·지층%20단면/퇴적%20구조%20블록/대표_지구과학Ⅰ_2025-CSAT-earth1-Q01-F01.png) |
 | 수능 | 3번 F01 | 고도·수심별 연직 분포선 | 좌표 그래프 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-earth1-Q03-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-earth1-Q03-F01) | [JSON](../../reference/2025-CSAT-earth1-Q03-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/고도·수심별%20연직%20분포선/대표_지구과학Ⅰ_2025-CSAT-earth1-Q03-F01.png) · [SVG](../../reference/2025-CSAT-earth1-Q03-F01.svg) |
 | 수능 | 11번 F02 | 산점도·좌표 표지 | 좌표 그래프 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-earth1-Q11-F02) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-earth1-Q11-F02) | [JSON](../../reference/2025-CSAT-earth1-Q11-F02.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/산점도·좌표%20표지/대표_지구과학Ⅰ_2025-CSAT-earth1-Q11-F02.png) · [SVG](../../reference/2025-CSAT-earth1-Q11-F02.svg) |
 | 수능 | 16번 F01 | 층서·관입 단면 | 지층 단면과 주상도 · 식생과 지형 기호 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-earth1-Q16-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-earth1-Q16-F01) | [JSON](../../reference/2025-CSAT-earth1-Q16-F01.figure.json) · [원본](../../../reference/12_지질·지층%20단면/층서·관입%20단면/대표_지구과학Ⅰ_2025-CSAT-earth1-Q16-F01.png) |
@@ -82,6 +86,9 @@
 
 | 시험 | 문항 | 유형 | 주요 요소 | 에디터 | 파일 |
 | --- | --- | --- | --- | --- | --- |
+| 수능 | 2번 F01 | 퇴적 구조 블록 | 퇴적 구조 블록 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-earth1-Q02-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-earth1-Q02-F01) | [JSON](../../reference/2024-CSAT-earth1-Q02-F01.figure.json) · [원본](../../../reference/12_지질·지층%20단면/퇴적%20구조%20블록/대표_지구과학Ⅰ_2024-CSAT-earth1-Q02-F01.png) |
+| 수능 | 2번 F02 | 퇴적 구조 블록 | 퇴적 구조 블록 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-earth1-Q02-F02) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-earth1-Q02-F02) | [JSON](../../reference/2024-CSAT-earth1-Q02-F02.figure.json) · [원본](../../../reference/12_지질·지층%20단면/퇴적%20구조%20블록/대표_지구과학Ⅰ_2024-CSAT-earth1-Q02-F02.png) |
+| 수능 | 2번 F03 | 퇴적 구조 블록 | 퇴적 구조 블록 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-earth1-Q02-F03) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-earth1-Q02-F03) | [JSON](../../reference/2024-CSAT-earth1-Q02-F03.figure.json) · [원본](../../../reference/12_지질·지층%20단면/퇴적%20구조%20블록/대표_지구과학Ⅰ_2024-CSAT-earth1-Q02-F03.png) |
 | 수능 | 4번 F01 | 용기에 시료 넣기·혼합 | 유리 용기와 퇴적층 · 과학 삽화와 윤곽선 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-earth1-Q04-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-earth1-Q04-F01) | [JSON](../../reference/2024-CSAT-earth1-Q04-F01.figure.json) · [원본](../../../reference/11_실험%20장치·기구%20조립/용기에%20시료%20넣기·혼합/대표_지구과학Ⅰ_2024-CSAT-earth1-Q04-F01.png) |
 | 수능 | 6번 F01 | 풍향·풍속 관측 시계열 | 파형과 구간별 그래프 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-earth1-Q06-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-earth1-Q06-F01) | [JSON](../../reference/2024-CSAT-earth1-Q06-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/풍향·풍속%20관측%20시계열/대표_지구과학Ⅰ_2024-CSAT-earth1-Q06-F01.png) |
 | 수능 | 14번 F01 | 상태 경로·순환선 | 좌표 그래프 | [편집](https://kice-figure.vercel.app/?figure=2024-CSAT-earth1-Q14-F01) · [백지](https://kice-figure.vercel.app/?recreate=2024-CSAT-earth1-Q14-F01) | [JSON](../../reference/2024-CSAT-earth1-Q14-F01.figure.json) · [원본](../../../reference/01_데이터·함수·통계%20그래프/상태%20경로·순환선/대표_지구과학Ⅰ_2024-CSAT-earth1-Q14-F01.png) · [SVG](../../reference/2024-CSAT-earth1-Q14-F01.svg) |

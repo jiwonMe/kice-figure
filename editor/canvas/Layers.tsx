@@ -148,6 +148,7 @@ const icons: Record<string, LucideIcon> = {
   bubbleChart: Bubbles,
   examDialogue: MessagesSquare,
   radarChart: Radar,
+  sedimentBlock: Layers3,
   inclineTrack: Mountain,
   fieldDiagram: Magnet,
   worldMap: Globe2,

@@ -1,3 +1,5 @@
+import { SedimentBlockControls } from './earth/SedimentBlockControls'
+import type { SedimentBlockMark } from '../src/earth/sediment-block-types'
 import { RadarControls } from './charts/RadarControls'
 import type { RadarChartMark } from '../src/charts/radar-types'
 import { ExamDialogueControls } from './diagrams/ExamDialogueControls'
@@ -679,6 +681,8 @@ function Controls({
     return <ExamDialogueControls mark={m as ExamDialogueMark} {...{base,update,dataTab,focusPart,selectPart,fitDialogue}} />
   if (m.type === 'radarChart')
     return <RadarControls mark={m as RadarChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'sedimentBlock')
+    return <SedimentBlockControls mark={m as SedimentBlockMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'inclineTrack')
     return <InclineControls mark={m as InclineTrackMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'fieldDiagram')
