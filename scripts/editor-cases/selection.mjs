@@ -120,6 +120,8 @@ export default {
     await studio.getByRole("button", {name: "삽화 넣기", exact: true}).click();
     const first = page.locator('.drawing [data-layer="0"] image');
     await first.waitFor();
+    // The inserted layer renders before the modal finishes its draft save.
+    await studio.waitFor({state: "detached"});
     await page.keyboard.press("Control+d");
     await page.locator('.drawing [data-layer="1"] image').waitFor();
     await page.keyboard.press("Control+a");

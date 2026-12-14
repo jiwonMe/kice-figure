@@ -157,5 +157,6 @@ export function placeTools(
     y: y ?? Math.max(24, Math.min(view.h - 140, top + 16)),
     compact: y == null,
     below: y === y2,
+    selection: { x: left - margin / 2, y: top - margin / 2, w: right - left + margin, h: bottom - top + margin },
   }
 }

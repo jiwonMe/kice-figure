@@ -46,6 +46,13 @@
   stroke-width: 1.8;
   flex: none;
 }
+.canvas-properties .quick-grip {
+  cursor: grab;
+  width: 14px;
+  color: #aaa;
+  touch-action: none;
+}
+.canvas-properties .quick-grip:active { cursor: grabbing; }
 .canvas-properties .quick-fold {
   width: 19px;
   color: #bfbfbf;
@@ -300,6 +307,7 @@ button.quick-flag {
 .canvas-property-panel .quick-flag {
   padding: 0 7px;
 }
+.canvas-properties[data-dragging],
 .stage:has(.is-active, .copy-preview, .inline-label, .asset-target, .resize-frame[data-preview])
   .canvas-properties {
   visibility: hidden;

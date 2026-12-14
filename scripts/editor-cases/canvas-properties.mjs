@@ -22,6 +22,16 @@ export default {
     await numeric("실 길이").waitFor();
     const before = await last();
     await shot("canvas-quick");
+    const grip=ctrl("바로 조절 막대 이동");
+    const initial=await bar.boundingBox();
+    await drag(grip,-63,47);
+    await wait();
+    const moved=await bar.boundingBox();
+    assert(Math.hypot(moved.x-initial.x,moved.y-initial.y)>40);
+    await grip.dblclick();
+    await wait();
+    const reset=await bar.boundingBox();
+    assert(Math.hypot(reset.x-initial.x,reset.y-initial.y)<2);
     await change("실 길이", "60+43");
     assert.equal((await last()).length, 103);
     assert.equal(

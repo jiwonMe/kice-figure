@@ -7,6 +7,7 @@ import {
   ChevronDown,
   Ellipsis,
   FlipHorizontal2,
+  GripVertical,
   Maximize2,
   Minimize2,
   Pin,
@@ -21,6 +22,7 @@ import type { LayerBox } from '../../src/workspace/layer-geometry'
 import type { SelectionTools } from './useSelection'
 import { Numeric } from '../properties/PropertyControls'
 import { PaintField } from '../properties/PaintField'
+import { clearToolbar } from './property-placement'
 import { placeTools, primaryFields, shortTitle } from './property-priority'
 import { markPath, type Update } from '../model'
 import { applyKitAction, colorItems, type KitAction } from '../../src/probability/operations'
@@ -232,6 +234,9 @@ export function CanvasProperties({ store, type, frame, z, tools: t, update, pan,
     toggle = store.setCompact
   const [length, measure] = useState(260)
   const root = useRef<HTMLDivElement>(null)
+  type XY = { x: number; y: number }
+  const [manual, move] = useState<XY>()
+  const grip = useRef<XY | undefined>(undefined)
   const [anchor, lock] = useState<{ x: number; y: number }>()
   const scope = type + (t.inside ? '#part' : '')
   const pins = store.pinned(scope)
@@ -265,20 +270,52 @@ export function CanvasProperties({ store, type, frame, z, tools: t, update, pan,
   const tint = fields.find((q) => q.kind === 'paint' && !visible.includes(q))
   const any = !!place && (fields.length > 0 || tools || t.canFrame)
   useLayoutEffect(() => {
+    grip.current = undefined
+    move(undefined)
     lock(undefined)
     expand(false)
   }, [select])
   useLayoutEffect(() => {
     if (!any || !root.current) return
     const el = root.current
+    // A native drag can start outside the stage. Clear the entire drop
+    // surface before the first dragover, including the new piece's hotspot.
+    const hide = () => el.setAttribute('data-dragging', '')
+    const show = () => el.removeAttribute('data-dragging')
+    const down = (e: PointerEvent) => {
+      if (e.button === 0 && e.target instanceof Element && e.target.closest('[draggable="true"]')) hide()
+      else show()
+    }
+    document.addEventListener('pointerdown', down, true)
+    document.addEventListener('pointerup', show, true)
+    window.addEventListener('blur', show)
+    document.addEventListener('dragstart', hide, true)
+    document.addEventListener('dragend', show, true)
+    document.addEventListener('drop', show, true)
     const size = () => measure(el.offsetWidth)
     const ob = new ResizeObserver(size)
     ob.observe(el)
     size()
-    return () => ob.disconnect()
+    return () => {
+      ob.disconnect()
+      document.removeEventListener('pointerdown', down, true)
+      document.removeEventListener('pointerup', show, true)
+      window.removeEventListener('blur', show)
+      document.removeEventListener('dragstart', hide, true)
+      document.removeEventListener('dragend', show, true)
+      document.removeEventListener('drop', show, true)
+    }
   }, [any])
+  const position = useRef<XY>({ x: 0, y: 0 })
+  useLayoutEffect(() => {
+    const el = root.current
+    if (!el || !place || !any) return
+    const here = anchor ?? clearToolbar(el, manual ?? place, place.selection, !!manual)
+    position.current = here
+    el.style.left = here.x + 'px'
+    el.style.top = here.y + 'px'
+  })
   if (!place || !any) return null
-  const here = anchor ?? place
   return (
     <div
       className="canvas-properties"
@@ -288,10 +325,9 @@ export function CanvasProperties({ store, type, frame, z, tools: t, update, pan,
       data-small={small || undefined}
       data-folded={collapsed || undefined}
       ref={root}
-      style={{ left: here.x, top: here.y }}
       onPointerDown={(e) => {
         e.stopPropagation()
-        if ((e.target as HTMLElement).closest('.numeric-field')) lock({ x: here.x, y: here.y })
+        if ((e.target as HTMLElement).closest('.numeric-field')) lock(position.current)
       }}
       onPointerMove={(e) => e.stopPropagation()}
       onPointerUp={(e) => {
@@ -319,6 +355,44 @@ export function CanvasProperties({ store, type, frame, z, tools: t, update, pan,
         </button>
       ) : (
         <>
+          <button
+            className="quick-grip"
+            aria-label="바로 조절 막대 이동"
+            title="드래그로 이동 · 두 번 클릭하면 선택을 따라가기"
+            aria-pressed={!!manual}
+            onPointerDown={(e) => {
+              if (e.button !== 0) return
+              const here = position.current
+              grip.current = { x: e.clientX - here.x, y: e.clientY - here.y }
+              e.currentTarget.setPointerCapture(e.pointerId)
+            }}
+            onPointerMove={(e) => {
+              if (!grip.current || !e.currentTarget.hasPointerCapture(e.pointerId)) return
+              move({ x: e.clientX - grip.current.x, y: e.clientY - grip.current.y })
+            }}
+            onLostPointerCapture={() => {
+              grip.current = undefined
+            }}
+            onKeyDown={(e) => {
+              if (['Enter', ' ', 'Home'].includes(e.key)) {
+                e.preventDefault()
+                move(undefined)
+                return
+              }
+              if (!e.key.startsWith('Arrow')) return
+              e.preventDefault()
+              e.stopPropagation()
+              const { x, y } = position.current
+              const step = e.shiftKey ? 32 : 8
+              move({
+                x: x + step * (Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft')),
+                y: y + step * (Number(e.key === 'ArrowDown') - Number(e.key === 'ArrowUp')),
+              })
+            }}
+            onDoubleClick={() => move(undefined)}
+          >
+            <GripVertical />
+          </button>
           <button
             className="quick-fold"
             aria-label="바로 조절 접기"

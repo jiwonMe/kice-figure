@@ -326,7 +326,7 @@ async function horizontalRig(ctx, second) {
       await wait();
       const grip = ctx.h("R2 앞쪽 실 끝");
       await ctx.drag(grip, -22, 0);
-      assert(Number(await page.getByRole("spinbutton", {name: "앞쪽 끝 위치"}).inputValue()) < 0.36);
+      assert(Number(await page.getByRole("spinbutton", {name: "앞쪽 끝 위치", exact:true}).inputValue()) < 0.36);
       await numbers("앞쪽 끝 위치", 0);
       await numbers("뒤쪽 끝 위치", 0.902);
       await numbers("잘린 끝 휘어짐", -4);
