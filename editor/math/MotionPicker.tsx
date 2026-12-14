@@ -58,6 +58,7 @@ type Props = {
   choose: (name: string) => void
   highlight: (id?: string) => void
   reset: (ids?: string[]) => void
+  held: boolean
   connect: (item: Constant) => void
   edit: () => void
   rename: () => void
@@ -81,6 +82,7 @@ export function MotionPicker({
   reset,
   pick,
   more,
+  held,
   connect,
   edit,
   rename,
@@ -99,11 +101,14 @@ export function MotionPicker({
   const stack = useMemo(() => (p ? pointStack(ins.points, p, z) : []), [ins, p, z])
   const stacked = stack.length > 1
   const constants = m.constants ?? []
-  const value = current?.inactive
-    ? '고정 · 기준 변경'
-    : local
-      ? local.join(' ')
-      : (current?.caption ?? current?.name ?? (constants.length ? '상수 연결' : '위치 고정'))
+  const instant = m.prospective && constants[0]
+  const value = instant
+    ? instant.curve + ' · ' + instant.text + ' 조절'
+    : current?.inactive
+      ? '고정 · 기준 변경'
+      : local
+        ? local.join(' ')
+        : (current?.caption ?? current?.name ?? (constants.length ? '상수 연결' : '위치 고정'))
   const links = useMemo(
     () =>
       coordinateLinks(source)
@@ -129,7 +134,8 @@ export function MotionPicker({
     const q = readSource(proposal.dsl).byId.get(m.id)
     return q && dimension(m, q)?.join(' ')
   }, [proposal, !!local, m])
-  const nameWidth = (current ? Math.min(195, Math.max(96, 84 + compact.length * 10)) : 106) + (stacked ? 25 : 0)
+  const nameWidth =
+    (current || instant ? Math.min(195, Math.max(96, 84 + compact.length * 10)) : 106) + (stacked ? 25 : 0)
   const span = nameWidth + (editable ? 28 : 0)
   const { bar, placement } = useMotionPosition(p, source, output, z, span)
   if (!p || !placement) return null
@@ -167,9 +173,11 @@ export function MotionPicker({
                   ? '이동 기준 선택 · ' + value
                   : current
                     ? m.id + ' 이동 · ' + value + ' 연동'
-                    : constants.length
-                      ? '함수식의 숫자를 골라 끌어서 조절합니다'
-                      : '작도 관계로 위치가 정해진 점입니다'
+                    : instant
+                      ? '점을 끌면 ' + instant.curve + '의 ' + instant.text + '을 함께 바꿉니다'
+                      : constants.length
+                        ? '함수식의 숫자를 골라 끌어서 조절합니다'
+                        : '작도 관계로 위치가 정해진 점입니다'
             }
           >
             {stacked ? (
@@ -244,9 +252,13 @@ export function MotionPicker({
           )}
           {!current && (
             <div className="mc-constant-hint">
-              {constants.length
-                ? '상수를 선택하면 점을 끌어 그 값을 조절할 수 있어요.'
-                : '연결된 식과 작도 조건에 따라 위치가 정해져요.'}
+              {held
+                ? '놓은 위치로 옮길 때 바꿀 상수를 선택하세요. Esc로 취소합니다.'
+                : instant
+                  ? '점을 끌면 이 값이 함께 바뀝니다. 먼저 연결해 수치를 입력할 수도 있어요.'
+                  : constants.length
+                    ? '상수를 선택하면 점을 끌어 그 값을 조절할 수 있어요.'
+                    : '연결된 식과 작도 조건에 따라 위치가 정해져요.'}
             </div>
           )}
           {constants.map((item) => (

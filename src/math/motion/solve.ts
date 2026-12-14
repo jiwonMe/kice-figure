@@ -5,7 +5,8 @@ import {choice, inputWriter, keyOf, normalized, pointMotions, snapSliders} from 
 import {coupledInputs} from "./coupled.js";
 import {circularTarget} from "./circular-target.js";
 import {measure} from "./measure.js";
-import {effectiveDrives} from "./study.js";
+import {connectConstant, type Constant} from "./constants.js";
+import {effectiveDrives, studyPoint} from "./study.js";
 import {closestMotion} from "./least-squares.js";
 
 export type MotionRequest = {
@@ -13,6 +14,8 @@ export type MotionRequest = {
   delta: Vec;
   frame: Frame;
   drive?: string;
+  /** A deliberate gesture on a point defined only by literal functions. */
+  constant?: Constant | "discover";
   /** Explicit choices in a multi-point gesture, scoped to each point ID. */
   drives?: Record<string, string>;
   /** A nearby point on the selected guide. No effect outside its input. */
@@ -20,10 +23,30 @@ export type MotionRequest = {
   /** For numeric entry, an omitted coordinate is allowed to follow the construction. */
   coordinates?: "x" | "y" | "xy";
 };
-export type Response = {dsl: string; detail: string; error: number; distance: number};
+export type Response = {dsl: string; detail: string; error: number; distance: number; choose?: true};
 
 export function solveMotion(m: MathDiagramMark, request: MotionRequest): Response {
   const {ids, delta, frame, drive} = request;
+  if (request.constant && ids.length === 1) {
+    // The drag may be faster than the background mobility check.
+    // A choice between multiple coefficients always belongs to the author.
+    const options =
+      request.constant === "discover" ? (studyPoint(m, ids[0], frame)?.constants ?? []) : [request.constant];
+    if (!options.length) throw Error("이 점은 식과 작도 조건으로 위치가 정해집니다.");
+    if (options.length > 1)
+      return {
+        dsl: m.dsl,
+        detail: "놓고 조절할 상수를 선택하세요",
+        choose: true,
+        error: Math.hypot(delta.x, delta.y),
+        distance: 0,
+      };
+    const item = options[0];
+    const dsl = connectConstant(m.dsl, item);
+    const result = solveMotion({...m, dsl}, {...request, constant: undefined, drive: "변수 " + item.variable});
+    if (result.dsl === dsl) return {...result, dsl: m.dsl};
+    return {...result, detail: item.curve + "의 " + item.text + " → " + result.detail.split(" ").at(-1)};
+  }
   const original = readSource(m.dsl);
   const s = original.frame ? original : readSource(setFrame(m.dsl, frame));
   const map = pointMotions(s);

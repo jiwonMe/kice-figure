@@ -41,6 +41,7 @@ export type Motion = {
   fixed: boolean;
   primary?: boolean;
   constants?: Constant[];
+  prospective?: Drive;
 };
 export type Motions = Map<string, Motion>;
 export const canChooseDrive = (m: Motion) => !m.local || m.fixed || m.drives.some((d) => d.support);

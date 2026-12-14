@@ -2,6 +2,81 @@ import assert from "node:assert/strict";
 import {handles, position, moved} from "./points.mjs";
 
 export default {
+  async mathDragCoefficient({page, get, drag, wait, shot}) {
+    await page.goto("http://figure.test/?math=TRI-05");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("A").waitFor();
+    const dsl = (await get()).dsl;
+    const [a, b, m] = await Promise.all(["A", "B", "M"].map((id) => position(h(id))));
+    await h("A").click();
+    await direct.locator('[data-motion-guide="A"] [data-motion-locus="sampled"]').waitFor();
+    assert.equal(await h("A").getAttribute("data-motion"), "coefficient");
+    await shot("math-first-coefficient");
+    assert.equal((await get()).dsl, dsl);
+    await page.mouse.move(...a);
+    await page.mouse.down();
+    await page.mouse.move(a[0] + 15, a[1] - 12, {steps: 5});
+    await direct
+      .locator(".mc-coord")
+      .filter({hasText: /g의 0.55 →/})
+      .waitFor();
+    await shot("math-coefficient-live");
+    await page.keyboard.press("Escape");
+    await page.mouse.up();
+    await wait(200);
+    assert.equal((await get()).dsl, dsl);
+    await drag(h("A"), 15, -12);
+    await wait(400);
+    const after = (await get()).dsl;
+    assert.match(after, /@let: coef_g =/);
+    assert.doesNotMatch(after, /@let: coef_g = 0.55\n/);
+    const [x, y] = await position(h("A"));
+    assert(x > a[0] + 6 && y < a[1] - 5);
+    await moved(h("B"), b, a[0] - x, y - a[1], 0.5);
+    await moved(h("M"), m, 0, y - a[1], 0.5);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(270);
+    assert.equal((await get()).dsl, dsl);
+    await h("M").click();
+    await page.keyboard.press("Shift+ArrowUp");
+    await wait(410);
+    const zoom = await direct.locator(".mc-surface").evaluate((el) => el.getScreenCTM().d);
+    await moved(h("M"), m, 0, -10 * zoom, 0.15);
+    assert.match((await get()).dsl, /@let: coef_g =/);
+  },
+  async mathChooseCoefficient({page, get, drag, wait, shot}) {
+    await page.getByLabel("JSON 파일 열기").setInputFiles("test/math/fixtures/two-coefficients.kicedraw");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("P").waitFor();
+    const initial = (await get()).dsl;
+    const start = await position(h("P"));
+    const action = page.getByRole("menuitem", {name: "f의 1 연결", exact: true});
+    await drag(h("P"), 19, 6);
+    await action.waitFor();
+    await page.getByText(/놓은 위치로 옮길 때/).waitFor();
+    await wait(250);
+    await shot("math-choose-coefficient");
+    await page.keyboard.press("Escape");
+    await action.waitFor({state: "hidden"});
+    assert.equal((await get()).dsl, initial);
+    await drag(h("P"), 19, 6);
+    await action.click();
+    await wait(430);
+    await moved(h("P"), start, 19, 0);
+    const after = (await get()).dsl;
+    assert.match(after, /2\*x-\(\$\{coef_f2\}\)/);
+    assert.doesNotMatch(after, /@let: coef_f = /);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(270);
+    assert.equal((await get()).dsl, initial);
+    await h("P").click({button: "right"});
+    await action.click();
+    await wait(410);
+    await moved(h("P"), start, 0, 0, 0.1);
+    assert.match((await get()).dsl, /@let: coef_f2 = 1\n/);
+  },
   async mathNearby({page, get, shot, wait, drag}) {
     await page.getByLabel("JSON 파일 열기").setInputFiles("test/math/fixtures/chord.kicedraw");
     const direct = page.locator(".mc-direct"),

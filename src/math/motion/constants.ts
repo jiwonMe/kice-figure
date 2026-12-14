@@ -10,7 +10,8 @@ export type Constant = {
   variable: string;
 };
 
-// Only a user's explicit choice changes a formula. Domain bounds, powers,
+// A gesture may bind a sole effective coefficient. Several candidates
+// require an explicit choice in the menu. Domain bounds, powers,
 // subscripts in identifiers, existing substitutions and solver equations
 // are not coefficients. A repeated number denotes separate occurrences.
 export function functionConstants(s: Source, id: string): Constant[] {

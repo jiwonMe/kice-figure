@@ -1,0 +1,8 @@
+@version: "1.1.0"
+@printWidthMm: 65
+@frame: x=-2, y=-3.5, width=6.5, height=7.2
+@axes: xMin=-1.75, xMax=3.75, yMin=-3, yMax=3
+f: Function("2*x-1", xMin=-0.8, xMax=1.75)
+P: Intersect(f, Axis(x), index=0)
+---annotations---
+ann_P: Annotation(P, visible=true, label="$\mathrm{P}$", labelPosition="bottom-right", pointSize=2.5)

@@ -36,6 +36,10 @@ export function motionHint(motion: Motion, q: Declaration, name?: string) {
           (motion.drives.length > 1 ? ' · 우클릭으로 이동 기준 선택' : ''),
       ]
   }
+  if (motion.prospective && motion.constants?.length === 1) {
+    const item = motion.constants[0]
+    return ['함수와 함께 이동', '끌어서 ' + item.curve + '의 ' + item.text + ' 조절 · 우클릭으로 먼저 연결']
+  }
   if (!drive)
     return [
       kindTitle(q),
@@ -122,10 +126,10 @@ type Props = {
  * behind hit targets. Never include controls in the print scene. */
 export function PointTrace({ source, q, motion, ins, z, drive, interactive }: Props) {
   const p = ins.points[q.id]
-  if (!p || motion.fixed) return null
+  if (!p || (motion.fixed && !motion.prospective)) return null
   const hit = interactive ? q.id : undefined
   const { points, paths } = ins
-  const group = choice(motion, drive)
+  const group = choice(motion, drive) ?? motion.prospective
   if (group?.inactive || (isFree(q) && !group?.support)) return null
   const direction = group?.axis === undefined && !group?.support ? pointAxis(q, points) : group?.axis
   const track =
@@ -226,7 +230,7 @@ export function PointGlyph({ motion, active, ink }: { motion: Motion; active: bo
     return (
       <>
         <path d="M0 -5.4L5.4 0 0 5.4 -5.4 0Z" stroke={ink} fill={color} strokeWidth={1.25} />
-        {!motion.fixed && <circle r={1.8} fill={stroke} />}
+        {(!motion.fixed || motion.prospective) && <circle r={1.8} fill={stroke} />}
       </>
     )
   return (

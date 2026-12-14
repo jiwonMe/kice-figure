@@ -54,11 +54,12 @@ export function pointIntent(
         step,
       );
       const delta = {x: (target.x - start.x) * c.scale, y: (start.y - target.y) * c.scale};
-      const group = !multiple && choice(m, drive);
+      const group = !multiple && (choice(m, drive) ?? m.prospective);
       const seed = group && group.locus ? alongLocus(group.locus, c.canvas(target)) : undefined;
       return {
         ids: multiple ? selected : [hit.id],
         drive: multiple ? undefined : drive,
+        ...(!multiple && m.fixed && {constant: m.constants?.length === 1 ? m.constants[0] : ("discover" as const)}),
         ...(multiple &&
           preferences?.size && {
             drives: Object.fromEntries(selected.filter((k) => preferences.has(k)).map((k) => [k, preferences.get(k)!])),

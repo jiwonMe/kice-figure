@@ -21,6 +21,7 @@ const fixture = (code: string) => {
 test("a plate with unprinted handles exposes the controls needed to start editing", () => {
   for (const [name, ids] of Object.entries({
     mathLimits: "P Q",
+    "TRI-05": "A B M",
     "EXP-02": "V1 V2 H1 H2",
     "SPC-04": "O A B C U D E F",
     "2024-JUN-math_geo-Q30": "V H R",

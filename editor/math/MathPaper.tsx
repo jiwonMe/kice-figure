@@ -15,7 +15,7 @@ import { pointT } from '../../src/math/motion/path'
 import { toggleIds, constrained, centerOf, type Handle } from '../../src/math/manipulate'
 import { canPick, type Tool, type Hit } from '../../src/math/construction'
 import { usePointMotions } from './usePointMotions'
-import { connectConstant } from '../../src/math/motion/constants'
+import { connectConstant, functionConstants } from '../../src/math/motion/constants'
 import { cyclePoint, nearestPoint, pointStack } from '../../src/math/motion/stack'
 import { choice } from '../../src/math/motion/inputs'
 import type { MotionRequest } from '../../src/math/motion/solve'
@@ -100,6 +100,10 @@ export function MathPaper(props: Props) {
     drivers.get(focus ?? selected[0]),
   )
   const [expanded, expand] = useState(false)
+  const [waitingForConstant, deferGesture] = useState<MotionRequest>()
+  useEffect(() => {
+    if (!expanded) deferGesture(undefined)
+  }, [expanded])
   const [initial, picking] = useState<string[]>()
   const addPoints = () => {
     expand(false)
@@ -196,7 +200,9 @@ export function MathPaper(props: Props) {
             if (handle?.part === 'seed' && frame && seeds?.[handle.id])
               measure(seedReadout(coordinates(frame, r.scene).world(seeds[handle.id])))
             if (typeof dsl !== 'string' && r.motion)
-              measure(r.motion.distance < 0.001 ? '이 방향으로는 이동할 수 없어요' : r.motion.detail)
+              measure(
+                r.motion.distance < 0.001 && !r.motion.choose ? '이 방향으로는 이동할 수 없어요' : r.motion.detail,
+              )
             alert('')
           }
         },
@@ -218,13 +224,15 @@ export function MathPaper(props: Props) {
     const seq = ++version.current
     const current = () => seq === version.current
     let option: EditOption | undefined
+    let held: MotionRequest | undefined
     offer(undefined)
     request(true)
     try {
       const result = await compute(value)
       if (!current()) return
       show(result)
-      if (result.dsl !== mark.dsl) {
+      if (result.motion?.choose && typeof value !== 'string') held = value
+      else if (result.dsl !== mark.dsl) {
         const changed = await commit({ dsl: result.dsl, ids })
         if (direct && changed && ids.some((id) => !src.byId.has(id))) select(ids)
       } else if (result.motion?.distance !== undefined && result.motion.distance < 0.001)
@@ -244,6 +252,10 @@ export function MathPaper(props: Props) {
       if (current()) {
         stop()
         offer(option)
+        if (held) {
+          deferGesture(held)
+          expand(true)
+        }
       }
     }
   }
@@ -276,7 +288,7 @@ export function MathPaper(props: Props) {
       }
       const id = ids[0],
         from = ins.points[id]
-      if (!from || (motions.get(id)?.fixed && ids.length === 1)) return
+      if (!from) return
       const next = pointIntent(
         src,
         motions,
@@ -422,13 +434,13 @@ export function MathPaper(props: Props) {
       return
     }
     const q = src.byId.get(h.id)
-    if (h.part === 'point' && a.ids.length === 1 && motions.get(h.id)?.fixed) {
+    if (
+      h.part === 'point' &&
+      a.ids.length === 1 &&
+      motions.get(h.id)?.fixed &&
+      !functionConstants(src, h.id).length
+    ) {
       if (finish) {
-        if (motions.get(h.id)?.constants?.length) {
-          stop()
-          expand(true)
-          return
-        }
         props.warn('이 점은 고정된 식과 조건으로 결정됩니다. 연결된 경로나 함수식을 편집하세요.')
         stop()
       }
@@ -746,9 +758,14 @@ export function MathPaper(props: Props) {
           choose={(name) => prefer(selectedPoint.id, name)}
           highlight={spotlight}
           reset={(ids) => props.choices.reset(ids ?? [selectedPoint.id])}
+          held={waitingForConstant?.ids[0] === selectedPoint.id}
           connect={(item) => {
-            prefer(selectedPoint.id, '변수 ' + item.variable)
-            void submitEdit(connectConstant(output.dsl, item), [selectedPoint.id])
+            const held = waitingForConstant?.ids[0] === selectedPoint.id && waitingForConstant
+            if (held) void submitEdit({ ...held, constant: item }, [selectedPoint.id], selectedPoint.id)
+            else {
+              prefer(selectedPoint.id, '변수 ' + item.variable)
+              void submitEdit(connectConstant(output.dsl, item), [selectedPoint.id])
+            }
           }}
           rename={() => rename(selectedPoint.id)}
           edit={() => {

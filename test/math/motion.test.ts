@@ -327,6 +327,60 @@ test("opting in to one literal keeps both intersection branches, midpoint and pr
   assert.throws(() => connectConstant(c.dsl, choice), /함수식이 바뀌었/);
 });
 
+test("the first deliberate drag can promote a sole active literal in a single reversible edit", () => {
+  const doc = view(mathLibrary.find((q) => q.code === "TRI-05")!.dsl);
+  for (const id of ["A", "B", "M"]) {
+    const study = studyPoint(doc.m, id, doc.inspection.frame!, {zoom: 1})!;
+    assert(study.prospective?.locus?.arms.length);
+    const frame = doc.inspection.frame!,
+      delta = {x: id === "A" ? 14 : id === "B" ? -14 : 0, y: -10};
+    const fast = solveMotion(doc.m, {ids: [id], frame, delta, constant: "discover"});
+    const measured = solveMotion(doc.m, {ids: [id], frame, delta, constant: study.constants![0]});
+    assert.equal(measured.dsl, fast.dsl);
+    assert.match(fast.detail, /^g의 0.55 → /);
+    const moved = view(fast.dsl);
+    assert(moved.world("A").y > doc.world("A").y);
+    near(moved.world("A").x + moved.world("B").x, Math.PI);
+    near(moved.world("M").y, moved.world("B").y);
+    assert.equal(
+      fast.dsl.replace(/^@let: coef_g = .*$/m, "@let: coef_g = 0.55"),
+      connectConstant(doc.dsl, study.constants![0]),
+    );
+    assert.equal(solveMotion(doc.m, {ids: [id], frame, delta: {x: 0, y: 0}, constant: "discover"}).dsl, doc.dsl);
+  }
+  const noMove = solveMotion(doc.m, {
+    ids: ["M"],
+    frame: doc.inspection.frame!,
+    delta: {x: 15, y: 0},
+    constant: "discover",
+  });
+  assert.equal(noMove.dsl, doc.dsl);
+});
+test("ambiguity preserves the untouched source until a particular coefficient is picked", () => {
+  const doc = view(readFileSync("test/math/fixtures/two-coefficients.kicedraw", "utf8"));
+  const frame = doc.inspection.frame!;
+  const study = studyPoint(doc.m, "P", frame, {zoom: 1})!;
+  assert(!study.prospective);
+  assert.deepEqual(
+    study.constants?.map((c) => c.text),
+    ["2", "1"],
+  );
+  const target = {ids: ["P"], frame, delta: {x: 16, y: 4}};
+  const ask = solveMotion(doc.m, {...target, constant: "discover"});
+  assert(ask.choose);
+  assert.equal(ask.dsl, doc.dsl);
+  for (const item of study.constants!) {
+    const moved = view(solveMotion(doc.m, {...target, constant: item}).dsl);
+    delta(doc.points.P, moved.points.P, 16, 0);
+    assert.equal(
+      moved.dsl.replace(/^@let: (coef_f\d*) = .*$/m, "@let: $1 = " + item.text),
+      connectConstant(doc.dsl, item),
+    );
+  }
+  const fixed = view(source('f: Function("x^2-2*x", xMin=-1, xMax=3)\nP: Intersect(f,Axis(x),index=0)'));
+  assert.throws(() => solveMotion(fixed.m, {...target, frame: fixed.inspection.frame!, constant: "discover"}), /조건/);
+});
+
 test("coefficient choices exclude powers, named inputs, branch indices, bounds and ineffective terms", () => {
   const a = view(
     source('f: Function("x^2-2*x", xMin=-1,xMax=3)\nP: Intersect(f,Axis(x),index=0)\nQ: Intersect(f,Axis(x),index=1)'),

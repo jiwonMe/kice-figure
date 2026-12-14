@@ -104,6 +104,7 @@ export function studyPoint(m: MathDiagramMark, id: string, frame: Frame, trace?:
   if (!candidates.length) return motion;
   const at = measure(s, m.width, [id], [])([]);
   if (!at) return motion;
+  let prospective: Drive | undefined;
   const constants = candidates.filter((item) => {
     const next = readSource(connectConstant(s.lines.join("\n"), item));
     const input = pointMotions(next)
@@ -116,8 +117,22 @@ export function studyPoint(m: MathDiagramMark, id: string, frame: Frame, trace?:
     if (!initial || Math.hypot(initial[0] - at[0], initial[1] - at[1]) > 0.001) return false;
     return [...variations(input, input.value, 0.003)].some((value) => {
       const p = probe([value]);
-      return p && Math.hypot(p[0] - at[0], p[1] - at[1]) > Math.max(0.00001, m.width * 1e-7);
+      if (!p || Math.hypot(p[0] - at[0], p[1] - at[1]) <= Math.max(0.00001, m.width * 1e-7)) return false;
+      const axis = unit(p[0] - at[0], p[1] - at[1]);
+      prospective = {name: "변수 " + item.variable, inputs: [input], axis};
+      return true;
     });
   });
-  return constants.length ? {...motion, constants} : motion;
+  // Sampling uses a private source. Hover, selection and a cancelled
+  // gesture must never turn a formula literal into a document edit.
+  if (constants.length !== 1 || !prospective) return {...motion, constants};
+  if (trace) {
+    const next = readSource(connectConstant(s.lines.join("\n"), constants[0]));
+    const run = measure(next, m.width, [id], prospective.inputs);
+    prospective.locus = traceLocus(prospective.inputs[0], trace.zoom, (value) => {
+      const pt = run([value]);
+      return pt && {x: pt[0], y: pt[1]};
+    });
+  }
+  return {...motion, constants, prospective};
 }

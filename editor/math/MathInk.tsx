@@ -365,7 +365,7 @@ export function MathGizmos({
         if (!q || !allow(id)) return null
         const motion = motions.get(id)
         if (!motion) return null
-        const drag = !motion.fixed,
+        const drag = !motion.fixed || !!motion.prospective,
           picked = picking ? active.has(id) : on(id),
           ink = drag ? blue : violet
         if (isolate && !picked) return null
@@ -378,7 +378,7 @@ export function MathGizmos({
             key={id}
             data-mid={id}
             data-part="point"
-            data-motion={motion.local ?? (motion.fixed ? 'fixed' : 'linked')}
+            data-motion={motion.local ?? (motion.prospective ? 'coefficient' : motion.fixed ? 'fixed' : 'linked')}
             role="button"
             tabIndex={tool === 'select' ? 0 : undefined}
             aria-pressed={active.has(id)}

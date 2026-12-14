@@ -11,7 +11,7 @@ import type { MathResult } from '../../src/math/render'
 export type Output = MathResult & {
   dsl: string
   inspection: MathInspection
-  motion?: { detail: string; distance: number; error: number }
+  motion?: { detail: string; distance: number; error: number; choose?: true }
 }
 export type Request = {
   id: number
@@ -53,7 +53,9 @@ self.onmessage = async ({
       value: {
         ...result,
         dsl,
-        ...(moved && { motion: { detail: moved.detail, distance: moved.distance, error: moved.error } }),
+        ...(moved && {
+          motion: { detail: moved.detail, distance: moved.distance, error: moved.error, choose: moved.choose },
+        }),
         inspection: inspectMath({ ...mark, dsl }, result),
       },
     }
