@@ -1,3 +1,4 @@
+import { MathStyleGrips } from './MathStyleGrips'
 import { memo } from 'react'
 import { isFree, type Source } from '../../src/math/source'
 import { linkedPoints, kindTitle } from '../../src/math/edit'
@@ -146,6 +147,7 @@ export function MathGizmos({
   hover,
   allow,
   direct,
+  drill,
   tool,
 }: {
   source: Source
@@ -155,18 +157,24 @@ export function MathGizmos({
   hover?: string
   allow: (id: string) => boolean
   direct: boolean
+  drill: boolean
   tool: Tool
 }) {
   const { points, paths, labels } = o.inspection
   const active = new Set(selected),
     related = new Set(linkedPoints(s, selected))
   const on = (id: string) => active.has(id) || id === hover
+  const targets = new Set([
+    selected.find((key) => points[key]),
+    selected.find((key) => paths[key]),
+    selected.find((key) => labels[key]),
+  ])
   return (
     <g className="mc-gizmos" pointerEvents="none">
       {Object.entries(paths).map(([id, d]) => {
         const row = s.byId.get(id)
         if (!row) return null
-        const enabled = !direct && allow(id)
+        const enabled = (!direct || drill || active.has(id)) && allow(id)
         return (
           <g key={id}>
             {on(id) && <path d={d} stroke={blue} strokeWidth={2.4 / z} opacity={0.8} fill="none" />}
@@ -278,9 +286,13 @@ export function MathGizmos({
           ? '점 이동'
           : q.kind === 'PointOnPath'
             ? '경로를 따라 이동'
-            : q.kind === 'RotatePoint'
+            : q.kind === 'RotatePoint' || q.kind === 'ArcEnd'
               ? '회전 · Shift 15°'
-              : '연결된 점 · 기준점을 이동하세요'
+              : q.kind === 'Division'
+                ? '내분비 조절 · Shift 10%씩'
+                : q.kind === 'DilatePoint'
+                  ? '배율 조절 · Shift 0.1씩'
+                  : '연결된 점 · 기준점을 이동하세요'
         return (
           <g
             key={id}
@@ -306,6 +318,7 @@ export function MathGizmos({
           </g>
         )
       })}
+      {tool === 'select' && [...targets].map((id) => id && <MathStyleGrips key={id} id={id} s={s} v={o} z={z} />)}
     </g>
   )
 }

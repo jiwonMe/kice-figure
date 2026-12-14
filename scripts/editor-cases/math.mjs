@@ -2,6 +2,81 @@ import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 
 export default {
+  async mathHandles({page, wait, drag, shot, get}) {
+    await page.goto("http://figure.test/?math=mathTriangle");
+    const direct = page.locator(".mc-direct");
+    const part = (id, k, area = direct) => area.locator('[data-mid="' + id + '"][data-part="' + k + '"]');
+    const mark = async () => (await get()).dsl;
+    await part("A", "point").click();
+    await part("A", "labelSize").waitFor();
+    await shot("math-point-tools");
+    const before = await mark();
+    const label = part("A", "labelSize");
+    const p = await part("A", "label").boundingBox(),
+      tip = await label.boundingBox();
+    const sign = tip.x > p.x ? 1 : -1;
+    await drag(label, 18 * sign, -14 * sign);
+    assert.notEqual(await mark(), before);
+    assert.match(await mark(), /labelSize=/);
+    await part("A", "pointSize").dblclick();
+    await wait();
+    assert((await mark()).includes("pointSize=3"));
+    await page.keyboard.down("Control");
+    const path = part("AB", "body");
+    await path.waitFor();
+    const pos = await path.evaluate((el) => {
+      const p = el.getPointAtLength(el.getTotalLength() * 0.45).matrixTransform(el.getScreenCTM());
+      return [p.x, p.y];
+    });
+    await page.mouse.click(...pos);
+    await page.keyboard.up("Control");
+    await part("AB", "lineWidth").waitFor();
+    await drag(part("AB", "lineWidth"), 0, -17);
+    assert.match(await mark(), /Annotation\(AB, .*lineWidth=/);
+    await part("AB", "lineWidth").dblclick();
+    await wait();
+    assert.match(await mark(), /Annotation\(AB, .*lineDash=/);
+    await shot("math-line-tools");
+    await page.locator(".mc-inspector .mc-primary").click();
+    const modal = page.locator(".ms-dialog");
+    await part("B", "point", modal).click();
+    await part("C", "point", modal).click({modifiers: ["Shift"]});
+    const quick = modal.getByRole("toolbar", {name: "작도 바로 조절"});
+    await quick.waitFor();
+    const chip = quick.locator('.numeric-field[data-chip="점 크기"] .num-handle');
+    await drag(chip, 25, 0);
+    await shot("math-pair-tools");
+    await modal.getByRole("button", {name: "적용", exact: true}).click();
+    await modal.waitFor({state: "hidden"});
+    assert.match(await mark(), /Annotation\(B, .*pointSize=2.5/);
+    assert.match(await mark(), /Annotation\(C, .*pointSize=2.5/);
+    assert((await mark()).includes("Projection(A onto B -> C)"));
+  },
+  async mathInputs({page, wait, drag, get, shot}) {
+    await page.goto("http://figure.test/?figure=2028-SAMPLE-math_sample-Q17-F01");
+    const a = page.locator(".right").getByRole("spinbutton", {name: "변수 a", exact: true});
+    await a.waitFor();
+    await page.locator(".mc-inspector .mc-primary").click();
+    const modal = page.locator(".ms-dialog");
+    const quick = modal.getByRole("toolbar", {name: "작도 바로 조절"});
+    const marker = modal.locator('[data-mid="P"][data-part="point"]');
+    const x = async () => (await marker.boundingBox()).x;
+    await wait(350);
+    const before = await x();
+    await drag(quick.locator('.numeric-field[data-chip="a"] .num-handle'), -20, 0);
+    await wait(400);
+    assert((await x()) < before - 4);
+    await shot("math-exam-parameter");
+    await modal.getByRole("button", {name: "작도 실행 취소", exact: true}).click();
+    await wait();
+    assert(Math.abs((await x()) - before) < 1);
+    await modal.getByRole("button", {name: "작도 다시 실행", exact: true}).click();
+    await wait();
+    await modal.getByRole("button", {name: "적용", exact: true}).click();
+    await modal.waitFor({state: "hidden"});
+    assert((await get()).dsl.includes("@let: a = 1.8"));
+    assert.equal(await a.inputValue(), "1.8");
+  },
   async mathStudio({page, wait, shot, get, drag}) {
     const modal = page.locator(".ms-dialog");
     const paper = modal.locator(".mc-surface");

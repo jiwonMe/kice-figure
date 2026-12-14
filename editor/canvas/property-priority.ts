@@ -102,6 +102,8 @@ export function primaryFields(all: SourceField[], type: string, inside: boolean,
   const rank = (q: SourceField) => {
     const i = pins.indexOf(keyOf(q))
     if (i >= 0) return i - 100
+    if (type === 'mathDiagram' && q.group === '작도 선택' && q.kind === 'number') return -40
+    if (type === 'mathDiagram' && q.name.startsWith('변수 ')) return -20
     if (q.kind !== 'number') return 100
     const n = order.indexOf(q.name)
     if (n >= 0) return n

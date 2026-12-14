@@ -266,7 +266,13 @@ export function setAnnotation(dsl: string, id: string, fields: Fields) {
 /** The runtime accepts the print width as an option. Blank its directive in
  * place to preserve diagnostic line numbers. */
 export function engineInput(source: Source, engine: "upmath" | "mathjax") {
-  const lines = source.lines.map((line) => (/^\s*@(?:printWidthMm|mathRenderer)\s*:/.test(line) ? "" : line));
+  const lines = source.lines.map((line) => {
+    if (/^\s*@(?:printWidthMm|mathRenderer)\s*:/.test(line)) return "";
+    // Solver directives use a separate tokenizer. Keep inline notes in
+    // the editable source without treating them as part of the expression.
+    if (/^\s*@(let|solve)\s*:/.test(line) && line.includes("#")) return fragments(line, "#")[0];
+    return line;
+  });
   if (!lines.some((t) => t.trim() && !t.trim().startsWith("#"))) throw Error("도면에 점이나 경로를 추가하세요.");
   const where = source.meta.get("mathRenderer")?.index ?? source.meta.get("printWidthMm")?.index;
   const directive = '@mathRenderer: "' + engine + '"';

@@ -2,6 +2,8 @@ import { DraftingCompass, Code2, FileDown, FileImage, ImageDown, LayoutGrid, Che
 import { useEffect, useState } from 'react'
 import type { MathDiagramMark as Sheet } from '../../src/math/types'
 import { readSource } from '../../src/math/source'
+import { dialsFor } from '../../src/math/dials'
+import { Toggle } from '../properties/DialFields'
 import { Section, Numeric } from '../properties/PropertyControls'
 import { controls, type ScienceProps } from '../properties/ScienceFields'
 import { useMathActions } from './MathProvider'
@@ -13,7 +15,7 @@ export function MathControls(props: ScienceProps<Sheet>) {
   const { mark: m, base, dataTab, update } = props
   const { num } = controls(props)
   const math = useMathActions()
-  const [output, set] = useState<Output>()
+  const [output, setOutput] = useState<Output>()
   const [error, warn] = useState('')
   const s = readSource(m.dsl)
   const ready = peekMath(m) ?? (output?.dsl === m.dsl && output.scene.width === m.width ? output : undefined)
@@ -22,7 +24,7 @@ export function MathControls(props: ScienceProps<Sheet>) {
     let live = true
     loadMath(m).then(
       (result) => {
-        if (live) set(result)
+        if (live) setOutput(result)
       },
       (e) => {
         if (live) warn(String(e))
@@ -33,7 +35,16 @@ export function MathControls(props: ScienceProps<Sheet>) {
     }
   }, [m])
   const status = ready?.scene
-  const start = () => math.edit(m, base)
+  const start = () => math.edit(m, base, math.selected[0])
+  const { numbers, switches, count } = dialsFor(m.dsl, math.selected)
+  function set(next: () => string, merge?: string) {
+    try {
+      update([[[...base, 'dsl'], next()]], merge)
+      warn('')
+    } catch (e) {
+      warn(e instanceof Error ? e.message : String(e))
+    }
+  }
   return (
     <div className="mc-inspector">
       <Section name="수학 작도">
@@ -68,6 +79,22 @@ export function MathControls(props: ScienceProps<Sheet>) {
           </button>
         </div>
       </Section>
+      {!dataTab && (numbers.length > 0 || switches.length > 0) && (
+        <Section name={count ? '작도 선택' : '작도 설정'}>
+          {numbers.map((d) => (
+            <Numeric
+              key={d.name}
+              name={d.name}
+              value={d.value}
+              bounds={d.bounds}
+              change={(v, k) => set(() => d.set(v), k)}
+            />
+          ))}
+          {switches.map((q) => (
+            <Toggle key={q.name} label={q.name} checked={q.active} onChange={(v) => set(() => q.set(v))} />
+          ))}
+        </Section>
+      )}
       {!dataTab && (
         <Section name="위치와 크기">
           {num(['x'], 'X', 0, -20000, 20000, 1)}

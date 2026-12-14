@@ -1435,19 +1435,21 @@ export function Stage({
             )}
             {readout && <GuideLines lines={readout.lines} z={z} />}
             {tool === 'select' && !t.framing && !plot.active && !sweep && !focusWire && (
-              <GizmoHandles
-                toggle={(h) => t.select(togglePart({ id, focusPart, parts: t.parts }, h))}
-                parts={t.parts}
-                readout={readout}
-                width={w}
-                handles={selection.handles}
-                active={activeHandle}
-                circuit={circuitSelected}
-                z={z}
-                focusPart={focusPart}
-                select={(part) => select(id, part)}
-                update={update}
-              />
+              <g className="object-grips">
+                <GizmoHandles
+                  toggle={(h) => t.select(togglePart({ id, focusPart, parts: t.parts }, h))}
+                  parts={t.parts}
+                  readout={readout}
+                  width={w}
+                  handles={selection.handles}
+                  active={activeHandle}
+                  circuit={circuitSelected}
+                  z={z}
+                  focusPart={focusPart}
+                  select={(part) => select(id, part)}
+                  update={update}
+                />
+              </g>
             )}
             {!sweep && !space && tool === 'select' && !plot.active && !gesture.current && (t.hover || measure) && (
               <HoverOverlay

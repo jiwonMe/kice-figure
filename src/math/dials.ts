@@ -1,0 +1,174 @@
+import {
+  isFree,
+  pathKinds,
+  pointKinds,
+  readSource,
+  setAnnotation,
+  setFields,
+  tidy,
+  unquote,
+  type Declaration,
+  type Source,
+  type Fields,
+} from "./source.js";
+import {rowLabel, setAxes} from "./edit.js";
+import {inputsOf, setInputs} from "./parameters.js";
+type Bounds = [number, number, number];
+export type Dial = {name: string; chip: string; value: number; bounds: Bounds; set: (value: number) => string};
+export type Switch = {name: string; active: boolean; set: (enabled: boolean) => string};
+const both: Bounds = [-1e5, 1e5, 0.05];
+const positive: Bounds = [0.0001, 1e5, 0.05];
+const degrees: Bounds = [-360, 360, 1];
+const variables: Record<string, [string, Bounds]> = {
+  t: ["경로 위치", [-1000, 1000, 0.005]],
+  index: ["교점 순서", [0, 50, 1]],
+  xMin: ["x 시작", both],
+  xMax: ["x 끝", both],
+  radius: ["반지름", positive],
+  angle: ["회전각", degrees],
+  factor: ["배율", both],
+  n: ["비율 n", both],
+  m: ["비율 m", both],
+  offset: ["거리", both],
+  azimuth: ["방위각", degrees],
+  elevation: ["고도", [-89, 89, 1]],
+  width: ["폭", positive],
+  height: ["높이", positive],
+  fillOpacity: ["불투명도", [0, 1, 0.01]],
+  patternSpacing: ["빗금 간격", positive],
+  patternAngle: ["빗금 각도", degrees],
+  tMin: ["t 시작", both],
+  tMax: ["t 끝", both],
+  seedX: ["음영 X", both],
+  seedY: ["음영 Y", both],
+};
+const labelScale = (q: Declaration) => (q.kind === "Text" ? 14 : 28);
+export function labelPt(s: Source, q: Declaration) {
+  const base = labelScale(q);
+  const value =
+    q.kind === "Text"
+      ? q.fields.fontSize
+      : q.kind === "AngleAnnotation"
+        ? q.fields.labelSize
+        : s.notes.get(q.id)?.fields.labelSize;
+  return tidy((9 * +(value ?? base)) / base);
+}
+export function resizeLabel(dsl: string, q: Declaration, pt: number) {
+  const value = tidy((labelScale(q) * pt) / 9);
+  if (q.kind === "Text") return setFields(dsl, q.id, {fontSize: value});
+  if (q.kind === "AngleAnnotation") return setFields(dsl, q.id, {labelSize: value});
+  return setAnnotation(dsl, q.id, {labelSize: value});
+}
+export function pointSize(s: Source, q: Declaration) {
+  return +(s.notes.get(q.id)?.fields.pointSize ?? (isFree(q) || q.kind === "PointOnPath" ? 3 : 0));
+}
+export function lineWidth(s: Source, q: Declaration) {
+  return +(s.notes.get(q.id)?.fields.lineWidth ?? 1.5);
+}
+/** Same operations for the floating bar, artboard inspector and the math
+ * studio. Only expose literal values; expressions remain linked to inputs. */
+export function dialsFor(dsl: string, ids: string[]) {
+  const s = readSource(dsl);
+  const rows = ids.flatMap((id) => s.byId.get(id) ?? []);
+  const q = rows[0];
+  const numbers: Dial[] = [],
+    switches: Switch[] = [];
+  function add(name: string, value: number, bounds: Bounds, set: Dial["set"], chip = name) {
+    if (Number.isFinite(value)) numbers.push({name, chip, value, bounds, set});
+  }
+  const annotate = (fields: Fields) => rows.reduce((out, r) => setAnnotation(out, r.id, fields), dsl);
+  const same = (kind: string) => rows.every((r) => r.kind === kind);
+  if (q) {
+    const f = q.fields;
+    const note = s.notes.get(q.id)?.fields ?? {};
+    if (rows.length === 1) {
+      const free = isFree(q);
+      if (free || q.kind === "Text")
+        for (const [i, key] of ["x", "y"].entries()) {
+          add(
+            (free ? "점 " : "글자 ") + key.toUpperCase(),
+            +(free ? q.positional[i] : f[key]),
+            both,
+            (v) =>
+              free
+                ? setFields(
+                    dsl,
+                    q.id,
+                    {},
+                    q.positional.map((a, j) => (i === j ? String(tidy(v)) : a)),
+                  )
+                : setFields(dsl, q.id, {[key]: tidy(v)}),
+            key.toUpperCase(),
+          );
+        }
+      for (const [key, [name, bounds]] of Object.entries(variables)) {
+        if (f[key] == null) continue;
+        const angle = key === "radius" && q.kind === "AngleAnnotation";
+        const b: Bounds = angle ? [4, 500, 1] : bounds;
+        add(
+          angle ? "각 표시 크기" : name,
+          +f[key],
+          b,
+          (v) => setFields(dsl, q.id, {[key]: tidy(v)}),
+          angle ? "각 크기" : name,
+        );
+      }
+    }
+    if (rows.every((r) => pointKinds.has(r.kind))) {
+      add("점 크기", pointSize(s, q), [0, 30, 0.1], (v) => annotate({pointSize: tidy(v)}));
+      if (rows.some((r) => rowLabel(s, r)))
+        add("라벨 간격", +(note.labelDistance ?? 10), [0, 400, 0.5], (v) => annotate({labelDistance: tidy(v)}));
+    }
+    if (rows.every((r) => pathKinds.has(r.kind))) {
+      add("선 굵기", lineWidth(s, q), [0.05, 50, 0.05], (v) => annotate({lineWidth: tidy(v)}));
+      switches.push({
+        name: "점선",
+        active: !!note.lineDash,
+        set: (on) => annotate({lineDash: on ? "[4,3]" : undefined}),
+      });
+    }
+    if (rows.every((r) => !!rowLabel(s, r)))
+      add(
+        "글자 크기 pt",
+        labelPt(s, q),
+        [2, 100, 0.1],
+        (v) => rows.reduce((out, r) => resizeLabel(out, r, v), dsl),
+        "글자 pt",
+      );
+    if (same("FillRegion"))
+      switches.push({
+        name: "빗금",
+        active: unquote(f.pattern) === "hatch",
+        set: (on) =>
+          rows.reduce(
+            (out, r) =>
+              setFields(out, r.id, on ? {pattern: '"hatch"', fillOpacity: 1} : {pattern: '"solid"', fillOpacity: 0.16}),
+            dsl,
+          ),
+      });
+    if (same("Function"))
+      for (const [k, name] of [
+        ["startMark", "시작점 열기"],
+        ["endMark", "끝점 열기"],
+      ]) {
+        switches.push({
+          name,
+          active: unquote(f[k]) === "open",
+          set: (on) => rows.reduce((out, r) => setFields(out, r.id, {[k]: on ? '"open"' : '"closed"'}), dsl),
+        });
+      }
+  }
+  const count = numbers.length;
+  for (const [name, p] of inputsOf(s)) {
+    const step = Math.pow(10, Math.floor(Math.log10(Math.abs(p.value) || 1)) - 2);
+    add(
+      "변수 " + name,
+      p.value,
+      [-1e9, 1e9, Math.min(1, Math.max(1e-5, step))],
+      (v) => setInputs(dsl, {[name]: tidy(v)}),
+      name,
+    );
+  }
+  if (!q) switches.push({name: "좌표축", active: s.meta.has("axes"), set: (v) => setAxes(dsl, v)});
+  return {numbers, switches, count};
+}

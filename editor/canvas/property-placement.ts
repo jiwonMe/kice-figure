@@ -27,10 +27,25 @@ export function clearToolbar(el: HTMLElement, origin: XY, frame: Box, manual: bo
     if (r.width && r.height && r.bottom >= root.top && r.top <= root.bottom)
       blocked.push({ x: r.left - root.left, y: r.top - root.top, w: r.width, h: r.height })
   }
+  // Some grips sit beyond the printed bounds (e.g. adding a branch
+  // above an atom). Measure one SVG group, even for dense data series.
+  if (!manual)
+    for (const group of stage.querySelectorAll('.object-grips,.mc-gizmos')) {
+      const r = group.getBoundingClientRect()
+      if (!r.width || !r.height) continue
+      const x = Math.min(frame.x, r.left - root.left),
+        y = Math.min(frame.y, r.top - root.top)
+      frame = {
+        x,
+        y,
+        w: Math.max(frame.x + frame.w, r.right - root.left) - x,
+        h: Math.max(frame.y + frame.h, r.bottom - root.top) - y,
+      }
+    }
   const xs = new Set([start.x]),
     ys = new Set([start.y])
   const area = (x: number, y: number) => blocked.reduce((sum, q) => sum + overlap({ x, y, w, h }, q), 0)
-  if (area(start.x, start.y) === 0) return start
+  if (area(start.x, start.y) === 0 && (manual || !overlap({ ...start, w, h }, frame))) return start
   for (const b of [...blocked, frame]) {
     xs.add(clamp(Math.floor(b.x - w - gap), freeW))
     xs.add(clamp(Math.ceil(b.x + b.w + gap), freeW))

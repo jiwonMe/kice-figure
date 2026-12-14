@@ -1,3 +1,4 @@
+import { MathDials } from './MathDials'
 import { useRef, useState } from 'react'
 import {
   Check,
@@ -158,7 +159,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
         <DialogDescription className="sr-only">
           점을 놓고 선, 함수와 도형을 연결합니다. 출력할 때는 보조 격자와 손잡이가 제외됩니다.
         </DialogDescription>
-        <header className="ms-head">
+        <header className="km-head">
           <DialogTitle>
             <DraftingCompass />
             수학 작도
@@ -225,7 +226,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             {roomy ? <Shrink /> : <Expand />}
           </button>
           <button
-            className="ms-primary"
+            className="km-primary"
             disabled={busy || saving || (!painted && !s.changed)}
             onClick={() => void commit()}
           >
@@ -251,7 +252,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               s.palm(!s.hand)
             }}
           />
-          <main className="ms-work">
+          <section className="ms-work" aria-label="수학 작업 영역">
             <div className="ms-options">
               <b>{hand ? '이동' : s.graph ? '함수' : tools[s.tool]}</b>
               <i />
@@ -292,7 +293,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               <button aria-label="작도 축소" onClick={() => v.scale(v.zoom / 1.2)}>
                 <Minus />
               </button>
-              <button title="화면에 맞추기" className="ms-fit" onClick={v.fit}>
+              <button title="화면에 맞추기" className="km-fit" onClick={v.fit}>
                 {Math.round(100 * v.zoom)}%<Maximize />
               </button>
               <button aria-label="작도 확대" onClick={() => v.scale(v.zoom * 1.2)}>
@@ -301,7 +302,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             </div>
             <div
               ref={stage}
-              className="ms-area"
+              className="km-area"
               data-hand={hand}
               onPointerDownCapture={(e) => {
                 if (hand || e.button === 1) {
@@ -359,7 +360,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                     disabled={s.changed || busy || hand}
                   />
                   {!painted && s.tool === 'select' && !s.graph && (
-                    <div className="ms-empty">
+                    <div className="km-empty">
                       <DraftingCompass />
                       <strong>무엇을 그릴까요?</strong>
                       <div>
@@ -378,7 +379,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                 </span>
               )}
               {s.changed && (
-                <div className="ms-note">마지막 적용본 · 원문을 적용하면 새 작도를 확인할 수 있습니다.</div>
+                <div className="km-note">마지막 적용본 · 원문을 적용하면 새 작도를 확인할 수 있습니다.</div>
               )}
               {d.error && (
                 <div className="ms-notice" role="alert">
@@ -393,9 +394,15 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                 </div>
               )}
             </div>
-            <div className="ms-hint">
-              <MousePointer2 />
-              <span>{hint}</span>
+            <div className="km-hint">
+              <MathDials
+                key={ids.join(':')}
+                draft={d}
+                enabled={!!painted && s.tool === 'select' && !hand && !d.renaming && !s.graph && !s.changed}
+              >
+                <MousePointer2 />
+                <span>{hint}</span>
+              </MathDials>
               {s.hits.length > 0 && (
                 <>
                   {s.tool === 'polygon' && s.hits.length > 2 && (
@@ -405,7 +412,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                 </>
               )}
             </div>
-            <footer className="ms-foot">
+            <footer className="km-foot">
               {busy ? (
                 <span className="ms-load">
                   <LoaderCircle className="animate-spin" />
@@ -425,7 +432,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               )}
               <span className="ms-space" />
               {warnings.length > 0 ? (
-                <button className="ms-warn" onClick={() => detail(!details)}>
+                <button className="km-warn" onClick={() => detail(!details)}>
                   <AlertTriangle />
                   점검 {warnings.length}건
                 </button>
@@ -434,7 +441,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               )}
             </footer>
             {details && warnings.length > 0 && (
-              <div className="ms-problems ms-pop">
+              <div className="ms-problems km-pop">
                 <button onClick={() => detail(false)}>
                   인쇄 시 확인할 부분
                   <span className="ms-space" />
@@ -453,12 +460,12 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                 ))}
               </div>
             )}
-          </main>
+          </section>
           {s.side && (
             <button aria-label="작도 속성 숨기기" className="ms-side-mask" onClick={() => s.show(false)} />
           )}
           <aside className="ms-side">
-            <div className="ms-tabs">
+            <div className="km-tabs">
               {(['design', 'source', 'examples'] as const).map((k, i) => (
                 <button key={k} aria-pressed={s.panel === k} onClick={() => s.tab(k)}>
                   {i === 1 && <CodeXml />}
@@ -472,7 +479,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             </div>
             {s.panel === 'source' ? (
               <div className="ms-editor">
-                <div className="ms-actions">
+                <div className="km-actions">
                   <button
                     disabled={!s.changed}
                     onClick={() => {
@@ -483,7 +490,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                     되돌리기
                   </button>
                   <button
-                    className="ms-primary"
+                    className="km-primary"
                     disabled={busy || !s.changed}
                     title="⌘/Ctrl + Enter"
                     onClick={() => void s.editCode()}
@@ -536,7 +543,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
           />
         )}
         {download && (
-          <div className="ms-pop ms-download" role="menu" onClick={dismiss}>
+          <div className="km-pop ms-download" role="menu" onClick={dismiss}>
             <button onClick={() => exportSource(mark)}>원본 저장 · .kicedraw</button>
             {o && (
               <>
@@ -548,7 +555,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
         )}
         {menu && (
           <div
-            className="ms-pop ms-context"
+            className="km-pop ms-context"
             role="menu"
             onClick={dismiss}
             style={{
@@ -626,12 +633,12 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             <div role="alertdialog">
               <strong>{s.question.title}</strong>
               <p>{s.question.body}</p>
-              <div className="ms-actions">
+              <div className="km-actions">
                 <button autoFocus onClick={() => s.ask(undefined)}>
                   취소
                 </button>
                 <button
-                  className="ms-danger"
+                  className="km-danger"
                   onClick={() => {
                     const ok = s.question!.ok
                     s.ask(undefined)

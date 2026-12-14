@@ -1,3 +1,4 @@
+import {labelPt, resizeLabel, lineWidth, pointSize} from "./dials.js";
 import {coordinates, length} from "./coordinates.js";
 import {
   isFree,
@@ -87,12 +88,28 @@ export function draggable(q: Declaration) {
   return (
     isFree(q) ||
     (q.kind === "PointOnPath" && isFinite(+q.fields.t)) ||
-    (q.kind === "RotatePoint" && isFinite(+q.fields.angle))
+    (q.kind === "RotatePoint" && isFinite(+q.fields.angle)) ||
+    (q.kind === "ArcEnd" && isFinite(+q.fields.angle)) ||
+    (q.kind === "Division" && +q.fields.m > 0 && +q.fields.n > 0 && !q.fields.kind?.includes("external")) ||
+    (q.kind === "DilatePoint" && Number.isFinite(+q.fields.factor))
   );
 }
 export type Handle = {
   id: string;
-  part: "point" | "label" | "radius" | "angle" | "azimuth" | "height" | "seed" | "xMin" | "xMax" | "body";
+  part:
+    | "point"
+    | "label"
+    | "radius"
+    | "angle"
+    | "azimuth"
+    | "height"
+    | "seed"
+    | "xMin"
+    | "xMax"
+    | "body"
+    | "pointSize"
+    | "labelSize"
+    | "lineWidth";
 };
 export function liveIds(s: Source, ids: string[]) {
   const expand = ids.flatMap((id) => {
@@ -118,6 +135,7 @@ export function moveHandle(
   shift: boolean,
   step: number,
   samples: Vec[] = [],
+  zoom = 1,
 ) {
   const {inspection: ins, dsl} = v;
   const {points: pts, frame} = ins;
@@ -130,6 +148,47 @@ export function moveHandle(
     p = pts[id];
   const u = unitFor(v.scene);
   const delta = {x: to.x - from.x, y: to.y - from.y};
+  if (part === "lineWidth" || part === "pointSize" || part === "labelSize") {
+    const origin =
+      part === "pointSize" ? p : part === "labelSize" && ins.labels[id] ? centerOf(ins.labels[id]) : undefined;
+    const distance = (origin ? length(origin, to) - length(origin, from) : -delta.y) * zoom;
+    const scaled = (base: number, multiplier: number, low: number, high: number) => {
+      const v = base + distance * multiplier,
+        step = shift ? 0.5 : 0.05;
+      return tidy(clamp(Math.round(v / step) * step, low, high));
+    };
+    if (part === "labelSize") {
+      const pt = scaled(labelPt(s, q), 0.15, 2, 100);
+      return ids.reduce((out, k) => (ins.labels[k] && s.byId.has(k) ? resizeLabel(out, s.byId.get(k)!, pt) : out), dsl);
+    }
+    const size = part === "pointSize" ? scaled(pointSize(s, q), 0.1, 0, 30) : scaled(lineWidth(s, q), 0.05, 0.05, 50);
+    return ids.reduce(
+      (out, k) =>
+        (part === "pointSize" ? pts[k] : ins.paths[k]) && s.byId.has(k) ? setAnnotation(out, k, {[part]: size}) : out,
+      dsl,
+    );
+  }
+  if (part === "label" && q.kind === "AngleAnnotation" && ins.labels[id]) {
+    const b = pts[q.positional[1]];
+    if (!b) return dsl;
+    const label = centerOf(ins.labels[id]);
+    const change = (length(b, {x: label.x + delta.x, y: label.y + delta.y}) - length(b, label)) / u;
+    return setFields(dsl, id, {labelOffset: tidy(clamp(+(f.labelOffset ?? 10) + change, -200, 500))});
+  }
+  if (part === "label" && ["Segment", "Vector"].includes(q.kind)) {
+    const [a, b] = (q.positional[0] ?? "").split(/\s*->\s*/).map((k) => pts[k]);
+    if (!a || !b) return dsl;
+    const dx = b.x - a.x,
+      dy = b.y - a.y,
+      L = length(a, b) || 1;
+    const t = ((to.x - a.x) * dx + (to.y - a.y) * dy) / (L * L);
+    const side = ((to.y - a.y) * dx - (to.x - a.x) * dy) / L;
+    return setAnnotation(dsl, id, {
+      labelSide: quote(side > 0 ? "right" : "left"),
+      labelOffset: tidy(Math.abs(side) / u),
+      labelAnchor: quote(t < 0.25 ? "start" : t > 0.75 ? "end" : "middle"),
+    });
+  }
   if (part === "label" && p && ins.labels[id]) {
     const r = ins.labels[id];
     const x = r.x + 0.5 * r.width + delta.x - p.x,
@@ -161,6 +220,31 @@ export function moveHandle(
     const parent = s.byId.get(q.positional[0]);
     if (!parent) return dsl;
     return setFields(dsl, id, {t: pointT(parent, pts, to, c.world(to), samples, +f.t, c.scale)});
+  }
+  if (part === "point" && q.kind === "ArcEnd" && Number.isFinite(+f.angle)) {
+    const b = pts[f.center];
+    if (!b) return dsl;
+    const theta = Math.atan2(b.y - to.y, to.x - b.x),
+      snap = Math.PI / 12;
+    const radians = shift ? Math.round(theta / snap) * snap : theta;
+    return setFields(dsl, id, {angle: tidy(radians + 2 * Math.PI * Math.round((+f.angle - radians) / (2 * Math.PI)))});
+  }
+  if (part === "point" && (q.kind === "DilatePoint" || q.kind === "Division")) {
+    const [a, b] =
+      q.kind === "Division"
+        ? q.positional.map((k) => pts[k])
+        : q.positional[0]
+            .split(/\s+about\s+/)
+            .reverse()
+            .map((k) => pts[k]);
+    if (!a || !b || length(a, b) < 1e-7) return dsl;
+    const v = ((to.x - a.x) * (b.x - a.x) + (to.y - a.y) * (b.y - a.y)) / length(a, b) ** 2;
+    const t = shift ? Math.round(v * 10) / 10 : v;
+    if (q.kind === "DilatePoint") return setFields(dsl, id, {factor: tidy(t)});
+    const sum = +f.m + +f.n;
+    if (!(sum > 0 && isFinite(sum))) return dsl;
+    const m = tidy(clamp(t, 0.001, 0.999) * sum);
+    return setFields(dsl, id, {m, n: tidy(sum - m)});
   }
   if (part === "point" && q.kind === "RotatePoint") {
     const [a, b] = q.positional[0].split(/\s+about\s+/).map((k) => pts[k]);

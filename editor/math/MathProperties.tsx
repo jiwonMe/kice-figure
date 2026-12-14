@@ -1,3 +1,4 @@
+import { inputsOf, setInputs } from '../../src/math/parameters'
 import { useRef, useEffect, useState, type ChangeEvent } from 'react'
 import {
   Crosshair,
@@ -71,7 +72,7 @@ export function MathField({
     if (v !== String(value)) save(v)
   }
   return (
-    <label className="ms-field">
+    <label className="km-field">
       <span>{name}</span>
       <input
         ref={ref}
@@ -117,7 +118,7 @@ export function FunctionForm({ draft: d, close, q }: { draft: MathDraft; close: 
   const symbolic = q && (!Number.isFinite(+range[0]) || !Number.isFinite(+range[1]))
   return (
     <form
-      className="ms-section ms-function"
+      className="km-section ms-function"
       onSubmit={(e) => {
         e.preventDefault()
         if (!expr.trim()) return
@@ -133,7 +134,7 @@ export function FunctionForm({ draft: d, close, q }: { draft: MathDraft; close: 
       }}
     >
       <h3>{q ? '함수 ' + q.id : '함수 그리기'}</h3>
-      <label className="ms-field">
+      <label className="km-field">
         <span>y =</span>
         <input
           aria-label="함수식"
@@ -152,23 +153,23 @@ export function FunctionForm({ draft: d, close, q }: { draft: MathDraft; close: 
         ))}
       </div>
       <div className="ms-pair">
-        <label className="ms-field">
+        <label className="km-field">
           <span>시작</span>
           <input aria-label="정의역 시작" disabled={symbolic} value={lo} onChange={(e) => left(e.target.value)} />
         </label>
-        <label className="ms-field">
+        <label className="km-field">
           <span>끝</span>
           <input aria-label="정의역 끝" disabled={symbolic} value={hi} onChange={(e) => right(e.target.value)} />
         </label>
       </div>
       {symbolic && <p>정의역은 원문의 변수에 연결되어 있습니다.</p>}
-      <div className="ms-actions">
+      <div className="km-actions">
         {!q && (
           <button type="button" onClick={close}>
             취소
           </button>
         )}
-        <button className="ms-primary" type="submit" disabled={d.busy || !expr.trim()}>
+        <button className="km-primary" type="submit" disabled={d.busy || !expr.trim()}>
           {' '}
           {q ? '함수 수정' : '함수 그리기'} <CornerDownLeft />
         </button>
@@ -226,7 +227,7 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
   const annotate = (fields: Fields) => edit(() => setAnnotation(dsl, id, fields), Object.keys(fields)[0])
   const parents = parentsOf(s, q)
   return (
-    <section className="ms-section ms-inspect">
+    <section className="km-section ms-inspect">
       <h3>
         <Crosshair /> {ids.length === 1 ? id + ' · ' + kindTitle(q) : ids.length + '개 선택'}
         <span className="ms-space" />
@@ -398,7 +399,7 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
               <FunctionForm key={dsl} q={q} draft={d} close={() => {}} />
               <div className="ms-pair">
                 {['startMark', 'endMark'].map((k, i) => (
-                  <label key={k} className="ms-field">
+                  <label key={k} className="km-field">
                     <span>{i ? '끝점' : '시작점'}</span>
                     <select
                       aria-label={i ? '함수 끝점' : '함수 시작점'}
@@ -426,7 +427,7 @@ export function ElementList({ draft: d, choose, source }: Omit<Actions, 'remove'
     ref.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' })
   }, [d.selected])
   return (
-    <div className="ms-section">
+    <div className="km-section">
       <h3>
         요소 <span className="ms-sub">{rows.length}</span>
         <span className="ms-space" />
@@ -471,10 +472,7 @@ export function ScenePanel({ draft: d, source }: { draft: MathDraft; source: (i:
   const frame = s.frame ?? d.result?.inspection.frame ?? { x: -5, y: -3.5, width: 10, height: 7 }
   const axes = s.meta.get('axes')
   const fields = splitArguments(axes?.value ?? '').fields
-  const constants = s.lines.flatMap((line, i) => {
-    const match = line.match(/^\s*@let:\s*([a-zA-Z_]\w*)\s*=\s*([-+.\d]+)\s*(#.*)?$/)
-    return match && Number.isFinite(+match[2]) ? [{ i, name: match[1], value: +match[2] }] : []
-  })
+  const constants = Array.from(inputsOf(s), ([name, q]) => ({ name, value: q.value, i: q.index }))
   const edit = (next: () => string, key?: string) => void d.edit(() => ({ dsl: next(), ids }), { merge: key })
   const set = (k: string, v: string | number) => edit(() => setDirective(dsl, k, v), k)
   function toggleAxes(e: ChangeEvent<HTMLInputElement>) {
@@ -482,11 +480,11 @@ export function ScenePanel({ draft: d, source }: { draft: MathDraft; source: (i:
     edit(() => setAxes(dsl, enable))
   }
   return (
-    <div className="ms-section">
+    <div className="km-section">
       <h3>
         <Settings2 /> 작도 설정
       </h3>
-      <label className="ms-toggle">
+      <label className="km-toggle">
         좌표축 <input type="checkbox" checked={!!axes} onChange={toggleAxes} />
       </label>
       <MathField
@@ -505,17 +503,7 @@ export function ScenePanel({ draft: d, source }: { draft: MathDraft; source: (i:
               key={i}
               name={name}
               value={value}
-              save={(v) =>
-                edit(
-                  () =>
-                    s.lines
-                      .map((line, j) =>
-                        i === j ? line.replace(/(=\s*)[-+.\d]+/, (_m, prefix: string) => prefix + v) : line,
-                      )
-                      .join('\n'),
-                  'let' + i,
-                )
-              }
+              save={(v) => edit(() => setInputs(dsl, { [name]: +v }), 'let' + i)}
             />
           ))}
         </details>
@@ -542,7 +530,7 @@ export function ScenePanel({ draft: d, source }: { draft: MathDraft; source: (i:
           )}
           {axes && (
             <>
-              <label className="ms-toggle">
+              <label className="km-toggle">
                 원점과 축 이름
                 <input
                   type="checkbox"
@@ -565,7 +553,7 @@ export function ScenePanel({ draft: d, source }: { draft: MathDraft; source: (i:
               </div>
             </>
           )}
-          <label className="ms-field">
+          <label className="km-field">
             <span>수식 조판</span>
             <select
               aria-label="수식 조판"

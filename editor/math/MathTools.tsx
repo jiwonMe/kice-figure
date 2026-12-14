@@ -120,7 +120,7 @@ export function MathTools({ tool, choose, graph, isGraph, examples, axes, hasAxe
     </button>
   )
   return (
-    <nav className="ms-tools" aria-label="작도 도구">
+    <nav className="km-tools" aria-label="작도 도구">
       {open && <div className="ms-scrim" onPointerDown={() => show(undefined)} />}
       {button('select')}
       <button aria-label="이동 도구" aria-pressed={hand} title="작도판 이동 · H 또는 스페이스바" onClick={pan}>
@@ -151,7 +151,7 @@ export function MathTools({ tool, choose, graph, isGraph, examples, axes, hasAxe
               <ChevronRight />
             </button>
             {open === root && (
-              <div role="menu" className={'ms-pop ms-tool-pop' + (i >= 3 ? ' ms-lower' : '')}>
+              <div role="menu" className={'km-pop ms-tool-pop' + (i >= 3 ? ' ms-lower' : '')}>
                 {group.map((t) => (
                   <button
                     role="menuitem"

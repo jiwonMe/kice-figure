@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState, useMemo, type PointerEvent as Pointer, type MouseEvent } from 'react'
 import { type Vec, type MathDiagramMark as Sheet, type Frame } from '../../src/math/types'
-import { readSource, pointKinds, pathKinds } from '../../src/math/source'
+import { labelPt, lineWidth, pointSize } from '../../src/math/dials'
+import { readSource, pointKinds, pathKinds, setFields, setAnnotation, unquote, quote } from '../../src/math/source'
 import { coordinates, length } from '../../src/math/coordinates'
 import { rowLabel, displayLabel, updateLabel, type Edit } from '../../src/math/edit'
 import {
@@ -69,8 +70,23 @@ export function MathPaper(props: Props) {
   const { inspection: ins, scene } = output
   const src = useMemo(() => readSource(output.dsl), [output])
   const [draft, show] = useState<Output>()
+  const [drill, dive] = useState(false)
+  useEffect(() => {
+    if (!direct) return
+    const key = (e: KeyboardEvent) => dive(e.ctrlKey || e.metaKey)
+    const reset = () => dive(false)
+    window.addEventListener('keydown', key)
+    window.addEventListener('keyup', key)
+    window.addEventListener('blur', reset)
+    return () => {
+      window.removeEventListener('keydown', key)
+      window.removeEventListener('keyup', key)
+      window.removeEventListener('blur', reset)
+    }
+  }, [direct])
   const [hover, aim] = useState<string>()
   const [cursor, point] = useState<Vec>()
+  const [readout, measure] = useState('')
   const [box, outline] = useState<Frame>()
   const action = useRef<Action | undefined>(undefined),
     version = useRef(0)
@@ -90,6 +106,7 @@ export function MathPaper(props: Props) {
     show(undefined)
     outline(undefined)
     point(undefined)
+    measure('')
     alert(false)
   }
   useEffect(() => {
@@ -191,7 +208,8 @@ export function MathPaper(props: Props) {
     if (!a.moved && length(p, a.from) * z < 3) {
       if (finish) {
         const id = a.handle?.id
-        if (id) select(toggleIds(a.prev, id, a.multi))
+        if (id && !['labelSize', 'pointSize', 'lineWidth'].includes(a.handle!.part))
+          select(toggleIds(a.prev, id, a.multi))
         stop()
       }
       return
@@ -227,7 +245,34 @@ export function MathPaper(props: Props) {
       return
     }
     const samples = q && ins.parameters?.[q.positional[0]]
-    const dsl = moveHandle(a.origin, h, a.ids, a.from, p, e.shiftKey, tick(e), samples)
+    const dsl = moveHandle(a.origin, h, a.ids, a.from, p, e.shiftKey, tick(e), samples, z)
+    if (q) {
+      const s = readSource(dsl),
+        row = s.byId.get(q.id)!
+      const f = row.fields
+      const format = (n: number) => String(+n.toFixed(3))
+      const size =
+        h.part === 'labelSize'
+          ? format(labelPt(s, row)) + ' pt'
+          : h.part === 'pointSize'
+            ? '점 크기 ' + format(pointSize(s, row))
+            : h.part === 'lineWidth'
+              ? '선 굵기 ' + format(lineWidth(s, row))
+              : h.part === 'radius'
+                ? 'r ' + format(+f.radius)
+                : h.part === 'angle'
+                  ? '각 표시 ' + format(+f.radius)
+                  : h.part === 'azimuth'
+                    ? format(+f.azimuth) + '° · ' + format(+f.elevation) + '°'
+                    : h.part === 'point' && q.kind === 'Division'
+                      ? format(+f.m) + ' ∶ ' + format(+f.n)
+                      : h.part === 'point' && q.kind === 'RotatePoint'
+                        ? format(+f.angle) + '°'
+                        : h.part === 'point' && q.kind === 'DilatePoint'
+                          ? '× ' + format(+f.factor)
+                          : ''
+      measure(size)
+    }
     point(p)
     if (finish) {
       action.current = undefined
@@ -254,6 +299,28 @@ export function MathPaper(props: Props) {
     e.stopPropagation()
     e.preventDefault()
     const q = src.byId.get(h.id)
+    if (q && (h.part === 'lineWidth' || h.part === 'pointSize')) {
+      const n = src.notes.get(q.id)?.fields
+      const fields =
+        h.part === 'lineWidth'
+          ? { lineDash: n?.lineDash ? undefined : '[4,3]' }
+          : { pointSize: pointSize(src, q) > 0 ? 0 : 3 }
+      const group = h.part === 'lineWidth' ? pathKinds : pointKinds
+      const ids = selected.includes(h.id) ? selected : [h.id]
+      const dsl = ids.reduce(
+        (out, id) => (group.has(src.byId.get(id)?.kind ?? '') ? setAnnotation(out, id, fields) : out),
+        mark.dsl,
+      )
+      void apply({ dsl, ids })
+      return
+    }
+    if (q && (h.part === 'xMin' || h.part === 'xMax')) {
+      const key = h.part === 'xMin' ? 'startMark' : 'endMark'
+      const old = unquote(q.fields[key])
+      const value = old === 'closed' ? undefined : quote(old === 'open' ? 'closed' : 'open')
+      void apply({ dsl: setFields(mark.dsl, q.id, { [key]: value }), ids: [q.id] })
+      return
+    }
     if (q && (h.part === 'label' || pointKinds.has(q.kind) || q.kind === 'AngleAnnotation')) {
       select([h.id])
       rename(h.id)
@@ -323,6 +390,7 @@ export function MathPaper(props: Props) {
           hover={hover}
           allow={allow}
           direct={!!direct}
+          drill={drill}
           tool={tool}
         />
         {box && <rect {...box} fill="#0d99ff18" stroke="#0d99ff" strokeWidth={1 / z} pointerEvents="none" />}
@@ -335,7 +403,7 @@ export function MathPaper(props: Props) {
         >
           {invalid
             ? '이 위치에서는 작도할 수 없어요'
-            : [c.world(cursor).x, c.world(cursor).y].map((a) => +a.toFixed(2)).join(', ')}
+            : readout || [c.world(cursor).x, c.world(cursor).y].map((a) => +a.toFixed(2)).join(', ')}
         </small>
       )}
       {name && (
