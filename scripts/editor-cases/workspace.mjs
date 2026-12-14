@@ -224,7 +224,7 @@ export default {
     await rect(220, 110, 60, 30);
     await key("Control+a");
     assert.deepEqual(await size(), [80, 60, 200, 80]);
-    assert.equal(await frame().getByRole("button").count(), 8);
+    assert.equal(await frame().locator("[data-resize-selection]").count(), 8);
     await shot("resize-batch");
     const initial = await json();
     await down("Alt");
@@ -242,7 +242,7 @@ export default {
     assert.deepEqual(await size(), [80, 60, 250, 100]);
     const bigger = await json();
     await button().click();
-    assert.equal(await frame().getByRole("button").count(), 4);
+    assert.equal(await frame().locator("[data-resize-selection]").count(), 4);
     const corner = await grip("오른쪽 아래").boundingBox();
     await page.mouse.move(corner.x + 8, corner.y + 8);
     await page.mouse.down();
@@ -276,7 +276,7 @@ export default {
     await insert("trajectory");
     await key("Control+a");
     assert(await button().isDisabled());
-    assert.equal(await frame().getByRole("button").count(), 4);
+    assert.equal(await frame().locator("[data-resize-selection]").count(), 4);
     const old = (await json()).marks[1];
     await drag(grip("오른쪽 아래"), -55 * z, 0);
     const reduced = (await json()).marks[1];

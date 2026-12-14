@@ -45,10 +45,50 @@ export default {
     await help.waitFor({state: "hidden"});
     await page.goto("http://figure.test/?math=mathTriangle");
     await over(page.locator(".mc-direct [data-mid=A][data-part=point]"), /점 이동/);
-    await page.mouse.click(2, 2);
     await page.locator(".mc-direct [data-mid=A][data-part=point]").click();
     await over(page.locator(".mc-direct [data-part=labelSize]").first(), /글자 크기/);
     await shot("figma-label-help");
+  },
+  async canvasMeasure({page, insert, last, wait, shot}) {
+    await insert("진자와 원호 운동");
+    const trigger = page.getByRole("button", {name: "레이어 위치와 크기 편집"});
+    const panel = page.getByRole("dialog", {name: "위치와 크기 수치 편집"});
+    const w = panel.getByRole("spinbutton", {name: "너비", exact: true});
+    const before = await last();
+    await trigger.click();
+    await w.waitFor();
+    assert(await w.evaluate((e) => document.activeElement === e));
+    await shot("figma-size-values");
+    const initial = Number(await w.inputValue());
+    assert(initial > 200);
+    await w.fill("240+30");
+    await w.press("Enter");
+    await wait(360);
+    assert(await panel.isVisible());
+    const cur = await last();
+    assert(Math.abs(cur.length / before.length - 270 / initial) < 0.01);
+    await trigger.click();
+    await panel.getByRole("button", {name: "크기 기준 · 가운데", exact: true}).click();
+    await panel.getByRole("button", {name: "50%", exact: true}).click();
+    await wait(300);
+    const display = await w.inputValue();
+    await w.fill("1000");
+    await w.press("Escape");
+    await wait();
+    assert.equal(await w.inputValue(), display);
+    await page.keyboard.press("Escape");
+    await panel.waitFor({state: "hidden"});
+    const half = await last();
+    assert(Math.abs(half.length * 2 - cur.length) < 0.01);
+    assert(half.y > cur.y);
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    await w.waitFor();
+    await page.mouse.click(500, 205);
+    await panel.waitFor({state: "hidden"});
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.deepEqual(await last(), cur);
   },
   async directCorners({page, insert, last, wait, shot}) {
     await insert("진자와 원호 운동");

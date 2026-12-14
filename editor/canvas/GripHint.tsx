@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import './grip-hint.css'
 
 type Context = { x: number; y: number; name: string; details?: string; value?: string }
+const targets = '[data-mid], [data-resize-selection], [data-page-edge], [data-gap], .size-button'
 const normalize = (s: string) => s.replace(/\s+/g, ' ').trim()
 
 // Keep shortcuts distinct from the operation. aria-description always retains
@@ -65,7 +66,7 @@ export function useGripHint() {
   }
   function start(e: Pointer<SVGSVGElement>) {
     if (e.buttons || e.pointerType === 'touch') return
-    const g = (e.target as Element).closest('[data-mid], [data-resize-selection], [data-page-edge], [data-gap]')
+    const g = (e.target as Element).closest(targets)
     if (!g || !e.currentTarget.contains(g)) return
     if (e.relatedTarget instanceof Node && g.contains(e.relatedTarget)) return
     const name = g.getAttribute('aria-label')
@@ -81,7 +82,7 @@ export function useGripHint() {
   const events = {
     onPointerOver: start,
     onPointerOut(e: Pointer<SVGSVGElement>) {
-      const g = (e.target as Element).closest('[data-mid], [data-resize-selection], [data-page-edge], [data-gap]')
+      const g = (e.target as Element).closest(targets)
       if (g && (!(e.relatedTarget instanceof Node) || !g.contains(e.relatedTarget))) clear()
     },
     onPointerDownCapture: clear,

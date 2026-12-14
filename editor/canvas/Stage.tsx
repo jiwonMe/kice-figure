@@ -3,7 +3,8 @@ import { draggingElement, elementMime, type ElementInfo } from '../assets/saved-
 import { ElementPreview } from '../assets/SavedElements'
 import { Rulers } from './Rulers'
 import { emptyRulers, type RulerState } from '../../src/drawing/ruler-guides'
-import { ResizeFrame, resizeGesture } from './LayerResize'
+import {layerResize} from '../../src/workspace/layer-resize'
+import { FrameSize, ResizeFrame, resizeGesture } from './LayerResize'
 import { useDropPreview, type CommitChanges, type CommitResult } from './useDropPreview'
 import { copyDrag } from './copy-drag'
 import { PathBar } from '../drawing/PathTools'
@@ -380,6 +381,12 @@ export function Stage({
     !mapDraft && (selection.frame || table?.type === 'mathDiagram' || table?.type === 'image')
   const directSize = canScaleDirect ? t.directSize : undefined
   const scalePlan = t.sizing ?? directSize
+  const cornerPlan = !scalePlan && !focusPart && !focusWire && activeHandle === undefined &&
+    !mapDraft && t.directSize && selection.boxes[0] ? (
+      table?.type==='worldMap'||table?.type==='koreaMap'
+        ? layerResize(doc,[id],new Map([[id,selection.boxes[0]]]))
+        : table?.type==='rect'||table?.type==='text'? t.directSize:undefined
+    ) : undefined
   const editableTable = inkContext.enabled && table?.type === 'table' && !table.from && table.rows?.length > 0
   const tableOrigin = useLayerOrigin(editableTable ? (table as { x: number; y: number }) : undefined, id, svg, z)
   const editableMath = inkContext.enabled && !resizeDraft && table?.type === 'mathDiagram' && !table.locked && !space
@@ -1432,6 +1439,9 @@ export function Stage({
                   strokeWidth={1}
                 />
               ))}
+            {tool === 'select' && !plot.active && !sweep && cornerPlan && (
+              <FrameSize plan={cornerPlan} z={z} limit={w} update={batchUpdate} handles={selection.handles}/>
+            )}
             {tool === 'select' && !plot.active && !sweep && !scalePlan && selection.frame && (
               <SelectionFrame
                 box={selection.frame}

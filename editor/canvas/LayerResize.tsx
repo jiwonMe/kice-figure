@@ -1,5 +1,6 @@
 import type { CommitChanges, Drop } from './useDropPreview'
 import { useState } from 'react'
+import { Popover } from 'radix-ui'
 import { Link2, Unlink2, Maximize } from 'lucide-react'
 import type { LayerBox } from '../../src/workspace/layer-geometry'
 import { dragResize, resizeOffset, sizeAt, fitInside, type LayerResize } from '../../src/workspace/layer-resize'
@@ -22,6 +23,81 @@ const grips = [
 ] as const
 const name = (plan: LayerResize) => (plan.single ? '레이어' : plan.items.length === 1 ? '그룹' : '선택 영역')
 
+type SizePlan = LayerResize & { page?: { width: number; height: number }; link?: (next: boolean) => void }
+
+// The same controls and scale origin as the inspector, with the actual
+// measurement as the trigger. Keep free typing independent of board shortcuts.
+export function FrameSize({
+  plan,
+  update,
+  z,
+  limit,
+  handles,
+}: {
+  plan: SizePlan
+  update: Update
+  z: number
+  limit: number
+  handles?: Handle[]
+}) {
+  const [open, set] = useState(false)
+  const b = plan.frame
+  const label = (plan.items.length > 1 ? plan.items.length + '개   ' : '') + sizeLabel(b.w, b.h, open)
+  return (
+    <Popover.Root open={open} onOpenChange={set}>
+      <Popover.Trigger asChild>
+        <g
+          className="size-button"
+          role="button"
+          tabIndex={0}
+          data-slot="frame-measurement"
+          aria-label={name(plan) + ' 위치와 크기 편집'}
+          aria-description="클릭해 수치 입력"
+          data-value={sizeLabel(b.w, b.h, true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.stopPropagation()
+              e.preventDefault()
+              set((v) => !v)
+            }
+          }}
+        >
+          {handles ? (
+            <SelectionFrame box={b} detail={false} badgeOnly exact={open} handles={handles} z={z} limit={limit} />
+          ) : (
+            <Badge x={(b.x + b.w / 2) * z} y={(b.y + b.h) * z + 19} limit={limit} text={label} />
+          )}
+        </g>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          aria-label="위치와 크기 수치 편집"
+          className="frame-size-popover"
+          sideOffset={7}
+          collisionPadding={12}
+          data-slot="scale-numbers"
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerMove={(e) => e.stopPropagation()}
+          onPointerUp={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
+          onDoubleClick={(e) => e.stopPropagation()}
+          onEscapeKeyDown={(e) => {
+            if (e.target instanceof HTMLInputElement) e.preventDefault()
+          }}
+          onOpenAutoFocus={(e) => {
+            e.preventDefault()
+            const dialog = e.target as HTMLElement
+            dialog.querySelector<HTMLInputElement>('input[aria-label="너비"]')?.focus({ preventScroll: true })
+          }}
+          onCloseAutoFocus={(e) => e.preventDefault()}
+        >
+          <SelectionSize plan={plan} update={update} />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  )
+}
+
 export function ResizeFrame({
   plan,
   box,
@@ -30,7 +106,7 @@ export function ResizeFrame({
   update,
   direct,
 }: {
-  plan: LayerResize
+  plan: SizePlan
   direct?: { handles: Handle[]; pad: number }
   box?: LayerBox
   z: number
@@ -39,16 +115,15 @@ export function ResizeFrame({
 }) {
   const b = box ?? plan.frame
   const sub = plan.uniform ? '비율 고정' : 'Shift 비율 고정'
-  const size = sizeLabel(b.w, b.h, !!box)
   const text = box
-    ? size +
-      '   ' +
+    ? sizeLabel(b.w, b.h, true) +
+      '  ·  ' +
       formatSize((100 * b.w) / plan.frame.w) +
       '%' +
       (!plan.uniform && Math.abs(b.w / plan.frame.w - b.h / plan.frame.h) > 0.001
         ? ' × ' + formatSize((100 * b.h) / plan.frame.h) + '%'
         : '')
-    : (plan.items.length > 1 ? plan.items.length + '개   ' : '') + size
+    : ''
   const pad = direct?.pad ?? 0
   const tiny = Math.min(b.w, b.h) * z + 2 * pad < 20
   return (
@@ -111,10 +186,10 @@ export function ResizeFrame({
             </g>
           )
         })}
-      {direct && !box ? (
-        <SelectionFrame box={b} detail={false} badgeOnly handles={direct.handles} z={z} limit={limit} />
-      ) : (
+      {box ? (
         <Badge x={(b.x + b.w / 2) * z} y={(b.y + b.h) * z + 19 + pad} limit={limit} text={text} />
+      ) : (
+        <FrameSize plan={plan} update={update} z={z} limit={limit} handles={direct?.handles} />
       )}
     </g>
   )
@@ -178,13 +253,7 @@ export function resizeGesture(
   }
 }
 
-export function SelectionSize({
-  plan,
-  update,
-}: {
-  plan: LayerResize & { page?: { width: number; height: number }; link?: (next: boolean) => void }
-  update: Update
-}) {
+export function SelectionSize({ plan, update }: { plan: SizePlan; update: Update }) {
   const [anchor, setAnchor] = useState(0)
   const names = [
     '왼쪽 위',

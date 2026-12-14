@@ -1,3 +1,44 @@
+.size-button {
+  outline: none;
+}
+.size-button .measurement rect {
+  pointer-events: all;
+  cursor: pointer;
+}
+.size-button:is(:hover, :focus-visible, [data-state='open']) .measurement rect {
+  fill: #007be5;
+  stroke: white;
+  stroke-width: 1px;
+}
+.size-button:focus-visible .measurement rect {
+  outline: 2px solid #0d99ff80;
+  outline-offset: 2px;
+}
+.frame-size-popover {
+  z-index: 95;
+  width: min(252px, calc(100vw - 24px));
+  max-height: var(--radix-popover-content-available-height);
+  overflow: auto;
+  user-select: none;
+  background: #2c2c2c;
+  color: #eee;
+  font: 500 12px/1.45 var(--font);
+  font-variant-numeric: tabular-nums;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px #0002,
+    0 3px 7px #0002,
+    0 8px 24px #0002,
+    inset 0 0 0 1px #ffffff12;
+  padding: 10px 12px 12px;
+  outline: 0;
+}
+.frame-size-popover input {
+  user-select: text;
+}
+.stage:has(.size-button[data-state='open']) .canvas-properties {
+  visibility: hidden;
+}
 .layer-batch:has(.resize-frame[data-preview]) > g:not(.resize-frame) {
   visibility: hidden;
 }
@@ -45,7 +86,7 @@
   justify-content: space-between;
   margin: 0 0 7px;
 }
-.right .selection-size h3 {
+:is(.right, .frame-size-popover) .selection-size h3 {
   margin: 0;
   font-size: 12px;
   font-weight: 600;
@@ -56,7 +97,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
-.right .selection-size button {
+:is(.right, .frame-size-popover) .selection-size button {
   display: grid;
   place-items: center;
   height: 24px;
@@ -68,7 +109,7 @@
   width: 15px;
   height: 15px;
 }
-.right .selection-size button[aria-pressed='true'] {
+:is(.right, .frame-size-popover) .selection-size button[aria-pressed='true'] {
   background: #0d99ff26;
   color: #80cbff;
   opacity: 1;
@@ -95,7 +136,7 @@
   align-items: center;
   gap: 5px;
 }
-.right .scale-presets > button {
+:is(.right, .frame-size-popover) .scale-presets > button {
   background: #ffffff09;
   font-size: 11px;
   color: #ddd;
@@ -109,19 +150,19 @@
   grid-template-columns: repeat(3, 12px);
   margin-right: 4px;
 }
-.right .scale-origin button {
+:is(.right, .frame-size-popover) .scale-origin button {
   width: 12px;
   height: 12px;
   border-radius: 50%;
 }
-.right .scale-origin button i {
+:is(.right, .frame-size-popover) .scale-origin button i {
   width: 5px;
   height: 5px;
   box-shadow: inset 0 0 0 1px #9e9e9e;
   border-radius: 50%;
 }
-.right .scale-origin button[aria-pressed='true'] i,
-.right .scale-origin button:hover i {
+:is(.right, .frame-size-popover) .scale-origin button[aria-pressed='true'] i,
+:is(.right, .frame-size-popover) .scale-origin button:hover i {
   width: 7px;
   height: 7px;
   background: #36afff;
