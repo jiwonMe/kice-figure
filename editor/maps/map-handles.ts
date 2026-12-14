@@ -1,3 +1,6 @@
+import { detailItems, overviewItems } from './detail-items'
+import { visibleSource } from '../../src/maps/world-enlargement'
+import { onGlobe } from '../../src/maps/world-projection'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { readoutBox, readoutText } from '../../src/maps/pin-readout'
 import { graticuleLayout, degreeText } from '../../src/maps/graticule-layout'
@@ -50,7 +53,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
     value: string,
     detail: Partial<MapGripShape> = {},
     cursor = 'move',
-    tipTarget?: { tip: number; shape: string },
+    tipTarget?: { tip?: number; shape?: string; detail?: number },
   ) => {
     const drag: Handle['drag'] = (dx, dy, shift, precise, alt) => {
       if (part === 'frame') {
@@ -174,7 +177,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
     .filter((r) => r.label || r.card || bareLeader(r))
     .map((r) => r.id)
   const paths = !rows.length ? [] : m.type === 'koreaMap' ? koreaPaths(m) : worldPaths(m, rows)
-  const items = mapItems(m, paths)
+  const items = overviewItems(m, mapItems(m, paths))
   for (const { id, x, y, pin } of items)
     if (pin) {
       const name = pin.label || '지점 ' + (pinIndex(id) + 1)
@@ -350,6 +353,62 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         )
     }
   }
+  const boxes = [{ x, y, w: m.width, h: m.height }]
+  if (m.type === 'worldMap' && !coordinateGrid(m))
+    m.enlargements?.forEach((b, i) => {
+      if (!onGlobe(m, b.lon, b.lat)) return
+      const tag = '확대도 ' + (i + 1)
+      const source = visibleSource(m, b)
+      boxes.push({ x: x + b.x, y: y + b.y, w: b.width, h: b.height })
+      const frame = (box: MapBox, small: boolean) => {
+        grip(
+          small ? 'detailSource' : 'detailWindow',
+          String(i),
+          center(box),
+          tag + (small ? ' 범위 이동' : ' 위치'),
+          small ? '전도에서 확대 범위 이동 · Shift 방향 고정' : '테두리로 확대도 이동 · Shift 방향 고정',
+          location(box),
+          { width: box.width, height: box.height },
+        )
+        grip(
+          small ? 'detailZoom' : 'detailCorner',
+          String(i),
+          { x: box.x + box.width, y: box.y + box.height },
+          tag + (small ? ' 배율' : ' 크기'),
+          small ? '확대 범위 조절 · 중심 고정' : '확대도 크기 · Shift 비율 해제',
+          small ? f(b.zoom) + '×' : size(box),
+          {},
+          'nwse-resize',
+        )
+      }
+      if (source) frame(source, true)
+      frame(b, false)
+      for (const item of detailItems(m, i)) {
+        const text = item.row.label || '지점 ' + (pinIndex(item.id) + 1)
+        grip(
+          'point',
+          item.id,
+          item,
+          tag + ' · ' + text + ' 위치',
+          '연결된 두 지도에서 지점 이동 · Shift 방향 고정',
+          text,
+          { width: item.pin?.radius ?? 5 },
+          'crosshair',
+          { detail: i },
+        )
+        if (!item.row.label && !item.row.card) continue
+        const label = labelBox(item)
+        grip(
+          'label',
+          item.id,
+          center(label),
+          tag + ' · ' + text + ' 라벨',
+          '끌어서 이동 · 더블클릭해 수정',
+          text,
+          { width: label.width, height: label.height, dx: item.dx, dy: item.dy },
+        )
+      }
+    })
   grip(
     'frame',
     '',
@@ -360,5 +419,5 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
     {},
     'nwse-resize',
   )
-  return { handles, boxes: [{ x, y, w: m.width, h: m.height }] }
+  return { handles, boxes }
 }

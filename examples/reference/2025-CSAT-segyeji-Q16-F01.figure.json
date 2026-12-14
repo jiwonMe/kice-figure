@@ -1,0 +1,128 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 500},
+  "description": "2025-CSAT-segyeji-Q16-F01 · 미국 공업 도시의 성장과 오대호 확대도 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. ",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "자료 테두리",
+      "x": 4.49,
+      "y": 3.5,
+      "width": 766.03,
+      "height": 490.01,
+      "binding": "plain",
+      "pages": 1,
+      "offset": 0,
+      "strokeWidth": 0.97,
+      "stroke": "#111111",
+      "corner": 0
+    },
+    {
+      "type": "examDialogue",
+      "name": "세 도시의 성장 배경",
+      "x": 28.78,
+      "y": 21.56,
+      "width": 719.41,
+      "paddingX": 0,
+      "paddingY": 0,
+      "fontSize": 21.87,
+      "indent": 22.05,
+      "leading": 29.54,
+      "turnGap": 5.97,
+      "wrap": false,
+      "align": "justify",
+      "frame": false,
+      "turns": [
+        {
+          "speaker": "○",
+          "text": "[[(가)]]은/는 미국 중서부, 남부, 동부 지역을 연결하는 철도 교통 및 내륙\n수운의 중심지로 성장하였다. 이 도시는 로스앤젤레스에 이어 미국에서\n인구가 세 번째로 많으며, 고층화된 도시 스카이라인으로 유명하다."
+        },
+        {
+          "speaker": "○",
+          "text": "[[(나)]]은/는 오대호의 수운을 이용해 18세기부터 모피 교역 중심지로\n번성하였다. 이후 주요 완성차 업체가 입지하며 20세기 초부터 세계적인 자동차\n산업의 중심지로 성장하였다."
+        },
+        {
+          "speaker": "○",
+          "text": "[[(다)]]은/는 애팔래치아산맥의 석탄 산지에 입지한 도시이다. 이 도시는\n인근의 풍부한 석탄과 오대호 수운 및 철도를 통해 운반된 철광석을 바탕으로\n철강 산업이 발달하였다."
+        }
+      ],
+      "font": "kice:gothic",
+      "separator": "none",
+      "blankWidth": 105.58,
+      "blankGap": 0.64
+    },
+    {
+      "type": "worldMap",
+      "name": "미국 본토와 오대호 공업 도시",
+      "x": 72.84,
+      "y": 368.87,
+      "width": 261.45,
+      "height": 104.03,
+      "projection": "miller",
+      "centralMeridian": -96.81423,
+      "scale": 3.836405,
+      "equator": 206.3327,
+      "stretchY": 1.022309,
+      "fontSize": 24.23,
+      "strokeWidth": 0.87,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "borders": true,
+      "detail": 0.36,
+      "islandMinArea": 1.17,
+      "equatorLabel": false,
+      "borderStyle": {"strokeWidth": 0.69, "dash": [1.94, 1.51], "stroke": "#222222"},
+      "millerFactor": 0.64494,
+      "hideLakeBorders": true,
+      "lakes": {"names": ["슈피리어호", "미시간호", "휴런호", "이리호", "온타리오호", "세인트클레어호"], "strokeWidth": 0.83},
+      "enlargements": [
+        {
+          "x": 310.44,
+          "y": -59.41,
+          "width": 319.5,
+          "height": 163.22,
+          "lon": -83.832029,
+          "lat": 43.470568,
+          "zoom": 2.83,
+          "strokeWidth": 0.95,
+          "dash": [6.1, 2.67],
+          "overviewRadius": 2.53
+        }
+      ],
+      "pins": [
+        {
+          "lon": -87.813782,
+          "lat": 41.907088,
+          "label": "A",
+          "dx": -13.67,
+          "dy": 3.79,
+          "radius": 5.01,
+          "haloWidth": 3.82,
+          "fontSize": 24.43
+        },
+        {
+          "lon": -83.085047,
+          "lat": 42.53356,
+          "label": "B",
+          "dx": -15.8,
+          "dy": 1.6,
+          "radius": 5.01,
+          "haloWidth": 3.82,
+          "fontSize": 24.43
+        },
+        {
+          "lon": -79.901855,
+          "lat": 40.458953,
+          "label": "C",
+          "dx": -16.48,
+          "dy": 0.75,
+          "radius": 5.01,
+          "haloWidth": 3.82,
+          "fontSize": 24.43
+        }
+      ]
+    }
+  ]
+}

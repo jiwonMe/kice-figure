@@ -1,3 +1,5 @@
+import {overviewMap} from "./world-enlargement.js";
+import {enlargementMarks} from "./enlargement-marks.js";
 import {rejoinDateLine} from "./date-line.js";
 import {divisionCountries, divisionBounds} from "./division-index.js";
 import {divisionPaths, divisionView, divisionLayer, divisionAttribution} from "./world-divisions.js";
@@ -151,6 +153,11 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
   validatePinScale(m);
   const plane = coordinateGrid(m);
   if (plane) return coordinateSheet(m, plane);
+  if (m.enlargements?.length) {
+    const base = worldMap(overviewMap(m), previewAtlas, true);
+    base.marks!.push(...enlargementMarks(m, (view) => worldMap(view, previewAtlas)));
+    return base;
+  }
   // The coarse atlas omits small areas and differs in how it assigns IDs.
   if (m.joins?.length) previewAtlas = undefined;
   const source = joinedAtlas(previewAtlas ?? topology, m.joins);
@@ -173,7 +180,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
         : geo.borders;
     cached = {land: path(scope?.land ?? geo.land) ?? "", borders: m.borders && borders ? (path(borders) ?? "") : ""};
     if (!previewAtlas) {
-      if (paths.size >= 6) paths.delete(paths.keys().next().value!);
+      if (paths.size >= 12) paths.delete(paths.keys().next().value!);
       paths.set(key, cached);
     }
   }

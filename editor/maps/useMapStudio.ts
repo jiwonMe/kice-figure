@@ -1,3 +1,4 @@
+import { addDetail, mapPosition, type DetailBox } from '../../src/maps/world-enlargement'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { choiceGroups, validPanelCount } from '../../src/maps/map-choices'
 import { divisionKey } from '../../src/maps/division-index'
@@ -45,7 +46,7 @@ export const sequences = [
   ['number', '1 · 2 · 3'],
 ]
 export type Mode = 'edit' | 'proof' | 'print'
-export type Tool = 'select' | 'stamp' | 'hand' | 'point' | 'area' | 'route'
+export type Tool = 'select' | 'stamp' | 'hand' | 'point' | 'area' | 'route' | 'detail'
 type Entry = { map: MapMark; ids: string[] }
 type Timeline = { back: Entry[]; now: Entry; next: Entry[]; key?: string; time?: number }
 export const union = (a: string[], b: string[]) => [...new Set([...a, ...b])]
@@ -54,7 +55,7 @@ export const modifier = (e: { shiftKey: boolean; ctrlKey: boolean; metaKey: bool
   e.shiftKey || e.ctrlKey || e.metaKey
 
 export type Studio = ReturnType<typeof useMapStudio>
-export function useMapStudio(initial: MapMark) {
+export function useMapStudio(initial: MapMark, page: { width: number; height: number }) {
   const seen = useRef(new Set<string>())
   const map = initial.type === 'koreaMap' ? 'korea' : 'world'
   function feature(feature: Dimensions<'Map Feature'>['feature']) {
@@ -66,8 +67,17 @@ export function useMapStudio(initial: MapMark) {
   const { map: m, ids } = stack.now
   const atlas = useMapAtlas(m)
   const [hover, highlight] = useState('')
+  const [detailIndex, focusDetail] = useState(-1)
+  const [detailMenu, menuDetail] = useState(-1)
   const [selectedTool, switchTool] = useState<Tool>('select')
-  const tool = m.type === 'worldMap' && coordinateGrid(m) && selectedTool === 'stamp' ? 'point' : selectedTool
+  const tool =
+    m.type === 'worldMap' && coordinateGrid(m)
+      ? selectedTool === 'stamp'
+        ? 'point'
+        : selectedTool === 'detail'
+          ? 'select'
+          : selectedTool
+      : selectedTool
   const [mode, view] = useState<Mode>('edit')
   const [additive, multi] = useState(false)
   const [kind, sequence] = useState('latin')
@@ -164,6 +174,12 @@ export function useMapStudio(initial: MapMark) {
     notify('')
   }
   function setTool(t: Tool) {
+    if (t === 'detail' && (m.type !== 'worldMap' || coordinateGrid(m))) return
+    if (t === 'detail' && m.type === 'worldMap' && (m.enlargements?.length ?? 0) >= 8) {
+      notify('확대도는 여덟 개까지 놓을 수 있습니다.')
+      return
+    }
+    if (t === 'detail') select([])
     switchTool(t)
     view('edit')
     from(undefined)
@@ -267,7 +283,7 @@ export function useMapStudio(initial: MapMark) {
     from(i)
   }
   function addPoint(pos: { x: number; y: number }, area?: { rx: number; ry: number }) {
-    const ll = groundPoint(m, pos)
+    const ll = groundPoint(m, m.type === 'worldMap' ? mapPosition(m, pos) : pos)
     if (!ll) {
       notify('유효한 경위도 안에 지점을 찍어 주세요.')
       return
@@ -288,6 +304,23 @@ export function useMapStudio(initial: MapMark) {
         : m.routes
     change({ ...m, pins: [...pins, pin], routes }, ['pin:' + pins.length])
     if (tool === 'route') from(pins.length)
+  }
+  function enlarge(box: DetailBox) {
+    if (m.type !== 'worldMap') return
+    const next = addDetail(m, box)
+    if (next === m) {
+      notify(
+        (m.enlargements?.length ?? 0) >= 8
+          ? '확대도는 여덟 개까지 놓을 수 있습니다.'
+          : '지도 안에서 확대할 범위를 지정하세요.',
+      )
+      return
+    }
+    feature('inset')
+    setTool('select')
+    change(next, [])
+    focusDetail(next.enlargements!.length - 1)
+    side('options')
   }
   function addCity(city: City, asName: boolean, multiple = false) {
     if (m.type !== 'worldMap') return
@@ -370,6 +403,7 @@ export function useMapStudio(initial: MapMark) {
   }
   return {
     m,
+    page,
     feature,
     atlas,
     zooming,
@@ -379,6 +413,11 @@ export function useMapStudio(initial: MapMark) {
     highlight,
     tool,
     setTool,
+    enlarge,
+    detailIndex,
+    focusDetail,
+    detailMenu,
+    menuDetail,
     mode,
     setMode,
     additive,

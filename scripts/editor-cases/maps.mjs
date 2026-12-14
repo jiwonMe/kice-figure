@@ -905,6 +905,119 @@ export default {
     assert.equal((await last()).entries[0].symbol, "star");
     await shot("map-key-auto");
   },
+  async mapEnlargementMenu({page, wait, get}) {
+    await startMap(page, "세계 지도");
+    await choose(page, "자료 붙여넣기");
+    const dialog = page.locator(".ms-paste"),
+      field = dialog.getByLabel("지도 자료", {exact: true});
+    await field.fill("기호\t경도\t위도\nA\t116.4\t39.9\nB\t139.7\t35.7");
+    await field.press("Control+Enter");
+    await dialog.waitFor({state: "hidden"});
+    const host = studio(page),
+      pts = host.locator('[data-ms="point"]');
+    await wait(330);
+    await pts.first().click();
+    await pts.nth(1).click({modifiers: ["Shift"]});
+    await pts.first().click({button: "right"});
+    await page.getByRole("menuitem", {name: "선택 지점 확대도 만들기"}).click();
+    const area = host.locator('[data-ms="detailPan"]');
+    await area.waitFor();
+    const panel = host.locator('[data-detail="0"]');
+    assert.equal(await panel.locator('[data-ms="point"]').count(), 2);
+    await input(page, "확대도 지점 기호").selectOption("overview");
+    await wait(200);
+    assert.equal(await panel.locator('[data-ms="label"]').count(), 0);
+    await panel.locator('[data-ms="point"]').first().dblclick();
+    const edit = input(page, "지도 기호 편집");
+    assert.equal(await edit.inputValue(), "A");
+    await edit.press("Escape");
+    await area.click({button: "right", position: {x: 15, y: 15}});
+    await page.getByRole("menuitem", {name: "확대도만 삭제"}).click();
+    await area.waitFor({state: "hidden"});
+    assert.equal(await pts.count(), 2);
+    await page.waitForFunction(() => document.activeElement === document.querySelector(".ms-sheet"), null, {
+      timeout: 1700,
+    });
+    await page.keyboard.press("Control+z");
+    await area.waitFor();
+    await result(page);
+    const m = await get();
+    assert.deepEqual(
+      m.pins.map((p) => p.label),
+      ["A", "B"],
+    );
+    assert.equal(m.enlargements.length, 1);
+  },
+  async mapEnlargement({page, wait, get, drag, h, shot}) {
+    await startMap(page, "세계 지도");
+    const host = studio(page);
+    const sheet = host.locator(".ms-sheet");
+    const aim = async (u, v, where = sheet) => {
+      const r = await where.boundingBox();
+      return [r.x + u * r.width, r.y + v * r.height];
+    };
+    await choose(page, "확대도 만들기");
+    await page.mouse.move(...(await aim(0.33, 0.31)));
+    await page.mouse.down();
+    await page.mouse.move(...(await aim(0.51, 0.5)), {steps: 5});
+    await page.mouse.up();
+    await wait(280);
+    const area = host.locator('[data-ms="detailPan"]').first();
+    await area.waitFor();
+    await choose(page, "지점 찍기");
+    await page.mouse.click(...(await aim(0.36, 0.5, area)));
+    await page.mouse.click(...(await aim(0.69, 0.52, area)));
+    await choose(page, "선택");
+    const points = host.locator('[data-detail="0"] [data-ms="point"]');
+    const labels = host.locator('[data-detail="0"] [data-ms="label"]');
+    assert.equal(await points.count(), 2);
+    assert.equal(await host.locator('[data-ms="point"]').count(), 4);
+    assert.equal(await host.locator('[data-ms="label"][data-key^="pin:"]').count(), 2);
+    await labels.first().dblclick();
+    const edit = input(page, "지도 기호 편집");
+    await edit.fill("갑");
+    await edit.press("Enter");
+    await wait();
+    await shot("map-enlargement");
+    const first = host.locator('[data-ms="point"][data-key="pin:0"]').first();
+    const x0 = (await first.boundingBox()).x;
+    const z = Number(await input(page, "확대 배율").inputValue());
+    await drag(points.first(), 17, 0);
+    assert(Math.abs((await first.boundingBox()).x - x0 - 17 / z) < 0.8);
+    await input(page, "확대도 지점 기호").selectOption("both");
+    await wait();
+    assert.equal(await host.locator('[data-ms="label"][data-key^="pin:"]').count(), 4);
+    await input(page, "확대도 지점 기호").selectOption("detail");
+    await choose(page, "오른쪽");
+    await wait(350);
+    const loc = await aim(0.5, 0.5, area);
+    await page.mouse.move(...loc);
+    await page.mouse.wheel(0, -80);
+    await wait(390);
+    const z2 = Number(await input(page, "확대 배율").inputValue());
+    assert(z2 > z);
+    await choose(page, "학생용");
+    await wait();
+    await shot("map-enlargement-print");
+    await choose(page, "편집");
+    await result(page);
+    const m = await get();
+    assert.equal(m.enlargements.length, 1);
+    assert.equal(m.pins[0].label, "갑");
+    assert(m.enlargements[0].x > m.width);
+    assert(m.x + m.enlargements[0].x + m.enlargements[0].width <= 660);
+    await drag(h("확대도 1 배율"), -4, -2);
+    const next = await get();
+    assert(next.enlargements[0].zoom > m.enlargements[0].zoom);
+    assert.deepEqual(next.pins, m.pins);
+    await h("확대도 1 · 갑 라벨").dblclick();
+    const text = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    await text.fill("A");
+    await text.press("Control+Enter");
+    await wait();
+    assert.equal((await get()).pins[0].label, "A");
+    await shot("map-enlargement-paper");
+  },
   async coordinateGrid({page, shot, get, insert, wait, drag, h}) {
     await insert("경위도 좌표망");
     assert.equal((await get()).coordinateGrid.lines.length, 14);

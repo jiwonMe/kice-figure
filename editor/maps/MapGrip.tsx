@@ -47,9 +47,11 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
     case 'scale':
     case 'pinLegend':
     case 'legend':
+    case 'detailWindow':
+    case 'detailSource':
     case 'inset': {
       const box = { x: -w / 2, y: -h / 2, width: w, height: h }
-      const rim = s.part === 'inset'
+      const rim = s.part === 'inset' || s.part === 'detailSource' || s.part === 'detailWindow'
       return (
         <>
           {(s.part === 'label' || s.part === 'hubLabel') && !s.fork && (
@@ -150,6 +152,15 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
         </>
       )
     case 'frame':
+    case 'detailZoom':
+      return (
+        <>
+          <circle r={12} className="handle-target" />
+          <circle r={5} className="control-surface" />
+          <path d="M4 4L10 10M-2 0H2M0 -2V2" className="part-line" />
+        </>
+      )
+    case 'detailCorner':
     case 'corner':
       return (
         <>

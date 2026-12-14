@@ -1,3 +1,4 @@
+import { fitMapWindows } from '../../src/maps/map-envelope'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import {
@@ -43,9 +44,17 @@ const modes = [
   ['proof', '지명 대조', ScanSearch],
   ['print', '학생용', Eye],
 ] as const
-const shortcuts: Record<string, Tool> = { v: 'select', m: 'stamp', h: 'hand', p: 'point', o: 'area', r: 'route' }
+const shortcuts: Record<string, Tool> = {
+  v: 'select',
+  m: 'stamp',
+  h: 'hand',
+  p: 'point',
+  o: 'area',
+  r: 'route',
+  z: 'detail',
+}
 export default function MapStudio({ initial, creating, page, apply, close }: Props) {
-  const s = useMapStudio(initial)
+  const s = useMapStudio(initial, page)
   const { m } = s
   const map = m.type === 'koreaMap' ? 'korea' : 'world'
   const [confirm, ask] = useState(false)
@@ -63,7 +72,8 @@ export default function MapStudio({ initial, creating, page, apply, close }: Pro
   }, [])
   function save(group?: FigureGroupMark) {
     if ((!group && s.dialogOpen) || confirm || !s.atlas.ready) return
-    if (group || s.dirty || creating) apply(JSON.parse(JSON.stringify(group ?? m)))
+    const placed = creating && m.type === 'worldMap' ? fitMapWindows(m, page) : m
+    if (group || s.dirty || creating) apply(JSON.parse(JSON.stringify(group ?? placed)))
     metric('Map Studio', { map, action: 'apply' })
     close()
   }
@@ -139,21 +149,23 @@ export default function MapStudio({ initial, creating, page, apply, close }: Pro
       ? '학생용 도판에는 편집 표시와 대조용 지명이 나오지 않습니다.'
       : s.mode === 'proof'
         ? '파란 지명과 기호를 대조하세요. 지명 표시는 저장되지 않습니다.'
-        : tools === 'stamp'
-          ? '원하는 순서로 지역을 누르세요. 이미 있는 기호는 그대로 유지됩니다.'
-          : tools === 'hand' || s.space
-            ? '드래그해 지도 범위를 옮기세요. 휠로 커서 위치를 확대합니다.'
-            : tools === 'point'
-              ? '지도에 지점을 찍으세요. 점을 끌면 경위도가 함께 바뀝니다.'
-              : tools === 'area'
-                ? '드래그로 타원 범위를 지정하세요. 클릭하면 기본 크기로 들어갑니다.'
-                : tools === 'route'
-                  ? s.routeStart === undefined
-                    ? '출발 지점을 선택하거나 지도를 눌러 새 지점을 만드세요.'
-                    : '다음 지점을 누르세요. Esc로 경로를 끝냅니다.'
-                  : s.ids.length
-                    ? '기호를 드래그해 위치 조정 · 더블클릭해 수정 · 방향키로 미세 이동'
-                    : '클릭해 지역 선택 · Shift 또는 Ctrl/⌘로 추가 · 드래그로 여러 지역 선택'
+        : tools === 'detail'
+          ? '확대할 범위를 드래그하세요. 한 번 누르면 그 지점을 중심으로 만듭니다.'
+          : tools === 'stamp'
+            ? '원하는 순서로 지역을 누르세요. 이미 있는 기호는 그대로 유지됩니다.'
+            : tools === 'hand' || s.space
+              ? '드래그해 지도 범위를 옮기세요. 휠로 커서 위치를 확대합니다.'
+              : tools === 'point'
+                ? '지도에 지점을 찍으세요. 점을 끌면 경위도가 함께 바뀝니다.'
+                : tools === 'area'
+                  ? '드래그로 타원 범위를 지정하세요. 클릭하면 기본 크기로 들어갑니다.'
+                  : tools === 'route'
+                    ? s.routeStart === undefined
+                      ? '출발 지점을 선택하거나 지도를 눌러 새 지점을 만드세요.'
+                      : '다음 지점을 누르세요. Esc로 경로를 끝냅니다.'
+                    : s.ids.length
+                      ? '기호를 드래그해 위치 조정 · 더블클릭해 수정 · 방향키로 미세 이동'
+                      : '클릭해 지역 선택 · Shift 또는 Ctrl/⌘로 추가 · 드래그로 여러 지역 선택'
   return (
     <Dialog
       open

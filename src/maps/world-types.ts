@@ -164,6 +164,23 @@ export interface MapDivisions extends MapLineStyle {
   boundaries?: "all" | "contrast" | "none";
   isolate?: boolean;
 }
+/** A projected crop of the parent map. Coordinates belong to the map,
+ * while the inset's dimensions and position belong to the printed page. */
+export interface MapEnlargement {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  lon: number;
+  lat: number;
+  zoom: number;
+  links?: "dash" | "line" | "none";
+  labels?: "detail" | "both" | "overview";
+  sourceFrame?: boolean;
+  overviewRadius?: number;
+  strokeWidth?: number;
+  dash?: number[];
+}
 export interface WorldMapMark {
   type: "worldMap";
   name?: string;
@@ -183,6 +200,7 @@ export interface WorldMapMark {
   grid?: MapGrid;
   graticules?: Graticule[];
   coordinateGrid?: CoordinateGrid;
+  enlargements?: MapEnlargement[];
   rivers?: MapWater;
   lakes?: MapWater;
   frame?: boolean;

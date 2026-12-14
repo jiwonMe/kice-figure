@@ -19,6 +19,7 @@ export function worldTerms(m: WorldMapMark) {
       if (r.arrow) words.add("화살표 이동 방향 출발지 도착지");
     }
   }
+  if (m.enlargements?.length) words.add("확대도 확대 지도 삽도 전도 위치도 연결선");
   if (m.pins?.length) words.add("위치점도");
   if (m.pins?.some((p) => p.area)) words.add("범위 영역");
   if (m.pins?.some((p) => p.area?.edge === "soft")) words.add("음영 부드러운");
@@ -117,6 +118,10 @@ export function worldContext(
       };
     }
   }
+  if (!plane && (/확대도|확대지도|확대삽도|부분확대|삽입지도|삽도/.test(query) || current?.m.enlargements?.length))
+    notes.push(
+      '확대도는 worldMap.enlargements:[{"lon":127,"lat":37,"zoom":4,"x":10,"y":10,"width":110,"height":80}]을 쓴다. 위치 x,y는 전도 왼쪽 위 기준이고 범위 테두리와 연결선은 자동으로 그린다. 전도와 확대도는 같은 pins, routes를 사용한다. 기호는 기본으로 확대도에만 표시하며 labels:"both"로 양쪽에 쓸 수 있다. 별도 지도를 복제하지 않는다.',
+    );
   const named = guideRequest.test(query);
   if (!plane && (named || (/위경선|경위선|위경망|경위망/.test(query) && current?.m.graticules?.length))) {
     notes.push(

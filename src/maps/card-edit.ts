@@ -1,3 +1,4 @@
+import {mapEnvelope} from "./map-envelope.js";
 import {graticuleLayout} from "./graticule-layout.js";
 import {mapCardLayout} from "./coordinate-label.js";
 import {mapRound} from "./map-edit.js";
@@ -75,5 +76,9 @@ export function cardViewport(m: MapObject, items: MapItem[]) {
       w = Math.max(w, 2 * Math.abs(label.x - m.width / 2) + label.w);
       h = Math.max(h, 2 * Math.abs(label.y - m.height / 2) + label.h);
     }
-  return {w, h};
+  if (m.type === "worldMap" && m.enlargements?.length) {
+    const b = mapEnvelope(m, w, h);
+    return {w: b.width, h: b.height, dx: (m.width - b.width) / 2 - b.x, dy: (m.height - b.height) / 2 - b.y};
+  }
+  return {w, h, dx: 0, dy: 0};
 }

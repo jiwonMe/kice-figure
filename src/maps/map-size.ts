@@ -71,6 +71,14 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     if (m.detail != null) m.detail = Math.min(5, px(m.detail));
     if (m.islandMinArea != null) m.islandMinArea = px(m.islandMinArea) * factor;
     if (m.offsetX != null) m.offsetX = px(m.offsetX);
+    for (const q of m.enlargements ?? []) {
+      place(q);
+      q.width = px(q.width);
+      q.height = px(q.height);
+      if (q.overviewRadius !== undefined) q.overviewRadius = px(q.overviewRadius);
+      q.strokeWidth = px(q.strokeWidth ?? 0.9);
+      if (q.dash) q.dash = q.dash.map(px);
+    }
     if (m.coordinateGrid) {
       const grid = m.coordinateGrid;
       if (grid.fontSize != null) grid.fontSize = px(grid.fontSize);

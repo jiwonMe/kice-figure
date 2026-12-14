@@ -44,6 +44,18 @@ export function paint(parent: SVGElement, marks: Mark[]) {
     if (mark.type === 'group') {
       // DiagramPainter encodes a projected polygon as one JSON string.
       // Accept that literal only, never arbitrary Vega expressions.
+      if (mark.clip === false) {
+        const group = element('g')
+        group.removeAttribute('clip-path')
+        const at = mark.encode?.update as Record<string, { value: number }> | undefined
+        const tx = at?.x?.value ?? 0,
+          ty = at?.y?.value ?? 0
+        if (Number.isFinite(tx + ty) && (tx || ty)) attr(group, 'transform', `translate(${tx} ${ty})`)
+        else group.removeAttribute('transform')
+
+        paint(group, mark.marks ?? [])
+        continue
+      }
       let d: unknown
       if (mark.clip === true) {
         const bounds = mark.encode?.update as Record<string, { value: number }>
@@ -70,6 +82,7 @@ export function paint(parent: SVGElement, marks: Mark[]) {
       mask.append(path)
       gradients.append(mask)
       const group = element('g')
+      group.removeAttribute('transform')
       attr(group, 'clip-path', 'url(#' + mask.id + ')')
       paint(group, mark.marks ?? [])
       continue
@@ -193,6 +206,7 @@ export function mapPreview(svg: SVGSVGElement, id: string, original: MapMark) {
           m.scale !== original.scale ||
           m.stretchY !== original.stretchY ||
           m.equator !== original.equator ||
+          m.enlargements !== original.enlargements ||
           m.width !== original.width ||
           m.height !== original.height)
       if (!atlasReady(m)) return clear()

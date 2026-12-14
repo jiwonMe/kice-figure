@@ -1,3 +1,6 @@
+import { detailAt, mapPosition, zoomDetail } from '../../src/maps/world-enlargement'
+import { DetailOverlay } from './DetailOverlay'
+import { overviewItems, detailLabel } from './detail-items'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { memo, useEffect, useRef, useLayoutEffect, useState, type PointerEvent, type MouseEvent } from 'react'
 import { ContextMenu } from 'radix-ui'
@@ -27,7 +30,7 @@ type Gesture = {
   ids: string[]
   add: boolean
   moved: boolean
-  action: 'move' | 'box' | 'area' | 'place'
+  action: 'move' | 'box' | 'area' | 'place' | 'detail'
 }
 type Sample = { p: MapPoint; shift: boolean; alt: boolean }
 const Layer = memo(function Layer({ m, quick }: { m: MapMark; quick: boolean }) {
@@ -44,7 +47,9 @@ function local(el: SVGSVGElement, e: { clientX: number; clientY: number }) {
 }
 function hit(el: EventTarget | null): MapTarget {
   const item = el instanceof Element ? el.closest<SVGElement>('[data-ms]') : null
+  const panel = item?.closest<SVGElement>('[data-detail]')?.dataset.detail
   return {
+    detail: panel == null ? undefined : Number(panel),
     part: (item?.dataset.ms ?? 'background') as MapPart,
     id: item?.dataset.key ?? '',
     tip: item?.dataset.tip === undefined ? undefined : Number(item.dataset.tip),
@@ -70,16 +75,19 @@ export function MapCanvas({ s }: { s: Studio }) {
     tool = s.space ? 'hand' : s.tool
   const g = gesture.current
   const view = preview ?? m
-  const fast = s.zooming || !!(preview && g?.target.part === 'pan')
+  const fast = s.zooming || !!(preview && (g?.target.part === 'pan' || g?.target.part.startsWith('detail')))
   const multiple = (e: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }) => modifier(e) || s.additive
   const editingHub = s.editId.startsWith('hub:')
   const editingBadge = s.editId.startsWith('badge:')
   const axis = s.editId.startsWith('lat:') ? 'lat' : s.editId.startsWith('lon:') ? 'lon' : undefined
-  const edit = s.byId.get(editingBadge ? s.editId.slice(6) : axis || editingHub ? s.editId.slice(4) : s.editId)
+  const edit = s.editId.startsWith('detail:')
+    ? detailLabel(m, s.editId)
+    : s.byId.get(editingBadge ? s.editId.slice(6) : axis || editingHub ? s.editId.slice(4) : s.editId)
   const scope = !print && !fast && !preview
   const box = g && spot ? marquee(g.at, spot) : undefined
   const hover = s.hover && s.byId.get(s.hover)
-  const pos = pointer && over ? pinLocation(m, pointer.x, pointer.y) : null
+  const location = pointer && m.type === 'worldMap' ? mapPosition(m, pointer) : pointer
+  const pos = location && over ? pinLocation(m, location.x, location.y) : null
   const hoverTip = hover ? s.title(hover.id, true) + (s.label(hover.id) ? ' · ' + s.label(hover.id) : '') : ''
   const coord =
     pos && Math.abs(pos[1]) <= 90
@@ -100,7 +108,7 @@ export function MapCanvas({ s }: { s: Studio }) {
     show(undefined)
     point(undefined)
   }
-  const { w: fitWidth, h: fitHeight } = cardViewport(m, s.items)
+  const { w: fitWidth, h: fitHeight, dx: shiftX, dy: shiftY } = cardViewport(m, overviewItems(m, s.items))
   useLayoutEffect(() => {
     const target = host.current!
     const observer = new ResizeObserver(() => {
@@ -122,7 +130,11 @@ export function MapCanvas({ s }: { s: Studio }) {
       const factor = Math.exp(Math.max(-0.55, Math.min(0.55, -pixels * 0.002)))
       if (factor === 1) return
       studio.spin(true)
-      studio.change(moveMap(studio.m, p, p, factor), studio.ids, 'wheel')
+      const detail = studio.m.type === 'worldMap' ? detailAt(studio.m, p) : -1
+      if (detail >= 0 && studio.m.type === 'worldMap') {
+        studio.focusDetail(detail)
+        studio.change(zoomDetail(studio.m, detail, factor, p), studio.ids, 'detail-wheel-' + detail)
+      } else studio.change(moveMap(studio.m, p, p, factor), studio.ids, 'wheel')
       studio.highlight('')
       window.clearTimeout(timer)
       timer = window.setTimeout(() => state.current.spin(false), 140)
@@ -151,16 +163,30 @@ export function MapCanvas({ s }: { s: Studio }) {
     e.preventDefault()
     e.currentTarget.focus({ preventScroll: true })
     const at = local(e.currentTarget, e)
-    const target: MapTarget = tool === 'hand' || e.button === 1 ? { part: 'pan' as const, id: '' } : hit(e.target)
+    const here = hit(e.target)
+    const inside = here.detail
+    let target: MapTarget = here
+    if (inside != null) s.focusDetail(inside)
+    if (here.part === 'detailSource' || here.part === 'detailZoom') s.focusDetail(Number(here.id))
+    if (tool === 'hand' || e.button === 1)
+      target = inside != null ? { part: 'detailPan', id: String(inside) } : { part: 'pan', id: '' }
+    else if (
+      tool === 'detail' ||
+      (here.part === 'detailPan' && (tool === 'area' || tool === 'route' || tool === 'point'))
+    )
+      target = { part: 'background', id: '' }
     if (target.part === 'leaderTip') target.shape = s.paths.find((p) => p.id === target.id)?.d
     const draggable = target.part !== 'background' && target.part !== 'region'
-    const action = draggable
-      ? 'move'
-      : tool === 'area'
-        ? 'area'
-        : tool === 'point' || tool === 'route'
-          ? 'place'
-          : 'box'
+    const action =
+      tool === 'detail' && e.button !== 1
+        ? 'detail'
+        : draggable
+          ? 'move'
+          : tool === 'area'
+            ? 'area'
+            : tool === 'point' || tool === 'route'
+              ? 'place'
+              : 'box'
     const start = {
       pointer: e.pointerId,
       at,
@@ -220,7 +246,11 @@ export function MapCanvas({ s }: { s: Studio }) {
       p = local(e.currentTarget, e)
     const { part, id } = g.target
     cancel()
-    if (g.moved && g.action === 'move') {
+    if (g.action === 'detail') {
+      const w = m.width * 0.135,
+        h = m.height * 0.15
+      s.enlarge(g.moved ? marquee(at, p) : { x: at.x - w / 2, y: at.y - h / 2, width: w, height: h })
+    } else if (g.moved && g.action === 'move') {
       const map = dragMap(
         g.start,
         g.target,
@@ -292,7 +322,8 @@ export function MapCanvas({ s }: { s: Studio }) {
       e.timeStamp - press.time < 1500 &&
       Math.abs(press.x - e.clientX) < 1.1 &&
       Math.abs(press.y - e.clientY) < 1.1
-    const { part, id } = same ? press.target : hit(e.target)
+    const { part, id, detail } = same ? press.target : hit(e.target)
+    s.menuDetail(part.startsWith('detail') ? Number(id) : (detail ?? -1))
     if (
       part === 'point' ||
       part === 'readout' ||
@@ -322,7 +353,11 @@ export function MapCanvas({ s }: { s: Studio }) {
             <div
               className="ms-paper"
               onContextMenu={context}
-              style={{ width: m.width * zf, height: m.height * zf }}
+              style={{
+                width: m.width * zf,
+                height: m.height * zf,
+                transform: shiftX || shiftY ? `translate(${shiftX * zf}px,${shiftY * zf}px)` : undefined,
+              }}
             >
               <svg
                 ref={svg}
@@ -333,6 +368,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 style={{
                   overflow:
                     m.type === 'koreaMap' ||
+                    m.enlargements?.length ||
                     coordinateGrid(m) ||
                     m.graticules?.length ||
                     s.items.some((q) => q.row.card || q.pin?.readout)
@@ -351,7 +387,12 @@ export function MapCanvas({ s }: { s: Studio }) {
                 }}
                 onDoubleClick={(e) => {
                   if (print || tool !== 'select') return
-                  const { id, part } = hit(e.target)
+                  const { id, part, detail } = hit(e.target)
+                  if (detail != null && (part === 'point' || part === 'label')) {
+                    s.select([id])
+                    s.edit('detail:' + detail + ':' + id)
+                    return
+                  }
                   if (part === 'readout') {
                     s.select([id])
                     s.edit('readout:' + id)
@@ -398,11 +439,12 @@ export function MapCanvas({ s }: { s: Studio }) {
                   <>
                     <Areas s={s} />
                     {tool === 'select' && <RouteGrips m={m} u={1 / zf} />}
-                    <Markers s={s} items={s.items} u={1 / zf} />
+                    <Markers s={s} items={overviewItems(m, s.items)} u={1 / zf} />
                     <MapFurniture m={m} u={1 / zf} />
+                    <DetailOverlay s={s} u={1 / zf} />
                   </>
                 )}
-                {box && g?.action === 'box' && (
+                {box && (g?.action === 'box' || g?.action === 'detail') && (
                   <rect {...box} className="ms-marquee" vectorEffect="non-scaling-stroke" />
                 )}
                 {box && g?.action === 'area' && (
@@ -438,7 +480,16 @@ export function MapCanvas({ s }: { s: Studio }) {
                 ))}
             </div>
           </ContextMenu.Trigger>
-          {!print && <Context s={s} />}
+          {!print && (
+            <Context
+              s={s}
+              restoreFocus={() => {
+                // Ignore focus transfers to the inline field or a sub-dialog.
+                const studio = state.current
+                if (!studio.editId && !studio.dialogOpen) svg.current?.focus({ preventScroll: true })
+              }}
+            />
+          )}
         </ContextMenu.Root>
       </div>
       {!print && <Tools s={s} />}

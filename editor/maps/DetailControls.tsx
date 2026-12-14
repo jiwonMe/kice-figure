@@ -1,0 +1,215 @@
+import { fitMapWindows } from '../../src/maps/map-envelope'
+import { ZoomIn, Trash2, Scan, MoveRight, MoveDown, ScanSearch } from 'lucide-react'
+import {
+  changeDetail,
+  detailPlacement,
+  removeDetail,
+  sourceBox,
+  visibleSource,
+} from '../../src/maps/world-enlargement'
+import { locationAt } from '../../src/maps/world-projection'
+import type { WorldMapMark, MapEnlargement } from '../../src/maps/world-types'
+import { Measure, Toggle } from './MapInputs'
+import type { Studio } from './useMapStudio'
+
+export function DetailControls({ s, m }: { s: Studio; m: WorldMapMark }) {
+  const list = m.enlargements ?? []
+  const i = Math.max(0, Math.min(list.length - 1, s.detailIndex))
+  const q = list[i]
+  const fitted = fitMapWindows(m, s.page)
+  const change = (patch: Partial<MapEnlargement>, key?: string) => s.change(changeDetail(m, i, patch), s.ids, key)
+  const place = (where: 'right' | 'inside' | 'below') => change(detailPlacement(m, q, where, i))
+  const b = q && sourceBox(m, q)
+  function frame() {
+    const ll = locationAt(m, m.width / 2, m.height / 2)
+    if (ll) change({ lon: ll[0], lat: ll[1] })
+  }
+  return (
+    <section className="ms-section ms-details">
+      <h3>
+        <ScanSearch />
+        확대도 {list.length > 0 && <small>{list.length}개</small>}
+      </h3>
+      <button
+        aria-pressed={s.tool === 'detail'}
+        className="ms-field"
+        disabled={list.length >= 8}
+        onClick={() => s.setTool(s.tool === 'detail' ? 'select' : 'detail')}
+      >
+        <ZoomIn />
+        {s.tool === 'detail' ? '확대 범위 선택 취소' : '확대할 범위 그리기'}
+        <kbd>Z</kbd>
+      </button>
+      {s.tool === 'detail' && <p>전도에서 확대할 부분을 드래그하세요. 지점과 경로는 두 지도에 함께 표시됩니다.</p>}
+      {q && (
+        <>
+          <div className="ms-row">
+            <select aria-label="편집할 확대도" value={i} onChange={(e) => s.focusDetail(Number(e.target.value))}>
+              {list.map((_, k) => (
+                <option key={k} value={k}>
+                  {'확대도 ' + (k + 1)}
+                </option>
+              ))}
+            </select>
+            <button
+              title="확대도 삭제"
+              aria-label="확대도 삭제"
+              onClick={() => {
+                s.change(removeDetail(m, i))
+                s.focusDetail(Math.max(0, i - 1))
+              }}
+            >
+              <Trash2 />
+            </button>
+          </div>
+          <div className="ms-segments" role="group" aria-label="확대도 배치">
+            <button onClick={() => place('inside')}>
+              <Scan />
+              안쪽
+            </button>
+            <button onClick={() => place('right')}>
+              <MoveRight />
+              오른쪽
+            </button>
+            <button onClick={() => place('below')}>
+              <MoveDown />
+              아래
+            </button>
+          </div>
+          {fitted !== m && (
+            <button className="ms-field" onClick={() => s.change(fitted)}>
+              <Scan />
+              지도와 확대도를 용지에 맞추기
+            </button>
+          )}
+          {!visibleSource(m, q) && (
+            <button className="ms-field" onClick={frame}>
+              확대 범위를 지도 중앙으로
+            </button>
+          )}
+          <Measure
+            name="확대 배율"
+            min={1}
+            max={512}
+            step={0.1}
+            value={q.zoom}
+            unit="×"
+            onChange={(zoom, k) => change({ zoom }, k)}
+          />
+          <div className="ms-duo">
+            <Measure
+              name="창 너비"
+              value={q.width}
+              min={8}
+              max={4096}
+              step={1}
+              onChange={(width, k) => change({ width }, k)}
+            />
+            <Measure
+              name="창 높이"
+              value={q.height}
+              min={8}
+              max={4096}
+              step={1}
+              onChange={(height, k) => change({ height }, k)}
+            />
+          </div>
+          <label className="ms-row">
+            지점 기호
+            <select
+              aria-label="확대도 지점 기호"
+              value={q.labels ?? 'detail'}
+              onChange={(e) => change({ labels: e.target.value as MapEnlargement['labels'] })}
+            >
+              <option value="detail">확대도에만</option>
+              <option value="both">양쪽 모두</option>
+              <option value="overview">전도에만</option>
+            </select>
+          </label>
+          {!m.pinScale && !!m.pins?.length && (
+            <>
+              <Toggle
+                checked={q.overviewRadius != null}
+                change={(v) => change({ overviewRadius: v ? (m.fontSize ?? 24) * 0.13 : undefined })}
+              >
+                전도의 점 크기 따로 설정
+              </Toggle>
+              {q.overviewRadius != null && (
+                <Measure
+                  name="전도 반지름"
+                  value={q.overviewRadius}
+                  min={0.1}
+                  max={150}
+                  onChange={(overviewRadius, k) => change({ overviewRadius }, k)}
+                />
+              )}
+            </>
+          )}
+          <label className="ms-row">
+            연결선
+            <select
+              aria-label="확대도 연결선"
+              value={q.links ?? 'dash'}
+              onChange={(e) => change({ links: e.target.value as MapEnlargement['links'] })}
+            >
+              <option value="dash">점선</option>
+              <option value="line">실선</option>
+              <option value="none">없음</option>
+            </select>
+          </label>
+          <Toggle checked={q.sourceFrame !== false} change={(sourceFrame) => change({ sourceFrame })}>
+            전도에 범위 표시
+          </Toggle>
+          <details className="ms-accordion">
+            <summary>정밀 조정</summary>
+            <div className="ms-duo">
+              <Measure
+                name="범위 경도"
+                value={q.lon}
+                min={-180}
+                max={180}
+                step={0.01}
+                onChange={(lon, k) => change({ lon }, k)}
+              />
+              <Measure
+                name="범위 위도"
+                value={q.lat}
+                min={-90}
+                max={90}
+                step={0.01}
+                onChange={(lat, k) => change({ lat }, k)}
+              />
+              <Measure
+                name="창 X"
+                value={q.x}
+                min={-8192}
+                max={8192}
+                step={1}
+                onChange={(x, k) => change({ x }, k)}
+              />
+              <Measure
+                name="창 Y"
+                value={q.y}
+                min={-8192}
+                max={8192}
+                step={1}
+                onChange={(y, k) => change({ y }, k)}
+              />
+            </div>
+            <Measure
+              name="테두리 굵기"
+              value={q.strokeWidth ?? 0.9}
+              min={0.1}
+              max={12}
+              onChange={(strokeWidth, k) => change({ strokeWidth }, k)}
+            />
+            <small>
+              전도 범위 {b.width.toFixed(1)} × {b.height.toFixed(1)}
+            </small>
+          </details>
+          <small>테두리로 창을 옮기고 안쪽을 끌어 지도를 이동하세요. 휠로 배율을 바꿀 수 있습니다.</small>
+        </>
+      )}
+    </section>
+  )
+}

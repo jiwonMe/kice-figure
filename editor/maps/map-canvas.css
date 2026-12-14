@@ -149,7 +149,7 @@
   stroke-width: 1;
   pointer-events: none;
 }
-.ms-canvas:is([data-tool='area'], [data-tool='point'], [data-tool='stamp'], [data-tool='route'])
+.ms-canvas:is([data-tool='area'], [data-tool='point'], [data-tool='stamp'], [data-tool='detail'], [data-tool='route'])
   :is(.ms-sheet, .ms-zone) {
   cursor: crosshair;
 }

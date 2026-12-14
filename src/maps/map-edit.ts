@@ -66,8 +66,9 @@ export function groundPoint(m: MapObject, p: MapPoint) {
   const ll = pinLocation(m, p.x, p.y);
   // Retain centimetre precision at the atlas' closest zoom and in islands.
   if (m.type === "koreaMap") return ll && {lon: +ll[0].toFixed(8), lat: +ll[1].toFixed(8)};
+  const roundLocation = m.enlargements?.length ? (v: number) => +v.toFixed(7) : mapRound;
   return ll && Number.isFinite(ll[0] + ll[1]) && Math.abs(ll[1]) <= 90
-    ? {lon: mapRound(wrap(ll[0])), lat: mapRound(ll[1])}
+    ? {lon: roundLocation(wrap(ll[0])), lat: roundLocation(ll[1])}
     : undefined;
 }
 // Keep the actual ground point under the cursor when zooming. Conic projections

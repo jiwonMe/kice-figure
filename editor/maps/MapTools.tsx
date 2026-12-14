@@ -1,3 +1,4 @@
+import { removeDetail, zoomDetail } from '../../src/maps/world-enlargement'
 import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { showReadouts } from '../../src/maps/pin-readout'
 import { divisionCountries } from '../../src/maps/division-index'
@@ -6,6 +7,7 @@ import { setBorders } from '../../src/maps/world-borders'
 import { linkCards } from '../../src/maps/card-edit'
 import { ContextMenu } from 'radix-ui'
 import {
+  ZoomIn,
   Hash,
   GitFork,
   Columns3,
@@ -42,6 +44,7 @@ const tools: [Tool, string, string, LucideIcon][] = [
   ['point', '지점 찍기', 'P', MapPinPlus],
   ['area', '영역 표시', 'O', CircleDashed],
   ['route', '경로 그리기', 'R', Route],
+  ['detail', '확대도 만들기', 'Z', ZoomIn],
 ]
 export function Tools({ s }: { s: Studio }) {
   const plane = s.m.type === 'worldMap' && !!coordinateGrid(s.m)
@@ -49,7 +52,7 @@ export function Tools({ s }: { s: Studio }) {
   return (
     <div className="ms-tools" role="toolbar" aria-label="지도 도구">
       {tools.map(([id, name, key, Icon]) =>
-        plane && id === 'stamp' ? null : (
+        (plane && id === 'stamp') || (id === 'detail' && (plane || s.m.type !== 'worldMap')) ? null : (
           <button
             key={id}
             data-tool={id}
@@ -94,10 +97,12 @@ export function ZoomTools({ s }: { s: Studio }) {
     </div>
   )
 }
-export function Context({ s }: { s: Studio }) {
+export function Context({ s, restoreFocus }: { s: Studio; restoreFocus: () => void }) {
   const id = s.ids.length === 1 ? s.ids[0] : undefined
   const marked = s.ids.some((x) => s.label(x))
   const join = junctionAction(s)
+  const world = s.m.type === 'worldMap' && !coordinateGrid(s.m) ? s.m : undefined
+  const panel = world?.enlargements?.[s.detailMenu]
   const readouts = s.points.length > 0 && s.points.every((id) => s.byId.get(id)?.pin?.readout)
   function item(Icon: LucideIcon, title: string, fn: () => void, key?: string) {
     return (
@@ -110,14 +115,50 @@ export function Context({ s }: { s: Studio }) {
   }
   return (
     <ContextMenu.Portal>
-      <ContextMenu.Content className="ms-menu" collisionPadding={8} onCloseAutoFocus={(e) => e.preventDefault()}>
+      <ContextMenu.Content
+        className="ms-menu"
+        collisionPadding={8}
+        onCloseAutoFocus={(e) => {
+          e.preventDefault()
+          restoreFocus()
+        }}
+      >
         <ContextMenu.Label>
           {id ? s.title(id, true) : s.ids.length ? s.ids.length + '곳 선택' : '지도'}
         </ContextMenu.Label>
+        {world && panel ? (
+          <>
+            {item(ZoomIn, '확대도 배율 높이기', () => s.change(zoomDetail(world, s.detailMenu, 1.25)))}
+            {item(Minus, '확대도 배율 낮추기', () => s.change(zoomDetail(world, s.detailMenu, 0.8)))}
+            {item(Trash2, '확대도만 삭제', () => s.change(removeDetail(world, s.detailMenu)))}
+            <ContextMenu.Separator />
+          </>
+        ) : world && s.points.length > 0 ? (
+          item(ZoomIn, '선택 지점 확대도 만들기', () => {
+            const points = s.items.filter((q) => s.points.includes(q.id))
+            if (!points.length) return
+            const xs = points.map((p) => p.x),
+              ys = points.map((p) => p.y)
+            const x = Math.min(...xs),
+              y = Math.min(...ys),
+              w = Math.max(...xs) - x,
+              h = Math.max(...ys) - y
+            const a = Math.max(world.width * 0.044, w * 0.27),
+              b = Math.max(world.height * 0.074, h * 0.38)
+            s.enlarge({ x: x - a, y: y - b, width: w + 2 * a, height: h + 2 * b })
+          })
+        ) : null}
         {s.ids.length > 0 && (
           <>
             {join && item(GitFork, join.title, join.run)}
-            {id && s.byId.has(id) && item(PenLine, '기호 편집', () => s.edit(id), 'Enter')}
+            {id &&
+              s.byId.has(id) &&
+              item(
+                PenLine,
+                '기호 편집',
+                () => s.edit(panel && s.points.length ? 'detail:' + s.detailMenu + ':' + id : id),
+                'Enter',
+              )}
             {!!s.points.length &&
               item(Hash, readouts ? '수치 상자 숨기기' : '수치 상자 표시', () =>
                 s.change(showReadouts(s.m, s.points, !readouts), s.ids),

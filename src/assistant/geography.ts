@@ -163,7 +163,7 @@ export function mapGuidance(
     guideRequest.test(query) ||
     water.domestic ||
     divisionRequest.test(query) ||
-    /(지도|세계전도|위치점도|도형표현도|비례기호도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|한반도|위경도|좌표카드|경위도|위경망|경위망|위경선|경위선|지구본|도법|koreamap|worldmap)/.test(
+    /(지도|세계전도|확대도|확대삽도|위치점도|도형표현도|비례기호도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|한반도|위경도|좌표카드|경위도|위경망|경위망|위경선|경위선|지구본|도법|koreamap|worldmap)/.test(
       query,
     );
   if (!current.length && !geographic && !/(항로|경유|도시|거쳐|거치는|대권(?!역)|항공로|연결|→|경로|->)/.test(query))

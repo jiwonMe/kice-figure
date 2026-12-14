@@ -33,6 +33,7 @@ import { Toggle, Swatch, LabelField, Measure } from './MapInputs'
 import { MapClassesPanel } from './MapData'
 import { AreaJoins } from './AreaJoins'
 import { BorderControls } from './BorderControls'
+import { DetailControls } from './DetailControls'
 import { MapAppearance } from './MapAppearance'
 
 export function SymbolChoice({ s }: { s: Studio }) {
@@ -495,6 +496,7 @@ export function MapInspector({ s }: { s: Studio }) {
             )
           )}
           {!s.ids.length && !!m.pins?.length && <PinScalePanel s={s} />}
+          {m.type === 'worldMap' && !plane && <DetailControls m={m} s={s} />}
           <MapAppearance s={s} />
           {!plane && <MapClassesPanel s={s} />}
           {(plane ? !!m.pins?.length : !!rowsOf(m).length) && (

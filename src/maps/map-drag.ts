@@ -1,3 +1,4 @@
+import {dragDetail, type InsetHandle} from "./world-enlargement.js";
 import {moveReadout} from "./pin-readout.js";
 import {shiftGraticule} from "./graticule-edit.js";
 import {pinLegendLayout} from "./pin-legend.js";
@@ -14,6 +15,7 @@ import {routeGrip} from "./map-routes.js";
 import {pinProjector} from "./pin-coordinates.js";
 import {koreaLayout} from "./korea-map.js";
 export type MapPart =
+  | InsetHandle
   | "readout"
   | "graticule"
   | "graticuleLabel"
@@ -39,7 +41,7 @@ export type MapPart =
   | "pinLegend"
   | "pinRadius"
   | "background";
-export type MapTarget = {part: MapPart; id: string; tip?: number; shape?: string};
+export type MapTarget = {part: MapPart; id: string; tip?: number; shape?: string; detail?: number};
 export function marquee(a: MapPoint, b: MapPoint): MapBox {
   return {x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y)};
 }
@@ -63,6 +65,15 @@ export function dragMap(
     return shiftGraticule(m, Number(id), part, a, b, shift, alt);
   let dx = b.x - a.x,
     dy = b.y - a.y;
+  if (
+    m.type === "worldMap" &&
+    (part === "detailWindow" ||
+      part === "detailCorner" ||
+      part === "detailSource" ||
+      part === "detailZoom" ||
+      part === "detailPan")
+  )
+    return dragDetail(m, Number(id), part, dx, dy, shift);
   if (part === "readout") {
     if (!m.pins?.[pinIndex(id)]?.readout) return m;
     const targets = ids.includes(id) ? ids : [id];
@@ -200,11 +211,16 @@ export function dragMap(
   if (!old) return m;
   const project = pinProjector(m);
   if (part === "point") {
+    const panel = m.type === "worldMap" && hit.detail != null ? m.enlargements?.[hit.detail] : undefined;
+    const factor = panel?.zoom ?? 1;
     const pins = m.pins.map((pin, i) => {
       if (pin !== old && (!ids.includes(id) || !ids.includes("pin:" + i))) return pin;
       const [x, y] = project([pin.lon, pin.lat])!;
       if (!Number.isFinite(x + y)) return pin;
-      const ll = groundPoint(m, {x: clamp(x + dx, 0, m.width), y: clamp(y + dy, 0, m.height)});
+      const ll = groundPoint(m, {
+        x: panel ? x + dx / factor : clamp(x + dx, 0, m.width),
+        y: panel ? y + dy / factor : clamp(y + dy, 0, m.height),
+      });
       return ll ? {...pin, ...ll} : pin;
     });
     return {...m, pins};

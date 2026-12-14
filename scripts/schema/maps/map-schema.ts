@@ -284,6 +284,28 @@ export function mapDefinitions() {
       detail: {type: "number", minimum: 0, maximum: 5},
       islandMinArea: nonnegative,
       graticules,
+      enlargements: {
+        type: "array",
+        maxItems: 8,
+        items: object(
+          {
+            x: number,
+            y: number,
+            width: positive,
+            height: positive,
+            lon: longitude,
+            lat: {type: "number", minimum: -90, maximum: 90},
+            zoom: {type: "number", minimum: 1, maximum: 512},
+            links: {enum: ["dash", "line", "none"]},
+            labels: {enum: ["detail", "both", "overview"]},
+            sourceFrame: flag,
+            overviewRadius: positive,
+            strokeWidth: positive,
+            dash: {type: "array", items: nonnegative, maxItems: 16},
+          },
+          ["x", "y", "width", "height", "lon", "lat", "zoom"],
+        ),
+      },
       coordinateGrid: object({
         ...line,
         hidden: flag,
