@@ -138,3 +138,22 @@
   pointer-events: none;
   z-index: 3;
 }
+
+.mc-coord[data-magnet] {
+  background: #2c2c2c;
+  box-shadow: 0 1px 5px #0003, 0 0 0 1px #16161624;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  max-width: 210px;
+}
+.mc-coord[data-magnet] b {
+  color: #ff987f;
+  font: inherit;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.canvas-properties button.point-snap-switch[aria-pressed='true'] {
+  background: #0d99ff25;
+  color: #86cfff;
+}

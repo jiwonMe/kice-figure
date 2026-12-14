@@ -1,3 +1,4 @@
+import { PointSnapMenu } from './snapping/PointSnapSwitch'
 import { createPortal } from 'react-dom'
 import { useEffect, useState } from 'react'
 import { Plus, Minus, ChevronDown, Scan, Check, Grid2X2, Focus, Ruler, Shapes, Sparkles } from 'lucide-react'
@@ -184,6 +185,7 @@ export function ZoomMenu({
           {!preview && (
             <>
               <DropdownMenuSeparator />
+              <PointSnapMenu />
               <DropdownMenuItem onSelect={toggleRulers}>
                 {rulers ? <Check /> : <Ruler />}눈금자와 안내선<DropdownMenuShortcut>⇧U</DropdownMenuShortcut>
               </DropdownMenuItem>

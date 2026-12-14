@@ -1,0 +1,85 @@
+import { useMemo, useRef, useState } from 'react'
+import { findSnap, type Boundary, type Snap } from '../../src/graphics/snap/pick'
+import { mathBoundaries } from '../../src/math/snapping/boundaries'
+import { dragSnaps, type Catch } from '../../src/math/snapping/drag'
+import { length } from '../../src/math/coordinates'
+import type { Motions } from '../../src/math/motion/inputs'
+import type { MotionRequest } from '../../src/math/motion/solve'
+import type { Source } from '../../src/math/source'
+import type { Vec } from '../../src/math/types'
+import { usePointSnapping } from '../canvas/snapping/PointSnapSwitch'
+import type { Output } from './math-runtime'
+
+export type Keys = { ctrlKey: boolean; metaKey: boolean; shiftKey: boolean; pointerType?: string }
+export type Intent = string | MotionRequest
+export type Alignment = { hit: Catch; raw: Intent }
+
+export function useMathSnapping(
+  s: Source,
+  output: Output,
+  z: number,
+  motions: Motions,
+  drivers: ReadonlyMap<string, string>,
+  external?: () => Boundary[],
+) {
+  const active = usePointSnapping()
+  const [snap, show] = useState<Snap>()
+  const prior = useRef<Snap | undefined>(undefined)
+  const targets = useMemo(() => {
+    let stored: Boundary[] | undefined
+    return () => (stored ??= mathBoundaries(s, output, z))
+  }, [s, output, z])
+  const moving = useRef<
+    { from: Vec; motions: Motions; inspect: ReturnType<typeof dragSnaps>; extra: Boundary[] } | undefined
+  >(undefined)
+  function preview(value?: Snap) {
+    prior.current = value
+    show(value)
+  }
+  function clear() {
+    moving.current = undefined
+    preview()
+  }
+  function drag(id: string, ids: string[], from: Vec, p: Vec, e: Keys) {
+    if (!active || e.ctrlKey || e.metaKey) {
+      preview()
+      return
+    }
+    if (moving.current?.from !== from || moving.current.motions !== motions) {
+      const extra = moving.current?.from === from ? moving.current.extra : (external?.() ?? [])
+      const inspect = dragSnaps(s, output, z, [...targets(), ...extra], motions, ids, drivers, id)
+      moving.current = { from, motions, extra, inspect }
+    }
+    const hit = moving.current.inspect?.(from, p, {
+      previous: prior.current,
+      touch: e.pointerType === 'touch',
+      shift: e.shiftKey,
+    })
+    preview(hit?.snap)
+    return hit
+  }
+  function place(p: Vec, e: Keys) {
+    const hit =
+      active && !e.ctrlKey && !e.metaKey && !e.shiftKey
+        ? findSnap(targets(), p, z, { previous: prior.current, touch: e.pointerType === 'touch' })
+        : undefined
+    preview(hit)
+    return hit
+  }
+  // A slider may have discrete steps, or moving the point onto this
+  // corner may degenerate a triangle. Keep the underlying plain gesture.
+  async function resolve(run: (v: Intent) => Promise<Output>, value: Intent, alignment?: Alignment) {
+    if (!alignment) return run(value)
+    const { hit, raw } = alignment
+    try {
+      const out = await run(value)
+      const p = out.inspection.points[hit.id]
+      if (out.motion?.choose || (p && length(p, hit.snap.at) * z <= 0.08)) return out
+    } catch (error) {
+      if (hit.snap.kind === 'border') throw error
+    }
+    if (prior.current === hit.snap) preview()
+    return run(raw)
+  }
+  return { snap, active, drag, place, clear, resolve }
+}

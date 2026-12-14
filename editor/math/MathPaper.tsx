@@ -1,3 +1,6 @@
+import { SnapOverlay, snapCaption } from '../canvas/snapping/SnapOverlay'
+import { useMathSnapping, type Alignment, type Intent, type Keys } from './useMathSnapping'
+import type { Boundary } from '../../src/graphics/snap/pick'
 import { HoldOverlay, type HoldPreview } from './holds/HoldOverlay'
 import type { HoldTools } from './holds/HoldAction'
 import { gripReadout, seedReadout } from './grip-readout'
@@ -15,7 +18,7 @@ import { coordinates, length } from '../../src/math/coordinates'
 import { rowLabel, translate, displayLabel, updateLabel, type Edit } from '../../src/math/edit'
 import { pointT } from '../../src/math/motion/path'
 import { toggleIds, constrained, centerOf, type Handle } from '../../src/math/manipulate'
-import { canPick, type Tool, type Hit } from '../../src/math/construction'
+import { canPick, nextSlot, type Tool, type Hit } from '../../src/math/construction'
 import { usePointMotions } from './usePointMotions'
 import { connectConstant, functionConstants } from '../../src/math/motion/constants'
 import { cyclePoint, nearestPoint, pointStack } from '../../src/math/motion/stack'
@@ -45,6 +48,7 @@ type Props = {
   tool: Tool
   hits: Hit[]
   step: number
+  external?: () => Boundary[]
   grid?: boolean
   select: (ids: string[]) => void
   selected: string[]
@@ -75,6 +79,7 @@ type Action = {
   ids: string[]
   prev: string[]
   moved?: boolean
+  last?: { p: Vec; keys: Keys }
   multi: boolean
   origin: Output
 }
@@ -154,6 +159,7 @@ export function MathPaper(props: Props) {
   }, [direct])
   const paper = useRef<SVGSVGElement>(null)
   const gripHint = useGripHint()
+  const magnet = useMathSnapping(src, output, z, motions, drivers, props.external)
   const [cursor, point] = useState<Vec>()
   const [readout, measure] = useState('')
   const [box, outline] = useState<Frame>()
@@ -161,16 +167,17 @@ export function MathPaper(props: Props) {
     version = useRef(0)
   const frame = ins.frame
   const c = frame && coordinates(frame, scene)
-  const mod = (e: Pointer) => e.ctrlKey || e.metaKey
-  const tick = (e: Pointer) => (mod(e) ? 0 : step)
+  const mod = (e: Keys) => e.ctrlKey || e.metaKey
+  const tick = (e: Keys) => (mod(e) ? 0 : step)
   const allow = (id: string) => tool === 'select' || canPick(src, tool, hits, id)
   const [invalid, alert] = useState('')
   const [alternative, offer] = useState<EditOption>()
   const [pending, request] = useState(false)
   const skip = disabled || pending || !!renaming
-  const queue = useRef<{ busy: boolean; next?: string | MotionRequest }>({ busy: false }).current
+  const queue = useRef<{ busy: boolean; next?: { dsl: Intent; alignment?: Alignment } }>({ busy: false }).current
   function stop() {
     gripHint.clear()
+    magnet.clear()
     expand(false)
     action.current = undefined
     version.current++
@@ -199,14 +206,15 @@ export function MathPaper(props: Props) {
   function compute(value: string | MotionRequest) {
     return typeof value === 'string' ? loadMath({ ...mark, dsl: value }) : loadMath(mark, false, false, value)
   }
-  function preview(dsl: string | MotionRequest) {
+  function preview(dsl: Intent, alignment?: Alignment) {
     if (queue.busy) {
-      queue.next = dsl
+      queue.next = { dsl, alignment }
       return
     }
     const seq = version.current
     queue.busy = true
-    previewMath(mark, dsl)
+    magnet
+      .resolve((value) => previewMath(mark, value), dsl, alignment)
       .then(
         (r) => {
           if (seq === version.current) {
@@ -231,10 +239,10 @@ export function MathPaper(props: Props) {
         queue.busy = false
         const next = queue.next
         queue.next = undefined
-        if (next && action.current) preview(next)
+        if (next && action.current) preview(next.dsl, next.alignment)
       })
   }
-  async function submitEdit(value: string | MotionRequest, ids: string[], anchor?: string) {
+  async function submitEdit(value: Intent, ids: string[], anchor?: string, alignment?: Alignment) {
     action.current = undefined
     queue.next = undefined
     const seq = ++version.current
@@ -244,7 +252,7 @@ export function MathPaper(props: Props) {
     offer(undefined)
     request(true)
     try {
-      const result = await compute(value)
+      const result = await magnet.resolve(compute, value, alignment)
       if (!current()) return
       show(result)
       if (result.motion?.choose && typeof value !== 'string') held = value
@@ -334,6 +342,22 @@ export function MathPaper(props: Props) {
   function worldPoint(e: Pointer | MouseEvent, p: Vec, h?: Handle): Hit {
     const q = h && src.byId.get(h.id)
     const at = c?.world(p) ?? { x: 0, y: 0 }
+    if (c && tool !== 'select' && nextSlot(tool, hits.length) === 'point') {
+      if (mod(e)) {
+        magnet.clear()
+        return at
+      }
+      const snap = magnet.place(p, e)
+      if (snap) {
+        const here = ins.points[h?.id ?? ''] && h?.id
+        const found = here ?? (snap.kind === 'point' ? snap.contacts[0].target.id : undefined)
+        if (found && ins.points[found]) return { ...c.world(ins.points[found]), id: found }
+        const route = src.byId.get(snap.contacts[0].target.id)
+        if (tool === 'point' && route && pathKinds.has(route.kind) && snap.kind !== 'intersection')
+          return { ...c.world(snap.at), id: route.id, t: pointT(route, ins, c, snap.at) }
+        return c.world(snap.at)
+      }
+    }
     if (h && q && ins.points[h.id] && c) return { ...c.world(ins.points[h.id]), id: h.id }
     if (q && pathKinds.has(q.kind) && c) {
       const t = pointT(q, ins, c, p)
@@ -458,7 +482,6 @@ export function MathPaper(props: Props) {
       }
       return
     }
-    const q = src.byId.get(h.id)
     if (
       h.part === 'point' &&
       a.ids.length === 1 &&
@@ -510,36 +533,65 @@ export function MathPaper(props: Props) {
       } else preview(edit.dsl)
       return
     }
-    const dsl = pointIntent(
-      src,
-      motions,
-      a.origin,
-      h,
-      a.ids,
-      h.id === selectedPoint?.id ? drive : drivers.get(h.id),
-      a.from,
-      p,
-      e.shiftKey,
-      tick(e),
-      z,
-      drivers,
-    )
+    dragHandle(a, h, p, e, finish)
+  }
+  function dragHandle(a: Action, h: Handle, p: Vec, e: Keys, finish: boolean) {
+    const intent = (to: Vec, snapping = false) =>
+      pointIntent(
+        src,
+        motions,
+        a.origin,
+        h,
+        a.ids,
+        h.id === selectedPoint?.id ? drive : drivers.get(h.id),
+        a.from,
+        to,
+        !snapping && e.shiftKey,
+        snapping ? 0 : tick(e),
+        z,
+        drivers,
+      )
+    if (h.part === 'point')
+      a.last = {
+        p,
+        keys: { ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, pointerType: e.pointerType },
+      }
+    const hit = h.part === 'point' ? magnet.drag(h.id, a.ids, a.from, p, e) : undefined
+    const dsl = hit ? intent(hit.to, true) : intent(p)
+    const alignment = hit ? { hit, raw: intent(p) } : undefined
+    point(hit?.snap.at ?? p)
     if (typeof dsl !== 'string') {
-      point(p)
-      if (finish) void submitEdit(dsl, a.ids, h.id)
-      else preview(dsl)
+      if (finish) void submitEdit(dsl, a.ids, h.id, alignment)
+      else preview(dsl, alignment)
       return
     }
-    if (q && h.part !== 'seed') measure(gripReadout(readSource(dsl), h))
-    point(p)
+    if (src.byId.has(h.id) && h.part !== 'seed') measure(gripReadout(readSource(dsl), h))
     if (finish) {
       action.current = undefined
       version.current++
       queue.next = undefined
-      if (dsl !== mark.dsl) void submitEdit(dsl, a.ids, h.part === 'point' ? h.id : undefined)
+      if (dsl !== mark.dsl) void submitEdit(dsl, a.ids, h.part === 'point' ? h.id : undefined, alignment)
       else stop()
-    } else preview(dsl)
+    } else preview(dsl, alignment)
   }
+  // Releasing Ctrl/⌘ without moving the pointer must also restore the
+  // guide and preview that will be committed on pointerup.
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.repeat || !['Shift', 'Control', 'Meta'].includes(e.key)) return
+      const a = action.current
+      if (!a?.moved || !a.last || a.handle?.part !== 'point') return
+      const { p, keys } = a.last
+      if (keys.shiftKey === e.shiftKey && keys.ctrlKey === e.ctrlKey && keys.metaKey === e.metaKey) return
+      dragHandle(a, a.handle, p, { ...keys, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, metaKey: e.metaKey }, false)
+    }
+    window.addEventListener('keydown', key, true)
+    window.addEventListener('keyup', key, true)
+    return () => {
+      window.removeEventListener('keydown', key, true)
+      window.removeEventListener('keyup', key, true)
+    }
+  })
   function menu(e: MouseEvent<SVGSVGElement>) {
     if (skip) return
     if (initial) {
@@ -666,6 +718,7 @@ export function MathPaper(props: Props) {
           if (!action.current) {
             aim(undefined)
             point(undefined)
+            magnet.clear()
           }
         }}
         onContextMenu={menu}
@@ -721,6 +774,7 @@ export function MathPaper(props: Props) {
         )}
         {box && <rect {...box} fill="#0d99ff18" stroke="#0d99ff" strokeWidth={1 / z} pointerEvents="none" />}
         <Sketch tool={tool} hits={hits} cursor={cursor} output={output} z={z} />
+        {magnet.snap && cursor && (!invalid || magnet.snap.kind === 'border') && <SnapOverlay snap={magnet.snap} z={z} />}
       </svg>
       {highlight && (
         <span
@@ -843,9 +897,16 @@ export function MathPaper(props: Props) {
       {cursor && c && (
         <small
           className={'mc-coord' + (invalid ? ' mc-invalid' : '')}
-          style={{ left: Math.min(cursor.x * z + 13, scene.width * z - 72), top: cursor.y * z + 18 }}
+          data-magnet={(!!magnet.snap && !invalid) || undefined}
+          style={{
+            left: Math.max(0, Math.min(cursor.x * z + 13, scene.width * z - (magnet.snap ? 160 : 72))),
+            top: cursor.y * z + 18,
+          }}
         >
-          {invalid || readout || [c.world(cursor).x, c.world(cursor).y].map((a) => +a.toFixed(2)).join(', ')}
+          {magnet.snap && !invalid && <b>{snapCaption(magnet.snap)}</b>}
+          {invalid ||
+            (!magnet.snap && readout) ||
+            [c.world(cursor).x, c.world(cursor).y].map((a) => +a.toFixed(2)).join(', ')}
         </small>
       )}
       {axis && frame && (

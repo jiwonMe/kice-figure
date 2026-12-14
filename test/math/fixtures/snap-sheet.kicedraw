@@ -1,0 +1,26 @@
+@version: "1.1.0"
+@printWidthMm: 65
+@frame: x=-4, y=-3.7, width=8, height=7.1
+A: FreePoint(-3, -1)
+B: FreePoint(3, 2)
+C: FreePoint(-3, 2)
+D: FreePoint(3, -1)
+E: FreePoint(-3, -1.5)
+F: FreePoint(3, -1.5)
+O: FreePoint(0, -1.5)
+AB: Segment(A -> B)
+CD: Segment(C -> D)
+EF: Segment(E -> F)
+c: Circle(center=O, radius=1.5)
+P: FreePoint(-1.8, 2.1)
+Q: PointOnPath(c, t=0.32)
+---annotations---
+ann_A: Annotation(A, visible=true, label="$\mathrm{A}$", labelPosition="top-left")
+ann_B: Annotation(B, visible=true, label="$\mathrm{B}$", labelPosition="top-right")
+ann_C: Annotation(C, visible=true, label="$\mathrm{C}$", labelPosition="top-left")
+ann_D: Annotation(D, visible=true, label="$\mathrm{D}$", labelPosition="top-right")
+ann_E: Annotation(E, visible=true, label="$\mathrm{E}$", labelPosition="bottom-left")
+ann_F: Annotation(F, visible=true, label="$\mathrm{F}$", labelPosition="bottom-right")
+ann_O: Annotation(O, visible=true, label="$\mathrm{O}$", labelPosition="bottom-right")
+ann_P: Annotation(P, visible=true, label="$\mathrm{P}$", labelPosition="top")
+ann_Q: Annotation(Q, visible=true, label="$\mathrm{Q}$", labelPosition="top-right")

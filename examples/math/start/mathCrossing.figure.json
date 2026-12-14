@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 815,
+    "height": 559
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "mathCrossing",
+      "x": 0,
+      "y": 0,
+      "width": 815,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 69\n@frame: x=-4.55, y=-3.12, width=9.1, height=6.24\nO: FreePoint(-1.5, 0)\nC: FreePoint(1.5, 0)\na: Circle(center=O, radius=2.5)\nb: Circle(center=C, radius=2.5)\nA: Intersect(a, b, index=1)\nB: Intersect(a, b, index=0)\nAB: Segment(A -> B)\nOC: Segment(O -> C)\nP: FreePoint(2.6, 0.9)\nQ: PointOnPath(a, t=0.37)\n---annotations---\nann_O: Annotation(O, visible=true, label=\"$\\mathrm{O}$\", labelPosition=\"bottom\", pointSize=2.4)\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"bottom\", pointSize=2.4)\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top\", pointSize=0, labelDistance=23)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom\", pointSize=0, labelDistance=23)\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"top\", pointSize=2.6)\nann_Q: Annotation(Q, visible=true, label=\"$\\mathrm{Q}$\", labelPosition=\"top-left\", pointSize=2.6)\nann_OC: Annotation(OC, visible=true, lineDash=[4,3])"
+    }
+  ]
+}

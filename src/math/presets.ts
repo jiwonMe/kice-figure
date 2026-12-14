@@ -126,6 +126,33 @@ angleT: AngleAnnotation(O, T, P, visible=true, markKind="right", radius=18)
 angleS: AngleAnnotation(P, S, O, visible=true, markKind="right", radius=18)`,
     ),
   },
+  mathCrossing: {
+    title: "두 원과 공통현",
+    keywords: "교점 스냅 맞춤 원의 교차 공통현 두 원 중심 자취 원 위의 점 intersection chord",
+    dsl: sheet(
+      [-4.55, -3.12, 9.1, 6.24],
+      `
+O: FreePoint(-1.5, 0)
+C: FreePoint(1.5, 0)
+a: Circle(center=O, radius=2.5)
+b: Circle(center=C, radius=2.5)
+A: Intersect(a, b, index=1)
+B: Intersect(a, b, index=0)
+AB: Segment(A -> B)
+OC: Segment(O -> C)
+P: FreePoint(2.6, 0.9)
+Q: PointOnPath(a, t=0.37)
+---annotations---
+${label("O", "bottom", 2.4)}
+${label("C", "bottom", 2.4)}
+${label("A", "top", 0, 23)}
+${label("B", "bottom", 0, 23)}
+${label("P", "top", 2.6)}
+${label("Q", "top-left", 2.6)}
+${dash("OC")}`,
+      69,
+    ),
+  },
   mathSemicircle: {
     title: "반원의 원주각",
     keywords: "호 지름 직각삼각형 닮음 회전 원주각 삼각함수 부채꼴 arc",

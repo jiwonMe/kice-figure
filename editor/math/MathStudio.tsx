@@ -26,6 +26,7 @@ import {
   Trash,
   PenLine,
 } from 'lucide-react'
+import { PointSnapSwitch } from '../canvas/snapping/PointSnapSwitch'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
 import type { CommitResult } from '../canvas/useDropPreview'
 import type { MathDiagramMark as Sheet } from '../../src/math/types'
@@ -260,6 +261,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
             <div className="ms-options">
               <b>{hand ? '이동' : s.graph ? '함수' : tools[s.tool]}</b>
               <i />
+              <PointSnapSwitch />
               <button
                 aria-label="작도 격자"
                 title="작도 격자 · 인쇄되지 않음"
@@ -275,6 +277,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
               <label>
                 <input
                   type="checkbox"
+                  aria-label="격자에 맞추기"
                   checked={snap}
                   onChange={(e) => {
                     magnet(e.target.checked)

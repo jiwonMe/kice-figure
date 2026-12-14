@@ -1,0 +1,21 @@
+@version: "1.1.0"
+@printWidthMm: 69
+@frame: x=-4.55, y=-3.12, width=9.1, height=6.24
+O: FreePoint(-1.5, 0)
+C: FreePoint(1.5, 0)
+a: Circle(center=O, radius=2.5)
+b: Circle(center=C, radius=2.5)
+A: Intersect(a, b, index=1)
+B: Intersect(a, b, index=0)
+AB: Segment(A -> B)
+OC: Segment(O -> C)
+P: FreePoint(2.6, 0.9)
+Q: PointOnPath(a, t=0.37)
+---annotations---
+ann_O: Annotation(O, visible=true, label="$\mathrm{O}$", labelPosition="bottom", pointSize=2.4)
+ann_C: Annotation(C, visible=true, label="$\mathrm{C}$", labelPosition="bottom", pointSize=2.4)
+ann_A: Annotation(A, visible=true, label="$\mathrm{A}$", labelPosition="top", pointSize=0, labelDistance=23)
+ann_B: Annotation(B, visible=true, label="$\mathrm{B}$", labelPosition="bottom", pointSize=0, labelDistance=23)
+ann_P: Annotation(P, visible=true, label="$\mathrm{P}$", labelPosition="top", pointSize=2.6)
+ann_Q: Annotation(Q, visible=true, label="$\mathrm{Q}$", labelPosition="top-left", pointSize=2.6)
+ann_OC: Annotation(OC, visible=true, lineDash=[4,3])

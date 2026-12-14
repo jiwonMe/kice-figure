@@ -91,7 +91,11 @@ export function findSnap(targets: Boundary[], query: Vec, zoom: number, options:
       for (const other of tracks) {
         for (const at of crossings(other, edge)) {
           const parent = travel?.target;
-          if (parent)
+          if (
+            parent &&
+            (parent.edges === travel?.edges ||
+              parent.edges.some((e) => distance(at, closestPoint(e, at)) * zoom < 0.05))
+          )
             offer(at, "intersection", [
               {target: parent, edge: other},
               {target, edge},
