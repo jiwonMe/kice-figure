@@ -5,6 +5,7 @@ import {dialsFor, labelPt, resizeLabel} from "../../src/math/dials.js";
 import {inputsOf, setInputs, setSlider, sliderValue} from "../../src/math/parameters.js";
 import {pointMotions} from "../../src/math/motion/inputs.js";
 import {controlValues, writeControlValues} from "../../src/math/motion/control-values.js";
+import {studyPoint} from "../../src/math/motion/study.js";
 import {solveMotion} from "../../src/math/motion/solve.js";
 import {readSource} from "../../src/math/source.js";
 import {inspectMath} from "../../src/math/inspect.js";
@@ -74,6 +75,70 @@ test("both ends of the exam boundary move the wall, labels and fill anchors with
   const v = inputsOf(readSource(exact.dsl)).get("R")!.value;
   assert(Math.abs(v - 2.125) < 1e-6);
   assert.equal(slide("S", 0.002).dsl, dsl);
+});
+
+function oneParameter(expr: string, initial: number, slider: string) {
+  return open(
+    [
+      '@version: "1.1.0"',
+      "@printWidthMm: 60",
+      "@frame: x=-2, y=-2, width=6, height=5",
+      "# slider a: " + slider,
+      "@let: a = " + initial,
+      "P: FreePoint(${" + expr + "}, ${0})",
+      "A: FreePoint(0,1)",
+      "S: Segment(A -> P)",
+      "---annotations---",
+      "pa: Annotation(P, visible=true, pointSize=2.5)",
+    ].join("\n"),
+  );
+}
+
+test("a very narrow parameter interval still has two directions and two endpoints", () => {
+  for (const base of [0, 1]) {
+    const f = "(a-" + base + ")*1000000";
+    const range = [base, base + 0.000002, 0.00000001].join(", ");
+    const a = oneParameter(f, base + 0.000001, range);
+    const track = studyPoint(a.m, "P", a.ins.frame!, {zoom: 1})!.drives[0];
+    assert(track.axis && Math.abs(track.axis.x) > 0.999);
+    assert.equal(track.locus?.arms.length, 2);
+    for (const [dx, x] of [
+      [-3, 0],
+      [-0.142, 0.86],
+      [0.142, 1.14],
+      [3, 2],
+    ]) {
+      const moved = a.slide("P", dx);
+      const b = open(moved.dsl);
+      assert(Math.abs(b.coords.world(b.ins.points.P).x - x) < 1e-6);
+      if (x !== 0) assert.notEqual(moved.detail, "a " + base);
+      if (!x || x === 2) {
+        const guide = studyPoint(b.m, "P", b.ins.frame!, {zoom: 1})!.drives[0].locus;
+        assert.equal(guide?.arms.length, 1);
+        assert.equal(b.slide("P", Math.sign(dx)).dsl, moved.dsl);
+        assert(b.slide("P", -Math.sign(dx)).distance > 80);
+      }
+    }
+    const precise = open(a.slide("P", 0.345678, true).dsl);
+    assert(Math.abs(precise.coords.world(precise.ins.points.P).x - 1.345678) < 1e-6);
+  }
+});
+test("zero derivative at a stationary inflection does not lock the point or route the drag to its support", () => {
+  for (const n of [3, 4]) {
+    const a = oneParameter("a^" + n, 0, "-2, 2, 0.001");
+    const motion = studyPoint(a.m, "P", a.ins.frame!, {zoom: 1})!;
+    assert(!motion.fixed);
+    assert.equal(motion.drives[0].locus?.arms.length, 2);
+    for (const x of [-0.5, 0.5]) {
+      const result = a.slide("P", x, true);
+      if (n === 4 && x < 0) assert.equal(result.dsl, a.m.dsl);
+      else {
+        const b = open(result.dsl);
+        assert(Math.abs(b.coords.world(b.ins.points.P).x - x) < 0.000001);
+        assert.equal(b.ins.points.A.x, a.ins.points.A.x);
+      }
+    }
+  }
 });
 
 test("label grips change the base point size without unlinking the responsive factor", () => {

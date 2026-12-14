@@ -1,4 +1,5 @@
 import {traceLocus, type TraceRequest} from "./locus.js";
+import {variations} from "./variations.js";
 import {measure} from "./measure.js";
 import {connectConstant, functionConstants} from "./constants.js";
 import {canChooseDrive, choice, driveCaption, keyOf, pointMotions, type Drive, type Motion} from "./inputs.js";
@@ -23,13 +24,11 @@ export function effectiveDrives(s: Source, m: MathDiagramMark, motion: Motion): 
   const directions = new Map<string, Vec>();
   const inert = new Set<string>();
   for (const [i, q] of inputs.entries()) {
-    const h = 0.003 * Math.max(1, Math.abs(q.value));
     let valid = 0,
       changed = false;
-    for (const d of [h, -h]) {
-      if (q.value + d < (q.lo ?? -Infinity) || q.value + d > (q.hi ?? Infinity)) continue;
+    for (const value of variations(q, q.value, 0.003)) {
       const trial = v.slice();
-      trial[i] += d;
+      trial[i] = value;
       const next = at(trial);
       if (!next) continue;
       valid++;
@@ -115,9 +114,8 @@ export function studyPoint(m: MathDiagramMark, id: string, frame: Frame, trace?:
     const probe = measure(next, m.width, [id], [input]);
     const initial = probe([input.value]);
     if (!initial || Math.hypot(initial[0] - at[0], initial[1] - at[1]) > 0.001) return false;
-    const step = 0.003 * Math.max(1, Math.abs(input.value));
-    return [step, -step].some((d) => {
-      const p = probe([input.value + d]);
+    return [...variations(input, input.value, 0.003)].some((value) => {
+      const p = probe([value]);
       return p && Math.hypot(p[0] - at[0], p[1] - at[1]) > Math.max(0.00001, m.width * 1e-7);
     });
   });

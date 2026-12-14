@@ -110,7 +110,9 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
     if (q.value === values[i]) return [];
     if (q.peer) return [(q.field === "x" ? "Δx " : "Δy ") + Number((values[i] - q.value).toFixed(4))];
     const key = q.owner === "@" ? (q.title ?? q.field) : q.owner + "." + q.field;
-    return [key + " " + Number(normalized(q, values[i]).toFixed(4))];
+    const value = normalized(q, values[i]);
+    const digits = q.step && q.step < 0.0001 ? Math.min(16, 1 - Math.floor(Math.log10(q.step))) : 4;
+    return [key + " " + Number(value.toFixed(digits))];
   });
   const dsl = distance < (request.coordinates ? 1e-7 : 0.001) ? m.dsl : inputWriter(s, fields)(expand(values));
   return {

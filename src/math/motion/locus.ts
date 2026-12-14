@@ -1,3 +1,4 @@
+import {inputScale} from "./variations.js";
 import type {Vec} from "../types.js";
 import {length} from "../coordinates.js";
 import type {Input} from "./inputs.js";
@@ -37,21 +38,24 @@ export function traceLocus(input: Input, zoom: number, probe: (v: number) => Vec
   const walk = (sign: number, start: Vec): TraceArm<Knot> => {
     const points = [{...start, value: input.value}];
     let here = input.value;
-    let step = 0.003 * Math.max(1, Math.abs(here));
+    let step = 0.003 * inputScale(input, here);
     const initial = step;
     const limit = sign > 0 ? (input.hi ?? Infinity) : (input.lo ?? -Infinity);
     let covered = 0;
     let lastStep = 0;
+    let ceiling = Infinity;
     let reversing = false;
     for (let i = 0; i < 20; i++) {
       const remaining = (limit - here) * sign;
-      if (remaining <= 1e-10) return {points, end: "limit"};
+      if (remaining <= 0) return {points, end: "limit"};
       const span = Math.min(step, remaining);
-      const value = here + sign * span;
+      const value = span === remaining ? limit : here + sign * span;
+      if (value === here) break;
       const next = probe(value);
       const p = points.at(-1)!;
       const dist = next ? length(p, next) * zoom : Infinity;
       if (!next || !Number.isFinite(dist) || dist > 20) {
+        ceiling = span;
         step = span * (Number.isFinite(dist) ? 10 / dist : 0.35);
         if (step < 1e-8 * initial) break;
         continue;
@@ -65,6 +69,7 @@ export function traceLocus(input: Input, zoom: number, probe: (v: number) => Vec
           !mid ||
           Math.hypot(mid.x - (p.x + next.x) / 2, mid.y - (p.y + next.y) / 2) * zoom > Math.max(0.45, 0.24 * dist)
         ) {
+          ceiling = span;
           step = span / 2;
           continue;
         }
@@ -73,8 +78,17 @@ export function traceLocus(input: Input, zoom: number, probe: (v: number) => Vec
       // progress. Do not offer an invisible tail as a clickable target.
       if (covered > 5 && lastStep && span > lastStep * 2 && dist < 0.55 && span < remaining) break;
       if (dist < 0.02 && span === remaining) return {points, end: "limit"};
-      if (dist < 0.3 && span < remaining && !lastStep && span < 100 * initial) {
-        step *= Math.min(10, 9 / Math.max(dist, 0.01));
+      // Near a flat extremum, repeatedly multiplying and then dividing
+      // the trial step can alternate across the same bend indefinitely.
+      // Bracket the first usable span instead of overshooting it again.
+      if (
+        dist < 0.3 &&
+        span < remaining &&
+        !lastStep &&
+        span < 100 * initial &&
+        (dist < 0.02 || !Number.isFinite(ceiling))
+      ) {
+        step = Math.min((span + ceiling) / 2, span * Math.min(10, 9 / Math.max(dist, 0.01)));
         continue;
       }
       const before = points.at(-2);
@@ -94,6 +108,7 @@ export function traceLocus(input: Input, zoom: number, probe: (v: number) => Vec
       points.push({...next, value});
       here = value;
       lastStep = span;
+      ceiling = Infinity;
       covered += dist;
       if (span === remaining) return {points, end: "limit"};
       if (covered >= 84) return {points, end: "more"};

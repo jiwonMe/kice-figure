@@ -1,3 +1,4 @@
+import {variations} from "./variations.js";
 import type {Input} from "./inputs.js";
 
 const norm2 = (xs: number[]) => xs.reduce((sum, x) => sum + x * x, 0);
@@ -63,12 +64,10 @@ export function closestMotion(
   for (let pass = 0; pass < n && error > tolerance; pass++) {
     const columns = inputs.map((p, j) => {
       if (inactive.has(j)) return current.map(() => 0);
-      const h = Math.max(1, Math.abs(values[j])) * (pass === 0 ? 0.001 : 0.00002);
-      for (const d of [h, -h]) {
+      for (const v of variations(p, values[j], pass === 0 ? 0.001 : 0.00002)) {
         const trial = values.slice();
-        trial[j] = bounded(trial[j] + d, p);
-        const delta = trial[j] - values[j];
-        if (Math.abs(delta) < h * 0.1) continue;
+        trial[j] = v;
+        const delta = v - values[j];
         const next = probe(trial);
         if (next) {
           const dy = subtract(next, current);
@@ -101,7 +100,7 @@ export function closestMotion(
     let accepted = false;
     for (const alpha of [1, 0.5, 0.25, 0.1, 0.025]) {
       const trial = values.map((v, i) => bounded(v + diff[i] * alpha, inputs[i]));
-      if (!trial.every(Number.isFinite) || trial.every((v, i) => Math.abs(v - values[i]) < 1e-10)) break;
+      if (!trial.every(Number.isFinite) || trial.every((v, i) => v === values[i])) break;
       const candidate = probe(trial);
       if (!candidate) continue;
       const loss = norm2(subtract(target, candidate));
