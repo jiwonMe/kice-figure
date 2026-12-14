@@ -1,3 +1,4 @@
+import {coordinateGrid} from "./coordinate-grid.js";
 import {pinCircle, pinScaleEntries} from "./pin-scale.js";
 import {keyLayout} from "../diagrams/key-geometry.js";
 import type {SymbolEntry, SymbolLegendMark} from "../diagrams/key-types.js";
@@ -45,13 +46,15 @@ function samples(m: MapObject, unit: number) {
     counts.set(category, rank);
     rows.push({id: "K" + (rows.length + 1), ...item, text: caption ?? category + " " + rank});
   }
-  const classes = m.classes;
+  const plane = m.type === "worldMap" && coordinateGrid(m);
+  const classes = plane ? undefined : m.classes;
   if (classes)
     classes.colors.forEach((fill, i) =>
       add(patch(fill, unit), "지역", classes.legend?.labels?.[i] ?? binLabel(classes.breaks, i)),
     );
-  const regions =
-    m.type === "worldMap"
+  const regions = plane
+    ? []
+    : m.type === "worldMap"
       ? [
           ...(m.divisions?.isolate ? [] : (m.countries ?? []).filter((r) => !m.include || m.include.includes(r.id))),
           ...(m.divisions?.regions ?? []),

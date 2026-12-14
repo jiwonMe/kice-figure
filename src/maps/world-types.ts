@@ -73,6 +73,20 @@ export interface Graticule extends MapLineStyle {
   dx?: number;
   dy?: number;
 }
+/** A printable latitude/longitude plane. The geographic view is kept intact so an author can check locations. */
+export interface CoordinateGrid extends MapLineStyle {
+  hidden?: boolean;
+  latitude?: number;
+  longitude?: number;
+  fontSize?: number;
+  labels?: boolean;
+  fill?: string;
+  zoom?: number;
+  centerLon?: number;
+  centerLat?: number;
+  /** User-adjusted labels and ticks. */
+  lines?: Graticule[];
+}
 export interface MapGrid extends MapLineStyle {
   /** Intervals in degrees. Zero hides the respective family. */
   longitude?: number;
@@ -168,6 +182,7 @@ export interface WorldMapMark {
   clipAngle?: number;
   grid?: MapGrid;
   graticules?: Graticule[];
+  coordinateGrid?: CoordinateGrid;
   rivers?: MapWater;
   lakes?: MapWater;
   frame?: boolean;

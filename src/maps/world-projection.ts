@@ -8,6 +8,7 @@ import {
   geoMercatorRaw,
   geoDistance,
 } from "d3-geo";
+import {coordinateGrid, coordinateView} from "./coordinate-grid.js";
 import {atlantic, atlanticClip, atlanticLongitude, meridianOffset} from "./atlantic-seam.js";
 import type {WorldMapMark, WorldProjection} from "./world-types.js";
 
@@ -20,15 +21,18 @@ export const projectionNames: Record<WorldProjection, string> = {
   orthographic: "정사 도법",
   equalEarth: "이퀄 어스 도법",
 };
-export const radial = (m: WorldMapMark) => m.projection === "azimuthal" || m.projection === "orthographic";
+export const radial = (m: WorldMapMark) =>
+  !coordinateGrid(m) && (m.projection === "azimuthal" || m.projection === "orthographic");
 export const cameraLat = (m: WorldMapMark) =>
   radial(m) ? (m.centerLatitude ?? (m.projection === "azimuthal" ? 90 : 0)) : 0;
 export const clipRadius = (m: WorldMapMark) =>
-  m.projection === "orthographic"
-    ? Math.min(90, m.clipAngle ?? 90)
-    : m.projection === "azimuthal"
-      ? Math.min(179.99, m.clipAngle ?? 179.99)
-      : undefined;
+  coordinateGrid(m)
+    ? undefined
+    : m.projection === "orthographic"
+      ? Math.min(90, m.clipAngle ?? 90)
+      : m.projection === "azimuthal"
+        ? Math.min(179.99, m.clipAngle ?? 179.99)
+        : undefined;
 
 function raw(m: WorldMapMark): GeoRawProjection {
   switch (m.projection) {
@@ -52,6 +56,18 @@ function raw(m: WorldMapMark): GeoRawProjection {
   return f;
 }
 export function mapProjection(m: WorldMapMark) {
+  if (coordinateGrid(m)) {
+    const {x, y, k, h} = coordinateView(m);
+    const plane: GeoRawProjection = (lon, lat) => [lon, (lat * h) / k];
+    plane.invert = (a, b) => [a, (b * k) / h];
+    return geoProjection(plane)
+      .scale((k * 180) / Math.PI)
+      .translate([x, y])
+      .clipExtent([
+        [0, 0],
+        [m.width, m.height],
+      ]);
+  }
   const seam = atlantic(m);
   const k = m.stretchY ?? 1,
     base = raw(m);

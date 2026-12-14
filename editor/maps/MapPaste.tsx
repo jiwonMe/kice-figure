@@ -1,3 +1,4 @@
+import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { useMemo, useState, useRef } from 'react'
 import { Check, Copy, FileSpreadsheet, X, AlertTriangle, MapPin, Map } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
@@ -89,7 +90,8 @@ function PinSample({ circle, label }: { circle: NonNullable<ReturnType<typeof pi
 }
 export function DataImport({ s }: { s: Studio }) {
   const [mode, setMode] = useState<ScaleMode | 'readout'>()
-  const [points, switchTo] = useState(s.points.length > 0 && !s.regions.length)
+  const plane = s.m.type === 'worldMap' && !!coordinateGrid(s.m)
+  const [points, switchTo] = useState(plane || (s.points.length > 0 && !s.regions.length))
   const [raw, type] = useState('')
   const [fit, fitView] = useState(false)
   const [copied, show] = useState(false)
@@ -190,6 +192,7 @@ export function DataImport({ s }: { s: Studio }) {
         </DialogTitle>
         <div className="ms-segments" role="group" aria-label="자료 유형">
           <button
+            disabled={plane}
             aria-pressed={!points}
             onClick={() => {
               switchTo(false)

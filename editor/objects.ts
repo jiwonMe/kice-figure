@@ -1,3 +1,4 @@
+import {switchGrid} from '../src/maps/coordinate-grid'
 import {makeSedimentSurface} from '../src/earth/sediment-surface-edit'
 import {makeSedimentBlock} from '../src/earth/sediment-block-edit'
 import {makeShareColumn} from '../src/charts/column-share'
@@ -51,6 +52,7 @@ export type ObjectKind =
   | Exclude<ScienceKind, 'bitmapPlate'>
   | PrimitiveTool
   | 'worldMap'
+  | 'coordinateGrid'
   | 'koreaMap'
   | 'table'
   | 'crossTable'
@@ -510,10 +512,11 @@ export function createObject(
         families:[{parents:['p1','p2'],children:['p3','p4','p5']}],
         legend:{x:size(215),y:size(20),rowHeight:size(32)}
       }
+    case 'coordinateGrid':
     case 'worldMap': {
       const box = frame(440, 222)
-      return {
-        type: kind,
+      const map = {
+        type: 'worldMap' as const,
         ...box,
         centralMeridian: 150,
         scale: box.width / 360,
@@ -522,6 +525,9 @@ export function createObject(
         fontSize: size(16),
         pins: [],
       }
+      return kind === 'coordinateGrid'
+        ? switchGrid({ ...map, name: '경위도 좌표망', centralMeridian: 0, equator: box.height / 2 }, true)
+        : map
     }
     case 'koreaMap':
       return { type: kind, ...frame(250, 238), level: 'province', fontSize: size(15), regions: [] }

@@ -1,3 +1,5 @@
+import { CoordinateGridControls } from './CoordinateGridControls'
+import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { composeKorea, recomposeKorea } from '../../src/maps/map-compose'
 import { ChevronDown, MapPinned, RotateCcw, Ruler } from 'lucide-react'
 import { koreaLayout, type KoreaInset, type KoreaMapMark } from '../../src/maps/korea-map'
@@ -397,6 +399,7 @@ export function resetView(s: Studio) {
 }
 export function MapAppearance({ s }: { s: Studio }) {
   const { m } = s
+  if (m.type === 'worldMap' && coordinateGrid(m)) return <CoordinateGridControls s={s} m={m} />
   return (
     <section className="ms-section ms-style">
       <h3>

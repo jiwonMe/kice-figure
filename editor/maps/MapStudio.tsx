@@ -1,3 +1,4 @@
+import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import {
   Undo2,
@@ -207,11 +208,13 @@ export default function MapStudio({ initial, creating, page, apply, close }: Pro
             <span>
               {m.type === 'koreaMap'
                 ? areaName(m)
-                : m.divisions
-                  ? countries.find((p) => p.id === m.divisions?.country)?.name +
-                    ' · ' +
-                    schemeName(divisionKey(m.divisions))
-                  : '세계 지도'}
+                : coordinateGrid(m)
+                  ? '경위도 좌표망'
+                  : m.divisions
+                    ? countries.find((p) => p.id === m.divisions?.country)?.name +
+                      ' · ' +
+                      schemeName(divisionKey(m.divisions))
+                    : '세계 지도'}
             </span>
           </DialogTitle>
           <div className="ms-mode" role="group" aria-label="지도 보기">
@@ -293,13 +296,15 @@ export default function MapStudio({ initial, creating, page, apply, close }: Pro
             </button>
           )}
           <span className="ms-meta">
-            {map === 'korea'
-              ? m.type === 'koreaMap' && m.peninsula
-                ? 'SGIS · Natural Earth'
-                : 'SGIS · 2025. 1. 1.'
-              : m.type === 'worldMap' && m.divisions?.scheme === 'language'
-                ? 'Natural Earth · SIG-GR 2026 · CC BY 4.0'
-                : 'Natural Earth · 1:1,000만'}
+            {m.type === 'worldMap' && coordinateGrid(m)
+              ? '경도 −180° ~ 180° · 위도 −90° ~ 90°'
+              : map === 'korea'
+                ? m.type === 'koreaMap' && m.peninsula
+                  ? 'SGIS · Natural Earth'
+                  : 'SGIS · 2025. 1. 1.'
+                : m.type === 'worldMap' && m.divisions?.scheme === 'language'
+                  ? 'Natural Earth · SIG-GR 2026 · CC BY 4.0'
+                  : 'Natural Earth · 1:1,000만'}
           </span>
           <button
             className="ms-panel-toggle"

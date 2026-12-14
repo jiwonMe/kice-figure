@@ -11,7 +11,7 @@ export const sections: [string, Kind[]][] = [
   ['화학', ['molecule', 'electronShell', 'orbitalBoxes', 'pointCloud', 'energyLevels', 'spectrum', 'vesselSystem', 'beakers', 'glassware', 'manometer', 'crystalCell', 'latticeNetwork', 'particleScene']],
   ['생명과학', ['pedigree', 'nerveDiagram', 'chromosomeSet', 'divisionTree', 'readingStrip', 'locusTrack', 'sarcomere', 'cladogram']],
   ['지구과학', ['sedimentSurface', 'dishPair', 'crackSample', 'rippleSample', 'sedimentBlock', 'strata', 'windField', 'oceanWave', 'orbitSystem', 'periodChart', 'tetrahedralNet', 'naturalSymbols']],
-  ['지도', ['worldMap', 'koreaMap', 'mapLegend']],
+  ['지도', ['worldMap', 'koreaMap', 'coordinateGrid', 'mapLegend']],
 ]
 
 export const hasPreview = (kind:Kind) => kind !== 'bitmapPlate' && kind !== 'image' && kind !== 'text' && kind !== 'circuit' && kind !== 'fraction'

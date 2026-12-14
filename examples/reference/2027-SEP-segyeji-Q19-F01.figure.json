@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 777, "height": 670},
+  "description": "2027-SEP-segyeji-Q19-F01 · 네 지점의 경·위도와 기후 단서 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 지점의 경위도는 원본 좌표망에서 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "examPaper",
+      "name": "자료 테두리",
+      "x": 6.37,
+      "y": 5.47,
+      "width": 765.16,
+      "height": 658.96,
+      "binding": "plain",
+      "pages": 1,
+      "offset": 0,
+      "strokeWidth": 1.03,
+      "stroke": "#111111",
+      "corner": 0
+    },
+    {
+      "type": "text",
+      "name": "〈(가)∼(라) 지역의 경·위도 좌표〉",
+      "encode": {
+        "update": {
+          "x": {"value": 389.68},
+          "y": {"value": 38.82},
+          "text": {"value": "〈(가)∼(라) 지역의 경·위도 좌표〉"},
+          "fontSize": {"value": 22.85},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "font": {"value": "kice:gothic"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "경·위도 좌표와 네 지점",
+      "x": 105.42,
+      "y": 77.54,
+      "width": 571.57,
+      "height": 288.17,
+      "centralMeridian": 0,
+      "scale": 1.58769,
+      "equator": 144.085,
+      "fontSize": 24,
+      "pins": [
+        {"lon": -0.50702, "lat": 51.37905, "label": "", "radius": 5.42},
+        {"lon": 80.37756, "lat": 73.51598, "label": "", "radius": 5.42},
+        {"lon": -58.54716, "lat": -34.56397, "label": "", "radius": 5.42},
+        {"lon": 130.83437, "lat": -12.43329, "label": "", "radius": 5.42}
+      ],
+      "coordinateGrid": {
+        "latitude": 30,
+        "longitude": 60,
+        "fontSize": 21.78,
+        "strokeWidth": 0.83,
+        "dash": [3.7, 2.73],
+        "lines": [
+          {"axis": "lat", "degrees": -90, "dx": -9.26, "dy": -0.88},
+          {"axis": "lat", "degrees": -60, "dx": -2.07, "dy": -0.88},
+          {"axis": "lat", "degrees": -30, "dx": -2.07, "dy": -0.88},
+          {"axis": "lat", "degrees": 0, "dx": 0, "dy": -0.88},
+          {"axis": "lat", "degrees": 30, "dx": -2.07, "dy": -0.88},
+          {"axis": "lat", "degrees": 60, "dx": -2.07, "dy": -0.88},
+          {"axis": "lat", "degrees": 90, "dx": -9.26, "dy": -0.88},
+          {"axis": "lon", "degrees": -180, "dy": -0.73},
+          {"axis": "lon", "degrees": -120, "dy": -0.73},
+          {"axis": "lon", "degrees": -60, "dy": -0.73},
+          {"axis": "lon", "degrees": 0, "dy": -0.73},
+          {"axis": "lon", "degrees": 60, "dy": -0.73},
+          {"axis": "lon", "degrees": 120, "dy": -0.73, "dx": -5.54},
+          {"axis": "lon", "degrees": 180, "dy": -0.73}
+        ]
+      }
+    },
+    {
+      "type": "examDialogue",
+      "name": "기후와 밤 길이에 관한 단서",
+      "x": 31.68,
+      "y": 412.28,
+      "width": 718.81,
+      "paddingX": 0,
+      "paddingY": 0,
+      "fontSize": 21.99,
+      "indent": 22.75,
+      "leading": 29.42,
+      "turnGap": 14.09,
+      "wrap": false,
+      "align": "justify",
+      "frame": false,
+      "turns": [
+        {
+          "speaker": "○",
+          "text": "(가)∼(라)는 쾨펜의 기후 구분을 기준으로 각각 사바나 기후(Aw), 서안\n해양성 기후(Cfb), 온난 습윤 기후(Cfa), 툰드라 기후(ET)가 나타나는 지역\n중 하나이다."
+        },
+        {"speaker": "○", "text": "(가), (나)에는 쾨펜의 기후 구분을 기준으로 연중 습윤한 기후(f) 특성이\n나타난다."},
+        {"speaker": "○", "text": "1월 평균 밤 길이와 7월 평균 밤 길이의 차이는 (나)가 (가)보다 크고, (다)가\n(라)보다 크다."}
+      ],
+      "font": "kice:gothic",
+      "separator": "none"
+    }
+  ]
+}

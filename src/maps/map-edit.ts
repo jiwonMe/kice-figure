@@ -3,6 +3,7 @@ import {pinLocation} from "./pin-coordinates.js";
 import {bareLeader} from "./map-leader.js";
 import {divisionKey, newDivisions, divisionBounds, worldRows, updateWorldRows} from "./division-index.js";
 import {geoBounds} from "d3-geo";
+import {coordinateGrid, fitCoordinates, panCoordinateGrid, gridCamera} from "./coordinate-grid.js";
 import {locationAt, radial, clipRadius} from "./world-projection.js";
 import {koreaLayout, type KoreaMapMark} from "./korea-map.js";
 import {countryExtent, mapProjection, type WorldMapMark, type MapPin} from "./world-map.js";
@@ -45,7 +46,7 @@ export function formatSequence(kind: string, i: number): string {
 }
 export function mapSymbols(m: MapObject, kind: string, n: number, exclude: string[] = []) {
   const used = new Set(
-    rowsOf(m)
+    (m.type === "worldMap" && coordinateGrid(m) ? [] : rowsOf(m))
       .filter((r) => !exclude.includes(r.id) && !bareLeader(r))
       .map((r) => r.label),
   );
@@ -81,6 +82,7 @@ export function moveMap(m: MapObject, at: MapPoint, to: MapPoint, factor = 1): M
     ])!;
     return {...m, view: {...view, km, east, north}};
   }
+  if (coordinateGrid(m)) return panCoordinateGrid(m, at, to, factor);
   const k = Math.max((0.8 * m.width) / 360, Math.min(m.width * 2, m.scale * factor));
   if (radial(m) || m.projection === "equalEarth" || m.offsetX || m.seam) {
     const offsetX = to.x - m.width / 2 + ((m.width / 2 + (m.offsetX ?? 0) - at.x) * k) / m.scale;
@@ -153,6 +155,7 @@ export function changeProjection(m: WorldMapMark, projection: NonNullable<WorldM
   return {...next, equator: projected ? m.height / 2 - projected[1] : m.equator};
 }
 export function resetWorld(m: WorldMapMark): WorldMapMark {
+  if (coordinateGrid(m)) return gridCamera(m, 1, 0, 0);
   if (m.divisions) return focusDivisions(m, divisionKey(m.divisions));
   if (m.include?.length) return frameCountries(m, m.include);
   if (!radial(m)) return fitWorld({...m, offsetX: undefined}, "세계 · 태평양 중심");
@@ -257,6 +260,7 @@ export function frameKoreaPins(m: KoreaMapMark, indices: number[]) {
 export function framePins(m: WorldMapMark, indices?: number[]) {
   const points = (m.pins ?? []).flatMap((p, i) => (!indices || indices.includes(i) ? [[p.lon, p.lat]] : []));
   if (!points.length) return m;
+  if (coordinateGrid(m)) return fitCoordinates(m, points);
   const lines = (m.routes ?? []).flatMap(({from, to}) => {
     const a = m.pins?.[from],
       b = m.pins?.[to];

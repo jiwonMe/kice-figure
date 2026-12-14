@@ -68,6 +68,7 @@ import {
   Cylinder,
   Divide,
   Globe2,
+  Grid2x2,
   ImagePlus,
   ImageUp,
   MapPinned,
@@ -95,6 +96,7 @@ const pieces = Object.fromEntries(
 ) as Record<Piece, [string, LucideIcon, string]>
 const items: Record<Kind, [string, LucideIcon, string]> = {
   ...pieces,
+  coordinateGrid: ['경위도 좌표망', Grid2x2, '좌표 위도 경도 위경도 격자 위선 경선 지점 지도 coordinateGrid'],
   worldMap: ['세계지도', Globe2, '지도 국가 지리 worldMap'],
   mapLegend: ['지도 범례', ListTree, '기호 색상 채움 음영 무늬 범례 설명 상자 mapLegend'],
   koreaMap: ['한국지도', MapPinned, '한반도 군사분계선 북한 행정구역 시도 시군구 지리 koreaMap'],

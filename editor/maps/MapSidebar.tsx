@@ -1,3 +1,4 @@
+import { coordinateGrid, switchGrid } from '../../src/maps/coordinate-grid'
 import { divisionKey } from '../../src/maps/division-index'
 import { DivisionScope } from './DivisionControls'
 import { CityResults } from './CityResults'
@@ -136,8 +137,35 @@ function KoreaScope({ s, m }: { s: Studio; m: KoreaMapMark }) {
 function WorldScope({ s }: { s: Studio }) {
   const { m } = s
   if (m.type !== 'worldMap') return null
+  const plane = !!coordinateGrid(m)
+  function show(grid: boolean) {
+    if (grid === plane || m.type !== 'worldMap') return
+    s.feature('grid')
+    s.change(switchGrid(m, grid), s.points)
+    s.setTool('select')
+    s.highlight('')
+    s.edit('')
+  }
+  const background = (
+    <div className="ms-segments">
+      <button aria-pressed={!plane} onClick={() => show(false)}>
+        세계 지도
+      </button>
+      <button aria-pressed={plane} onClick={() => show(true)}>
+        경위도 좌표망
+      </button>
+    </div>
+  )
+  if (plane)
+    return (
+      <>
+        {background}
+        <small>도시를 검색하거나 좌표를 붙여 넣으세요. 세계 지도로 돌아가도 지점과 경로가 유지됩니다.</small>
+      </>
+    )
   return (
     <>
+      {background}
       <DivisionScope s={s} m={m} />
       {m.include && !m.divisions?.isolate && (
         <div className="ms-row">
@@ -197,12 +225,13 @@ export function MapSidebar({ s }: { s: Studio }) {
   const anchor = useRef<string>('')
   const list = useRef<HTMLDivElement>(null)
   const korea = m.type === 'koreaMap'
-  const country = !korea && m.divisions ? divisionKey(m.divisions) : undefined
-  const theme = !korea && !!m.divisions?.scheme
+  const plane = !korea && !!coordinateGrid(m)
+  const country = !korea && !plane && m.divisions ? divisionKey(m.divisions) : undefined
+  const theme = !korea && !plane && !!m.divisions?.scheme
   useEffect(() => {
     filter('')
     setTab('all')
-  }, [country])
+  }, [country, plane])
   const matches = useMemo(() => searchPlaces(s.places, query), [s.places, query])
   const pins = (m.pins ?? [])
     .map((_, i) => 'pin:' + i)
@@ -258,7 +287,17 @@ export function MapSidebar({ s }: { s: Studio }) {
       <div className="ms-list-head">
         <div className="ms-tabs">
           <button aria-pressed={tab === 'all'} onClick={() => switchTo('all')}>
-            {korea ? (pins.length ? '지역·지점' : '지역') : country ? (theme ? '권역' : '주·도') : '국가·지점'}
+            {plane
+              ? '지점'
+              : korea
+                ? pins.length
+                  ? '지역·지점'
+                  : '지역'
+                : country
+                  ? theme
+                    ? '권역'
+                    : '주·도'
+                  : '국가·지점'}
           </button>
           {!korea && (
             <button aria-pressed={cities} onClick={() => switchTo('cities')}>
@@ -288,11 +327,13 @@ export function MapSidebar({ s }: { s: Studio }) {
                 ? '지명 또는 지역 코드'
                 : cities
                   ? '도시명 · 서울, Seoul'
-                  : country
-                    ? theme
-                      ? '권역명 또는 코드'
-                      : '주·도명 또는 코드'
-                    : '국가명 또는 코드'
+                  : plane
+                    ? '지점 번호 또는 기호'
+                    : country
+                      ? theme
+                        ? '권역명 또는 코드'
+                        : '주·도명 또는 코드'
+                      : '국가명 또는 코드'
             }
             value={query}
             onChange={(e) => filter(e.target.value)}
@@ -424,7 +465,11 @@ export function MapSidebar({ s }: { s: Studio }) {
         {!cities && !choices.length && (
           <div className="ms-empty">
             <p>
-              {only && !query ? '음영이나 기호를 지정하면 여기에 모입니다.' : '현재 범위에 검색 결과가 없습니다.'}
+              {plane && !query && !cities
+                ? '지점 찍기(P)로 위치를 표시하거나 도시 탭에서 검색하세요.'
+                : only && !query
+                  ? '음영이나 기호를 지정하면 여기에 모입니다.'
+                  : '현재 범위에 검색 결과가 없습니다.'}
             </p>
             {fallback.map(({ p, level, name }) => (
               <button
@@ -487,13 +532,15 @@ export function MapSidebar({ s }: { s: Studio }) {
               }
             >
               <Scan />
-              {korea && (!s.points.length || s.regions.length)
-                ? '선택 지역만 보기'
-                : s.points.length && !s.regions.length
-                  ? '선택 지점 맞춤'
-                  : country
-                    ? '선택 지역 확대'
-                    : '선택 국가 확대'}
+              {plane
+                ? '선택 지점 맞춤'
+                : korea && (!s.points.length || s.regions.length)
+                  ? '선택 지역만 보기'
+                  : s.points.length && !s.regions.length
+                    ? '선택 지점 맞춤'
+                    : country
+                      ? '선택 지역 확대'
+                      : '선택 국가 확대'}
             </button>
             <button onClick={() => s.data(true)}>
               <FileSpreadsheet />

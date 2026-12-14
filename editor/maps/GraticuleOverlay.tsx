@@ -1,3 +1,5 @@
+import { coordinateGrid, gridGuides, setGridGuides } from '../../src/maps/coordinate-grid'
+import { gridDegree } from '../../src/maps/coordinate-lines'
 import { graticuleLayout, degreeText } from '../../src/maps/graticule-layout'
 import type { WorldMapMark } from '../../src/maps/world-types'
 import type { Studio } from './useMapStudio'
@@ -8,18 +10,20 @@ export function GraticuleOverlay({ m, u }: { m: WorldMapMark; u: number }) {
     const lat = g.axis === 'lat'
     return (
       <g key={i}>
-        <g
-          data-ms="graticule"
-          data-key={i}
-          transform={'translate(' + grip.x + ' ' + grip.y + ') scale(' + u + ') rotate(' + (lat ? 0 : 90) + ')'}
-          style={{ cursor: lat ? 'ns-resize' : 'ew-resize' }}
-        >
-          <title>
-            {degreeText(g)} {lat ? '위선' : '경선'} 이동 · Shift 5° · Ctrl/⌘ 0.01°
-          </title>
-          <rect x={-9} y={-9} width={18} height={18} fill="transparent" pointerEvents="all" />
-          <path className="ms-ring" d="M-7 0H7 M-3 -3L0 -6L3 -3 M-3 3L0 6L3 3" style={{ strokeWidth: 1.5 }} />
-        </g>
+        {!coordinateGrid(m) && (
+          <g
+            data-ms="graticule"
+            data-key={i}
+            transform={'translate(' + grip.x + ' ' + grip.y + ') scale(' + u + ') rotate(' + (lat ? 0 : 90) + ')'}
+            style={{ cursor: lat ? 'ns-resize' : 'ew-resize' }}
+          >
+            <title>
+              {degreeText(g)} {lat ? '위선' : '경선'} 이동 · Shift 5° · Ctrl/⌘ 0.01°
+            </title>
+            <rect x={-9} y={-9} width={18} height={18} fill="transparent" pointerEvents="all" />
+            <path className="ms-ring" d="M-7 0H7 M-3 -3L0 -6L3 -3 M-3 3L0 6L3 3" style={{ strokeWidth: 1.5 }} />
+          </g>
+        )}
         {text && (
           <rect
             className="ms-label-hit"
@@ -54,9 +58,12 @@ export function InlineGraticule({ s, m, i, z }: { s: Studio; m: WorldMapMark; i:
       limit={m.width}
       finishEdit={(value, accept) => {
         if (accept && value !== text) {
-          const rows = m.graticules!.slice()
-          rows[i] = { ...g, label: value === degreeText(g) ? undefined : value }
-          s.change({ ...m, graticules: rows }, s.ids)
+          const rows = gridGuides(m).slice()
+          rows[i] = {
+            ...rows[i],
+            label: value === (coordinateGrid(m) ? gridDegree(g) : degreeText(g)) ? undefined : value,
+          }
+          s.change(setGridGuides(m, rows), s.ids)
         }
         s.edit('')
       }}

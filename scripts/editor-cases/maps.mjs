@@ -905,6 +905,52 @@ export default {
     assert.equal((await last()).entries[0].symbol, "star");
     await shot("map-key-auto");
   },
+  async coordinateGrid({page, shot, get, insert, wait, drag, h}) {
+    await insert("경위도 좌표망");
+    assert.equal((await get()).coordinateGrid.lines.length, 14);
+    await button(page, "지도 편집").first().click();
+    const host = studio(page);
+    await host.locator(".ms-sheet").waitFor();
+    const control = input(page, "위선 간격");
+    await control.fill("15");
+    await control.press("Enter");
+    await wait();
+    assert.equal(await host.locator("[data-region-id]").count(), 0);
+    assert.equal(await host.locator('[data-ms="graticule"]').count(), 0);
+    assert.equal(await host.locator('[data-ms="graticuleLabel"]').count(), 19);
+    const text = host.locator('[data-ms="graticuleLabel"][data-key="10"]');
+    await text.dblclick();
+    const edit = input(page, "위경선 기호 편집");
+    await edit.fill("북쪽");
+    await edit.press("Enter");
+    await drag(text, -15, -7);
+    await choose(page, "자료 붙여넣기");
+    const dialog = page.locator(".ms-paste");
+    assert.equal(await button(dialog, "지점 위경도").getAttribute("aria-pressed"), "true");
+    const field = dialog.getByLabel("지도 자료", {exact: true});
+    await field.fill("기호\t위도\t경도\nA\t37.57\t126.98\nB\t-24.52\t-70.32");
+    await field.press("Control+Enter");
+    await dialog.waitFor({state: "hidden"});
+    await choose(page, "세계 지도");
+    await host.locator("[data-region-id]").first().waitFor();
+    await choose(page, "경위도 좌표망");
+    await wait(300);
+    await shot("coordinate-grid");
+    await result(page, "적용");
+    const m = await get();
+    assert.equal(m.pins.length, 2);
+    assert.equal(m.pins[0].lon, 126.98);
+    assert.equal(m.coordinateGrid.latitude, 15);
+    assert.ok(!m.coordinateGrid.hidden && m.coordinateGrid.lines[10].dx < 0);
+    assert.equal(m.coordinateGrid.lines[10].label, "북쪽");
+    await h("북쪽 위경선 기호").dblclick();
+    const direct = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    await direct.fill("(가)");
+    await direct.press("Control+Enter");
+    await wait();
+    assert.equal((await get()).coordinateGrid.lines[10].label, "(가)");
+    await shot("coordinate-grid-on-paper");
+  },
   async graticule({page, shot, get, wait, drag, h}) {
     await startMap(page, "세계 지도");
     const host = studio(page);

@@ -18,6 +18,8 @@ import type {GroupMark, Mark} from "vega";
 
 import type {WorldMapMark} from "./world-types.js";
 import {mapProjection, onGlobe, radial} from "./world-projection.js";
+import {coordinateGrid} from "./coordinate-grid.js";
+import {coordinateSheet} from "./coordinate-sheet.js";
 import {graticuleMarks} from "./graticules.js";
 import {worldGrid} from "./world-grid.js";
 import {waterMarks} from "./world-water.js";
@@ -110,6 +112,7 @@ const countryPaths = new Map<string, CountryPath[]>();
 // Hit regions and printed labels use the same clipped geography and centroid.
 // Only build the full set in the map editor, never for a style-only edit.
 export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
+  if (coordinateGrid(m)) return [];
   const key = viewKey(m);
   if (m.divisions) return divisionPaths(m, key, ids);
   const allow = visibleCountries(m);
@@ -144,6 +147,8 @@ export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
 const val = <const T>(value: T) => ({value});
 export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested = false): GroupMark {
   validatePinScale(m);
+  const plane = coordinateGrid(m);
+  if (plane) return coordinateSheet(m, plane);
   // The coarse atlas omits small areas and differs in how it assigns IDs.
   if (m.joins?.length) previewAtlas = undefined;
   const source = joinedAtlas(previewAtlas ?? topology, m.joins);

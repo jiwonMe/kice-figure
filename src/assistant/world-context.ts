@@ -1,3 +1,4 @@
+import {coordinateGrid} from "../maps/coordinate-grid.js";
 import {guideRequest, namedGraticules} from "./graticules.js";
 import {atCity, cityMentions, type City} from "../maps/world-cities.js";
 import {waterMentions, waterTitle} from "../maps/water-choices.js";
@@ -7,6 +8,8 @@ import {projectionNames} from "../maps/world-projection.js";
 import type {WorldMapMark, WorldProjection} from "../maps/world-types.js";
 import type {PresetFactory} from "./patch.js";
 
+export const coordinateRequest =
+  /좌표망|(?:위경|경위)도(?:좌표도|격자)|해안선없이.*(?:경위도|위경도|위선|경선)|(?:경위도|위경도).*해안선없이/;
 export function worldTerms(m: WorldMapMark) {
   const words = new Set(["세계지도 세계지리", projectionNames[m.projection ?? "miller"]]);
   if (m.routes?.length) {
@@ -19,6 +22,7 @@ export function worldTerms(m: WorldMapMark) {
   if (m.pins?.length) words.add("위치점도");
   if (m.pins?.some((p) => p.area)) words.add("범위 영역");
   if (m.pins?.some((p) => p.area?.edge === "soft")) words.add("음영 부드러운");
+  if (coordinateGrid(m)) words.add("경위도 좌표망 위경도 격자 위선 경선 적도 본초자오선 위치점도");
   if (m.grid) words.add("위경선 경위망 위도 경도");
   if (m.graticules?.length) {
     words.add("위경선 도곽 눈금 위도 경도");
@@ -64,6 +68,7 @@ export function worldIntent(text: string) {
 /** Add retrieval terms only to the local search, never to the user message. */
 export function mapSearchQuery(text: string) {
   const q = text.replace(/\s/g, "");
+  if (coordinateRequest.test(q)) return text + " 경위도 좌표망 위선 경선 위치점도";
   if (!trip.test(q) || /(시군|행정구역|한국지도|시도별|koreamap)/i.test(q)) return text;
   const hits = cityMentions(text);
   if (hits.length < 2) return text;
@@ -94,8 +99,26 @@ export function worldContext(
   const query = text.toLowerCase().replace(/\s/g, "");
   const notes: string[] = [];
   const set: Partial<WorldMapMark> = {};
+  const plane = coordinateRequest.test(query) || !!(current && coordinateGrid(current.m));
+  if (plane) {
+    notes.push(
+      '해안선 없는 경위도 좌표망은 worldMap.coordinateGrid:{"latitude":30,"longitude":60}을 쓴다. latitude는 위선 간격(5~90°), longitude는 경선 간격(5~180°). 숫자를 숨길 때만 labels:false. 선과 숫자는 자동으로 그리므로 lines, grid, graticules를 추가하지 않는다. 위치는 pins:[{"lon":120,"lat":35,"label":""}]처럼 쓰고 서경·남위는 음수다. 일반 지도로 전환할 때는 coordinateGrid.hidden:true로 설정한다.',
+    );
+    if (!current) {
+      const lat = query.match(/(?:위선(?:간격)?|위도간격)(\d{1,3})(?:°|도)|위도(\d{1,3})(?:°|도)간격/);
+      const lon = query.match(/(?:경선(?:간격)?|경도간격)(\d{1,3})(?:°|도)|경도(\d{1,3})(?:°|도)간격/);
+      const both = !lat && !lon ? query.match(/(\d{1,3})(?:도|°)간격/)?.[1] : undefined;
+      const interval = (match: RegExpMatchArray | null, fallback: number, max: number) =>
+        Math.min(max, Math.max(5, Number(match?.[1] ?? match?.[2] ?? both ?? fallback)));
+      set.coordinateGrid = {
+        latitude: interval(lat, 30, 90),
+        longitude: interval(lon, 60, 180),
+        ...(/숫자없이|눈금글자없이/.test(query) && {labels: false}),
+      };
+    }
+  }
   const named = guideRequest.test(query);
-  if (named || (/위경선|경위선|위경망|경위망/.test(query) && current?.m.graticules?.length)) {
+  if (!plane && (named || (/위경선|경위선|위경망|경위망/.test(query) && current?.m.graticules?.length))) {
     notes.push(
       '일부 기준선과 눈금은 worldMap.graticules 배열을 쓴다. {"axis":"lat","degrees":-30,"mode":"ticks","edge":"end","twin":true,"outside":true}는 남위 30° 양 끝 눈금, 오른쪽 바깥에 자동 기호. 경선은 axis:"lon", 서경은 음수. mode:"line"은 선, "both"는 선과 눈금이다. label을 생략하면 좌표를 표시하며 빈 문자열은 숨긴다. 등간격 위경망은 grid를 쓴다.',
     );
@@ -165,7 +188,7 @@ export function worldContext(
   const template = create("worldMap") as WorldMapMark | undefined;
   if (current || template?.type !== "worldMap") return {notes, set};
   const proj = projectionOf(query);
-  let m = view ? fitWorld(template, view) : template;
+  let m = plane ? {...template, coordinateGrid: set.coordinateGrid} : view ? fitWorld(template, view) : template;
   if (proj) m = changeProjection(m, proj);
   if (cities.length && unique && pinsWanted) {
     const sequence = /\(가\)|가나다/.test(query)
@@ -198,13 +221,14 @@ export function worldContext(
         }))
       : undefined;
     let map: WorldMapMark = {...m, pins, routes};
-    if (!view && !proj && !/세계전도|세계전체/.test(query)) map = framePins(map);
+    if (!plane && !view && !proj && !/세계전도|세계전체/.test(query)) map = framePins(map);
     const arranged = arrangeLabels(map, mapItems(map, [])) as WorldMapMark;
     set.pins = arranged.pins;
     if (routes) set.routes = routes;
     m = map;
   }
   if (
+    !plane &&
     (!named || /간격|격자/.test(query)) &&
     /위경선|경위망|경위선|위선|경선/.test(query) &&
     !/위경선없이|위경선제거/.test(query)
@@ -217,7 +241,7 @@ export function worldContext(
       ...(/각도표시|위경도표시|숫자|도수표시/.test(query) && {labels: true}),
     };
   }
-  if (m !== template) {
+  if (!plane && m !== template) {
     if (m.projection && m.projection !== template.projection) set.projection = m.projection;
     if (m.centerLatitude != null) set.centerLatitude = m.centerLatitude;
     if (m.clipAngle != null) set.clipAngle = m.clipAngle;

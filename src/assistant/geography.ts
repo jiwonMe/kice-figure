@@ -17,7 +17,7 @@ import {
   type Place,
 } from "../maps/map-places.js";
 import {koreaGroups, areaName} from "../maps/korea-edit.js";
-import {worldTerms, worldContext, worldIntent} from "./world-context.js";
+import {worldTerms, worldContext, worldIntent, coordinateRequest} from "./world-context.js";
 import {focusDivisions, greatLakes, worldViews, rowsOf, formatSequence} from "../maps/map-edit.js";
 import type {KoreaMapMark} from "../maps/korea-map.js";
 import type {EditScope, PresetFactory} from "./patch.js";
@@ -159,6 +159,7 @@ export function mapGuidance(
   if (!current.length && scope.selected?.length) return;
   const water = riverIntent(query);
   const geographic =
+    coordinateRequest.test(query) ||
     guideRequest.test(query) ||
     water.domestic ||
     divisionRequest.test(query) ||
@@ -191,6 +192,7 @@ export function mapGuidance(
     !/세계지도|국가별|세계전도|동아시아지도|worldmap/.test(query) &&
     !division;
   const worldwide =
+    coordinateRequest.test(query) ||
     !!division ||
     !!view ||
     (intent.international && !water.domestic && !/시군|행정구역|한국지도|시도별/.test(query)) ||
@@ -411,6 +413,7 @@ export function mapGuidance(
   if (
     type === "worldMap" &&
     !division &&
+    !world?.set.coordinateGrid &&
     unique.length &&
     unique.length === hits.length &&
     /(만표시|만남|만보이|나라만|국가만)/.test(query) &&

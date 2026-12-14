@@ -1,3 +1,5 @@
+import {coordinateGrid} from "./coordinate-grid.js";
+import {coordinateLines} from "./coordinate-lines.js";
 import {geoStream, type GeoStream} from "d3-geo";
 import type {Graticule, WorldMapMark} from "./world-types.js";
 import {mapProjection} from "./world-projection.js";
@@ -70,6 +72,7 @@ function path(a: Segment) {
 }
 
 export function graticuleLayout(m: WorldMapMark) {
+  if (coordinateGrid(m)) return coordinateLines(m);
   if (!m.graticules?.length) return [];
   const project = mapProjection(m).precision(0.09);
   return m.graticules.flatMap((g, i) => {

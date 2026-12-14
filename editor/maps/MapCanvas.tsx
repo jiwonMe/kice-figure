@@ -1,3 +1,4 @@
+import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { memo, useEffect, useRef, useLayoutEffect, useState, type PointerEvent, type MouseEvent } from 'react'
 import { ContextMenu } from 'radix-ui'
 import { koreaMap } from '../../src/maps/korea-map'
@@ -332,6 +333,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                 style={{
                   overflow:
                     m.type === 'koreaMap' ||
+                    coordinateGrid(m) ||
                     m.graticules?.length ||
                     s.items.some((q) => q.row.card || q.pin?.readout)
                       ? 'visible'

@@ -2,7 +2,7 @@
 
 # 사회탐구 지도·공간 분포
 
-[과목 목록](../../README.md) · 184 / 371개 편집 가능
+[과목 목록](../../README.md) · 185 / 371개 편집 가능
 
 지도와 함께 쓰인 표와 그래프 등 보조 분류를 포함합니다. **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -102,6 +102,7 @@
 | 2027 9월 | 9번 F01 | 행정구역·국가 식별도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-segyeji-Q09-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-segyeji-Q09-F01) | [JSON](../../reference/2027-SEP-segyeji-Q09-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2027-SEP-segyeji-Q09-F01.png) |
 | 2027 9월 | 16번 F01 | 위치점도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-segyeji-Q16-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-segyeji-Q16-F01) | [JSON](../../reference/2027-SEP-segyeji-Q16-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_세계지리_2027-SEP-segyeji-Q16-F01.png) |
 | 2027 9월 | 18번 F01 | 행정구역·국가 식별도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-segyeji-Q18-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-segyeji-Q18-F01) | [JSON](../../reference/2027-SEP-segyeji-Q18-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2027-SEP-segyeji-Q18-F01.png) |
+| 2027 9월 | 19번 F01 | 위치점도 | 자료지 · 세계 지도 · 대화문 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-segyeji-Q19-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-segyeji-Q19-F01) | [JSON](../../reference/2027-SEP-segyeji-Q19-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_세계지리_2027-SEP-segyeji-Q19-F01.png) |
 | 2027 9월 | 20번 F01 | 행정구역·국가 식별도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-SEP-segyeji-Q20-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-SEP-segyeji-Q20-F01) | [JSON](../../reference/2027-SEP-segyeji-Q20-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2027-SEP-segyeji-Q20-F01.png) |
 | 2027 6월 | 2번 F01 | 위치점도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-segyeji-Q02-F01) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-segyeji-Q02-F01) | [JSON](../../reference/2027-JUN-segyeji-Q02-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_세계지리_2027-JUN-segyeji-Q02-F01.png) |
 | 2027 6월 | 5번 F02 | 행정구역·국가 식별도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2027-JUN-segyeji-Q05-F02) · [백지](https://kice-figure.vercel.app/?recreate=2027-JUN-segyeji-Q05-F02) | [JSON](../../reference/2027-JUN-segyeji-Q05-F02.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2027-JUN-segyeji-Q05-F02.png) |

@@ -1,3 +1,4 @@
+import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { readoutBox, readoutText } from '../../src/maps/pin-readout'
 import { graticuleLayout, degreeText } from '../../src/maps/graticule-layout'
 import { pinLegendLayout } from '../../src/maps/pin-legend'
@@ -81,16 +82,17 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
   if (m.type === 'worldMap')
     for (const { i, g, grip: at, label, text } of graticuleLayout(m)) {
       const lat = g.axis === 'lat'
-      grip(
-        'graticule',
-        String(i),
-        at,
-        degreeText(g) + (lat ? ' 위선 위치' : ' 경선 위치'),
-        '이동 1° · Shift 5° · Ctrl/⌘ 0.01°',
-        degreeText(g),
-        { angle: lat ? 0 : 90 },
-        lat ? 'ns-resize' : 'ew-resize',
-      )
+      if (!coordinateGrid(m))
+        grip(
+          'graticule',
+          String(i),
+          at,
+          degreeText(g) + (lat ? ' 위선 위치' : ' 경선 위치'),
+          '이동 1° · Shift 5° · Ctrl/⌘ 0.01°',
+          degreeText(g),
+          { angle: lat ? 0 : 90 },
+          lat ? 'ns-resize' : 'ew-resize',
+        )
       if (text)
         grip(
           'graticuleLabel',

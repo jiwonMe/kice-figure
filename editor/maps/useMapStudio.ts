@@ -1,3 +1,4 @@
+import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { choiceGroups, validPanelCount } from '../../src/maps/map-choices'
 import { divisionKey } from '../../src/maps/division-index'
 import { bareLeader } from '../../src/maps/map-leader'
@@ -65,7 +66,8 @@ export function useMapStudio(initial: MapMark) {
   const { map: m, ids } = stack.now
   const atlas = useMapAtlas(m)
   const [hover, highlight] = useState('')
-  const [tool, switchTool] = useState<Tool>('select')
+  const [selectedTool, switchTool] = useState<Tool>('select')
+  const tool = m.type === 'worldMap' && coordinateGrid(m) && selectedTool === 'stamp' ? 'point' : selectedTool
   const [mode, view] = useState<Mode>('edit')
   const [additive, multi] = useState(false)
   const [kind, sequence] = useState('latin')
@@ -83,10 +85,12 @@ export function useMapStudio(initial: MapMark) {
   const scope =
     m.type === 'koreaMap'
       ? JSON.stringify([m.level, m.province, m.provinces, m.include])
-      : m.divisions
-        ? divisionKey(m.divisions)
-        : JSON.stringify(m.include ?? 'world')
-  const places = useMemo(() => mapPlaces(m), [scope])
+      : coordinateGrid(m)
+        ? 'coordinate-grid'
+        : m.divisions
+          ? divisionKey(m.divisions)
+          : JSON.stringify(m.include ?? 'world')
+  const places = useMemo(() => (scope === 'coordinate-grid' ? [] : mapPlaces(m)), [scope])
   const names = useMemo(() => new Map(places.map((p) => [p.id, p])), [places])
   const rows = useMemo(() => new Map(rowsOf(m).map((r) => [r.id, r])), [m])
   const paths = useMemo(

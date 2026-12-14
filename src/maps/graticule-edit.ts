@@ -1,3 +1,4 @@
+import {gridGuides, setGridGuides, coordinateGrid} from "./coordinate-grid.js";
 import {locationAt} from "./world-projection.js";
 import type {WorldMapMark, Graticule} from "./world-types.js";
 
@@ -12,7 +13,8 @@ export function shiftGraticule(
   shift: boolean,
   precise: boolean,
 ) {
-  const rows = m.graticules?.slice();
+  if (part === "graticule" && coordinateGrid(m)) return m;
+  const rows = gridGuides(m).slice();
   const g = rows?.[i];
   if (!rows || !g) return m;
   const dx = b.x - a.x,
@@ -36,7 +38,7 @@ export function shiftGraticule(
     if (degrees === g.degrees) return m;
     rows[i] = {...g, degrees};
   }
-  return {...m, graticules: rows};
+  return setGridGuides(m, rows);
 }
 export function presetGraticules(m: WorldMapMark, which: "tropics" | "ticks" | "lat" | "lon"): Graticule[] {
   const central = locationAt(m, m.width / 2, m.height / 2);

@@ -172,6 +172,7 @@ import {
 } from './model'
 import { Button } from './components/ui/button'
 import { regionKey, worldRows } from '../src/maps/division-index'
+import { coordinateGrid, configureGrid, switchGrid } from '../src/maps/coordinate-grid'
 import { MapLaunch, MapRegions } from './maps/MapRegions'
 import type { KoreaMapMark } from '../src/maps/korea-map'
 import { groundPoint } from '../src/maps/map-edit'
@@ -850,6 +851,7 @@ function Controls({
     )
   if (m.type === 'worldMap') {
     const map = m as WorldMapMark
+    const grid = coordinateGrid(map)
     const pins = map.pins ?? []
     const slider = (path: Path, label: string, bounds: [number, number, number], fallback?: number) => (
       <Field
@@ -882,9 +884,18 @@ function Controls({
     }
     return (
       <>
-        <>
-          <Section name="지도 투영">
-            <MapLaunch map={map} base={base} update={update} />
+        <Section name={grid ? '경위도 좌표망' : '지도 투영'}>
+          <MapLaunch map={map} base={base} update={update} />
+          <SelectControl label="배경" value={grid ? 'grid' : 'world'}
+            options={[{ value: 'world', label: '세계 지도' }, { value: 'grid', label: '경위도 좌표망' }]}
+            onChange={(v) => update([[base, switchGrid(map, v === 'grid')]])} />
+          {grid ? <>
+            <Numeric name="위선 간격 (°)" value={grid.latitude ?? 30} bounds={[5, 90, 5]}
+              change={(latitude, key) => update([[base, configureGrid(map, { latitude })]], key)} />
+            <Numeric name="경선 간격 (°)" value={grid.longitude ?? 60} bounds={[5, 180, 5]}
+              change={(longitude, key) => update([[base, configureGrid(map, { longitude })]], key)} />
+            {field(['fontSize'], 24)}
+          </> : <>
             <SelectControl
               label="도법"
               value={map.projection ?? 'miller'}
@@ -897,7 +908,9 @@ function Controls({
             {radial(map) && slider(['centerLatitude'], '중심 위도', [-90, 90, 0.1], cameraLat(map))}
             {slider(['equator'], radial(map) ? '중심 Y' : '적도 Y', [-map.height, map.height * 2, 0.1])}
             {slider(['stretchY'], '세로 배율', [0.5, 2, 0.001], 1)}
-          </Section>
+          </>}
+        </Section>
+        {!grid && <>
           <Section name="바탕 지도">
             {field(['waterFill'], '#e6e6e6')}
             {field(['landFill'], '#ffffff')}
@@ -907,10 +920,10 @@ function Controls({
             {map.projection !== 'conic' && !radial(map) && field(['equatorLabel'], false)}
             {field(['fontSize'], 24)}
           </Section>
-        </>
         <Section name={map.divisions?.scheme ? '권역별 색상' : map.divisions ? '주·도별 색상' : '국가별 색상'} open={!!worldRows(map).length}>
           <MapRegions map={map} base={base} update={update} launch={false} />
         </Section>
+        </>}
         {pins.length > 1 && (
           <Section name="이동 경로" open={!!map.routes?.length}>
             {map.routes?.map((route, i) => (

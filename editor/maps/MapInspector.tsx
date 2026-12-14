@@ -1,3 +1,4 @@
+import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { PinScalePanel } from './PinScalePanel'
 import { RegionLeaders, JoinLeaders } from './RegionLeaders'
 import { useRef, useState } from 'react'
@@ -394,6 +395,7 @@ function Labels({ s }: { s: Studio }) {
 }
 export function MapInspector({ s }: { s: Studio }) {
   const { m, ids } = s
+  const plane = m.type === 'worldMap' && !!coordinateGrid(m)
   return (
     <aside className="ms-right">
       <button className="ms-minor" aria-label="속성 패널 닫기" onClick={() => s.side('canvas')}>
@@ -460,15 +462,29 @@ export function MapInspector({ s }: { s: Studio }) {
           ) : (
             s.tool !== 'stamp' && (
               <section className="ms-section">
-                <h3>지역 표시</h3>
-                <p>
-                  지도를 누르거나 왼쪽에서 지명을 검색하세요. 여러 곳을 선택해 기호와 음영을 한 번에 넣을 수
-                  있습니다.
-                </p>
-                <button className="ms-primary" onClick={() => s.setTool('stamp')}>
-                  <ListOrdered />
-                  순서대로 기호 찍기
-                </button>
+                {plane ? (
+                  <>
+                    <h3>좌표로 지점 표시</h3>
+                    <p>
+                      좌표망을 눌러 지점을 찍으세요. 눈금 글자는 끌어서 옮기거나 두 번 클릭해 바꿀 수 있습니다.
+                    </p>
+                    <button className="ms-primary" onClick={() => s.setTool('point')}>
+                      지점 찍기 · P
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <h3>지역 표시</h3>
+                    <p>
+                      지도를 누르거나 왼쪽에서 지명을 검색하세요. 여러 곳을 선택해 기호와 음영을 한 번에 넣을 수
+                      있습니다.
+                    </p>
+                    <button className="ms-primary" onClick={() => s.setTool('stamp')}>
+                      <ListOrdered />
+                      순서대로 기호 찍기
+                    </button>
+                  </>
+                )}
                 {s.symbols.length > 0 && (
                   <button className="ms-field" onClick={() => s.arrange(true)}>
                     <WandSparkles />
@@ -480,8 +496,8 @@ export function MapInspector({ s }: { s: Studio }) {
           )}
           {!s.ids.length && !!m.pins?.length && <PinScalePanel s={s} />}
           <MapAppearance s={s} />
-          <MapClassesPanel s={s} />
-          {!!rowsOf(m).length && (
+          {!plane && <MapClassesPanel s={s} />}
+          {(plane ? !!m.pins?.length : !!rowsOf(m).length) && (
             <details className="ms-accordion">
               <summary>
                 <ChevronDown />

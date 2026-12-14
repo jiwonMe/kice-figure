@@ -285,3 +285,18 @@ test("the short path across the antimeridian is framed on the Pacific and retrie
   assert.ok(mapSearchQuery("Seoul → Tokyo").includes("세계지도"));
   assert.equal(mapSearchQuery("용수철과 A를 연결"), "용수철과 A를 연결");
 });
+
+test("blank geographic grids use angle intervals independently from site coordinates and ordinary map guides", () => {
+  const prompt = "지점 두 곳을 경위도 좌표망에 위선 15도 경선 45도 간격으로 표시";
+  const m = inserted(prompt) as WorldMapMark;
+  assert.equal(m.type, "worldMap");
+  assert.deepEqual(m.coordinateGrid, {latitude: 15, longitude: 45});
+  assert.equal(m.grid, undefined);
+  assert.equal(m.graticules, undefined);
+  assert(relatedPresets(prompt).includes("coordinateGrid"));
+  assert.match(mapSearchQuery(prompt), /위치점도/);
+  assert.match(mapGuidance(prompt, blank, {}, create)!.hint, /coordinateGrid/);
+  const withSite = inserted("경위도 좌표망에 위도 35도 경도 127도 지점") as WorldMapMark;
+  assert.deepEqual(withSite.coordinateGrid, {latitude: 30, longitude: 60});
+  assert(!(inserted("세계지도에 위경선과 적도 추가") as WorldMapMark).coordinateGrid);
+});

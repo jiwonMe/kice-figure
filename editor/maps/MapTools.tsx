@@ -1,3 +1,4 @@
+import { coordinateGrid } from '../../src/maps/coordinate-grid'
 import { showReadouts } from '../../src/maps/pin-readout'
 import { divisionCountries } from '../../src/maps/division-index'
 import { branches, setLeader, junctionAction } from './RegionLeaders'
@@ -43,22 +44,25 @@ const tools: [Tool, string, string, LucideIcon][] = [
   ['route', '경로 그리기', 'R', Route],
 ]
 export function Tools({ s }: { s: Studio }) {
+  const plane = s.m.type === 'worldMap' && !!coordinateGrid(s.m)
   const tool = s.space ? 'hand' : s.tool
   return (
     <div className="ms-tools" role="toolbar" aria-label="지도 도구">
-      {tools.map(([id, name, key, Icon]) => (
-        <button
-          key={id}
-          data-tool={id}
-          onClick={() => s.setTool(id)}
-          aria-pressed={tool === id}
-          aria-label={name}
-          title={name + ' · ' + key}
-        >
-          <Icon />
-          {id === 'stamp' && <span>{tool === 'stamp' ? s.next : '기호 찍기'}</span>}
-        </button>
-      ))}
+      {tools.map(([id, name, key, Icon]) =>
+        plane && id === 'stamp' ? null : (
+          <button
+            key={id}
+            data-tool={id}
+            onClick={() => s.setTool(id)}
+            aria-pressed={tool === id}
+            aria-label={name}
+            title={name + ' · ' + key}
+          >
+            <Icon />
+            {id === 'stamp' && <span>{tool === 'stamp' ? s.next : '기호 찍기'}</span>}
+          </button>
+        ),
+      )}
       <i />
       <button
         title="클릭으로 다중 선택"
