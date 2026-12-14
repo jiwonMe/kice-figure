@@ -76,6 +76,8 @@ test("moving bounds use local decimal labels while typed constants keep exact Te
   assert.equal(sectionText(m, "startLabel"), "$x=\\frac{\\pi}{4}$");
   assert.equal(sectionText(m, "endLabel"), "$x=\\sqrt{\\frac{\\pi}{2}}$");
   assert.equal(sectionText({...m, start: -Math.PI / 3}, "startLabel"), "$x=-\\frac{\\pi}{3}$");
+  assert.equal(sectionText({...m, start: 3 * Math.PI / 4}, "startLabel"), "$x=\\frac{3}{4}\\pi$");
+  assert.equal(sectionText({...m, end: 5 * Math.PI / 4}, "endLabel"), "$x=\\frac{5}{4}\\pi$");
   assert.equal(sectionText({...m, start: Math.PI / 4 + 1e-6}, "startLabel"), "x = 0.7854");
   assert.equal(sectionText({...m, endLabel: "$x=b$"}, "endLabel"), "$x=b$");
   const g = sectionGeometry(m);

@@ -1,0 +1,67 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1156,
+    "height": 671
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "sectionSolid",
+      "name": "정삼각형 단면 입체",
+      "section": "equilateral",
+      "x": 107.48,
+      "y": 459.74,
+      "xScale": 260.8281028,
+      "xAngle": 9.0795182,
+      "yScale": 142.6060658,
+      "yAngle": 41.5034129,
+      "zScale": 259,
+      "fontSize": 42,
+      "strokeWidth": 3.29,
+      "tone": 0.15,
+      "sliceTone": 0.18,
+      "start": 1,
+      "end": 2,
+      "expression": "sqrt(x+x*ln(x))",
+      "formulaLabel": "$y=\\sqrt{x+x\\ln x}$",
+      "slice": 0.439,
+      "curveMin": 0.36787944117144233,
+      "curveMax": 3.01,
+      "xMin": -0.395,
+      "xMax": 3.054,
+      "yMin": -0.95,
+      "yMax": 4.42,
+      "startBefore": 0.8,
+      "startAfter": 3.24,
+      "endBefore": 0.82,
+      "endAfter": 2.39,
+      "offsets": {
+        "formulaLabel": {
+          "dx": -218.4718807,
+          "dy": -6.5737673
+        },
+        "startLabel": {
+          "dx": 6.37,
+          "dy": -16.4000001
+        },
+        "endLabel": {
+          "dx": 7.9459999,
+          "dy": -18.4500001
+        },
+        "originLabel": {
+          "dx": 7.66,
+          "dy": 0.02
+        },
+        "xLabel": {
+          "dx": 1.59176,
+          "dy": -0.3226401
+        },
+        "yLabel": {
+          "dx": 1.3840001,
+          "dy": -1.2299998
+        }
+      }
+    }
+  ]
+}

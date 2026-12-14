@@ -1,0 +1,66 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1178,
+    "height": 748
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "sectionSolid",
+      "name": "정사각형 단면 입체",
+      "section": "square",
+      "x": 99.8,
+      "y": 410,
+      "xScale": 218.4296033,
+      "xAngle": 20.165528,
+      "yScale": 177.0128244,
+      "yAngle": 50.4555218,
+      "zScale": 170,
+      "fontSize": 42,
+      "strokeWidth": 3.29,
+      "tone": 0.15,
+      "sliceTone": 0.18,
+      "start": 1,
+      "end": 2.718281828459045,
+      "expression": "sqrt((x+1)/(x*(x+ln(x))))",
+      "slice": 0.488,
+      "xMin": -0.454,
+      "xMax": 3.437,
+      "yMin": -0.61,
+      "yMax": 2.7,
+      "curveMin": 0.689,
+      "curveMax": 3.406,
+      "startBefore": 0.5,
+      "startAfter": 1.32,
+      "endBefore": 0.62,
+      "endAfter": 2.11,
+      "offsets": {
+        "formulaLabel": {
+          "dx": -158.8295114,
+          "dy": -132.9728306
+        },
+        "startLabel": {
+          "dx": -8.52,
+          "dy": -2.45
+        },
+        "endLabel": {
+          "dx": 4.6874939,
+          "dy": -17.2166216
+        },
+        "originLabel": {
+          "dx": 4.34,
+          "dy": 2.76
+        },
+        "xLabel": {
+          "dx": -4.86248,
+          "dy": -5.6860999
+        },
+        "yLabel": {
+          "dx": 5.83,
+          "dy": -4.1299999
+        }
+      }
+    }
+  ]
+}

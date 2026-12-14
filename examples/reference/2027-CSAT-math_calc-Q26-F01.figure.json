@@ -1,0 +1,60 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1206,
+    "height": 868
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "sectionSolid",
+      "name": "정삼각형 단면 입체",
+      "section": "equilateral",
+      "x": 65.6,
+      "y": 748,
+      "xScale": 123.4196095,
+      "xAngle": 6.6067772,
+      "yScale": 59.7603623,
+      "yAngle": 41.6558331,
+      "zScale": 123.1,
+      "fontSize": 42,
+      "strokeWidth": 3.29,
+      "tone": 0.15,
+      "sliceTone": 0.18,
+      "start": 0,
+      "end": 2,
+      "expression": "sqrt((2*x+1)*exp(x)+sin(pi*x))",
+      "formulaLabel": "$y=\\sqrt{(2x+1)e^x+\\sin\\pi x}$",
+      "slice": 0.465,
+      "xMin": -0.49,
+      "xMax": 3.105,
+      "yMin": -1.16,
+      "yMax": 12.82,
+      "endBefore": 0.9,
+      "endAfter": 6.8,
+      "curveMax": 3.124,
+      "offsets": {
+        "formulaLabel": {
+          "dx": -153.394441,
+          "dy": 136.3128543
+        },
+        "endLabel": {
+          "dx": 6.3549999,
+          "dy": -15.048
+        },
+        "originLabel": {
+          "dx": 3.04,
+          "dy": -4.24
+        },
+        "xLabel": {
+          "dx": -11.1130001,
+          "dy": -2.471
+        },
+        "yLabel": {
+          "dx": 1.9069998,
+          "dy": -4.9695999
+        }
+      }
+    }
+  ]
+}

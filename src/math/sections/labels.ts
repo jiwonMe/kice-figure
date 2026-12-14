@@ -19,8 +19,13 @@ function exact(value: number) {
       const v = radicand ? n * n : n;
       const units = Math.round((v / Math.PI) * denominator);
       if (units <= 0 || units > 12 || !same(v, (Math.PI * units) / denominator)) continue;
-      const numerator = (units === 1 ? "" : units) + "\\pi";
-      const angle = denominator === 1 ? numerator : "\\frac{" + numerator + "}{" + denominator + "}";
+      // KICE prints a non-unit rational coefficient before π (e.g. 3/4 π).
+      const angle =
+        denominator === 1
+          ? (units === 1 ? "" : units) + "\\pi"
+          : units === 1
+            ? "\\frac{\\pi}{" + denominator + "}"
+            : "\\frac{" + units + "}{" + denominator + "}\\pi";
       return radicand ? "\\sqrt{" + angle + "}" : angle;
     }
   }

@@ -1,0 +1,66 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1076,
+    "height": 796
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "sectionSolid",
+      "name": "반원 단면 입체",
+      "section": "semicircle",
+      "x": 82.9,
+      "y": 568.96,
+      "xScale": 284.4390219,
+      "xAngle": 6.2285233,
+      "yScale": 134.2948789,
+      "yAngle": 49.5995426,
+      "zScale": 278.9,
+      "fontSize": 42,
+      "strokeWidth": 3.29,
+      "tone": 0.15,
+      "sliceTone": 0.18,
+      "start": 0.7236012545582676,
+      "end": 1.2533141373155001,
+      "expression": "2*x*sqrt(x*sin(x^2))",
+      "curveMin": 0,
+      "curveMax": 1.7724538509055159,
+      "slice": 0.448,
+      "xMin": -0.266,
+      "xMax": 2.817,
+      "yMin": -0.89,
+      "yMax": 5.21,
+      "startBefore": 0.48,
+      "startAfter": 4.12,
+      "endBefore": 0.45,
+      "endAfter": 2.25,
+      "offsets": {
+        "formulaLabel": {
+          "dx": -118.8394754,
+          "dy": -144.6769637
+        },
+        "startLabel": {
+          "dx": -41.952698,
+          "dy": 14.7200653
+        },
+        "endLabel": {
+          "dx": -17.352698,
+          "dy": 18.4412257
+        },
+        "originLabel": {
+          "dx": 6.24,
+          "dy": 0.8
+        },
+        "xLabel": {
+          "dx": -6.7749199,
+          "dy": 1.2273798
+        },
+        "yLabel": {
+          "dx": -4.9584003,
+          "dy": 5.1866997
+        }
+      }
+    }
+  ]
+}
