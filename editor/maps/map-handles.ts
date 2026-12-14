@@ -1,3 +1,4 @@
+import { graticuleLayout, degreeText } from '../../src/maps/graticule-layout'
 import { pinLegendLayout } from '../../src/maps/pin-legend'
 import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
 import { hubCaption, bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
@@ -62,7 +63,7 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
         { x: at.x + dx, y: at.y + dy },
         [id],
         shift,
-        alt || (part === 'km' && precise),
+        alt || ((part === 'km' || part === 'graticule') && precise),
       )
       return next === m ? [] : [[base, next]]
     }
@@ -76,6 +77,30 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       visual: { kind: 'mapGrip', part, width: 0, height: 0, angle: 0, dx: 0, dy: 0, tip, value, ...detail },
     })
   }
+  if (m.type === 'worldMap')
+    for (const { i, g, grip: at, label, text } of graticuleLayout(m)) {
+      const lat = g.axis === 'lat'
+      grip(
+        'graticule',
+        String(i),
+        at,
+        degreeText(g) + (lat ? ' 위선 위치' : ' 경선 위치'),
+        '이동 1° · Shift 5° · Ctrl/⌘ 0.01°',
+        degreeText(g),
+        { angle: lat ? 0 : 90 },
+        lat ? 'ns-resize' : 'ew-resize',
+      )
+      if (text)
+        grip(
+          'graticuleLabel',
+          String(i),
+          label,
+          text + ' 위경선 기호',
+          '기호 이동 · Shift 방향 고정 · 두 번 클릭해 이름 수정',
+          degreeText(g),
+          { width: label.w, height: label.h },
+        )
+    }
   const scaleKey = pinLegendLayout(m)
   if (scaleKey)
     grip('pinLegend', '', center(scaleKey), '지점 범례', '범례 이동 · Shift 방향 고정', location(scaleKey), {

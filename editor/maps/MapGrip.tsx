@@ -8,6 +8,14 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
     h = s.height * z,
     turn = 'rotate(' + s.angle + ')'
   switch (s.part) {
+    case 'graticule':
+      return (
+        <g transform={turn}>
+          <circle className="handle-target" r={11} />
+          <path className="part-line" d="M-8 0H8 M-3 -4L0 -7L3 -4 M-3 4L0 7L3 4" />
+        </g>
+      )
+    case 'graticuleLabel':
     case 'hubLabel':
     case 'label':
     case 'scale':
@@ -36,7 +44,7 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
             />
           )}
           <rect {...box} className="part-detail part-outline" rx={1} />
-          {s.part === 'label' || s.part === 'hubLabel' ? (
+          {s.part === 'label' || s.part === 'graticuleLabel' || s.part === 'hubLabel' ? (
             <line x1={-w / 2} x2={w / 2} y1={h / 2} y2={h / 2} className="part-guide" />
           ) : (
             <path

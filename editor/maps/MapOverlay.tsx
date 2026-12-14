@@ -3,7 +3,9 @@ import { pinCircle } from '../../src/maps/pin-scale'
 import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
 import { hubCaption, bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
 import { LeaderGrip, LeaderTip } from './RegionLeaders'
-import { memo, useEffect, useRef, useState } from 'react'
+import { memo } from 'react'
+import { MapTextInput } from './MapTextInput'
+import { GraticuleOverlay } from './GraticuleOverlay'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
 import { ConnectionGrip } from '../diagrams/CardGrip'
 import { mapCardLayout } from '../../src/maps/coordinate-label'
@@ -325,6 +327,7 @@ export function MapFurniture({ m, u }: { m: MapMark; u: number }) {
   const x = m.type === 'koreaMap' && m.scaleBar ? m.scaleBar.x + m.scaleBar.km * koreaLayout(m).scale : undefined
   return (
     <g className="ms-furniture">
+      {m.type === 'worldMap' && <GraticuleOverlay m={m} u={u} />}
       {m.type === 'koreaMap' &&
         m.insets?.map((q) => (
           <g key={q.area} className="ms-inset">
@@ -411,65 +414,31 @@ export function InlineLabel({
   const disc = badge ? box?.badge : undefined
   const textCenter = box && !box.onlyFooter ? -box.footerHeight / 2 : 0
   const original = common?.label ?? (badge ? card?.badge : item.row.label) ?? ''
-  const [text, draft] = useState(original)
-  const input = useRef<HTMLTextAreaElement>(null)
-  const done = useRef(false)
-  useEffect(() => {
-    input.current?.focus()
-    input.current?.select()
-  }, [])
-  function finish(accept: boolean) {
-    if (done.current) return
-    done.current = true
-    const label = text
-    if (accept && common && item.row.leaderHub && label !== original) {
-      const leaderHub = { ...item.row.leaderHub, label: label || undefined }
-      s.change(
-        changeLabels(s.m, [item.id], () => ({ leaderHub })),
-        s.ids,
-      )
-    } else if (!common && accept && (label !== original || (label && bareLeader(item.row))))
-      s.change(
-        changeLabels(s.m, [item.id], () =>
-          badge && card ? { card: { ...card, badge: label || undefined } } : { label },
-        ),
-        [item.id],
-      )
-    s.edit('')
-  }
-  const w = Math.max(
-    64,
-    Math.min(
-      (Math.max(...text.split('\n').map((v) => v.length)) + 1.5) * item.size * z,
-      Math.max(100, s.m.width * z),
-    ),
-  )
   return (
-    <textarea
-      aria-label={common ? '공통 기호 편집' : badge ? '지도 카드 번호 편집' : '지도 기호 편집'}
-      className="ms-label-editor"
-      ref={input}
-      value={text}
-      rows={Math.max(1, text.split('\n').length)}
-      style={{
-        left: (common?.x ?? item.x + item.dx + (disc?.x ?? 0)) * z,
-        top: (common?.y ?? item.y + item.dy + (disc?.y ?? textCenter)) * z,
-        width: w,
-        fontSize: Math.max(13, item.size * z),
-        lineHeight: 1.12,
-      }}
-      onChange={(e) => draft(e.currentTarget.value)}
-      onBlur={() => finish(true)}
-      onKeyDown={(e) => {
-        e.stopPropagation()
-        if (e.nativeEvent.isComposing) return
-        if (e.key === 'Escape') {
-          e.preventDefault()
-          finish(false)
-        } else if (e.key === 'Enter' && (!e.shiftKey || badge)) {
-          e.preventDefault()
-          finish(true)
-        }
+    <MapTextInput
+      original={original}
+      title={common ? '공통 기호 편집' : badge ? '지도 카드 번호 편집' : '지도 기호 편집'}
+      x={common?.x ?? item.x + item.dx + (disc?.x ?? 0)}
+      y={common?.y ?? item.y + item.dy + (disc?.y ?? textCenter)}
+      z={z}
+      size={item.size}
+      single={badge}
+      limit={s.m.width}
+      finishEdit={(label, accept) => {
+        if (accept && common && item.row.leaderHub && label !== original) {
+          const leaderHub = { ...item.row.leaderHub, label: label || undefined }
+          s.change(
+            changeLabels(s.m, [item.id], () => ({ leaderHub })),
+            s.ids,
+          )
+        } else if (!common && accept && (label !== original || (label && bareLeader(item.row))))
+          s.change(
+            changeLabels(s.m, [item.id], () =>
+              badge && card ? { card: { ...card, badge: label || undefined } } : { label },
+            ),
+            [item.id],
+          )
+        s.edit('')
       }}
     />
   )

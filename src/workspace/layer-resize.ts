@@ -15,7 +15,7 @@ const common = lengths(
   "x y x2 y2 dx dy width height corner radius fontSize mathSize emptyLineHeight leading circle haloWidth strokeWidth headLength headWidth headSize bend gap",
 );
 const guides = "baseline extension lead";
-const dashes = lengths("dash guideDash breakDash ropeDash gridDash");
+const dashes = lengths("dash guideDash breakDash ropeDash gridDash zeroDash");
 const units: Record<string, [number, number | undefined, Set<string>]> = {
   examDialogue: [18,1,lengths("turnGap indent paddingX paddingY blankWidth blankGap")],
   examPaper: [20,1,lengths("pitch margin offset size ringInset")],

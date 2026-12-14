@@ -905,6 +905,50 @@ export default {
     assert.equal((await last()).entries[0].symbol, "star");
     await shot("map-key-auto");
   },
+  async graticule({page, shot, get, wait, drag, h}) {
+    await startMap(page, "세계 지도");
+    const host = studio(page);
+    await host.locator("summary").filter({hasText: "위경선·도곽 눈금"}).click();
+    await choose(page, "적도·회귀선");
+    await choose(page, "적도·회귀선");
+    assert.equal(await input(page, "편집할 위경선").locator("option").count(), 3);
+    const text = host.locator('[data-ms="graticuleLabel"][data-key="0"]');
+    await text.dblclick();
+    const edit = input(page, "위경선 기호 편집");
+    await edit.fill("북쪽 위선");
+    await edit.press("Enter");
+    await drag(text, 28, -22);
+    await choose(page, "경선 추가");
+    await input(page, "양 끝 눈금").check();
+    await input(page, "도곽 바깥").check();
+    await wait();
+    await shot("map-graticules");
+    await page.keyboard.down("Shift");
+    await drag(host.locator('[data-ms="graticule"][data-key="2"]'), 0, 30);
+    await page.keyboard.up("Shift");
+    await result(page);
+    const before = await get();
+    assert.equal(before.graticules.length, 4);
+    const [n, e, s, l] = before.graticules;
+    assert.ok(n.label === "북쪽 위선" && n.dx > 0 && n.dy < 0);
+    assert.equal(e.degrees, 0);
+    assert.ok(s.degrees < -23.5 && s.degrees % 5 === 0);
+    assert.ok(l.axis === "lon" && l.twin && l.outside);
+    await drag(h("23.5°N 위선 위치"), 0, -19);
+    assert.ok((await get()).graticules[0].degrees > 23.5);
+    await h("북쪽 위선 위경선 기호").dblclick();
+    const direct = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    await direct.fill("(가)");
+    await direct.press("Control+Enter");
+    await wait();
+    assert.equal((await get()).graticules[0].label, "(가)");
+    await h("0° 위경선 기호").dblclick();
+    await direct.fill("적도");
+    await direct.press("Control+Enter");
+    await wait();
+    assert.equal((await get()).graticules[1].label, "적도");
+    await shot("map-graticules-on-paper");
+  },
   async mapWater({page, get, shot, wait}) {
     await startMap(page, "세계 지도");
     await input(page, "세계 지도 범위").selectOption({label: "동아시아"});

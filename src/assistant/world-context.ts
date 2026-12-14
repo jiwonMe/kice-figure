@@ -1,3 +1,4 @@
+import {guideRequest, namedGraticules} from "./graticules.js";
 import {atCity, cityMentions, type City} from "../maps/world-cities.js";
 import {waterMentions, waterTitle} from "../maps/water-choices.js";
 import {fitWorld, framePins, formatSequence, changeProjection} from "../maps/map-edit.js";
@@ -19,6 +20,14 @@ export function worldTerms(m: WorldMapMark) {
   if (m.pins?.some((p) => p.area)) words.add("범위 영역");
   if (m.pins?.some((p) => p.area?.edge === "soft")) words.add("음영 부드러운");
   if (m.grid) words.add("위경선 경위망 위도 경도");
+  if (m.graticules?.length) {
+    words.add("위경선 도곽 눈금 위도 경도");
+    for (const g of m.graticules) {
+      if (g.axis === "lat" && g.degrees === 0) words.add("적도");
+      if (g.axis === "lat" && Math.abs(g.degrees) === 23.5) words.add(g.degrees > 0 ? "북회귀선" : "남회귀선");
+      if (g.axis === "lon" && g.degrees === 0) words.add("본초자오선");
+    }
+  }
   if (m.centerLatitude === 90) words.add("북극 중심");
   if (m.centerLatitude === -90) words.add("남극 중심");
   if (m.rivers) words.add("하천 수계");
@@ -30,7 +39,8 @@ export function worldTerms(m: WorldMapMark) {
   }
   return [...words].join(" ");
 }
-const trip = /(?:항로|항공로|여행|경유|이동경로|이동로|지나|거쳐|거치는|대권(?!역)|최단항로|노선|경로|이어[주줘]|연결|→|->)/;
+const trip =
+  /(?:항로|항공로|여행|경유|이동경로|이동로|지나|거쳐|거치는|대권(?!역)|최단항로|노선|경로|이어[주줘]|연결|→|->)/;
 export function worldIntent(text: string) {
   const compact = text.replace(/\s/g, "");
   const journey = trip.test(compact);
@@ -84,6 +94,24 @@ export function worldContext(
   const query = text.toLowerCase().replace(/\s/g, "");
   const notes: string[] = [];
   const set: Partial<WorldMapMark> = {};
+  const named = guideRequest.test(query);
+  if (named || (/위경선|경위선|위경망|경위망/.test(query) && current?.m.graticules?.length)) {
+    notes.push(
+      '일부 기준선과 눈금은 worldMap.graticules 배열을 쓴다. {"axis":"lat","degrees":-30,"mode":"ticks","edge":"end","twin":true,"outside":true}는 남위 30° 양 끝 눈금, 오른쪽 바깥에 자동 기호. 경선은 axis:"lon", 서경은 음수. mode:"line"은 선, "both"는 선과 눈금이다. label을 생략하면 좌표를 표시하며 빈 문자열은 숨긴다. 등간격 위경망은 grid를 쓴다.',
+    );
+    if (current)
+      notes.push(
+        current.path +
+          "/graticules " +
+          (current.m.graticules
+            ? JSON.stringify(current.m.graticules.slice(0, 24).map((g, i) => [i, g.axis, g.degrees, g.label]))
+            : "없음"),
+      );
+    else {
+      const guides = namedGraticules(query);
+      if (guides.length) set.graticules = guides;
+    }
+  }
   const pinsWanted = route || /경유|항로|경로|도시|연결|지점|기호|표시|좌표|찍어/.test(query);
   const cities = order(intent.cities, hits, text);
   const unique =
@@ -176,7 +204,11 @@ export function worldContext(
     if (routes) set.routes = routes;
     m = map;
   }
-  if (/위경선|경위망|경위선|위선|경선/.test(query) && !/위경선없이|위경선제거/.test(query)) {
+  if (
+    (!named || /간격|격자/.test(query)) &&
+    /위경선|경위망|경위선|위선|경선/.test(query) &&
+    !/위경선없이|위경선제거/.test(query)
+  ) {
     const match = query.match(/(\d{1,3})(?:도|°)간격/);
     const interval = match ? Math.max(1, Math.min(180, Number(match[1]))) : 30;
     set.grid = {

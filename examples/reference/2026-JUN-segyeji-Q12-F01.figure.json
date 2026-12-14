@@ -1,0 +1,212 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 733, "height": 608},
+  "description": "2026-JUN-segyeji-Q12-F01 · 태평양 연안의 세 지점과 서울의 기후 차이 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 그래프 수치는 원본의 높이와 축 눈금을 기준으로 읽은 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "comboChart",
+      "name": "서울과의 월평균 기온 차이",
+      "x": 40.11,
+      "y": 230.34,
+      "width": 307.12,
+      "height": 167.85,
+      "fontSize": 18.6,
+      "strokeWidth": 0.97,
+      "categories": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+      "series": [
+        {
+          "name": "(가)",
+          "kind": "line",
+          "values": [30.2, 27.4, 22.4, 16, 9, 2.7, -0.4, -0.6, 5.8, 14.1, 21.9, 28.65],
+          "stroke": "#000000",
+          "strokeWidth": 1.86,
+          "marker": "diamond",
+          "fill": "#b7b7b7",
+          "radius": 4.1,
+          "labelAt": 11,
+          "label": {"text": "(가)", "dx": 39.0, "dy": -0.34, "leader": true, "fontSize": 22.45, "haloWidth": 2.2}
+        },
+        {
+          "name": "(나)",
+          "kind": "line",
+          "values": [19, 16.3, 9.2, -1.1, -9.4, -16.5, -19.9, -19.2, -12.3, -3.8, 6, 15.3],
+          "stroke": "#000000",
+          "strokeWidth": 1.76,
+          "marker": "circle",
+          "fill": "#ffffff",
+          "radius": 3.22,
+          "labelAt": 11,
+          "label": {"text": "(나)", "dx": 39.0, "dy": -2.14, "leader": true, "fontSize": 22.45, "haloWidth": 2.2},
+          "dash": [4.8, 2.8]
+        },
+        {
+          "name": "(다)",
+          "kind": "line",
+          "values": [12.7, 11.2, 7.1, 1, -2.72, -5.8, -7.7, -7.9, -3.76, 1.67, 5.6, 10.83],
+          "stroke": "#5a5a5a",
+          "strokeWidth": 1.86,
+          "marker": "square",
+          "fill": "#000000",
+          "radius": 2.89,
+          "labelAt": 11,
+          "label": {"text": "(다)", "dx": 39.0, "dy": 19.5, "leader": true, "fontSize": 22.45, "haloWidth": 2.2}
+        }
+      ],
+      "left": {
+        "max": 40,
+        "step": 10,
+        "labelGap": 5,
+        "min": -30,
+        "tickLength": 5.8,
+        "title": {"text": "(℃)", "dx": 4.52, "dy": 8.2, "fontSize": 16.3}
+      },
+      "categoryTicks": "center",
+      "categoryGap": 2.76,
+      "categorySize": 20.1,
+      "categoryTitle": {"text": "(월)", "dx": -5.5, "dy": 1.55, "fontSize": 15.77},
+      "zeroLine": "left",
+      "zeroDash": [3.55, 2.43],
+      "title": {"text": "〈서울과의 월평균 기온 차이〉", "dx": 4.8, "dy": -14.82, "fontSize": 18.86}
+    },
+    {
+      "type": "comboChart",
+      "name": "서울과의 두 달 강수량 차이",
+      "x": 442.93,
+      "y": 230.31,
+      "width": 280.54,
+      "height": 167.84,
+      "fontSize": 18.15,
+      "strokeWidth": 1,
+      "categories": ["(가)", "(나)", "(다)"],
+      "series": [
+        {"name": "1월", "kind": "bar", "values": [450, 27, 85], "fill": "#808080", "strokeWidth": 0.8},
+        {"name": "7월", "kind": "bar", "values": [-415, -351, -415], "fill": "#e5e5e5", "strokeWidth": 0.8}
+      ],
+      "left": {
+        "max": 500,
+        "step": 100,
+        "labelGap": 3.76,
+        "min": -500,
+        "tickLength": 7.1,
+        "title": {"text": "(mm)", "dx": -0.67, "dy": 7.7, "fontSize": 16.45}
+      },
+      "inset": 0.578,
+      "barWidth": 23.18,
+      "barGap": 6,
+      "categoryGap": 4.21,
+      "categorySize": 21.94,
+      "zeroLine": "center",
+      "zeroDash": [3.55, 2.43],
+      "title": {"text": "〈서울과의 1월·7월 강수량 차이〉", "dx": -20.59, "dy": -15.62, "fontSize": 18.73},
+      "legend": {
+        "x": 215.39,
+        "y": -167.84,
+        "padding": 5.98,
+        "strokeWidth": 0.95,
+        "fontSize": 16.75,
+        "width": 65.15,
+        "swatchWidth": 20.64,
+        "swatchHeight": 12.96,
+        "rowHeight": 20.52,
+        "gap": 4.62,
+        "columns": 1
+      }
+    },
+    {
+      "type": "text",
+      "name": "* 기온 차이=해당 지역 월평균 기온 − 서",
+      "encode": {
+        "update": {
+          "x": {"value": 222.45},
+          "y": {"value": 274.99},
+          "text": {"value": "* 기온 차이=해당 지역 월평균 기온 − 서울 월평균 기온"},
+          "fontSize": {"value": 16.93},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "** 강수량 차이=해당 지역 월 강수량 − ",
+      "encode": {
+        "update": {
+          "x": {"value": 208.76},
+          "y": {"value": 298.09},
+          "text": {"value": "** 강수량 차이=해당 지역 월 강수량 − 서울 월 강수량"},
+          "fontSize": {"value": 16.93},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "태평양 연안 세 지점과 위도",
+      "x": 94.33,
+      "y": 337.42,
+      "width": 493.15,
+      "height": 260.7,
+      "projection": "miller",
+      "centralMeridian": -165.39885,
+      "scale": 2.37119,
+      "equator": 129.5223,
+      "stretchY": 0.997125,
+      "fontSize": 22.5,
+      "strokeWidth": 0.93,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.85, "lon": 131.95961, "lat": -12.11321},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.85, "lon": -122.29181, "lat": 37.65565},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 4.85, "lon": 172.03232, "lat": -44.1577}
+      ],
+      "borders": false,
+      "detail": 0.58,
+      "islandMinArea": 3.21,
+      "equatorLabel": false,
+      "graticules": [
+        {
+          "axis": "lat",
+          "degrees": 30,
+          "mode": "ticks",
+          "edge": "end",
+          "fontSize": 21.93,
+          "tickLength": 9.89,
+          "strokeWidth": 0.81,
+          "outside": true,
+          "twin": true,
+          "dx": 1.37
+        },
+        {
+          "axis": "lat",
+          "degrees": 0,
+          "mode": "ticks",
+          "edge": "end",
+          "fontSize": 21.93,
+          "tickLength": 9.89,
+          "strokeWidth": 0.81,
+          "outside": true,
+          "twin": true,
+          "dx": 1.37
+        },
+        {
+          "axis": "lat",
+          "degrees": -30,
+          "mode": "ticks",
+          "edge": "end",
+          "fontSize": 21.93,
+          "tickLength": 9.89,
+          "strokeWidth": 0.81,
+          "outside": true,
+          "twin": true,
+          "dx": 1.37
+        }
+      ]
+    }
+  ]
+}

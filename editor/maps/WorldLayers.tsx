@@ -1,3 +1,4 @@
+import { GraticuleControls } from './GraticuleControls'
 import { WaterChooser } from './WaterChooser'
 import { cameraLat, radial } from '../../src/maps/world-projection'
 import type { WorldMapMark, MapWater, MapGrid } from '../../src/maps/world-types'
@@ -159,6 +160,7 @@ export function WorldLayers({ s, m }: { s: Studio; m: WorldMapMark }) {
           <small>간격을 0°로 두면 해당 방향만 숨깁니다.</small>
         </>
       )}
+      <GraticuleControls m={m} s={s} />
       <div className="ms-duo">
         <Toggle
           checked={!!m.rivers}

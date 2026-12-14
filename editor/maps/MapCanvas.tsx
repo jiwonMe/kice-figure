@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useLayoutEffect, useState, type PointerEvent, type MouseEvent } from 'react'
 import { ContextMenu } from 'radix-ui'
 import { koreaMap } from '../../src/maps/korea-map'
+import { InlineGraticule } from './GraticuleOverlay'
 import { InlineCoordinate } from './CoordinateControls'
 import { coordinateLineAt } from '../../src/maps/coordinate-cards'
 import { junctionOwner } from '../../src/maps/map-junction'
@@ -199,7 +200,11 @@ export function MapCanvas({ s }: { s: Studio }) {
       drag(true)
       s.highlight('')
     }
-    next.current = { p, shift: e.shiftKey, alt: e.altKey }
+    next.current = {
+      p,
+      shift: e.shiftKey,
+      alt: e.altKey || (g.target.part === 'graticule' && (e.ctrlKey || e.metaKey)),
+    }
     if (!frame.current)
       frame.current = requestAnimationFrame(() => {
         frame.current = 0
@@ -214,7 +219,15 @@ export function MapCanvas({ s }: { s: Studio }) {
     const { part, id } = g.target
     cancel()
     if (g.moved && g.action === 'move') {
-      const map = dragMap(g.start, g.target, at, p, g.ids, e.shiftKey, e.altKey)
+      const map = dragMap(
+        g.start,
+        g.target,
+        at,
+        p,
+        g.ids,
+        e.shiftKey,
+        e.altKey || (part === 'graticule' && (e.ctrlKey || e.metaKey)),
+      )
       const selected =
         (part === 'leaderJoint' || part === 'hubLabel') && s.byId.get(id)?.row.leaderHub
           ? linkedLabels(map, [id])
@@ -310,7 +323,10 @@ export function MapCanvas({ s }: { s: Studio }) {
                 aria-label="지도 캔버스"
                 tabIndex={0}
                 style={{
-                  overflow: m.type === 'koreaMap' || s.items.some((q) => q.row.card) ? 'visible' : 'hidden',
+                  overflow:
+                    m.type === 'koreaMap' || m.graticules?.length || s.items.some((q) => q.row.card)
+                      ? 'visible'
+                      : 'hidden',
                 }}
                 viewBox={'0 0 ' + m.width + ' ' + m.height}
                 onPointerDown={down}
@@ -325,6 +341,10 @@ export function MapCanvas({ s }: { s: Studio }) {
                 onDoubleClick={(e) => {
                   if (print || tool !== 'select') return
                   const { id, part } = hit(e.target)
+                  if (part === 'graticuleLabel' || part === 'graticule') {
+                    s.edit('graticule:' + id)
+                    return
+                  }
                   if (part === 'leaderJoint' || part === 'hubLabel') {
                     const owner = junctionOwner(s.byId, id)
                     if (owner) {
@@ -390,6 +410,9 @@ export function MapCanvas({ s }: { s: Studio }) {
                   />
                 )}
               </svg>
+              {s.editId.startsWith('graticule:') && m.type === 'worldMap' && (
+                <InlineGraticule key={s.editId} s={s} m={m} i={Number(s.editId.slice(10))} z={zf} />
+              )}
               {edit &&
                 (axis ? (
                   <InlineCoordinate key={s.editId} item={edit} axis={axis} z={zf} s={s} />

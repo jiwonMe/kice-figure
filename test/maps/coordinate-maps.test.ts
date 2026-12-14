@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { graticuleLayout } from "../../src/maps/graticule-layout.js";
 import { pinProjector } from "../../src/maps/pin-coordinates.js";
 import { removeMapPin } from "../../src/workspace/sheet.js";
 import type { FigureMark, FigureSpec } from "../../src/types.js";
@@ -27,7 +28,10 @@ test("map references use geographic marks, never traced paths or embedded images
       const regions = map.type === "koreaMap"
         ? map.regions?.length
         : map.countries?.length || map.divisions?.regions?.length;
-      assert.ok(map.pins?.length || regions, name);
+      const guides = map.type === "worldMap" ? graticuleLayout(map) : [];
+      // A coastal identification question uses a parallel and a meridian as its only locators.
+      const crossing = guides.some(q => q.g.axis === "lat") && guides.some(q => q.g.axis === "lon");
+      assert.ok(map.pins?.length || regions || crossing, name);
       const project = pinProjector(map);
       for (const point of map.pins ?? []) {
         const [x, y] = project([point.lon, point.lat])!;

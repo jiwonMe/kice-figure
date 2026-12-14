@@ -56,6 +56,7 @@ export interface ComboChartMark extends DiagramPoint {
   grid?: "left" | "right";
   /** Draw a solid zero reference. "center" keeps unbroken scales symmetric around 0. */
   zeroLine?: ComboSide | "center";
+  zeroDash?: number[];
   gridEvery?: number;
   gridDash?: number[];
   gridWidth?: number;

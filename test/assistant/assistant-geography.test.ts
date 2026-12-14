@@ -34,6 +34,21 @@ function inserted(task: string) {
   const step = lines.find((l) => l.startsWith(geography.type + " → "))!;
   return applyResult(blank, parseResult(step.split(" → ")[1]), {}, new Map(), create).doc.marks![0];
 }
+test("named map guides and perimeter ticks use valid native parameters instead of a global grid", () => {
+  const m = inserted("세계지도에 적도와 남북 회귀선 넣어 줘") as WorldMapMark;
+  assert.deepEqual(
+    m.graticules?.map((g) => g.degrees),
+    [23.5, 0, -23.5],
+  );
+  assert(!m.grid);
+  const t = inserted("세계 지도에 남위 30° 눈금만 도곽 양쪽 바깥에 표시") as WorldMapMark;
+  assert.deepEqual(t.graticules, [{axis: "lat", degrees: -30, mode: "ticks", twin: true, outside: true, edge: "end"}]);
+  assert.match(mapGuidance("본초 자오선을 그려줘", blank, {}, create)!.hint, /graticules/);
+  assert(!mapGuidance("기온 그래프에서 추세선을 계산", blank, {}, create));
+  assert(!mapGuidance("산점도에 회귀선을 그려줘", blank, {}, create));
+  const pin = mapGuidance("세계지도에 북위 32도 동경 134도 지점과 좌표 카드", blank, {}, create)!;
+  assert(!pin.set?.graticules);
+});
 test("peninsular climate requests choose the Korean projection and country comparisons stay global", () => {
   const m = inserted("한반도 백지도에 군사분계선은 점선, 주변국 해안선도 표시") as KoreaMapMark;
   assert.equal(m.type, "koreaMap");

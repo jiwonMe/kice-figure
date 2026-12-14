@@ -71,6 +71,13 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     if (m.detail != null) m.detail = Math.min(5, px(m.detail));
     if (m.islandMinArea != null) m.islandMinArea = px(m.islandMinArea) * factor;
     if (m.offsetX != null) m.offsetX = px(m.offsetX);
+    for (const line of m.graticules ?? []) {
+      line.fontSize = px(line.fontSize ?? (source.fontSize ?? 24) * 0.75);
+      line.strokeWidth = px(line.strokeWidth ?? 0.85);
+      for (const key of ["tickLength", "haloWidth", "dx", "dy"] as const)
+        if (line[key] != null) line[key] = px(line[key]);
+      if (line.dash) line.dash = line.dash.map(px);
+    }
     if (m.grid?.labels) m.grid.fontSize = px(m.grid.fontSize ?? Math.min((source.fontSize ?? 24) * 0.69, 15));
     else if (m.grid?.fontSize != null) m.grid.fontSize = px(m.grid.fontSize);
     if (m.divisions) {

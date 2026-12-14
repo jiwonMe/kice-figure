@@ -1,3 +1,4 @@
+import {graticuleLayout} from "./graticule-layout.js";
 import {mapCardLayout} from "./coordinate-label.js";
 import {mapRound} from "./map-edit.js";
 import {changeLabels, labelBox, type LabelChange, type MapItem} from "./map-labels.js";
@@ -68,5 +69,11 @@ export function cardViewport(m: MapObject, items: MapItem[]) {
     w = Math.max(w, m.width - 2 * b.x, 2 * (b.x + b.width) - m.width);
     h = Math.max(h, m.height - 2 * b.y, 2 * (b.y + b.height) - m.height);
   }
+  if (m.type === "worldMap")
+    for (const {text, label} of graticuleLayout(m)) {
+      if (!text) continue;
+      w = Math.max(w, 2 * Math.abs(label.x - m.width / 2) + label.w);
+      h = Math.max(h, 2 * Math.abs(label.y - m.height / 2) + label.h);
+    }
   return {w, h};
 }

@@ -353,6 +353,13 @@ export function ComboControls(props: ScienceProps<Chart>) {
             v === 'off' ? clear(['zeroLine']) : v === 'center' ? change(centerCombo(m)) : set(['zeroLine'], v)
           }
         />
+        {m.zeroLine && (
+          <Toggle
+            label="0 기준선 점선"
+            checked={!!m.zeroDash?.length}
+            onChange={(v) => (v ? set(['zeroDash'], [4 * sw, 2 * sw]) : clear(['zeroDash']))}
+          />
+        )}
         {optional(['grid'], '격자 기준', m.right ? axisNames : { left: '왼쪽 축' })}
         {m.grid && (
           <>

@@ -54,6 +54,25 @@ export interface MapRoute extends MapLineStyle {
   arrow?: "start" | "end" | "both";
   headSize?: number;
 }
+/** One named parallel or meridian, attached to a geographic coordinate. */
+export interface Graticule extends MapLineStyle {
+  axis: "lat" | "lon";
+  degrees: number;
+  mode?: "line" | "ticks" | "both";
+  /** Start is left for a parallel, top for a meridian. */
+  edge?: "start" | "end";
+  twin?: boolean;
+  tickLength?: number;
+  /** Empty hides the label. Omitted follows the coordinate. */
+  label?: string;
+  fontSize?: number;
+  haloWidth?: number;
+  outside?: boolean;
+  /** Fraction of the longest visible segment, measured from the left or top. */
+  along?: number;
+  dx?: number;
+  dy?: number;
+}
 export interface MapGrid extends MapLineStyle {
   /** Intervals in degrees. Zero hides the respective family. */
   longitude?: number;
@@ -132,6 +151,7 @@ export interface WorldMapMark {
   offsetX?: number;
   clipAngle?: number;
   grid?: MapGrid;
+  graticules?: Graticule[];
   rivers?: MapWater;
   lakes?: MapWater;
   frame?: boolean;

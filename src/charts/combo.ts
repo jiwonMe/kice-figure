@@ -24,7 +24,7 @@ export function comboChart(m: Chart) {
   }
   const marker = (x: number, y: number, style: Style, s: ComboSeries) =>
     seriesMarker(p, x, y, style, s.kind === "point" ? (s.strokeWidth ?? 0) : undefined);
-  if (l.zeroY !== undefined) p.line(0, l.zeroY, w, l.zeroY, sw * 0.92);
+  if (l.zeroY !== undefined) p.line(0, l.zeroY, w, l.zeroY, sw * 0.92, undefined, m.zeroDash);
   if (m.grid) {
     const axis = axes[m.grid];
     if (!axis) throw Error("격자선이 참조하는 축을 추가하세요.");

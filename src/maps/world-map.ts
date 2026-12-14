@@ -18,6 +18,7 @@ import type {GroupMark, Mark} from "vega";
 
 import type {WorldMapMark} from "./world-types.js";
 import {mapProjection, onGlobe, radial} from "./world-projection.js";
+import {graticuleMarks} from "./graticules.js";
 import {worldGrid} from "./world-grid.js";
 import {waterMarks} from "./world-water.js";
 export * from "./world-types.js";
@@ -257,6 +258,8 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
   if (!isolate) outline(cached.borders, "transparent", true);
   if (lakesOnTop) water({...m, rivers: undefined});
   if (m.grid) marks.push(...worldGrid(m, key));
+  const references = graticuleMarks(m);
+  marks.push(...references.lines);
   marks.push(...labels);
   function line(x: number, y: number, x2: number, y2: number) {
     marks.push({
@@ -283,7 +286,14 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
       },
     });
   }
-  if (m.equatorLabel && !radial(m) && m.projection !== "conic" && equator >= 0 && equator <= height) {
+  if (
+    m.equatorLabel &&
+    !m.graticules?.some((g) => g.axis === "lat" && g.degrees === 0 && g.label !== "") &&
+    !radial(m) &&
+    m.projection !== "conic" &&
+    equator >= 0 &&
+    equator <= height
+  ) {
     const side = m.equatorSide === "right" ? -1 : 1;
     const x = side > 0 ? 0 : m.width;
     line(x, equator, x + side * 7, equator);
@@ -316,8 +326,10 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
     ...(m.divisions && {description: divisionAttribution(m)}),
     // Vega clips to the enclosing scope. An editor group has an origin
     // but no dimensions, so place the clip inside this sized map instead.
-    clip: !cards.active && !nested,
+    clip: !cards.active && !nested && !references.labels.length,
     encode: {update: {x: val(m.x), y: val(m.y), width: val(width), height: val(height)}},
-    marks: cards.world(marks, width, height, nested),
+    marks: references.labels.length
+      ? [...cards.world(marks, width, height, true), ...references.labels]
+      : cards.world(marks, width, height, nested),
   };
 }

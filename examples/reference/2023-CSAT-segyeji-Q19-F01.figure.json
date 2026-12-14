@@ -1,0 +1,186 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 615},
+  "description": "2023-CSAT-segyeji-Q19-F01 · 네 지역 기후 편차와 열대의 경계 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 표의 숫자는 원본의 제시값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "table",
+      "name": "네 지점의 두 시기 기온 및 강수량 차이",
+      "x": 8.52,
+      "y": 8.42,
+      "columns": [{"width": 52.95}, {"width": 133.93}, {"width": 133.7}],
+      "rows": [
+        {
+          "height": 91.1,
+          "cells": [
+            {"text": "지역", "fill": "#e5e5e5"},
+            {"text": "(가) 시기\n강수량 차이\n(mm)", "fontSize": 19.7, "fill": "#e5e5e5"},
+            {"text": "(나) 시기\n평균 기온 차이\n(℃)", "fontSize": 19.7, "fill": "#e5e5e5"}
+          ]
+        },
+        {
+          "height": 42.0,
+          "cells": [
+            {"text": "A", "fontSize": 25.5},
+            {"text": "29.1", "align": "right", "padding": 38.45},
+            {"text": "−13.5", "align": "right", "padding": 38.94}
+          ]
+        },
+        {
+          "height": 41.98,
+          "cells": [
+            {"text": "B", "fontSize": 25.5},
+            {"text": "−37.5", "align": "right", "padding": 38.45},
+            {"text": "12.6", "align": "right", "padding": 38.94}
+          ]
+        },
+        {
+          "height": 42.01,
+          "cells": [
+            {"text": "C", "fontSize": 25.5},
+            {"text": "−35.3", "align": "right", "padding": 38.45},
+            {"text": "−5.0", "align": "right", "padding": 38.94}
+          ]
+        },
+        {
+          "height": 42.01,
+          "cells": [
+            {"text": "D", "fontSize": 25.5},
+            {"text": "43.7", "align": "right", "padding": 38.45},
+            {"text": "5.9", "align": "right", "padding": 38.94}
+          ]
+        }
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0.8,
+      "fontSize": 22.55,
+      "padding": 3,
+      "fit": true
+    },
+    {
+      "type": "text",
+      "name": "* 강수량 차이=해당 지역 강수량−",
+      "encode": {
+        "update": {
+          "x": {"value": 462.89},
+          "y": {"value": 200.49},
+          "text": {"value": "* 강수량 차이=해당 지역 강수량−"},
+          "fontSize": {"value": 15.6},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "fraction",
+      "name": "네 지역 강수량의 합의 평균",
+      "align": "center",
+      "x": 645.64,
+      "y": 200.48,
+      "numerator": "네 지역 강수량의 합",
+      "denominator": "4",
+      "fontSize": 15.1,
+      "denominatorSize": 17.55,
+      "gap": 3.89,
+      "denominatorGap": 2.8,
+      "strokeWidth": 0.86,
+      "padding": 1.6
+    },
+    {
+      "type": "text",
+      "name": "** 평균 기온 차이=해당 지역 평균 기온−",
+      "encode": {
+        "update": {
+          "x": {"value": 475.05},
+          "y": {"value": 249.45},
+          "text": {"value": "** 평균 기온 차이=해당 지역 평균 기온−"},
+          "fontSize": {"value": 15.46},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "fraction",
+      "name": "네 지역 평균 기온의 합의 평균",
+      "align": "center",
+      "x": 692.03,
+      "y": 249.42,
+      "numerator": "네 지역 평균 기온의 합",
+      "denominator": "4",
+      "fontSize": 15.1,
+      "denominatorSize": 17.55,
+      "gap": 3.89,
+      "denominatorGap": 2.8,
+      "strokeWidth": 0.86,
+      "padding": 1.6
+    },
+    {
+      "type": "worldMap",
+      "name": "네 지점과 적도·회귀선",
+      "x": 132.51,
+      "y": 278.9,
+      "width": 489.7,
+      "height": 325.88,
+      "projection": "miller",
+      "centralMeridian": 68.11288,
+      "scale": 2.814062,
+      "equator": 191.8538,
+      "fontSize": 22.5,
+      "strokeWidth": 0.8,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 3.82, "lon": 8.82492, "lat": 50.12288},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 3.82, "lon": 2.98993, "lat": 36.45328},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 3.82, "lon": 18.71454, "lat": -33.70112},
+        {"label": "", "dx": 0.0, "dy": 0.0, "radius": 3.82, "lon": 130.79452, "lat": -12.3949}
+      ],
+      "borders": false,
+      "detail": 0.57,
+      "islandMinArea": 2.72,
+      "equatorLabel": false,
+      "graticules": [
+        {
+          "axis": "lat",
+          "degrees": 23.5,
+          "mode": "line",
+          "edge": "start",
+          "fontSize": 15.14,
+          "tickLength": 6.5,
+          "strokeWidth": 0.55,
+          "label": "북회귀선",
+          "along": 0.162,
+          "dash": [5.6, 3.1],
+          "stroke": "#353535"
+        },
+        {
+          "axis": "lat",
+          "degrees": 0,
+          "mode": "both",
+          "edge": "start",
+          "fontSize": 18.35,
+          "tickLength": 7.55,
+          "strokeWidth": 0.7
+        },
+        {
+          "axis": "lat",
+          "degrees": -23.5,
+          "mode": "line",
+          "edge": "start",
+          "fontSize": 15.14,
+          "tickLength": 6.5,
+          "strokeWidth": 0.55,
+          "label": "남회귀선",
+          "along": 0.546,
+          "dash": [5.6, 3.1],
+          "stroke": "#353535"
+        }
+      ]
+    }
+  ]
+}
