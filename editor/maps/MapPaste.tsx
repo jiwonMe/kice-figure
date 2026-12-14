@@ -4,12 +4,15 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../compon
 import { recomposeKorea } from '../../src/maps/map-compose'
 import { readMapData, mapDataText } from '../../src/maps/map-data'
 import { isPointTable, readPinData, pinDataText, placePinData, type PinImport } from '../../src/maps/pin-data'
+import { pinCircle } from '../../src/maps/pin-scale'
+import type { ScaleMode } from '../../src/maps/pin-scale-edit'
 import { regionFill } from '../../src/maps/map-regions'
 import { Toggle } from './MapInputs'
 import type { Studio } from './useMapStudio'
 import './map-paste.css'
 
 function PointPreview({ data }: { data: PinImport }) {
+  const scale = data.map.pinScale
   return (
     <table className="ms-site-preview" aria-label="지점 자료 미리보기">
       <thead>
@@ -18,7 +21,7 @@ function PointPreview({ data }: { data: PinImport }) {
           <th>기호</th>
           <th>경도</th>
           <th>위도</th>
-          <th>반지름</th>
+          <th>{scale ? '값 · 기호' : '반지름'}</th>
         </tr>
       </thead>
       <tbody>
@@ -31,7 +34,18 @@ function PointPreview({ data }: { data: PinImport }) {
             <td title={pin.label}>{pin.label || '—'}</td>
             <td title={String(pin.lon)}>{+pin.lon.toFixed(5)}°</td>
             <td title={String(pin.lat)}>{+pin.lat.toFixed(5)}°</td>
-            <td>{pin.symbol === 'none' || pin.area ? '—' : (pin.radius ?? 5)}</td>
+            <td>
+              {scale && pinCircle(scale, pin) ? (
+                <PinSample
+                  circle={pinCircle(scale, pin)!}
+                  label={pin.band ? pin.band + '구간' : String(pin.value)}
+                />
+              ) : pin.symbol === 'none' || pin.area ? (
+                '—'
+              ) : (
+                (pin.radius ?? 5)
+              )}
+            </td>
           </tr>
         ))}
       </tbody>
@@ -45,7 +59,28 @@ function exampleSites(s: Studio) {
   return '기호\t경도\t위도\nA\t-0.13\t51.51\nB\t31.24\t30.04\nC\t103.85\t1.29'
 }
 
+function PinSample({ circle, label }: { circle: NonNullable<ReturnType<typeof pinCircle>>; label: string }) {
+  const r = Math.min(9, circle.radius * 0.52)
+  return (
+    <span className="ms-pin-sample">
+      <svg width="20" height="20" aria-hidden>
+        {r > 0 && (
+          <circle
+            cx={10}
+            cy={10}
+            r={r}
+            fill={circle.fill}
+            stroke="#111"
+            strokeWidth={circle.strokeWidth ? 1 : 0}
+          />
+        )}
+      </svg>
+      {label}
+    </span>
+  )
+}
 export function DataImport({ s }: { s: Studio }) {
+  const [mode, setMode] = useState<ScaleMode>()
   const [points, switchTo] = useState(s.points.length > 0 && !s.regions.length)
   const [raw, type] = useState('')
   const [fit, fitView] = useState(false)
@@ -53,7 +88,10 @@ export function DataImport({ s }: { s: Studio }) {
   const [problem, report] = useState('')
   const field = useRef<HTMLTextAreaElement>(null)
   const region = useMemo(() => (points ? undefined : readMapData(s.m, raw)), [s.m, raw, points])
-  const sites = useMemo(() => (points ? readPinData(s.m, raw, fit) : undefined), [s.m, raw, fit, points])
+  const sites = useMemo(
+    () => (points ? readPinData(s.m, raw, fit, mode) : undefined),
+    [s.m, raw, fit, points, mode],
+  )
   const errors = sites?.errors ?? region?.errors ?? []
   const total = sites?.entries.length ?? region?.entries.size ?? 0
   const ready = total > 0 && !errors.length
@@ -92,6 +130,7 @@ export function DataImport({ s }: { s: Studio }) {
     if (sites) {
       s.feature('sites')
       const target = placePinData(sites)
+      if (target.pinScale) s.feature('pointScale')
       s.change(
         target,
         sites.entries.filter((q) => !q.outside).map((q) => 'pin:' + q.i),
@@ -165,7 +204,7 @@ export function DataImport({ s }: { s: Studio }) {
         </div>
         <DialogDescription>
           {points
-            ? '기호, 경도, 위도 순서로 복사하세요. 도·분·초와 십진수 모두 입력할 수 있습니다. 머리글이 있으면 열 순서를 바꿔도 됩니다.'
+            ? '기호, 경도, 위도 순서로 복사하세요. 머리글에 값이나 구간을 추가하면 원 크기가 정해집니다. 위경도는 도·분·초와 십진수를 지원합니다.'
             : '엑셀·스프레드시트에서 지명, 값, 기호 순서로 복사하세요. 기호만 지정할 때는 값 칸을 비워 두세요. 같은 지명은 시도까지 쓰거나 코드를 입력하세요.'}
         </DialogDescription>
         <div className="ms-data-grid">
@@ -193,7 +232,7 @@ export function DataImport({ s }: { s: Studio }) {
               onChange={(e) => input(e.target.value)}
             />
             <div className="ms-row">
-              <small>{problem || (points ? '4열에 반지름 추가 가능 · 탭 · CSV' : '탭 · CSV 지원')}</small>
+              <small>{problem || (points ? '머리글 없는 4열은 반지름 · 탭 · CSV' : '탭 · CSV 지원')}</small>
               {raw ? (
                 <button
                   onClick={() => {
@@ -252,6 +291,23 @@ export function DataImport({ s }: { s: Studio }) {
                 ))
               )}
             </div>
+            {sites &&
+              sites.map.pinScale &&
+              sites.entries.some((q) => q.pin.value !== undefined || q.pin.band !== undefined) && (
+                <div className="ms-row">
+                  <label htmlFor="pin-data-mode">원 크기</label>
+                  <select
+                    id="pin-data-mode"
+                    value={sites.map.pinScale.mode}
+                    onChange={(e) => setMode(e.target.value as ScaleMode)}
+                  >
+                    <option value="area" disabled={sites.map.pins?.some((p) => p.band !== undefined)}>
+                      값에 비례하는 넓이
+                    </option>
+                    <option value="bands">구간별 크기와 명암</option>
+                  </select>
+                </div>
+              )}
             {sites && (
               <div className="ms-row">
                 <Toggle checked={fit} change={fitView}>

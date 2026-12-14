@@ -1,3 +1,4 @@
+import { PinScalePanel } from './PinScalePanel'
 import { RegionLeaders, JoinLeaders } from './RegionLeaders'
 import { useRef, useState } from 'react'
 import {
@@ -444,6 +445,7 @@ export function MapInspector({ s }: { s: Studio }) {
                 {ids.length > 1 && <small>왼쪽 손잡이를 끌면 기호를 넣을 순서가 바뀝니다.</small>}
               </section>
               {s.regions.length > 0 && <RegionStyle s={s} />}
+              {s.points.length > 0 && <PinScalePanel s={s} />}
               {s.points.length > 0 && <PointStyle s={s} m={m} />}
               {s.tool !== 'stamp' && <Labels s={s} />}
               <button
@@ -476,6 +478,7 @@ export function MapInspector({ s }: { s: Studio }) {
               </section>
             )
           )}
+          {!s.ids.length && !!m.pins?.length && <PinScalePanel s={s} />}
           <MapAppearance s={s} />
           <MapClassesPanel s={s} />
           {!!rowsOf(m).length && (

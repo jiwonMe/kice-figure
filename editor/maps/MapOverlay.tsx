@@ -1,3 +1,5 @@
+import { pinLegendLayout } from '../../src/maps/pin-legend'
+import { pinCircle } from '../../src/maps/pin-scale'
 import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
 import { bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
 import { LeaderGrip, LeaderTip } from './RegionLeaders'
@@ -62,6 +64,9 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
   const anchors = items.filter((q) => q.pin || (attention(q) && q.row.label))
   const labels = items.filter((q) => q.row.label || q.row.card || bareLeader(q.row))
   const arms = junctionArms(labels, s.paths)
+  const scale = s.m.pinScale
+  const target = tool === 'select' && s.points.length === 1 ? s.byId.get(s.points[0]) : undefined
+  const circle = target?.pin && pinCircle(scale, target.pin)
   return (
     <g>
       {anchors.map((q) => {
@@ -243,6 +248,32 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
               </g>
             )
           })}
+      {scale && target && circle && circle.radius > 0 && (
+        <g
+          data-ms="pinRadius"
+          data-key={target.id}
+          cursor="ew-resize"
+          transform={'translate(' + [target.x, target.y] + ') scale(' + u + ')'}
+        >
+          <title>
+            {scale.mode === 'area'
+              ? '모든 비례원의 크기 조절 · Shift 정수 반경'
+              : '같은 구간의 원 크기 조절 · Shift 정수 반경'}
+          </title>
+          <circle pointerEvents="none" fill="none" stroke="#0d99ff" strokeWidth={1.5} r={circle.radius / u} />
+          <g transform={'translate(' + Math.max(12, circle.radius / u + 2) + ' 0)'}>
+            <path
+              d={'M' + Math.min(-2, circle.radius / u - 12) + ' 0H0'}
+              stroke="#0d99ff"
+              strokeWidth={1.4}
+              pointerEvents="none"
+            />
+            <circle r={8.5} fill="transparent" pointerEvents="all" />
+            <rect x={-4} y={-7.5} width={8} height={15} rx={4} stroke="#0d99ff" strokeWidth={1.5} fill="white" />
+            <path d="M0 -3V3" stroke="#0d99ff" strokeWidth={1.5} strokeLinecap="round" />
+          </g>
+        </g>
+      )}
       {tool !== 'route' && anchors.filter(attention).map((q) => <AreaGrips key={q.id} q={q} u={u} />)}
       {mode === 'proof' &&
         labels
@@ -272,6 +303,7 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
   )
 }
 export function MapFurniture({ m, u }: { m: MapMark; u: number }) {
+  const key = pinLegendLayout(m)
   const legend = legendBox(m),
     bar = scaleBox(m)
   const x = m.type === 'koreaMap' && m.scaleBar ? m.scaleBar.x + m.scaleBar.km * koreaLayout(m).scale : undefined
@@ -316,6 +348,19 @@ export function MapFurniture({ m, u }: { m: MapMark; u: number }) {
       {legend && (
         <rect data-ms="legend" {...legend} className="ms-drag-box" vectorEffect="non-scaling-stroke">
           <title>범례 이동</title>
+        </rect>
+      )}
+      {key && (
+        <rect
+          data-ms="pinLegend"
+          x={key.x}
+          y={key.y}
+          width={key.width}
+          height={key.height}
+          className="ms-drag-box"
+          vectorEffect="non-scaling-stroke"
+        >
+          <title>지점 범례 이동 · Shift 방향 고정</title>
         </rect>
       )}
       {bar && m.type === 'koreaMap' && (

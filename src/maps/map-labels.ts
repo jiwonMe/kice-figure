@@ -1,3 +1,4 @@
+import {scaledPin} from "./pin-scale.js";
 import {mapCardLayout} from "./coordinate-label.js";
 import {bareLeader, extent, junctionKey} from "./map-leader.js";
 import {pinProjector} from "./pin-coordinates.js";
@@ -28,7 +29,8 @@ export function mapItems(m: MapObject, paths: (MapPoint & {id: string})[]) {
   });
   if (m.pins?.length) {
     const p = pinProjector(m);
-    m.pins.forEach((pin, i) => {
+    m.pins.forEach((original, i) => {
+      const pin = scaledPin(m, original);
       const [x, y] = p([pin.lon, pin.lat])!;
       if (!visible({x, y})) return;
       const id = "pin:" + i;

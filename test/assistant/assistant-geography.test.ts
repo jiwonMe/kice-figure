@@ -1,3 +1,4 @@
+import {relatedPresets} from "../../src/assistant/native.js";
 import {mapProjection} from "../../src/maps/world-projection.js";
 import {mapSearchQuery} from "../../src/assistant/world-context.js";
 import assert from "node:assert/strict";
@@ -16,6 +17,17 @@ const create = (type: string) =>
   type === "koreaMap"
     ? {...frame, type, level: "province", regions: []}
     : {...frame, type, centralMeridian: 150, scale: 1.12, equator: 136, pins: []};
+test("a proportional point map gets map-specific data and symbol guidance", () => {
+  const task = "남미 지도에 도시 인구 규모를 원의 크기로 나타내 줘";
+  const g = mapGuidance(task, blank, {}, create)!;
+  assert.equal(g.type, "worldMap");
+  assert.match(g.hint, /pinScale/);
+  assert.match(g.hint, /referenceRadius/);
+  assert.match(g.hint, /band/);
+  assert(!relatedPresets(task).includes("bubbleChart"));
+  assert(relatedPresets("한국 지도와 비례원 그래프").includes("bubbleChart"));
+  assert(!mapGuidance("한국 지도에 세종시 표시", blank, {}, create)!.hint.includes("pinScale"));
+});
 function inserted(task: string) {
   const geography = mapGuidance(task, blank, {}, create)!;
   const lines = operationGuide({doc: blank, scope: {}, task, create, geography, presets: [geography.type]}).split("\n");

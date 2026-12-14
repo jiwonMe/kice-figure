@@ -1,3 +1,4 @@
+import { pinLegendLayout } from '../../src/maps/pin-legend'
 import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
 import { bareLeader, leaderJoint, visibleTips } from '../../src/maps/map-leader'
 import { cardDock, dockGrip } from '../../src/diagrams/card-dock'
@@ -14,7 +15,7 @@ import type { Path } from '../model'
 import type { Handle } from '../canvas/gizmo'
 import type { MapMark } from './map-preview'
 
-type Control = Exclude<MapPart, 'region' | 'pan' | 'background'> | 'frame'
+type Control = Exclude<MapPart, 'pinRadius' | 'region' | 'pan' | 'background'> | 'frame'
 export type MapGripShape = {
   kind: 'mapGrip'
   part: Control
@@ -75,6 +76,12 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       visual: { kind: 'mapGrip', part, width: 0, height: 0, angle: 0, dx: 0, dy: 0, tip, value, ...detail },
     })
   }
+  const scaleKey = pinLegendLayout(m)
+  if (scaleKey)
+    grip('pinLegend', '', center(scaleKey), '지점 범례', '범례 이동 · Shift 방향 고정', location(scaleKey), {
+      width: scaleKey.width,
+      height: scaleKey.height,
+    })
   const legend = legendBox(m)
   if (legend)
     grip('legend', '', center(legend), '지도 범례', '범례를 끌어서 이동', location(legend), {

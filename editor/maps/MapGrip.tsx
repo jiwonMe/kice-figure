@@ -10,6 +10,7 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
   switch (s.part) {
     case 'label':
     case 'scale':
+    case 'pinLegend':
     case 'legend':
     case 'inset': {
       const box = { x: -w / 2, y: -h / 2, width: w, height: h }

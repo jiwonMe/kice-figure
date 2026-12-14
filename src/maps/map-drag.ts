@@ -1,3 +1,5 @@
+import {pinLegendLayout} from "./pin-legend.js";
+import {resizePinScale} from "./pin-scale.js";
 import {type MapObject} from "./map-places.js";
 import {groundPoint, mapRound, moveMap, roundDistance, type MapPoint} from "./map-edit.js";
 import {moveTip} from "./map-landings.js";
@@ -28,6 +30,8 @@ export type MapPart =
   | "scale"
   | "km"
   | "legend"
+  | "pinLegend"
+  | "pinRadius"
   | "background";
 export type MapTarget = {part: MapPart; id: string; tip?: number; shape?: string};
 export function marquee(a: MapPoint, b: MapPoint): MapBox {
@@ -51,6 +55,16 @@ export function dragMap(
   const {id, part} = hit;
   let dx = b.x - a.x,
     dy = b.y - a.y;
+  if (part === "pinRadius" && m.pinScale) {
+    const pin = m.pins?.[pinIndex(id)];
+    if (!pin) return m;
+    const pinScale = resizePinScale(m.pinScale, pin, dx, shift);
+    if (pinScale.mode === "area" && m.pins) {
+      const max = Math.max(0, ...m.pins.map((t) => t.value ?? 0));
+      if (pinScale.referenceRadius * Math.sqrt(Math.max(1, max / pinScale.referenceValue)) > 32768) return m;
+    }
+    return {...m, pinScale};
+  }
   if (shift && !["corner", "rotate", "rx", "ry", "bend", "cardBadge", "cardDock", "leaderJoint"].includes(part)) {
     if (Math.abs(dx) > Math.abs(dy)) dy = 0;
     else dx = 0;
@@ -113,6 +127,10 @@ export function dragMap(
   }
   if (part === "label") return nudgeLabels(m, ids.includes(id) ? ids : [id], dx, dy, !alt);
   const move = (p: MapPoint) => ({x: mapRound(p.x + dx), y: mapRound(p.y + dy)});
+  if (part === "pinLegend" && m.pinScale?.legend) {
+    const k = pinLegendLayout(m)!;
+    return {...m, pinScale: {...m.pinScale, legend: {...m.pinScale.legend, ...move(k)}}};
+  }
   if (part === "legend" && m.classes?.legend) {
     const l = m.classes.legend;
     return {...m, classes: {...m.classes, legend: {...l, ...move(l)}}};

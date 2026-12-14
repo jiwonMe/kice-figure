@@ -80318,6 +80318,178 @@
         "type": {
           "const": "koreaMap"
         },
+        "pinScale": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "strokeWidth": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "legend": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "fontSize": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "padding": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "gap": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "spacing": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "strokeWidth": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "frame": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "mode": {
+                  "const": "area"
+                },
+                "referenceValue": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "referenceRadius": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "fill": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "mode",
+                "referenceValue",
+                "referenceRadius"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "strokeWidth": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "legend": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "fontSize": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "padding": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "gap": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "spacing": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "strokeWidth": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "frame": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "mode": {
+                  "const": "bands"
+                },
+                "bands": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "min": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "radius": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "fill": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "label": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "min",
+                      "radius",
+                      "fill"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 9
+                }
+              },
+              "required": [
+                "mode",
+                "bands"
+              ]
+            }
+          ]
+        },
         "pins": {
           "type": "array",
           "items": {
@@ -80336,6 +80508,15 @@
               },
               "label": {
                 "type": "string"
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              },
+              "band": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9
               },
               "card": {
                 "type": "object",
@@ -81674,9 +81855,187 @@
         "equatorLabel": {
           "type": "boolean"
         },
+        "equatorSide": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
         "fontSize": {
           "type": "number",
           "exclusiveMinimum": 0
+        },
+        "pinScale": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "strokeWidth": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "legend": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "fontSize": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "padding": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "gap": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "spacing": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "strokeWidth": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "frame": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "mode": {
+                  "const": "area"
+                },
+                "referenceValue": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "referenceRadius": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "fill": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "mode",
+                "referenceValue",
+                "referenceRadius"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "strokeWidth": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "legend": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "fontSize": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "width": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "padding": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "gap": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "spacing": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "strokeWidth": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "frame": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "mode": {
+                  "const": "bands"
+                },
+                "bands": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "min": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "radius": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "fill": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "label": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "min",
+                      "radius",
+                      "fill"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 9
+                }
+              },
+              "required": [
+                "mode",
+                "bands"
+              ]
+            }
+          ]
         },
         "pins": {
           "type": "array",
@@ -81696,6 +82055,15 @@
               },
               "label": {
                 "type": "string"
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              },
+              "band": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9
               },
               "card": {
                 "type": "object",

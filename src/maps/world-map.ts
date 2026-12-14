@@ -4,6 +4,8 @@ import {geoArea, geoBounds, geoPath, geoCentroid} from "d3-geo";
 import {visibleCountries, scopedBackground} from "./world-scope.js";
 import {scopedBorders} from "./world-borders.js";
 import {routeMarks} from "./map-routes.js";
+import {pinLegendMarks} from "./pin-legend.js";
+import {scaledPin, validatePinScale} from "./pin-scale.js";
 import {pinMarks} from "./map-symbols.js";
 import {mapPath} from "./map-path.js";
 import {MapCards} from "./map-cards.js";
@@ -140,6 +142,7 @@ export function worldPaths(m: WorldMapMark, ids?: string[]): CountryPath[] {
 }
 const val = <const T>(value: T) => ({value});
 export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested = false): GroupMark {
+  validatePinScale(m);
   // The coarse atlas omits small areas and differs in how it assigns IDs.
   if (m.joins?.length) previewAtlas = undefined;
   const source = joinedAtlas(previewAtlas ?? topology, m.joins);
@@ -181,7 +184,7 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
   const visiblePins = (m.pins ?? []).flatMap((pin) => {
     if (!onGlobe(m, pin.lon, pin.lat)) return [];
     const [x, y] = projection([pin.lon, pin.lat])!;
-    return x < 0 || y < 0 || x > width || y > height ? [] : [{pin, x, y}];
+    return x < 0 || y < 0 || x > width || y > height ? [] : [{pin: scaledPin(m, pin), x, y}];
   });
   const underlays = visiblePins.flatMap(({pin, x, y}) =>
     pin.area?.underlay ? pinMarks(pin, x, y, size, ink, "area") : [],
@@ -281,15 +284,17 @@ export function worldMap(m: WorldMapMark, previewAtlas?: WorldTopology, nested =
     });
   }
   if (m.equatorLabel && !radial(m) && m.projection !== "conic" && equator >= 0 && equator <= height) {
-    line(0, equator, 7, equator);
-    label(17, equator, "0°", size * 0.75);
+    const side = m.equatorSide === "right" ? -1 : 1;
+    const x = side > 0 ? 0 : m.width;
+    line(x, equator, x + side * 7, equator);
+    label(x + side * 17, equator, "0°", size * 0.75);
   }
   for (const route of m.routes ?? []) marks.push(...routeMarks(m, projection, route));
   for (const {pin, x, y} of visiblePins) {
     marks.push(...pinMarks(pin, x, y, size, ink, pin.area?.underlay ? "caption" : "all"));
     cards.add(pin, x, y, size);
   }
-  marks.push(...mapLegend(m.classes));
+  marks.push(...mapLegend(m.classes), ...pinLegendMarks(m));
   if (sphere && m.frame !== false) outline(sphere, "transparent");
   else if (sphere === undefined && m.frame !== false)
     marks.push({

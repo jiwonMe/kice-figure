@@ -1,0 +1,46 @@
+.ms-pin-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+.ms-pin-scale .ms-pin-band {
+  display: grid;
+  gap: 5px;
+  padding: 7px 0;
+  border-top: 1px solid #ffffff15;
+}
+.ms-pin-scale .ms-pin-band .ms-measure {
+  min-width: 0;
+  flex: 1;
+}
+.ms-pin-scale .ms-pin-band .ms-measure:first-of-type {
+  flex: 1.3;
+}
+.ms-pin-scale .ms-row > .ms-input {
+  width: auto;
+  flex: 1;
+  min-width: 0;
+}
+.ms-pin-scale .ms-row > b {
+  margin-right: auto;
+  font-weight: 550;
+}
+.ms-pin-scale .ms-row > button {
+  padding: 4px;
+  min-width: 26px;
+}
+.ms-pin-scale small:is([role='alert'], [role='status']) {
+  color: #ffc081;
+}
+.ms-pin-scale .ms-detail[open] {
+  display: grid;
+  gap: 7px;
+}
+.ms-pin-scale .ms-measure > span {
+  white-space: nowrap;
+}
+.ms-pin-scale select {
+  width: 100%;
+  min-width: 0;
+}

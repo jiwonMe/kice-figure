@@ -1,3 +1,4 @@
+import { pinCircle } from '../../src/maps/pin-scale'
 import { CoordinateControls } from './CoordinateControls'
 import { MapPin } from 'lucide-react'
 import type { Studio } from './useMapStudio'
@@ -36,7 +37,8 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
     update((q) => ({ area: { ...(q.area ?? defaults), ...patch } }), key)
   const edge = area?.edge ?? 'dashed'
   const soft = edge === 'soft'
-  const hidden = !area && shape === 'none'
+  const scaled = s.points.some((id) => pinCircle(m.pinScale, m.pins![pinIndex(id)]))
+  const hidden = scaled || (!area && shape === 'none')
   return (
     <section className="ms-section">
       <h3>
@@ -64,27 +66,29 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
         </div>
       )}
       <CoordinateControls s={s} point={point} update={update} />
-      <div className="ms-segments">
-        <button
-          aria-pressed={!area}
-          onClick={() =>
-            update((q) =>
-              q.area ? { area: undefined, fill: '#111111', symbol: 'dot', strokeWidth: undefined } : {},
-            )
-          }
-        >
-          점
-        </button>
-        <button
-          aria-pressed={!!area}
-          onClick={() =>
-            update((q) => (q.area ? {} : { area: defaults, fill: 'transparent', strokeWidth: undefined }))
-          }
-        >
-          타원 영역
-        </button>
-      </div>
-      {area ? (
+      {!scaled && (
+        <div className="ms-segments">
+          <button
+            aria-pressed={!area}
+            onClick={() =>
+              update((q) =>
+                q.area ? { area: undefined, fill: '#111111', symbol: 'dot', strokeWidth: undefined } : {},
+              )
+            }
+          >
+            점
+          </button>
+          <button
+            aria-pressed={!!area}
+            onClick={() =>
+              update((q) => (q.area ? {} : { area: defaults, fill: 'transparent', strokeWidth: undefined }))
+            }
+          >
+            타원 영역
+          </button>
+        </div>
+      )}
+      {scaled ? null : area ? (
         <select
           aria-label="영역 표현"
           value={edge}

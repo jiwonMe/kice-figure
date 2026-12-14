@@ -127,7 +127,11 @@ export function paint(parent: SVGElement, marks: Mark[]) {
         attr(el, 'font-size', enc.fontSize.value)
         attr(el, 'dominant-baseline', 'central')
         attr(el, 'font-family', enc.font?.value === 'kice:math' ? 'Times New Roman, serif' : 'sans-serif')
-        attr(el, 'text-anchor', enc.align?.value === 'center' ? 'middle' : 'start')
+        attr(
+          el,
+          'text-anchor',
+          enc.align?.value === 'center' ? 'middle' : enc.align?.value === 'right' ? 'end' : 'start',
+        )
         const text = String(enc.text.value)
         if (el.textContent !== text) el.textContent = text
       }

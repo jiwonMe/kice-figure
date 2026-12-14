@@ -3,6 +3,8 @@ import {koreaLayout, koreaAttribution, allRegions, type KoreaInset, type KoreaVi
 import {koreaRiverMarks, riverAttribution} from "./korea-water.js";
 import {northAttribution} from "./korea-peninsula.js";
 import {koreaProjector} from "./pin-coordinates.js";
+import {pinLegendMarks} from "./pin-legend.js";
+import {scaledPin, validatePinScale} from "./pin-scale.js";
 import {pinMarks} from "./map-symbols.js";
 import {routeMarks} from "./map-routes.js";
 import type {MapPin, MapRoute} from "./world-types.js";
@@ -59,6 +61,7 @@ export interface KoreaMapMark {
   strokeWidth?: number;
   fontSize?: number;
   /** Longitude / latitude in degrees. Independent of the administrative level. */
+  pinScale?: import("./pin-scale.js").PinScale;
   pins?: MapPin[];
   routes?: MapRoute[];
   regions?: MapRegion[];
@@ -101,6 +104,7 @@ function scaleMarks({x, y, km, fontSize: s = 15, strokeWidth: sw = 1.15}: KoreaS
   ];
 }
 export function koreaMap(m: KoreaMapMark): GroupMark {
+  validatePinScale(m);
   const rows = validateRegions(
     m.regions ?? [],
     allRegions(m.level).map((r) => r.id),
@@ -149,7 +153,7 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
     ink = m.stroke ?? "#111111";
   const pins = (m.pins ?? []).flatMap((pin) => {
     const [x, y] = project([pin.lon, pin.lat]);
-    return x >= 0 && y >= 0 && x <= m.width && y <= m.height ? [{pin, x, y}] : [];
+    return x >= 0 && y >= 0 && x <= m.width && y <= m.height ? [{pin: scaledPin(m, pin), x, y}] : [];
   });
   marks.push(...patterns.marks());
   for (const {pin, x, y} of pins) if (pin.area?.underlay) marks.push(...pinMarks(pin, x, y, size, ink, "area"));
@@ -230,6 +234,6 @@ export function koreaMap(m: KoreaMapMark): GroupMark {
       .filter(Boolean)
       .join(" · "),
     encode: {update: {x: val(m.x), y: val(m.y), width: val(m.width), height: val(m.height)}},
-    marks: [...marks, ...labels, ...mapLegend(m.classes), ...cards.marks],
+    marks: [...marks, ...labels, ...mapLegend(m.classes), ...pinLegendMarks(m), ...cards.marks],
   };
 }

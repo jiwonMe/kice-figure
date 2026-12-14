@@ -296,6 +296,14 @@ function WorldExtras({ s, m }: { s: Studio; m: WorldMapMark }) {
           </Toggle>
         )}
       </div>
+      {m.equatorLabel && !radial(m) && m.projection !== 'conic' && (
+        <Toggle
+          checked={m.equatorSide === 'right'}
+          change={(right) => change({ equatorSide: right ? 'right' : 'left' })}
+        >
+          오른쪽에 0° 표시
+        </Toggle>
+      )}
       {!m.divisions && !s.regions.length && m.borders && <BorderControls s={s} m={m} />}
       {!m.divisions && !s.regions.length && !!m.joins?.length && <AreaJoins s={s} m={m} />}
       <WorldLayers m={m} s={s} />

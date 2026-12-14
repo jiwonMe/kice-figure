@@ -1,3 +1,5 @@
+import {makePinScale, type ScaleMode} from "./pin-scale-edit.js";
+import {validatePinScale} from "./pin-scale.js";
 import {clipboardField, parseClipboard} from "../workspace/sheet.js";
 import {parseCoordinate} from "./coordinate-input.js";
 import {frameKoreaPins, framePins} from "./map-edit.js";
@@ -12,6 +14,8 @@ const headerNames = {
   lon: /^(경도|lon|lng|longitude)$/,
   lat: /^(위도|lat|latitude)$/,
   radius: /^(반지름|점반지름|radius)$/,
+  value: /^(값|수치|인구|규모|value|amount|population)$/,
+  band: /^(구간|구간번호|band|class)$/,
 };
 type Column = keyof typeof headerNames;
 const headings = Object.keys(headerNames) as Column[];
@@ -33,13 +37,14 @@ export function isPointTable(raw: string) {
 export function pinDataText(m: MapObject, ids?: string[]) {
   const pins = m.pins ?? [];
   const indices = ids?.length ? ids.map(pinIndex) : pins.map((_, i) => i);
+  const data = !!m.pinScale || pins.some((p) => p.value !== undefined || p.band !== undefined);
   return [
-    ["순번", "기호", "경도", "위도", "반지름"],
+    ["순번", "기호", "경도", "위도", "반지름", ...(data ? ["값", "구간"] : [])],
     ...indices
       .filter((i) => pins[i])
       .map((i) => {
-        const {label, lon, lat, radius} = pins[i];
-        return [i + 1, label, lon, lat, radius];
+        const {label, lon, lat, radius, value, band} = pins[i];
+        return [i + 1, label, lon, lat, radius, ...(data ? [value, band] : [])];
       }),
   ]
     .map((row) => row.map(clipboardField).join("\t"))
@@ -56,7 +61,7 @@ export type PinImport = {
 };
 
 /** Only an explicit, one-based 순번 updates a site. Duplicate names are intentional in exam maps. */
-export function readPinData(m: MapObject, raw: string, fit = false): PinImport {
+export function readPinData(m: MapObject, raw: string, fit = false, mode?: ScaleMode): PinImport {
   const result: PinImport = {map: m, entries: [], errors: [], outside: 0, added: 0};
   const {errors, entries} = result;
   const matrix = table(raw);
@@ -68,7 +73,7 @@ export function readPinData(m: MapObject, raw: string, fit = false): PinImport {
   }
   if (header) {
     if (!head.includes("lon") || !head.includes("lat")) errors.push("경도와 위도 열이 모두 필요합니다.");
-    if (head.some((c) => !c)) errors.push("머리글에는 순번, 기호, 경도, 위도, 반지름만 쓸 수 있습니다.");
+    if (head.some((c) => !c)) errors.push("머리글에는 순번, 기호, 경도, 위도, 반지름, 값, 구간만 쓸 수 있습니다.");
     if (new Set(head).size !== head.length) errors.push("같은 열을 두 번 넣었습니다.");
     if (errors.length) return result;
   }
@@ -121,6 +126,24 @@ export function readPinData(m: MapObject, raw: string, fit = false): PinImport {
       error("반지름은 0보다 큰 숫자로 입력하세요.");
       continue;
     }
+    const value = cell("value").replace(/^\d{1,3}(,\d{3})+(\.\d+)?$/, (s) => s.replaceAll(",", ""));
+    const band = cell("band");
+    if (value && band) {
+      error("값과 구간 중 하나만 입력하세요.");
+      continue;
+    }
+    if (value && (!/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value) || !Number.isFinite(+value))) {
+      error("값은 0 이상의 숫자입니다.");
+      continue;
+    }
+    if (band && !/^[1-9]$/.test(band)) {
+      error("구간 번호는 1~9 사이의 정수입니다.");
+      continue;
+    }
+    if ((band || value) && old[i]?.area) {
+      error("영역을 점으로 바꾼 뒤 값을 넣으세요.");
+      continue;
+    }
     const pin: MapPin = {
       ...old[i],
       lon,
@@ -128,13 +151,30 @@ export function readPinData(m: MapObject, raw: string, fit = false): PinImport {
       label: cols.includes("label") ? cell("label") : (old[i]?.label ?? ""),
       ...(size && {radius: Number(size)}),
     };
+    if (cols.includes("value") || cols.includes("band")) {
+      delete pin.value;
+      delete pin.band;
+      if (value) pin.value = Number(value);
+      if (band) pin.band = Number(band);
+    }
     if (row) replaced.add(i);
     else result.added++;
     entries.push({i, pin, added: !row, outside: false, line});
     pins[i] = pin;
   }
   if (errors.length || !entries.length) return result;
-  const next = {...m, pins};
+  const next: MapObject = {...m, pins};
+  if (head.includes("value") || head.includes("band")) {
+    const order = pins.some((p) => p.band !== undefined);
+    try {
+      if (order || pins.some((p) => p.value !== undefined))
+        next.pinScale = makePinScale(next, order ? "bands" : (mode ?? m.pinScale?.mode ?? "area"));
+      validatePinScale(next);
+    } catch (e) {
+      errors.push(e instanceof Error ? e.message : "지점 기호 설정을 확인하세요.");
+      return result;
+    }
+  }
   const indices = entries.map((e) => e.i);
   const map = fit ? (next.type === "koreaMap" ? frameKoreaPins(next, indices) : framePins(next, indices)) : next;
   const project = pinProjector(map);

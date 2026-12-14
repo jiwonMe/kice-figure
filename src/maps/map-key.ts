@@ -1,3 +1,4 @@
+import {pinCircle, pinScaleEntries} from "./pin-scale.js";
 import {keyLayout} from "../diagrams/key-geometry.js";
 import type {SymbolEntry, SymbolLegendMark} from "../diagrams/key-types.js";
 import type {MapObject} from "./map-places.js";
@@ -67,7 +68,15 @@ function samples(m: MapObject, unit: number) {
   }
   if (m.pins?.length || m.routes?.length) {
     const ink = m.stroke ?? "#111111";
+    if (m.pinScale)
+      for (const c of pinScaleEntries(m.pinScale))
+        add(
+          {symbol: "circle", size: c.radius * 2, fill: c.fill, stroke: ink, strokeWidth: c.strokeWidth},
+          "지점",
+          c.label,
+        );
     for (const p of m.pins ?? []) {
+      if (pinCircle(m.pinScale, p)) continue;
       const {symbol = "dot", radius = 5, area} = p;
       if (area) {
         const edge = area.edge ?? "dashed";

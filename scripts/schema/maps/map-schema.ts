@@ -1,3 +1,4 @@
+import {pinScale} from "./pin-scale.js";
 import {cardStyle} from "../diagrams/card-schema.js";
 import {
   atlasAreas,
@@ -19,6 +20,8 @@ export function mapDefinitions() {
       lon: longitude,
       lat: {type: "number", minimum: -90, maximum: 90},
       label: {type: "string"},
+      value: nonnegative,
+      band: {type: "integer", minimum: 1, maximum: 9},
       card: object(
         {
           ...cardStyle.properties,
@@ -99,6 +102,7 @@ export function mapDefinitions() {
     dash: {type: "array", items: positive, minItems: 1, maxItems: 16},
   };
   const pointLayers = {
+    pinScale,
     pins: {type: "array", items: pin},
     routes: {
       type: "array",
@@ -274,6 +278,7 @@ export function mapDefinitions() {
       ),
       borderStyle: object({...line, dash: {...line.dash, minItems: 0}}),
       equatorLabel: {type: "boolean"},
+      equatorSide: {enum: ["left", "right"]},
       fontSize: positive,
       ...pointLayers,
       countries: regions("^[0-9]{3}$"),

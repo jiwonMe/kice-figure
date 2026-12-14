@@ -2,7 +2,7 @@
 
 # 사회탐구 지도·공간 분포
 
-[과목 목록](../../README.md) · 155 / 371개 편집 가능
+[과목 목록](../../README.md) · 156 / 371개 편집 가능
 
 지도와 함께 쓰인 표와 그래프 등 보조 분류를 포함합니다. **편집**을 누르면 기출 도판이 새 작업 탭에 열립니다. **백지**를 누르면 같은 크기의 빈 도판 옆에 원본을 띄웁니다.
 
@@ -113,6 +113,7 @@
 | 2026 6월 | 10번 F01 | 행정구역·국가 식별도 | 세계 지도 · 기호와 범례 | [편집](https://kice-figure.vercel.app/?figure=2026-JUN-segyeji-Q10-F01) · [백지](https://kice-figure.vercel.app/?recreate=2026-JUN-segyeji-Q10-F01) | [JSON](../../reference/2026-JUN-segyeji-Q10-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2026-JUN-segyeji-Q10-F01.png) |
 | 2025 수능 | 1번 F02 | 행정구역·국가 식별도 | 자료지 · 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-segyeji-Q01-F02) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-segyeji-Q01-F02) | [JSON](../../reference/2025-CSAT-segyeji-Q01-F02.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2025-CSAT-segyeji-Q01-F02.png) |
 | 2025 수능 | 7번 F01 | 행정구역·국가 식별도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-segyeji-Q07-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-segyeji-Q07-F01) | [JSON](../../reference/2025-CSAT-segyeji-Q07-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2025-CSAT-segyeji-Q07-F01.png) |
+| 2025 수능 | 8번 F01 | 비례·등급 기호도 | 세계 지도 · 표 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-segyeji-Q08-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-segyeji-Q08-F01) | [JSON](../../reference/2025-CSAT-segyeji-Q08-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/비례·등급%20기호도/대표_세계지리_2025-CSAT-segyeji-Q08-F01.png) |
 | 2025 수능 | 11번 F01 | 위치점도 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-segyeji-Q11-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-segyeji-Q11-F01) | [JSON](../../reference/2025-CSAT-segyeji-Q11-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/위치점도/대표_세계지리_2025-CSAT-segyeji-Q11-F01.png) |
 | 2025 수능 | 13번 F01 | 투영·대척점·지도 변형 | 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-segyeji-Q13-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-segyeji-Q13-F01) | [JSON](../../reference/2025-CSAT-segyeji-Q13-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/투영·대척점·지도%20변형/대표_세계지리_2025-CSAT-segyeji-Q13-F01.png) |
 | 2025 수능 | 20번 F01 | 행정구역·국가 식별도 | 자료지 · 설명 카드 · 세계 지도 | [편집](https://kice-figure.vercel.app/?figure=2025-CSAT-segyeji-Q20-F01) · [백지](https://kice-figure.vercel.app/?recreate=2025-CSAT-segyeji-Q20-F01) | [JSON](../../reference/2025-CSAT-segyeji-Q20-F01.figure.json) · [원본](../../../reference/02_지도·공간%20분포와%20장/행정구역·국가%20식별도/대표_세계지리_2025-CSAT-segyeji-Q20-F01.png) |

@@ -71,6 +71,8 @@ export function mapTerms(marks: FigureMark[]) {
   const terms = new Set<string>();
   for (const {m} of maps(marks)) {
     const places = new Map(mapPlaces(m).map((p) => [p.id, p]));
+    if (m.pinScale)
+      terms.add(m.pinScale.mode === "area" ? "비례원 지도 원의 넓이" : "도형표현도 구간별 원의 크기 명암 계급 원 기호");
     if (m.pins?.some((p) => p.card?.coordinates)) terms.add("위도 경도 도분초 좌표 카드");
     if (m.type === "koreaMap") {
       terms.add("한국지도 한국지리 행정구역");
@@ -157,7 +159,7 @@ export function mapGuidance(
   const geographic =
     water.domestic ||
     divisionRequest.test(query) ||
-    /(지도|세계전도|위치점도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|한반도|위경도|좌표카드|경위도|위경망|경위망|위경선|경위선|지구본|도법|koreamap|worldmap)/.test(
+    /(지도|세계전도|위치점도|도형표현도|비례기호도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|한반도|위경도|좌표카드|경위도|위경망|경위망|위경선|경위선|지구본|도법|koreamap|worldmap)/.test(
       query,
     );
   if (!current.length && !geographic && !/(항로|경유|도시|거쳐|거치는|대권(?!역)|항공로|연결|→|경로|->)/.test(query))
@@ -309,6 +311,13 @@ export function mapGuidance(
     notes.push(
       field +
         ' 각 행에 pattern:{"kind":"hatch","spacing":6,"angle":45,"size":1}을 넣으면 실제 영역 내부만 빗금 처리된다. 점 무늬는 kind="dots", size는 점 반지름이다. 무늬마다 선·점을 낱개로 추가하지 않는다.',
+    );
+  if (
+    selected?.pinScale ||
+    /비례원|도형표현도|비례기호|구간별원|인구규모|원(?:의)?(?:크기|면적|넓이)|크기가다른원|원기호/.test(query)
+  )
+    notes.push(
+      '원 기호는 지도 자체의 pinScale과 pins를 쓴다. 각 핀의 lon,lat,label은 필수다. 수치가 있으면 value(0 이상), 구간만 알려지면 band(1부터 순서대로) 중 하나만 넣는다. 수치를 지어내지 않는다. 넓이 비례는 pinScale:{"mode":"area","referenceValue":400,"referenceRadius":12,"legend":{"title":"인구","unit":"(만 명)"}}. 구간별 크기와 명암은 pinScale:{"mode":"bands","bands":[{"min":0,"radius":3,"fill":"#fff"},{"min":200,"radius":7,"fill":"#999"}],"legend":{}}. min은 오름차순, 시작값 포함. band는 bands 모드에서만 허용한다. 범례는 자동이다.',
     );
   if (/좌표카드|위도|경도|도분초|위경도|경위도|동경[0-9]|북위[0-9]/.test(query))
     notes.push(

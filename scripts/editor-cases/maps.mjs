@@ -1073,6 +1073,95 @@ export default {
       ["A", "B", "C"],
     );
   },
+  async mapPointScale({page, wait, get, drag, h, shot}) {
+    await startMap(page);
+    await choose(page, "자료 붙여넣기");
+    const dialog = page.locator(".ms-paste"),
+      field = dialog.getByLabel("지도 자료", {exact: true});
+    await field.fill("기호\t위도\t경도\t값\t구간\nA\t37.57\t126.98\t100\t2");
+    await dialog
+      .getByRole("alert")
+      .getByText(/값과 구간/)
+      .first()
+      .waitFor();
+    assert(await button(dialog, "자료 적용").isDisabled());
+    await field.fill("기호\t위도\t경도\t값\nA\t37.57\t126.98\t100\nB\t35.18\t129.08\t400\nC\t35.15\t126.84\t245");
+    await dialog.getByLabel("원 크기", {exact: true}).selectOption("bands");
+    await shot("pin-scale-preview");
+    await field.press("Control+Enter");
+    await dialog.waitFor({state: "hidden"});
+    await wait(300);
+    const grip = studio(page).locator('[data-ms="pinRadius"] rect');
+    const key = studio(page).locator('[data-ms="pinLegend"]');
+    await key.waitFor();
+    const points = studio(page).locator('circle[data-ms="point"]');
+    const radii = () => points.evaluateAll((nodes) => nodes.map((p) => +p.getAttribute("r")));
+    await points.first().click({force: true});
+    await grip.waitFor();
+    await wait(220);
+    await shot("pin-scale-bands");
+    const r = await radii();
+    await drag(grip, 17, 0);
+    const larger = await radii();
+    assert(larger[0] > r[0]);
+    assert.equal(larger[1], r[1]);
+    assert.equal(await input(page, "지점 값").inputValue(), "100");
+    await input(page, "지점 구간").selectOption("3");
+    await wait(300);
+    assert(await input(page, "지점 원 크기").locator("option[value=area]").isDisabled());
+    await input(page, "지점 값").fill("100");
+    await input(page, "지점 값").press("Enter");
+    await input(page, "지점 원 크기").selectOption("area");
+    await wait(260);
+    const previous = await radii();
+    await drag(grip, 10, 0);
+    const grown = await radii();
+    assert(grown[0] > previous[0] && grown[1] > previous[1]);
+    await shot("pin-scale-area");
+    await drag(key, -30, -40);
+    await result(page);
+    const m = await get();
+    assert.deepEqual(
+      m.pins.map((p) => p.value),
+      [100, 400, 245],
+    );
+    assert.equal(m.pinScale.mode, "area");
+    assert.equal(m.pinScale.referenceValue, 400);
+    assert(m.pinScale.referenceRadius > 0);
+    assert(m.pinScale.legend.x > 0);
+    await drag(h("지점 범례"), -25, 0);
+    assert((await get()).pinScale.legend.x < m.pinScale.legend.x);
+  },
+  async mapPointIntervals({page, wait, get, shot}) {
+    await startMap(page, "세계 지도");
+    await choose(page, "자료 붙여넣기");
+    const dialog = page.locator(".ms-paste"),
+      field = dialog.getByLabel("지도 자료", {exact: true});
+    await field.fill("경도,위도,구간\n-43.21,-22.9,3\n-70.67,-33.45,2\n-60,-3,1");
+    await dialog.getByLabel("입력 지점에 지도 맞춤").check();
+    await field.press("Control+Enter");
+    await dialog.waitFor({state: "hidden"});
+    await wait(330);
+    await input(page, "2구간 이름").fill("중간");
+    await input(page, "2구간 이름").press("Enter");
+    await wait(230);
+    await shot("pin-scale-world");
+    await result(page);
+    const m = await get();
+    assert.equal(m.pinScale.bands[1].label, "중간");
+    assert.deepEqual(
+      m.pins.map((p) => p.band),
+      [3, 2, 1],
+    );
+    assert(m.pins.every((p) => p.value === undefined));
+    const b = await page.locator(".drawing text[data-label-index]").filter({hasText: "중간"}).first().boundingBox();
+    await page.mouse.dblclick(b.x + b.width / 2, b.y + b.height / 2);
+    const edit = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    await edit.fill("500 이상");
+    await edit.press("Enter");
+    await wait(350);
+    assert.equal((await get()).pinScale.bands[1].label, "500 이상");
+  },
   async mapSiteImport({page, wait, get, shot}) {
     await startMap(page);
     await choose(page, "자료 붙여넣기");

@@ -79,6 +79,10 @@ export interface CoordinateLabel {
   fontSize?: number;
 }
 export interface MapPin {
+  /** Magnitude used by a map's area or interval symbols. */
+  value?: number;
+  /** One-based band for sources that only provide an interval. */
+  band?: number;
   lon: number;
   lat: number;
   label: string;
@@ -159,9 +163,11 @@ export interface WorldMapMark {
   /** No dash uses the atlas style, [] is a solid line. */
   borderStyle?: MapLineStyle;
   equatorLabel?: boolean;
+  equatorSide?: "left" | "right";
   fontSize?: number;
   countries?: MapRegion[];
   divisions?: MapDivisions;
   classes?: MapClasses;
+  pinScale?: import("./pin-scale.js").PinScale;
   pins?: MapPin[];
 }

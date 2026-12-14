@@ -83,6 +83,7 @@ export const products = {
       "classes",
       "data",
       "sites",
+      "pointScale",
       "coordinates",
       "peninsula",
       "frame",

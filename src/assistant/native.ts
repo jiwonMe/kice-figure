@@ -49,11 +49,17 @@ const templateTerms: [keyof typeof presets, RegExp][] = [
   ["compositionChart", /연령층별인구비율|연령별인구구성비|누적막대.*점|인구비율.*아파트|막대와점/],
   ["demographicChart", /인구.*성비|성비.*인구|연령별인구|연령대별인구/],
   ["radarChart", /방사형(?:그래프|차트|도표)|레이더(?:그래프|차트)|거미줄(?:그래프|차트)|radarchart/],
-  ["bubbleChart", /거품(?:그래프|차트|도표)|버블(?:그래프|차트)|원의?(?:면적|넓이|크기)(?:으?로|가)|비례원(?:그래프|차트)|bubblechart/],
+  [
+    "bubbleChart",
+    /거품(?:그래프|차트|도표)|버블(?:그래프|차트)|원의?(?:면적|넓이|크기)(?:으?로|가)|비례원(?:그래프|차트)|bubblechart/,
+  ],
   ["comboChart", /복합그래프|혼합차트|이중축|두개의축|이중세로축|막대.*(?:선그래프|꺾은선|점그래프)|꺾은선.*막대/],
   ["lineChart", /꺾은선(?:차트|그래프)|데이터그래프|자료기반그래프/],
   ["scatter", /산점도|산포도|산포그래프/],
-  ["crossTable", /교차표|분할표|이원표|(?:사선|대각선)(?:으로나눈|이있는|을넣은)?(?:셀|머리글|표|헤더)|표.*(?:사선|대각선)|대각선.*자료표/],
+  [
+    "crossTable",
+    /교차표|분할표|이원표|(?:사선|대각선)(?:으로나눈|이있는|을넣은)?(?:셀|머리글|표|헤더)|표.*(?:사선|대각선)|대각선.*자료표/,
+  ],
   ["table", /(?:^|자료|데이터|행|열)표(?:[를에로는가만도]?그려|으로|형식|정리|삽입)|^(?:표|테이블)$|셀병합|행과열/],
   ["fraction", /분자와분모|분수식/],
   ["setDiagram", /교집합|여집합|합집합|전체집합|벤다이어그램|벤도표|집합관계/],
@@ -81,5 +87,20 @@ export function relatedPresets(task: string) {
     .toLowerCase()
     .replace(/[\s·,.-]/g, "");
   const exact = Object.keys(presets).filter((key) => new RegExp("\\b" + key + "\\b", "i").test(task));
-  return [...new Set([...exact, ...templateTerms.filter(([, re]) => re.test(query)).map(([key]) => key)])];
+  return [
+    ...new Set([
+      ...exact,
+      ...templateTerms
+        .filter(
+          ([key, re]) =>
+            re.test(query) &&
+            !(
+              key === "bubbleChart" &&
+              /지도|도형표현도|비례기호도/.test(query) &&
+              !/거품|버블|산점도|비례원(?:그래프|차트)/.test(query)
+            ),
+        )
+        .map(([key]) => key),
+    ]),
+  ];
 }

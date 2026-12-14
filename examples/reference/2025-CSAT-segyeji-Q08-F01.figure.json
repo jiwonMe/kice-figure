@@ -1,0 +1,194 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 765, "height": 470},
+  "description": "2025-CSAT-segyeji-Q08-F01 · 남아메리카 주요 도시의 인구 구간과 네 국가의 인구 분포 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 2018년 도판의 원 크기를 세 구간으로 판독했다. 개별 도시 인구는 추정하지 않았다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "worldMap",
+      "name": "남아메리카 주요 도시의 인구 규모",
+      "x": 8.33,
+      "y": 38.2,
+      "width": 367.83,
+      "height": 400.35,
+      "projection": "miller",
+      "centralMeridian": -50.62161,
+      "scale": 5.184388,
+      "equator": 71.1616,
+      "stretchY": 0.998946,
+      "fontSize": 25.6,
+      "strokeWidth": 0.04,
+      "stroke": "#181818",
+      "waterFill": "#e4e4e4",
+      "pins": [
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 3, "lon": -74.08147, "lat": 4.71024},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 3, "lon": -43.25237, "lat": -22.90496},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 3, "lon": -46.67997, "lat": -23.49071},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 2, "lon": -43.92941, "lat": -19.9326},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 2, "lon": -70.60372, "lat": -33.49284},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -74.62734, "lat": 10.86032},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -75.40468, "lat": 10.23766},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -73.25013, "lat": 7.36719},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -75.69594, "lat": 6.41774},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -76.64687, "lat": 3.64813},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -48.61463, "lat": -1.29526},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -44.45213, "lat": -2.35691},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -60.16662, "lat": -2.89141},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -38.69832, "lat": -3.5646},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -42.96497, "lat": -4.90807},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -35.38259, "lat": -5.68217},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -34.94474, "lat": -7.94447},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -35.02189, "lat": -6.89394},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -35.9246, "lat": -9.51029},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -38.65974, "lat": -12.86697},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -48.02054, "lat": -15.61522},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -49.3881, "lat": -16.54513},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -40.4613, "lat": -20.18126},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -47.07346, "lat": -22.90862},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -46.31927, "lat": -23.98186},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -49.47683, "lat": -25.27977},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -48.99654, "lat": -26.19439},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -48.7265, "lat": -27.47738},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -51.37484, "lat": -29.93423},
+        {"label": "", "dx": 0.0, "dy": 0.0, "band": 1, "lon": -56.05234, "lat": -34.86665}
+      ],
+      "countries": [
+        {"id": "170", "fill": "#b2b2b2"},
+        {"id": "076", "fill": "#b2b2b2"},
+        {"id": "152", "fill": "#b2b2b2"},
+        {"id": "858", "fill": "#b2b2b2"}
+      ],
+      "detail": 0.34,
+      "islandMinArea": 3.4,
+      "pinScale": {
+        "mode": "bands",
+        "strokeWidth": 0.92,
+        "bands": [
+          {"min": 100, "radius": 4.74, "fill": "#ffffff"},
+          {"min": 500, "radius": 8.49, "fill": "#7f7f7f"},
+          {"min": 1000, "radius": 13.05, "fill": "#4d4d4d"}
+        ],
+        "legend": {
+          "title": "〈인구 규모〉",
+          "unit": "(만 명)",
+          "fontSize": 15.63,
+          "padding": 6.77,
+          "gap": 5.12,
+          "spacing": 2.62,
+          "width": 162.26,
+          "strokeWidth": 0.93
+        }
+      },
+      "borders": true,
+      "borderScope": {"mode": "each", "ids": ["170", "076", "152", "858", "600", "068", "218"]},
+      "borderStyle": {"strokeWidth": 0.92, "dash": []},
+      "equatorLabel": true,
+      "equatorSide": "right"
+    },
+    {
+      "type": "table",
+      "name": "국가별 도시·촌락과 수도 인구",
+      "x": 406.33,
+      "y": 50.61,
+      "columns": [{"width": 67.12}, {"width": 94.46}, {"width": 96.25}, {"width": 92.65}],
+      "rows": [
+        {
+          "height": 53.83,
+          "cells": [
+            {"text": "국가", "fill": "#e4e4e4"},
+            {"text": "도시 인구", "fill": "#e4e4e4"},
+            {"text": "촌락 인구", "fill": "#e4e4e4"},
+            {"text": "수도 인구", "fill": "#e4e4e4"}
+          ]
+        },
+        {"height": 53.68, "cells": [{"text": "(가)", "fontSize": 24.61}, "18,255", "2,832", "447"]},
+        {"height": 53.76, "cells": [{"text": "(나)", "fontSize": 24.61}, "3,996", "951", "1,057"]},
+        {"height": 53.95, "cells": [{"text": "(다)", "fontSize": 24.61}, "1,593", "226", "668"]},
+        {"height": 53.84, "cells": [{"text": "(라)", "fontSize": 24.61}, "331", "16", "174"]}
+      ],
+      "stroke": "#151515",
+      "strokeWidth": 0.94,
+      "fontSize": 20.37,
+      "padding": 3,
+      "fit": true,
+      "doubleRules": [{"afterColumn": 3, "offset": -3.24}]
+    },
+    {
+      "type": "text",
+      "name": "〈주요 도시 분포〉",
+      "encode": {
+        "update": {
+          "x": {"value": 192.29},
+          "y": {"value": 19.23},
+          "text": {"value": "〈주요 도시 분포〉"},
+          "fontSize": {"value": 22},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "〈인구 분포〉",
+      "encode": {
+        "update": {
+          "x": {"value": 582.35},
+          "y": {"value": 19.23},
+          "text": {"value": "〈인구 분포〉"},
+          "fontSize": {"value": 22},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(만 명)",
+      "encode": {
+        "update": {
+          "x": {"value": 756.18},
+          "y": {"value": 38.44},
+          "text": {"value": "(만 명)"},
+          "fontSize": {"value": 16.8},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊주요 도시와 수도의 인구는 국제 연합(UN",
+      "encode": {
+        "update": {
+          "x": {"value": 10.23},
+          "y": {"value": 451.54},
+          "text": {"value": "＊주요 도시와 수도의 인구는 국제 연합(UN) 기준 대도시권 및 도시 인구임."},
+          "fontSize": {"value": 17.62},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"},
+          "font": {"value": "kice:serif"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(2018년)",
+      "encode": {
+        "update": {
+          "x": {"value": 756.19},
+          "y": {"value": 451.54},
+          "text": {"value": "(2018년)"},
+          "fontSize": {"value": 18.47},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

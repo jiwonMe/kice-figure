@@ -72,6 +72,7 @@ const labels: Record<string, string> = {
   value: '값',
   fill: '색상',
   radius: '반경',
+  band: '구간',
   leader: '지시선',
 }
 // A route references the ordered pins. Both the grid and the inspector
@@ -95,7 +96,11 @@ export function recordSheet(doc: Document, path: Path, mode: RecordMode = 'data'
   const owner = at(doc, path.slice(0, -1))
   const defaults: RecordNode =
     mode === 'pins'
-      ? { label: '', lon: 0, lat: 0, dx: 0, dy: -18, leader: false, radius: 5, strokeWidth: 0 }
+      ? {
+          label: '', lon: 0, lat: 0, dx: 0, dy: -18, leader: false, radius: 5, strokeWidth: 0,
+          ...(owner.pinScale && { value: 0 }),
+          ...(owner.pinScale?.mode === 'bands' && { band: 1 }),
+        }
       : mode === 'regions'
         ? { id: '', ...(owner.classes && { value: 0 }), label: '', fill: '', dx: 0, dy: 0 }
         : {}
@@ -142,6 +147,11 @@ export function recordSheet(doc: Document, path: Path, mode: RecordMode = 'data'
         next[y] = empty(y)
       }
       const record = next[y]
+      if (mode === 'pins') {
+        const value = line[keys.indexOf('value') - col]?.trim()
+        const band = line[keys.indexOf('band') - col]?.trim()
+        if (value && band) throw Error(`${y + 1}행에 값과 구간 중 하나만 입력하세요.`)
+      }
       line.forEach((text, dx) => {
         const x = col + dx,
           key = keys[x],
@@ -159,6 +169,8 @@ export function recordSheet(doc: Document, path: Path, mode: RecordMode = 'data'
             : convert(text, records[y]?.[key] ?? samples[x], pos)
         Object.defineProperty(record, key, { value: v, enumerable: true, configurable: true, writable: true })
         if (mode === 'regions' && key === 'value') delete record.fill
+        if (mode === 'pins' && key === 'value') delete record.band
+        if (mode === 'pins' && key === 'band') delete record.value
       })
       if (mode === 'regions' && !record.id) throw Error('지역 코드를 입력하세요.')
     })
