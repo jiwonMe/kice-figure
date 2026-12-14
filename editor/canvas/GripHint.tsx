@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import './grip-hint.css'
 
 type Context = { x: number; y: number; name: string; details?: string; value?: string; avoid?: Element | null }
-const targets = '[data-mid], [data-resize-selection], [data-page-edge], [data-gap], .size-button'
+const targets = '[data-mid], [data-resize-selection], [data-page-edge], [data-gap], .size-button, .mc-point-value'
 const normalize = (s: string) => s.replace(/\s+/g, ' ').trim()
 
 // Keep shortcuts distinct from the operation. aria-description always retains
@@ -74,25 +74,30 @@ export function useGripHint() {
   function clear() {
     set(undefined)
   }
-  function start(e: Pointer<SVGSVGElement>) {
+  function start(e: Pointer<Element>) {
     if (e.buttons || e.pointerType === 'touch') return
     const g = (e.target as Element).closest(targets)
     if (!g || !e.currentTarget.contains(g)) return
     if (e.relatedTarget instanceof Node && g.contains(e.relatedTarget)) return
+    if (
+      g.matches('[data-part="point"][aria-pressed="true"]') &&
+      e.currentTarget.parentElement?.querySelector('.mc-motion-bar')
+    )
+      return
     const name = g.getAttribute('aria-label')
     if (name)
       set({
         x: e.clientX,
         y: e.clientY,
         name,
-        avoid: e.currentTarget.parentElement?.querySelector('[data-slot="point-motion"]'),
+        avoid: g.closest('.mc-motion-bar') ?? e.currentTarget.parentElement?.querySelector('.mc-motion-bar'),
         details: g.getAttribute('aria-description') ?? '',
         value: g.getAttribute('data-value') ?? '',
       })
   }
   const events = {
     onPointerOver: start,
-    onPointerOut(e: Pointer<SVGSVGElement>) {
+    onPointerOut(e: Pointer<Element>) {
       const g = (e.target as Element).closest(targets)
       if (g && (!(e.relatedTarget instanceof Node) || !g.contains(e.relatedTarget))) clear()
     },

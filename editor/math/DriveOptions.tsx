@@ -29,7 +29,7 @@ export function dimension(m: Motion, q: Declaration) {
 export type DrivePreview = { id: string; name: string }
 export type InspectDrive = (preview?: DrivePreview) => void
 
-function Direction({ drive }: { drive: Drive }) {
+export function Direction({ drive }: { drive: Drive }) {
   if (drive.inactive || drive.axis === undefined) return null
   if (!drive.axis) return <Move className="mc-direction" aria-hidden />
   const angle = Math.atan2(drive.axis.y, drive.axis.x)

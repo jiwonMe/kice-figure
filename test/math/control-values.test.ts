@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {controlValues, writeControlValues} from "../../src/math/motion/control-values.js";
+import {
+  controlValues,
+  displayedControl,
+  offsetControl,
+  writeControlValues,
+} from "../../src/math/motion/control-values.js";
 import {choice, pointMotions} from "../../src/math/motion/inputs.js";
 import {effectiveDrives} from "../../src/math/motion/study.js";
 import {readSource} from "../../src/math/source.js";
@@ -73,4 +78,22 @@ test("a projected point moves both support endpoints by a signed delta, ignoring
   assert.deepEqual(s.byId.get("A")!.positional, ["1", "1.5"]);
   assert.deepEqual(s.byId.get("B")!.positional, ["5", "1.5"]);
   assert.equal(s.byId.get("P")!.fields.t, "0.25");
+  assert.equal(displayedControl(s, a.fields[0]), -0.5);
+});
+
+test("point grip edits use displayed units, clamp segments and wrap circles", () => {
+  const angle = controls(sample, "arc");
+  const field = angle.fields[0];
+  assert.equal(offsetControl(field, 90, -2, {shiftKey: true}), 70);
+  assert.equal(offsetControl(field, 90, 1, {altKey: true}), 90.1);
+  assert.equal(displayedControl(readSource(angle.edit("45")), field), 45);
+  const t = controls(mathPresets.mathFunction.dsl, "P").fields[0];
+  assert.equal(offsetControl(t, 0.99, 6), 1);
+  assert.equal(offsetControl({...t, input: {...t.input, lo: undefined, hi: undefined, circular: true}}, 0.99, 6), 0.02);
+  const q = controls(mathPresets.mathArea.dsl, "Q", "변수 slope");
+  const v = q.fields[0];
+  const slider = {...v, input: {...v.input, lo: 0, hi: 1, step: 0.25}, step: 0.25};
+  assert.equal(offsetControl(slider, 0.51, 1, {altKey: true}), 0.51);
+  assert.equal(offsetControl(slider, 0.51, 1), 0.75);
+  assert.equal(displayedControl(readSource(q.edit("0.623")), v), 0.623);
 });

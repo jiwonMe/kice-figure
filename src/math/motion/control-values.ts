@@ -1,5 +1,6 @@
 import {numericExpression} from "../../workspace/numeric-expression.js";
-import {inputWriter, type Drive, type Input} from "./inputs.js";
+import {inputsOf} from "../parameters.js";
+import {normalized, snapSliders, inputWriter, type Drive, type Input} from "./inputs.js";
 import {external, localPoint, numeric} from "./local.js";
 import type {Source} from "../source.js";
 
@@ -67,6 +68,38 @@ export function controlValues(source: Source, id: string, drive: Drive): Control
       return {input, name: prefix + ({x: "공간 X", y: "깊이 Y", z: "높이 Z"}[field] ?? field), value, step: 0.01};
     return {input, name, value, step: field === "t" ? 0.005 : 0.01};
   });
+}
+
+/** Increment the displayed quantity. Slider ticks belong to a drag, not
+ * to algebraic entry. Preserve an off-grid start until the first tick. */
+export function offsetControl(
+  {input, step}: ControlValue,
+  start: number,
+  ticks: number,
+  keys: {shiftKey?: boolean; altKey?: boolean} = {},
+) {
+  if (!ticks) return start;
+  const factor = keys.shiftKey ? 10 : keys.altKey ? 0.1 : 1;
+  const n = start + ticks * step * factor;
+  if (!Number.isFinite(n)) return start;
+  const bounded = Math.max(input.lo ?? -Infinity, Math.min(input.hi ?? Infinity, +n.toPrecision(13)));
+  return normalized(input, snapSliders([{...input, value: start}], [bounded])[0]);
+}
+
+/** Read an absolute value or a displacement from a provisional diagram.
+ * Its projection may have moved both endpoints without changing the original
+ * drag setting, and an arc still stores radians in the drawing. */
+export function displayedControl(source: Source, field: ControlValue) {
+  const {owner, field: key, value} = field.input;
+  const row = source.byId.get(owner);
+  const number =
+    owner === "@"
+      ? inputsOf(source).get(key)?.value
+      : row?.kind === "FreePoint"
+        ? Number(row.positional[key === "x" ? 0 : 1])
+        : Number(row?.fields[key]);
+  if (number == null || !Number.isFinite(number)) return field.value;
+  return field.kind === "delta" ? number - value : field.kind === "degrees" ? (number * 180) / Math.PI : number;
 }
 
 export function writeControlValues(source: Source, controls: ControlValue[], raw: (string | undefined)[]) {

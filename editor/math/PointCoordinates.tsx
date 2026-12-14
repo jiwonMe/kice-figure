@@ -24,6 +24,7 @@ type Props = {
   output: Output
   mark: MathDiagramMark
   mode?: InputMode
+  fieldIndex?: number
   settings?: ReactNode
   canPosition: boolean
   canAdjust: boolean
@@ -63,9 +64,11 @@ export function PointCoordinates(props: Props) {
           onOpenAutoFocus={(e) => {
             e.preventDefault()
             const form = e.target as HTMLElement
-            form
-              .querySelector<HTMLElement>(mode === 'drag' ? '.mc-drag-toggle' : 'input:enabled')
-              ?.focus({ preventScroll: true })
+            const target =
+              mode === 'values'
+                ? form.querySelectorAll<HTMLInputElement>('input[type="text"]')[props.fieldIndex ?? 0]
+                : form.querySelector<HTMLElement>(mode === 'drag' ? '.mc-drag-toggle' : 'input:enabled')
+            target?.focus({ preventScroll: true })
           }}
           onCloseAutoFocus={(e) => e.preventDefault()}
           onEscapeKeyDown={(e) => {

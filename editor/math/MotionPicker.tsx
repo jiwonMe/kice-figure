@@ -19,15 +19,17 @@ import {
 import type { Constant } from '../../src/math/motion/constants'
 import { kindTitle } from '../../src/math/edit'
 import { pointStack } from '../../src/math/motion/stack'
-import { choice, type Motion } from '../../src/math/motion/inputs'
+import { choice, keyOf, type Motion } from '../../src/math/motion/inputs'
 import { coordinateLinks } from '../../src/math/coordinate-links'
 import { ReleaseLinks } from './CoordinateLinker'
 import { DragSettings } from './DragSettings'
 import { dragInputs, hasDragSetting } from '../../src/math/motion/drag-settings'
-import { DriveOptions, dimension, type InspectDrive } from './DriveOptions'
+import { DriveOptions, Direction, dimension, type InspectDrive } from './DriveOptions'
 import { readSource, type Declaration, type Source } from '../../src/math/source'
 import type { MathDiagramMark } from '../../src/math/types'
 import { useMotionPosition } from './motion-position'
+import { controlValues } from '../../src/math/motion/control-values'
+import { PointScrub, scrubWidth } from './PointScrub'
 import { PointCoordinates, type InputMode } from './PointCoordinates'
 import type { Output } from './math-runtime'
 import {
@@ -90,7 +92,12 @@ export function MotionPicker({
   rename,
   direct,
 }: Props) {
-  const [mode, position] = useState<InputMode>()
+  const [mode, setMode] = useState<InputMode>()
+  const [fieldIndex, setIndex] = useState(0)
+  const position = (next?: InputMode, index = 0) => {
+    setIndex(index)
+    setMode(next)
+  }
   const ins = output.inspection
   const current = choice(m, drive)
   const canPosition = !!(current && ins.frame && row.kind !== 'Point3D')
@@ -136,9 +143,19 @@ export function MotionPicker({
     const q = readSource(proposal.dsl).byId.get(m.id)
     return q && dimension(m, q)?.join(' ')
   }, [proposal, !!local, m])
-  const nameWidth =
-    (current || instant ? Math.min(195, Math.max(96, 84 + compact.length * 10)) : 106) + (stacked ? 25 : 0)
-  const span = nameWidth + (editable ? 28 : 0)
+  const fields = useMemo(() => {
+    if (!canAdjust || !current || current.inactive || current.inputs.length > 2) return []
+    const values = controlValues(source, m.id, current)
+    return values.length <= 2 || (values.length === 3 && m.local === 'space' && !current.support) ? values : []
+  }, [source, canAdjust, current, m.id, m.local])
+  const width = scrubWidth(fields.length)
+  const caption = width && local ? local[0] : (readout ?? compact)
+  const nameWidth = Math.min(
+    258 - width,
+    (current || instant ? Math.min(195, Math.max(96, (width && local ? 53 : 84) + caption.length * 10)) : 106) +
+      (stacked ? 25 : 0),
+  )
+  const span = nameWidth + width + (editable ? 28 : 0)
   const { bar, placement } = useMotionPosition(p, source, output, z, span)
   if (!p || !placement) return null
   const { left, top } = placement
@@ -194,7 +211,13 @@ export function MotionPicker({
                 <Move aria-hidden />
               )
             ) : current ? (
-              <Link2 aria-hidden />
+              current.inactive ? (
+                <LockKeyhole aria-hidden />
+              ) : current.axis !== undefined ? (
+                <Direction drive={current} />
+              ) : (
+                <Link2 aria-hidden />
+              )
             ) : constants.length ? (
               <Variable aria-hidden />
             ) : (
@@ -202,7 +225,7 @@ export function MotionPicker({
             )}
             <span>
               {stacked && m.local !== 'free' && m.id + ' · '}
-              {readout ?? compact}
+              {caption}
             </span>
             {!local && current && !current.inactive && '연동'}
             <ChevronDown aria-hidden />
@@ -329,8 +352,22 @@ export function MotionPicker({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+      {fields.length > 0 && (
+        <PointScrub
+          key={fields.map((q) => keyOf(q.input)).join(',')}
+          id={m.id}
+          fields={fields}
+          mark={mark}
+          source={source}
+          proposal={proposal}
+          preview={preview}
+          apply={apply}
+          edit={(index) => position('values', index)}
+        />
+      )}
       {editable && current && (
         <PointCoordinates
+          fieldIndex={fieldIndex}
           id={m.id}
           row={row}
           mark={mark}

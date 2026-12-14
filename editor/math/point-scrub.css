@@ -1,0 +1,60 @@
+.mc-point-values {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+}
+.mc-paper .mc-motion-bar button.mc-point-value {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 0;
+  padding: 0 5px;
+  gap: 4px;
+  box-shadow: inset 1px 0 #ffffff15;
+  color: #e8e8e8;
+  font-variant-numeric: tabular-nums;
+  background: #ffffff08;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+}
+.mc-point-value b,
+.mc-point-value svg {
+  color: #b49ae5;
+  font-weight: 500;
+  font-size: 10px;
+}
+.mc-point-value span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mc-paper .mc-motion-bar button.mc-point-value:is(:hover, :focus-visible, [data-active]) {
+  color: white;
+  background: #0b75c1;
+  outline: none;
+}
+.mc-paper .mc-motion-bar button.mc-point-value:focus-visible {
+  box-shadow: inset 0 0 0 1.5px #90ceff;
+}
+.mc-paper .mc-motion-bar button.mc-point-value[data-invalid] {
+  background: #a3382b;
+}
+.mc-point-value:is(:hover, :focus-visible, [data-active]) :is(b, svg) {
+  color: #fff;
+}
+.mc-point-value small {
+  position: absolute;
+  pointer-events: none;
+  top: calc(100% + 5px);
+  background: #2c2c2c;
+  padding: 6px 8px;
+  line-height: 1.5;
+  white-space: normal;
+  border-radius: 5px;
+  width: max-content;
+  max-width: 176px;
+  font-size: 11px;
+  word-break: keep-all;
+  color: white;
+  box-shadow: 0 1px 5px #0002;
+}

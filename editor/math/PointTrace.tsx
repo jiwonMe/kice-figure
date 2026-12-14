@@ -9,6 +9,25 @@ import type { MathInspection, Vec } from '../../src/math/types'
 const blue = '#0d99ff',
   violet = '#9747ff'
 
+export function motionCursor(motion: Motion, name?: string) {
+  const group = choice(motion, name) ?? motion.prospective
+  if (!group) return motion.constants?.length ? 'pointer' : 'default'
+  if (group.inactive) return 'pointer'
+  const axis = group.axis
+  if (!axis || group.tracks?.length || (motion.local === 'turn' && !group.support)) return 'move'
+  // Use a bidirectional resize cursor only while the visible locus stays
+  // close to its tangent. A circle or a sharply curved path remains a move.
+  if (
+    group.locus?.arms.some(({ points }) => {
+      const chord = toward(points[0], points.at(-1))
+      return chord && Math.abs(chord.x * axis.y - chord.y * axis.x) > 0.16
+    })
+  )
+    return 'move'
+  const octant = Math.round((4 * Math.atan2(axis.y, axis.x)) / Math.PI)
+  return ['ew-resize', 'nwse-resize', 'ns-resize', 'nesw-resize'][(octant + 4) % 4]
+}
+
 export function motionHint(motion: Motion, q: Declaration, name?: string) {
   const mode = choice(motion, name)
   const drive = mode?.caption ?? mode?.name

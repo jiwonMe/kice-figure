@@ -6,7 +6,7 @@ import { MathStyleGrips } from './MathStyleGrips'
 import { memo, useId, useMemo, Fragment } from 'react'
 import { type Source } from '../../src/math/source'
 import { linkedPoints, kindTitle } from '../../src/math/edit'
-import { motionHint, PointTrace, PointGlyph } from './PointTrace'
+import { motionCursor, motionHint, PointTrace, PointGlyph } from './PointTrace'
 import type { Motions } from '../../src/math/motion/inputs'
 import { unitFor, type Handle } from '../../src/math/manipulate'
 import { coordinates, length } from '../../src/math/coordinates'
@@ -384,7 +384,14 @@ export function MathGizmos({
             aria-pressed={active.has(id)}
             transform={'translate(' + p.x + ' ' + p.y + ') scale(' + 1 / z + ')'}
             pointerEvents="all"
-            style={{ cursor: tool !== 'select' ? 'crosshair' : picking ? 'pointer' : drag ? 'move' : 'pointer' }}
+            style={{
+              cursor:
+                tool !== 'select'
+                  ? 'crosshair'
+                  : picking || !drag
+                    ? 'pointer'
+                    : motionCursor(motion, drivers.get(id)),
+            }}
             aria-label={id + ' · ' + name}
             aria-description={tip + (stacked ? ' · Alt 클릭으로 겹친 점 전환' : '')}
           >

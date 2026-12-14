@@ -3,7 +3,7 @@ import './parameters.css'
 import { useRef } from 'react'
 import { MoveHorizontal } from 'lucide-react'
 import { numericExpression } from '../../src/workspace/numeric-expression'
-import type { ControlValue } from '../../src/math/motion/control-values'
+import { offsetControl, type ControlValue } from '../../src/math/motion/control-values'
 
 type Modifiers = { shiftKey: boolean; altKey: boolean }
 type Props = {
@@ -15,7 +15,7 @@ type Props = {
 const formatted = (n: number) => String(+n.toPrecision(11))
 
 export function ControlField({ field, raw, change }: Props) {
-  const { input, name, value, unit, step } = field
+  const { input, name, value, unit } = field
   const range =
     input.step && input.lo != null && input.hi != null
       ? { lo: input.lo, hi: input.hi, step: input.step }
@@ -26,9 +26,7 @@ export function ControlField({ field, raw, change }: Props) {
     return (raw != null ? numericExpression(raw) : undefined) ?? value
   }
   function nudge(start: number, count: number, e: Modifiers) {
-    const adjusted = start + count * step * (e.shiftKey ? 10 : e.altKey ? 0.1 : 1)
-    const v = Math.max(input.lo ?? -Infinity, Math.min(input.hi ?? Infinity, adjusted))
-    change(formatted(v))
+    change(formatted(offsetControl(field, start, count, e)))
   }
   return (
     <>

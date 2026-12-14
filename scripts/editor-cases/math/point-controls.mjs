@@ -139,7 +139,7 @@ export default {
     await wait(210);
     const box = await key.boundingBox();
     assert(box.x >= 0 && box.x + box.width <= 390);
-    const mode = direct.locator('[data-slot="point-motion"]');
+    const mode = direct.locator('.mc-motion-bar');
     assert.match(await mode.innerText(), /114°/);
     await key.click();
     const dialog = page.getByRole("dialog", {name: "P 위치 입력"});
