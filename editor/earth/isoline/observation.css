@@ -1,0 +1,384 @@
+.ob-dialog[data-slot='dialog-content'] {
+  color-scheme: dark;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 0;
+  width: min(1120px, 94vw);
+  max-width: none;
+  max-height: 92dvh;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid #ffffff1c;
+  border-radius: 14px;
+  box-shadow:
+    0 24px 80px #0009,
+    0 3px 12px #0003;
+  overflow: hidden;
+  font: 12px/1.45 var(--font);
+  word-break: keep-all;
+}
+.ob-dialog :is(button, select, input, textarea) {
+  font: inherit;
+}
+.ob-dialog button:not([data-slot='dialog-close']) {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+  height: 29px;
+  color: #ddd;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.ob-dialog button svg,
+.ob-heading svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.8;
+}
+.ob-dialog button:not(:disabled):hover {
+  background: #ffffff12;
+  color: white;
+}
+.ob-dialog button[aria-pressed='true'] {
+  background: #0d99ff27;
+  color: #9dd6ff;
+}
+.ob-dialog :disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.ob-dialog :focus-visible {
+  outline: 2px solid #0d99ff;
+  outline-offset: -2px;
+}
+.ob-dialog :is(small, .ob-meta, .ob-sample, .ob-footer span) {
+  font-size: 11.5px;
+  color: var(--sub);
+}
+.ob-heading {
+  padding: 17px 44px 15px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.ob-heading [data-slot='dialog-title'] {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 22px;
+  color: var(--text);
+}
+.ob-heading svg {
+  width: 19px;
+  height: 19px;
+  color: #91cfff;
+}
+.ob-heading [data-slot='dialog-description'] {
+  font: inherit;
+  color: var(--sub);
+  margin-top: 5px;
+}
+.ob-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.ob-content :is(.ob-data, .ob-right) {
+  min-width: 0;
+  padding: 18px 21px;
+}
+.ob-content .ob-right {
+  background: #242424;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ob-dialog :is(.ob-space, .ob-modes, .ob-sample, .ob-options, .ob-footer, .ob-route label) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ob-space {
+  justify-content: space-between;
+}
+.ob-dialog .ob-modes {
+  padding: 2px;
+  gap: 2px;
+  background: #1c1c1c;
+  border-radius: 8px;
+}
+.ob-dialog .ob-modes button[aria-pressed='true'] {
+  background: #444;
+  color: white;
+  box-shadow: 0 1px 3px #0002;
+}
+.ob-dialog .ob-sample {
+  gap: 1px;
+}
+.ob-dialog .ob-sample button {
+  padding-inline: 7px;
+  color: #ddd;
+}
+.ob-dialog .ob-sample button:first-of-type {
+  margin-left: 5px;
+}
+.ob-dialog .sheet,
+.ob-dialog .ob-raw {
+  margin: 14px 0 0;
+}
+.ob-dialog .sheet-scroll {
+  max-height: 32dvh;
+  scroll-padding-top: 32px;
+}
+.ob-dialog .sheet :is(input, td) {
+  min-width: 42px;
+  height: 31px;
+}
+.ob-dialog .sheet input {
+  text-align: right;
+  padding: 0 7px;
+}
+.ob-dialog .sheet-tools button {
+  padding-inline: 5px;
+  height: 26px;
+  font-size: 11px;
+}
+.ob-dialog .sheet-tools svg {
+  width: 12px;
+  height: 12px;
+}
+.ob-dialog .sheet-tools {
+  padding-top: 5px;
+}
+.ob-raw textarea {
+  display: block;
+  width: 100%;
+  min-height: min(28dvh, 244px);
+  height: 253px;
+  max-height: 40dvh;
+  padding: 12px 14px;
+  background: #202020;
+  color: var(--text);
+  font:
+    13px/1.95 ui-monospace,
+    monospace;
+  tab-size: 5;
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  resize: vertical;
+  white-space: pre;
+  overflow: auto;
+  user-select: text;
+}
+.ob-raw small {
+  display: block;
+  margin: 9px 0;
+}
+.ob-dialog .ob-meta {
+  margin-top: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.ob-dialog .ob-meta button {
+  font-size: 11.5px;
+  height: 25px;
+}
+.ob-dialog .ob-settings {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 13px;
+}
+.ob-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.ob-dialog :is(.ob-settings, .ob-route) label {
+  font-size: 12px;
+  color: #d0d0d0;
+}
+.ob-dialog :is(.ob-fields input, select) {
+  background: #383838;
+  color: var(--text);
+  height: 31px;
+  border-radius: 6px;
+  padding-inline: 9px;
+  min-width: 0;
+  border: 1px solid transparent;
+}
+.ob-dialog select {
+  cursor: pointer;
+  padding-right: 4px;
+}
+.ob-dialog :is(.ob-fields input, select):hover {
+  border-color: #ffffff30;
+}
+.ob-dialog .ob-fields input {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+.ob-dialog .ob-options {
+  margin-top: 14px;
+  gap: 8px 16px;
+  justify-content: space-between;
+}
+.ob-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.ob-options input[type='checkbox'] {
+  margin: 0;
+  padding: 0;
+  accent-color: #0d99ff;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+.ob-dialog .ob-visual {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.ob-visual b {
+  font-weight: 600;
+  font-size: 13px;
+}
+.ob-window {
+  display: grid;
+  place-items: center;
+  background: #191919;
+  border-radius: 9px;
+  flex: 1;
+  margin: 16px 0 6px;
+  min-height: 220px;
+  padding: 14px;
+  container-type: size;
+}
+.ob-paper {
+  position: relative;
+  max-width: 100cqw;
+  max-height: 100cqh;
+  height: auto;
+  width: 100cqw;
+  overflow: hidden;
+}
+.ob-paper :is(.ob-render, .ob-points, .ob-render svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ob-paper .ob-render svg {
+  display: block;
+}
+.ob-dialog .ob-route {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 13px;
+}
+.ob-route label {
+  justify-content: space-between;
+}
+.ob-route small[data-warning='true'] {
+  color: #ffb783;
+}
+.ob-dialog .ob-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 210px;
+  flex: 1;
+  background: #201e1e;
+  border-radius: 8px;
+  padding: 30px;
+  color: #ffac98;
+  line-height: 1.7;
+}
+.ob-error svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+.ob-dialog .ob-footer {
+  justify-content: flex-end;
+  flex: none;
+  border-top: 1px solid var(--border);
+  padding: 13px 21px;
+  gap: 9px;
+}
+.ob-footer span {
+  margin-right: auto;
+}
+.ob-dialog .ob-footer button {
+  padding-inline: 14px;
+  height: 32px;
+  font-size: 12.5px;
+}
+.ob-dialog .ob-footer button.ob-primary {
+  background: #087fd5;
+  color: white;
+}
+.ob-dialog .ob-footer button.ob-primary:hover:not(:disabled) {
+  background: #0d99ff;
+}
+@media (max-width: 930px) {
+  .ob-content {
+    display: block;
+  }
+  .ob-content .ob-right {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .ob-window {
+    flex: none;
+    height: clamp(220px, 43vw, 340px);
+  }
+  .ob-dialog .sheet-scroll {
+    max-height: min(44dvh, 320px);
+  }
+}
+@media (max-width: 550px) {
+  .ob-dialog[data-slot='dialog-content'] {
+    width: 96vw;
+    max-height: 96dvh;
+  }
+  .ob-content :is(.ob-data, .ob-right) {
+    padding: 12px 14px;
+  }
+  .ob-dialog .ob-footer {
+    padding: 11px 14px;
+  }
+  .ob-heading {
+    padding: 12px 38px 11px 14px;
+  }
+  .ob-dialog .ob-footer span {
+    display: none;
+  }
+  .ob-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ob-dialog .ob-options label:first-child {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@container (max-width:560px) {
+  .iso-ink .plot-ink-row button span {
+    display: none;
+  }
+}

@@ -4,6 +4,7 @@ import {
   CopyPlus,
   Compass,
   MapPin,
+  Unlink2,
   Plus,
   Ruler,
   Spline,
@@ -11,6 +12,7 @@ import {
   Type,
   Undo2,
 } from 'lucide-react'
+import { ObservationButton } from './ObservationDialog'
 import { controls, Pick, type ScienceProps } from '../../properties/ScienceFields'
 import { Numeric, Section } from '../../properties/PropertyControls'
 import { Toggle } from '../../properties/DialFields'
@@ -63,6 +65,9 @@ export function IsolineControls(props: ScienceProps<Field>) {
   )
   const list = (
     <Section name={'등치선 · ' + g.lines.length}>
+      <div className="science-row">
+        <ObservationButton m={m} save={open} />
+      </div>
       <div className="iso-list" role="group" aria-label="등치선 목록">
         {m.lines.map((l, k) => (
           <button
@@ -248,6 +253,14 @@ export function IsolineControls(props: ScienceProps<Field>) {
           </Section>
         )}
         <Section name={i + 1 + '번 등치선'}>
+          {q.gridLevel != null && (
+            <div className="science-row">
+              <button title="관측표를 다시 적용해도 이 선을 유지합니다" onClick={() => clear([...l, 'gridLevel'])}>
+                <Unlink2 />
+                관측표에서 분리해 보관
+              </button>
+            </div>
+          )}
           {text([...l, 'value'], '수치')}
           {q.value && fraction != null && (
             <>

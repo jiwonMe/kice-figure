@@ -18,6 +18,7 @@ import {
   type FieldEdit,
 } from '../../../src/earth/isoline/edit'
 import { node, round, type Document } from '../../model'
+import { ObservationButton } from './ObservationDialog'
 import { Badge } from '../../canvas/GripPrimitives'
 import { useLayerOrigin } from '../../canvas/useLayerOrigin'
 import type { Handle } from '../../canvas/gizmo'
@@ -258,6 +259,7 @@ export function useIsolineInk({ doc, id, z, svg, enabled, focusPart, editPart }:
             <span>{label}</span>
           </button>
         ))}
+        {!mode && <ObservationButton compact m={m} save={save} typography={doc.typography} />}
         {selected != null && !mode && (
           <>
             <i />

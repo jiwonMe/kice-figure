@@ -1,3 +1,4 @@
+import {labelBox} from "../../graphics/diagram-label.js";
 import {levelPaths} from "./march.js";
 import {fieldLine, fieldLayout} from "./layout.js";
 import {hatchDefaults} from "./actions.js";
@@ -104,7 +105,24 @@ function observationLines(m: Field, grid: ObservationGrid) {
         labels: [],
         ...(major && {strokeWidth: +(sw * 1.65).toFixed(3)}),
       };
-      if (hollows && p.depression) q.hachures = hatchDefaults(m);
+      if (hollows && p.depression) {
+        // Keep ticks inside small or narrow rings. Twice the area over
+        // perimeter equals the radius for a circle.
+        let twiceArea = 0,
+          perimeter = 0;
+        for (const [i, a] of p.points.entries()) {
+          const b = p.points[(i + 1) % p.points.length];
+          twiceArea += a.x * b.y - a.y * b.x;
+          perimeter += Math.hypot(b.x - a.x, b.y - a.y);
+        }
+        const suggested = hatchDefaults(m),
+          radius = Math.abs(twiceArea) / perimeter;
+        if (radius > sw)
+          q.hachures = {
+            length: Math.min(suggested.length, radius * 0.42),
+            spacing: Math.min(suggested.spacing, Math.max(sw * 3, perimeter / 5)),
+          };
+      }
       lines.push(q);
     }
   }
@@ -117,6 +135,11 @@ type Area = Point & {w: number; h: number};
 function placeNumbers(m: Field, lines: ContourLine[], fs: number, majorOnly: boolean) {
   const g = fieldLayout(m);
   const occupied: Area[] = g.sites.map(({x, y, radius}) => ({x, y, w: radius + fs, h: radius + fs}));
+  for (const site of g.sites)
+    if (site.s.label) {
+      const b = labelBox(site.s.label, site, fs, 0, -fs * 0.9);
+      occupied.push({x: b.x, y: b.y, w: b.width * 0.55, h: b.height * 0.55});
+    }
   if (m.north) occupied.push({...m.north, w: m.north.height * 0.55, h: m.north.height * 0.65});
   if (m.scaleBar)
     occupied.push({
@@ -160,7 +183,7 @@ function placeNumbers(m: Field, lines: ContourLine[], fs: number, majorOnly: boo
     if (majorOnly && !line.q.strokeWidth) continue;
     const width = printLabelWidth(line.text, line.fs),
       ruler = line.ruler;
-    if (ruler.length < width + fs * 1.2) continue;
+    if (ruler.length < width + fs * 1.2 || (line.q.closed && ruler.length < 3.4 * (width + fs * 0.6))) continue;
     let best: (Area & {f: number; score: number}) | undefined;
     const half = width / 2 + fs * 0.22,
       r = fs * 0.59;
@@ -172,7 +195,19 @@ function placeNumbers(m: Field, lines: ContourLine[], fs: number, majorOnly: boo
         h = Math.abs(Math.cos(a)) * r + Math.abs(Math.sin(a)) * half;
       const gap = Math.min(p.x - w, p.y - h, m.width - p.x - w, m.height - p.y - h);
       if (gap <= 0 || occupied.some((b) => Math.abs(b.x - p.x) < b.w + w && Math.abs(b.y - p.y) < b.h + h)) continue;
-      const score = Math.min(gap / fs, 2.3) - 0.5 * Math.abs(Math.sin(a)) - Math.abs(f - 0.5) * 0.24;
+      // Keep the line substantially straight across a printed number.
+      const ends = [f - half / ruler.length, f + half / ruler.length];
+      if (!line.q.closed && (ends[0] <= 0 || ends[1] >= 1)) continue;
+      const turn = line.follow
+        ? Math.max(
+            ...ends.map((t) => {
+              const end = ruler.at((t + 1) % 1);
+              return 1 - Math.cos(((end.angle - p.angle) * Math.PI) / 180);
+            }),
+          )
+        : 0;
+      if (turn > 0.4) continue;
+      const score = Math.min(gap / fs, 2.3) - 0.5 * Math.abs(Math.sin(a)) - Math.abs(f - 0.5) * 0.24 - turn;
       if (best && score <= best.score) continue;
       // Check the whole rotated label, including ends of a long unit.
       const box = {...p, angle: (a * 180) / Math.PI, width: half * 2, height: r * 2};

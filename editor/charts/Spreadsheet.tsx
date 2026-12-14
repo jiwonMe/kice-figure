@@ -45,7 +45,13 @@ export function Spreadsheet(props: Props) {
   )
 }
 const origin = { row: 0, col: 0 }
-export function Grid({ sheet, update, title }: Props) {
+export function Grid({
+  sheet,
+  update,
+  title,
+  minColumns = 1,
+  maxCells = Infinity,
+}: Props & { minColumns?: number; maxCells?: number }) {
   const { rows, headers } = sheet
   const root = useRef<HTMLDivElement>(null)
   const [anchor, start] = useState(origin),
@@ -295,7 +301,7 @@ export function Grid({ sheet, update, title }: Props) {
             <Plus />행
           </button>
         )}
-        {sheet.resizeColumns && (
+        {sheet.resizeColumns && rows.length * (headers.length + 1) <= maxCells && (
           <button title="열 추가" onClick={() => update(sheet.resizeColumns!())}>
             <Plus />열
           </button>
@@ -311,7 +317,7 @@ export function Grid({ sheet, update, title }: Props) {
             <Trash2 />행
           </button>
         )}
-        {sheet.resizeColumns && headers.length > 1 && (
+        {sheet.resizeColumns && headers.length > minColumns && (
           <button
             title="선택 열 삭제"
             onClick={() => {

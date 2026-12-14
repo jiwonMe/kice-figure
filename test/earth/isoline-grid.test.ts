@@ -174,6 +174,22 @@ test("depression hachures depend on the inward gradient, not the direction of th
     assert.doesNotMatch(await renderSVG(compileFigure(spec)), /NaN|undefined/);
   }
 });
+test("ticks shorten on a small closed depression", () => {
+  const {curves} = applyGrid(make(), {
+    values: [
+      [40, 40, 40],
+      [40, 0, 40],
+      [40, 40, 40],
+    ],
+    start: 2,
+    step: 12,
+    hollows: true,
+  });
+  const a = curves[0].hachures!;
+  assert.ok(a.length < 4);
+  assert.ok(a.length < curves[1].hachures!.length);
+  assert.ok(a.spacing < curves[1].hachures!.spacing);
+});
 test("major labels use the level index even for negative decimals; a sheet never mutates input", () => {
   const values = [
       [-0.4, 0.4],

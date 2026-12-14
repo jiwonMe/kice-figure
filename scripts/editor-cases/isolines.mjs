@@ -27,6 +27,106 @@ async function setup(a, kind = "emptyField") {
   return {m, zoom, xy, tap, move, btn};
 }
 export default {
+  async isoGrid(a) {
+    const {page, wait, shot, last} = a;
+    const {btn} = await setup(a);
+    const enter = () => btn("관측값으로 등치선 만들기").click();
+    const modal = page.locator(".ob-dialog");
+    const button = (name) => modal.getByRole("button", {name, exact: true});
+    const svg = modal.locator(".ob-render svg");
+    await enter();
+    await svg.waitFor();
+    await modal.locator('[data-cell="D3"]').click();
+    await modal.locator('[data-sample="D3"][data-active="true"]').waitFor();
+    await wait(220);
+    await shot("iso-matrix");
+    await button("관측 위치").click();
+    await button("함몰지").click();
+    await wait(420);
+    await shot("iso-matrix-hollow");
+    await button("취소").click();
+    await wait();
+    assert.equal((await last()).lines.length, 0);
+    await enter();
+    await button("텍스트 붙여넣기").click();
+    await modal.locator("textarea").fill("1,2,4\n3,,4");
+    await modal.getByRole("alert").filter({hasText: "B2"}).waitFor();
+    assert(await button("등치선 적용").isDisabled());
+    await modal.locator("textarea").fill("3,3\n3,3");
+    await button("표").click();
+    assert.equal(await modal.locator("[data-cell]").count(), 4);
+    assert(await button("등치선 적용").isDisabled());
+    await button("텍스트 붙여넣기").click();
+    await modal.locator("textarea").fill("0,5,10\n0,5,10\n0,5,10");
+    await modal.getByLabel("단위", {exact: true}).fill("℃");
+    await button("표").click();
+    assert.equal(await modal.locator("[data-cell]").count(), 9);
+    await svg.waitFor();
+    const cell = modal.locator('[data-cell="B2"]');
+    await cell.fill("6");
+    await cell.press("Control+Enter");
+    await modal.waitFor({state: "hidden"});
+    await wait(260);
+    const m = await last();
+    assert.equal(m.grid.values[1][1], 6);
+    assert.deepEqual(
+      m.lines.map((row) => row.value),
+      ["2℃", "4℃", "6℃", "8℃"],
+    );
+    await shot("iso-matrix-done");
+    await page.getByRole("button", {name: "관측표에서 분리해 보관"}).click();
+    await wait();
+    const one = await last();
+    assert.equal(one.lines[0].gridLevel, undefined);
+    await page.getByRole("button", {name: "저장된 관측표 편집"}).click();
+    assert.equal(await cell.inputValue(), "6");
+    await modal.getByLabel("수치 간격", {exact: true}).fill("5");
+    await svg.waitFor();
+    await button("등치선 적용").click();
+    await wait(300);
+    const n = await last();
+    assert.deepEqual(
+      n.lines.map((row) => row.value),
+      ["2℃", "5℃"],
+    );
+    assert.deepEqual(n.lines[0], one.lines[0]);
+    await page.keyboard.press("Control+z");
+    await wait(400);
+    assert.deepEqual((await last()).lines, one.lines);
+  },
+  async isoGridKeep(a) {
+    const {page, wait, shot, last} = a;
+    const {btn, m} = await setup(a, "isolineMap");
+    const modal = page.locator(".ob-dialog");
+    await btn("관측값으로 등치선 만들기").click();
+    await modal.getByRole("button", {name: "함몰지", exact: true}).click();
+    await modal.locator(".ob-render svg").waitFor();
+    await wait(300);
+    await shot("iso-matrix-keep");
+    await modal.getByRole("button", {name: "등치선 적용"}).click();
+    await wait(280);
+    const n = await last();
+    assert.deepEqual(n.lines.slice(0, m.lines.length), m.lines);
+    assert(n.lines.some((q) => q.hachures));
+    assert.deepEqual(n.stations, m.stations);
+    await btn("관측값으로 등치선 만들기").click();
+    await modal.getByLabel("기존 선 처리").selectOption("replace");
+    await modal.getByRole("button", {name: "산지", exact: true}).click();
+    await modal.locator(".ob-render svg").waitFor();
+    await wait(260);
+    await shot("iso-matrix-replace");
+    await page.setViewportSize({width: 390, height: 744});
+    await wait(220);
+    const box = await modal.boundingBox();
+    assert(box.x >= 0 && box.x + box.width <= 391 && box.y > 0);
+    assert(await modal.locator(".ob-content").evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+    await modal.locator(".ob-render svg").scrollIntoViewIfNeeded();
+    await shot("iso-matrix-phone");
+    await page.setViewportSize({width: 1390, height: 935});
+    await page.keyboard.press("Escape");
+    await modal.waitFor({state: "hidden"});
+    assert.deepEqual((await last()).lines, n.lines);
+  },
   async isoBlank(a) {
     const {page, wait, shot, last} = a;
     const {btn, tap, move} = await setup(a);
@@ -204,7 +304,7 @@ export default {
   async isoEarth(a) {
     const {page, wait, get, drag, h, shot} = a;
     await page.goto("http://figure.test/?figure=2026-JUN-earth2-Q09-F01");
-    await page.getByRole("group",{name:"등치선 도구"}).waitFor();
+    await page.getByRole("group", {name: "등치선 도구"}).waitFor();
     await wait();
     const before = await get();
     assert.equal(before.type, "isolineMap");
