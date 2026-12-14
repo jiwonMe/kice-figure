@@ -1,0 +1,64 @@
+# 아랫면을 중심 O에 대해 윗변과 아랫변 길이의 비로 닮음변환한 뒤 높이만큼 평행이동한다.
+@version: "1.1.0"
+@printWidthMm: 78
+@frame: x=-1, y=-2.45, width=10.95, height=9.22
+# upper: 윗면 한 변
+@let: upper = 4
+# lower: 아랫면 한 변
+@let: lower = 6
+# heightSq: 높이 제곱
+@let: heightSq = 14
+@let: ratio = upper/lower
+E: FreePoint(0, 0)
+F: VectorOffset(E, ux=0.98, uy=-0.237, offset=${1.00825*(lower)})
+H: VectorOffset(E, ux=0.498, uy=0.46, offset=${0.677941*(lower)})
+G: TranslatePoint(F by E -> H)
+O: MidPoint(E, G)
+T: VectorOffset(O, ux=0, uy=0.974, offset=${0.974*(sqrt(heightSq))})
+baseA: DilatePoint(E about O, factor=${ratio})
+A: TranslatePoint(baseA by O -> T)
+baseB: DilatePoint(F about O, factor=${ratio})
+B: TranslatePoint(baseB by O -> T)
+baseC: DilatePoint(G about O, factor=${ratio})
+C: TranslatePoint(baseC by O -> T)
+baseD: DilatePoint(H about O, factor=${ratio})
+D: TranslatePoint(baseD by O -> T)
+AB: Segment(A -> B)
+BC: Segment(B -> C)
+CD: Segment(C -> D)
+DA: Segment(D -> A)
+AE: Segment(A -> E)
+BF: Segment(B -> F)
+CG: Segment(C -> G)
+EF: Segment(E -> F)
+FG: Segment(F -> G)
+DH: Segment(D -> H)
+HG: Segment(H -> G)
+HE: Segment(H -> E)
+---annotations---
+ann_E: Annotation(E, visible=true, pointSize=0, label="$\mathrm{E}$", labelPosition="left", labelDistance=9, labelSize=34)
+ann_F: Annotation(F, visible=true, pointSize=0, label="$\mathrm{F}$", labelPosition="bottom", labelDistance=9, labelSize=34)
+ann_H: Annotation(H, visible=true, pointSize=0, label="$\mathrm{H}$", labelPosition="bottom", labelDistance=20, labelSize=34)
+ann_G: Annotation(G, visible=true, pointSize=0, label="$\mathrm{G}$", labelPosition="right", labelDistance=9, labelSize=34)
+ann_O: Annotation(O, visible=true, pointSize=0)
+ann_T: Annotation(T, visible=true, pointSize=0)
+ann_baseA: Annotation(baseA, visible=true, pointSize=0)
+ann_A: Annotation(A, visible=true, pointSize=0, label="$\mathrm{A}$", labelPosition="top-left", labelDistance=9, labelSize=34)
+ann_baseB: Annotation(baseB, visible=true, pointSize=0)
+ann_B: Annotation(B, visible=true, pointSize=0, label="$\mathrm{B}$", labelPosition="top", labelDistance=20, labelSize=34)
+ann_baseC: Annotation(baseC, visible=true, pointSize=0)
+ann_C: Annotation(C, visible=true, pointSize=0, label="$\mathrm{C}$", labelPosition="top-right", labelDistance=9, labelSize=34)
+ann_baseD: Annotation(baseD, visible=true, pointSize=0)
+ann_D: Annotation(D, visible=true, pointSize=0, label="$\mathrm{D}$", labelPosition="top", labelDistance=9, labelSize=34)
+ann_AB: Annotation(AB, visible=true, lineWidth=2.08)
+ann_BC: Annotation(BC, visible=true, lineWidth=2.08)
+ann_CD: Annotation(CD, visible=true, lineWidth=2.08)
+ann_DA: Annotation(DA, visible=true, lineWidth=2.08)
+ann_AE: Annotation(AE, visible=true, lineWidth=2.08)
+ann_BF: Annotation(BF, visible=true, lineWidth=2.08)
+ann_CG: Annotation(CG, visible=true, lineWidth=2.08)
+ann_EF: Annotation(EF, visible=true, lineWidth=2.08)
+ann_FG: Annotation(FG, visible=true, lineWidth=2.08)
+ann_DH: Annotation(DH, visible=true, lineDash=[4.4,3], lineWidth=1.06)
+ann_HG: Annotation(HG, visible=true, lineDash=[4.4,3], lineWidth=1.06)
+ann_HE: Annotation(HE, visible=true, lineDash=[4.4,3], lineWidth=1.06)

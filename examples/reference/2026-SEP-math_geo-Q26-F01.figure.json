@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 748,
+    "height": 561
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 748,
+      "dsl": "# A에서 만나는 세 모서리의 길이와 투영 방향을 바꾸면 나머지 꼭짓점도 평행이동한다.\n@version: \"1.1.0\"\n@printWidthMm: 63.29\n@frame: x=-3.6682, y=-6.205696, width=9.302326, height=6.976744\n# width: 모서리 AB\n@let: width = 10\n# depth: 모서리 AD\n@let: depth = 5\n# height: 높이 AE\n@let: height = 1\nA: FreePoint(0, 0)\nB: VectorOffset(A, ux=-0.303768, uy=-0.4073, offset=${0.508103*(width)})\nD: VectorOffset(A, ux=0.999801, uy=-0.123815, offset=${1.007439*(depth)})\nC: TranslatePoint(B by A -> D)\nE: VectorOffset(A, ux=0, uy=-0.952742, offset=${0.952742*(height)})\nF: TranslatePoint(B by A -> E)\nG: TranslatePoint(C by A -> E)\nH: TranslatePoint(D by A -> E)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCD: Segment(C -> D)\nDA: Segment(D -> A)\nBF: Segment(B -> F)\nCG: Segment(C -> G)\nFG: Segment(F -> G)\nDH: Segment(D -> H)\nGH: Segment(G -> H)\nHE: Segment(H -> E)\nAE: Segment(A -> E)\nEF: Segment(E -> F)\nFH: Segment(F -> H)\n---annotations---\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top\", labelDistance=9, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"left\", labelDistance=10.1, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"right\", labelDistance=7, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"top-left\", labelDistance=11.6, labelSize=34)\nann_E: Annotation(E, visible=true, pointSize=0, label=\"$\\mathrm{E}$\", labelPosition=\"bottom-right\", labelDistance=14.6, labelSize=34)\nann_F: Annotation(F, visible=true, pointSize=0, label=\"$\\mathrm{F}$\", labelPosition=\"left\", labelDistance=10.4, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=0, label=\"$\\mathrm{G}$\", labelPosition=\"bottom-right\", labelDistance=7.1, labelSize=34)\nann_H: Annotation(H, visible=true, pointSize=0, label=\"$\\mathrm{H}$\", labelPosition=\"right\", labelDistance=7, labelSize=34)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_CD: Annotation(CD, visible=true, lineWidth=2.08)\nann_DA: Annotation(DA, visible=true, lineWidth=2.08)\nann_BF: Annotation(BF, visible=true, lineWidth=2.08)\nann_CG: Annotation(CG, visible=true, lineWidth=2.08)\nann_FG: Annotation(FG, visible=true, lineWidth=2.08)\nann_DH: Annotation(DH, visible=true, lineWidth=2.08)\nann_GH: Annotation(GH, visible=true, lineWidth=2.08)\nann_HE: Annotation(HE, visible=true, lineDash=[4.4,3], lineWidth=1.06)\nann_AE: Annotation(AE, visible=true, lineDash=[4.4,3], lineWidth=1.06)\nann_EF: Annotation(EF, visible=true, lineDash=[4.4,3], lineWidth=1.06)\nann_FH: Annotation(FH, visible=true, lineWidth=4.08)\n"
+    }
+  ]
+}

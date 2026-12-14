@@ -5,7 +5,7 @@ import {assertFigureSchema, compileFigure, compileFigureAsync, renderSVG} from "
 import {coordinates} from "../../src/math/coordinates.js";
 import {inspectMath} from "../../src/math/inspect.js";
 import {renderMath, renderMathSync, ConstructionError} from "../../src/math/render.js";
-import {mathPresets, mathMark} from "../../src/math/presets.js";
+import {mathPresets, mathMark, mathPresetIds} from "../../src/math/presets.js";
 import {mathEntry, mathLibrary} from "../../src/math/library.js";
 import {
   readSource,
@@ -39,7 +39,7 @@ test("open endpoints cover dependent guides in both the exported SVG and the edi
 });
 
 test("every KICEDraw start, exam and catalogue source produces portable vector primitives offline", () => {
-  assert.equal(new Set(mathLibrary.map((q) => q.code)).size, 61);
+  assert.equal(new Set(mathLibrary.map((q) => q.code)).size, mathPresetIds.length + 6 + 42);
   assert.equal(mathEntry("ge27")?.category, "exam");
   for (const q of mathLibrary) {
     const m = mark(q.dsl);

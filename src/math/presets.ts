@@ -1,4 +1,5 @@
 import {pointLabel, readSource, tidy, type directions} from "./source.js";
+import {cuboid, hexagonalPrism, squareFrustum} from "./spatial/prism.js";
 import type {MathDiagramMark} from "./types.js";
 
 function sheet(frame: [number, number, number, number], content = "", mm = 60) {
@@ -262,6 +263,53 @@ ${label("G", "bottom", 2)}
 ${label("P", "top")}
 ${dash("FG")}`,
     ),
+  },
+  mathCuboid: {
+    title: "직육면체",
+    keywords: "공간도형 기하 직육면체 정육면체 가로 세로 높이 숨은 모서리 겨냥도 cuboid box",
+    dsl: cuboid({
+      lengths: [5, 3, 3.5],
+      axes: [
+        [1, 0],
+        [0.54, 0.46],
+        [0, -1],
+      ],
+      frame: [-1, -4.45, 8.62, 6.78],
+      mm: 72,
+    }),
+  },
+  mathHexPrism: {
+    title: "정육각기둥과 단면",
+    keywords: "공간도형 기하 정육각기둥 육각기둥 중점 절단면 음영 겨냥도 hexagonal prism",
+    dsl: hexagonalPrism({
+      side: 4,
+      heightSquared: 24,
+      axes: [
+        [0.298, 0.424],
+        [0.752, -0.316],
+        [0, -0.997],
+      ],
+      section: true,
+      labels: {D: ["top-left", 8], G: ["top-left", 6.5]},
+      frame: [-1, -7.15, 10.4, 10.1],
+      mm: 78,
+    }),
+  },
+  mathFrustum: {
+    title: "정사각뿔대",
+    keywords: "공간도형 기하 정사각뿔대 사각뿔대 윗면 아랫면 정사영 겨냥도 square frustum",
+    dsl: squareFrustum({
+      upper: 4,
+      lower: 6,
+      heightSquared: 14,
+      axes: [
+        [0.98, -0.237],
+        [0.498, 0.46],
+        [0, 0.974],
+      ],
+      frame: [-1, -2.45, 10.95, 9.22],
+      mm: 78,
+    }),
   },
   mathSpace: {
     title: "구의 평면 단면",

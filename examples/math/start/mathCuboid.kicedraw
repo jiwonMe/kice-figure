@@ -1,0 +1,51 @@
+# A에서 만나는 세 모서리의 길이와 투영 방향을 바꾸면 나머지 꼭짓점도 평행이동한다.
+@version: "1.1.0"
+@printWidthMm: 72
+@frame: x=-1, y=-4.45, width=8.62, height=6.78
+# width: 모서리 AB
+@let: width = 5
+# depth: 모서리 AD
+@let: depth = 3
+# height: 높이 AE
+@let: height = 3.5
+A: FreePoint(0, 0)
+B: VectorOffset(A, ux=1, uy=0, offset=${width})
+D: VectorOffset(A, ux=0.54, uy=0.46, offset=${0.709366*(depth)})
+C: TranslatePoint(B by A -> D)
+E: VectorOffset(A, ux=0, uy=-1, offset=${height})
+F: TranslatePoint(B by A -> E)
+G: TranslatePoint(C by A -> E)
+H: TranslatePoint(D by A -> E)
+AB: Segment(A -> B)
+BC: Segment(B -> C)
+CD: Segment(C -> D)
+DA: Segment(D -> A)
+BF: Segment(B -> F)
+CG: Segment(C -> G)
+FG: Segment(F -> G)
+AE: Segment(A -> E)
+EF: Segment(E -> F)
+DH: Segment(D -> H)
+GH: Segment(G -> H)
+HE: Segment(H -> E)
+---annotations---
+ann_A: Annotation(A, visible=true, pointSize=0, label="$\mathrm{A}$", labelPosition="left", labelDistance=9, labelSize=34)
+ann_B: Annotation(B, visible=true, pointSize=0, label="$\mathrm{B}$", labelPosition="top-left", labelDistance=10, labelSize=34)
+ann_D: Annotation(D, visible=true, pointSize=0, label="$\mathrm{D}$", labelPosition="top", labelDistance=9, labelSize=34)
+ann_C: Annotation(C, visible=true, pointSize=0, label="$\mathrm{C}$", labelPosition="top", labelDistance=9, labelSize=34)
+ann_E: Annotation(E, visible=true, pointSize=0, label="$\mathrm{E}$", labelPosition="bottom-left", labelDistance=9, labelSize=34)
+ann_F: Annotation(F, visible=true, pointSize=0, label="$\mathrm{F}$", labelPosition="bottom-right", labelDistance=9, labelSize=34)
+ann_G: Annotation(G, visible=true, pointSize=0, label="$\mathrm{G}$", labelPosition="right", labelDistance=9, labelSize=34)
+ann_H: Annotation(H, visible=true, pointSize=0, label="$\mathrm{H}$", labelPosition="bottom-right", labelDistance=9, labelSize=34)
+ann_AB: Annotation(AB, visible=true, lineWidth=2.08)
+ann_BC: Annotation(BC, visible=true, lineWidth=2.08)
+ann_CD: Annotation(CD, visible=true, lineWidth=2.08)
+ann_DA: Annotation(DA, visible=true, lineWidth=2.08)
+ann_BF: Annotation(BF, visible=true, lineWidth=2.08)
+ann_CG: Annotation(CG, visible=true, lineWidth=2.08)
+ann_FG: Annotation(FG, visible=true, lineWidth=2.08)
+ann_AE: Annotation(AE, visible=true, lineWidth=2.08)
+ann_EF: Annotation(EF, visible=true, lineWidth=2.08)
+ann_DH: Annotation(DH, visible=true, lineDash=[4.4,3], lineWidth=1.06)
+ann_GH: Annotation(GH, visible=true, lineDash=[4.4,3], lineWidth=1.06)
+ann_HE: Annotation(HE, visible=true, lineDash=[4.4,3], lineWidth=1.06)

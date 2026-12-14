@@ -146,6 +146,18 @@ function groupInputs(raw: Input[]): Drive[] {
  * The user may switch the driving point without altering the DSL. */
 export function pointMotions(s: Source): Motions {
   const variables = parameters(s);
+  // A free origin may share its two coordinates with a curve or a fill
+  // seed. Keep those controls selectable without translating the entire
+  // construction when the user resizes its attached dimensions.
+  const coordinates = new Set<string>();
+  for (const q of s.rows) {
+    if (q.kind !== "FreePoint" || q.positional.length !== 2) continue;
+    const names = q.positional.map((v) => v.match(/^\$\{([a-zA-Z_]\w*)\}$/)?.[1]);
+    if (!names.every(Boolean)) continue;
+    const pair = variables(q.positional);
+    if (pair.length === 2 && pair.every((v, i) => v.field === names[i]))
+      for (const v of pair) coordinates.add(keyOf(v));
+  }
   const result: Motions = new Map();
   const known = new Map<string, Input[]>();
   const visiting = new Set<string>();
@@ -190,6 +202,11 @@ export function pointMotions(s: Source): Motions {
       }
     }
     if (pointKinds.has(q.kind)) {
+      const dimensions = values.filter((v) => !coordinates.has(keyOf(v)));
+      if (!local && dimensions.length && dimensions.length < values.length) {
+        other = unique([...other, ...values.filter((v) => coordinates.has(keyOf(v)))]);
+        values = dimensions;
+      }
       // Cabinet depth has a separate grip. The front face moves in X,Z.
       if (local === "space") values = values.filter((v) => v.field !== "y");
       const groups = groupInputs(values);

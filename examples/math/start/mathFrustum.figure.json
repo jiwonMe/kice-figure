@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 921,
+    "height": 775
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "mathFrustum",
+      "x": 0,
+      "y": 0,
+      "width": 921,
+      "dsl": "# 아랫면을 중심 O에 대해 윗변과 아랫변 길이의 비로 닮음변환한 뒤 높이만큼 평행이동한다.\n@version: \"1.1.0\"\n@printWidthMm: 78\n@frame: x=-1, y=-2.45, width=10.95, height=9.22\n# upper: 윗면 한 변\n@let: upper = 4\n# lower: 아랫면 한 변\n@let: lower = 6\n# heightSq: 높이 제곱\n@let: heightSq = 14\n@let: ratio = upper/lower\nE: FreePoint(0, 0)\nF: VectorOffset(E, ux=0.98, uy=-0.237, offset=${1.00825*(lower)})\nH: VectorOffset(E, ux=0.498, uy=0.46, offset=${0.677941*(lower)})\nG: TranslatePoint(F by E -> H)\nO: MidPoint(E, G)\nT: VectorOffset(O, ux=0, uy=0.974, offset=${0.974*(sqrt(heightSq))})\nbaseA: DilatePoint(E about O, factor=${ratio})\nA: TranslatePoint(baseA by O -> T)\nbaseB: DilatePoint(F about O, factor=${ratio})\nB: TranslatePoint(baseB by O -> T)\nbaseC: DilatePoint(G about O, factor=${ratio})\nC: TranslatePoint(baseC by O -> T)\nbaseD: DilatePoint(H about O, factor=${ratio})\nD: TranslatePoint(baseD by O -> T)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCD: Segment(C -> D)\nDA: Segment(D -> A)\nAE: Segment(A -> E)\nBF: Segment(B -> F)\nCG: Segment(C -> G)\nEF: Segment(E -> F)\nFG: Segment(F -> G)\nDH: Segment(D -> H)\nHG: Segment(H -> G)\nHE: Segment(H -> E)\n---annotations---\nann_E: Annotation(E, visible=true, pointSize=0, label=\"$\\mathrm{E}$\", labelPosition=\"left\", labelDistance=9, labelSize=34)\nann_F: Annotation(F, visible=true, pointSize=0, label=\"$\\mathrm{F}$\", labelPosition=\"bottom\", labelDistance=9, labelSize=34)\nann_H: Annotation(H, visible=true, pointSize=0, label=\"$\\mathrm{H}$\", labelPosition=\"bottom\", labelDistance=20, labelSize=34)\nann_G: Annotation(G, visible=true, pointSize=0, label=\"$\\mathrm{G}$\", labelPosition=\"right\", labelDistance=9, labelSize=34)\nann_O: Annotation(O, visible=true, pointSize=0)\nann_T: Annotation(T, visible=true, pointSize=0)\nann_baseA: Annotation(baseA, visible=true, pointSize=0)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", labelDistance=9, labelSize=34)\nann_baseB: Annotation(baseB, visible=true, pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"top\", labelDistance=20, labelSize=34)\nann_baseC: Annotation(baseC, visible=true, pointSize=0)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"top-right\", labelDistance=9, labelSize=34)\nann_baseD: Annotation(baseD, visible=true, pointSize=0)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"top\", labelDistance=9, labelSize=34)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_CD: Annotation(CD, visible=true, lineWidth=2.08)\nann_DA: Annotation(DA, visible=true, lineWidth=2.08)\nann_AE: Annotation(AE, visible=true, lineWidth=2.08)\nann_BF: Annotation(BF, visible=true, lineWidth=2.08)\nann_CG: Annotation(CG, visible=true, lineWidth=2.08)\nann_EF: Annotation(EF, visible=true, lineWidth=2.08)\nann_FG: Annotation(FG, visible=true, lineWidth=2.08)\nann_DH: Annotation(DH, visible=true, lineDash=[4.4,3], lineWidth=1.06)\nann_HG: Annotation(HG, visible=true, lineDash=[4.4,3], lineWidth=1.06)\nann_HE: Annotation(HE, visible=true, lineDash=[4.4,3], lineWidth=1.06)"
+    }
+  ]
+}
