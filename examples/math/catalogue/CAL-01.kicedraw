@@ -1,0 +1,15 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@axes: xMin=-1, xMax=4, yMin=-1, yMax=5
+# drag A B: stop
+# slider stop: 0.9, 2.18, 0.01
+# stop: 적분 상한
+@let: stop = 2
+f: Function("x^2", xMin=-1, xMax=2.2)
+A: FreePoint(${stop}, ${0})
+B: FreePoint(${stop}, ${stop^2+0.5})
+s: Segment(A -> B)
+---annotations---
+ann_A: Annotation(A, visible=true, label="$${stop}$", labelPosition="bottom", pointSize=0)
+fr: FillRegion(seedX=${0.75*stop}, seedY=${stop^2/8}, visible=true, fillColor=0, fillOpacity=1, pattern="hatch")
+t1: Text(x=1, y=4, text="$y=x^2$", isLatex=true, visible=true)

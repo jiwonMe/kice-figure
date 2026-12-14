@@ -1,5 +1,5 @@
 // Maintainer import, never runs during build or when a file is opened.
-import {readFileSync, writeFileSync} from "node:fs";
+import {existsSync, readFileSync, writeFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {createHash} from "node:crypto";
 import {execFileSync} from "node:child_process";
@@ -30,6 +30,14 @@ const reproductions = Object.entries(extra).map(([code, title]) => {
 const catalogue = JSON.parse(read("catalogue/manifest.json")).entries.map(({code, title, summary, widthMm, sha256}) => {
   const raw = read("catalogue/" + code + ".dsl");
   if (createHash("sha256").update(raw).digest("hex") !== sha256.dsl) throw Error("Unexpected change in " + code);
+  // Keep the published source pinned. Local editions add shared dimensions
+  // and drag instructions and are also usable as standalone KICEDraw files.
+  const local = "examples/math/catalogue/" + code + ".kicedraw";
+  if (existsSync(local)) {
+    const dsl = readFileSync(local, "utf8").trim();
+    if (!dsl.includes("@printWidthMm: " + widthMm + "\n")) throw Error("Check print width for " + code);
+    return {code, title, summary, dsl, interactive: true};
+  }
   return {code, title, summary, dsl: edit(raw, widthMm)};
 });
 const path = "src/math/kicedraw.json";

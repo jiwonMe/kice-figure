@@ -302,7 +302,7 @@ export function pointMotions(s: Source): Motions {
   // input only AFTER traversal so dependent points retain all their drives.
   // A stale comment can neither unlock a fixed point nor create a variable.
   for (const line of s.lines) {
-    const hint = line.match(/^\s*#\s*drag\s+([\w\s]+):\s*(\w+)(?:\s+along\s+([\w\s]+))?\s*$/);
+    const hint = line.match(/^\s*#\s*drag\s+([\w\s]+):\s*(\w+(?:\s*,\s*\w+)*)(?:\s+along\s+([\w\s]+))?\s*$/);
     if (!hint) continue;
     const tracks = hint[3]
       ?.trim()
@@ -314,9 +314,22 @@ export function pointMotions(s: Source): Motions {
       // Some points have their own spacing grip as well as an editable
       // parent. Authors may put the parent first, retaining the local grip
       // as an explicit choice (for example, a tangent construction).
-      const index = m.drives.findIndex((d) => (!m.local || d.support) && d.name === "변수 " + hint[2]);
-      if (index < 0) continue;
-      const [drive] = m.drives.splice(index, 1);
+      // A group describes a single gesture. Do not silently use just
+      // half of it if a dimension has been deleted or is unavailable.
+      const names = hint[2].split(/\s*,\s*/);
+      const parts = names
+        .map((name) => m.drives.find((d) => (!m.local || d.support) && d.name === "변수 " + name))
+        .filter((d): d is Drive => !!d);
+      if (parts.length !== names.length || new Set(names).size !== names.length) continue;
+      const inputs = parts.flatMap((d) => d.inputs);
+      const index = m.drives.findIndex(
+        (d) => d.inputs.length === inputs.length && d.inputs.every((v) => inputs.includes(v)),
+      );
+      const drive: Drive =
+        index >= 0
+          ? m.drives.splice(index, 1)[0]
+          : {name: names.join(" · "), inputs, ...(parts.some((d) => d.support) && {support: true})};
+      drive.caption = driveCaption(drive);
       if (tracks?.length) drive.tracks = tracks;
       m.primary = true;
       m.drives.unshift(drive);

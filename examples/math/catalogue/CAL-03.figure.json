@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 1190
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "CAL-03",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-3, xMax=4, yMin=-5, yMax=4\n# drag A: leftRoot\n# drag B: rightRoot\n# slider leftRoot: -1.65, -0.7, 0.01\n# leftRoot: 왼쪽 근\n@let: leftRoot = -1\n# slider rightRoot: 1.4, 2.55, 0.01\n# rightRoot: 오른쪽 근\n@let: rightRoot = 2\n@let: middle = (leftRoot+rightRoot)/2\n@let: span = sqrt(6.75+(leftRoot-rightRoot)^2/4)\nf: Function(\"x^2-(${leftRoot+rightRoot})*x-${-leftRoot*rightRoot}\", xMin=${middle-span}, xMax=${middle+span})\nA: Intersect(Axis(x), f, index=0)\nB: Intersect(Axis(x), f, index=1)\nC: Intersect(Axis(y), f, index=0)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"bottom-left\", labelDistance=28, pointSize=3)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", labelDistance=28, pointSize=3)\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-left\", labelDistance=28, pointSize=3)"
+    }
+  ]
+}

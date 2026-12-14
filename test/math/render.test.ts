@@ -48,8 +48,8 @@ test("every KICEDraw start, exam and catalogue source produces portable vector p
     assert.equal(result.scene.items.length === 0, q.code === "mathBlank", q.code);
     assert(!/NaN|Infinity/.test(JSON.stringify(result.scene.items)), q.code);
     assert(!result.scene.warnings.length, q.code + " " + JSON.stringify(result.scene.warnings));
-    if (q.category === "catalogue" || q.code === "mathBlank") continue;
-    const file = "examples/math/" + (q.category === "exam" ? "reproductions/" : "start/") + q.code;
+    if ((q.category === "catalogue" && !q.interactive) || q.code === "mathBlank") continue;
+    const file = "examples/math/" + (q.category === "exam" ? "reproductions/" : q.category + "/") + q.code;
     assert.equal(readFileSync(file + ".kicedraw", "utf8"), q.dsl + "\n");
     const print = assertFigureSchema(JSON.parse(readFileSync(file + ".figure.json", "utf8")));
     assert.equal(print.page?.width, Math.round((result.scene.widthMm * 300) / 25.4));

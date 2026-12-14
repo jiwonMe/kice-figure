@@ -1,0 +1,16 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@axes: xMin=-1, xMax=5, yMin=-1, yMax=3
+# drag A B: stop
+# slider stop: 1, 4.35, 0.01
+# stop: 적분 상한
+@let: stop = 4
+f: Function("sqrt(x)", xMin=0, xMax=4.5)
+A: FreePoint(${stop}, ${0})
+B: FreePoint(${stop}, ${sqrt(stop)+0.6})
+s: Segment(A -> B)
+---annotations---
+ann_A: Annotation(A, visible=true, label="$${stop}$", labelPosition="bottom", pointSize=0)
+ann_B: Annotation(B, visible=true, pointSize=0)
+fr: FillRegion(seedX=${0.75*stop}, seedY=${sqrt(stop)/4}, visible=true, fillColor=0, fillOpacity=1, pattern="hatch", patternAngle=90, patternSpacing=4)
+t1: Text(x=${1.8+0.1*stop}, y=${min(2.68,2.2+0.55*(4-stop))}, text="$y=\sqrt{x}$", isLatex=true)

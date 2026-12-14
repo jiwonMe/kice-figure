@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 827
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "CAL-07",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3, y=-3.4, width=6, height=7\n@axes: xMin=-2.6, xMax=2.6, yMin=-2.8, yMax=2.8\n# drag A B: gap, height\n# drag I: cx, cy\n# slider cx: -0.44, 0.44, 0.01\n# cx: 변곡점 가로 위치\n@let: cx = 0\n# slider cy: -0.4, 0.4, 0.01\n# cy: 변곡점 세로 위치\n@let: cy = 0\n# slider gap: 0.55, 1.12, 0.01\n# gap: 극점의 가로 반폭\n@let: gap = 1\n# slider height: 0.8, 2.2, 0.01\n# height: 극점의 세로 반폭\n@let: height = 2\nf: Function(\"${height/2}*(((x-(${cx}))/${gap})^3-3*((x-(${cx}))/${gap}))+(${cy})\", xMin=${cx-2.1*gap}, xMax=${cx+2.1*gap})\nU: FreePoint(-2, 0)\nV: FreePoint(2, 0)\nA: FuncParallelTangent(U -> V, f, index=0)\nB: FuncParallelTangent(U -> V, f, index=1)\nI: MidPoint(A, B)\nAB: Segment(A -> B)\n---annotations---\nann_U: Annotation(U, visible=false)\nann_V: Annotation(V, visible=false)\nann_AB: Annotation(AB, visible=true, lineDash=[4,4])\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", pointSize=0)"
+    }
+  ]
+}

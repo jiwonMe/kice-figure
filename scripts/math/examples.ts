@@ -15,8 +15,8 @@ function save(path: string, text: string) {
 }
 let n = 0;
 for (const q of mathLibrary) {
-  if (q.category === "catalogue" || q.code === "mathBlank") continue;
-  const dir = resolve("examples/math", q.category === "exam" ? "reproductions" : "start");
+  if ((q.category === "catalogue" && !q.interactive) || q.code === "mathBlank") continue;
+  const dir = resolve("examples/math", q.category === "exam" ? "reproductions" : q.category);
   if (!process.argv.includes("--check")) mkdirSync(dir, {recursive: true});
   const prefix = resolve(dir, q.code);
   const width = Math.round((readSource(q.dsl).mm * 300) / 25.4);
@@ -28,7 +28,10 @@ for (const q of mathLibrary) {
     background: "white",
     marks: [mark],
   });
-  save(prefix + ".kicedraw", q.dsl + "\n");
+  if (q.interactive) {
+    if (readFileSync(prefix + ".kicedraw", "utf8") !== q.dsl + "\n")
+      throw Error(q.code + " has local edits, run node scripts/math/import-library.mjs then rebuild");
+  } else save(prefix + ".kicedraw", q.dsl + "\n");
   save(prefix + ".figure.json", JSON.stringify(document, null, 2) + "\n");
   n++;
 }

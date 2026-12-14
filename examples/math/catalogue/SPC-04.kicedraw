@@ -1,0 +1,46 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-4, y=-1.8, width=8, height=8
+# drag A C: radius
+# drag B: depth
+# drag U: height
+# drag D F: radius, height
+# drag E: depth
+# slider ox: -0.35, 0.35, 0.01
+# ox: 중심 가로 위치
+@let: ox = 0
+# slider oy: -0.35, 0.35, 0.01
+# oy: 중심 세로 위치
+@let: oy = 0
+# slider radius: 1.65, 3.5, 0.01
+# radius: 밑면 반지름
+@let: radius = 3
+# slider depth: 0.28, 1.24, 0.01
+# depth: 밑면 투영 반경
+@let: depth = 0.8
+# slider height: 2.6, 4.5, 0.01
+# height: 원기둥 높이
+@let: height = 4
+O: FreePoint(${ox}, ${oy})
+A: FreePoint(${ox+radius}, ${oy})
+B: FreePoint(${ox}, ${oy+depth})
+C: FreePoint(${ox-radius}, ${oy})
+U: FreePoint(${ox}, ${oy+height})
+e: Ellipse(center=O, major=A, minor=B)
+D: TranslatePoint(A by O -> U)
+E: TranslatePoint(B by O -> U)
+F: TranslatePoint(C by O -> U)
+f: Ellipse(center=U, major=D, minor=E)
+AD: Segment(A -> D)
+CF: Segment(C -> F)
+OU: Segment(O -> U)
+---annotations---
+ann_OU: Annotation(OU, visible=true, lineDash=[4,4])
+ann_A: Annotation(A, visible=false)
+ann_B: Annotation(B, visible=false)
+ann_C: Annotation(C, visible=false)
+ann_D: Annotation(D, visible=false)
+ann_E: Annotation(E, visible=false)
+ann_F: Annotation(F, visible=false)
+ann_O: Annotation(O, visible=false)
+ann_U: Annotation(U, visible=false)

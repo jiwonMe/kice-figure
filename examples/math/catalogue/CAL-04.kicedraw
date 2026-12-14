@@ -1,0 +1,16 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@axes: xMin=-1, xMax=3, yMin=-1, yMax=5, originLabel=""
+# drag Q: slope
+# slider slope: 1.45, 2.22, 0.01
+# slope: 직선의 기울기
+@let: slope = 2
+f: Function("x^2", xMin=-0.5, xMax=2.3)
+g: Function("${slope}*x", xMin=-0.5, xMax=2.3)
+Q: Intersect(f, g, index=1)
+---annotations---
+fr: FillRegion(seedX=${slope/2}, seedY=${3*slope^2/8}, visible=true, fillColor=0, fillOpacity=1, pattern="hatch", patternAngle=135, patternSpacing=5)
+t1: Text(x=1.05, y=4.4, text="$y=x^2$", isLatex=true)
+t2: Text(x=2.7, y=${1.7*slope}, text="$y=${slope}x$", isLatex=true)
+ann_Q: Annotation(Q, visible=true, pointSize=0)
+org: Text(x=-0.29, y=0.49, text="$\mathrm{O}$", fontSize=13, isLatex=true)

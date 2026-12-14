@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 709
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "EXP-01",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-2, xMax=5, yMin=-2, yMax=5, originLabel=\"\"\n# drag P Q: base\n# slider base: 1.62, 2.28, 0.01\n# base: 지수와 로그의 밑\n@let: base = 2\ne: Function(\"${base}^x\", xMin=-2, xMax=${2.2*log(2)/log(base)})\nl: Function(\"log(x)/log(${base})\", xMin=${base^(-2)}, xMax=4.6)\nO: FreePoint(0, 0)\nU: FreePoint(1, 1)\ndiag: Line(O -> U)\nP: FreePoint(${1}, ${base})\nQ: FreePoint(${base}, ${1})\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=0)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_diag: Annotation(diag, visible=true, lineDash=[4,4])\nt1: Text(x=${0.743/log(base)}, y=4.5, fontSize=11.5, text=\"$y=${base}^x$\", isLatex=true)\nt2: Text(x=3.75, y=${0.65/log(base)}, fontSize=12, text=\"$y=\\log_{${base}} x$\", isLatex=true)\nann_P: Annotation(P, visible=true, pointSize=0)\nann_Q: Annotation(Q, visible=true, pointSize=0)\norg: Text(x=-0.25, y=0.32, text=\"$\\mathrm{O}$\", fontSize=13, isLatex=true)"
+    }
+  ]
+}

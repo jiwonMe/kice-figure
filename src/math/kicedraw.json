@@ -43,25 +43,29 @@
       "code": "CAL-01",
       "title": "포물선과 x축 사이 넓이 (정적분 빗금)",
       "summary": "포물선과 축을 경계로 잡고 수직선까지의 정적분을 표시한다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=4, yMin=-1, yMax=5\nf: Function(\"x^2\", xMin=-1, xMax=2.2)\nA: FreePoint(2, 0)\nB: FreePoint(2, 4.5)\ns: Segment(A -> B)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$2$\", labelPosition=\"bottom\", pointSize=0)\nfr: FillRegion(seedX=1.5, seedY=0.5, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\")\nt1: Text(x=1, y=4, text=\"$y=x^2$\", isLatex=true, visible=true)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=4, yMin=-1, yMax=5\n# drag A B: stop\n# slider stop: 0.9, 2.18, 0.01\n# stop: 적분 상한\n@let: stop = 2\nf: Function(\"x^2\", xMin=-1, xMax=2.2)\nA: FreePoint(${stop}, ${0})\nB: FreePoint(${stop}, ${stop^2+0.5})\ns: Segment(A -> B)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$${stop}$\", labelPosition=\"bottom\", pointSize=0)\nfr: FillRegion(seedX=${0.75*stop}, seedY=${stop^2/8}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\")\nt1: Text(x=1, y=4, text=\"$y=x^2$\", isLatex=true, visible=true)",
+      "interactive": true
     },
     {
       "code": "CAL-02",
       "title": "구간별 함수: 열린 점과 닫힌 점",
       "summary": "구간 경계에서 같은 x에 열린 점과 닫힌 점을 구분한다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-2, xMax=4, yMin=-2, yMax=4\nf1: Function(\"x+1\", xMin=-2, xMax=1)\nf2: Function(\"2-x\", xMin=1, xMax=4)\nP: FreePoint(1, 2)\nQ: FreePoint(1, 1)\n---annotations---\nann_P: Annotation(P, visible=true, pointShape=\"hollow\", pointSize=4)\nann_Q: Annotation(Q, visible=true, pointSize=4)\nt1: Text(x=3.2, y=1.3, text=\"$y=f(x)$\", isLatex=true)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-2, xMax=4, yMin=-2, yMax=4\n# drag P Q: split\n# slider split: 0.7, 2.8, 0.01\n# split: 구간의 경계\n@let: split = 1\nf1: Function(\"x+1\", xMin=-2, xMax=${split})\nf2: Function(\"2-x\", xMin=${split}, xMax=4)\nP: PointOnPath(f1, t=1)\nQ: PointOnPath(f2, t=0)\n---annotations---\nann_P: Annotation(P, visible=true, pointShape=\"hollow\", pointSize=4)\nann_Q: Annotation(Q, visible=true, pointSize=4)\nt1: Text(x=3.2, y=1.3, text=\"$y=f(x)$\", isLatex=true)",
+      "interactive": true
     },
     {
       "code": "CAL-03",
       "title": "이차함수와 x축의 교점",
       "summary": "좌표축을 교점 소스로 사용해 이차함수의 절편을 표시한다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-3, xMax=4, yMin=-5, yMax=4\nf: Function(\"x^2-x-2\", xMin=-2.5, xMax=3.5)\nA: Intersect(Axis(x), f, index=0)\nB: Intersect(Axis(x), f, index=1)\nC: Intersect(Axis(y), f, index=0)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", pointSize=3)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"top-right\", pointSize=3)\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"left\", pointSize=3)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-3, xMax=4, yMin=-5, yMax=4\n# drag A: leftRoot\n# drag B: rightRoot\n# slider leftRoot: -1.65, -0.7, 0.01\n# leftRoot: 왼쪽 근\n@let: leftRoot = -1\n# slider rightRoot: 1.4, 2.55, 0.01\n# rightRoot: 오른쪽 근\n@let: rightRoot = 2\n@let: middle = (leftRoot+rightRoot)/2\n@let: span = sqrt(6.75+(leftRoot-rightRoot)^2/4)\nf: Function(\"x^2-(${leftRoot+rightRoot})*x-${-leftRoot*rightRoot}\", xMin=${middle-span}, xMax=${middle+span})\nA: Intersect(Axis(x), f, index=0)\nB: Intersect(Axis(x), f, index=1)\nC: Intersect(Axis(y), f, index=0)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"bottom-left\", labelDistance=28, pointSize=3)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", labelDistance=28, pointSize=3)\nann_C: Annotation(C, visible=true, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-left\", labelDistance=28, pointSize=3)",
+      "interactive": true
     },
     {
       "code": "CAL-04",
       "title": "두 곡선 사이 넓이",
       "summary": "두 그래프 사이 닫힌 면에 시드를 두어 적분 구간을 구분한다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=3, yMin=-1, yMax=5\nf: Function(\"x^2\", xMin=-0.5, xMax=2.3)\ng: Function(\"2*x\", xMin=-0.5, xMax=2.3)\n---annotations---\nfr: FillRegion(seedX=1, seedY=1.5, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternAngle=135, patternSpacing=5)\nt1: Text(x=1.05, y=4.4, text=\"$y=x^2$\", isLatex=true)\nt2: Text(x=2.7, y=3.4, text=\"$y=2x$\", isLatex=true)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=3, yMin=-1, yMax=5, originLabel=\"\"\n# drag Q: slope\n# slider slope: 1.45, 2.22, 0.01\n# slope: 직선의 기울기\n@let: slope = 2\nf: Function(\"x^2\", xMin=-0.5, xMax=2.3)\ng: Function(\"${slope}*x\", xMin=-0.5, xMax=2.3)\nQ: Intersect(f, g, index=1)\n---annotations---\nfr: FillRegion(seedX=${slope/2}, seedY=${3*slope^2/8}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternAngle=135, patternSpacing=5)\nt1: Text(x=1.05, y=4.4, text=\"$y=x^2$\", isLatex=true)\nt2: Text(x=2.7, y=${1.7*slope}, text=\"$y=${slope}x$\", isLatex=true)\nann_Q: Annotation(Q, visible=true, pointSize=0)\norg: Text(x=-0.29, y=0.49, text=\"$\\mathrm{O}$\", fontSize=13, isLatex=true)",
+      "interactive": true
     },
     {
       "code": "CAL-05",
@@ -73,67 +77,78 @@
       "code": "CAL-06",
       "title": "절댓값 함수와 축 라벨 변경",
       "summary": "절댓값으로 접어 올린 그래프의 뾰족점을 확인한다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-3, xMax=3, yMin=-1, yMax=3, xLabel=\"t\", yLabel=\"s\"\nf: Function(\"abs(x)-1\", xMin=-3, xMax=3)\nA: Intersect(Axis(x), f, index=0)\nB: Intersect(Axis(x), f, index=1)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$-1$\", labelPosition=\"bottom-left\", pointSize=3)\nann_B: Annotation(B, visible=true, label=\"$1$\", labelPosition=\"bottom-right\", pointSize=3)\nfr: FillRegion(seedX=0.4, seedY=-0.2, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternSpacing=4)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-3, xMax=3, yMin=-1, yMax=3, xLabel=\"t\", yLabel=\"s\", originLabel=\"\"\n# drag A B: level\n# slider level: 0.74, 1.4, 0.01\n# level: 꼭짓점의 깊이\n@let: level = 1\nf: Function(\"abs(x)-${level}\", xMin=-3, xMax=3)\nA: Intersect(Axis(x), f, index=0)\nB: Intersect(Axis(x), f, index=1)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$-${level}$\", labelPosition=\"bottom-left\", pointSize=3)\nann_B: Annotation(B, visible=true, label=\"$${level}$\", labelPosition=\"bottom-right\", pointSize=3)\nfr: FillRegion(seedX=${0.4*level}, seedY=${-0.2*level}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternSpacing=4)\norg: Text(x=-0.22, y=0.24, text=\"$\\mathrm{O}$\", fontSize=13, isLatex=true)",
+      "interactive": true
     },
     {
       "code": "CAL-07",
       "title": "삼차함수의 극점과 변곡점",
       "summary": "두 수평 접점의 중점이 변곡점에 해당하는 대칭 구조를 읽는다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3, y=-3.4, width=6, height=7\n@axes: xMin=-2.6, xMax=2.6, yMin=-2.8, yMax=2.8\nf: Function(\"x^3-3*x\", xMin=-2.1, xMax=2.1)\nU: FreePoint(-2, 0)\nV: FreePoint(2, 0)\nA: FuncParallelTangent(U -> V, f, index=0)\nB: FuncParallelTangent(U -> V, f, index=1)\nI: MidPoint(A, B)\nAB: Segment(A -> B)\n---annotations---\nann_U: Annotation(U, visible=false)\nann_V: Annotation(V, visible=false)\nann_AB: Annotation(AB, visible=true, lineDash=[4,4])\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", pointSize=0)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3, y=-3.4, width=6, height=7\n@axes: xMin=-2.6, xMax=2.6, yMin=-2.8, yMax=2.8\n# drag A B: gap, height\n# drag I: cx, cy\n# slider cx: -0.44, 0.44, 0.01\n# cx: 변곡점 가로 위치\n@let: cx = 0\n# slider cy: -0.4, 0.4, 0.01\n# cy: 변곡점 세로 위치\n@let: cy = 0\n# slider gap: 0.55, 1.12, 0.01\n# gap: 극점의 가로 반폭\n@let: gap = 1\n# slider height: 0.8, 2.2, 0.01\n# height: 극점의 세로 반폭\n@let: height = 2\nf: Function(\"${height/2}*(((x-(${cx}))/${gap})^3-3*((x-(${cx}))/${gap}))+(${cy})\", xMin=${cx-2.1*gap}, xMax=${cx+2.1*gap})\nU: FreePoint(-2, 0)\nV: FreePoint(2, 0)\nA: FuncParallelTangent(U -> V, f, index=0)\nB: FuncParallelTangent(U -> V, f, index=1)\nI: MidPoint(A, B)\nAB: Segment(A -> B)\n---annotations---\nann_U: Annotation(U, visible=false)\nann_V: Annotation(V, visible=false)\nann_AB: Annotation(AB, visible=true, lineDash=[4,4])\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", pointSize=0)",
+      "interactive": true
     },
     {
       "code": "CAL-08",
       "title": "움직이는 수평선과 삼차함수",
       "summary": "수평선 높이에 따라 실근이 한 개 또는 세 개가 되는 두 경우를 비교한다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3, y=-3.2, width=6.5, height=7.4\n@axes: xMin=-2.5, xMax=2.7, yMin=-2.7, yMax=3.6\nf: Function(\"x^3-3*x\", xMin=-2.1, xMax=2.2)\ng: Function(\"1\", xMin=-2.4, xMax=2.4)\nh: Function(\"3\", xMin=-2.4, xMax=2.4)\nP0: Intersect(f, g, index=0)\nP1: Intersect(f, g, index=1)\nP2: Intersect(f, g, index=2)\nQ: Intersect(f, h, index=0)\n---annotations---\nann_h: Annotation(h, visible=true, lineDash=[4,4])\nann_P0: Annotation(P0, visible=true, pointSize=3)\nann_P1: Annotation(P1, visible=true, pointSize=3)\nann_P2: Annotation(P2, visible=true, pointSize=3)\nann_Q: Annotation(Q, visible=true, pointSize=3)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3, y=-3.2, width=6.5, height=7.4\n@axes: xMin=-2.5, xMax=2.7, yMin=-2.7, yMax=3.6\n# drag P0 P1 P2: level\n# drag Q: high\n# slider level: -1.88, 1.88, 0.01\n# level: 세 교점의 높이\n@let: level = 1\n# slider high: 2.36, 3.54, 0.01\n# high: 한 교점의 높이\n@let: high = 3\nf: Function(\"x^3-3*x\", xMin=-2.1, xMax=2.2)\ng: Function(\"${level}\", xMin=-2.4, xMax=2.4)\nh: Function(\"${high}\", xMin=-2.4, xMax=2.4)\nP0: Intersect(f, g, index=0)\nP1: Intersect(f, g, index=1)\nP2: Intersect(f, g, index=2)\nQ: Intersect(f, h, index=0)\n---annotations---\nann_h: Annotation(h, visible=true, lineDash=[4,4])\nann_P0: Annotation(P0, visible=true, pointSize=3)\nann_P1: Annotation(P1, visible=true, pointSize=3)\nann_P2: Annotation(P2, visible=true, pointSize=3)\nann_Q: Annotation(Q, visible=true, pointSize=3)",
+      "interactive": true
     },
     {
       "code": "CAL-09",
       "title": "도함수의 부호와 극값의 위치",
       "summary": "도함수의 두 영점을 지나며 원함수의 극점으로 이어지는 수선을 그린다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3.3, y=-3.8, width=6.8, height=8.2\n@axes: xMin=-3, xMax=3, yMin=-3.3, yMax=3.8\nf: Function(\"x^3/3-x\", xMin=-2.4, xMax=2.4)\nd: Function(\"x^2-1\", xMin=-2.1, xMax=2.1)\nU: FreePoint(0, 0)\nV: FreePoint(1, 0)\nA: FuncParallelTangent(U -> V, f, index=0)\nB: FuncParallelTangent(U -> V, f, index=1)\nH: Projection(A onto U -> V)\nK: Projection(B onto U -> V)\nAH: Segment(A -> H)\nBK: Segment(B -> K)\n---annotations---\nann_U: Annotation(U, visible=false)\nann_V: Annotation(V, visible=false)\nann_AH: Annotation(AH, visible=true, lineDash=[4,4])\nann_BK: Annotation(BK, visible=true, lineDash=[4,4])\nt: Text(x=-1, y=3.3, text=\"$y=f'(x)$\", isLatex=true)\nl: Text(x=1.8, y=-2, text=\"$y=f(x)$\", isLatex=true)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3.3, y=-3.8, width=6.8, height=8.2\n@axes: xMin=-3, xMax=3, yMin=-3.3, yMax=3.8\n# drag A B: gap, lift\n# drag H K: gap\n# slider gap: 0.78, 1.32, 0.01\n# gap: 극점의 가로 반폭\n@let: gap = 1\n# slider lift: -0.5, 0.5, 0.01\n# lift: 함수의 세로 이동\n@let: lift = 0\nf: Function(\"x^3/3-${gap^2}*x+(${lift})\", xMin=-2.4, xMax=2.4)\nd: Function(\"x^2-${gap^2}\", xMin=-2.1, xMax=2.1)\nU: FreePoint(0, 0)\nV: FreePoint(1, 0)\nA: FuncParallelTangent(U -> V, f, index=0)\nB: FuncParallelTangent(U -> V, f, index=1)\nH: Projection(A onto U -> V)\nK: Projection(B onto U -> V)\nAH: Segment(A -> H)\nBK: Segment(B -> K)\n---annotations---\nann_U: Annotation(U, visible=false)\nann_V: Annotation(V, visible=false)\nann_AH: Annotation(AH, visible=true, lineDash=[4,4])\nann_BK: Annotation(BK, visible=true, lineDash=[4,4])\nt: Text(x=-1, y=3.3, text=\"$y=f'(x)$\", isLatex=true)\nl: Text(x=1.8, y=${-2+lift-1.65*max(0,gap^2-1)}, text=\"$y=f(x)$\", isLatex=true)",
+      "interactive": true
     },
     {
       "code": "CAL-10",
       "title": "역함수 정적분의 넓이 분할",
       "summary": "단조함수와 역함수 사이 영역을 y=x로 나누어 대칭인 두 부분을 비교한다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-0.8, y=-0.8, width=3.3, height=3.3\n@axes: xMin=-0.3, xMax=2.1, yMin=-0.3, yMax=2.1\nf: Function(\"x^2\", xMin=0, xMax=1.4)\ng: Function(\"sqrt(x)\", xMin=0, xMax=1.95)\nh: Function(\"x\", xMin=0, xMax=1.85)\n---annotations---\nann_h: Annotation(h, visible=true, lineDash=[4,4])\nfr: FillRegion(seedX=0.45, seedY=0.57, visible=true, fillColor=0, fillOpacity=0.18)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-0.8, y=-0.8, width=3.3, height=3.3\n@axes: xMin=-0.3, xMax=2.1, yMin=-0.3, yMax=2.1\n# drag Q: scale\n# slider scale: 0.74, 1.4, 0.01\n# scale: 곡선의 배율\n@let: scale = 1\nf: Function(\"${scale}*x^2\", xMin=0, xMax=${1.4/sqrt(scale)})\ng: Function(\"sqrt(x/${scale})\", xMin=0, xMax=1.95)\nh: Function(\"x\", xMin=0, xMax=1.85)\nQ: Intersect(f, h, index=1)\n---annotations---\nann_h: Annotation(h, visible=true, lineDash=[4,4])\nfr: FillRegion(seedX=${0.45/scale}, seedY=${0.57/scale}, visible=true, fillColor=0, fillOpacity=0.18)\nann_Q: Annotation(Q, visible=true, pointSize=0)",
+      "interactive": true
     },
     {
       "code": "EXP-01",
       "title": "지수·로그함수 그래프와 y=x 대칭",
       "summary": "역함수 쌍을 점선 y=x 양쪽에 배치한다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-2, xMax=5, yMin=-2, yMax=5\ne: Function(\"2^x\", xMin=-2, xMax=2.2)\nl: Function(\"log(x)/log(2)\", xMin=0.25, xMax=4.6)\nO: FreePoint(0, 0)\nU: FreePoint(1, 1)\ndiag: Line(O -> U)\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=0)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_diag: Annotation(diag, visible=true, lineDash=[4,4])\nt1: Text(x=0.6, y=4.3, text=\"$y=2^x$\", isLatex=true)\nt2: Text(x=4.3, y=1.6, text=\"$y=\\log_2 x$\", isLatex=true)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-2, xMax=5, yMin=-2, yMax=5, originLabel=\"\"\n# drag P Q: base\n# slider base: 1.62, 2.28, 0.01\n# base: 지수와 로그의 밑\n@let: base = 2\ne: Function(\"${base}^x\", xMin=-2, xMax=${2.2*log(2)/log(base)})\nl: Function(\"log(x)/log(${base})\", xMin=${base^(-2)}, xMax=4.6)\nO: FreePoint(0, 0)\nU: FreePoint(1, 1)\ndiag: Line(O -> U)\nP: FreePoint(${1}, ${base})\nQ: FreePoint(${base}, ${1})\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=0)\nann_U: Annotation(U, visible=true, pointSize=0)\nann_diag: Annotation(diag, visible=true, lineDash=[4,4])\nt1: Text(x=${0.743/log(base)}, y=4.5, fontSize=11.5, text=\"$y=${base}^x$\", isLatex=true)\nt2: Text(x=3.75, y=${0.65/log(base)}, fontSize=12, text=\"$y=\\log_{${base}} x$\", isLatex=true)\nann_P: Annotation(P, visible=true, pointSize=0)\nann_Q: Annotation(Q, visible=true, pointSize=0)\norg: Text(x=-0.25, y=0.32, text=\"$\\mathrm{O}$\", fontSize=13, isLatex=true)",
+      "interactive": true
     },
     {
       "code": "EXP-02",
       "title": "유리함수와 점근선 (점선)",
       "summary": "정의역을 두 갈래로 나누고 수평·수직 점근선을 점선으로 표시한다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-4, xMax=6, yMin=-4, yMax=6\nf1: Function(\"1/(x-1)+2\", xMin=-4, xMax=0.8)\nf2: Function(\"1/(x-1)+2\", xMin=1.2, xMax=6)\nV1: FreePoint(1, -4)\nV2: FreePoint(1, 6)\nH1: FreePoint(-4, 2)\nH2: FreePoint(6, 2)\nva: Segment(V1 -> V2)\nha: Segment(H1 -> H2)\n---annotations---\nann_V1: Annotation(V1, visible=true, pointSize=0)\nann_V2: Annotation(V2, visible=true, pointSize=0)\nann_H1: Annotation(H1, visible=true, pointSize=0)\nann_H2: Annotation(H2, visible=true, pointSize=0)\nann_va: Annotation(va, visible=true, lineDash=[4,4])\nann_ha: Annotation(ha, visible=true, lineDash=[4,4])\nt1: Text(x=2.3, y=-0.7, text=\"$x=1$\", isLatex=true)\nt2: Text(x=4.8, y=1.3, text=\"$y=2$\", isLatex=true)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-4, xMax=6, yMin=-4, yMax=6\n# drag V1 V2: h\n# drag H1 H2: k\n# slider h: 0.55, 2.65, 0.01\n# h: 세로 점근선\n@let: h = 1\n# slider k: 1.05, 2.75, 0.01\n# k: 가로 점근선\n@let: k = 2\nf1: Function(\"1/(x-${h})+${k}\", xMin=-4, xMax=${h-1/(k+3)})\nf2: Function(\"1/(x-${h})+${k}\", xMin=${h+1/(7-k)}, xMax=6)\nV1: FreePoint(${h}, ${-4})\nV2: FreePoint(${h}, ${6})\nH1: FreePoint(${-4}, ${k})\nH2: FreePoint(${6}, ${k})\nva: Segment(V1 -> V2)\nha: Segment(H1 -> H2)\n---annotations---\nann_V1: Annotation(V1, visible=true, pointSize=0)\nann_V2: Annotation(V2, visible=true, pointSize=0)\nann_H1: Annotation(H1, visible=true, pointSize=0)\nann_H2: Annotation(H2, visible=true, pointSize=0)\nann_va: Annotation(va, visible=true, lineDash=[4,4])\nann_ha: Annotation(ha, visible=true, lineDash=[4,4])\nt1: Text(x=${h+1.85}, y=-0.7, text=\"$x=${h}$\", isLatex=true)\nt2: Text(x=4.8, y=${k-0.7}, text=\"$y=${k}$\", isLatex=true)",
+      "interactive": true
     },
     {
       "code": "EXP-03",
       "title": "무리함수와 직선 사이 넓이 (세로 빗금)",
       "summary": "제곱근 그래프와 축 사이의 넓이를 수직 경계까지 표시한다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=5, yMin=-1, yMax=3\nf: Function(\"sqrt(x)\", xMin=0, xMax=4.5)\nA: FreePoint(4, 0)\nB: FreePoint(4, 2.6)\ns: Segment(A -> B)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$4$\", labelPosition=\"bottom\", pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=0)\nfr: FillRegion(seedX=3, seedY=0.5, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternAngle=90, patternSpacing=4)\nt1: Text(x=2.2, y=2.2, text=\"$y=\\sqrt{x}$\", isLatex=true)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=5, yMin=-1, yMax=3\n# drag A B: stop\n# slider stop: 1, 4.35, 0.01\n# stop: 적분 상한\n@let: stop = 4\nf: Function(\"sqrt(x)\", xMin=0, xMax=4.5)\nA: FreePoint(${stop}, ${0})\nB: FreePoint(${stop}, ${sqrt(stop)+0.6})\ns: Segment(A -> B)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$${stop}$\", labelPosition=\"bottom\", pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=0)\nfr: FillRegion(seedX=${0.75*stop}, seedY=${sqrt(stop)/4}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternAngle=90, patternSpacing=4)\nt1: Text(x=${1.8+0.1*stop}, y=${min(2.68,2.2+0.55*(4-stop))}, text=\"$y=\\sqrt{x}$\", isLatex=true)",
+      "interactive": true
     },
     {
       "code": "EXP-04",
       "title": "지수·로그 역함수와 직각삼각형",
       "summary": "기울기 −1인 선 위의 두 교점은 y=x에 대칭이다. 중점에서 직각이 생긴다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1, y=-1, width=5, height=5\n@axes: xMin=-0.5, xMax=3.4, yMin=-0.5, yMax=3.4\nf: Function(\"2^x\", xMin=-0.6, xMax=1.8)\ng: Function(\"log(x)/log(2)\", xMin=0.7, xMax=3.4)\ns: Function(\"3-x\", xMin=0, xMax=3)\nO: FreePoint(0, 0)\nA: Intersect(s, f, index=0)\nB: Intersect(s, g, index=0)\nM: MidPoint(A, B)\nOM: Segment(O -> M)\nOA: Segment(O -> A)\n---annotations---\nann_OM: Annotation(OM, visible=true, lineDash=[4,4])\nr: AngleAnnotation(O, M, A, visible=true, markKind=\"right\", radius=16)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1, y=-1, width=5, height=5\n@axes: xMin=-0.5, xMax=3.4, yMin=-0.5, yMax=3.4\n# drag A B M: sum\n# drag O: pivot\n# slider pivot: -0.25, 0.25, 0.01\n# pivot: 대각선 위 꼭짓점\n@let: pivot = 0\n# slider sum: 2.3, 3.35, 0.01\n# sum: 두 절편의 길이\n@let: sum = 3\n# slider base: 1.82, 2.25, 0.01\n# base: 지수와 로그의 밑\n@let: base = 2\nf: Function(\"${base}^x\", xMin=-0.6, xMax=${1.8*log(2)/log(base)})\ng: Function(\"log(x)/log(${base})\", xMin=0.7, xMax=3.4)\ns: Function(\"${sum}-x\", xMin=0, xMax=${sum})\nO: FreePoint(${pivot}, ${pivot})\nA: Intersect(s, f, index=0)\nB: Intersect(s, g, index=0)\nM: MidPoint(A, B)\nOM: Segment(O -> M)\nOA: Segment(O -> A)\n---annotations---\nann_OM: Annotation(OM, visible=true, lineDash=[4,4])\nr: AngleAnnotation(O, M, A, visible=true, markKind=\"right\", radius=16)",
+      "interactive": true
     },
     {
       "code": "EXP-05",
       "title": "이동한 지수함수의 세로 절편",
       "summary": "두 함수에 같은 수직선을 그어 교점 사이의 선분과 둘러싸인 넓이를 연결한다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1.2, y=-0.8, width=4.4, height=6.6\n@axes: xMin=-0.7, xMax=2.7, yMin=-0.3, yMax=5.3\nf: Function(\"2^x\", xMin=0, xMax=2.2)\ng: Function(\"2^(x-1)\", xMin=0, xMax=2.2)\nA: FreePoint(2, 0)\nB: FreePoint(2, 5)\ns: Line(A -> B)\nP: Intersect(s, f, index=0)\nQ: Intersect(s, g, index=0)\nPQ: Segment(P -> Q)\n---annotations---\nann_s: Annotation(s, visible=false)\nann_A: Annotation(A, visible=false)\nann_B: Annotation(B, visible=false)\nfr: FillRegion(seedX=1, seedY=1.5, visible=true, fillColor=0, fillOpacity=0.18)\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"top-left\", pointSize=0)\nann_Q: Annotation(Q, visible=true, label=\"$\\mathrm{Q}$\", labelPosition=\"bottom-right\", pointSize=0)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1.2, y=-0.8, width=4.4, height=6.6\n@axes: xMin=-0.7, xMax=2.7, yMin=-0.3, yMax=5.3\n# drag P Q: stop\n# slider stop: 0.75, 2.16, 0.01\n# stop: 절단선 위치\n@let: stop = 2\n# slider shift: 0.45, 1.8, 0.01\n# shift: 오른쪽 이동량\n@let: shift = 1\nf: Function(\"2^x\", xMin=0, xMax=${stop})\ng: Function(\"2^(x-${shift})\", xMin=0, xMax=${stop})\nfTail: Function(\"2^x\", xMin=${stop}, xMax=2.2)\ngTail: Function(\"2^(x-${shift})\", xMin=${stop}, xMax=2.2)\nP: PointOnPath(f, t=1)\nQ: PointOnPath(g, t=1)\nPQ: Segment(P -> Q)\n---annotations---\nfr: FillRegion(seedX=${stop/2}, seedY=${(2^(stop/2)+2^(stop/2-shift))/2}, visible=true, fillColor=0, fillOpacity=0.18)\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"top-left\", pointSize=0)\nann_Q: Annotation(Q, visible=true, label=\"$\\mathrm{Q}$\", labelPosition=\"bottom-right\", pointSize=0)",
+      "interactive": true
     },
     {
       "code": "EXP-06",
       "title": "절댓값 로그함수의 두 교점",
       "summary": "같은 양의 함수값을 갖는 두 x좌표의 곱이 1인 구조를 읽는다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-0.9, y=-0.8, width=5.8, height=4.6\n@axes: xMin=-0.4, xMax=4.4, yMin=-0.3, yMax=3.1\nf: Function(\"abs(log(x)/log(2))\", xMin=0.12, xMax=4.2)\ng: Function(\"1.5\", xMin=0.1, xMax=4.2)\nA: Intersect(f, g, index=0)\nB: Intersect(f, g, index=1)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"bottom-left\", pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", pointSize=0)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-0.9, y=-0.8, width=5.8, height=4.6\n@axes: xMin=-0.4, xMax=4.4, yMin=-0.3, yMax=3.1\n# drag A B: level\n# slider level: 0.65, 1.75, 0.01\n# level: 수평선 높이\n@let: level = 1.5\n# slider base: 1.75, 2.25, 0.01\n# base: 로그의 밑\n@let: base = 2\nf: Function(\"abs(log(x)/log(${base}))\", xMin=0.12, xMax=4.2)\ng: Function(\"${level}\", xMin=0.1, xMax=4.2)\nA: Intersect(f, g, index=0)\nB: Intersect(f, g, index=1)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top-right\", labelDistance=28, pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", pointSize=0)",
+      "interactive": true
     },
     {
       "code": "TRI-01",
@@ -283,7 +298,8 @@
       "code": "SPC-04",
       "title": "원기둥 윗면의 정사영",
       "summary": "수평면에 평행한 두 원의 투영은 같은 타원이며 대응점을 수직 모선으로 잇는다.",
-      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4, y=-1.8, width=8, height=8\nO: FreePoint(0, 0)\nA: FreePoint(3, 0)\nB: FreePoint(0, 0.8)\nC: FreePoint(-3, 0)\nU: FreePoint(0, 4)\ne: Ellipse(center=O, major=A, minor=B)\nD: TranslatePoint(A by O -> U)\nE: TranslatePoint(B by O -> U)\nF: TranslatePoint(C by O -> U)\nf: Ellipse(center=U, major=D, minor=E)\nAD: Segment(A -> D)\nCF: Segment(C -> F)\nOU: Segment(O -> U)\n---annotations---\nann_OU: Annotation(OU, visible=true, lineDash=[4,4])\nann_A: Annotation(A, visible=false)\nann_B: Annotation(B, visible=false)\nann_C: Annotation(C, visible=false)\nann_D: Annotation(D, visible=false)\nann_E: Annotation(E, visible=false)\nann_F: Annotation(F, visible=false)\nann_O: Annotation(O, visible=false)\nann_U: Annotation(U, visible=false)"
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4, y=-1.8, width=8, height=8\n# drag A C: radius\n# drag B: depth\n# drag U: height\n# drag D F: radius, height\n# drag E: depth\n# slider ox: -0.35, 0.35, 0.01\n# ox: 중심 가로 위치\n@let: ox = 0\n# slider oy: -0.35, 0.35, 0.01\n# oy: 중심 세로 위치\n@let: oy = 0\n# slider radius: 1.65, 3.5, 0.01\n# radius: 밑면 반지름\n@let: radius = 3\n# slider depth: 0.28, 1.24, 0.01\n# depth: 밑면 투영 반경\n@let: depth = 0.8\n# slider height: 2.6, 4.5, 0.01\n# height: 원기둥 높이\n@let: height = 4\nO: FreePoint(${ox}, ${oy})\nA: FreePoint(${ox+radius}, ${oy})\nB: FreePoint(${ox}, ${oy+depth})\nC: FreePoint(${ox-radius}, ${oy})\nU: FreePoint(${ox}, ${oy+height})\ne: Ellipse(center=O, major=A, minor=B)\nD: TranslatePoint(A by O -> U)\nE: TranslatePoint(B by O -> U)\nF: TranslatePoint(C by O -> U)\nf: Ellipse(center=U, major=D, minor=E)\nAD: Segment(A -> D)\nCF: Segment(C -> F)\nOU: Segment(O -> U)\n---annotations---\nann_OU: Annotation(OU, visible=true, lineDash=[4,4])\nann_A: Annotation(A, visible=false)\nann_B: Annotation(B, visible=false)\nann_C: Annotation(C, visible=false)\nann_D: Annotation(D, visible=false)\nann_E: Annotation(E, visible=false)\nann_F: Annotation(F, visible=false)\nann_O: Annotation(O, visible=false)\nann_U: Annotation(U, visible=false)",
+      "interactive": true
     },
     {
       "code": "SPC-05",

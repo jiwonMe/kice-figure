@@ -1,0 +1,16 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-0.8, y=-0.8, width=3.3, height=3.3
+@axes: xMin=-0.3, xMax=2.1, yMin=-0.3, yMax=2.1
+# drag Q: scale
+# slider scale: 0.74, 1.4, 0.01
+# scale: 곡선의 배율
+@let: scale = 1
+f: Function("${scale}*x^2", xMin=0, xMax=${1.4/sqrt(scale)})
+g: Function("sqrt(x/${scale})", xMin=0, xMax=1.95)
+h: Function("x", xMin=0, xMax=1.85)
+Q: Intersect(f, h, index=1)
+---annotations---
+ann_h: Annotation(h, visible=true, lineDash=[4,4])
+fr: FillRegion(seedX=${0.45/scale}, seedY=${0.57/scale}, visible=true, fillColor=0, fillOpacity=0.18)
+ann_Q: Annotation(Q, visible=true, pointSize=0)

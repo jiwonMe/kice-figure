@@ -6,6 +6,7 @@ export type MathEntry = {
   title: string;
   summary: string;
   dsl: string;
+  interactive?: boolean;
   category: "start" | "exam" | "catalogue";
 };
 export const mathLibrary: MathEntry[] = [

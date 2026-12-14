@@ -46,10 +46,16 @@ export function effectiveDrives(s: Source, m: MathDiagramMark, motion: Motion): 
   }
   const drives: Drive[] = [];
   const used = new Set<string>();
+  const preferred = motion.primary ? motion.drives[0] : undefined;
+  const selected = preferred?.inputs
+    .filter((v) => !inert.has(keyOf(v)))
+    .map(keyOf)
+    .sort()
+    .join(",");
   for (const d of [...motion.drives].reverse()) {
     const active = d.inputs.filter((v) => !inert.has(keyOf(v)));
     const identity = active.map(keyOf).sort().join(",");
-    if (!active.length || used.has(identity)) continue;
+    if (!active.length || used.has(identity) || (identity === selected && d !== preferred)) continue;
     used.add(identity);
     const vectors = active.map((q) => directions.get(keyOf(q))).filter((v): v is Vec => !!v);
     const dir = vectors[0];

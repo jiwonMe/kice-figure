@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 473
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "EXP-03",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-1, xMax=5, yMin=-1, yMax=3\n# drag A B: stop\n# slider stop: 1, 4.35, 0.01\n# stop: 적분 상한\n@let: stop = 4\nf: Function(\"sqrt(x)\", xMin=0, xMax=4.5)\nA: FreePoint(${stop}, ${0})\nB: FreePoint(${stop}, ${sqrt(stop)+0.6})\ns: Segment(A -> B)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$${stop}$\", labelPosition=\"bottom\", pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=0)\nfr: FillRegion(seedX=${0.75*stop}, seedY=${sqrt(stop)/4}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternAngle=90, patternSpacing=4)\nt1: Text(x=${1.8+0.1*stop}, y=${min(2.68,2.2+0.55*(4-stop))}, text=\"$y=\\sqrt{x}$\", isLatex=true)"
+    }
+  ]
+}

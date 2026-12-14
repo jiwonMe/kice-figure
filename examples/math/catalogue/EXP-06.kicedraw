@@ -1,0 +1,18 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-0.9, y=-0.8, width=5.8, height=4.6
+@axes: xMin=-0.4, xMax=4.4, yMin=-0.3, yMax=3.1
+# drag A B: level
+# slider level: 0.65, 1.75, 0.01
+# level: 수평선 높이
+@let: level = 1.5
+# slider base: 1.75, 2.25, 0.01
+# base: 로그의 밑
+@let: base = 2
+f: Function("abs(log(x)/log(${base}))", xMin=0.12, xMax=4.2)
+g: Function("${level}", xMin=0.1, xMax=4.2)
+A: Intersect(f, g, index=0)
+B: Intersect(f, g, index=1)
+---annotations---
+ann_A: Annotation(A, visible=true, label="$\mathrm{A}$", labelPosition="top-right", labelDistance=28, pointSize=0)
+ann_B: Annotation(B, visible=true, label="$\mathrm{B}$", labelPosition="bottom-right", pointSize=0)

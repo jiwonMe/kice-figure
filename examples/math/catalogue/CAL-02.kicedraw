@@ -1,0 +1,15 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@axes: xMin=-2, xMax=4, yMin=-2, yMax=4
+# drag P Q: split
+# slider split: 0.7, 2.8, 0.01
+# split: 구간의 경계
+@let: split = 1
+f1: Function("x+1", xMin=-2, xMax=${split})
+f2: Function("2-x", xMin=${split}, xMax=4)
+P: PointOnPath(f1, t=1)
+Q: PointOnPath(f2, t=0)
+---annotations---
+ann_P: Annotation(P, visible=true, pointShape="hollow", pointSize=4)
+ann_Q: Annotation(Q, visible=true, pointSize=4)
+t1: Text(x=3.2, y=1.3, text="$y=f(x)$", isLatex=true)

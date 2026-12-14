@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 709
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "EXP-04",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1, y=-1, width=5, height=5\n@axes: xMin=-0.5, xMax=3.4, yMin=-0.5, yMax=3.4\n# drag A B M: sum\n# drag O: pivot\n# slider pivot: -0.25, 0.25, 0.01\n# pivot: 대각선 위 꼭짓점\n@let: pivot = 0\n# slider sum: 2.3, 3.35, 0.01\n# sum: 두 절편의 길이\n@let: sum = 3\n# slider base: 1.82, 2.25, 0.01\n# base: 지수와 로그의 밑\n@let: base = 2\nf: Function(\"${base}^x\", xMin=-0.6, xMax=${1.8*log(2)/log(base)})\ng: Function(\"log(x)/log(${base})\", xMin=0.7, xMax=3.4)\ns: Function(\"${sum}-x\", xMin=0, xMax=${sum})\nO: FreePoint(${pivot}, ${pivot})\nA: Intersect(s, f, index=0)\nB: Intersect(s, g, index=0)\nM: MidPoint(A, B)\nOM: Segment(O -> M)\nOA: Segment(O -> A)\n---annotations---\nann_OM: Annotation(OM, visible=true, lineDash=[4,4])\nr: AngleAnnotation(O, M, A, visible=true, markKind=\"right\", radius=16)"
+    }
+  ]
+}

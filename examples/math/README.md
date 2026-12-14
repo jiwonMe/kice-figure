@@ -3,6 +3,7 @@
 각 도판은 같은 내용의 `.figure.json`과 `.kicedraw`로 제공한다. 전자는 다른 도판 요소와 함께 쓸 수 있고, 후자는 KICEDraw에서 열거나 ClassGeo DSL로 직접 편집할 수 있다. 도판 전체를 캡처한 이미지나 풀이용 좌표를 넣지 않았다.
 
 - [작도 시작](start)에는 좌표평면, 높이와 각, 무게중심, 원과 반원, 함수의 투영과 불연속점, 정적분, 접선, 벡터, 타원, 구와 평면이 있다. 인쇄 폭은 60mm다.
+- [주제별 작도](catalogue)는 [KICEDraw 주제별 예제](https://github.com/jiwonMe/kicedraw-skills/tree/b9f289156a3168ddbeeb92b528ed1d9475275011/skills/kicedraw/references/catalogue)에 이동 변수, 식, 라벨과 범위를 연결한 편집용 판본이다. [점별 조작법](../../docs/math.md#점을-끌어-예제-바꾸기)을 참고한다.
 - [기출 유형 재현](reproductions)은 [KICEDraw의 원본 대응 예제](https://github.com/jiwonMe/kicedraw-skills/tree/b9f289156a3168ddbeeb92b528ed1d9475275011/skills/kicedraw/references/reproductions)를 가져왔다. 각 파일의 폭은 재현용 설정이다. 3차원 형상을 평면에 투영해 작성한 도면과 카메라 각도를 바꿀 수 있는 [입체 예제](start/mathSpace.kicedraw)를 구별한다.
 
 | 원본 | 인쇄 폭 | 검수할 지점 |
@@ -31,4 +32,4 @@ node "$cli" svg examples/math/start/mathTriangle.kicedraw /tmp/triangle-print.sv
 node "$cli" png /tmp/triangle-print.svg /tmp/triangle-print.png
 ```
 
-시작 도판은 [프리셋](../../src/math/presets.ts)을 수정하고 재생성한다. 재현 및 검색 자료는 [가져오기 스크립트](../../scripts/math/import-library.mjs)에서 지정한 커밋의 예제다. 갱신할 때만 `node scripts/math/import-library.mjs ../kicedraw-skills`가 필요하다.
+시작 도판은 [프리셋](../../src/math/presets.ts)을 수정하고 재생성한다. [가져오기 스크립트](../../scripts/math/import-library.mjs)는 지정한 커밋의 원본과 체크섬을 확인한 뒤 `catalogue/코드.kicedraw`가 있는 경우에만 해당 원문을 우선한다. 주제별 원문을 고쳤으면 `node scripts/math/import-library.mjs ../kicedraw-skills`와 `npm run math:examples`를 차례로 실행한다. 생성된 `.figure.json`이나 `src/math/kicedraw.json`을 직접 수정하지 않는다.

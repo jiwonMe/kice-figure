@@ -1,0 +1,22 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-1.2, y=-0.8, width=4.4, height=6.6
+@axes: xMin=-0.7, xMax=2.7, yMin=-0.3, yMax=5.3
+# drag P Q: stop
+# slider stop: 0.75, 2.16, 0.01
+# stop: 절단선 위치
+@let: stop = 2
+# slider shift: 0.45, 1.8, 0.01
+# shift: 오른쪽 이동량
+@let: shift = 1
+f: Function("2^x", xMin=0, xMax=${stop})
+g: Function("2^(x-${shift})", xMin=0, xMax=${stop})
+fTail: Function("2^x", xMin=${stop}, xMax=2.2)
+gTail: Function("2^(x-${shift})", xMin=${stop}, xMax=2.2)
+P: PointOnPath(f, t=1)
+Q: PointOnPath(g, t=1)
+PQ: Segment(P -> Q)
+---annotations---
+fr: FillRegion(seedX=${stop/2}, seedY=${(2^(stop/2)+2^(stop/2-shift))/2}, visible=true, fillColor=0, fillOpacity=0.18)
+ann_P: Annotation(P, visible=true, label="$\mathrm{P}$", labelPosition="top-left", pointSize=0)
+ann_Q: Annotation(Q, visible=true, label="$\mathrm{Q}$", labelPosition="bottom-right", pointSize=0)

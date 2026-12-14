@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 807
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "CAL-08",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3, y=-3.2, width=6.5, height=7.4\n@axes: xMin=-2.5, xMax=2.7, yMin=-2.7, yMax=3.6\n# drag P0 P1 P2: level\n# drag Q: high\n# slider level: -1.88, 1.88, 0.01\n# level: 세 교점의 높이\n@let: level = 1\n# slider high: 2.36, 3.54, 0.01\n# high: 한 교점의 높이\n@let: high = 3\nf: Function(\"x^3-3*x\", xMin=-2.1, xMax=2.2)\ng: Function(\"${level}\", xMin=-2.4, xMax=2.4)\nh: Function(\"${high}\", xMin=-2.4, xMax=2.4)\nP0: Intersect(f, g, index=0)\nP1: Intersect(f, g, index=1)\nP2: Intersect(f, g, index=2)\nQ: Intersect(f, h, index=0)\n---annotations---\nann_h: Annotation(h, visible=true, lineDash=[4,4])\nann_P0: Annotation(P0, visible=true, pointSize=3)\nann_P1: Annotation(P1, visible=true, pointSize=3)\nann_P2: Annotation(P2, visible=true, pointSize=3)\nann_Q: Annotation(Q, visible=true, pointSize=3)"
+    }
+  ]
+}

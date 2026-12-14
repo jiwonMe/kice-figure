@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 473
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "CAL-06",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-3, xMax=3, yMin=-1, yMax=3, xLabel=\"t\", yLabel=\"s\", originLabel=\"\"\n# drag A B: level\n# slider level: 0.74, 1.4, 0.01\n# level: 꼭짓점의 깊이\n@let: level = 1\nf: Function(\"abs(x)-${level}\", xMin=-3, xMax=3)\nA: Intersect(Axis(x), f, index=0)\nB: Intersect(Axis(x), f, index=1)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$-${level}$\", labelPosition=\"bottom-left\", pointSize=3)\nann_B: Annotation(B, visible=true, label=\"$${level}$\", labelPosition=\"bottom-right\", pointSize=3)\nfr: FillRegion(seedX=${0.4*level}, seedY=${-0.2*level}, visible=true, fillColor=0, fillOpacity=1, pattern=\"hatch\", patternSpacing=4)\norg: Text(x=-0.22, y=0.24, text=\"$\\mathrm{O}$\", fontSize=13, isLatex=true)"
+    }
+  ]
+}

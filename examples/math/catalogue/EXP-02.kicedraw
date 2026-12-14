@@ -1,0 +1,28 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@axes: xMin=-4, xMax=6, yMin=-4, yMax=6
+# drag V1 V2: h
+# drag H1 H2: k
+# slider h: 0.55, 2.65, 0.01
+# h: 세로 점근선
+@let: h = 1
+# slider k: 1.05, 2.75, 0.01
+# k: 가로 점근선
+@let: k = 2
+f1: Function("1/(x-${h})+${k}", xMin=-4, xMax=${h-1/(k+3)})
+f2: Function("1/(x-${h})+${k}", xMin=${h+1/(7-k)}, xMax=6)
+V1: FreePoint(${h}, ${-4})
+V2: FreePoint(${h}, ${6})
+H1: FreePoint(${-4}, ${k})
+H2: FreePoint(${6}, ${k})
+va: Segment(V1 -> V2)
+ha: Segment(H1 -> H2)
+---annotations---
+ann_V1: Annotation(V1, visible=true, pointSize=0)
+ann_V2: Annotation(V2, visible=true, pointSize=0)
+ann_H1: Annotation(H1, visible=true, pointSize=0)
+ann_H2: Annotation(H2, visible=true, pointSize=0)
+ann_va: Annotation(va, visible=true, lineDash=[4,4])
+ann_ha: Annotation(ha, visible=true, lineDash=[4,4])
+t1: Text(x=${h+1.85}, y=-0.7, text="$x=${h}$", isLatex=true)
+t2: Text(x=4.8, y=${k-0.7}, text="$y=${k}$", isLatex=true)

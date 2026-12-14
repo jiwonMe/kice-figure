@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 855
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "CAL-09",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-3.3, y=-3.8, width=6.8, height=8.2\n@axes: xMin=-3, xMax=3, yMin=-3.3, yMax=3.8\n# drag A B: gap, lift\n# drag H K: gap\n# slider gap: 0.78, 1.32, 0.01\n# gap: 극점의 가로 반폭\n@let: gap = 1\n# slider lift: -0.5, 0.5, 0.01\n# lift: 함수의 세로 이동\n@let: lift = 0\nf: Function(\"x^3/3-${gap^2}*x+(${lift})\", xMin=-2.4, xMax=2.4)\nd: Function(\"x^2-${gap^2}\", xMin=-2.1, xMax=2.1)\nU: FreePoint(0, 0)\nV: FreePoint(1, 0)\nA: FuncParallelTangent(U -> V, f, index=0)\nB: FuncParallelTangent(U -> V, f, index=1)\nH: Projection(A onto U -> V)\nK: Projection(B onto U -> V)\nAH: Segment(A -> H)\nBK: Segment(B -> K)\n---annotations---\nann_U: Annotation(U, visible=false)\nann_V: Annotation(V, visible=false)\nann_AH: Annotation(AH, visible=true, lineDash=[4,4])\nann_BK: Annotation(BK, visible=true, lineDash=[4,4])\nt: Text(x=-1, y=3.3, text=\"$y=f'(x)$\", isLatex=true)\nl: Text(x=1.8, y=${-2+lift-1.65*max(0,gap^2-1)}, text=\"$y=f(x)$\", isLatex=true)"
+    }
+  ]
+}

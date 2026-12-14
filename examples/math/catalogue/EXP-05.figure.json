@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 1063
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "EXP-05",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-1.2, y=-0.8, width=4.4, height=6.6\n@axes: xMin=-0.7, xMax=2.7, yMin=-0.3, yMax=5.3\n# drag P Q: stop\n# slider stop: 0.75, 2.16, 0.01\n# stop: 절단선 위치\n@let: stop = 2\n# slider shift: 0.45, 1.8, 0.01\n# shift: 오른쪽 이동량\n@let: shift = 1\nf: Function(\"2^x\", xMin=0, xMax=${stop})\ng: Function(\"2^(x-${shift})\", xMin=0, xMax=${stop})\nfTail: Function(\"2^x\", xMin=${stop}, xMax=2.2)\ngTail: Function(\"2^(x-${shift})\", xMin=${stop}, xMax=2.2)\nP: PointOnPath(f, t=1)\nQ: PointOnPath(g, t=1)\nPQ: Segment(P -> Q)\n---annotations---\nfr: FillRegion(seedX=${stop/2}, seedY=${(2^(stop/2)+2^(stop/2-shift))/2}, visible=true, fillColor=0, fillOpacity=0.18)\nann_P: Annotation(P, visible=true, label=\"$\\mathrm{P}$\", labelPosition=\"top-left\", pointSize=0)\nann_Q: Annotation(Q, visible=true, label=\"$\\mathrm{Q}$\", labelPosition=\"bottom-right\", pointSize=0)"
+    }
+  ]
+}

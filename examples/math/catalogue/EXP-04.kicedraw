@@ -1,0 +1,27 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-1, y=-1, width=5, height=5
+@axes: xMin=-0.5, xMax=3.4, yMin=-0.5, yMax=3.4
+# drag A B M: sum
+# drag O: pivot
+# slider pivot: -0.25, 0.25, 0.01
+# pivot: 대각선 위 꼭짓점
+@let: pivot = 0
+# slider sum: 2.3, 3.35, 0.01
+# sum: 두 절편의 길이
+@let: sum = 3
+# slider base: 1.82, 2.25, 0.01
+# base: 지수와 로그의 밑
+@let: base = 2
+f: Function("${base}^x", xMin=-0.6, xMax=${1.8*log(2)/log(base)})
+g: Function("log(x)/log(${base})", xMin=0.7, xMax=3.4)
+s: Function("${sum}-x", xMin=0, xMax=${sum})
+O: FreePoint(${pivot}, ${pivot})
+A: Intersect(s, f, index=0)
+B: Intersect(s, g, index=0)
+M: MidPoint(A, B)
+OM: Segment(O -> M)
+OA: Segment(O -> A)
+---annotations---
+ann_OM: Annotation(OM, visible=true, lineDash=[4,4])
+r: AngleAnnotation(O, M, A, visible=true, markKind="right", radius=16)

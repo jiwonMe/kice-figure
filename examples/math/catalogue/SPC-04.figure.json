@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 709
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "SPC-04",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-4, y=-1.8, width=8, height=8\n# drag A C: radius\n# drag B: depth\n# drag U: height\n# drag D F: radius, height\n# drag E: depth\n# slider ox: -0.35, 0.35, 0.01\n# ox: 중심 가로 위치\n@let: ox = 0\n# slider oy: -0.35, 0.35, 0.01\n# oy: 중심 세로 위치\n@let: oy = 0\n# slider radius: 1.65, 3.5, 0.01\n# radius: 밑면 반지름\n@let: radius = 3\n# slider depth: 0.28, 1.24, 0.01\n# depth: 밑면 투영 반경\n@let: depth = 0.8\n# slider height: 2.6, 4.5, 0.01\n# height: 원기둥 높이\n@let: height = 4\nO: FreePoint(${ox}, ${oy})\nA: FreePoint(${ox+radius}, ${oy})\nB: FreePoint(${ox}, ${oy+depth})\nC: FreePoint(${ox-radius}, ${oy})\nU: FreePoint(${ox}, ${oy+height})\ne: Ellipse(center=O, major=A, minor=B)\nD: TranslatePoint(A by O -> U)\nE: TranslatePoint(B by O -> U)\nF: TranslatePoint(C by O -> U)\nf: Ellipse(center=U, major=D, minor=E)\nAD: Segment(A -> D)\nCF: Segment(C -> F)\nOU: Segment(O -> U)\n---annotations---\nann_OU: Annotation(OU, visible=true, lineDash=[4,4])\nann_A: Annotation(A, visible=false)\nann_B: Annotation(B, visible=false)\nann_C: Annotation(C, visible=false)\nann_D: Annotation(D, visible=false)\nann_E: Annotation(E, visible=false)\nann_F: Annotation(F, visible=false)\nann_O: Annotation(O, visible=false)\nann_U: Annotation(U, visible=false)"
+    }
+  ]
+}

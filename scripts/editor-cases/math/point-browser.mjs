@@ -108,7 +108,7 @@ export default {
     for (const [src, ids] of [
       ["math=mathLimits", "P Q"],
       ["math=mathSpace", "O"],
-      ["math=EXP-01", "O U"],
+      ["math=EXP-01", "P Q"],
       ["math=EXP-02", "V1 V2 H1 H2"],
       ["math=SPC-04", "O A B C U D E F"],
       ["figure=2024-JUN-math_geo-Q30-F01", "V H R"],
@@ -119,6 +119,13 @@ export default {
       await page.goto("http://figure.test/?" + src);
       for (const id of ids.split(" ")) await h(id).waitFor();
       await wait(130);
+      if (src === "math=EXP-01") {
+        const {open, list} = controls(page);
+        await open.click();
+        await list.getByRole("button", {name: "보조점만 · 2"}).click();
+        for (const k of ["O", "U"]) await list.getByRole("button", {name: k + " 선택", exact: true}).waitFor();
+        await list.getByRole("button", {name: "완료"}).click();
+      }
       await shot("math-auto-" + src.split("=")[1]);
     }
   },

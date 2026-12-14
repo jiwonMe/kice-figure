@@ -1,0 +1,31 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-3, y=-3.4, width=6, height=7
+@axes: xMin=-2.6, xMax=2.6, yMin=-2.8, yMax=2.8
+# drag A B: gap, height
+# drag I: cx, cy
+# slider cx: -0.44, 0.44, 0.01
+# cx: 변곡점 가로 위치
+@let: cx = 0
+# slider cy: -0.4, 0.4, 0.01
+# cy: 변곡점 세로 위치
+@let: cy = 0
+# slider gap: 0.55, 1.12, 0.01
+# gap: 극점의 가로 반폭
+@let: gap = 1
+# slider height: 0.8, 2.2, 0.01
+# height: 극점의 세로 반폭
+@let: height = 2
+f: Function("${height/2}*(((x-(${cx}))/${gap})^3-3*((x-(${cx}))/${gap}))+(${cy})", xMin=${cx-2.1*gap}, xMax=${cx+2.1*gap})
+U: FreePoint(-2, 0)
+V: FreePoint(2, 0)
+A: FuncParallelTangent(U -> V, f, index=0)
+B: FuncParallelTangent(U -> V, f, index=1)
+I: MidPoint(A, B)
+AB: Segment(A -> B)
+---annotations---
+ann_U: Annotation(U, visible=false)
+ann_V: Annotation(V, visible=false)
+ann_AB: Annotation(AB, visible=true, lineDash=[4,4])
+ann_A: Annotation(A, visible=true, label="$\mathrm{A}$", labelPosition="top-left", pointSize=0)
+ann_B: Annotation(B, visible=true, label="$\mathrm{B}$", labelPosition="bottom-right", pointSize=0)

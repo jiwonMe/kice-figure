@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 709
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "CAL-02",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-2, xMax=4, yMin=-2, yMax=4\n# drag P Q: split\n# slider split: 0.7, 2.8, 0.01\n# split: 구간의 경계\n@let: split = 1\nf1: Function(\"x+1\", xMin=-2, xMax=${split})\nf2: Function(\"2-x\", xMin=${split}, xMax=4)\nP: PointOnPath(f1, t=1)\nQ: PointOnPath(f2, t=0)\n---annotations---\nann_P: Annotation(P, visible=true, pointShape=\"hollow\", pointSize=4)\nann_Q: Annotation(Q, visible=true, pointSize=4)\nt1: Text(x=3.2, y=1.3, text=\"$y=f(x)$\", isLatex=true)"
+    }
+  ]
+}

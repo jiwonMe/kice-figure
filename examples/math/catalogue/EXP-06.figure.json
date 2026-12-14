@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 562
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "EXP-06",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-0.9, y=-0.8, width=5.8, height=4.6\n@axes: xMin=-0.4, xMax=4.4, yMin=-0.3, yMax=3.1\n# drag A B: level\n# slider level: 0.65, 1.75, 0.01\n# level: 수평선 높이\n@let: level = 1.5\n# slider base: 1.75, 2.25, 0.01\n# base: 로그의 밑\n@let: base = 2\nf: Function(\"abs(log(x)/log(${base}))\", xMin=0.12, xMax=4.2)\ng: Function(\"${level}\", xMin=0.1, xMax=4.2)\nA: Intersect(f, g, index=0)\nB: Intersect(f, g, index=1)\n---annotations---\nann_A: Annotation(A, visible=true, label=\"$\\mathrm{A}$\", labelPosition=\"top-right\", labelDistance=28, pointSize=0)\nann_B: Annotation(B, visible=true, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-right\", pointSize=0)"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-3.3, y=-3.8, width=6.8, height=8.2
+@axes: xMin=-3, xMax=3, yMin=-3.3, yMax=3.8
+# drag A B: gap, lift
+# drag H K: gap
+# slider gap: 0.78, 1.32, 0.01
+# gap: 극점의 가로 반폭
+@let: gap = 1
+# slider lift: -0.5, 0.5, 0.01
+# lift: 함수의 세로 이동
+@let: lift = 0
+f: Function("x^3/3-${gap^2}*x+(${lift})", xMin=-2.4, xMax=2.4)
+d: Function("x^2-${gap^2}", xMin=-2.1, xMax=2.1)
+U: FreePoint(0, 0)
+V: FreePoint(1, 0)
+A: FuncParallelTangent(U -> V, f, index=0)
+B: FuncParallelTangent(U -> V, f, index=1)
+H: Projection(A onto U -> V)
+K: Projection(B onto U -> V)
+AH: Segment(A -> H)
+BK: Segment(B -> K)
+---annotations---
+ann_U: Annotation(U, visible=false)
+ann_V: Annotation(V, visible=false)
+ann_AH: Annotation(AH, visible=true, lineDash=[4,4])
+ann_BK: Annotation(BK, visible=true, lineDash=[4,4])
+t: Text(x=-1, y=3.3, text="$y=f'(x)$", isLatex=true)
+l: Text(x=1.8, y=${-2+lift-1.65*max(0,gap^2-1)}, text="$y=f(x)$", isLatex=true)

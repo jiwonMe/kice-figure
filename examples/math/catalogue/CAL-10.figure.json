@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 709
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "CAL-10",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@frame: x=-0.8, y=-0.8, width=3.3, height=3.3\n@axes: xMin=-0.3, xMax=2.1, yMin=-0.3, yMax=2.1\n# drag Q: scale\n# slider scale: 0.74, 1.4, 0.01\n# scale: 곡선의 배율\n@let: scale = 1\nf: Function(\"${scale}*x^2\", xMin=0, xMax=${1.4/sqrt(scale)})\ng: Function(\"sqrt(x/${scale})\", xMin=0, xMax=1.95)\nh: Function(\"x\", xMin=0, xMax=1.85)\nQ: Intersect(f, h, index=1)\n---annotations---\nann_h: Annotation(h, visible=true, lineDash=[4,4])\nfr: FillRegion(seedX=${0.45/scale}, seedY=${0.57/scale}, visible=true, fillColor=0, fillOpacity=0.18)\nann_Q: Annotation(Q, visible=true, pointSize=0)"
+    }
+  ]
+}

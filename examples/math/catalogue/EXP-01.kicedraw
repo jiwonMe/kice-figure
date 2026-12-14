@@ -1,0 +1,23 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@axes: xMin=-2, xMax=5, yMin=-2, yMax=5, originLabel=""
+# drag P Q: base
+# slider base: 1.62, 2.28, 0.01
+# base: 지수와 로그의 밑
+@let: base = 2
+e: Function("${base}^x", xMin=-2, xMax=${2.2*log(2)/log(base)})
+l: Function("log(x)/log(${base})", xMin=${base^(-2)}, xMax=4.6)
+O: FreePoint(0, 0)
+U: FreePoint(1, 1)
+diag: Line(O -> U)
+P: FreePoint(${1}, ${base})
+Q: FreePoint(${base}, ${1})
+---annotations---
+ann_O: Annotation(O, visible=true, pointSize=0)
+ann_U: Annotation(U, visible=true, pointSize=0)
+ann_diag: Annotation(diag, visible=true, lineDash=[4,4])
+t1: Text(x=${0.743/log(base)}, y=4.5, fontSize=11.5, text="$y=${base}^x$", isLatex=true)
+t2: Text(x=3.75, y=${0.65/log(base)}, fontSize=12, text="$y=\log_{${base}} x$", isLatex=true)
+ann_P: Annotation(P, visible=true, pointSize=0)
+ann_Q: Annotation(Q, visible=true, pointSize=0)
+org: Text(x=-0.25, y=0.32, text="$\mathrm{O}$", fontSize=13, isLatex=true)

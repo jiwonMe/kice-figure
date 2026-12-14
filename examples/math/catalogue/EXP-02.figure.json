@@ -1,0 +1,18 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 709,
+    "height": 780
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "name": "EXP-02",
+      "x": 0,
+      "y": 0,
+      "width": 709,
+      "dsl": "@version: \"1.1.0\"\n@printWidthMm: 60\n@axes: xMin=-4, xMax=6, yMin=-4, yMax=6\n# drag V1 V2: h\n# drag H1 H2: k\n# slider h: 0.55, 2.65, 0.01\n# h: 세로 점근선\n@let: h = 1\n# slider k: 1.05, 2.75, 0.01\n# k: 가로 점근선\n@let: k = 2\nf1: Function(\"1/(x-${h})+${k}\", xMin=-4, xMax=${h-1/(k+3)})\nf2: Function(\"1/(x-${h})+${k}\", xMin=${h+1/(7-k)}, xMax=6)\nV1: FreePoint(${h}, ${-4})\nV2: FreePoint(${h}, ${6})\nH1: FreePoint(${-4}, ${k})\nH2: FreePoint(${6}, ${k})\nva: Segment(V1 -> V2)\nha: Segment(H1 -> H2)\n---annotations---\nann_V1: Annotation(V1, visible=true, pointSize=0)\nann_V2: Annotation(V2, visible=true, pointSize=0)\nann_H1: Annotation(H1, visible=true, pointSize=0)\nann_H2: Annotation(H2, visible=true, pointSize=0)\nann_va: Annotation(va, visible=true, lineDash=[4,4])\nann_ha: Annotation(ha, visible=true, lineDash=[4,4])\nt1: Text(x=${h+1.85}, y=-0.7, text=\"$x=${h}$\", isLatex=true)\nt2: Text(x=4.8, y=${k-0.7}, text=\"$y=${k}$\", isLatex=true)"
+    }
+  ]
+}
