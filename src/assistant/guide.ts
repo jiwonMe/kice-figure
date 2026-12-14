@@ -1,3 +1,5 @@
+import {availableTerrain,denseField,surveyTargets} from "./terrain.js";
+import type {IsolineMapMark} from "../earth/isoline/types.js";
 import {mathExample, mathInstructions} from "./math.js";
 import {validLabelPath} from "./output.js";
 import {definitions, resolve} from "./fields.js";
@@ -196,7 +198,28 @@ function currentPaths({doc, scope, task, focus}: Pick<GuideOptions, "doc" | "sco
         incomplete = true;
         sheets.push({path: path + "/dsl", dsl: mark.dsl});
       }
-      visit(mark, path, 0);
+      if (mark.type === "isolineMap" && denseField(mark as IsolineMapMark)) {
+        // Avoid exhausting the path walk on one large grid. A requested
+        // measurement and the focused contour still need exact JSON pointers.
+        const field = mark as IsolineMapMark;
+        const {grid, lines, ...features} = field;
+        const {values, geo, ...settings} = grid!;
+        visit({...features,grid:settings}, path, 0);
+        for (const [key, value] of surveyTargets(field, task))
+          visit(value, path + "/" + key, 3, 60);
+        for (const [i, line] of lines.entries()) {
+          const p = path + "/lines/" + i;
+          const selected = focused.filter(f => f.startsWith(p + "/"));
+          if (!selected.length) continue;
+          const {knots,...style}=line;
+          visit(style,p,2,14);
+          for (const [j,knot] of knots.entries()) {
+            const key = p + "/knots/" + j;
+            if(j<3||selected.includes(key + "/")) visit(knot,key,4);
+          }
+        }
+        incomplete = true;
+      } else visit(mark, path, 0);
       if (mark.type) {
         let score = typeScores.get(mark.type) ?? 0;
         for (let p = start; p < paths.length; p++) score = Math.max(paths[p].weight, score);
@@ -284,6 +307,12 @@ export function operationGuide(o: GuideOptions) {
     const value = mathExample(dsl, o.task);
     return verified(o, [...first, {op: "replace", path, value}], base)?.example;
   }
+  const terrain = !scope.selected?.length && !review ? availableTerrain(o.task, o.bases).filter(t=>o.presets.includes(t.key)) : [];
+  if (terrain.length) {
+    add("Use these retrieved, editable terrain presets for a single physical map. " +
+      terrain.map(t=>t.key+" = "+t.label).join(", ") +
+      ". Each supplies a measured elevation grid, contour lines and calibrated scale without exam lettering. Keep the generated lines and grid. Use set.areas or set.stations for comparison symbols. Use base only to copy the whole exam layout.");
+  }
   if (o.geography) add(o.geography.hint);
   if(o.presets.some(k=>["isolineMap","terrainMap","pressureMap","emptyField"].includes(k)) || /등(치|고|압|온)선|중력\s*이상|함몰지/.test(o.task))
     add('Use native isolineMap for contours. Local x,y from frame top left. lines need unique id and ≥2 knots {x,y}, value is a STRING including sign/unit, labels are arc fractions 0..1 ([] hides). Use closed:true for rings, hachures:{length:5,spacing:10} for depressions. stations need id, position:{line:"L1",at:0.4} (existing id) or {x,y}, label:{text:"A",dx:0,dy:-16}. Keep stations attached when reshaping. If replacing all lines also replace or clear stale stations.');
@@ -297,6 +326,8 @@ export function operationGuide(o: GuideOptions) {
     add('For signalPlot detail use insets, not duplicate series. Example {"x":60,"y":-110,"width":92,"height":80,"xMin":0,"xMax":10,"yMin":-2,"yMax":5,"connector":"arrow"}. x,y are the local top left in drawing units. Min/Max are increasing primary-axis DATA coordinates. Curve symbols: dot is radius, marker is circle/square/triangle/diamond, markerFill and markerStroke are colors.');
   if (!blank) {
     const {types, paths, sheets} = currentPaths(o);
+    if (types.includes("isolineMap"))
+      add('On an isolineMap use real areas, stations, lines and scaleBar paths. Local x,y increase right and down. Bracketed grid.values and lines summaries omit data retained locally. Never echo them. Patch grid.step or the exact requested grid/values/ROW/COL only for explicit measurement edits. That recalculates all generated contours. Retain geographic bounds, credit and notice. Point on a line: {"line":"L1","at":0.5} with an existing line ID. Unbound point: {"x":40,"y":60}. A summit station uses symbol="summit".');
     for (const sheet of sheets.slice(0, 3)) {
       const command = showSheet(sheet);
       if (command) add("Verified math edit example (change only requested IDs): " + command);
@@ -338,8 +369,8 @@ export function operationGuide(o: GuideOptions) {
           ? showSheet({path: "/marks/" + index + "/dsl", dsl: mark.dsl}, start)
           : example(o, paths, start);
       if (syntax && count === 0) add("Insert then customize (syntax only, replace the example value): " + syntax);
-      const sample = show(mark);
-      if (sample.length <= 1650 && size() + sample.length < budget - 2800) {
+      const sample = mark.type === "isolineMap" && denseField(mark as IsolineMapMark) ? "" : show(mark);
+      if (sample && sample.length <= 1650 && size() + sample.length < budget - 2800) {
         add("Expanded at /marks/" + index + " if appended first. Inspect only; do not repeat this object: " + sample);
       } else if (paths.length) {
         add("First insertion would create these editable paths (subset):\n" + leafList(paths.slice(0, count ? 5 : 12)));

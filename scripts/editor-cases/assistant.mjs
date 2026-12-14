@@ -88,6 +88,42 @@ async function attachExam(page, ids = ["2025-CSAT-earth1-Q16-F01"]) {
   await connected(page, "첨부 이미지 " + ids.length + " 확대").waitFor();
 }
 export default {
+  async aiTerrain({page, shot, json, h, tap}) {
+    const area={id:"A",x:91,y:149,rx:18,ry:30,label:{text:"A",dx:40,dy:-33}};
+    const log=await service(page,i=>[
+      {summary:"아부오름과 점선 구역을 그렸습니다.",patch:[add({preset:"terrain.abu",set:{areas:[area]}})]},
+      {summary:"선택한 구역을 옮겼습니다.",patch:[replace("/marks/0/areas/0/x",115)],done:true}
+    ][i]??done);
+    await start(page);
+    await configure(page,{reviews:0,examples:1});
+    await type(page,"제주 아부오름 등고선 지도를 그리고 점선 구역 A 한 곳을 표시해 줘");
+    await received(page);
+    assert.equal(log.length,1);
+    assert(log[0].words.includes("Source example 2027-SEP-hangukji-Q12-F01"));
+    assert(log[0].words.includes("terrain.abu →"));
+    assert(log[0].words.includes("81 rows x 98 columns"));
+    await shot("iso-ai-terrain");
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    const [m]=(await json()).marks;
+    assert(m.lines.length>4&&m.grid.geo.credit.includes("Copernicus"));
+    await tap(h("A 비교 구역 이름표"));
+    await page.keyboard.press("Control+k");
+    await page.locator(".ai-context-chip img").waitFor();
+    await type(page,"이 구역만 오른쪽으로 옮겨 줘");
+    await received(page);
+    assert.equal(log.length,2);
+    assert(log[1].words.includes('"path":"/marks/0/areas/0"'));
+    assert(log[1].words.includes("/marks/0/areas/0/x = 91"));
+    assert(!log[1].words.includes(JSON.stringify(m.grid.values[0].slice(0,6)).slice(1,-1)));
+    await button(page,"적용");
+    await button(page,"도판 AI 닫기");
+    const [next]=(await json()).marks;
+    assert.equal(next.areas[0].x,115);
+    assert.deepEqual(next.grid,m.grid);
+    assert.deepEqual(next.lines,m.lines);
+    await shot("iso-ai-edited");
+  },
   async aiMath({page, wait, shot, json}){
     await page.goto("https://figure.test/");
     const replaceSheet = value=>replace("/marks/0/dsl",value);

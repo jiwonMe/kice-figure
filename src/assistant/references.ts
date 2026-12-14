@@ -1,3 +1,5 @@
+import {namedTerrain} from "../earth/isoline/terrain.js";
+
 /** Local, field-weighted full-text retrieval. The exam library stays on this
  * device; only the chosen results are placed in the generation request. */
 export type ReferenceRecord = {
@@ -328,6 +330,8 @@ export function figureTerms(marks: unknown[]) {
       for (const child of x.slice(0, 28)) visit(child, depth + 1);
       return;
     }
+    if ("type" in x && x.type === "isolineMap" && "grid" in x && x.grid && typeof x.grid === "object" && "geo" in x.grid)
+      out.add("실제 지형도 등고선 표고");
     if ("type" in x && x.type === "mathDiagram" && "dsl" in x && typeof x.dsl === "string") {
       for (const [, kind] of x.dsl.matchAll(/^\s*\w+\s*:\s*(\w+)\s*\(/gm)) {
         const term = mathTerms.get(kind);
@@ -389,6 +393,7 @@ export function referenceIndex<T extends ReferenceRecord>(rows: T[]) {
     const s = canon(text),
       want = details(text),
       types = requestedTypes(s);
+    const terrain = new Set<string>(namedTerrain(s).map(q=>q.file));
     const scores = new Float64Array(rows.length);
     for (const t of tokens(text.slice(0, 1500))) {
       const list = postings.get(t);
@@ -415,6 +420,7 @@ export function referenceIndex<T extends ReferenceRecord>(rows: T[]) {
         for (const [intent, evidence, weight] of mapFeatures)
           if (intent.test(s) && evidence.test(r.terms)) score += weight;
       }
+      if (terrain.has(r.id)) score += 86;
       if (want.year) score += want.year === r.year ? 23 : -9;
       if (want.exam) score += want.exam === r.exam ? 17 : -9;
       if (want.number) score += want.number === r.number ? 24 : -15;

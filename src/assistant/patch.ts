@@ -1,3 +1,4 @@
+import {developSurveys} from "../earth/isoline/open.js";
 import {applyGrid} from "../earth/isoline/grid.js";
 import type {IsolineMapMark} from "../earth/isoline/types.js";
 import {editMath} from "./math.js";
@@ -131,6 +132,7 @@ export function expandMark(raw: unknown, create?: PresetFactory, page?: FigureSp
     if (value.type === "isolineMap" && object(set?.grid) && set?.lines == null) {
       // Expand the compact observation matrix locally. Requiring a valid
       // frame and sheet first also bounds work on model-generated inputs.
+      if (value.grid && value.grid.geo) mark.grid = {...value.grid, ...set.grid, geo: value.grid.geo};
       const checked = assertFigureSchema({figureVersion: 1, marks: [mark]}).marks![0] as IsolineMapMark;
       return applyGrid(checked, checked.grid!, "replace").next;
     }
@@ -334,7 +336,7 @@ export function applyResult(
     const field = assertFigureSchema({figureVersion: 1, marks: [mark]}).marks![0] as IsolineMapMark;
     Object.assign(mark, applyGrid(field, field.grid!).next);
   }
-  const out = validateDraft(next);
+  const out = developSurveys(validateDraft(next));
   const page = out.page;
   if (page && [page.width, page.height].some((x) => x <= 0 || x > 8192))
     throw Error("아트보드 한 변은 8192 이내로 지정하세요.");

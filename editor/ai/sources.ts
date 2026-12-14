@@ -1,3 +1,4 @@
+import { availableTerrain, terrainFactory } from '../../src/assistant/terrain'
 import { createConstruction, relatedConstruction } from '../../src/assistant/constructions'
 import { mapSearchQuery } from '../../src/assistant/world-context'
 import { mapGuidance } from '../../src/assistant/geography'
@@ -58,12 +59,12 @@ export function relevant(
 const pieces = [...devicePieces, ...glassPieces]
 const kit =
   'Additional preset keys (individual equipment): ' + pieces.map((k) => k + ' · ' + pieceTitle(k)).join(', ')
-export function factory(size: { width: number; height: number }): PresetFactory {
-  return (kind, at, page) => {
+export function factory(size: { width: number; height: number }, bases?: Map<string, Document>): PresetFactory {
+  return terrainFactory((kind, at, page) => {
     if (kind.startsWith('math.')) return createConstruction(kind, at, page ?? size)
     if (!Object.hasOwn(presets, kind) && !isPiece(kind)) return
     return createObject(kind as ObjectKind, page ?? size, 0, at)
-  }
+  }, bases)
 }
 export function guidance(
   task: string,
@@ -77,10 +78,12 @@ export function guidance(
 ) {
   const existing = !!doc.marks?.length
   const edit = stage === 'review' || !!scope.selected?.length || (existing && directEdit(task))
-  const create = factory(size)
-  const geography = mapGuidance(task, doc, scope, create, edit)
+  const create = factory(size, bases)
+  const terrain = edit ? [] : availableTerrain(task, bases)
+  const geography = terrain.length ? undefined : mapGuidance(task, doc, scope, create, edit)
   const construction = relatedConstruction(task)
   const primary = [
+    ...terrain.map(t=>t.key),
     ...(construction ? [construction] : []),
     ...(geography ? [geography.type] : []),
     ...relatedPresets(task),

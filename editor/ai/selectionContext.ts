@@ -1,3 +1,5 @@
+import { isolinePart } from '../../src/earth/isoline/edit'
+import type { IsolineMapMark } from '../../src/earth/isoline/types'
 import { peekMath } from '../math/math-runtime'
 import { readSource } from '../../src/math/source'
 import type { MathDiagramMark } from '../../src/math/types'
@@ -43,6 +45,17 @@ export function currentSelection(frame: Frame, mathIds: string[] = []) {
 export type CurrentSelection = NonNullable<ReturnType<typeof currentSelection>>
 function component(m: RecordNode, key: string) {
   const [field, value, child] = key.replace(/^:+/, '').split(':')
+  if (m.type === 'isolineMap') {
+    const part = isolinePart(m as IsolineMapMark, key)
+    if (part?.kind === 'isoArea') return '/areas/' + part.i
+    if (part?.kind === 'isoSite') return '/stations/' + part.i
+    if (part?.kind === 'isoNorth') return '/north'
+    if (part?.kind === 'isoScale') return '/scaleBar'
+    if (part && 'q' in part) {
+      const line = '/lines/' + part.i
+      return part.kind === 'isoNode' ? line + '/knots/' + part.j : line
+    }
+  }
   if (field === 'knots' && m.shapes?.[value]?.knots?.[child]) return '/shapes/' + value + '/knots/' + child
   if (m.type === 'circuit') {
     const i = m.components.findIndex((c: RecordNode) => c.id === key)

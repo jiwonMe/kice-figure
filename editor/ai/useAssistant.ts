@@ -316,7 +316,7 @@ export function useAssistant({
       patch({ before: initial.before ?? before, context: selectedArea })
       let versions = prior
       let tick = 0
-      const create = factory(before.drawing)
+      const create = factory(before.drawing, refs.editable)
       const render = async (doc: Frame['doc'], signal: AbortSignal) => {
         const drawing = await draw(doc)
         signal.throwIfAborted()
