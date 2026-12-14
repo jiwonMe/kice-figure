@@ -24,18 +24,20 @@ export function usePointMotions(
     const item = focus && raw.get(focus)
     if (!frame || !item) return
     const known = motions.get(item.id)
-    const inspectConstants = !!(menuOpen && zoom && functionConstants(src, item.id).length)
+    const inspectConstants = !!(menuOpen && zoom && !known?.constants && functionConstants(src, item.id).length)
     if (!canChooseDrive(item) && !inspectConstants) return
     // Hover only tests mobility. Trace the selected drive after the
     // pointer settles. A zoom or a different drive changes that trace.
     const key = zoom ? JSON.stringify([focus, drive, zoom]) : undefined
-    if (known !== item && (!key || measured?.traced === key) && (!inspectConstants || known?.constants)) return
+    if (known !== item && (!key || measured?.traced === key) && !inspectConstants) return
     let cancel: (() => void) | undefined
     const timer = setTimeout(() => {
       const trace = zoom ? { zoom, drive, inspectConstants } : undefined
       cancel = studyMath(mark, { frame, id: item.id, trace }, (result) => {
-        if (result)
-          record({ output, motions: new Map(motions).set(item.id, result), traced: key ?? measured?.traced })
+        if (!result) return
+        // Probing coefficients is independent of which guide is previewed.
+        const next = known?.constants && !result.constants ? { ...result, constants: known.constants } : result
+        record({ output, motions: new Map(motions).set(item.id, next), traced: key ?? measured?.traced })
       })
     }, 85)
     return () => {

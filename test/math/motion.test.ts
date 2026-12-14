@@ -431,6 +431,59 @@ test("a local path slider can independently change the curve without giving up i
   assert(c.dsl.includes("t=0.6"));
 });
 
+test("deep supports leave a rotation local by default and can relocate its original anchor alone", () => {
+  const a = view(mathLibrary.find((q) => q.code === "SEQ-04")!.dsl);
+  const m = studyPoint(a.m, "Q", a.inspection.frame!)!;
+  assert.equal(m.drives[0].name, "Q");
+  assert(m.drives.some((q) => q.name === "A" && q.support));
+  const b = view(a.solve(["Q"], {x: 15, y: 6}, "A").dsl);
+  delta(a.points.Q, b.points.Q, 15, 6);
+  assert.equal(b.dsl.replace(/^A: .*$/m, a.dsl.match(/^A: .*$/m)![0]), a.dsl);
+});
+test("the product of lengths in the two inline circles of 2024 question 13 moves D alone", () => {
+  const a = view(exam("2024-CSAT-math_common-Q13"));
+  const m = studyPoint(a.m, "D", a.inspection.frame!)!;
+  const p = m.drives.find((q) => q.name === "변수 p")!;
+  assert(p.support && p.axis);
+  assert.equal(p.caption, "AD × CD");
+  const b = view(a.solve(["D"], {x: p.axis.x * 8, y: p.axis.y * 8}, p.name).dsl);
+  assert(Math.hypot(b.points.D.x - a.points.D.x, b.points.D.y - a.points.D.y) > 6);
+  for (const id of ["A", "B", "C"]) delta(a.points[id], b.points[id], 0, 0);
+  const len = (id: string) => Math.hypot(b.world(id).x - b.world("D").x, b.world(id).y - b.world("D").y);
+  near(len("A") * len("C"), Number(b.dsl.match(/^@let: p = (.*)$/m)![1]));
+  assert.equal(b.dsl.replace(/^@let: p = .*$/m, "@let: p = 9"), a.dsl);
+});
+test("a shared origin stays available behind projected vertices without stealing the default radius", () => {
+  const a = view(exam("2023-CSAT-math_geo-Q30"));
+  const m = studyPoint(a.m, "Q", a.inspection.frame!)!;
+  assert.equal(m.drives[0].name, "변수 radius");
+  for (const key of ["originX", "originY"]) {
+    const d = m.drives.find((q) => q.name === "변수 " + key)!;
+    assert(d.support);
+    const b = view(a.solve(["Q"], {x: 5, y: -8}, d.name).dsl);
+    for (const id of ["Q", "P", "R", "O"])
+      delta(a.points[id], b.points[id], key === "originX" ? 5 : 0, key === "originY" ? -8 : 0);
+  }
+});
+test("solid and hidden sections of one filled curve move together, unrelated constants stay separate", () => {
+  const a = view(mathLibrary.find((q) => q.code === "GE30")!.dsl);
+  const menu = studyPoint(a.m, "A", a.inspection.frame!, {zoom: 1, inspectConstants: true})!;
+  const c = menu.constants![0];
+  assert.deepEqual(c.sections, ["rim"]);
+  const linked = view(connectConstant(a.dsl, c));
+  const b = view(linked.solve(["A"], {x: 6, y: 0}, "변수 " + c.variable).dsl);
+  delta(a.points.A, b.points.A, 6, 0);
+  const s = readSource(b.dsl);
+  assert.deepEqual(s.byId.get("lip")!.positional, s.byId.get("rim")!.positional);
+  assert.equal(s.byId.get("rim")!.fields.tMin, "-0.3391252");
+  assert.equal(s.byId.get("disc")!.fields.boundaries, '"rim lip"');
+  const unfilled = a.dsl.replace(/^disc: .*$/m, "");
+  assert(!functionConstants(readSource(unfilled), "A")[0].sections);
+  const separate = a.dsl.replace("tMin=3.4807179", "tMin=4");
+  assert(!functionConstants(readSource(separate), "A")[0].sections);
+  assert.throws(() => connectConstant(separate, c), /경계/);
+});
+
 test("coefficient choices exclude powers, named inputs, branch indices, bounds and ineffective terms", () => {
   const a = view(
     source('f: Function("x^2-2*x", xMin=-1,xMax=3)\nP: Intersect(f,Axis(x),index=0)\nQ: Intersect(f,Axis(x),index=1)'),

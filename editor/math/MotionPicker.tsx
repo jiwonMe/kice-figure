@@ -24,7 +24,7 @@ import { coordinateLinks } from '../../src/math/coordinate-links'
 import { ReleaseLinks } from './CoordinateLinker'
 import { DragSettings } from './DragSettings'
 import { dragInputs, hasDragSetting } from '../../src/math/motion/drag-settings'
-import { DriveOptions, dimension } from './DriveOptions'
+import { DriveOptions, dimension, type InspectDrive } from './DriveOptions'
 import { readSource, type Declaration, type Source } from '../../src/math/source'
 import type { MathDiagramMark } from '../../src/math/types'
 import { useMotionPosition } from './motion-position'
@@ -56,6 +56,7 @@ type Props = {
   more: () => void
   pick: (id: string, multi?: boolean) => void
   choose: (name: string) => void
+  inspect: InspectDrive
   highlight: (id?: string) => void
   reset: (ids?: string[]) => void
   held: boolean
@@ -78,6 +79,7 @@ export function MotionPicker({
   open,
   expand,
   choose,
+  inspect,
   highlight,
   reset,
   pick,
@@ -261,7 +263,7 @@ export function MotionPicker({
                     : '연결된 식과 작도 조건에 따라 위치가 정해져요.'}
             </div>
           )}
-          <DriveOptions m={m} row={row} drive={drive} ins={ins} choose={choose} />
+          <DriveOptions inspect={inspect} m={m} row={row} drive={drive} ins={ins} choose={choose} />
           {current && constants.length > 0 && (
             <>
               <DropdownMenuSeparator />
@@ -272,11 +274,11 @@ export function MotionPicker({
             <DropdownMenuItem
               key={item.variable}
               className="mc-constant"
-              aria-label={item.curve + '의 ' + item.text + ' 연결'}
+              aria-label={[item.curve, ...(item.sections ?? [])].join(' · ') + '의 ' + item.text + ' 연결'}
               onSelect={() => connect(item)}
             >
               <Variable aria-hidden />
-              <span>{item.curve}</span>
+              <span>{[item.curve, ...(item.sections ?? [])].join(' · ')}</span>
               <code>
                 {item.start > 12 && '…'}
                 {item.expr.slice(Math.max(0, item.start - 12), item.start)}

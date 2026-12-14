@@ -2,7 +2,7 @@ import {readFileSync} from "node:fs";
 import {parseArgs} from "node:util";
 import {mathLibrary} from "../../src/math/library.js";
 import {inspectMath} from "../../src/math/inspect.js";
-import {connectConstant} from "../../src/math/motion/constants.js";
+import {connectConstant, functionConstants} from "../../src/math/motion/constants.js";
 import {pointMotions, type Drive} from "../../src/math/motion/inputs.js";
 import {pointIntent} from "../../src/math/motion/intent.js";
 import {solveMotion} from "../../src/math/motion/solve.js";
@@ -11,6 +11,7 @@ import {renderMathSync} from "../../src/math/render.js";
 import {readSource} from "../../src/math/source.js";
 import type {MathDiagramMark} from "../../src/math/types.js";
 import {checkControls, controls} from "./check-controls.js";
+import {checkCoverage, coverage, independentInputs} from "./check-coverage.js";
 import {checkGuides, guides} from "./check-guides.js";
 import {mathInventory} from "../math-references.js";
 
@@ -44,7 +45,7 @@ function open(dsl: string, width = 760) {
 }
 
 const locked: string[] = [];
-const counts = {free: 0, constrained: 0, connected: 0, moves: 0, failed: 0};
+const counts = {free: 0, constrained: 0, connected: 0, terms: 0, moves: 0, failed: 0};
 function check(view: ReturnType<typeof open>, code: string, id: string, option?: Drive) {
   const {mark, source, motions, origin} = view;
   const start = origin.inspection.points[id];
@@ -89,17 +90,22 @@ function check(view: ReturnType<typeof open>, code: string, id: string, option?:
 
 for (const {code, dsl, width} of examples) {
   const view = open(dsl);
+  const inputs = values.all && values.controls ? independentInputs(view.source, view.motions) : undefined;
   const printed = values.guides ? open(dsl, width) : undefined;
   const {points, frame} = view.origin.inspection;
   for (const id of view.motions.keys()) {
     if (!frame || !points[id]) throw Error(code + " · " + id + "의 위치가 누락되었습니다.");
-    const motion = studyPoint(view.mark, id, frame)!;
-    if (motion.fixed) {
-      if (!motion.constants?.length) {
-        locked.push(code + " " + id);
-        continue;
-      }
-      counts.connected++;
+    const menu =
+      values.all && functionConstants(view.source, id).length ? {zoom: 1, inspectConstants: true} : undefined;
+    const motion = studyPoint(view.mark, id, frame, menu)!;
+    view.motions.set(id, motion);
+    if (motion.fixed && !motion.constants?.length) {
+      locked.push(code + " " + id);
+      continue;
+    }
+    if (motion.constants?.length) {
+      if (motion.fixed) counts.connected++;
+      else counts.terms += motion.constants.length;
       for (const item of values.all ? motion.constants : motion.constants.slice(0, 1)) {
         const linked = open(connectConstant(dsl, item));
         const p = linked.origin.inspection.points[id];
@@ -110,7 +116,7 @@ for (const {code, dsl, width} of examples) {
         check(linked, code, id, drive);
         if (values.controls) checkControls(code, linked.mark, linked.source, id, p, [drive]);
       }
-      continue;
+      if (motion.fixed) continue;
     }
     if (motion.local === "free") counts.free++;
     else counts.constrained++;
@@ -124,11 +130,13 @@ for (const {code, dsl, width} of examples) {
         points[id],
         values.all ? motion.drives : motion.drives.slice(0, 1),
       );
-    view.motions.set(id, motion);
     check(view, code, id, motion.drives[0]);
     if (values.all) for (const option of motion.drives.slice(1)) check(view, code, id, option);
   }
+  if (inputs) checkCoverage(code, view.source, view.mark.width, frame, inputs, view.motions);
 }
+if (values.all && values.controls)
+  console.log("입력 대조 · 작도점", coverage.points, "미표시 조합", coverage.tested, "누락", coverage.missing);
 console.log(
   "자유점",
   counts.free,
@@ -140,6 +148,7 @@ console.log(
   locked.length,
 );
 if (locked.length) console.log(locked.join(", "));
+if (values.all) console.log("기존 이동 기준 외의 추가 상수", counts.terms);
 console.log("이동 확인", counts.moves, "실패", counts.failed);
 if (values.guides)
   console.log(
@@ -156,4 +165,4 @@ if (values.guides)
   );
 if (values.controls)
   console.log("연결값 · 이동", controls.moved, "중복 제외", controls.repeated, "실패", controls.failed);
-if (counts.failed || guides.failed || controls.failed) process.exitCode = 1;
+if (counts.failed || guides.failed || controls.failed || coverage.missing) process.exitCode = 1;

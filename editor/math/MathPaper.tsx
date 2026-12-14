@@ -25,6 +25,7 @@ import { FillPicker } from './FillPicker'
 import { PointSelection } from './PointSelection'
 import { GroupMotionPicker } from './GroupMotionPicker'
 import { MotionPicker } from './MotionPicker'
+import type { DrivePreview } from './DriveOptions'
 import { MathInk, MathGizmos, Sketch } from './MathInk'
 import { DiagramError, loadMath, previewMath, type Output } from './math-runtime'
 import { frameOption, nearbyOption, possiblyClipped, type EditOption } from './frame-recovery'
@@ -92,18 +93,25 @@ export function MathPaper(props: Props) {
   const [anchor, spotlight] = useState<string>()
   const focus = props.pointView?.highlighted ?? anchor
   const [expanded, expand] = useState(false)
+  const [inspecting, inspectDrive] = useState<DrivePreview>()
+  const sample = expanded && inspecting && selected.includes(inspecting.id) ? inspecting : undefined
+  const guides = sample ? new Map(drivers).set(sample.id, sample.name) : drivers
+  const study = focus ?? sample?.id ?? (selected.length === 1 ? selected[0] : hover)
   const motions = usePointMotions(
     mark,
     output,
     src,
-    tool === 'select' ? (focus ?? (selected.length === 1 ? selected[0] : hover)) : undefined,
-    !focus && selected.length === 1 ? z : undefined,
-    drivers.get(focus ?? selected[0]),
-    expanded,
+    tool === 'select' ? study : undefined,
+    !focus && (selected.length === 1 || sample) ? z : undefined,
+    study ? guides.get(study) : undefined,
+    expanded && selected.length === 1,
   )
   const [waitingForConstant, deferGesture] = useState<MotionRequest>()
   useEffect(() => {
-    if (!expanded) deferGesture(undefined)
+    if (!expanded) {
+      deferGesture(undefined)
+      inspectDrive(undefined)
+    }
   }, [expanded])
   const [initial, picking] = useState<string[]>()
   const addPoints = () => {
@@ -670,13 +678,13 @@ export function MathPaper(props: Props) {
           basis={output}
           z={z}
           selected={[...selected, ...hits.flatMap((h) => (h.id ? [h.id] : []))]}
-          hover={focus ?? hover}
+          hover={focus ?? sample?.id ?? hover}
           mode={props.pointView?.mode}
           allow={allow}
           direct={!!direct}
           drill={drill}
           motions={motions}
-          drivers={drivers}
+          drivers={guides}
           picking={!!initial}
           tool={tool}
         />
@@ -734,6 +742,7 @@ export function MathPaper(props: Props) {
           z={z}
           open={expanded}
           expand={expand}
+          inspect={inspectDrive}
           focus={aim}
           more={addPoints}
         />
@@ -757,6 +766,7 @@ export function MathPaper(props: Props) {
           expand={expand}
           direct={!!direct}
           choose={(name) => prefer(selectedPoint.id, name)}
+          inspect={inspectDrive}
           highlight={spotlight}
           reset={(ids) => props.choices.reset(ids ?? [selectedPoint.id])}
           held={waitingForConstant?.ids[0] === selectedPoint.id}

@@ -164,6 +164,7 @@ export function PointTrace({ source, q, motion, ins, z, drive, interactive }: Pr
     <g
       className="mc-locus"
       data-motion-guide={q.id}
+      data-motion-drive={group?.name}
       pointerEvents="none"
       stroke={blue}
       strokeWidth={1.15 / z}

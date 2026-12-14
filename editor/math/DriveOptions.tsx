@@ -1,5 +1,5 @@
-import { Check } from 'lucide-react'
-import { choice, type Motion } from '../../src/math/motion/inputs'
+import { Check, Move, MoveHorizontal } from 'lucide-react'
+import { choice, type Drive, type Motion } from '../../src/math/motion/inputs'
 import { external } from '../../src/math/motion/local'
 import type { Declaration } from '../../src/math/source'
 import type { MathInspection } from '../../src/math/types'
@@ -26,14 +26,32 @@ export function dimension(m: Motion, q: Declaration) {
   }
 }
 
+export type DrivePreview = { id: string; name: string }
+export type InspectDrive = (preview?: DrivePreview) => void
+
+function Direction({ drive }: { drive: Drive }) {
+  if (drive.inactive || drive.axis === undefined) return null
+  if (!drive.axis) return <Move className="mc-direction" aria-hidden />
+  const angle = Math.atan2(drive.axis.y, drive.axis.x)
+  return <MoveHorizontal aria-hidden className="mc-direction" style={{ transform: 'rotate(' + angle + 'rad)' }} />
+}
+
 type Props = {
+  inspect: InspectDrive
   m: Motion
   row: Declaration
   drive?: string
   ins: MathInspection
   choose: (name: string) => void
 }
-export function DriveOptions({ m, row, drive, ins, choose }: Props) {
+export function DriveOptions({ m, row, drive, ins, choose, inspect }: Props) {
+  // Radix moves focus for pointer and arrow-key navigation. Preview a
+  // guide independently of the stored selection, including in groups.
+  const item = (g: Drive) => ({
+    onFocus: () => inspect({ id: m.id, name: g.name }),
+    onBlur: () => inspect(),
+    onSelect: () => choose(g.name),
+  })
   const current = choice(m, drive)
   const directValue = current && dimension(m, row)
   return (
@@ -43,7 +61,7 @@ export function DriveOptions({ m, row, drive, ins, choose }: Props) {
         m.drives
           .filter((g) => !g.support)
           .map((g) => (
-            <DropdownMenuItem key={g.name} onSelect={() => choose(g.name)}>
+            <DropdownMenuItem key={g.name} {...item(g)}>
               <Check aria-hidden style={{ visibility: g.name === current?.name ? 'visible' : 'hidden' }} />
               <span>{m.local === 'free' ? '자유 이동' : directValue[0] + ' 조절'}</span>
               <small className="mc-variable" aria-hidden>
@@ -60,7 +78,7 @@ export function DriveOptions({ m, row, drive, ins, choose }: Props) {
       {m.drives
         .filter((g) => !directValue || g.support)
         .map((g) => (
-          <DropdownMenuItem key={g.name} onSelect={() => choose(g.name)}>
+          <DropdownMenuItem key={g.name} {...item(g)}>
             <Check aria-hidden style={{ visibility: g.name === current?.name ? 'visible' : 'hidden' }} />
             <span>
               {g.caption ?? g.name}
@@ -81,6 +99,7 @@ export function DriveOptions({ m, row, drive, ins, choose }: Props) {
                         : '만'
                       : ''}
             </span>
+            {m.drives.length > 1 && <Direction drive={g} />}
             {g.inactive && <small className="mc-variable">현재 고정</small>}
             {!g.inactive && g.inputs.length === 1 && g.inputs[0].owner === '@' && (
               <small className="mc-variable" aria-hidden>

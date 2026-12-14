@@ -393,7 +393,8 @@ export default {
     const item = (name) => page.getByRole("menuitem", {name, exact: true});
     await group.click();
     await entry("M").hover();
-    await item("B만").waitFor();
+    await item("B만").hover();
+    await direct.locator('[data-motion-guide="M"][data-motion-drive="B"]').waitFor();
     await wait(190);
     await shot("math-multi-picker");
     await item("B만").click();

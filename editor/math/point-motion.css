@@ -58,7 +58,8 @@
 .selection-menu.mc-motion-menu {
   min-width: 176px;
   max-width: 286px;
-  max-height: min(340px, var(--radix-dropdown-menu-content-available-height));
+  max-height: min(480px, 70dvh, var(--radix-dropdown-menu-content-available-height));
+  scroll-padding-block: 6px;
   overflow: auto;
   z-index: 250;
 }
@@ -69,6 +70,11 @@
 }
 .selection-menu.mc-motion-menu [role='menuitem'] span {
   overflow-wrap: anywhere;
+}
+.mc-motion-menu .mc-direction {
+  opacity: 0.65;
+  margin-left: auto;
+  flex: none;
 }
 .mc-motion-menu .mc-variable {
   margin-left: auto;

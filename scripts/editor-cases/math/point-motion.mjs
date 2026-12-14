@@ -265,6 +265,62 @@ export default {
     await moved(h("T"), t, 0, 13);
     assert((await get()).dsl.includes("P: PointOnPath(AB,t=0.25)"));
   },
+  async mathJoinedArc({page, get, drag, wait, shot}) {
+    await page.goto("http://figure.test/?math=GE30");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("A").waitFor();
+    const a = await position(h("A"));
+    const b = await position(h("B"));
+    await h("A").click({button: "right"});
+    const pair = page.getByRole("menuitem", {name: "lip · rim의 2.4573227 연결", exact: true});
+    await pair.waitFor();
+    await shot("math-section-curve");
+    await pair.click();
+    await wait(460);
+    await moved(h("A"), a, 0, 0);
+    await moved(h("B"), b, 0, 0);
+    const single = (await get()).dsl;
+    assert.equal(single.match(/\$\{coef_lip\}/g).length, 2);
+    await drag(h("A"), 11, 4);
+    await wait(590);
+    await moved(h("A"), a, 11, 0);
+    assert(Math.abs((await position(h("B")))[0] - b[0]) > 1);
+    const next = (await get()).dsl;
+    assert.equal(next.replace(/^@let: coef_lip = .*$/m, "@let: coef_lip = 2.4573227"), single);
+    await shot("math-section-redrawn");
+  },
+  async mathAncestors({page, get, drag, wait, shot}) {
+    await page.goto("http://figure.test/?math=SEQ-04");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("Q").waitFor();
+    const initial = (await get()).dsl;
+    const q = await position(h("Q"));
+    const menu = page.getByRole("menuitem", {name: "A 이동", exact: true});
+    const guide = (name) => direct.locator('[data-motion-guide="Q"][data-motion-drive="' + name + '"]');
+    await h("Q").click({button: "right"});
+    await menu.hover();
+    await guide("A").locator('[data-drives="A"]').waitFor();
+    await shot("math-deep-preview");
+    await page.keyboard.press("ArrowUp");
+    await guide("O").waitFor();
+    await page.keyboard.press("Escape");
+    await guide("Q").waitFor();
+    assert.equal((await get()).dsl, initial);
+    await h("Q").click({button: "right"});
+    await menu.click();
+    await guide("A").waitFor();
+    await drag(h("Q"), 15, 8);
+    await wait(460);
+    await moved(h("Q"), q, 15, 8);
+    const next = (await get()).dsl;
+    assert.notEqual(initial, next);
+    assert.equal(next.replace(/^A: .*$/m, initial.match(/^A: .*$/m)[0]), initial);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(340);
+    assert.equal((await get()).dsl, initial);
+  },
   async mathSupport({page, get, drag, wait, shot}) {
     await page.goto("http://figure.test/?math=mathSemicircle");
     const direct = page.locator(".mc-direct"),

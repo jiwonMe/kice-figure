@@ -285,10 +285,27 @@ export function pointMotions(s: Source): Motions {
   // Keep supports out of the default drag of a descendant. A projection
   // of a sliding point can be invariant to t, yet move if the segment
   // moves. For a chord midpoint the radius cancels but its centre remains.
-  // Follow each branch to the next independent control, including paths
-  // shared by both parents. Test its effect only on the selected point.
+  // Follow every branch to its origin. An intermediate division ratio,
+  // path slider or offset does not exhaust the degrees of freedom of its
+  // support. Keep nearer controls first and only test their actual effect
+  // on demand for the selected point.
+  // A nested construction can carry independent inputs of its own, as
+  // in Intersect(Circle(center=A, radius=${u}), ...). Also keep named
+  // origin coordinates omitted from an ancestor's default dimensions.
+  const symbols = new Map<string, Input[]>();
+  const options = (id: string) => {
+    let found = symbols.get(id);
+    if (!found) {
+      const row = s.byId.get(id)!;
+      // Domain bounds and normalized path slots have their own rules in
+      // ownFields. Do not resurrect variables which cancel out there.
+      found = variables(row.positional);
+      symbols.set(id, found);
+    }
+    return found;
+  };
   for (const m of result.values()) {
-    if (m.local === "free" || !m.sources.length) continue;
+    if (m.local === "free") continue;
     const used = new Set(m.drives.flatMap((d) => d.inputs.map(keyOf)));
     const candidates: Input[] = [];
     const pending = new Set(m.sources);
@@ -302,9 +319,10 @@ export function pointMotions(s: Source): Motions {
       // individual endpoints selectable, including when one is inert.
       const together = lineTranslation(s, q, extra);
       if (together) pairs.push(together);
-      if (q.kind === "Circle" && q.fields.center) pending.add(q.fields.center);
-      if (extra.length || m.local) continue;
       for (const parent of parentsOf(s, q)) if (s.byId.get(parent)?.section === "objects") pending.add(parent);
+    }
+    for (const key of [m.id, ...pending]) {
+      for (const v of options(key)) if (!used.has(keyOf(v))) candidates.push(v);
     }
     const append = (drive: Drive) => {
       if (m.drives.some((d) => d.name === drive.name)) return;

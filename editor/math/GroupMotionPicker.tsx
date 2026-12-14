@@ -9,7 +9,7 @@ import type { DriveChoices } from './MathProvider'
 import type { Output } from './math-runtime'
 import { useMotionPosition } from './motion-position'
 import { PointConstruction, type ConstructionProps } from './PointConstruction'
-import { dimension, DriveOptions } from './DriveOptions'
+import { dimension, DriveOptions, type InspectDrive } from './DriveOptions'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,6 +33,7 @@ type Props = ConstructionProps & {
   open: boolean
   expand: (v: boolean) => void
   more: () => void
+  inspect: InspectDrive
   focus: (id?: string) => void
 }
 
@@ -46,6 +47,7 @@ export function GroupMotionPicker({
   open,
   expand,
   focus,
+  inspect,
   more,
   ...construction
 }: Props) {
@@ -158,6 +160,7 @@ export function GroupMotionPicker({
                         {id} · {kindTitle(row)}
                       </DropdownMenuLabel>
                       <DriveOptions
+                        inspect={inspect}
                         m={m}
                         row={row}
                         drive={group?.name}
