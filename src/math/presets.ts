@@ -1,5 +1,6 @@
 import {pointLabel, readSource, tidy, type directions} from "./source.js";
 import {orthogonalLoci, tangentSpheres} from "./spatial/xyz.js";
+import {tetrahedron} from "./spatial/tetrahedron.js";
 import {globe} from "./spatial/globe.js";
 import {cylinder} from "./spatial/cylinder.js";
 import {cuboid, hexagonalPrism, squareFrustum} from "./spatial/prism.js";
@@ -371,6 +372,26 @@ ${dash("FG")}`,
       ],
       frame: [-12, -15.7, 25.5, 25.5],
       mm: 78,
+    }),
+  },
+  mathTetrahedron: {
+    title: "정사면체와 구",
+    keywords: "공간도형 기하 정사면체 삼각뿔 외심 교점 구와 모서리 tetrahedron",
+    dsl: tetrahedron({
+      radius: 6,
+      tilt: 0.32,
+      turn: 17,
+      frame: [-7.25, -7, 14.5, 16.4],
+      mm: 83,
+      labels: {
+        A: ["top"],
+        B: ["top-left"],
+        C: ["bottom"],
+        D: ["right", 19],
+        P: ["top-left"],
+        Q: ["bottom-right", 10],
+        R: ["top-right", 12],
+      },
     }),
   },
   mathSpace: {

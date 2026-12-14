@@ -26,6 +26,7 @@ export type Motion = {
   sources: string[];
   drives: Drive[];
   fixed: boolean;
+  primary?: boolean;
 };
 export type Motions = Map<string, Motion>;
 export const keyOf = (v: Input) => v.owner + "." + v.field;
@@ -248,6 +249,7 @@ export function pointMotions(s: Source): Motions {
       if (index < 0) continue;
       const [drive] = m.drives.splice(index, 1);
       if (tracks?.length) drive.tracks = tracks;
+      m.primary = true;
       m.drives.unshift(drive);
     }
   }

@@ -1,0 +1,60 @@
+# 정사면체의 높이는 구의 반지름의 √2배이다. 모서리와 구의 다른 교점들은 A에서 각 모서리를 1 대 2로 내분한다.
+@version: "1.1.0"
+@printWidthMm: 83
+@frame: x=-7.25, y=-7, width=14.5, height=16.4
+# radius: 구의 반지름
+@let: radius = 6
+# tilt: 대원 세로 비율
+@let: tilt = 0.32
+# turn: 밑면 회전각 °
+@let: turn = 17
+@let: phi = turn*pi/180
+@let: h = sqrt(2)*radius
+# originX: O 위치 X
+@let: originX = 0
+# originY: O 위치 Y
+@let: originY = 0
+O: FreePoint(${originX}, ${originY})
+rim: Circle(center=O, radius=${radius})
+front: ParametricCurve("${originX}+${radius}*cos(t)", "${originY}+${radius*tilt}*sin(t)", tMin=${pi}, tMax=${2*pi})
+back: ParametricCurve("${originX}+${radius}*cos(t)", "${originY}+${radius*tilt}*sin(t)", tMin=${0}, tMax=${pi})
+A: FreePoint(${originX}, ${originY+h*sqrt(1-tilt^2)})
+B: FreePoint(${originX+radius*cos(phi+2*pi/3)}, ${originY+radius*tilt*sin(phi+2*pi/3)})
+AB: Segment(A -> B)
+P: Division(A, B, m=${1}, n=${2}, kind=internal)
+C: FreePoint(${originX+radius*cos(phi-2*pi/3)}, ${originY+radius*tilt*sin(phi-2*pi/3)})
+AC: Segment(A -> C)
+Q: Division(A, C, m=${1}, n=${2}, kind=internal)
+D: FreePoint(${originX+radius*cos(phi)}, ${originY+radius*tilt*sin(phi)})
+AD: Segment(A -> D)
+R: Division(A, D, m=${1}, n=${2}, kind=internal)
+BC: Segment(B -> C)
+CD: Segment(C -> D)
+DB: Segment(D -> B)
+PQ: Segment(P -> Q)
+QR: Segment(Q -> R)
+RP: Segment(R -> P)
+# drag B C D: turn along front back
+# drag P Q R: radius
+# drag A: tilt
+---annotations---
+ann_O: Annotation(O, visible=true, pointSize=0)
+ann_rim: Annotation(rim, visible=true, lineWidth=2.08)
+ann_front: Annotation(front, visible=true, lineWidth=1.03)
+ann_back: Annotation(back, visible=true, lineWidth=1.03, lineDash=[4.5,3])
+ann_A: Annotation(A, visible=true, pointSize=0, label="$\mathrm{A}$", labelPosition="top", labelDistance=9, labelSize=34)
+ann_B: Annotation(B, visible=true, pointSize=0, label="$\mathrm{B}$", labelPosition="top-left", labelDistance=9, labelSize=34)
+ann_AB: Annotation(AB, visible=true, lineWidth=2.08)
+ann_P: Annotation(P, visible=true, pointSize=0, label="$\mathrm{P}$", labelPosition="top-left", labelDistance=9, labelSize=34)
+ann_C: Annotation(C, visible=true, pointSize=0, label="$\mathrm{C}$", labelPosition="bottom", labelDistance=9, labelSize=34)
+ann_AC: Annotation(AC, visible=true, lineWidth=2.08)
+ann_Q: Annotation(Q, visible=true, pointSize=0, label="$\mathrm{Q}$", labelPosition="bottom-right", labelDistance=10, labelSize=34)
+ann_D: Annotation(D, visible=true, pointSize=0, label="$\mathrm{D}$", labelPosition="right", labelDistance=19, labelSize=34)
+ann_AD: Annotation(AD, visible=true, lineWidth=2.08)
+ann_R: Annotation(R, visible=true, pointSize=0, label="$\mathrm{R}$", labelPosition="top-right", labelDistance=12, labelSize=34)
+ann_BC: Annotation(BC, visible=true, lineWidth=2.08)
+ann_CD: Annotation(CD, visible=true, lineWidth=2.08)
+ann_DB: Annotation(DB, visible=true, lineWidth=2.08)
+ann_PQ: Annotation(PQ, visible=true, lineWidth=2.08)
+ann_QR: Annotation(QR, visible=true, lineWidth=2.08)
+ann_RP: Annotation(RP, visible=true, lineWidth=2.08)

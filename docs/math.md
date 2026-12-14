@@ -29,6 +29,7 @@
 
 **I**를 누르고 도형 이름을 검색한다. 수치가 정해져 있으면 점 옆의 연동 메뉴로 조절할 값을 확인하고 **바로 조절**에서 입력한다.
 
+- [정사면체와 구](https://kice-figure.vercel.app/?math=mathTetrahedron)에서 B·C·D는 밑면을 회전하고, A는 대원이 보이는 각도를 조절한다. P·Q·R 중 하나를 끌면 구의 반지름이 바뀐다. [점 이름을 생략한 기출](https://kice-figure.vercel.app/?figure=2023-CSAT-math_geo-Q30-F01)에서도 같은 손잡이를 쓸 수 있다.
 - [직육면체](https://kice-figure.vercel.app/?math=mathCuboid)에서 G를 끌면 마주 보는 모서리도 따라온다. G를 우클릭해 **높이 AE만**을 고르면 윗면이 고정된다.
 - [정육각기둥](https://kice-figure.vercel.app/?math=mathHexPrism)에서는 M이 EF의 중점이다. I로 밑변과 높이를 조절하고 B를 움직여 단면을 포함한 입체 전체를 옮긴다.
 - [정사각뿔대](https://kice-figure.vercel.app/?math=mathFrustum)는 윗면과 아랫면의 크기를 따로 조절한다. 높이가 √14인 경우 **높이 제곱**에 14를 입력한다.

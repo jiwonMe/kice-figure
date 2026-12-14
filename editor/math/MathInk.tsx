@@ -1,3 +1,4 @@
+import { visibleCorners } from '../../src/math/motion/corners'
 import { radialControl } from '../../src/math/lighting'
 import { MathStyleGrips } from './MathStyleGrips'
 import { memo, useId, Fragment } from 'react'
@@ -182,6 +183,7 @@ export function MathGizmos({
   tool: Tool
 }) {
   const { points, paths, labels } = o.inspection
+  const corners = direct && !drill ? visibleCorners(s, points, z) : undefined
   const active = new Set(selected),
     related = new Set(linkedPoints(s, selected))
   const on = (id: string) => active.has(id) || id === hover
@@ -330,7 +332,7 @@ export function MathGizmos({
             !labels[id] &&
             !note?.label &&
             !(Number(note?.pointSize) > 0) &&
-            (motion.fixed || note?.pointSize === '0')
+            (motion.fixed || (note?.pointSize === '0' && !motion.primary && !corners?.has(id)))
           )
             return null
         }

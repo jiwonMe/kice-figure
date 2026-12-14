@@ -9,6 +9,32 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathUnmarked({page, get, drag, wait, shot}) {
+    await page.goto("http://figure.test/?figure=2023-CSAT-math_geo-Q30-F01");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("B").waitFor();
+    for (const k of "ABCDPQR") await h(k).waitFor();
+    assert.equal(await h("O").count(), 0);
+    await h("B").hover();
+    await direct.locator('[data-motion-track="front"]').waitFor();
+    await wait(220);
+    await shot("math-tetrahedron-controls");
+    const before = (await get()).dsl,
+      apex = await position(h("A"));
+    await drag(h("B"), 28, -10);
+    await wait(340);
+    const after = (await get()).dsl;
+    assert.notEqual(after, before);
+    assert.equal(after.replace(/^@let: turn = .*$/m, "@let: turn = 16.91"), before);
+    await moved(h("A"), apex, 0, 0);
+    await drag(h("Q"), 5, 24);
+    await wait(360);
+    const shrunk = (await get()).dsl;
+    assert.notEqual(shrunk, after);
+    assert.equal(shrunk.replace(/^@let: radius = .*$/m, "@let: radius = 6"), after);
+    assert(shrunk.includes("Q: Division(A, C,"));
+  },
   async mathLoci({page, get, wait, drag, shot}) {
     await page.goto("http://figure.test/?math=mathLoci");
     const direct = page.locator(".mc-direct"),

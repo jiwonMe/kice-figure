@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 788,
+    "height": 926
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 788,
+      "dsl": "# 정사면체의 높이는 구의 반지름의 √2배이다. 모서리와 구의 다른 교점들은 A에서 각 모서리를 1 대 2로 내분한다.\n@version: \"1.1.0\"\n@printWidthMm: 66.68\n@frame: x=-6.119553, y=-6.139644, width=12.234758, height=14.377394\n# radius: 구의 반지름\n@let: radius = 6\n# tilt: 대원 세로 비율\n@let: tilt = 0.29\n# turn: 밑면 회전각 °\n@let: turn = 16.91\n@let: phi = turn*pi/180\n@let: h = sqrt(2)*radius\n# originX: O 위치 X\n@let: originX = 0\n# originY: O 위치 Y\n@let: originY = 0\nO: FreePoint(${originX}, ${originY})\nrim: Circle(center=O, radius=${radius})\nfront: ParametricCurve(\"${originX}+${radius}*cos(t)\", \"${originY}+${radius*tilt}*sin(t)\", tMin=${pi}, tMax=${2*pi})\nback: ParametricCurve(\"${originX}+${radius}*cos(t)\", \"${originY}+${radius*tilt}*sin(t)\", tMin=${0}, tMax=${pi})\nA: FreePoint(${originX}, ${originY+h*sqrt(1-tilt^2)})\nB: FreePoint(${originX+radius*cos(phi+2*pi/3)}, ${originY+radius*tilt*sin(phi+2*pi/3)})\nAB: Segment(A -> B)\nP: Division(A, B, m=${1}, n=${2}, kind=internal)\nC: FreePoint(${originX+radius*cos(phi-2*pi/3)}, ${originY+radius*tilt*sin(phi-2*pi/3)})\nAC: Segment(A -> C)\nQ: Division(A, C, m=${1}, n=${2}, kind=internal)\nD: FreePoint(${originX+radius*cos(phi)}, ${originY+radius*tilt*sin(phi)})\nAD: Segment(A -> D)\nR: Division(A, D, m=${1}, n=${2}, kind=internal)\nBC: Segment(B -> C)\nCD: Segment(C -> D)\nDB: Segment(D -> B)\nPQ: Segment(P -> Q)\nQR: Segment(Q -> R)\nRP: Segment(R -> P)\n# drag B C D: turn along front back\n# drag P Q R: radius\n# drag A: tilt\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=0)\nann_rim: Annotation(rim, visible=true, lineWidth=2.08)\nann_front: Annotation(front, visible=true, lineWidth=1.03)\nann_back: Annotation(back, visible=true, lineWidth=1.03, lineDash=[4.5,3])\nann_A: Annotation(A, visible=true, pointSize=0)\nann_B: Annotation(B, visible=true, pointSize=0)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_P: Annotation(P, visible=true, pointSize=0)\nann_C: Annotation(C, visible=true, pointSize=0)\nann_AC: Annotation(AC, visible=true, lineWidth=2.08)\nann_Q: Annotation(Q, visible=true, pointSize=0)\nann_D: Annotation(D, visible=true, pointSize=0)\nann_AD: Annotation(AD, visible=true, lineWidth=2.08)\nann_R: Annotation(R, visible=true, pointSize=0)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_CD: Annotation(CD, visible=true, lineWidth=2.08)\nann_DB: Annotation(DB, visible=true, lineWidth=2.08)\nann_PQ: Annotation(PQ, visible=true, lineWidth=2.08)\nann_QR: Annotation(QR, visible=true, lineWidth=2.08)\nann_RP: Annotation(RP, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import {visibleCorners} from "../../src/math/motion/corners.js";
+import {readSource} from "../../src/math/source.js";
 import {relatedPresets} from "../../src/assistant/native.js";
 import {inspectMath} from "../../src/math/inspect.js";
 import {solveMotion} from "../../src/math/motion/solve.js";
@@ -141,4 +143,43 @@ test("moving the upper centre leaves the lower centre fixed and recalculates the
     assert(Math.abs(Math.hypot(v.x, v.y) - r) < 0.01);
   }
   assert.equal(b.items.filter((q) => q.kind === "path" && q.gradient).length, 2);
+});
+
+test("unmarked corners are grabbable, straight joins, guides and short right-angle ticks stay out of the way", () => {
+  const s = readSource(
+    [
+      "AB: Segment(A -> B)",
+      "BC: Segment(B -> C)",
+      "CD: Segment(C -> D)",
+      "DE: Segment(D -> E)",
+      "BF: Segment(B -> F)",
+      "---annotations---",
+      "aux: Annotation(BF, visible=true, isGuide=true)",
+    ].join("\n"),
+  );
+  const points = {
+    A: {x: 0, y: 0},
+    B: {x: 50, y: 0},
+    C: {x: 130, y: 0},
+    D: {x: 130, y: 80},
+    E: {x: 120, y: 80},
+    F: {x: 50, y: 80},
+  };
+  assert.deepEqual([...visibleCorners(s, points, 1)], ["C"]);
+});
+
+test("regular tetrahedron handles rotate the equator and retain exact intersections a third of the way down", () => {
+  const a = view(p.mathTetrahedron.dsl);
+  const b = a.drag("B", 35, -6);
+  near(a.points.A, b.points.A);
+  assert(b.points.B.x > a.points.B.x + 20);
+  const c = b.drag("P", 12, 20);
+  for (const [u, v] of [
+    ["B", "P"],
+    ["C", "Q"],
+    ["D", "R"],
+  ]) {
+    assert(c.study(v).primary);
+    near(diff(c.points[v], c.points.A), scale(diff(c.points[u], c.points.A), 1 / 3));
+  }
 });
