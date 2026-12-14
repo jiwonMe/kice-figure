@@ -1,7 +1,7 @@
 import {graticuleLayout} from "./graticule-layout.js";
 import {mapCardLayout} from "./coordinate-label.js";
 import {mapRound} from "./map-edit.js";
-import {changeLabels, labelBox, type LabelChange, type MapItem} from "./map-labels.js";
+import {changeLabels, occupiedLabelBox, type LabelChange, type MapItem} from "./map-labels.js";
 import type {MapObject} from "./map-places.js";
 import type {CardStyle} from "../diagrams/card-types.js";
 
@@ -58,9 +58,9 @@ export function cardViewport(m: MapObject, items: MapItem[]) {
   let w = m.width,
     h = m.height;
   for (const q of items) {
-    if (!q.row.card) continue;
-    const b = labelBox(q);
-    const {badge} = mapCardLayout(q.row.card, q.row.label ?? "", q.size, q.pin);
+    if (!q.row.card && !q.pin?.readout) continue;
+    const b = occupiedLabelBox(q);
+    const badge = q.row.card && mapCardLayout(q.row.card, q.row.label ?? "", q.size, q.pin).badge;
     if (badge) {
       w = Math.max(w, 2 * (Math.abs(q.x + q.dx + badge.x - m.width / 2) + badge.r));
       h = Math.max(h, 2 * (Math.abs(q.y + q.dy + badge.y - m.height / 2) + badge.r));

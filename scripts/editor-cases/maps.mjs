@@ -1165,6 +1165,59 @@ export default {
       ["A", "B", "C"],
     );
   },
+  async mapReadout({page, get, drag, wait, shot, h}) {
+    await startMap(page, "세계 지도");
+    await choose(page, "자료 붙여넣기");
+    const dialog = page.locator(".ms-paste"),
+      field = dialog.getByLabel("지도 자료", {exact: true});
+    await field.fill("기호\t위도\t경도\t값\nA\t37.57\t126.98\t7.6\nB\t-24.52\t-70.32\t8.3");
+    await dialog.getByLabel("원 크기", {exact: true}).selectOption("readout");
+    await dialog.getByRole("cell", {name: "7.6", exact: true}).waitFor();
+    await field.press("Control+Enter");
+    await dialog.waitFor({state: "hidden"});
+    await wait(330);
+    const boxes = studio(page).locator('[data-ms="readout"]');
+    assert.equal(await boxes.count(), 2);
+    const a = boxes.first(),
+      b = boxes.nth(1);
+    await a.click();
+    await b.click({modifiers: ["Control"]});
+    const before = await b.boundingBox();
+    await page.keyboard.down("Shift");
+    await drag(a, 24, -3);
+    await page.keyboard.up("Shift");
+    const after = await b.boundingBox();
+    assert(after.x > before.x + 12 && Math.abs(after.y - before.y) < 2);
+    await a.dblclick();
+    const edit = input(page, "수치 상자 편집");
+    await edit.fill("7.6 (가)");
+    await edit.press("Enter");
+    await a.click({button: "right"});
+    await page.getByRole("menuitem", {name: "수치 상자 편집"}).click();
+    await edit.fill("바꾸지 않음");
+    await edit.press("Escape");
+    await shot("map-readout");
+    await result(page);
+    const first = await get();
+    assert(!first.pinScale);
+    assert.equal(first.pins[0].value, 7.6);
+    assert.equal(first.pins[0].readout.text, "7.6 (가)");
+    assert(first.pins[0].readout.dx > 0);
+    assert.equal(first.pins[1].readout.dx, first.pins[0].readout.dx);
+    await drag(h("A 수치 상자"), 33, 9);
+    const moved = await get();
+    assert(moved.pins[0].readout.dx > first.pins[0].readout.dx);
+    assert.equal(moved.pins[0].dx, first.pins[0].dx);
+    await h("B 수치 상자").dblclick();
+    const direct = page.getByRole("textbox", {name: "라벨 편집", exact: true});
+    await direct.fill("규모 8.3");
+    await direct.press("Control+Enter");
+    await wait();
+    const doc = await get();
+    assert.equal(doc.pins[1].value, 8.3);
+    assert.equal(doc.pins[1].readout.text, "규모 8.3");
+    await shot("map-readout-main");
+  },
   async mapPointScale({page, wait, get, drag, h, shot}) {
     await startMap(page);
     await choose(page, "자료 붙여넣기");

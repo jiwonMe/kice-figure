@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 625, "height": 382},
+  "description": "2026-CSAT-segyeji-Q14-F01 · 다섯 지진의 진앙지와 규모 비교 · 원본의 도곽과 음영, 기호를 판독해 Natural Earth 5.1.2의 현대 국경과 해안선에 맞춘 개략도이다. 수치는 기출에 제시된 규모로, 원본 기호의 위치는 지도에서 역산한 근삿값이다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "text",
+      "name": "〈세계 주요 지진의 진앙지와 지진 규모〉",
+      "encode": {
+        "update": {
+          "x": {"value": 314.23},
+          "y": {"value": 18.46},
+          "text": {"value": "〈세계 주요 지진의 진앙지와 지진 규모〉"},
+          "fontSize": {"value": 23.53},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "worldMap",
+      "name": "진앙지와 지진 규모",
+      "x": 12.65,
+      "y": 39.34,
+      "width": 603.6,
+      "height": 308.98,
+      "projection": "miller",
+      "centralMeridian": 153.15634,
+      "scale": 1.66089,
+      "equator": 186.881,
+      "stretchY": 1.068278,
+      "fontSize": 26.28,
+      "strokeWidth": 0.9,
+      "stroke": "#151515",
+      "waterFill": "#e5e5e5",
+      "pins": [
+        {
+          "label": "A",
+          "dx": -26.2,
+          "dy": 24.76,
+          "radius": 4.15,
+          "value": 7.8,
+          "leader": true,
+          "leaderWidth": 0.87,
+          "leaderGap": 1.07,
+          "fontSize": 24.77,
+          "readout": {"fontSize": 19.43, "width": 38.7, "height": 20.82, "strokeWidth": 1.08, "dy": -0.77},
+          "lon": 37.05596,
+          "lat": 37.44058
+        },
+        {
+          "label": "B",
+          "dx": 33.07,
+          "dy": -11.31,
+          "radius": 4.15,
+          "value": 7.5,
+          "leader": true,
+          "leaderWidth": 0.87,
+          "leaderGap": 1.07,
+          "fontSize": 24.77,
+          "readout": {"fontSize": 19.43, "width": 38.7, "height": 20.82, "strokeWidth": 1.08, "dy": -1.18},
+          "lon": 137.3335,
+          "lat": 37.68938
+        },
+        {
+          "label": "C",
+          "dx": 27.21,
+          "dy": -12.23,
+          "radius": 4.15,
+          "value": 7.6,
+          "leader": true,
+          "leaderWidth": 0.87,
+          "leaderGap": 1.07,
+          "fontSize": 24.77,
+          "readout": {"fontSize": 19.43, "width": 38.7, "height": 20.82, "strokeWidth": 1.08, "dy": -1.03},
+          "lon": 145.60015,
+          "lat": -5.87126
+        },
+        {
+          "label": "D",
+          "dx": -34.09,
+          "dy": 12.35,
+          "radius": 4.15,
+          "value": 8.2,
+          "leader": true,
+          "leaderWidth": 0.87,
+          "leaderGap": 1.07,
+          "fontSize": 24.77,
+          "readout": {"fontSize": 19.43, "width": 38.7, "height": 20.82, "strokeWidth": 1.08, "dy": -0.54},
+          "lon": -93.60319,
+          "lat": 14.86207
+        },
+        {
+          "label": "E",
+          "dx": -33.68,
+          "dy": 13.19,
+          "radius": 4.15,
+          "value": 8.3,
+          "leader": true,
+          "leaderWidth": 0.87,
+          "leaderGap": 1.07,
+          "fontSize": 24.77,
+          "readout": {"fontSize": 19.43, "width": 38.7, "height": 20.82, "strokeWidth": 1.08, "dy": -0.81},
+          "lon": -72.03042,
+          "lat": -30.48414
+        }
+      ],
+      "borders": false,
+      "detail": 0.39,
+      "islandMinArea": 1.97,
+      "equatorLabel": true,
+      "equatorSide": "left",
+      "seam": "atlantic"
+    },
+    {
+      "type": "text",
+      "name": "* 2015∼2024년 발생한 규모 7.0 ",
+      "encode": {
+        "update": {
+          "x": {"value": 11.51},
+          "y": {"value": 363.57},
+          "text": {"value": "* 2015∼2024년 발생한 규모 7.0 이상의 지진 중 일부를 표시한 것임."},
+          "fontSize": {"value": 18.15},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

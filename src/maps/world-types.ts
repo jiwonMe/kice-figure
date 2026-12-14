@@ -97,7 +97,23 @@ export interface CoordinateLabel {
   digits?: number;
   fontSize?: number;
 }
+export interface PinReadout {
+  above?: boolean;
+  /** Omit to follow the numeric observation. A printed override does not change the source value. */
+  text?: string;
+  fontSize?: number;
+  /** Minimum size on paper. Expands to fit the displayed value. */
+  width?: number;
+  height?: number;
+  /** Offset from the default position immediately below the site label. */
+  dx?: number;
+  dy?: number;
+  fill?: string;
+  stroke?: string;
+  strokeWidth?: number;
+}
 export interface MapPin {
+  readout?: PinReadout;
   /** Magnitude used by a map's area or interval symbols. */
   value?: number;
   /** One-based band for sources that only provide an interval. */

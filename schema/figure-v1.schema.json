@@ -83296,6 +83296,48 @@
                 "type": "number",
                 "minimum": 0
               },
+              "readout": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "above": {
+                    "type": "boolean"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              },
               "band": {
                 "type": "integer",
                 "minimum": 1,
@@ -84954,6 +84996,48 @@
               "value": {
                 "type": "number",
                 "minimum": 0
+              },
+              "readout": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "above": {
+                    "type": "boolean"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "dx": {
+                    "type": "number"
+                  },
+                  "dy": {
+                    "type": "number"
+                  },
+                  "fill": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "stroke": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
               },
               "band": {
                 "type": "integer",

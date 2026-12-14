@@ -1,3 +1,4 @@
+import { readoutBox, readoutText } from '../../src/maps/pin-readout'
 import { graticuleLayout, degreeText } from '../../src/maps/graticule-layout'
 import { pinLegendLayout } from '../../src/maps/pin-legend'
 import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
@@ -261,6 +262,17 @@ export function mapHandles(m: MapMark, base: Path, ox: number, oy: number, z: nu
       )
       continue
     }
+    const valueBox = readoutBox(entry)
+    if (valueBox && entry.pin)
+      grip(
+        'readout',
+        entry.id,
+        center(valueBox),
+        (entry.pin.label || '지점 ' + (pinIndex(entry.id) + 1)) + ' 수치 상자',
+        '끌어서 이동 · Shift 방향 고정 · Alt 초기화 · 두 번 클릭해 수정',
+        readoutText(entry.pin),
+        { width: valueBox.width, height: valueBox.height },
+      )
     if (!entry.row.label && !entry.row.card) continue
     const text = entry.row.label ?? ''
     const b = labelBox(entry)

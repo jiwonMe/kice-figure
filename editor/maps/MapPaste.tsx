@@ -3,6 +3,7 @@ import { Check, Copy, FileSpreadsheet, X, AlertTriangle, MapPin, Map } from 'luc
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../components/ui/dialog'
 import { recomposeKorea } from '../../src/maps/map-compose'
 import { readMapData, mapDataText } from '../../src/maps/map-data'
+import { readoutText } from '../../src/maps/pin-readout'
 import { isPointTable, readPinData, pinDataText, placePinData, type PinImport } from '../../src/maps/pin-data'
 import { pinCircle } from '../../src/maps/pin-scale'
 import type { ScaleMode } from '../../src/maps/pin-scale-edit'
@@ -13,6 +14,7 @@ import './map-paste.css'
 
 function PointPreview({ data }: { data: PinImport }) {
   const scale = data.map.pinScale
+  const boxes = !scale && data.entries.some((q) => q.pin.readout)
   return (
     <table className="ms-site-preview" aria-label="지점 자료 미리보기">
       <thead>
@@ -21,7 +23,7 @@ function PointPreview({ data }: { data: PinImport }) {
           <th>기호</th>
           <th>경도</th>
           <th>위도</th>
-          <th>{scale ? '값 · 기호' : '반지름'}</th>
+          <th>{scale ? '값 · 기호' : boxes ? '수치 상자' : '반지름'}</th>
         </tr>
       </thead>
       <tbody>
@@ -40,6 +42,12 @@ function PointPreview({ data }: { data: PinImport }) {
                   circle={pinCircle(scale, pin)!}
                   label={pin.band ? pin.band + '구간' : String(pin.value)}
                 />
+              ) : boxes ? (
+                pin.readout ? (
+                  readoutText(pin)
+                ) : (
+                  '—'
+                )
               ) : pin.symbol === 'none' || pin.area ? (
                 '—'
               ) : (
@@ -80,7 +88,7 @@ function PinSample({ circle, label }: { circle: NonNullable<ReturnType<typeof pi
   )
 }
 export function DataImport({ s }: { s: Studio }) {
-  const [mode, setMode] = useState<ScaleMode>()
+  const [mode, setMode] = useState<ScaleMode | 'readout'>()
   const [points, switchTo] = useState(s.points.length > 0 && !s.regions.length)
   const [raw, type] = useState('')
   const [fit, fitView] = useState(false)
@@ -204,7 +212,7 @@ export function DataImport({ s }: { s: Studio }) {
         </div>
         <DialogDescription>
           {points
-            ? '기호, 경도, 위도 순서로 복사하세요. 머리글에 값이나 구간을 추가하면 원 크기가 정해집니다. 위경도는 도·분·초와 십진수를 지원합니다.'
+            ? '기호, 경도, 위도 순서로 복사하세요. 값을 넣으면 비례원, 구간 또는 수치 상자로 표시할 수 있습니다. 위경도는 도·분·초와 십진수를 지원합니다.'
             : '엑셀·스프레드시트에서 지명, 값, 기호 순서로 복사하세요. 기호만 지정할 때는 값 칸을 비워 두세요. 같은 지명은 시도까지 쓰거나 코드를 입력하세요.'}
         </DialogDescription>
         <div className="ms-data-grid">
@@ -292,19 +300,22 @@ export function DataImport({ s }: { s: Studio }) {
               )}
             </div>
             {sites &&
-              sites.map.pinScale &&
+              (sites.map.pinScale || sites.entries.some((e) => e.pin.readout)) &&
               sites.entries.some((q) => q.pin.value !== undefined || q.pin.band !== undefined) && (
                 <div className="ms-row">
                   <label htmlFor="pin-data-mode">원 크기</label>
                   <select
                     id="pin-data-mode"
-                    value={sites.map.pinScale.mode}
-                    onChange={(e) => setMode(e.target.value as ScaleMode)}
+                    value={sites.map.pinScale?.mode ?? 'readout'}
+                    onChange={(e) => setMode(e.target.value as ScaleMode | 'readout')}
                   >
                     <option value="area" disabled={sites.map.pins?.some((p) => p.band !== undefined)}>
                       값에 비례하는 넓이
                     </option>
                     <option value="bands">구간별 크기와 명암</option>
+                    <option value="readout" disabled={sites.map.pins?.some((p) => p.band !== undefined)}>
+                      기본 크기 · 수치 상자
+                    </option>
                   </select>
                 </div>
               )}

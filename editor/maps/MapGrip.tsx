@@ -15,6 +15,32 @@ export function MapGrip({ shape: s, z }: { shape: MapGripShape; z: number }) {
           <path className="part-line" d="M-8 0H8 M-3 -4L0 -7L3 -4 M-3 4L0 7L3 4" />
         </g>
       )
+    case 'readout':
+      return (
+        <>
+          <rect className="handle-target" x={-w / 2 - 1} y={-h / 2 - 1} width={w + 2} height={h + 2} />
+          <rect className="part-detail part-outline" x={-w / 2} y={-h / 2} width={w} height={h} />
+          <path
+            className="part-line"
+            pointerEvents="none"
+            d={
+              'M' +
+              (-w / 2 + 4) +
+              ' ' +
+              -h / 2 +
+              'h-4v' +
+              h +
+              'h4M' +
+              (w / 2 - 4) +
+              ' ' +
+              -h / 2 +
+              'h4v' +
+              h +
+              'h-4'
+            }
+          />
+        </>
+      )
     case 'graticuleLabel':
     case 'hubLabel':
     case 'label':

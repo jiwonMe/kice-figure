@@ -1,4 +1,5 @@
 import { pinCircle } from '../../src/maps/pin-scale'
+import { ReadoutControls } from './ReadoutControls'
 import { CoordinateControls } from './CoordinateControls'
 import { MapPin } from 'lucide-react'
 import type { Studio } from './useMapStudio'
@@ -66,6 +67,7 @@ export function PointStyle({ s, m }: { s: Studio; m: MapObject }) {
         </div>
       )}
       <CoordinateControls s={s} point={point} update={update} />
+      <ReadoutControls s={s} point={point} update={update} />
       {!scaled && (
         <div className="ms-segments">
           <button

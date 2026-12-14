@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useLayoutEffect, useState, type PointerEvent, type MouseEvent } from 'react'
 import { ContextMenu } from 'radix-ui'
 import { koreaMap } from '../../src/maps/korea-map'
+import { InlineReadout } from './ReadoutControls'
 import { InlineGraticule } from './GraticuleOverlay'
 import { InlineCoordinate } from './CoordinateControls'
 import { coordinateLineAt } from '../../src/maps/coordinate-cards'
@@ -231,7 +232,11 @@ export function MapCanvas({ s }: { s: Studio }) {
       const selected =
         (part === 'leaderJoint' || part === 'hubLabel') && s.byId.get(id)?.row.leaderHub
           ? linkedLabels(map, [id])
-          : (part === 'point' || part === 'label' || part === 'leaderJoint' || part === 'leaderTip') &&
+          : (part === 'point' ||
+                part === 'label' ||
+                part === 'readout' ||
+                part === 'leaderJoint' ||
+                part === 'leaderTip') &&
               !s.ids.includes(id)
             ? [id]
             : s.ids
@@ -262,6 +267,7 @@ export function MapCanvas({ s }: { s: Studio }) {
       )
     } else if (
       part === 'region' ||
+      part === 'readout' ||
       part === 'label' ||
       part === 'point' ||
       part === 'leaderJoint' ||
@@ -288,6 +294,7 @@ export function MapCanvas({ s }: { s: Studio }) {
     const { part, id } = same ? press.target : hit(e.target)
     if (
       part === 'point' ||
+      part === 'readout' ||
       part === 'label' ||
       part === 'region' ||
       part === 'hubLabel' ||
@@ -324,7 +331,9 @@ export function MapCanvas({ s }: { s: Studio }) {
                 tabIndex={0}
                 style={{
                   overflow:
-                    m.type === 'koreaMap' || m.graticules?.length || s.items.some((q) => q.row.card)
+                    m.type === 'koreaMap' ||
+                    m.graticules?.length ||
+                    s.items.some((q) => q.row.card || q.pin?.readout)
                       ? 'visible'
                       : 'hidden',
                 }}
@@ -341,6 +350,11 @@ export function MapCanvas({ s }: { s: Studio }) {
                 onDoubleClick={(e) => {
                   if (print || tool !== 'select') return
                   const { id, part } = hit(e.target)
+                  if (part === 'readout') {
+                    s.select([id])
+                    s.edit('readout:' + id)
+                    return
+                  }
                   if (part === 'graticuleLabel' || part === 'graticule') {
                     s.edit('graticule:' + id)
                     return
@@ -410,6 +424,7 @@ export function MapCanvas({ s }: { s: Studio }) {
                   />
                 )}
               </svg>
+              {s.editId.startsWith('readout:') && <InlineReadout key={s.editId} s={s} z={zf} />}
               {s.editId.startsWith('graticule:') && m.type === 'worldMap' && (
                 <InlineGraticule key={s.editId} s={s} m={m} i={Number(s.editId.slice(10))} z={zf} />
               )}

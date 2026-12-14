@@ -21,6 +21,18 @@ export function mapDefinitions() {
       lat: {type: "number", minimum: -90, maximum: 90},
       label: {type: "string"},
       value: nonnegative,
+      readout: object({
+        above: flag,
+        text: {type: "string"},
+        fontSize: positive,
+        width: positive,
+        height: positive,
+        dx: number,
+        dy: number,
+        fill: nonempty,
+        stroke: nonempty,
+        strokeWidth: nonnegative,
+      }),
       band: {type: "integer", minimum: 1, maximum: 9},
       card: object(
         {

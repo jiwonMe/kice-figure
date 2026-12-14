@@ -1,3 +1,4 @@
+import {readoutBox} from "./pin-readout.js";
 import {scaledPin} from "./pin-scale.js";
 import {mapCardLayout} from "./coordinate-label.js";
 import {bareLeader, extent, junctionKey} from "./map-leader.js";
@@ -148,6 +149,21 @@ export function labelBox({x, y, row, dx, dy, size, pin}: MapItem): MapBox {
     height = box.height * c + box.width * s;
   return {x: x + dx - width / 2, y: y + dy - height / 2, width, height};
 }
+/** Readout and title share a placement offset but have independent drag targets. */
+export function occupiedLabelBox(item: MapItem) {
+  const b = labelBox(item);
+  const r = readoutBox(item);
+  if (!r) return b;
+  if (!item.row.label && !item.row.card) return r;
+  const x = Math.min(r.x, b.x),
+    y = Math.min(r.y, b.y);
+  return {
+    x,
+    y,
+    width: Math.max(r.x + r.width, b.x + b.width) - x,
+    height: Math.max(r.y + r.height, b.y + b.height) - y,
+  };
+}
 export function legendBox(m: MapObject): MapBox | undefined {
   const l = m.classes?.legend;
   if (!m.classes || !l) return;
@@ -182,8 +198,8 @@ function reserved(m: MapObject) {
   return [legendBox(m), scaleBox(m)].filter((b): b is MapBox => !!b);
 }
 export function labelIssues(m: MapObject, items: MapItem[]) {
-  const labels = items.filter((i) => !bareLeader(i.row) && (i.row.label || i.row.card));
-  const boxes = labels.map(labelBox);
+  const labels = items.filter((i) => !bareLeader(i.row) && (i.row.label || i.row.card || i.pin?.readout));
+  const boxes = labels.map(occupiedLabelBox);
   const legends = reserved(m);
   const issues = new Map<string, string[]>();
   function add(id: string, kind: string) {
@@ -216,9 +232,9 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[], op
   const fixed = reserved(m);
   const targets: MapItem[] = [];
   for (const q of items) {
-    if ((q.row.label || q.row.card) && !bareLeader(q.row)) {
+    if ((q.row.label || q.row.card || q.pin?.readout) && !bareLeader(q.row)) {
       if (moving.has(q.id) && (!q.row.card || options?.cards)) targets.push(q);
-      else fixed.push(labelBox(q));
+      else fixed.push(occupiedLabelBox(q));
     }
     const r = q.pin?.area ? 0 : (q.row.radius ?? 0);
     if (r > 0) fixed.push({x: q.x - r, y: q.y - r, width: r * 2, height: r * 2});
@@ -231,9 +247,11 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[], op
   targets.sort((a, b) => crowd.get(b)! - crowd.get(a)!);
   for (const q of targets) {
     const {x, y, size: s} = q;
-    const {width, height} = labelBox(q);
+    let candidate = occupiedLabelBox(q);
+    const {width, height} = candidate;
+    const ax = q.pin?.readout ? candidate.x + width / 2 - x - q.dx : 0,
+      ay = q.pin?.readout ? candidate.y + height / 2 - y - q.dy : 0;
     let best = Infinity;
-    let candidate = labelBox(q);
     for (let i = 0; i <= 80; i++) {
       const ring = Math.ceil(i / 16);
       const angle = ((i - 1) * Math.PI) / 8;
@@ -258,8 +276,8 @@ export function arrangeLabels(m: MapObject, items: MapItem[], ids?: string[], op
       if (!best) break;
     }
     fixed.push(candidate);
-    const dx = mapRound(candidate.x + width / 2 - x),
-      dy = mapRound(candidate.y + height / 2 - y);
+    const dx = mapRound(candidate.x + width / 2 - x - ax),
+      dy = mapRound(candidate.y + height / 2 - y - ay);
     assigned.set(q.id, {dx, dy, leader: q.row.card || Math.hypot(dx, dy) > s * 1.02 ? true : undefined});
   }
   return changeLabels(m, [...assigned.keys()], (id) => assigned.get(id)!);

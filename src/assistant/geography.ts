@@ -74,6 +74,7 @@ export function mapTerms(marks: FigureMark[]) {
     const places = new Map(mapPlaces(m).map((p) => [p.id, p]));
     if (m.pinScale)
       terms.add(m.pinScale.mode === "area" ? "비례원 지도 원의 넓이" : "도형표현도 구간별 원의 크기 명암 계급 원 기호");
+    if (m.pins?.some((p) => p.readout)) terms.add("지점 수치 상자 관측값 규모");
     if (m.pins?.some((p) => p.card?.coordinates)) terms.add("위도 경도 도분초 좌표 카드");
     if (m.type === "koreaMap") {
       terms.add("한국지도 한국지리 행정구역");
@@ -320,6 +321,10 @@ export function mapGuidance(
   )
     notes.push(
       '원 기호는 지도 자체의 pinScale과 pins를 쓴다. 각 핀의 lon,lat,label은 필수다. 수치가 있으면 value(0 이상), 구간만 알려지면 band(1부터 순서대로) 중 하나만 넣는다. 수치를 지어내지 않는다. 넓이 비례는 pinScale:{"mode":"area","referenceValue":400,"referenceRadius":12,"legend":{"title":"인구","unit":"(만 명)"}}. 구간별 크기와 명암은 pinScale:{"mode":"bands","bands":[{"min":0,"radius":3,"fill":"#fff"},{"min":200,"radius":7,"fill":"#999"}],"legend":{}}. min은 오름차순, 시작값 포함. band는 bands 모드에서만 허용한다. 범례는 자동이다.',
+    );
+  if (/수치상자|지진규모|진앙지|관측값|지점.{0,9}(?:숫자|수치)/.test(query))
+    notes.push(
+      '각 지점의 수치는 pins[]의 value에 실제로 제공된 0 이상의 수치만 넣고 readout:{}으로 기호 아래에 인쇄한다. 기호 위는 readout:{"above":true}. 단위, 음수, 답란 등 별도 인쇄 문구는 readout:{"text":"−4 ℃"}로 쓴다. 모든 원이 같은 크기면 pinScale을 만들지 않는다.',
     );
   if (/좌표카드|위도|경도|도분초|위경도|경위도|동경[0-9]|북위[0-9]/.test(query))
     notes.push(

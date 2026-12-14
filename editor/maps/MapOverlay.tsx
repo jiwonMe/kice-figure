@@ -1,3 +1,4 @@
+import { readoutBox } from '../../src/maps/pin-readout'
 import { pinLegendLayout } from '../../src/maps/pin-legend'
 import { pinCircle } from '../../src/maps/pin-scale'
 import { uniqueJunctions, junctionArms } from '../../src/maps/map-junction'
@@ -158,6 +159,26 @@ export function Markers({ s, items, u }: { s: Studio; items: MapItem[]; u: numbe
             data-issue={s.issues.has(q.id) || undefined}
             vectorEffect="non-scaling-stroke"
           />
+        )
+      })}
+      {items.map((q) => {
+        const box = readoutBox(q)
+        return (
+          box && (
+            <rect
+              key={'readout-' + q.id}
+              data-ms="readout"
+              data-key={q.id}
+              aria-label={s.title(q.id) + ' 수치 상자'}
+              {...box}
+              className="ms-label-hit"
+              data-active={attention(q) || undefined}
+              data-issue={s.issues.has(q.id) || undefined}
+              vectorEffect="non-scaling-stroke"
+            >
+              <title>수치 상자 이동 · Shift 방향 고정 · 두 번 클릭해 문구 수정</title>
+            </rect>
+          )
         )
       })}
       {tool === 'select' &&

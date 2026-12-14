@@ -1,9 +1,11 @@
+import { showReadouts } from '../../src/maps/pin-readout'
 import { divisionCountries } from '../../src/maps/division-index'
 import { branches, setLeader, junctionAction } from './RegionLeaders'
 import { setBorders } from '../../src/maps/world-borders'
 import { linkCards } from '../../src/maps/card-edit'
 import { ContextMenu } from 'radix-ui'
 import {
+  Hash,
   GitFork,
   Columns3,
   Eraser,
@@ -92,6 +94,7 @@ export function Context({ s }: { s: Studio }) {
   const id = s.ids.length === 1 ? s.ids[0] : undefined
   const marked = s.ids.some((x) => s.label(x))
   const join = junctionAction(s)
+  const readouts = s.points.length > 0 && s.points.every((id) => s.byId.get(id)?.pin?.readout)
   function item(Icon: LucideIcon, title: string, fn: () => void, key?: string) {
     return (
       <ContextMenu.Item onSelect={fn}>
@@ -111,6 +114,11 @@ export function Context({ s }: { s: Studio }) {
           <>
             {join && item(GitFork, join.title, join.run)}
             {id && s.byId.has(id) && item(PenLine, '기호 편집', () => s.edit(id), 'Enter')}
+            {!!s.points.length &&
+              item(Hash, readouts ? '수치 상자 숨기기' : '수치 상자 표시', () =>
+                s.change(showReadouts(s.m, s.points, !readouts), s.ids),
+              )}
+            {readouts && id && item(PenLine, '수치 상자 편집', () => s.edit('readout:' + id))}
             {s.ids.some((k) => s.byId.get(k) && !s.byId.get(k)?.row.card) &&
               item(MessageSquareText, '설명 카드 연결', () => s.change(linkCards(s.m, s.items, s.ids)))}
             {id &&

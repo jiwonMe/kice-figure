@@ -1,3 +1,4 @@
+import {withReadout} from "./pin-readout.js";
 import {makePinScale, type ScaleMode} from "./pin-scale-edit.js";
 import {validatePinScale} from "./pin-scale.js";
 import {clipboardField, parseClipboard} from "../workspace/sheet.js";
@@ -61,7 +62,7 @@ export type PinImport = {
 };
 
 /** Only an explicit, one-based 순번 updates a site. Duplicate names are intentional in exam maps. */
-export function readPinData(m: MapObject, raw: string, fit = false, mode?: ScaleMode): PinImport {
+export function readPinData(m: MapObject, raw: string, fit = false, mode?: ScaleMode | "readout"): PinImport {
   const result: PinImport = {map: m, entries: [], errors: [], outside: 0, added: 0};
   const {errors, entries} = result;
   const matrix = table(raw);
@@ -167,8 +168,15 @@ export function readPinData(m: MapObject, raw: string, fit = false, mode?: Scale
   if (head.includes("value") || head.includes("band")) {
     const order = pins.some((p) => p.band !== undefined);
     try {
-      if (order || pins.some((p) => p.value !== undefined))
-        next.pinScale = makePinScale(next, order ? "bands" : (mode ?? m.pinScale?.mode ?? "area"));
+      const boxes = mode === "readout" || (!mode && !m.pinScale && entries.some((q) => q.pin.readout));
+      if (!order && boxes) {
+        delete next.pinScale;
+        for (const {pin} of entries) if (pin.value !== undefined) pin.readout = withReadout(pin);
+      } else if (order || pins.some((p) => p.value !== undefined))
+        next.pinScale = makePinScale(
+          next,
+          order ? "bands" : mode === "readout" ? "area" : (mode ?? m.pinScale?.mode ?? "area"),
+        );
       validatePinScale(next);
     } catch (e) {
       errors.push(e instanceof Error ? e.message : "지점 기호 설정을 확인하세요.");
@@ -195,6 +203,8 @@ export function readPinData(m: MapObject, raw: string, fit = false, mode?: Scale
 /** Only newly inserted labels can move. Existing cards, routes and formatting are retained. */
 export function placePinData(result: PinImport) {
   if (result.errors.length || !result.entries.length) return result.map;
-  const ids = result.entries.filter((e) => e.added && !e.outside && e.pin.label).map((e) => "pin:" + e.i);
+  const ids = result.entries
+    .filter((e) => e.added && !e.outside && (e.pin.label || e.pin.readout))
+    .map((e) => "pin:" + e.i);
   return ids.length ? arrangeLabels(result.map, mapItems(result.map, []), ids) : result.map;
 }

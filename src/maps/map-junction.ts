@@ -1,6 +1,6 @@
 import {fontOf, mapRound, type MapPoint} from "./map-edit.js";
 import type {MapObject} from "./map-places.js";
-import {changeLabels, labelBox, type MapItem} from "./map-labels.js";
+import {changeLabels, occupiedLabelBox, type MapItem} from "./map-labels.js";
 import {bareLeader, junctionKey, visibleTips} from "./map-leader.js";
 
 export function canJoinLeaders(items: ReadonlyMap<string, MapItem>, ids: string[]) {
@@ -23,7 +23,9 @@ export function suggestedJunction(m: MapObject, items: MapItem[], selected: MapI
   };
   const ids = new Set(selected.map((q) => q.id));
   const others = items.filter((q) => !ids.has(q.id));
-  const labels = others.filter((q) => !bareLeader(q.row) && (q.row.card || q.row.label)).map(labelBox);
+  const labels = others
+    .filter((q) => !bareLeader(q.row) && (q.row.card || q.row.label || q.pin?.readout))
+    .map(occupiedLabelBox);
   const avoid = others.flatMap((q) => (q.row.leaderHub ? [q.row.leaderHub] : []));
   const span = Math.max(...selected.map((q) => Math.hypot(q.x - center.x, q.y - center.y)));
   const bound = (n: number, w: number) =>

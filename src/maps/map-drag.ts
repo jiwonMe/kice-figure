@@ -1,3 +1,4 @@
+import {moveReadout} from "./pin-readout.js";
 import {shiftGraticule} from "./graticule-edit.js";
 import {pinLegendLayout} from "./pin-legend.js";
 import {resizePinScale} from "./pin-scale.js";
@@ -13,6 +14,7 @@ import {routeGrip} from "./map-routes.js";
 import {pinProjector} from "./pin-coordinates.js";
 import {koreaLayout} from "./korea-map.js";
 export type MapPart =
+  | "readout"
   | "graticule"
   | "graticuleLabel"
   | "region"
@@ -61,6 +63,14 @@ export function dragMap(
     return shiftGraticule(m, Number(id), part, a, b, shift, alt);
   let dx = b.x - a.x,
     dy = b.y - a.y;
+  if (part === "readout") {
+    if (!m.pins?.[pinIndex(id)]?.readout) return m;
+    const targets = ids.includes(id) ? ids : [id];
+    return {
+      ...m,
+      pins: m.pins.map((pin, i) => (targets.includes("pin:" + i) ? moveReadout(pin, dx, dy, shift, alt) : pin)),
+    };
+  }
   if (part === "pinRadius" && m.pinScale) {
     const pin = m.pins?.[pinIndex(id)];
     if (!pin) return m;

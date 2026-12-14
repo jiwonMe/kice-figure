@@ -1,5 +1,6 @@
 import type {Mark} from "vega";
 import {DiagramPainter} from "../graphics/diagram.js";
+import {paintReadout} from "./pin-readout.js";
 import {coordinateFooter} from "./coordinate-label.js";
 import {paintCard} from "../diagrams/card.js";
 import type {CardStyle} from "../diagrams/card-types.js";
@@ -33,7 +34,9 @@ export class MapCards {
   private wires = new DiagramPainter(1);
   private boxes = new DiagramPainter(1);
   add(q: MapPin | MapRegion, x: number, y: number, size: number) {
-    if (!q.card || q.label == null || !Number.isFinite(x + y)) return;
+    if (!Number.isFinite(x + y)) return;
+    if ("lon" in q && q.readout) paintReadout(this.boxes, q, x + (q.dx ?? 0), y + (q.dy ?? -18), q.fontSize ?? size);
+    if (!q.card || q.label == null) return;
     const pin = "lon" in q;
     const dx = q.dx ?? 0,
       dy = q.dy ?? (pin ? -18 : 0);
