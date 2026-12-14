@@ -546,10 +546,12 @@
   box-shadow: inset 0 0 0 1px var(--blue);
 }
 
-@container (width < 590px) {
+@container (width < 700px) {
   .studio-help {
     display: none;
   }
+}
+@container (width < 620px) {
   .tools {
     padding: 5px;
     gap: 1px;
@@ -557,7 +559,9 @@
     bottom: 14px;
   }
   .tools button {
-    width: min(32px, calc((100cqw - 144px) / 11));
+    /* Ten tool families, insert and AI share the space left by menu
+       arrows, gaps, padding and the outer margins. */
+    width: min(32px, calc((100cqw - 144px) / 12));
     height: 32px;
   }
   .tool-family:nth-child(2)::after,
@@ -839,13 +843,10 @@
     height: 34px;
   }
   .tools .insert-trigger {
-    grid-column: span 2;
     width: auto;
-    gap: 5px;
   }
-  .tools .insert-trigger::after {
-    content: '에셋';
-    font-size: 12px;
+  .tools .ai-launch {
+    width: auto;
   }
   .draw-hint {
     bottom: 108px;

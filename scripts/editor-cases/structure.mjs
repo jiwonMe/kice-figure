@@ -613,15 +613,16 @@ export default {
     assert.equal(arc.arcs[0].mode, "circular");
     assert.equal(arc.arcs[0].sweep, 90);
     await shot("swing-launch");
-    for (const width of [390, 320, 475, 590]) {
+    for (const width of [390, 320, 474, 475, 485, 510, 590, 619, 620, 699, 700]) {
       await page.setViewportSize({width, height: 844});
       await wait(200);
       const box = await page.getByRole("toolbar", {name: "그리기 도구"}).boundingBox();
       assert(box.x >= 0 && box.x + box.width <= width, JSON.stringify({width, box}));
+      assert(box.height < 100, "the drawing tools should fit within two rows at " + width);
       const edges = await page.locator(".tools button").evaluateAll((items) =>
         items.every((item) => {
-          const {x, right} = item.getBoundingClientRect();
-          return x >= 0 && right <= innerWidth;
+          const {x, right, y, width, height} = item.getBoundingClientRect();
+          return x >= 0 && right <= innerWidth && item.contains(document.elementFromPoint(x + width / 2, y + height / 2));
         }),
       );
       assert(edges);
