@@ -11,18 +11,21 @@ import {
   positive,
   text,
 } from "../diagram-schema.js";
+import {routeStroke} from "../maps/route-stroke.js";
 import {legendSymbols} from "../../../src/diagrams/key-geometry.js";
 
 const entry = object(
   {
     id,
     symbol: {enum: Object.keys(legendSymbols)},
+    ...routeStroke,
     text,
     firstBadge: text,
     letters: text,
     lastBadge: text,
     size: positive,
     height: positive,
+    arrow: {enum: ["start", "end", "both"]},
     headSize: positive,
     headWidth: positive,
     pattern: inkPattern,

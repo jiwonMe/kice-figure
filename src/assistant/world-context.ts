@@ -1,3 +1,4 @@
+import {domesticLine, roadRequest} from "./road-context.js";
 import {coordinateGrid} from "../maps/coordinate-grid.js";
 import {guideRequest, namedGraticules} from "./graticules.js";
 import {atCity, cityMentions, type City} from "../maps/world-cities.js";
@@ -49,7 +50,7 @@ const trip =
   /(?:항로|항공로|여행|경유|이동경로|이동로|지나|거쳐|거치는|대권(?!역)|최단항로|노선|경로|이어[주줘]|연결|→|->)/;
 export function worldIntent(text: string) {
   const compact = text.replace(/\s/g, "");
-  const journey = trip.test(compact);
+  const journey = trip.test(compact) || roadRequest.test(compact);
   const water = waterMentions(text);
   const hits = cityMentions(text);
   const ambiguous = hits.some((c) => c.cities.length !== 1);
@@ -63,7 +64,8 @@ export function worldIntent(text: string) {
     water,
     route,
     travel,
-    international: country || travel || !!water.rivers.length || !!water.lakes.length,
+    korean: route && !country,
+    international: country || (travel && ambiguous) || !!water.rivers.length || !!water.lakes.length,
   };
 }
 
@@ -71,6 +73,13 @@ export function worldIntent(text: string) {
 export function mapSearchQuery(text: string) {
   const q = text.replace(/\s/g, "");
   if (coordinateRequest.test(q)) return text + " 경위도 좌표망 위선 경선 위치점도";
+  if (
+    !/세계지도|세계지리|세계전도|해외/.test(q) &&
+    (domesticLine.test(q) ||
+      (roadRequest.test(q) && /한국|우리나라|남한/.test(q)) ||
+      ((trip.test(q) || roadRequest.test(q)) && worldIntent(text).korean))
+  )
+    return text + " 한국지리 이동 교통로 노선도 경유점";
   if (!trip.test(q) || /(시군|행정구역|한국지도|시도별|koreamap)/i.test(q)) return text;
   const hits = cityMentions(text);
   if (hits.length < 2) return text;
@@ -84,7 +93,7 @@ function projectionOf(query: string): WorldProjection | undefined {
   if (/정거원통/.test(query)) return "equirectangular";
   if (/정각원뿔/.test(query)) return "conic";
 }
-function order(cities: City[], hits: ReturnType<typeof cityMentions>, text: string) {
+export function orderedCities(cities: City[], hits: ReturnType<typeof cityMentions>, text: string) {
   if (cities.length < 3 || cities.length !== hits.length) return cities;
   const destination = hits.findIndex((h) => /^\s*까지/.test(text.slice(h.end)));
   if (destination <= 0 || destination === hits.length - 1 || !/경유|거치|거친|거쳐/.test(text)) return cities;
@@ -151,7 +160,7 @@ export function worldContext(
     }
   }
   const pinsWanted = route || /경유|항로|경로|도시|연결|지점|기호|표시|좌표|찍어/.test(query);
-  const cities = order(intent.cities, hits, text);
+  const cities = orderedCities(intent.cities, hits, text);
   const unique =
     cities.length <= 14 &&
     cities.length === hits.length &&

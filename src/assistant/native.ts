@@ -232,7 +232,7 @@ const templateTerms: [keyof typeof presets, RegExp][] = [
   ["pulleyExperiment", /도르래실험/],
   ["coordinateGrid", /경위도좌표망|좌표망|위경도격자|경위도격자/],
   ["worldMap", /세계지도|세계전도|한반도/],
-  ["koreaMap", /한국지도|우리나라지도|한반도지도|남한지도|행정구역|시군구|시군지도|(?:수도|충청|영남|호남|강원)권지도/],
+  ["koreaMap", /경부고속|영동고속|고속국도|한국지도|우리나라지도|한반도지도|남한지도|행정구역|시군구|시군지도|(?:수도|충청|영남|호남|강원)권지도/],
 ];
 export function relatedPresets(task: string) {
   const query = task

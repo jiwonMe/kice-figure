@@ -1,3 +1,4 @@
+import type {RouteStroke} from "../graphics/route-stroke.js";
 import type {CardStyle} from "../diagrams/card-types.js";
 import type {MapClasses, MapRegion} from "./map-regions.js";
 
@@ -44,12 +45,21 @@ export interface BorderScope {
   mode: (typeof borderModes)[number];
   ids: string[];
 }
-export interface MapRoute extends MapLineStyle {
+export const maxWaypoints = 500;
+export type RouteWaypoint = {
+  lon: number;
+  lat: number;
+  /** Hold a corner even on a smooth route. */
+  corner?: boolean;
+};
+export interface MapRoute extends MapLineStyle, RouteStroke {
+  /** A route's own vertices in degrees. The endpoints remain pins. */
+  via?: RouteWaypoint[];
   from: number;
   to: number;
   /** Geodesic by default. Straight and quadratic curves are drawn on the projected sheet. */
   mode?: "greatCircle" | "straight" | "curve";
-  /** Signed displacement of the curve midpoint normal to the chord, in paper units. */
+  /** Signed displacement normal to the chord, for curves with no via points. */
   bend?: number;
   arrow?: "start" | "end" | "both";
   headSize?: number;
@@ -127,6 +137,8 @@ export interface PinReadout {
   strokeWidth?: number;
 }
 export interface MapPin {
+  /** Created for a route. Clean up only when unmarked and no route still uses it. */
+  routeAnchor?: boolean;
   windRose?: import("./wind/model.js").WindRose;
   pie?: import("./pin-pie.js").PinPie;
   readout?: PinReadout;

@@ -15,6 +15,7 @@ import {moveDock} from "../diagrams/card-dock.js";
 import {mapCardLayout} from "./coordinate-label.js";
 import {rowsOf, fontOf} from "./map-edit.js";
 import {changeLabels, nudgeLabels, pinIndex, type MapBox} from "./map-labels.js";
+import {moveSites} from "./routes/edit.js";
 import {routeGrip} from "./map-routes.js";
 import {pinProjector} from "./pin-coordinates.js";
 import {koreaLayout} from "./korea-map.js";
@@ -35,6 +36,7 @@ export type MapPart =
   | "cardWidth"
   | "cardBadge"
   | "bend"
+  | "waypoint"
   | "point"
   | "rx"
   | "ry"
@@ -47,7 +49,7 @@ export type MapPart =
   | "pinLegend"
   | "pinRadius"
   | "background";
-export type MapTarget = {part: MapPart; id: string; tip?: number; shape?: string; detail?: number};
+export type MapTarget = {part: MapPart; id: string; tip?: number; sites?: number[]; shape?: string; detail?: number};
 export function marquee(a: MapPoint, b: MapPoint): MapBox {
   return {x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y)};
 }
@@ -208,6 +210,10 @@ export function dragMap(
     return m;
   }
   if (!m.pins) return m;
+  if (part === "waypoint" && hit.tip != null) {
+    const points = hit.sites?.includes(hit.tip) ? hit.sites : [hit.tip];
+    return moveSites(m, {route: Number(id), points}, {x: dx, y: dy}, shift);
+  }
   if (part === "bend" && m.routes) {
     const index = Number(id),
       route = m.routes[index];

@@ -1,3 +1,5 @@
+import {drawTrack, trackWidth} from "../graphics/route-stroke.js";
+import {curveRuler} from "../graphics/curve-ruler.js";
 import {documentShape} from "./document-shape.js";
 import {inkPattern} from "../graphics/diagram-pattern.js";
 import {rippleGeometry} from "../drawing/ripple.js";
@@ -19,9 +21,13 @@ export function symbolLegend(m: SymbolLegendMark) {
   if (title && m.title) p.text(title.x, title.y, m.title, {fontSize: fs}, m, "title");
   for (const {entry: e, x, y, lines, symbol, symbolHeight, size, mathSize, prefixWidth} of rows) {
     const r = symbol / 2,
-      sw = e.strokeWidth ?? m.strokeWidth ?? (e.symbol === "cross" ? r * 0.25 : 1.1);
+      sw = e.strokeWidth ?? m.strokeWidth ?? (e.symbol === "cross" ? r * 0.25 : e.track ? trackWidth(e) : 1.1);
     const at = (u: number, v: number) => ({x: x + u * r, y: y + v * r});
     const path = (d: string) => p.path(d, sw, e.fill, e.stroke ?? "black", undefined, e.dash);
+    const track = (a: ReturnType<typeof at>, b: ReturnType<typeof at>) => {
+      const line = curveRuler([a, b]);
+      drawTrack(p, line.d, [line], e, sw, e.stroke ?? "black", e.dash);
+    };
     switch (e.symbol) {
       case "letters":
         p.text(x, y, e.letters ?? "A∼F", {fontSize: mathSize, fill: e.stroke}, e, "letters");
@@ -101,11 +107,24 @@ export function symbolLegend(m: SymbolLegendMark) {
         path(rippleGeometry(at(-1, 0), at(1, 0), 0, 0, {cycles: 3, amplitude: r * 0.128}).path);
         break;
       case "line":
-        path(polyline(at(-1, 0), at(1, 0)));
+        if (e.track) track(at(-1, 0), at(1, 0));
+        else path(polyline(at(-1, 0), at(1, 0)));
         break;
-      case "arrow":
-        p.arrow(at(-1, 0), at(1, 0), sw, e.headSize ?? r * 0.76, e.headWidth ?? r * 0.55, false, e.stroke, e.dash);
+      case "arrow": {
+        const dir = e.arrow === "start" ? -1 : 1;
+        p.arrow(
+          at(-dir, 0),
+          at(dir, 0),
+          sw,
+          e.headSize ?? r * 0.76,
+          e.headWidth ?? r * 0.55,
+          e.arrow === "both",
+          e.stroke,
+          e.dash,
+          e.track ? track : undefined,
+        );
         break;
+      }
       case "clockwise":
       case "counterclockwise": {
         const sign = e.symbol === "clockwise" ? -1 : 1;

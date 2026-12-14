@@ -229,9 +229,9 @@ export function frameCountries(m: WorldMapMark, ids: string[]): WorldMapMark {
  * A selected island that was inset is shown in its geographic location. */
 export function frameKoreaPins(m: KoreaMapMark, indices: number[]) {
   const views = koreaLayout(m).insetViews;
-  const places = indices.flatMap((i) => {
-    const p = m.pins?.[i];
-    if (!p) return [];
+  const pins = indices.flatMap((i) => m.pins?.[i] ?? []);
+  const via = (m.routes ?? []).flatMap((r) => indices.includes(r.from) && indices.includes(r.to) ? (r.via ?? []) : []);
+  const places = [...pins, ...via].flatMap((p) => {
     const coords = koreaMetres(p.lon, p.lat);
     return Number.isFinite(coords[0] + coords[1]) ? [coords] : [];
   });
@@ -263,8 +263,7 @@ export function frameKoreaPins(m: KoreaMapMark, indices: number[]) {
 export function framePins(m: WorldMapMark, indices?: number[]) {
   const points = (m.pins ?? []).flatMap((p, i) => (!indices || indices.includes(i) ? [[p.lon, p.lat]] : []));
   if (!points.length) return m;
-  if (coordinateGrid(m)) return fitCoordinates(m, points);
-  const lines = (m.routes ?? []).flatMap(({from, to}) => {
+  const lines = (m.routes ?? []).flatMap(({from, to, via}) => {
     const a = m.pins?.[from],
       b = m.pins?.[to];
     return !a || !b || (indices && (!indices.includes(from) || !indices.includes(to)))
@@ -272,10 +271,12 @@ export function framePins(m: WorldMapMark, indices?: number[]) {
       : [
           [
             [a.lon, a.lat],
+            ...(via ?? []).map(({lon, lat}) => [lon, lat]),
             [b.lon, b.lat],
           ],
         ];
   });
+  if (coordinateGrid(m)) return fitCoordinates(m, [...points, ...lines.flat()]);
   const bounds = geoBounds({
     type: "GeometryCollection",
     geometries: [

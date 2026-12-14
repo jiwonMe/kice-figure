@@ -1,3 +1,4 @@
+import {trackWidth} from "../graphics/route-stroke.js";
 import {scalePinUnits} from "./pin-scale.js";
 import {scaleWind} from "./wind/model.js";
 import {scalePies} from "./pin-pie.js";
@@ -149,7 +150,8 @@ export function scaleMap<T extends MapObject>(source: T, factor: number): T {
     }
   }
   for (const line of m.routes ?? []) {
-    line.strokeWidth = px(line.strokeWidth ?? 1.5);
+    line.strokeWidth = px(trackWidth(line));
+    if (line.tieSpacing != null) line.tieSpacing = px(line.tieSpacing);
     if (line.dash) line.dash = line.dash.map(px);
     if (line.bend != null) line.bend = px(line.bend);
     if (line.headSize != null || line.arrow) line.headSize = px(line.headSize ?? 8);

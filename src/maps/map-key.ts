@@ -1,3 +1,4 @@
+import {trackWidth} from "../graphics/route-stroke.js";
 import {coordinateGrid} from "./coordinate-grid.js";
 import {pinCircle, pinScaleEntries} from "./pin-scale.js";
 import {keyLayout} from "../diagrams/key-geometry.js";
@@ -117,7 +118,9 @@ function samples(m: MapObject, unit: number) {
         {
           symbol: row.arrow ? "arrow" : "line",
           size: 24 * unit,
-          strokeWidth: row.strokeWidth ?? 1.5,
+          strokeWidth: trackWidth(row),
+          ...(row.arrow && {arrow: row.arrow, headSize: row.headSize ?? 8, headWidth: 0.68 * (row.headSize ?? 8)}),
+          ...(row.track && {track: row.track, innerRatio: row.innerRatio, tieSpacing: row.tieSpacing}),
           stroke: row.stroke ?? ink,
           ...(row.dash && {dash: [...row.dash]}),
         },

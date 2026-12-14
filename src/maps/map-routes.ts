@@ -1,4 +1,7 @@
-import {geoInterpolate, geoPath, type GeoProjection} from "d3-geo";
+import {geoInterpolate, type GeoProjection} from "d3-geo";
+import {DiagramPainter} from "../graphics/diagram.js";
+import {drawTrack, trackWidth} from "../graphics/route-stroke.js";
+import {routePath} from "./routes/path.js";
 import type {Mark} from "vega";
 import type {MapObject} from "./map-places.js";
 import {koreaProjector} from "./pin-coordinates.js";
@@ -28,6 +31,7 @@ function arc(a: Point, b: Point) {
 // placed islands. Only the global atlas can split a route at its seam.
 const available = (m: MapObject, lon: number, lat: number) => m.type === "koreaMap" || onGlobe(m, lon, lat);
 export function routeGrip(m: MapObject, r: MapRoute, world?: GeoProjection) {
+  if (r.via?.length) return;
   const project = m.type === "koreaMap" ? koreaProjector(m) : (world ?? mapProjection(m));
   const start = m.pins?.[r.from],
     end = m.pins?.[r.to];
@@ -60,14 +64,6 @@ export function routeGrip(m: MapObject, r: MapRoute, world?: GeoProjection) {
     angle: (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI,
   };
 }
-function terminal(d: string, last: boolean) {
-  const sections = d.split("M").filter(Boolean);
-  const coords = (last ? sections.at(-1) : sections[0])?.split("L");
-  if (!coords || coords.length < 2) return;
-  const p = last ? coords.at(-2)! : coords[1];
-  return point(p.split(",").map(Number));
-}
-
 function arrow(end: Point, control: Point, pin: MapPin, length: number, ink: string): Mark | undefined {
   const dx = end.x - control.x,
     dy = end.y - control.y,
@@ -91,65 +87,34 @@ function arrow(end: Point, control: Point, pin: MapPin, length: number, ink: str
 }
 
 export function routeMarks(m: MapObject, world: GeoProjection | undefined, r: MapRoute): Mark[] {
-  const project = m.type === "koreaMap" ? koreaProjector(m) : (world ?? mapProjection(m));
-  const start = m.pins?.[r.from],
-    end = m.pins?.[r.to];
-  if (!start || !end || r.from === r.to) throw new TypeError(m.type + ".routes needs two distinct pin indices");
-  const a = point(project(pair(start))!),
-    b = point(project(pair(end))!);
+  const g = routePath(m, r, world);
+  if (!g) return [];
+  const {d, rulers, anchors} = g;
+  const a = anchors[0],
+    b = anchors[anchors.length - 1];
+  const start = m.pins![r.from],
+    end = m.pins![r.to];
   const ink = r.stroke ?? m.stroke ?? "#111111";
-  let d: string | null, control: Point | undefined;
-  if (m.type === "koreaMap" && (!inSheet(m, a) || !inSheet(m, b))) return [];
-  const manual = r.mode === "straight" || r.mode === "curve" || (m.type === "koreaMap" && !r.mode);
-  if (manual) {
-    if (!available(m, start.lon, start.lat) || !available(m, end.lon, end.lat)) return [];
-    const axis = arc(a, b);
-    if (!axis) return [];
-    if (r.mode === "curve") control = axis.at(2 * (r.bend ?? 0));
-    d = "M" + fmt(a) + (control ? "Q" + fmt(control) + " " : "L") + fmt(b);
-  } else {
-    if (m.type === "koreaMap") {
-      // The geographic midpoint is only meaningful on the continuous main
-      // map. Across separate insets the line is a diagram connector.
-      const path = geoInterpolate(pair(start), pair(end));
-      const points = Array.from({length: 33}, (_, i) => point(project(path(i / 32))!));
-      const limit = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y) / 5);
-      const broken = points.some(
-        (q, i) => !inSheet(m, q) || (i > 0 && Math.hypot(q.x - points[i - 1].x, q.y - points[i - 1].y) > limit),
-      );
-      d = "M" + (broken ? [a, b] : points).map(fmt).join("L");
-    } else
-      d = geoPath((world ?? mapProjection(m)).precision(0.1)).digits(2)({
-        type: "LineString",
-        coordinates: [pair(start), pair(end)],
-      });
-  }
-  if (!d) return [];
-  const marks: Mark[] = [
-    {
-      type: "path",
-      encode: {
-        update: {
-          path: val(d),
-          fill: val("transparent"),
-          stroke: val(ink),
-          strokeWidth: val(r.strokeWidth ?? 1.5),
-          ...(r.dash && {strokeDash: val(r.dash)}),
-        },
-      },
-    },
-  ];
+  const clipped = m.type === "koreaMap" && anchors.some((p) => !inSheet(m, p));
+  if (clipped && !r.via?.length) return [];
+  const width = trackWidth(r);
+  const painter = new DiagramPainter(width);
+  if (r.track) drawTrack(painter, d, rulers, r, width, ink, r.dash);
+  else painter.path(d, width, undefined, ink, r.via?.length ? "round" : undefined, r.dash);
+  const marks = painter.marks;
   if (r.arrow) {
     for (const last of [false, true]) {
       if (r.arrow !== "both" && r.arrow !== (last ? "end" : "start")) continue;
       const tip = last ? b : a,
         pin = last ? end : start;
       if (!inSheet(m, tip) || !available(m, pin.lon, pin.lat)) continue;
-      const tangent = control ?? (manual ? (last ? a : b) : terminal(d, last));
+      const tangent = g.tangent(last);
       if (!tangent) continue;
       const mark = arrow(tip, tangent, pin, r.headSize ?? 8, ink);
       if (mark) marks.push(mark);
     }
   }
+  if (clipped)
+    return [{type: "group", clip: true, encode: {update: {width: val(m.width), height: val(m.height)}}, marks}];
   return marks;
 }

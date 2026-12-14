@@ -222,6 +222,7 @@ export class DiagramPainter {
     double = false,
     color = "black",
     dash?: number[],
+    shaft?: (from: DiagramPoint, to: DiagramPoint) => void,
   ) {
     const distance = Math.hypot(b.x - a.x, b.y - a.y);
     if (!distance) throw new RangeError("An arrow needs distinct endpoints");
@@ -237,15 +238,10 @@ export class DiagramPainter {
         color,
       );
     };
-    this.line(
-      a.x + (double ? (ux * h) / 2 : 0),
-      a.y + (double ? (uy * h) / 2 : 0),
-      b.x - (ux * h) / 2,
-      b.y - (uy * h) / 2,
-      width,
-      color,
-      dash,
-    );
+    const from = {x: a.x + (double ? (ux * h) / 2 : 0), y: a.y + (double ? (uy * h) / 2 : 0)};
+    const to = {x: b.x - (ux * h) / 2, y: b.y - (uy * h) / 2};
+    if (shaft) shaft(from, to);
+    else this.line(from.x, from.y, to.x, to.y, width, color, dash);
     head(b, 1);
     if (double) head(a, -1);
   }

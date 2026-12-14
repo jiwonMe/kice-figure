@@ -308,3 +308,40 @@ test("blank geographic grids use angle intervals independently from site coordin
   assert.deepEqual(withSite.coordinateGrid, {latitude: 30, longitude: 60});
   assert(!(inserted("세계지도에 위경선과 적도 추가") as WorldMapMark).coordinateGrid);
 });
+test("domestic routes use ordered Korean cities and the native road surface, international flights retain geodesics", () => {
+  const task = "인천에서 강릉까지 원주를 거쳐 가는 고속 국도 노선만 이중선으로 그려 줘";
+  const m = inserted(task) as KoreaMapMark;
+  assert.equal(m.type, "koreaMap");
+  const r = m.routes![0];
+  assert.equal(r.mode, "curve");
+  assert.equal(r.track, "double");
+  assert.equal(r.via?.length, 1);
+  assert(Math.abs(r.via![0].lon - 127.95) < 0.1);
+  assert(m.pins![0].lon < 127 && m.pins![1].lon > 128.5);
+  assert(m.pins!.every((p) => p.symbol === "none" && !p.label));
+  assert.match(mapSearchQuery(task), /한국지리/);
+  assert.match(mapTerms([m]), /경유점/);
+  const guide = mapGuidance(
+    "첫 번째 노선에서 경유점 하나만 바꿔 줘. 범례에도 반영해 줘",
+    {...blank, marks: [m]},
+    {selected: ["0"]},
+    create,
+    true,
+  )!;
+  assert.match(guide.hint, /via/);
+  assert.match(guide.hint, /같은 핀/);
+  assert.match(guide.hint, /symbolLegend/);
+  assert.match(guide.hint, /\[0,0,1,1,"double"\]/);
+  assert(!guide.set);
+  const n = inserted("서울에서 대전을 거쳐 부산까지 철길 노선과 도시명을 그려 줘") as KoreaMapMark;
+  assert.equal(n.type, "koreaMap");
+  assert.deepEqual(
+    n.pins!.map((p) => p.label),
+    ["서울", "대전", "부산"],
+  );
+  assert(n.routes?.every((r) => r.track === "rail"));
+  assert.equal(n.regions?.length ?? 0, 0);
+  assert.equal(inserted("세계지도에서 서울에서 부산까지 가는 항로").type, "worldMap");
+  assert.equal(inserted("서울에서 나리타를 거쳐 로스앤젤레스로 가는 항로").type, "worldMap");
+  assert(!mapGuidance("격자판에서 두 점의 최단 경로를 그려 줘", blank, {}, create));
+});

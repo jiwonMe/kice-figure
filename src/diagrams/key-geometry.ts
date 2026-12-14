@@ -1,3 +1,4 @@
+import {trackWidth} from "../graphics/route-stroke.js";
 import type {SymbolLegendMark, LegendSymbol} from "./key-types.js";
 import {printLabelWidth} from "../print/typography.js";
 
@@ -67,6 +68,8 @@ export function keyLayout(m: SymbolLegendMark) {
     const textWidth = Math.max(...lines.map((l, i) => printLabelWidth(l, size) + (i === 0 ? prefixWidth : 0)));
     // A line sample's length is horizontal. Increasing it must not push
     // neighbouring legend rows apart.
+    const lineHeight =
+      (e.strokeWidth ?? m.strokeWidth ?? (e.track ? trackWidth(e) : 1.1)) * (e.track === "rail" ? 3.5 : 1);
     const symbolHeight =
       e.symbol === "letters"
         ? mathSize
@@ -79,10 +82,10 @@ export function keyLayout(m: SymbolLegendMark) {
               : e.symbol === "swatch"
                 ? (e.height ?? symbol * 0.68)
                 : e.symbol === "line"
-                  ? (e.strokeWidth ?? m.strokeWidth ?? 1.1)
-                  : e.symbol === "arrow" && e.headWidth
-                    ? e.headWidth
-                    : e.symbol === "arrow" || e.symbol === "wave"
+                  ? lineHeight
+                  : e.symbol === "arrow"
+                    ? Math.max(e.headWidth ?? symbol * 0.275, lineHeight)
+                    : e.symbol === "wave"
                       ? symbol * 0.275
                       : symbol;
     const half = Math.max(symbolHeight, size, mathSize) / 2;

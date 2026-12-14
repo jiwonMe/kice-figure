@@ -1,0 +1,124 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 493, "height": 287},
+  "description": "2025-CSAT-hangukji-Q08-F01 · 영동 고속 국도와 수도권·강원 지역 · SGIS 2025년 1월 행정 경계에 원본의 음영과 노선을 맞춘 모식도. 경유점은 도판에서 판독한 개략 위치이며 축척 막대는 지도의 실제 축척으로 계산한다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "영동 고속 국도와 수도권·강원 지역",
+      "x": 64,
+      "y": 4,
+      "width": 426,
+      "height": 280,
+      "level": "city",
+      "view": {"east": 1019006.61, "north": 1972516.35, "km": 303.8269},
+      "strokeWidth": 0.55,
+      "stroke": "#333333",
+      "fontSize": 22.45,
+      "regions": [
+        {
+          "id": "28",
+          "fill": "#b2b2b2",
+          "label": "A",
+          "dx": -35.88,
+          "dy": 34.63,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84,
+          "leaderStyle": "fork",
+          "leaderCount": 3
+        },
+        {
+          "id": "41110",
+          "fill": "#b2b2b2",
+          "label": "B",
+          "dx": -19.7,
+          "dy": 18.07,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        },
+        {
+          "id": "41500",
+          "fill": "#b2b2b2",
+          "label": "C",
+          "dx": -23.51,
+          "dy": 32.97,
+          "leader": true,
+          "haloWidth": 0,
+          "leaderWidth": 0.84
+        },
+        {"id": "51730", "fill": "#b2b2b2", "label": "D", "dx": -0.85, "dy": -3.58},
+        {"id": "51150", "fill": "#b2b2b2", "label": "E", "dx": 1.46, "dy": 1.0}
+      ],
+      "provinces": ["11", "28", "41", "51"],
+      "provinceLines": {"stroke": "#111111", "strokeWidth": 1.25, "dash": [4, 1.1, 1, 1.1]},
+      "scaleBar": {"x": 225, "y": 272.1, "km": 25, "fontSize": 17.7, "strokeWidth": 1.69},
+      "detail": 0.18,
+      "islandMinKm2": 0.4601,
+      "outline": {"stroke": "#101010", "strokeWidth": 1.04, "dash": [5, 1.2, 1, 1.2], "mainland": true},
+      "pins": [
+        {"lon": 126.473588, "lat": 37.478797, "symbol": "none", "label": "", "routeAnchor": true},
+        {"lon": 128.82541, "lat": 37.770732, "symbol": "none", "label": "", "routeAnchor": true}
+      ],
+      "routes": [
+        {
+          "from": 0,
+          "to": 1,
+          "via": [
+            {"lon": 126.49967, "lat": 37.426993},
+            {"lon": 126.561388, "lat": 37.41883},
+            {"lon": 126.645131, "lat": 37.384783},
+            {"lon": 126.746668, "lat": 37.373915},
+            {"lon": 126.833796, "lat": 37.351317},
+            {"lon": 126.93171, "lat": 37.331598},
+            {"lon": 127.004125, "lat": 37.329036},
+            {"lon": 127.087492, "lat": 37.309125},
+            {"lon": 127.196104, "lat": 37.297896},
+            {"lon": 127.272222, "lat": 37.25471},
+            {"lon": 127.369898, "lat": 37.234627},
+            {"lon": 127.431345, "lat": 37.249135},
+            {"lon": 127.50005, "lat": 37.231813},
+            {"lon": 127.57598, "lat": 37.243355},
+            {"lon": 127.651894, "lat": 37.234613},
+            {"lon": 127.735064, "lat": 37.240262},
+            {"lon": 127.782204, "lat": 37.27774},
+            {"lon": 127.836693, "lat": 37.329632},
+            {"lon": 127.902047, "lat": 37.367008},
+            {"lon": 127.94576, "lat": 37.410213},
+            {"lon": 128.029365, "lat": 37.447449},
+            {"lon": 128.098315, "lat": 37.455794},
+            {"lon": 128.145647, "lat": 37.478672},
+            {"lon": 128.181863, "lat": 37.472689},
+            {"lon": 128.262054, "lat": 37.512669},
+            {"lon": 128.349753, "lat": 37.566993},
+            {"lon": 128.404425, "lat": 37.583932},
+            {"lon": 128.474214, "lat": 37.644078},
+            {"lon": 128.547147, "lat": 37.660798},
+            {"lon": 128.616561, "lat": 37.683287},
+            {"lon": 128.671286, "lat": 37.69432},
+            {"lon": 128.772966, "lat": 37.6846},
+            {"lon": 128.80655, "lat": 37.733368}
+          ],
+          "stroke": "#484848",
+          "strokeWidth": 1.56,
+          "mode": "curve"
+        }
+      ]
+    },
+    {
+      "type": "symbolLegend",
+      "name": "노선 범례",
+      "x": 28.7,
+      "y": 23.68,
+      "fontSize": 20.04,
+      "separator": "",
+      "spacing": 16.96,
+      "indent": 18.7,
+      "frame": {"fill": "white", "paddingX": 8.7, "paddingY": 3.63, "strokeWidth": 0.82},
+      "entries": [{"id": "L1", "text": "영동 고속 국도", "symbol": "line", "size": 23.2, "stroke": "#484848", "strokeWidth": 1.56}]
+    }
+  ]
+}

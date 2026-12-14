@@ -1,3 +1,4 @@
+import {routeStroke} from "./route-stroke.js";
 import {pinScale} from "./pin-scale.js";
 import {windRose, windStyle} from "./pin-wind.js";
 import {pinPie, pieStyle} from "./pin-pie.js";
@@ -7,6 +8,7 @@ import {
   borderModes,
   divisionSchemes,
   worldProjections,
+  maxWaypoints,
   mapGlyphs,
   areaEdges,
 } from "../../../src/maps/world-types.js";
@@ -22,6 +24,7 @@ export function mapDefinitions() {
       lon: longitude,
       lat: {type: "number", minimum: -90, maximum: 90},
       label: {type: "string"},
+      routeAnchor: flag,
       windRose,
       pie: pinPie,
       value: nonnegative,
@@ -153,6 +156,15 @@ export function mapDefinitions() {
       type: "array",
       items: object(
         {
+          ...routeStroke,
+          via: {
+            type: "array",
+            maxItems: maxWaypoints,
+            items: object({lon: longitude, lat: {type: "number", minimum: -90, maximum: 90}, corner: flag}, [
+              "lon",
+              "lat",
+            ]),
+          },
           from: {type: "integer", minimum: 0},
           to: {type: "integer", minimum: 0},
           ...line,
@@ -249,11 +261,10 @@ export function mapDefinitions() {
         {stroke: nonempty, strokeWidth: positive, dash: {type: "array", items: positive, minItems: 1}},
         [],
       ),
-      scaleBar: object({x: number, y: number, km: positive, fontSize: positive, strokeWidth: positive, framed: flag, compact: flag}, [
-        "x",
-        "y",
-        "km",
-      ]),
+      scaleBar: object(
+        {x: number, y: number, km: positive, fontSize: positive, strokeWidth: positive, framed: flag, compact: flag},
+        ["x", "y", "km"],
+      ),
       landFill: nonempty,
       stroke: nonempty,
       strokeWidth: nonnegative,
@@ -264,7 +275,7 @@ export function mapDefinitions() {
     ["type", "x", "y", "width", "height", "level"],
   );
   defs.koreaMap.description =
-    "대한민국 행정구역(2025-01-01). 시도 2자리, 시군구 5자리 코드로 표시한다. pins는 경도·위도, routes는 두 지점의 순번(0부터)을 쓴다.";
+    "대한민국 행정구역(2025-01-01). 시도 2자리, 시군구 5자리 코드로 표시한다. pins는 경도·위도, routes의 from·to는 두 지점의 순번(0부터), via는 순서대로 지나는 경위도다.";
   const water = object({
     ...line,
     rank: {type: "integer", minimum: 0, maximum: 10},

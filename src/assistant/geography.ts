@@ -1,3 +1,4 @@
+import {domesticLine, roadRequest, koreanJourney, routeGuide, routeTerms} from "./road-context.js";
 import {guideRequest} from "./graticules.js";
 import {divisionCountries, divisionKey, newDivisions, schemeName} from "../maps/division-index.js";
 import type {WorldMapMark} from "../maps/world-types.js";
@@ -17,7 +18,7 @@ import {
   type Place,
 } from "../maps/map-places.js";
 import {koreaGroups, areaName} from "../maps/korea-edit.js";
-import {worldTerms, worldContext, worldIntent, coordinateRequest} from "./world-context.js";
+import {worldTerms, worldContext, worldIntent, orderedCities, coordinateRequest} from "./world-context.js";
 import {focusDivisions, greatLakes, worldViews, rowsOf, formatSequence} from "../maps/map-edit.js";
 import type {KoreaMapMark} from "../maps/korea-map.js";
 import type {EditScope, PresetFactory} from "./patch.js";
@@ -74,6 +75,7 @@ export function mapTerms(marks: FigureMark[]) {
     const places = new Map(mapPlaces(m).map((p) => [p.id, p]));
     if (m.pinScale)
       terms.add(m.pinScale.mode === "area" ? "비례원 지도 원의 넓이" : "도형표현도 구간별 원의 크기 명암 계급 원 기호");
+    if (m.routes?.length) terms.add(routeTerms(m));
     if (m.pins?.some((p) => p.readout)) terms.add("지점 수치 상자 관측값 규모");
     if (m.windStyle)
       terms.add("지점별 풍향도 풍배도 바람장미 풍향별 관측 횟수 백분율 빈도 기후 " + (m.windStyle.legend?.label ?? ""));
@@ -165,6 +167,7 @@ export function mapGuidance(
   const pie = /원그래프|도넛차트|도넛그래프|구성비|항만별|품목별비중|piechart/.test(query);
   const geographic =
     rose ||
+    domesticLine.test(query) ||
     (pie && /항만별|지점별|항구별|도시별/.test(query)) ||
     coordinateRequest.test(query) ||
     guideRequest.test(query) ||
@@ -173,7 +176,12 @@ export function mapGuidance(
     /(지도|세계전도|확대도|확대삽도|위치점도|도형표현도|비례기호도|단계구분도|국가별|행정구역|시군구|권역별|등치지역도|한반도|위경도|좌표카드|경위도|위경망|경위망|위경선|경위선|지구본|도법|koreamap|worldmap)/.test(
       query,
     );
-  if (!current.length && !geographic && !/(항로|경유|도시|거쳐|거치는|대권(?!역)|항공로|연결|→|경로|->)/.test(query))
+  if (
+    !current.length &&
+    !geographic &&
+    !roadRequest.test(query) &&
+    !/(항로|경유|도시|거쳐|거치는|대권(?!역)|항공로|연결|→|경로|노선|->)/.test(query)
+  )
     return;
   const intent = worldIntent(task);
   if (!current.length && !geographic && !intent.travel) return;
@@ -205,6 +213,8 @@ export function mapGuidance(
     (intent.international && !water.domestic && !/시군|행정구역|한국지도|시도별/.test(query)) ||
     /세계지도|세계지리|세계전도|worldmap|국가별|북한(?!강)/.test(query);
   const domestic =
+    intent.korean ||
+    domesticLine.test(query) ||
     water.domestic ||
     !!groups.length ||
     /한국지도|한국지리|우리나라|남한|시군|행정구역|koreamap/.test(query) ||
@@ -228,21 +238,26 @@ export function mapGuidance(
         : /시군|시·군|시별|군별|도시별/.test(query) || local.some((a) => a.p.id.length === 5)
           ? "city"
           : "province";
-  const scopeIds = peninsula
-    ? []
-    : groups.length
-      ? [
-          ...new Set([
-            ...groups.flatMap((g) => g.ids),
-            ...broad.map((a) => a.p.id),
-            ...local.map((a) => a.p.id.slice(0, 2)),
-          ]),
-        ].sort()
-      : broad.length === 1 &&
-          (level !== "province" || water.domestic) &&
-          local.every((x) => x.p.id.slice(0, 2) === broad[0].p.id)
-        ? [broad[0].p.id]
-        : [];
+  const journey =
+    type === "koreaMap" && intent.korean
+      ? koreanJourney(query, orderedCities(intent.cities, intent.hits, task))
+      : undefined;
+  const scopeIds =
+    peninsula || (journey && !groups.length)
+      ? []
+      : groups.length
+        ? [
+            ...new Set([
+              ...groups.flatMap((g) => g.ids),
+              ...broad.map((a) => a.p.id),
+              ...local.map((a) => a.p.id.slice(0, 2)),
+            ]),
+          ].sort()
+        : broad.length === 1 &&
+            (level !== "province" || water.domestic) &&
+            local.every((x) => x.p.id.slice(0, 2) === broad[0].p.id)
+          ? [broad[0].p.id]
+          : [];
   const active = division
     ? divisionPlaces(division)
     : existing
@@ -331,6 +346,11 @@ export function mapGuidance(
     notes.push(
       '원 기호는 지도 자체의 pinScale과 pins를 쓴다. 각 핀의 lon,lat,label은 필수다. 수치가 있으면 value(0 이상), 구간만 알려지면 band(1부터 순서대로) 중 하나만 넣는다. 수치를 지어내지 않는다. 넓이 비례는 pinScale:{"mode":"area","referenceValue":400,"referenceRadius":12,"legend":{"title":"인구","unit":"(만 명)"}}. 구간별 크기와 명암은 pinScale:{"mode":"bands","bands":[{"min":0,"radius":3,"fill":"#fff"},{"min":200,"radius":7,"fill":"#999"}],"legend":{}}. min은 오름차순, 시작값 포함. band는 bands 모드에서만 허용한다. 범례는 자동이다.',
     );
+  notes.push(...routeGuide(query, existing, current[0]?.path));
+  if (journey)
+    notes.push(
+      "도시 중심의 좌표를 연결한 개략 노선이다. 실제 역 위치나 선로 위치로 해석하지 않는다. " + JSON.stringify(journey),
+    );
   if (selected?.windStyle || rose)
     notes.push(
       '풍향별 빈도에는 koreaMap 또는 worldMap을 쓴다. 지도에 "windStyle":{"radius":36,"step":10,"rings":2,"legend":{"x":18,"y":16}}를 한 번 지정한다. pins의 해당 지점에 {"lon":128.08,"lat":35.31,"symbol":"none","label":"","windRose":{"values":[6,4,5,9,20,15,4,7]}}처럼 넣는다. values는 북쪽부터 시계 방향으로 8개 또는 16개의 백분율이다. 무풍을 임의 배분하거나 합계를 100으로 정규화하지 않는다. 없는 관측값을 지어내지 않는다. 다른 기호·지점·경계는 유지한다.',
@@ -383,6 +403,7 @@ export function mapGuidance(
   const set: Record<string, unknown> = {};
   if (type === "koreaMap") {
     set.level = level;
+    if (journey) Object.assign(set, journey);
     if (peninsula) {
       set.peninsula = {
         border: /분계선.{0,6}(숨|없이|제외)/.test(query)
@@ -437,12 +458,12 @@ export function mapGuidance(
     set.include = unique.map(({p}) => p.id);
   }
   const sequence = /\(가\)|가나다/.test(query) ? "korean" : /㉠/.test(task) ? "jamo" : "latin";
-  if (unique.length && unique.length <= 24)
+  if (unique.length && unique.length <= 24 && (!journey || /음영|채색|색칠|칠해|회색|강조/.test(query)))
     (division ? (set.divisions as Record<string, unknown>) : set)[division ? "regions" : field] = unique.map(
       ({p}, i) => ({
         id: p.id,
         ...(/음영|채색|색칠|칠해|회색|강조/.test(query) ? {fill: "#b3b3b3"} : {}),
-        ...(/기호|라벨|표시|지명|국가명|\(가\)|a[,·]?b/.test(query)
+        ...(!journey && /기호|라벨|표시|지명|국가명|\(가\)|a[,·]?b/.test(query)
           ? {label: /지명|국가명/.test(query) ? p.name : formatSequence(sequence, i)}
           : {}),
       }),

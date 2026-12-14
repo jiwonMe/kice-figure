@@ -1,3 +1,4 @@
+import {trackWidth} from "../graphics/route-stroke.js";
 import {scaleMap} from "../maps/map-size.js";
 import type {MapObject} from "../maps/map-places.js";
 import {markPath, node, parent, type Change, type RecordNode} from "./figure-path.js";
@@ -22,7 +23,7 @@ const units: Record<string, [number, number | undefined, Set<string>]> = {
   sectionSolid: [22, 1.4, lengths("xScale yScale zScale")],
   probabilityKit: [18, 1.15, lengths("size gapX gapY skew depthX depthY offsetX offsetY labelX labelY labelSize indexSize arrowLength arrowGap captionGap tokenStroke shadow")],
   examCard: [18, 1, lengths("paddingX paddingRight paddingY badgeRadius badgeX badgeY blankWidth tailWidth")],
-  symbolLegend: [21, undefined, lengths("size spacing indent separatorAt paddingX paddingY")],
+  symbolLegend: [21, undefined, lengths("size spacing tieSpacing indent separatorAt paddingX paddingY")],
   bitmapPlate: [18, 1.2, lengths("size offset halo")],
   drawingGuide: [18, 1.1, lengths(guides)],
   contourDrawing: [23, 1.1, lengths("spacing size phase length dashOffset")],
@@ -137,6 +138,8 @@ function scaleNative(m: RecordNode, sx: number, sy: number, s: number) {
   if(m.type !== "probabilityKit" && m.type !== "gridMap")m.fontSize ??= font;
   if (pen != null) m.strokeWidth ??= pen;
   if (m.type === "fraction") m.padding ??= 1;
+  if (m.type === "symbolLegend" && m.strokeWidth == null)
+    for (const entry of m.entries) if (entry.track) entry.strokeWidth ??= trackWidth(entry);
   if (m.type === "signalPlot") {
     for (const a of [m.xAxis, m.yAxis, ...(m.aux ?? [])]) {
       a.strokeWidth ??= 1.08;

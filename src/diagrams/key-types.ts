@@ -1,3 +1,4 @@
+import type {RouteStroke} from "../graphics/route-stroke.js";
 import type {InkPattern} from "../drawing/pattern-motifs.js";
 import type {DiagramAnnotation, DiagramPoint} from "../graphics/diagram-types.js";
 export type LegendSymbol =
@@ -21,7 +22,7 @@ export type LegendSymbol =
   | "out"
   | "clockwise"
   | "counterclockwise";
-export interface SymbolEntry {
+export interface SymbolEntry extends RouteStroke {
   id: string;
   symbol: LegendSymbol;
   text: string;
@@ -31,6 +32,7 @@ export interface SymbolEntry {
   lastBadge?: string;
   size?: number;
   height?: number;
+  arrow?: "start" | "end" | "both";
   headSize?: number;
   headWidth?: number;
   pattern?: InkPattern;
