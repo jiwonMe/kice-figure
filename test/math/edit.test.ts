@@ -22,6 +22,10 @@ const a = {x: -1.1, y: 2.2},
   v = {x: -1.1, y: -1.8};
 const cfg: Partial<Record<Tool, Hit[]>> = {
   point: [a],
+  externalDivision: [
+    {x: -1, y: 0},
+    {x: 1, y: 0},
+  ],
   pointOn: [{...a, id: "BC", t: 0.4}],
   intersect: [
     {...a, id: "AH", t: 0.4},
@@ -116,6 +120,7 @@ test("point label edits preserve IDs and mm-based automatic arrangement moves on
   const m = mark(updateLabel(dsl, "A", "K"));
   const before = renderMathSync(m);
   assert(before.scene.warnings.length > 0);
+  assert.equal(arrangeLabels(m, before, ["absent"]).dsl, m.dsl);
   const after = arrangeLabels(m, before);
   assert.equal(after.result.scene.warnings.length, 0);
   assert.equal(displayLabel("$\\mathrm{K}$"), "K");

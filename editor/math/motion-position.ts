@@ -29,6 +29,7 @@ function pathSamples(ins: MathInspection, z: number) {
   return points
 }
 
+type Panel = 'values' | 'construct' | 'compact'
 type View = {
   w: number
   h: number
@@ -41,7 +42,14 @@ type View = {
 
 /** The board can be panned independently of its clipped viewport.
  * Measure the unscaled controls, not the figure's print coordinates. */
-export function useMotionPosition(p: Vec | undefined, source: Source, output: Output, z: number, span: number) {
+export function useMotionPosition(
+  p: Vec | undefined,
+  source: Source,
+  output: Output,
+  z: number,
+  span: number,
+  panel: Panel = 'values',
+) {
   const bar = useRef<HTMLDivElement>(null)
   const [view, setView] = useState<View>()
   useLayoutEffect(() => {
@@ -87,8 +95,8 @@ export function useMotionPosition(p: Vec | undefined, source: Source, output: Ou
   const x = p?.x,
     y = p?.y
   const placement = useMemo(
-    () => (x == null || y == null ? undefined : motionPosition({ x, y }, source, output, z, span, view)),
-    [x, y, source, output, z, span, view],
+    () => (x == null || y == null ? undefined : motionPosition({ x, y }, source, output, z, span, view, panel)),
+    [x, y, source, output, z, span, view, panel],
   )
   return { bar, placement }
 }
@@ -96,7 +104,15 @@ export function useMotionPosition(p: Vec | undefined, source: Source, output: Ou
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v))
 
 // Score the surrounding spaces in screen pixels, independent of print scale.
-function motionPosition(p: Vec, source: Source, output: Output, z: number, preferredSpan: number, view?: View) {
+function motionPosition(
+  p: Vec,
+  source: Source,
+  output: Output,
+  z: number,
+  preferredSpan: number,
+  view: View | undefined,
+  panel: Panel,
+) {
   const span = view?.w || preferredSpan
   const ins = output.inspection
   const width = output.scene.width * z,
@@ -183,22 +199,53 @@ function motionPosition(p: Vec, source: Source, output: Output, z: number, prefe
       return { left, top, cost: score + border * 15 + index * 3 + Math.abs(dy) * 0.4 }
     })
     .sort((a, b) => a.cost - b.cost)[0]
-  // The editor opens from the 28-pixel button at the far end of the
-  // toolbar. Prefer a clear area even if part of the panel sits outside
-  // the sheet. Radix still constrains the panel to the actual viewport.
+  // Estimate the fully expanded panel, including a ratio entry. Prefer
+  // the side with room to see both the original and the proposed geometry.
   const preferred = best.top + h / 2 < y ? 'top' : 'bottom'
-  const options = (['top', 'bottom'] as const).flatMap((side) =>
-    (['center', 'start', 'end'] as const).map((align, i) => {
-      const right = best.left + span
-      const left = right - [143, 28, 258][i]
-      const top = best.top + (side === 'top' ? -159 : h + 7)
-      const border = Math.max(0, -left, left + 258 - width, -top, top + 152 - height)
-      const near = left < x + 19 && left + 258 > x - 19 && top < y + 19 && top + 152 > y - 19
-      const cost =
-        overlap(left, top, 258, 152) + border * 2 + (near ? 1e6 : 0) + (side === preferred ? 0 : 100) + i * 16
-      return { side, align, cost }
-    }),
-  )
-  const { side, align } = options.sort((a, b) => a.cost - b.cost)[0]
-  return { ...best, side, align }
+  const main = panel === 'construct'
+  const accessory = h > 30 ? 36 : 28
+  const buttonWidth = main ? span - accessory : accessory
+  const trigger = best.left + (main ? 0 : span - accessory)
+  const pw = panel === 'values' ? 258 : 268
+  const narrow = view && view.right - view.left < 500
+  const ph = panel === 'values' ? (h > 30 ? 259 : 210) : narrow ? 352 : h > 30 ? 426 : 372
+  const options = (['top', 'bottom', 'left', 'right'] as const).flatMap((side) => {
+    const vertical = side === 'top' || side === 'bottom'
+    // Popper can slide on the cross axis. There is no usable horizontal
+    // side when even the larger gap cannot fit the panel.
+    if (!vertical && view && (side === 'left' ? best.left - view.left : view.right - best.left - span) < pw + 7)
+      return []
+    const padding = vertical ? 0 : side === 'left' ? trigger - best.left : best.left + span - trigger - buttonWidth
+    return (['center', 'start', 'end'] as const).flatMap((align, i) =>
+      [7, 43, 79, 115, 151].map((gap) => {
+        const lx = vertical
+          ? trigger + [(buttonWidth - pw) / 2, 0, buttonWidth - pw][i]
+          : side === 'left'
+            ? best.left - pw - gap
+            : best.left + span + gap
+        const ty = vertical
+          ? best.top + (side === 'top' ? -ph - gap : h + gap)
+          : best.top + [(h - ph) / 2, 0, h - ph][i]
+        const left = view && vertical ? clamp(lx, view.left, view.right - pw) : lx
+        const top = view && !vertical ? clamp(ty, view.top, view.bottom - ph) : ty
+        const over = view
+          ? Math.max(0, view.left - left, left + pw - view.right, view.top - top, top + ph - view.bottom)
+          : 0
+        const overlaps = (q: Sample) => left < q.x + q.w && left + pw > q.x && top < q.y + q.h && top + ph > q.y
+        const near = overlaps({ x: x - 20, y: y - 20, w: 40, h: 40 })
+        const cost =
+          overlap(left, top, pw, ph) +
+          over * 5000 +
+          gap * 45 +
+          (near ? 1e6 : 0) +
+          points.filter(overlaps).length * 45000 +
+          (view?.avoid.filter(overlaps).length ?? 0) * 900 +
+          (side === preferred ? 0 : 100) +
+          i * 16
+        return { side, align, cost, offset: gap + padding }
+      }),
+    )
+  })
+  const { side, align, offset } = options.sort((a, b) => a.cost - b.cost)[0]
+  return { ...best, side, align, offset }
 }

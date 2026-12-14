@@ -186,3 +186,15 @@
   .mc-position-panel label, .mc-position-panel button { height: 36px; }
   .mc-parameter-grip { height: 100%; }
 }
+.mc-position-panel header {
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+.mc-position-panel header button.mc-move-panel {
+  width: 15px;
+  color: #b5b5b5;
+  cursor: grab;
+  margin: 0 0 0 -5px;
+}
+.mc-position-panel header button.mc-move-panel:active { cursor: grabbing; }

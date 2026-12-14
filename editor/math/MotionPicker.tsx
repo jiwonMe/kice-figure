@@ -278,6 +278,7 @@ export function MotionPicker({
           set={position}
           side={placement.side}
           align={placement.align}
+          offset={placement.offset}
           preview={preview}
           apply={apply}
         />

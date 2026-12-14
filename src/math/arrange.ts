@@ -4,7 +4,7 @@ import type {MathDiagramMark} from "./types.js";
 
 /** Work against the measured formula bounds at the selected print width.
  * Leave the mathematical construction, ink and label size unchanged. */
-export function arrangeLabels(m: MathDiagramMark, initial: MathResult) {
+export function arrangeLabels(m: MathDiagramMark, initial: MathResult, only?: string[]) {
   let current = m.dsl,
     best = initial;
   const pending = new Set(
@@ -15,6 +15,7 @@ export function arrangeLabels(m: MathDiagramMark, initial: MathResult) {
     const s = readSource(current);
     const note = s.byId.get(id);
     if (!note || note.kind !== "Annotation" || !note.fields.label) continue;
+    if (only && !only.includes(note.positional[0])) continue;
     const pos = unquote(note.fields.labelPosition);
     const n = Math.max(
       0,

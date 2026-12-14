@@ -89,12 +89,12 @@ export function peekMath(m: MathDiagramMark) {
 export function loadMath(
   m: MathDiagramMark,
   refresh = false,
-  arrange = false,
+  arrange: Request['arrange'] = false,
   edit?: MotionRequest | Request['nearby'],
 ) {
   const nearby = edit && 'proposed' in edit ? edit : undefined
   const motion = edit && 'delta' in edit ? edit : undefined
-  const key = (edit ? JSON.stringify(edit) : arrange ? 'fit:' : '') + signature(m)
+  const key = (edit ? JSON.stringify(edit) : arrange ? 'fit:' + JSON.stringify(arrange) + ':' : '') + signature(m)
   const loaded = cache.get(key)
   if (loaded && !refresh) {
     cache.delete(key)

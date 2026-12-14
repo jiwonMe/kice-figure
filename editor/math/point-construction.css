@@ -1,0 +1,127 @@
+.mc-position-panel.mc-construct-panel {
+  width: min(268px, calc(100vw - 20px));
+  padding: 10px 11px;
+}
+.mc-point-order,
+.mc-point-order > div {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.mc-point-order > div {
+  flex: 1;
+  overflow: auto hidden;
+  scrollbar-width: thin;
+}
+.mc-point-order button {
+  flex: none;
+  min-width: 34px;
+  padding-inline: 8px;
+  background: #3b3b3b;
+}
+.mc-point-order small {
+  color: #aaa;
+  font-size: 10px;
+}
+.mc-point-order button:hover {
+  background: #505050;
+}
+.mc-point-order > button {
+  background: transparent;
+  min-width: 26px;
+  padding-inline: 6px;
+}
+.mc-construct-tools {
+  margin: 8px 0 5px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.mc-construct-tools button {
+  color: #e0e0e0;
+  font-weight: 450;
+  gap: 9px;
+  justify-content: flex-start;
+  padding-inline: 8px;
+}
+.mc-construct-tools svg {
+  width: 16px;
+  height: 16px;
+}
+.mc-construct-tools button[aria-pressed='true'] {
+  background: #0d99ff38;
+  color: #aadfff;
+}
+.mc-construct-tools button:only-child {
+  grid-column: 1/-1;
+}
+.mc-construct-roles {
+  padding-block: 8px;
+  color: #d0b9ff;
+  border-top: 1px solid #ffffff14;
+  overflow-wrap: anywhere;
+}
+.mc-construct-panel input {
+  text-align: right;
+}
+.mc-construct-panel .mc-rotation-entry {
+  white-space: nowrap;
+}
+.mc-construct-panel .mc-position-info {
+  max-height: 50px;
+  overflow: auto;
+  margin: 3px 0 8px;
+}
+.mc-construct-panel button.mc-name-option {
+  margin-right: auto;
+  padding: 0 5px 0 0;
+  font-size: 11px;
+}
+.mc-construct-panel .mc-name-option span {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #ffffff66;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+}
+.mc-construct-panel .mc-name-option[aria-pressed='true'] span {
+  background: #0d99ff;
+  border-color: transparent;
+}
+.mc-construct-panel .mc-name-option svg {
+  width: 12px;
+  height: 12px;
+}
+.mc-motion-bar [data-slot='point-construct'].mc-motion {
+  flex: 1;
+  min-width: 0;
+}
+.mc-construction-display {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: auto;
+}
+.mc-construct-panel .mc-construction-display button {
+  white-space: nowrap;
+  gap: 5px;
+}
+@media (max-width: 510px) {
+  .mc-construct-tools {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .mc-construct-tools button {
+    font-size: 11px;
+    gap: 4px;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+  .mc-construct-tools svg {
+    width: 14px;
+    height: 14px;
+  }
+  .mc-construct-panel {
+    overscroll-behavior: contain;
+  }
+}

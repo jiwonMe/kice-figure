@@ -1,9 +1,10 @@
 import { useState, useRef, useLayoutEffect, useEffect, type KeyboardEvent } from 'react'
-import { construct, ready, type Hit, type Tool, canPick } from '../../src/math/construction'
+import { construct, ready, type Hit, type Tool } from '../../src/math/construction'
 import { removeRows, translate } from '../../src/math/edit'
 import { liveIds } from '../../src/math/manipulate'
-import { coordinates, length } from '../../src/math/coordinates'
-import { pointKinds, pathKinds } from '../../src/math/source'
+import { hitsFromSelection } from '../../src/math/selection'
+import { length } from '../../src/math/coordinates'
+import { pointKinds } from '../../src/math/source'
 import { shortcuts } from './MathTools'
 import type { MathMenu } from './MathPaper'
 import type { MathDraft } from './useMathDraft'
@@ -176,20 +177,7 @@ export function useStudio(d: MathDraft, session: Session, close: () => void) {
     else step(all)
   }
   function fromSelection(t: Tool) {
-    const ins = d.result?.inspection
-    if (!ins?.frame || !d.result) return []
-    const c = coordinates(ins.frame, d.result.scene)
-    const prior: Hit[] = []
-    for (const id of ids) {
-      if (!canPick(d.source, t, prior, id)) return []
-      const p = ins.points[id]
-      prior.push({
-        ...(p ? c.world(p) : { x: 0, y: 0 }),
-        id,
-        ...(!p && pathKinds.has(d.source.byId.get(id)?.kind ?? '') ? { t: 0.5 } : {}),
-      })
-    }
-    return ready(t, prior, d.source) ? prior : []
+    return d.result ? hitsFromSelection(d.source, d.result, ids, t) : []
   }
   function escape() {
     if (question) return ask(undefined)

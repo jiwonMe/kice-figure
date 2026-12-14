@@ -21,6 +21,7 @@ export const tools = {
   pointOn: "경로 위의 점",
   midpoint: "중점",
   division: "내분점",
+  externalDivision: "외분점",
   intersect: "교점",
   foot: "수선의 발",
   centroid: "무게중심",
@@ -121,6 +122,8 @@ export function instruction(tool: Tool, n: number) {
       "기준 선을 클릭하거나 두 점 중 첫 점 선택",
       "기준 선의 두 번째 점 선택",
     ][n];
+  if (tool === "division" || tool === "externalDivision")
+    return n ? "두 번째 점 선택 · 처음 비율은 2 ∶ 1" : "비율의 기준이 될 첫 번째 점 선택";
   if (tool === "rotate") return n ? "회전 중심 선택" : "회전할 점 선택";
   return n + 1 + "번째 점을 놓거나 기존 점 선택 · Shift로 방향 고정";
 }
@@ -145,7 +148,16 @@ export function pointName(used: Set<string>, preferred?: string) {
   while (used.has("P" + i)) i++;
   return "P" + i;
 }
-type Options = {label?: boolean; index?: number; angle?: number; text?: string; ratio?: [number, number]; t?: number};
+type Options = {
+  label?: boolean;
+  reuse?: boolean;
+  marker?: boolean;
+  index?: number;
+  angle?: number;
+  text?: string;
+  ratio?: [number, number];
+  t?: number;
+};
 export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options = {}): Edit {
   const source = readSource(dsl);
   if (tool === "point" && hits[0]?.id && pathKinds.has(source.byId.get(hits[0].id)?.kind ?? "")) tool = "pointOn";
@@ -178,8 +190,12 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
     const id = add(pointName(ids, letter), kind, args, fields);
     const position = direction ?? "top";
     const alone = tool === "point" || tool === "pointOn";
+    const independent =
+      ["MidPoint", "Division", "ReflectPoint", "Centroid", "Orthocenter"].includes(kind) ||
+      (kind === "RotatePoint" && tool === "rotate");
+    const marker = alone || (kind !== "FreePoint" && (options.marker ?? independent));
     annotate(id, {
-      pointSize: alone ? 2 : 0,
+      pointSize: marker ? 2 : 0,
       ...(show &&
         options.label !== false && {label: quote(pointLabel(id)), labelPosition: quote(position), labelDistance: 12}),
     });
@@ -187,11 +203,22 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
   }
   function connect(a: string, b: string, kind = "Segment", dashed = false) {
     if (a === b) throw Error("서로 다른 두 점을 선택하세요.");
+    if (options.reuse) {
+      const match = source.rows.find((q) => {
+        if (q.kind !== kind) return false;
+        const note = source.notes.get(q.id)?.fields;
+        if (note?.visible === "false" || note?.isGuide === "true" || !!note?.lineDash !== dashed) return false;
+        const [u, v] = q.positional[0]?.split(/\s*->\s*/u) ?? [];
+        return (a === u && b === v) || ((kind === "Segment" || kind === "Line") && a === v && b === u);
+      });
+      if (match) return match.id;
+    }
     const id = add(a + b, kind, [a + " -> " + b]);
     if (dashed) annotate(id, {lineDash: "[4,3]"});
     return id;
   }
   function done(...selection: string[]): Edit {
+    if (!objects.length && !notes.length) return {dsl, ids: selection};
     return {dsl: appendDeclarations(dsl, objects, notes), ids: selection};
   }
   const seed = hits[0];
@@ -302,15 +329,13 @@ export function construct(dsl: string, tool: Tool, hits: Hit[], options: Options
     case "midpoint":
       return done(point("MidPoint", pts, {}, "M", "bottom"));
     case "division":
-      return done(
-        point(
-          "Division",
-          pts,
-          {m: options.ratio?.[0] ?? 2, n: options.ratio?.[1] ?? 1, kind: "internal"},
-          "M",
-          "bottom",
-        ),
-      );
+    case "externalDivision": {
+      const [m, n] = options.ratio ?? [2, 1];
+      const external = tool === "externalDivision";
+      if (![m, n].every((v) => v > 0 && Number.isFinite(v))) throw Error("비율에 양수를 입력하세요.");
+      if (external && m === n) throw Error("외분비의 두 값은 서로 달라야 합니다.");
+      return done(point("Division", pts, {m, n, kind: external ? "external" : "internal"}, "M", "bottom"));
+    }
     case "intersect":
       return done(point("Intersect", pts, {index}, "P", "top-right"));
     case "projectX":

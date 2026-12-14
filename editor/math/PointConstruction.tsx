@@ -1,0 +1,264 @@
+import { useEffect, useMemo, useState } from 'react'
+import { PointPanelHeader } from './PointPanelHeader'
+import { Popover } from 'radix-ui'
+import { ArrowRightLeft, Check, ChevronDown, DraftingCompass, X } from 'lucide-react'
+import { type Tool, tools } from '../../src/math/construction'
+import type { Edit } from '../../src/math/edit'
+import type { Source } from '../../src/math/source'
+import { buildWithPoints, pointTools, rolesOf } from '../../src/math/selection'
+import type { MathDiagramMark } from '../../src/math/types'
+import { Glyph } from './MathTools'
+import { loadMath, type Output } from './math-runtime'
+import { possiblyClipped } from './frame-recovery'
+import './point-construction.css'
+
+export type ConstructionProps = {
+  apply: (edit: Edit) => void
+  preview: (value?: Output) => void
+  mark: MathDiagramMark
+  labels?: boolean
+}
+type Props = ConstructionProps & {
+  selected: string[]
+  source: Source
+  output: Output
+  side: 'top' | 'bottom' | 'left' | 'right'
+  offset: number
+  align: 'start' | 'end' | 'center'
+  compact: boolean
+  open: boolean
+  expand: (value: boolean) => void
+}
+
+export function PointConstruction(props: Props) {
+  const { open, expand, side, compact, selected } = props
+  const name = '점 ' + selected.length + '개로 작도'
+  return (
+    <Popover.Root open={open} onOpenChange={expand}>
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          data-slot="point-construct"
+          className={compact ? 'mc-position-button' : 'mc-motion'}
+          aria-label={name}
+          title={name}
+        >
+          <DraftingCompass aria-hidden />
+          {!compact && (
+            <>
+              <span>{name}</span>
+              <ChevronDown aria-hidden />
+            </>
+          )}
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          className="mc-position-panel mc-construct-panel"
+          aria-label={name}
+          side={side}
+          sideOffset={props.offset}
+          collisionPadding={10}
+          align={props.align}
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerMove={(e) => e.stopPropagation()}
+          onDoubleClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
+          onCloseAutoFocus={(e) => e.preventDefault()}
+          onEscapeKeyDown={(e) => {
+            e.preventDefault()
+            expand(false)
+          }}
+        >
+          <ConstructionForm key={selected.join('/')} {...props} />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  )
+}
+
+type Trial = { edit: Edit; draft?: Edit; problem?: string; clipped?: boolean }
+function ConstructionForm({ selected, source, mark, output, labels, apply, preview, expand }: Props) {
+  const [ids, reorder] = useState(selected)
+  const options = pointTools(ids.length)
+  const [tool, choose] = useState<Tool>(options[0])
+  const [m, setM] = useState('2'),
+    [n, setN] = useState('1')
+  const [angle, rotate] = useState('60')
+  const [label, names] = useState(labels ?? true)
+  const [dots, toggle] = useState<boolean>()
+  const marker = dots ?? tool !== 'foot'
+  const [trial, record] = useState<Trial>()
+  const ratio = tool === 'division' || tool === 'externalDivision'
+  const addPoint = ratio || ['midpoint', 'centroid', 'foot', 'orthocenter', 'reflect', 'rotate'].includes(tool)
+  const { edit, problem } = useMemo(() => {
+    try {
+      return { edit: buildWithPoints(mark.dsl, source, output, ids, tool, { m, n, angle, label, marker }) }
+    } catch (e) {
+      return { problem: (e as Error).message }
+    }
+  }, [mark.dsl, source, output, ids, tool, m, n, angle, label, marker])
+  const same = edit?.dsl === mark.dsl
+  const trialNow = trial?.edit === edit ? trial : undefined
+  const pending = !!edit && !same && !trialNow
+  const next = same || trialNow?.clipped ? edit : trialNow?.draft
+  const error = problem || trialNow?.problem
+  useEffect(() => {
+    if (!edit || same) return
+    let disposed = false
+    const timer = setTimeout(() => {
+      // Keep existing exam labels exactly in place. Only the new point's
+      // annotation is eligible for automatic collision adjustment.
+      loadMath({ ...mark, dsl: edit.dsl }, false, addPoint && label ? edit.ids : false)
+        .then((result) => {
+          if (disposed) return
+          record({ edit, draft: { dsl: result.dsl, ids: edit.ids } })
+          preview(result)
+        })
+        .catch((err) => {
+          if (disposed) return
+          const clipped = possiblyClipped(err)
+          record({
+            edit,
+            clipped,
+            problem: clipped
+              ? '도판 여백을 늘려 작도를 확인할 수 있습니다.'
+              : '이 점들로 작도할 수 없습니다. 순서나 값을 확인하세요.',
+          })
+        })
+    }, 100)
+    return () => {
+      disposed = true
+      clearTimeout(timer)
+      preview()
+    }
+  }, [edit, mark.width, addPoint, label, preview, same])
+  const close = () => expand(false)
+  return (
+    <form
+      aria-busy={pending}
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (!next) return
+        close()
+        apply(next)
+      }}
+    >
+      <PointPanelHeader>
+        <strong>선택한 점으로 작도</strong>
+        <button type="button" title="닫기 (Esc)" aria-label="작도 취소" onClick={close}>
+          <X />
+        </button>
+      </PointPanelHeader>
+      <div className="mc-point-order">
+        <div aria-label="점 순서">
+          {ids.map((id, i) => (
+            <button
+              type="button"
+              key={id}
+              title={id + '부터 시작'}
+              aria-label={id + '부터 시작'}
+              onClick={() => reorder([...ids.slice(i), ...ids.slice(0, i)])}
+            >
+              <small>{i + 1}</small>
+              {id}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          title="순서 뒤집기"
+          aria-label="순서 뒤집기"
+          onClick={() => reorder([...ids].reverse())}
+        >
+          <ArrowRightLeft />
+        </button>
+      </div>
+      <div role="group" aria-label="작도 선택" className="mc-construct-tools">
+        {options.map((t) => (
+          <button type="button" key={t} aria-pressed={tool === t} onClick={() => choose(t)}>
+            <Glyph tool={t} />
+            {tools[t]}
+          </button>
+        ))}
+      </div>
+      <div className="mc-construct-roles">{rolesOf(tool, ids)}</div>
+      {ratio && (
+        <div className="mc-position-pair">
+          <label>
+            m
+            <input
+              aria-label="비율 m"
+              value={m}
+              onFocus={(e) => e.currentTarget.select()}
+              onChange={(e) => setM(e.currentTarget.value)}
+              maxLength={128}
+            />
+          </label>
+          <span>∶</span>
+          <label>
+            n
+            <input
+              aria-label="비율 n"
+              value={n}
+              onFocus={(e) => e.currentTarget.select()}
+              onChange={(e) => setN(e.currentTarget.value)}
+              maxLength={128}
+            />
+          </label>
+        </div>
+      )}
+      {tool === 'rotate' && (
+        <label className="mc-rotation-entry">
+          회전각
+          <input
+            aria-label="회전각"
+            value={angle}
+            onFocus={(e) => e.currentTarget.select()}
+            onChange={(e) => rotate(e.currentTarget.value)}
+            maxLength={128}
+          />
+          °
+        </label>
+      )}
+      <div className="mc-position-info" role="status" data-alert={!!error || undefined}>
+        {error ??
+          (pending
+            ? '작도 확인 중…'
+            : same
+              ? '이미 있는 작도 · ' + edit?.ids.join(' · ')
+              : '미리보기 · ' + tools[tool])}
+      </div>
+      <footer>
+        {addPoint && !same && (
+          <div className="mc-construction-display">
+            <button
+              className="mc-name-option"
+              type="button"
+              aria-label="점 표시"
+              aria-pressed={marker}
+              onClick={() => toggle(!marker)}
+            >
+              <span>{marker && <Check />}</span>점
+            </button>
+            <button
+              className="mc-name-option"
+              type="button"
+              aria-label="점 이름"
+              aria-pressed={label}
+              onClick={() => names(!label)}
+            >
+              <span>{label && <Check />}</span>이름
+            </button>
+          </div>
+        )}
+        <button type="button" onClick={close}>
+          취소
+        </button>
+        <button type="submit" className="mc-position-apply" disabled={!next}>
+          {same ? '기존 요소 선택' : trialNow?.clipped ? '여백 확인' : '만들기'}
+        </button>
+      </footer>
+    </form>
+  )
+}

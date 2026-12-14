@@ -64,7 +64,7 @@ async function check(name) {
   const context = await browser.newContext({
     viewport: {width: 1390, height: 935},
     acceptDownloads: true,
-    hasTouch: name === "mathGroupPhone",
+    hasTouch: name === "mathGroupPhone" || name === "mathBuildPhone",
   });
   const page = await context.newPage();
   const errors = [];

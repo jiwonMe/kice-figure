@@ -371,6 +371,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                     grid={grid}
                     step={snap ? spacing : 0}
                     escape={s.epoch}
+                    labels={s.labels}
                     rename={d.rename}
                     renaming={d.renaming}
                     disabled={s.changed || busy || hand}

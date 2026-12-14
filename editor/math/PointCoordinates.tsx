@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Check, LocateFixed, LockKeyhole, SlidersHorizontal, X } from 'lucide-react'
+import { PointPanelHeader } from './PointPanelHeader'
 import { Popover } from 'radix-ui'
 import { coordinates } from '../../src/math/coordinates'
 import { kindTitle } from '../../src/math/edit'
@@ -25,7 +26,8 @@ type Props = {
   canPosition: boolean
   canAdjust: boolean
   set: (value?: InputMode) => void
-  side: 'top' | 'bottom'
+  side: 'top' | 'bottom' | 'left' | 'right'
+  offset: number
   align: 'start' | 'center' | 'end'
   preview: (draft?: Output) => void
   apply: (dsl: string) => void
@@ -50,7 +52,7 @@ export function PointCoordinates(props: Props) {
           aria-label={id + ' 위치 입력'}
           side={side}
           align={props.align}
-          sideOffset={7}
+          sideOffset={props.offset}
           collisionPadding={10}
           onPointerDown={(e) => e.stopPropagation()}
           onPointerMove={(e) => e.stopPropagation()}
@@ -185,7 +187,7 @@ function CoordinateEntry({
         if (changed && result.exact) accept(result.output.dsl)
       }}
     >
-      <header>
+      <PointPanelHeader>
         <strong>
           {id} {adjusting ? '연결값 조절' : '좌표로 이동'}
         </strong>
@@ -193,7 +195,7 @@ function CoordinateEntry({
         <button type="button" title="닫기 (Esc)" aria-label="좌표 입력 닫기" onClick={() => set()}>
           <X />
         </button>
-      </header>
+      </PointPanelHeader>
       {canPosition && canAdjust && (
         <div role="group" className="mc-entry-mode" aria-label="점 조절 방법">
           <button type="button" aria-pressed={!adjusting} onClick={() => set('coordinates')}>

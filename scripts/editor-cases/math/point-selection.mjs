@@ -2,6 +2,170 @@ import assert from "node:assert/strict";
 import {handles, position, moved} from "./points.mjs";
 
 export default {
+  async mathBuildBlank({page, wait, shot, get, drag}) {
+    const studio = page.locator(".ms-dialog");
+    const h = handles(studio);
+    const paper = studio.locator(".mc-surface");
+    const btn = (name) => studio.getByRole("button", {name, exact: true}).first();
+    await page.getByRole("button", {name: "수학 작도", exact: true}).click();
+    await paper.waitFor();
+    const b = await paper.boundingBox();
+    await btn("삼각형").click();
+    for (const [x, y] of [
+      [0.41, 0.22],
+      [0.2, 0.83],
+      [0.79, 0.83],
+    ])
+      await page.mouse.click(b.x + x * b.width, b.y + y * b.height);
+    await h("C").waitFor();
+    await h("A").click();
+    await h("B").click({modifiers: ["Shift"]});
+    await h("C").click({modifiers: ["Shift"]});
+    await btn("점 3개로 작도").click();
+    const form = page.getByRole("dialog", {name: "점 3개로 작도"});
+    const choose = (name) => form.getByRole("button", {name, exact: true});
+    await form.getByText(/이미 있는 작도/).waitFor();
+    await choose("무게중심").click();
+    await form.getByText(/미리보기 · 무게중심/).waitFor();
+    const grip = choose("입력창 이동");
+    const at = await position(form);
+    await drag(grip, at[0] < 675 ? 145 : -145, at[1] < 455 ? 55 : -55);
+    await moved(form, at, at[0] < 675 ? 145 : -145, at[1] < 455 ? 55 : -55);
+    await shot("math-build-blank");
+    await grip.dblclick();
+    await moved(form, at, 0, 0);
+    await choose("점 표시").click();
+    await choose("만들기").click();
+    await h("G").waitFor();
+    await btn("작도 실행 취소").click();
+    await h("G").waitFor({state: "hidden"});
+    await btn("작도 다시 실행").click();
+    await h("G").waitFor();
+    await btn("도판에 넣기").click();
+    await studio.waitFor({state: "hidden"});
+    await wait(270);
+    const final = (await get()).dsl;
+    assert.match(final, /G: Centroid\(A, B, C\)/);
+    assert.match(final, /ann_G: Annotation\(G, visible=true, pointSize=0/);
+    assert.equal(final.match(/Segment\(/g).length, 3);
+  },
+  async mathBuildPhone({page, wait, shot}) {
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto("http://figure.test/?math=mathCentroid");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    await h("B").tap();
+    await direct.locator('[data-slot="point-motion"]').tap();
+    await page.getByRole("menuitem", {name: "여러 점 선택", exact: true}).tap();
+    await h("C").tap();
+    await direct.locator('[data-slot="pick-points"]').getByRole("button", {name: "완료"}).tap();
+    await direct.getByRole("button", {name: "점 2개로 작도", exact: true}).tap();
+    const form = page.getByRole("dialog", {name: "점 2개로 작도"});
+    await form.getByRole("button", {name: "내분점", exact: true}).tap();
+    await form.getByText(/미리보기 · 내분점/).waitFor();
+    await wait(250);
+    const b = await form.boundingBox();
+    assert(b.x >= 0 && b.y >= 0 && b.x + b.width <= 390 && b.y + b.height <= 844, JSON.stringify(b));
+    await shot("math-build-phone");
+    await form.getByRole("button", {name: "만들기", exact: true}).tap();
+    await h("D").waitFor();
+    await wait(240);
+    assert.equal(await h("D").getAttribute("aria-pressed"), "true");
+    const [a, c, d] = await Promise.all(["B", "C", "D"].map((id) => position(h(id))));
+    assert(Math.abs((d[0] - a[0]) / (c[0] - a[0]) - 2 / 3) < 0.01);
+  },
+  async mathBuildFromPair({page, get, wait, shot, drag}) {
+    await page.goto("http://figure.test/?math=mathCentroid");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const open = direct.getByRole("button", {name: "점 2개로 작도"});
+    const form = page.getByRole("dialog", {name: "점 2개로 작도"});
+    const button = (name) => form.getByRole("button", {name, exact: true});
+    const before = (await get()).dsl;
+    const m = await position(h("M")),
+      n = await position(h("N"));
+    await h("M").click();
+    await h("N").click({modifiers: ["Shift"]});
+    await open.click();
+    await button("중점").click();
+    await form.getByText(/미리보기 · 중점/).waitFor();
+    await shot("math-build-midpoint");
+    await page.keyboard.press("Escape");
+    await form.waitFor({state: "hidden"});
+    assert.equal((await get()).dsl, before);
+    await open.click();
+    await button("중점").click();
+    await button("만들기").click();
+    await form.waitFor({state: "hidden"});
+    await h("D").waitFor();
+    await wait(320);
+    assert.equal(await h("D").getAttribute("aria-pressed"), "true");
+    const after = (await get()).dsl;
+    assert.match(after, /D: MidPoint\(M, N\)/);
+    assert.equal(after.match(/: FreePoint\(/g).length, 3);
+    const d = [(m[0] + n[0]) / 2, (m[1] + n[1]) / 2];
+    await moved(h("D"), d, 0, 0, 0.3);
+    await drag(h("D"), 6, -7);
+    await wait(560);
+    await moved(h("D"), d, 6, -7);
+    await shot("math-new-derived-point");
+    await page.keyboard.press("Control+z");
+    await wait(390);
+    assert.equal((await get()).dsl, after);
+    await page.keyboard.press("Control+z");
+    await h("D").waitFor({state: "detached"});
+    assert.equal((await get()).dsl, before);
+  },
+  async mathBuildOrdered({page, get, wait, shot}) {
+    await page.goto("http://figure.test/?math=mathCentroid");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const form = page.getByRole("dialog", {name: /점 [23]개로 작도/});
+    const button = (name) => form.getByRole("button", {name, exact: true});
+    const before = (await get()).dsl;
+    await h("B").click();
+    await h("C").click({modifiers: ["Shift"]});
+    await h("C").click({button: "right"});
+    await form.getByText("이미 있는 작도 · BC").waitFor();
+    await button("중점").click();
+    await form.getByText("이미 있는 작도 · M").waitFor();
+    await button("기존 요소 선택").click();
+    await form.waitFor({state: "hidden"});
+    assert.equal(await h("M").getAttribute("aria-pressed"), "true");
+    assert.equal((await get()).dsl, before);
+    await h("A").click();
+    await h("B").click({modifiers: ["Control"]});
+    await page.keyboard.press("Shift+F10");
+    await button("외분점").click();
+    await form.getByLabel("비율 n").fill("2");
+    await form.getByText(/외분비의 두 값/).waitFor();
+    assert(await button("만들기").isDisabled());
+    await button("내분점").click();
+    await button("순서 뒤집기").click();
+    await form.getByLabel("비율 n").fill("3");
+    await form.getByText(/B에서 시작/).waitFor();
+    await form.getByText(/미리보기 · 내분점/).waitFor();
+    await shot("math-build-ratio");
+    await button("만들기").click();
+    await h("D").waitFor();
+    await wait(250);
+    assert.match((await get()).dsl, /D: Division\(B, A, m=2, n=3, kind=internal\)/);
+    await h("B").click();
+    await h("C").click({modifiers: ["Shift"]});
+    await h("A").click({modifiers: ["Shift"]});
+    await direct.getByRole("button", {name: "점 3개로 작도"}).click();
+    await button("수선의 발").click();
+    await button("A부터 시작").click();
+    await form.getByText(/기준점 A · 기준선 BC/).waitFor();
+    await form.getByText(/미리보기 · 수선/).waitFor();
+    await shot("math-build-foot");
+    await button("만들기").click();
+    await h("H").waitFor();
+    await wait(280);
+    const printed = (await get()).dsl;
+    assert.match(printed, /H: Projection\(A onto B -> C\)/);
+    assert.match(printed, /AngleAnnotation\(A, H, C/);
+  },
   async mathGroupPhone({page, wait, shot}) {
     await page.setViewportSize({width: 390, height: 844});
     await page.goto("http://figure.test/?math=mathCentroid");

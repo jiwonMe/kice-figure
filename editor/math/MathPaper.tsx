@@ -47,6 +47,7 @@ type Props = {
   rename: (id?: string) => void
   renaming?: string
   direct?: boolean
+  labels?: boolean
   disabled?: boolean
   escape?: number
 }
@@ -105,10 +106,7 @@ export function MathPaper(props: Props) {
     done()
   }
   const selectedPoint = selected.length === 1 ? motions.get(selected[0]) : undefined
-  const group =
-    selected.length > 1 &&
-    selected.every((id) => ins.points[id] && motions.has(id)) &&
-    selected.some((id) => motions.get(id)!.drives.length > 1 || drivers.has(id))
+  const group = selected.length > 1 && selected.every((id) => ins.points[id] && motions.has(id)) && !!ins.frame
   const drive = selectedPoint ? choice(selectedPoint, drivers.get(selectedPoint.id))?.name : undefined
   useEffect(() => {
     if (!selectedPoint && !group) expand(false)
@@ -162,6 +160,7 @@ export function MathPaper(props: Props) {
   useEffect(() => {
     stop()
     picking(undefined)
+    if (direct && selected.some((id) => !src.byId.has(id))) select(selected.filter((id) => src.byId.has(id)))
   }, [output, tool, props.escape])
   useEffect(
     () => () => {
@@ -215,8 +214,10 @@ export function MathPaper(props: Props) {
       const result = await compute(value)
       if (!current()) return
       show(result)
-      if (result.dsl !== mark.dsl) await commit({ dsl: result.dsl, ids })
-      else if (result.motion?.distance !== undefined && result.motion.distance < 0.001)
+      if (result.dsl !== mark.dsl) {
+        const changed = await commit({ dsl: result.dsl, ids })
+        if (direct && changed && ids.some((id) => !src.byId.has(id))) select(ids)
+      } else if (result.motion?.distance !== undefined && result.motion.distance < 0.001)
         props.warn('이 방향으로는 움직이지 않습니다. 표시된 경로나 다른 이동 기준을 선택하세요.')
     } catch (e) {
       if (current() && frame && e instanceof DiagramError) {
@@ -709,6 +710,10 @@ export function MathPaper(props: Props) {
       )}
       {!initial && !skip && !cursor && !alternative && tool === 'select' && group && (
         <GroupMotionPicker
+          mark={mark}
+          labels={props.labels}
+          apply={(value) => (value.dsl === mark.dsl ? select(value.ids) : void apply(value))}
+          preview={previewPosition}
           selected={selected}
           choices={props.choices}
           motions={motions}

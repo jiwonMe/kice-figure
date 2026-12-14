@@ -17,7 +17,7 @@ export type Request = {
   id: number
   mark: MathDiagramMark
   local?: boolean
-  arrange?: boolean
+  arrange?: boolean | string[]
   motion?: MotionRequest
   nearby?: PointAttempt
   study?: { id: string; frame: MotionRequest['frame']; trace?: TraceRequest }
@@ -42,7 +42,9 @@ self.onmessage = async ({ data: { id, mark, local, arrange, motion, study, nearb
     const moved = motion && solveMotion(mark, motion)
     if (moved) mark = { ...mark, dsl: moved.dsl }
     const draft = local ? renderMathSync(mark, true) : await renderMath(mark)
-    const { result, dsl } = arrange ? arrangeLabels(mark, draft) : { result: draft, dsl: mark.dsl }
+    const { result, dsl } = arrange
+      ? arrangeLabels(mark, draft, Array.isArray(arrange) ? arrange : undefined)
+      : { result: draft, dsl: mark.dsl }
     reply = {
       id,
       value: {
