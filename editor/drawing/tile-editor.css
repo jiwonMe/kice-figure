@@ -8,10 +8,7 @@
   flex-direction: column;
   background: #2c2c2c;
   color: white;
-  font:
-    12px/1.45 Pretendard,
-    system-ui,
-    sans-serif;
+  font: 12px/1.45 var(--font);
   border-radius: 13px;
   border: 1px solid #ffffff17;
   box-shadow: 0 18px 62px #0008;
@@ -228,10 +225,7 @@
   color: #eee;
   border-radius: 8px;
   border: 1px solid #fff2;
-  font:
-    12px/1.5 Pretendard,
-    system-ui,
-    sans-serif;
+  font: 12px/1.5 var(--font);
   box-shadow: 0 5px 24px #0005;
   padding: 5px;
 }

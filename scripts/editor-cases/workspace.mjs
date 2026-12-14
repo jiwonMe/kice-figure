@@ -1708,6 +1708,25 @@ export default {
     await wait();
     assert.equal((await mark()).fillOpacity.value, 1);
   },
+  async interfaceFonts({page, wait, shot}) {
+    const check = async (selector) => {
+      const face = await page.locator(selector).first().evaluate((el) =>
+        getComputedStyle(el).fontFamily.replace(/["']/g, "").split(",").map((s) => s.trim()),
+      );
+      assert.deepEqual(face.slice(0, 3), ["Toss Product Sans", "Pretendard Variable", "Pretendard"], selector);
+    };
+    for (const key of ["body", ".file-tabs", ".right", ".right .tabs button", ".insert-trigger"]) await check(key);
+    await page.evaluate(() => document.fonts.ready);
+    const sample = page.getByLabel("도판 글꼴 미리보기");
+    await sample.locator("text").first().waitFor();
+    assert.doesNotMatch(await sample.locator("text").first().getAttribute("font-family"), /Toss Product Sans/);
+    await page.locator(".start-drawing").getByText("삽화·주석", {exact:true}).click();
+    await page.locator(".art-studio").waitFor();
+    await wait();
+    await check(".art-studio");
+    await check(".art-studio button");
+    await shot("interface-fonts");
+  },
   async pageFonts({page, wait, pick, shot, json}) {
     const sample = page.getByLabel("도판 글꼴 미리보기");
     const family = (el) => el.getAttribute("font-family");

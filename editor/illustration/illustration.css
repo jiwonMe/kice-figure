@@ -24,12 +24,7 @@
   overflow: hidden;
   background: var(--panel);
   color: var(--text);
-  font:
-    12px/1.45 'Pretendard Variable',
-    Pretendard,
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
+  font: 12px/1.45 var(--font);
   animation: none;
   letter-spacing: -0.012em;
   isolation: isolate;
@@ -158,10 +153,7 @@
   display: block;
 }
 .art-studio kbd {
-  font:
-    11px -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
+  font: 11px var(--font);
   border: none;
 }
 .art-top,

@@ -29,10 +29,7 @@
   stroke-width: 1;
   display: block;
   pointer-events: none;
-  font:
-    10px 'Inter',
-    system-ui,
-    sans-serif;
+  font: 10px var(--font);
   font-variant-numeric: tabular-nums;
 }
 .ruler-strip[data-axis='x'] {
@@ -123,9 +120,7 @@
   position: absolute;
   background: var(--manual-guide);
   border-radius: 4px;
-  font:
-    500 11px/18px system-ui,
-    sans-serif;
+  font: 500 11px/18px var(--font);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: white;
