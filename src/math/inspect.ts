@@ -1,6 +1,6 @@
 import {coordinates} from "./coordinates.js";
 import {setFrame} from "./edit.js";
-import {exportSvgFromString} from "#kicedraw-engine";
+import {exportSvgFromString} from "./engine.js";
 import {appendDeclarations, engineInput, formatRow, pointKinds, pathKinds, readSource} from "./source.js";
 import type {Vec, Frame, MathDiagramMark, MathInspection} from "./types.js";
 import {vectors} from "./vectors.js";

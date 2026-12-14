@@ -7,6 +7,8 @@ type Options = {
   hatchAsLines?: boolean;
   padding?: number;
 };
+/** Validate a packaged SVG using the public engine's Upmath path parser. */
+export function registerPrintFormula(formula: string, source: string): {viewBox: string; body: string};
 export class MissingFormula extends Error {
   readonly formula: string;
 }

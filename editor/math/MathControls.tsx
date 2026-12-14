@@ -70,14 +70,14 @@ export function MathControls(props: ScienceProps<Sheet>) {
           작도 편집
           <ChevronRight />
         </button>
-        <div className="mc-sub">
+        <div className="mc-sub" title="Upmath 우선 설정은 기기에 없는 수식만 전송합니다.">
           {s.rows.filter((q) => q.kind !== 'Annotation').length}개 요소 · 인쇄 폭 {s.mm}mm
           <br />
           {status?.fallback
             ? 'Upmath 연결 지연 · MathJax 대체'
             : status?.renderer === 'mathjax'
               ? 'MathJax · 기기에서 조판'
-              : 'Upmath · 수식만 전송'}
+              : 'Upmath · 인쇄 조판'}
         </div>
         {status?.warnings.length ? (
           <button className="mc-warnings" onClick={start}>

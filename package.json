@@ -12,6 +12,7 @@
   },
   "scripts": {
     "math:examples": "npm run --silent build && node dist/scripts/math/examples.js",
+    "math:formulas": "npm run --silent build && node dist/scripts/math/cache-upmath.js",
     "math:prepare": "node scripts/math/prepare-engine.mjs",
     "prebuild": "npm run --silent math:prepare",
     "predev": "npm run --silent math:prepare",

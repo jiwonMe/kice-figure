@@ -4,7 +4,7 @@ import {
   checkSuneungDslAsync,
   exportSvgFromStringAsync,
   MissingFormula,
-} from "#kicedraw-engine";
+} from "./engine.js";
 import type {MathDiagramMark, MathScene, Diagnostic, Frame} from "./types.js";
 import {checkWidth, engineInput, maxSourceLength, readSource, unquote} from "./source.js";
 import {fitRelationLabels} from "./relations/labels.js";

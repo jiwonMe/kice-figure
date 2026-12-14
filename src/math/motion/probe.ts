@@ -1,4 +1,4 @@
-import {exportSvgFromString} from "#kicedraw-engine";
+import {exportSvgFromString} from "../engine.js";
 import {readSource, engineInput, pathKinds, type Source} from "../source.js";
 import {parentsOf} from "../edit.js";
 import type {Vec} from "../types.js";

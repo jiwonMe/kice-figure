@@ -53,15 +53,34 @@ function tuneGrid(source) {
 // its return value. Keep that same transform for editor hit testing. The
 // original DSL stays untouched. Pin BOTH sides of the
 // change so an upstream update cannot silently break coordinate mapping.
-const adaptedHash = "5bad44cc82b0beabb2e009257ef73a9de561304db62b73027cca39e2b99862e4";
+const adaptedHash = "c73b8af36f166dc89425d4471a50f6cb06712b5b990c92326c4353c0284595ee";
+const gridHash = "5bad44cc82b0beabb2e009257ef73a9de561304db62b73027cca39e2b99862e4";
 const viewportHash = "4abafc3666f84c99252d8a2371aab58204cc287726856c75fb256e3dfdce7a55";
+
+// Pass the same geometry-only parser used by the online renderer. Neither
+// the original response nor its script or network references are retained.
+const formulaAdapter = [
+  "export function registerPrintFormula(formula, source){",
+  "const ink=uA(source);",
+  "if(!wd.has(formula))wd.set(formula,ink);",
+  "return ink;",
+  "}",
+].join("");
+const withFormulas = (source) => source + "\n" + formulaAdapter + "\n";
+
 function adaptEngine(bytes) {
+  const grid = hash(bytes) === gridHash ? bytes : fixGrid(bytes);
+  const patched = Buffer.from(withFormulas(Buffer.from(grid).toString("utf8")));
+  if (hash(patched) !== adaptedHash) throw Error("Review KICEDraw print formula adapter for " + revision);
+  return patched;
+}
+function fixGrid(bytes) {
   const before = "return{svg:V,width:x.outWidth";
   const after = "return{svg:V,viewport:x.exportViewport,width:x.outWidth";
   const viewport = Buffer.from(bytes).toString("utf8").replace(before, after);
   if (hash(viewport) !== viewportHash) throw Error("Review KICEDraw viewport adapter for " + revision);
   const patched = Buffer.from(tuneGrid(viewport));
-  if (hash(patched) !== adaptedHash) throw Error("Review KICEDraw intersection adapter for " + revision);
+  if (hash(patched) !== gridHash) throw Error("Review KICEDraw intersection adapter for " + revision);
   return patched;
 }
 async function prepare([name, expected]) {
@@ -70,7 +89,7 @@ async function prepare([name, expected]) {
   if (await local(path, engine ? adaptedHash : expected)) return;
   // Also accept a previously cached, verified upstream build offline.
   let bytes =
-    (engine && ((await local(path, viewportHash)) || (await local(path, expected)))) ||
+    (engine && ((await local(path, gridHash)) || (await local(path, viewportHash)) || (await local(path, expected)))) ||
     (await local(resolve(sibling, name), expected));
   if (!bytes) {
     bytes = await download(name);

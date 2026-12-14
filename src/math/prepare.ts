@@ -7,7 +7,7 @@ import {loadMathScene} from "./math-runtime.js";
 export const mathKey = ({width, dsl}: MathDiagramMark) => width + "\n" + dsl;
 export type MathScenes = ReadonlyMap<string, MathScene>;
 
-export async function prepareMath(marks: FigureMark[]): Promise<MathScenes> {
+export function mathInputs(marks: FigureMark[]) {
   const needed = new Map<string, MathDiagramMark>();
   const formula = (v: unknown) => {
     if (!isInlineFormula(v)) return;
@@ -28,6 +28,11 @@ export async function prepareMath(marks: FigureMark[]): Promise<MathScenes> {
     }
   }
   visit(marks);
+  return needed;
+}
+
+export async function prepareMath(marks: FigureMark[]): Promise<MathScenes> {
+  const needed = mathInputs(marks);
   const result = new Map<string, MathScene>();
   for (const [key, m] of needed) result.set(key, await loadMathScene(m));
   return result;

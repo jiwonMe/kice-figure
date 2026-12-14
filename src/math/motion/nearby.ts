@@ -1,6 +1,6 @@
 import {heldPoints} from "./hold.js";
 import {measure} from "./measure.js";
-import {checkSuneungDsl} from "#kicedraw-engine";
+import {checkSuneungDsl} from "../engine.js";
 import {computedReferences} from "../relations/geometry.js";
 import {solvedSource} from "../relations/solve.js";
 import {parameter} from "../relations/locus.js";

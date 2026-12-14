@@ -7,6 +7,7 @@
 | 바꾸려는 내용 | 먼저 열 파일 | 연결되는 곳 |
 | --- | --- | --- |
 | 웹 에디터와 작업 탭 | [main.tsx](../editor/main.tsx) | [문서 상태와 자동 저장](../editor/workspace) |
+| 수학 수식 조판 | [Upmath 등록](../src/math/engine.ts) · [설치할 글자 윤곽](../src/math/print/upmath.json) | [기출 수식 수집](../scripts/math/cache-upmath.ts) · [오프라인 검사](../test/math/print-formulas.test.ts) |
 | 인쇄 글꼴·라벨 | [글꼴 선택과 장평](../src/print/typography.ts) · [원문 연결](../src/print/text-source.ts) | [도판 글꼴](../editor/print/PageTypography.tsx) · [라벨 편집](../editor/print/InlineText.tsx) |
 | 새 요소의 기본값과 검색 | [objects.ts](../editor/objects.ts) | [백지·기출·에셋 삽입](../editor/assets), [과학 유형 이름](../src/science-formats.ts) |
 | 검색 순서와 자료지 | [에셋 검색](../src/workspace/asset-search.ts) · [선택한 요소 감싸기](../src/workspace/paper-group.ts) | [자료지 그리기](../src/diagrams/exam-paper.ts) · [자료지 속성](../editor/diagrams/ExamPaperControls.tsx) |

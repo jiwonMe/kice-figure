@@ -26,6 +26,20 @@ async function start(page, studio = false) {
   return {at, canvas, h, move, align, down, scale};
 }
 export default {
+  async mathPrintCache({page, wait, get, shot}) {
+    const requests = [];
+    page.on("request", (req) => {
+      if (req.url().startsWith("https://i.upmath.me/svg/")) requests.push(req.url());
+    });
+    await page.goto("http://figure.test/?figure=2023-JUN-math_common-Q04-F01");
+    await page.locator(".mc-direct").waitFor();
+    await handles(page.locator(".mc-direct"))("P").waitFor();
+    await wait(310);
+    await shot("math-upmath-offline");
+    assert.equal((await get()).type, "mathDiagram");
+    assert.equal(requests.length, 0);
+    await page.locator(".mc-sub").filter({hasText:"Upmath · 인쇄 조판"}).waitFor();
+  },
   async mathAttach({page, wait, get, shot}) {
     const {at, canvas, h, down, move, align} = await start(page);
     const links = canvas.locator('[data-slot="point-links"]');

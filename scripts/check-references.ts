@@ -7,6 +7,7 @@ import {mkdir, readFile, writeFile} from "node:fs/promises";
 import {basename, join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {parseArgs} from "node:util";
+import {setDefaultAutoSelectFamilyAttemptTimeout} from "node:net";
 import {compileFigureAsync, compileFigureInput} from "../src/compile.js";
 import {renderSVG} from "../src/index.js";
 import type {ComparisonMetrics} from "./compare-reference.js";
@@ -71,6 +72,7 @@ async function main() {
     help: {type: "boolean", short: "h"}
   }});
   if (values.help) return console.log(usage);
+  if (values.upmath) setDefaultAutoSelectFamilyAttemptTimeout(3500);
   const suites = [
     {on: values.math, id: "math", title: "수학", list: mathReferences},
     {on: values.social, id: "social", title: "사탐", list: socialReferences},

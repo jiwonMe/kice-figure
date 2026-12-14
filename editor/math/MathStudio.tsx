@@ -447,7 +447,7 @@ export default function MathStudio({ session, page, apply, close, assistant }: P
                 </button>
               ) : (
                 <span title="기본 설정은 캐시에 없는 수식만 i.upmath.me로 보냅니다.">
-                  {scene?.renderer === 'mathjax' ? 'MathJax · 기기에서 조판' : 'Upmath · 수식만 전송'}
+                  {scene?.renderer === 'mathjax' ? 'MathJax · 기기에서 조판' : 'Upmath · 인쇄 조판'}
                 </span>
               )}
               <span className="ms-space" />
