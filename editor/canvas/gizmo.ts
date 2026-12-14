@@ -151,7 +151,7 @@ export function gizmo(
   if (id && m.type === 'verticalText')
     return { handles: verticalHandles(m as VerticalTextMark, p, box, ox, oy), boxes: [], frame: box }
   if (id && scienceKind(m.type)) {
-    for (const h of scienceHandles(m, p)) {
+    for (const h of scienceHandles(m, p, z)) {
       handles.push({ ...h, x: ox + (m.x ?? 0) + h.x, y: oy + (m.y ?? 0) + h.y })
     }
     return { handles, boxes: [], frame: box }

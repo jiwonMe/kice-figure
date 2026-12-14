@@ -10,12 +10,14 @@ import { copyDrag } from './copy-drag'
 import { PathBar } from '../drawing/PathTools'
 import { planPiece, PieceDrop, type DropPlan } from '../assets/PieceDrop'
 import { useVennInk } from '../diagrams/useVennInk'
+import { useIsolineInk } from '../earth/isoline/useIsolineInk'
 import { useStrata } from '../earth/useStrata'
 import { usePendulum } from '../physics/mechanics/usePendulum'
 import { useTrajectory } from '../physics/mechanics/useTrajectory'
 import { useInclineTool } from '../physics/mechanics/useInclineTool'
 import { useBubbleInk } from '../charts/useBubbleInk'
 import { useRadarInk } from '../charts/useRadarInk'
+import { pickContour } from '../earth/isoline/pick'
 import { comboPointAt } from '../charts/combo-point-at'
 import { useComboInk } from '../charts/useComboInk'
 import { useColumnInk } from '../charts/useColumnInk'
@@ -397,12 +399,13 @@ export function Stage({
   const columns = useColumnInk({ ...inkContext, focusPart, select })
   const motion = useTrajectory({ ...inkContext, focusPart })
   const swing = usePendulum({ ...inkContext, focusPart })
+  const contour = useIsolineInk({ ...inkContext, focusPart })
   const geology = useStrata({ ...inkContext, focusPart, select })
   const venn = useVennInk({ ...inkContext, select })
   const combo = useComboInk({ ...inkContext, focusPart, select })
   const bubbles = useBubbleInk(inkContext)
   const radar = useRadarInk({ ...inkContext, focusPart, select })
-  const plot = [radar, bubbles, combo, venn, geology, swing, motion, ruler, columns, incline].find((tool) => tool.bar) ?? graph
+  const plot = [contour, radar, bubbles, combo, venn, geology, swing, motion, ruler, columns, incline].find((tool) => tool.bar) ?? graph
   function beginText(hit: TextHit) {
     if (!hit.target.isConnected || hit.source !== svg) return
     cancelGesture()
@@ -425,6 +428,12 @@ export function Stage({
     if (hit) {
       e.preventDefault()
       beginText(hit)
+      return
+    }
+    // setPointerCapture on the stage can retarget dblclick to the container.
+    const grip=handleAt(e,document.elementFromPoint(e.clientX,e.clientY))
+    if(grip!==null&&contour.edit(e,selection.handles[+grip])){
+      e.preventDefault()
       return
     }
     if (t.path && id) {
@@ -726,9 +735,15 @@ export function Stage({
       },
     }
   }
-  function handleAt(e: React.MouseEvent<HTMLDivElement>) {
-    const key = (e.target as Element).closest('[data-handle]')?.getAttribute('data-handle') ?? null
-    if (key === null || selection.handles[+key]?.visual?.kind !== 'comboNode') return key
+  function handleAt(e: React.MouseEvent<HTMLDivElement>, target?:Element|null) {
+    const key = (target ?? e.target as Element).closest('[data-handle]')?.getAttribute('data-handle') ?? null
+    if (key === null) return key
+    const kind=selection.handles[+key]?.visual?.kind
+    if(kind==='isoTrace'){
+      const r=guides.current!.getBoundingClientRect()
+      return String(pickContour(selection.handles,+key,z,e.clientX-r.left,e.clientY-r.top))
+    }
+    if(kind!=='comboNode')return key
     const r = guides.current!.getBoundingClientRect()
     return String(comboPointAt(selection.handles, +key, focusPart, z, e.clientX - r.left, e.clientY - r.top))
   }
@@ -750,6 +765,14 @@ export function Stage({
     const key = handleAt(e)
     const h = key ? selection.handles[+key] : undefined
     const text = tool === 'select' ? textAt(svg, drawing.text, e.clientX, e.clientY) : undefined
+    if(tool==='select'&&table?.type==='isolineMap'){
+      const p=contour.at(e), under=underPointer(svg,e.clientX,e.clientY)
+      if(p&&((h?.focus?.startsWith('iso'))||(!h&&!text&&(!under.length||under[0]===id)&&p.x>=0&&p.y>=0&&p.x<=table.width&&p.y<=table.height))){
+        const pick=h?.focus?t.parts.some(v=>v.focus===h.focus)?undefined:partSelection(id,[pickHandle(h)]):{id}
+        t.context(e,pick,under,text?()=>beginText(text):undefined,p)
+        return
+      }
+    }
     if(tool==='select'&&h?.visual?.kind==='kitGrip'&&h.focus&&h.visual.part==='cell'){
       const cell=text??kitAt(svg,doc,drawing.text,id,z,key,selection.handles,e.clientX,e.clientY)
       t.context(e,t.parts.some(p=>p.focus===h.focus)?undefined:partSelection(id,[pickHandle(h)]),underPointer(svg,e.clientX,e.clientY),cell?()=>beginText(cell):undefined)
@@ -969,7 +992,7 @@ export function Stage({
       return
     }
     const join = !!isPicked && t.parts.length > 1 && !moveWhole
-    const extend = (e.shiftKey || (deep && (press?.visual?.kind === 'kitGrip'||press?.visual?.kind==='sectionGrip'||press?.visual?.kind==='curveKnot'||press?.visual?.kind==='plotInsetGrip'))) && partPress && !moveWhole && !press?.keepSelection
+    const extend = (e.shiftKey || (deep && (press?.visual?.kind === 'kitGrip'||press?.visual?.kind==='sectionGrip'||press?.visual?.kind==='curveKnot'||press?.visual?.kind==='plotInsetGrip'||press?.visual?.kind.startsWith('iso')))) && partPress && !moveWhole && !press?.keepSelection
     let delayed = extend && !join
     const subjects = join ? resolveParts(selection.handles, t.parts) : []
     let drag: Drag | undefined

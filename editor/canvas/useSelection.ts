@@ -1,3 +1,5 @@
+import {duplicateContours, type FieldEdit} from '../../src/earth/isoline/edit'
+import type {IsolineMapMark} from '../../src/earth/isoline/types'
 import { comboSelection } from '../../src/charts/combo-selection'
 import type { ComboChartMark } from '../../src/charts/combo-types'
 import { insertBed, sedimentBlockPart, formatBeds } from '../../src/earth/sediment-block-edit'
@@ -116,7 +118,7 @@ type Options = {
   activatePen: () => void
   cutWire: (id: string, range: WireRange) => void
 }
-type MenuSite = { x: number; y: number; under: string[]; locked?: string; editText?: () => void }
+type MenuSite = { x: number; y: number; under: string[]; locked?: string; editText?: () => void; local?: {x:number;y:number} }
 
 export function useSelection({
   store,
@@ -257,7 +259,16 @@ export function useSelection({
     flow && parts.length === 1 ? (flow.links?.findIndex((e) => parts[0].focus === 'links:' + e.id) ?? -1) : -1
   const kit = ids.length===1&&mark?.type==='probabilityKit' ? mark as Kit : undefined
   const cells = kit?parts.map(q=>itemIndex(q.focus)).filter(i=>i>=0):[]
+  const field=ids.length===1&&mark?.type==='isolineMap'?mark as IsolineMapMark:undefined
+  const isoIds=field&&parts.every(p=>p.focus.startsWith('iso:'))?parts.map(p=>Number(p.focus.slice(4))):[]
+  const editField=({next,key,keys}:FieldEdit&{keys?:string[]})=>{
+    if(!field)return
+    const pick=keys?.length?partSelection(state.id,keys.map(focus=>({focus,kind:'isoTrace'}))):{id:state.id,focusPart:key}
+    if(next===field)select(pick)
+    else save(apply(doc,[[markPath(state.id),next]]),pick,hidden)
+  }
   const canCopyParts =
+    isoIds.length>0 ||
     (kit&&cells.length>0&&cells.length===parts.length&&cells.length+kit.items.length<=100) ||
     flowNodes ||
     (inside && scienceKind(mark.type) && parts.every((q) => annotationIndex(mark as ScienceMark, q.focus) >= 0))
@@ -324,7 +335,7 @@ export function useSelection({
       warn((e as Error).message)
     }
   }
-  function context(e: MouseEvent, pick: Selection | undefined, under: string[] = [], editText?: () => void) {
+  function context(e: MouseEvent, pick: Selection | undefined, under: string[] = [], editText?: () => void, local?:MenuSite['local']) {
     if (e.defaultPrevented) return
     e.preventDefault()
     const locked = pick && owner(pick.id)
@@ -332,7 +343,7 @@ export function useSelection({
     const box = (e.target as Element).getBoundingClientRect()
     const x = e.clientX || box.left + 10,
       y = e.clientY || box.bottom
-    open({ x, y, under, locked, editText })
+    open({ x, y, under, locked, editText, local })
   }
   function align(mode: Alignment) {
     if (!canAlign) return
@@ -469,6 +480,7 @@ export function useSelection({
       return save(next, { id: state.id }, hidden)
     }
     if (cmd === 'partDuplicate') {
+      if(field&&isoIds.length)return editField(duplicateContours(field,isoIds,false))
       if(kit&&cells.length===parts.length){
         const next=duplicateItems(kit,cells)
         if(!next)return warn('한 배열에 100개까지 넣을 수 있습니다.')
@@ -627,6 +639,7 @@ export function useSelection({
     canRelease,
     canCopyParts,
     kit,cells,
+    field,editField,
     flowNodes,
     choices,
     comboAction,

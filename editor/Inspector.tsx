@@ -1,5 +1,7 @@
 import { chartPanels } from '../src/charts/comparison-sheet'
 import { ComparisonControls, RepeatChart } from './charts/ComparisonControls'
+import { IsolineControls } from './earth/isoline/IsolineControls'
+import type { IsolineMapMark } from '../src/earth/isoline/types'
 import { SedimentSurfaceControls } from './earth/SedimentSurfaceControls'
 import type { SedimentSurfaceMark } from '../src/earth/sediment-surface-types'
 import { SedimentBlockControls } from './earth/SedimentBlockControls'
@@ -708,6 +710,8 @@ function Controls({
     return <ExamDialogueControls mark={m as ExamDialogueMark} {...{base,update,dataTab,focusPart,selectPart,fitDialogue}} />
   if (m.type === 'radarChart')
     return <RadarControls mark={m as RadarChartMark} {...{base,update,dataTab,focusPart,selectPart}} />
+  if (m.type === 'isolineMap')
+    return <IsolineControls mark={m as IsolineMapMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'sedimentBlock')
     return <SedimentBlockControls mark={m as SedimentBlockMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'sedimentSurface')

@@ -1,6 +1,8 @@
 import {BitmapGrip} from '../illustration/BitmapGrip'
 import {DialogueGrip} from '../diagrams/DialogueGrip'
 import {PaperGrip} from '../diagrams/PaperGrip'
+import {IsolineGrip} from '../earth/isoline/IsolineGrip'
+import {pickContour} from '../earth/isoline/pick'
 import {SectionGrip} from '../math/sections/SectionGrip'
 import {KitGrip} from '../probability/KitGrip'
 import {CardGrip} from '../diagrams/CardGrip'
@@ -77,6 +79,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'bitmapGrip':return <BitmapGrip shape={shape} z={z}/>
     case 'dialogueGrip':return <DialogueGrip shape={shape} z={z}/>
     case 'paperGrip':return <PaperGrip shape={shape} z={z}/>
+    case 'isoTrace':case 'isoSite':case 'isoLabel':case 'isoKey':case 'isoDial':return <IsolineGrip shape={shape} z={z}/>
     case 'sectionGrip':return <SectionGrip shape={shape} z={z}/>
     case 'kitGrip':return <KitGrip shape={shape} z={z}/>
     case 'cardGrip':return <CardGrip shape={shape} z={z}/>
@@ -647,6 +650,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'bitmapGrip':return shape.tip
     case 'dialogueGrip':return shape.tip
     case 'paperGrip':return shape.tip
+    case 'isoTrace':case 'isoSite':case 'isoLabel':case 'isoKey':case 'isoDial':return shape.tip
     case 'sectionGrip':return shape.tip
     case 'kitGrip':
     case 'cardGrip':return shape.tip
@@ -947,6 +951,7 @@ function valueOf(s:GizmoShape,h:Handle) {
     case 'bitmapGrip':return s.value
     case 'dialogueGrip':return s.value
     case 'paperGrip':return s.value
+    case 'isoTrace':case 'isoSite':case 'isoLabel':case 'isoKey':case 'isoDial':return s.value
     case 'sectionGrip':return s.value
     case 'kitGrip':
     case 'cardGrip':return s.value
@@ -1257,6 +1262,7 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
   const live=tip?.visual&&readout&&active!==undefined ? readout.link?.text??valueOf(tip.visual,tip) : undefined
   const multi=parts.length>1
   const selectedParts=new Set(parts.map(q=>q.focus))
+  const manyContours=multi&&parts.every(p=>p.focus.startsWith('iso:'))
   const chosen=multi?new Set(resolveParts(handles,parts)):undefined
   const noteMode=!multi&&!!focusPart&&/^:*annotation:\d+$/.test(focusPart)&&handles.some(h=>h.focus===focusPart&&
     ((h.visual?.kind==='annotation'&&h.visual.note)||h.visual?.kind==='noteStroke'))
@@ -1274,6 +1280,7 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
       if(focusPart?.startsWith('series:')&&!handle.focus?.startsWith('value:'+focusPart.slice(7)+':'))return null
     }
     if(noteMode&&handle.focus!==focusPart&&!/^:*annotation:\d+$/.test(handle.focus??''))return null
+    if(manyContours&&handle.focus?.startsWith('isoNode:'))return null
     if(handle.showFor&&!chosen?.has(handle)){
       if(multi){
         if(!handle.showFor.some(k=>selectedParts.has(k))||handle.showFor.length===1&&selectedParts.has(handle.focus??''))return null
@@ -1294,13 +1301,13 @@ export function GizmoHandles({handles,z,active,focusPart,circuit,update,select,t
          if(e.buttons||e.pointerType==='touch')return
          const b=e.currentTarget.ownerSVGElement!.getBoundingClientRect()
          const x=e.clientX-b.left,y=e.clientY-b.top
-         const index=comboPointAt(handles,i,focusPart,z,x,y)
+         const index=visual.kind==='isoTrace'?pickContour(handles,i,z,x,y):comboPointAt(handles,i,focusPart,z,x,y)
          hoverAt({index,x:e.clientX,y:e.clientY,label:handles[index].label})
        }}
-       onPointerMove={visual.kind==='comboNode'?e=>{
+       onPointerMove={visual.kind==='comboNode'||visual.kind==='isoTrace'?e=>{
          if(e.buttons||e.pointerType==='touch')return
          const b=e.currentTarget.ownerSVGElement!.getBoundingClientRect()
-         const x=e.clientX-b.left,y=e.clientY-b.top,index=comboPointAt(handles,i,focusPart,z,x,y)
+         const x=e.clientX-b.left,y=e.clientY-b.top,index=visual.kind==='isoTrace'?pickContour(handles,i,z,x,y):comboPointAt(handles,i,focusPart,z,x,y)
          if(index!==hover?.index)hoverAt({index,x:e.clientX,y:e.clientY,label:handles[index].label})
        }:undefined}
        onPointerLeave={()=>hoverAt(undefined)}

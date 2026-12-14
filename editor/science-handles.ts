@@ -1,3 +1,6 @@
+import {isolineHandles} from './earth/isoline/handles'
+import type {IsolineMapMark} from '../src/earth/isoline/types'
+import {isolinePart,removeIsolinePart} from '../src/earth/isoline/edit'
 import {sedimentSurfaceHandles} from './earth/sediment-surface-handles'
 import type { SedimentSurfaceMark } from '../src/earth/sediment-surface-types'
 import {sedimentSurfacePart,removeSedimentSurfacePart} from '../src/earth/sediment-surface-edit'
@@ -228,6 +231,7 @@ export function hasSciencePart(mark: RecordNode, id: string) {
     case 'examDialogue': return !!examDialoguePart(mark as ExamDialogueMark,id)
     case 'radarChart': return !!radarPart(mark as RadarChartMark,id)
     case 'sedimentBlock': return !!sedimentBlockPart(mark as SedimentBlockMark,id)
+    case 'isolineMap': return !!isolinePart(mark as IsolineMapMark,id)
     case 'sedimentSurface': return !!sedimentSurfacePart(mark as SedimentSurfaceMark,id)
     case 'inclineTrack': return !!inclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return !!fieldPart(mark as FieldDiagramMark,id)
@@ -304,6 +308,7 @@ export function removeSciencePart(mark: RecordNode, id: string): FigureMark | un
     case 'examDialogue': return removeExamDialoguePart(mark as ExamDialogueMark,id)
     case 'radarChart': return removeRadarPart(mark as RadarChartMark,id)
     case 'sedimentBlock': return removeSedimentBlockPart(mark as SedimentBlockMark,id)
+    case 'isolineMap': return removeIsolinePart(mark as IsolineMapMark,id)
     case 'sedimentSurface': return removeSedimentSurfacePart(mark as SedimentSurfaceMark,id)
     case 'inclineTrack': return removeInclinePart(mark as InclineTrackMark,id)
     case 'fieldDiagram': return removeFieldPart(mark as FieldDiagramMark,id)
@@ -460,8 +465,8 @@ function vesselHandles(m:VesselSystemMark,base:Path):Handle[]{
   return [...bodies,...grips]
 }
 
-export function scienceHandles(mark:RecordNode, base:Path):Handle[]{
-  const parts=objectHandles(mark,base)
+export function scienceHandles(mark:RecordNode, base:Path, z=1):Handle[]{
+  const parts=mark.type==='isolineMap'?isolineHandles(mark as IsolineMapMark,base,z):objectHandles(mark,base)
   if(!scienceKind(mark.type)||!mark.annotations?.length)return parts
   const {items,ends}=annotationHandles(mark as ScienceMark,base)
   return [...items,...parts,...ends]

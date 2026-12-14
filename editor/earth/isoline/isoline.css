@@ -1,0 +1,83 @@
+.diagram-grip:is([data-gizmo='isoTrace'], [data-gizmo='isoKey']) .traced-path,
+.diagram-grip[data-gizmo='isoLabel'] :is(.iso-baseline, .iso-text-outline) {
+  stroke-opacity: 0;
+}
+.diagram-grip:is([data-gizmo='isoTrace'], [data-gizmo='isoKey']):is(
+    :hover,
+    :focus-visible,
+    .is-selected,
+    .is-active
+  )
+  .traced-path {
+  stroke-opacity: 1;
+  stroke-width: 1.6;
+}
+.diagram-grip[data-gizmo='isoLabel']:is(:hover, :focus-visible) .iso-baseline,
+.diagram-grip[data-gizmo='isoLabel']:is(.is-selected, .is-active) .iso-text-outline,
+.diagram-grip[data-gizmo='isoSite']:is(:hover, :focus-visible, .is-selected, .is-active) .iso-site {
+  stroke-opacity: 1;
+}
+.diagram-grip[data-gizmo='isoSite'].is-selected .iso-site {
+  stroke-width: 1.75;
+}
+.diagram-grip[data-gizmo='isoSite'].is-selected .part-detail {
+  opacity: 1;
+}
+.diagram-grip[data-gizmo='isoLabel'] .iso-baseline {
+  pointer-events: none;
+}
+
+.iso-list {
+  display: grid;
+  gap: 2px;
+  max-height: 168px;
+  overflow: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+}
+.iso-list button,
+.iso-sites button {
+  min-height: 28px;
+  background: transparent;
+  padding: 4px 7px;
+  border-radius: 5px;
+  color: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  gap: 8px;
+}
+.iso-list button {
+  display: grid;
+  grid-template-columns: 18px 30px minmax(0, 1fr) auto;
+  align-items: center;
+  text-align: left;
+}
+.iso-list button strong {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.iso-list button :is(span, small) {
+  font-size: 11px;
+  color: var(--sub);
+}
+.iso-sites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.iso-sites svg {
+  width: 13px;
+  height: 13px;
+}
+:is(.iso-list, .iso-sites) button:is(:hover, :focus-visible) {
+  background: #ffffff0e;
+}
+:is(.iso-list, .iso-sites) button[aria-pressed='true'] {
+  background: #0d99ff30;
+  color: #a8daff;
+}
+.iso-list button[aria-pressed='true'] :is(span, small) {
+  color: #a8daff;
+}

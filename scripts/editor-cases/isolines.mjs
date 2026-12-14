@@ -1,0 +1,219 @@
+import assert from "node:assert/strict";
+
+async function setup(a, kind = "emptyField") {
+  const {page, wait, insert, fresh, last} = a;
+  await fresh();
+  await insert(kind);
+  const m = await last();
+  assert.equal(m.type, "isolineMap");
+  await page.getByRole("group", {name: "등치선 도구"}).waitFor();
+  const paper = await page.locator(".drawing > svg").boundingBox();
+  const zoom = paper.width / (2 * m.x + m.width);
+  const xy = (x, y) => [paper.x + (m.x + m.width * x) * zoom, paper.y + (m.y + m.height * y) * zoom];
+  const tap = async (x, y, opts) => {
+    await page.mouse.click(...xy(x, y), opts);
+    await wait(130);
+  };
+  const move = async (from, to, modifier) => {
+    if (modifier) await page.keyboard.down(modifier);
+    await page.mouse.move(...xy(...from));
+    await page.mouse.down();
+    await page.mouse.move(...xy(...to), {steps: 7});
+    await page.mouse.up();
+    if (modifier) await page.keyboard.up(modifier);
+    await wait(210);
+  };
+  const btn = (name) => page.locator(".iso-ink").getByRole("button", {name, exact: true});
+  return {m, zoom, xy, tap, move, btn};
+}
+export default {
+  async isoBlank(a) {
+    const {page, wait, shot, last} = a;
+    const {btn, tap, move} = await setup(a);
+    await shot("iso-empty");
+    await btn("선 그리기").click();
+    for (const pt of [
+      [0.001, 0.42],
+      [0.24, 0.29],
+      [0.6, 0.46],
+      [0.99, 0.32],
+    ])
+      await tap(...pt);
+    await shot("iso-start");
+    await page.keyboard.press("Enter");
+    await wait(320);
+    await shot("iso-line");
+    const q = await last();
+    assert.equal(q.lines.length, 1);
+    assert.equal(q.lines[0].knots.length, 4);
+    assert.equal(q.lines[0].knots[0].x, 0);
+    await btn("고리").click();
+    await move([0.46, 0.73], [0.67, 0.89]);
+    assert((await last()).lines[1].closed);
+    await btn("관측점").click();
+    await tap(0.24, 0.29);
+    await shot("iso-placed");
+    const s = await last();
+    assert.equal(s.stations[0].position.line, "L1");
+    await btn("선 그리기").click();
+    await tap(0.16, 0.15);
+    await tap(0.29, 0.2);
+    await page.keyboard.press("Escape");
+    await wait();
+    assert.equal((await last()).lines.length, 2);
+  },
+  async isoInspect(a) {
+    const {page, shot, h, drag, last, wait} = a;
+    const {m} = await setup(a, "isolineMap");
+    await shot("iso-base");
+    await drag(h("A 관측점"), 58, -6);
+    const q = await last();
+    assert(q.stations[0].position.at > m.stations[0].position.at + 0.03);
+    assert.equal(q.stations[0].position.line, "L2");
+    await page.keyboard.down("Alt");
+    await drag(h("A 관측점"), 12, 39);
+    await page.keyboard.up("Alt");
+    assert("x" in (await last()).stations[0].position);
+    await h("A 관측점").click({button: "right"});
+    await page.getByRole("menuitem", {name: "가까운 등치선에 연결"}).click();
+    await wait();
+    assert("line" in (await last()).stations[0].position);
+    const el = () =>
+      page
+        .locator('[data-gizmo="isoLabel"]')
+        .filter({has: page.locator(".iso-baseline")})
+        .first()
+        .locator(".handle-target");
+    await drag(el(), 54, 3);
+    const a1 = await last();
+    assert(a1.lines[0].labels[0] > m.lines[0].labels[0] + 0.02);
+    await el().dblclick();
+    const label = page.getByRole("textbox", {name: "라벨 편집"});
+    await label.fill("12.5");
+    await label.press("Enter");
+    await wait();
+    assert.equal((await last()).lines[0].value, "12.5");
+    await shot("iso-caption");
+  },
+  async isoKnots(a) {
+    const {page, wait, shot, last, h, drag} = a;
+    const {tap, xy, btn, zoom} = await setup(a, "isolineMap");
+    // Insert on the first curve by its printed location, away from existing knots.
+    const pt = xy(0.635, 0.224);
+    await page.mouse.dblclick(...pt);
+    await wait();
+    let m = await last();
+    assert.equal(m.lines[0].knots.length, 8);
+    await shot("iso-split");
+    const keys = page.locator('[data-gizmo="curveKnot"]');
+    assert.equal(await keys.count(), 8);
+    assert.equal(await page.locator('[data-gizmo="curveTangent"]').count(), 2);
+    const k = keys.nth(2).locator(".handle-target");
+    await k.click();
+    await keys
+      .nth(3)
+      .locator(".handle-target")
+      .click({modifiers: ["Control"]});
+    await wait();
+    await shot("iso-two-nodes");
+    await drag(k, 0, 13 * zoom);
+    const n = await last();
+    for (const i of [2, 3]) assert(Math.abs(n.lines[0].knots[i].y - m.lines[0].knots[i].y - 13) < 1.1);
+    assert.equal(n.lines[0].knots[1].y, m.lines[0].knots[1].y);
+    await page.keyboard.press("Escape");
+    await wait();
+    await tap(0.667, 149 / 266, {button: "right"});
+    await page.getByRole("menuitem", {name: "선 위에 관측점 추가"}).click();
+    await wait();
+    assert.equal((await last()).stations[2].position.line, "L3");
+    await btn("수치").click();
+    await tap(0.667, 149 / 266);
+    await wait();
+    assert.equal((await last()).lines[2].labels.length, 2);
+    await btn("제어점").click();
+    await tap(0.667, 194 / 266);
+    assert.equal((await last()).lines[3].knots.length, 7);
+    await page.keyboard.press("Escape");
+    await wait();
+    await a.page.locator(".iso-list button").nth(3).click();
+    await btn("다음 등치선 복제").click();
+    assert.equal((await last()).lines[5].value, "20");
+  },
+  async isoMulti(a) {
+    const {page, wait, shot, last} = a;
+    const {tap, zoom, move} = await setup(a, "isolineMap");
+    await tap(0.667, 59 / 266);
+    await tap(0.667, 104 / 266, {button: "left", modifiers: undefined});
+    await page.keyboard.down("Shift");
+    await tap(0.667, 59 / 266);
+    await page.keyboard.up("Shift");
+    await wait();
+    await shot("iso-pair");
+    const m = await last();
+    await move([0.667, 59 / 266], [0.667, 70 / 266]);
+    const n = await last();
+    for (const i of [0, 1]) assert(Math.abs(n.lines[i].knots[0].y - m.lines[i].knots[0].y - 11) < 1.65);
+    assert.equal(n.lines[2].knots[0].y, m.lines[2].knots[0].y);
+    await page.keyboard.press("Control+d");
+    await wait();
+    const r = await last();
+    assert.equal(r.lines.length, 7);
+    assert.deepEqual(
+      r.lines
+        .slice(-2)
+        .map((v) => v.value)
+        .sort(),
+      ["12", "14"],
+    );
+    await page.keyboard.press("Backspace");
+    await wait();
+    assert.equal((await last()).lines.length, 5);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.equal((await last()).lines.length, 7);
+  },
+  async isoKeys(a) {
+    const {page, wait, last, h, drag, shot} = a;
+    const {m, tap} = await setup(a, "terrainMap");
+    await page.getByRole("button", {name: "방위표", exact: true}).click();
+    await wait();
+    await page.keyboard.down("Shift");
+    await drag(h("방위표 회전"), 20, 7);
+    await page.keyboard.up("Shift");
+    const north = (await last()).north;
+    assert(north.angle > 0 && north.angle % 15 === 0);
+    await page.getByRole("button", {name: "축척", exact: true}).click();
+    await wait();
+    await drag(h("축척 막대 길이"), -12, 0);
+    assert((await last()).scaleBar.width < m.scaleBar.width);
+    await page.locator(".iso-list button").last().click();
+    await wait();
+    await shot("iso-hollow");
+    const r = m.lines[4].knots[0].x;
+    await drag(h("닫힌 선 크기"), 11, 0);
+    assert((await last()).lines[4].knots[0].x > r);
+    await page.locator(".iso-list button").nth(2).click();
+    await page.keyboard.press("Delete");
+    await wait();
+    const n = await last();
+    assert.equal(n.lines.length, 4);
+    assert("x" in n.stations[0].position);
+    await page.getByRole("button", {name: "데이터", exact: true}).first().click();
+    await page.getByRole("grid", {name: "등치선 자료"}).waitFor();
+  },
+  async isoEarth(a) {
+    const {page, wait, get, drag, h, shot} = a;
+    await page.goto("http://figure.test/?figure=2026-JUN-earth2-Q09-F01");
+    await page.getByRole("group",{name:"등치선 도구"}).waitFor();
+    await wait();
+    const before = await get();
+    assert.equal(before.type, "isolineMap");
+    await shot("iso-earth-before");
+    await drag(h("B 관측점"), -14, 43);
+    await shot("iso-earth-after");
+    const after = await get();
+    assert.equal(before.stations[1].position.line, after.stations[1].position.line);
+    assert.notEqual(before.stations[1].position.at, after.stations[1].position.at);
+    assert.deepEqual(before.stations[2], after.stations[2]);
+  },
+};
