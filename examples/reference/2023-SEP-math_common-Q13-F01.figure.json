@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 1083,
+    "height": 581
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 1083,
+      "dsl": "# O, E, C가 한 직선에 놓인다. 삼각형 OED에서 OE를 정하고 현의 교점 관계로 AE를 얻어 C의 방향을 정한다.\n@version: \"1.1.0\"\n@printWidthMm: 91.65\n@frame: x=-5.3249606, y=-0.58904649, width=10.6678487, height=5.72301024\n@let: u = 4\n@let: v = 3*sqrt(2)\n@let: t = pi/4\n@let: a = (v^2-u^2)/(2*(u-v*cos(t)))\n@let: r = u+a\n@let: q = (r^2-a^2)/v\n@let: w = atan(q*sin(t)/(q*cos(t)-a))\nA: FreePoint(${-r}, 0)\nB: FreePoint(${r}, 0)\nO: MidPoint(A, B)\nrim: Arc(center=O, start=B, end=A, direction=ccw)\nC: RotatePoint(B about O, angle=${w*180/pi})\nE: DirectionalOffset(O, O -> C, offset=${a})\nD: Intersect(Line(A -> E), rim, index=1)\nAB: Segment(A -> B)\nAD: Segment(A -> D)\nAC: Segment(A -> C)\nCD: Segment(C -> D)\nOC: Segment(O -> C)\n---annotations---\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"bottom\", labelDistance=5, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"bottom\", labelDistance=5, labelSize=34)\nann_O: Annotation(O, visible=true, pointSize=0, label=\"$\\mathrm{O}$\", labelPosition=\"bottom\", labelDistance=5, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"top-right\", labelDistance=5.5, labelSize=34)\nann_E: Annotation(E, visible=true, pointSize=0, label=\"$\\mathrm{E}$\", labelPosition=\"bottom-right\", labelDistance=9, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"right\", labelDistance=11, labelSize=34)\nann_AD: Annotation(AD, visible=true, lineWidth=1.37)\nann_AC: Annotation(AC, visible=true, lineWidth=1.37)\nann_CD: Annotation(CD, visible=true, lineWidth=1.37)\nann_OC: Annotation(OC, visible=true, lineWidth=1.37)\ninside: AngleAnnotation(C, E, A, visible=true, radius=17.4, lineWidth=1.12)\nmeasure: Text(x=0.24044523, y=1.4499606, text=\"$\\dfrac{3}{4}\\pi$\", isLatex=true, fontSize=16)\nann_rim: Annotation(rim, visible=true, lineWidth=2.08)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}

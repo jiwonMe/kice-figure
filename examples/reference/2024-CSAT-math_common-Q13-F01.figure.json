@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 620,
+    "height": 582
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 620,
+      "dsl": "# 코사인 법칙으로 AC, 넓이 비로 sin D를 구한다. 예각인 D와 AD<CD인 원문의 배치를 택하고 두 거리로부터 D를 작도한다.\n@version: \"1.1.0\"\n@printWidthMm: 52.49\n@frame: x=-0.3208784, y=-0.38618486, width=5.08030154, height=4.76892822\n@let: m = 3\n@let: b = sqrt(13)\n@let: t = pi/3\n@let: p = 9\n@let: q = 5/6\n@solve: a = root(3,5; a^2-2*m*a*cos(t)+m^2-b^2)\n@let: s = m*a*sin(t)*q/p\n@let: c = sqrt(1-s^2)\n@let: w = a^2+2*p*c\n@let: u = (sqrt(w+2*p)-sqrt(w-2*p))/2\n@let: v = p/u\n@let: x = (m^2+b^2-a^2)/(2*b)\nB: FreePoint(0, 0)\nC: VectorOffset(B, ux=1, uy=0, offset=${b})\nA: VectorOffset(B, ux=${x}, uy=${sqrt(m^2-x^2)}, offset=${m})\nD: Intersect(Circle(center=A, radius=${u}), Circle(center=C, radius=${v}), index=1)\nrim: Circumcircle[A, C, D]\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCD: Segment(C -> D)\nDA: Segment(D -> A)\nAC: Segment(A -> C)\n---annotations---\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-left\", labelDistance=6, labelSize=34)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"bottom-right\", labelDistance=6, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", labelDistance=6, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"top\", labelDistance=8, labelSize=34)\nann_rim: Annotation(rim, visible=true, lineWidth=1.55)\nann_AB: Annotation(AB, visible=true, lineWidth=1.55)\nann_BC: Annotation(BC, visible=true, lineWidth=1.55)\nann_CD: Annotation(CD, visible=true, lineWidth=1.55)\nann_DA: Annotation(DA, visible=true, lineWidth=1.55)\nann_AC: Annotation(AC, visible=true, lineWidth=1.55)\ncorner: AngleAnnotation(B, A, C, visible=true, radius=27, lineWidth=1.3)\nangle: Text(x=0.94100295, y=2.21951819, text=\"$\\dfrac{\\pi}{3}$\", isLatex=true, fontSize=16)\n"
+    }
+  ]
+}

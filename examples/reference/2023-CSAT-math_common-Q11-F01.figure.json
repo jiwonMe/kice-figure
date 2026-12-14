@@ -1,0 +1,17 @@
+{
+  "figureVersion": 1,
+  "page": {
+    "width": 658,
+    "height": 719
+  },
+  "background": "white",
+  "marks": [
+    {
+      "type": "mathDiagram",
+      "x": 0,
+      "y": 0,
+      "width": 658,
+      "dsl": "# 등각이므로 현 BC와 CD의 길이가 같다. ∠BAC의 코사인을 구하고 원의 중심 O와 C를 지나는 직선에 대해 B를 대칭이동하여 D를 얻는다.\n@version: \"1.1.0\"\n@printWidthMm: 55.67\n@frame: x=-3.63094581, y=-4.30614722, width=7.26189162, height=7.9351065\n@let: b = 5\n@let: d = 7\n@let: m = 3*sqrt(5)\n@let: c = (b+d)/(2*m)\n@let: s = sqrt(1-c^2)\n@let: R = sqrt(b^2+m^2-2*b*m*c)/(2*s)\n@let: v = m/(2*R)\n@let: u = sqrt(1-v^2)\nO: FreePoint(0, 0)\nC: VectorOffset(O, ux=0, uy=-1, offset=${R})\nA: VectorOffset(C, ux=${-u}, uy=${v}, offset=${m})\nB: VectorOffset(A, ux=${u*c-v*s}, uy=${-u*s-v*c}, offset=${b})\nD: ReflectPoint(B across O -> C)\nrim: Circle(center=O, through=C)\nAB: Segment(A -> B)\nBC: Segment(B -> C)\nCD: Segment(C -> D)\nDA: Segment(D -> A)\nAC: Segment(A -> C)\nequalBL: DirectionalOffset(A, A -> B, offset=1)\nequalBR: DirectionalOffset(A, A -> C, offset=1)\nequalBM: MidPoint(equalBL, equalBR)\nequalB: DirectionalOffset(A, A -> equalBM, offset=0.716)\nequalCL: DirectionalOffset(A, A -> C, offset=1)\nequalCR: DirectionalOffset(A, A -> D, offset=1)\nequalCM: MidPoint(equalCL, equalCR)\nequalC: DirectionalOffset(A, A -> equalCM, offset=0.716)\n---annotations---\nann_O: Annotation(O, visible=true, pointSize=0)\nann_C: Annotation(C, visible=true, pointSize=0, label=\"$\\mathrm{C}$\", labelPosition=\"bottom\", labelDistance=5, labelSize=34)\nann_A: Annotation(A, visible=true, pointSize=0, label=\"$\\mathrm{A}$\", labelPosition=\"top-left\", labelDistance=5.2, labelSize=34)\nann_B: Annotation(B, visible=true, pointSize=0, label=\"$\\mathrm{B}$\", labelPosition=\"bottom-left\", labelDistance=5.2, labelSize=34)\nann_D: Annotation(D, visible=true, pointSize=0, label=\"$\\mathrm{D}$\", labelPosition=\"bottom-right\", labelDistance=7, labelSize=34)\nann_equalBL: Annotation(equalBL, visible=true, pointSize=0)\nann_equalBR: Annotation(equalBR, visible=true, pointSize=0)\nann_equalBM: Annotation(equalBM, visible=true, pointSize=0)\nann_equalB: Annotation(equalB, visible=true, pointSize=2.72)\nann_equalCL: Annotation(equalCL, visible=true, pointSize=0)\nann_equalCR: Annotation(equalCR, visible=true, pointSize=0)\nann_equalCM: Annotation(equalCM, visible=true, pointSize=0)\nann_equalC: Annotation(equalC, visible=true, pointSize=2.72)\nann_rim: Annotation(rim, visible=true, lineWidth=2.08)\nann_AB: Annotation(AB, visible=true, lineWidth=2.08)\nann_BC: Annotation(BC, visible=true, lineWidth=2.08)\nann_CD: Annotation(CD, visible=true, lineWidth=2.08)\nann_DA: Annotation(DA, visible=true, lineWidth=2.08)\nann_AC: Annotation(AC, visible=true, lineWidth=2.08)\n"
+    }
+  ]
+}
