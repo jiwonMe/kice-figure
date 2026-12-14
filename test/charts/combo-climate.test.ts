@@ -101,3 +101,63 @@ test("climate comparisons can draw minor grid lines without duplicating zero or 
   assert.equal(count(await svg({...chart, gridMinor: true, gridEvery: 2})), 2);
   assert.deepEqual(dense.match(/>[^<>]+<\/text>/g), sparse.match(/>[^<>]+<\/text>/g));
 });
+
+test("category ticks, titles and labels follow the selected zero as the axes change", async () => {
+  const m = makeClimateDelta(300, 200);
+  const linked: Chart = {...m, categoryTicks: "between", categoryAxis: {onZero: true}};
+  for (const zeroLine of ["center", "left", "right", undefined] as const) {
+    const chart = {...linked, zeroLine, left: {...m.left, min: -30}, right: {...m.right!, min: -600}};
+    const l = comboLayout(chart);
+    const outer = comboLayout({...chart, categoryAxis: {}});
+    const baseline = zeroLine ? l.axes[zeroLine === "right" ? "right" : "left"]!.y(0) : 0;
+    assert.equal(l.categoryBase, baseline);
+    for (const q of l.spots) assert.ok(Math.abs(q.y - outer.spots[q.i].y - baseline) < 1e-6);
+    assert.equal(l.titles.categoryTitle.y, l.spots[0].y);
+    assert.deepEqual(
+      l.traces.map((t) => t.samples),
+      outer.traces.map((t) => t.samples),
+    );
+    assert.doesNotMatch(await renderSVG(compileFigureInput(assertFigureSchema(doc(chart)))), /NaN|Infinity/);
+  }
+});
+
+test("an internal row avoids negative columns without displacing its ticks or its data", async () => {
+  const m: Chart = {
+    type: "comboChart",
+    x: 12,
+    y: 315,
+    width: 360,
+    height: 250,
+    left: {min: -300, max: 300},
+    categories: ["A", "B", "C", "D"],
+    categoryAxis: {onZero: true},
+    zeroLine: "center",
+    categorySize: 22,
+    categoryGap: 3,
+    categoryTicks: "between",
+    barWidth: 21,
+    barGap: 10,
+    series: [
+      {name: "(가)", kind: "bar", values: [273, 231, 198, -194]},
+      {name: "(나)", kind: "bar", values: [8, -65, 60, 208]},
+    ],
+  };
+  const {spots, traces} = comboLayout(m);
+  assert.deepEqual(
+    spots.map((q) => q.x),
+    [45, 135, 225, 315],
+  );
+  assert.equal(spots[0].labelX, spots[0].x);
+  assert.ok(spots[1].labelX < spots[1].x);
+  assert.ok(spots[3].labelX > spots[3].x);
+  assert.ok(spots.every((q) => !q.haloWidth));
+  const dense: Chart = {
+    ...m,
+    categories: ["서울", "대전", "전주", "강릉"],
+    series: m.series.map((s) => ({...s, values: s.values.map(() => -120)})),
+  };
+  const full = comboLayout(dense);
+  assert.ok(full.spots.every((q) => q.haloWidth && q.labelX === q.x));
+  assert.equal(full.traces[0].samples[2]!.x, traces[0].samples[2]!.x);
+  assert.match(await renderSVG(compileFigureInput(assertFigureSchema(doc(dense)))), /stroke="white"/);
+});

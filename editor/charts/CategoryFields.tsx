@@ -14,6 +14,21 @@ export function CategoryFields(props: ScienceProps<Chart> & { layout: ReturnType
   const n = m.categories.length
   return (
     <>
+      {l.zeroY !== undefined && (
+        <>
+          <Pick
+            label="범주 위치"
+            value={axis.onZero ? 'zero' : 'bottom'}
+            options={[
+              ['bottom', '그래프 아래'],
+              ['zero', '0 기준선'],
+            ]}
+            change={(value) => patch({ onZero: value === 'zero' })}
+          />
+          {num(['categoryGap'], '이름 간격', l.fs * 0.35, -50, 200)}
+          <p className="science-help">범주 아래의 파란 손잡이를 0선이나 아래쪽으로 끌어 옮길 수 있습니다.</p>
+        </>
+      )}
       <div className="science-row">
         <button aria-pressed={axis.spacing !== 'numeric'} onClick={() => patch({ spacing: 'even' })}>
           같은 간격

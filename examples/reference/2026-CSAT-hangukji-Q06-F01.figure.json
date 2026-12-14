@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 775, "height": 415},
+  "description": "2026-CSAT-hangukji-Q06-F01 · 두 계절의 강릉 대비 강수량 차이 · 지점의 경위도와 그래프의 수치는 인쇄 도판에서 읽은 근삿값이다 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "koreaMap",
+      "name": "강릉과 계절별 강수량을 비교한 네 지점",
+      "x": 445.01,
+      "y": 39.46,
+      "width": 322.04999999999995,
+      "height": 341.48,
+      "level": "province",
+      "view": {"east": 1117802.6, "north": 1760767.93, "km": 580.64792, "rotation": 0.0364},
+      "strokeWidth": 0.82,
+      "stroke": "#111111",
+      "fontSize": 22,
+      "regions": [],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "detail": 0.14,
+      "islandMinKm2": 1.96,
+      "frameWidth": 1.1,
+      "boundaries": false,
+      "pins": [
+        {"lon": 126.974051, "lat": 37.572907, "radius": 5.35, "label": "", "fill": "#000000"},
+        {"lon": 130.939382, "lat": 37.487352, "radius": 5.35, "label": "", "fill": "#000000"},
+        {"lon": 128.592629, "lat": 34.888714, "radius": 5.35, "label": "", "fill": "#000000"},
+        {"lon": 126.572357, "lat": 33.249228, "radius": 5.35, "label": "", "fill": "#000000"}
+      ]
+    },
+    {
+      "type": "comboChart",
+      "name": "강릉과의 계절별 강수량 차이",
+      "x": 65.19,
+      "y": 289.54,
+      "width": 356.15,
+      "height": 250.11,
+      "fontSize": 21.37,
+      "strokeWidth": 1.04,
+      "categories": ["A", "B", "C", "D"],
+      "series": [
+        {"name": "(가)", "kind": "bar", "values": [273, 231, 198, -194], "fill": "#ffffff", "strokeWidth": 0.83},
+        {"name": "(나)", "kind": "bar", "values": [8, -65, 60, 208], "fill": "#7e7e7e", "strokeWidth": 0.82}
+      ],
+      "left": {
+        "max": 300,
+        "step": 100,
+        "labelGap": 7.44,
+        "min": -300,
+        "tickLength": 0,
+        "title": {"text": "(mm)", "dx": -4.82, "dy": 6.87, "fontSize": 22.24}
+      },
+      "categorySize": 22.8,
+      "categoryGap": 2.57,
+      "categoryTicks": "between",
+      "categoryAxis": {"onZero": true},
+      "barGap": 10.12,
+      "barWidth": 20.98,
+      "zeroLine": "center",
+      "grid": "left",
+      "gridWidth": 0.91,
+      "gridDash": [3.84, 2.38],
+      "legend": {
+        "x": 92.07,
+        "y": 8.15,
+        "padding": 6.49,
+        "strokeWidth": 0.92,
+        "fontSize": 23.85,
+        "width": 172.19,
+        "swatchWidth": 15.03,
+        "swatchHeight": 14.98,
+        "rowHeight": 22.59,
+        "gap": 7.4,
+        "columns": 2
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊강수량 차이는 (가), (나) 계절의 각 ",
+      "encode": {
+        "update": {
+          "x": {"value": 28.81},
+          "y": {"value": 353.12},
+          "text": {"value": "＊강수량 차이는 (가), (나) 계절의 각 지역 강수량에서"},
+          "fontSize": {"value": 16.92},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "강릉의 각 계절 강수량을 뺀 값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 47.52},
+          "y": {"value": 374.31},
+          "text": {"value": "강릉의 각 계절 강수량을 뺀 값임."},
+          "fontSize": {"value": 17.85},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊＊1991~2020년의 평년값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 11.98},
+          "y": {"value": 396.05},
+          "text": {"value": "＊＊1991~2020년의 평년값임."},
+          "fontSize": {"value": 17.65},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(기상청)",
+      "encode": {
+        "update": {
+          "x": {"value": 423.48},
+          "y": {"value": 396.05},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 17.65},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import {comboAnchor} from "./combo-curve.js";
 export {comboCurve} from "./combo-curve.js";
-import {categoryLayout} from "./category-axis.js";
+import {categoryLayout, placeCategoryText} from "./category-axis.js";
 import type {ComboChartMark as Chart, ComboAxis, ComboSeries, ComboSide} from "./combo-types.js";
 import {AxisBreakError, cutBand, type AxisCut} from "./axis-break.js";
 import {niceStep, numericScale} from "./numeric-axis.js";
@@ -123,8 +123,36 @@ export function comboLayout(m: Chart) {
   const keys = seriesKey(m, fs, sw, comboStyle);
   const categorySize = m.categorySize ?? fs,
     leading = m.categoryLeading ?? categorySize * 1.1,
-    categoryY = (m.categoryGap ?? fs * 0.35) + categorySize * 0.5;
-  const spots = categories.map((name, i) => ({name, i, x: center(i), y: categoryY, lines: name.split("\n")}));
+    categoryBase = m.categoryAxis?.onZero ? (zeroY ?? 0) : 0,
+    categoryY = categoryBase + (m.categoryGap ?? fs * 0.35) + categorySize * 0.5;
+  const spots = categories.map((name, i) => {
+    const x = center(i),
+      lines = name.split("\n");
+    const bottom = categoryY + (lines.length - 1) * leading + categorySize * 0.47;
+    const top = categoryY - categorySize * 0.47;
+    const obstacles =
+      !categoryBase || !horizontal.show[i] || !name
+        ? []
+        : traces.flatMap(({s, samples, style}) => {
+            const q = samples[i];
+            if (!q) return [];
+            const point = s.kind !== "bar";
+            const lo = point ? q.y - style.radius : Math.min(q.base, q.y);
+            const hi = point ? q.y + style.radius : Math.max(q.base, q.y);
+            if (lo >= bottom || hi <= top || lo === hi) return [];
+            const r = (point ? style.radius : bar / 2) + style.strokeWidth / 2;
+            return [{left: q.x - r, right: q.x + r}];
+          });
+    const text = placeCategoryText(
+      x,
+      i ? horizontal.between(i - 1) : 0,
+      i + 1 < n ? horizontal.between(i) : width,
+      lines,
+      categorySize,
+      obstacles,
+    );
+    return {name, i, x, y: categoryY, lines, ...text};
+  });
   const titles = {
     left: {x: -fs * 0.82, y: -height - fs * 1.35},
     right: {x: width + fs * 0.82, y: -height - fs * 1.35},
@@ -146,6 +174,7 @@ export function comboLayout(m: Chart) {
     gap,
     ...horizontal,
     keys,
+    categoryBase,
     categorySize,
     leading,
     titles,

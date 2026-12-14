@@ -188,6 +188,32 @@ export function comboHandles(m: Chart, base: Path): Handle[] {
       ],
     })
   }
+  if (l.zeroY !== undefined && l.spots.some((q) => q.name)) {
+    const gap = m.categoryGap ?? fs * 0.35
+    const lastLine = l.spots.reduce((n, q) => Math.max(n, l.show[q.i] ? q.lines.length - 1 : 0), 0)
+    const y = l.spots[0].y + l.categorySize * 0.68 + lastLine * l.leading
+    const zero = l.zeroY
+    // Keep the drag target away from a centred legend's top grip, even
+    // when the two rows are only a few pixels apart at the current zoom.
+    const x = width * (l.keys && l.keys.x + l.keys.width / 2 < width * 0.5 ? 0.78 : 0.22)
+    labels.push({
+      x,
+      y,
+      label: '범주 이름 위치',
+      focus: 'categories',
+      cursor: 'ns-resize',
+      visual: { kind: 'comboCategories', width, x, bottom: -y, zero: zero - y },
+      drag: (_, dy, shift, free) => {
+        const pos = l.categoryBase + dy
+        const baseY = free ? l.categoryBase : Math.abs(pos - zero) < Math.abs(pos) ? zero : 0
+        const snap = !free && (shift || Math.abs(pos - baseY) <= Math.max(5, fs * 0.52))
+        return [
+          [[...base, 'categoryAxis', 'onZero'], baseY === zero],
+          [[...base, 'categoryGap'], round(clamp(gap + (snap ? 0 : pos - baseY), -50, 200))],
+        ]
+      },
+    })
+  }
   for (const q of l.headers) {
     if (!q.text) continue
     labels.push({

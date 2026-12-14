@@ -18,6 +18,24 @@ export function ColumnGrip({ shape: s, z }: { shape: ColumnShape; z: number }) {
       </>
     )
   }
+  if (s.kind === 'comboCategories') {
+    const left = -s.x * z,
+      right = (s.width - s.x) * z
+    return (
+      <g>
+        <g pointerEvents="none">
+          <path
+            className="part-guide part-detail"
+            d={`M${left} ${s.zero * z}H${right} M${left} ${s.bottom * z}H${right}`}
+          />
+          <path className="part-line part-detail" d={`M${left} -4V0H${right}V-4`} />
+        </g>
+        <rect className="handle-target" x={-21} y={-9} width={42} height={18} />
+        <rect className="control-surface" x={-15} y={-5} width={30} height={10} rx={5} />
+        <path className="glyph-line" d="M-9 0h4 M-2.6 -1.3L0 -3.6 2.6 -1.3 M-2.6 1.3L0 3.6 2.6 1.3 M5 0h4" />
+      </g>
+    )
+  }
   if (s.kind === 'comboHeading') {
     const w = Math.max(6, s.width * z * 0.5 - 5)
     return (

@@ -230,7 +230,8 @@ function appendRun(parent: Element, {data, family, script, slant}: GlyphRun, {su
 function addPlain(add: (data: string, family: string) => void, text: string, bodyFamily: string): void {
   // Answer boxes can split a title into standalone CJK punctuation runs.
   // Keep their width and export face independent of adjacent Hangul.
-  const useBody = needsCjkFace.test(text) || /[\u3001-\u301f\uff01-\uff60]/u.test(text);
+  const cjkPunctuation = /[\u3001-\u301f\uff01-\uff60]/u;
+  const useBody = needsCjkFace.test(text) || cjkPunctuation.test(text);
   let last = 0;
   function writeChunk(chunk: string): void {
     if (!useBody) return add(chunk, math);
@@ -239,7 +240,9 @@ function addPlain(add: (data: string, family: string) => void, text: string, bod
     let run = "";
     for (const ch of chunk) {
       const isDecimal = ch === "." && current === math;
-      const family = mathChar.test(ch) || isDecimal ? math :
+      // Fullwidth operators (＝, ＋, －) are math symbols in Unicode but
+      // require the CJK face, even in an otherwise numeric expression.
+      const family = (mathChar.test(ch) && !cjkPunctuation.test(ch)) || isDecimal ? math :
         dotum && !(wansung ??= wansungSyllables()).has(ch) ? gothic : bodyFamily;
       if (family !== current) {
         add(run, current);

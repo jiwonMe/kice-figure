@@ -38,9 +38,9 @@ async function render(spec: Spec): Promise<string> {
 
 test("isolated fullwidth punctuation in a footnote uses the same face as a Korean caption", async () => {
   const svg = await renderSVG(compileFigure({figureVersion:1, page:{width:130,height:46},
-    marks:["＊＊","＊각주","（", "）"].map((v,i)=>textMark(v,{x:{value:i*32},y:{value:25}}))}));
+    marks:["＊＊","＊각주","（", "）","값＝기온－평균","＜＋＞"].map((v,i)=>textMark(v,{x:{value:i*32},y:{value:25}}))}));
   const spans = elements(documentOf(svg),"tspan");
-  for (const label of ["＊＊","＊각주","（","）"]) {
+  for (const label of ["＊＊","＊각주","（","）","값＝기온－평균","＜＋＞"]) {
     const run=spans.find((el)=>el.textContent===label);
     assert.ok(run,label);
     assert.doesNotMatch(attribute(run,"font-family"),/Latin Modern/);

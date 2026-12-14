@@ -99,10 +99,14 @@ export function comboChart(m: Chart) {
       (m.categoryTicks === "between" && q.i + 1 < spots.length && (q.i + 1) % (horizontal?.every ?? 1) === 0)
     ) {
       const x = m.categoryTicks === "between" ? l.between(q.i) : q.x;
-      p.line(x, 0, x, -fs * 0.35, sw * 0.83);
+      const y = l.categoryBase;
+      const d = y === 0 ? 0 : fs * 0.175;
+      p.line(x, y + d, x, y + d - fs * 0.35, sw * 0.83);
     }
     if (!l.show[q.i]) continue;
-    q.lines.forEach((line, j) => p.text(q.x, q.y + j * l.leading, line, {fontSize: l.categorySize}, m.categories, q.i));
+    q.lines.forEach((line, j) =>
+      p.text(q.labelX, q.y + j * l.leading, line, {fontSize: l.categorySize, haloWidth: q.haloWidth}, m.categories, q.i),
+    );
   }
   offsetLabel(p, m.title, titles.title, fs);
   offsetLabel(p, m.categoryTitle, titles.categoryTitle, fs);

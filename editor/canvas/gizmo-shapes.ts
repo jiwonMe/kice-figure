@@ -318,6 +318,7 @@ export type RulerShape={vertical:boolean}&(
 export type ColumnShape =
   | {kind:'comboAnchor';dx:number;dy:number;at:number;title:string}
   | {kind:'comboHeading';width:number}
+  | {kind:'comboCategories';width:number;x:number;bottom:number;zero:number}
   | {kind:'comboNode';axis:number;value:number;radius:number;dense:boolean}
   | {kind:'comboLimit';left:boolean;max:boolean;value:number;span:number}
   | {kind:'columnBody';share?:number;width:number;height:number;horizontal:boolean;value:number}

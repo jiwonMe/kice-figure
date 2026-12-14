@@ -118,6 +118,7 @@ function Shape({shape,z}:{shape:GizmoShape;z:number}) {
     case 'bubbleCenter':
     case 'bubbleRadius':return <BubbleGrip {...{shape,z}}/>
     case 'comboAnchor':
+    case 'comboCategories':
     case 'comboHeading':
     case 'comboNode':
     case 'comboLimit':
@@ -664,6 +665,7 @@ function hint(shape:GizmoShape, label:string, focus?:string) {
     case 'bubbleCenter':return label+' · 좌표 이동 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'
     case 'bubbleRadius':return shape.scale?'기준 반지름 · 모든 원과 범례를 함께 확대·축소':label+' · 둘레를 끌어 이 원의 크기 값 조절'
     case 'comboAnchor':return label+' · 좌우로 끌기 · Shift 관측값에 맞춤 · Ctrl/⌘ 이름표 함께 이동'
+    case 'comboCategories':return label+' · 0선 또는 아래쪽으로 끌기 · Shift 가까운 쪽에 맞춤 · Ctrl/⌘ 간격만 조절'
     case 'comboHeading':return label+' · 위아래로 끌어 묶음 제목을 함께 이동 · Shift 기본 간격'
     case 'comboNode':return label+' · '+formatSize(shape.value)+' · 세로로 끌기 · Shift 눈금 맞춤 · Ctrl/⌘ 정밀 조절'
     case 'comboLimit':return label+' · '+formatSize(shape.value)+' · 세로로 끌어 범위 조절'

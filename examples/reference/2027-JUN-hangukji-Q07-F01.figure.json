@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/figure-v1.schema.json",
+  "figureVersion": 1,
+  "page": {"width": 770, "height": 402},
+  "description": "2027-JUN-hangukji-Q07-F01 · 네 지점의 1월 평균 기온과 8월 강수량 · 지점의 경위도와 그래프의 수치는 인쇄 도판에서 읽은 근삿값이다 · 2025년 1월 SGIS 행정 경계를 사용한 개략도. 원본에서 음영과 도곽을 판독했으며 도서 배치와 축척은 실제 경계에 맞춰 조정했다.",
+  "typography": "kice-print",
+  "marks": [
+    {
+      "type": "signalPlot",
+      "name": "네 지점의 겨울 평균 기온과 여름 강수량",
+      "x": 232.5486,
+      "y": 310.81,
+      "xAxis": {
+        "min": -3,
+        "max": 4,
+        "unit": 48.4428571,
+        "strokeWidth": 1.13,
+        "tickLength": 0,
+        "ticks": [
+          {"at": -3, "label": {"text": "−3", "dx": -5.73, "dy": 17.27}},
+          {"at": -2, "label": {"text": "−2", "dx": -5.73, "dy": 17.27}},
+          {"at": -1, "label": {"text": "−1", "dx": -5.73, "dy": 17.27}},
+          {"at": 0, "label": {"text": "0", "dx": 0, "dy": 17.27}},
+          {"at": 1, "label": {"text": "1", "dx": 0, "dy": 17.27}},
+          {"at": 2, "label": {"text": "2", "dx": 0, "dy": 17.27}},
+          {"at": 3, "label": {"text": "3", "dx": 0, "dy": 17.27}},
+          {"at": 4, "label": {"text": "4", "dx": -3.74, "dy": 17.27}}
+        ],
+        "title": {"text": "(℃)", "dx": 21.78, "dy": 16.96, "fontSize": 21.1}
+      },
+      "yAxis": {
+        "min": 0,
+        "max": 400,
+        "unit": 0.690575,
+        "strokeWidth": 1.13,
+        "tickLength": 0,
+        "ticks": [
+          {"at": 0, "label": {"text": "0", "dx": -11.94, "dy": 0}},
+          {"at": 100, "label": {"text": "100", "dx": -22.98, "dy": 0}},
+          {"at": 200, "label": {"text": "200", "dx": -22.98, "dy": 0}},
+          {"at": 300, "label": {"text": "300", "dx": -22.98, "dy": 0}},
+          {"at": 400, "label": {"text": "400", "dx": -22.98, "dy": 0}}
+        ],
+        "title": {"text": "(mm)", "dx": -27.16, "dy": -21.45, "fontSize": 21.94}
+      },
+      "fontSize": 21.86,
+      "strokeWidth": 1.13,
+      "frame": true,
+      "series": [
+        {
+          "kind": "curve",
+          "id": "관측값",
+          "markersOnly": true,
+          "knots": [
+            {"x": -1.9, "y": 348.55, "label": {"text": "A", "dx": -19.93, "dy": 0.88, "fontSize": 25.62}},
+            {"x": 1.0, "y": 326.52, "label": {"text": "B", "dx": -16.22, "dy": 0.65, "fontSize": 25.52}},
+            {"x": 1.09, "y": 245.26, "label": {"text": "C", "dx": -17.36, "dy": -0.25, "fontSize": 25.48}},
+            {"x": 3.6, "y": 266.72, "label": {"text": "D", "dx": -16.28, "dy": 1.37, "fontSize": 25.61}}
+          ],
+          "dot": 4.16
+        }
+      ],
+      "grid": {
+        "left": -3,
+        "right": 4,
+        "bottom": 0,
+        "top": 400,
+        "columns": [-2, -1, 0, 1, 2, 3],
+        "rows": [100, 200, 300],
+        "dash": [3.94, 2.19],
+        "strokeWidth": 0.91
+      }
+    },
+    {
+      "type": "koreaMap",
+      "name": "1월 기온과 8월 강수량을 비교한 관측 지점",
+      "x": 471.44,
+      "y": 3.52,
+      "width": 292.00000000000006,
+      "height": 389.73,
+      "level": "province",
+      "view": {"east": 1012294.7, "north": 1804997.82, "km": 395.00882},
+      "strokeWidth": 0.85,
+      "stroke": "#111111",
+      "fontSize": 22,
+      "regions": [],
+      "provinces": ["11", "28", "41", "51", "30", "36", "43", "44", "26", "27", "31", "47", "48", "29", "46", "52", "50"],
+      "insets": [
+        {"area": "ulleung", "x": 271.79, "y": 50.99, "width": 20.09, "height": 20.09, "padding": 5.42},
+        {"area": "dokdo", "x": 280.43, "y": 71.08, "width": 11.45, "height": 11.45, "padding": 4.72},
+        {"area": "jeju", "x": 224.0, "y": 343.71, "width": 68, "height": 46.01, "mainIsland": true, "padding": 4.2}
+      ],
+      "detail": 0.13,
+      "islandMinKm2": 1.46,
+      "frameWidth": 1.25,
+      "outline": {"stroke": "#111111", "strokeWidth": 0.93, "dash": [4, 2.2], "mainland": true},
+      "pins": [
+        {"lon": 126.96196, "lat": 37.573058, "label": "", "fill": "#000000", "radius": 4.21},
+        {"lon": 129.379039, "lat": 36.955572, "label": "", "fill": "#000000", "radius": 4.21},
+        {"lon": 126.824953, "lat": 35.152036, "label": "", "fill": "#000000", "radius": 4.21},
+        {"lon": 129.039232, "lat": 35.138527, "label": "", "fill": "#000000", "radius": 4.21}
+      ]
+    },
+    {
+      "type": "verticalText",
+      "x": 25.48,
+      "y": 130.12,
+      "text": "8월 강수량",
+      "fontSize": 19.46,
+      "lineHeight": 19.12,
+      "wordGap": 8.27
+    },
+    {
+      "type": "text",
+      "name": "1월 평균 기온",
+      "encode": {
+        "update": {
+          "x": {"value": 256.65},
+          "y": {"value": 355.93},
+          "text": {"value": "1월 평균 기온"},
+          "fontSize": {"value": 20.33},
+          "align": {"value": "center"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "＊ 1991~2020년의 평년값임.",
+      "encode": {
+        "update": {
+          "x": {"value": 6.42},
+          "y": {"value": 384.94},
+          "text": {"value": "＊ 1991~2020년의 평년값임."},
+          "fontSize": {"value": 17.49},
+          "align": {"value": "left"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "(기상청)",
+      "encode": {
+        "update": {
+          "x": {"value": 465.48},
+          "y": {"value": 384.94},
+          "text": {"value": "(기상청)"},
+          "fontSize": {"value": 17.49},
+          "align": {"value": "right"},
+          "baseline": {"value": "middle"},
+          "fill": {"value": "#111111"}
+        }
+      }
+    }
+  ]
+}

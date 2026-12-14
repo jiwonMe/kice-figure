@@ -336,6 +336,41 @@ export default {
     assert.equal((await get()).series[2].label.text, "지점 C");
     await shot("climate-label");
   },
+  async categoryZero({page, get, insert, wait, h, shot, drag, pick}) {
+    await insert("기온·강수량 차이");
+    const current = await get();
+    const grip = h("범주 이름 위치");
+    const top = async (target) => (await target.boundingBox()).y;
+    const labels = page.locator(".drawing text").filter({hasText: /^A$/}).first();
+    const y = await top(labels);
+    const start = await top(grip);
+    await pick("편집 대상", "categories");
+    await pick("범주 위치", "zero");
+    const mid = await top(grip);
+    assert.ok(start - mid > 45);
+    assert.ok(Math.abs(y - (await top(labels)) - (start - mid)) < 0.5);
+    await shot("category-zero");
+    await page.keyboard.down("Shift");
+    await drag(grip, 0, (start - mid) * 0.78);
+    await page.keyboard.up("Shift");
+    await wait();
+    assert.equal((await get()).categoryAxis.onZero, false);
+    assert.ok(Math.abs((await top(grip)) - start) < 0.5);
+    await drag(grip, 0, mid - start + 2);
+    const placed = await get();
+    assert.equal(placed.categoryAxis.onZero, true);
+    assert.deepEqual(placed.series, current.series);
+    assert.ok(Math.abs((await top(grip)) - mid) < 0.5);
+    await page.keyboard.down("Control");
+    await drag(grip, 0, 6);
+    await page.keyboard.up("Control");
+    await wait();
+    assert.ok(Math.abs((await top(grip)) - mid - 6) < 0.5);
+    assert.equal((await get()).categoryAxis.onZero, true);
+    await page.keyboard.press("Control+z");
+    await wait();
+    assert.deepEqual(await get(), placed);
+  },
   async climateDelta({page, get, insert, tap, wait, h, shot, drag, pick}) {
     await insert("기온·강수량 차이");
     const m = await get();

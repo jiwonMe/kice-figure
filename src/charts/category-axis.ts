@@ -6,6 +6,8 @@ export interface CategoryAxis {
   spacing?: "even" | "numeric";
   /** Show the first, every nth and the last item, without dropping observations. */
   every?: number;
+  /** Place the category labels, title and ticks on a visible zero reference. */
+  onZero?: boolean;
   grid?: "center" | "between";
   gridWidth?: number;
   gridDash?: number[];
@@ -45,6 +47,37 @@ export function groupCategories(m: Chart, span: number): Chart {
   const n = Math.ceil(m.categories.length / Math.max(1, span));
   const labels = Array.from({length: n}, (_, i) => old?.labels[i] ?? "묶음 " + (i + 1));
   return {...m, categoryAxis: {...axis, groups: {...old, span, labels}}};
+}
+
+/** Keep a label in its own category. A single negative bar usually only
+ * needs a small horizontal adjustment. When a whole slot is occupied,
+ * leave the label centred and print a narrow white halo behind the type. */
+export function placeCategoryText(
+  center: number,
+  left: number,
+  right: number,
+  lines: string[],
+  size: number,
+  obstacles: {left: number; right: number}[],
+) {
+  const standard = {labelX: center, haloWidth: 0};
+  if (!obstacles.length) return standard;
+  const half = lines.reduce((a, line) => Math.max(a, printLabelWidth(line, size) / 2), 0) + size * 0.095;
+  const blocked = obstacles.filter((q) => q.right > left && q.left < right).sort((a, b) => a.left - b.left);
+  if (!blocked.some((q) => q.left < center + half && q.right > center - half)) return standard;
+  let best = Infinity;
+  let edge = left;
+  function assess(end: number) {
+    if (end - edge < 2 * half) return;
+    const x = Math.max(edge + half, Math.min(center, end - half));
+    if (Math.abs(x - center) < Math.abs(best - center)) best = x;
+  }
+  for (const q of blocked) {
+    assess(q.left);
+    edge = Math.max(edge, q.right);
+  }
+  assess(right);
+  return Number.isFinite(best) ? {labelX: best, haloWidth: 0} : {labelX: center, haloWidth: size * 0.14};
 }
 
 export function categoryLayout(m: Chart) {
