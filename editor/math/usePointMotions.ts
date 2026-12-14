@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { canChooseDrive, pointMotions, type Motion } from '../../src/math/motion/inputs'
 import type { MathDiagramMark } from '../../src/math/types'
 import type { Source } from '../../src/math/source'
+import { functionConstants } from '../../src/math/motion/constants'
 import { studyMath, type Output } from './math-runtime'
 
 type Studies = { output: Output; motions: Map<string, Motion>; traced?: string }
@@ -13,6 +14,7 @@ export function usePointMotions(
   focus?: string,
   zoom?: number,
   drive?: string,
+  menuOpen = false,
 ) {
   const raw = useMemo(() => pointMotions(src), [src])
   const [measured, record] = useState<Studies>()
@@ -20,14 +22,17 @@ export function usePointMotions(
   useEffect(() => {
     const frame = output.inspection.frame
     const item = focus && raw.get(focus)
-    if (!frame || !item || !canChooseDrive(item)) return
+    if (!frame || !item) return
+    const known = motions.get(item.id)
+    const inspectConstants = !!(menuOpen && zoom && functionConstants(src, item.id).length)
+    if (!canChooseDrive(item) && !inspectConstants) return
     // Hover only tests mobility. Trace the selected drive after the
     // pointer settles. A zoom or a different drive changes that trace.
     const key = zoom ? JSON.stringify([focus, drive, zoom]) : undefined
-    if (motions.get(item.id) !== item && (!key || measured?.traced === key)) return
+    if (known !== item && (!key || measured?.traced === key) && (!inspectConstants || known?.constants)) return
     let cancel: (() => void) | undefined
     const timer = setTimeout(() => {
-      const trace = zoom ? { zoom, drive } : undefined
+      const trace = zoom ? { zoom, drive, inspectConstants } : undefined
       cancel = studyMath(mark, { frame, id: item.id, trace }, (result) => {
         if (result)
           record({ output, motions: new Map(motions).set(item.id, result), traced: key ?? measured?.traced })
@@ -37,6 +42,6 @@ export function usePointMotions(
       clearTimeout(timer)
       cancel?.()
     }
-  }, [mark.dsl, mark.width, focus, raw, output, motions, measured, zoom, drive])
+  }, [mark.dsl, mark.width, focus, raw, output, motions, measured, zoom, drive, menuOpen, src])
   return motions
 }

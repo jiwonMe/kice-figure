@@ -75,7 +75,35 @@ export default {
     await action.click();
     await wait(410);
     await moved(h("P"), start, 0, 0, 0.1);
-    assert.match((await get()).dsl, /@let: coef_f2 = 1\n/);
+    const single = (await get()).dsl;
+    assert.match(single, /@let: coef_f2 = 1\n/);
+    await h("P").click({button: "right"});
+    const slope = page.getByRole("menuitem", {name: "f의 2 연결", exact: true});
+    await slope.waitFor();
+    await page.getByText("함수 상수 연결", {exact: true}).waitFor();
+    await shot("math-link-second-coefficient");
+    await slope.click();
+    await wait(400);
+    const linked = (await get()).dsl;
+    assert.match(linked, /@let: coef_f = 2\n/);
+    assert.match(linked, /@let: coef_f2 = 1\n/);
+    await moved(h("P"), start, 0, 0, 0.1);
+    await drag(h("P"), 14, 6);
+    await wait(430);
+    await moved(h("P"), start, 14, 0);
+    assert.equal((await get()).dsl.replace(/^@let: coef_f = .*$/m, "@let: coef_f = 2"), linked);
+    await h("P").click({button: "right"});
+    await page.getByRole("menuitem", {name: "f의 상수 2만"}).click();
+    const another = (await get()).dsl;
+    await drag(h("P"), 10, -5);
+    await wait(430);
+    await moved(h("P"), start, 24, 0);
+    assert.equal((await get()).dsl.replace(/^@let: coef_f2 = .*$/m, "@let: coef_f2 = 1"), another);
+    for (const before of [another, linked, single]) {
+      await page.keyboard.press("ControlOrMeta+z");
+      await wait(270);
+      assert.equal((await get()).dsl, before);
+    }
   },
   async mathNearby({page, get, shot, wait, drag}) {
     await page.getByLabel("JSON 파일 열기").setInputFiles("test/math/fixtures/chord.kicedraw");

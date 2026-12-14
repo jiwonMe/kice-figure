@@ -52,7 +52,11 @@ export function connectConstant(dsl: string, item: Constant): string {
   args[arg] = '"' + expr.slice(0, start) + "(${" + variable + "})" + expr.slice(start + text.length) + '"';
   source.lines[row.index] = formatRow(row, {}, args);
   const first = source.rows[0].index;
-  const name = (curve + "의 상수").slice(0, 16);
+  // Distinguish multiple terms from one curve in the drive menu and
+  // inspector, including when their current values happen to be equal.
+  const index = variable.slice(("coef_" + curve).length);
+  const suffix = "의 상수" + (index ? " " + index : "");
+  const name = curve.slice(0, 16 - suffix.length) + suffix;
   source.lines.splice(first, 0, "# " + variable + ": " + name, "@let: " + variable + " = " + text);
   return source.lines.join("\n");
 }

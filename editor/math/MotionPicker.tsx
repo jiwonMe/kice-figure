@@ -261,6 +261,13 @@ export function MotionPicker({
                     : '연결된 식과 작도 조건에 따라 위치가 정해져요.'}
             </div>
           )}
+          <DriveOptions m={m} row={row} drive={drive} ins={ins} choose={choose} />
+          {current && constants.length > 0 && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuLabel>함수 상수 연결</DropdownMenuLabel>
+            </>
+          )}
           {constants.map((item) => (
             <DropdownMenuItem
               key={item.variable}
@@ -279,7 +286,6 @@ export function MotionPicker({
               </code>
             </DropdownMenuItem>
           ))}
-          <DriveOptions m={m} row={row} drive={drive} ins={ins} choose={choose} />
           <DropdownMenuSeparator />
           {canPosition && (
             <DropdownMenuItem onSelect={() => position('coordinates')}>

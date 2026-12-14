@@ -381,6 +381,56 @@ test("ambiguity preserves the untouched source until a particular coefficient is
   assert.throws(() => solveMotion(fixed.m, {...target, frame: fixed.inspection.frame!, constant: "discover"}), /조건/);
 });
 
+test("linking a slope after the intercept keeps both inputs distinct and preserves the measured point", () => {
+  const a = view(readFileSync("test/math/fixtures/two-coefficients.kicedraw", "utf8"));
+  const id = "P";
+  const first = studyPoint(a.m, id, a.inspection.frame!)!.constants!.find((c) => c.text === "1")!;
+  const b = view(connectConstant(a.dsl, first));
+  const hover = studyPoint(b.m, id, b.inspection.frame!)!;
+  assert(!hover.fixed && !hover.constants && !hover.prospective);
+  const menu = studyPoint(b.m, id, b.inspection.frame!, {zoom: 1, inspectConstants: true})!;
+  assert.deepEqual(
+    menu.drives.map((d) => d.name),
+    hover.drives.map((d) => d.name),
+  );
+  assert(!menu.prospective);
+  assert.deepEqual(
+    menu.constants!.map((c) => c.text),
+    ["2"],
+  );
+  const c = view(connectConstant(b.dsl, menu.constants![0]));
+  delta(a.points.P, c.points.P, 0, 0);
+  const both = studyPoint(c.m, id, c.inspection.frame!)!;
+  const singles = both.drives.filter((d) => d.inputs.length === 1);
+  assert.equal(singles.length, 2);
+  assert.notEqual(singles[0].caption, singles[1].caption);
+  for (const [name, other] of [
+    ["coef_f", "coef_f2 = 1"],
+    ["coef_f2", "coef_f = 2"],
+  ]) {
+    const d = view(c.solve([id], {x: 13, y: 3}, "변수 " + name).dsl);
+    delta(a.points.P, d.points.P, 13, 0);
+    assert(d.dsl.includes("@let: " + other + "\n"));
+  }
+});
+test("a local path slider can independently change the curve without giving up its parameter", () => {
+  const a = view(source('f: Function("x^2+2", xMin=-2,xMax=2)\nP: PointOnPath(f,t=0.6)'));
+  const menu = studyPoint(a.m, "P", a.inspection.frame!, {zoom: 1, inspectConstants: true})!;
+  assert.equal(menu.local, "path");
+  assert(!menu.prospective);
+  assert.deepEqual(
+    menu.constants!.map((c) => c.text),
+    ["2"],
+  );
+  const b = view(connectConstant(a.dsl, menu.constants![0]));
+  const info = studyPoint(b.m, "P", b.inspection.frame!)!;
+  assert(!info.drives[0].support);
+  const guide = info.drives.find((q) => q.support)!;
+  const c = view(b.solve(["P"], {x: 10, y: 11}, guide.name).dsl);
+  delta(a.points.P, c.points.P, 0, 11);
+  assert(c.dsl.includes("t=0.6"));
+});
+
 test("coefficient choices exclude powers, named inputs, branch indices, bounds and ineffective terms", () => {
   const a = view(
     source('f: Function("x^2-2*x", xMin=-1,xMax=3)\nP: Intersect(f,Axis(x),index=0)\nQ: Intersect(f,Axis(x),index=1)'),

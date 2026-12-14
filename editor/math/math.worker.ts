@@ -1,6 +1,5 @@
 import { nearbyPointEdit, type PointAttempt } from '../../src/math/motion/nearby'
-import type { TraceRequest } from '../../src/math/motion/locus'
-import { studyPoint } from '../../src/math/motion/study'
+import { studyPoint, type StudyRequest } from '../../src/math/motion/study'
 import { solveMotion, type MotionRequest } from '../../src/math/motion/solve'
 import { arrangeLabels } from '../../src/math/arrange'
 import { inspectMath } from '../../src/math/inspect'
@@ -21,7 +20,7 @@ export type Request = {
   arrange?: boolean | string[]
   motion?: MotionRequest
   nearby?: PointAttempt
-  study?: { id: string; frame: MotionRequest['frame']; trace?: TraceRequest }
+  study?: { id: string; frame: MotionRequest['frame']; trace?: StudyRequest }
 }
 export type Reply =
   | { id: number; studied: ReturnType<typeof studyPoint> }

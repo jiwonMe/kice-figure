@@ -74,7 +74,9 @@ export function effectiveDrives(s: Source, m: MathDiagramMark, motion: Motion): 
   return {...motion, drives, fixed: !drives.length};
 }
 
-export function studyPoint(m: MathDiagramMark, id: string, frame: Frame, trace?: TraceRequest): Motion | undefined {
+export type StudyRequest = TraceRequest & {inspectConstants?: boolean};
+
+export function studyPoint(m: MathDiagramMark, id: string, frame: Frame, trace?: StudyRequest): Motion | undefined {
   const src = readSource(m.dsl);
   const s = src.frame ? src : readSource(setFrame(m.dsl, frame));
   const raw = pointMotions(s).get(id);
@@ -94,7 +96,10 @@ export function studyPoint(m: MathDiagramMark, id: string, frame: Frame, trace?:
         return at && {x: at[0], y: at[1]};
       });
     }
-    return motion;
+    // A path slider or a previously bound term does not exhaust the
+    // formula. Only the explicit menu should inspect other terms. Never
+    // change the default drive or run extra solves on a hover or drag.
+    if (!trace?.inspectConstants) return motion;
   }
 
   // An intersection of two literal functions has no inputs yet. Probe each
@@ -103,7 +108,7 @@ export function studyPoint(m: MathDiagramMark, id: string, frame: Frame, trace?:
   const candidates = functionConstants(s, id);
   if (!candidates.length) return motion;
   const at = measure(s, m.width, [id], [])([]);
-  if (!at) return motion;
+  if (!at) return {...motion, constants: []};
   let prospective: Drive | undefined;
   const constants = candidates.filter((item) => {
     const next = readSource(connectConstant(s.lines.join("\n"), item));
@@ -125,7 +130,7 @@ export function studyPoint(m: MathDiagramMark, id: string, frame: Frame, trace?:
   });
   // Sampling uses a private source. Hover, selection and a cancelled
   // gesture must never turn a formula literal into a document edit.
-  if (constants.length !== 1 || !prospective) return {...motion, constants};
+  if (!motion.fixed || constants.length !== 1 || !prospective) return {...motion, constants};
   if (trace) {
     const next = readSource(connectConstant(s.lines.join("\n"), constants[0]));
     const run = measure(next, m.width, [id], prospective.inputs);

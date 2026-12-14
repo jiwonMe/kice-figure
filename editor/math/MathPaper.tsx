@@ -91,6 +91,7 @@ export function MathPaper(props: Props) {
   const { drivers, prefer } = props.choices
   const [anchor, spotlight] = useState<string>()
   const focus = props.pointView?.highlighted ?? anchor
+  const [expanded, expand] = useState(false)
   const motions = usePointMotions(
     mark,
     output,
@@ -98,8 +99,8 @@ export function MathPaper(props: Props) {
     tool === 'select' ? (focus ?? (selected.length === 1 ? selected[0] : hover)) : undefined,
     !focus && selected.length === 1 ? z : undefined,
     drivers.get(focus ?? selected[0]),
+    expanded,
   )
-  const [expanded, expand] = useState(false)
   const [waitingForConstant, deferGesture] = useState<MotionRequest>()
   useEffect(() => {
     if (!expanded) deferGesture(undefined)
