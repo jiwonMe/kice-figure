@@ -1,3 +1,5 @@
+import {relationControls, type RelationAxis} from "../relations/controls.js";
+import {place, type Positions} from "../relations/locus.js";
 import {applyDragSettings, savedCaption} from "./drag-settings.js";
 import {parentsOf} from "../edit.js";
 import {inputsOf, sliderValue} from "../parameters.js";
@@ -14,6 +16,7 @@ export type Input = {
   peer?: string;
   /** The normalized parameter on a circle wraps through zero. */
   circular?: boolean;
+  relation?: RelationAxis;
   title?: string;
   value: number;
   lo?: number;
@@ -193,7 +196,12 @@ function lineTranslation(s: Source, path: Declaration, inputs: Input[]): Drive |
   // Linking the two X coordinates leaves their numeric Y pair available
   // to an existing translation grip, and conversely.
   const controls = inputs
-    .filter((v) => v.owner === a && inputs.some((w) => w.owner === b && v.field === w.field))
+    .filter(
+      (v) =>
+        (v.field === "x" || v.field === "y") &&
+        v.owner === a &&
+        inputs.some((w) => w.owner === b && v.field === w.field),
+    )
     .map((v) => ({...v, peer: b}));
   if (controls.length) return {name: a + " · " + b, inputs: controls};
 }
@@ -201,8 +209,9 @@ function lineTranslation(s: Source, path: Declaration, inputs: Input[]): Drive |
 /** Stop traversal at the closest independent controls. The default
  * projection moves its source, leaving its supporting line intact.
  * The user may switch the driving point without altering the DSL. */
-export function pointMotions(s: Source): Motions {
+export function pointMotions(s: Source, positions?: Positions): Motions {
   const variables = parameters(s);
+  const bound = relationControls(s, positions);
   // A free origin may share its two coordinates with a curve or a fill
   // seed. Keep those controls selectable without translating the entire
   // construction when the user resizes its attached dimensions.
@@ -223,8 +232,9 @@ export function pointMotions(s: Source): Motions {
     if (!q || visiting.has(id)) return [];
     if (known.has(id)) return known.get(id)!;
     visiting.add(id);
-    const own = unique(ownFields(s, q, variables));
-    const local = own.some((v) => v.owner === "@") ? undefined : localPoint(q);
+    const binding = bound.get(id);
+    const own = binding?.input ? [binding.input] : unique(ownFields(s, q, variables));
+    const local = binding || own.some((v) => v.owner === "@") ? undefined : localPoint(q);
     const sources = parentsOf(s, q).filter((k) => s.byId.get(k)?.section === "objects");
     const anchor = [
       "Projection",
@@ -259,6 +269,14 @@ export function pointMotions(s: Source): Motions {
       }
     }
     if (pointKinds.has(q.kind)) {
+      if (binding) {
+        // The target can be a midpoint which shares one of its ancestors
+        // with the reference segment. Keep the reference handles available
+        // in the menu, but leave them out of the default gesture.
+        const fixed = new Set(binding.sources);
+        const independent = values.filter((v) => !fixed.has(v.owner));
+        if (independent.length) values = independent;
+      }
       const dimensions = values.filter((v) => !coordinates.has(keyOf(v)));
       if (!local && dimensions.length && dimensions.length < values.length) {
         other = unique([...other, ...values.filter((v) => coordinates.has(keyOf(v)))]);
@@ -274,7 +292,8 @@ export function pointMotions(s: Source): Motions {
         drives.push(...groupInputs(other).filter((d) => !used.has(d.name)));
       }
       for (const drive of drives) drive.caption = driveCaption(drive);
-      result.set(id, {id, local, sources, drives, fixed: !local && !drives.length});
+      const links = binding ? [...new Set([...sources, ...binding.sources])] : sources;
+      result.set(id, {id, local, sources: links, drives, fixed: !local && !drives.length});
       values = drives[0]?.inputs ?? [];
     }
     visiting.delete(id);
@@ -319,7 +338,8 @@ export function pointMotions(s: Source): Motions {
       // individual endpoints selectable, including when one is inert.
       const together = lineTranslation(s, q, extra);
       if (together) pairs.push(together);
-      for (const parent of parentsOf(s, q)) if (s.byId.get(parent)?.section === "objects") pending.add(parent);
+      for (const parent of result.get(id)?.sources ?? parentsOf(s, q))
+        if (s.byId.get(parent)?.section === "objects") pending.add(parent);
     }
     for (const key of [m.id, ...pending]) {
       for (const v of options(key)) if (!used.has(keyOf(v))) candidates.push(v);
@@ -408,7 +428,10 @@ export function inputWriter(s: Source, inputs: Input[]) {
       }
       const q = s.byId.get(owner)!;
       const patch = row(owner);
-      if (q.kind === "FreePoint") {
+      if (inputs[i].relation) {
+        const p = place(inputs[i].relation!.track, values[i]);
+        patch.p = [p.x, p.y].map((n) => String(Math.abs(n) < 1e-12 ? 0 : Number(n.toPrecision(14))));
+      } else if (q.kind === "FreePoint") {
         const j = field === "x" ? 0 : 1;
         patch.p[j] = String(values[i]);
         if (peer) {

@@ -83,7 +83,7 @@ export function PointScrub({ id, mark, source, fields, preview, proposal, apply,
       {fields.map((field, index) => {
         const active = trial?.index === index
         const n = active ? trial.value : shown ? displayedControl(shown, field) : field.value
-        const text = Number(n.toPrecision(6)) + (field.unit ?? '')
+        const text = Number(n.toPrecision(field.unit === '°' ? 4 : 5)) + (field.unit ?? '')
         const problem = active && (trial.problem || (clipped ? '놓으면 여백을 확인합니다.' : error))
         return (
           <button
@@ -94,7 +94,7 @@ export function PointScrub({ id, mark, source, fields, preview, proposal, apply,
             data-invalid={!!problem || undefined}
             aria-label={id + ' ' + field.name + ' 조절'}
             aria-description={text + ' · 좌우로 끌기 · 클릭해서 입력 · Shift 10배 · Alt 미세 조정'}
-            data-value={text}
+            data-value={Number(n.toPrecision(9)) + (field.unit ?? '')}
             onPointerDown={(e) => {
               if (e.button !== 0 || !e.isPrimary) return
               e.preventDefault()

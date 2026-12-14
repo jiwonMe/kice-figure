@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { CircleDot, Diamond, EyeOff, Minus, Plus, Search, X, ScanSearch } from 'lucide-react'
 import { Popover } from 'radix-ui'
 import { automaticPoints } from '../../src/math/motion/visibility'
+import { diagramMotions } from './usePointMotions'
 import { readSource } from '../../src/math/source'
 import { kindTitle, rowLabel, displayLabel } from '../../src/math/edit'
 import { toggleIds } from '../../src/math/manipulate'
-import { choice, pointMotions } from '../../src/math/motion/inputs'
+import { choice } from '../../src/math/motion/inputs'
 import type { MathDiagramMark } from '../../src/math/types'
 import { peekMath, type Output } from './math-runtime'
 import { useMathActions } from './MathProvider'
@@ -108,7 +109,7 @@ function Points({ output, z, close }: { output: Output; z: number; close: () => 
   const list = useRef<HTMLDivElement>(null)
   const entries = useMemo(() => {
     const s = readSource(output.dsl)
-    const motions = pointMotions(s)
+    const motions = diagramMotions(s, output)
     const automatic = automaticPoints(s, output.inspection, motions, z)
     return [...motions].flatMap(([id, motion]) => {
       if (!output.inspection.points[id]) return []

@@ -1,5 +1,7 @@
 import { ParameterRange } from './ParameterRange'
-import { labelPt, resizeLabel } from '../../src/math/dials'
+import { referencePoints } from './usePointMotions'
+import { hasRelations, relations } from '../../src/math/relations/spec'
+import { labelPt, resizeLabel, relationDial } from '../../src/math/dials'
 import { inputsOf, setInputs, setSlider } from '../../src/math/parameters'
 import { useRef, useEffect, useState, type ChangeEvent } from 'react'
 import {
@@ -226,6 +228,7 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
   const q = s.byId.get(ids[0])
   if (!q) return null
   const { id, kind, fields: f } = q
+  const bound = kind === 'FreePoint' ? relationDial(s, id, referencePoints(s, d.result)) : undefined
   const note = s.notes.get(id)?.fields ?? {}
   const point = pointKinds.has(kind),
     path = pathKinds.has(kind)
@@ -242,7 +245,10 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
   return (
     <section className="km-section ms-inspect">
       <h3>
-        <Crosshair /> {ids.length === 1 ? id + ' · ' + kindTitle(q) : ids.length + '개 선택'}
+        <Crosshair />{' '}
+        {ids.length === 1
+          ? id + ' · ' + (bound !== undefined ? '조건이 있는 점' : kindTitle(q))
+          : ids.length + '개 선택'}
         <span className="ms-space" />
         <button title="선택한 원문 보기" onClick={() => source(q.index)}>
           <CodeXml />
@@ -274,7 +280,17 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
               ))}
             </div>
           )}
-          {kind === 'FreePoint' && q.positional.some((v) => Number.isFinite(+v)) && (
+          {bound && (
+            <MathField
+              name={bound.name}
+              value={bound.value}
+              step={bound.bounds[2]}
+              min={bound.bounds[0]}
+              max={bound.bounds[1]}
+              save={(n) => edit(() => bound.set(+n), bound.name)}
+            />
+          )}
+          {kind === 'FreePoint' && bound === undefined && q.positional.some((v) => Number.isFinite(+v)) && (
             <div className="ms-pair">
               {q.positional.map(
                 (v, i) =>
@@ -445,6 +461,7 @@ export function SelectionPanel({ draft: d, remove, source, choose }: Actions) {
 }
 export function ElementList({ draft: d, choose, source }: Omit<Actions, 'remove'>) {
   const ref = useRef<HTMLDivElement>(null)
+  const linked = new Set(hasRelations(d.source) ? relations(d.source).map((r) => r.target) : [])
   const rows = d.source.rows.filter((q) => q.kind !== 'Annotation')
   useEffect(() => {
     ref.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' })
@@ -474,9 +491,13 @@ export function ElementList({ draft: d, choose, source }: Omit<Actions, 'remove'
               onClick={(e) => choose(toggleIds(d.selected, q.id, e.shiftKey || e.metaKey || e.ctrlKey))}
               onDoubleClick={() => source(q.index)}
             >
-              <span className={isFree(q) ? 'ms-dot' : pointKinds.has(q.kind) ? 'ms-link' : 'ms-dash'} />
+              <span
+                className={
+                  isFree(q) && !linked.has(q.id) ? 'ms-dot' : pointKinds.has(q.kind) ? 'ms-link' : 'ms-dash'
+                }
+              />
               <b>{q.id}</b>
-              <span>{kindTitle(q)}</span>
+              <span>{isFree(q) && linked.has(q.id) ? '조건이 있는 점' : kindTitle(q)}</span>
             </button>
           ))}
         </div>

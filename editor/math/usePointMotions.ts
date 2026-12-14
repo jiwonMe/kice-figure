@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
+import { coordinates } from '../../src/math/coordinates'
+import { hasRelations } from '../../src/math/relations/spec'
 import { canChooseDrive, pointMotions, type Motion } from '../../src/math/motion/inputs'
 import type { MathDiagramMark } from '../../src/math/types'
 import type { Source } from '../../src/math/source'
@@ -6,6 +8,17 @@ import { functionConstants } from '../../src/math/motion/constants'
 import { studyMath, type Output } from './math-runtime'
 
 type Studies = { output: Output; motions: Map<string, Motion>; traced?: string }
+
+export function referencePoints(src: Source, output?: Output) {
+  if (!output || !hasRelations(src)) return
+  const { points, frame } = output.inspection
+  if (!frame) return
+  const view = coordinates(frame, output.scene)
+  return new Map(Object.entries(points).map(([id, p]) => [id, view.world(p)]))
+}
+export function diagramMotions(src: Source, output: Output) {
+  return pointMotions(src, referencePoints(src, output))
+}
 
 export function usePointMotions(
   mark: MathDiagramMark,
@@ -16,7 +29,7 @@ export function usePointMotions(
   drive?: string,
   menuOpen = false,
 ) {
-  const raw = useMemo(() => pointMotions(src), [src])
+  const raw = useMemo(() => diagramMotions(src, output), [src, output])
   const [measured, record] = useState<Studies>()
   const motions = measured?.output === output ? measured.motions : raw
   useEffect(() => {

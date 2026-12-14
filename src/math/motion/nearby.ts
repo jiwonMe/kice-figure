@@ -1,4 +1,7 @@
 import {checkSuneungDsl} from "#kicedraw-engine";
+import {computedReferences} from "../relations/geometry.js";
+import {solvedSource} from "../relations/solve.js";
+import {parameter} from "../relations/locus.js";
 import {setFrame} from "../edit.js";
 import {inputsOf} from "../parameters.js";
 import {readSource, engineInput, type Source} from "../source.js";
@@ -10,7 +13,7 @@ export type PointAttempt = {ids: string[]; proposed: string};
  * domain of its movement. Only retrace the independent numeric controls
  * the gesture actually changed. Never rewrite an expression or an index. */
 function transition(s: Source, target: Source, ids: string[]) {
-  const motions = pointMotions(s);
+  const motions = pointMotions(s, computedReferences(s));
   const values = inputsOf(target);
   const items = new Map<string, Input>();
   for (const id of ids) {
@@ -40,12 +43,16 @@ function transition(s: Source, target: Source, ids: string[]) {
       v.owner === "@"
         ? values.get(v.field)?.value
         : q?.kind === "FreePoint"
-          ? +q.positional[v.field === "x" ? 0 : 1]
+          ? v.relation
+            ? parameter(v.relation.track, {x: +q.positional[0], y: +q.positional[1]})
+            : +q.positional[v.field === "x" ? 0 : 1]
           : q && +q.fields[v.field];
     if (next === undefined || !Number.isFinite(next) || v.value === next) continue;
     const diff = next - v.value;
     changes.push(v);
-    delta.push(v.circular ? diff - Math.round(diff) : diff);
+    delta.push(
+      v.circular ? diff - Math.round(diff) : v.field === "bearing" ? diff - 360 * Math.round(diff / 360) : diff,
+    );
   }
   if (!changes.length) return;
   const write = inputWriter(s, changes);
@@ -68,8 +75,8 @@ export function nearbyPointEdit(original: string, attempt: PointAttempt): string
   const candidate = transition(src, target, attempt.ids);
   if (!candidate) return;
   const printable = (ratio: number) => {
-    const dsl = candidate(ratio);
     try {
+      const dsl = solvedSource(candidate(ratio));
       const input = engineInput(readSource(dsl), "mathjax");
       const report = checkSuneungDsl(input.dsl, {
         printPreset: "suneung",

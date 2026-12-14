@@ -1,3 +1,4 @@
+import {hasRelations, relations} from "./relations/spec.js";
 import {formatRow, readSource, type Source} from "./source.js";
 import {linkedPoints} from "./dependencies.js";
 import {inputsOf, type Parameter} from "./parameters.js";
@@ -51,6 +52,7 @@ export function coordinateLinks(s: Source): CoordinateLink[] {
 
 export function linkableAxes(s: Source, ids: string[]) {
   if (ids.length < 2 || ids.length > 24 || new Set(ids).size !== ids.length) return [];
+  if (hasRelations(s) && relations(s).some((r) => r.target && ids.includes(r.target))) return [];
   return axes.filter((key) =>
     ids.every((id) => {
       const q = s.byId.get(id);

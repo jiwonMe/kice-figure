@@ -1,3 +1,4 @@
+import {parameter} from "../relations/locus.js";
 import {numericExpression} from "../../workspace/numeric-expression.js";
 import {inputsOf} from "../parameters.js";
 import {normalized, snapSliders, inputWriter, type Drive, type Input} from "./inputs.js";
@@ -54,6 +55,14 @@ export function controlValues(source: Source, id: string, drive: Drive): Control
   }
   return fields.map((input): ControlValue => {
     const {owner, field, value, title, peer} = input;
+    if (input.relation)
+      return {
+        input,
+        name: title!,
+        value,
+        step: field === "bearing" ? 1 : 0.01,
+        ...(field === "bearing" && {unit: "°"}),
+      };
     if (owner === "@") return {input, name: title ?? field, value, step: input.step ?? 0.01};
     const q = source.byId.get(owner);
     const prefix = owner === id ? "" : owner + " ";
@@ -92,6 +101,8 @@ export function offsetControl(
 export function displayedControl(source: Source, field: ControlValue) {
   const {owner, field: key, value} = field.input;
   const row = source.byId.get(owner);
+  if (field.input.relation && row)
+    return parameter(field.input.relation.track, {x: +row.positional[0], y: +row.positional[1]});
   const number =
     owner === "@"
       ? inputsOf(source).get(key)?.value

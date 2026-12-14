@@ -1,3 +1,5 @@
+import {computedReferences} from "../relations/geometry.js";
+import {solvedSource} from "../relations/solve.js";
 import {traceLocus, type TraceRequest} from "./locus.js";
 import {variations} from "./variations.js";
 import {measure} from "./measure.js";
@@ -77,9 +79,10 @@ export function effectiveDrives(s: Source, m: MathDiagramMark, motion: Motion): 
 export type StudyRequest = TraceRequest & {inspectConstants?: boolean};
 
 export function studyPoint(m: MathDiagramMark, id: string, frame: Frame, trace?: StudyRequest): Motion | undefined {
-  const src = readSource(m.dsl);
-  const s = src.frame ? src : readSource(setFrame(m.dsl, frame));
-  const raw = pointMotions(s).get(id);
+  const dsl = solvedSource(m.dsl);
+  const src = readSource(dsl);
+  const s = src.frame ? src : readSource(setFrame(dsl, frame));
+  const raw = pointMotions(s, computedReferences(s)).get(id);
   if (!raw) return;
   const motion = effectiveDrives(s, m, raw);
   if (!motion.fixed) {
@@ -88,7 +91,10 @@ export function studyPoint(m: MathDiagramMark, id: string, frame: Frame, trace?:
     const d = choice(motion, trace?.drive);
     const row = s.byId.get(id)!;
     const bounded = !!d?.inputs[0]?.step;
-    const native = motion.local || (!bounded && (row.kind === "PointOnPath" || row.kind === "ClosestPointOnPath"));
+    const native =
+      motion.local ||
+      (d?.inputs[0]?.relation && d.inputs[0].owner === id && "radius" in d.inputs[0].relation.track) ||
+      (!bounded && (row.kind === "PointOnPath" || row.kind === "ClosestPointOnPath"));
     if (trace && d?.axis && d.inputs.length === 1 && !d.tracks?.length && (!native || d.support)) {
       const run = measure(s, m.width, [id], d.inputs);
       d.locus = traceLocus(d.inputs[0], trace.zoom, (v) => {

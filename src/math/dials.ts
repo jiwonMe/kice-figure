@@ -14,7 +14,9 @@ import {
 import {readLights, circleFill, setLight, defaultLight, radialControl} from "./lighting.js";
 import {rowLabel, setAxes} from "./edit.js";
 import {inputsOf, setInputs} from "./parameters.js";
-import {pointMotions} from "./motion/inputs.js";
+import {relationControls} from "./relations/controls.js";
+import type {Positions} from "./relations/locus.js";
+import {inputWriter, pointMotions} from "./motion/inputs.js";
 type Bounds = [number, number, number];
 export type Dial = {name: string; chip: string; value: number; bounds: Bounds; set: (value: number) => string};
 export type Switch = {name: string; active: boolean; set: (enabled: boolean) => string};
@@ -81,7 +83,22 @@ export function lineWidth(s: Source, q: Declaration) {
 }
 /** Same operations for the floating bar, artboard inspector and the math
  * studio. Only expose literal values; expressions remain linked to inputs. */
-export function dialsFor(dsl: string, ids: string[]) {
+export function relationDial(s: Source, id: string, positions?: Positions): Dial | null | undefined {
+  const item = relationControls(s, positions).get(id);
+  if (!item) return;
+  const q = item.input;
+  if (!q) return null;
+  const bearing = q.field === "bearing";
+  return {
+    name: q.title!,
+    chip: bearing ? "방향각" : q.title!,
+    value: tidy(q.value),
+    bounds: bearing ? degrees : [q.lo ?? both[0], both[1], 0.01],
+    set: (value) => inputWriter(s, [q])([value]),
+  };
+}
+
+export function dialsFor(dsl: string, ids: string[], positions?: Positions) {
   const s = readSource(dsl);
   const rows = ids.flatMap((id) => s.byId.get(id) ?? []);
   const q = rows[0];
@@ -116,7 +133,9 @@ export function dialsFor(dsl: string, ids: string[]) {
             );
         }
       }
-      if (q.kind === "FreePoint" || q.kind === "Text")
+      const bound = free ? relationDial(s, q.id, positions) : undefined;
+      if (bound) numbers.push(bound);
+      if ((free && bound === undefined) || q.kind === "Text")
         for (const [i, key] of ["x", "y"].entries()) {
           add(
             (free ? "점 " : "글자 ") + key.toUpperCase(),

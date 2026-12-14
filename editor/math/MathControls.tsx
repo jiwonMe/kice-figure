@@ -13,6 +13,7 @@ import { marginHint } from './frame-recovery'
 import { useEffect, useState } from 'react'
 import type { MathDiagramMark as Sheet } from '../../src/math/types'
 import { readSource } from '../../src/math/source'
+import { referencePoints } from './usePointMotions'
 import { dialsFor } from '../../src/math/dials'
 import { Toggle } from '../properties/DialFields'
 import { Section, Numeric } from '../properties/PropertyControls'
@@ -28,7 +29,6 @@ export function MathControls(props: ScienceProps<Sheet>) {
   const math = useMathActions()
   const [output, setOutput] = useState<Output>()
   const [error, warn] = useState('')
-  const s = readSource(m.dsl)
   const ready = peekMath(m) ?? (output?.dsl === m.dsl && output.scene.width === m.width ? output : undefined)
   useEffect(() => {
     if (peekMath(m)) return
@@ -45,10 +45,12 @@ export function MathControls(props: ScienceProps<Sheet>) {
       live = false
     }
   }, [m])
+  const dsl = ready?.dsl ?? m.dsl
+  const s = readSource(dsl)
   const status = ready?.scene
   const frame = ready?.inspection.frame
   const start = () => math.edit(m, base, math.selected[0])
-  const { numbers, switches, count } = dialsFor(m.dsl, math.selected)
+  const { numbers, switches, count } = dialsFor(dsl, math.selected, referencePoints(s, ready))
   function set(next: () => string, merge?: string) {
     try {
       update([[[...base, 'dsl'], next()]], merge)
@@ -79,7 +81,7 @@ export function MathControls(props: ScienceProps<Sheet>) {
             표시 점검 {status.warnings.length}건<ChevronRight />
           </button>
         ) : null}
-        {dataTab ? <pre>{m.dsl}</pre> : null}
+        {dataTab ? <pre>{dsl}</pre> : null}
         <div className="mc-row">
           <button onClick={() => math.edit(m, base, undefined, 'source')}>
             <Code2 />
@@ -123,7 +125,7 @@ export function MathControls(props: ScienceProps<Sheet>) {
             />
           )}
           {frame && (
-            <button className="mc-file" title={marginHint} onClick={() => set(() => expandFrame(m.dsl, frame))}>
+            <button className="mc-file" title={marginHint} onClick={() => set(() => expandFrame(dsl, frame))}>
               <Scan />
               여백 늘리기<span>범위 +20%</span>
             </button>

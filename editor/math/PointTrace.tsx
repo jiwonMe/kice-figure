@@ -1,7 +1,7 @@
 import { kindTitle } from '../../src/math/edit'
 import { length } from '../../src/math/coordinates'
 import { coordinateLinks } from '../../src/math/coordinate-links'
-import { isFree, type Declaration, type Source } from '../../src/math/source'
+import type { Declaration, Source } from '../../src/math/source'
 import type { TraceArm } from '../../src/math/motion/locus'
 import { choice, type Motion } from '../../src/math/motion/inputs'
 import { centerId, external, pointAxis, shiftBy, toward } from '../../src/math/motion/local'
@@ -32,6 +32,12 @@ export function motionHint(motion: Motion, q: Declaration, name?: string) {
   const mode = choice(motion, name)
   const drive = mode?.caption ?? mode?.name
   const menu = motion.drives.length > 1 ? ' · 우클릭으로 이동 기준 선택' : ' · 우클릭으로 좌표 입력'
+  const grip = mode?.inputs[0]
+  if (grip?.owner === q.id && grip.relation)
+    return [
+      grip.title!,
+      ('radius' in grip.relation.track ? '길이를 유지하며 회전' : '표시된 방향으로 이동') + menu,
+    ]
   if (mode?.inactive) return ['현재 위치 고정', '다른 이동 기준을 선택하세요' + menu]
   if (mode?.custom && motion.local === 'free' && mode.inputs.length === 1)
     return [mode.inputs[0].field === 'x' ? '가로 이동' : '세로 이동', '선택한 축만 이동' + menu]
@@ -66,7 +72,10 @@ export function motionHint(motion: Motion, q: Declaration, name?: string) {
         ? '우클릭으로 함수의 상수를 연결하면 점을 끌 수 있어요'
         : '고정된 작도 관계 · 두 번 클릭해 라벨 편집',
     ]
-  return [kindTitle(q) + ' 이동', drive + ' 연동' + menu + ' · Shift 방향 고정']
+  return [
+    (q.kind === 'FreePoint' ? '조건에 맞춰' : kindTitle(q)) + ' 이동',
+    drive + ' 연동' + menu + ' · Shift 방향 고정',
+  ]
 }
 function grip(id: string | undefined, z: number) {
   if (!id) return
@@ -149,7 +158,7 @@ export function PointTrace({ source, q, motion, ins, z, drive, interactive }: Pr
   const hit = interactive ? q.id : undefined
   const { points, paths } = ins
   const group = choice(motion, drive) ?? motion.prospective
-  if (group?.inactive || (isFree(q) && !group?.support)) return null
+  if (group?.inactive || (motion.local === 'free' && !group?.support)) return null
   const direction = group?.axis === undefined && !group?.support ? pointAxis(q, points) : group?.axis
   const track =
     q.kind === 'PointOnPath'
@@ -159,8 +168,14 @@ export function PointTrace({ source, q, motion, ins, z, drive, interactive }: Pr
         : undefined
   const curve = (id: string) => paths[id] || ins.guides?.[id]
   const tracks = group?.locus ? [] : (track && !group?.support ? [track] : (group?.tracks ?? [])).filter(curve)
+  const input = group?.inputs[0]
+  const constrained = input?.owner === q.id ? input.relation : undefined
   const ring =
-    !group?.support && (q.kind === 'RotatePoint' || q.kind === 'ArcEnd') ? points[centerId(q)] : undefined
+    constrained && 'radius' in constrained.track
+      ? points[constrained.origin]
+      : !group?.support && (q.kind === 'RotatePoint' || q.kind === 'ArcEnd')
+        ? points[centerId(q)]
+        : undefined
   const locus = group?.locus
   const arms =
     direction && !tracks.length && !ring

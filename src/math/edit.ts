@@ -18,6 +18,7 @@ import {
   type Source,
   type Fields,
 } from "./source.js";
+import {isRelation, titles, type RelationKind} from "./relations/spec.js";
 import {parentsOf} from "./dependencies.js";
 import {pruneCoordinateLinks} from "./coordinate-links.js";
 import {isDeletedDragSetting} from "./motion/drag-settings.js";
@@ -80,6 +81,7 @@ export const objectNames: Record<string, string> = {
   SpherePlane: "구의 단면",
 };
 export function kindTitle(q: Declaration) {
+  if (isRelation(q)) return titles[q.kind as RelationKind];
   if (q.kind === "FreePoint" && !isFree(q)) return "수식으로 정한 점";
   if (q.kind === "AngleAnnotation" && unquote(q.fields.markKind) === "right") return "직각 표시";
   return Object.hasOwn(objectNames, q.kind) ? objectNames[q.kind] : q.kind;

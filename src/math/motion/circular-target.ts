@@ -21,11 +21,12 @@ export function circularTarget(s: Source, width: number, request: MotionRequest,
     delta,
     coordinates,
   } = request;
-  if (id !== input.owner || !coordinates) return;
+  const relation = input.relation && "radius" in input.relation.track ? input.relation : undefined;
+  if (id !== input.owner || (!coordinates && !relation)) return;
   const row = s.byId.get(id)!;
   const angle = input.field === "angle" && (row.kind === "RotatePoint" || row.kind === "ArcEnd");
-  if (!angle && !input.circular) return;
-  const center = angle ? centerId(row) : s.byId.get(row.positional[0])?.fields.center;
+  if (!angle && !input.circular && !relation) return;
+  const center = relation?.origin ?? (angle ? centerId(row) : s.byId.get(row.positional[0])?.fields.center);
   if (!center || !s.byId.has(center)) return;
   const p = measure(s, width, [id, center], [])([]);
   if (!p) return;
@@ -42,5 +43,5 @@ export function circularTarget(s: Source, width: number, request: MotionRequest,
   if (input.circular) return +((theta / tau + 1) % 1).toPrecision(14);
   const diff = theta - Math.atan2(-y, x);
   const turn = diff - Math.round(diff / tau) * tau;
-  return +(input.value + turn * (row.kind === "RotatePoint" ? 360 / tau : 1)).toPrecision(14);
+  return +(input.value + turn * (relation || row.kind === "RotatePoint" ? 360 / tau : 1)).toPrecision(14);
 }

@@ -9,6 +9,7 @@ import seismic from "./editor-cases/seismic.mjs";
 import gridMap from "./editor-cases/grid-map.mjs";
 import probability from "./editor-cases/probability.mjs";
 import pointSelection from "./editor-cases/math/point-selection.mjs";
+import mathRelations from "./editor-cases/math/relations.mjs";
 import pointScrub from "./editor-cases/math/point-scrub.mjs";
 import pointControls from "./editor-cases/math/point-controls.mjs";
 import motion from "./editor-cases/math/point-motion.mjs";
@@ -39,6 +40,7 @@ const tests = {
   ...pointSelection,
   ...pointControls,
   ...pointScrub,
+  ...mathRelations,
   ...motion,
   ...mathAssets,
   ...pointBrowser,

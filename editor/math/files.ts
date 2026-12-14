@@ -1,7 +1,7 @@
 import type { MathDiagramMark as Sheet } from '../../src/math/types'
 import { readSource, checkWidth, maxSourceLength } from '../../src/math/source'
 import { download } from '../model'
-import { loadMath, type Output } from './math-runtime'
+import { loadMath, peekMath, type Output } from './math-runtime'
 
 export function readMathFile(file: File) {
   if (file.size > maxSourceLength * 4) throw Error('수학 원본은 60,000자까지 열 수 있습니다.')
@@ -11,7 +11,8 @@ export async function mathDocument(raw: string) {
   const mm = checkWidth(readSource(raw).mm)
   const width = Math.round((mm * 300) / 25.4)
   const m: Sheet = { type: 'mathDiagram', x: 0, y: 0, width, dsl: raw }
-  const { scene } = await loadMath(m)
+  const { scene, dsl } = await loadMath(m)
+  m.dsl = dsl
   return { figureVersion: 1, page: { width, height: Math.round(scene.height) }, background: 'white', marks: [m] }
 }
 export async function mathExample(code: string) {
@@ -21,7 +22,11 @@ export async function mathExample(code: string) {
   return { title: item.code + ' · ' + item.title, figure: await mathDocument(item.dsl) }
 }
 export function exportSource(m: Sheet) {
-  download((m.name || '수학 작도') + '.kicedraw', m.dsl.trimEnd() + '\n', 'text/plain;charset=utf-8')
+  download(
+    (m.name || '수학 작도') + '.kicedraw',
+    (peekMath(m)?.dsl ?? m.dsl).trimEnd() + '\n',
+    'text/plain;charset=utf-8',
+  )
 }
 export function exportSvg(m: Sheet, result: Output) {
   download((m.name || '수학 작도') + '.svg', result.svg, 'image/svg+xml')

@@ -1,3 +1,5 @@
+import {computedReferences} from "../relations/geometry.js";
+import {solvedSource} from "../relations/solve.js";
 import {readSource} from "../source.js";
 import {setFrame} from "../edit.js";
 import type {Frame, MathDiagramMark, Vec} from "../types.js";
@@ -47,9 +49,10 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
     if (result.dsl === dsl) return {...result, dsl: m.dsl};
     return {...result, detail: item.curve + "의 " + item.text + " → " + result.detail.split(" ").at(-1)};
   }
+  if (m.dsl.includes("---constraints---")) m = {...m, dsl: solvedSource(m.dsl)};
   const original = readSource(m.dsl);
   const s = original.frame ? original : readSource(setFrame(m.dsl, frame));
-  const map = pointMotions(s);
+  const map = pointMotions(s, computedReferences(s));
   const list = ids.flatMap((id) => {
     let motion = map.get(id);
     if (!motion) return [];
@@ -82,7 +85,7 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
     return v;
   };
   const direct =
-    inputs.length === 1 && ids.length === 1 && request.coordinates
+    inputs.length === 1 && ids.length === 1 && (request.coordinates || inputs[0].relation)
       ? circularTarget(s, m.width, request, inputs[0])
       : undefined;
   const end = direct != null && at ? probe([direct]) : undefined;
@@ -132,12 +135,13 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
   const detail = inputs.flatMap((q, i) => {
     if (q.value === values[i]) return [];
     if (q.peer) return [(q.field === "x" ? "Δx " : "Δy ") + Number((values[i] - q.value).toFixed(4))];
-    const key = q.owner === "@" ? (q.title ?? q.field) : q.owner + "." + q.field;
+    const key = q.title ?? (q.owner === "@" ? q.field : q.owner + "." + q.field);
     const value = normalized(q, values[i]);
     const digits = q.step && q.step < 0.0001 ? Math.min(16, 1 - Math.floor(Math.log10(q.step))) : 4;
     return [key + " " + Number(value.toFixed(digits))];
   });
-  const dsl = distance < (request.coordinates ? 1e-7 : 0.001) ? m.dsl : inputWriter(s, fields)(expand(values));
+  const dsl =
+    distance < (request.coordinates ? 1e-7 : 0.001) ? m.dsl : solvedSource(inputWriter(s, fields)(expand(values)));
   return {
     dsl,
     distance,

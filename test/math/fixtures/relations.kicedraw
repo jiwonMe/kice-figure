@@ -1,0 +1,22 @@
+@version: "1.1.0"
+@printWidthMm: 60
+@frame: x=-5, y=-4, width=14, height=14
+A: FreePoint(0, 0)
+B: FreePoint(4, 0)
+C: FreePoint(0, 3)
+D: FreePoint(3, 4) # adjustable
+M: MidPoint(A, B)
+T: MidPoint(C, D)
+H: Projection(D onto A -> B)
+AB: Segment(A -> B)
+CD: Segment(C -> D)
+---constraints---
+eq: EqualLength(A, B, C, D)
+---annotations---
+ann_A: Annotation(A, visible=true, pointSize=3, label="$\mathrm{A}$", labelPosition="bottom")
+ann_B: Annotation(B, visible=true, pointSize=3, label="$\mathrm{B}$", labelPosition="bottom")
+ann_C: Annotation(C, visible=true, pointSize=3, label="$\mathrm{C}$", labelPosition="left")
+ann_D: Annotation(D, visible=true, pointSize=3, label="$\mathrm{D}$", labelPosition="right")
+ann_T: Annotation(T, visible=true, pointSize=2, label="$\mathrm{T}$", labelPosition="top")
+ann_M: Annotation(M, visible=true, pointSize=2, label="$\mathrm{M}$", labelPosition="bottom")
+ann_H: Annotation(H, visible=true, pointSize=0)

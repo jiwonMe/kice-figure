@@ -47,8 +47,8 @@ export function MathLayer({
         renaming={renaming}
         context={(m) => math.edit(mark, markPath(id), m.hit.id ?? m.ids[0])}
         commit={async ({ dsl }) => {
-          await loadMath({ ...mark, dsl })
-          return update([[[...markPath(id), 'dsl'], dsl]])
+          const ready = await loadMath({ ...mark, dsl })
+          return update([[[...markPath(id), 'dsl'], ready.dsl]])
         }}
         warn={(e) => warn(e instanceof Error ? e.message : String(e))}
       />

@@ -7,12 +7,13 @@ import {
 } from "#kicedraw-engine";
 import type {MathDiagramMark, MathScene, Diagnostic, Frame} from "./types.js";
 import {checkWidth, engineInput, maxSourceLength, readSource, unquote} from "./source.js";
+import {resolveRelations} from "./relations/solve.js";
 import {regionLights} from "./lighting.js";
 import {vectors} from "./vectors.js";
 type Options = Parameters<typeof exportSvgFromString>[1];
 type Report = ReturnType<typeof checkSuneungDsl>;
 type Svg = ReturnType<typeof exportSvgFromString>;
-export type MathResult = {scene: MathScene; svg: string; labels: Frame[]; autoFrame?: Frame};
+export type MathResult = {scene: MathScene; svg: string; labels: Frame[]; autoFrame?: Frame; solvedDsl?: string};
 
 export class ConstructionError extends Error {
   constructor(readonly errors: Diagnostic[]) {
@@ -34,7 +35,13 @@ export function settings(m: MathDiagramMark) {
   const options: Options = {printPreset: "suneung", outputWidthMm: mm, includeBackground: false, hatchAsLines: true};
   if (source.frame && source.frame.height / source.frame.width > 30)
     throw Error("도면이 너무 깁니다. 프레임 비율을 조정하세요.");
-  return {source, renderer, options} as const;
+  const resolved = resolveRelations(source);
+  return {
+    source: resolved,
+    renderer,
+    options,
+    solvedDsl: resolved === source ? undefined : resolved.lines.join("\n"),
+  } as const;
 }
 function issues(arr: Diagnostic[], extra: number) {
   return arr.map((q) => ({...q, line: Math.max(1, q.line - extra)}));
@@ -48,6 +55,7 @@ function result(
   out: Svg,
   extra: number,
   renderer: MathScene["renderer"],
+  solvedDsl?: string,
   fallback = false,
 ): MathResult {
   const {width} = m;
@@ -74,6 +82,7 @@ function result(
   return {
     svg,
     labels,
+    ...(solvedDsl && {solvedDsl}),
     ...(autoFrame && {autoFrame}),
     scene: {
       width,
@@ -114,7 +123,7 @@ function emptySheet(source: ReturnType<typeof readSource>, report: Report): Svg 
 /** For synchronous Vega compilation use the Upmath assets already shipped or
  * fetched by ClassGeo. The editor and CLI use renderMath for first use. */
 export function renderMathSync(m: MathDiagramMark, localFallback = false): MathResult {
-  const {source, renderer, options} = settings(m);
+  const {source, renderer, options, solvedDsl} = settings(m);
   const engine = localFallback ? "mathjax" : renderer;
   const {dsl, extra} = engineInput(source, engine);
   try {
@@ -126,6 +135,7 @@ export function renderMathSync(m: MathDiagramMark, localFallback = false): MathR
       emptySheet(source, report) ?? exportSvgFromString(dsl, options),
       extra,
       engine,
+      solvedDsl,
       localFallback,
     );
   } catch (e) {
@@ -135,14 +145,14 @@ export function renderMathSync(m: MathDiagramMark, localFallback = false): MathR
 }
 
 export async function renderMath(m: MathDiagramMark): Promise<MathResult> {
-  const {source, renderer, options} = settings(m);
+  const {source, renderer, options, solvedDsl} = settings(m);
   if (renderer === "mathjax") return renderMathSync(m);
   const {dsl, extra} = engineInput(source, "upmath");
   try {
     const report = await checkSuneungDslAsync(dsl, options);
     check(report, extra);
     const out = emptySheet(source, report) ?? (await exportSvgFromStringAsync(dsl, options));
-    return result(m, report, out, extra, "upmath");
+    return result(m, report, out, extra, "upmath", solvedDsl);
   } catch (e) {
     // Invalid constructions are not typesetting failures. Keep the exact
     // object and line, never ask the model for an automatic second attempt.

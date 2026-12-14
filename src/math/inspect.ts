@@ -11,6 +11,7 @@ import type {MathResult} from "./render.js";
  * tangencies, constraints and projections as in the actual print. No
  * approximate reimplementation of those constructions in the UI. */
 export function inspectMath(m: MathDiagramMark, print: MathResult, sample = true): MathInspection {
+  if (print.solvedDsl) m = {...m, dsl: print.solvedDsl};
   const original = readSource(m.dsl);
   // Freeze the actual print viewport before revealing hidden anchors.
   // Neither the extra points nor the probe's print margins may shift it.

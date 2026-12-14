@@ -18,6 +18,7 @@ let serial = 0
 const cache = new Map<string, Output>()
 const requests = new Map<string, Promise<Output>>()
 type Job = {
+  sourceKey?: string
   transient: boolean
   timer: ReturnType<typeof setTimeout>
   reject: (e: Error) => void
@@ -73,6 +74,9 @@ function build() {
         return
       }
       const signatureKey = signature({ width: value.scene.width, dsl: value.dsl })
+      // A portable file can enter with unsolved coordinates. Both the
+      // imported mark and the solved version must be printable on first load.
+      if (job.sourceKey && job.sourceKey !== signatureKey) cache.set(job.sourceKey, value)
       cache.delete(signatureKey)
       cache.set(signatureKey, value)
       // Keep simple drags fast without keeping dozens of intricate solid views.
@@ -126,6 +130,7 @@ export function loadMath(
     const send = (local: boolean) =>
       worker?.postMessage({ id, mark: m, local, arrange, motion, nearby, transient } satisfies Request)
     const job: Job = {
+      sourceKey: !edit && !arrange ? requestKey : undefined,
       transient,
       resolve,
       reject,
