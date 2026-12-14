@@ -1,6 +1,6 @@
 import { useEffect, type RefObject } from 'react'
 import type { Vec } from '../../src/math/types'
-import { canChooseDrive, type Motions } from '../../src/math/motion/inputs'
+import { hasPointMenu, type Motions } from '../../src/math/motion/inputs'
 
 type Commands = {
   paper: RefObject<SVGSVGElement | null>
@@ -73,7 +73,7 @@ export function usePointKeys({
       }
       if (e.key === 'F10' && e.shiftKey && ids.length === 1) {
         const m = motions.get(ids[0])
-        if (m && canChooseDrive(m)) {
+        if (m && hasPointMenu(m)) {
           take()
           select(ids)
           open()

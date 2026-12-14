@@ -13,7 +13,7 @@ import { toggleIds, pointT, constrained, centerOf, type Handle } from '../../src
 import { canPick, type Tool, type Hit } from '../../src/math/construction'
 import { usePointMotions } from './usePointMotions'
 import { connectConstant } from '../../src/math/motion/constants'
-import { canChooseDrive, choice } from '../../src/math/motion/inputs'
+import { hasPointMenu, choice } from '../../src/math/motion/inputs'
 import type { MotionRequest } from '../../src/math/motion/solve'
 import { usePointKeys } from './usePointKeys'
 import { pointIntent } from '../../src/math/motion/intent'
@@ -88,9 +88,10 @@ export function MathPaper(props: Props) {
     ? choice(selectedPoint, driver?.id === selectedPoint.id ? driver.name : undefined)?.name
     : undefined
   useEffect(() => {
-    if (!selectedPoint || !canChooseDrive(selectedPoint)) expand(false)
+    if (!selectedPoint || !hasPointMenu(selectedPoint)) expand(false)
   }, [selectedPoint])
   const [draft, show] = useState<Output>()
+  const [positionPreview, previewPosition] = useState<Output>()
   const [drill, dive] = useState(false)
   useEffect(() => {
     if (!direct) return
@@ -129,6 +130,7 @@ export function MathPaper(props: Props) {
     version.current++
     queue.next = undefined
     show(undefined)
+    previewPosition(undefined)
     outline(undefined)
     point(undefined)
     measure('')
@@ -474,7 +476,7 @@ export function MathPaper(props: Props) {
     const ids = h && !selected.includes(h.id) ? [h.id] : selected
     if (h) select(ids)
     const motion = h && motions.get(h.id)
-    if (h && h.part === 'point' && ids.length === 1 && motion && canChooseDrive(motion)) {
+    if (h && h.part === 'point' && ids.length === 1 && motion && hasPointMenu(motion)) {
       expand(true)
       return
     }
@@ -519,7 +521,8 @@ export function MathPaper(props: Props) {
     } else
       props.context({ x: e.clientX, y: e.clientY, hit: worldPoint(e, pos(e.currentTarget, e), h), ids: [h.id] })
   }
-  const visible = draft ?? output
+  const displayed = draft ?? positionPreview
+  const visible = displayed ?? output
   const name = renaming ? src.byId.get(renaming) : undefined
   const axis = renaming?.startsWith('@axis:')
     ? axesInfo(src, output.labels)?.labels.find((q) => '@axis:' + q.key === renaming)
@@ -575,13 +578,13 @@ export function MathPaper(props: Props) {
             <rect width={scene.width} height={scene.height} fill={'url(#' + id + ')'} pointerEvents="none" />
           </>
         )}
-        {direct && draft && (
+        {direct && displayed && (
           <rect width={scene.width} height={scene.height} fill="white" fillOpacity={0.94} pointerEvents="none" />
         )}
-        {(!direct || draft) && <MathInk scene={visible.scene} />}
+        {(!direct || displayed) && <MathInk scene={visible.scene} />}
         {tool === 'select' && src.meta.has('axes') && (
           <AxisGrips
-            source={draft ? readSource(visible.dsl) : src}
+            source={displayed ? readSource(visible.dsl) : src}
             output={visible}
             z={z}
             show={drill || (!direct && !selected.length)}
@@ -634,10 +637,14 @@ export function MathPaper(props: Props) {
         <MotionPicker
           m={selectedPoint}
           row={src.byId.get(selectedPoint.id)!}
-          ins={ins}
+          key={selectedPoint.id}
+          source={src}
+          output={output}
+          mark={mark}
+          proposal={positionPreview}
+          preview={previewPosition}
+          apply={(dsl) => void submitEdit(dsl, [selectedPoint.id])}
           z={z}
-          width={scene.width * z}
-          height={scene.height * z}
           drive={drive}
           open={expanded}
           expand={expand}

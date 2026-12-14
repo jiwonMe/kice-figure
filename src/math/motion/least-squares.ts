@@ -31,7 +31,12 @@ function leastSquares(columns: number[][], target: number[]) {
 /** Project a pointer delta to the reachable locus. No symbolic terms are
  * rewritten. Invalid trials (no real intersection, singular tangent etc.)
  * are backed off. Work is bounded even if the requested point is fixed. */
-export function closestMotion(inputs: Input[], move: number[], probe: (values: number[]) => number[] | undefined) {
+export function closestMotion(
+  inputs: Input[],
+  move: number[],
+  probe: (values: number[]) => number[] | undefined,
+  precise = false,
+) {
   const start = inputs.map((v) => v.value);
   let values = start;
   const initial = probe(values);
@@ -40,8 +45,11 @@ export function closestMotion(inputs: Input[], move: number[], probe: (values: n
   const target = move.map((v, i) => initial[i] + v);
   let error = norm2(move);
   const inactive = new Set<number>();
-  const n = Math.min(9, Math.max(2, Math.floor(50 / (inputs.length + 2))));
-  for (let pass = 0; pass < n && error > 0.000001; pass++) {
+  const n = precise
+    ? Math.min(16, Math.max(5, Math.floor(90 / (inputs.length + 2))))
+    : Math.min(9, Math.max(2, Math.floor(50 / (inputs.length + 2))));
+  const tolerance = precise ? 1e-14 : 1e-6;
+  for (let pass = 0; pass < n && error > tolerance; pass++) {
     const columns = inputs.map((p, j) => {
       if (inactive.has(j)) return current.map(() => 0);
       const h = Math.max(1, Math.abs(values[j])) * (pass === 0 ? 0.001 : 0.00002);
@@ -72,7 +80,11 @@ export function closestMotion(inputs: Input[], move: number[], probe: (values: n
     const diff = steps.map((d, i) => {
       const q = inputs[i];
       const trust =
-        q.field === "angle" ? 80 : q.field === "t" && q.hi === 1 ? 0.32 : Math.max(1, Math.abs(q.value)) * 2;
+        q.field === "angle"
+          ? 80
+          : q.circular || (q.field === "t" && q.hi === 1)
+            ? 0.32
+            : Math.max(1, Math.abs(q.value)) * 2;
       return Math.max(-trust, Math.min(trust, d * scales[i]));
     });
     let accepted = false;
@@ -82,7 +94,7 @@ export function closestMotion(inputs: Input[], move: number[], probe: (values: n
       const candidate = probe(trial);
       if (!candidate) continue;
       const loss = norm2(subtract(target, candidate));
-      if (loss >= error - Math.max(1e-8, error * 1e-8)) continue;
+      if (loss >= error - Math.max(tolerance * 0.01, error * 1e-8)) continue;
       error = loss;
       current = candidate;
       values = trial;
@@ -93,9 +105,11 @@ export function closestMotion(inputs: Input[], move: number[], probe: (values: n
   }
   // Keep unchanged source values byte-for-byte. Do not accumulate derivative
   // noise in free coordinates or @let declarations over repeated edits.
-  const clean = values.map((v, i) => (Math.abs(v - start[i]) < 1e-8 ? start[i] : Number(v.toPrecision(10))));
+  const clean = values.map((v, i) =>
+    Math.abs(v - start[i]) < (precise ? 1e-12 : 1e-8) ? start[i] : Number(v.toPrecision(precise ? 13 : 10)),
+  );
   const end = probe(clean);
-  const reached = end && norm2(subtract(end, target)) <= error + 0.0001;
+  const reached = end && norm2(subtract(end, target)) <= error + tolerance * 100;
   return {
     values: reached ? clean : values,
     error: Math.sqrt(error),

@@ -1,12 +1,20 @@
 import {readSource} from "../source.js";
 import {setFrame} from "../edit.js";
 import type {Frame, MathDiagramMark, Vec} from "../types.js";
-import {choice, inputWriter, keyOf, pointMotions} from "./inputs.js";
+import {choice, inputWriter, keyOf, normalized, pointMotions} from "./inputs.js";
+import {circularTarget} from "./circular-target.js";
 import {measure} from "./measure.js";
 import {effectiveDrives} from "./study.js";
 import {closestMotion} from "./least-squares.js";
 
-export type MotionRequest = {ids: string[]; delta: Vec; frame: Frame; drive?: string};
+export type MotionRequest = {
+  ids: string[];
+  delta: Vec;
+  frame: Frame;
+  drive?: string;
+  /** For numeric entry, an omitted coordinate is allowed to follow the construction. */
+  coordinates?: "x" | "y" | "xy";
+};
 export type Response = {dsl: string; detail: string; error: number; distance: number};
 
 export function solveMotion(m: MathDiagramMark, request: MotionRequest): Response {
@@ -38,16 +46,38 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
       inputs,
       true,
     );
-  const result = closestMotion(
-    inputs,
-    list.flatMap(() => [delta.x, delta.y]),
-    (values) => (at && values.every((v, i) => initial[i] === v) ? at : probe(values)),
-  );
+  const select = (v: number[]) => {
+    if (request.coordinates === "x") return v.filter((_, i) => i % 2 === 0);
+    if (request.coordinates === "y") return v.filter((_, i) => i % 2 === 1);
+    return v;
+  };
+  const direct =
+    inputs.length === 1 && ids.length === 1 && request.coordinates
+      ? circularTarget(s, m.width, request, inputs[0])
+      : undefined;
+  const end = direct != null && at ? probe([direct]) : undefined;
+  const result =
+    direct != null && end && at
+      ? {
+          values: [direct],
+          distance: Math.hypot(end[0] - at[0], end[1] - at[1]),
+          error: Math.hypot(...select([end[0] - at[0] - delta.x, end[1] - at[1] - delta.y])),
+          stationary: false,
+        }
+      : closestMotion(
+          inputs,
+          select(list.flatMap(() => [delta.x, delta.y])),
+          (values) => {
+            const point = at && values.every((v, i) => initial[i] === v) ? at : probe(values);
+            return point && select(point);
+          },
+          !!request.coordinates,
+        );
   const {values, error, distance} = result;
   // A drag may start before the hover probe returns. Only try a different
   // default when the current inputs have no effect in *any* direction.
   // Dragging perpendicular to a valid path must never reshape that path.
-  if (result.stationary && distance < 0.001 && ids.length === 1) {
+  if (!request.coordinates && result.stationary && distance < 0.001 && ids.length === 1) {
     const motion = map.get(ids[0])!;
     const first = motion.drives[0].name;
     if (motion.drives.length > 1 && (!drive || first === drive)) {
@@ -59,9 +89,9 @@ export function solveMotion(m: MathDiagramMark, request: MotionRequest): Respons
     if (q.value === values[i]) return [];
     if (q.peer) return [(q.field === "x" ? "Δx " : "Δy ") + Number((values[i] - q.value).toFixed(4))];
     const key = q.owner === "@" ? (q.title ?? q.field) : q.owner + "." + q.field;
-    return [key + " " + Number(values[i].toFixed(4))];
+    return [key + " " + Number(normalized(q, values[i]).toFixed(4))];
   });
-  const dsl = distance < 0.001 ? m.dsl : inputWriter(s, inputs)(values);
+  const dsl = distance < (request.coordinates ? 1e-7 : 0.001) ? m.dsl : inputWriter(s, inputs)(values);
   return {
     dsl,
     distance,

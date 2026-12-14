@@ -1,0 +1,118 @@
+import { axesInfo } from '../../src/math/axes'
+import { coordinates } from '../../src/math/coordinates'
+import type { Source } from '../../src/math/source'
+import type { MathInspection, Vec } from '../../src/math/types'
+import type { Output } from './math-runtime'
+
+// Sample the actual curves once per selection. Keep the floating control
+// clear of the drawing even when there is no label near an inclined edge.
+type Sample = { x: number; y: number; w: number; h: number }
+const pathCache = new WeakMap<MathInspection, { z: number; samples: Sample[] }>()
+function pathSamples(ins: MathInspection, z: number) {
+  const cached = pathCache.get(ins)
+  if (cached?.z === z) return cached.samples
+  const points: Sample[] = []
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+  for (const d of Object.values(ins.paths)) {
+    if (points.length >= 960) break
+    if (!d) continue
+    path.setAttribute('d', d)
+    const length = path.getTotalLength()
+    const count = Math.min(60, 960 - points.length, Math.ceil((length * z) / 12))
+    for (let i = 0; i < count; i++) {
+      const p = path.getPointAtLength(((i + 0.5) * length) / count)
+      points.push({ x: p.x * z - 6, y: p.y * z - 6, w: 12, h: 12 })
+    }
+  }
+  pathCache.set(ins, { z, samples: points })
+  return points
+}
+
+// Score the surrounding spaces in screen pixels, independent of print scale.
+export function motionPosition(p: Vec, source: Source, output: Output, z: number, span: number) {
+  const ins = output.inspection
+  const width = output.scene.width * z,
+    height = output.scene.height * z
+  const x = p.x * z,
+    y = p.y * z,
+    h = 26
+  const busy = [
+    ...Object.values(ins.points).map((q) => ({ x: q.x * z - 13, y: q.y * z - 13, w: 26, h: 26 })),
+    ...Object.values(ins.labels).map((q) => ({
+      x: q.x * z - 7,
+      y: q.y * z - 7,
+      w: q.width * z + 14,
+      h: q.height * z + 14,
+    })),
+    ...pathSamples(ins, z),
+  ]
+  const axes = ins.frame && axesInfo(source, output.labels)
+  if (axes && ins.frame) {
+    const c = coordinates(ins.frame, output.scene)
+    const { xMin, xMax, yMin, yMax } = axes.bounds
+    const tl = c.canvas({ x: xMin, y: yMax })
+    const br = c.canvas({ x: xMax, y: yMin })
+    const o = c.canvas({ x: 0, y: 0 })
+    busy.push(
+      { x: tl.x * z - 9, y: o.y * z - 6, w: (br.x - tl.x) * z + 18, h: 12 },
+      { x: o.x * z - 6, y: tl.y * z - 9, w: 12, h: (br.y - tl.y) * z + 18 },
+      ...axes.labels.map(({ box: b }) => ({
+        x: b.x * z - 7,
+        y: b.y * z - 7,
+        w: b.width * z + 14,
+        h: b.height * z + 14,
+      })),
+    )
+  }
+  const candidates = [
+    [0, 41],
+    [0, -41],
+    [1, 34],
+    [-1, 34],
+    [1, -34],
+    [-1, -34],
+    [1, 0],
+    [-1, 0],
+    [0, 66],
+    [0, -66],
+    [1, 66],
+    [-1, 66],
+    [1, -66],
+    [-1, -66],
+  ]
+  const overlap = (left: number, top: number, w: number, h: number) =>
+    busy.reduce(
+      (n, q) =>
+        n +
+        Math.max(0, Math.min(left + w, q.x + q.w) - Math.max(left, q.x)) *
+          Math.max(0, Math.min(top + h, q.y + q.h) - Math.max(top, q.y)),
+      0,
+    )
+  const best = candidates
+    .map(([dx, dy], index) => {
+      const left = x + dx * (span / 2 + (dy ? 15 : 44)) - span / 2,
+        top = y + dy - h / 2
+      const border = Math.max(0, 5 - left, left + span + 5 - width, 5 - top, top + h + 5 - height)
+      const score = overlap(left, top, span, h)
+      return { left, top, cost: score + border * 25 + index * 3 }
+    })
+    .sort((a, b) => a.cost - b.cost)[0]
+  // The editor opens from the 28-pixel button at the far end of the
+  // toolbar. Prefer a clear area even if part of the panel sits outside
+  // the sheet. Radix still constrains the panel to the actual viewport.
+  const preferred = best.top + h / 2 < y ? 'top' : 'bottom'
+  const options = (['top', 'bottom'] as const).flatMap((side) =>
+    (['center', 'start', 'end'] as const).map((align, i) => {
+      const right = best.left + span
+      const left = right - [143, 28, 258][i]
+      const top = best.top + (side === 'top' ? -159 : h + 7)
+      const border = Math.max(0, -left, left + 258 - width, -top, top + 152 - height)
+      const near = left < x + 19 && left + 258 > x - 19 && top < y + 19 && top + 152 > y - 19
+      const cost =
+        overlap(left, top, 258, 152) + border * 2 + (near ? 1e6 : 0) + (side === preferred ? 0 : 100) + i * 16
+      return { side, align, cost }
+    }),
+  )
+  const { side, align } = options.sort((a, b) => a.cost - b.cost)[0]
+  return { ...best, side, align }
+}

@@ -1,29 +1,48 @@
-.mc-paper button.mc-motion {
+.mc-paper .mc-motion-bar {
   position: absolute;
   pointer-events: auto;
   z-index: 5;
   color: #f5f5f5;
   background: #2c2c2c;
-  border: 1px solid #ffffff12;
   border-radius: 7px;
   box-shadow:
     0 2px 6px #0003,
-    0 0 0 0.5px #0003;
-  font: 500 11px/1.2 var(--font);
-  padding: 0 7px;
+    0 0 0 0.5px #0003,
+    inset 0 0 0 1px #ffffff12;
+  display: flex;
   height: 26px;
-  white-space: nowrap;
+}
+.mc-paper .mc-motion-bar button {
+  flex: none;
+  height: 26px;
+  min-height: 26px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 7px;
+  font: 500 11px/1.2 var(--font);
+  background: transparent;
+  color: inherit;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
+  white-space: nowrap;
   cursor: pointer;
 }
-.mc-paper button.mc-motion:is(:hover, :focus-visible, [aria-expanded='true']) {
-  background: #383838;
-  outline: 1px solid var(--selection);
+.mc-paper .mc-motion-bar button.mc-position-button {
+  width: 28px;
+  border-radius: 0 7px 7px 0;
+  box-shadow: inset 1px 0 #ffffff18;
+  padding: 0;
 }
-.mc-paper button.mc-motion svg {
+.mc-paper button.mc-motion:not(:last-child) {
+  border-radius: 7px 0 0 7px;
+}
+.mc-paper .mc-motion-bar button:is(:hover, :focus-visible, [aria-expanded='true']) {
+  background: #ffffff16;
+  outline: 1px solid var(--selection, #0d99ff);
+}
+.mc-paper .mc-motion-bar button svg {
   width: 13px;
   height: 13px;
   flex-shrink: 0;

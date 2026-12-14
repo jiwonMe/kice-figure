@@ -10,7 +10,7 @@ const blue = '#0d99ff',
 export function motionHint(motion: Motion, q: Declaration, name?: string) {
   const mode = choice(motion, name)
   const drive = mode?.caption ?? mode?.name
-  const menu = motion.drives.length > 1 ? ' · 우클릭으로 이동 기준 선택' : ''
+  const menu = motion.drives.length > 1 ? ' · 우클릭으로 이동 기준 선택' : ' · 우클릭으로 좌표 입력'
   switch (mode?.support ? undefined : motion.local) {
     case 'free':
       return ['점 이동', 'Shift 방향 고정 · Ctrl/⌘ 맞춤 해제']
@@ -25,7 +25,11 @@ export function motionHint(motion: Motion, q: Declaration, name?: string) {
     case 'offset':
       return [kindTitle(q), '방향을 따라 거리 조절 · Shift 0.5씩' + menu]
     case 'space':
-      return ['공간의 점', '끌어서 X와 Z 조절 · 대각선 손잡이로 깊이 Y 조절' + menu]
+      return [
+        '공간의 점',
+        '끌어서 X와 Z 조절 · 대각선 손잡이로 깊이 Y 조절' +
+          (motion.drives.length > 1 ? ' · 우클릭으로 이동 기준 선택' : ''),
+      ]
   }
   if (!drive)
     return [

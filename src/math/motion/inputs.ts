@@ -11,6 +11,8 @@ export type Input = {
   field: string;
   /** Apply exactly the same coordinate change to a second free endpoint. */
   peer?: string;
+  /** The normalized parameter on a circle wraps through zero. */
+  circular?: boolean;
   title?: string;
   value: number;
   lo?: number;
@@ -36,8 +38,11 @@ export type Motion = {
 };
 export type Motions = Map<string, Motion>;
 export const canChooseDrive = (m: Motion) => !m.local || m.fixed || m.drives.some((d) => d.support);
+export const hasPointMenu = (m: Motion) => canChooseDrive(m) || (m.local !== "free" && m.local !== "space");
 export const choice = (m: Motion, name?: string) => m.drives.find((d) => d.name === name) ?? m.drives[0];
 export const keyOf = (v: Input) => (v.peer ? v.owner + "+" + v.peer : v.owner) + "." + v.field;
+export const normalized = (input: Input, value: number) =>
+  input.circular && (value < 0 || value > 1) ? +(value - Math.floor(value)).toPrecision(13) : value;
 const unique = (values: Input[]) => [...new Map(values.map((v) => [keyOf(v), v])).values()];
 const tokenNames = (v: string) => v.match(/\b[A-Za-z_]\w*\b(?!\s*\()/g) ?? [];
 const expressions = (text: string) => [...text.matchAll(/\$\{([^{}]+)\}/g)].flatMap((m) => tokenNames(m[1]));
@@ -103,6 +108,7 @@ function ownFields(s: Source, q: Declaration, variables: ReturnType<typeof param
     }
     case "PointOnPath": {
       const path = s.byId.get(p[0]);
+      if (path?.kind === "Circle" && numeric(f.t)) return [{owner, field: "t", value: +f.t, circular: true}];
       // When two functions share a named endpoint, a point at t=0/1
       // typically owns the tangent or a fill boundary. Move that input,
       // so both branches continue to meet at the selected point.
@@ -340,7 +346,7 @@ export function inputWriter(s: Source, inputs: Input[]) {
           const p = row(peer).p;
           p[j] = String(+(+p[j] + (values[i] - value)).toPrecision(14));
         }
-      } else patch.fields[field] = values[i];
+      } else patch.fields[field] = normalized(inputs[i], values[i]);
     }
     for (const [id, change] of touched) {
       const q = s.byId.get(id)!;

@@ -9,6 +9,123 @@ const moved = async (el, start, dx, dy, eps = 1.6) => {
   assert(Math.abs(x - start[0] - dx) < eps && Math.abs(y - start[1] - dy) < eps, JSON.stringify({start, x, y, dx, dy}));
 };
 export default {
+  async mathTargetPhone({page, wait, shot}) {
+    await page.setViewportSize({width: 390, height: 844});
+    await page.goto("http://figure.test/?math=mathSemicircle");
+    const direct = page.locator(".mc-direct");
+    const h = handles(direct);
+    await h("P").click();
+    const key = direct.getByRole("button", {name: "P 좌표로 이동", exact: true});
+    await key.waitFor();
+    await wait(210);
+    const box = await key.boundingBox();
+    assert(box.x >= 0 && box.x + box.width <= 390);
+    const mode = direct.locator('[data-slot="point-motion"]');
+    assert.match(await mode.innerText(), /114°/);
+    await key.click();
+    const dialog = page.getByRole("dialog", {name: "P 위치 입력"});
+    const x = dialog.getByLabel("P 목표 X");
+    await x.fill("0");
+    await dialog.getByText("(0, 3)").waitFor();
+    await wait(160);
+    const panel = await dialog.boundingBox();
+    assert(panel.x >= 0 && panel.x + panel.width <= 390 && panel.y > 0 && panel.y + panel.height <= 844);
+    assert.match(await mode.innerText(), /90°/);
+    await shot("math-position-phone");
+    await dialog.getByRole("button", {name: "적용", exact: true}).click();
+    await dialog.waitFor({state: "hidden"});
+    await wait(330);
+    const [px, py] = await position(h("P")),
+      [ox, oy] = await position(h("O"));
+    assert(Math.abs(px - ox) < 0.2 && oy > py + 20);
+    assert.match(await mode.innerText(), /90°/);
+  },
+  async mathTargets({page, get, wait, shot}) {
+    await page.goto("http://figure.test/?math=mathFunction");
+    const direct = page.locator(".mc-direct"),
+      h = handles(direct);
+    const btn = (where, name) => where.getByRole("button", {name, exact: true});
+    const dialog = (id) => page.getByRole("dialog", {name: id + " 위치 입력", exact: true});
+    const target = dialog("P");
+    const input = (id, key) => dialog(id).getByLabel(id + " 목표 " + key);
+    const x = input("P", "X"),
+      y = input("P", "Y");
+    await h("P").click();
+    const before = (await get()).dsl;
+    // Opening the JSON editor would dismiss the coordinate popover.
+    const ink = () => page.locator(".drawing [data-layer='0']").first().innerHTML();
+    const originalInk = await ink();
+    const start = await position(h("P"));
+    await btn(direct, "P 좌표로 이동").click();
+    await x.waitFor();
+    await x.fill("3/2");
+    await target.getByText("(1.5, 1.75)").waitFor();
+    assert.equal(await y.getAttribute("placeholder"), "1.75");
+    const provisional = await position(h("P"));
+    assert(Math.abs(provisional[0] - start[0]) > 20);
+    assert.equal(await ink(), originalInk);
+    await shot("math-position-exact");
+    await x.press("Escape");
+    await target.waitFor({state: "hidden"});
+    await wait(200);
+    await moved(h("P"), start, 0, 0);
+    assert.equal((await get()).dsl, before);
+    await h("P").click({button: "right"});
+    await page.getByRole("menuitem", {name: "좌표로 이동", exact: true}).click();
+    await x.fill("1/0");
+    await target.getByText(/X에 숫자/).waitFor();
+    assert(await btn(target, "적용").isDisabled());
+    await x.fill("3/2");
+    await x.press("Enter");
+    await target.waitFor({state: "hidden"});
+    await wait(340);
+    await moved(h("P"), provisional, 0, 0);
+    const changed = (await get()).dsl;
+    const nextInk = await ink();
+    assert.notEqual(nextInk, originalInk);
+    assert.notEqual(changed, before);
+    assert.equal(changed.replace(/P: PointOnPath.*$/m, before.match(/P: PointOnPath.*$/m)[0]), before);
+    await btn(direct, "P 좌표로 이동").click();
+    await x.fill("1.5");
+    await y.fill("4");
+    await y.press("Enter");
+    const approx = btn(target, "가까운 위치 적용");
+    await approx.waitFor();
+    await wait(130);
+    await shot("math-position-closest");
+    assert.equal(await ink(), nextInk);
+    const nearest = await position(h("P"));
+    await approx.click();
+    await target.waitFor({state: "hidden"});
+    await wait(400);
+    await moved(h("P"), nearest, 0, 0);
+    await page.keyboard.press("ControlOrMeta+z");
+    await wait(380);
+    assert.equal((await get()).dsl, changed);
+    await h("H").click();
+    await btn(direct, "H 좌표로 이동").click();
+    assert(await input("H", "Y").isDisabled());
+    await input("H", "X").fill("2.25");
+    await dialog("H").getByText("(2.25, 0)").waitFor();
+    await shot("math-position-axis");
+    await btn(dialog("H"), "취소").click();
+    await dialog("H").waitFor({state: "hidden"});
+    assert.equal((await get()).dsl, changed);
+    await page.locator(".mc-inspector .mc-primary").click();
+    const studio = page.locator(".ms-dialog");
+    await handles(studio)("P").click();
+    await btn(studio, "P 좌표로 이동").click();
+    await y.fill("4");
+    await target.getByText("(3, 4)").waitFor();
+    await btn(target, "적용").click();
+    await target.waitFor({state: "hidden"});
+    await wait(300);
+    assert.equal(await ink(), nextInk);
+    await btn(studio, "적용").click();
+    await studio.waitFor({state: "hidden"});
+    await wait(360);
+    assert.notEqual((await get()).dsl, changed);
+  },
   async mathSlider({page, get, drag, wait, shot}) {
     await page.getByLabel("JSON 파일 열기").setInputFiles("test/math/fixtures/projected-slider.kicedraw");
     const direct = page.locator(".mc-direct"),
