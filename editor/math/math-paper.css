@@ -1,0 +1,71 @@
+.mc-paper {
+  position: relative;
+  flex-shrink: 0;
+  user-select: none;
+  touch-action: none;
+  background: white;
+  box-shadow: 0 1px 5px #0003;
+}
+.mc-surface {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+.mc-paper:not([data-tool='select']) .mc-surface {
+  cursor: crosshair;
+}
+.mc-paper.mc-direct {
+  pointer-events: none;
+  background: transparent;
+  box-shadow: none;
+}
+.mc-direct .mc-surface {
+  overflow: visible;
+  pointer-events: none;
+}
+.mc-paper[data-wait] .mc-surface,
+.mc-paper[data-wait] .mc-gizmos > * {
+  cursor: progress;
+}
+.mc-coord {
+  position: absolute;
+  border-radius: 4px;
+  white-space: nowrap;
+  background: #0867b5;
+  color: white;
+  padding: 3px 6px;
+  font: 11px/1.4 var(--font);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  z-index: 2;
+}
+.mc-coord.mc-invalid {
+  background: #c53e2d;
+}
+.mc-paper input.mc-inline {
+  position: absolute;
+  z-index: 10;
+  pointer-events: auto;
+  height: 30px;
+  padding: 3px 6px;
+  color: #101010;
+  background: white;
+  border: 1.5px solid #0d99ff;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px #0002;
+  outline: 0;
+  text-align: center;
+  font: 15px/1.4 var(--font);
+  transform: translate(-50%, -50%);
+  user-select: text;
+  cursor: text;
+}
+.mc-paper .mc-inline::selection {
+  background: #a5d7fa;
+}
+.mc-board-overlay {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}

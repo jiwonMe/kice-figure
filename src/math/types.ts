@@ -52,6 +52,7 @@ export type MathScene = {
 export type MathInspection = {
   points: Record<string, Vec>;
   paths: Record<string, string>;
+  parameters?: Record<string, Vec[]>;
   labels: Record<string, Frame>;
   frame?: Frame;
 };

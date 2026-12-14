@@ -1,0 +1,70 @@
+.mc-inspector .mc-sub {
+  margin: 5px 0;
+  color: var(--sub);
+  line-height: 1.65;
+  font-size: 11.5px;
+}
+.mc-inspector :is(.mc-primary, .mc-file, .mc-warnings),
+.mc-inspector .mc-row button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 30px;
+  border-radius: 6px;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.35;
+  background: #ffffff0d;
+  color: var(--text, #eee);
+}
+.mc-inspector :is(.mc-primary, .mc-file, .mc-warnings) svg,
+.mc-inspector .mc-row svg {
+  width: 15px;
+  height: 15px;
+}
+.mc-inspector :is(.mc-primary, .mc-file, .mc-warnings):hover,
+.mc-inspector .mc-row button:hover {
+  background: #ffffff19;
+}
+.mc-inspector .mc-primary {
+  background: #0c78ca;
+  color: #fff;
+  font-weight: 600;
+  justify-content: start;
+  padding: 0 9px;
+  height: 34px;
+}
+.mc-inspector .mc-primary:hover {
+  background: #0b8cea;
+}
+.mc-inspector .mc-primary svg:last-child,
+.mc-inspector .mc-file span {
+  margin-left: auto;
+}
+.mc-inspector .mc-file {
+  padding: 0 8px;
+}
+.mc-inspector .mc-file span {
+  font-size: 11px;
+  color: var(--sub);
+}
+.mc-inspector .mc-row {
+  display: flex;
+  gap: 5px;
+  margin-top: 4px;
+}
+.mc-inspector pre {
+  overflow: auto;
+  max-height: 200px;
+  width: 100%;
+  font-size: 10px;
+  padding: 6px;
+  line-height: 1.5;
+  background: #171717;
+  border-radius: 6px;
+}
+.mc-inspector .mc-warnings,
+.mc-inspector [role='alert'] {
+  color: #ffc583;
+}

@@ -1,0 +1,311 @@
+import { memo } from 'react'
+import { isFree, type Source } from '../../src/math/source'
+import { linkedPoints, kindTitle } from '../../src/math/edit'
+import { draggable, unitFor, type Handle } from '../../src/math/manipulate'
+import { coordinates, length } from '../../src/math/coordinates'
+import type { Vec, MathScene } from '../../src/math/types'
+import type { Hit, Tool } from '../../src/math/construction'
+import type { Output } from './math-runtime'
+
+export const MathInk = memo(({ scene }: { scene: MathScene }) => (
+  <g pointerEvents="none" aria-hidden>
+    {scene.items.map((q, i) =>
+      q.kind === 'path' ? (
+        <path
+          key={i}
+          d={q.d}
+          stroke={q.stroke ?? 'none'}
+          fill={q.fill ?? 'none'}
+          strokeWidth={q.sw}
+          strokeDasharray={q.dash?.join(' ')}
+          strokeOpacity={q.strokeOpacity}
+          fillOpacity={q.fillOpacity}
+        />
+      ) : (
+        <text
+          key={i}
+          x={q.x}
+          y={q.y}
+          fontFamily="Times New Roman, Times, Batang, serif"
+          fontSize={q.size}
+          fontStyle={q.italic ? 'italic' : undefined}
+          fill={q.fill ?? 'black'}
+          transform={q.angle ? 'rotate(' + [q.angle, q.x, q.y].join(' ') + ')' : undefined}
+          dominantBaseline={
+            q.baseline === 'bottom' ? 'text-after-edge' : q.baseline === 'top' ? 'hanging' : q.baseline
+          }
+          textAnchor={q.align === 'center' ? 'middle' : q.align === 'right' ? 'end' : 'start'}
+        >
+          {q.value}
+        </text>
+      ),
+    )}
+  </g>
+))
+
+export const blue = '#0d99ff',
+  violet = '#9756f8'
+export function Sketch({
+  tool,
+  hits,
+  cursor,
+  output,
+  z,
+}: {
+  tool: Tool
+  hits: Hit[]
+  cursor?: Vec
+  output: Output
+  z: number
+}) {
+  const frame = output.inspection.frame
+  if (!frame || tool === 'select') return null
+  const c = coordinates(frame, output.scene)
+  const points = hits.map(c.canvas),
+    origin = points[0]
+  const path = cursor ? [...points, cursor] : points
+  const circle = ['circle', 'arc'].includes(tool)
+  return (
+    <g pointerEvents="none" stroke={blue} strokeWidth={1.3 / z} fill="none">
+      {origin && cursor && circle && <circle cx={origin.x} cy={origin.y} r={length(origin, cursor)} />}
+      {origin && cursor && (
+        <polyline
+          points={path.map((p) => p.x + ',' + p.y).join(' ')}
+          strokeDasharray={circle ? [4 / z, 3 / z].join(' ') : undefined}
+        />
+      )}
+      {path.length >= 3 && ['triangle', 'polygon'].includes(tool) && (
+        <polygon
+          points={path.map((p) => p.x + ',' + p.y).join(' ')}
+          fill="#0d99ff12"
+          strokeDasharray={[4 / z, 3 / z].join(' ')}
+        />
+      )}
+      {path.map(({ x, y }, i) => (
+        <circle key={i} cx={x} cy={y} r={4 / z} fill={i === points.length ? 'white' : blue} />
+      ))}
+    </g>
+  )
+}
+
+function specialHandles(s: Source, result: Output, active: Set<string>, direct: boolean) {
+  const { inspection: ins, scene } = result,
+    { frame, points: pts } = ins
+  const marks: (Handle & Vec & { title: string; link?: Vec })[] = []
+  if (!frame) return marks
+  const c = coordinates(frame, scene)
+  for (const q of s.rows) {
+    const { fields: f, id } = q
+    const push = (part: Handle['part'], p: Vec, title: string, link?: Vec) => {
+      if (Number.isFinite(p.x + p.y)) marks.push({ ...p, id, part, title, link })
+    }
+    if (q.kind === 'FillRegion' && Number.isFinite(+f.seedX + +f.seedY))
+      push('seed', c.canvas({ x: +f.seedX, y: +f.seedY }), '채울 영역 이동')
+    if (q.kind === 'Scene3D' && Number.isFinite(+f.azimuth + +f.elevation))
+      push('azimuth', { x: scene.width * 0.91, y: scene.height * 0.11 }, '시점 회전 · 좌우 방위각, 위아래 고도')
+    if (q.kind === 'Plane' && f.at?.startsWith('[')) {
+      const a = f.at.slice(1, -1).split(',').map(Number)
+      if (a.length === 3 && a.every(Number.isFinite))
+        push('height', { x: scene.width * 0.91, y: scene.height * 0.57 - a[2] * c.scale }, '절단면 높이')
+    }
+    if (q.kind === 'Circle' && pts[f.center] && +f.radius > 0) {
+      const p = pts[f.center]
+      push('radius', { x: p.x + c.scale * +f.radius, y: p.y }, '반지름', p)
+    }
+    if (q.kind === 'AngleAnnotation' && (direct || active.has(id))) {
+      const [a, b, d] = q.positional.map((k) => pts[k])
+      if (a && b && d) {
+        const x = (a.x - b.x) / length(a, b) + (d.x - b.x) / length(d, b)
+        const y = (a.y - b.y) / length(a, b) + (d.y - b.y) / length(d, b)
+        const r = (+(f.radius ?? 34) * unitFor(scene)) / Math.hypot(x, y)
+        push('angle', { x: b.x + r * x, y: b.y + r * y }, '각 표시 크기', b)
+      }
+    }
+    if (q.kind === 'Function' && (direct || active.has(id)) && Number.isFinite(+f.xMin + +f.xMax)) {
+      const d = ins.paths[id]
+      if (!d) continue
+      const ends = d.match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi)?.map(Number)
+      if (ends?.length && ends.length >= 4) {
+        for (const side of ['xMin', 'xMax'] as const) {
+          const start = side === 'xMin'
+          const pt = { x: ends[start ? 0 : ends.length - 2], y: ends[start ? 1 : ends.length - 1] }
+          if (Math.abs(c.canvas({ x: +f[side], y: 0 }).x - pt.x) < 0.45)
+            push(side, pt, start ? '정의역 시작' : '정의역 끝')
+        }
+      }
+    }
+  }
+  return marks
+}
+
+export function MathGizmos({
+  source: s,
+  output: o,
+  z,
+  selected,
+  hover,
+  allow,
+  direct,
+  tool,
+}: {
+  source: Source
+  output: Output
+  z: number
+  selected: string[]
+  hover?: string
+  allow: (id: string) => boolean
+  direct: boolean
+  tool: Tool
+}) {
+  const { points, paths, labels } = o.inspection
+  const active = new Set(selected),
+    related = new Set(linkedPoints(s, selected))
+  const on = (id: string) => active.has(id) || id === hover
+  return (
+    <g className="mc-gizmos" pointerEvents="none">
+      {Object.entries(paths).map(([id, d]) => {
+        const row = s.byId.get(id)
+        if (!row) return null
+        const enabled = !direct && allow(id)
+        return (
+          <g key={id}>
+            {on(id) && <path d={d} stroke={blue} strokeWidth={2.4 / z} opacity={0.8} fill="none" />}
+            {enabled && (
+              <path
+                data-mid={id}
+                data-part="body"
+                d={d}
+                stroke="transparent"
+                strokeWidth={12 / z}
+                fill="none"
+                pointerEvents="stroke"
+                style={{ cursor: tool === 'select' ? 'move' : 'crosshair' }}
+              >
+                <title>
+                  {id} · {kindTitle(row)}
+                </title>
+              </path>
+            )}
+          </g>
+        )
+      })}
+      {tool === 'select' &&
+        Object.entries(labels).map(([id, b]) => (
+          <rect
+            key={id}
+            data-mid={id}
+            data-part="label"
+            x={b.x - 3 / z}
+            y={b.y - 3 / z}
+            width={b.width + 6 / z}
+            height={b.height + 6 / z}
+            rx={1 / z}
+            pointerEvents="all"
+            fill={on(id) ? '#0d99ff0c' : 'transparent'}
+            stroke={on(id) ? blue : 'none'}
+            strokeWidth={1 / z}
+            style={{ cursor: 'text' }}
+          >
+            <title>{id} · 두 번 클릭해 편집</title>
+          </rect>
+        ))}
+      {tool === 'select' &&
+        specialHandles(s, o, active, direct).map(({ x, y, part, id, title, link }) => {
+          const ink = part === 'seed' || part === 'azimuth' || part === 'height' ? violet : blue
+          return (
+            <g key={id + ':' + part}>
+              {link && on(id) && (
+                <line
+                  x1={x}
+                  y1={y}
+                  x2={link.x}
+                  y2={link.y}
+                  stroke={ink}
+                  strokeWidth={1 / z}
+                  strokeDasharray={3 / z}
+                />
+              )}
+              <g
+                data-mid={id}
+                data-part={part}
+                transform={'translate(' + x + ' ' + y + ') scale(' + 1 / z + ')'}
+                style={{
+                  cursor:
+                    part === 'azimuth'
+                      ? 'grab'
+                      : part === 'height'
+                        ? 'ns-resize'
+                        : part === 'seed'
+                          ? 'move'
+                          : 'ew-resize',
+                }}
+                pointerEvents="all"
+              >
+                <title>{title}</title>
+                <circle r={12} fill="transparent" />
+                <circle r={part === 'seed' ? 7 : 8.8} fill="white" stroke={ink} strokeWidth={1.35} />
+                <path
+                  stroke={ink}
+                  fill="none"
+                  strokeWidth={1.45}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d={
+                    part === 'seed'
+                      ? 'M0 -4L4 0 0 4 -4 0Z'
+                      : part === 'height'
+                        ? 'M0 -5V5M-2 -3L0 -5 2 -3M-2 3L0 5 2 3'
+                        : part === 'azimuth'
+                          ? 'M-5 0A5 5 0 1 1 0 5M-5 -3V1H-2'
+                          : part === 'angle'
+                            ? 'M-4 4H5M-4 4L1 -4M2 4Q2 0 -1 -1'
+                            : 'M-5 0H5M-3 -2L-5 0 -3 2M3 -2L5 0 3 2'
+                  }
+                />
+              </g>
+            </g>
+          )
+        })}
+      {Object.entries(points).map(([id, p]) => {
+        const q = s.byId.get(id)
+        if (!q || !allow(id)) return null
+        const free = isFree(q),
+          drag = draggable(q),
+          picked = on(id),
+          ink = drag ? blue : violet
+        if (direct && !drag && !picked && !related.has(id)) return null
+        const name = free
+          ? '점 이동'
+          : q.kind === 'PointOnPath'
+            ? '경로를 따라 이동'
+            : q.kind === 'RotatePoint'
+              ? '회전 · Shift 15°'
+              : '연결된 점 · 기준점을 이동하세요'
+        return (
+          <g
+            key={id}
+            data-mid={id}
+            data-part="point"
+            transform={'translate(' + p.x + ' ' + p.y + ') scale(' + 1 / z + ')'}
+            pointerEvents="all"
+            style={{ cursor: tool !== 'select' ? 'crosshair' : drag ? 'move' : 'pointer' }}
+          >
+            <title>
+              {id} · {name}
+            </title>
+            <circle r={10} fill="transparent" />
+            {(picked || related.has(id)) && <circle r={8.6} fill={ink} opacity={0.16} />}
+            {drag ? (
+              <>
+                <circle r={free ? 4.3 : 5.4} fill={picked ? ink : 'white'} stroke={ink} strokeWidth={1.6} />
+                {!free && <circle r={2.1} fill={picked ? 'white' : ink} />}
+              </>
+            ) : (
+              <path d="M0 -4.2L4.2 0 0 4.2 -4.2 0Z" fill={picked ? ink : 'white'} stroke={ink} strokeWidth={1.5} />
+            )}
+          </g>
+        )
+      })}
+    </g>
+  )
+}

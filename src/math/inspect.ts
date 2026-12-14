@@ -78,7 +78,29 @@ export function inspectMath(m: MathDiagramMark, print: MathResult): MathInspecti
       );
     }
   }
-  const probe = appendDeclarations(lines.join("\n"), [], extra);
+  const samples: string[] = [];
+  const parameters: Record<string, Vec[]> = Object.create(null);
+  const tags: [string, string, number][] = [];
+  // Use the engine's own t parameter. Arc length is not t for an ellipse,
+  // a parametric curve or an oblique projection. No sampled coordinates
+  // are stored in the document or the print. Bound work on complex plates.
+  for (const q of source.rows) {
+    if (!source.frame || samples.length >= 400 || !pathKinds.has(q.kind)) continue;
+    if (["Segment", "Line", "Vector", "Ray", "Circle"].includes(q.kind)) continue;
+    if (q.kind === "Function" && +q.fields.xMax > +q.fields.xMin) continue;
+    const count = 48;
+    parameters[q.id] = new Array<Vec>(count + 1);
+    for (let i = 0; i <= count; i++) {
+      const color = 0x216800 + keys.size;
+      let id = "_pick_curve_" + samples.length;
+      while (source.byId.has(id) || source.byId.has(id + "_dot")) id += "_";
+      tags.push([id, q.id, i]);
+      samples.push(id + ": PointOnPath(" + q.id + ", t=" + i / count + ")");
+      keys.set("#" + color.toString(16), id);
+      extra.push(id + "_dot: Annotation(" + id + ", visible=true, pointSize=2, pointColor=" + color + ")");
+    }
+  }
+  const probe = appendDeclarations(lines.join("\n"), samples, extra);
   const tagged = engineInput(readSource(probe), renderer);
   const labelColors: (string | undefined)[] = [];
   try {
@@ -89,6 +111,10 @@ export function inspectMath(m: MathDiagramMark, print: MathResult): MathInspecti
       hatchAsLines: true,
     });
     vectors(image.svg, width, {key: (key) => keys.get(key.toLowerCase()), points, paths, labelColors});
+    for (const [id, name, i] of tags) {
+      if (points[id]) parameters[name][i] = points[id];
+      delete paths[id];
+    }
     // A closed endpoint symbol on a graph is also drawn as a circle.
     for (const key of Object.keys(points)) if (!pointKinds.has(source.byId.get(key)?.kind ?? "")) delete points[key];
     if (labelColors.length === print.labels.length)
@@ -100,5 +126,5 @@ export function inspectMath(m: MathDiagramMark, print: MathResult): MathInspecti
     // source form even if it does not support color annotations.
   }
   const frame = inferFrame(source, points, width, height);
-  return {points, paths, labels, frame};
+  return {points, paths, labels, frame, parameters};
 }

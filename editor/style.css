@@ -480,6 +480,11 @@ aside {
   .quick-insert kbd {display:none}
   .quick-insert button {font-size:11px;padding:0 5px;gap:4px}
 }
+@container (width < 575px) {
+  .quick-insert { width: 96cqw; justify-content:center; flex-wrap:wrap; row-gap:0 }
+  .quick-insert kbd { display:none }
+  .quick-insert button { padding:0 5px; gap:4px }
+}
 .hide-ui .quick-insert {display:none}
 .insert-dialog {
   display: flex;

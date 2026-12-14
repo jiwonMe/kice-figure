@@ -1,0 +1,105 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { MathDiagramMark as Sheet } from '../../src/math/types'
+import { readSource } from '../../src/math/source'
+import type { Edit } from '../../src/math/edit'
+import { DiagramError, loadMath, peekMath, type Output } from './math-runtime'
+
+type Step = { dsl: string; ids: string[] }
+type Pending = { arrange?: boolean; refresh?: boolean; restore?: 'undo' | 'redo'; merge?: string }
+export const message = (e: unknown) => (e instanceof Error ? e.message : String(e))
+export function useMathDraft(initial: Sheet, focus?: string) {
+  const [snapshot, set] = useState<Step>({ dsl: initial.dsl, ids: focus ? [focus] : [] })
+  const [result, draw] = useState<Output | undefined>(() => peekMath(initial))
+  const [error, warn] = useState<DiagramError>()
+  const [busy, wait] = useState(!result)
+  const [renaming, rename] = useState<string>()
+  const history = useRef<{ back: Step[]; forward: Step[]; key?: string; when: number }>({
+    back: [],
+    forward: [],
+    when: 0,
+  }).current
+  const seq = useRef(0)
+  const mark = { ...initial, dsl: snapshot.dsl }
+  const source = useMemo(() => readSource(snapshot.dsl), [snapshot.dsl])
+  const selected = snapshot.ids
+  function select(ids: string[]) {
+    set((s) => ({ ...s, ids }))
+    history.key = undefined
+  }
+  const report = (e: unknown) => warn(e instanceof DiagramError ? e : new DiagramError(message(e)))
+  function cancel() {
+    seq.current++
+    wait(false)
+    warn(undefined)
+  }
+  async function edit(next: Edit | (() => Edit), options: Pending = {}) {
+    const id = ++seq.current
+    wait(true)
+    warn(undefined)
+    try {
+      const proposed = typeof next === 'function' ? next() : next
+      const ready = await loadMath({ ...initial, dsl: proposed.dsl }, options.refresh, options.arrange)
+      if (id !== seq.current) return
+      if (options.restore === 'undo') {
+        history.forward.push(snapshot)
+        history.back.pop()
+      } else if (options.restore === 'redo') {
+        history.back.push(snapshot)
+        history.forward.pop()
+      } else if (snapshot.dsl !== ready.dsl) {
+        if (!options.merge || history.key !== options.merge || performance.now() - history.when > 620) {
+          history.back.push(snapshot)
+          if (history.back.length > 100) history.back.shift()
+        }
+        history.forward = []
+      }
+      history.key = options.merge
+      history.when = performance.now()
+      const available = readSource(ready.dsl).byId
+      const ids = proposed.ids.filter((key) => available.has(key))
+      set({ dsl: ready.dsl, ids })
+      draw(ready)
+      if (proposed.rename) rename(proposed.rename)
+      return ready
+    } catch (e) {
+      if (id === seq.current) report(e)
+    } finally {
+      if (id === seq.current) wait(false)
+    }
+  }
+  useEffect(() => {
+    if (!peekMath(initial)) void edit({ dsl: initial.dsl, ids: selected })
+    return () => {
+      seq.current++
+    }
+  }, [])
+  function undo() {
+    const target = history.back.at(-1)
+    if (target) return edit(target, { restore: 'undo' })
+  }
+  function redo() {
+    const target = history.forward.at(-1)
+    if (target) return edit(target, { restore: 'redo' })
+  }
+  return {
+    mark,
+    source,
+    selected,
+    result,
+    busy,
+    error,
+    select,
+    edit,
+    cancel,
+    report,
+    warn,
+    undo,
+    redo,
+    canUndo: !!history.back.length,
+    canRedo: !!history.forward.length,
+    dirty: mark.dsl !== initial.dsl,
+    renaming,
+    rename,
+  }
+}
+export type MathDraft = ReturnType<typeof useMathDraft>

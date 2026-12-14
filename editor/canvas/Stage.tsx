@@ -32,6 +32,9 @@ import type { DrawingStyle } from '../drawing/drawing-tools'
 import type { FigureMark } from '../../src/types'
 import { flushSync } from 'react-dom'
 import { useLayerOrigin } from './useLayerOrigin'
+import { MathLayer } from '../math/MathLayer'
+import { useMathActions } from '../math/MathProvider'
+import type { MathDiagramMark } from '../../src/math/types'
 import { TableCanvas } from '../charts/TableCanvas'
 import { InlineText, textAt, textOfLayer, type TextHit } from '../print/InlineText'
 import type { SelectionTools } from './useSelection'
@@ -198,6 +201,7 @@ export function Stage({
   const nativePage = printPage(doc)
   const [sweep, paintSweep] = useState<Marquee>()
   const illustrations = useIllustrations()
+  const math = useMathActions()
   const maps = useMaps()
   const bulk = t.ids.length > 1
   const { width, height } = drawing
@@ -358,6 +362,8 @@ export function Stage({
   const table = node(doc, id)
   const editableTable = inkContext.enabled && table?.type === 'table' && !table.from && table.rows?.length > 0
   const tableOrigin = useLayerOrigin(editableTable ? (table as { x: number; y: number }) : undefined, id, svg, z)
+  const editableMath = inkContext.enabled && table?.type === 'mathDiagram' && !table.locked && !space
+  const mathOrigin = useLayerOrigin(editableMath ? (table as MathDiagramMark) : undefined, id, svg, z)
   const ruler = useNumberLine(inkContext)
   const graph = usePlotInk({ ...inkContext, selected: t.plotPoints, format: t.formatPoints })
   const incline = useInclineTool({ ...inkContext, focusPart })
@@ -410,6 +416,11 @@ export function Stage({
     const raw = underPointer(svg, e.clientX, e.clientY)[0]
     if (raw && raw === id && !bulk && !t.owner(id)) {
       const mark = node(doc, id)
+      if (mark.type === 'mathDiagram') {
+        e.preventDefault()
+        math.edit(mark as MathDiagramMark, markPath(id))
+        return
+      }
       if (asPlate(mark)) {
         e.preventDefault()
         illustrations.edit(mark, markPath(id))
@@ -1315,12 +1326,24 @@ export function Stage({
           viewport.h >= 385 && (
             <QuickInsert
               above={h + 225 > viewport.h}
+              math={() => insert('mathBlank')}
               draw={() => setTool('pen')}
               more={more}
               reference={traceBlank}
               assistant={assistant}
             />
           )}
+        {editableMath && mathOrigin && (
+          <MathLayer
+            mark={table as MathDiagramMark}
+            key={id}
+            origin={mathOrigin}
+            id={id}
+            z={z}
+            update={batchUpdate}
+            warn={warn}
+          />
+        )}
         {editableTable && (
           <TableCanvas
             origin={tableOrigin}

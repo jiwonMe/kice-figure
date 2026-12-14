@@ -1,0 +1,408 @@
+import { useRef, useEffect, useState, useMemo, type PointerEvent as Pointer, type MouseEvent } from 'react'
+import { type Vec, type MathDiagramMark as Sheet, type Frame } from '../../src/math/types'
+import { readSource, pointKinds, pathKinds } from '../../src/math/source'
+import { coordinates, length } from '../../src/math/coordinates'
+import { rowLabel, displayLabel, updateLabel, type Edit } from '../../src/math/edit'
+import {
+  toggleIds,
+  moveHandle,
+  pointT,
+  constrained,
+  centerOf,
+  draggable,
+  type Handle,
+} from '../../src/math/manipulate'
+import { canPick, type Tool, type Hit } from '../../src/math/construction'
+import { MathInk, MathGizmos, Sketch } from './MathInk'
+import { loadMath, type Output } from './math-runtime'
+import './math-paper.css'
+
+export type MathMenu = { x: number; y: number; hit: Hit; ids: string[] }
+type Props = {
+  mark: Sheet
+  output: Output
+  z: number
+  tool: Tool
+  hits: Hit[]
+  step: number
+  grid?: boolean
+  select: (ids: string[]) => void
+  selected: string[]
+  pick: (hit: Hit) => void
+  context: (m: MathMenu) => void
+  warn: (e: unknown) => void
+  commit: (next: Edit) => Promise<unknown>
+  rename: (id?: string) => void
+  renaming?: string
+  direct?: boolean
+  disabled?: boolean
+  escape?: number
+}
+const byEvent = (target: EventTarget | null): Handle | undefined => {
+  if (!(target instanceof Element)) return
+  const el = target.closest('[data-mid]')
+  if (!el) return
+  return { id: el.getAttribute('data-mid')!, part: el.getAttribute('data-part') as Handle['part'] }
+}
+type Action = {
+  from: Vec
+  handle?: Handle
+  ids: string[]
+  prev: string[]
+  moved?: boolean
+  multi: boolean
+  origin: Output
+}
+function pos(svg: SVGSVGElement, e: { clientX: number; clientY: number }) {
+  const box = svg.getBoundingClientRect()
+  const r = svg.viewBox.baseVal
+  return { x: ((e.clientX - box.left) * r.width) / box.width, y: ((e.clientY - box.top) * r.height) / box.height }
+}
+function overlap(a: Vec, b: Vec) {
+  const x = Math.min(a.x, b.x),
+    y = Math.min(a.y, b.y)
+  return { x, y, width: Math.max(a.x, b.x) - x, height: Math.max(a.y, b.y) - y }
+}
+export function MathPaper(props: Props) {
+  const { mark, output, z, select, selected, pick, hits, tool, step, rename, renaming, commit, direct, disabled } =
+    props
+  const { inspection: ins, scene } = output
+  const src = useMemo(() => readSource(output.dsl), [output])
+  const [draft, show] = useState<Output>()
+  const [hover, aim] = useState<string>()
+  const [cursor, point] = useState<Vec>()
+  const [box, outline] = useState<Frame>()
+  const action = useRef<Action | undefined>(undefined),
+    version = useRef(0)
+  const frame = ins.frame
+  const c = frame && coordinates(frame, scene)
+  const mod = (e: Pointer) => e.ctrlKey || e.metaKey
+  const tick = (e: Pointer) => (mod(e) ? 0 : step)
+  const allow = (id: string) => tool === 'select' || canPick(src, tool, hits, id)
+  const [invalid, alert] = useState(false)
+  const [pending, request] = useState(false)
+  const skip = disabled || pending || !!renaming
+  const queue = useRef<{ busy: boolean; next?: string }>({ busy: false }).current
+  function stop() {
+    action.current = undefined
+    version.current++
+    queue.next = undefined
+    show(undefined)
+    outline(undefined)
+    point(undefined)
+    alert(false)
+  }
+  useEffect(() => {
+    stop()
+  }, [output, tool, props.escape])
+  useEffect(
+    () => () => {
+      action.current = undefined
+      queue.next = undefined
+      version.current++
+    },
+    [],
+  )
+  function preview(dsl: string) {
+    if (queue.busy) {
+      queue.next = dsl
+      return
+    }
+    const seq = version.current
+    queue.busy = true
+    loadMath({ ...mark, dsl })
+      .then(
+        (r) => {
+          if (seq === version.current) {
+            show(r)
+            alert(false)
+          }
+        },
+        () => {
+          if (seq === version.current) alert(true)
+        },
+      )
+      .finally(() => {
+        queue.busy = false
+        const next = queue.next
+        queue.next = undefined
+        if (next && action.current) preview(next)
+      })
+  }
+  async function apply(edit: Edit) {
+    request(true)
+    try {
+      await commit(edit)
+    } catch (e) {
+      props.warn(e)
+    } finally {
+      request(false)
+      stop()
+    }
+  }
+  function worldPoint(e: Pointer | MouseEvent, p: Vec, h?: Handle): Hit {
+    const q = h && src.byId.get(h.id)
+    const at = c?.world(p) ?? { x: 0, y: 0 }
+    if (h && q && ins.points[h.id] && c) return { ...c.world(ins.points[h.id]), id: h.id }
+    if (q && pathKinds.has(q.kind) && c) {
+      const t = pointT(q, ins.points, p, at, ins.parameters?.[q.id] ?? [], 0.5, c.scale)
+      return { ...at, id: q.id, t }
+    }
+    if (c && q?.kind === 'Text' && ins.labels[q.id]) return { ...c.world(centerOf(ins.labels[q.id])), id: q.id }
+    return constrained(
+      at,
+      hits.at(-1) ?? { x: 0, y: 0 },
+      e.shiftKey && !!hits.length,
+      e.metaKey || e.ctrlKey ? 0 : step,
+    )
+  }
+  function down(e: Pointer<SVGSVGElement>) {
+    if (skip || e.button !== 0) return
+    const h = byEvent(e.target)
+    if (direct && !h) return
+    e.preventDefault()
+    e.stopPropagation()
+    const p = pos(e.currentTarget, e)
+    if (tool !== 'select') {
+      if (!c) {
+        props.warn('작도 영역을 먼저 설정하세요.')
+        return
+      }
+      pick(worldPoint(e, p, h))
+      return
+    }
+    const multi = mod(e) || e.shiftKey
+    const ids = h ? (selected.includes(h.id) ? selected : toggleIds(selected, h.id, multi)) : multi ? selected : []
+    if (h && !selected.includes(h.id)) select(ids)
+    else if (!h && !multi) select([])
+    action.current = { from: p, handle: h, ids, prev: selected, multi, origin: output }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  function update(e: Pointer<SVGSVGElement>, finish = false) {
+    const a = action.current,
+      p = pos(e.currentTarget, e)
+    if (!a) {
+      const h = byEvent(e.target)
+      aim(h?.id)
+      if (c && !skip && tool !== 'select') point(c.canvas(worldPoint(e, p, h)))
+      return
+    }
+    e.stopPropagation()
+    if (!a.moved && length(p, a.from) * z < 3) {
+      if (finish) {
+        const id = a.handle?.id
+        if (id) select(toggleIds(a.prev, id, a.multi))
+        stop()
+      }
+      return
+    }
+    a.moved = true
+    const h = a.handle
+    if (!h) {
+      const rect = overlap(a.from, p)
+      outline(rect)
+      if (finish) {
+        const inside = ({ x, y }: Vec) =>
+          x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height
+        const ids = Object.keys(ins.points).filter((k) => inside(ins.points[k]))
+        for (const [k, r] of Object.entries(ins.labels)) if (!ins.points[k] && inside(centerOf(r))) ids.push(k)
+        select(a.multi ? ids.reduce((arr, id) => toggleIds(arr, id, true), a.prev) : ids)
+        stop()
+      }
+      return
+    }
+    const q = src.byId.get(h.id)
+    if (h.part === 'point' && q && a.ids.length === 1 && !draggable(q)) {
+      if (finish) {
+        props.warn('이 점은 다른 요소에서 계산됩니다. 기준점을 움직이거나 관계식을 수정하세요.')
+        stop()
+      }
+      return
+    }
+    if (!c) {
+      if (finish) {
+        props.warn('기준점이 없는 도면입니다. 먼저 작도 영역을 지정하세요.')
+        stop()
+      }
+      return
+    }
+    const samples = q && ins.parameters?.[q.positional[0]]
+    const dsl = moveHandle(a.origin, h, a.ids, a.from, p, e.shiftKey, tick(e), samples)
+    point(p)
+    if (finish) {
+      action.current = undefined
+      version.current++
+      queue.next = undefined
+      if (dsl !== mark.dsl) void apply({ dsl, ids: a.ids })
+      else stop()
+    } else preview(dsl)
+  }
+  function menu(e: MouseEvent<SVGSVGElement>) {
+    if (skip) return
+    const h = byEvent(e.target),
+      p = pos(e.currentTarget, e)
+    if (direct && !h) return
+    e.preventDefault()
+    e.stopPropagation()
+    const ids = h && !selected.includes(h.id) ? [h.id] : selected
+    if (h) select(ids)
+    props.context({ x: e.clientX, y: e.clientY, hit: worldPoint(e, p, h), ids })
+  }
+  function startLabel(e: MouseEvent<SVGSVGElement>) {
+    const h = byEvent(document.elementFromPoint(e.clientX, e.clientY) ?? e.target)
+    if (tool !== 'select' || !h || skip) return
+    e.stopPropagation()
+    e.preventDefault()
+    const q = src.byId.get(h.id)
+    if (q && (h.part === 'label' || pointKinds.has(q.kind) || q.kind === 'AngleAnnotation')) {
+      select([h.id])
+      rename(h.id)
+    } else
+      props.context({ x: e.clientX, y: e.clientY, hit: worldPoint(e, pos(e.currentTarget, e), h), ids: [h.id] })
+  }
+  const visible = draft ?? output
+  const name = renaming ? src.byId.get(renaming) : undefined
+  const target = (name && ins.labels[name.id] && centerOf(ins.labels[name.id])) ||
+    (name && ins.points[name.id]) || { x: scene.width / 2, y: scene.height / 2 }
+  const spacing = (c?.scale ?? 1) * (step || 1)
+  const origin = c?.canvas({ x: 0, y: 0 })
+  const id = props.direct ? 'paper-direct' : 'paper-studio'
+  return (
+    <div
+      className={'mc-paper' + (direct ? ' mc-direct' : '')}
+      data-slot="math-paper"
+      style={{ width: scene.width * z, height: scene.height * z }}
+      data-tool={tool}
+      data-wait={skip || undefined}
+    >
+      <svg
+        className="mc-surface"
+        aria-label={direct ? '도판 수학 손잡이' : '수학 작도판'}
+        viewBox={'0 0 ' + scene.width + ' ' + scene.height}
+        onPointerDown={down}
+        onPointerMove={(e) => update(e)}
+        onPointerUp={(e) => {
+          if (action.current) update(e, true)
+        }}
+        onPointerCancel={stop}
+        onPointerLeave={() => {
+          if (!action.current) {
+            aim(undefined)
+            point(undefined)
+          }
+        }}
+        onContextMenu={menu}
+        onDoubleClick={startLabel}
+      >
+        {!direct && props.grid && origin && spacing * z >= 5 && (
+          <>
+            <defs>
+              <pattern
+                id={id}
+                x={origin.x}
+                y={origin.y}
+                width={spacing}
+                height={spacing}
+                patternUnits="userSpaceOnUse"
+              >
+                <path d={'M0 ' + spacing + 'V0H' + spacing} fill="none" stroke="#2e7cac48" strokeWidth={1 / z} />
+              </pattern>
+            </defs>
+            <rect width={scene.width} height={scene.height} fill={'url(#' + id + ')'} pointerEvents="none" />
+          </>
+        )}
+        {direct && draft && (
+          <rect width={scene.width} height={scene.height} fill="white" fillOpacity={0.94} pointerEvents="none" />
+        )}
+        {(!direct || draft) && <MathInk scene={visible.scene} />}
+        <MathGizmos
+          source={src}
+          output={visible}
+          z={z}
+          selected={[...selected, ...hits.flatMap((h) => (h.id ? [h.id] : []))]}
+          hover={hover}
+          allow={allow}
+          direct={!!direct}
+          tool={tool}
+        />
+        {box && <rect {...box} fill="#0d99ff18" stroke="#0d99ff" strokeWidth={1 / z} pointerEvents="none" />}
+        <Sketch tool={tool} hits={hits} cursor={cursor} output={output} z={z} />
+      </svg>
+      {cursor && c && (
+        <small
+          className={'mc-coord' + (invalid ? ' mc-invalid' : '')}
+          style={{ left: Math.min(cursor.x * z + 13, scene.width * z - 72), top: cursor.y * z + 18 }}
+        >
+          {invalid
+            ? '이 위치에서는 작도할 수 없어요'
+            : [c.world(cursor).x, c.world(cursor).y].map((a) => +a.toFixed(2)).join(', ')}
+        </small>
+      )}
+      {name && (
+        <LabelInput
+          key={name.id}
+          left={target.x * z}
+          top={target.y * z}
+          width={scene.width * z}
+          value={displayLabel(rowLabel(src, name))}
+          done={(value) => {
+            rename()
+            if (value !== undefined && value !== displayLabel(rowLabel(src, name)))
+              void apply({ dsl: updateLabel(mark.dsl, name.id, value), ids: [name.id] })
+          }}
+        />
+      )}
+    </div>
+  )
+}
+function LabelInput({
+  value,
+  done,
+  left,
+  top,
+  width,
+}: {
+  value: string
+  done: (v?: string) => void
+  left: number
+  top: number
+  width: number
+}) {
+  const ended = useRef(false)
+  const ok = (v?: string) => {
+    if (!ended.current) {
+      ended.current = true
+      done(v)
+    }
+  }
+  return (
+    <input
+      className="mc-inline"
+      data-slot="math-label"
+      aria-label="작도 라벨 수정"
+      autoFocus
+      defaultValue={value}
+      style={{
+        left: Math.max(66, Math.min(left, width - 66)),
+        top,
+        width: Math.max(116, Math.min(width, 360, value.length * 9 + 48)),
+      }}
+      onFocus={(e) => e.target.select()}
+      onPointerDown={(e) => e.stopPropagation()}
+      onDoubleClick={(e) => e.stopPropagation()}
+      onBlur={(e) => ok(e.target.value)}
+      onKeyDown={(e) => {
+        e.stopPropagation()
+        if (e.nativeEvent.isComposing) return
+        if (e.key === 'Enter') {
+          e.preventDefault()
+          ok(e.currentTarget.value)
+        }
+        if (e.key === 'Escape') {
+          e.preventDefault()
+          ok()
+        }
+      }}
+    />
+  )
+}

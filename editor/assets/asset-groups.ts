@@ -1,8 +1,10 @@
+import {mathPresetIds} from '../../src/math/presets'
 import {devicePieces,glassPieces} from '../../src/apparatus/piece-compose'
 import type { Insert } from '../objects'
 type Kind=Parameters<Insert>[0]
 export const sections: [string, Kind[]][] = [
   ['기본 요소', ['examDialogue', 'readingPassage', 'bitmapPlate', 'examPaper', 'rect', 'circle', 'rule', 'text', 'examCard', 'drawingGuide', 'fraction', 'image']],
+  ['수학 작도', mathPresetIds],
   ['장치 부품', devicePieces],
   ['유리 용기', glassPieces],
   ['그래프와 표', ['radarChart', 'bubbleChart', 'comboChart', 'annualChart', 'shareChart', 'groupedChart', 'climateChart', 'monthlyChart', 'climateDelta', 'rainPanels', 'siteClimates', 'demographicChart', 'compositionChart', 'numberLine', 'columnChart', 'bars', 'lineChart', 'scatter', 'quadrantPlot', 'deviationPlot', 'stepPlot', 'signalPlot', 'table', 'crossTable', 'radialDiagram', 'symbolLegend']],
@@ -14,5 +16,5 @@ export const sections: [string, Kind[]][] = [
   ['지도', ['worldMap', 'koreaMap', 'coordinateGrid', 'mapLegend']],
 ]
 
-export const hasPreview = (kind:Kind) => kind !== 'bitmapPlate' && kind !== 'image' && kind !== 'text' && kind !== 'circuit' && kind !== 'fraction'
+export const hasPreview = (kind:Kind) => kind !== 'mathBlank' && kind !== 'bitmapPlate' && kind !== 'image' && kind !== 'text' && kind !== 'circuit' && kind !== 'fraction'
 export const previewPath = (kind:Kind) => '/objects/' + kind + '.svg'

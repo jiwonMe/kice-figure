@@ -1,3 +1,4 @@
+import {isMathPreset,mathMark,mathPresets,type MathPreset} from '../src/math/presets'
 import {switchGrid} from '../src/maps/coordinate-grid'
 import {makeSedimentSurface} from '../src/earth/sediment-surface-edit'
 import {makeSedimentBlock} from '../src/earth/sediment-block-edit'
@@ -49,6 +50,7 @@ import type { FigureMark, FigureGroupMark } from '../src/types'
 import { primitive, round, type PrimitiveTool } from './model'
 
 export type ObjectKind =
+  | MathPreset
   | Piece
   | Exclude<ScienceKind, 'bitmapPlate'>
   | PrimitiveTool
@@ -197,6 +199,7 @@ export function createObject(
     width: size(w),
     height: size(h),
   })
+  if(isMathPreset(kind))return mathMark(mathPresets[kind].dsl,cx,cy,unit)
   if(isPiece(kind))return makePiece(kind,cx,cy,unit)
   switch (kind) {
     case 'energyLevels':

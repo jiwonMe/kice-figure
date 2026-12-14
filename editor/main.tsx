@@ -31,6 +31,7 @@ import { MultiInspector, SelectionMenu } from './canvas/SelectionTools'
 import { type Selection } from './canvas/selection'
 import { useMapEdit } from './maps/useMapEdit'
 import { legendForMap } from '../src/maps/map-key'
+import { MathProvider, useMathDialog } from './math/MathProvider'
 import { IllustrationProvider, useIllustrationDialog } from './illustration/IllustrationProvider'
 import { MapProvider } from './maps/MapProvider'
 import { createObject, type Insert } from './objects'
@@ -66,6 +67,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     [preview, view] = useState(false)
   const [style, setStyle] = useState(defaults)
   const illustrations = useIllustrationDialog(state)
+  const math = useMathDialog(state.drawing)
   const [inserting, showInsert] = useState(false)
   const [savingElement, askStore] = useState<SaveRequest>()
   const [savedElement, showSaved] = useState<string>()
@@ -314,7 +316,8 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
   const insert: Insert = (kind, at, separate) => {
     if (!state) return
     showInsert(false)
-    if (kind === 'bitmapPlate') illustrations.actions.start({ at })
+    if (kind === 'mathBlank') math.actions.start(at)
+    else if (kind === 'bitmapPlate') illustrations.actions.start({ at })
     else if (kind === 'image') imageInput.current?.click()
     else {
       if (
@@ -688,6 +691,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
     </div>
   )
   return (
+    <MathProvider dialog={math} page={state.drawing} add={add} commit={commit} assistant={() => ai.launch()}>
     <IllustrationProvider dialog={illustrations} page={state.drawing} add={add} commit={commit}>
     <MapProvider
       page={state.drawing}
@@ -1007,6 +1011,7 @@ function Editor({ desk, tab, active }: { desk: DocumentWorkspace; tab: FileTab; 
       )}
     </MapProvider>
     </IllustrationProvider>
+    </MathProvider>
   )
 }
 function App() {

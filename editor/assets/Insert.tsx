@@ -81,11 +81,13 @@ import {
   Type,
   Blend,
   Waypoints,
+  DraftingCompass,
   type LucideIcon,
 } from 'lucide-react'
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../components/ui/dialog'
 import { Input } from '../components/ui/input'
 import type { Insert } from '../objects'
+import { mathPresets, mathPresetIds, type MathPreset } from '../../src/math/presets'
 
 type Kind = Parameters<Insert>[0]
 const pieces = Object.fromEntries(
@@ -96,6 +98,10 @@ const pieces = Object.fromEntries(
 ) as Record<Piece, [string, LucideIcon, string]>
 const items: Record<Kind, [string, LucideIcon, string]> = {
   ...pieces,
+  ...Object.fromEntries(mathPresetIds.map(k => {
+    const q = mathPresets[k]
+    return [k,[q.title,DraftingCompass,'수학 기하 작도 '+q.keywords+' '+k+' mathDiagram kicedraw']]
+  })) as Record<MathPreset,[string,LucideIcon,string]>,
   coordinateGrid: ['경위도 좌표망', Grid2x2, '좌표 위도 경도 위경도 격자 위선 경선 지점 지도 coordinateGrid'],
   worldMap: ['세계지도', Globe2, '지도 국가 지리 worldMap'],
   mapLegend: ['지도 범례', ListTree, '기호 색상 채움 음영 무늬 범례 설명 상자 mapLegend'],
@@ -452,6 +458,7 @@ export function Assets({
   )
 }
 export function QuickInsert({
+  math,
   assistant,
   draw,
   more,
@@ -459,6 +466,7 @@ export function QuickInsert({
   above,
 }: {
   above: boolean
+  math: () => void
   assistant: () => void
   draw: () => void
   more: () => void
@@ -473,6 +481,10 @@ export function QuickInsert({
       <button onClick={draw}>
         <PenTool />
         펜으로 그리기<kbd>P</kbd>
+      </button>
+      <button onClick={math}>
+        <DraftingCompass />
+        수학 작도
       </button>
       <button onClick={more}>
         <Shapes />

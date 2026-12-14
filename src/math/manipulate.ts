@@ -1,0 +1,179 @@
+import {coordinates, length} from "./coordinates.js";
+import {
+  isFree,
+  pointKinds,
+  readSource,
+  setFields,
+  setAnnotation,
+  tidy,
+  quote,
+  type Source,
+  type Declaration,
+} from "./source.js";
+import {translate, moveable, linkedPoints} from "./edit.js";
+import type {Vec, Frame, MathInspection, MathScene} from "./types.js";
+
+type View = {dsl: string; inspection: MathInspection; scene: MathScene};
+export function toggleIds(ids: string[], id: string, multi: boolean) {
+  if (!multi) return [id];
+  return ids.includes(id) ? ids.filter((q) => q !== id) : [...ids, id];
+}
+export function constrained(p: Vec, ref: Vec, shift: boolean, step: number): Vec {
+  let {x, y} = p;
+  if (shift) {
+    const a = (Math.round((Math.atan2(y - ref.y, x - ref.x) * 4) / Math.PI) * Math.PI) / 4;
+    const l = length(p, ref);
+    const d = step ? Math.round(l / step) * step : l;
+    x = ref.x + d * Math.cos(a);
+    y = ref.y + d * Math.sin(a);
+  } else if (step > 0) {
+    x = Math.round(x / step) * step;
+    y = Math.round(y / step) * step;
+  }
+  return {x: tidy(x), y: tidy(y)};
+}
+const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+export function pointT(
+  q: Declaration,
+  points: Record<string, Vec>,
+  p: Vec,
+  world: Vec,
+  canvas: Vec[],
+  fallback = 0.5,
+  scale = 1,
+) {
+  const f = q.fields;
+  const [a, b] = (q.positional[0] ?? "").split(/\s*->\s*/).map((k) => points[k]);
+  if (a && b && ["Line", "Ray", "Segment", "Vector"].includes(q.kind)) {
+    const dx = b.x - a.x,
+      dy = b.y - a.y,
+      d = dx * dx + dy * dy;
+    if (d > 0) {
+      const t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / d;
+      return tidy(q.kind === "Line" ? t : q.kind === "Ray" ? Math.max(0, (t * Math.sqrt(d)) / scale) : clamp(t));
+    }
+  }
+  if (q.kind === "Circle" && points[f.center]) {
+    const c = points[f.center];
+    return tidy((Math.atan2(c.y - p.y, p.x - c.x) / (2 * Math.PI) + 1) % 1);
+  }
+  if (q.kind === "Function" && +f.xMax > +f.xMin)
+    return tidy(clamp((world.x - Number(f.xMin)) / (Number(f.xMax) - Number(f.xMin))));
+  // Parameter samples are supplied by the solver for curves without a
+  // closed form inverse. Project onto adjacent chords, skipping gaps.
+  let best = Infinity,
+    t = fallback;
+  for (let i = 1; i < canvas.length; i++) {
+    const a = canvas[i - 1],
+      b = canvas[i];
+    if (!a || !b) continue;
+    const x = b.x - a.x,
+      y = b.y - a.y;
+    const u = clamp(((p.x - a.x) * x + (p.y - a.y) * y) / (x * x + y * y || 1));
+    const dist = length(p, {x: a.x + x * u, y: a.y + y * u});
+    if (dist < best) {
+      best = dist;
+      t = (i - 1 + u) / (canvas.length - 1);
+    }
+  }
+  return tidy(t);
+}
+export const centerOf = (r: Frame) => ({x: r.x + 0.5 * r.width, y: r.y + 0.5 * r.height});
+export function rangeKnob(q: Declaration, side: "xMin" | "xMax", x: number) {
+  const b = side === "xMin" ? Math.min(x, +q.fields.xMax - 1e-4) : Math.max(x, +q.fields.xMin + 1e-4);
+  return tidy(b);
+}
+export function draggable(q: Declaration) {
+  return (
+    isFree(q) ||
+    (q.kind === "PointOnPath" && isFinite(+q.fields.t)) ||
+    (q.kind === "RotatePoint" && isFinite(+q.fields.angle))
+  );
+}
+export type Handle = {
+  id: string;
+  part: "point" | "label" | "radius" | "angle" | "azimuth" | "height" | "seed" | "xMin" | "xMax" | "body";
+};
+export function liveIds(s: Source, ids: string[]) {
+  const expand = ids.flatMap((id) => {
+    const q = s.byId.get(id);
+    if (!q) return [];
+    if (moveable(q)) return [id];
+    if (pointKinds.has(q.kind)) return [];
+    return linkedPoints(s, [id]).filter((k) => isFree(s.byId.get(k)!));
+  });
+  return [...new Set(expand)];
+}
+export function unitFor(scene: MathScene) {
+  // ClassGeo maps 28 label units (14 for Text) to 9 print points.
+  return ((scene.width / scene.widthMm) * ((9 * 25.4) / 72)) / 28;
+}
+const directions = ["right", "bottom-right", "bottom", "bottom-left", "left", "top-left", "top", "top-right"];
+export function moveHandle(
+  v: View,
+  hit: Handle,
+  ids: string[],
+  from: Vec,
+  to: Vec,
+  shift: boolean,
+  step: number,
+  samples: Vec[] = [],
+) {
+  const {inspection: ins, dsl} = v;
+  const {points: pts, frame} = ins;
+  const s = readSource(dsl),
+    q = s.byId.get(hit.id);
+  if (!q || !frame) return dsl;
+  const {id, part} = hit,
+    f = q.fields;
+  const c = coordinates(frame, v.scene),
+    p = pts[id];
+  const u = unitFor(v.scene);
+  const delta = {x: to.x - from.x, y: to.y - from.y};
+  if (part === "label" && p && ins.labels[id]) {
+    const r = ins.labels[id];
+    const x = r.x + 0.5 * r.width + delta.x - p.x,
+      y = r.y + 0.5 * r.height + delta.y - p.y;
+    const i = (Math.round((Math.atan2(y, x) * 4) / Math.PI) + 8) % 8;
+    const distance = clamp(
+      (Math.hypot(x, y) - Math.hypot(i === 2 || i === 6 ? 0 : r.width / 2, i === 0 || i === 4 ? 0 : r.height / 2)) / u,
+      0,
+      400,
+    );
+    return setAnnotation(dsl, id, {labelPosition: quote(directions[i]), labelDistance: tidy(distance)});
+  }
+  if (part === "radius" && pts[f.center])
+    return setFields(dsl, id, {radius: tidy(Math.max(0.001, length(pts[f.center], to) / c.scale))});
+  if (part === "angle" && pts[q.positional[1]])
+    return setFields(dsl, id, {radius: tidy(clamp(length(pts[q.positional[1]], to) / u, 4, 500))});
+  if (part === "azimuth")
+    return setFields(dsl, id, {
+      azimuth: tidy(+f.azimuth + (delta.x * 278) / v.scene.width),
+      elevation: tidy(clamp(+f.elevation - (delta.y * 175) / v.scene.height, -89, 89)),
+    });
+  if (part === "height") {
+    const a = f.at.slice(1, -1).split(",").map(Number);
+    a[2] = tidy(a[2] - delta.y / c.scale);
+    return setFields(dsl, id, {at: "[" + a.join(",") + "]"});
+  }
+  if (part === "xMin" || part === "xMax") return setFields(dsl, id, {[part]: rangeKnob(q, part, c.world(to).x)});
+  if (part === "point" && q.kind === "PointOnPath") {
+    const parent = s.byId.get(q.positional[0]);
+    if (!parent) return dsl;
+    return setFields(dsl, id, {t: pointT(parent, pts, to, c.world(to), samples, +f.t, c.scale)});
+  }
+  if (part === "point" && q.kind === "RotatePoint") {
+    const [a, b] = q.positional[0].split(/\s+about\s+/).map((k) => pts[k]);
+    if (a && b) {
+      const deg = (180 / Math.PI) * (Math.atan2(b.y - to.y, to.x - b.x) - Math.atan2(b.y - a.y, a.x - b.x));
+      const rot = shift ? Math.round(deg / 15) * 15 : deg;
+      return setFields(dsl, id, {angle: tidy((rot + 360) % 360)});
+    }
+    return dsl;
+  }
+  const start = c.world(from),
+    end = c.world(to),
+    base = p ? c.world(p) : start;
+  const target = constrained({x: base.x + end.x - start.x, y: base.y + end.y - start.y}, base, shift, step);
+  return translate(dsl, liveIds(s, ids), {x: target.x - base.x, y: target.y - base.y});
+}

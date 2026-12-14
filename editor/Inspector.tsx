@@ -10,6 +10,8 @@ import { ExamDialogueControls } from './diagrams/ExamDialogueControls'
 import type { ExamDialogueMark } from '../src/diagrams/exam-dialogue-types'
 import { BubbleControls } from './charts/BubbleControls'
 import type { BubbleChartMark } from '../src/charts/bubble-types'
+import { MathControls } from './math/MathControls'
+import type { MathDiagramMark } from '../src/math/types'
 import { BitmapControls, OpenIllustration } from './illustration/BitmapControls'
 import { asPlate } from './illustration/IllustrationProvider'
 import type { BitmapPlateMark } from '../src/types'
@@ -585,6 +587,8 @@ function Controls({
   if (m.type==='fraction'&&!m.from&&typeof m.numerator==='string'&&typeof m.denominator==='string')
     return <FractionControls mark={m as FractionMark} {...{base,update,dataTab,focusPart,selectPart}}/>
   if (m.type==='verticalText')return <VerticalControls mark={m as VerticalTextMark} {...{base,update,dataTab,focusPart,selectPart}}/>
+  if (m.type === 'mathDiagram')
+    return <MathControls mark={m as MathDiagramMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'bitmapPlate')
     return <BitmapControls mark={m as BitmapPlateMark} {...{base,update,dataTab,focusPart,selectPart}} />
   if (m.type === 'molecule')

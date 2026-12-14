@@ -1,0 +1,53 @@
+import { useState } from 'react'
+import type { MathDiagramMark as Sheet, Vec } from '../../src/math/types'
+import { markPath } from '../model'
+import type { CommitChanges } from '../canvas/useDropPreview'
+import { peekMath, loadMath } from './math-runtime'
+import { useMathActions } from './MathProvider'
+import { MathPaper } from './MathPaper'
+
+export function MathLayer({
+  mark,
+  origin,
+  z,
+  id,
+  update,
+  warn,
+}: {
+  mark: Sheet
+  origin: Vec
+  z: number
+  id: string
+  update: CommitChanges
+  warn: (s: string) => void
+}) {
+  const output = peekMath(mark)
+  const [selected, select] = useState<string[]>([])
+  const [renaming, rename] = useState<string>()
+  const math = useMathActions()
+  if (!output) return null
+  return (
+    <div className="mc-board-overlay" data-slot="math-layer" style={{ left: origin.x * z, top: origin.y * z }}>
+      <MathPaper
+        direct
+        mark={mark}
+        output={output}
+        z={z}
+        tool="select"
+        hits={[]}
+        step={0}
+        selected={selected}
+        select={select}
+        pick={() => {}}
+        rename={rename}
+        renaming={renaming}
+        context={(m) => math.edit(mark, markPath(id), m.hit.id ?? m.ids[0])}
+        commit={async ({ dsl }) => {
+          await loadMath({ ...mark, dsl })
+          return update([[[...markPath(id), 'dsl'], dsl]])
+        }}
+        warn={(e) => warn(e instanceof Error ? e.message : String(e))}
+      />
+    </div>
+  )
+}
